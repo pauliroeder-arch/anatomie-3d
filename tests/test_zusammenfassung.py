@@ -24,6 +24,20 @@ def test_enthaelt(zf):
     assert not zf.enthaelt("Gleitet bei Beugung 10 cm nach distal.")
 
 
+def test_enthaelt_wort(zf):
+    assert zf.enthaelt_wort("Trochlea tali")
+    # steht nur als Anfang von „Ossa metatarsi II–IV“: als Teilstring da, als Wort nicht
+    assert zf.enthaelt("Ossa metatarsi I") and not zf.enthaelt_wort("Ossa metatarsi I")
+    assert zf.enthaelt_wort("Fossa intercondylaris")  # im Text: „Fossa intercondylaris\*“
+    assert not zf.enthaelt_wort("")
+
+
+def test_fundstellen(zf):
+    (zeile,) = zf.fundstellen("Gleitet bei Beugung 5–7 cm nach distal.")
+    assert normal(zeile).startswith("- Facies articularis patellae.")
+    assert zf.fundstellen("Gleitet bei Beugung 10 cm nach distal.") == []
+
+
 def test_leerer_satz_steht_nicht_drin(zf):
     assert not zf.enthaelt("")
     assert not zf.enthaelt(" **  ** ")

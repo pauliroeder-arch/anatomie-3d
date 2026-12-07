@@ -1,0 +1,195 @@
+import json
+from dataclasses import replace
+
+import pytest
+
+from pipeline.inhalte import baue_strukturen, lade_inhalte, muskelbezuege, pruefe
+from pipeline.zusammenfassung import normal
+
+R = ["I", "II", "III", "IV", "V"]
+
+# Die Knochenpunkte und Teile aus Anhang A der Spec. Zusammengefasste Einträge sind aufgelöst
+# („Linea glutea anterior/posterior/inferior“ → drei Namen, „SIAS“ → Spina iliaca anterior superior).
+ANHANG_A = {
+    "Seitenflächen Wirbelkörper Th12–L4", "Procc. costales L1–L5",
+    "Os ilium", "Os ischii", "Os pubis",
+    "Crista iliaca", "Spina iliaca anterior superior", "Spina iliaca anterior inferior",
+    "Spina iliaca posterior superior", "Spina iliaca posterior inferior",
+    "Linea glutea anterior", "Linea glutea posterior", "Linea glutea inferior",
+    "Fossa iliaca", "Facies auricularis", "Tuberositas iliaca", "Linea arcuata",
+    "Tuber ischiadicum", "Spina ischiadica", "Incisura ischiadica major", "Incisura ischiadica minor",
+    "Corpus ossis ischii", "Ramus ossis ischii",
+    "Tuberculum pubicum", "Pecten ossis pubis", "Ramus superior ossis pubis", "Ramus inferior ossis pubis",
+    "Facies symphysialis",
+    "Acetabulum", "Facies lunata", "Fossa acetabuli", "Incisura acetabuli", "Limbus acetabuli", "Foramen obturatum",
+    "Caput femoris", "Fovea capitis", "Collum femoris", "Trochanter major", "Trochanter major, Spitze",
+    "Trochanter major, laterale Fläche", "Fossa trochanterica", "Trochanter minor", "Linea intertrochanterica",
+    "Crista intertrochanterica", "Linea pectinea", "Tuberositas glutea", "Linea aspera",
+    "Linea aspera, Labium mediale", "Linea aspera, Labium laterale", "Vorderseite Femurschaft",
+    "Condylus medialis femoris", "Condylus lateralis femoris", "Epicondylus medialis", "Epicondylus lateralis",
+    "Facies patellaris", "Fossa intercondylaris",
+    "Facies articularis patellae",
+    "Condylus medialis tibiae", "Condylus lateralis tibiae", "Area intercondylaris anterior",
+    "Area intercondylaris posterior", "Eminentia intercondylaris", "Tuberositas tibiae", "Facies medialis tibiae",
+    "Margo anterior tibiae", "Malleolus medialis", "Facies articularis inferior",
+    "Caput fibulae", "Collum fibulae", "Corpus fibulae", "Malleolus lateralis",
+    "Trochlea tali", "Tuber calcanei", "Sustentaculum tali", "Tuberositas ossis navicularis",
+    "Tuberositas ossis metatarsi V",
+} | {f"{teil} ossis metatarsi {r}" for teil in ("Basis", "Corpus", "Caput") for r in R}
+
+
+def test_inhalte_ohne_fehler(inhalte, zf):
+    assert pruefe(inhalte, zf) == []
+
+
+def test_vollstaendig(inhalte):
+    assert len(inhalte.knochen) == 41 and len({k.zanatomy for k in inhalte.knochen}) == 41
+    assert ANHANG_A <= {p.latein for p in inhalte.punkte} | {t.latein for t in inhalte.teile}
+
+
+def test_deutsch_nur_mit_quelle(inhalte, zf):
+    for e in [*inhalte.knochen, *inhalte.teile, *inhalte.punkte]:
+        if e.deutsch:
+            assert e.deutsch_quelle in inhalte.quellen
+            if e.deutsch_quelle == "zusammenfassung":
+                assert zf.enthaelt(e.deutsch)
+
+
+def test_muskelbezuege(inhalte, zf):
+    p = {p.id: p for p in inhalte.punkte}
+    assert {b.muskel for b in muskelbezuege(p["spina-iliaca-anterior-superior"], zf) if b.art == "U"} == {"Tensor fasciae latae", "Sartorius"}
+    assert {b.muskel for b in muskelbezuege(p["tuber-ischiadicum"], zf) if b.art == "U"} == {
+        "Gemellus inferior", "Quadratus femoris", "Adductor magnus",
+        "Biceps femoris: Caput longum", "Semitendinosus", "Semimembranosus"}
+    # Adductor magnus nennt nur „Labium mediale“; der Pes anserinus setzt laut Skript am Condylus medialis tibiae an.
+    assert {b.muskel for b in muskelbezuege(p["linea-aspera"], zf) if b.art == "A"} == {
+        "Adductor longus", "Adductor brevis", "Adductor magnus"}
+    assert {b.muskel for b in muskelbezuege(p["condylus-medialis-tibiae"], zf) if b.art == "A"} == {
+        "Gracilis", "Sartorius", "Semitendinosus", "Semimembranosus"}
+
+
+def test_muskelbezuege_an_wortgrenzen(inhalte, zf):
+    p = {p.id: p for p in inhalte.punkte}
+    # „Basis Os metatarsi I“ darf nicht in „Basis Os metatarsi II…“ greifen, Tibia-Kondylen nicht am Femur.
+    assert {b.muskel for b in muskelbezuege(p["basis-ossis-metatarsi-1"], zf)} == {"Tibialis anterior", "Fibularis longus"}
+    assert muskelbezuege(p["condylus-medialis-femoris"], zf) == []
+
+
+def test_femur_tabelle_wortgetreu(inhalte, zf):
+    s = baue_strukturen(inhalte, zf, {"trochanter-major-spitze": [[0, 0, 0]], "linea-intertrochanterica": [[0, 0, 0]]})
+    (e,) = [x for x in s["strukturen"] if x["id"] == "trochanter-major-spitze"]
+    assert "A: Gluteus medius, Gluteus minimus, Piriformis" in normal(" ".join(e["kern"]))
+    # zweite Zelle wörtlich, nur „U:“ und „A:“ fett
+    (l,) = [x for x in s["strukturen"] if x["id"] == "linea-intertrochanterica"]
+    assert l["kern"][0] == "Gelenkkapsel, Lig. iliofemorale; **U:** Vastus medialis"
+
+
+def test_ungepruefte_und_ankerlose_fehlen(inhalte, zf):
+    s = baue_strukturen(inhalte, zf, anker={})          # keine Anker
+    ids = {x["id"] for x in s["strukturen"]}
+    assert not any(x["typ"] == "punkt" for x in s["strukturen"])
+    assert all(i in ids for x in s["strukturen"] for l in x["listen"] for i in l["ids"])
+
+
+def test_ungepruefte_fehlen_trotz_anker(inhalte_roh, zf):
+    anker = {e.id: [[0.0, 0.0, 0.0]] for e in [*inhalte_roh.punkte, *inhalte_roh.teile]}
+    s = baue_strukturen(inhalte_roh, zf, anker)
+    assert {x["typ"] for x in s["strukturen"]} == {"knochen"}
+    s = baue_strukturen(inhalte_roh, zf, anker, alle=True)
+    assert sum(x["typ"] == "punkt" for x in s["strukturen"]) == len(inhalte_roh.punkte)
+
+
+def test_gelenkzeile(inhalte, zf):
+    s = {x["id"]: x for x in baue_strukturen(inhalte, zf, anker={})["strukturen"]}
+    # Gelenke durch „;“ getrennt, weil Gelenknamen selbst Kommas enthalten („Unteres Sprunggelenk, hinterer Teil“).
+    assert s["femur-r"]["kern"][0] == "**Gelenke:** Hüftgelenk (mit Os coxae); Kniegelenk (mit Tibia, Patella)"
+    assert s["os-metatarsi-4-r"]["kern"][0] == "**Gelenke:** Lisfranc-Gelenklinie (mit Os cuboideum); Zehengrundgelenk IV (mit Phalanx proximalis IV)"
+    # Lisfranc paarweise: das mittlere Keilbein artikuliert nur mit MT II.
+    assert s["os-cuneiforme-intermedium-r"]["kern"][0] == "**Gelenke:** Lisfranc-Gelenklinie (mit Os metatarsi II)"
+    # Gleichnamige Partner bekommen die Seite.
+    assert "ISG (mit Os coxae rechts, Os coxae links)" in s["os-sacrum"]["kern"][0]
+    assert "Symphyse (mit Os coxae links)" in s["os-coxae-r"]["kern"][0]
+    # Ohne Skript: nur der Hinweis im Kern, die belegten Gelenke unter „mehr“, gleichnamige Gelenke zusammengefasst.
+    assert s["os-coccygis"]["kern"] == ["nicht im Skript"]
+    assert s["vertebra-l3"]["mehr"] == ["**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis II, Vertebra lumbalis IV)"]
+
+
+def test_quellen_der_karte(inhalte, zf):
+    s = {x["id"]: x for x in baue_strukturen(inhalte, zf, anker={})["strukturen"]}
+    # Name aus der Zusammenfassung bzw. aus DocCheck, dazu die Quellen der Gelenkzeile.
+    assert s["os-coccygis"]["quellen"][:2] == ["zusammenfassung", "doccheck-coccyx"]
+    assert {"doccheck-hueftgelenk", "doccheck-kniegelenk"} <= set(s["femur-r"]["quellen"])
+
+
+def test_teile_ordnen_die_punkte(inhalte, zf):
+    anker = {i: [[0, 0, 0]] for i in ("os-ilium", "crista-iliaca", "acetabulum")}
+    s = {x["id"]: x for x in baue_strukturen(inhalte, zf, anker)["strukturen"]}
+    assert s["os-coxae-r"]["listen"] == [
+        {"titel": "Teile", "ids": ["os-ilium"]}, {"titel": "Knochenpunkte", "ids": ["acetabulum"]}]
+    assert s["os-ilium"]["listen"] == [{"titel": "Knochenpunkte", "ids": ["crista-iliaca"]}]
+    assert s["os-ilium"]["kern"] == ["**Knochen:** Os coxae"] and s["os-ilium"]["knochen"] == ["os-coxae-r"]
+    assert s["os-ilium"]["radius"] == 0.045
+
+
+def test_unbekanntes_feld(tmp_path):
+    pfad = tmp_path / "k.toml"
+    pfad.write_text('[[punkt]]\nid = "x"\ntabellenbegrife = []\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="tabellenbegrife"):
+        lade_inhalte(pfad)
+
+
+def test_punktkarte(inhalte, zf):
+    anker = {"linea-glutea-anterior": [[0, 0, 0]], "facies-medialis-tibiae": [[0, 0, 0]]}
+    s = {x["id"]: x for x in baue_strukturen(inhalte, zf, anker)["strukturen"]}
+    linie = s["linea-glutea-anterior"]
+    assert "**U:** Gluteus medius (Facies glutea zwischen Linea glutea posterior und anterior)" in linie["kern"][0]
+    assert linie["kern"][-1] == "**Knochen:** Os coxae" and linie["knochen"] == ["os-coxae-r"]
+    assert linie["hinweis"] == "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung."
+    assert linie["form"] == "linie" and linie["radius"] == 0.02 and linie["anker"] == [[0, 0, 0]]
+    assert "**Tastbar:** ja" in s["facies-medialis-tibiae"]["kern"]
+    # Teile ohne Anker sind unsichtbar, ihre Punkte hängen dann direkt am Knochen.
+    assert s["os-coxae-r"]["listen"] == [{"titel": "Knochenpunkte", "ids": ["linea-glutea-anterior"]}]
+
+
+def test_pruefe_meldet_fehler(inhalte, zf):
+    k0, p0 = inhalte.knochen[0], inhalte.punkte[0]
+    kaputt = replace(
+        inhalte,
+        knochen=[replace(k0, merke=["Das steht nirgends im Skript."]), *inhalte.knochen[1:]],
+        punkte=[replace(p0, knochen=["gibt-es-nicht"], deutsch="Irgendwas", deutsch_quelle="erfunden",
+                        latein="Processus erfundenus"), *inhalte.punkte[1:]],
+    )
+    fehler = "\n".join(pruefe(kaputt, zf))
+    assert "Das steht nirgends im Skript." in fehler
+    assert "gibt-es-nicht" in fehler
+    assert "erfunden" in fehler
+    assert "Processus erfundenus" in fehler
+
+
+def test_punktkarten_kurz(inhalte, zf):
+    # Plan Task 9: höchstens 3 Kernzeilen; die Zeile „**Knochen:** …“ wird dort zum Link und zählt nicht mit.
+    anker = {e.id: [[0, 0, 0]] for e in [*inhalte.punkte, *inhalte.teile]}
+    for x in baue_strukturen(inhalte, zf, anker)["strukturen"]:
+        if x["typ"] == "punkt":
+            assert x["kern"][-1].startswith("**Knochen:** ") and len(x["kern"]) - 1 <= 3, x["id"]
+
+
+def test_merke_braucht_zusammenhang(inhalte, zf):
+    # Im Skript steht der Satz unter „**Hallux valgus**:“. Ohne diese Überschrift wirkte er wie normale Anatomie.
+    bruchstueck = "Os metatarsi I weicht nach medial ab, die Großzehe nach lateral."
+    kaputt = replace(inhalte, knochen=[
+        replace(k, merke=[bruchstueck]) if k.id == "os-metatarsi-1-r" else k for k in inhalte.knochen])
+    assert any("Hallux valgus" in f and "os-metatarsi-1-r" in f for f in pruefe(kaputt, zf))
+
+
+def test_cli_schreibt_json(tmp_path):
+    from pipeline.build_inhalte import main
+
+    anker = tmp_path / "anker.json"
+    anker.write_text(json.dumps({"tuber-ischiadicum": {"anker": [[0, 0, 0]], "herkunft": ["zanatomy"], "roh_mm": [1.0]}}))
+    aus = tmp_path / "strukturen.json"
+    assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
+    s = json.loads(aus.read_text(encoding="utf-8"))
+    assert s["version"] == 1 and len([x for x in s["strukturen"] if x["typ"] == "knochen"]) == 41
+    assert not any(x["typ"] == "punkt" for x in s["strukturen"])       # alles noch ungeprüft
+    assert (tmp_path / "bezuege.txt").exists() and (tmp_path / "namen.txt").exists()

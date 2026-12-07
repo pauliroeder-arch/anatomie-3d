@@ -27,3 +27,22 @@ def zf():
     from pipeline.zusammenfassung import Zusammenfassung
 
     return Zusammenfassung(WURZEL / "content" / "zusammenfassung.md")
+
+
+@pytest.fixture(scope="session")
+def inhalte_roh():
+    from pipeline.inhalte import lade_inhalte
+
+    return lade_inhalte(WURZEL / "content" / "knochen.toml")
+
+
+@pytest.fixture
+def inhalte(inhalte_roh):
+    """Kopie der Inhalte, in der alle Punkte und Teile als geprüft gelten (greift vor den Prüfbildern)."""
+    from dataclasses import replace
+
+    return replace(
+        inhalte_roh,
+        teile=[replace(t, status="geprüft") for t in inhalte_roh.teile],
+        punkte=[replace(p, status="geprüft") for p in inhalte_roh.punkte],
+    )

@@ -1,0 +1,1752 @@
+# Inhalte der Knochen-Ebene (Stufe 1): Knochen, Teile, Knochenpunkte, Gelenke, Quellen.
+# Von Hand gepflegt. pipeline/build_inhalte.py prüft jede Angabe gegen content/zusammenfassung.md
+# und bricht bei jedem Verstoß ab. Punkte und Teile erscheinen in der App erst mit status = "geprüft"
+# (nach den Prüfbildern) und mit mindestens einem Anker.
+#
+# Felder: siehe docs/superpowers/plans/2026-12-07-stufe-1-knochen.md, Task 3.
+# beleg            wörtliche Stelle der Zusammenfassung, wenn der lateinische Name dort aufgelöst
+#                  steht (z. B. „Incisura ischiadica major + minor“ → „Incisura ischiadica minor“)
+# tabellenbegriffe Begriffe für den Abgleich mit den Muskeltabellen (Vorgabe: latein + aliase);
+#                  [] heißt: keine Muskelbezüge
+# bezug_text       true: hinter dem Muskel steht der wörtliche Zelltext
+# radius_mm        Vorgabe je Form: punkt 10, linie 20, flaeche 25; Teile 45
+
+# ================================================================ Quellen
+
+[quellen.zusammenfassung]
+titel = "Zusammenfassung „Anatomie-Modell: Untere Extremität“ (Claude-Dokument, Tab 1)"
+url = "https://claude.ai/artifact/FzneziHvJkvcM6ifkBKuCo"
+
+[quellen.doccheck-coccyx]
+titel = "DocCheck Flexikon: Os coccygis"
+url = "https://flexikon.doccheck.com/de/Coccyx"
+
+[quellen.doccheck-bws]
+titel = "DocCheck Flexikon: Brustwirbelsäule"
+url = "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule"
+
+[quellen.doccheck-lws]
+titel = "DocCheck Flexikon: Lendenwirbelsäule"
+url = "https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule"
+
+[quellen.doccheck-tarsus]
+titel = "DocCheck Flexikon: Tarsus (Fuß)"
+url = "https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen"
+
+[quellen.doccheck-os-cuneiforme]
+titel = "DocCheck Flexikon: Os cuneiforme"
+url = "https://flexikon.doccheck.com/de/Os_cuneiforme"
+
+[quellen.doccheck-os-metatarsale]
+titel = "DocCheck Flexikon: Os metatarsale"
+url = "https://flexikon.doccheck.com/de/Os_metatarsale"
+
+[quellen.doccheck-phalanx]
+titel = "DocCheck Flexikon: Phalanx"
+url = "https://flexikon.doccheck.com/de/Phalanx"
+
+[quellen.doccheck-phalanx-media]
+titel = "DocCheck Flexikon: Phalanx media"
+url = "https://flexikon.doccheck.com/de/Phalanx_media"
+
+[quellen.doccheck-phalanx-distalis]
+titel = "DocCheck Flexikon: Phalanx distalis"
+url = "https://flexikon.doccheck.com/de/Phalanx_distalis"
+
+[quellen.doccheck-ossa-sesamoidea]
+titel = "DocCheck Flexikon: Ossa sesamoidea pedis"
+url = "https://flexikon.doccheck.com/de/Ossa_sesamoidea_pedis"
+
+[quellen.doccheck-hueftgelenk]
+titel = "DocCheck Flexikon: Hüftgelenk"
+url = "https://flexikon.doccheck.com/de/Hip_joint"
+
+[quellen.doccheck-kniegelenk]
+titel = "DocCheck Flexikon: Kniegelenk"
+url = "https://flexikon.doccheck.com/de/Knee_joint"
+
+[quellen.doccheck-tibiofibularis]
+titel = "DocCheck Flexikon: Articulatio tibiofibularis"
+url = "https://flexikon.doccheck.com/de/Articulatio_tibiofibularis"
+
+[quellen.doccheck-talocruralis]
+titel = "DocCheck Flexikon: Articulatio talocruralis"
+url = "https://flexikon.doccheck.com/de/Articulatio_talocruralis"
+
+[quellen.doccheck-subtalaris]
+titel = "DocCheck Flexikon: Articulatio subtalaris"
+url = "https://flexikon.doccheck.com/de/Articulatio_subtalaris"
+
+[quellen.doccheck-talocalcaneonavicularis]
+titel = "DocCheck Flexikon: Articulatio talocalcaneonavicularis"
+url = "https://flexikon.doccheck.com/de/Articulatio_talocalcaneonavicularis"
+
+[quellen.doccheck-chopart]
+titel = "DocCheck Flexikon: Chopart-Gelenklinie"
+url = "https://flexikon.doccheck.com/de/Chopart-Gelenklinie"
+
+[quellen.doccheck-tarsometatarsalis]
+titel = "DocCheck Flexikon: Articulatio tarsometatarsalis"
+url = "https://flexikon.doccheck.com/de/Articulatio_tarsometatarsalis"
+
+[quellen.doccheck-metatarsophalangealis]
+titel = "DocCheck Flexikon: Articulatio metatarsophalangealis"
+url = "https://flexikon.doccheck.com/de/Articulatio_metatarsophalangealis"
+
+[quellen.doccheck-grosszehengrundgelenk]
+titel = "DocCheck Flexikon: Großzehengrundgelenk"
+url = "https://flexikon.doccheck.com/de/Gro%C3%9Fzehengrundgelenk"
+
+[quellen.doccheck-zehengelenk]
+titel = "DocCheck Flexikon: Zehengelenk"
+url = "https://flexikon.doccheck.com/de/Zehengelenk"
+
+[quellen.doccheck-bandscheibe]
+titel = "DocCheck Flexikon: Bandscheibe"
+url = "https://flexikon.doccheck.com/de/Bandscheibe"
+
+[quellen.doccheck-zwischenwirbelgelenk]
+titel = "DocCheck Flexikon: Zwischenwirbelgelenk"
+url = "https://flexikon.doccheck.com/de/Zwischenwirbelgelenk"
+
+# ================================================================ Knochen (41)
+
+[[knochen]]
+id = "os-coxae-r"
+latein = "Os coxae"
+deutsch = "Hüftbein"
+deutsch_quelle = "zusammenfassung"
+zanatomy = "Hip bone.r"
+region = "Becken"
+merke = [
+  "aus 3 Knochen, Wachstumsfugen schließen zwischen 14. und 16. Lebensjahr",
+  "2 Hüftbeine (Ossa coxae) + Kreuzbein (Os sacrum) bilden einen **geschlossenen Ring**: hinten ISG, vorne Symphyse (knorpelige Schambeinfuge).",
+  "Aufgabe: Rumpflast über ISG und Hüftgelenk auf die Beine übertragen.",
+]
+teile = ["os-ilium", "os-ischii", "os-pubis"]
+im_skript = true
+
+[[knochen]]
+id = "os-coxae-l"
+latein = "Os coxae"
+deutsch = "Hüftbein"
+deutsch_quelle = "zusammenfassung"
+zanatomy = "Hip bone.l"
+region = "Becken"
+merke = [
+  "aus 3 Knochen, Wachstumsfugen schließen zwischen 14. und 16. Lebensjahr",
+  "2 Hüftbeine (Ossa coxae) + Kreuzbein (Os sacrum) bilden einen **geschlossenen Ring**: hinten ISG, vorne Symphyse (knorpelige Schambeinfuge).",
+  "Aufgabe: Rumpflast über ISG und Hüftgelenk auf die Beine übertragen.",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-sacrum"
+latein = "Os sacrum"
+deutsch = "Kreuzbein"
+deutsch_quelle = "zusammenfassung"
+zanatomy = "Sacrum"
+region = "Becken"
+merke = [
+  "2 Hüftbeine (Ossa coxae) + Kreuzbein (Os sacrum) bilden einen **geschlossenen Ring**: hinten ISG, vorne Symphyse (knorpelige Schambeinfuge).",
+  "**ISG** (Art. sacroiliaca): Amphiarthrose zwischen Facies auricularis von Os ilium und Os sacrum. Kaum beweglich.",
+  "Aufgabe: Rumpflast über ISG und Hüftgelenk auf die Beine übertragen.",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-coccygis"
+latein = "Os coccygis"
+deutsch = "Steißbein"
+deutsch_quelle = "doccheck-coccyx"
+zanatomy = "Coccyx"
+region = "Becken"
+im_skript = false
+
+[[knochen]]
+id = "vertebra-th12"
+latein = "Vertebra thoracica XII"
+deutsch = "12. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th12"]
+zanatomy = "Vertebra T12"
+region = "Wirbelsäule"
+im_skript = false
+
+[[knochen]]
+id = "vertebra-l1"
+latein = "Vertebra lumbalis I"
+deutsch = "1. Lendenwirbel"
+deutsch_quelle = "doccheck-lws"
+aliase = ["L1"]
+zanatomy = "Vertebra L1"
+region = "Wirbelsäule"
+im_skript = false
+
+[[knochen]]
+id = "vertebra-l2"
+latein = "Vertebra lumbalis II"
+deutsch = "2. Lendenwirbel"
+deutsch_quelle = "doccheck-lws"
+aliase = ["L2"]
+zanatomy = "Vertebra L2"
+region = "Wirbelsäule"
+im_skript = false
+
+[[knochen]]
+id = "vertebra-l3"
+latein = "Vertebra lumbalis III"
+deutsch = "3. Lendenwirbel"
+deutsch_quelle = "doccheck-lws"
+aliase = ["L3"]
+zanatomy = "Vertebra L3"
+region = "Wirbelsäule"
+im_skript = false
+
+[[knochen]]
+id = "vertebra-l4"
+latein = "Vertebra lumbalis IV"
+deutsch = "4. Lendenwirbel"
+deutsch_quelle = "doccheck-lws"
+aliase = ["L4"]
+zanatomy = "Vertebra L4"
+region = "Wirbelsäule"
+im_skript = false
+
+[[knochen]]
+id = "vertebra-l5"
+latein = "Vertebra lumbalis V"
+deutsch = "5. Lendenwirbel"
+deutsch_quelle = "doccheck-lws"
+aliase = ["L5"]
+zanatomy = "Vertebra L5"
+region = "Wirbelsäule"
+im_skript = false
+
+[[knochen]]
+id = "femur-r"
+latein = "Femur"
+deutsch = "Oberschenkelknochen"
+deutsch_quelle = "zusammenfassung"
+zanatomy = "Femur.r"
+region = "Femur"
+merke = [
+  "**CCD-Winkel** (Hals zu Schaft): Erwachsene ca. **125°** (Coxa norma), Neugeborene 140–150° (Coxa valga), unter 125° Coxa vara (z. B. Osteoporose)",
+  "**Antetorsionswinkel** (Hals zu Kondylenachse): Erwachsene ca. **12°**, Kinder 30–40°",
+  "Femurkondylen: unten flach (Kontakt in Extension), hinten rund (Kontakt in Flexion)",
+]
+im_skript = true
+
+[[knochen]]
+id = "patella-r"
+latein = "Patella"
+deutsch = "Kniescheibe"
+deutsch_quelle = "zusammenfassung"
+zanatomy = "Patella.r"
+region = "Knie"
+merke = [
+  "Größtes Sesambein, eingelagert in Quadricepssehne und Membrana fibrosa",
+  "Gleitet bei Beugung 5–7 cm nach distal.",
+]
+im_skript = true
+
+[[knochen]]
+id = "tibia-r"
+latein = "Tibia"
+deutsch = "Schienbein"
+deutsch_quelle = "zusammenfassung"
+zanatomy = "Tibia.r"
+region = "Unterschenkel"
+merke = [
+  "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
+]
+im_skript = true
+
+[[knochen]]
+id = "fibula-r"
+latein = "Fibula"
+deutsch = "Wadenbein"
+deutsch_quelle = "zusammenfassung"
+zanatomy = "Fibula.r"
+region = "Unterschenkel"
+merke = [
+  "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
+]
+im_skript = true
+
+[[knochen]]
+id = "talus-r"
+latein = "Talus"
+deutsch = "Sprungbein"
+deutsch_quelle = "doccheck-tarsus"
+zanatomy = "Talus.r"
+region = "Fuß"
+merke = [
+  "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+  "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)",
+]
+im_skript = true
+
+[[knochen]]
+id = "calcaneus-r"
+latein = "Calcaneus"
+deutsch = "Fersenbein"
+deutsch_quelle = "doccheck-tarsus"
+zanatomy = "Calcaneus.r"
+region = "Fuß"
+merke = [
+  "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+  "Dorsal: zum Tuber calcanei (ca. 50 % im Stand)",
+  "Lateral: über Calcaneus + Os cuboideum zum Caput metatarsi V (ca. 15 %)",
+  "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-naviculare-r"
+latein = "Os naviculare"
+deutsch = "Kahnbein"
+deutsch_quelle = "doccheck-tarsus"
+zanatomy = "Navicular bone.r"
+region = "Fuß"
+merke = [
+  "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+  "Medial: über Os naviculare + Os cuneiforme zum Caput metatarsi I (ca. 35 % im Stand)",
+  "**Pfannenband** (Lig. calcaneonaviculare plantare, vom Sustentaculum tali zum Os naviculare)",
+  "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-cuboideum-r"
+latein = "Os cuboideum"
+deutsch = "Würfelbein"
+deutsch_quelle = "doccheck-tarsus"
+zanatomy = "Cuboid bone.r"
+region = "Fuß"
+merke = [
+  "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+  "Lateral: über Calcaneus + Os cuboideum zum Caput metatarsi V (ca. 15 %)",
+  "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-cuneiforme-mediale-r"
+latein = "Os cuneiforme mediale"
+deutsch = "inneres Keilbein"
+deutsch_quelle = "doccheck-os-cuneiforme"
+aliase = ["Os cuneiforme I"]
+zanatomy = "Medial cuneiform bone.r"
+region = "Fuß"
+merke = [
+  "**\"Steigbügel\"**: Tibialis anterior und Fibularis longus setzen beide plantar an Os cuneiforme mediale und Os metatarsi I an.",
+  "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+  "Medial: über Os naviculare + Os cuneiforme zum Caput metatarsi I (ca. 35 % im Stand)",
+  "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-cuneiforme-intermedium-r"
+latein = "Os cuneiforme intermedium"
+deutsch = "mittleres Keilbein"
+deutsch_quelle = "doccheck-os-cuneiforme"
+aliase = ["Os cuneiforme II"]
+zanatomy = "Intermediate cuneiform bone.r"
+region = "Fuß"
+merke = [
+  "Längsgewölbe: medial stärker, höchster Punkt ist der 2. Strahl (2. Zehe, Os metatarsi II, Os cuneiforme intermedium, Os naviculare, Talus; Skript S. 75)",
+  "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-cuneiforme-laterale-r"
+latein = "Os cuneiforme laterale"
+deutsch = "äußeres Keilbein"
+deutsch_quelle = "doccheck-os-cuneiforme"
+aliase = ["Os cuneiforme III"]
+zanatomy = "Lateral cuneiform bone.r"
+region = "Fuß"
+merke = [
+  "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metatarsi-1-r"
+latein = "Os metatarsi I"
+deutsch = "Mittelfußknochen I"
+deutsch_quelle = "doccheck-os-metatarsale"
+aliase = ["MT I", "Os metatarsale I"]
+zanatomy = "First metatarsal bone.r"
+region = "Fuß"
+merke = [
+  "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+  "**\"Steigbügel\"**: Tibialis anterior und Fibularis longus setzen beide plantar an Os cuneiforme mediale und Os metatarsi I an.",
+  "**Hallux valgus**: Os metatarsi I weicht nach medial ab, die Großzehe nach lateral.",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metatarsi-2-r"
+latein = "Os metatarsi II"
+deutsch = "Mittelfußknochen II"
+deutsch_quelle = "doccheck-os-metatarsale"
+aliase = ["MT II", "Os metatarsale II"]
+zanatomy = "Second metatarsal bone.r"
+region = "Fuß"
+merke = [
+  "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+  "**Beim Gehen** trägt das **Caput metatarsi II** die Hauptlast (Skript S. 73).",
+  "Längsgewölbe: medial stärker, höchster Punkt ist der 2. Strahl (2. Zehe, Os metatarsi II, Os cuneiforme intermedium, Os naviculare, Talus; Skript S. 75)",
+  "**Spreizfuß (Pes transversus)**: durch Fehlbelastung (enge, hohe Schuhe). Vorfuß verbreitert, Last auf den Metatarsalköpfchen II–III, Schwielen. Häufige Folge: Hallux valgus.",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metatarsi-3-r"
+latein = "Os metatarsi III"
+deutsch = "Mittelfußknochen III"
+deutsch_quelle = "doccheck-os-metatarsale"
+aliase = ["MT III", "Os metatarsale III"]
+zanatomy = "Third metatarsal bone.r"
+region = "Fuß"
+merke = [
+  "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+  "**Spreizfuß (Pes transversus)**: durch Fehlbelastung (enge, hohe Schuhe). Vorfuß verbreitert, Last auf den Metatarsalköpfchen II–III, Schwielen. Häufige Folge: Hallux valgus.",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metatarsi-4-r"
+latein = "Os metatarsi IV"
+deutsch = "Mittelfußknochen IV"
+deutsch_quelle = "doccheck-os-metatarsale"
+aliase = ["MT IV", "Os metatarsale IV"]
+zanatomy = "Fourth metatarsal bone.r"
+region = "Fuß"
+merke = [
+  "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metatarsi-5-r"
+latein = "Os metatarsi V"
+deutsch = "Mittelfußknochen V"
+deutsch_quelle = "doccheck-os-metatarsale"
+aliase = ["MT V", "Os metatarsale V"]
+zanatomy = "Fifth metatarsal bone.r"
+region = "Fuß"
+merke = [
+  "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+  "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+  "Lateral: über Calcaneus + Os cuboideum zum Caput metatarsi V (ca. 15 %)",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-1-r"
+latein = "Phalanx proximalis I"
+deutsch = "Grundphalanx I"
+deutsch_quelle = "doccheck-phalanx"
+aliase = ["Grundglied I"]
+zanatomy = "Proximal phalanx of first finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-2-r"
+latein = "Phalanx proximalis II"
+deutsch = "Grundphalanx II"
+deutsch_quelle = "doccheck-phalanx"
+aliase = ["Grundglied II"]
+zanatomy = "Proximal phalanx of second finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-3-r"
+latein = "Phalanx proximalis III"
+deutsch = "Grundphalanx III"
+deutsch_quelle = "doccheck-phalanx"
+aliase = ["Grundglied III"]
+zanatomy = "Proximal phalanx of third finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-4-r"
+latein = "Phalanx proximalis IV"
+deutsch = "Grundphalanx IV"
+deutsch_quelle = "doccheck-phalanx"
+aliase = ["Grundglied IV"]
+zanatomy = "Proximal phalanx of fourth finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-5-r"
+latein = "Phalanx proximalis V"
+deutsch = "Grundphalanx V"
+deutsch_quelle = "doccheck-phalanx"
+aliase = ["Grundglied V"]
+zanatomy = "Proximal phalanx of fifth finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-media-2-r"
+latein = "Phalanx media II"
+deutsch = "Mittelphalanx II"
+deutsch_quelle = "doccheck-phalanx-media"
+aliase = ["Mittelglied II"]
+zanatomy = "Middle phalanx of second finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-media-3-r"
+latein = "Phalanx media III"
+deutsch = "Mittelphalanx III"
+deutsch_quelle = "doccheck-phalanx-media"
+aliase = ["Mittelglied III"]
+zanatomy = "Middle phalanx of third finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-media-4-r"
+latein = "Phalanx media IV"
+deutsch = "Mittelphalanx IV"
+deutsch_quelle = "doccheck-phalanx-media"
+aliase = ["Mittelglied IV"]
+zanatomy = "Middle phalanx of fourth finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-media-5-r"
+latein = "Phalanx media V"
+deutsch = "Mittelphalanx V"
+deutsch_quelle = "doccheck-phalanx-media"
+aliase = ["Mittelglied V"]
+zanatomy = "Middle phalanx of fifth finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-1-r"
+latein = "Phalanx distalis I"
+deutsch = "Endphalanx I"
+deutsch_quelle = "doccheck-phalanx-distalis"
+aliase = ["Endglied I"]
+zanatomy = "Distal phalanx of first finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-2-r"
+latein = "Phalanx distalis II"
+deutsch = "Endphalanx II"
+deutsch_quelle = "doccheck-phalanx-distalis"
+aliase = ["Endglied II"]
+zanatomy = "Distal phalanx of second finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-3-r"
+latein = "Phalanx distalis III"
+deutsch = "Endphalanx III"
+deutsch_quelle = "doccheck-phalanx-distalis"
+aliase = ["Endglied III"]
+zanatomy = "Distal phalanx of third finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-4-r"
+latein = "Phalanx distalis IV"
+deutsch = "Endphalanx IV"
+deutsch_quelle = "doccheck-phalanx-distalis"
+aliase = ["Endglied IV"]
+zanatomy = "Distal phalanx of fourth finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-5-r"
+latein = "Phalanx distalis V"
+deutsch = "Endphalanx V"
+deutsch_quelle = "doccheck-phalanx-distalis"
+aliase = ["Endglied V"]
+zanatomy = "Distal phalanx of fifth finger of foot.r"
+region = "Fuß"
+merke = [
+  "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis",
+]
+im_skript = true
+
+[[knochen]]
+id = "ossa-sesamoidea-r"
+latein = "Ossa sesamoidea"
+deutsch = "Sesambeine"
+deutsch_quelle = "doccheck-ossa-sesamoidea"
+aliase = ["Sesambeine der Großzehe"]
+zanatomy = "Sesamoid bones of foot.r"
+region = "Fuß"
+im_skript = true
+
+# ================================================================ Teile (3)
+
+[[teil]]
+id = "os-ilium"
+latein = "Os ilium"
+deutsch = "Darmbein"
+deutsch_quelle = "zusammenfassung"
+knochen = "os-coxae-r"
+anker = [{ merkmal = "Ilium" }]
+radius_mm = 45
+status = "ungeprüft"
+
+[[teil]]
+id = "os-ischii"
+latein = "Os ischii"
+deutsch = "Sitzbein"
+deutsch_quelle = "zusammenfassung"
+knochen = "os-coxae-r"
+anker = [{ merkmal = "Ischium" }]
+radius_mm = 45
+status = "ungeprüft"
+
+[[teil]]
+id = "os-pubis"
+latein = "Os pubis"
+deutsch = "Schambein"
+deutsch_quelle = "zusammenfassung"
+knochen = "os-coxae-r"
+anker = [{ merkmal = "Pubis" }]
+radius_mm = 45
+status = "ungeprüft"
+
+# ================================================================ Knochenpunkte (88)
+
+[[punkt]]
+id = "seitenflaechen-wirbelkoerper-th12-l4"
+latein = "Seitenflächen Wirbelkörper Th12–L4"
+knochen = ["vertebra-th12", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4"]
+form = "flaeche"
+anker = [
+  { regel = "extrem", knochen = "vertebra-th12", richtung = "rechts", box = { z = [0.55, 1.00], y = [0.30, 0.70] } },
+  { regel = "extrem", knochen = "vertebra-l1", richtung = "rechts", box = { z = [0.55, 1.00], y = [0.30, 0.70] } },
+  { regel = "extrem", knochen = "vertebra-l2", richtung = "rechts", box = { z = [0.55, 1.00], y = [0.30, 0.70] } },
+  { regel = "extrem", knochen = "vertebra-l3", richtung = "rechts", box = { z = [0.55, 1.00], y = [0.30, 0.70] } },
+  { regel = "extrem", knochen = "vertebra-l4", richtung = "rechts", box = { z = [0.55, 1.00], y = [0.30, 0.70] } },
+]
+status = "ungeprüft"
+
+[[punkt]]
+id = "procc-costales-l1-l5"
+latein = "Procc. costales L1–L5"
+knochen = ["vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+form = "punkt"
+anker = [
+  { regel = "extrem", knochen = "vertebra-l1", richtung = "rechts" },
+  { regel = "extrem", knochen = "vertebra-l2", richtung = "rechts" },
+  { regel = "extrem", knochen = "vertebra-l3", richtung = "rechts" },
+  { regel = "extrem", knochen = "vertebra-l4", richtung = "rechts" },
+  { regel = "extrem", knochen = "vertebra-l5", richtung = "rechts" },
+]
+status = "ungeprüft"
+
+[[punkt]]
+id = "crista-iliaca"
+latein = "Crista iliaca"
+deutsch = "Darmbeinkamm"
+deutsch_quelle = "zusammenfassung"
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "linie"
+anker = [{ merkmal = "Iliac crest" }]
+tastbar = true
+tastbar_beleg = "**Tastbare Knochenpunkte** als Markierungen: Knochenvorsprünge, Randkonturen und Flächen, die nicht von Weichteilen verdeckt sind (z. B. Trochanter major, Crista iliaca, Facies medialis tibiae)"
+status = "ungeprüft"
+
+[[punkt]]
+id = "spina-iliaca-anterior-superior"
+latein = "Spina iliaca anterior superior"
+aliase = ["SIAS"]
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "punkt"
+anker = [{ merkmal = "Anterior superior iliac spine" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "spina-iliaca-anterior-inferior"
+latein = "Spina iliaca anterior inferior"
+aliase = ["SIAI"]
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "punkt"
+anker = [{ merkmal = "Anterior inferior iliac spine" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "spina-iliaca-posterior-superior"
+latein = "Spina iliaca posterior superior"
+aliase = ["SIPS"]
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "punkt"
+anker = [{ merkmal = "Posterior superior iliac spine" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "spina-iliaca-posterior-inferior"
+latein = "Spina iliaca posterior inferior"
+aliase = ["SIPI"]
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "punkt"
+anker = [{ merkmal = "Posterior inferior iliac spine" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-glutea-anterior"
+latein = "Linea glutea anterior"
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "linie"
+anker = [{ merkmal = "Anterior gluteal line" }]
+tabellenbegriffe = ["Linea glutea anterior", "posterior und anterior"]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-glutea-posterior"
+latein = "Linea glutea posterior"
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "linie"
+anker = [{ merkmal = "Posterior gluteal line" }]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-glutea-inferior"
+latein = "Linea glutea inferior"
+beleg = "Linea glutea anterior, posterior, inferior"
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "linie"
+anker = [{ merkmal = "Inferior gluteal line" }]
+tabellenbegriffe = ["Linea glutea inferior", "anterior und inferior"]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "fossa-iliaca"
+latein = "Fossa iliaca"
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "flaeche"
+anker = [{ merkmal = "Iliac fossa" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "facies-auricularis"
+latein = "Facies auricularis"
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "flaeche"
+anker = [{ merkmal = "Auricular surface of ilium" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "tuberositas-iliaca"
+latein = "Tuberositas iliaca"
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "flaeche"
+anker = [{ merkmal = "Iliac tuberosity" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-arcuata"
+latein = "Linea arcuata"
+knochen = "os-coxae-r"
+teil = "os-ilium"
+form = "linie"
+anker = [{ merkmal = "Arcuate line of ilium" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "tuber-ischiadicum"
+latein = "Tuber ischiadicum"
+deutsch = "Sitzbeinhöcker"
+deutsch_quelle = "zusammenfassung"
+knochen = "os-coxae-r"
+teil = "os-ischii"
+form = "punkt"
+anker = [{ merkmal = "Ischial tuberosity" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "spina-ischiadica"
+latein = "Spina ischiadica"
+knochen = "os-coxae-r"
+teil = "os-ischii"
+form = "punkt"
+anker = [{ merkmal = "Ischial spine" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "incisura-ischiadica-major"
+latein = "Incisura ischiadica major"
+knochen = "os-coxae-r"
+teil = "os-ischii"
+form = "linie"
+anker = [{ merkmal = "Greater sciatic notch" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "incisura-ischiadica-minor"
+latein = "Incisura ischiadica minor"
+beleg = "Incisura ischiadica major + minor"
+knochen = "os-coxae-r"
+teil = "os-ischii"
+form = "linie"
+anker = [{ merkmal = "Lesser sciatic notch" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "corpus-ossis-ischii"
+latein = "Corpus ossis ischii"
+beleg = "Corpus + Ramus ossis ischii"
+knochen = "os-coxae-r"
+teil = "os-ischii"
+form = "flaeche"
+anker = [{ merkmal = "Body of ischium" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "ramus-ossis-ischii"
+latein = "Ramus ossis ischii"
+knochen = "os-coxae-r"
+teil = "os-ischii"
+form = "linie"
+anker = [{ merkmal = "Ramus of ischium" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "tuberculum-pubicum"
+latein = "Tuberculum pubicum"
+knochen = "os-coxae-r"
+teil = "os-pubis"
+form = "punkt"
+anker = [{ merkmal = "Pubic tubercle" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "pecten-ossis-pubis"
+latein = "Pecten ossis pubis"
+knochen = "os-coxae-r"
+teil = "os-pubis"
+form = "linie"
+anker = [{ merkmal = "Pecten pubis" }]
+tabellenbegriffe = ["Pecten ossis pubis", "Pecten"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "ramus-superior-ossis-pubis"
+latein = "Ramus superior ossis pubis"
+knochen = "os-coxae-r"
+teil = "os-pubis"
+form = "linie"
+anker = [{ merkmal = "Superior pubic ramus" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "ramus-inferior-ossis-pubis"
+latein = "Ramus inferior ossis pubis"
+knochen = "os-coxae-r"
+teil = "os-pubis"
+form = "linie"
+anker = [{ merkmal = "Inferior pubic ramus" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "facies-symphysialis"
+latein = "Facies symphysialis"
+knochen = "os-coxae-r"
+teil = "os-pubis"
+form = "flaeche"
+anker = [{ merkmal = "Symphysial surface of pubis" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "acetabulum"
+latein = "Acetabulum"
+deutsch = "Hüftpfanne"
+deutsch_quelle = "zusammenfassung"
+knochen = "os-coxae-r"
+form = "flaeche"
+anker = [{ merkmal = "Acetabulum" }]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "facies-lunata"
+latein = "Facies lunata"
+knochen = "os-coxae-r"
+form = "flaeche"
+anker = [{ merkmal = "Lunate surface" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "fossa-acetabuli"
+latein = "Fossa acetabuli"
+knochen = "os-coxae-r"
+form = "flaeche"
+anker = [{ merkmal = "Acetabular fossa" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "incisura-acetabuli"
+latein = "Incisura acetabuli"
+knochen = "os-coxae-r"
+form = "linie"
+anker = [{ merkmal = "Acetabular notch" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "limbus-acetabuli"
+latein = "Limbus acetabuli"
+deutsch = "knöcherner Pfannenrand"
+deutsch_quelle = "zusammenfassung"
+knochen = "os-coxae-r"
+form = "linie"
+anker = [{ merkmal = "Acetabular margin" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "foramen-obturatum"
+latein = "Foramen obturatum"
+knochen = "os-coxae-r"
+form = "flaeche"
+anker = [{ merkmal = "Obturator foramen" }]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "caput-femoris"
+latein = "Caput femoris"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ merkmal = "Head of femur" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "fovea-capitis"
+latein = "Fovea capitis"
+knochen = "femur-r"
+form = "punkt"
+anker = [{ merkmal = "Fovea for ligament of head of femur" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "collum-femoris"
+latein = "Collum femoris"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ merkmal = "Neck of femur" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "trochanter-major"
+latein = "Trochanter major"
+knochen = "femur-r"
+form = "punkt"
+anker = [{ merkmal = "Greater trochanter" }]
+tastbar = true
+tastbar_beleg = "**Tastbare Knochenpunkte** als Markierungen: Knochenvorsprünge, Randkonturen und Flächen, die nicht von Weichteilen verdeckt sind (z. B. Trochanter major, Crista iliaca, Facies medialis tibiae)"
+status = "ungeprüft"
+
+[[punkt]]
+id = "trochanter-major-spitze"
+latein = "Trochanter major, Spitze"
+knochen = "femur-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "femur-r", richtung = "oben", nahe = "Greater trochanter", nahe_mm = 30 }]
+femur_tabelle = "Trochanter major, Spitze"
+status = "ungeprüft"
+
+[[punkt]]
+id = "trochanter-major-laterale-flaeche"
+latein = "Trochanter major, laterale Fläche"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ regel = "extrem", knochen = "femur-r", richtung = "rechts", nahe = "Greater trochanter", nahe_mm = 30 }]
+femur_tabelle = "Trochanter major, laterale Fläche"
+status = "ungeprüft"
+
+[[punkt]]
+id = "fossa-trochanterica"
+latein = "Fossa trochanterica"
+knochen = "femur-r"
+form = "punkt"
+anker = [{ merkmal = "Trochanteric fossa" }]
+femur_tabelle = "Fossa trochanterica"
+status = "ungeprüft"
+
+[[punkt]]
+id = "trochanter-minor"
+latein = "Trochanter minor"
+knochen = "femur-r"
+form = "punkt"
+anker = [{ merkmal = "Lesser trochanter" }]
+femur_tabelle = "Trochanter minor"
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-intertrochanterica"
+latein = "Linea intertrochanterica"
+knochen = "femur-r"
+form = "linie"
+anker = [{ merkmal = "Intertrochanteric line" }]
+femur_tabelle = "Linea intertrochanterica (ventral)"
+status = "ungeprüft"
+
+[[punkt]]
+id = "crista-intertrochanterica"
+latein = "Crista intertrochanterica"
+knochen = "femur-r"
+form = "linie"
+anker = [{ merkmal = "Intertrochanteric crest" }]
+femur_tabelle = "Crista intertrochanterica (dorsal)"
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-pectinea"
+latein = "Linea pectinea"
+knochen = "femur-r"
+form = "linie"
+anker = [{ merkmal = "Pectineal line of femur" }]
+femur_tabelle = "Linea pectinea"
+status = "ungeprüft"
+
+[[punkt]]
+id = "tuberositas-glutea"
+latein = "Tuberositas glutea"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ merkmal = "Gluteal tuberosity" }]
+femur_tabelle = "Tuberositas glutea"
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-aspera"
+latein = "Linea aspera"
+knochen = "femur-r"
+form = "linie"
+anker = [{ merkmal = "Linea aspera" }]
+# Adductor magnus (tiefer Teil) steht in der Tabelle nur als „Labium mediale, ganze Länge“
+tabellenbegriffe = ["Linea aspera", "Labium mediale", "Labium laterale"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-aspera-labium-mediale"
+latein = "Linea aspera, Labium mediale"
+knochen = "femur-r"
+form = "linie"
+anker = [{ merkmal = "Medial lip of linea apera" }]
+femur_tabelle = "Linea aspera, Labium mediale"
+status = "ungeprüft"
+
+[[punkt]]
+id = "linea-aspera-labium-laterale"
+latein = "Linea aspera, Labium laterale"
+knochen = "femur-r"
+form = "linie"
+anker = [{ merkmal = "Lateral lip of linea apera" }]
+femur_tabelle = "Linea aspera, Labium laterale"
+status = "ungeprüft"
+
+[[punkt]]
+id = "vorderseite-femurschaft"
+latein = "Vorderseite Femurschaft"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ regel = "extrem", knochen = "femur-r", richtung = "vorne", box = { y = [0.40, 0.60] } }]
+femur_tabelle = "Vorderseite Femurschaft"
+status = "ungeprüft"
+
+[[punkt]]
+id = "condylus-medialis-femoris"
+latein = "Condylus medialis femoris"
+beleg = "Condylus medialis + lateralis, Epicondylus medialis + lateralis"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ merkmal = "Medial condyle of femur" }]
+tabellenbegriffe = ["Condylus medialis femoris"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "condylus-lateralis-femoris"
+latein = "Condylus lateralis femoris"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ merkmal = "Lateral condyle of femur" }]
+femur_tabelle = "Condylus lateralis"
+status = "ungeprüft"
+
+[[punkt]]
+id = "epicondylus-medialis"
+latein = "Epicondylus medialis"
+knochen = "femur-r"
+form = "punkt"
+anker = [{ merkmal = "Medial epicondyle of femur" }]
+femur_tabelle = "Epicondylus medialis"
+status = "ungeprüft"
+
+[[punkt]]
+id = "epicondylus-lateralis"
+latein = "Epicondylus lateralis"
+knochen = "femur-r"
+form = "punkt"
+anker = [{ merkmal = "Lateral epicondyle of femur" }]
+femur_tabelle = "Epicondylus lateralis"
+status = "ungeprüft"
+
+[[punkt]]
+id = "facies-patellaris"
+latein = "Facies patellaris"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ merkmal = "Patellar surface of femur" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "fossa-intercondylaris"
+latein = "Fossa intercondylaris"
+knochen = "femur-r"
+form = "flaeche"
+anker = [{ merkmal = "Intercondylar fossa" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "facies-articularis-patellae"
+latein = "Facies articularis patellae"
+knochen = "patella-r"
+form = "flaeche"
+anker = [{ regel = "extrem", knochen = "patella-r", richtung = "hinten", box = { x = [0.30, 0.70], y = [0.35, 0.65] } }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "condylus-medialis-tibiae"
+latein = "Condylus medialis tibiae"
+knochen = "tibia-r"
+form = "flaeche"
+anker = [{ merkmal = "Medial condyle of tibia" }]
+# Skript: „Pes anserinus superficialis … = gemeinsamer Ansatz am Condylus medialis tibiae“
+tabellenbegriffe = ["Condylus medialis tibiae", "Pes anserinus superficialis"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "condylus-lateralis-tibiae"
+latein = "Condylus lateralis tibiae"
+knochen = "tibia-r"
+form = "flaeche"
+anker = [{ merkmal = "Lateral condyle of tibia" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "area-intercondylaris-anterior"
+latein = "Area intercondylaris anterior"
+knochen = "tibia-r"
+form = "flaeche"
+anker = [{ merkmal = "Anterior intercondylar area" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "area-intercondylaris-posterior"
+latein = "Area intercondylaris posterior"
+beleg = "Area intercondylaris anterior + posterior"
+knochen = "tibia-r"
+form = "flaeche"
+anker = [{ merkmal = "Posterior intercondylar area" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "eminentia-intercondylaris"
+latein = "Eminentia intercondylaris"
+knochen = "tibia-r"
+form = "punkt"
+anker = [{ merkmal = "Intercondylar eminence" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "tuberositas-tibiae"
+latein = "Tuberositas tibiae"
+knochen = "tibia-r"
+form = "punkt"
+anker = [{ merkmal = "Tibial tuberosity" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "facies-medialis-tibiae"
+latein = "Facies medialis tibiae"
+knochen = "tibia-r"
+form = "flaeche"
+anker = [{ merkmal = "Medial surface of tibia" }]
+tabellenbegriffe = ["Facies medialis tibiae"]
+tastbar = true
+tastbar_beleg = "**Tastbare Knochenpunkte** als Markierungen: Knochenvorsprünge, Randkonturen und Flächen, die nicht von Weichteilen verdeckt sind (z. B. Trochanter major, Crista iliaca, Facies medialis tibiae)"
+status = "ungeprüft"
+
+[[punkt]]
+id = "margo-anterior-tibiae"
+latein = "Margo anterior tibiae"
+beleg = "Facies medialis (tastbar), Margo anterior\\*, Malleolus medialis"
+knochen = "tibia-r"
+form = "linie"
+anker = [{ merkmal = "Anterior border of tibia" }]
+tabellenbegriffe = ["Margo anterior tibiae"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "malleolus-medialis"
+latein = "Malleolus medialis"
+knochen = "tibia-r"
+form = "punkt"
+anker = [{ merkmal = "Medial malleolus" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "facies-articularis-inferior"
+latein = "Facies articularis inferior"
+knochen = "tibia-r"
+form = "flaeche"
+anker = [{ merkmal = "Inferior articular surface of tibia" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "caput-fibulae"
+latein = "Caput fibulae"
+knochen = "fibula-r"
+form = "punkt"
+anker = [{ merkmal = "Head of fibula" }]
+tabellenbegriffe = ["Caput fibulae", "Fibula (Caput"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "collum-fibulae"
+latein = "Collum fibulae"
+knochen = "fibula-r"
+form = "flaeche"
+anker = [{ merkmal = "Neck of fibula" }]
+tabellenbegriffe = ["Collum fibulae", "Caput, Collum"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "corpus-fibulae"
+latein = "Corpus fibulae"
+beleg = "Caput fibulae\\*, Collum fibulae\\*, Corpus\\*, Malleolus lateralis"
+knochen = "fibula-r"
+form = "flaeche"
+anker = [{ merkmal = "Body of fibula" }]
+tabellenbegriffe = ["Facies lateralis fibulae", "Facies medialis, mittleres Drittel", "Caput, Facies medialis", "Fibula-Rückseite", "Tibia + Fibula", "distalen Fibula"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "malleolus-lateralis"
+latein = "Malleolus lateralis"
+knochen = "fibula-r"
+form = "punkt"
+anker = [{ merkmal = "Lateral malleolus" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "trochlea-tali"
+latein = "Trochlea tali"
+knochen = "talus-r"
+form = "flaeche"
+anker = [{ merkmal = "Trochlea of talus" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "tuber-calcanei"
+latein = "Tuber calcanei"
+knochen = "calcaneus-r"
+form = "punkt"
+anker = [{ merkmal = "Calcaneal tuberosity" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "sustentaculum-tali"
+latein = "Sustentaculum tali"
+knochen = "calcaneus-r"
+form = "punkt"
+anker = [{ merkmal = "Sustentaculum tali" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "tuberositas-ossis-navicularis"
+latein = "Tuberositas ossis navicularis"
+knochen = "os-naviculare-r"
+form = "punkt"
+anker = [{ merkmal = "Tuberosity of navicular bone" }]
+status = "ungeprüft"
+
+[[punkt]]
+id = "basis-ossis-metatarsi-1"
+latein = "Basis ossis metatarsi I"
+aliase = ["Basis Os metatarsi I", "Basis MT I"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-1-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-1-r", richtung = "oben", box = { z = [0.00, 0.20] } }]
+tabellenbegriffe = ["Basis Os metatarsi I"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "corpus-ossis-metatarsi-1"
+latein = "Corpus ossis metatarsi I"
+aliase = ["Corpus MT I"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-1-r"
+form = "flaeche"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-1-r", richtung = "oben", box = { z = [0.40, 0.60] } }]
+tabellenbegriffe = ["MT I–V"]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "caput-ossis-metatarsi-1"
+latein = "Caput ossis metatarsi I"
+aliase = ["Caput metatarsi I", "Caput MT I"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-1-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-1-r", richtung = "oben", box = { z = [0.80, 1.00] } }]
+tabellenbegriffe = []
+status = "ungeprüft"
+
+[[punkt]]
+id = "basis-ossis-metatarsi-2"
+latein = "Basis ossis metatarsi II"
+aliase = ["Basis Os metatarsi II", "Basis MT II"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-2-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-2-r", richtung = "oben", box = { z = [0.00, 0.20] } }]
+tabellenbegriffe = ["Basen Ossa metatarsi II–IV", "Basen MT II–IV"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "corpus-ossis-metatarsi-2"
+latein = "Corpus ossis metatarsi II"
+aliase = ["Corpus MT II"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-2-r"
+form = "flaeche"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-2-r", richtung = "oben", box = { z = [0.40, 0.60] } }]
+tabellenbegriffe = ["MT I–V"]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "caput-ossis-metatarsi-2"
+latein = "Caput ossis metatarsi II"
+aliase = ["Caput metatarsi II", "Caput MT II"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-2-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-2-r", richtung = "oben", box = { z = [0.80, 1.00] } }]
+tabellenbegriffe = []
+status = "ungeprüft"
+
+[[punkt]]
+id = "basis-ossis-metatarsi-3"
+latein = "Basis ossis metatarsi III"
+aliase = ["Basis Os metatarsi III", "Basis MT III"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-3-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-3-r", richtung = "oben", box = { z = [0.00, 0.20] } }]
+tabellenbegriffe = ["Basen Ossa metatarsi II–IV", "Basen MT II–IV"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "corpus-ossis-metatarsi-3"
+latein = "Corpus ossis metatarsi III"
+aliase = ["Corpus MT III"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-3-r"
+form = "flaeche"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-3-r", richtung = "oben", box = { z = [0.40, 0.60] } }]
+tabellenbegriffe = ["MT III–V, mediale Seite", "MT I–V"]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "caput-ossis-metatarsi-3"
+latein = "Caput ossis metatarsi III"
+aliase = ["Caput metatarsi III", "Caput MT III"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-3-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-3-r", richtung = "oben", box = { z = [0.80, 1.00] } }]
+tabellenbegriffe = []
+status = "ungeprüft"
+
+[[punkt]]
+id = "basis-ossis-metatarsi-4"
+latein = "Basis ossis metatarsi IV"
+aliase = ["Basis Os metatarsi IV", "Basis MT IV"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-4-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-4-r", richtung = "oben", box = { z = [0.00, 0.20] } }]
+tabellenbegriffe = ["Basen Ossa metatarsi II–IV", "Basen MT II–IV"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "corpus-ossis-metatarsi-4"
+latein = "Corpus ossis metatarsi IV"
+aliase = ["Corpus MT IV"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-4-r"
+form = "flaeche"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-4-r", richtung = "oben", box = { z = [0.40, 0.60] } }]
+tabellenbegriffe = ["MT III–V, mediale Seite", "MT I–V"]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "caput-ossis-metatarsi-4"
+latein = "Caput ossis metatarsi IV"
+aliase = ["Caput metatarsi IV", "Caput MT IV"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-4-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-4-r", richtung = "oben", box = { z = [0.80, 1.00] } }]
+tabellenbegriffe = []
+status = "ungeprüft"
+
+[[punkt]]
+id = "basis-ossis-metatarsi-5"
+latein = "Basis ossis metatarsi V"
+aliase = ["Basis Os metatarsi V", "Basis MT V"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-5-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-5-r", richtung = "oben", box = { z = [0.00, 0.20] } }]
+tabellenbegriffe = ["Basis Os metatarsi V", "Basis MT V"]
+status = "ungeprüft"
+
+[[punkt]]
+id = "corpus-ossis-metatarsi-5"
+latein = "Corpus ossis metatarsi V"
+aliase = ["Corpus MT V"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-5-r"
+form = "flaeche"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-5-r", richtung = "oben", box = { z = [0.40, 0.60] } }]
+tabellenbegriffe = ["MT III–V, mediale Seite", "MT I–V", "lateraler Rand MT V"]
+bezug_text = true
+status = "ungeprüft"
+
+[[punkt]]
+id = "caput-ossis-metatarsi-5"
+latein = "Caput ossis metatarsi V"
+aliase = ["Caput metatarsi V", "Caput MT V"]
+beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+knochen = "os-metatarsi-5-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-5-r", richtung = "oben", box = { z = [0.80, 1.00] } }]
+tabellenbegriffe = []
+status = "ungeprüft"
+
+[[punkt]]
+id = "tuberositas-ossis-metatarsi-5"
+latein = "Tuberositas ossis metatarsi V"
+knochen = "os-metatarsi-5-r"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "os-metatarsi-5-r", richtung = "rechts", box = { z = [0.00, 0.30] } }]
+status = "ungeprüft"
+
+# ================================================================ Gelenke (35)
+
+[[gelenk]]
+id = "hueftgelenk"
+latein = "Art. coxae"
+deutsch = "Hüftgelenk"
+seiten = [["os-coxae-r"], ["femur-r"]]
+quellen = ["doccheck-hueftgelenk"]
+
+[[gelenk]]
+id = "kniegelenk"
+latein = "Art. genus"
+deutsch = "Kniegelenk"
+seiten = [["femur-r"], ["tibia-r", "patella-r"]]
+quellen = ["doccheck-kniegelenk"]
+
+[[gelenk]]
+id = "art-tibiofibularis"
+latein = "Art. tibiofibularis"
+seiten = [["tibia-r"], ["fibula-r"]]
+quellen = ["doccheck-tibiofibularis"]
+
+[[gelenk]]
+id = "syndesmosis-tibiofibularis"
+latein = "Syndesmosis tibiofibularis"
+seiten = [["tibia-r"], ["fibula-r"]]
+quellen = ["doccheck-tibiofibularis"]
+
+[[gelenk]]
+id = "osg"
+latein = "Art. talocruralis"
+deutsch = "Oberes Sprunggelenk"
+seiten = [["tibia-r", "fibula-r"], ["talus-r"]]
+quellen = ["doccheck-talocruralis"]
+
+[[gelenk]]
+id = "usg-hinten"
+latein = "Art. subtalaris"
+deutsch = "Unteres Sprunggelenk, hinterer Teil"
+seiten = [["talus-r"], ["calcaneus-r"]]
+quellen = ["doccheck-subtalaris"]
+
+[[gelenk]]
+id = "usg-vorne"
+latein = "Art. talocalcaneonavicularis"
+deutsch = "Unteres Sprunggelenk, vorderer Teil"
+seiten = [["talus-r"], ["calcaneus-r", "os-naviculare-r"]]
+quellen = ["doccheck-talocalcaneonavicularis"]
+
+[[gelenk]]
+id = "chopart-talonavicularis"
+latein = "Art. talonavicularis"
+deutsch = "Chopart-Gelenklinie"
+seiten = [["talus-r"], ["os-naviculare-r"]]
+quellen = ["doccheck-chopart"]
+
+[[gelenk]]
+id = "chopart-calcaneocuboidea"
+latein = "Art. calcaneocuboidea"
+deutsch = "Chopart-Gelenklinie"
+seiten = [["calcaneus-r"], ["os-cuboideum-r"]]
+quellen = ["doccheck-chopart"]
+
+[[gelenk]]
+id = "lisfranc-medial"
+latein = "Artt. tarsometatarsales"
+deutsch = "Lisfranc-Gelenklinie"
+seiten = [["os-cuneiforme-mediale-r"], ["os-metatarsi-1-r"]]
+quellen = ["doccheck-tarsometatarsalis"]
+
+# Skript: „Os cuneiforme intermedium und laterale mit Os metatarsi II und III“, paarweise gelesen.
+# Als Gruppe gelesen hieße es, das mittlere Keilbein artikuliere auch mit MT III; das stimmt nicht.
+[[gelenk]]
+id = "lisfranc-mitte-intermedium"
+latein = "Artt. tarsometatarsales"
+deutsch = "Lisfranc-Gelenklinie"
+seiten = [["os-cuneiforme-intermedium-r"], ["os-metatarsi-2-r"]]
+quellen = ["doccheck-tarsometatarsalis"]
+
+[[gelenk]]
+id = "lisfranc-mitte-laterale"
+latein = "Artt. tarsometatarsales"
+deutsch = "Lisfranc-Gelenklinie"
+seiten = [["os-cuneiforme-laterale-r"], ["os-metatarsi-3-r"]]
+quellen = ["doccheck-tarsometatarsalis"]
+
+[[gelenk]]
+id = "lisfranc-lateral"
+latein = "Artt. tarsometatarsales"
+deutsch = "Lisfranc-Gelenklinie"
+seiten = [["os-cuboideum-r"], ["os-metatarsi-4-r", "os-metatarsi-5-r"]]
+quellen = ["doccheck-tarsometatarsalis"]
+
+[[gelenk]]
+id = "zehengrundgelenk-1"
+deutsch = "Großzehengrundgelenk"
+seiten = [["os-metatarsi-1-r"], ["phalanx-proximalis-1-r", "ossa-sesamoidea-r"]]
+quellen = ["doccheck-grosszehengrundgelenk"]
+
+[[gelenk]]
+id = "zehengrundgelenk-2"
+deutsch = "Zehengrundgelenk II"
+seiten = [["os-metatarsi-2-r"], ["phalanx-proximalis-2-r"]]
+quellen = ["doccheck-metatarsophalangealis"]
+
+[[gelenk]]
+id = "zehengrundgelenk-3"
+deutsch = "Zehengrundgelenk III"
+seiten = [["os-metatarsi-3-r"], ["phalanx-proximalis-3-r"]]
+quellen = ["doccheck-metatarsophalangealis"]
+
+[[gelenk]]
+id = "zehengrundgelenk-4"
+deutsch = "Zehengrundgelenk IV"
+seiten = [["os-metatarsi-4-r"], ["phalanx-proximalis-4-r"]]
+quellen = ["doccheck-metatarsophalangealis"]
+
+[[gelenk]]
+id = "zehengrundgelenk-5"
+deutsch = "Zehengrundgelenk V"
+seiten = [["os-metatarsi-5-r"], ["phalanx-proximalis-5-r"]]
+quellen = ["doccheck-metatarsophalangealis"]
+
+[[gelenk]]
+id = "zehenmittelgelenk-2"
+deutsch = "Zehenmittelgelenk II"
+seiten = [["phalanx-proximalis-2-r"], ["phalanx-media-2-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "zehenmittelgelenk-3"
+deutsch = "Zehenmittelgelenk III"
+seiten = [["phalanx-proximalis-3-r"], ["phalanx-media-3-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "zehenmittelgelenk-4"
+deutsch = "Zehenmittelgelenk IV"
+seiten = [["phalanx-proximalis-4-r"], ["phalanx-media-4-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "zehenmittelgelenk-5"
+deutsch = "Zehenmittelgelenk V"
+seiten = [["phalanx-proximalis-5-r"], ["phalanx-media-5-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "zehenendgelenk-1"
+deutsch = "Zehenendgelenk I"
+seiten = [["phalanx-proximalis-1-r"], ["phalanx-distalis-1-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "zehenendgelenk-2"
+deutsch = "Zehenendgelenk II"
+seiten = [["phalanx-media-2-r"], ["phalanx-distalis-2-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "zehenendgelenk-3"
+deutsch = "Zehenendgelenk III"
+seiten = [["phalanx-media-3-r"], ["phalanx-distalis-3-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "zehenendgelenk-4"
+deutsch = "Zehenendgelenk IV"
+seiten = [["phalanx-media-4-r"], ["phalanx-distalis-4-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "zehenendgelenk-5"
+deutsch = "Zehenendgelenk V"
+seiten = [["phalanx-media-5-r"], ["phalanx-distalis-5-r"]]
+quellen = ["doccheck-zehengelenk"]
+
+[[gelenk]]
+id = "art-sacrococcygea"
+latein = "Art. sacrococcygea"
+seiten = [["os-sacrum"], ["os-coccygis"]]
+quellen = ["doccheck-coccyx"]
+
+[[gelenk]]
+id = "zwischenwirbel-th12-l1"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th12"], ["vertebra-l1"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-l1-l2"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-l1"], ["vertebra-l2"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-l2-l3"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-l2"], ["vertebra-l3"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-l3-l4"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-l3"], ["vertebra-l4"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-l4-l5"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-l4"], ["vertebra-l5"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-l5-s1"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-l5"], ["os-sacrum"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "isg"
+latein = "Art. sacroiliaca"
+deutsch = "ISG"
+seiten = [["os-sacrum"], ["os-coxae-r", "os-coxae-l"]]
+quellen = ["zusammenfassung"]
+
+[[gelenk]]
+id = "symphyse"
+deutsch = "Symphyse"
+seiten = [["os-coxae-r"], ["os-coxae-l"]]
+quellen = ["zusammenfassung"]

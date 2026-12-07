@@ -1,0 +1,122 @@
+"""Baut app/data/strukturen.json aus content/knochen.toml und prüft alles gegen die Zusammenfassung.
+
+    .venv/bin/python -I pipeline/build_inhalte.py --anker build/anker.json --aus app/data/strukturen.json [--alle]
+
+Bricht bei jedem Verstoß ab und schreibt dann nichts. Jeder Lauf schreibt zum Gegenlesen
+`bezuege.txt` (Muskelbezüge je Knochenpunkt) und `namen.txt` (Namen und ihre Belege) in den
+Berichtsordner (Vorgabe: build/). `--alle` nimmt auch ungeprüfte Punkte auf: nur für die
+Prüfbilder, nie für app/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket liegt eine Ebene höher
+    sys.path.insert(0, str(WURZEL))
+
+from pipeline.inhalte import (  # noqa: E402
+    Inhalte,
+    baue_strukturen,
+    deutsch_beleg,
+    lade_inhalte,
+    latein_beleg,
+    muskelbezuege,
+    pruefe,
+    tabellenbegriffe,
+)
+from pipeline.zusammenfassung import Zusammenfassung  # noqa: E402
+
+
+def bezuege_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
+    zeilen = [
+        "# Muskelbezüge der Knochenpunkte, gefunden in den Tabellen von Abschnitt 3. Von Hand gegenlesen.",
+        "# Begriffe: wonach gesucht wurde. Femur-Tabelle: diese Zeile steht stattdessen auf der Karte.",
+        "",
+    ]
+    for p in inhalte.punkte:
+        zeilen.append(f"{p.id}  ({p.latein})")
+        begriffe = tabellenbegriffe(p)
+        zeilen.append("  Begriffe: " + (" | ".join(begriffe) if begriffe else "keine"))
+        if p.femur_tabelle:
+            zeilen.append(f"  Femur-Tabelle: {p.femur_tabelle} → steht auf der Karte")
+        bezuege = muskelbezuege(p, zf)
+        for b in bezuege:
+            zeilen.append(f"  {b.art}  {b.muskel}  ←  {b.text}")
+        if not bezuege:
+            zeilen.append("  (kein Muskel)")
+        zeilen.append("")
+    return "\n".join(zeilen)
+
+
+def namen_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
+    knochen = {k.id: k for k in inhalte.knochen}
+    zeilen = ["# Namen und wo sie belegt sind. Von Hand gegenlesen.", ""]
+    for art, eintraege in (("Knochen", inhalte.knochen), ("Teil", inhalte.teile), ("Punkt", inhalte.punkte)):
+        for e in eintraege:
+            zeilen.append(f"{art}  {e.id}")
+            zeilen.append(f"  Latein: {e.latein}  ←  {latein_beleg(e, zf) or 'FEHLT'}")
+            if e.deutsch:
+                zeilen.append(f"  Deutsch: {e.deutsch}  ←  {deutsch_beleg(e, zf) or 'FEHLT'}")
+            if e.aliase:
+                zeilen.append(f"  Suchbegriffe: {' | '.join(e.aliase)}")
+    for g in inhalte.gelenke:
+        seiten = " ↔ ".join(", ".join(knochen[i].latein if i in knochen else i for i in s) for s in g.seiten)
+        name = " / ".join(n for n in (g.deutsch, g.latein) if n)
+        zeilen.append(f"Gelenk  {g.id}: {name}")
+        zeilen.append(f"  {seiten}  ←  {', '.join(g.quellen)}")
+    return "\n".join(zeilen) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Baut strukturen.json und prüft die Inhalte.")
+    parser.add_argument("--anker", required=True, help="build/anker.json aus build_knochen.py")
+    parser.add_argument("--aus", default=str(WURZEL / "app" / "data" / "strukturen.json"))
+    parser.add_argument("--alle", action="store_true", help="auch ungeprüfte Punkte (nur für Prüfbilder)")
+    parser.add_argument("--bericht", default=str(WURZEL / "build"), help="Ordner für bezuege.txt und namen.txt")
+    parser.add_argument("--inhalte", default=str(WURZEL / "content" / "knochen.toml"))
+    parser.add_argument("--zusammenfassung", default=str(WURZEL / "content" / "zusammenfassung.md"))
+    args = parser.parse_args(argv)
+
+    try:
+        inhalte = lade_inhalte(args.inhalte)
+        roh = json.loads(Path(args.anker).read_text(encoding="utf-8"))
+        anker = {kennung: eintrag["anker"] for kennung, eintrag in roh.items()}
+    except (OSError, ValueError, KeyError, TypeError) as fehler:
+        print(f"Abbruch: {fehler}", file=sys.stderr)
+        return 1
+    zf = Zusammenfassung(args.zusammenfassung)
+
+    bericht = Path(args.bericht)
+    bericht.mkdir(parents=True, exist_ok=True)
+    (bericht / "bezuege.txt").write_text(bezuege_bericht(inhalte, zf), encoding="utf-8")
+    (bericht / "namen.txt").write_text(namen_bericht(inhalte, zf), encoding="utf-8")
+
+    fehler = pruefe(inhalte, zf)
+    if fehler:
+        for zeile in fehler:
+            print(zeile, file=sys.stderr)
+        print(f"Abbruch: {len(fehler)} Verstöße, nichts geschrieben.", file=sys.stderr)
+        return 1
+
+    daten = baue_strukturen(inhalte, zf, anker, alle=args.alle)
+    aus = Path(args.aus)
+    aus.parent.mkdir(parents=True, exist_ok=True)
+    aus.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    anzahl = {typ: sum(s["typ"] == typ for s in daten["strukturen"]) for typ in ("knochen", "teil", "punkt")}
+    print(
+        f"{aus}: {anzahl['knochen']} Knochen, {anzahl['teil']} von {len(inhalte.teile)} Teilen, "
+        f"{anzahl['punkt']} von {len(inhalte.punkte)} Punkten"
+        + (" (mit ungeprüften)" if args.alle else " (nur geprüfte mit Anker)")
+    )
+    print(f"Zum Gegenlesen: {bericht / 'bezuege.txt'}, {bericht / 'namen.txt'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

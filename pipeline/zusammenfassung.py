@@ -60,6 +60,18 @@ class Zusammenfassung:
         gesucht = normal(satz)
         return bool(gesucht) and gesucht in self._normal
 
+    def enthaelt_wort(self, satz: str) -> bool:
+        """Wie `enthaelt`, aber nur an Wortgrenzen („Os metatarsi I“ zählt nicht in „Os metatarsi II“)."""
+        gesucht = normal(satz)
+        if not gesucht:
+            return False
+        return re.search(rf"(?<!\w){re.escape(gesucht)}(?!\w)", self._normal) is not None
+
+    def fundstellen(self, satz: str) -> list[str]:
+        """Die Rohzeilen, in denen der Satz (normiert) steht."""
+        gesucht = normal(satz)
+        return [zeile for zeile in self._zeilen if gesucht and gesucht in normal(zeile)]
+
     def tabellen(self, ueberschrift: str) -> list[Tabelle]:
         """Alle Tabellen unter der Überschrift, bis zur nächsten gleich hohen oder höheren."""
         tabellen: list[Tabelle] = []
