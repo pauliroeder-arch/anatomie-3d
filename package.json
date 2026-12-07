@@ -1,0 +1,13 @@
+{
+  "name": "anatomie-3d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lernatlas untere Extremität: Werkzeuge für Modell und App",
+  "license": "MIT",
+  "scripts": {
+    "modell": "gltfpack -i build/knochen.glb -o app/models/knochen.glb -kn -km"
+  },
+  "devDependencies": {
+    "gltfpack": "1.3.0"
+  }
+}
