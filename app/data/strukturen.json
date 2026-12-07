@@ -1,0 +1,1725 @@
+{
+ "version": 1,
+ "quellen": {
+  "zusammenfassung": {
+   "titel": "Zusammenfassung „Anatomie-Modell: Untere Extremität“ (Claude-Dokument, Tab 1)",
+   "url": "https://claude.ai/artifact/FzneziHvJkvcM6ifkBKuCo"
+  },
+  "doccheck-coccyx": {
+   "titel": "DocCheck Flexikon: Os coccygis",
+   "url": "https://flexikon.doccheck.com/de/Coccyx"
+  },
+  "doccheck-bws": {
+   "titel": "DocCheck Flexikon: Brustwirbelsäule",
+   "url": "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule"
+  },
+  "doccheck-lws": {
+   "titel": "DocCheck Flexikon: Lendenwirbelsäule",
+   "url": "https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule"
+  },
+  "doccheck-tarsus": {
+   "titel": "DocCheck Flexikon: Tarsus (Fuß)",
+   "url": "https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen"
+  },
+  "doccheck-os-cuneiforme": {
+   "titel": "DocCheck Flexikon: Os cuneiforme",
+   "url": "https://flexikon.doccheck.com/de/Os_cuneiforme"
+  },
+  "doccheck-os-metatarsale": {
+   "titel": "DocCheck Flexikon: Os metatarsale",
+   "url": "https://flexikon.doccheck.com/de/Os_metatarsale"
+  },
+  "doccheck-phalanx": {
+   "titel": "DocCheck Flexikon: Phalanx",
+   "url": "https://flexikon.doccheck.com/de/Phalanx"
+  },
+  "doccheck-phalanx-media": {
+   "titel": "DocCheck Flexikon: Phalanx media",
+   "url": "https://flexikon.doccheck.com/de/Phalanx_media"
+  },
+  "doccheck-phalanx-distalis": {
+   "titel": "DocCheck Flexikon: Phalanx distalis",
+   "url": "https://flexikon.doccheck.com/de/Phalanx_distalis"
+  },
+  "doccheck-ossa-sesamoidea": {
+   "titel": "DocCheck Flexikon: Ossa sesamoidea pedis",
+   "url": "https://flexikon.doccheck.com/de/Ossa_sesamoidea_pedis"
+  },
+  "doccheck-hueftgelenk": {
+   "titel": "DocCheck Flexikon: Hüftgelenk",
+   "url": "https://flexikon.doccheck.com/de/Hip_joint"
+  },
+  "doccheck-kniegelenk": {
+   "titel": "DocCheck Flexikon: Kniegelenk",
+   "url": "https://flexikon.doccheck.com/de/Knee_joint"
+  },
+  "doccheck-tibiofibularis": {
+   "titel": "DocCheck Flexikon: Articulatio tibiofibularis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_tibiofibularis"
+  },
+  "doccheck-talocruralis": {
+   "titel": "DocCheck Flexikon: Articulatio talocruralis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_talocruralis"
+  },
+  "doccheck-subtalaris": {
+   "titel": "DocCheck Flexikon: Articulatio subtalaris",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_subtalaris"
+  },
+  "doccheck-talocalcaneonavicularis": {
+   "titel": "DocCheck Flexikon: Articulatio talocalcaneonavicularis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_talocalcaneonavicularis"
+  },
+  "doccheck-chopart": {
+   "titel": "DocCheck Flexikon: Chopart-Gelenklinie",
+   "url": "https://flexikon.doccheck.com/de/Chopart-Gelenklinie"
+  },
+  "doccheck-tarsometatarsalis": {
+   "titel": "DocCheck Flexikon: Articulatio tarsometatarsalis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_tarsometatarsalis"
+  },
+  "doccheck-metatarsophalangealis": {
+   "titel": "DocCheck Flexikon: Articulatio metatarsophalangealis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_metatarsophalangealis"
+  },
+  "doccheck-grosszehengrundgelenk": {
+   "titel": "DocCheck Flexikon: Großzehengrundgelenk",
+   "url": "https://flexikon.doccheck.com/de/Gro%C3%9Fzehengrundgelenk"
+  },
+  "doccheck-zehengelenk": {
+   "titel": "DocCheck Flexikon: Zehengelenk",
+   "url": "https://flexikon.doccheck.com/de/Zehengelenk"
+  },
+  "doccheck-bandscheibe": {
+   "titel": "DocCheck Flexikon: Bandscheibe",
+   "url": "https://flexikon.doccheck.com/de/Bandscheibe"
+  },
+  "doccheck-zwischenwirbelgelenk": {
+   "titel": "DocCheck Flexikon: Zwischenwirbelgelenk",
+   "url": "https://flexikon.doccheck.com/de/Zwischenwirbelgelenk"
+  }
+ },
+ "gelenke": [
+  {
+   "id": "hueftgelenk",
+   "latein": "Art. coxae",
+   "deutsch": "Hüftgelenk",
+   "seiten": [
+    [
+     "os-coxae-r"
+    ],
+    [
+     "femur-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-hueftgelenk"
+   ]
+  },
+  {
+   "id": "kniegelenk",
+   "latein": "Art. genus",
+   "deutsch": "Kniegelenk",
+   "seiten": [
+    [
+     "femur-r"
+    ],
+    [
+     "tibia-r",
+     "patella-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-kniegelenk"
+   ]
+  },
+  {
+   "id": "art-tibiofibularis",
+   "latein": "Art. tibiofibularis",
+   "deutsch": "",
+   "seiten": [
+    [
+     "tibia-r"
+    ],
+    [
+     "fibula-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-tibiofibularis"
+   ]
+  },
+  {
+   "id": "syndesmosis-tibiofibularis",
+   "latein": "Syndesmosis tibiofibularis",
+   "deutsch": "",
+   "seiten": [
+    [
+     "tibia-r"
+    ],
+    [
+     "fibula-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-tibiofibularis"
+   ]
+  },
+  {
+   "id": "osg",
+   "latein": "Art. talocruralis",
+   "deutsch": "Oberes Sprunggelenk",
+   "seiten": [
+    [
+     "tibia-r",
+     "fibula-r"
+    ],
+    [
+     "talus-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-talocruralis"
+   ]
+  },
+  {
+   "id": "usg-hinten",
+   "latein": "Art. subtalaris",
+   "deutsch": "Unteres Sprunggelenk, hinterer Teil",
+   "seiten": [
+    [
+     "talus-r"
+    ],
+    [
+     "calcaneus-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-subtalaris"
+   ]
+  },
+  {
+   "id": "usg-vorne",
+   "latein": "Art. talocalcaneonavicularis",
+   "deutsch": "Unteres Sprunggelenk, vorderer Teil",
+   "seiten": [
+    [
+     "talus-r"
+    ],
+    [
+     "calcaneus-r",
+     "os-naviculare-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-talocalcaneonavicularis"
+   ]
+  },
+  {
+   "id": "chopart-talonavicularis",
+   "latein": "Art. talonavicularis",
+   "deutsch": "Chopart-Gelenklinie",
+   "seiten": [
+    [
+     "talus-r"
+    ],
+    [
+     "os-naviculare-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-chopart"
+   ]
+  },
+  {
+   "id": "chopart-calcaneocuboidea",
+   "latein": "Art. calcaneocuboidea",
+   "deutsch": "Chopart-Gelenklinie",
+   "seiten": [
+    [
+     "calcaneus-r"
+    ],
+    [
+     "os-cuboideum-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-chopart"
+   ]
+  },
+  {
+   "id": "lisfranc-medial",
+   "latein": "Artt. tarsometatarsales",
+   "deutsch": "Lisfranc-Gelenklinie",
+   "seiten": [
+    [
+     "os-cuneiforme-mediale-r"
+    ],
+    [
+     "os-metatarsi-1-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-tarsometatarsalis"
+   ]
+  },
+  {
+   "id": "lisfranc-mitte-intermedium",
+   "latein": "Artt. tarsometatarsales",
+   "deutsch": "Lisfranc-Gelenklinie",
+   "seiten": [
+    [
+     "os-cuneiforme-intermedium-r"
+    ],
+    [
+     "os-metatarsi-2-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-tarsometatarsalis"
+   ]
+  },
+  {
+   "id": "lisfranc-mitte-laterale",
+   "latein": "Artt. tarsometatarsales",
+   "deutsch": "Lisfranc-Gelenklinie",
+   "seiten": [
+    [
+     "os-cuneiforme-laterale-r"
+    ],
+    [
+     "os-metatarsi-3-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-tarsometatarsalis"
+   ]
+  },
+  {
+   "id": "lisfranc-lateral",
+   "latein": "Artt. tarsometatarsales",
+   "deutsch": "Lisfranc-Gelenklinie",
+   "seiten": [
+    [
+     "os-cuboideum-r"
+    ],
+    [
+     "os-metatarsi-4-r",
+     "os-metatarsi-5-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-tarsometatarsalis"
+   ]
+  },
+  {
+   "id": "zehengrundgelenk-1",
+   "latein": "",
+   "deutsch": "Großzehengrundgelenk",
+   "seiten": [
+    [
+     "os-metatarsi-1-r"
+    ],
+    [
+     "phalanx-proximalis-1-r",
+     "ossa-sesamoidea-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-grosszehengrundgelenk"
+   ]
+  },
+  {
+   "id": "zehengrundgelenk-2",
+   "latein": "",
+   "deutsch": "Zehengrundgelenk II",
+   "seiten": [
+    [
+     "os-metatarsi-2-r"
+    ],
+    [
+     "phalanx-proximalis-2-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-metatarsophalangealis"
+   ]
+  },
+  {
+   "id": "zehengrundgelenk-3",
+   "latein": "",
+   "deutsch": "Zehengrundgelenk III",
+   "seiten": [
+    [
+     "os-metatarsi-3-r"
+    ],
+    [
+     "phalanx-proximalis-3-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-metatarsophalangealis"
+   ]
+  },
+  {
+   "id": "zehengrundgelenk-4",
+   "latein": "",
+   "deutsch": "Zehengrundgelenk IV",
+   "seiten": [
+    [
+     "os-metatarsi-4-r"
+    ],
+    [
+     "phalanx-proximalis-4-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-metatarsophalangealis"
+   ]
+  },
+  {
+   "id": "zehengrundgelenk-5",
+   "latein": "",
+   "deutsch": "Zehengrundgelenk V",
+   "seiten": [
+    [
+     "os-metatarsi-5-r"
+    ],
+    [
+     "phalanx-proximalis-5-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-metatarsophalangealis"
+   ]
+  },
+  {
+   "id": "zehenmittelgelenk-2",
+   "latein": "",
+   "deutsch": "Zehenmittelgelenk II",
+   "seiten": [
+    [
+     "phalanx-proximalis-2-r"
+    ],
+    [
+     "phalanx-media-2-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "zehenmittelgelenk-3",
+   "latein": "",
+   "deutsch": "Zehenmittelgelenk III",
+   "seiten": [
+    [
+     "phalanx-proximalis-3-r"
+    ],
+    [
+     "phalanx-media-3-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "zehenmittelgelenk-4",
+   "latein": "",
+   "deutsch": "Zehenmittelgelenk IV",
+   "seiten": [
+    [
+     "phalanx-proximalis-4-r"
+    ],
+    [
+     "phalanx-media-4-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "zehenmittelgelenk-5",
+   "latein": "",
+   "deutsch": "Zehenmittelgelenk V",
+   "seiten": [
+    [
+     "phalanx-proximalis-5-r"
+    ],
+    [
+     "phalanx-media-5-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "zehenendgelenk-1",
+   "latein": "",
+   "deutsch": "Zehenendgelenk I",
+   "seiten": [
+    [
+     "phalanx-proximalis-1-r"
+    ],
+    [
+     "phalanx-distalis-1-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "zehenendgelenk-2",
+   "latein": "",
+   "deutsch": "Zehenendgelenk II",
+   "seiten": [
+    [
+     "phalanx-media-2-r"
+    ],
+    [
+     "phalanx-distalis-2-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "zehenendgelenk-3",
+   "latein": "",
+   "deutsch": "Zehenendgelenk III",
+   "seiten": [
+    [
+     "phalanx-media-3-r"
+    ],
+    [
+     "phalanx-distalis-3-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "zehenendgelenk-4",
+   "latein": "",
+   "deutsch": "Zehenendgelenk IV",
+   "seiten": [
+    [
+     "phalanx-media-4-r"
+    ],
+    [
+     "phalanx-distalis-4-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "zehenendgelenk-5",
+   "latein": "",
+   "deutsch": "Zehenendgelenk V",
+   "seiten": [
+    [
+     "phalanx-media-5-r"
+    ],
+    [
+     "phalanx-distalis-5-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-zehengelenk"
+   ]
+  },
+  {
+   "id": "art-sacrococcygea",
+   "latein": "Art. sacrococcygea",
+   "deutsch": "",
+   "seiten": [
+    [
+     "os-sacrum"
+    ],
+    [
+     "os-coccygis"
+    ]
+   ],
+   "quellen": [
+    "doccheck-coccyx"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th12-l1",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th12"
+    ],
+    [
+     "vertebra-l1"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-l1-l2",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-l1"
+    ],
+    [
+     "vertebra-l2"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-l2-l3",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-l2"
+    ],
+    [
+     "vertebra-l3"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-l3-l4",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-l3"
+    ],
+    [
+     "vertebra-l4"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-l4-l5",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-l4"
+    ],
+    [
+     "vertebra-l5"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-l5-s1",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-l5"
+    ],
+    [
+     "os-sacrum"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "isg",
+   "latein": "Art. sacroiliaca",
+   "deutsch": "ISG",
+   "seiten": [
+    [
+     "os-sacrum"
+    ],
+    [
+     "os-coxae-r",
+     "os-coxae-l"
+    ]
+   ],
+   "quellen": [
+    "zusammenfassung"
+   ]
+  },
+  {
+   "id": "symphyse",
+   "latein": "",
+   "deutsch": "Symphyse",
+   "seiten": [
+    [
+     "os-coxae-r"
+    ],
+    [
+     "os-coxae-l"
+    ]
+   ],
+   "quellen": [
+    "zusammenfassung"
+   ]
+  }
+ ],
+ "strukturen": [
+  {
+   "id": "os-coxae-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os coxae",
+   "deutsch": "Hüftbein",
+   "region": "Becken",
+   "kern": [
+    "**Gelenke:** Hüftgelenk (mit Femur); ISG (mit Os sacrum); Symphyse (mit Os coxae links)",
+    "aus 3 Knochen, Wachstumsfugen schließen zwischen 14. und 16. Lebensjahr",
+    "2 Hüftbeine (Ossa coxae) + Kreuzbein (Os sacrum) bilden einen **geschlossenen Ring**: hinten ISG, vorne Symphyse (knorpelige Schambeinfuge)."
+   ],
+   "mehr": [
+    "Aufgabe: Rumpflast über ISG und Hüftgelenk auf die Beine übertragen."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-hueftgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-coxae-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os coxae",
+   "deutsch": "Hüftbein",
+   "region": "Becken",
+   "kern": [
+    "**Gelenke:** ISG (mit Os sacrum); Symphyse (mit Os coxae rechts)",
+    "aus 3 Knochen, Wachstumsfugen schließen zwischen 14. und 16. Lebensjahr",
+    "2 Hüftbeine (Ossa coxae) + Kreuzbein (Os sacrum) bilden einen **geschlossenen Ring**: hinten ISG, vorne Symphyse (knorpelige Schambeinfuge)."
+   ],
+   "mehr": [
+    "Aufgabe: Rumpflast über ISG und Hüftgelenk auf die Beine übertragen."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-sacrum",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os sacrum",
+   "deutsch": "Kreuzbein",
+   "region": "Becken",
+   "kern": [
+    "**Gelenke:** Art. sacrococcygea (mit Os coccygis); Zwischenwirbelverbindung (mit Vertebra lumbalis V); ISG (mit Os coxae rechts, Os coxae links)",
+    "2 Hüftbeine (Ossa coxae) + Kreuzbein (Os sacrum) bilden einen **geschlossenen Ring**: hinten ISG, vorne Symphyse (knorpelige Schambeinfuge).",
+    "**ISG** (Art. sacroiliaca): Amphiarthrose zwischen Facies auricularis von Os ilium und Os sacrum. Kaum beweglich."
+   ],
+   "mehr": [
+    "Aufgabe: Rumpflast über ISG und Hüftgelenk auf die Beine übertragen."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-coccyx",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-coccygis",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os coccygis",
+   "deutsch": "Steißbein",
+   "region": "Becken",
+   "kern": [
+    "nicht im Skript"
+   ],
+   "mehr": [
+    "**Gelenke:** Art. sacrococcygea (mit Os sacrum)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-coccyx"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "vertebra-th12",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica XII",
+   "deutsch": "12. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "nicht im Skript"
+   ],
+   "mehr": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis I)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "Th12"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "vertebra-l1",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra lumbalis I",
+   "deutsch": "1. Lendenwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "nicht im Skript"
+   ],
+   "mehr": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica XII, Vertebra lumbalis II)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-lws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "L1"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "vertebra-l2",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra lumbalis II",
+   "deutsch": "2. Lendenwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "nicht im Skript"
+   ],
+   "mehr": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis I, Vertebra lumbalis III)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-lws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "L2"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "vertebra-l3",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra lumbalis III",
+   "deutsch": "3. Lendenwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "nicht im Skript"
+   ],
+   "mehr": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis II, Vertebra lumbalis IV)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-lws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "L3"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "vertebra-l4",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra lumbalis IV",
+   "deutsch": "4. Lendenwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "nicht im Skript"
+   ],
+   "mehr": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis III, Vertebra lumbalis V)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-lws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "L4"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "vertebra-l5",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra lumbalis V",
+   "deutsch": "5. Lendenwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "nicht im Skript"
+   ],
+   "mehr": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis IV, Os sacrum)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-lws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "L5"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "femur-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Femur",
+   "deutsch": "Oberschenkelknochen",
+   "region": "Femur",
+   "kern": [
+    "**Gelenke:** Hüftgelenk (mit Os coxae); Kniegelenk (mit Tibia, Patella)",
+    "**CCD-Winkel** (Hals zu Schaft): Erwachsene ca. **125°** (Coxa norma), Neugeborene 140–150° (Coxa valga), unter 125° Coxa vara (z. B. Osteoporose)",
+    "**Antetorsionswinkel** (Hals zu Kondylenachse): Erwachsene ca. **12°**, Kinder 30–40°"
+   ],
+   "mehr": [
+    "Femurkondylen: unten flach (Kontakt in Extension), hinten rund (Kontakt in Flexion)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-hueftgelenk",
+    "doccheck-kniegelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "patella-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Patella",
+   "deutsch": "Kniescheibe",
+   "region": "Knie",
+   "kern": [
+    "**Gelenke:** Kniegelenk (mit Femur)",
+    "Größtes Sesambein, eingelagert in Quadricepssehne und Membrana fibrosa",
+    "Gleitet bei Beugung 5–7 cm nach distal."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-kniegelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tibia-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Tibia",
+   "deutsch": "Schienbein",
+   "region": "Unterschenkel",
+   "kern": [
+    "**Gelenke:** Kniegelenk (mit Femur); Art. tibiofibularis (mit Fibula); Syndesmosis tibiofibularis (mit Fibula); Oberes Sprunggelenk (mit Talus)",
+    "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-kniegelenk",
+    "doccheck-tibiofibularis",
+    "doccheck-talocruralis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fibula-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Fibula",
+   "deutsch": "Wadenbein",
+   "region": "Unterschenkel",
+   "kern": [
+    "**Gelenke:** Art. tibiofibularis (mit Tibia); Syndesmosis tibiofibularis (mit Tibia); Oberes Sprunggelenk (mit Talus)",
+    "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tibiofibularis",
+    "doccheck-talocruralis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "talus-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Talus",
+   "deutsch": "Sprungbein",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Oberes Sprunggelenk (mit Tibia, Fibula); Unteres Sprunggelenk, hinterer Teil (mit Calcaneus); Unteres Sprunggelenk, vorderer Teil (mit Calcaneus, Os naviculare); Chopart-Gelenklinie (mit Os naviculare)",
+    "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+    "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsus",
+    "doccheck-talocruralis",
+    "doccheck-subtalaris",
+    "doccheck-talocalcaneonavicularis",
+    "doccheck-chopart"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "calcaneus-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Calcaneus",
+   "deutsch": "Fersenbein",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Unteres Sprunggelenk, hinterer Teil (mit Talus); Unteres Sprunggelenk, vorderer Teil (mit Talus); Chopart-Gelenklinie (mit Os cuboideum)",
+    "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+    "Dorsal: zum Tuber calcanei (ca. 50 % im Stand)"
+   ],
+   "mehr": [
+    "Lateral: über Calcaneus + Os cuboideum zum Caput metatarsi V (ca. 15 %)",
+    "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsus",
+    "doccheck-subtalaris",
+    "doccheck-talocalcaneonavicularis",
+    "doccheck-chopart"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-naviculare-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os naviculare",
+   "deutsch": "Kahnbein",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Unteres Sprunggelenk, vorderer Teil (mit Talus); Chopart-Gelenklinie (mit Talus)",
+    "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+    "Medial: über Os naviculare + Os cuneiforme zum Caput metatarsi I (ca. 35 % im Stand)"
+   ],
+   "mehr": [
+    "**Pfannenband** (Lig. calcaneonaviculare plantare, vom Sustentaculum tali zum Os naviculare)",
+    "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsus",
+    "doccheck-talocalcaneonavicularis",
+    "doccheck-chopart"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-cuboideum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os cuboideum",
+   "deutsch": "Würfelbein",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Chopart-Gelenklinie (mit Calcaneus); Lisfranc-Gelenklinie (mit Os metatarsi IV, Os metatarsi V)",
+    "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen.",
+    "Lateral: über Calcaneus + Os cuboideum zum Caput metatarsi V (ca. 15 %)"
+   ],
+   "mehr": [
+    "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsus",
+    "doccheck-chopart",
+    "doccheck-tarsometatarsalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-cuneiforme-mediale-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os cuneiforme mediale",
+   "deutsch": "inneres Keilbein",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Lisfranc-Gelenklinie (mit Os metatarsi I)",
+    "**\"Steigbügel\"**: Tibialis anterior und Fibularis longus setzen beide plantar an Os cuneiforme mediale und Os metatarsi I an.",
+    "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen."
+   ],
+   "mehr": [
+    "Medial: über Os naviculare + Os cuneiforme zum Caput metatarsi I (ca. 35 % im Stand)",
+    "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-cuneiforme",
+    "doccheck-tarsometatarsalis"
+   ],
+   "suchbegriffe": [
+    "Os cuneiforme I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-cuneiforme-intermedium-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os cuneiforme intermedium",
+   "deutsch": "mittleres Keilbein",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Lisfranc-Gelenklinie (mit Os metatarsi II)",
+    "Längsgewölbe: medial stärker, höchster Punkt ist der 2. Strahl (2. Zehe, Os metatarsi II, Os cuneiforme intermedium, Os naviculare, Talus; Skript S. 75)",
+    "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-cuneiforme",
+    "doccheck-tarsometatarsalis"
+   ],
+   "suchbegriffe": [
+    "Os cuneiforme II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-cuneiforme-laterale-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os cuneiforme laterale",
+   "deutsch": "äußeres Keilbein",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Lisfranc-Gelenklinie (mit Os metatarsi III)",
+    "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-cuneiforme",
+    "doccheck-tarsometatarsalis"
+   ],
+   "suchbegriffe": [
+    "Os cuneiforme III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metatarsi-1-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metatarsi I",
+   "deutsch": "Mittelfußknochen I",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Lisfranc-Gelenklinie (mit Os cuneiforme mediale); Großzehengrundgelenk (mit Phalanx proximalis I, Ossa sesamoidea)",
+    "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+    "**\"Steigbügel\"**: Tibialis anterior und Fibularis longus setzen beide plantar an Os cuneiforme mediale und Os metatarsi I an."
+   ],
+   "mehr": [
+    "**Hallux valgus**: Os metatarsi I weicht nach medial ab, die Großzehe nach lateral."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metatarsale",
+    "doccheck-tarsometatarsalis",
+    "doccheck-grosszehengrundgelenk"
+   ],
+   "suchbegriffe": [
+    "MT I",
+    "Os metatarsale I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metatarsi-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metatarsi II",
+   "deutsch": "Mittelfußknochen II",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Lisfranc-Gelenklinie (mit Os cuneiforme intermedium); Zehengrundgelenk II (mit Phalanx proximalis II)",
+    "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+    "**Beim Gehen** trägt das **Caput metatarsi II** die Hauptlast (Skript S. 73)."
+   ],
+   "mehr": [
+    "Längsgewölbe: medial stärker, höchster Punkt ist der 2. Strahl (2. Zehe, Os metatarsi II, Os cuneiforme intermedium, Os naviculare, Talus; Skript S. 75)",
+    "**Spreizfuß (Pes transversus)**: durch Fehlbelastung (enge, hohe Schuhe). Vorfuß verbreitert, Last auf den Metatarsalköpfchen II–III, Schwielen. Häufige Folge: Hallux valgus."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metatarsale",
+    "doccheck-tarsometatarsalis",
+    "doccheck-metatarsophalangealis"
+   ],
+   "suchbegriffe": [
+    "MT II",
+    "Os metatarsale II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metatarsi-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metatarsi III",
+   "deutsch": "Mittelfußknochen III",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Lisfranc-Gelenklinie (mit Os cuneiforme laterale); Zehengrundgelenk III (mit Phalanx proximalis III)",
+    "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+    "**Spreizfuß (Pes transversus)**: durch Fehlbelastung (enge, hohe Schuhe). Vorfuß verbreitert, Last auf den Metatarsalköpfchen II–III, Schwielen. Häufige Folge: Hallux valgus."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metatarsale",
+    "doccheck-tarsometatarsalis",
+    "doccheck-metatarsophalangealis"
+   ],
+   "suchbegriffe": [
+    "MT III",
+    "Os metatarsale III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metatarsi-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metatarsi IV",
+   "deutsch": "Mittelfußknochen IV",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Lisfranc-Gelenklinie (mit Os cuboideum); Zehengrundgelenk IV (mit Phalanx proximalis IV)",
+    "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metatarsale",
+    "doccheck-tarsometatarsalis",
+    "doccheck-metatarsophalangealis"
+   ],
+   "suchbegriffe": [
+    "MT IV",
+    "Os metatarsale IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metatarsi-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metatarsi V",
+   "deutsch": "Mittelfußknochen V",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Lisfranc-Gelenklinie (mit Os cuboideum); Zehengrundgelenk V (mit Phalanx proximalis V)",
+    "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)",
+    "**Stützstrahlen**: Der Talus nimmt die Körperlast im OSG auf und verteilt sie auf 3 Strahlen."
+   ],
+   "mehr": [
+    "Lateral: über Calcaneus + Os cuboideum zum Caput metatarsi V (ca. 15 %)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metatarsale",
+    "doccheck-tarsometatarsalis",
+    "doccheck-metatarsophalangealis"
+   ],
+   "suchbegriffe": [
+    "MT V",
+    "Os metatarsale V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-1-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis I",
+   "deutsch": "Grundphalanx I",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Großzehengrundgelenk (mit Os metatarsi I); Zehenendgelenk I (mit Phalanx distalis I)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx",
+    "doccheck-grosszehengrundgelenk",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Grundglied I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis II",
+   "deutsch": "Grundphalanx II",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehengrundgelenk II (mit Os metatarsi II); Zehenmittelgelenk II (mit Phalanx media II)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx",
+    "doccheck-metatarsophalangealis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Grundglied II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis III",
+   "deutsch": "Grundphalanx III",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehengrundgelenk III (mit Os metatarsi III); Zehenmittelgelenk III (mit Phalanx media III)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx",
+    "doccheck-metatarsophalangealis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Grundglied III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis IV",
+   "deutsch": "Grundphalanx IV",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehengrundgelenk IV (mit Os metatarsi IV); Zehenmittelgelenk IV (mit Phalanx media IV)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx",
+    "doccheck-metatarsophalangealis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Grundglied IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis V",
+   "deutsch": "Grundphalanx V",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehengrundgelenk V (mit Os metatarsi V); Zehenmittelgelenk V (mit Phalanx media V)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx",
+    "doccheck-metatarsophalangealis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Grundglied V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media II",
+   "deutsch": "Mittelphalanx II",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenmittelgelenk II (mit Phalanx proximalis II); Zehenendgelenk II (mit Phalanx distalis II)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-media",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Mittelglied II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media III",
+   "deutsch": "Mittelphalanx III",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenmittelgelenk III (mit Phalanx proximalis III); Zehenendgelenk III (mit Phalanx distalis III)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-media",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Mittelglied III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media IV",
+   "deutsch": "Mittelphalanx IV",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenmittelgelenk IV (mit Phalanx proximalis IV); Zehenendgelenk IV (mit Phalanx distalis IV)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-media",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Mittelglied IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media V",
+   "deutsch": "Mittelphalanx V",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenmittelgelenk V (mit Phalanx proximalis V); Zehenendgelenk V (mit Phalanx distalis V)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-media",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Mittelglied V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-1-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis I",
+   "deutsch": "Endphalanx I",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenendgelenk I (mit Phalanx proximalis I)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-distalis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Endglied I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis II",
+   "deutsch": "Endphalanx II",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenendgelenk II (mit Phalanx media II)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-distalis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Endglied II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis III",
+   "deutsch": "Endphalanx III",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenendgelenk III (mit Phalanx media III)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-distalis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Endglied III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis IV",
+   "deutsch": "Endphalanx IV",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenendgelenk IV (mit Phalanx media IV)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-distalis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Endglied IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis V",
+   "deutsch": "Endphalanx V",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Zehenendgelenk V (mit Phalanx media V)",
+    "**Zehen**: Ossa digitorum I–V. Großzehe (Hallux): Phalanx proximalis + distalis. Zehen II–V: proximalis, media, distalis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-phalanx-distalis",
+    "doccheck-zehengelenk"
+   ],
+   "suchbegriffe": [
+    "Endglied V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "ossa-sesamoidea-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Ossa sesamoidea",
+   "deutsch": "Sesambeine",
+   "region": "Fuß",
+   "kern": [
+    "**Gelenke:** Großzehengrundgelenk (mit Os metatarsi I)"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-ossa-sesamoidea",
+    "doccheck-grosszehengrundgelenk"
+   ],
+   "suchbegriffe": [
+    "Sesambeine der Großzehe"
+   ],
+   "im_skript": true
+  }
+ ]
+}

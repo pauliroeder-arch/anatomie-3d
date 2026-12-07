@@ -1,0 +1,78 @@
+// Gemeinsame Hilfen der E2E-Tests: Seite öffnen ohne fremde Server, Bild der 3D-Ansicht auswerten.
+import { createRequire } from "node:module";
+import { readFile } from "node:fs/promises";
+
+const require = createRequire(import.meta.url);
+export const { chromium } = require("playwright");
+
+const DREI = new URL("../node_modules/three/", import.meta.url);
+const DREI_VERSION = JSON.parse(await readFile(new URL("package.json", DREI), "utf8")).version;
+const CDN = `https://cdn.jsdelivr.net/npm/three@${DREI_VERSION}/`;
+
+/** Öffnet die App. three.js kommt aus node_modules statt von jsDelivr, Google Fonts liefert leeres CSS,
+ *  jede andere fremde Adresse wird abgebrochen und in `fremde` gemerkt. `vorher(seite)` läuft vor dem Laden. */
+export async function oeffneApp(browser, url, { breite = 1280, hoehe = 800, skala = 1, vorher } = {}) {
+  const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: skala });
+  const seite = await kontext.newPage();
+  const konsolenfehler = [];
+  const fremde = [];
+  seite.on("console", (meldung) => meldung.type() === "error" && konsolenfehler.push(meldung.text()));
+  seite.on("pageerror", (fehler) => konsolenfehler.push(String(fehler)));
+  await kontext.route("**/*", async (route) => {
+    const adresse = route.request().url();
+    if (adresse.startsWith(url)) return route.continue();
+    if (adresse.startsWith(CDN)) {
+      const inhalt = await readFile(new URL(adresse.slice(CDN.length), DREI));
+      return route.fulfill({
+        status: 200,
+        contentType: "text/javascript; charset=utf-8",
+        headers: { "access-control-allow-origin": "*" },
+        body: inhalt,
+      });
+    }
+    if (adresse.startsWith("https://fonts.googleapis.com/")) {
+      return route.fulfill({ status: 200, contentType: "text/css", body: "" });
+    }
+    fremde.push(adresse);
+    return route.abort();
+  });
+  if (vorher) await vorher(seite);
+  await seite.goto(url);
+  return { kontext, seite, konsolenfehler, fremde };
+}
+
+/** Zeichnet einmal und zählt die Pixel, die sich deutlich vom Seitenhintergrund (body) unterscheiden. */
+export function bildAuswerten(seite) {
+  return seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    viewer.zeichne();
+    const gl = viewer.renderer.getContext();
+    const breite = gl.drawingBufferWidth;
+    const hoehe = gl.drawingBufferHeight;
+    const pixel = new Uint8Array(breite * hoehe * 4);
+    gl.readPixels(0, 0, breite, hoehe, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    const grund = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number);
+    let anders = 0;
+    let summeX = 0;
+    let summeY = 0;
+    for (let i = 0; i < pixel.length; i += 4) {
+      const abweichung =
+        Math.abs(pixel[i] - grund[0]) + Math.abs(pixel[i + 1] - grund[1]) + Math.abs(pixel[i + 2] - grund[2]);
+      if (abweichung > 24) {
+        anders += 1;
+        summeX += (i / 4) % breite;
+        summeY += Math.floor(i / 4 / breite);
+      }
+    }
+    const ecke = Array.from(pixel.slice(((hoehe - 3) * breite + 2) * 4, ((hoehe - 3) * breite + 2) * 4 + 3));
+    return {
+      anteil: anders / (breite * hoehe),
+      mitteX: anders ? summeX / anders / breite : 0,
+      mitteY: anders ? summeY / anders / hoehe : 0,
+      ecke,
+      grund,
+    };
+  });
+}
+
+export const nah = (a, b, toleranz = 2) => a.length === b.length && a.every((wert, i) => Math.abs(wert - b[i]) <= toleranz);

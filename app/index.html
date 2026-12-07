@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lernatlas untere Extremität</title>
+<meta name="claude:search" content="Drehbares 3D-Knochenmodell von Becken, Lendenwirbelsäule und rechtem Bein zum Lernen für die Physiotherapie-Prüfung. Knochen antippen oder suchen: Eine Karte zeigt zuerst den lateinischen, darunter den deutschen Namen, dazu Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+/* VOICE   alltäglich, ruhig.
+   IDEA    Tafel aus einem anatomischen Atlas: großes Präparat, feine Hinweislinie zum Namen, schmale Textspalte.
+   PICTURE das 3D-Modell, bildschirmfüllend.
+   COLOUR  Grund #fff / nachts #0f1217, Tinte #10131a / #e9e6df, Karmin #c1121f Markierung, Preußischblau #0b4f8a Links und Fokus, Knochen #dccfb2.
+   TYPE    Literata 600 für Namen und Titel, Literata für Text; Ausweichschrift Georgia.
+   LAYOUT  Laptop: Modell links, Spalte rechts 360 px. Handy: Suche oben, Modell, Karte als Blatt unten (höchstens 50 %). */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f1217);
+  --tinte: light-dark(#10131a, #e9e6df);
+  --leise: light-dark(#596070, #a6a298);
+  --linie: light-dark(#d9dce2, #2b313b);
+  --flaeche: light-dark(#f6f5f2, #171c24);
+  --blau: light-dark(#0b4f8a, #8fc3f5);
+  --karmin: #c1121f;
+  --schrift: "Literata", Georgia, "Times New Roman", serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--tinte);
+  font: 400 1rem/1.5 var(--schrift);
+  display: grid;
+  grid-template: "spalte" auto "buehne" minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: hidden;
+}
+[hidden] { display: none !important; }
+.spalte { grid-area: spalte; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.kopf { display: grid; gap: .375rem; padding: .5rem .75rem .625rem; border-bottom: 1px solid var(--linie); }
+h1 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+h1 span { font-weight: 400; color: var(--leise); }
+.suche { margin: 0; }
+.suche input {
+  width: 100%; height: 44px; padding: 0 .75rem;
+  font: inherit; font-size: 16px; color: var(--tinte);
+  background: var(--bg); border: 1px solid var(--linie); border-radius: 8px;
+}
+.suche input::placeholder { color: var(--leise); }
+.hinweis { margin: 0; padding: .5rem .75rem; color: var(--leise); font-size: .9rem; }
+.buehne { grid-area: buehne; position: relative; min-height: 0; min-width: 0; }
+.ansicht { position: absolute; inset: 0; }
+.ansicht canvas { display: block; width: 100%; height: 100%; }
+.lage {
+  position: absolute; left: 0; right: 0; bottom: 1rem; margin: 0; padding: 0 1rem;
+  text-align: center; color: var(--leise); font-size: .95rem; pointer-events: none;
+}
+.fehler {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+  gap: .75rem; padding: 1.5rem; text-align: center;
+}
+.fehler p { margin: 0; }
+button {
+  min-height: 44px; padding: 0 1.1rem; font: inherit; color: var(--tinte); cursor: pointer;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 8px;
+}
+button:hover { border-color: var(--leise); }
+:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 720px) {
+  body { grid-template: "buehne spalte" minmax(0, 1fr) / minmax(0, 1fr) 360px; }
+  .spalte { border-left: 1px solid var(--linie); }
+  .kopf { gap: .75rem; padding: 1.25rem 1.25rem 1rem; }
+  h1 { font-size: 1.2rem; }
+  .hinweis { padding: .75rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+<!-- importmap:anfang -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "sha384-drH6BueSlcvoXCwAqWkNJvXwu2Ax3mnGOmZnIXaomedIw+uXSP9Bf/XIUINgLUW+",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js": "sha384-T/E3B9AvPtLn5PKD7aTSFqizQcA4kHDfU0lub7u0fvM4w9BMGcSb3yI7r5LqMAMn",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js": "sha384-ZVBN/wmVxgX0mUGjFJXakzzdZrAF4g4aHfKyusbjoF0WsVXSoGpeM/qRaVnXtaFo",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js": "sha384-WH6tljjFikpYMGa2JMqlbJlM1lEMkd/Y6Sqnuog1rX87eShphltUQI5NKByEo4CP",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-NArny884Zj3HwjLRjeY1kbfLZnAHIElzho3N71FW0eMGxxBT+QuLEiSnSgpSaBXh",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/SkeletonUtils.js": "sha384-Pozn8j5+YFr3ak8Pm90ayqDrGYn/DV7vVs/YIIqzJhzeJT0LQksoS1fZQ5lfsYlw"
+  }
+}
+</script>
+<!-- importmap:ende -->
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<aside id="spalte" class="spalte">
+  <header class="kopf">
+    <h1>Lernatlas <span>untere Extremität</span></h1>
+    <form id="suchform" class="suche" role="search">
+      <label for="suche" class="nur-vorlesen">Struktur suchen</label>
+      <input id="suche" type="search" placeholder="Suchen: Latein oder Deutsch" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    </form>
+  </header>
+  <p id="hinweis" class="hinweis" role="status" hidden></p>
+  <section id="karte" class="karte" aria-label="Infokarte" hidden></section>
+</aside>
+<main id="buehne" class="buehne">
+  <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen: Becken, Lendenwirbelsäule und rechtes Bein"></div>
+  <p id="lage" class="lage" role="status" aria-live="polite">Modell wird geladen …</p>
+  <div id="fehler" class="fehler" role="alert" hidden>
+    <p>Das Modell konnte nicht geladen werden.</p>
+    <button type="button" id="neu-laden">Neu laden</button>
+  </div>
+</main>
+</body>
+</html>
