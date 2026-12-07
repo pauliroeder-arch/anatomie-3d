@@ -6,8 +6,17 @@ import numpy as np
 import pytest
 import trimesh
 
-from pipeline.build_knochen import schreibe_glb
-from pipeline.geometrie import bereinigen, glaetten, mittlere_kante, punktnormalen, stufen_fuer
+from pipeline.build_knochen import baue_anker, schreibe_glb
+from pipeline.geometrie import (
+    bereinigen,
+    extrem_punkt,
+    glaetten,
+    mittlere_kante,
+    naechster_oberflaechenpunkt,
+    punktnormalen,
+    stufen_fuer,
+)
+from pipeline.inhalte import Punkt
 from pipeline.zanatomy import weltgeometrie
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -16,6 +25,7 @@ MODELL = WURZEL / "app" / "models" / "knochen.glb"  # ausgeliefert, mit `npm run
 # Tetraeder mit nach außen zeigenden Flächen (Volumen +1/6)
 TETRA_P = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], dtype=np.float64)
 TETRA_D = np.array([[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]], dtype=np.int32)
+WUERFEL = np.array([[x, y, z] for x in (0.0, 1.0) for y in (0.0, 1.0) for z in (0.0, 1.0)])  # 8 Ecken
 
 
 def _gltf_json(pfad):
@@ -115,3 +125,54 @@ def test_modell_knoten(inhalte_roh):
     benannt = {n["name"]: n for n in knoten if "name" in n}
     assert set(benannt) == {k.id for k in inhalte_roh.knochen}
     assert all(("mesh" in n) + sum("mesh" in knoten[c] for c in n.get("children", [])) == 1 for n in benannt.values())
+
+
+def test_extrem_punkt_wuerfel():
+    assert extrem_punkt(WUERFEL, "oben")[1] == 1.0
+    assert extrem_punkt(WUERFEL, "rechts")[0] == 0.0  # rechte Körperseite liegt bei −x
+    p = extrem_punkt(WUERFEL, "vorne", box={"y": [0.0, 0.5]})
+    assert p[2] == 1.0 and p[1] == 0.0
+    assert np.allclose(extrem_punkt(WUERFEL, "oben", nahe=(np.zeros(3), 0.1)), [0, 0, 0])
+    with pytest.raises(ValueError):  # nichts in der Nähe
+        extrem_punkt(WUERFEL, "oben", nahe=(np.full(3, 5.0), 0.1))
+
+
+def test_naechster_oberflaechenpunkt():
+    p, d = np.array([[0.0, 0, 0], [1, 0, 0], [0, 1, 0]]), np.array([[0, 1, 2]])
+    # über der Fläche, jenseits einer Ecke, neben einer Kante, neben der schrägen Kante
+    for q, erwartet in [((0.2, 0.2, 1), (0.2, 0.2, 0)), ((2, -1, 0), (1, 0, 0)), ((0.5, -1, 0), (0.5, 0, 0)), ((1, 1, 0), (0.5, 0.5, 0))]:
+        punkt, abstand = naechster_oberflaechenpunkt(p, d, np.array(q, dtype=float))
+        assert np.allclose(punkt, erwartet) and abstand == pytest.approx(np.linalg.norm(np.subtract(q, erwartet)))
+    # mehrere Dreiecke: das nächste gewinnt
+    punkt, abstand = naechster_oberflaechenpunkt(TETRA_P, TETRA_D, np.ones(3))
+    assert np.allclose(punkt, [1 / 3, 1 / 3, 1 / 3]) and abstand == pytest.approx(2 / 3**0.5)
+
+
+def test_anker_zu_weit_weg(blend, inhalte_roh):
+    # Ein Merkmal mehr als 15 mm neben dem eigenen Knochen braucht eine Regel: Meldung statt Anker.
+    zanatomy = {k.id: k.zanatomy for k in inhalte_roh.knochen}
+    punkt = Punkt(id="probe", knochen=["tibia-r"], anker=[{"merkmal": "Greater trochanter"}])
+    anker, fehler = baue_anker(blend, [punkt], {"tibia-r": weltgeometrie(blend, zanatomy["tibia-r"])})
+    assert anker == {} and len(fehler) == 1 and "probe" in fehler[0] and "Regel" in fehler[0]
+
+
+def test_anker_json(inhalte_roh):
+    # Jeder Teil und Punkt hat so viele Anker wie Angaben; nach dem Einrasten liegt jeder höchstens 0,5 mm
+    # von einem seiner Knochen (geglättet, aus build/knochen.glb).
+    pfad = WURZEL / "build" / "anker.json"
+    if not pfad.exists():
+        pytest.skip("build/anker.json fehlt: erst pipeline/build_knochen.py laufen lassen")
+    anker = json.loads(pfad.read_text(encoding="utf-8"))
+    szene = trimesh.load(WURZEL / "build" / "knochen.glb")
+    eintraege = {t.id: ([t.knochen], t.anker) for t in inhalte_roh.teile} | {
+        p.id: (p.knochen, p.anker) for p in inhalte_roh.punkte
+    }
+    assert set(anker) == set(eintraege)
+    for kennung, eintrag in anker.items():
+        knochen, angaben = eintraege[kennung]
+        assert len(eintrag["anker"]) == len(eintrag["herkunft"]) == len(eintrag["roh_mm"]) == len(angaben), kennung
+        assert set(eintrag["herkunft"]) <= {"zanatomy", "regel"}, kennung
+        for q in eintrag["anker"]:
+            netze = [szene.geometry[k] for k in knochen]
+            abstand = min(naechster_oberflaechenpunkt(n.vertices, n.faces, np.array(q))[1] for n in netze)
+            assert abstand <= 0.0005, kennung

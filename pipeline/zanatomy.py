@@ -56,3 +56,35 @@ def weltgeometrie(bf: BlendFile, objektname: str) -> tuple[np.ndarray, np.ndarra
     if np.linalg.det(welt[:3, :3]) < 0:  # gespiegelt (linke Seite): Umlaufsinn umkehren
         dreiecke = np.ascontiguousarray(dreiecke[:, ::-1])
     return punkte, dreiecke
+
+
+def linienenden(
+    linie_welt: np.ndarray, punkte_lokal: np.ndarray, hooks: list[tuple[np.ndarray, np.ndarray, list[int]]]
+) -> np.ndarray:
+    """Lage der Linienpunkte in Blender-Welt. Hooks (Kraft 1, ohne Abfall) wirken wie in Blender der Reihe
+    nach: ihre Punkte stehen bei ziel_welt @ parentinv @ p_lokal, die übrigen bei linie_welt @ p_lokal."""
+    lokal = np.c_[np.asarray(punkte_lokal, dtype=np.float64), np.ones(len(punkte_lokal))]
+    zurueck = np.linalg.inv(linie_welt)
+    for ziel_welt, parentinv, indizes in hooks:
+        lokal[indizes] = lokal[indizes] @ (zurueck @ ziel_welt @ parentinv).T
+    return (lokal @ np.asarray(linie_welt).T)[:, :3]
+
+
+def merkmal_anker(bf: BlendFile, merkmal: str) -> np.ndarray | None:
+    """App-Koordinaten des anatomischen Endes (Punkt 1) der Beschriftungslinie `<merkmal>.j` (rechte Seite);
+    None, wenn es die Linie nicht gibt. Hooks nur mit voller Kraft und ohne Abfall, sonst ValueError."""
+    objekte = bf.objekte()
+    linie = objekte.get(f"{merkmal}.j")
+    if linie is None:
+        return None
+    netz = bf.mesh(linie)
+    if netz is None or len(netz.punkte) < 2:
+        raise ValueError(f"{merkmal}.j: keine Linie")
+    hooks = []
+    for hook in bf.hooks(linie):
+        if hook.kraft != 1.0 or hook.falloff != 0.0:
+            raise ValueError(f"{merkmal}.j: Hook mit Kraft {hook.kraft} und Abfall {hook.falloff} wird nicht unterstützt")
+        if hook.ziel not in objekte:
+            raise ValueError(f"{merkmal}.j: Hook-Ziel „{hook.ziel}“ fehlt")
+        hooks.append((objekte[hook.ziel].welt, hook.parentinv, hook.indizes))
+    return APP_AUS_BLENDER @ linienenden(linie.welt, netz.punkte, hooks)[1]

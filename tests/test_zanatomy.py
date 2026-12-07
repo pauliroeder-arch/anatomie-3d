@@ -1,8 +1,70 @@
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 import trimesh
 
-from pipeline.zanatomy import APP_AUS_BLENDER, faecher, weltgeometrie
+from pipeline.blendfile import Hook
+from pipeline.geometrie import extrem_punkt, naechster_oberflaechenpunkt
+from pipeline.zanatomy import APP_AUS_BLENDER, faecher, linienenden, merkmal_anker, weltgeometrie
+
+
+def T(x, y, z):
+    m = np.eye(4)
+    m[:3, 3] = [x, y, z]
+    return m
+
+
+class _Blend:
+    """Nur, was merkmal_anker braucht: eine Linie „Spitze.j“ mit einem Hook auf „Ziel“."""
+
+    def __init__(self, hook):
+        self.hook = hook
+
+    def objekte(self):
+        return {"Spitze.j": SimpleNamespace(welt=np.eye(4)), "Ziel": SimpleNamespace(welt=T(0, 0, 1))}
+
+    def mesh(self, objekt):
+        return SimpleNamespace(punkte=np.zeros((2, 3)))
+
+    def hooks(self, objekt):
+        return [self.hook]
+
+
+def test_linienenden_mit_hook():
+    # Linie steht bei x=2. Hook-Ziel stand beim Haken bei x=4 und steht jetzt bei x=5.
+    enden = linienenden(T(2, 0, 0), np.array([[0.0, 0, 0], [0.0, 0, 0]]), [(T(5, 0, 0), np.linalg.inv(T(4, 0, 0)), [1])])
+    assert np.allclose(enden, [[2, 0, 0], [1, 0, 0]])  # Punkt 0 folgt der Linie, Punkt 1 dem Ziel
+
+
+def test_anker_auf_knochen(blend):
+    p, d = weltgeometrie(blend, "Femur.r")
+    q = merkmal_anker(blend, "Greater trochanter")
+    assert naechster_oberflaechenpunkt(p, d, q)[1] < 0.010
+
+
+def test_anker_mit_hook(blend):
+    p, d = weltgeometrie(blend, "Calcaneus.r")
+    q = merkmal_anker(blend, "Sustentaculum tali")
+    assert naechster_oberflaechenpunkt(p, d, q)[1] < 0.010
+
+
+def test_merkmal_fehlt(blend):
+    assert merkmal_anker(blend, "Kein solches Merkmal") is None
+
+
+def test_merkmal_hook_nur_mit_voller_kraft():
+    # Ziel steht bei z=1 (Blender) → in der App bei y=1; Teilkraft oder Abfall würden anders rechnen: Abbruch.
+    assert np.allclose(merkmal_anker(_Blend(Hook("Ziel", np.eye(4), [1], 1.0, 0.0)), "Spitze"), [0, 1, 0])
+    for kraft, abfall in [(0.5, 0.0), (1.0, 0.2)]:
+        with pytest.raises(ValueError):
+            merkmal_anker(_Blend(Hook("Ziel", np.eye(4), [1], kraft, abfall)), "Spitze")
+
+
+def test_regel_gegen_zanatomy_mt3(blend):
+    p, d = weltgeometrie(blend, "Third metatarsal bone.r")
+    regel = extrem_punkt(p, "oben", box={"z": [0.8, 1.0]})
+    assert np.linalg.norm(regel - merkmal_anker(blend, "Head of metatarsal bone")) <= 0.015
 
 
 def test_achsen():

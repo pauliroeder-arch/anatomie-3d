@@ -977,7 +977,15 @@ id = "foramen-obturatum"
 latein = "Foramen obturatum"
 knochen = "os-coxae-r"
 form = "flaeche"
-anker = [{ merkmal = "Obturator foramen" }]
+# Z-Anatomy zeigt in die Lochmitte, 15,8 mm vom nächsten Knochen. Der Rand liegt von dort oben 23, unten 17,
+# vorne 26 und hinten 21 mm entfernt; je ein Regel-Anker pro Seite färbt mit 15 mm Radius den ganzen Rahmen.
+anker = [
+  { regel = "extrem", knochen = "os-coxae-r", richtung = "oben", nahe = "Obturator foramen", nahe_mm = 25 },
+  { regel = "extrem", knochen = "os-coxae-r", richtung = "unten", nahe = "Obturator foramen", nahe_mm = 25 },
+  { regel = "extrem", knochen = "os-coxae-r", richtung = "vorne", nahe = "Obturator foramen", nahe_mm = 25 },
+  { regel = "extrem", knochen = "os-coxae-r", richtung = "hinten", nahe = "Obturator foramen", nahe_mm = 25 },
+]
+radius_mm = 15
 bezug_text = true
 status = "ungeprüft"
 
