@@ -20,3 +20,10 @@ def blend():
     from pipeline.blendfile import BlendFile
 
     return BlendFile(pfad)
+
+
+@pytest.fixture(scope="session")
+def zf():
+    from pipeline.zusammenfassung import Zusammenfassung
+
+    return Zusammenfassung(WURZEL / "content" / "zusammenfassung.md")

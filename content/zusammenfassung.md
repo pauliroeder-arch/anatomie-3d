@@ -1,6 +1,6 @@
 # Anatomie-Modell: Untere Extremität
 
-Export des Claude-Dokuments „Anatomie-Modell: Untere Extremität (Zusammenfassung)“, Tab 1, Revision 27 vom 07.12.2026.
+Export des Claude-Dokuments „Anatomie-Modell: Untere Extremität (Zusammenfassung)“, Tab 1, Revision 29 vom 07.12.2026.
 
 ## 1. Ebenen des Modells
 
@@ -132,6 +132,51 @@ L = Längsgewölbe, Q = Quergewölbe, \* = tiefe Unterschenkelflexoren
 - **Spreizfuß (Pes transversus)**: durch Fehlbelastung (enge, hohe Schuhe). Vorfuß verbreitert, Last auf den Metatarsalköpfchen II–III, Schwielen. Häufige Folge: Hallux valgus.
 - **Hallux valgus**: Os metatarsi I weicht nach medial ab, die Großzehe nach lateral. Die Muskeln der Großzehe ziehen dadurch in eine neue Richtung und verstärken die Fehlstellung.
 - ⚠️ **Stolperstein S. 86**: Die Überschrift „Hammerzehe (Hallux valgus)“ passt nicht. **Hallux valgus** = Großzehe nach lateral (Ballenzeh). **Hammerzehe** (Digitus malleus) = Beugefehlstellung im Mittelgelenk der **Zehen II–V**. Beides tritt oft zusammen auf.
+
+### Namen und Gelenkpartner (für die 3D-App ergänzt)
+
+Die 3D-App zeigt zu jedem Knochen den deutschen Namen und seine Gelenke. Wo das Skript keinen deutschen Namen nennt, steht er hier mit Quelle (gelesen über Such-Auszüge, Links auch in Abschnitt 6).
+
+**Deutsche Namen**
+
+| Latein | Deutsch | Quelle |
+| --- | --- | --- |
+| Os coccygis | Steißbein | [DocCheck: Os coccygis](https://flexikon.doccheck.com/de/Coccyx) |
+| Vertebra thoracica | Brustwirbel | [DocCheck: Brustwirbelsäule](https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule) |
+| Vertebra lumbalis | Lendenwirbel | [DocCheck: Lendenwirbelsäule](https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule) |
+| Talus | Sprungbein | [DocCheck: Tarsus](https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen) |
+| Calcaneus | Fersenbein | [DocCheck: Tarsus](https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen) |
+| Os naviculare | Kahnbein | [DocCheck: Tarsus](https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen) |
+| Os cuboideum | Würfelbein | [DocCheck: Tarsus](https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen) |
+| Os cuneiforme mediale | inneres Keilbein | [DocCheck: Os cuneiforme](https://flexikon.doccheck.com/de/Os_cuneiforme) |
+| Os cuneiforme intermedium | mittleres Keilbein | [DocCheck: Os cuneiforme](https://flexikon.doccheck.com/de/Os_cuneiforme) |
+| Os cuneiforme laterale | äußeres Keilbein | [DocCheck: Os cuneiforme](https://flexikon.doccheck.com/de/Os_cuneiforme) |
+| Os metatarsi | Mittelfußknochen | [DocCheck: Os metatarsale](https://flexikon.doccheck.com/de/Os_metatarsale) |
+| Phalanx proximalis | Grundphalanx (Grundglied) | [DocCheck: Phalanx](https://flexikon.doccheck.com/de/Phalanx) |
+| Phalanx media | Mittelphalanx (Mittelglied) | [DocCheck: Phalanx media](https://flexikon.doccheck.com/de/Phalanx_media) |
+| Phalanx distalis | Endphalanx (Endglied) | [DocCheck: Phalanx distalis](https://flexikon.doccheck.com/de/Phalanx_distalis) |
+| Ossa sesamoidea | Sesambeine | [DocCheck: Ossa sesamoidea pedis](https://flexikon.doccheck.com/de/Ossa_sesamoidea_pedis) |
+
+**Gelenkpartner**
+
+| Gelenk | Gelenkpartner | Quelle |
+| --- | --- | --- |
+| Hüftgelenk (Art. coxae) | Os coxae (Acetabulum) und Femur (Caput femoris) | [DocCheck: Hüftgelenk](https://flexikon.doccheck.com/de/Hip_joint) |
+| Kniegelenk (Art. genus) | Femur und Tibia (Femorotibialgelenk), Femur und Patella (Femoropatellargelenk) | [DocCheck: Kniegelenk](https://flexikon.doccheck.com/de/Knee_joint) |
+| Art. tibiofibularis | Tibia (Condylus lateralis tibiae) und Fibula (Caput fibulae) | [DocCheck: Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis) |
+| Syndesmosis tibiofibularis | distale Enden von Tibia und Fibula | [DocCheck: Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis) |
+| Oberes Sprunggelenk (Art. talocruralis) | Tibia und Fibula (Malleolengabel) mit dem Talus (Trochlea tali) | [DocCheck: Articulatio talocruralis](https://flexikon.doccheck.com/de/Articulatio_talocruralis) |
+| Unteres Sprunggelenk, hinterer Teil (Art. subtalaris) | Talus und Calcaneus | [DocCheck: Articulatio subtalaris](https://flexikon.doccheck.com/de/Articulatio_subtalaris) |
+| Unteres Sprunggelenk, vorderer Teil (Art. talocalcaneonavicularis) | Talus, Calcaneus und Os naviculare | [DocCheck: Articulatio talocalcaneonavicularis](https://flexikon.doccheck.com/de/Articulatio_talocalcaneonavicularis) |
+| Chopart-Gelenklinie (Art. tarsi transversa) | Talus und Os naviculare (Art. talonavicularis), Calcaneus und Os cuboideum (Art. calcaneocuboidea) | [DocCheck: Chopart-Gelenklinie](https://flexikon.doccheck.com/de/Chopart-Gelenklinie) |
+| Lisfranc-Gelenklinie (Artt. tarsometatarsales) | Os cuneiforme mediale mit Os metatarsi I; Os cuneiforme intermedium und laterale mit Os metatarsi II und III; Os cuboideum mit Os metatarsi IV und V | [DocCheck: Lisfranc-Gelenklinie](https://flexikon.doccheck.com/de/Lisfranc-Gelenklinie), [DocCheck: Articulatio tarsometatarsalis](https://flexikon.doccheck.com/de/Articulatio_tarsometatarsalis) |
+| Zehengrundgelenke (Artt. metatarsophalangeae) | Caput von Os metatarsi I–V mit der Grundphalanx derselben Zehe. Am Großzehengrundgelenk zusätzlich das mediale und das laterale Sesambein. | [DocCheck: Articulatio metatarsophalangealis](https://flexikon.doccheck.com/de/Articulatio_metatarsophalangealis), [DocCheck: Großzehengrundgelenk](https://flexikon.doccheck.com/de/Gro%C3%9Fzehengrundgelenk) |
+| Zehenmittelgelenke (Artt. interphalangeae proximales) | Grund- und Mittelphalanx der Zehen II–V | [DocCheck: Zehengelenk](https://flexikon.doccheck.com/de/Zehengelenk) |
+| Zehenendgelenke (Artt. interphalangeae distales) | Mittel- und Endphalanx der Zehen II–V. Großzehe: Grund- und Endphalanx. | [DocCheck: Zehengelenk](https://flexikon.doccheck.com/de/Zehengelenk) |
+| Art. sacrococcygea | Os sacrum und Os coccygis | [DocCheck: Os coccygis](https://flexikon.doccheck.com/de/Coccyx) |
+| Zwischenwirbelverbindungen | benachbarte Wirbel: Wirbelkörper über die Bandscheibe (Discus intervertebralis), Wirbelbögen über die Wirbelbogengelenke (Artt. zygapophysiales). Im Modell von Th12 bis L5 und L5 mit dem Os sacrum. | [DocCheck: Bandscheibe](https://flexikon.doccheck.com/de/Bandscheibe), [DocCheck: Zwischenwirbelgelenk](https://flexikon.doccheck.com/de/Zwischenwirbelgelenk), [DocCheck: Lendenwirbelsäule](https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule) |
+| ISG (Art. sacroiliaca) | Os ilium (Teil des Os coxae) und Os sacrum | Abschnitt 2, Beckengürtel |
+| Symphyse | rechtes und linkes Os coxae (Os pubis, Facies symphysialis) | Abschnitt 2, Beckengürtel und Os pubis |
 
 ## 3. Muskulatur: Ursprung und Ansatz
 
@@ -581,4 +626,9 @@ Grundlage: Skript [5\_Diagnostik](https://drive.google.com/file/d/17NdkJpBonBEgt
 - AMBOSS: [Spinale Leitungsbahnen und Reflexe](https://www.amboss.com/de/wissen/Spinale_Leitungsbahnen_und_Reflexe)
 - Physiotutors: [Reflextests untere Extremität](https://www.physiotutors.com/de/wiki/reflex-tests-untere-gliedmassen/)
 
-**Bauplan für die 3D-App** (Entwurf, wartet auf deine Freigabe): Bauplan 3D-App
+**Literatur für Namen und Gelenkpartner** (gelesen über Such-Auszüge)
+
+- DocCheck Flexikon, Knochen: [Os coccygis](https://flexikon.doccheck.com/de/Coccyx), [Brustwirbelsäule](https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule), [Lendenwirbelsäule](https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule), [Tarsus](https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen), [Os cuneiforme](https://flexikon.doccheck.com/de/Os_cuneiforme), [Os metatarsale](https://flexikon.doccheck.com/de/Os_metatarsale), [Phalanx](https://flexikon.doccheck.com/de/Phalanx), [Phalanx media](https://flexikon.doccheck.com/de/Phalanx_media), [Phalanx distalis](https://flexikon.doccheck.com/de/Phalanx_distalis), [Ossa sesamoidea pedis](https://flexikon.doccheck.com/de/Ossa_sesamoidea_pedis)
+- DocCheck Flexikon, Gelenke: [Hüftgelenk](https://flexikon.doccheck.com/de/Hip_joint), [Kniegelenk](https://flexikon.doccheck.com/de/Knee_joint), [Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis), [Articulatio talocruralis](https://flexikon.doccheck.com/de/Articulatio_talocruralis), [Articulatio subtalaris](https://flexikon.doccheck.com/de/Articulatio_subtalaris), [Articulatio talocalcaneonavicularis](https://flexikon.doccheck.com/de/Articulatio_talocalcaneonavicularis), [Chopart-Gelenklinie](https://flexikon.doccheck.com/de/Chopart-Gelenklinie), [Lisfranc-Gelenklinie](https://flexikon.doccheck.com/de/Lisfranc-Gelenklinie), [Articulatio tarsometatarsalis](https://flexikon.doccheck.com/de/Articulatio_tarsometatarsalis), [Articulatio metatarsophalangealis](https://flexikon.doccheck.com/de/Articulatio_metatarsophalangealis), [Großzehengrundgelenk](https://flexikon.doccheck.com/de/Gro%C3%9Fzehengrundgelenk), [Zehengelenk](https://flexikon.doccheck.com/de/Zehengelenk), [Bandscheibe](https://flexikon.doccheck.com/de/Bandscheibe), [Zwischenwirbelgelenk](https://flexikon.doccheck.com/de/Zwischenwirbelgelenk)
+
+**Bauplan für die 3D-App** (freigegeben, Bau läuft): Bauplan 3D-App
