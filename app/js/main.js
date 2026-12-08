@@ -4,8 +4,44 @@ import { baueOberflaeche } from "./oberflaeche.js";
 
 const ui = baueOberflaeche(document);
 const atlas = { viewer: null, daten: null };
+let gewaehlt = null;
+
+/** Struktur zu einer ID; ein Knochen im Modell, zu dem die Inhalte fehlen, ist trotzdem wählbar. */
+atlas.struktur = (id) =>
+  atlas.daten?.strukturen.find((struktur) => struktur.id === id) ??
+  (atlas.viewer?.objekte.has(id) ? { id, typ: "knochen", latein: id, deutsch: "" } : null);
+
+atlas.auswahl = () => gewaehlt;
+
+/** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen). */
+atlas.waehle = (id, { fliegen = true } = {}) => {
+  const struktur = id ? atlas.struktur(id) : null;
+  if (id && !struktur) return false;
+  gewaehlt = struktur?.id ?? null;
+  atlas.viewer?.waehle(struktur, { fliegen });
+  atlas.viewer?.zeigeMarker(struktur ? markerFuer(struktur) : []);
+  return true;
+};
+
+/** Bildschirmposition: erster Anker eines Teils oder Punkts, sonst der Schwerpunkt des Knochens. */
+atlas.bildschirmPosition = (id) => atlas.viewer?.bildschirmPosition(atlas.struktur(id)?.anker?.[0] ?? id) ?? null;
+
 atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht()]).then(() => atlas);
 window.__atlas = atlas;
+
+/** Marker für die Knochenpunkte der gewählten Knochen, ohne die gewählte Struktur selbst. */
+function markerFuer(struktur) {
+  const knochen = struktur.typ === "knochen" ? [struktur.id] : (struktur.knochen ?? []);
+  return (atlas.daten?.strukturen ?? [])
+    .filter(
+      (punkt) =>
+        punkt.typ === "punkt" &&
+        punkt.id !== struktur.id &&
+        punkt.anker?.length &&
+        punkt.knochen?.some((id) => knochen.includes(id)),
+    )
+    .map((punkt) => ({ id: punkt.id, anker: punkt.anker }));
+}
 
 async function ladeInhalte() {
   try {
@@ -26,6 +62,7 @@ async function ladeAnsicht() {
       beiFortschritt: ui.zeigeFortschritt,
       beiFehler: ui.zeigeFehler,
     });
+    atlas.viewer.beiTipp((id) => atlas.waehle(id, { fliegen: false }));
     ui.modellFertig();
   } catch (fehler) {
     ui.zeigeFehler(fehler);

@@ -60,8 +60,22 @@ export async function ladeMitFortschritt(adresse, beiFortschritt) {
   return alles.buffer;
 }
 
+const MARKER_PX = 12; // Durchmesser eines Markers in CSS-Pixeln
+const TIPP_WEG = 8; // px: mehr Bewegung ist Drehen, kein Tipp
+const TIPP_ZEIT = 500; // ms
+const MARKER_FANG = 22; // px um einen Marker, die noch als Tipp auf ihn zählen
+const MARKER_TIEFE = 0.006; // m: so weit darf der erste Strahltreffer vor einem Marker liegen
+const FLUGZEIT = 650; // ms
+const SVG = "http://www.w3.org/2000/svg";
+
 class Viewer {
   #geplant = false;
+  #flug = null;
+  #beiTipp = null;
+  #zeiger = new Map();
+  #strahl = new THREE.Raycaster();
+  #schwerpunkte = new Map();
+  #schildAnker = null;
 
   constructor(container, renderer, modell) {
     this.container = container;
@@ -70,11 +84,15 @@ class Viewer {
     this.kamera = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
     this.grund = { value: new THREE.Vector3(1, 1, 1) };
     this.objekte = new Map();
+    this.marker = [];
+    this.markerPunkte = null;
+    this.markerMaterial = markerMaterial();
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.AgXToneMapping;
     renderer.toneMappingExposure = 1.1;
     container.append(renderer.domElement);
+    this.#baueSchild();
 
     // Licht: Himmel und Boden, dazu Haupt- und Gegenlicht, die mit der Kamera mitgehen.
     this.szene.add(new THREE.HemisphereLight(0xfff6ea, 0x4f4840, 1.2));
@@ -114,6 +132,13 @@ class Viewer {
       zoomSpeed: 0.9,
     });
     this.steuerung.addEventListener("change", () => this.zeichneBald());
+    this.steuerung.addEventListener("start", () => (this.#flug = null));
+
+    const flaeche = renderer.domElement;
+    flaeche.addEventListener("pointerdown", this.#zeigerRunter);
+    flaeche.addEventListener("pointermove", this.#zeigerBewegt);
+    flaeche.addEventListener("pointerup", this.#zeigerHoch);
+    flaeche.addEventListener("pointercancel", this.#zeigerWeg);
 
     this.setzeHintergrund();
     new MutationObserver(() => this.setzeHintergrund()).observe(document.documentElement, {
@@ -144,6 +169,7 @@ class Viewer {
     this.renderer.setSize(breite, hoehe, false);
     this.kamera.aspect = breite / hoehe;
     this.kamera.updateProjectionMatrix();
+    this.markerMaterial.uniforms.uGroesse.value = MARKER_PX * this.renderer.getPixelRatio();
     this.zeichneBald();
   }
 
@@ -178,26 +204,109 @@ class Viewer {
 
   /** Sofort zeichnen (für Tests und Bildschirmfotos). */
   zeichne() {
-    this.steuerung.update();
+    if (!this.#flug) this.steuerung.update();
     this.renderer.render(this.szene, this.kamera);
+    this.#setzeSchild();
   }
 
-  /** Im nächsten Bild zeichnen; läuft weiter, solange die Dämpfung die Kamera noch bewegt. */
+  /** Im nächsten Bild zeichnen; läuft weiter, solange ein Kameraflug oder die Dämpfung die Kamera bewegt. */
   zeichneBald() {
     if (this.#geplant) return;
     this.#geplant = true;
     requestAnimationFrame(() => {
       this.#geplant = false;
-      const bewegt = this.steuerung.update();
+      const weiter = this.#flug ? this.#flugSchritt(performance.now()) : this.steuerung.update();
       this.renderer.render(this.szene, this.kamera);
-      if (bewegt) this.zeichneBald();
+      this.#setzeSchild();
+      if (weiter) this.zeichneBald();
     });
   }
 
-  /** Bildschirmposition (CSS-Pixel im Fenster) eines Weltpunkts [x, y, z] oder der Mitte eines Knochens. */
+  /** Rückruf für einen Tipp: ID eines Markers oder Knochens, sonst null (Hintergrund). */
+  beiTipp(rueckruf) {
+    this.#beiTipp = rueckruf;
+  }
+
+  /** Fokus: Knochen → er normal, alle anderen blass. Teil oder Punkt → sein Knochen normal, Markierung in Karmin
+   *  um die Anker, Namensschild am ersten Anker. null hebt alles auf. */
+  waehle(struktur, { fliegen = false } = {}) {
+    const knochen = !struktur ? null : struktur.typ === "knochen" ? [struktur.id] : (struktur.knochen ?? []);
+    const anker = struktur && struktur.typ !== "knochen" ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
+    for (const [id, netz] of this.objekte) {
+      const werte = netz.material.userData.uniforms;
+      const eigen = !knochen || knochen.includes(id);
+      werte.uBlass.value = eigen ? 0 : 1;
+      werte.uMarkAnzahl.value = knochen && eigen ? anker.length : 0;
+      werte.uMarkRadius.value = struktur?.radius ?? 0.01;
+      anker.forEach((punkt, i) => werte.uMarkPunkte.value[i].set(...punkt));
+    }
+    this.#fuelleSchild(struktur, anker[0]);
+    const rahmen = fliegen && struktur ? this.#rahmenVon(struktur) : null;
+    if (rahmen) this.fliegeZu(rahmen);
+    this.zeichneBald();
+  }
+
+  /** Kleine Punkte für Knochenpunkte: [{id, anker: [[x, y, z], …]}]; ein Punkt je Anker. */
+  zeigeMarker(liste) {
+    this.marker = liste.flatMap(({ id, anker }) => anker.map((punkt) => ({ id, punkt: new THREE.Vector3(...punkt) })));
+    if (this.markerPunkte) {
+      this.szene.remove(this.markerPunkte);
+      this.markerPunkte.geometry.dispose();
+      this.markerPunkte = null;
+    }
+    if (this.marker.length) {
+      const geometrie = new THREE.BufferGeometry().setFromPoints(this.marker.map((marker) => marker.punkt));
+      this.markerPunkte = new THREE.Points(geometrie, this.markerMaterial);
+      this.markerPunkte.frustumCulled = false;
+      this.markerPunkte.renderOrder = 1;
+      this.szene.add(this.markerPunkte);
+    }
+    this.zeichneBald();
+  }
+
+  /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
+  fliegeZu({ mitte, radius }) {
+    const ziel = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
+    const halbV = THREE.MathUtils.degToRad(this.kamera.fov / 2);
+    const halb = Math.min(halbV, Math.atan(Math.tan(halbV) * this.kamera.aspect));
+    const entfernung = THREE.MathUtils.clamp(
+      (radius / Math.sin(halb)) * 1.15,
+      this.steuerung.minDistance,
+      this.steuerung.maxDistance,
+    );
+    // Restschwung der Steuerung verwerfen, sonst dreht sie gegen den Flug weiter.
+    this.steuerung.enableDamping = false;
+    this.steuerung.update();
+    this.steuerung.enableDamping = true;
+    const richtung = new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.#flug = null;
+      this.#setzeKamera(ziel, richtung, entfernung);
+    } else {
+      const start = { ziel: this.steuerung.target.clone(), entfernung: this.kamera.position.distanceTo(this.steuerung.target) };
+      this.#flug = { start, ziel, entfernung, richtung, beginn: performance.now() };
+    }
+    this.zeichneBald();
+  }
+
+  /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst. */
+  strahl(x, y) {
+    const rahmen = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
+    this.kamera.updateMatrixWorld();
+    this.#strahl.setFromCamera(ndc, this.kamera);
+    return this.#strahl.intersectObjects([...this.objekte.values()], false).map((treffer) => ({
+      id: treffer.object.userData.id,
+      punkt: treffer.point.toArray(),
+      abstand: treffer.distance,
+    }));
+  }
+
+  /** Bildschirmposition (CSS-Pixel im Fenster) eines Weltpunkts ([x, y, z] oder Vector3) oder des Schwerpunkts eines Knochens. */
   bildschirmPosition(ziel) {
-    const punkt = typeof ziel === "string" ? this.mitteVon(ziel) : new THREE.Vector3(...ziel);
+    const punkt = typeof ziel === "string" ? this.schwerpunkt(ziel) : ziel?.isVector3 ? ziel.clone() : new THREE.Vector3(...ziel);
     if (!punkt) return { x: 0, y: 0, sichtbar: false };
+    this.kamera.updateMatrixWorld();
     const ndc = punkt.project(this.kamera);
     const rahmen = this.renderer.domElement.getBoundingClientRect();
     return {
@@ -207,9 +316,24 @@ class Viewer {
     };
   }
 
+  /** Mitte der Box eines Knochens (Ziel des Kameraflugs). */
   mitteVon(id) {
     const netz = this.objekte.get(id);
     return netz ? new THREE.Box3().setFromObject(netz).getCenter(new THREE.Vector3()) : null;
+  }
+
+  /** Schwerpunkt der Punkte eines Knochens: liegt bei Röhrenknochen im Schaft, also im Bild auf dem Knochen. */
+  schwerpunkt(id) {
+    if (!this.#schwerpunkte.has(id)) {
+      const netz = this.objekte.get(id);
+      if (!netz) return null;
+      const lage = netz.geometry.getAttribute("position");
+      const summe = new THREE.Vector3();
+      const punkt = new THREE.Vector3();
+      for (let i = 0; i < lage.count; i++) summe.add(punkt.fromBufferAttribute(lage, i));
+      this.#schwerpunkte.set(id, summe.divideScalar(lage.count).applyMatrix4(netz.matrixWorld));
+    }
+    return this.#schwerpunkte.get(id).clone();
   }
 
   /** Durchsicht aller Knochen, 0 (undurchsichtig) bis 0,8. */
@@ -225,6 +349,175 @@ class Viewer {
     }
     this.zeichneBald();
   }
+
+  // Tipp-Regel: pointerdown → pointerup desselben Zeigers mit Haupttaste, kein zweiter Zeiger dazwischen,
+  // weniger als 8 px Bewegung und 500 ms.
+  #zeigerRunter = (ereignis) => {
+    if (ereignis.isPrimary) this.#zeiger.clear();
+    const mehrere = this.#zeiger.size > 0;
+    for (const zeiger of this.#zeiger.values()) zeiger.mehrere = true;
+    this.#zeiger.set(ereignis.pointerId, {
+      x: ereignis.clientX,
+      y: ereignis.clientY,
+      zeit: ereignis.timeStamp,
+      weg: 0,
+      mehrere: mehrere || ereignis.button !== 0,
+    });
+  };
+
+  #zeigerBewegt = (ereignis) => {
+    const zeiger = this.#zeiger.get(ereignis.pointerId);
+    if (zeiger) zeiger.weg = Math.max(zeiger.weg, Math.hypot(ereignis.clientX - zeiger.x, ereignis.clientY - zeiger.y));
+  };
+
+  #zeigerHoch = (ereignis) => {
+    const zeiger = this.#zeiger.get(ereignis.pointerId);
+    this.#zeiger.delete(ereignis.pointerId);
+    if (!zeiger || zeiger.mehrere) return;
+    const weg = Math.max(zeiger.weg, Math.hypot(ereignis.clientX - zeiger.x, ereignis.clientY - zeiger.y));
+    if (weg >= TIPP_WEG || ereignis.timeStamp - zeiger.zeit >= TIPP_ZEIT) return;
+    const id = this.#markerBei(ereignis.clientX, ereignis.clientY) ?? this.strahl(ereignis.clientX, ereignis.clientY)[0]?.id ?? null;
+    this.#beiTipp?.(id);
+  };
+
+  #zeigerWeg = (ereignis) => this.#zeiger.delete(ereignis.pointerId);
+
+  /** Nächster Marker höchstens 22 px vom Tipp, der nicht hinter einem Knochen liegt. */
+  #markerBei(x, y) {
+    let gefunden = null;
+    let naechster = MARKER_FANG;
+    for (const marker of this.marker) {
+      const p = this.bildschirmPosition(marker.punkt);
+      const entfernung = Math.hypot(p.x - x, p.y - y);
+      if (!p.sichtbar || entfernung > naechster || !this.#markerFrei(marker.punkt)) continue;
+      gefunden = marker.id;
+      naechster = entfernung;
+    }
+    return gefunden;
+  }
+
+  /** Sichtbar, wenn der erste Treffer auf dem Weg von der Kamera höchstens 6 mm vor dem Marker liegt. */
+  #markerFrei(punkt) {
+    const richtung = new THREE.Vector3().subVectors(punkt, this.kamera.position);
+    const entfernung = richtung.length();
+    this.#strahl.set(this.kamera.position, richtung.normalize());
+    const erster = this.#strahl.intersectObjects([...this.objekte.values()], false)[0];
+    return !erster || erster.distance >= entfernung - MARKER_TIEFE;
+  }
+
+  /** Kugel, die der Kameraflug zeigen soll: der ganze Knochen oder die Anker mit etwas Umgebung. */
+  #rahmenVon(struktur) {
+    if (struktur.typ === "knochen") {
+      const netz = this.objekte.get(struktur.id);
+      if (!netz) return null;
+      const kugel = new THREE.Box3().setFromObject(netz).getBoundingSphere(new THREE.Sphere());
+      return { mitte: kugel.center, radius: kugel.radius };
+    }
+    const anker = (struktur.anker ?? []).map((punkt) => new THREE.Vector3(...punkt));
+    if (!anker.length) return null;
+    const mitte = anker.reduce((summe, punkt) => summe.add(punkt), new THREE.Vector3()).divideScalar(anker.length);
+    const streuung = Math.max(...anker.map((punkt) => punkt.distanceTo(mitte)));
+    const radius = struktur.radius ?? 0.01;
+    return { mitte, radius: Math.max(0.06, 3 * radius, streuung + radius) };
+  }
+
+  #flugSchritt(jetzt) {
+    const flug = this.#flug;
+    const t = Math.min(1, (jetzt - flug.beginn) / FLUGZEIT);
+    const weich = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+    const ziel = flug.start.ziel.clone().lerp(flug.ziel, weich);
+    this.#setzeKamera(ziel, flug.richtung, THREE.MathUtils.lerp(flug.start.entfernung, flug.entfernung, weich));
+    if (t >= 1) this.#flug = null;
+    return t < 1;
+  }
+
+  #setzeKamera(ziel, richtung, entfernung) {
+    this.steuerung.target.copy(ziel);
+    this.kamera.position.copy(ziel).addScaledVector(richtung, entfernung);
+    this.kamera.lookAt(ziel);
+    this.steuerung.update();
+  }
+
+  // Namensschild mit Hinweislinie: liegt als HTML über der Ansicht und folgt dem Anker in jedem Bild.
+  #baueSchild() {
+    this.schildEbene = document.createElement("div");
+    this.schildEbene.className = "schild-ebene";
+    this.schildEbene.hidden = true;
+    const zeichnung = document.createElementNS(SVG, "svg");
+    zeichnung.setAttribute("class", "hinweis");
+    zeichnung.setAttribute("aria-hidden", "true");
+    this.hinweisLinie = document.createElementNS(SVG, "line");
+    this.hinweisPunkt = document.createElementNS(SVG, "circle");
+    this.hinweisPunkt.setAttribute("r", "3");
+    zeichnung.append(this.hinweisLinie, this.hinweisPunkt);
+    this.schild = document.createElement("div");
+    this.schild.className = "schild";
+    this.schildEbene.append(zeichnung, this.schild);
+    this.container.append(this.schildEbene);
+  }
+
+  #fuelleSchild(struktur, anker) {
+    this.#schildAnker = anker ? new THREE.Vector3(...anker) : null;
+    this.schildEbene.hidden = !this.#schildAnker;
+    if (!this.#schildAnker) return;
+    const latein = document.createElement("strong");
+    latein.lang = "la";
+    latein.textContent = struktur.latein;
+    const teile = [latein];
+    if (struktur.deutsch) {
+      const deutsch = document.createElement("span");
+      deutsch.textContent = struktur.deutsch;
+      teile.push(deutsch);
+    }
+    this.schild.replaceChildren(...teile);
+  }
+
+  #setzeSchild() {
+    if (!this.#schildAnker) return;
+    const p = this.bildschirmPosition(this.#schildAnker);
+    this.schildEbene.style.visibility = p.sichtbar ? "" : "hidden";
+    if (!p.sichtbar) return;
+    const rahmen = this.container.getBoundingClientRect();
+    const ax = p.x - rahmen.left;
+    const ay = p.y - rahmen.top;
+    const breite = this.schild.offsetWidth;
+    const hoehe = this.schild.offsetHeight;
+    const rechts = ax < rahmen.width * 0.6;
+    const x = THREE.MathUtils.clamp(rechts ? ax + 32 : ax - 32 - breite, 8, Math.max(8, rahmen.width - breite - 8));
+    const y = THREE.MathUtils.clamp(ay - 40 - hoehe, 8, Math.max(8, rahmen.height - hoehe - 8));
+    this.schild.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    const ende = [rechts ? x : x + breite, THREE.MathUtils.clamp(ay, y, y + hoehe)];
+    for (const [name, wert] of [["x1", ax], ["y1", ay], ["x2", ende[0]], ["y2", ende[1]]]) {
+      this.hinweisLinie.setAttribute(name, wert.toFixed(1));
+    }
+    this.hinweisPunkt.setAttribute("cx", ax.toFixed(1));
+    this.hinweisPunkt.setAttribute("cy", ay.toFixed(1));
+  }
+}
+
+/** Runde Marker mit weißem Rand in Preußischblau; 3 mm zur Kamera hin versetzt, damit sie nicht in der Oberfläche versinken. */
+function markerMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: { uGroesse: { value: MARKER_PX } },
+    transparent: true,
+    depthWrite: false,
+    vertexShader: /* glsl */ `
+uniform float uGroesse;
+void main() {
+  vec4 sicht = modelViewMatrix * vec4(position, 1.0);
+  sicht.xyz += normalize(-sicht.xyz) * 0.003;
+  gl_Position = projectionMatrix * sicht;
+  gl_PointSize = uGroesse;
+}`,
+    fragmentShader: /* glsl */ `
+void main() {
+  float r = length(gl_PointCoord - 0.5) * 2.0;
+  float deckung = 1.0 - smoothstep(0.82, 1.0, r);
+  if (deckung <= 0.0) discard;
+  vec3 farbe = mix(vec3(0.043, 0.310, 0.541), vec3(1.0), smoothstep(0.52, 0.62, r));
+  gl_FragColor = vec4(farbe, deckung);
+}`,
+  });
 }
 
 const RAUSCHEN = /* glsl */ `

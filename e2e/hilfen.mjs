@@ -10,9 +10,10 @@ const DREI_VERSION = JSON.parse(await readFile(new URL("package.json", DREI), "u
 const CDN = `https://cdn.jsdelivr.net/npm/three@${DREI_VERSION}/`;
 
 /** Öffnet die App. three.js kommt aus node_modules statt von jsDelivr, Google Fonts liefert leeres CSS,
- *  jede andere fremde Adresse wird abgebrochen und in `fremde` gemerkt. `vorher(seite)` läuft vor dem Laden. */
-export async function oeffneApp(browser, url, { breite = 1280, hoehe = 800, skala = 1, vorher } = {}) {
-  const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: skala });
+ *  jede andere fremde Adresse wird abgebrochen und in `fremde` gemerkt. `vorher(seite)` läuft vor dem Laden;
+ *  `kontext` geht an browser.newContext (z. B. hasTouch, reducedMotion). */
+export async function oeffneApp(browser, url, { breite = 1280, hoehe = 800, skala = 1, vorher, kontext: extra = {} } = {}) {
+  const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: skala, ...extra });
   const seite = await kontext.newPage();
   const konsolenfehler = [];
   const fremde = [];
@@ -76,3 +77,21 @@ export function bildAuswerten(seite) {
 }
 
 export const nah = (a, b, toleranz = 2) => a.length === b.length && a.every((wert, i) => Math.abs(wert - b[i]) <= toleranz);
+
+/** Zeichnet einmal und liest die Farbe [r, g, b] an einer Fensterposition (CSS-Pixel). */
+export function pixelBei(seite, x, y) {
+  return seite.evaluate(
+    ([x, y]) => {
+      const viewer = window.__atlas.viewer;
+      viewer.zeichne();
+      const gl = viewer.renderer.getContext();
+      const rahmen = viewer.renderer.domElement.getBoundingClientRect();
+      const px = Math.floor(((x - rahmen.left) / rahmen.width) * gl.drawingBufferWidth);
+      const py = Math.floor(gl.drawingBufferHeight - ((y - rahmen.top) / rahmen.height) * gl.drawingBufferHeight);
+      const pixel = new Uint8Array(4);
+      gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return Array.from(pixel.slice(0, 3));
+    },
+    [x, y],
+  );
+}
