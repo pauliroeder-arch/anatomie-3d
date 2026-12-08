@@ -80,6 +80,7 @@ h1 span { font-weight: 400; color: var(--leise); }
 .karte h2:focus { outline: none; }
 .karte .untertitel { grid-column: 1; margin: .2rem 0 0; color: var(--leise); }
 .schliessen { grid-column: 2; grid-row: 1 / span 2; width: 44px; padding: 0; display: grid; place-items: center; }
+.isolieren-knopf { grid-column: 1; justify-self: start; margin-top: .6rem; padding: 0 .9rem; }
 .kern { margin: .75rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
 .karte strong { font-weight: 600; }
 .karte-hinweis { margin: .75rem 0 0; color: var(--leise); font-size: .9rem; font-style: italic; }
@@ -105,6 +106,12 @@ h1 span { font-weight: 400; color: var(--leise); }
 .ebenen > button { background: var(--bg); box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
 .ebenen > button::after { content: "▾"; display: inline-block; margin-left: .45rem; transition: transform .15s; }
 .ebenen > button[aria-expanded="true"]::after { transform: rotate(180deg); }
+.isoliert {
+  position: absolute; top: .75rem; left: .75rem; z-index: 3; display: flex; align-items: center; gap: .5rem;
+  padding-left: .75rem; background: var(--bg); border: 1px solid var(--linie); border-radius: 8px; box-shadow: 0 2px 8px rgb(0 0 0 / .08);
+}
+.isoliert span { color: var(--leise); font-size: .875rem; }
+.isoliert button { margin: -1px; padding: 0 .75rem; }
 .ebenen-feld {
   width: min(17rem, calc(100vw - 1.5rem)); padding: .375rem .875rem .625rem; display: grid;
   background: var(--bg); border: 1px solid var(--linie); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .14);
@@ -207,6 +214,7 @@ button:hover { border-color: var(--leise); }
 </aside>
 <main id="buehne" class="buehne">
   <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen: Becken, Lendenwirbelsäule und rechtes Bein"></div>
+  <div id="isoliert" class="isoliert" role="group" aria-label="Isolierte Ansicht" hidden><span>Isoliert</span><button type="button" id="alles-zeigen">Alles zeigen</button></div>
   <p id="lage" class="lage" role="status" aria-live="polite">Modell wird geladen …</p>
   <div class="ebenen" id="ebenen" hidden>
     <button type="button" id="ebenen-knopf" aria-expanded="false" aria-controls="ebenen-feld">Ebenen</button>

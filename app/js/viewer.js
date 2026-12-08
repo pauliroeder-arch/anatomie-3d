@@ -86,6 +86,8 @@ const TIPP_ZEIT = 500; // ms
 const MARKER_FANG = 22; // px um einen Marker, die noch als Tipp auf ihn zählen
 const MARKER_TIEFE = 0.006; // m: so weit darf der erste Strahltreffer vor einem Marker liegen
 const FLUGZEIT = 650; // ms
+const NAH = 0.08; // m: so nah darf die Kamera an ihr Ziel
+const NAH_ISOLIERT = 0.03; // m: isoliert näher, damit auch Sesambeine und Endglieder groß werden
 const SVG = "http://www.w3.org/2000/svg";
 
 class Viewer {
@@ -147,7 +149,7 @@ class Viewer {
     Object.assign(this.steuerung, {
       enableDamping: true,
       dampingFactor: 0.12,
-      minDistance: 0.08,
+      minDistance: NAH,
       maxDistance: 3,
       rotateSpeed: 0.8,
       zoomSpeed: 0.9,
@@ -316,14 +318,15 @@ class Viewer {
     this.zeichneBald();
   }
 
-  /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst; ausgeblendete Knochen zählen nicht. */
+  /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst; ausgeblendete Knochen
+   *  (Ebene aus oder nicht isoliert) zählen nicht. */
   strahl(x, y) {
     if (!this.modell.visible) return [];
     const rahmen = this.renderer.domElement.getBoundingClientRect();
     const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
     this.kamera.updateMatrixWorld();
     this.#strahl.setFromCamera(ndc, this.kamera);
-    return this.#strahl.intersectObjects([...this.objekte.values()], false).map((treffer) => ({
+    return this.#strahl.intersectObjects(this.#sichtbareNetze(), false).map((treffer) => ({
       id: treffer.object.userData.id,
       punkt: treffer.point.toArray(),
       abstand: treffer.distance,
@@ -362,6 +365,29 @@ class Viewer {
       this.#schwerpunkte.set(id, summe.divideScalar(lage.count).applyMatrix4(netz.matrixWorld));
     }
     return this.#schwerpunkte.get(id).clone();
+  }
+
+  /** Isolieren: nur diese Knochen zeigen, null zeigt wieder alle. Unbekannte IDs zählen nicht; bleibt keine übrig,
+   *  ändert sich nichts (Rückgabe false). Isoliert darf die Kamera bis auf 3 cm heran, sonst bis auf 8 cm. */
+  isoliere(ids) {
+    const bekannt = ids ? ids.filter((id) => this.objekte.has(id)) : null;
+    if (bekannt && !bekannt.length) return false;
+    for (const [id, netz] of this.objekte) netz.visible = !bekannt || bekannt.includes(id);
+    this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
+    this.zeichneBald();
+    return true;
+  }
+
+  /** Kugel um die gemeinsame Box dieser Knochen (Ziel des Kameraflugs beim Isolieren); null ohne bekannte ID. */
+  rahmenVonKnochen(ids) {
+    const box = new THREE.Box3();
+    for (const id of ids) {
+      const netz = this.objekte.get(id);
+      if (netz) box.expandByObject(netz);
+    }
+    if (box.isEmpty()) return null;
+    const kugel = box.getBoundingSphere(new THREE.Sphere());
+    return { mitte: kugel.center, radius: kugel.radius };
   }
 
   /** Ebene Knochen ein- oder ausblenden; ausgeblendet sind auch Marker und Namensschild weg und nichts ist antippbar. */
@@ -456,8 +482,13 @@ class Viewer {
     const richtung = new THREE.Vector3().subVectors(punkt, this.kamera.position);
     const entfernung = richtung.length();
     this.#strahl.set(this.kamera.position, richtung.normalize());
-    const erster = this.#strahl.intersectObjects([...this.objekte.values()], false)[0];
+    const erster = this.#strahl.intersectObjects(this.#sichtbareNetze(), false)[0];
     return !erster || erster.distance >= entfernung - MARKER_TIEFE;
+  }
+
+  /** Netze, die gerade zu sehen sind (der Raycaster von three.js prüft `visible` nicht). */
+  #sichtbareNetze() {
+    return [...this.objekte.values()].filter((netz) => netz.visible);
   }
 
   /** Kugel, die der Kameraflug zeigen soll: der ganze Knochen oder die Anker mit etwas Umgebung. */

@@ -757,3 +757,187 @@ test("Handy: Kameraflug rechnet mit der offenen Karte", { timeout: 90_000 }, asy
   });
   assert.ok(hoehe >= feld * 0.6, `Femur nur ${Math.round(hoehe)} von ${feld} px hoch`);
 });
+
+// ---- Isolieren ----
+
+const isoliert = (seite) => seite.evaluate(() => window.__atlas.isoliert());
+const sichtbareNetze = (seite) =>
+  seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, netz]) => netz.visible).map(([id]) => id));
+/** Bildschirmstelle nahe der Patella-Mitte, an der die Patella das Femur verdeckt (der Strahl trifft erst die Patella,
+ *  dann das Femur), mit dem Treffer am Femur. Die Patella wird dafür kurz eingeblendet. Die Mitte selbst taugt nicht:
+ *  Dort läuft der Strahl unter der Facies patellaris in die Fossa intercondylaris. */
+const verdeckteStelle = (seite) =>
+  seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    const patella = viewer.objekte.get("patella-r");
+    const vorher = patella.visible;
+    patella.visible = true;
+    const mitte = viewer.bildschirmPosition(viewer.mitteVon("patella-r").toArray());
+    const versuche = [];
+    for (let dy = -40; dy <= 40; dy += 4) for (let dx = -40; dx <= 40; dx += 4) versuche.push([dx, dy]);
+    versuche.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+    let stelle = null;
+    for (const [dx, dy] of versuche) {
+      const treffer = viewer.strahl(mitte.x + dx, mitte.y + dy);
+      const femur = treffer.find((t) => t.id === "femur-r");
+      if (treffer[0]?.id === "patella-r" && femur) {
+        stelle = { x: mitte.x + dx, y: mitte.y + dy, femur: femur.punkt };
+        break;
+      }
+    }
+    patella.visible = vorher;
+    return stelle;
+  });
+
+/** Wählt eine Struktur und klickt auf der Karte „Isolieren“. */
+async function isoliere(seite, id) {
+  await seite.evaluate((id) => window.__atlas.waehle(id), id);
+  await seite.locator("#karte").getByRole("button", { name: "Isolieren" }).click();
+}
+
+test("Isolieren zeigt nur die Auswahl, ausgeblendete Knochen fangen keine Tipps", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await nurKnochenOeffnen(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await isoliere(seite, "femur-r");
+  assert.deepEqual(await isoliert(seite), ["femur-r"]);
+  assert.deepEqual(await sichtbareNetze(seite), ["femur-r"]);
+  assert.equal(await seite.locator("#isoliert").isVisible(), true);
+  assert.equal(await seite.locator("#karte").getByRole("button", { name: "Alles zeigen" }).count(), 1);
+  // Wo die Patella das Femur verdeckte, trifft der Strahl jetzt das Femur, und ein Tipp dort wählt das Femur.
+  const stelle = await verdeckteStelle(seite);
+  assert.ok(stelle, "keine Stelle, an der die Patella das Femur verdeckt");
+  assert.equal(await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, stelle), "femur-r");
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  await seite.mouse.click(stelle.x, stelle.y);
+  assert.equal(await auswahl(seite), "femur-r");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Isoliert: Marker hinter ausgeblendetem Knochen antippbar, Tipp ins Leere behält die Isolierung", { timeout: 90_000 }, async (t) => {
+  const { seite } = await nurKnochenOeffnen(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await isoliere(seite, "femur-r");
+  // Probepunkt am Femur, im jetzigen Blick hinter der (ausgeblendeten) Patella; neu wählen, damit sein Marker erscheint.
+  const stelle = await verdeckteStelle(seite);
+  assert.ok(stelle, "keine Stelle, an der die Patella das Femur verdeckt");
+  await seite.evaluate((punkt) => {
+    const atlas = window.__atlas;
+    atlas.daten.strukturen.push({
+      id: "probe-knie", typ: "punkt", ebene: "knochen", latein: "Probe genus", deutsch: "Probestelle", region: "Femur",
+      knochen: ["femur-r"], form: "punkt", anker: [punkt], radius: 0.01,
+      kern: [], mehr: [], listen: [], hinweis: "", quellen: [], suchbegriffe: [], im_skript: false,
+    });
+    atlas.waehle("femur-r", { fliegen: false });
+  }, stelle.femur);
+  const m = await position(seite, "probe-knie");
+  await seite.mouse.click(m.x, m.y);
+  assert.equal(await auswahl(seite), "probe-knie");
+  const rahmen = await seite.locator("#ansicht").boundingBox();
+  await seite.mouse.click(rahmen.x + 10, rahmen.y + rahmen.height - 10);
+  assert.equal(await auswahl(seite), null);
+  assert.deepEqual(await isoliert(seite), ["femur-r"]);
+  assert.ok(await seite.evaluate(() => window.__atlas.viewer.marker.length > 0), "Marker der isolierten Knochen fehlen");
+});
+
+test("Isolierung folgt der Suche", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await isoliere(seite, "femur-r");
+  const feld = seite.locator("#suche");
+  await feld.fill("tibia");
+  await seite.locator("#vorschlaege [role=option]").first().waitFor({ state: "visible", timeout: 2000 });
+  await feld.press("Enter");
+  assert.equal(await auswahl(seite), "tibia-r");
+  assert.deepEqual(await isoliert(seite), ["tibia-r"]);
+  assert.deepEqual(await sichtbareNetze(seite), ["tibia-r"]);
+});
+
+test("Isoliert: Alles zeigen, Esc und Ebenen", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await isoliere(seite, "femur-r");
+  // Ebenen-Schalter aus und an: die Isolierung bleibt.
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  const schalter = seite.getByRole("switch", { name: "Knochen" });
+  await schalter.uncheck();
+  await schalter.check();
+  assert.deepEqual(await sichtbareNetze(seite), ["femur-r"]);
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  // Esc schließt erst die Vorschläge, dann die Karte, dann die Isolierung.
+  const feld = seite.locator("#suche");
+  await feld.fill("tib");
+  await seite.locator("#vorschlaege [role=option]").first().waitFor({ state: "visible", timeout: 2000 });
+  await feld.press("Escape");
+  assert.equal(await seite.locator("#vorschlaege").isVisible(), false);
+  assert.equal(await seite.locator("#karte").isVisible(), true, "Esc in den Vorschlägen schließt nur die Liste");
+  assert.deepEqual(await isoliert(seite), ["femur-r"]);
+  await feld.press("Escape");
+  assert.equal(await seite.locator("#karte").isVisible(), false);
+  assert.deepEqual(await isoliert(seite), ["femur-r"], "Esc schließt zuerst die Karte");
+  await feld.press("Escape");
+  assert.equal(await isoliert(seite), null);
+  assert.equal((await sichtbareNetze(seite)).length, 72);
+  assert.equal(await seite.locator("#isoliert").isVisible(), false);
+  // „Alles zeigen“ in der Leiste.
+  await isoliere(seite, "femur-r");
+  await seite.locator("#isoliert").getByRole("button", { name: "Alles zeigen" }).click();
+  assert.equal(await isoliert(seite), null);
+  assert.equal(await seite.locator("#karte").getByRole("button", { name: "Isolieren" }).count(), 1);
+});
+
+test("Isoliert: Phalanx distalis V groß im Bild", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await isoliere(seite, "phalanx-distalis-5-r");
+  const { abstand, hoehe, feld } = await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    viewer.zeichne();
+    const netz = viewer.objekte.get("phalanx-distalis-5-r");
+    netz.geometry.computeBoundingBox();
+    const { min, max } = netz.geometry.boundingBox;
+    const ys = [];
+    for (let i = 0; i < 8; i++) {
+      const ecke = min.clone().set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).applyMatrix4(netz.matrixWorld);
+      ys.push(viewer.bildschirmPosition(ecke).y);
+    }
+    return {
+      abstand: viewer.kamera.position.distanceTo(viewer.steuerung.target),
+      hoehe: Math.max(...ys) - Math.min(...ys),
+      feld: document.getElementById("ansicht").clientHeight,
+    };
+  });
+  assert.ok(abstand < 0.05, `Kamera ${abstand.toFixed(3)} m entfernt`);
+  assert.ok(hoehe >= feld * 0.3, `Endglied nur ${Math.round(hoehe)} von ${feld} px hoch`);
+});
+
+test("Isoliert: Auswahl ohne Knochen im Modell lässt die Ansicht stehen", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await seite.evaluate(() =>
+    window.__atlas.daten.strukturen.push({
+      id: "probe-fremd", typ: "punkt", ebene: "knochen", latein: "Probe aliena", deutsch: "", region: "Femur",
+      knochen: ["gibt-es-nicht"], form: "punkt", anker: [[0.1, 0.5, 0]], radius: 0.01,
+      kern: [], mehr: [], listen: [], hinweis: "", quellen: [], suchbegriffe: [], im_skript: false,
+    }),
+  );
+  await isoliere(seite, "femur-r");
+  await seite.evaluate(() => window.__atlas.waehle("probe-fremd"));
+  assert.equal(await auswahl(seite), "probe-fremd");
+  assert.deepEqual(await isoliert(seite), ["femur-r"]);
+  assert.deepEqual(await sichtbareNetze(seite), ["femur-r"]);
+});
+
+test("Kleines Handy: Leiste und Ebenen überlappen nicht, Knopf ohne Scrollen", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 320, hoehe: 568, kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await isoliere(seite, "femur-r");
+  const leiste = await seite.locator("#isoliert").boundingBox();
+  const ebenen = await seite.getByRole("button", { name: "Ebenen" }).boundingBox();
+  const getrennt =
+    leiste.x + leiste.width <= ebenen.x || ebenen.x + ebenen.width <= leiste.x ||
+    leiste.y + leiste.height <= ebenen.y || ebenen.y + ebenen.height <= leiste.y;
+  assert.ok(getrennt, `Leiste ${JSON.stringify(leiste)} überlappt Ebenen ${JSON.stringify(ebenen)}`);
+  const knopf = await seite.locator("#karte").getByRole("button", { name: "Alles zeigen" }).boundingBox();
+  assert.ok(knopf.x >= 0 && knopf.y >= 0 && knopf.x + knopf.width <= 320 && knopf.y + knopf.height <= 568, `Knopf ${JSON.stringify(knopf)}`);
+  assert.ok(knopf.height >= 44 && leiste.height >= 44, "Knöpfe mindestens 44 px hoch");
+});

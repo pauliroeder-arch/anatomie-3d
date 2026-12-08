@@ -19,19 +19,24 @@ export function baueOberflaeche(dokument) {
   const karte = element("karte");
   const ebenen = element("ebenen");
   const quellen = element("quellen");
+  const isoliertLeiste = element("isoliert");
   let gescheitert = false;
   let schliesseKarte = () => {};
+  let allesZeigen = () => {};
 
   lage.textContent = ladeText(0, 0);
   element("neu-laden").addEventListener("click", () => dokument.defaultView.location.reload());
   element("suchform").addEventListener("submit", (ereignis) => ereignis.preventDefault());
   const suchfeld = baueSuchfeld(dokument, element("suche"), element("vorschlaege"));
 
-  // Escape schließt die Karte, außer ein anderes Element hat die Taste schon verbraucht (Vorschlagsliste, Dialog).
+  // Escape schließt die Karte, ohne Karte beendet es die Isolierung; außer ein anderes Element hat die Taste schon
+  // verbraucht (Vorschlagsliste, Dialog).
   dokument.addEventListener("keydown", (ereignis) => {
-    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || karte.hidden || quellen.open) return;
-    schliesseKarte();
+    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open) return;
+    if (!karte.hidden) schliesseKarte();
+    else if (!isoliertLeiste.hidden) allesZeigen();
   });
+  element("alles-zeigen").addEventListener("click", () => allesZeigen());
 
   const ebenenKnopf = element("ebenen-knopf");
   const ebenenFeld = element("ebenen-feld");
@@ -73,10 +78,20 @@ export function baueOberflaeche(dokument) {
       lage.hidden = true;
       ebenen.hidden = false;
     },
-    /** Karte zeigen (modell null → verbergen); beiSchliessen gilt auch für Escape. */
+    /** Karte zeigen (modell null → verbergen); beiSchliessen gilt auch für Escape. Rückrufe wie zeigeKarte in karte.js. */
     zeigeKarte(modell, rueckrufe) {
       schliesseKarte = rueckrufe.beiSchliessen;
       zeigeKarte(karte, modell, rueckrufe);
+    },
+    /** allesZeigen() für die Leiste „Isoliert“ und für Escape ohne offene Karte. */
+    verbindeIsolieren({ allesZeigen: neu }) {
+      allesZeigen = neu;
+    },
+    /** Leiste „Isoliert“ zeigen oder verbergen; der Kartenknopf heißt dann „Alles zeigen“ bzw. „Isolieren“. */
+    setzeIsoliert(an) {
+      isoliertLeiste.hidden = !an;
+      const knopf = karte.querySelector(".isolieren-knopf");
+      if (knopf) knopf.textContent = an ? "Alles zeigen" : "Isolieren";
     },
     /** knochen(an: boolean), durchsicht(anteil 0–0,8) */
     verbindeEbenen({ knochen, durchsicht }) {

@@ -50,8 +50,9 @@ export function karteModell(struktur, nachId) {
   };
 }
 
-/** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen(). */
-export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen }) {
+/** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen().
+ *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false }) {
   const dokument = element.ownerDocument;
   const neu = (tag, klasse, text) => {
     const knoten = dokument.createElement(tag);
@@ -102,6 +103,12 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen }) {
   schliessen.addEventListener("click", () => beiSchliessen());
   kopf.append(titel, schliessen);
   if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
+  if (beiIsolieren) {
+    const isolieren = neu("button", "isolieren-knopf", isoliert ? "Alles zeigen" : "Isolieren");
+    isolieren.type = "button";
+    isolieren.addEventListener("click", () => beiIsolieren());
+    kopf.append(isolieren);
+  }
   element.append(kopf);
 
   if (modell.kern.length) {
