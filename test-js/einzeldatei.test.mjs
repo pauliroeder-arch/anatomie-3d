@@ -1,11 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import { baueSeite, eigeneAdressen, baueEinzeldatei, MODUL_SKRIPT, GRENZE } from "../scripts/einzeldatei.mjs";
 
 const HTML = `<!doctype html><html><head>${MODUL_SKRIPT}</head><body><p>x</p></body></html>`;
 const CODE = "console.log(\"a $& $1 $' b\");\n";
-const TEILE = { html: HTML, code: CODE, daten: { a: "</script> <!-- ü" }, modell: Uint8Array.from([0, 1, 254, 255]) };
+const TEILE = { html: HTML, code: CODE, daten: { a: "</script> <!-- ü" }, modelle: { knochen: Uint8Array.from([0, 1, 254, 255]), muskeln: Uint8Array.from([7, 8, 9]) } };
 
 /** Inhalt des <script> mit dieser ID (eingebettete Teile enthalten nie ein „<“). */
 const inhalt = (html, id) => html.match(new RegExp(`<script[^>]* id="${id}">([^<]*)</script>`))[1];
@@ -22,10 +24,19 @@ test("Inhalte kommen unverändert zurück, jedes < maskiert", () => {
   assert.deepEqual(JSON.parse(json), TEILE.daten);
 });
 
-test("Modell kommt Byte für Byte zurück, nach dem Inhalt der Seite", () => {
+/** Eingebettetes Modell, entpackt. */
+const modell = (seite, name) => gunzipSync(Buffer.from(inhalt(seite, `modell-${name}`), "base64"));
+
+test("jedes Modell kommt gepackt hinein und entpackt Byte für Byte zurück, nach dem Inhalt der Seite", () => {
   const seite = baueSeite(TEILE);
-  assert.deepEqual(new Uint8Array(Buffer.from(inhalt(seite, "modell-daten"), "base64")), TEILE.modell);
-  assert.ok(seite.indexOf("<p>x</p>") < seite.indexOf('id="modell-daten"'), "Modell erst nach dem sichtbaren Inhalt");
+  for (const [name, bytes] of Object.entries(TEILE.modelle)) {
+    assert.deepEqual(new Uint8Array(modell(seite, name)), bytes, name);
+    assert.ok(seite.indexOf("<p>x</p>") < seite.indexOf(`id="modell-${name}"`), "Modell erst nach dem sichtbaren Inhalt");
+  }
+});
+
+test("Modellname, der keine schlichte ID ergibt: Abbruch", () => {
+  assert.throws(() => baueSeite({ ...TEILE, modelle: { 'a" b': Uint8Array.from([1]) } }), /Modellname/);
 });
 
 test("ohne Modul-Skript in index.html: Abbruch", () => {
@@ -38,7 +49,7 @@ test("</script oder <!-- im Bündel: Abbruch", () => {
 });
 
 test("Seite über 16 MiB: Abbruch", () => {
-  assert.throws(() => baueSeite({ ...TEILE, modell: new Uint8Array(GRENZE) }), /16 MiB/);
+  assert.throws(() => baueSeite({ ...TEILE, modelle: { knochen: randomBytes(GRENZE) } }), /16 MiB/);
 });
 
 test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten", () => {
@@ -52,7 +63,8 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte und Modell wie im Repo,
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
   const glb = await readFile(new URL("../app/models/knochen.glb", import.meta.url));
-  assert.ok(Buffer.from(inhalt(seite, "modell-daten"), "base64").equals(glb), "Modell weicht von app/models/knochen.glb ab");
+  assert.ok(modell(seite, "knochen").equals(glb), "Modell weicht von app/models/knochen.glb ab");
+  assert.ok(Buffer.from(inhalt(seite, "modell-knochen"), "base64").length < 0.8 * glb.length, "Modell nicht gepackt");
   const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), daten);
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
@@ -62,6 +74,6 @@ test("</body> im Code: Code bleibt unverändert, Inhalte und Modell landen am En
   const code = 'const vorlage = "</body>";\n';
   const seite = baueSeite({ ...TEILE, code });
   assert.ok(seite.includes(`<script type="module">\n${code}</script>`), "Code verändert");
-  assert.ok(seite.indexOf('id="modell-daten"') > seite.indexOf("<p>x</p>"), "Modell nicht am Ende");
+  assert.ok(seite.indexOf('id="modell-knochen"') > seite.indexOf("<p>x</p>"), "Modell nicht am Ende");
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), TEILE.daten);
 });

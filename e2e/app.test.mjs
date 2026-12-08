@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { readFile, stat } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp, bildAuswerten, pixelBei, nah } from "./hilfen.mjs";
-import { MODELL } from "../app/js/modell.js";
+import { MODELLE } from "../app/js/modell.js";
 
 let browser;
 let server;
@@ -58,7 +58,7 @@ test("Ladefortschritt", { timeout: 90_000 }, async (t) => {
           if (text && window.__ladetexte.at(-1) !== text) window.__ladetexte.push(text);
         }).observe(document, { subtree: true, childList: true, characterData: true });
       });
-      await s.route(`**/${MODELL.url}`, async (route) => {
+      await s.route(`**/${MODELLE.knochen}`, async (route) => {
         await new Promise((weiter) => setTimeout(weiter, 1000));
         await route.continue();
       });
@@ -70,7 +70,7 @@ test("Ladefortschritt", { timeout: 90_000 }, async (t) => {
   await bereit(seite);
   const texte = await seite.evaluate(() => window.__ladetexte);
   // Gesamtgröße aus der Datei, so wie die App sie schreibt (1 MB = 10⁶ Bytes, eine Nachkommastelle).
-  const { size } = await stat(new URL(`../app/${MODELL.url}`, import.meta.url));
+  const { size } = await stat(new URL(`../app/${MODELLE.knochen}`, import.meta.url));
   const gesamt = `${new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(size / 1e6)} MB`;
   assert.ok(
     texte.some((text) => new RegExp(`^Modell wird geladen … \\d+,\\d von ${gesamt}$`).test(text)),
@@ -81,7 +81,7 @@ test("Ladefortschritt", { timeout: 90_000 }, async (t) => {
 
 test("Modell fehlt", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
-    vorher: (s) => s.route(`**/${MODELL.url}`, (route) => route.fulfill({ status: 404, body: "fehlt" })),
+    vorher: (s) => s.route(`**/${MODELLE.knochen}`, (route) => route.fulfill({ status: 404, body: "fehlt" })),
   });
   await bereit(seite);
   const meldung = seite.getByText("Das Modell konnte nicht geladen werden.");

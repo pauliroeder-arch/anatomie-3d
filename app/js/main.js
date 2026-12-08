@@ -1,5 +1,5 @@
 // Einstieg: Oberfläche sofort, Inhalte und 3D-Ansicht parallel. Fällt die 3D-Ansicht aus, bleibt der Rest bedienbar.
-import { MODELL } from "./modell.js";
+import { MODELLE } from "./modell.js";
 import { eingebetteteDaten, eingebettetesModell } from "./eingebettet.js";
 import { baueOberflaeche } from "./oberflaeche.js";
 import { baueIndex, suche } from "./suche.js";
@@ -141,7 +141,7 @@ async function ladeAnsicht() {
   try {
     const { erstelleViewer } = await import("./viewer.js");
     atlas.viewer = await erstelleViewer(ui.ansicht, {
-      modell: eingebettetesModell(document) ?? MODELL.url,
+      modell: (await eingebettetesModell(document, "knochen")) ?? MODELLE.knochen,
       beiFortschritt: ui.zeigeFortschritt,
       beiFehler: ui.zeigeFehler,
     });

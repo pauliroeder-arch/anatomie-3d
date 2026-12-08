@@ -25,6 +25,7 @@ Auf dem iPhone (Safari) öffnet claude.ai das Artefakt im **Abfrage-Modus**: Saf
   - der Code aus `app/js/` mit esbuild zu einem Modul gebündelt; three.js bleibt extern über die Import-Map;
   - die Inhalte als `<script type="application/json" id="daten">`, `<` maskiert;
   - das Modell Base64-kodiert in `<script type="application/octet-stream" id="modell-daten">`.
+  - Nachtrag Stufe 3a: je Modell ein Element `id="modell-<name>"`, gzip-gepackt (Seite 5,5 → 3,9 MiB), damit auch die Muskeln in die 16 MiB passen.
 - Die App nimmt Eingebettetes, wenn es da ist, sonst lädt sie wie bisher.
 - three.js lädt erst beim Aufbau der Ansicht (dynamischer Import). Sonst zöge esbuild es an den Anfang des Bündels, und ohne three.js liefe gar nichts.
 - Ladeanzeige ohne Fortschritt: „Modell wird geladen …“ statt „… 0,0 MB“.

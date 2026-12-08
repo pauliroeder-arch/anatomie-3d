@@ -7,12 +7,17 @@ export function eingebetteteDaten(dokument) {
   return element ? JSON.parse(element.textContent) : null;
 }
 
-/** Modell aus <script type="application/octet-stream" id="modell-daten"> (Base64); null, wenn keins eingebettet ist. */
-export function eingebettetesModell(dokument) {
-  const element = dokument.getElementById("modell-daten");
+/** Modell mit diesem Namen aus <script type="application/octet-stream" id="modell-<name>">: Base64 einer
+ *  gzip-Datei, im Browser entpackt. null, wenn keins eingebettet ist (Entwicklungsfassung). */
+export async function eingebettetesModell(dokument, name) {
+  const element = dokument.getElementById(`modell-${name}`);
   if (!element) return null;
+  if (typeof DecompressionStream !== "function") {
+    throw new Error("Dieser Browser kann das Modell nicht entpacken. Bitte den Browser aktualisieren.");
+  }
   const binaer = atob(element.textContent);
   const bytes = new Uint8Array(binaer.length);
   for (let i = 0; i < binaer.length; i += 1) bytes[i] = binaer.charCodeAt(i);
-  return bytes.buffer;
+  const entpackt = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(entpackt).arrayBuffer();
 }

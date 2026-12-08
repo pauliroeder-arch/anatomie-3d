@@ -4,21 +4,28 @@
 // Aufruf: npm run einzeldatei
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
-import { MODELL } from "../app/js/modell.js";
+import { MODELLE } from "../app/js/modell.js";
 
 const APP = new URL("../app/", import.meta.url);
 export const MODUL_SKRIPT = '<script type="module" src="js/main.js"></script>';
 export const GRENZE = 16 * 1024 * 1024; // Bytes: so groß darf eine Artefakt-Seite höchstens sein
 
-/** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und Modell kommen vor </body>,
- *  also nach dem sichtbaren Inhalt. Bricht ab, wenn etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, modell }) {
+/** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und Modelle kommen vor </body>,
+ *  also nach dem sichtbaren Inhalt. Jedes Modell wird gzip-gepackt (der Browser entpackt es erst, wenn er es
+ *  braucht). Bricht ab, wenn etwas davon nicht sicher in die Seite passt. */
+export function baueSeite({ html, code, daten, modelle }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
   if (html.split("</body>").length !== 2) throw new Error("app/index.html: </body> genau einmal erwartet");
   for (const folge of ["</script", "<!--"]) {
     if (code.toLowerCase().includes(folge)) throw new Error(`Bündel enthält ${folge}: so kann es nicht in die Seite`);
   }
+  const eingebettet = Object.entries(modelle).map(([name, bytes]) => {
+    if (!/^[a-z]+$/.test(name)) throw new Error(`Modellname ${JSON.stringify(name)}: nur Kleinbuchstaben erlaubt`);
+    const gepackt = gzipSync(bytes, { level: 9 }).toString("base64");
+    return `<script type="application/octet-stream" id="modell-${name}">${gepackt}</script>\n`;
+  });
   // Erst </body>, dann der Code: Ein „</body>“ im Code bliebe so unberührt. Ersetzen per Funktion, sonst
   // blieben Folgen wie $& im Code nicht, was sie sind.
   const seite = html
@@ -26,7 +33,7 @@ export function baueSeite({ html, code, daten, modell }) {
       "</body>",
       () =>
         `<script type="application/json" id="daten">${JSON.stringify(daten).replaceAll("<", "\\u003c")}</script>\n` +
-        `<script type="application/octet-stream" id="modell-daten">${Buffer.from(modell).toString("base64")}</script>\n` +
+        eingebettet.join("") +
         "</body>",
     )
     .replace(MODUL_SKRIPT, () => `<script type="module">\n${code}</script>`);
@@ -49,10 +56,10 @@ export function eigeneAdressen(html) {
 
 /** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map). */
 export async function baueEinzeldatei() {
-  const [html, daten, modell, buendel] = await Promise.all([
+  const namen = Object.keys(MODELLE);
+  const [html, daten, buendel, ...dateien] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
-    readFile(new URL(MODELL.url, APP)),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
       bundle: true,
@@ -62,8 +69,10 @@ export async function baueEinzeldatei() {
       write: false,
       logLevel: "silent",
     }),
+    ...namen.map((name) => readFile(new URL(MODELLE[name], APP))),
   ]);
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, modell });
+  const modelle = Object.fromEntries(namen.map((name, i) => [name, dateien[i]]));
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, modelle });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;

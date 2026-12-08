@@ -66,7 +66,7 @@ npm run einzeldatei
 
 1. Das schreibt `dist/index.html`:
    - der Code aus `app/js/`, mit esbuild zu einem Modul gebündelt;
-   - `app/data/strukturen.json` und `app/models/knochen.glb` eingebettet.
+   - `app/data/strukturen.json` eingebettet, dazu jedes Modell aus `MODELLE` (`app/js/modell.js`), gzip-gepackt; der Browser entpackt es selbst (`DecompressionStream`).
    - three.js und die Schrift kommen weiter von ihren CDNs.
 2. Der Bau bricht ab, wenn die Seite über **16 MiB** käme oder noch auf eigene Dateien zeigt.
 3. `dist/index.html` als **einzige Datei** des Artefakts veröffentlichen. Die übrigen Dateien dabei entfernen (`publish_files` im Modus `replace`).
