@@ -143,6 +143,16 @@ const patellaLage = (seite) =>
     };
   });
 
+/** Nur die Knochen, ohne Teile und Punkte: Die Marker-Tests prüfen die Mechanik mit Probepunkten und dürfen
+ *  nicht davon abhängen, welche echten Punkte freigegeben sind (z. B. „Vorderseite Femurschaft“ an derselben Stelle). */
+async function nurKnochen(route) {
+  const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
+  daten.strukturen = daten.strukturen.filter((s) => s.typ === "knochen").map((s) => ({ ...s, listen: [] }));
+  await route.fulfill({ json: daten });
+}
+const nurKnochenOeffnen = (t, optionen = {}) =>
+  oeffne(t, { ...optionen, vorher: (s) => s.route("**/data/strukturen.json", nurKnochen) });
+
 /** Legt einen Probe-Knochenpunkt am Femur an: dort, wo der Strahl durch die Femurmitte den Knochen trifft,
  *  oder 20 mm tiefer im Knochen (verdeckt). */
 function probePunkt(seite, { id, latein, verdeckt = false }) {
@@ -242,7 +252,7 @@ test("Kameraflug dauert etwa 650 ms", { timeout: 90_000 }, async (t) => {
 });
 
 test("Fokus macht die anderen Knochen blass", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t);
+  const { seite } = await nurKnochenOeffnen(t);
   await bereit(seite);
   const tibia = await position(seite, "tibia-r");
   const femur = await position(seite, "femur-r");
@@ -256,7 +266,7 @@ test("Fokus macht die anderen Knochen blass", { timeout: 90_000 }, async (t) => 
 });
 
 test("Tipp auf Marker wählt den Knochenpunkt", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t);
+  const { seite } = await nurKnochenOeffnen(t);
   await bereit(seite);
   await probePunkt(seite, { id: "probe-vorne", latein: "Probe vorne" });
   await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
@@ -266,7 +276,7 @@ test("Tipp auf Marker wählt den Knochenpunkt", { timeout: 90_000 }, async (t) =
 });
 
 test("verdeckter Marker zählt nicht", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t);
+  const { seite } = await nurKnochenOeffnen(t);
   await bereit(seite);
   await probePunkt(seite, { id: "probe-hinten", latein: "Probe hinten", verdeckt: true });
   await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
@@ -276,7 +286,7 @@ test("verdeckter Marker zählt nicht", { timeout: 90_000 }, async (t) => {
 });
 
 test("Knochenpunkt: Markierung in Karmin und Namensschild", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  const { seite } = await nurKnochenOeffnen(t, { kontext: { reducedMotion: "reduce" } });
   await bereit(seite);
   await probePunkt(seite, { id: "probe-vorne", latein: "Probe vorne" });
   await seite.evaluate(() => window.__atlas.waehle("probe-vorne"));
@@ -325,11 +335,9 @@ const TROCHANTER = {
   mehr: [], listen: [], hinweis: "", quellen: ["zusammenfassung"], suchbegriffe: [], im_skript: true,
 };
 
-/** Die echten Inhalte plus Trochanter major (der steht in der App erst nach der Freigabe der Punkte). */
+/** Die echten Inhalte, Trochanter major als fester Testeintrag (ersetzt den echten, damit die Tests nicht vom Inhalt abhängen). */
 async function mitTrochanter(route) {
-  const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
-  daten.strukturen.push(TROCHANTER);
-  await route.fulfill({ json: daten });
+  return mitPunkten(TROCHANTER)(route);
 }
 
 test("Tippfehler-Suche", { timeout: 90_000 }, async (t) => {
@@ -412,12 +420,15 @@ const LANG = {
   quellen: ["zusammenfassung"], suchbegriffe: [], im_skript: true,
 };
 
-/** Die echten Inhalte plus Testpunkte. */
-const mitPunkten = (...punkte) => async (route) => {
-  const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
-  daten.strukturen.push(...punkte);
-  await route.fulfill({ json: daten });
-};
+/** Die echten Inhalte plus Testpunkte; ein Testpunkt ersetzt einen echten Eintrag mit derselben ID (keine doppelten IDs). */
+function mitPunkten(...punkte) {
+  return async (route) => {
+    const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
+    const ids = new Set(punkte.map((p) => p.id));
+    daten.strukturen = [...daten.strukturen.filter((s) => !ids.has(s.id)), ...punkte];
+    await route.fulfill({ json: daten });
+  };
+}
 
 test("Karte: Latein, Deutsch, Kernzeilen, Knochen-Link, mehr, Schließen und Escape", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { vorher: (s) => s.route("**/data/strukturen.json", mitPunkten(TROCHANTER)) });

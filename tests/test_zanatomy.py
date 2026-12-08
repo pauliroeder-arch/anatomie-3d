@@ -6,6 +6,7 @@ import trimesh
 
 from pipeline.blendfile import Hook
 from pipeline.geometrie import extrem_punkt, naechster_oberflaechenpunkt
+from pipeline.inhalte import RADIUS_MM
 from pipeline.zanatomy import APP_AUS_BLENDER, faecher, linienenden, merkmal_anker, weltgeometrie
 
 
@@ -63,8 +64,31 @@ def test_merkmal_hook_nur_mit_voller_kraft():
 
 def test_regel_gegen_zanatomy_mt3(blend):
     p, d = weltgeometrie(blend, "Third metatarsal bone.r")
-    regel = extrem_punkt(p, "oben", box={"z": [0.8, 1.0]})
-    assert np.linalg.norm(regel - merkmal_anker(blend, "Head of metatarsal bone")) <= 0.015
+    regel = extrem_punkt(p, "oben", box={"z": [0.9, 1.0]})
+    assert np.linalg.norm(regel - merkmal_anker(blend, "Head of metatarsal bone")) <= 0.010
+
+
+@pytest.mark.parametrize("n", [1, 2, 3, 4, 5])
+def test_mittelfuss_regeln(blend, inhalte_roh, n):
+    # Der Mittelfuß fällt nach vorne ab: „oben“ in einer z-Box landet am hinteren Rand der Box.
+    # Das Köpfchen muss also im vorderen Kopf liegen (nicht am Hals), der Körper in der Schaftmitte,
+    # und die Körperfläche darf weder die Basis noch das Köpfchen erreichen.
+    knochen = {k.id: k for k in inhalte_roh.knochen}
+    punkte = {p.id: p for p in inhalte_roh.punkte}
+    lage = {}
+    for teil in ("basis", "corpus", "caput"):
+        punkt = punkte[f"{teil}-ossis-metatarsi-{n}"]
+        (a,) = punkt.anker
+        p, _ = weltgeometrie(blend, knochen[a["knochen"]].zanatomy)
+        q = extrem_punkt(p, a["richtung"], box=a.get("box"))
+        anteil = (q[2] - p[:, 2].min()) / (p[:, 2].max() - p[:, 2].min())
+        radius = (punkt.radius_mm if punkt.radius_mm is not None else RADIUS_MM[punkt.form]) / 1000
+        lage[teil] = (q, anteil, radius)
+    assert lage["caput"][1] >= 0.85
+    assert 0.45 <= lage["corpus"][1] <= 0.60
+    for nachbar in ("basis", "caput"):
+        abstand = np.linalg.norm(lage["corpus"][0] - lage[nachbar][0])
+        assert abstand > max(lage["corpus"][2], lage[nachbar][2]), nachbar
 
 
 def test_achsen():

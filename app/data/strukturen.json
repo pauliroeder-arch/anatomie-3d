@@ -762,7 +762,27 @@
    "mehr": [
     "Aufgabe: Rumpflast über ISG und Hüftgelenk auf die Beine übertragen."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Teile",
+     "ids": [
+      "os-ilium",
+      "os-ischii",
+      "os-pubis"
+     ]
+    },
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "acetabulum",
+      "facies-lunata",
+      "fossa-acetabuli",
+      "incisura-acetabuli",
+      "limbus-acetabuli",
+      "foramen-obturatum"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -857,7 +877,14 @@
    "mehr": [
     "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis I)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "seitenflaechen-wirbelkoerper-th12-l4"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -883,7 +910,15 @@
    "mehr": [
     "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica XII, Vertebra lumbalis II)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "seitenflaechen-wirbelkoerper-th12-l4",
+      "procc-costales-l1-l5"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -909,7 +944,15 @@
    "mehr": [
     "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis I, Vertebra lumbalis III)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "seitenflaechen-wirbelkoerper-th12-l4",
+      "procc-costales-l1-l5"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -935,7 +978,15 @@
    "mehr": [
     "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis II, Vertebra lumbalis IV)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "seitenflaechen-wirbelkoerper-th12-l4",
+      "procc-costales-l1-l5"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -961,7 +1012,15 @@
    "mehr": [
     "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis III, Vertebra lumbalis V)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "seitenflaechen-wirbelkoerper-th12-l4",
+      "procc-costales-l1-l5"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -987,7 +1046,14 @@
    "mehr": [
     "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis IV, Os sacrum)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "procc-costales-l1-l5"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1015,7 +1081,35 @@
    "mehr": [
     "Femurkondylen: unten flach (Kontakt in Extension), hinten rund (Kontakt in Flexion)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "caput-femoris",
+      "fovea-capitis",
+      "collum-femoris",
+      "trochanter-major",
+      "trochanter-major-spitze",
+      "trochanter-major-laterale-flaeche",
+      "fossa-trochanterica",
+      "trochanter-minor",
+      "linea-intertrochanterica",
+      "crista-intertrochanterica",
+      "linea-pectinea",
+      "tuberositas-glutea",
+      "linea-aspera",
+      "linea-aspera-labium-mediale",
+      "linea-aspera-labium-laterale",
+      "vorderseite-femurschaft",
+      "condylus-medialis-femoris",
+      "condylus-lateralis-femoris",
+      "epicondylus-medialis",
+      "epicondylus-lateralis",
+      "facies-patellaris",
+      "fossa-intercondylaris"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1038,7 +1132,14 @@
     "Gleitet bei Beugung 5–7 cm nach distal."
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "facies-articularis-patellae"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1059,7 +1160,23 @@
     "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis"
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "condylus-medialis-tibiae",
+      "condylus-lateralis-tibiae",
+      "area-intercondylaris-anterior",
+      "area-intercondylaris-posterior",
+      "eminentia-intercondylaris",
+      "tuberositas-tibiae",
+      "facies-medialis-tibiae",
+      "margo-anterior-tibiae",
+      "malleolus-medialis",
+      "facies-articularis-inferior"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1083,7 +1200,17 @@
     "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis"
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "caput-fibulae",
+      "collum-fibulae",
+      "corpus-fibulae",
+      "malleolus-lateralis"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1107,7 +1234,14 @@
     "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "trochlea-tali"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1136,7 +1270,15 @@
     "Lateral: über Calcaneus + Os cuboideum zum Caput metatarsi V (ca. 15 %)",
     "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "tuber-calcanei",
+      "sustentaculum-tali"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1164,7 +1306,14 @@
     "**Pfannenband** (Lig. calcaneonaviculare plantare, vom Sustentaculum tali zum Os naviculare)",
     "**Klinische Einteilung**: Rückfuß (Talus, Calcaneus), Mittelfuß (Naviculare, Cuboideum, Cuneiformia), Vorfuß (Metatarsalia, Zehen)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "tuberositas-ossis-navicularis"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1293,7 +1442,16 @@
    "mehr": [
     "**Hallux valgus**: Os metatarsi I weicht nach medial ab, die Großzehe nach lateral."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "basis-ossis-metatarsi-1",
+      "corpus-ossis-metatarsi-1",
+      "caput-ossis-metatarsi-1"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1323,7 +1481,16 @@
     "Längsgewölbe: medial stärker, höchster Punkt ist der 2. Strahl (2. Zehe, Os metatarsi II, Os cuneiforme intermedium, Os naviculare, Talus; Skript S. 75)",
     "**Spreizfuß (Pes transversus)**: durch Fehlbelastung (enge, hohe Schuhe). Vorfuß verbreitert, Last auf den Metatarsalköpfchen II–III, Schwielen. Häufige Folge: Hallux valgus."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "basis-ossis-metatarsi-2",
+      "corpus-ossis-metatarsi-2",
+      "caput-ossis-metatarsi-2"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1350,7 +1517,16 @@
     "**Spreizfuß (Pes transversus)**: durch Fehlbelastung (enge, hohe Schuhe). Vorfuß verbreitert, Last auf den Metatarsalköpfchen II–III, Schwielen. Häufige Folge: Hallux valgus."
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "basis-ossis-metatarsi-3",
+      "corpus-ossis-metatarsi-3",
+      "caput-ossis-metatarsi-3"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1376,7 +1552,16 @@
     "**Metatarsus (Mittelfuß)**: Ossa metatarsalia I–V (Basis, Corpus, Caput)"
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "basis-ossis-metatarsi-4",
+      "corpus-ossis-metatarsi-4",
+      "caput-ossis-metatarsi-4"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1405,7 +1590,17 @@
    "mehr": [
     "Lateral: über Calcaneus + Os cuboideum zum Caput metatarsi V (ca. 15 %)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "basis-ossis-metatarsi-5",
+      "corpus-ossis-metatarsi-5",
+      "caput-ossis-metatarsi-5",
+      "tuberositas-ossis-metatarsi-5"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
@@ -1781,6 +1976,3083 @@
    "suchbegriffe": [
     "Sesambeine der Großzehe"
    ],
+   "im_skript": true
+  },
+  {
+   "id": "os-ilium",
+   "typ": "teil",
+   "ebene": "knochen",
+   "latein": "Os ilium",
+   "deutsch": "Darmbein",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "anker": [
+    [
+     -0.094,
+     0.95537,
+     -0.01802
+    ]
+   ],
+   "radius": 0.045,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "crista-iliaca",
+      "spina-iliaca-anterior-superior",
+      "spina-iliaca-anterior-inferior",
+      "spina-iliaca-posterior-superior",
+      "spina-iliaca-posterior-inferior",
+      "linea-glutea-anterior",
+      "linea-glutea-posterior",
+      "linea-glutea-inferior",
+      "fossa-iliaca",
+      "facies-auricularis",
+      "tuberositas-iliaca",
+      "linea-arcuata"
+     ]
+    }
+   ],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-ischii",
+   "typ": "teil",
+   "ebene": "knochen",
+   "latein": "Os ischii",
+   "deutsch": "Sitzbein",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "anker": [
+    [
+     -0.055,
+     0.80404,
+     -0.04735
+    ]
+   ],
+   "radius": 0.045,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "tuber-ischiadicum",
+      "spina-ischiadica",
+      "incisura-ischiadica-major",
+      "incisura-ischiadica-minor",
+      "corpus-ossis-ischii",
+      "ramus-ossis-ischii"
+     ]
+    }
+   ],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-pubis",
+   "typ": "teil",
+   "ebene": "knochen",
+   "latein": "Os pubis",
+   "deutsch": "Schambein",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "anker": [
+    [
+     -0.00502,
+     0.84078,
+     0.04032
+    ]
+   ],
+   "radius": 0.045,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "tuberculum-pubicum",
+      "pecten-ossis-pubis",
+      "ramus-superior-ossis-pubis",
+      "ramus-inferior-ossis-pubis",
+      "facies-symphysialis"
+     ]
+    }
+   ],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "seitenflaechen-wirbelkoerper-th12-l4",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Seitenflächen Wirbelkörper Th12–L4",
+   "deutsch": "",
+   "region": "Wirbelsäule",
+   "knochen": [
+    "vertebra-th12",
+    "vertebra-l1",
+    "vertebra-l2",
+    "vertebra-l3",
+    "vertebra-l4"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.02175,
+     1.14878,
+     -0.03094
+    ],
+    [
+     -0.022,
+     1.10431,
+     -0.00647
+    ],
+    [
+     -0.02303,
+     1.06931,
+     -0.00656
+    ],
+    [
+     -0.02224,
+     1.03707,
+     -0.00838
+    ],
+    [
+     -0.02522,
+     1.015,
+     -0.0189
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Iliopsoas: Psoas major",
+    "**Knochen:** Vertebra thoracica XII, Vertebra lumbalis I, Vertebra lumbalis II, Vertebra lumbalis III, Vertebra lumbalis IV"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "procc-costales-l1-l5",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Procc. costales L1–L5",
+   "deutsch": "Rippenfortsätze L1–L5",
+   "region": "Wirbelsäule",
+   "knochen": [
+    "vertebra-l1",
+    "vertebra-l2",
+    "vertebra-l3",
+    "vertebra-l4",
+    "vertebra-l5"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.03721,
+     1.11246,
+     -0.04221
+    ],
+    [
+     -0.04179,
+     1.08305,
+     -0.04046
+    ],
+    [
+     -0.04172,
+     1.05027,
+     -0.03192
+    ],
+    [
+     -0.04437,
+     1.02228,
+     -0.0332
+    ],
+    [
+     -0.05292,
+     0.99668,
+     -0.03217
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Iliopsoas: Psoas major",
+    "**Knochen:** Vertebra lumbalis I, Vertebra lumbalis II, Vertebra lumbalis III, Vertebra lumbalis IV, Vertebra lumbalis V"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-lendenwirbel"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "crista-iliaca",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Crista iliaca",
+   "deutsch": "Darmbeinkamm",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.12474,
+     0.99862,
+     0.00619
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "spina-iliaca-anterior-superior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Spina iliaca anterior superior",
+   "deutsch": "oberer, vorderer Darmbeinstachel",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.12061,
+     0.94506,
+     0.05573
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Tensor fasciae latae, Sartorius",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-ilium"
+   ],
+   "suchbegriffe": [
+    "SIAS"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "spina-iliaca-anterior-inferior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Spina iliaca anterior inferior",
+   "deutsch": "unterer, vorderer Darmbeinstachel",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.09379,
+     0.88869,
+     0.0236
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Quadriceps: Rectus femoris",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-ilium"
+   ],
+   "suchbegriffe": [
+    "SIAI"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "spina-iliaca-posterior-superior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Spina iliaca posterior superior",
+   "deutsch": "oberer, hinterer Darmbeinstachel",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.03834,
+     0.94915,
+     -0.08178
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-ilium"
+   ],
+   "suchbegriffe": [
+    "SIPS"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "spina-iliaca-posterior-inferior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Spina iliaca posterior inferior",
+   "deutsch": "unterer, hinterer Darmbeinstachel",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.04729,
+     0.91607,
+     -0.05791
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-ilium"
+   ],
+   "suchbegriffe": [
+    "SIPI"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "linea-glutea-anterior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea glutea anterior",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.10412,
+     0.96877,
+     -0.01314
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Gluteus medius (Facies glutea zwischen Linea glutea posterior und anterior), Gluteus minimus (Facies glutea zwischen Linea glutea anterior und inferior)",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "linea-glutea-posterior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea glutea posterior",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.06513,
+     0.95392,
+     -0.07027
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Gluteus maximus (Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale), Gluteus medius (Facies glutea zwischen Linea glutea posterior und anterior)",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "linea-glutea-inferior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea glutea inferior",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.10187,
+     0.90446,
+     0.00458
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Gluteus minimus (Facies glutea zwischen Linea glutea anterior und inferior)",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-iliaca",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa iliaca",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.08791,
+     0.93806,
+     -0.00738
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Iliopsoas: Iliacus",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "facies-auricularis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Facies auricularis",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.0516,
+     0.92983,
+     -0.03492
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-iliaca",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas iliaca",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.05615,
+     0.98637,
+     -0.0654
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "linea-arcuata",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea arcuata",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.05551,
+     0.88715,
+     0.00408
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuber-ischiadicum",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuber ischiadicum",
+   "deutsch": "Sitzbeinhöcker",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.0678,
+     0.81515,
+     -0.04743
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Gemellus inferior, Quadratus femoris, Adductor magnus, Biceps femoris: Caput longum, Semitendinosus, Semimembranosus",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "spina-ischiadica",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Spina ischiadica",
+   "deutsch": "Sitzbeindorn",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.04277,
+     0.86707,
+     -0.05199
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Gemellus superior",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-sitzbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "incisura-ischiadica-major",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Incisura ischiadica major",
+   "deutsch": "große Sitzbeineinziehung",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.06227,
+     0.90917,
+     -0.03123
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-sitzbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "incisura-ischiadica-minor",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Incisura ischiadica minor",
+   "deutsch": "kleine Sitzbeineinziehung",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.05403,
+     0.85345,
+     -0.04831
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-sitzbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "corpus-ossis-ischii",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Corpus ossis ischii",
+   "deutsch": "Sitzbeinkörper",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.06506,
+     0.83365,
+     -0.028
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-sitzbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "ramus-ossis-ischii",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Ramus ossis ischii",
+   "deutsch": "Sitzbeinast",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.04388,
+     0.81021,
+     -0.02248
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Adductor magnus",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-sitzbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-pubicum",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum pubicum",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.03218,
+     0.84722,
+     0.04369
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pecten-ossis-pubis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Pecten ossis pubis",
+   "deutsch": "Schambeinkamm",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.04879,
+     0.87084,
+     0.0262
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Pectineus",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-pubis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "ramus-superior-ossis-pubis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Ramus superior ossis pubis",
+   "deutsch": "oberer Schambeinast",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.03936,
+     0.86185,
+     0.03331
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Pectineus, Adductor longus",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-pubis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "ramus-inferior-ossis-pubis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Ramus inferior ossis pubis",
+   "deutsch": "unterer Schambeinast",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.01896,
+     0.82421,
+     0.02219
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Adductor brevis, Adductor magnus, Gracilis",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-pubis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "facies-symphysialis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Facies symphysialis",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.00617,
+     0.84758,
+     0.04758
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "acetabulum",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Acetabulum",
+   "deutsch": "Hüftpfanne",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.05752,
+     0.87089,
+     -0.01487
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Quadriceps: Rectus femoris (SIAI, Pfannendach Acetabulum)",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "facies-lunata",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Facies lunata",
+   "deutsch": "halbmondförmige Gelenkfläche",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07071,
+     0.87983,
+     -0.01177
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-acetabulum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-acetabuli",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa acetabuli",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.06193,
+     0.8662,
+     -0.01994
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "incisura-acetabuli",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Incisura acetabuli",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.05501,
+     0.86069,
+     -0.0071
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "limbus-acetabuli",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Limbus acetabuli",
+   "deutsch": "knöcherner Pfannenrand",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.09161,
+     0.87562,
+     -0.0271
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "foramen-obturatum",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Foramen obturatum",
+   "deutsch": "",
+   "region": "Becken",
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.04979,
+     0.85803,
+     -0.00479
+    ],
+    [
+     -0.03314,
+     0.81158,
+     -0.00422
+    ],
+    [
+     -0.0271,
+     0.83692,
+     0.01983
+    ],
+    [
+     -0.04614,
+     0.83113,
+     -0.02515
+    ]
+   ],
+   "radius": 0.015,
+   "kern": [
+    "**U:** Obturatorius internus (Foramen obturatum, Innenseite), Obturatorius externus (Foramen obturatum, Außenseite)",
+    "**Knochen:** Os coxae"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "caput-femoris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput femoris",
+   "deutsch": "Oberschenkelkopf",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07486,
+     0.88175,
+     8e-05
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-femur"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fovea-capitis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fovea capitis",
+   "deutsch": "Hüftkopfgrube",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.06416,
+     0.8636,
+     -0.00969
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberschenkelknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "collum-femoris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Collum femoris",
+   "deutsch": "Oberschenkelhals",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.0829,
+     0.83374,
+     -0.0024
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-femur"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "trochanter-major",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Trochanter major",
+   "deutsch": "großer Rollhügel",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.14545,
+     0.84319,
+     -0.01447
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Quadriceps: Vastus lateralis",
+    "**A:** Gluteus medius, Gluteus minimus, Piriformis",
+    "**Tastbar:** ja",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberschenkelknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "trochanter-major-spitze",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Trochanter major, Spitze",
+   "deutsch": "Spitze des großen Rollhügels",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.12908,
+     0.8592,
+     -0.02193
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**A:** Gluteus medius, Gluteus minimus, Piriformis",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberschenkelknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "trochanter-major-laterale-flaeche",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Trochanter major, laterale Fläche",
+   "deutsch": "seitliche Fläche des großen Rollhügels",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.14816,
+     0.83203,
+     -0.01249
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Vastus lateralis",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberschenkelknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-trochanterica",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa trochanterica",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.12442,
+     0.84885,
+     -0.01398
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**A:** Obturatorius internus + externus, Gemellus superior + inferior",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "trochanter-minor",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Trochanter minor",
+   "deutsch": "kleiner Rollhügel",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.08992,
+     0.78734,
+     -0.02564
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**A:** Iliopsoas",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberschenkelknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "linea-intertrochanterica",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea intertrochanterica",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.10383,
+     0.82624,
+     0.00214
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "Gelenkkapsel, Lig. iliofemorale; **U:** Vastus medialis",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "crista-intertrochanterica",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Crista intertrochanterica",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.11666,
+     0.81036,
+     -0.0358
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**A:** Quadratus femoris",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "linea-pectinea",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea pectinea",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.10254,
+     0.76655,
+     -0.02105
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**A:** Pectineus",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-glutea",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas glutea",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.11523,
+     0.77499,
+     -0.02576
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**A:** Gluteus maximus (kaudale Fasern)",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "linea-aspera",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea aspera",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.09685,
+     0.65801,
+     -0.01753
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Quadriceps: Vastus medialis, Quadriceps: Vastus lateralis, Biceps femoris: Caput breve",
+    "**A:** Adductor longus, Adductor brevis, Adductor magnus",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "linea-aspera-labium-mediale",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea aspera, Labium mediale",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.07855,
+     0.5574,
+     -0.01736
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**A:** Adductor longus, brevis, magnus (tiefer Teil); **U:** Vastus medialis",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "linea-aspera-labium-laterale",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea aspera, Labium laterale",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.09311,
+     0.56537,
+     -0.02201
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**U:** Vastus lateralis, Biceps femoris Caput breve",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "vorderseite-femurschaft",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Vorderseite Femurschaft",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.09645,
+     0.6576,
+     0.0115
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Vastus intermedius",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "condylus-medialis-femoris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Condylus medialis femoris",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.05146,
+     0.43474,
+     -0.04716
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "condylus-lateralis-femoris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Condylus lateralis femoris",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.10022,
+     0.43938,
+     -0.04724
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Popliteus",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "epicondylus-medialis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Epicondylus medialis",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.03377,
+     0.45183,
+     -0.03486
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**A:** Adductor magnus (sehniger Teil); **U:** Gastrocnemius Caput mediale",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "epicondylus-lateralis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Epicondylus lateralis",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.11544,
+     0.45926,
+     -0.0295
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Gastrocnemius Caput laterale",
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "facies-patellaris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Facies patellaris",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.08098,
+     0.44972,
+     -0.00395
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-intercondylaris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa intercondylaris",
+   "deutsch": "",
+   "region": "Femur",
+   "knochen": [
+    "femur-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07526,
+     0.45642,
+     -0.03598
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Femur"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "facies-articularis-patellae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Facies articularis patellae",
+   "deutsch": "",
+   "region": "Knie",
+   "knochen": [
+    "patella-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07835,
+     0.43809,
+     -0.00314
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Patella"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "condylus-medialis-tibiae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Condylus medialis tibiae",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.04025,
+     0.41034,
+     -0.04285
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**A:** Gracilis, Sartorius, Semitendinosus, Semimembranosus",
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "condylus-lateralis-tibiae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Condylus lateralis tibiae",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.11321,
+     0.42191,
+     -0.02867
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Extensor digitorum longus",
+    "**A:** Tensor fasciae latae",
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "area-intercondylaris-anterior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Area intercondylaris anterior",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.0666,
+     0.43006,
+     -0.02047
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "area-intercondylaris-posterior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Area intercondylaris posterior",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07161,
+     0.42374,
+     -0.04808
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "eminentia-intercondylaris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Eminentia intercondylaris",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.07033,
+     0.43007,
+     -0.03816
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-tibiae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas tibiae",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.08815,
+     0.39794,
+     0.00418
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**A:** Quadriceps: Rectus femoris, Quadriceps: Vastus medialis, Quadriceps: Vastus lateralis, Quadriceps: Vastus intermedius",
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "facies-medialis-tibiae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Facies medialis tibiae",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07307,
+     0.34424,
+     -0.00776
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "margo-anterior-tibiae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Margo anterior tibiae",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.08546,
+     0.31756,
+     -0.00137
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "malleolus-medialis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Malleolus medialis",
+   "deutsch": "Innenknöchel",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.04619,
+     0.08956,
+     -0.03725
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schienbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "facies-articularis-inferior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Facies articularis inferior",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "knochen": [
+    "tibia-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07209,
+     0.08672,
+     -0.0421
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Tibia"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "caput-fibulae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput fibulae",
+   "deutsch": "Wadenbeinköpfchen",
+   "region": "Unterschenkel",
+   "knochen": [
+    "fibula-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.12457,
+     0.39885,
+     -0.04021
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Extensor digitorum longus, Fibularis longus, Soleus",
+    "**A:** Biceps femoris: Caput longum, Biceps femoris: Caput breve",
+    "**Knochen:** Fibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "collum-fibulae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Collum fibulae",
+   "deutsch": "Fibulahals",
+   "region": "Unterschenkel",
+   "knochen": [
+    "fibula-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.11548,
+     0.38056,
+     -0.04072
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Soleus",
+    "**Knochen:** Fibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "corpus-fibulae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Corpus fibulae",
+   "deutsch": "Wadenbeinschaft",
+   "region": "Unterschenkel",
+   "knochen": [
+    "fibula-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.11248,
+     0.28963,
+     -0.04371
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**U:** Extensor hallucis longus, Extensor digitorum longus, Fibularis tertius (variabel), Fibularis longus, Fibularis brevis, Tibialis posterior, Flexor hallucis longus",
+    "**Knochen:** Fibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "malleolus-lateralis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Malleolus lateralis",
+   "deutsch": "Außenknöchel",
+   "region": "Unterschenkel",
+   "knochen": [
+    "fibula-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.10823,
+     0.069,
+     -0.0496
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Fibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "trochlea-tali",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Trochlea tali",
+   "deutsch": "Sprungbeinrolle",
+   "region": "Fuß",
+   "knochen": [
+    "talus-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07399,
+     0.08322,
+     -0.04307
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Talus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-sprungbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuber-calcanei",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuber calcanei",
+   "deutsch": "Fersenhöcker",
+   "region": "Fuß",
+   "knochen": [
+    "calcaneus-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.06813,
+     0.02447,
+     -0.08697
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Abductor hallucis, Flexor digitorum brevis, Abductor digiti minimi",
+    "**A:** Gastrocnemius, Soleus, Plantaris",
+    "**Knochen:** Calcaneus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-calcaneus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "sustentaculum-tali",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Sustentaculum tali",
+   "deutsch": "",
+   "region": "Fuß",
+   "knochen": [
+    "calcaneus-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.0593,
+     0.05157,
+     -0.03341
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Calcaneus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-ossis-navicularis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas ossis navicularis",
+   "deutsch": "",
+   "region": "Fuß",
+   "knochen": [
+    "os-naviculare-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.05907,
+     0.04991,
+     -0.00582
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**A:** Tibialis posterior",
+    "**Knochen:** Os naviculare"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "basis-ossis-metatarsi-1",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Basis ossis metatarsi I",
+   "deutsch": "1. Mittelfußknochen, Basis",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-1-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.07607,
+     0.05946,
+     0.03267
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**A:** Tibialis anterior, Fibularis longus",
+    "**Knochen:** Os metatarsi I"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Basis Os metatarsi I",
+    "Basis MT I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "corpus-ossis-metatarsi-1",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Corpus ossis metatarsi I",
+   "deutsch": "1. Mittelfußknochen, Körper",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-1-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.07419,
+     0.04575,
+     0.05297
+    ]
+   ],
+   "radius": 0.012,
+   "kern": [
+    "**U:** Interossei dorsales I–IV (zweiköpfig von den einander zugewandten Seiten MT I–V)",
+    "**Knochen:** Os metatarsi I"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Corpus MT I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "caput-ossis-metatarsi-1",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput ossis metatarsi I",
+   "deutsch": "1. Mittelfußknochen, Köpfchen",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-1-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.07017,
+     0.03225,
+     0.07829
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os metatarsi I"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Caput metatarsi I",
+    "Caput MT I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "basis-ossis-metatarsi-2",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Basis ossis metatarsi II",
+   "deutsch": "2. Mittelfußknochen, Basis",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-2-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.08604,
+     0.0633,
+     0.02274
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Adductor hallucis",
+    "**A:** Tibialis posterior",
+    "**Knochen:** Os metatarsi II"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Basis Os metatarsi II",
+    "Basis MT II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "corpus-ossis-metatarsi-2",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Corpus ossis metatarsi II",
+   "deutsch": "2. Mittelfußknochen, Körper",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-2-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.09096,
+     0.04638,
+     0.05054
+    ]
+   ],
+   "radius": 0.012,
+   "kern": [
+    "**U:** Interossei dorsales I–IV (zweiköpfig von den einander zugewandten Seiten MT I–V)",
+    "**Knochen:** Os metatarsi II"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Corpus MT II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "caput-ossis-metatarsi-2",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput ossis metatarsi II",
+   "deutsch": "2. Mittelfußknochen, Köpfchen",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-2-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.0907,
+     0.02991,
+     0.07818
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os metatarsi II"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Caput metatarsi II",
+    "Caput MT II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "basis-ossis-metatarsi-3",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Basis ossis metatarsi III",
+   "deutsch": "3. Mittelfußknochen, Basis",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-3-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.09696,
+     0.05774,
+     0.022
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Adductor hallucis",
+    "**A:** Tibialis posterior",
+    "**Knochen:** Os metatarsi III"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Basis Os metatarsi III",
+    "Basis MT III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "corpus-ossis-metatarsi-3",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Corpus ossis metatarsi III",
+   "deutsch": "3. Mittelfußknochen, Körper",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-3-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.1016,
+     0.04222,
+     0.04802
+    ]
+   ],
+   "radius": 0.012,
+   "kern": [
+    "**U:** Interossei plantares I–III (MT III–V, mediale Seite), Interossei dorsales I–IV (zweiköpfig von den einander zugewandten Seiten MT I–V)",
+    "**Knochen:** Os metatarsi III"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Corpus MT III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "caput-ossis-metatarsi-3",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput ossis metatarsi III",
+   "deutsch": "3. Mittelfußknochen, Köpfchen",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-3-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.1051,
+     0.02925,
+     0.07497
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os metatarsi III"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Caput metatarsi III",
+    "Caput MT III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "basis-ossis-metatarsi-4",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Basis ossis metatarsi IV",
+   "deutsch": "4. Mittelfußknochen, Basis",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-4-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.10671,
+     0.04938,
+     0.01345
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Adductor hallucis",
+    "**A:** Tibialis posterior",
+    "**Knochen:** Os metatarsi IV"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Basis Os metatarsi IV",
+    "Basis MT IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "corpus-ossis-metatarsi-4",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Corpus ossis metatarsi IV",
+   "deutsch": "4. Mittelfußknochen, Körper",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-4-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.1086,
+     0.03322,
+     0.04081
+    ]
+   ],
+   "radius": 0.012,
+   "kern": [
+    "**U:** Interossei plantares I–III (MT III–V, mediale Seite), Interossei dorsales I–IV (zweiköpfig von den einander zugewandten Seiten MT I–V)",
+    "**Knochen:** Os metatarsi IV"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Corpus MT IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "caput-ossis-metatarsi-4",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput ossis metatarsi IV",
+   "deutsch": "4. Mittelfußknochen, Köpfchen",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-4-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.11573,
+     0.02601,
+     0.06655
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os metatarsi IV"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Caput metatarsi IV",
+    "Caput MT IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "basis-ossis-metatarsi-5",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Basis ossis metatarsi V",
+   "deutsch": "5. Mittelfußknochen, Basis",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-5-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.11197,
+     0.03884,
+     0.00051
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**U:** Flexor digiti minimi brevis",
+    "**A:** Fibularis tertius (variabel)",
+    "**Knochen:** Os metatarsi V"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Basis Os metatarsi V",
+    "Basis MT V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "corpus-ossis-metatarsi-5",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Corpus ossis metatarsi V",
+   "deutsch": "5. Mittelfußknochen, Körper",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-5-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.11783,
+     0.03186,
+     0.02339
+    ]
+   ],
+   "radius": 0.012,
+   "kern": [
+    "**U:** Interossei plantares I–III (MT III–V, mediale Seite), Interossei dorsales I–IV (zweiköpfig von den einander zugewandten Seiten MT I–V)",
+    "**A:** Opponens digiti minimi (lateraler Rand MT V)",
+    "**Knochen:** Os metatarsi V"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Corpus MT V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "caput-ossis-metatarsi-5",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput ossis metatarsi V",
+   "deutsch": "5. Mittelfußknochen, Köpfchen",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-5-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.13322,
+     0.02432,
+     0.05236
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os metatarsi V"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-mittelfussknochen"
+   ],
+   "suchbegriffe": [
+    "Caput metatarsi V",
+    "Caput MT V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-ossis-metatarsi-5",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas ossis metatarsi V",
+   "deutsch": "",
+   "region": "Fuß",
+   "knochen": [
+    "os-metatarsi-5-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.12009,
+     0.02705,
+     -0.00157
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**A:** Fibularis brevis, Abductor digiti minimi",
+    "**Knochen:** Os metatarsi V"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
    "im_skript": true
   }
  ]

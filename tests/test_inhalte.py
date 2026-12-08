@@ -92,10 +92,16 @@ def test_ungepruefte_und_ankerlose_fehlen(inhalte, zf):
 
 
 def test_ungepruefte_fehlen_trotz_anker(inhalte_roh, zf):
+    # Mit Anker, aber ungeprüft: nicht in der App; mit `alle` doch (für die Prüfbilder).
+    ungeprueft = replace(
+        inhalte_roh,
+        punkte=[replace(p, status="ungeprüft") for p in inhalte_roh.punkte],
+        teile=[replace(t, status="ungeprüft") for t in inhalte_roh.teile],
+    )
     anker = {e.id: [[0.0, 0.0, 0.0]] for e in [*inhalte_roh.punkte, *inhalte_roh.teile]}
-    s = baue_strukturen(inhalte_roh, zf, anker)
+    s = baue_strukturen(ungeprueft, zf, anker)
     assert {x["typ"] for x in s["strukturen"]} == {"knochen"}
-    s = baue_strukturen(inhalte_roh, zf, anker, alle=True)
+    s = baue_strukturen(ungeprueft, zf, anker, alle=True)
     assert sum(x["typ"] == "punkt" for x in s["strukturen"]) == len(inhalte_roh.punkte)
 
 
@@ -191,5 +197,34 @@ def test_cli_schreibt_json(tmp_path):
     assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
     s = json.loads(aus.read_text(encoding="utf-8"))
     assert s["version"] == 1 and len([x for x in s["strukturen"] if x["typ"] == "knochen"]) == 41
-    assert not any(x["typ"] == "punkt" for x in s["strukturen"])       # alles noch ungeprüft
+    # nur geprüfte Punkte mit Anker: hier hat nur tuber-ischiadicum einen
+    assert [x["id"] for x in s["strukturen"] if x["typ"] == "punkt"] == ["tuber-ischiadicum"]
     assert (tmp_path / "bezuege.txt").exists() and (tmp_path / "namen.txt").exists()
+
+
+def test_status_gesetzt(inhalte_roh):
+    # Kein Punkt ohne Status; das Prüfprotokoll nennt jeden Punkt und die Zahl der sichtbaren,
+    # und app/data/strukturen.json enthält genau die geprüften Punkte mit Anker.
+    import re
+    from pathlib import Path
+
+    wurzel = Path(__file__).resolve().parents[1]
+    assert all(p.status in ("geprüft", "ungeprüft") for p in inhalte_roh.punkte)
+    protokoll = (wurzel / "docs" / "pruefung" / "stufe-1.md").read_text(encoding="utf-8")
+    zahl = re.search(r"Sichtbare Punkte in der App: \*\*(\d+)\*\*", protokoll)
+    assert zahl, "Das Protokoll nennt die Zahl der sichtbaren Punkte nicht"
+    sichtbar = sorted(p.id for p in inhalte_roh.punkte if p.status == "geprüft" and p.anker)
+    assert len(sichtbar) == int(zahl.group(1))
+    namen = re.findall(r"^\| \d+ \| \*\*(.+?)\*\* \|", protokoll, re.M)
+    assert len(namen) == len(inhalte_roh.punkte)
+    assert all(any(n.startswith(p.latein) for n in namen) for p in inhalte_roh.punkte)
+    app = json.loads((wurzel / "app" / "data" / "strukturen.json").read_text(encoding="utf-8"))
+    assert sorted(s["id"] for s in app["strukturen"] if s["typ"] == "punkt") == sichtbar
+    # Dasselbe für die Teile (Os ilium, Os ischii, Os pubis).
+    assert all(t.status in ("geprüft", "ungeprüft") for t in inhalte_roh.teile)
+    zahl = re.search(r"Sichtbare Teile in der App: \*\*(\d+)\*\*", protokoll)
+    assert zahl, "Das Protokoll nennt die Zahl der sichtbaren Teile nicht"
+    teile = sorted(t.id for t in inhalte_roh.teile if t.status == "geprüft" and t.anker)
+    assert len(teile) == int(zahl.group(1))
+    assert all(f"**{t.latein}" in protokoll for t in inhalte_roh.teile)
+    assert sorted(s["id"] for s in app["strukturen"] if s["typ"] == "teil") == teile
