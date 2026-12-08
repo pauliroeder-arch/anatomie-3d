@@ -49,7 +49,7 @@ export function baueIndex(strukturen) {
     merke(struktur.deutsch, "deutsch");
     for (const begriff of struktur.suchbegriffe ?? []) merke(begriff, "begriff");
     const seite = haeufigkeit.get(struktur.latein) > 1 ? struktur.seite : undefined;
-    return { id: struktur.id, latein: struktur.latein, deutsch: struktur.deutsch ?? "", typ: struktur.typ, seite, namen };
+    return { id: struktur.id, latein: struktur.latein, deutsch: struktur.deutsch ?? "", typ: struktur.typ, ebene: struktur.ebene, seite, namen };
   });
   return { eintraege };
 }
@@ -76,7 +76,8 @@ function bewerte(name, eingabe, woerter) {
   return 40 - 5 * summe;
 }
 
-/** Höchstens `max` Treffer {id, latein, deutsch, typ, seite?}; Eingaben unter 2 Zeichen finden nichts. */
+/** Höchstens `max` Treffer {id, latein, deutsch, typ, ebene?, seite?}; Eingaben unter 2 Zeichen finden nichts.
+ *  ebene steht nur da, wenn die Struktur eine hat (für das Ebenen-Symbol im Vorschlag). */
 export function suche(index, eingabe, max = 6) {
   const text = ohneVorsatz(normalisiere(eingabe));
   if (text.replaceAll(" ", "").length < 2) return [];
@@ -93,9 +94,9 @@ export function suche(index, eingabe, max = 6) {
     if (bester) treffer.push({ ...bester, typ: TYPRANG[eintrag.typ] ?? 9, eintrag });
   }
   treffer.sort((a, b) => vergleiche(a, b) || a.typ - b.typ || a.laenge - b.laenge || a.eintrag.latein.localeCompare(b.eintrag.latein, "de"));
-  return treffer.slice(0, max).map(({ eintrag: { id, latein, deutsch, typ, seite } }) =>
-    seite ? { id, latein, deutsch, typ, seite } : { id, latein, deutsch, typ },
-  );
+  return treffer.slice(0, max).map(({ eintrag: { id, latein, deutsch, typ, ebene, seite } }) => ({
+    id, latein, deutsch, typ, ...(ebene && { ebene }), ...(seite && { seite }),
+  }));
 }
 
 /** Höherer Rang zuerst, bei Gleichstand die bessere Sprache. */

@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { fettTeile } from "../app/js/text.js";
 import { karteModell, fehlerZeile } from "../app/js/karte.js";
 
@@ -123,4 +124,49 @@ test("Listeneinträge mit Seite bei gleichem Namen", () => {
   assert.equal(karteModell(l, nachId).untertitel, "links");
   // Ein Name nur einmal in der Liste: ohne Seite.
   assert.deepEqual(karteModell(l, nachId).listen[0].eintraege, [{ id: "vertebra-l3", text: "Vertebra lumbalis III", deutsch: "3. Lendenwirbel" }]);
+});
+
+// Muskeln mit den echten Daten aus der Pipeline: die Karte liest die Zeilen der Zusammenfassung.
+const ECHT = new Map(
+  JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen.map((s) => [s.id, s]),
+);
+
+test("Karte eines Muskels: U, A, I fett als Kernzeilen, Gruppe unter „mehr“", () => {
+  const karte = karteModell(ECHT.get("gluteus-maximus-r"), ECHT);
+  assert.equal(karte.titel, "M. gluteus maximus");
+  assert.equal(karte.untertitel, "rechts");
+  assert.deepEqual(karte.kern.map((zeile) => zeile[0]), [
+    { text: "U:", fett: true }, { text: "A:", fett: true }, { text: "I:", fett: true },
+  ]);
+  assert.deepEqual(karte.kern[2], [{ text: "I:", fett: true }, { text: " N. gluteus inferior", fett: false }]);
+  assert.deepEqual(karte.mehr, [[{ text: "Gruppe:", fett: true }, { text: " Hüft- und Gesäßmuskeln", fett: false }]]);
+  assert.equal(karte.hinweis, "");
+});
+
+test("Karte eines Fußmuskels: Funktion unter „mehr“", () => {
+  const karte = karteModell(ECHT.get("flexor-hallucis-brevis-r"), ECHT);
+  assert.equal(karte.kern.length, 3);
+  assert.deepEqual(karte.mehr[0][0], { text: "Funktion:", fett: true });
+  assert.deepEqual(karte.mehr[1], [{ text: "Gruppe:", fett: true }, { text: " Kurze Fußmuskeln, Großzehenloge", fett: false }]);
+});
+
+test("Karte eines Muskels ohne Zeile in der Zusammenfassung: nur „nicht im Skript“", () => {
+  const ohne = {
+    id: "testmuskel-r", typ: "muskel", ebene: "muskeln", latein: "M. testus", deutsch: "", seite: "rechts",
+    kern: ["nicht im Skript"], mehr: [], listen: [], hinweis: "", im_skript: false,
+  };
+  const karte = karteModell(ohne, new Map([[ohne.id, ohne]]));
+  assert.deepEqual(karte.kern, []);
+  assert.deepEqual(karte.mehr, []);
+  assert.equal(karte.hinweis, "nicht im Skript");
+});
+
+test("Karte der Achillessehne links: „Ansatz von“, Liste mit den Muskeln derselben Seite", () => {
+  const karte = karteModell(ECHT.get("tendo-calcaneus-l"), ECHT);
+  assert.equal(karte.untertitel, "Achillessehne, links");
+  assert.deepEqual(karte.kern[0][0], { text: "Ansatz von:", fett: true });
+  assert.deepEqual(karte.listen, [{
+    titel: "Muskeln", offen: false,
+    eintraege: [{ id: "gastrocnemius-l", text: "M. gastrocnemius", deutsch: "" }, { id: "soleus-l", text: "M. soleus", deutsch: "" }],
+  }]);
 });

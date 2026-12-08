@@ -1053,3 +1053,26 @@ test("Muskeln: Durchsichtigkeit wirkt auf die Muskeln, solange sie an sind", { t
   await muskelSchalter(seite).uncheck();
   assert.equal(await seite.locator("#durchsicht-wert").innerText(), "0 %", "Regler zeigt jetzt die Knochen");
 });
+
+test("Muskeln: Vorschlag mit Muskel-Symbol, Enter öffnet die Karte mit U, A, I fett", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  const feld = seite.locator("#suche");
+  const erste = seite.locator("#vorschlaege [role=option]").first();
+  const ersterName = () => erste.locator("strong[lang=la]").innerText();
+  await feld.fill("femur");
+  await erste.waitFor({ state: "visible", timeout: 2000 });
+  assert.equal(await erste.locator("svg.ebene").getAttribute("data-ebene"), "knochen");
+  await feld.fill("gluteus max");
+  await seite.waitForFunction(() => document.querySelector("#vorschlaege [role=option] strong")?.textContent === "M. gluteus maximus");
+  assert.equal(await ersterName(), "M. gluteus maximus");
+  assert.equal(await erste.locator("svg.ebene").getAttribute("data-ebene"), "muskeln");
+  await feld.press("Enter");
+  await geladen(seite, "gluteus-maximus-r");
+  assert.equal(await auswahl(seite), "gluteus-maximus-r");
+  const karte = seite.locator("#karte");
+  assert.equal(await karte.locator("h2").innerText(), "M. gluteus maximus");
+  assert.deepEqual(await karte.locator(".kern strong").allInnerTexts(), ["U:", "A:", "I:"]);
+  assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true);
+  assert.deepEqual(konsolenfehler, []);
+});

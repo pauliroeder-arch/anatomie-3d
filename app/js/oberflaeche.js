@@ -224,7 +224,7 @@ function vorschlag(dokument, eintrag, i) {
   const latein = dokument.createElement("strong");
   latein.lang = "la";
   latein.textContent = eintrag.latein;
-  option.append(ebenenSymbol(dokument), latein);
+  option.append(ebenenSymbol(dokument, eintrag.ebene), latein);
   const unten = [eintrag.deutsch, eintrag.seite].filter(Boolean).join(", ");
   if (unten) {
     const deutsch = dokument.createElement("span");
@@ -234,26 +234,28 @@ function vorschlag(dokument, eintrag, i) {
   return option;
 }
 
-/** Symbol der Ebene Knochen (in Stufe 1 die einzige Ebene). */
-function ebenenSymbol(dokument) {
+/** Symbol der Ebene: Knochen als Schaft mit Gelenkköpfen, Muskel als Bauch mit zwei Sehnen.
+ *  Ohne bekannte Ebene bleibt das Symbol leer, die Spalte bleibt trotzdem stehen. */
+function ebenenSymbol(dokument, ebene) {
   const SVG = "http://www.w3.org/2000/svg";
   const symbol = dokument.createElementNS(SVG, "svg");
   symbol.setAttribute("class", "ebene");
+  if (ebene) symbol.setAttribute("data-ebene", ebene);
   symbol.setAttribute("viewBox", "0 0 16 16");
   symbol.setAttribute("aria-hidden", "true");
-  const schaft = dokument.createElementNS(SVG, "path");
-  schaft.setAttribute("d", "M4.5 4.5 11.5 11.5");
-  schaft.setAttribute("stroke", "currentColor");
-  schaft.setAttribute("stroke-width", "2.6");
-  schaft.setAttribute("stroke-linecap", "round");
-  symbol.append(schaft);
-  for (const [x, y] of [[3.4, 5.6], [5.6, 3.4], [10.4, 12.6], [12.6, 10.4]]) {
-    const knauf = dokument.createElementNS(SVG, "circle");
-    knauf.setAttribute("cx", String(x));
-    knauf.setAttribute("cy", String(y));
-    knauf.setAttribute("r", "2.1");
-    knauf.setAttribute("fill", "currentColor");
-    symbol.append(knauf);
+  const form = (tag, attribute) => {
+    const knoten = dokument.createElementNS(SVG, tag);
+    for (const [name, wert] of Object.entries(attribute)) knoten.setAttribute(name, wert);
+    symbol.append(knoten);
+  };
+  if (ebene === "knochen") {
+    form("path", { d: "M4.5 4.5 11.5 11.5", stroke: "currentColor", "stroke-width": "2.6", "stroke-linecap": "round" });
+    for (const [x, y] of [[3.4, 5.6], [5.6, 3.4], [10.4, 12.6], [12.6, 10.4]]) {
+      form("circle", { cx: String(x), cy: String(y), r: "2.1", fill: "currentColor" });
+    }
+  } else if (ebene === "muskeln") {
+    form("path", { d: "M2.5 2.5 13.5 13.5", stroke: "currentColor", "stroke-width": "1.4", "stroke-linecap": "round" });
+    form("path", { d: "M4.4 4.4Q12.6 3.4 11.6 11.6Q3.4 12.6 4.4 4.4Z", fill: "currentColor" });
   }
   return symbol;
 }

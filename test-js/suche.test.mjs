@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { damerau, baueIndex, suche } from "../app/js/suche.js";
 
 const A = [[0, 0, 0]];
@@ -96,4 +97,32 @@ test("Seite auch bei IDs ohne Endung; ein Zwilling ohne Anker zählt nicht", () 
     { ...punkt("trochanter-major-l", "Trochanter major", "", [], []), seite: "links" },
   ]);
   assert.deepEqual(suche(allein, "trochanter major"), [{ id: "trochanter-major", latein: "Trochanter major", deutsch: "", typ: "punkt" }]);
+});
+
+// Muskeln mit den echten Daten aus der Pipeline.
+const ECHT = baueIndex(JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen);
+
+test("Muskeln: Wortanfang, „M.“ und „Musculus“ finden den Muskel, rechts vor links", () => {
+  for (const q of ["gluteus max", "M. gluteus maximus", "Musculus gluteus maximus"]) {
+    assert.deepEqual(suche(ECHT, q).slice(0, 2).map((t) => t.id), ["gluteus-maximus-r", "gluteus-maximus-l"], q);
+  }
+});
+
+test("Muskeln stehen bei gleich gutem Treffer oben, ein klar besserer Treffer bleibt vorn", () => {
+  const gleich = baueIndex([
+    punkt("p", "Tibialis"), knochen("k", "Tibialis"),
+    { id: "m", typ: "muskel", latein: "M. tibialis", deutsch: "", suchbegriffe: [] },
+  ]);
+  assert.deepEqual(suche(gleich, "tibialis").map((t) => t.id), ["m", "k", "p"]);
+  // „femoris“ ist Wortanfang bei vier Muskeln und bei Caput femoris: die Muskeln füllen die Vorschläge.
+  assert.deepEqual([...new Set(suche(ECHT, "femoris").map((t) => t.typ))], ["muskel"]);
+  // Wer den Knochenpunkt ausschreibt oder den Knochen sucht, bekommt ihn zuerst.
+  assert.equal(suche(ECHT, "caput femoris")[0].id, "caput-femoris");
+  assert.equal(suche(ECHT, "femur")[0].id, "femur-r");
+});
+
+test("Treffer tragen die Ebene ihrer Struktur, für das Ebenen-Symbol", () => {
+  assert.equal(suche(ECHT, "gluteus max")[0].ebene, "muskeln");
+  assert.equal(suche(ECHT, "femur")[0].ebene, "knochen");
+  assert.equal(suche(ECHT, "tuber isch")[0].ebene, "knochen");
 });
