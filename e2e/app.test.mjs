@@ -1,6 +1,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp, bildAuswerten, pixelBei, nah } from "./hilfen.mjs";
 import { MODELL } from "../app/js/modell.js";
@@ -288,11 +289,111 @@ test("Knochenpunkt: Markierung in Karmin und Namensschild", { timeout: 90_000 },
   assert.match(await schild.innerText(), /^Probe vorne\s+Probestelle$/);
   const linie = await seite.evaluate(() => {
     const rahmen = document.getElementById("ansicht").getBoundingClientRect();
-    const l = document.querySelector(".hinweis line");
+    const l = document.querySelector(".schildlinie line");
     return { x: rahmen.left + Number(l.getAttribute("x1")), y: rahmen.top + Number(l.getAttribute("y1")) };
   });
   assert.ok(abstand(linie, m) <= 2, `Hinweislinie beginnt bei ${JSON.stringify(linie)}, Anker bei ${JSON.stringify(m)}`);
   await seite.evaluate(() => window.__atlas.waehle(null));
   await naechstesBild(seite);
   assert.equal(await schild.isVisible(), false, "Namensschild bleibt nach dem Aufheben");
+});
+
+test("Inhalte fehlen: Hinweis in der Spalte, Modell bleibt bedienbar", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, {
+    vorher: (s) => s.route("**/data/strukturen.json", (route) => route.fulfill({ status: 404, body: "fehlt" })),
+  });
+  await bereit(seite);
+  const hinweis = seite.locator("#hinweis");
+  assert.equal(await hinweis.innerText(), "Die Inhalte konnten nicht geladen werden.");
+  const spalte = await seite.locator("#spalte").boundingBox();
+  const box = await hinweis.boundingBox();
+  assert.ok(
+    box.x >= spalte.x && box.x + box.width <= spalte.x + spalte.width + 0.5 && box.y + box.height <= spalte.y + spalte.height + 0.5,
+    `Hinweis ${JSON.stringify(box)} liegt nicht in der Spalte ${JSON.stringify(spalte)}`,
+  );
+  const p = await position(seite, "femur-r");
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), "femur-r");
+});
+
+// ---- Suche ----
+
+const TROCHANTER = {
+  id: "trochanter-major", typ: "punkt", ebene: "knochen", latein: "Trochanter major", deutsch: "", region: "Femur",
+  knochen: ["femur-r"], form: "punkt", anker: [[-0.14545, 0.84319, -0.01447]], radius: 0.01,
+  kern: ["**U:** Quadriceps: Vastus lateralis", "**A:** Gluteus medius, Gluteus minimus, Piriformis", "**Tastbar:** ja", "**Knochen:** Femur"],
+  mehr: [], listen: [], hinweis: "", quellen: ["zusammenfassung"], suchbegriffe: [], im_skript: true,
+};
+
+/** Die echten Inhalte plus Trochanter major (der steht in der App erst nach der Freigabe der Punkte). */
+async function mitTrochanter(route) {
+  const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
+  daten.strukturen.push(TROCHANTER);
+  await route.fulfill({ json: daten });
+}
+
+test("Tippfehler-Suche", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { vorher: (s) => s.route("**/data/strukturen.json", mitTrochanter) });
+  await bereit(seite);
+  const feld = seite.locator("#suche");
+  await feld.fill("trochnter maj");
+  const vorschlag = seite.locator("#vorschlaege [role=option]").first();
+  await vorschlag.waitFor({ state: "visible", timeout: 2000 });
+  assert.equal(await vorschlag.locator("strong").innerText(), "Trochanter major");
+  await feld.press("Enter");
+  assert.equal(await auswahl(seite), "trochanter-major");
+  assert.equal(await seite.locator("#vorschlaege").isVisible(), false);
+  const schild = seite.locator(".schild");
+  await schild.waitFor({ state: "visible", timeout: 2000 });
+  assert.match(await schild.innerText(), /^Trochanter major/);
+});
+
+test("Suchfeld: Combobox mit Pfeiltasten, Enter und Escape", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await bereit(seite);
+  const feld = seite.locator("#suche");
+  const liste = seite.locator("#vorschlaege");
+  assert.equal(await feld.getAttribute("role"), "combobox");
+  assert.equal(await feld.getAttribute("aria-controls"), "vorschlaege");
+  assert.equal(await liste.getAttribute("role"), "listbox");
+  await feld.fill("o");
+  assert.equal(await liste.isVisible(), false, "ein Zeichen zeigt keine Liste");
+  assert.equal(await feld.getAttribute("aria-expanded"), "false");
+  await feld.fill("os c");
+  const optionen = liste.locator("[role=option]");
+  await optionen.first().waitFor({ state: "visible", timeout: 2000 });
+  assert.equal(await feld.getAttribute("aria-expanded"), "true");
+  assert.equal(await optionen.count(), 6);
+  await feld.press("ArrowDown");
+  await feld.press("ArrowDown");
+  const zweite = optionen.nth(1);
+  assert.equal(await zweite.getAttribute("aria-selected"), "true");
+  assert.equal(await feld.getAttribute("aria-activedescendant"), await zweite.getAttribute("id"));
+  const latein = await zweite.locator("strong").innerText();
+  await feld.press("Enter");
+  const gewaehlt = await auswahl(seite);
+  assert.equal(await seite.evaluate((id) => window.__atlas.struktur(id).latein, gewaehlt), latein);
+  assert.equal(await feld.inputValue(), latein);
+  await feld.fill("os c");
+  await optionen.first().waitFor({ state: "visible", timeout: 2000 });
+  await feld.press("Escape");
+  assert.equal(await liste.isVisible(), false);
+  assert.equal(await feld.getAttribute("aria-expanded"), "false");
+});
+
+test("Vorschlag: Latein fett, Deutsch klein, Seite bei gleichen Namen; Klick wählt", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await bereit(seite);
+  const feld = seite.locator("#suche");
+  await feld.fill("hüftbein");
+  const optionen = seite.locator("#vorschlaege [role=option]");
+  await optionen.first().waitFor({ state: "visible", timeout: 2000 });
+  const texte = await optionen.evaluateAll((alle) =>
+    alle.map((o) => [o.querySelector("strong[lang=la]")?.textContent, o.querySelector("span")?.textContent]),
+  );
+  assert.deepEqual(texte.slice(0, 2).sort(), [["Os coxae", "Hüftbein, links"], ["Os coxae", "Hüftbein, rechts"]]);
+  assert.equal(await optionen.first().locator("svg").count(), 1, "Ebenen-Symbol fehlt");
+  await feld.fill("kahnbein");
+  await optionen.first().click();
+  assert.equal(await auswahl(seite), "os-naviculare-r");
 });

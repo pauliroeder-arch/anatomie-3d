@@ -1,10 +1,12 @@
 // Einstieg: Oberfläche sofort, Inhalte und 3D-Ansicht parallel. Fällt die 3D-Ansicht aus, bleibt der Rest bedienbar.
 import { MODELL } from "./modell.js";
 import { baueOberflaeche } from "./oberflaeche.js";
+import { baueIndex, suche } from "./suche.js";
 
 const ui = baueOberflaeche(document);
 const atlas = { viewer: null, daten: null };
 let gewaehlt = null;
+let suchindex = null;
 
 /** Struktur zu einer ID; ein Knochen im Modell, zu dem die Inhalte fehlen, ist trotzdem wählbar. */
 atlas.struktur = (id) =>
@@ -25,6 +27,8 @@ atlas.waehle = (id, { fliegen = true } = {}) => {
 
 /** Bildschirmposition: erster Anker eines Teils oder Punkts, sonst der Schwerpunkt des Knochens. */
 atlas.bildschirmPosition = (id) => atlas.viewer?.bildschirmPosition(atlas.struktur(id)?.anker?.[0] ?? id) ?? null;
+
+ui.verbindeSuche({ finde: (text) => (suchindex ? suche(suchindex, text) : []), waehle: (id) => atlas.waehle(id) });
 
 atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht()]).then(() => atlas);
 window.__atlas = atlas;
@@ -48,6 +52,7 @@ async function ladeInhalte() {
     const antwort = await fetch("data/strukturen.json");
     if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
     atlas.daten = await antwort.json();
+    suchindex = baueIndex(atlas.daten.strukturen);
   } catch (fehler) {
     console.error("Inhalte nicht geladen:", fehler);
     ui.zeigeHinweis("Die Inhalte konnten nicht geladen werden.");

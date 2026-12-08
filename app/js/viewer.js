@@ -444,7 +444,7 @@ class Viewer {
     this.schildEbene.className = "schild-ebene";
     this.schildEbene.hidden = true;
     const zeichnung = document.createElementNS(SVG, "svg");
-    zeichnung.setAttribute("class", "hinweis");
+    zeichnung.setAttribute("class", "schildlinie");
     zeichnung.setAttribute("aria-hidden", "true");
     this.hinweisLinie = document.createElementNS(SVG, "line");
     this.hinweisPunkt = document.createElementNS(SVG, "circle");
