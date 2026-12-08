@@ -532,8 +532,10 @@ const LANG = {
 function mitPunkten(...punkte) {
   return async (route) => {
     const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
-    const ids = new Set(punkte.map((p) => p.id));
-    daten.strukturen = [...daten.strukturen.filter((s) => !ids.has(s.id)), ...punkte];
+    // An Ort und Stelle ersetzen, neue anhängen: Die Reihenfolge der Daten (rechts vor links) bleibt.
+    const ersatz = new Map(punkte.map((p) => [p.id, p]));
+    const vorhanden = new Set(daten.strukturen.map((s) => s.id));
+    daten.strukturen = [...daten.strukturen.map((s) => ersatz.get(s.id) ?? s), ...punkte.filter((p) => !vorhanden.has(p.id))];
     await route.fulfill({ json: daten });
   };
 }

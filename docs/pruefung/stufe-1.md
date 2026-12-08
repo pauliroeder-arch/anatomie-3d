@@ -11,6 +11,7 @@
 - **41 Knochen:** Benennung, Seite und Reihenfolge stimmen.
 - **Korrigiert:** 10 Mittelfuß-Punkte. Die Regel lag falsch (siehe „Korrekturen“).
 - **Nachgemessen:** 3 Zweifelsfälle (Tuberositas tibiae, Caput und Collum fibulae). Alle drei liegen richtig.
+- **Linke Seite (Stufe 1b):** 88 von 88 Punkten und 3 von 3 Teilen geprüft und freigegeben, siehe „Linke Seite“ am Ende.
 
 ## So wurde geprüft
 
@@ -101,18 +102,21 @@ Diese Punkte stimmen, liegen aber dicht beieinander. Die Abfrage muss sie ausein
 
 ## Leistung (Anhaltspunkt)
 
-Test „Leistung“ in `e2e/app.test.mjs`, gemessen am 08.12.2026 in drei Läufen.
+Test „Leistung“ in `e2e/app.test.mjs`, zuletzt gemessen am 08.12.2026 mit beiden Beinen, in drei Läufen.
 
-| Messung | Wert |
-|---|---|
-| Zeit bis zum ersten Bild | **0,7–0,8 s** |
-| Bilder pro Sekunde beim Drehen | **12,7–12,9** |
+| Messung | beide Beine (Stufe 1b) | nur rechts (Stufe 1) |
+|---|---|---|
+| Modellgröße | **4,2 MB** | 2,7 MB |
+| Zeit bis zum ersten Bild | **0,9–1,0 s** | 0,7–0,8 s |
+| Bilder pro Sekunde beim Drehen | **8,4–8,6** | 12,7–12,9 |
 
 So wurde gemessen:
 - Headless-Chromium mit Handy-Emulation: 390 × 844 Pixel, Pixeldichte 3, CPU 4-fach gedrosselt.
 - Die App rendert mit höchstens doppelter Pixeldichte.
 - Gerendert wird per Software, ohne Grafikkarte.
-- Das Modell (2,7 MB) kommt vom lokalen Server. Die Ladezeit übers Netz ist also nicht enthalten.
+- Das Modell kommt vom lokalen Server. Die Ladezeit übers Netz ist also nicht enthalten.
+
+**Warum es hier langsamer ist:** Das Modell hat jetzt fast doppelt so viele Knochen. Ohne Grafikkarte rechnet der gedrosselte Prozessor jedes Dreieck selbst, deshalb sinkt die Bildrate fast im gleichen Maß. Auf dem Handy rechnet die Grafikkarte.
 
 Die echte Messung ist der Test auf deinem Handy (Bauplan §17).
 
@@ -208,3 +212,153 @@ Die echte Messung ist der Test auf deinem Handy (Bauplan §17).
 | 86 | **Corpus ossis metatarsi V – 5. Mittelfußknochen, Körper** | Os metatarsi V | Regel | geprüft | Korrigiert: Regel „oben“ in z 0,40–0,60 lag bei 40 % und die Fläche (25 mm) reichte bis in die Basis; jetzt z 0,50–0,55 und Radius 12 mm. Neu gerendert: Band in der Schaftmitte, Tuberositas frei. |
 | 87 | **Caput ossis metatarsi V – 5. Mittelfußknochen, Köpfchen** | Os metatarsi V | Regel | geprüft | Lag schon auf dem Kopf (88 %). Mit der korrigierten Regel (z 0,90–1,00) auf dem Köpfchen. |
 | 88 | **Tuberositas ossis metatarsi V** | Os metatarsi V | Regel | geprüft | Regel (am weitesten lateral im hinteren Drittel): Höcker an der Außenseite der Basis, von lateral und hinten eindeutig (Ansatz Fibularis brevis). |
+
+## Linke Seite (Stufe 1b)
+
+**Stand:** 08.12.2026 · **Geprüft von:** Claude.
+
+### Ergebnis
+
+- **88 von 88 linken Punkten geprüft und freigegeben.** Kein Punkt musste draußen bleiben.
+- Sichtbare linke Punkte in der App: **88**
+- **3 von 3 linken Teilen** des Os coxae geprüft und freigegeben.
+- Sichtbare linke Teile in der App: **3**
+- **32 linke Knochen:** Benennung, Seite und Reihenfolge stimmen.
+- **Zusammen** zeigt die App jetzt 176 Punkte und 6 Teile an 72 Knochen.
+
+### So wurde geprüft
+
+- **Spiegelung:** Das Modell ist an der Mittelebene (x = 0) spiegelgleich. Jeder linke Anker ist der rechte mit umgedrehtem x, danach auf den linken Knochen eingerastet (`spiegle_anker` in `pipeline/build_knochen.py`).
+- **0,1-mm-Beweis:** Liegt ein gespiegelter Anker mehr als 0,1 mm neben dem linken Knochen, bricht der Bau ab. Ein linker Marker kann also nur falsch sitzen, wenn schon der rechte falsch sitzt.
+- **Größter Abstand aus dem Bau:** **0,02 mm** bei 91 gespiegelten Einträgen mit 102 Ankern (im Mittel 0,001 mm).
+- **Prüfblätter:** dieselben drei Ansichten je Punkt wie rechts, nur für die linke Seite, nummeriert L1 bis L88. Die schrägen Knochenansichten kommen gespiegelt von vorne links.
+- **Je Punkt geprüft:**
+  - Die Markierung sitzt am linken Gegenstück derselben Stelle wie rechts.
+  - Die Seite stimmt: Laterale Punkte zeigen sich „von links“, mediale „von rechts“.
+- **Achsen:** Am linken Bein liegt lateral bei +x.
+- **Neu erzeugen:**
+
+  ```
+  .venv/bin/python -I pipeline/build_inhalte.py --alle --anker build/anker.json --aus build/strukturen-alle.json
+  SEITE=links node pipeline/pruefbilder.mjs build/strukturen-alle.json build/pruefbilder-links
+  ```
+
+### Linke Knochen (32)
+
+- **Becken:** Os coxae links. Es war schon in Stufe 1 im Modell, jetzt mit Punkten und Teilen.
+- **Bein:**
+  - Femur.
+  - Patella vorne am Knie.
+  - Tibia medial, Fibula lateral.
+- **Fußwurzel:**
+  - Talus auf dem Calcaneus.
+  - Os naviculare medial, Os cuboideum lateral.
+  - Ossa cuneiformia von medial nach lateral: mediale, intermedium, laterale.
+- **Strahlen und Zehen:**
+  - Ossa metatarsi I–V und die Phalangen I–V in Reihenfolge.
+  - Großzehe medial, ohne Phalanx media.
+- **Ossa sesamoidea:** zwei unter dem Köpfchen von Os metatarsi I.
+- **Seite im Bild:** Von oben liegt die Großzehe des linken Fußes rechts im Bild, von unten links. Beides stimmt.
+
+### Linke Teile des Os coxae (3)
+
+| Teil | Entscheidung | Grund |
+|---|---|---|
+| **Os ilium – Darmbein** | geprüft | Von links und von hinten: Außenfläche der linken Darmbeinschaufel. |
+| **Os ischii – Sitzbein** | geprüft | Von hinten und von links: unten hinten am Sitzbeinhöcker. |
+| **Os pubis – Schambein** | geprüft | Von vorne und von medial: vorne unten am Schambeinkörper nahe der Symphyse. |
+
+### Alle linken Punkte
+
+L*n* ist das Spiegelbild von Nr. *n* der rechten Liste oben.
+
+| Nr | Punkt | Entscheidung | Grund |
+|---:|---|---|---|
+| L1 | **Seitenflächen Wirbelkörper Th12–L4** | geprüft | Von links: die linken Seitenflächen von Th12 bis L4 leuchten, fünf Wirbel, L5 nicht. Von hinten liegen die Flecken auf der linken Seite. |
+| L2 | **Procc. costales L1–L5 – Rippenfortsätze L1–L5** | geprüft | Von links und von hinten: je ein Fleck an den linken Rippenfortsätzen von L1 bis L5. |
+| L3 | **Crista iliaca – Darmbeinkamm** | geprüft | Von vorne und von links: oberer Rand der linken Darmbeinschaufel (Linie: eine Stelle). |
+| L4 | **Spina iliaca anterior superior – oberer, vorderer Darmbeinstachel** | geprüft | Von vorne: vorderes Ende des Kamms, lateral. Von medial: vorne oben am Flügel. |
+| L5 | **Spina iliaca anterior inferior – unterer, vorderer Darmbeinstachel** | geprüft | Von vorne und von links: Vorderrand unter der SIAS, über dem Acetabulum. |
+| L6 | **Spina iliaca posterior superior – oberer, hinterer Darmbeinstachel** | geprüft | Von medial und von hinten: hinteres Ende des Darmbeinkamms. |
+| L7 | **Spina iliaca posterior inferior – unterer, hinterer Darmbeinstachel** | geprüft | Von hinten und von medial: Hinterrand unter der SIPS, über der Incisura ischiadica major. |
+| L8 | **Linea glutea anterior** | geprüft | Von links: Mitte der Facies glutea im oberen Drittel (Linie: eine Stelle). |
+| L9 | **Linea glutea posterior** | geprüft | Von links: hinterer oberer Teil der Facies glutea nahe dem Hinterrand (Linie: eine Stelle). |
+| L10 | **Linea glutea inferior** | geprüft | Von links: knapp über dem Acetabulum (Linie: eine Stelle). |
+| L11 | **Fossa iliaca** | geprüft | Von vorne und von medial: Innenfläche der Darmbeinschaufel, vorderer Teil. |
+| L12 | **Facies auricularis** | geprüft | Von medial: hinterer Teil der Innenseite, gegenüber dem Os sacrum. |
+| L13 | **Tuberositas iliaca** | geprüft | Von medial und von hinten: hinten oben an der Innenseite, über der Facies auricularis. |
+| L14 | **Linea arcuata** | geprüft | Von medial und von vorne: Übergang der Schaufel zum kleinen Becken (Linie: eine Stelle). |
+| L15 | **Tuber ischiadicum – Sitzbeinhöcker** | geprüft | Von links und von hinten: tiefster hinterer Teil des Sitzbeins. |
+| L16 | **Spina ischiadica – Sitzbeindorn** | geprüft | Von medial und von hinten: Fortsatz am Hinterrand zwischen großer und kleiner Incisura. |
+| L17 | **Incisura ischiadica major – große Sitzbeineinziehung** | geprüft | Von hinten und von medial: große Einziehung zwischen SIPI und Spina ischiadica. |
+| L18 | **Incisura ischiadica minor – kleine Sitzbeineinziehung** | geprüft | Von hinten und von medial: kleine Einziehung zwischen Spina ischiadica und Tuber. |
+| L19 | **Corpus ossis ischii – Sitzbeinkörper** | geprüft | Von links: unter und hinter dem Acetabulum, Übergang zum Tuber. |
+| L20 | **Ramus ossis ischii – Sitzbeinast** | geprüft | Von links und von vorne: unterer Rahmen des Foramen obturatum vor dem Tuber (Linie: eine Stelle). |
+| L21 | **Tuberculum pubicum** | geprüft | Von links und von vorne: Höcker am Oberrand des Schambeins nahe der Symphyse. |
+| L22 | **Pecten ossis pubis – Schambeinkamm** | geprüft | Von vorne: Oberseite des oberen Schambeinasts (Linie: eine Stelle). Liegt wie rechts dicht am Fleck für Ramus superior. |
+| L23 | **Ramus superior ossis pubis – oberer Schambeinast** | geprüft | Von vorne und von medial: oberer Schambeinast zwischen Acetabulum und Symphyse. |
+| L24 | **Ramus inferior ossis pubis – unterer Schambeinast** | geprüft | Von vorne und von links: unterer Rahmen des Foramen obturatum auf der Schambeinseite. |
+| L25 | **Facies symphysialis** | geprüft | Von vorne und von medial: mediale Endfläche des Schambeins. |
+| L26 | **Acetabulum – Hüftpfanne** | geprüft | Von links: in der Hüftpfanne. |
+| L27 | **Facies lunata – halbmondförmige Gelenkfläche** | geprüft | Von links: oberer Teil der Pfanne (Pfannendach). |
+| L28 | **Fossa acetabuli** | geprüft | Von links: Mitte und unterer Teil der Pfanne. |
+| L29 | **Incisura acetabuli** | geprüft | Von links: Lücke im unteren Pfannenrand zum Foramen obturatum hin. |
+| L30 | **Limbus acetabuli – knöcherner Pfannenrand** | geprüft | Von links: auf dem knöchernen Pfannenrand, hinten (Linie: eine Stelle). |
+| L31 | **Foramen obturatum** | geprüft | Von vorne und von medial: Flecken am Rahmen der Öffnung. |
+| L32 | **Caput femoris – Oberschenkelkopf** | geprüft | Von vorne und von medial: auf dem Oberschenkelkopf. |
+| L33 | **Fovea capitis – Hüftkopfgrube** | geprüft | Von medial: kleine Grube auf dem Hüftkopf. |
+| L34 | **Collum femoris – Oberschenkelhals** | geprüft | Von medial und von vorne: Hals zwischen Kopf und Trochanteren. |
+| L35 | **Trochanter major – großer Rollhügel** | geprüft | Von links: Außenfläche des großen Rollhügels. Liegt wie rechts dicht an der lateralen Fläche. |
+| L36 | **Trochanter major, Spitze – Spitze des großen Rollhügels** | geprüft | Nah von oben und von vorne: oberste Spitze des großen Rollhügels. |
+| L37 | **Trochanter major, laterale Fläche – seitliche Fläche des großen Rollhügels** | geprüft | Von links und von vorne: Außenfläche des großen Rollhügels. |
+| L38 | **Fossa trochanterica** | geprüft | Nah von oben-medial: Grube hinter dem Hals; in den Lehrbuch-Ansichten verdeckt, wie rechts. |
+| L39 | **Trochanter minor – kleiner Rollhügel** | geprüft | Von medial und von hinten: Höcker hinten-medial unter dem Hals. |
+| L40 | **Linea intertrochanterica** | geprüft | Von vorne: Vorderseite zwischen den Rollhügeln (Linie: eine Stelle). |
+| L41 | **Crista intertrochanterica** | geprüft | Von hinten: Leiste zwischen den Rollhügeln (Linie: eine Stelle). |
+| L42 | **Linea pectinea** | geprüft | Von hinten: medial unter dem kleinen Rollhügel (Linie: eine Stelle). |
+| L43 | **Tuberositas glutea** | geprüft | Von hinten und von links: hinten-lateral am oberen Schaft. |
+| L44 | **Linea aspera** | geprüft | Von hinten: Mitte der Schaftrückseite (Linie: eine Stelle). |
+| L45 | **Linea aspera, Labium mediale** | geprüft | Von hinten und von medial: medialer Rand im unteren Drittel (Linie: eine Stelle). |
+| L46 | **Linea aspera, Labium laterale** | geprüft | Von hinten und von links: lateral vom Fleck der medialen Lippe (Linie: eine Stelle). |
+| L47 | **Vorderseite Femurschaft** | geprüft | Von vorne: Mitte der Schaftvorderseite. |
+| L48 | **Condylus medialis femoris** | geprüft | Von hinten und nah von unten: der mediale der beiden Kondylen. |
+| L49 | **Condylus lateralis femoris** | geprüft | Von hinten und von links: der laterale der beiden Kondylen. |
+| L50 | **Epicondylus medialis** | geprüft | Von medial: Vorsprung an der Innenseite über dem Kondylus. |
+| L51 | **Epicondylus lateralis** | geprüft | Von links: Vorsprung an der Außenseite über dem Kondylus. |
+| L52 | **Facies patellaris** | geprüft | Von vorne: Gleitrinne zwischen den Kondylen. |
+| L53 | **Fossa intercondylaris** | geprüft | Von hinten: Grube zwischen den Kondylen. |
+| L54 | **Facies articularis patellae** | geprüft | Von hinten und von medial: Rückfläche der Kniescheibe. |
+| L55 | **Condylus medialis tibiae** | geprüft | Von medial und von hinten: medialer Teil des Tibiakopfes. |
+| L56 | **Condylus lateralis tibiae** | geprüft | Von links und von vorne: lateraler Teil des Tibiakopfes. |
+| L57 | **Area intercondylaris anterior** | geprüft | Nah von oben: vorderer Teil der Plateaumitte. |
+| L58 | **Area intercondylaris posterior** | geprüft | Nah von oben und von hinten: hinterer Teil der Plateaumitte. |
+| L59 | **Eminentia intercondylaris** | geprüft | Nah von oben: Mitte des Plateaus zwischen den Gelenkflächen. |
+| L60 | **Tuberositas tibiae** | geprüft | Von vorne und von links: Höcker unter dem Plateau, leicht lateral wie rechts. |
+| L61 | **Facies medialis tibiae** | geprüft | Von medial und von vorne: tastbare Innenfläche am oberen Schaft. |
+| L62 | **Margo anterior tibiae** | geprüft | Von vorne: in der Mittellinie, auf der Schienbeinkante. |
+| L63 | **Malleolus medialis – Innenknöchel** | geprüft | Von medial und von vorne: distales Ende der Tibia. |
+| L64 | **Facies articularis inferior** | geprüft | Von hinten: Unterseite der distalen Tibia (zum Talus). |
+| L65 | **Caput fibulae – Wadenbeinköpfchen** | geprüft | Von links und von vorne: oberes Ende der Fibula. |
+| L66 | **Collum fibulae – Fibulahals** | geprüft | Band unter dem Kopf. Reicht wie rechts bis an den unteren Kopfrand. |
+| L67 | **Corpus fibulae – Wadenbeinschaft** | geprüft | Band im oberen Drittel des Schafts, von links und hinten gleich hoch. |
+| L68 | **Malleolus lateralis – Außenknöchel** | geprüft | Von links und von vorne: distales Ende der Fibula. |
+| L69 | **Trochlea tali – Sprungbeinrolle** | geprüft | Von hinten und von links: obere Gelenkrolle des Talus. |
+| L70 | **Tuber calcanei – Fersenhöcker** | geprüft | Von hinten und von medial: untere mediale Partie des Fersenhöckers. |
+| L71 | **Sustentaculum tali** | geprüft | Von medial und von vorne: Stützregal oben auf der medialen Seite. |
+| L72 | **Tuberositas ossis navicularis** | geprüft | Von hinten und von medial: plantar-mediale Ecke des Kahnbeins. |
+| L73 | **Basis ossis metatarsi I – 1. Mittelfußknochen, Basis** | geprüft | Von links und von vorne: Oberseite des proximalen Endes. |
+| L74 | **Corpus ossis metatarsi I – 1. Mittelfußknochen, Körper** | geprüft | Band in der Schaftmitte, Basis und Kopf frei. |
+| L75 | **Caput ossis metatarsi I – 1. Mittelfußknochen, Köpfchen** | geprüft | Von vorne und von medial: Oberseite des Köpfchens. |
+| L76 | **Basis ossis metatarsi II – 2. Mittelfußknochen, Basis** | geprüft | Von medial und von hinten: Oberseite des proximalen Endes. |
+| L77 | **Corpus ossis metatarsi II – 2. Mittelfußknochen, Körper** | geprüft | Band in der Schaftmitte. |
+| L78 | **Caput ossis metatarsi II – 2. Mittelfußknochen, Köpfchen** | geprüft | Von vorne und von medial: auf dem Köpfchen. |
+| L79 | **Basis ossis metatarsi III – 3. Mittelfußknochen, Basis** | geprüft | Von medial und von vorne: Oberseite des proximalen Endes. |
+| L80 | **Corpus ossis metatarsi III – 3. Mittelfußknochen, Körper** | geprüft | Band in der Schaftmitte. |
+| L81 | **Caput ossis metatarsi III – 3. Mittelfußknochen, Köpfchen** | geprüft | Von medial und von vorne: auf dem Köpfchen. |
+| L82 | **Basis ossis metatarsi IV – 4. Mittelfußknochen, Basis** | geprüft | Von hinten und von links: Oberseite des proximalen Endes. |
+| L83 | **Corpus ossis metatarsi IV – 4. Mittelfußknochen, Körper** | geprüft | Band in der Schaftmitte. |
+| L84 | **Caput ossis metatarsi IV – 4. Mittelfußknochen, Köpfchen** | geprüft | Von medial und von vorne: auf dem Köpfchen. |
+| L85 | **Basis ossis metatarsi V – 5. Mittelfußknochen, Basis** | geprüft | Von hinten und von links: Oberseite des proximalen Endes. |
+| L86 | **Corpus ossis metatarsi V – 5. Mittelfußknochen, Körper** | geprüft | Band in der Schaftmitte, Tuberositas frei. |
+| L87 | **Caput ossis metatarsi V – 5. Mittelfußknochen, Köpfchen** | geprüft | Von links und von vorne: auf dem Köpfchen. |
+| L88 | **Tuberositas ossis metatarsi V** | geprüft | Von links und von hinten: Höcker an der Außenseite der Basis. |

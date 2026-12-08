@@ -205,27 +205,46 @@ def test_cli_schreibt_json(tmp_path):
 
 def test_status_gesetzt(inhalte_roh):
     # Kein Punkt ohne Status; das Prüfprotokoll nennt jeden Punkt und die Zahl der sichtbaren,
-    # und app/data/strukturen.json enthält genau die geprüften Punkte mit Anker.
+    # und app/data/strukturen.json enthält genau die geprüften Punkte mit Anker, rechts wie links.
     import re
     from pathlib import Path
 
     wurzel = Path(__file__).resolve().parents[1]
-    assert all(p.status in ("geprüft", "ungeprüft") for p in inhalte_roh.punkte)
     protokoll = (wurzel / "docs" / "pruefung" / "stufe-1.md").read_text(encoding="utf-8")
-    zahl = re.search(r"Sichtbare Punkte in der App: \*\*(\d+)\*\*", protokoll)
-    assert zahl, "Das Protokoll nennt die Zahl der sichtbaren Punkte nicht"
-    sichtbar = sorted(p.id for p in inhalte_roh.punkte if p.status == "geprüft" and p.anker)
-    assert len(sichtbar) == int(zahl.group(1))
+    app = json.loads((wurzel / "app" / "data" / "strukturen.json").read_text(encoding="utf-8"))
+
+    def zahl(zeile):
+        treffer = re.search(re.escape(zeile) + r": \*\*(\d+)\*\*", protokoll)
+        assert treffer, f"Das Protokoll nennt „{zeile}“ nicht"
+        return int(treffer.group(1))
+
+    def in_app(typ, links):
+        return sorted(s["id"] for s in app["strukturen"] if s["typ"] == typ and (s.get("seite") == "links") == links)
+
+    def sichtbar(eintraege):
+        return sorted(e.id for e in eintraege if e.status == "geprüft" and e.anker)
+
+    # Rechte Seite (Stufe 1)
+    assert all(p.status in ("geprüft", "ungeprüft") for p in inhalte_roh.punkte)
+    assert len(sichtbar(inhalte_roh.punkte)) == zahl("Sichtbare Punkte in der App")
     namen = re.findall(r"^\| \d+ \| \*\*(.+?)\*\* \|", protokoll, re.M)
     assert len(namen) == len(inhalte_roh.punkte)
     assert all(any(n.startswith(p.latein) for n in namen) for p in inhalte_roh.punkte)
-    app = json.loads((wurzel / "app" / "data" / "strukturen.json").read_text(encoding="utf-8"))
-    assert sorted(s["id"] for s in app["strukturen"] if s["typ"] == "punkt") == sichtbar
+    assert in_app("punkt", links=False) == sichtbar(inhalte_roh.punkte)
     # Dasselbe für die Teile (Os ilium, Os ischii, Os pubis).
     assert all(t.status in ("geprüft", "ungeprüft") for t in inhalte_roh.teile)
-    zahl = re.search(r"Sichtbare Teile in der App: \*\*(\d+)\*\*", protokoll)
-    assert zahl, "Das Protokoll nennt die Zahl der sichtbaren Teile nicht"
-    teile = sorted(t.id for t in inhalte_roh.teile if t.status == "geprüft" and t.anker)
-    assert len(teile) == int(zahl.group(1))
+    assert len(sichtbar(inhalte_roh.teile)) == zahl("Sichtbare Teile in der App")
     assert all(f"**{t.latein}" in protokoll for t in inhalte_roh.teile)
-    assert sorted(s["id"] for s in app["strukturen"] if s["typ"] == "teil") == teile
+    assert in_app("teil", links=False) == sichtbar(inhalte_roh.teile)
+
+    # Linke Seite (Stufe 1b): die Zwillinge, sichtbar mit status_links = "geprüft" im Original.
+    alle = mit_zwillingen(inhalte_roh)
+    punkte_links = [p for p in alle.punkte if p.seite == "links"]
+    teile_links = [t for t in alle.teile if t.seite == "links"]
+    assert len(sichtbar(punkte_links)) == zahl("Sichtbare linke Punkte in der App")
+    namen_links = re.findall(r"^\| L\d+ \| \*\*(.+?)\*\* \|", protokoll, re.M)
+    assert len(namen_links) == len(punkte_links)
+    assert all(any(n.startswith(p.latein) for n in namen_links) for p in punkte_links)
+    assert in_app("punkt", links=True) == sichtbar(punkte_links)
+    assert len(sichtbar(teile_links)) == zahl("Sichtbare linke Teile in der App")
+    assert in_app("teil", links=True) == sichtbar(teile_links)

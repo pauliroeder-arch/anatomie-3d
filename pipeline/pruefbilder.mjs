@@ -5,7 +5,10 @@
 // Aufruf:
 //   .venv/bin/python -I pipeline/build_inhalte.py --alle --anker build/anker.json --aus build/strukturen-alle.json
 //   node pipeline/pruefbilder.mjs build/strukturen-alle.json [build/pruefbilder]
+//   SEITE=links node pipeline/pruefbilder.mjs build/strukturen-alle.json build/pruefbilder-links
 // Die App liest dabei build/strukturen-alle.json statt app/data/strukturen.json (Playwright-Route).
+// SEITE (Stufe 1b): nur Punkte, Teile und Knochen dieser Seite; Nummern mit Vorsilbe (L1, LT1),
+// und die schrägen Ansichten kommen gespiegelt von vorne links, wie rechts von vorne rechts.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "../e2e/server.mjs";
@@ -15,6 +18,10 @@ import { MODELL } from "../app/js/modell.js";
 const GROESSE = 360; // Pixel je Ansicht
 const JE_BLATT = 4; // Punkte je Blatt (untereinander)
 const KNOCHEN_JE_BLATT = 6; // Knochen je Blatt (2 Spalten)
+
+const SEITE = process.env.SEITE;
+const aufSeite = (s) => !SEITE || s.seite === SEITE;
+const vorsilbe = SEITE ? SEITE[0].toUpperCase() : "";
 
 const [quelle, ziel = "build/pruefbilder"] = process.argv.slice(2);
 if (!quelle) {
@@ -38,7 +45,7 @@ try {
       ),
   });
   await seite.evaluate(() => window.__atlas.bereit);
-  await seite.evaluate(installiereWerkzeug, GROESSE);
+  await seite.evaluate(installiereWerkzeug, { G: GROESSE, spiegeln: SEITE === "links" });
 
   // Zweifelsfälle: EINZELN="id:x,y,z:radius;…" rendert nur diese Einzelansichten.
   if (process.env.EINZELN) {
@@ -51,10 +58,10 @@ try {
       await speichere(`${ziel}/einzeln-${id}-${n + 1}.png`, png);
     }
   } else {
-    const punkte = daten.strukturen.filter((s) => s.typ === "punkt" && s.anker?.length);
+    const punkte = daten.strukturen.filter((s) => s.typ === "punkt" && s.anker?.length && aufSeite(s));
     const bilder = [];
     for (const [i, punkt] of punkte.entries()) {
-      const png = await seite.evaluate(({ id, nr }) => window.__pruef.punkt(id, nr), { id: punkt.id, nr: i + 1 });
+      const png = await seite.evaluate(({ id, nr }) => window.__pruef.punkt(id, nr), { id: punkt.id, nr: `${vorsilbe}${i + 1}` });
       await speichere(`${ziel}/${punkt.id}.png`, png);
       bilder.push(png);
     }
@@ -64,10 +71,10 @@ try {
       await speichere(`${ziel}/blatt-${String(b + 1).padStart(2, "0")}.png`, png);
     }
 
-    const teile = daten.strukturen.filter((s) => s.typ === "teil" && s.anker?.length);
+    const teile = daten.strukturen.filter((s) => s.typ === "teil" && s.anker?.length && aufSeite(s));
     const teilbilder = [];
     for (const [i, teil] of teile.entries()) {
-      const png = await seite.evaluate(({ id, nr }) => window.__pruef.punkt(id, nr), { id: teil.id, nr: `T${i + 1}` });
+      const png = await seite.evaluate(({ id, nr }) => window.__pruef.punkt(id, nr), { id: teil.id, nr: `${vorsilbe}T${i + 1}` });
       await speichere(`${ziel}/${teil.id}.png`, png);
       teilbilder.push(png);
     }
@@ -76,10 +83,10 @@ try {
       await speichere(`${ziel}/teile.png`, png);
     }
 
-    const knochen = daten.strukturen.filter((s) => s.typ === "knochen");
+    const knochen = daten.strukturen.filter((s) => s.typ === "knochen" && aufSeite(s));
     const knochenbilder = [];
     for (const [i, k] of knochen.entries()) {
-      knochenbilder.push(await seite.evaluate(({ id, nr }) => window.__pruef.knochen(id, nr), { id: k.id, nr: i + 1 }));
+      knochenbilder.push(await seite.evaluate(({ id, nr }) => window.__pruef.knochen(id, nr), { id: k.id, nr: `${vorsilbe}${i + 1}` }));
     }
     for (let b = 0; b * KNOCHEN_JE_BLATT < knochenbilder.length; b++) {
       const paare = knochenbilder.slice(b * KNOCHEN_JE_BLATT, (b + 1) * KNOCHEN_JE_BLATT);
@@ -98,13 +105,14 @@ async function speichere(pfad, datenUrl) {
   await writeFile(pfad, Buffer.from(datenUrl.slice(datenUrl.indexOf(",") + 1), "base64"));
 }
 
-/** Läuft in der Seite: legt window.__pruef an (punkt, knochen, blatt), jeweils mit PNG als Daten-URL. */
-function installiereWerkzeug(G) {
+/** Läuft in der Seite: legt window.__pruef an (punkt, knochen, blatt), jeweils mit PNG als Daten-URL.
+ *  spiegeln: schräge Ansichten von vorne links statt von vorne rechts (für die linke Seite). */
+function installiereWerkzeug({ G, spiegeln }) {
   const atlas = window.__atlas;
   const viewer = atlas.viewer;
   const V3 = viewer.kamera.position.constructor;
   const struktur = (id) => atlas.daten.strukturen.find((s) => s.id === id);
-  const BLICK = new V3(-0.45, 0.12, 1).normalize();
+  const BLICK = new V3(spiegeln ? 0.45 : -0.45, 0.12, 1).normalize();
   const OBEN = new V3(0, 1, 0);
 
   viewer.renderer.setPixelRatio(1);
