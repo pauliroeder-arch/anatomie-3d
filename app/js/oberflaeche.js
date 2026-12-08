@@ -3,12 +3,12 @@ import { zeigeKarte } from "./karte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-/** „Modell wird geladen … 1,2 von 2,7 MB“; ohne bekannte Gesamtgröße nur „… 1,2 MB“. */
+/** „Modell wird geladen … 1,2 von 2,7 MB“; ohne bekannte Gesamtgröße nur „… 1,2 MB“. Ganz ohne Fortschritt
+ *  (noch nichts geladen, oder das Modell ist eingebettet) nur „Modell wird geladen …“. */
 export function ladeText(geladen, gesamt) {
   const mb = (bytes) => ZAHL.format(bytes / 1e6);
-  return gesamt > 0
-    ? `Modell wird geladen … ${mb(geladen)} von ${mb(gesamt)} MB`
-    : `Modell wird geladen … ${mb(geladen)} MB`;
+  if (gesamt > 0) return `Modell wird geladen … ${mb(geladen)} von ${mb(gesamt)} MB`;
+  return geladen > 0 ? `Modell wird geladen … ${mb(geladen)} MB` : "Modell wird geladen …";
 }
 
 export function baueOberflaeche(dokument) {

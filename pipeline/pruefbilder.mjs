@@ -13,7 +13,6 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "../e2e/server.mjs";
 import { chromium, oeffneApp } from "../e2e/hilfen.mjs";
-import { MODELL } from "../app/js/modell.js";
 
 const GROESSE = 360; // Pixel je Ansicht
 const JE_BLATT = 4; // Punkte je Blatt (untereinander)
@@ -32,7 +31,7 @@ const daten = JSON.parse(await readFile(quelle, "utf8"));
 await mkdir(ziel, { recursive: true });
 
 const app = fileURLToPath(new URL("../app/", import.meta.url));
-const server = await starteServer(app, { blobs: { [MODELL.url]: MODELL.datei } });
+const server = await starteServer(app);
 const browser = await chromium.launch();
 try {
   const { seite, konsolenfehler } = await oeffneApp(browser, server.url, {

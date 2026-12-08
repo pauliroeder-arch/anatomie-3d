@@ -9,7 +9,7 @@ import { MODELL } from "../app/js/modell.js";
 let browser;
 let server;
 before(async () => {
-  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)), { blobs: { [MODELL.url]: MODELL.datei } });
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
   browser = await chromium.launch();
 });
 after(async () => {
@@ -58,18 +58,19 @@ test("Ladefortschritt", { timeout: 90_000 }, async (t) => {
           if (text && window.__ladetexte.at(-1) !== text) window.__ladetexte.push(text);
         }).observe(document, { subtree: true, childList: true, characterData: true });
       });
-      await s.route("**/_blob/**", async (route) => {
+      await s.route(`**/${MODELL.url}`, async (route) => {
         await new Promise((weiter) => setTimeout(weiter, 1000));
         await route.continue();
       });
     },
   });
   const lage = seite.locator("#lage");
-  await lage.filter({ hasText: "MB" }).waitFor({ state: "visible", timeout: 900 });
+  // Die Ladeanzeige steht, bevor das (verzögerte) Modell antwortet; die MB kommen erst mit dem Fortschritt.
+  await lage.filter({ hasText: "Modell wird geladen" }).waitFor({ state: "visible", timeout: 900 });
   await bereit(seite);
   const texte = await seite.evaluate(() => window.__ladetexte);
   // Gesamtgröße aus der Datei, so wie die App sie schreibt (1 MB = 10⁶ Bytes, eine Nachkommastelle).
-  const { size } = await stat(new URL(`../app/${MODELL.datei}`, import.meta.url));
+  const { size } = await stat(new URL(`../app/${MODELL.url}`, import.meta.url));
   const gesamt = `${new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(size / 1e6)} MB`;
   assert.ok(
     texte.some((text) => new RegExp(`^Modell wird geladen … \\d+,\\d von ${gesamt}$`).test(text)),
@@ -80,7 +81,7 @@ test("Ladefortschritt", { timeout: 90_000 }, async (t) => {
 
 test("Modell fehlt", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
-    vorher: (s) => s.route("**/_blob/**", (route) => route.fulfill({ status: 404, body: "fehlt" })),
+    vorher: (s) => s.route(`**/${MODELL.url}`, (route) => route.fulfill({ status: 404, body: "fehlt" })),
   });
   await bereit(seite);
   const meldung = seite.getByText("Das Modell konnte nicht geladen werden.");

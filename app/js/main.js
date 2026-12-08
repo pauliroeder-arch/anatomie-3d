@@ -1,5 +1,6 @@
 // Einstieg: Oberfläche sofort, Inhalte und 3D-Ansicht parallel. Fällt die 3D-Ansicht aus, bleibt der Rest bedienbar.
 import { MODELL } from "./modell.js";
+import { eingebetteteDaten, eingebettetesModell } from "./eingebettet.js";
 import { baueOberflaeche } from "./oberflaeche.js";
 import { baueIndex, suche } from "./suche.js";
 import { karteModell } from "./karte.js";
@@ -116,11 +117,16 @@ function markerFuer(knochen, ohne) {
     .map((punkt) => ({ id: punkt.id, anker: punkt.anker }));
 }
 
+/** Inhalte der Entwicklungsfassung; die Einzeldatei bringt sie eingebettet mit. */
+async function holeInhalte() {
+  const antwort = await fetch("data/strukturen.json");
+  if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
+  return antwort.json();
+}
+
 async function ladeInhalte() {
   try {
-    const antwort = await fetch("data/strukturen.json");
-    if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
-    atlas.daten = await antwort.json();
+    atlas.daten = eingebetteteDaten(document) ?? (await holeInhalte());
     suchindex = baueIndex(atlas.daten.strukturen);
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
@@ -135,7 +141,7 @@ async function ladeAnsicht() {
   try {
     const { erstelleViewer } = await import("./viewer.js");
     atlas.viewer = await erstelleViewer(ui.ansicht, {
-      modell: MODELL.url,
+      modell: eingebettetesModell(document) ?? MODELL.url,
       beiFortschritt: ui.zeigeFortschritt,
       beiFehler: ui.zeigeFehler,
     });

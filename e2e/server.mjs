@@ -1,5 +1,4 @@
 // Kleiner statischer Server für die E2E-Tests: liefert app/ aus, .glb als model/gltf-binary.
-// `blobs` bildet Asset-Adressen des Artefakts (/_blob/…) auf Dateien unter der Wurzel ab.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, resolve, sep } from "node:path";
@@ -16,12 +15,12 @@ const ARTEN = {
   ".glb": "model/gltf-binary",
 };
 
-export async function starteServer(wurzel, { blobs = {} } = {}) {
+export async function starteServer(wurzel) {
   const basis = resolve(wurzel);
   const server = createServer(async (anfrage, antwort) => {
     try {
       const pfad = decodeURIComponent(new URL(anfrage.url, "http://lokal").pathname);
-      let datei = resolve(basis, "." + (pfad in blobs ? "/" + blobs[pfad] : pfad));
+      let datei = resolve(basis, "." + pfad);
       if (datei !== basis && !datei.startsWith(basis + sep)) throw new Error("außerhalb der Wurzel");
       if ((await stat(datei)).isDirectory()) datei = join(datei, "index.html");
       const inhalt = await readFile(datei);

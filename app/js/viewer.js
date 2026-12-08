@@ -1,14 +1,24 @@
 // 3D-Ansicht: Laden mit Fortschritt, Knochenmaterial, Licht, Kamera und Steuerung.
-import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// three.js kommt erst mit der Ansicht (dynamischer Import). So hängen Suche und Karten nicht daran, auch nicht in der
+// Einzeldatei: Dort zöge esbuild statische Importe an den Anfang des Bündels.
+let THREE;
+let GLTFLoader;
+let OrbitControls;
+async function ladeDrei() {
+  [THREE, { GLTFLoader }, { OrbitControls }] = await Promise.all([
+    import("three"),
+    import("three/addons/loaders/GLTFLoader.js"),
+    import("three/addons/controls/OrbitControls.js"),
+  ]);
+}
 
 const KNOCHEN = 0xdccfb2;
 const KARMIN = 0xc1121f;
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
 // Von der Modellmitte zur Kamera: rechts vorne, leicht von oben (App-Achsen: y oben, z vorne, Körper rechts = −x).
-const BLICK = new THREE.Vector3(-0.45, 0.12, 1).normalize();
+const BLICK = [-0.45, 0.12, 1]; // als Zahlen: THREE gibt es erst nach ladeDrei()
 
 /** Gerät oder Browser bieten kein WebGL 2 (three.js braucht es): kein Fehler der App, die Oberfläche sagt es so. */
 export class KeinWebGL extends Error {
@@ -29,7 +39,7 @@ export function hatWebGL2(dokument) {
   }
 }
 
-/** Lädt das Modell und baut die Ansicht. Bei einem Fehler: `beiFehler(fehler)`, dann wird das Versprechen verworfen. */
+/** Lädt das Modell (Adresse oder ArrayBuffer) und baut die Ansicht. Bei einem Fehler: `beiFehler(fehler)`, dann wird das Versprechen verworfen. */
 export async function erstelleViewer(
   container,
   { beiFortschritt = () => {}, beiFehler = () => {}, modell = "models/knochen.glb" } = {},
@@ -37,8 +47,10 @@ export async function erstelleViewer(
   let renderer;
   try {
     if (!hatWebGL2(container.ownerDocument)) throw new KeinWebGL();
+    await ladeDrei();
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    const puffer = await ladeMitFortschritt(modell, beiFortschritt);
+    // Eine Adresse wird geladen; die Einzeldatei reicht das eingebettete Modell gleich als ArrayBuffer herein.
+    const puffer = typeof modell === "string" ? await ladeMitFortschritt(modell, beiFortschritt) : modell;
     const gltf = await new GLTFLoader().parseAsync(puffer, "");
     return new Viewer(container, renderer, gltf.scene);
   } catch (fehler) {
@@ -204,7 +216,8 @@ class Viewer {
   startansicht() {
     const mitte = this.box.getCenter(new THREE.Vector3());
     this.steuerung.target.copy(mitte);
-    this.kamera.position.copy(mitte).addScaledVector(BLICK, this.passendeEntfernung(mitte, BLICK));
+    const blick = new THREE.Vector3(...BLICK).normalize();
+    this.kamera.position.copy(mitte).addScaledVector(blick, this.passendeEntfernung(mitte, blick));
     this.kamera.lookAt(mitte);
     this.steuerung.update();
     this.zeichneBald();
