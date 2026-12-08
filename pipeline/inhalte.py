@@ -53,6 +53,8 @@ class Knochen:
     teile: list[str] = field(default_factory=list)
     im_skript: bool = False
     aliase: list[str] = field(default_factory=list)
+    seite: str = ""  # erzeugt (pipeline/zwillinge.py): „rechts“ oder „links“
+    zwilling_von: str = ""  # erzeugt: ID des rechten Originals
 
 
 @dataclass
@@ -68,6 +70,9 @@ class Teil:
     status: str = ""
     aliase: list[str] = field(default_factory=list)
     beleg: str = ""
+    status_links: str = ""  # Status des linken Zwillings
+    seite: str = ""
+    zwilling_von: str = ""
 
 
 @dataclass
@@ -89,6 +94,10 @@ class Punkt:
     bezug_text: bool = False
     status: str = ""
     beleg: str = ""
+    status_links: str = ""  # Status des linken Zwillings
+    mittig: bool = False  # auf der Mittellinie: kein Zwilling
+    seite: str = ""
+    zwilling_von: str = ""
 
 
 @dataclass
@@ -98,6 +107,7 @@ class Gelenk:
     deutsch: str = ""
     seiten: list[list[str]] = field(default_factory=list)
     quellen: list[str] = field(default_factory=list)
+    zwilling_von: str = ""
 
 
 @dataclass
@@ -119,6 +129,7 @@ class Bezug:
 # ------------------------------------------------------------------ Laden
 
 _ABSCHNITTE: dict[str, type] = {"knochen": Knochen, "teil": Teil, "punkt": Punkt, "gelenk": Gelenk}
+_ERZEUGT = {"seite", "zwilling_von"}  # setzt pipeline/zwillinge.py, nie die Datei
 
 
 def _typ_passt(typ: str, wert: Any) -> bool:
@@ -142,6 +153,8 @@ def _eintrag(klasse: type, roh: Any, art: str) -> Any:
         werte["knochen"] = [werte["knochen"]]
     felder = {f.name: str(f.type) for f in fields(klasse)}
     for name, wert in werte.items():
+        if name in _ERZEUGT:
+            raise ValueError(f"knochen.toml, {art} {kennung}: „{name}“ wird erzeugt und steht nicht in der Datei")
         if name not in felder:
             raise ValueError(f"knochen.toml, {art} {kennung}: unbekanntes Feld „{name}“")
         if not _typ_passt(felder[name], wert):
@@ -321,10 +334,26 @@ def _pruefe_status_und_radius(e: Teil | Punkt, melde: Callable[[str], None]) -> 
         melde(f"{e.id}: radius_mm muss zwischen 0 und 100 liegen")
 
 
+def _pruefe_status_links(e: Teil | Punkt, melde: Callable[[str], None]) -> None:
+    """Originale tragen den Status ihres linken Zwillings; Punkte auf der Mittellinie haben keinen."""
+    if e.zwilling_von:
+        return
+    if getattr(e, "mittig", False):
+        if e.status_links:
+            melde(f"{e.id}: mittig = true hat keinen linken Zwilling, status_links weglassen")
+    elif not e.status_links:
+        melde(f"{e.id}: Pflichtfeld „status_links“ fehlt")
+    elif e.status_links not in STATUS:
+        melde(f"{e.id}: unbekannter status_links „{e.status_links}“")
+
+
 def _pruefe_anker(e: Teil | Punkt, eigene_knochen: list[str], melde: Callable[[str], None]) -> None:
     for a in e.anker:
         if not isinstance(a, dict):
             melde(f"{e.id}: Anker muss eine Tabelle sein: {a!r}")
+        elif "spiegel" in a:
+            if set(a) != {"spiegel"} or not e.zwilling_von or a["spiegel"] != e.zwilling_von:
+                melde(f"{e.id}: Spiegel-Anker gibt es nur am linken Zwilling, auf sein Original: {a}")
         elif "merkmal" in a:
             if set(a) != {"merkmal"} or not isinstance(a["merkmal"], str) or not a["merkmal"].strip():
                 melde(f"{e.id}: Merkmal-Anker braucht genau einen Merkmalnamen: {a}")
@@ -362,7 +391,11 @@ def _pruefe_anker(e: Teil | Punkt, eigene_knochen: list[str], melde: Callable[[s
 
 
 def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
-    """Alle Verstöße als Text; eine leere Liste heißt: in Ordnung."""
+    """Alle Verstöße als Text; eine leere Liste heißt: in Ordnung.
+
+    Erwartet die Inhalte nach `mit_zwillingen` (pipeline/zwillinge.py). Namen und Merke-Zeilen prüft sie nur an
+    den Originalen, denn die Zwillinge übernehmen sie unverändert.
+    """
     fehler: list[str] = []
     melde = fehler.append
     knochen = {k.id: k for k in inhalte.knochen}
@@ -394,8 +427,9 @@ def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
             melde(f"{k.id}: unbekannte Region „{k.region}“")
         if k.merke and not k.im_skript:
             melde(f"{k.id}: merke-Zeilen, aber im_skript = false")
-        _pruefe_namen(k, zf, quellen, melde)
-        _pruefe_merke(k, zf, melde)
+        if not k.zwilling_von:
+            _pruefe_namen(k, zf, quellen, melde)
+            _pruefe_merke(k, zf, melde)
         for t in k.teile:
             if t not in teile:
                 melde(f"{k.id}: unbekannter Teil „{t}“")
@@ -407,8 +441,10 @@ def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
         elif t.knochen and t.id not in knochen[t.knochen].teile:
             melde(f"{t.id}: fehlt in „teile“ von {t.knochen}")
         _pruefe_status_und_radius(t, melde)
-        _pruefe_namen(t, zf, quellen, melde)
-        _pruefe_merke(t, zf, melde)
+        _pruefe_status_links(t, melde)
+        if not t.zwilling_von:
+            _pruefe_namen(t, zf, quellen, melde)
+            _pruefe_merke(t, zf, melde)
         _pruefe_anker(t, [t.knochen], melde)
 
     femur = _femurzeilen(zf)
@@ -424,7 +460,9 @@ def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
         if p.form and p.form not in RADIUS_MM:
             melde(f"{p.id}: unbekannte Form „{p.form}“")
         _pruefe_status_und_radius(p, melde)
-        _pruefe_namen(p, zf, quellen, melde)
+        _pruefe_status_links(p, melde)
+        if not p.zwilling_von:
+            _pruefe_namen(p, zf, quellen, melde)
         _pruefe_anker(p, p.knochen, melde)
         if p.femur_tabelle and normal(p.femur_tabelle) not in femur:
             melde(f"{p.id}: femur_tabelle „{p.femur_tabelle}“ ohne passende Zeile der Femur-Tabelle")
@@ -512,6 +550,11 @@ def _bezugszeilen(p: Punkt, zf: Zusammenfassung) -> list[str]:
     return zeilen
 
 
+def _seite(e: Knochen | Teil | Punkt) -> dict[str, str]:
+    """`{"seite": …}` für Strukturen mit Seite; auf der Mittellinie fehlt der Schlüssel."""
+    return {"seite": e.seite} if e.seite else {}
+
+
 def baue_strukturen(
     inhalte: Inhalte, zf: Zusammenfassung, anker: dict[str, list[list[float]]], alle: bool = False
 ) -> dict[str, Any]:
@@ -543,7 +586,7 @@ def baue_strukturen(
             listen.append({"titel": "Knochenpunkte", "ids": eigene_punkte})
         strukturen.append({
             "id": k.id, "typ": "knochen", "ebene": "knochen",
-            "latein": k.latein, "deutsch": k.deutsch, "region": k.region,
+            "latein": k.latein, "deutsch": k.deutsch, "region": k.region, **_seite(k),
             "kern": kern, "mehr": mehr, "listen": listen, "hinweis": "",
             "quellen": _ohne_doppelte(["zusammenfassung", k.deutsch_quelle, *gelenkquellen]),
             "suchbegriffe": list(k.aliase), "im_skript": k.im_skript,
@@ -554,7 +597,7 @@ def baue_strukturen(
         ids = [p.id for p in punkte if p.teil == t.id]
         strukturen.append({
             "id": t.id, "typ": "teil", "ebene": "knochen",
-            "latein": t.latein, "deutsch": t.deutsch, "region": k.region,
+            "latein": t.latein, "deutsch": t.deutsch, "region": k.region, **_seite(t),
             "knochen": [k.id], "anker": anker[t.id],
             "radius": (t.radius_mm if t.radius_mm is not None else RADIUS_TEIL_MM) / 1000,
             "kern": [*t.merke, f"**Knochen:** {k.latein}"], "mehr": [],
@@ -571,7 +614,7 @@ def baue_strukturen(
         kern.append("**Knochen:** " + ", ".join(knochen[i].latein for i in p.knochen))
         strukturen.append({
             "id": p.id, "typ": "punkt", "ebene": "knochen",
-            "latein": p.latein, "deutsch": p.deutsch, "region": knochen[p.knochen[0]].region,
+            "latein": p.latein, "deutsch": p.deutsch, "region": knochen[p.knochen[0]].region, **_seite(p),
             "knochen": list(p.knochen), "form": p.form, "anker": anker[p.id],
             "radius": (p.radius_mm if p.radius_mm is not None else RADIUS_MM[p.form]) / 1000,
             "kern": kern, "mehr": [], "listen": [],

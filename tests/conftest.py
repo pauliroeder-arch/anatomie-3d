@@ -38,11 +38,14 @@ def inhalte_roh():
 
 @pytest.fixture
 def inhalte(inhalte_roh):
-    """Kopie der Inhalte, in der alle Punkte und Teile als geprüft gelten (greift vor den Prüfbildern)."""
+    """Inhalte mit linken Zwillingen, in denen alle Punkte und Teile rechts wie links als geprüft gelten
+    (greift vor den Prüfbildern)."""
     from dataclasses import replace
 
-    return replace(
+    from pipeline.zwillinge import mit_zwillingen
+
+    return mit_zwillingen(replace(
         inhalte_roh,
-        teile=[replace(t, status="geprüft") for t in inhalte_roh.teile],
-        punkte=[replace(p, status="geprüft") for p in inhalte_roh.punkte],
-    )
+        teile=[replace(t, status="geprüft", status_links="geprüft") for t in inhalte_roh.teile],
+        punkte=[replace(p, status="geprüft", status_links="" if p.mittig else "geprüft") for p in inhalte_roh.punkte],
+    ))

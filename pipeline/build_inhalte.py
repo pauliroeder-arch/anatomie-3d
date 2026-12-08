@@ -30,6 +30,7 @@ from pipeline.inhalte import (  # noqa: E402
     tabellenbegriffe,
 )
 from pipeline.zusammenfassung import Zusammenfassung  # noqa: E402
+from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
 
 def bezuege_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
@@ -39,6 +40,8 @@ def bezuege_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
         "",
     ]
     for p in inhalte.punkte:
+        if p.zwilling_von:  # der linke Zwilling hat dieselben Bezüge
+            continue
         zeilen.append(f"{p.id}  ({p.latein})")
         begriffe = tabellenbegriffe(p)
         zeilen.append("  Begriffe: " + (" | ".join(begriffe) if begriffe else "keine"))
@@ -58,6 +61,8 @@ def namen_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
     zeilen = ["# Namen und wo sie belegt sind. Von Hand gegenlesen.", ""]
     for art, eintraege in (("Knochen", inhalte.knochen), ("Teil", inhalte.teile), ("Punkt", inhalte.punkte)):
         for e in eintraege:
+            if e.zwilling_von:  # der linke Zwilling hat dieselben Namen
+                continue
             zeilen.append(f"{art}  {e.id}")
             zeilen.append(f"  Latein: {e.latein}  ←  {latein_beleg(e, zf) or 'FEHLT'}")
             if e.deutsch:
@@ -65,6 +70,8 @@ def namen_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
             if e.aliase:
                 zeilen.append(f"  Suchbegriffe: {' | '.join(e.aliase)}")
     for g in inhalte.gelenke:
+        if g.zwilling_von:
+            continue
         seiten = " ↔ ".join(", ".join(knochen[i].latein if i in knochen else i for i in s) for s in g.seiten)
         name = " / ".join(n for n in (g.deutsch, g.latein) if n)
         zeilen.append(f"Gelenk  {g.id}: {name}")
@@ -83,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        inhalte = lade_inhalte(args.inhalte)
+        inhalte = mit_zwillingen(lade_inhalte(args.inhalte))
         roh = json.loads(Path(args.anker).read_text(encoding="utf-8"))
         anker = {kennung: eintrag["anker"] for kennung, eintrag in roh.items()}
     except (OSError, ValueError, KeyError, TypeError) as fehler:

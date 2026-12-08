@@ -5,6 +5,7 @@ import pytest
 
 from pipeline.inhalte import baue_strukturen, lade_inhalte, muskelbezuege, pruefe
 from pipeline.zusammenfassung import normal
+from pipeline.zwillinge import mit_zwillingen
 
 R = ["I", "II", "III", "IV", "V"]
 
@@ -43,7 +44,7 @@ def test_inhalte_ohne_fehler(inhalte, zf):
 
 
 def test_vollstaendig(inhalte):
-    assert len(inhalte.knochen) == 41 and len({k.zanatomy for k in inhalte.knochen}) == 41
+    assert len(inhalte.knochen) == 72 and len({k.zanatomy for k in inhalte.knochen}) == 72
     assert ANHANG_A <= {p.latein for p in inhalte.punkte} | {t.latein for t in inhalte.teile}
 
 
@@ -92,17 +93,17 @@ def test_ungepruefte_und_ankerlose_fehlen(inhalte, zf):
 
 
 def test_ungepruefte_fehlen_trotz_anker(inhalte_roh, zf):
-    # Mit Anker, aber ungeprüft: nicht in der App; mit `alle` doch (für die Prüfbilder).
-    ungeprueft = replace(
+    # Mit Anker, aber ungeprüft (rechts wie links): nicht in der App; mit `alle` doch (für die Prüfbilder).
+    ungeprueft = mit_zwillingen(replace(
         inhalte_roh,
-        punkte=[replace(p, status="ungeprüft") for p in inhalte_roh.punkte],
-        teile=[replace(t, status="ungeprüft") for t in inhalte_roh.teile],
-    )
-    anker = {e.id: [[0.0, 0.0, 0.0]] for e in [*inhalte_roh.punkte, *inhalte_roh.teile]}
+        punkte=[replace(p, status="ungeprüft", status_links="ungeprüft") for p in inhalte_roh.punkte],
+        teile=[replace(t, status="ungeprüft", status_links="ungeprüft") for t in inhalte_roh.teile],
+    ))
+    anker = {e.id: [[0.0, 0.0, 0.0]] for e in [*ungeprueft.punkte, *ungeprueft.teile]}
     s = baue_strukturen(ungeprueft, zf, anker)
     assert {x["typ"] for x in s["strukturen"]} == {"knochen"}
     s = baue_strukturen(ungeprueft, zf, anker, alle=True)
-    assert sum(x["typ"] == "punkt" for x in s["strukturen"]) == len(inhalte_roh.punkte)
+    assert sum(x["typ"] == "punkt" for x in s["strukturen"]) == 2 * 88 == 2 * len(inhalte_roh.punkte)
 
 
 def test_gelenkzeile(inhalte, zf):
@@ -196,7 +197,7 @@ def test_cli_schreibt_json(tmp_path):
     aus = tmp_path / "strukturen.json"
     assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
     s = json.loads(aus.read_text(encoding="utf-8"))
-    assert s["version"] == 1 and len([x for x in s["strukturen"] if x["typ"] == "knochen"]) == 41
+    assert s["version"] == 1 and len([x for x in s["strukturen"] if x["typ"] == "knochen"]) == 72
     # nur geprüfte Punkte mit Anker: hier hat nur tuber-ischiadicum einen
     assert [x["id"] for x in s["strukturen"] if x["typ"] == "punkt"] == ["tuber-ischiadicum"]
     assert (tmp_path / "bezuege.txt").exists() and (tmp_path / "namen.txt").exists()
