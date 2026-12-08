@@ -56,9 +56,17 @@ export function baueOberflaeche(dokument) {
     zeigeFehler(grund) {
       if (gescheitert) return;
       gescheitert = true;
-      console.error("3D-Ansicht nicht verfügbar:", grund);
       lage.hidden = true;
       ebenen.hidden = true;
+      if (grund?.name === "KeinWebGL") {
+        // Kein Fehler der App: Neu laden hilft nicht, Suche und Karten gehen weiter.
+        console.warn("3D-Ansicht nicht verfügbar:", grund.message);
+        element("fehler-text").textContent = "Dieses Gerät kann die 3D-Ansicht nicht anzeigen.";
+        element("fehler-zusatz").hidden = false;
+        element("neu-laden").hidden = true;
+      } else {
+        console.error("3D-Ansicht nicht verfügbar:", grund);
+      }
       fehler.hidden = false;
     },
     modellFertig() {

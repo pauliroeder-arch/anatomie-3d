@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lernatlas untere Extremität</title>
-<meta name="claude:search" content="Drehbares 3D-Knochenmodell von Becken, Lendenwirbelsäule und rechtem Bein zum Lernen für die Physiotherapie-Prüfung. Knochen antippen oder suchen: Eine Karte zeigt zuerst den lateinischen, darunter den deutschen Namen, dazu Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.">
+<meta name="claude:search" content="Drehbares 3D-Knochenmodell von Becken, Lendenwirbelsäule und rechtem Bein mit 88 geprüften Knochenpunkten, zum Lernen für die Physiotherapie-Prüfung. Knochen oder Punkt antippen oder suchen: Eine Karte zeigt zuerst den lateinischen, darunter den deutschen Namen, dazu Ursprünge und Ansätze, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,6 +147,7 @@ h1 span { font-weight: 400; color: var(--leise); }
   gap: .75rem; padding: 1.5rem; text-align: center;
 }
 .fehler p { margin: 0; }
+.fehler .zusatz { color: var(--leise); font-size: .95rem; }
 button {
   min-height: 44px; padding: 0 1.1rem; font: inherit; color: var(--tinte); cursor: pointer;
   background: var(--flaeche); border: 1px solid var(--linie); border-radius: 8px;
@@ -216,7 +217,8 @@ button:hover { border-color: var(--leise); }
     </div>
   </div>
   <div id="fehler" class="fehler" role="alert" hidden>
-    <p>Das Modell konnte nicht geladen werden.</p>
+    <p id="fehler-text">Das Modell konnte nicht geladen werden.</p>
+    <p id="fehler-zusatz" class="zusatz" hidden>Suche und Karten funktionieren trotzdem.</p>
     <button type="button" id="neu-laden">Neu laden</button>
   </div>
 </main>

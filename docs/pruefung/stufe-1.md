@@ -91,13 +91,30 @@ Die Teile gliedern die Punkte des Hüftbeins: Os coxae → Os ilium, Os ischii, 
   - Der Kopf ist 12–18 mm unter der Spitze am breitesten. Darunter verjüngt sich der Knochen bis etwa 45 mm.
   - Der Caput-Anker liegt bei 19 mm, der Collum-Anker bei 37 mm.
 
-## Hinweise für die Abfrage (Stufe 4)
+## Hinweise für die Abfrage (Stufe 2)
 
 Diese Punkte stimmen, liegen aber dicht beieinander. Die Abfrage muss sie auseinanderhalten. Sie darf sie zum Beispiel nicht gegenseitig als falsche Antwort anbieten, oder die Trefferfläche wird kleiner.
 
 - **Pecten ossis pubis** und **Ramus superior ossis pubis**
 - **Trochanter major** und **Trochanter major, laterale Fläche**
 - **Collum fibulae** und **Caput fibulae**: Das Collum-Band reicht bis an den unteren Kopfrand.
+
+## Leistung (Anhaltspunkt)
+
+Test „Leistung“ in `e2e/app.test.mjs`, gemessen am 08.12.2026 in drei Läufen.
+
+| Messung | Wert |
+|---|---|
+| Zeit bis zum ersten Bild | **0,7–0,8 s** |
+| Bilder pro Sekunde beim Drehen | **12,7–12,9** |
+
+So wurde gemessen:
+- Headless-Chromium mit Handy-Emulation: 390 × 844 Pixel, Pixeldichte 3, CPU 4-fach gedrosselt.
+- Die App rendert mit höchstens doppelter Pixeldichte.
+- Gerendert wird per Software, ohne Grafikkarte.
+- Das Modell (2,7 MB) kommt vom lokalen Server. Die Ladezeit übers Netz ist also nicht enthalten.
+
+Die echte Messung ist der Test auf deinem Handy (Bauplan §17).
 
 ## Alle Punkte
 

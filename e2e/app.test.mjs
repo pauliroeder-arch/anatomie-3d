@@ -93,6 +93,73 @@ test("Modell fehlt", { timeout: 90_000 }, async (t) => {
   assert.ok(await meldung.isVisible(), "nach „Neu laden“ erscheint die Meldung wieder");
 });
 
+test("ohne WebGL: eigene Meldung, kein „Neu laden“, Suche und Karte gehen", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, {
+    vorher: (s) =>
+      s.addInitScript(() => {
+        const echt = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (art, ...rest) {
+          return /webgl/i.test(art) ? null : echt.call(this, art, ...rest);
+        };
+      }),
+  });
+  await bereit(seite);
+  assert.ok(await seite.getByText("Dieses Gerät kann die 3D-Ansicht nicht anzeigen.").isVisible());
+  assert.ok(await seite.getByText("Suche und Karten funktionieren trotzdem.").isVisible());
+  assert.equal(await seite.getByText("Das Modell konnte nicht geladen werden.").isVisible(), false);
+  assert.equal(await seite.getByRole("button", { name: "Neu laden" }).isVisible(), false);
+  await seite.locator("#suche").fill("Femur");
+  await seite.locator("#suche").press("Enter");
+  assert.equal(await auswahl(seite), "femur-r");
+  assert.ok(await seite.locator("#karte").isVisible(), "Karte fehlt ohne 3D-Ansicht");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+// Plan Task 11: nur ein Anhaltspunkt. Headless-Chromium rendert per Software; die echte Messung ist der Nutzertest
+// auf dem Handy (Spec §17). Die Werte stehen im Protokoll docs/pruefung/stufe-1.md.
+test("Leistung: Handy-Emulation mit 4-fach gedrosselter CPU", { timeout: 240_000 }, async (t) => {
+  const { seite } = await oeffne(t, {
+    breite: 390,
+    hoehe: 844,
+    skala: 3,
+    kontext: { isMobile: true, hasTouch: true },
+    vorher: async (s) => {
+      const cdp = await s.context().newCDPSession(s);
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    },
+  });
+  const erstesBild = await seite.evaluate(() =>
+    window.__atlas.bereit.then(
+      () => new Promise((weiter) => requestAnimationFrame(() => requestAnimationFrame(() => weiter(performance.now())))),
+    ),
+  );
+  await seite.evaluate(() => {
+    const renderer = window.__atlas.viewer.renderer;
+    const echt = renderer.render.bind(renderer);
+    window.__bilder = [];
+    renderer.render = (...argumente) => {
+      window.__bilder.push(performance.now());
+      return echt(...argumente);
+    };
+  });
+  const rahmen = await seite.locator("#ansicht").boundingBox();
+  const x = rahmen.x + rahmen.width * 0.3;
+  const y = rahmen.y + rahmen.height * 0.5;
+  await seite.mouse.move(x, y);
+  await seite.mouse.down();
+  const anfang = await seite.evaluate(() => performance.now());
+  for (let i = 1; i <= 40; i++) {
+    await seite.mouse.move(x + i * 4, y);
+    await seite.waitForTimeout(50);
+  }
+  await seite.mouse.up();
+  const ende = await seite.evaluate(() => performance.now());
+  const bilder = await seite.evaluate(([von, bis]) => window.__bilder.filter((z) => z >= von && z <= bis).length, [anfang, ende]);
+  const proSekunde = bilder / ((ende - anfang) / 1000);
+  t.diagnostic(`erstes Bild nach ${(erstesBild / 1000).toFixed(1)} s, beim Drehen ${proSekunde.toFixed(1)} Bilder/s`);
+  assert.ok(erstesBild > 0 && bilder >= 2, `kein Bild beim Drehen (${bilder})`);
+});
+
 test("kein seitliches Scrollen", { timeout: 120_000 }, async (t) => {
   for (const breite of [360, 400, 700]) {
     const { seite } = await oeffne(t, { breite, hoehe: 740 });

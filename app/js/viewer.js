@@ -10,6 +10,25 @@ const BLAESSE = 0.55;
 // Von der Modellmitte zur Kamera: rechts vorne, leicht von oben (App-Achsen: y oben, z vorne, Körper rechts = −x).
 const BLICK = new THREE.Vector3(-0.45, 0.12, 1).normalize();
 
+/** Gerät oder Browser bieten kein WebGL 2 (three.js braucht es): kein Fehler der App, die Oberfläche sagt es so. */
+export class KeinWebGL extends Error {
+  constructor() {
+    super("Gerät oder Browser bietet kein WebGL 2");
+    this.name = "KeinWebGL";
+  }
+}
+
+/** WebGL 2 vorhanden? Prüft mit einer Probe-Leinwand und gibt deren Kontext gleich wieder frei. */
+export function hatWebGL2(dokument) {
+  try {
+    const gl = dokument.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
+
 /** Lädt das Modell und baut die Ansicht. Bei einem Fehler: `beiFehler(fehler)`, dann wird das Versprechen verworfen. */
 export async function erstelleViewer(
   container,
@@ -17,6 +36,7 @@ export async function erstelleViewer(
 ) {
   let renderer;
   try {
+    if (!hatWebGL2(container.ownerDocument)) throw new KeinWebGL();
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     const puffer = await ladeMitFortschritt(modell, beiFortschritt);
     const gltf = await new GLTFLoader().parseAsync(puffer, "");
