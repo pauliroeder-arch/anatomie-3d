@@ -57,3 +57,11 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte und Modell wie im Repo,
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), daten);
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
 });
+
+test("</body> im Code: Code bleibt unverändert, Inhalte und Modell landen am Ende der Seite", () => {
+  const code = 'const vorlage = "</body>";\n';
+  const seite = baueSeite({ ...TEILE, code });
+  assert.ok(seite.includes(`<script type="module">\n${code}</script>`), "Code verändert");
+  assert.ok(seite.indexOf('id="modell-daten"') > seite.indexOf("<p>x</p>"), "Modell nicht am Ende");
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten")), TEILE.daten);
+});

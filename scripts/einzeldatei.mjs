@@ -19,16 +19,17 @@ export function baueSeite({ html, code, daten, modell }) {
   for (const folge of ["</script", "<!--"]) {
     if (code.toLowerCase().includes(folge)) throw new Error(`Bündel enthält ${folge}: so kann es nicht in die Seite`);
   }
-  // Ersetzen per Funktion: Folgen wie $& im Code blieben sonst nicht, was sie sind.
+  // Erst </body>, dann der Code: Ein „</body>“ im Code bliebe so unberührt. Ersetzen per Funktion, sonst
+  // blieben Folgen wie $& im Code nicht, was sie sind.
   const seite = html
-    .replace(MODUL_SKRIPT, () => `<script type="module">\n${code}</script>`)
     .replace(
       "</body>",
       () =>
         `<script type="application/json" id="daten">${JSON.stringify(daten).replaceAll("<", "\\u003c")}</script>\n` +
         `<script type="application/octet-stream" id="modell-daten">${Buffer.from(modell).toString("base64")}</script>\n` +
         "</body>",
-    );
+    )
+    .replace(MODUL_SKRIPT, () => `<script type="module">\n${code}</script>`);
   const bytes = Buffer.byteLength(seite);
   if (bytes > GRENZE) throw new Error(`Seite hat ${(bytes / 2 ** 20).toFixed(1)} MiB, erlaubt sind 16 MiB`);
   return seite;
