@@ -4,7 +4,7 @@ Stand 07.12.2026 · **Entwurf, wartet auf deine Freigabe** · Inhalte kommen aus
 
 ## 1. Worum es geht
 
-- **Was**: eine Web-App mit einem 3D-Modell von **Becken und rechtem Bein**. Man kann Schichten ein- und ausblenden, Strukturen antippen, Muskeln suchen, Bewegungen abspielen, die **Reizleitung** verfolgen und sich Knochenpunkte abfragen lassen.
+- **Was**: eine Web-App mit einem 3D-Modell von **Becken und beiden Beinen**. Man kann Schichten ein- und ausblenden, Strukturen antippen, Muskeln suchen, Bewegungen abspielen, die **Reizleitung** verfolgen und sich Knochenpunkte abfragen lassen.
 - **Wofür**: Lernen für die **mündliche Physio-Prüfung**. Ziel ist **Verstehen**: Aufbau, Innervation und welche Muskeln bei welcher Bewegung arbeiten.
 - **Für wen**: eine Person, die mit ADHS lernt. Deshalb eine **ruhige Oberfläche**: wenig gleichzeitig, kurze Texte, das Wichtigste fett.
 - **Probelauf**: erst die untere Extremität. Wenn das klappt, folgen weitere Regionen mit demselben Aufbau.
@@ -23,7 +23,7 @@ Stand 07.12.2026 · **Entwurf, wartet auf deine Freigabe** · Inhalte kommen aus
 
 ## 3. Nicht-Ziele im Probelauf
 
-- Andere Körperregionen und das linke Bein.
+- Andere Körperregionen. (Das linke Bein ist seit Stufe 1b dabei, siehe `2026-12-08-linkes-bein-design.md`.)
 - Echte Schnittfotos (Visible Human): Der Server ist von hier aus gesperrt. Vielleicht später.
 - Hautareale je Rückenmarksegment als Flächen auf der Haut: Das bleibt deine Lücke zum Selbst-Ausfüllen in Abschnitt 1 der Zusammenfassung.
 - Fußdeformitäten als 3D-Varianten: nur als Text in der Infokarte.
@@ -93,11 +93,11 @@ Drei Wege standen zur Wahl. **Du hast Weg A gewählt.**
 
 ## 8. Die Ebenen im Detail
 
-**Ausschnitt** [C]: ganzes Becken (beide Hüftbeine, Os sacrum, Os coccygis), **Th12 bis L5**, **rechtes Bein vollständig**. Gründe: Das Skript beschreibt ein Bein, und ein Bein hält die Datei klein genug fürs Handy. Th12 bis L5 sind dabei, weil der **M. psoas major** dort entspringt (laut Zusammenfassung: Wirbelkörper Th12–L4, Procc. costales L1–L5). Im Reizleitung-Modus kommen Gehirn, Rückenmark, die übrige Wirbelsäule und ein blasser Körperumriss dazu.
+**Ausschnitt** [C]: ganzes Becken (beide Hüftbeine, Os sacrum, Os coccygis), **Th12 bis L5**, **beide Beine vollständig**. Zuerst war es nur das rechte Bein, weil das Skript ein Bein beschreibt. Seit Stufe 1b ist auf deinen Wunsch das linke dabei, als exaktes Spiegelbild (`2026-12-08-linkes-bein-design.md`). Jede weitere Ebene kommt auf beide Seiten. Th12 bis L5 sind dabei, weil der **M. psoas major** dort entspringt (laut Zusammenfassung: Wirbelkörper Th12–L4, Procc. costales L1–L5). Im Reizleitung-Modus kommen Gehirn, Rückenmark, die übrige Wirbelsäule und ein blasser Körperumriss dazu.
 
 | Ebene | Inhalt | Quelle | Aussehen |
 |---|---|---|---|
-| 1 Knochen | Ossa coxae, Os sacrum, Os coccygis, Th12–L5, Femur, Patella, Tibia, Fibula, 26 Fußknochen, Sesambeine der Großzehe | Z-Anatomy, geglättet | elfenbeinfarben, matt, feine Oberflächenstruktur |
+| 1 Knochen | Ossa coxae, Os sacrum, Os coccygis, Th12–L5; je Seite Femur, Patella, Tibia, Fibula, 26 Fußknochen, Sesambeine der Großzehe | Z-Anatomy, geglättet | elfenbeinfarben, matt, feine Oberflächenstruktur |
 | 2 Passiver Apparat | Gelenkkapseln, Bänder von ISG, Hüfte, Knie, Sprunggelenken und Fuß, Menisken, Schleimbeutel, Membrana interossea, Retinacula, Plantaraponeurose, Gelenkknorpel, Bandscheiben Th12/L1 bis L5/S1 als Kontext | Z-Anatomy + erzeugter Knorpel | Bänder weißgrau glänzend, Knorpel bläulich-weiß, Schleimbeutel durchscheinend |
 | 3 Muskeln + Sehnen | alle Muskeln von Becken und Bein, Tractus iliotibialis; Fascia lata und Fascia cruris als eigener Schalter | Form aus Z-Anatomy, Faserrichtung und Sehnenmaske aus anatomo übertragen | Muskel rot mit Faserstruktur, Sehnen silbrig-weiß |
 | 4a Nerven | Plexus lumbalis und sacralis bis zu den Zehennerven | anatomo | gelb |
@@ -129,6 +129,7 @@ Drei Wege standen zur Wahl. **Du hast Weg A gewählt.**
   - **Reflex**: Auslösung, Antwort, Nerv, Segmente, Art.
 - **Aufbau einer Karte** (ADHS): die 3 wichtigsten Zeilen fett oben (bei Muskeln U, A, I), der Rest aufklappbar. Immer nur **eine Karte** offen.
 - **„Fehler melden“** an jeder Karte: kopiert eine Zeile (Struktur-ID + was falsch ist) zum Einfügen in den Chat.
+- **Isolieren** an jeder Karte: zeigt nur die Knochen der Auswahl, alles andere ist ausgeblendet; später auch für Muskeln, Bänder und Ähnliches. Einzelheiten in `2026-12-08-isolieren-design.md`.
 - **Durchtrittsstellen und Pulspunkte** haben kein eigenes 3D-Objekt. Sie erscheinen als **Markierungsnadeln** mit Namen, sobald die Ebene Leitungsbahnen an ist: die 10 Durchtrittsstellen aus Abschnitt 5 der Zusammenfassung und die 4 Pulspunkte. Antippen öffnet die Karte und hebt den Inhalt hervor (z. B. alles, was durch den Tarsaltunnel zieht). Die Lage jeder Nadel wird aus den umgebenden Strukturen bestimmt und auf einem Prüfbild kontrolliert. [C]
 
 ## 10. Muskel-Suche
@@ -200,7 +201,7 @@ Zeigt, **wie ein Signal läuft**. Die Inhalte stehen in Abschnitt 5 der Zusammen
 - **Darstellung** [C]: durchgehend 3D vom Gehirn bis zum Fuß, die Kamera folgt dem Impuls. Bahnen im Rückenmark sind leuchtende Linien. An jeder **Umschaltstelle** (Kortex, Kreuzung, Vorder- oder Hinterhorn, Synapse) hält der Impuls an. Eine **Querschnitt-Lupe** zeigt dann, wo im Rückenmark-Querschnitt er gerade ist.
 - **Tempo** [C]: Zeitlupe mit **Weiter-Knopf**, Schritt für Schritt. Zu jedem Schritt erscheint **ein Satz**.
 - **Reizorte** [C]: nur vorgegebene Punkte im Hautgebiet eines Hautnervs aus Abschnitt 5 der Zusammenfassung (z. B. Außenseite des Oberschenkels: N. cutaneus femoris lateralis). Der Impuls tritt über die Hinterwurzeln der **Segmente dieses Nervs** ein, so wie sie in der Zusammenfassung stehen. Hautareale je Segment zeigt die App nicht (Abschnitt 3).
-- **Gegenseite** [C]: Das linke Bein fehlt im Modell. Beim gekreuzten Streckreflex zeigt ein **Pfeil** „Gegenseite streckt“.
+- **Gegenseite** [C]: Beim gekreuzten Streckreflex zeigt ein **Pfeil** „Gegenseite streckt“. Seit Stufe 1b ist das linke Bein im Modell. Ob es sich dabei sichtbar streckt, klären wir vor dem Bau dieses Modus.
 - **Prüfung**: Prüfbilder für jeden Weg. Kreuzt die Bahn auf der richtigen Höhe und Seite? Leuchten die richtigen Segmente?
 
 ## 15. Oberfläche
@@ -233,10 +234,10 @@ Zeigt, **wie ein Signal läuft**. Die Inhalte stehen in Abschnitt 5 der Zusammen
 ## 16. Datenaufbereitung
 
 1. **Herunterladen und prüfen**: anatomo-Release v1.9.0 und Z-Anatomy-Commit `767f14e`, jeweils mit SHA-256.
-2. **Z-Anatomy lesen**: Objekte von Becken, Th12–L5 und rechtem Bein (Knochen, Muskeln, passiver Apparat, Merkmalsflächen, Ursprungs- und Ansatzflächen) als reine Daten auslesen, samt Lage im Raum. Seiten (`.r`/`.l`) beachten. Für den Reizleitung-Modus zusätzlich: Gehirnteile, die Rückenmark-Scheibe und die Wirbel C1–Th11.
+2. **Z-Anatomy lesen**: Objekte von Becken, Th12–L5 und beiden Beinen (Knochen, Muskeln, passiver Apparat, Merkmalsflächen, Ursprungs- und Ansatzflächen) als reine Daten auslesen, samt Lage im Raum. Seiten (`.r`/`.l`) beachten. Für den Reizleitung-Modus zusätzlich: Gehirnteile, die Rückenmark-Scheibe und die Wirbel C1–Th11.
 3. **Einpassen** [C]: Z-Anatomy **als Ganzes** mit einer Transformation (verschieben, drehen, gleichmäßig skalieren) auf die anatomo-Knochen einpassen. So passen Knochen und Muskeln von Z-Anatomy weiter genau zueinander. Danach die Abweichung je Beinknochen messen. Liegt sie über 3 mm, werden Nerven, Gefäße und Haut von anatomo **örtlich an Z-Anatomy angepasst**, nicht umgekehrt.
 4. **Glätten** der Grundformen, je nach Größe 1 oder 2 Stufen.
-5. **Ausschneiden** aus anatomo: Nerven, Gefäße, Haut und Organe für Becken und rechtes Bein. Dazu die Nervenwurzeln L1–S5 und die ganze Haut als Körperumriss.
+5. **Ausschneiden** aus anatomo: Nerven, Gefäße, Haut und Organe für Becken und beide Beine. Dazu die Nervenwurzeln L1–S5 und die ganze Haut als Körperumriss.
 6. **Übertragen**: Faserrichtung, Sehnenmaske, Kontraktionsform und Gewichte für das Rig von den anatomo-Muskeln auf die Z-Anatomy-Muskeln, über die nächstgelegenen Punkte.
 7. **Knorpel erzeugen** (Abschnitt 8).
 8. **Rig erweitern** um USG und Zehengelenke (Abschnitt 11).
@@ -292,7 +293,7 @@ Du musst nicht nach jeder Stufe antworten. Du bekommst den Link und schaust rein
 
 Alles mit [C] im Text, hier auf einen Blick. Passt etwas nicht, sag es einfach.
 
-1. **Ausschnitt**: rechtes Bein, ganzes Becken, Th12 bis L5 (Abschnitt 8)
+1. **Ausschnitt**: ganzes Becken, Th12 bis L5 und das rechte Bein; das linke kam auf deinen Wunsch dazu (Weg B, Abschnitt 8)
 2. **Datenbasis**: Knochen und Muskeln aus Z-Anatomy; Nerven, Gefäße, Haut, Organe und Rig aus anatomo (Abschnitte 6 und 7)
 3. **Einpassen**: Z-Anatomy als Ganzes, anatomo passt sich bei Bedarf an (Abschnitt 16)
 4. **Handy zuerst**, mit Zielwerten für Ladezeit und Bildrate (Abschnitt 5)

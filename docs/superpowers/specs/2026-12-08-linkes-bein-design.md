@@ -1,6 +1,6 @@
 # Linkes Bein: Design (Ergänzung zum Bauplan)
 
-**Stand:** 08.12.2026 · **Gehört zu:** `2026-12-07-3d-lernatlas-design.md` · **Ändert:** §2 (Nicht-Ziele: „das linke Bein“ entfällt) und §8 (Ausschnitt).
+**Stand:** 08.12.2026 · **Gehört zu:** `2026-12-07-3d-lernatlas-design.md` · **Ändert:** §3 (Nicht-Ziele: „das linke Bein“ entfällt) und §8 (Ausschnitt).
 
 ## Wunsch und Entscheidung
 

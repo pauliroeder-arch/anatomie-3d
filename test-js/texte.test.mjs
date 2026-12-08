@@ -1,0 +1,26 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const lies = (pfad) => readFile(new URL(`../${pfad}`, import.meta.url), "utf8");
+
+test("claude:search nennt beide Beine und das Isolieren", async () => {
+  const html = await lies("app/index.html");
+  const suche = html.match(/<meta name="claude:search" content="([^"]*)">/)?.[1];
+  assert.ok(suche, "claude:search fehlt");
+  assert.match(suche, /beiden Beinen/);
+  assert.match(suche, /isoliert/);
+});
+
+test("Beschreibung der 3D-Ansicht nennt beide Beine", async () => {
+  const html = await lies("app/index.html");
+  const label = html.match(/<div id="ansicht"[^>]*aria-label="([^"]*)"/)?.[1];
+  assert.ok(label, "aria-label der 3D-Ansicht fehlt");
+  assert.match(label, /und beide Beine$/);
+});
+
+test("Kein Text nennt nur das rechte Bein", async () => {
+  for (const pfad of ["app/index.html", "README.md", "LICENSE-DATEN.md"]) {
+    assert.doesNotMatch(await lies(pfad), /rechte[ms]? Bein/, pfad);
+  }
+});

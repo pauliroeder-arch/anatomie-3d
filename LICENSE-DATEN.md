@@ -12,10 +12,11 @@ Die 3D-Daten dieser App stehen unter **[CC BY-SA 4.0](https://creativecommons.or
 
 ## Änderungen gegenüber Z-Anatomy
 
-- **Auswahl:** nur Becken (beide Hüftbeine, Kreuzbein, Steißbein), Th12 bis L5 und das rechte Bein mit Fuß. Der linke Hüftknochen ist zur Orientierung dabei.
+- **Auswahl:** nur Becken (beide Hüftbeine, Kreuzbein, Steißbein), Th12 bis L5 und beide Beine mit Fuß.
 - **Bereinigung und Glättung:** lose Punkte und überzählige Flächen entfernt, die Oberfläche geglättet.
 - **Quantisierung:** Zahlenformate mit gltfpack verkleinert (ohne Kompression).
-- **Anker:** Die Lage der Knochenpunkte stammt von den Enden der Z-Anatomy-Beschriftungslinien oder aus Regeln am Knochen. Alle Anker sind auf die geglättete Oberfläche eingerastet und auf Prüfbildern kontrolliert (`docs/pruefung/stufe-1.md`).
+- **Vereinfachung:** gltfpack lässt beim Packen etwa 6 % der Dreiecke weg (Verhältnis 0,94).
+- **Anker:** Die Lage der Knochenpunkte stammt von den Enden der Z-Anatomy-Beschriftungslinien oder aus Regeln am Knochen. Die Anker der linken Seite sind die gespiegelten rechten. Alle Anker sind auf die geglättete Oberfläche eingerastet und auf Prüfbildern kontrolliert (`docs/pruefung/stufe-1.md`).
 
 ## Nicht unter dieser Lizenz
 

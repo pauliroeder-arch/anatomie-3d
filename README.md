@@ -1,12 +1,13 @@
 # Lernatlas untere Extremität
 
-Ein **drehbares 3D-Knochenmodell** von Becken, Th12 bis L5 und rechtem Bein, gebaut zum Lernen für die **mündliche Physio-Prüfung**.
+Ein **drehbares 3D-Knochenmodell** von Becken, Th12 bis L5 und beiden Beinen, gebaut zum Lernen für die **mündliche Physio-Prüfung**.
 
-**Stand: Stufe 1.**
-- 41 Knochen, die 3 Teile des Hüftbeins und **88 geprüfte Knochenpunkte**.
-- Antippen oder suchen öffnet eine Karte: **lateinischer Name zuerst**, darunter der deutsche.
+**Stand: Stufe 1b.**
+- 72 Knochen, die 6 Teile der beiden Hüftbeine und **176 geprüfte Knochenpunkte**, 88 je Seite.
+- Antippen oder suchen öffnet eine Karte: **lateinischer Name zuerst**, darunter der deutsche. Gibt es einen Namen auf beiden Seiten, steht die Seite dabei.
 - Dazu zeigt die Karte Ursprünge und Ansätze, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.
-- Der Plan für alle Stufen steht in `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md`.
+- **Isolieren:** Der Knopf auf der Karte zeigt nur die Knochen der Auswahl. „Alles zeigen“ oder Esc holt den Rest zurück.
+- Der Plan für alle Stufen steht in `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md`. Stufe 1b ergänzt ihn: `2026-12-08-linkes-bein-design.md` und `2026-12-08-isolieren-design.md` im selben Ordner.
 
 ## Aufbau
 
@@ -46,11 +47,24 @@ npm run modell
 ```
 
 1. `build_knochen.py` wählt die Knochen aus, glättet sie und setzt die Anker der Punkte. Ergebnis: `build/knochen.glb` und `build/anker.json`.
-2. `npm run modell` verkleinert das Modell mit gltfpack nach `app/models/knochen.glb`.
+   - Jeder rechte Eintrag bekommt einen linken Zwilling. Die linken Anker sind die gespiegelten rechten, auf den linken Knochen eingerastet.
+   - Liegt ein gespiegelter Anker mehr als 0,1 mm neben dem Knochen, bricht der Bau ab.
+2. `npm run modell` verkleinert das Modell mit gltfpack nach `app/models/knochen.glb` und vereinfacht es dabei leicht.
 3. `build_inhalte.py` prüft die Inhalte und schreibt `app/data/strukturen.json`.
    - Nur **geprüfte Punkte mit Anker** kommen in die App.
    - Bei einem Verstoß gegen die Regeln bricht es mit einer Meldung ab.
 4. Nur nach einem Wechsel der three.js-Version: `npm run importmap`. Das schreibt die Import-Map mit SRI-Prüfsummen in `app/index.html`.
+
+## Modell erneuern
+
+Die App lädt das Modell nicht aus `app/models/`, sondern als **Asset des Artefakts**: claude.ai liefert `.glb`-Dateien nur so aus. Nach jedem neuen `npm run modell`:
+
+1. `app/models/knochen.glb` als Asset zum Artefakt hochladen (`upload_asset`).
+2. In `app/js/modell.js` eintragen:
+   - `url`: die Adresse, die das Hochladen meldet (`/_blob/…`).
+   - `sha256`: die Prüfsumme der Datei, zum Beispiel aus `sha256sum app/models/knochen.glb`.
+3. `npm test` laufen lassen. `test-js/modell.test.mjs` prüft, ob `sha256` zur Datei passt.
+4. Erst dann veröffentlichen.
 
 ## Testen
 
@@ -67,7 +81,11 @@ Jeder Punkt wird vor der Freigabe auf einem **Prüfbild** kontrolliert. Methode,
 ```
 .venv/bin/python -I pipeline/build_inhalte.py --alle --anker build/anker.json --aus build/strukturen-alle.json
 node pipeline/pruefbilder.mjs build/strukturen-alle.json build/pruefbilder
+SEITE=links node pipeline/pruefbilder.mjs build/strukturen-alle.json build/pruefbilder-links
 ```
+
+- Die rechte Seite gibt `status` in `content/knochen.toml` frei, die linke `status_links` am selben Eintrag.
+- Die letzte Zeile rendert nur die linke Seite, nummeriert L1 bis L88.
 
 ## Lizenzen
 
