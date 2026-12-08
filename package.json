@@ -7,10 +7,12 @@
   "scripts": {
     "modell": "gltfpack -i build/knochen.glb -o app/models/knochen.glb -kn -km -si 0.94",
     "importmap": "node scripts/importmap.mjs",
+    "einzeldatei": "node scripts/einzeldatei.mjs",
     "test": "node --test \"test-js/*.test.mjs\"",
     "e2e": "node --test \"e2e/*.test.mjs\""
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "gltfpack": "1.3.0",
     "three": "0.187.0"
   }

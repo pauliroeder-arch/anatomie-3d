@@ -1,4 +1,6 @@
 // Kleiner statischer Server für die E2E-Tests: liefert app/ aus, .glb als model/gltf-binary.
+// `nurSeite`: wie claude.ai im Abfrage-Modus (Safari auf dem iPhone): Nur die Seite selbst kommt, jede weitere
+// eigene Datei antwortet mit 403.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, resolve, sep } from "node:path";
@@ -15,11 +17,16 @@ const ARTEN = {
   ".glb": "model/gltf-binary",
 };
 
-export async function starteServer(wurzel) {
+export async function starteServer(wurzel, { nurSeite = false } = {}) {
   const basis = resolve(wurzel);
   const server = createServer(async (anfrage, antwort) => {
     try {
       const pfad = decodeURIComponent(new URL(anfrage.url, "http://lokal").pathname);
+      if (nurSeite && pfad !== "/" && pfad !== "/index.html") {
+        antwort.writeHead(403, { "content-type": "text/plain; charset=utf-8" });
+        antwort.end("verboten");
+        return;
+      }
       let datei = resolve(basis, "." + pfad);
       if (datei !== basis && !datei.startsWith(basis + sep)) throw new Error("außerhalb der Wurzel");
       if ((await stat(datei)).isDirectory()) datei = join(datei, "index.html");

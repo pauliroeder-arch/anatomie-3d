@@ -1,0 +1,77 @@
+// Baut die Einzeldatei für das Artefakt: dist/index.html mit Code, Inhalten und Modell in der Seite.
+// Grund: Im Abfrage-Modus von claude.ai (Safari auf dem iPhone) trägt nur die Seite selbst den Zugangsschlüssel;
+// jede weitere eigene Datei antwortet mit 403. three.js und die Schrift kommen weiter von ihren CDNs.
+// Aufruf: npm run einzeldatei
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+import { MODELL } from "../app/js/modell.js";
+
+const APP = new URL("../app/", import.meta.url);
+export const MODUL_SKRIPT = '<script type="module" src="js/main.js"></script>';
+export const GRENZE = 16 * 1024 * 1024; // Bytes: so groß darf eine Artefakt-Seite höchstens sein
+
+/** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und Modell kommen vor </body>,
+ *  also nach dem sichtbaren Inhalt. Bricht ab, wenn etwas davon nicht sicher in die Seite passt. */
+export function baueSeite({ html, code, daten, modell }) {
+  if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
+  if (html.split("</body>").length !== 2) throw new Error("app/index.html: </body> genau einmal erwartet");
+  for (const folge of ["</script", "<!--"]) {
+    if (code.toLowerCase().includes(folge)) throw new Error(`Bündel enthält ${folge}: so kann es nicht in die Seite`);
+  }
+  // Ersetzen per Funktion: Folgen wie $& im Code blieben sonst nicht, was sie sind.
+  const seite = html
+    .replace(MODUL_SKRIPT, () => `<script type="module">\n${code}</script>`)
+    .replace(
+      "</body>",
+      () =>
+        `<script type="application/json" id="daten">${JSON.stringify(daten).replaceAll("<", "\\u003c")}</script>\n` +
+        `<script type="application/octet-stream" id="modell-daten">${Buffer.from(modell).toString("base64")}</script>\n` +
+        "</body>",
+    );
+  const bytes = Buffer.byteLength(seite);
+  if (bytes > GRENZE) throw new Error(`Seite hat ${(bytes / 2 ** 20).toFixed(1)} MiB, erlaubt sind 16 MiB`);
+  return seite;
+}
+
+/** Adressen in src, href und url(), die auf die eigene Adresse zeigen (relativ oder ab /). Inhalte von
+ *  <script>-Elementen zählen nicht: Code und eingebettete Daten sind keine Adressen der Seite. */
+export function eigeneAdressen(html) {
+  const ohneSkriptinhalt = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, "$1</script>");
+  const adressen = [];
+  for (const treffer of ohneSkriptinhalt.matchAll(/\b(?:src|href)\s*=\s*["']([^"']*)["']|url\(\s*["']?([^"')]+)/gi)) {
+    const adresse = (treffer[1] ?? treffer[2]).trim();
+    if (!/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(adresse)) adressen.push(adresse);
+  }
+  return adressen;
+}
+
+/** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map). */
+export async function baueEinzeldatei() {
+  const [html, daten, modell, buendel] = await Promise.all([
+    readFile(new URL("index.html", APP), "utf8"),
+    readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL(MODELL.url, APP)),
+    build({
+      entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
+      bundle: true,
+      format: "esm",
+      charset: "utf8",
+      external: ["three", "three/addons/*"],
+      write: false,
+      logLevel: "silent",
+    }),
+  ]);
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, modell });
+  const eigene = eigeneAdressen(seite);
+  if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
+  return seite;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const seite = await baueEinzeldatei();
+  const ziel = new URL("../dist/index.html", import.meta.url);
+  await mkdir(new URL(".", ziel), { recursive: true });
+  await writeFile(ziel, seite);
+  console.log(`dist/index.html geschrieben: ${(Buffer.byteLength(seite) / 2 ** 20).toFixed(1)} MiB`);
+}
