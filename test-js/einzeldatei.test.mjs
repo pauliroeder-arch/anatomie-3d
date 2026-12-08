@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { baueSeite, eigeneAdressen, baueEinzeldatei, MODUL_SKRIPT, GRENZE } from "../scripts/einzeldatei.mjs";
+import { MODELLE } from "../app/js/modell.js";
 
 const HTML = `<!doctype html><html><head>${MODUL_SKRIPT}</head><body><p>x</p></body></html>`;
 const CODE = "console.log(\"a $& $1 $' b\");\n";
@@ -59,12 +60,15 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
   assert.deepEqual(eigeneAdressen(probe), ["js/main.js", "bild.png", "muster.svg", "/wurzel"]);
 });
 
-test("echte Einzeldatei: keine eigenen Adressen, Inhalte und Modell wie im Repo, unter 16 MiB", async () => {
+test("echte Einzeldatei: keine eigenen Adressen, Inhalte und beide Modelle wie im Repo, unter 16 MiB", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
-  const glb = await readFile(new URL("../app/models/knochen.glb", import.meta.url));
-  assert.ok(modell(seite, "knochen").equals(glb), "Modell weicht von app/models/knochen.glb ab");
-  assert.ok(Buffer.from(inhalt(seite, "modell-knochen"), "base64").length < 0.8 * glb.length, "Modell nicht gepackt");
+  assert.deepEqual(Object.keys(MODELLE), ["knochen", "muskeln"]);
+  for (const [name, pfad] of Object.entries(MODELLE)) {
+    const glb = await readFile(new URL(`../app/${pfad}`, import.meta.url));
+    assert.ok(modell(seite, name).equals(glb), `Modell ${name} weicht von app/${pfad} ab`);
+    assert.ok(Buffer.from(inhalt(seite, `modell-${name}`), "base64").length < 0.8 * glb.length, `${name} nicht gepackt`);
+  }
   const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), daten);
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);

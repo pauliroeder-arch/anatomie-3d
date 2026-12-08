@@ -15,7 +15,7 @@ Ein **drehbares 3D-Knochenmodell** von Becken, Th12 bis L5 und beiden Beinen, ge
 |---|---|
 | `app/` | Die App zum Entwickeln: statische Dateien. Start: `app/index.html` |
 | `dist/` | Die veröffentlichte **Einzeldatei** `dist/index.html`, gebaut mit `npm run einzeldatei` (nicht im Repo) |
-| `content/` | Inhalte: `knochen.toml` (Knochen, Teile, Punkte, Gelenke, Quellen) und `zusammenfassung.md` (Spiegel von Tab 1 des Dokuments) |
+| `content/` | Inhalte: `knochen.toml` (Knochen, Teile, Punkte, Gelenke, Quellen), `muskeln.toml` (Muskeln und Sehnen) und `zusammenfassung.md` (Spiegel von Tab 1 des Dokuments) |
 | `pipeline/` | Werkzeuge: Z-Anatomy lesen, glätten, Anker setzen, `strukturen.json` bauen, Prüfbilder rendern |
 | `docs/` | Bauplan, Plan, Prüfprotokoll (`docs/pruefung/stufe-1.md`), Recherche |
 | `tests/`, `test-js/`, `e2e/` | Tests: Python, Node, Browser (Playwright) |
@@ -44,6 +44,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 npm install
 .venv/bin/python -I pipeline/build_knochen.py --blend daten/Startup.blend --inhalte content/knochen.toml --aus build/
 npm run modell
+.venv/bin/python -I pipeline/build_muskeln.py --blend daten/Startup.blend --inhalte content/muskeln.toml --aus build/
+npm run modell-muskeln
 .venv/bin/python -I pipeline/build_inhalte.py --anker build/anker.json --aus app/data/strukturen.json
 ```
 
@@ -51,10 +53,14 @@ npm run modell
    - Jeder rechte Eintrag bekommt einen linken Zwilling. Die linken Anker sind die gespiegelten rechten, auf den linken Knochen eingerastet.
    - Liegt ein gespiegelter Anker mehr als 0,1 mm neben dem Knochen, bricht der Bau ab.
 2. `npm run modell` verkleinert das Modell mit gltfpack nach `app/models/knochen.glb` und vereinfacht es dabei leicht.
-3. `build_inhalte.py` prüft die Inhalte und schreibt `app/data/strukturen.json`.
+3. `build_muskeln.py` baut die Muskeln aus `content/muskeln.toml`: ein Knoten je Muskel, beide Seiten, ungeglättet. Ergebnis: `build/muskeln.glb`.
+   - Teile, die die Zusammenfassung in einer Zeile führt (z. B. die Köpfe des Gastrocnemius), werden ein Knoten.
+   - `npm run modell-muskeln` vereinfacht auf 40 % nach `app/models/muskeln.glb` (rund 2,5 MB).
+4. `build_inhalte.py` prüft die Inhalte und schreibt `app/data/strukturen.json`.
+   - Muskeln: Ursprung, Ansatz, Innervation und Funktion kommen aus der Zeile der Zusammenfassung, die `content/muskeln.toml` nennt. Fehlt die Zeile, bricht der Bau ab.
    - Nur **geprüfte Punkte mit Anker** kommen in die App.
    - Bei einem Verstoß gegen die Regeln bricht es mit einer Meldung ab.
-4. Nur nach einem Wechsel der three.js-Version: `npm run importmap`. Das schreibt die Import-Map mit SRI-Prüfsummen in `app/index.html`.
+5. Nur nach einem Wechsel der three.js-Version: `npm run importmap`. Das schreibt die Import-Map mit SRI-Prüfsummen in `app/index.html`.
 
 ## Veröffentlichen
 
