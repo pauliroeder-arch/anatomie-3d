@@ -9758,6 +9758,2684 @@
    ],
    "suchbegriffe": [],
    "im_skript": true
+  },
+  {
+   "id": "psoas-major-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. psoas major",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5",
+    "**A:** Trochanter minor",
+    "**I:** N. femoralis + direkte Äste Pl. lumbalis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Iliopsoas"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "psoas-major-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. psoas major",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5",
+    "**A:** Trochanter minor",
+    "**I:** N. femoralis + direkte Äste Pl. lumbalis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Iliopsoas"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "iliacus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliacus",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Fossa iliaca",
+    "**A:** Trochanter minor",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Iliopsoas"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "iliacus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliacus",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Fossa iliaca",
+    "**A:** Trochanter minor",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Iliopsoas"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "gluteus-maximus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gluteus maximus",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
+    "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
+    "**I:** N. gluteus inferior"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gluteus-maximus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gluteus maximus",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
+    "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
+    "**I:** N. gluteus inferior"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gluteus-medius-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gluteus medius",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies glutea zwischen Linea glutea posterior und anterior",
+    "**A:** Spitze Trochanter major",
+    "**I:** N. gluteus superior"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gluteus-medius-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gluteus medius",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies glutea zwischen Linea glutea posterior und anterior",
+    "**A:** Spitze Trochanter major",
+    "**I:** N. gluteus superior"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gluteus-minimus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gluteus minimus",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies glutea zwischen Linea glutea anterior und inferior",
+    "**A:** Spitze Trochanter major",
+    "**I:** N. gluteus superior"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gluteus-minimus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gluteus minimus",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies glutea zwischen Linea glutea anterior und inferior",
+    "**A:** Spitze Trochanter major",
+    "**I:** N. gluteus superior"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tensor-fasciae-latae-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. tensor fasciae latae",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** SIAS",
+    "**A:** über Tractus iliotibialis an Condylus lateralis tibiae",
+    "**I:** N. gluteus superior"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tensor-fasciae-latae-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. tensor fasciae latae",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** SIAS",
+    "**A:** über Tractus iliotibialis an Condylus lateralis tibiae",
+    "**I:** N. gluteus superior"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "piriformis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. piriformis",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Os sacrum, Vorderseite (Facies pelvica)",
+    "**A:** Spitze Trochanter major",
+    "**I:** direkte Äste Pl. sacralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "piriformis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. piriformis",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Os sacrum, Vorderseite (Facies pelvica)",
+    "**A:** Spitze Trochanter major",
+    "**I:** direkte Äste Pl. sacralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "obturatorius-internus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obturatorius internus",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Foramen obturatum, Innenseite",
+    "**A:** Fossa trochanterica",
+    "**I:** ventrale Äste Pl. sacralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "obturatorius-internus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obturatorius internus",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Foramen obturatum, Innenseite",
+    "**A:** Fossa trochanterica",
+    "**I:** ventrale Äste Pl. sacralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gemellus-superior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gemellus superior",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Spina ischiadica",
+    "**A:** Fossa trochanterica",
+    "**I:** ventrale Äste Pl. sacralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gemellus-superior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gemellus superior",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Spina ischiadica",
+    "**A:** Fossa trochanterica",
+    "**I:** ventrale Äste Pl. sacralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gemellus-inferior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gemellus inferior",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuber ischiadicum",
+    "**A:** Fossa trochanterica",
+    "**I:** ventrale Äste Pl. sacralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gemellus-inferior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gemellus inferior",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuber ischiadicum",
+    "**A:** Fossa trochanterica",
+    "**I:** ventrale Äste Pl. sacralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "quadratus-femoris-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. quadratus femoris",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuber ischiadicum, lateral",
+    "**A:** Crista intertrochanterica",
+    "**I:** Pl. sacralis oder Tibialis-Äste"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "quadratus-femoris-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. quadratus femoris",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuber ischiadicum, lateral",
+    "**A:** Crista intertrochanterica",
+    "**I:** Pl. sacralis oder Tibialis-Äste"
+   ],
+   "mehr": [
+    "**Gruppe:** Hüft- und Gesäßmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "obturatorius-externus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obturatorius externus",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Foramen obturatum, Außenseite",
+    "**A:** Fossa trochanterica",
+    "**I:** N. obturatorius"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "obturatorius-externus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obturatorius externus",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "links",
+   "kern": [
+    "**U:** Foramen obturatum, Außenseite",
+    "**A:** Fossa trochanterica",
+    "**I:** N. obturatorius"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pectineus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pectineus",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ramus superior ossis pubis (Pecten)",
+    "**A:** Linea pectinea",
+    "**I:** N. obturatorius + N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pectineus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pectineus",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "links",
+   "kern": [
+    "**U:** Ramus superior ossis pubis (Pecten)",
+    "**A:** Linea pectinea",
+    "**I:** N. obturatorius + N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor longus",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ramus superior ossis pubis",
+    "**A:** Labium mediale Linea aspera, mittleres Drittel",
+    "**I:** N. obturatorius"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor longus",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "links",
+   "kern": [
+    "**U:** Ramus superior ossis pubis",
+    "**A:** Labium mediale Linea aspera, mittleres Drittel",
+    "**I:** N. obturatorius"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor brevis",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ramus inferior ossis pubis",
+    "**A:** Labium mediale Linea aspera, oberes Drittel",
+    "**I:** N. obturatorius"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor brevis",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "links",
+   "kern": [
+    "**U:** Ramus inferior ossis pubis",
+    "**A:** Labium mediale Linea aspera, oberes Drittel",
+    "**I:** N. obturatorius"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-magnus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor magnus",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ramus inferior ossis pubis, Ramus ossis ischii, Tuber ischiadicum",
+    "**A:** tiefer Teil: Labium mediale, ganze Länge; sehniger Teil: Epicondylus medialis",
+    "**I:** tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-magnus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor magnus",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "links",
+   "kern": [
+    "**U:** Ramus inferior ossis pubis, Ramus ossis ischii, Tuber ischiadicum",
+    "**A:** tiefer Teil: Labium mediale, ganze Länge; sehniger Teil: Epicondylus medialis",
+    "**I:** tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gracilis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gracilis",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ramus inferior ossis pubis, unterhalb Symphyse",
+    "**A:** Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae)",
+    "**I:** N. obturatorius"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gracilis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gracilis",
+   "deutsch": "",
+   "region": "Adduktoren",
+   "seite": "links",
+   "kern": [
+    "**U:** Ramus inferior ossis pubis, unterhalb Symphyse",
+    "**A:** Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae)",
+    "**I:** N. obturatorius"
+   ],
+   "mehr": [
+    "**Gruppe:** Adduktoren"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "sartorius-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sartorius",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** SIAS",
+    "**A:** Pes anserinus superficialis, obere Sehne",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "sartorius-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sartorius",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** SIAS",
+    "**A:** Pes anserinus superficialis, obere Sehne",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "rectus-femoris-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus femoris",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** SIAI, Pfannendach Acetabulum",
+    "**A:** über Lig. patellae an Tuberositas tibiae",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Quadriceps"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "rectus-femoris-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus femoris",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** SIAI, Pfannendach Acetabulum",
+    "**A:** über Lig. patellae an Tuberositas tibiae",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Quadriceps"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vastus-medialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. vastus medialis",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Labium mediale Linea aspera, Linea intertrochanterica",
+    "**A:** über Lig. patellae an Tuberositas tibiae",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Quadriceps"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vastus-medialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. vastus medialis",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Labium mediale Linea aspera, Linea intertrochanterica",
+    "**A:** über Lig. patellae an Tuberositas tibiae",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Quadriceps"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vastus-lateralis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. vastus lateralis",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Labium laterale Linea aspera, Trochanter major lateral",
+    "**A:** über Lig. patellae an Tuberositas tibiae",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Quadriceps"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vastus-lateralis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. vastus lateralis",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Labium laterale Linea aspera, Trochanter major lateral",
+    "**A:** über Lig. patellae an Tuberositas tibiae",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Quadriceps"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vastus-intermedius-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. vastus intermedius",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Vorderseite Femurschaft",
+    "**A:** über Lig. patellae an Tuberositas tibiae",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Quadriceps"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vastus-intermedius-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. vastus intermedius",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Vorderseite Femurschaft",
+    "**A:** über Lig. patellae an Tuberositas tibiae",
+    "**I:** N. femoralis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Quadriceps"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "biceps-femoris-caput-longum-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. biceps femoris, Caput longum",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuber ischiadicum, Lig. sacrotuberale",
+    "**A:** Caput fibulae",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Biceps femoris"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "biceps-femoris-caput-longum-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. biceps femoris, Caput longum",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuber ischiadicum, Lig. sacrotuberale",
+    "**A:** Caput fibulae",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Biceps femoris"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "biceps-femoris-caput-breve-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. biceps femoris, Caput breve",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Labium laterale Linea aspera, mittleres Drittel",
+    "**A:** Caput fibulae",
+    "**I:** N. fibularis communis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Biceps femoris"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "biceps-femoris-caput-breve-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. biceps femoris, Caput breve",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Labium laterale Linea aspera, mittleres Drittel",
+    "**A:** Caput fibulae",
+    "**I:** N. fibularis communis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Biceps femoris"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "semitendinosus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. semitendinosus",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuber ischiadicum",
+    "**A:** Pes anserinus superficialis, untere Sehne",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "semitendinosus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. semitendinosus",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuber ischiadicum",
+    "**A:** Pes anserinus superficialis, untere Sehne",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "semimembranosus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. semimembranosus",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuber ischiadicum",
+    "**A:** Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "semimembranosus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. semimembranosus",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuber ischiadicum",
+    "**A:** Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "popliteus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. popliteus",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Condylus lateralis femoris",
+    "**A:** Facies posterior tibiae",
+    "**I:** N. tibialis*"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "popliteus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. popliteus",
+   "deutsch": "",
+   "region": "Kniegelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Condylus lateralis femoris",
+    "**A:** Facies posterior tibiae",
+    "**I:** N. tibialis*"
+   ],
+   "mehr": [
+    "**Gruppe:** Kniegelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tibialis-anterior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. tibialis anterior",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tibia (Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
+    "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tibialis-anterior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. tibialis anterior",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Tibia (Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
+    "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-hallucis-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor hallucis longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Fibula (Facies medialis, mittleres Drittel), Membrana interossea",
+    "**A:** Dorsalaponeurose, Basis Endphalanx Großzehe",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-hallucis-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor hallucis longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Fibula (Facies medialis, mittleres Drittel), Membrana interossea",
+    "**A:** Dorsalaponeurose, Basis Endphalanx Großzehe",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-digitorum-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor digitorum longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Condylus lateralis tibiae, Fibula (Caput, Facies medialis), Membrana interossea",
+    "**A:** Dorsalaponeurose, Basis Endphalangen II–V",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-digitorum-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor digitorum longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Condylus lateralis tibiae, Fibula (Caput, Facies medialis), Membrana interossea",
+    "**A:** Dorsalaponeurose, Basis Endphalangen II–V",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fibularis-tertius-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. fibularis tertius",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Margo anterior der distalen Fibula",
+    "**A:** Basis Os metatarsi V",
+    "**I:** N. fibularis profundus*"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fibularis-tertius-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. fibularis tertius",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Margo anterior der distalen Fibula",
+    "**A:** Basis Os metatarsi V",
+    "**I:** N. fibularis profundus*"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fibularis-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. fibularis longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput fibulae, Facies lateralis fibulae (proximale 2/3)",
+    "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
+    "**I:** N. fibularis superficialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fibularis-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. fibularis longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput fibulae, Facies lateralis fibulae (proximale 2/3)",
+    "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
+    "**I:** N. fibularis superficialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fibularis-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. fibularis brevis",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies lateralis fibulae (distale Hälfte)",
+    "**A:** Tuberositas ossis metatarsi V",
+    "**I:** N. fibularis superficialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fibularis-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. fibularis brevis",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies lateralis fibulae (distale Hälfte)",
+    "**A:** Tuberositas ossis metatarsi V",
+    "**I:** N. fibularis superficialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gastrocnemius-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gastrocnemius",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput mediale + laterale: Epicondylus medialis + lateralis femoris",
+    "**A:** über Achillessehne an Tuber calcanei",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "gastrocnemius-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. gastrocnemius",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput mediale + laterale: Epicondylus medialis + lateralis femoris",
+    "**A:** über Achillessehne an Tuber calcanei",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "soleus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. soleus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tibia (Linea musculi solei, Arcus tendineus), Fibula (Caput, Collum)",
+    "**A:** über Achillessehne an Tuber calcanei",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "soleus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. soleus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Tibia (Linea musculi solei, Arcus tendineus), Fibula (Caput, Collum)",
+    "**A:** über Achillessehne an Tuber calcanei",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "plantaris-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. plantaris",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** proximal vom Caput laterale des Gastrocnemius",
+    "**A:** Tuber calcanei*",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "plantaris-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. plantaris",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** proximal vom Caput laterale des Gastrocnemius",
+    "**A:** Tuber calcanei*",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tibialis-posterior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. tibialis posterior",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Membrana interossea, Rückseite Tibia + Fibula (proximale Hälfte)",
+    "**A:** Tuberositas ossis navicularis, alle 3 Ossa cuneiformia, Basen Ossa metatarsi II–IV",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tibialis-posterior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. tibialis posterior",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Membrana interossea, Rückseite Tibia + Fibula (proximale Hälfte)",
+    "**A:** Tuberositas ossis navicularis, alle 3 Ossa cuneiformia, Basen Ossa metatarsi II–IV",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digitorum-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digitorum longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tibia-Rückseite, mittleres Drittel",
+    "**A:** Basen Endphalangen II–V",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digitorum-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digitorum longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Tibia-Rückseite, mittleres Drittel",
+    "**A:** Basen Endphalangen II–V",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-hallucis-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor hallucis longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Fibula-Rückseite (distal), Membrana interossea",
+    "**A:** Basis Endphalanx Großzehe",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-hallucis-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor hallucis longus",
+   "deutsch": "",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**U:** Fibula-Rückseite (distal), Membrana interossea",
+    "**A:** Basis Endphalanx Großzehe",
+    "**I:** N. tibialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-digitorum-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor digitorum brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Calcaneus dorsolateral, Retinaculum mm. extensorum inferius",
+    "**A:** Dorsalaponeurose der Zehen II–IV",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Funktion:** Extension Zehen II–IV",
+    "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-digitorum-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor digitorum brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Calcaneus dorsolateral, Retinaculum mm. extensorum inferius",
+    "**A:** Dorsalaponeurose der Zehen II–IV",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Funktion:** Extension Zehen II–IV",
+    "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-hallucis-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor hallucis brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Calcaneus dorsal",
+    "**A:** Grundphalanx bzw. Dorsalaponeurose der Großzehe",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Funktion:** Extension Großzehe im Grundgelenk",
+    "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-hallucis-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor hallucis brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Calcaneus dorsal",
+    "**A:** Grundphalanx bzw. Dorsalaponeurose der Großzehe",
+    "**I:** N. fibularis profundus"
+   ],
+   "mehr": [
+    "**Funktion:** Extension Großzehe im Grundgelenk",
+    "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-hallucis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor hallucis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuber calcanei (medial), Plantaraponeurose, Retinaculum mm. flexorum",
+    "**A:** Grundphalanx I, medial",
+    "**I:** N. plantaris medialis"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion + Flexion Großzehe, stützt Längsgewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-hallucis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor hallucis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuber calcanei (medial), Plantaraponeurose, Retinaculum mm. flexorum",
+    "**A:** Grundphalanx I, medial",
+    "**I:** N. plantaris medialis"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion + Flexion Großzehe, stützt Längsgewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-hallucis-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor hallucis brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ossa cuneiformia, Os cuboideum",
+    "**A:** über das mediale und laterale Sesambein an der Grundphalanx I",
+    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion Großzehe im Grundgelenk, stützt Längsgewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-hallucis-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor hallucis brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Ossa cuneiformia, Os cuboideum",
+    "**A:** über das mediale und laterale Sesambein an der Grundphalanx I",
+    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion Großzehe im Grundgelenk, stützt Längsgewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-hallucis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor hallucis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput obliquum: Os cuboideum, Os cuneiforme laterale, Basen MT II–IV. Caput transversum: Kapseln der Grundgelenke III–V, Lig. metatarsale transversum profundum",
+    "**A:** laterales Sesambein, Grundphalanx I lateral",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion Großzehe. Caput obliquum → Längsgewölbe, Caput transversum → Quergewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-hallucis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor hallucis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput obliquum: Os cuboideum, Os cuneiforme laterale, Basen MT II–IV. Caput transversum: Kapseln der Grundgelenke III–V, Lig. metatarsale transversum profundum",
+    "**A:** laterales Sesambein, Grundphalanx I lateral",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion Großzehe. Caput obliquum → Längsgewölbe, Caput transversum → Quergewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digitorum-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digitorum brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuber calcanei, Plantaraponeurose",
+    "**A:** Mittelphalangen II–V (Sehnen gespalten, die Sehne des Flexor digitorum longus zieht hindurch)",
+    "**I:** N. plantaris medialis"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion Zehen II–V, stützt Längsgewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digitorum-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digitorum brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuber calcanei, Plantaraponeurose",
+    "**A:** Mittelphalangen II–V (Sehnen gespalten, die Sehne des Flexor digitorum longus zieht hindurch)",
+    "**I:** N. plantaris medialis"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion Zehen II–V, stützt Längsgewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "quadratus-plantae-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. quadratus plantae",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Calcaneus, plantar",
+    "**A:** lateraler Rand der Sehne des Flexor digitorum longus",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** lenkt den Zug der langen Zehenbeuger-Sehne in die Längsrichtung",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "quadratus-plantae-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. quadratus plantae",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Calcaneus, plantar",
+    "**A:** lateraler Rand der Sehne des Flexor digitorum longus",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** lenkt den Zug der langen Zehenbeuger-Sehne in die Längsrichtung",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "lumbricales-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. lumbricales",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Sehnen des Flexor digitorum longus",
+    "**A:** Grundphalanx bzw. Dorsalaponeurose II–V, medial",
+    "**I:** I: N. plantaris medialis, II–IV: N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion im Grundgelenk, Extension in den Zehengelenken",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "lumbricales-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. lumbricales",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Sehnen des Flexor digitorum longus",
+    "**A:** Grundphalanx bzw. Dorsalaponeurose II–V, medial",
+    "**I:** I: N. plantaris medialis, II–IV: N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion im Grundgelenk, Extension in den Zehengelenken",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "interossei-plantares-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. interossei plantares",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** MT III–V, mediale Seite",
+    "**A:** Grundphalanx III–V, medial",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion der Zehen III–V zur 2. Zehe hin",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "interossei-plantares-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. interossei plantares",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** MT III–V, mediale Seite",
+    "**A:** Grundphalanx III–V, medial",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion der Zehen III–V zur 2. Zehe hin",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "interossei-dorsales-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. interossei dorsales",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** zweiköpfig von den einander zugewandten Seiten MT I–V",
+    "**A:** I: Grundphalanx II medial, II–IV: Grundphalanx II–IV lateral",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (Spreizen weg von der 2. Zehe)",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "interossei-dorsales-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. interossei dorsales",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** zweiköpfig von den einander zugewandten Seiten MT I–V",
+    "**A:** I: Grundphalanx II medial, II–IV: Grundphalanx II–IV lateral",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (Spreizen weg von der 2. Zehe)",
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-digiti-minimi-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor digiti minimi",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuber calcanei, Plantaraponeurose",
+    "**A:** Grundphalanx V, Tuberositas ossis metatarsi V",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion + Flexion Kleinzehe, stützt Längsgewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-digiti-minimi-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor digiti minimi",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuber calcanei, Plantaraponeurose",
+    "**A:** Grundphalanx V, Tuberositas ossis metatarsi V",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion + Flexion Kleinzehe, stützt Längsgewölbe",
+    "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digiti-minimi-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digiti minimi brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Basis MT V, Lig. plantare longum",
+    "**A:** Grundphalanx V",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion Kleinzehe im Grundgelenk",
+    "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digiti-minimi-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digiti minimi brevis",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Basis MT V, Lig. plantare longum",
+    "**A:** Grundphalanx V",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion Kleinzehe im Grundgelenk",
+    "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "opponens-digiti-minimi-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. opponens digiti minimi",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Lig. plantare longum, Sehnenscheide des Fibularis longus",
+    "**A:** lateraler Rand MT V",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** zieht MT V nach plantar und medial",
+    "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "opponens-digiti-minimi-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. opponens digiti minimi",
+   "deutsch": "",
+   "region": "Kurze Fußmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Lig. plantare longum, Sehnenscheide des Fibularis longus",
+    "**A:** lateraler Rand MT V",
+    "**I:** N. plantaris lateralis"
+   ],
+   "mehr": [
+    "**Funktion:** zieht MT V nach plantar und medial",
+    "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tendo-calcaneus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Tendo calcaneus",
+   "deutsch": "Achillessehne",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "rechts",
+   "kern": [
+    "**Ansatz von:** M. gastrocnemius, M. soleus"
+   ],
+   "mehr": [
+    "**M. gastrocnemius, A:** über Achillessehne an Tuber calcanei",
+    "**M. soleus, A:** über Achillessehne an Tuber calcanei"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "gastrocnemius-r",
+      "soleus-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tendo-calcaneus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Tendo calcaneus",
+   "deutsch": "Achillessehne",
+   "region": "Sprunggelenkmuskeln (Unterschenkel)",
+   "seite": "links",
+   "kern": [
+    "**Ansatz von:** M. gastrocnemius, M. soleus"
+   ],
+   "mehr": [
+    "**M. gastrocnemius, A:** über Achillessehne an Tuber calcanei",
+    "**M. soleus, A:** über Achillessehne an Tuber calcanei"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "gastrocnemius-l",
+      "soleus-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tractus-iliotibialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Tractus iliotibialis",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**Ansatz von:** M. gluteus maximus, M. tensor fasciae latae"
+   ],
+   "mehr": [
+    "**M. gluteus maximus, A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
+    "**M. tensor fasciae latae, A:** über Tractus iliotibialis an Condylus lateralis tibiae"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "gluteus-maximus-r",
+      "tensor-fasciae-latae-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tractus-iliotibialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Tractus iliotibialis",
+   "deutsch": "",
+   "region": "Hüft- und Gesäßmuskeln",
+   "seite": "links",
+   "kern": [
+    "**Ansatz von:** M. gluteus maximus, M. tensor fasciae latae"
+   ],
+   "mehr": [
+    "**M. gluteus maximus, A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
+    "**M. tensor fasciae latae, A:** über Tractus iliotibialis an Condylus lateralis tibiae"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "gluteus-maximus-l",
+      "tensor-fasciae-latae-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
   }
  ]
 }

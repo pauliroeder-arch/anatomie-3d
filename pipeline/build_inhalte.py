@@ -1,4 +1,5 @@
-"""Baut app/data/strukturen.json aus content/knochen.toml und prüft alles gegen die Zusammenfassung.
+"""Baut app/data/strukturen.json aus content/knochen.toml und content/muskeln.toml und prüft alles gegen
+die Zusammenfassung.
 
     .venv/bin/python -I pipeline/build_inhalte.py --anker build/anker.json --aus app/data/strukturen.json [--alle]
 
@@ -29,6 +30,7 @@ from pipeline.inhalte import (  # noqa: E402
     pruefe,
     tabellenbegriffe,
 )
+from pipeline.muskeln import lade_muskeln, muskel_strukturen, pruefe_muskeln  # noqa: E402
 from pipeline.zusammenfassung import Zusammenfassung  # noqa: E402
 from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
@@ -86,11 +88,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--alle", action="store_true", help="auch ungeprüfte Punkte (nur für Prüfbilder)")
     parser.add_argument("--bericht", default=str(WURZEL / "build"), help="Ordner für bezuege.txt und namen.txt")
     parser.add_argument("--inhalte", default=str(WURZEL / "content" / "knochen.toml"))
+    parser.add_argument("--muskeln", default=str(WURZEL / "content" / "muskeln.toml"))
     parser.add_argument("--zusammenfassung", default=str(WURZEL / "content" / "zusammenfassung.md"))
     args = parser.parse_args(argv)
 
     try:
         inhalte = mit_zwillingen(lade_inhalte(args.inhalte))
+        muskeln = lade_muskeln(args.muskeln)
         roh = json.loads(Path(args.anker).read_text(encoding="utf-8"))
         anker = {kennung: eintrag["anker"] for kennung, eintrag in roh.items()}
     except (OSError, ValueError, KeyError, TypeError) as fehler:
@@ -103,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     (bericht / "bezuege.txt").write_text(bezuege_bericht(inhalte, zf), encoding="utf-8")
     (bericht / "namen.txt").write_text(namen_bericht(inhalte, zf), encoding="utf-8")
 
-    fehler = pruefe(inhalte, zf)
+    fehler = pruefe(inhalte, zf) + pruefe_muskeln(muskeln, zf)
     if fehler:
         for zeile in fehler:
             print(zeile, file=sys.stderr)
@@ -111,14 +115,15 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     daten = baue_strukturen(inhalte, zf, anker, alle=args.alle)
+    daten["strukturen"].extend(muskel_strukturen(muskeln, zf))
     aus = Path(args.aus)
     aus.parent.mkdir(parents=True, exist_ok=True)
     aus.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    anzahl = {typ: sum(s["typ"] == typ for s in daten["strukturen"]) for typ in ("knochen", "teil", "punkt")}
+    anzahl = {typ: sum(s["typ"] == typ for s in daten["strukturen"]) for typ in ("knochen", "teil", "punkt", "muskel")}
     print(
         f"{aus}: {anzahl['knochen']} Knochen, {anzahl['teil']} von {len(inhalte.teile)} Teilen, "
-        f"{anzahl['punkt']} von {len(inhalte.punkte)} Punkten"
+        f"{anzahl['punkt']} von {len(inhalte.punkte)} Punkten, {anzahl['muskel']} Muskeln und Sehnen"
         + (" (mit ungeprüften)" if args.alle else " (nur geprüfte mit Anker)")
     )
     print(f"Zum Gegenlesen: {bericht / 'bezuege.txt'}, {bericht / 'namen.txt'}")

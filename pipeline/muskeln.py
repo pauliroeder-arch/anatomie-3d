@@ -1,0 +1,206 @@
+"""Inhalte der Muskel-Ebene: laden, gegen Abschnitt 3 der Zusammenfassung prüfen, Karten bauen.
+
+`content/muskeln.toml` nennt je Muskel der rechten Seite die Zeile der Zusammenfassung (`zeile`, erste Zelle
+ohne `**`) und die Z-Anatomy-Objekte, aus denen sein 3D-Knoten entsteht. Ursprung, Ansatz, Innervation und
+Funktion stehen nicht in der Datei: Die Karte liest sie aus der Tabelle. Sehnen und Faszien ohne eigene Zeile
+nennen statt `zeile` einen Begriff (`bezug`): Ihre Karte zeigt die Muskeln, deren Ansatz ihn nennt.
+Die linken Zwillinge entstehen hier, wie bei den Knochen (Modell spiegelgleich, Inhalte gleich).
+"""
+
+from __future__ import annotations
+
+import functools
+import re
+import tomllib
+from dataclasses import dataclass, field, fields, replace
+from pathlib import Path
+from typing import Any
+
+from pipeline.inhalte import NICHT_IM_SKRIPT
+from pipeline.zusammenfassung import Zusammenfassung, normal
+from pipeline.zwillinge import LINKS, RECHTS, links_id
+
+# Überschriften der Muskeltabellen in Abschnitt 3, in dieser Reihenfolge
+GRUPPEN = (
+    "Hüft- und Gesäßmuskeln",
+    "Adduktoren",
+    "Kniegelenkmuskeln",
+    "Sprunggelenkmuskeln (Unterschenkel)",
+    "Kurze Fußmuskeln",
+)
+_SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}
+_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
+_PRAEFIX = re.compile(r"^(?:mm?\.|musculi|musculus)\s+", re.IGNORECASE)
+_NICHT_WORT = re.compile(r"[^\w]+")
+
+
+@dataclass
+class Muskel:
+    id: str = ""
+    latein: str = ""
+    zanatomy: list[str] = field(default_factory=list)
+    zeile: str = ""
+    bezug: str = ""
+    region: str = ""
+    deutsch: str = ""
+    deutsch_quelle: str = ""
+    seite: str = ""  # erzeugt: „rechts“ oder „links“
+    zwilling_von: str = ""  # erzeugt: ID des rechten Originals
+
+
+@dataclass(frozen=True)
+class Zeile:
+    zellen: dict[str, str]  # "U", "A", "I" und, wo die Tabelle sie hat, "F"
+    gruppe: str  # Überschrift, bei den Fußmuskeln mit Loge
+
+
+_ERZEUGT = {"seite", "zwilling_von"}
+
+
+def _eintrag(roh: Any) -> Muskel:
+    if not isinstance(roh, dict):
+        raise ValueError("muskeln.toml: [[muskel]] muss eine Tabelle sein")
+    felder = {f.name: str(f.type) for f in fields(Muskel)}
+    for name, wert in roh.items():
+        if name in _ERZEUGT or name not in felder:
+            raise ValueError(f"muskeln.toml, {roh.get('id', '?')}: unbekanntes Feld „{name}“")
+        ist_liste = felder[name].startswith("list")
+        if ist_liste != isinstance(wert, list) or (not ist_liste and not isinstance(wert, str)):
+            raise ValueError(f"muskeln.toml, {roh.get('id', '?')}: „{name}“ hat den falschen Typ ({felder[name]})")
+    return Muskel(**roh)
+
+
+def _zwillinge(m: Muskel) -> list[Muskel]:
+    links = replace(m, id=links_id(m.id), zanatomy=[n[:-2] + ".l" if n.endswith(".r") else n for n in m.zanatomy],
+                    seite=LINKS, zwilling_von=m.id)
+    return [replace(m, seite=RECHTS), links]
+
+
+def lade_muskeln(pfad: str | Path) -> list[Muskel]:
+    """Alle Muskeln, jeder linke Zwilling direkt hinter seinem rechten Original."""
+    with open(pfad, "rb") as datei:
+        roh = tomllib.load(datei)
+    unbekannt = set(roh) - {"muskel"}
+    if unbekannt:
+        raise ValueError(f"muskeln.toml: unbekannter Abschnitt „{sorted(unbekannt)[0]}“")
+    return [z for e in roh.get("muskel", []) for z in _zwillinge(_eintrag(e))]
+
+
+@functools.lru_cache(maxsize=None)
+def _tabellenzeilen(zf: Zusammenfassung) -> tuple[tuple[str, Zeile], ...]:
+    zeilen: list[tuple[str, Zeile]] = []
+    for gruppe in GRUPPEN:
+        for tabelle in zf.tabellen(gruppe):
+            spalten = {_SPALTEN[k.split(" ")[0]]: i for i, k in enumerate(tabelle.kopf) if k.split(" ")[0] in _SPALTEN}
+            if "U" not in spalten or "A" not in spalten:
+                continue
+            loge = ""
+            for zelle in tabelle.zeilen:
+                werte = {kurz: zelle[i] if i < len(zelle) else "" for kurz, i in spalten.items()}
+                if not werte["U"] and not werte["A"]:  # Zwischenzeile wie „Großzehenloge“
+                    loge = zelle[0]
+                    continue
+                zeilen.append((zelle[0], Zeile(werte, f"{gruppe}, {loge}" if loge else gruppe)))
+    return tuple(zeilen)
+
+
+def muskelzeilen(zf: Zusammenfassung) -> dict[str, Zeile]:
+    """Erste Zelle → Zeile, für jede Muskelzeile der Tabellen unter `GRUPPEN`."""
+    return dict(_tabellenzeilen(zf))
+
+
+def _kern(text: str) -> str:
+    return _NICHT_WORT.sub(" ", _PRAEFIX.sub("", normal(text)).lower()).strip()
+
+
+def latein_passt(latein: str, zeile: str) -> bool:
+    """„M. biceps femoris, Caput longum“ passt zu „Biceps femoris: Caput longum“: Der lateinische Name ohne
+    „M.“ steht in der Zeile, Satzzeichen zählen nicht."""
+    kern, ziel = _kern(latein), f" {_kern(zeile)} "
+    return bool(kern) and f" {kern} " in ziel
+
+
+def _bezugsmuskeln(m: Muskel, alle: list[Muskel], zf: Zusammenfassung) -> list[tuple[Muskel, str]]:
+    """Muskeln derselben Seite, deren Ansatz-Zelle den Bezug nennt, mit dieser Zelle."""
+    zeilen = muskelzeilen(zf)
+    begriff = normal(m.bezug)
+    return [(n, zeilen[n.zeile].zellen["A"]) for n in alle
+            if n.seite == m.seite and n.zeile in zeilen and begriff in zeilen[n.zeile].zellen["A"]]
+
+
+def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung) -> list[str]:
+    """Jede Angabe, die nicht zur Zusammenfassung passt. Leer heißt: alles in Ordnung."""
+    fehler: list[str] = []
+    zeilen = muskelzeilen(zf)
+    gesehen: dict[str, str] = {}
+    zeile_von: dict[str, str] = {}
+    for m in muskeln:
+        if m.zwilling_von:
+            continue
+        if m.id in gesehen:
+            fehler.append(f"{m.id}: ID doppelt")
+        gesehen[m.id] = m.id
+        if not _ID.match(m.id):
+            fehler.append(f"{m.id}: ID muss klein geschrieben sein und auf „-r“ enden")
+        for name in ("latein", "zanatomy"):
+            if not getattr(m, name):
+                fehler.append(f"{m.id}: Pflichtfeld „{name}“ fehlt")
+        for name in m.zanatomy:
+            if not name.endswith(".r"):
+                fehler.append(f"{m.id}: Z-Anatomy-Name „{name}“ endet nicht auf „.r“, der linke Zwilling fehlt")
+        if m.zeile:
+            if m.zeile not in zeilen:
+                fehler.append(f"{m.id}: Zeile „{m.zeile}“ fehlt in Abschnitt 3 der Zusammenfassung")
+            elif not latein_passt(m.latein, m.zeile):
+                fehler.append(f"{m.id}: Latein „{m.latein}“ passt nicht zur Zeile „{m.zeile}“")
+            if m.zeile in zeile_von:
+                fehler.append(f"{m.id}: Zeile „{m.zeile}“ hat schon {zeile_von[m.zeile]}")
+            zeile_von[m.zeile] = m.id
+        elif m.bezug:
+            if not _bezugsmuskeln(m, muskeln, zf):
+                fehler.append(f"{m.id}: kein Ansatz nennt „{m.bezug}“")
+        if not m.zeile and not m.region:
+            fehler.append(f"{m.id}: Pflichtfeld „region“ fehlt (ohne Zeile gibt es keine Gruppe)")
+        if m.deutsch and not (m.deutsch_quelle or zf.enthaelt_wort(m.deutsch)):
+            fehler.append(f"{m.id}: deutscher Name „{m.deutsch}“ ohne Quelle und nicht in der Zusammenfassung")
+    fehlen = sorted(set(zeilen) - set(zeile_von))
+    if fehlen and zeile_von:
+        fehler.append("Muskelzeilen ohne Muskel: " + ", ".join(fehlen))
+    return fehler
+
+
+def _zeilenkarte(zeile: Zeile) -> tuple[list[str], list[str]]:
+    z = zeile.zellen
+    kern = [f"**{k}:** {z[k]}" for k in ("U", "A", "I") if z.get(k)]
+    mehr = [*([f"**Funktion:** {z['F']}"] if z.get("F") else []), f"**Gruppe:** {zeile.gruppe}"]
+    return kern, mehr
+
+
+def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung) -> list[dict[str, Any]]:
+    """Einträge für `strukturen.json`, in der Reihenfolge der Datei."""
+    zeilen = muskelzeilen(zf)
+    strukturen = []
+    for m in muskeln:
+        listen: list[dict[str, Any]] = []
+        suchbegriffe: list[str] = []
+        if m.zeile in zeilen:
+            kern, mehr = _zeilenkarte(zeilen[m.zeile])
+            region = zeilen[m.zeile].gruppe.split(",")[0]
+            if ": " in m.zeile:  # „Iliopsoas: Psoas major“: der Oberbegriff findet den Muskel
+                suchbegriffe.append(m.zeile.split(": ")[0])
+        elif m.bezug and (bezuege := _bezugsmuskeln(m, muskeln, zf)):
+            kern = ["**Ansatz von:** " + ", ".join(n.latein for n, _ in bezuege)]
+            mehr = [f"**{n.latein}, A:** {ansatz}" for n, ansatz in bezuege]
+            listen.append({"titel": "Muskeln", "ids": [n.id for n, _ in bezuege]})
+            region = m.region
+        else:
+            kern, mehr, region = [NICHT_IM_SKRIPT], [], m.region
+        strukturen.append({
+            "id": m.id, "typ": "muskel", "ebene": "muskeln",
+            "latein": m.latein, "deutsch": m.deutsch, "region": region,
+            **({"seite": m.seite} if m.seite else {}),
+            "kern": kern, "mehr": mehr, "listen": listen, "hinweis": "",
+            "quellen": list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),
+            "suchbegriffe": suchbegriffe, "im_skript": kern != [NICHT_IM_SKRIPT],
+        })
+    return strukturen

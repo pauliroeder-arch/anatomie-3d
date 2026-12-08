@@ -203,6 +203,30 @@ def test_cli_schreibt_json(tmp_path):
     assert (tmp_path / "bezuege.txt").exists() and (tmp_path / "namen.txt").exists()
 
 
+def test_cli_haengt_die_muskeln_an(tmp_path):
+    from pipeline.build_inhalte import main
+
+    anker = tmp_path / "anker.json"
+    anker.write_text("{}")
+    aus = tmp_path / "strukturen.json"
+    assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
+    muskeln = [x for x in json.loads(aus.read_text(encoding="utf-8"))["strukturen"] if x["typ"] == "muskel"]
+    assert len(muskeln) == 108 and muskeln[0]["id"] == "psoas-major-r"
+
+
+def test_cli_schreibt_nichts_bei_fehlerhaften_muskeln(tmp_path):
+    from pipeline.build_inhalte import main
+
+    kaputt = tmp_path / "muskeln.toml"
+    kaputt.write_text('[[muskel]]\nid = "x-r"\nlatein = "M. x"\nzanatomy = ["X.r"]\nzeile = "Gibtsnicht"\n', encoding="utf-8")
+    anker = tmp_path / "anker.json"
+    anker.write_text("{}")
+    aus = tmp_path / "strukturen.json"
+    argv = ["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path), "--muskeln", str(kaputt)]
+    assert main(argv) == 1
+    assert not aus.exists()
+
+
 def test_status_gesetzt(inhalte_roh):
     # Kein Punkt ohne Status; das Prüfprotokoll nennt jeden Punkt und die Zahl der sichtbaren,
     # und app/data/strukturen.json enthält genau die geprüften Punkte mit Anker, rechts wie links.

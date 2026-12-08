@@ -1,0 +1,336 @@
+# Muskeln und Sehnen der rechten Seite (Ebene 3). Die linken Zwillinge entstehen in pipeline/muskeln.py.
+#
+# zeile:    erste Zelle der Muskelzeile in Abschnitt 3 der Zusammenfassung (ohne **). Ursprung, Ansatz,
+#           Innervation und Funktion liest die Karte aus dieser Zeile; hier steht keins davon.
+# zanatomy: Z-Anatomy-Objekte (rechte Seite, Endung .r). Mehrere werden ein Knoten: Teile, die die
+#           Zusammenfassung in einer Zeile führt (Köpfe des Gastrocnemius, Adductor minimus, Sehne des EDL).
+# bezug:    für Sehnen und Faszien ohne eigene Zeile: Begriff, den die Ansatz-Zellen der Muskeln nennen.
+# latein:   Terminologia Anatomica; muss zur Zeile passen (pipeline/muskeln.py: latein_passt).
+# Deutsche Namen nur mit Quelle (Bauplan 9); bis dahin zeigt die App nur Latein.
+
+[[muskel]]
+id = "psoas-major-r"
+latein = "M. psoas major"
+zeile = "Iliopsoas: Psoas major"
+zanatomy = ["Psoas major.r"]
+
+[[muskel]]
+id = "iliacus-r"
+latein = "M. iliacus"
+zeile = "Iliopsoas: Iliacus"
+zanatomy = ["Iliacus muscle.r"]
+
+[[muskel]]
+id = "gluteus-maximus-r"
+latein = "M. gluteus maximus"
+zeile = "Gluteus maximus"
+zanatomy = ["Gluteus maximus muscle.r"]
+
+[[muskel]]
+id = "gluteus-medius-r"
+latein = "M. gluteus medius"
+zeile = "Gluteus medius"
+zanatomy = ["Gluteus medius muscle.r"]
+
+[[muskel]]
+id = "gluteus-minimus-r"
+latein = "M. gluteus minimus"
+zeile = "Gluteus minimus"
+zanatomy = ["Gluteus minimus muscle.r"]
+
+[[muskel]]
+id = "tensor-fasciae-latae-r"
+latein = "M. tensor fasciae latae"
+zeile = "Tensor fasciae latae"
+zanatomy = ["Tensor fasciae latae.r"]
+
+[[muskel]]
+id = "piriformis-r"
+latein = "M. piriformis"
+zeile = "Piriformis"
+zanatomy = ["Piriformis muscle.r"]
+
+[[muskel]]
+id = "obturatorius-internus-r"
+latein = "M. obturatorius internus"
+zeile = "Obturatorius internus"
+zanatomy = ["Obturator internus.r"]
+
+[[muskel]]
+id = "gemellus-superior-r"
+latein = "M. gemellus superior"
+zeile = "Gemellus superior"
+zanatomy = ["Superior gemellus muscle.r"]
+
+[[muskel]]
+id = "gemellus-inferior-r"
+latein = "M. gemellus inferior"
+zeile = "Gemellus inferior"
+zanatomy = ["Inferior gemellus muscle.r"]
+
+[[muskel]]
+id = "quadratus-femoris-r"
+latein = "M. quadratus femoris"
+zeile = "Quadratus femoris"
+zanatomy = ["Quadratus femoris muscle.r"]
+
+[[muskel]]
+id = "obturatorius-externus-r"
+latein = "M. obturatorius externus"
+zeile = "Obturatorius externus"
+zanatomy = ["Obturator externus.r"]
+
+[[muskel]]
+id = "pectineus-r"
+latein = "M. pectineus"
+zeile = "Pectineus"
+zanatomy = ["Pectineus muscle.r"]
+
+[[muskel]]
+id = "adductor-longus-r"
+latein = "M. adductor longus"
+zeile = "Adductor longus"
+zanatomy = ["Adductor longus.r"]
+
+[[muskel]]
+id = "adductor-brevis-r"
+latein = "M. adductor brevis"
+zeile = "Adductor brevis"
+zanatomy = ["Adductor brevis.r"]
+
+[[muskel]]
+id = "adductor-magnus-r"
+latein = "M. adductor magnus"
+zeile = "Adductor magnus"
+zanatomy = ["Adductor magnus.r", "(Adductor minimus).r"]
+
+[[muskel]]
+id = "gracilis-r"
+latein = "M. gracilis"
+zeile = "Gracilis"
+zanatomy = ["Gracilis muscle.r"]
+
+[[muskel]]
+id = "sartorius-r"
+latein = "M. sartorius"
+zeile = "Sartorius"
+zanatomy = ["Sartorius muscle.r"]
+
+[[muskel]]
+id = "rectus-femoris-r"
+latein = "M. rectus femoris"
+zeile = "Quadriceps: Rectus femoris"
+zanatomy = ["Rectus femoris muscle.r"]
+
+[[muskel]]
+id = "vastus-medialis-r"
+latein = "M. vastus medialis"
+zeile = "Quadriceps: Vastus medialis"
+zanatomy = ["Vastus medialis muscle.r"]
+
+[[muskel]]
+id = "vastus-lateralis-r"
+latein = "M. vastus lateralis"
+zeile = "Quadriceps: Vastus lateralis"
+zanatomy = ["Vastus lateralis muscle.r"]
+
+[[muskel]]
+id = "vastus-intermedius-r"
+latein = "M. vastus intermedius"
+zeile = "Quadriceps: Vastus intermedius"
+zanatomy = ["Vastus intermedius muscle.r"]
+
+[[muskel]]
+id = "biceps-femoris-caput-longum-r"
+latein = "M. biceps femoris, Caput longum"
+zeile = "Biceps femoris: Caput longum"
+zanatomy = ["Long head of biceps femoris.r"]
+
+[[muskel]]
+id = "biceps-femoris-caput-breve-r"
+latein = "M. biceps femoris, Caput breve"
+zeile = "Biceps femoris: Caput breve"
+zanatomy = ["Short head of biceps femoris.r"]
+
+[[muskel]]
+id = "semitendinosus-r"
+latein = "M. semitendinosus"
+zeile = "Semitendinosus"
+zanatomy = ["Semitendinosus muscle.r"]
+
+[[muskel]]
+id = "semimembranosus-r"
+latein = "M. semimembranosus"
+zeile = "Semimembranosus"
+zanatomy = ["Semimembranosus muscle.r"]
+
+[[muskel]]
+id = "popliteus-r"
+latein = "M. popliteus"
+zeile = "Popliteus"
+zanatomy = ["Popliteus muscle.r"]
+
+[[muskel]]
+id = "tibialis-anterior-r"
+latein = "M. tibialis anterior"
+zeile = "Tibialis anterior"
+zanatomy = ["Tibialis anterior muscle.r"]
+
+[[muskel]]
+id = "extensor-hallucis-longus-r"
+latein = "M. extensor hallucis longus"
+zeile = "Extensor hallucis longus"
+zanatomy = ["Extensor hallucis longus.r"]
+
+[[muskel]]
+id = "extensor-digitorum-longus-r"
+latein = "M. extensor digitorum longus"
+zeile = "Extensor digitorum longus"
+zanatomy = ["Extensor digitorum longus.r", "Tendon of extensor digitorum longus.r"]
+
+[[muskel]]
+id = "fibularis-tertius-r"
+latein = "M. fibularis tertius"
+zeile = "Fibularis tertius (variabel)"
+zanatomy = ["Fibularis tertius muscle.r"]
+
+[[muskel]]
+id = "fibularis-longus-r"
+latein = "M. fibularis longus"
+zeile = "Fibularis longus"
+zanatomy = ["Fibularis longus muscle.r"]
+
+[[muskel]]
+id = "fibularis-brevis-r"
+latein = "M. fibularis brevis"
+zeile = "Fibularis brevis"
+zanatomy = ["Fibularis brevis muscle.r"]
+
+[[muskel]]
+id = "gastrocnemius-r"
+latein = "M. gastrocnemius"
+zeile = "Gastrocnemius"
+zanatomy = ["Medial head of gastrocnemius.r", "Lateral head of gastrocnemius.r"]
+
+[[muskel]]
+id = "soleus-r"
+latein = "M. soleus"
+zeile = "Soleus"
+zanatomy = ["Soleus muscle.r"]
+
+[[muskel]]
+id = "plantaris-r"
+latein = "M. plantaris"
+zeile = "Plantaris"
+zanatomy = ["Plantaris muscle.r"]
+
+[[muskel]]
+id = "tibialis-posterior-r"
+latein = "M. tibialis posterior"
+zeile = "Tibialis posterior"
+zanatomy = ["Tibialis posterior muscle.r"]
+
+[[muskel]]
+id = "flexor-digitorum-longus-r"
+latein = "M. flexor digitorum longus"
+zeile = "Flexor digitorum longus"
+zanatomy = ["Flexor digitorum longus.r"]
+
+[[muskel]]
+id = "flexor-hallucis-longus-r"
+latein = "M. flexor hallucis longus"
+zeile = "Flexor hallucis longus"
+zanatomy = ["Flexor hallucis longus.r"]
+
+[[muskel]]
+id = "extensor-digitorum-brevis-r"
+latein = "M. extensor digitorum brevis"
+zeile = "Extensor digitorum brevis"
+zanatomy = ["Extensor digitorum brevis.r"]
+
+[[muskel]]
+id = "extensor-hallucis-brevis-r"
+latein = "M. extensor hallucis brevis"
+zeile = "Extensor hallucis brevis"
+zanatomy = ["Extensor hallucis brevis.r"]
+
+[[muskel]]
+id = "abductor-hallucis-r"
+latein = "M. abductor hallucis"
+zeile = "Abductor hallucis"
+zanatomy = ["Abductor hallucis.r"]
+
+[[muskel]]
+id = "flexor-hallucis-brevis-r"
+latein = "M. flexor hallucis brevis"
+zeile = "Flexor hallucis brevis"
+zanatomy = ["Medial head of flexor hallucis brevis.r", "Lateral head of flexor hallucis brevis.r"]
+
+[[muskel]]
+id = "adductor-hallucis-r"
+latein = "M. adductor hallucis"
+zeile = "Adductor hallucis"
+zanatomy = ["Oblique head of adductor hallucis.r", "Transverse head of adductor hallucis.r"]
+
+[[muskel]]
+id = "flexor-digitorum-brevis-r"
+latein = "M. flexor digitorum brevis"
+zeile = "Flexor digitorum brevis"
+zanatomy = ["Flexor digitorum brevis.r"]
+
+[[muskel]]
+id = "quadratus-plantae-r"
+latein = "M. quadratus plantae"
+zeile = "Quadratus plantae"
+zanatomy = ["Quadratus plantae muscle.r"]
+
+[[muskel]]
+id = "lumbricales-r"
+latein = "Mm. lumbricales"
+zeile = "Lumbricales I–IV"
+zanatomy = ["Lumbrical muscles of foot.r"]
+
+[[muskel]]
+id = "interossei-plantares-r"
+latein = "Mm. interossei plantares"
+zeile = "Interossei plantares I–III"
+zanatomy = ["Plantar interossei muscles.r"]
+
+[[muskel]]
+id = "interossei-dorsales-r"
+latein = "Mm. interossei dorsales"
+zeile = "Interossei dorsales I–IV"
+zanatomy = ["Dorsal interossei muscles of foot.r"]
+
+[[muskel]]
+id = "abductor-digiti-minimi-r"
+latein = "M. abductor digiti minimi"
+zeile = "Abductor digiti minimi"
+zanatomy = ["Abductor digiti minimi of foot.r"]
+
+[[muskel]]
+id = "flexor-digiti-minimi-brevis-r"
+latein = "M. flexor digiti minimi brevis"
+zeile = "Flexor digiti minimi brevis"
+zanatomy = ["Flexor digiti minimi of foot.r"]
+
+[[muskel]]
+id = "opponens-digiti-minimi-r"
+latein = "M. opponens digiti minimi"
+zeile = "Opponens digiti minimi"
+zanatomy = ["(Opponens digiti minimi muscle of foot).r"]
+
+[[muskel]]
+id = "tendo-calcaneus-r"
+latein = "Tendo calcaneus"
+deutsch = "Achillessehne"
+bezug = "Achillessehne"
+region = "Sprunggelenkmuskeln (Unterschenkel)"
+zanatomy = ["Calcaneal tendon.r"]
+
+[[muskel]]
+id = "tractus-iliotibialis-r"
+latein = "Tractus iliotibialis"
+bezug = "Tractus iliotibialis"
+region = "Hüft- und Gesäßmuskeln"
+zanatomy = ["Iliotibial tract.r"]

@@ -1,0 +1,156 @@
+"""Muskel-Ebene: Inhalte aus content/muskeln.toml, geprüft gegen Abschnitt 3 der Zusammenfassung."""
+
+from pathlib import Path
+
+import pytest
+
+WURZEL = Path(__file__).resolve().parents[1]
+TOML = WURZEL / "content" / "muskeln.toml"
+
+
+@pytest.fixture(scope="module")
+def muskeln():
+    from pipeline.muskeln import lade_muskeln
+
+    return lade_muskeln(TOML)
+
+
+@pytest.fixture(scope="module")
+def karten(muskeln, zf):
+    from pipeline.muskeln import muskel_strukturen
+
+    return {s["id"]: s for s in muskel_strukturen(muskeln, zf)}
+
+
+def _toml(tmp_path, text):
+    pfad = tmp_path / "muskeln.toml"
+    pfad.write_text(text, encoding="utf-8")
+    return pfad
+
+
+def test_jede_muskelzeile_der_zusammenfassung_hat_genau_einen_muskel(muskeln, zf):
+    from pipeline.muskeln import muskelzeilen
+
+    zeilen = [m.zeile for m in muskeln if m.zeile and not m.zwilling_von]
+    assert sorted(zeilen) == sorted(muskelzeilen(zf))
+    assert len(zeilen) == len(set(zeilen)) == 52
+
+
+def test_keine_muskeltabelle_uebersehen(zf):
+    """Jede Tabelle mit Ursprung und Ansatz in Abschnitt 3 steht unter einer der Gruppen."""
+    from pipeline.inhalte import _muskelzeilen
+    from pipeline.muskeln import muskelzeilen
+
+    alle = {name for name, _, _ in _muskelzeilen(zf)}  # die Femur-Tabelle hat keine Spalte „Ursprung“
+    assert alle == set(muskelzeilen(zf))
+
+
+def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln):
+    rechts, links = muskeln[0], muskeln[1]
+    assert (rechts.id, rechts.seite) == ("psoas-major-r", "rechts")
+    assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
+    assert links.zanatomy == ["Psoas major.l"]
+    assert len(muskeln) == 2 * 54
+
+
+def test_latein_passt_zur_zeile(muskeln):
+    from pipeline.muskeln import latein_passt
+
+    falsch = [m.id for m in muskeln if m.zeile and not latein_passt(m.latein, m.zeile)]
+    assert falsch == []
+    assert not latein_passt("M. gluteus medius", "Gluteus minimus")
+
+
+def test_karte_mit_zeile_zeigt_u_a_i_fett(karten):
+    k = karten["gluteus-maximus-r"]
+    assert k["kern"] == [
+        "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
+        "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
+        "**I:** N. gluteus inferior",
+    ]
+    assert k["mehr"] == ["**Gruppe:** Hüft- und Gesäßmuskeln"]
+    assert (k["typ"], k["ebene"], k["seite"], k["im_skript"]) == ("muskel", "muskeln", "rechts", True)
+    assert k["latein"] == "M. gluteus maximus"
+    assert k["quellen"] == ["zusammenfassung"]
+    assert karten["gluteus-maximus-l"]["seite"] == "links"
+
+
+def test_karte_mit_funktion_und_loge(karten):
+    k = karten["abductor-hallucis-r"]
+    assert k["mehr"] == [
+        "**Funktion:** Abduktion + Flexion Großzehe, stützt Längsgewölbe",
+        "**Gruppe:** Kurze Fußmuskeln, Großzehenloge",
+    ]
+
+
+def test_zeile_mit_kopf_wird_suchbegriff(karten):
+    assert karten["psoas-major-r"]["suchbegriffe"] == ["Iliopsoas"]
+    assert karten["vastus-medialis-r"]["suchbegriffe"] == ["Quadriceps"]
+    assert karten["gracilis-r"]["suchbegriffe"] == []
+
+
+def test_bezugskarte_nennt_die_muskeln_und_verlinkt_sie(karten):
+    k = karten["tractus-iliotibialis-l"]
+    assert k["kern"] == ["**Ansatz von:** M. gluteus maximus, M. tensor fasciae latae"]
+    assert k["mehr"] == [
+        "**M. gluteus maximus, A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
+        "**M. tensor fasciae latae, A:** über Tractus iliotibialis an Condylus lateralis tibiae",
+    ]
+    assert k["listen"] == [{"titel": "Muskeln", "ids": ["gluteus-maximus-l", "tensor-fasciae-latae-l"]}]
+    assert k["im_skript"] is True
+    achilles = karten["tendo-calcaneus-r"]
+    assert achilles["deutsch"] == "Achillessehne"
+    assert achilles["listen"] == [{"titel": "Muskeln", "ids": ["gastrocnemius-r", "soleus-r"]}]
+
+
+def test_ohne_zeile_und_bezug_nicht_im_skript(tmp_path, zf):
+    from pipeline.muskeln import lade_muskeln, muskel_strukturen
+
+    pfad = _toml(tmp_path, '[[muskel]]\nid = "articularis-genus-r"\nlatein = "M. articularis genus"\n'
+                 'zanatomy = ["Articularis genus muscle.r"]\nregion = "Knie"\n')
+    (k, _) = muskel_strukturen(lade_muskeln(pfad), zf)
+    assert (k["kern"], k["mehr"], k["im_skript"]) == (["nicht im Skript"], [], False)
+
+
+def test_pruefung_ist_fuer_die_echte_datei_leer(muskeln, zf):
+    from pipeline.muskeln import pruefe_muskeln
+
+    assert pruefe_muskeln(muskeln, zf) == []
+
+
+@pytest.mark.parametrize(
+    ("eintraege", "meldung"),
+    [
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle.r"]\nzeile = "Gracilis"\n'
+         '[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle.r"]\n', "doppelt"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle.r"]\nzeile = "Gracilus"\n',
+         "Zeile „Gracilus“ fehlt"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. sartorius"\nzanatomy = ["Gracilis muscle.r"]\nzeile = "Gracilis"\n',
+         "passt nicht zur Zeile"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "Tractus"\nzanatomy = ["Iliotibial tract.r"]\nbezug = "Tractus iliotibialisx"\n'
+         'region = "Femur"\n', "kein Ansatz nennt"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle"]\nzeile = "Gracilis"\n',
+         "endet nicht auf „.r“"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. x"\nzanatomy = ["X.r"]\n', "region"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. x"\nzanatomy = ["X.r"]\nregion = "Fuß"\ndeutsch = "Schlankmuskel"\n',
+         "deutscher Name"),
+    ],
+)
+def test_pruefung_meldet(tmp_path, zf, eintraege, meldung):
+    from pipeline.muskeln import lade_muskeln, pruefe_muskeln
+
+    fehler = pruefe_muskeln(lade_muskeln(_toml(tmp_path, eintraege)), zf)
+    assert any(meldung in f for f in fehler), fehler
+
+
+def test_unbekanntes_feld_bricht_das_laden_ab(tmp_path):
+    from pipeline.muskeln import lade_muskeln
+
+    with pytest.raises(ValueError, match="unbekanntes Feld „ursprung“"):
+        lade_muskeln(_toml(tmp_path, '[[muskel]]\nid = "x-r"\nursprung = "SIAS"\n'))
+
+
+def test_jedes_z_anatomy_objekt_gibt_es_auf_beiden_seiten(muskeln, blend):
+    objekte = blend.objekte()
+    fehlen = [name for m in muskeln for name in m.zanatomy if name not in objekte or blend.mesh(objekte[name]) is None]
+    assert fehlen == []
