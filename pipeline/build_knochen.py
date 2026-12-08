@@ -2,7 +2,9 @@
 
     .venv/bin/python -I pipeline/build_knochen.py --blend daten/Startup.blend --inhalte content/knochen.toml --aus build/
 
-Danach `npm run modell`: gltfpack quantisiert (ohne Kompression) nach app/models/knochen.glb.
+Danach `npm run modell`: gltfpack quantisiert (ohne Kompression) und vereinfacht leicht nach app/models/knochen.glb.
+Die linken Knochen, Teile und Punkte sind Zwillinge der rechten (pipeline/zwillinge.py); ihre Anker sind die
+gespiegelten Anker der rechten.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
 
@@ -32,6 +34,7 @@ from pipeline.geometrie import (  # noqa: E402
 )
 from pipeline.inhalte import Punkt, Teil, lade_inhalte  # noqa: E402
 from pipeline.zanatomy import merkmal_anker, weltgeometrie  # noqa: E402
+from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
 
 def schreibe_glb(teile: list[tuple[str, np.ndarray, np.ndarray]], pfad: str | Path) -> None:
@@ -114,6 +117,38 @@ def baue_anker(
     return anker, fehler
 
 
+GRENZE_SPIEGEL_MM = 0.1
+
+
+def spiegle_anker(
+    anker: dict[str, dict], zwillinge: list[Teil | Punkt], flaechen: dict[str, tuple[np.ndarray, np.ndarray]]
+) -> tuple[dict, list[str]]:
+    """Anker der linken Zwillinge: die Anker des rechten Originals (aus `anker`), gespiegelt (x → −x) und auf den
+    nächsten eigenen Knochen eingerastet. Das Modell ist an x = 0 spiegelgleich; liegt ein gespiegelter Anker
+    mehr als GRENZE_SPIEGEL_MM daneben, gibt es eine Meldung statt eines Eintrags."""
+    aus, fehler = {}, []
+    for z in zwillinge:
+        original = anker.get(z.zwilling_von)
+        if original is None:
+            continue
+        eigene = z.knochen if isinstance(z.knochen, list) else [z.knochen]
+        lagen, roh = [], []
+        for x, y, w in original["anker"]:
+            q = np.array([-x, y, w], dtype=np.float64)
+            lage, abstand = min((naechster_oberflaechenpunkt(*flaechen[k], q) for k in eigene), key=lambda t: t[1])
+            if abstand * 1000 > GRENZE_SPIEGEL_MM:
+                fehler.append(
+                    f"{z.id}: gespiegelter Anker liegt {abstand * 1000:.2f} mm neben {', '.join(eigene)}"
+                    f" (mehr als {GRENZE_SPIEGEL_MM} mm) – ist das Modell noch spiegelgleich?"
+                )
+                continue
+            lagen.append([round(float(v), 5) for v in lage])
+            roh.append(round(abstand * 1000, 2))
+        if len(lagen) == len(original["anker"]):
+            aus[z.id] = {"anker": lagen, "herkunft": ["spiegel"] * len(lagen), "roh_mm": roh}
+    return aus, fehler
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Knochen aus Z-Anatomy als geglättetes Modell.")
     parser.add_argument("--blend", default=str(WURZEL / "daten" / "Startup.blend"))
@@ -122,9 +157,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     bf = BlendFile(args.blend)
-    inhalte = lade_inhalte(args.inhalte)
+    inhalte = mit_zwillingen(lade_inhalte(args.inhalte))
     teile, bericht = baue_knochen(bf, [(k.id, k.zanatomy) for k in inhalte.knochen])
-    anker, fehler = baue_anker(bf, [*inhalte.teile, *inhalte.punkte], {kennung: (p, d) for kennung, p, d in teile})
+    flaechen = {kennung: (p, d) for kennung, p, d in teile}
+    eintraege = [*inhalte.teile, *inhalte.punkte]
+    originale, fehler = baue_anker(bf, [e for e in eintraege if not e.zwilling_von], flaechen)
+    gespiegelt, fehler_spiegel = spiegle_anker(originale, [e for e in eintraege if e.zwilling_von], flaechen)
+    fehler += fehler_spiegel
+    alle = originale | gespiegelt
+    anker = {e.id: alle[e.id] for e in eintraege if e.id in alle}  # jeder Zwilling hinter seinem Original
     if fehler:
         print("\n".join(fehler), file=sys.stderr)
         print(f"Abbruch: {len(fehler)} Anker ohne Halt, nichts geschrieben.", file=sys.stderr)
@@ -138,12 +179,14 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
     (aus / "anker.json").write_text(json.dumps(anker, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    weiteste = sorted(((max(e["roh_mm"]), kennung) for kennung, e in anker.items()), reverse=True)[:3]
+    weiteste = sorted(((max(e["roh_mm"]), kennung) for kennung, e in originale.items()), reverse=True)[:3]
+    spiegel = max((mm for e in gespiegelt.values() for mm in e["roh_mm"]), default=0.0)
     print(f"{aus / 'knochen.glb'}: {len(teile)} Knochen, {summe} Dreiecke")
     print(
         f"{aus / 'anker.json'}: {len(anker)} Einträge, {sum(len(e['anker']) for e in anker.values())} Anker;"
         f" größte Abstände vor dem Einrasten: " + ", ".join(f"{k} {mm} mm" for mm, k in weiteste)
     )
+    print(f"{len(gespiegelt)} Einträge gespiegelt, größter Spiegelabstand: {spiegel} mm")
     return 0
 
 

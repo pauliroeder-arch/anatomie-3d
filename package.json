@@ -5,7 +5,7 @@
   "description": "Lernatlas untere Extremität: Werkzeuge für Modell und App",
   "license": "MIT",
   "scripts": {
-    "modell": "gltfpack -i build/knochen.glb -o app/models/knochen.glb -kn -km",
+    "modell": "gltfpack -i build/knochen.glb -o app/models/knochen.glb -kn -km -si 0.94",
     "importmap": "node scripts/importmap.mjs",
     "test": "node --test \"test-js/*.test.mjs\"",
     "e2e": "node --test \"e2e/*.test.mjs\""

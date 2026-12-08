@@ -1,7 +1,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp, bildAuswerten, pixelBei, nah } from "./hilfen.mjs";
 import { MODELL } from "../app/js/modell.js";
@@ -68,9 +68,12 @@ test("Ladefortschritt", { timeout: 90_000 }, async (t) => {
   await lage.filter({ hasText: "MB" }).waitFor({ state: "visible", timeout: 900 });
   await bereit(seite);
   const texte = await seite.evaluate(() => window.__ladetexte);
+  // Gesamtgröße aus der Datei, so wie die App sie schreibt (1 MB = 10⁶ Bytes, eine Nachkommastelle).
+  const { size } = await stat(new URL(`../app/${MODELL.datei}`, import.meta.url));
+  const gesamt = `${new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(size / 1e6)} MB`;
   assert.ok(
-    texte.some((text) => /^Modell wird geladen … \d+,\d von 2,7 MB$/.test(text)),
-    `kein Fortschritt „… von 2,7 MB“ in ${JSON.stringify(texte)}`,
+    texte.some((text) => new RegExp(`^Modell wird geladen … \\d+,\\d von ${gesamt}$`).test(text)),
+    `kein Fortschritt „… von ${gesamt}“ in ${JSON.stringify(texte)}`,
   );
   assert.equal(await lage.isVisible(), false);
 });

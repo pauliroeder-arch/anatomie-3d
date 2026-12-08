@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import trimesh
 
-from pipeline.build_knochen import baue_anker, schreibe_glb
+from pipeline.build_knochen import baue_anker, schreibe_glb, spiegle_anker
 from pipeline.geometrie import (
     bereinigen,
     extrem_punkt,
@@ -18,6 +18,7 @@ from pipeline.geometrie import (
 )
 from pipeline.inhalte import Punkt
 from pipeline.zanatomy import weltgeometrie
+from pipeline.zwillinge import mit_zwillingen
 
 WURZEL = Path(__file__).resolve().parents[1]
 MODELL = WURZEL / "app" / "models" / "knochen.glb"  # ausgeliefert, mit `npm run modell` aus build/knochen.glb
@@ -77,7 +78,7 @@ def test_bereinigen_flosse():
 def test_alle_knochen_glaettbar(blend, inhalte_roh):
     # Nach Zerlegung und Bereinigung hat jede Kante höchstens zwei Flächen (sonst bricht die Loop-Unterteilung ab)
     # und kein Punkt ist lose (Z-Anatomy hat lose Punkte in Kreuzbein, Steißbein, L3 und Fibula).
-    for k in inhalte_roh.knochen:
+    for k in mit_zwillingen(inhalte_roh).knochen:
         p, d = bereinigen(*weltgeometrie(blend, k.zanatomy))
         alle = np.sort(np.concatenate([d[:, [0, 1]], d[:, [1, 2]], d[:, [2, 0]]]), axis=1)
         _, anzahl = np.unique(alle, axis=0, return_counts=True)
@@ -114,8 +115,10 @@ def test_budget():
     dreiecke = sum(gltf["accessors"][p["indices"]]["count"] // 3 for m in gltf["meshes"] for p in m["primitives"])
     assert dreiecke <= 350_000
     bericht = WURZEL / "build" / "knochen_bericht.json"
-    if bericht.exists():  # nach einem Bau (build/ ist nicht eingecheckt): Modell und Bericht passen zusammen
-        assert json.loads(bericht.read_text(encoding="utf-8"))["summe_dreiecke"] == dreiecke
+    if bericht.exists():  # nach einem Bau (build/ ist nicht eingecheckt): Modell und Bericht passen zusammen.
+        # gltfpack vereinfacht leicht (-si 0.94), damit beide Beine ins Budget passen.
+        summe = json.loads(bericht.read_text(encoding="utf-8"))["summe_dreiecke"]
+        assert 0.9 * summe <= dreiecke <= summe
 
 
 def test_modell_knoten(inhalte_roh):
@@ -123,7 +126,7 @@ def test_modell_knoten(inhalte_roh):
     # hängt als unbenannter Kindknoten (mit der Rückrechnung in Meter) darunter.
     knoten = _gltf_json(MODELL)["nodes"]
     benannt = {n["name"]: n for n in knoten if "name" in n}
-    assert set(benannt) == {k.id for k in inhalte_roh.knochen}
+    assert set(benannt) == {k.id for k in mit_zwillingen(inhalte_roh).knochen}
     assert all(("mesh" in n) + sum("mesh" in knoten[c] for c in n.get("children", [])) == 1 for n in benannt.values())
 
 
@@ -157,22 +160,55 @@ def test_anker_zu_weit_weg(blend, inhalte_roh):
 
 
 def test_anker_json(inhalte_roh):
-    # Jeder Teil und Punkt hat so viele Anker wie Angaben; nach dem Einrasten liegt jeder höchstens 0,5 mm
-    # von einem seiner Knochen (geglättet, aus build/knochen.glb).
+    # Jeder Teil und Punkt (rechts wie links) hat so viele Anker wie Angaben; nach dem Einrasten liegt jeder
+    # höchstens 0,5 mm von einem seiner Knochen (geglättet, aus build/knochen.glb). Gespiegelte Anker lagen
+    # schon vor dem Einrasten höchstens 0,1 mm daneben.
     pfad = WURZEL / "build" / "anker.json"
     if not pfad.exists():
         pytest.skip("build/anker.json fehlt: erst pipeline/build_knochen.py laufen lassen")
     anker = json.loads(pfad.read_text(encoding="utf-8"))
     szene = trimesh.load(WURZEL / "build" / "knochen.glb")
-    eintraege = {t.id: ([t.knochen], t.anker) for t in inhalte_roh.teile} | {
-        p.id: (p.knochen, p.anker) for p in inhalte_roh.punkte
+    inhalte = mit_zwillingen(inhalte_roh)
+    eintraege = {t.id: ([t.knochen], t.anker) for t in inhalte.teile} | {
+        p.id: (p.knochen, p.anker) for p in inhalte.punkte
     }
     assert set(anker) == set(eintraege)
     for kennung, eintrag in anker.items():
         knochen, angaben = eintraege[kennung]
         assert len(eintrag["anker"]) == len(eintrag["herkunft"]) == len(eintrag["roh_mm"]) == len(angaben), kennung
-        assert set(eintrag["herkunft"]) <= {"zanatomy", "regel"}, kennung
+        assert set(eintrag["herkunft"]) <= {"zanatomy", "regel", "spiegel"}, kennung
+        if "spiegel" in eintrag["herkunft"]:
+            assert max(eintrag["roh_mm"]) <= 0.1, kennung
         for q in eintrag["anker"]:
             netze = [szene.geometry[k] for k in knochen]
             abstand = min(naechster_oberflaechenpunkt(n.vertices, n.faces, np.array(q))[1] for n in netze)
             assert abstand <= 0.0005, kennung
+
+
+def test_spiegle_anker():
+    # Der linke Zwilling bekommt das Spiegelbild (x → −x) der rechten Anker, eingerastet auf seinen Knochen.
+    rechts = TETRA_P - [2, 0, 0]
+    links, links_d = rechts * [-1, 1, 1], TETRA_D[:, ::-1]  # Spiegeln dreht den Umlauf
+    q = np.array([-1.75, 0.25, 0.0])  # auf der Grundfläche von b-r
+    assert naechster_oberflaechenpunkt(rechts, TETRA_D, q)[1] == pytest.approx(0)
+    original = {"p": {"anker": [q.tolist()], "herkunft": ["zanatomy"], "roh_mm": [0.0]}}
+    zwilling = Punkt(id="p-l", knochen=["b-l"], anker=[{"spiegel": "p"}], zwilling_von="p")
+    anker, fehler = spiegle_anker(original, [zwilling], {"b-l": (links, links_d)})
+    assert fehler == [] and anker["p-l"]["herkunft"] == ["spiegel"] and anker["p-l"]["roh_mm"] == [0.0]
+    assert np.allclose(anker["p-l"]["anker"][0], [-q[0], q[1], q[2]], atol=1e-9)
+    # Ein linker Knochen 1 mm neben dem Spiegelbild: Meldung statt Anker.
+    anker, fehler = spiegle_anker(original, [zwilling], {"b-l": (links + [0, 0, 0.001], links_d)})
+    assert anker == {} and len(fehler) == 1 and "p-l" in fehler[0] and "1.00 mm" in fehler[0]
+
+
+def test_linke_knochen_wie_rechte():
+    # Links ist das Spiegelbild von rechts: nach einem Bau hat jeder linke Knochen so viele Dreiecke wie sein rechter.
+    pfad = WURZEL / "build" / "knochen_bericht.json"
+    if not pfad.exists():
+        pytest.skip("build/knochen_bericht.json fehlt: erst pipeline/build_knochen.py laufen lassen")
+    knochen = json.loads(pfad.read_text(encoding="utf-8"))["knochen"]
+    rechte = [k for k in knochen if k.endswith("-r")]
+    assert len(rechte) == 32 and len(knochen) == 72
+    for k in rechte:
+        links = knochen[k[:-2] + "-l"]
+        assert links["dreiecke"] == knochen[k]["dreiecke"] and links["zanatomy"].endswith(".l"), k
