@@ -71,3 +71,29 @@ test("Tippfehler: kurze Wörter exakt, längere mit 1 oder 2 Fehlern", () => {
   assert.equal(erster("femr", baueIndex([knochen("femur-r", "Femur", "Oberschenkelknochen")])), "femur-r");
   assert.equal(erster("tib", baueIndex([knochen("fibula-r", "Fibula", "Wadenbein")])), undefined);
 });
+
+test("Seite aus dem Feld seite, rechts vor links; nur bei doppeltem Namen", () => {
+  const index = baueIndex([
+    { ...knochen("femur-r", "Femur", "Oberschenkelknochen"), seite: "rechts" },
+    { ...knochen("femur-l", "Femur", "Oberschenkelknochen"), seite: "links" },
+    { ...punkt("tuber-ischiadicum", "Tuber ischiadicum", "Sitzbeinhöcker"), seite: "rechts" },
+  ]);
+  assert.deepEqual(suche(index, "femur"), [
+    { id: "femur-r", latein: "Femur", deutsch: "Oberschenkelknochen", typ: "knochen", seite: "rechts" },
+    { id: "femur-l", latein: "Femur", deutsch: "Oberschenkelknochen", typ: "knochen", seite: "links" },
+  ]);
+  assert.ok(!("seite" in suche(index, "tuber isch")[0]), "einmaliger Name ohne Seite");
+});
+
+test("Seite auch bei IDs ohne Endung; ein Zwilling ohne Anker zählt nicht", () => {
+  const paar = baueIndex([
+    { ...punkt("trochanter-major", "Trochanter major"), seite: "rechts" },
+    { ...punkt("trochanter-major-l", "Trochanter major"), seite: "links" },
+  ]);
+  assert.deepEqual(suche(paar, "trochanter major").map((t) => t.seite), ["rechts", "links"]);
+  const allein = baueIndex([
+    { ...punkt("trochanter-major", "Trochanter major"), seite: "rechts" },
+    { ...punkt("trochanter-major-l", "Trochanter major", "", [], []), seite: "links" },
+  ]);
+  assert.deepEqual(suche(allein, "trochanter major"), [{ id: "trochanter-major", latein: "Trochanter major", deutsch: "", typ: "punkt" }]);
+});

@@ -10,27 +10,38 @@ export function fehlerZeile(id) {
   return `Fehler bei ${id}: `;
 }
 
+/** Deutscher Name und Seite: „Oberschenkelknochen, links“; ohne deutschen Namen nur „links“. */
+const mitSeite = (deutsch, seite) => [deutsch, seite].filter(Boolean).join(", ");
+
 /** Kartenmodell einer Struktur. nachId: Map aller freigegebenen Strukturen (nur sie erscheinen in Listen).
- *  Die Zeile „**Knochen:** …“ wird zur Liste „Knochen“ (offen sichtbar) und zählt nicht zu den 3 Kernzeilen. */
+ *  Die Zeile „**Knochen:** …“ wird zur Liste „Knochen“ (offen sichtbar) und zählt nicht zu den 3 Kernzeilen.
+ *  Die Seite steht im Untertitel, wenn es den lateinischen Namen unter den freigegebenen zweimal gibt, und
+ *  in einem Listeneintrag, wenn es ihn in derselben Liste zweimal gibt. */
 export function karteModell(struktur, nachId) {
   const eintrag = (id) => {
     const ziel = nachId.get(id);
     return ziel ? { id, text: ziel.latein, deutsch: ziel.deutsch ?? "" } : null;
   };
+  const eintraegeMitSeite = (eintraege) =>
+    eintraege.map((e) =>
+      eintraege.filter((x) => x.text === e.text).length > 1 ? { ...e, deutsch: mitSeite(e.deutsch, nachId.get(e.id).seite) } : e,
+    );
+  let gleichnamige = 0;
+  for (const ziel of nachId.values()) if (ziel.latein === struktur.latein) gleichnamige++;
   const zeilen = (struktur.kern ?? []).filter((zeile) => !KNOCHEN_ZEILE.test(zeile) && zeile !== NICHT_IM_SKRIPT);
   const listen = [];
   if (struktur.typ !== "knochen" && struktur.knochen?.length) {
-    const eintraege = struktur.knochen.map(eintrag).filter(Boolean);
+    const eintraege = eintraegeMitSeite(struktur.knochen.map(eintrag).filter(Boolean));
     if (eintraege.length) listen.push({ titel: "Knochen", offen: true, eintraege });
   }
   for (const liste of struktur.listen ?? []) {
-    const eintraege = liste.ids.filter((id) => id !== struktur.id).map(eintrag).filter(Boolean);
+    const eintraege = eintraegeMitSeite(liste.ids.filter((id) => id !== struktur.id).map(eintrag).filter(Boolean));
     if (eintraege.length) listen.push({ titel: liste.titel, offen: false, eintraege });
   }
   const hinweise = [struktur.hinweis, struktur.im_skript === false ? NICHT_IM_SKRIPT : ""].filter(Boolean);
   return {
     titel: struktur.latein,
-    untertitel: struktur.deutsch ?? "",
+    untertitel: gleichnamige > 1 ? mitSeite(struktur.deutsch, struktur.seite) : struktur.deutsch ?? "",
     kern: zeilen.slice(0, KERN_MAX).map(fettTeile),
     mehr: [...zeilen.slice(KERN_MAX), ...(struktur.mehr ?? [])].map(fettTeile),
     listen,

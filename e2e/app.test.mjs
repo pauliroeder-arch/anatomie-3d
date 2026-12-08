@@ -258,6 +258,44 @@ test("Tipp auf Femur wählt femur-r", { timeout: 90_000 }, async (t) => {
   assert.deepEqual(konsolenfehler, []);
 });
 
+test("Startansicht zeigt beide Beine", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await bereit(seite);
+  for (const id of ["femur-r", "femur-l", "calcaneus-r", "calcaneus-l"]) {
+    assert.ok((await position(seite, id)).sichtbar, `${id} nicht im Bild`);
+  }
+});
+
+test("Tipp auf das linke Femur wählt femur-l", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await bereit(seite);
+  // Gespiegelter Anker der Vorderseite des rechten Femurschafts: liegt auf der Vorderfläche des linken Femurs.
+  // (Dessen Schwerpunkt liegt 3 cm dahinter und fällt im Startblick knapp neben den Schaft.)
+  const p = await seite.evaluate(() => {
+    const [x, y, z] = window.__atlas.struktur("vorderseite-femurschaft").anker[0];
+    return window.__atlas.viewer.bildschirmPosition([-x, y, z]);
+  });
+  assert.ok(p.sichtbar, "linkes Femur nicht im Bild");
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), "femur-l");
+  const untertitel = seite.locator("#karte .untertitel");
+  await untertitel.waitFor({ state: "visible", timeout: 2000 });
+  assert.equal(await untertitel.innerText(), "Oberschenkelknochen, links");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Suche Femur zeigt rechts und links", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await bereit(seite);
+  await seite.locator("#suche").fill("femur");
+  const optionen = seite.locator("#vorschlaege [role=option]");
+  await optionen.first().waitFor({ state: "visible", timeout: 2000 });
+  const texte = await optionen.evaluateAll((alle) =>
+    alle.map((o) => [o.querySelector("strong[lang=la]")?.textContent, o.querySelector("span")?.textContent]),
+  );
+  assert.deepEqual(texte.slice(0, 2), [["Femur", "Oberschenkelknochen, rechts"], ["Femur", "Oberschenkelknochen, links"]]);
+});
+
 test("Ziehen wählt nicht", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await bereit(seite);
@@ -510,7 +548,7 @@ test("Karte: Latein, Deutsch, Kernzeilen, Knochen-Link, mehr, Schließen und Esc
   await seite.mouse.click(p.x, p.y);
   await karte.waitFor({ state: "visible", timeout: 2000 });
   assert.equal(await karte.locator("h2[lang=la]").innerText(), "Femur");
-  assert.equal(await karte.locator(".untertitel").innerText(), "Oberschenkelknochen");
+  assert.equal(await karte.locator(".untertitel").innerText(), "Oberschenkelknochen, rechts");
   const kern = karte.locator(".kern li");
   assert.equal(await kern.count(), 3);
   assert.equal(await kern.first().locator("strong").first().innerText(), "Gelenke:");

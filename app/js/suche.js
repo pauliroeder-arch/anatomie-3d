@@ -5,7 +5,6 @@ const VORSATZ = new Set(["m", "mm", "musculus", "musculi"]);
 const TYPRANG = { muskel: 0, knochen: 1, teil: 2, punkt: 3 };
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
 const SPRACHRANG = { latein: 0, begriff: 1, deutsch: 2 };
-const SEITE = { r: "rechts", l: "links" };
 
 /** Damerau-Abstand (Optimal String Alignment). Liegt er über `max`, kommt `max + 1` zurück. */
 export function damerau(a, b, max = Infinity) {
@@ -34,7 +33,8 @@ function ohneVorsatz(text) {
   return woerter.length > 1 && VORSATZ.has(woerter[0]) ? woerter.slice(1).join(" ") : text;
 }
 
-/** Index über alle Strukturen; Teile und Punkte nur mit Ankern (ohne Anker erscheinen sie nirgends). */
+/** Index über alle Strukturen; Teile und Punkte nur mit Ankern (ohne Anker erscheinen sie nirgends).
+ *  Die Seite („rechts“, „links“) kommt nur mit, wenn der lateinische Name unter den sichtbaren mehrfach vorkommt. */
 export function baueIndex(strukturen) {
   const sichtbar = strukturen.filter((struktur) => !["teil", "punkt"].includes(struktur.typ) || struktur.anker?.length);
   const haeufigkeit = new Map();
@@ -48,7 +48,7 @@ export function baueIndex(strukturen) {
     merke(struktur.latein, "latein");
     merke(struktur.deutsch, "deutsch");
     for (const begriff of struktur.suchbegriffe ?? []) merke(begriff, "begriff");
-    const seite = haeufigkeit.get(struktur.latein) > 1 ? SEITE[struktur.id.match(/-([rl])$/)?.[1]] : undefined;
+    const seite = haeufigkeit.get(struktur.latein) > 1 ? struktur.seite : undefined;
     return { id: struktur.id, latein: struktur.latein, deutsch: struktur.deutsch ?? "", typ: struktur.typ, seite, namen };
   });
   return { eintraege };

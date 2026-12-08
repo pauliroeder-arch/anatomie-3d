@@ -96,3 +96,31 @@ test("Liste „Knochenpunkte“ enthält nur IDs, die in nachId vorkommen, Latei
   const ohne = karteModell(FEMUR, new Map([["femur-r", FEMUR]]));
   assert.deepEqual(ohne.listen, [], "leere Listen fallen weg");
 });
+
+test("Seite im Untertitel nur bei doppeltem Namen", () => {
+  const rechts = { ...FEMUR, seite: "rechts" };
+  const links = { ...FEMUR, id: "femur-l", seite: "links" };
+  const nachId = new Map([rechts, links, TROCHANTER].map((struktur) => [struktur.id, struktur]));
+  assert.equal(karteModell(links, nachId).untertitel, "Oberschenkelknochen, links");
+  assert.equal(karteModell(rechts, nachId).untertitel, "Oberschenkelknochen, rechts");
+  assert.equal(karteModell({ ...TROCHANTER, seite: "rechts" }, nachId).untertitel, "Großer Rollhügel");
+  assert.equal(karteModell(rechts, new Map([[rechts.id, rechts]])).untertitel, "Oberschenkelknochen", "Zwilling nicht freigegeben");
+});
+
+test("Listeneinträge mit Seite bei gleichem Namen", () => {
+  const flaeche = (id, seite) => ({
+    id, typ: "punkt", latein: "Seitenflächen Wirbelkörper Th12–L4", deutsch: "", seite, knochen: ["vertebra-l3"],
+    form: "flaeche", anker: [[0, 0, 0]], kern: ["**Knochen:** Vertebra lumbalis III"], mehr: [], listen: [], hinweis: "", im_skript: true,
+  });
+  const r = flaeche("seitenflaechen-wirbelkoerper-th12-l4", "rechts");
+  const l = flaeche("seitenflaechen-wirbelkoerper-th12-l4-l", "links");
+  const wirbel = { ...L3, listen: [{ titel: "Knochenpunkte", ids: [r.id, l.id] }] };
+  const nachId = new Map([wirbel, r, l].map((struktur) => [struktur.id, struktur]));
+  assert.deepEqual(karteModell(wirbel, nachId).listen[0].eintraege, [
+    { id: r.id, text: r.latein, deutsch: "rechts" },
+    { id: l.id, text: l.latein, deutsch: "links" },
+  ]);
+  assert.equal(karteModell(l, nachId).untertitel, "links");
+  // Ein Name nur einmal in der Liste: ohne Seite.
+  assert.deepEqual(karteModell(l, nachId).listen[0].eintraege, [{ id: "vertebra-l3", text: "Vertebra lumbalis III", deutsch: "3. Lendenwirbel" }]);
+});
