@@ -13,7 +13,8 @@ Ein **drehbares 3D-Knochenmodell** von Becken, Th12 bis L5 und beiden Beinen, ge
 
 | Ordner | Inhalt |
 |---|---|
-| `app/` | Die App: statische Dateien, veröffentlicht als Claude-Artefakt. Start: `app/index.html` |
+| `app/` | Die App zum Entwickeln: statische Dateien. Start: `app/index.html` |
+| `dist/` | Die veröffentlichte **Einzeldatei** `dist/index.html`, gebaut mit `npm run einzeldatei` (nicht im Repo) |
 | `content/` | Inhalte: `knochen.toml` (Knochen, Teile, Punkte, Gelenke, Quellen) und `zusammenfassung.md` (Spiegel von Tab 1 des Dokuments) |
 | `pipeline/` | Werkzeuge: Z-Anatomy lesen, glätten, Anker setzen, `strukturen.json` bauen, Prüfbilder rendern |
 | `docs/` | Bauplan, Plan, Prüfprotokoll (`docs/pruefung/stufe-1.md`), Recherche |
@@ -55,16 +56,20 @@ npm run modell
    - Bei einem Verstoß gegen die Regeln bricht es mit einer Meldung ab.
 4. Nur nach einem Wechsel der three.js-Version: `npm run importmap`. Das schreibt die Import-Map mit SRI-Prüfsummen in `app/index.html`.
 
-## Modell erneuern
+## Veröffentlichen
 
-Die App lädt das Modell nicht aus `app/models/`, sondern als **Asset des Artefakts**: claude.ai liefert `.glb`-Dateien nur so aus. Nach jedem neuen `npm run modell`:
+Das Artefakt ist **eine einzige Datei**. Grund: Auf dem iPhone (Safari) liefert claude.ai außer der Seite selbst keine eigene Datei aus, alles Weitere antwortet mit 403. Darum stecken Code, Inhalte und Modell in der Seite.
 
-1. `app/models/knochen.glb` als Asset zum Artefakt hochladen (`upload_asset`).
-2. In `app/js/modell.js` eintragen:
-   - `url`: die Adresse, die das Hochladen meldet (`/_blob/…`).
-   - `sha256`: die Prüfsumme der Datei, zum Beispiel aus `sha256sum app/models/knochen.glb`.
-3. `npm test` laufen lassen. `test-js/modell.test.mjs` prüft, ob `sha256` zur Datei passt.
-4. Erst dann veröffentlichen.
+```
+npm run einzeldatei
+```
+
+1. Das schreibt `dist/index.html`:
+   - der Code aus `app/js/`, mit esbuild zu einem Modul gebündelt;
+   - `app/data/strukturen.json` und `app/models/knochen.glb` eingebettet.
+   - three.js und die Schrift kommen weiter von ihren CDNs.
+2. Der Bau bricht ab, wenn die Seite über **16 MiB** käme oder noch auf eigene Dateien zeigt.
+3. `dist/index.html` als **einzige Datei** des Artefakts veröffentlichen. Die übrigen Dateien dabei entfernen (`publish_files` im Modus `replace`).
 
 ## Testen
 
@@ -73,6 +78,8 @@ Die App lädt das Modell nicht aus `app/models/`, sondern als **Asset des Artefa
 npm test
 npm run e2e
 ```
+
+`e2e/einzeldatei.test.mjs` prüft die Einzeldatei so, wie das iPhone sie bekommt: Jede weitere eigene Datei antwortet mit 403.
 
 ## Punkte prüfen
 
