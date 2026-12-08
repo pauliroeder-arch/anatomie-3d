@@ -1,0 +1,98 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { fettTeile } from "../app/js/text.js";
+import { karteModell, fehlerZeile } from "../app/js/karte.js";
+
+const FEMUR = {
+  id: "femur-r", typ: "knochen", latein: "Femur", deutsch: "Oberschenkelknochen",
+  kern: [
+    "**Gelenke:** Hüftgelenk (mit Os coxae); Kniegelenk (mit Tibia, Patella)",
+    "**CCD-Winkel** (Hals zu Schaft): Erwachsene ca. **125°**",
+    "**Antetorsionswinkel**: Erwachsene ca. **12°**",
+  ],
+  mehr: ["Femurkondylen: unten flach, hinten rund"],
+  listen: [{ titel: "Knochenpunkte", ids: ["trochanter-major", "ungeprueft", "linea-aspera"] }],
+  hinweis: "", im_skript: true,
+};
+const TROCHANTER = {
+  id: "trochanter-major", typ: "punkt", latein: "Trochanter major", deutsch: "Großer Rollhügel",
+  knochen: ["femur-r"], form: "punkt", anker: [[-0.14545, 0.84319, -0.01447]],
+  kern: ["**U:** Quadriceps: Vastus lateralis", "**A:** Gluteus medius, Gluteus minimus, Piriformis", "**Tastbar:** ja", "**Knochen:** Femur"],
+  mehr: [], listen: [], hinweis: "", im_skript: true,
+};
+const LINEA = {
+  id: "linea-aspera", typ: "punkt", latein: "Linea aspera", deutsch: "",
+  knochen: ["femur-r"], form: "linie", anker: [[0, 0.6, 0.02]],
+  kern: ["**U:** Vastus medialis", "**Knochen:** Femur"],
+  mehr: [], listen: [], hinweis: "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.", im_skript: true,
+};
+const L3 = {
+  id: "vertebra-l3", typ: "knochen", latein: "Vertebra lumbalis III", deutsch: "3. Lendenwirbel",
+  kern: ["nicht im Skript"], mehr: ["**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis II)"],
+  listen: [], hinweis: "", im_skript: false,
+};
+const NACH_ID = new Map([FEMUR, TROCHANTER, LINEA, L3].map((struktur) => [struktur.id, struktur]));
+
+test("fettTeile: **…** wird fett, der Rest bleibt normal", () => {
+  assert.deepEqual(fettTeile("**A:** Gluteus medius"), [{ text: "A:", fett: true }, { text: " Gluteus medius", fett: false }]);
+  assert.deepEqual(fettTeile("ca. **125°** (Coxa norma)"), [
+    { text: "ca. ", fett: false }, { text: "125°", fett: true }, { text: " (Coxa norma)", fett: false },
+  ]);
+  assert.deepEqual(fettTeile("ohne Auszeichnung"), [{ text: "ohne Auszeichnung", fett: false }]);
+  assert.deepEqual(fettTeile("offen ** bleibt"), [{ text: "offen ** bleibt", fett: false }]);
+  assert.deepEqual(fettTeile(""), []);
+});
+
+test("fehlerZeile: ID und Platz für die Beschreibung", () => {
+  assert.equal(fehlerZeile("trochanter-major"), "Fehler bei trochanter-major: ");
+});
+
+test("Karte eines Punkts: Titel Latein, Deutsch darunter, höchstens 3 Kernzeilen, Knochen als Link", () => {
+  const karte = karteModell(TROCHANTER, NACH_ID);
+  assert.equal(karte.titel, "Trochanter major");
+  assert.equal(karte.untertitel, "Großer Rollhügel");
+  assert.equal(karte.kern.length, 3);
+  assert.deepEqual(karte.kern[0], [{ text: "U:", fett: true }, { text: " Quadriceps: Vastus lateralis", fett: false }]);
+  assert.ok(!karte.kern.flat().some((teil) => teil.text.includes("Knochen")), "Knochen-Zeile ist ein Link, keine Kernzeile");
+  assert.deepEqual(karte.listen[0], {
+    titel: "Knochen", offen: true, eintraege: [{ id: "femur-r", text: "Femur", deutsch: "Oberschenkelknochen" }],
+  });
+  assert.equal(karte.hinweis, "");
+  assert.equal(karte.fehlerZeile, "Fehler bei trochanter-major: ");
+});
+
+test("Karte: mehr als 3 Kernzeilen rutschen nach „mehr“", () => {
+  const voll = { ...TROCHANTER, kern: ["**1:** a", "**2:** b", "**3:** c", "**4:** d", "**Knochen:** Femur"], mehr: ["e"] };
+  const karte = karteModell(voll, NACH_ID);
+  assert.equal(karte.kern.length, 3);
+  assert.deepEqual(karte.mehr, [[{ text: "4:", fett: true }, { text: " d", fett: false }], [{ text: "e", fett: false }]]);
+});
+
+test("Karte einer Linie: Hinweis zur Ausdehnung, Untertitel leer ohne deutschen Namen", () => {
+  const karte = karteModell(LINEA, NACH_ID);
+  assert.equal(karte.untertitel, "");
+  assert.equal(karte.hinweis, "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.");
+});
+
+test("Karte eines Knochens ohne im_skript: Hinweis „nicht im Skript“", () => {
+  const karte = karteModell(L3, NACH_ID);
+  assert.equal(karte.titel, "Vertebra lumbalis III");
+  assert.equal(karte.hinweis, "nicht im Skript");
+  assert.deepEqual(karte.kern, []);
+  assert.equal(karte.mehr.length, 1);
+});
+
+test("Liste „Knochenpunkte“ enthält nur IDs, die in nachId vorkommen, Latein zuerst", () => {
+  const karte = karteModell(FEMUR, NACH_ID);
+  assert.deepEqual(karte.listen, [
+    {
+      titel: "Knochenpunkte", offen: false,
+      eintraege: [
+        { id: "trochanter-major", text: "Trochanter major", deutsch: "Großer Rollhügel" },
+        { id: "linea-aspera", text: "Linea aspera", deutsch: "" },
+      ],
+    },
+  ]);
+  const ohne = karteModell(FEMUR, new Map([["femur-r", FEMUR]]));
+  assert.deepEqual(ohne.listen, [], "leere Listen fallen weg");
+});

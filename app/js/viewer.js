@@ -118,6 +118,7 @@ class Viewer {
       netz.userData.id = knoten.name;
       this.objekte.set(knoten.name, netz);
     }
+    this.modell = modell;
     this.szene.add(modell);
     this.szene.updateMatrixWorld(true);
     this.box = new THREE.Box3().setFromObject(modell);
@@ -162,10 +163,14 @@ class Viewer {
     this.zeichneBald();
   }
 
+  /** Zeichenfläche und Bildwinkel an die Größe des Containers anpassen (nur wenn sie sich geändert hat). */
   groesse() {
     const breite = this.container.clientWidth;
     const hoehe = this.container.clientHeight;
     if (!breite || !hoehe) return;
+    const pixel = this.renderer.getPixelRatio();
+    const flaeche = this.renderer.domElement;
+    if (flaeche.width === Math.floor(breite * pixel) && flaeche.height === Math.floor(hoehe * pixel) && this.kamera.aspect === breite / hoehe) return;
     this.renderer.setSize(breite, hoehe, false);
     this.kamera.aspect = breite / hoehe;
     this.kamera.updateProjectionMatrix();
@@ -259,6 +264,7 @@ class Viewer {
       this.markerPunkte = new THREE.Points(geometrie, this.markerMaterial);
       this.markerPunkte.frustumCulled = false;
       this.markerPunkte.renderOrder = 1;
+      this.markerPunkte.visible = this.modell.visible;
       this.szene.add(this.markerPunkte);
     }
     this.zeichneBald();
@@ -266,6 +272,7 @@ class Viewer {
 
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
   fliegeZu({ mitte, radius }) {
+    this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
     const ziel = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
     const halbV = THREE.MathUtils.degToRad(this.kamera.fov / 2);
     const halb = Math.min(halbV, Math.atan(Math.tan(halbV) * this.kamera.aspect));
@@ -289,8 +296,9 @@ class Viewer {
     this.zeichneBald();
   }
 
-  /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst. */
+  /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst; ausgeblendete Knochen zählen nicht. */
   strahl(x, y) {
+    if (!this.modell.visible) return [];
     const rahmen = this.renderer.domElement.getBoundingClientRect();
     const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
     this.kamera.updateMatrixWorld();
@@ -334,6 +342,32 @@ class Viewer {
       this.#schwerpunkte.set(id, summe.divideScalar(lage.count).applyMatrix4(netz.matrixWorld));
     }
     return this.#schwerpunkte.get(id).clone();
+  }
+
+  /** Ebene Knochen ein- oder ausblenden; ausgeblendet sind auch Marker und Namensschild weg und nichts ist antippbar. */
+  zeigeKnochen(an) {
+    this.modell.visible = Boolean(an);
+    if (this.markerPunkte) this.markerPunkte.visible = this.modell.visible;
+    this.zeichneBald();
+  }
+
+  /** Kamera als reines JSON (für den Zustand beim Neustart). */
+  kameraZustand() {
+    return { position: this.kamera.position.toArray(), ziel: this.steuerung.target.toArray() };
+  }
+
+  /** Stellt eine Kamera aus kameraZustand() wieder her; Unbrauchbares wird ignoriert. */
+  setzeKameraZustand(zustand) {
+    const gut = (werte) => Array.isArray(werte) && werte.length === 3 && werte.every(Number.isFinite);
+    if (!gut(zustand?.position) || !gut(zustand?.ziel)) return false;
+    this.#flug = null;
+    this.steuerung.target.fromArray(zustand.ziel);
+    this.kamera.position.fromArray(zustand.position);
+    this.steuerung.enableDamping = false;
+    this.steuerung.update();
+    this.steuerung.enableDamping = true;
+    this.zeichneBald();
+    return true;
   }
 
   /** Durchsicht aller Knochen, 0 (undurchsichtig) bis 0,8. */
@@ -384,6 +418,7 @@ class Viewer {
 
   /** Nächster Marker höchstens 22 px vom Tipp, der nicht hinter einem Knochen liegt. */
   #markerBei(x, y) {
+    if (!this.modell.visible) return null;
     let gefunden = null;
     let naechster = MARKER_FANG;
     for (const marker of this.marker) {
@@ -475,6 +510,7 @@ class Viewer {
   #setzeSchild() {
     if (!this.#schildAnker) return;
     const p = this.bildschirmPosition(this.#schildAnker);
+    p.sichtbar &&= this.modell.visible;
     this.schildEbene.style.visibility = p.sichtbar ? "" : "hidden";
     if (!p.sichtbar) return;
     const rahmen = this.container.getBoundingClientRect();

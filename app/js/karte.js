@@ -1,0 +1,176 @@
+// Infokarte: Daten → Kartenmodell (rein) und Kartenmodell → DOM (nur textContent).
+import { fettTeile } from "./text.js";
+
+const KERN_MAX = 3;
+const KNOCHEN_ZEILE = /^\*\*Knochen:\*\*/;
+const NICHT_IM_SKRIPT = "nicht im Skript";
+
+/** Zeile für „Fehler melden“: ID und Platz für die Beschreibung. */
+export function fehlerZeile(id) {
+  return `Fehler bei ${id}: `;
+}
+
+/** Kartenmodell einer Struktur. nachId: Map aller freigegebenen Strukturen (nur sie erscheinen in Listen).
+ *  Die Zeile „**Knochen:** …“ wird zur Liste „Knochen“ (offen sichtbar) und zählt nicht zu den 3 Kernzeilen. */
+export function karteModell(struktur, nachId) {
+  const eintrag = (id) => {
+    const ziel = nachId.get(id);
+    return ziel ? { id, text: ziel.latein, deutsch: ziel.deutsch ?? "" } : null;
+  };
+  const zeilen = (struktur.kern ?? []).filter((zeile) => !KNOCHEN_ZEILE.test(zeile) && zeile !== NICHT_IM_SKRIPT);
+  const listen = [];
+  if (struktur.typ !== "knochen" && struktur.knochen?.length) {
+    const eintraege = struktur.knochen.map(eintrag).filter(Boolean);
+    if (eintraege.length) listen.push({ titel: "Knochen", offen: true, eintraege });
+  }
+  for (const liste of struktur.listen ?? []) {
+    const eintraege = liste.ids.filter((id) => id !== struktur.id).map(eintrag).filter(Boolean);
+    if (eintraege.length) listen.push({ titel: liste.titel, offen: false, eintraege });
+  }
+  const hinweise = [struktur.hinweis, struktur.im_skript === false ? NICHT_IM_SKRIPT : ""].filter(Boolean);
+  return {
+    titel: struktur.latein,
+    untertitel: struktur.deutsch ?? "",
+    kern: zeilen.slice(0, KERN_MAX).map(fettTeile),
+    mehr: [...zeilen.slice(KERN_MAX), ...(struktur.mehr ?? [])].map(fettTeile),
+    listen,
+    hinweis: hinweise.join(" "),
+    fehlerZeile: fehlerZeile(struktur.id),
+  };
+}
+
+/** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen(). */
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen }) {
+  const dokument = element.ownerDocument;
+  const neu = (tag, klasse, text) => {
+    const knoten = dokument.createElement(tag);
+    if (klasse) knoten.className = klasse;
+    if (text !== undefined) knoten.textContent = text;
+    return knoten;
+  };
+  const zeile = (teile, tag = "li") => {
+    const knoten = neu(tag);
+    for (const teil of teile) knoten.append(teil.fett ? neu("strong", "", teil.text) : dokument.createTextNode(teil.text));
+    return knoten;
+  };
+  const liste = ({ titel, eintraege, offen }) => {
+    const block = neu("section", offen ? "liste offen" : "liste");
+    block.append(neu("h3", "", titel));
+    const ul = neu("ul");
+    for (const { id, text, deutsch } of eintraege) {
+      const knopf = neu("button", "eintrag");
+      knopf.type = "button";
+      const latein = neu("strong", "", text);
+      latein.lang = "la";
+      knopf.append(latein);
+      if (deutsch) knopf.append(neu("span", "", deutsch));
+      knopf.addEventListener("click", () => {
+        beiAuswahl(id);
+        element.querySelector("h2")?.focus();
+      });
+      const li = neu("li");
+      li.append(knopf);
+      ul.append(li);
+    }
+    block.append(ul);
+    return block;
+  };
+
+  element.replaceChildren();
+  element.hidden = !modell;
+  if (!modell) return;
+
+  const kopf = neu("header", "karte-kopf");
+  const titel = neu("h2", "", modell.titel);
+  titel.lang = "la";
+  titel.tabIndex = -1;
+  const schliessen = neu("button", "schliessen");
+  schliessen.type = "button";
+  schliessen.setAttribute("aria-label", "Karte schließen");
+  schliessen.append(kreuz(dokument));
+  schliessen.addEventListener("click", () => beiSchliessen());
+  kopf.append(titel, schliessen);
+  if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
+  element.append(kopf);
+
+  if (modell.kern.length) {
+    const kern = neu("ul", "kern");
+    kern.append(...modell.kern.map((teile) => zeile(teile)));
+    element.append(kern);
+  }
+  if (modell.hinweis) element.append(neu("p", "karte-hinweis", modell.hinweis));
+  for (const offen of modell.listen.filter((l) => l.offen)) element.append(liste(offen));
+
+  const zu = modell.listen.filter((l) => !l.offen);
+  if (modell.mehr.length || zu.length) {
+    const knopf = neu("button", "mehr-knopf", "mehr");
+    knopf.type = "button";
+    knopf.setAttribute("aria-expanded", "false");
+    knopf.setAttribute("aria-controls", "karte-mehr");
+    const inhalt = neu("div", "mehr");
+    inhalt.id = "karte-mehr";
+    inhalt.hidden = true;
+    if (modell.mehr.length) {
+      const ul = neu("ul", "mehr-zeilen");
+      ul.append(...modell.mehr.map((teile) => zeile(teile)));
+      inhalt.append(ul);
+    }
+    inhalt.append(...zu.map(liste));
+    knopf.addEventListener("click", () => {
+      const auf = knopf.getAttribute("aria-expanded") !== "true";
+      knopf.setAttribute("aria-expanded", String(auf));
+      inhalt.hidden = !auf;
+    });
+    element.append(knopf, inhalt);
+  }
+
+  // Fehler melden: Zeile kopieren; verweigert die Zwischenablage, steht sie markiert zum Kopieren da.
+  const fuss = neu("footer", "karte-fuss");
+  const melden = neu("button", "melden", "Fehler melden");
+  melden.type = "button";
+  const status = neu("p", "melde-status");
+  status.setAttribute("role", "status");
+  const feld = neu("textarea");
+  feld.id = "fehlerzeile";
+  feld.readOnly = true;
+  feld.rows = 2;
+  feld.hidden = true;
+  feld.setAttribute("aria-label", "Zeile zum Kopieren");
+  const zeigeFeld = () => {
+    status.textContent = "Kopieren und im Chat einfügen.";
+    feld.value = modell.fehlerZeile;
+    feld.hidden = false;
+    feld.focus();
+    feld.select();
+  };
+  melden.addEventListener("click", () => {
+    let versuch;
+    try {
+      versuch = dokument.defaultView.navigator.clipboard.writeText(modell.fehlerZeile);
+    } catch (fehler) {
+      versuch = Promise.reject(fehler);
+    }
+    Promise.resolve(versuch).then(() => {
+      feld.hidden = true;
+      status.textContent = "Kopiert. Im Chat einfügen und dazuschreiben, was falsch ist.";
+    }, zeigeFeld);
+  });
+  fuss.append(melden, status, feld);
+  element.append(fuss);
+}
+
+function kreuz(dokument) {
+  const SVG = "http://www.w3.org/2000/svg";
+  const symbol = dokument.createElementNS(SVG, "svg");
+  symbol.setAttribute("viewBox", "0 0 16 16");
+  symbol.setAttribute("width", "16");
+  symbol.setAttribute("height", "16");
+  symbol.setAttribute("aria-hidden", "true");
+  const linie = dokument.createElementNS(SVG, "path");
+  linie.setAttribute("d", "M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5");
+  linie.setAttribute("stroke", "currentColor");
+  linie.setAttribute("stroke-width", "1.8");
+  linie.setAttribute("stroke-linecap", "round");
+  symbol.append(linie);
+  return symbol;
+}

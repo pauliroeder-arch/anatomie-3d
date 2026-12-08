@@ -14,3 +14,19 @@ export function normalisiere(text) {
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
+
+/** „**A:** Gluteus medius“ → [{text: "A:", fett: true}, {text: " Gluteus medius", fett: false}].
+ *  Ein Stern-Paar ohne Gegenstück bleibt als Text stehen; leere Teile fallen weg. */
+export function fettTeile(text) {
+  const teile = [];
+  const quelle = String(text ?? "");
+  const muster = /\*\*(.+?)\*\*/g;
+  let rest = 0;
+  for (const treffer of quelle.matchAll(muster)) {
+    if (treffer.index > rest) teile.push({ text: quelle.slice(rest, treffer.index), fett: false });
+    teile.push({ text: treffer[1], fett: true });
+    rest = treffer.index + treffer[0].length;
+  }
+  if (rest < quelle.length) teile.push({ text: quelle.slice(rest), fett: false });
+  return teile;
+}

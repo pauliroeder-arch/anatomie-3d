@@ -36,14 +36,20 @@ body {
   color: var(--tinte);
   font: 400 1rem/1.5 var(--schrift);
   display: grid;
-  grid-template: "spalte" auto "buehne" minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template: "kopf" auto "hinweis" auto "buehne" minmax(0, 1fr) "karte" auto / minmax(0, 1fr);
   overflow: hidden;
 }
 [hidden] { display: none !important; }
-.spalte { grid-area: spalte; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
-.kopf { display: grid; gap: .375rem; padding: .5rem .75rem .625rem; border-bottom: 1px solid var(--linie); }
+.spalte { display: contents; }
+.kopf { grid-area: kopf; display: grid; gap: .25rem; padding: .25rem .75rem .625rem; border-bottom: 1px solid var(--linie); }
+.titelzeile { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 h1 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
 h1 span { font-weight: 400; color: var(--leise); }
+.leise-knopf {
+  flex: none; margin-right: -.5rem; padding: 0 .5rem; color: var(--blau); background: transparent; border-color: transparent;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.leise-knopf:hover { border-color: transparent; text-decoration-thickness: 2px; }
 .suche { margin: 0; position: relative; }
 .vorschlaege {
   position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
@@ -64,7 +70,61 @@ h1 span { font-weight: 400; color: var(--leise); }
   background: var(--bg); border: 1px solid var(--linie); border-radius: 8px;
 }
 .suche input::placeholder { color: var(--leise); }
-.hinweis { margin: 0; padding: .5rem .75rem; color: var(--leise); font-size: .9rem; }
+.hinweis { grid-area: hinweis; margin: 0; padding: .5rem .75rem; color: var(--leise); font-size: .9rem; }
+.karte {
+  grid-area: karte; position: relative; z-index: 2; max-height: 50vh; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain;
+  padding: .75rem .75rem 1rem; background: var(--bg); border-top: 1px solid var(--linie); box-shadow: 0 -6px 18px rgb(0 0 0 / .08);
+}
+.karte-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; }
+.karte h2 { grid-column: 1; margin: .2rem 0 0; font-size: 1.5rem; font-weight: 600; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+.karte h2:focus { outline: none; }
+.karte .untertitel { grid-column: 1; margin: .2rem 0 0; color: var(--leise); }
+.schliessen { grid-column: 2; grid-row: 1 / span 2; width: 44px; padding: 0; display: grid; place-items: center; }
+.kern { margin: .75rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.karte strong { font-weight: 600; }
+.karte-hinweis { margin: .75rem 0 0; color: var(--leise); font-size: .9rem; font-style: italic; }
+.liste { margin-top: .75rem; }
+.liste h3 { margin: 0 0 .3rem; font-size: .875rem; font-weight: 400; color: var(--leise); }
+.liste ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .375rem; }
+.eintrag { display: grid; justify-items: start; padding: .3rem .75rem; line-height: 1.25; text-align: left; color: var(--blau); }
+.eintrag span { color: var(--leise); font-size: .8125rem; }
+.mehr-knopf { margin-top: .75rem; padding: 0 .9rem 0 .7rem; }
+.mehr-knopf::before { content: "▸"; display: inline-block; margin-right: .45rem; transition: transform .15s; }
+.mehr-knopf[aria-expanded="true"]::before { transform: rotate(90deg); }
+.mehr-zeilen { margin: .6rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; font-size: .95rem; }
+.karte-fuss { margin-top: 1rem; padding-top: .5rem; border-top: 1px solid var(--linie); display: grid; gap: .4rem; justify-items: start; }
+.melden { padding: 0 .5rem; margin-left: -.5rem; color: var(--leise); background: transparent; border-color: transparent; }
+.melden:hover { border-color: var(--linie); }
+.melde-status { margin: 0; font-size: .875rem; color: var(--leise); }
+.melde-status:empty { display: none; }
+#fehlerzeile {
+  width: 100%; padding: .5rem .6rem; font: inherit; font-size: 16px; color: var(--tinte); resize: none;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 8px;
+}
+.ebenen { position: absolute; top: .75rem; right: .75rem; z-index: 3; display: grid; justify-items: end; gap: .5rem; }
+.ebenen > button { background: var(--bg); box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
+.ebenen > button::after { content: "▾"; display: inline-block; margin-left: .45rem; transition: transform .15s; }
+.ebenen > button[aria-expanded="true"]::after { transform: rotate(180deg); }
+.ebenen-feld {
+  width: min(17rem, calc(100vw - 1.5rem)); padding: .375rem .875rem .625rem; display: grid;
+  background: var(--bg); border: 1px solid var(--linie); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .14);
+}
+.ebenen-feld label, .regler-titel { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; }
+.regler-titel { min-height: 0; padding-top: .375rem; }
+.regler-titel output { color: var(--leise); font-variant-numeric: tabular-nums; }
+.ebenen-feld input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--blau); }
+.ebenen-feld input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--blau); }
+.quellen {
+  width: min(36rem, calc(100vw - 1.5rem)); max-height: min(85vh, 46rem); padding: .75rem 1.25rem 1.25rem;
+  color: var(--tinte); background: var(--bg); border: 1px solid var(--linie); border-radius: 10px;
+}
+.quellen::backdrop { background: rgb(0 0 0 / .45); }
+.quellen-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; align-items: start; }
+.quellen h2 { margin: .45rem 0 0; font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+.quellen h3 { margin: 1.1rem 0 .25rem; font-size: 1rem; font-weight: 600; }
+.quellen p { margin: 0 0 .5rem; }
+.quellen a { color: var(--blau); text-underline-offset: 2px; }
+.quellen-liste { margin: .25rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
 .buehne { grid-area: buehne; position: relative; min-height: 0; min-width: 0; }
 .ansicht { position: absolute; inset: 0; }
 .ansicht canvas { display: block; width: 100%; height: 100%; }
@@ -96,10 +156,12 @@ button:hover { border-color: var(--leise); }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 720px) {
   body { grid-template: "buehne spalte" minmax(0, 1fr) / minmax(0, 1fr) 360px; }
-  .spalte { border-left: 1px solid var(--linie); }
-  .kopf { gap: .75rem; padding: 1.25rem 1.25rem 1rem; }
+  .spalte { grid-area: spalte; display: flex; flex-direction: column; min-height: 0; min-width: 0; border-left: 1px solid var(--linie); }
+  .kopf { gap: .5rem; padding: .75rem 1.25rem 1rem; }
   h1 { font-size: 1.2rem; }
   .hinweis { padding: .75rem 1.25rem; }
+  .karte { flex: 1 1 auto; min-height: 0; max-height: none; padding: 1.25rem; border-top: 0; box-shadow: none; }
+  .karte h2 { font-size: 1.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -128,7 +190,10 @@ button:hover { border-color: var(--leise); }
 <body>
 <aside id="spalte" class="spalte">
   <header class="kopf">
-    <h1>Lernatlas <span>untere Extremität</span></h1>
+    <div class="titelzeile">
+      <h1>Lernatlas <span>untere Extremität</span></h1>
+      <button type="button" id="quellen-knopf" class="leise-knopf">Quellen</button>
+    </div>
     <form id="suchform" class="suche" role="search">
       <label for="suche" class="nur-vorlesen">Struktur suchen</label>
       <input id="suche" type="search" placeholder="Suchen: Latein oder Deutsch" autocomplete="off" spellcheck="false" enterkeyhint="search"
@@ -142,10 +207,34 @@ button:hover { border-color: var(--leise); }
 <main id="buehne" class="buehne">
   <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen: Becken, Lendenwirbelsäule und rechtes Bein"></div>
   <p id="lage" class="lage" role="status" aria-live="polite">Modell wird geladen …</p>
+  <div class="ebenen" id="ebenen" hidden>
+    <button type="button" id="ebenen-knopf" aria-expanded="false" aria-controls="ebenen-feld">Ebenen</button>
+    <div id="ebenen-feld" class="ebenen-feld" hidden>
+      <label><span>Knochen</span><input type="checkbox" role="switch" id="ebene-knochen" checked></label>
+      <div class="regler-titel"><span id="durchsicht-titel">Durchsichtigkeit</span><output id="durchsicht-wert" for="durchsicht">0 %</output></div>
+      <input type="range" id="durchsicht" min="0" max="80" step="5" value="0" aria-labelledby="durchsicht-titel">
+    </div>
+  </div>
   <div id="fehler" class="fehler" role="alert" hidden>
     <p>Das Modell konnte nicht geladen werden.</p>
     <button type="button" id="neu-laden">Neu laden</button>
   </div>
 </main>
+<dialog id="quellen" class="quellen" aria-labelledby="quellen-titel">
+  <div class="quellen-kopf">
+    <h2 id="quellen-titel">Quellen &amp; Lizenzen</h2>
+    <button type="button" id="quellen-zu" class="schliessen" aria-label="Schließen">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <h3>3D-Modell</h3>
+  <p>Die Knochen stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
+  <p>Die Modelldatei dieser App ist daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und rechtem Bein, geglättet, Zahlenformate verkleinert) und steht ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
+  <h3>Programm</h3>
+  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Der Code der App steht unter der MIT-Lizenz.</p>
+  <h3>Inhalte</h3>
+  <p>Die Karten zeigen Stichpunkte aus der eigenen Zusammenfassung der Unterrichtsskripte, keine Skripttexte im Wortlaut und keine Abbildungen. Deutsche Namen stehen nur mit Quelle da.</p>
+  <ul id="quellen-liste" class="quellen-liste"></ul>
+</dialog>
 </body>
 </html>

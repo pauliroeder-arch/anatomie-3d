@@ -346,6 +346,9 @@ test("Tippfehler-Suche", { timeout: 90_000 }, async (t) => {
   const schild = seite.locator(".schild");
   await schild.waitFor({ state: "visible", timeout: 2000 });
   assert.match(await schild.innerText(), /^Trochanter major/);
+  const titel = seite.locator("#karte h2");
+  assert.equal(await titel.innerText(), "Trochanter major");
+  assert.equal(await titel.getAttribute("lang"), "la");
 });
 
 test("Suchfeld: Combobox mit Pfeiltasten, Enter und Escape", { timeout: 90_000 }, async (t) => {
@@ -396,4 +399,242 @@ test("Vorschlag: Latein fett, Deutsch klein, Seite bei gleichen Namen; Klick wä
   await feld.fill("kahnbein");
   await optionen.first().click();
   assert.equal(await auswahl(seite), "os-naviculare-r");
+});
+
+// ---- Infokarte, Fehler melden, Ebenen, Quellen, Zustand ----
+
+const LANG = {
+  id: "probe-lang", typ: "punkt", ebene: "knochen", latein: "Probe longa", deutsch: "Probestelle lang", region: "Femur",
+  knochen: ["femur-r"], form: "linie", anker: [[-0.14545, 0.84319, -0.01447]], radius: 0.01,
+  kern: ["**U:** eins", "**A:** zwei", "**Tastbar:** ja", "**Knochen:** Femur"],
+  mehr: Array.from({ length: 30 }, (_, i) => `Zeile ${i + 1} mit etwas mehr Text, damit die Karte lang wird.`),
+  listen: [], hinweis: "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+  quellen: ["zusammenfassung"], suchbegriffe: [], im_skript: true,
+};
+
+/** Die echten Inhalte plus Testpunkte. */
+const mitPunkten = (...punkte) => async (route) => {
+  const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
+  daten.strukturen.push(...punkte);
+  await route.fulfill({ json: daten });
+};
+
+test("Karte: Latein, Deutsch, Kernzeilen, Knochen-Link, mehr, Schließen und Escape", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { vorher: (s) => s.route("**/data/strukturen.json", mitPunkten(TROCHANTER)) });
+  await bereit(seite);
+  const karte = seite.locator("#karte");
+  assert.equal(await karte.isVisible(), false, "ohne Auswahl keine Karte");
+
+  const p = await position(seite, "femur-r");
+  await seite.mouse.click(p.x, p.y);
+  await karte.waitFor({ state: "visible", timeout: 2000 });
+  assert.equal(await karte.locator("h2[lang=la]").innerText(), "Femur");
+  assert.equal(await karte.locator(".untertitel").innerText(), "Oberschenkelknochen");
+  const kern = karte.locator(".kern li");
+  assert.equal(await kern.count(), 3);
+  assert.equal(await kern.first().locator("strong").first().innerText(), "Gelenke:");
+
+  const mehr = karte.getByRole("button", { name: "mehr" });
+  assert.equal(await mehr.getAttribute("aria-expanded"), "false");
+  assert.equal(await karte.getByText("Femurkondylen", { exact: false }).isVisible(), false);
+  await mehr.click();
+  assert.equal(await mehr.getAttribute("aria-expanded"), "true");
+  assert.equal(await karte.getByText("Femurkondylen", { exact: false }).isVisible(), true);
+
+  await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
+  assert.equal(await karte.locator("h2").innerText(), "Trochanter major");
+  assert.equal(await karte.locator(".kern li").count(), 3, "Knochen-Zeile zählt nicht zu den Kernzeilen");
+  const link = karte.getByRole("button", { name: /^Femur/ });
+  await link.click();
+  assert.equal(await auswahl(seite), "femur-r");
+  assert.equal(await karte.locator("h2").innerText(), "Femur");
+
+  const schliessen = karte.getByRole("button", { name: "Karte schließen" });
+  const box = await schliessen.boundingBox();
+  assert.ok(box.width >= 44 && box.height >= 44, `Schließen-Knopf ${box.width} × ${box.height}`);
+  await schliessen.click();
+  assert.equal(await karte.isVisible(), false);
+  assert.equal(await auswahl(seite), null);
+
+  await seite.evaluate(() => window.__atlas.waehle("tibia-r"));
+  await karte.waitFor({ state: "visible", timeout: 2000 });
+  await seite.keyboard.press("Escape");
+  assert.equal(await karte.isVisible(), false, "Escape schließt die Karte");
+  assert.equal(await auswahl(seite), null);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Fehler melden: Zeile in die Zwischenablage", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, {
+    vorher: async (s) => {
+      await s.route("**/data/strukturen.json", mitPunkten(TROCHANTER));
+      await s.addInitScript(() => {
+        Object.defineProperty(navigator, "clipboard", {
+          value: { writeText: (text) => ((window.__kopiert = text), Promise.resolve()) },
+        });
+      });
+    },
+  });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
+  await seite.locator("#karte").getByRole("button", { name: "Fehler melden" }).click();
+  assert.equal(await seite.evaluate(() => window.__kopiert), "Fehler bei trochanter-major: ");
+  assert.match(await seite.locator("#karte [role=status]").innerText(), /Kopiert/);
+  assert.equal(await seite.locator("#fehlerzeile").isVisible(), false);
+});
+
+test("Zwischenablage verweigert: Zeile erscheint markiert zum Kopieren", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, {
+    vorher: async (s) => {
+      await s.route("**/data/strukturen.json", mitPunkten(TROCHANTER));
+      await s.addInitScript(() => {
+        Object.defineProperty(navigator, "clipboard", {
+          value: { writeText: () => Promise.reject(new DOMException("verweigert", "NotAllowedError")) },
+        });
+      });
+    },
+  });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
+  await seite.locator("#karte").getByRole("button", { name: "Fehler melden" }).click();
+  const feld = seite.locator("#fehlerzeile");
+  await feld.waitFor({ state: "visible", timeout: 2000 });
+  assert.match(await feld.inputValue(), /^Fehler bei trochanter-major/);
+  const markiert = await feld.evaluate((f) => [f.selectionStart, f.selectionEnd, f.value.length, document.activeElement === f]);
+  assert.deepEqual(markiert, [0, markiert[2], markiert[2], true]);
+  assert.equal(await seite.getByText("Kopieren und im Chat einfügen.").isVisible(), true);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("localStorage wirft: App lädt, Suche funktioniert", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, {
+    vorher: (s) =>
+      s.addInitScript(() => {
+        Object.defineProperty(window, "localStorage", {
+          get() {
+            throw new DOMException("gesperrt", "SecurityError");
+          },
+        });
+      }),
+  });
+  await bereit(seite);
+  await seite.locator("#suche").fill("femur");
+  await seite.locator("#vorschlaege [role=option]").first().waitFor({ state: "visible", timeout: 2000 });
+  await seite.locator("#suche").press("Enter");
+  assert.equal(await auswahl(seite), "femur-r");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Karte auf dem Handy: unten, höchstens halbe Höhe, nur eine Karte", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, {
+    breite: 390,
+    hoehe: 844,
+    vorher: (s) => s.route("**/data/strukturen.json", mitPunkten(TROCHANTER, LANG)),
+  });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("probe-lang"));
+  const karte = seite.locator("#karte");
+  await karte.waitFor({ state: "visible", timeout: 2000 });
+  await karte.getByRole("button", { name: "mehr" }).click();
+  const box = await karte.boundingBox();
+  assert.ok(box.height <= 844 * 0.5 + 0.5, `Karte ${box.height} px hoch`);
+  assert.ok(Math.abs(box.y + box.height - 844) <= 1, "Karte liegt unten");
+  const ansicht = await seite.locator("#ansicht").boundingBox();
+  assert.ok(ansicht.y + ansicht.height <= box.y + 1, "Modell liegt über der Karte");
+  assert.ok(await karte.evaluate((k) => k.scrollHeight > k.clientHeight), "lange Karte scrollt in sich");
+  await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
+  await seite.evaluate(() => window.__atlas.waehle("tibia-r"));
+  assert.equal(await seite.locator(".karte").count(), 1);
+  assert.equal(await karte.locator("h2").innerText(), "Tibia");
+  const { scroll, sicht } = await seite.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    sicht: document.documentElement.clientWidth,
+  }));
+  assert.ok(scroll <= sicht, `scrollWidth ${scroll} > clientWidth ${sicht}`);
+});
+
+test("Quellen: Dialog mit Z-Anatomy, BodyParts3D, CC BY-SA und den Quellen der Inhalte", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await bereit(seite);
+  await seite.getByRole("button", { name: "Quellen" }).click();
+  const dialog = seite.getByRole("dialog", { name: "Quellen & Lizenzen" });
+  await dialog.waitFor({ state: "visible", timeout: 2000 });
+  const text = await dialog.innerText();
+  for (const teil of ["Z-Anatomy", "BodyParts3D", "CC BY-SA 4.0", "CC BY-SA 2.1 JP", "three.js", "MIT", "DocCheck Flexikon: Hüftgelenk"]) {
+    assert.ok(text.includes(teil), `„${teil}“ fehlt`);
+  }
+  const link = dialog.getByRole("link", { name: "DocCheck Flexikon: Hüftgelenk" });
+  assert.equal(await link.getAttribute("href"), "https://flexikon.doccheck.com/de/Hip_joint");
+  await seite.keyboard.press("Escape");
+  assert.equal(await dialog.isVisible(), false);
+});
+
+test("Ebenen: Knochen ausblenden und durchsichtig machen", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await bereit(seite);
+  const knopf = seite.getByRole("button", { name: "Ebenen" });
+  assert.equal(await knopf.getAttribute("aria-expanded"), "false");
+  await knopf.click();
+  assert.equal(await knopf.getAttribute("aria-expanded"), "true");
+  const knochen = seite.getByRole("switch", { name: "Knochen" });
+  assert.equal(await knochen.isChecked(), true);
+  const p = await position(seite, "femur-r");
+  await knochen.uncheck();
+  assert.ok((await bildAuswerten(seite)).anteil < 0.001, "Knochen sind noch zu sehen");
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), null, "ausgeblendete Knochen sind nicht antippbar");
+  await knochen.check();
+  assert.ok((await bildAuswerten(seite)).anteil > 0.02);
+
+  await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
+  assert.equal(await seite.locator("#durchsicht-wert").innerText(), "50 %");
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("femur-r").material.opacity), 0.5);
+});
+
+test("Zustand: Auswahl und Kamera als Snapshot, beim Neustart wieder da", { timeout: 120_000 }, async (t) => {
+  const erste = (await oeffne(t, {
+    vorher: (s) => s.addInitScript(() => (window.claude = { hot: { snapshot: (f) => (window.__zustand = f) } })),
+  })).seite;
+  await bereit(erste);
+  await erste.evaluate(() => window.__atlas.waehle("tibia-r", { fliegen: false }));
+  const zustand = await erste.evaluate(() => JSON.parse(JSON.stringify(window.__zustand())));
+  assert.equal(zustand.auswahl, "tibia-r");
+  assert.equal(zustand.kamera.position.length, 3);
+  assert.equal(zustand.kamera.ziel.length, 3);
+
+  const zweite = (await oeffne(t, {
+    vorher: (s) => s.addInitScript((daten) => (window.claude = { hot: { data: daten } }), zustand),
+  })).seite;
+  await bereit(zweite);
+  assert.equal(await auswahl(zweite), "tibia-r");
+  assert.equal(await zweite.locator("#karte h2").innerText(), "Tibia");
+  const kamera = await zweite.evaluate(() => window.__atlas.viewer.kamera.position.toArray());
+  kamera.forEach((wert, i) => assert.ok(Math.abs(wert - zustand.kamera.position[i]) < 1e-6, "Kamera nicht wiederhergestellt"));
+
+  const dritte = (await oeffne(t, {
+    vorher: (s) =>
+      s.addInitScript(() => (window.claude = { hot: { ready: (start) => setTimeout(() => start({ auswahl: "patella-r" }), 10) } })),
+  })).seite;
+  await bereit(dritte);
+  assert.equal(await auswahl(dritte), "patella-r");
+});
+
+test("Handy: Kameraflug rechnet mit der offenen Karte", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 390, hoehe: 844, kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("femur-r"));
+  await seite.locator("#karte").waitFor({ state: "visible", timeout: 2000 });
+  const { hoehe, feld } = await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    viewer.zeichne();
+    const netz = viewer.objekte.get("femur-r");
+    const { min, max } = netz.geometry.boundingBox;
+    const ys = [];
+    for (let i = 0; i < 8; i++) {
+      const ecke = min.clone().set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).applyMatrix4(netz.matrixWorld);
+      ys.push(viewer.bildschirmPosition(ecke).y);
+    }
+    return { hoehe: Math.max(...ys) - Math.min(...ys), feld: document.getElementById("ansicht").clientHeight };
+  });
+  assert.ok(hoehe >= feld * 0.6, `Femur nur ${Math.round(hoehe)} von ${feld} px hoch`);
 });

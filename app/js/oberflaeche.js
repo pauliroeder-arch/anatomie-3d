@@ -1,4 +1,6 @@
-// Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung und Hinweise. Texte nur per textContent.
+// Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
+import { zeigeKarte } from "./karte.js";
+
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 /** „Modell wird geladen … 1,2 von 2,7 MB“; ohne bekannte Gesamtgröße nur „… 1,2 MB“. */
@@ -14,12 +16,35 @@ export function baueOberflaeche(dokument) {
   const lage = element("lage");
   const fehler = element("fehler");
   const hinweis = element("hinweis");
+  const karte = element("karte");
+  const ebenen = element("ebenen");
+  const quellen = element("quellen");
   let gescheitert = false;
+  let schliesseKarte = () => {};
 
   lage.textContent = ladeText(0, 0);
   element("neu-laden").addEventListener("click", () => dokument.defaultView.location.reload());
   element("suchform").addEventListener("submit", (ereignis) => ereignis.preventDefault());
   const suchfeld = baueSuchfeld(dokument, element("suche"), element("vorschlaege"));
+
+  // Escape schließt die Karte, außer ein anderes Element hat die Taste schon verbraucht (Vorschlagsliste, Dialog).
+  dokument.addEventListener("keydown", (ereignis) => {
+    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || karte.hidden || quellen.open) return;
+    schliesseKarte();
+  });
+
+  const ebenenKnopf = element("ebenen-knopf");
+  const ebenenFeld = element("ebenen-feld");
+  ebenenKnopf.addEventListener("click", () => {
+    const auf = ebenenFeld.hidden;
+    ebenenFeld.hidden = !auf;
+    ebenenKnopf.setAttribute("aria-expanded", String(auf));
+  });
+
+  element("quellen-knopf").addEventListener("click", () => quellen.showModal());
+  element("quellen-zu").addEventListener("click", () => quellen.close());
+  // Ein Klick neben den Dialog (auf den abgedunkelten Grund) schließt ihn.
+  quellen.addEventListener("click", (ereignis) => ereignis.target === quellen && quellen.close());
 
   return {
     ansicht: element("ansicht"),
@@ -33,10 +58,41 @@ export function baueOberflaeche(dokument) {
       gescheitert = true;
       console.error("3D-Ansicht nicht verfügbar:", grund);
       lage.hidden = true;
+      ebenen.hidden = true;
       fehler.hidden = false;
     },
     modellFertig() {
       lage.hidden = true;
+      ebenen.hidden = false;
+    },
+    /** Karte zeigen (modell null → verbergen); beiSchliessen gilt auch für Escape. */
+    zeigeKarte(modell, rueckrufe) {
+      schliesseKarte = rueckrufe.beiSchliessen;
+      zeigeKarte(karte, modell, rueckrufe);
+    },
+    /** knochen(an: boolean), durchsicht(anteil 0–0,8) */
+    verbindeEbenen({ knochen, durchsicht }) {
+      const schalter = element("ebene-knochen");
+      const regler = element("durchsicht");
+      const wert = element("durchsicht-wert");
+      schalter.addEventListener("change", () => knochen(schalter.checked));
+      regler.addEventListener("input", () => {
+        wert.textContent = `${regler.value} %`;
+        durchsicht(Number(regler.value) / 100);
+      });
+    },
+    /** Quellen der Inhalte: [{titel, url}]; nur https-Adressen werden zu Links. */
+    zeigeQuellen(eintraege) {
+      element("quellen-liste").replaceChildren(
+        ...eintraege.map(({ titel, url }) => {
+          const li = dokument.createElement("li");
+          const ziel = /^https:\/\//.test(url ?? "") ? dokument.createElement("a") : dokument.createElement("span");
+          if (ziel.tagName === "A") ziel.href = url;
+          ziel.textContent = titel;
+          li.append(ziel);
+          return li;
+        }),
+      );
     },
     zeigeHinweis(text) {
       hinweis.textContent = text;
