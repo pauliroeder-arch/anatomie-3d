@@ -109,6 +109,62 @@ url = "https://flexikon.doccheck.com/de/Bandscheibe"
 titel = "DocCheck Flexikon: Zwischenwirbelgelenk"
 url = "https://flexikon.doccheck.com/de/Zwischenwirbelgelenk"
 
+[quellen.doccheck-os-ilium]
+titel = "DocCheck Flexikon: Os ilium"
+url = "https://flexikon.doccheck.com/de/Os_ilium"
+
+[quellen.doccheck-os-pubis]
+titel = "DocCheck Flexikon: Os pubis"
+url = "https://flexikon.doccheck.com/de/Os_pubis"
+
+[quellen.doccheck-acetabulum]
+titel = "DocCheck Flexikon: Acetabulum"
+url = "https://flexikon.doccheck.com/de/Acetabulum"
+
+[quellen.doccheck-femur]
+titel = "DocCheck Flexikon: Femur"
+url = "https://flexikon.doccheck.com/de/Femur"
+
+[quellen.doccheck-fibula]
+titel = "DocCheck Flexikon: Fibula"
+url = "https://flexikon.doccheck.com/de/Fibula"
+
+[quellen.doccheck-calcaneus]
+titel = "DocCheck Flexikon: Calcaneus"
+url = "https://flexikon.doccheck.com/de/Calcaneus"
+
+[quellen.doccheck-syndesmosis-tibiofibularis]
+titel = "DocCheck Flexikon: Syndesmosis tibiofibularis"
+url = "https://flexikon.doccheck.com/de/Syndesmosis_tibiofibularis"
+
+[quellen.doccheck-sacrococcygea]
+titel = "DocCheck Flexikon: Articulatio sacrococcygea"
+url = "https://flexikon.doccheck.com/de/Articulatio_sacrococcygea"
+
+[quellen.wikipedia-sitzbein]
+titel = "Wikipedia: Sitzbein"
+url = "https://de.wikipedia.org/wiki/Sitzbein"
+
+[quellen.wikipedia-oberschenkelknochen]
+titel = "Wikipedia: Oberschenkelknochen"
+url = "https://de.wikipedia.org/wiki/Oberschenkelknochen"
+
+[quellen.wikipedia-schienbein]
+titel = "Wikipedia: Schienbein"
+url = "https://de.wikipedia.org/wiki/Schienbein"
+
+[quellen.wikipedia-sprungbein]
+titel = "Wikipedia: Sprungbein"
+url = "https://de.wikipedia.org/wiki/Sprungbein"
+
+[quellen.wikipedia-mittelfussknochen]
+titel = "Wikipedia: Mittelfußknochen"
+url = "https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen"
+
+[quellen.wikipedia-lendenwirbel]
+titel = "Wikipedia: Lendenwirbel"
+url = "https://de.wikipedia.org/wiki/Lendenwirbel"
+
 # ================================================================ Knochen (41)
 
 [[knochen]]
@@ -690,6 +746,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "procc-costales-l1-l5"
 latein = "Procc. costales L1–L5"
+deutsch = "Rippenfortsätze L1–L5"
+deutsch_quelle = "wikipedia-lendenwirbel"
 knochen = ["vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
 form = "punkt"
 anker = [
@@ -717,6 +775,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "spina-iliaca-anterior-superior"
 latein = "Spina iliaca anterior superior"
+deutsch = "oberer, vorderer Darmbeinstachel"
+deutsch_quelle = "doccheck-os-ilium"
 aliase = ["SIAS"]
 knochen = "os-coxae-r"
 teil = "os-ilium"
@@ -727,6 +787,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "spina-iliaca-anterior-inferior"
 latein = "Spina iliaca anterior inferior"
+deutsch = "unterer, vorderer Darmbeinstachel"
+deutsch_quelle = "doccheck-os-ilium"
 aliase = ["SIAI"]
 knochen = "os-coxae-r"
 teil = "os-ilium"
@@ -737,6 +799,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "spina-iliaca-posterior-superior"
 latein = "Spina iliaca posterior superior"
+deutsch = "oberer, hinterer Darmbeinstachel"
+deutsch_quelle = "doccheck-os-ilium"
 aliase = ["SIPS"]
 knochen = "os-coxae-r"
 teil = "os-ilium"
@@ -747,6 +811,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "spina-iliaca-posterior-inferior"
 latein = "Spina iliaca posterior inferior"
+deutsch = "unterer, hinterer Darmbeinstachel"
+deutsch_quelle = "doccheck-os-ilium"
 aliase = ["SIPI"]
 knochen = "os-coxae-r"
 teil = "os-ilium"
@@ -837,6 +903,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "spina-ischiadica"
 latein = "Spina ischiadica"
+deutsch = "Sitzbeindorn"
+deutsch_quelle = "wikipedia-sitzbein"
 knochen = "os-coxae-r"
 teil = "os-ischii"
 form = "punkt"
@@ -846,6 +914,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "incisura-ischiadica-major"
 latein = "Incisura ischiadica major"
+deutsch = "große Sitzbeineinziehung"
+deutsch_quelle = "wikipedia-sitzbein"
 knochen = "os-coxae-r"
 teil = "os-ischii"
 form = "linie"
@@ -855,6 +925,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "incisura-ischiadica-minor"
 latein = "Incisura ischiadica minor"
+deutsch = "kleine Sitzbeineinziehung"
+deutsch_quelle = "wikipedia-sitzbein"
 beleg = "Incisura ischiadica major + minor"
 knochen = "os-coxae-r"
 teil = "os-ischii"
@@ -865,6 +937,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "corpus-ossis-ischii"
 latein = "Corpus ossis ischii"
+deutsch = "Sitzbeinkörper"
+deutsch_quelle = "wikipedia-sitzbein"
 beleg = "Corpus + Ramus ossis ischii"
 knochen = "os-coxae-r"
 teil = "os-ischii"
@@ -875,6 +949,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "ramus-ossis-ischii"
 latein = "Ramus ossis ischii"
+deutsch = "Sitzbeinast"
+deutsch_quelle = "wikipedia-sitzbein"
 knochen = "os-coxae-r"
 teil = "os-ischii"
 form = "linie"
@@ -893,6 +969,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "pecten-ossis-pubis"
 latein = "Pecten ossis pubis"
+deutsch = "Schambeinkamm"
+deutsch_quelle = "doccheck-os-pubis"
 knochen = "os-coxae-r"
 teil = "os-pubis"
 form = "linie"
@@ -903,6 +981,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "ramus-superior-ossis-pubis"
 latein = "Ramus superior ossis pubis"
+deutsch = "oberer Schambeinast"
+deutsch_quelle = "doccheck-os-pubis"
 knochen = "os-coxae-r"
 teil = "os-pubis"
 form = "linie"
@@ -912,6 +992,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "ramus-inferior-ossis-pubis"
 latein = "Ramus inferior ossis pubis"
+deutsch = "unterer Schambeinast"
+deutsch_quelle = "doccheck-os-pubis"
 knochen = "os-coxae-r"
 teil = "os-pubis"
 form = "linie"
@@ -941,6 +1023,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "facies-lunata"
 latein = "Facies lunata"
+deutsch = "halbmondförmige Gelenkfläche"
+deutsch_quelle = "doccheck-acetabulum"
 knochen = "os-coxae-r"
 form = "flaeche"
 anker = [{ merkmal = "Lunate surface" }]
@@ -992,6 +1076,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "caput-femoris"
 latein = "Caput femoris"
+deutsch = "Oberschenkelkopf"
+deutsch_quelle = "doccheck-femur"
 knochen = "femur-r"
 form = "flaeche"
 anker = [{ merkmal = "Head of femur" }]
@@ -1000,6 +1086,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "fovea-capitis"
 latein = "Fovea capitis"
+deutsch = "Hüftkopfgrube"
+deutsch_quelle = "wikipedia-oberschenkelknochen"
 knochen = "femur-r"
 form = "punkt"
 anker = [{ merkmal = "Fovea for ligament of head of femur" }]
@@ -1008,6 +1096,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "collum-femoris"
 latein = "Collum femoris"
+deutsch = "Oberschenkelhals"
+deutsch_quelle = "doccheck-femur"
 knochen = "femur-r"
 form = "flaeche"
 anker = [{ merkmal = "Neck of femur" }]
@@ -1016,6 +1106,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "trochanter-major"
 latein = "Trochanter major"
+deutsch = "großer Rollhügel"
+deutsch_quelle = "wikipedia-oberschenkelknochen"
 knochen = "femur-r"
 form = "punkt"
 anker = [{ merkmal = "Greater trochanter" }]
@@ -1026,6 +1118,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "trochanter-major-spitze"
 latein = "Trochanter major, Spitze"
+deutsch = "Spitze des großen Rollhügels"
+deutsch_quelle = "wikipedia-oberschenkelknochen"
 knochen = "femur-r"
 form = "punkt"
 anker = [{ regel = "extrem", knochen = "femur-r", richtung = "oben", nahe = "Greater trochanter", nahe_mm = 30 }]
@@ -1035,6 +1129,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "trochanter-major-laterale-flaeche"
 latein = "Trochanter major, laterale Fläche"
+deutsch = "seitliche Fläche des großen Rollhügels"
+deutsch_quelle = "wikipedia-oberschenkelknochen"
 knochen = "femur-r"
 form = "flaeche"
 anker = [{ regel = "extrem", knochen = "femur-r", richtung = "rechts", nahe = "Greater trochanter", nahe_mm = 30 }]
@@ -1053,6 +1149,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "trochanter-minor"
 latein = "Trochanter minor"
+deutsch = "kleiner Rollhügel"
+deutsch_quelle = "wikipedia-oberschenkelknochen"
 knochen = "femur-r"
 form = "punkt"
 anker = [{ merkmal = "Lesser trochanter" }]
@@ -1268,6 +1366,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "malleolus-medialis"
 latein = "Malleolus medialis"
+deutsch = "Innenknöchel"
+deutsch_quelle = "wikipedia-schienbein"
 knochen = "tibia-r"
 form = "punkt"
 anker = [{ merkmal = "Medial malleolus" }]
@@ -1284,6 +1384,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "caput-fibulae"
 latein = "Caput fibulae"
+deutsch = "Wadenbeinköpfchen"
+deutsch_quelle = "doccheck-fibula"
 knochen = "fibula-r"
 form = "punkt"
 anker = [{ merkmal = "Head of fibula" }]
@@ -1293,6 +1395,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "collum-fibulae"
 latein = "Collum fibulae"
+deutsch = "Fibulahals"
+deutsch_quelle = "doccheck-fibula"
 knochen = "fibula-r"
 form = "flaeche"
 anker = [{ merkmal = "Neck of fibula" }]
@@ -1302,6 +1406,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "corpus-fibulae"
 latein = "Corpus fibulae"
+deutsch = "Wadenbeinschaft"
+deutsch_quelle = "doccheck-fibula"
 beleg = "Caput fibulae\\*, Collum fibulae\\*, Corpus\\*, Malleolus lateralis"
 knochen = "fibula-r"
 form = "flaeche"
@@ -1312,6 +1418,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "malleolus-lateralis"
 latein = "Malleolus lateralis"
+deutsch = "Außenknöchel"
+deutsch_quelle = "doccheck-fibula"
 knochen = "fibula-r"
 form = "punkt"
 anker = [{ merkmal = "Lateral malleolus" }]
@@ -1320,6 +1428,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "trochlea-tali"
 latein = "Trochlea tali"
+deutsch = "Sprungbeinrolle"
+deutsch_quelle = "wikipedia-sprungbein"
 knochen = "talus-r"
 form = "flaeche"
 anker = [{ merkmal = "Trochlea of talus" }]
@@ -1328,6 +1438,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "tuber-calcanei"
 latein = "Tuber calcanei"
+deutsch = "Fersenhöcker"
+deutsch_quelle = "doccheck-calcaneus"
 knochen = "calcaneus-r"
 form = "punkt"
 anker = [{ merkmal = "Calcaneal tuberosity" }]
@@ -1352,6 +1464,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "basis-ossis-metatarsi-1"
 latein = "Basis ossis metatarsi I"
+deutsch = "1. Mittelfußknochen, Basis"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Basis Os metatarsi I", "Basis MT I"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-1-r"
@@ -1363,6 +1477,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "corpus-ossis-metatarsi-1"
 latein = "Corpus ossis metatarsi I"
+deutsch = "1. Mittelfußknochen, Körper"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Corpus MT I"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-1-r"
@@ -1375,6 +1491,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "caput-ossis-metatarsi-1"
 latein = "Caput ossis metatarsi I"
+deutsch = "1. Mittelfußknochen, Köpfchen"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Caput metatarsi I", "Caput MT I"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-1-r"
@@ -1386,6 +1504,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "basis-ossis-metatarsi-2"
 latein = "Basis ossis metatarsi II"
+deutsch = "2. Mittelfußknochen, Basis"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Basis Os metatarsi II", "Basis MT II"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-2-r"
@@ -1397,6 +1517,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "corpus-ossis-metatarsi-2"
 latein = "Corpus ossis metatarsi II"
+deutsch = "2. Mittelfußknochen, Körper"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Corpus MT II"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-2-r"
@@ -1409,6 +1531,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "caput-ossis-metatarsi-2"
 latein = "Caput ossis metatarsi II"
+deutsch = "2. Mittelfußknochen, Köpfchen"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Caput metatarsi II", "Caput MT II"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-2-r"
@@ -1420,6 +1544,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "basis-ossis-metatarsi-3"
 latein = "Basis ossis metatarsi III"
+deutsch = "3. Mittelfußknochen, Basis"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Basis Os metatarsi III", "Basis MT III"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-3-r"
@@ -1431,6 +1557,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "corpus-ossis-metatarsi-3"
 latein = "Corpus ossis metatarsi III"
+deutsch = "3. Mittelfußknochen, Körper"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Corpus MT III"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-3-r"
@@ -1443,6 +1571,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "caput-ossis-metatarsi-3"
 latein = "Caput ossis metatarsi III"
+deutsch = "3. Mittelfußknochen, Köpfchen"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Caput metatarsi III", "Caput MT III"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-3-r"
@@ -1454,6 +1584,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "basis-ossis-metatarsi-4"
 latein = "Basis ossis metatarsi IV"
+deutsch = "4. Mittelfußknochen, Basis"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Basis Os metatarsi IV", "Basis MT IV"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-4-r"
@@ -1465,6 +1597,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "corpus-ossis-metatarsi-4"
 latein = "Corpus ossis metatarsi IV"
+deutsch = "4. Mittelfußknochen, Körper"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Corpus MT IV"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-4-r"
@@ -1477,6 +1611,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "caput-ossis-metatarsi-4"
 latein = "Caput ossis metatarsi IV"
+deutsch = "4. Mittelfußknochen, Köpfchen"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Caput metatarsi IV", "Caput MT IV"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-4-r"
@@ -1488,6 +1624,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "basis-ossis-metatarsi-5"
 latein = "Basis ossis metatarsi V"
+deutsch = "5. Mittelfußknochen, Basis"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Basis Os metatarsi V", "Basis MT V"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-5-r"
@@ -1499,6 +1637,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "corpus-ossis-metatarsi-5"
 latein = "Corpus ossis metatarsi V"
+deutsch = "5. Mittelfußknochen, Körper"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Corpus MT V"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-5-r"
@@ -1511,6 +1651,8 @@ status = "ungeprüft"
 [[punkt]]
 id = "caput-ossis-metatarsi-5"
 latein = "Caput ossis metatarsi V"
+deutsch = "5. Mittelfußknochen, Köpfchen"
+deutsch_quelle = "wikipedia-mittelfussknochen"
 aliase = ["Caput metatarsi V", "Caput MT V"]
 beleg = "Ossa metatarsalia I–V (Basis, Corpus, Caput)"
 knochen = "os-metatarsi-5-r"
@@ -1546,14 +1688,16 @@ quellen = ["doccheck-kniegelenk"]
 [[gelenk]]
 id = "art-tibiofibularis"
 latein = "Art. tibiofibularis"
+deutsch = "Tibiofibulargelenk"
 seiten = [["tibia-r"], ["fibula-r"]]
 quellen = ["doccheck-tibiofibularis"]
 
 [[gelenk]]
 id = "syndesmosis-tibiofibularis"
 latein = "Syndesmosis tibiofibularis"
+deutsch = "tibiofibulare Syndesmose"
 seiten = [["tibia-r"], ["fibula-r"]]
-quellen = ["doccheck-tibiofibularis"]
+quellen = ["doccheck-tibiofibularis", "doccheck-syndesmosis-tibiofibularis"]
 
 [[gelenk]]
 id = "osg"
@@ -1707,8 +1851,9 @@ quellen = ["doccheck-zehengelenk"]
 [[gelenk]]
 id = "art-sacrococcygea"
 latein = "Art. sacrococcygea"
+deutsch = "Sakrokokzygealgelenk"
 seiten = [["os-sacrum"], ["os-coccygis"]]
-quellen = ["doccheck-coccyx"]
+quellen = ["doccheck-coccyx", "doccheck-sacrococcygea"]
 
 [[gelenk]]
 id = "zwischenwirbel-th12-l1"

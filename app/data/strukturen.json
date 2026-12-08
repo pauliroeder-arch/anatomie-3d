@@ -96,6 +96,62 @@
   "doccheck-zwischenwirbelgelenk": {
    "titel": "DocCheck Flexikon: Zwischenwirbelgelenk",
    "url": "https://flexikon.doccheck.com/de/Zwischenwirbelgelenk"
+  },
+  "doccheck-os-ilium": {
+   "titel": "DocCheck Flexikon: Os ilium",
+   "url": "https://flexikon.doccheck.com/de/Os_ilium"
+  },
+  "doccheck-os-pubis": {
+   "titel": "DocCheck Flexikon: Os pubis",
+   "url": "https://flexikon.doccheck.com/de/Os_pubis"
+  },
+  "doccheck-acetabulum": {
+   "titel": "DocCheck Flexikon: Acetabulum",
+   "url": "https://flexikon.doccheck.com/de/Acetabulum"
+  },
+  "doccheck-femur": {
+   "titel": "DocCheck Flexikon: Femur",
+   "url": "https://flexikon.doccheck.com/de/Femur"
+  },
+  "doccheck-fibula": {
+   "titel": "DocCheck Flexikon: Fibula",
+   "url": "https://flexikon.doccheck.com/de/Fibula"
+  },
+  "doccheck-calcaneus": {
+   "titel": "DocCheck Flexikon: Calcaneus",
+   "url": "https://flexikon.doccheck.com/de/Calcaneus"
+  },
+  "doccheck-syndesmosis-tibiofibularis": {
+   "titel": "DocCheck Flexikon: Syndesmosis tibiofibularis",
+   "url": "https://flexikon.doccheck.com/de/Syndesmosis_tibiofibularis"
+  },
+  "doccheck-sacrococcygea": {
+   "titel": "DocCheck Flexikon: Articulatio sacrococcygea",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_sacrococcygea"
+  },
+  "wikipedia-sitzbein": {
+   "titel": "Wikipedia: Sitzbein",
+   "url": "https://de.wikipedia.org/wiki/Sitzbein"
+  },
+  "wikipedia-oberschenkelknochen": {
+   "titel": "Wikipedia: Oberschenkelknochen",
+   "url": "https://de.wikipedia.org/wiki/Oberschenkelknochen"
+  },
+  "wikipedia-schienbein": {
+   "titel": "Wikipedia: Schienbein",
+   "url": "https://de.wikipedia.org/wiki/Schienbein"
+  },
+  "wikipedia-sprungbein": {
+   "titel": "Wikipedia: Sprungbein",
+   "url": "https://de.wikipedia.org/wiki/Sprungbein"
+  },
+  "wikipedia-mittelfussknochen": {
+   "titel": "Wikipedia: Mittelfußknochen",
+   "url": "https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen"
+  },
+  "wikipedia-lendenwirbel": {
+   "titel": "Wikipedia: Lendenwirbel",
+   "url": "https://de.wikipedia.org/wiki/Lendenwirbel"
   }
  },
  "gelenke": [
@@ -135,7 +191,7 @@
   {
    "id": "art-tibiofibularis",
    "latein": "Art. tibiofibularis",
-   "deutsch": "",
+   "deutsch": "Tibiofibulargelenk",
    "seiten": [
     [
      "tibia-r"
@@ -151,7 +207,7 @@
   {
    "id": "syndesmosis-tibiofibularis",
    "latein": "Syndesmosis tibiofibularis",
-   "deutsch": "",
+   "deutsch": "tibiofibulare Syndesmose",
    "seiten": [
     [
      "tibia-r"
@@ -161,7 +217,8 @@
     ]
    ],
    "quellen": [
-    "doccheck-tibiofibularis"
+    "doccheck-tibiofibularis",
+    "doccheck-syndesmosis-tibiofibularis"
    ]
   },
   {
@@ -539,7 +596,7 @@
   {
    "id": "art-sacrococcygea",
    "latein": "Art. sacrococcygea",
-   "deutsch": "",
+   "deutsch": "Sakrokokzygealgelenk",
    "seiten": [
     [
      "os-sacrum"
@@ -549,7 +606,8 @@
     ]
    ],
    "quellen": [
-    "doccheck-coccyx"
+    "doccheck-coccyx",
+    "doccheck-sacrococcygea"
    ]
   },
   {
@@ -744,7 +802,7 @@
    "deutsch": "Kreuzbein",
    "region": "Becken",
    "kern": [
-    "**Gelenke:** Art. sacrococcygea (mit Os coccygis); Zwischenwirbelverbindung (mit Vertebra lumbalis V); ISG (mit Os coxae rechts, Os coxae links)",
+    "**Gelenke:** Sakrokokzygealgelenk (mit Os coccygis); Zwischenwirbelverbindung (mit Vertebra lumbalis V); ISG (mit Os coxae rechts, Os coxae links)",
     "2 Hüftbeine (Ossa coxae) + Kreuzbein (Os sacrum) bilden einen **geschlossenen Ring**: hinten ISG, vorne Symphyse (knorpelige Schambeinfuge).",
     "**ISG** (Art. sacroiliaca): Amphiarthrose zwischen Facies auricularis von Os ilium und Os sacrum. Kaum beweglich."
    ],
@@ -756,6 +814,7 @@
    "quellen": [
     "zusammenfassung",
     "doccheck-coccyx",
+    "doccheck-sacrococcygea",
     "doccheck-bandscheibe",
     "doccheck-zwischenwirbelgelenk"
    ],
@@ -773,13 +832,14 @@
     "nicht im Skript"
    ],
    "mehr": [
-    "**Gelenke:** Art. sacrococcygea (mit Os sacrum)"
+    "**Gelenke:** Sakrokokzygealgelenk (mit Os sacrum)"
    ],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung",
-    "doccheck-coccyx"
+    "doccheck-coccyx",
+    "doccheck-sacrococcygea"
    ],
    "suchbegriffe": [],
    "im_skript": false
@@ -995,7 +1055,7 @@
    "deutsch": "Schienbein",
    "region": "Unterschenkel",
    "kern": [
-    "**Gelenke:** Kniegelenk (mit Femur); Art. tibiofibularis (mit Fibula); Syndesmosis tibiofibularis (mit Fibula); Oberes Sprunggelenk (mit Talus)",
+    "**Gelenke:** Kniegelenk (mit Femur); Tibiofibulargelenk (mit Fibula); tibiofibulare Syndesmose (mit Fibula); Oberes Sprunggelenk (mit Talus)",
     "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis"
    ],
    "mehr": [],
@@ -1005,6 +1065,7 @@
     "zusammenfassung",
     "doccheck-kniegelenk",
     "doccheck-tibiofibularis",
+    "doccheck-syndesmosis-tibiofibularis",
     "doccheck-talocruralis"
    ],
    "suchbegriffe": [],
@@ -1018,7 +1079,7 @@
    "deutsch": "Wadenbein",
    "region": "Unterschenkel",
    "kern": [
-    "**Gelenke:** Art. tibiofibularis (mit Tibia); Syndesmosis tibiofibularis (mit Tibia); Oberes Sprunggelenk (mit Talus)",
+    "**Gelenke:** Tibiofibulargelenk (mit Tibia); tibiofibulare Syndesmose (mit Tibia); Oberes Sprunggelenk (mit Talus)",
     "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis"
    ],
    "mehr": [],
@@ -1027,6 +1088,7 @@
    "quellen": [
     "zusammenfassung",
     "doccheck-tibiofibularis",
+    "doccheck-syndesmosis-tibiofibularis",
     "doccheck-talocruralis"
    ],
    "suchbegriffe": [],

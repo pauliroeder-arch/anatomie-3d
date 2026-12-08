@@ -156,6 +156,37 @@ Die 3D-App zeigt zu jedem Knochen den deutschen Namen und seine Gelenke. Wo das 
 | Phalanx media | Mittelphalanx (Mittelglied) | [DocCheck: Phalanx media](https://flexikon.doccheck.com/de/Phalanx_media) |
 | Phalanx distalis | Endphalanx (Endglied) | [DocCheck: Phalanx distalis](https://flexikon.doccheck.com/de/Phalanx_distalis) |
 | Ossa sesamoidea | Sesambeine | [DocCheck: Ossa sesamoidea pedis](https://flexikon.doccheck.com/de/Ossa_sesamoidea_pedis) |
+| Spina iliaca anterior superior | oberer, vorderer Darmbeinstachel | [DocCheck: Os ilium](https://flexikon.doccheck.com/de/Os_ilium) |
+| Spina iliaca anterior inferior | unterer, vorderer Darmbeinstachel | [DocCheck: Os ilium](https://flexikon.doccheck.com/de/Os_ilium) |
+| Spina iliaca posterior superior | oberer, hinterer Darmbeinstachel | [DocCheck: Os ilium](https://flexikon.doccheck.com/de/Os_ilium) |
+| Spina iliaca posterior inferior | unterer, hinterer Darmbeinstachel | [DocCheck: Os ilium](https://flexikon.doccheck.com/de/Os_ilium) |
+| Corpus ossis ischii | Sitzbeinkörper | [Wikipedia: Sitzbein](https://de.wikipedia.org/wiki/Sitzbein) |
+| Ramus ossis ischii | Sitzbeinast | [Wikipedia: Sitzbein](https://de.wikipedia.org/wiki/Sitzbein) |
+| Spina ischiadica | Sitzbeindorn | [Wikipedia: Sitzbein](https://de.wikipedia.org/wiki/Sitzbein) |
+| Incisura ischiadica major | große Sitzbeineinziehung | [Wikipedia: Sitzbein](https://de.wikipedia.org/wiki/Sitzbein) |
+| Incisura ischiadica minor | kleine Sitzbeineinziehung | [Wikipedia: Sitzbein](https://de.wikipedia.org/wiki/Sitzbein) |
+| Pecten ossis pubis | Schambeinkamm | [DocCheck: Os pubis](https://flexikon.doccheck.com/de/Os_pubis) |
+| Ramus superior ossis pubis | oberer Schambeinast | [DocCheck: Os pubis](https://flexikon.doccheck.com/de/Os_pubis) |
+| Ramus inferior ossis pubis | unterer Schambeinast | [DocCheck: Os pubis](https://flexikon.doccheck.com/de/Os_pubis) |
+| Facies lunata | halbmondförmige Gelenkfläche | [DocCheck: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum) |
+| Caput femoris | Oberschenkelkopf | [DocCheck: Femur](https://flexikon.doccheck.com/de/Femur) |
+| Fovea capitis | Hüftkopfgrube | [Wikipedia: Oberschenkelknochen](https://de.wikipedia.org/wiki/Oberschenkelknochen) |
+| Collum femoris | Oberschenkelhals | [DocCheck: Femur](https://flexikon.doccheck.com/de/Femur) |
+| Trochanter major | großer Rollhügel | [Wikipedia: Oberschenkelknochen](https://de.wikipedia.org/wiki/Oberschenkelknochen) |
+| Trochanter major, Spitze | Spitze des großen Rollhügels | [Wikipedia: Oberschenkelknochen](https://de.wikipedia.org/wiki/Oberschenkelknochen) |
+| Trochanter major, laterale Fläche | seitliche Fläche des großen Rollhügels | [Wikipedia: Oberschenkelknochen](https://de.wikipedia.org/wiki/Oberschenkelknochen) |
+| Trochanter minor | kleiner Rollhügel | [Wikipedia: Oberschenkelknochen](https://de.wikipedia.org/wiki/Oberschenkelknochen) |
+| Malleolus medialis | Innenknöchel | [Wikipedia: Schienbein](https://de.wikipedia.org/wiki/Schienbein) |
+| Caput fibulae | Wadenbeinköpfchen | [DocCheck: Fibula](https://flexikon.doccheck.com/de/Fibula) |
+| Collum fibulae | Fibulahals | [DocCheck: Fibula](https://flexikon.doccheck.com/de/Fibula) |
+| Corpus fibulae | Wadenbeinschaft | [DocCheck: Fibula](https://flexikon.doccheck.com/de/Fibula) |
+| Malleolus lateralis | Außenknöchel | [DocCheck: Fibula](https://flexikon.doccheck.com/de/Fibula) |
+| Trochlea tali | Sprungbeinrolle | [Wikipedia: Sprungbein](https://de.wikipedia.org/wiki/Sprungbein) |
+| Tuber calcanei | Fersenhöcker | [DocCheck: Calcaneus](https://flexikon.doccheck.com/de/Calcaneus) |
+| Basis ossis metatarsi | Mittelfußknochen, Basis | [Wikipedia: Mittelfußknochen](https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen) |
+| Corpus ossis metatarsi | Mittelfußknochen, Körper | [Wikipedia: Mittelfußknochen](https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen) |
+| Caput ossis metatarsi | Mittelfußknochen, Köpfchen (Metatarsalköpfchen) | [Wikipedia: Mittelfußknochen](https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen) |
+| Procc. costales L1–L5 | Rippenfortsätze L1–L5 | [Wikipedia: Lendenwirbel](https://de.wikipedia.org/wiki/Lendenwirbel) |
 
 **Gelenkpartner**
 
@@ -163,8 +194,8 @@ Die 3D-App zeigt zu jedem Knochen den deutschen Namen und seine Gelenke. Wo das 
 | --- | --- | --- |
 | Hüftgelenk (Art. coxae) | Os coxae (Acetabulum) und Femur (Caput femoris) | [DocCheck: Hüftgelenk](https://flexikon.doccheck.com/de/Hip_joint) |
 | Kniegelenk (Art. genus) | Femur und Tibia (Femorotibialgelenk), Femur und Patella (Femoropatellargelenk) | [DocCheck: Kniegelenk](https://flexikon.doccheck.com/de/Knee_joint) |
-| Art. tibiofibularis | Tibia (Condylus lateralis tibiae) und Fibula (Caput fibulae) | [DocCheck: Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis) |
-| Syndesmosis tibiofibularis | distale Enden von Tibia und Fibula | [DocCheck: Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis) |
+| Tibiofibulargelenk (Art. tibiofibularis) | Tibia (Condylus lateralis tibiae) und Fibula (Caput fibulae) | [DocCheck: Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis) |
+| tibiofibulare Syndesmose (Syndesmosis tibiofibularis) | distale Enden von Tibia und Fibula | [DocCheck: Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis), [DocCheck: Syndesmosis tibiofibularis](https://flexikon.doccheck.com/de/Syndesmosis_tibiofibularis) |
 | Oberes Sprunggelenk (Art. talocruralis) | Tibia und Fibula (Malleolengabel) mit dem Talus (Trochlea tali) | [DocCheck: Articulatio talocruralis](https://flexikon.doccheck.com/de/Articulatio_talocruralis) |
 | Unteres Sprunggelenk, hinterer Teil (Art. subtalaris) | Talus und Calcaneus | [DocCheck: Articulatio subtalaris](https://flexikon.doccheck.com/de/Articulatio_subtalaris) |
 | Unteres Sprunggelenk, vorderer Teil (Art. talocalcaneonavicularis) | Talus, Calcaneus und Os naviculare | [DocCheck: Articulatio talocalcaneonavicularis](https://flexikon.doccheck.com/de/Articulatio_talocalcaneonavicularis) |
@@ -173,7 +204,7 @@ Die 3D-App zeigt zu jedem Knochen den deutschen Namen und seine Gelenke. Wo das 
 | Zehengrundgelenke (Artt. metatarsophalangeae) | Caput von Os metatarsi I–V mit der Grundphalanx derselben Zehe. Am Großzehengrundgelenk zusätzlich das mediale und das laterale Sesambein. | [DocCheck: Articulatio metatarsophalangealis](https://flexikon.doccheck.com/de/Articulatio_metatarsophalangealis), [DocCheck: Großzehengrundgelenk](https://flexikon.doccheck.com/de/Gro%C3%9Fzehengrundgelenk) |
 | Zehenmittelgelenke (Artt. interphalangeae proximales) | Grund- und Mittelphalanx der Zehen II–V | [DocCheck: Zehengelenk](https://flexikon.doccheck.com/de/Zehengelenk) |
 | Zehenendgelenke (Artt. interphalangeae distales) | Mittel- und Endphalanx der Zehen II–V. Großzehe: Grund- und Endphalanx. | [DocCheck: Zehengelenk](https://flexikon.doccheck.com/de/Zehengelenk) |
-| Art. sacrococcygea | Os sacrum und Os coccygis | [DocCheck: Os coccygis](https://flexikon.doccheck.com/de/Coccyx) |
+| Sakrokokzygealgelenk (Art. sacrococcygea) | Os sacrum und Os coccygis | [DocCheck: Os coccygis](https://flexikon.doccheck.com/de/Coccyx), [DocCheck: Articulatio sacrococcygea](https://flexikon.doccheck.com/de/Articulatio_sacrococcygea) |
 | Zwischenwirbelverbindungen | benachbarte Wirbel: Wirbelkörper über die Bandscheibe (Discus intervertebralis), Wirbelbögen über die Wirbelbogengelenke (Artt. zygapophysiales). Im Modell von Th12 bis L5 und L5 mit dem Os sacrum. | [DocCheck: Bandscheibe](https://flexikon.doccheck.com/de/Bandscheibe), [DocCheck: Zwischenwirbelgelenk](https://flexikon.doccheck.com/de/Zwischenwirbelgelenk), [DocCheck: Lendenwirbelsäule](https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule) |
 | ISG (Art. sacroiliaca) | Os ilium (Teil des Os coxae) und Os sacrum | Abschnitt 2, Beckengürtel |
 | Symphyse | rechtes und linkes Os coxae (Os pubis, Facies symphysialis) | Abschnitt 2, Beckengürtel und Os pubis |
@@ -629,6 +660,7 @@ Grundlage: Skript [5\_Diagnostik](https://drive.google.com/file/d/17NdkJpBonBEgt
 **Literatur für Namen und Gelenkpartner** (gelesen über Such-Auszüge)
 
 - DocCheck Flexikon, Knochen: [Os coccygis](https://flexikon.doccheck.com/de/Coccyx), [Brustwirbelsäule](https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule), [Lendenwirbelsäule](https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule), [Tarsus](https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen), [Os cuneiforme](https://flexikon.doccheck.com/de/Os_cuneiforme), [Os metatarsale](https://flexikon.doccheck.com/de/Os_metatarsale), [Phalanx](https://flexikon.doccheck.com/de/Phalanx), [Phalanx media](https://flexikon.doccheck.com/de/Phalanx_media), [Phalanx distalis](https://flexikon.doccheck.com/de/Phalanx_distalis), [Ossa sesamoidea pedis](https://flexikon.doccheck.com/de/Ossa_sesamoidea_pedis)
+- Deutsche Namen der Knochenpunkte (Nachtrag 08.12.): DocCheck Flexikon [Os ilium](https://flexikon.doccheck.com/de/Os_ilium), [Os pubis](https://flexikon.doccheck.com/de/Os_pubis), [Acetabulum](https://flexikon.doccheck.com/de/Acetabulum), [Femur](https://flexikon.doccheck.com/de/Femur), [Fibula](https://flexikon.doccheck.com/de/Fibula), [Calcaneus](https://flexikon.doccheck.com/de/Calcaneus), [Syndesmosis tibiofibularis](https://flexikon.doccheck.com/de/Syndesmosis_tibiofibularis), [Articulatio sacrococcygea](https://flexikon.doccheck.com/de/Articulatio_sacrococcygea); Wikipedia [Sitzbein](https://de.wikipedia.org/wiki/Sitzbein), [Oberschenkelknochen](https://de.wikipedia.org/wiki/Oberschenkelknochen), [Schienbein](https://de.wikipedia.org/wiki/Schienbein), [Sprungbein](https://de.wikipedia.org/wiki/Sprungbein), [Mittelfußknochen](https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen), [Lendenwirbel](https://de.wikipedia.org/wiki/Lendenwirbel).
 - DocCheck Flexikon, Gelenke: [Hüftgelenk](https://flexikon.doccheck.com/de/Hip_joint), [Kniegelenk](https://flexikon.doccheck.com/de/Knee_joint), [Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis), [Articulatio talocruralis](https://flexikon.doccheck.com/de/Articulatio_talocruralis), [Articulatio subtalaris](https://flexikon.doccheck.com/de/Articulatio_subtalaris), [Articulatio talocalcaneonavicularis](https://flexikon.doccheck.com/de/Articulatio_talocalcaneonavicularis), [Chopart-Gelenklinie](https://flexikon.doccheck.com/de/Chopart-Gelenklinie), [Lisfranc-Gelenklinie](https://flexikon.doccheck.com/de/Lisfranc-Gelenklinie), [Articulatio tarsometatarsalis](https://flexikon.doccheck.com/de/Articulatio_tarsometatarsalis), [Articulatio metatarsophalangealis](https://flexikon.doccheck.com/de/Articulatio_metatarsophalangealis), [Großzehengrundgelenk](https://flexikon.doccheck.com/de/Gro%C3%9Fzehengrundgelenk), [Zehengelenk](https://flexikon.doccheck.com/de/Zehengelenk), [Bandscheibe](https://flexikon.doccheck.com/de/Bandscheibe), [Zwischenwirbelgelenk](https://flexikon.doccheck.com/de/Zwischenwirbelgelenk)
 
 **Bauplan für die 3D-App** (freigegeben, Bau läuft): Bauplan 3D-App
