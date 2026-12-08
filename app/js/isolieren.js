@@ -1,18 +1,18 @@
-// Isolieren: welche Knochen allein zu sehen sind. Rein, ohne DOM.
+// Isolieren: welche Objekte allein zu sehen sind. Rein, ohne DOM.
 
-/** Knochen einer Struktur: ein Knochen selbst, sonst eine Kopie ihres Felds `knochen`; ohne Struktur keine. */
-export function knochenVon(struktur) {
+/** Objekte einer Struktur: ein Knochen oder Muskel selbst, sonst eine Kopie ihres Felds `knochen`; ohne Struktur keine. */
+export function sichtbarVon(struktur) {
   if (!struktur) return [];
-  return struktur.typ === "knochen" ? [struktur.id] : [...(struktur.knochen ?? [])];
+  return struktur.typ === "knochen" || struktur.typ === "muskel" ? [struktur.id] : [...(struktur.knochen ?? [])];
 }
 
 /** Keine Isolierung: alles ist zu sehen. */
-export const AUS = Object.freeze({ an: false, knochen: Object.freeze([]) });
+export const AUS = Object.freeze({ an: false, ids: Object.freeze([]) });
 
-/** Isolierung nach einer neuen Auswahl. Ist sie an, wechselt sie zu den Knochen der Auswahl. Eine aufgehobene
- *  Auswahl (null) oder eine Struktur ohne Knochen lässt sie, wie sie ist; ist sie aus, bleibt sie aus. */
+/** Isolierung nach einer neuen Auswahl. Ist sie an, wechselt sie zu den Objekten der Auswahl. Eine aufgehobene
+ *  Auswahl (null) oder eine Struktur ohne Objekte lässt sie, wie sie ist; ist sie aus, bleibt sie aus. */
 export function nachAuswahl(isolierung, struktur) {
-  const knochen = knochenVon(struktur);
-  if (!isolierung.an || !knochen.length) return isolierung;
-  return { an: true, knochen };
+  const ids = sichtbarVon(struktur);
+  if (!isolierung.an || !ids.length) return isolierung;
+  return { an: true, ids };
 }

@@ -2,6 +2,8 @@
 import { zeigeKarte } from "./karte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const EBENEN = ["knochen", "muskeln"];
+const EBENEN_NAMEN = { knochen: "Knochen", muskeln: "Muskeln" };
 
 /** „Modell wird geladen … 1,2 von 2,7 MB“; ohne bekannte Gesamtgröße nur „… 1,2 MB“. Ganz ohne Fortschritt
  *  (noch nichts geladen, oder das Modell ist eingebettet) nur „Modell wird geladen …“. */
@@ -93,16 +95,29 @@ export function baueOberflaeche(dokument) {
       const knopf = karte.querySelector(".isolieren-knopf");
       if (knopf) knopf.textContent = an ? "Alles zeigen" : "Isolieren";
     },
-    /** knochen(an: boolean), durchsicht(anteil 0–0,8) */
-    verbindeEbenen({ knochen, durchsicht }) {
-      const schalter = element("ebene-knochen");
+    /** ebene(name, an: boolean) für die Schalter Knochen und Muskeln, durchsicht(anteil 0–0,8) für den Regler. */
+    verbindeEbenen({ ebene, durchsicht }) {
+      for (const name of EBENEN) {
+        const schalter = element(`ebene-${name}`);
+        schalter.addEventListener("change", () => ebene(name, schalter.checked));
+      }
       const regler = element("durchsicht");
-      const wert = element("durchsicht-wert");
-      schalter.addEventListener("change", () => knochen(schalter.checked));
       regler.addEventListener("input", () => {
-        wert.textContent = `${regler.value} %`;
+        element("durchsicht-wert").textContent = `${regler.value} %`;
         durchsicht(Number(regler.value) / 100);
       });
+    },
+    /** Schalter einer Ebene setzen, ohne Rückruf; solange sie lädt, ist er gesperrt. */
+    setzeEbene(name, an, { laedt = false } = {}) {
+      const schalter = element(`ebene-${name}`);
+      schalter.checked = an;
+      schalter.disabled = laedt;
+    },
+    /** Der Regler gilt der äußersten eingeschalteten Ebene: Titel und Wert (in Prozent) zeigen sie. */
+    zeigeDurchsicht(name, prozent) {
+      element("durchsicht-titel").textContent = `Durchsichtigkeit: ${EBENEN_NAMEN[name]}`;
+      element("durchsicht").value = String(prozent);
+      element("durchsicht-wert").textContent = `${prozent} %`;
     },
     /** Quellen der Inhalte: [{titel, url}]; nur https-Adressen werden zu Links. */
     zeigeQuellen(eintraege) {

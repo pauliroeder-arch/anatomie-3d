@@ -49,6 +49,9 @@ test("Einzeldatei: Modell, Suche und Karte, obwohl jede weitere eigene Datei 403
   assert.ok(bild.anteil > 0.02, `nur ${(bild.anteil * 100).toFixed(2)} % der Pixel zeigen das Modell`);
   assert.equal(await seite.locator("#lage").isVisible(), false, "Ladeanzeige noch sichtbar");
   await sucheFemur(seite);
+  // Die Muskeln kommen ebenfalls aus der Seite: eingebettet, erst beim Einschalten entpackt.
+  assert.equal(await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true)), true);
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.has("gluteus-maximus-r")), true);
   assert.deepEqual(eigene, [server.url], "nur die Seite selbst darf von der eigenen Adresse kommen");
   assert.deepEqual(konsolenfehler, []);
   assert.deepEqual(fremde, []);

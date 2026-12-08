@@ -944,3 +944,112 @@ test("Kleines Handy: Leiste und Ebenen überlappen nicht, Knopf ohne Scrollen", 
   assert.ok(knopf.x >= 0 && knopf.y >= 0 && knopf.x + knopf.width <= 320 && knopf.y + knopf.height <= 568, `Knopf ${JSON.stringify(knopf)}`);
   assert.ok(knopf.height >= 44 && leiste.height >= 44, "Knöpfe mindestens 44 px hoch");
 });
+
+// ---- Muskeln ----
+
+/** Anteil roter Pixel (Muskelfarbe) in der Ansicht. */
+const rotAnteil = (seite) =>
+  seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    viewer.zeichne();
+    const gl = viewer.renderer.getContext();
+    const pixel = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+    gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    let rot = 0;
+    for (let i = 0; i < pixel.length; i += 4) if (pixel[i] > pixel[i + 1] + 40 && pixel[i] > pixel[i + 2] + 40) rot += 1;
+    return rot / (pixel.length / 4);
+  });
+const muskelSchalter = (seite) => seite.getByRole("switch", { name: "Muskeln" });
+const geladen = (seite, id) => seite.waitForFunction((id) => window.__atlas.viewer?.objekte.has(id), id);
+/** Muskeln über den Schalter einschalten und warten, bis sie da sind. */
+async function muskelnAn(seite) {
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await muskelSchalter(seite).check();
+  await geladen(seite, "gluteus-maximus-r");
+}
+
+test("Muskeln: beim Start aus und nicht entpackt, der Schalter zeigt sie", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler, fremde } = await oeffne(t);
+  await bereit(seite);
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.has("gluteus-maximus-r")), false);
+  assert.ok((await rotAnteil(seite)) < 0.002, "vor dem Einschalten schon rot");
+  await muskelnAn(seite);
+  assert.equal(await muskelSchalter(seite).isChecked(), true);
+  assert.ok((await rotAnteil(seite)) > 0.02, "Muskeln nicht zu sehen");
+  await muskelSchalter(seite).uncheck();
+  assert.ok((await rotAnteil(seite)) < 0.002, "ausgeschaltet noch zu sehen");
+  assert.deepEqual(konsolenfehler, []);
+  assert.deepEqual(fremde, []);
+});
+
+test("Muskeln: der vorderste sichtbare Körper fängt den Tipp, Fokus macht die anderen Muskeln durchsichtig", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await muskelnAn(seite);
+  // Von vorn liegt der Oberschenkel-Muskel vor dem Femur: Ein Tipp auf die Femurmitte wählt einen Muskel.
+  const femur = await position(seite, "femur-r");
+  await seite.mouse.click(femur.x, femur.y);
+  const getroffen = await auswahl(seite);
+  assert.equal(await seite.evaluate((id) => window.__atlas.struktur(id)?.typ, getroffen), "muskel", `getroffen: ${getroffen}`);
+  // Von hinten: Tipp auf den M. gluteus maximus.
+  await seite.evaluate(() => {
+    window.__atlas.waehle(null);
+    window.__atlas.viewer.setzeKameraZustand({ position: [-0.07, 0.85, -1.4], ziel: [-0.07, 0.85, 0] });
+  });
+  const gesaess = await position(seite, "gluteus-maximus-r");
+  await seite.mouse.click(gesaess.x, gesaess.y);
+  assert.equal(await auswahl(seite), "gluteus-maximus-r");
+  const zustand = await seite.evaluate(() => {
+    const o = window.__atlas.viewer.objekte;
+    const werte = (id) => ({ blass: o.get(id).material.userData.uniforms.uBlass.value, deckend: o.get(id).material.opacity });
+    return { gewaehlt: werte("gluteus-maximus-r"), nachbar: werte("gluteus-medius-r"), knochen: werte("femur-r") };
+  });
+  assert.deepEqual(zustand.gewaehlt, { blass: 0, deckend: 1 });
+  assert.ok(zustand.nachbar.deckend < 0.3, `anderer Muskel zu deckend: ${zustand.nachbar.deckend}`);
+  assert.deepEqual(zustand.knochen, { blass: 1, deckend: 1 }, "Knochen bleiben sichtbar, nur blass");
+  // Durchsichtige Muskeln fangen keinen Tipp: dort trifft der Strahl den Knochen dahinter.
+  const treffer = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y).map((t) => t.id), femur);
+  assert.ok(!treffer.includes("gluteus-medius-r"), "durchsichtiger Muskel fängt den Strahl");
+});
+
+test("Muskeln: Isolieren zeigt nur den Muskel, „Alles zeigen“ lässt die Ebenen, wie sie waren", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await muskelnAn(seite);
+  await isoliere(seite, "sartorius-r");
+  assert.deepEqual(await isoliert(seite), ["sartorius-r"]);
+  assert.deepEqual(await sichtbareNetze(seite), ["sartorius-r"]);
+  await seite.locator("#karte").getByRole("button", { name: "Alles zeigen" }).click();
+  assert.equal(await isoliert(seite), null);
+  assert.equal(await muskelSchalter(seite).isChecked(), true);
+  assert.equal(await seite.getByRole("switch", { name: "Knochen" }).isChecked(), true);
+  const sichtbar = await sichtbareNetze(seite);
+  assert.ok(sichtbar.includes("femur-r") && sichtbar.includes("gracilis-l"), "nicht alles wieder sichtbar");
+});
+
+test("Muskeln: Auswahl eines Muskels bei ausgeschalteter Ebene schaltet sie ein und fliegt hin", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("soleus-l"));
+  await geladen(seite, "soleus-l");
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("soleus-l").material.opacity === 1);
+  assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true, "Schalter (im zugeklappten Feld) nicht an");
+  assert.equal(await auswahl(seite), "soleus-l");
+  const p = await position(seite, "soleus-l");
+  const rahmen = await seite.locator("#ansicht").boundingBox();
+  assert.ok(p.sichtbar && abstand(p, { x: rahmen.x + rahmen.width / 2, y: rahmen.y + rahmen.height / 2 }) < rahmen.height * 0.2,
+    "Kamera nicht beim Muskel");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Muskeln: Durchsichtigkeit wirkt auf die Muskeln, solange sie an sind", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await bereit(seite);
+  await muskelnAn(seite);
+  await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
+  const deckend = (id) => seite.evaluate((id) => window.__atlas.viewer.objekte.get(id).material.opacity, id);
+  assert.equal(await deckend("sartorius-r"), 0.5);
+  assert.equal(await deckend("femur-r"), 1);
+  await muskelSchalter(seite).uncheck();
+  assert.equal(await seite.locator("#durchsicht-wert").innerText(), "0 %", "Regler zeigt jetzt die Knochen");
+});

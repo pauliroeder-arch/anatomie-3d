@@ -1,21 +1,23 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { AUS, knochenVon, nachAuswahl } from "../app/js/isolieren.js";
+import { AUS, sichtbarVon, nachAuswahl } from "../app/js/isolieren.js";
 
 const FEMUR = { id: "femur-r", typ: "knochen" };
+const MUSKEL = { id: "gluteus-maximus-r", typ: "muskel" };
 const TEIL = { id: "os-ilium", typ: "teil", knochen: ["os-coxae-r"] };
 const PUNKT = { id: "trochanter-major", typ: "punkt", knochen: ["femur-r"] };
 const WIRBEL = ["vertebra-th12", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4"];
 const FLAECHE = { id: "seitenflaechen-wirbelkoerper-th12-l4", typ: "punkt", knochen: WIRBEL };
 
-test("knochenVon: ein Knochen selbst, sonst sein Feld knochen", () => {
-  assert.deepEqual(knochenVon(FEMUR), ["femur-r"]);
-  assert.deepEqual(knochenVon(TEIL), ["os-coxae-r"]);
-  assert.deepEqual(knochenVon(PUNKT), ["femur-r"]);
-  assert.deepEqual(knochenVon(FLAECHE), WIRBEL);
-  assert.notEqual(knochenVon(FLAECHE), FLAECHE.knochen, "eine Kopie, nicht die Liste der Daten");
-  assert.deepEqual(knochenVon({ id: "probe", typ: "punkt" }), []);
-  assert.deepEqual(knochenVon(null), []);
+test("sichtbarVon: ein Knochen oder Muskel selbst, sonst sein Feld knochen", () => {
+  assert.deepEqual(sichtbarVon(MUSKEL), ["gluteus-maximus-r"]);
+  assert.deepEqual(sichtbarVon(FEMUR), ["femur-r"]);
+  assert.deepEqual(sichtbarVon(TEIL), ["os-coxae-r"]);
+  assert.deepEqual(sichtbarVon(PUNKT), ["femur-r"]);
+  assert.deepEqual(sichtbarVon(FLAECHE), WIRBEL);
+  assert.notEqual(sichtbarVon(FLAECHE), FLAECHE.knochen, "eine Kopie, nicht die Liste der Daten");
+  assert.deepEqual(sichtbarVon({ id: "probe", typ: "punkt" }), []);
+  assert.deepEqual(sichtbarVon(null), []);
 });
 
 test("nachAuswahl: aus bleibt aus", () => {
@@ -24,14 +26,18 @@ test("nachAuswahl: aus bleibt aus", () => {
 });
 
 test("nachAuswahl: aufgehobene Auswahl und Struktur ohne Knochen behalten die Isolierung", () => {
-  const femur = { an: true, knochen: ["femur-r"] };
+  const femur = { an: true, ids: ["femur-r"] };
   assert.equal(nachAuswahl(femur, null), femur);
   assert.equal(nachAuswahl(femur, { id: "probe", typ: "punkt", knochen: [] }), femur);
 });
 
 test("nachAuswahl: eine neue Auswahl wechselt zu ihren Knochen", () => {
-  const femur = { an: true, knochen: ["femur-r"] };
-  assert.deepEqual(nachAuswahl(femur, { id: "tibia-r", typ: "knochen" }), { an: true, knochen: ["tibia-r"] });
-  assert.deepEqual(nachAuswahl(femur, FLAECHE), { an: true, knochen: WIRBEL });
-  assert.deepEqual(nachAuswahl(femur, TEIL), { an: true, knochen: ["os-coxae-r"] });
+  const femur = { an: true, ids: ["femur-r"] };
+  assert.deepEqual(nachAuswahl(femur, { id: "tibia-r", typ: "knochen" }), { an: true, ids: ["tibia-r"] });
+  assert.deepEqual(nachAuswahl(femur, FLAECHE), { an: true, ids: WIRBEL });
+  assert.deepEqual(nachAuswahl(femur, TEIL), { an: true, ids: ["os-coxae-r"] });
+});
+
+test("nachAuswahl: ein Muskel isoliert nur sich selbst", () => {
+  assert.deepEqual(nachAuswahl({ an: true, ids: ["femur-r"] }, MUSKEL), { an: true, ids: ["gluteus-maximus-r"] });
 });

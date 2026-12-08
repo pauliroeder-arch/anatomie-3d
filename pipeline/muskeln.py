@@ -202,5 +202,6 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung) -> list[dict[s
             "kern": kern, "mehr": mehr, "listen": listen, "hinweis": "",
             "quellen": list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),
             "suchbegriffe": suchbegriffe, "im_skript": kern != [NICHT_IM_SKRIPT],
+            **({"sehne": True} if m.bezug else {}),  # Sehnen und Faszien: silbrig-weiß statt rot
         })
     return strukturen

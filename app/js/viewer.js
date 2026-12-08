@@ -14,6 +14,9 @@ async function ladeDrei() {
 }
 
 const KNOCHEN = 0xdccfb2;
+const MUSKEL = 0x9e3b35;
+const SEHNE = 0xd9d5ca; // silbrig-weiß
+const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
 const KARMIN = 0xc1121f;
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
@@ -110,6 +113,10 @@ class Viewer {
   #strahl = new THREE.Raycaster();
   #schwerpunkte = new Map();
   #schildAnker = null;
+  #auswahl = null; // zuletzt gewählte Struktur, auch für später geladene Ebenen
+  #eigen = null; // IDs, die im Fokus normal bleiben; null: nichts gewählt
+  #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
+  #durchsicht = new Map(); // Ebene → Anteil 0–0,8
 
   constructor(container, renderer, modell) {
     this.container = container;
@@ -141,17 +148,9 @@ class Viewer {
     this.kamera.add(ziel, haupt, gegen);
     this.szene.add(this.kamera);
 
-    // Ein benannter Knoten je Knochen (Name = ID), das Netz hängt darunter.
-    for (const knoten of modell.children) {
-      let netz = null;
-      knoten.traverse((objekt) => {
-        if (!netz && objekt.isMesh) netz = objekt;
-      });
-      if (!netz || !knoten.name) continue;
-      netz.material = knochenMaterial(this.grund);
-      netz.userData.id = knoten.name;
-      this.objekte.set(knoten.name, netz);
-    }
+    // Ebenen: je eine Gruppe; die Knochen sind von Anfang an da, die übrigen kommen mit ladeEbene.
+    this.ebenen = new Map();
+    this.#nimmEbene("knochen", modell);
     this.modell = modell;
     this.szene.add(modell);
     this.szene.updateMatrixWorld(true);
@@ -267,19 +266,15 @@ class Viewer {
     this.#beiTipp = rueckruf;
   }
 
-  /** Fokus: Knochen → er normal, alle anderen blass. Teil oder Punkt → sein Knochen normal, Markierung in Karmin
-   *  um die Anker, Namensschild am ersten Anker. null hebt alles auf. */
+  /** Fokus: Knochen oder Muskel → er normal, alle anderen blass, die übrigen Muskeln fast durchsichtig. Teil oder
+   *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker. null hebt alles auf. */
   waehle(struktur, { fliegen = false } = {}) {
-    const knochen = !struktur ? null : struktur.typ === "knochen" ? [struktur.id] : (struktur.knochen ?? []);
-    const anker = struktur && struktur.typ !== "knochen" ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
-    for (const [id, netz] of this.objekte) {
-      const werte = netz.material.userData.uniforms;
-      const eigen = !knochen || knochen.includes(id);
-      werte.uBlass.value = eigen ? 0 : 1;
-      werte.uMarkAnzahl.value = knochen && eigen ? anker.length : 0;
-      werte.uMarkRadius.value = struktur?.radius ?? 0.01;
-      anker.forEach((punkt, i) => werte.uMarkPunkte.value[i].set(...punkt));
-    }
+    const selbst = struktur && (struktur.typ === "knochen" || struktur.typ === "muskel");
+    this.#eigen = !struktur ? null : selbst ? [struktur.id] : (struktur.knochen ?? []);
+    this.#auswahl = struktur;
+    this.#markiere();
+    this.#materialien();
+    const anker = struktur && !selbst ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
     this.#fuelleSchild(struktur, anker[0]);
     const rahmen = fliegen && struktur ? this.#rahmenVon(struktur) : null;
     if (rahmen) this.fliegeZu(rahmen);
@@ -331,10 +326,9 @@ class Viewer {
     this.zeichneBald();
   }
 
-  /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst; ausgeblendete Knochen
-   *  (Ebene aus oder nicht isoliert) zählen nicht. */
+  /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst. Ausgeblendetes (Ebene aus
+   *  oder nicht isoliert) und fast durchsichtige Muskeln im Fokus zählen nicht. */
   strahl(x, y) {
-    if (!this.modell.visible) return [];
     const rahmen = this.renderer.domElement.getBoundingClientRect();
     const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
     this.kamera.updateMatrixWorld();
@@ -385,14 +379,15 @@ class Viewer {
   isoliere(ids) {
     const bekannt = ids ? ids.filter((id) => this.objekte.has(id)) : null;
     if (bekannt && !bekannt.length) return false;
+    this.#isoliert = bekannt;
     for (const [id, netz] of this.objekte) netz.visible = !bekannt || bekannt.includes(id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
     this.zeichneBald();
     return true;
   }
 
-  /** Kugel um die gemeinsame Box dieser Knochen (Ziel des Kameraflugs beim Isolieren); null ohne bekannte ID. */
-  rahmenVonKnochen(ids) {
+  /** Kugel um die gemeinsame Box dieser Objekte (Ziel des Kameraflugs beim Isolieren); null ohne bekannte ID. */
+  rahmenVonObjekten(ids) {
     const box = new THREE.Box3();
     for (const id of ids) {
       const netz = this.objekte.get(id);
@@ -403,11 +398,32 @@ class Viewer {
     return { mitte: kugel.center, radius: kugel.radius };
   }
 
-  /** Ebene Knochen ein- oder ausblenden; ausgeblendet sind auch Marker und Namensschild weg und nichts ist antippbar. */
-  zeigeKnochen(an) {
-    this.modell.visible = Boolean(an);
-    if (this.markerPunkte) this.markerPunkte.visible = this.modell.visible;
+  /** Ebene ein- oder ausblenden; ausgeblendet ist nichts von ihr antippbar. Ohne Knochen sind auch Marker und
+   *  Namensschild weg. false, wenn die Ebene noch nicht geladen ist. */
+  zeigeEbene(name, an) {
+    const gruppe = this.ebenen.get(name);
+    if (!gruppe) return false;
+    gruppe.visible = Boolean(an);
+    if (name === "knochen" && this.markerPunkte) this.markerPunkte.visible = gruppe.visible;
     this.zeichneBald();
+    return true;
+  }
+
+  /** Lädt eine weitere Ebene (glTF als ArrayBuffer), zunächst ausgeblendet. Auswahl, Isolierung und Durchsicht gelten
+   *  gleich auch für sie. `sehnen`: IDs, die silbrig-weiß statt rot erscheinen. */
+  async ladeEbene(name, puffer, { sehnen = [] } = {}) {
+    if (this.ebenen.has(name)) return;
+    const gltf = await new GLTFLoader().parseAsync(puffer, "");
+    if (this.ebenen.has(name)) return;
+    gltf.scene.visible = false;
+    this.#nimmEbene(name, gltf.scene, { sehnen });
+    this.szene.add(gltf.scene);
+    gltf.scene.updateMatrixWorld(true);
+    for (const netz of this.objekte.values()) {
+      if (netz.userData.ebene === name) netz.visible = !this.#isoliert || this.#isoliert.includes(netz.userData.id);
+    }
+    this.#markiere();
+    this.#materialien();
   }
 
   /** Kamera als reines JSON (für den Zustand beim Neustart). */
@@ -429,16 +445,58 @@ class Viewer {
     return true;
   }
 
-  /** Durchsicht aller Knochen, 0 (undurchsichtig) bis 0,8. */
-  setzeDurchsicht(wert) {
-    const anteil = THREE.MathUtils.clamp(Number(wert) || 0, 0, 0.8);
+  /** Durchsicht einer Ebene, 0 (undurchsichtig) bis 0,8. */
+  setzeDurchsicht(wert, ebene = "knochen") {
+    this.#durchsicht.set(ebene, THREE.MathUtils.clamp(Number(wert) || 0, 0, 0.8));
+    this.#materialien();
+  }
+
+  /** Netze einer Ebene übernehmen: ein benannter Knoten je Struktur (Name = ID), das Netz hängt darunter. */
+  #nimmEbene(name, gruppe, { sehnen = [] } = {}) {
+    for (const knoten of gruppe.children) {
+      let netz = null;
+      knoten.traverse((objekt) => {
+        if (!netz && objekt.isMesh) netz = objekt;
+      });
+      if (!netz || !knoten.name) continue;
+      const farbe = name === "knochen" ? KNOCHEN : sehnen.includes(knoten.name) ? SEHNE : MUSKEL;
+      netz.material = ebenenMaterial(this.grund, farbe, name === "knochen" ? 0.8 : 0.55);
+      netz.userData.id = knoten.name;
+      netz.userData.ebene = name;
+      this.objekte.set(knoten.name, netz);
+    }
+    this.ebenen.set(name, gruppe);
+  }
+
+  /** Markierung in Karmin um die Anker der Auswahl, nur auf ihren eigenen Knochen. */
+  #markiere() {
+    const struktur = this.#auswahl;
+    const selbst = struktur && (struktur.typ === "knochen" || struktur.typ === "muskel");
+    const anker = struktur && !selbst ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
+    for (const [id, netz] of this.objekte) {
+      const werte = netz.material.userData.uniforms;
+      werte.uMarkAnzahl.value = this.#eigen?.includes(id) ? anker.length : 0;
+      werte.uMarkRadius.value = struktur?.radius ?? 0.01;
+      anker.forEach((punkt, i) => werte.uMarkPunkte.value[i].set(...punkt));
+    }
+  }
+
+  /** Blässe und Deckkraft aller Netze aus Fokus und Durchsicht. Im Fokus sind die übrigen Muskeln fast durchsichtig
+   *  und fangen keine Tipps (Knochen dahinter bleiben antippbar); Knochen werden nur blass. */
+  #materialien() {
     for (const netz of this.objekte.values()) {
+      const { id, ebene } = netz.userData;
+      const eigen = !this.#eigen || this.#eigen.includes(id);
+      const geist = ebene !== "knochen" && !eigen;
       const material = netz.material;
-      if (material.transparent !== anteil > 0) {
-        material.transparent = anteil > 0;
+      material.userData.uniforms.uBlass.value = eigen ? 0 : 1;
+      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1);
+      if (material.transparent !== material.opacity < 1) {
+        material.transparent = material.opacity < 1;
         material.needsUpdate = true;
       }
-      material.opacity = 1 - anteil;
+      material.depthWrite = !geist;
+      netz.userData.geist = geist;
     }
     this.zeichneBald();
   }
@@ -499,14 +557,16 @@ class Viewer {
     return !erster || erster.distance >= entfernung - MARKER_TIEFE;
   }
 
-  /** Netze, die gerade zu sehen sind (der Raycaster von three.js prüft `visible` nicht). */
+  /** Netze, die gerade zu sehen und antippbar sind (der Raycaster von three.js prüft `visible` nicht). */
   #sichtbareNetze() {
-    return [...this.objekte.values()].filter((netz) => netz.visible);
+    return [...this.objekte.values()].filter(
+      (netz) => netz.visible && !netz.userData.geist && this.ebenen.get(netz.userData.ebene)?.visible,
+    );
   }
 
-  /** Kugel, die der Kameraflug zeigen soll: der ganze Knochen oder die Anker mit etwas Umgebung. */
+  /** Kugel, die der Kameraflug zeigen soll: der ganze Knochen oder Muskel oder die Anker mit etwas Umgebung. */
   #rahmenVon(struktur) {
-    if (struktur.typ === "knochen") {
+    if (struktur.typ === "knochen" || struktur.typ === "muskel") {
       const netz = this.objekte.get(struktur.id);
       if (!netz) return null;
       const kugel = new THREE.Box3().setFromObject(netz).getBoundingSphere(new THREE.Sphere());
@@ -650,9 +710,9 @@ float knochenStruktur(vec3 p) {
 }
 `;
 
-/** Knochenmaterial mit feiner Oberflächenstruktur, Markierung um bis zu 8 Anker (Task 7) und Blässe. */
-function knochenMaterial(grund) {
-  const material = new THREE.MeshStandardMaterial({ color: KNOCHEN, roughness: 0.8, metalness: 0 });
+/** Material der Ebenen: Grundfarbe mit feiner Oberflächenstruktur, Markierung um bis zu 8 Anker und Blässe. */
+function ebenenMaterial(grund, farbe, rauheit) {
+  const material = new THREE.MeshStandardMaterial({ color: farbe, roughness: rauheit, metalness: 0 });
   const uniforms = {
     uMarkPunkte: { value: Array.from({ length: MAX_ANKER }, () => new THREE.Vector3()) },
     uMarkAnzahl: { value: 0 },

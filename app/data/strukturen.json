@@ -12342,7 +12342,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sehne": true
   },
   {
    "id": "tendo-calcaneus-l",
@@ -12373,7 +12374,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sehne": true
   },
   {
    "id": "tractus-iliotibialis-r",
@@ -12404,7 +12406,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sehne": true
   },
   {
    "id": "tractus-iliotibialis-l",
@@ -12435,7 +12438,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sehne": true
   }
  ]
 }
