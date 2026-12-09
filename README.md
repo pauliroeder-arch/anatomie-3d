@@ -6,7 +6,7 @@ Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen u
 - 72 Knochen, die 6 Teile der beiden Hüftbeine und **176 geprüfte Knochenpunkte**, 88 je Seite.
 - **Muskeln:** 52 Muskeln je Bein aus den Tabellen der Zusammenfassung, dazu Achillessehne und Tractus iliotibialis, alle geprüft (`docs/pruefung/stufe-3a.md`).
   - Die Ebene ist beim Start aus und wird erst beim ersten Einschalten entpackt (Menü „Ebenen“).
-  - Wer einen Muskel antippt oder sucht, sieht ihn vorne. Die übrigen Muskeln werden zum Schatten und fangen keine Tipps, die Knochen bleiben blass sichtbar.
+  - Wer einen Muskel antippt oder sucht, sieht ihn vorne. Die übrigen Muskeln werden fast durchsichtig, lassen sich aber weiter antippen. Die Knochen bleiben blass sichtbar, ihre Punkte sieht man durch die Muskeln hindurch.
   - Die Karte zeigt **U, A, I** fett, Funktion und Gruppe unter „mehr“.
 - Antippen oder suchen öffnet eine Karte: **lateinischer Name zuerst**, darunter der deutsche. Gibt es einen Namen auf beiden Seiten, steht die Seite dabei.
 - Dazu zeigt die Karte Ursprünge und Ansätze, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.

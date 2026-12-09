@@ -327,7 +327,7 @@ class Viewer {
   }
 
   /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst. Ausgeblendetes (Ebene aus
-   *  oder nicht isoliert) und fast durchsichtige Muskeln im Fokus zählen nicht. */
+   *  oder nicht isoliert) zählt nicht; fast durchsichtige Muskeln im Fokus zählen: Ein Tipp auf sie wählt sie. */
   strahl(x, y) {
     const rahmen = this.renderer.domElement.getBoundingClientRect();
     const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
@@ -482,7 +482,7 @@ class Viewer {
   }
 
   /** Blässe und Deckkraft aller Netze aus Fokus und Durchsicht. Im Fokus sind die übrigen Muskeln fast durchsichtig
-   *  und fangen keine Tipps (Knochen dahinter bleiben antippbar); Knochen werden nur blass. */
+   *  (antippbar, verdecken aber keine Knochenpunkte); Knochen werden nur blass. */
   #materialien() {
     for (const netz of this.objekte.values()) {
       const { id, ebene } = netz.userData;
@@ -553,14 +553,15 @@ class Viewer {
     const richtung = new THREE.Vector3().subVectors(punkt, this.kamera.position);
     const entfernung = richtung.length();
     this.#strahl.set(this.kamera.position, richtung.normalize());
-    const erster = this.#strahl.intersectObjects(this.#sichtbareNetze(), false)[0];
+    const erster = this.#strahl.intersectObjects(this.#sichtbareNetze({ geister: false }), false)[0];
     return !erster || erster.distance >= entfernung - MARKER_TIEFE;
   }
 
-  /** Netze, die gerade zu sehen und antippbar sind (der Raycaster von three.js prüft `visible` nicht). */
-  #sichtbareNetze() {
+  /** Netze, die gerade zu sehen sind (der Raycaster von three.js prüft `visible` nicht). Ohne `geister` nur die
+   *  deckenden: Durch die fast durchsichtigen Muskeln im Fokus bleiben Knochenpunkte zu sehen. */
+  #sichtbareNetze({ geister = true } = {}) {
     return [...this.objekte.values()].filter(
-      (netz) => netz.visible && !netz.userData.geist && this.ebenen.get(netz.userData.ebene)?.visible,
+      (netz) => netz.visible && (geister || !netz.userData.geist) && this.ebenen.get(netz.userData.ebene)?.visible,
     );
   }
 

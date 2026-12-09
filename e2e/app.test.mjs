@@ -1007,9 +1007,32 @@ test("Muskeln: der vorderste sichtbare Körper fängt den Tipp, Fokus macht die 
   assert.deepEqual(zustand.gewaehlt, { blass: 0, deckend: 1 });
   assert.ok(zustand.nachbar.deckend < 0.3, `anderer Muskel zu deckend: ${zustand.nachbar.deckend}`);
   assert.deepEqual(zustand.knochen, { blass: 1, deckend: 1 }, "Knochen bleiben sichtbar, nur blass");
-  // Durchsichtige Muskeln fangen keinen Tipp: dort trifft der Strahl den Knochen dahinter.
-  const treffer = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y).map((t) => t.id), femur);
-  assert.ok(!treffer.includes("gluteus-medius-r"), "durchsichtiger Muskel fängt den Strahl");
+});
+
+test("Muskeln: im Fokus wählt ein Tipp auf einen anderen, durchsichtigen Muskel diesen Muskel", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await muskelnAn(seite);
+  // Ohne Auswahl liegt hier der M. tibialis anterior vorn.
+  const schienbein = await position(seite, "tibialis-anterior-r");
+  assert.equal(await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, schienbein), "tibialis-anterior-r");
+  await seite.evaluate(() => window.__atlas.waehle("gluteus-maximus-r", { fliegen: false }));
+  const deckend = await seite.evaluate(() => window.__atlas.viewer.objekte.get("tibialis-anterior-r").material.opacity);
+  assert.ok(deckend < 0.3, `Tibialis anterior im Fokus zu deckend: ${deckend}`);
+  await seite.mouse.click(schienbein.x, schienbein.y);
+  assert.equal(await auswahl(seite), "tibialis-anterior-r");
+});
+
+test("Muskeln: ein Knochenpunkt bleibt durch durchsichtige Muskeln antippbar", { timeout: 90_000 }, async (t) => {
+  const { seite } = await nurKnochenOeffnen(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await probePunkt(seite, { id: "probe-vorne", latein: "Probe vorne" });
+  await muskelnAn(seite);
+  // Femur gewählt: Die Muskeln davor werden durchsichtig, sein Punkt bleibt zu sehen und antippbar.
+  await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
+  const m = await position(seite, "probe-vorne");
+  await seite.mouse.click(m.x + 5, m.y);
+  assert.equal(await auswahl(seite), "probe-vorne");
 });
 
 test("Muskeln: Isolieren zeigt nur den Muskel, „Alles zeigen“ lässt die Ebenen, wie sie waren", { timeout: 90_000 }, async (t) => {
