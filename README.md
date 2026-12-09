@@ -1,13 +1,19 @@
 # Lernatlas untere Extremität
 
-Ein **drehbares 3D-Knochenmodell** von Becken, Th12 bis L5 und beiden Beinen, gebaut zum Lernen für die **mündliche Physio-Prüfung**.
+Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen und Muskeln, gebaut zum Lernen für die **mündliche Physio-Prüfung**.
 
-**Stand: Stufe 1b.**
+**Stand: Stufe 3a.**
 - 72 Knochen, die 6 Teile der beiden Hüftbeine und **176 geprüfte Knochenpunkte**, 88 je Seite.
+- **Muskeln:** 52 Muskeln je Bein aus den Tabellen der Zusammenfassung, dazu Achillessehne und Tractus iliotibialis, alle geprüft (`docs/pruefung/stufe-3a.md`).
+  - Die Ebene ist beim Start aus und wird erst beim ersten Einschalten entpackt (Menü „Ebenen“).
+  - Wer einen Muskel antippt oder sucht, sieht ihn vorne. Die übrigen Muskeln werden zum Schatten und fangen keine Tipps, die Knochen bleiben blass sichtbar.
+  - Die Karte zeigt **U, A, I** fett, Funktion und Gruppe unter „mehr“.
 - Antippen oder suchen öffnet eine Karte: **lateinischer Name zuerst**, darunter der deutsche. Gibt es einen Namen auf beiden Seiten, steht die Seite dabei.
 - Dazu zeigt die Karte Ursprünge und Ansätze, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.
-- **Isolieren:** Der Knopf auf der Karte zeigt nur die Knochen der Auswahl. „Alles zeigen“ oder Esc holt den Rest zurück.
-- Der Plan für alle Stufen steht in `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md`. Stufe 1b ergänzt ihn: `2026-12-08-linkes-bein-design.md` und `2026-12-08-isolieren-design.md` im selben Ordner.
+- **Suche:** findet Muskeln mit und ohne „M.“ oder „Musculus“. Bei gleich gutem Treffer stehen Muskeln oben. Jeder Vorschlag zeigt das Symbol seiner Ebene.
+- **Isolieren:** Der Knopf auf der Karte zeigt nur die Auswahl, also die Knochen eines Punkts oder den Muskel selbst. „Alles zeigen“ oder Esc holt den Rest zurück.
+- **Durchsichtigkeit:** Der Regler wirkt auf die äußerste sichtbare Ebene. Sind die Muskeln an, wirkt er auf sie, sonst auf die Knochen.
+- Der Plan für alle Stufen steht in `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md`. Stufe 1b ergänzt ihn: `2026-12-08-linkes-bein-design.md` und `2026-12-08-isolieren-design.md` im selben Ordner. Der Plan von Stufe 3a: `docs/superpowers/plans/2026-12-08-stufe-3a-muskeln.md`.
 
 ## Aufbau
 
@@ -17,7 +23,7 @@ Ein **drehbares 3D-Knochenmodell** von Becken, Th12 bis L5 und beiden Beinen, ge
 | `dist/` | Die veröffentlichte **Einzeldatei** `dist/index.html`, gebaut mit `npm run einzeldatei` (nicht im Repo) |
 | `content/` | Inhalte: `knochen.toml` (Knochen, Teile, Punkte, Gelenke, Quellen), `muskeln.toml` (Muskeln und Sehnen) und `zusammenfassung.md` (Spiegel von Tab 1 des Dokuments) |
 | `pipeline/` | Werkzeuge: Z-Anatomy lesen, glätten, Anker setzen, `strukturen.json` bauen, Prüfbilder rendern |
-| `docs/` | Bauplan, Plan, Prüfprotokoll (`docs/pruefung/stufe-1.md`), Recherche |
+| `docs/` | Bauplan, Pläne, Prüfprotokolle (`docs/pruefung/stufe-1.md`, `docs/pruefung/stufe-3a.md`), Recherche |
 | `tests/`, `test-js/`, `e2e/` | Tests: Python, Node, Browser (Playwright) |
 
 ## Voraussetzungen
@@ -99,6 +105,17 @@ SEITE=links node pipeline/pruefbilder.mjs build/strukturen-alle.json build/pruef
 
 - Die rechte Seite gibt `status` in `content/knochen.toml` frei, die linke `status_links` am selben Eintrag.
 - Die letzte Zeile rendert nur die linke Seite, nummeriert L1 bis L88.
+
+## Muskeln prüfen
+
+Jeder Muskel wird auf einem **Prüfbild** kontrolliert: hervorgehoben, mit Namen, U und A, in den zwei Ansichten, in denen am meisten von ihm zu sehen ist. Ergebnis: `docs/pruefung/stufe-3a.md`.
+
+```
+node pipeline/pruefbilder-muskeln.mjs build/pruefbilder-muskeln
+SEITE=links node pipeline/pruefbilder-muskeln.mjs build/pruefbilder-muskeln-links
+```
+
+`tests/test_muskelmodell.py` prüft dazu, dass jeder linke Muskel das Spiegelbild des rechten ist und dass 22 Nachbarpaare richtig zueinander liegen.
 
 ## Lizenzen
 

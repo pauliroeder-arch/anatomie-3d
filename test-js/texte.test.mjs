@@ -10,6 +10,7 @@ test("claude:search nennt beide Beine und das Isolieren", async () => {
   assert.ok(suche, "claude:search fehlt");
   assert.match(suche, /beiden Beinen/);
   assert.match(suche, /isoliert/);
+  assert.match(suche, /Muskelebene/);
 });
 
 test("Beschreibung der 3D-Ansicht nennt beide Beine", async () => {
@@ -17,6 +18,7 @@ test("Beschreibung der 3D-Ansicht nennt beide Beine", async () => {
   const label = html.match(/<div id="ansicht"[^>]*aria-label="([^"]*)"/)?.[1];
   assert.ok(label, "aria-label der 3D-Ansicht fehlt");
   assert.match(label, /und beide Beine$/);
+  assert.match(label, /Knochen und Muskeln/);
 });
 
 test("Kein Text nennt nur das rechte Bein", async () => {
