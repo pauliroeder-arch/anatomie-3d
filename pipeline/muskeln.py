@@ -4,6 +4,7 @@
 ohne `**`) und die Z-Anatomy-Objekte, aus denen sein 3D-Knoten entsteht. Ursprung, Ansatz, Innervation und
 Funktion stehen nicht in der Datei: Die Karte liest sie aus der Tabelle. Sehnen und Faszien ohne eigene Zeile
 nennen statt `zeile` einen Begriff (`bezug`): Ihre Karte zeigt die Muskeln, deren Ansatz ihn nennt.
+`hinweis` steht unter den Kernzeilen der Karte, z. B. wenn das Modell nur einen Teil zeigt.
 Die linken Zwillinge entstehen hier, wie bei den Knochen (Modell spiegelgleich, Inhalte gleich).
 """
 
@@ -32,6 +33,8 @@ _SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _PRAEFIX = re.compile(r"^(?:mm?\.|musculi|musculus)\s+", re.IGNORECASE)
 _NICHT_WORT = re.compile(r"[^\w]+")
+# Zusammenfassung, Abschnitt 6: „Mit * markierte Begriffe stehen nicht im Skript-Text und sind als Standardbegriffe ergänzt.“
+STERN_HINWEIS = "* = steht nicht im Skript-Text, als Standardbegriff ergänzt."
 
 
 @dataclass
@@ -44,6 +47,7 @@ class Muskel:
     region: str = ""
     deutsch: str = ""
     deutsch_quelle: str = ""
+    hinweis: str = ""
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
 
@@ -195,11 +199,13 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung) -> list[dict[s
             region = m.region
         else:
             kern, mehr, region = [NICHT_IM_SKRIPT], [], m.region
+        stern = any("*" in zeile.replace("**", "") for zeile in kern + mehr)
+        hinweis = " ".join(h for h in (m.hinweis, STERN_HINWEIS if stern else "") if h)
         strukturen.append({
             "id": m.id, "typ": "muskel", "ebene": "muskeln",
             "latein": m.latein, "deutsch": m.deutsch, "region": region,
             **({"seite": m.seite} if m.seite else {}),
-            "kern": kern, "mehr": mehr, "listen": listen, "hinweis": "",
+            "kern": kern, "mehr": mehr, "listen": listen, "hinweis": hinweis,
             "quellen": list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),
             "suchbegriffe": suchbegriffe, "im_skript": kern != [NICHT_IM_SKRIPT],
             **({"sehne": True} if m.bezug else {}),  # Sehnen und Faszien: silbrig-weiß statt rot

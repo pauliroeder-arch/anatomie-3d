@@ -156,3 +156,26 @@ def test_jedes_z_anatomy_objekt_gibt_es_auf_beiden_seiten(muskeln, blend):
     objekte = blend.objekte()
     fehlen = [name for m in muskeln for name in m.zanatomy if name not in objekte or blend.mesh(objekte[name]) is None]
     assert fehlen == []
+
+
+def test_hinweis_aus_muskeln_toml_steht_auf_beiden_seiten(tmp_path, zf):
+    from pipeline.muskeln import lade_muskeln, muskel_strukturen
+
+    pfad = _toml(tmp_path, '[[muskel]]\nid = "articularis-genus-r"\nlatein = "M. articularis genus"\n'
+                 'zanatomy = ["Articularis genus muscle.r"]\nregion = "Knie"\nhinweis = "Nur ein Teil dargestellt."\n')
+    rechts, links = muskel_strukturen(lade_muskeln(pfad), zf)
+    assert rechts["hinweis"] == links["hinweis"] == "Nur ein Teil dargestellt."
+
+
+def test_lumbricales_karte_sagt_dass_nur_einer_dargestellt_ist(karten):
+    # Z-Anatomy hat für die Lumbricales des Fußes ein einziges zusammenhängendes Netz: einen Muskel, nicht vier.
+    for seite in ("r", "l"):
+        assert karten[f"lumbricales-{seite}"]["hinweis"] == "Im Modell ist nur einer der vier Mm. lumbricales dargestellt."
+
+
+def test_stern_der_zusammenfassung_wird_auf_der_karte_erklaert(karten):
+    assert karten["plantaris-r"]["kern"][1] == "**A:** Tuber calcanei*"
+    for muskel in ("plantaris-r", "plantaris-l", "popliteus-r", "fibularis-tertius-l"):
+        assert karten[muskel]["hinweis"] == "* = steht nicht im Skript-Text, als Standardbegriff ergänzt.", muskel
+    assert karten["soleus-r"]["hinweis"] == ""
+    assert karten["gluteus-maximus-r"]["hinweis"] == ""

@@ -6,6 +6,7 @@
 #           Zusammenfassung in einer Zeile führt (Köpfe des Gastrocnemius, Adductor minimus, Sehne des EDL).
 # bezug:    für Sehnen und Faszien ohne eigene Zeile: Begriff, den die Ansatz-Zellen der Muskeln nennen.
 # latein:   Terminologia Anatomica; muss zur Zeile passen (pipeline/muskeln.py: latein_passt).
+# hinweis:  optional, steht auf der Karte unter den Kernzeilen (z. B. wenn das Modell nur einen Teil zeigt).
 # Deutsche Namen nur mit Quelle (Bauplan 9); bis dahin zeigt die App nur Latein.
 
 [[muskel]]
@@ -289,6 +290,8 @@ id = "lumbricales-r"
 latein = "Mm. lumbricales"
 zeile = "Lumbricales I–IV"
 zanatomy = ["Lumbrical muscles of foot.r"]
+# Z-Anatomy hat für die Lumbricales des Fußes nur ein Netz: einen Muskel (Prüfprotokoll Stufe 3a).
+hinweis = "Im Modell ist nur einer der vier Mm. lumbricales dargestellt."
 
 [[muskel]]
 id = "interossei-plantares-r"
