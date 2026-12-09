@@ -26,3 +26,11 @@ test("Kein Text nennt nur das rechte Bein", async () => {
     assert.doesNotMatch(await lies(pfad), /rechte[ms]? Bein/, pfad);
   }
 });
+
+test("Quellen nennen Knochen und Muskeln aus Z-Anatomy", async () => {
+  const html = await lies("app/index.html");
+  assert.match(html, /<p>Die Knochen und Muskeln stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
+  const lizenz = await lies("LICENSE-DATEN.md");
+  assert.match(lizenz, /das Muskelmodell `app\/models\/muskeln\.glb`/);
+  assert.match(lizenz, /\*\*Muskeln:\*\*/);
+});
