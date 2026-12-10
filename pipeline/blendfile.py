@@ -1,7 +1,8 @@
 """Liest eine .blend-Datei nur als Daten.
 
 Es wird nichts aus der Datei ausgeführt: Der Leser wertet nur die SDNA-Beschreibung
-(Strukturen und Feldgrößen) aus und liest damit Objekte, Netze und Hook-Modifier.
+(Strukturen und Feldgrößen) aus und liest damit Objekte, Netze, Kanten, Hautradien
+und den Modifier-Stapel (Hook, Subdivision Surface, Solidify, Skin).
 Unterstützt wird das klassische Dateiformat (Kopf `BLENDER-v` / `BLENDER_v`).
 """
 
@@ -15,9 +16,14 @@ from pathlib import Path
 import numpy as np
 
 CD_MVERT = 0
+CD_MEDGE = 3
 CD_MPOLY = 25
 CD_MLOOP = 26
+CD_MVERT_SKIN = 36
+CD_CREASE = 30
 MODIFIER_HOOK = 9
+MODIFIER_TYPEN = {1: "subsurf", 9: "hook", 33: "solidify", 42: "skin"}
+MODIFIER_FUERS_RENDERN = 2  # ModifierData.mode: eModifierMode_Render
 
 
 def dna_feld(name: str, zeiger: int, typgroesse: int) -> tuple[str, int]:
@@ -55,6 +61,19 @@ class Hook:
     indizes: list[int]
     kraft: float
     falloff: float
+
+
+@dataclass(frozen=True)
+class Modifier:
+    """Ein Eintrag im Modifier-Stapel. `werte` nur für subsurf und solidify.
+
+    subsurf: stufen (renderLevels), art (0 = Catmull-Clark), rand (0 = Randglättung „All“),
+    falten (1 = „Use Creases“). solidify: dicke, versatz (offset_fac), rand_fuellen, modus (0 = einfach).
+    """
+
+    typ: str
+    name: str
+    werte: dict[str, float]
 
 
 @dataclass(frozen=True)
@@ -177,6 +196,12 @@ class BlendFile:
     def _float(self, daten: bytes, o: int) -> float:
         return struct.unpack(self.ende + "f", daten[o : o + 4])[0]
 
+    def _wert(self, daten: bytes, struktur: str, name: str) -> float:
+        """Zahlenfeld einer Struktur, gelesen nach seinem Typ in der SDNA."""
+        o, typ, _ = self._strukturen[struktur][name]
+        formate = {"char": "b", "uchar": "B", "int8_t": "b", "uint8_t": "B", "short": "h", "int": "i", "float": "f"}
+        return struct.unpack(self.ende + formate[typ], daten[o : o + struct.calcsize(formate[typ])])[0]
+
     def _matrix(self, daten: bytes, o: int) -> np.ndarray:
         werte = struct.unpack(self.ende + "16f", daten[o : o + 64])
         return np.array(werte, dtype=np.float64).reshape(4, 4).T  # gespeichert spaltenweise
@@ -246,11 +271,10 @@ class BlendFile:
         return out
 
     def mesh(self, objekt: Objekt) -> Mesh | None:
-        i = self._id_bloecke.get(objekt.daten)
-        if i is None or self._bloecke[i].code[:2] != b"ME":
+        mb = self._mesh_block(objekt)
+        if mb is None:
             return None
-        d = self._lies(i)
-        lokal = self._lokale_daten(i)
+        d, lokal = mb
         n_punkte = self._int(d, self._feld("Mesh", "totvert"))
         n_poly = self._int(d, self._feld("Mesh", "totpoly"))
         punkte = None
@@ -289,20 +313,122 @@ class BlendFile:
                 )
         return Mesh(punkte.astype(np.float64), polygone)
 
-    # ---- Hooks -----------------------------------------------------------
-    def hooks(self, objekt: Objekt) -> list[Hook]:
+    def _mesh_block(self, objekt: Objekt) -> tuple[bytes, dict[int, int]] | None:
+        i = self._id_bloecke.get(objekt.daten)
+        if i is None or self._bloecke[i].code[:2] != b"ME":
+            return None
+        return self._lies(i), self._lokale_daten(i)
+
+    def kanten(self, objekt: Objekt) -> np.ndarray:
+        """Kanten (m × 2, Punktindizes) aus der Schicht CD_MEDGE."""
+        mb = self._mesh_block(objekt)
+        if mb is None:
+            return np.zeros((0, 2), dtype=np.int64)
+        d, lokal = mb
+        n = self._int(d, self._feld("Mesh", "totedge"))
+        me = self._strukturen["MEdge"]
+        schritt = sum(g for (_, _, g) in me.values())
+        for typ, _, zeiger in self._schichten(d, lokal, "edata"):
+            if typ == CD_MEDGE and zeiger in lokal and n > 0:
+                roh = self._lies(lokal[zeiger])
+                out = np.empty((n, 2), dtype=np.int64)
+                for k in range(n):
+                    out[k] = (self._int(roh, k * schritt + me["v1"][0]), self._int(roh, k * schritt + me["v2"][0]))
+                return out
+        return np.zeros((0, 2), dtype=np.int64)
+
+    def falten(self, objekt: Objekt) -> np.ndarray:
+        """Edge Crease je Kante (0 bis 1, Reihenfolge wie `kanten`).
+
+        Aus der Schicht CD_CREASE in `edata`, sonst aus `MEdge.crease` (0 bis 255).
+        """
+        mb = self._mesh_block(objekt)
+        if mb is None:
+            return np.zeros(0)
+        d, lokal = mb
+        n = self._int(d, self._feld("Mesh", "totedge"))
+        schichten = {t: z for (t, _, z) in self._schichten(d, lokal, "edata") if z in lokal}
+        if CD_CREASE in schichten:
+            roh = self._lies(lokal[schichten[CD_CREASE]])
+            return np.frombuffer(roh[: 4 * n], dtype=self.ende + "f4").astype(np.float64)
+        me = self._strukturen["MEdge"]
+        if CD_MEDGE in schichten and "crease" in me:
+            schritt = sum(g for (_, _, g) in me.values())
+            roh = self._lies(lokal[schichten[CD_MEDGE]])
+            return np.array([roh[k * schritt + me["crease"][0]] for k in range(n)], dtype=np.float64) / 255.0
+        return np.zeros(n)
+
+    def hautradien(self, objekt: Objekt) -> np.ndarray | None:
+        """Radien (n × 2) des Skin-Modifiers aus CD_MVERT_SKIN; None ohne diese Schicht."""
+        mb = self._mesh_block(objekt)
+        if mb is None:
+            return None
+        d, lokal = mb
+        n = self._int(d, self._feld("Mesh", "totvert"))
+        ms = self._strukturen["MVertSkin"]
+        schritt = sum(g for (_, _, g) in ms.values())
+        for typ, _, zeiger in self._schichten(d, lokal, "vdata"):
+            if typ == CD_MVERT_SKIN and zeiger in lokal:
+                roh = self._lies(lokal[zeiger])
+                o = ms["radius"][0]
+                return np.array(
+                    [struct.unpack(self.ende + "2f", roh[k * schritt + o : k * schritt + o + 8]) for k in range(n)],
+                    dtype=np.float64,
+                )
+        return None
+
+    # ---- Modifier --------------------------------------------------------
+    def _modifier_daten(self, objekt: Objekt) -> list[bytes]:
+        """Die ModifierData-Blöcke eines Objekts in Stapelreihenfolge."""
         md = self._strukturen["ModifierData"]
-        ho = self._strukturen["HookModifierData"]
-        anzahl_feld = "indexar_num" if "indexar_num" in ho else "totindex"
         lokal = self._lokale_daten(objekt.block)
-        namen = {self._bloecke[o.block].alt: o.name for o in self.objekte().values()}
-        out: list[Hook] = []
+        out: list[bytes] = []
         zeiger = objekt.modifier
         besucht = set()
         while zeiger and zeiger in lokal and zeiger not in besucht:
             besucht.add(zeiger)
             d = self._lies(lokal[zeiger])
-            if self._int(d, md["type"][0]) == MODIFIER_HOOK:
+            out.append(d)
+            zeiger = self._zeiger_bei(d, md["next"][0])
+        return out
+
+    def modifier(self, objekt: Objekt) -> list[Modifier]:
+        """Der Modifier-Stapel, nur die fürs Rendern eingeschalteten Einträge."""
+        md = self._strukturen["ModifierData"]
+        out: list[Modifier] = []
+        for d in self._modifier_daten(objekt):
+            if not int(self._wert(d, "ModifierData", "mode")) & MODIFIER_FUERS_RENDERN:
+                continue
+            nummer = int(self._wert(d, "ModifierData", "type"))
+            typ = MODIFIER_TYPEN.get(nummer, f"typ{nummer}")
+            name = d[md["name"][0] : md["name"][0] + 64].split(b"\0")[0].decode("utf-8", "replace")
+            werte: dict[str, float] = {}
+            if typ == "subsurf":
+                werte = {
+                    "stufen": self._wert(d, "SubsurfModifierData", "renderLevels"),
+                    "art": self._wert(d, "SubsurfModifierData", "subdivType"),
+                    "rand": self._wert(d, "SubsurfModifierData", "boundary_smooth"),
+                    "falten": (int(self._wert(d, "SubsurfModifierData", "flags")) >> 4) & 1,  # UseCrease
+                }
+            elif typ == "solidify":
+                werte = {
+                    "dicke": self._wert(d, "SolidifyModifierData", "offset"),
+                    "versatz": self._wert(d, "SolidifyModifierData", "offset_fac"),
+                    "rand_fuellen": int(self._wert(d, "SolidifyModifierData", "flag")) & 1,
+                    "modus": self._wert(d, "SolidifyModifierData", "mode"),
+                }
+            out.append(Modifier(typ, name, werte))
+        return out
+
+    # ---- Hooks -----------------------------------------------------------
+    def hooks(self, objekt: Objekt) -> list[Hook]:
+        ho = self._strukturen["HookModifierData"]
+        anzahl_feld = "indexar_num" if "indexar_num" in ho else "totindex"
+        lokal = self._lokale_daten(objekt.block)
+        namen = {self._bloecke[o.block].alt: o.name for o in self.objekte().values()}
+        out: list[Hook] = []
+        for d in self._modifier_daten(objekt):
+            if int(self._wert(d, "ModifierData", "type")) == MODIFIER_HOOK:
                 n = self._int(d, ho[anzahl_feld][0])
                 iz = self._zeiger_bei(d, ho["indexar"][0])
                 indizes: list[int] = []
@@ -317,5 +443,4 @@ class BlendFile:
                         falloff=self._float(d, ho["falloff"][0]),
                     )
                 )
-            zeiger = self._zeiger_bei(d, md["next"][0])
         return out
