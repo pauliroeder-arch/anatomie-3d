@@ -9,15 +9,19 @@ import trimesh
 from pipeline.build_knochen import baue_anker, schreibe_glb, spiegle_anker
 from pipeline.geometrie import (
     bereinigen,
+    einruecken,
     extrem_punkt,
     glaetten,
+    loecher_schliessen,
     mittlere_kante,
     naechster_oberflaechenpunkt,
     punktnormalen,
+    signiertes_volumen,
     stufen_fuer,
+    unterhalb,
 )
 from pipeline.inhalte import Punkt
-from pipeline.zanatomy import weltgeometrie
+from pipeline.zanatomy import faecher, weltgeometrie
 from pipeline.zwillinge import mit_zwillingen
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -212,3 +216,39 @@ def test_linke_knochen_wie_rechte():
     for k in rechte:
         links = knochen[k[:-2] + "-l"]
         assert links["dreiecke"] == knochen[k]["dreiecke"] and links["zanatomy"].endswith(".l"), k
+
+
+WUERFEL_FLAECHEN = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]  # nach außen
+
+
+def _rohr(ringe=5, n=12):
+    """Offener Zylinder um die y-Achse (Radius 1, y = 0 … ringe − 1), Flächen nach außen."""
+    winkel = 2 * np.pi * np.arange(n) / n
+    punkte = np.array([[np.cos(w), y, np.sin(w)] for y in range(ringe) for w in winkel])
+    dreiecke = []
+    for k in range(ringe - 1):
+        for j in range(n):
+            a, b, c, d = k * n + j, k * n + (j + 1) % n, (k + 1) * n + (j + 1) % n, (k + 1) * n + j
+            dreiecke += [[a, d, c], [a, c, b]]
+    return punkte, np.array(dreiecke, dtype=np.int32)
+
+
+def _randkanten(dreiecke):
+    k = np.sort(np.concatenate([dreiecke[:, [0, 1]], dreiecke[:, [1, 2]], dreiecke[:, [2, 0]]]), axis=1)
+    _, n = np.unique(k, axis=0, return_counts=True)
+    return int((n != 2).sum())
+
+
+def test_geometrie_helfer():
+    d = faecher(WUERFEL_FLAECHEN, WUERFEL)
+    assert signiertes_volumen(WUERFEL, d) == pytest.approx(1.0)
+    assert signiertes_volumen(WUERFEL, d[:, ::-1]) == pytest.approx(-1.0)
+    p, d = _rohr()
+    p2, d2 = unterhalb(p, d, 2.5)
+    assert len(p2) == 36 and len(d2) == 48 and (p2[:, 1] < 2.5).all()
+    assert d2.max() < len(p2)
+    p3, d3 = loecher_schliessen(p2, d2)
+    assert _randkanten(d3) == 0
+    assert signiertes_volumen(p3, d3) == pytest.approx(6.0)  # Zwölfeck (Fläche 3) mal Höhe 2
+    w = faecher(WUERFEL_FLAECHEN, WUERFEL)
+    assert signiertes_volumen(einruecken(WUERFEL, w, 0.1), w) < 1.0

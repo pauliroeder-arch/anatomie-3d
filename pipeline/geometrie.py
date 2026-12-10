@@ -1,4 +1,4 @@
-"""Geometrie der Knochen: mittlere Kantenlänge und Glättung durch Loop-Unterteilung."""
+"""Geometrie der Netze: Kanten, Glättung durch Loop-Unterteilung, Normalen, Volumen, Schnitte und Löcher."""
 
 from __future__ import annotations
 
@@ -68,6 +68,60 @@ def punktnormalen(punkte: np.ndarray, dreiecke: np.ndarray) -> np.ndarray:
         winkel = np.arccos(np.clip(np.einsum("ij,ij->i", u, v), -1.0, 1.0))
         np.add.at(summe, dreiecke[:, i], flaeche * winkel[:, None])
     return _einheit(summe)
+
+
+def signiertes_volumen(punkte: np.ndarray, dreiecke: np.ndarray) -> float:
+    """Signiertes Volumen eines geschlossenen Netzes: positiv, wenn die Flächen nach außen zeigen."""
+    e = punkte[dreiecke]
+    return float(np.einsum("ij,ij->i", e[:, 0], np.cross(e[:, 1], e[:, 2])).sum() / 6.0)
+
+
+def unterhalb(punkte: np.ndarray, dreiecke: np.ndarray, y: float) -> tuple[np.ndarray, np.ndarray]:
+    """Nur die Dreiecke, deren Ecken alle unter `y` liegen, ohne lose Punkte."""
+    d = dreiecke[(punkte[dreiecke][:, :, 1] < y).all(axis=1)]
+    benutzt = np.unique(d)
+    neu = np.full(len(punkte), -1, dtype=np.int64)
+    neu[benutzt] = np.arange(len(benutzt))
+    return punkte[benutzt], neu[d].astype(np.int32).reshape(-1, 3)
+
+
+def loecher_schliessen(punkte: np.ndarray, dreiecke: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Jeden Randring als Fächer um seinen Schwerpunkt schließen, im Umlaufsinn der Nachbarflächen."""
+    gerichtet = np.concatenate([dreiecke[:, [0, 1]], dreiecke[:, [1, 2]], dreiecke[:, [2, 0]]]).tolist()
+    vorhanden = {(a, b) for a, b in gerichtet}
+    weiter: dict[int, list[int]] = {}
+    for a, b in gerichtet:
+        if (b, a) not in vorhanden:  # Randkante a → b: das Loch läuft b → a
+            weiter.setdefault(b, []).append(a)
+    neue_punkte: list[np.ndarray] = []
+    neue_dreiecke: list[list[int]] = []
+    while weiter:
+        start = next(iter(weiter))
+        ring, v = [start], start
+        while v in weiter:
+            naechster = weiter[v].pop()
+            if not weiter[v]:
+                del weiter[v]
+            if naechster == start:
+                break
+            ring.append(naechster)
+            v = naechster
+        if len(ring) < 3:
+            continue
+        mitte = len(punkte) + len(neue_punkte)
+        neue_punkte.append(punkte[ring].mean(axis=0))
+        neue_dreiecke += [[ring[i], ring[(i + 1) % len(ring)], mitte] for i in range(len(ring))]
+    if not neue_punkte:
+        return punkte, dreiecke
+    return (
+        np.vstack([punkte, np.array(neue_punkte)]),
+        np.vstack([dreiecke, np.array(neue_dreiecke, dtype=dreiecke.dtype)]),
+    )
+
+
+def einruecken(punkte: np.ndarray, dreiecke: np.ndarray, abstand: float) -> np.ndarray:
+    """Punkte um `abstand` gegen ihre Normale verschoben (nach innen, wenn die Flächen nach außen zeigen)."""
+    return punkte - abstand * punktnormalen(punkte, dreiecke)
 
 
 def glaetten(punkte: np.ndarray, dreiecke: np.ndarray, stufen: int) -> tuple[np.ndarray, np.ndarray]:
