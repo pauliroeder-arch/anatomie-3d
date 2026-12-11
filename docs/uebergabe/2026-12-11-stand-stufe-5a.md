@@ -391,7 +391,8 @@ Branch `claude/gallant-sagan-os2tg2` (von `b98a9ea` abgezweigt) und veröffentli
 ## 11. Nachtrag (11.12.2026): Sehne des M. rectus femoris über der Patella
 
 Rückmeldung der Nutzerin bzw. des Nutzers: Der Rectus femoris lief unter der Patella; sein sehniger Anteil
-gehört über die Patella gespannt. Gleicher Branch wie Abschnitt 10.
+gehört über die Patella gespannt. Gleicher Branch wie Abschnitt 10; veröffentlicht als Artefakt-Version
+`1796983898-6f9e`.
 
 - **Befund (Sonde):** Z-Anatomy führt die Sehne durch und hinter die Patella. In Patellahöhe liegen von
   495 Punkten des Rectus femoris 245 in der Patella, 111 dahinter, 119 daneben, 20 davor. Zusammenfassung,
