@@ -37,20 +37,21 @@ from pipeline.zanatomy import merkmal_anker, weltgeometrie  # noqa: E402
 from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
 
-def schreibe_glb(teile: list[tuple[str, np.ndarray, np.ndarray] | tuple[str, np.ndarray, np.ndarray, np.ndarray]],
-                 pfad: str | Path) -> None:
+def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
     """Ein Knoten je Teil (Knochen oder Muskel), Knotenname = ID, glatte Normalen je Punkt.
 
-    Ein vierter Eintrag (Sehnenanteil 0 bis 1 je Punkt) wird die Punktfarbe COLOR_0: grau, Rot = Anteil.
-    Die App liest daraus nur den Anteil und wählt die Farben selbst (`app/js/viewer.js`)."""
+    Teil: (ID, Punkte, Dreiecke[, Sehnenanteil[, Normalen nach Fläche]]). Der Sehnenanteil (0 bis 1 je Punkt) wird
+    die Punktfarbe COLOR_0: grau, Rot = Anteil. Die App liest daraus nur den Anteil und wählt die Farben selbst
+    (`app/js/viewer.js`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
     szene = trimesh.Scene()
     for kennung, punkte, dreiecke, *rest in teile:
         farben = None
         if rest:
             grau = np.round(np.clip(rest[0], 0, 1) * 255)
             farben = np.c_[grau, grau, grau, np.full(len(grau), 255)].astype(np.uint8)
+        normalen = punktnormalen(punkte, dreiecke, nach_flaeche=rest[1] if len(rest) > 1 else None)
         netz = trimesh.Trimesh(
-            vertices=punkte, faces=dreiecke, vertex_normals=punktnormalen(punkte, dreiecke),
+            vertices=punkte, faces=dreiecke, vertex_normals=normalen,
             vertex_colors=farben, process=False,
         )
         szene.add_geometry(netz, node_name=kennung, geom_name=kennung)

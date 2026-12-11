@@ -48,6 +48,7 @@ class Muskel:
     deutsch: str = ""
     deutsch_quelle: str = ""
     hinweis: str = ""
+    ueber: list[str] = field(default_factory=list)  # Z-Anatomy-Knochen (.r), über die die Sehne gelegt wird
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
 
@@ -75,7 +76,10 @@ def _eintrag(roh: Any) -> Muskel:
 
 
 def _zwillinge(m: Muskel) -> list[Muskel]:
-    links = replace(m, id=links_id(m.id), zanatomy=[n[:-2] + ".l" if n.endswith(".r") else n for n in m.zanatomy],
+    def spiegel(namen: list[str]) -> list[str]:
+        return [n[:-2] + ".l" if n.endswith(".r") else n for n in namen]
+
+    links = replace(m, id=links_id(m.id), zanatomy=spiegel(m.zanatomy), ueber=spiegel(m.ueber),
                     seite=LINKS, zwilling_von=m.id)
     return [replace(m, seite=RECHTS), links]
 
@@ -149,7 +153,7 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung) -> list[str]:
         for name in ("latein", "zanatomy"):
             if not getattr(m, name):
                 fehler.append(f"{m.id}: Pflichtfeld „{name}“ fehlt")
-        for name in m.zanatomy:
+        for name in [*m.zanatomy, *m.ueber]:
             if not name.endswith(".r"):
                 fehler.append(f"{m.id}: Z-Anatomy-Name „{name}“ endet nicht auf „.r“, der linke Zwilling fehlt")
         if m.zeile:

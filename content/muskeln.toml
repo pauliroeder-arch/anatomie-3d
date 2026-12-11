@@ -7,6 +7,8 @@
 # bezug:    für Sehnen und Faszien ohne eigene Zeile: Begriff, den die Ansatz-Zellen der Muskeln nennen.
 # latein:   Terminologia Anatomica; muss zur Zeile passen (pipeline/muskeln.py: latein_passt).
 # hinweis:  optional, steht auf der Karte unter den Kernzeilen (z. B. wenn das Modell nur einen Teil zeigt).
+# ueber:    optional, Z-Anatomy-Knochen (.r), über die die Sehne gelegt wird, wo Z-Anatomy sie hindurch- oder
+#           dahinterführt (pipeline/geometrie.py: ueber_legen). Beleg steht beim Eintrag.
 # Deutsche Namen nur mit Quelle (Bauplan 9); bis dahin zeigt die App nur Latein.
 
 [[muskel]]
@@ -122,6 +124,9 @@ id = "rectus-femoris-r"
 latein = "M. rectus femoris"
 zeile = "Quadriceps: Rectus femoris"
 zanatomy = ["Rectus femoris muscle.r"]
+# Z-Anatomy führt die Sehne durch und hinter die Patella (Sonde 11.12.2026: in Patellahöhe 245 von 495 Punkten in
+# der Patella, 111 dahinter, 20 davor). Zusammenfassung, Abschnitt 2: Patella „eingelagert in Quadricepssehne“.
+ueber = ["Patella.r"]
 
 [[muskel]]
 id = "vastus-medialis-r"

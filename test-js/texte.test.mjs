@@ -32,7 +32,10 @@ test("Quellen nennen Knochen und Muskeln aus Z-Anatomy", async () => {
   const html = await lies("app/index.html");
   assert.match(html, /<p>Die Knochen und Muskeln stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
   assert.match(html, /Sehnen[^<]*nach den Materialien von Z-Anatomy/);
+  // Verändertes Modell: Die Rectus-femoris-Sehne ist über die Patella gelegt; Seite und Lizenzdatei sagen es
+  assert.match(html, /M\. rectus femoris[^<]*über die Patella gelegt[^<]*„eingelagert in Quadricepssehne“/);
   const lizenz = await lies("LICENSE-DATEN.md");
   assert.match(lizenz, /das Muskelmodell `app\/models\/muskeln\.glb`/);
   assert.match(lizenz, /\*\*Muskeln:\*\*/);
+  assert.match(lizenz, /M\. rectus femoris[^\n]*über die Patella gelegt/);
 });

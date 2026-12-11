@@ -60,17 +60,27 @@ def _einheit(v: np.ndarray) -> np.ndarray:
     return np.divide(v, laenge, out=np.zeros_like(v), where=laenge > 0)
 
 
-def punktnormalen(punkte: np.ndarray, dreiecke: np.ndarray) -> np.ndarray:
-    """Glatte Normalen je Punkt: Flächennormalen, gewichtet mit dem Winkel des Dreiecks an diesem Punkt."""
+def punktnormalen(punkte: np.ndarray, dreiecke: np.ndarray, nach_flaeche: np.ndarray | None = None) -> np.ndarray:
+    """Glatte Normalen je Punkt: Flächennormalen, gewichtet mit dem Winkel des Dreiecks an diesem Punkt.
+
+    `nach_flaeche` (ja/nein je Punkt): diese Punkte gewichtet nach der Fläche des Dreiecks. Wo ein Netz verformt
+    wurde, liegen flachgedrückte Splitter mit fast 180° an einer Ecke; nach Winkel zögen sie dort die Normale schräg."""
     ecken = punkte[dreiecke]
-    flaeche = _einheit(np.cross(ecken[:, 1] - ecken[:, 0], ecken[:, 2] - ecken[:, 0]))
+    kreuz = np.cross(ecken[:, 1] - ecken[:, 0], ecken[:, 2] - ecken[:, 0])  # Länge: doppelte Fläche
+    flaeche = _einheit(kreuz)
     summe = np.zeros((len(punkte), 3))
     for i in range(3):
         u = _einheit(ecken[:, (i + 1) % 3] - ecken[:, i])
         v = _einheit(ecken[:, (i + 2) % 3] - ecken[:, i])
         winkel = np.arccos(np.clip(np.einsum("ij,ij->i", u, v), -1.0, 1.0))
         np.add.at(summe, dreiecke[:, i], flaeche * winkel[:, None])
-    return _einheit(summe)
+    normalen = _einheit(summe)
+    if nach_flaeche is not None and np.any(nach_flaeche):
+        summe = np.zeros((len(punkte), 3))
+        for i in range(3):
+            np.add.at(summe, dreiecke[:, i], kreuz)
+        normalen[nach_flaeche] = _einheit(summe)[nach_flaeche]
+    return normalen
 
 
 def signiertes_volumen(punkte: np.ndarray, dreiecke: np.ndarray) -> float:
@@ -183,3 +193,132 @@ def extrem_punkt(punkte: np.ndarray, richtung: str, box: dict | None = None, nah
         raise ValueError(f"kein Punkt in box {box} und nahe {nahe}")
     kandidaten = punkte[auswahl]
     return kandidaten[np.argmax(vorzeichen * kandidaten[:, achse])]
+
+
+def strahltreffer(
+    ursprung: np.ndarray, richtung, punkte: np.ndarray, dreiecke: np.ndarray, block: int = 64
+) -> list[np.ndarray]:
+    """Schnitte der Geraden durch jeden Ursprung (n × 3) in `richtung` mit dem Netz, als Abstände entlang der
+    Richtung (negativ: dahinter), je Ursprung ein Array. Möller-Trumbore über alle Dreiecke, blockweise."""
+    r = _einheit(np.asarray(richtung, dtype=np.float64)[None])[0]
+    a, b, c = punkte[dreiecke[:, 0]], punkte[dreiecke[:, 1]], punkte[dreiecke[:, 2]]
+    e1, e2 = b - a, c - a
+    h = np.cross(r, e2)
+    det = (e1 * h).sum(axis=1)
+    gueltig = np.abs(det) > 1e-18
+    kehr = np.where(gueltig, 1.0 / np.where(gueltig, det, 1.0), 0.0)
+    ursprung = np.atleast_2d(np.asarray(ursprung, dtype=np.float64))
+    out: list[np.ndarray] = []
+    for i in range(0, len(ursprung), block):
+        s = ursprung[i : i + block, None, :] - a[None]  # (m, T, 3)
+        u = kehr * np.einsum("mtk,tk->mt", s, h)
+        q = np.cross(s, e1[None])
+        v = kehr * (q @ r)
+        t = kehr * np.einsum("mtk,tk->mt", q, e2)
+        treffer = gueltig & (u >= 0) & (v >= 0) & (u + v <= 1)
+        out.extend(t[k][treffer[k]] for k in range(len(s)))
+    return out
+
+
+def lage_im_netz(punkte: np.ndarray, dreiecke: np.ndarray, auswahl: np.ndarray, richtung) -> tuple[np.ndarray, np.ndarray]:
+    """Wo die ausgewählten Punkte in der Schicht ihres eigenen Netzes entlang `richtung` liegen: 0 an der Rückseite,
+    1 an der Vorderseite (äußerste Schnitte der Geraden durch den Punkt); dazu der Abstand bis zur Vorderseite.
+    nan, wo die Schicht dort dünner als 0,3 mm ist (Ränder, streifende Geraden)."""
+    t = strahltreffer(punkte[auswahl], richtung, punkte, dreiecke)
+    hinten = np.array([min(0.0, x.min(initial=0.0)) for x in t])
+    vorn = np.array([max(0.0, x.max(initial=0.0)) for x in t])
+    dick = vorn - hinten
+    return np.where(dick > 3e-4, -hinten / np.where(dick > 0, dick, 1.0), np.nan), vorn
+
+
+def ueber_legen(
+    punkte: np.ndarray,
+    dreiecke: np.ndarray,
+    hindernis_p: np.ndarray,
+    hindernis_d: np.ndarray,
+    *,
+    nach=(0.0, 0.0, 1.0),
+    abstand: float = 0.001,
+    dicke: float = 0.002,
+    weite: float = 0.03,
+    radius: float = 0.1,
+) -> np.ndarray:
+    """Legt ein Netz (z. B. eine Sehne) in Richtung `nach` über ein Hindernis (z. B. die Patella), statt es hindurch-
+    oder dahinterlaufen zu lassen. Verschoben wird nur entlang `nach`, nie zurück. In drei Schritten:
+
+    1. Auflage: Jeder Punkt, vor oder hinter dem in Richtung `nach` das Hindernis liegt oder der darin steckt, kommt
+       vor dessen Vorderfläche, `abstand` plus λ·dicke davor; λ ist seine Lage in der Schicht des Netzes (0 hinten,
+       1 vorn, `lage_im_netz`). So wird das Netz dort eine dünne Platte.
+    2. Übergang: Die Verschiebung der übrigen Punkte bis `weite` (quer zur Richtung) neben der Auflage ist harmonisch,
+       wie eine gespannte Haut zwischen der Platte und dem unveränderten Netz: ohne Stufe.
+    3. Mulden: Die Vorderfläche in diesem Bereich wird von vorn wie mit einer Kugel vom Halbmesser `radius` abgetastet
+       (morphologisches Schließen mit einem Paraboloid). Wo die Kugel nicht hineinpasst, etwa wo das Netz hinter dem
+       Rand des Hindernisses abtaucht, wird die Mulde mit einem Bogen dieses Halbmessers überbrückt. Jeder Punkt hebt
+       sich mit der Vorderfläche über ihm, nur die Rückseite (Normale klar nach hinten) bloß um λ mal so viel;
+       zum Rand des Bereichs läuft es aus. Punkte, deren Normale nach vorn zeigt, kommen genau auf die geschlossene
+       Fläche: So verschwinden Stufen des Netzes (fast senkrechte Flächen), statt als Falte stehen zu bleiben.
+
+    Wo die Schicht zu dünn ist, um λ zu messen, gilt λ = (1 + n·nach)/2 aus der Normalen n des Punkts."""
+    r = _einheit(np.asarray(nach, dtype=np.float64)[None])[0]
+    hoehe = punkte @ r
+    quer = punkte - np.outer(hoehe, r)
+    hoehe_h = hindernis_p @ r
+    quer_h = hindernis_p - np.outer(hoehe_h, r)
+    tau = (1.0 + punktnormalen(punkte, dreiecke) @ r) / 2.0
+
+    def lage(netz: np.ndarray, auswahl: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        lam, vorn = lage_im_netz(netz, dreiecke, auswahl, r)
+        return np.where(np.isnan(lam), tau[auswahl], lam), vorn
+
+    # 1. Auflage
+    boden = np.full(len(punkte), -np.inf)
+    innen = np.flatnonzero(((quer >= quer_h.min(axis=0) - 1e-12) & (quer <= quer_h.max(axis=0) + 1e-12)).all(axis=1))
+    for i, t in zip(innen, strahltreffer(punkte[innen], r, hindernis_p, hindernis_d), strict=True):
+        if len(t):
+            boden[i] = hoehe[i] + t.max() + abstand
+    getroffen = np.flatnonzero(np.isfinite(boden))
+    muss = np.zeros(len(punkte))
+    if len(getroffen):
+        muss[getroffen] = np.maximum(0.0, boden[getroffen] + lage(punkte, getroffen)[0] * dicke - hoehe[getroffen])
+    auflage = muss > 0
+    if not auflage.any():
+        return punkte.copy()
+
+    # 2. Übergang: frei sind die übrigen Punkte bis `weite` quer neben der Auflage; alle anderen bleiben
+    abst = np.empty(len(punkte))
+    quer_a = quer[auflage]
+    for i in range(0, len(punkte), 256):
+        abst[i : i + 256] = np.linalg.norm(quer[i : i + 256, None, :] - quer_a[None, :, :], axis=2).min(axis=1)
+    bereich = np.flatnonzero(abst <= weite)
+    frei = np.setdiff1d(bereich, np.flatnonzero(auflage))
+    a, b = kanten(dreiecke).T
+    grad = np.bincount(a, minlength=len(punkte)) + np.bincount(b, minlength=len(punkte))
+    schub = muss.copy()
+    for _ in range(50_000):  # Jacobi: jeder freie Punkt auf das Mittel seiner Nachbarn
+        summe = np.bincount(a, weights=schub[b], minlength=len(punkte)) + np.bincount(b, weights=schub[a], minlength=len(punkte))
+        mittel = summe[frei] / np.maximum(grad[frei], 1)
+        aenderung = np.abs(mittel - schub[frei]).max(initial=0.0)
+        schub[frei] = mittel
+        if aenderung < 1e-8:
+            break
+
+    # 3. Mulden der Vorderfläche schließen: Dilatation, dann Erosion, beide mit dem Paraboloid |Δquer|² / (2·radius)
+    lam, vorn = lage(punkte + np.outer(schub, r), bereich)
+    front = hoehe[bereich] + schub[bereich] + vorn  # Vorderfläche über jedem Punkt des Bereichs
+    q = quer[bereich]
+    dilat = np.empty(len(bereich))
+    for i in range(0, len(bereich), 256):
+        q2 = ((q[i : i + 256, None, :] - q[None, :, :]) ** 2).sum(axis=2)
+        dilat[i : i + 256] = (front[None, :] - q2 / (2.0 * radius)).max(axis=1)
+    geschlossen = np.empty(len(bereich))
+    for i in range(0, len(bereich), 256):
+        q2 = ((q[i : i + 256, None, :] - q[None, :, :]) ** 2).sum(axis=2)
+        geschlossen[i : i + 256] = (dilat[None, :] + q2 / (2.0 * radius)).min(axis=1)
+    auslauf = np.clip((weite - abst[bereich]) / (0.25 * weite), 0.0, 1.0)
+    mit = np.where(tau[bereich] > 0.35, 1.0, lam)  # nur die Rückseite (Normale klar nach hinten) bleibt zurück
+    schub[bereich] += mit * auslauf * np.maximum(0.0, geschlossen - front)
+    # Stufen des Netzes (fast senkrechte Flächen, z. B. wo es vorher in den Knochen tauchte) blieben sonst als Falte
+    # stehen: Punkte, deren Normale nach vorn zeigt, kommen genau auf die geschlossene Vorderfläche
+    haut = tau[bereich] > 0.55
+    schub[bereich] += haut * auslauf * np.maximum(0.0, geschlossen - (hoehe[bereich] + schub[bereich]))
+    return punkte + np.outer(schub, r)

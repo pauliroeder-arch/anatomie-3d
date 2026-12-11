@@ -32,28 +32,30 @@ def test_teile_eines_eintrags_werden_ein_knoten(blend, muskeln):
 
     gastro = [m for m in muskeln if m.id == "gastrocnemius-r"]
     (teil,), bericht = baue_muskeln(blend, gastro)
-    kennung, punkte, dreiecke, sehne = teil
+    kennung, punkte, dreiecke, sehne, flaechig = teil
     einzeln = [bereinigen(*weltgeometrie(blend, name)) for name in gastro[0].zanatomy]
     assert kennung == "gastrocnemius-r"
     assert len(punkte) == sum(len(p) for p, _ in einzeln) == bericht[kennung]["punkte"]
     assert len(dreiecke) == sum(len(d) for _, d in einzeln)
     assert dreiecke.max() == len(punkte) - 1
-    assert sehne.shape == (len(punkte),)
+    assert sehne.shape == flaechig.shape == (len(punkte),)
+    assert not flaechig.any()  # nichts verschoben
 
 
 @pytest.fixture(scope="module")
 def teile(blend, muskeln):
-    """Teile, wie build_muskeln sie schreibt: ID → (Punkte in Metern, Dreiecke, Sehnenanteil je Punkt)."""
+    """Teile, wie build_muskeln sie schreibt: ID → (Punkte in Metern, Dreiecke, Sehnenanteil je Punkt,
+    Punkte mit Normalen nach Fläche)."""
     from pipeline.build_muskeln import baue_muskeln
 
     alle, _ = baue_muskeln(blend, muskeln)
-    return {kennung: (punkte, dreiecke, sehne) for kennung, punkte, dreiecke, sehne in alle}
+    return {kennung: tuple(rest) for kennung, *rest in alle}
 
 
 @pytest.fixture(scope="module")
 def gebaut(teile):
     """Punkte jedes Muskels (ID → Punkte in Metern)."""
-    return {kennung: punkte for kennung, (punkte, _, _) in teile.items()}
+    return {kennung: t[0] for kennung, t in teile.items()}
 
 
 def test_sehnenanteil_je_punkt(blend):
@@ -72,6 +74,42 @@ def test_sehnenanteil_je_punkt(blend):
     assert (s[(y > 1 / 3) & (y < 2 / 3)] == 0).all()
 
 
+def test_rectus_femoris_sehne_liegt_ueber_der_patella(blend, teile):
+    # Z-Anatomy führt die Sehne durch und hinter die Patella; Zusammenfassung: Patella „eingelagert in
+    # Quadricepssehne“. build_muskeln legt sie davor: Jeder Punkt in Patellahöhe, vor dem in Blickrichtung (+z)
+    # die Patella liegt oder der in ihr steckt, liegt jetzt mindestens 1 mm vor ihrer Vorderfläche.
+    from pipeline.geometrie import bereinigen, punktnormalen, strahltreffer
+    from pipeline.zanatomy import weltgeometrie
+
+    for seite in ("r", "l"):
+        pp, pd = bereinigen(*weltgeometrie(blend, f"Patella.{seite}"))
+        punkte = teile[f"rectus-femoris-{seite}"][0]
+        treffer = strahltreffer(punkte, np.array([0.0, 0.0, 1.0]), pp, pd)
+        ueber = [i for i, t in enumerate(treffer) if len(t)]
+        assert len(ueber) > 100, seite  # die Sehne liegt über der Patella
+        assert all(treffer[i].max() <= -0.001 + 1e-9 for i in ueber), seite  # alle davor, mit 1 mm Abstand
+        roh, _ = bereinigen(*weltgeometrie(blend, f"Rectus femoris muscle.{seite}"))  # ein Teil: gleiche Punktfolge
+        assert np.array_equal(punkte[:, :2], roh[:, :2]), seite  # nur nach vorn verschoben
+        fern = np.abs(roh[:, 1] - pp[:, 1].mean()) > 0.08  # 8 cm über oder unter der Patellamitte: unverändert
+        assert np.array_equal(punkte[fern], roh[fern]), seite
+        # Schattierung: Wo verschoben wurde, liegen flachgedrückte Stufendreiecke; die Normalen dort nach Fläche
+        assert np.array_equal(teile[f"rectus-femoris-{seite}"][3], (punkte != roh).any(axis=1)), seite
+        # gespannt, ohne Kerbe: Entlang der Mitte läuft die Vorderseite vom vordersten Punkt der Patella bis 3 cm
+        # darüber nirgends mehr als 2 mm hinter der geraden Verbindung (Z-Anatomy taucht dort hinter die Basis).
+        spitze = pp[np.argmax(pp[:, 2])]
+        vorn = (punktnormalen(punkte, teile[f"rectus-femoris-{seite}"][1])[:, 2] > 0.5) & (np.abs(punkte[:, 0] - spitze[0]) < 0.004)
+        stufen = np.arange(spitze[1], spitze[1] + 0.03 + 1e-9, 0.004)
+        profil = np.array([punkte[vorn & (np.abs(punkte[:, 1] - y) < 0.002), 2].max() for y in stufen])
+        gerade = np.interp(stufen, [stufen[0], stufen[-1]], [profil[0], profil[-1]])
+        assert (profil >= gerade - 0.002).all(), (seite, np.round((profil - gerade) * 1000, 1))
+
+
+def test_normalen_nach_flaeche_nur_wo_verschoben(teile, muskeln):
+    ueber = {m.id for m in muskeln if m.ueber}
+    assert ueber == {"rectus-femoris-r", "rectus-femoris-l"}
+    assert not any(teile[m.id][3].any() for m in muskeln if m.id not in ueber)
+
+
 def test_sehnen_links_wie_rechts(teile, muskeln):
     for m in (m for m in muskeln if m.seite == "links"):
         rechts, links = teile[m.zwilling_von][2], teile[m.id][2]
@@ -79,7 +117,7 @@ def test_sehnen_links_wie_rechts(teile, muskeln):
 
 
 def test_sehnen_im_modell(teile):
-    anteil = {kennung: sehne.mean() for kennung, (_, _, sehne) in teile.items()}
+    anteil = {kennung: t[2].mean() for kennung, t in teile.items()}
     assert anteil["tendo-calcaneus-r"] == anteil["tractus-iliotibialis-r"] == 1
     assert 0.2 < anteil["rectus-femoris-r"] < 0.6 and 0.2 < anteil["semitendinosus-r"] < 0.8
     assert anteil["gluteus-maximus-r"] == 0

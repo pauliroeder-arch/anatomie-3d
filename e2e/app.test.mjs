@@ -1126,6 +1126,31 @@ test("Muskeln: Sehnen silbrig-weiß, Muskelbauch rot", { timeout: 90_000 }, asyn
   assert.deepEqual(konsolenfehler, []);
 });
 
+test("Muskeln: Die Sehne des M. rectus femoris liegt über der Patella", { timeout: 90_000 }, async (t) => {
+  // Z-Anatomy führt sie durch und hinter die Patella; Zusammenfassung: Patella „eingelagert in Quadricepssehne“.
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await muskelnAn(seite);
+  const treffer = await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    const mitte = viewer.mitteVon("patella-r");
+    viewer.setzeKameraZustand({ position: [mitte.x, mitte.y, mitte.z + 0.5], ziel: mitte.toArray() });
+    const bild = viewer.bildschirmPosition(mitte.toArray());
+    const stellen = [];
+    for (const [dx, dy] of [[0, 0], [-12, 0], [12, 0], [0, -12], [0, 12]]) {
+      const alle = viewer.strahl(bild.x + dx, bild.y + dy);
+      const patella = alle.find((t) => t.id === "patella-r");
+      stellen.push({ erster: alle[0]?.id, vorErstem: patella ? alle[0].punkt[2] - patella.punkt[2] : null });
+    }
+    return stellen;
+  });
+  for (const stelle of treffer) {
+    assert.equal(stelle.erster, "rectus-femoris-r", `vorn liegt nicht die Sehne: ${JSON.stringify(treffer)}`);
+    assert.ok(stelle.vorErstem >= 0.001, `Sehne nicht vor der Patella: ${JSON.stringify(treffer)}`);
+  }
+  assert.deepEqual(konsolenfehler, []);
+});
+
 test("Muskeln: Vorschlag mit Muskel-Symbol, Enter öffnet die Karte mit U, A, I fett", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
   await bereit(seite);

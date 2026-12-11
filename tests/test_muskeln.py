@@ -51,6 +51,8 @@ def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln):
     assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
     assert links.zanatomy == ["Psoas major.l"]
     assert len(muskeln) == 2 * 54
+    rectus = {m.id: m for m in muskeln if m.id.startswith("rectus-femoris")}
+    assert rectus["rectus-femoris-r"].ueber == ["Patella.r"] and rectus["rectus-femoris-l"].ueber == ["Patella.l"]
 
 
 def test_latein_passt_zur_zeile(muskeln):
@@ -136,6 +138,8 @@ def test_pruefung_ist_fuer_die_echte_datei_leer(muskeln, zf):
         ('[[muskel]]\nid = "x-r"\nlatein = "M. x"\nzanatomy = ["X.r"]\n', "region"),
         ('[[muskel]]\nid = "x-r"\nlatein = "M. x"\nzanatomy = ["X.r"]\nregion = "Fuß"\ndeutsch = "Schlankmuskel"\n',
          "deutscher Name"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle.r"]\nzeile = "Gracilis"\n'
+         'ueber = ["Patella"]\n', "„Patella“ endet nicht auf „.r“"),
     ],
 )
 def test_pruefung_meldet(tmp_path, zf, eintraege, meldung):

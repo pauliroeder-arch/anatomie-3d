@@ -9,6 +9,7 @@ Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen u
   - Wer einen Muskel antippt oder sucht, sieht ihn vorne. Die übrigen Muskeln werden fast durchsichtig, lassen sich aber weiter antippen. Die Knochen bleiben blass sichtbar, ihre Punkte sieht man durch die Muskeln hindurch.
   - Die Karte zeigt **U, A, I** fett, Funktion und Gruppe unter „mehr“.
   - **Sehnen** sind silbrig-weiß, der Muskelbauch rot. Welche Flächen Sehne sind, kommt aus Z-Anatomy (Material „Tendon“ je Fläche), nicht von Hand. 37 Muskeln je Bein haben Sehne und Bauch; Achillessehne und Tractus iliotibialis sind ganz Sehne. Ein Tipp auf eine Sehne wählt ihren Muskel.
+  - Die Sehne des **M. rectus femoris** liegt **über der Patella** (Zusammenfassung: Patella „eingelagert in Quadricepssehne“). Z-Anatomy führt sie durch und hinter die Patella; das Netz ist dort nur nach vorn verschoben (Feld `ueber` in `muskeln.toml`).
 - Antippen oder suchen öffnet eine Karte: **lateinischer Name zuerst**, darunter der deutsche. Gibt es einen Namen auf beiden Seiten, steht die Seite dabei.
 - Dazu zeigt die Karte Ursprünge und Ansätze, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.
 - **Suche:** findet Muskeln mit und ohne „M.“ oder „Musculus“. Bei gleich gutem Treffer stehen Muskeln oben. Jeder Vorschlag zeigt das Symbol seiner Ebene.
@@ -66,6 +67,7 @@ npm run modell-muskeln
 3. `build_muskeln.py` baut die Muskeln aus `content/muskeln.toml`: ein Knoten je Muskel, beide Seiten, ungeglättet. Ergebnis: `build/muskeln.glb`.
    - Teile, die die Zusammenfassung in einer Zeile führt (z. B. die Köpfe des Gastrocnemius), werden ein Knoten.
    - Je Punkt kommt der **Sehnenanteil** mit (`zanatomy.sehnenanteil`: Anteil der angrenzenden Flächen mit dem Material „Tendon“) und wird die Punktfarbe COLOR_0 (grau, Rot = Anteil). Die App färbt danach (`ebenenMaterial` in `app/js/viewer.js`). Bei reinen Sehnen lässt gltfpack die Farbe weg (überall weiß); die färbt die App über `sehne` in `strukturen.json`.
+   - Nennt ein Eintrag `ueber` (bisher nur der M. rectus femoris: `Patella`), legt `geometrie.ueber_legen` das Netz über diesen Knochen, nur nach vorn verschoben: (1) dünne Platte 1 mm vor seiner Vorderfläche, (2) harmonischer Übergang bis 3 cm daneben, (3) Mulden der Vorderfläche mit 10 cm Halbmesser überbrückt (morphologisches Schließen). Die Normalen der verschobenen Punkte sind nach Fläche gewichtet (flachgedrückte Splitter würden nach Winkel dunkle Flecken machen).
    - `npm run modell-muskeln` vereinfacht auf 40 % nach `app/models/muskeln.glb` (rund 2,8 MB).
 4. `build_inhalte.py` prüft die Inhalte und schreibt `app/data/strukturen.json`.
    - Muskeln: Ursprung, Ansatz, Innervation und Funktion kommen aus der Zeile der Zusammenfassung, die `content/muskeln.toml` nennt. Fehlt die Zeile, bricht der Bau ab.
