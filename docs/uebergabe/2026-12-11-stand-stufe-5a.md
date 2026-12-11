@@ -366,7 +366,8 @@ Frühere Stufen (Details in den Dokumenten unter `docs/pruefung/` und im Git-Ver
 ## 10. Nachtrag (11.12.2026): Sehnen in der Muskelebene
 
 Auf Wunsch der Nutzerin bzw. des Nutzers nach dieser Übergabe ergänzt, außerhalb der Stufe-5a-Tasks, auf
-Branch `claude/gallant-sagan-os2tg2` (von `b98a9ea` abgezweigt) und veröffentlicht.
+Branch `claude/gallant-sagan-os2tg2` (von `b98a9ea` abgezweigt) und veröffentlicht: Artefakt-Version
+`1796981658-3d5e` (Stand 3a mit Sehnen). Die Tabelle in Abschnitt 2 nennt noch die Version davor.
 
 - **Fakt:** Z-Anatomy färbt die Sehnen der Muskeln über ein eigenes Material je Fläche (`MATendon`, Name
   „Tendon“) neben dem Muskelmaterial (z. B. „Biarticular“, „Flexion“). Keine Objekt-Materialien
