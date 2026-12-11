@@ -115,6 +115,7 @@ Drei Wege standen zur Wahl. **Du hast Weg A gewählt.**
 
 - **Eine Namensdatei** `strukturen.json`. Je Struktur: feste ID, Ebene, Name Latein (Schreibweise wie im Skript), Name Deutsch, Synonyme und Abkürzungen (z. B. FHL, TFL), Region, Typ, Inhalte der Infokarte, Quellen, Status (geprüft / ungeprüft), Zuordnung zum 3D-Objekt.
 - **Zuordnung**: Z-Anatomy-Name ↔ FMA-Nummer (anatomo) ↔ lateinischer Name ↔ deutscher Name. Jede Zuordnung wird einmal von Hand bestätigt.
+- **Schwerpunkt Latein** (dein Wunsch vom 09.12.2026): Arbeit an Namen gilt zuerst den lateinischen Begriffen, also Synonymen (M. peroneus = M. fibularis, Tendo Achillis = Tendo calcaneus), Gruppennamen (M. quadriceps femoris, M. triceps surae, Pes anserinus) und Abkürzungen. Deutsche Namen werden nicht weiter recherchiert; vorhandene mit Quelle bleiben als zweite Zeile.
 - **Deutsche Namen nur mit Quelle** (z. B. DocCheck Flexikon, Kenhub). Ohne Quelle zeigt die App nur den lateinischen Namen. [C]
 - **Volle Infokarte** für alles, was in der Zusammenfassung steht. Alle anderen Strukturen zeigen nur Latein + Deutsch und „nicht im Skript“. [C]
 - **Inhalt der Infokarten**:
@@ -130,6 +131,7 @@ Drei Wege standen zur Wahl. **Du hast Weg A gewählt.**
 - **Aufbau einer Karte** (ADHS): die 3 wichtigsten Zeilen fett oben (bei Muskeln U, A, I), der Rest aufklappbar. Immer nur **eine Karte** offen.
 - **„Fehler melden“** an jeder Karte: kopiert eine Zeile (Struktur-ID + was falsch ist) zum Einfügen in den Chat.
 - **Isolieren** an jeder Karte: zeigt nur die Knochen der Auswahl, alles andere ist ausgeblendet; später auch für Muskeln, Bänder und Ähnliches. Einzelheiten in `2026-12-08-isolieren-design.md`.
+- **Ausblenden** (dein Wunsch vom 11.12.2026) an jeder Muskelkarte, nach Stufe 5a auch bei Bändern: Der Muskel verschwindet ganz, die Muskulatur darunter liegt frei und lässt sich antippen. So lässt sich Schicht für Schicht abtragen; „Rückgängig“ und „Alle einblenden“ holen Muskeln zurück. Gebaut nach der Bandebene, Einzelheiten in `2026-12-11-ausblenden-design.md`.
 - **Durchtrittsstellen und Pulspunkte** haben kein eigenes 3D-Objekt. Sie erscheinen als **Markierungsnadeln** mit Namen, sobald die Ebene Leitungsbahnen an ist: die 10 Durchtrittsstellen aus Abschnitt 5 der Zusammenfassung und die 4 Pulspunkte. Antippen öffnet die Karte und hebt den Inhalt hervor (z. B. alles, was durch den Tarsaltunnel zieht). Die Lage jeder Nadel wird aus den umgebenden Strukturen bestimmt und auf einem Prüfbild kontrolliert. [C]
 
 ## 10. Muskel-Suche

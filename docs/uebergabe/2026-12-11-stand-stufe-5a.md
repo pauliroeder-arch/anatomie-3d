@@ -25,7 +25,7 @@ Entscheidungen, die Fehler und Korrekturen beim Programmieren und die gesammelte
 | Was | Wo |
 |---|---|
 | Repo | `pauliroeder-arch/anatomie-3d`, einziger Branch `claude/affectionate-heisenberg-036dd3` (zugleich Standard-Branch, kein `main`) |
-| Bauplan (Spec) | `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md`; daneben die Specs der Zwischenschritte (Einzeldatei, Isolieren, linkes Bein) |
+| Bauplan (Spec) | `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md` ist eine **Kopie** des Bauplan-Dokuments (unten). **Führend ist das Dokument:** Die Kopie wurde zuletzt am 08.12. ganz abgeglichen, §9 am 11.12.; die Baustand-Absätze stehen nur im Dokument. Daneben liegen die Specs der Zwischenschritte (Einzeldatei, Isolieren, linkes Bein) und der geplanten Funktion „Ausblenden“ |
 | Plan Stufe 5a | `docs/superpowers/plans/2026-12-10-stufe-5a-baender.md` (Tasks, Tests, Inhaltstabelle der 42 Bänder); die früheren Pläne liegen im selben Ordner |
 | Ledger 5a | `docs/uebergabe/stufe-5a-ledger.md` (Kopie; das Original liegt git-ignoriert unter `.superpowers/sdd/…`) |
 | Sonden und Messdaten | `docs/uebergabe/sonden/` (Skripte und `daten/`) |
@@ -356,6 +356,8 @@ Frühere Stufen (Details in den Dokumenten unter `docs/pruefung/` und im Git-Ver
 2. Tasks 3 bis 6 und die Schlussprüfung von Stufe 5a.
 3. Rückmeldung, ob Stufe 3a auf dem iPhone läuft.
 4. Später, nicht in 5a:
+   - **Ausblenden** (geplant am 11.12.2026, nach 5a und vor 3b): bestimmte Muskeln entfernen, damit die darunter
+     liegenden frei liegen; Spec `docs/superpowers/specs/2026-12-11-ausblenden-design.md`;
    - **3b:** Ursprungs- und Ansatzflächen am Knochen, lateinische Synonyme und Gruppennamen in der Suche
      (z. B. M. peroneus longus → M. fibularis longus, Tendo Achillis → Tendo calcaneus, M. quadriceps
      femoris, M. triceps surae, Pes anserinus), Abkürzungen wie FHL und EDL, Faserbild,

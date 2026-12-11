@@ -41,4 +41,4 @@ Der Nutzer will eine Struktur **allein** ansehen und von allen Seiten drehen: he
 ## Nicht dabei
 
 - Mehrere Strukturen zusammen isolieren, zum Beispiel das Kniegelenk mit Femur, Tibia und Patella. Das ist später möglich.
-- Einzelne Strukturen gezielt verstecken.
+- Einzelne Strukturen gezielt verstecken. Geplant seit 11.12.2026 als „Ausblenden“: `2026-12-11-ausblenden-design.md`.
