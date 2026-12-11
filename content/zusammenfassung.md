@@ -1,6 +1,6 @@
 # Anatomie-Modell: Untere Extremität
 
-Export des Claude-Dokuments „Anatomie-Modell: Untere Extremität (Zusammenfassung)“, Tab 1, Revision 29 vom 07.12.2026.
+Export des Claude-Dokuments „Anatomie-Modell: Untere Extremität (Zusammenfassung)“, Tab 1, Revision 32 vom 11.12.2026.
 
 ## 1. Ebenen des Modells
 
@@ -187,6 +187,9 @@ Die 3D-App zeigt zu jedem Knochen den deutschen Namen und seine Gelenke. Wo das 
 | Corpus ossis metatarsi | Mittelfußknochen, Körper | [Wikipedia: Mittelfußknochen](https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen) |
 | Caput ossis metatarsi | Mittelfußknochen, Köpfchen (Metatarsalköpfchen) | [Wikipedia: Mittelfußknochen](https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen) |
 | Procc. costales L1–L5 | Rippenfortsätze L1–L5 | [Wikipedia: Lendenwirbel](https://de.wikipedia.org/wiki/Lendenwirbel) |
+| Corpus adiposum infrapatellare | Hoffa-Fettkörper | [DocCheck: Hoffa-Fettkörper](https://flexikon.doccheck.com/de/Hoffa-Fettk%C3%B6rper) |
+| Aponeurosis plantaris | Plantaraponeurose | [DocCheck: Plantaraponeurose](https://flexikon.doccheck.com/de/Plantaraponeurose) |
+| Cartilago articularis | Gelenkknorpel | [DocCheck: Gelenkknorpel](https://flexikon.doccheck.com/de/Gelenkknorpel) |
 
 **Gelenkpartner**
 
@@ -660,6 +663,7 @@ Grundlage: Skript [5\_Diagnostik](https://drive.google.com/file/d/17NdkJpBonBEgt
 **Literatur für Namen und Gelenkpartner** (gelesen über Such-Auszüge)
 
 - DocCheck Flexikon, Knochen: [Os coccygis](https://flexikon.doccheck.com/de/Coccyx), [Brustwirbelsäule](https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule), [Lendenwirbelsäule](https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule), [Tarsus](https://flexikon.doccheck.com/de/Fu%C3%9Fwurzelknochen), [Os cuneiforme](https://flexikon.doccheck.com/de/Os_cuneiforme), [Os metatarsale](https://flexikon.doccheck.com/de/Os_metatarsale), [Phalanx](https://flexikon.doccheck.com/de/Phalanx), [Phalanx media](https://flexikon.doccheck.com/de/Phalanx_media), [Phalanx distalis](https://flexikon.doccheck.com/de/Phalanx_distalis), [Ossa sesamoidea pedis](https://flexikon.doccheck.com/de/Ossa_sesamoidea_pedis)
+- DocCheck Flexikon, Bänder und Knorpel: [Hoffa-Fettkörper](https://flexikon.doccheck.com/de/Hoffa-Fettk%C3%B6rper), [Plantaraponeurose](https://flexikon.doccheck.com/de/Plantaraponeurose), [Gelenkknorpel](https://flexikon.doccheck.com/de/Gelenkknorpel)
 - Deutsche Namen der Knochenpunkte (Nachtrag 08.12.): DocCheck Flexikon [Os ilium](https://flexikon.doccheck.com/de/Os_ilium), [Os pubis](https://flexikon.doccheck.com/de/Os_pubis), [Acetabulum](https://flexikon.doccheck.com/de/Acetabulum), [Femur](https://flexikon.doccheck.com/de/Femur), [Fibula](https://flexikon.doccheck.com/de/Fibula), [Calcaneus](https://flexikon.doccheck.com/de/Calcaneus), [Syndesmosis tibiofibularis](https://flexikon.doccheck.com/de/Syndesmosis_tibiofibularis), [Articulatio sacrococcygea](https://flexikon.doccheck.com/de/Articulatio_sacrococcygea); Wikipedia [Sitzbein](https://de.wikipedia.org/wiki/Sitzbein), [Oberschenkelknochen](https://de.wikipedia.org/wiki/Oberschenkelknochen), [Schienbein](https://de.wikipedia.org/wiki/Schienbein), [Sprungbein](https://de.wikipedia.org/wiki/Sprungbein), [Mittelfußknochen](https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen), [Lendenwirbel](https://de.wikipedia.org/wiki/Lendenwirbel).
 - DocCheck Flexikon, Gelenke: [Hüftgelenk](https://flexikon.doccheck.com/de/Hip_joint), [Kniegelenk](https://flexikon.doccheck.com/de/Knee_joint), [Articulatio tibiofibularis](https://flexikon.doccheck.com/de/Articulatio_tibiofibularis), [Articulatio talocruralis](https://flexikon.doccheck.com/de/Articulatio_talocruralis), [Articulatio subtalaris](https://flexikon.doccheck.com/de/Articulatio_subtalaris), [Articulatio talocalcaneonavicularis](https://flexikon.doccheck.com/de/Articulatio_talocalcaneonavicularis), [Chopart-Gelenklinie](https://flexikon.doccheck.com/de/Chopart-Gelenklinie), [Lisfranc-Gelenklinie](https://flexikon.doccheck.com/de/Lisfranc-Gelenklinie), [Articulatio tarsometatarsalis](https://flexikon.doccheck.com/de/Articulatio_tarsometatarsalis), [Articulatio metatarsophalangealis](https://flexikon.doccheck.com/de/Articulatio_metatarsophalangealis), [Großzehengrundgelenk](https://flexikon.doccheck.com/de/Gro%C3%9Fzehengrundgelenk), [Zehengelenk](https://flexikon.doccheck.com/de/Zehengelenk), [Bandscheibe](https://flexikon.doccheck.com/de/Bandscheibe), [Zwischenwirbelgelenk](https://flexikon.doccheck.com/de/Zwischenwirbelgelenk)
 

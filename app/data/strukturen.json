@@ -12440,6 +12440,1974 @@
    "suchbegriffe": [],
    "im_skript": true,
    "sehne": true
+  },
+  {
+   "id": "ligg-sacroiliaca-anteriora-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. sacroiliaca anteriora",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. sacroiliaca"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-sacroiliaca-anteriora-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. sacroiliaca anteriora",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. sacroiliaca"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-sacroiliaca-interossea-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. sacroiliaca interossea",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. sacroiliaca"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-sacroiliaca-interossea-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. sacroiliaca interossea",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. sacroiliaca"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-sacroiliaca-posteriora-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. sacroiliaca posteriora",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. sacroiliaca"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-sacroiliaca-posteriora-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. sacroiliaca posteriora",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. sacroiliaca"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-iliolumbale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. iliolumbale",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-iliolumbale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. iliolumbale",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sacrotuberale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sacrotuberale",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "rechts",
+   "kern": [
+    "**Ursprung von:** M. gluteus maximus, M. biceps femoris, Caput longum",
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "gluteus-maximus-r",
+      "biceps-femoris-caput-longum-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sacrotuberale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sacrotuberale",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "links",
+   "kern": [
+    "**Ursprung von:** M. gluteus maximus, M. biceps femoris, Caput longum",
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "gluteus-maximus-l",
+      "biceps-femoris-caput-longum-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sacrospinale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sacrospinale",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sacrospinale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sacrospinale",
+   "deutsch": "",
+   "region": "ISG",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** ISG"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-iliofemorale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. iliofemorale",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Im Skript:** stärkstes Band des Körpers",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-iliofemorale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. iliofemorale",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Im Skript:** stärkstes Band des Körpers",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-pubofemorale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. pubofemorale",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-pubofemorale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. pubofemorale",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-ischiofemorale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. ischiofemorale",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-ischiofemorale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. ischiofemorale",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "zona-orbicularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Zona orbicularis",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "zona-orbicularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Zona orbicularis",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-capitis-femoris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. capitis femoris",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**A. obturatoria:** ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-capitis-femoris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. capitis femoris",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**A. obturatoria:** ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "labrum-acetabuli-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Labrum acetabuli",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Im Skript:** Labrum acetabuli = knorpeliger Pfannenrand",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "labrum-acetabuli-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Labrum acetabuli",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Im Skript:** Labrum acetabuli = knorpeliger Pfannenrand",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "lig-patellae-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. patellae",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "rectus-femoris-r",
+      "vastus-medialis-r",
+      "vastus-lateralis-r",
+      "vastus-intermedius-r"
+     ]
+    }
+   ],
+   "hinweis": "Z-Anatomy führt das Lig. patellae als unteres Ende des M. rectus femoris. Hier ist es dort herausgeschnitten, unterhalb der Patellaspitze.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-patellae-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. patellae",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "rectus-femoris-l",
+      "vastus-medialis-l",
+      "vastus-lateralis-l",
+      "vastus-intermedius-l"
+     ]
+    }
+   ],
+   "hinweis": "Z-Anatomy führt das Lig. patellae als unteres Ende des M. rectus femoris. Hier ist es dort herausgeschnitten, unterhalb der Patellaspitze.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-patellae-mediale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum patellae mediale",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Retinacula patellae"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-patellae-mediale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum patellae mediale",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Retinacula patellae"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-patellae-laterale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum patellae laterale",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Retinacula patellae"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-patellae-laterale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum patellae laterale",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Retinacula patellae"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-tibiale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale tibiale",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-tibiale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale tibiale",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-fibulare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale fibulare",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-fibulare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale fibulare",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-cruciatum-anterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. cruciatum anterius",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-cruciatum-anterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. cruciatum anterius",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-cruciatum-posterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. cruciatum posterius",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-cruciatum-posterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. cruciatum posterius",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-transversum-genus-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. transversum genus",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-transversum-genus-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. transversum genus",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-popliteum-obliquum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. popliteum obliquum",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Ansatz von:** M. semimembranosus",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "semimembranosus-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-popliteum-obliquum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. popliteum obliquum",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Ansatz von:** M. semimembranosus",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "semimembranosus-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-popliteum-arcuatum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. popliteum arcuatum",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-popliteum-arcuatum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. popliteum arcuatum",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "meniscus-medialis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Meniscus medialis",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "meniscus-medialis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Meniscus medialis",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "meniscus-lateralis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Meniscus lateralis",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Das Lig. meniscofemorale posterius fehlt im 3D-Modell.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "meniscus-lateralis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Meniscus lateralis",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Das Lig. meniscofemorale posterius fehlt im 3D-Modell.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "corpus-adiposum-infrapatellare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Corpus adiposum infrapatellare",
+   "deutsch": "Hoffa-Fettkörper",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "fett"
+  },
+  {
+   "id": "corpus-adiposum-infrapatellare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Corpus adiposum infrapatellare",
+   "deutsch": "Hoffa-Fettkörper",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "fett"
+  },
+  {
+   "id": "membrana-interossea-cruris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Membrana interossea cruris",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "seite": "rechts",
+   "kern": [
+    "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
+    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus",
+    "**Gruppe:** Unterschenkel"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "tibialis-anterior-r",
+      "extensor-hallucis-longus-r",
+      "extensor-digitorum-longus-r",
+      "tibialis-posterior-r",
+      "flexor-hallucis-longus-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "membrana-interossea-cruris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Membrana interossea cruris",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "seite": "links",
+   "kern": [
+    "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
+    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus",
+    "**Gruppe:** Unterschenkel"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "tibialis-anterior-l",
+      "extensor-hallucis-longus-l",
+      "extensor-digitorum-longus-l",
+      "tibialis-posterior-l",
+      "flexor-hallucis-longus-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "syndesmosis-tibiofibularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Syndesmosis tibiofibularis",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "seite": "rechts",
+   "kern": [
+    "**Verbindet:** distale Enden von Tibia und Fibula",
+    "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
+    "**Gruppe:** Unterschenkel"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Bänder vorne und hinten zwischen den distalen Enden von Tibia und Fibula.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "syndesmosis-tibiofibularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Syndesmosis tibiofibularis",
+   "deutsch": "",
+   "region": "Unterschenkel",
+   "seite": "links",
+   "kern": [
+    "**Verbindet:** distale Enden von Tibia und Fibula",
+    "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
+    "**Gruppe:** Unterschenkel"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Bänder vorne und hinten zwischen den distalen Enden von Tibia und Fibula.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talofibulare-anterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talofibulare anterius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talofibulare-anterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talofibulare anterius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talofibulare-posterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talofibulare posterius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talofibulare-posterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talofibulare posterius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-calcaneofibulare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. calcaneofibulare",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-calcaneofibulare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. calcaneofibulare",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-deltoideum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. deltoideum",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Im Skript:** Lig. deltoideum (4 Anteile)",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Das 3D-Modell zeigt drei der vier Anteile; der vordere Anteil zwischen Tibia und Talus fehlt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-deltoideum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. deltoideum",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Im Skript:** Lig. deltoideum (4 Anteile)",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Das 3D-Modell zeigt drei der vier Anteile; der vordere Anteil zwischen Tibia und Talus fehlt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-calcaneonaviculare-plantare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. calcaneonaviculare plantare",
+   "deutsch": "Pfannenband",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Sustentaculum tali zum Os naviculare",
+    "**Plattfuß:** diffuse Sohlenschmerzen am gedehnten Pfannenband",
+    "**Etage der Fußgewölbe-Verspannung:** 3. OG"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-calcaneonaviculare-plantare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. calcaneonaviculare plantare",
+   "deutsch": "Pfannenband",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Sustentaculum tali zum Os naviculare",
+    "**Plattfuß:** diffuse Sohlenschmerzen am gedehnten Pfannenband",
+    "**Etage der Fußgewölbe-Verspannung:** 3. OG"
+   ],
+   "mehr": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talocalcaneum-interosseum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talocalcaneum interosseum",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talocalcaneum-interosseum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talocalcaneum interosseum",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-bifurcatum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. bifurcatum",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-bifurcatum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. bifurcatum",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-plantare-longum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. plantare longum",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Calcaneus → Os cuboideum + Basen der Ossa metatarsi II–V",
+    "**Ursprung von:** M. flexor digiti minimi brevis, M. opponens digiti minimi",
+    "**Etage der Fußgewölbe-Verspannung:** 3. OG"
+   ],
+   "mehr": [
+    "**Gruppe:** Fuß"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "flexor-digiti-minimi-brevis-r",
+      "opponens-digiti-minimi-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-plantare-longum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. plantare longum",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Calcaneus → Os cuboideum + Basen der Ossa metatarsi II–V",
+    "**Ursprung von:** M. flexor digiti minimi brevis, M. opponens digiti minimi",
+    "**Etage der Fußgewölbe-Verspannung:** 3. OG"
+   ],
+   "mehr": [
+    "**Gruppe:** Fuß"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "flexor-digiti-minimi-brevis-l",
+      "opponens-digiti-minimi-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "aponeurosis-plantaris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Aponeurosis plantaris",
+   "deutsch": "Plantaraponeurose",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen",
+    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand",
+    "**Funktion:** Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe"
+   ],
+   "mehr": [
+    "**Im Skript:** Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)",
+    "**Ursprung von:** M. abductor hallucis, M. flexor digitorum brevis, M. abductor digiti minimi",
+    "**Etage der Fußgewölbe-Verspannung:** EG",
+    "**Gruppe:** Fuß"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "abductor-hallucis-r",
+      "flexor-digitorum-brevis-r",
+      "abductor-digiti-minimi-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "aponeurosis-plantaris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Aponeurosis plantaris",
+   "deutsch": "Plantaraponeurose",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen",
+    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand",
+    "**Funktion:** Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe"
+   ],
+   "mehr": [
+    "**Im Skript:** Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)",
+    "**Ursprung von:** M. abductor hallucis, M. flexor digitorum brevis, M. abductor digiti minimi",
+    "**Etage der Fußgewölbe-Verspannung:** EG",
+    "**Gruppe:** Fuß"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "abductor-hallucis-l",
+      "flexor-digitorum-brevis-l",
+      "abductor-digiti-minimi-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-metatarsale-transversum-profundum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. metatarsale transversum profundum",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Quergewölbe:** Vorfußbogen (passiv): Lig. metatarsale transversum profundum + Plantaraponeurose",
+    "**Ursprung von:** M. adductor hallucis",
+    "**Etage der Fußgewölbe-Verspannung:** 4. OG"
+   ],
+   "mehr": [
+    "**Gruppe:** Fuß"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "adductor-hallucis-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-metatarsale-transversum-profundum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. metatarsale transversum profundum",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Quergewölbe:** Vorfußbogen (passiv): Lig. metatarsale transversum profundum + Plantaraponeurose",
+    "**Ursprung von:** M. adductor hallucis",
+    "**Etage der Fußgewölbe-Verspannung:** 4. OG"
+   ],
+   "mehr": [
+    "**Gruppe:** Fuß"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "adductor-hallucis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-collateralia-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. collateralia",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Seitenbänder der Zehengrund- und Zehengelenke.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-collateralia-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. collateralia",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Seitenbänder der Zehengrund- und Zehengelenke.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-plantaria-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. plantaria",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die plantaren Bänder der Zehengrund- und Zehengelenke.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-plantaria-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. plantaria",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die plantaren Bänder der Zehengrund- und Zehengelenke.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "bursa-iliopectinea-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa iliopectinea",
+   "deutsch": "",
+   "region": "Schleimbeutel",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Schleimbeutel"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-iliopectinea-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa iliopectinea",
+   "deutsch": "",
+   "region": "Schleimbeutel",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Schleimbeutel"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "recessus-suprapatellaris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Recessus suprapatellaris",
+   "deutsch": "",
+   "region": "Schleimbeutel",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Schleimbeutel"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "recessus-suprapatellaris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Recessus suprapatellaris",
+   "deutsch": "",
+   "region": "Schleimbeutel",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Schleimbeutel"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-m-semimembranosi-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa m. semimembranosi",
+   "deutsch": "",
+   "region": "Schleimbeutel",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Schleimbeutel"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-m-semimembranosi-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa m. semimembranosi",
+   "deutsch": "",
+   "region": "Schleimbeutel",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Schleimbeutel"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "schleimbeutel"
   }
  ]
 }

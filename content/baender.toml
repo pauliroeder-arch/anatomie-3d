@@ -1,0 +1,338 @@
+# Inhalte der Bandebene (Stufe 5a): Bänder, Menisken, Membranen und Schleimbeutel aus Ebene 2 der
+# Zusammenfassung, je Eintrag die rechte Seite. Den linken Zwilling erzeugt pipeline/baender.py (.r → .l).
+# pipeline/build_inhalte.py prüft jede Angabe gegen content/zusammenfassung.md und bricht bei jedem Verstoß ab.
+#
+# Felder (Plan docs/superpowers/plans/2026-12-10-stufe-5a-baender.md, Task 3):
+# latein, gruppe, zanatomy  Pflicht. Gruppe ∈ ISG, Hüfte, Knie, Sprunggelenke, Unterschenkel, Fuß, Schleimbeutel.
+# art             band (Vorgabe), faserknorpel, fett, schleimbeutel: bestimmt das Aussehen in der App.
+# unterhalb       Z-Anatomy-Objekt: nur der Teil des (einzigen) zanatomy-Netzes unter seinem tiefsten Punkt.
+# beleg           wörtliche Stelle der Zusammenfassung, wenn das Latein dort nur zusammengefasst steht.
+# deutsch         nur mit deutsch_quelle (Quellen-ID) oder wörtlich in der Zusammenfassung.
+# karte           Zeilen der Karte {titel, text}; text steht wörtlich in der Zusammenfassung.
+# bezug           weitere Begriffe für „Ursprung von“ / „Ansatz von“ (U-/A-Zellen der Muskeltabellen).
+# suchbegriffe    zusätzliche Begriffe für die Suche.
+# hinweis         steht unter den Kernzeilen der Karte (was das 3D-Modell zeigt oder nicht zeigt).
+
+# ================================================================ ISG
+
+[[band]]
+id = "ligg-sacroiliaca-anteriora-r"
+latein = "Ligg. sacroiliaca anteriora"
+gruppe = "ISG"
+zanatomy = ["Anterior sacro-iliac ligament.r"]
+suchbegriffe = ["Ligg. sacroiliaca"]
+
+[[band]]
+id = "ligg-sacroiliaca-interossea-r"
+latein = "Ligg. sacroiliaca interossea"
+gruppe = "ISG"
+zanatomy = ["Interosseous sacro-iliac ligament.r"]
+beleg = "Ligg. sacroiliaca anteriora/interossea/posteriora"
+suchbegriffe = ["Ligg. sacroiliaca"]
+
+[[band]]
+id = "ligg-sacroiliaca-posteriora-r"
+latein = "Ligg. sacroiliaca posteriora"
+gruppe = "ISG"
+zanatomy = ["Posterior sacro-iliac ligament.r"]
+beleg = "Ligg. sacroiliaca anteriora/interossea/posteriora"
+suchbegriffe = ["Ligg. sacroiliaca"]
+
+[[band]]
+id = "lig-iliolumbale-r"
+latein = "Lig. iliolumbale"
+gruppe = "ISG"
+zanatomy = ["Iliolumbar ligament.r"]
+
+[[band]]
+id = "lig-sacrotuberale-r"
+latein = "Lig. sacrotuberale"
+gruppe = "ISG"
+zanatomy = ["Sacrotuberous ligament.r"]
+
+[[band]]
+id = "lig-sacrospinale-r"
+latein = "Lig. sacrospinale"
+gruppe = "ISG"
+zanatomy = ["Sacrospinous ligament.r"]
+
+# ================================================================ Hüfte
+
+[[band]]
+id = "lig-iliofemorale-r"
+latein = "Lig. iliofemorale"
+gruppe = "Hüfte"
+zanatomy = ["Descending part of iliofemoral ligament.r", "Transverse part of iliofemoral ligament.r"]
+karte = [{ titel = "Im Skript", text = "stärkstes Band des Körpers" }]
+
+[[band]]
+id = "lig-pubofemorale-r"
+latein = "Lig. pubofemorale"
+gruppe = "Hüfte"
+zanatomy = ["Pubofemoral ligament.r"]
+
+[[band]]
+id = "lig-ischiofemorale-r"
+latein = "Lig. ischiofemorale"
+gruppe = "Hüfte"
+zanatomy = ["Ischiofemoral ligament.r"]
+
+[[band]]
+id = "zona-orbicularis-r"
+latein = "Zona orbicularis"
+gruppe = "Hüfte"
+zanatomy = ["Zona orbicularis.r"]
+
+[[band]]
+id = "lig-capitis-femoris-r"
+latein = "Lig. capitis femoris"
+gruppe = "Hüfte"
+zanatomy = ["Ligament of head of femur.r"]
+karte = [{ titel = "A. obturatoria", text = "ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs" }]
+
+[[band]]
+id = "labrum-acetabuli-r"
+latein = "Labrum acetabuli"
+gruppe = "Hüfte"
+art = "faserknorpel"
+zanatomy = ["Acetabular labrum.r"]
+karte = [{ titel = "Im Skript", text = "Labrum acetabuli = knorpeliger Pfannenrand" }]
+
+# ================================================================ Knie
+
+[[band]]
+id = "lig-patellae-r"
+latein = "Lig. patellae"
+gruppe = "Knie"
+zanatomy = ["Rectus femoris muscle.r"]
+unterhalb = "Patella.r"
+hinweis = "Z-Anatomy führt das Lig. patellae als unteres Ende des M. rectus femoris. Hier ist es dort herausgeschnitten, unterhalb der Patellaspitze."
+
+[[band]]
+id = "retinaculum-patellae-mediale-r"
+latein = "Retinaculum patellae mediale"
+gruppe = "Knie"
+zanatomy = ["Medial patellar retinaculum.r"]
+beleg = "Retinacula patellae"
+suchbegriffe = ["Retinacula patellae"]
+
+[[band]]
+id = "retinaculum-patellae-laterale-r"
+latein = "Retinaculum patellae laterale"
+gruppe = "Knie"
+zanatomy = ["Lateral patellar retinaculum.r"]
+beleg = "Retinacula patellae"
+suchbegriffe = ["Retinacula patellae"]
+
+[[band]]
+id = "lig-collaterale-tibiale-r"
+latein = "Lig. collaterale tibiale"
+gruppe = "Knie"
+zanatomy = ["Superficial part of tibial collateral ligament.r", "Deep part of tibial collateral ligament.r"]
+
+[[band]]
+id = "lig-collaterale-fibulare-r"
+latein = "Lig. collaterale fibulare"
+gruppe = "Knie"
+zanatomy = ["Fibular collateral ligament.r"]
+beleg = "Lig. collaterale tibiale + fibulare"
+
+[[band]]
+id = "lig-cruciatum-anterius-r"
+latein = "Lig. cruciatum anterius"
+gruppe = "Knie"
+zanatomy = ["Anterior cruciate ligament.r"]
+
+[[band]]
+id = "lig-cruciatum-posterius-r"
+latein = "Lig. cruciatum posterius"
+gruppe = "Knie"
+zanatomy = ["Posterior cruciate ligament.r"]
+beleg = "Lig. cruciatum anterius + posterius"
+
+[[band]]
+id = "lig-transversum-genus-r"
+latein = "Lig. transversum genus"
+gruppe = "Knie"
+zanatomy = ["Transverse ligament of knee.r"]
+
+[[band]]
+id = "lig-popliteum-obliquum-r"
+latein = "Lig. popliteum obliquum"
+gruppe = "Knie"
+zanatomy = ["Oblique popliteal ligament.r"]
+
+[[band]]
+id = "lig-popliteum-arcuatum-r"
+latein = "Lig. popliteum arcuatum"
+gruppe = "Knie"
+zanatomy = ["Arcuate popliteal ligament.r"]
+beleg = "Lig. popliteum obliquum + arcuatum"
+
+[[band]]
+id = "meniscus-medialis-r"
+latein = "Meniscus medialis"
+gruppe = "Knie"
+art = "faserknorpel"
+zanatomy = ["Medial meniscus.r"]
+karte = [{ titel = "Gewebe", text = "Faserknorpel (Menisken, Symphyse)" }]
+
+[[band]]
+id = "meniscus-lateralis-r"
+latein = "Meniscus lateralis"
+gruppe = "Knie"
+art = "faserknorpel"
+zanatomy = ["Lateral meniscus.r"]
+beleg = "Meniscus medialis + lateralis"
+karte = [{ titel = "Gewebe", text = "Faserknorpel (Menisken, Symphyse)" }]
+hinweis = "Das Lig. meniscofemorale posterius fehlt im 3D-Modell."
+
+[[band]]
+id = "corpus-adiposum-infrapatellare-r"
+latein = "Corpus adiposum infrapatellare"
+gruppe = "Knie"
+art = "fett"
+zanatomy = ["Infrapatellar fat pad.r"]
+deutsch = "Hoffa-Fettkörper"
+deutsch_quelle = "zusammenfassung"
+
+# ================================================================ Unterschenkel
+
+[[band]]
+id = "membrana-interossea-cruris-r"
+latein = "Membrana interossea cruris"
+gruppe = "Unterschenkel"
+zanatomy = ["Interosseous membrane of leg.r"]
+bezug = ["Membrana interossea"]
+karte = [{ titel = "Im Skript", text = "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis" }]
+
+[[band]]
+id = "syndesmosis-tibiofibularis-r"
+latein = "Syndesmosis tibiofibularis"
+gruppe = "Unterschenkel"
+zanatomy = ["Anterior tibiofibular ligament.r", "Posterior tibiofibular ligament.r", "Transverse tibiofibular ligament.r"]
+karte = [
+  { titel = "Verbindet", text = "distale Enden von Tibia und Fibula" },
+  { titel = "Im Skript", text = "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis" },
+]
+hinweis = "Im 3D-Modell: die Bänder vorne und hinten zwischen den distalen Enden von Tibia und Fibula."
+
+# ================================================================ Sprunggelenke
+
+[[band]]
+id = "lig-talofibulare-anterius-r"
+latein = "Lig. talofibulare anterius"
+gruppe = "Sprunggelenke"
+zanatomy = ["Anterior talofibular ligament.r"]
+
+[[band]]
+id = "lig-talofibulare-posterius-r"
+latein = "Lig. talofibulare posterius"
+gruppe = "Sprunggelenke"
+zanatomy = ["Posterior talofibular ligament.r"]
+beleg = "Lig. talofibulare anterius + posterius"
+
+[[band]]
+id = "lig-calcaneofibulare-r"
+latein = "Lig. calcaneofibulare"
+gruppe = "Sprunggelenke"
+zanatomy = ["Calcaneofibular ligament.r"]
+
+[[band]]
+id = "lig-deltoideum-r"
+latein = "Lig. deltoideum"
+gruppe = "Sprunggelenke"
+zanatomy = ["Tibionavicular ligament.r", "Tibiocalcaneal ligament.r", "Posterior tibiotalar ligament.r"]
+karte = [{ titel = "Im Skript", text = "Lig. deltoideum (4 Anteile)" }]
+hinweis = "Das 3D-Modell zeigt drei der vier Anteile; der vordere Anteil zwischen Tibia und Talus fehlt."
+
+[[band]]
+id = "lig-calcaneonaviculare-plantare-r"
+latein = "Lig. calcaneonaviculare plantare"
+gruppe = "Sprunggelenke"
+zanatomy = ["Plantar calcaneonavicular ligament.r"]
+deutsch = "Pfannenband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "vom Sustentaculum tali zum Os naviculare" },
+  { titel = "Plattfuß", text = "diffuse Sohlenschmerzen am gedehnten Pfannenband" },
+]
+
+[[band]]
+id = "lig-talocalcaneum-interosseum-r"
+latein = "Lig. talocalcaneum interosseum"
+gruppe = "Sprunggelenke"
+zanatomy = ["Talocalcaneal interosseous ligament.r"]
+
+[[band]]
+id = "lig-bifurcatum-r"
+latein = "Lig. bifurcatum"
+gruppe = "Sprunggelenke"
+zanatomy = ["Calcaneonavicular ligament.r", "Calcaneocuboid ligament.r"]
+
+# ================================================================ Fuß
+
+[[band]]
+id = "lig-plantare-longum-r"
+latein = "Lig. plantare longum"
+gruppe = "Fuß"
+zanatomy = ["Long plantar ligament.r"]
+karte = [{ titel = "Verlauf", text = "Calcaneus → Os cuboideum + Basen der Ossa metatarsi II–V" }]
+
+[[band]]
+id = "aponeurosis-plantaris-r"
+latein = "Aponeurosis plantaris"
+gruppe = "Fuß"
+zanatomy = ["Plantar aponeurosis.r"]
+deutsch = "Plantaraponeurose"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen" },
+  { titel = "Funktion", text = "Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand" },
+  { titel = "Funktion", text = "Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe" },
+  { titel = "Im Skript", text = "Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)" },
+]
+
+[[band]]
+id = "lig-metatarsale-transversum-profundum-r"
+latein = "Lig. metatarsale transversum profundum"
+gruppe = "Fuß"
+zanatomy = ["Deep transverse metatarsal ligament.r"]
+karte = [{ titel = "Quergewölbe", text = "Vorfußbogen (passiv): Lig. metatarsale transversum profundum + Plantaraponeurose" }]
+
+[[band]]
+id = "ligg-collateralia-r"
+latein = "Ligg. collateralia"
+gruppe = "Fuß"
+zanatomy = ["Collateral metatarsophalangeal ligaments.r", "Collateral interphalangeal ligaments of foot.r"]
+hinweis = "Im 3D-Modell: die Seitenbänder der Zehengrund- und Zehengelenke."
+
+[[band]]
+id = "ligg-plantaria-r"
+latein = "Ligg. plantaria"
+gruppe = "Fuß"
+zanatomy = ["Plantar metatarsophalangeal ligaments.r", "Plantar interphalangeal ligaments.r"]
+hinweis = "Im 3D-Modell: die plantaren Bänder der Zehengrund- und Zehengelenke."
+
+# ================================================================ Schleimbeutel
+
+[[band]]
+id = "bursa-iliopectinea-r"
+latein = "Bursa iliopectinea"
+gruppe = "Schleimbeutel"
+art = "schleimbeutel"
+zanatomy = ["(Iliopectineal bursa).r"]
+
+[[band]]
+id = "recessus-suprapatellaris-r"
+latein = "Recessus suprapatellaris"
+gruppe = "Schleimbeutel"
+art = "schleimbeutel"
+zanatomy = ["Suprapatellar bursa.r"]
+
+[[band]]
+id = "bursa-m-semimembranosi-r"
+latein = "Bursa m. semimembranosi"
+gruppe = "Schleimbeutel"
+art = "schleimbeutel"
+zanatomy = ["Semimembranosus bursa.r"]

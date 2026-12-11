@@ -1,0 +1,161 @@
+"""Inhalte der Bandebene: laden, gegen die Zusammenfassung prüfen, Karten bauen.
+
+`content/baender.toml` nennt je Band der rechten Seite Latein, Gruppe, Art und die Z-Anatomy-Objekte, aus denen
+sein 3D-Knoten entsteht. Die Karte zeigt die `karte`-Zeilen (wörtlich aus der Zusammenfassung), die Muskeln,
+deren Ursprung oder Ansatz das Band nennt, und die Etage der Fußgewölbe-Verspannung.
+Die linken Zwillinge entstehen hier aus den Z-Anatomy-Objekten `.l`.
+"""
+
+from __future__ import annotations
+
+import re
+import tomllib
+from dataclasses import dataclass, field, fields, replace
+from pathlib import Path
+from typing import Any
+
+from pipeline.inhalte import _kommt_vor, deutsch_beleg, latein_beleg
+from pipeline.muskeln import Muskel, muskelzeilen
+from pipeline.zusammenfassung import Zusammenfassung
+from pipeline.zwillinge import LINKS, RECHTS, links_id
+
+# Beschriftungen von Ebene 2 in Abschnitt 1 der Zusammenfassung
+GRUPPEN = ("ISG", "Hüfte", "Knie", "Sprunggelenke", "Unterschenkel", "Fuß", "Schleimbeutel")
+ARTEN = ("band", "faserknorpel", "fett", "schleimbeutel")
+_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
+_ERZEUGT = {"seite", "zwilling_von"}
+# Tabelle „Etage | Bänder | …“ in Abschnitt 2 (Etagen der Fußgewölbe-Verspannung)
+_ABSCHNITT_ETAGEN = "2. Knochen der unteren Extremität"
+
+
+@dataclass
+class Band:
+    id: str = ""
+    latein: str = ""
+    gruppe: str = ""
+    zanatomy: list[str] = field(default_factory=list)
+    art: str = "band"
+    unterhalb: str = ""
+    beleg: str = ""
+    deutsch: str = ""
+    deutsch_quelle: str = ""
+    karte: list[dict[str, str]] = field(default_factory=list)
+    bezug: list[str] = field(default_factory=list)
+    suchbegriffe: list[str] = field(default_factory=list)
+    hinweis: str = ""
+    seite: str = ""  # erzeugt: „rechts“ oder „links“
+    zwilling_von: str = ""  # erzeugt: ID des rechten Originals
+
+
+def _eintrag(roh: Any) -> Band:
+    if not isinstance(roh, dict):
+        raise ValueError("baender.toml: [[band]] muss eine Tabelle sein")
+    felder = {f.name: str(f.type) for f in fields(Band)}
+    for name, wert in roh.items():
+        if name in _ERZEUGT or name not in felder:
+            raise ValueError(f"baender.toml, {roh.get('id', '?')}: unbekanntes Feld „{name}“")
+        ist_liste = felder[name].startswith("list")
+        if ist_liste != isinstance(wert, list) or (not ist_liste and not isinstance(wert, str)):
+            raise ValueError(f"baender.toml, {roh.get('id', '?')}: „{name}“ hat den falschen Typ ({felder[name]})")
+    return Band(**roh)
+
+
+def _links(name: str) -> str:
+    return name[:-2] + ".l" if name.endswith(".r") else name
+
+
+def _zwillinge(b: Band) -> list[Band]:
+    links = replace(b, id=links_id(b.id), zanatomy=[_links(n) for n in b.zanatomy],
+                    unterhalb=_links(b.unterhalb), seite=LINKS, zwilling_von=b.id)
+    return [replace(b, seite=RECHTS), links]
+
+
+def lade_baender(pfad: str | Path) -> list[Band]:
+    """Alle Bänder, jeder linke Zwilling direkt hinter seinem rechten Original."""
+    with open(pfad, "rb") as datei:
+        roh = tomllib.load(datei)
+    unbekannt = set(roh) - {"band"}
+    if unbekannt:
+        raise ValueError(f"baender.toml: unbekannter Abschnitt „{sorted(unbekannt)[0]}“")
+    return [z for e in roh.get("band", []) for z in _zwillinge(_eintrag(e))]
+
+
+def pruefe_baender(baender: list[Band], zf: Zusammenfassung) -> list[str]:
+    """Jede Angabe, die nicht zur Zusammenfassung passt. Leer heißt: alles in Ordnung."""
+    fehler: list[str] = []
+    gesehen: set[str] = set()
+    for b in baender:
+        if b.zwilling_von:
+            continue
+        if b.id in gesehen:
+            fehler.append(f"{b.id}: ID doppelt")
+            continue
+        gesehen.add(b.id)
+        if not _ID.match(b.id):
+            fehler.append(f"{b.id}: ID muss klein geschrieben sein und auf „-r“ enden")
+        for name in ("latein", "gruppe", "zanatomy"):
+            if not getattr(b, name):
+                fehler.append(f"{b.id}: Pflichtfeld „{name}“ fehlt")
+        for name in [*b.zanatomy, *([b.unterhalb] if b.unterhalb else [])]:
+            if not name.endswith(".r"):
+                fehler.append(f"{b.id}: Z-Anatomy-Name „{name}“ endet nicht auf „.r“, der linke Zwilling fehlt")
+        if b.latein and not latein_beleg(b, zf):
+            fehler.append(f"{b.id}: lateinischer Name „{b.latein}“ steht weder in der Zusammenfassung noch in der "
+                          "Namenstabelle, und kein Beleg trägt ihn")
+        if b.beleg and not zf.enthaelt(b.beleg):
+            fehler.append(f"{b.id}: Beleg steht nicht wörtlich in der Zusammenfassung: {b.beleg}")
+        if b.gruppe and b.gruppe not in GRUPPEN:
+            fehler.append(f"{b.id}: unbekannte Gruppe „{b.gruppe}“")
+        if b.art not in ARTEN:
+            fehler.append(f"{b.id}: unbekannte Art „{b.art}“")
+        for zeile in b.karte:
+            if set(zeile) != {"titel", "text"} or not zf.enthaelt(zeile.get("text", "")):
+                fehler.append(f"{b.id}: Karte – Text steht nicht wörtlich in der Zusammenfassung: {zeile.get('text', '')}")
+        if b.deutsch and not deutsch_beleg(b, zf):
+            fehler.append(f"{b.id}: deutscher Name „{b.deutsch}“ ohne Quelle und nicht in der Zusammenfassung")
+        if b.unterhalb and len(b.zanatomy) != 1:
+            fehler.append(f"{b.id}: „unterhalb“ geht nur mit genau einem Z-Anatomy-Namen")
+    return fehler
+
+
+def _begriffe(b: Band) -> list[str]:
+    return [t for t in (b.latein, b.deutsch, *b.bezug) if t]
+
+
+def _etage(b: Band, zf: Zusammenfassung) -> str:
+    for tabelle in zf.tabellen(_ABSCHNITT_ETAGEN):
+        if tabelle.kopf[:2] != ["Etage", "Bänder"]:
+            continue
+        for zelle in tabelle.zeilen:
+            if any(_kommt_vor(t, zelle[1]) for t in _begriffe(b)):
+                return zelle[0]
+    return ""
+
+
+def band_strukturen(baender: list[Band], zf: Zusammenfassung, muskeln: list[Muskel]) -> list[dict[str, Any]]:
+    """Einträge für `strukturen.json`, in der Reihenfolge der Datei."""
+    zeilen = muskelzeilen(zf)
+    strukturen = []
+    for b in baender:
+        karte = [f"**{z['titel']}:** {z['text']}" for z in b.karte]
+        listen_ids: list[str] = []
+        for spalte, titel in (("U", "Ursprung von"), ("A", "Ansatz von")):
+            treffer = [m for m in muskeln if m.seite == b.seite and m.zeile in zeilen
+                       and any(_kommt_vor(t, zeilen[m.zeile].zellen[spalte]) for t in _begriffe(b))]
+            if treffer:
+                karte.append(f"**{titel}:** " + ", ".join(m.latein for m in treffer))
+                listen_ids += [m.id for m in treffer if m.id not in listen_ids]
+        if etage := _etage(b, zf):
+            karte.append(f"**Etage der Fußgewölbe-Verspannung:** {etage}")
+        karte.append(f"**Gruppe:** {b.gruppe}")
+        strukturen.append({
+            "id": b.id, "typ": "band", "ebene": "baender",
+            "latein": b.latein, "deutsch": b.deutsch, "region": b.gruppe,
+            **({"seite": b.seite} if b.seite else {}),
+            "kern": karte[:3], "mehr": karte[3:],
+            "listen": [{"titel": "Muskeln", "ids": listen_ids}] if listen_ids else [],
+            "hinweis": b.hinweis,
+            "quellen": list(dict.fromkeys(q for q in ("zusammenfassung", b.deutsch_quelle) if q)),
+            "suchbegriffe": b.suchbegriffe, "im_skript": True, "aussehen": b.art,
+        })
+    return strukturen

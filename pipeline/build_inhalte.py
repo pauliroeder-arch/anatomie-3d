@@ -1,5 +1,5 @@
-"""Baut app/data/strukturen.json aus content/knochen.toml und content/muskeln.toml und prüft alles gegen
-die Zusammenfassung.
+"""Baut app/data/strukturen.json aus content/knochen.toml, content/muskeln.toml und content/baender.toml und
+prüft alles gegen die Zusammenfassung.
 
     .venv/bin/python -I pipeline/build_inhalte.py --anker build/anker.json --aus app/data/strukturen.json [--alle]
 
@@ -20,6 +20,7 @@ WURZEL = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket liegt eine Ebene höher
     sys.path.insert(0, str(WURZEL))
 
+from pipeline.baender import Band, band_strukturen, lade_baender, pruefe_baender  # noqa: E402
 from pipeline.inhalte import (  # noqa: E402
     Inhalte,
     baue_strukturen,
@@ -58,7 +59,7 @@ def bezuege_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
     return "\n".join(zeilen)
 
 
-def namen_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
+def namen_bericht(inhalte: Inhalte, zf: Zusammenfassung, baender: list[Band] = ()) -> str:
     knochen = {k.id: k for k in inhalte.knochen}
     zeilen = ["# Namen und wo sie belegt sind. Von Hand gegenlesen.", ""]
     for art, eintraege in (("Knochen", inhalte.knochen), ("Teil", inhalte.teile), ("Punkt", inhalte.punkte)):
@@ -78,6 +79,13 @@ def namen_bericht(inhalte: Inhalte, zf: Zusammenfassung) -> str:
         name = " / ".join(n for n in (g.deutsch, g.latein) if n)
         zeilen.append(f"Gelenk  {g.id}: {name}")
         zeilen.append(f"  {seiten}  ←  {', '.join(g.quellen)}")
+    for b in baender:
+        if b.zwilling_von:
+            continue
+        zeilen.append(f"Band  {b.id}")
+        zeilen.append(f"  Latein: {b.latein}  ←  {latein_beleg(b, zf) or 'FEHLT'}")
+        if b.deutsch:
+            zeilen.append(f"  Deutsch: {b.deutsch}  ←  {deutsch_beleg(b, zf) or 'FEHLT'}")
     return "\n".join(zeilen) + "\n"
 
 
@@ -89,12 +97,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--bericht", default=str(WURZEL / "build"), help="Ordner für bezuege.txt und namen.txt")
     parser.add_argument("--inhalte", default=str(WURZEL / "content" / "knochen.toml"))
     parser.add_argument("--muskeln", default=str(WURZEL / "content" / "muskeln.toml"))
+    parser.add_argument("--baender", default=str(WURZEL / "content" / "baender.toml"))
     parser.add_argument("--zusammenfassung", default=str(WURZEL / "content" / "zusammenfassung.md"))
     args = parser.parse_args(argv)
 
     try:
         inhalte = mit_zwillingen(lade_inhalte(args.inhalte))
         muskeln = lade_muskeln(args.muskeln)
+        baender = lade_baender(args.baender)
         roh = json.loads(Path(args.anker).read_text(encoding="utf-8"))
         anker = {kennung: eintrag["anker"] for kennung, eintrag in roh.items()}
     except (OSError, ValueError, KeyError, TypeError) as fehler:
@@ -105,9 +115,9 @@ def main(argv: list[str] | None = None) -> int:
     bericht = Path(args.bericht)
     bericht.mkdir(parents=True, exist_ok=True)
     (bericht / "bezuege.txt").write_text(bezuege_bericht(inhalte, zf), encoding="utf-8")
-    (bericht / "namen.txt").write_text(namen_bericht(inhalte, zf), encoding="utf-8")
+    (bericht / "namen.txt").write_text(namen_bericht(inhalte, zf, baender), encoding="utf-8")
 
-    fehler = pruefe(inhalte, zf) + pruefe_muskeln(muskeln, zf)
+    fehler = pruefe(inhalte, zf) + pruefe_muskeln(muskeln, zf) + pruefe_baender(baender, zf)
     if fehler:
         for zeile in fehler:
             print(zeile, file=sys.stderr)
@@ -116,14 +126,16 @@ def main(argv: list[str] | None = None) -> int:
 
     daten = baue_strukturen(inhalte, zf, anker, alle=args.alle)
     daten["strukturen"].extend(muskel_strukturen(muskeln, zf))
+    daten["strukturen"].extend(band_strukturen(baender, zf, muskeln))
     aus = Path(args.aus)
     aus.parent.mkdir(parents=True, exist_ok=True)
     aus.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    anzahl = {typ: sum(s["typ"] == typ for s in daten["strukturen"]) for typ in ("knochen", "teil", "punkt", "muskel")}
+    anzahl = {typ: sum(s["typ"] == typ for s in daten["strukturen"]) for typ in ("knochen", "teil", "punkt", "muskel", "band")}
     print(
         f"{aus}: {anzahl['knochen']} Knochen, {anzahl['teil']} von {len(inhalte.teile)} Teilen, "
-        f"{anzahl['punkt']} von {len(inhalte.punkte)} Punkten, {anzahl['muskel']} Muskeln und Sehnen"
+        f"{anzahl['punkt']} von {len(inhalte.punkte)} Punkten, {anzahl['muskel']} Muskeln und Sehnen, "
+        f"{anzahl['band']} Bänder"
         + (" (mit ungeprüften)" if args.alle else " (nur geprüfte mit Anker)")
     )
     print(f"Zum Gegenlesen: {bericht / 'bezuege.txt'}, {bericht / 'namen.txt'}")
