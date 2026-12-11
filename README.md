@@ -15,6 +15,9 @@ Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen u
 - **Durchsichtigkeit:** Der Regler wirkt auf die äußerste sichtbare Ebene. Sind die Muskeln an, wirkt er auf sie, sonst auf die Knochen.
 - Der Plan für alle Stufen steht in `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md`. Stufe 1b ergänzt ihn: `2026-12-08-linkes-bein-design.md` und `2026-12-08-isolieren-design.md` im selben Ordner. Der Plan von Stufe 3a: `docs/superpowers/plans/2026-12-08-stufe-3a-muskeln.md`.
 
+**In Arbeit: Stufe 5a, die Bandebene** (noch nicht in der App). Wer weiterarbeitet, beginnt mit der Übergabe
+`docs/uebergabe/2026-12-11-stand-stufe-5a.md`: Stand, nächste Schritte, Entscheidungen, Fehler und gesammelte Fakten.
+
 ## Aufbau
 
 | Ordner | Inhalt |
@@ -23,7 +26,7 @@ Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen u
 | `dist/` | Die veröffentlichte **Einzeldatei** `dist/index.html`, gebaut mit `npm run einzeldatei` (nicht im Repo) |
 | `content/` | Inhalte: `knochen.toml` (Knochen, Teile, Punkte, Gelenke, Quellen), `muskeln.toml` (Muskeln und Sehnen) und `zusammenfassung.md` (Spiegel von Tab 1 des Dokuments) |
 | `pipeline/` | Werkzeuge: Z-Anatomy lesen, glätten, Anker setzen, `strukturen.json` bauen, Prüfbilder rendern |
-| `docs/` | Bauplan, Pläne, Prüfprotokolle (`docs/pruefung/stufe-1.md`, `docs/pruefung/stufe-3a.md`), Recherche |
+| `docs/` | Bauplan, Pläne, Prüfprotokolle (`docs/pruefung/stufe-1.md`, `docs/pruefung/stufe-3a.md`), Recherche, Übergabe mit Sonden (`docs/uebergabe/`) |
 | `tests/`, `test-js/`, `e2e/` | Tests: Python, Node, Browser (Playwright) |
 
 ## Voraussetzungen
