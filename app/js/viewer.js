@@ -16,6 +16,7 @@ async function ladeDrei() {
 const KNOCHEN = 0xdccfb2;
 const MUSKEL = 0x9e3b35;
 const SEHNE = 0xd9d5ca; // silbrig-weiß
+const SEHNE_RAUHEIT = 0.4; // Sehnen glänzen etwas mehr als der Muskelbauch
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
 const KARMIN = 0xc1121f;
 export const MAX_ANKER = 8;
@@ -459,8 +460,13 @@ class Viewer {
         if (!netz && objekt.isMesh) netz = objekt;
       });
       if (!netz || !knoten.name) continue;
-      const farbe = name === "knochen" ? KNOCHEN : sehnen.includes(knoten.name) ? SEHNE : MUSKEL;
-      netz.material = ebenenMaterial(this.grund, farbe, name === "knochen" ? 0.8 : 0.55);
+      // Muskeln: Die Punktfarbe des Modells trägt den Sehnenanteil (Rot, 0 bis 1; Z-Anatomy-Material „Tendon“).
+      // Reine Sehnen (`sehnen`) haben keine, sie sind ganz silbrig-weiß.
+      const ganzeSehne = name !== "knochen" && sehnen.includes(knoten.name);
+      const farbe = name === "knochen" ? KNOCHEN : ganzeSehne ? SEHNE : MUSKEL;
+      const rauheit = name === "knochen" ? 0.8 : ganzeSehne ? SEHNE_RAUHEIT : 0.55;
+      const sehnenanteil = name !== "knochen" && !ganzeSehne && netz.geometry.hasAttribute("color");
+      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil });
       netz.userData.id = knoten.name;
       netz.userData.ebene = name;
       this.objekte.set(knoten.name, netz);
@@ -689,6 +695,7 @@ uniform float uMarkRadius;
 uniform vec3 uMarkFarbe;
 uniform float uBlass;
 uniform vec3 uGrund;
+uniform vec3 uSehnenFarbe;
 float zufall3(vec3 p) {
   p = fract(p * 0.1031);
   p += dot(p, p.zyx + 31.32);
@@ -711,9 +718,11 @@ float knochenStruktur(vec3 p) {
 }
 `;
 
-/** Material der Ebenen: Grundfarbe mit feiner Oberflächenstruktur, Markierung um bis zu 8 Anker und Blässe. */
-function ebenenMaterial(grund, farbe, rauheit) {
-  const material = new THREE.MeshStandardMaterial({ color: farbe, roughness: rauheit, metalness: 0 });
+/** Material der Ebenen: Grundfarbe mit feiner Oberflächenstruktur, Markierung um bis zu 8 Anker und Blässe.
+ *  `sehnenanteil`: Das Netz trägt je Punkt den Sehnenanteil als Farbe (Rot, 0 bis 1); er mischt die Grundfarbe
+ *  zur Sehnenfarbe und macht die Fläche etwas glatter. Die Punktfarbe selbst färbt nichts. */
+function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false } = {}) {
+  const material = new THREE.MeshStandardMaterial({ color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil });
   const uniforms = {
     uMarkPunkte: { value: Array.from({ length: MAX_ANKER }, () => new THREE.Vector3()) },
     uMarkAnzahl: { value: 0 },
@@ -721,6 +730,7 @@ function ebenenMaterial(grund, farbe, rauheit) {
     uMarkFarbe: { value: new THREE.Color(KARMIN) },
     uBlass: { value: 0 },
     uGrund: grund,
+    uSehnenFarbe: { value: new THREE.Color(SEHNE) },
   };
   material.userData.uniforms = uniforms;
   material.onBeforeCompile = (shader) => {
@@ -732,7 +742,11 @@ function ebenenMaterial(grund, farbe, rauheit) {
       .replace("#include <common>", `#include <common>\n${RAUSCHEN}`)
       .replace(
         "#include <color_fragment>",
-        `#include <color_fragment>
+        `float sehnenanteil = 0.0;
+#ifdef USE_COLOR
+sehnenanteil = clamp(vColor.r, 0.0, 1.0);
+diffuseColor.rgb = mix(diffuseColor.rgb, uSehnenFarbe, sehnenanteil);
+#endif
 float struktur = knochenStruktur(vWelt);
 diffuseColor.rgb *= 1.0 + 0.03 * struktur;
 float abstand = 1e6;
@@ -745,7 +759,9 @@ diffuseColor.rgb = mix(diffuseColor.rgb, uMarkFarbe, markierung);`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
-        "#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + 0.08 * struktur, 0.0, 1.0);",
+        `#include <roughnessmap_fragment>
+roughnessFactor = mix(roughnessFactor, ${SEHNE_RAUHEIT.toFixed(2)}, sehnenanteil);
+roughnessFactor = clamp(roughnessFactor + 0.08 * struktur, 0.0, 1.0);`,
       )
       .replace(
         "#include <colorspace_fragment>",

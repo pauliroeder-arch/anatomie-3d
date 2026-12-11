@@ -64,6 +64,19 @@ def test_zona_orbicularis_ist_ein_ring_mit_haut(blend):
     assert r.shape == (36, 2) and np.allclose(r, 0.00053, atol=1e-5)
 
 
+def test_flaechenmaterial_eines_muskels(blend):
+    # Z-Anatomy färbt die Sehnen über ein eigenes Material je Fläche: „Tendon“ neben dem Muskelmaterial
+    ob = blend.objekte()["Rectus femoris muscle.r"]
+    material = blend.flaechenmaterial(ob)
+    assert len(material) == len(blend.mesh(ob).polygone)
+    assert material.count("Tendon") == 3354 and material.count("Biarticular") == 4922
+
+
+def test_flaechenmaterial_einer_sehne(blend):
+    material = blend.flaechenmaterial(blend.objekte()["Calcaneal tendon.r"])
+    assert set(material) == {"Tendon"}
+
+
 def test_knochen_haben_keine_modifier(blend):
     ob = blend.objekte()["Tibia.r"]
     assert blend.modifier(ob) == [] and blend.hautradien(ob) is None

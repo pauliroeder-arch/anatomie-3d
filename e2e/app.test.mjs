@@ -1077,6 +1077,55 @@ test("Muskeln: Durchsichtigkeit wirkt auf die Muskeln, solange sie an sind", { t
   assert.equal(await seite.locator("#durchsicht-wert").innerText(), "0 %", "Regler zeigt jetzt die Knochen");
 });
 
+/** Anteile roter Pixel (Muskelbauch) und silbrig-weißer Pixel (Sehne: hell, kaum Farbe, nicht der Hintergrund). */
+const farbAnteile = (seite) =>
+  seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    viewer.zeichne();
+    const gl = viewer.renderer.getContext();
+    const pixel = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+    gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    const grund = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number);
+    let rot = 0;
+    let sehne = 0;
+    for (let i = 0; i < pixel.length; i += 4) {
+      const [r, g, b] = [pixel[i], pixel[i + 1], pixel[i + 2]];
+      if (r > g + 40 && r > b + 40) rot += 1;
+      const hintergrund = Math.max(Math.abs(r - grund[0]), Math.abs(g - grund[1]), Math.abs(b - grund[2])) < 12;
+      if (!hintergrund && Math.min(r, g, b) > 120 && Math.max(r, g, b) - Math.min(r, g, b) < 30) sehne += 1;
+    }
+    const alle = pixel.length / 4;
+    return { rot: rot / alle, sehne: sehne / alle };
+  });
+
+test("Muskeln: Sehnen silbrig-weiß, Muskelbauch rot", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await muskelnAn(seite);
+  const netze = await seite.evaluate(() => {
+    const o = window.__atlas.viewer.objekte;
+    const art = (id) => ({ anteil: o.get(id).geometry.hasAttribute("color"), punktfarben: o.get(id).material.vertexColors });
+    return { rectus: art("rectus-femoris-r"), gluteus: art("gluteus-maximus-r"), achilles: art("tendo-calcaneus-r"),
+      achillesFarbe: o.get("tendo-calcaneus-r").material.color.getHexString(), knochen: art("femur-r") };
+  });
+  assert.deepEqual(netze.rectus, { anteil: true, punktfarben: true }, "Rectus femoris ohne Sehnenanteil");
+  assert.deepEqual(netze.gluteus, { anteil: true, punktfarben: true });
+  assert.deepEqual(netze.achilles, { anteil: false, punktfarben: false }, "reine Sehne: ganz silbrig über „sehne“");
+  assert.equal(netze.achillesFarbe, "d9d5ca");
+  assert.deepEqual(netze.knochen, { anteil: false, punktfarben: false });
+  // M. rectus femoris allein: Bauch rot, Sehnen oben und unten silbrig-weiß.
+  await isoliere(seite, "rectus-femoris-r");
+  const rectus = await farbAnteile(seite);
+  assert.ok(rectus.rot > 0.01, `kein Muskelbauch zu sehen: ${JSON.stringify(rectus)}`);
+  assert.ok(rectus.sehne > 0.2 * rectus.rot, `keine Sehne zu sehen: ${JSON.stringify(rectus)}`);
+  // M. gluteus maximus hat in Z-Anatomy keine Sehnenflächen: nur rot.
+  await seite.locator("#karte").getByRole("button", { name: "Alles zeigen" }).click();
+  await isoliere(seite, "gluteus-maximus-r");
+  const gluteus = await farbAnteile(seite);
+  assert.ok(gluteus.rot > 0.01 && gluteus.sehne < 0.02 * gluteus.rot, `Gluteus maximus: ${JSON.stringify(gluteus)}`);
+  assert.deepEqual(konsolenfehler, []);
+});
+
 test("Muskeln: Vorschlag mit Muskel-Symbol, Enter öffnet die Karte mit U, A, I fett", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
   await bereit(seite);

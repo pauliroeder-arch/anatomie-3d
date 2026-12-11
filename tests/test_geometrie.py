@@ -70,6 +70,13 @@ def test_bereinigen():
     assert np.array_equal(pb, TETRA_P) and np.array_equal(db, TETRA_D)
 
 
+def test_bereinigen_nimmt_werte_je_punkt_mit():
+    # z. B. den Sehnenanteil: Er bleibt bei seinem Punkt, lose Punkte fallen mit ihm weg
+    werte = np.array([7.0, 0.0, 0.25, 0.5, 1.0])
+    pb, db, wb = bereinigen(np.vstack([[[9, 9, 9]], TETRA_P]), TETRA_D + 1, werte)
+    assert np.array_equal(pb, TETRA_P) and np.array_equal(db, TETRA_D) and np.array_equal(wb, werte[1:])
+
+
 def test_bereinigen_flosse():
     # Kreuzbein: an drei Kanten mit schon zwei Flächen hängt ein hauchdünnes drittes Dreieck (≤ 0,06 mm²).
     # Die Loop-Unterteilung braucht höchstens zwei Flächen je Kante: dort fällt die kleinste weg, egal wo sie steht.
@@ -110,6 +117,17 @@ def test_glb_knoten(tmp_path):
     gltf = _gltf_json(tmp_path / "t.glb")
     assert {n["name"] for n in gltf["nodes"] if "mesh" in n} == {"a", "b"}
     assert all("NORMAL" in prim["attributes"] for m in gltf["meshes"] for prim in m["primitives"])
+
+
+def test_glb_sehnenanteil_als_punktfarbe(tmp_path):
+    # Ein vierter Eintrag je Teil (Sehnenanteil 0 bis 1 je Punkt) wird COLOR_0: grau, Rot = Anteil
+    anteil = np.array([0.0, 0.25, 0.5, 1.0])
+    schreibe_glb([("a", TETRA_P, TETRA_D, anteil), ("b", TETRA_P + 2, TETRA_D)], tmp_path / "t.glb")
+    gltf = _gltf_json(tmp_path / "t.glb")
+    farbig = {m["name"]: "COLOR_0" in m["primitives"][0]["attributes"] for m in gltf["meshes"]}
+    assert farbig == {"a": True, "b": False}
+    farben = trimesh.load(tmp_path / "t.glb").geometry["a"].visual.vertex_colors
+    assert np.array_equal(farben[:, 0], np.round(anteil * 255)) and (farben[:, 0] == farben[:, 1]).all()
 
 
 def test_budget():

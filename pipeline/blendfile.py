@@ -313,6 +313,36 @@ class BlendFile:
                 )
         return Mesh(punkte.astype(np.float64), polygone)
 
+    def flaechenmaterial(self, objekt: Objekt) -> list[str]:
+        """Materialname je Polygon (Reihenfolge wie `mesh().polygone`), ohne das Kürzel „MA“; „“ ohne Material.
+
+        Aus `MPoly.mat_nr` und der Materialliste des Netzes. Z-Anatomy färbt so z. B. die Sehnenflächen eines
+        Muskels („Tendon“). Materialien am Objekt statt am Netz (`Object.matbits`) liest es nicht: Die
+        Muskeln der App haben keine (Sonde 11.12.2026).
+        """
+        mb = self._mesh_block(objekt)
+        if mb is None:
+            return []
+        d, lokal = mb
+        n_poly = self._int(d, self._feld("Mesh", "totpoly"))
+        anzahl = int(self._wert(d, "Mesh", "totcol"))
+        zeiger = self._zeiger_bei(d, self._feld("Mesh", "mat"))
+        namen: list[str] = []
+        if zeiger in lokal and anzahl > 0:
+            liste = self._lies(lokal[zeiger])
+            for k in range(anzahl):
+                i = self._id_bloecke.get(self._zeiger_bei(liste, k * self.zeiger))
+                namen.append(self._id_name(i)[2:] if i is not None else "")
+        polys = {t: z for (t, _, z) in self._schichten(d, lokal, "pdata")}
+        if n_poly == 0 or CD_MPOLY not in polys or not namen:
+            return [""] * n_poly
+        mp = self._strukturen["MPoly"]
+        schritt = sum(g for (_, _, g) in mp.values())
+        pd = self._lies(lokal[polys[CD_MPOLY]])
+        o = mp["mat_nr"][0]
+        nummern = [self._short(pd, k * schritt + o) for k in range(n_poly)]
+        return [namen[n] if 0 <= n < len(namen) else "" for n in nummern]
+
     def _mesh_block(self, objekt: Objekt) -> tuple[bytes, dict[int, int]] | None:
         i = self._id_bloecke.get(objekt.daten)
         if i is None or self._bloecke[i].code[:2] != b"ME":

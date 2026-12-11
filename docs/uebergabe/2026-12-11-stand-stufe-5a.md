@@ -362,3 +362,27 @@ Frühere Stufen (Details in den Dokumenten unter `docs/pruefung/` und im Git-Ver
      Faszien-Schalter mit den Retinacula am Sprunggelenk, Mm. lumbricales (Modell zeigt nur einen von vier);
    - **5b:** Verlauf und Funktion der übrigen Bänder mit Quelle (erst ins Dokument), Gelenkkapseln,
      Knorpel, Bandscheiben, weitere Bänder.
+
+## 10. Nachtrag (11.12.2026): Sehnen in der Muskelebene
+
+Auf Wunsch der Nutzerin bzw. des Nutzers nach dieser Übergabe ergänzt, außerhalb der Stufe-5a-Tasks, auf
+Branch `claude/gallant-sagan-os2tg2` (von `b98a9ea` abgezweigt) und veröffentlicht.
+
+- **Fakt:** Z-Anatomy färbt die Sehnen der Muskeln über ein eigenes Material je Fläche (`MATendon`, Name
+  „Tendon“) neben dem Muskelmaterial (z. B. „Biarticular“, „Flexion“). Keine Objekt-Materialien
+  (`Object.matbits`) bei den Muskeln. 37 Muskeln je Seite haben Sehne und Bauch; ohne Sehnenflächen u. a.
+  M. gluteus maximus, M. gluteus minimus, M. piriformis, M. quadratus femoris und die meisten kurzen Fußmuskeln.
+- **Code:**
+  - `BlendFile.flaechenmaterial(objekt)`: Materialname je Polygon (ohne „MA“).
+  - `zanatomy.sehnenanteil(bf, name)`: je Punkt der Anteil angrenzender Flächen mit „Tendon“ (0 bis 1).
+  - `geometrie.bereinigen(punkte, dreiecke, *je_punkt)`: nimmt weitere Werte je Punkt mit.
+  - `build_muskeln.baue_muskeln` liefert `(ID, Punkte, Dreiecke, Sehnenanteil)`; `schreibe_glb` schreibt
+    einen vierten Eintrag als COLOR_0 (grau, Rot = Anteil). gltfpack behält COLOR_0, nur bei reinen Sehnen
+    (überall weiß) nicht; die färbt die App wie bisher über `sehne`.
+  - `viewer.js`: `ebenenMaterial(grund, farbe, rauheit, { sehnenanteil })` mischt die Grundfarbe nach
+    `vColor.r` zur Sehnenfarbe und die Rauheit zu 0,4. Das `#include <color_fragment>` wird dabei ganz ersetzt
+    (die Punktfarbe färbt nie direkt). Reine Sehnen haben jetzt ebenfalls Rauheit 0,4 statt 0,55.
+- **Für Stufe 5a wichtig:** Die Quadrizeps-Netze unter der Patella sind Sehnenflächen und erscheinen jetzt
+  schon silbrig-weiß. Das geplante Lig. patellae (Task 4, aus dem Rectus femoris geschnitten) liegt genau dort.
+- **Größen:** `app/models/muskeln.glb` 2 812 440 B (vorher 2 481 300), `dist/index.html` 6 301 551 B.
+- **Tests:** pytest 156 (+8), `npm test` 55, `npm run e2e` 53 (+1: „Muskeln: Sehnen silbrig-weiß, Muskelbauch rot“).

@@ -3,6 +3,8 @@
     .venv/bin/python -I pipeline/build_muskeln.py --blend daten/Startup.blend --inhalte content/muskeln.toml --aus build/
 
 Ein Knoten je Muskel-ID (content/muskeln.toml); mehrere Z-Anatomy-Objekte eines Eintrags werden ein Netz.
+Je Punkt kommt der Sehnenanteil mit (Z-Anatomy-Material „Tendon“, `zanatomy.sehnenanteil`), als Punktfarbe:
+Die App zeigt die Sehnen damit silbrig-weiß, den Muskelbauch rot.
 Anders als die Knochen ungeglättet: Die Muskelnetze sind fein genug, und das Budget der Seite ist knapp.
 Danach `npm run modell-muskeln`: gltfpack quantisiert und vereinfacht nach app/models/muskeln.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
@@ -25,22 +27,31 @@ from pipeline.blendfile import BlendFile  # noqa: E402
 from pipeline.build_knochen import schreibe_glb  # noqa: E402
 from pipeline.geometrie import bereinigen  # noqa: E402
 from pipeline.muskeln import Muskel, lade_muskeln  # noqa: E402
-from pipeline.zanatomy import weltgeometrie  # noqa: E402
+from pipeline.zanatomy import sehnenanteil, weltgeometrie  # noqa: E402
 
 
-def baue_muskeln(bf: BlendFile, muskeln: list[Muskel]) -> tuple[list[tuple[str, np.ndarray, np.ndarray]], dict]:
-    """(ID, Punkte, Dreiecke) je Muskel, alle Teile eines Eintrags in einem Netz, und ein Bericht je Muskel."""
+def baue_muskeln(
+    bf: BlendFile, muskeln: list[Muskel]
+) -> tuple[list[tuple[str, np.ndarray, np.ndarray, np.ndarray]], dict]:
+    """(ID, Punkte, Dreiecke, Sehnenanteil je Punkt) je Muskel, alle Teile eines Eintrags in einem Netz, und ein
+    Bericht je Muskel."""
     teile, bericht = [], {}
     for m in muskeln:
-        punkte, dreiecke, versatz = [], [], 0
+        punkte, dreiecke, sehnen, versatz = [], [], [], 0
         for name in m.zanatomy:
-            p, d = bereinigen(*weltgeometrie(bf, name))
+            p, d, s = bereinigen(*weltgeometrie(bf, name), sehnenanteil(bf, name))
             punkte.append(p)
             dreiecke.append(d + versatz)
+            sehnen.append(s)
             versatz += len(p)
-        alle_punkte, alle_dreiecke = np.concatenate(punkte), np.concatenate(dreiecke)
-        teile.append((m.id, alle_punkte, alle_dreiecke))
-        bericht[m.id] = {"zanatomy": m.zanatomy, "punkte": int(len(alle_punkte)), "dreiecke": int(len(alle_dreiecke))}
+        alle_punkte, alle_dreiecke, sehne = np.concatenate(punkte), np.concatenate(dreiecke), np.concatenate(sehnen)
+        teile.append((m.id, alle_punkte, alle_dreiecke, sehne))
+        bericht[m.id] = {
+            "zanatomy": m.zanatomy,
+            "punkte": int(len(alle_punkte)),
+            "dreiecke": int(len(alle_dreiecke)),
+            "sehnenanteil": round(float(sehne.mean()), 3),
+        }
     return teile, bericht
 
 

@@ -58,6 +58,26 @@ def weltgeometrie(bf: BlendFile, objektname: str) -> tuple[np.ndarray, np.ndarra
     return punkte, dreiecke
 
 
+SEHNE = "Tendon"  # Material der Sehnenflächen in Z-Anatomy
+
+
+def sehnenanteil(bf: BlendFile, objektname: str) -> np.ndarray:
+    """Je Punkt (Reihenfolge wie `weltgeometrie`): Anteil der angrenzenden Flächen mit dem Material „Tendon“.
+
+    0 im Muskelbauch, 1 in der Sehne, dazwischen am Übergang. Lose Punkte bekommen 0."""
+    objekt = bf.objekte()[objektname]
+    netz = bf.mesh(objekt)
+    if netz is None:
+        raise ValueError(f"{objektname}: kein Netz")
+    sehne = np.zeros(len(netz.punkte))
+    alle = np.zeros(len(netz.punkte))
+    for polygon, material in zip(netz.polygone, bf.flaechenmaterial(objekt), strict=True):
+        alle[polygon] += 1
+        if material == SEHNE:
+            sehne[polygon] += 1
+    return np.divide(sehne, alle, out=np.zeros_like(sehne), where=alle > 0)
+
+
 def linienenden(
     linie_welt: np.ndarray, punkte_lokal: np.ndarray, hooks: list[tuple[np.ndarray, np.ndarray, list[int]]]
 ) -> np.ndarray:

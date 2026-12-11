@@ -32,21 +32,58 @@ def test_teile_eines_eintrags_werden_ein_knoten(blend, muskeln):
 
     gastro = [m for m in muskeln if m.id == "gastrocnemius-r"]
     (teil,), bericht = baue_muskeln(blend, gastro)
-    kennung, punkte, dreiecke = teil
+    kennung, punkte, dreiecke, sehne = teil
     einzeln = [bereinigen(*weltgeometrie(blend, name)) for name in gastro[0].zanatomy]
     assert kennung == "gastrocnemius-r"
     assert len(punkte) == sum(len(p) for p, _ in einzeln) == bericht[kennung]["punkte"]
     assert len(dreiecke) == sum(len(d) for _, d in einzeln)
     assert dreiecke.max() == len(punkte) - 1
+    assert sehne.shape == (len(punkte),)
 
 
 @pytest.fixture(scope="module")
-def gebaut(blend, muskeln):
-    """Punkte jedes Muskels, wie build_muskeln sie schreibt (ID → Punkte in Metern)."""
+def teile(blend, muskeln):
+    """Teile, wie build_muskeln sie schreibt: ID → (Punkte in Metern, Dreiecke, Sehnenanteil je Punkt)."""
     from pipeline.build_muskeln import baue_muskeln
 
-    teile, _ = baue_muskeln(blend, muskeln)
-    return {kennung: punkte for kennung, punkte, _ in teile}
+    alle, _ = baue_muskeln(blend, muskeln)
+    return {kennung: (punkte, dreiecke, sehne) for kennung, punkte, dreiecke, sehne in alle}
+
+
+@pytest.fixture(scope="module")
+def gebaut(teile):
+    """Punkte jedes Muskels (ID → Punkte in Metern)."""
+    return {kennung: punkte for kennung, (punkte, _, _) in teile.items()}
+
+
+def test_sehnenanteil_je_punkt(blend):
+    from pipeline.zanatomy import sehnenanteil, weltgeometrie
+
+    _, d = weltgeometrie(blend, "Calcaneal tendon.r")
+    s = sehnenanteil(blend, "Calcaneal tendon.r")
+    assert (s[np.unique(d)] == 1).all()  # ein loser Punkt (0) fällt beim Bereinigen weg
+    assert (sehnenanteil(blend, "Gluteus maximus muscle.r") == 0).all()  # Z-Anatomy: ohne Sehnenflächen
+    p, _ = weltgeometrie(blend, "Rectus femoris muscle.r")
+    s = sehnenanteil(blend, "Rectus femoris muscle.r")
+    assert s.shape == (len(p),) and ((s >= 0) & (s <= 1)).all()
+    # M. rectus femoris: Sehne oben am Becken und unten (bis unter die Patella), dazwischen nur Muskelbauch
+    assert s[np.argmin(p[:, 1])] == 1 and s[np.argmax(p[:, 1])] == 1
+    y = (p[:, 1] - p[:, 1].min()) / np.ptp(p[:, 1])
+    assert (s[(y > 1 / 3) & (y < 2 / 3)] == 0).all()
+
+
+def test_sehnen_links_wie_rechts(teile, muskeln):
+    for m in (m for m in muskeln if m.seite == "links"):
+        rechts, links = teile[m.zwilling_von][2], teile[m.id][2]
+        assert len(rechts) == len(links) and np.isclose(rechts.mean(), links.mean(), atol=1e-3), m.id
+
+
+def test_sehnen_im_modell(teile):
+    anteil = {kennung: sehne.mean() for kennung, (_, _, sehne) in teile.items()}
+    assert anteil["tendo-calcaneus-r"] == anteil["tractus-iliotibialis-r"] == 1
+    assert 0.2 < anteil["rectus-femoris-r"] < 0.6 and 0.2 < anteil["semitendinosus-r"] < 0.8
+    assert anteil["gluteus-maximus-r"] == 0
+    assert sum(0 < a < 1 for a in anteil.values()) == 74  # 37 Muskeln je Seite haben Sehne und Bauch
 
 
 def test_jeder_linke_muskel_ist_das_spiegelbild_des_rechten(gebaut, muskeln):
@@ -98,6 +135,22 @@ def test_nachbarmuskeln_liegen_richtig_zueinander(gebaut, a, lage, b):
 def test_app_modell_hat_je_muskel_einen_benannten_knoten(muskeln):
     knoten = _gltf_json(MODELL)["nodes"]
     assert {n["name"] for n in knoten if "name" in n} == {m.id for m in muskeln}
+
+
+def test_app_modell_traegt_den_sehnenanteil(muskeln):
+    # Jedes Netz mit Muskelbauch hat COLOR_0 (Rot = Sehnenanteil); gltfpack behält es beim Vereinfachen.
+    # Bei reinen Sehnen (überall weiß, wirkt wie keine Farbe) lässt gltfpack es weg: Die färbt die App über
+    # „sehne“ in strukturen.json (Einträge mit `bezug`).
+    gltf = _gltf_json(MODELL)
+    knoten = gltf["nodes"]
+    netz_von = {}
+    for n in knoten:
+        if "name" in n:
+            kinder = [knoten[c] for c in n.get("children", [])]
+            (mit_netz,) = [k for k in [n, *kinder] if "mesh" in k]
+            netz_von[n["name"]] = gltf["meshes"][mit_netz["mesh"]]
+    farbig = {kennung: all("COLOR_0" in p["attributes"] for p in netz["primitives"]) for kennung, netz in netz_von.items()}
+    assert {kennung for kennung, ja in farbig.items() if not ja} == {m.id for m in muskeln if m.bezug}
 
 
 def test_app_modell_bleibt_im_budget():

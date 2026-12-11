@@ -11,6 +11,7 @@ test("claude:search nennt beide Beine und das Isolieren", async () => {
   assert.match(suche, /beiden Beinen/);
   assert.match(suche, /isoliert/);
   assert.match(suche, /Muskelebene/);
+  assert.match(suche, /Sehnen/);
 });
 
 test("Beschreibung der 3D-Ansicht nennt beide Beine", async () => {
@@ -30,6 +31,7 @@ test("Kein Text nennt nur das rechte Bein", async () => {
 test("Quellen nennen Knochen und Muskeln aus Z-Anatomy", async () => {
   const html = await lies("app/index.html");
   assert.match(html, /<p>Die Knochen und Muskeln stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
+  assert.match(html, /Sehnen[^<]*nach den Materialien von Z-Anatomy/);
   const lizenz = await lies("LICENSE-DATEN.md");
   assert.match(lizenz, /das Muskelmodell `app\/models\/muskeln\.glb`/);
   assert.match(lizenz, /\*\*Muskeln:\*\*/);

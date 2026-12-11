@@ -37,12 +37,21 @@ from pipeline.zanatomy import merkmal_anker, weltgeometrie  # noqa: E402
 from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
 
-def schreibe_glb(teile: list[tuple[str, np.ndarray, np.ndarray]], pfad: str | Path) -> None:
-    """Ein Knoten je Knochen, Knotenname = ID, glatte Normalen je Punkt."""
+def schreibe_glb(teile: list[tuple[str, np.ndarray, np.ndarray] | tuple[str, np.ndarray, np.ndarray, np.ndarray]],
+                 pfad: str | Path) -> None:
+    """Ein Knoten je Teil (Knochen oder Muskel), Knotenname = ID, glatte Normalen je Punkt.
+
+    Ein vierter Eintrag (Sehnenanteil 0 bis 1 je Punkt) wird die Punktfarbe COLOR_0: grau, Rot = Anteil.
+    Die App liest daraus nur den Anteil und wählt die Farben selbst (`app/js/viewer.js`)."""
     szene = trimesh.Scene()
-    for kennung, punkte, dreiecke in teile:
+    for kennung, punkte, dreiecke, *rest in teile:
+        farben = None
+        if rest:
+            grau = np.round(np.clip(rest[0], 0, 1) * 255)
+            farben = np.c_[grau, grau, grau, np.full(len(grau), 255)].astype(np.uint8)
         netz = trimesh.Trimesh(
-            vertices=punkte, faces=dreiecke, vertex_normals=punktnormalen(punkte, dreiecke), process=False
+            vertices=punkte, faces=dreiecke, vertex_normals=punktnormalen(punkte, dreiecke),
+            vertex_colors=farben, process=False,
         )
         szene.add_geometry(netz, node_name=kennung, geom_name=kennung)
     pfad = Path(pfad)

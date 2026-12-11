@@ -12,16 +12,19 @@ def kanten(dreiecke: np.ndarray) -> np.ndarray:
     return np.unique(np.sort(alle, axis=1), axis=0)
 
 
-def bereinigen(punkte: np.ndarray, dreiecke: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def bereinigen(punkte: np.ndarray, dreiecke: np.ndarray, *je_punkt: np.ndarray) -> tuple[np.ndarray, ...]:
     """Ohne entartete und doppelte Flächen (die erste bleibt), ohne überzählige Flächen an Kanten mit mehr
-    als zwei Flächen (die kleinste fällt weg, bis zwei übrig sind) und ohne lose Punkte."""
+    als zwei Flächen (die kleinste fällt weg, bis zwei übrig sind) und ohne lose Punkte.
+
+    `je_punkt`: weitere Werte je Punkt (z. B. der Sehnenanteil); sie kommen hinter Punkten und Dreiecken
+    zurück, mit denselben Punkten ausgewählt."""
     d = dreiecke[(dreiecke[:, 0] != dreiecke[:, 1]) & (dreiecke[:, 1] != dreiecke[:, 2]) & (dreiecke[:, 0] != dreiecke[:, 2])]
     _, erste = np.unique(np.sort(d, axis=1), axis=0, return_index=True)
     d = _hoechstens_zwei_je_kante(punkte, d[np.sort(erste)])
     benutzt = np.unique(d)
     neu = np.full(len(punkte), -1, dtype=np.int64)
     neu[benutzt] = np.arange(len(benutzt))
-    return punkte[benutzt], neu[d].astype(np.int32)
+    return (punkte[benutzt], neu[d].astype(np.int32), *(np.asarray(w)[benutzt] for w in je_punkt))
 
 
 def _hoechstens_zwei_je_kante(punkte: np.ndarray, d: np.ndarray) -> np.ndarray:
