@@ -1,6 +1,6 @@
 // Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
 import { zeigeKarte } from "./karte.js";
-import { zeigeFrage, zeigeWertung, verbergeQuiz } from "./quizkarte.js";
+import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz, mitRueckfrage } from "./quizkarte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 export const EBENEN = ["knochen", "baender", "muskeln"];
@@ -26,6 +26,7 @@ export function baueOberflaeche(dokument) {
   let gescheitert = false;
   let schliesseKarte = () => {};
   let allesZeigen = () => {};
+  let rueckfrageZurueck = () => {};
 
   lage.textContent = ladeText(0, 0);
   element("neu-laden").addEventListener("click", () => dokument.defaultView.location.reload());
@@ -86,22 +87,33 @@ export function baueOberflaeche(dokument) {
       schliesseKarte = rueckrufe.beiSchliessen;
       zeigeKarte(karte, modell, rueckrufe);
     },
-    /** schalter(an) für den Schalter „Quiz“; er ist erst bedienbar, wenn die Inhalte da sind. */
-    verbindeQuiz({ schalter }) {
+    /** schalter(an) für den Schalter „Quiz“; er ist erst bedienbar, wenn die Inhalte da sind. starte(), beende() und
+     *  zuruecksetzen() gehören den Knöpfen der Quiz-Leiste; „Fortschritt zurücksetzen“ fragt vorher inline nach. */
+    verbindeQuiz({ schalter, starte, beende, zuruecksetzen }) {
       const knopf = element("quiz-an");
       knopf.disabled = false;
       knopf.addEventListener("change", () => schalter(knopf.checked));
+      element("quiz-start").addEventListener("click", () => starte?.());
+      element("quiz-ende").addEventListener("click", () => beende?.());
+      rueckfrageZurueck = mitRueckfrage(element("quiz-zuruecksetzen"), "Wirklich zurücksetzen?", () => zuruecksetzen?.());
     },
     /** Quiz an: Suche (geleert, ohne Vorschläge) weicht der Quiz-Leiste; aus: umgekehrt. */
     setzeQuiz(an) {
       element("quiz-an").checked = an;
       element("suchform").hidden = an;
       element("quizleiste").hidden = !an;
+      rueckfrageZurueck();
+      element("quiz-zuruecksetzen").hidden = !an;
       suchfeld.leere();
     },
-    /** Zeile „Stand“ der Quiz-Leiste. */
-    zeigeQuizStand({ text }) {
+    /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)
+     *  und der Hinweis (leer = verborgen). Alles nur per textContent. */
+    zeigeQuizStand({ text, runde = false, hinweis = "" }) {
       element("quiz-stand").textContent = text;
+      element("quiz-start").hidden = runde;
+      element("quiz-ende").hidden = !runde;
+      element("quiz-hinweis").textContent = hinweis;
+      element("quiz-hinweis").hidden = !hinweis;
     },
     /** Frage und Wertung in der Karte. Escape ruft `beiSchliessen` der gezeigten Frage oder Wertung (ohne: nichts). */
     quizKarte: {
@@ -112,6 +124,10 @@ export function baueOberflaeche(dokument) {
       zeigeWertung(frage, wertungen, rueckrufe) {
         schliesseKarte = rueckrufe.beiSchliessen ?? (() => {});
         zeigeWertung(karte, frage, wertungen, rueckrufe);
+      },
+      zeigeStapelEnde(ergebnis, rueckrufe) {
+        schliesseKarte = () => {};
+        zeigeStapelEnde(karte, ergebnis, rueckrufe);
       },
       verberge() {
         schliesseKarte = () => {};

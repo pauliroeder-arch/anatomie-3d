@@ -23,6 +23,28 @@ function knopf(neu, text, aktion) {
   return k;
 }
 
+/** Knopf mit Rückfrage: Der erste Klick ändert den Text in `frage` (für `zeit` ms), erst der zweite löst `aktion` aus.
+ *  Gibt eine Funktion zurück, die die Rückfrage sofort zurücknimmt. */
+export function mitRueckfrage(knopfElement, frage, aktion, zeit = 5000) {
+  const text = knopfElement.textContent;
+  let timer = null;
+  const zurueck = () => {
+    clearTimeout(timer);
+    timer = null;
+    knopfElement.textContent = text;
+  };
+  knopfElement.addEventListener("click", () => {
+    if (timer === null) {
+      knopfElement.textContent = frage;
+      timer = setTimeout(zurueck, zeit);
+      return;
+    }
+    zurueck();
+    aktion();
+  });
+  return zurueck;
+}
+
 /** Frage: Kopf „Was ist das?“, je Feld Beschriftung und Textfeld. Enter springt weiter, im letzten Feld löst es auf.
  *  Der Name der gefragten Struktur steht nirgends, auch nicht in einem Attribut. */
 export function zeigeFrage(element, frage, { beiAufloesen }) {
@@ -128,6 +150,32 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     unten.append(k);
   }
   element.replaceChildren(kopf, gesamt, ...bloecke, karte, unten);
+  element.hidden = false;
+  titel.focus({ preventScroll: true });
+}
+
+/** Ende eines Stapels: Ergebnis des ersten Versuchs, Gesamtstand und die Wege weiter. Ist alles geschafft, gibt es statt
+ *  „Nächste 10“ ein „Von vorn“ mit Rückfrage. */
+export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft }, { beiNaechste, beiBeenden, beiVonVorn }) {
+  const neu = baue(element);
+  const kopf = neu("header", "karte-kopf");
+  const titel = neu("h2", "", allesGeschafft ? "Alles geschafft" : "Stapel geschafft");
+  titel.tabIndex = -1;
+  kopf.append(titel);
+  const zeilen = [];
+  if (!allesGeschafft) zeilen.push(neu("p", "quiz-gesamt", `Beim ersten Versuch richtig: ${ersterVersuchRichtig} von ${anzahl}`));
+  zeilen.push(neu("p", "quiz-stand-gesamt", `${geschafft} von ${gesamt} geschafft`));
+  const knoepfe = neu("div", "quiz-knoepfe");
+  if (allesGeschafft) {
+    const vonVorn = neu("button", "", "Von vorn");
+    vonVorn.type = "button";
+    mitRueckfrage(vonVorn, "Wirklich zurücksetzen?", beiVonVorn);
+    knoepfe.append(vonVorn);
+  } else {
+    knoepfe.append(knopf(neu, "Nächste 10", beiNaechste));
+  }
+  knoepfe.append(knopf(neu, "Abfrage beenden", beiBeenden));
+  element.replaceChildren(kopf, ...zeilen, knoepfe);
   element.hidden = false;
   titel.focus({ preventScroll: true });
 }

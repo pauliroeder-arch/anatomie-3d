@@ -1,12 +1,50 @@
-// Quiz-Steuerung: verbindet Atlas, Oberfläche und Quiz-Logik. Hier: Schalter und freies Üben.
-import { abfragbar, bauePruefkontext, frage, frageRichtig, werte } from "./quiz.js";
+// Quiz-Steuerung: verbindet Atlas, Oberfläche und Quiz-Logik: freies Üben und die Abfrage-Runde zu 10.
+import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
+import { aktuelle, beantworte, fertig, neuerStapel, standText } from "./stapel.js";
 
-/** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte.
- *  `zufall` ist für die Runde (Task 8) vorgesehen. */
-export function erstelleQuiz({ atlas, ui, strukturen, zufall = Math.random }) {
+const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
+const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true };
+
+/** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte, `fortschritt` =
+ *  erstelleFortschritt(). `zufall` mischt die Stapel und wählt links oder rechts. */
+export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math.random }) {
   const kontext = bauePruefkontext(strukturen);
+  // Schlüssel → IDs (links und rechts) und alle Schlüssel aller abfragbaren Strukturen, unabhängig von den Ebenen.
+  const alle = vorrat(strukturen, ALLE_EBENEN);
+  const idsVon = new Map(alle.map((eintrag) => [eintrag.schluessel, eintrag.ids]));
+  const alleSchluessel = alle.map((eintrag) => eintrag.schluessel);
   let an = false;
   let aktuell = null;
+  let runde = false;
+  let stapel = null;
+  // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
+  let lauf = 0;
+
+  const gesamtText = () => {
+    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    if (!eintraege.length) return null;
+    return `${fortschritt.anzahlVon(eintraege.map((e) => e.schluessel))} von ${eintraege.length} geschafft`;
+  };
+
+  /** Quiz-Leiste neu zeigen: Stand, Knöpfe und Hinweis. */
+  function zeigeStand() {
+    if (!an) return;
+    const gesamt = gesamtText();
+    let text;
+    if (gesamt === null) text = "Schalte eine Ebene ein.";
+    else if (stapel) text = `${standText(stapel)} · ${gesamt}`;
+    else if (runde) text = `Alles geschafft · ${gesamt}`;
+    else text = `Tippe eine Struktur an. · ${gesamt}`;
+    ui.zeigeQuizStand({ text, runde, hinweis: fortschritt.status() === "nur-sitzung" ? NUR_SITZUNG : "" });
+  }
+  // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
+  fortschritt.beiAenderung(() => {
+    try {
+      zeigeStand();
+    } catch (fehler) {
+      console.error("Quiz-Stand nicht gezeigt:", fehler);
+    }
+  });
 
   /** Ohne Quiz-Frage: Auswahl weg, Karte zu. */
   function zu() {
@@ -15,26 +53,43 @@ export function erstelleQuiz({ atlas, ui, strukturen, zufall = Math.random }) {
     atlas.waehle(null, { karte: false });
   }
 
-  function loeseAuf(struktur, fragenDaten, antworten) {
+  /** Wertung zeigen. `fertigMit(richtig)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“ wählt. */
+  function loeseAuf(struktur, fragenDaten, antworten, fertigMit) {
     let wertungen = werte(fragenDaten, antworten, struktur, kontext);
-    const beiSchliessen = () => tipp(null);
+    const nr = lauf;
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
-    const zeichne = () =>
+    const zeichne = () => {
+      const richtig = frageRichtig(wertungen);
+      const knoepfe = [{ text: "Karte zeigen", aktion: () => atlas.waehle(struktur.id, { fliegen: false }) }];
+      if (fertigMit) {
+        knoepfe.push({
+          text: "Weiter",
+          gesperrt: richtig === null,
+          aktion: () => {
+            // Ein zweiter Klick auf dieselbe Frage tut nichts.
+            if (nr !== lauf) return;
+            fertigMit(frageRichtig(wertungen) === true);
+          },
+        });
+      }
       ui.quizKarte.zeigeWertung(fragenDaten, wertungen, {
-        beiWertung(feld, richtig) {
-          wertungen = wertungen.map((w) => (w.feld === feld ? { ...w, richtig } : w));
+        beiWertung(feld, wert) {
+          if (nr !== lauf) return;
+          wertungen = wertungen.map((w) => (w.feld === feld ? { ...w, richtig: wert } : w));
           zeichne();
         },
         karteZeilen: [...(struktur.kern ?? []), ...(struktur.mehr ?? [])],
-        knoepfe: [{ text: "Karte zeigen", aktion: () => atlas.waehle(struktur.id, { fliegen: false }) }],
-        beiSchliessen,
+        knoepfe,
+        // In der Runde schließt Escape nichts.
+        ...(fertigMit ? {} : { beiSchliessen: () => tipp(null) }),
       });
+    };
     zeichne();
   }
 
   function tipp(id) {
-    if (!an) return;
+    if (!an || runde) return;
     if (!id) return zu();
     const struktur = kontext.nachId.get(id);
     if (!struktur) {
@@ -54,25 +109,134 @@ export function erstelleQuiz({ atlas, ui, strukturen, zufall = Math.random }) {
     });
   }
 
+  /** Stapel (Zustand und Karte) und Auswahl weg; im freien Üben wählen Tipps wieder. */
+  function raeume() {
+    lauf += 1;
+    runde = false;
+    stapel = null;
+    aktuell = null;
+    ui.quizKarte.verberge();
+    atlas.waehle(null, { karte: false });
+  }
+
+  /** Stapelende (oder „alles geschafft“, wenn es nichts Offenes gab). */
+  function zeigeEnde(alles) {
+    lauf += 1;
+    aktuell = null;
+    atlas.waehle(null, { karte: false });
+    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    ui.quizKarte.zeigeStapelEnde(
+      {
+        ersterVersuchRichtig: stapel?.ersterVersuchRichtig ?? 0,
+        anzahl: stapel?.anzahl ?? 0,
+        geschafft: fortschritt.anzahlVon(eintraege.map((e) => e.schluessel)),
+        gesamt: eintraege.length,
+        allesGeschafft: alles,
+      },
+      {
+        beiNaechste: () => starteRunde(),
+        beiBeenden: () => beendeRunde(),
+        beiVonVorn: () => {
+          fortschritt.vergiss(eintraege.map((e) => e.schluessel));
+          return starteRunde();
+        },
+      },
+    );
+    zeigeStand();
+  }
+
+  /** Aktuelle Frage des Stapels stellen. Ist ihre Ebene aus, wird sie erst eingeschaltet. */
+  async function stelleFrage() {
+    const nr = ++lauf;
+    const key = aktuelle(stapel);
+    if (key === null) return zeigeEnde(false);
+    const ids = idsVon.get(key);
+    const struktur = kontext.nachId.get(ids[Math.floor(zufall() * ids.length)]);
+    const ebene = EBENE_DER_ART[struktur.typ];
+    if (!atlas.ebenenAn()[ebene]) {
+      const ok = await atlas.zeigeEbene(ebene, true);
+      if (nr !== lauf) return;
+      if (!ok) {
+        // Die Ebene lässt sich nicht einschalten (der Hinweis der App sagt es): nächste Frage, diese bleibt offen.
+        stapel = { ...beantworte(stapel, true, zufall), ersterVersuchRichtig: stapel.ersterVersuchRichtig, anzahl: stapel.anzahl - 1 };
+        return stelleFrage();
+      }
+    }
+    const fragenDaten = frage(struktur);
+    aktuell = struktur.id;
+    atlas.waehle(struktur.id, { fliegen: true, karte: false, schild: false });
+    ui.quizKarte.zeigeFrage(fragenDaten, {
+      beiAufloesen: (antworten) =>
+        loeseAuf(struktur, fragenDaten, antworten, (richtig) => {
+          if (richtig) fortschritt.merke(key);
+          lauf += 1;
+          stapel = beantworte(stapel, richtig, zufall);
+          return fertig(stapel) ? zeigeEnde(false) : stelleFrage();
+        }),
+    });
+    zeigeStand();
+  }
+
+  /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. */
+  async function starteRunde() {
+    if (!an) return;
+    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    if (!eintraege.length) return zeigeStand();
+    const offen = eintraege.map((e) => e.schluessel).filter((s) => !fortschritt.hat(s));
+    lauf += 1;
+    runde = true;
+    ui.quizKarte.verberge();
+    atlas.setzeTippZiel(() => {}); // Tipps wählen in der Runde nichts
+    if (!offen.length) {
+      stapel = null;
+      return zeigeEnde(true);
+    }
+    stapel = neuerStapel(offen, zufall);
+    return stelleFrage();
+  }
+
+  /** Runde beenden: zurück ins freie Üben; Geschafftes bleibt. */
+  function beendeRunde() {
+    if (!runde) return;
+    raeume();
+    if (an) atlas.setzeTippZiel((id) => tipp(id));
+    zeigeStand();
+  }
+
+  /** Alles Geschaffte vergessen (alle abfragbaren Strukturen aller Ebenen). */
+  function setzeZurueck() {
+    fortschritt.vergiss(alleSchluessel);
+    zeigeStand();
+  }
+
   function setzeAn(neu) {
     neu = Boolean(neu);
     if (neu === an) return;
-    an = neu;
-    if (an) {
+    if (neu) {
+      an = true;
       ui.setzeQuiz(true);
       aktuell = null;
       ui.quizKarte.verberge();
       atlas.waehle(null);
       atlas.setzeTippZiel((id) => tipp(id));
-      ui.zeigeQuizStand({ text: "Tippe eine Struktur an." });
+      zeigeStand();
     } else {
-      aktuell = null;
+      raeume();
+      an = false;
       atlas.setzeTippZiel(null);
       ui.setzeQuiz(false);
-      ui.quizKarte.verberge();
-      atlas.waehle(null, { karte: false });
     }
   }
 
-  return { an: () => an, setzeAn, tipp, aktuelleId: () => aktuell };
+  return {
+    an: () => an,
+    setzeAn,
+    tipp,
+    aktuelleId: () => aktuell,
+    starteRunde,
+    beendeRunde,
+    setzeZurueck,
+    /** Stand der Leiste neu zeigen (nach einem Ebenenwechsel). */
+    aktualisiere: zeigeStand,
+  };
 }
