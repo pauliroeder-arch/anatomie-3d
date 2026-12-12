@@ -197,6 +197,23 @@ test("Knorpel antippen: normale Karte mit Hinweis", { timeout: 90_000 }, async (
   sauber(geoeffnet);
 });
 
+test("Nerv antippen: Infokarte mit Hinweis, kein Leck, der Stand zählt keine Nerven", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffne(t);
+  const { seite } = geoeffnet;
+  await quizAn(seite);
+  const standVorher = await seite.locator("#quiz-stand").innerText().catch(() => "");
+  await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-femoralis-r"));
+  const standNachher = await seite.locator("#quiz-stand").innerText().catch(() => "");
+  assert.equal(standNachher, standVorher, "Nerven zählen im Stand nicht mit");
+  await tippe(seite, "n-femoralis-r");
+  await seite.locator("#karte h2").waitFor({ state: "visible" });
+  assert.equal(await seite.locator("#karte h2").innerText(), "N. femoralis");
+  assert.match(await seite.locator("#karte .karte-hinweis").innerText(), /Nerven werden noch nicht abgefragt\./);
+  assert.equal(await seite.locator("#karte input").count(), 0);
+  sauber(geoeffnet);
+});
+
 test("Quiz aus: Suche zurück, Klick öffnet die Infokarte", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
