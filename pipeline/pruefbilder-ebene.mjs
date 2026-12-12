@@ -19,8 +19,8 @@ const GROESSE = 360; // Pixel je Ansicht
 const JE_BLATT = 4; // Muskeln je Blatt (untereinander)
 const SEITE = process.env.SEITE ?? "rechts";
 const EBENE = process.env.EBENE ?? "muskeln";
-const TYP = { muskeln: "muskel", baender: "band", knorpel: "knorpel" }[EBENE];
-if (!TYP) throw new Error(`EBENE=${EBENE}: erlaubt sind muskeln, baender, knorpel`);
+const TYP = { muskeln: "muskel", baender: "band", knorpel: "knorpel", nerven: "nerv" }[EBENE];
+if (!TYP) throw new Error(`EBENE=${EBENE}: erlaubt sind muskeln, baender, knorpel, nerven`);
 
 const [ziel = `build/pruefbilder-${EBENE}`] = process.argv.slice(2);
 await mkdir(ziel, { recursive: true });
@@ -36,10 +36,15 @@ try {
   await seite.evaluate(() => window.__atlas.bereit);
   const ebene = EBENE === "knorpel" ? "baender" : EBENE;
   if (!(await seite.evaluate((e) => window.__atlas.zeigeEbene(e, true), ebene))) throw new Error(`${ebene} nicht geladen`);
+  // Nerven: die versorgten Muskeln stehen halb durchsichtig dabei.
+  if (EBENE === "nerven" && !(await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true)))) throw new Error("Muskeln nicht geladen");
   await seite.evaluate(installiereWerkzeug, { G: GROESSE, seite: SEITE, ebene: EBENE });
 
   const ids = await seite.evaluate(
-    ({ s, typ }) => window.__atlas.daten.strukturen.filter((x) => x.typ === typ && x.seite === s).map((x) => x.id),
+    ({ s, typ }) => window.__atlas.daten.strukturen
+        .filter((x) => x.typ === typ && x.seite === s)
+        .filter((x) => ["", "__konstruiert"].some((z) => window.__atlas.viewer.objekte.has(x.id + z)))
+        .map((x) => x.id),
     { s: SEITE, typ: TYP },
   );
   const bilder = [];
@@ -178,12 +183,14 @@ function installiereWerkzeug({ G, seite, ebene }) {
   window.__pruef = {
     async struktur(id, nr) {
       const s = struktur(id);
-      const netz = viewer.objekte.get(id);
+      const eigene = [id, `${id}__konstruiert`].filter((k) => viewer.objekte.has(k));
+      const netz = viewer.objekte.get(eigene[0]);
       if (!netz) throw new Error(`${id} fehlt im Modell`);
-      const { mitte, radius: r } = viewer.rahmenVonObjekten([id]);
+      const { mitte, radius: r } = viewer.rahmenVonObjekten(eigene);
       const radius = Math.max(r, 0.06);
       viewer.waehle(s);
-      sichtbar([...(ebene === "knorpel" ? knochenDesPaares(id) : knochen), id]);
+      if (ebene === "nerven") viewer.setzeDurchsicht(0.6, "muskeln");
+      sichtbar([...(ebene === "knorpel" ? knochenDesPaares(id) : knochen), ...eigene, ...(ebene === "nerven" ? [...(s.gebiet ?? []), ...(s.gebiet_schwach ?? [])] : [])]);
       const werte = RICHTUNGEN.map(([name, richtung]) => ({ name, richtung, n: anteil(netz, mitte, richtung, radius) }));
       const erste = werte.reduce((a, b) => (b.n > a.n ? b : a));
       const zweite = werte.filter((w) => Math.abs(w.richtung.dot(erste.richtung)) < 0.5).reduce((a, b) => (b.n > a.n ? b : a));
@@ -199,6 +206,7 @@ function installiereWerkzeug({ G, seite, ebene }) {
         `${nr}. ${s.latein}${s.deutsch ? " – " + s.deutsch : ""}`,
         `${id} · ${gruppe} · 1: ${erste.name} · 2: ${zweite.name}`,
         ...(ebene === "muskeln" ? kern.filter((z) => /^(U|A|Ansatz von):/.test(z)) : kern.slice(0, ebene === "knorpel" ? 3 : 2)).map(kuerzer),
+        ...(ebene === "nerven" ? [kuerzer(`Gebiet: ${(s.gebiet ?? []).join(", ")}`)] : []),
       ]);
       return { png, ansichten: [erste.name, zweite.name], anteile: [erste.n, zweite.n] };
     },

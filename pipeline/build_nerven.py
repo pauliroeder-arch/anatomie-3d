@@ -40,6 +40,7 @@ from pipeline.zanatomy import APP_AUS_BLENDER  # noqa: E402
 RINGE = 8  # Punkte je Querschnitt
 AUFLOESUNG = 6  # Schritte je Bezier-Abschnitt
 IM_KNOCHEN = 0.001  # 1 mm
+MINDESTRADIUS = 0.001  # 1 mm: dünnere Hautäste wären auf dem Handy kaum zu sehen (Prüfbilder 4a)
 
 
 def _rahmen(punkte: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -154,7 +155,7 @@ def baue_nerven(bf: BlendFile, nerven: list, knochen: dict[str, trimesh.Trimesh]
             for linie, radien in nervengeometrie(bf, name):
                 if len(np.unique(linie.round(7), axis=0)) < 2:  # Teil aus einem einzigen Punkt: keine Röhre
                     continue
-                p, d = roehre(linie, radien)
+                p, d = roehre(linie, np.maximum(radien, MINDESTRADIUS))
                 punkte.append(p)
                 dreiecke.append(d + versatz)
                 versatz += len(p)
