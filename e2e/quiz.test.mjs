@@ -533,6 +533,7 @@ test("Ebene aus während der Runde: nächste Frage schaltet sie ein", { timeout:
     const frage = NACH_ID.get(await aktuelleId(seite));
     if (frage.typ === "muskel" && i > 0) {
       assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), true, "Muskelebene blieb aus");
+      assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true, "Schalter Muskeln blieb aus");
       assert.deepEqual(await seite.locator("#karte label").allInnerTexts().then((l) => l.includes("Ursprung")), true);
       gesehen = true;
       break;
@@ -544,5 +545,30 @@ test("Ebene aus während der Runde: nächste Frage schaltet sie ein", { timeout:
     await weiter(seite);
   }
   assert.ok(gesehen, "keine Muskelfrage in 12 Fragen");
+  sauber(geoeffnet);
+});
+
+test("Ebene lässt sich nicht einschalten: Runde endet mit Hinweis", { timeout: 90_000 }, async (t) => {
+  // Nur Muskeln in den Daten: Die erste Frage ist sicher eine Muskelfrage.
+  const geoeffnet = await oeffneRunde(t, { typen: ["muskel"] });
+  const { seite } = geoeffnet;
+  await muskelnAn(seite);
+  await startRunde(seite);
+  await seite.getByRole("button", { name: "Weiß ich nicht" }).click();
+  await seite.locator("#karte .quiz-ergebnis").first().waitFor();
+  await seite.evaluate(async () => {
+    await window.__atlas.zeigeEbene("muskeln", false);
+    window.__atlas.zeigeEbene = async () => false; // Einschalten scheitert
+  });
+  await weiter(seite);
+  await seite.waitForFunction(() => !document.getElementById("quiz-hinweis").hidden);
+  assert.equal(
+    await seite.locator("#quiz-hinweis").innerText(),
+    "Die Runde wurde beendet, weil eine Ebene nicht geladen werden konnte.",
+  );
+  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  assert.equal(await seite.locator("#karte").isHidden(), true);
+  assert.equal(await aktuelleId(seite), null);
   sauber(geoeffnet);
 });

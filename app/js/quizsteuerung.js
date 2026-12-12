@@ -19,6 +19,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   let stapel = null;
   // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
   let lauf = 0;
+  // Einmalige Meldung in der Hinweiszeile der Leiste; verschwindet mit dem nächsten Start oder Quiz aus.
+  let meldung = "";
 
   const gesamtText = () => {
     const eintraege = vorrat(strukturen, atlas.ebenenAn());
@@ -35,7 +37,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     else if (stapel) text = `${standText(stapel)} · ${gesamt}`;
     else if (runde) text = `Alles geschafft · ${gesamt}`;
     else text = `Tippe eine Struktur an. · ${gesamt}`;
-    ui.zeigeQuizStand({ text, runde, hinweis: fortschritt.status() === "nur-sitzung" ? NUR_SITZUNG : "" });
+    ui.zeigeQuizStand({ text, runde, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? NUR_SITZUNG : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {
@@ -157,9 +159,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
       const ok = await atlas.zeigeEbene(ebene, true);
       if (nr !== lauf) return;
       if (!ok) {
-        // Die Ebene lässt sich nicht einschalten (der Hinweis der App sagt es): nächste Frage, diese bleibt offen.
-        stapel = { ...beantworte(stapel, true, zufall), ersterVersuchRichtig: stapel.ersterVersuchRichtig, anzahl: stapel.anzahl - 1 };
-        return stelleFrage();
+        // Der Vorrat stammt aus geladenen Ebenen: scheitert das Einschalten, ist etwas grundsätzlich kaputt.
+        beendeRunde();
+        meldung = "Die Runde wurde beendet, weil eine Ebene nicht geladen werden konnte.";
+        return zeigeStand();
       }
     }
     const fragenDaten = frage(struktur);
@@ -184,6 +187,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     if (!eintraege.length) return zeigeStand();
     const offen = eintraege.map((e) => e.schluessel).filter((s) => !fortschritt.hat(s));
     lauf += 1;
+    meldung = "";
     runde = true;
     ui.quizKarte.verberge();
     atlas.setzeTippZiel(() => {}); // Tipps wählen in der Runde nichts
@@ -222,6 +226,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
       zeigeStand();
     } else {
       raeume();
+      meldung = "";
       an = false;
       atlas.setzeTippZiel(null);
       ui.setzeQuiz(false);
