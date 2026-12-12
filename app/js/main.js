@@ -6,8 +6,10 @@ import { baueIndex, suche } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
+import { erstelleFortschritt } from "./fortschritt.js";
 
 const ui = baueOberflaeche(document);
+const fortschritt = erstelleFortschritt({ claude: window.claude });
 const atlas = { viewer: null, daten: null };
 let gewaehlt = null;
 let isolierung = AUS;
@@ -65,6 +67,7 @@ atlas.zeigeEbene = async (name, an) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
   anzeige[name] = Boolean(an);
   ui.zeigeDurchsicht(aeussereEbene(), Math.round(durchsicht[aeussereEbene()] * 100));
+  atlas.quiz?.aktualisiere(); // der Gesamtstand des Quiz hängt von den eingeschalteten Ebenen ab
   if (anzeige[name] && !atlas.viewer.ebenen.has(name)) {
     ui.setzeEbene(name, true, { laedt: true });
     try {
@@ -75,6 +78,7 @@ atlas.zeigeEbene = async (name, an) => {
       ui.setzeEbene(name, false);
       ui.zeigeDurchsicht(aeussereEbene(), Math.round(durchsicht[aeussereEbene()] * 100));
       ui.zeigeHinweis(`Die ${EBENEN_NAMEN[name]} konnten nicht geladen werden.`);
+      atlas.quiz?.aktualisiere();
       return false;
     }
   }
@@ -186,8 +190,13 @@ async function ladeInhalte() {
     suchindex = baueIndex(atlas.daten.strukturen);
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
-    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen });
-    ui.verbindeQuiz({ schalter: (an) => atlas.quiz.setzeAn(an) });
+    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, fortschritt });
+    ui.verbindeQuiz({
+      schalter: (an) => atlas.quiz.setzeAn(an),
+      starte: () => atlas.quiz.starteRunde(),
+      beende: () => atlas.quiz.beendeRunde(),
+      zuruecksetzen: () => atlas.quiz.setzeZurueck(),
+    });
     if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt));
   } catch (fehler) {
     console.error("Inhalte nicht geladen:", fehler);

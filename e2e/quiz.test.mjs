@@ -1,10 +1,12 @@
-// Quiz: Schalter und freies Üben (Antippen → Frage mit Textfeldern → Auflösen → Wertung).
+// Quiz: Schalter, freies Üben (Antippen → Frage mit Textfeldern → Auflösen → Wertung) und die Abfrage-Runde.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
+import { schluessel } from "../app/js/pruefen.js";
+import { vorrat } from "../app/js/quiz.js";
 
 let browser;
 let server;
@@ -59,11 +61,12 @@ test("Schalter blendet Suche aus und leert sie", { timeout: 90_000 }, async (t) 
   assert.equal(await seite.locator("#vorschlaege").evaluate((liste) => liste.children.length), 0);
   assert.equal(await seite.locator("#suche").inputValue(), "");
   assert.equal(await seite.locator("#quizleiste").isVisible(), true);
-  assert.equal(await seite.locator("#quiz-stand").innerText(), "Tippe eine Struktur an.");
-  // Start, Ende, Hinweis und Zurücksetzen gehören zu Task 8: sie sind da, aber verborgen.
-  for (const id of ["quiz-start", "quiz-ende", "quiz-hinweis", "quiz-zuruecksetzen"]) {
-    assert.equal(await seite.locator(`#${id}`).isHidden(), true, `#${id} sichtbar`);
-  }
+  assert.match(await seite.locator("#quiz-stand").innerText(), /^Tippe eine Struktur an\. · \d+ von \d+ geschafft$/);
+  // Freies Üben: Start und Zurücksetzen sind da, Ende nicht; ohne Speicher steht der Hinweis da.
+  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  assert.equal(await seite.locator("#quiz-zuruecksetzen").isVisible(), true);
+  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt wird nur bis zum Schließen gemerkt.");
   sauber(geoeffnet);
 });
 
@@ -246,5 +249,326 @@ test("Handy: aktives Feld im sichtbaren Bereich", { timeout: 90_000 }, async (t)
     innen(lage.feld, { top: 0, bottom: lage.fenster.hoehe, left: 0, right: lage.fenster.breite }),
     "Feld liegt außerhalb des Fensters",
   );
+  sauber(geoeffnet);
+});
+
+// ---- Abfrage-Runde und Fortschritt ----
+
+const DATEN = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
+const NACH_ID = new Map(DATEN.strukturen.map((s) => [s.id, s]));
+const KNOCHEN = DATEN.strukturen.filter((s) => s.typ === "knochen");
+const KNOCHEN_SCHLUESSEL = vorrat(KNOCHEN, { knochen: true }).map((e) => e.schluessel);
+const ALLE_SCHLUESSEL = vorrat(DATEN.strukturen, { knochen: true, baender: true, muskeln: true }).map((e) => e.schluessel);
+const N = KNOCHEN_SCHLUESSEL.length;
+
+/** Ersatz-`window.claude` wie in test-js/fortschritt.test.mjs: ein Dokument im Speicher, Schreibvorgänge in
+ *  `window.__schreibvorgaenge`. */
+function mitSpeicher(seite, start = []) {
+  return seite.addInitScript((start) => {
+    let dokument = start.length ? { version: 1, geschafft: start } : undefined;
+    window.__schreibvorgaenge = [];
+    const db = {
+      doc: () => ({
+        get: async () => ({ exists: dokument !== undefined, data: () => dokument }),
+        set: async (obj) => {
+          dokument = structuredClone(obj);
+          window.__schreibvorgaenge.push(structuredClone(obj));
+        },
+      }),
+    };
+    window.claude = { use: async (name) => (name === "db" ? db : name === "user" ? { id: async () => "u1" } : null) };
+  }, start);
+}
+
+/** Nur die Typen aus `typen`; Teile und Listen weg, damit jede Knochenfrage nur „Name“ hat. */
+const mitTypen = (typen) => async (route) => {
+  const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
+  daten.strukturen = daten.strukturen.filter((s) => typen.includes(s.typ)).map((s) => ({ ...s, listen: [] }));
+  await route.fulfill({ json: daten });
+};
+const oeffneRunde = (t, { start, speicher = true, typen = ["knochen"], ...optionen } = {}) =>
+  oeffne(t, {
+    ...optionen,
+    vorher: async (seite) => {
+      if (speicher) await mitSpeicher(seite, start);
+      await seite.route("**/data/strukturen.json", mitTypen(typen));
+    },
+  });
+
+const stand = (seite) => seite.locator("#quiz-stand").innerText();
+const aktuelleId = (seite) => seite.evaluate(() => window.__atlas.quiz.aktuelleId());
+const geschafft = (seite) => seite.evaluate(() => window.__schreibvorgaenge.at(-1)?.geschafft ?? null);
+const startRunde = async (seite) => {
+  await quizAn(seite);
+  await seite.locator("#quiz-start").click();
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+};
+const warteStand = (seite, muster) =>
+  seite.waitForFunction((m) => new RegExp(m).test(document.getElementById("quiz-stand").textContent), muster.source);
+const weiter = (seite) => seite.getByRole("button", { name: "Weiter" }).click();
+/** Beantwortet die offene Knochenfrage (richtig oder mit „xyz“), löst auf und klickt „Weiter“. Gibt die ID zurück. */
+async function antworte(seite, { richtig = true } = {}) {
+  const id = await aktuelleId(seite);
+  await seite.locator("#quiz-feld-name").fill(richtig ? NACH_ID.get(id).latein : "xyz");
+  await seite.keyboard.press("Enter");
+  await seite.locator("#karte .quiz-ergebnis").first().waitFor();
+  await weiter(seite);
+  return id;
+}
+const warteFrage = (seite) => seite.locator("#karte input").first().waitFor({ state: "visible" });
+
+test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t);
+  const { seite } = geoeffnet;
+  await startRunde(seite);
+  assert.equal(await seite.locator("#quiz-start").isHidden(), true);
+  assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
+  assert.equal(await stand(seite), `Frage 1 von 10 · 0 von ${N} geschafft`);
+  // Vor dem Auflösen steht der Name der Frage nirgends, auch nicht in der Leiste.
+  const erste = NACH_ID.get(await aktuelleId(seite));
+  const text = (await alleTexte(seite)).toLowerCase();
+  assert.ok(!text.includes(erste.latein.toLowerCase()) && !text.includes(erste.deutsch.toLowerCase()), "Name steht da");
+  const ersteId = await antworte(seite, { richtig: false });
+  for (let i = 2; i <= 10; i++) {
+    await warteFrage(seite);
+    assert.equal(await stand(seite), `Frage ${i} von 10 · ${i - 2} von ${N} geschafft`);
+    await antworte(seite);
+  }
+  await warteFrage(seite);
+  assert.equal(await stand(seite), `Wiederholung: noch 1 · 9 von ${N} geschafft`);
+  // Dieselbe Struktur; links oder rechts wird neu gewürfelt.
+  assert.equal(schluessel(NACH_ID.get(await aktuelleId(seite))), schluessel(NACH_ID.get(ersteId)));
+  await antworte(seite);
+  await seite.locator("#karte").getByText("Beim ersten Versuch richtig: 9 von 10").waitFor();
+  assert.match(await seite.locator("#karte").innerText(), new RegExp(`10 von ${N} geschafft`));
+  assert.equal(await stand(seite), `Stapel geschafft · 10 von ${N} geschafft`);
+  await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 10);
+  assert.equal((await geschafft(seite)).length, 10);
+  // Nie zweimal gleichzeitig geschrieben und nur bei echter Änderung: höchstens ein Schreibvorgang je geschaffte Struktur.
+  assert.ok((await seite.evaluate(() => window.__schreibvorgaenge.length)) <= 10);
+  sauber(geoeffnet);
+});
+
+test("Nächste 10 nimmt nur Offene", { timeout: 120_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t);
+  const { seite } = geoeffnet;
+  await startRunde(seite);
+  const erste = new Set();
+  for (let i = 0; i < 10; i++) {
+    await warteFrage(seite);
+    erste.add(schluessel(NACH_ID.get(await antworte(seite))));
+  }
+  await seite.getByRole("button", { name: "Nächste 10" }).click();
+  await warteFrage(seite);
+  assert.equal(await stand(seite), `Frage 1 von 10 · 10 von ${N} geschafft`);
+  const zweite = new Set();
+  for (let i = 0; i < 10; i++) {
+    await warteFrage(seite);
+    zweite.add(schluessel(NACH_ID.get(await antworte(seite))));
+  }
+  assert.equal(erste.size, 10);
+  assert.equal(zweite.size, 10);
+  assert.deepEqual([...zweite].filter((s) => erste.has(s)), []);
+  await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 20);
+  sauber(geoeffnet);
+});
+
+test("Gespeicherter Stand erscheint", { timeout: 90_000 }, async (t) => {
+  const start = KNOCHEN_SCHLUESSEL.slice(0, 3);
+  const geoeffnet = await oeffneRunde(t, { start });
+  const { seite } = geoeffnet;
+  await quizAn(seite);
+  await warteStand(seite, new RegExp(`3 von ${N} geschafft`));
+  assert.equal(await seite.locator("#quiz-hinweis").isHidden(), true);
+  await seite.locator("#quiz-start").click();
+  await warteFrage(seite);
+  const gefragt = new Set();
+  for (let i = 0; i < 10; i++) {
+    await warteFrage(seite);
+    gefragt.add(schluessel(NACH_ID.get(await antworte(seite))));
+  }
+  assert.deepEqual([...gefragt].filter((s) => start.includes(s)), [], "Geschafftes wurde wieder gefragt");
+  // Der gespeicherte Stand bleibt beim Schreiben erhalten.
+  await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 13);
+  sauber(geoeffnet);
+});
+
+test("Ohne Speicher: Hinweis, Runde läuft", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t, { speicher: false });
+  const { seite } = geoeffnet;
+  await startRunde(seite);
+  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt wird nur bis zum Schließen gemerkt.");
+  assert.equal(await stand(seite), `Frage 1 von 10 · 0 von ${N} geschafft`);
+  await antworte(seite);
+  await warteFrage(seite);
+  assert.equal(await stand(seite), `Frage 2 von 10 · 1 von ${N} geschafft`);
+  sauber(geoeffnet);
+});
+
+test("Doppelklick auf Weiter: genau ein Schritt", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t);
+  const { seite } = geoeffnet;
+  await startRunde(seite);
+  await seite.locator("#quiz-feld-name").fill(NACH_ID.get(await aktuelleId(seite)).latein);
+  await seite.keyboard.press("Enter");
+  await seite.locator("#karte .quiz-ergebnis").first().waitFor();
+  // Zwei Klicks auf denselben Knopf, ohne dass die Karte dazwischen neu gezeichnet wird.
+  await seite.evaluate(() => {
+    const knopf = [...document.querySelectorAll("#karte button")].find((k) => k.textContent === "Weiter");
+    knopf.click();
+    knopf.click();
+  });
+  await warteFrage(seite);
+  assert.equal(await stand(seite), `Frage 2 von 10 · 1 von ${N} geschafft`);
+  await seite.waitForTimeout(300);
+  assert.equal(await stand(seite), `Frage 2 von 10 · 1 von ${N} geschafft`);
+  sauber(geoeffnet);
+});
+
+test("Tipp während der Runde wählt nichts; Quiz aus beendet die Runde", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t);
+  const { seite } = geoeffnet;
+  await startRunde(seite);
+  await antworte(seite);
+  await warteFrage(seite);
+  const id = await aktuelleId(seite);
+  const auswahl = await seite.evaluate(() => window.__atlas.auswahl());
+  const anderer = ["tibia-r", "femur-r", "fibula-r"].find((x) => x !== id);
+  const p = await position(seite, anderer);
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await aktuelleId(seite), id);
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), auswahl);
+  assert.equal(await seite.locator("#karte input").count(), 1);
+  // Quiz aus: Runde und Karte weg, Geschafftes bleibt.
+  await seite.locator("#quiz-an").uncheck();
+  assert.equal(await seite.locator("#karte").isHidden(), true);
+  assert.equal(await aktuelleId(seite), null);
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null);
+  await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 1);
+  await seite.locator("#quiz-an").check();
+  await warteStand(seite, new RegExp(`^Tippe eine Struktur an\\. · 1 von ${N} geschafft$`));
+  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  // „Abfrage beenden“ geht zurück ins freie Üben, auch der Tipp wählt wieder.
+  await seite.locator("#quiz-start").click();
+  await warteFrage(seite);
+  await seite.locator("#quiz-ende").click();
+  assert.equal(await seite.locator("#karte").isHidden(), true);
+  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  await tippe(seite, "femur-r");
+  assert.equal(await aktuelleId(seite), "femur-r");
+  sauber(geoeffnet);
+});
+
+test("Zurücksetzen mit Rückfrage", { timeout: 90_000 }, async (t) => {
+  const start = KNOCHEN_SCHLUESSEL.slice(0, 3);
+  const geoeffnet = await oeffneRunde(t, { start });
+  const { seite } = geoeffnet;
+  await quizAn(seite);
+  await warteStand(seite, new RegExp(`3 von ${N} geschafft`));
+  const knopf = seite.locator("#quiz-zuruecksetzen");
+  assert.equal(await knopf.innerText(), "Fortschritt zurücksetzen");
+  await knopf.click();
+  assert.equal(await knopf.innerText(), "Wirklich zurücksetzen?");
+  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`), "erster Klick setzt schon zurück");
+  // Ohne zweiten Klick fällt die Frage nach 5 Sekunden zurück.
+  await seite.waitForFunction(() => document.getElementById("quiz-zuruecksetzen").textContent === "Fortschritt zurücksetzen", null, {
+    timeout: 8000,
+  });
+  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`));
+  await knopf.click();
+  await knopf.click();
+  await warteStand(seite, new RegExp(`0 von ${N} geschafft`));
+  assert.equal(await knopf.innerText(), "Fortschritt zurücksetzen");
+  await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 0);
+  sauber(geoeffnet);
+});
+
+test("Alles geschafft: Von vorn fragt nach, dann beginnt eine neue Runde", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t, { start: KNOCHEN_SCHLUESSEL });
+  const { seite } = geoeffnet;
+  await quizAn(seite);
+  await warteStand(seite, new RegExp(`${N} von ${N} geschafft`));
+  await seite.locator("#quiz-start").click();
+  const karte = seite.locator("#karte");
+  await karte.getByText("Alles geschafft").first().waitFor();
+  assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
+  assert.equal(await karte.getByRole("button", { name: "Nächste 10" }).count(), 0);
+  const vonVorn = karte.getByRole("button", { name: "Von vorn" });
+  await vonVorn.click();
+  assert.equal(await karte.getByRole("button", { name: "Wirklich zurücksetzen?" }).count(), 1);
+  assert.equal(await karte.locator("input").count(), 0, "erster Klick darf nichts starten");
+  await karte.getByRole("button", { name: "Wirklich zurücksetzen?" }).click();
+  await warteFrage(seite);
+  assert.equal(await stand(seite), `Frage 1 von 10 · 0 von ${N} geschafft`);
+  await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 0);
+  sauber(geoeffnet);
+});
+
+test("Keine Ebene an: Hinweis, keine Runde", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t);
+  const { seite } = geoeffnet;
+  await seite.evaluate(() => window.__atlas.zeigeEbene("knochen", false));
+  await quizAn(seite);
+  assert.equal(await stand(seite), "Schalte eine Ebene ein.");
+  await seite.locator("#quiz-start").click();
+  assert.equal(await stand(seite), "Schalte eine Ebene ein.");
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  assert.equal(await seite.locator("#karte").isHidden(), true);
+  // Ebenenwechsel zeigt den Stand neu.
+  await seite.evaluate(() => window.__atlas.zeigeEbene("knochen", true));
+  await warteStand(seite, new RegExp(`^Tippe eine Struktur an\\. · 0 von ${N} geschafft$`));
+  sauber(geoeffnet);
+});
+
+test("Ebene aus während der Runde: nächste Frage schaltet sie ein", { timeout: 120_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t, { typen: ["knochen", "muskel"] });
+  const { seite } = geoeffnet;
+  await muskelnAn(seite);
+  await startRunde(seite);
+  let gesehen = false;
+  for (let i = 0; i < 12 && !gesehen; i++) {
+    await warteFrage(seite);
+    const frage = NACH_ID.get(await aktuelleId(seite));
+    if (frage.typ === "muskel" && i > 0) {
+      assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), true, "Muskelebene blieb aus");
+      assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true, "Schalter Muskeln blieb aus");
+      assert.deepEqual(await seite.locator("#karte label").allInnerTexts().then((l) => l.includes("Ursprung")), true);
+      gesehen = true;
+      break;
+    }
+    // „Weiß ich nicht“ löst auf; danach die Muskelebene ausschalten und weiter.
+    await seite.getByRole("button", { name: "Weiß ich nicht" }).click();
+    await seite.locator("#karte .quiz-ergebnis").first().waitFor();
+    await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", false));
+    await weiter(seite);
+  }
+  assert.ok(gesehen, "keine Muskelfrage in 12 Fragen");
+  sauber(geoeffnet);
+});
+
+test("Ebene lässt sich nicht einschalten: Runde endet mit Hinweis", { timeout: 90_000 }, async (t) => {
+  // Nur Muskeln in den Daten: Die erste Frage ist sicher eine Muskelfrage.
+  const geoeffnet = await oeffneRunde(t, { typen: ["muskel"] });
+  const { seite } = geoeffnet;
+  await muskelnAn(seite);
+  await startRunde(seite);
+  await seite.getByRole("button", { name: "Weiß ich nicht" }).click();
+  await seite.locator("#karte .quiz-ergebnis").first().waitFor();
+  await seite.evaluate(async () => {
+    await window.__atlas.zeigeEbene("muskeln", false);
+    window.__atlas.zeigeEbene = async () => false; // Einschalten scheitert
+  });
+  await weiter(seite);
+  await seite.waitForFunction(() => !document.getElementById("quiz-hinweis").hidden);
+  assert.equal(
+    await seite.locator("#quiz-hinweis").innerText(),
+    "Die Runde wurde beendet, weil eine Ebene nicht geladen werden konnte.",
+  );
+  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  assert.equal(await seite.locator("#karte").isHidden(), true);
+  assert.equal(await aktuelleId(seite), null);
   sauber(geoeffnet);
 });
