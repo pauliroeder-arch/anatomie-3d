@@ -29,7 +29,7 @@ export function damerau(a, b, max = Infinity) {
 }
 
 /** Vorsatz („M.“, „Musculus“, „Lig.“, „Ligamentum“ …) fällt weg, wenn danach noch etwas kommt. */
-function ohneVorsatz(text) {
+export function ohneVorsatz(text) {
   const woerter = text.split(" ");
   return woerter.length > 1 && VORSATZ.has(woerter[0]) ? woerter.slice(1).join(" ") : text;
 }
