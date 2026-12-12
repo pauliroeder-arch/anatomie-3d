@@ -11,6 +11,7 @@ const atlas = { viewer: null, daten: null };
 let gewaehlt = null;
 let isolierung = AUS;
 let suchindex = null;
+let tippZiel = null;
 let nachId = new Map();
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
 const anzeige = { knochen: true, baender: false, muskeln: false };
@@ -24,8 +25,17 @@ atlas.struktur = (id) =>
 
 atlas.auswahl = () => gewaehlt;
 
-/** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen). */
-atlas.waehle = (id, { fliegen = true } = {}) => {
+/** Stand der Ebenen-Schalter (Kopie). */
+atlas.ebenenAn = () => ({ ...anzeige });
+
+/** Tipps im Modell gehen an `ziel(id)`; null stellt das Wählen mit Infokarte wieder her. */
+atlas.setzeTippZiel = (ziel) => {
+  tippZiel = ziel;
+};
+
+/** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen).
+ *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz). */
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   gewaehlt = struktur?.id ?? null;
@@ -33,15 +43,15 @@ atlas.waehle = (id, { fliegen = true } = {}) => {
   const neu = nachAuswahl(isolierung, struktur);
   if (neu !== isolierung && atlas.viewer?.isoliere(neu.ids)) isolierung = neu;
   // Erst die Karte: auf dem Handy verkleinert sie das Modellfeld, und der Kameraflug soll das schon wissen.
-  zeigeKarte(struktur);
-  atlas.viewer?.waehle(struktur, { fliegen });
+  if (karte) zeigeKarte(struktur);
+  atlas.viewer?.waehle(struktur, { fliegen, schild });
   atlas.viewer?.zeigeMarker(marker(struktur));
   // Ein Muskel, Band oder Knorpel bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
   // mit seinem Netz.
   const ebene = struktur?.ebene;
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !atlas.viewer.objekte.has(struktur.id))) {
     atlas.zeigeEbene(ebene, true).then((an) => {
-      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(struktur, { fliegen });
+      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(struktur, { fliegen, schild });
     });
   }
   return true;
@@ -213,7 +223,7 @@ async function ladeAnsicht() {
       beiFortschritt: ui.zeigeFortschritt,
       beiFehler: ui.zeigeFehler,
     });
-    atlas.viewer.beiTipp((id) => atlas.waehle(id, { fliegen: false }));
+    atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
     ui.modellFertig();
     if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt)); // jetzt mit dem Knopf „Isolieren“
   } catch (fehler) {
