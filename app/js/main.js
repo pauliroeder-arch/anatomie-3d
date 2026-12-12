@@ -17,8 +17,8 @@ let suchindex = null;
 let tippZiel = null;
 let nachId = new Map();
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
-const anzeige = { knochen: true, baender: false, muskeln: false };
-const durchsicht = { knochen: 0, baender: 0, muskeln: 0 };
+const anzeige = { knochen: true, baender: false, nerven: false, muskeln: false };
+const durchsicht = { knochen: 0, baender: 0, nerven: 0, muskeln: 0 };
 const ebeneGeladen = {};
 
 /** Struktur zu einer ID; ein Knochen im Modell, zu dem die Inhalte fehlen, ist trotzdem wählbar. */
@@ -51,10 +51,12 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   if (karte && (!struktur || quiz || !atlas.quiz?.an())) zeigeKarte(struktur, zusatz);
   atlas.viewer?.waehle(struktur, { fliegen, schild });
   atlas.viewer?.zeigeMarker(marker(struktur));
-  // Ein Muskel, Band oder Knorpel bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
+  // Ein Muskel, Band, Knorpel oder Nerv bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
   // mit seinem Netz.
   const ebene = struktur?.ebene;
-  if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !atlas.viewer.objekte.has(struktur.id))) {
+  // (Ein Nerv ohne eigenes Netz, etwa ein Plexus, gilt als geladen, sobald die Ebene da ist.)
+  const geladen = struktur?.typ === "nerv" ? atlas.viewer?.ebenen.has(ebene) : atlas.viewer?.objekte.has(struktur?.id);
+  if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
       if (an && gewaehlt === struktur.id) atlas.viewer.waehle(struktur, { fliegen, schild });
     });
@@ -92,7 +94,11 @@ atlas.zeigeEbene = async (name, an) => {
  *  fliegt hin.
  *  false, wenn das nicht geht. */
 atlas.isoliere = () => {
-  const ids = sichtbarVon(gewaehlt ? atlas.struktur(gewaehlt) : null);
+  const struktur = gewaehlt ? atlas.struktur(gewaehlt) : null;
+  const ids = sichtbarVon(struktur);
+  // Ein Nerv wird mit seinen Muskeln gezeigt: ist die Muskelebene noch aus, geht sie an (die Ansicht nimmt die
+  // Muskeln dazu, sobald sie geladen sind).
+  if (struktur?.typ === "nerv" && (struktur.gebiet?.length || struktur.gebiet_schwach?.length) && !anzeige.muskeln) atlas.zeigeEbene("muskeln", true);
   // Erst isolieren, dann fliegen: Der Flug soll schon den kleineren Mindestabstand kennen.
   if (!atlas.viewer || !ids.length || !atlas.viewer.isoliere(ids)) return false;
   isolierung = { an: true, ids };
@@ -122,7 +128,7 @@ ui.verbindeSuche({ finde: (text) => (suchindex ? suche(suchindex, text) : []), w
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeEbenen({
   ebene: (name, an) => atlas.zeigeEbene(name, an),
-  // Der Regler gilt der äußersten eingeschalteten Ebene: mit Muskeln den Muskeln, sonst den Bändern, sonst den Knochen.
+  // Der Regler gilt der äußersten eingeschalteten Ebene: mit Muskeln den Muskeln, sonst den Nerven, den Bändern, den Knochen.
   durchsicht: (anteil) => {
     const ebene = aeussereEbene();
     durchsicht[ebene] = anteil;
@@ -213,7 +219,7 @@ function quizFreigeben() {
 }
 
 function aeussereEbene() {
-  return anzeige.muskeln ? "muskeln" : anzeige.baender ? "baender" : "knochen";
+  return anzeige.muskeln ? "muskeln" : anzeige.nerven ? "nerven" : anzeige.baender ? "baender" : "knochen";
 }
 
 /** Lädt eine Ebene einmal, mit allen ihren Dateien: eingebettet (Einzeldatei) oder als Datei
@@ -245,7 +251,11 @@ async function ladeAnsicht() {
       beiFortschritt: ui.zeigeFortschritt,
       beiFehler: ui.zeigeFehler,
     });
-    atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
+    // Der konstruierte Teil eines Nervs (`<id>__konstruiert`) wählt den Nerv.
+    atlas.viewer.beiTipp((roh) => {
+      const id = roh?.replace(/__konstruiert$/, "") ?? roh;
+      return tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false });
+    });
     ui.modellFertig();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
