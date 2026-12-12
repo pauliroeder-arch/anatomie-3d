@@ -1,5 +1,6 @@
 // Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
 import { zeigeKarte } from "./karte.js";
+import { zeigeFrage, zeigeWertung, verbergeQuiz } from "./quizkarte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 export const EBENEN = ["knochen", "baender", "muskeln"];
@@ -84,6 +85,38 @@ export function baueOberflaeche(dokument) {
     zeigeKarte(modell, rueckrufe) {
       schliesseKarte = rueckrufe.beiSchliessen;
       zeigeKarte(karte, modell, rueckrufe);
+    },
+    /** schalter(an) für den Schalter „Quiz“; er ist erst bedienbar, wenn die Inhalte da sind. */
+    verbindeQuiz({ schalter }) {
+      const knopf = element("quiz-an");
+      knopf.disabled = false;
+      knopf.addEventListener("change", () => schalter(knopf.checked));
+    },
+    /** Quiz an: Suche (geleert, ohne Vorschläge) weicht der Quiz-Leiste; aus: umgekehrt. */
+    setzeQuiz(an) {
+      element("quiz-an").checked = an;
+      element("suchform").hidden = an;
+      element("quizleiste").hidden = !an;
+      suchfeld.leere();
+    },
+    /** Zeile „Stand“ der Quiz-Leiste. */
+    zeigeQuizStand({ text }) {
+      element("quiz-stand").textContent = text;
+    },
+    /** Frage und Wertung in der Karte. Escape ruft `beiSchliessen` der gezeigten Frage oder Wertung (ohne: nichts). */
+    quizKarte: {
+      zeigeFrage(frage, rueckrufe) {
+        schliesseKarte = rueckrufe.beiSchliessen ?? (() => {});
+        zeigeFrage(karte, frage, rueckrufe);
+      },
+      zeigeWertung(frage, wertungen, rueckrufe) {
+        schliesseKarte = rueckrufe.beiSchliessen ?? (() => {});
+        zeigeWertung(karte, frage, wertungen, rueckrufe);
+      },
+      verberge() {
+        schliesseKarte = () => {};
+        verbergeQuiz(karte);
+      },
     },
     /** allesZeigen() für die Leiste „Isoliert“ und für Escape ohne offene Karte. */
     verbindeIsolieren({ allesZeigen: neu }) {
@@ -206,6 +239,11 @@ function baueSuchfeld(dokument, feld, liste) {
   });
 
   return {
+    /** Feld leeren und Vorschläge schließen. */
+    leere() {
+      feld.value = "";
+      schliesse();
+    },
     verbinde({ finde: neueSuche, waehle: neueWahl }) {
       finde = neueSuche;
       beiWahl = neueWahl;

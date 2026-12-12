@@ -1,0 +1,139 @@
+// Quiz-Karte: Frage mit Textfeldern und Wertung. Nur DOM und textContent; die Logik steht in quiz.js und quizsteuerung.js.
+import { ART_NAME, frageRichtig } from "./quiz.js";
+import { fettTeile } from "./text.js";
+
+const WORT = { ja: "✓ richtig", nein: "✗ falsch", offen: "… offen" };
+const GESAMT = { true: "Richtig", false: "Noch nicht ganz", null: "Selbst bewerten" };
+const stufe = (richtig) => (richtig === true ? "ja" : richtig === false ? "nein" : "offen");
+
+function baue(element) {
+  const dokument = element.ownerDocument;
+  return (tag, klasse, text) => {
+    const knoten = dokument.createElement(tag);
+    if (klasse) knoten.className = klasse;
+    if (text !== undefined) knoten.textContent = text;
+    return knoten;
+  };
+}
+
+function knopf(neu, text, aktion) {
+  const k = neu("button", "", text);
+  k.type = "button";
+  k.addEventListener("click", aktion);
+  return k;
+}
+
+/** Frage: Kopf „Was ist das?“, je Feld Beschriftung und Textfeld. Enter springt weiter, im letzten Feld löst es auf.
+ *  Der Name der gefragten Struktur steht nirgends, auch nicht in einem Attribut. */
+export function zeigeFrage(element, frage, { beiAufloesen }) {
+  const neu = baue(element);
+  const felder = [];
+  let erledigt = false;
+  const loese = (leer) => {
+    if (erledigt) return; // zweimal Enter oder Tippen löst nur einmal auf
+    erledigt = true;
+    beiAufloesen(leer ? {} : Object.fromEntries(felder.map(([name, eingabe]) => [name, eingabe.value])));
+  };
+
+  const kopf = neu("header", "karte-kopf");
+  const titel = neu("h2", "", "Was ist das?");
+  titel.tabIndex = -1;
+  kopf.append(titel, neu("p", "untertitel", ART_NAME[frage.art] ?? ""));
+
+  const block = neu("form", "quiz-frage");
+  block.addEventListener("submit", (ereignis) => ereignis.preventDefault());
+  frage.felder.forEach((feld, i) => {
+    const letztes = i === frage.felder.length - 1;
+    const zeile = neu("div", "quiz-feld");
+    const beschriftung = neu("label", "", feld.titel);
+    const eingabe = neu("input");
+    beschriftung.htmlFor = eingabe.id = `quiz-feld-${feld.name}`;
+    eingabe.type = "text";
+    eingabe.setAttribute("autocomplete", "off");
+    eingabe.setAttribute("autocorrect", "off");
+    eingabe.setAttribute("autocapitalize", "off");
+    eingabe.setAttribute("spellcheck", "false");
+    eingabe.enterKeyHint = letztes ? "done" : "next";
+    eingabe.addEventListener("focus", () => eingabe.scrollIntoView({ block: "nearest" }));
+    eingabe.addEventListener("keydown", (ereignis) => {
+      if (ereignis.key !== "Enter" || ereignis.isComposing) return;
+      ereignis.preventDefault();
+      if (letztes) loese(false);
+      else felder[i + 1][1].focus();
+    });
+    felder.push([feld.name, eingabe]);
+    zeile.append(beschriftung, eingabe);
+    block.append(zeile);
+  });
+  const knoepfe = neu("div", "quiz-knoepfe");
+  knoepfe.append(knopf(neu, "Auflösen", () => loese(false)), knopf(neu, "Weiß ich nicht", () => loese(true)));
+  block.append(knoepfe);
+
+  element.replaceChildren(kopf, block);
+  element.hidden = false;
+  felder[0]?.[1].focus();
+}
+
+/** Wertung: je Feld Antwort, Lösung, Hinweis und das Urteil als Wort und Symbol; darunter das Gesamtergebnis, die ganze
+ *  Karte und die Knöpfe. beiWertung(feldname, richtig) für jede Selbst- und Umkehr-Wertung. */
+export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeilen = [], knoepfe = [] }) {
+  const neu = baue(element);
+  const kopf = neu("header", "karte-kopf");
+  const titel = neu("h2", "", "Auflösung");
+  titel.tabIndex = -1;
+  kopf.append(titel, neu("p", "untertitel", ART_NAME[frage.art] ?? ""));
+  const gesamt = neu("p", "quiz-gesamt", GESAMT[frageRichtig(wertungen)]);
+  gesamt.setAttribute("role", "status");
+
+  const bloecke = frage.felder.map((feld) => {
+    const wertung = wertungen.find((w) => w.feld === feld.name) ?? { antwort: "", richtig: null, hinweis: "" };
+    const stand = stufe(wertung.richtig);
+    const block = neu("section", "quiz-ergebnis");
+    block.dataset.feld = feld.name;
+    block.dataset.richtig = stand;
+    block.append(
+      neu("h3", "", feld.titel),
+      neu("p", "quiz-wort", WORT[stand]),
+      neu("p", "", `Deine Antwort: ${wertung.antwort.trim() ? wertung.antwort : "—"}`),
+      neu("p", "", `Lösung: ${feld.loesung}`),
+    );
+    if (wertung.hinweis) block.append(neu("p", "quiz-hinweiszeile", wertung.hinweis));
+    const urteile = neu("div", "quiz-knoepfe");
+    const urteil = (text, richtig) =>
+      knopf(neu, text, () => {
+        beiWertung(feld.name, richtig);
+        // Die Karte wurde neu gezeichnet: der Fokus bleibt in diesem Feld.
+        element.querySelector(`[data-feld="${feld.name}"] button`)?.focus();
+      });
+    if (wertung.richtig === null) urteile.append(urteil("✓ richtig", true), urteil("✗ falsch", false));
+    else urteile.append(urteil(wertung.richtig ? "doch falsch" : "doch richtig", !wertung.richtig));
+    block.append(urteile);
+    return block;
+  });
+
+  const karte = neu("details", "quiz-karte");
+  karte.append(neu("summary", "", "Ganze Karte"));
+  const liste = neu("ul");
+  for (const zeile of karteZeilen) {
+    const li = neu("li");
+    for (const teil of fettTeile(zeile)) li.append(teil.fett ? neu("strong", "", teil.text) : element.ownerDocument.createTextNode(teil.text));
+    liste.append(li);
+  }
+  karte.append(liste);
+
+  const unten = neu("div", "quiz-knoepfe");
+  for (const { text, aktion, gesperrt } of knoepfe) {
+    const k = knopf(neu, text, aktion);
+    k.disabled = Boolean(gesperrt);
+    unten.append(k);
+  }
+  element.replaceChildren(kopf, gesamt, ...bloecke, karte, unten);
+  element.hidden = false;
+  titel.focus({ preventScroll: true });
+}
+
+/** Quiz-Inhalt aus der Karte nehmen und sie verbergen. */
+export function verbergeQuiz(element) {
+  element.replaceChildren();
+  element.hidden = true;
+}

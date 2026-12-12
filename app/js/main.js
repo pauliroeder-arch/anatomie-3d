@@ -5,6 +5,7 @@ import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { baueIndex, suche } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
+import { erstelleQuiz } from "./quizsteuerung.js";
 
 const ui = baueOberflaeche(document);
 const atlas = { viewer: null, daten: null };
@@ -34,8 +35,9 @@ atlas.setzeTippZiel = (ziel) => {
 };
 
 /** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen).
- *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz). */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true } = {}) => {
+ *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
+ *  `zusatz` steht als Hinweis in der Karte. */
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "" } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   gewaehlt = struktur?.id ?? null;
@@ -43,7 +45,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true } = {}) => {
   const neu = nachAuswahl(isolierung, struktur);
   if (neu !== isolierung && atlas.viewer?.isoliere(neu.ids)) isolierung = neu;
   // Erst die Karte: auf dem Handy verkleinert sie das Modellfeld, und der Kameraflug soll das schon wissen.
-  if (karte) zeigeKarte(struktur);
+  if (karte) zeigeKarte(struktur, zusatz);
   atlas.viewer?.waehle(struktur, { fliegen, schild });
   atlas.viewer?.zeigeMarker(marker(struktur));
   // Ein Muskel, Band oder Knorpel bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
@@ -139,8 +141,9 @@ window.__atlas = atlas;
 
 /** Karte zur Struktur; ohne geladene Inhalte keine Karte (der Hinweis in der Spalte sagt warum). Den Knopf
  *  „Isolieren“ gibt es nur mit 3D-Ansicht. */
-function zeigeKarte(struktur) {
+function zeigeKarte(struktur, zusatz = "") {
   const modell = struktur && atlas.daten ? karteModell(struktur, nachId) : null;
+  if (modell && zusatz) modell.hinweis = [modell.hinweis, zusatz].filter(Boolean).join(" ");
   ui.zeigeKarte(modell, {
     beiAuswahl: (id) => atlas.waehle(id),
     beiSchliessen: () => atlas.waehle(null),
@@ -183,6 +186,8 @@ async function ladeInhalte() {
     suchindex = baueIndex(atlas.daten.strukturen);
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
+    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen });
+    ui.verbindeQuiz({ schalter: (an) => atlas.quiz.setzeAn(an) });
     if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt));
   } catch (fehler) {
     console.error("Inhalte nicht geladen:", fehler);
