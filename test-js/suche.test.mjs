@@ -157,3 +157,24 @@ test("Gelenkknorpel wird gefunden", () => {
   assert.equal(erster("Gelenkknorpel", MIT_BAENDERN), "knorpel-femur-tibia-r");
   assert.equal(erster("Cartilago articularis (Femur – Tibia)", MIT_BAENDERN), "knorpel-femur-tibia-r");
 });
+
+// Stufe 4a: Nerven in der Suche
+test("Nerven: mit und ohne Vorsatz N., Nn., Nervus; Muskeln behalten den Vorrang", () => {
+  for (const q of ["ischiadicus", "N. ischiadicus", "Nervus ischiadicus"]) {
+    assert.equal(suche(ECHT, q)[0].id, "n-ischiadicus-r", q);
+    assert.equal(suche(ECHT, q)[0].ebene, "nerven", q);
+  }
+  assert.equal(suche(ECHT, "gluteus medius")[0].id, "gluteus-medius-r");
+  assert.equal(suche(ECHT, "M. gluteus medius")[0].id, "gluteus-medius-r");
+  const nerv = baueIndex([
+    struktur("n-gluteus-x-r", "nerv", "nerven", "N. gluteus x"),
+    struktur("gluteus-x-r", "muskel", "muskeln", "M. gluteus x"),
+    struktur("lig-gluteus-x-r", "band", "baender", "Lig. gluteus x"),
+    struktur("gluteus-x-knochen", "knochen", "knochen", "Gluteus x"),
+  ]);
+  assert.deepEqual(suche(nerv, "gluteus x").map((t) => t.typ), ["muskel", "nerv", "band", "knochen"]);
+  // Der Vorsatz fällt weg wie bei „M.“: gefunden wird der Nerv, der Typrang bleibt.
+  for (const q of ["nn. gluteus x", "nervi gluteus x", "n. gluteus x"]) {
+    assert.ok(suche(nerv, q).some((t) => t.id === "n-gluteus-x-r"), q);
+  }
+});

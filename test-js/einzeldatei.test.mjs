@@ -63,7 +63,7 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
 test("echte Einzeldatei: keine eigenen Adressen, Inhalte und alle Modelle wie im Repo, klein genug für iOS", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
-  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln"]);
+  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven"]);
   for (const [name, pfad] of Object.entries(MODELLE)) {
     const glb = await readFile(new URL(`../app/${pfad}`, import.meta.url));
     assert.ok(modell(seite, name).equals(glb), `Modell ${name} weicht von app/${pfad} ab`);

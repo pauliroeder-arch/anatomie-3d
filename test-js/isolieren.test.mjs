@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { AUS, sichtbarVon, nachAuswahl } from "../app/js/isolieren.js";
 
 const FEMUR = { id: "femur-r", typ: "knochen" };
@@ -44,7 +45,19 @@ test("nachAuswahl: ein Muskel isoliert nur sich selbst", () => {
 
 test("sichtbarVon: Band und Gelenkknorpel haben ein eigenes Netz", async () => {
   const { EIGENES_NETZ } = await import("../app/js/isolieren.js");
-  assert.deepEqual([...EIGENES_NETZ].sort(), ["band", "knochen", "knorpel", "muskel"]);
+  assert.deepEqual([...EIGENES_NETZ].sort(), ["band", "knochen", "knorpel", "muskel", "nerv"]);
   assert.deepEqual(sichtbarVon({ id: "lig-patellae-r", typ: "band" }), ["lig-patellae-r"]);
   assert.deepEqual(sichtbarVon({ id: "knorpel-femur-tibia-r", typ: "knorpel" }), ["knorpel-femur-tibia-r"]);
+});
+
+test("sichtbarVon: ein Nerv zeigt sich, sein konstruierter Knoten und sein Versorgungsgebiet", () => {
+  const strukturen = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen;
+  const nerv = strukturen.find((s) => s.id === "n-gluteus-superior-r");
+  const ids = sichtbarVon(nerv);
+  assert.equal(ids[0], "n-gluteus-superior-r");
+  assert.ok(ids.includes("n-gluteus-superior-r__konstruiert"));
+  assert.ok(ids.includes("gluteus-medius-r"));
+  const plexus = sichtbarVon(strukturen.find((s) => s.id === "plexus-lumbalis-r"));
+  assert.ok(plexus.includes("iliacus-r"), "auch das schwache Gebiet");
+  assert.ok(sichtbarVon({ id: "n-x", typ: "nerv" }).every((id) => typeof id === "string"));
 });

@@ -6,7 +6,7 @@ export const ART_NAME = { muskel: "Muskel", punkt: "Knochenpunkt", knochen: "Kno
 const TITEL_MUSKEL = { U: "Ursprung", A: "Ansatz", I: "Innervation" };
 const TITEL_PUNKT = { U: "Ursprung von", A: "Ansatz von" };
 
-/** Knorpel und alles Unbekannte wird nicht abgefragt. */
+/** Knorpel, Nerven (noch) und alles Unbekannte wird nicht abgefragt. */
 export function abfragbar(struktur) {
   return struktur.typ in EBENE_DER_ART;
 }

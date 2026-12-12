@@ -1355,3 +1355,163 @@ test("Band aus der Suche bei ausgeschalteter Ebene: Ebene an, Auswahl, Flug", { 
   assert.ok(Math.hypot(...nachher.map((wert, i) => wert - vorher[i])) > 0.05, "Kamera nicht bewegt");
   assert.deepEqual(konsolenfehler, []);
 });
+
+// Stufe 4a: Ebene Nerven
+const nervenSchalter = (seite) => seite.locator("#ebene-nerven");
+/** Nerven über den Schalter einschalten und warten, bis ihre Netze da sind. */
+async function nervenAn(seite) {
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await nervenSchalter(seite).check();
+  await geladen(seite, "n-ischiadicus-r");
+}
+/** Kamera 0,5 m hinter/neben der Mitte eines Nervs (Mittel einiger Punkte in der Mitte seines Netzes, also nahe der
+ *  Mittellinie); gibt seine Bildschirmposition zurück. */
+const blickAufNerv = (seite, id, von) =>
+  seite.evaluate(
+    ({ id, von }) => {
+      const viewer = window.__atlas.viewer;
+      const netz = viewer.objekte.get(id);
+      const lage = netz.geometry.getAttribute("position");
+      const Vektor = viewer.kamera.position.constructor;
+      const mitte = lage.count >> 1;
+      const von0 = Math.max(0, mitte - 30);
+      const bis = Math.min(lage.count, mitte + 30);
+      const summe = new Vektor();
+      for (let i = von0; i < bis; i++) summe.add(new Vektor().fromBufferAttribute(lage, i));
+      const welt = netz.localToWorld(summe.divideScalar(bis - von0));
+      viewer.setzeKameraZustand({ position: welt.toArray().map((wert, i) => wert + von[i] * 0.5), ziel: welt.toArray() });
+      return viewer.bildschirmPosition(welt);
+    },
+    { id, von },
+  );
+const blass = (seite, id) =>
+  seite.evaluate((id) => window.__atlas.viewer.objekte.get(id).material.userData.uniforms.uBlass.value, id);
+
+test("Nerven: einschalten, antippen, Karte, Gebiet", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler, fremde } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.has("n-ischiadicus-r")), false, "beim Start nicht entpackt");
+  await nervenAn(seite);
+  assert.equal(await nervenSchalter(seite).isChecked(), true);
+  await knochenSchalter(seite).uncheck();
+  const p = await blickAufNerv(seite, "n-ischiadicus-r", [0, 0, -1]);
+  assert.equal(await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, p), "n-ischiadicus-r", "Tippstelle trifft den Nerv");
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), "n-ischiadicus-r");
+  const karte = seite.locator("#karte");
+  assert.equal(await karte.locator("h2").innerText(), "N. ischiadicus");
+  assert.ok((await karte.locator("h3").allInnerTexts()).includes("Über N. tibialis"));
+  // Gebiet: Muskeln an, Nerv „N. gluteus inferior“ gewählt → der Gluteus maximus ist nicht blass, ein Fremder schon.
+  await muskelSchalter(seite).check();
+  await geladen(seite, "gluteus-maximus-r");
+  await seite.evaluate(() => window.__atlas.waehle("n-gluteus-inferior-r", { fliegen: false }));
+  assert.equal(await blass(seite, "gluteus-maximus-r"), 0);
+  assert.equal(await blass(seite, "rectus-femoris-r"), 1);
+  // Schwaches Gebiet (über Äste): halb blass
+  await seite.evaluate(() => window.__atlas.waehle("n-ischiadicus-r", { fliegen: false }));
+  assert.equal(await blass(seite, "semimembranosus-r"), 0.5);
+  assert.equal(await blass(seite, "n-ischiadicus-r"), 0);
+  assert.deepEqual(konsolenfehler, []);
+  assert.deepEqual(fremde, []);
+});
+
+test("Nerven: Muskelkarte → Nerv; Nerv aus der Suche, auch ohne Knoten (Plexus)", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("pectineus-r", { fliegen: false }));
+  const liste = seite.locator("#karte .liste.offen", { has: seite.locator("h3", { hasText: /^Nerv$/ }) });
+  assert.deepEqual(await liste.locator("button.eintrag strong").allInnerTexts(), ["N. obturatorius", "N. femoralis"]);
+  await liste.getByRole("button", { name: /N\. obturatorius/ }).click();
+  await geladen(seite, "n-obturatorius-r");
+  assert.equal(await auswahl(seite), "n-obturatorius-r");
+  assert.equal(await nervenSchalter(seite).isChecked(), true);
+  const karte = seite.locator("#karte");
+  assert.equal(await karte.locator("h2").innerText(), "N. obturatorius");
+  const pectineus = karte.locator(".liste", { has: seite.locator("h3", { hasText: "Versorgt direkt" }) }).getByRole("button", { name: /M\. pectineus/ });
+  assert.equal(await pectineus.count(), 1, "die Nervenkarte listet den Pectineus");
+  await pectineus.click();
+  assert.equal(await auswahl(seite), "pectineus-r");
+  // Plexus ohne eigenes Netz: Karte und Flug gehen ohne Fehler, die Auswahl bleibt.
+  await seite.evaluate(() => window.__atlas.waehle("plexus-lumbalis-r"));
+  assert.equal(await auswahl(seite), "plexus-lumbalis-r");
+  assert.equal(await seite.locator("#karte h2").innerText(), "Plexus lumbalis");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Nerven: Suche „ischiadicus“ wählt den Nerv, der Vorschlag trägt das Nerven-Symbol", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  const feld = seite.locator("#suche");
+  await feld.fill("Nervus ischiadicus");
+  await seite.waitForFunction(() => document.querySelector("#vorschlaege [role=option] strong")?.textContent === "N. ischiadicus");
+  assert.equal(await seite.locator("#vorschlaege [role=option]").first().locator("svg.ebene").getAttribute("data-ebene"), "nerven");
+  await feld.press("Enter");
+  await geladen(seite, "n-ischiadicus-r");
+  assert.equal(await auswahl(seite), "n-ischiadicus-r");
+  assert.equal(await nervenSchalter(seite).isChecked(), true);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Nerven: unter den Muskeln scheint der Nerv durch und gewinnt den Tipp", { timeout: 120_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await ebenenAn(seite, "Muskeln");
+  await nervenSchalter(seite).check();
+  await geladen(seite, "n-ischiadicus-r");
+  // Von hinten auf die Oberschenkelrückseite: vor dem Nerv liegen die ischiokruralen Muskeln.
+  const p = await blickAufNerv(seite, "n-ischiadicus-r", [0, 0, -1]);
+  const treffer = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y).map((h) => h.id), p);
+  assert.equal(treffer[0], "n-ischiadicus-r", `Strahl: ${treffer}`);
+  assert.ok(treffer.length > 1 && treffer.some((id) => id !== "n-ischiadicus-r"), "ein Muskel liegt davor");
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), "n-ischiadicus-r");
+  // Durchschein: die Kopie ohne Tiefentest ist an, Deckkraft 0,35
+  const schein = await seite.evaluate(() => {
+    const kopie = window.__atlas.viewer.objekte.get("n-ischiadicus-r").userData.durchschein;
+    return { sichtbar: kopie.visible, tiefentest: kopie.material.depthTest };
+  });
+  assert.deepEqual(schein, { sichtbar: true, tiefentest: false });
+  // Ein Tipp auf den Gluteus maximus fern jedes Nervs wählt den Muskel.
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  const q = await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    const mitte = viewer.schwerpunkt("gluteus-maximus-r");
+    viewer.setzeKameraZustand({ position: [mitte.x, mitte.y, mitte.z - 0.6], ziel: mitte.toArray() });
+    const nerven = [...viewer.objekte.values()].filter((n) => n.userData.ebene === "nerven");
+    const Vektor = viewer.kamera.position.constructor;
+    const bild = (netz, i) => {
+      const lage = netz.geometry.getAttribute("position");
+      return viewer.bildschirmPosition(netz.localToWorld(new Vektor().fromBufferAttribute(lage, i)));
+    };
+    const nervPunkte = nerven.flatMap((n) => Array.from({ length: Math.ceil(n.geometry.getAttribute("position").count / 3) }, (_, k) => bild(n, k * 3)));
+    const muskel = viewer.objekte.get("gluteus-maximus-r");
+    for (let i = 0; i < muskel.geometry.getAttribute("position").count; i += 7) {
+      const s = bild(muskel, i);
+      if (!s.sichtbar) continue;
+      const fern = nervPunkte.every((n) => Math.hypot(n.x - s.x, n.y - s.y) > 40);
+      if (fern && viewer.strahl(s.x, s.y)[0]?.id === "gluteus-maximus-r") return { x: s.x, y: s.y };
+    }
+    return null;
+  });
+  assert.ok(q, "eine Stelle auf dem Gluteus maximus fern jedes Nervs");
+  await seite.mouse.click(q.x, q.y);
+  assert.equal(await auswahl(seite), "gluteus-maximus-r");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Nerven: Isolieren zeigt den Nerv mit seinen Muskeln und Nerven schalten ohne Muskeln keine Durchschein-Kopie", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await nervenAn(seite);
+  const kopieSichtbar = () => seite.evaluate(() => window.__atlas.viewer.objekte.get("n-ischiadicus-r").userData.durchschein.visible);
+  assert.equal(await kopieSichtbar(), false, "ohne Muskeln keine Kopie");
+  await seite.evaluate(() => window.__atlas.waehle("n-gluteus-superior-r", { fliegen: false }));
+  await seite.locator("#karte").getByRole("button", { name: "Isolieren" }).click();
+  await geladen(seite, "gluteus-medius-r");
+  assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true, "die Muskeln des Nervs gehen an");
+  const sichtbar = await seite.evaluate(() => window.__atlas.isoliert());
+  for (const id of ["gluteus-medius-r", "gluteus-minimus-r", "tensor-fasciae-latae-r"]) assert.ok(sichtbar.includes(id), id);
+  assert.ok(!sichtbar.includes("femur-r"));
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("gluteus-medius-r").visible), true);
+  assert.deepEqual(konsolenfehler, []);
+});

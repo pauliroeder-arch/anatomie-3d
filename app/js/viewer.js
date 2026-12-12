@@ -35,9 +35,15 @@ const AUSSEHEN = {
   fett: { farbe: 0xe5c46a, rauheit: 0.6 },
   schleimbeutel: { farbe: 0xbcd6ea, rauheit: 0.3, deckkraft: 0.45 },
   knorpel: { farbe: 0xc9dcef, rauheit: 0.25, versatz: true },
+  nerv: { farbe: 0xe3bd3f, rauheit: 0.45 },
+  // Konstruierter Nervenabschnitt (Knoten `<id>__konstruiert`): heller und halb durchscheinend, damit er sich abhebt.
+  konstruiert: { farbe: 0xf0db94, rauheit: 0.45, deckkraft: 0.55 },
 };
 // Aussehen eines Netzes ohne eigenen Eintrag, je Ebene
-const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", muskeln: "muskel" };
+const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", nerven: "nerv", muskeln: "muskel" };
+const KONSTRUIERT = "__konstruiert"; // Endung des Knotens mit dem konstruierten Teil eines Nervs
+const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchscheinen
+const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
@@ -138,6 +144,7 @@ class Viewer {
   #eigen = null; // IDs, die im Fokus normal bleiben; null: nichts gewählt
   #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
   #durchsicht = new Map(); // Ebene → Anteil 0–0,8
+  #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
 
   constructor(container, renderer, modell) {
     this.container = container;
@@ -287,12 +294,21 @@ class Viewer {
     this.#beiTipp = rueckruf;
   }
 
-  /** Fokus: Knochen oder Muskel → er normal, alle anderen blass, die übrigen Muskeln fast durchsichtig. Teil oder
+  /** Fokus: Knochen oder Muskel → er normal, alle anderen blass, die übrigen Muskeln fast durchsichtig. Nerv → er
+   *  und die Muskeln seines Gebiets normal (über Äste halb blass), alles andere blass. Teil oder
    *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker (mit `schild: false`
    *  geleert und verborgen). null hebt alles auf. */
   waehle(struktur, { fliegen = false, schild = true } = {}) {
     const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
-    this.#eigen = !struktur ? null : selbst ? [struktur.id] : (struktur.knochen ?? []);
+    const nerv = struktur?.typ === "nerv";
+    this.#eigen = !struktur
+      ? null
+      : nerv
+        ? [struktur.id, ...(struktur.gebiet ?? []), ...(struktur.gebiet_schwach ?? [])]
+        : selbst
+          ? [struktur.id]
+          : (struktur.knochen ?? []);
+    this.#schwach = new Set(nerv ? (struktur.gebiet_schwach ?? []) : []);
     this.#auswahl = struktur;
     this.#markiere();
     this.#materialien();
@@ -355,11 +371,24 @@ class Viewer {
     const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
     this.kamera.updateMatrixWorld();
     this.#strahl.setFromCamera(ndc, this.kamera);
-    return this.#strahl.intersectObjects(this.#sichtbareNetze(), false).map((treffer) => ({
-      id: treffer.object.userData.id,
-      punkt: treffer.point.toArray(),
-      abstand: treffer.distance,
-    }));
+    const treffer = this.#strahl.intersectObjects(this.#sichtbareNetze(), false);
+    // Sind Nerven und Muskeln an, scheinen die Nerven durch die Muskeln: Wer einen Nerv trifft, wählt den Nerv.
+    if (this.#nervenDurchscheinen()) {
+      const nerv = treffer.findIndex((t) => t.object.userData.ebene === "nerven");
+      if (nerv > 0) treffer.unshift(...treffer.splice(nerv, 1));
+    }
+    return treffer.map((t) => ({ id: t.object.userData.id, punkt: t.point.toArray(), abstand: t.distance }));
+  }
+
+  /** Nerven und Muskeln sind beide zu sehen: dann zeichnet jeder Nerv eine Kopie über den Muskeln. */
+  #nervenDurchscheinen() {
+    return Boolean(this.ebenen.get("nerven")?.visible && this.ebenen.get("muskeln")?.visible);
+  }
+
+  /** Die Durchschein-Kopien der Nerven an oder aus, je nach Ebenen. */
+  #setzeDurchschein() {
+    const an = this.#nervenDurchscheinen();
+    for (const netz of this.objekte.values()) if (netz.userData.durchschein) netz.userData.durchschein.visible = an;
   }
 
   /** Bildschirmposition (CSS-Pixel im Fenster) eines Weltpunkts ([x, y, z] oder Vector3) oder des Schwerpunkts eines Knochens. */
@@ -401,7 +430,8 @@ class Viewer {
   isoliere(ids) {
     const bekannt = ids ? ids.filter((id) => this.objekte.has(id)) : null;
     if (bekannt && !bekannt.length) return false;
-    this.#isoliert = bekannt;
+    // Die ganze Wunschliste merken: Ebenen, die erst später laden (Muskeln eines Nervs), gehören dann dazu.
+    this.#isoliert = ids ? [...ids] : null;
     for (const [id, netz] of this.objekte) netz.visible = !bekannt || bekannt.includes(id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
     this.zeichneBald();
@@ -427,6 +457,7 @@ class Viewer {
     if (!gruppe) return false;
     gruppe.visible = Boolean(an);
     if (name === "knochen" && this.markerPunkte) this.markerPunkte.visible = gruppe.visible;
+    this.#setzeDurchschein();
     this.zeichneBald();
     return true;
   }
@@ -446,10 +477,11 @@ class Viewer {
     this.szene.add(gruppe);
     gruppe.updateMatrixWorld(true);
     for (const netz of this.objekte.values()) {
-      if (netz.userData.ebene === name) netz.visible = !this.#isoliert || this.#isoliert.includes(netz.userData.id);
+      if (netz.userData.ebene === name) netz.visible = !this.#isoliert || this.#isoliert.includes(netz.userData.knoten);
     }
     this.#markiere();
     this.#materialien();
+    this.#setzeDurchschein();
   }
 
   /** Kamera als reines JSON (für den Zustand beim Neustart). */
@@ -485,16 +517,38 @@ class Viewer {
         if (!netz && objekt.isMesh) netz = objekt;
       });
       if (!netz || !knoten.name) continue;
-      const gewebe = AUSSEHEN[aussehen[knoten.name]] ? aussehen[knoten.name] : (AUSSEHEN_DER_EBENE[name] ?? "knochen");
+      // Konstruierter Teil eines Nervs: eigener Knoten `<id>__konstruiert`, gehört zur Struktur ohne die Endung.
+      const konstruiert = name === "nerven" && knoten.name.endsWith(KONSTRUIERT);
+      const id = konstruiert ? knoten.name.slice(0, -KONSTRUIERT.length) : knoten.name;
+      const gewebe = konstruiert
+        ? "konstruiert"
+        : AUSSEHEN[aussehen[id]]
+          ? aussehen[id]
+          : (AUSSEHEN_DER_EBENE[name] ?? "knochen");
       const { farbe, rauheit, deckkraft = 1, versatz = false } = AUSSEHEN[gewebe];
       // Muskeln: Die Punktfarbe des Modells trägt den Sehnenanteil (Rot, 0 bis 1; Z-Anatomy-Material „Tendon“).
       // Reine Sehnen haben das Aussehen „sehne“ und sind ganz silbrig-weiß.
       const sehnenanteil = gewebe === "muskel" && netz.geometry.hasAttribute("color");
       netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, versatz });
-      Object.assign(netz.userData, { id: knoten.name, ebene: name, gewebe, deckkraft });
+      Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
+      if (konstruiert) netz.userData.teil = "konstruiert";
+      if (name === "nerven") netz.userData.durchschein = this.#baueDurchschein(netz, farbe, rauheit);
       this.objekte.set(knoten.name, netz);
     }
     this.ebenen.set(name, gruppe);
+  }
+
+  /** Kopie eines Nervs ohne Tiefentest über allem anderen (nur zu sehen, wenn auch die Muskeln an sind). Sie hängt am
+   *  Netz, folgt also dessen Lage und Sichtbarkeit; angetippt wird sie nicht (der Raycaster geht nur die Netze durch). */
+  #baueDurchschein(netz, farbe, rauheit) {
+    const material = ebenenMaterial(this.grund, farbe, rauheit);
+    Object.assign(material, { depthTest: false, depthWrite: false, transparent: true, opacity: DURCHSCHEIN });
+    const kopie = new THREE.Mesh(netz.geometry, material);
+    kopie.renderOrder = 2;
+    kopie.visible = false;
+    kopie.frustumCulled = false;
+    netz.add(kopie);
+    return kopie;
   }
 
   /** Markierung in Karmin um die Anker der Auswahl, nur auf ihren eigenen Knochen. */
@@ -519,7 +573,8 @@ class Viewer {
       const eigen = !this.#eigen || this.#eigen.includes(id);
       const geist = ebene !== "knochen" && !eigen;
       const material = netz.material;
-      material.userData.uniforms.uBlass.value = eigen ? 0 : 1;
+      const blass = eigen ? (this.#schwach.has(id) ? SCHWACH : 0) : 1;
+      material.userData.uniforms.uBlass.value = blass;
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft;
       if (material.transparent !== material.opacity < 1) {
         material.transparent = material.opacity < 1;
@@ -527,6 +582,11 @@ class Viewer {
       }
       material.depthWrite = !geist && deckkraft >= 1;
       netz.userData.geist = geist;
+      const schein = netz.userData.durchschein?.material;
+      if (schein) {
+        schein.userData.uniforms.uBlass.value = blass;
+        schein.opacity = DURCHSCHEIN * (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft;
+      }
     }
     this.zeichneBald();
   }
@@ -599,6 +659,16 @@ class Viewer {
   /** Kugel, die der Kameraflug zeigen soll: das ganze eigene Netz (Knochen, Muskel, Band, Knorpel) oder die Anker
    *  mit etwas Umgebung. */
   #rahmenVon(struktur) {
+    if (struktur.typ === "nerv") {
+      // Der ganze Nerv; Nerven ohne eigenes Netz (Plexus) zeigen ihr Gebiet.
+      const box = new THREE.Box3();
+      const nehme = (ids) => ids.forEach((id) => this.objekte.has(id) && box.expandByObject(this.objekte.get(id)));
+      nehme([struktur.id, `${struktur.id}${KONSTRUIERT}`]);
+      if (box.isEmpty()) nehme([...(struktur.gebiet ?? []), ...(struktur.gebiet_schwach ?? [])]);
+      if (box.isEmpty()) return null;
+      const kugel = box.getBoundingSphere(new THREE.Sphere());
+      return { mitte: kugel.center, radius: kugel.radius };
+    }
     if (EIGENES_NETZ.has(struktur.typ)) {
       const netz = this.objekte.get(struktur.id);
       if (!netz) return null;

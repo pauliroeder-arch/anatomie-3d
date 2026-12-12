@@ -1,9 +1,9 @@
 // Suche über Latein, Deutsch und Suchbegriffe (Abkürzungen), mit Tippfehler-Toleranz. Rein, ohne DOM.
 import { normalisiere } from "./text.js";
 
-// „M.“, „Mm.“ vor Muskeln, „Lig.“, „Ligg.“ vor Bändern fallen weg, wenn danach noch etwas kommt.
-const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligamentum", "ligamenta"]);
-const TYPRANG = { muskel: 0, band: 1, knochen: 2, knorpel: 3, teil: 4, punkt: 5 };
+// „M.“, „Mm.“ vor Muskeln, „Lig.“, „Ligg.“ vor Bändern, „N.“, „Nn.“ vor Nerven fallen weg, wenn danach noch etwas kommt.
+const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligamentum", "ligamenta", "n", "nn", "nervus", "nervi"]);
+const TYPRANG = { muskel: 0, nerv: 1, band: 2, knochen: 3, knorpel: 4, teil: 5, punkt: 6 };
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
 const SPRACHRANG = { latein: 0, begriff: 1, deutsch: 2 };
 
