@@ -48,15 +48,25 @@ def _in_box(punkte: np.ndarray, unten: np.ndarray, oben: np.ndarray) -> np.ndarr
 def _strahlen(ursprung: np.ndarray, richtung: np.ndarray, punkte: np.ndarray, dreiecke: np.ndarray,
               weite: float, block: int = 64) -> np.ndarray:
     """Je Strahl (eigene Richtung) der erste Treffer vor dem Ursprung bis `weite`; 0, wenn der Ursprung im Netz
-    liegt (der nächste Schnitt dahinter ist ein Eintritt); sonst `inf`. Möller-Trumbore, blockweise."""
+    liegt (der nächste Schnitt dahinter ist ein Eintritt); sonst `inf`. Möller-Trumbore, blockweise; die Strahlen
+    räumlich sortiert, je Block nur die Dreiecke nahe seiner Box."""
     aus = np.full(len(ursprung), np.inf)
     if len(dreiecke) == 0 or len(ursprung) == 0:
         return aus
-    a, b, c = punkte[dreiecke[:, 0]], punkte[dreiecke[:, 1]], punkte[dreiecke[:, 2]]
-    e1, e2 = b - a, c - a
-    flaeche_n = np.cross(e1, e2)
+    zelle = np.floor((ursprung - ursprung.min(0)) / 0.008).astype(np.int64)
+    ordnung = np.lexsort((zelle[:, 2], zelle[:, 0], zelle[:, 1]))
+    ecken = punkte[dreiecke]  # (T, 3, 3)
+    laengste = float(np.linalg.norm(ecken - np.roll(ecken, 1, axis=1), axis=-1).max())
     for i in range(0, len(ursprung), block):
-        o, r = ursprung[i : i + block, None, :], richtung[i : i + block, None, :]
+        teil = ordnung[i : i + block]
+        o_b = ursprung[teil]
+        nah = _in_box(ecken, o_b.min(0) - weite - laengste, o_b.max(0) + weite + laengste).any(1)
+        if not nah.any():
+            continue
+        a, b, c = ecken[nah, 0], ecken[nah, 1], ecken[nah, 2]
+        e1, e2 = b - a, c - a
+        flaeche_n = np.cross(e1, e2)
+        o, r = o_b[:, None, :], richtung[teil][:, None, :]
         h = np.cross(r, e2[None])
         det = (e1[None] * h).sum(-1)
         gueltig = np.abs(det) > 1e-20
@@ -71,8 +81,8 @@ def _strahlen(ursprung: np.ndarray, richtung: np.ndarray, punkte: np.ndarray, dr
         hinten = np.where(treffer & (t <= 0), t, -np.inf)
         k = hinten.argmax(1)
         zeile = np.arange(len(k))
-        eintritt = np.isfinite(hinten[zeile, k]) & ((flaeche_n[k] * richtung[i : i + block]).sum(-1) < 0)
-        aus[i : i + block] = np.where(eintritt, 0.0, vor)
+        eintritt = np.isfinite(hinten[zeile, k]) & ((flaeche_n[k] * richtung[teil]).sum(-1) < 0)
+        aus[teil] = np.where(eintritt, 0.0, vor)
     return aus
 
 
@@ -80,22 +90,104 @@ def spalt(punkte: np.ndarray, normalen: np.ndarray, nachbarn: list[Netz], weite:
     """Je Punkt der Abstand entlang der Normalen bis zum ersten Nachbarnetz; `inf` ohne Treffer bis `weite`,
     0 für Punkte, die schon im Nachbarn liegen."""
     aus = np.full(len(punkte), np.inf)
-    unten, oben = punkte.min(0) - max(_RAND_BOX, weite), punkte.max(0) + max(_RAND_BOX, weite)
+    if len(punkte) == 0:
+        return aus
     for np_, nd in nachbarn:
-        d = nd[_in_box(np_[nd], unten, oben).any(1)]
+        laengste = float(np.linalg.norm(np_[nd] - np_[np.roll(nd, 1, axis=1)], axis=-1).max()) if len(nd) else 0.0
+        reichweite = weite + laengste
+        # erst Punkte nahe der Box des Nachbarn, dann seine Dreiecke nahe dieser Punkte
+        nahe = np.flatnonzero(_in_box(punkte, np_.min(0) - reichweite, np_.max(0) + reichweite))
+        if len(nahe) == 0:
+            continue
+        rand = max(_RAND_BOX, reichweite)
+        d = nd[_in_box(np_[nd], punkte[nahe].min(0) - rand, punkte[nahe].max(0) + rand).any(1)]
         if len(d) == 0:
             continue
-        laengste = float(np.linalg.norm(np_[d] - np_[np.roll(d, 1, axis=1)], axis=-1).max())
-        benutzt = np.unique(d)
-        kandidat = np.flatnonzero(_naechster(punkte, np_[benutzt]) <= weite + laengste)
+        kandidat = nahe[_naechster(punkte[nahe], np_[np.unique(d)]) <= reichweite]
         if len(kandidat) == 0:
             continue
-        aus[kandidat] = np.minimum(aus[kandidat], _strahlen(punkte[kandidat], _einheit(normalen[kandidat]), np_, d, weite))
+        q = punkte[kandidat]
+        d = d[_in_box(np_[d], q.min(0) - rand, q.max(0) + rand).any(1)]
+        aus[kandidat] = np.minimum(aus[kandidat], _strahlen(q, _einheit(normalen[kandidat]), np_, d, weite))
+    return aus
+
+
+def innen(punkte: np.ndarray, netz: Netz, richtung=(0.3713, 0.5571, 0.7428)) -> np.ndarray:
+    """Liegt der Punkt im geschlossenen Netz? Strahlparität in einer schrägen Richtung; Vorauswahl der Dreiecke
+    über ein Gitter in der Ebene quer zum Strahl."""
+    p, d = netz
+    punkte = np.asarray(punkte, dtype=np.float64)
+    aus = np.zeros(len(punkte), dtype=bool)
+    kandidat = np.flatnonzero(_in_box(punkte, p.min(0), p.max(0)))
+    if len(kandidat) == 0 or len(d) == 0:
+        return aus
+    r = _einheit(np.asarray(richtung))
+    u = _einheit(np.cross(r, [1.0, 0, 0] if abs(r[0]) < 0.9 else [0, 1.0, 0]))
+    v = np.cross(r, u)
+    quer = np.c_[p @ u, p @ v]
+    ecken = quer[d]  # (T, 3, 2)
+    unten, oben = ecken.min(1), ecken.max(1)
+    zelle = max(float(np.median((oben - unten).max(1))) * 2, 1e-6)
+    ursprung = quer.min(0)
+    z_unten = np.floor((unten - ursprung) / zelle).astype(np.int64)
+    z_oben = np.floor((oben - ursprung) / zelle).astype(np.int64)
+    breite = int(z_oben[:, 0].max()) + 2
+    # jedes Dreieck in jede Zelle, die seine Box berührt
+    nu, nv = z_oben[:, 0] - z_unten[:, 0] + 1, z_oben[:, 1] - z_unten[:, 1] + 1
+    zahl = nu * nv
+    dreieck = np.repeat(np.arange(len(d)), zahl)
+    rang = np.arange(len(dreieck)) - np.repeat(np.cumsum(zahl) - zahl, zahl)
+    zu = z_unten[dreieck, 0] + rang % nu[dreieck]
+    zv = z_unten[dreieck, 1] + rang // nu[dreieck]
+    schluessel = zv * breite + zu
+    ordnung = np.argsort(schluessel, kind="stable")
+    schluessel, dreieck = schluessel[ordnung], dreieck[ordnung]
+
+    q = punkte[kandidat]
+    zq = np.floor((np.c_[q @ u, q @ v] - ursprung) / zelle).astype(np.int64)
+    gesucht = zq[:, 1] * breite + zq[:, 0]
+    von, bis = np.searchsorted(schluessel, gesucht, "left"), np.searchsorted(schluessel, gesucht, "right")
+    anzahl = bis - von
+    welcher = np.repeat(np.arange(len(q)), anzahl)
+    tri = dreieck[np.repeat(von, anzahl) + np.arange(anzahl.sum()) - np.repeat(np.cumsum(anzahl) - anzahl, anzahl)]
+    a, b, c = p[d[tri, 0]], p[d[tri, 1]], p[d[tri, 2]]
+    e1, e2 = b - a, c - a
+    h = np.cross(r, e2)
+    det = (e1 * h).sum(1)
+    gueltig = np.abs(det) > 1e-20
+    kehr = np.where(gueltig, 1.0 / np.where(gueltig, det, 1.0), 0.0)
+    s = q[welcher] - a
+    uu = kehr * (s * h).sum(1)
+    qq = np.cross(s, e1)
+    vv = kehr * (qq @ r)
+    t = kehr * (e2 * qq).sum(1)
+    treffer = gueltig & (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (t > 0)
+    aus[kandidat] = np.bincount(welcher[treffer], minlength=len(q)) % 2 == 1
     return aus
 
 
 def kontaktzone(punkte: np.ndarray, normalen: np.ndarray, partner: Netz, fangweite: float) -> np.ndarray:
     return spalt(punkte, normalen, [partner], fangweite) <= fangweite
+
+
+def formflaeche(punkte: np.ndarray, normalen: np.ndarray, richtung: list[float] | np.ndarray,
+                ueber_spitze: float) -> np.ndarray:
+    """Formregel für eine Fläche, die keine Bewegung erreicht (Patella-Rückfläche): Normale zeigt in `richtung`
+    (mehr als 60° nah), und der Punkt liegt über dem unteren Anteil `ueber_spitze` der Höhe (y)."""
+    y = punkte[:, 1]
+    return (normalen @ _einheit(np.asarray(richtung, dtype=np.float64)) > 0.5) & (y > y.min() + ueber_spitze * np.ptp(y))
+
+
+def ausserhalb(punkte: np.ndarray, dreiecke: np.ndarray, netze: list[Netz]) -> tuple[np.ndarray, np.ndarray]:
+    """Die Fläche ohne die Punkte, die schon in einem der Netze stecken (samt ihren Dreiecken). Z-Anatomy-Knochen
+    überlappen an vielen Gelenken, Labrum und Menisken liegen teils im Knochen: dort hat Knorpel keinen Platz."""
+    # weit suchen: „im Nachbarn“ erkennt spalt nur, wenn der Strahl rückwärts dessen Oberfläche erreicht
+    frei = spalt(punkte, punktnormalen(punkte, dreiecke), netze, 0.02) > 0
+    d = dreiecke[frei[dreiecke].all(1)]
+    alt = np.unique(d)
+    neu = np.full(len(punkte), -1)
+    neu[alt] = np.arange(len(alt))
+    return punkte[alt], neu[d]
 
 
 def nachruecken(bewegt: np.ndarray, fest: np.ndarray, richtung: np.ndarray, ziel: float) -> np.ndarray:
@@ -217,6 +309,20 @@ def _randabstand(p: np.ndarray, d: np.ndarray) -> np.ndarray:
         abstand = neu
 
 
+def komponenten(d: np.ndarray, maske: np.ndarray) -> np.ndarray:
+    """Nummer der Zusammenhangskomponente je Punkt der Maske (über Kanten innerhalb der Maske); −1 außerhalb."""
+    e = kanten(d)
+    e = e[maske[e[:, 0]] & maske[e[:, 1]]]
+    marke = np.where(maske, np.arange(len(maske)), -1)
+    while True:
+        neu = marke.copy()
+        np.minimum.at(neu, e[:, 0], marke[e[:, 1]])
+        np.minimum.at(neu, e[:, 1], marke[e[:, 0]])
+        if np.array_equal(neu, marke):
+            return marke
+        marke = neu
+
+
 def _schneiden(p: np.ndarray, d: np.ndarray, f: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Teil des Netzes mit f > 0,5; Dreiecke über der Linie an ihren Kanten geteilt (gemeinsame Schnittpunkte)."""
     f = np.where(np.abs(f - 0.5) < 1e-9, 0.5 + 1e-9, f)
@@ -278,6 +384,11 @@ def glatte_flaeche(punkte: np.ndarray, dreiecke: np.ndarray, maske: np.ndarray, 
         np.add.at(summe, e[:, 0], f[e[:, 1]])
         np.add.at(summe, e[:, 1], f[e[:, 0]])
         f = summe / (1.0 + grad)
+    # Je Insel an der Hälfte ihres Gipfels schneiden: große Zonen bei 0,5, kleine (Zehengelenke) verschwinden nicht
+    insel = komponenten(d, f > 0.02)
+    gipfel = np.zeros(len(f))
+    np.maximum.at(gipfel, insel[insel >= 0], f[insel >= 0])
+    f = np.where(insel >= 0, f / np.maximum(np.minimum(1.0, gipfel[np.maximum(insel, 0)]), 1e-9), 0.0)
     p, d = _schneiden(p, d, f)
     return p, d, _randabstand(p, d)
 

@@ -166,3 +166,67 @@ def test_dicke():
 
     werte = dicke(np.array([1 * MM, 10 * MM, np.inf]), 2 * MM)
     assert werte == pytest.approx([0.45 * MM, 2 * MM, 2 * MM])
+
+
+def test_innen():
+    from pipeline.knorpelform import innen
+
+    p, d = kugel(10 * MM, (0.1, 0.5, 0.0))
+    rng = np.random.default_rng(3)
+    q = (0.1, 0.5, 0.0) + rng.uniform(-15 * MM, 15 * MM, (4000, 3))
+    r = np.linalg.norm(q - (0.1, 0.5, 0.0), axis=1)
+    deutlich = np.abs(r - 9.9 * MM) > 0.3 * MM  # Kugelnetz liegt zwischen 9,85 und 10 mm
+    erwartet = r < 9.9 * MM
+    assert np.array_equal(innen(q, (p, d))[deutlich], erwartet[deutlich])
+    assert innen(np.zeros((0, 3)), (p, d)).shape == (0,)
+
+
+def test_kleine_flaeche_bleibt():
+    """Eine Zone aus wenigen Punkten (Zehengelenk) darf das Glätten nicht wegwischen."""
+    from pipeline.knorpelform import glatte_flaeche
+
+    p, d = kugel(10 * MM, stufen=2)
+    oben = np.argsort(-p[:, 2])[:3]
+    maske = np.zeros(len(p), dtype=bool)
+    maske[oben] = True
+    fp, fd, _ = glatte_flaeche(p, d, maske, kante=1.6 * MM)
+    assert len(fd) > 0
+    assert fp[:, 2].min() > 0.5 * 10 * MM  # bleibt oben bei den drei Punkten
+
+
+def test_formflaeche():
+    """Patella-Rückfläche: Punkte, deren Normale in `richtung` zeigt, oberhalb des unteren Anteils (Spitze)."""
+    from pipeline.knorpelform import formflaeche
+
+    p, d = kugel(10 * MM, (0.0, 0.4, 0.0))
+    n = punktnormalen(p, d)
+    m = formflaeche(p, n, [0.0, 0.0, -1.0], 0.25)
+    assert m.any()
+    assert np.all(n[m] @ [0.0, 0.0, -1.0] > 0.5)
+    assert np.all(p[m, 1] > 0.4 - 10 * MM + 0.25 * 20 * MM - 1e-9)
+    # vollständig: jeder Punkt, der beide Bedingungen erfüllt, ist dabei
+    erwartet = (n @ [0.0, 0.0, -1.0] > 0.5) & (p[:, 1] > p[:, 1].min() + 0.25 * np.ptp(p[:, 1]))
+    assert np.array_equal(m, erwartet)
+
+
+def test_ausserhalb():
+    """Z-Anatomy-Knochen überlappen an vielen Gelenken: Punkte einer Knorpelfläche, die im Nachbarn stecken, fallen
+    mit ihren Dreiecken weg; der Rest der Fläche bleibt, wie er ist."""
+    from pipeline.knorpelform import ausserhalb, innen
+
+    pa, da = kugel(10 * MM)
+    pb, db = kugel(10 * MM, (19 * MM, 0, 0))  # 1 mm überlappend
+    kappe = pa[:, 0] > 5 * MM
+    alt = np.full(len(pa), -1)
+    alt[kappe] = np.arange(kappe.sum())
+    cp, cd = pa[kappe], alt[da[kappe[da].all(1)]]
+    rp, rd = ausserhalb(cp, cd, [(pb, db)])
+    drin = innen(cp, (pb, db))
+    assert drin.any() and not drin.all()
+    assert not innen(rp, (pb, db)).any()
+    assert len(rp) <= (~drin).sum()
+    assert rd.max() < len(rp) and len(rd) > 0
+    # Punkte außerhalb bleiben unverändert erhalten (Teilmenge der alten Punkte)
+    assert all(np.isclose(cp, q).all(1).any() for q in rp)
+    ohne = ausserhalb(cp, cd, [(kugel(10 * MM, (60 * MM, 0, 0)))])
+    assert len(ohne[0]) == len(cp) and len(ohne[1]) == len(cd)

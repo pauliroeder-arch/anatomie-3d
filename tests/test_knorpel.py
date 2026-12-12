@@ -62,7 +62,10 @@ def test_linke_zwillinge(paare, nach_id):
     assert links.bewegung["achse"] == ["epicondylus-medialis-l", "epicondylus-lateralis-l"]
     assert links.bewegung["winkel"] == [0, 120, 10]
     assert links.zwilling_von == "knorpel-femur-tibia-r" and links.seite == "links"
-    assert nach_id["knorpel-os-coxae-femur-l"].frei == ["fovea-capitis-l"]
+    assert nach_id["knorpel-os-coxae-femur-l"].frei == ["fovea-capitis-l", "fossa-acetabuli-l"]
+    # Formregel der Patella-Rückfläche: Knochen gespiegelt, Richtung bleibt (gebaut wird links am Spiegelbild)
+    assert nach_id["knorpel-femur-patella-l"].formregel == {
+        "knochen": "patella-l", "richtung": [0.0, 0.0, -1.0], "ueber_spitze": 0.25}
     assert nach_id["knorpel-tibia-fibula-l"].nahe == "caput-fibulae-l"
     assert nach_id["knorpel-femur-tibia-r"].bewegung["achse"] == ["epicondylus-medialis", "epicondylus-lateralis"]
 
@@ -72,6 +75,10 @@ def test_vorgaben(nach_id):
     assert (fuss.fangweite_mm, fuss.obergrenze_mm, fuss.bewegung) == (3.0, 2.0, {})
     assert nach_id["knorpel-femur-patella-r"].obergrenze_mm == 3.0
     assert nach_id["knorpel-os-coxae-femur-r"].fangweite_mm == 4.5
+    assert nach_id["knorpel-os-coxae-femur-r"].frei == ["fovea-capitis", "fossa-acetabuli"]
+    assert nach_id["knorpel-femur-patella-r"].formregel == {
+        "knochen": "patella-r", "richtung": [0.0, 0.0, -1.0], "ueber_spitze": 0.25}
+    assert fuss.formregel == {}
 
 
 def test_pruefung_der_echten_datei(paare, zf, ids):
@@ -88,6 +95,9 @@ def test_pruefung_der_echten_datei(paare, zf, ids):
         ({"frei": ["fovea-erfunden"]}, "fovea-erfunden"),
         ({"nachbarn": ["labrum-erfunden-r"]}, "labrum-erfunden-r"),
         ({"bewegung": {"art": "drehen"}}, "drehen"),
+        ({"formregel": {"knochen": "tibia-r", "richtung": [0, 0, -1], "ueber_spitze": 0.25}}, "tibia-r"),
+        ({"formregel": {"knochen": "femur-r", "richtung": [0, -1], "ueber_spitze": 0.25}}, "richtung"),
+        ({"formregel": {"knochen": "femur-r", "richtung": [0, 0, -1], "ueber_spitze": 1.5}}, "ueber_spitze"),
     ],
 )
 def test_pruefung_meldet(nach_id, zf, ids, aenderung, stichwort):

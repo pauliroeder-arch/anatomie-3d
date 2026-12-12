@@ -8,6 +8,7 @@
     "modell": "gltfpack -i build/knochen.glb -o app/models/knochen.glb -kn -km -si 0.94",
     "modell-muskeln": "gltfpack -i build/muskeln.glb -o app/models/muskeln.glb -kn -km -si 0.4",
     "modell-baender": "gltfpack -i build/baender.glb -o app/models/baender.glb -kn -km -si 0.5",
+    "modell-knorpel": "gltfpack -i build/knorpel.glb -o app/models/knorpel.glb -kn -km",
     "importmap": "node scripts/importmap.mjs",
     "einzeldatei": "node scripts/einzeldatei.mjs",
     "test": "node --test \"test-js/*.test.mjs\"",

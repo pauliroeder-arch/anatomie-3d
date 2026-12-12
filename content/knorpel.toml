@@ -15,7 +15,7 @@ obergrenze_mm = 2.0
 knochen = ["os-coxae-r", "femur-r"]
 fangweite_mm = 4.5
 bewegung = { art = "kugel" }
-frei = ["fovea-capitis"]
+frei = ["fovea-capitis", "fossa-acetabuli"]
 nachbarn = ["labrum-acetabuli-r"]
 karte = [{ titel = "Gelenkfläche", text = "Caput femoris bis auf Fovea capitis" }, { titel = "Gelenkfläche", text = "Facies lunata (knorpelig)" }]
 
@@ -30,6 +30,9 @@ knochen = ["femur-r", "patella-r"]
 fangweite_mm = 6.0
 obergrenze_mm = 3.0
 bewegung = { art = "gleiten", weg_mm = 60, schritt_mm = 5, nach = [0.0, 0.0, -1.0] }
+# Beim Gleiten berührt immer derselbe Streifen der Patella das Femur (sie kippt in Wirklichkeit mit der Beugung):
+# die Rückfläche über die Formregel des Entwurfs, „nach hinten zeigende Punkte oberhalb der Spitze“.
+formregel = { knochen = "patella-r", richtung = [0.0, 0.0, -1.0], ueber_spitze = 0.25 }
 karte = [{ titel = "Gelenkfläche", text = "Facies articularis patellae" }]
 
 [[paar]]

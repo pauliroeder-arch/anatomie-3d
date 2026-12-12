@@ -22,7 +22,7 @@ ARTEN = ("kugel", "beugen", "gleiten")
 GEWEBE = "hyaliner Gelenkknorpel"
 _KOPF = {"latein", "quelle", "ohne", "hinweis", "vorgabe", "paar"}
 _VORGABEN = ("fangweite_mm", "obergrenze_mm")
-_AUS_DER_DATEI = {"knochen", "fangweite_mm", "obergrenze_mm", "bewegung", "frei", "nahe", "nachbarn", "karte"}
+_AUS_DER_DATEI = {"knochen", "fangweite_mm", "obergrenze_mm", "bewegung", "frei", "nahe", "nachbarn", "karte", "formregel"}
 
 
 @dataclass
@@ -37,6 +37,9 @@ class Knorpelpaar:
     nahe: str = ""  # Punkt-ID: nur die Kontaktzone bei diesem Punkt (oberes Tibiofibulargelenk)
     nachbarn: list[str] = field(default_factory=list)  # Band-IDs, die im Spalt liegen (Menisken, Labrum)
     karte: list[dict[str, str]] = field(default_factory=list)
+    # Fläche, die keine Bewegung erreicht (Patella-Rückfläche): auf `knochen` alle Punkte, deren Normale in
+    # `richtung` zeigt, oberhalb des unteren Anteils `ueber_spitze` (Spitze ohne Knorpel)
+    formregel: dict[str, Any] = field(default_factory=dict)
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
     latein: str = ""  # aus dem Kopf der Datei, für alle Paare gleich
@@ -60,6 +63,7 @@ def _links(p: Knorpelpaar) -> Knorpelpaar:
         p, id=links_id(p.id), knochen=(links_id(p.knochen[0]), links_id(p.knochen[1])),
         gelenke=[g + "-l" for g in p.gelenke], bewegung=bewegung, frei=[f + "-l" for f in p.frei],
         nahe=p.nahe + "-l" if p.nahe else "", nachbarn=[links_id(n) for n in p.nachbarn],
+        formregel={**p.formregel, "knochen": links_id(p.formregel["knochen"])} if p.formregel else {},
         seite=LINKS, zwilling_von=p.id,
     )
 
@@ -150,6 +154,14 @@ def pruefe_knorpel(paare: list[Knorpelpaar], zf: Zusammenfassung, knochen_ids: s
                 melde(f"{p.id}: Bewegung „{art}“ braucht {', '.join(fehlt)}")
             elif art == "beugen" and (len(p.bewegung["achse"]) != 2 or len(p.bewegung["winkel"]) != 3):
                 melde(f"{p.id}: „beugen“ braucht zwei Achsenpunkte und winkel = [von, bis, schritt]")
+        if p.formregel:
+            regel = p.formregel
+            if regel.get("knochen") not in p.knochen:
+                melde(f"{p.id}: Formregel für „{regel.get('knochen')}“, der nicht zum Paar gehört")
+            elif len(regel.get("richtung", [])) != 3:
+                melde(f"{p.id}: Formregel braucht richtung = [x, y, z]")
+            elif not 0 <= regel.get("ueber_spitze", -1) < 1:
+                melde(f"{p.id}: Formregel braucht 0 ≤ ueber_spitze < 1")
     return fehler
 
 
