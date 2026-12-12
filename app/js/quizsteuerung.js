@@ -1,5 +1,6 @@
 // Quiz-Steuerung: verbindet Atlas, Oberfläche und Quiz-Logik: freies Üben und die Abfrage-Runde zu 10.
 import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
+import { schluessel } from "./pruefen.js";
 import { aktuelle, beantworte, fertig, neuerStapel, standText } from "./stapel.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
@@ -15,6 +16,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   const alleSchluessel = alle.map((eintrag) => eintrag.schluessel);
   let an = false;
   let aktuell = null;
+  // Schlüssel der Struktur, deren Frage im freien Üben gerade offen ist (noch nicht aufgelöst).
+  let offenFrei = null;
   let runde = false;
   let stapel = null;
   // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
@@ -51,6 +54,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   /** Ohne Quiz-Frage: Auswahl weg, Karte zu. */
   function zu() {
     aktuell = null;
+    offenFrei = null;
     ui.quizKarte.verberge();
     atlas.waehle(null, { karte: false });
   }
@@ -108,17 +112,25 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     const struktur = kontext.nachId.get(id);
     if (!struktur) {
       aktuell = null;
+      offenFrei = null;
       return atlas.waehle(id, { fliegen: false, quiz: true });
     }
     if (!abfragbar(struktur)) {
       aktuell = null;
+      offenFrei = null;
       return atlas.waehle(id, { fliegen: false, zusatz: "Knorpel wird nicht abgefragt.", quiz: true });
     }
+    // Dieselbe Struktur noch einmal angetippt, solange ihre Frage offen ist: nichts tun (die Eingaben bleiben).
+    if (offenFrei === schluessel(struktur)) return;
     const fragenDaten = frage(struktur);
     aktuell = struktur.id;
+    offenFrei = schluessel(struktur);
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false });
     ui.quizKarte.zeigeFrage(fragenDaten, {
-      beiAufloesen: (antworten) => loeseAuf(struktur, fragenDaten, antworten),
+      beiAufloesen: (antworten) => {
+        offenFrei = null;
+        loeseAuf(struktur, fragenDaten, antworten);
+      },
       beiSchliessen: () => tipp(null),
     });
   }
@@ -129,6 +141,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     runde = false;
     stapel = null;
     aktuell = null;
+    offenFrei = null;
     ui.quizKarte.verberge();
     atlas.waehle(null, { karte: false });
   }

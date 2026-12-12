@@ -598,3 +598,14 @@ test("Schalter bleibt gesperrt, bis das Modell da ist", { timeout: 90_000 }, asy
   assert.equal(await seite.locator("#quiz-an").isDisabled(), false);
   assert.equal(await seite.evaluate(() => Boolean(window.__atlas.viewer && window.__atlas.quiz)), true);
 });
+
+test("Erneuter Tipp bei offener Frage löscht die Eingaben nicht", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffne(t);
+  const { seite } = geoeffnet;
+  await quizAn(seite);
+  await tippe(seite, "femur-r");
+  await seite.locator("#quiz-feld-name").fill("fem");
+  await tippe(seite, "femur-r");
+  assert.equal(await seite.locator("#quiz-feld-name").inputValue(), "fem");
+  sauber(geoeffnet);
+});
