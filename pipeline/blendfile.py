@@ -55,6 +55,33 @@ class Mesh:
 
 
 @dataclass(frozen=True, eq=False)
+class Kurventeil:
+    """Ein Teil (Nurb) einer Kurve in Objektkoordinaten. Bei Bezier die Griffe je Stützpunkt."""
+
+    punkte: np.ndarray
+    radien: np.ndarray
+    bezier: bool
+    links: np.ndarray | None = None
+    rechts: np.ndarray | None = None
+
+
+def kurvenpunkte(teil: Kurventeil, aufloesung: int = 12) -> tuple[np.ndarray, np.ndarray]:
+    """Punkte und Radien entlang eines Kurventeils: Bezier kubisch ausgewertet (`aufloesung` Schritte je
+    Abschnitt), Radius linear; sonst die Stützpunkte selbst."""
+    if not teil.bezier or len(teil.punkte) < 2:
+        return teil.punkte.astype(np.float64), teil.radien.astype(np.float64)
+    t = np.linspace(0.0, 1.0, aufloesung + 1)[:-1, None]
+    punkte, radien = [], []
+    for i in range(len(teil.punkte) - 1):
+        p0, p1, p2, p3 = teil.punkte[i], teil.rechts[i], teil.links[i + 1], teil.punkte[i + 1]
+        punkte.append((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t**2 * p2 + t**3 * p3)
+        radien.append((1 - t[:, 0]) * teil.radien[i] + t[:, 0] * teil.radien[i + 1])
+    punkte.append(teil.punkte[-1:])
+    radien.append(teil.radien[-1:])
+    return np.vstack(punkte).astype(np.float64), np.concatenate(radien).astype(np.float64)
+
+
+@dataclass(frozen=True, eq=False)
 class Hook:
     ziel: str | None
     parentinv: np.ndarray
@@ -348,6 +375,41 @@ class BlendFile:
         if i is None or self._bloecke[i].code[:2] != b"ME":
             return None
         return self._lies(i), self._lokale_daten(i)
+
+    def kurve(self, objekt: Objekt) -> tuple[list[Kurventeil], float] | None:
+        """Teile einer Kurve (Bezier oder Poly/Nurbs-Stützpunkte) und ihre Bevel-Tiefe `ext2` in m; None, wenn das
+        Objekt keine Kurve ist."""
+        i = self._id_bloecke.get(objekt.daten)
+        if i is None or self._bloecke[i].code[:2] != b"CU":
+            return None
+        d, lokal = self._lies(i), self._lokale_daten(i)
+        nu = self._strukturen["Nurb"]
+        teile: list[Kurventeil] = []
+        zeiger = self._zeiger_bei(d, self._feld("Curve", "nurb"))
+        besucht: set[int] = set()
+        while zeiger and zeiger in lokal and zeiger not in besucht:
+            besucht.add(zeiger)
+            nd = self._lies(lokal[zeiger])
+            typ = int(self._wert(nd, "Nurb", "type"))
+            n = self._int(nd, nu["pntsu"][0])
+            if typ == 1:
+                bt = self._strukturen["BezTriple"]
+                schritt = sum(g for (_, _, g) in bt.values())
+                roh = self._lies(lokal[self._zeiger_bei(nd, nu["bezt"][0])])
+                vec = np.array(
+                    [struct.unpack(self.ende + "9f", roh[k * schritt + bt["vec"][0] :][:36]) for k in range(n)]
+                ).reshape(n, 3, 3)
+                radien = [struct.unpack(self.ende + "f", roh[k * schritt + bt["radius"][0] :][:4])[0] for k in range(n)]
+                teile.append(Kurventeil(vec[:, 1].copy(), np.array(radien), True, vec[:, 0].copy(), vec[:, 2].copy()))
+            else:
+                bp = self._strukturen["BPoint"]
+                schritt = sum(g for (_, _, g) in bp.values())
+                roh = self._lies(lokal[self._zeiger_bei(nd, nu["bp"][0])])
+                punkte = [struct.unpack(self.ende + "3f", roh[k * schritt + bp["vec"][0] :][:12]) for k in range(n)]
+                radien = [struct.unpack(self.ende + "f", roh[k * schritt + bp["radius"][0] :][:4])[0] for k in range(n)]
+                teile.append(Kurventeil(np.array(punkte), np.array(radien), False))
+            zeiger = self._zeiger_bei(nd, nu["next"][0])
+        return teile, float(self._wert(d, "Curve", "ext2"))
 
     def kanten(self, objekt: Objekt) -> np.ndarray:
         """Kanten (m × 2, Punktindizes) aus der Schicht CD_MEDGE."""
