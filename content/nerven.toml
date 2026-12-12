@@ -166,7 +166,7 @@ eltern = "n-tibialis-r"
 zanatomy = [
   "Medial plantar nerve.r",
   "Common plantar digital branches of medial plantar nerve",
-  "Proper plantar digital branches of medial plantar nerve",
+  "Proper plantar digital branches of medial plantar nerve.r",
 ]
 karte = [
   { titel = "Verlauf", text = "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },
@@ -179,8 +179,8 @@ plexus = "Plexus sacralis"
 eltern = "n-tibialis-r"
 zanatomy = [
   "Lateral plantar nerve.r",
-  "Common plantar digital branches of lateral plantar nerve",
-  "Proper plantar digital branches of lateral plantar nerve",
+  "Common plantar digital branches of lateral plantar nerve.r",
+  "Proper plantar digital branches of lateral plantar nerve.r",
 ]
 karte = [
   { titel = "Verlauf", text = "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },

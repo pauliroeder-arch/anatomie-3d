@@ -10297,7 +10297,16 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-r",
+      "plexus-lumbalis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10323,7 +10332,16 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-l",
+      "plexus-lumbalis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10349,7 +10367,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10375,7 +10401,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10401,7 +10435,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-gluteus-inferior-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10425,7 +10467,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-gluteus-inferior-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10449,7 +10499,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-gluteus-superior-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10473,7 +10531,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-gluteus-superior-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10497,7 +10563,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-gluteus-superior-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10521,7 +10595,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-gluteus-superior-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10545,7 +10627,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-gluteus-superior-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10569,7 +10659,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-gluteus-superior-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10593,7 +10691,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10617,7 +10723,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10641,7 +10755,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10665,7 +10787,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10689,7 +10819,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10713,7 +10851,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10737,7 +10883,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10761,7 +10915,15 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10785,7 +10947,16 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-r",
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10809,7 +10980,16 @@
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-l",
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10833,7 +11013,15 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10857,7 +11045,15 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10881,7 +11077,16 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-r",
+      "n-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10905,7 +11110,16 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-l",
+      "n-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10929,7 +11143,15 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10953,7 +11175,15 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -10977,7 +11207,15 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11001,7 +11239,15 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11025,7 +11271,16 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-r",
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11049,7 +11304,16 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-l",
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11073,7 +11337,15 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11097,7 +11369,15 @@
    "mehr": [
     "**Gruppe:** Adduktoren"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-obturatorius-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11121,7 +11401,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11145,7 +11433,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11169,7 +11465,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11195,7 +11499,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11221,7 +11533,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11247,7 +11567,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11273,7 +11601,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11299,7 +11635,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11325,7 +11669,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11351,7 +11703,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11377,7 +11737,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11403,7 +11771,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11429,7 +11805,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-communis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11455,7 +11839,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-communis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11481,7 +11873,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11505,7 +11905,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11529,7 +11937,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11553,7 +11969,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11577,7 +12001,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "* = steht nicht im Skript-Text, als Standardbegriff ergänzt.",
    "quellen": [
     "zusammenfassung"
@@ -11601,7 +12033,15 @@
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "* = steht nicht im Skript-Text, als Standardbegriff ergänzt.",
    "quellen": [
     "zusammenfassung"
@@ -11625,7 +12065,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11649,7 +12097,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11673,7 +12129,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11697,7 +12161,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11721,7 +12193,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11745,7 +12225,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11769,7 +12257,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "* = steht nicht im Skript-Text, als Standardbegriff ergänzt.",
    "quellen": [
     "zusammenfassung"
@@ -11793,7 +12289,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "* = steht nicht im Skript-Text, als Standardbegriff ergänzt.",
    "quellen": [
     "zusammenfassung"
@@ -11817,7 +12321,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-superficialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11841,7 +12353,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-superficialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11865,7 +12385,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-superficialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11889,7 +12417,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-superficialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11913,7 +12449,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11937,7 +12481,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11961,7 +12513,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -11985,7 +12545,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12009,7 +12577,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "* = steht nicht im Skript-Text, als Standardbegriff ergänzt.",
    "quellen": [
     "zusammenfassung"
@@ -12033,7 +12609,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "* = steht nicht im Skript-Text, als Standardbegriff ergänzt.",
    "quellen": [
     "zusammenfassung"
@@ -12057,7 +12641,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12081,7 +12673,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12105,7 +12705,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12129,7 +12737,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12153,7 +12769,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12177,7 +12801,15 @@
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-tibialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12202,7 +12834,15 @@
     "**Funktion:** Extension Zehen II–IV",
     "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12227,7 +12867,15 @@
     "**Funktion:** Extension Zehen II–IV",
     "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12252,7 +12900,15 @@
     "**Funktion:** Extension Großzehe im Grundgelenk",
     "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12277,7 +12933,15 @@
     "**Funktion:** Extension Großzehe im Grundgelenk",
     "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-fibularis-profundus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12302,7 +12966,15 @@
     "**Funktion:** Abduktion + Flexion Großzehe, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-medialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12327,7 +12999,15 @@
     "**Funktion:** Abduktion + Flexion Großzehe, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-medialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12352,7 +13032,16 @@
     "**Funktion:** Flexion Großzehe im Grundgelenk, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-medialis-r",
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12377,7 +13066,16 @@
     "**Funktion:** Flexion Großzehe im Grundgelenk, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-medialis-l",
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12402,7 +13100,15 @@
     "**Funktion:** Adduktion Großzehe. Caput obliquum → Längsgewölbe, Caput transversum → Quergewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12427,7 +13133,15 @@
     "**Funktion:** Adduktion Großzehe. Caput obliquum → Längsgewölbe, Caput transversum → Quergewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12452,7 +13166,15 @@
     "**Funktion:** Flexion Zehen II–V, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-medialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12477,7 +13199,15 @@
     "**Funktion:** Flexion Zehen II–V, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-medialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12502,7 +13232,15 @@
     "**Funktion:** lenkt den Zug der langen Zehenbeuger-Sehne in die Längsrichtung",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12527,7 +13265,15 @@
     "**Funktion:** lenkt den Zug der langen Zehenbeuger-Sehne in die Längsrichtung",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12552,7 +13298,16 @@
     "**Funktion:** Flexion im Grundgelenk, Extension in den Zehengelenken",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-medialis-r",
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "Im Modell ist nur einer der vier Mm. lumbricales dargestellt.",
    "quellen": [
     "zusammenfassung"
@@ -12577,7 +13332,16 @@
     "**Funktion:** Flexion im Grundgelenk, Extension in den Zehengelenken",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-medialis-l",
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "Im Modell ist nur einer der vier Mm. lumbricales dargestellt.",
    "quellen": [
     "zusammenfassung"
@@ -12602,7 +13366,15 @@
     "**Funktion:** Adduktion der Zehen III–V zur 2. Zehe hin",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12627,7 +13399,15 @@
     "**Funktion:** Adduktion der Zehen III–V zur 2. Zehe hin",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12652,7 +13432,15 @@
     "**Funktion:** Abduktion (Spreizen weg von der 2. Zehe)",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12677,7 +13465,15 @@
     "**Funktion:** Abduktion (Spreizen weg von der 2. Zehe)",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12702,7 +13498,15 @@
     "**Funktion:** Abduktion + Flexion Kleinzehe, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12727,7 +13531,15 @@
     "**Funktion:** Abduktion + Flexion Kleinzehe, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12752,7 +13564,15 @@
     "**Funktion:** Flexion Kleinzehe im Grundgelenk",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12777,7 +13597,15 @@
     "**Funktion:** Flexion Kleinzehe im Grundgelenk",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12802,7 +13630,15 @@
     "**Funktion:** zieht MT V nach plantar und medial",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -12827,7 +13663,15 @@
     "**Funktion:** zieht MT V nach plantar und medial",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-plantaris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -17210,6 +18054,1982 @@
    ],
    "im_skript": true,
    "aussehen": "knorpel"
+  },
+  {
+   "id": "plexus-lumbalis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Plexus lumbalis",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** Th12–L4",
+    "**Verlauf:** liegt im M. psoas major"
+   ],
+   "mehr": [
+    "Versorgt vor allem Hüftbeuger, Kniestrecker und Adduktoren."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "psoas-major-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Über N. femoralis",
+     "ids": [
+      "psoas-major-r",
+      "iliacus-r",
+      "pectineus-r",
+      "sartorius-r",
+      "rectus-femoris-r",
+      "vastus-medialis-r",
+      "vastus-lateralis-r",
+      "vastus-intermedius-r"
+     ]
+    },
+    {
+     "titel": "Über N. obturatorius",
+     "ids": [
+      "obturatorius-externus-r",
+      "pectineus-r",
+      "adductor-longus-r",
+      "adductor-brevis-r",
+      "adductor-magnus-r",
+      "gracilis-r"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-femoralis-r",
+      "n-obturatorius-r",
+      "n-cutaneus-femoris-lateralis-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "gebiet": [
+    "psoas-major-r"
+   ],
+   "gebiet_schwach": [
+    "iliacus-r",
+    "pectineus-r",
+    "sartorius-r",
+    "rectus-femoris-r",
+    "vastus-medialis-r",
+    "vastus-lateralis-r",
+    "vastus-intermedius-r",
+    "obturatorius-externus-r",
+    "adductor-longus-r",
+    "adductor-brevis-r",
+    "adductor-magnus-r",
+    "gracilis-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "plexus-lumbalis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Plexus lumbalis",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** Th12–L4",
+    "**Verlauf:** liegt im M. psoas major"
+   ],
+   "mehr": [
+    "Versorgt vor allem Hüftbeuger, Kniestrecker und Adduktoren."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "psoas-major-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Über N. femoralis",
+     "ids": [
+      "psoas-major-l",
+      "iliacus-l",
+      "pectineus-l",
+      "sartorius-l",
+      "rectus-femoris-l",
+      "vastus-medialis-l",
+      "vastus-lateralis-l",
+      "vastus-intermedius-l"
+     ]
+    },
+    {
+     "titel": "Über N. obturatorius",
+     "ids": [
+      "obturatorius-externus-l",
+      "pectineus-l",
+      "adductor-longus-l",
+      "adductor-brevis-l",
+      "adductor-magnus-l",
+      "gracilis-l"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-femoralis-l",
+      "n-obturatorius-l",
+      "n-cutaneus-femoris-lateralis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "gebiet": [
+    "psoas-major-l"
+   ],
+   "gebiet_schwach": [
+    "iliacus-l",
+    "pectineus-l",
+    "sartorius-l",
+    "rectus-femoris-l",
+    "vastus-medialis-l",
+    "vastus-lateralis-l",
+    "vastus-intermedius-l",
+    "obturatorius-externus-l",
+    "adductor-longus-l",
+    "adductor-brevis-l",
+    "adductor-magnus-l",
+    "gracilis-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-femoralis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. femoralis",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** L2–L4, manche Quellen L1–L4",
+    "**Verlauf:** durch die **Lacuna musculorum**",
+    "**Haut:** Haut vorne am Oberschenkel"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "psoas-major-r",
+      "iliacus-r",
+      "pectineus-r",
+      "sartorius-r",
+      "rectus-femoris-r",
+      "vastus-medialis-r",
+      "vastus-lateralis-r",
+      "vastus-intermedius-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-saphenus-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "femoralis",
+    "Nervus femoralis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "psoas-major-r",
+    "iliacus-r",
+    "pectineus-r",
+    "sartorius-r",
+    "rectus-femoris-r",
+    "vastus-medialis-r",
+    "vastus-lateralis-r",
+    "vastus-intermedius-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-femoralis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. femoralis",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** L2–L4, manche Quellen L1–L4",
+    "**Verlauf:** durch die **Lacuna musculorum**",
+    "**Haut:** Haut vorne am Oberschenkel"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "psoas-major-l",
+      "iliacus-l",
+      "pectineus-l",
+      "sartorius-l",
+      "rectus-femoris-l",
+      "vastus-medialis-l",
+      "vastus-lateralis-l",
+      "vastus-intermedius-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-saphenus-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "femoralis",
+    "Nervus femoralis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "psoas-major-l",
+    "iliacus-l",
+    "pectineus-l",
+    "sartorius-l",
+    "rectus-femoris-l",
+    "vastus-medialis-l",
+    "vastus-lateralis-l",
+    "vastus-intermedius-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-saphenus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. saphenus",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Zieht durch den **Adduktorenkanal** und verlässt ihn durch die Membrana vastoadductoria, nicht durch den Hiatus adductorius",
+    "**Haut:** Haut an der Innenseite von Knie und Unterschenkel"
+   ],
+   "mehr": [
+    "rein sensibel"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "saphenus",
+    "Nervus saphenus"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-saphenus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. saphenus",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Zieht durch den **Adduktorenkanal** und verlässt ihn durch die Membrana vastoadductoria, nicht durch den Hiatus adductorius",
+    "**Haut:** Haut an der Innenseite von Knie und Unterschenkel"
+   ],
+   "mehr": [
+    "rein sensibel"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "saphenus",
+    "Nervus saphenus"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-obturatorius-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. obturatorius",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** L2–L4",
+    "**Verlauf:** durch den **Canalis obturatorius**",
+    "**Haut:** Kleines Hautfeld an der Innenseite des Oberschenkels"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obturatorius-externus-r",
+      "pectineus-r",
+      "adductor-longus-r",
+      "adductor-brevis-r",
+      "adductor-magnus-r",
+      "gracilis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "obturatorius",
+    "Nervus obturatorius"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "obturatorius-externus-r",
+    "pectineus-r",
+    "adductor-longus-r",
+    "adductor-brevis-r",
+    "adductor-magnus-r",
+    "gracilis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-obturatorius-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. obturatorius",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** L2–L4",
+    "**Verlauf:** durch den **Canalis obturatorius**",
+    "**Haut:** Kleines Hautfeld an der Innenseite des Oberschenkels"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obturatorius-externus-l",
+      "pectineus-l",
+      "adductor-longus-l",
+      "adductor-brevis-l",
+      "adductor-magnus-l",
+      "gracilis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "obturatorius",
+    "Nervus obturatorius"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "obturatorius-externus-l",
+    "pectineus-l",
+    "adductor-longus-l",
+    "adductor-brevis-l",
+    "adductor-magnus-l",
+    "gracilis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-femoris-lateralis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus femoris lateralis",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** L2–L3",
+    "**Verlauf:** Zieht durch die Lacuna musculorum oder durch das Leistenband",
+    "**Haut:** rein sensibel, Haut an der Außenseite des Oberschenkels"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus femoris lateralis",
+    "Nervus cutaneus femoris lateralis"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-femoris-lateralis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus femoris lateralis",
+   "deutsch": "",
+   "region": "Plexus lumbalis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** L2–L3",
+    "**Verlauf:** Zieht durch die Lacuna musculorum oder durch das Leistenband",
+    "**Haut:** rein sensibel, Haut an der Außenseite des Oberschenkels"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus femoris lateralis",
+    "Nervus cutaneus femoris lateralis"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "plexus-sacralis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Plexus sacralis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** Skript: L5–S3, viele Lehrbücher: L4–S4",
+    "**Verlauf:** liegt an der hinteren Beckenwand vor dem M. piriformis"
+   ],
+   "mehr": [
+    "Der **Truncus lumbosacralis** (L4, L5) verbindet ihn mit dem Plexus lumbalis."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "piriformis-r",
+      "obturatorius-internus-r",
+      "gemellus-superior-r",
+      "gemellus-inferior-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Über N. gluteus superior",
+     "ids": [
+      "gluteus-medius-r",
+      "gluteus-minimus-r",
+      "tensor-fasciae-latae-r"
+     ]
+    },
+    {
+     "titel": "Über N. gluteus inferior",
+     "ids": [
+      "gluteus-maximus-r"
+     ]
+    },
+    {
+     "titel": "Über N. ischiadicus",
+     "ids": [
+      "adductor-magnus-r",
+      "biceps-femoris-caput-longum-r",
+      "semitendinosus-r",
+      "semimembranosus-r",
+      "popliteus-r",
+      "gastrocnemius-r",
+      "soleus-r",
+      "plantaris-r",
+      "tibialis-posterior-r",
+      "flexor-digitorum-longus-r",
+      "flexor-hallucis-longus-r",
+      "abductor-hallucis-r",
+      "flexor-hallucis-brevis-r",
+      "flexor-digitorum-brevis-r",
+      "lumbricales-r",
+      "adductor-hallucis-r",
+      "quadratus-plantae-r",
+      "interossei-plantares-r",
+      "interossei-dorsales-r",
+      "abductor-digiti-minimi-r",
+      "flexor-digiti-minimi-brevis-r",
+      "opponens-digiti-minimi-r",
+      "biceps-femoris-caput-breve-r",
+      "fibularis-longus-r",
+      "fibularis-brevis-r",
+      "tibialis-anterior-r",
+      "extensor-hallucis-longus-r",
+      "extensor-digitorum-longus-r",
+      "fibularis-tertius-r",
+      "extensor-digitorum-brevis-r",
+      "extensor-hallucis-brevis-r"
+     ]
+    },
+    {
+     "titel": "Versorgt (oder)",
+     "ids": [
+      "quadratus-femoris-r"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-gluteus-superior-r",
+      "n-gluteus-inferior-r",
+      "n-cutaneus-femoris-posterior-r",
+      "n-ischiadicus-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "gebiet": [
+    "piriformis-r",
+    "obturatorius-internus-r",
+    "gemellus-superior-r",
+    "gemellus-inferior-r"
+   ],
+   "gebiet_schwach": [
+    "gluteus-medius-r",
+    "gluteus-minimus-r",
+    "tensor-fasciae-latae-r",
+    "gluteus-maximus-r",
+    "adductor-magnus-r",
+    "biceps-femoris-caput-longum-r",
+    "semitendinosus-r",
+    "semimembranosus-r",
+    "popliteus-r",
+    "gastrocnemius-r",
+    "soleus-r",
+    "plantaris-r",
+    "tibialis-posterior-r",
+    "flexor-digitorum-longus-r",
+    "flexor-hallucis-longus-r",
+    "abductor-hallucis-r",
+    "flexor-hallucis-brevis-r",
+    "flexor-digitorum-brevis-r",
+    "lumbricales-r",
+    "adductor-hallucis-r",
+    "quadratus-plantae-r",
+    "interossei-plantares-r",
+    "interossei-dorsales-r",
+    "abductor-digiti-minimi-r",
+    "flexor-digiti-minimi-brevis-r",
+    "opponens-digiti-minimi-r",
+    "biceps-femoris-caput-breve-r",
+    "fibularis-longus-r",
+    "fibularis-brevis-r",
+    "tibialis-anterior-r",
+    "extensor-hallucis-longus-r",
+    "extensor-digitorum-longus-r",
+    "fibularis-tertius-r",
+    "extensor-digitorum-brevis-r",
+    "extensor-hallucis-brevis-r",
+    "quadratus-femoris-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "plexus-sacralis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Plexus sacralis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** Skript: L5–S3, viele Lehrbücher: L4–S4",
+    "**Verlauf:** liegt an der hinteren Beckenwand vor dem M. piriformis"
+   ],
+   "mehr": [
+    "Der **Truncus lumbosacralis** (L4, L5) verbindet ihn mit dem Plexus lumbalis."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "piriformis-l",
+      "obturatorius-internus-l",
+      "gemellus-superior-l",
+      "gemellus-inferior-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Über N. gluteus superior",
+     "ids": [
+      "gluteus-medius-l",
+      "gluteus-minimus-l",
+      "tensor-fasciae-latae-l"
+     ]
+    },
+    {
+     "titel": "Über N. gluteus inferior",
+     "ids": [
+      "gluteus-maximus-l"
+     ]
+    },
+    {
+     "titel": "Über N. ischiadicus",
+     "ids": [
+      "adductor-magnus-l",
+      "biceps-femoris-caput-longum-l",
+      "semitendinosus-l",
+      "semimembranosus-l",
+      "popliteus-l",
+      "gastrocnemius-l",
+      "soleus-l",
+      "plantaris-l",
+      "tibialis-posterior-l",
+      "flexor-digitorum-longus-l",
+      "flexor-hallucis-longus-l",
+      "abductor-hallucis-l",
+      "flexor-hallucis-brevis-l",
+      "flexor-digitorum-brevis-l",
+      "lumbricales-l",
+      "adductor-hallucis-l",
+      "quadratus-plantae-l",
+      "interossei-plantares-l",
+      "interossei-dorsales-l",
+      "abductor-digiti-minimi-l",
+      "flexor-digiti-minimi-brevis-l",
+      "opponens-digiti-minimi-l",
+      "biceps-femoris-caput-breve-l",
+      "fibularis-longus-l",
+      "fibularis-brevis-l",
+      "tibialis-anterior-l",
+      "extensor-hallucis-longus-l",
+      "extensor-digitorum-longus-l",
+      "fibularis-tertius-l",
+      "extensor-digitorum-brevis-l",
+      "extensor-hallucis-brevis-l"
+     ]
+    },
+    {
+     "titel": "Versorgt (oder)",
+     "ids": [
+      "quadratus-femoris-l"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-gluteus-superior-l",
+      "n-gluteus-inferior-l",
+      "n-cutaneus-femoris-posterior-l",
+      "n-ischiadicus-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "gebiet": [
+    "piriformis-l",
+    "obturatorius-internus-l",
+    "gemellus-superior-l",
+    "gemellus-inferior-l"
+   ],
+   "gebiet_schwach": [
+    "gluteus-medius-l",
+    "gluteus-minimus-l",
+    "tensor-fasciae-latae-l",
+    "gluteus-maximus-l",
+    "adductor-magnus-l",
+    "biceps-femoris-caput-longum-l",
+    "semitendinosus-l",
+    "semimembranosus-l",
+    "popliteus-l",
+    "gastrocnemius-l",
+    "soleus-l",
+    "plantaris-l",
+    "tibialis-posterior-l",
+    "flexor-digitorum-longus-l",
+    "flexor-hallucis-longus-l",
+    "abductor-hallucis-l",
+    "flexor-hallucis-brevis-l",
+    "flexor-digitorum-brevis-l",
+    "lumbricales-l",
+    "adductor-hallucis-l",
+    "quadratus-plantae-l",
+    "interossei-plantares-l",
+    "interossei-dorsales-l",
+    "abductor-digiti-minimi-l",
+    "flexor-digiti-minimi-brevis-l",
+    "opponens-digiti-minimi-l",
+    "biceps-femoris-caput-breve-l",
+    "fibularis-longus-l",
+    "fibularis-brevis-l",
+    "tibialis-anterior-l",
+    "extensor-hallucis-longus-l",
+    "extensor-digitorum-longus-l",
+    "fibularis-tertius-l",
+    "extensor-digitorum-brevis-l",
+    "extensor-hallucis-brevis-l",
+    "quadratus-femoris-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-gluteus-superior-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. gluteus superior",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** L4–S1",
+    "**Verlauf:** durch das **Foramen suprapiriforme**"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "gluteus-medius-r",
+      "gluteus-minimus-r",
+      "tensor-fasciae-latae-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "gluteus superior",
+    "Nervus gluteus superior"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "gluteus-medius-r",
+    "gluteus-minimus-r",
+    "tensor-fasciae-latae-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-gluteus-superior-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. gluteus superior",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** L4–S1",
+    "**Verlauf:** durch das **Foramen suprapiriforme**"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "gluteus-medius-l",
+      "gluteus-minimus-l",
+      "tensor-fasciae-latae-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "gluteus superior",
+    "Nervus gluteus superior"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "gluteus-medius-l",
+    "gluteus-minimus-l",
+    "tensor-fasciae-latae-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-gluteus-inferior-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. gluteus inferior",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** L5–S2",
+    "**Verlauf:** durch das **Foramen infrapiriforme**"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "gluteus-maximus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Verlauf konstruiert nach der Beschreibung (Foramen infrapiriforme → Unterseite des M. gluteus maximus); in der Modellquelle nicht enthalten.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "gluteus inferior",
+    "Nervus gluteus inferior"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "gluteus-maximus-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": true
+  },
+  {
+   "id": "n-gluteus-inferior-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. gluteus inferior",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** L5–S2",
+    "**Verlauf:** durch das **Foramen infrapiriforme**"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "gluteus-maximus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Verlauf konstruiert nach der Beschreibung (Foramen infrapiriforme → Unterseite des M. gluteus maximus); in der Modellquelle nicht enthalten.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "gluteus inferior",
+    "Nervus gluteus inferior"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "gluteus-maximus-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": true
+  },
+  {
+   "id": "n-cutaneus-femoris-posterior-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus femoris posterior",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch das Foramen infrapiriforme",
+    "**Haut:** Haut an der Rückseite des Oberschenkels"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus femoris posterior",
+    "Nervus cutaneus femoris posterior"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-femoris-posterior-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus femoris posterior",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch das Foramen infrapiriforme",
+    "**Haut:** Haut an der Rückseite des Oberschenkels"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus femoris posterior",
+    "Nervus cutaneus femoris posterior"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-ischiadicus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. ischiadicus",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** L4–S3",
+    "**Verlauf:** Durch das **Foramen infrapiriforme**, unter dem Gluteus maximus nach unten"
+   ],
+   "mehr": [
+    "dickster Nerv des Körpers",
+    "Teilt sich meist an der Spitze der Kniekehle (die Höhe variiert)"
+   ],
+   "listen": [
+    {
+     "titel": "Über N. tibialis",
+     "ids": [
+      "adductor-magnus-r",
+      "biceps-femoris-caput-longum-r",
+      "semitendinosus-r",
+      "semimembranosus-r",
+      "popliteus-r",
+      "gastrocnemius-r",
+      "soleus-r",
+      "plantaris-r",
+      "tibialis-posterior-r",
+      "flexor-digitorum-longus-r",
+      "flexor-hallucis-longus-r",
+      "abductor-hallucis-r",
+      "flexor-hallucis-brevis-r",
+      "flexor-digitorum-brevis-r",
+      "lumbricales-r",
+      "adductor-hallucis-r",
+      "quadratus-plantae-r",
+      "interossei-plantares-r",
+      "interossei-dorsales-r",
+      "abductor-digiti-minimi-r",
+      "flexor-digiti-minimi-brevis-r",
+      "opponens-digiti-minimi-r"
+     ]
+    },
+    {
+     "titel": "Über N. fibularis communis",
+     "ids": [
+      "biceps-femoris-caput-breve-r",
+      "fibularis-longus-r",
+      "fibularis-brevis-r",
+      "tibialis-anterior-r",
+      "extensor-hallucis-longus-r",
+      "extensor-digitorum-longus-r",
+      "fibularis-tertius-r",
+      "extensor-digitorum-brevis-r",
+      "extensor-hallucis-brevis-r"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-tibialis-r",
+      "n-fibularis-communis-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "ischiadicus",
+    "Nervus ischiadicus"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [
+    "adductor-magnus-r",
+    "biceps-femoris-caput-longum-r",
+    "semitendinosus-r",
+    "semimembranosus-r",
+    "popliteus-r",
+    "gastrocnemius-r",
+    "soleus-r",
+    "plantaris-r",
+    "tibialis-posterior-r",
+    "flexor-digitorum-longus-r",
+    "flexor-hallucis-longus-r",
+    "abductor-hallucis-r",
+    "flexor-hallucis-brevis-r",
+    "flexor-digitorum-brevis-r",
+    "lumbricales-r",
+    "adductor-hallucis-r",
+    "quadratus-plantae-r",
+    "interossei-plantares-r",
+    "interossei-dorsales-r",
+    "abductor-digiti-minimi-r",
+    "flexor-digiti-minimi-brevis-r",
+    "opponens-digiti-minimi-r",
+    "biceps-femoris-caput-breve-r",
+    "fibularis-longus-r",
+    "fibularis-brevis-r",
+    "tibialis-anterior-r",
+    "extensor-hallucis-longus-r",
+    "extensor-digitorum-longus-r",
+    "fibularis-tertius-r",
+    "extensor-digitorum-brevis-r",
+    "extensor-hallucis-brevis-r",
+    "quadratus-femoris-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-ischiadicus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. ischiadicus",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** L4–S3",
+    "**Verlauf:** Durch das **Foramen infrapiriforme**, unter dem Gluteus maximus nach unten"
+   ],
+   "mehr": [
+    "dickster Nerv des Körpers",
+    "Teilt sich meist an der Spitze der Kniekehle (die Höhe variiert)"
+   ],
+   "listen": [
+    {
+     "titel": "Über N. tibialis",
+     "ids": [
+      "adductor-magnus-l",
+      "biceps-femoris-caput-longum-l",
+      "semitendinosus-l",
+      "semimembranosus-l",
+      "popliteus-l",
+      "gastrocnemius-l",
+      "soleus-l",
+      "plantaris-l",
+      "tibialis-posterior-l",
+      "flexor-digitorum-longus-l",
+      "flexor-hallucis-longus-l",
+      "abductor-hallucis-l",
+      "flexor-hallucis-brevis-l",
+      "flexor-digitorum-brevis-l",
+      "lumbricales-l",
+      "adductor-hallucis-l",
+      "quadratus-plantae-l",
+      "interossei-plantares-l",
+      "interossei-dorsales-l",
+      "abductor-digiti-minimi-l",
+      "flexor-digiti-minimi-brevis-l",
+      "opponens-digiti-minimi-l"
+     ]
+    },
+    {
+     "titel": "Über N. fibularis communis",
+     "ids": [
+      "biceps-femoris-caput-breve-l",
+      "fibularis-longus-l",
+      "fibularis-brevis-l",
+      "tibialis-anterior-l",
+      "extensor-hallucis-longus-l",
+      "extensor-digitorum-longus-l",
+      "fibularis-tertius-l",
+      "extensor-digitorum-brevis-l",
+      "extensor-hallucis-brevis-l"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-tibialis-l",
+      "n-fibularis-communis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "ischiadicus",
+    "Nervus ischiadicus"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [
+    "adductor-magnus-l",
+    "biceps-femoris-caput-longum-l",
+    "semitendinosus-l",
+    "semimembranosus-l",
+    "popliteus-l",
+    "gastrocnemius-l",
+    "soleus-l",
+    "plantaris-l",
+    "tibialis-posterior-l",
+    "flexor-digitorum-longus-l",
+    "flexor-hallucis-longus-l",
+    "abductor-hallucis-l",
+    "flexor-hallucis-brevis-l",
+    "flexor-digitorum-brevis-l",
+    "lumbricales-l",
+    "adductor-hallucis-l",
+    "quadratus-plantae-l",
+    "interossei-plantares-l",
+    "interossei-dorsales-l",
+    "abductor-digiti-minimi-l",
+    "flexor-digiti-minimi-brevis-l",
+    "opponens-digiti-minimi-l",
+    "biceps-femoris-caput-breve-l",
+    "fibularis-longus-l",
+    "fibularis-brevis-l",
+    "tibialis-anterior-l",
+    "extensor-hallucis-longus-l",
+    "extensor-digitorum-longus-l",
+    "fibularis-tertius-l",
+    "extensor-digitorum-brevis-l",
+    "extensor-hallucis-brevis-l",
+    "quadratus-femoris-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-tibialis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. tibialis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** mittig durch die **Fossa poplitea**, unter dem Sehnenbogen des Soleus in die Tiefe",
+    "**Verlauf:** Hinter dem Malleolus medialis durch den **Tarsaltunnel**"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "adductor-magnus-r",
+      "biceps-femoris-caput-longum-r",
+      "semitendinosus-r",
+      "semimembranosus-r",
+      "popliteus-r",
+      "gastrocnemius-r",
+      "soleus-r",
+      "plantaris-r",
+      "tibialis-posterior-r",
+      "flexor-digitorum-longus-r",
+      "flexor-hallucis-longus-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Über N. plantaris medialis",
+     "ids": [
+      "abductor-hallucis-r",
+      "flexor-hallucis-brevis-r",
+      "flexor-digitorum-brevis-r",
+      "lumbricales-r"
+     ]
+    },
+    {
+     "titel": "Über N. plantaris lateralis",
+     "ids": [
+      "flexor-hallucis-brevis-r",
+      "adductor-hallucis-r",
+      "quadratus-plantae-r",
+      "lumbricales-r",
+      "interossei-plantares-r",
+      "interossei-dorsales-r",
+      "abductor-digiti-minimi-r",
+      "flexor-digiti-minimi-brevis-r",
+      "opponens-digiti-minimi-r"
+     ]
+    },
+    {
+     "titel": "Versorgt (oder)",
+     "ids": [
+      "quadratus-femoris-r"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-plantaris-medialis-r",
+      "n-plantaris-lateralis-r",
+      "n-suralis-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "tibialis",
+    "Nervus tibialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "adductor-magnus-r",
+    "biceps-femoris-caput-longum-r",
+    "semitendinosus-r",
+    "semimembranosus-r",
+    "popliteus-r",
+    "gastrocnemius-r",
+    "soleus-r",
+    "plantaris-r",
+    "tibialis-posterior-r",
+    "flexor-digitorum-longus-r",
+    "flexor-hallucis-longus-r"
+   ],
+   "gebiet_schwach": [
+    "abductor-hallucis-r",
+    "flexor-hallucis-brevis-r",
+    "flexor-digitorum-brevis-r",
+    "lumbricales-r",
+    "adductor-hallucis-r",
+    "quadratus-plantae-r",
+    "interossei-plantares-r",
+    "interossei-dorsales-r",
+    "abductor-digiti-minimi-r",
+    "flexor-digiti-minimi-brevis-r",
+    "opponens-digiti-minimi-r",
+    "quadratus-femoris-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-tibialis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. tibialis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** mittig durch die **Fossa poplitea**, unter dem Sehnenbogen des Soleus in die Tiefe",
+    "**Verlauf:** Hinter dem Malleolus medialis durch den **Tarsaltunnel**"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "adductor-magnus-l",
+      "biceps-femoris-caput-longum-l",
+      "semitendinosus-l",
+      "semimembranosus-l",
+      "popliteus-l",
+      "gastrocnemius-l",
+      "soleus-l",
+      "plantaris-l",
+      "tibialis-posterior-l",
+      "flexor-digitorum-longus-l",
+      "flexor-hallucis-longus-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Über N. plantaris medialis",
+     "ids": [
+      "abductor-hallucis-l",
+      "flexor-hallucis-brevis-l",
+      "flexor-digitorum-brevis-l",
+      "lumbricales-l"
+     ]
+    },
+    {
+     "titel": "Über N. plantaris lateralis",
+     "ids": [
+      "flexor-hallucis-brevis-l",
+      "adductor-hallucis-l",
+      "quadratus-plantae-l",
+      "lumbricales-l",
+      "interossei-plantares-l",
+      "interossei-dorsales-l",
+      "abductor-digiti-minimi-l",
+      "flexor-digiti-minimi-brevis-l",
+      "opponens-digiti-minimi-l"
+     ]
+    },
+    {
+     "titel": "Versorgt (oder)",
+     "ids": [
+      "quadratus-femoris-l"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-plantaris-medialis-l",
+      "n-plantaris-lateralis-l",
+      "n-suralis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "tibialis",
+    "Nervus tibialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "adductor-magnus-l",
+    "biceps-femoris-caput-longum-l",
+    "semitendinosus-l",
+    "semimembranosus-l",
+    "popliteus-l",
+    "gastrocnemius-l",
+    "soleus-l",
+    "plantaris-l",
+    "tibialis-posterior-l",
+    "flexor-digitorum-longus-l",
+    "flexor-hallucis-longus-l"
+   ],
+   "gebiet_schwach": [
+    "abductor-hallucis-l",
+    "flexor-hallucis-brevis-l",
+    "flexor-digitorum-brevis-l",
+    "lumbricales-l",
+    "adductor-hallucis-l",
+    "quadratus-plantae-l",
+    "interossei-plantares-l",
+    "interossei-dorsales-l",
+    "abductor-digiti-minimi-l",
+    "flexor-digiti-minimi-brevis-l",
+    "opponens-digiti-minimi-l",
+    "quadratus-femoris-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-plantaris-medialis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. plantaris medialis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "abductor-hallucis-r",
+      "flexor-hallucis-brevis-r",
+      "flexor-digitorum-brevis-r",
+      "lumbricales-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "plantaris medialis",
+    "Nervus plantaris medialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "abductor-hallucis-r",
+    "flexor-hallucis-brevis-r",
+    "flexor-digitorum-brevis-r",
+    "lumbricales-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-plantaris-medialis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. plantaris medialis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "abductor-hallucis-l",
+      "flexor-hallucis-brevis-l",
+      "flexor-digitorum-brevis-l",
+      "lumbricales-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "plantaris medialis",
+    "Nervus plantaris medialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "abductor-hallucis-l",
+    "flexor-hallucis-brevis-l",
+    "flexor-digitorum-brevis-l",
+    "lumbricales-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-plantaris-lateralis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. plantaris lateralis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "flexor-hallucis-brevis-r",
+      "adductor-hallucis-r",
+      "quadratus-plantae-r",
+      "lumbricales-r",
+      "interossei-plantares-r",
+      "interossei-dorsales-r",
+      "abductor-digiti-minimi-r",
+      "flexor-digiti-minimi-brevis-r",
+      "opponens-digiti-minimi-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "plantaris lateralis",
+    "Nervus plantaris lateralis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "flexor-hallucis-brevis-r",
+    "adductor-hallucis-r",
+    "quadratus-plantae-r",
+    "lumbricales-r",
+    "interossei-plantares-r",
+    "interossei-dorsales-r",
+    "abductor-digiti-minimi-r",
+    "flexor-digiti-minimi-brevis-r",
+    "opponens-digiti-minimi-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-plantaris-lateralis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. plantaris lateralis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "flexor-hallucis-brevis-l",
+      "adductor-hallucis-l",
+      "quadratus-plantae-l",
+      "lumbricales-l",
+      "interossei-plantares-l",
+      "interossei-dorsales-l",
+      "abductor-digiti-minimi-l",
+      "flexor-digiti-minimi-brevis-l",
+      "opponens-digiti-minimi-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "plantaris lateralis",
+    "Nervus plantaris lateralis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "flexor-hallucis-brevis-l",
+    "adductor-hallucis-l",
+    "quadratus-plantae-l",
+    "lumbricales-l",
+    "interossei-plantares-l",
+    "interossei-dorsales-l",
+    "abductor-digiti-minimi-l",
+    "flexor-digiti-minimi-brevis-l",
+    "opponens-digiti-minimi-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-fibularis-communis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. fibularis communis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** lateral an der Bizepssehne entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "biceps-femoris-caput-breve-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Über N. fibularis superficialis",
+     "ids": [
+      "fibularis-longus-r",
+      "fibularis-brevis-r"
+     ]
+    },
+    {
+     "titel": "Über N. fibularis profundus",
+     "ids": [
+      "tibialis-anterior-r",
+      "extensor-hallucis-longus-r",
+      "extensor-digitorum-longus-r",
+      "fibularis-tertius-r",
+      "extensor-digitorum-brevis-r",
+      "extensor-hallucis-brevis-r"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-fibularis-superficialis-r",
+      "n-fibularis-profundus-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "fibularis communis",
+    "Nervus fibularis communis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "biceps-femoris-caput-breve-r"
+   ],
+   "gebiet_schwach": [
+    "fibularis-longus-r",
+    "fibularis-brevis-r",
+    "tibialis-anterior-r",
+    "extensor-hallucis-longus-r",
+    "extensor-digitorum-longus-r",
+    "fibularis-tertius-r",
+    "extensor-digitorum-brevis-r",
+    "extensor-hallucis-brevis-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-fibularis-communis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. fibularis communis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** lateral an der Bizepssehne entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "biceps-femoris-caput-breve-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Über N. fibularis superficialis",
+     "ids": [
+      "fibularis-longus-l",
+      "fibularis-brevis-l"
+     ]
+    },
+    {
+     "titel": "Über N. fibularis profundus",
+     "ids": [
+      "tibialis-anterior-l",
+      "extensor-hallucis-longus-l",
+      "extensor-digitorum-longus-l",
+      "fibularis-tertius-l",
+      "extensor-digitorum-brevis-l",
+      "extensor-hallucis-brevis-l"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-fibularis-superficialis-l",
+      "n-fibularis-profundus-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "fibularis communis",
+    "Nervus fibularis communis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "biceps-femoris-caput-breve-l"
+   ],
+   "gebiet_schwach": [
+    "fibularis-longus-l",
+    "fibularis-brevis-l",
+    "tibialis-anterior-l",
+    "extensor-hallucis-longus-l",
+    "extensor-digitorum-longus-l",
+    "fibularis-tertius-l",
+    "extensor-digitorum-brevis-l",
+    "extensor-hallucis-brevis-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-fibularis-superficialis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. fibularis superficialis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Haut:** Haut des Fußrückens"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "fibularis-longus-r",
+      "fibularis-brevis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "fibularis superficialis",
+    "Nervus fibularis superficialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "fibularis-longus-r",
+    "fibularis-brevis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-fibularis-superficialis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. fibularis superficialis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Haut:** Haut des Fußrückens"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "fibularis-longus-l",
+      "fibularis-brevis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "fibularis superficialis",
+    "Nervus fibularis superficialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "fibularis-longus-l",
+    "fibularis-brevis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-fibularis-profundus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. fibularis profundus",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Haut:** Haut zwischen 1. und 2. Zehe"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "tibialis-anterior-r",
+      "extensor-hallucis-longus-r",
+      "extensor-digitorum-longus-r",
+      "fibularis-tertius-r",
+      "extensor-digitorum-brevis-r",
+      "extensor-hallucis-brevis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "fibularis profundus",
+    "Nervus fibularis profundus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "tibialis-anterior-r",
+    "extensor-hallucis-longus-r",
+    "extensor-digitorum-longus-r",
+    "fibularis-tertius-r",
+    "extensor-digitorum-brevis-r",
+    "extensor-hallucis-brevis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-fibularis-profundus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. fibularis profundus",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Haut:** Haut zwischen 1. und 2. Zehe"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "tibialis-anterior-l",
+      "extensor-hallucis-longus-l",
+      "extensor-digitorum-longus-l",
+      "fibularis-tertius-l",
+      "extensor-digitorum-brevis-l",
+      "extensor-hallucis-brevis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "fibularis profundus",
+    "Nervus fibularis profundus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "tibialis-anterior-l",
+    "extensor-hallucis-longus-l",
+    "extensor-digitorum-longus-l",
+    "fibularis-tertius-l",
+    "extensor-digitorum-brevis-l",
+    "extensor-hallucis-brevis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-suralis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. suralis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** aus Hautästen von N. tibialis und N. fibularis communis",
+    "**Verlauf:** Zieht mit der V. saphena parva hinter dem Malleolus lateralis",
+    "**Haut:** Haut am lateralen Fußrand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "suralis",
+    "Nervus suralis"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-suralis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. suralis",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** aus Hautästen von N. tibialis und N. fibularis communis",
+    "**Verlauf:** Zieht mit der V. saphena parva hinter dem Malleolus lateralis",
+    "**Haut:** Haut am lateralen Fußrand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "suralis",
+    "Nervus suralis"
+   ],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
   }
  ]
 }

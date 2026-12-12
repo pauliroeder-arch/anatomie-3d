@@ -70,7 +70,9 @@ def _eintrag(roh: Any) -> Nerv:
 
 
 def _links(name: str) -> str:
-    return name[:-2] + ".l" if name.endswith(".r") else name
+    """Name des linken Gegenstücks: `.r` → `.l`; ein rechter Name ohne Endung (in Z-Anatomy nur der
+    Common plantar digital branches of medial plantar nerve) bekommt `.l` angehängt."""
+    return name[:-2] + ".l" if name.endswith(".r") else name + ".l"
 
 
 def _zwillinge(n: Nerv) -> list[Nerv]:
