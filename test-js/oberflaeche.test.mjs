@@ -22,9 +22,9 @@ function ersatzDokument() {
   return { createElementNS: (_, tag) => knoten(tag), createElement: (tag) => knoten(tag) };
 }
 
-test("Ebenen: Knochen, Bänder, Muskeln in dieser Reihenfolge", async () => {
+test("Ebenen-Namen: Bänder heißen Bänder", async () => {
   const { EBENEN, EBENEN_NAMEN } = await import("../app/js/oberflaeche.js");
-  assert.deepEqual(EBENEN, ["knochen", "baender", "muskeln"]);
+  assert.ok(EBENEN.includes("baender"));
   assert.equal(EBENEN_NAMEN.baender, "Bänder");
 });
 
@@ -33,4 +33,13 @@ test("Ebenen-Symbol der Bänder: zwei parallele schräge Striche", async () => {
   const symbol = ebenenSymbol(ersatzDokument(), "baender");
   assert.equal(symbol.attribute["data-ebene"], "baender");
   assert.equal(symbol.kinder.filter((k) => k.tag === "path").length, 2);
+});
+
+test("Ebenen: Knochen, Bänder, Nerven, Muskeln; Symbol der Nerven verzweigt sich", async () => {
+  const { EBENEN, EBENEN_NAMEN, ebenenSymbol } = await import("../app/js/oberflaeche.js");
+  assert.deepEqual(EBENEN, ["knochen", "baender", "nerven", "muskeln"]);
+  assert.equal(EBENEN_NAMEN.nerven, "Nerven");
+  const symbol = ebenenSymbol(ersatzDokument(), "nerven");
+  assert.equal(symbol.attribute["data-ebene"], "nerven");
+  assert.ok(symbol.kinder.filter((k) => k.tag === "path").length >= 2, "eine Linie mit Abzweig");
 });
