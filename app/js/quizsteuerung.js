@@ -1,5 +1,6 @@
 // Quiz-Steuerung: verbindet Atlas, Oberfläche und Quiz-Logik: freies Üben und die Abfrage-Runde zu 10.
 import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
+import { schluessel } from "./pruefen.js";
 import { aktuelle, beantworte, fertig, neuerStapel, standText } from "./stapel.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
@@ -15,7 +16,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   const alleSchluessel = alle.map((eintrag) => eintrag.schluessel);
   let an = false;
   let aktuell = null;
+  // Schlüssel der Struktur, deren Frage im freien Üben gerade offen ist (noch nicht aufgelöst).
+  let offenFrei = null;
   let runde = false;
+  let startet = false; // Start wartet auf den Fortschritt
   let stapel = null;
   // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
   let lauf = 0;
@@ -51,6 +55,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   /** Ohne Quiz-Frage: Auswahl weg, Karte zu. */
   function zu() {
     aktuell = null;
+    offenFrei = null;
     ui.quizKarte.verberge();
     atlas.waehle(null, { karte: false });
   }
@@ -63,7 +68,19 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
     const zeichne = () => {
       const richtig = frageRichtig(wertungen);
-      const knoepfe = [{ text: "Karte zeigen", aktion: () => atlas.waehle(struktur.id, { fliegen: false }) }];
+      // In der Runde klappt „Karte zeigen“ die Karte in der Wertung auf (die Infokarte wäre eine Sackgasse).
+      const knoepfe = [
+        {
+          text: "Karte zeigen",
+          aktion: ({ karte } = {}) => {
+            if (fertigMit) {
+              if (karte) karte.open = true;
+              return;
+            }
+            atlas.waehle(struktur.id, { fliegen: false, quiz: true });
+          },
+        },
+      ];
       if (fertigMit) {
         knoepfe.push({
           text: "Weiter",
@@ -96,17 +113,25 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     const struktur = kontext.nachId.get(id);
     if (!struktur) {
       aktuell = null;
-      return atlas.waehle(id, { fliegen: false });
+      offenFrei = null;
+      return atlas.waehle(id, { fliegen: false, quiz: true });
     }
     if (!abfragbar(struktur)) {
       aktuell = null;
-      return atlas.waehle(id, { fliegen: false, zusatz: "Knorpel wird nicht abgefragt." });
+      offenFrei = null;
+      return atlas.waehle(id, { fliegen: false, zusatz: "Knorpel wird nicht abgefragt.", quiz: true });
     }
+    // Dieselbe Struktur noch einmal angetippt, solange ihre Frage offen ist: nichts tun (die Eingaben bleiben).
+    if (offenFrei === schluessel(struktur)) return;
     const fragenDaten = frage(struktur);
     aktuell = struktur.id;
+    offenFrei = schluessel(struktur);
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false });
     ui.quizKarte.zeigeFrage(fragenDaten, {
-      beiAufloesen: (antworten) => loeseAuf(struktur, fragenDaten, antworten),
+      beiAufloesen: (antworten) => {
+        offenFrei = null;
+        loeseAuf(struktur, fragenDaten, antworten);
+      },
       beiSchliessen: () => tipp(null),
     });
   }
@@ -117,6 +142,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     runde = false;
     stapel = null;
     aktuell = null;
+    offenFrei = null;
     ui.quizKarte.verberge();
     atlas.waehle(null, { karte: false });
   }
@@ -138,7 +164,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
       {
         beiNaechste: () => starteRunde(),
         beiBeenden: () => beendeRunde(),
-        beiVonVorn: () => {
+        beiVonVorn: async () => {
+          await fortschritt.bereit;
           fortschritt.vergiss(eintraege.map((e) => e.schluessel));
           return starteRunde();
         },
@@ -182,6 +209,14 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
 
   /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. */
   async function starteRunde() {
+    if (!an || startet) return;
+    // Erst den gespeicherten Fortschritt abwarten (höchstens das Zeitlimit): sonst würde Geschafftes noch einmal gefragt.
+    startet = true;
+    try {
+      await fortschritt.bereit;
+    } finally {
+      startet = false;
+    }
     if (!an) return;
     const eintraege = vorrat(strukturen, atlas.ebenenAn());
     if (!eintraege.length) return zeigeStand();
@@ -208,7 +243,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   }
 
   /** Alles Geschaffte vergessen (alle abfragbaren Strukturen aller Ebenen). */
-  function setzeZurueck() {
+  async function setzeZurueck() {
+    await fortschritt.bereit;
     fortschritt.vergiss(alleSchluessel);
     zeigeStand();
   }

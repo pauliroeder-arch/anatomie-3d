@@ -18,10 +18,9 @@
 
 ## Bekannte Grenzen
 
-- **Gruppennamen ohne Tippfehler-Toleranz:** „Quadricpes“ zählt nicht als „Quadriceps“; „doch richtig“ korrigiert das.
+- **Gruppennamen:** Tippfehler bis zur Namens-Grenze und „Quadriceps femoris“ zählen; stärkere Abweichungen korrigiert „doch richtig“.
 - **Seite je Frage zufällig:** Kommt eine Frage in der Runde wieder, kann sie auf der anderen Seite stehen (dieselbe Struktur).
-- **Start direkt nach dem Öffnen:** Wer eine Runde startet, bevor der gespeicherte Fortschritt geladen ist (höchstens 10 s), kann schon Geschafftes gefragt bekommen.
-- **„doch falsch“ in den ersten Sekunden:** Wird eine Antwort zurückgenommen, bevor der gespeicherte Stand geladen ist, kann der geladene Stand sie wieder als geschafft führen.
+- **Langsamer Speicher:** „Start“, „Von vorn“ und „Fortschritt zurücksetzen“ warten auf den gespeicherten Stand, höchstens 10 s; antwortet der Speicher bis dahin nicht, läuft das Quiz nur für diese Sitzung.
 
 ## Testläufe
 

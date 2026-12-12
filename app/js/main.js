@@ -38,8 +38,8 @@ atlas.setzeTippZiel = (ziel) => {
 
 /** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen).
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
- *  `zusatz` steht als Hinweis in der Karte. */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "" } = {}) => {
+ *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. */
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   gewaehlt = struktur?.id ?? null;
@@ -47,7 +47,8 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "" }
   const neu = nachAuswahl(isolierung, struktur);
   if (neu !== isolierung && atlas.viewer?.isoliere(neu.ids)) isolierung = neu;
   // Erst die Karte: auf dem Handy verkleinert sie das Modellfeld, und der Kameraflug soll das schon wissen.
-  if (karte) zeigeKarte(struktur, zusatz);
+  // Solange das Quiz an ist, öffnet nur das Quiz selbst (`quiz: true`) eine Infokarte: sie würde den Namen verraten.
+  if (karte && (!struktur || quiz || !atlas.quiz?.an())) zeigeKarte(struktur, zusatz);
   atlas.viewer?.waehle(struktur, { fliegen, schild });
   atlas.viewer?.zeigeMarker(marker(struktur));
   // Ein Muskel, Band oder Knorpel bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
@@ -131,7 +132,7 @@ ui.verbindeEbenen({
 
 // Neue Version im offenen Fenster: Auswahl und Kamera gehen als Zustand mit und kommen beim Neustart zurück.
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ auswahl: gewaehlt, kamera: atlas.viewer?.kameraZustand() ?? null }));
+hot?.snapshot?.(() => ({ auswahl: atlas.quiz?.an() ? null : gewaehlt, kamera: atlas.viewer?.kameraZustand() ?? null }));
 const zustand = new Promise((weiter) => {
   if (typeof hot?.ready === "function") hot.ready((daten) => weiter(daten ?? {}));
   else weiter(hot?.data ?? {});
@@ -198,10 +199,17 @@ async function ladeInhalte() {
       zuruecksetzen: () => atlas.quiz.setzeZurueck(),
     });
     if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt));
+    quizFreigeben();
   } catch (fehler) {
     console.error("Inhalte nicht geladen:", fehler);
     ui.zeigeHinweis("Die Inhalte konnten nicht geladen werden.");
   }
+}
+
+/** Der Schalter „Quiz“ wird erst frei, wenn Inhalte und 3D-Ansicht da sind: sonst öffnete der fertige Viewer
+ *  mitten in einer Frage die Karte mit dem Namen. */
+function quizFreigeben() {
+  if (atlas.quiz && atlas.viewer) ui.gibQuizFrei();
 }
 
 function aeussereEbene() {
@@ -239,7 +247,9 @@ async function ladeAnsicht() {
     });
     atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
     ui.modellFertig();
-    if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt)); // jetzt mit dem Knopf „Isolieren“
+    // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
+    if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
+    quizFreigeben();
   } catch (fehler) {
     ui.zeigeFehler(fehler);
   }

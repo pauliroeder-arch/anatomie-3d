@@ -87,15 +87,18 @@ export function baueOberflaeche(dokument) {
       schliesseKarte = rueckrufe.beiSchliessen;
       zeigeKarte(karte, modell, rueckrufe);
     },
-    /** schalter(an) für den Schalter „Quiz“; er ist erst bedienbar, wenn die Inhalte da sind. starte(), beende() und
+    /** schalter(an) für den Schalter „Quiz“; er bleibt gesperrt bis `gibQuizFrei()`. starte(), beende() und
      *  zuruecksetzen() gehören den Knöpfen der Quiz-Leiste; „Fortschritt zurücksetzen“ fragt vorher inline nach. */
     verbindeQuiz({ schalter, starte, beende, zuruecksetzen }) {
       const knopf = element("quiz-an");
-      knopf.disabled = false;
       knopf.addEventListener("change", () => schalter(knopf.checked));
       element("quiz-start").addEventListener("click", () => starte?.());
       element("quiz-ende").addEventListener("click", () => beende?.());
       rueckfrageZurueck = mitRueckfrage(element("quiz-zuruecksetzen"), "Wirklich zurücksetzen?", () => zuruecksetzen?.());
+    },
+    /** Schalter „Quiz“ bedienbar machen (Inhalte und 3D-Ansicht sind da). */
+    gibQuizFrei() {
+      element("quiz-an").disabled = false;
     },
     /** Quiz an: Suche (geleert, ohne Vorschläge) weicht der Quiz-Leiste; aus: umgekehrt. */
     setzeQuiz(an) {

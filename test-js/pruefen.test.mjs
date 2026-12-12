@@ -80,3 +80,10 @@ test("pruefeMuskeln: Muskeln an Knochenpunkten", () => {
   assert.ok(pruefeMuskeln("Quadriceps, Sartorius", QUADRICEPS, namen).fremd.includes("Sartorius"));
   assert.equal(pruefeMuskeln("Quadriceps", ["muskel:M. rectus femoris"], namen).richtig, false);
 });
+
+test("pruefeMuskeln: Gruppenname mit Vorsatz, „femoris“ und Tippfehler", () => {
+  for (const antwort of ["M. quadriceps femoris", "Quadriceps femoris", "Quadrizeps"]) {
+    assert.equal(pruefeMuskeln(antwort, QUADRICEPS, namen).richtig, true, antwort);
+  }
+  assert.equal(pruefeMuskeln("Quadriceps femoris", ["muskel:M. rectus femoris"], namen).richtig, false);
+});
