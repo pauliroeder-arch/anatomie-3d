@@ -9,6 +9,7 @@
     "modell-muskeln": "gltfpack -i build/muskeln.glb -o app/models/muskeln.glb -kn -km -si 0.4 -cc",
     "modell-baender": "gltfpack -i build/baender.glb -o app/models/baender.glb -kn -km -si 0.5 -cc",
     "modell-knorpel": "gltfpack -i build/knorpel.glb -o app/models/knorpel.glb -kn -km -cc",
+    "modell-nerven": "gltfpack -i build/nerven.glb -o app/models/nerven.glb -kn -km -cc",
     "importmap": "node scripts/importmap.mjs",
     "einzeldatei": "node scripts/einzeldatei.mjs",
     "test": "node --test \"test-js/*.test.mjs\"",

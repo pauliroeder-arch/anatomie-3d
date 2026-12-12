@@ -1,4 +1,6 @@
 import numpy as np
+from pathlib import Path
+import trimesh
 import pytest
 
 from pipeline.build_nerven import nervengeometrie, roehre
@@ -27,3 +29,64 @@ def test_ischiadicus_dicke(blend):
     radien = np.concatenate([r for _, r in teile])
     assert radien.max() == pytest.approx(0.006, abs=1e-4)
     assert all(np.all(np.isfinite(l)) for l, _ in teile)
+
+
+GLB = Path(__file__).resolve().parents[1] / "app" / "models" / "nerven.glb"
+BAU = Path(__file__).resolve().parents[1] / "build" / "nerven.glb"
+BERICHT = Path(__file__).resolve().parents[1] / "build" / "nerven_bericht.json"
+
+
+def _knoten():
+    if not BAU.exists():
+        pytest.skip("build/nerven.glb fehlt (pipeline/build_nerven.py)")
+    szene = trimesh.load(BAU, force="scene")
+    netze = {}
+    for knoten in szene.graph.nodes_geometry:
+        t, g = szene.graph[knoten]
+        n = szene.geometry[g].copy()
+        n.apply_transform(t)
+        netze[knoten] = np.asarray(n.vertices)
+    return netze
+
+
+def _erwartet():
+    from pipeline.nerven import lade_nerven
+
+    return {n.id for n in lade_nerven(Path(__file__).resolve().parents[1] / "content" / "nerven.toml") if n.zanatomy}
+
+
+def test_ausgeliefertes_modell():
+    from tests.test_baendermodell import _gltf_json
+
+    assert GLB.stat().st_size <= 0.5 * 1024 * 1024
+    namen = {n["name"] for n in _gltf_json(GLB)["nodes"] if "name" in n and not n["name"].endswith("__konstruiert")}
+    assert len(_erwartet()) == 30 and namen == _erwartet()
+
+
+def test_links_ist_spiegelbild():
+    k = _knoten()
+    for kennung in _erwartet():
+        if not kennung.endswith("-r"):
+            continue
+        r, l = k[kennung], k[kennung[:-2] + "-l"]
+        g = r * [-1, 1, 1]
+        for f in (np.min, np.max, np.mean):
+            assert np.allclose(f(l, axis=0), f(g, axis=0), atol=0.002), kennung
+
+
+def test_lage():
+    k = _knoten()
+    tib, fib = k["n-tibialis-r"], k["n-fibularis-communis-r"]
+    assert fib[:, 0].min() < tib[:, 0].mean()  # rechts liegt lateral bei −x
+    assert k["n-femoralis-r"][:, 2].mean() > k["n-ischiadicus-r"][:, 2].mean()  # vorne = +z
+    assert k["n-plantaris-medialis-r"][:, 1].min() < 0.05
+
+
+def test_im_knochen_liste():
+    import json
+
+    if not BERICHT.exists():
+        pytest.skip("build/nerven_bericht.json fehlt")
+    bericht = json.loads(BERICHT.read_text(encoding="utf-8"))
+    assert isinstance(bericht["im_knochen"], list)
+    assert all(f["tiefe_mm"] > 1 for f in bericht["im_knochen"])

@@ -27,6 +27,7 @@ if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket lieg
 
 from pipeline.blendfile import BlendFile, kurvenpunkte  # noqa: E402
 from pipeline.build_knochen import schreibe_glb  # noqa: E402
+from pipeline.knorpelform import _naechster, innen  # noqa: E402
 from pipeline.zanatomy import APP_AUS_BLENDER  # noqa: E402
 
 RINGE = 8  # Punkte je Querschnitt
@@ -103,18 +104,23 @@ def nervengeometrie(bf: BlendFile, name: str, aufloesung: int = AUFLOESUNG) -> l
 
 
 def im_knochen(mittellinie: np.ndarray, knochen: dict[str, trimesh.Trimesh], grenze: float = IM_KNOCHEN) -> list[dict]:
-    """Punkte der Mittellinie, die mehr als `grenze` in einem Knochen liegen, je Knochen der tiefste."""
+    """Punkte der Mittellinie, die mehr als `grenze` in einem Knochen liegen (Strahlparität, Tiefe = Abstand zum
+    nächsten Knochenpunkt), je Knochen der tiefste."""
     funde = []
     for kennung, netz in knochen.items():
         unten, oben = netz.bounds
-        nah = np.all((mittellinie > unten - 0.01) & (mittellinie < oben + 0.01), axis=1)
+        nah = np.all((mittellinie > unten - 0.002) & (mittellinie < oben + 0.002), axis=1)
         if not nah.any():
             continue
         kandidaten = mittellinie[nah]
-        tiefe = trimesh.proximity.signed_distance(netz, kandidaten)  # positiv = innen
+        drin = innen(kandidaten, (np.asarray(netz.vertices), np.asarray(netz.faces)))
+        if not drin.any():
+            continue
+        punkte = kandidaten[drin]
+        tiefe = _naechster(punkte, np.asarray(netz.vertices))
         if tiefe.max() > grenze:
             k = int(np.argmax(tiefe))
-            funde.append({"knochen": kennung, "tiefe_mm": round(float(tiefe[k]) * 1000, 1), "punkt": kandidaten[k].round(4).tolist()})
+            funde.append({"knochen": kennung, "tiefe_mm": round(float(tiefe[k]) * 1000, 1), "punkt": punkte[k].round(4).tolist()})
     return funde
 
 
@@ -139,6 +145,8 @@ def baue_nerven(bf: BlendFile, nerven: list, knochen: dict[str, trimesh.Trimesh]
         punkte, dreiecke, versatz, laenge, anzahl = [], [], 0, 0.0, 0
         for name in nerv.zanatomy:
             for linie, radien in nervengeometrie(bf, name):
+                if len(np.unique(linie.round(7), axis=0)) < 2:  # Teil aus einem einzigen Punkt: keine Röhre
+                    continue
                 p, d = roehre(linie, radien)
                 punkte.append(p)
                 dreiecke.append(d + versatz)
