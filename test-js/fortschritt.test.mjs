@@ -130,7 +130,7 @@ test("späte Antwort nach dem Zeitlimit: erst nur-sitzung, dann gespeichert mit 
   await f.bereit;
   assert.equal(f.status(), "nur-sitzung");
   f.merke("neu"); // schon Antworten gegeben, bevor der Speicher antwortet
-  await warte(60);
+  await warte(180); // lesen (50), erneut lesen vor dem set (50), schreiben
   assert.equal(f.status(), "gespeichert");
   assert.equal(f.hat("alt"), true);
   assert.equal(f.hat("neu"), true);
@@ -155,4 +155,48 @@ test("get lehnt ab: nur-sitzung", async () => {
   const f = erstelleFortschritt({ claude });
   await f.bereit;
   assert.equal(f.status(), "nur-sitzung");
+});
+
+test("zwei Geräte: A geladen, B merkt 10, A merkt 1 → gespeichert 11", async () => {
+  const e = ersatz({ gespeichert: { version: 1, geschafft: [] } });
+  const a = erstelleFortschritt({ claude: e.claude, seite: null });
+  await a.bereit;
+  const b = erstelleFortschritt({ claude: e.claude, seite: null });
+  await b.bereit;
+  for (let i = 0; i < 10; i++) b.merke(`k${i}`);
+  await warte(20);
+  a.merke("neu");
+  await warte(20);
+  assert.equal(e.protokoll.at(-1).geschafft.length, 11);
+  assert.equal(a.hat("k3"), true);
+});
+
+test("Vergessenes bleibt weg, auch wenn der gelesene Stand es noch hat", async () => {
+  const e = ersatz({ gespeichert: { version: 1, geschafft: ["x", "y"] } });
+  const a = erstelleFortschritt({ claude: e.claude, seite: null });
+  await a.bereit;
+  a.vergiss(["x"]);
+  await warte(20);
+  assert.deepEqual(e.protokoll.at(-1).geschafft, ["y"]);
+  // Ein anderes Gerät schreibt x wieder; A vergisst y: x darf (von dort) bleiben, y nicht.
+  e.daten.set("data/users/u1/quiz", { version: 1, geschafft: ["x", "y"] });
+  a.vergiss(["y"]);
+  await warte(20);
+  assert.deepEqual(e.protokoll.at(-1).geschafft.sort(), ["x"]);
+});
+
+test("Sichtbar werden: Stand neu laden und melden", async () => {
+  const e = ersatz({ gespeichert: { version: 1, geschafft: [] } });
+  const ziel = new EventTarget();
+  ziel.visibilityState = "visible";
+  const a = erstelleFortschritt({ claude: e.claude, seite: ziel });
+  await a.bereit;
+  let gemeldet = 0;
+  a.beiAenderung(() => gemeldet++);
+  e.daten.set("data/users/u1/quiz", { version: 1, geschafft: ["z"] });
+  ziel.dispatchEvent(new Event("visibilitychange"));
+  await warte(20);
+  assert.equal(a.hat("z"), true);
+  assert.equal(gemeldet, 1);
+  assert.equal(e.z.maximal <= 1, true);
 });
