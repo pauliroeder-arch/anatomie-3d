@@ -178,3 +178,10 @@ test("Nerven: mit und ohne Vorsatz N., Nn., Nervus; Muskeln behalten den Vorrang
     assert.ok(suche(nerv, q).some((t) => t.id === "n-gluteus-x-r"), q);
   }
 });
+
+test("Nerven: mit Vorsatz „N.“ steht der Nerv vor gleich guten Treffern anderer Typen, ohne bleibt der Muskel", () => {
+  for (const q of ["N. fibularis", "Nn. fibularis", "Nervus fibularis"]) assert.equal(suche(ECHT, q)[0].typ, "nerv", q);
+  assert.equal(suche(ECHT, "N. plantaris")[0].typ, "nerv");
+  assert.equal(suche(ECHT, "fibularis brevis")[0].typ, "muskel");
+  assert.equal(suche(ECHT, "M. plantaris")[0].id, "plantaris-r");
+});
