@@ -86,6 +86,6 @@ test("werte: Selbstprüfung ohne Antwort ist falsch", () => {
 test("vorrat: Nerven werden nicht abgefragt, auch wenn ihre Ebene an ist", () => {
   assert.equal(abfragbar({ typ: "nerv" }), false);
   assert.equal(vorrat(strukturen, { knochen: false, baender: false, muskeln: false, nerven: true }).length, 0);
-  const mit = vorrat(strukturen, { knochen: true, baender: true, muskeln: true, nerven: true });
-  assert.equal(mit.length, 227);
+  const an = { knochen: true, baender: true, muskeln: true };
+  assert.equal(vorrat(strukturen, { ...an, nerven: true }).length, vorrat(strukturen, { ...an, nerven: false }).length);
 });

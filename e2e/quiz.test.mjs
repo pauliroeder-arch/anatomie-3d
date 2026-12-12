@@ -201,11 +201,20 @@ test("Nerv antippen: Infokarte mit Hinweis, kein Leck, der Stand zählt keine Ne
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
   await quizAn(seite);
-  const standVorher = await seite.locator("#quiz-stand").innerText().catch(() => "");
-  await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
+  // M aus „… von M geschafft“; wartet, bis der Stand da ist (kein Verschlucken von Fehlern).
+  const gesamt = async () => {
+    await seite.waitForFunction(() => /von \d+ geschafft/.test(document.getElementById("quiz-stand").textContent));
+    return Number((await seite.locator("#quiz-stand").innerText()).match(/von (\d+) geschafft/)[1]);
+  };
+  const ebene = (name, an) => seite.evaluate(([n, a]) => window.__atlas.zeigeEbene(n, a), [name, an]);
+  await ebene("muskeln", true); // Gegenprobe: eine Abfrage-Ebene ändert M
+  const mitMuskeln = await gesamt();
+  await ebene("muskeln", false);
+  const ohneMuskeln = await gesamt();
+  assert.ok(mitMuskeln > ohneMuskeln, "der Stand reagiert auf Ebenen");
+  await ebene("nerven", true);
   await seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-femoralis-r"));
-  const standNachher = await seite.locator("#quiz-stand").innerText().catch(() => "");
-  assert.equal(standNachher, standVorher, "Nerven zählen im Stand nicht mit");
+  assert.equal(await gesamt(), ohneMuskeln, "Nerven zählen im Stand nicht mit");
   await tippe(seite, "n-femoralis-r");
   await seite.locator("#karte h2").waitFor({ state: "visible" });
   assert.equal(await seite.locator("#karte h2").innerText(), "N. femoralis");
