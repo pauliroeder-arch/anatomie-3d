@@ -24,8 +24,8 @@
 
 ## Testläufe
 
-- `npm test`: 95 bestanden, 0 fehlgeschlagen (darunter `einzeldatei.test.mjs`: Seite 3 362 901 Bytes, Grenze 6 302 014).
-- `npm run e2e`: 82 bestanden, 0 fehlgeschlagen (20 davon in `e2e/quiz.test.mjs`).
+- `npm test`: 99 bestanden, 0 fehlgeschlagen (darunter `einzeldatei.test.mjs`: Seite 3 365 704 Bytes, Grenze 6 302 014).
+- `npm run e2e`: 85 bestanden, 0 fehlgeschlagen.
 - `.venv/bin/pytest -o addopts="" -q`: 244 bestanden.
 
 ## Auf dem iPad und iPhone prüfen
