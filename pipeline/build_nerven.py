@@ -28,6 +28,13 @@ if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket lieg
 from pipeline.blendfile import BlendFile, kurvenpunkte  # noqa: E402
 from pipeline.build_knochen import schreibe_glb  # noqa: E402
 from pipeline.knorpelform import _naechster, innen  # noqa: E402
+from pipeline.nervenaeste import (  # noqa: E402
+    RADIUS_AST,
+    RADIUS_GLUTEUS_INFERIOR,
+    gluteus_inferior,
+    infrapiriform,
+    muskelaeste,
+)
 from pipeline.zanatomy import APP_AUS_BLENDER  # noqa: E402
 
 RINGE = 8  # Punkte je Querschnitt
@@ -164,6 +171,52 @@ def baue_nerven(bf: BlendFile, nerven: list, knochen: dict[str, trimesh.Trimesh]
     return teile, {"nerven": bericht, "im_knochen": funde}
 
 
+def lade_netze(pfad: str | Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """(Punkte, Dreiecke) je Knoten eines unverpackten glb (App-Koordinaten)."""
+    return {k: (np.asarray(n.vertices), np.asarray(n.faces)) for k, n in lade_knochennetze(pfad).items()}
+
+
+def konstrukte(bf: BlendFile, nerven: list, muskeln: list, muskelnetze: dict, knochen: dict) -> tuple[list, dict]:
+    """Knoten `<id>__konstruiert` (N. gluteus inferior, Muskeläste) und ihr Bericht."""
+    from pipeline.nerven import versorgung
+
+    linien = {}
+    for nerv in nerven:
+        stuecke = [linie for name in nerv.zanatomy for linie, _ in nervengeometrie(bf, name)]
+        if stuecke:
+            linien[nerv.id] = np.vstack(stuecke)
+    geometrie: dict[str, list[tuple[np.ndarray, np.ndarray]]] = {}
+    startpunkte, bericht = {}, {}
+    for seite in ("r", "l"):
+        ischiadicus = linien[f"n-ischiadicus-{seite}"]
+        piriformis = muskelnetze[f"piriformis-{seite}"][0]
+        startpunkte[f"plexus-sacralis-{seite}"] = infrapiriform(ischiadicus, piriformis)
+        linie = gluteus_inferior(ischiadicus, piriformis, muskelnetze[f"gluteus-maximus-{seite}"][0])
+        linien[f"n-gluteus-inferior-{seite}"] = linie
+        geometrie.setdefault(f"n-gluteus-inferior-{seite}", []).append(
+            roehre(linie, np.full(len(linie), RADIUS_GLUTEUS_INFERIOR))
+        )
+    aeste, verworfen = muskelaeste(
+        versorgung(nerven, muskeln), linien, {k: v[0] for k, v in muskelnetze.items()}, knochen, startpunkte
+    )
+    for nerv, muskel, strecke in aeste:
+        geometrie.setdefault(nerv, []).append(roehre(strecke, np.full(2, RADIUS_AST), ringe=6))
+        bericht.setdefault(nerv, {"aeste": [], "verworfen": []})["aeste"].append(muskel)
+    for v in verworfen:
+        bericht.setdefault(v["nerv"], {"aeste": [], "verworfen": []})["verworfen"].append(
+            {k: w for k, w in v.items() if k != "nerv"}
+        )
+    teile = []
+    for nerv, stuecke in geometrie.items():
+        punkte, dreiecke, versatz = [], [], 0
+        for p, d in stuecke:
+            punkte.append(p)
+            dreiecke.append(d + versatz)
+            versatz += len(p)
+        teile.append((f"{nerv}__konstruiert", np.concatenate(punkte), np.concatenate(dreiecke).astype(np.int32)))
+    return teile, bericht
+
+
 def main(argv: list[str] | None = None) -> int:
     from pipeline.nerven import lade_nerven
 
@@ -171,16 +224,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--blend", default=str(WURZEL / "daten" / "Startup.blend"))
     parser.add_argument("--inhalte", default=str(WURZEL / "content" / "nerven.toml"))
     parser.add_argument("--knochen", default=str(WURZEL / "build" / "knochen.glb"))
+    parser.add_argument("--muskeln", default=str(WURZEL / "content" / "muskeln.toml"))
+    parser.add_argument("--muskelmodell", default=str(WURZEL / "build" / "muskeln.glb"))
     parser.add_argument("--aus", default=str(WURZEL / "build"))
     args = parser.parse_args(argv)
 
+    from pipeline.muskeln import lade_muskeln
+
     knochen = lade_knochennetze(args.knochen) if Path(args.knochen).exists() else {}
-    teile, bericht = baue_nerven(BlendFile(args.blend), lade_nerven(args.inhalte), knochen)
+    bf, nerven = BlendFile(args.blend), lade_nerven(args.inhalte)
+    teile, bericht = baue_nerven(bf, nerven, knochen)
+    if Path(args.muskelmodell).exists():
+        extra, bericht["konstruiert"] = konstrukte(
+            bf, nerven, lade_muskeln(args.muskeln), lade_netze(args.muskelmodell),
+            {k: (np.asarray(n.vertices), np.asarray(n.faces)) for k, n in knochen.items()},
+        )
+        teile += extra
     aus = Path(args.aus)
     schreibe_glb(teile, aus / "nerven.glb")
     (aus / "nerven_bericht.json").write_text(json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     summe = sum(b["dreiecke"] for b in bericht["nerven"].values())
-    print(f"{aus / 'nerven.glb'}: {len(teile)} Nerven, {summe} Dreiecke, {len(bericht['im_knochen'])} Stellen im Knochen")
+    print(f"{aus / 'nerven.glb'}: {len(teile)} Knoten, {summe} Dreiecke, {len(bericht['im_knochen'])} Stellen im Knochen")
     return 0
 
 
