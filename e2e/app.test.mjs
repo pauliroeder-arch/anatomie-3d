@@ -1458,11 +1458,25 @@ test("Nerven: unter den Muskeln scheint der Nerv durch und gewinnt den Tipp", { 
   await ebenenAn(seite, "Muskeln");
   await nervenSchalter(seite).check();
   await geladen(seite, "n-ischiadicus-r");
-  // Von hinten auf die Oberschenkelrückseite: vor dem Nerv liegen die ischiokruralen Muskeln.
-  const p = await blickAufNerv(seite, "n-ischiadicus-r", [0, 0, -1]);
-  const treffer = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y).map((h) => h.id), p);
-  assert.equal(treffer[0], "n-ischiadicus-r", `Strahl: ${treffer}`);
-  assert.ok(treffer.length > 1 && treffer.some((id) => id !== "n-ischiadicus-r"), "ein Muskel liegt davor");
+  // Von hinten: Vor dem Nerv liegt ein Muskel, höchstens 2 cm davor. Eine solche Stelle am Nerv suchen.
+  await blickAufNerv(seite, "n-ischiadicus-r", [0, 0, -1]);
+  const p = await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    const netz = viewer.objekte.get("n-ischiadicus-r");
+    const lage = netz.geometry.getAttribute("position");
+    const Vektor = viewer.kamera.position.constructor;
+    for (let i = 0; i < lage.count; i += 2) {
+      const s = viewer.bildschirmPosition(netz.localToWorld(new Vektor().fromBufferAttribute(lage, i)));
+      if (!s.sichtbar) continue;
+      const treffer = viewer.strahl(s.x, s.y);
+      const nerv = treffer.find((h) => h.id === "n-ischiadicus-r");
+      const davor = treffer.some((h) => h.id !== "n-ischiadicus-r" && h.abstand < nerv?.abstand);
+      if (treffer[0].id === "n-ischiadicus-r" && davor) return { x: s.x, y: s.y, treffer: treffer.map((h) => h.id) };
+    }
+    return null;
+  });
+  assert.ok(p, "eine Stelle, an der ein Muskel (höchstens 2 cm) vor dem Nerv liegt");
+  assert.ok(p.treffer.length > 1);
   await seite.mouse.click(p.x, p.y);
   assert.equal(await auswahl(seite), "n-ischiadicus-r");
   // Durchschein: die Kopie ohne Tiefentest ist an, Deckkraft 0,35
@@ -1514,4 +1528,17 @@ test("Nerven: Isolieren zeigt den Nerv mit seinen Muskeln und Nerven schalten oh
   assert.ok(!sichtbar.includes("femur-r"));
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("gluteus-medius-r").visible), true);
   assert.deepEqual(konsolenfehler, []);
+});
+
+test("Nerven: ein Nerv weit hinter dem ersten Treffer (Gegenseite des Beins) gewinnt den Tipp nicht", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await ebenenAn(seite, "Muskeln");
+  await nervenSchalter(seite).check();
+  await geladen(seite, "n-ischiadicus-r");
+  // Von vorn auf die Rückseite des Oberschenkels: Muskeln und Femur liegen weit vor dem Nerv.
+  const p = await blickAufNerv(seite, "n-ischiadicus-r", [0, 0, 1]);
+  const treffer = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y).map((h) => h.id), p);
+  assert.ok(treffer.includes("n-ischiadicus-r"), "der Strahl trifft den Nerv irgendwo");
+  assert.notEqual(treffer[0], "n-ischiadicus-r", `Strahl: ${treffer}`);
 });

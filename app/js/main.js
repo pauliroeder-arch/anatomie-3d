@@ -251,11 +251,9 @@ async function ladeAnsicht() {
       beiFortschritt: ui.zeigeFortschritt,
       beiFehler: ui.zeigeFehler,
     });
-    // Der konstruierte Teil eines Nervs (`<id>__konstruiert`) wählt den Nerv.
-    atlas.viewer.beiTipp((roh) => {
-      const id = roh?.replace(/__konstruiert$/, "") ?? roh;
-      return tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false });
-    });
+    // Der konstruierte Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
+    atlas.viewer.nervVorrang = () => !atlas.quiz?.an();
+    atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
     ui.modellFertig();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));

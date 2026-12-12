@@ -223,6 +223,30 @@ test("Nerv antippen: Infokarte mit Hinweis, kein Leck, der Stand zählt keine Ne
   sauber(geoeffnet);
 });
 
+test("Quiz an, Nerven und Muskeln an: Tipp auf den durchscheinenden Nerv fragt den Muskel, keine Nervenkarte", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffne(t);
+  const { seite } = geoeffnet;
+  await seite.evaluate(() => Promise.all([window.__atlas.zeigeEbene("muskeln", true), window.__atlas.zeigeEbene("nerven", true)]));
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-ischiadicus-r") && window.__atlas.viewer.objekte.has("gluteus-maximus-r"));
+  await quizAn(seite);
+  // Kamera von hinten auf den Nerv; seine Bildschirmposition aus der Mitte des Netzes
+  const p = await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    const netz = viewer.objekte.get("n-ischiadicus-r");
+    const lage = netz.geometry.getAttribute("position");
+    const Vektor = viewer.kamera.position.constructor;
+    const welt = netz.localToWorld(new Vektor().fromBufferAttribute(lage, lage.count >> 1));
+    viewer.setzeKameraZustand({ position: [welt.x, welt.y, welt.z - 0.5], ziel: welt.toArray() });
+    const bild = viewer.bildschirmPosition(welt);
+    return { x: bild.x, y: bild.y, erster: viewer.strahl(bild.x, bild.y).map((h) => h.id) };
+  });
+  assert.equal(p.erster[0] !== "n-ischiadicus-r", true, `im Quiz kein Nerv-Vorrang, Strahl: ${p.erster}`);
+  await seite.mouse.click(p.x, p.y);
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+  assert.doesNotMatch(await seite.locator("#karte").innerText(), /ischiadicus|Nerven werden noch nicht/, "keine Nervenkarte");
+  sauber(geoeffnet);
+});
+
 test("Quiz aus: Suche zurück, Klick öffnet die Infokarte", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
