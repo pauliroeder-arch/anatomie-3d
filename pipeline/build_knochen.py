@@ -2,7 +2,7 @@
 
     .venv/bin/python -I pipeline/build_knochen.py --blend daten/Startup.blend --inhalte content/knochen.toml --aus build/
 
-Danach `npm run modell`: gltfpack quantisiert (ohne Kompression) und vereinfacht leicht nach app/models/knochen.glb.
+Danach `npm run modell`: gltfpack quantisiert, vereinfacht leicht und packt mit meshopt nach app/models/knochen.glb.
 Die linken Knochen, Teile und Punkte sind Zwillinge der rechten (pipeline/zwillinge.py); ihre Anker sind die
 gespiegelten Anker der rechten.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.

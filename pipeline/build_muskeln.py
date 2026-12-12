@@ -9,7 +9,7 @@ Nennt ein Eintrag `ueber` (z. B. die Patella beim M. rectus femoris), wird das N
 (`geometrie.ueber_legen`): als dünne Platte 1 mm vor seiner Vorderfläche, mit glattem Übergang ins übrige Netz.
 Die Normalen der dabei verschobenen Punkte werden nach Fläche gewichtet (`geometrie.punktnormalen`).
 Anders als die Knochen ungeglättet: Die Muskelnetze sind fein genug, und das Budget der Seite ist knapp.
-Danach `npm run modell-muskeln`: gltfpack quantisiert und vereinfacht nach app/models/muskeln.glb.
+Danach `npm run modell-muskeln`: gltfpack quantisiert, vereinfacht und packt (meshopt) nach app/models/muskeln.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
 

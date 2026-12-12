@@ -50,6 +50,10 @@ Was Claude beim Bauen von Stufe 5a (Bandebene und Gelenkknorpel) selbst entschie
 - **Der Bericht nennt je Paar die Knochen und die Kappen** — die Modelltests teilen damit das Netz — kostet nichts.
 - **Eigener Innen-Test (Strahl-Parität)** für „kein Knorpel im Nachbarn“ — kostet nichts, eigener Test.
 
+## Nachtrag: iOS
+
+- **Modelle mit meshopt gepackt (`gltfpack -cc`), Seite 3,2 statt 9,0 MiB** — in der Claude-App auf iOS vor 26.2 kam mit 9,0 MiB „This browser isn't supported“, die Version mit 6,0 MiB lief. Der Viewer lässt dort nur Seiten zu, die claude.ai ohne Anmelde-Cookie ausliefert („page ticket alone“); welche das sind, entscheidet der Server, die Grenze liegt zwischen 6,0 und 9,0 MiB. Ein Test hält die Seite bei höchstens 6,0 MiB. Im Browser verglichen: alle 423 889 Punkte an derselben Stelle, alle 322 Netze vollständig — kostet, falls falsch: ein Decoder mehr vom CDN (three.js).
+
 ## Task 5: Bandebene in der App
 
 - **Der Titel „Durchsichtigkeit: Bänder“ wird im Browser-Test geprüft**, nicht als Einheitstest — er braucht die Seite — kostet nichts.

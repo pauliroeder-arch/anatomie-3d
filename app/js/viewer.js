@@ -6,13 +6,18 @@ import { EIGENES_NETZ } from "./isolieren.js";
 let THREE;
 let GLTFLoader;
 let OrbitControls;
+let MeshoptDecoder;
 async function ladeDrei() {
-  [THREE, { GLTFLoader }, { OrbitControls }] = await Promise.all([
+  [THREE, { GLTFLoader }, { OrbitControls }, { MeshoptDecoder }] = await Promise.all([
     import("three"),
     import("three/addons/loaders/GLTFLoader.js"),
     import("three/addons/controls/OrbitControls.js"),
+    import("three/addons/libs/meshopt_decoder.module.js"),
   ]);
 }
+// Die Modelle sind mit meshopt gepackt (gltfpack -cc): Die Seite bleibt so klein, dass sie auch in der Claude-App
+// auf älterem iOS öffnet (scripts/einzeldatei.mjs, IOS_GRENZE).
+const neuerLader = () => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 const KNOCHEN = 0xdccfb2;
 const MUSKEL = 0x9e3b35;
@@ -70,7 +75,7 @@ export async function erstelleViewer(
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     // Eine Adresse wird geladen; die Einzeldatei reicht das eingebettete Modell gleich als ArrayBuffer herein.
     const puffer = typeof modell === "string" ? await ladeMitFortschritt(modell, beiFortschritt) : modell;
-    const gltf = await new GLTFLoader().parseAsync(puffer, "");
+    const gltf = await neuerLader().parseAsync(puffer, "");
     return new Viewer(container, renderer, gltf.scene);
   } catch (fehler) {
     renderer?.dispose();
@@ -430,7 +435,7 @@ class Viewer {
    *  schleimbeutel, knorpel); ohne Eintrag das Gewebe der Ebene. */
   async ladeEbene(name, puffer, { aussehen = {} } = {}) {
     if (this.ebenen.has(name)) return;
-    const lader = new GLTFLoader();
+    const lader = neuerLader();
     const szenen = (await Promise.all([puffer].flat().map((p) => lader.parseAsync(p, "")))).map((gltf) => gltf.scene);
     if (this.ebenen.has(name)) return;
     const gruppe = new THREE.Group();

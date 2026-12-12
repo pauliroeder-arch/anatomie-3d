@@ -9,7 +9,7 @@ Danach werden sie bereinigt, Löcher geschlossen und nach außen ausgerichtet.
 `unterhalb` (Lig. patellae): nur der Teil des Netzes unter dem tiefsten Punkt des genannten Knochens, Löcher
 geschlossen, 0,5 mm eingerückt. Liegt das Netz eines Muskels mit `ueber` zugrunde (M. rectus femoris), wird es
 vorher wie in build_muskeln.py über den Knochen gelegt; so liegt das Band im Muskel, wie die App ihn zeigt.
-Danach `npm run modell-baender`: gltfpack quantisiert und vereinfacht nach app/models/baender.glb.
+Danach `npm run modell-baender`: gltfpack quantisiert, vereinfacht und packt (meshopt) nach app/models/baender.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
 

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 import { gunzipSync } from "node:zlib";
-import { baueSeite, eigeneAdressen, baueEinzeldatei, MODUL_SKRIPT, GRENZE } from "../scripts/einzeldatei.mjs";
+import { baueSeite, eigeneAdressen, baueEinzeldatei, MODUL_SKRIPT, GRENZE, IOS_GRENZE } from "../scripts/einzeldatei.mjs";
 import { MODELLE } from "../app/js/modell.js";
 
 const HTML = `<!doctype html><html><head>${MODUL_SKRIPT}</head><body><p>x</p></body></html>`;
@@ -60,7 +60,7 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
   assert.deepEqual(eigeneAdressen(probe), ["js/main.js", "bild.png", "muster.svg", "/wurzel"]);
 });
 
-test("echte Einzeldatei: keine eigenen Adressen, Inhalte und alle Modelle wie im Repo, unter 16 MiB", async () => {
+test("echte Einzeldatei: keine eigenen Adressen, Inhalte und alle Modelle wie im Repo, klein genug für iOS", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
   assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln"]);
@@ -72,6 +72,7 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte und alle Modelle wie im
   const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), daten);
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
+  assert.ok(Buffer.byteLength(seite) <= IOS_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App auf iOS vor 26.2`);
 });
 
 test("</body> im Code: Code bleibt unverändert, Inhalte und Modell landen am Ende der Seite", () => {
