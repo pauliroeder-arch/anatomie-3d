@@ -20,6 +20,7 @@ WURZEL = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket liegt eine Ebene höher
     sys.path.insert(0, str(WURZEL))
 
+from pipeline.abfrage import punkt_abfrage  # noqa: E402
 from pipeline.baender import Band, band_strukturen, lade_baender, pruefe_baender  # noqa: E402
 from pipeline.inhalte import (  # noqa: E402
     Inhalte,
@@ -128,6 +129,10 @@ def main(argv: list[str] | None = None) -> int:
     fehler += pruefe_knorpel(knorpel, zf, {k.id for k in inhalte.knochen}, {p.id for p in inhalte.punkte},
                              {b.id for b in baender})
     fehler += [f"{p.id}: unbekannte Quelle „{p.quelle}“" for p in knorpel[:1] if p.quelle not in inhalte.quellen]
+    try:
+        abfrage = punkt_abfrage(inhalte.punkte, muskeln, zf)
+    except ValueError as grund:
+        fehler.append(str(grund))
     if fehler:
         for zeile in fehler:
             print(zeile, file=sys.stderr)
@@ -138,6 +143,9 @@ def main(argv: list[str] | None = None) -> int:
     daten["strukturen"].extend(muskel_strukturen(muskeln, zf))
     daten["strukturen"].extend(band_strukturen(baender, zf, muskeln))
     daten["strukturen"].extend(knorpel_strukturen(knorpel, inhalte, zf))
+    for eintrag in daten["strukturen"]:  # Quiz: erwartete Muskeln je Knochenpunkt
+        if eintrag["typ"] == "punkt" and eintrag["id"] in abfrage:
+            eintrag["abfrage"] = abfrage[eintrag["id"]]
     aus = Path(args.aus)
     aus.parent.mkdir(parents=True, exist_ok=True)
     aus.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

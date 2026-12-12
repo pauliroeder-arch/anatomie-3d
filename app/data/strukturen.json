@@ -141,6 +141,10 @@
    "titel": "Wikipedia: Oberschenkelknochen",
    "url": "https://de.wikipedia.org/wiki/Oberschenkelknochen"
   },
+  "wikipedia-nervus-fibularis-communis": {
+   "titel": "Wikipedia: Nervus fibularis communis",
+   "url": "https://de.wikipedia.org/wiki/Nervus_fibularis_communis"
+  },
   "wikipedia-schienbein": {
    "titel": "Wikipedia: Schienbein",
    "url": "https://de.wikipedia.org/wiki/Schienbein"
@@ -3750,7 +3754,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "psoas-major-r"
+    ]
+   }
   },
   {
    "id": "seitenflaechen-wirbelkoerper-th12-l4-l",
@@ -3807,7 +3816,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "psoas-major-l"
+    ]
+   }
   },
   {
    "id": "procc-costales-l1-l5",
@@ -3865,7 +3879,12 @@
     "wikipedia-lendenwirbel"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "psoas-major-r"
+    ]
+   }
   },
   {
    "id": "procc-costales-l1-l5-l",
@@ -3923,7 +3942,12 @@
     "wikipedia-lendenwirbel"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "psoas-major-l"
+    ]
+   }
   },
   {
    "id": "crista-iliaca",
@@ -4025,7 +4049,13 @@
    "suchbegriffe": [
     "SIAS"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "tensor-fasciae-latae-r",
+     "sartorius-r"
+    ]
+   }
   },
   {
    "id": "spina-iliaca-anterior-superior-l",
@@ -4061,7 +4091,13 @@
    "suchbegriffe": [
     "SIAS"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "tensor-fasciae-latae-l",
+     "sartorius-l"
+    ]
+   }
   },
   {
    "id": "spina-iliaca-anterior-inferior",
@@ -4097,7 +4133,12 @@
    "suchbegriffe": [
     "SIAI"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "rectus-femoris-r"
+    ]
+   }
   },
   {
    "id": "spina-iliaca-anterior-inferior-l",
@@ -4133,7 +4174,12 @@
    "suchbegriffe": [
     "SIAI"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "rectus-femoris-l"
+    ]
+   }
   },
   {
    "id": "spina-iliaca-posterior-superior",
@@ -4306,7 +4352,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gluteus-medius-r",
+     "gluteus-minimus-r"
+    ]
+   }
   },
   {
    "id": "linea-glutea-anterior-l",
@@ -4339,7 +4391,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gluteus-medius-l",
+     "gluteus-minimus-l"
+    ]
+   }
   },
   {
    "id": "linea-glutea-posterior",
@@ -4372,7 +4430,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gluteus-maximus-r",
+     "gluteus-medius-r"
+    ]
+   }
   },
   {
    "id": "linea-glutea-posterior-l",
@@ -4405,7 +4469,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gluteus-maximus-l",
+     "gluteus-medius-l"
+    ]
+   }
   },
   {
    "id": "linea-glutea-inferior",
@@ -4438,7 +4508,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gluteus-minimus-r"
+    ]
+   }
   },
   {
    "id": "linea-glutea-inferior-l",
@@ -4471,7 +4546,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gluteus-minimus-l"
+    ]
+   }
   },
   {
    "id": "fossa-iliaca",
@@ -4504,7 +4584,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "iliacus-r"
+    ]
+   }
   },
   {
    "id": "fossa-iliaca-l",
@@ -4537,7 +4622,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "iliacus-l"
+    ]
+   }
   },
   {
    "id": "facies-auricularis",
@@ -4762,7 +4852,17 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gemellus-inferior-r",
+     "quadratus-femoris-r",
+     "adductor-magnus-r",
+     "biceps-femoris-caput-longum-r",
+     "semitendinosus-r",
+     "semimembranosus-r"
+    ]
+   }
   },
   {
    "id": "tuber-ischiadicum-l",
@@ -4795,7 +4895,17 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gemellus-inferior-l",
+     "quadratus-femoris-l",
+     "adductor-magnus-l",
+     "biceps-femoris-caput-longum-l",
+     "semitendinosus-l",
+     "semimembranosus-l"
+    ]
+   }
   },
   {
    "id": "spina-ischiadica",
@@ -4829,7 +4939,12 @@
     "wikipedia-sitzbein"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gemellus-superior-r"
+    ]
+   }
   },
   {
    "id": "spina-ischiadica-l",
@@ -4863,7 +4978,12 @@
     "wikipedia-sitzbein"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "gemellus-superior-l"
+    ]
+   }
   },
   {
    "id": "incisura-ischiadica-major",
@@ -5095,7 +5215,12 @@
     "wikipedia-sitzbein"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-magnus-r"
+    ]
+   }
   },
   {
    "id": "ramus-ossis-ischii-l",
@@ -5129,7 +5254,12 @@
     "wikipedia-sitzbein"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-magnus-l"
+    ]
+   }
   },
   {
    "id": "tuberculum-pubicum",
@@ -5227,7 +5357,12 @@
     "doccheck-os-pubis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "pectineus-r"
+    ]
+   }
   },
   {
    "id": "pecten-ossis-pubis-l",
@@ -5261,7 +5396,12 @@
     "doccheck-os-pubis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "pectineus-l"
+    ]
+   }
   },
   {
    "id": "ramus-superior-ossis-pubis",
@@ -5295,7 +5435,13 @@
     "doccheck-os-pubis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "pectineus-r",
+     "adductor-longus-r"
+    ]
+   }
   },
   {
    "id": "ramus-superior-ossis-pubis-l",
@@ -5329,7 +5475,13 @@
     "doccheck-os-pubis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "pectineus-l",
+     "adductor-longus-l"
+    ]
+   }
   },
   {
    "id": "ramus-inferior-ossis-pubis",
@@ -5363,7 +5515,14 @@
     "doccheck-os-pubis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-brevis-r",
+     "adductor-magnus-r",
+     "gracilis-r"
+    ]
+   }
   },
   {
    "id": "ramus-inferior-ossis-pubis-l",
@@ -5397,7 +5556,14 @@
     "doccheck-os-pubis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-brevis-l",
+     "adductor-magnus-l",
+     "gracilis-l"
+    ]
+   }
   },
   {
    "id": "facies-symphysialis",
@@ -5494,7 +5660,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "rectus-femoris-r"
+    ]
+   }
   },
   {
    "id": "acetabulum-l",
@@ -5527,7 +5698,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "rectus-femoris-l"
+    ]
+   }
   },
   {
    "id": "facies-lunata",
@@ -5833,7 +6009,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "obturatorius-internus-r",
+     "obturatorius-externus-r"
+    ]
+   }
   },
   {
    "id": "foramen-obturatum-l",
@@ -5881,7 +6063,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "obturatorius-internus-l",
+     "obturatorius-externus-l"
+    ]
+   }
   },
   {
    "id": "caput-femoris",
@@ -6115,7 +6303,17 @@
     "wikipedia-oberschenkelknochen"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "vastus-lateralis-r"
+    ],
+    "A": [
+     "gluteus-medius-r",
+     "gluteus-minimus-r",
+     "piriformis-r"
+    ]
+   }
   },
   {
    "id": "trochanter-major-l",
@@ -6151,7 +6349,17 @@
     "wikipedia-oberschenkelknochen"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "vastus-lateralis-l"
+    ],
+    "A": [
+     "gluteus-medius-l",
+     "gluteus-minimus-l",
+     "piriformis-l"
+    ]
+   }
   },
   {
    "id": "trochanter-major-spitze",
@@ -6719,7 +6927,19 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "vastus-medialis-r",
+     "vastus-lateralis-r",
+     "biceps-femoris-caput-breve-r"
+    ],
+    "A": [
+     "adductor-longus-r",
+     "adductor-brevis-r",
+     "adductor-magnus-r"
+    ]
+   }
   },
   {
    "id": "linea-aspera-l",
@@ -6753,7 +6973,19 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "vastus-medialis-l",
+     "vastus-lateralis-l",
+     "biceps-femoris-caput-breve-l"
+    ],
+    "A": [
+     "adductor-longus-l",
+     "adductor-brevis-l",
+     "adductor-magnus-l"
+    ]
+   }
   },
   {
    "id": "linea-aspera-labium-mediale",
@@ -7438,7 +7670,15 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "gracilis-r",
+     "sartorius-r",
+     "semitendinosus-r",
+     "semimembranosus-r"
+    ]
+   }
   },
   {
    "id": "condylus-medialis-tibiae-l",
@@ -7471,7 +7711,15 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "gracilis-l",
+     "sartorius-l",
+     "semitendinosus-l",
+     "semimembranosus-l"
+    ]
+   }
   },
   {
    "id": "condylus-lateralis-tibiae",
@@ -7505,7 +7753,15 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "extensor-digitorum-longus-r"
+    ],
+    "A": [
+     "tensor-fasciae-latae-r"
+    ]
+   }
   },
   {
    "id": "condylus-lateralis-tibiae-l",
@@ -7539,7 +7795,15 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "extensor-digitorum-longus-l"
+    ],
+    "A": [
+     "tensor-fasciae-latae-l"
+    ]
+   }
   },
   {
    "id": "area-intercondylaris-anterior",
@@ -7764,7 +8028,15 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "rectus-femoris-r",
+     "vastus-medialis-r",
+     "vastus-lateralis-r",
+     "vastus-intermedius-r"
+    ]
+   }
   },
   {
    "id": "tuberositas-tibiae-l",
@@ -7797,7 +8069,15 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "rectus-femoris-l",
+     "vastus-medialis-l",
+     "vastus-lateralis-l",
+     "vastus-intermedius-l"
+    ]
+   }
   },
   {
    "id": "facies-medialis-tibiae",
@@ -8092,7 +8372,18 @@
     "doccheck-fibula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "extensor-digitorum-longus-r",
+     "fibularis-longus-r",
+     "soleus-r"
+    ],
+    "A": [
+     "biceps-femoris-caput-longum-r",
+     "biceps-femoris-caput-breve-r"
+    ]
+   }
   },
   {
    "id": "caput-fibulae-l",
@@ -8127,7 +8418,18 @@
     "doccheck-fibula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "extensor-digitorum-longus-l",
+     "fibularis-longus-l",
+     "soleus-l"
+    ],
+    "A": [
+     "biceps-femoris-caput-longum-l",
+     "biceps-femoris-caput-breve-l"
+    ]
+   }
   },
   {
    "id": "collum-fibulae",
@@ -8161,7 +8463,12 @@
     "doccheck-fibula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "soleus-r"
+    ]
+   }
   },
   {
    "id": "collum-fibulae-l",
@@ -8195,7 +8502,12 @@
     "doccheck-fibula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "soleus-l"
+    ]
+   }
   },
   {
    "id": "corpus-fibulae",
@@ -8229,7 +8541,18 @@
     "doccheck-fibula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "extensor-hallucis-longus-r",
+     "extensor-digitorum-longus-r",
+     "fibularis-tertius-r",
+     "fibularis-longus-r",
+     "fibularis-brevis-r",
+     "tibialis-posterior-r",
+     "flexor-hallucis-longus-r"
+    ]
+   }
   },
   {
    "id": "corpus-fibulae-l",
@@ -8263,7 +8586,18 @@
     "doccheck-fibula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "extensor-hallucis-longus-l",
+     "extensor-digitorum-longus-l",
+     "fibularis-tertius-l",
+     "fibularis-longus-l",
+     "fibularis-brevis-l",
+     "tibialis-posterior-l",
+     "flexor-hallucis-longus-l"
+    ]
+   }
   },
   {
    "id": "malleolus-lateralis",
@@ -8430,7 +8764,19 @@
     "doccheck-calcaneus"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "abductor-hallucis-r",
+     "flexor-digitorum-brevis-r",
+     "abductor-digiti-minimi-r"
+    ],
+    "A": [
+     "gastrocnemius-r",
+     "soleus-r",
+     "plantaris-r"
+    ]
+   }
   },
   {
    "id": "tuber-calcanei-l",
@@ -8465,7 +8811,19 @@
     "doccheck-calcaneus"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "abductor-hallucis-l",
+     "flexor-digitorum-brevis-l",
+     "abductor-digiti-minimi-l"
+    ],
+    "A": [
+     "gastrocnemius-l",
+     "soleus-l",
+     "plantaris-l"
+    ]
+   }
   },
   {
    "id": "sustentaculum-tali",
@@ -8562,7 +8920,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "tibialis-posterior-r"
+    ]
+   }
   },
   {
    "id": "tuberositas-ossis-navicularis-l",
@@ -8595,7 +8958,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "tibialis-posterior-l"
+    ]
+   }
   },
   {
    "id": "basis-ossis-metatarsi-1",
@@ -8632,7 +9000,13 @@
     "Basis Os metatarsi I",
     "Basis MT I"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "tibialis-anterior-r",
+     "fibularis-longus-r"
+    ]
+   }
   },
   {
    "id": "basis-ossis-metatarsi-1-l",
@@ -8669,7 +9043,13 @@
     "Basis Os metatarsi I",
     "Basis MT I"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "tibialis-anterior-l",
+     "fibularis-longus-l"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-1",
@@ -8705,7 +9085,12 @@
    "suchbegriffe": [
     "Corpus MT I"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-dorsales-r"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-1-l",
@@ -8741,7 +9126,12 @@
    "suchbegriffe": [
     "Corpus MT I"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-dorsales-l"
+    ]
+   }
   },
   {
    "id": "caput-ossis-metatarsi-1",
@@ -8851,7 +9241,15 @@
     "Basis Os metatarsi II",
     "Basis MT II"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-hallucis-r"
+    ],
+    "A": [
+     "tibialis-posterior-r"
+    ]
+   }
   },
   {
    "id": "basis-ossis-metatarsi-2-l",
@@ -8889,7 +9287,15 @@
     "Basis Os metatarsi II",
     "Basis MT II"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-hallucis-l"
+    ],
+    "A": [
+     "tibialis-posterior-l"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-2",
@@ -8925,7 +9331,12 @@
    "suchbegriffe": [
     "Corpus MT II"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-dorsales-r"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-2-l",
@@ -8961,7 +9372,12 @@
    "suchbegriffe": [
     "Corpus MT II"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-dorsales-l"
+    ]
+   }
   },
   {
    "id": "caput-ossis-metatarsi-2",
@@ -9071,7 +9487,15 @@
     "Basis Os metatarsi III",
     "Basis MT III"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-hallucis-r"
+    ],
+    "A": [
+     "tibialis-posterior-r"
+    ]
+   }
   },
   {
    "id": "basis-ossis-metatarsi-3-l",
@@ -9109,7 +9533,15 @@
     "Basis Os metatarsi III",
     "Basis MT III"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-hallucis-l"
+    ],
+    "A": [
+     "tibialis-posterior-l"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-3",
@@ -9145,7 +9577,13 @@
    "suchbegriffe": [
     "Corpus MT III"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-plantares-r",
+     "interossei-dorsales-r"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-3-l",
@@ -9181,7 +9619,13 @@
    "suchbegriffe": [
     "Corpus MT III"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-plantares-l",
+     "interossei-dorsales-l"
+    ]
+   }
   },
   {
    "id": "caput-ossis-metatarsi-3",
@@ -9291,7 +9735,15 @@
     "Basis Os metatarsi IV",
     "Basis MT IV"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-hallucis-r"
+    ],
+    "A": [
+     "tibialis-posterior-r"
+    ]
+   }
   },
   {
    "id": "basis-ossis-metatarsi-4-l",
@@ -9329,7 +9781,15 @@
     "Basis Os metatarsi IV",
     "Basis MT IV"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "adductor-hallucis-l"
+    ],
+    "A": [
+     "tibialis-posterior-l"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-4",
@@ -9365,7 +9825,13 @@
    "suchbegriffe": [
     "Corpus MT IV"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-plantares-r",
+     "interossei-dorsales-r"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-4-l",
@@ -9401,7 +9867,13 @@
    "suchbegriffe": [
     "Corpus MT IV"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-plantares-l",
+     "interossei-dorsales-l"
+    ]
+   }
   },
   {
    "id": "caput-ossis-metatarsi-4",
@@ -9511,7 +9983,15 @@
     "Basis Os metatarsi V",
     "Basis MT V"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "flexor-digiti-minimi-brevis-r"
+    ],
+    "A": [
+     "fibularis-tertius-r"
+    ]
+   }
   },
   {
    "id": "basis-ossis-metatarsi-5-l",
@@ -9549,7 +10029,15 @@
     "Basis Os metatarsi V",
     "Basis MT V"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "flexor-digiti-minimi-brevis-l"
+    ],
+    "A": [
+     "fibularis-tertius-l"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-5",
@@ -9586,7 +10074,16 @@
    "suchbegriffe": [
     "Corpus MT V"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-plantares-r",
+     "interossei-dorsales-r"
+    ],
+    "A": [
+     "opponens-digiti-minimi-r"
+    ]
+   }
   },
   {
    "id": "corpus-ossis-metatarsi-5-l",
@@ -9623,7 +10120,16 @@
    "suchbegriffe": [
     "Corpus MT V"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "interossei-plantares-l",
+     "interossei-dorsales-l"
+    ],
+    "A": [
+     "opponens-digiti-minimi-l"
+    ]
+   }
   },
   {
    "id": "caput-ossis-metatarsi-5",
@@ -9728,7 +10234,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "fibularis-brevis-r",
+     "abductor-digiti-minimi-r"
+    ]
+   }
   },
   {
    "id": "tuberositas-ossis-metatarsi-5-l",
@@ -9761,7 +10273,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "fibularis-brevis-l",
+     "abductor-digiti-minimi-l"
+    ]
+   }
   },
   {
    "id": "psoas-major-r",
