@@ -56,7 +56,8 @@ Aus Z-Anatomy (Objektname `….r`/`….l`), Karten-Name aus der Zusammenfassung:
 | N. cutaneus femoris lateralis | Lateral femoral cutaneous nerve |
 | N. gluteus superior | Superior gluteal nerve |
 | N. gluteus inferior | **fehlt in Z-Anatomy → konstruiert** |
-| Direkte Äste des Plexus sacralis | Nerve to piriformis muscle, Nerve to quadratus femoris muscle |
+| Plexus sacralis (Karte, siehe Entscheidung 2) | Nerve to piriformis muscle, Nerve to quadratus femoris muscle |
+| Plexus lumbalis (Karte ohne Röhre) | – |
 | N. cutaneus femoris posterior | Posterior femoral cutaneous nerve (+ Anterior/Posterior root) |
 | N. ischiadicus | Sciatic nerve |
 | N. tibialis | Tibial nerve, Medial sural cutaneous nerve |
@@ -108,6 +109,15 @@ Beide Konstruktionen liegen in einer eigenen Datei der Pipeline, sind in der App
 6. Links, Einzeldatei, Prüfprotokoll, Veröffentlichen.
 
 Wie beim Quiz: Bauplan zuerst, dann Wellen; Schritte, die `daten/` brauchen (1, 3, 4), laufen in der leitenden Sitzung.
+
+## Entscheidungen nach dem Gegenlesen (von Claude getroffen, der Entwurf war übergeben)
+
+1. **Versorgungsgebiet eines Stamms:** Die Karte zeigt **„Versorgt direkt“** (genau die Muskeln, deren Spalte I diesen Nerv nennt) und darunter **„Über seine Äste“**, nach Ast gruppiert (z. B. N. ischiadicus → über N. tibialis: …, über N. fibularis communis: …). **Hervorgehoben** werden beim Wählen eines Nervs **alle** Muskeln seines Baums; die direkten kräftiger als die der Äste. Daten: `content/nerven.toml` hält je Nerv nur seinen **Elternnerv**; das Gebiet „über Äste“ wird daraus berechnet. Der Test prüft je Muskel nur die direkt genannten Nerven. Der Verlaufstext des N. ischiadicus („→ ischiokrurale Muskeln“) bleibt wörtlich; er stimmt, weil die Tabellen dafür seine Anteile nennen.
+2. **Plexus-Karten ohne eigene Röhre:** **Plexus lumbalis** und **Plexus sacralis** bekommen je eine Karte (Segmente, Lage, Äste aus Abschnitt 5). „direkte Äste Pl. lumbalis“ (Psoas major) verweist auf die Karte Plexus lumbalis; „direkte/ventrale Äste Pl. sacralis“ (Piriformis, Obturatorius internus, Gemelli, Quadratus femoris) auf die Karte Plexus sacralis. Die Röhren „Nerve to piriformis muscle“ und „Nerve to quadratus femoris muscle“ gehören zur Karte Plexus sacralis. Die eigene Karte „Direkte Äste des Plexus sacralis“ aus der Nerventabelle entfällt dafür. Plexus-Wurzeln und -Stämme werden nicht als Röhre dargestellt.
+3. **„oder“** (Quadratus femoris: „Pl. sacralis oder Tibialis-Äste“): Der Muskel steht in beiden Karten, mit dem Zusatz „(oder)“; beide Namen in der I-Zeile sind antippbar; er wird bei beiden hervorgehoben, aber blasser.
+4. **Quellkurven und Knochen:** Der Test prüft die **Mittellinie** der Quellnerven (die Röhrendicke darf den Knochen berühren). Liegt ein Abschnitt mehr als **1 mm** im Knochen, steht er in einer Liste im Prüfprotokoll; auf dem Prüfbild wird entschieden, ob er sichtbar falsch ist. Wenn ja, wird nur dieser Abschnitt nach außen verschoben (wie die Rectus-femoris-Sehne über der Patella), sonst bleibt er und die Liste nennt ihn. Der Bau bricht daran nicht ab. Für Konstruiertes gilt weiterhin: schneidet er Knochen, entfällt er.
+5. **Sichtbarkeit ohne Auswahl:** Sind Nerven und Muskeln an, sieht man die Nerven **gedämpft durch die Muskeln hindurch** (wie die Knochenpunkte), und ein Tipp, der einen Nerv trifft, wählt **den Nerv vor dem Muskel**. Wer die Muskeln ohne Nerven sehen will, schaltet die Nerven aus.
+6. **Muskeläste setzen am genannten Nerv an:** z. B. Gastrocnemius am N. tibialis, nicht am N. ischiadicus; Piriformis und Quadratus femoris nutzen die vorhandenen Röhren; Obturatorius internus und Gemelli bekommen einen Ast vom Plexus sacralis nur, wenn der N. ischiadicus am Foramen infrapiriforme als Startpunkt ≤ 8 cm entfernt ist; Psoas major bekommt keinen Ast (nur Hervorheben).
 
 ## Dem Bau überlassen
 
