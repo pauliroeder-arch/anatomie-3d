@@ -65,6 +65,8 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
       if (an && gewaehlt === struktur.id) atlas.viewer.waehle(struktur, { fliegen, schild });
     });
   }
+  // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.
+  if (struktur?.typ === "nerv" && !atlas.quiz?.an()) zeigeGebiet(struktur);
   return true;
 };
 
@@ -260,8 +262,9 @@ async function ladeAnsicht() {
       beiFortschritt: ui.zeigeFortschritt,
       beiFehler: ui.zeigeFehler,
     });
-    // Der konstruierte Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
+    // Im Quiz gewinnt kein durchscheinender Nerv den Tipp (sonst öffnete ein Tipp auf einen Muskel die Nervenkarte).
     atlas.viewer.nervVorrang = () => !atlas.quiz?.an();
+    // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
     ui.modellFertig();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
