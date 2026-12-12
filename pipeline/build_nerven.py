@@ -177,6 +177,10 @@ def lade_netze(pfad: str | Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     return {k: (np.asarray(n.vertices), np.asarray(n.faces)) for k, n in lade_knochennetze(pfad).items()}
 
 
+def _als_trimesh(netz: tuple[np.ndarray, np.ndarray]) -> trimesh.Trimesh:
+    return trimesh.Trimesh(vertices=netz[0], faces=netz[1], process=False)
+
+
 def konstrukte(bf: BlendFile, nerven: list, muskeln: list, muskelnetze: dict, knochen: dict) -> tuple[list, dict]:
     """Knoten `<id>__konstruiert` (N. gluteus inferior, Muskeläste) und ihr Bericht."""
     from pipeline.nerven import versorgung
@@ -193,6 +197,10 @@ def konstrukte(bf: BlendFile, nerven: list, muskeln: list, muskelnetze: dict, kn
         piriformis = muskelnetze[f"piriformis-{seite}"][0]
         startpunkte[f"plexus-sacralis-{seite}"] = infrapiriform(ischiadicus, piriformis)
         linie = gluteus_inferior(ischiadicus, piriformis, muskelnetze[f"gluteus-maximus-{seite}"][0])
+        funde = im_knochen(linie, {k: _als_trimesh(v) for k, v in knochen.items()})
+        if funde:  # Spec: Konstruiertes, das Knochen schneidet, entfällt
+            bericht[f"n-gluteus-inferior-{seite}"] = {"aeste": [], "verworfen": [{"muskel": "-", "grund": f"Knochen {funde[0]['knochen']}"}]}
+            continue
         linien[f"n-gluteus-inferior-{seite}"] = linie
         geometrie.setdefault(f"n-gluteus-inferior-{seite}", []).append(
             roehre(linie, np.full(len(linie), RADIUS_GLUTEUS_INFERIOR))
@@ -235,7 +243,11 @@ def main(argv: list[str] | None = None) -> int:
     knochen = lade_knochennetze(args.knochen) if Path(args.knochen).exists() else {}
     bf, nerven = BlendFile(args.blend), lade_nerven(args.inhalte)
     teile, bericht = baue_nerven(bf, nerven, knochen)
-    if Path(args.muskelmodell).exists():
+    if not knochen:
+        print(f"Warnung: {args.knochen} fehlt – keine Knochenprüfung", file=sys.stderr)
+    if not Path(args.muskelmodell).exists():
+        print(f"Warnung: {args.muskelmodell} fehlt – nichts Konstruiertes", file=sys.stderr)
+    else:
         extra, bericht["konstruiert"] = konstrukte(
             bf, nerven, lade_muskeln(args.muskeln), lade_netze(args.muskelmodell),
             {k: (np.asarray(n.vertices), np.asarray(n.faces)) for k, n in knochen.items()},

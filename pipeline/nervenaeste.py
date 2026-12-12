@@ -14,8 +14,8 @@ import numpy as np
 from pipeline.knorpelform import innen
 
 LAENGE_MAX = 0.08
-RADIUS_AST = 0.0005
-RADIUS_GLUTEUS_INFERIOR = 0.0007
+RADIUS_AST = 0.001  # wie die Mindestdicke der Quellnerven, sonst wäre gerade das Konstruierte kaum zu sehen
+RADIUS_GLUTEUS_INFERIOR = 0.001  # Spec: wie der N. gluteus superior (dort 0,7 mm, mit Mindestdicke 1 mm)
 AUSNAHMEN = ("piriformis", "quadratus-femoris", "psoas-major", "adductor-magnus")  # Spec: Quelle, keine Röhre, Teile
 OHNE_ROEHRE = ("plexus-lumbalis",)
 
@@ -67,8 +67,9 @@ def gluteus_inferior(ischiadicus: np.ndarray, piriformis: np.ndarray, gluteus_ma
     return catmull_rom(np.array([s, e1, e2]), schritte=8)
 
 
-def durch_knochen(p: np.ndarray, q: np.ndarray, knochen: dict, proben: int = 12) -> str | None:
-    """Name des ersten Knochens, in dem ein Zwischenpunkt der Strecke P→Q liegt, sonst None."""
+def durch_knochen(p: np.ndarray, q: np.ndarray, knochen: dict, schritt: float = 0.001) -> str | None:
+    """Name des ersten Knochens, in dem ein Zwischenpunkt der Strecke P→Q liegt (etwa alle `schritt` m), sonst None."""
+    proben = max(12, int(np.linalg.norm(q - p) / schritt))
     zwischen = p + np.linspace(0.05, 0.95, proben)[:, None] * (q - p)
     for kennung, (punkte, dreiecke) in knochen.items():
         unten, oben = punkte.min(0), punkte.max(0)

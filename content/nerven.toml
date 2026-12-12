@@ -157,6 +157,9 @@ karte = [
   { titel = "Verlauf", text = "mittig durch die **Fossa poplitea**, unter dem Sehnenbogen des Soleus in die Tiefe" },
   { titel = "Verlauf", text = "Hinter dem Malleolus medialis durch den **Tarsaltunnel**" },
 ]
+mehr = [
+  { titel = "", text = "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },
+]
 
 [[nerv]]
 id = "n-plantaris-medialis-r"
@@ -169,7 +172,7 @@ zanatomy = [
   "Proper plantar digital branches of medial plantar nerve.r",
 ]
 karte = [
-  { titel = "Verlauf", text = "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },
+  { titel = "Versorgt", text = "kurze Fußsohlenmuskeln" },
 ]
 
 [[nerv]]
@@ -183,7 +186,7 @@ zanatomy = [
   "Proper plantar digital branches of lateral plantar nerve.r",
 ]
 karte = [
-  { titel = "Verlauf", text = "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },
+  { titel = "Versorgt", text = "kurze Fußsohlenmuskeln" },
 ]
 
 [[nerv]]
@@ -194,6 +197,10 @@ eltern = "n-ischiadicus-r"
 zanatomy = ["Common fibular nerve.r", "Sural communicating branch of common fibular nerve.r"]
 karte = [
   { titel = "Verlauf", text = "lateral an der Bizepssehne entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)" },
+]
+mehr = [
+  { titel = "", text = "Teilt sich in **N. fibularis superficialis** (Fibularis longus + brevis, Haut des Fußrückens) und **N. fibularis profundus** (Extensoren vorne am Unterschenkel, kurze Fußrückenmuskeln, Haut zwischen 1. und 2. Zehe)." },
+  { titel = "Denkfrage", text = "Ein Gips drückt außen direkt unterhalb des Knies. Welcher Nerv liegt dort am Knochen, und welche Bewegung im OSG wird schwach?" },
 ]
 
 [[nerv]]

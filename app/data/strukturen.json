@@ -19277,7 +19277,9 @@
     "**Verlauf:** mittig durch die **Fossa poplitea**, unter dem Sehnenbogen des Soleus in die Tiefe",
     "**Verlauf:** Hinter dem Malleolus medialis durch den **Tarsaltunnel**"
    ],
-   "mehr": [],
+   "mehr": [
+    "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -19384,7 +19386,9 @@
     "**Verlauf:** mittig durch die **Fossa poplitea**, unter dem Sehnenbogen des Soleus in die Tiefe",
     "**Verlauf:** Hinter dem Malleolus medialis durch den **Tarsaltunnel**"
    ],
-   "mehr": [],
+   "mehr": [
+    "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -19488,7 +19492,7 @@
    "region": "Plexus sacralis",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+    "**Versorgt:** kurze Fußsohlenmuskeln"
    ],
    "mehr": [],
    "listen": [
@@ -19530,7 +19534,7 @@
    "region": "Plexus sacralis",
    "seite": "links",
    "kern": [
-    "**Verlauf:** Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+    "**Versorgt:** kurze Fußsohlenmuskeln"
    ],
    "mehr": [],
    "listen": [
@@ -19572,7 +19576,7 @@
    "region": "Plexus sacralis",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+    "**Versorgt:** kurze Fußsohlenmuskeln"
    ],
    "mehr": [],
    "listen": [
@@ -19624,7 +19628,7 @@
    "region": "Plexus sacralis",
    "seite": "links",
    "kern": [
-    "**Verlauf:** Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+    "**Versorgt:** kurze Fußsohlenmuskeln"
    ],
    "mehr": [],
    "listen": [
@@ -19678,7 +19682,10 @@
    "kern": [
     "**Verlauf:** lateral an der Bizepssehne entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)"
    ],
-   "mehr": [],
+   "mehr": [
+    "Teilt sich in **N. fibularis superficialis** (Fibularis longus + brevis, Haut des Fußrückens) und **N. fibularis profundus** (Extensoren vorne am Unterschenkel, kurze Fußrückenmuskeln, Haut zwischen 1. und 2. Zehe).",
+    "**Denkfrage:** Ein Gips drückt außen direkt unterhalb des Knies. Welcher Nerv liegt dort am Knochen, und welche Bewegung im OSG wird schwach?"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -19748,7 +19755,10 @@
    "kern": [
     "**Verlauf:** lateral an der Bizepssehne entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)"
    ],
-   "mehr": [],
+   "mehr": [
+    "Teilt sich in **N. fibularis superficialis** (Fibularis longus + brevis, Haut des Fußrückens) und **N. fibularis profundus** (Extensoren vorne am Unterschenkel, kurze Fußrückenmuskeln, Haut zwischen 1. und 2. Zehe).",
+    "**Denkfrage:** Ein Gips drückt außen direkt unterhalb des Knies. Welcher Nerv liegt dort am Knochen, und welche Bewegung im OSG wird schwach?"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",

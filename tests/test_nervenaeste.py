@@ -48,3 +48,28 @@ def test_aeste_im_modell():
     erledigt = set(gs["aeste"]) | {v["muskel"] for v in gs["verworfen"]}
     assert {"gluteus-medius-r", "gluteus-minimus-r", "tensor-fasciae-latae-r"} <= erledigt
     assert "n-gluteus-inferior-r" in k and "n-gluteus-inferior-l" in k
+
+
+def test_gluteus_inferior_lage(blend):
+    from pipeline.build_nerven import im_knochen, lade_knochennetze, lade_netze, nervengeometrie
+    from pipeline.nervenaeste import gluteus_inferior
+
+    wurzel = Path(__file__).resolve().parents[1] / "build"
+    if not (wurzel / "muskeln.glb").exists() or not (wurzel / "knochen.glb").exists():
+        pytest.skip("build/muskeln.glb oder build/knochen.glb fehlt")
+    muskeln, knochen = lade_netze(wurzel / "muskeln.glb"), lade_knochennetze(wurzel / "knochen.glb")
+    ischiadicus = np.vstack([l for l, _ in nervengeometrie(blend, "Sciatic nerve.r")])
+    piriformis, gmax = muskeln["piriformis-r"][0], muskeln["gluteus-maximus-r"][0]
+    linie = gluteus_inferior(ischiadicus, piriformis, gmax)
+    assert linie[0][1] < piriformis[:, 1].mean()
+    ende = linie[-1]
+    assert np.linalg.norm(gmax - ende, axis=1).min() < np.linalg.norm(knochen["femur-r"].vertices - ende, axis=1).min()
+    assert im_knochen(linie, knochen) == []
+
+
+def test_konstruiertes_im_ausgelieferten_modell():
+    from tests.test_baendermodell import _gltf_json
+
+    glb = Path(__file__).resolve().parents[1] / "app" / "models" / "nerven.glb"
+    namen = {n.get("name") for n in _gltf_json(glb)["nodes"]}
+    assert {"n-gluteus-inferior-r__konstruiert", "n-gluteus-inferior-l__konstruiert", "n-tibialis-r__konstruiert"} <= namen
