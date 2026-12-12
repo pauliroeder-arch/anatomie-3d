@@ -1,0 +1,95 @@
+// Quiz: Vorrat, Fragen und Wertung. Rein, ohne DOM.
+import { baueNamen, schluessel, pruefeName, pruefeInnervation, pruefeMuskeln } from "./pruefen.js";
+
+export const EBENE_DER_ART = { knochen: "knochen", teil: "knochen", punkt: "knochen", band: "baender", muskel: "muskeln" };
+export const ART_NAME = { muskel: "Muskel", punkt: "Knochenpunkt", knochen: "Knochen", teil: "Teil des Hüftbeins", band: "Ebene Bänder" };
+const TITEL_MUSKEL = { U: "Ursprung", A: "Ansatz", I: "Innervation" };
+const TITEL_PUNKT = { U: "Ursprung von", A: "Ansatz von" };
+
+/** Knorpel und alles Unbekannte wird nicht abgefragt. */
+export function abfragbar(struktur) {
+  return struktur.typ in EBENE_DER_ART;
+}
+
+/** Abfragbare Strukturen eingeschalteter Ebenen, ein Eintrag je Schlüssel (links/rechts zusammen), in Datenreihenfolge. */
+export function vorrat(strukturen, ebenenAn) {
+  const eintraege = new Map();
+  for (const struktur of strukturen) {
+    if (!abfragbar(struktur) || !ebenenAn[EBENE_DER_ART[struktur.typ]]) continue;
+    const key = schluessel(struktur);
+    if (!eintraege.has(key)) eintraege.set(key, { schluessel: key, ids: [] });
+    eintraege.get(key).ids.push(struktur.id);
+  }
+  return [...eintraege.values()];
+}
+
+/** Text nach „**U:** “, „**A:** “, „**I:** “; eine Zeile darf mehrere enthalten („**A:** x; **U:** y“). */
+export function kernWerte(kern) {
+  const werte = {};
+  for (const zeile of kern ?? []) {
+    const marken = [...String(zeile).matchAll(/\*\*([^*]+?):\*\*\s*/g)];
+    marken.forEach((marke, i) => {
+      const ende = i + 1 < marken.length ? marken[i + 1].index : zeile.length;
+      const text = zeile.slice(marke.index + marke[0].length, ende).trim().replace(/;$/, "").trim();
+      if (["U", "A", "I"].includes(marke[1]) && text && !(marke[1] in werte)) werte[marke[1]] = text;
+    });
+  }
+  return werte;
+}
+
+/** Die Felder, die zu einer Struktur abgefragt werden. */
+export function frage(struktur) {
+  const art = struktur.typ;
+  const kern = kernWerte(struktur.kern);
+  const felder = [{
+    name: "name",
+    titel: "Name",
+    loesung: struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein,
+    pruefung: "auto",
+  }];
+  if (art === "muskel") {
+    for (const name of ["U", "A", "I"]) {
+      if (kern[name]) felder.push({ name, titel: TITEL_MUSKEL[name], loesung: kern[name], pruefung: name === "I" ? "auto" : "selbst" });
+    }
+  } else if (art === "punkt") {
+    for (const name of ["U", "A"]) {
+      if (kern[name]) {
+        felder.push({ name, titel: TITEL_PUNKT[name], loesung: kern[name], pruefung: struktur.abfrage?.[name] ? "auto" : "selbst" });
+      }
+    }
+  }
+  return { id: struktur.id, schluessel: schluessel(struktur), art, felder };
+}
+
+/** Alles, was die Prüfregeln brauchen: Namen und Strukturen nach ID. */
+export function bauePruefkontext(strukturen) {
+  return { namen: baueNamen(strukturen), nachId: new Map(strukturen.map((s) => [s.id, s])) };
+}
+
+/** Wertung je Feld. Selbstprüfung: leer ist falsch, sonst offen (`null`), bis die Person entscheidet. */
+export function werte(frageDaten, antworten, struktur, kontext) {
+  return frageDaten.felder.map((feld) => {
+    const antwort = antworten?.[feld.name] ?? "";
+    const wertung = { feld: feld.name, antwort, richtig: null, hinweis: "" };
+    if (feld.pruefung === "selbst") {
+      wertung.richtig = antwort.trim() ? null : false;
+    } else if (feld.name === "name") {
+      wertung.richtig = pruefeName(antwort, frageDaten.schluessel, kontext.namen);
+    } else if (feld.name === "I") {
+      wertung.richtig = pruefeInnervation(antwort, feld.loesung);
+    } else {
+      const erwartet = struktur.abfrage[feld.name].map((id) => schluessel(kontext.nachId.get(id)));
+      const ergebnis = pruefeMuskeln(antwort, erwartet, kontext.namen);
+      wertung.richtig = ergebnis.richtig;
+      wertung.hinweis = `${ergebnis.gefunden.length} von ${erwartet.length} genannt`;
+      if (ergebnis.fremd.length) wertung.hinweis += `; gehört nicht hierher: ${ergebnis.fremd.join(", ")}`;
+    }
+    return wertung;
+  });
+}
+
+/** `null`, solange eine Wertung offen ist, sonst „alle richtig“. */
+export function frageRichtig(wertungen) {
+  if (wertungen.some((w) => w.richtig === null)) return null;
+  return wertungen.every((w) => w.richtig === true);
+}
