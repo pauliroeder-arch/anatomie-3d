@@ -235,12 +235,18 @@ test("Quiz an, Nerven und Muskeln an: Tipp auf den durchscheinenden Nerv fragt d
     const netz = viewer.objekte.get("n-ischiadicus-r");
     const lage = netz.geometry.getAttribute("position");
     const Vektor = viewer.kamera.position.constructor;
-    const welt = netz.localToWorld(new Vektor().fromBufferAttribute(lage, lage.count >> 1));
-    viewer.setzeKameraZustand({ position: [welt.x, welt.y, welt.z - 0.5], ziel: welt.toArray() });
-    const bild = viewer.bildschirmPosition(welt);
-    return { x: bild.x, y: bild.y, erster: viewer.strahl(bild.x, bild.y).map((h) => h.id) };
+    // Eine Stelle suchen, an der ein Muskel vor dem Nerv liegt (hängt nicht an der Dicke der Röhre).
+    for (let i = 0; i < lage.count; i += 37) {
+      const welt = netz.localToWorld(new Vektor().fromBufferAttribute(lage, i));
+      viewer.setzeKameraZustand({ position: [welt.x, welt.y, welt.z - 0.5], ziel: welt.toArray() });
+      const bild = viewer.bildschirmPosition(welt);
+      const erster = viewer.strahl(bild.x, bild.y).map((h) => h.id);
+      if (erster.length && erster[0] !== "n-ischiadicus-r" && window.__atlas.struktur(erster[0])?.typ === "muskel")
+        return { x: bild.x, y: bild.y, erster };
+    }
+    return { x: 0, y: 0, erster: [] };
   });
-  assert.equal(p.erster[0] !== "n-ischiadicus-r", true, `im Quiz kein Nerv-Vorrang, Strahl: ${p.erster}`);
+  assert.ok(p.erster.length, "keine Stelle mit Muskel vor dem Nerv gefunden");
   await seite.mouse.click(p.x, p.y);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.doesNotMatch(await seite.locator("#karte").innerText(), /ischiadicus|Nerven werden noch nicht/, "keine Nervenkarte");

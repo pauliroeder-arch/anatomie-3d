@@ -2,7 +2,7 @@
 
 Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen, Bänder und Muskeln, gebaut zum Lernen für die **mündliche Physio-Prüfung**.
 
-**Stand: Stufe 5a und Quiz.**
+**Stand: Stufe 5a, Quiz und Stufe 4a (Nerven).**
 - 72 Knochen, die 6 Teile der beiden Hüftbeine und **176 geprüfte Knochenpunkte**, 88 je Seite.
 - **Muskeln:** 52 Muskeln je Bein aus den Tabellen der Zusammenfassung, dazu Achillessehne und Tractus iliotibialis, alle geprüft (`docs/pruefung/stufe-3a.md`).
   - Die Ebene ist beim Start aus und wird erst beim ersten Einschalten entpackt (Menü „Ebenen“).
@@ -15,6 +15,10 @@ Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen, 
   - **Der Gelenkknorpel ist erzeugt**, nicht aus Z-Anatomy (dort gibt es fürs Bein keinen): eine Schicht dort, wo die Partner über einen engen Spalt nah beieinander liegen oder sich in einer durchgespielten Bewegung berühren, höchstens 45 % des Spalts dick. Die Karte sagt „Vereinfacht dargestellt“.
   - Sind Bänder und Muskeln an, liegt außen der Muskel. Durch Schleimbeutel hindurch bleiben Knochenpunkte antippbar.
   - Gelenkkapseln fehlen bewusst (so entschieden: ohne Kapsel, mit Knorpel).
+- **Nerven** (Stufe 4a): Plexus lumbalis und sacralis mit ihren Nerven fürs Bein, je Seite 16 Nerven als gelbe Röhren aus Z-Anatomy (echte Lage, Dicke aus der Quelle, mindestens 1 mm). Ebene „Nerven“, beim Start aus (`docs/pruefung/stufe-4a.md`).
+  - Ein Nerv zeigt auf seiner Karte Segmente, Verlauf und Durchtrittsstellen aus der Zusammenfassung und die versorgten Muskeln („Versorgt direkt“, „Über seine Äste“, „Versorgt (oder)“); seine Muskeln leuchten auf. Jede Muskelkarte hat die Liste „Nerv“.
+  - **Konstruiert und gekennzeichnet** (heller, halb durchsichtig): der N. gluteus inferior und die Muskeläste, die Z-Anatomy nicht hat.
+  - Sind Muskeln an, scheinen die Nerven durch; ein Tipp nahe hinter der Oberfläche wählt den Nerv (nicht im Quiz). Im Quiz werden Nerven noch nicht abgefragt.
 - **Quiz** (Schalter oben neben „Quellen“): Antippen fragt die Struktur ab, statt die Karte zu öffnen. Mehr unten im Abschnitt „Quiz“ (`docs/pruefung/quiz.md`).
 - Antippen oder suchen öffnet eine Karte: **lateinischer Name zuerst**, darunter der deutsche. Gibt es einen Namen auf beiden Seiten, steht die Seite dabei.
 - Dazu zeigt die Karte Ursprünge und Ansätze, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.
