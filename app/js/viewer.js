@@ -288,15 +288,16 @@ class Viewer {
   }
 
   /** Fokus: Knochen oder Muskel → er normal, alle anderen blass, die übrigen Muskeln fast durchsichtig. Teil oder
-   *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker. null hebt alles auf. */
-  waehle(struktur, { fliegen = false } = {}) {
+   *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker (mit `schild: false`
+   *  geleert und verborgen). null hebt alles auf. */
+  waehle(struktur, { fliegen = false, schild = true } = {}) {
     const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
     this.#eigen = !struktur ? null : selbst ? [struktur.id] : (struktur.knochen ?? []);
     this.#auswahl = struktur;
     this.#markiere();
     this.#materialien();
     const anker = struktur && !selbst ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
-    this.#fuelleSchild(struktur, anker[0]);
+    this.#fuelleSchild(struktur, schild ? anker[0] : null);
     const rahmen = fliegen && struktur ? this.#rahmenVon(struktur) : null;
     if (rahmen) this.fliegeZu(rahmen);
     this.zeichneBald();
@@ -650,7 +651,10 @@ class Viewer {
   #fuelleSchild(struktur, anker) {
     this.#schildAnker = anker ? new THREE.Vector3(...anker) : null;
     this.schildEbene.hidden = !this.#schildAnker;
-    if (!this.#schildAnker) return;
+    if (!this.#schildAnker) {
+      this.schild.replaceChildren(); // kein alter Name im DOM
+      return;
+    }
     const latein = document.createElement("strong");
     latein.lang = "la";
     latein.textContent = struktur.latein;

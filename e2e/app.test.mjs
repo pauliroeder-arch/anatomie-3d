@@ -417,6 +417,37 @@ test("Knochenpunkt: Markierung in Karmin und Namensschild", { timeout: 90_000 },
   assert.equal(await schild.isVisible(), false, "Namensschild bleibt nach dem Aufheben");
 });
 
+test("Auswahl ohne Schild: Punkt markiert, kein Namensschild, Karte bleibt zu", { timeout: 90_000 }, async (t) => {
+  const { seite } = await nurKnochenOeffnen(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await probePunkt(seite, { id: "probe-vorne", latein: "Probe vorne" });
+  await seite.evaluate(() => window.__atlas.waehle("probe-vorne", { karte: false, schild: false }));
+  await naechstesBild(seite);
+  const m = await position(seite, "probe-vorne");
+  const farbe = await pixelBei(seite, m.x, m.y);
+  assert.ok(farbe[0] > farbe[1] + 60 && farbe[0] > farbe[2] + 60, `keine Karmin-Markierung am Anker: ${farbe}`);
+  const schild = seite.locator(".schild");
+  assert.equal(await schild.isVisible(), false, "Namensschild sichtbar");
+  assert.doesNotMatch(await schild.textContent(), /Probe/, "alter Name steht noch im Schild");
+  assert.equal(await seite.locator("#karte").isHidden(), true, "Karte offen");
+  await seite.evaluate(() => window.__atlas.waehle("probe-vorne", { karte: false }));
+  await schild.waitFor({ state: "visible", timeout: 2000 });
+  assert.match(await schild.innerText(), /^Probe vorne\s+Probestelle$/);
+});
+
+test("Tippziel umleiten", { timeout: 90_000 }, async (t) => {
+  const { seite } = await nurKnochenOeffnen(t);
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.setzeTippZiel((id) => (window.__getippt = id)));
+  const p = await position(seite, "femur-r");
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await seite.evaluate(() => window.__getippt), "femur-r");
+  assert.equal(await auswahl(seite), null);
+  await seite.evaluate(() => window.__atlas.setzeTippZiel(null));
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), "femur-r");
+});
+
 test("Inhalte fehlen: Hinweis in der Spalte, Modell bleibt bedienbar", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
     vorher: (s) => s.route("**/data/strukturen.json", (route) => route.fulfill({ status: 404, body: "fehlt" })),
