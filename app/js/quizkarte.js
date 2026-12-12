@@ -145,7 +145,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
 
   const unten = neu("div", "quiz-knoepfe");
   for (const { text, aktion, gesperrt } of knoepfe) {
-    const k = knopf(neu, text, aktion);
+    const k = knopf(neu, text, () => aktion({ karte }));
     k.disabled = Boolean(gesperrt);
     unten.append(k);
   }

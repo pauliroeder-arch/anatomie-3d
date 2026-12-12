@@ -572,3 +572,20 @@ test("Ebene lässt sich nicht einschalten: Runde endet mit Hinweis", { timeout: 
   assert.equal(await aktuelleId(seite), null);
   sauber(geoeffnet);
 });
+
+test("Karte zeigen in der Runde: Weiter bleibt", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffneRunde(t);
+  const { seite } = geoeffnet;
+  await startRunde(seite);
+  await seite.locator("#quiz-feld-name").fill("xyz");
+  await seite.keyboard.press("Enter");
+  await seite.locator("#karte .quiz-ergebnis").first().waitFor();
+  await seite.getByRole("button", { name: "Karte zeigen" }).click();
+  assert.equal(await seite.locator("#karte details.quiz-karte").evaluate((d) => d.open), true);
+  assert.equal(await seite.locator("#karte .quiz-ergebnis").count() > 0, true, "Wertung ist weg");
+  assert.equal(await seite.getByRole("button", { name: "Weiter" }).isVisible(), true);
+  await seite.keyboard.press("Escape");
+  await weiter(seite);
+  await warteFrage(seite);
+  sauber(geoeffnet);
+});

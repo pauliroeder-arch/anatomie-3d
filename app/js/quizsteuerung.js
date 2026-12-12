@@ -63,7 +63,19 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
     const zeichne = () => {
       const richtig = frageRichtig(wertungen);
-      const knoepfe = [{ text: "Karte zeigen", aktion: () => atlas.waehle(struktur.id, { fliegen: false }) }];
+      // In der Runde klappt „Karte zeigen“ die Karte in der Wertung auf (die Infokarte wäre eine Sackgasse).
+      const knoepfe = [
+        {
+          text: "Karte zeigen",
+          aktion: ({ karte } = {}) => {
+            if (fertigMit) {
+              if (karte) karte.open = true;
+              return;
+            }
+            atlas.waehle(struktur.id, { fliegen: false, quiz: true });
+          },
+        },
+      ];
       if (fertigMit) {
         knoepfe.push({
           text: "Weiter",
@@ -96,11 +108,11 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     const struktur = kontext.nachId.get(id);
     if (!struktur) {
       aktuell = null;
-      return atlas.waehle(id, { fliegen: false });
+      return atlas.waehle(id, { fliegen: false, quiz: true });
     }
     if (!abfragbar(struktur)) {
       aktuell = null;
-      return atlas.waehle(id, { fliegen: false, zusatz: "Knorpel wird nicht abgefragt." });
+      return atlas.waehle(id, { fliegen: false, zusatz: "Knorpel wird nicht abgefragt.", quiz: true });
     }
     const fragenDaten = frage(struktur);
     aktuell = struktur.id;
