@@ -100,10 +100,12 @@ def test_bezugskarte_nennt_die_muskeln_und_verlinkt_sie(karten):
     ]
     assert k["listen"] == [{"titel": "Muskeln", "ids": ["gluteus-maximus-l", "tensor-fasciae-latae-l"]}]
     assert k["im_skript"] is True
-    assert k["sehne"] is True, "Sehnen und Faszien erscheinen silbrig-weiß"
-    assert "sehne" not in karten["gluteus-maximus-r"]
+    assert k["aussehen"] == "sehne", "Sehnen und Faszien erscheinen silbrig-weiß"
+    assert "sehne" not in k, "das alte Feld „sehne“ gibt es nicht mehr"
+    assert "aussehen" not in karten["gluteus-maximus-r"]
     achilles = karten["tendo-calcaneus-r"]
     assert achilles["deutsch"] == "Achillessehne"
+    assert achilles["aussehen"] == "sehne"
     assert achilles["listen"] == [{"titel": "Muskeln", "ids": ["gastrocnemius-r", "soleus-r"]}]
 
 

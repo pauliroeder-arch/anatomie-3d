@@ -60,10 +60,10 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
   assert.deepEqual(eigeneAdressen(probe), ["js/main.js", "bild.png", "muster.svg", "/wurzel"]);
 });
 
-test("echte Einzeldatei: keine eigenen Adressen, Inhalte und beide Modelle wie im Repo, unter 16 MiB", async () => {
+test("echte Einzeldatei: keine eigenen Adressen, Inhalte und alle Modelle wie im Repo, unter 16 MiB", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
-  assert.deepEqual(Object.keys(MODELLE), ["knochen", "muskeln"]);
+  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln"]);
   for (const [name, pfad] of Object.entries(MODELLE)) {
     const glb = await readFile(new URL(`../app/${pfad}`, import.meta.url));
     assert.ok(modell(seite, name).equals(glb), `Modell ${name} weicht von app/${pfad} ab`);

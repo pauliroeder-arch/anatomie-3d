@@ -12347,7 +12347,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "sehne": true
+   "aussehen": "sehne"
   },
   {
    "id": "tendo-calcaneus-l",
@@ -12379,7 +12379,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "sehne": true
+   "aussehen": "sehne"
   },
   {
    "id": "tractus-iliotibialis-r",
@@ -12411,7 +12411,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "sehne": true
+   "aussehen": "sehne"
   },
   {
    "id": "tractus-iliotibialis-l",
@@ -12443,7 +12443,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "sehne": true
+   "aussehen": "sehne"
   },
   {
    "id": "ligg-sacroiliaca-anteriora-r",

@@ -12,6 +12,8 @@ test("claude:search nennt beide Beine und das Isolieren", async () => {
   assert.match(suche, /isoliert/);
   assert.match(suche, /Muskelebene/);
   assert.match(suche, /Sehnen/);
+  assert.match(suche, /Bandebene/);
+  assert.match(suche, /Gelenkknorpel/);
 });
 
 test("Beschreibung der 3D-Ansicht nennt beide Beine", async () => {
@@ -28,9 +30,15 @@ test("Kein Text nennt nur das rechte Bein", async () => {
   }
 });
 
-test("Quellen nennen Knochen und Muskeln aus Z-Anatomy", async () => {
+test("Quellen nennen Knochen, Bänder und Muskeln aus Z-Anatomy", async () => {
   const html = await lies("app/index.html");
-  assert.match(html, /<p>Die Knochen und Muskeln stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
+  assert.match(html, /<p>Die Knochen, Bänder und Muskeln stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
+  // „geglättet“ gilt nur für die Knochen: Bänder entstehen aus den Z-Anatomy-Modifiern, Muskeln sind ungeglättet.
+  assert.doesNotMatch(html, /Die Modelldatei dieser App ist daraus abgeleitet \([^)]*geglättet/);
+  assert.match(html, /Knochen geglättet/);
+  assert.match(html, /Bänder mit den Modifiern von Z-Anatomy/);
+  assert.match(html, /Muskeln ungeglättet/);
+  assert.match(html, /Der Gelenkknorpel ist erzeugt und vereinfacht dargestellt/);
   assert.match(html, /Sehnen[^<]*nach den Materialien von Z-Anatomy/);
   // Verändertes Modell: Die Rectus-femoris-Sehne ist über die Patella gelegt; Seite und Lizenzdatei sagen es
   assert.match(html, /M\. rectus femoris[^<]*über die Patella gelegt[^<]*„eingelagert in Quadricepssehne“/);
@@ -38,4 +46,8 @@ test("Quellen nennen Knochen und Muskeln aus Z-Anatomy", async () => {
   assert.match(lizenz, /das Muskelmodell `app\/models\/muskeln\.glb`/);
   assert.match(lizenz, /\*\*Muskeln:\*\*/);
   assert.match(lizenz, /M\. rectus femoris[^\n]*über die Patella gelegt/);
+  assert.match(lizenz, /das Bandmodell `app\/models\/baender\.glb`/);
+  assert.match(lizenz, /\*\*Bänder:\*\*[^\n]*Modifier[^\n]*Lig\. patellae[^\n]*M\. rectus femoris[^\n]*Verhältnis 0,5/);
+  assert.match(lizenz, /das Knorpelmodell `app\/models\/knorpel\.glb`/);
+  assert.match(lizenz, /\*\*Gelenkknorpel:\*\*[^\n]*nicht aus Z-Anatomy[^\n]*Gelenkspalt[^\n]*Bewegung[^\n]*vereinfacht/);
 });

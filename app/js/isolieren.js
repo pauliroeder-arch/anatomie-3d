@@ -1,9 +1,12 @@
 // Isolieren: welche Objekte allein zu sehen sind. Rein, ohne DOM.
 
-/** Objekte einer Struktur: ein Knochen oder Muskel selbst, sonst eine Kopie ihres Felds `knochen`; ohne Struktur keine. */
+/** Typen mit einem eigenen Netz im Modell (Knochen, Muskel, Band, Gelenkknorpel); Teile und Punkte liegen auf Knochen. */
+export const EIGENES_NETZ = new Set(["knochen", "muskel", "band", "knorpel"]);
+
+/** Objekte einer Struktur: eine mit eigenem Netz selbst, sonst eine Kopie ihres Felds `knochen`; ohne Struktur keine. */
 export function sichtbarVon(struktur) {
   if (!struktur) return [];
-  return struktur.typ === "knochen" || struktur.typ === "muskel" ? [struktur.id] : [...(struktur.knochen ?? [])];
+  return EIGENES_NETZ.has(struktur.typ) ? [struktur.id] : [...(struktur.knochen ?? [])];
 }
 
 /** Keine Isolierung: alles ist zu sehen. */

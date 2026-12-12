@@ -126,3 +126,34 @@ test("Treffer tragen die Ebene ihrer Struktur, für das Ebenen-Symbol", () => {
   assert.equal(suche(ECHT, "femur")[0].ebene, "knochen");
   assert.equal(suche(ECHT, "tuber isch")[0].ebene, "knochen");
 });
+
+// Stufe 5a: Bänder und Gelenkknorpel in der Suche
+const struktur = (id, typ, ebene, latein, deutsch = "", suchbegriffe = []) => ({ id, typ, ebene, latein, deutsch, suchbegriffe });
+const MIT_BAENDERN = baueIndex([
+  struktur("gluteus-maximus-r", "muskel", "muskeln", "M. gluteus maximus"),
+  struktur("lig-talofibulare-anterius-r", "band", "baender", "Lig. talofibulare anterius"),
+  struktur("lig-talofibulare-posterius-r", "band", "baender", "Lig. talofibulare posterius"),
+  struktur("lig-calcaneonaviculare-plantare-r", "band", "baender", "Lig. calcaneonaviculare plantare", "Pfannenband"),
+  struktur("talus-r", "knochen", "knochen", "Talus", "Sprungbein"),
+  struktur("femur-r", "knochen", "knochen", "Femur", "Oberschenkelknochen"),
+  struktur("knorpel-femur-tibia-r", "knorpel", "baender", "Cartilago articularis (Femur – Tibia)", "Gelenkknorpel",
+    ["Knorpel", "Gelenkknorpel", "Cartilago articularis"]),
+]);
+
+test("Bänder: mit und ohne Vorsatz Lig., Ligamentum", () => {
+  for (const q of ["talofibulare anterius", "Lig. talofibulare anterius", "ligamentum talofibulare anterius", "ligg talofibulare ant"]) {
+    assert.equal(erster(q, MIT_BAENDERN), "lig-talofibulare-anterius-r", q);
+  }
+  assert.equal(erster("Pfannenband", MIT_BAENDERN), "lig-calcaneonaviculare-plantare-r");
+  assert.equal(suche(MIT_BAENDERN, "Pfannenband")[0].ebene, "baender");
+});
+
+test("Bänder ändern die Muskel- und Knochensuche nicht", () => {
+  assert.equal(erster("M. gluteus", MIT_BAENDERN), "gluteus-maximus-r");
+  assert.equal(erster("Femur", MIT_BAENDERN), "femur-r");
+});
+
+test("Gelenkknorpel wird gefunden", () => {
+  assert.equal(erster("Gelenkknorpel", MIT_BAENDERN), "knorpel-femur-tibia-r");
+  assert.equal(erster("Cartilago articularis (Femur – Tibia)", MIT_BAENDERN), "knorpel-femur-tibia-r");
+});

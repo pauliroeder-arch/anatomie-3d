@@ -11,3 +11,26 @@ test("Ladetext mit Fortschritt", () => {
   assert.equal(ladeText(1.2e6, 2.7e6), "Modell wird geladen … 1,2 von 2,7 MB");
   assert.equal(ladeText(0, 2.7e6), "Modell wird geladen … 0,0 von 2,7 MB");
 });
+
+/** Kleines Ersatz-Dokument für SVG-Symbole: zählt Kinder nach Tag. */
+function ersatzDokument() {
+  const knoten = (tag) => ({
+    tag, attribute: {}, kinder: [],
+    setAttribute(name, wert) { this.attribute[name] = wert; },
+    append(...neu) { this.kinder.push(...neu); },
+  });
+  return { createElementNS: (_, tag) => knoten(tag), createElement: (tag) => knoten(tag) };
+}
+
+test("Ebenen: Knochen, Bänder, Muskeln in dieser Reihenfolge", async () => {
+  const { EBENEN, EBENEN_NAMEN } = await import("../app/js/oberflaeche.js");
+  assert.deepEqual(EBENEN, ["knochen", "baender", "muskeln"]);
+  assert.equal(EBENEN_NAMEN.baender, "Bänder");
+});
+
+test("Ebenen-Symbol der Bänder: zwei parallele schräge Striche", async () => {
+  const { ebenenSymbol } = await import("../app/js/oberflaeche.js");
+  const symbol = ebenenSymbol(ersatzDokument(), "baender");
+  assert.equal(symbol.attribute["data-ebene"], "baender");
+  assert.equal(symbol.kinder.filter((k) => k.tag === "path").length, 2);
+});

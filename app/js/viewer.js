@@ -1,4 +1,5 @@
 // 3D-Ansicht: Laden mit Fortschritt, Knochenmaterial, Licht, Kamera und Steuerung.
+import { EIGENES_NETZ } from "./isolieren.js";
 
 // three.js kommt erst mit der Ansicht (dynamischer Import). So hängen Suche und Karten nicht daran, auch nicht in der
 // Einzeldatei: Dort zöge esbuild statische Importe an den Anfang des Bündels.
@@ -18,6 +19,20 @@ const MUSKEL = 0x9e3b35;
 const SEHNE = 0xd9d5ca; // silbrig-weiß
 const SEHNE_RAUHEIT = 0.4; // Sehnen glänzen etwas mehr als der Muskelbauch
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
+// Aussehen je Gewebe: Farbe, Rauheit, eigene Deckkraft (Schleimbeutel scheinen durch), Versatz zur Kamera (dünner
+// Gelenkknorpel auf dem Knochen zeichnet vor ihm).
+const AUSSEHEN = {
+  knochen: { farbe: KNOCHEN, rauheit: 0.8 },
+  muskel: { farbe: MUSKEL, rauheit: 0.55 },
+  sehne: { farbe: SEHNE, rauheit: SEHNE_RAUHEIT },
+  band: { farbe: 0xe6e3dc, rauheit: 0.3 },
+  faserknorpel: { farbe: 0xd2e0ea, rauheit: 0.45 },
+  fett: { farbe: 0xe5c46a, rauheit: 0.6 },
+  schleimbeutel: { farbe: 0xbcd6ea, rauheit: 0.3, deckkraft: 0.45 },
+  knorpel: { farbe: 0xc9dcef, rauheit: 0.25, versatz: true },
+};
+// Aussehen eines Netzes ohne eigenen Eintrag, je Ebene
+const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", muskeln: "muskel" };
 const KARMIN = 0xc1121f;
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
@@ -151,7 +166,7 @@ class Viewer {
 
     // Ebenen: je eine Gruppe; die Knochen sind von Anfang an da, die übrigen kommen mit ladeEbene.
     this.ebenen = new Map();
-    this.#nimmEbene("knochen", modell);
+    this.#nimmEbene("knochen", modell, [modell]);
     this.modell = modell;
     this.szene.add(modell);
     this.szene.updateMatrixWorld(true);
@@ -270,7 +285,7 @@ class Viewer {
   /** Fokus: Knochen oder Muskel → er normal, alle anderen blass, die übrigen Muskeln fast durchsichtig. Teil oder
    *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker. null hebt alles auf. */
   waehle(struktur, { fliegen = false } = {}) {
-    const selbst = struktur && (struktur.typ === "knochen" || struktur.typ === "muskel");
+    const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
     this.#eigen = !struktur ? null : selbst ? [struktur.id] : (struktur.knochen ?? []);
     this.#auswahl = struktur;
     this.#markiere();
@@ -410,16 +425,20 @@ class Viewer {
     return true;
   }
 
-  /** Lädt eine weitere Ebene (glTF als ArrayBuffer), zunächst ausgeblendet. Auswahl, Isolierung und Durchsicht gelten
-   *  gleich auch für sie. `sehnen`: IDs, die silbrig-weiß statt rot erscheinen. */
-  async ladeEbene(name, puffer, { sehnen = [] } = {}) {
+  /** Lädt eine weitere Ebene (ein glTF als ArrayBuffer oder mehrere als Liste), zunächst ausgeblendet. Auswahl,
+   *  Isolierung und Durchsicht gelten gleich auch für sie. `aussehen`: ID → Gewebe (sehne, band, faserknorpel, fett,
+   *  schleimbeutel, knorpel); ohne Eintrag das Gewebe der Ebene. */
+  async ladeEbene(name, puffer, { aussehen = {} } = {}) {
     if (this.ebenen.has(name)) return;
-    const gltf = await new GLTFLoader().parseAsync(puffer, "");
+    const lader = new GLTFLoader();
+    const szenen = (await Promise.all([puffer].flat().map((p) => lader.parseAsync(p, "")))).map((gltf) => gltf.scene);
     if (this.ebenen.has(name)) return;
-    gltf.scene.visible = false;
-    this.#nimmEbene(name, gltf.scene, { sehnen });
-    this.szene.add(gltf.scene);
-    gltf.scene.updateMatrixWorld(true);
+    const gruppe = new THREE.Group();
+    gruppe.add(...szenen);
+    gruppe.visible = false;
+    this.#nimmEbene(name, gruppe, szenen, { aussehen });
+    this.szene.add(gruppe);
+    gruppe.updateMatrixWorld(true);
     for (const netz of this.objekte.values()) {
       if (netz.userData.ebene === name) netz.visible = !this.#isoliert || this.#isoliert.includes(netz.userData.id);
     }
@@ -453,22 +472,20 @@ class Viewer {
   }
 
   /** Netze einer Ebene übernehmen: ein benannter Knoten je Struktur (Name = ID), das Netz hängt darunter. */
-  #nimmEbene(name, gruppe, { sehnen = [] } = {}) {
-    for (const knoten of gruppe.children) {
+  #nimmEbene(name, gruppe, szenen, { aussehen = {} } = {}) {
+    for (const knoten of szenen.flatMap((szene) => szene.children)) {
       let netz = null;
       knoten.traverse((objekt) => {
         if (!netz && objekt.isMesh) netz = objekt;
       });
       if (!netz || !knoten.name) continue;
+      const gewebe = AUSSEHEN[aussehen[knoten.name]] ? aussehen[knoten.name] : (AUSSEHEN_DER_EBENE[name] ?? "knochen");
+      const { farbe, rauheit, deckkraft = 1, versatz = false } = AUSSEHEN[gewebe];
       // Muskeln: Die Punktfarbe des Modells trägt den Sehnenanteil (Rot, 0 bis 1; Z-Anatomy-Material „Tendon“).
-      // Reine Sehnen (`sehnen`) haben keine, sie sind ganz silbrig-weiß.
-      const ganzeSehne = name !== "knochen" && sehnen.includes(knoten.name);
-      const farbe = name === "knochen" ? KNOCHEN : ganzeSehne ? SEHNE : MUSKEL;
-      const rauheit = name === "knochen" ? 0.8 : ganzeSehne ? SEHNE_RAUHEIT : 0.55;
-      const sehnenanteil = name !== "knochen" && !ganzeSehne && netz.geometry.hasAttribute("color");
-      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil });
-      netz.userData.id = knoten.name;
-      netz.userData.ebene = name;
+      // Reine Sehnen haben das Aussehen „sehne“ und sind ganz silbrig-weiß.
+      const sehnenanteil = gewebe === "muskel" && netz.geometry.hasAttribute("color");
+      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, versatz });
+      Object.assign(netz.userData, { id: knoten.name, ebene: name, gewebe, deckkraft });
       this.objekte.set(knoten.name, netz);
     }
     this.ebenen.set(name, gruppe);
@@ -477,7 +494,7 @@ class Viewer {
   /** Markierung in Karmin um die Anker der Auswahl, nur auf ihren eigenen Knochen. */
   #markiere() {
     const struktur = this.#auswahl;
-    const selbst = struktur && (struktur.typ === "knochen" || struktur.typ === "muskel");
+    const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
     const anker = struktur && !selbst ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
     for (const [id, netz] of this.objekte) {
       const werte = netz.material.userData.uniforms;
@@ -487,21 +504,22 @@ class Viewer {
     }
   }
 
-  /** Blässe und Deckkraft aller Netze aus Fokus und Durchsicht. Im Fokus sind die übrigen Muskeln fast durchsichtig
-   *  (antippbar, verdecken aber keine Knochenpunkte); Knochen werden nur blass. */
+  /** Blässe und Deckkraft aller Netze aus Fokus, Durchsicht und eigener Deckkraft (Schleimbeutel). Im Fokus sind die
+   *  übrigen Muskeln, Bänder und Knorpel fast durchsichtig (antippbar, verdecken aber keine Knochenpunkte); Knochen
+   *  werden nur blass. */
   #materialien() {
     for (const netz of this.objekte.values()) {
-      const { id, ebene } = netz.userData;
+      const { id, ebene, deckkraft = 1 } = netz.userData;
       const eigen = !this.#eigen || this.#eigen.includes(id);
       const geist = ebene !== "knochen" && !eigen;
       const material = netz.material;
       material.userData.uniforms.uBlass.value = eigen ? 0 : 1;
-      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1);
+      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft;
       if (material.transparent !== material.opacity < 1) {
         material.transparent = material.opacity < 1;
         material.needsUpdate = true;
       }
-      material.depthWrite = !geist;
+      material.depthWrite = !geist && deckkraft >= 1;
       netz.userData.geist = geist;
     }
     this.zeichneBald();
@@ -564,16 +582,18 @@ class Viewer {
   }
 
   /** Netze, die gerade zu sehen sind (der Raycaster von three.js prüft `visible` nicht). Ohne `geister` nur die
-   *  deckenden: Durch die fast durchsichtigen Muskeln im Fokus bleiben Knochenpunkte zu sehen. */
+   *  deckenden: Durch die fast durchsichtigen Muskeln im Fokus und durch Schleimbeutel bleiben Knochenpunkte zu sehen. */
   #sichtbareNetze({ geister = true } = {}) {
+    const deckend = (netz) => !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1;
     return [...this.objekte.values()].filter(
-      (netz) => netz.visible && (geister || !netz.userData.geist) && this.ebenen.get(netz.userData.ebene)?.visible,
+      (netz) => netz.visible && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
     );
   }
 
-  /** Kugel, die der Kameraflug zeigen soll: der ganze Knochen oder Muskel oder die Anker mit etwas Umgebung. */
+  /** Kugel, die der Kameraflug zeigen soll: das ganze eigene Netz (Knochen, Muskel, Band, Knorpel) oder die Anker
+   *  mit etwas Umgebung. */
   #rahmenVon(struktur) {
-    if (struktur.typ === "knochen" || struktur.typ === "muskel") {
+    if (EIGENES_NETZ.has(struktur.typ)) {
       const netz = this.objekte.get(struktur.id);
       if (!netz) return null;
       const kugel = new THREE.Box3().setFromObject(netz).getBoundingSphere(new THREE.Sphere());
@@ -720,9 +740,11 @@ float knochenStruktur(vec3 p) {
 
 /** Material der Ebenen: Grundfarbe mit feiner Oberflächenstruktur, Markierung um bis zu 8 Anker und Blässe.
  *  `sehnenanteil`: Das Netz trägt je Punkt den Sehnenanteil als Farbe (Rot, 0 bis 1); er mischt die Grundfarbe
- *  zur Sehnenfarbe und macht die Fläche etwas glatter. Die Punktfarbe selbst färbt nichts. */
-function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false } = {}) {
+ *  zur Sehnenfarbe und macht die Fläche etwas glatter. Die Punktfarbe selbst färbt nichts. `versatz`: zur Kamera hin
+ *  versetzt (polygonOffset), damit ein dünner Belag nicht im Knochen darunter flackert. */
+function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz = false } = {}) {
   const material = new THREE.MeshStandardMaterial({ color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil });
+  if (versatz) Object.assign(material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
   const uniforms = {
     uMarkPunkte: { value: Array.from({ length: MAX_ANKER }, () => new THREE.Vector3()) },
     uMarkAnzahl: { value: 0 },

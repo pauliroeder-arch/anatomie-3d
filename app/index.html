@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lernatlas untere Extremität</title>
-<meta name="claude:search" content="Drehbares 3D-Modell von Becken, Lendenwirbelsäule und beiden Beinen zum Lernen für die Physiotherapie-Prüfung: Knochen mit 176 geprüften Knochenpunkten (88 je Seite) und eine zuschaltbare Muskelebene mit 52 Muskeln je Bein, die Sehnen silbrig-weiß vom roten Muskelbauch abgesetzt. Knochen, Punkt oder Muskel antippen oder suchen: Eine Karte zeigt zuerst den lateinischen Namen, dazu Ursprung, Ansatz und Innervation, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung. Die Auswahl lässt sich isoliert ansehen und von allen Seiten drehen.">
+<meta name="claude:search" content="Drehbares 3D-Modell von Becken, Lendenwirbelsäule und beiden Beinen zum Lernen für die Physiotherapie-Prüfung: Knochen mit 176 geprüften Knochenpunkten (88 je Seite) eine zuschaltbare Bandebene mit 42 Bändern, Menisken und Schleimbeuteln je Bein samt vereinfachtem Gelenkknorpel und eine zuschaltbare Muskelebene mit 52 Muskeln je Bein, die Sehnen silbrig-weiß vom roten Muskelbauch abgesetzt. Knochen, Punkt, Band oder Muskel antippen oder suchen: Eine Karte zeigt zuerst den lateinischen Namen, dazu Ursprung, Ansatz und Innervation, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung. Die Auswahl lässt sich isoliert ansehen und von allen Seiten drehen.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,6 +220,7 @@ button:hover { border-color: var(--leise); }
     <button type="button" id="ebenen-knopf" aria-expanded="false" aria-controls="ebenen-feld">Ebenen</button>
     <div id="ebenen-feld" class="ebenen-feld" hidden>
       <label><span>Knochen</span><input type="checkbox" role="switch" id="ebene-knochen" checked></label>
+      <label><span>Bänder</span><input type="checkbox" role="switch" id="ebene-baender"></label>
       <label><span>Muskeln</span><input type="checkbox" role="switch" id="ebene-muskeln"></label>
       <div class="regler-titel"><span id="durchsicht-titel">Durchsichtigkeit: Knochen</span><output id="durchsicht-wert" for="durchsicht">0 %</output></div>
       <input type="range" id="durchsicht" min="0" max="80" step="5" value="0" aria-labelledby="durchsicht-titel">
@@ -239,10 +240,11 @@ button:hover { border-color: var(--leise); }
     </button>
   </div>
   <h3>3D-Modell</h3>
-  <p>Die Knochen und Muskeln stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
-  <p>Die Modelldatei dieser App ist daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und beiden Beinen, geglättet, leicht vereinfacht, Zahlenformate verkleinert) und steht ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
+  <p>Die Knochen, Bänder und Muskeln stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
+  <p>Die Modelldateien dieser App sind daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und beiden Beinen; Knochen geglättet, Bänder mit den Modifiern von Z-Anatomy geformt, Muskeln ungeglättet; leicht vereinfacht, Zahlenformate verkleinert) und stehen ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
   <p>Sehnen sind silbrig-weiß, Muskelbäuche rot. Welche Flächen eines Muskels Sehne sind, ist nicht von Hand gesetzt, sondern nach den Materialien von Z-Anatomy (Material „Tendon“).</p>
   <p>Die Sehne des M. rectus femoris ist über die Patella gelegt, wie es die Zusammenfassung beschreibt (Patella „eingelagert in Quadricepssehne“). Z-Anatomy führt sie durch und hinter die Patella; dafür ist das Netz dort nur nach vorn verschoben.</p>
+  <p>Der Gelenkknorpel ist erzeugt und vereinfacht dargestellt: Z-Anatomy hat für das Bein keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells und aus durchgespielten Bewegungen berechnet.</p>
   <h3>Programm</h3>
   <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Der Code der App steht unter der MIT-Lizenz.</p>
   <h3>Inhalte</h3>

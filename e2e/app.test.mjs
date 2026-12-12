@@ -1173,3 +1173,154 @@ test("Muskeln: Vorschlag mit Muskel-Symbol, Enter öffnet die Karte mit U, A, I 
   assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true);
   assert.deepEqual(konsolenfehler, []);
 });
+
+const knochenSchalter = (seite) => seite.getByRole("switch", { name: "Knochen" });
+const baenderSchalter = (seite) => seite.getByRole("switch", { name: "Bänder" });
+/** Ebenen über ihre Schalter einschalten (ein Öffnen des Felds) und warten, bis ihre Netze da sind. */
+async function ebenenAn(seite, ...namen) {
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  for (const name of namen) await seite.getByRole("switch", { name }).check();
+  if (namen.includes("Bänder")) {
+    await geladen(seite, "lig-patellae-r");
+    await geladen(seite, "knorpel-os-coxae-femur-r");
+  }
+  if (namen.includes("Muskeln")) await geladen(seite, "gluteus-maximus-r");
+}
+/** Kamera 0,5 m vom Schwerpunkt eines Netzes, in Richtung `von` versetzt; gibt seine Bildschirmposition zurück. */
+const blickAuf = (seite, id, von) =>
+  seite.evaluate(
+    ({ id, von }) => {
+      const viewer = window.__atlas.viewer;
+      const mitte = viewer.schwerpunkt(id);
+      viewer.setzeKameraZustand({ position: mitte.toArray().map((wert, i) => wert + von[i] * 0.5), ziel: mitte.toArray() });
+      return viewer.bildschirmPosition(mitte);
+    },
+    { id, von },
+  );
+
+test("Bänder: beim Start aus, Schalter zeigt sie, Tipp öffnet die Karte", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler, fremde } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.has("lig-patellae-r")), false);
+  await ebenenAn(seite, "Bänder");
+  assert.equal(await baenderSchalter(seite).isChecked(), true);
+  await knochenSchalter(seite).uncheck();
+  // Von rechts außen (−x) liegt das Außenband des Knies frei.
+  const p = await blickAuf(seite, "lig-collaterale-fibulare-r", [-1, 0, 0]);
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), "lig-collaterale-fibulare-r");
+  const karte = seite.locator("#karte");
+  assert.equal(await karte.locator("h2").innerText(), "Lig. collaterale fibulare");
+  assert.match(await karte.locator(".kern").innerText(), /Gruppe:\s*Knie/);
+  assert.deepEqual(konsolenfehler, []);
+  assert.deepEqual(fremde, []);
+});
+
+test("Bänder und Muskeln: außen gewinnt der Muskel", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await ebenenAn(seite, "Bänder", "Muskeln");
+  await knochenSchalter(seite).uncheck();
+  const p = await blickAuf(seite, "lig-patellae-r", [0, 0, 1]);
+  const erster = () => seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, p);
+  assert.equal(await erster(), "rectus-femoris-r");
+  await muskelSchalter(seite).uncheck();
+  assert.equal(await erster(), "lig-patellae-r");
+});
+
+test("Schleimbeutel durchscheinend: Knochenpunkt dahinter antippbar, daneben wählt der Tipp den Schleimbeutel", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await ebenenAn(seite, "Bänder");
+  const m = await blickAuf(seite, "recessus-suprapatellaris-r", [0, 0, 1]);
+  const lage = await seite.evaluate(({ x, y }) => {
+    const atlas = window.__atlas;
+    const viewer = atlas.viewer;
+    const treffer = viewer.strahl(x, y);
+    // Ein Knochenpunkt auf dem Femur, direkt hinter dem Recessus suprapatellaris
+    const femur = treffer.find((t) => t.id === "femur-r");
+    atlas.daten.strukturen.push({
+      id: "probe-hinten", typ: "punkt", ebene: "knochen", latein: "Probe hinten", deutsch: "Probestelle", region: "Femur",
+      knochen: ["femur-r"], form: "punkt", anker: [femur.punkt], radius: 0.01,
+      kern: [], mehr: [], listen: [], hinweis: "", quellen: [], suchbegriffe: [], im_skript: false,
+    });
+    const netz = viewer.objekte.get("recessus-suprapatellaris-r");
+    const vorher = { deckkraft: netz.userData.deckkraft, tiefe: netz.material.depthWrite, opazitaet: netz.material.opacity };
+    atlas.waehle("femur-r", { fliegen: false });
+    return {
+      vorn: treffer[0].id, ...vorher,
+      daneben: viewer.bildschirmPosition(viewer.schwerpunkt(netz.userData.id).add({ x: 0, y: 0.02, z: 0 })),
+    };
+  }, m);
+  assert.equal(lage.vorn, "recessus-suprapatellaris-r");
+  // Durchscheinend schon ohne Auswahl, und ohne Tiefenpuffer: Marker dahinter bleiben zu sehen
+  assert.ok(lage.deckkraft < 0.5 && lage.opazitaet < 0.5, `Schleimbeutel zu deckend: ${JSON.stringify(lage)}`);
+  assert.equal(lage.tiefe, false, "Schleimbeutel schreibt in den Tiefenpuffer");
+  const punkt = await position(seite, "probe-hinten");
+  await seite.mouse.click(punkt.x, punkt.y);
+  assert.equal(await auswahl(seite), "probe-hinten");
+  assert.ok(abstand(lage.daneben, punkt) > 22, "zu nah am Marker");
+  await seite.mouse.click(lage.daneben.x, lage.daneben.y);
+  assert.equal(await auswahl(seite), "recessus-suprapatellaris-r");
+});
+
+test("Knorpel: Suche, Karte, isoliert antippen", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  const feld = seite.locator("#suche");
+  await feld.fill("Cartilago articularis (Os coxae – Femur)");
+  await seite.waitForFunction(() =>
+    document.querySelector("#vorschlaege [role=option] strong")?.textContent === "Cartilago articularis (Os coxae – Femur)");
+  await feld.press("Enter");
+  await geladen(seite, "knorpel-os-coxae-femur-r");
+  assert.equal(await auswahl(seite), "knorpel-os-coxae-femur-r");
+  assert.equal(await seite.locator("#ebene-baender").isChecked(), true);
+  const karte = seite.locator("#karte");
+  assert.match(await karte.locator(".kern").innerText(), /Gelenkfläche:\s*Caput femoris bis auf Fovea capitis/);
+  assert.match(await karte.locator(".karte-hinweis").innerText(), /Vereinfacht dargestellt/);
+  await karte.getByRole("button", { name: "Isolieren" }).click();
+  assert.deepEqual(await isoliert(seite), ["knorpel-os-coxae-femur-r"]);
+  // Von vorn außen auf den Hüftkopf: Der Knorpel liegt frei, ein Tipp auf ihn behält die Auswahl.
+  const p = await blickAuf(seite, "knorpel-os-coxae-femur-r", [-0.6, 0, 0.8]);
+  const treffer = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, p);
+  assert.equal(treffer, "knorpel-os-coxae-femur-r");
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), "knorpel-os-coxae-femur-r");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Knorpel zeichnet vor dem Knochen, Durchsicht der Bänder wirkt auf ihn", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await bereit(seite);
+  await ebenenAn(seite, "Bänder");
+  const material = await seite.evaluate(() => {
+    const m = window.__atlas.viewer.objekte.get("knorpel-calcaneus-os-cuboideum-r").material;
+    return { an: m.polygonOffset, faktor: m.polygonOffsetFactor };
+  });
+  assert.equal(material.an, true);
+  assert.ok(material.faktor < 0, `polygonOffsetFactor ${material.faktor}`);
+  await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
+  const deckend = (id) => seite.evaluate((id) => window.__atlas.viewer.objekte.get(id).material.opacity, id);
+  assert.ok((await deckend("knorpel-os-coxae-femur-r")) < 1, "Knorpel bleibt deckend");
+  assert.equal(await deckend("lig-patellae-r"), 0.5);
+  assert.equal(await deckend("femur-r"), 1);
+  assert.equal(await seite.locator("#durchsicht-titel").innerText(), "Durchsichtigkeit: Bänder");
+});
+
+test("Band aus der Suche bei ausgeschalteter Ebene: Ebene an, Auswahl, Flug", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  const vorher = await seite.evaluate(() => window.__atlas.viewer.kamera.position.toArray());
+  const feld = seite.locator("#suche");
+  await feld.fill("Lig. cruciatum anterius");
+  await seite.waitForFunction(() => document.querySelector("#vorschlaege [role=option] strong")?.textContent === "Lig. cruciatum anterius");
+  await seite.locator("#vorschlaege [role=option]").first().click();
+  await geladen(seite, "lig-cruciatum-anterius-r");
+  assert.equal(await auswahl(seite), "lig-cruciatum-anterius-r");
+  assert.equal(await seite.locator("#ebene-baender").isChecked(), true);
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("lig-cruciatum-anterius-r").material.opacity === 1);
+  const nachher = await seite.evaluate(() => window.__atlas.viewer.kamera.position.toArray());
+  assert.ok(Math.hypot(...nachher.map((wert, i) => wert - vorher[i])) > 0.05, "Kamera nicht bewegt");
+  assert.deepEqual(konsolenfehler, []);
+});

@@ -1,7 +1,7 @@
 // Einstieg: Oberfläche sofort, Inhalte und 3D-Ansicht parallel. Fällt die 3D-Ansicht aus, bleibt der Rest bedienbar.
-import { MODELLE } from "./modell.js";
+import { DATEIEN_DER_EBENE, MODELLE } from "./modell.js";
 import { eingebetteteDaten, eingebettetesModell } from "./eingebettet.js";
-import { baueOberflaeche } from "./oberflaeche.js";
+import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { baueIndex, suche } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
@@ -13,8 +13,8 @@ let isolierung = AUS;
 let suchindex = null;
 let nachId = new Map();
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
-const anzeige = { knochen: true, muskeln: false };
-const durchsicht = { knochen: 0, muskeln: 0 };
+const anzeige = { knochen: true, baender: false, muskeln: false };
+const durchsicht = { knochen: 0, baender: 0, muskeln: 0 };
 const ebeneGeladen = {};
 
 /** Struktur zu einer ID; ein Knochen im Modell, zu dem die Inhalte fehlen, ist trotzdem wählbar. */
@@ -36,7 +36,8 @@ atlas.waehle = (id, { fliegen = true } = {}) => {
   zeigeKarte(struktur);
   atlas.viewer?.waehle(struktur, { fliegen });
   atlas.viewer?.zeigeMarker(marker(struktur));
-  // Ein Muskel bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt mit seinem Netz.
+  // Ein Muskel, Band oder Knorpel bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
+  // mit seinem Netz.
   const ebene = struktur?.ebene;
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !atlas.viewer.objekte.has(struktur.id))) {
     atlas.zeigeEbene(ebene, true).then((an) => {
@@ -46,7 +47,7 @@ atlas.waehle = (id, { fliegen = true } = {}) => {
   return true;
 };
 
-/** Ebene ein- oder ausschalten. Die Muskeln werden beim ersten Einschalten entpackt; solange ist ihr Schalter
+/** Ebene ein- oder ausschalten. Bänder und Muskeln werden beim ersten Einschalten entpackt; solange ist ihr Schalter
  *  gesperrt. Gelingt das nicht, bleibt der Schalter aus und ein Hinweis sagt es. true, wenn die Ebene jetzt so steht. */
 atlas.zeigeEbene = async (name, an) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
@@ -61,7 +62,7 @@ atlas.zeigeEbene = async (name, an) => {
       anzeige[name] = false;
       ui.setzeEbene(name, false);
       ui.zeigeDurchsicht(aeussereEbene(), Math.round(durchsicht[aeussereEbene()] * 100));
-      ui.zeigeHinweis("Die Muskeln konnten nicht geladen werden.");
+      ui.zeigeHinweis(`Die ${EBENEN_NAMEN[name]} konnten nicht geladen werden.`);
       return false;
     }
   }
@@ -70,7 +71,8 @@ atlas.zeigeEbene = async (name, an) => {
   return true;
 };
 
-/** Nur die Auswahl zeigen (Knochen oder Muskel selbst, bei Teil und Punkt ihre Knochen); die Kamera fliegt hin.
+/** Nur die Auswahl zeigen (Knochen, Muskel, Band oder Knorpel selbst, bei Teil und Punkt ihre Knochen); die Kamera
+ *  fliegt hin.
  *  false, wenn das nicht geht. */
 atlas.isoliere = () => {
   const ids = sichtbarVon(gewaehlt ? atlas.struktur(gewaehlt) : null);
@@ -103,7 +105,7 @@ ui.verbindeSuche({ finde: (text) => (suchindex ? suche(suchindex, text) : []), w
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeEbenen({
   ebene: (name, an) => atlas.zeigeEbene(name, an),
-  // Der Regler gilt der äußersten eingeschalteten Ebene: mit Muskeln den Muskeln, sonst den Knochen.
+  // Der Regler gilt der äußersten eingeschalteten Ebene: mit Muskeln den Muskeln, sonst den Bändern, sonst den Knochen.
   durchsicht: (anteil) => {
     const ebene = aeussereEbene();
     durchsicht[ebene] = anteil;
@@ -179,18 +181,23 @@ async function ladeInhalte() {
 }
 
 function aeussereEbene() {
-  return anzeige.muskeln ? "muskeln" : "knochen";
+  return anzeige.muskeln ? "muskeln" : anzeige.baender ? "baender" : "knochen";
 }
 
-/** Lädt eine Ebene einmal: eingebettet (Einzeldatei) oder als Datei (Entwicklungsfassung). Scheitert es, darf
- *  der nächste Versuch neu laden. */
+/** Lädt eine Ebene einmal, mit allen ihren Dateien: eingebettet (Einzeldatei) oder als Datei
+ *  (Entwicklungsfassung). Scheitert es, darf der nächste Versuch neu laden. */
 function ladeEbene(name) {
   ebeneGeladen[name] ??= (async () => {
-    const puffer =
-      (await eingebettetesModell(document, name)) ??
-      (await (await import("./viewer.js")).ladeMitFortschritt(MODELLE[name], () => {}));
-    const sehnen = (atlas.daten?.strukturen ?? []).filter((s) => s.sehne).map((s) => s.id);
-    await atlas.viewer.ladeEbene(name, puffer, { sehnen });
+    const { ladeMitFortschritt } = await import("./viewer.js");
+    const puffer = await Promise.all(
+      (DATEIEN_DER_EBENE[name] ?? [name]).map(
+        async (datei) => (await eingebettetesModell(document, datei)) ?? ladeMitFortschritt(MODELLE[datei], () => {}),
+      ),
+    );
+    const aussehen = Object.fromEntries(
+      (atlas.daten?.strukturen ?? []).filter((s) => s.aussehen).map((s) => [s.id, s.aussehen]),
+    );
+    await atlas.viewer.ladeEbene(name, puffer, { aussehen });
   })().catch((fehler) => {
     delete ebeneGeladen[name];
     throw fehler;

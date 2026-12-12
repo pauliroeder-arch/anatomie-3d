@@ -1,8 +1,9 @@
 // Suche über Latein, Deutsch und Suchbegriffe (Abkürzungen), mit Tippfehler-Toleranz. Rein, ohne DOM.
 import { normalisiere } from "./text.js";
 
-const VORSATZ = new Set(["m", "mm", "musculus", "musculi"]);
-const TYPRANG = { muskel: 0, knochen: 1, teil: 2, punkt: 3 };
+// „M.“, „Mm.“ vor Muskeln, „Lig.“, „Ligg.“ vor Bändern fallen weg, wenn danach noch etwas kommt.
+const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligamentum", "ligamenta"]);
+const TYPRANG = { muskel: 0, band: 1, knochen: 2, knorpel: 3, teil: 4, punkt: 5 };
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
 const SPRACHRANG = { latein: 0, begriff: 1, deutsch: 2 };
 
@@ -27,7 +28,7 @@ export function damerau(a, b, max = Infinity) {
   return Math.min(vorher[b.length], max + 1);
 }
 
-/** Vorsatz „M.“, „Mm.“, „Musculus“, „Musculi“ fällt weg, wenn danach noch etwas kommt. */
+/** Vorsatz („M.“, „Musculus“, „Lig.“, „Ligamentum“ …) fällt weg, wenn danach noch etwas kommt. */
 function ohneVorsatz(text) {
   const woerter = text.split(" ");
   return woerter.length > 1 && VORSATZ.has(woerter[0]) ? woerter.slice(1).join(" ") : text;
