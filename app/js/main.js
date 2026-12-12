@@ -45,7 +45,11 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   gewaehlt = struktur?.id ?? null;
   // Isoliert: Die Ansicht wechselt zu den Knochen der neuen Auswahl. Kennt das Modell keinen davon, bleibt sie stehen.
   const neu = nachAuswahl(isolierung, struktur);
-  if (neu !== isolierung && atlas.viewer?.isoliere(neu.ids)) isolierung = neu;
+  if (neu !== isolierung && atlas.viewer?.isoliere(neu.ids)) {
+    isolierung = neu;
+    // Ein Nerv isoliert mit seinen Muskeln: gehen sie erst jetzt an, nimmt die Ansicht sie beim Laden dazu.
+    zeigeGebiet(struktur);
+  }
   // Erst die Karte: auf dem Handy verkleinert sie das Modellfeld, und der Kameraflug soll das schon wissen.
   // Solange das Quiz an ist, öffnet nur das Quiz selbst (`quiz: true`) eine Infokarte: sie würde den Namen verraten.
   if (karte && (!struktur || quiz || !atlas.quiz?.an())) zeigeKarte(struktur, zusatz);
@@ -91,14 +95,13 @@ atlas.zeigeEbene = async (name, an) => {
 };
 
 /** Nur die Auswahl zeigen (Knochen, Muskel, Band oder Knorpel selbst, bei Teil und Punkt ihre Knochen); die Kamera
- *  fliegt hin.
- *  false, wenn das nicht geht. */
-atlas.isoliere = () => {
+ *  fliegt hin. Gibt ein Versprechen: false, wenn das nicht geht. */
+atlas.isoliere = async () => {
   const struktur = gewaehlt ? atlas.struktur(gewaehlt) : null;
   const ids = sichtbarVon(struktur);
-  // Ein Nerv wird mit seinen Muskeln gezeigt: ist die Muskelebene noch aus, geht sie an (die Ansicht nimmt die
-  // Muskeln dazu, sobald sie geladen sind).
-  if (struktur?.typ === "nerv" && (struktur.gebiet?.length || struktur.gebiet_schwach?.length) && !anzeige.muskeln) atlas.zeigeEbene("muskeln", true);
+  // Ein Nerv wird mit seinen Muskeln gezeigt: Die Muskelebene geht an und wird abgewartet, bevor gerahmt wird.
+  await zeigeGebiet(struktur);
+  if (struktur && gewaehlt !== struktur.id) return false; // die Auswahl hat inzwischen gewechselt
   // Erst isolieren, dann fliegen: Der Flug soll schon den kleineren Mindestabstand kennen.
   if (!atlas.viewer || !ids.length || !atlas.viewer.isoliere(ids)) return false;
   isolierung = { an: true, ids };
@@ -107,6 +110,12 @@ atlas.isoliere = () => {
   if (rahmen) atlas.viewer.fliegeZu(rahmen);
   return true;
 };
+
+/** Schaltet die Muskelebene ein, wenn die Struktur ein Nerv mit Versorgungsgebiet ist (sie zeigt es mit). */
+async function zeigeGebiet(struktur) {
+  const hatGebiet = struktur?.typ === "nerv" && (struktur.gebiet?.length || struktur.gebiet_schwach?.length);
+  if (hatGebiet && !anzeige.muskeln) await atlas.zeigeEbene("muskeln", true);
+}
 
 /** Isolierung beenden; die Kamera bleibt, eine Auswahl ist wieder normal hervorgehoben und der Rest blass. */
 atlas.allesZeigen = () => {
