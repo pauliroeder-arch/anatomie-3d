@@ -1542,3 +1542,13 @@ test("Nerven: ein Nerv weit hinter dem ersten Treffer (Gegenseite des Beins) gew
   assert.ok(treffer.includes("n-ischiadicus-r"), "der Strahl trifft den Nerv irgendwo");
   assert.notEqual(treffer[0], "n-ischiadicus-r", `Strahl: ${treffer}`);
 });
+
+test("Nerven: Wahl eines Nervs schaltet die Muskelebene für sein Gebiet ein, im Quiz nicht", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("n-gluteus-superior-r", { fliegen: false }));
+  await geladen(seite, "gluteus-medius-r");
+  await seite.waitForFunction(() => document.getElementById("ebene-muskeln").checked);
+  assert.equal(await blass(seite, "gluteus-medius-r"), 0);
+  assert.deepEqual(konsolenfehler, []);
+});

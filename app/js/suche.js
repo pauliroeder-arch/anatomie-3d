@@ -5,6 +5,8 @@ import { normalisiere } from "./text.js";
 const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligamentum", "ligamenta", "n", "nn", "nervus", "nervi"]);
 const TYPRANG = { muskel: 0, nerv: 1, band: 2, knochen: 3, knorpel: 4, teil: 5, punkt: 6 };
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
+const NERV_VORSATZ = new Set(["n", "nn", "nervus", "nervi"]);
+const NERV_ZUSCHLAG = 25; // mehr als der Abstand zwischen „gleich“ (100) und „beginnt mit“ (80)
 const SPRACHRANG = { latein: 0, begriff: 1, deutsch: 2 };
 
 /** Damerau-Abstand (Optimal String Alignment). Liegt er über `max`, kommt `max + 1` zurück. */
@@ -80,7 +82,10 @@ function bewerte(name, eingabe, woerter) {
 /** Höchstens `max` Treffer {id, latein, deutsch, typ, ebene?, seite?}; Eingaben unter 2 Zeichen finden nichts.
  *  ebene steht nur da, wenn die Struktur eine hat (für das Ebenen-Symbol im Vorschlag). */
 export function suche(index, eingabe, max = 6) {
-  const text = ohneVorsatz(normalisiere(eingabe));
+  const roh = normalisiere(eingabe);
+  const text = ohneVorsatz(roh);
+  // Mit Vorsatz „N.“, „Nn.“, „Nervus“, „Nervi“ steht ein Nerv vor Treffern anderer Typen.
+  const nervGesucht = text !== roh && NERV_VORSATZ.has(roh.split(" ")[0]);
   if (text.replaceAll(" ", "").length < 2) return [];
   const woerter = text.split(" ");
   const treffer = [];
@@ -92,6 +97,8 @@ export function suche(index, eingabe, max = 6) {
       const kandidat = { wert, sprache: SPRACHRANG[name.sprache], laenge: name.text.length };
       if (!bester || vergleiche(kandidat, bester) < 0) bester = kandidat;
     }
+    // „N. plantaris“ meint den Nerv, auch wenn „M. plantaris“ genauer trifft: Nerven bekommen einen Zuschlag.
+    if (bester && nervGesucht && eintrag.typ === "nerv") bester.wert += NERV_ZUSCHLAG;
     if (bester) treffer.push({ ...bester, typ: TYPRANG[eintrag.typ] ?? 9, eintrag });
   }
   treffer.sort((a, b) => vergleiche(a, b) || a.typ - b.typ || a.laenge - b.laenge || a.eintrag.latein.localeCompare(b.eintrag.latein, "de"));

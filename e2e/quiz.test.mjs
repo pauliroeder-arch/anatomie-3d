@@ -253,6 +253,16 @@ test("Quiz an, Nerven und Muskeln an: Tipp auf den durchscheinenden Nerv fragt d
   sauber(geoeffnet);
 });
 
+test("Quiz an: Wahl eines Nervs schaltet die Muskelebene nicht ein (der Vorrat bliebe nicht gleich)", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffne(t);
+  const { seite } = geoeffnet;
+  await quizAn(seite);
+  await tippe(seite, "n-gluteus-superior-r");
+  await seite.locator("#karte h2").waitFor({ state: "visible" });
+  assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), false);
+  sauber(geoeffnet);
+});
+
 test("Quiz aus: Suche zurück, Klick öffnet die Infokarte", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
