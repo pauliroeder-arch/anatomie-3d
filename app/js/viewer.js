@@ -43,6 +43,7 @@ const AUSSEHEN = {
 const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", nerven: "nerv", muskeln: "muskel" };
 const KONSTRUIERT = "__konstruiert"; // Endung des Knotens mit dem konstruierten Teil eines Nervs
 const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchscheinen
+const NERV_TIEFE = 0.02; // m: so weit darf ein Nerv hinter dem ersten Treffer liegen und trotzdem den Tipp gewinnen
 const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
 export const MAX_ANKER = 8;
@@ -154,6 +155,8 @@ class Viewer {
     this.grund = { value: new THREE.Vector3(1, 1, 1) };
     this.objekte = new Map();
     this.marker = [];
+    /** Ob ein durchscheinender Nerv den Tipp vor dem Muskel gewinnt; main.js schaltet das im Quiz aus. */
+    this.nervVorrang = () => true;
     this.markerPunkte = null;
     this.markerMaterial = markerMaterial();
 
@@ -372,10 +375,11 @@ class Viewer {
     this.kamera.updateMatrixWorld();
     this.#strahl.setFromCamera(ndc, this.kamera);
     const treffer = this.#strahl.intersectObjects(this.#sichtbareNetze(), false);
-    // Sind Nerven und Muskeln an, scheinen die Nerven durch die Muskeln: Wer einen Nerv trifft, wählt den Nerv.
-    if (this.#nervenDurchscheinen()) {
+    // Sind Nerven und Muskeln an, scheinen die Nerven durch die Muskeln: Ein Nerv höchstens 2 cm hinter dem ersten
+    // Treffer wählt den Nerv. Im Quiz (`nervVorrang()` false) nie, sonst öffnete ein Tipp die Nervenkarte.
+    if (this.nervVorrang() && this.#nervenDurchscheinen() && treffer.length) {
       const nerv = treffer.findIndex((t) => t.object.userData.ebene === "nerven");
-      if (nerv > 0) treffer.unshift(...treffer.splice(nerv, 1));
+      if (nerv > 0 && treffer[nerv].distance <= treffer[0].distance + NERV_TIEFE) treffer.unshift(...treffer.splice(nerv, 1));
     }
     return treffer.map((t) => ({ id: t.object.userData.id, punkt: t.point.toArray(), abstand: t.distance }));
   }
