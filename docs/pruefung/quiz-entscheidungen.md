@@ -1,0 +1,27 @@
+# Quiz: Entscheidungen beim Bau
+
+**Stand:** 12.12.2026. Entscheidungen, die Claude beim Bau des Quiz für dich getroffen hat (du hattest „volle Entscheidungskraft“ gegeben), jeweils mit dem, was sie kosten, falls sie falsch sind. Dazu die bewusst zurückgestellten Kleinigkeiten. Aus dem Bau-Protokoll übernommen, damit nichts davon verloren geht.
+
+## Entscheidungen
+
+- Ruling 1: zeigeStapelEnde entsteht erst in Task 8 (T8 darf quizkarte.js/oberflaeche.js ändern) — sonst ungetesteter Code in T7 — Kosten falls falsch: gering.
+- Ruling 2: Leisten-Knöpfe Start/Ende/Zurücksetzen + Hinweis: T7 legt das Markup verborgen an; Verhalten, Rückfrage und Tests in T8 — Kosten: gering.
+- Ruling 3: T7 erstelleQuiz({ atlas, ui, strukturen, zufall }); T8 ergänzt fortschritt — Kosten: gering.
+- Ruling 4: Parallele Umsetzer (Welle 1) trotz Skill-Regel „nie parallel“: getrennte Branches, keine gemeinsamen Dateien, vom Nutzer gewünscht — Kosten: Merge-Konflikte, dann seriell nacharbeiten.
+- Ruling 5: T4-Bedenken „nochmal falsch → bleibt“ = dieselbe Frage bleibt dran, durchgang zählt je Wiederholungsreihe hoch — folgt wörtlich der Brief-Regel „Ende einer Reihe mit Falschen → durchgang + 1“ — Kosten falls falsch: Anzeige des Durchgangs in T8, gering.
+- Ruling 6: Commit-Trailer mit Modellnamen kommen aus der Sitzungsvorgabe der jeweiligen Sitzung (Harness-Anweisung, geht dem Plan vor) — akzeptiert — Kosten: keine funktionalen.
+- Ruling 7: Important „Rennen: verspäteter zweiter waehle mit schild:false nach Auflösen“ — im freien Üben nicht erreichbar (Tipps treffen nur sichtbare Netze, Suche im Quiz aus); Schild gibt es nur für Punkt/Teil auf der Knochenebene, Vorrat enthält nur eingeschaltete Ebenen → in T8 durch Dispatch-Punkt 4 (await zeigeEbene vor waehle) ausgeschlossen — Kosten falls falsch: Schild verschwindet nach Auflösen, reiner Anzeigefehler, kein Leck.
+- Ruling 8: Fix = bei zeigeEbene=false Runde beenden + Hinweis, kein Überspringen — Vorrat stammt aus beim Start eingeschalteten (geladenen) Ebenen, false nur bei Defekt — Kosten falls falsch: Runde endet statt Frage zu überspringen, gering. Test mit ersetztem zeigeEbene + festem Math.random.
+- Ruling 9: Final-Minors 8 (Hinweistext bei Teilgruppe Biceps femoris), 9 (Doppelklick-Test programmatisch), 10 (Innervation „zusätzlicher Nerv“ nur an Beispielen) zurückgestellt — kein Datenverlust, kein Leck — Kosten falls falsch: irreführender Hinweistext, schwächere Tests.
+
+## Zurückgestellte Kleinigkeiten
+
+- Task 4: complete (commits 5f79a3a..2cabe45, review clean) — gemergt. Minor geparkt: 50639f0 allein rot (Test, in 2cabe45 korrigiert); beantworte auf fertigem Stapel gibt dasselbe Objekt (ungetestet); leerer Vorrat → sofort „geschafft“ mit anzahl 0 → T8 muss das abfangen; geteilte Arrays zwischen Stapeln.
+- Task 6: complete (commits 5f79a3a..74a0270, review clean) — gemergt. Minor geparkt: Schild-Test „kein alter Name“ ist leer (Schild war vorher nie gefüllt); zweiter waehle-Pfad (Ebene erst einschalten) mit schild:false ohne Test → T7/T8 prüfen; tippZiel ohne try; atlas.waehle setzt isolierung auch bei karte:false → T7 entscheiden.
+- Task 5: complete (commits 5f79a3a..22c448c, review clean) — gemergt. ⚠️ db-Form `dok.exists` (Eigenschaft) + `dok.data()`: geprüft gegen describe_capabilities db (get() → {exists, data()}) — passt. Minor geparkt: werfender beiAenderung-Hörer bricht Laden ab (T8: Hörer nicht werfen lassen); vergiss während „laedt“ wird vom späten Laden wieder vereinigt (≤10 s Fenster); Randfall-Tests fehlen; zeitabhängige Tests (warte 5/60 ms).
+- Task 2: complete (commits 5f79a3a..3d08a0b, review clean) — gemergt. Abweichung welcherName: Gleichstand im Abstand 0 → null; Reviewer prüfte echte Daten: nur „gelenkknorpel“ (Knorpel, nicht abgefragt) betroffen → akzeptiert. Minor geparkt: leere Antwort nur für 2 Schlüssel getestet; Gleichstand→null, Gruppe mit fremden Mitgliedern, null-Teil ohne eigenen Test; Gruppennamen ohne Tippfehler-Toleranz (→ „doch richtig“ in T3/T8); \bund\b ASCII-only.
+- Task 3: complete (commits 8eb0d24..9131ee0, review clean) — gemergt. Minor geparkt: `typ in EBENE_DER_ART` prüft Prototyp-Kette (Object.hasOwn robuster); leeres abfrage-Array wäre auto mit „0 von 0“ (Pipeline erzeugt nie leere Listen — geprüft im Code: setdefault+append); String(zeile) uneinheitlich in kernWerte.
+- ⚠️ marker(): liefert nur {id, anker} (Positionen), kein Text — geprüft, kein Leck. Minor geparkt: erneuter Tipp derselben Struktur baut Frage neu (Eingaben weg); Umkehr zeichnet ganze Karte neu (details zu); Escape-Test nur Frage; 320 px nur per Screenshot.
+- Task 8: minor (deferred): starteRunde wartet nicht auf fortschritt.bereit (≤10 s, im Prüfprotokoll als Grenze); Stapelende friert Zählung ein, „Von vorn“ nutzt alten Vorrat; Stand erst nach await zeigeEbene; Test „Ebene aus“ zufallsabhängig (wird in Runde 1 mit erledigt); Kommentar „nie zweimal gleichzeitig“ passt nicht zu length<=10; Namenstest der Runde nur Text, keine Attribute; kein Test Zurücksetzen bei Ebenenwechsel / Speicher spät in der Runde.
+- Task 8: complete (commits 551e2c5..e66ef7a, review clean nach Runde 1) — lokal gemergt adf7838. Minor (deferred): `meldung` bleibt bis nächster Start/Quiz aus und überdeckt nur-sitzung-Hinweis (gewollt laut Kommentar).
+- Final: minor (deferred): Quiz-Schalter bleibt gesperrt, wenn die 3D-Ansicht nicht lädt (Folge der Vorgabe „mit atlas.viewer“); späte erste get-Antwort nach Zeitlimit beachtet Grabsteine nicht (durch await bereit praktisch abgefangen).
