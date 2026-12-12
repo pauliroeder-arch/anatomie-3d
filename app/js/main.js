@@ -199,10 +199,17 @@ async function ladeInhalte() {
       zuruecksetzen: () => atlas.quiz.setzeZurueck(),
     });
     if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt));
+    quizFreigeben();
   } catch (fehler) {
     console.error("Inhalte nicht geladen:", fehler);
     ui.zeigeHinweis("Die Inhalte konnten nicht geladen werden.");
   }
+}
+
+/** Der Schalter „Quiz“ wird erst frei, wenn Inhalte und 3D-Ansicht da sind: sonst öffnete der fertige Viewer
+ *  mitten in einer Frage die Karte mit dem Namen. */
+function quizFreigeben() {
+  if (atlas.quiz && atlas.viewer) ui.gibQuizFrei();
 }
 
 function aeussereEbene() {
@@ -240,7 +247,9 @@ async function ladeAnsicht() {
     });
     atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
     ui.modellFertig();
-    if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt)); // jetzt mit dem Knopf „Isolieren“
+    // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
+    if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
+    quizFreigeben();
   } catch (fehler) {
     ui.zeigeFehler(fehler);
   }

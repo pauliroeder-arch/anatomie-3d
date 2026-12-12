@@ -589,3 +589,12 @@ test("Karte zeigen in der Runde: Weiter bleibt", { timeout: 90_000 }, async (t) 
   await warteFrage(seite);
   sauber(geoeffnet);
 });
+
+test("Schalter bleibt gesperrt, bis das Modell da ist", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffneApp(browser, server.url, { kontext: { reducedMotion: "reduce" } });
+  t.after(() => geoeffnet.kontext.close());
+  const { seite } = geoeffnet;
+  await seite.evaluate(() => window.__atlas.bereit);
+  assert.equal(await seite.locator("#quiz-an").isDisabled(), false);
+  assert.equal(await seite.evaluate(() => Boolean(window.__atlas.viewer && window.__atlas.quiz)), true);
+});
