@@ -132,7 +132,7 @@ ui.verbindeEbenen({
 
 // Neue Version im offenen Fenster: Auswahl und Kamera gehen als Zustand mit und kommen beim Neustart zurück.
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ auswahl: gewaehlt, kamera: atlas.viewer?.kameraZustand() ?? null }));
+hot?.snapshot?.(() => ({ auswahl: atlas.quiz?.an() ? null : gewaehlt, kamera: atlas.viewer?.kameraZustand() ?? null }));
 const zustand = new Promise((weiter) => {
   if (typeof hot?.ready === "function") hot.ready((daten) => weiter(daten ?? {}));
   else weiter(hot?.data ?? {});
