@@ -170,3 +170,17 @@ test("Karte der Achillessehne links: „Ansatz von“, Liste mit den Muskeln der
     eintraege: [{ id: "gastrocnemius-l", text: "M. gastrocnemius", deutsch: "" }, { id: "soleus-l", text: "M. soleus", deutsch: "" }],
   }]);
 });
+
+test("Karte: Liste mit offen: true ist offen, ohne offen bleibt sie zu", () => {
+  const nerv = { id: "n-femoralis-r", typ: "nerv", latein: "N. femoralis", deutsch: "", kern: [], mehr: [], hinweis: "", im_skript: true };
+  const nachId = new Map([[nerv.id, nerv], ...NACH_ID]);
+  const muskel = {
+    id: "pectineus-r", typ: "muskel", latein: "Pectineus", deutsch: "", kern: [], mehr: [], hinweis: "", im_skript: true,
+    listen: [
+      { titel: "Nerv", ids: ["n-femoralis-r"], offen: true },
+      { titel: "Muskeln", ids: ["n-femoralis-r"] },
+    ],
+  };
+  const karte = karteModell(muskel, nachId);
+  assert.deepEqual(karte.listen.map((l) => [l.titel, l.offen]), [["Nerv", true], ["Muskeln", false]]);
+});
