@@ -165,7 +165,7 @@ Aus §12 **nicht** übernommen, weil der neue Wunsch anders lautet oder es spät
 3. **Wiederholung:** die falschen in neuer zufälliger Reihenfolge („Wiederholung: noch 2“), so oft, bis jede einmal richtig war.
 4. **Stapel geschafft:**
    - „Beim ersten Versuch richtig: 7 von 10“ und der Gesamtstand
-   - Knöpfe **„Nächste 10“** und **„Quiz beenden“**
+   - Knöpfe **„Nächste 10“** und **„Abfrage beenden“** (zurück ins freie Üben, das Quiz bleibt an)
 5. **Alles geschafft:** Eine Meldung, dazu **„Von vorn“** (setzt den Fortschritt des Vorrats zurück, nach Rückfrage).
 6. **Ebenen während der Runde umschalten** ändert den laufenden Stapel nicht, nur den nächsten.
 7. **Antippen im Modell** während der Runde dreht und wählt nichts Neues. Die Frage bleibt.
