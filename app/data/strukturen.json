@@ -129,6 +129,10 @@
    "titel": "DocCheck Flexikon: Articulatio sacrococcygea",
    "url": "https://flexikon.doccheck.com/de/Articulatio_sacrococcygea"
   },
+  "doccheck-gelenkknorpel": {
+   "titel": "DocCheck Flexikon: Gelenkknorpel",
+   "url": "https://flexikon.doccheck.com/de/Gelenkknorpel"
+  },
   "wikipedia-sitzbein": {
    "titel": "Wikipedia: Sitzbein",
    "url": "https://de.wikipedia.org/wiki/Sitzbein"
@@ -14408,6 +14412,2286 @@
    "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "knorpel-os-coxae-femur-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os coxae – Femur)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Hüftgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "hueftgelenk"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. coxae (Hüftgelenk)",
+    "**Gelenkfläche:** Caput femoris bis auf Fovea capitis"
+   ],
+   "mehr": [
+    "**Gelenkfläche:** Facies lunata (knorpelig)"
+   ],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-coxae-r",
+      "femur-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-hueftgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-coxae-femur-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os coxae – Femur)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Hüftgelenk",
+   "seite": "links",
+   "gelenke": [
+    "hueftgelenk-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. coxae (Hüftgelenk)",
+    "**Gelenkfläche:** Caput femoris bis auf Fovea capitis"
+   ],
+   "mehr": [
+    "**Gelenkfläche:** Facies lunata (knorpelig)"
+   ],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-coxae-l",
+      "femur-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-hueftgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-femur-tibia-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Femur – Tibia)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Kniegelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "kniegelenk"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. genus (Kniegelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "femur-r",
+      "tibia-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-kniegelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-femur-tibia-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Femur – Tibia)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Kniegelenk",
+   "seite": "links",
+   "gelenke": [
+    "kniegelenk-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. genus (Kniegelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "femur-l",
+      "tibia-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-kniegelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-femur-patella-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Femur – Patella)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Kniegelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "kniegelenk"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. genus (Kniegelenk)",
+    "**Gelenkfläche:** Facies articularis patellae"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "femur-r",
+      "patella-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-kniegelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-femur-patella-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Femur – Patella)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Kniegelenk",
+   "seite": "links",
+   "gelenke": [
+    "kniegelenk-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. genus (Kniegelenk)",
+    "**Gelenkfläche:** Facies articularis patellae"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "femur-l",
+      "patella-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-kniegelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-tibia-fibula-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Tibia – Fibula)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Tibiofibulargelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-tibiofibularis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. tibiofibularis (Tibiofibulargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "tibia-r",
+      "fibula-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tibiofibularis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-tibia-fibula-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Tibia – Fibula)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Tibiofibulargelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-tibiofibularis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. tibiofibularis (Tibiofibulargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "tibia-l",
+      "fibula-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tibiofibularis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-tibia-talus-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Tibia – Talus)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Oberes Sprunggelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "osg"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. talocruralis (Oberes Sprunggelenk)",
+    "**Gelenkfläche:** Trochlea tali"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "tibia-r",
+      "talus-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-talocruralis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-tibia-talus-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Tibia – Talus)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Oberes Sprunggelenk",
+   "seite": "links",
+   "gelenke": [
+    "osg-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. talocruralis (Oberes Sprunggelenk)",
+    "**Gelenkfläche:** Trochlea tali"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "tibia-l",
+      "talus-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-talocruralis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-fibula-talus-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Fibula – Talus)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Oberes Sprunggelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "osg"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. talocruralis (Oberes Sprunggelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "fibula-r",
+      "talus-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-talocruralis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-fibula-talus-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Fibula – Talus)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Oberes Sprunggelenk",
+   "seite": "links",
+   "gelenke": [
+    "osg-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. talocruralis (Oberes Sprunggelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "fibula-l",
+      "talus-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-talocruralis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-talus-calcaneus-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Talus – Calcaneus)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Unteres Sprunggelenk, hinterer Teil",
+   "seite": "rechts",
+   "gelenke": [
+    "usg-hinten",
+    "usg-vorne"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. subtalaris (Unteres Sprunggelenk, hinterer Teil); Art. talocalcaneonavicularis (Unteres Sprunggelenk, vorderer Teil)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "talus-r",
+      "calcaneus-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-subtalaris",
+    "doccheck-talocalcaneonavicularis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-talus-calcaneus-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Talus – Calcaneus)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Unteres Sprunggelenk, hinterer Teil",
+   "seite": "links",
+   "gelenke": [
+    "usg-hinten-l",
+    "usg-vorne-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. subtalaris (Unteres Sprunggelenk, hinterer Teil); Art. talocalcaneonavicularis (Unteres Sprunggelenk, vorderer Teil)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "talus-l",
+      "calcaneus-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-subtalaris",
+    "doccheck-talocalcaneonavicularis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-talus-os-naviculare-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Talus – Os naviculare)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Unteres Sprunggelenk, vorderer Teil",
+   "seite": "rechts",
+   "gelenke": [
+    "usg-vorne",
+    "chopart-talonavicularis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. talocalcaneonavicularis (Unteres Sprunggelenk, vorderer Teil); Art. talonavicularis (Chopart-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "talus-r",
+      "os-naviculare-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-talocalcaneonavicularis",
+    "doccheck-chopart",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-talus-os-naviculare-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Talus – Os naviculare)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Unteres Sprunggelenk, vorderer Teil",
+   "seite": "links",
+   "gelenke": [
+    "usg-vorne-l",
+    "chopart-talonavicularis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. talocalcaneonavicularis (Unteres Sprunggelenk, vorderer Teil); Art. talonavicularis (Chopart-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "talus-l",
+      "os-naviculare-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-talocalcaneonavicularis",
+    "doccheck-chopart",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-calcaneus-os-cuboideum-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Calcaneus – Os cuboideum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Chopart-Gelenklinie",
+   "seite": "rechts",
+   "gelenke": [
+    "chopart-calcaneocuboidea"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. calcaneocuboidea (Chopart-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "calcaneus-r",
+      "os-cuboideum-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-chopart",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-calcaneus-os-cuboideum-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Calcaneus – Os cuboideum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Chopart-Gelenklinie",
+   "seite": "links",
+   "gelenke": [
+    "chopart-calcaneocuboidea-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. calcaneocuboidea (Chopart-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "calcaneus-l",
+      "os-cuboideum-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-chopart",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuneiforme-mediale-os-metatarsi-1-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuneiforme mediale – Os metatarsi I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "rechts",
+   "gelenke": [
+    "lisfranc-medial"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuneiforme-mediale-r",
+      "os-metatarsi-1-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuneiforme-mediale-os-metatarsi-1-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuneiforme mediale – Os metatarsi I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "links",
+   "gelenke": [
+    "lisfranc-medial-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuneiforme-mediale-l",
+      "os-metatarsi-1-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuneiforme-intermedium-os-metatarsi-2-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuneiforme intermedium – Os metatarsi II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "rechts",
+   "gelenke": [
+    "lisfranc-mitte-intermedium"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuneiforme-intermedium-r",
+      "os-metatarsi-2-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuneiforme-intermedium-os-metatarsi-2-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuneiforme intermedium – Os metatarsi II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "links",
+   "gelenke": [
+    "lisfranc-mitte-intermedium-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuneiforme-intermedium-l",
+      "os-metatarsi-2-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuneiforme-laterale-os-metatarsi-3-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuneiforme laterale – Os metatarsi III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "rechts",
+   "gelenke": [
+    "lisfranc-mitte-laterale"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuneiforme-laterale-r",
+      "os-metatarsi-3-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuneiforme-laterale-os-metatarsi-3-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuneiforme laterale – Os metatarsi III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "links",
+   "gelenke": [
+    "lisfranc-mitte-laterale-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuneiforme-laterale-l",
+      "os-metatarsi-3-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuboideum-os-metatarsi-4-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuboideum – Os metatarsi IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "rechts",
+   "gelenke": [
+    "lisfranc-lateral"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuboideum-r",
+      "os-metatarsi-4-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuboideum-os-metatarsi-4-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuboideum – Os metatarsi IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "links",
+   "gelenke": [
+    "lisfranc-lateral-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuboideum-l",
+      "os-metatarsi-4-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuboideum-os-metatarsi-5-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuboideum – Os metatarsi V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "rechts",
+   "gelenke": [
+    "lisfranc-lateral"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuboideum-r",
+      "os-metatarsi-5-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-cuboideum-os-metatarsi-5-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os cuboideum – Os metatarsi V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Lisfranc-Gelenklinie",
+   "seite": "links",
+   "gelenke": [
+    "lisfranc-lateral-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Artt. tarsometatarsales (Lisfranc-Gelenklinie)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-cuboideum-l",
+      "os-metatarsi-5-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-tarsometatarsalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-1-phalanx-proximalis-1-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi I – Phalanx proximalis I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Großzehengrundgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "zehengrundgelenk-1"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Großzehengrundgelenk"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-1-r",
+      "phalanx-proximalis-1-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-grosszehengrundgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-1-phalanx-proximalis-1-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi I – Phalanx proximalis I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Großzehengrundgelenk",
+   "seite": "links",
+   "gelenke": [
+    "zehengrundgelenk-1-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Großzehengrundgelenk"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-1-l",
+      "phalanx-proximalis-1-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-grosszehengrundgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-1-ossa-sesamoidea-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi I – Ossa sesamoidea)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Großzehengrundgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "zehengrundgelenk-1"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Großzehengrundgelenk"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-1-r",
+      "ossa-sesamoidea-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-grosszehengrundgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-1-ossa-sesamoidea-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi I – Ossa sesamoidea)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Großzehengrundgelenk",
+   "seite": "links",
+   "gelenke": [
+    "zehengrundgelenk-1-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Großzehengrundgelenk"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-1-l",
+      "ossa-sesamoidea-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-grosszehengrundgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-2-phalanx-proximalis-2-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi II – Phalanx proximalis II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehengrundgelenk II",
+   "seite": "rechts",
+   "gelenke": [
+    "zehengrundgelenk-2"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehengrundgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-2-r",
+      "phalanx-proximalis-2-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-metatarsophalangealis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-2-phalanx-proximalis-2-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi II – Phalanx proximalis II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehengrundgelenk II",
+   "seite": "links",
+   "gelenke": [
+    "zehengrundgelenk-2-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehengrundgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-2-l",
+      "phalanx-proximalis-2-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-metatarsophalangealis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-3-phalanx-proximalis-3-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi III – Phalanx proximalis III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehengrundgelenk III",
+   "seite": "rechts",
+   "gelenke": [
+    "zehengrundgelenk-3"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehengrundgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-3-r",
+      "phalanx-proximalis-3-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-metatarsophalangealis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-3-phalanx-proximalis-3-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi III – Phalanx proximalis III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehengrundgelenk III",
+   "seite": "links",
+   "gelenke": [
+    "zehengrundgelenk-3-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehengrundgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-3-l",
+      "phalanx-proximalis-3-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-metatarsophalangealis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-4-phalanx-proximalis-4-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi IV – Phalanx proximalis IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehengrundgelenk IV",
+   "seite": "rechts",
+   "gelenke": [
+    "zehengrundgelenk-4"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehengrundgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-4-r",
+      "phalanx-proximalis-4-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-metatarsophalangealis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-4-phalanx-proximalis-4-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi IV – Phalanx proximalis IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehengrundgelenk IV",
+   "seite": "links",
+   "gelenke": [
+    "zehengrundgelenk-4-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehengrundgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-4-l",
+      "phalanx-proximalis-4-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-metatarsophalangealis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-5-phalanx-proximalis-5-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi V – Phalanx proximalis V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehengrundgelenk V",
+   "seite": "rechts",
+   "gelenke": [
+    "zehengrundgelenk-5"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehengrundgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-5-r",
+      "phalanx-proximalis-5-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-metatarsophalangealis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metatarsi-5-phalanx-proximalis-5-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metatarsi V – Phalanx proximalis V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehengrundgelenk V",
+   "seite": "links",
+   "gelenke": [
+    "zehengrundgelenk-5-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehengrundgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metatarsi-5-l",
+      "phalanx-proximalis-5-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-metatarsophalangealis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-2-phalanx-media-2-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis II – Phalanx media II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenmittelgelenk II",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenmittelgelenk-2"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenmittelgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-2-r",
+      "phalanx-media-2-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-2-phalanx-media-2-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis II – Phalanx media II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenmittelgelenk II",
+   "seite": "links",
+   "gelenke": [
+    "zehenmittelgelenk-2-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenmittelgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-2-l",
+      "phalanx-media-2-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-3-phalanx-media-3-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis III – Phalanx media III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenmittelgelenk III",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenmittelgelenk-3"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenmittelgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-3-r",
+      "phalanx-media-3-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-3-phalanx-media-3-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis III – Phalanx media III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenmittelgelenk III",
+   "seite": "links",
+   "gelenke": [
+    "zehenmittelgelenk-3-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenmittelgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-3-l",
+      "phalanx-media-3-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-4-phalanx-media-4-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis IV – Phalanx media IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenmittelgelenk IV",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenmittelgelenk-4"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenmittelgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-4-r",
+      "phalanx-media-4-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-4-phalanx-media-4-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis IV – Phalanx media IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenmittelgelenk IV",
+   "seite": "links",
+   "gelenke": [
+    "zehenmittelgelenk-4-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenmittelgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-4-l",
+      "phalanx-media-4-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-5-phalanx-media-5-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis V – Phalanx media V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenmittelgelenk V",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenmittelgelenk-5"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenmittelgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-5-r",
+      "phalanx-media-5-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-5-phalanx-media-5-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis V – Phalanx media V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenmittelgelenk V",
+   "seite": "links",
+   "gelenke": [
+    "zehenmittelgelenk-5-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenmittelgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-5-l",
+      "phalanx-media-5-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-1-phalanx-distalis-1-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis I – Phalanx distalis I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk I",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenendgelenk-1"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk I"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-1-r",
+      "phalanx-distalis-1-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-1-phalanx-distalis-1-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis I – Phalanx distalis I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk I",
+   "seite": "links",
+   "gelenke": [
+    "zehenendgelenk-1-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk I"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-1-l",
+      "phalanx-distalis-1-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-2-phalanx-distalis-2-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media II – Phalanx distalis II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk II",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenendgelenk-2"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-2-r",
+      "phalanx-distalis-2-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-2-phalanx-distalis-2-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media II – Phalanx distalis II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk II",
+   "seite": "links",
+   "gelenke": [
+    "zehenendgelenk-2-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-2-l",
+      "phalanx-distalis-2-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-3-phalanx-distalis-3-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media III – Phalanx distalis III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk III",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenendgelenk-3"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-3-r",
+      "phalanx-distalis-3-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-3-phalanx-distalis-3-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media III – Phalanx distalis III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk III",
+   "seite": "links",
+   "gelenke": [
+    "zehenendgelenk-3-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-3-l",
+      "phalanx-distalis-3-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-4-phalanx-distalis-4-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media IV – Phalanx distalis IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk IV",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenendgelenk-4"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-4-r",
+      "phalanx-distalis-4-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-4-phalanx-distalis-4-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media IV – Phalanx distalis IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk IV",
+   "seite": "links",
+   "gelenke": [
+    "zehenendgelenk-4-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-4-l",
+      "phalanx-distalis-4-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-5-phalanx-distalis-5-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media V – Phalanx distalis V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk V",
+   "seite": "rechts",
+   "gelenke": [
+    "zehenendgelenk-5"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-5-r",
+      "phalanx-distalis-5-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-5-phalanx-distalis-5-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media V – Phalanx distalis V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Zehenendgelenk V",
+   "seite": "links",
+   "gelenke": [
+    "zehenendgelenk-5-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Zehenendgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-5-l",
+      "phalanx-distalis-5-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
   }
  ]
 }

@@ -141,6 +141,10 @@ url = "https://flexikon.doccheck.com/de/Syndesmosis_tibiofibularis"
 titel = "DocCheck Flexikon: Articulatio sacrococcygea"
 url = "https://flexikon.doccheck.com/de/Articulatio_sacrococcygea"
 
+[quellen.doccheck-gelenkknorpel]
+titel = "DocCheck Flexikon: Gelenkknorpel"
+url = "https://flexikon.doccheck.com/de/Gelenkknorpel"
+
 [quellen.wikipedia-sitzbein]
 titel = "Wikipedia: Sitzbein"
 url = "https://de.wikipedia.org/wiki/Sitzbein"

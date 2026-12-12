@@ -1,0 +1,48 @@
+# Hyaliner Gelenkknorpel der Bandebene (Spec docs/superpowers/specs/2026-12-11-gelenkknorpel-design.md).
+# Je Gelenkflächenpaar eine Struktur: Die Paare entstehen aus den Gelenken in content/knochen.toml
+# (seiten[0] × seiten[1]), außer den Gelenken unter `ohne`. Ein [[paar]] ändert nur die Vorgaben eines
+# erzeugten Paars; Paare der rechten Seite, die linken Zwillinge entstehen in pipeline/knorpel.py.
+latein = "Cartilago articularis"
+quelle = "doccheck-gelenkknorpel"
+ohne = ["syndesmosis-tibiofibularis", "isg", "symphyse", "art-sacrococcygea", "zwischenwirbel-*"]
+hinweis = "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt."
+
+[vorgabe]
+fangweite_mm = 3.0
+obergrenze_mm = 2.0
+
+[[paar]]
+knochen = ["os-coxae-r", "femur-r"]
+fangweite_mm = 4.5
+bewegung = { art = "kugel" }
+frei = ["fovea-capitis"]
+nachbarn = ["labrum-acetabuli-r"]
+karte = [{ titel = "Gelenkfläche", text = "Caput femoris bis auf Fovea capitis" }, { titel = "Gelenkfläche", text = "Facies lunata (knorpelig)" }]
+
+[[paar]]
+knochen = ["femur-r", "tibia-r"]
+fangweite_mm = 6.0
+bewegung = { art = "beugen", achse = ["epicondylus-medialis", "epicondylus-lateralis"], winkel = [0, 120, 10] }
+nachbarn = ["meniscus-medialis-r", "meniscus-lateralis-r"]
+
+[[paar]]
+knochen = ["femur-r", "patella-r"]
+fangweite_mm = 6.0
+obergrenze_mm = 3.0
+bewegung = { art = "gleiten", weg_mm = 60, schritt_mm = 5, nach = [0.0, 0.0, -1.0] }
+karte = [{ titel = "Gelenkfläche", text = "Facies articularis patellae" }]
+
+[[paar]]
+knochen = ["tibia-r", "fibula-r"]
+nahe = "caput-fibulae"
+
+[[paar]]
+knochen = ["tibia-r", "talus-r"]
+fangweite_mm = 4.0
+bewegung = { art = "beugen", achse = ["malleolus-medialis", "malleolus-lateralis"], winkel = [-25, 25, 5] }
+karte = [{ titel = "Gelenkfläche", text = "Trochlea tali" }]
+
+[[paar]]
+knochen = ["fibula-r", "talus-r"]
+fangweite_mm = 4.0
+bewegung = { art = "beugen", achse = ["malleolus-medialis", "malleolus-lateralis"], winkel = [-25, 25, 5] }

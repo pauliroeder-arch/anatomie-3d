@@ -1,0 +1,149 @@
+"""Inhalte des Gelenkknorpels: content/knorpel.toml, Paare aus den Gelenken, Karten (Spec 2026-12-11-gelenkknorpel)."""
+
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+WURZEL = Path(__file__).resolve().parents[1]
+KNORPEL = WURZEL / "content" / "knorpel.toml"
+
+
+@pytest.fixture(scope="module")
+def paare(inhalte_roh):
+    from pipeline.knorpel import lade_knorpel
+
+    return lade_knorpel(KNORPEL, inhalte_roh.gelenke)
+
+
+@pytest.fixture(scope="module")
+def nach_id(paare):
+    return {p.id: p for p in paare}
+
+
+@pytest.fixture(scope="module")
+def ids(inhalte_roh):
+    from pipeline.baender import lade_baender
+    from pipeline.zwillinge import mit_zwillingen
+
+    inhalte = mit_zwillingen(inhalte_roh)
+    return (
+        {k.id for k in inhalte.knochen},
+        {p.id for p in inhalte.punkte},
+        {b.id for b in lade_baender(WURZEL / "content" / "baender.toml")},
+    )
+
+
+@pytest.fixture(scope="module")
+def karten(paare, inhalte_roh, zf):
+    from pipeline.knorpel import knorpel_strukturen
+    from pipeline.zwillinge import mit_zwillingen
+
+    return {s["id"]: s for s in knorpel_strukturen(paare, mit_zwillingen(inhalte_roh), zf)}
+
+
+def test_paare_aus_den_gelenken(paare, nach_id):
+    rechts = [p for p in paare if not p.zwilling_von]
+    assert len(rechts) == 29
+    assert rechts[0].id == "knorpel-os-coxae-femur-r"
+    assert rechts[0].knochen == ("os-coxae-r", "femur-r")
+    assert nach_id["knorpel-talus-calcaneus-r"].gelenke == ["usg-hinten", "usg-vorne"]
+    assert nach_id["knorpel-talus-os-naviculare-r"].gelenke == ["usg-vorne", "chopart-talonavicularis"]
+    assert nach_id["knorpel-tibia-fibula-r"].gelenke == ["art-tibiofibularis"]
+    alle_knochen = {k for p in paare for k in p.knochen}
+    assert not any(k.startswith(("os-sacrum", "os-coccygis", "vertebra")) for k in alle_knochen)
+
+
+def test_linke_zwillinge(paare, nach_id):
+    assert len(paare) == 58
+    links = nach_id["knorpel-femur-tibia-l"]
+    assert links.knochen == ("femur-l", "tibia-l")
+    assert links.nachbarn == ["meniscus-medialis-l", "meniscus-lateralis-l"]
+    assert links.bewegung["achse"] == ["epicondylus-medialis-l", "epicondylus-lateralis-l"]
+    assert links.bewegung["winkel"] == [0, 120, 10]
+    assert links.zwilling_von == "knorpel-femur-tibia-r" and links.seite == "links"
+    assert nach_id["knorpel-os-coxae-femur-l"].frei == ["fovea-capitis-l"]
+    assert nach_id["knorpel-tibia-fibula-l"].nahe == "caput-fibulae-l"
+    assert nach_id["knorpel-femur-tibia-r"].bewegung["achse"] == ["epicondylus-medialis", "epicondylus-lateralis"]
+
+
+def test_vorgaben(nach_id):
+    fuss = nach_id["knorpel-calcaneus-os-cuboideum-r"]
+    assert (fuss.fangweite_mm, fuss.obergrenze_mm, fuss.bewegung) == (3.0, 2.0, {})
+    assert nach_id["knorpel-femur-patella-r"].obergrenze_mm == 3.0
+    assert nach_id["knorpel-os-coxae-femur-r"].fangweite_mm == 4.5
+
+
+def test_pruefung_der_echten_datei(paare, zf, ids):
+    from pipeline.knorpel import pruefe_knorpel
+
+    assert pruefe_knorpel(paare, zf, *ids) == []
+
+
+@pytest.mark.parametrize(
+    ("aenderung", "stichwort"),
+    [
+        ({"karte": [{"titel": "Gelenkfläche", "text": "steht nirgends im Skript"}]}, "Karte"),
+        ({"knochen": ("os-coxae-r", "femur-x")}, "femur-x"),
+        ({"frei": ["fovea-erfunden"]}, "fovea-erfunden"),
+        ({"nachbarn": ["labrum-erfunden-r"]}, "labrum-erfunden-r"),
+        ({"bewegung": {"art": "drehen"}}, "drehen"),
+    ],
+)
+def test_pruefung_meldet(nach_id, zf, ids, aenderung, stichwort):
+    from pipeline.knorpel import pruefe_knorpel
+
+    gut = nach_id["knorpel-os-coxae-femur-r"]
+    fehler = pruefe_knorpel([replace(gut, **aenderung)], zf, *ids)
+    assert len(fehler) == 1, fehler
+    assert fehler[0].startswith("knorpel-os-coxae-femur-r") and stichwort in fehler[0]
+
+
+def test_paar_ohne_gelenk_bricht_ab(tmp_path, inhalte_roh):
+    from pipeline.knorpel import lade_knorpel
+
+    datei = tmp_path / "knorpel.toml"
+    datei.write_text(KNORPEL.read_text(encoding="utf-8") + '\n[[paar]]\nknochen = ["femur-r", "talus-r"]\n',
+                     encoding="utf-8")
+    with pytest.raises(ValueError, match="femur-r.*talus-r"):
+        lade_knorpel(datei, inhalte_roh.gelenke)
+
+
+def test_karte_hueftknorpel(karten):
+    k = karten["knorpel-os-coxae-femur-r"]
+    assert k["latein"] == "Cartilago articularis (Os coxae – Femur)"
+    assert k["deutsch"] == "Gelenkknorpel"
+    assert k["kern"] == [
+        "**Gewebe:** hyaliner Gelenkknorpel",
+        "**Gelenk:** Art. coxae (Hüftgelenk)",
+        "**Gelenkfläche:** Caput femoris bis auf Fovea capitis",
+    ]
+    assert k["mehr"] == ["**Gelenkfläche:** Facies lunata (knorpelig)"]
+    assert k["listen"] == [{"titel": "Knochen", "ids": ["os-coxae-r", "femur-r"]}]
+    assert k["hinweis"].startswith("Vereinfacht dargestellt")
+    assert (k["typ"], k["ebene"], k["aussehen"], k["seite"], k["region"]) == (
+        "knorpel", "baender", "knorpel", "rechts", "Hüftgelenk")
+    assert k["gelenke"] == ["hueftgelenk"]
+    assert "doccheck-gelenkknorpel" in k["quellen"] and "doccheck-hueftgelenk" in k["quellen"]
+    assert k["im_skript"] is True
+    assert k["suchbegriffe"] == ["Knorpel", "Gelenkknorpel", "Cartilago articularis"]
+
+
+def test_karte_links(karten):
+    k = karten["knorpel-os-coxae-femur-l"]
+    assert k["listen"] == [{"titel": "Knochen", "ids": ["os-coxae-l", "femur-l"]}]
+    assert k["gelenke"] == ["hueftgelenk-l"] and k["seite"] == "links"
+
+
+def test_karte_mehrere_gelenke(karten):
+    k = karten["knorpel-talus-os-naviculare-r"]
+    assert k["kern"][1] == (
+        "**Gelenk:** Art. talocalcaneonavicularis (Unteres Sprunggelenk, vorderer Teil); "
+        "Art. talonavicularis (Chopart-Gelenklinie)"
+    )
+
+
+def test_karte_ohne_latein(karten):
+    k = karten["knorpel-os-metatarsi-1-phalanx-proximalis-1-r"]
+    assert k["kern"][1] == "**Gelenk:** Großzehengrundgelenk"
+    assert k["latein"] == "Cartilago articularis (Os metatarsi I – Phalanx proximalis I)"
