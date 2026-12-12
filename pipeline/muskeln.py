@@ -186,10 +186,14 @@ def _zeilenkarte(zeile: Zeile) -> tuple[list[str], list[str]]:
 
 def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung) -> list[dict[str, Any]]:
     """Einträge für `strukturen.json`, in der Reihenfolge der Datei."""
+    from pipeline.nerven import muskel_nerven  # erst hier: pipeline.nerven liest selbst die Muskeltabellen
+
     zeilen = muskelzeilen(zf)
     strukturen = []
     for m in muskeln:
         listen: list[dict[str, Any]] = []
+        if nerven := muskel_nerven(m, zf):  # Zeile I: ein Tipp wählt den Nerv
+            listen.append({"titel": "Nerv", "ids": nerven, "offen": True})
         suchbegriffe: list[str] = []
         if m.zeile in zeilen:
             kern, mehr = _zeilenkarte(zeilen[m.zeile])

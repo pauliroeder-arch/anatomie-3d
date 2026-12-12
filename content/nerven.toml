@@ -1,0 +1,238 @@
+# Inhalte der Nervenebene (Stufe 4a): die Nerven der unteren Extremität aus Abschnitt 5 „Leitungsbahnen“ der
+# Zusammenfassung, je Eintrag die rechte Seite. Den linken Zwilling erzeugt pipeline/nerven.py (.r → .l).
+# pipeline/build_inhalte.py prüft jede Angabe gegen content/zusammenfassung.md und bricht bei jedem Verstoß ab.
+# Die versorgten Muskeln stehen nicht hier: Sie kommen aus Spalte I der Muskeltabellen (Abschnitt 3).
+#
+# Felder (Plan docs/superpowers/plans/2026-12-12-stufe-4a-nerven.md, Task 2):
+# id, latein, plexus  Pflicht. Plexus ∈ Plexus lumbalis, Plexus sacralis. ID endet auf „-r“.
+# eltern          ID des Elternnervs (rechts): daraus entstehen „Äste“ und das Gebiet über die Äste.
+# zanatomy        Z-Anatomy-Objekte (.r), aus denen die Röhre entsteht; ohne Endung .r auf beiden Seiten gleich.
+# karte           Zeilen der Kernkarte {titel, text}; text steht wörtlich in der Zusammenfassung.
+# mehr            Zeilen unter „mehr“, ebenso; ohne titel steht nur der Text.
+# konstruiert     Verlauf nicht aus dem Modell, sondern konstruiert (Karte mit Hinweis).
+# suchbegriffe    zusätzliche Begriffe für die Suche (Latein ohne „N.“ und „Nervus …“ entstehen von selbst).
+
+# ================================================================ Plexus lumbalis
+
+[[nerv]]
+id = "plexus-lumbalis-r"
+latein = "Plexus lumbalis"
+plexus = "Plexus lumbalis"
+karte = [
+  { titel = "Segmente", text = "Th12–L4" },
+  { titel = "Verlauf", text = "liegt im M. psoas major" },
+]
+mehr = [
+  { titel = "", text = "Versorgt vor allem Hüftbeuger, Kniestrecker und Adduktoren." },
+]
+
+[[nerv]]
+id = "n-femoralis-r"
+latein = "N. femoralis"
+plexus = "Plexus lumbalis"
+eltern = "plexus-lumbalis-r"
+zanatomy = ["Femoral nerve.r", "Anterior cutaneous branches of femoral nerve.r"]
+karte = [
+  { titel = "Segmente", text = "L2–L4, manche Quellen L1–L4" },
+  { titel = "Verlauf", text = "durch die **Lacuna musculorum**" },
+  { titel = "Haut", text = "Haut vorne am Oberschenkel" },
+]
+
+[[nerv]]
+id = "n-saphenus-r"
+latein = "N. saphenus"
+plexus = "Plexus lumbalis"
+eltern = "n-femoralis-r"
+zanatomy = [
+  "Saphenous nerve.r",
+  "Infrapatellar branch of saphenous nerve.r",
+  "Medial crural cutaneous branches of saphenous nerve.r",
+]
+karte = [
+  { titel = "Verlauf", text = "Zieht durch den **Adduktorenkanal** und verlässt ihn durch die Membrana vastoadductoria, nicht durch den Hiatus adductorius" },
+  { titel = "Haut", text = "Haut an der Innenseite von Knie und Unterschenkel" },
+]
+mehr = [
+  { titel = "", text = "rein sensibel" },
+]
+
+[[nerv]]
+id = "n-obturatorius-r"
+latein = "N. obturatorius"
+plexus = "Plexus lumbalis"
+eltern = "plexus-lumbalis-r"
+zanatomy = ["Obturator nerve.r", "Anterior branch of obturator nerve.r", "Posterior branch of obturator nerve.r"]
+karte = [
+  { titel = "Segmente", text = "L2–L4" },
+  { titel = "Verlauf", text = "durch den **Canalis obturatorius**" },
+  { titel = "Haut", text = "Kleines Hautfeld an der Innenseite des Oberschenkels" },
+]
+
+[[nerv]]
+id = "n-cutaneus-femoris-lateralis-r"
+latein = "N. cutaneus femoris lateralis"
+plexus = "Plexus lumbalis"
+eltern = "plexus-lumbalis-r"
+zanatomy = ["Lateral femoral cutaneous nerve.r"]
+karte = [
+  { titel = "Segmente", text = "L2–L3" },
+  { titel = "Verlauf", text = "Zieht durch die Lacuna musculorum oder durch das Leistenband" },
+  { titel = "Haut", text = "rein sensibel, Haut an der Außenseite des Oberschenkels" },
+]
+
+# ================================================================ Plexus sacralis
+
+[[nerv]]
+id = "plexus-sacralis-r"
+latein = "Plexus sacralis"
+plexus = "Plexus sacralis"
+zanatomy = ["Nerve to piriformis muscle.r", "Nerve to quadratus femoris muscle.r"]
+karte = [
+  { titel = "Segmente", text = "Skript: L5–S3, viele Lehrbücher: L4–S4" },
+  { titel = "Verlauf", text = "liegt an der hinteren Beckenwand vor dem M. piriformis" },
+]
+mehr = [
+  { titel = "", text = "Der **Truncus lumbosacralis** (L4, L5) verbindet ihn mit dem Plexus lumbalis." },
+]
+
+[[nerv]]
+id = "n-gluteus-superior-r"
+latein = "N. gluteus superior"
+plexus = "Plexus sacralis"
+eltern = "plexus-sacralis-r"
+zanatomy = ["Superior gluteal nerve.r"]
+karte = [
+  { titel = "Segmente", text = "L4–S1" },
+  { titel = "Verlauf", text = "durch das **Foramen suprapiriforme**" },
+]
+
+[[nerv]]
+id = "n-gluteus-inferior-r"
+latein = "N. gluteus inferior"
+plexus = "Plexus sacralis"
+eltern = "plexus-sacralis-r"
+konstruiert = true
+karte = [
+  { titel = "Segmente", text = "L5–S2" },
+  { titel = "Verlauf", text = "durch das **Foramen infrapiriforme**" },
+]
+
+[[nerv]]
+id = "n-cutaneus-femoris-posterior-r"
+latein = "N. cutaneus femoris posterior"
+plexus = "Plexus sacralis"
+eltern = "plexus-sacralis-r"
+zanatomy = [
+  "Posterior femoral cutaneous nerve.r",
+  "Anterior root of posterior femoral cutaneous nerve.r",
+  "Posterior root of posterior femoral cutaneous nerve.r",
+]
+karte = [
+  { titel = "Verlauf", text = "durch das Foramen infrapiriforme" },
+  { titel = "Haut", text = "Haut an der Rückseite des Oberschenkels" },
+]
+
+[[nerv]]
+id = "n-ischiadicus-r"
+latein = "N. ischiadicus"
+plexus = "Plexus sacralis"
+eltern = "plexus-sacralis-r"
+zanatomy = ["Sciatic nerve.r"]
+karte = [
+  { titel = "Segmente", text = "L4–S3" },
+  { titel = "Verlauf", text = "Durch das **Foramen infrapiriforme**, unter dem Gluteus maximus nach unten" },
+]
+mehr = [
+  { titel = "", text = "dickster Nerv des Körpers" },
+  { titel = "", text = "Teilt sich meist an der Spitze der Kniekehle (die Höhe variiert)" },
+]
+
+[[nerv]]
+id = "n-tibialis-r"
+latein = "N. tibialis"
+plexus = "Plexus sacralis"
+eltern = "n-ischiadicus-r"
+zanatomy = ["Tibial nerve.r", "Medial sural cutaneous nerve.r"]
+karte = [
+  { titel = "Verlauf", text = "mittig durch die **Fossa poplitea**, unter dem Sehnenbogen des Soleus in die Tiefe" },
+  { titel = "Verlauf", text = "Hinter dem Malleolus medialis durch den **Tarsaltunnel**" },
+]
+
+[[nerv]]
+id = "n-plantaris-medialis-r"
+latein = "N. plantaris medialis"
+plexus = "Plexus sacralis"
+eltern = "n-tibialis-r"
+zanatomy = [
+  "Medial plantar nerve.r",
+  "Common plantar digital branches of medial plantar nerve",
+  "Proper plantar digital branches of medial plantar nerve",
+]
+karte = [
+  { titel = "Verlauf", text = "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },
+]
+
+[[nerv]]
+id = "n-plantaris-lateralis-r"
+latein = "N. plantaris lateralis"
+plexus = "Plexus sacralis"
+eltern = "n-tibialis-r"
+zanatomy = [
+  "Lateral plantar nerve.r",
+  "Common plantar digital branches of lateral plantar nerve",
+  "Proper plantar digital branches of lateral plantar nerve",
+]
+karte = [
+  { titel = "Verlauf", text = "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },
+]
+
+[[nerv]]
+id = "n-fibularis-communis-r"
+latein = "N. fibularis communis"
+plexus = "Plexus sacralis"
+eltern = "n-ischiadicus-r"
+zanatomy = ["Common fibular nerve.r", "Sural communicating branch of common fibular nerve.r"]
+karte = [
+  { titel = "Verlauf", text = "lateral an der Bizepssehne entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)" },
+]
+
+[[nerv]]
+id = "n-fibularis-superficialis-r"
+latein = "N. fibularis superficialis"
+plexus = "Plexus sacralis"
+eltern = "n-fibularis-communis-r"
+zanatomy = [
+  "Superficial fibular nerve.r",
+  "Medial dorsal cutaneous nerve of foot.r",
+  "Intermediate dorsal cutaneous nerve of foot.r",
+  "Dorsal digital branches of superficial fibular nerve.r",
+]
+karte = [
+  { titel = "Haut", text = "Haut des Fußrückens" },
+]
+
+[[nerv]]
+id = "n-fibularis-profundus-r"
+latein = "N. fibularis profundus"
+plexus = "Plexus sacralis"
+eltern = "n-fibularis-communis-r"
+zanatomy = [
+  "Deep fibular nerve.r",
+  "Muscular branches of deep fibular nerve.r",
+  "Dorsal digital branches of deep fibular nerve.r",
+]
+karte = [
+  { titel = "Haut", text = "Haut zwischen 1. und 2. Zehe" },
+]
+
+[[nerv]]
+id = "n-suralis-r"
+latein = "N. suralis"
+plexus = "Plexus sacralis"
+eltern = "n-tibialis-r"
+zanatomy = ["Sural nerve.r"]
+karte = [
+  { titel = "Verlauf", text = "aus Hautästen von N. tibialis und N. fibularis communis" },
+  { titel = "Verlauf", text = "Zieht mit der V. saphena parva hinter dem Malleolus lateralis" },
+  { titel = "Haut", text = "Haut am lateralen Fußrand" },
+]

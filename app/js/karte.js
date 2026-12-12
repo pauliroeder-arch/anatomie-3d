@@ -36,7 +36,7 @@ export function karteModell(struktur, nachId) {
   }
   for (const liste of struktur.listen ?? []) {
     const eintraege = eintraegeMitSeite(liste.ids.filter((id) => id !== struktur.id).map(eintrag).filter(Boolean));
-    if (eintraege.length) listen.push({ titel: liste.titel, offen: false, eintraege });
+    if (eintraege.length) listen.push({ titel: liste.titel, offen: liste.offen === true, eintraege });
   }
   const hinweise = [struktur.hinweis, struktur.im_skript === false ? NICHT_IM_SKRIPT : ""].filter(Boolean);
   return {
