@@ -1,11 +1,15 @@
-// Prüfbilder für Stufe 3a (Plan Task 6). Je Muskel einer Seite zwei Ansichten, in denen er am meisten zu sehen ist,
-// gewählt aus sechs Lehrbuch-Richtungen (vorne, hinten, lateral, medial, unten, oben). Die übrigen Muskeln und die
-// Knochen der anderen Seite sind ausgeblendet; die Knochen dieser Seite und der Mitte stehen blass zur Orientierung.
-// Darüber Name, ID, Gruppe und die Zeilen U und A der Karte. Blätter mit je 4 Muskeln.
+// Prüfbilder einer Ebene (Stufe 3a: Muskeln, Stufe 5a: Bänder und Knorpel). Je Struktur einer Seite zwei Ansichten,
+// in denen sie am meisten zu sehen ist, gewählt aus sechs Lehrbuch-Richtungen (vorne, hinten, lateral, medial, unten,
+// oben). Muskeln und Bänder: die übrigen Netze und die Knochen der anderen Seite sind ausgeblendet, die Knochen
+// dieser Seite und der Mitte stehen blass zur Orientierung. Knorpel: nur seine beiden Knochen, halb durchsichtig.
+// Darüber Name, ID, Gruppe und Kartenzeilen (Muskeln U und A, Bänder und Knorpel die ersten Kernzeilen).
+// Blätter mit je 4 Strukturen.
 //
 // Aufruf:
-//   node pipeline/pruefbilder-muskeln.mjs [build/pruefbilder-muskeln]
-//   SEITE=links node pipeline/pruefbilder-muskeln.mjs build/pruefbilder-muskeln-links
+//   node pipeline/pruefbilder-ebene.mjs [build/pruefbilder-muskeln]
+//   SEITE=links node pipeline/pruefbilder-ebene.mjs build/pruefbilder-muskeln-links
+//   EBENE=baender node pipeline/pruefbilder-ebene.mjs build/pruefbilder-baender
+//   EBENE=knorpel node pipeline/pruefbilder-ebene.mjs build/pruefbilder-knorpel
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "../e2e/server.mjs";
@@ -14,8 +18,11 @@ import { chromium, oeffneApp } from "../e2e/hilfen.mjs";
 const GROESSE = 360; // Pixel je Ansicht
 const JE_BLATT = 4; // Muskeln je Blatt (untereinander)
 const SEITE = process.env.SEITE ?? "rechts";
+const EBENE = process.env.EBENE ?? "muskeln";
+const TYP = { muskeln: "muskel", baender: "band", knorpel: "knorpel" }[EBENE];
+if (!TYP) throw new Error(`EBENE=${EBENE}: erlaubt sind muskeln, baender, knorpel`);
 
-const [ziel = "build/pruefbilder-muskeln"] = process.argv.slice(2);
+const [ziel = `build/pruefbilder-${EBENE}`] = process.argv.slice(2);
 await mkdir(ziel, { recursive: true });
 
 const server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
@@ -27,17 +34,18 @@ try {
     kontext: { reducedMotion: "reduce" },
   });
   await seite.evaluate(() => window.__atlas.bereit);
-  if (!(await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true)))) throw new Error("Muskeln nicht geladen");
-  await seite.evaluate(installiereWerkzeug, { G: GROESSE, seite: SEITE });
+  const ebene = EBENE === "knorpel" ? "baender" : EBENE;
+  if (!(await seite.evaluate((e) => window.__atlas.zeigeEbene(e, true), ebene))) throw new Error(`${ebene} nicht geladen`);
+  await seite.evaluate(installiereWerkzeug, { G: GROESSE, seite: SEITE, ebene: EBENE });
 
   const ids = await seite.evaluate(
-    (s) => window.__atlas.daten.strukturen.filter((x) => x.typ === "muskel" && x.seite === s).map((x) => x.id),
-    SEITE,
+    ({ s, typ }) => window.__atlas.daten.strukturen.filter((x) => x.typ === typ && x.seite === s).map((x) => x.id),
+    { s: SEITE, typ: TYP },
   );
   const bilder = [];
   const liste = [];
   for (const [i, id] of ids.entries()) {
-    const { png, ansichten, anteile } = await seite.evaluate(({ id, nr }) => window.__pruef.muskel(id, nr), { id, nr: i + 1 });
+    const { png, ansichten, anteile } = await seite.evaluate(({ id, nr }) => window.__pruef.struktur(id, nr), { id, nr: i + 1 });
     bilder.push(png);
     liste.push(`${i + 1}. ${id}: ${ansichten.map((a, k) => `${a} (${anteile[k]} px)`).join(", ")}`);
   }
@@ -46,7 +54,7 @@ try {
     await speichere(`${ziel}/blatt-${String(b + 1).padStart(2, "0")}.png`, png);
   }
   console.log(liste.join("\n"));
-  console.log(`${ids.length} Muskeln und Sehnen (${SEITE}), ${Math.ceil(ids.length / JE_BLATT)} Blätter → ${ziel}`);
+  console.log(`${ids.length} Strukturen vom Typ ${TYP} (${SEITE}), ${Math.ceil(ids.length / JE_BLATT)} Blätter → ${ziel}`);
   if (konsolenfehler.length) console.log("Konsolenfehler:", konsolenfehler);
 } finally {
   await browser.close();
@@ -57,8 +65,8 @@ async function speichere(pfad, datenUrl) {
   await writeFile(pfad, Buffer.from(datenUrl.slice(datenUrl.indexOf(",") + 1), "base64"));
 }
 
-/** Läuft in der Seite: legt window.__pruef an (muskel, blatt), Bilder als PNG-Daten-URL. */
-function installiereWerkzeug({ G, seite }) {
+/** Läuft in der Seite: legt window.__pruef an (struktur, blatt), Bilder als PNG-Daten-URL. */
+function installiereWerkzeug({ G, seite, ebene }) {
   const atlas = window.__atlas;
   const viewer = atlas.viewer;
   const V3 = viewer.kamera.position.constructor;
@@ -73,6 +81,17 @@ function installiereWerkzeug({ G, seite }) {
     ["von oben", new V3(0, 1, 0)],
   ];
   const knochen = atlas.daten.strukturen.filter((s) => s.typ === "knochen" && (!s.seite || s.seite === seite)).map((s) => s.id);
+  // Knorpel-ID „knorpel-<A>-<B>-r“: die Trennstelle, an der beide Hälften Knochen dieser Seite sind.
+  const knochenDesPaares = (id) => {
+    const endung = id.slice(-2);
+    const rest = id.slice("knorpel-".length, -2);
+    for (let i = rest.indexOf("-"); i > 0; i = rest.indexOf("-", i + 1)) {
+      const paar = [rest.slice(0, i) + endung, rest.slice(i + 1) + endung];
+      if (paar.every((k) => knochen.includes(k))) return paar;
+    }
+    throw new Error(`${id}: Knochen nicht gefunden`);
+  };
+  if (ebene === "knorpel") viewer.setzeDurchsicht(0.5, "knochen");
 
   viewer.renderer.setPixelRatio(1);
   viewer.renderer.setSize(G, G, false);
@@ -157,14 +176,14 @@ function installiereWerkzeug({ G, seite }) {
   }
 
   window.__pruef = {
-    async muskel(id, nr) {
+    async struktur(id, nr) {
       const s = struktur(id);
       const netz = viewer.objekte.get(id);
       if (!netz) throw new Error(`${id} fehlt im Modell`);
       const { mitte, radius: r } = viewer.rahmenVonObjekten([id]);
       const radius = Math.max(r, 0.06);
       viewer.waehle(s);
-      sichtbar([...knochen, id]);
+      sichtbar([...(ebene === "knorpel" ? knochenDesPaares(id) : knochen), id]);
       const werte = RICHTUNGEN.map(([name, richtung]) => ({ name, richtung, n: anteil(netz, mitte, richtung, radius) }));
       const erste = werte.reduce((a, b) => (b.n > a.n ? b : a));
       const zweite = werte.filter((w) => Math.abs(w.richtung.dot(erste.richtung)) < 0.5).reduce((a, b) => (b.n > a.n ? b : a));
@@ -179,7 +198,7 @@ function installiereWerkzeug({ G, seite }) {
       const png = await paar(ansichten, [
         `${nr}. ${s.latein}${s.deutsch ? " – " + s.deutsch : ""}`,
         `${id} · ${gruppe} · 1: ${erste.name} · 2: ${zweite.name}`,
-        ...kern.filter((z) => /^(U|A|Ansatz von):/.test(z)).map(kuerzer),
+        ...(ebene === "muskeln" ? kern.filter((z) => /^(U|A|Ansatz von):/.test(z)) : kern.slice(0, ebene === "knorpel" ? 3 : 2)).map(kuerzer),
       ]);
       return { png, ansichten: [erste.name, zweite.name], anteile: [erste.n, zweite.n] };
     },
