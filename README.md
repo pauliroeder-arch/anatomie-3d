@@ -2,7 +2,7 @@
 
 Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen, Bänder und Muskeln, gebaut zum Lernen für die **mündliche Physio-Prüfung**.
 
-**Stand: Stufe 5a.**
+**Stand: Stufe 5a und Quiz.**
 - 72 Knochen, die 6 Teile der beiden Hüftbeine und **176 geprüfte Knochenpunkte**, 88 je Seite.
 - **Muskeln:** 52 Muskeln je Bein aus den Tabellen der Zusammenfassung, dazu Achillessehne und Tractus iliotibialis, alle geprüft (`docs/pruefung/stufe-3a.md`).
   - Die Ebene ist beim Start aus und wird erst beim ersten Einschalten entpackt (Menü „Ebenen“).
@@ -15,6 +15,7 @@ Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen, 
   - **Der Gelenkknorpel ist erzeugt**, nicht aus Z-Anatomy (dort gibt es fürs Bein keinen): eine Schicht dort, wo die Partner über einen engen Spalt nah beieinander liegen oder sich in einer durchgespielten Bewegung berühren, höchstens 45 % des Spalts dick. Die Karte sagt „Vereinfacht dargestellt“.
   - Sind Bänder und Muskeln an, liegt außen der Muskel. Durch Schleimbeutel hindurch bleiben Knochenpunkte antippbar.
   - Gelenkkapseln fehlen bewusst (so entschieden: ohne Kapsel, mit Knorpel).
+- **Quiz** (Schalter oben neben „Quellen“): Antippen fragt die Struktur ab, statt die Karte zu öffnen. Mehr unten im Abschnitt „Quiz“ (`docs/pruefung/quiz.md`).
 - Antippen oder suchen öffnet eine Karte: **lateinischer Name zuerst**, darunter der deutsche. Gibt es einen Namen auf beiden Seiten, steht die Seite dabei.
 - Dazu zeigt die Karte Ursprünge und Ansätze, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung.
 - **Suche:** findet Muskeln mit und ohne „M.“ oder „Musculus“. Bei gleich gutem Treffer stehen Muskeln oben. Jeder Vorschlag zeigt das Symbol seiner Ebene.
@@ -144,6 +145,20 @@ EBENE=knorpel node pipeline/pruefbilder-ebene.mjs build/pruefbilder-knorpel
 ```
 
 `tests/test_baendermodell.py` und `tests/test_knorpelmodell.py` prüfen das gebaute Modell, z. B. dass kein Knorpel im Nachbarknochen liegt, die Fovea capitis frei bleibt und die hinteren Femurkondylen bedeckt sind.
+
+## Quiz
+
+Der Schalter **„Quiz“** neben „Quellen“ blendet die Suche aus. Bis zum Auflösen steht der Name der gefragten Struktur nirgends auf der Seite, auch nicht im Namensschild eines Knochenpunkts.
+
+- **Freies Üben:** Antippen öffnet eine Frage mit Textfeldern statt der Karte. Muskeln fragen **Name, Ursprung, Ansatz, Innervation**, Knochenpunkte **Name** und, wo die Zusammenfassung sie nennt, **„Ursprung von“ / „Ansatz von“**, Knochen und Bänder nur den **Namen**. Gelenkknorpel wird nicht abgefragt.
+- **Abfrage-Runde:** „Abfrage starten“ zieht **10 noch nicht geschaffte** Strukturen der eingeschalteten Ebenen. Falsche kommen wieder, bis jede einmal richtig war; dann „Nächste 10“. Linke und rechte Seite zählen als eine Struktur.
+- **Wertung:**
+  - **Name:** lateinischer oder deutscher Name oder ein Suchbegriff; Vorsätze (M., Lig. …) und „rechts/links“ zählen nicht; bis 8 Zeichen 1 Tippfehler, darüber 2; liegt der Name einer anderen Struktur gleich nah, ist die Antwort falsch.
+  - **Innervation:** Alle Nerven der Lösung müssen genannt sein (bei „oder“ reicht einer) und kein fremder. „peroneus“/„peronaeus“ zählt wie „fibularis“ (Quelle: [Wikipedia: Nervus fibularis communis](https://de.wikipedia.org/wiki/Nervus_fibularis_communis)).
+  - **Muskeln an Knochenpunkten:** Die erwarteten Muskeln kommen aus der Pipeline (Feld `abfrage`), nicht aus dem Kartentext. Ein Gruppenname wie „Quadriceps“ zählt, wenn alle seine Köpfe erwartet sind. An den Punkten der Femur-Tabelle bewertest du selbst.
+  - **Ursprung und Ansatz eines Muskels** bewertest du selbst (✓ / ✗) neben der Lösung. Jede automatische Wertung lässt sich umkehren („doch richtig“ / „doch falsch“).
+- **Fortschritt** wird je Person im privaten Datenbereich des Artefakts gespeichert, also auf iPad und Handy gleich. Steht der Bereich nicht zur Verfügung, sagt ein Hinweis „Fortschritt wird nur bis zum Schließen gemerkt.“ „Fortschritt zurücksetzen“ fragt einmal nach.
+- Entwurf `docs/superpowers/specs/2026-12-12-quiz-design.md`, Plan `docs/superpowers/plans/2026-12-12-quiz.md`, Prüfprotokoll `docs/pruefung/quiz.md`.
 
 ## Lizenzen
 
