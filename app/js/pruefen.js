@@ -104,13 +104,32 @@ export function pruefeInnervation(antwort, loesung) {
   return gruppen.every((gruppe) => gruppe.some((nerv) => genannt.includes(nerv))) && genannt.every((nerv) => erlaubt.has(nerv));
 }
 
+/** Gruppe zu einem Teil der Antwort: Gruppenname mit derselben Tippfehler-Grenze wie Namen; ein nachgestelltes
+ *  „femoris“ („Quadriceps femoris“) gehört dazu. */
+function welcheGruppe(teil, gruppen) {
+  const text = namensform(teil);
+  if (!text) return null;
+  const ohneFemoris = text.replace(/ femoris$/, "");
+  let bester = Infinity;
+  let treffer = null;
+  for (const [name, keys] of gruppen) {
+    const g = grenze(name.length);
+    const abstand = Math.min(damerau(text, name, g), damerau(ohneFemoris, name, g));
+    if (abstand <= g && abstand < bester) {
+      bester = abstand;
+      treffer = keys;
+    }
+  }
+  return treffer;
+}
+
 /** Muskeln an einem Knochenpunkt: Rohantwort an `, ; + und` und Zeilenumbruch geteilt. */
 export function pruefeMuskeln(antwort, erwartet, namen) {
   const gefunden = new Set();
   const fremd = [];
   const teile = String(antwort ?? "").split(/[,;+\n]|\bund\b/i).map((teil) => teil.trim()).filter(Boolean);
   for (const teil of teile) {
-    const gruppe = namen.gruppen.get(namensform(teil));
+    const gruppe = welcheGruppe(teil, namen.gruppen);
     if (gruppe) {
       if (gruppe.every((key) => erwartet.includes(key))) gruppe.forEach((key) => gefunden.add(key));
       else fremd.push(teil);
