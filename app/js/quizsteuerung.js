@@ -19,6 +19,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   // Schlüssel der Struktur, deren Frage im freien Üben gerade offen ist (noch nicht aufgelöst).
   let offenFrei = null;
   let runde = false;
+  let startet = false; // Start wartet auf den Fortschritt
   let stapel = null;
   // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
   let lauf = 0;
@@ -163,7 +164,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
       {
         beiNaechste: () => starteRunde(),
         beiBeenden: () => beendeRunde(),
-        beiVonVorn: () => {
+        beiVonVorn: async () => {
+          await fortschritt.bereit;
           fortschritt.vergiss(eintraege.map((e) => e.schluessel));
           return starteRunde();
         },
@@ -207,6 +209,14 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
 
   /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. */
   async function starteRunde() {
+    if (!an || startet) return;
+    // Erst den gespeicherten Fortschritt abwarten (höchstens das Zeitlimit): sonst würde Geschafftes noch einmal gefragt.
+    startet = true;
+    try {
+      await fortschritt.bereit;
+    } finally {
+      startet = false;
+    }
     if (!an) return;
     const eintraege = vorrat(strukturen, atlas.ebenenAn());
     if (!eintraege.length) return zeigeStand();
@@ -233,7 +243,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   }
 
   /** Alles Geschaffte vergessen (alle abfragbaren Strukturen aller Ebenen). */
-  function setzeZurueck() {
+  async function setzeZurueck() {
+    await fortschritt.bereit;
     fortschritt.vergiss(alleSchluessel);
     zeigeStand();
   }
