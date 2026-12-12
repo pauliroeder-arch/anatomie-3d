@@ -47,8 +47,9 @@ test("Runde: eine falsche kommt wieder, bis sie richtig ist", () => {
   assert.equal(standText(s), "Wiederholung: noch 1");
   assert.equal(fertig(s), false);
   s = beantworte(s, false, zufall);
-  assert.equal(s.durchgang, 2);
+  assert.equal(s.durchgang, 3, "jede zu Ende gegangene Reihe mit Falschen ist ein neuer Durchgang");
   assert.equal(aktuelle(s), erste[3]);
+  assert.equal(standText(s), "Wiederholung: noch 1");
   assert.equal(fertig(s), false);
   s = beantworte(s, true, zufall);
   assert.equal(fertig(s), true);
