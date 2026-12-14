@@ -153,3 +153,82 @@ Quelle: [WP: Fingerknochen](https://de.wikipedia.org/wiki/Fingerknochen)
 - **Phalanx proximalis, media, distalis** (körpernah, mittlerer, körperfern; auch Phalanx I, II, III).
 - Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.
 - Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).
+
+## Wirbelsäule (neu im Modell: C1–C7 und Th1–Th11)
+
+Th12, L1–L5, Os sacrum und Os coccygis sind schon in Abschnitt 2. Quellen: [DC: Halswirbelsäule](https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule), [DC: Brustwirbelsäule](https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule), [WP: Wirbelsäule](https://de.wikipedia.org/wiki/Wirbels%C3%A4ule).
+
+**Grundform eines Wirbels**: Corpus vertebrae (Wirbelkörper) + Arcus vertebrae (Wirbelbogen). Daran **Procc. transversi** (Querfortsätze, nach lateral) und **Procc. spinosi** (Dornfortsätze, nach dorsal). Wirbelkörper und Bogen umschließen das **Foramen vertebrale**; übereinander bilden sie den Canalis vertebralis (Rückenmark). Zwischen zwei Wirbeln bleibt das Foramen intervertebrale für den Spinalnerv.
+
+### Atlas (C1)
+
+Quelle: [DC: Atlas](https://flexikon.doccheck.com/de/Atlas)
+
+- Spitzname **„Nicker“**. **Ringförmig**, hat **keinen Wirbelkörper** und **keinen Proc. spinosus**.
+- **Massae laterales** mit **Arcus anterior** und **Arcus posterior**; statt Dornfortsatz ein kleiner Höcker, das **Tuberculum posterius** (vorn: Tuberculum anterius).
+- **Procc. transversi** mit **Foramen transversarium** (A. vertebralis).
+- **Facies articulares superiores** → Gelenk mit dem Os occipitale (Art. atlantooccipitalis). **Facies articulares inferiores** → Gelenk mit dem Axis.
+- **Fovea dentis** (Rückseite des Arcus anterior): Gelenkfläche für den Dens axis. Das Lig. transversum atlantis teilt das Foramen vertebrale: vorn der Dens, hinten das Rückenmark.
+
+### Axis (C2)
+
+Quelle: [DC: Axis](https://flexikon.doccheck.com/de/Axis)
+
+- Spitzname **„Dreher“**. Wirbelkörper groß und massiv.
+- **Dens axis** (Axiszahn, auch Proc. odontoideus): zapfenförmiger Fortsatz, senkrecht nach oben. Vorn eine Gelenkfläche zum Arcus anterior des Atlas (Fovea dentis). Am Dens: Lig. apicis dentis (Spitze) und Ligg. alaria (zum Os occipitale).
+- **Proc. spinosus**: kräftig, kurz, an der Spitze **zweigeteilt**. **Procc. transversi** sehr klein.
+- Atlas und Axis bilden das **untere Kopfgelenk** (Radgelenk, Drehung um den Dens, ca. 30° beidseits). Der Atlasring dreht sich beim Kopfwenden um den Dens axis ([WP: Halswirbel](https://de.wikipedia.org/wiki/Halswirbel)).
+- Klinik: **Densfraktur** („Genickbruch“); reißen Lig. transversum atlantis und Lig. apicis dentis, kann der Dens die Medulla oblongata verletzen.
+
+### C3–C7
+
+Quellen: [DC: Halswirbelsäule](https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule), [WP: Halswirbel](https://de.wikipedia.org/wiki/Halswirbel)
+
+- **Typische Halswirbel** (C3–C6 unterscheiden sich untereinander nur wenig):
+  - großes, **dreieckiges Foramen vertebrale**
+  - **Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales
+  - Querfortsatz mit **Tuberculum anterius und posterius**, dazwischen **Sulcus nervi spinalis**
+  - **Proc. spinosus an der Spitze gespalten** (C2–C6)
+  - Hakenfortsätze (Unci corporis), daraus Unkovertebralgelenke ab etwa dem 10. Lebensjahr
+- **Vertebra prominens (C7)**: Übergang zur Brustwirbelsäule ([DC: Vertebra prominens](https://flexikon.doccheck.com/de/Vertebra_prominens))
+  - **langer Proc. spinosus**, der im Nacken meist gut **tastbar** ist und **nicht gespalten** ist (endet in einem rundlichen Tuberkel)
+  - kleinere Foramina transversaria; die **A. vertebralis zieht nicht hindurch**, nur Venen
+
+### Brustwirbel (Th1–Th11, Th12 schon im Modell)
+
+Quelle: [DC: Brustwirbelsäule](https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule)
+
+- 12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.
+- **Rippengelenkflächen** (Details bei „Brustkorb“):
+  - am Wirbelkörper **Foveae costales superior et inferior**: zwei übereinanderstehende Wirbel bilden zusammen die Pfanne für den Rippenkopf
+  - am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt
+  - **Rippe 1, 11, 12** haben nur ein Gelenk mit dem Körper des gleichzahligen Wirbels
+- **Th12** hat wie die Lendenwirbel einen Proc. transversus mit Proc. mamillaris und Proc. accessorius.
+- Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.
+
+## Brustkorb
+
+### Sternum (Brustbein)
+
+Quellen: [DC: Sternum](https://flexikon.doccheck.com/de/Sternum), [WP: Brustbein](https://de.wikipedia.org/wiki/Brustbein), [WP: Brustkorb](https://de.wikipedia.org/wiki/Brustkorb)
+
+- Planer Knochen, begrenzt den Thorax nach vorn. **3 Abschnitte** von oben nach unten:
+  - **Manubrium sterni** (Handgriff): breitester Teil.
+  - **Corpus sterni** (Körper): längster Teil.
+  - **Proc. xiphoideus** (Schwertfortsatz).
+- Verbindungen zwischen den Abschnitten: **Symphysis manubriosternalis** und **Symphysis xiphosternalis** (Knorpelbrücken).
+- **Incisura jugularis** (Drosselgrube, Fossa jugularis): Einkerbung am oberen Rand des Manubrium, **gut tastbar** zwischen den medialen Schlüsselbeinenden. Seitlich davon die Gelenkflächen für die Claviculae (Sternoklavikulargelenke).
+- **Angulus sterni** (Brustbeinwinkel, Angulus Ludovici): **stumpfer, gut tastbarer Winkel** zwischen Manubrium und Corpus. Hier setzt die **2. Rippe** an; er liegt in Höhe der 2. Rippe.
+- Rippenansatz: Manubrium mit Rippe 1 und oberem Teil der Rippe 2; am Corpus **Incisurae costales** für die Rippen 3–7 (DC: 3–6 und je zur Hälfte 2 und 7).
+- **Proc. xiphoideus**: schwertförmig, knorpelig vorgebildet, beim Erwachsenen (> 40 Jahre) meist verknöchert. Ursprung von Diaphragma und M. rectus abdominis. Bei der Herzdruckmassage **oberhalb** des Schwertfortsatzes drücken (er kann abbrechen).
+
+### Costae (Rippen)
+
+Quellen: [DC: Rippe](https://flexikon.doccheck.com/de/Costa), [WP: Rippe](https://de.wikipedia.org/wiki/Rippe)
+
+- 12 Paare, jede Rippe = **Os costale** (Knochen) + **Cartilago costalis** (Rippenknorpel). Zwischen zwei Rippen der **Interkostalraum** (Spatium intercostale).
+- Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).
+- **Tuberculum costae** (Rippenhöcker, am Hals): Gelenk mit dem Querfortsatz des gleichzahligen Brustwirbels. **Angulus costae** (Rippenwinkel) nicht weit vom Hals.
+- **Sulcus costae** am Unterrand: Furche für Interkostalnerven und -gefäße.
+- Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb).
+- **Costae verae, spuriae, fluctuantes**: siehe Grundbegriffe (⚠️ Zählung der spuriae je nach Quelle).
