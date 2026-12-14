@@ -73,7 +73,7 @@ def test_jeder_linke_bandknoten_ist_das_spiegelbild(blend, baender, teile):
     from pipeline.modifier import modellgeometrie
 
     for b in baender:
-        if b.zwilling_von:
+        if b.zwilling_von or b.mittig:
             continue
         p, q = teile[b.id][0], teile[b.id[:-2] + "-l"][0]
         assert p[:, 0].mean() < 0, b.id  # rechts liegt bei −x

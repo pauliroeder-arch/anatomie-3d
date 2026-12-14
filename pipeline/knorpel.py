@@ -20,7 +20,7 @@ from pipeline.zwillinge import LINKS, RECHTS, links_id
 
 ARTEN = ("kugel", "beugen", "gleiten")
 GEWEBE = "hyaliner Gelenkknorpel"
-_KOPF = {"latein", "quelle", "ohne", "hinweis", "vorgabe", "paar"}
+_KOPF = {"latein", "quelle", "ohne", "ohne_paare", "hinweis", "vorgabe", "paar"}
 _VORGABEN = ("fangweite_mm", "obergrenze_mm")
 _AUS_DER_DATEI = {"knochen", "fangweite_mm", "obergrenze_mm", "bewegung", "frei", "nahe", "nachbarn", "karte", "formregel"}
 
@@ -91,6 +91,8 @@ def lade_knorpel(pfad: str | Path, gelenke: list[Gelenk]) -> list[Knorpelpaar]:
     if set(vorgabe) != set(_VORGABEN):
         raise ValueError(f"knorpel.toml: [vorgabe] braucht genau {', '.join(_VORGABEN)}")
     ohne = roh.get("ohne", [])
+    # Knochenpaare eines Gelenks, die sich anatomisch nicht berühren (z. B. Os triquetrum – Os trapezium)
+    ohne_paare = {tuple(p) for p in roh.get("ohne_paare", [])}
 
     paare: dict[tuple[str, str], Knorpelpaar] = {}
     for g in gelenke:
@@ -100,6 +102,8 @@ def lade_knorpel(pfad: str | Path, gelenke: list[Gelenk]) -> list[Knorpelpaar]:
             raise ValueError(f"knorpel.toml: Gelenk {g.id} hat nicht genau zwei Seiten")
         for a in g.seiten[0]:
             for b in g.seiten[1]:
+                if (a, b) in ohne_paare:
+                    continue
                 if (a, b) in paare:
                     paare[(a, b)].gelenke.append(g.id)
                     continue

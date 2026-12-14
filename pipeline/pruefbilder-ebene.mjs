@@ -42,7 +42,7 @@ try {
 
   const ids = await seite.evaluate(
     ({ s, typ }) => window.__atlas.daten.strukturen
-        .filter((x) => x.typ === typ && x.seite === s)
+        .filter((x) => x.typ === typ && (x.seite === s || (s === "rechts" && !x.seite)))
         .filter((x) => ["", "__konstruiert"].some((z) => window.__atlas.viewer.objekte.has(x.id + z)))
         .map((x) => x.id),
     { s: SEITE, typ: TYP },
@@ -91,7 +91,8 @@ function installiereWerkzeug({ G, seite, ebene }) {
     const endung = id.slice(-2);
     const rest = id.slice("knorpel-".length, -2);
     for (let i = rest.indexOf("-"); i > 0; i = rest.indexOf("-", i + 1)) {
-      const paar = [rest.slice(0, i) + endung, rest.slice(i + 1) + endung];
+      // Ungepaarte Knochen (Manubrium) tragen keine Seitenendung.
+      const paar = [rest.slice(0, i), rest.slice(i + 1)].map((k) => (knochen.includes(k + endung) ? k + endung : k));
       if (paar.every((k) => knochen.includes(k))) return paar;
     }
     throw new Error(`${id}: Knochen nicht gefunden`);

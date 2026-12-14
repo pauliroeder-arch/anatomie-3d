@@ -391,7 +391,8 @@ latein = "Lig. glenohumerale superius"
 gruppe = "Schulter"
 zanatomy = ["Superior glenohumeral ligament.r"]
 karte = [
-  { titel = "Funktion", text = "schmal, dünn" },
+  { titel = "Form", text = "schmal, dünn" },
+  { titel = "Funktion", text = "Stabilisiert zusammen mit dem Lig. coracohumerale den adduzierten/neutral stehenden Arm" },
 ]
 suchbegriffe = ["Ligg. glenohumeralia"]
 
@@ -401,7 +402,8 @@ latein = "Lig. glenohumerale medium"
 gruppe = "Schulter"
 zanatomy = ["Middle glenohumeral ligament.r"]
 karte = [
-  { titel = "Funktion", text = "meist kräftig, sehr variabel" },
+  { titel = "Form", text = "meist kräftig, sehr variabel" },
+  { titel = "Funktion", text = "Hält den Humeruskopf gegen Verschiebung nach vorn" },
 ]
 suchbegriffe = ["Ligg. glenohumeralia"]
 
@@ -411,7 +413,8 @@ latein = "Lig. glenohumerale inferius"
 gruppe = "Schulter"
 zanatomy = ["Inferior glenohumeral ligament.r"]
 karte = [
-  { titel = "Funktion", text = "stärkstes der drei (höchste Reißfestigkeit)" },
+  { titel = "Form", text = "stärkstes der drei (höchste Reißfestigkeit)" },
+  { titel = "Funktion", text = "wirkt Verschiebung nach vorn, hinten und unten entgegen" },
 ]
 suchbegriffe = ["Ligg. glenohumeralia"]
 
@@ -607,6 +610,7 @@ deutsch_quelle = "zusammenfassung"
 karte = [
   { titel = "Funktion", text = "schränkt die Ventralflexion (Beugung) ein, verhindert eine Bandscheibenherniation" },
 ]
+hinweis = "Im 3D-Modell: liegt im Wirbelkanal hinter den Wirbelkörpern, von den Wirbelbögen verdeckt."
 
 [[band]]
 id = "ligg-flava"
@@ -619,7 +623,7 @@ deutsch_quelle = "zusammenfassung"
 karte = [
   { titel = "Funktion", text = "Werden bei Flexion gedehnt und helfen beim Wiederaufrichten" },
 ]
-hinweis = "Im 3D-Modell: alle Ligg. flava der Wirbelsäule als eine Struktur."
+hinweis = "Im 3D-Modell: alle Ligg. flava der Wirbelsäule als eine Struktur; sie liegen zwischen den Wirbelbögen, von außen größtenteils verdeckt."
 
 [[band]]
 id = "lig-supraspinale"
@@ -695,7 +699,7 @@ karte = [
   { titel = "Funktion", text = "Verbinden die Wirbel flexibel, wirken als elastisches Druckpolster" },
 ]
 suchbegriffe = ["Zwischenwirbelscheiben", "Bandscheibe", "Anulus fibrosus", "Nucleus pulposus"]
-hinweis = "Im 3D-Modell: alle 23 Bandscheiben als eine Struktur, je Segment ein Teil."
+hinweis = "Im 3D-Modell: alle 23 Bandscheiben (C2/C3 bis L5/S1) als eine Struktur."
 
 
 # ================================================================ Brustkorb (Stufe 6c)
@@ -708,6 +712,7 @@ zanatomy = ["Radiate ligament of head of rib.r"]
 karte = [
   { titel = "Funktion", text = "Stabilisiert das Rippen-Wirbel-Gelenk" },
 ]
+hinweis = "Im 3D-Modell: die Bänder aller Rippenköpfe einer Seite als eine Struktur, zwischen Rippenkopf und Wirbelkörper verdeckt."
 suchbegriffe = ["Strahlenband des Rippenkopfes"]
 
 [[band]]
@@ -718,5 +723,6 @@ zanatomy = ["Costotransverse ligament.r"]
 karte = [
   { titel = "Funktion", text = "Stabilisieren die Rippen-Wirbel-Gelenke" },
 ]
+hinweis = "Im 3D-Modell: die Bänder aller Rippen einer Seite als eine Struktur, zwischen Rippe und Querfortsatz verdeckt."
 suchbegriffe = ["Ligg. costotransversaria"]
 

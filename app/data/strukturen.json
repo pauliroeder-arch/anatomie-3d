@@ -27628,6 +27628,1347 @@
    "aussehen": "schleimbeutel"
   },
   {
+   "id": "lig-acromioclaviculare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. acromioclaviculare",
+   "deutsch": "akromioklavikulärer Bandapparat",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Acromion der Scapula zur Clavicula",
+    "**Funktion:** sichert die horizontale Stabilität",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-acromioclaviculare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. acromioclaviculare",
+   "deutsch": "akromioklavikulärer Bandapparat",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Acromion der Scapula zur Clavicula",
+    "**Funktion:** sichert die horizontale Stabilität",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-coracoclaviculare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. coracoclaviculare",
+   "deutsch": "korakoklavikuläre Bänder",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Clavicula zum Proc. coracoideus der Scapula",
+    "**Funktion:** bietet die vertikale Stabilität",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: beide Faserzüge zusammen, das Lig. trapezoideum (vorne) und das Lig. conoideum (hinten).",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. trapezoideum",
+    "Lig. conoideum"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-coracoclaviculare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. coracoclaviculare",
+   "deutsch": "korakoklavikuläre Bänder",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Clavicula zum Proc. coracoideus der Scapula",
+    "**Funktion:** bietet die vertikale Stabilität",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: beide Faserzüge zusammen, das Lig. trapezoideum (vorne) und das Lig. conoideum (hinten).",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. trapezoideum",
+    "Lig. conoideum"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-coracoacromiale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. coracoacromiale",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** starkes, dreieckiges Band zwischen Proc. coracoideus und Acromion",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-coracoacromiale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. coracoacromiale",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** starkes, dreieckiges Band zwischen Proc. coracoideus und Acromion",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-coracohumerale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. coracohumerale",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Proc. coracoideus zum Humerus",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-coracohumerale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. coracohumerale",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Proc. coracoideus zum Humerus",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-glenohumerale-superius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. glenohumerale superius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Form:** schmal, dünn",
+    "**Funktion:** Stabilisiert zusammen mit dem Lig. coracohumerale den adduzierten/neutral stehenden Arm",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. glenohumeralia"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-glenohumerale-superius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. glenohumerale superius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Form:** schmal, dünn",
+    "**Funktion:** Stabilisiert zusammen mit dem Lig. coracohumerale den adduzierten/neutral stehenden Arm",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. glenohumeralia"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-glenohumerale-medium-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. glenohumerale medium",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Form:** meist kräftig, sehr variabel",
+    "**Funktion:** Hält den Humeruskopf gegen Verschiebung nach vorn",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. glenohumeralia"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-glenohumerale-medium-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. glenohumerale medium",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Form:** meist kräftig, sehr variabel",
+    "**Funktion:** Hält den Humeruskopf gegen Verschiebung nach vorn",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. glenohumeralia"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-glenohumerale-inferius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. glenohumerale inferius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Form:** stärkstes der drei (höchste Reißfestigkeit)",
+    "**Funktion:** wirkt Verschiebung nach vorn, hinten und unten entgegen",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. glenohumeralia"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-glenohumerale-inferius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. glenohumerale inferius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Form:** stärkstes der drei (höchste Reißfestigkeit)",
+    "**Funktion:** wirkt Verschiebung nach vorn, hinten und unten entgegen",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. glenohumeralia"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "labrum-glenoidale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Labrum glenoidale",
+   "deutsch": "Pfannenlippe",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Gestalt:** 3–4 mm breite, wulstige Umrahmung der Cavitas glenoidalis der Scapula",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpellippe"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "labrum-glenoidale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Labrum glenoidale",
+   "deutsch": "Pfannenlippe",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Gestalt:** 3–4 mm breite, wulstige Umrahmung der Cavitas glenoidalis der Scapula",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpellippe"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "lig-sternoclaviculare-anterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sternoclaviculare anterius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** schräg nach unten und medial zum Manubrium sterni",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sternoclaviculare-anterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sternoclaviculare anterius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** schräg nach unten und medial zum Manubrium sterni",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sternoclaviculare-posterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sternoclaviculare posterius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** schräg nach unten und medial zum Manubrium sterni",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sternoclaviculare-posterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sternoclaviculare posterius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** schräg nach unten und medial zum Manubrium sterni",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-costoclaviculare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. costoclaviculare",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Wichtigster passiver Stabilisator des SC-Gelenks",
+    "**Ansatz von:** M. subclavius",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "subclavius-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. rhomboideum",
+    "Halsted-Ligament"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-costoclaviculare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. costoclaviculare",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Wichtigster passiver Stabilisator des SC-Gelenks",
+    "**Ansatz von:** M. subclavius",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "subclavius-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. rhomboideum",
+    "Halsted-Ligament"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "discus-articularis-sternoclavicularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus articularis (Art. sternoclavicularis)",
+   "deutsch": "Gelenkscheibe",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Teilt den Gelenkspalt in zwei Kammern",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpelscheibe"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "discus-articularis-sternoclavicularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus articularis (Art. sternoclavicularis)",
+   "deutsch": "Gelenkscheibe",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Teilt den Gelenkspalt in zwei Kammern",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpelscheibe"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "discus-acromioclavicularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus acromioclavicularis",
+   "deutsch": "Weitbrecht-Knorpel",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** gleicht die Inkongruenz der Gelenkflächen aus und schützt vor Abrieb",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkzwischenscheibe"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "discus-acromioclavicularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus acromioclavicularis",
+   "deutsch": "Weitbrecht-Knorpel",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** gleicht die Inkongruenz der Gelenkflächen aus und schützt vor Abrieb",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkzwischenscheibe"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "lig-collaterale-ulnare-ellenbogen-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale ulnare (Ellenbogen)",
+   "deutsch": "Ellen-Seitenband",
+   "region": "Ellenbogen",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Wichtigstes Band des Ellenbogens",
+    "**Funktion:** Stabilisiert gegen Valgusstress",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Nicht verwechseln mit dem Lig. collaterale ulnare des Handgelenks (Lig. collaterale carpi ulnare).",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-ulnare-ellenbogen-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale ulnare (Ellenbogen)",
+   "deutsch": "Ellen-Seitenband",
+   "region": "Ellenbogen",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Wichtigstes Band des Ellenbogens",
+    "**Funktion:** Stabilisiert gegen Valgusstress",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Nicht verwechseln mit dem Lig. collaterale ulnare des Handgelenks (Lig. collaterale carpi ulnare).",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-radiale-ellenbogen-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale radiale (Ellenbogen)",
+   "deutsch": "Speichen-Seitenband",
+   "region": "Ellenbogen",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Stabilisiert gegen Varusstress",
+    "**Ursprung von:** M. supinator",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "supinator-r"
+     ]
+    }
+   ],
+   "hinweis": "Nicht verwechseln mit dem Lig. collaterale radiale des Handgelenks (Lig. collaterale carpi radiale).",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-radiale-ellenbogen-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale radiale (Ellenbogen)",
+   "deutsch": "Speichen-Seitenband",
+   "region": "Ellenbogen",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Stabilisiert gegen Varusstress",
+    "**Ursprung von:** M. supinator",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "supinator-l"
+     ]
+    }
+   ],
+   "hinweis": "Nicht verwechseln mit dem Lig. collaterale radiale des Handgelenks (Lig. collaterale carpi radiale).",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-anulare-radii-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. anulare radii",
+   "deutsch": "Speichenringband",
+   "region": "Ellenbogen",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Hält den Radiuskopf in Position",
+    "**Ursprung von:** M. supinator",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "supinator-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ringband"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-anulare-radii-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. anulare radii",
+   "deutsch": "Speichenringband",
+   "region": "Ellenbogen",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Hält den Radiuskopf in Position",
+    "**Ursprung von:** M. supinator",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "supinator-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ringband"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-flexorum-manus-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum flexorum (Hand)",
+   "deutsch": "Karpalband",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Bildet den Karpaltunnel",
+    "**Ursprung von:** M. abductor pollicis brevis, M. flexor pollicis brevis, M. opponens pollicis, M. abductor digiti minimi manus, M. flexor digiti minimi brevis manus, M. opponens digiti minimi manus",
+    "**Ansatz von:** M. palmaris longus"
+   ],
+   "mehr": [
+    "**Gruppe:** Hand"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "abductor-pollicis-brevis-r",
+      "flexor-pollicis-brevis-r",
+      "opponens-pollicis-r",
+      "abductor-digiti-minimi-manus-r",
+      "flexor-digiti-minimi-brevis-manus-r",
+      "opponens-digiti-minimi-manus-r",
+      "palmaris-longus-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Retinaculum flexorum",
+    "Lig. carpi transversum"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-flexorum-manus-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum flexorum (Hand)",
+   "deutsch": "Karpalband",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Bildet den Karpaltunnel",
+    "**Ursprung von:** M. abductor pollicis brevis, M. flexor pollicis brevis, M. opponens pollicis, M. abductor digiti minimi manus, M. flexor digiti minimi brevis manus, M. opponens digiti minimi manus",
+    "**Ansatz von:** M. palmaris longus"
+   ],
+   "mehr": [
+    "**Gruppe:** Hand"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "abductor-pollicis-brevis-l",
+      "flexor-pollicis-brevis-l",
+      "opponens-pollicis-l",
+      "abductor-digiti-minimi-manus-l",
+      "flexor-digiti-minimi-brevis-manus-l",
+      "opponens-digiti-minimi-manus-l",
+      "palmaris-longus-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Retinaculum flexorum",
+    "Lig. carpi transversum"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-extensorum-manus-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum extensorum (Hand)",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Hält die Strecksehnen beweglich fest und verhindert ihr Abheben",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Retinaculum extensorum"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-extensorum-manus-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum extensorum (Hand)",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Hält die Strecksehnen beweglich fest und verhindert ihr Abheben",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Retinaculum extensorum"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-carpi-ulnare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale carpi ulnare",
+   "deutsch": "seitliches Ellenband",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Nicht verwechseln mit dem Lig. collaterale ulnare des Ellenbogens.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-carpi-ulnare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale carpi ulnare",
+   "deutsch": "seitliches Ellenband",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Nicht verwechseln mit dem Lig. collaterale ulnare des Ellenbogens.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-carpi-radiale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale carpi radiale",
+   "deutsch": "seitliches Speichenband",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Nicht verwechseln mit dem Lig. collaterale radiale des Ellenbogens.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-collaterale-carpi-radiale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. collaterale carpi radiale",
+   "deutsch": "seitliches Speichenband",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Nicht verwechseln mit dem Lig. collaterale radiale des Ellenbogens.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "discus-articularis-radioulnaris-distalis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus articularis (distales Radioulnargelenk)",
+   "deutsch": "Zwischengelenkscheibe",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** verteilt Druck- und Stoßkräfte im Handgelenk",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Discus triangularis",
+    "Discus ulnocarpalis"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "discus-articularis-radioulnaris-distalis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus articularis (distales Radioulnargelenk)",
+   "deutsch": "Zwischengelenkscheibe",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** verteilt Druck- und Stoßkräfte im Handgelenk",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Discus triangularis",
+    "Discus ulnocarpalis"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "lig-longitudinale-anterius",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. longitudinale anterius",
+   "deutsch": "vorderes Längsband",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Funktion:** schränkt die Dorsalflexion (Rückneigung) ein",
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-longitudinale-posterius",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. longitudinale posterius",
+   "deutsch": "hinteres Längsband",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Funktion:** schränkt die Ventralflexion (Beugung) ein, verhindert eine Bandscheibenherniation",
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: liegt im Wirbelkanal hinter den Wirbelkörpern, von den Wirbelbögen verdeckt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-flava",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. flava",
+   "deutsch": "gelbe Bänder",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Funktion:** Werden bei Flexion gedehnt und helfen beim Wiederaufrichten",
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: alle Ligg. flava der Wirbelsäule als eine Struktur; sie liegen zwischen den Wirbelbögen, von außen größtenteils verdeckt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-supraspinale",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. supraspinale",
+   "deutsch": "",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Funktion:** Verspannt die Wirbelsäule dorsal, hemmt die Rumpfbeugung",
+    "**Ursprung von:** M. rhomboideus major, M. latissimus dorsi",
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "rhomboideus-major-r",
+      "rhomboideus-major-l",
+      "latissimus-dorsi-r",
+      "latissimus-dorsi-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-interspinalia",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. interspinalia",
+   "deutsch": "Zwischendornfortsatzbänder",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Funktion:** Verhindern die Dorsalverschiebung des oberen gegen den unteren Wirbel und begrenzen die Ventralflexion",
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: alle Ligg. interspinalia der Wirbelsäule als eine Struktur.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-nuchae",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. nuchae",
+   "deutsch": "Nackenband",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Funktion:** Fortsetzung des Lig. supraspinale nach kranial",
+    "**Ursprung von:** M. trapezius, Pars descendens, M. rhomboideus minor",
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "trapezius-descendens-r",
+      "trapezius-descendens-l",
+      "rhomboideus-minor-r",
+      "rhomboideus-minor-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "disci-intervertebrales",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Disci intervertebrales",
+   "deutsch": "Bandscheiben",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Lage:** zwischen den Wirbelkörpern (nicht in ihnen)",
+    "**Zahl:** 23 Stück, von C2/C3 bis L5/S1",
+    "**Funktion:** Verbinden die Wirbel flexibel, wirken als elastisches Druckpolster"
+   ],
+   "mehr": [
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: alle 23 Bandscheiben (C2/C3 bis L5/S1) als eine Struktur.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Zwischenwirbelscheiben",
+    "Bandscheibe",
+    "Anulus fibrosus",
+    "Nucleus pulposus"
+   ],
+   "im_skript": true,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "lig-capitis-costae-radiatum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. capitis costae radiatum",
+   "deutsch": "",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Stabilisiert das Rippen-Wirbel-Gelenk",
+    "**Gruppe:** Brustkorb"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Bänder aller Rippenköpfe einer Seite als eine Struktur, zwischen Rippenkopf und Wirbelkörper verdeckt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Strahlenband des Rippenkopfes"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-capitis-costae-radiatum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. capitis costae radiatum",
+   "deutsch": "",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Stabilisiert das Rippen-Wirbel-Gelenk",
+    "**Gruppe:** Brustkorb"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Bänder aller Rippenköpfe einer Seite als eine Struktur, zwischen Rippenkopf und Wirbelkörper verdeckt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Strahlenband des Rippenkopfes"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-costotransversarium-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. costotransversarium",
+   "deutsch": "",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Funktion:** Stabilisieren die Rippen-Wirbel-Gelenke",
+    "**Gruppe:** Brustkorb"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Bänder aller Rippen einer Seite als eine Struktur, zwischen Rippe und Querfortsatz verdeckt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. costotransversaria"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-costotransversarium-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. costotransversarium",
+   "deutsch": "",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Funktion:** Stabilisieren die Rippen-Wirbel-Gelenke",
+    "**Gruppe:** Brustkorb"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Bänder aller Rippen einer Seite als eine Struktur, zwischen Rippe und Querfortsatz verdeckt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ligg. costotransversaria"
+   ],
+   "im_skript": true,
+   "aussehen": "band"
+  },
+  {
    "id": "knorpel-os-coxae-femur-r",
    "typ": "knorpel",
    "ebene": "baender",
@@ -29897,6 +31238,2228 @@
    "quellen": [
     "zusammenfassung",
     "doccheck-zehengelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-clavicula-scapula-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Clavicula – Scapula)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Akromioklavikulargelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-acromioclavicularis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. acromioclavicularis (Akromioklavikulargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "clavicula-r",
+      "scapula-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-acromioclavicularis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-clavicula-scapula-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Clavicula – Scapula)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Akromioklavikulargelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-acromioclavicularis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. acromioclavicularis (Akromioklavikulargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "clavicula-l",
+      "scapula-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-acromioclavicularis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-scapula-humerus-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Scapula – Humerus)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Schultergelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-humeri"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. humeri (Schultergelenk)",
+    "**Gelenkfläche:** Caput humeri und Cavitas glenoidalis der Scapula"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "scapula-r",
+      "humerus-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-humeri",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-scapula-humerus-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Scapula – Humerus)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Schultergelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-humeri-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. humeri (Schultergelenk)",
+    "**Gelenkfläche:** Caput humeri und Cavitas glenoidalis der Scapula"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "scapula-l",
+      "humerus-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-humeri",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-humerus-radius-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Humerus – Radius)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Ellenbogengelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-cubiti",
+    "art-humeroradialis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. cubiti (Ellenbogengelenk); Art. humeroradialis (Humeroradialgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "humerus-r",
+      "radius-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-cubiti",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-humerus-radius-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Humerus – Radius)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Ellenbogengelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-cubiti-l",
+    "art-humeroradialis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. cubiti (Ellenbogengelenk); Art. humeroradialis (Humeroradialgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "humerus-l",
+      "radius-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-cubiti",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-humerus-ulna-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Humerus – Ulna)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Ellenbogengelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-cubiti",
+    "art-humeroulnaris"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. cubiti (Ellenbogengelenk); Art. humeroulnaris (Humeroulnargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "humerus-r",
+      "ulna-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-cubiti",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-humerus-ulna-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Humerus – Ulna)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Ellenbogengelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-cubiti-l",
+    "art-humeroulnaris-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. cubiti (Ellenbogengelenk); Art. humeroulnaris (Humeroulnargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "humerus-l",
+      "ulna-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-cubiti",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-radius-ulna-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Radius – Ulna)",
+   "deutsch": "Gelenkknorpel",
+   "region": "proximales Radioulnargelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-radioulnaris-proximalis",
+    "art-radioulnaris-distalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. radioulnaris proximalis (proximales Radioulnargelenk); Art. radioulnaris distalis (distales Radioulnargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "radius-r",
+      "ulna-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radioulnaris-proximalis",
+    "doccheck-art-radioulnaris-distalis",
+    "doccheck-radius",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-radius-ulna-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Radius – Ulna)",
+   "deutsch": "Gelenkknorpel",
+   "region": "proximales Radioulnargelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-radioulnaris-proximalis-l",
+    "art-radioulnaris-distalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. radioulnaris proximalis (proximales Radioulnargelenk); Art. radioulnaris distalis (distales Radioulnargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "radius-l",
+      "ulna-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radioulnaris-proximalis",
+    "doccheck-art-radioulnaris-distalis",
+    "doccheck-radius",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-radius-os-scaphoideum-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Radius – Os scaphoideum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "proximales Handgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-radiocarpalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. radiocarpalis (proximales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "radius-r",
+      "os-scaphoideum-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-radius-os-scaphoideum-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Radius – Os scaphoideum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "proximales Handgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-radiocarpalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. radiocarpalis (proximales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "radius-l",
+      "os-scaphoideum-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-radius-os-lunatum-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Radius – Os lunatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "proximales Handgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-radiocarpalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. radiocarpalis (proximales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "radius-r",
+      "os-lunatum-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-radius-os-lunatum-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Radius – Os lunatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "proximales Handgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-radiocarpalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. radiocarpalis (proximales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "radius-l",
+      "os-lunatum-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-scaphoideum-os-trapezium-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os scaphoideum – Os trapezium)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-mediocarpalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-scaphoideum-r",
+      "os-trapezium-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-scaphoideum-os-trapezium-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os scaphoideum – Os trapezium)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-mediocarpalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-scaphoideum-l",
+      "os-trapezium-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-scaphoideum-os-trapezoideum-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os scaphoideum – Os trapezoideum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-mediocarpalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-scaphoideum-r",
+      "os-trapezoideum-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-scaphoideum-os-trapezoideum-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os scaphoideum – Os trapezoideum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-mediocarpalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-scaphoideum-l",
+      "os-trapezoideum-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-scaphoideum-os-capitatum-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os scaphoideum – Os capitatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-mediocarpalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-scaphoideum-r",
+      "os-capitatum-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-scaphoideum-os-capitatum-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os scaphoideum – Os capitatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-mediocarpalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-scaphoideum-l",
+      "os-capitatum-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-lunatum-os-capitatum-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os lunatum – Os capitatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-mediocarpalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-lunatum-r",
+      "os-capitatum-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-lunatum-os-capitatum-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os lunatum – Os capitatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-mediocarpalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-lunatum-l",
+      "os-capitatum-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-lunatum-os-hamatum-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os lunatum – Os hamatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-mediocarpalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-lunatum-r",
+      "os-hamatum-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-lunatum-os-hamatum-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os lunatum – Os hamatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-mediocarpalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-lunatum-l",
+      "os-hamatum-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-triquetrum-os-hamatum-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os triquetrum – Os hamatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-mediocarpalis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-triquetrum-r",
+      "os-hamatum-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-triquetrum-os-hamatum-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os triquetrum – Os hamatum)",
+   "deutsch": "Gelenkknorpel",
+   "region": "distales Handgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-mediocarpalis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. mediocarpalis (distales Handgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-triquetrum-l",
+      "os-hamatum-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-radiocarpalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-trapezium-os-metacarpi-1-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os trapezium – Os metacarpi I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Daumensattelgelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-carpometacarpalis-pollicis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. carpometacarpalis pollicis (Daumensattelgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-trapezium-r",
+      "os-metacarpi-1-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-carpometacarpalis-pollicis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-trapezium-os-metacarpi-1-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os trapezium – Os metacarpi I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Daumensattelgelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-carpometacarpalis-pollicis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. carpometacarpalis pollicis (Daumensattelgelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-trapezium-l",
+      "os-metacarpi-1-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-carpometacarpalis-pollicis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-1-phalanx-proximalis-manus-1-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi I – Phalanx proximalis manus I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk I",
+   "seite": "rechts",
+   "gelenke": [
+    "fingergrundgelenk-1"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk I"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-1-r",
+      "phalanx-proximalis-manus-1-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-1-phalanx-proximalis-manus-1-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi I – Phalanx proximalis manus I)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk I",
+   "seite": "links",
+   "gelenke": [
+    "fingergrundgelenk-1-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk I"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-1-l",
+      "phalanx-proximalis-manus-1-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-2-phalanx-proximalis-manus-2-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi II – Phalanx proximalis manus II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk II",
+   "seite": "rechts",
+   "gelenke": [
+    "fingergrundgelenk-2"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-2-r",
+      "phalanx-proximalis-manus-2-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-2-phalanx-proximalis-manus-2-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi II – Phalanx proximalis manus II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk II",
+   "seite": "links",
+   "gelenke": [
+    "fingergrundgelenk-2-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-2-l",
+      "phalanx-proximalis-manus-2-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-3-phalanx-proximalis-manus-3-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi III – Phalanx proximalis manus III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk III",
+   "seite": "rechts",
+   "gelenke": [
+    "fingergrundgelenk-3"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-3-r",
+      "phalanx-proximalis-manus-3-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-3-phalanx-proximalis-manus-3-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi III – Phalanx proximalis manus III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk III",
+   "seite": "links",
+   "gelenke": [
+    "fingergrundgelenk-3-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-3-l",
+      "phalanx-proximalis-manus-3-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-4-phalanx-proximalis-manus-4-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi IV – Phalanx proximalis manus IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk IV",
+   "seite": "rechts",
+   "gelenke": [
+    "fingergrundgelenk-4"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-4-r",
+      "phalanx-proximalis-manus-4-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-4-phalanx-proximalis-manus-4-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi IV – Phalanx proximalis manus IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk IV",
+   "seite": "links",
+   "gelenke": [
+    "fingergrundgelenk-4-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-4-l",
+      "phalanx-proximalis-manus-4-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-5-phalanx-proximalis-manus-5-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi V – Phalanx proximalis manus V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk V",
+   "seite": "rechts",
+   "gelenke": [
+    "fingergrundgelenk-5"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-5-r",
+      "phalanx-proximalis-manus-5-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-os-metacarpi-5-phalanx-proximalis-manus-5-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Os metacarpi V – Phalanx proximalis manus V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingergrundgelenk V",
+   "seite": "links",
+   "gelenke": [
+    "fingergrundgelenk-5-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingergrundgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "os-metacarpi-5-l",
+      "phalanx-proximalis-manus-5-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-manus-2-phalanx-media-manus-2-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis manus II – Phalanx media manus II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Mittelgelenk II",
+   "seite": "rechts",
+   "gelenke": [
+    "fingermittelgelenk-2"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Mittelgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-manus-2-r",
+      "phalanx-media-manus-2-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-manus-2-phalanx-media-manus-2-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis manus II – Phalanx media manus II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Mittelgelenk II",
+   "seite": "links",
+   "gelenke": [
+    "fingermittelgelenk-2-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Mittelgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-manus-2-l",
+      "phalanx-media-manus-2-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-manus-3-phalanx-media-manus-3-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis manus III – Phalanx media manus III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Mittelgelenk III",
+   "seite": "rechts",
+   "gelenke": [
+    "fingermittelgelenk-3"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Mittelgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-manus-3-r",
+      "phalanx-media-manus-3-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-manus-3-phalanx-media-manus-3-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis manus III – Phalanx media manus III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Mittelgelenk III",
+   "seite": "links",
+   "gelenke": [
+    "fingermittelgelenk-3-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Mittelgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-manus-3-l",
+      "phalanx-media-manus-3-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-manus-4-phalanx-media-manus-4-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis manus IV – Phalanx media manus IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Mittelgelenk IV",
+   "seite": "rechts",
+   "gelenke": [
+    "fingermittelgelenk-4"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Mittelgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-manus-4-r",
+      "phalanx-media-manus-4-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-manus-4-phalanx-media-manus-4-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis manus IV – Phalanx media manus IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Mittelgelenk IV",
+   "seite": "links",
+   "gelenke": [
+    "fingermittelgelenk-4-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Mittelgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-manus-4-l",
+      "phalanx-media-manus-4-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-manus-5-phalanx-media-manus-5-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis manus V – Phalanx media manus V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Mittelgelenk V",
+   "seite": "rechts",
+   "gelenke": [
+    "fingermittelgelenk-5"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Mittelgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-manus-5-r",
+      "phalanx-media-manus-5-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-proximalis-manus-5-phalanx-media-manus-5-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx proximalis manus V – Phalanx media manus V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Mittelgelenk V",
+   "seite": "links",
+   "gelenke": [
+    "fingermittelgelenk-5-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Mittelgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-proximalis-manus-5-l",
+      "phalanx-media-manus-5-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-manus-2-phalanx-distalis-manus-2-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media manus II – Phalanx distalis manus II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingerendgelenk II",
+   "seite": "rechts",
+   "gelenke": [
+    "fingerendgelenk-2"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingerendgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-manus-2-r",
+      "phalanx-distalis-manus-2-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-manus-2-phalanx-distalis-manus-2-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media manus II – Phalanx distalis manus II)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingerendgelenk II",
+   "seite": "links",
+   "gelenke": [
+    "fingerendgelenk-2-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingerendgelenk II"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-manus-2-l",
+      "phalanx-distalis-manus-2-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-manus-3-phalanx-distalis-manus-3-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media manus III – Phalanx distalis manus III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingerendgelenk III",
+   "seite": "rechts",
+   "gelenke": [
+    "fingerendgelenk-3"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingerendgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-manus-3-r",
+      "phalanx-distalis-manus-3-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-manus-3-phalanx-distalis-manus-3-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media manus III – Phalanx distalis manus III)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingerendgelenk III",
+   "seite": "links",
+   "gelenke": [
+    "fingerendgelenk-3-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingerendgelenk III"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-manus-3-l",
+      "phalanx-distalis-manus-3-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-manus-4-phalanx-distalis-manus-4-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media manus IV – Phalanx distalis manus IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingerendgelenk IV",
+   "seite": "rechts",
+   "gelenke": [
+    "fingerendgelenk-4"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingerendgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-manus-4-r",
+      "phalanx-distalis-manus-4-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-manus-4-phalanx-distalis-manus-4-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media manus IV – Phalanx distalis manus IV)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingerendgelenk IV",
+   "seite": "links",
+   "gelenke": [
+    "fingerendgelenk-4-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingerendgelenk IV"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-manus-4-l",
+      "phalanx-distalis-manus-4-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-manus-5-phalanx-distalis-manus-5-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media manus V – Phalanx distalis manus V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingerendgelenk V",
+   "seite": "rechts",
+   "gelenke": [
+    "fingerendgelenk-5"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingerendgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-manus-5-r",
+      "phalanx-distalis-manus-5-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-phalanx-media-manus-5-phalanx-distalis-manus-5-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Phalanx media manus V – Phalanx distalis manus V)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Fingerendgelenk V",
+   "seite": "links",
+   "gelenke": [
+    "fingerendgelenk-5-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Fingerendgelenk V"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "phalanx-media-manus-5-l",
+      "phalanx-distalis-manus-5-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-manubrium-sterni-clavicula-r",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Manubrium sterni – Clavicula)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Sternoklavikulargelenk",
+   "seite": "rechts",
+   "gelenke": [
+    "art-sternoclavicularis"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. sternoclavicularis (Sternoklavikulargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "manubrium-sterni",
+      "clavicula-r"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-sternoclavicularis",
+    "doccheck-gelenkknorpel"
+   ],
+   "suchbegriffe": [
+    "Knorpel",
+    "Gelenkknorpel",
+    "Cartilago articularis"
+   ],
+   "im_skript": true,
+   "aussehen": "knorpel"
+  },
+  {
+   "id": "knorpel-manubrium-sterni-clavicula-l",
+   "typ": "knorpel",
+   "ebene": "baender",
+   "latein": "Cartilago articularis (Manubrium sterni – Clavicula)",
+   "deutsch": "Gelenkknorpel",
+   "region": "Sternoklavikulargelenk",
+   "seite": "links",
+   "gelenke": [
+    "art-sternoclavicularis-l"
+   ],
+   "kern": [
+    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gelenk:** Art. sternoclavicularis (Sternoklavikulargelenk)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochen",
+     "ids": [
+      "manubrium-sterni",
+      "clavicula-l"
+     ]
+    }
+   ],
+   "hinweis": "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-art-sternoclavicularis",
     "doccheck-gelenkknorpel"
    ],
    "suchbegriffe": [

@@ -44,7 +44,7 @@ def karten(paare, inhalte_roh, zf):
 
 def test_paare_aus_den_gelenken(paare, nach_id):
     rechts = [p for p in paare if not p.zwilling_von]
-    assert len(rechts) == 64  # 29 am Bein, 35 an Arm und Hand (Stufe 6c)
+    assert len(rechts) == 57  # 29 am Bein, 28 an Arm und Hand (Stufe 6c; 7 Handwurzelpaare ohne Kontakt)
     assert rechts[0].id == "knorpel-os-coxae-femur-r"
     assert rechts[0].knochen == ("os-coxae-r", "femur-r")
     assert nach_id["knorpel-talus-calcaneus-r"].gelenke == ["usg-hinten", "usg-vorne"]
@@ -55,7 +55,7 @@ def test_paare_aus_den_gelenken(paare, nach_id):
 
 
 def test_linke_zwillinge(paare, nach_id):
-    assert len(paare) == 128
+    assert len(paare) == 114
     links = nach_id["knorpel-femur-tibia-l"]
     assert links.knochen == ("femur-l", "tibia-l")
     assert links.nachbarn == ["meniscus-medialis-l", "meniscus-lateralis-l"]
@@ -176,3 +176,13 @@ def test_knorpel_von_arm_und_hand(nach_id):
 
 def test_wirbelsaeule_und_rippen_bleiben_ohne_knorpel(paare):
     assert not any(k.startswith(("vertebra", "costa", "atlas")) for p in paare for k in p.knochen)
+
+
+def test_ohne_paare_fallen_weg():
+    from pipeline.inhalte import lade_inhalte
+    from pipeline.knorpel import lade_knorpel
+    paare = lade_knorpel("content/knorpel.toml", lade_inhalte("content/knochen.toml").gelenke)
+    knochen = {p.knochen for p in paare}
+    assert ("radius-r", "os-triquetrum-r") not in knochen
+    assert ("os-triquetrum-r", "os-trapezium-r") not in knochen
+    assert ("radius-r", "os-scaphoideum-r") in knochen
