@@ -7,12 +7,14 @@ let THREE;
 let GLTFLoader;
 let OrbitControls;
 let MeshoptDecoder;
+let RoomEnvironment;
 async function ladeDrei() {
-  [THREE, { GLTFLoader }, { OrbitControls }, { MeshoptDecoder }] = await Promise.all([
+  [THREE, { GLTFLoader }, { OrbitControls }, { MeshoptDecoder }, { RoomEnvironment }] = await Promise.all([
     import("three"),
     import("three/addons/loaders/GLTFLoader.js"),
     import("three/addons/controls/OrbitControls.js"),
     import("three/addons/libs/meshopt_decoder.module.js"),
+    import("three/addons/environments/RoomEnvironment.js"),
   ]);
 }
 // Die Modelle sind mit meshopt gepackt (gltfpack -cc): Die Seite bleibt so klein, dass sie in der Claude-App öffnet
@@ -150,6 +152,7 @@ export async function ladeMitFortschritt(adresse, beiFortschritt) {
 
 const RUHE_MS = 250; // so lange Ruhe, bevor das Bild wieder scharf gezeichnet wird
 const OBERGRENZE_START = 2; // höchstes Pixelverhältnis im Stand
+const UMGEBUNG = 0.3; // Stärke der Umgebungsspiegelung (scene.environmentIntensity)
 const OBERGRENZE_NOT = 1.5; // nach der Notbremse
 const NOTBREMSE_MS = 40; // mittlere Bildzeit in Bewegung, ab der die Notbremse greift
 const NOTBREMSE_BILDER = 30;
@@ -214,12 +217,13 @@ class Viewer {
     renderer.setPixelRatio(this.#pixelRuhe());
     renderer.toneMapping = THREE.AgXToneMapping;
     renderer.toneMappingExposure = 1.05;
+    this.#baueUmgebung(renderer);
     container.append(renderer.domElement);
     this.#baueSchild();
 
     // Licht wie in einer Vitrine: warmes Hauptlicht von oben vorn, kühles Kantenlicht von hinten, dunkler Boden;
     // alle gehen mit der Kamera mit, das Präparat ist also von jeder Seite gleich gut ausgeleuchtet.
-    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.95));
+    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.55));
     const ziel = new THREE.Object3D();
     ziel.position.set(0, 0, -1);
     const haupt = new THREE.DirectionalLight(0xfff0dc, 2.7);
@@ -271,6 +275,7 @@ class Viewer {
     renderer.domElement.addEventListener("webglcontextrestored", () => {
       clearTimeout(this.#kontextTimer);
       this.#verloren = false;
+      this.#baueUmgebung(renderer); // der Inhalt der Spiegelungskarte geht mit dem Kontext verloren
       this.#beiKontext?.("zurueck");
       this.zeichneBald();
     });
@@ -432,6 +437,18 @@ class Viewer {
   /** Rückruf bei Kontextverlust: `rueckruf("verloren" | "zurueck" | "fehler")`; „fehler“, wenn er nicht wiederkommt. */
   beiKontext(rueckruf) {
     this.#beiKontext = rueckruf;
+  }
+
+  /** Gedämpftes Umgebungslicht (ein heller Raum, einmal in eine Spiegelungskarte gerechnet): feuchte Gewebe zeigen
+   *  damit Glanzlichter statt nur Lichtpunkte; Hauptlicht und Kantenlicht der Vitrine bleiben führend. */
+  #baueUmgebung(renderer) {
+    const erzeuger = new THREE.PMREMGenerator(renderer);
+    const raum = new RoomEnvironment();
+    this.szene.environment?.dispose();
+    this.szene.environment = erzeuger.fromScene(raum, 0.04).texture;
+    this.szene.environmentIntensity = UMGEBUNG;
+    raum.dispose?.();
+    erzeuger.dispose();
   }
 
   /** Pixelverhältnis im Stand: Gerät, höchstens die Obergrenze (2, nach der Notbremse 1,5). */
