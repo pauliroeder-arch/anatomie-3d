@@ -58,7 +58,8 @@ def _eintrag(roh: Any) -> Band:
         if name in _ERZEUGT or name not in felder:
             raise ValueError(f"baender.toml, {roh.get('id', '?')}: unbekanntes Feld „{name}“")
         ist_liste = felder[name].startswith("list")
-        if ist_liste != isinstance(wert, list) or (not ist_liste and not isinstance(wert, str)):
+        erwartet = bool if felder[name] == "bool" else str
+        if ist_liste != isinstance(wert, list) or (not ist_liste and not isinstance(wert, erwartet)):
             raise ValueError(f"baender.toml, {roh.get('id', '?')}: „{name}“ hat den falschen Typ ({felder[name]})")
     return Band(**roh)
 

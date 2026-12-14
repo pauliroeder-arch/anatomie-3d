@@ -35,10 +35,12 @@ def _zeilen(karte):
 
 
 def test_zwillinge(baender):
-    assert len(baender) == 84
-    rechts = [b for b in baender if not b.zwilling_von]
+    mittig = [b for b in baender if b.mittig]
+    assert len(mittig) == 7 and all(not b.zwilling_von and not b.seite for b in mittig)
+    assert len(baender) == 84 + 2 * 23 + 7
+    rechts = [b for b in baender if not b.zwilling_von and not b.mittig]
     links = [b for b in baender if b.zwilling_von]
-    assert len(rechts) == len(links) == 42
+    assert len(rechts) == len(links) == 42 + 23
     for b in links:
         assert b.id.endswith("-l") and b.seite == "links"
         assert all(n.endswith(".l") for n in b.zanatomy)
@@ -144,3 +146,33 @@ def test_neue_gruppen_sind_erlaubt():
     from pipeline.baender import GRUPPEN
 
     assert {"Schulter", "Ellenbogen", "Hand", "Wirbelsäule", "Brustkorb"} <= set(GRUPPEN)
+
+
+def test_mittig_muss_ein_wahrheitswert_sein(tmp_path):
+    from pipeline.baender import lade_baender
+
+    pfad = tmp_path / "b.toml"
+    pfad.write_text('[[band]]\nid = "x"\nmittig = "ja"\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="falschen Typ"):
+        lade_baender(pfad)
+
+
+def test_karte_unpaariges_band(karten):
+    k = karten["lig-nuchae"]
+    assert "seite" not in k and k["region"] == "Wirbelsäule"
+    assert "**Ursprung von:** M. trapezius, Pars descendens, M. rhomboideus minor" in _zeilen(k)
+    assert {"trapezius-descendens-r", "trapezius-descendens-l"} <= set(k["listen"][0]["ids"])
+    assert not any(i.endswith("-l") for i in karten if i.startswith(("lig-nuchae", "disci-")))
+
+
+def test_bandscheiben_sind_eine_struktur(baender, karten):
+    b = next(b for b in baender if b.id == "disci-intervertebrales")
+    assert len(b.zanatomy) == 23 and b.art == "faserknorpel" and b.mittig
+    assert b.zanatomy[0] == "Intervertebral disc C2-C3" and b.zanatomy[-1] == "Intervertebral disc L5-S1"
+    assert "**Zahl:** 23 Stück, von C2/C3 bis L5/S1" in _zeilen(karten["disci-intervertebrales"])
+
+
+def test_gleichnamige_baender_von_arm_und_bein_sind_unterscheidbar(baender):
+    latein = [b.latein for b in baender if not b.zwilling_von]
+    assert len(latein) == len(set(latein))
+    assert "Lig. collaterale ulnare (Ellenbogen)" in latein and "Lig. collaterale carpi ulnare" in latein

@@ -2,8 +2,10 @@
 # Zusammenfassung, je Eintrag die rechte Seite. Den linken Zwilling erzeugt pipeline/baender.py (.r → .l).
 # pipeline/build_inhalte.py prüft jede Angabe gegen content/zusammenfassung.md und bricht bei jedem Verstoß ab.
 #
-# Felder (Plan docs/superpowers/plans/2026-12-10-stufe-5a-baender.md, Task 3):
-# latein, gruppe, zanatomy  Pflicht. Gruppe ∈ ISG, Hüfte, Knie, Sprunggelenke, Unterschenkel, Fuß, Schleimbeutel.
+# Felder (Plan docs/superpowers/plans/2026-12-10-stufe-5a-baender.md, Task 3; Stufe 6c ergänzt mittig):
+# latein, gruppe, zanatomy  Pflicht. Gruppe ∈ ISG, Hüfte, Knie, Sprunggelenke, Unterschenkel, Fuß, Schleimbeutel,
+#                 Schulter, Ellenbogen, Hand, Wirbelsäule, Brustkorb (die letzten fünf: Abschnitt 2c der Zusammenfassung).
+# mittig          true: unpaarig (Wirbelsäule). ID ohne -r/-l, Z-Anatomy-Namen ohne „.r“, kein linker Zwilling, keine Seite.
 # art             band (Vorgabe), faserknorpel, fett, schleimbeutel: bestimmt das Aussehen in der App.
 # unterhalb       Z-Anatomy-Objekt: nur der Teil des (einzigen) zanatomy-Netzes unter seinem tiefsten Punkt.
 # beleg           wörtliche Stelle der Zusammenfassung, wenn das Latein dort nur zusammengefasst steht.
@@ -336,3 +338,385 @@ latein = "Bursa m. semimembranosi"
 gruppe = "Schleimbeutel"
 art = "schleimbeutel"
 zanatomy = ["Semimembranosus bursa.r"]
+
+# ================================================================ Schulter (Stufe 6c)
+
+[[band]]
+id = "lig-acromioclaviculare-r"
+latein = "Lig. acromioclaviculare"
+gruppe = "Schulter"
+zanatomy = ["Acromioclavicular ligament.r"]
+deutsch = "akromioklavikulärer Bandapparat"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "vom Acromion der Scapula zur Clavicula" },
+  { titel = "Funktion", text = "sichert die horizontale Stabilität" },
+]
+
+[[band]]
+id = "lig-coracoclaviculare-r"
+latein = "Lig. coracoclaviculare"
+gruppe = "Schulter"
+zanatomy = ["Trapezoid ligament.r", "Conoid ligament.r"]
+deutsch = "korakoklavikuläre Bänder"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "von der Clavicula zum Proc. coracoideus der Scapula" },
+  { titel = "Funktion", text = "bietet die vertikale Stabilität" },
+]
+suchbegriffe = ["Lig. trapezoideum", "Lig. conoideum"]
+hinweis = "Im 3D-Modell: beide Faserzüge zusammen, das Lig. trapezoideum (vorne) und das Lig. conoideum (hinten)."
+
+[[band]]
+id = "lig-coracoacromiale-r"
+latein = "Lig. coracoacromiale"
+gruppe = "Schulter"
+zanatomy = ["Coraco-acromial ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "starkes, dreieckiges Band zwischen Proc. coracoideus und Acromion" },
+]
+
+[[band]]
+id = "lig-coracohumerale-r"
+latein = "Lig. coracohumerale"
+gruppe = "Schulter"
+zanatomy = ["Coracohumeral ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "vom Proc. coracoideus zum Humerus" },
+]
+
+[[band]]
+id = "lig-glenohumerale-superius-r"
+latein = "Lig. glenohumerale superius"
+gruppe = "Schulter"
+zanatomy = ["Superior glenohumeral ligament.r"]
+karte = [
+  { titel = "Funktion", text = "schmal, dünn" },
+]
+suchbegriffe = ["Ligg. glenohumeralia"]
+
+[[band]]
+id = "lig-glenohumerale-medium-r"
+latein = "Lig. glenohumerale medium"
+gruppe = "Schulter"
+zanatomy = ["Middle glenohumeral ligament.r"]
+karte = [
+  { titel = "Funktion", text = "meist kräftig, sehr variabel" },
+]
+suchbegriffe = ["Ligg. glenohumeralia"]
+
+[[band]]
+id = "lig-glenohumerale-inferius-r"
+latein = "Lig. glenohumerale inferius"
+gruppe = "Schulter"
+zanatomy = ["Inferior glenohumeral ligament.r"]
+karte = [
+  { titel = "Funktion", text = "stärkstes der drei (höchste Reißfestigkeit)" },
+]
+suchbegriffe = ["Ligg. glenohumeralia"]
+
+[[band]]
+id = "labrum-glenoidale-r"
+latein = "Labrum glenoidale"
+gruppe = "Schulter"
+art = "faserknorpel"
+zanatomy = ["Glenoid labrum.r"]
+deutsch = "Pfannenlippe"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Gestalt", text = "3–4 mm breite, wulstige Umrahmung der Cavitas glenoidalis der Scapula" },
+]
+suchbegriffe = ["Knorpellippe"]
+
+[[band]]
+id = "lig-sternoclaviculare-anterius-r"
+latein = "Lig. sternoclaviculare anterius"
+gruppe = "Schulter"
+zanatomy = ["Anterior sternoclavicular ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "schräg nach unten und medial zum Manubrium sterni" },
+]
+
+[[band]]
+id = "lig-sternoclaviculare-posterius-r"
+latein = "Lig. sternoclaviculare posterius"
+gruppe = "Schulter"
+zanatomy = ["Posterior sternoclavicular ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "schräg nach unten und medial zum Manubrium sterni" },
+]
+
+[[band]]
+id = "lig-costoclaviculare-r"
+latein = "Lig. costoclaviculare"
+gruppe = "Schulter"
+zanatomy = ["Costoclavicular ligament.r"]
+karte = [
+  { titel = "Funktion", text = "Wichtigster passiver Stabilisator des SC-Gelenks" },
+]
+suchbegriffe = ["Lig. rhomboideum", "Halsted-Ligament"]
+
+[[band]]
+id = "discus-articularis-sternoclavicularis-r"
+latein = "Discus articularis (Art. sternoclavicularis)"
+gruppe = "Schulter"
+art = "faserknorpel"
+zanatomy = ["Articular disc of sternoclavicular joint.r"]
+deutsch = "Gelenkscheibe"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Teilt den Gelenkspalt in zwei Kammern" },
+]
+suchbegriffe = ["Knorpelscheibe"]
+
+[[band]]
+id = "discus-acromioclavicularis-r"
+latein = "Discus acromioclavicularis"
+gruppe = "Schulter"
+art = "faserknorpel"
+zanatomy = ["Articular disc of acromioclavicular joint.r"]
+deutsch = "Weitbrecht-Knorpel"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "gleicht die Inkongruenz der Gelenkflächen aus und schützt vor Abrieb" },
+]
+suchbegriffe = ["Gelenkzwischenscheibe"]
+
+
+# ================================================================ Ellenbogen (Stufe 6c)
+
+[[band]]
+id = "lig-collaterale-ulnare-ellenbogen-r"
+latein = "Lig. collaterale ulnare (Ellenbogen)"
+gruppe = "Ellenbogen"
+zanatomy = ["Ulnar collateral ligament.r"]
+deutsch = "Ellen-Seitenband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Wichtigstes Band des Ellenbogens" },
+  { titel = "Funktion", text = "Stabilisiert gegen Valgusstress" },
+]
+hinweis = "Nicht verwechseln mit dem Lig. collaterale ulnare des Handgelenks (Lig. collaterale carpi ulnare)."
+
+[[band]]
+id = "lig-collaterale-radiale-ellenbogen-r"
+latein = "Lig. collaterale radiale (Ellenbogen)"
+gruppe = "Ellenbogen"
+zanatomy = ["Radial collateral ligament.r"]
+deutsch = "Speichen-Seitenband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Stabilisiert gegen Varusstress" },
+]
+hinweis = "Nicht verwechseln mit dem Lig. collaterale radiale des Handgelenks (Lig. collaterale carpi radiale)."
+bezug = ["Lig. collaterale radiale"]
+
+[[band]]
+id = "lig-anulare-radii-r"
+latein = "Lig. anulare radii"
+gruppe = "Ellenbogen"
+zanatomy = ["Annular ligament of radius.r"]
+deutsch = "Speichenringband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Hält den Radiuskopf in Position" },
+]
+suchbegriffe = ["Ringband"]
+bezug = ["Lig. anulare"]
+
+
+# ================================================================ Hand (Stufe 6c)
+
+[[band]]
+id = "retinaculum-flexorum-manus-r"
+latein = "Retinaculum flexorum (Hand)"
+gruppe = "Hand"
+zanatomy = ["Flexor retinaculum of wrist.r"]
+deutsch = "Karpalband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Bildet den Karpaltunnel" },
+]
+suchbegriffe = ["Retinaculum flexorum", "Lig. carpi transversum"]
+bezug = ["Retinaculum flexorum"]
+
+[[band]]
+id = "retinaculum-extensorum-manus-r"
+latein = "Retinaculum extensorum (Hand)"
+gruppe = "Hand"
+zanatomy = ["Extensor retinaculum of wrist.r"]
+karte = [
+  { titel = "Funktion", text = "Hält die Strecksehnen beweglich fest und verhindert ihr Abheben" },
+]
+suchbegriffe = ["Retinaculum extensorum"]
+
+[[band]]
+id = "lig-collaterale-carpi-ulnare-r"
+latein = "Lig. collaterale carpi ulnare"
+gruppe = "Hand"
+zanatomy = ["Ulnar collateral ligament of wrist joint.r"]
+deutsch = "seitliches Ellenband"
+deutsch_quelle = "zusammenfassung"
+hinweis = "Nicht verwechseln mit dem Lig. collaterale ulnare des Ellenbogens."
+
+[[band]]
+id = "lig-collaterale-carpi-radiale-r"
+latein = "Lig. collaterale carpi radiale"
+gruppe = "Hand"
+zanatomy = ["Radial collateral ligament of wrist joint.r"]
+deutsch = "seitliches Speichenband"
+deutsch_quelle = "zusammenfassung"
+hinweis = "Nicht verwechseln mit dem Lig. collaterale radiale des Ellenbogens."
+
+[[band]]
+id = "discus-articularis-radioulnaris-distalis-r"
+latein = "Discus articularis (distales Radioulnargelenk)"
+gruppe = "Hand"
+art = "faserknorpel"
+zanatomy = ["Articular disc of distal radio-ulnar joint.r"]
+deutsch = "Zwischengelenkscheibe"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "verteilt Druck- und Stoßkräfte im Handgelenk" },
+]
+suchbegriffe = ["Discus triangularis", "Discus ulnocarpalis"]
+
+
+# ================================================================ Wirbelsäule (Stufe 6c, unpaarig)
+
+[[band]]
+id = "lig-longitudinale-anterius"
+latein = "Lig. longitudinale anterius"
+gruppe = "Wirbelsäule"
+zanatomy = ["Anterior longitudinal ligament"]
+mittig = true
+deutsch = "vorderes Längsband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "schränkt die Dorsalflexion (Rückneigung) ein" },
+]
+
+[[band]]
+id = "lig-longitudinale-posterius"
+latein = "Lig. longitudinale posterius"
+gruppe = "Wirbelsäule"
+zanatomy = ["Posterior longitudinal ligament"]
+mittig = true
+deutsch = "hinteres Längsband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "schränkt die Ventralflexion (Beugung) ein, verhindert eine Bandscheibenherniation" },
+]
+
+[[band]]
+id = "ligg-flava"
+latein = "Ligg. flava"
+gruppe = "Wirbelsäule"
+zanatomy = ["Ligamenta flava"]
+mittig = true
+deutsch = "gelbe Bänder"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Werden bei Flexion gedehnt und helfen beim Wiederaufrichten" },
+]
+hinweis = "Im 3D-Modell: alle Ligg. flava der Wirbelsäule als eine Struktur."
+
+[[band]]
+id = "lig-supraspinale"
+latein = "Lig. supraspinale"
+gruppe = "Wirbelsäule"
+zanatomy = ["Supraspinous ligament"]
+mittig = true
+karte = [
+  { titel = "Funktion", text = "Verspannt die Wirbelsäule dorsal, hemmt die Rumpfbeugung" },
+]
+
+[[band]]
+id = "ligg-interspinalia"
+latein = "Ligg. interspinalia"
+gruppe = "Wirbelsäule"
+zanatomy = ["Interspinous ligaments"]
+mittig = true
+deutsch = "Zwischendornfortsatzbänder"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Verhindern die Dorsalverschiebung des oberen gegen den unteren Wirbel und begrenzen die Ventralflexion" },
+]
+hinweis = "Im 3D-Modell: alle Ligg. interspinalia der Wirbelsäule als eine Struktur."
+
+[[band]]
+id = "lig-nuchae"
+latein = "Lig. nuchae"
+gruppe = "Wirbelsäule"
+zanatomy = ["Nuchal ligament"]
+mittig = true
+deutsch = "Nackenband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Fortsetzung des Lig. supraspinale nach kranial" },
+]
+
+[[band]]
+id = "disci-intervertebrales"
+latein = "Disci intervertebrales"
+gruppe = "Wirbelsäule"
+art = "faserknorpel"
+zanatomy = [
+  "Intervertebral disc C2-C3",
+  "Intervertebral disc C3-C4",
+  "Intervertebral disc C4-C5",
+  "Intervertebral disc C5-C6",
+  "Intervertebral disc C6-C7",
+  "Intervertebral disc C7-T1",
+  "Intervertebral disc T1-T2",
+  "Intervertebral disc T2-T3",
+  "Intervertebral disc T3-T4",
+  "Intervertebral disc T4-T5",
+  "Intervertebral disc T5-T6",
+  "Intervertebral disc T6-T7",
+  "Intervertebral disc T7-T8",
+  "Intervertebral disc T8-T9",
+  "Intervertebral disc T9-T10",
+  "Intervertebral disc T10-T11",
+  "Intervertebral disc T11-T12",
+  "Intervertebral disc T12-L1",
+  "Intervertebral disc L1-L2",
+  "Intervertebral disc L2-L3",
+  "Intervertebral disc L3-L4",
+  "Intervertebral disc L4-L5",
+  "Intervertebral disc L5-S1",
+]
+mittig = true
+deutsch = "Bandscheiben"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "zwischen den Wirbelkörpern (nicht in ihnen)" },
+  { titel = "Zahl", text = "23 Stück, von C2/C3 bis L5/S1" },
+  { titel = "Funktion", text = "Verbinden die Wirbel flexibel, wirken als elastisches Druckpolster" },
+]
+suchbegriffe = ["Zwischenwirbelscheiben", "Bandscheibe", "Anulus fibrosus", "Nucleus pulposus"]
+hinweis = "Im 3D-Modell: alle 23 Bandscheiben als eine Struktur, je Segment ein Teil."
+
+
+# ================================================================ Brustkorb (Stufe 6c)
+
+[[band]]
+id = "lig-capitis-costae-radiatum-r"
+latein = "Lig. capitis costae radiatum"
+gruppe = "Brustkorb"
+zanatomy = ["Radiate ligament of head of rib.r"]
+karte = [
+  { titel = "Funktion", text = "Stabilisiert das Rippen-Wirbel-Gelenk" },
+]
+suchbegriffe = ["Strahlenband des Rippenkopfes"]
+
+[[band]]
+id = "lig-costotransversarium-r"
+latein = "Lig. costotransversarium"
+gruppe = "Brustkorb"
+zanatomy = ["Costotransverse ligament.r"]
+karte = [
+  { titel = "Funktion", text = "Stabilisieren die Rippen-Wirbel-Gelenke" },
+]
+suchbegriffe = ["Ligg. costotransversaria"]
+
