@@ -430,6 +430,11 @@ body:has(#isoliert:not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) +
 .zurueck:hover { background: var(--glas-flaeche); }
 .zurueck svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
+/* iPad hoch (700–899 px): Kartenblatt wie ein Form-Sheet höchstens 600 px breit, mittig über dem Dock */
+@media (min-width: 700px) and (max-width: 899.98px) {
+  .karte { left: 50%; right: auto; width: min(600px, calc(100% - 16px)); translate: -50% 0; }
+}
+
 /* ---------- Ab 900 px: Bühne links, Glaspanel rechts ---------- */
 @media (min-width: 900px) {
   :root { --panel: 404px; --rand: 16px; }
