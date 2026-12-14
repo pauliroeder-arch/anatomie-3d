@@ -265,6 +265,58 @@ url = "https://flexikon.doccheck.com/de/Fingergelenk"
 titel = "DocCheck Flexikon: Fingerendgelenk"
 url = "https://flexikon.doccheck.com/de/Fingerendgelenk"
 
+[quellen.wikipedia-halswirbel]
+titel = "Wikipedia: Halswirbel"
+url = "https://de.wikipedia.org/wiki/Halswirbel"
+
+[quellen.doccheck-vertebra-prominens]
+titel = "DocCheck Flexikon: Vertebra prominens"
+url = "https://flexikon.doccheck.com/de/Vertebra_prominens"
+
+[quellen.doccheck-axis]
+titel = "DocCheck Flexikon: Axis"
+url = "https://flexikon.doccheck.com/de/Axis"
+
+[quellen.wikipedia-brustbein]
+titel = "Wikipedia: Brustbein"
+url = "https://de.wikipedia.org/wiki/Brustbein"
+
+[quellen.doccheck-hws]
+titel = "DocCheck Flexikon: Halswirbelsäule"
+url = "https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule"
+
+[quellen.doccheck-art-atlantoaxialis]
+titel = "DocCheck Flexikon: Articulatio atlantoaxialis"
+url = "https://flexikon.doccheck.com/de/Articulatio_atlantoaxialis"
+
+[quellen.doccheck-art-sternoclavicularis]
+titel = "DocCheck Flexikon: Articulatio sternoclavicularis"
+url = "https://flexikon.doccheck.com/de/Articulatio_sternoclavicularis"
+
+[quellen.doccheck-costa]
+titel = "DocCheck Flexikon: Rippe (Costa)"
+url = "https://flexikon.doccheck.com/de/Costa"
+
+[quellen.wikipedia-brustkorb]
+titel = "Wikipedia: Brustkorb"
+url = "https://de.wikipedia.org/wiki/Brustkorb"
+
+[quellen.doccheck-atlas]
+titel = "DocCheck Flexikon: Atlas"
+url = "https://flexikon.doccheck.com/de/Atlas"
+
+[quellen.doccheck-sternum]
+titel = "DocCheck Flexikon: Sternum"
+url = "https://flexikon.doccheck.com/de/Sternum"
+
+[quellen.doccheck-art-costovertebralis]
+titel = "DocCheck Flexikon: Articulatio costovertebralis"
+url = "https://flexikon.doccheck.com/de/Articulatio_costovertebralis"
+
+[quellen.doccheck-art-sternocostalis]
+titel = "DocCheck Flexikon: Articulatio sternocostalis"
+url = "https://flexikon.doccheck.com/de/Articulatio_sternocostalis"
+
 # ================================================================ Knochen (41)
 
 [[knochen]]
@@ -1209,6 +1261,480 @@ region = "Hand"
 merke = [
   "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
   "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+# ---- Stufe 6a (rumpf)
+
+[[knochen]]
+id = "vertebra-c1"
+latein = "Atlas"
+deutsch = "erster Halswirbel"
+deutsch_quelle = "doccheck-atlas"
+aliase = ["C1", "Atlas (C1)"]
+zanatomy = "Atlas (C1)"
+region = "Wirbelsäule"
+merke = [
+  "Spitzname **„Nicker“**. **Ringförmig**, hat **keinen Wirbelkörper** und **keinen Proc. spinosus**.",
+  "**Massae laterales** mit **Arcus anterior** und **Arcus posterior**; statt Dornfortsatz ein kleiner Höcker, das **Tuberculum posterius** (vorn: Tuberculum anterius).",
+  "**Fovea dentis** (Rückseite des Arcus anterior): Gelenkfläche für den Dens axis. Das Lig. transversum atlantis teilt das Foramen vertebrale: vorn der Dens, hinten das Rückenmark.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-c2"
+latein = "Axis"
+deutsch = "zweiter Halswirbel"
+deutsch_quelle = "doccheck-axis"
+aliase = ["C2", "Axis (C2)"]
+zanatomy = "Axis (C2)"
+region = "Wirbelsäule"
+merke = [
+  "Spitzname **„Dreher“**. Wirbelkörper groß und massiv.",
+  "**Dens axis** (Axiszahn, auch Proc. odontoideus): zapfenförmiger Fortsatz, senkrecht nach oben. Vorn eine Gelenkfläche zum Arcus anterior des Atlas (Fovea dentis). Am Dens: Lig. apicis dentis (Spitze) und Ligg. alaria (zum Os occipitale).",
+  "Klinik: **Densfraktur** („Genickbruch“); reißen Lig. transversum atlantis und Lig. apicis dentis, kann der Dens die Medulla oblongata verletzen.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-c3"
+latein = "Vertebra cervicalis III"
+deutsch = "3. Halswirbel"
+deutsch_quelle = "doccheck-hws"
+aliase = ["C3"]
+zanatomy = "Vertebra C3"
+region = "Wirbelsäule"
+merke = [
+  "**Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales",
+  "**Proc. spinosus an der Spitze gespalten** (C2–C6)",
+  "großes, **dreieckiges Foramen vertebrale**",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-c4"
+latein = "Vertebra cervicalis IV"
+deutsch = "4. Halswirbel"
+deutsch_quelle = "doccheck-hws"
+aliase = ["C4"]
+zanatomy = "Vertebra C4"
+region = "Wirbelsäule"
+merke = [
+  "**Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales",
+  "**Proc. spinosus an der Spitze gespalten** (C2–C6)",
+  "großes, **dreieckiges Foramen vertebrale**",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-c5"
+latein = "Vertebra cervicalis V"
+deutsch = "5. Halswirbel"
+deutsch_quelle = "doccheck-hws"
+aliase = ["C5"]
+zanatomy = "Vertebra C5"
+region = "Wirbelsäule"
+merke = [
+  "**Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales",
+  "**Proc. spinosus an der Spitze gespalten** (C2–C6)",
+  "großes, **dreieckiges Foramen vertebrale**",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-c6"
+latein = "Vertebra cervicalis VI"
+deutsch = "6. Halswirbel"
+deutsch_quelle = "doccheck-hws"
+aliase = ["C6"]
+zanatomy = "Vertebra C6"
+region = "Wirbelsäule"
+merke = [
+  "**Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales",
+  "**Proc. spinosus an der Spitze gespalten** (C2–C6)",
+  "großes, **dreieckiges Foramen vertebrale**",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-c7"
+latein = "Vertebra cervicalis VII"
+deutsch = "7. Halswirbel"
+deutsch_quelle = "doccheck-vertebra-prominens"
+aliase = ["C7", "Vertebra prominens"]
+zanatomy = "Vertebra C7"
+region = "Wirbelsäule"
+merke = [
+  "**langer Proc. spinosus**, der im Nacken meist gut **tastbar** ist und **nicht gespalten** ist (endet in einem rundlichen Tuberkel)",
+  "kleinere Foramina transversaria; die **A. vertebralis zieht nicht hindurch**, nur Venen",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th1"
+latein = "Vertebra thoracica I"
+deutsch = "1. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th1"]
+zanatomy = "Vertebra T1"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th2"
+latein = "Vertebra thoracica II"
+deutsch = "2. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th2"]
+zanatomy = "Vertebra T2"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th3"
+latein = "Vertebra thoracica III"
+deutsch = "3. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th3"]
+zanatomy = "Vertebra T3"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th4"
+latein = "Vertebra thoracica IV"
+deutsch = "4. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th4"]
+zanatomy = "Vertebra T4"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th5"
+latein = "Vertebra thoracica V"
+deutsch = "5. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th5"]
+zanatomy = "Vertebra T5"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th6"
+latein = "Vertebra thoracica VI"
+deutsch = "6. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th6"]
+zanatomy = "Vertebra T6"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th7"
+latein = "Vertebra thoracica VII"
+deutsch = "7. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th7"]
+zanatomy = "Vertebra T7"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th8"
+latein = "Vertebra thoracica VIII"
+deutsch = "8. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th8"]
+zanatomy = "Vertebra T8"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th9"
+latein = "Vertebra thoracica IX"
+deutsch = "9. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th9"]
+zanatomy = "Vertebra T9"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th10"
+latein = "Vertebra thoracica X"
+deutsch = "10. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th10"]
+zanatomy = "Vertebra T10"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "vertebra-th11"
+latein = "Vertebra thoracica XI"
+deutsch = "11. Brustwirbel"
+deutsch_quelle = "doccheck-bws"
+aliase = ["Th11"]
+zanatomy = "Vertebra T11"
+region = "Wirbelsäule"
+merke = [
+  "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+  "**Rippe 1, 11, 12** haben nur ein Gelenk mit dem Körper des gleichzahligen Wirbels",
+  "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.",
+]
+im_skript = true
+
+[[knochen]]
+id = "manubrium-sterni"
+latein = "Manubrium sterni"
+deutsch = "Handgriff des Brustbeins"
+deutsch_quelle = "doccheck-sternum"
+aliase = ["Sternum", "Brustbein"]
+zanatomy = "Manubrium of sternum"
+region = "Brustkorb"
+merke = [
+  "**Manubrium sterni** (Handgriff): breitester Teil.",
+  "Rippenansatz: Manubrium mit Rippe 1 und oberem Teil der Rippe 2; am Corpus **Incisurae costales** für die Rippen 3–7 (DC: 3–6 und je zur Hälfte 2 und 7).",
+  "Verbindungen zwischen den Abschnitten: **Symphysis manubriosternalis** und **Symphysis xiphosternalis** (Knorpelbrücken).",
+]
+im_skript = true
+
+[[knochen]]
+id = "corpus-sterni"
+latein = "Corpus sterni"
+deutsch = "Körper des Brustbeins"
+deutsch_quelle = "doccheck-sternum"
+aliase = ["Sternum", "Brustbein"]
+zanatomy = "Body of sternum"
+region = "Brustkorb"
+merke = [
+  "**Corpus sterni** (Körper): längster Teil.",
+  "Rippenansatz: Manubrium mit Rippe 1 und oberem Teil der Rippe 2; am Corpus **Incisurae costales** für die Rippen 3–7 (DC: 3–6 und je zur Hälfte 2 und 7).",
+  "Verbindungen zwischen den Abschnitten: **Symphysis manubriosternalis** und **Symphysis xiphosternalis** (Knorpelbrücken).",
+]
+im_skript = true
+
+[[knochen]]
+id = "processus-xiphoideus"
+latein = "Proc. xiphoideus"
+deutsch = "Schwertfortsatz"
+deutsch_quelle = "doccheck-sternum"
+aliase = ["Sternum", "Brustbein", "Xiphoid"]
+zanatomy = "Xiphoid process"
+region = "Brustkorb"
+merke = [
+  "**Proc. xiphoideus**: schwertförmig, knorpelig vorgebildet, beim Erwachsenen (> 40 Jahre) meist verknöchert. Ursprung von Diaphragma und M. rectus abdominis. Bei der Herzdruckmassage **oberhalb** des Schwertfortsatzes drücken (er kann abbrechen).",
+  "Verbindungen zwischen den Abschnitten: **Symphysis manubriosternalis** und **Symphysis xiphosternalis** (Knorpelbrücken).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-1-r"
+latein = "Costa I"
+deutsch = "1. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "First rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+  "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-2-r"
+latein = "Costa II"
+deutsch = "2. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Second rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-3-r"
+latein = "Costa III"
+deutsch = "3. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Third rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-4-r"
+latein = "Costa IV"
+deutsch = "4. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Fourth rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-5-r"
+latein = "Costa V"
+deutsch = "5. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Fifth rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-6-r"
+latein = "Costa VI"
+deutsch = "6. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Sixth rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-7-r"
+latein = "Costa VII"
+deutsch = "7. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Seventh rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-8-r"
+latein = "Costa VIII"
+deutsch = "8. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Eighth rib.r"
+region = "Brustkorb"
+merke = [
+  "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-9-r"
+latein = "Costa IX"
+deutsch = "9. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Ninth rib.r"
+region = "Brustkorb"
+merke = [
+  "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-10-r"
+latein = "Costa X"
+deutsch = "10. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Tenth rib.r"
+region = "Brustkorb"
+merke = [
+  "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-11-r"
+latein = "Costa XI"
+deutsch = "11. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Eleventh rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae fluctuantes** (freie, 11–12): enden frei in der Bauchwand (Fleischrippen).",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+  "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb).",
+]
+im_skript = true
+
+[[knochen]]
+id = "costa-12-r"
+latein = "Costa XII"
+deutsch = "12. Rippe"
+deutsch_quelle = "doccheck-costa"
+zanatomy = "Twelfth rib.r"
+region = "Brustkorb"
+merke = [
+  "**Costae fluctuantes** (freie, 11–12): enden frei in der Bauchwand (Fleischrippen).",
+  "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper).",
+  "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb).",
 ]
 im_skript = true
 
@@ -2690,6 +3216,56 @@ anker = [{ merkmal = "Hook of hamate bone" }]
 status = "ungeprüft"
 status_links = "ungeprüft"
 
+# ---- Stufe 6a (rumpf)
+
+[[punkt]]
+id = "dens-axis"
+latein = "Dens axis"
+deutsch = "Axiszahn"
+deutsch_quelle = "wikipedia-halswirbel"
+knochen = "vertebra-c2"
+form = "punkt"
+anker = [{ merkmal = "Dens axis" }]
+status = "ungeprüft"
+mittig = true
+
+[[punkt]]
+id = "vertebra-prominens"
+latein = "Vertebra prominens"
+deutsch = "7. Halswirbel"
+deutsch_quelle = "doccheck-vertebra-prominens"
+knochen = "vertebra-c7"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "vertebra-c7", richtung = "hinten" }]
+status = "ungeprüft"
+mittig = true
+
+[[punkt]]
+id = "incisura-jugularis"
+latein = "Incisura jugularis"
+deutsch = "Drosselgrube"
+deutsch_quelle = "wikipedia-brustbein"
+knochen = "manubrium-sterni"
+form = "punkt"
+anker = [{ regel = "extrem", knochen = "manubrium-sterni", richtung = "oben", box = { x = [0.48, 0.52] } }]
+tastbar = true
+tastbar_beleg = "**Incisura jugularis** (Drosselgrube, Fossa jugularis): Einkerbung am oberen Rand des Manubrium, **gut tastbar** zwischen den medialen Schlüsselbeinenden. Seitlich davon die Gelenkflächen für die Claviculae (Sternoklavikulargelenke)."
+status = "ungeprüft"
+mittig = true
+
+[[punkt]]
+id = "angulus-sterni"
+latein = "Angulus sterni"
+deutsch = "Brustbeinwinkel"
+deutsch_quelle = "wikipedia-brustkorb"
+knochen = ["manubrium-sterni", "corpus-sterni"]
+form = "linie"
+anker = [{ merkmal = "Sternal angle" }]
+tastbar = true
+tastbar_beleg = "**Angulus sterni** (Brustbeinwinkel, Angulus Ludovici): **stumpfer, gut tastbarer Winkel** zwischen Manubrium und Corpus. Hier setzt die **2. Rippe** an; er liegt in Höhe der 2. Rippe."
+status = "ungeprüft"
+mittig = true
+
 # ================================================================ Gelenke (35)
 
 [[gelenk]]
@@ -3076,3 +3652,229 @@ id = "fingerendgelenk-5"
 deutsch = "Fingerendgelenk V"
 seiten = [["phalanx-media-manus-5-r"], ["phalanx-distalis-manus-5-r"]]
 quellen = ["doccheck-fingergelenk", "doccheck-fingerendgelenk"]
+
+# ---- Stufe 6a (rumpf)
+
+[[gelenk]]
+id = "art-sternoclavicularis"
+latein = "Art. sternoclavicularis"
+deutsch = "Sternoklavikulargelenk"
+seiten = [["manubrium-sterni"], ["clavicula-r"]]
+quellen = ["doccheck-art-sternoclavicularis"]
+
+[[gelenk]]
+id = "art-atlantoaxialis"
+latein = "Art. atlantoaxialis"
+deutsch = "unteres Kopfgelenk"
+seiten = [["vertebra-c1"], ["vertebra-c2"]]
+quellen = ["doccheck-art-atlantoaxialis"]
+
+[[gelenk]]
+id = "zwischenwirbel-c2-c3"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-c2"], ["vertebra-c3"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-c3-c4"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-c3"], ["vertebra-c4"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-c4-c5"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-c4"], ["vertebra-c5"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-c5-c6"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-c5"], ["vertebra-c6"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-c6-c7"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-c6"], ["vertebra-c7"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-c7-th1"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-c7"], ["vertebra-th1"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th1-th2"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th1"], ["vertebra-th2"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th2-th3"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th2"], ["vertebra-th3"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th3-th4"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th3"], ["vertebra-th4"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th4-th5"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th4"], ["vertebra-th5"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th5-th6"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th5"], ["vertebra-th6"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th6-th7"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th6"], ["vertebra-th7"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th7-th8"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th7"], ["vertebra-th8"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th8-th9"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th8"], ["vertebra-th9"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th9-th10"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th9"], ["vertebra-th10"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th10-th11"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th10"], ["vertebra-th11"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "zwischenwirbel-th11-th12"
+deutsch = "Zwischenwirbelverbindung"
+seiten = [["vertebra-th11"], ["vertebra-th12"]]
+quellen = ["doccheck-bandscheibe", "doccheck-zwischenwirbelgelenk"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-1"
+deutsch = "Rippenwirbelgelenk I"
+seiten = [["costa-1-r"], ["vertebra-th1"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-2"
+deutsch = "Rippenwirbelgelenk II"
+seiten = [["costa-2-r"], ["vertebra-th1", "vertebra-th2"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-3"
+deutsch = "Rippenwirbelgelenk III"
+seiten = [["costa-3-r"], ["vertebra-th2", "vertebra-th3"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-4"
+deutsch = "Rippenwirbelgelenk IV"
+seiten = [["costa-4-r"], ["vertebra-th3", "vertebra-th4"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-5"
+deutsch = "Rippenwirbelgelenk V"
+seiten = [["costa-5-r"], ["vertebra-th4", "vertebra-th5"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-6"
+deutsch = "Rippenwirbelgelenk VI"
+seiten = [["costa-6-r"], ["vertebra-th5", "vertebra-th6"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-7"
+deutsch = "Rippenwirbelgelenk VII"
+seiten = [["costa-7-r"], ["vertebra-th6", "vertebra-th7"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-8"
+deutsch = "Rippenwirbelgelenk VIII"
+seiten = [["costa-8-r"], ["vertebra-th7", "vertebra-th8"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-9"
+deutsch = "Rippenwirbelgelenk IX"
+seiten = [["costa-9-r"], ["vertebra-th8", "vertebra-th9"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-10"
+deutsch = "Rippenwirbelgelenk X"
+seiten = [["costa-10-r"], ["vertebra-th9", "vertebra-th10"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-11"
+deutsch = "Rippenwirbelgelenk XI"
+seiten = [["costa-11-r"], ["vertebra-th11"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "rippenwirbelgelenk-12"
+deutsch = "Rippenwirbelgelenk XII"
+seiten = [["costa-12-r"], ["vertebra-th12"]]
+quellen = ["doccheck-art-costovertebralis", "doccheck-bws"]
+
+[[gelenk]]
+id = "sternokostalgelenk-2"
+deutsch = "Brustbein-Rippen-Gelenk II"
+seiten = [["costa-2-r"], ["manubrium-sterni", "corpus-sterni"]]
+quellen = ["doccheck-art-sternocostalis"]
+
+[[gelenk]]
+id = "sternokostalgelenk-3"
+deutsch = "Brustbein-Rippen-Gelenk III"
+seiten = [["costa-3-r"], ["corpus-sterni"]]
+quellen = ["doccheck-art-sternocostalis"]
+
+[[gelenk]]
+id = "sternokostalgelenk-4"
+deutsch = "Brustbein-Rippen-Gelenk IV"
+seiten = [["costa-4-r"], ["corpus-sterni"]]
+quellen = ["doccheck-art-sternocostalis"]
+
+[[gelenk]]
+id = "sternokostalgelenk-5"
+deutsch = "Brustbein-Rippen-Gelenk V"
+seiten = [["costa-5-r"], ["corpus-sterni"]]
+quellen = ["doccheck-art-sternocostalis"]
+
+[[gelenk]]
+id = "sternokostalgelenk-6"
+deutsch = "Brustbein-Rippen-Gelenk VI"
+seiten = [["costa-6-r"], ["corpus-sterni"]]
+quellen = ["doccheck-art-sternocostalis"]
+
+[[gelenk]]
+id = "sternokostalgelenk-7"
+deutsch = "Brustbein-Rippen-Gelenk VII"
+seiten = [["costa-7-r"], ["corpus-sterni"]]
+quellen = ["doccheck-art-sternocostalis"]

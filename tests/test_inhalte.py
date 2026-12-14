@@ -347,3 +347,49 @@ def test_6a_hand(inhalte_roh, inhalte, zf):
     s = {x["id"]: x for x in baue_strukturen(inhalte, zf, anker={})["strukturen"]}
     assert "Daumensattelgelenk (mit Os metacarpi I)" in s["os-trapezium-r"]["kern"][0]
     assert s["os-scaphoideum-l"]["seite"] == "links" and s["os-scaphoideum-l"]["kern"][0] == s["os-scaphoideum-r"]["kern"][0].replace("rechts", "links")
+
+
+def test_6a_wirbelsaeule_und_brustkorb(inhalte_roh, inhalte, zf):
+    k = {x.id: x for x in inhalte_roh.knochen}
+    assert [k[f"vertebra-c{n}"].zanatomy for n in (3, 7)] == ["Vertebra C3", "Vertebra C7"]
+    assert k["vertebra-c1"].zanatomy == "Atlas (C1)" and k["vertebra-c2"].zanatomy == "Axis (C2)"
+    assert all(f"vertebra-th{n}" in k for n in range(1, 13))
+    assert all(k[f"vertebra-th{n}"].zanatomy == f"Vertebra T{n}" and k[f"vertebra-th{n}"].region == "Wirbelsäule" for n in range(1, 13))
+    assert {i for i in k if i.startswith("vertebra-")} == (
+        {f"vertebra-c{n}" for n in range(1, 8)} | {f"vertebra-th{n}" for n in range(1, 13)} | {f"vertebra-l{n}" for n in range(1, 6)})
+    # Sternum: drei Knochen (Z-Anatomy führt Manubrium, Körper und Schwertfortsatz getrennt), ohne Seite
+    assert [k[i].zanatomy for i in ("manubrium-sterni", "corpus-sterni", "processus-xiphoideus")] == [
+        "Manubrium of sternum", "Body of sternum", "Xiphoid process"]
+    assert [k[f"costa-{n}-r"].zanatomy for n in (1, 2, 12)] == ["First rib.r", "Second rib.r", "Twelfth rib.r"]
+    assert all(k[f"costa-{n}-r"].region == "Brustkorb" and k[f"costa-{n}-r"].deutsch == f"{n}. Rippe" for n in range(1, 13))
+    p = {x.id: x for x in inhalte_roh.punkte}
+    assert all(p[i].mittig for i in ("dens-axis", "vertebra-prominens", "incisura-jugularis", "angulus-sterni"))
+    assert p["angulus-sterni"].knochen == ["manubrium-sterni", "corpus-sterni"]
+    assert p["incisura-jugularis"].anker[0]["regel"] == "extrem" and p["vertebra-prominens"].anker[0]["richtung"] == "hinten"
+    assert not any(i.endswith("-l") for i in (x.id for x in inhalte_roh.punkte))
+    # Mittelpunkte haben keinen linken Zwilling
+    assert "dens-axis-l" not in {x.id for x in inhalte.punkte} and "acromion-l" in {x.id for x in inhalte.punkte}
+    g = {x.id: x for x in inhalte_roh.gelenke}
+    assert g["rippenwirbelgelenk-5"].seiten == [["costa-5-r"], ["vertebra-th4", "vertebra-th5"]]
+    assert g["rippenwirbelgelenk-11"].seiten == [["costa-11-r"], ["vertebra-th11"]]  # Rippe 1, 11, 12 nur mit dem eigenen Wirbel
+    assert g["sternokostalgelenk-2"].seiten == [["costa-2-r"], ["manubrium-sterni", "corpus-sterni"]]
+    assert [i for i in g if i.startswith("sternokostalgelenk-")] == [f"sternokostalgelenk-{n}" for n in range(2, 8)]
+    assert g["art-atlantoaxialis"].seiten == [["vertebra-c1"], ["vertebra-c2"]]
+    assert {f"zwischenwirbel-c{n}-c{n+1}" for n in range(2, 7)} | {"zwischenwirbel-c7-th1", "zwischenwirbel-th11-th12"} <= set(g)
+    s = {x["id"]: x for x in baue_strukturen(inhalte, zf, anker={})["strukturen"]}
+    assert "Art. sternoclavicularis" not in s["clavicula-r"]["kern"][0] and "Sternoklavikulargelenk (mit Manubrium sterni)" in s["clavicula-r"]["kern"][0]
+    assert "Sternoklavikulargelenk (mit Clavicula rechts, Clavicula links)" in s["manubrium-sterni"]["kern"][0]
+    assert "seite" not in s["manubrium-sterni"] and s["costa-3-l"]["seite"] == "links"
+
+
+def test_6a_zahlen(inhalte_roh, inhalte):
+    neu = {"Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb"}
+    wirbel = re.compile(r"vertebra-(c\d|th([1-9]|1[01])$)")
+    k = [x for x in inhalte_roh.knochen if x.region in neu or wirbel.match(x.id)]
+    assert len(k) == 21 + 44 and len(inhalte.knochen) == 72 + 21 + 2 * 44
+    ids = {x.id for x in k}
+    p = [x for x in inhalte_roh.punkte if set(x.knochen) & ids]
+    assert len(p) == 38 + 2 + 4 and sum(x.mittig for x in p) == 4
+    g = [x for x in inhalte_roh.gelenke if {i for s in x.seiten for i in s} & ids]
+    assert len(g) == 7 + 16 + 37
+    assert all(x.status == "ungeprüft" and (x.mittig or x.status_links == "ungeprüft") for x in p)
