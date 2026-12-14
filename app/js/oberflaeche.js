@@ -14,6 +14,42 @@ export function ladeText(geladen, gesamt) {
   return geladen > 0 ? `Modell wird geladen … ${mb(geladen)} MB` : "Modell wird geladen …";
 }
 
+/** Kurzes Wort über dem Kartentitel: welche Art von Struktur (Farbe dazu im CSS). */
+const ART_DES_TYPS = {
+  knochen: "Knochen", teil: "Knochenteil", punkt: "Knochenpunkt", muskel: "Muskel", band: "Band",
+  knorpel: "Gelenkknorpel", nerv: "Nerv", organ: "Organ",
+};
+
+/** Blatt von unten (nur unter 900 px): Ein Tipp auf den Griff oben klappt es ganz auf oder halb zu, Ziehen nach oben
+ *  öffnet es ganz, Ziehen nach unten macht es halb hoch und dann zu. */
+function bindeBlatt(blatt, schliessen) {
+  const GRIFF = 30; // px: oberer Rand des Blatts, an dem man es fasst
+  let start = null;
+  const schmal = () => !blatt.ownerDocument.defaultView.matchMedia("(min-width: 900px)").matches;
+  blatt.addEventListener("pointerdown", (ereignis) => {
+    if (!schmal() || ereignis.clientY - blatt.getBoundingClientRect().top > GRIFF) return;
+    start = { y: ereignis.clientY, zeit: ereignis.timeStamp };
+    blatt.setPointerCapture(ereignis.pointerId);
+  });
+  blatt.addEventListener("pointermove", (ereignis) => {
+    if (!start) return;
+    const weg = Math.max(-40, ereignis.clientY - start.y);
+    blatt.style.transform = `translateY(${weg > 0 ? weg : weg / 3}px)`;
+  });
+  const los = (ereignis) => {
+    if (!start) return;
+    const weg = ereignis.clientY - start.y;
+    start = null;
+    blatt.style.transform = "";
+    if (Math.abs(weg) < 6) blatt.classList.toggle("voll");
+    else if (weg < -30) blatt.classList.add("voll");
+    else if (weg > 60 && blatt.classList.contains("voll")) blatt.classList.remove("voll");
+    else if (weg > 60) schliessen();
+  };
+  blatt.addEventListener("pointerup", los);
+  blatt.addEventListener("pointercancel", los);
+}
+
 export function baueOberflaeche(dokument) {
   const element = (id) => dokument.getElementById(id);
   const lage = element("lage");
@@ -43,12 +79,14 @@ export function baueOberflaeche(dokument) {
   element("alles-zeigen").addEventListener("click", () => allesZeigen());
 
   const ebenenKnopf = element("ebenen-knopf");
-  const ebenenFeld = element("ebenen-feld");
+  const ebenenFeld = element("regler");
   ebenenKnopf.addEventListener("click", () => {
     const auf = ebenenFeld.hidden;
     ebenenFeld.hidden = !auf;
     ebenenKnopf.setAttribute("aria-expanded", String(auf));
   });
+
+  bindeBlatt(karte, () => schliesseKarte());
 
   element("quellen-knopf").addEventListener("click", () => quellen.showModal());
   element("quellen-zu").addEventListener("click", () => quellen.close());
@@ -86,6 +124,9 @@ export function baueOberflaeche(dokument) {
     zeigeKarte(modell, rueckrufe) {
       schliesseKarte = rueckrufe.beiSchliessen;
       zeigeKarte(karte, modell, rueckrufe);
+      karte.dataset.typ = modell?.typ ?? "";
+      karte.dataset.art = ART_DES_TYPS[modell?.typ] ?? "";
+      if (!modell) karte.classList.remove("voll");
     },
     /** schalter(an) für den Schalter „Quiz“; er bleibt gesperrt bis `gibQuizFrei()`. starte(), beende() und
      *  zuruecksetzen() gehören den Knöpfen der Quiz-Leiste; „Fortschritt zurücksetzen“ fragt vorher inline nach. */
@@ -112,7 +153,27 @@ export function baueOberflaeche(dokument) {
     /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)
      *  und der Hinweis (leer = verborgen). Alles nur per textContent. */
     zeigeQuizStand({ text, runde = false, hinweis = "" }) {
-      element("quiz-stand").textContent = text;
+      // Eine Aussage je Zeile: Anweisung, darunter der Stand mit Balken; der Text bleibt als Ganzes lesbar.
+      const stand = element("quiz-stand");
+      const [anweisung, ...rest] = text.split(" · ");
+      const zahl = rest.join(" · ");
+      const anweisungsTeil = dokument.createElement("span");
+      anweisungsTeil.className = "quiz-anweisung";
+      anweisungsTeil.textContent = anweisung;
+      stand.replaceChildren(anweisungsTeil);
+      if (zahl) {
+        const trenner = dokument.createElement("span");
+        trenner.className = "nur-vorlesen";
+        trenner.textContent = " · ";
+        const zahlTeil = dokument.createElement("span");
+        zahlTeil.className = "quiz-zahl";
+        zahlTeil.textContent = zahl;
+        stand.append(trenner, zahlTeil);
+      }
+      const [, geschafft, gesamt] = zahl.match(/(\d+) von (\d+)/) ?? [];
+      const balken = element("quiz-balken");
+      balken.hidden = !gesamt;
+      if (gesamt) balken.style.setProperty("--anteil", String(Math.min(1, Number(geschafft) / Number(gesamt))));
       element("quiz-start").hidden = runde;
       element("quiz-ende").hidden = !runde;
       element("quiz-hinweis").textContent = hinweis;

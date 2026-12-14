@@ -778,7 +778,7 @@ test("Quellen: Dialog mit Z-Anatomy, BodyParts3D, CC BY-SA und den Quellen der I
 test("Ebenen: Knochen ausblenden und durchsichtig machen", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await bereit(seite);
-  const knopf = seite.getByRole("button", { name: "Ebenen" });
+  const knopf = seite.getByRole("button", { name: "Durchsicht" });
   assert.equal(await knopf.getAttribute("aria-expanded"), "false");
   await knopf.click();
   assert.equal(await knopf.getAttribute("aria-expanded"), "true");
@@ -944,12 +944,12 @@ test("Isoliert: Alles zeigen, Esc und Ebenen", { timeout: 90_000 }, async (t) =>
   await bereit(seite);
   await isoliere(seite, "femur-r");
   // Ebenen-Schalter aus und an: die Isolierung bleibt.
-  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   const schalter = seite.getByRole("switch", { name: "Knochen" });
   await schalter.uncheck();
   await schalter.check();
   assert.deepEqual(await sichtbareNetze(seite), ["femur-r"]);
-  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   // Esc schließt erst die Vorschläge, dann die Karte, dann die Isolierung.
   const feld = seite.locator("#suche");
   await feld.fill("tib");
@@ -1022,7 +1022,7 @@ test("Kleines Handy: Leiste und Ebenen überlappen nicht, Knopf ohne Scrollen", 
   await bereit(seite);
   await isoliere(seite, "femur-r");
   const leiste = await seite.locator("#isoliert").boundingBox();
-  const ebenen = await seite.getByRole("button", { name: "Ebenen" }).boundingBox();
+  const ebenen = await seite.getByRole("button", { name: "Durchsicht" }).boundingBox();
   const getrennt =
     leiste.x + leiste.width <= ebenen.x || ebenen.x + ebenen.width <= leiste.x ||
     leiste.y + leiste.height <= ebenen.y || ebenen.y + ebenen.height <= leiste.y;
@@ -1050,7 +1050,7 @@ const muskelSchalter = (seite) => seite.getByRole("switch", { name: "Muskeln" })
 const geladen = (seite, id) => seite.waitForFunction((id) => window.__atlas.viewer?.objekte.has(id), id);
 /** Muskeln über den Schalter einschalten und warten, bis sie da sind. */
 async function muskelnAn(seite) {
-  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   await muskelSchalter(seite).check();
   await geladen(seite, "gluteus-maximus-r");
 }
@@ -1265,7 +1265,7 @@ const knochenSchalter = (seite) => seite.getByRole("switch", { name: "Knochen" }
 const baenderSchalter = (seite) => seite.getByRole("switch", { name: "Bänder" });
 /** Ebenen über ihre Schalter einschalten (ein Öffnen des Felds) und warten, bis ihre Netze da sind. */
 async function ebenenAn(seite, ...namen) {
-  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   for (const name of namen) await seite.getByRole("switch", { name }).check();
   if (namen.includes("Bänder")) {
     await geladen(seite, "lig-patellae-r");
@@ -1416,7 +1416,7 @@ test("Band aus der Suche bei ausgeschalteter Ebene: Ebene an, Auswahl, Flug", { 
 const nervenSchalter = (seite) => seite.locator("#ebene-nerven");
 /** Nerven über den Schalter einschalten und warten, bis ihre Netze da sind. */
 async function nervenAn(seite) {
-  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   await nervenSchalter(seite).check();
   await geladen(seite, "n-ischiadicus-r");
 }
@@ -1641,7 +1641,7 @@ test("Organe: Schalter aus, Modell erst beim Einschalten, Antippen wählt, Karte
   await bereit(seite);
   const organ = await einOrgan(seite);
   assert.equal(await seite.evaluate((id) => window.__atlas.viewer.objekte.has(id), organ.id), false, "beim Start nicht geladen");
-  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   assert.equal(await organeSchalter(seite).isChecked(), false, "beim Start aus");
   assert.deepEqual(await seite.locator("#ebenen-feld label span").allInnerTexts(), ["Knochen", "Bänder", "Nerven", "Muskeln", "Organe"]);
   await organeSchalter(seite).check();
@@ -1686,7 +1686,7 @@ test("Organe: Suche nach Latein, Deutsch und Suchbegriff wählt das Organ, der V
 test("Organe: fehlt das Modell, bleibt der Schalter aus, ein Hinweis erscheint und die App läuft weiter", { timeout: 90_000 }, async (t) => {
   const { seite } = await organeOeffnen(t, "fehlt");
   await bereit(seite);
-  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   await organeSchalter(seite).check();
   await seite.locator("#hinweis", { hasText: "Die Organe konnten nicht geladen werden." }).waitFor();
   assert.equal(await organeSchalter(seite).isChecked(), false);
@@ -1698,7 +1698,7 @@ test("Organe: fehlt das Modell, bleibt der Schalter aus, ein Hinweis erscheint u
 test("Organe: ein Tipp auf die Lunge geht durch die durchsichtige Pleura", { timeout: 90_000, skip: !organeEchtDa }, async (t) => {
   const { seite, konsolenfehler } = await organeOeffnen(t);
   await bereit(seite);
-  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   await organeSchalter(seite).check();
   await geladen(seite, "pleura");
   await knochenSchalter(seite).uncheck();

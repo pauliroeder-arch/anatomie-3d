@@ -273,7 +273,11 @@ class Viewer {
     const vorne = richtung.clone().negate();
     const rechts = new THREE.Vector3().crossVectors(vorne, this.kamera.up).normalize();
     const oben = new THREE.Vector3().crossVectors(rechts, vorne);
-    const tanV = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2));
+    // Oben die Suchleiste, unten das Dock (CSS --frei-oben/--frei-unten in px): das Modell passt in den freien Teil.
+    const stil = getComputedStyle(this.container);
+    const frei = (parseFloat(stil.getPropertyValue("--frei-oben")) || 0) + (parseFloat(stil.getPropertyValue("--frei-unten")) || 0);
+    const anteil = Math.max(0.5, 1 - frei / Math.max(1, this.container.clientHeight));
+    const tanV = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * anteil;
     const tanH = tanV * this.kamera.aspect;
     const ecke = new THREE.Vector3();
     let entfernung = 0;
