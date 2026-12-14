@@ -48,12 +48,30 @@
   --rund: 22px;
   --rasch: 160ms;
   --weich: 320ms;
+  /* Bewegung: räumliches (transform, Größe) federt, Farbe und Deckkraft nie (--aus, 120–200 ms).
+     --feder lebhaft (Dämpfung 0,72, ≈ 4 % Überschwinger): Ploppen, Knöpfe, Schalterknopf.
+     --feder-ruhig (Dämpfung 0,85): Blatt, Dock, Panels. Rückfall: cubic-bezier, wo linear() fehlt. */
   --aus: cubic-bezier(.22, 1, .36, 1);
   --feder: cubic-bezier(.34, 1.56, .64, 1);
+  --feder-ruhig: cubic-bezier(.3, 1.25, .5, 1);
+  --d-feder: 500ms;
+  --d-farbe: 160ms;
+  --lichtkante: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 0 0 1px rgb(255 255 255 / .06);
+  --glanz: linear-gradient(180deg, rgb(255 255 255 / .07), transparent 38%);
+  --glas-flaeche: var(--glanz), linear-gradient(var(--glas), var(--glas));
+  --glas-dicht-flaeche: var(--glanz), linear-gradient(var(--glas-dicht), var(--glas-dicht));
+  --schatten-glas: var(--lichtkante), var(--schatten);
+  --eis-leuchten: 0 0 0 3px rgb(143 208 245 / .35);
   --sicher-oben: max(env(safe-area-inset-top), 10px);
   --sicher-unten: max(env(safe-area-inset-bottom), 10px);
   --dock-h: 64px;
   --kopf-h: 56px;
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --feder: linear(0, 0.16, 0.452, 0.715, 0.894, 0.992, 1.032, 1.038, 1.03, 1.019, 1.009, 1.003, 1, 0.999, 0.999, 0.999, 0.999, 1, 1, 1, 1, 1, 1, 1, 1);
+    --feder-ruhig: linear(0, 0.122, 0.352, 0.573, 0.745, 0.862, 0.934, 0.975, 0.995, 1.004, 1.006, 1.006, 1.004, 1.003, 1.002, 1.001, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+  }
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
@@ -70,17 +88,17 @@ body {
 
 /* ---------- Glas und Bedienelemente ---------- */
 .glas {
-  background: var(--glas); border: 1px solid var(--haar); box-shadow: var(--schatten);
+  background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   -webkit-backdrop-filter: blur(24px) saturate(1.35); backdrop-filter: blur(24px) saturate(1.35);
 }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glas { background: var(--glas-dicht); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glas { background: var(--glas-dicht-flaeche); } }
 button {
   min-height: 44px; padding: 0 1.05rem; font: 600 15px/1 var(--ui); color: var(--text); white-space: nowrap; cursor: pointer;
   background: var(--glas-hell); border: 1px solid var(--haar); border-radius: 999px;
-  transition: transform var(--rasch) var(--aus), background-color var(--rasch) var(--aus), border-color var(--rasch) var(--aus);
+  transition: transform var(--d-feder) var(--feder), background-color var(--d-farbe) var(--aus), border-color var(--d-farbe) var(--aus);
 }
 button:hover { background: var(--glas-hell-2); }
-button:active { transform: scale(.95); transition-duration: 80ms; }
+button:active { transform: scale(.95); transition: transform 100ms var(--aus), background-color var(--d-farbe) var(--aus), border-color var(--d-farbe) var(--aus); }
 .haupt-knopf, #quiz-start { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
 .haupt-knopf:hover, #quiz-start:hover { background: #a9dcf8; }
 .leise-knopf { color: var(--eis); background: transparent; border-color: transparent; padding: 0 .6rem; }
@@ -94,15 +112,16 @@ input::placeholder, textarea::placeholder { color: var(--leise); opacity: 1; }
 /* Schalter: Schiene mit Knopf, der Knopf federt mit Nachschwingen */
 input[type="checkbox"][role="switch"] {
   appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0;
-  border-radius: 999px; background: rgb(222 234 245 / .2); cursor: pointer; transition: background-color var(--weich) var(--aus);
+  border-radius: 999px; background: rgb(222 234 245 / .2); cursor: pointer; transition: background-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
 }
 input[type="checkbox"][role="switch"]::after {
   content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #f4f1ea;
-  box-shadow: 0 2px 5px rgb(4 10 16 / .45); transition: transform var(--weich) var(--feder);
+  box-shadow: 0 2px 5px rgb(4 10 16 / .45), inset 0 1px 0 rgb(255 255 255 / .6); transition: transform var(--d-feder) var(--feder);
 }
 input[type="checkbox"][role="switch"]:checked { background: var(--eis); }
 input[type="checkbox"][role="switch"]:checked::after { transform: translateX(18px); }
 input[type="checkbox"][role="switch"]:disabled { opacity: .45; cursor: default; }
+input[type="checkbox"][role="switch"]:focus-visible { box-shadow: var(--eis-leuchten); }
 input[type="range"] { accent-color: var(--eis); }
 
 /* ---------- Bühne ---------- */
@@ -122,7 +141,7 @@ input[type="range"] { accent-color: var(--eis); }
 .fehler .zusatz { color: var(--leise); }
 .isoliert {
   position: absolute; z-index: 4; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); left: 10px; display: flex; align-items: center; gap: .5rem;
-  padding: 3px 3px 3px 14px; border-radius: 999px; animation: auftauchen var(--weich) var(--feder);
+  padding: 3px 3px 3px 14px; border-radius: 999px; animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 .isoliert span { color: var(--leise); font-size: 13px; font-weight: 600; }
 .isoliert button { min-height: 44px; }
@@ -133,7 +152,7 @@ input[type="range"] { accent-color: var(--eis); }
 .schildlinie circle { fill: var(--eis); }
 .schild {
   position: absolute; left: 0; top: 0; max-width: min(15rem, 70%); padding: .4rem .7rem; border-radius: 12px; line-height: 1.25;
-  background: var(--glas); border: 1px solid rgb(143 208 245 / .45); box-shadow: var(--schatten);
+  background: var(--glas-flaeche); border: 1px solid rgb(143 208 245 / .45); box-shadow: var(--schatten-glas);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
 }
 .schild strong { display: block; font: italic 600 15px/1.25 var(--schrift); }
@@ -149,30 +168,34 @@ input[type="range"] { accent-color: var(--eis); }
 .kopf h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .suche { grid-area: suche; margin: 0; position: relative; }
 .suche input {
-  width: 100%; height: 48px; padding: 0 16px 0 44px; border-radius: 999px; box-shadow: var(--schatten);
-  background: var(--glas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239aa4ad' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 15px 50% / 19px;
+  width: 100%; height: 48px; padding: 0 16px 0 44px; border-radius: 999px; box-shadow: var(--schatten-glas);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239aa4ad' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 15px 50% / 19px, var(--glas-flaeche);
   -webkit-backdrop-filter: blur(24px) saturate(1.35); backdrop-filter: blur(24px) saturate(1.35);
-  transition: border-color var(--rasch) var(--aus), box-shadow var(--rasch) var(--aus);
+  transition: border-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
 }
-.suche input:focus { border-color: rgb(143 208 245 / .55); }
+.suche input:focus { border-color: rgb(143 208 245 / .6); box-shadow: var(--schatten-glas), var(--eis-leuchten); }
 .suche input::-webkit-search-cancel-button { filter: invert(.75); }
 .quiz-schalter {
   grid-area: quiz; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 16px; border-radius: 999px;
-  font-weight: 600; cursor: pointer; white-space: nowrap; background: var(--glas); border: 1px solid var(--haar); box-shadow: var(--schatten);
+  font-weight: 600; cursor: pointer; white-space: nowrap; background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   -webkit-backdrop-filter: blur(24px) saturate(1.35); backdrop-filter: blur(24px) saturate(1.35);
+  transition: border-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
 }
+.quiz-schalter:has(:focus-visible) { border-color: rgb(143 208 245 / .6); box-shadow: var(--schatten-glas), var(--eis-leuchten); }
 #quellen-knopf { grid-area: info; width: 48px; height: 48px; color: var(--text); }
 .vorschlaege {
   position: absolute; z-index: 12; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none;
   max-height: min(60svh, 26rem); overflow-y: auto; overscroll-behavior: contain; border-radius: 20px;
-  background: var(--glas-dicht); border: 1px solid var(--haar); box-shadow: var(--schatten); animation: aufklappen var(--weich) var(--aus);
+  background: var(--glas-dicht-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
+  animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 .vorschlaege li {
   display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; align-items: center; align-content: center;
   min-height: 52px; padding: 6px 12px; border-radius: 14px; cursor: pointer;
+  transition: background-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
 }
 .vorschlaege li:hover, .vorschlaege li[aria-selected="true"] { background: var(--glas-hell-2); }
-.vorschlaege li[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--eis); }
+.vorschlaege li[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--eis), var(--eis-leuchten); }
 .vorschlaege .ebene { grid-row: span 2; width: 22px; height: 22px; color: var(--leise); }
 .vorschlaege .ebene[data-ebene="knochen"] { color: var(--knochen); }
 .vorschlaege .ebene[data-ebene="baender"] { color: var(--band); }
@@ -185,7 +208,8 @@ input[type="range"] { accent-color: var(--eis); }
 /* Quiz-Leiste unter der Suche */
 .quizleiste {
   grid-area: leiste; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; padding: 12px 12px 12px 16px; border-radius: var(--rund);
-  background: var(--glas); border: 1px solid var(--haar); box-shadow: var(--schatten); animation: aufklappen var(--weich) var(--aus);
+  background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
+  animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
   -webkit-backdrop-filter: blur(24px) saturate(1.35); backdrop-filter: blur(24px) saturate(1.35);
 }
 .quiz-stand { margin: 0; flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
@@ -194,7 +218,7 @@ input[type="range"] { accent-color: var(--eis); }
 .quiz-balken { flex: 1 1 100%; height: 6px; border-radius: 99px; background: rgb(222 234 245 / .12); overflow: hidden; }
 .quiz-balken i {
   display: block; height: 100%; width: calc(var(--anteil, 0) * 100%); min-width: 6px; border-radius: inherit;
-  background: linear-gradient(90deg, #6fb9e6, var(--eis)); transition: width 600ms var(--feder);
+  background: linear-gradient(90deg, #6fb9e6, var(--eis)); transition: width 520ms var(--feder-ruhig);
 }
 .quiz-hinweis { order: 9; margin: 0; flex: 1 1 100%; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: 14px; padding: 0 16px; }
@@ -207,7 +231,8 @@ input[type="range"] { accent-color: var(--eis); }
 .hinweis {
   position: fixed; z-index: 9; top: calc(var(--sicher-oben) + var(--kopf-h) + 10px); left: 50%; transform: translateX(-50%);
   width: max-content; max-width: calc(100vw - 20px); margin: 0; padding: 10px 16px; border-radius: 16px; font-size: 14px;
-  background: var(--glas-dicht); border: 1px solid var(--haar); box-shadow: var(--schatten); animation: auftauchen var(--weich) var(--feder);
+  background: var(--glas-dicht-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
+  animation: ort-hinweis var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])) .isoliert { top: calc(var(--sicher-oben) + var(--kopf-h) + 84px); }
 
@@ -217,12 +242,12 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 }
 .dock-leiste {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: min(100%, 30rem); height: var(--dock-h); padding: 4px 3px;
-  border-radius: 24px; animation: auftauchen 480ms var(--feder);
+  border-radius: 24px; animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 .dock-item {
   position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; margin: 0; border-radius: 18px;
   color: var(--leise); font: 600 11px/1.1 var(--ui); white-space: nowrap; cursor: pointer; background: transparent; border: 0; padding: 0; min-height: 0;
-  transition: background-color var(--weich) var(--aus), color var(--weich) var(--aus), transform var(--rasch) var(--aus);
+  transition: background-color var(--d-farbe) var(--aus), color var(--d-farbe) var(--aus), transform var(--d-feder) var(--feder);
 }
 .dock-item input[type="checkbox"][role="switch"] {
   position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; border-radius: inherit; background: none; cursor: pointer;
@@ -230,10 +255,10 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .dock-item input[type="checkbox"][role="switch"]::after { display: none; }
 .dock-item svg {
   width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
-  transition: transform var(--weich) var(--feder);
+  transition: transform var(--d-feder) var(--feder);
 }
 .dock-item span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; letter-spacing: -.01em; }
-.dock-item:active { transform: scale(.9); transition-duration: 80ms; }
+.dock-item:active { transform: scale(.9); transition: transform 100ms var(--aus), background-color var(--d-farbe) var(--aus), color var(--d-farbe) var(--aus); }
 .dock-item:has(:focus-visible) { outline: 2px solid var(--eis); outline-offset: -2px; }
 .dock-item:hover { color: var(--text); }
 .dock-item[data-ebene="knochen"] { --ton: var(--knochen); }
@@ -242,13 +267,13 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .dock-item[data-ebene="muskeln"] { --ton: var(--muskel); }
 .dock-item[data-ebene="organe"] { --ton: var(--organ); }
 .dock-item:has(input:checked) { color: var(--ton); background: color-mix(in srgb, var(--ton) 15%, transparent); }
-.dock-item:has(input:checked) svg { animation: ploppen 420ms var(--feder); }
+.dock-item:has(input:checked) svg { animation: ploppen var(--d-feder) var(--feder); }
 .dock-item:has(input:checked) span { color: var(--text); }
 #ebenen-knopf { color: var(--leise); }
 #ebenen-knopf[aria-expanded="true"] { color: var(--eis); background: var(--eis-grund); }
 .regler {
   justify-self: end; width: min(20rem, 100%); margin-bottom: 8px; padding: 12px 16px 6px; border-radius: var(--rund);
-  order: -1; animation: aufklappen var(--weich) var(--feder); transform-origin: bottom right;
+  order: -1; animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); transform-origin: bottom right;
 }
 .regler-titel { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-weight: 600; font-size: 14px; }
 .regler-titel output { color: var(--leise); font-variant-numeric: tabular-nums slashed-zero; }
@@ -259,9 +284,9 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   --ton: var(--eis);
   position: fixed; z-index: 7; left: 8px; right: 8px; bottom: calc(var(--sicher-unten) + var(--dock-h) + 8px);
   max-height: min(46svh, 30rem); overflow-y: auto; overscroll-behavior: contain; padding: 26px 20px 18px; border-radius: 26px;
-  background: var(--glas); border: 1px solid var(--haar); box-shadow: var(--schatten);
+  background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   -webkit-backdrop-filter: blur(28px) saturate(1.35); backdrop-filter: blur(28px) saturate(1.35);
-  animation: blatt-rein 440ms var(--feder); transition: max-height var(--weich) var(--aus);
+  animation: ort-blatt var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); transition: max-height var(--d-feder) var(--feder-ruhig);
   hanging-punctuation: first last;
 }
 .karte.voll { max-height: calc(100svh - var(--sicher-oben) - var(--kopf-h) - var(--sicher-unten) - var(--dock-h) - 24px); }
@@ -313,10 +338,10 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .mehr-knopf:hover { background: transparent; }
 .mehr-knopf::after {
   content: ""; width: 8px; height: 8px; margin-left: auto; margin-right: 6px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor;
-  transform: rotate(45deg) translateY(-2px); transition: transform var(--weich) var(--feder);
+  transform: rotate(45deg) translateY(-2px); transition: transform var(--d-feder) var(--feder);
 }
 .mehr-knopf[aria-expanded="true"]::after { transform: rotate(225deg) translateY(-2px); }
-.mehr { animation: aufklappen var(--weich) var(--aus); }
+.mehr { animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); }
 .mehr-zeilen { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 8px; font: 400 16px/1.5 var(--schrift); }
 .karte-fuss { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--haar); display: grid; gap: 6px; justify-items: start; }
 .melden { min-height: 40px; padding: 0 10px; margin-left: -10px; color: var(--leise); background: transparent; border-color: transparent; font-weight: 500; font-size: 14px; }
@@ -328,8 +353,8 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 /* Quiz im Blatt */
 .quiz-frage { margin-top: 14px; display: grid; gap: 14px; }
 .quiz-feld { display: grid; gap: 0; }
-.quiz-feld input { width: 100%; height: 48px; padding: 0 14px; border-radius: 14px; transition: border-color var(--rasch) var(--aus); }
-.quiz-feld input:focus { border-color: rgb(143 208 245 / .6); }
+.quiz-feld input { width: 100%; height: 48px; padding: 0 14px; border-radius: 14px; transition: border-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus); }
+.quiz-feld input:focus { border-color: rgb(143 208 245 / .6); box-shadow: var(--eis-leuchten); }
 .quiz-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
 .quiz-knoepfe button:first-child { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
 .quiz-gesamt { margin: 14px 0 0; font: 600 20px/1.3 var(--ui); }
@@ -339,7 +364,7 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .quiz-ergebnis[data-richtig="ja"] .quiz-wort { color: var(--richtig); }
 .quiz-ergebnis[data-richtig="nein"] .quiz-wort { color: var(--falsch); }
 .quiz-ergebnis[data-richtig="offen"] .quiz-wort { color: var(--leise); }
-.quiz-ergebnis[data-richtig="ja"] { animation: richtig 520ms var(--feder); }
+.quiz-ergebnis[data-richtig="ja"] { animation: richtig var(--d-feder) var(--feder); }
 .quiz-ergebnis[data-richtig="nein"] { animation: falsch 420ms var(--aus); }
 .quiz-hinweiszeile { color: var(--leise); font-size: 14px; }
 .quiz-karte { margin-top: 14px; }
@@ -349,8 +374,8 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 /* ---------- Quellen ---------- */
 .quellen {
   width: min(38rem, calc(100vw - 20px)); max-height: min(85svh, 48rem); padding: 18px 24px 24px; color: var(--text);
-  background: var(--glas-dicht); border: 1px solid var(--haar); border-radius: 26px; box-shadow: var(--schatten);
-  font: 400 16px/1.55 var(--schrift); animation: auftauchen var(--weich) var(--feder);
+  background: var(--glas-dicht-flaeche); border: 1px solid var(--haar); border-radius: 26px; box-shadow: var(--schatten-glas);
+  font: 400 16px/1.55 var(--schrift); animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 .quellen::backdrop { background: rgb(8 12 16 / .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .quellen-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; }
@@ -369,8 +394,8 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
     display: flex; flex-direction: column; min-height: 0; isolation: isolate; border-radius: 28px;
   }
   .spalte::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glas);
-    border: 1px solid var(--haar); box-shadow: var(--schatten);
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glas-flaeche);
+    border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
     -webkit-backdrop-filter: blur(28px) saturate(1.35); backdrop-filter: blur(28px) saturate(1.35);
   }
   .kopf { position: static; padding: 14px 14px 0; grid-template: "suche quiz info" 48px "leiste leiste leiste" auto / minmax(0, 1fr) auto auto; }
@@ -387,7 +412,8 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   .hinweis { position: static; transform: none; width: auto; max-width: none; margin: 12px 14px 0; box-shadow: none; background: var(--glas-hell); }
   .karte {
     position: static; flex: 1 1 auto; min-height: 0; max-height: none; margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 0 0 28px 28px;
-    background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; animation: einblenden var(--weich) var(--aus);
+    background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    animation: ort-einblenden var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
   }
   .karte::after { display: none; }
   .karte h2 { font-size: 32px; }
@@ -398,16 +424,17 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 }
 
 /* ---------- Bewegung ---------- */
-@keyframes ploppen { 0% { transform: scale(1); } 35% { transform: scale(1.22, .86); } 65% { transform: scale(.94, 1.08); } 100% { transform: scale(1); } }
-@keyframes auftauchen { from { opacity: 0; transform: translateY(10px) scale(.96); } }
-.hinweis { animation-name: hinweis-rein; }
-@keyframes hinweis-rein { from { opacity: 0; transform: translate(-50%, -8px) scale(.96); } }
-@keyframes aufklappen { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
-@keyframes blatt-rein { 0% { opacity: 0; transform: translateY(42px); } 60% { opacity: 1; } }
-@keyframes einblenden { from { opacity: 0; transform: translateY(6px); } }
-@keyframes richtig { 0% { transform: scale(.96); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+/* Räumliches kommt als Feder aus der Ausgangslage (zwei Stützpunkte, die Kurve macht das Nachschwingen); Deckkraft separat, ohne Feder. */
+@keyframes licht { from { opacity: 0; } }
+@keyframes ploppen { from { transform: scale(1.22, .86); } }
+@keyframes ort-auftauchen { from { transform: translateY(10px) scale(.96); } }
+@keyframes ort-hinweis { from { transform: translate(-50%, -8px) scale(.96); } }
+@keyframes ort-aufklappen { from { transform: translateY(-6px) scale(.98); } }
+@keyframes ort-blatt { from { transform: translateY(42px); } }
+@keyframes ort-einblenden { from { transform: translateY(6px); } }
+@keyframes richtig { from { transform: scale(.96); } }
 @keyframes falsch { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
-@media (min-width: 900px) { .hinweis { animation-name: einblenden; } }
+@media (min-width: 900px) { .hinweis { animation-name: ort-einblenden, licht; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
