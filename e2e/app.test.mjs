@@ -963,7 +963,10 @@ test("Isoliert: Alles zeigen, Esc und Ebenen", { timeout: 90_000 }, async (t) =>
   assert.deepEqual(await isoliert(seite), ["femur-r"], "Esc schließt zuerst die Karte");
   await feld.press("Escape");
   assert.equal(await isoliert(seite), null);
-  assert.equal((await sichtbareNetze(seite)).length, 72);
+  const knochenZahl = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen.filter(
+    (s) => s.typ === "knochen",
+  ).length;
+  assert.equal((await sichtbareNetze(seite)).length, knochenZahl);
   assert.equal(await seite.locator("#isoliert").isVisible(), false);
   // „Alles zeigen“ in der Leiste.
   await isoliere(seite, "femur-r");
