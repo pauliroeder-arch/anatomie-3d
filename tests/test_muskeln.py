@@ -33,7 +33,7 @@ def test_jede_muskelzeile_der_zusammenfassung_hat_genau_einen_muskel(muskeln, zf
 
     zeilen = [m.zeile for m in muskeln if m.zeile and not m.zwilling_von]
     assert sorted(zeilen) == sorted(muskelzeilen(zf))
-    assert len(zeilen) == len(set(zeilen)) == 122
+    assert len(zeilen) == len(set(zeilen)) == 125
 
 
 def test_keine_muskeltabelle_uebersehen(zf):
@@ -50,7 +50,7 @@ def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln):
     assert (rechts.id, rechts.seite) == ("psoas-major-r", "rechts")
     assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
     assert links.zanatomy == ["Psoas major.l"]
-    assert len(muskeln) == 2 * 124
+    assert len(muskeln) == 2 * 127
     rectus = {m.id: m for m in muskeln if m.id.startswith("rectus-femoris")}
     assert rectus["rectus-femoris-r"].ueber == ["Patella.r"] and rectus["rectus-femoris-l"].ueber == ["Patella.l"]
 
@@ -239,3 +239,48 @@ def test_gleichnamige_hand_und_fussmuskeln_sind_unterscheidbar(muskeln, karten):
         assert karten[f"{hand_id}-r"]["latein"] == hand
         assert "Hand" in karten[f"{hand_id}-r"]["mehr"][-1] or "Handmuskeln" in karten[f"{hand_id}-r"]["mehr"][-1]
     assert karten["interossei-palmares-r"]["latein"] == "Mm. interossei palmares"
+
+
+def test_neun_gruppen_von_3b_und_ihre_muskeln(muskeln, zf):
+    from pipeline.muskeln import BEIN_GRUPPEN, GRUPPEN, OBERE_GRUPPEN, muskelzeilen
+
+    assert OBERE_GRUPPEN == (
+        "Schultergürtelmuskeln", "Schultergelenkmuskeln", "Oberarmmuskeln", "Unterarmmuskeln (Flexoren)",
+        "Unterarmmuskeln (Extensoren)", "Handmuskeln", "Bauchmuskeln", "Rückenmuskeln (autochthon)", "Atemmuskeln",
+    )
+    assert GRUPPEN == BEIN_GRUPPEN + OBERE_GRUPPEN
+    assert len(muskelzeilen(zf, BEIN_GRUPPEN)) == 52 and len(muskelzeilen(zf, OBERE_GRUPPEN)) == 73
+    obere = [m for m in muskeln if m.zeile in muskelzeilen(zf, OBERE_GRUPPEN) and m.seite == "rechts"]
+    assert len(obere) == 73
+    assert all(n.endswith(".r") for m in muskeln if m.seite == "rechts" for n in m.zanatomy)
+
+
+def test_bein_eintraege_bleiben_unveraendert(muskeln):
+    bein = [m.id for m in muskeln if m.seite == "rechts"][:54]
+    assert bein[0] == "psoas-major-r" and bein[51] == "opponens-digiti-minimi-r"
+    assert bein[52:] == ["tendo-calcaneus-r", "tractus-iliotibialis-r"]
+
+
+def test_karte_biceps_und_deutsche_namen(karten):
+    k = karten["biceps-brachii-caput-longum-r"]
+    assert k["latein"] == "M. biceps brachii, Caput longum" and k["deutsch"] == ""
+    assert k["kern"][0].startswith("**U:** Tuberculum supraglenoidale")
+    assert k["kern"][2] == "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+    assert karten["biceps-brachii-caput-breve-l"]["suchbegriffe"] == ["Biceps brachii"]
+    assert karten["supraspinatus-r"]["deutsch"] == "Obergrätenmuskel"
+    assert karten["supraspinatus-r"]["quellen"] == ["zusammenfassung"]
+    assert karten["diaphragma-l"]["deutsch"] == "Zwerchfell" and karten["diaphragma-l"]["seite"] == "links"
+
+
+def test_nerv_liste_der_arm_und_rumpfmuskeln_erst_mit_den_nerveneintraegen(muskeln, zf):
+    """Die Nerv-Einträge von Arm und Rumpf kommen in 6d: Bis dahin gibt es dort keine Liste „Nerv“."""
+    from pipeline.muskeln import muskel_strukturen
+    from pipeline.nerven import lade_nerven
+
+    nerven = {n.id for n in lade_nerven(WURZEL / "content" / "nerven.toml")}
+    karten = {s["id"]: s for s in muskel_strukturen(muskeln, zf, nerven)}
+    assert not [l for l in karten["deltoideus-acromialis-r"]["listen"] if l["titel"] == "Nerv"]
+    assert [l["ids"] for l in karten["pectineus-r"]["listen"] if l["titel"] == "Nerv"] == [["n-obturatorius-r", "n-femoralis-r"]]
+    voll = {s["id"]: s for s in muskel_strukturen(muskeln, zf)}
+    (liste,) = [l for l in voll["deltoideus-acromialis-l"]["listen"] if l["titel"] == "Nerv"]
+    assert liste["ids"] == ["n-axillaris-l"]

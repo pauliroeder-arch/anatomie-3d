@@ -878,3 +878,29 @@ id = "multifidi-r"
 latein = "Mm. multifidi"
 zeile = "Mm. multifidi"
 zanatomy = ["Multifidus muscle.r"]  # prüfen
+
+# ---- Atemmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "diaphragma-r"
+latein = "Diaphragma"
+zeile = "Diaphragma (Zwerchfell)"
+zanatomy = ["Diaphragm.r"]  # prüfen
+deutsch = "Zwerchfell"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "intercostales-externi-r"
+latein = "Mm. intercostales externi"
+zeile = "Mm. intercostales externi"
+zanatomy = ["External intercostal muscles.r"]  # prüfen
+deutsch = "äußerer Zwischenrippenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "intercostales-interni-r"
+latein = "Mm. intercostales interni"
+zeile = "Mm. intercostales interni"
+zanatomy = ["Internal intercostal muscles.r"]  # prüfen
+deutsch = "innerer Zwischenrippenmuskel"
+deutsch_quelle = "zusammenfassung"

@@ -38,6 +38,7 @@ OBERE_GRUPPEN = (
     "Handmuskeln",
     "Bauchmuskeln",
     "Rückenmuskeln (autochthon)",
+    "Atemmuskeln",
 )
 GRUPPEN = BEIN_GRUPPEN + OBERE_GRUPPEN
 _SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}
