@@ -77,3 +77,28 @@ Quellen:
 - Brachialis: [DC](https://flexikon.doccheck.com/de/Musculus_brachialis), [WP](https://de.wikipedia.org/wiki/Musculus_brachialis)
 - Triceps brachii: [DC](https://flexikon.doccheck.com/de/Musculus_triceps_brachii), [WP](https://de.wikipedia.org/wiki/Musculus_triceps_brachii)
 - Anconeus: [DC](https://flexikon.doccheck.com/de/Musculus_anconeus), [WP](https://de.wikipedia.org/wiki/Musculus_anconeus)
+
+### Unterarmmuskeln (Flexoren)
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Pronator teres** | Caput humerale: Epicondylus medialis humeri (gemeinsame Flexorensehne), Fascia antebrachii; Caput ulnare: Proc. coronoideus ulnae | Mitte der Außenseite des Radius (mittleres Drittel, Facies lateralis; Tuberositas pronatoria) | N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel) | Pronation; Flexion im Ellenbogen (nachrangig) |
+| **Flexor carpi radialis** | Epicondylus medialis humeri, Fascia antebrachii | Basis Os metacarpale II und (kleinerer Teil) III; Sehne in der Furche des Os trapezium | N. medianus (C5–C7) | Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend) |
+| **Palmaris longus** | Epicondylus medialis humeri, Fascia antebrachii | Retinaculum flexorum (Lig. carpi transversum) und Palmaraponeurose | N. medianus (C7–C8) | Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle |
+| **Flexor carpi ulnaris** | Caput humerale: Epicondylus medialis humeri, Fascia antebrachii; Caput ulnare: Olecranon (medial) und obere 2/3 des Hinterrands der Ulna | Os pisiforme, über Bandzüge Os hamatum und Os metacarpale V | N. ulnaris (C7–Th1) | Palmarflexion im Handgelenk, Ulnarabduktion |
+| **Flexor digitorum superficialis** | Caput humeroulnare: Epicondylus medialis humeri, Proc. coronoideus ulnae, Fascia antebrachii; Caput radiale: Vorderfläche des Radius | vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Mittelphalangen der Finger II–V | N. medianus (C7–Th1) | Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V |
+| **Flexor digitorum profundus** | Facies anterior der Ulna, Membrana interossea antebrachii (Palmarseite) | vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Endphalangen der Finger II–V | N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V (C7–Th1) | Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales |
+| **Flexor pollicis longus** | Facies anterior des Radius, Membrana interossea antebrachii (Palmarseite) | Endphalanx des Daumens | N. medianus bzw. N. interosseus anterior (C6–C8) | Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk |
+| **Pronator quadratus** | Margo anterior des distalen Viertels der Ulna | Facies anterior des Radius (distales Viertel) | N. interosseus anterior (aus N. medianus) (C6–Th1) | Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk |
+
+Hinweise zu Abweichungen: **Pronator teres** Ansatz: DC „mittleres Drittel des Radius“, WP „Tuberositas pronatoria“ (Namen ergänzen sich). **Flexor carpi radialis** Segmente: DC C5–C7, WP C6–C8. **Palmaris longus** Segmente: DC C7–C8, WP C7–Th1; Fehlen: DC etwa 20 %, WP 9–13 %. **Flexor carpi ulnaris** Segmente: DC C7–Th1, WP C8–Th1. **Flexor digitorum superficialis**: WP nennt zusätzlich Beugung im Ellenbogen und Segmente C7–C8. **Flexor pollicis longus**: Caput humerale bei etwa 40 % (DC) bzw. etwa 30 % (WP); Segmente DC C6–C8, WP C7–C8. **Pronator quadratus** Segmente: DC C6–Th1, WP C8–Th1.
+
+Quellen:
+- Pronator teres: [DC](https://flexikon.doccheck.com/de/Musculus_pronator_teres), [WP](https://de.wikipedia.org/wiki/Musculus_pronator_teres)
+- Flexor carpi radialis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_carpi_radialis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_radialis)
+- Palmaris longus: [DC](https://flexikon.doccheck.com/de/Musculus_palmaris_longus), [WP](https://de.wikipedia.org/wiki/Musculus_palmaris_longus)
+- Flexor carpi ulnaris: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_carpi_ulnaris), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_ulnaris)
+- Flexor digitorum superficialis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_superficialis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_superficialis)
+- Flexor digitorum profundus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_profundus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_profundus)
+- Flexor pollicis longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_longus)
+- Pronator quadratus: [DC](https://flexikon.doccheck.com/de/Musculus_pronator_quadratus), [WP](https://de.wikipedia.org/wiki/Musculus_pronator_quadratus)
