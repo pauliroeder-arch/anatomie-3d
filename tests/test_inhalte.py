@@ -248,8 +248,11 @@ def test_status_gesetzt(inhalte_roh):
         assert treffer, f"Das Protokoll nennt „{zeile}“ nicht"
         return int(treffer.group(1))
 
-    def in_app(typ, links):
-        return sorted(s["id"] for s in app["strukturen"] if s["typ"] == typ and (s.get("seite") == "links") == links)
+    def in_app(typ, links, ids=None):
+        return sorted(
+            s["id"] for s in app["strukturen"]
+            if s["typ"] == typ and (s.get("seite") == "links") == links and (ids is None or s["id"] in ids)
+        )
 
     def sichtbar(eintraege):
         return sorted(e.id for e in eintraege if e.status == "geprüft" and e.anker)
@@ -263,7 +266,7 @@ def test_status_gesetzt(inhalte_roh):
     namen = re.findall(r"^\| \d+ \| \*\*(.+?)\*\* \|", protokoll, re.M)
     assert len(namen) == len(inhalte_roh.punkte)
     assert all(any(n.startswith(p.latein) for n in namen) for p in inhalte_roh.punkte)
-    assert in_app("punkt", links=False) == sichtbar(inhalte_roh.punkte)
+    assert in_app("punkt", links=False, ids={p.id for p in inhalte_roh.punkte}) == sichtbar(inhalte_roh.punkte)
     # Dasselbe für die Teile (Os ilium, Os ischii, Os pubis).
     assert all(t.status in ("geprüft", "ungeprüft") for t in inhalte_roh.teile)
     assert len(sichtbar(inhalte_roh.teile)) == zahl("Sichtbare Teile in der App")
@@ -278,7 +281,7 @@ def test_status_gesetzt(inhalte_roh):
     namen_links = re.findall(r"^\| L\d+ \| \*\*(.+?)\*\* \|", protokoll, re.M)
     assert len(namen_links) == len(punkte_links)
     assert all(any(n.startswith(p.latein) for n in namen_links) for p in punkte_links)
-    assert in_app("punkt", links=True) == sichtbar(punkte_links)
+    assert in_app("punkt", links=True, ids={p.id for p in punkte_links}) == sichtbar(punkte_links)
     assert len(sichtbar(teile_links)) == zahl("Sichtbare linke Teile in der App")
     assert in_app("teil", links=True) == sichtbar(teile_links)
 
@@ -309,7 +312,7 @@ def test_6a_schulterguertel_und_arm(inhalte_roh, inhalte, zf):
            "epicondylus-medialis-humeri", "caput-radii", "olecranon", "processus-styloideus-ulnae"}
     assert arm <= _ids(inhalte_roh.punkte)
     neu = [p for p in inhalte_roh.punkte if set(p.knochen) & {"clavicula-r", "scapula-r", "humerus-r", "radius-r", "ulna-r"}]
-    assert len(neu) == 38 and all(p.status == "ungeprüft" and p.status_links == "ungeprüft" for p in neu)
+    assert len(neu) == 38 and all(p.status == "geprüft" and p.status_links == "geprüft" for p in neu)
     assert {"art-humeri", "art-cubiti", "art-radioulnaris-distalis", "art-acromioclavicularis"} <= _ids(inhalte_roh.gelenke)
     # Review Focus 1: gleichnamige Punkte von Arm und Bein sind verschiedene Einträge mit eindeutigen Namen
     p = {x.id: x for x in inhalte.punkte}
@@ -337,7 +340,7 @@ def test_6a_hand(inhalte_roh, inhalte, zf):
     assert len(latein) == len(set(latein))
     p = {x.id: x for x in inhalte_roh.punkte}
     assert p["tuberculum-ossis-scaphoidei"].knochen == ["os-scaphoideum-r"] and p["hamulus-ossis-hamati"].knochen == ["os-hamatum-r"]
-    assert p["hamulus-ossis-hamati"].status == "ungeprüft"
+    assert p["hamulus-ossis-hamati"].status == "geprüft"
     g = {x.id: x for x in inhalte_roh.gelenke}
     assert g["art-carpometacarpalis-pollicis"].seiten == [["os-trapezium-r"], ["os-metacarpi-1-r"]]
     assert [i for i in g if i.startswith("fingergrundgelenk-")] == [f"fingergrundgelenk-{n}" for n in range(1, 6)]
@@ -392,4 +395,4 @@ def test_6a_zahlen(inhalte_roh, inhalte):
     assert len(p) == 38 + 2 + 4 and sum(x.mittig for x in p) == 4
     g = [x for x in inhalte_roh.gelenke if {i for s in x.seiten for i in s} & ids]
     assert len(g) == 7 + 16 + 37
-    assert all(x.status == "ungeprüft" and (x.mittig or x.status_links == "ungeprüft") for x in p)
+    assert all(x.status == "geprüft" and (x.mittig or x.status_links == "geprüft") for x in p)

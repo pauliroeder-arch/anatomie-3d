@@ -576,6 +576,11 @@ def _seite(e: Knochen | Teil | Punkt) -> dict[str, str]:
     return {"seite": e.seite} if e.seite else {}
 
 
+
+def _ohne_minus_null(anker: list[list[float]]) -> list[list[float]]:
+    """-0.0 wird 0.0 (mittige Punkte): JSON kennt -0, die eingebettete Seite schreibt 0."""
+    return [[x + 0.0 for x in punkt] for punkt in anker]
+
 def baue_strukturen(
     inhalte: Inhalte, zf: Zusammenfassung, anker: dict[str, list[list[float]]], alle: bool = False
 ) -> dict[str, Any]:
@@ -619,7 +624,7 @@ def baue_strukturen(
         strukturen.append({
             "id": t.id, "typ": "teil", "ebene": "knochen",
             "latein": t.latein, "deutsch": t.deutsch, "region": k.region, **_seite(t),
-            "knochen": [k.id], "anker": anker[t.id],
+            "knochen": [k.id], "anker": _ohne_minus_null(anker[t.id]),
             "radius": (t.radius_mm if t.radius_mm is not None else RADIUS_TEIL_MM) / 1000,
             "kern": [*t.merke, f"**Knochen:** {k.latein}"], "mehr": [],
             "listen": [{"titel": "Knochenpunkte", "ids": ids}] if ids else [],
@@ -636,7 +641,7 @@ def baue_strukturen(
         strukturen.append({
             "id": p.id, "typ": "punkt", "ebene": "knochen",
             "latein": p.latein, "deutsch": p.deutsch, "region": knochen[p.knochen[0]].region, **_seite(p),
-            "knochen": list(p.knochen), "form": p.form, "anker": anker[p.id],
+            "knochen": list(p.knochen), "form": p.form, "anker": _ohne_minus_null(anker[p.id]),
             "radius": (p.radius_mm if p.radius_mm is not None else RADIUS_MM[p.form]) / 1000,
             "kern": kern, "mehr": [], "listen": [],
             "hinweis": HINWEIS_AUSDEHNUNG if p.form in ("linie", "flaeche") else "",

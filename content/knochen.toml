@@ -2816,8 +2816,8 @@ latein = "Extremitas sternalis"
 knochen = "clavicula-r"
 form = "flaeche"
 anker = [{ merkmal = "Sternal end" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "extremitas-acromialis"
@@ -2825,8 +2825,8 @@ latein = "Extremitas acromialis"
 knochen = "clavicula-r"
 form = "flaeche"
 anker = [{ merkmal = "Acromial end" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "acromion"
@@ -2838,8 +2838,8 @@ form = "punkt"
 anker = [{ merkmal = "Acromion" }]
 tastbar = true
 tastbar_beleg = "**Acromion** (Schulterhöhe): Fortsatz der Spina scapulae, höchster Punkt des Schulterblatts, überdacht das Schultergelenk, tastbar; kleine ovale Fläche zur Clavicula (AC-Gelenk)."
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "spina-scapulae"
@@ -2851,8 +2851,8 @@ form = "linie"
 anker = [{ merkmal = "Spine of scapula" }]
 tastbar = true
 tastbar_beleg = "**Spina scapulae** (Schultergräte): Knochenleiste quer über die Rückenfläche, teilt sie in **Fossa supraspinata** (kleiner) und **Fossa infraspinata** (größer). Beim Menschen auf ganzer Länge tastbar."
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "processus-coracoideus"
@@ -2862,8 +2862,8 @@ deutsch_quelle = "doccheck-scapula"
 knochen = "scapula-r"
 form = "punkt"
 anker = [{ merkmal = "Coracoid process" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "cavitas-glenoidalis"
@@ -2873,8 +2873,8 @@ deutsch_quelle = "doccheck-scapula"
 knochen = "scapula-r"
 form = "flaeche"
 anker = [{ merkmal = "Glenoid fossa" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "tuberculum-supraglenoidale"
@@ -2882,8 +2882,8 @@ latein = "Tuberculum supraglenoidale"
 knochen = "scapula-r"
 form = "punkt"
 anker = [{ merkmal = "Supraglenoid tubercle" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "tuberculum-infraglenoidale"
@@ -2891,8 +2891,8 @@ latein = "Tuberculum infraglenoidale"
 knochen = "scapula-r"
 form = "punkt"
 anker = [{ merkmal = "Infraglenoid tubercle" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "margo-medialis-scapulae"
@@ -2902,8 +2902,8 @@ deutsch_quelle = "wikipedia-schulterblatt"
 knochen = "scapula-r"
 form = "linie"
 anker = [{ merkmal = "Medial border of scapula" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "margo-lateralis-scapulae"
@@ -2913,8 +2913,8 @@ deutsch_quelle = "wikipedia-schulterblatt"
 knochen = "scapula-r"
 form = "linie"
 anker = [{ merkmal = "Lateral border of scapula" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "angulus-superior-scapulae"
@@ -2924,8 +2924,8 @@ deutsch_quelle = "wikipedia-schulterblatt"
 knochen = "scapula-r"
 form = "punkt"
 anker = [{ merkmal = "Superior angle of scapula" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "angulus-inferior-scapulae"
@@ -2935,8 +2935,8 @@ deutsch_quelle = "wikipedia-schulterblatt"
 knochen = "scapula-r"
 form = "punkt"
 anker = [{ merkmal = "Inferior angle of scapula" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "fossa-supraspinata"
@@ -2944,8 +2944,8 @@ latein = "Fossa supraspinata"
 knochen = "scapula-r"
 form = "flaeche"
 anker = [{ merkmal = "Supraspinous fossa" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "fossa-infraspinata"
@@ -2953,8 +2953,8 @@ latein = "Fossa infraspinata"
 knochen = "scapula-r"
 form = "flaeche"
 anker = [{ merkmal = "Infraspinous fossa" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "fossa-subscapularis"
@@ -2962,8 +2962,8 @@ latein = "Fossa subscapularis"
 knochen = "scapula-r"
 form = "flaeche"
 anker = [{ merkmal = "Subscapular fossa" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "caput-humeri"
@@ -2973,8 +2973,8 @@ deutsch_quelle = "doccheck-humerus"
 knochen = "humerus-r"
 form = "flaeche"
 anker = [{ merkmal = "Head of humerus" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "collum-anatomicum"
@@ -2984,8 +2984,8 @@ deutsch_quelle = "wikipedia-oberarmknochen"
 knochen = "humerus-r"
 form = "linie"
 anker = [{ merkmal = "Anatomical neck of humerus" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "collum-chirurgicum"
@@ -2993,8 +2993,8 @@ latein = "Collum chirurgicum"
 knochen = "humerus-r"
 form = "flaeche"
 anker = [{ merkmal = "Surgical neck of humerus" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "tuberculum-majus"
@@ -3002,8 +3002,8 @@ latein = "Tuberculum majus"
 knochen = "humerus-r"
 form = "punkt"
 anker = [{ merkmal = "Greater tubercle" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "tuberculum-minus"
@@ -3011,8 +3011,8 @@ latein = "Tuberculum minus"
 knochen = "humerus-r"
 form = "punkt"
 anker = [{ merkmal = "Lesser tubercle" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "sulcus-intertubercularis"
@@ -3020,8 +3020,8 @@ latein = "Sulcus intertubercularis"
 knochen = "humerus-r"
 form = "linie"
 anker = [{ merkmal = "Intertubercular sulcus" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "crista-tuberculi-majoris"
@@ -3029,8 +3029,8 @@ latein = "Crista tuberculi majoris"
 knochen = "humerus-r"
 form = "linie"
 anker = [{ merkmal = "Crest of greater tubercle" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "crista-tuberculi-minoris"
@@ -3038,8 +3038,8 @@ latein = "Crista tuberculi minoris"
 knochen = "humerus-r"
 form = "linie"
 anker = [{ merkmal = "Crest of lesser tubercle" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "tuberositas-deltoidea"
@@ -3047,8 +3047,8 @@ latein = "Tuberositas deltoidea"
 knochen = "humerus-r"
 form = "flaeche"
 anker = [{ merkmal = "Deltoid tuberosity" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "epicondylus-medialis-humeri"
@@ -3058,8 +3058,8 @@ form = "punkt"
 anker = [{ merkmal = "Medial epicondyle of humerus" }]
 tastbar = true
 tastbar_beleg = "**Epicondylus medialis humeri**: kräftiger als der laterale, Ursprung der oberflächlichen Flexoren (M. pronator teres, M. flexor carpi radialis, M. palmaris longus u. a.), direkt unter der Haut tastbar."
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "epicondylus-lateralis-humeri"
@@ -3067,8 +3067,8 @@ latein = "Epicondylus lateralis humeri"
 knochen = "humerus-r"
 form = "punkt"
 anker = [{ merkmal = "Lateral epicondyle of humerus" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "sulcus-nervi-ulnaris"
@@ -3076,8 +3076,8 @@ latein = "Sulcus nervi ulnaris"
 knochen = "humerus-r"
 form = "linie"
 anker = [{ merkmal = "Groove for ulnar nerve" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "capitulum-humeri"
@@ -3087,8 +3087,8 @@ deutsch_quelle = "doccheck-radius"
 knochen = "humerus-r"
 form = "flaeche"
 anker = [{ merkmal = "Capitulum of humerus" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "trochlea-humeri"
@@ -3098,8 +3098,8 @@ deutsch_quelle = "wikipedia-oberarmknochen"
 knochen = "humerus-r"
 form = "flaeche"
 anker = [{ merkmal = "Trochlea of humerus" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "fossa-olecrani"
@@ -3107,8 +3107,8 @@ latein = "Fossa olecrani"
 knochen = "humerus-r"
 form = "flaeche"
 anker = [{ merkmal = "Olecranon fossa" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "caput-radii"
@@ -3118,8 +3118,8 @@ deutsch_quelle = "wikipedia-radius"
 knochen = "radius-r"
 form = "flaeche"
 anker = [{ merkmal = "Head of radius" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "tuberositas-radii"
@@ -3127,8 +3127,8 @@ latein = "Tuberositas radii"
 knochen = "radius-r"
 form = "punkt"
 anker = [{ merkmal = "Radial tuberosity" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "processus-styloideus-radii"
@@ -3138,8 +3138,8 @@ deutsch_quelle = "doccheck-radius"
 knochen = "radius-r"
 form = "punkt"
 anker = [{ merkmal = "Radial styloid process" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "olecranon"
@@ -3149,8 +3149,8 @@ deutsch_quelle = "wikipedia-ulna"
 knochen = "ulna-r"
 form = "punkt"
 anker = [{ merkmal = "Olecranon" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "processus-coronoideus"
@@ -3158,8 +3158,8 @@ latein = "Proc. coronoideus"
 knochen = "ulna-r"
 form = "punkt"
 anker = [{ merkmal = "Coronoid process of ulna" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "tuberositas-ulnae"
@@ -3167,8 +3167,8 @@ latein = "Tuberositas ulnae"
 knochen = "ulna-r"
 form = "punkt"
 anker = [{ merkmal = "Tuberosity of ulna" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "caput-ulnae"
@@ -3178,8 +3178,8 @@ deutsch_quelle = "wikipedia-ulna"
 knochen = "ulna-r"
 form = "flaeche"
 anker = [{ merkmal = "Head of ulna" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "processus-styloideus-ulnae"
@@ -3191,8 +3191,8 @@ form = "punkt"
 anker = [{ merkmal = "Ulnar styloid process" }]
 tastbar = true
 tastbar_beleg = "**Proc. styloideus ulnae** (Griffelfortsatz der Elle): medial vom Caput, reicht weiter distal; tastbarer „Handknöchel“ an der Kleinfingerseite."
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 # ---- Stufe 6a (hand)
 
@@ -3202,8 +3202,8 @@ latein = "Tuberculum ossis scaphoidei"
 knochen = "os-scaphoideum-r"
 form = "punkt"
 anker = [{ merkmal = "Tubercle of scaphoid bone" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 [[punkt]]
 id = "hamulus-ossis-hamati"
@@ -3213,8 +3213,8 @@ deutsch_quelle = "doccheck-os-hamatum"
 knochen = "os-hamatum-r"
 form = "punkt"
 anker = [{ merkmal = "Hook of hamate bone" }]
-status = "ungeprüft"
-status_links = "ungeprüft"
+status = "geprüft"
+status_links = "geprüft"
 
 # ---- Stufe 6a (rumpf)
 
@@ -3226,7 +3226,7 @@ deutsch_quelle = "wikipedia-halswirbel"
 knochen = "vertebra-c2"
 form = "punkt"
 anker = [{ merkmal = "Dens axis" }]
-status = "ungeprüft"
+status = "geprüft"
 mittig = true
 
 [[punkt]]
@@ -3237,7 +3237,7 @@ deutsch_quelle = "doccheck-vertebra-prominens"
 knochen = "vertebra-c7"
 form = "punkt"
 anker = [{ regel = "extrem", knochen = "vertebra-c7", richtung = "hinten" }]
-status = "ungeprüft"
+status = "geprüft"
 mittig = true
 
 [[punkt]]
@@ -3250,7 +3250,7 @@ form = "punkt"
 anker = [{ regel = "extrem", knochen = "manubrium-sterni", richtung = "oben", box = { x = [0.48, 0.52] } }]
 tastbar = true
 tastbar_beleg = "**Incisura jugularis** (Drosselgrube, Fossa jugularis): Einkerbung am oberen Rand des Manubrium, **gut tastbar** zwischen den medialen Schlüsselbeinenden. Seitlich davon die Gelenkflächen für die Claviculae (Sternoklavikulargelenke)."
-status = "ungeprüft"
+status = "geprüft"
 mittig = true
 
 [[punkt]]
@@ -3263,7 +3263,7 @@ form = "linie"
 anker = [{ merkmal = "Sternal angle" }]
 tastbar = true
 tastbar_beleg = "**Angulus sterni** (Brustbeinwinkel, Angulus Ludovici): **stumpfer, gut tastbarer Winkel** zwischen Manubrium und Corpus. Hier setzt die **2. Rippe** an; er liegt in Höhe der 2. Rippe."
-status = "ungeprüft"
+status = "geprüft"
 mittig = true
 
 # ================================================================ Gelenke (35)

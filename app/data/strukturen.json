@@ -160,6 +160,150 @@
   "wikipedia-lendenwirbel": {
    "titel": "Wikipedia: Lendenwirbel",
    "url": "https://de.wikipedia.org/wiki/Lendenwirbel"
+  },
+  "wikipedia-radius": {
+   "titel": "Wikipedia: Radius (Anatomie)",
+   "url": "https://de.wikipedia.org/wiki/Radius_(Anatomie)"
+  },
+  "wikipedia-oberarmknochen": {
+   "titel": "Wikipedia: Oberarmknochen",
+   "url": "https://de.wikipedia.org/wiki/Oberarmknochen"
+  },
+  "doccheck-humerus": {
+   "titel": "DocCheck Flexikon: Humerus",
+   "url": "https://flexikon.doccheck.com/de/Humerus"
+  },
+  "doccheck-ulna": {
+   "titel": "DocCheck Flexikon: Ulna",
+   "url": "https://flexikon.doccheck.com/de/Ulna"
+  },
+  "wikipedia-ulna": {
+   "titel": "Wikipedia: Ulna",
+   "url": "https://de.wikipedia.org/wiki/Ulna"
+  },
+  "doccheck-art-radioulnaris-distalis": {
+   "titel": "DocCheck Flexikon: Articulatio radioulnaris distalis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_radioulnaris_distalis"
+  },
+  "doccheck-art-cubiti": {
+   "titel": "DocCheck Flexikon: Articulatio cubiti",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_cubiti"
+  },
+  "doccheck-art-acromioclavicularis": {
+   "titel": "DocCheck Flexikon: Articulatio acromioclavicularis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_acromioclavicularis"
+  },
+  "doccheck-art-humeri": {
+   "titel": "DocCheck Flexikon: Articulatio humeri",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_humeri"
+  },
+  "doccheck-art-radioulnaris-proximalis": {
+   "titel": "DocCheck Flexikon: Articulatio radioulnaris proximalis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_radioulnaris_proximalis"
+  },
+  "doccheck-clavicula": {
+   "titel": "DocCheck Flexikon: Clavicula",
+   "url": "https://flexikon.doccheck.com/de/Clavicula"
+  },
+  "wikipedia-schulterblatt": {
+   "titel": "Wikipedia: Schulterblatt",
+   "url": "https://de.wikipedia.org/wiki/Schulterblatt"
+  },
+  "doccheck-radius": {
+   "titel": "DocCheck Flexikon: Radius",
+   "url": "https://flexikon.doccheck.com/de/Radius"
+  },
+  "doccheck-scapula": {
+   "titel": "DocCheck Flexikon: Scapula",
+   "url": "https://flexikon.doccheck.com/de/Scapula"
+  },
+  "doccheck-art-metacarpophalangealis": {
+   "titel": "DocCheck Flexikon: Articulatio metacarpophalangealis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_metacarpophalangealis"
+  },
+  "wikipedia-handwurzelknochen": {
+   "titel": "Wikipedia: Handwurzelknochen",
+   "url": "https://de.wikipedia.org/wiki/Handwurzelknochen"
+  },
+  "doccheck-art-interphalangealis-proximalis": {
+   "titel": "DocCheck Flexikon: Articulatio interphalangealis proximalis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_interphalangealis_proximalis"
+  },
+  "doccheck-art-radiocarpalis": {
+   "titel": "DocCheck Flexikon: Handgelenk (Articulatio radiocarpalis)",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_radiocarpalis"
+  },
+  "doccheck-os-metacarpale": {
+   "titel": "DocCheck Flexikon: Os metacarpale",
+   "url": "https://flexikon.doccheck.com/de/Os_metacarpale"
+  },
+  "doccheck-os-hamatum": {
+   "titel": "DocCheck Flexikon: Os hamatum",
+   "url": "https://flexikon.doccheck.com/de/Os_hamatum"
+  },
+  "doccheck-art-carpometacarpalis-pollicis": {
+   "titel": "DocCheck Flexikon: Articulatio carpometacarpalis pollicis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_carpometacarpalis_pollicis"
+  },
+  "doccheck-fingergelenk": {
+   "titel": "DocCheck Flexikon: Fingergelenk",
+   "url": "https://flexikon.doccheck.com/de/Fingergelenk"
+  },
+  "doccheck-fingerendgelenk": {
+   "titel": "DocCheck Flexikon: Fingerendgelenk",
+   "url": "https://flexikon.doccheck.com/de/Fingerendgelenk"
+  },
+  "wikipedia-halswirbel": {
+   "titel": "Wikipedia: Halswirbel",
+   "url": "https://de.wikipedia.org/wiki/Halswirbel"
+  },
+  "doccheck-vertebra-prominens": {
+   "titel": "DocCheck Flexikon: Vertebra prominens",
+   "url": "https://flexikon.doccheck.com/de/Vertebra_prominens"
+  },
+  "doccheck-axis": {
+   "titel": "DocCheck Flexikon: Axis",
+   "url": "https://flexikon.doccheck.com/de/Axis"
+  },
+  "wikipedia-brustbein": {
+   "titel": "Wikipedia: Brustbein",
+   "url": "https://de.wikipedia.org/wiki/Brustbein"
+  },
+  "doccheck-hws": {
+   "titel": "DocCheck Flexikon: Halswirbelsäule",
+   "url": "https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule"
+  },
+  "doccheck-art-atlantoaxialis": {
+   "titel": "DocCheck Flexikon: Articulatio atlantoaxialis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_atlantoaxialis"
+  },
+  "doccheck-art-sternoclavicularis": {
+   "titel": "DocCheck Flexikon: Articulatio sternoclavicularis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_sternoclavicularis"
+  },
+  "doccheck-costa": {
+   "titel": "DocCheck Flexikon: Rippe (Costa)",
+   "url": "https://flexikon.doccheck.com/de/Costa"
+  },
+  "wikipedia-brustkorb": {
+   "titel": "Wikipedia: Brustkorb",
+   "url": "https://de.wikipedia.org/wiki/Brustkorb"
+  },
+  "doccheck-atlas": {
+   "titel": "DocCheck Flexikon: Atlas",
+   "url": "https://flexikon.doccheck.com/de/Atlas"
+  },
+  "doccheck-sternum": {
+   "titel": "DocCheck Flexikon: Sternum",
+   "url": "https://flexikon.doccheck.com/de/Sternum"
+  },
+  "doccheck-art-costovertebralis": {
+   "titel": "DocCheck Flexikon: Articulatio costovertebralis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_costovertebralis"
+  },
+  "doccheck-art-sternocostalis": {
+   "titel": "DocCheck Flexikon: Articulatio sternocostalis",
+   "url": "https://flexikon.doccheck.com/de/Articulatio_sternocostalis"
   }
  },
  "gelenke": [
@@ -1190,6 +1334,1743 @@
    "quellen": [
     "zusammenfassung"
    ]
+  },
+  {
+   "id": "art-acromioclavicularis",
+   "latein": "Art. acromioclavicularis",
+   "deutsch": "Akromioklavikulargelenk",
+   "seiten": [
+    [
+     "clavicula-r"
+    ],
+    [
+     "scapula-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-acromioclavicularis"
+   ]
+  },
+  {
+   "id": "art-acromioclavicularis-l",
+   "latein": "Art. acromioclavicularis",
+   "deutsch": "Akromioklavikulargelenk",
+   "seiten": [
+    [
+     "clavicula-l"
+    ],
+    [
+     "scapula-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-acromioclavicularis"
+   ]
+  },
+  {
+   "id": "art-humeri",
+   "latein": "Art. humeri",
+   "deutsch": "Schultergelenk",
+   "seiten": [
+    [
+     "scapula-r"
+    ],
+    [
+     "humerus-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-humeri"
+   ]
+  },
+  {
+   "id": "art-humeri-l",
+   "latein": "Art. humeri",
+   "deutsch": "Schultergelenk",
+   "seiten": [
+    [
+     "scapula-l"
+    ],
+    [
+     "humerus-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-humeri"
+   ]
+  },
+  {
+   "id": "art-cubiti",
+   "latein": "Art. cubiti",
+   "deutsch": "Ellenbogengelenk",
+   "seiten": [
+    [
+     "humerus-r"
+    ],
+    [
+     "radius-r",
+     "ulna-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-cubiti"
+   ]
+  },
+  {
+   "id": "art-cubiti-l",
+   "latein": "Art. cubiti",
+   "deutsch": "Ellenbogengelenk",
+   "seiten": [
+    [
+     "humerus-l"
+    ],
+    [
+     "radius-l",
+     "ulna-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-cubiti"
+   ]
+  },
+  {
+   "id": "art-humeroulnaris",
+   "latein": "Art. humeroulnaris",
+   "deutsch": "Humeroulnargelenk",
+   "seiten": [
+    [
+     "humerus-r"
+    ],
+    [
+     "ulna-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-cubiti"
+   ]
+  },
+  {
+   "id": "art-humeroulnaris-l",
+   "latein": "Art. humeroulnaris",
+   "deutsch": "Humeroulnargelenk",
+   "seiten": [
+    [
+     "humerus-l"
+    ],
+    [
+     "ulna-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-cubiti"
+   ]
+  },
+  {
+   "id": "art-humeroradialis",
+   "latein": "Art. humeroradialis",
+   "deutsch": "Humeroradialgelenk",
+   "seiten": [
+    [
+     "humerus-r"
+    ],
+    [
+     "radius-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-cubiti"
+   ]
+  },
+  {
+   "id": "art-humeroradialis-l",
+   "latein": "Art. humeroradialis",
+   "deutsch": "Humeroradialgelenk",
+   "seiten": [
+    [
+     "humerus-l"
+    ],
+    [
+     "radius-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-cubiti"
+   ]
+  },
+  {
+   "id": "art-radioulnaris-proximalis",
+   "latein": "Art. radioulnaris proximalis",
+   "deutsch": "proximales Radioulnargelenk",
+   "seiten": [
+    [
+     "radius-r"
+    ],
+    [
+     "ulna-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-radioulnaris-proximalis"
+   ]
+  },
+  {
+   "id": "art-radioulnaris-proximalis-l",
+   "latein": "Art. radioulnaris proximalis",
+   "deutsch": "proximales Radioulnargelenk",
+   "seiten": [
+    [
+     "radius-l"
+    ],
+    [
+     "ulna-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-radioulnaris-proximalis"
+   ]
+  },
+  {
+   "id": "art-radioulnaris-distalis",
+   "latein": "Art. radioulnaris distalis",
+   "deutsch": "distales Radioulnargelenk",
+   "seiten": [
+    [
+     "radius-r"
+    ],
+    [
+     "ulna-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-radioulnaris-distalis",
+    "doccheck-radius"
+   ]
+  },
+  {
+   "id": "art-radioulnaris-distalis-l",
+   "latein": "Art. radioulnaris distalis",
+   "deutsch": "distales Radioulnargelenk",
+   "seiten": [
+    [
+     "radius-l"
+    ],
+    [
+     "ulna-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-radioulnaris-distalis",
+    "doccheck-radius"
+   ]
+  },
+  {
+   "id": "art-radiocarpalis",
+   "latein": "Art. radiocarpalis",
+   "deutsch": "proximales Handgelenk",
+   "seiten": [
+    [
+     "radius-r"
+    ],
+    [
+     "os-scaphoideum-r",
+     "os-lunatum-r",
+     "os-triquetrum-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-radiocarpalis"
+   ]
+  },
+  {
+   "id": "art-radiocarpalis-l",
+   "latein": "Art. radiocarpalis",
+   "deutsch": "proximales Handgelenk",
+   "seiten": [
+    [
+     "radius-l"
+    ],
+    [
+     "os-scaphoideum-l",
+     "os-lunatum-l",
+     "os-triquetrum-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-radiocarpalis"
+   ]
+  },
+  {
+   "id": "art-mediocarpalis",
+   "latein": "Art. mediocarpalis",
+   "deutsch": "distales Handgelenk",
+   "seiten": [
+    [
+     "os-scaphoideum-r",
+     "os-lunatum-r",
+     "os-triquetrum-r"
+    ],
+    [
+     "os-trapezium-r",
+     "os-trapezoideum-r",
+     "os-capitatum-r",
+     "os-hamatum-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-radiocarpalis"
+   ]
+  },
+  {
+   "id": "art-mediocarpalis-l",
+   "latein": "Art. mediocarpalis",
+   "deutsch": "distales Handgelenk",
+   "seiten": [
+    [
+     "os-scaphoideum-l",
+     "os-lunatum-l",
+     "os-triquetrum-l"
+    ],
+    [
+     "os-trapezium-l",
+     "os-trapezoideum-l",
+     "os-capitatum-l",
+     "os-hamatum-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-radiocarpalis"
+   ]
+  },
+  {
+   "id": "art-carpometacarpalis-pollicis",
+   "latein": "Art. carpometacarpalis pollicis",
+   "deutsch": "Daumensattelgelenk",
+   "seiten": [
+    [
+     "os-trapezium-r"
+    ],
+    [
+     "os-metacarpi-1-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-carpometacarpalis-pollicis"
+   ]
+  },
+  {
+   "id": "art-carpometacarpalis-pollicis-l",
+   "latein": "Art. carpometacarpalis pollicis",
+   "deutsch": "Daumensattelgelenk",
+   "seiten": [
+    [
+     "os-trapezium-l"
+    ],
+    [
+     "os-metacarpi-1-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-carpometacarpalis-pollicis"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-1",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk I",
+   "seiten": [
+    [
+     "os-metacarpi-1-r"
+    ],
+    [
+     "phalanx-proximalis-manus-1-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-1-l",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk I",
+   "seiten": [
+    [
+     "os-metacarpi-1-l"
+    ],
+    [
+     "phalanx-proximalis-manus-1-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-2",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk II",
+   "seiten": [
+    [
+     "os-metacarpi-2-r"
+    ],
+    [
+     "phalanx-proximalis-manus-2-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-2-l",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk II",
+   "seiten": [
+    [
+     "os-metacarpi-2-l"
+    ],
+    [
+     "phalanx-proximalis-manus-2-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-3",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk III",
+   "seiten": [
+    [
+     "os-metacarpi-3-r"
+    ],
+    [
+     "phalanx-proximalis-manus-3-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-3-l",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk III",
+   "seiten": [
+    [
+     "os-metacarpi-3-l"
+    ],
+    [
+     "phalanx-proximalis-manus-3-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-4",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk IV",
+   "seiten": [
+    [
+     "os-metacarpi-4-r"
+    ],
+    [
+     "phalanx-proximalis-manus-4-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-4-l",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk IV",
+   "seiten": [
+    [
+     "os-metacarpi-4-l"
+    ],
+    [
+     "phalanx-proximalis-manus-4-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-5",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk V",
+   "seiten": [
+    [
+     "os-metacarpi-5-r"
+    ],
+    [
+     "phalanx-proximalis-manus-5-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingergrundgelenk-5-l",
+   "latein": "",
+   "deutsch": "Fingergrundgelenk V",
+   "seiten": [
+    [
+     "os-metacarpi-5-l"
+    ],
+    [
+     "phalanx-proximalis-manus-5-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ]
+  },
+  {
+   "id": "fingermittelgelenk-2",
+   "latein": "",
+   "deutsch": "Mittelgelenk II",
+   "seiten": [
+    [
+     "phalanx-proximalis-manus-2-r"
+    ],
+    [
+     "phalanx-media-manus-2-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis"
+   ]
+  },
+  {
+   "id": "fingermittelgelenk-2-l",
+   "latein": "",
+   "deutsch": "Mittelgelenk II",
+   "seiten": [
+    [
+     "phalanx-proximalis-manus-2-l"
+    ],
+    [
+     "phalanx-media-manus-2-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis"
+   ]
+  },
+  {
+   "id": "fingermittelgelenk-3",
+   "latein": "",
+   "deutsch": "Mittelgelenk III",
+   "seiten": [
+    [
+     "phalanx-proximalis-manus-3-r"
+    ],
+    [
+     "phalanx-media-manus-3-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis"
+   ]
+  },
+  {
+   "id": "fingermittelgelenk-3-l",
+   "latein": "",
+   "deutsch": "Mittelgelenk III",
+   "seiten": [
+    [
+     "phalanx-proximalis-manus-3-l"
+    ],
+    [
+     "phalanx-media-manus-3-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis"
+   ]
+  },
+  {
+   "id": "fingermittelgelenk-4",
+   "latein": "",
+   "deutsch": "Mittelgelenk IV",
+   "seiten": [
+    [
+     "phalanx-proximalis-manus-4-r"
+    ],
+    [
+     "phalanx-media-manus-4-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis"
+   ]
+  },
+  {
+   "id": "fingermittelgelenk-4-l",
+   "latein": "",
+   "deutsch": "Mittelgelenk IV",
+   "seiten": [
+    [
+     "phalanx-proximalis-manus-4-l"
+    ],
+    [
+     "phalanx-media-manus-4-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis"
+   ]
+  },
+  {
+   "id": "fingermittelgelenk-5",
+   "latein": "",
+   "deutsch": "Mittelgelenk V",
+   "seiten": [
+    [
+     "phalanx-proximalis-manus-5-r"
+    ],
+    [
+     "phalanx-media-manus-5-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis"
+   ]
+  },
+  {
+   "id": "fingermittelgelenk-5-l",
+   "latein": "",
+   "deutsch": "Mittelgelenk V",
+   "seiten": [
+    [
+     "phalanx-proximalis-manus-5-l"
+    ],
+    [
+     "phalanx-media-manus-5-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis"
+   ]
+  },
+  {
+   "id": "fingerendgelenk-2",
+   "latein": "",
+   "deutsch": "Fingerendgelenk II",
+   "seiten": [
+    [
+     "phalanx-media-manus-2-r"
+    ],
+    [
+     "phalanx-distalis-manus-2-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ]
+  },
+  {
+   "id": "fingerendgelenk-2-l",
+   "latein": "",
+   "deutsch": "Fingerendgelenk II",
+   "seiten": [
+    [
+     "phalanx-media-manus-2-l"
+    ],
+    [
+     "phalanx-distalis-manus-2-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ]
+  },
+  {
+   "id": "fingerendgelenk-3",
+   "latein": "",
+   "deutsch": "Fingerendgelenk III",
+   "seiten": [
+    [
+     "phalanx-media-manus-3-r"
+    ],
+    [
+     "phalanx-distalis-manus-3-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ]
+  },
+  {
+   "id": "fingerendgelenk-3-l",
+   "latein": "",
+   "deutsch": "Fingerendgelenk III",
+   "seiten": [
+    [
+     "phalanx-media-manus-3-l"
+    ],
+    [
+     "phalanx-distalis-manus-3-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ]
+  },
+  {
+   "id": "fingerendgelenk-4",
+   "latein": "",
+   "deutsch": "Fingerendgelenk IV",
+   "seiten": [
+    [
+     "phalanx-media-manus-4-r"
+    ],
+    [
+     "phalanx-distalis-manus-4-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ]
+  },
+  {
+   "id": "fingerendgelenk-4-l",
+   "latein": "",
+   "deutsch": "Fingerendgelenk IV",
+   "seiten": [
+    [
+     "phalanx-media-manus-4-l"
+    ],
+    [
+     "phalanx-distalis-manus-4-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ]
+  },
+  {
+   "id": "fingerendgelenk-5",
+   "latein": "",
+   "deutsch": "Fingerendgelenk V",
+   "seiten": [
+    [
+     "phalanx-media-manus-5-r"
+    ],
+    [
+     "phalanx-distalis-manus-5-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ]
+  },
+  {
+   "id": "fingerendgelenk-5-l",
+   "latein": "",
+   "deutsch": "Fingerendgelenk V",
+   "seiten": [
+    [
+     "phalanx-media-manus-5-l"
+    ],
+    [
+     "phalanx-distalis-manus-5-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ]
+  },
+  {
+   "id": "art-sternoclavicularis",
+   "latein": "Art. sternoclavicularis",
+   "deutsch": "Sternoklavikulargelenk",
+   "seiten": [
+    [
+     "manubrium-sterni"
+    ],
+    [
+     "clavicula-r"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternoclavicularis"
+   ]
+  },
+  {
+   "id": "art-sternoclavicularis-l",
+   "latein": "Art. sternoclavicularis",
+   "deutsch": "Sternoklavikulargelenk",
+   "seiten": [
+    [
+     "manubrium-sterni"
+    ],
+    [
+     "clavicula-l"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternoclavicularis"
+   ]
+  },
+  {
+   "id": "art-atlantoaxialis",
+   "latein": "Art. atlantoaxialis",
+   "deutsch": "unteres Kopfgelenk",
+   "seiten": [
+    [
+     "vertebra-c1"
+    ],
+    [
+     "vertebra-c2"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-atlantoaxialis"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-c2-c3",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-c2"
+    ],
+    [
+     "vertebra-c3"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-c3-c4",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-c3"
+    ],
+    [
+     "vertebra-c4"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-c4-c5",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-c4"
+    ],
+    [
+     "vertebra-c5"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-c5-c6",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-c5"
+    ],
+    [
+     "vertebra-c6"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-c6-c7",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-c6"
+    ],
+    [
+     "vertebra-c7"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-c7-th1",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-c7"
+    ],
+    [
+     "vertebra-th1"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th1-th2",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th1"
+    ],
+    [
+     "vertebra-th2"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th2-th3",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th2"
+    ],
+    [
+     "vertebra-th3"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th3-th4",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th3"
+    ],
+    [
+     "vertebra-th4"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th4-th5",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th4"
+    ],
+    [
+     "vertebra-th5"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th5-th6",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th5"
+    ],
+    [
+     "vertebra-th6"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th6-th7",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th6"
+    ],
+    [
+     "vertebra-th7"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th7-th8",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th7"
+    ],
+    [
+     "vertebra-th8"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th8-th9",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th8"
+    ],
+    [
+     "vertebra-th9"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th9-th10",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th9"
+    ],
+    [
+     "vertebra-th10"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th10-th11",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th10"
+    ],
+    [
+     "vertebra-th11"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "zwischenwirbel-th11-th12",
+   "latein": "",
+   "deutsch": "Zwischenwirbelverbindung",
+   "seiten": [
+    [
+     "vertebra-th11"
+    ],
+    [
+     "vertebra-th12"
+    ]
+   ],
+   "quellen": [
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-1",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk I",
+   "seiten": [
+    [
+     "costa-1-r"
+    ],
+    [
+     "vertebra-th1"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-1-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk I",
+   "seiten": [
+    [
+     "costa-1-l"
+    ],
+    [
+     "vertebra-th1"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-2",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk II",
+   "seiten": [
+    [
+     "costa-2-r"
+    ],
+    [
+     "vertebra-th1",
+     "vertebra-th2"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-2-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk II",
+   "seiten": [
+    [
+     "costa-2-l"
+    ],
+    [
+     "vertebra-th1",
+     "vertebra-th2"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-3",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk III",
+   "seiten": [
+    [
+     "costa-3-r"
+    ],
+    [
+     "vertebra-th2",
+     "vertebra-th3"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-3-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk III",
+   "seiten": [
+    [
+     "costa-3-l"
+    ],
+    [
+     "vertebra-th2",
+     "vertebra-th3"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-4",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk IV",
+   "seiten": [
+    [
+     "costa-4-r"
+    ],
+    [
+     "vertebra-th3",
+     "vertebra-th4"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-4-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk IV",
+   "seiten": [
+    [
+     "costa-4-l"
+    ],
+    [
+     "vertebra-th3",
+     "vertebra-th4"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-5",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk V",
+   "seiten": [
+    [
+     "costa-5-r"
+    ],
+    [
+     "vertebra-th4",
+     "vertebra-th5"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-5-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk V",
+   "seiten": [
+    [
+     "costa-5-l"
+    ],
+    [
+     "vertebra-th4",
+     "vertebra-th5"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-6",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk VI",
+   "seiten": [
+    [
+     "costa-6-r"
+    ],
+    [
+     "vertebra-th5",
+     "vertebra-th6"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-6-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk VI",
+   "seiten": [
+    [
+     "costa-6-l"
+    ],
+    [
+     "vertebra-th5",
+     "vertebra-th6"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-7",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk VII",
+   "seiten": [
+    [
+     "costa-7-r"
+    ],
+    [
+     "vertebra-th6",
+     "vertebra-th7"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-7-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk VII",
+   "seiten": [
+    [
+     "costa-7-l"
+    ],
+    [
+     "vertebra-th6",
+     "vertebra-th7"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-8",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk VIII",
+   "seiten": [
+    [
+     "costa-8-r"
+    ],
+    [
+     "vertebra-th7",
+     "vertebra-th8"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-8-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk VIII",
+   "seiten": [
+    [
+     "costa-8-l"
+    ],
+    [
+     "vertebra-th7",
+     "vertebra-th8"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-9",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk IX",
+   "seiten": [
+    [
+     "costa-9-r"
+    ],
+    [
+     "vertebra-th8",
+     "vertebra-th9"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-9-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk IX",
+   "seiten": [
+    [
+     "costa-9-l"
+    ],
+    [
+     "vertebra-th8",
+     "vertebra-th9"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-10",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk X",
+   "seiten": [
+    [
+     "costa-10-r"
+    ],
+    [
+     "vertebra-th9",
+     "vertebra-th10"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-10-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk X",
+   "seiten": [
+    [
+     "costa-10-l"
+    ],
+    [
+     "vertebra-th9",
+     "vertebra-th10"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-11",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk XI",
+   "seiten": [
+    [
+     "costa-11-r"
+    ],
+    [
+     "vertebra-th11"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-11-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk XI",
+   "seiten": [
+    [
+     "costa-11-l"
+    ],
+    [
+     "vertebra-th11"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-12",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk XII",
+   "seiten": [
+    [
+     "costa-12-r"
+    ],
+    [
+     "vertebra-th12"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "rippenwirbelgelenk-12-l",
+   "latein": "",
+   "deutsch": "Rippenwirbelgelenk XII",
+   "seiten": [
+    [
+     "costa-12-l"
+    ],
+    [
+     "vertebra-th12"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-2",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk II",
+   "seiten": [
+    [
+     "costa-2-r"
+    ],
+    [
+     "manubrium-sterni",
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-2-l",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk II",
+   "seiten": [
+    [
+     "costa-2-l"
+    ],
+    [
+     "manubrium-sterni",
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-3",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk III",
+   "seiten": [
+    [
+     "costa-3-r"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-3-l",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk III",
+   "seiten": [
+    [
+     "costa-3-l"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-4",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk IV",
+   "seiten": [
+    [
+     "costa-4-r"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-4-l",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk IV",
+   "seiten": [
+    [
+     "costa-4-l"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-5",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk V",
+   "seiten": [
+    [
+     "costa-5-r"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-5-l",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk V",
+   "seiten": [
+    [
+     "costa-5-l"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-6",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk VI",
+   "seiten": [
+    [
+     "costa-6-r"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-6-l",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk VI",
+   "seiten": [
+    [
+     "costa-6-l"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-7",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk VII",
+   "seiten": [
+    [
+     "costa-7-r"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
+  },
+  {
+   "id": "sternokostalgelenk-7-l",
+   "latein": "",
+   "deutsch": "Brustbein-Rippen-Gelenk VII",
+   "seiten": [
+    [
+     "costa-7-l"
+    ],
+    [
+     "corpus-sterni"
+    ]
+   ],
+   "quellen": [
+    "doccheck-art-sternocostalis"
+   ]
   }
  ],
  "strukturen": [
@@ -1344,7 +3225,7 @@
     "nicht im Skript"
    ],
    "mehr": [
-    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis I)"
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis I, Vertebra thoracica XI); Rippenwirbelgelenk XII (mit Costa XII rechts, Costa XII links)"
    ],
    "listen": [
     {
@@ -1360,7 +3241,8 @@
     "zusammenfassung",
     "doccheck-bws",
     "doccheck-bandscheibe",
-    "doccheck-zwischenwirbelgelenk"
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
    ],
    "suchbegriffe": [
     "Th12"
@@ -3429,6 +5311,3051 @@
    "suchbegriffe": [
     "Sesambeine der Großzehe"
    ],
+   "im_skript": true
+  },
+  {
+   "id": "clavicula-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Clavicula",
+   "deutsch": "Schlüsselbein",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Akromioklavikulargelenk (mit Scapula); Sternoklavikulargelenk (mit Manubrium sterni)",
+    "S-förmiger Knochen (ca. 12–15 cm), nahezu waagerecht über dem vorderen oberen Thorax, **direkt unter der Haut tastbar**.",
+    "Unterseite des lateralen Drittels: **Tuberculum conoideum** (Lig. conoideum) und **Linea trapezoidea** (Lig. trapezoideum)."
+   ],
+   "mehr": [
+    "Klinik: Klavikulafraktur, mit etwa 15 % aller Knochenbrüche am zweithäufigsten."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "extremitas-sternalis",
+      "extremitas-acromialis"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-clavicula",
+    "doccheck-art-acromioclavicularis",
+    "doccheck-art-sternoclavicularis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "clavicula-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Clavicula",
+   "deutsch": "Schlüsselbein",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Akromioklavikulargelenk (mit Scapula); Sternoklavikulargelenk (mit Manubrium sterni)",
+    "S-förmiger Knochen (ca. 12–15 cm), nahezu waagerecht über dem vorderen oberen Thorax, **direkt unter der Haut tastbar**.",
+    "Unterseite des lateralen Drittels: **Tuberculum conoideum** (Lig. conoideum) und **Linea trapezoidea** (Lig. trapezoideum)."
+   ],
+   "mehr": [
+    "Klinik: Klavikulafraktur, mit etwa 15 % aller Knochenbrüche am zweithäufigsten."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "extremitas-sternalis-l",
+      "extremitas-acromialis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-clavicula",
+    "doccheck-art-acromioclavicularis",
+    "doccheck-art-sternoclavicularis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "scapula-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Scapula",
+   "deutsch": "Schulterblatt",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Akromioklavikulargelenk (mit Clavicula); Schultergelenk (mit Humerus)",
+    "Platter, dreieckiger Knochen, hinterer Teil des Schultergürtels; Gelenk mit Humerus und Clavicula, **Muskelursprung** für viele Muskeln.",
+    "Weitere: Margo superior (kürzester Rand) mit **Incisura scapulae** (N. suprascapularis zieht durch), Angulus lateralis („Schulterkopf“)."
+   ],
+   "mehr": [
+    "Klinik: **Scapula alata** (abstehendes Schulterblatt) bei Lähmung bestimmter Rücken- oder Schultermuskeln."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "acromion",
+      "spina-scapulae",
+      "processus-coracoideus",
+      "cavitas-glenoidalis",
+      "tuberculum-supraglenoidale",
+      "tuberculum-infraglenoidale",
+      "margo-medialis-scapulae",
+      "margo-lateralis-scapulae",
+      "angulus-superior-scapulae",
+      "angulus-inferior-scapulae",
+      "fossa-supraspinata",
+      "fossa-infraspinata",
+      "fossa-subscapularis"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula",
+    "doccheck-art-acromioclavicularis",
+    "doccheck-art-humeri"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "scapula-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Scapula",
+   "deutsch": "Schulterblatt",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Akromioklavikulargelenk (mit Clavicula); Schultergelenk (mit Humerus)",
+    "Platter, dreieckiger Knochen, hinterer Teil des Schultergürtels; Gelenk mit Humerus und Clavicula, **Muskelursprung** für viele Muskeln.",
+    "Weitere: Margo superior (kürzester Rand) mit **Incisura scapulae** (N. suprascapularis zieht durch), Angulus lateralis („Schulterkopf“)."
+   ],
+   "mehr": [
+    "Klinik: **Scapula alata** (abstehendes Schulterblatt) bei Lähmung bestimmter Rücken- oder Schultermuskeln."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "acromion-l",
+      "spina-scapulae-l",
+      "processus-coracoideus-l",
+      "cavitas-glenoidalis-l",
+      "tuberculum-supraglenoidale-l",
+      "tuberculum-infraglenoidale-l",
+      "margo-medialis-scapulae-l",
+      "margo-lateralis-scapulae-l",
+      "angulus-superior-scapulae-l",
+      "angulus-inferior-scapulae-l",
+      "fossa-supraspinata-l",
+      "fossa-infraspinata-l",
+      "fossa-subscapularis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula",
+    "doccheck-art-acromioclavicularis",
+    "doccheck-art-humeri"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "humerus-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Humerus",
+   "deutsch": "Oberarmknochen",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Schultergelenk (mit Scapula); Ellenbogengelenk (mit Radius, Ulna); Humeroulnargelenk (mit Ulna); Humeroradialgelenk (mit Radius)",
+    "Längster Knochen der oberen Extremität, Röhrenknochen mit **Extremitas proximalis**, **Corpus humeri**, **Extremitas distalis**.",
+    "Torsion: Neugeborene ca. 60°, Erwachsene ca. 20°. Kollodiaphysenwinkel 120–140°, Retrotorsionswinkel 25–40° (DC)."
+   ],
+   "mehr": [
+    "Klinik: Frakturen ca. 4–5 % aller Frakturen (proximal, Schaft, distal)."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "caput-humeri",
+      "collum-anatomicum",
+      "collum-chirurgicum",
+      "tuberculum-majus",
+      "tuberculum-minus",
+      "sulcus-intertubercularis",
+      "crista-tuberculi-majoris",
+      "crista-tuberculi-minoris",
+      "tuberositas-deltoidea",
+      "epicondylus-medialis-humeri",
+      "epicondylus-lateralis-humeri",
+      "sulcus-nervi-ulnaris",
+      "capitulum-humeri",
+      "trochlea-humeri",
+      "fossa-olecrani"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-humerus",
+    "doccheck-art-humeri",
+    "doccheck-art-cubiti"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "humerus-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Humerus",
+   "deutsch": "Oberarmknochen",
+   "region": "Oberarm",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Schultergelenk (mit Scapula); Ellenbogengelenk (mit Radius, Ulna); Humeroulnargelenk (mit Ulna); Humeroradialgelenk (mit Radius)",
+    "Längster Knochen der oberen Extremität, Röhrenknochen mit **Extremitas proximalis**, **Corpus humeri**, **Extremitas distalis**.",
+    "Torsion: Neugeborene ca. 60°, Erwachsene ca. 20°. Kollodiaphysenwinkel 120–140°, Retrotorsionswinkel 25–40° (DC)."
+   ],
+   "mehr": [
+    "Klinik: Frakturen ca. 4–5 % aller Frakturen (proximal, Schaft, distal)."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "caput-humeri-l",
+      "collum-anatomicum-l",
+      "collum-chirurgicum-l",
+      "tuberculum-majus-l",
+      "tuberculum-minus-l",
+      "sulcus-intertubercularis-l",
+      "crista-tuberculi-majoris-l",
+      "crista-tuberculi-minoris-l",
+      "tuberositas-deltoidea-l",
+      "epicondylus-medialis-humeri-l",
+      "epicondylus-lateralis-humeri-l",
+      "sulcus-nervi-ulnaris-l",
+      "capitulum-humeri-l",
+      "trochlea-humeri-l",
+      "fossa-olecrani-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-humerus",
+    "doccheck-art-humeri",
+    "doccheck-art-cubiti"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "radius-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Radius",
+   "deutsch": "Speiche",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Ellenbogengelenk (mit Humerus); Humeroradialgelenk (mit Humerus); proximales Radioulnargelenk (mit Ulna); distales Radioulnargelenk (mit Ulna); proximales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum)",
+    "Röhrenknochen des Unterarms, **daumenseitig** (lateral).",
+    "Der Radius ist an **4 Teilgelenken** beteiligt (Art. humeroradialis, Art. radioulnaris proximalis und distalis, Art. radiocarpalis)."
+   ],
+   "mehr": [
+    "Distal: **Facies articularis carpi** (Gelenkfläche zu den Handwurzelknochen), **Incisura ulnaris** (Kerbe für das Caput ulnae, bildet das distale Radioulnargelenk)."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "caput-radii",
+      "tuberositas-radii",
+      "processus-styloideus-radii"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-radius",
+    "doccheck-art-cubiti",
+    "doccheck-art-radioulnaris-proximalis",
+    "doccheck-art-radioulnaris-distalis",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "radius-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Radius",
+   "deutsch": "Speiche",
+   "region": "Unterarm",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Ellenbogengelenk (mit Humerus); Humeroradialgelenk (mit Humerus); proximales Radioulnargelenk (mit Ulna); distales Radioulnargelenk (mit Ulna); proximales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum)",
+    "Röhrenknochen des Unterarms, **daumenseitig** (lateral).",
+    "Der Radius ist an **4 Teilgelenken** beteiligt (Art. humeroradialis, Art. radioulnaris proximalis und distalis, Art. radiocarpalis)."
+   ],
+   "mehr": [
+    "Distal: **Facies articularis carpi** (Gelenkfläche zu den Handwurzelknochen), **Incisura ulnaris** (Kerbe für das Caput ulnae, bildet das distale Radioulnargelenk)."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "caput-radii-l",
+      "tuberositas-radii-l",
+      "processus-styloideus-radii-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-radius",
+    "doccheck-art-cubiti",
+    "doccheck-art-radioulnaris-proximalis",
+    "doccheck-art-radioulnaris-distalis",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "ulna-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Ulna",
+   "deutsch": "Elle",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Ellenbogengelenk (mit Humerus); Humeroulnargelenk (mit Humerus); proximales Radioulnargelenk (mit Radius); distales Radioulnargelenk (mit Radius)",
+    "Röhrenknochen des Unterarms, **kleinfingerseitig** (medial); parallel zum Radius. Das Adjektiv „ulnar“ = zur Elle hin.",
+    "**Incisura trochlearis** (halbmondförmig, zwischen Olecranon und Proc. coronoideus): Gelenk mit der Trochlea humeri. **Incisura radialis** (seitlich am Proc. coronoideus): nimmt den Radiuskopf auf."
+   ],
+   "mehr": [
+    "Klinik: Olecranonfraktur, Monteggia-Fraktur (Ulnaschaft + Luxation des Radiuskopfes), Ulnarisrinnensyndrom."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "olecranon",
+      "processus-coronoideus",
+      "tuberositas-ulnae",
+      "caput-ulnae",
+      "processus-styloideus-ulnae"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-ulna",
+    "doccheck-art-cubiti",
+    "doccheck-art-radioulnaris-proximalis",
+    "doccheck-art-radioulnaris-distalis",
+    "doccheck-radius"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "ulna-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Ulna",
+   "deutsch": "Elle",
+   "region": "Unterarm",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Ellenbogengelenk (mit Humerus); Humeroulnargelenk (mit Humerus); proximales Radioulnargelenk (mit Radius); distales Radioulnargelenk (mit Radius)",
+    "Röhrenknochen des Unterarms, **kleinfingerseitig** (medial); parallel zum Radius. Das Adjektiv „ulnar“ = zur Elle hin.",
+    "**Incisura trochlearis** (halbmondförmig, zwischen Olecranon und Proc. coronoideus): Gelenk mit der Trochlea humeri. **Incisura radialis** (seitlich am Proc. coronoideus): nimmt den Radiuskopf auf."
+   ],
+   "mehr": [
+    "Klinik: Olecranonfraktur, Monteggia-Fraktur (Ulnaschaft + Luxation des Radiuskopfes), Ulnarisrinnensyndrom."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "olecranon-l",
+      "processus-coronoideus-l",
+      "tuberositas-ulnae-l",
+      "caput-ulnae-l",
+      "processus-styloideus-ulnae-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-ulna",
+    "doccheck-art-cubiti",
+    "doccheck-art-radioulnaris-proximalis",
+    "doccheck-art-radioulnaris-distalis",
+    "doccheck-radius"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-scaphoideum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os scaphoideum",
+   "deutsch": "Kahnbein",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** proximales Handgelenk (mit Radius); distales Handgelenk (mit Os trapezium, Os trapezoideum, Os capitatum, Os hamatum)",
+    "Größter der proximalen Handwurzelknochen, am weitesten radial, bildet die **Hauptverbindung zum Radius**. Klinisch am wichtigsten: der **am häufigsten gebrochene** Handwurzelknochen.",
+    "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "tuberculum-ossis-scaphoidei"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-scaphoideum-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os scaphoideum",
+   "deutsch": "Kahnbein",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** proximales Handgelenk (mit Radius); distales Handgelenk (mit Os trapezium, Os trapezoideum, Os capitatum, Os hamatum)",
+    "Größter der proximalen Handwurzelknochen, am weitesten radial, bildet die **Hauptverbindung zum Radius**. Klinisch am wichtigsten: der **am häufigsten gebrochene** Handwurzelknochen.",
+    "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "tuberculum-ossis-scaphoidei-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-lunatum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os lunatum",
+   "deutsch": "Mondbein",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** proximales Handgelenk (mit Radius); distales Handgelenk (mit Os trapezium, Os trapezoideum, Os capitatum, Os hamatum)",
+    "halbmondförmig, in der Mitte der Handwurzel; Gelenk mit Radius (Art. radiocarpalis), distal mit Capitatum und Hamatum. Häufigste Erkrankung: **Lunatumnekrose** (Morbus Kienböck).",
+    "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-lunatum-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os lunatum",
+   "deutsch": "Mondbein",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** proximales Handgelenk (mit Radius); distales Handgelenk (mit Os trapezium, Os trapezoideum, Os capitatum, Os hamatum)",
+    "halbmondförmig, in der Mitte der Handwurzel; Gelenk mit Radius (Art. radiocarpalis), distal mit Capitatum und Hamatum. Häufigste Erkrankung: **Lunatumnekrose** (Morbus Kienböck).",
+    "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-triquetrum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os triquetrum",
+   "deutsch": "Dreiecksbein",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** proximales Handgelenk (mit Radius); distales Handgelenk (mit Os trapezium, Os trapezoideum, Os capitatum, Os hamatum)",
+    "dreieckig, ulnar gelegen; das Os pisiforme liegt ihm an.",
+    "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-triquetrum-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os triquetrum",
+   "deutsch": "Dreiecksbein",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** proximales Handgelenk (mit Radius); distales Handgelenk (mit Os trapezium, Os trapezoideum, Os capitatum, Os hamatum)",
+    "dreieckig, ulnar gelegen; das Os pisiforme liegt ihm an.",
+    "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-pisiforme-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os pisiforme",
+   "deutsch": "Erbsenbein",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "kleiner **Sesamknochen** in der **Sehne des M. flexor carpi ulnaris**, ulnar und volar vom Os triquetrum.",
+    "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-pisiforme-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os pisiforme",
+   "deutsch": "Erbsenbein",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "kleiner **Sesamknochen** in der **Sehne des M. flexor carpi ulnaris**, ulnar und volar vom Os triquetrum.",
+    "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-trapezium-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os trapezium",
+   "deutsch": "großes Vieleckbein",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** distales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum); Daumensattelgelenk (mit Os metacarpi I)",
+    "radial in der distalen Reihe; palmar das **Tuberculum ossis trapezii**; bildet mit dem Os metacarpi I das **Daumensattelgelenk**.",
+    "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis",
+    "doccheck-art-carpometacarpalis-pollicis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-trapezium-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os trapezium",
+   "deutsch": "großes Vieleckbein",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** distales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum); Daumensattelgelenk (mit Os metacarpi I)",
+    "radial in der distalen Reihe; palmar das **Tuberculum ossis trapezii**; bildet mit dem Os metacarpi I das **Daumensattelgelenk**.",
+    "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis",
+    "doccheck-art-carpometacarpalis-pollicis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-trapezoideum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os trapezoideum",
+   "deutsch": "kleines Vieleckbein",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** distales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum)",
+    "der **kleinste und unbeweglichste** Handwurzelknochen.",
+    "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-trapezoideum-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os trapezoideum",
+   "deutsch": "kleines Vieleckbein",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** distales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum)",
+    "der **kleinste und unbeweglichste** Handwurzelknochen.",
+    "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-capitatum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os capitatum",
+   "deutsch": "Kopfbein",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** distales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum)",
+    "in der Mitte der distalen Reihe; nach DC der **größte** Handwurzelknochen (das Scaphoid ist der zweitgrößte).",
+    "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-capitatum-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os capitatum",
+   "deutsch": "Kopfbein",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** distales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum)",
+    "in der Mitte der distalen Reihe; nach DC der **größte** Handwurzelknochen (das Scaphoid ist der zweitgrößte).",
+    "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-hamatum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os hamatum",
+   "deutsch": "Hakenbein",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** distales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum)",
+    "pyramidenförmig, distal Gelenk mit Os metacarpi IV und V.",
+    "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "hamulus-ossis-hamati"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-hamatum-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os hamatum",
+   "deutsch": "Hakenbein",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** distales Handgelenk (mit Os scaphoideum, Os lunatum, Os triquetrum)",
+    "pyramidenförmig, distal Gelenk mit Os metacarpi IV und V.",
+    "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "hamulus-ossis-hamati-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-handwurzelknochen",
+    "doccheck-art-radiocarpalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-1-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi I",
+   "deutsch": "Mittelhandknochen I",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Daumensattelgelenk (mit Os trapezium); Fingergrundgelenk I (mit Phalanx proximalis manus I)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-carpometacarpalis-pollicis",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC I",
+    "Os metacarpale I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-1-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi I",
+   "deutsch": "Mittelhandknochen I",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Daumensattelgelenk (mit Os trapezium); Fingergrundgelenk I (mit Phalanx proximalis manus I)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-carpometacarpalis-pollicis",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC I",
+    "Os metacarpale I"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi II",
+   "deutsch": "Mittelhandknochen II",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk II (mit Phalanx proximalis manus II)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC II",
+    "Os metacarpale II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-2-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi II",
+   "deutsch": "Mittelhandknochen II",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk II (mit Phalanx proximalis manus II)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC II",
+    "Os metacarpale II"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi III",
+   "deutsch": "Mittelhandknochen III",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk III (mit Phalanx proximalis manus III)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [
+    "Die Basis von Os metacarpi III trägt einen **Proc. styloideus** (Ansatz des M. extensor carpi radialis brevis) (WP)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC III",
+    "Os metacarpale III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-3-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi III",
+   "deutsch": "Mittelhandknochen III",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk III (mit Phalanx proximalis manus III)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [
+    "Die Basis von Os metacarpi III trägt einen **Proc. styloideus** (Ansatz des M. extensor carpi radialis brevis) (WP)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC III",
+    "Os metacarpale III"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi IV",
+   "deutsch": "Mittelhandknochen IV",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk IV (mit Phalanx proximalis manus IV)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC IV",
+    "Os metacarpale IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-4-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi IV",
+   "deutsch": "Mittelhandknochen IV",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk IV (mit Phalanx proximalis manus IV)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC IV",
+    "Os metacarpale IV"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi V",
+   "deutsch": "Mittelhandknochen V",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk V (mit Phalanx proximalis manus V)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC V",
+    "Os metacarpale V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "os-metacarpi-5-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os metacarpi V",
+   "deutsch": "Mittelhandknochen V",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk V (mit Phalanx proximalis manus V)",
+    "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+    "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-metacarpale",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [
+    "MC V",
+    "Os metacarpale V"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-1-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus I",
+   "deutsch": "Fingergrundglied I",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk I (mit Os metacarpi I)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-1-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus I",
+   "deutsch": "Fingergrundglied I",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk I (mit Os metacarpi I)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus II",
+   "deutsch": "Fingergrundglied II",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk II (mit Os metacarpi II); Mittelgelenk II (mit Phalanx media manus II)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-art-interphalangealis-proximalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-2-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus II",
+   "deutsch": "Fingergrundglied II",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk II (mit Os metacarpi II); Mittelgelenk II (mit Phalanx media manus II)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-art-interphalangealis-proximalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus III",
+   "deutsch": "Fingergrundglied III",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk III (mit Os metacarpi III); Mittelgelenk III (mit Phalanx media manus III)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-art-interphalangealis-proximalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-3-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus III",
+   "deutsch": "Fingergrundglied III",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk III (mit Os metacarpi III); Mittelgelenk III (mit Phalanx media manus III)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-art-interphalangealis-proximalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus IV",
+   "deutsch": "Fingergrundglied IV",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk IV (mit Os metacarpi IV); Mittelgelenk IV (mit Phalanx media manus IV)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-art-interphalangealis-proximalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-4-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus IV",
+   "deutsch": "Fingergrundglied IV",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk IV (mit Os metacarpi IV); Mittelgelenk IV (mit Phalanx media manus IV)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-art-interphalangealis-proximalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus V",
+   "deutsch": "Fingergrundglied V",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk V (mit Os metacarpi V); Mittelgelenk V (mit Phalanx media manus V)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-art-interphalangealis-proximalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-proximalis-manus-5-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx proximalis manus V",
+   "deutsch": "Fingergrundglied V",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingergrundgelenk V (mit Os metacarpi V); Mittelgelenk V (mit Phalanx media manus V)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-metacarpophalangealis",
+    "doccheck-art-interphalangealis-proximalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-manus-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media manus II",
+   "deutsch": "Fingermittelglied II",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Mittelgelenk II (mit Phalanx proximalis manus II); Fingerendgelenk II (mit Phalanx distalis manus II)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-manus-2-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media manus II",
+   "deutsch": "Fingermittelglied II",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Mittelgelenk II (mit Phalanx proximalis manus II); Fingerendgelenk II (mit Phalanx distalis manus II)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-manus-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media manus III",
+   "deutsch": "Fingermittelglied III",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Mittelgelenk III (mit Phalanx proximalis manus III); Fingerendgelenk III (mit Phalanx distalis manus III)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-manus-3-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media manus III",
+   "deutsch": "Fingermittelglied III",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Mittelgelenk III (mit Phalanx proximalis manus III); Fingerendgelenk III (mit Phalanx distalis manus III)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-manus-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media manus IV",
+   "deutsch": "Fingermittelglied IV",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Mittelgelenk IV (mit Phalanx proximalis manus IV); Fingerendgelenk IV (mit Phalanx distalis manus IV)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-manus-4-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media manus IV",
+   "deutsch": "Fingermittelglied IV",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Mittelgelenk IV (mit Phalanx proximalis manus IV); Fingerendgelenk IV (mit Phalanx distalis manus IV)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-manus-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media manus V",
+   "deutsch": "Fingermittelglied V",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Mittelgelenk V (mit Phalanx proximalis manus V); Fingerendgelenk V (mit Phalanx distalis manus V)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-media-manus-5-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx media manus V",
+   "deutsch": "Fingermittelglied V",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Mittelgelenk V (mit Phalanx proximalis manus V); Fingerendgelenk V (mit Phalanx distalis manus V)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-art-interphalangealis-proximalis",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-1-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus I",
+   "deutsch": "Fingerendglied I",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-1-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus I",
+   "deutsch": "Fingerendglied I",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus II",
+   "deutsch": "Fingerendglied II",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingerendgelenk II (mit Phalanx media manus II)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-2-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus II",
+   "deutsch": "Fingerendglied II",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingerendgelenk II (mit Phalanx media manus II)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus III",
+   "deutsch": "Fingerendglied III",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingerendgelenk III (mit Phalanx media manus III)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-3-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus III",
+   "deutsch": "Fingerendglied III",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingerendgelenk III (mit Phalanx media manus III)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus IV",
+   "deutsch": "Fingerendglied IV",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingerendgelenk IV (mit Phalanx media manus IV)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-4-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus IV",
+   "deutsch": "Fingerendglied IV",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingerendgelenk IV (mit Phalanx media manus IV)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus V",
+   "deutsch": "Fingerendglied V",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Fingerendgelenk V (mit Phalanx media manus V)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "phalanx-distalis-manus-5-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Phalanx distalis manus V",
+   "deutsch": "Fingerendglied V",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Fingerendgelenk V (mit Phalanx media manus V)",
+    "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+    "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-fingergelenk",
+    "doccheck-fingerendgelenk"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-c1",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Atlas",
+   "deutsch": "erster Halswirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** unteres Kopfgelenk (mit Axis)",
+    "Spitzname **„Nicker“**. **Ringförmig**, hat **keinen Wirbelkörper** und **keinen Proc. spinosus**.",
+    "**Massae laterales** mit **Arcus anterior** und **Arcus posterior**; statt Dornfortsatz ein kleiner Höcker, das **Tuberculum posterius** (vorn: Tuberculum anterius)."
+   ],
+   "mehr": [
+    "**Fovea dentis** (Rückseite des Arcus anterior): Gelenkfläche für den Dens axis. Das Lig. transversum atlantis teilt das Foramen vertebrale: vorn der Dens, hinten das Rückenmark."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-atlas",
+    "doccheck-art-atlantoaxialis"
+   ],
+   "suchbegriffe": [
+    "C1",
+    "Atlas (C1)"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-c2",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Axis",
+   "deutsch": "zweiter Halswirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** unteres Kopfgelenk (mit Atlas); Zwischenwirbelverbindung (mit Vertebra cervicalis III)",
+    "Spitzname **„Dreher“**. Wirbelkörper groß und massiv.",
+    "**Dens axis** (Axiszahn, auch Proc. odontoideus): zapfenförmiger Fortsatz, senkrecht nach oben. Vorn eine Gelenkfläche zum Arcus anterior des Atlas (Fovea dentis). Am Dens: Lig. apicis dentis (Spitze) und Ligg. alaria (zum Os occipitale)."
+   ],
+   "mehr": [
+    "Klinik: **Densfraktur** („Genickbruch“); reißen Lig. transversum atlantis und Lig. apicis dentis, kann der Dens die Medulla oblongata verletzen."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "dens-axis"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-axis",
+    "doccheck-art-atlantoaxialis",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "C2",
+    "Axis (C2)"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-c3",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra cervicalis III",
+   "deutsch": "3. Halswirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Axis, Vertebra cervicalis IV)",
+    "**Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales",
+    "**Proc. spinosus an der Spitze gespalten** (C2–C6)"
+   ],
+   "mehr": [
+    "großes, **dreieckiges Foramen vertebrale**"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-hws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "C3"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-c4",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra cervicalis IV",
+   "deutsch": "4. Halswirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra cervicalis III, Vertebra cervicalis V)",
+    "**Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales",
+    "**Proc. spinosus an der Spitze gespalten** (C2–C6)"
+   ],
+   "mehr": [
+    "großes, **dreieckiges Foramen vertebrale**"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-hws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "C4"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-c5",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra cervicalis V",
+   "deutsch": "5. Halswirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra cervicalis IV, Vertebra cervicalis VI)",
+    "**Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales",
+    "**Proc. spinosus an der Spitze gespalten** (C2–C6)"
+   ],
+   "mehr": [
+    "großes, **dreieckiges Foramen vertebrale**"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-hws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "C5"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-c6",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra cervicalis VI",
+   "deutsch": "6. Halswirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra cervicalis V, Vertebra cervicalis VII)",
+    "**Foramina transversaria** in den Querfortsätzen (C1–C6) für A. und Vv. vertebrales",
+    "**Proc. spinosus an der Spitze gespalten** (C2–C6)"
+   ],
+   "mehr": [
+    "großes, **dreieckiges Foramen vertebrale**"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-hws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "C6"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-c7",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra cervicalis VII",
+   "deutsch": "7. Halswirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra cervicalis VI, Vertebra thoracica I)",
+    "**langer Proc. spinosus**, der im Nacken meist gut **tastbar** ist und **nicht gespalten** ist (endet in einem rundlichen Tuberkel)",
+    "kleinere Foramina transversaria; die **A. vertebralis zieht nicht hindurch**, nur Venen"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "vertebra-prominens"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-vertebra-prominens",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk"
+   ],
+   "suchbegriffe": [
+    "C7",
+    "Vertebra prominens"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th1",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica I",
+   "deutsch": "1. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra cervicalis VII, Vertebra thoracica II); Rippenwirbelgelenk I (mit Costa I rechts, Costa I links); Rippenwirbelgelenk II (mit Costa II rechts, Costa II links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th1"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th2",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica II",
+   "deutsch": "2. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica I, Vertebra thoracica III); Rippenwirbelgelenk II (mit Costa II rechts, Costa II links); Rippenwirbelgelenk III (mit Costa III rechts, Costa III links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th2"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th3",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica III",
+   "deutsch": "3. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica II, Vertebra thoracica IV); Rippenwirbelgelenk III (mit Costa III rechts, Costa III links); Rippenwirbelgelenk IV (mit Costa IV rechts, Costa IV links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th3"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th4",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica IV",
+   "deutsch": "4. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica III, Vertebra thoracica V); Rippenwirbelgelenk IV (mit Costa IV rechts, Costa IV links); Rippenwirbelgelenk V (mit Costa V rechts, Costa V links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th4"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th5",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica V",
+   "deutsch": "5. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica IV, Vertebra thoracica VI); Rippenwirbelgelenk V (mit Costa V rechts, Costa V links); Rippenwirbelgelenk VI (mit Costa VI rechts, Costa VI links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th5"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th6",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica VI",
+   "deutsch": "6. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica V, Vertebra thoracica VII); Rippenwirbelgelenk VI (mit Costa VI rechts, Costa VI links); Rippenwirbelgelenk VII (mit Costa VII rechts, Costa VII links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th6"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th7",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica VII",
+   "deutsch": "7. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica VI, Vertebra thoracica VIII); Rippenwirbelgelenk VII (mit Costa VII rechts, Costa VII links); Rippenwirbelgelenk VIII (mit Costa VIII rechts, Costa VIII links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th7"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th8",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica VIII",
+   "deutsch": "8. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica VII, Vertebra thoracica IX); Rippenwirbelgelenk VIII (mit Costa VIII rechts, Costa VIII links); Rippenwirbelgelenk IX (mit Costa IX rechts, Costa IX links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th8"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th9",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica IX",
+   "deutsch": "9. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica VIII, Vertebra thoracica X); Rippenwirbelgelenk IX (mit Costa IX rechts, Costa IX links); Rippenwirbelgelenk X (mit Costa X rechts, Costa X links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th9"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th10",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica X",
+   "deutsch": "10. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica IX, Vertebra thoracica XI); Rippenwirbelgelenk X (mit Costa X rechts, Costa X links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "am Querfortsatz **Fovea costalis processus transversi** (Th1 bis Th10) für das Rippenhöckerchen; an Th11 und Th12 nicht ausgeprägt"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th10"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-th11",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vertebra thoracica XI",
+   "deutsch": "11. Brustwirbel",
+   "region": "Wirbelsäule",
+   "kern": [
+    "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra thoracica X, Vertebra thoracica XII); Rippenwirbelgelenk XI (mit Costa XI rechts, Costa XI links)",
+    "12 Brustwirbel, bilden die **Brustkyphose**; Foramen vertebrale nahezu rund; **Procc. spinosi** gut zu sehen und zu tasten.",
+    "**Rippe 1, 11, 12** haben nur ein Gelenk mit dem Körper des gleichzahligen Wirbels"
+   ],
+   "mehr": [
+    "Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-bws",
+    "doccheck-bandscheibe",
+    "doccheck-zwischenwirbelgelenk",
+    "doccheck-art-costovertebralis"
+   ],
+   "suchbegriffe": [
+    "Th11"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "manubrium-sterni",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Manubrium sterni",
+   "deutsch": "Handgriff des Brustbeins",
+   "region": "Brustkorb",
+   "kern": [
+    "**Gelenke:** Sternoklavikulargelenk (mit Clavicula rechts, Clavicula links); Brustbein-Rippen-Gelenk II (mit Costa II rechts, Costa II links)",
+    "**Manubrium sterni** (Handgriff): breitester Teil.",
+    "Rippenansatz: Manubrium mit Rippe 1 und oberem Teil der Rippe 2; am Corpus **Incisurae costales** für die Rippen 3–7 (DC: 3–6 und je zur Hälfte 2 und 7)."
+   ],
+   "mehr": [
+    "Verbindungen zwischen den Abschnitten: **Symphysis manubriosternalis** und **Symphysis xiphosternalis** (Knorpelbrücken)."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "incisura-jugularis",
+      "angulus-sterni"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-sternum",
+    "doccheck-art-sternoclavicularis",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [
+    "Sternum",
+    "Brustbein"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "corpus-sterni",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Corpus sterni",
+   "deutsch": "Körper des Brustbeins",
+   "region": "Brustkorb",
+   "kern": [
+    "**Gelenke:** Brustbein-Rippen-Gelenk II (mit Costa II rechts, Costa II links); Brustbein-Rippen-Gelenk III (mit Costa III rechts, Costa III links); Brustbein-Rippen-Gelenk IV (mit Costa IV rechts, Costa IV links); Brustbein-Rippen-Gelenk V (mit Costa V rechts, Costa V links); Brustbein-Rippen-Gelenk VI (mit Costa VI rechts, Costa VI links); Brustbein-Rippen-Gelenk VII (mit Costa VII rechts, Costa VII links)",
+    "**Corpus sterni** (Körper): längster Teil.",
+    "Rippenansatz: Manubrium mit Rippe 1 und oberem Teil der Rippe 2; am Corpus **Incisurae costales** für die Rippen 3–7 (DC: 3–6 und je zur Hälfte 2 und 7)."
+   ],
+   "mehr": [
+    "Verbindungen zwischen den Abschnitten: **Symphysis manubriosternalis** und **Symphysis xiphosternalis** (Knorpelbrücken)."
+   ],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "angulus-sterni"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-sternum",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [
+    "Sternum",
+    "Brustbein"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "processus-xiphoideus",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Proc. xiphoideus",
+   "deutsch": "Schwertfortsatz",
+   "region": "Brustkorb",
+   "kern": [
+    "**Proc. xiphoideus**: schwertförmig, knorpelig vorgebildet, beim Erwachsenen (> 40 Jahre) meist verknöchert. Ursprung von Diaphragma und M. rectus abdominis. Bei der Herzdruckmassage **oberhalb** des Schwertfortsatzes drücken (er kann abbrechen).",
+    "Verbindungen zwischen den Abschnitten: **Symphysis manubriosternalis** und **Symphysis xiphosternalis** (Knorpelbrücken)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-sternum"
+   ],
+   "suchbegriffe": [
+    "Sternum",
+    "Brustbein",
+    "Xiphoid"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "costa-1-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa I",
+   "deutsch": "1. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk I (mit Vertebra thoracica I)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [
+    "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-1-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa I",
+   "deutsch": "1. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk I (mit Vertebra thoracica I)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [
+    "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-2-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa II",
+   "deutsch": "2. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk II (mit Vertebra thoracica I, Vertebra thoracica II); Brustbein-Rippen-Gelenk II (mit Manubrium sterni, Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-2-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa II",
+   "deutsch": "2. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk II (mit Vertebra thoracica I, Vertebra thoracica II); Brustbein-Rippen-Gelenk II (mit Manubrium sterni, Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-3-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa III",
+   "deutsch": "3. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk III (mit Vertebra thoracica II, Vertebra thoracica III); Brustbein-Rippen-Gelenk III (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-3-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa III",
+   "deutsch": "3. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk III (mit Vertebra thoracica II, Vertebra thoracica III); Brustbein-Rippen-Gelenk III (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-4-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa IV",
+   "deutsch": "4. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk IV (mit Vertebra thoracica III, Vertebra thoracica IV); Brustbein-Rippen-Gelenk IV (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-4-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa IV",
+   "deutsch": "4. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk IV (mit Vertebra thoracica III, Vertebra thoracica IV); Brustbein-Rippen-Gelenk IV (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-5-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa V",
+   "deutsch": "5. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk V (mit Vertebra thoracica IV, Vertebra thoracica V); Brustbein-Rippen-Gelenk V (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-5-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa V",
+   "deutsch": "5. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk V (mit Vertebra thoracica IV, Vertebra thoracica V); Brustbein-Rippen-Gelenk V (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-6-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa VI",
+   "deutsch": "6. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk VI (mit Vertebra thoracica V, Vertebra thoracica VI); Brustbein-Rippen-Gelenk VI (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-6-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa VI",
+   "deutsch": "6. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk VI (mit Vertebra thoracica V, Vertebra thoracica VI); Brustbein-Rippen-Gelenk VI (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-7-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa VII",
+   "deutsch": "7. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk VII (mit Vertebra thoracica VI, Vertebra thoracica VII); Brustbein-Rippen-Gelenk VII (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-7-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa VII",
+   "deutsch": "7. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk VII (mit Vertebra thoracica VI, Vertebra thoracica VII); Brustbein-Rippen-Gelenk VII (mit Corpus sterni)",
+    "**Costae verae** (echte, 1–7): erreichen über den Rippenknorpel direkt das Sternum.",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws",
+    "doccheck-art-sternocostalis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-8-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa VIII",
+   "deutsch": "8. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk VIII (mit Vertebra thoracica VII, Vertebra thoracica VIII)",
+    "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-8-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa VIII",
+   "deutsch": "8. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk VIII (mit Vertebra thoracica VII, Vertebra thoracica VIII)",
+    "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-9-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa IX",
+   "deutsch": "9. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk IX (mit Vertebra thoracica VIII, Vertebra thoracica IX)",
+    "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-9-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa IX",
+   "deutsch": "9. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk IX (mit Vertebra thoracica VIII, Vertebra thoracica IX)",
+    "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-10-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa X",
+   "deutsch": "10. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk X (mit Vertebra thoracica IX, Vertebra thoracica X)",
+    "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-10-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa X",
+   "deutsch": "10. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk X (mit Vertebra thoracica IX, Vertebra thoracica X)",
+    "Merkbar für beide Zählungen: **1–7 echt, 8–10 am Rippenbogen befestigt, 11–12 frei.**",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-11-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa XI",
+   "deutsch": "11. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk XI (mit Vertebra thoracica XI)",
+    "**Costae fluctuantes** (freie, 11–12): enden frei in der Bauchwand (Fleischrippen).",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [
+    "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-11-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa XI",
+   "deutsch": "11. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk XI (mit Vertebra thoracica XI)",
+    "**Costae fluctuantes** (freie, 11–12): enden frei in der Bauchwand (Fleischrippen).",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [
+    "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-12-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa XII",
+   "deutsch": "12. Rippe",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk XII (mit Vertebra thoracica XII)",
+    "**Costae fluctuantes** (freie, 11–12): enden frei in der Bauchwand (Fleischrippen).",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [
+    "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "costa-12-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Costa XII",
+   "deutsch": "12. Rippe",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Gelenke:** Rippenwirbelgelenk XII (mit Vertebra thoracica XII)",
+    "**Costae fluctuantes** (freie, 11–12): enden frei in der Bauchwand (Fleischrippen).",
+    "Abschnitte: **Caput costae** (Rippenkopf, Gelenkfläche zweigeteilt, berührt zwei Wirbel), **Collum costae** (Hals), **Corpus costae** (Körper)."
+   ],
+   "mehr": [
+    "Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-costa",
+    "doccheck-art-costovertebralis",
+    "doccheck-bws"
+   ],
+   "suchbegriffe": [],
    "im_skript": true
   },
   {
@@ -10280,6 +15207,2741 @@
      "abductor-digiti-minimi-l"
     ]
    }
+  },
+  {
+   "id": "extremitas-sternalis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Extremitas sternalis",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "clavicula-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.02916,
+     1.41482,
+     0.04156
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Clavicula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extremitas-sternalis-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Extremitas sternalis",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "clavicula-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.02916,
+     1.41482,
+     0.04156
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Clavicula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extremitas-acromialis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Extremitas acromialis",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "clavicula-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.14287,
+     1.42268,
+     -0.0421
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Clavicula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extremitas-acromialis-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Extremitas acromialis",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "clavicula-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.14287,
+     1.42268,
+     -0.0421
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Clavicula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "acromion",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Acromion",
+   "deutsch": "Schulterhöhe",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.1617,
+     1.41496,
+     -0.04733
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "acromion-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Acromion",
+   "deutsch": "Schulterhöhe",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.1617,
+     1.41496,
+     -0.04733
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "spina-scapulae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Spina scapulae",
+   "deutsch": "Schultergräte",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.11312,
+     1.38773,
+     -0.09203
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "spina-scapulae-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Spina scapulae",
+   "deutsch": "Schultergräte",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.11312,
+     1.38773,
+     -0.09203
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "processus-coracoideus",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Proc. coracoideus",
+   "deutsch": "Rabenschnabelfortsatz",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.13847,
+     1.39068,
+     0.00042
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "processus-coracoideus-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Proc. coracoideus",
+   "deutsch": "Rabenschnabelfortsatz",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.13847,
+     1.39068,
+     0.00042
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "cavitas-glenoidalis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Cavitas glenoidalis",
+   "deutsch": "Gelenkpfanne des Schulterblatts",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.14545,
+     1.37463,
+     -0.03662
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "cavitas-glenoidalis-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Cavitas glenoidalis",
+   "deutsch": "Gelenkpfanne des Schulterblatts",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.14545,
+     1.37463,
+     -0.03662
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-scapula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-supraglenoidale",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum supraglenoidale",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.14359,
+     1.39525,
+     -0.03059
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-supraglenoidale-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum supraglenoidale",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.14359,
+     1.39525,
+     -0.03059
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-infraglenoidale",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum infraglenoidale",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.15535,
+     1.36346,
+     -0.04362
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-infraglenoidale-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum infraglenoidale",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.15535,
+     1.36346,
+     -0.04362
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "margo-medialis-scapulae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Margo medialis scapulae",
+   "deutsch": "Innenrand",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.06256,
+     1.32864,
+     -0.10665
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schulterblatt"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "margo-medialis-scapulae-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Margo medialis scapulae",
+   "deutsch": "Innenrand",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.06256,
+     1.32864,
+     -0.10665
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schulterblatt"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "margo-lateralis-scapulae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Margo lateralis scapulae",
+   "deutsch": "seitlicher Rand",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.1304,
+     1.32677,
+     -0.06434
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schulterblatt"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "margo-lateralis-scapulae-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Margo lateralis scapulae",
+   "deutsch": "seitlicher Rand",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.1304,
+     1.32677,
+     -0.06434
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schulterblatt"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "angulus-superior-scapulae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Angulus superior scapulae",
+   "deutsch": "oberer Schulterblattwinkel",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.08253,
+     1.4097,
+     -0.0765
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schulterblatt"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "angulus-superior-scapulae-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Angulus superior scapulae",
+   "deutsch": "oberer Schulterblattwinkel",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.08253,
+     1.4097,
+     -0.0765
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schulterblatt"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "angulus-inferior-scapulae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Angulus inferior scapulae",
+   "deutsch": "unterer Schulterblattwinkel",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.09392,
+     1.25429,
+     -0.10095
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schulterblatt"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "angulus-inferior-scapulae-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Angulus inferior scapulae",
+   "deutsch": "unterer Schulterblattwinkel",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.09392,
+     1.25429,
+     -0.10095
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-schulterblatt"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-supraspinata",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa supraspinata",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.10459,
+     1.38081,
+     -0.07183
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-supraspinata-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa supraspinata",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.10459,
+     1.38081,
+     -0.07183
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-infraspinata",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa infraspinata",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.09662,
+     1.33021,
+     -0.09206
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-infraspinata-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa infraspinata",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.09662,
+     1.33021,
+     -0.09206
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-subscapularis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa subscapularis",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "rechts",
+   "knochen": [
+    "scapula-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.09524,
+     1.33708,
+     -0.08766
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-subscapularis-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa subscapularis",
+   "deutsch": "",
+   "region": "Schultergürtel",
+   "seite": "links",
+   "knochen": [
+    "scapula-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.09524,
+     1.33708,
+     -0.08766
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Scapula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "caput-humeri",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput humeri",
+   "deutsch": "Oberarmkopf",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.17098,
+     1.40105,
+     -0.01567
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-humerus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "caput-humeri-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput humeri",
+   "deutsch": "Oberarmkopf",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.17098,
+     1.40105,
+     -0.01567
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-humerus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "collum-anatomicum",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Collum anatomicum",
+   "deutsch": "Hals des Oberarmknochens",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.15134,
+     1.37025,
+     -0.02059
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberarmknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "collum-anatomicum-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Collum anatomicum",
+   "deutsch": "Hals des Oberarmknochens",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.15134,
+     1.37024,
+     -0.02059
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberarmknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "collum-chirurgicum",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Collum chirurgicum",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.16725,
+     1.35339,
+     -0.02156
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "collum-chirurgicum-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Collum chirurgicum",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.16725,
+     1.35339,
+     -0.02156
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-majus",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum majus",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.1924,
+     1.39781,
+     -0.02496
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-majus-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum majus",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.1924,
+     1.39781,
+     -0.02496
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-minus",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum minus",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.16708,
+     1.3846,
+     -0.00352
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-minus-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum minus",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.16708,
+     1.3846,
+     -0.00352
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "sulcus-intertubercularis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Sulcus intertubercularis",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.18195,
+     1.38318,
+     -0.01174
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "sulcus-intertubercularis-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Sulcus intertubercularis",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.18195,
+     1.38318,
+     -0.01174
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "crista-tuberculi-majoris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Crista tuberculi majoris",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.18678,
+     1.3713,
+     -0.01358
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "crista-tuberculi-majoris-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Crista tuberculi majoris",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.18678,
+     1.3713,
+     -0.01358
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "crista-tuberculi-minoris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Crista tuberculi minoris",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.17732,
+     1.36417,
+     -0.0114
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "crista-tuberculi-minoris-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Crista tuberculi minoris",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.17732,
+     1.36417,
+     -0.0114
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-deltoidea",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas deltoidea",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.20794,
+     1.28653,
+     -0.034
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-deltoidea-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas deltoidea",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.20794,
+     1.28653,
+     -0.034
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "epicondylus-medialis-humeri",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Epicondylus medialis humeri",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.18406,
+     1.10976,
+     -0.03612
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "epicondylus-medialis-humeri-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Epicondylus medialis humeri",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.18406,
+     1.10976,
+     -0.03612
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "epicondylus-lateralis-humeri",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Epicondylus lateralis humeri",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.2486,
+     1.11291,
+     -0.04384
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "epicondylus-lateralis-humeri-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Epicondylus lateralis humeri",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.2486,
+     1.11291,
+     -0.04384
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "sulcus-nervi-ulnaris",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Sulcus nervi ulnaris",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.20242,
+     1.09598,
+     -0.03775
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "sulcus-nervi-ulnaris-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Sulcus nervi ulnaris",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.20242,
+     1.09598,
+     -0.03775
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "capitulum-humeri",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Capitulum humeri",
+   "deutsch": "Köpfchen des Oberarms",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.24011,
+     1.10439,
+     -0.02699
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-radius"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "capitulum-humeri-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Capitulum humeri",
+   "deutsch": "Köpfchen des Oberarms",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.24011,
+     1.10439,
+     -0.02699
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-radius"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "trochlea-humeri",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Trochlea humeri",
+   "deutsch": "Gelenkrolle",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.21688,
+     1.09869,
+     -0.02679
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberarmknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "trochlea-humeri-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Trochlea humeri",
+   "deutsch": "Gelenkrolle",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.21688,
+     1.09869,
+     -0.02679
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-oberarmknochen"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-olecrani",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa olecrani",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "rechts",
+   "knochen": [
+    "humerus-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.21698,
+     1.11179,
+     -0.03963
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "fossa-olecrani-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa olecrani",
+   "deutsch": "",
+   "region": "Oberarm",
+   "seite": "links",
+   "knochen": [
+    "humerus-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.21698,
+     1.11179,
+     -0.03962
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Humerus"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "caput-radii",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput radii",
+   "deutsch": "Speichenkopf",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "knochen": [
+    "radius-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.2291,
+     1.08262,
+     -0.0315
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Radius"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-radius"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "caput-radii-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput radii",
+   "deutsch": "Speichenkopf",
+   "region": "Unterarm",
+   "seite": "links",
+   "knochen": [
+    "radius-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.2291,
+     1.08262,
+     -0.0315
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Radius"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-radius"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-radii",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas radii",
+   "deutsch": "",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "knochen": [
+    "radius-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.24319,
+     1.06171,
+     -0.0123
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Radius"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-radii-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas radii",
+   "deutsch": "",
+   "region": "Unterarm",
+   "seite": "links",
+   "knochen": [
+    "radius-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.24319,
+     1.06171,
+     -0.0123
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Radius"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "processus-styloideus-radii",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Proc. styloideus radii",
+   "deutsch": "Griffelfortsatz der Speiche",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "knochen": [
+    "radius-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.28571,
+     0.85646,
+     0.0171
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Radius"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-radius"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "processus-styloideus-radii-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Proc. styloideus radii",
+   "deutsch": "Griffelfortsatz der Speiche",
+   "region": "Unterarm",
+   "seite": "links",
+   "knochen": [
+    "radius-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.28571,
+     0.85646,
+     0.0171
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Radius"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-radius"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "olecranon",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Olecranon",
+   "deutsch": "Ellenbogenhöcker",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "knochen": [
+    "ulna-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.21471,
+     1.10507,
+     -0.05518
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-ulna"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "olecranon-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Olecranon",
+   "deutsch": "Ellenbogenhöcker",
+   "region": "Unterarm",
+   "seite": "links",
+   "knochen": [
+    "ulna-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.21471,
+     1.10507,
+     -0.05518
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-ulna"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "processus-coronoideus",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Proc. coronoideus",
+   "deutsch": "",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "knochen": [
+    "ulna-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.21927,
+     1.09201,
+     -0.02297
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "processus-coronoideus-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Proc. coronoideus",
+   "deutsch": "",
+   "region": "Unterarm",
+   "seite": "links",
+   "knochen": [
+    "ulna-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.21927,
+     1.09201,
+     -0.02297
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-ulnae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas ulnae",
+   "deutsch": "",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "knochen": [
+    "ulna-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.22326,
+     1.06435,
+     -0.02992
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberositas-ulnae-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberositas ulnae",
+   "deutsch": "",
+   "region": "Unterarm",
+   "seite": "links",
+   "knochen": [
+    "ulna-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.22326,
+     1.06435,
+     -0.02992
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "caput-ulnae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput ulnae",
+   "deutsch": "Ellenkopf",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "knochen": [
+    "ulna-r"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     -0.23916,
+     0.87057,
+     0.01304
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-ulna"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "caput-ulnae-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Caput ulnae",
+   "deutsch": "Ellenkopf",
+   "region": "Unterarm",
+   "seite": "links",
+   "knochen": [
+    "ulna-l"
+   ],
+   "form": "flaeche",
+   "anker": [
+    [
+     0.23916,
+     0.87057,
+     0.01304
+    ]
+   ],
+   "radius": 0.025,
+   "kern": [
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-ulna"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "processus-styloideus-ulnae",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Proc. styloideus ulnae",
+   "deutsch": "Griffelfortsatz der Elle",
+   "region": "Unterarm",
+   "seite": "rechts",
+   "knochen": [
+    "ulna-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.24356,
+     0.85598,
+     0.01167
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-ulna"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "processus-styloideus-ulnae-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Proc. styloideus ulnae",
+   "deutsch": "Griffelfortsatz der Elle",
+   "region": "Unterarm",
+   "seite": "links",
+   "knochen": [
+    "ulna-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.24356,
+     0.85599,
+     0.01167
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Ulna"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-ulna"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-ossis-scaphoidei",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum ossis scaphoidei",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "knochen": [
+    "os-scaphoideum-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.27443,
+     0.85238,
+     0.02461
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os scaphoideum"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "tuberculum-ossis-scaphoidei-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Tuberculum ossis scaphoidei",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "knochen": [
+    "os-scaphoideum-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.27443,
+     0.85238,
+     0.02461
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os scaphoideum"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "hamulus-ossis-hamati",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Hamulus ossis hamati",
+   "deutsch": "Hakenfortsatz",
+   "region": "Hand",
+   "seite": "rechts",
+   "knochen": [
+    "os-hamatum-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.25298,
+     0.84024,
+     0.03304
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os hamatum"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-hamatum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "hamulus-ossis-hamati-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Hamulus ossis hamati",
+   "deutsch": "Hakenfortsatz",
+   "region": "Hand",
+   "seite": "links",
+   "knochen": [
+    "os-hamatum-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.25298,
+     0.84024,
+     0.03304
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Os hamatum"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-os-hamatum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "dens-axis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Dens axis",
+   "deutsch": "Axiszahn",
+   "region": "Wirbelsäule",
+   "knochen": [
+    "vertebra-c2"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.00027,
+     1.54822,
+     -0.00417
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Axis"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-halswirbel"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "vertebra-prominens",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Vertebra prominens",
+   "deutsch": "7. Halswirbel",
+   "region": "Wirbelsäule",
+   "knochen": [
+    "vertebra-c7"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.0,
+     1.44336,
+     -0.07723
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Knochen:** Vertebra cervicalis VII"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "doccheck-vertebra-prominens"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "incisura-jugularis",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Incisura jugularis",
+   "deutsch": "Drosselgrube",
+   "region": "Brustkorb",
+   "knochen": [
+    "manubrium-sterni"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.00015,
+     1.39946,
+     0.04392
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Manubrium sterni"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-brustbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "angulus-sterni",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Angulus sterni",
+   "deutsch": "Brustbeinwinkel",
+   "region": "Brustkorb",
+   "knochen": [
+    "manubrium-sterni",
+    "corpus-sterni"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.0,
+     1.35784,
+     0.08404
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Tastbar:** ja",
+    "**Knochen:** Manubrium sterni, Corpus sterni"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "zusammenfassung",
+    "wikipedia-brustkorb"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
   },
   {
    "id": "psoas-major-r",
