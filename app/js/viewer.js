@@ -171,21 +171,25 @@ class Viewer {
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.AgXToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.05;
     container.append(renderer.domElement);
     this.#baueSchild();
 
-    // Licht: Himmel und Boden, dazu Haupt- und Gegenlicht, die mit der Kamera mitgehen.
-    this.szene.add(new THREE.HemisphereLight(0xfff6ea, 0x4f4840, 1.2));
+    // Licht wie in einer Vitrine: warmes Hauptlicht von oben vorn, kühles Kantenlicht von hinten, dunkler Boden;
+    // alle gehen mit der Kamera mit, das Präparat ist also von jeder Seite gleich gut ausgeleuchtet.
+    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.95));
     const ziel = new THREE.Object3D();
     ziel.position.set(0, 0, -1);
-    const haupt = new THREE.DirectionalLight(0xfffaf2, 2.4);
-    haupt.position.set(1.2, 1.5, 1.2);
+    const haupt = new THREE.DirectionalLight(0xfff0dc, 2.7);
+    haupt.position.set(1.1, 1.7, 1.3);
     haupt.target = ziel;
-    const gegen = new THREE.DirectionalLight(0xe4ecff, 1.1);
-    gegen.position.set(-1.2, 0.8, -2.5);
-    gegen.target = ziel;
-    this.kamera.add(ziel, haupt, gegen);
+    const fuell = new THREE.DirectionalLight(0xdfe6f0, 0.55);
+    fuell.position.set(-1.4, -0.2, 0.8);
+    fuell.target = ziel;
+    const kante = new THREE.DirectionalLight(0xa9d2ff, 2.1);
+    kante.position.set(-0.9, 1.0, -2.4);
+    kante.target = ziel;
+    this.kamera.add(ziel, haupt, fuell, kante);
     this.szene.add(this.kamera);
 
     // Ebenen: je eine Gruppe; die Knochen sind von Anfang an da, die übrigen kommen mit ladeEbene.
@@ -195,6 +199,8 @@ class Viewer {
     this.szene.add(modell);
     this.szene.updateMatrixWorld(true);
     this.box = new THREE.Box3().setFromObject(modell);
+    this.schatten = kontaktSchatten(this.box);
+    this.szene.add(this.schatten);
 
     this.steuerung = new OrbitControls(this.kamera, renderer.domElement);
     Object.assign(this.steuerung, {
@@ -477,6 +483,7 @@ class Viewer {
     if (!gruppe) return false;
     gruppe.visible = Boolean(an);
     if (name === "knochen" && this.markerPunkte) this.markerPunkte.visible = gruppe.visible;
+    if (name === "knochen") this.schatten.visible = gruppe.visible;
     this.#setzeDurchschein();
     this.zeichneBald();
     return true;
@@ -800,7 +807,7 @@ void main() {
   float r = length(gl_PointCoord - 0.5) * 2.0;
   float deckung = 1.0 - smoothstep(0.82, 1.0, r);
   if (deckung <= 0.0) discard;
-  vec3 farbe = mix(vec3(0.043, 0.310, 0.541), vec3(1.0), smoothstep(0.52, 0.62, r));
+  vec3 farbe = mix(vec3(0.561, 0.816, 0.961), vec3(0.075, 0.102, 0.129), smoothstep(0.52, 0.64, r));
   gl_FragColor = vec4(farbe, deckung);
 }`,
   });
@@ -886,9 +893,39 @@ roughnessFactor = clamp(roughnessFactor + 0.08 * struktur, 0.0, 1.0);`,
       )
       .replace(
         "#include <colorspace_fragment>",
-        `#include <colorspace_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});`,
+        `#include <colorspace_fragment>
+float saum = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0);
+gl_FragColor.rgb += vec3(0.55, 0.72, 0.90) * 0.16 * saum * (1.0 - uBlass);
+gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});`,
       );
   };
-  material.customProgramCacheKey = () => "knochen-1";
+  material.customProgramCacheKey = () => "knochen-2";
   return material;
+}
+
+/** Weicher Kontaktschatten unter den Füßen: eine Scheibe mit Verlauf (kein Echtzeitschatten), nicht antippbar. */
+function kontaktSchatten(box) {
+  const leinwand = document.createElement("canvas");
+  leinwand.width = leinwand.height = 128;
+  const stift = leinwand.getContext("2d");
+  const verlauf = stift.createRadialGradient(64, 64, 0, 64, 64, 64);
+  verlauf.addColorStop(0, "rgba(0,0,0,0.62)");
+  verlauf.addColorStop(0.45, "rgba(0,0,0,0.32)");
+  verlauf.addColorStop(1, "rgba(0,0,0,0)");
+  stift.fillStyle = verlauf;
+  stift.fillRect(0, 0, 128, 128);
+  const textur = new THREE.CanvasTexture(leinwand);
+  textur.colorSpace = THREE.SRGBColorSpace;
+  const groesse = box.getSize(new THREE.Vector3());
+  const mitte = box.getCenter(new THREE.Vector3());
+  const scheibe = new THREE.Mesh(
+    new THREE.PlaneGeometry(groesse.x * 1.15, Math.max(groesse.z, groesse.x * 0.45) * 1.6),
+    new THREE.MeshBasicMaterial({ map: textur, transparent: true, depthWrite: false, toneMapped: false }),
+  );
+  scheibe.rotation.x = -Math.PI / 2;
+  scheibe.position.set(mitte.x, box.min.y - 0.003, mitte.z);
+  scheibe.renderOrder = -1;
+  scheibe.raycast = () => {};
+  scheibe.name = "kontaktschatten";
+  return scheibe;
 }
