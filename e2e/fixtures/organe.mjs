@@ -11,6 +11,7 @@ const QUADER = [
   ["hepar", [-0.1, 1.0, 0.05], 0.12],
   ["ren-r", [-0.06, 0.9, -0.06], 0.08],
   ["ren-l", [0.06, 0.9, -0.06], 0.08],
+  ["pleura", [0, 1.15, 0.2], 0.14],
 ];
 
 export const STRUKTUREN = [
@@ -18,6 +19,7 @@ export const STRUKTUREN = [
   { id: "hepar", typ: "organ", ebene: "organe", latein: "Hepar", deutsch: "Leber", system: "Oberbauch", karte: ["**Lage:** rechter Oberbauch"], mehr: [], hinweis: "", quellen: ["zusammenfassung"], suchbegriffe: [] },
   { id: "ren-r", typ: "organ", ebene: "organe", latein: "Ren", deutsch: "Niere", seite: "rechts", system: "Harnorgane", karte: ["**Lage:** Retroperitoneum"], mehr: [], hinweis: "", quellen: ["zusammenfassung"], suchbegriffe: [] },
   { id: "ren-l", typ: "organ", ebene: "organe", latein: "Ren", deutsch: "Niere", seite: "links", system: "Harnorgane", karte: ["**Lage:** Retroperitoneum"], mehr: [], hinweis: "", quellen: ["zusammenfassung"], suchbegriffe: [] },
+  { id: "pleura", typ: "organ", ebene: "organe", latein: "Pleura", deutsch: "Brustfell", system: "Brustraum", durchsichtig: true, karte: ["**Lage:** umhüllt die Lunge"], mehr: [], hinweis: "", quellen: ["zusammenfassung"], suchbegriffe: [] },
 ];
 
 /** glTF-Binärdatei mit je einem Quader pro Eintrag in QUADER (nicht gepackt, der Lader nimmt sie trotzdem). */

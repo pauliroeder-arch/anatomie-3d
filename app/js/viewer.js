@@ -1,5 +1,6 @@
 // 3D-Ansicht: Laden mit Fortschritt, Knochenmaterial, Licht, Kamera und Steuerung.
 import { EIGENES_NETZ } from "./isolieren.js";
+import { DURCHSICHTIG, DURCHSICHTIG_DECKKRAFT } from "./organe.js";
 
 // three.js kommt erst mit der Ansicht (dynamischer Import). So hängen Suche und Karten nicht daran, auch nicht in der
 // Einzeldatei: Dort zöge esbuild statische Importe an den Anfang des Bündels.
@@ -46,6 +47,10 @@ const AUSSEHEN = {
   "organ-harnorgane": { farbe: 0x7a2a45, rauheit: 0.55 }, // dunkelrot-violett
   "organ-becken": { farbe: 0xb59aa0, rauheit: 0.6 }, // grau-rosa
 };
+// Durchsichtige Organe (Pleura): jeder Organton noch einmal mit 25 % Deckkraft; ihre Tiefe schreibt #materialien nicht.
+for (const schluessel of Object.keys(AUSSEHEN).filter((name) => name.startsWith("organ"))) {
+  AUSSEHEN[`${schluessel}${DURCHSICHTIG}`] = { ...AUSSEHEN[schluessel], deckkraft: DURCHSICHTIG_DECKKRAFT };
+}
 // Aussehen eines Netzes ohne eigenen Eintrag, je Ebene
 const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", nerven: "nerv", muskeln: "muskel", organe: "organ" };
 const KONSTRUIERT = "__konstruiert"; // Endung des Knotens mit dem konstruierten Teil eines Nervs

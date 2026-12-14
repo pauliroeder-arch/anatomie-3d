@@ -22,9 +22,11 @@ test("normalisiereOrgane: Ebene und Kartenzeilen; andere Typen bleiben unveränd
 });
 
 test("organGewebe: je System ein Schlüssel, Unbekanntes bekommt den Grundton", () => {
-  assert.deepEqual(ORGAN_SYSTEME.map(organGewebe), ["organ-brustraum", "organ-oberbauch", "organ-darm", "organ-harnorgane", "organ-becken"]);
+  assert.deepEqual(ORGAN_SYSTEME.map((system) => organGewebe(system)), ["organ-brustraum", "organ-oberbauch", "organ-darm", "organ-harnorgane", "organ-becken"]);
   assert.equal(organGewebe("Gehirn"), "organ");
   assert.equal(organGewebe(undefined), "organ");
+  assert.equal(organGewebe("Brustraum", true), "organ-brustraum-durchsichtig");
+  assert.equal(organGewebe("Brustraum", false), "organ-brustraum");
 });
 
 test("Suche findet Organe über Latein, Deutsch und Suchbegriffe; Seite nur bei gleichem Namen", () => {

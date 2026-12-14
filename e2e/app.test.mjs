@@ -1694,3 +1694,23 @@ test("Organe: fehlt das Modell, bleibt der Schalter aus, ein Hinweis erscheint u
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.ebenen.has("organe")), false);
   assert.equal(await knochenSchalter(seite).isChecked(), true, "die anderen Ebenen bleiben");
 });
+
+test("Organe: durchsichtig (Pleura) zeichnet mit 25 % Deckkraft ohne Tiefenschreiben und bleibt antippbar", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await organeOeffnen(t);
+  await bereit(seite);
+  const id = await seite.evaluate(() => window.__atlas.daten.strukturen.find((s) => s.typ === "organ" && s.durchsichtig)?.id ?? null);
+  if (!id) return t.skip("keine durchsichtigen Organe in den Inhalten");
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await organeSchalter(seite).check();
+  await geladen(seite, id);
+  const werte = await seite.evaluate((id) => {
+    const m = window.__atlas.viewer.objekte.get(id).material;
+    return { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite };
+  }, id);
+  assert.deepEqual(werte, { opacity: 0.25, transparent: true, depthWrite: false });
+  await knochenSchalter(seite).uncheck();
+  const p = await blickAufOrgan(seite, id);
+  const treffer = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y).map((h) => h.id), p);
+  assert.ok(treffer.includes(id), "die Pleura ist antippbar");
+  assert.deepEqual(konsolenfehler, []);
+});

@@ -12,6 +12,12 @@ export function normalisiereOrgane(strukturen) {
 }
 
 /** Gewebe-Schlüssel im Viewer für ein Organ: je System ein eigener Farbton, unbekannte Systeme bekommen den Grundton. */
-export function organGewebe(system) {
-  return ORGAN_SYSTEME.includes(system) ? `organ-${system.toLowerCase()}` : "organ";
+export function organGewebe(system, durchsichtig = false) {
+  const gewebe = ORGAN_SYSTEME.includes(system) ? `organ-${system.toLowerCase()}` : "organ";
+  return durchsichtig ? `${gewebe}${DURCHSICHTIG}` : gewebe;
 }
+
+/** Endung des Gewebe-Schlüssels für Organe mit `durchsichtig: true` (Pleura): dauerhaft halbtransparent. */
+export const DURCHSICHTIG = "-durchsichtig";
+/** Deckkraft solcher Organe, damit die Lunge darunter sichtbar bleibt. */
+export const DURCHSICHTIG_DECKKRAFT = 0.25;
