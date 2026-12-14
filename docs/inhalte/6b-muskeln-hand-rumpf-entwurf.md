@@ -76,3 +76,48 @@ Hinweise zu Abweichungen (Tabelle folgt DC):
 - M. iliocostalis lumborum, Ansatz: WP „Processus costales der oberen Lendenwirbel und 6.–9. Rippe“, DC Angulus costae der (5.) 6.–12. Rippe.
 - M. spinalis thoracis, Ansatz: WP „Procc. spinosi des 2.–8. Brustwirbels“, DC „der jeweils oberen Brustwirbel“. M. spinalis cervicis: WP inkonstant, Ursprung BWK 2 bis HWK 6, Ansatz HWK 4–2; DC Ursprung HWK 4–7, Ansatz HWK 2–3. WP-Funktion Spinalis: Seitneigung zur selben Seite (einseitig), Rückneigung (beidseitig), Infobox „Stabilisierung“.
 - Mm. multifidi: WP „über drei Wirbelsäulensegmente“ und Ansatz am Dornfortsatz des vorhergehenden Wirbels; DC „überspringen 2 bis 5 Wirbel“.
+
+### Atemmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| Diaphragma (Zwerchfell) | Pars lumbalis: Crus mediale von LWK 1–4 (rechts) bzw. LWK 1–3 (links), Crus laterale von Arcus lumbocostalis medialis (Psoasarkade) und lateralis (Quadratusarkade). Pars costalis: Innenseite der Rippenknorpel der unteren 6 Rippen. Pars sternalis: Hinterseite des Proc. xiphoideus | Centrum tendineum (gemeinsame Zentralsehne) | N. phrenicus (Plexus cervicalis, C3–C5) | wichtigster Inspirationsmuskel (Kuppel flacht ab, Thoraxvolumen nimmt zu), Bauchpresse |
+| Mm. intercostales externi | Unterrand der 1.–11. Rippe (vom Tuberculum costae bis zum Knorpel-Knochen-Übergang) | Oberrand der 2.–12. Rippe (jeweils nächsttiefere Rippe) | Nn. intercostales (1–11) | heben die Rippen, unterstützen die Inspiration |
+| Mm. intercostales interni | Oberrand der 2.–12. Rippe (vom Rippenknorpel am Sternum bis zum Angulus costae) | Unterrand der jeweils nächsthöheren Rippe (Rippen 1–11) | Nn. intercostales (1–11, Th1–Th11) | senken die Rippen, unterstützen die Exspiration |
+
+Quellen:
+- DC: [Zwerchfell](https://flexikon.doccheck.com/de/Zwerchfell), [Diaphragma](https://flexikon.doccheck.com/de/Diaphragma) (nur Begriffsklärung), [Mm. intercostales externi](https://flexikon.doccheck.com/de/Musculi_intercostales_externi), [Mm. intercostales interni](https://flexikon.doccheck.com/de/Musculi_intercostales_interni)
+- WP: [Zwerchfell](https://de.wikipedia.org/wiki/Zwerchfell), [M. intercostalis externus](https://de.wikipedia.org/wiki/Musculi_intercostales_externi), [M. intercostalis internus](https://de.wikipedia.org/wiki/Musculi_intercostales_interni)
+
+Hinweise zu Abweichungen (Tabelle folgt DC):
+- Zwerchfell, Pars costalis: WP „Innenseite der 7. bis letzten Rippe“, DC „Rippenknorpel und angrenzendes Gewebe der unteren 6 Rippen“. Sonst deckungsgleich (Pars sternalis am Proc. xiphoideus, Ansatz Centrum tendineum, N. phrenicus C3–C5, WP Kennsegment C4).
+- Mm. intercostales: WP nennt als Ursprung/Ansatz nur „Rippe“ bzw. „folgende Rippe“; die genauen Rippenzahlen stehen nur bei DC. WP: der knorpelige Anteil der Mm. intercostales interni (Mm. intercartilaginei) wirkt inspiratorisch.
+
+### Deutsche Namen
+
+| Latein | Deutsch | Quelle |
+| --- | --- | --- |
+| Thenar | Daumenballen | [WP](https://de.wikipedia.org/wiki/Musculus_adductor_pollicis) |
+| Hypothenar | Kleinfingerballen | [WP](https://de.wikipedia.org/wiki/Musculus_abductor_digiti_minimi_(Hand)) |
+| M. abductor pollicis brevis | kurzer Daumenspreizer | [DC](https://flexikon.doccheck.com/de/Musculus_abductor_pollicis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_brevis) |
+| M. flexor pollicis brevis | kurzer Daumenbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_brevis) |
+| M. opponens pollicis | Gegensteller des Daumens | [WP](https://de.wikipedia.org/wiki/Musculus_opponens_pollicis) |
+| M. adductor pollicis | Daumenheranzieher (DC: Daumenadduktor) | [WP](https://de.wikipedia.org/wiki/Musculus_adductor_pollicis), [DC](https://flexikon.doccheck.com/de/Musculus_adductor_pollicis) |
+| M. abductor digiti minimi manus | Kleinfingerspreizer | [DC](https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_digiti_minimi_(Hand)) |
+| M. flexor digiti minimi brevis manus | kurzer Kleinfingerbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digiti_minimi_brevis_(Hand)) |
+| M. opponens digiti minimi manus | Kleinfingergegensteller | [WP](https://de.wikipedia.org/wiki/Musculus_opponens_digiti_minimi_(Hand)) |
+| Mm. lumbricales manus | wurmförmige Handmuskeln | [WP](https://de.wikipedia.org/wiki/Musculi_lumbricales_(Hand)) |
+| Mm. interossei (Hand) | Zwischenknochenmuskeln | [WP](https://de.wikipedia.org/wiki/Musculi_interossei_(Hand)) |
+| M. rectus abdominis | gerader Bauchmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_rectus_abdominis), [WP](https://de.wikipedia.org/wiki/Musculus_rectus_abdominis) |
+| M. obliquus externus abdominis | äußerer schräger Bauchmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_obliquus_externus_abdominis) |
+| M. obliquus internus abdominis | innerer schräger Bauchmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_obliquus_internus_abdominis) |
+| M. transversus abdominis | querverlaufender Bauchmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_transversus_abdominis) |
+| M. quadratus lumborum | quadratischer Lendenmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_quadratus_lumborum) |
+| M. erector spinae | Wirbelsäulenaufrichter | [WP](https://de.wikipedia.org/wiki/Musculus_iliocostalis) |
+| M. iliocostalis | Darmbein-Rippen-Muskel | [WP](https://de.wikipedia.org/wiki/Musculus_iliocostalis) |
+| M. longissimus | längster Muskel | [WP](https://de.wikipedia.org/wiki/Musculus_longissimus) |
+| M. spinalis | Dornfortsatzmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_spinalis) |
+| Mm. multifidi | vielgespaltene („viel gefiederte“) Muskeln | [WP](https://de.wikipedia.org/wiki/Musculi_multifidi) |
+| Diaphragma | Zwerchfell | [DC](https://flexikon.doccheck.com/de/Diaphragma), [WP](https://de.wikipedia.org/wiki/Zwerchfell) |
+| M. intercostalis externus | äußerer Zwischenrippenmuskel | [WP](https://de.wikipedia.org/wiki/Musculi_intercostales_externi) |
+| M. intercostalis internus | innerer Zwischenrippenmuskel | [WP](https://de.wikipedia.org/wiki/Musculi_intercostales_interni) |
