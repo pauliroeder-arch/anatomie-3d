@@ -3,8 +3,8 @@ import { zeigeKarte } from "./karte.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz, mitRueckfrage } from "./quizkarte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-export const EBENEN = ["knochen", "baender", "nerven", "muskeln"];
-export const EBENEN_NAMEN = { knochen: "Knochen", baender: "Bänder", nerven: "Nerven", muskeln: "Muskeln" };
+export const EBENEN = ["knochen", "baender", "nerven", "muskeln", "organe"];
+export const EBENEN_NAMEN = { knochen: "Knochen", baender: "Bänder", nerven: "Nerven", muskeln: "Muskeln", organe: "Organe" };
 
 /** „Modell wird geladen … 1,2 von 2,7 MB“; ohne bekannte Gesamtgröße nur „… 1,2 MB“. Ganz ohne Fortschritt
  *  (noch nichts geladen, oder das Modell ist eingebettet) nur „Modell wird geladen …“. */
@@ -147,7 +147,7 @@ export function baueOberflaeche(dokument) {
       const knopf = karte.querySelector(".isolieren-knopf");
       if (knopf) knopf.textContent = an ? "Alles zeigen" : "Isolieren";
     },
-    /** ebene(name, an: boolean) für die Schalter Knochen, Bänder, Nerven und Muskeln, durchsicht(anteil 0–0,8) für den Regler. */
+    /** ebene(name, an: boolean) für die Schalter Knochen, Bänder, Nerven, Muskeln und Organe, durchsicht(anteil 0–0,8) für den Regler. */
     verbindeEbenen({ ebene, durchsicht }) {
       for (const name of EBENEN) {
         const schalter = element(`ebene-${name}`);
@@ -292,7 +292,7 @@ function vorschlag(dokument, eintrag, i) {
 }
 
 /** Symbol der Ebene: Knochen als Schaft mit Gelenkköpfen, Bänder als zwei parallele schräge Striche, Nerven als sich verzweigende Linie, Muskel als
- *  Bauch mit zwei Sehnen. Ohne bekannte Ebene bleibt das Symbol leer, die Spalte bleibt trotzdem stehen. */
+ *  Bauch mit zwei Sehnen, Organe als gefüllte Bohne. Ohne bekannte Ebene bleibt das Symbol leer, die Spalte bleibt trotzdem stehen. */
 export function ebenenSymbol(dokument, ebene) {
   const SVG = "http://www.w3.org/2000/svg";
   const symbol = dokument.createElementNS(SVG, "svg");
@@ -322,6 +322,9 @@ export function ebenenSymbol(dokument, ebene) {
   } else if (ebene === "muskeln") {
     form("path", { d: "M2.5 2.5 13.5 13.5", stroke: "currentColor", "stroke-width": "1.4", "stroke-linecap": "round" });
     form("path", { d: "M4.4 4.4Q12.6 3.4 11.6 11.6Q3.4 12.6 4.4 4.4Z", fill: "currentColor" });
+  } else if (ebene === "organe") {
+    // ein Organ als gefüllte Bohne mit Einkerbung
+    form("path", { d: "M8 2.8C11.6 2.4 13.8 5 13.2 8.4C12.6 11.8 9.6 13.6 6.8 12.8C4 12 2.4 9 3.6 6.2C4.4 4.4 5.8 3.2 8 2.8Z", fill: "currentColor" });
   }
   return symbol;
 }

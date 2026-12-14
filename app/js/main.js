@@ -2,6 +2,7 @@
 import { DATEIEN_DER_EBENE, MODELLE } from "./modell.js";
 import { eingebetteteDaten, eingebettetesModell } from "./eingebettet.js";
 import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
+import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, suche } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
@@ -17,8 +18,8 @@ let suchindex = null;
 let tippZiel = null;
 let nachId = new Map();
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
-const anzeige = { knochen: true, baender: false, nerven: false, muskeln: false };
-const durchsicht = { knochen: 0, baender: 0, nerven: 0, muskeln: 0 };
+const anzeige = { knochen: true, baender: false, nerven: false, muskeln: false, organe: false };
+const durchsicht = { knochen: 0, baender: 0, nerven: 0, muskeln: 0, organe: 0 };
 const ebeneGeladen = {};
 
 /** Struktur zu einer ID; ein Knochen im Modell, zu dem die Inhalte fehlen, ist trotzdem wählbar. */
@@ -139,7 +140,8 @@ ui.verbindeSuche({ finde: (text) => (suchindex ? suche(suchindex, text) : []), w
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeEbenen({
   ebene: (name, an) => atlas.zeigeEbene(name, an),
-  // Der Regler gilt der äußersten eingeschalteten Ebene: mit Muskeln den Muskeln, sonst den Nerven, den Bändern, den Knochen.
+  // Der Regler gilt der äußersten eingeschalteten Ebene: mit Muskeln den Muskeln, sonst den Nerven, den Bändern, den
+  // Knochen, zuletzt den Organen (sie liegen innen: erst mit den Knochen aus gilt der Regler ihnen).
   durchsicht: (anteil) => {
     const ebene = aeussereEbene();
     durchsicht[ebene] = anteil;
@@ -204,7 +206,8 @@ async function holeInhalte() {
 
 async function ladeInhalte() {
   try {
-    atlas.daten = eingebetteteDaten(document) ?? (await holeInhalte());
+    const daten = eingebetteteDaten(document) ?? (await holeInhalte());
+    atlas.daten = { ...daten, strukturen: normalisiereOrgane(daten.strukturen) };
     suchindex = baueIndex(atlas.daten.strukturen);
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
@@ -230,7 +233,7 @@ function quizFreigeben() {
 }
 
 function aeussereEbene() {
-  return anzeige.muskeln ? "muskeln" : anzeige.nerven ? "nerven" : anzeige.baender ? "baender" : "knochen";
+  return anzeige.muskeln ? "muskeln" : anzeige.nerven ? "nerven" : anzeige.baender ? "baender" : anzeige.knochen ? "knochen" : anzeige.organe ? "organe" : "knochen";
 }
 
 /** Lädt eine Ebene einmal, mit allen ihren Dateien: eingebettet (Einzeldatei) oder als Datei
@@ -244,7 +247,9 @@ function ladeEbene(name) {
       ),
     );
     const aussehen = Object.fromEntries(
-      (atlas.daten?.strukturen ?? []).filter((s) => s.aussehen).map((s) => [s.id, s.aussehen]),
+      (atlas.daten?.strukturen ?? [])
+        .filter((s) => s.aussehen || s.typ === "organ")
+        .map((s) => [s.id, s.typ === "organ" ? organGewebe(s.system) : s.aussehen]),
     );
     await atlas.viewer.ladeEbene(name, puffer, { aussehen });
   })().catch((fehler) => {

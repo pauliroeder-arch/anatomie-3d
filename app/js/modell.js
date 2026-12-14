@@ -6,6 +6,7 @@ export const MODELLE = {
   knorpel: "models/knorpel.glb",
   muskeln: "models/muskeln.glb",
   nerven: "models/nerven.glb",
+  organe: "models/organe.glb",
 };
 // Dateien einer Ebene; ohne Eintrag die Datei mit dem Namen der Ebene. Der Gelenkknorpel liegt in eigener Datei
 // (ungleich vereinfacht, siehe package.json), gehört aber zur Ebene Bänder.

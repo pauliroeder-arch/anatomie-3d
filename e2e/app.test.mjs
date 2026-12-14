@@ -1608,3 +1608,89 @@ test("Nerven: Wahl eines Nervs schaltet die Muskelebene für sein Gebiet ein, im
   assert.equal(await blass(seite, "gluteus-medius-r"), 0);
   assert.deepEqual(konsolenfehler, []);
 });
+
+// Stufe 7: Ebene Organe (mit Fixture, solange organe.glb oder die Organe in strukturen.json fehlen; sonst echt)
+import { organeEcht, organeVorher } from "./fixtures/organe.mjs";
+const organeSchalter = (seite) => seite.locator("#ebene-organe");
+const organeEchtDa = await organeEcht();
+const organeOeffnen = (t, modell) =>
+  oeffne(t, { kontext: { reducedMotion: "reduce" }, vorher: organeVorher({ echt: organeEchtDa, modell }) });
+/** Ein unpaariges Organ (ohne Seite) der Inhalte, sonst das erste Organ. */
+const einOrgan = (seite) =>
+  seite.evaluate(() => {
+    const organe = window.__atlas.daten.strukturen.filter((s) => s.typ === "organ");
+    const o = organe.find((s) => !s.seite) ?? organe[0];
+    return { id: o.id, latein: o.latein, deutsch: o.deutsch ?? "", suchbegriffe: o.suchbegriffe ?? [], seite: o.seite ?? null };
+  });
+/** Kamera 0,5 m vor die Mitte des Organs; gibt seine Bildschirmposition zurück. */
+const blickAufOrgan = (seite, id) =>
+  seite.evaluate((id) => {
+    const viewer = window.__atlas.viewer;
+    const netz = viewer.objekte.get(id);
+    const Vektor = viewer.kamera.position.constructor;
+    const welt = new Vektor();
+    netz.geometry.computeBoundingBox();
+    netz.geometry.boundingBox.getCenter(welt);
+    netz.localToWorld(welt);
+    viewer.setzeKameraZustand({ position: [welt.x, welt.y, welt.z + 0.5], ziel: welt.toArray() });
+    return viewer.bildschirmPosition(welt);
+  }, id);
+
+test("Organe: Schalter aus, Modell erst beim Einschalten, Antippen wählt, Karte zeigt Latein zuerst", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler, fremde } = await organeOeffnen(t);
+  await bereit(seite);
+  const organ = await einOrgan(seite);
+  assert.equal(await seite.evaluate((id) => window.__atlas.viewer.objekte.has(id), organ.id), false, "beim Start nicht geladen");
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  assert.equal(await organeSchalter(seite).isChecked(), false, "beim Start aus");
+  assert.deepEqual(await seite.locator("#ebenen-feld label span").allInnerTexts(), ["Knochen", "Bänder", "Nerven", "Muskeln", "Organe"]);
+  await organeSchalter(seite).check();
+  await geladen(seite, organ.id);
+  await knochenSchalter(seite).uncheck();
+  assert.equal(await seite.locator("#durchsicht-titel").innerText(), "Durchsichtigkeit: Organe", "ohne Knochen gilt der Regler den Organen");
+  const p = await blickAufOrgan(seite, organ.id);
+  const erster = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, p);
+  const typ = await seite.evaluate((id) => window.__atlas.struktur(id)?.typ, erster);
+  assert.equal(typ, "organ", "Tippstelle trifft ein Organ");
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), erster);
+  const gewaehlt = await seite.evaluate((id) => window.__atlas.struktur(id), erster);
+  const karte = seite.locator("#karte");
+  assert.equal(await karte.locator("h2").innerText(), gewaehlt.latein);
+  if (gewaehlt.karte?.length || gewaehlt.kern?.length) assert.ok((await karte.locator("ul li").count()) > 0, "Kartenzeilen");
+  assert.deepEqual(konsolenfehler, []);
+  assert.deepEqual(fremde, []);
+});
+
+test("Organe: Suche nach Latein, Deutsch und Suchbegriff wählt das Organ, der Vorschlag trägt das Organ-Symbol", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await organeOeffnen(t);
+  await bereit(seite);
+  const organ = await einOrgan(seite);
+  const feld = seite.locator("#suche");
+  for (const text of [organ.latein, organ.deutsch, ...organ.suchbegriffe.slice(0, 1)].filter(Boolean)) {
+    await feld.fill(text);
+    await seite.waitForFunction(() => document.querySelector("#vorschlaege [role=option]"));
+    const ids = await seite.evaluate(() => [...document.querySelectorAll("#vorschlaege [role=option]")].length);
+    assert.ok(ids > 0, `Vorschlag zu „${text}“`);
+  }
+  await feld.fill(organ.latein);
+  await seite.waitForFunction(() => document.querySelector("#vorschlaege [role=option] svg.ebene[data-ebene=organe]"));
+  await seite.locator("#vorschlaege [role=option] svg.ebene[data-ebene=organe]").first().click();
+  await geladen(seite, organ.id);
+  const gewaehlt = await auswahl(seite);
+  assert.equal(await seite.evaluate((id) => window.__atlas.struktur(id)?.typ, gewaehlt), "organ");
+  assert.equal(await organeSchalter(seite).isChecked(), true, "die Ebene geht beim Wählen an");
+  assert.deepEqual(konsolenfehler.filter((f) => !/organe\.glb/.test(f)), []);
+});
+
+test("Organe: fehlt das Modell, bleibt der Schalter aus, ein Hinweis erscheint und die App läuft weiter", { timeout: 90_000 }, async (t) => {
+  const { seite } = await organeOeffnen(t, "fehlt");
+  await bereit(seite);
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await organeSchalter(seite).check();
+  await seite.locator("#hinweis", { hasText: "Die Organe konnten nicht geladen werden." }).waitFor();
+  assert.equal(await organeSchalter(seite).isChecked(), false);
+  assert.equal(await organeSchalter(seite).isDisabled(), false, "ein neuer Versuch ist möglich");
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.ebenen.has("organe")), false);
+  assert.equal(await knochenSchalter(seite).isChecked(), true, "die anderen Ebenen bleiben");
+});

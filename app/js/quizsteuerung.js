@@ -119,7 +119,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     if (!abfragbar(struktur)) {
       aktuell = null;
       offenFrei = null;
-      const zusatz = struktur.typ === "nerv" ? "Nerven werden noch nicht abgefragt." : "Knorpel wird nicht abgefragt.";
+      const zusatz =
+        struktur.typ === "nerv" ? "Nerven werden noch nicht abgefragt." : struktur.typ === "organ" ? "Organe werden nicht abgefragt." : "Knorpel wird nicht abgefragt.";
       return atlas.waehle(id, { fliegen: false, zusatz, quiz: true });
     }
     // Dieselbe Struktur noch einmal angetippt, solange ihre Frage offen ist: nichts tun (die Eingaben bleiben).

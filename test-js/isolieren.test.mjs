@@ -45,7 +45,7 @@ test("nachAuswahl: ein Muskel isoliert nur sich selbst", () => {
 
 test("sichtbarVon: Band und Gelenkknorpel haben ein eigenes Netz", async () => {
   const { EIGENES_NETZ } = await import("../app/js/isolieren.js");
-  assert.deepEqual([...EIGENES_NETZ].sort(), ["band", "knochen", "knorpel", "muskel", "nerv"]);
+  assert.deepEqual([...EIGENES_NETZ].sort(), ["band", "knochen", "knorpel", "muskel", "nerv", "organ"]);
   assert.deepEqual(sichtbarVon({ id: "lig-patellae-r", typ: "band" }), ["lig-patellae-r"]);
   assert.deepEqual(sichtbarVon({ id: "knorpel-femur-tibia-r", typ: "knorpel" }), ["knorpel-femur-tibia-r"]);
 });
