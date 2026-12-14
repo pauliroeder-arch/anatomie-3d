@@ -121,3 +121,33 @@ test("Ansicht zurücksetzen: Knopf auch nach Zoomen mit dem Mausrad, nicht im Ha
   const dock = await seite.locator("#ebenen-feld").boundingBox();
   assert.ok(rahmen.y + rahmen.height <= dock.y, "über dem Dock");
 });
+
+test("Doppeltipp auf leere Fläche setzt die Ansicht zurück, ein einzelner Tipp nicht", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const r = await seite.locator("#ansicht").boundingBox();
+  const x = r.x + 20;
+  const y = r.y + 20;
+  await ziehe(seite);
+  await seite.waitForFunction(() => window.__atlas.viewer.weichtVonStartAb());
+  await seite.mouse.click(x, y);
+  await seite.waitForTimeout(1200);
+  assert.equal(await weicht(seite), true, "ein Tipp setzt nicht zurück");
+  await seite.waitForTimeout(500);
+  await seite.mouse.click(x, y); // zu langer Abstand zum vorigen Tipp
+  await seite.waitForTimeout(1200);
+  assert.equal(await weicht(seite), true, "zwei Tipps mit Pause setzen nicht zurück");
+  await seite.mouse.click(x, y);
+  await seite.mouse.click(x + 3, y + 2);
+  await seite.waitForFunction(() => !window.__atlas.viewer.weichtVonStartAb(), null, { timeout: 4000 });
+});
+
+test("Doppeltipp: Isolierung bleibt, Tipp auf ein Objekt zählt nicht als leer", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.waehle("femur-r"));
+  await seite.waitForTimeout(900);
+  assert.equal(await weicht(seite), true);
+  const r = await seite.locator("#ansicht").boundingBox();
+  await seite.mouse.click(r.x + 20, r.y + 20);
+  await seite.mouse.click(r.x + 20, r.y + 20);
+  await seite.waitForFunction(() => !window.__atlas.viewer.weichtVonStartAb(), null, { timeout: 4000 });
+});

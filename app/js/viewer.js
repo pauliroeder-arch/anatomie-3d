@@ -135,6 +135,8 @@ export async function ladeMitFortschritt(adresse, beiFortschritt) {
 const MARKER_PX = 12; // Durchmesser eines Markers in CSS-Pixeln
 const TIPP_WEG = 8; // px: mehr Bewegung ist Drehen, kein Tipp
 const TIPP_ZEIT = 500; // ms
+const DOPPEL_ZEIT = 300; // ms: zweiter Tipp auf leere Fläche setzt die Ansicht zurück
+const DOPPEL_WEG = 24; // px: so weit dürfen die beiden Tipps auseinanderliegen (Finger treffen nicht auf 8 px genau)
 const MARKER_FANG = 22; // px um einen Marker, die noch als Tipp auf ihn zählen
 const MARKER_TIEFE = 0.006; // m: so weit darf der erste Strahltreffer vor einem Marker liegen
 const FLUGZEIT = 650; // ms
@@ -148,6 +150,7 @@ class Viewer {
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
+  #letzterLeerTipp = null; // {x, y, zeit} des letzten Tipps ohne Treffer
   #zeiger = new Map();
   #strahl = new THREE.Raycaster();
   #schwerpunkte = new Map();
@@ -733,6 +736,18 @@ class Viewer {
     const weg = Math.max(zeiger.weg, Math.hypot(ereignis.clientX - zeiger.x, ereignis.clientY - zeiger.y));
     if (weg >= TIPP_WEG || ereignis.timeStamp - zeiger.zeit >= TIPP_ZEIT) return;
     const id = this.#markerBei(ereignis.clientX, ereignis.clientY) ?? this.strahl(ereignis.clientX, ereignis.clientY)[0]?.id ?? null;
+    if (id === null) {
+      // Doppeltipp auf leere Fläche: Ansicht zurücksetzen. Der erste Tipp wirkt wie bisher.
+      const davor = this.#letzterLeerTipp;
+      if (davor && ereignis.timeStamp - davor.zeit < DOPPEL_ZEIT && Math.hypot(ereignis.clientX - davor.x, ereignis.clientY - davor.y) < DOPPEL_WEG) {
+        this.#letzterLeerTipp = null;
+        this.setzeAnsichtZurueck();
+        return;
+      }
+      this.#letzterLeerTipp = { x: ereignis.clientX, y: ereignis.clientY, zeit: ereignis.timeStamp };
+    } else {
+      this.#letzterLeerTipp = null;
+    }
     this.#beiTipp?.(id);
   };
 
