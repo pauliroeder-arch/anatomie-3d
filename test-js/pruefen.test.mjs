@@ -87,3 +87,40 @@ test("pruefeMuskeln: Gruppenname mit Vorsatz, „femoris“ und Tippfehler", () 
   }
   assert.equal(pruefeMuskeln("Quadriceps femoris", ["muskel:M. rectus femoris"], namen).richtig, false);
 });
+
+/** I-Zellen aller Muskelzeilen von Abschnitt 3b der Zusammenfassung (Zwischenzeilen „Thenar“ … ohne Zelle entfallen). */
+function innervationen3b() {
+  const text = readFileSync(new URL("../content/zusammenfassung.md", import.meta.url), "utf8");
+  const abschnitt = text.slice(text.indexOf("## 3b."), text.indexOf("\n## 4."));
+  const zellen = [];
+  let spalte = -1;
+  for (const zeile of abschnitt.split("\n")) {
+    if (!zeile.startsWith("|")) { spalte = -1; continue; }
+    const teile = zeile.replace(/^\||\|$/g, "").split("|").map((z) => z.trim());
+    if (teile.includes("Innervation (I)")) { spalte = teile.indexOf("Innervation (I)"); continue; }
+    if (spalte >= 0 && teile[spalte] && !/^-+$/.test(teile[spalte])) zellen.push(teile[spalte]);
+  }
+  return zellen;
+}
+
+test("genannteNerven: jede I-Zelle aus 3b nennt mindestens einen Nerv und ist mit sich selbst richtig", () => {
+  const zellen = innervationen3b();
+  assert.equal(zellen.length, 73);
+  for (const zelle of zellen) {
+    assert.ok(genannteNerven(zelle).length > 0, zelle);
+    assert.equal(pruefeInnervation(zelle, zelle), true, zelle);
+  }
+});
+
+test("genannteNerven: Arm- und Rumpfnerven", () => {
+  assert.deepEqual(genannteNerven("N. radialis, Ramus profundus (C7–C8)"), ["radialis"]);
+  assert.deepEqual(genannteNerven("N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V"), ["medianus", "ulnaris"]);
+  assert.deepEqual(genannteNerven("Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"), ["pectorales"]);
+  assert.deepEqual(genannteNerven("laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven"), ["rr dorsales"]);
+  assert.deepEqual(genannteNerven("Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales)"), ["intercostales"]);
+  assert.deepEqual(genannteNerven("Rr. anteriores der Spinalnerven Th12–L3"), ["spinalnerven"]);
+  assert.equal(pruefeInnervation("Medianus", "N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel)"), true);
+  assert.equal(pruefeInnervation("N. ulnaris", "N. medianus (C6–C7)"), false);
+  assert.equal(pruefeInnervation("N. thoracodorsalis", "N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)"), true);
+  assert.equal(pruefeInnervation("N. axillaris", "N. axillaris (C5–C6)"), true);
+});

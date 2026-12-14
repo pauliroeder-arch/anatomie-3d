@@ -96,6 +96,24 @@ def test_verstoesse(nerven, zf):
         ("Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis",
          ["n-plantaris-medialis", "n-plantaris-lateralis"], []),
         ("keine Angabe", [], []),
+        # Arm und Rumpf
+        ("N. musculocutaneus (C5–C6, bzw. C7)", ["n-musculocutaneus"], []),
+        ("N. radialis, Ramus profundus (C7–C8)", ["n-radialis"], []),
+        ("N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V",
+         ["n-medianus", "n-ulnaris"], []),
+        ("N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)", [], ["n-thoracodorsalis", "n-subscapulares"]),
+        ("Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)", ["n-pectorales"], []),
+        ("N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5)", ["n-dorsalis-scapulae"], []),
+        ("N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4", ["n-accessorius"], []),
+        ("N. phrenicus (Plexus cervicalis, C3–C5)", ["n-phrenicus"], []),
+        ("laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven", ["rr-dorsales"], []),
+        ("Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales)", ["n-intercostales"], []),
+        ("Rr. anteriores der Spinalnerven Th12–L3", ["spinalnerven"], []),
+        ("Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis",
+         ["n-iliohypogastricus", "n-ilioinguinalis", "n-genitofemoralis"], []),
+        ("N. thoracicus longus (C5–C7)", ["n-thoracicus-longus"], []),
+        ("N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich", ["n-suprascapularis", "n-axillaris"], []),
+        ("N. subclavius (C5, C6)", ["n-subclavius"], []),
     ],
 )
 def test_innervation(text, direkt, oder):
@@ -196,3 +214,28 @@ def test_zanatomy_namen_existieren(blend, nerven):
     for n in nerven:
         for name in n.zanatomy:
             assert name in namen, (n.id, name)
+
+
+OBERE_GRUPPEN = (
+    "Schultergürtelmuskeln", "Schultergelenkmuskeln", "Oberarmmuskeln", "Unterarmmuskeln (Flexoren)",
+    "Unterarmmuskeln (Extensoren)", "Handmuskeln", "Bauchmuskeln", "Rückenmuskeln (autochthon)", "Atemmuskeln",
+)
+
+
+def test_jede_i_zelle_aus_3b_nennt_einen_nerv(zf):
+    """Alle Muskelzeilen von Arm und Rumpf: Spalte I ergibt mindestens einen erkannten Nerv."""
+    from pipeline.nerven import innervation
+
+    anzahl = 0
+    for gruppe in OBERE_GRUPPEN:
+        for tabelle in zf.tabellen(gruppe):
+            if "Innervation (I)" not in tabelle.kopf:
+                continue
+            i = tabelle.kopf.index("Innervation (I)")
+            for zelle in tabelle.zeilen:
+                if not zelle[i]:  # Zwischenzeilen „Thenar“ …
+                    continue
+                anzahl += 1
+                direkt, oder = innervation(zelle[i])
+                assert direkt or oder, (zelle[0], zelle[i])
+    assert anzahl == 73

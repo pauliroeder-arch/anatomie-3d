@@ -29,7 +29,18 @@ NERV_DES_SCHLUESSELS = {
     "fibularis profundus": "n-fibularis-profundus", "fibularis superficialis": "n-fibularis-superficialis",
     "plantaris medialis": "n-plantaris-medialis", "plantaris lateralis": "n-plantaris-lateralis",
     "plexus lumbalis": "plexus-lumbalis", "plexus sacralis": "plexus-sacralis",
+    # Arm und Rumpf (Abschnitt 3b); die Nerv-Einträge selbst kommen erst in Stufe 6d
+    "axillaris": "n-axillaris", "musculocutaneus": "n-musculocutaneus", "radialis": "n-radialis",
+    "medianus": "n-medianus", "ulnaris": "n-ulnaris", "suprascapularis": "n-suprascapularis",
+    "subscapulares": "n-subscapulares", "thoracodorsalis": "n-thoracodorsalis",
+    "thoracicus longus": "n-thoracicus-longus", "dorsalis scapulae": "n-dorsalis-scapulae",
+    "pectorales": "n-pectorales", "subclavius": "n-subclavius", "accessorius": "n-accessorius",
+    "phrenicus": "n-phrenicus", "intercostales": "n-intercostales", "iliohypogastricus": "n-iliohypogastricus",
+    "ilioinguinalis": "n-ilioinguinalis", "genitofemoralis": "n-genitofemoralis", "rr dorsales": "rr-dorsales",
 }
+# Nur wenn die Zelle sonst keinen Nerv nennt („Rr. anteriores der Spinalnerven Th12–L3“); wie `NERVEN_NOTFALL`
+# in app/js/pruefen.js
+NERV_NOTFALL = {"spinalnerven": "spinalnerven"}
 # Spec „Kartentext“: Hinweis bei konstruiertem Verlauf
 KONSTRUIERT_HINWEIS = ("Verlauf konstruiert nach der Beschreibung (Foramen infrapiriforme → Unterseite des "
                        "M. gluteus maximus); in der Modellquelle nicht enthalten.")
@@ -37,6 +48,7 @@ _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _ERZEUGT = {"seite", "zwilling_von"}
 _NERV_WOERTER = {"n", "nn", "nerv", "nervus", "nervi"}
 _ALS_FIBULARIS = {"peroneus", "peronaeus"}
+_ALS_DORSALES = {"posteriores"}  # „Rr. posteriores“ = „Rr. dorsales“
 
 
 @dataclass
@@ -129,7 +141,8 @@ def _woerter(text: str) -> list[str]:
         text = text.replace(alt, neu)
     text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.category(c).startswith("M"))
     woerter = re.sub(r"[^a-z0-9]+", " ", text).split()
-    woerter = ["fibularis" if w in _ALS_FIBULARIS else "plexus" if w == "pl" else w for w in woerter]
+    woerter = ["fibularis" if w in _ALS_FIBULARIS else "dorsales" if w in _ALS_DORSALES else "plexus" if w == "pl" else w
+               for w in woerter]
     return [w for w in woerter if w not in _NERV_WOERTER]
 
 
@@ -137,14 +150,17 @@ def innervation(text: str) -> tuple[list[str], list[str]]:
     """Nerv-IDs (ohne Seite) einer I-Zelle in der Reihenfolge des Textes: (direkt, „oder“).
     Erkennt wie `genannteNerven` in app/js/pruefen.js; ein Text mit „oder“ nennt alle Nerven unter „oder“."""
     woerter = _woerter(text)
-    gefunden: list[tuple[int, str]] = []
-    for schluessel, nerv_id in NERV_DES_SCHLUESSELS.items():
-        teile = schluessel.split(" ")
-        for i in range(len(woerter) - len(teile) + 1):
-            if woerter[i:i + len(teile)] == teile:
-                gefunden.append((i, nerv_id))
-                break
-    ids = [nerv_id for _, nerv_id in sorted(gefunden)]
+    def suche(schluessel_ids: dict[str, str]) -> list[str]:
+        gefunden: list[tuple[int, str]] = []
+        for schluessel, nerv_id in schluessel_ids.items():
+            teile = schluessel.split(" ")
+            for i in range(len(woerter) - len(teile) + 1):
+                if woerter[i:i + len(teile)] == teile:
+                    gefunden.append((i, nerv_id))
+                    break
+        return [nerv_id for _, nerv_id in sorted(gefunden)]
+
+    ids = suche(NERV_DES_SCHLUESSELS) or suche(NERV_NOTFALL)
     return ([], ids) if "oder" in woerter else (ids, [])
 
 

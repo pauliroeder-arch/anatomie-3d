@@ -6,7 +6,13 @@ export const NERVEN = [
   "femoralis", "obturatorius", "gluteus superior", "gluteus inferior", "tibialis",
   "fibularis communis", "fibularis profundus", "fibularis superficialis",
   "plantaris medialis", "plantaris lateralis", "plexus lumbalis", "plexus sacralis",
+  // Arm und Rumpf (Abschnitt 3b)
+  "axillaris", "musculocutaneus", "radialis", "medianus", "ulnaris", "suprascapularis", "subscapulares",
+  "thoracodorsalis", "thoracicus longus", "dorsalis scapulae", "pectorales", "subclavius", "accessorius",
+  "phrenicus", "intercostales", "iliohypogastricus", "ilioinguinalis", "genitofemoralis", "rr dorsales",
 ];
+/** Nur wenn der Text sonst keinen Nerv nennt („Rr. anteriores der Spinalnerven Th12–L3“); wie `NERV_NOTFALL` in pipeline/nerven.py. */
+export const NERVEN_NOTFALL = ["spinalnerven"];
 const NERV_WOERTER = new Set(["n", "nn", "nerv", "nervus", "nervi"]);
 const SEITEN = new Set(["rechts", "links"]);
 
@@ -83,15 +89,17 @@ export function pruefeName(antwort, key, namen) {
 export function genannteNerven(text) {
   const woerter = normalisiere(text)
     .split(" ")
-    .map((wort) => (wort === "peroneus" || wort === "peronaeus" ? "fibularis" : wort === "pl" ? "plexus" : wort))
+    .map((wort) => (wort === "peroneus" || wort === "peronaeus" ? "fibularis" : wort === "posteriores" ? "dorsales" : wort === "pl" ? "plexus" : wort))
     .filter((wort) => wort && !NERV_WOERTER.has(wort));
-  return NERVEN.filter((nerv) => {
+  const nennt = (nerv) => {
     const k = nerv.split(" ").length;
     for (let i = 0; i + k <= woerter.length; i++) {
       if (damerau(woerter.slice(i, i + k).join(" "), nerv, grenze(nerv.length)) <= grenze(nerv.length)) return true;
     }
     return false;
-  });
+  };
+  const genannt = NERVEN.filter(nennt);
+  return genannt.length ? genannt : NERVEN_NOTFALL.filter(nennt);
 }
 
 /** Alle Nerven der Lösung müssen genannt sein (bei „oder“ genügt einer), ohne fremde Nerven. */
