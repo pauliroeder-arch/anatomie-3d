@@ -192,7 +192,7 @@ class Viewer {
       enableDamping: true,
       dampingFactor: 0.12,
       minDistance: NAH,
-      maxDistance: 3,
+      maxDistance: 8,
       rotateSpeed: 0.8,
       zoomSpeed: 0.9,
     });

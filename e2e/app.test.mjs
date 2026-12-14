@@ -267,6 +267,59 @@ test("Startansicht zeigt beide Beine", { timeout: 90_000 }, async (t) => {
   }
 });
 
+/** Alle acht Ecken der Box jedes Knochen-Netzes liegen im Bild (Seitenabstand höchstens `rand` des Bildes). */
+const ganzesModellImBild = (seite) =>
+  seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    viewer.zeichne();
+    const ausserhalb = [];
+    let netze = 0;
+    for (const [id, netz] of viewer.objekte) {
+      const box = new viewer.box.constructor().setFromObject(netz);
+      netze += 1;
+      for (let i = 0; i < 8; i++) {
+        const p = viewer.bildschirmPosition([i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z]);
+        const rahmen = viewer.renderer.domElement.getBoundingClientRect();
+        if (p.x < rahmen.left || p.x > rahmen.right || p.y < rahmen.top || p.y > rahmen.bottom) {
+          ausserhalb.push(id);
+          break;
+        }
+      }
+    }
+    return { netze, ausserhalb };
+  });
+
+for (const [name, breite, hoehe] of [["Desktop 1280×800", 1280, 800], ["Handy 390×844", 390, 844]]) {
+  test(`Startansicht: ganzes Modell (Becken bis Kopf, Arme, Hände, Füße) im Bild, ${name}`, { timeout: 90_000 }, async (t) => {
+    const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe });
+    await bereit(seite);
+    const { netze, ausserhalb } = await ganzesModellImBild(seite);
+    assert.ok(netze >= 181, `nur ${netze} Knochen-Netze`);
+    assert.deepEqual(ausserhalb, [], "Knochen außerhalb des Bildes");
+    for (const id of ["os-pisiforme-r", "os-pisiforme-l", "calcaneus-r", "calcaneus-l", "femur-r", "femur-l"]) {
+      assert.ok((await position(seite, id)).sichtbar, `${id} nicht im Bild`);
+    }
+    // Das Modell füllt das Bild nicht winzig: Es braucht mindestens 3 % der Fläche.
+    assert.ok((await bildAuswerten(seite)).anteil > 0.03, "Modell zu klein im Bild");
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
+
+test("Kleine Handknochen: Tipp auf das rechte Erbsenbein wählt es (Knochen-Ebene, Kamera nah an der Hand)", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await bereit(seite);
+  await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    viewer.fliegeZu({ mitte: viewer.mitteVon("os-pisiforme-r"), radius: 0.05 });
+    viewer.zeichne();
+  });
+  const p = await position(seite, "os-pisiforme-r");
+  assert.ok(p.sichtbar, "Erbsenbein nicht im Bild");
+  await seite.mouse.click(p.x, p.y);
+  assert.equal(await auswahl(seite), "os-pisiforme-r");
+  assert.deepEqual(konsolenfehler, []);
+});
+
 test("Tipp auf das linke Femur wählt femur-l", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   await bereit(seite);
