@@ -74,3 +74,38 @@ Quellen:
 
 Quellen:
 - DC: [Ligamentum capitis costae radiatum](https://flexikon.doccheck.com/de/Ligamentum_capitis_costae_radiatum), [Ligamentum costotransversarium](https://flexikon.doccheck.com/de/Ligamentum_costotransversarium), [Articulatio costovertebralis](https://flexikon.doccheck.com/de/Articulatio_costovertebralis)
+
+### Deutsche Namen der Bänder von Arm und Rumpf
+
+Nur Namen, die eine gelesene Quelle nennt. „–“ = kein deutscher Name in den Quellen.
+
+| Latein | Deutsch | Quelle |
+| --- | --- | --- |
+| Lig. acromioclaviculare | akromioklavikulärer Bandapparat | [WP: Schultereckgelenk](https://de.wikipedia.org/wiki/Schultereckgelenk) |
+| Lig. coracoclaviculare | korakoklavikuläre Bänder | [WP: Schultereckgelenk](https://de.wikipedia.org/wiki/Schultereckgelenk) |
+| Lig. trapezoideum, Lig. conoideum | – | [DC](https://flexikon.doccheck.com/de/Ligamentum_trapezoideum) |
+| Lig. coracoacromiale | – | [DC](https://flexikon.doccheck.com/de/Ligamentum_coracoacromiale) |
+| Lig. coracohumerale | – | [DC](https://flexikon.doccheck.com/de/Ligamentum_coracohumerale) |
+| Ligg. glenohumeralia | – | [DC](https://flexikon.doccheck.com/de/Ligamenta_glenohumeralia) |
+| Labrum glenoidale | Pfannenlippe, Knorpellippe | [DC](https://flexikon.doccheck.com/de/Labrum_glenoidale), [WP: Schultergelenk](https://de.wikipedia.org/wiki/Schultergelenk) |
+| Lig. sternoclaviculare anterius / posterius | – | [DC](https://flexikon.doccheck.com/de/Ligamentum_sternoclaviculare_anterius) |
+| Lig. costoclaviculare | – (Synonyme: Lig. rhomboideum, Halsted-Ligament) | [DC](https://flexikon.doccheck.com/de/Ligamentum_costoclaviculare) |
+| Discus articularis (Art. sternoclavicularis) | Gelenkscheibe, Knorpelscheibe | [WP: Sternoklavikulargelenk](https://de.wikipedia.org/wiki/Sternoklavikulargelenk) |
+| Discus acromioclavicularis | Weitbrecht-Knorpel, Gelenkzwischenscheibe | [WP: Schultereckgelenk](https://de.wikipedia.org/wiki/Schultereckgelenk) |
+| Lig. collaterale ulnare (Ellenbogen) | Ellen-Seitenband | [WP: Ellenbogengelenk](https://de.wikipedia.org/wiki/Ellenbogengelenk) |
+| Lig. collaterale radiale (Ellenbogen) | Speichen-Seitenband, seitliches Speichenband | [WP: Ellenbogengelenk](https://de.wikipedia.org/wiki/Ellenbogengelenk), [DC](https://flexikon.doccheck.com/de/Ligamentum_collaterale_radiale) |
+| Lig. anulare radii | Speichenringband, Ringband | [DC](https://flexikon.doccheck.com/de/Ligamentum_anulare_radii), [WP](https://de.wikipedia.org/wiki/Ligamentum_anulare_radii) |
+| Retinaculum flexorum (Hand) | Karpalband (auch Lig. carpi transversum) | [DC](https://flexikon.doccheck.com/de/Retinaculum_musculorum_flexorum_manus), [WP: Handgelenk](https://de.wikipedia.org/wiki/Handgelenk) |
+| Retinaculum extensorum (Hand) | – | [DC](https://flexikon.doccheck.com/de/Retinaculum_extensorum) |
+| Lig. collaterale carpi ulnare (Handgelenk) | seitliches Ellenband | [WP: Handgelenk](https://de.wikipedia.org/wiki/Handgelenk) |
+| Lig. collaterale carpi radiale (Handgelenk) | seitliches Speichenband | [WP: Handgelenk](https://de.wikipedia.org/wiki/Handgelenk) |
+| Discus articularis (distales Radioulnargelenk; Discus ulnocarpalis, Discus triangularis) | Zwischengelenkscheibe | [WP: Handgelenk](https://de.wikipedia.org/wiki/Handgelenk), [DC](https://flexikon.doccheck.com/de/Discus_triangularis) |
+| Lig. longitudinale anterius | vorderes Längsband | [DC](https://flexikon.doccheck.com/de/Ligamentum_longitudinale_anterius), [WP](https://de.wikipedia.org/wiki/Ligamentum_longitudinale_anterius) |
+| Lig. longitudinale posterius | hinteres Längsband | [DC](https://flexikon.doccheck.com/de/Ligamentum_longitudinale_posterius) |
+| Ligg. flava | „gelbes Band“, gelbe Bänder | [WP](https://de.wikipedia.org/wiki/Ligamentum_flavum) |
+| Lig. supraspinale | – | [DC](https://flexikon.doccheck.com/de/Ligamentum_supraspinale) |
+| Ligg. interspinalia | Zwischendornfortsatzbänder | [WP: Wirbelsäule](https://de.wikipedia.org/wiki/Wirbels%C3%A4ule) |
+| Lig. nuchae | Nackenband | [DC](https://flexikon.doccheck.com/de/Ligamentum_nuchae), [WP](https://de.wikipedia.org/wiki/Ligamentum_nuchae) |
+| Disci intervertebrales | Bandscheiben, Zwischenwirbelscheiben | [DC](https://flexikon.doccheck.com/de/Discus_intervertebralis), [WP](https://de.wikipedia.org/wiki/Bandscheibe) |
+| Lig. capitis costae radiatum | – | [DC](https://flexikon.doccheck.com/de/Ligamentum_capitis_costae_radiatum) |
+| Lig. costotransversarium | – | [DC](https://flexikon.doccheck.com/de/Ligamentum_costotransversarium) |
