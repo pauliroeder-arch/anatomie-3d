@@ -1,4 +1,4 @@
-# Lernatlas untere Extremität
+# Lernatlas Bewegungsapparat
 
 Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen, Bänder und Muskeln, gebaut zum Lernen für die **mündliche Physio-Prüfung**.
 
