@@ -272,3 +272,13 @@ def test_status_gesetzt(inhalte_roh):
     assert in_app("punkt", links=True) == sichtbar(punkte_links)
     assert len(sichtbar(teile_links)) == zahl("Sichtbare linke Teile in der App")
     assert in_app("teil", links=True) == sichtbar(teile_links)
+
+
+def test_namenstabelle_liest_auch_abschnitt_2b(zf):
+    from pipeline.inhalte import REGIONEN, _namenstabelle
+
+    latein, deutsch = _namenstabelle(zf)
+    # Abschnitt 2 (Bein) und Abschnitt 2b (Arm und Rumpf) zusammen
+    assert {"Os coccygis", "Clavicula", "Os scaphoideum"} <= latein
+    assert {"Steißbein", "Schlüsselbein", "Kahnbein", "Speichenkopf"} <= deutsch
+    assert {"Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb"} <= REGIONEN

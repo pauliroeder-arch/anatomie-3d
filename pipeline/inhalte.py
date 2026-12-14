@@ -19,8 +19,12 @@ from pipeline.zusammenfassung import Zusammenfassung, normal
 ABSCHNITT_MUSKELN = "3. Muskulatur: Ursprung und Ansatz"
 ABSCHNITT_FEMUR = "Femur: Knochenpunkte und was dort ansetzt"
 ABSCHNITT_NAMEN = "Namen und Gelenkpartner (für die 3D-App ergänzt)"
+ABSCHNITT_NAMEN_OBEN = "Deutsche Namen obere Extremität und Rumpf"
 
-REGIONEN = {"Becken", "Wirbelsäule", "Femur", "Knie", "Unterschenkel", "Fuß"}
+REGIONEN = {
+    "Becken", "Wirbelsäule", "Femur", "Knie", "Unterschenkel", "Fuß",
+    "Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb",
+}
 RADIUS_MM = {"punkt": 10, "linie": 20, "flaeche": 25}  # Vorgabe je Form
 RADIUS_TEIL_MM = 45
 STATUS = {"ungeprüft", "geprüft"}
@@ -199,10 +203,13 @@ def _varianten(zelle: str) -> set[str]:
 
 @functools.lru_cache(maxsize=None)
 def _namenstabelle(zf: Zusammenfassung) -> tuple[frozenset[str], frozenset[str]]:
-    """Lateinische und deutsche Namen der Namenstabelle (Abschnitt 2)."""
-    (tabelle,) = [t for t in zf.tabellen(ABSCHNITT_NAMEN) if t.kopf[:2] == ["Latein", "Deutsch"]]
-    latein = frozenset(v for z in tabelle.zeilen for v in _varianten(z[0]))
-    deutsch = frozenset(v for z in tabelle.zeilen for v in _varianten(z[1]))
+    """Lateinische und deutsche Namen der Namenstabellen (Abschnitt 2 und Abschnitt 2b)."""
+    tabellen = [
+        t for ueberschrift in (ABSCHNITT_NAMEN, ABSCHNITT_NAMEN_OBEN)
+        for t in zf.tabellen(ueberschrift) if t.kopf[:2] == ["Latein", "Deutsch"]
+    ]
+    latein = frozenset(v for t in tabellen for z in t.zeilen for v in _varianten(z[0]))
+    deutsch = frozenset(v for t in tabellen for z in t.zeilen for v in _varianten(z[1]))
     return latein, deutsch
 
 
