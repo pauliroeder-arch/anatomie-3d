@@ -232,3 +232,156 @@ Quellen: [DC: Rippe](https://flexikon.doccheck.com/de/Costa), [WP: Rippe](https:
 - **Sulcus costae** am Unterrand: Furche für Interkostalnerven und -gefäße.
 - Rippe 1 liegt zwischen C7 und Th1. Die Spitze der Rippe 11 ist seitlich, die der Rippe 12 hinten tastbar (WP: Brustkorb).
 - **Costae verae, spuriae, fluctuantes**: siehe Grundbegriffe (⚠️ Zählung der spuriae je nach Quelle).
+
+## Gelenke (Latein, Deutsch, Gelenkpartner)
+
+| Gelenk | Gelenkpartner | Quelle |
+| --- | --- | --- |
+| Art. sternoclavicularis (Sternoklavikulargelenk, SC-Gelenk) | Incisura clavicularis des Manubrium sterni und Extremitas sternalis der Clavicula; Sattelgelenk mit Discus articularis. Verbindet den Schultergürtel mit dem Rumpf. | [DC: Articulatio sternoclavicularis](https://flexikon.doccheck.com/de/Articulatio_sternoclavicularis) |
+| Art. acromioclavicularis (Akromioklavikulargelenk, Schultereckgelenk, AC-Gelenk) | Extremitas acromialis der Clavicula und Acromion der Scapula; plane Diarthrose, funktionell wie ein Kugelgelenk | [DC: Articulatio acromioclavicularis](https://flexikon.doccheck.com/de/Articulatio_acromioclavicularis) |
+| Art. humeri (Schultergelenk, Glenohumeralgelenk) | Caput humeri und Cavitas glenoidalis der Scapula (mit Labrum glenoidale); das beweglichste Kugelgelenk des Körpers | [DC: Articulatio humeri](https://flexikon.doccheck.com/de/Articulatio_humeri) |
+| Art. cubiti (Ellenbogengelenk) | zusammengesetztes Gelenk aus 3 Teilgelenken (Humerus mit Radius und Ulna), gemeinsame Kapsel | [DC: Articulatio cubiti](https://flexikon.doccheck.com/de/Articulatio_cubiti) |
+| – Art. humeroulnaris (Humeroulnargelenk) | Trochlea humeri und Incisura trochlearis der Ulna; Scharniergelenk (Beugung, Streckung) | [DC: Articulatio cubiti](https://flexikon.doccheck.com/de/Articulatio_cubiti) |
+| – Art. humeroradialis (Humeroradialgelenk) | Capitulum humeri und Fovea articularis capitis radii; von der Gelenkform ein Kugelgelenk, durch die Membrana interossea auf 2 Freiheitsgrade begrenzt | [DC: Articulatio cubiti](https://flexikon.doccheck.com/de/Articulatio_cubiti) |
+| – Art. radioulnaris proximalis (proximales Radioulnargelenk) | Circumferentia articularis des Radiuskopfes mit Incisura radialis der Ulna und Lig. anulare radii; Zapfengelenk (Drehgelenk) | [DC: Articulatio radioulnaris proximalis](https://flexikon.doccheck.com/de/Articulatio_radioulnaris_proximalis) |
+| Art. radioulnaris distalis (distales Radioulnargelenk) | Caput ulnae und distales Radiusende (Incisura ulnaris); Radgelenk, mit dem proximalen zusammen Pronation und Supination | [DC: Articulatio radioulnaris distalis](https://flexikon.doccheck.com/de/Articulatio_radioulnaris_distalis), [DC: Radius](https://flexikon.doccheck.com/de/Radius) |
+| Art. radiocarpalis (proximales Handgelenk) | distales Radiusende und Discus articularis mit Os scaphoideum, Os lunatum, Os triquetrum; funktionell ein Eigelenk. **Die Ulna ist nicht direkt beteiligt.** | [DC: Handgelenk](https://flexikon.doccheck.com/de/Articulatio_radiocarpalis) |
+| Art. mediocarpalis (distales Handgelenk) | s-förmiger Gelenkspalt zwischen proximaler und distaler Handwurzelreihe; verzahntes Scharniergelenk, wirkt mit der Art. radiocarpalis als Einheit | [DC: Handgelenk](https://flexikon.doccheck.com/de/Articulatio_radiocarpalis) |
+| Art. carpometacarpalis pollicis (Daumensattelgelenk, CMC I) | Os trapezium und Os metacarpi I; Sattelgelenk, **als einziges** der 5 Karpometakarpalgelenke frei beweglich (die anderen Amphiarthrosen) | [DC: Articulatio carpometacarpalis pollicis](https://flexikon.doccheck.com/de/Articulatio_carpometacarpalis_pollicis) |
+| Artt. metacarpophalangeae (Fingergrundgelenke) | Caput der Ossa metacarpi und Phalanx proximalis. II–V Kugel-/Eigelenke, Daumen (I) Scharniergelenk | [DC: Articulatio metacarpophalangealis](https://flexikon.doccheck.com/de/Articulatio_metacarpophalangealis), [DC: Fingergelenk](https://flexikon.doccheck.com/de/Fingergelenk) |
+| Artt. interphalangeae manus (Fingermittel- und Fingerendgelenke) | Mittelgelenke (PIP): Phalanx proximalis und media, nur Finger II–V. Endgelenke (DIP): Phalanx media und distalis. Beide Scharniergelenke. | [DC: Fingergelenk](https://flexikon.doccheck.com/de/Fingergelenk), [DC: Articulatio interphalangealis proximalis](https://flexikon.doccheck.com/de/Articulatio_interphalangealis_proximalis), [DC: Fingerendgelenk](https://flexikon.doccheck.com/de/Fingerendgelenk) |
+| Art. atlantooccipitalis (oberes Kopfgelenk) | Facies articulares superiores des Atlas und Condyli occipitales des Os occipitale; Eigelenk (Nickbewegung) | [DC: Articulatio atlantooccipitalis](https://flexikon.doccheck.com/de/Articulatio_atlantooccipitalis) |
+| Art. atlantoaxialis (unteres Kopfgelenk) | Atlas und Axis: **mittleres** Gelenk (Dens axis mit Fovea dentis des Atlas und Lig. transversum atlantis, Radgelenk) und **2 seitliche** Gelenke (Gelenkfortsätze) | [DC: Articulatio atlantoaxialis](https://flexikon.doccheck.com/de/Articulatio_atlantoaxialis) |
+| Artt. zygapophysiales (Wirbelbogengelenke, Facettengelenke) | Procc. articulares superiores eines Wirbels und inferiores des nächst höheren; kleine plane Gelenke | [DC: Zwischenwirbelgelenk](https://flexikon.doccheck.com/de/Zwischenwirbelgelenk) |
+| Artt. costovertebrales (Rippenwirbelgelenke) | zwei Anteile: Art. capitis costae (Caput costae und Wirbelkörper bzw. Foveae costales zweier Nachbarwirbel) und Art. costotransversaria (Collum bzw. Tuberculum costae und Proc. transversus). Rippe 1, 11, 12 nur mit dem gleichzahligen Wirbel. | [DC: Articulatio costovertebralis](https://flexikon.doccheck.com/de/Articulatio_costovertebralis), [DC: Brustwirbelsäule](https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule) |
+| Artt. sternocostales (Brustbein-Rippen-Gelenke) | Rippenknorpel der Rippen 2–7 und Incisurae costales des Sternum; straff, wenig beweglich | [DC: Articulatio sternocostalis](https://flexikon.doccheck.com/de/Articulatio_sternocostalis) |
+
+## Deutsche Namen (Latein, Deutsch, Quelle)
+
+Nur Namen, die eine gelesene Quelle nennt.
+
+| Latein | Deutsch | Quelle |
+| --- | --- | --- |
+| Clavicula | Schlüsselbein | [DC: Clavicula](https://flexikon.doccheck.com/de/Clavicula) |
+| Scapula | Schulterblatt | [DC: Scapula](https://flexikon.doccheck.com/de/Scapula) |
+| Humerus | Oberarmknochen | [DC: Humerus](https://flexikon.doccheck.com/de/Humerus) |
+| Radius | Speiche | [DC: Radius](https://flexikon.doccheck.com/de/Radius) |
+| Ulna | Elle | [DC: Ulna](https://flexikon.doccheck.com/de/Ulna) |
+| Acromion | Schulterhöhe | [DC: Scapula](https://flexikon.doccheck.com/de/Scapula) |
+| Spina scapulae | Schultergräte | [DC: Scapula](https://flexikon.doccheck.com/de/Scapula) |
+| Proc. coracoideus | Rabenschnabelfortsatz | [DC: Scapula](https://flexikon.doccheck.com/de/Scapula) |
+| Cavitas glenoidalis | Gelenkpfanne des Schulterblatts | [DC: Scapula](https://flexikon.doccheck.com/de/Scapula) |
+| Angulus superior scapulae | oberer Schulterblattwinkel | [WP: Schulterblatt](https://de.wikipedia.org/wiki/Schulterblatt) |
+| Angulus inferior scapulae | unterer Schulterblattwinkel | [WP: Schulterblatt](https://de.wikipedia.org/wiki/Schulterblatt) |
+| Angulus lateralis scapulae | seitlicher Schulterblattwinkel („Schulterkopf“) | [WP: Schulterblatt](https://de.wikipedia.org/wiki/Schulterblatt) |
+| Margo medialis scapulae | Innenrand (zur Wirbelsäule) | [WP: Schulterblatt](https://de.wikipedia.org/wiki/Schulterblatt) |
+| Margo lateralis scapulae | seitlicher Rand | [WP: Schulterblatt](https://de.wikipedia.org/wiki/Schulterblatt) |
+| Incisura scapulae | Schulterblatteinschnitt | [WP: Schulterblatt](https://de.wikipedia.org/wiki/Schulterblatt) |
+| Caput humeri | Oberarmkopf | [DC: Humerus](https://flexikon.doccheck.com/de/Humerus) |
+| Collum anatomicum (humeri) | Hals des Oberarmknochens | [WP: Oberarmknochen](https://de.wikipedia.org/wiki/Oberarmknochen) |
+| Capitulum humeri | Köpfchen des Oberarms (Oberarmknochenköpfchen) | [DC: Radius](https://flexikon.doccheck.com/de/Radius), [WP: Oberarmknochen](https://de.wikipedia.org/wiki/Oberarmknochen) |
+| Trochlea humeri | Gelenkrolle | [WP: Oberarmknochen](https://de.wikipedia.org/wiki/Oberarmknochen) |
+| Caput radii | Speichenkopf (Radiuskopf, Radiusköpfchen) | [WP: Radius (Anatomie)](https://de.wikipedia.org/wiki/Radius_(Anatomie)) |
+| Collum radii | Speichenhals | [WP: Radius (Anatomie)](https://de.wikipedia.org/wiki/Radius_(Anatomie)) |
+| Tuberositas radii | Speichenbeinbeule (so nur bei WP, unüblich) | [WP: Radius (Anatomie)](https://de.wikipedia.org/wiki/Radius_(Anatomie)) |
+| Proc. styloideus radii | Griffelfortsatz der Speiche | [DC: Radius](https://flexikon.doccheck.com/de/Radius) |
+| Olecranon | Ellenbogenhöcker | [WP: Ulna](https://de.wikipedia.org/wiki/Ulna) |
+| Caput ulnae | Ellenkopf | [WP: Ulna](https://de.wikipedia.org/wiki/Ulna) |
+| Proc. styloideus ulnae | Griffelfortsatz der Elle | [DC: Ulna](https://flexikon.doccheck.com/de/Ulna) |
+| Ossa carpi | Handwurzelknochen | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen) |
+| Os scaphoideum | Kahnbein | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [DC: Os scaphoideum](https://flexikon.doccheck.com/de/Os_scaphoideum) |
+| Os lunatum | Mondbein | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [DC: Os lunatum](https://flexikon.doccheck.com/de/Os_lunatum) |
+| Os triquetrum | Dreiecksbein (DC: Dreieckbein) | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [DC: Os triquetrum](https://flexikon.doccheck.com/de/Os_triquetrum) |
+| Os pisiforme | Erbsenbein | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [DC: Os pisiforme](https://flexikon.doccheck.com/de/Os_pisiforme) |
+| Os trapezium | großes Vieleckbein | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [DC: Os trapezium](https://flexikon.doccheck.com/de/Os_trapezium) |
+| Os trapezoideum | kleines Vieleckbein | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [DC: Os trapezoideum](https://flexikon.doccheck.com/de/Os_trapezoideum) |
+| Os capitatum | Kopfbein | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [DC: Os capitatum](https://flexikon.doccheck.com/de/Os_capitatum) |
+| Os hamatum | Hakenbein | [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [DC: Os hamatum](https://flexikon.doccheck.com/de/Os_hamatum) |
+| Hamulus ossis hamati | Hakenfortsatz | [DC: Os hamatum](https://flexikon.doccheck.com/de/Os_hamatum) |
+| Ossa metacarpi | Mittelhandknochen | [DC: Os metacarpale](https://flexikon.doccheck.com/de/Os_metacarpale) |
+| Basis, Corpus, Caput metacarpi | Basis, Schaft, Köpfchen | [DC: Os metacarpale](https://flexikon.doccheck.com/de/Os_metacarpale) |
+| Phalanges manus | Fingerknochen (Fingerglieder) | [WP: Fingerknochen](https://de.wikipedia.org/wiki/Fingerknochen) |
+| Phalanx proximalis, media, distalis (Hand) | Fingergrundglied, Fingermittelglied, Fingerendglied | [DC: Fingergelenk](https://flexikon.doccheck.com/de/Fingergelenk) |
+| Vertebra cervicalis | Halswirbel | [DC: Halswirbelsäule](https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule) |
+| Atlas (C1) | erster Halswirbel, „Nicker“ | [DC: Atlas](https://flexikon.doccheck.com/de/Atlas) |
+| Axis (C2) | zweiter Halswirbel, „Dreher“ | [DC: Axis](https://flexikon.doccheck.com/de/Axis) |
+| Dens axis | Axiszahn | [WP: Halswirbel](https://de.wikipedia.org/wiki/Halswirbel) |
+| Vertebra prominens (C7) | 7. Halswirbel | [DC: Vertebra prominens](https://flexikon.doccheck.com/de/Vertebra_prominens) |
+| Corpus vertebrae, Arcus vertebrae | Wirbelkörper, Wirbelbogen | [DC: Halswirbelsäule](https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule) |
+| Procc. transversi, Procc. spinosi | Querfortsätze, Dornfortsätze | [DC: Halswirbelsäule](https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule) |
+| Sternum | Brustbein | [DC: Sternum](https://flexikon.doccheck.com/de/Sternum) |
+| Manubrium sterni | Handgriff des Brustbeins | [DC: Sternum](https://flexikon.doccheck.com/de/Sternum) |
+| Corpus sterni | Körper des Brustbeins | [DC: Sternum](https://flexikon.doccheck.com/de/Sternum) |
+| Proc. xiphoideus | Schwertfortsatz | [DC: Sternum](https://flexikon.doccheck.com/de/Sternum) |
+| Incisura jugularis (Fossa jugularis) | Drosselgrube | [WP: Brustbein](https://de.wikipedia.org/wiki/Brustbein) |
+| Angulus sterni (Angulus Ludovici) | Brustbeinwinkel | [WP: Brustkorb](https://de.wikipedia.org/wiki/Brustkorb), [WP: Brustbein](https://de.wikipedia.org/wiki/Brustbein) |
+| Costa | Rippe | [DC: Rippe](https://flexikon.doccheck.com/de/Costa) |
+| Costae verae | wahre (echte) Rippen | [DC: Rippe](https://flexikon.doccheck.com/de/Costa), [WP: Rippe](https://de.wikipedia.org/wiki/Rippe) |
+| Costae spuriae | falsche (unechte) Rippen | [DC: Rippe](https://flexikon.doccheck.com/de/Costa), [WP: Rippe](https://de.wikipedia.org/wiki/Rippe) |
+| Costae affixae (DC) | befestigte Rippen | [DC: Rippe](https://flexikon.doccheck.com/de/Costa) |
+| Costae fluctuantes | freie Rippen (Fleischrippen) | [DC: Rippe](https://flexikon.doccheck.com/de/Costa), [WP: Rippe](https://de.wikipedia.org/wiki/Rippe) |
+| Caput costae, Collum costae, Corpus costae | Rippenkopf, Rippenhals, Rippenkörper | [DC: Rippe](https://flexikon.doccheck.com/de/Costa) |
+| Tuberculum costae, Angulus costae | Rippenhöcker, Rippenwinkel | [DC: Rippe](https://flexikon.doccheck.com/de/Costa) |
+| Cartilago costalis | Rippenknorpel | [DC: Rippe](https://flexikon.doccheck.com/de/Costa) |
+
+Ohne deutschen Namen in den gelesenen Quellen (bleiben lateinisch): Fossa supraspinata/infraspinata/subscapularis, Tuberculum supra- und infraglenoidale, Tuberculum majus/minus, Collum chirurgicum, Sulcus intertubercularis, Cristae tuberculorum, Tuberositas deltoidea, Sulcus nervi radialis und ulnaris, Epicondylus medialis/lateralis humeri, Fossa olecrani, Proc. coronoideus, Tuberositas ulnae, Tuberculum ossis scaphoidei.
+
+## Quellen (alle gelesen)
+
+**DocCheck Flexikon**
+
+- Clavicula – https://flexikon.doccheck.com/de/Clavicula
+- Scapula – https://flexikon.doccheck.com/de/Scapula
+- Humerus – https://flexikon.doccheck.com/de/Humerus
+- Radius – https://flexikon.doccheck.com/de/Radius
+- Ulna – https://flexikon.doccheck.com/de/Ulna
+- Os scaphoideum – https://flexikon.doccheck.com/de/Os_scaphoideum
+- Os lunatum – https://flexikon.doccheck.com/de/Os_lunatum
+- Os triquetrum – https://flexikon.doccheck.com/de/Os_triquetrum
+- Os pisiforme – https://flexikon.doccheck.com/de/Os_pisiforme
+- Os trapezium – https://flexikon.doccheck.com/de/Os_trapezium
+- Os trapezoideum – https://flexikon.doccheck.com/de/Os_trapezoideum
+- Os capitatum – https://flexikon.doccheck.com/de/Os_capitatum
+- Os hamatum – https://flexikon.doccheck.com/de/Os_hamatum
+- Os metacarpale – https://flexikon.doccheck.com/de/Os_metacarpale
+- Atlas – https://flexikon.doccheck.com/de/Atlas
+- Axis – https://flexikon.doccheck.com/de/Axis
+- Vertebra prominens – https://flexikon.doccheck.com/de/Vertebra_prominens
+- Halswirbelsäule – https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule
+- Brustwirbelsäule – https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule
+- Sternum – https://flexikon.doccheck.com/de/Sternum
+- Rippe (Costa) – https://flexikon.doccheck.com/de/Costa
+- Articulatio sternoclavicularis – https://flexikon.doccheck.com/de/Articulatio_sternoclavicularis
+- Articulatio acromioclavicularis – https://flexikon.doccheck.com/de/Articulatio_acromioclavicularis
+- Articulatio humeri – https://flexikon.doccheck.com/de/Articulatio_humeri
+- Articulatio cubiti – https://flexikon.doccheck.com/de/Articulatio_cubiti
+- Articulatio radioulnaris proximalis – https://flexikon.doccheck.com/de/Articulatio_radioulnaris_proximalis
+- Articulatio radioulnaris distalis – https://flexikon.doccheck.com/de/Articulatio_radioulnaris_distalis
+- Handgelenk (Articulatio radiocarpalis) – https://flexikon.doccheck.com/de/Articulatio_radiocarpalis
+- Articulatio carpometacarpalis pollicis – https://flexikon.doccheck.com/de/Articulatio_carpometacarpalis_pollicis
+- Articulatio metacarpophalangealis – https://flexikon.doccheck.com/de/Articulatio_metacarpophalangealis
+- Fingergelenk – https://flexikon.doccheck.com/de/Fingergelenk
+- Articulatio interphalangealis proximalis – https://flexikon.doccheck.com/de/Articulatio_interphalangealis_proximalis
+- Fingerendgelenk – https://flexikon.doccheck.com/de/Fingerendgelenk
+- Articulatio atlantooccipitalis – https://flexikon.doccheck.com/de/Articulatio_atlantooccipitalis
+- Articulatio atlantoaxialis – https://flexikon.doccheck.com/de/Articulatio_atlantoaxialis
+- Articulatio costovertebralis – https://flexikon.doccheck.com/de/Articulatio_costovertebralis
+- Articulatio sternocostalis – https://flexikon.doccheck.com/de/Articulatio_sternocostalis
+- Zwischenwirbelgelenk – https://flexikon.doccheck.com/de/Zwischenwirbelgelenk
+
+**Wikipedia (deutsch)**
+
+- Schlüsselbein – https://de.wikipedia.org/wiki/Schl%C3%BCsselbein
+- Schulterblatt – https://de.wikipedia.org/wiki/Schulterblatt
+- Schultergürtel – https://de.wikipedia.org/wiki/Schultergürtel
+- Oberarmknochen – https://de.wikipedia.org/wiki/Oberarmknochen
+- Radius (Anatomie) – https://de.wikipedia.org/wiki/Radius_(Anatomie)
+- Ulna – https://de.wikipedia.org/wiki/Ulna
+- Handwurzelknochen – https://de.wikipedia.org/wiki/Handwurzelknochen
+- Mittelhandknochen – https://de.wikipedia.org/wiki/Mittelhandknochen
+- Fingerknochen – https://de.wikipedia.org/wiki/Fingerknochen
+- Wirbelsäule – https://de.wikipedia.org/wiki/Wirbels%C3%A4ule
+- Halswirbel – https://de.wikipedia.org/wiki/Halswirbel
+- Brustbein – https://de.wikipedia.org/wiki/Brustbein
+- Rippe – https://de.wikipedia.org/wiki/Rippe
+- Brustkorb – https://de.wikipedia.org/wiki/Brustkorb
