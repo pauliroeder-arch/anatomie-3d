@@ -1,0 +1,30 @@
+# Entwurf 6b-1a: Muskeln von Schultergürtel, Schultergelenk, Oberarm und Unterarm
+
+Aus Nachschlagewerken zusammengestellt (Skript obere Extremität/Rumpf fehlt).
+
+Quellen: DocCheck Flexikon (DC) und deutsche Wikipedia (WP). Jede Zelle steht auf einer Seite, die gelesen wurde. Wo DC und WP abweichen, steht die DC-Angabe in der Zelle und die Abweichung in der Fußnote unter der Tabelle.
+
+### Schultergürtelmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Trapezius**: Pars descendens | Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6 | laterales Drittel Clavicula | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv) | hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite |
+| **Trapezius**: Pars transversa | Dornfortsätze C7–Th3 | Acromion | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 | zieht die Scapula zur Wirbelsäule (Retraktion) |
+| **Trapezius**: Pars ascendens | Dornfortsätze Th4–Th12 | Spina scapulae | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 | senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale) |
+| **Rhomboideus major** | Dornfortsätze Th1–Th4, Lig. supraspinale | Margo medialis scapulae (unterhalb der Spina scapulae) | N. dorsalis scapulae (C5, mit C4 und teils C6) | fixiert die Scapula am Rumpf, zieht sie nach kranial-medial |
+| **Rhomboideus minor** | Dornfortsätze C6–C7, Lig. nuchae | Margo medialis scapulae (in Höhe der Spina scapulae) | N. dorsalis scapulae (C5, mit C4 und teils C6) | fixiert die Scapula am Rumpf, zieht sie nach kranial-medial |
+| **Levator scapulae** | Procc. transversi C1–C2, Tubercula posteriora C3–C4 | Angulus superior und Margo medialis scapulae (oberhalb der Spina scapulae) | N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5) | hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite |
+| **Serratus anterior** | Rippen 1–9: Pars superior 1.–2., Pars intermedia 2.–3., Pars inferior 4.–9. Rippe | Pars superior: Angulus superior scapulae; Pars intermedia: Margo medialis; Pars inferior: Margo medialis und Angulus inferior | N. thoracicus longus (C5–C7) | fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen |
+| **Pectoralis minor** | 3.–5. Rippe | Proc. coracoideus (medialer Rand, kraniale Fläche) | Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7) | zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen |
+| **Subclavius** | 1. Rippe und 1. Rippenknorpel | Unterseite Clavicula (mittleres und laterales Drittel), zwischen Lig. costoclaviculare und Lig. conoideum | N. subclavius (C5, C6) | zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen |
+
+Hinweise zu Abweichungen: Trapezius Pars descendens: WP nennt Dornfortsätze **C2–C6**, DC **C2–C7** (hier WP für die Teile, DC für Gesamtmuskel; Gesamtursprung DC: Dornfortsätze C2–C7, Tuberculum posterius atlantis, Th-Dornfortsätze). Pectoralis minor: WP nennt Segmente **C6–C8**, DC C8–Th1 (medialis) und C5–C7 (lateralis). Rhomboideus minor Segmente: WP C4–C5, DC C5 (mit C4, teils C6). Levator scapulae: WP Segmente C4–C6, DC „3. bis 5. Zervikalnerv“.
+
+Quellen:
+- Trapezius: [DC](https://flexikon.doccheck.com/de/Musculus_trapezius), [WP](https://de.wikipedia.org/wiki/Musculus_trapezius)
+- Rhomboideus major: [DC](https://flexikon.doccheck.com/de/Musculus_rhomboideus_major), [WP](https://de.wikipedia.org/wiki/Musculus_rhomboideus_major)
+- Rhomboideus minor: [DC](https://flexikon.doccheck.com/de/Musculus_rhomboideus_minor), [WP](https://de.wikipedia.org/wiki/Musculus_rhomboideus_minor)
+- Levator scapulae: [DC](https://flexikon.doccheck.com/de/Musculus_levator_scapulae), [WP](https://de.wikipedia.org/wiki/Musculus_levator_scapulae)
+- Serratus anterior: [DC](https://flexikon.doccheck.com/de/Musculus_serratus_anterior), [WP](https://de.wikipedia.org/wiki/Musculus_serratus_anterior)
+- Pectoralis minor: [DC](https://flexikon.doccheck.com/de/Musculus_pectoralis_minor), [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_minor)
+- Subclavius: [DC](https://flexikon.doccheck.com/de/Musculus_subclavius), [WP](https://de.wikipedia.org/wiki/Musculus_subclavius)
