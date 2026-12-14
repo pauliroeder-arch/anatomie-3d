@@ -15,8 +15,8 @@ async function ladeDrei() {
     import("three/addons/libs/meshopt_decoder.module.js"),
   ]);
 }
-// Die Modelle sind mit meshopt gepackt (gltfpack -cc): Die Seite bleibt so klein, dass sie auch in der Claude-App
-// auf älterem iOS öffnet (scripts/einzeldatei.mjs, IOS_GRENZE).
+// Die Modelle sind mit meshopt gepackt (gltfpack -cc): Die Seite bleibt so klein, dass sie in der Claude-App öffnet
+// (scripts/einzeldatei.mjs, GROESSEN_GRENZE).
 const neuerLader = () => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 const KNOCHEN = 0xdccfb2;

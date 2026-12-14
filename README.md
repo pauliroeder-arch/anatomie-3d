@@ -101,7 +101,7 @@ npm run einzeldatei
    - `app/data/strukturen.json` eingebettet, dazu jedes Modell aus `MODELLE` (`app/js/modell.js`), gzip-gepackt; der Browser entpackt es selbst (`DecompressionStream`).
    - three.js und die Schrift kommen weiter von ihren CDNs.
 2. Der Bau bricht ab, wenn die Seite über **16 MiB** käme oder noch auf eigene Dateien zeigt.
-   - **Für iOS klein halten:** In der Claude-App auf iOS vor 26.2 öffnete die Seite mit 6,0 MiB, mit 9,0 MiB kam „This browser isn't supported“. Ein Test (`IOS_GRENZE` in `scripts/einzeldatei.mjs`) hält sie darum bei höchstens 6,0 MiB. Die Modelle sind dafür mit meshopt gepackt (`gltfpack -cc`, Lage jedes Punkts unverändert); die App entpackt sie mit dem `MeshoptDecoder` von three.js.
+   - **Seite klein halten:** Ein Test (`GROESSEN_GRENZE` in `scripts/einzeldatei.mjs`) hält die Seite bei höchstens 12 MB. Die Modelle sind dafür mit meshopt gepackt (`gltfpack -cc`, Lage jedes Punkts unverändert); die App entpackt sie mit dem `MeshoptDecoder` von three.js.
 3. `dist/index.html` als **einzige Datei** des Artefakts veröffentlichen. Die übrigen Dateien dabei entfernen (`publish_files` im Modus `replace`).
 
 ## Testen

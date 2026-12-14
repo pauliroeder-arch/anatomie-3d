@@ -11,9 +11,9 @@ import { MODELLE } from "../app/js/modell.js";
 const APP = new URL("../app/", import.meta.url);
 export const MODUL_SKRIPT = '<script type="module" src="js/main.js"></script>';
 export const GRENZE = 16 * 1024 * 1024; // Bytes: so groß darf eine Artefakt-Seite höchstens sein
-// Bytes: die größte Seite, die in der Claude-App auf iOS vor 26.2 öffnete (Stand 12.12.2026). Darüber zeigte die App
-// „This browser isn't supported“ (9,0 MiB); claude.ai lässt dort offenbar nur kleine Seiten ohne Anmelde-Cookie zu.
-export const IOS_GRENZE = 6_302_014;
+// Bytes: so groß darf die Seite höchstens sein, damit sie in der Claude-App öffnet (Stand 14.12.2026;
+// die frühere Grenze für iOS vor 26.2 entfällt, das Gerät ist aktualisiert).
+export const GROESSEN_GRENZE = 12_000_000;
 
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und Modelle kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. Jedes Modell wird gzip-gepackt (der Browser entpackt es erst, wenn er es
