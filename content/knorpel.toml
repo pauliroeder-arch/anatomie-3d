@@ -4,7 +4,13 @@
 # erzeugten Paars; Paare der rechten Seite, die linken Zwillinge entstehen in pipeline/knorpel.py.
 latein = "Cartilago articularis"
 quelle = "doccheck-gelenkknorpel"
-ohne = ["syndesmosis-tibiofibularis", "isg", "symphyse", "art-sacrococcygea", "zwischenwirbel-*"]
+# Gelenke von Arm und Rumpf (Stufe 6a) stehen mit unter „ohne“: Gelenkknorpel kommt dort erst mit Stufe 6c.
+ohne = [
+  "syndesmosis-tibiofibularis", "isg", "symphyse", "art-sacrococcygea", "zwischenwirbel-*",
+  "art-sternoclavicularis", "art-acromioclavicularis", "art-humeri", "art-cubiti", "art-humero*", "art-radioulnaris-*",
+  "art-radiocarpalis", "art-mediocarpalis", "art-carpometacarpalis-pollicis", "fingergrundgelenk-*",
+  "fingermittelgelenk-*", "fingerendgelenk-*", "art-atlantoaxialis", "rippenwirbelgelenk-*", "sternokostalgelenk-*",
+]
 hinweis = "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt."
 
 [vorgabe]

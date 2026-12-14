@@ -173,6 +173,62 @@ url = "https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen"
 titel = "Wikipedia: Lendenwirbel"
 url = "https://de.wikipedia.org/wiki/Lendenwirbel"
 
+[quellen.wikipedia-radius]
+titel = "Wikipedia: Radius (Anatomie)"
+url = "https://de.wikipedia.org/wiki/Radius_(Anatomie)"
+
+[quellen.wikipedia-oberarmknochen]
+titel = "Wikipedia: Oberarmknochen"
+url = "https://de.wikipedia.org/wiki/Oberarmknochen"
+
+[quellen.doccheck-humerus]
+titel = "DocCheck Flexikon: Humerus"
+url = "https://flexikon.doccheck.com/de/Humerus"
+
+[quellen.doccheck-ulna]
+titel = "DocCheck Flexikon: Ulna"
+url = "https://flexikon.doccheck.com/de/Ulna"
+
+[quellen.wikipedia-ulna]
+titel = "Wikipedia: Ulna"
+url = "https://de.wikipedia.org/wiki/Ulna"
+
+[quellen.doccheck-art-radioulnaris-distalis]
+titel = "DocCheck Flexikon: Articulatio radioulnaris distalis"
+url = "https://flexikon.doccheck.com/de/Articulatio_radioulnaris_distalis"
+
+[quellen.doccheck-art-cubiti]
+titel = "DocCheck Flexikon: Articulatio cubiti"
+url = "https://flexikon.doccheck.com/de/Articulatio_cubiti"
+
+[quellen.doccheck-art-acromioclavicularis]
+titel = "DocCheck Flexikon: Articulatio acromioclavicularis"
+url = "https://flexikon.doccheck.com/de/Articulatio_acromioclavicularis"
+
+[quellen.doccheck-art-humeri]
+titel = "DocCheck Flexikon: Articulatio humeri"
+url = "https://flexikon.doccheck.com/de/Articulatio_humeri"
+
+[quellen.doccheck-art-radioulnaris-proximalis]
+titel = "DocCheck Flexikon: Articulatio radioulnaris proximalis"
+url = "https://flexikon.doccheck.com/de/Articulatio_radioulnaris_proximalis"
+
+[quellen.doccheck-clavicula]
+titel = "DocCheck Flexikon: Clavicula"
+url = "https://flexikon.doccheck.com/de/Clavicula"
+
+[quellen.wikipedia-schulterblatt]
+titel = "Wikipedia: Schulterblatt"
+url = "https://de.wikipedia.org/wiki/Schulterblatt"
+
+[quellen.doccheck-radius]
+titel = "DocCheck Flexikon: Radius"
+url = "https://flexikon.doccheck.com/de/Radius"
+
+[quellen.doccheck-scapula]
+titel = "DocCheck Flexikon: Scapula"
+url = "https://flexikon.doccheck.com/de/Scapula"
+
 # ================================================================ Knochen (41)
 
 [[knochen]]
@@ -687,6 +743,78 @@ deutsch_quelle = "doccheck-ossa-sesamoidea"
 aliase = ["Sesambeine der Großzehe"]
 zanatomy = "Sesamoid bones of foot.r"
 region = "Fuß"
+im_skript = true
+
+# ---- Stufe 6a (arm)
+
+[[knochen]]
+id = "clavicula-r"
+latein = "Clavicula"
+deutsch = "Schlüsselbein"
+deutsch_quelle = "doccheck-clavicula"
+zanatomy = "Clavicle.r"
+region = "Schultergürtel"
+merke = [
+  "S-förmiger Knochen (ca. 12–15 cm), nahezu waagerecht über dem vorderen oberen Thorax, **direkt unter der Haut tastbar**.",
+  "Unterseite des lateralen Drittels: **Tuberculum conoideum** (Lig. conoideum) und **Linea trapezoidea** (Lig. trapezoideum).",
+  "Klinik: Klavikulafraktur, mit etwa 15 % aller Knochenbrüche am zweithäufigsten.",
+]
+im_skript = true
+
+[[knochen]]
+id = "scapula-r"
+latein = "Scapula"
+deutsch = "Schulterblatt"
+deutsch_quelle = "doccheck-scapula"
+zanatomy = "Scapula.r"
+region = "Schultergürtel"
+merke = [
+  "Platter, dreieckiger Knochen, hinterer Teil des Schultergürtels; Gelenk mit Humerus und Clavicula, **Muskelursprung** für viele Muskeln.",
+  "Weitere: Margo superior (kürzester Rand) mit **Incisura scapulae** (N. suprascapularis zieht durch), Angulus lateralis („Schulterkopf“).",
+  "Klinik: **Scapula alata** (abstehendes Schulterblatt) bei Lähmung bestimmter Rücken- oder Schultermuskeln.",
+]
+im_skript = true
+
+[[knochen]]
+id = "humerus-r"
+latein = "Humerus"
+deutsch = "Oberarmknochen"
+deutsch_quelle = "doccheck-humerus"
+zanatomy = "Humerus.r"
+region = "Oberarm"
+merke = [
+  "Längster Knochen der oberen Extremität, Röhrenknochen mit **Extremitas proximalis**, **Corpus humeri**, **Extremitas distalis**.",
+  "Torsion: Neugeborene ca. 60°, Erwachsene ca. 20°. Kollodiaphysenwinkel 120–140°, Retrotorsionswinkel 25–40° (DC).",
+  "Klinik: Frakturen ca. 4–5 % aller Frakturen (proximal, Schaft, distal).",
+]
+im_skript = true
+
+[[knochen]]
+id = "radius-r"
+latein = "Radius"
+deutsch = "Speiche"
+deutsch_quelle = "doccheck-radius"
+zanatomy = "Radius.r"
+region = "Unterarm"
+merke = [
+  "Röhrenknochen des Unterarms, **daumenseitig** (lateral).",
+  "Der Radius ist an **4 Teilgelenken** beteiligt (Art. humeroradialis, Art. radioulnaris proximalis und distalis, Art. radiocarpalis).",
+  "Distal: **Facies articularis carpi** (Gelenkfläche zu den Handwurzelknochen), **Incisura ulnaris** (Kerbe für das Caput ulnae, bildet das distale Radioulnargelenk).",
+]
+im_skript = true
+
+[[knochen]]
+id = "ulna-r"
+latein = "Ulna"
+deutsch = "Elle"
+deutsch_quelle = "doccheck-ulna"
+zanatomy = "Ulna.r"
+region = "Unterarm"
+merke = [
+  "Röhrenknochen des Unterarms, **kleinfingerseitig** (medial); parallel zum Radius. Das Adjektiv „ulnar“ = zur Elle hin.",
+  "**Incisura trochlearis** (halbmondförmig, zwischen Olecranon und Proc. coronoideus): Gelenk mit der Trochlea humeri. **Incisura radialis** (seitlich am Proc. coronoideus): nimmt den Radiuskopf auf.",
+  "Klinik: Olecranonfraktur, Monteggia-Fraktur (Ulnaschaft + Luxation des Radiuskopfes), Ulnarisrinnensyndrom.",
+]
 im_skript = true
 
 # ================================================================ Teile (3)
@@ -1759,6 +1887,392 @@ anker = [{ regel = "extrem", knochen = "os-metatarsi-5-r", richtung = "rechts", 
 status = "geprüft"
 status_links = "geprüft"
 
+# ---- Stufe 6a (arm)
+
+[[punkt]]
+id = "extremitas-sternalis"
+latein = "Extremitas sternalis"
+knochen = "clavicula-r"
+form = "flaeche"
+anker = [{ merkmal = "Sternal end" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "extremitas-acromialis"
+latein = "Extremitas acromialis"
+knochen = "clavicula-r"
+form = "flaeche"
+anker = [{ merkmal = "Acromial end" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "acromion"
+latein = "Acromion"
+deutsch = "Schulterhöhe"
+deutsch_quelle = "doccheck-scapula"
+knochen = "scapula-r"
+form = "punkt"
+anker = [{ merkmal = "Acromion" }]
+tastbar = true
+tastbar_beleg = "**Acromion** (Schulterhöhe): Fortsatz der Spina scapulae, höchster Punkt des Schulterblatts, überdacht das Schultergelenk, tastbar; kleine ovale Fläche zur Clavicula (AC-Gelenk)."
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "spina-scapulae"
+latein = "Spina scapulae"
+deutsch = "Schultergräte"
+deutsch_quelle = "doccheck-scapula"
+knochen = "scapula-r"
+form = "linie"
+anker = [{ merkmal = "Spine of scapula" }]
+tastbar = true
+tastbar_beleg = "**Spina scapulae** (Schultergräte): Knochenleiste quer über die Rückenfläche, teilt sie in **Fossa supraspinata** (kleiner) und **Fossa infraspinata** (größer). Beim Menschen auf ganzer Länge tastbar."
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "processus-coracoideus"
+latein = "Proc. coracoideus"
+deutsch = "Rabenschnabelfortsatz"
+deutsch_quelle = "doccheck-scapula"
+knochen = "scapula-r"
+form = "punkt"
+anker = [{ merkmal = "Coracoid process" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "cavitas-glenoidalis"
+latein = "Cavitas glenoidalis"
+deutsch = "Gelenkpfanne des Schulterblatts"
+deutsch_quelle = "doccheck-scapula"
+knochen = "scapula-r"
+form = "flaeche"
+anker = [{ merkmal = "Glenoid fossa" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "tuberculum-supraglenoidale"
+latein = "Tuberculum supraglenoidale"
+knochen = "scapula-r"
+form = "punkt"
+anker = [{ merkmal = "Supraglenoid tubercle" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "tuberculum-infraglenoidale"
+latein = "Tuberculum infraglenoidale"
+knochen = "scapula-r"
+form = "punkt"
+anker = [{ merkmal = "Infraglenoid tubercle" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "margo-medialis-scapulae"
+latein = "Margo medialis scapulae"
+deutsch = "Innenrand"
+deutsch_quelle = "wikipedia-schulterblatt"
+knochen = "scapula-r"
+form = "linie"
+anker = [{ merkmal = "Medial border of scapula" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "margo-lateralis-scapulae"
+latein = "Margo lateralis scapulae"
+deutsch = "seitlicher Rand"
+deutsch_quelle = "wikipedia-schulterblatt"
+knochen = "scapula-r"
+form = "linie"
+anker = [{ merkmal = "Lateral border of scapula" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "angulus-superior-scapulae"
+latein = "Angulus superior scapulae"
+deutsch = "oberer Schulterblattwinkel"
+deutsch_quelle = "wikipedia-schulterblatt"
+knochen = "scapula-r"
+form = "punkt"
+anker = [{ merkmal = "Superior angle of scapula" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "angulus-inferior-scapulae"
+latein = "Angulus inferior scapulae"
+deutsch = "unterer Schulterblattwinkel"
+deutsch_quelle = "wikipedia-schulterblatt"
+knochen = "scapula-r"
+form = "punkt"
+anker = [{ merkmal = "Inferior angle of scapula" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "fossa-supraspinata"
+latein = "Fossa supraspinata"
+knochen = "scapula-r"
+form = "flaeche"
+anker = [{ merkmal = "Supraspinous fossa" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "fossa-infraspinata"
+latein = "Fossa infraspinata"
+knochen = "scapula-r"
+form = "flaeche"
+anker = [{ merkmal = "Infraspinous fossa" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "fossa-subscapularis"
+latein = "Fossa subscapularis"
+knochen = "scapula-r"
+form = "flaeche"
+anker = [{ merkmal = "Subscapular fossa" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "caput-humeri"
+latein = "Caput humeri"
+deutsch = "Oberarmkopf"
+deutsch_quelle = "doccheck-humerus"
+knochen = "humerus-r"
+form = "flaeche"
+anker = [{ merkmal = "Head of humerus" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "collum-anatomicum"
+latein = "Collum anatomicum"
+deutsch = "Hals des Oberarmknochens"
+deutsch_quelle = "wikipedia-oberarmknochen"
+knochen = "humerus-r"
+form = "linie"
+anker = [{ merkmal = "Anatomical neck of humerus" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "collum-chirurgicum"
+latein = "Collum chirurgicum"
+knochen = "humerus-r"
+form = "flaeche"
+anker = [{ merkmal = "Surgical neck of humerus" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "tuberculum-majus"
+latein = "Tuberculum majus"
+knochen = "humerus-r"
+form = "punkt"
+anker = [{ merkmal = "Greater tubercle" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "tuberculum-minus"
+latein = "Tuberculum minus"
+knochen = "humerus-r"
+form = "punkt"
+anker = [{ merkmal = "Lesser tubercle" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "sulcus-intertubercularis"
+latein = "Sulcus intertubercularis"
+knochen = "humerus-r"
+form = "linie"
+anker = [{ merkmal = "Intertubercular sulcus" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "crista-tuberculi-majoris"
+latein = "Crista tuberculi majoris"
+knochen = "humerus-r"
+form = "linie"
+anker = [{ merkmal = "Crest of greater tubercle" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "crista-tuberculi-minoris"
+latein = "Crista tuberculi minoris"
+knochen = "humerus-r"
+form = "linie"
+anker = [{ merkmal = "Crest of lesser tubercle" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "tuberositas-deltoidea"
+latein = "Tuberositas deltoidea"
+knochen = "humerus-r"
+form = "flaeche"
+anker = [{ merkmal = "Deltoid tuberosity" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "epicondylus-medialis-humeri"
+latein = "Epicondylus medialis humeri"
+knochen = "humerus-r"
+form = "punkt"
+anker = [{ merkmal = "Medial epicondyle of humerus" }]
+tastbar = true
+tastbar_beleg = "**Epicondylus medialis humeri**: kräftiger als der laterale, Ursprung der oberflächlichen Flexoren (M. pronator teres, M. flexor carpi radialis, M. palmaris longus u. a.), direkt unter der Haut tastbar."
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "epicondylus-lateralis-humeri"
+latein = "Epicondylus lateralis humeri"
+knochen = "humerus-r"
+form = "punkt"
+anker = [{ merkmal = "Lateral epicondyle of humerus" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "sulcus-nervi-ulnaris"
+latein = "Sulcus nervi ulnaris"
+knochen = "humerus-r"
+form = "linie"
+anker = [{ merkmal = "Groove for ulnar nerve" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "capitulum-humeri"
+latein = "Capitulum humeri"
+deutsch = "Köpfchen des Oberarms"
+deutsch_quelle = "doccheck-radius"
+knochen = "humerus-r"
+form = "flaeche"
+anker = [{ merkmal = "Capitulum of humerus" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "trochlea-humeri"
+latein = "Trochlea humeri"
+deutsch = "Gelenkrolle"
+deutsch_quelle = "wikipedia-oberarmknochen"
+knochen = "humerus-r"
+form = "flaeche"
+anker = [{ merkmal = "Trochlea of humerus" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "fossa-olecrani"
+latein = "Fossa olecrani"
+knochen = "humerus-r"
+form = "flaeche"
+anker = [{ merkmal = "Olecranon fossa" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "caput-radii"
+latein = "Caput radii"
+deutsch = "Speichenkopf"
+deutsch_quelle = "wikipedia-radius"
+knochen = "radius-r"
+form = "flaeche"
+anker = [{ merkmal = "Head of radius" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "tuberositas-radii"
+latein = "Tuberositas radii"
+knochen = "radius-r"
+form = "punkt"
+anker = [{ merkmal = "Radial tuberosity" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "processus-styloideus-radii"
+latein = "Proc. styloideus radii"
+deutsch = "Griffelfortsatz der Speiche"
+deutsch_quelle = "doccheck-radius"
+knochen = "radius-r"
+form = "punkt"
+anker = [{ merkmal = "Radial styloid process" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "olecranon"
+latein = "Olecranon"
+deutsch = "Ellenbogenhöcker"
+deutsch_quelle = "wikipedia-ulna"
+knochen = "ulna-r"
+form = "punkt"
+anker = [{ merkmal = "Olecranon" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "processus-coronoideus"
+latein = "Proc. coronoideus"
+knochen = "ulna-r"
+form = "punkt"
+anker = [{ merkmal = "Coronoid process of ulna" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "tuberositas-ulnae"
+latein = "Tuberositas ulnae"
+knochen = "ulna-r"
+form = "punkt"
+anker = [{ merkmal = "Tuberosity of ulna" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "caput-ulnae"
+latein = "Caput ulnae"
+deutsch = "Ellenkopf"
+deutsch_quelle = "wikipedia-ulna"
+knochen = "ulna-r"
+form = "flaeche"
+anker = [{ merkmal = "Head of ulna" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "processus-styloideus-ulnae"
+latein = "Proc. styloideus ulnae"
+deutsch = "Griffelfortsatz der Elle"
+deutsch_quelle = "doccheck-ulna"
+knochen = "ulna-r"
+form = "punkt"
+anker = [{ merkmal = "Ulnar styloid process" }]
+tastbar = true
+tastbar_beleg = "**Proc. styloideus ulnae** (Griffelfortsatz der Elle): medial vom Caput, reicht weiter distal; tastbarer „Handknöchel“ an der Kleinfingerseite."
+status = "ungeprüft"
+status_links = "ungeprüft"
+
 # ================================================================ Gelenke (35)
 
 [[gelenk]]
@@ -1993,3 +2507,54 @@ id = "symphyse"
 deutsch = "Symphyse"
 seiten = [["os-coxae-r"], ["os-coxae-l"]]
 quellen = ["zusammenfassung"]
+
+# ---- Stufe 6a (arm)
+
+[[gelenk]]
+id = "art-acromioclavicularis"
+latein = "Art. acromioclavicularis"
+deutsch = "Akromioklavikulargelenk"
+seiten = [["clavicula-r"], ["scapula-r"]]
+quellen = ["doccheck-art-acromioclavicularis"]
+
+[[gelenk]]
+id = "art-humeri"
+latein = "Art. humeri"
+deutsch = "Schultergelenk"
+seiten = [["scapula-r"], ["humerus-r"]]
+quellen = ["doccheck-art-humeri"]
+
+[[gelenk]]
+id = "art-cubiti"
+latein = "Art. cubiti"
+deutsch = "Ellenbogengelenk"
+seiten = [["humerus-r"], ["radius-r", "ulna-r"]]
+quellen = ["doccheck-art-cubiti"]
+
+[[gelenk]]
+id = "art-humeroulnaris"
+latein = "Art. humeroulnaris"
+deutsch = "Humeroulnargelenk"
+seiten = [["humerus-r"], ["ulna-r"]]
+quellen = ["doccheck-art-cubiti"]
+
+[[gelenk]]
+id = "art-humeroradialis"
+latein = "Art. humeroradialis"
+deutsch = "Humeroradialgelenk"
+seiten = [["humerus-r"], ["radius-r"]]
+quellen = ["doccheck-art-cubiti"]
+
+[[gelenk]]
+id = "art-radioulnaris-proximalis"
+latein = "Art. radioulnaris proximalis"
+deutsch = "proximales Radioulnargelenk"
+seiten = [["radius-r"], ["ulna-r"]]
+quellen = ["doccheck-art-radioulnaris-proximalis"]
+
+[[gelenk]]
+id = "art-radioulnaris-distalis"
+latein = "Art. radioulnaris distalis"
+deutsch = "distales Radioulnargelenk"
+seiten = [["radius-r"], ["ulna-r"]]
+quellen = ["doccheck-art-radioulnaris-distalis", "doccheck-radius"]

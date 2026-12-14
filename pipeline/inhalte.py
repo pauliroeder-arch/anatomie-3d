@@ -196,9 +196,22 @@ def grundname(name: str) -> str:
 
 
 def _varianten(zelle: str) -> set[str]:
-    """„Grundphalanx (Grundglied)“ gilt als ganze Zelle, als „Grundphalanx“ und als „Grundglied“."""
+    """„Grundphalanx (Grundglied)“ gilt als ganze Zelle, als „Grundphalanx“ und als „Grundglied“.
+
+    Eine Aufzählung mit Komma („Fingergrundglied, Fingermittelglied“) gilt auch gliedweise.
+    """
     treffer = _KLAMMER.fullmatch(zelle)
-    return {zelle, *(treffer.groups() if treffer else ())}
+    ganz = {zelle, *(treffer.groups() if treffer else ())}
+    return ganz | {teil for v in ganz for teil in v.split(", ") if teil}
+
+
+def _grundformen(name: str) -> list[str]:
+    """Namen, unter denen die Namenstabelle einen Eintrag führen kann: „Os metacarpi II“ → „Os metacarpi“,
+    „Ossa metacarpi“ (Einzahl des Mehrzahl-Eintrags); „Phalanx proximalis manus I“ → „Phalanx proximalis“."""
+    grund = grundname(name)
+    ohne_seite = re.sub(r"\s+manus$", "", grund)
+    mehrzahl = re.sub(r"^Os\s", "Ossa ", ohne_seite)
+    return list(dict.fromkeys([grund, ohne_seite, mehrzahl]))
 
 
 @functools.lru_cache(maxsize=None)
@@ -264,8 +277,9 @@ def latein_beleg(eintrag: Knochen | Teil | Punkt, zf: Zusammenfassung) -> str:
     """Wo der lateinische Name belegt ist; leer, wenn nirgends."""
     if zf.enthaelt_wort(eintrag.latein):
         return "Zusammenfassung"
-    if grundname(eintrag.latein) in _namenstabelle(zf)[0]:
-        return f"Namenstabelle: {grundname(eintrag.latein)}"
+    for grund in _grundformen(eintrag.latein):
+        if grund in _namenstabelle(zf)[0]:
+            return f"Namenstabelle: {grund}"
     beleg = getattr(eintrag, "beleg", "")
     if beleg and zf.enthaelt(beleg):
         return f"Beleg: {normal(beleg)}"

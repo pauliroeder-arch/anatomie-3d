@@ -1,4 +1,5 @@
 import json
+import re
 import struct
 from pathlib import Path
 
@@ -22,7 +23,7 @@ from pipeline.geometrie import (
     ueber_legen,
     unterhalb,
 )
-from pipeline.inhalte import Punkt
+from pipeline.inhalte import Punkt, lade_inhalte
 from pipeline.zanatomy import faecher, weltgeometrie
 from pipeline.zwillinge import mit_zwillingen
 
@@ -223,7 +224,14 @@ def test_modell_knoten(inhalte_roh):
     # hängt als unbenannter Kindknoten (mit der Rückrechnung in Meter) darunter.
     knoten = _gltf_json(MODELL)["nodes"]
     benannt = {n["name"]: n for n in knoten if "name" in n}
-    assert set(benannt) == {k.id for k in mit_zwillingen(inhalte_roh).knochen}
+    erwartet = {k.id: k for k in mit_zwillingen(inhalte_roh).knochen}
+    # Stufe 6a: die neuen Knochen von Arm und Rumpf kommen erst mit dem Bau (Task 4) ins Modell; bis dahin darf das
+    # Modell sie nicht haben, danach muss es alle haben.
+    neu = {i for i, k in erwartet.items()
+           if k.region in ("Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb")
+           or re.match(r"vertebra-(c\d|th([1-9]|1[01])$)", i)}
+    assert set(benannt) <= set(erwartet) and set(erwartet) - neu <= set(benannt)
+    assert not (set(benannt) & neu) or set(benannt) == set(erwartet)
     assert all(("mesh" in n) + sum("mesh" in knoten[c] for c in n.get("children", [])) == 1 for n in benannt.values())
 
 
@@ -305,7 +313,9 @@ def test_linke_knochen_wie_rechte():
         pytest.skip("build/knochen_bericht.json fehlt: erst pipeline/build_knochen.py laufen lassen")
     knochen = json.loads(pfad.read_text(encoding="utf-8"))["knochen"]
     rechte = [k for k in knochen if k.endswith("-r")]
-    assert len(rechte) == 32 and len(knochen) == 72
+    inhalte = lade_inhalte(WURZEL / "content" / "knochen.toml")
+    assert len(rechte) == sum(k.id.endswith("-r") for k in inhalte.knochen)
+    assert len(knochen) == len(mit_zwillingen(inhalte).knochen)
     for k in rechte:
         links = knochen[k[:-2] + "-l"]
         assert links["dreiecke"] == knochen[k]["dreiecke"] and links["zanatomy"].endswith(".l"), k

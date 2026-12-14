@@ -1,5 +1,7 @@
 import json
+import re
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -8,6 +10,7 @@ from pipeline.zusammenfassung import normal
 from pipeline.zwillinge import mit_zwillingen
 
 R = ["I", "II", "III", "IV", "V"]
+REGIONEN_BEIN = {"Becken", "Wirbelsäule", "Femur", "Knie", "Unterschenkel", "Fuß"}
 
 # Die Knochenpunkte und Teile aus Anhang A der Spec. Zusammengefasste Einträge sind aufgelöst
 # („Linea glutea anterior/posterior/inferior“ → drei Namen, „SIAS“ → Spina iliaca anterior superior).
@@ -44,7 +47,7 @@ def test_inhalte_ohne_fehler(inhalte, zf):
 
 
 def test_vollstaendig(inhalte):
-    assert len(inhalte.knochen) == 72 and len({k.zanatomy for k in inhalte.knochen}) == 72
+    assert len(inhalte.knochen) == len({k.zanatomy for k in inhalte.knochen})
     assert ANHANG_A <= {p.latein for p in inhalte.punkte} | {t.latein for t in inhalte.teile}
 
 
@@ -103,7 +106,8 @@ def test_ungepruefte_fehlen_trotz_anker(inhalte_roh, zf):
     s = baue_strukturen(ungeprueft, zf, anker)
     assert {x["typ"] for x in s["strukturen"]} == {"knochen"}
     s = baue_strukturen(ungeprueft, zf, anker, alle=True)
-    assert sum(x["typ"] == "punkt" for x in s["strukturen"]) == 2 * 88 == 2 * len(inhalte_roh.punkte)
+    assert sum(x["typ"] == "punkt" for x in s["strukturen"]) == len(ungeprueft.punkte)
+    assert len(ungeprueft.punkte) == len(inhalte_roh.punkte) + sum(not p.mittig for p in inhalte_roh.punkte)
 
 
 def test_gelenkzeile(inhalte, zf):
@@ -192,12 +196,14 @@ def test_merke_braucht_zusammenhang(inhalte, zf):
 def test_cli_schreibt_json(tmp_path):
     from pipeline.build_inhalte import main
 
+    WURZEL = Path(__file__).resolve().parents[1]
+
     anker = tmp_path / "anker.json"
     anker.write_text(json.dumps({"tuber-ischiadicum": {"anker": [[0, 0, 0]], "herkunft": ["zanatomy"], "roh_mm": [1.0]}}))
     aus = tmp_path / "strukturen.json"
     assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
     s = json.loads(aus.read_text(encoding="utf-8"))
-    assert s["version"] == 1 and len([x for x in s["strukturen"] if x["typ"] == "knochen"]) == 72
+    assert s["version"] == 1 and len([x for x in s["strukturen"] if x["typ"] == "knochen"]) == len(mit_zwillingen(lade_inhalte(WURZEL / "content" / "knochen.toml")).knochen)
     # nur geprüfte Punkte mit Anker: hier hat nur tuber-ischiadicum einen
     assert [x["id"] for x in s["strukturen"] if x["typ"] == "punkt"] == ["tuber-ischiadicum"]
     assert (tmp_path / "bezuege.txt").exists() and (tmp_path / "namen.txt").exists()
@@ -248,7 +254,10 @@ def test_status_gesetzt(inhalte_roh):
     def sichtbar(eintraege):
         return sorted(e.id for e in eintraege if e.status == "geprüft" and e.anker)
 
-    # Rechte Seite (Stufe 1)
+    # Rechte Seite (Stufe 1): nur das Bein; Arm und Rumpf haben ihr Protokoll in stufe-6a.md (Stufe 6a).
+    neu_wirbel = re.compile(r"vertebra-(c\d|th([1-9]|1[01])$)")
+    bein = {k.id for k in inhalte_roh.knochen if k.region in REGIONEN_BEIN and not neu_wirbel.match(k.id)}
+    inhalte_roh = replace(inhalte_roh, punkte=[p for p in inhalte_roh.punkte if set(p.knochen) <= bein])
     assert all(p.status in ("geprüft", "ungeprüft") for p in inhalte_roh.punkte)
     assert len(sichtbar(inhalte_roh.punkte)) == zahl("Sichtbare Punkte in der App")
     namen = re.findall(r"^\| \d+ \| \*\*(.+?)\*\* \|", protokoll, re.M)
@@ -282,3 +291,32 @@ def test_namenstabelle_liest_auch_abschnitt_2b(zf):
     assert {"Os coccygis", "Clavicula", "Os scaphoideum"} <= latein
     assert {"Steißbein", "Schlüsselbein", "Kahnbein", "Speichenkopf"} <= deutsch
     assert {"Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb"} <= REGIONEN
+
+
+# ------------------------------------------------------------------ Stufe 6a: Arm und Rumpf (Task 3)
+
+def _ids(liste):
+    return {e.id for e in liste}
+
+
+def test_6a_schulterguertel_und_arm(inhalte_roh, inhalte, zf):
+    k = {x.id: x for x in inhalte_roh.knochen}
+    assert {"clavicula-r", "scapula-r", "humerus-r", "radius-r", "ulna-r"} <= set(k)
+    assert [k[i].region for i in ("clavicula-r", "scapula-r", "humerus-r", "radius-r", "ulna-r")] == [
+        "Schultergürtel", "Schultergürtel", "Oberarm", "Unterarm", "Unterarm"]
+    assert k["humerus-r"].zanatomy == "Humerus.r" and k["humerus-r"].im_skript
+    arm = {"acromion", "spina-scapulae", "processus-coracoideus", "cavitas-glenoidalis", "caput-humeri",
+           "epicondylus-medialis-humeri", "caput-radii", "olecranon", "processus-styloideus-ulnae"}
+    assert arm <= _ids(inhalte_roh.punkte)
+    neu = [p for p in inhalte_roh.punkte if set(p.knochen) & {"clavicula-r", "scapula-r", "humerus-r", "radius-r", "ulna-r"}]
+    assert len(neu) == 38 and all(p.status == "ungeprüft" and p.status_links == "ungeprüft" for p in neu)
+    assert {"art-humeri", "art-cubiti", "art-radioulnaris-distalis", "art-acromioclavicularis"} <= _ids(inhalte_roh.gelenke)
+    # Review Focus 1: gleichnamige Punkte von Arm und Bein sind verschiedene Einträge mit eindeutigen Namen
+    p = {x.id: x for x in inhalte.punkte}
+    assert p["epicondylus-medialis-humeri"].latein == "Epicondylus medialis humeri"
+    assert p["epicondylus-medialis-humeri"].latein != p["epicondylus-medialis"].latein
+    assert p["epicondylus-medialis"].knochen == ["femur-r"] and p["epicondylus-medialis-humeri"].knochen == ["humerus-r"]
+    assert "epicondylus-medialis-humeri-l" in p and p["epicondylus-medialis-humeri-l"].knochen == ["humerus-l"]
+    namen = [x.latein for x in inhalte.punkte if not x.zwilling_von]
+    assert len(namen) == len(set(namen))
+    assert pruefe(inhalte, zf) == []
