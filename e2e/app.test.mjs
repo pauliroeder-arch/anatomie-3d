@@ -307,7 +307,13 @@ test("Fokus macht die anderen Knochen blass", { timeout: 90_000 }, async (t) => 
   await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
   const tibiaNachher = await pixelBei(seite, tibia.x, tibia.y);
   const femurNachher = await pixelBei(seite, femur.x, femur.y);
-  assert.ok(tibiaNachher.every((wert, i) => wert - tibiaVorher[i] >= 15), `Tibia ${tibiaVorher} → ${tibiaNachher} nicht blass`);
+  // Blass heißt: näher am Bühnengrund. In der dunklen Vitrine sinkt die Helligkeit also, statt zu steigen.
+  const grund = (await bildAuswerten(seite)).grund;
+  const abstandZumGrund = (farbe) => farbe.reduce((summe, wert, i) => summe + Math.abs(wert - grund[i]), 0);
+  assert.ok(
+    abstandZumGrund(tibiaVorher) - abstandZumGrund(tibiaNachher) >= 45,
+    `Tibia ${tibiaVorher} → ${tibiaNachher} nicht blass (Grund ${grund})`,
+  );
   assert.ok(nah(femurNachher, femurVorher, 3), `Femur ${femurVorher} → ${femurNachher} verändert`);
 });
 
