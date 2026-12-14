@@ -223,6 +223,8 @@ export function baueOberflaeche(dokument) {
   const ebenen = element("ebenen");
   const quellen = element("quellen");
   const isoliertLeiste = element("isoliert");
+  const zurueckChip = element("zurueck-chip");
+  let zurueck = () => {};
   let gescheitert = false;
   let schliesseKarte = () => {};
   let allesZeigen = () => {};
@@ -241,6 +243,7 @@ export function baueOberflaeche(dokument) {
     else if (!isoliertLeiste.hidden) allesZeigen();
   });
   element("alles-zeigen").addEventListener("click", () => allesZeigen());
+  zurueckChip.addEventListener("click", () => zurueck());
 
   const ebenenKnopf = element("ebenen-knopf");
   const ebenenFeld = element("regler");
@@ -366,6 +369,26 @@ export function baueOberflaeche(dokument) {
     /** allesZeigen() für die Leiste „Isoliert“ und für Escape ohne offene Karte. */
     verbindeIsolieren({ allesZeigen: neu }) {
       allesZeigen = neu;
+    },
+    /** zurueck() für den Chip „‹ Name“. */
+    verbindeZurueck({ zurueck: neu }) {
+      zurueck = neu;
+    },
+    /** Chip mit dem lateinischen Namen der vorigen Struktur zeigen; null verbirgt ihn (mit Feder-Ausblenden). */
+    zeigeZurueck(name) {
+      const an = Boolean(name);
+      if (an) element("zurueck-name").textContent = name;
+      clearTimeout(zurueckChip.__aus);
+      if (an) {
+        if (zurueckChip.hidden) {
+          zurueckChip.hidden = false;
+          void zurueckChip.offsetWidth; // Ausgangszustand festhalten, damit der Übergang läuft
+        }
+        zurueckChip.classList.add("da");
+      } else if (!zurueckChip.hidden) {
+        zurueckChip.classList.remove("da");
+        zurueckChip.__aus = setTimeout(() => (zurueckChip.hidden = true), 340);
+      }
     },
     /** Leiste „Isoliert“ zeigen oder verbergen; der Kartenknopf heißt dann „Alles zeigen“ bzw. „Isolieren“. */
     setzeIsoliert(an) {

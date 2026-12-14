@@ -9,6 +9,7 @@ import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleOrientierung } from "./orientierung.js";
+import { erstelleVerlauf } from "./verlauf.js";
 
 const ui = baueOberflaeche(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
@@ -20,6 +21,9 @@ let isolierung = AUS;
 let suchindex = null;
 let tippZiel = null;
 let nachId = new Map();
+// Rückweg nach Sprüngen aus einer Karte: nur ein Sprung aus der Karte hängt die Auswahl an, jede andere Wahl leert ihn.
+const verlauf = erstelleVerlauf();
+let ausKarte = false;
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
 const anzeige = { knochen: true, baender: false, nerven: false, muskeln: false, organe: false };
 const durchsicht = { knochen: 0, baender: 0, nerven: 0, muskeln: 0, organe: 0 };
@@ -46,7 +50,9 @@ atlas.setzeTippZiel = (ziel) => {
 atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
+  if (!ausKarte) verlauf.leere();
   gewaehlt = struktur?.id ?? null;
+  zeigeZurueck();
   // Isoliert: Die Ansicht wechselt zu den Knochen der neuen Auswahl. Kennt das Modell keinen davon, bleibt sie stehen.
   const neu = nachAuswahl(isolierung, struktur);
   if (neu !== isolierung && atlas.viewer?.isoliere(neu.ids)) {
@@ -73,6 +79,36 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   if (struktur?.typ === "nerv" && !atlas.quiz?.an()) zeigeGebiet(struktur);
   return true;
 };
+
+/** Sprung aus einer Karte (Listeneintrag, Nerv-Link, Gebiet): die bisherige Auswahl kommt in den Verlauf. */
+function waehleAusKarte(id) {
+  if (gewaehlt && gewaehlt !== id && atlas.struktur(id) && !atlas.quiz?.an()) verlauf.schiebe(gewaehlt);
+  ausKarte = true;
+  try {
+    return atlas.waehle(id);
+  } finally {
+    ausKarte = false;
+  }
+}
+
+/** Chip „‹ Name“ für die vorige Struktur; im Quiz und bei leerem Verlauf weg. */
+function zeigeZurueck() {
+  const vorige = !atlas.quiz?.an() && verlauf.letzte() ? atlas.struktur(verlauf.letzte()) : null;
+  ui.zeigeZurueck(vorige?.latein ?? null);
+}
+
+/** Tipp auf den Chip: die vorige Struktur wählen (mit Kameraflug) und aus dem Verlauf nehmen. */
+function geheZurueck() {
+  const id = verlauf.nimm();
+  if (!id) return;
+  ausKarte = true;
+  try {
+    if (!atlas.waehle(id)) verlauf.leere();
+  } finally {
+    ausKarte = false;
+  }
+  zeigeZurueck();
+}
 
 /** Ebene ein- oder ausschalten. Bänder und Muskeln werden beim ersten Einschalten entpackt; solange ist ihr Schalter
  *  gesperrt. Gelingt das nicht, bleibt der Schalter aus und ein Hinweis sagt es. true, wenn die Ebene jetzt so steht. */
@@ -140,6 +176,7 @@ atlas.isoliert = () =>
 atlas.bildschirmPosition = (id) => atlas.viewer?.bildschirmPosition(atlas.struktur(id)?.anker?.[0] ?? id) ?? null;
 
 ui.verbindeSuche({ finde: (text) => (suchindex ? suche(suchindex, text) : []), waehle: (id) => atlas.waehle(id) });
+ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeEbenen({
   ebene: (name, an) => atlas.zeigeEbene(name, an),
@@ -172,7 +209,7 @@ function zeigeKarte(struktur, zusatz = "") {
   const modell = struktur && atlas.daten ? karteModell(struktur, nachId) : null;
   if (modell && zusatz) modell.hinweis = [modell.hinweis, zusatz].filter(Boolean).join(" ");
   ui.zeigeKarte(modell, {
-    beiAuswahl: (id) => atlas.waehle(id),
+    beiAuswahl: (id) => waehleAusKarte(id),
     beiSchliessen: () => atlas.waehle(null),
     beiIsolieren: atlas.viewer ? () => (isolierung.an ? atlas.allesZeigen() : atlas.isoliere()) : undefined,
     isoliert: isolierung.an,
@@ -216,7 +253,11 @@ async function ladeInhalte() {
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, fortschritt });
     ui.verbindeQuiz({
-      schalter: (an) => atlas.quiz.setzeAn(an),
+      schalter: (an) => {
+        if (an) verlauf.leere();
+        atlas.quiz.setzeAn(an);
+        zeigeZurueck();
+      },
       starte: () => atlas.quiz.starteRunde(),
       beende: () => atlas.quiz.beendeRunde(),
       zuruecksetzen: () => atlas.quiz.setzeZurueck(),
