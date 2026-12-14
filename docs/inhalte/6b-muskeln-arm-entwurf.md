@@ -102,3 +102,34 @@ Quellen:
 - Flexor digitorum profundus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_profundus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_profundus)
 - Flexor pollicis longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_longus)
 - Pronator quadratus: [DC](https://flexikon.doccheck.com/de/Musculus_pronator_quadratus), [WP](https://de.wikipedia.org/wiki/Musculus_pronator_quadratus)
+
+### Unterarmmuskeln (Extensoren)
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Brachioradialis** | obere 2/3 der Crista supracondylaris lateralis (Margo lateralis humeri), Septum intermusculare brachii laterale | Proc. styloideus radii | N. radialis (C5–C6) | Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination |
+| **Extensor carpi radialis longus** | Crista supracondylaris lateralis (unteres Drittel des Humerus), Septum intermusculare brachii laterale | Basis Os metacarpale II (dorsal) | N. radialis (C6–C7) | Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen |
+| **Extensor carpi radialis brevis** | Epicondylus lateralis humeri | Basis Os metacarpale III | N. radialis, Ramus profundus (C7–C8) | Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen |
+| **Extensor digitorum** | Epicondylus lateralis humeri, Septen, Fascia antebrachii | vier Sehnen (4. Sehnenfach) in die Dorsalaponeurose der Finger II–V, an Mittel- und Endphalangen | N. radialis, Ramus profundus (C6–C7) | Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion |
+| **Extensor digiti minimi** | Epicondylus lateralis humeri (medial des Extensor digitorum), Septen | Dorsalaponeurose des Fingers V, an Mittel- und Endphalanx | N. radialis, Ramus profundus (C6–C8) | Streckung des Fingers V; unterstützt Ulnarabduktion |
+| **Extensor carpi ulnaris** | Caput humerale: Epicondylus lateralis humeri; Caput ulnare: dorsale Kante der Ulna; Fascia antebrachii | Basis Os metacarpale V (Tuberculum) | N. radialis, Ramus profundus (C7–C8) | Ulnarabduktion, Extension im Handgelenk |
+| **Supinator** | Epicondylus lateralis humeri, Lig. collaterale radiale, Lig. anulare, Crista musculi supinatoris (Ulna) | oberes Drittel des Radius (manschettenförmig bis zum Ansatz des Pronator teres) | N. radialis, Ramus profundus (C5–C6); durchbohrt den Muskel (Leitmuskel) | Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung) |
+| **Abductor pollicis longus** | Facies posterior von Ulna und Radius, Membrana interossea antebrachii | Basis Os metacarpale I und Os trapezium | N. radialis, Ramus profundus (C7–C8) | Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination |
+| **Extensor pollicis brevis** | Facies posterior des Radius, Membrana interossea antebrachii | proximale Phalanx des Daumens | N. radialis, Ramus profundus (C6–C8) | Extension und Abduktion der Grundphalanx des Daumens |
+| **Extensor pollicis longus** | Facies posterior der Ulna, Membrana interossea antebrachii | Phalanx distalis des Daumens (dorsal) | N. interosseus posterior aus dem Ramus profundus des N. radialis (C7–C8) | kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk) |
+| **Extensor indicis** | Facies posterior der Ulna, Membrana interossea antebrachii | Dorsalaponeurose des Zeigefingers (mit der Sehne des Extensor digitorum) | N. radialis, Ramus profundus (C7–C8) | Extension des Zeigefingers |
+
+Hinweise zu Abweichungen: **Brachioradialis** Segmente: DC C5–C6, WP C5–C7 (Kennmuskel C6). **Extensor carpi radialis brevis** Segmente: DC C7–C8, WP C5–C7. **Extensor digitorum** Segmente: DC C6–C7, WP C7–C8. **Extensor digiti minimi** Ursprung: DC Epicondylus lateralis humeri, WP „gemeinsame Sehne der Extensoren und Membrana interossea“; Segmente DC C6–C8, WP C7–C8. **Supinator** Ansatz: DC „oberes Drittel des Radius“, WP „Vorderfläche des Radius“. **Abductor pollicis longus** Ansatz: DC Os trapezium, WP variabel Os trapezoideum.
+
+Quellen:
+- Brachioradialis: [DC](https://flexikon.doccheck.com/de/Musculus_brachioradialis), [WP](https://de.wikipedia.org/wiki/Musculus_brachioradialis)
+- Extensor carpi radialis longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_carpi_radialis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_longus)
+- Extensor carpi radialis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_carpi_radialis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_brevis)
+- Extensor digitorum: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digitorum), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digitorum)
+- Extensor digiti minimi: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digiti_minimi), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digiti_minimi)
+- Extensor carpi ulnaris: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_carpi_ulnaris), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_ulnaris)
+- Supinator: [DC](https://flexikon.doccheck.com/de/Musculus_supinator), [WP](https://de.wikipedia.org/wiki/Musculus_supinator)
+- Abductor pollicis longus: [DC](https://flexikon.doccheck.com/de/Musculus_abductor_pollicis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_longus)
+- Extensor pollicis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_pollicis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_brevis)
+- Extensor pollicis longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_pollicis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_longus)
+- Extensor indicis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_indicis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_indicis)
