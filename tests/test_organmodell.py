@@ -64,7 +64,7 @@ def test_kurvenorgane_sind_geschlossene_roehren(teile, organe):
 def test_netzorgane_sind_keine_roehren(teile, organe):
     knoten, bericht = teile
     for o in organe:
-        if not o.kurve:
+        if not o.kurve and o.zanatomy:  # Caecum, Rectum: ohne 3D
             assert not bericht[o.id]["kurve"]
 
 
@@ -76,7 +76,7 @@ def test_bericht_zaehlt_dreiecke(teile):
 
 def test_jeder_linke_zwilling_ist_das_spiegelbild(teile, organe):
     """Rechts liegt bei −x. Die Organe sitzen anatomisch nicht exakt symmetrisch (linke Niere höher): gleiche Größe
-    auf 1 cm, Mittelpunkt des Spiegelbilds auf 4 cm."""
+    auf 2 cm (die rechte Nebenniere ist pyramidenförmig, die linke halbmondförmig), Mittelpunkt des Spiegelbilds auf 4 cm."""
     knoten, _ = teile
     paare = [o for o in organe if o.paarig and not o.zwilling_von]
     assert len(paare) == 4
@@ -84,7 +84,7 @@ def test_jeder_linke_zwilling_ist_das_spiegelbild(teile, organe):
         p, q = knoten[o.id][0], knoten[o.id[:-2] + "-l"][0]
         assert p[:, 0].mean() < 0 < q[:, 0].mean(), o.id
         spiegel = q * np.array([-1.0, 1.0, 1.0])
-        assert np.abs((p.max(0) - p.min(0)) - (spiegel.max(0) - spiegel.min(0))).max() < 0.01, o.id
+        assert np.abs((p.max(0) - p.min(0)) - (spiegel.max(0) - spiegel.min(0))).max() < 0.02, o.id
         assert np.abs(p.mean(0) - spiegel.mean(0)).max() < 0.04, o.id
 
 

@@ -19,8 +19,8 @@ const GROESSE = 360; // Pixel je Ansicht
 const JE_BLATT = 4; // Muskeln je Blatt (untereinander)
 const SEITE = process.env.SEITE ?? "rechts";
 const EBENE = process.env.EBENE ?? "muskeln";
-const TYP = { muskeln: "muskel", baender: "band", knorpel: "knorpel", nerven: "nerv" }[EBENE];
-if (!TYP) throw new Error(`EBENE=${EBENE}: erlaubt sind muskeln, baender, knorpel, nerven`);
+const TYP = { muskeln: "muskel", baender: "band", knorpel: "knorpel", nerven: "nerv", organe: "organ" }[EBENE];
+if (!TYP) throw new Error(`EBENE=${EBENE}: erlaubt sind muskeln, baender, knorpel, nerven, organe`);
 
 const [ziel = `build/pruefbilder-${EBENE}`] = process.argv.slice(2);
 await mkdir(ziel, { recursive: true });
