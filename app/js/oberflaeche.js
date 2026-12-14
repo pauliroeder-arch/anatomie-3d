@@ -414,6 +414,10 @@ export function baueOberflaeche(dokument) {
       hinweis.textContent = text;
       hinweis.hidden = false;
     },
+    /** Blendet die Hinweiszeile aus, aber nur, wenn sie noch genau diesen Text zeigt (einen anderen Hinweis nicht wegnehmen). */
+    verbirgHinweis(text) {
+      if (hinweis.textContent === text) hinweis.hidden = true;
+    },
   };
 }
 

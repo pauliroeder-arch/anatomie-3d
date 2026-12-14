@@ -1,0 +1,121 @@
+// Tempo: Pixelverhältnis in Bewegung, Notbremse, Verlust und Rückkehr des WebGL-Kontexts.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp, bildAuswerten } from "./hilfen.mjs";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+/** `bildzeit`: feste Bildzeit in ms für die Notbremse (die Bildzeit im Software-GL der Testumgebung sagt nichts über ein Gerät). */
+async function oeffne(t, { bildzeit = 10, ...optionen } = {}) {
+  const geoeffnet = await oeffneApp(browser, server.url, { skala: 2, ...optionen });
+  t.after(() => geoeffnet.kontext.close());
+  await geoeffnet.seite.evaluate((ms) => window.__atlas.bereit.then(() => (window.__atlas.viewer.bildzeitHaken = ms)), bildzeit);
+  return geoeffnet;
+}
+
+const pause = (seite, ms) => seite.waitForTimeout(ms);
+const pixel = (seite) => seite.evaluate(() => window.__atlas.viewer.renderer.getPixelRatio());
+/** Wartet, bis das Pixelverhältnis `soll` erreicht (Dämpfung und 250 ms Ruhe; im Software-GL der Testumgebung dauert das länger). */
+const wartePixel = (seite, soll) =>
+  seite.waitForFunction((w) => window.__atlas.viewer.renderer.getPixelRatio() === w, soll, { timeout: 30000, polling: 100 });
+const markerGroesse = (seite) => seite.evaluate(() => window.__atlas.viewer.markerMaterial.uniforms.uGroesse.value);
+
+/** Zieht mit der Maus in `schritte` Schritten über die Ansicht; `waehrend()` läuft vor dem Loslassen. */
+async function ziehe(seite, { schritte = 10, waehrend } = {}) {
+  const r = await seite.locator("#ansicht").boundingBox();
+  const x = r.x + r.width / 2;
+  const y = r.y + r.height / 2;
+  await seite.mouse.move(x, y);
+  await seite.mouse.down();
+  await seite.mouse.move(x + 200, y + 40, { steps: schritte });
+  const wert = waehrend ? await waehrend() : undefined;
+  await seite.mouse.up();
+  return wert;
+}
+
+test("Pixelverhältnis sinkt beim Drehen, Marker bleiben gleich groß, danach wieder scharf mit einem Neuzeichnen", async (t) => {
+  const { seite } = await oeffne(t);
+  await pause(seite, 500);
+  assert.equal(await pixel(seite), 2);
+  assert.equal(await markerGroesse(seite), 24);
+
+  const mitten = await ziehe(seite, { waehrend: async () => ({ pixel: await pixel(seite), marker: await markerGroesse(seite) }) });
+  assert.ok(mitten.pixel < 2 && mitten.pixel >= 1, `Pixelverhältnis in Bewegung: ${mitten.pixel}`);
+  assert.equal(mitten.marker, 12 * mitten.pixel, "Marker-Punktgröße folgt dem Pixelverhältnis");
+
+  await wartePixel(seite, 2); // Dämpfung läuft aus, dann 250 ms Ruhe
+  assert.equal(await markerGroesse(seite), 24);
+
+  // Im Stand wird nichts mehr gezeichnet (kein Dauerlauf, kein zweites Nachzeichnen).
+  const bilder = await seite.evaluate(async () => {
+    const r = window.__atlas.viewer.renderer;
+    const original = r.render.bind(r);
+    let n = 0;
+    r.render = (...a) => (n++, original(...a));
+    await new Promise((fertig) => setTimeout(fertig, 600));
+    r.render = original;
+    return n;
+  });
+  assert.equal(bilder, 0);
+});
+
+test("Notbremse: lange Bildzeit senkt die Obergrenze auf 1,5 und wird gemerkt", async (t) => {
+  const { seite } = await oeffne(t, { bildzeit: 60 });
+  await ziehe(seite, { schritte: 10 });
+  await wartePixel(seite, 1.5);
+  assert.equal(await seite.evaluate(() => localStorage.getItem("atlas-pixel-obergrenze")), "1.5");
+});
+
+test("Notbremse: flotte Bilder lassen die Obergrenze bei 2", async (t) => {
+  const { seite } = await oeffne(t);
+  await ziehe(seite, { schritte: 10 });
+  await wartePixel(seite, 2);
+  assert.equal(await seite.evaluate(() => localStorage.getItem("atlas-pixel-obergrenze")), null);
+});
+
+test("Gemerkte Obergrenze gilt beim nächsten Start; nie unter 1 in Bewegung", async (t) => {
+  const { seite } = await oeffne(t, { vorher: (s) => s.addInitScript(() => localStorage.setItem("atlas-pixel-obergrenze", "1.5")) });
+  await pause(seite, 500);
+  assert.equal(await pixel(seite), 1.5);
+  const mitten = await ziehe(seite, { waehrend: () => pixel(seite) });
+  assert.equal(mitten, 1);
+});
+
+test("Kontextverlust: Hinweis, nach restoreContext wieder ein Bild mit Modell", async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const vorher = await bildAuswerten(seite);
+  assert.ok(vorher.anteil > 0.02);
+  await seite.evaluate(() => (window.__lose = window.__atlas.viewer.renderer.getContext().getExtension("WEBGL_lose_context")).loseContext());
+  await seite.locator("#hinweis").waitFor({ state: "visible", timeout: 3000 });
+  assert.match(await seite.locator("#hinweis").textContent(), /neu aufgebaut/);
+  await seite.evaluate(() => window.__lose.restoreContext());
+  await seite.locator("#hinweis").waitFor({ state: "hidden", timeout: 3000 });
+  await pause(seite, 300);
+  const danach = await bildAuswerten(seite);
+  assert.ok(danach.anteil > 0.02, `Modell nach Wiederherstellung sichtbar (Anteil ${danach.anteil})`);
+  assert.ok(Math.abs(danach.anteil - vorher.anteil) < 0.01, "gleiches Bild wie vorher");
+  // Auswahl und Ebenen gehen danach weiter.
+  await seite.evaluate(() => window.__atlas.viewer.zeichneBald());
+  assert.deepEqual(konsolenfehler.filter((f) => !/CONTEXT_LOST|context lost/i.test(f)), []);
+});
+
+test("Kontext kommt nicht zurück: Fehlerzustand mit „Neu laden“", async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => {
+    window.__atlas.viewer.kontextWartezeit = 300;
+    window.__atlas.viewer.renderer.getContext().getExtension("WEBGL_lose_context").loseContext();
+  });
+  await seite.locator("#fehler").waitFor({ state: "visible", timeout: 3000 });
+  assert.equal(await seite.locator("#neu-laden").isVisible(), true);
+});

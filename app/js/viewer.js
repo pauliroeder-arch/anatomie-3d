@@ -79,6 +79,22 @@ export function hatWebGL2(dokument) {
   }
 }
 
+function leseObergrenze() {
+  try {
+    return Number(localStorage.getItem(OBERGRENZE_SCHLUESSEL)) === OBERGRENZE_NOT ? OBERGRENZE_NOT : OBERGRENZE_START;
+  } catch {
+    return OBERGRENZE_START;
+  }
+}
+
+function speichereObergrenze(wert) {
+  try {
+    localStorage.setItem(OBERGRENZE_SCHLUESSEL, String(wert));
+  } catch {
+    /* privater Modus o. Ä.: gilt dann nur für diese Sitzung */
+  }
+}
+
 /** Lädt das Modell (Adresse oder ArrayBuffer) und baut die Ansicht. Bei einem Fehler: `beiFehler(fehler)`, dann wird das Versprechen verworfen. */
 export async function erstelleViewer(
   container,
@@ -88,7 +104,7 @@ export async function erstelleViewer(
   try {
     if (!hatWebGL2(container.ownerDocument)) throw new KeinWebGL();
     await ladeDrei();
-    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ antialias: true });
     // Eine Adresse wird geladen; die Einzeldatei reicht das eingebettete Modell gleich als ArrayBuffer herein.
     const puffer = typeof modell === "string" ? await ladeMitFortschritt(modell, beiFortschritt) : modell;
     const gltf = await neuerLader().parseAsync(puffer, "");
@@ -132,6 +148,13 @@ export async function ladeMitFortschritt(adresse, beiFortschritt) {
   return alles.buffer;
 }
 
+const RUHE_MS = 250; // so lange Ruhe, bevor das Bild wieder scharf gezeichnet wird
+const OBERGRENZE_START = 2; // höchstes Pixelverhältnis im Stand
+const OBERGRENZE_NOT = 1.5; // nach der Notbremse
+const NOTBREMSE_MS = 40; // mittlere Bildzeit in Bewegung, ab der die Notbremse greift
+const NOTBREMSE_BILDER = 30;
+const BEWEGT_SCHWELLE = 3e-4; // Kamerabewegung pro Bild (Bruchteil des Abstands), ab der es als Bewegung zählt (≈ 0,5 px)
+const OBERGRENZE_SCHLUESSEL = "atlas-pixel-obergrenze";
 const MARKER_PX = 12; // Durchmesser eines Markers in CSS-Pixeln
 const TIPP_WEG = 8; // px: mehr Bewegung ist Drehen, kein Tipp
 const TIPP_ZEIT = 500; // ms
@@ -146,6 +169,20 @@ const SVG = "http://www.w3.org/2000/svg";
 
 class Viewer {
   #geplant = false;
+  // Tempo: Pixelverhältnis in Bewegung niedrig, nach Ruhe zurück; Notbremse senkt die Obergrenze (siehe #bewegt).
+  #obergrenze = leseObergrenze();
+  #ruheTimer = 0;
+  #bildzeiten = [];
+  #letzteBewegung = 0;
+  #verloren = false;
+  #kontextTimer = 0;
+  #beiKontext = null;
+  #ausSchleife = false;
+  #letztePosition = new THREE.Vector3();
+  /** Testhaken: feste Bildzeit in ms statt der gemessenen (simuliert ein langsames oder schnelles Gerät). */
+  bildzeitHaken = null;
+  /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
+  kontextWartezeit = 8000;
   #flug = null;
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
@@ -174,7 +211,7 @@ class Viewer {
     this.markerPunkte = null;
     this.markerMaterial = markerMaterial();
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(this.#pixelRuhe());
     renderer.toneMapping = THREE.AgXToneMapping;
     renderer.toneMappingExposure = 1.05;
     container.append(renderer.domElement);
@@ -221,6 +258,22 @@ class Viewer {
       this.#beiKamera?.();
     });
     this.steuerung.addEventListener("start", () => (this.#flug = null));
+
+    // WebGL-Kontext weg (iOS bei Speicherdruck, Tab im Hintergrund): Standardverhalten verhindern, sonst kommt er nie
+    // zurück. three.js baut bei „restored“ Programme, Puffer und Texturen selbst neu auf (alles hängt am Renderer).
+    renderer.domElement.addEventListener("webglcontextlost", (ereignis) => {
+      ereignis.preventDefault();
+      this.#verloren = true;
+      this.#beiKontext?.("verloren");
+      clearTimeout(this.#kontextTimer);
+      this.#kontextTimer = setTimeout(() => this.#verloren && this.#beiKontext?.("fehler"), this.kontextWartezeit);
+    });
+    renderer.domElement.addEventListener("webglcontextrestored", () => {
+      clearTimeout(this.#kontextTimer);
+      this.#verloren = false;
+      this.#beiKontext?.("zurueck");
+      this.zeichneBald();
+    });
 
     const flaeche = renderer.domElement;
     flaeche.addEventListener("pointerdown", this.#zeigerRunter);
@@ -376,16 +429,78 @@ class Viewer {
     this.#setzeSchild();
   }
 
+  /** Rückruf bei Kontextverlust: `rueckruf("verloren" | "zurueck" | "fehler")`; „fehler“, wenn er nicht wiederkommt. */
+  beiKontext(rueckruf) {
+    this.#beiKontext = rueckruf;
+  }
+
+  /** Pixelverhältnis im Stand: Gerät, höchstens die Obergrenze (2, nach der Notbremse 1,5). */
+  #pixelRuhe() {
+    return Math.min(window.devicePixelRatio || 1, this.#obergrenze);
+  }
+
+  /** In Bewegung: Obergrenze ÷ 1,5, nie unter 1 (2 → 1,33; 1,5 → 1). */
+  #pixelBewegung() {
+    return Math.min(this.#pixelRuhe(), Math.max(1, this.#obergrenze / 1.5));
+  }
+
+  /** Setzt das Pixelverhältnis; die Marker bleiben gleich groß (Punktgröße ist in Geräte-Pixeln). */
+  #setzePixel(verhaeltnis) {
+    if (this.renderer.getPixelRatio() === verhaeltnis) return;
+    this.renderer.setPixelRatio(verhaeltnis);
+    this.markerMaterial.uniforms.uGroesse.value = MARKER_PX * verhaeltnis;
+  }
+
+  /** Dieses Bild ist Bewegung (Drehen, Zoomen, Flug): grob zeichnen, 250 ms nach Ruhe einmal scharf nachzeichnen.
+   *  Misst nebenbei die Bildzeit; ein Mittel über 40 ms (30 Bilder) löst die Notbremse aus. */
+  #bewegt(jetzt, ausSchleife) {
+    this.#setzePixel(this.#pixelBewegung());
+    clearTimeout(this.#ruheTimer);
+    this.#ruheTimer = setTimeout(() => {
+      this.#setzePixel(this.#pixelRuhe());
+      this.zeichneBald();
+    }, RUHE_MS);
+    // Nur Bilder zählen, die lückenlos aufeinander folgen (das Bild nach einer Pause misst die Pause, nicht die Bildzeit).
+    if (!ausSchleife || jetzt - this.#letzteBewegung > RUHE_MS) this.#bildzeiten = [];
+    else this.#bildzeiten.push(this.bildzeitHaken ?? jetzt - this.#letzteBewegung);
+    this.#letzteBewegung = jetzt;
+    if (this.#bildzeiten.length > NOTBREMSE_BILDER) this.#bildzeiten.shift();
+    if (this.#obergrenze > OBERGRENZE_NOT && this.#bildzeiten.length >= NOTBREMSE_BILDER) {
+      const mittel = this.#bildzeiten.reduce((a, b) => a + b, 0) / this.#bildzeiten.length;
+      if (mittel > NOTBREMSE_MS) {
+        this.#obergrenze = OBERGRENZE_NOT; // nie automatisch wieder hoch
+        speichereObergrenze(OBERGRENZE_NOT);
+        this.#bildzeiten = [];
+        this.#setzePixel(this.#pixelBewegung());
+      }
+    }
+  }
+
+  /** Ob sich die Kamera seit dem letzten Bild sichtbar bewegt hat (die lange Dämpfungsschleppe zählt nicht als Bewegung). */
+  #kameraBewegt() {
+    const weg = this.kamera.position.distanceTo(this.#letztePosition);
+    this.#letztePosition.copy(this.kamera.position);
+    return weg > BEWEGT_SCHWELLE * Math.max(NAH, this.kamera.position.distanceTo(this.steuerung.target));
+  }
+
   /** Im nächsten Bild zeichnen; läuft weiter, solange ein Kameraflug oder die Dämpfung die Kamera bewegt. */
   zeichneBald() {
     if (this.#geplant) return;
     this.#geplant = true;
     requestAnimationFrame(() => {
       this.#geplant = false;
-      const weiter = this.#flug ? this.#flugSchritt(performance.now()) : this.steuerung.update();
+      if (this.#verloren) return; // wird bei „webglcontextrestored“ neu geplant
+      const jetzt = performance.now();
+      const ausSchleife = this.#ausSchleife;
+      this.#ausSchleife = false;
+      const weiter = this.#flug ? this.#flugSchritt(jetzt) : this.steuerung.update();
+      if (weiter && (this.#flug || this.#kameraBewegt())) this.#bewegt(jetzt, ausSchleife);
       this.renderer.render(this.szene, this.kamera);
       this.#setzeSchild();
-      if (weiter) this.zeichneBald();
+      if (weiter) {
+        this.zeichneBald();
+        this.#ausSchleife = true;
+      }
     });
   }
 

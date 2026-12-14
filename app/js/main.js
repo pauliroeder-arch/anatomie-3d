@@ -262,6 +262,8 @@ function ladeEbene(name) {
   return ebeneGeladen[name];
 }
 
+const KONTEXT_HINWEIS = "3D-Ansicht wird neu aufgebaut …";
+
 async function ladeAnsicht() {
   try {
     const { erstelleViewer } = await import("./viewer.js");
@@ -274,6 +276,11 @@ async function ladeAnsicht() {
     atlas.viewer.nervVorrang = () => !atlas.quiz?.an();
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
+    atlas.viewer.beiKontext((zustand) => {
+      if (zustand === "verloren") ui.zeigeHinweis(KONTEXT_HINWEIS);
+      else if (zustand === "zurueck") ui.verbirgHinweis(KONTEXT_HINWEIS);
+      else ui.zeigeFehler(new Error("WebGL-Kontext verloren"));
+    });
     ui.modellFertig();
     orientierung.starte();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
