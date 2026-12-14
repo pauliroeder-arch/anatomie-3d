@@ -339,6 +339,9 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .isolieren-knopf { grid-column: 1 / -1; justify-self: start; margin-top: 14px; min-height: 44px; color: var(--eis); }
 .kern { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font: 400 17px/1.5 var(--schrift); }
 .kern li > strong:first-child { font: 600 13px/1 var(--ui); color: var(--leise); margin-right: .35em; }
+/* Einbuchstabige Marken („U:“, „A:“, „I:“) hängen in fester Spalte, der Text steht bündig */
+.kern li.marke-kurz { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); column-gap: .35em; }
+.kern li.marke-kurz > strong:first-child { margin-right: 0; align-self: baseline; }
 .karte strong { font-weight: 600; }
 .karte-hinweis {
   margin: 14px 0 0; padding: 10px 14px; border-radius: 14px; color: var(--leise); font-size: 14px; background: var(--glas-hell);
@@ -350,6 +353,15 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   display: grid; justify-items: start; gap: 3px; min-height: 44px; padding: 8px 14px; border-radius: 16px; text-align: left; white-space: normal;
   line-height: 1.2; color: var(--text); background: var(--glas-hell); border-color: var(--haar);
 }
+.eintrag { position: relative; padding-left: 30px; }
+.eintrag::before {
+  content: ""; position: absolute; left: 14px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--leise);
+}
+.eintrag[data-typ="knochen"]::before, .eintrag[data-typ="punkt"]::before, .eintrag[data-typ="teil"]::before { background: var(--knochen); }
+.eintrag[data-typ="band"]::before, .eintrag[data-typ="knorpel"]::before { background: var(--band); }
+.eintrag[data-typ="nerv"]::before { background: var(--nerv); }
+.eintrag[data-typ="muskel"]::before { background: var(--muskel); }
+.eintrag[data-typ="organ"]::before { background: var(--organ); }
 .eintrag strong { font: italic 600 15px/1.2 var(--schrift); color: var(--eis); }
 .eintrag span { color: var(--leise); font: 400 12px/1.2 var(--ui); }
 .mehr-knopf {

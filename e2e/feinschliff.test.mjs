@@ -92,3 +92,46 @@ test("6: Suche ohne Treffer nennt, was zu tun ist; ein Zeichen und Treffer bleib
   await liste.waitFor({ state: "hidden" });
   assert.deepEqual(konsolenfehler, []);
 });
+
+test("3: Listen-Chips tragen einen 8-px-Punkt in der Gewebefarbe ihres Typs", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.waehle("n-ischiadicus-r", { fliegen: false }));
+  await seite.locator("#karte").waitFor({ state: "visible" });
+  await seite.locator("#karte .mehr-knopf").click();
+  const punkte = await seite.evaluate(() => {
+    const farbe = (el) => {
+      const stil = getComputedStyle(el, "::before");
+      return { typ: el.dataset.typ, breite: stil.width, hoehe: stil.height, farbe: stil.backgroundColor, rund: stil.borderRadius };
+    };
+    return [...document.querySelectorAll("#karte .eintrag")].map(farbe);
+  });
+  assert.ok(punkte.length > 3);
+  for (const p of punkte) assert.ok(p.typ && p.breite === "8px" && p.hoehe === "8px", JSON.stringify(p));
+  const nachTyp = new Map(punkte.map((p) => [p.typ, p.farbe]));
+  assert.ok(nachTyp.has("muskel"), "Nerv listet Muskeln");
+  assert.notEqual(nachTyp.get("muskel"), "rgba(0, 0, 0, 0)");
+  // Verschiedene Typen: verschiedene Farben (Muskel ≠ Nerv/Knochen).
+  const farben = new Set(nachTyp.values());
+  assert.equal(farben.size, nachTyp.size, `Farben je Typ: ${JSON.stringify([...nachTyp])}`);
+  // Punkt und Text überlappen nicht.
+  const knopf = seite.locator("#karte .eintrag").first();
+  assert.ok(parseFloat(await knopf.evaluate((el) => getComputedStyle(el).paddingLeft)) >= 26);
+});
+
+test("5: einbuchstabige Kernzeilen-Marken hängen in fester Spalte, längere Marken bleiben", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.waehle("gluteus-maximus-r", { fliegen: false }));
+  await seite.locator("#karte .kern").waitFor({ state: "visible" });
+  const zeilen = await seite.evaluate(() =>
+    [...document.querySelectorAll("#karte .kern li")].map((li) => {
+      const marke = li.querySelector("strong");
+      const text = li.querySelector("span");
+      return { marke: marke.textContent, kurz: li.classList.contains("marke-kurz"), x: text?.getBoundingClientRect().left ?? null, markeBreite: marke.getBoundingClientRect().width };
+    }),
+  );
+  const kurz = zeilen.filter((z) => /^\p{L}:$/u.test(z.marke));
+  assert.ok(kurz.length >= 2, JSON.stringify(zeilen));
+  for (const z of kurz) assert.ok(z.kurz && z.x !== null, "hängend mit Textblock");
+  assert.ok(kurz.every((z) => Math.abs(z.x - kurz[0].x) < 0.5), `Text bündig: ${kurz.map((z) => z.x)}`);
+  for (const z of zeilen.filter((z) => !/^\p{L}:$/u.test(z.marke))) assert.equal(z.kurz, false);
+});
