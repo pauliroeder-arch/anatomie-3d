@@ -63,3 +63,58 @@ Ren, Glandula suprarenalis und Ureter sind paarig (im Modell mit Seite).
 Quellen:
 - DC: [Niere](https://flexikon.doccheck.com/de/Niere), [Nebenniere](https://flexikon.doccheck.com/de/Nebenniere), [Harnleiter](https://flexikon.doccheck.com/de/Harnleiter), [Harnblase](https://flexikon.doccheck.com/de/Harnblase), [Peritoneum](https://flexikon.doccheck.com/de/Peritoneum), [Head-Zone](https://flexikon.doccheck.com/de/Head-Zone)
 - WP: [Niere](https://de.wikipedia.org/wiki/Niere), [Nebenniere](https://de.wikipedia.org/wiki/Nebenniere), [Harnleiter](https://de.wikipedia.org/wiki/Harnleiter), [Harnblase](https://de.wikipedia.org/wiki/Harnblase), [Peritoneum](https://de.wikipedia.org/wiki/Peritoneum), [Dermatom (Head-Zone, übertragener Schmerz)](https://de.wikipedia.org/wiki/Dermatom)
+
+### Becken
+
+Modell männlich. Beide Organe sind **nicht intraperitoneal**: Prostata subperitoneal, Glandula vesiculosa überwiegend ohne Bauchfellbezug. In den Head-Zonen-Tabellen beider Quellen kommen sie nicht vor.
+
+- **Prostata** (Vorsteherdrüse): **Lage:** unpaare exokrine Drüse unterhalb der Harnblase, umschließt die männliche Harnröhre (DC/WP); kastaniengroß (3 cm lang, 4 cm breit, 2 cm dick), etwa 20 g (DC); die Basis ist mit dem Harnblasenboden verwachsen, die Spitze zeigt nach kaudal zum Diaphragma urogenitale (DC). **Skeletotopie:** keine Wirbel- oder Rippenhöhe in den Quellen; ventral über das Lig. puboprostaticum mit der Symphyse verbunden (DC/WP). **Nachbarn:** ventral die Schambeinfuge, dorsal der Mastdarm (Rektumampulle, durch die Fascia rectoprostatica getrennt), kranial der Harnblasenhals bzw. -boden; kaudal das Diaphragma urogenitale (DC/WP); die Glandula vesiculosa liegt ihr kranial-dorsal an (DC „Glandula vesiculosa“: kaudal der Bläschendrüse liegt die Prostata). **Peritoneum:** subperitoneal (DC/WP). **Funktion:** akzessorische Geschlechtsdrüse; produziert das Prostatasekret, etwa 30 % des Ejakulats (DC/WP); WP: außerdem Muskelkomplex zur „Kanalumschaltung“ zwischen Blasenleerung und Ejakulation. **Head-Zone:** keine Angabe in den Quellen.
+- **Glandula vesiculosa** (Bläschendrüse, veraltet Samenblase/Vesicula seminalis; paarig, im Modell mit Seite): **Lage:** paarige, etwa 5 cm lange, längsovale Drüse hinter dem Fundus vesicae der Harnblase, im Beckenbereich nahe der Prostata (DC/WP); dorsal kann sie bis zur Excavatio rectovesicalis reichen (DC). **Skeletotopie:** keine Angabe in den Quellen. **Nachbarn:** ventral Harnblase, dorsal Rektum, kaudal Prostata, medial Samenleiterampulle (DC). **Peritoneum:** die nach kranial-dorsal zeigende Kuppe ist oft noch vom Peritoneum bedeckt, die größten Drüsenanteile haben keinen Bauchfellbezug (DC). **Funktion:** bildet ein alkalisches, fruktosereiches Sekret, etwa 70 % des Ejakulats, Energielieferant der Spermien (DC/WP); der Ausführungsgang vereint sich mit dem Samenleiter zum Ductus ejaculatorius, der in die Harnröhre mündet (DC). **Head-Zone:** keine Angabe in den Quellen.
+
+Quellen:
+- DC: [Prostata](https://flexikon.doccheck.com/de/Prostata), [Glandula vesiculosa](https://flexikon.doccheck.com/de/Glandula_vesiculosa)
+- WP: [Prostata](https://de.wikipedia.org/wiki/Prostata), [Bläschendrüse](https://de.wikipedia.org/wiki/Bl%C3%A4schendr%C3%BCse)
+
+### Head-Zonen
+
+Zuordnung Organ → Rückenmarkssegment (Dermatom) und Schmerzgebiet. DC „Head-Zone“ (Tabelle, nach Moore, Clinically Oriented Anatomy) und WP „Dermatom“ (Tabelle, nach Suchenwirth/Dittel) weichen oft ab, deshalb beide Zeilen. DC: die Zuordnung ist variabel, erlaubt allein keine sichere Diagnose und ersetzt keine Differenzialdiagnostik; Head-Zonen entsprechen nicht immer exakt den klassischen Dermatomen. Übertragener Schmerz entsteht durch neuronale Konvergenz viszeraler und somatischer Afferenzen im Rückenmark (DC); die muskulären Gegenstücke heißen MacKenzie-Zonen (DC).
+
+| Organ | Segmente | Schmerzausstrahlung | Quelle |
+|---|---|---|---|
+| Herz | Th3–Th4 | linksthorakal | DC |
+| Herz | C3–4, Th1–5 | vorwiegend links, auch rechter Arm; Angina pectoris strahlt in den linken Arm | WP |
+| Lungen | C3–4 | ipsilateral | WP |
+| Pleura | Th2–12 | jeweilige Körperhälfte (ipsilateral) | WP |
+| Zwerchfell | C4 | Schulter | DC |
+| Speiseröhre | Th4–Th5 | retrosternal | DC |
+| Speiseröhre | Th1–8 | beidseits | WP |
+| Magen | Th8 | epigastrisch (Regio hypochondriaca) | DC |
+| Magen | Th(5)6–9 | links | WP |
+| Leber, Gallenblase | Th8–Th11 | rechter Oberbauch, rechte Schulter | DC |
+| Leber und Gallenwege | Th(5)6–9(10) | rechts; Gallenblase: Schulterschmerz rechts (C3/C4 über N. phrenicus) | WP |
+| Bauchspeicheldrüse | Th6–9 | vorwiegend links | WP |
+| Duodenum | Th6–10 | rechts | WP |
+| Milz | Th6–10 | links | WP |
+| Dünndarm | Th10 | paraumbilikal | DC |
+| Jejunum | Th8–11 | links | WP |
+| Ileum | Th9–11 | beidseits | WP |
+| Dickdarm | Th11–L1 | Unterbauch | DC |
+| Blinddarm, proximales Colon | Th9–10, L1 | rechts | WP |
+| Distales Colon | Th9–L4 | links | WP |
+| Rektum | Th9–L4 | links | WP |
+| Niere (mit Hoden) | Th10–L1 | Leiste | DC |
+| Niere und Harnleiter | Th9–L1(2) | ipsilateral | WP |
+| Harnblase | Th11–L1 | suprapubisch | DC |
+| Peritoneum | Th5–12 | beidseits | WP |
+
+Keine Angabe in den Quellen für: Trachea, Thymus, Nebenniere, Appendix (eigene Zeile), Prostata, Glandula vesiculosa.
+
+### Abweichungen zwischen den Quellen (für die Prüfung)
+
+- **Bifurcatio tracheae:** DC 4. Brustwirbelkörper; WP 4.–5. Brustwirbel.
+- **Rektum-Länge:** DC 12–15 cm; WP 15–18 cm (die untersten 4 cm gelten bereits als Anus).
+- **Dünndarmlänge:** DC 5–6 m gesamt; WP 3–5 m für Jejunum plus Ileum (Duodenum zusätzlich ca. 30 cm; DC nennt für das Duodenum 24 cm in der Dünndarm-Seite, 30 cm in der Duodenum-Seite).
+- **Caecum:** DC rechter Unterbauch; WP rechter Mittelbauch; Länge WP 6–8 cm.
+- **Pankreas-Peritoneum:** WP „Bauchspeicheldrüse“ und DC retroperitoneal; WP „Peritoneum“ zählt den Schwanz zusätzlich zu den intraperitonealen Organen (DC: Schwanz mit intraperitonealen Anteilen im Lig. splenorenale).
+- **Head-Zonen:** DC und WP nennen unterschiedliche Segmente (z. B. Herz Th3–4 vs. C3–4, Th1–5; Magen Th8 vs. Th(5)6–9).
+- **Gallenblase/Peritoneum:** DC: die dem Darm zugewandte Seite ist überzogen; WP: alles außer den Anlageflächen an der Leber. Beides vereinbar, aber unterschiedlich formuliert.
