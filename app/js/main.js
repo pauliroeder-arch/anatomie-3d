@@ -8,10 +8,13 @@ import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
+import { erstelleOrientierung } from "./orientierung.js";
 
 const ui = baueOberflaeche(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
 const atlas = { viewer: null, daten: null };
+const orientierung = erstelleOrientierung({ atlas });
+atlas.orientierung = orientierung;
 let gewaehlt = null;
 let isolierung = AUS;
 let suchindex = null;
@@ -272,6 +275,7 @@ async function ladeAnsicht() {
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
     ui.modellFertig();
+    orientierung.starte();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
     quizFreigeben();

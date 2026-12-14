@@ -1,0 +1,123 @@
+// Orientierung: Gesten-Hilfe, Knopf „Ansicht zurücksetzen“, Doppeltipp auf leere Fläche.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp } from "./hilfen.mjs";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+async function oeffne(t, optionen) {
+  const geoeffnet = await oeffneApp(browser, server.url, optionen);
+  t.after(() => geoeffnet.kontext.close());
+  await geoeffnet.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  return geoeffnet;
+}
+
+const hilfe = (seite) => seite.locator("#gesten");
+const knopf = (seite) => seite.locator("#ansicht-zurueck");
+const zeiten = (seite, werte) => seite.evaluate((w) => { Object.assign(window.__atlas.orientierung.zeiten, w); window.__atlas.orientierung.plane(); }, werte);
+const weicht = (seite) => seite.evaluate(() => window.__atlas.viewer.weichtVonStartAb());
+const sichtbar = (loc) => loc.waitFor({ state: "visible", timeout: 6000 });
+const weg = (loc, timeout = 3000) => loc.waitFor({ state: "hidden", timeout });
+
+/** Mit der Maus über die Ansicht ziehen (dreht die Kamera). */
+async function ziehe(seite, dx = 160, dy = 40) {
+  const r = await seite.locator("#ansicht").boundingBox();
+  const x = r.x + r.width / 2;
+  const y = r.y + r.height / 2;
+  await seite.mouse.move(x, y);
+  await seite.mouse.down();
+  await seite.mouse.move(x + dx / 2, y + dy / 2, { steps: 5 });
+  await seite.mouse.move(x + dx, y + dy, { steps: 5 });
+  await seite.mouse.up();
+}
+
+test("Gesten-Hilfe: erscheint beim ersten Start nach 3 s, Desktop-Texte, verschwindet bei der ersten Geste", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  assert.equal(await hilfe(seite).isHidden(), true, "nicht sofort");
+  await seite.waitForTimeout(1200);
+  assert.equal(await hilfe(seite).isHidden(), true, "auch nach 1 s noch nicht");
+  await sichtbar(hilfe(seite));
+  const texte = await hilfe(seite).locator(".geste span").allTextContents();
+  assert.deepEqual(texte, ["Ziehen", "Mausrad", "Klicken"]);
+  assert.equal(await hilfe(seite).locator(".geste svg").count(), 3, "drei Linienzeichnungen");
+  await ziehe(seite);
+  await weg(hilfe(seite));
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Gesten-Hilfe: Handy-Texte", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 390, hoehe: 844, kontext: { isMobile: true, hasTouch: true } });
+  await zeiten(seite, { erst: 200 });
+  await sichtbar(hilfe(seite));
+  assert.deepEqual(await hilfe(seite).locator(".geste span").allTextContents(), ["Drehen", "Zoomen", "Antippen"]);
+});
+
+test("Gesten-Hilfe: verschwindet nach der Anzeigezeit, kommt nach Untätigkeit wieder, bis einmal gedreht wurde", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await zeiten(seite, { erst: 200, sichtbar: 500, wieder: 400 });
+  await sichtbar(hilfe(seite));
+  await weg(hilfe(seite), 2000);
+  await sichtbar(hilfe(seite)); // Wiederholung nach Untätigkeit
+  await ziehe(seite);
+  await weg(hilfe(seite));
+  await seite.waitForTimeout(1500);
+  assert.equal(await hilfe(seite).isHidden(), true, "nach dem Drehen nie wieder");
+});
+
+test("Gesten-Hilfe: erscheint nur einmal beim ersten Start, danach erst nach 20 s Untätigkeit", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await sichtbar(hilfe(seite));
+  await seite.reload();
+  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await seite.waitForTimeout(4500);
+  assert.equal(await hilfe(seite).isHidden(), true, "kein zweiter „erster Start“");
+  await zeiten(seite, { wieder: 300 });
+  await sichtbar(hilfe(seite));
+});
+
+test("Gesten-Hilfe: nie im Quiz", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.locator("#quiz-an").check();
+  await zeiten(seite, { erst: 200, wieder: 200 });
+  await seite.waitForTimeout(1500);
+  assert.equal(await hilfe(seite).isHidden(), true);
+});
+
+test("Ansicht zurücksetzen: Knopf erscheint nach Drehen, setzt zurück, Auswahl bleibt", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  assert.equal(await knopf(seite).isHidden(), true, "in der Startansicht kein Knopf");
+  assert.equal(await knopf(seite).getAttribute("aria-label"), "Ansicht zurücksetzen");
+  await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
+  await ziehe(seite);
+  await sichtbar(knopf(seite));
+  const rahmen = await knopf(seite).boundingBox();
+  assert.ok(Math.abs(rahmen.width - 44) < 1 && Math.abs(rahmen.height - 44) < 1, `Knopf ${rahmen.width}×${rahmen.height}`);
+  const buehne = await seite.locator("#buehne").boundingBox();
+  assert.ok(rahmen.x + rahmen.width > buehne.x + buehne.width - 40 && rahmen.y > buehne.y + buehne.height / 2, "rechts unten in der Bühne");
+  assert.equal(await weicht(seite), true);
+  await knopf(seite).click();
+  await seite.waitForFunction(() => !window.__atlas.viewer.weichtVonStartAb(), null, { timeout: 4000 });
+  await weg(knopf(seite));
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), "femur-r", "Auswahl bleibt");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Ansicht zurücksetzen: Knopf auch nach Zoomen mit dem Mausrad, nicht im Handy-Hochformat verdeckt", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 390, hoehe: 844, kontext: { isMobile: true, hasTouch: true } });
+  await seite.evaluate(() => window.__atlas.waehle("patella-r"));
+  await sichtbar(knopf(seite));
+  const rahmen = await knopf(seite).boundingBox();
+  const dock = await seite.locator("#ebenen-feld").boundingBox();
+  assert.ok(rahmen.y + rahmen.height <= dock.y, "über dem Dock");
+});

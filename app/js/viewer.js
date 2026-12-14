@@ -147,6 +147,7 @@ class Viewer {
   #flug = null;
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
+  #beiKamera = null;
   #zeiger = new Map();
   #strahl = new THREE.Raycaster();
   #schwerpunkte = new Map();
@@ -212,7 +213,10 @@ class Viewer {
       rotateSpeed: 0.8,
       zoomSpeed: 0.9,
     });
-    this.steuerung.addEventListener("change", () => this.zeichneBald());
+    this.steuerung.addEventListener("change", () => {
+      this.zeichneBald();
+      this.#beiKamera?.();
+    });
     this.steuerung.addEventListener("start", () => (this.#flug = null));
 
     const flaeche = renderer.domElement;
@@ -291,6 +295,51 @@ class Viewer {
     this.kamera.position.copy(mitte).addScaledVector(blick, this.passendeEntfernung(mitte, blick));
     this.kamera.lookAt(mitte);
     this.steuerung.update();
+    this.zeichneBald();
+  }
+
+  /** Kamera der Startansicht (passt zur aktuellen Bildgröße): Ziel, Blickrichtung und Abstand. */
+  #startpose() {
+    const ziel = this.box.getCenter(new THREE.Vector3());
+    const richtung = new THREE.Vector3(...BLICK).normalize();
+    return { ziel, richtung, entfernung: this.passendeEntfernung(ziel, richtung) };
+  }
+
+  /** Rückruf, wenn sich die Kamera bewegt hat (Drehen, Zoomen, Flug). */
+  beiKamera(rueckruf) {
+    this.#beiKamera = rueckruf;
+  }
+
+  /** Weicht die Kamera deutlich von der Startansicht ab (Ziel, Abstand oder Blickwinkel)? */
+  weichtVonStartAb() {
+    const start = this.#startpose();
+    const ziel = this.steuerung.target;
+    const abstand = this.kamera.position.distanceTo(ziel);
+    const richtung = this.kamera.position.clone().sub(ziel).normalize();
+    const winkel = THREE.MathUtils.radToDeg(richtung.angleTo(start.richtung));
+    return (
+      ziel.distanceTo(start.ziel) > 0.06 * start.entfernung ||
+      Math.abs(abstand - start.entfernung) > 0.15 * start.entfernung ||
+      winkel > 12
+    );
+  }
+
+  /** Zurück zur Startansicht, mit Kameraflug (ohne Bewegung sofort). Auswahl und Isolierung bleiben. */
+  setzeAnsichtZurueck() {
+    this.groesse();
+    const start = this.#startpose();
+    // Restschwung der Steuerung verwerfen, sonst dreht sie gegen den Flug weiter.
+    this.steuerung.enableDamping = false;
+    this.steuerung.update();
+    this.steuerung.enableDamping = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.#flug = null;
+      this.#setzeKamera(start.ziel, start.richtung, start.entfernung);
+    } else {
+      const ziel = this.steuerung.target.clone();
+      const von = { ziel, entfernung: this.kamera.position.distanceTo(ziel), richtung: this.kamera.position.clone().sub(ziel).normalize() };
+      this.#flug = { start: von, ziel: start.ziel, entfernung: start.entfernung, richtung: start.richtung, beginn: performance.now() };
+    }
     this.zeichneBald();
   }
 
@@ -754,7 +803,13 @@ class Viewer {
     const t = Math.min(1, (jetzt - flug.beginn) / FLUGZEIT);
     const weich = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
     const ziel = flug.start.ziel.clone().lerp(flug.ziel, weich);
-    this.#setzeKamera(ziel, flug.richtung, THREE.MathUtils.lerp(flug.start.entfernung, flug.entfernung, weich));
+    let richtung = flug.richtung;
+    if (flug.start.richtung) {
+      // Rückflug zur Startansicht: auch die Blickrichtung dreht sich weich mit.
+      const drehung = new THREE.Quaternion().setFromUnitVectors(flug.start.richtung, flug.richtung);
+      richtung = flug.start.richtung.clone().applyQuaternion(new THREE.Quaternion().slerp(drehung, weich));
+    }
+    this.#setzeKamera(ziel, richtung, THREE.MathUtils.lerp(flug.start.entfernung, flug.entfernung, weich));
     if (t >= 1) this.#flug = null;
     return t < 1;
   }
