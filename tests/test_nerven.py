@@ -76,7 +76,7 @@ def test_verstoesse(nerven, zf):
         return [replace(n, **aenderung) if n.id == "n-femoralis-r" else n for n in nerven]
 
     assert len(pruefe_nerven(mit(karte=[{"titel": "Verlauf", "text": "zieht durch ein erfundenes Loch"}]), zf)) == 1
-    assert len(pruefe_nerven(mit(plexus="Plexus cervicalis"), zf)) == 1
+    assert len(pruefe_nerven(mit(plexus="Plexus gibt es nicht"), zf)) == 1
     assert len(pruefe_nerven(mit(eltern="n-gibt-es-nicht-r"), zf)) == 1
 
 
@@ -239,3 +239,32 @@ def test_jede_i_zelle_aus_3b_nennt_einen_nerv(zf):
                 direkt, oder = innervation(zelle[i])
                 assert direkt or oder, (zelle[0], zelle[i])
     assert anzahl == 73
+
+
+def _kopf(nerv_id, plexus):
+    from pipeline.nerven import Nerv
+
+    return [Nerv(id=nerv_id + "-r", plexus=plexus, seite="rechts"),
+            Nerv(id=nerv_id + "-l", plexus=plexus, seite="links", zwilling_von=nerv_id + "-r")]
+
+
+def test_plexus_von_arm_und_rumpf():
+    from pipeline.nerven import PLEXUS
+
+    assert {"Plexus brachialis", "Plexus cervicalis", "Rumpf"} <= set(PLEXUS)
+
+
+def test_versorgung_arm_und_rumpf(muskeln, zf):
+    """Auch die Muskeln von Abschnitt 3b bekommen ihren Nerv; das unpaarige Zwerchfell hängt an beiden Seiten."""
+    from pipeline.nerven import muskel_nerven, versorgung
+
+    nerven = [n for nid, px in (("n-axillaris", "Plexus brachialis"), ("n-phrenicus", "Plexus cervicalis"),
+                                ("n-thoracicus-longus", "Plexus brachialis")) for n in _kopf(nid, px)]
+    gebiete = versorgung(nerven, muskeln, zf)
+    assert gebiete["n-axillaris-r"]["direkt"][:3] == ["deltoideus-clavicularis-r", "deltoideus-acromialis-r",
+                                                       "deltoideus-spinalis-r"]
+    assert "teres-minor-l" in gebiete["n-axillaris-l"]["direkt"]
+    assert gebiete["n-thoracicus-longus-r"]["direkt"] == ["serratus-anterior-r"]
+    assert gebiete["n-phrenicus-r"]["direkt"] == gebiete["n-phrenicus-l"]["direkt"] == ["diaphragma"]
+    zwerchfell = next(m for m in muskeln if m.id == "diaphragma")
+    assert muskel_nerven(zwerchfell, zf) == ["n-phrenicus-r", "n-phrenicus-l"]

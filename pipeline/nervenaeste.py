@@ -17,7 +17,8 @@ LAENGE_MAX = 0.08
 RADIUS_AST = 0.001  # wie die Mindestdicke der Quellnerven, sonst wäre gerade das Konstruierte kaum zu sehen
 RADIUS_GLUTEUS_INFERIOR = 0.001  # Spec: wie der N. gluteus superior (dort 0,7 mm, mit Mindestdicke 1 mm)
 AUSNAHMEN = ("piriformis", "quadratus-femoris", "psoas-major", "adductor-magnus")  # Spec: Quelle, keine Röhre, Teile
-OHNE_ROEHRE = ("plexus-lumbalis",)
+# Einträge ohne Röhre (Plexus-Karten, Nerven, die in Z-Anatomy fehlen): keine konstruierten Muskeläste
+OHNE_ROEHRE = ("plexus-lumbalis", "n-phrenicus", "n-ilioinguinalis", "rr-dorsales")
 
 
 def _naechste_paare(a: np.ndarray, b: np.ndarray, block: int = 1024) -> tuple[int, int, float]:

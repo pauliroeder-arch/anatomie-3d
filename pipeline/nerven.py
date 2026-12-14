@@ -1,8 +1,8 @@
 """Inhalte der Nervenebene: laden, gegen die Zusammenfassung prüfen, Versorgung und Karten bauen.
 
-`content/nerven.toml` nennt je Nerv der rechten Seite Latein, Plexus, Elternnerv, die Z-Anatomy-Objekte, aus denen
-seine Röhre entsteht, und die Kartenzeilen (wörtlich aus Abschnitt 5 der Zusammenfassung). Die versorgten Muskeln
-stehen nicht in der Datei: Sie kommen aus Spalte I der Muskeltabellen (Abschnitt 3). Die linken Zwillinge entstehen
+`content/nerven.toml` nennt je Nerv (Bein, Arm, Rumpf) der rechten Seite Latein, Plexus, Elternnerv, die Z-Anatomy-Objekte, aus denen
+seine Röhre entsteht, und die Kartenzeilen (wörtlich aus Abschnitt 5 und 5b der Zusammenfassung). Die versorgten Muskeln
+stehen nicht in der Datei: Sie kommen aus Spalte I der Muskeltabellen (Abschnitt 3 und 3b). Die linken Zwillinge entstehen
 hier aus den Z-Anatomy-Objekten `.l`.
 """
 
@@ -20,7 +20,7 @@ from pipeline.zusammenfassung import Zusammenfassung
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
 WURZEL = Path(__file__).resolve().parents[1]
-PLEXUS = ("Plexus lumbalis", "Plexus sacralis")
+PLEXUS = ("Plexus lumbalis", "Plexus sacralis", "Plexus brachialis", "Plexus cervicalis", "Rumpf")
 # Schlüssel wie `NERVEN` in app/js/pruefen.js; Werte: Nerv-ID ohne Seite
 NERV_DES_SCHLUESSELS = {
     "femoralis": "n-femoralis", "obturatorius": "n-obturatorius",
@@ -29,7 +29,7 @@ NERV_DES_SCHLUESSELS = {
     "fibularis profundus": "n-fibularis-profundus", "fibularis superficialis": "n-fibularis-superficialis",
     "plantaris medialis": "n-plantaris-medialis", "plantaris lateralis": "n-plantaris-lateralis",
     "plexus lumbalis": "plexus-lumbalis", "plexus sacralis": "plexus-sacralis",
-    # Arm und Rumpf (Abschnitt 3b); die Nerv-Einträge selbst kommen erst in Stufe 6d
+    # Arm und Rumpf (Abschnitt 3b, Nerven in Abschnitt 5b)
     "axillaris": "n-axillaris", "musculocutaneus": "n-musculocutaneus", "radialis": "n-radialis",
     "medianus": "n-medianus", "ulnaris": "n-ulnaris", "suprascapularis": "n-suprascapularis",
     "subscapulares": "n-subscapulares", "thoracodorsalis": "n-thoracodorsalis",
@@ -164,8 +164,11 @@ def innervation(text: str) -> tuple[list[str], list[str]]:
     return ([], ids) if "oder" in woerter else (ids, [])
 
 
-def _suffix(muskel: Muskel) -> str:
-    return "-l" if muskel.seite == LINKS else "-r"
+def _suffixe(muskel: Muskel) -> tuple[str, ...]:
+    """Seitenendungen der Nerven, die zum Muskel gehören: ein unpaariger Muskel (Zwerchfell) hat beide Seiten."""
+    if not muskel.seite:
+        return ("-r", "-l")
+    return ("-l",) if muskel.seite == LINKS else ("-r",)
 
 
 def versorgung(nerven: list[Nerv], muskeln: list[Muskel], zf: Zusammenfassung | None = None) -> dict[str, dict[str, list[str]]]:
@@ -179,9 +182,10 @@ def versorgung(nerven: list[Nerv], muskeln: list[Muskel], zf: Zusammenfassung | 
         direkt, oder = innervation(zeilen[m.zeile].zellen["I"])
         for art, ids in (("direkt", direkt), ("oder", oder)):
             for nerv_id in ids:
-                ziel = ergebnis.get(nerv_id + _suffix(m))
-                if ziel is not None and m.id not in ziel[art]:
-                    ziel[art].append(m.id)
+                for suffix in _suffixe(m):
+                    ziel = ergebnis.get(nerv_id + suffix)
+                    if ziel is not None and m.id not in ziel[art]:
+                        ziel[art].append(m.id)
     return ergebnis
 
 
@@ -191,7 +195,7 @@ def muskel_nerven(muskel: Muskel, zf: Zusammenfassung) -> list[str]:
     if zeile is None:
         return []
     direkt, oder = innervation(zeile.zellen.get("I", ""))
-    return [nerv_id + _suffix(muskel) for nerv_id in [*direkt, *oder]]
+    return [nerv_id + suffix for nerv_id in [*direkt, *oder] for suffix in _suffixe(muskel)]
 
 
 def _ohne_doppelte(ids: list[str]) -> list[str]:
