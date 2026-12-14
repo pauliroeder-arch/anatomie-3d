@@ -150,3 +150,37 @@ Alle Werte sind **Startwerte zum Abstimmen auf dem Gerät**, nicht von den Quell
 **Zugänglichkeit als Teil des Designs:**
 - `prefers-reduced-motion` ist breit verfügbar, `prefers-reduced-transparency` nur eingeschränkt (experimentell) ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency)). Dort die Glasleisten auf `--glas-dicht` stellen.
 - Apple: bei „Bewegung reduzieren“ **nicht alles abschalten**, sondern Bewegung mindern und ersetzen, z. B. durch weiches Einblenden oder Haptik/Ton ([HIG Motion](https://developer.apple.com/design/human-interface-guidelines/motion.md)). Heute schaltet `app/index.html` (~Zeile 411) „alles ab“; besser: Feder → 120-ms-Einblenden, Flug → Sprung mit kurzem Aufleuchten der Struktur.
+
+## 4. Nicht nachmachen
+
+| Fehler bei Wettbewerbern | Beleg | Konsequenz hier |
+|---|---|---|
+| **Abo ohne klaren Hinweis**, Käufe verstecken sich in der App | Visible-Body-Reviews: „nirgends stand Jahres-Abo“, vieles hinter In-App-Kauf ([Store](https://apps.apple.com/US/app/id1034069206)) | Preis/Umfang nie verstecken; keine Konten, kein Zwang. |
+| **Preis als Hauptkritik** | Complete Anatomy ([Store](https://apps.apple.com/app/id1054948424)), Essential Anatomy ([Doximity](https://opmed.doximity.com/articles/app-of-the-week-essential-anatomy-5)) | Kostenlos oder einmalig lassen. |
+| **Detail-Überladung macht die Bedienung schwer** | Essential Anatomy (Doximity, oben) | Ebenen **erst beim Einschalten**, Suche statt Menüs (so ist es). |
+| **Absturz, Einfrieren, „kickt raus“** | Anatomyka, Anatomy Learning ([Reviews](https://justuseapp.com/en/app/1593953398/3d-anatomy-learning-2022-ed/reviews)) | Notbremse für Pixelverhältnis, `webglcontextlost` abfangen (Top-10 Nr. 8). |
+| **Login-Probleme, „Apple-ID hat schon ein Abo“** | Complete Anatomy / Visible Body Reviews (Store-Links oben) | Kein Login. Lernstand lokal, mit **Export/Import** als Datei (S). |
+| **Falsche Inhalte** („falsche Muskelaktion“) | Essential Anatomy (Doximity); 3D-Atlas-Reviews ([Zusammenfassung](https://justuseapp.com/en/app/1034069206/anatomy-3d-atlas/reviews)) | Jede Karte mit Quelle; „Vereinfacht dargestellt“-Hinweise bleiben (wie beim Gelenkknorpel). |
+| **Nur Englisch / Medizin-Fokus** | Anatomy Master, AMBOSS ([DE-Store](https://apps.apple.com/de/app/anatomymaster/id6466403145), [Vorklinik](https://www.amboss.com/de/vorklinikstudium)) | Deutsch zuerst, Physio-Prüfungsform. |
+| **Show vor Bedienbarkeit** | Awwwards-Jury: Kreativität vor Usability (Zweitquelle, oben) | Keine Intro-Animation, keine Effekte, die Ladezeit oder Akku kosten. |
+| **Glas überall** | HIG Materials (Glas nur für Funktionsebene) | Glas nur auf Leisten, Dock, Blatt; nie auf Inhalten. |
+| **Blind verlassen auf Haptik-Hacks** | WebHaptics-Doku: nur durch direktes Tippen, Version unklar | Nur Zugabe, nie Pflicht (Top-10 Nr. 9). |
+
+## 5. Probleme im Gebrauch (3D-Viewer auf dem Handy) und erprobte Lösungen
+
+| Problem | Beleg | Lösung für die App | Stand |
+|---|---|---|---|
+| **Zwei-Finger-Gesten vermischen Zoomen und Verschieben**, Zoom „springt“ | [HOOPS-Forum](https://forum.techsoft3d.com/t/discovered-a-conflict-issue-with-two-finger-gestures-on-webview/4200); [three.js-Forum](https://discourse.threejs.org/t/orbitcontrol-fingers/87357) | Ein Finger drehen, zwei Finger Zoomen+Verschieben (Standard bei `OrbitControls`), Zoomgrenzen, **Doppeltipp = Zurück** | Grenzen da; Doppeltipp neu (Top-10 Nr. 3) |
+| **Keine einheitliche Gestenbelegung** zwischen Viewern | [SketchUp](https://help.sketchup.com/en/sketchup-viewer/viewing-your-models), [Aconex](https://help.aconex.com/mobile/using-gestures-in-models-for-mobile/) | Hinweis beim Start und nach Stillstand (Apple: eigene Gesten erklären, [HIG](https://developer.apple.com/design/human-interface-guidelines/gestures.md)) | Plan 8b Task 1 |
+| **Verirren** (Modell aus dem Bild gedreht/gezoomt) | Plan 8b (eigene Beobachtung); Zoomgrenzen | Zurücksetzen-Knopf + Doppeltipp, `maxDistance` 8 | Plan 8b Task 3 |
+| **3D in scrollender Seite stiehlt Gesten** | [three.js-Forum](https://discourse.threejs.org/t/orbit-controls-suppress-touch-events-on-mobile/15795.md) | Bühne ist bildschirmfüllend, `overscroll-behavior: none`, `touch-action: none` auf Canvas | schon so (`html, body { overflow: hidden; overscroll-behavior: none }`) |
+| **Kleine Ziele** | Apple: mindestens 44 × 44 pt ([HIG Tipps](https://developer.apple.com/design/tips)) | Alle Knöpfe ≥ 44 px; Knochenpunkte: unsichtbare **größere Trefferfläche** (Radius +50 % beim Antippen, nur auf Touch) | Regel im Plan; Punkte **prüfen** |
+| **Hohe Auflösung frisst Bildrate, Wärme, Akku** | [three.js-Forum](https://discourse.threejs.org/t/low-fps-on-ios-mobile-with-pixel-ration-set-as-window-devicepixelratio/4963); Akku-Belege fehlen (Suche fand keine belastbare Quelle) | Pixelverhältnis ≤ 2, beim Drehen 1, Rendern nur bei Änderung | Grenze 2 und on-demand da; Rest Plan 8b Task 5 |
+| **Kontextverlust (WebGL) auf iOS** | [three.js-Forum](https://discourse.threejs.org/t/how-to-fix-context-lost-android-iphone-ios/56829.md) | `webglcontextlost` abfangen, Szene neu aufbauen | **prüfen**, ob vorhanden |
+| **Lange Erstladezeit** | App-Store-Kritik zu Langsamkeit ([Anatomy 3D Atlas](https://justuseapp.com/en/app/1034069206/anatomy-3d-atlas/reviews)) | Poster-Silhouette, Ebenen erst beim Einschalten (Top-10 Nr. 6) | teilweise |
+| **Querformat Handy: Blatt verdeckt alles** | Plan 8b | Seitenblatt rechts, Dock senkrecht links | Plan 8b Task 6 |
+
+## Anhang: Grenzen dieser Recherche
+- **Kein direkter Abruf** von Seiten (es stand nur die Suche zur Verfügung). Aussagen stammen aus Suchzusammenfassungen; Preise sind **Momentaufnahmen und je Quelle widersprüchlich**.
+- **Nicht gefunden/nicht belegt:** unabhängige BioDigital-Studentenreviews; Akku-/Wärme-Messungen für three.js auf iOS; offizielle Zahlen der Material-3-Federn (nur Flutter-Paket); dass die Lando-Norris-Seite three.js nutzt; Apples Original-Folien von WWDC18/25 (nur Zweitquellen).
+- **Zu messen, bevor es gebaut wird:** View Transitions mit WebGL-Canvas auf altem iPad (Nr. 8 der Referenzen); Rim-Licht-Kosten (Nr. 14); `switch`-Haptik auf echtem iPad (Top-10 Nr. 9).
