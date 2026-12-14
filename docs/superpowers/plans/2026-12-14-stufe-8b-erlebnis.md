@@ -17,7 +17,20 @@
 | Ältere iPhones ruckeln mit Muskeln + Organen | Pixelverhältnis während Bewegung senken, danach scharf (Task 5) |
 | Handy quer: Blatt verdeckt alles | Querformat: Blatt rechts als Seitenpanel (Task 6) |
 
-## Wellen (je Task ein Chat, Modell sonnet, nacheinander – alle berühren `app/index.html`)
+## Reihenfolge nach der Recherche (`docs/recherche/2026-12-15-wettbewerb-und-design.md`)
+Wirkung ÷ Aufwand, je ein sonnet-Chat, nacheinander (alle berühren `app/index.html`):
+1. **A – Federn + Glas:** echte Federkurven per `linear()` (Recherche Nr. 1, Kurven dort fertig berechnet; Rückfall cubic-bezier; räumliches federt, Farbe/Deckkraft nie) und Glas-Lichtkante (Nr. 2: innerer 1-px-Glanz, Verlauf oben, Eis-Fokusleuchten). Nur CSS.
+2. **B – Orientierung:** Task 1 (Gesten-Hilfe, nach 3 s ohne Eingabe, Wiederholung nach 20 s Untätigkeit ohne je gedreht zu haben) + Task 3 (Ansicht zurücksetzen) + **Doppeltipp auf leere Fläche = zurücksetzen**.
+3. **C – Blatt nativ:** Rastpunkte, Schwung (Projektion Position + v·0,2 s), Gummiband über der obersten Stufe (Nr. 4).
+4. **D – Flüssig:** Task 5 + Notbremse (Bildzeit > 40 ms → Obergrenze 1,5, gemerkt) + `webglcontextlost`/`restored` abfangen.
+5. **E – Rückweg und Merken:** Task 2 + Task 4.
+6. **F – Sofort sichtbar:** Poster-Silhouette (inline-SVG) beim Laden, weich überblendet; Ladefortschritt als feine Linie.
+7. **G – Prüfungsmodus:** Selbstbewertung (nochmal/schwer/gut/leicht), Leitner-Intervalle 1/3/7/16 Tage, „Heute fällig“, **Nerven im Quiz** (beide Richtungen) (Nr. 5, Alleinstellung).
+8. **H – Touren:** geführte Lernpfade (Hüftgelenk, N. ischiadicus, Pes anserinus, Rotatorenmanschette) (Nr. 7).
+9. **I – Querformat Handy:** Task 6.
+10. Später (eigene Stufe): Bewegungsansicht Muskelaktion/Gelenkweg (Nr. 10, L).
+
+## Tasks im Einzelnen
 ### Task 1: Gesten-Einblendung
 Beim ersten Start (Merker in `localStorage`, mit try/catch) über der Bühne eine Glaszeile mit drei Linienzeichnungen (Ziehen = drehen, Spreizen = zoomen, Tippen = wählen), verschwindet nach erster Geste oder 6 s; `prefers-reduced-motion` ohne Animation. e2e: erscheint einmal, nicht im Quiz.
 ### Task 2: Zurück-Chip
