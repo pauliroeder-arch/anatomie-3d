@@ -61,7 +61,7 @@ test("Schalter blendet Suche aus und leert sie", { timeout: 90_000 }, async (t) 
   assert.equal(await seite.locator("#vorschlaege").evaluate((liste) => liste.children.length), 0);
   assert.equal(await seite.locator("#suche").inputValue(), "");
   assert.equal(await seite.locator("#quizleiste").isVisible(), true);
-  assert.match(await seite.locator("#quiz-stand").innerText(), /^Tippe eine Struktur an\. · \d+ von \d+ geschafft$/);
+  assert.match(await seite.locator("#quiz-stand").textContent(), /^Tippe eine Struktur an\. · \d+ von \d+ geschafft$/);
   // Freies Üben: Start und Zurücksetzen sind da, Ende nicht; ohne Speicher steht der Hinweis da.
   assert.equal(await seite.locator("#quiz-start").isVisible(), true);
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
@@ -365,7 +365,7 @@ const oeffneRunde = (t, { start, speicher = true, typen = ["knochen"], knochenMa
     },
   });
 
-const stand = (seite) => seite.locator("#quiz-stand").innerText();
+const stand = (seite) => seite.locator("#quiz-stand").textContent();
 const aktuelleId = (seite) => seite.evaluate(() => window.__atlas.quiz.aktuelleId());
 const geschafft = (seite) => seite.evaluate(() => window.__schreibvorgaenge.at(-1)?.geschafft ?? null);
 const startRunde = async (seite) => {
