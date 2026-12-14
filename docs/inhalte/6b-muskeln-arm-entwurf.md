@@ -57,3 +57,23 @@ Quellen:
 - Latissimus dorsi: [DC](https://flexikon.doccheck.com/de/Musculus_latissimus_dorsi), [WP](https://de.wikipedia.org/wiki/Musculus_latissimus_dorsi)
 - Pectoralis major: [DC](https://flexikon.doccheck.com/de/Musculus_pectoralis_major), [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_major)
 - Coracobrachialis: [DC](https://flexikon.doccheck.com/de/Musculus_coracobrachialis), [WP](https://de.wikipedia.org/wiki/Musculus_coracobrachialis)
+
+### Oberarmmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Biceps brachii**: Caput longum | Tuberculum supraglenoidale (Sehne durch den Sulcus intertubercularis) | Tuberositas radii (proximal, Apex); Aponeurosis musculi bicipitis in die Unterarmfaszie | N. musculocutaneus (C5–C6, bzw. C7) | stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion |
+| **Biceps brachii**: Caput breve | Proc. coracoideus | Tuberositas radii (distaler Teil); Aponeurosis musculi bicipitis in die Unterarmfaszie | N. musculocutaneus (C5–C6, bzw. C7) | Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion |
+| **Brachialis** | distale Hälfte der Facies anterior und des Margo anterior humeri, Septa intermuscularia brachii (mediale und laterale) | Tuberositas ulnae und Proc. coronoideus | N. musculocutaneus (C5–C6, ggf. C7); kleiner Teil N. radialis (wohl Propriozeption) | stärkster Beuger im Ellenbogen, in Pronation und Supination |
+| **Triceps brachii**: Caput longum | Tuberculum infraglenoidale | Olecranon | N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris | Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk |
+| **Triceps brachii**: Caput laterale | Facies posterior und Margo lateralis humeri, lateral und proximal des Sulcus nervi radialis; Septum intermusculare laterale | Olecranon | N. radialis (C6–C8) | Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand |
+| **Triceps brachii**: Caput mediale | Facies posterior und Margo medialis humeri, medial und distal des Sulcus nervi radialis; Septum intermusculare mediale | Olecranon | N. radialis (C6–C8) | Extension im Ellenbogen |
+| **Anconeus** | Epicondylus lateralis humeri; teils Lig. collaterale ulnare und Gelenkkapsel | laterale Seite des Olecranon, proximales Viertel der Hinterfläche der Ulna | N. radialis (C7–C8) | schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation |
+
+Hinweise zu Abweichungen: **Triceps** Segmente: DC C6–C8, WP C7–C8. **Anconeus** Ursprung: WP nennt zusätzlich das Lig. collaterale laterale des Ellenbogengelenks (DC: Lig. collaterale ulnare). **Biceps** Segmente: DC C5–C6 bzw. C7, WP C5, C6.
+
+Quellen:
+- Biceps brachii: [DC](https://flexikon.doccheck.com/de/Musculus_biceps_brachii), [WP](https://de.wikipedia.org/wiki/Musculus_biceps_brachii)
+- Brachialis: [DC](https://flexikon.doccheck.com/de/Musculus_brachialis), [WP](https://de.wikipedia.org/wiki/Musculus_brachialis)
+- Triceps brachii: [DC](https://flexikon.doccheck.com/de/Musculus_triceps_brachii), [WP](https://de.wikipedia.org/wiki/Musculus_triceps_brachii)
+- Anconeus: [DC](https://flexikon.doccheck.com/de/Musculus_anconeus), [WP](https://de.wikipedia.org/wiki/Musculus_anconeus)
