@@ -320,3 +320,30 @@ def test_6a_schulterguertel_und_arm(inhalte_roh, inhalte, zf):
     namen = [x.latein for x in inhalte.punkte if not x.zwilling_von]
     assert len(namen) == len(set(namen))
     assert pruefe(inhalte, zf) == []
+
+
+def test_6a_hand(inhalte_roh, inhalte, zf):
+    k = {x.id: x for x in inhalte_roh.knochen}
+    hand = [x for x in inhalte_roh.knochen if x.region == "Hand"]
+    assert len(hand) == 8 + 5 + 14 and all(x.id.endswith("-r") and x.zanatomy.endswith(".r") for x in hand)
+    assert k["os-scaphoideum-r"].zanatomy == "Scaphoid bone.r" and k["os-scaphoideum-r"].deutsch == "Kahnbein"
+    assert k["os-metacarpi-3-r"].zanatomy == "Third metacarpal bone.r"
+    assert k["phalanx-distalis-manus-5-r"].zanatomy == "Distal phalanx of fifth finger of hand.r"
+    # Daumen ohne Phalanx media; Finger II–V je drei
+    assert "phalanx-media-manus-1-r" not in k and "phalanx-proximalis-manus-1-r" in k and "phalanx-distalis-manus-1-r" in k
+    assert all(f"phalanx-media-manus-{n}-r" in k for n in range(2, 6))
+    # Hand-Namen kollidieren nicht mit den Fußknochen
+    latein = [x.latein for x in inhalte_roh.knochen]
+    assert len(latein) == len(set(latein))
+    p = {x.id: x for x in inhalte_roh.punkte}
+    assert p["tuberculum-ossis-scaphoidei"].knochen == ["os-scaphoideum-r"] and p["hamulus-ossis-hamati"].knochen == ["os-hamatum-r"]
+    assert p["hamulus-ossis-hamati"].status == "ungeprüft"
+    g = {x.id: x for x in inhalte_roh.gelenke}
+    assert g["art-carpometacarpalis-pollicis"].seiten == [["os-trapezium-r"], ["os-metacarpi-1-r"]]
+    assert [i for i in g if i.startswith("fingergrundgelenk-")] == [f"fingergrundgelenk-{n}" for n in range(1, 6)]
+    assert [i for i in g if i.startswith("fingermittelgelenk-")] == [f"fingermittelgelenk-{n}" for n in range(2, 6)]
+    # Die Ulna ist am proximalen Handgelenk nicht beteiligt (Zusammenfassung).
+    assert "ulna-r" not in g["art-radiocarpalis"].seiten[0] + g["art-radiocarpalis"].seiten[1]
+    s = {x["id"]: x for x in baue_strukturen(inhalte, zf, anker={})["strukturen"]}
+    assert "Daumensattelgelenk (mit Os metacarpi I)" in s["os-trapezium-r"]["kern"][0]
+    assert s["os-scaphoideum-l"]["seite"] == "links" and s["os-scaphoideum-l"]["kern"][0] == s["os-scaphoideum-r"]["kern"][0].replace("rechts", "links")

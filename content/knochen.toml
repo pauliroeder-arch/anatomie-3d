@@ -229,6 +229,42 @@ url = "https://flexikon.doccheck.com/de/Radius"
 titel = "DocCheck Flexikon: Scapula"
 url = "https://flexikon.doccheck.com/de/Scapula"
 
+[quellen.doccheck-art-metacarpophalangealis]
+titel = "DocCheck Flexikon: Articulatio metacarpophalangealis"
+url = "https://flexikon.doccheck.com/de/Articulatio_metacarpophalangealis"
+
+[quellen.wikipedia-handwurzelknochen]
+titel = "Wikipedia: Handwurzelknochen"
+url = "https://de.wikipedia.org/wiki/Handwurzelknochen"
+
+[quellen.doccheck-art-interphalangealis-proximalis]
+titel = "DocCheck Flexikon: Articulatio interphalangealis proximalis"
+url = "https://flexikon.doccheck.com/de/Articulatio_interphalangealis_proximalis"
+
+[quellen.doccheck-art-radiocarpalis]
+titel = "DocCheck Flexikon: Handgelenk (Articulatio radiocarpalis)"
+url = "https://flexikon.doccheck.com/de/Articulatio_radiocarpalis"
+
+[quellen.doccheck-os-metacarpale]
+titel = "DocCheck Flexikon: Os metacarpale"
+url = "https://flexikon.doccheck.com/de/Os_metacarpale"
+
+[quellen.doccheck-os-hamatum]
+titel = "DocCheck Flexikon: Os hamatum"
+url = "https://flexikon.doccheck.com/de/Os_hamatum"
+
+[quellen.doccheck-art-carpometacarpalis-pollicis]
+titel = "DocCheck Flexikon: Articulatio carpometacarpalis pollicis"
+url = "https://flexikon.doccheck.com/de/Articulatio_carpometacarpalis_pollicis"
+
+[quellen.doccheck-fingergelenk]
+titel = "DocCheck Flexikon: Fingergelenk"
+url = "https://flexikon.doccheck.com/de/Fingergelenk"
+
+[quellen.doccheck-fingerendgelenk]
+titel = "DocCheck Flexikon: Fingerendgelenk"
+url = "https://flexikon.doccheck.com/de/Fingerendgelenk"
+
 # ================================================================ Knochen (41)
 
 [[knochen]]
@@ -814,6 +850,365 @@ merke = [
   "Röhrenknochen des Unterarms, **kleinfingerseitig** (medial); parallel zum Radius. Das Adjektiv „ulnar“ = zur Elle hin.",
   "**Incisura trochlearis** (halbmondförmig, zwischen Olecranon und Proc. coronoideus): Gelenk mit der Trochlea humeri. **Incisura radialis** (seitlich am Proc. coronoideus): nimmt den Radiuskopf auf.",
   "Klinik: Olecranonfraktur, Monteggia-Fraktur (Ulnaschaft + Luxation des Radiuskopfes), Ulnarisrinnensyndrom.",
+]
+im_skript = true
+
+# ---- Stufe 6a (hand)
+
+[[knochen]]
+id = "os-scaphoideum-r"
+latein = "Os scaphoideum"
+deutsch = "Kahnbein"
+deutsch_quelle = "wikipedia-handwurzelknochen"
+zanatomy = "Scaphoid bone.r"
+region = "Hand"
+merke = [
+  "Größter der proximalen Handwurzelknochen, am weitesten radial, bildet die **Hauptverbindung zum Radius**. Klinisch am wichtigsten: der **am häufigsten gebrochene** Handwurzelknochen.",
+  "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-lunatum-r"
+latein = "Os lunatum"
+deutsch = "Mondbein"
+deutsch_quelle = "wikipedia-handwurzelknochen"
+zanatomy = "Lunate bone.r"
+region = "Hand"
+merke = [
+  "halbmondförmig, in der Mitte der Handwurzel; Gelenk mit Radius (Art. radiocarpalis), distal mit Capitatum und Hamatum. Häufigste Erkrankung: **Lunatumnekrose** (Morbus Kienböck).",
+  "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-triquetrum-r"
+latein = "Os triquetrum"
+deutsch = "Dreiecksbein"
+deutsch_quelle = "wikipedia-handwurzelknochen"
+zanatomy = "Triquetrum bone.r"
+region = "Hand"
+merke = [
+  "dreieckig, ulnar gelegen; das Os pisiforme liegt ihm an.",
+  "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-pisiforme-r"
+latein = "Os pisiforme"
+deutsch = "Erbsenbein"
+deutsch_quelle = "wikipedia-handwurzelknochen"
+zanatomy = "Pisiform bone.r"
+region = "Hand"
+merke = [
+  "kleiner **Sesamknochen** in der **Sehne des M. flexor carpi ulnaris**, ulnar und volar vom Os triquetrum.",
+  "Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-trapezium-r"
+latein = "Os trapezium"
+deutsch = "großes Vieleckbein"
+deutsch_quelle = "wikipedia-handwurzelknochen"
+zanatomy = "Trapezium bone.r"
+region = "Hand"
+merke = [
+  "radial in der distalen Reihe; palmar das **Tuberculum ossis trapezii**; bildet mit dem Os metacarpi I das **Daumensattelgelenk**.",
+  "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-trapezoideum-r"
+latein = "Os trapezoideum"
+deutsch = "kleines Vieleckbein"
+deutsch_quelle = "wikipedia-handwurzelknochen"
+zanatomy = "Trapezoid bone.r"
+region = "Hand"
+merke = [
+  "der **kleinste und unbeweglichste** Handwurzelknochen.",
+  "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-capitatum-r"
+latein = "Os capitatum"
+deutsch = "Kopfbein"
+deutsch_quelle = "wikipedia-handwurzelknochen"
+zanatomy = "Capitate bone.r"
+region = "Hand"
+merke = [
+  "in der Mitte der distalen Reihe; nach DC der **größte** Handwurzelknochen (das Scaphoid ist der zweitgrößte).",
+  "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-hamatum-r"
+latein = "Os hamatum"
+deutsch = "Hakenbein"
+deutsch_quelle = "wikipedia-handwurzelknochen"
+zanatomy = "Hamate bone.r"
+region = "Hand"
+merke = [
+  "pyramidenförmig, distal Gelenk mit Os metacarpi IV und V.",
+  "Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metacarpi-1-r"
+latein = "Os metacarpi I"
+deutsch = "Mittelhandknochen I"
+deutsch_quelle = "doccheck-os-metacarpale"
+aliase = ["MC I", "Os metacarpale I"]
+zanatomy = "First metacarpal bone.r"
+region = "Hand"
+merke = [
+  "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+  "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder).",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metacarpi-2-r"
+latein = "Os metacarpi II"
+deutsch = "Mittelhandknochen II"
+deutsch_quelle = "doccheck-os-metacarpale"
+aliase = ["MC II", "Os metacarpale II"]
+zanatomy = "Second metacarpal bone.r"
+region = "Hand"
+merke = [
+  "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+  "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder).",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metacarpi-3-r"
+latein = "Os metacarpi III"
+deutsch = "Mittelhandknochen III"
+deutsch_quelle = "doccheck-os-metacarpale"
+aliase = ["MC III", "Os metacarpale III"]
+zanatomy = "Third metacarpal bone.r"
+region = "Hand"
+merke = [
+  "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+  "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder).",
+  "Die Basis von Os metacarpi III trägt einen **Proc. styloideus** (Ansatz des M. extensor carpi radialis brevis) (WP).",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metacarpi-4-r"
+latein = "Os metacarpi IV"
+deutsch = "Mittelhandknochen IV"
+deutsch_quelle = "doccheck-os-metacarpale"
+aliase = ["MC IV", "Os metacarpale IV"]
+zanatomy = "Fourth metacarpal bone.r"
+region = "Hand"
+merke = [
+  "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+  "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder).",
+]
+im_skript = true
+
+[[knochen]]
+id = "os-metacarpi-5-r"
+latein = "Os metacarpi V"
+deutsch = "Mittelhandknochen V"
+deutsch_quelle = "doccheck-os-metacarpale"
+aliase = ["MC V", "Os metacarpale V"]
+zanatomy = "Fifth metacarpal bone.r"
+region = "Hand"
+merke = [
+  "**5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.",
+  "Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-manus-1-r"
+latein = "Phalanx proximalis manus I"
+deutsch = "Fingergrundglied I"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Proximal phalanx of first finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-manus-2-r"
+latein = "Phalanx proximalis manus II"
+deutsch = "Fingergrundglied II"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Proximal phalanx of second finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-manus-3-r"
+latein = "Phalanx proximalis manus III"
+deutsch = "Fingergrundglied III"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Proximal phalanx of third finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-manus-4-r"
+latein = "Phalanx proximalis manus IV"
+deutsch = "Fingergrundglied IV"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Proximal phalanx of fourth finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-proximalis-manus-5-r"
+latein = "Phalanx proximalis manus V"
+deutsch = "Fingergrundglied V"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Proximal phalanx of fifth finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-media-manus-2-r"
+latein = "Phalanx media manus II"
+deutsch = "Fingermittelglied II"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Middle phalanx of second finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-media-manus-3-r"
+latein = "Phalanx media manus III"
+deutsch = "Fingermittelglied III"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Middle phalanx of third finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-media-manus-4-r"
+latein = "Phalanx media manus IV"
+deutsch = "Fingermittelglied IV"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Middle phalanx of fourth finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-media-manus-5-r"
+latein = "Phalanx media manus V"
+deutsch = "Fingermittelglied V"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Middle phalanx of fifth finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-manus-1-r"
+latein = "Phalanx distalis manus I"
+deutsch = "Fingerendglied I"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Distal phalanx of first finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-manus-2-r"
+latein = "Phalanx distalis manus II"
+deutsch = "Fingerendglied II"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Distal phalanx of second finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-manus-3-r"
+latein = "Phalanx distalis manus III"
+deutsch = "Fingerendglied III"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Distal phalanx of third finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-manus-4-r"
+latein = "Phalanx distalis manus IV"
+deutsch = "Fingerendglied IV"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Distal phalanx of fourth finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
+]
+im_skript = true
+
+[[knochen]]
+id = "phalanx-distalis-manus-5-r"
+latein = "Phalanx distalis manus V"
+deutsch = "Fingerendglied V"
+deutsch_quelle = "doccheck-fingergelenk"
+zanatomy = "Distal phalanx of fifth finger of hand.r"
+region = "Hand"
+merke = [
+  "Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.",
+  "Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).",
 ]
 im_skript = true
 
@@ -2273,6 +2668,28 @@ tastbar_beleg = "**Proc. styloideus ulnae** (Griffelfortsatz der Elle): medial v
 status = "ungeprüft"
 status_links = "ungeprüft"
 
+# ---- Stufe 6a (hand)
+
+[[punkt]]
+id = "tuberculum-ossis-scaphoidei"
+latein = "Tuberculum ossis scaphoidei"
+knochen = "os-scaphoideum-r"
+form = "punkt"
+anker = [{ merkmal = "Tubercle of scaphoid bone" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
+[[punkt]]
+id = "hamulus-ossis-hamati"
+latein = "Hamulus ossis hamati"
+deutsch = "Hakenfortsatz"
+deutsch_quelle = "doccheck-os-hamatum"
+knochen = "os-hamatum-r"
+form = "punkt"
+anker = [{ merkmal = "Hook of hamate bone" }]
+status = "ungeprüft"
+status_links = "ungeprüft"
+
 # ================================================================ Gelenke (35)
 
 [[gelenk]]
@@ -2558,3 +2975,104 @@ latein = "Art. radioulnaris distalis"
 deutsch = "distales Radioulnargelenk"
 seiten = [["radius-r"], ["ulna-r"]]
 quellen = ["doccheck-art-radioulnaris-distalis", "doccheck-radius"]
+
+# ---- Stufe 6a (hand)
+
+[[gelenk]]
+id = "art-radiocarpalis"
+latein = "Art. radiocarpalis"
+deutsch = "proximales Handgelenk"
+seiten = [["radius-r"], ["os-scaphoideum-r", "os-lunatum-r", "os-triquetrum-r"]]
+quellen = ["doccheck-art-radiocarpalis"]
+
+[[gelenk]]
+id = "art-mediocarpalis"
+latein = "Art. mediocarpalis"
+deutsch = "distales Handgelenk"
+seiten = [["os-scaphoideum-r", "os-lunatum-r", "os-triquetrum-r"], ["os-trapezium-r", "os-trapezoideum-r", "os-capitatum-r", "os-hamatum-r"]]
+quellen = ["doccheck-art-radiocarpalis"]
+
+[[gelenk]]
+id = "art-carpometacarpalis-pollicis"
+latein = "Art. carpometacarpalis pollicis"
+deutsch = "Daumensattelgelenk"
+seiten = [["os-trapezium-r"], ["os-metacarpi-1-r"]]
+quellen = ["doccheck-art-carpometacarpalis-pollicis"]
+
+[[gelenk]]
+id = "fingergrundgelenk-1"
+deutsch = "Fingergrundgelenk I"
+seiten = [["os-metacarpi-1-r"], ["phalanx-proximalis-manus-1-r"]]
+quellen = ["doccheck-art-metacarpophalangealis", "doccheck-fingergelenk"]
+
+[[gelenk]]
+id = "fingergrundgelenk-2"
+deutsch = "Fingergrundgelenk II"
+seiten = [["os-metacarpi-2-r"], ["phalanx-proximalis-manus-2-r"]]
+quellen = ["doccheck-art-metacarpophalangealis", "doccheck-fingergelenk"]
+
+[[gelenk]]
+id = "fingergrundgelenk-3"
+deutsch = "Fingergrundgelenk III"
+seiten = [["os-metacarpi-3-r"], ["phalanx-proximalis-manus-3-r"]]
+quellen = ["doccheck-art-metacarpophalangealis", "doccheck-fingergelenk"]
+
+[[gelenk]]
+id = "fingergrundgelenk-4"
+deutsch = "Fingergrundgelenk IV"
+seiten = [["os-metacarpi-4-r"], ["phalanx-proximalis-manus-4-r"]]
+quellen = ["doccheck-art-metacarpophalangealis", "doccheck-fingergelenk"]
+
+[[gelenk]]
+id = "fingergrundgelenk-5"
+deutsch = "Fingergrundgelenk V"
+seiten = [["os-metacarpi-5-r"], ["phalanx-proximalis-manus-5-r"]]
+quellen = ["doccheck-art-metacarpophalangealis", "doccheck-fingergelenk"]
+
+[[gelenk]]
+id = "fingermittelgelenk-2"
+deutsch = "Mittelgelenk II"
+seiten = [["phalanx-proximalis-manus-2-r"], ["phalanx-media-manus-2-r"]]
+quellen = ["doccheck-fingergelenk", "doccheck-art-interphalangealis-proximalis"]
+
+[[gelenk]]
+id = "fingermittelgelenk-3"
+deutsch = "Mittelgelenk III"
+seiten = [["phalanx-proximalis-manus-3-r"], ["phalanx-media-manus-3-r"]]
+quellen = ["doccheck-fingergelenk", "doccheck-art-interphalangealis-proximalis"]
+
+[[gelenk]]
+id = "fingermittelgelenk-4"
+deutsch = "Mittelgelenk IV"
+seiten = [["phalanx-proximalis-manus-4-r"], ["phalanx-media-manus-4-r"]]
+quellen = ["doccheck-fingergelenk", "doccheck-art-interphalangealis-proximalis"]
+
+[[gelenk]]
+id = "fingermittelgelenk-5"
+deutsch = "Mittelgelenk V"
+seiten = [["phalanx-proximalis-manus-5-r"], ["phalanx-media-manus-5-r"]]
+quellen = ["doccheck-fingergelenk", "doccheck-art-interphalangealis-proximalis"]
+
+[[gelenk]]
+id = "fingerendgelenk-2"
+deutsch = "Fingerendgelenk II"
+seiten = [["phalanx-media-manus-2-r"], ["phalanx-distalis-manus-2-r"]]
+quellen = ["doccheck-fingergelenk", "doccheck-fingerendgelenk"]
+
+[[gelenk]]
+id = "fingerendgelenk-3"
+deutsch = "Fingerendgelenk III"
+seiten = [["phalanx-media-manus-3-r"], ["phalanx-distalis-manus-3-r"]]
+quellen = ["doccheck-fingergelenk", "doccheck-fingerendgelenk"]
+
+[[gelenk]]
+id = "fingerendgelenk-4"
+deutsch = "Fingerendgelenk IV"
+seiten = [["phalanx-media-manus-4-r"], ["phalanx-distalis-manus-4-r"]]
+quellen = ["doccheck-fingergelenk", "doccheck-fingerendgelenk"]
+
+[[gelenk]]
+id = "fingerendgelenk-5"
+deutsch = "Fingerendgelenk V"
+seiten = [["phalanx-media-manus-5-r"], ["phalanx-distalis-manus-5-r"]]
+quellen = ["doccheck-fingergelenk", "doccheck-fingerendgelenk"]
