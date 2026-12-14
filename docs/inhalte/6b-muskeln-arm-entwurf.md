@@ -18,7 +18,7 @@ Quellen: DocCheck Flexikon (DC) und deutsche Wikipedia (WP). Jede Zelle steht au
 | **Pectoralis minor** | 3.–5. Rippe | Proc. coracoideus (medialer Rand, kraniale Fläche) | Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7) | zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen |
 | **Subclavius** | 1. Rippe und 1. Rippenknorpel | Unterseite Clavicula (mittleres und laterales Drittel), zwischen Lig. costoclaviculare und Lig. conoideum | N. subclavius (C5, C6) | zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen |
 
-Hinweise zu Abweichungen: Trapezius Pars descendens: WP nennt Dornfortsätze **C2–C6**, DC **C2–C7** (hier WP für die Teile, DC für Gesamtmuskel; Gesamtursprung DC: Dornfortsätze C2–C7, Tuberculum posterius atlantis, Th-Dornfortsätze). Pectoralis minor: WP nennt Segmente **C6–C8**, DC C8–Th1 (medialis) und C5–C7 (lateralis). Rhomboideus minor Segmente: WP C4–C5, DC C5 (mit C4, teils C6). Levator scapulae: WP Segmente C4–C6, DC „3. bis 5. Zervikalnerv“.
+Hinweise zu Abweichungen: **Trapezius**: Die Ursprünge der drei Teile stehen so nur in WP (Pars descendens Dornfortsätze **C2–C6**); DC nennt für den Gesamtmuskel Dornfortsätze **C2–C7**, Tuberculum posterius atlantis und die Brustwirbeldornfortsätze ohne Nummern. **Pectoralis minor** Segmente: WP C6–C8, DC C8–Th1 (medialis) und C5–C7 (lateralis). **Rhomboideus minor** Segmente: WP C4–C5, DC C5 (mit C4, teils C6). **Levator scapulae** Segmente: WP C4–C6, DC „3. bis 5. Zervikalnerv“. **Subclavius** Ursprung: WP im Fließtext „Brustbein in Höhe der ersten Rippe“, in der Infobox „1. Rippenknorpel“ (hier DC: 1. Rippe und 1. Rippenknorpel).
 
 Quellen:
 - Trapezius: [DC](https://flexikon.doccheck.com/de/Musculus_trapezius), [WP](https://de.wikipedia.org/wiki/Musculus_trapezius)
@@ -133,3 +133,49 @@ Quellen:
 - Extensor pollicis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_pollicis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_brevis)
 - Extensor pollicis longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_pollicis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_longus)
 - Extensor indicis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_indicis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_indicis)
+
+## Deutsche Namen
+
+Nur Namen, die eine gelesene Seite nennt (DC = Synonyme-Zeile oder Definition, WP = Einleitungssatz).
+
+| Latein | Deutsch | Quelle |
+| --- | --- | --- |
+| M. trapezius | Trapezmuskel, Kapuzenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_trapezius), [WP](https://de.wikipedia.org/wiki/Musculus_trapezius) |
+| M. rhomboideus major | Großer Rautenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_rhomboideus_major) |
+| M. rhomboideus minor | Kleiner Rautenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_rhomboideus_minor) |
+| M. levator scapulae | Schulterblattheber | [DC](https://flexikon.doccheck.com/de/Musculus_levator_scapulae), [WP](https://de.wikipedia.org/wiki/Musculus_levator_scapulae) |
+| M. serratus anterior | vorderer Sägemuskel, vorderer Sägezahnmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_serratus_anterior), [WP](https://de.wikipedia.org/wiki/Musculus_serratus_anterior) |
+| M. pectoralis minor | kleinerer Brustmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_minor) |
+| M. subclavius | Unterschlüsselbeinmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_subclavius) |
+| M. deltoideus | Deltamuskel | [WP](https://de.wikipedia.org/wiki/Musculus_deltoideus) |
+| M. supraspinatus | Obergrätenmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_supraspinatus) |
+| M. infraspinatus | Untergrätenmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_infraspinatus) |
+| M. teres minor | kleinerer Rundmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_teres_minor) |
+| M. subscapularis | Unterschulterblattmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_subscapularis) |
+| M. teres major | größerer Rundmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_teres_major) |
+| M. latissimus dorsi | Großer Rückenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_latissimus_dorsi), [WP](https://de.wikipedia.org/wiki/Musculus_latissimus_dorsi) |
+| M. pectoralis major | großer Brustmuskel, vorderer Brustmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_major) |
+| M. coracobrachialis | Hakenarmmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_coracobrachialis) |
+| M. biceps brachii | zweiköpfiger Oberarmmuskel, Armbeuger, Bizeps | [DC](https://flexikon.doccheck.com/de/Musculus_biceps_brachii) |
+| M. brachialis | Oberarmmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_brachialis) |
+| M. triceps brachii | dreiköpfiger Oberarmmuskel, Armstrecker, Trizeps | [DC](https://flexikon.doccheck.com/de/Musculus_triceps_brachii) |
+| M. anconeus | Ellenbogenmuskel, Ellenbogenhöckermuskel | [DC](https://flexikon.doccheck.com/de/Musculus_anconeus) |
+| M. pronator teres | runder Einwärtsdreher | [WP](https://de.wikipedia.org/wiki/Musculus_pronator_teres) |
+| M. flexor carpi radialis | speichenseitiger Handbeuger | [WP](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_radialis) |
+| M. palmaris longus | langer Hohlhandmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_palmaris_longus), [WP](https://de.wikipedia.org/wiki/Musculus_palmaris_longus) |
+| M. flexor carpi ulnaris | ulnarer Handbeuger (DC), ellenseitiger Handwurzelbeuger (WP) | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_carpi_ulnaris), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_ulnaris) |
+| M. flexor digitorum superficialis | oberflächlicher Fingerbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_superficialis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_superficialis) |
+| M. flexor digitorum profundus | tiefer Fingerbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_profundus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_profundus) |
+| M. flexor pollicis longus | langer Daumenbeuger | [WP](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_longus) |
+| M. pronator quadratus | quadratischer Einwärtswender | [WP](https://de.wikipedia.org/wiki/Musculus_pronator_quadratus) |
+| M. brachioradialis | Oberarm-Speichenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_brachioradialis) |
+| M. extensor carpi radialis longus | langer speichenseitiger Handstrecker | [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_longus) |
+| M. extensor carpi radialis brevis | kurzer speichenseitiger Handstrecker | [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_brevis) |
+| M. extensor digitorum | Fingerstrecker | [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digitorum), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digitorum) |
+| M. extensor digiti minimi | Kleinfingerstrecker | [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digiti_minimi), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digiti_minimi) |
+| M. extensor carpi ulnaris | ulnarer Handstrecker, ellenseitiger Handstrecker | [DC](https://flexikon.doccheck.com/de/Musculus_extensor_carpi_ulnaris), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_ulnaris) |
+| M. supinator | Auswärtsdreher | [WP](https://de.wikipedia.org/wiki/Musculus_supinator) |
+| M. abductor pollicis longus | langer Daumenspreizer, langer Daumenabzieher | [WP](https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_longus) |
+| M. extensor pollicis brevis | kurzer Daumenstrecker | [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_brevis) |
+| M. extensor pollicis longus | langer Daumenstrecker | [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_longus) |
+| M. extensor indicis | Zeigefingerstrecker | [DC](https://flexikon.doccheck.com/de/Musculus_extensor_indicis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_indicis) |
