@@ -50,3 +50,29 @@ Hinweise zu Abweichungen (Tabelle folgt DC):
 - Transversus, Ursprung: WP „Knorpel der unteren sechs Rippen“, DC Rippenknorpel 7–10 und Rippen 11–12; Ansatz WP zusätzlich Crista pubica. WP: Beteiligung an der Rotation bei einseitiger Kontraktion „umstritten“ (DC: dreht zur selben Seite).
 - Quadratus lumborum: WP Innervation N. subcostalis und Rr. musculares des Plexus lumbalis (Th12, L1–L4), DC Th12–L3; WP nennt zusätzlich: Hilfsmuskel der Ausatmung, Gegenzug zum Zwerchfell.
 - Rectus abdominis, Ansatz: WP „oberer Schambeinast zwischen Schambeinfuge und Tuberculum pubicum“ (Infobox: Crista pubica).
+
+### Rückenmuskeln (autochthon)
+
+Alle vier gehören zum M. erector spinae bzw. zur autochthonen Rückenmuskulatur: Mm. iliocostales und M. longissimus = sakrospinales System (lateraler Trakt), M. spinalis = interspinales System, Mm. multifidi = medialer Trakt. Hals- und Kopfanteile stehen der Vollständigkeit halber dabei (Kopf- und Halsmuskeln sind nicht Teil von 6b).
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| M. iliocostalis lumborum | Labium externum der Crista iliaca, Facies dorsalis des Os sacrum, Fascia thoracolumbalis, Procc. spinosi der Lendenwirbel | Angulus costae der (5.) 6.–12. Rippe | laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven | Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration |
+| M. iliocostalis thoracis | Angulus costae der 6 unteren Rippen | Angulus costae der 6 oberen Rippen | laterale Äste der Rr. posteriores der Spinalnerven | Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration |
+| M. iliocostalis cervicis | Angulus costae der 3.–6. Rippe | Tubercula posteriora der Procc. transversi HWK 4–6 | laterale Äste der Rr. posteriores der Spinalnerven | Extension und Seitneigung der HWS, unterstützt die Inspiration |
+| M. longissimus thoracis | Facies dorsalis des Os sacrum, Procc. spinosi der Lendenwirbel, Procc. transversi der unteren Brustwirbel | Procc. transversi (Brust- und Lendenwirbelsäule) und 2.–12. Rippe zwischen Angulus costae und Tuberculum costae | Rr. posteriores der Spinalnerven (segmental) | Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration |
+| M. longissimus cervicis | Procc. transversi BWK 1–6 | Tubercula posteriora der Procc. transversi HWK 2–7 | Rr. posteriores der Spinalnerven (segmental) | Extension und Seitneigung in HWS und BWS |
+| M. longissimus capitis | Procc. transversi HWK 3 bis BWK 3 | Proc. mastoideus | Rr. posteriores der Spinalnerven (segmental) | Extension, Rotation und Seitneigung von Kopf und HWS |
+| M. spinalis thoracis | Procc. spinosi BWK 10–12 und LWK 1–2 | Procc. spinosi der oberen Brustwirbel | mediale Äste der Rr. posteriores der Spinalnerven | Extension der Wirbelsäule |
+| M. spinalis cervicis | Procc. spinosi HWK 4–7 | Procc. spinosi HWK 2–3 | mediale Äste der Rr. posteriores der Spinalnerven | Extension der Wirbelsäule |
+| Mm. multifidi | HWS: Procc. articulares superiores. BWS: Procc. transversi. LWS: Procc. mamillares. Kaudal auch Os sacrum, Lig. sacroiliacum posterius, Crista iliaca | Proc. spinosus des höher gelegenen Wirbels (überspringen 2 bis 5 Wirbel), kranial bis HWK 2 | mediale Äste der Rr. posteriores der Spinalnerven | einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental |
+
+Quellen:
+- DC: [M. iliocostalis](https://flexikon.doccheck.com/de/Musculus_iliocostalis), [M. longissimus](https://flexikon.doccheck.com/de/Musculus_longissimus), [M. spinalis](https://flexikon.doccheck.com/de/Musculus_spinalis), [Mm. multifidi](https://flexikon.doccheck.com/de/Musculi_multifidi)
+- WP: [M. iliocostalis](https://de.wikipedia.org/wiki/Musculus_iliocostalis), [M. longissimus](https://de.wikipedia.org/wiki/Musculus_longissimus), [M. spinalis](https://de.wikipedia.org/wiki/Musculus_spinalis), [Mm. multifidi](https://de.wikipedia.org/wiki/Musculi_multifidi)
+
+Hinweise zu Abweichungen (Tabelle folgt DC):
+- Zuordnung: DC und WP sagen, der Lendenanteil des M. longissimus lässt sich nicht klar vom M. iliocostalis trennen. DC führt den M. longissimus lumborum nur als „von manchen Autoren abgegrenzt“ (deshalb keine eigene Zeile), WP führt ihn als Abschnitt (Ursprung Darmbein und Procc. spinosi).
+- M. iliocostalis lumborum, Ansatz: WP „Processus costales der oberen Lendenwirbel und 6.–9. Rippe“, DC Angulus costae der (5.) 6.–12. Rippe.
+- M. spinalis thoracis, Ansatz: WP „Procc. spinosi des 2.–8. Brustwirbels“, DC „der jeweils oberen Brustwirbel“. M. spinalis cervicis: WP inkonstant, Ursprung BWK 2 bis HWK 6, Ansatz HWK 4–2; DC Ursprung HWK 4–7, Ansatz HWK 2–3. WP-Funktion Spinalis: Seitneigung zur selben Seite (einseitig), Rückneigung (beidseitig), Infobox „Stabilisierung“.
+- Mm. multifidi: WP „über drei Wirbelsäulensegmente“ und Ansatz am Dornfortsatz des vorhergehenden Wirbels; DC „überspringen 2 bis 5 Wirbel“.
