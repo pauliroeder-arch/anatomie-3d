@@ -68,7 +68,7 @@ Quellen:
 | **Triceps brachii**: Caput longum | Tuberculum infraglenoidale | Olecranon | N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris | Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk |
 | **Triceps brachii**: Caput laterale | Facies posterior und Margo lateralis humeri, lateral und proximal des Sulcus nervi radialis; Septum intermusculare laterale | Olecranon | N. radialis (C6–C8) | Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand |
 | **Triceps brachii**: Caput mediale | Facies posterior und Margo medialis humeri, medial und distal des Sulcus nervi radialis; Septum intermusculare mediale | Olecranon | N. radialis (C6–C8) | Extension im Ellenbogen |
-| **Anconeus** | Epicondylus lateralis humeri; teils Lig. collaterale ulnare und Gelenkkapsel | laterale Seite des Olecranon, proximales Viertel der Hinterfläche der Ulna | N. radialis (C7–C8) | schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation |
+| **Anconeus** | Epicondylus lateralis humeri; teils Gelenkkapsel | laterale Seite des Olecranon, proximales Viertel der Hinterfläche der Ulna | N. radialis (C7–C8) | schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation |
 
 Hinweise zu Abweichungen: **Triceps** Segmente: DC C6–C8, WP C7–C8. **Anconeus** Ursprung: WP nennt zusätzlich das Lig. collaterale laterale des Ellenbogengelenks (DC: Lig. collaterale ulnare). **Biceps** Segmente: DC C5–C6 bzw. C7, WP C5, C6.
 
