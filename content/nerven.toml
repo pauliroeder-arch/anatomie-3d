@@ -1,14 +1,15 @@
-# Inhalte der Nervenebene (Stufe 4a): die Nerven der unteren Extremität aus Abschnitt 5 „Leitungsbahnen“ der
-# Zusammenfassung, je Eintrag die rechte Seite. Den linken Zwilling erzeugt pipeline/nerven.py (.r → .l).
+# Inhalte der Nervenebene (Stufe 4a, 6d): die Nerven der unteren Extremität aus Abschnitt 5 „Leitungsbahnen“ und die von
+# Arm und Rumpf aus Abschnitt 5b der Zusammenfassung, je Eintrag die rechte Seite. Den linken Zwilling erzeugt pipeline/nerven.py (.r → .l).
 # pipeline/build_inhalte.py prüft jede Angabe gegen content/zusammenfassung.md und bricht bei jedem Verstoß ab.
 # Die versorgten Muskeln stehen nicht hier: Sie kommen aus Spalte I der Muskeltabellen (Abschnitt 3).
 #
 # Felder (Plan docs/superpowers/plans/2026-12-12-stufe-4a-nerven.md, Task 2):
-# id, latein, plexus  Pflicht. Plexus ∈ Plexus lumbalis, Plexus sacralis. ID endet auf „-r“.
+# id, latein, plexus  Pflicht. Plexus ∈ Plexus lumbalis, Plexus sacralis, Plexus brachialis, Plexus cervicalis, Rumpf. ID endet auf „-r“.
 # eltern          ID des Elternnervs (rechts): daraus entstehen „Äste“ und das Gebiet über die Äste.
 # zanatomy        Z-Anatomy-Objekte (.r), aus denen die Röhre entsteht; ohne Endung .r auf beiden Seiten gleich.
 # karte           Zeilen der Kernkarte {titel, text}; text steht wörtlich in der Zusammenfassung.
 # mehr            Zeilen unter „mehr“, ebenso; ohne titel steht nur der Text.
+# hinweis         Hinweis unter der Karte (Einträge ohne zanatomy: „Im 3D-Modell nicht enthalten …“).
 # konstruiert     Verlauf nicht aus dem Modell, sondern konstruiert (Karte mit Hinweis).
 # suchbegriffe    zusätzliche Begriffe für die Suche (Latein ohne „N.“ und „Nervus …“ entstehen von selbst).
 
@@ -242,4 +243,389 @@ karte = [
   { titel = "Verlauf", text = "aus Hautästen von N. tibialis und N. fibularis communis" },
   { titel = "Verlauf", text = "Zieht mit der V. saphena parva hinter dem Malleolus lateralis" },
   { titel = "Haut", text = "Haut am lateralen Fußrand" },
+]
+
+# ================================================================ Plexus brachialis und Schulternerven (Stufe 6d, Abschnitt 5b)
+# Fasciculus lateralis und medialis fehlen in Z-Anatomy: nicht konstruiert, die Karte nennt sie.
+
+[[nerv]]
+id = "plexus-brachialis-r"
+latein = "Plexus brachialis"
+plexus = "Plexus brachialis"
+zanatomy = [
+  "Roots of brachial plexus.r",
+  "Superior trunk of brachial plexus.r",
+  "Middle trunk of brachial plexus.r",
+  "Inferior trunk of brachial plexus.r",
+  "Anterior division of superior trunk of brachial plexus.r",
+  "Anterior division of middle trunk of brachial plexus.r",
+  "Anterior division of inferior trunk of brachial plexus.r",
+  "Posterior division of superior trunk of brachial plexus.r",
+  "Posterior division of middle trunk of brachial plexus.r",
+  "Posterior division of inferior trunk of brachial plexus.r",
+  "Posterior cord of brachial plexus.r",
+]
+karte = [
+  { titel = "Segmente", text = "C5–Th1" },
+  { titel = "Verlauf", text = "Geflecht aus den **ventralen Ästen** der Spinalnerven. Die Wurzeln ziehen durch die **hintere Skalenuslücke** (Spalt zwischen M. scalenus anterior und medius) und bilden dort drei **Trunci**: **Truncus superior** (C5 + C6), **Truncus medius** (C7), **Truncus inferior** (C8 + Th1)" },
+]
+mehr = [
+  { titel = "", text = "Jeder Truncus gibt einen vorderen und einen hinteren Ast ab (Divisiones anteriores und posteriores), daraus entstehen die **Fasciculi**, benannt nach ihrer Lage zur A. axillaris: **Fasciculus lateralis** (Divisiones anteriores von Truncus superior + medius), **Fasciculus medialis** (Divisio anterior des Truncus inferior), **Fasciculus posterior** (Divisiones posteriores aller drei Trunci)." },
+  { titel = "", text = "Oberhalb der Clavicula liegt die **Pars supraclavicularis** (Trunci; N. dorsalis scapulae, N. subclavius, N. thoracicus longus, N. suprascapularis), unterhalb die **Pars infraclavicularis** (Fasciculi; kurze Äste zur Schulter, N. musculocutaneus, N. medianus, N. ulnaris, N. axillaris, N. radialis)." },
+]
+
+[[nerv]]
+id = "n-dorsalis-scapulae-r"
+latein = "N. dorsalis scapulae"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Dorsal scapular nerve.r"]
+karte = [
+  { titel = "Segmente", text = "C4–C5, WP; DC: überwiegend C5, gelegentlich C4 und C6" },
+  { titel = "Verlauf", text = "durchbohrt den **M. scalenus medius** (DC: auch „überquert“ ihn) und zieht unter bzw. durch den M. levator scapulae zum medialen Schulterblattrand" },
+  { titel = "Ausfall", text = "**Scapula alata** (DC), Atrophie der Mm. rhomboidei; die Atrophie des Levator scapulae wird vom Trapezius kaschiert (DC)." },
+]
+mehr = [
+  { titel = "", text = "Rein motorisch." },
+]
+
+[[nerv]]
+id = "n-thoracicus-longus-r"
+latein = "N. thoracicus longus"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Long thoracic nerve.r"]
+karte = [
+  { titel = "Segmente", text = "C5–C7; WP: in etwa 8 % auch C8, in 8 % nur C5–C6" },
+  { titel = "Verlauf", text = "Die Anteile aus C5/C6 durchbohren den **M. scalenus medius**, die aus C7 (ggf. C8) ziehen zwischen M. scalenus medius und minimus (WP)." },
+  { titel = "Verlauf", text = "Dann **über die 1. Rippe** (DC) bzw. zwischen Clavicula und 1. Rippe (WP) und auf dem M. serratus anterior nach kaudal" },
+  { titel = "Ausfall", text = "**Scapula alata**, das Schulterblatt steht mit dem Innenrand vom Brustkorb ab, Anheben und Abspreizen des Arms über 90° (DC) bzw. Vorwärtsverlagerung/Liegestütz (WP) sind schwach." },
+]
+mehr = [
+  { titel = "", text = "rein motorisch (DC)" },
+  { titel = "Ursachen", text = "Lasten (Rucksack), Schlag auf die Schulter, Achsel-OP, Krücken (WP)" },
+]
+
+[[nerv]]
+id = "n-suprascapularis-r"
+latein = "N. suprascapularis"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Suprascapular nerve.r"]
+karte = [
+  { titel = "Segmente", text = "C5–C6; DC: in der Nervenseite mit Anteilen aus C4, in der Plexusseite C4–C6" },
+  { titel = "Verlauf", text = "verläuft unter M. trapezius und M. omohyoideus nach lateral und **unter dem Lig. transversum scapulae superius durch die Incisura scapulae** (die A. suprascapularis zieht darüber)" },
+  { titel = "Verlauf", text = "Weiter unter dem Lig. transversum scapulae inferius durch die **Incisura spinoglenoidalis** in die Fossa infraspinata" },
+  { titel = "Ausfall bzw. Engstelle", text = "**Incisura-scapulae-Syndrom** (DC, WP); WP: Ausfall der Rotatorenmanschette, erhöhte Luxationsgefahr des Humeruskopfes." },
+]
+mehr = [
+  { titel = "", text = "gemischt (DC), entspringt dem Truncus superior" },
+  { titel = "", text = "Dazu Äste zur hinteren und oberen Schultergelenkkapsel." },
+]
+
+[[nerv]]
+id = "n-subclavius-r"
+latein = "N. subclavius"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Subclavian nerve.r"]
+karte = [
+  { titel = "Segmente", text = "C5–C6" },
+  { titel = "Verlauf", text = "zieht mit dem Plexus durch die **Skalenuslücke** und ventral der A. subclavia" },
+]
+mehr = [
+  { titel = "", text = "zarter Nerv" },
+  { titel = "", text = "Gibt Fasern an den N. phrenicus ab („Nebenphrenikus“, DC; WP: zarter Verbindungsast)." },
+]
+
+[[nerv]]
+id = "n-pectorales-r"
+latein = "Nn. pectorales"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Lateral pectoral nerve.r", "Medial pectoral nerve.r"]
+suchbegriffe = ["N. pectoralis lateralis", "N. pectoralis medialis"]
+karte = [
+  { titel = "Segmente", text = "**N. pectoralis lateralis (C5–C7)** aus Truncus superior bzw. Fasciculus lateralis, **N. pectoralis medialis (C8–Th1)** aus Truncus inferior bzw. Fasciculus medialis (DC)" },
+  { titel = "Verlauf", text = "Der laterale überkreuzt im **Trigonum deltoideopectorale** die A. + V. axillaris, beide **durchbohren die Fascia clavipectoralis und den Pectoralis minor** (DC)." },
+]
+mehr = [
+  { titel = "", text = "(WP: beide Nerven C5–Th1.)" },
+]
+
+[[nerv]]
+id = "n-subscapulares-r"
+latein = "Nn. subscapulares"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Superior subscapular nerve.r", "Inferior subscapular nerve.r"]
+karte = [
+  { titel = "Segmente", text = "C5–C6, bisweilen C7" },
+  { titel = "Verlauf", text = "kurze motorische Äste kurz vor der Fasciculus-Bildung bzw. aus dem Fasciculus posterior (DC)" },
+]
+mehr = [
+  { titel = "", text = "Der obere, kürzere Ast zieht in den oberen Teil des **Subscapularis**, der untere, längere Ast zum **Teres major**; DC-Funktion: **Subscapularis**, gelegentlich **Teres major**." },
+]
+
+[[nerv]]
+id = "n-thoracodorsalis-r"
+latein = "N. thoracodorsalis"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Thoracodorsal nerve.r"]
+karte = [
+  { titel = "Segmente", text = "C6–C8; DC: C6–C7, bisweilen C8" },
+  { titel = "Verlauf", text = "aus dem Fasciculus posterior **zwischen den Abgängen der oberen und unteren Nn. subscapulares** (WP)" },
+  { titel = "Verlauf", text = "Läuft mit A. subscapularis an der Hinterwand der Axilla, gibt Äste an den Teres major ab und zieht mit A. + V. thoracodorsalis an der Innenseite des Latissimus bis zu dessen Unterrand" },
+  { titel = "Ausfall", text = "der Arm kann in Retroversion nicht mehr adduziert werden (DC); wegen der geringen Einschränkung wird der Nerv als Spender- und Anschlussnerv genutzt." },
+]
+mehr = [
+  { titel = "", text = "rein motorisch" },
+]
+
+[[nerv]]
+id = "n-axillaris-r"
+latein = "N. axillaris"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Axillary nerve.r", "Muscular branches of axillary nerve.r"]
+karte = [
+  { titel = "Segmente", text = "C5–C6" },
+  { titel = "Verlauf", text = "aus dem **Fasciculus posterior** (DC, WP)" },
+  { titel = "Verlauf", text = "Läuft mit A. + V. circumflexa humeri posterior um das **Collum chirurgicum** des Humerus (nahe der Gelenkkapsel) und tritt durch die **laterale Achsellücke** (DC: seitlich vom Humerus und langen Trizepskopf eingefasst, der Nerv überquert den Teres major; WP: zwischen Humerus und langem Trizepskopf, oberhalb des Teres major) unter den Deltoideus" },
+  { titel = "Haut", text = "Sensibler Endast **N. cutaneus brachii lateralis superior**: durchbohrt vor der Achsellücke die Faszie → Haut der seitlichen Schulter." },
+]
+mehr = [
+  { titel = "Gefährdung", text = "Das Collum chirurgicum bricht besonders häufig, der Nerv ist bei Oberarmbrüchen gefährdet (Bruchstücke, Kallus), bei Schulterluxation kann er überdehnt werden." },
+  { titel = "", text = "Ein Lähmungsbild nennt keine der beiden Quellen." },
+  { titel = "", text = "gemischt" },
+]
+
+# ================================================================ Nerven des Arms
+
+[[nerv]]
+id = "n-musculocutaneus-r"
+latein = "N. musculocutaneus"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = ["Musculocutaneous nerve.r"]
+karte = [
+  { titel = "Segmente", text = "C5–C7" },
+  { titel = "Verlauf", text = "aus dem **Fasciculus lateralis** (DC, WP)" },
+  { titel = "Verlauf", text = "**durchbohrt den M. coracobrachialis** und zieht schräg zwischen **M. biceps brachii und M. brachialis** von medial nach lateral" },
+  { titel = "Verlauf", text = "Oberhalb des Ellenbogens **durchstößt er lateral der Bizepssehne die oberflächliche Faszie** und ist als **N. cutaneus antebrachii lateralis** der Hautast" },
+  { titel = "Haut", text = "radiale (laterale) Seite des Unterarms" },
+  { titel = "Ausfall", text = "Beugung im Ellenbogengelenk fällt aus; je nach Höhe der Läsion auch der Coracobrachialis (schwache Anteversion), mögliche Beeinträchtigung der Supination, Sensibilitätsausfall im Hautgebiet" },
+]
+mehr = [
+  { titel = "", text = "gemischt" },
+  { titel = "Klinik", text = "Bizepssehnenreflex (C6)" },
+]
+
+[[nerv]]
+id = "n-radialis-r"
+latein = "N. radialis"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = [
+  "Radial nerve.r",
+  "Muscular branches of radial nerve.r",
+  "Deep branch of radial nerve.r",
+  "Posterior interosseous nerve of forearm.r",
+  "Superficial branch of radial nerve.r",
+  "Dorsal digital branches of radial nerve.r",
+]
+karte = [
+  { titel = "Segmente", text = "C5–C8 bzw. Th1, DC; C5–Th1, WP" },
+  { titel = "Verlauf", text = "aus dem **Fasciculus posterior** (DC, WP)" },
+  { titel = "Verlauf", text = "Zieht mit der **A. profunda brachii** durch den **Trizepsschlitz** (DC) in den **Canalis/Sulcus nervi radialis** um die Rückseite des Humerus; WP: in der Mitte des Oberarms zwischen Caput laterale und mediale des Triceps, **direkt dem Knochen aufliegend**." },
+  { titel = "Verlauf", text = "Durchstößt das **Septum intermusculare brachii laterale** (DC: ca. 10 cm proximal des Epicondylus lateralis), zieht mit der A. collateralis radialis im Sulcus bicipitalis lateralis durch den **Radialistunnel** zur Fossa cubitalis" },
+  { titel = "Ausfall", text = "**obere Radialislähmung** (z. B. nach Humerusfraktur; WP: meist am Oberarm, wo der Nerv am Knochen anliegt): Ausfall der gesamten Streckmuskulatur von Arm und Hand, die Hand hängt schlaff im Handgelenk (**Fallhand**, WP auch „Kusshand“; Finger und Handgelenk gebeugt durch den relativ höheren Tonus der intakten Beuger)" },
+  { titel = "Engstelle", text = "**Untere Radialislähmung** durch Kompression in der **Supinatorloge** (Supinatortunnel-Syndrom, DC)." },
+]
+mehr = [
+  { titel = "R. profundus", text = "(motorisch): **durchbohrt den M. supinator** (Supinatorloge), windet sich um den Radius in die Extensorenloge. Der tiefe Endast ist der **N. interosseus posterior** auf der Membrana interossea" },
+  { titel = "R. superficialis", text = "(sensibel): am Brachioradialis entlang zur A. radialis, **unterkreuzt im distalen Drittel des Unterarms die Brachioradialis-Sehne** und gelangt auf die Streckseite" },
+  { titel = "Haut", text = "N. cutaneus brachii lateralis inferior (seitlich-unterer Oberarm), N. cutaneus brachii dorsalis (Rückseite des Oberarms), N. cutaneus antebrachii dorsalis/posterior (Streckseite des Unterarms; geht im Sulcus nervi radialis ab, DC), Handrücken über den R. superficialis: Rückseite der radialen 2½ Finger" },
+  { titel = "", text = "Verletzung des R. superficialis: **Wartenberg-Syndrom** (DC)." },
+  { titel = "", text = "gemischt" },
+]
+
+[[nerv]]
+id = "n-medianus-r"
+latein = "N. medianus"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = [
+  "Median nerve.r",
+  "Muscular branches of median nerve.r",
+  "Anterior interosseous nerve of forearm.r",
+  "Palmar branch of median nerve.r",
+  "Common palmar digital branches of median nerve.r",
+  "Proper palmar digital branches of median nerve.r",
+  "(Communicating branch of median nerve with ulnar nerve).r",
+]
+karte = [
+  { titel = "Segmente", text = "C6–Th1, DC; C5–Th1, WP „C5–Th2 oder Th1“, beim Menschen bis Th1" },
+  { titel = "Verlauf", text = "Durch die mediale Ellenbeuge **unter der Aponeurosis musculi bicipitis** (Lacertus fibrosus) zum Unterarm, dort **zwischen den beiden Köpfen des Pronator teres** (Caput humerale und ulnare; DC nennt das **Medianustunnel**, WP: **Pronator-teres-Syndrom**)." },
+  { titel = "Verlauf", text = "Weiter zwischen **Flexor digitorum superficialis und profundus** zum Handgelenk" },
+  { titel = "Verlauf", text = "Dann **unter dem Retinaculum flexorum durch den Canalis carpi (Karpaltunnel)** in die Hohlhand." },
+  { titel = "Haut", text = "palmar Daumenballen, radiale Hälfte der Hohlhand, Daumen, Zeige-, Mittelfinger und radiale Hälfte des Ringfingers; dorsal die distalen Enden von Finger I–III ab dem proximalen Interphalangealgelenk und das Endglied der radialen Ringfingerhälfte (DC)" },
+  { titel = "Ausfall", text = "**Schwurhand** (Faustschluss nicht möglich; beim Faustschluss bleiben Daumen, Zeige- und Mittelfinger nicht vollständig gebeugt, DC; WP: Zeigefinger gestreckt, Mittelfinger leicht gebeugt, Ring- und Kleinfinger gebeugt, deren tiefe Beuger der N. ulnaris versorgt; Daumen zum Handrücken gebogen, „Affenhand“)" },
+  { titel = "Engstelle", text = "**Karpaltunnelsyndrom**: Parästhesien der Hand, bei längerem Bestehen Atrophie der Thenarmuskulatur (DC)" },
+]
+mehr = [
+  { titel = "", text = "Äste am Unterarm: Rr. musculares, **N. interosseus anterior**, R. cutaneus palmaris" },
+  { titel = "", text = "Verbindung mit dem N. ulnaris am Unterarm: **Martin-Gruber-Anastomose** (häufige Normvariante, DC, WP)." },
+  { titel = "", text = "Weitere Syndrome (WP): **Pronator-teres-Syndrom** und **Interosseus-anterior-Syndrom** (Kiloh-Nevin, vor allem nach Frakturen)." },
+  { titel = "", text = "gemischt" },
+]
+
+[[nerv]]
+id = "n-ulnaris-r"
+latein = "N. ulnaris"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = [
+  "Ulnar nerve.r",
+  "Muscular branches of ulnar nerve.r",
+  "Dorsal branch of ulnar nerve.r",
+  "Palmar branch of ulnar nerve.r",
+  "Superficial branch of ulnar nerve.r",
+  "Deep branch of ulnar nerve.r",
+  "Common palmar digital branches of ulnar nerve.r",
+  "Proper palmar digital branches of ulnar nerve.r",
+  "Dorsal digital branches of ulnar nerve.r",
+]
+karte = [
+  { titel = "Segmente", text = "C8–Th1" },
+  { titel = "Verlauf", text = "aus dem **Fasciculus medialis** (DC, WP)" },
+  { titel = "Verlauf", text = "Dort **durchstößt er das Septum intermusculare brachii mediale**, überquert (DC) den „mittleren“ Kopf des Triceps und läuft im **Sulcus nervi ulnaris** zwischen Epicondylus medialis und Olecranon (**hinter dem Epicondylus medialis**, hier als Strang tastbar; Stoß löst Schmerz und stromschlagähnliches Gefühl aus, „Musikantenknochen“)." },
+  { titel = "Verlauf", text = "Erreicht den Unterarm zwischen den beiden Köpfen des Flexor carpi ulnaris" },
+  { titel = "Verlauf", text = "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis" },
+  { titel = "Haut", text = "Kleinfingerballen, ulnare Seite des Handrückens, Kleinfinger und ulnare Hälfte des Ringfingers (palmar)" },
+  { titel = "Ausfall", text = "**Ulnarislähmung = Krallenhand** durch Lähmung der kurzen Fingermuskeln (DC)" },
+  { titel = "Engstellen", text = "**Ulnarisrinnensyndrom** (Sulcus nervi ulnaris, DC, WP) und **Loge-de-Guyon-Syndrom** (DC, WP)." },
+]
+mehr = [
+  { titel = "", text = "an der Hand R. superficialis (gemischt, überwiegend sensibel; Ast zum Palmaris brevis) und **R. profundus** (rein motorisch) (DC)" },
+  { titel = "", text = "gemischt" },
+]
+
+# ================================================================ Plexus cervicalis (nur N. phrenicus; ohne Röhre)
+
+[[nerv]]
+id = "n-phrenicus-r"
+latein = "N. phrenicus"
+plexus = "Plexus cervicalis"
+hinweis = "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung."
+karte = [
+  { titel = "Segmente", text = "C3–C5; DC: C3 und C4 mit Anteilen aus C5" },
+  { titel = "Verlauf", text = "Zieht **auf dem M. scalenus anterior** (DC; WP: davor, hinter der tiefen Halsfaszie und dem M. sternocleidomastoideus) nach unten" },
+  { titel = "Verlauf", text = "**Zwischen A. und V. subclavia** (DC) ins Mediastinum, dort ventral des Lungenstiels **zwischen Pleura mediastinalis und Perikard** (Pericardium fibrosum) zum Zwerchfell" },
+  { titel = "Ausfall", text = "**Phrenikusparese**, das Zwerchfell der Seite erschlafft und steht höher (**Zwerchfellhochstand**, WP). Einseitig symptomlos oder mit Atembeschwerden, **beidseitig lebensbedrohlich** (respiratorische Insuffizienz, DC; WP ebenso)." },
+]
+mehr = [
+  { titel = "", text = "am Zwerchfell **Rr. phrenicoabdominales** (rechts durch das **Foramen venae cavae**, links durch die Muskelfasern; DC)" },
+  { titel = "Sensibel", text = "Pleura parietalis (Pars mediastinalis und diaphragmatica), Perikard, Peritoneum (besonders von Leber, Gallenblase, Mageneingang)." },
+  { titel = "", text = "Reizung kann in die rechte Schulter ausstrahlen (**Eiselsberg-Phänomen**, DC)." },
+  { titel = "Merkspruch", text = "„Three, four, five keep the diaphragm alive“" },
+]
+
+# ================================================================ Rumpf
+
+[[nerv]]
+id = "n-accessorius-r"
+latein = "N. accessorius"
+plexus = "Rumpf"
+zanatomy = ["Accessory nerve (XI).r"]
+karte = [
+  { titel = "Segmente", text = "Vorderhorn der Segmente **C1–C5, DC; C1–C6, WP**" },
+  { titel = "Verlauf", text = "Die spinalen Fasern treten seitlich zwischen Vorder- und Hinterwurzel aus, steigen im Subarachnoidalraum auf und ziehen durch das **Foramen magnum** in die Schädelhöhle; beide Wurzeln bilden den Truncus und verlassen den Schädel durch das **Foramen jugulare** (DC, WP)." },
+  { titel = "Verlauf", text = "Der **Ramus externus** zieht meist ventral der V. jugularis interna nach unten (WP: kreuzt sie), hinter dem M. digastricus zum **M. sternocleidomastoideus** und weiter über den M. levator scapulae schräg durch das seitliche Halsdreieck zum **Trapezius**, den er von unten erreicht (WP)." },
+  { titel = "Ausfall", text = "Atrophie von Sternocleidomastoideus und Trapezius, Absinken des Schultergürtels, Vorspringen der Scapula, abgeschwächte Abduktion des Arms." },
+]
+mehr = [
+  { titel = "", text = "rein motorisch (DC)" },
+  { titel = "", text = "Dort bildet er mit Fasern aus dem Plexus cervicalis ein Geflecht, von dem die Innervation des Trapezius ausgeht" },
+]
+
+[[nerv]]
+id = "n-intercostales-r"
+latein = "Nn. intercostales"
+plexus = "Rumpf"
+zanatomy = ["Intercostal nerves.r"]
+suchbegriffe = ["N. subcostalis"]
+karte = [
+  { titel = "Segmente", text = "Th1–Th11" },
+  { titel = "Verlauf", text = "Sie verlaufen im Interkostalraum an der **Unterkante der jeweiligen Rippe** mit Arterie und Vene (WP)." },
+  { titel = "Haut", text = "Brustwand und obere Bauchwand (WP), bei Th7–Th11 und N. subcostalis große Teile der Bauchhaut (DC)" },
+  { titel = "Ausfall", text = "Ein einzelner Nerv macht klinisch kaum Ausfälle (Nachbarsegmente überlappen); fallen mehrere benachbarte aus, kommt es zu **streifenförmiger Hypästhesie** und Lähmung der zugehörigen Brust- bzw. Bauchwandmuskeln" },
+]
+mehr = [
+  { titel = "", text = "die **Rr. anteriores** der Thorakalnerven (DC, WP); 11 pro Seite, der Ast des 12. Thorakalnerven unter der 12. Rippe heißt **N. subcostalis**" },
+  { titel = "", text = "die **Nn. intercostales 7–11 und der N. subcostalis** geben Rr. musculares zu den **Bauchmuskeln** ab (DC; WP: Bauchmuskulatur allgemein)" },
+  { titel = "", text = "**Interkostalneuralgie** (typisch bei Gürtelrose, WP)." },
+]
+
+[[nerv]]
+id = "n-iliohypogastricus-r"
+latein = "N. iliohypogastricus"
+plexus = "Rumpf"
+zanatomy = ["Iliohypogastric nerve.r"]
+karte = [
+  { titel = "Segmente", text = "Th12–L1; WP: L1, beim Menschen auch Th12" },
+  { titel = "Verlauf", text = "Tritt am oberen seitlichen Rand des **M. psoas major** aus, läuft bogenförmig auf dem **M. quadratus lumborum** (hinter der Niere), **durchbohrt den M. transversus abdominis** und zieht kranial der Crista iliaca zwischen Transversus und Obliquus internus nach ventral." },
+  { titel = "Verlauf", text = "Der **R. cutaneus anterior** zieht parallel zum Leistenband, aber **kranial und außerhalb des Leistenkanals**, und durchbricht oberhalb des Anulus inguinalis superficialis die Aponeurose des Obliquus externus (DC)." },
+  { titel = "Haut", text = "laterale Glutealregion, Haut kranial des Leistenbands" },
+]
+mehr = [
+  { titel = "Klinik", text = "Verlauf hinter der Niere, bei Nieren-OP gefährdet; Reizung in der Leiste kann in die Nierengegend schmerzen." },
+]
+
+[[nerv]]
+id = "n-ilioinguinalis-r"
+latein = "N. ilioinguinalis"
+plexus = "Rumpf"
+hinweis = "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung."
+karte = [
+  { titel = "Segmente", text = "Th12–L1, DC" },
+  { titel = "Verlauf", text = "Läuft hinter dem M. psoas major auf dem **M. quadratus lumborum**, durchbohrt etwas kranial der Crista iliaca den **M. transversus abdominis** und zieht zwischen Transversus und Obliquus internus nach ventral, parallel zum Leistenband." },
+  { titel = "Verlauf", text = "Er **durchbricht den Anulus inguinalis superficialis** und verläuft **außerhalb des Funiculus spermaticus am inneren Rand des Leistenkanals**, nicht durch den Anulus inguinalis profundus" },
+  { titel = "Haut", text = "ventromediale Oberschenkelhaut neben dem Genitale, Haut über der Symphyse, beim Mann Nn. scrotales anteriores (vorderes Scrotum, Peniswurzel), bei der Frau Nn. labiales anteriores (Labia majora)" },
+]
+mehr = [
+  { titel = "Klinik", text = "**Ilioinguinalis-Syndrom** (Kompression beim Austritt durch die Bauchwandmuskulatur, DC)" },
+  { titel = "", text = "**afferenter Schenkel des Cremasterreflexes** (DC)" },
+  { titel = "", text = "Variante: kann vom N. iliohypogastricus mitversorgt werden." },
+]
+
+[[nerv]]
+id = "n-genitofemoralis-r"
+latein = "N. genitofemoralis"
+plexus = "Rumpf"
+zanatomy = ["Genitofemoral nerve.r", "Femoral branch of genitofemoral nerve.r", "Genital branch of genitofemoral nerve.r"]
+karte = [
+  { titel = "Segmente", text = "L1–L2" },
+  { titel = "Verlauf", text = "**Durchbohrt den M. psoas major** und teilt sich in **R. femoralis** und **R. genitalis**" },
+  { titel = "Verlauf", text = "Der **R. femoralis** (WP: auch N. lumboinguinalis) zieht durch die **Lacuna vasorum** zum **Hiatus saphenus** → Haut an der Innenseite des Oberschenkels (rumpfnah)." },
+  { titel = "Verlauf", text = "Der **R. genitalis** (auch N. spermaticus externus) zieht beim Mann im **Funiculus spermaticus**, bei der Frau mit dem Lig. teres uteri durch den Leistenkanal → **M. cremaster** (motorisch), Haut des Scrotums bzw. der Labia majora" },
+]
+mehr = [
+  { titel = "Klinik", text = "**Genitofemoralis-Neuralgie** (stechende bis krampfartige Schmerzen in der Leiste, DC)" },
+  { titel = "", text = "**Abweichung zu Spalte I in 3b:** dort steht der N. genitofemoralis bei den unteren Anteilen des Obliquus internus; weder DC noch WP nennen für ihn einen Bauchmuskel, nur den Cremaster." },
+]
+
+[[nerv]]
+id = "rr-dorsales-r"
+latein = "Rr. dorsales"
+plexus = "Rumpf"
+hinweis = "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung."
+suchbegriffe = ["Rr. posteriores", "Rami dorsales", "Rami posteriores"]
+karte = [
+  { titel = "Verlauf", text = "Der Ramus posterior versorgt die **wirbelsäulennahe Haut** und die **autochthone Rückenmuskulatur** (WP, DC) und spaltet sich in einen **lateralen und einen medialen Ast** (DC)." },
+]
+mehr = [
+  { titel = "", text = "in 3b: Mm. iliocostales, longissimus (laterale Äste bzw. segmental), M. spinalis, Mm. multifidi (mediale Äste)" },
+  { titel = "Beispiele", text = "Der R. dorsalis von C1 heißt N. suboccipitalis, der stärkste Ast des R. dorsalis von C2 N. occipitalis major." },
 ]
