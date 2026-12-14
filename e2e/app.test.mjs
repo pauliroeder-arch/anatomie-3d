@@ -35,17 +35,25 @@ test("zeigt Modell", { timeout: 90_000 }, async (t) => {
   assert.deepEqual(fremde, []);
 });
 
-test("Hintergrund folgt dem Farbschema", { timeout: 90_000 }, async (t) => {
+test("Hintergrund bleibt immer dunkel, egal welches Farbschema gewünscht ist", { timeout: 90_000 }, async (t) => {
+  // Die Vitrine ist der Raum der App: kein helles Schema, die Bühne passt immer zum dunklen Seitenhintergrund.
   const { seite } = await oeffne(t);
   await bereit(seite);
-  await seite.evaluate(() => (document.documentElement.dataset.theme = "dark"));
-  assert.ok(nah((await bildAuswerten(seite)).ecke, [15, 18, 23]), "data-theme=dark");
+  const pruefe = async (name) => {
+    const bild = await bildAuswerten(seite);
+    assert.ok(bild.grund.every((k) => k < 60), `${name}: Seitenhintergrund ${bild.grund} nicht dunkel`);
+    assert.ok(nah(bild.ecke, bild.grund), `${name}: Ecke ${bild.ecke} ≠ Seitenhintergrund ${bild.grund}`);
+  };
+  await pruefe("Standard");
   await seite.evaluate(() => (document.documentElement.dataset.theme = "light"));
-  assert.ok(nah((await bildAuswerten(seite)).ecke, [255, 255, 255]), "data-theme=light");
+  await pruefe("data-theme=light");
   await seite.evaluate(() => delete document.documentElement.dataset.theme);
+  await seite.emulateMedia({ colorScheme: "light" });
+  await seite.evaluate(() => new Promise((weiter) => requestAnimationFrame(() => requestAnimationFrame(weiter))));
+  await pruefe("prefers-color-scheme: light");
   await seite.emulateMedia({ colorScheme: "dark" });
   await seite.evaluate(() => new Promise((weiter) => requestAnimationFrame(() => requestAnimationFrame(weiter))));
-  assert.ok(nah((await bildAuswerten(seite)).ecke, [15, 18, 23]), "prefers-color-scheme: dark");
+  await pruefe("prefers-color-scheme: dark");
 });
 
 test("Ladefortschritt", { timeout: 90_000 }, async (t) => {
@@ -176,22 +184,26 @@ test("kein seitliches Scrollen", { timeout: 120_000 }, async (t) => {
   }
 });
 
-test("Aufteilung: Laptop Spalte rechts, Handy Suche oben", { timeout: 120_000 }, async (t) => {
+test("Aufteilung: Laptop Glaspanel rechts neben der Bühne, Handy Suche oben über der Bühne", { timeout: 120_000 }, async (t) => {
   const laptop = (await oeffne(t, { breite: 1280, hoehe: 800 })).seite;
   await bereit(laptop);
   const spalte = await laptop.locator("#spalte").boundingBox();
   const modell = await laptop.locator("#ansicht").boundingBox();
-  assert.equal(Math.round(spalte.width), 360);
-  assert.equal(Math.round(spalte.x + spalte.width), 1280);
+  assert.equal(Math.round(spalte.width), 404);
+  assert.equal(Math.round(spalte.x + spalte.width), 1280 - 16, "Panel schwebt mit 16 px Rand rechts");
   assert.equal(Math.round(modell.x), 0);
-  assert.equal(Math.round(modell.width), 1280 - 360);
+  assert.ok(modell.x + modell.width <= spalte.x, "Bühne reicht nicht unter das Panel");
+  assert.ok(modell.width >= 1280 - 404 - 16 * 2, `Bühne nur ${modell.width} px breit`);
+  assert.equal(Math.round(modell.height), 800, "Bühne füllt die Höhe");
 
   const handy = (await oeffne(t, { breite: 360, hoehe: 740 })).seite;
   await bereit(handy);
   const suche = await handy.locator("#suche").boundingBox();
   const ansicht = await handy.locator("#ansicht").boundingBox();
-  assert.ok(suche.y + suche.height <= ansicht.y, "Suche liegt über dem Modell");
-  assert.ok(ansicht.height >= 740 * 0.6, `Modell nur ${ansicht.height} px hoch`);
+  assert.ok(suche.y < 80, `Suche liegt oben (y = ${suche.y})`);
+  assert.ok(suche.y + suche.height < 740 * 0.2, "Suchleiste bleibt schmal und deckt das Modell nicht ab");
+  assert.equal(Math.round(ansicht.height), 740, "Bühne füllt den Bildschirm");
+  assert.equal(Math.round(ansicht.width), 360);
 });
 
 // ---- Antippen, Fokus, Marker, Kameraflug ----
@@ -423,7 +435,13 @@ test("Fokus macht die anderen Knochen blass", { timeout: 90_000 }, async (t) => 
   await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
   const tibiaNachher = await pixelBei(seite, tibia.x, tibia.y);
   const femurNachher = await pixelBei(seite, femur.x, femur.y);
-  assert.ok(tibiaNachher.every((wert, i) => wert - tibiaVorher[i] >= 15), `Tibia ${tibiaVorher} → ${tibiaNachher} nicht blass`);
+  // Blass heißt: näher am Bühnengrund. In der dunklen Vitrine sinkt die Helligkeit also, statt zu steigen.
+  const grund = (await bildAuswerten(seite)).grund;
+  const abstandZumGrund = (farbe) => farbe.reduce((summe, wert, i) => summe + Math.abs(wert - grund[i]), 0);
+  assert.ok(
+    abstandZumGrund(tibiaVorher) - abstandZumGrund(tibiaNachher) >= 45,
+    `Tibia ${tibiaVorher} → ${tibiaNachher} nicht blass (Grund ${grund})`,
+  );
   assert.ok(nah(femurNachher, femurVorher, 3), `Femur ${femurVorher} → ${femurNachher} verändert`);
 });
 
@@ -731,7 +749,7 @@ test("localStorage wirft: App lädt, Suche funktioniert", { timeout: 90_000 }, a
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Karte auf dem Handy: unten, höchstens halbe Höhe, nur eine Karte", { timeout: 90_000 }, async (t) => {
+test("Karte auf dem Handy: Blatt über dem Dock, höchstens 46 % Höhe, nur eine Karte", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
     breite: 390,
     hoehe: 844,
@@ -742,11 +760,15 @@ test("Karte auf dem Handy: unten, höchstens halbe Höhe, nur eine Karte", { tim
   const karte = seite.locator("#karte");
   await karte.waitFor({ state: "visible", timeout: 2000 });
   await karte.getByRole("button", { name: "mehr" }).click();
+  await seite.waitForTimeout(500); // Blatt-Animation und Höhenübergang abwarten
   const box = await karte.boundingBox();
-  assert.ok(box.height <= 844 * 0.5 + 0.5, `Karte ${box.height} px hoch`);
-  assert.ok(Math.abs(box.y + box.height - 844) <= 1, "Karte liegt unten");
+  const dock = await seite.locator(".ebenen").boundingBox();
+  assert.ok(box.height <= 844 * 0.46 + 0.5, `Karte ${box.height} px hoch`);
+  assert.ok(box.y + box.height <= dock.y + 1, "Karte liegt über dem Dock, nicht darunter");
+  assert.ok(dock.y + dock.height - 844 <= 1 && 844 - (dock.y + dock.height) < 40, "Dock sitzt unten am Bildschirm");
+  assert.ok(box.y > 844 * 0.4, "Karte verdeckt das Modell nicht ganz (obere Hälfte bleibt frei)");
   const ansicht = await seite.locator("#ansicht").boundingBox();
-  assert.ok(ansicht.y + ansicht.height <= box.y + 1, "Modell liegt über der Karte");
+  assert.ok(ansicht.y <= 1 && ansicht.height >= 844 - 1, "Bühne füllt den ganzen Bildschirm, die Karte schwebt darüber");
   assert.ok(await karte.evaluate((k) => k.scrollHeight > k.clientHeight), "lange Karte scrollt in sich");
   await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
   await seite.evaluate(() => window.__atlas.waehle("tibia-r"));
@@ -830,7 +852,8 @@ test("Handy: Kameraflug rechnet mit der offenen Karte", { timeout: 90_000 }, asy
   await bereit(seite);
   await seite.evaluate(() => window.__atlas.waehle("femur-r"));
   await seite.locator("#karte").waitFor({ state: "visible", timeout: 2000 });
-  const { hoehe, feld } = await seite.evaluate(() => {
+  await seite.waitForTimeout(500); // Blatt-Animation abwarten
+  const { oben, unten, hoehe } = await seite.evaluate(() => {
     const viewer = window.__atlas.viewer;
     viewer.zeichne();
     const netz = viewer.objekte.get("femur-r");
@@ -840,9 +863,14 @@ test("Handy: Kameraflug rechnet mit der offenen Karte", { timeout: 90_000 }, asy
       const ecke = min.clone().set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).applyMatrix4(netz.matrixWorld);
       ys.push(viewer.bildschirmPosition(ecke).y);
     }
-    return { hoehe: Math.max(...ys) - Math.min(...ys), feld: document.getElementById("ansicht").clientHeight };
+    const kopf = document.querySelector(".kopf").getBoundingClientRect();
+    return { oben: Math.min(...ys), unten: Math.max(...ys), hoehe: { kopf: kopf.bottom, karte: document.getElementById("karte").getBoundingClientRect().top } };
   });
-  assert.ok(hoehe >= feld * 0.6, `Femur nur ${Math.round(hoehe)} von ${feld} px hoch`);
+  // Das Femur liegt ganz im freien Teil zwischen Suchleiste und Kartenblatt und füllt ihn gut aus.
+  assert.ok(oben >= hoehe.kopf - 1, `Femur ragt mit y = ${Math.round(oben)} unter die Suchleiste (bis ${Math.round(hoehe.kopf)})`);
+  assert.ok(unten <= hoehe.karte + 1, `Femur reicht bis y = ${Math.round(unten)} unter die Karte (ab ${Math.round(hoehe.karte)})`);
+  const frei = hoehe.karte - hoehe.kopf;
+  assert.ok(unten - oben >= frei * 0.6, `Femur nur ${Math.round(unten - oben)} von ${Math.round(frei)} px freier Höhe`);
 });
 
 // ---- Isolieren ----

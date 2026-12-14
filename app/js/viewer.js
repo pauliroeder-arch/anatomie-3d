@@ -145,6 +145,7 @@ const SVG = "http://www.w3.org/2000/svg";
 class Viewer {
   #geplant = false;
   #flug = null;
+  #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #zeiger = new Map();
   #strahl = new THREE.Raycaster();
@@ -254,7 +255,32 @@ class Viewer {
     this.kamera.aspect = breite / hoehe;
     this.kamera.updateProjectionMatrix();
     this.markerMaterial.uniforms.uGroesse.value = MARKER_PX * this.renderer.getPixelRatio();
+    this.#wendeFreiAn();
     this.zeichneBald();
+  }
+
+  /** Das Blatt der Karte (Handy: fest über dem Dock) deckt unten einen Teil der Bühne ab. Gibt {oben, unten} des
+   *  sichtbaren Teils zurück, oder null, wenn keine Karte darüber liegt (Panel ab 900 px, keine Auswahl). */
+  #freiBereich() {
+    const karte = document.getElementById("karte");
+    if (!karte || karte.hidden || !karte.offsetHeight) return null;
+    const stil = getComputedStyle(karte);
+    if (stil.position !== "fixed") return null;
+    const css = getComputedStyle(this.container);
+    const oben = parseFloat(css.getPropertyValue("--frei-oben")) || 0;
+    const unten = Math.max(parseFloat(css.getPropertyValue("--frei-unten")) || 0, (parseFloat(stil.bottom) || 0) + karte.offsetHeight + 8);
+    return { oben, unten };
+  }
+
+  /** Bild so verschieben, dass die Mitte des freien Teils in der Mitte des Bildes liegt (Drehpunkt bleibt die Struktur). */
+  #wendeFreiAn() {
+    const hoehe = this.container.clientHeight;
+    const breite = this.container.clientWidth;
+    if (this.#frei && hoehe && breite) {
+      this.kamera.setViewOffset(breite, hoehe, 0, (this.#frei.unten - this.#frei.oben) / 2, breite, hoehe);
+    } else if (this.kamera.view?.enabled) {
+      this.kamera.clearViewOffset();
+    }
   }
 
   /** Ganzes Modell, schräg von vorne. */
@@ -336,6 +362,10 @@ class Viewer {
     this.#materialien();
     const anker = struktur && !selbst ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
     this.#fuelleSchild(struktur, schild ? anker[0] : null);
+    if (!struktur && this.#frei) {
+      this.#frei = null;
+      this.#wendeFreiAn();
+    }
     const rahmen = fliegen && struktur ? this.#rahmenVon(struktur) : null;
     if (rahmen) this.fliegeZu(rahmen);
     this.zeichneBald();
@@ -364,8 +394,13 @@ class Viewer {
   fliegeZu({ mitte, radius }) {
     this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
     const ziel = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
-    const halbV = THREE.MathUtils.degToRad(this.kamera.fov / 2);
-    const halb = Math.min(halbV, Math.atan(Math.tan(halbV) * this.kamera.aspect));
+    // Liegt die Karte als Blatt über der Bühne, rahmt der Flug die Struktur im freien Teil darüber.
+    this.#frei = this.#freiBereich();
+    this.#wendeFreiAn();
+    const hoeheGanz = Math.max(1, this.container.clientHeight);
+    const anteil = this.#frei ? Math.max(0.2, (hoeheGanz - this.#frei.oben - this.#frei.unten) / hoeheGanz) : 1;
+    const halbV = Math.atan(Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * anteil);
+    const halb = Math.min(halbV, Math.atan(Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * this.kamera.aspect));
     const entfernung = THREE.MathUtils.clamp(
       (radius / Math.sin(halb)) * 1.15,
       this.steuerung.minDistance,
