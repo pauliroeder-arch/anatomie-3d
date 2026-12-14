@@ -346,18 +346,22 @@ function mitSpeicher(seite, start = []) {
   }, start);
 }
 
-/** Nur die Typen aus `typen`; Teile und Listen weg, damit jede Knochenfrage nur „Name“ hat. */
-const mitTypen = (typen) => async (route) => {
+/** Nur die Typen aus `typen`; Teile und Listen weg, damit jede Knochenfrage nur „Name“ hat. `knochenMax` begrenzt
+ *  die Zahl der Knochen, damit bei vielen Knochen im Modell auch andere Typen früh genug drankommen. */
+const mitTypen = (typen, knochenMax = Infinity) => async (route) => {
   const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
-  daten.strukturen = daten.strukturen.filter((s) => typen.includes(s.typ)).map((s) => ({ ...s, listen: [] }));
+  let knochen = 0;
+  daten.strukturen = daten.strukturen
+    .filter((s) => typen.includes(s.typ) && (s.typ !== "knochen" || ++knochen <= knochenMax))
+    .map((s) => ({ ...s, listen: [] }));
   await route.fulfill({ json: daten });
 };
-const oeffneRunde = (t, { start, speicher = true, typen = ["knochen"], ...optionen } = {}) =>
+const oeffneRunde = (t, { start, speicher = true, typen = ["knochen"], knochenMax, ...optionen } = {}) =>
   oeffne(t, {
     ...optionen,
     vorher: async (seite) => {
       if (speicher) await mitSpeicher(seite, start);
-      await seite.route("**/data/strukturen.json", mitTypen(typen));
+      await seite.route("**/data/strukturen.json", mitTypen(typen, knochenMax));
     },
   });
 
@@ -589,7 +593,7 @@ test("Keine Ebene an: Hinweis, keine Runde", { timeout: 90_000 }, async (t) => {
 });
 
 test("Ebene aus während der Runde: nächste Frage schaltet sie ein", { timeout: 120_000 }, async (t) => {
-  const geoeffnet = await oeffneRunde(t, { typen: ["knochen", "muskel"] });
+  const geoeffnet = await oeffneRunde(t, { typen: ["knochen", "muskel"], knochenMax: 10 });
   const { seite } = geoeffnet;
   await muskelnAn(seite);
   await startRunde(seite);
