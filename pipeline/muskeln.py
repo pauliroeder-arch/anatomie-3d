@@ -33,6 +33,7 @@ _SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _PRAEFIX = re.compile(r"^(?:mm?\.|musculi|musculus)\s+", re.IGNORECASE)
 _NICHT_WORT = re.compile(r"[^\w]+")
+_SEITENZUSATZ = re.compile(r"\s+(?:manus|pedis)$")
 # Zusammenfassung, Abschnitt 6: „Mit * markierte Begriffe stehen nicht im Skript-Text und sind als Standardbegriffe ergänzt.“
 STERN_HINWEIS = "* = steht nicht im Skript-Text, als Standardbegriff ergänzt."
 
@@ -123,9 +124,12 @@ def _kern(text: str) -> str:
 
 def latein_passt(latein: str, zeile: str) -> bool:
     """„M. biceps femoris, Caput longum“ passt zu „Biceps femoris: Caput longum“: Der lateinische Name ohne
-    „M.“ steht in der Zeile, Satzzeichen zählen nicht."""
-    kern, ziel = _kern(latein), f" {_kern(zeile)} "
-    return bool(kern) and f" {kern} " in ziel
+    „M.“ steht in der Zeile, Satzzeichen zählen nicht. Ein angehängtes „manus“ oder „pedis“ (gleichnamige
+    Muskeln von Hand und Fuß) darf in der Zeile fehlen: „Mm. interossei dorsales manus“ passt zu „Mm. interossei
+    dorsales I–IV“."""
+    ziel = f" {_kern(zeile)} "
+    kern = _kern(latein)
+    return bool(kern) and any(f" {k} " in ziel for k in (kern, _SEITENZUSATZ.sub("", kern)) if k)
 
 
 def _bezugsmuskeln(m: Muskel, alle: list[Muskel], zf: Zusammenfassung) -> list[tuple[Muskel, str]]:
@@ -171,6 +175,8 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung) -> list[str]:
             fehler.append(f"{m.id}: Pflichtfeld „region“ fehlt (ohne Zeile gibt es keine Gruppe)")
         if m.deutsch and not (m.deutsch_quelle or zf.enthaelt_wort(m.deutsch)):
             fehler.append(f"{m.id}: deutscher Name „{m.deutsch}“ ohne Quelle und nicht in der Zusammenfassung")
+        elif m.deutsch and m.deutsch_quelle == "zusammenfassung" and not zf.enthaelt(m.deutsch):
+            fehler.append(f"{m.id}: deutscher Name „{m.deutsch}“ steht nicht in der Zusammenfassung")
     fehlen = sorted(set(zeilen) - set(zeile_von))
     if fehlen and zeile_von:
         fehler.append("Muskelzeilen ohne Muskel: " + ", ".join(fehlen))
@@ -184,15 +190,20 @@ def _zeilenkarte(zeile: Zeile) -> tuple[list[str], list[str]]:
     return kern, mehr
 
 
-def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung) -> list[dict[str, Any]]:
-    """Einträge für `strukturen.json`, in der Reihenfolge der Datei."""
+def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
+                      nerven_ids: set[str] | None = None) -> list[dict[str, Any]]:
+    """Einträge für `strukturen.json`, in der Reihenfolge der Datei.
+
+    Die Liste „Nerv“ nennt nur Nerven aus `nerven_ids` (Nerv-IDs mit Seite); ohne Angabe alle erkannten.
+    So bleibt sie leer, solange der Nerv-Eintrag noch fehlt (Arm- und Rumpfnerven kommen erst in 6d)."""
     from pipeline.nerven import muskel_nerven  # erst hier: pipeline.nerven liest selbst die Muskeltabellen
 
     zeilen = muskelzeilen(zf)
     strukturen = []
     for m in muskeln:
         listen: list[dict[str, Any]] = []
-        if nerven := muskel_nerven(m, zf):  # Zeile I: ein Tipp wählt den Nerv
+        nerven = [n for n in muskel_nerven(m, zf) if nerven_ids is None or n in nerven_ids]
+        if nerven:  # Zeile I: ein Tipp wählt den Nerv
             listen.append({"titel": "Nerv", "ids": nerven, "offen": True})
         suchbegriffe: list[str] = []
         if m.zeile in zeilen:

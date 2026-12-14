@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     daten = baue_strukturen(inhalte, zf, anker, alle=args.alle)
-    daten["strukturen"].extend(muskel_strukturen(muskeln, zf))
+    daten["strukturen"].extend(muskel_strukturen(muskeln, zf, {n.id for n in nerven}))
     daten["strukturen"].extend(band_strukturen(baender, zf, muskeln))
     daten["strukturen"].extend(knorpel_strukturen(knorpel, inhalte, zf))
     daten["strukturen"].extend(nerv_strukturen(nerven, zf, muskeln))

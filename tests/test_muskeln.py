@@ -185,3 +185,36 @@ def test_stern_der_zusammenfassung_wird_auf_der_karte_erklaert(karten):
         assert karten[muskel]["hinweis"] == "* = steht nicht im Skript-Text, als Standardbegriff ergänzt.", muskel
     assert karten["soleus-r"]["hinweis"] == ""
     assert karten["gluteus-maximus-r"]["hinweis"] == ""
+
+
+@pytest.mark.parametrize(("latein", "zeile", "passt"), [
+    ("Mm. interossei dorsales manus", "Mm. interossei dorsales I–IV", True),
+    ("Mm. interossei dorsales", "Interossei dorsales I–IV", True),
+    ("M. abductor digiti minimi manus", "M. abductor digiti minimi manus", True),
+    ("Mm. lumbricales manus", "Lumbricales I–IV", True),
+    ("Mm. interossei palmares manus", "Interossei plantares I–III", False),
+])
+def test_latein_passt_mit_seitenzusatz(latein, zeile, passt):
+    from pipeline.muskeln import latein_passt
+
+    assert latein_passt(latein, zeile) is passt
+
+
+def test_nerv_liste_nur_fuer_vorhandene_nerven(muskeln, zf):
+    from pipeline.muskeln import muskel_strukturen
+
+    alle = {s["id"]: s for s in muskel_strukturen(muskeln, zf)}
+    ohne = {s["id"]: s for s in muskel_strukturen(muskeln, zf, nerven_ids=set())}
+    assert any(l["titel"] == "Nerv" for l in alle["pectineus-r"]["listen"])
+    assert not any(l["titel"] == "Nerv" for l in ohne["pectineus-r"]["listen"])
+    nur = {s["id"]: s for s in muskel_strukturen(muskeln, zf, nerven_ids={"n-femoralis-r"})}
+    assert [l["ids"] for l in nur["pectineus-r"]["listen"] if l["titel"] == "Nerv"] == [["n-femoralis-r"]]
+
+
+def test_deutscher_name_der_zusammenfassung_wird_geprueft(tmp_path, zf):
+    from pipeline.muskeln import lade_muskeln, pruefe_muskeln
+
+    kopf = '[[muskel]]\nid = "x-r"\nlatein = "M. x"\nzanatomy = ["X.r"]\nregion = "Fuß"\ndeutsch_quelle = "zusammenfassung"\n'
+    assert pruefe_muskeln(lade_muskeln(_toml(tmp_path, kopf + 'deutsch = "Achillessehne"\n')), zf) == []
+    fehler = pruefe_muskeln(lade_muskeln(_toml(tmp_path, kopf + 'deutsch = "Schlankmuskelchen"\n')), zf)
+    assert any("steht nicht in der Zusammenfassung" in f for f in fehler), fehler
