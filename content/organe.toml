@@ -1,0 +1,473 @@
+# Inhalte der Organebene (Stufe 7, Task 3a): die Organe des Rumpfes aus Abschnitt 7 „Organe des Rumpfes“ der Zusammenfassung.
+# pipeline/organe.py lädt die Datei; pipeline/build_inhalte.py prüft jede Angabe gegen content/zusammenfassung.md und
+# bricht bei jedem Verstoß ab. Die Kartentexte stehen wörtlich in Abschnitt 7 (DocCheck Flexikon / Wikipedia).
+# „keine Angabe in den Quellen“ steht nicht auf der Karte: Die Zeile fehlt dann.
+#
+# Felder (Plan docs/superpowers/plans/2026-12-14-stufe-7-organe.md, Schnittstelle):
+# id, latein, system  Pflicht. System ∈ Brustraum, Oberbauch, Darm, Harnorgane, Becken. ID klein geschrieben, ohne Seitenendung
+#                 (unpaarig); bei paarig = true auf „-r“ endend (z. B. ren-r). Den linken Zwilling erzeugt pipeline/organe.py (.r → .l).
+# paarig          true: rechtes Organ mit Z-Anatomy-Namen auf „.r“; der linke Zwilling entsteht (Seite „rechts“/„links“).
+# deutsch         deutscher Name, steht wörtlich in Abschnitt 7.
+# zanatomy        Z-Anatomy-Objekte, aus denen der 3D-Knoten entsteht (Herz: vier Kammern, Lungen: ihre Lappen).
+#                 Ohne zanatomy: Organ ohne 3D-Modell (dann Pflicht: hinweis).
+# kurve           true: die Z-Anatomy-Objekte sind Kurven und werden wie bei den Nerven zu Röhren (Oesophagus, Jejunum, Ureter).
+# durchsichtig    true: die App zeigt die Struktur durchsichtig (nur die Pleura).
+# karte           Zeilen der Karte {titel, text}; text steht wörtlich in Abschnitt 7 (Lage, Skeletotopie, Nachbarn, Peritoneum,
+#                 Funktion, Head-Zone).
+# mehr            Zeilen unter „mehr“, ebenso (Längeres und Besonderes: Aufbau, Schmerz, Widerspruch …).
+# hinweis         steht unter der Karte (Organe ohne 3D: „Im 3D-Modell nicht enthalten …“).
+# suchbegriffe    zusätzliche Begriffe für die Suche.
+
+
+# ================================================================ Brustraum
+
+[[organ]]
+id = "cor"
+latein = "Cor"
+deutsch = "Herz"
+system = "Brustraum"
+zanatomy = ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"]
+karte = [
+  { titel = "Lage", text = "im mittleren Mediastinum, fast vollständig vom Herzbeutel (Perikard) umgeben (DC); „leicht nach links versetzt hinter dem Brustbein“ (WP)." },
+  { titel = "Skeletotopie", text = "Kontur projiziert sich auf die 2. bis 5. Rippe (DC; WP: „in Höhe der zweiten bis fünften Rippe“); Herzbasis reicht oben etwa 2 cm über den rechten Sternalrand hinaus; Herzspitze reicht bis fast an die linke Medioklavikularlinie, Höhe 5. ICR (DC)." },
+  { titel = "Nachbarn", text = "seitlich die rechte und linke Lunge, getrennt durch Pleura; unten dem Zwerchfell aufsitzend, das mit dem Herzbeutel verwachsen ist; ventral Sternum und dahinter der Thymus; dorsal der Ösophagus, der linke Vorhof liegt ihm direkt an (DC/WP); über dem linken Vorhof teilt sich die Trachea in die Hauptbronchien (WP)." },
+  { titel = "Funktion", text = "Druck- und Saugpumpe des Blutkreislaufs, pumpt etwa 5 bis 6 Liter Blut pro Minute (DC)." },
+  { titel = "Head-Zone", text = "DC: Th3–Th4, linksthorakal; WP: C3–4, Th1–5, vorwiegend links, auch rechter Arm; Angina pectoris strahlt in den linken Arm aus (WP)." },
+]
+
+[[organ]]
+id = "pulmo-dexter"
+latein = "Pulmo dexter"
+deutsch = "rechte Lunge"
+system = "Brustraum"
+zanatomy = ["Superior lobe of right lung", "Middle lobe of right lung", "Inferior lobe of right lung"]
+suchbegriffe = ["Lunge", "Lungenflügel"]
+karte = [
+  { titel = "Lage", text = "rechte Seite der Brusthöhle, durch das Mediastinum von der linken getrennt (DC/WP)." },
+  { titel = "Skeletotopie", text = "Lungenspitze überragt das Schlüsselbein um etwa 1–2 cm; die Lungenränder liegen in Atemruhestellung vorn in Höhe der 6. Rippe, seitlich in Höhe der 8. Rippe, hinten in Höhe der 10. Rippe (WP)." },
+  { titel = "Nachbarn", text = "unten dem Zwerchfell aufliegend (WP); medial das Mediastinum (DC)." },
+  { titel = "Funktion", text = "Atmung, Gasaustausch zwischen Luft und Blut (DC/WP)." },
+  { titel = "Head-Zone", text = "WP: Lungen C3–4, ipsilateral; DC: keine Angabe." },
+]
+mehr = [
+  { titel = "Aufbau", text = "drei Lappen (Lobus superior, medius, inferior), 10 Segmente (DC/WP)." },
+]
+
+[[organ]]
+id = "pulmo-sinister"
+latein = "Pulmo sinister"
+deutsch = "linke Lunge"
+system = "Brustraum"
+zanatomy = ["Superior lobe of left lung", "Inferior lobe of left lung"]
+suchbegriffe = ["Lunge", "Lungenflügel"]
+karte = [
+  { titel = "Lage", text = "linke Seite der Brusthöhle, durch das Mediastinum von der rechten getrennt (DC/WP)." },
+  { titel = "Skeletotopie", text = "wie rechts: Spitze 1–2 cm über dem Schlüsselbein, Ränder vorn 6. Rippe, seitlich 8. Rippe, hinten 10. Rippe (WP)." },
+  { titel = "Nachbarn", text = "unten das Zwerchfell; **das Herz liegt ihr zum größten Teil auf** – deshalb ist die linke Lunge allgemein kleiner (WP)." },
+  { titel = "Funktion", text = "Atmung, Gasaustausch (DC/WP)." },
+  { titel = "Head-Zone", text = "WP: Lungen C3–4, ipsilateral; DC: keine Angabe." },
+]
+mehr = [
+  { titel = "Aufbau", text = "zwei Lappen (Oberlappen, Unterlappen), 9 Segmente, da das 7. Segment fehlt (DC/WP)." },
+]
+
+[[organ]]
+id = "pleura"
+latein = "Pleura"
+deutsch = "Brustfell"
+system = "Brustraum"
+zanatomy = ["Pleura"]
+durchsichtig = true
+suchbegriffe = ["Rippenfell", "Lungenfell", "Pleura parietalis", "Pleura visceralis"]
+karte = [
+  { titel = "Lage", text = "seröse Haut des Brustraums aus zwei Blättern: Pleura visceralis (Lungenfell) überzieht die Lunge, Pleura parietalis (Rippenfell) kleidet Thoraxwand und Zwerchfell-Oberseite aus; dazwischen der Pleuraspalt (Cavitas pleuralis) mit wenigen ml seröser Flüssigkeit (DC). Teile der Pleura parietalis: Pars costalis, diaphragmatica, mediastinalis (DC/WP)." },
+  { titel = "Skeletotopie", text = "die Pleurakuppel (Cupula pleurae) ragt kranial über die 1. Rippe hinaus (DC); Reserveräume (Recessus), u. a. Recessus costodiaphragmaticus (DC/WP). Sonst keine Rippenhöhen in den Quellen." },
+  { titel = "Nachbarn", text = "Lunge, Thoraxwand, Zwerchfell, Mediastinum (DC)." },
+  { titel = "Funktion", text = "Verschiebespalt zwischen Brustwand und Lunge; durch Unterdruck im Pleuraspalt folgt die Lunge den Bewegungen von Brustwand und Zwerchfell (DC)." },
+  { titel = "Head-Zone", text = "WP: Th2–12, jeweilige Körperhälfte (ipsilateral); DC: keine Angabe." },
+]
+mehr = [
+  { titel = "Schmerz", text = "vermutlich nur die Pleura parietalis ist sensibel innerviert, Pleura diaphragmatica und mediastinalis über den N. phrenicus, Pleura costalis über die Interkostalnerven (DC)." },
+]
+
+[[organ]]
+id = "trachea"
+latein = "Trachea"
+deutsch = "Luftröhre"
+system = "Brustraum"
+zanatomy = ["Trachea"]
+karte = [
+  { titel = "Lage", text = "Verbindung von Kehlkopf zu den beiden Hauptbronchien, 10–12 cm lang, mit 15–20 (WP: 16–20) hufeisenförmigen Knorpelspangen (DC/WP)." },
+  { titel = "Skeletotopie", text = "beginnt am Unterrand des Ringknorpels; Pars cervicalis endet an der oberen Thoraxöffnung etwa in Höhe des 6. Halswirbelkörpers (DC); **Bifurcatio tracheae: Höhe des 4. Brustwirbelkörpers (DC), WP: 4. bis 5. Brustwirbel**." },
+  { titel = "Nachbarn", text = "dorsal der Ösophagus (Sulcus oesophageotrachealis mit N. laryngeus recurrens); ventral im mittleren Drittel des Halsteils die Schilddrüse; dorsolateral A. carotis communis, V. jugularis und N. vagus (DC)." },
+  { titel = "Funktion", text = "leitet die Luft; die Knorpelspangen verhindern das Kollabieren (DC/WP); Flimmerepithel befördert Schleim und Staub nach oben (WP)." },
+]
+
+[[organ]]
+id = "oesophagus"
+latein = "Oesophagus"
+deutsch = "Speiseröhre"
+system = "Brustraum"
+zanatomy = ["Oesophagus"]
+kurve = true
+suchbegriffe = ["Ösophagus"]
+karte = [
+  { titel = "Lage", text = "schlauchförmiges Hohlorgan zwischen Pharynx und Magen, im oberen und hinteren Mediastinum zwischen Trachea und Aorta, etwa 25–28 cm lang (DC; WP: etwa 25 cm); durchtritt das Zwerchfell im Hiatus oesophageus." },
+  { titel = "Skeletotopie", text = "in der Projektion auf die Wirbelsäule etwa C6 bis Th10 (DC); beginnt in Höhe des 6. Halswirbelkörpers, mündet in Höhe des 10. Brustwirbelkörpers in den Magen (WP); Zwerchfelldurchtritt etwa 4 cm von der Brustwirbelsäule entfernt (DC)." },
+  { titel = "Nachbarn", text = "ventral die Trachea (bis zur Bifurkation); im Brustraum hinter dem Herzen, vom linken Vorhof durch den Herzbeutel getrennt (WP); DC: liegt dem linken Vorhof über eine kurze Strecke an; vor der Einmündung in den Magen kreuzt er die Aorta von rechts nach links (WP)." },
+  { titel = "Funktion", text = "gerichteter Transport der Nahrung in den Magen durch Peristaltik (DC)." },
+  { titel = "Head-Zone", text = "DC: Th4–Th5, retrosternal; WP: Th1–8, beidseits." },
+]
+
+[[organ]]
+id = "thymus"
+latein = "Thymus"
+deutsch = "Bries"
+system = "Brustraum"
+zanatomy = ["Right lobe of thymus", "Left lobe of thymus"]
+karte = [
+  { titel = "Lage", text = "oberes vorderes Mediastinum, zweilappig (DC); bei Säugetieren kranial des Herzens im Mittelfell hinter dem Brustbein (WP)." },
+  { titel = "Skeletotopie", text = "reicht vom Oberrand des Sternums bis zum Knorpel der 4. Rippe (DC)." },
+  { titel = "Nachbarn", text = "liegt vor der Aorta, der V. cava superior, den Vv. brachiocephalicae und dem Herzbeutel (DC); zwischen Brustbein und Herz (WP)." },
+  { titel = "Funktion", text = "primäres lymphatisches Organ; Proliferation und Reifung der T-Lymphozyten (DC/WP); beim Erwachsenen verfettet er (Thymusinvolution) und ist makroskopisch meist nicht mehr klar abgegrenzt (DC)." },
+]
+
+
+# ================================================================ Oberbauch
+
+[[organ]]
+id = "hepar"
+latein = "Hepar"
+deutsch = "Leber"
+system = "Oberbauch"
+zanatomy = ["Liver"]
+karte = [
+  { titel = "Lage", text = "im rechten Oberbauch direkt unter dem Zwerchfell; der linke Lappen reicht bis in den linken Oberbauch (DC/WP). Vier Lappen: Lobus dexter, sinister, quadratus, caudatus (DC)." },
+  { titel = "Nachbarn", text = "der rechte Lappen liegt unter dem Zwerchfell und ist teilweise mit ihm verwachsen (DC); Facies visceralis mit Vertiefungen für Nachbarorgane, darunter die Gallenblase in der Fossa vesicae felleae (DC); über das kleine Netz (Omentum minus) mit Magen und Duodenum verbunden (WP)." },
+  { titel = "Peritoneum", text = "intraperitoneal (WP „Peritoneum“, Tabelle); Bauchfellduplikaturen als Bänder (u. a. Lig. coronarium, Lig. falciforme); die Area nuda hat direkten Kontakt zum Zwerchfell ohne Bauchfell (WP)." },
+  { titel = "Funktion", text = "größtes Stoffwechselorgan und größte Verdauungsdrüse; Nährstoffverwertung, Entgiftung, Bildung von Plasmaproteinen und Galle, Speicherung von Vitaminen (DC/WP)." },
+  { titel = "Head-Zone", text = "DC: Th8–Th11, rechter Oberbauch, rechte Schulter („Leber, Gallenblase“); WP: Th(5)6–9(10), rechts („Leber und Gallenwege“)." },
+]
+
+[[organ]]
+id = "vesica-biliaris"
+latein = "Vesica biliaris"
+deutsch = "Gallenblase"
+system = "Oberbauch"
+zanatomy = ["Gallbladder"]
+suchbegriffe = ["Vesica fellea"]
+karte = [
+  { titel = "Lage", text = "birnenförmig, an der Unterseite der Leber in der Fossa vesicae felleae (DC); WP: zwischen Lobus quadratus und Lobus dexter." },
+  { titel = "Skeletotopie", text = "keine Höhe in den Quellen; bei Entzündung/Vergrößerung unter dem rechten Rippenbogen tastbar, unterhalb des Leberrandes, medial der Klavikularlinie (DC/WP, Murphy-Zeichen)." },
+  { titel = "Nachbarn", text = "Leber (feste Bindegewebszüge, Glisson-Kapsel); Ductus cysticus und Ductus choledochus zum Duodenum (WP)." },
+  { titel = "Peritoneum", text = "Bauchfell überzieht die Gallenblase außer an der Leberanlagefläche (DC: die dem Darm zugewandte Seite; WP: alles außer den Stellen, die der Leber anliegen)." },
+  { titel = "Funktion", text = "speichert und dickt die Galle ein (DC/WP)." },
+  { titel = "Head-Zone", text = "DC: Th8–Th11, rechter Oberbauch und rechte Schulter („Leber, Gallenblase“); WP: Th(5)6–9(10), rechts;" },
+]
+mehr = [
+  { titel = "Schulterschmerz", text = "das Bauchfell der Gallenblase wird vom rechten N. phrenicus (C3–C5) versorgt, C3/C4 innervieren auch Teile der rechten Schulter (WP „Gallenblase“; WP „Dermatom“: Schulterschmerzen bei Gallenblasenbeschwerden)." },
+]
+
+[[organ]]
+id = "gaster"
+latein = "Gaster"
+deutsch = "Magen"
+system = "Oberbauch"
+zanatomy = ["Stomach"]
+suchbegriffe = ["Ventriculus"]
+karte = [
+  { titel = "Lage", text = "linker oberer Quadrant des Abdomens, kurz unterhalb des Zwerchfells (DC); Fundus links unterhalb des Zwerchfells (WP)." },
+  { titel = "Skeletotopie", text = "Kardia in Höhe des 10.–12. Brustwirbels, Pylorus in Höhe des 1. und 2. Lendenwirbels (DC); Form und Lage hängen von Füllung und Körperstellung ab (WP)." },
+  { titel = "Nachbarn", text = "vorn teilweise vom linken Leberlappen überlagert; zwischen Leberrand und linkem Rippenbogen liegt er der Bauchwand direkt an (Magenfeld); die Hinterwand grenzt an die Bursa omentalis und gleitet auf Pankreas und Mesocolon transversum (DC); Lig. gastrosplenicum zur Milz (DC)." },
+  { titel = "Peritoneum", text = "intraperitoneal, mit Omentum majus und minus (DC)." },
+  { titel = "Funktion", text = "Zwischenspeicherung, Durchmischung und Verdauung des Nahrungsbreis (DC); Vorverdauung der Proteine durch Pepsin und Salzsäure (WP)." },
+  { titel = "Head-Zone", text = "DC: Th8, epigastrisch; WP: Th(5)6–9, links." },
+]
+
+[[organ]]
+id = "splen"
+latein = "Splen"
+deutsch = "Milz"
+system = "Oberbauch"
+zanatomy = ["Spleen"]
+suchbegriffe = ["Lien"]
+karte = [
+  { titel = "Lage", text = "linker Oberbauch (Regio hypochondriaca sinistra) in der Milznische, mit der Basis der linken Zwerchfellkuppel anliegend (DC); WP: unterhalb des Zwerchfells, hinter dem Magen." },
+  { titel = "Skeletotopie", text = "projiziert sich auf die 9. bis 11. Rippe (DC, Merkspruch ebenda: Lage zwischen 9. und 11. Rippe)." },
+  { titel = "Nachbarn", text = "hinter dem Magen, oberhalb der linken Niere, am Schwanz der Bauchspeicheldrüse und an der linken Kolonflexur (Flexura coli sinistra) (WP); Bänder: Lig. gastrosplenicum zum Magen, Lig. splenorenale zur linken Niere, Lig. colicosplenicum (WP)." },
+  { titel = "Peritoneum", text = "intraperitoneal (DC/WP)." },
+  { titel = "Funktion", text = "zentrales Abwehrorgan des lymphatischen Systems; weiße Pulpa: Immunabwehr, rote Pulpa: Abbau überalterter Erythrozyten (DC)." },
+  { titel = "Head-Zone", text = "WP: Th6–10, links; DC: keine Angabe." },
+]
+
+[[organ]]
+id = "pancreas"
+latein = "Pancreas"
+deutsch = "Bauchspeicheldrüse"
+system = "Oberbauch"
+zanatomy = ["Pancreas"]
+karte = [
+  { titel = "Lage", text = "quer im Oberbauch hinter dem Magen, zwischen Magen und den großen Bauchgefäßen (Aorta, V. cava inferior) (DC/WP); 14–18 cm lang, Kopf – Körper – Schwanz (DC)." },
+  { titel = "Skeletotopie", text = "Höhe des 2. Lendenwirbels; Körper etwa LWK 1–2; Kopf rechts der Wirbelsäule im Duodenalbogen (DC)." },
+  { titel = "Nachbarn", text = "Duodenum umfasst den Kopf; der Processus uncinatus umgreift die A. mesenterica superior; der Schwanz reicht bis zur Milz; die Vorderfläche bildet die Hinterwand der Bursa omentalis (DC); zwischen Magen, Duodenum, Milz, Leber (WP)." },
+  { titel = "Peritoneum", text = "(sekundär) retroperitoneal (DC/WP „Bauchspeicheldrüse“); der Schwanz hat intraperitoneale Anteile im Lig. splenorenale (DC)." },
+  { titel = "Funktion", text = "exokrin: Verdauungsenzyme in das Duodenum; endokrin: Hormone (WP)." },
+  { titel = "Head-Zone", text = "WP: Th6–9, vorwiegend links; DC: keine Angabe." },
+]
+mehr = [
+  { titel = "Widerspruch", text = "WP „Peritoneum“ führt das Pankreas in der Tabelle sowohl intraperitoneal (nur Schwanz) als auch retroperitoneal (außer Schwanz) auf." },
+]
+
+[[organ]]
+id = "duodenum"
+latein = "Duodenum"
+deutsch = "Zwölffingerdarm"
+system = "Oberbauch"
+zanatomy = ["Duodenum"]
+karte = [
+  { titel = "Lage", text = "erster Dünndarmabschnitt, etwa 30 cm lang, C-förmig um den Pankreaskopf (DC/WP), in vier Teilen (Pars superior, descendens, horizontalis, ascendens) (DC)." },
+  { titel = "Skeletotopie", text = "in Höhe der Konkavität des C liegt der 2. Lendenwirbelkörper (WP); sonst keine Angabe." },
+  { titel = "Nachbarn", text = "umschließt den Pankreaskopf; Pars superior über das Lig. hepatoduodenale mit der Leber verbunden (WP); Pars descendens: Einmündung von Ductus choledochus und Ductus pancreaticus an der Papilla duodeni major (DC); Pars horizontalis läuft vor V. cava inferior und Aorta nach links und unterkreuzt A. und V. mesenterica superior (DC)." },
+  { titel = "Peritoneum", text = "größtenteils sekundär retroperitoneal; die Pars superior (ca. 5 cm) liegt intraperitoneal (DC/WP); ab der Flexura duodenojejunalis wieder intraperitoneal (DC)." },
+  { titel = "Funktion", text = "Neutralisierung des sauren Mageninhalts durch bicarbonatreiches Sekret; Beimischung der Verdauungsenzyme aus Pankreas und Duodenaldrüsen (DC)." },
+  { titel = "Head-Zone", text = "WP: Th6–10, rechts; DC: keine Angabe." },
+]
+
+
+# ================================================================ Darm
+
+[[organ]]
+id = "intestinum-tenue"
+latein = "Intestinum tenue"
+deutsch = "Dünndarm"
+system = "Darm"
+zanatomy = ["Jejunum"]
+kurve = true
+suchbegriffe = ["Jejunum", "Ileum", "Leerdarm", "Krummdarm"]
+karte = [
+  { titel = "Lage", text = "Schlingen im zentralen Teil der Bauchhöhle; an drei Seiten vom Colon eingerahmt, nach unten reicht ein Teil bis unter die Apertura pelvis superior (DC). Jejunum = Leerdarm, Ileum = Krummdarm (DC/WP); die Grenze zwischen beiden ist nicht scharf (DC/WP). Länge: Dünndarm gesamt 5–6 m (DC); WP: Jejunum und Ileum zusammen 3–5 m, Jejunum bis 2 m, Ileum bis 3 m." },
+  { titel = "Skeletotopie", text = "Beginn des Jejunums an der Flexura duodenojejunalis in Höhe des 2. Lendenwirbelkörpers (WP); sonst keine Angabe." },
+  { titel = "Nachbarn", text = "vom Dickdarm rahmenartig umgeben (DC/WP); Duodenum davor (Oberbauch)." },
+  { titel = "Peritoneum", text = "Jejunum und Ileum liegen auf ganzer Länge intraperitoneal (WP), mit Mesenterium (Mesojejunum, Radix mesenterii) an der hinteren Bauchwand aufgehängt (DC/WP)." },
+  { titel = "Funktion", text = "Verdauung und Resorption der Nahrungsbestandteile und des Wassers; Weitertransport durch Peristaltik (DC)." },
+  { titel = "Head-Zone", text = "DC: Dünndarm Th10, paraumbilikal; WP: Jejunum Th8–11, links; Ileum Th9–11, beidseits." },
+]
+
+[[organ]]
+id = "colon-ascendens"
+latein = "Colon ascendens"
+deutsch = "aufsteigender Dickdarm"
+system = "Darm"
+zanatomy = ["Ascending colon"]
+suchbegriffe = ["Colon", "Dickdarm"]
+karte = [
+  { titel = "Lage", text = "vom Caecum nahezu vertikal nach oben bis zur Flexura coli dextra (DC)." },
+  { titel = "Nachbarn", text = "Unterfläche des rechten Leberlappens, rechts von der Gallenblase mit Eindellung (Impressio colica) (DC)." },
+  { titel = "Peritoneum", text = "sekundär retroperitoneal (DC)." },
+  { titel = "Funktion", text = "Resorption von Wasser und Elektrolyten, damit Eindickung des Darminhalts (DC; WP Dickdarm: Wasserentzug, Speicherung des Stuhls)." },
+  { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
+]
+mehr = [
+  { titel = "Dickdarm gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+]
+
+[[organ]]
+id = "colon-transversum"
+latein = "Colon transversum"
+deutsch = "Querkolon"
+system = "Darm"
+zanatomy = ["Transverse colon"]
+suchbegriffe = ["Colon", "Dickdarm"]
+karte = [
+  { titel = "Lage", text = "zwischen Flexura coli dextra und sinistra, im Oberbauch von rechts nach links-kranial (DC)." },
+  { titel = "Nachbarn", text = "berührt die Gallenblase; die Flexura coli sinistra steht höher als die rechte, ist über das Lig. phrenicocolicum am Zwerchfell fixiert und bildet den Boden der Milznische (DC)." },
+  { titel = "Peritoneum", text = "intraperitoneal, beweglich am Mesocolon transversum aufgehängt (DC)." },
+  { titel = "Funktion", text = "Resorption von Wasser und Elektrolyten, damit Eindickung des Darminhalts (DC; WP Dickdarm: Wasserentzug, Speicherung des Stuhls)." },
+  { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
+]
+mehr = [
+  { titel = "Dickdarm gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+]
+
+[[organ]]
+id = "colon-descendens"
+latein = "Colon descendens"
+deutsch = "absteigender Dickdarm"
+system = "Darm"
+zanatomy = ["Descending colon"]
+suchbegriffe = ["Colon", "Dickdarm"]
+karte = [
+  { titel = "Lage", text = "von der linken Regio hypochondriaca durch die Regio lumbalis nach kaudal; passiert den lateralen Rand der linken Niere, schwenkt am unteren Nierenpol zum lateralen Rand des M. psoas major und folgt ihm bis zur Crista iliaca, wo er in das Colon sigmoideum übergeht (DC)." },
+  { titel = "Skeletotopie", text = "Übergang an der Crista iliaca (s. o.), sonst keine Angabe." },
+  { titel = "Nachbarn", text = "Rückfläche über Bindegewebe mit Niere, Aponeurosen von M. quadratus lumborum und M. transversus abdominis verbunden (DC)." },
+  { titel = "Peritoneum", text = "sekundär retroperitoneal (DC)." },
+  { titel = "Funktion", text = "Resorption von Wasser und Elektrolyten, damit Eindickung des Darminhalts (DC; WP Dickdarm: Wasserentzug, Speicherung des Stuhls)." },
+  { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
+]
+mehr = [
+  { titel = "Dickdarm gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+]
+
+[[organ]]
+id = "colon-sigmoideum"
+latein = "Colon sigmoideum"
+deutsch = "S-förmiger Dickdarm"
+system = "Darm"
+zanatomy = ["Sigmoid colon"]
+suchbegriffe = ["Colon", "Dickdarm"]
+karte = [
+  { titel = "Lage", text = "beginnt am Übergang vom Colon descendens etwa an der oberen Apertur des kleinen Beckens, verläuft ventral des Os sacrum zur rechten Beckenseite, dann zurück zur Medianlinie und endet kaudal im Rektum; S-Schleife von ca. 40 cm (DC)." },
+  { titel = "Nachbarn", text = "keine weitere Angabe in den Quellen." },
+  { titel = "Peritoneum", text = "vollständig intraperitoneal, am Mesocolon sigmoideum an der hinteren Bauchwand angeheftet, sehr beweglich, an den Übergängen zum Rektum und Colon descendens fixiert (DC)." },
+  { titel = "Funktion", text = "weiterer Wasserentzug und Retention des Stuhls (DC)." },
+  { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
+]
+mehr = [
+  { titel = "Dickdarm gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+]
+
+[[organ]]
+id = "caecum"
+latein = "Caecum"
+deutsch = "Blinddarm"
+system = "Darm"
+hinweis = "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle)."
+suchbegriffe = ["Zäkum"]
+karte = [
+  { titel = "Lage", text = "im rechten Unterbauch; sackförmiger, blind endender Anfangsteil des Dickdarms (DC/WP: Colon ascendens), weitester Abschnitt des Dickdarms, Durchmesser etwa 7 cm; WP: im rechten Mittelbauch, 6–8 cm lang (DC/WP unterscheiden sich in der Höhenangabe)." },
+  { titel = "Skeletotopie", text = "keine Angabe; sein kaudales Ende liegt etwa in Höhe des McBurney-Punktes (DC)." },
+  { titel = "Nachbarn", text = "Einmündung des terminalen Ileums (Ileozäkalklappe), Appendix vermiformis (DC/WP); geht ohne Grenze in das Colon ascendens über (DC)." },
+  { titel = "Peritoneum", text = "in der Regel intraperitoneal; variabel: Caecum fixum (sekundär retroperitoneal) oder Caecum liberum (Mesocaecum, intraperitoneal) (DC)." },
+  { titel = "Funktion", text = "Reservoir für die bakterielle Besiedelung des Dickdarms, lymphatisches Gewebe im Immunsystem des Darms (DC)." },
+  { titel = "Head-Zone", text = "WP: Blinddarm und proximales Colon Th9–10, L1, rechts; DC: keine Angabe." },
+]
+
+[[organ]]
+id = "appendix-vermiformis"
+latein = "Appendix vermiformis"
+deutsch = "Wurmfortsatz"
+system = "Darm"
+zanatomy = ["Vermiform appendix"]
+karte = [
+  { titel = "Lage", text = "wurmartige, etwa 10 cm lange Ausstülpung des Caecums (Länge 2–20 cm), im rechten unteren Quadranten in der Fossa iliaca; Basis etwa 2 cm unter der Ileozäkalklappe (DC); WP: im rechten Unterbauch." },
+  { titel = "Nachbarn", text = "am häufigsten retrozäkal (DC)." },
+  { titel = "Peritoneum", text = "meist intraperitoneal, mit eigenem Mesenteriolum (Mesoappendix) (DC/WP); in retrozäkaler Lage auch retroperitoneal (DC)." },
+  { titel = "Funktion", text = "lymphatisches Organ (GALT) mit immunregulatorischer Funktion, wahrscheinlich Mikrobiom-Reservoir für die Neubesiedelung des Colons nach Durchfall (DC/WP)." },
+  { titel = "Head-Zone", text = "keine eigene Angabe (WP-Tabelle nennt nur „Blinddarm, proximales Colon“, siehe Caecum)." },
+]
+mehr = [
+  { titel = "Schmerz", text = "bei Appendizitis oft Druckschmerz oder Abwehrspannung am McBurney-Punkt (WP)." },
+]
+
+[[organ]]
+id = "rectum"
+latein = "Rectum"
+deutsch = "Mastdarm"
+system = "Darm"
+hinweis = "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle)."
+suchbegriffe = ["Rektum"]
+karte = [
+  { titel = "Lage", text = "im kleinen Becken, zwischen Harnblase (beim Mann zusätzlich Prostata, bei der Frau Gebärmutter und Vagina) und Kreuzbein (WP); 12–15 cm lang (DC), WP 15–18 cm, davon die untersten 4 cm schon dem Anus zugerechnet." },
+  { titel = "Skeletotopie", text = "beginnt auf Höhe des Os sacrum; zwei Krümmungen: Flexura sacralis (dorsal) und Flexura perinealis (ventral) (DC)." },
+  { titel = "Nachbarn", text = "siehe Lage (WP)." },
+  { titel = "Peritoneum", text = "größtenteils retroperitoneal bzw. extraperitoneal (Rectum fixum), nur ein kleiner kranialer Abschnitt manchmal intraperitoneal (Rectum mobile) (DC); WP „Dickdarm“: das obere Rektum retroperitoneal, das Endstück extraperitoneal; DC „Peritoneum“: das Rektum liegt im Subperitonealraum." },
+  { titel = "Funktion", text = "Speicherung des Stuhls und willentliche, zeitlich steuerbare Defäkation zusammen mit dem Kontinenzorgan (DC); Zwischenspeicherung des Kots, Entleerung über den After (WP)." },
+  { titel = "Head-Zone", text = "WP: Th9–L4, links; DC: keine Angabe." },
+]
+
+
+# ================================================================ Harnorgane
+
+[[organ]]
+id = "ren-r"
+latein = "Ren"
+deutsch = "Niere"
+system = "Harnorgane"
+paarig = true
+zanatomy = ["Kidney.r"]
+karte = [
+  { titel = "Lage", text = "paariges bohnenförmiges Organ, beiderseits der Wirbelsäule unterhalb des Zwerchfells in der Fossa lumbalis (WP) im Retroperitonealraum, in einer Nische aus M. quadratus lumborum und M. psoas major (DC); 10–12 cm lang, 5–6 cm breit (DC)." },
+  { titel = "Skeletotopie", text = "Höhe des 12. Brustwirbels bis 3. Lendenwirbels (DC/WP); **die rechte Niere steht wegen des großen rechten Leberlappens etwa eine halbe Wirbelhöhe tiefer** (WP; DC: „etwas tiefer“); untere Pole beim Mann rechts 3 cm, links 4 cm vom Beckenkamm entfernt (WP); die Lage ist atemabhängig, Niere bewegt sich bei Einatmung wie das Zwerchfell nach kaudal (WP)." },
+  { titel = "Nachbarn", text = "links überlagert von Magen, Milz, Milzgefäßen, Pankreasschwanz und Colon transversum; rechts vor allem von Leber, auch von Colon und Duodenum (WP); auf beiden Nieren sitzt die Nebenniere (WP); von Fettkapsel (Capsula adiposa) und Nierenfaszie (Fascia renalis) umgeben (DC/WP)." },
+  { titel = "Peritoneum", text = "primär retroperitoneal (DC/WP)." },
+  { titel = "Funktion", text = "Harnbildung (Filtration, Reabsorption, Konzentration), Regulation von Wasser- und Elektrolythaushalt (DC/WP); bildet Hormone wie Erythropoetin und Renin (WP)." },
+  { titel = "Head-Zone", text = "DC: Niere (zusammen mit Hoden) Th10–L1, Leiste; WP: Niere und Harnleiter Th9–L1(2), ipsilateral; DC: bei vergrößerter Niere strahlt Schmerz nach ventral in die Leistenregion aus." },
+]
+
+[[organ]]
+id = "glandula-suprarenalis-r"
+latein = "Glandula suprarenalis"
+deutsch = "Nebenniere"
+system = "Harnorgane"
+paarig = true
+zanatomy = ["Suprarenal gland.r"]
+karte = [
+  { titel = "Lage", text = "im Retroperitonealraum oberhalb des jeweiligen Nierenpols, zusammen mit der Niere in der Fascia renalis (DC); „häubchenartig“ auf der Niere (WP); rechts dreieckig, links halbmond- bzw. sichelförmig; etwa 5 cm lang, 3 cm breit (DC)." },
+  { titel = "Nachbarn", text = "rechte Nebenniere: Zwerchfell, rechter Leberlappen, V. cava inferior, rechte Niere; linke Nebenniere: linke Niere, Bursa omentalis, Magen (WP)." },
+  { titel = "Peritoneum", text = "retroperitoneal (DC; WP „Peritoneum“, Tabelle)." },
+  { titel = "Funktion", text = "zwei endokrine Drüsen in einem Organ: die Rinde bildet Steroidhormone (Mineralokortikoide, Glukokortikoide, Geschlechtshormone), das Mark setzt Adrenalin und Noradrenalin frei (DC)." },
+]
+
+[[organ]]
+id = "ureter-r"
+latein = "Ureter"
+deutsch = "Harnleiter"
+system = "Harnorgane"
+paarig = true
+zanatomy = ["Ureter.r"]
+kurve = true
+karte = [
+  { titel = "Lage", text = "25–30 cm lange Röhre, Durchmesser 4–7 mm; vom Nierenbecken über das Hilum zur Harnblase; drei Abschnitte: Pars abdominalis (Niere bis Linea terminalis), Pars pelvica (Linea terminalis bis Blase), Pars intramuralis (schräg durch die Blasenwand) (DC)." },
+  { titel = "Skeletotopie", text = "läuft im Retroperitonealraum am medialen Rand des M. psoas major nach kaudal (DC); keine Wirbelhöhe in den Quellen." },
+  { titel = "Nachbarn", text = "überkreuzt den N. genitofemoralis, unterkreuzt A./V. testicularis bzw. ovarica, überkreuzt A./V. iliaca communis; beim Mann unterkreuzt er den Ductus deferens, bei der Frau die A. uterina im Lig. latum (DC); rechts nahe Duodenum, Ileum, Colon ascendens, Caecum und Appendix, links nahe Pankreas, Jejunum, Colon descendens und sigmoideum (WP). **Engstellen** (Harnsteine): Abgang aus dem Nierenbecken, Überkreuzung der Iliakalgefäße am Beckeneingang, intramurale Strecke in der Blasenwand = engste Stelle (WP)." },
+  { titel = "Peritoneum", text = "retroperitoneal (DC/WP)." },
+  { titel = "Funktion", text = "leitet den Urin von der Niere zur Harnblase ab (WP); der intramurale Abschnitt wird an der Mündung aktiv durch Muskulatur verschlossen (DC)." },
+  { titel = "Head-Zone", text = "WP: Niere und Harnleiter Th9–L1(2), ipsilateral; DC: keine eigene Angabe." },
+]
+
+[[organ]]
+id = "vesica-urinaria"
+latein = "Vesica urinaria"
+deutsch = "Harnblase"
+system = "Harnorgane"
+zanatomy = ["Urinary bladder"]
+karte = [
+  { titel = "Lage", text = "dehnbares Hohlorgan im kleinen Becken auf dem Beckenboden, direkt hinter der Schambeinfuge (WP); nach oben bis zur Oberkante des Beckens, bei starker Füllung bis zum Bauchnabel (WP)." },
+  { titel = "Skeletotopie", text = "hinter der Symphyse; keine Wirbel- oder Rippenhöhe." },
+  { titel = "Nachbarn", text = "ventral die Symphyse, kaudal Faszien des M. levator ani (DC); hinter der Blase beim Mann der Mastdarm, bei der Frau die Vagina (Frau etwas tiefer) (WP); beim Mann besteht eine topographische Beziehung zur Prostata (DC); die Ureteren münden an der Rückseite (DC/WP)." },
+  { titel = "Peritoneum", text = "Peritonealüberzug nur an der kranialen und dorsokranialen Seite (Apex vesicae, Teil des Corpus) (DC); sonst im Subperitonealraum (DC „Peritoneum“)." },
+  { titel = "Funktion", text = "Speicherung des Urins bis zur willkürlichen Entleerung (DC/WP); starker Harndrang bei Männern ab 350–750 ml, bei Frauen ab 250–550 ml, Fassungsvermögen 900–1500 ml (WP)." },
+  { titel = "Head-Zone", text = "DC: Th11–L1, suprapubisch; WP: keine eigene Angabe in der Tabelle." },
+]
+
+
+# ================================================================ Becken
+
+[[organ]]
+id = "prostata"
+latein = "Prostata"
+deutsch = "Vorsteherdrüse"
+system = "Becken"
+zanatomy = ["Prostate"]
+karte = [
+  { titel = "Lage", text = "unpaare exokrine Drüse unterhalb der Harnblase, umschließt die männliche Harnröhre (DC/WP); kastaniengroß (3 cm lang, 4 cm breit, 2 cm dick), etwa 20 g (DC); die Basis ist mit dem Harnblasenboden verwachsen, die Spitze zeigt nach kaudal zum Diaphragma urogenitale (DC)." },
+  { titel = "Skeletotopie", text = "keine Wirbel- oder Rippenhöhe in den Quellen; ventral über das Lig. puboprostaticum mit der Symphyse verbunden (DC/WP)." },
+  { titel = "Nachbarn", text = "ventral die Schambeinfuge, dorsal der Mastdarm (Rektumampulle, durch die Fascia rectoprostatica getrennt), kranial der Harnblasenhals bzw. -boden; kaudal das Diaphragma urogenitale (DC/WP); die Glandula vesiculosa liegt kranial von ihr (DC „Glandula vesiculosa“: kaudal der Bläschendrüse liegt die Prostata)." },
+  { titel = "Peritoneum", text = "subperitoneal (DC/WP)." },
+  { titel = "Funktion", text = "akzessorische Geschlechtsdrüse; produziert das Prostatasekret, etwa 30 % des Ejakulats (DC/WP); WP: außerdem Muskelkomplex zur „Kanalumschaltung“ zwischen Blasenleerung und Ejakulation." },
+]
+
+[[organ]]
+id = "glandula-vesiculosa-r"
+latein = "Glandula vesiculosa"
+deutsch = "Bläschendrüse"
+system = "Becken"
+paarig = true
+zanatomy = ["Seminal gland.r"]
+suchbegriffe = ["Vesicula seminalis", "Samenblase"]
+karte = [
+  { titel = "Lage", text = "paarige, etwa 5 cm lange, längsovale Drüse hinter dem Fundus vesicae der Harnblase, im Beckenbereich nahe der Prostata (DC/WP); dorsal kann sie bis zur Excavatio rectovesicalis reichen (DC)." },
+  { titel = "Nachbarn", text = "ventral Harnblase, dorsal Rektum, kaudal Prostata, medial Samenleiterampulle (DC)." },
+  { titel = "Peritoneum", text = "die nach kranial-dorsal zeigende Kuppe ist oft noch vom Peritoneum bedeckt, die größten Drüsenanteile haben keinen Bauchfellbezug (DC)." },
+  { titel = "Funktion", text = "bildet ein alkalisches, fruktosereiches Sekret, etwa 70 % des Ejakulats, Energielieferant der Spermien (DC/WP); der Ausführungsgang vereint sich mit dem Samenleiter zum Ductus ejaculatorius, der in die Harnröhre mündet (DC)." },
+]
