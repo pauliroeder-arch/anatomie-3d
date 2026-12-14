@@ -1694,3 +1694,17 @@ test("Organe: fehlt das Modell, bleibt der Schalter aus, ein Hinweis erscheint u
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.ebenen.has("organe")), false);
   assert.equal(await knochenSchalter(seite).isChecked(), true, "die anderen Ebenen bleiben");
 });
+
+test("Organe: ein Tipp auf die Lunge geht durch die durchsichtige Pleura", { timeout: 90_000, skip: !organeEchtDa }, async (t) => {
+  const { seite, konsolenfehler } = await organeOeffnen(t);
+  await bereit(seite);
+  await seite.getByRole("button", { name: "Ebenen" }).click();
+  await organeSchalter(seite).check();
+  await geladen(seite, "pleura");
+  await knochenSchalter(seite).uncheck();
+  const p = await blickAufOrgan(seite, "pulmo-dexter");
+  const treffer = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y).map((t) => t.id), p);
+  assert.ok(treffer.includes("pleura"), "die Pleura liegt im Strahl");
+  assert.equal(treffer[0], "pulmo-dexter");
+  assert.deepEqual(konsolenfehler, []);
+});

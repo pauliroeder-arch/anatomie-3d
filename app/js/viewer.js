@@ -390,6 +390,13 @@ class Viewer {
       const nerv = treffer.findIndex((t) => t.object.userData.ebene === "nerven");
       if (nerv > 0 && treffer[nerv].distance <= treffer[0].distance + NERV_TIEFE) treffer.unshift(...treffer.splice(nerv, 1));
     }
+    // Durchsichtige Hüllen (Pleura) liegen um ein Organ: Ein Tipp geht durch sie hindurch auf das, was dahinter liegt.
+    // Nur die Hülle selbst getroffen (Rand), wählt sie.
+    const huelle = (t) => t.object.userData.gewebe === "organ-durchsichtig";
+    if (treffer.length > 1 && huelle(treffer[0])) {
+      const dahinter = treffer.findIndex((t) => !huelle(t));
+      if (dahinter > 0) treffer.unshift(...treffer.splice(dahinter, 1));
+    }
     return treffer.map((t) => ({ id: t.object.userData.id, punkt: t.point.toArray(), abstand: t.distance }));
   }
 
