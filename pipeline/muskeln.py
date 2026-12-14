@@ -34,6 +34,8 @@ OBERE_GRUPPEN = (
     "Schultergelenkmuskeln",
     "Oberarmmuskeln",
     "Unterarmmuskeln (Flexoren)",
+    "Unterarmmuskeln (Extensoren)",
+    "Handmuskeln",
 )
 GRUPPEN = BEIN_GRUPPEN + OBERE_GRUPPEN
 _SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}

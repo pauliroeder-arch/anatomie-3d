@@ -33,7 +33,7 @@ def test_jede_muskelzeile_der_zusammenfassung_hat_genau_einen_muskel(muskeln, zf
 
     zeilen = [m.zeile for m in muskeln if m.zeile and not m.zwilling_von]
     assert sorted(zeilen) == sorted(muskelzeilen(zf))
-    assert len(zeilen) == len(set(zeilen)) == 87
+    assert len(zeilen) == len(set(zeilen)) == 108
 
 
 def test_keine_muskeltabelle_uebersehen(zf):
@@ -50,7 +50,7 @@ def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln):
     assert (rechts.id, rechts.seite) == ("psoas-major-r", "rechts")
     assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
     assert links.zanatomy == ["Psoas major.l"]
-    assert len(muskeln) == 2 * 89
+    assert len(muskeln) == 2 * 110
     rectus = {m.id: m for m in muskeln if m.id.startswith("rectus-femoris")}
     assert rectus["rectus-femoris-r"].ueber == ["Patella.r"] and rectus["rectus-femoris-l"].ueber == ["Patella.l"]
 
@@ -218,3 +218,24 @@ def test_deutscher_name_der_zusammenfassung_wird_geprueft(tmp_path, zf):
     assert pruefe_muskeln(lade_muskeln(_toml(tmp_path, kopf + 'deutsch = "Achillessehne"\n')), zf) == []
     fehler = pruefe_muskeln(lade_muskeln(_toml(tmp_path, kopf + 'deutsch = "Schlankmuskelchen"\n')), zf)
     assert any("steht nicht in der Zusammenfassung" in f for f in fehler), fehler
+
+
+def test_gleichnamige_hand_und_fussmuskeln_sind_unterscheidbar(muskeln, karten):
+    """Latein (ohne „M.“/„Mm.“ und Groß-/Kleinschreibung) ist je Seite eindeutig: Suche und Quiz verwechseln nichts."""
+    from pipeline.muskeln import _kern
+
+    namen = [_kern(m.latein) for m in muskeln if m.seite == "rechts"]
+    assert len(namen) == len(set(namen)), sorted(n for n in set(namen) if namen.count(n) > 1)
+    paare = {
+        "abductor-digiti-minimi": ("M. abductor digiti minimi", "M. abductor digiti minimi manus"),
+        "flexor-digiti-minimi-brevis": ("M. flexor digiti minimi brevis", "M. flexor digiti minimi brevis manus"),
+        "opponens-digiti-minimi": ("M. opponens digiti minimi", "M. opponens digiti minimi manus"),
+        "lumbricales": ("Mm. lumbricales", "Mm. lumbricales manus"),
+        "interossei-dorsales": ("Mm. interossei dorsales", "Mm. interossei dorsales manus"),
+    }
+    for fuss_id, (fuss, hand) in paare.items():
+        hand_id = fuss_id.replace("interossei-dorsales", "interossei-dorsales-manus") if "interossei" in fuss_id else fuss_id + "-manus"
+        assert karten[f"{fuss_id}-r"]["latein"] == fuss
+        assert karten[f"{hand_id}-r"]["latein"] == hand
+        assert "Hand" in karten[f"{hand_id}-r"]["mehr"][-1] or "Handmuskeln" in karten[f"{hand_id}-r"]["mehr"][-1]
+    assert karten["interossei-palmares-r"]["latein"] == "Mm. interossei palmares"

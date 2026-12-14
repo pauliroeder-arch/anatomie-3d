@@ -610,3 +610,172 @@ zeile = "Pronator quadratus"
 zanatomy = ["Pronator quadratus muscle.r"]  # prüfen
 deutsch = "quadratischer Einwärtswender"
 deutsch_quelle = "zusammenfassung"
+
+# ---- Unterarmmuskeln (Extensoren) (Abschnitt 3b) ----
+
+[[muskel]]
+id = "brachioradialis-r"
+latein = "M. brachioradialis"
+zeile = "Brachioradialis"
+zanatomy = ["Brachioradialis muscle.r"]  # prüfen
+deutsch = "Oberarm-Speichenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-carpi-radialis-longus-r"
+latein = "M. extensor carpi radialis longus"
+zeile = "Extensor carpi radialis longus"
+zanatomy = ["Extensor carpi radialis longus muscle.r"]  # prüfen
+deutsch = "langer speichenseitiger Handstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-carpi-radialis-brevis-r"
+latein = "M. extensor carpi radialis brevis"
+zeile = "Extensor carpi radialis brevis"
+zanatomy = ["Extensor carpi radialis brevis muscle.r"]  # prüfen
+deutsch = "kurzer speichenseitiger Handstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-digitorum-r"
+latein = "M. extensor digitorum"
+zeile = "Extensor digitorum"
+zanatomy = ["Extensor digitorum muscle.r"]  # prüfen
+deutsch = "Fingerstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-digiti-minimi-r"
+latein = "M. extensor digiti minimi"
+zeile = "Extensor digiti minimi"
+zanatomy = ["Extensor digiti minimi muscle.r"]  # prüfen
+deutsch = "Kleinfingerstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-carpi-ulnaris-r"
+latein = "M. extensor carpi ulnaris"
+zeile = "Extensor carpi ulnaris"
+zanatomy = ["Extensor carpi ulnaris muscle.r"]  # prüfen
+deutsch = "ulnarer Handstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "supinator-r"
+latein = "M. supinator"
+zeile = "Supinator"
+zanatomy = ["Supinator muscle.r"]  # prüfen
+deutsch = "Auswärtsdreher"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "abductor-pollicis-longus-r"
+latein = "M. abductor pollicis longus"
+zeile = "Abductor pollicis longus"
+zanatomy = ["Abductor pollicis longus muscle.r"]  # prüfen
+deutsch = "langer Daumenspreizer"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-pollicis-brevis-r"
+latein = "M. extensor pollicis brevis"
+zeile = "Extensor pollicis brevis"
+zanatomy = ["Extensor pollicis brevis muscle.r"]  # prüfen
+deutsch = "kurzer Daumenstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-pollicis-longus-r"
+latein = "M. extensor pollicis longus"
+zeile = "Extensor pollicis longus"
+zanatomy = ["Extensor pollicis longus muscle.r"]  # prüfen
+deutsch = "langer Daumenstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-indicis-r"
+latein = "M. extensor indicis"
+zeile = "Extensor indicis"
+zanatomy = ["Extensor indicis muscle.r"]  # prüfen
+deutsch = "Zeigefingerstrecker"
+deutsch_quelle = "zusammenfassung"
+
+
+# ---- Handmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "abductor-pollicis-brevis-r"
+latein = "M. abductor pollicis brevis"
+zeile = "M. abductor pollicis brevis"
+zanatomy = ["Abductor pollicis brevis muscle.r"]  # prüfen
+deutsch = "kurzer Daumenspreizer"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-pollicis-brevis-r"
+latein = "M. flexor pollicis brevis"
+zeile = "M. flexor pollicis brevis"
+zanatomy = ["Superficial head of flexor pollicis brevis.r", "Deep head of flexor pollicis brevis.r"]  # prüfen
+deutsch = "kurzer Daumenbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "opponens-pollicis-r"
+latein = "M. opponens pollicis"
+zeile = "M. opponens pollicis"
+zanatomy = ["Opponens pollicis muscle.r"]  # prüfen
+deutsch = "Gegensteller des Daumens"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "adductor-pollicis-r"
+latein = "M. adductor pollicis"
+zeile = "M. adductor pollicis"
+zanatomy = ["Oblique head of adductor pollicis.r", "Transverse head of adductor pollicis.r"]  # prüfen
+deutsch = "Daumenheranzieher"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "abductor-digiti-minimi-manus-r"
+latein = "M. abductor digiti minimi manus"
+zeile = "M. abductor digiti minimi manus"
+zanatomy = ["Abductor digiti minimi of hand.r"]  # prüfen
+deutsch = "Kleinfingerspreizer"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-digiti-minimi-brevis-manus-r"
+latein = "M. flexor digiti minimi brevis manus"
+zeile = "M. flexor digiti minimi brevis manus"
+zanatomy = ["Flexor digiti minimi of hand.r"]  # prüfen
+deutsch = "kurzer Kleinfingerbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "opponens-digiti-minimi-manus-r"
+latein = "M. opponens digiti minimi manus"
+zeile = "M. opponens digiti minimi manus"
+zanatomy = ["(Opponens digiti minimi muscle of hand).r"]  # prüfen
+deutsch = "Kleinfingergegensteller"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "lumbricales-manus-r"
+latein = "Mm. lumbricales manus"
+zeile = "Mm. lumbricales manus I–IV"
+zanatomy = ["Lumbrical muscles of hand.r"]  # prüfen
+deutsch = "wurmförmige Handmuskeln"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "interossei-palmares-r"
+latein = "Mm. interossei palmares"
+zeile = "Mm. interossei palmares I–III"
+zanatomy = ["Palmar interossei muscles.r"]  # prüfen
+
+[[muskel]]
+id = "interossei-dorsales-manus-r"
+latein = "Mm. interossei dorsales manus"
+zeile = "Mm. interossei dorsales I–IV"
+zanatomy = ["Dorsal interossei muscles of hand.r"]  # prüfen
