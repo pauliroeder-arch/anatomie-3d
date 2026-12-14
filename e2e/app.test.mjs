@@ -621,7 +621,7 @@ test("localStorage wirft: App lädt, Suche funktioniert", { timeout: 90_000 }, a
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Karte auf dem Handy: unten, höchstens halbe Höhe, nur eine Karte", { timeout: 90_000 }, async (t) => {
+test("Karte auf dem Handy: Blatt über dem Dock, höchstens 46 % Höhe, nur eine Karte", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
     breite: 390,
     hoehe: 844,
@@ -632,11 +632,15 @@ test("Karte auf dem Handy: unten, höchstens halbe Höhe, nur eine Karte", { tim
   const karte = seite.locator("#karte");
   await karte.waitFor({ state: "visible", timeout: 2000 });
   await karte.getByRole("button", { name: "mehr" }).click();
+  await seite.waitForTimeout(500); // Blatt-Animation und Höhenübergang abwarten
   const box = await karte.boundingBox();
-  assert.ok(box.height <= 844 * 0.5 + 0.5, `Karte ${box.height} px hoch`);
-  assert.ok(Math.abs(box.y + box.height - 844) <= 1, "Karte liegt unten");
+  const dock = await seite.locator(".ebenen").boundingBox();
+  assert.ok(box.height <= 844 * 0.46 + 0.5, `Karte ${box.height} px hoch`);
+  assert.ok(box.y + box.height <= dock.y + 1, "Karte liegt über dem Dock, nicht darunter");
+  assert.ok(dock.y + dock.height - 844 <= 1 && 844 - (dock.y + dock.height) < 40, "Dock sitzt unten am Bildschirm");
+  assert.ok(box.y > 844 * 0.4, "Karte verdeckt das Modell nicht ganz (obere Hälfte bleibt frei)");
   const ansicht = await seite.locator("#ansicht").boundingBox();
-  assert.ok(ansicht.y + ansicht.height <= box.y + 1, "Modell liegt über der Karte");
+  assert.ok(ansicht.y <= 1 && ansicht.height >= 844 - 1, "Bühne füllt den ganzen Bildschirm, die Karte schwebt darüber");
   assert.ok(await karte.evaluate((k) => k.scrollHeight > k.clientHeight), "lange Karte scrollt in sich");
   await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
   await seite.evaluate(() => window.__atlas.waehle("tibia-r"));
