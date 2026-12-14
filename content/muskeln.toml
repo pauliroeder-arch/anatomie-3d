@@ -779,3 +779,102 @@ id = "interossei-dorsales-manus-r"
 latein = "Mm. interossei dorsales manus"
 zeile = "Mm. interossei dorsales I–IV"
 zanatomy = ["Dorsal interossei muscles of hand.r"]  # prüfen
+
+# ---- Bauchmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "rectus-abdominis-r"
+latein = "M. rectus abdominis"
+zeile = "M. rectus abdominis"
+zanatomy = ["Rectus abdominis muscle.r"]  # prüfen
+deutsch = "gerader Bauchmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "obliquus-externus-abdominis-r"
+latein = "M. obliquus externus abdominis"
+zeile = "M. obliquus externus abdominis"
+zanatomy = ["External oblique muscle.r"]  # prüfen
+deutsch = "äußerer schräger Bauchmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "obliquus-internus-abdominis-r"
+latein = "M. obliquus internus abdominis"
+zeile = "M. obliquus internus abdominis"
+zanatomy = ["Internal oblique muscle.r"]  # prüfen
+deutsch = "innerer schräger Bauchmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "transversus-abdominis-r"
+latein = "M. transversus abdominis"
+zeile = "M. transversus abdominis"
+zanatomy = ["Transversus abdominis muscle.r"]  # prüfen
+deutsch = "querverlaufender Bauchmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "quadratus-lumborum-r"
+latein = "M. quadratus lumborum"
+zeile = "M. quadratus lumborum"
+zanatomy = ["Quadratus lumborum muscle.r"]  # prüfen
+deutsch = "quadratischer Lendenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+
+# ---- Rückenmuskeln (autochthon) (Abschnitt 3b) ----
+
+[[muskel]]
+id = "iliocostalis-lumborum-r"
+latein = "M. iliocostalis lumborum"
+zeile = "M. iliocostalis lumborum"
+zanatomy = ["Iliocostalis lumborum muscle.r"]  # prüfen
+
+[[muskel]]
+id = "iliocostalis-thoracis-r"
+latein = "M. iliocostalis thoracis"
+zeile = "M. iliocostalis thoracis"
+zanatomy = ["Iliocostalis thoracis muscle.r"]  # prüfen
+
+[[muskel]]
+id = "iliocostalis-cervicis-r"
+latein = "M. iliocostalis cervicis"
+zeile = "M. iliocostalis cervicis"
+zanatomy = ["Iliocostalis cervicis muscle.r"]  # prüfen
+
+[[muskel]]
+id = "longissimus-thoracis-r"
+latein = "M. longissimus thoracis"
+zeile = "M. longissimus thoracis"
+zanatomy = ["Longissimus thoracis muscle.r"]  # prüfen
+
+[[muskel]]
+id = "longissimus-cervicis-r"
+latein = "M. longissimus cervicis"
+zeile = "M. longissimus cervicis"
+zanatomy = ["Longissimus cervicis muscle.r"]  # prüfen
+
+[[muskel]]
+id = "longissimus-capitis-r"
+latein = "M. longissimus capitis"
+zeile = "M. longissimus capitis"
+zanatomy = ["Longissimus capitis muscle.r"]  # prüfen
+
+[[muskel]]
+id = "spinalis-thoracis-r"
+latein = "M. spinalis thoracis"
+zeile = "M. spinalis thoracis"
+zanatomy = ["Spinalis thoracis muscle.r"]  # prüfen
+
+[[muskel]]
+id = "spinalis-cervicis-r"
+latein = "M. spinalis cervicis"
+zeile = "M. spinalis cervicis"
+zanatomy = ["Spinalis cervicis muscle.r"]  # prüfen
+
+[[muskel]]
+id = "multifidi-r"
+latein = "Mm. multifidi"
+zeile = "Mm. multifidi"
+zanatomy = ["Multifidus muscle.r"]  # prüfen

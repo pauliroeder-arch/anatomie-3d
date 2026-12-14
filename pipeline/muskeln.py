@@ -36,6 +36,8 @@ OBERE_GRUPPEN = (
     "Unterarmmuskeln (Flexoren)",
     "Unterarmmuskeln (Extensoren)",
     "Handmuskeln",
+    "Bauchmuskeln",
+    "Rückenmuskeln (autochthon)",
 )
 GRUPPEN = BEIN_GRUPPEN + OBERE_GRUPPEN
 _SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}

@@ -61,7 +61,7 @@ def test_deutsch_nur_mit_quelle(inhalte, zf):
 
 def test_muskelbezuege(inhalte, zf):
     p = {p.id: p for p in inhalte.punkte}
-    assert {b.muskel for b in muskelbezuege(p["spina-iliaca-anterior-superior"], zf) if b.art == "U"} == {"Tensor fasciae latae", "Sartorius"}
+    assert {b.muskel for b in muskelbezuege(p["spina-iliaca-anterior-superior"], zf) if b.art == "U"} == {"Tensor fasciae latae", "Sartorius", "M. obliquus internus abdominis", "M. transversus abdominis"}
     assert {b.muskel for b in muskelbezuege(p["tuber-ischiadicum"], zf) if b.art == "U"} == {
         "Gemellus inferior", "Quadratus femoris", "Adductor magnus",
         "Biceps femoris: Caput longum", "Semitendinosus", "Semimembranosus"}
@@ -217,7 +217,7 @@ def test_cli_haengt_die_muskeln_an(tmp_path):
     aus = tmp_path / "strukturen.json"
     assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
     muskeln = [x for x in json.loads(aus.read_text(encoding="utf-8"))["strukturen"] if x["typ"] == "muskel"]
-    assert len(muskeln) == 220 and muskeln[0]["id"] == "psoas-major-r"
+    assert len(muskeln) == 248 and muskeln[0]["id"] == "psoas-major-r"
 
 
 def test_cli_schreibt_nichts_bei_fehlerhaften_muskeln(tmp_path):
