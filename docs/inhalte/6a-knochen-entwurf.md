@@ -103,3 +103,53 @@ Quellen: [DC: Ulna](https://flexikon.doccheck.com/de/Ulna), [WP: Ulna](https://d
 - **Caput ulnae** (Ellenkopf): distaler Gelenkkopf, steht über den Discus articularis (nicht direkt) mit der Handwurzel in Kontakt.
 - **Proc. styloideus ulnae** (Griffelfortsatz der Elle): medial vom Caput, reicht weiter distal; tastbarer „Handknöchel“ an der Kleinfingerseite.
 - Klinik: Olecranonfraktur, Monteggia-Fraktur (Ulnaschaft + Luxation des Radiuskopfes), Ulnarisrinnensyndrom.
+
+## Hand
+
+Die Hand hat **27 Knochen**: 8 Handwurzelknochen, 5 Mittelhandknochen, 14 Fingerglieder (Daumen 2, Finger II–V je 3). Quellen: [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen), [WP: Mittelhandknochen](https://de.wikipedia.org/wiki/Mittelhandknochen), [WP: Fingerknochen](https://de.wikipedia.org/wiki/Fingerknochen).
+
+### Ossa carpi (Handwurzelknochen)
+
+8 kurze Knochen in **2 Reihen zu je 4**, jeweils **vom Daumen zum kleinen Finger** gelesen (WP).
+
+| Reihe | Knochen (Latein, Deutsch) |
+| --- | --- |
+| **Proximal** | **Os scaphoideum** (Kahnbein) · **Os lunatum** (Mondbein) · **Os triquetrum** (Dreiecksbein) · **Os pisiforme** (Erbsenbein) |
+| **Distal** | **Os trapezium** (großes Vieleckbein) · **Os trapezoideum** (kleines Vieleckbein) · **Os capitatum** (Kopfbein) · **Os hamatum** (Hakenbein) |
+
+**Merksätze** (stehen so in [WP: Handwurzelknochen](https://de.wikipedia.org/wiki/Handwurzelknochen)):
+
+- Proximale Reihe: „**E**in **K**ahn, der fuhr im **M**ondenschein im **D**reieck um das **E**rbsenbein.“
+- Distale Reihe: „**V**ieleck groß, **V**ieleck klein, der **K**opf der muss am **H**aken sein.“
+
+**Einzelne Knochen**
+
+- **Os scaphoideum** ([DC](https://flexikon.doccheck.com/de/Os_scaphoideum), [WP](https://de.wikipedia.org/wiki/Handwurzelknochen))
+  - Größter der proximalen Handwurzelknochen, am weitesten radial, bildet die **Hauptverbindung zum Radius**. Klinisch am wichtigsten: der **am häufigsten gebrochene** Handwurzelknochen.
+  - **Tuberculum ossis scaphoidei** (am distalen Pol): Ursprung des M. abductor pollicis brevis und des Retinaculum flexorum. Bei Radialabduktion wölbt sich der Knochen auf der Palmarseite vor.
+  - ⚠️ Das „Naviculare“ im klinischen Sprachgebrauch meint das Scaphoid, ist aber nach der Nomenklatur **nicht** das Os naviculare des Fußes.
+- **Os lunatum** ([DC](https://flexikon.doccheck.com/de/Os_lunatum)): halbmondförmig, in der Mitte der Handwurzel; Gelenk mit Radius (Art. radiocarpalis), distal mit Capitatum und Hamatum. Häufigste Erkrankung: **Lunatumnekrose** (Morbus Kienböck).
+- **Os triquetrum** ([DC](https://flexikon.doccheck.com/de/Os_triquetrum)): dreieckig, ulnar gelegen; das Os pisiforme liegt ihm an.
+- **Os pisiforme** ([DC](https://flexikon.doccheck.com/de/Os_pisiforme)): kleiner **Sesamknochen** in der **Sehne des M. flexor carpi ulnaris**, ulnar und volar vom Os triquetrum.
+- **Os trapezium** ([DC](https://flexikon.doccheck.com/de/Os_trapezium)): radial in der distalen Reihe; palmar das **Tuberculum ossis trapezii**; bildet mit dem Os metacarpi I das **Daumensattelgelenk**.
+- **Os trapezoideum** ([DC](https://flexikon.doccheck.com/de/Os_trapezoideum)): der **kleinste und unbeweglichste** Handwurzelknochen.
+- **Os capitatum** ([DC](https://flexikon.doccheck.com/de/Os_capitatum)): in der Mitte der distalen Reihe; nach DC der **größte** Handwurzelknochen (das Scaphoid ist der zweitgrößte).
+- **Os hamatum** ([DC](https://flexikon.doccheck.com/de/Os_hamatum)): pyramidenförmig, distal Gelenk mit Os metacarpi IV und V.
+  - **Hamulus ossis hamati** (Hakenfortsatz): Vorsprung auf der Palmarseite, bildet die **Eminentia carpi ulnaris**.
+
+### Ossa metacarpi (Mittelhandknochen)
+
+Quellen: [DC: Os metacarpale](https://flexikon.doccheck.com/de/Os_metacarpale), [WP: Mittelhandknochen](https://de.wikipedia.org/wiki/Mittelhandknochen)
+
+- **5 Knochen**, Os metacarpi **I–V**; Nr. I trägt den **Daumen** und ist der kürzeste, **II und III sind am längsten**.
+- Aufbau jedes Knochens: **Basis** (kubisch, Gelenk mit der distalen Handwurzelreihe), **Corpus** (dreieckiger Querschnitt, Mm. interossei setzen an), **Caput** (Köpfchen, konvex, bildet das Fingergrundgelenk; seitlich kleine Tubercula für die Kollateralbänder).
+- Die Basis von Os metacarpi III trägt einen **Proc. styloideus** (Ansatz des M. extensor carpi radialis brevis) (WP).
+- Zwischenräume: **Spatia interossea metacarpi**, gefüllt von den Mm. interossei.
+
+### Phalanges (Fingerglieder)
+
+Quelle: [WP: Fingerknochen](https://de.wikipedia.org/wiki/Fingerknochen)
+
+- **Phalanx proximalis, media, distalis** (körpernah, mittlerer, körperfern; auch Phalanx I, II, III).
+- Der **Daumen hat nur 2 Phalangen** (proximalis, distalis), Finger II–V je 3. Formel 2-3-3-3-3.
+- Aufbau: **Basis**, **Corpus**, **Caput**. Der Kopf von Phalanx proximalis und media heißt **Trochlea**. Das Endglied trägt palmar die **Tuberositas phalangis distalis** (Haltebänder der Fingerbeere).
