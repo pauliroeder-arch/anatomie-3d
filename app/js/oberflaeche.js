@@ -459,17 +459,31 @@ function baueSuchfeld(dokument, feld, liste) {
     feld.setAttribute("aria-expanded", "false");
     feld.removeAttribute("aria-activedescendant");
   };
+  const optionen = () => liste.querySelectorAll("[role=option]");
   const markiere = () => {
-    [...liste.children].forEach((option, i) => option.setAttribute("aria-selected", String(i === aktiv)));
+    const alle = [...optionen()];
+    alle.forEach((option, i) => option.setAttribute("aria-selected", String(i === aktiv)));
     if (aktiv < 0) return feld.removeAttribute("aria-activedescendant");
-    feld.setAttribute("aria-activedescendant", liste.children[aktiv].id);
-    liste.children[aktiv].scrollIntoView({ block: "nearest" });
+    feld.setAttribute("aria-activedescendant", alle[aktiv].id);
+    alle[aktiv].scrollIntoView({ block: "nearest" });
   };
   const aktualisiere = () => {
     treffer = finde(feld.value);
     aktiv = -1;
     if (!treffer.length) return schliesse();
-    liste.replaceChildren(...treffer.map((eintrag, i) => vorschlag(dokument, eintrag, i)));
+    // Treffer mit `gruppe` (etwa „Gemerkt“ in der leeren Suche) stehen unter einer Überschrift.
+    const knoten = [];
+    treffer.forEach((eintrag, i) => {
+      if (eintrag.gruppe && eintrag.gruppe !== treffer[i - 1]?.gruppe) {
+        const kopf = dokument.createElement("li");
+        kopf.className = "gruppe";
+        kopf.setAttribute("role", "presentation");
+        kopf.textContent = eintrag.gruppe;
+        knoten.push(kopf);
+      }
+      knoten.push(vorschlag(dokument, eintrag, i));
+    });
+    liste.replaceChildren(...knoten);
     liste.hidden = false;
     feld.setAttribute("aria-expanded", "true");
     markiere();
@@ -485,6 +499,8 @@ function baueSuchfeld(dokument, feld, liste) {
   };
 
   feld.addEventListener("input", aktualisiere);
+  // Fokus ohne Text: die gemerkten Strukturen anbieten.
+  feld.addEventListener("focus", () => feld.value === "" && aktualisiere());
   feld.addEventListener("keydown", (ereignis) => {
     if (ereignis.key === "ArrowDown" || ereignis.key === "ArrowUp") {
       if (liste.hidden) aktualisiere();

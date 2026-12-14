@@ -10,6 +10,7 @@ import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleVerlauf } from "./verlauf.js";
+import { erstelleMerken } from "./merken.js";
 
 const ui = baueOberflaeche(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
@@ -22,6 +23,7 @@ let suchindex = null;
 let tippZiel = null;
 let nachId = new Map();
 // Rückweg nach Sprüngen aus einer Karte: nur ein Sprung aus der Karte hängt die Auswahl an, jede andere Wahl leert ihn.
+const merken = erstelleMerken();
 const verlauf = erstelleVerlauf();
 let ausKarte = false;
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
@@ -175,7 +177,19 @@ atlas.isoliert = () =>
 /** Bildschirmposition: erster Anker eines Teils oder Punkts, sonst der Schwerpunkt des Knochens. */
 atlas.bildschirmPosition = (id) => atlas.viewer?.bildschirmPosition(atlas.struktur(id)?.anker?.[0] ?? id) ?? null;
 
-ui.verbindeSuche({ finde: (text) => (suchindex ? suche(suchindex, text) : []), waehle: (id) => atlas.waehle(id) });
+/** Leere Suche: die gemerkten Strukturen als erste Gruppe „Gemerkt“ (mit Ebene für das Symbol). */
+function gemerkteTreffer() {
+  return merken
+    .liste()
+    .map((id) => atlas.struktur(id))
+    .filter(Boolean)
+    .map(({ id, latein, deutsch = "", typ, ebene, seite }) => ({ id, latein, deutsch, typ, ...(ebene && { ebene }), ...(seite && { seite }), gruppe: "Gemerkt" }));
+}
+
+ui.verbindeSuche({
+  finde: (text) => (text.trim() === "" ? gemerkteTreffer() : suchindex ? suche(suchindex, text) : []),
+  waehle: (id) => atlas.waehle(id),
+});
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeEbenen({
@@ -213,6 +227,8 @@ function zeigeKarte(struktur, zusatz = "") {
     beiSchliessen: () => atlas.waehle(null),
     beiIsolieren: atlas.viewer ? () => (isolierung.an ? atlas.allesZeigen() : atlas.isoliere()) : undefined,
     isoliert: isolierung.an,
+    // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
+    merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
   });
 }
 
