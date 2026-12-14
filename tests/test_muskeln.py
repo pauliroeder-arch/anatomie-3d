@@ -272,15 +272,19 @@ def test_karte_biceps_und_deutsche_namen(karten):
     assert karten["diaphragma"]["deutsch"] == "Zwerchfell" and not karten["diaphragma"].get("seite")
 
 
-def test_nerv_liste_der_arm_und_rumpfmuskeln_erst_mit_den_nerveneintraegen(muskeln, zf):
-    """Die Nerv-Einträge von Arm und Rumpf kommen in 6d: Bis dahin gibt es dort keine Liste „Nerv“."""
+def test_nerv_liste_der_arm_und_rumpfmuskeln(muskeln, zf):
+    """Seit 6d gibt es die Nerv-Einträge von Arm und Rumpf: Die Muskelkarten verlinken sie; ein Nerv ohne Eintrag
+    (hier: „nur“ die Bein-Nerven) lässt die Liste leer."""
     from pipeline.muskeln import muskel_strukturen
     from pipeline.nerven import lade_nerven
 
     nerven = {n.id for n in lade_nerven(WURZEL / "content" / "nerven.toml")}
     karten = {s["id"]: s for s in muskel_strukturen(muskeln, zf, nerven)}
-    assert not [l for l in karten["deltoideus-acromialis-r"]["listen"] if l["titel"] == "Nerv"]
+    assert [l["ids"] for l in karten["deltoideus-acromialis-r"]["listen"] if l["titel"] == "Nerv"] == [["n-axillaris-r"]]
     assert [l["ids"] for l in karten["pectineus-r"]["listen"] if l["titel"] == "Nerv"] == [["n-obturatorius-r", "n-femoralis-r"]]
+    nur_bein = {n for n in nerven if not any(w in n for w in ("axillaris", "radialis", "scapul", "diaphr"))}
+    karten = {s["id"]: s for s in muskel_strukturen(muskeln, zf, nur_bein)}
+    assert not [l for l in karten["deltoideus-acromialis-r"]["listen"] if l["titel"] == "Nerv"]
     voll = {s["id"]: s for s in muskel_strukturen(muskeln, zf)}
     (liste,) = [l for l in voll["deltoideus-acromialis-l"]["listen"] if l["titel"] == "Nerv"]
     assert liste["ids"] == ["n-axillaris-l"]

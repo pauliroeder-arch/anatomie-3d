@@ -49,10 +49,10 @@ def _liste(karte, titel):
 
 
 def test_zwillinge(nerven):
-    assert len(nerven) == 34
+    assert len(nerven) == 74
     rechts = [n for n in nerven if not n.zwilling_von]
     links = [n for n in nerven if n.zwilling_von]
-    assert len(rechts) == len(links) == 17
+    assert len(rechts) == len(links) == 37
     for n in links:
         assert n.id.endswith("-l") and n.seite == "links"
         assert n.zwilling_von.endswith("-r")
@@ -268,3 +268,99 @@ def test_versorgung_arm_und_rumpf(muskeln, zf):
     assert gebiete["n-phrenicus-r"]["direkt"] == gebiete["n-phrenicus-l"]["direkt"] == ["diaphragma"]
     zwerchfell = next(m for m in muskeln if m.id == "diaphragma")
     assert muskel_nerven(zwerchfell, zf) == ["n-phrenicus-r", "n-phrenicus-l"]
+
+
+ARM_RUMPF = {  # Nerv-ID (rechts) → (Plexus, Röhre?)
+    "plexus-brachialis": ("Plexus brachialis", True), "n-dorsalis-scapulae": ("Plexus brachialis", True),
+    "n-thoracicus-longus": ("Plexus brachialis", True), "n-suprascapularis": ("Plexus brachialis", True),
+    "n-subclavius": ("Plexus brachialis", True), "n-pectorales": ("Plexus brachialis", True),
+    "n-subscapulares": ("Plexus brachialis", True), "n-thoracodorsalis": ("Plexus brachialis", True),
+    "n-axillaris": ("Plexus brachialis", True), "n-musculocutaneus": ("Plexus brachialis", True),
+    "n-radialis": ("Plexus brachialis", True), "n-medianus": ("Plexus brachialis", True),
+    "n-ulnaris": ("Plexus brachialis", True), "n-phrenicus": ("Plexus cervicalis", False),
+    "n-accessorius": ("Rumpf", True), "n-intercostales": ("Rumpf", True), "n-iliohypogastricus": ("Rumpf", True),
+    "n-ilioinguinalis": ("Rumpf", False), "n-genitofemoralis": ("Rumpf", True), "rr-dorsales": ("Rumpf", False),
+}
+OHNE_ROEHRE_HINWEIS = "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung."
+
+
+def test_arm_und_rumpf_nerven(nerven):
+    nach_id = {n.id: n for n in nerven}
+    for nerv_id, (plexus, roehre) in ARM_RUMPF.items():
+        for seite in ("r", "l"):
+            n = nach_id[f"{nerv_id}-{seite}"]
+            assert n.plexus == plexus and bool(n.zanatomy) == roehre, n.id
+            assert n.hinweis == ("" if roehre else OHNE_ROEHRE_HINWEIS), n.id
+            assert n.karte, n.id
+    assert sum(1 for n in nerven if not n.zwilling_von and n.zanatomy) == 15 + 17
+    assert nach_id["n-axillaris-l"].eltern == "plexus-brachialis-l"
+    assert nach_id["n-phrenicus-l"].eltern == ""
+    assert "Axillary nerve.l" in nach_id["n-axillaris-l"].zanatomy
+
+
+def test_versorgung_arm_und_rumpf_zaehlt(gebiete):
+    erwartet = {
+        "n-dorsalis-scapulae": 3, "n-thoracicus-longus": 1, "n-suprascapularis": 2, "n-subclavius": 1,
+        "n-pectorales": 2, "n-subscapulares": 1, "n-thoracodorsalis": 1, "n-axillaris": 6,
+        "n-musculocutaneus": 4, "n-radialis": 16, "n-medianus": 11, "n-ulnaris": 10, "n-phrenicus": 1,
+        "n-accessorius": 3, "n-intercostales": 5, "n-iliohypogastricus": 2, "n-ilioinguinalis": 2,
+        "n-genitofemoralis": 1, "rr-dorsales": 9,
+    }
+    for nerv, anzahl in erwartet.items():
+        for seite in ("r", "l"):
+            assert len(gebiete[f"{nerv}-{seite}"]["direkt"]) == anzahl, (nerv, seite)
+    assert gebiete["plexus-brachialis-r"] == {"direkt": [], "oder": []}
+    assert gebiete["n-subscapulares-r"]["oder"] == ["teres-major-r"]
+    assert gebiete["n-thoracodorsalis-l"]["oder"] == ["teres-major-l"]
+
+
+@pytest.mark.parametrize("muskel, nerv", [
+    ("deltoideus-acromialis", "n-axillaris"), ("serratus-anterior", "n-thoracicus-longus"),
+    ("supinator", "n-radialis"), ("supraspinatus", "n-suprascapularis"), ("subclavius", "n-subclavius"),
+    ("rhomboideus-major", "n-dorsalis-scapulae"), ("latissimus-dorsi", "n-thoracodorsalis"),
+    ("coracobrachialis", "n-musculocutaneus"), ("pronator-teres", "n-medianus"), ("adductor-pollicis", "n-ulnaris"),
+    ("trapezius-descendens", "n-accessorius"), ("rectus-abdominis", "n-intercostales"),
+    ("multifidi", "rr-dorsales"), ("pectoralis-major", "n-pectorales"),
+])
+def test_muskel_im_gebiet_seines_nervs(gebiete, muskel, nerv):
+    for seite in ("r", "l"):
+        assert f"{muskel}-{seite}" in gebiete[f"{nerv}-{seite}"]["direkt"]
+
+
+def test_zwerchfell_an_beiden_phrenicus(gebiete, karten, muskelkarten):
+    for seite in ("r", "l"):
+        assert gebiete[f"n-phrenicus-{seite}"]["direkt"] == ["diaphragma"]
+    (liste,) = [x for x in muskelkarten["diaphragma"]["listen"] if x["titel"] == "Nerv"]
+    assert liste["ids"] == ["n-phrenicus-r", "n-phrenicus-l"]
+    assert _liste(karten["n-phrenicus-r"], "Versorgt direkt") == ["diaphragma"]
+
+
+def test_jeder_genannte_nerv_hat_das_gebiet_in_3b(muskeln, zf, gebiete):
+    """Jeder Muskel aus 3b erscheint im Gebiet jedes Nervs, den Spalte I nennt (direkt oder „oder“)."""
+    from pipeline.muskeln import OBERE_GRUPPEN, muskelzeilen
+    from pipeline.nerven import innervation
+
+    zeilen = muskelzeilen(zf, OBERE_GRUPPEN)
+    geprueft = 0
+    for m in muskeln:
+        if m.zeile not in zeilen:
+            continue
+        direkt, oder = innervation(zeilen[m.zeile].zellen["I"])
+        for nerv_id in direkt + oder:
+            if nerv_id == "spinalnerven":  # kein eigener Eintrag
+                continue
+            seiten = ("-r", "-l") if not m.seite else ("-l",) if m.seite == "links" else ("-r",)
+            for seite in seiten:
+                gebiet = gebiete[nerv_id + seite]
+                assert m.id in gebiet["direkt"] + gebiet["oder"], (m.id, nerv_id + seite)
+                geprueft += 1
+    assert geprueft > 100
+
+
+def test_karten_ohne_roehre(karten):
+    for nerv in ("n-phrenicus", "n-ilioinguinalis", "rr-dorsales"):
+        assert karten[f"{nerv}-r"]["hinweis"] == OHNE_ROEHRE_HINWEIS
+    k = karten["n-radialis-r"]
+    assert k["hinweis"] == "" and k["region"] == "Plexus brachialis"
+    assert any(z.startswith("**Ausfall:** **obere Radialislähmung**") for z in k["kern"])
+    assert "Nervus radialis" in k["suchbegriffe"]
