@@ -21980,7 +21980,15 @@
     "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-accessorius-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22007,7 +22015,15 @@
     "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-accessorius-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22034,7 +22050,15 @@
     "**Funktion:** zieht die Scapula zur Wirbelsäule (Retraktion)",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-accessorius-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22061,7 +22085,15 @@
     "**Funktion:** zieht die Scapula zur Wirbelsäule (Retraktion)",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-accessorius-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22088,7 +22120,15 @@
     "**Funktion:** senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale)",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-accessorius-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22115,7 +22155,15 @@
     "**Funktion:** senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale)",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-accessorius-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22142,7 +22190,15 @@
     "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-dorsalis-scapulae-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22167,7 +22223,15 @@
     "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-dorsalis-scapulae-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22192,7 +22256,15 @@
     "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-dorsalis-scapulae-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22217,7 +22289,15 @@
     "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-dorsalis-scapulae-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22242,7 +22322,15 @@
     "**Funktion:** hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-dorsalis-scapulae-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22267,7 +22355,15 @@
     "**Funktion:** hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-dorsalis-scapulae-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22292,7 +22388,15 @@
     "**Funktion:** fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-thoracicus-longus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22317,7 +22421,15 @@
     "**Funktion:** fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-thoracicus-longus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22342,7 +22454,15 @@
     "**Funktion:** zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-pectorales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22367,7 +22487,15 @@
     "**Funktion:** zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-pectorales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22392,7 +22520,15 @@
     "**Funktion:** zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-subclavius-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22417,7 +22553,15 @@
     "**Funktion:** zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-subclavius-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22442,7 +22586,15 @@
     "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22469,7 +22621,15 @@
     "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22496,7 +22656,15 @@
     "**Funktion:** Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22523,7 +22691,15 @@
     "**Funktion:** Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22550,7 +22726,15 @@
     "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22577,7 +22761,15 @@
     "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22604,7 +22796,15 @@
     "**Funktion:** Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-suprascapularis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22629,7 +22829,15 @@
     "**Funktion:** Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-suprascapularis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22654,7 +22862,16 @@
     "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-suprascapularis-r",
+      "n-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22679,7 +22896,16 @@
     "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-suprascapularis-l",
+      "n-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22704,7 +22930,15 @@
     "**Funktion:** Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22729,7 +22963,15 @@
     "**Funktion:** Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22754,7 +22996,15 @@
     "**Funktion:** wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-subscapulares-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22779,7 +23029,15 @@
     "**Funktion:** wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-subscapulares-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22804,7 +23062,16 @@
     "**Funktion:** Innenrotation, Adduktion, Retroversion (Schürzengriff)",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-thoracodorsalis-r",
+      "n-subscapulares-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22829,7 +23096,16 @@
     "**Funktion:** Innenrotation, Adduktion, Retroversion (Schürzengriff)",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-thoracodorsalis-l",
+      "n-subscapulares-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22854,7 +23130,15 @@
     "**Funktion:** Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-thoracodorsalis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22879,7 +23163,15 @@
     "**Funktion:** Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-thoracodorsalis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22904,7 +23196,15 @@
     "**Funktion:** Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-pectorales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22929,7 +23229,15 @@
     "**Funktion:** Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-pectorales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22954,7 +23262,15 @@
     "**Funktion:** Innenrotation, Adduktion, Anteversion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-musculocutaneus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22979,7 +23295,15 @@
     "**Funktion:** Innenrotation, Adduktion, Anteversion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-musculocutaneus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23004,7 +23328,15 @@
     "**Funktion:** stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-musculocutaneus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23031,7 +23363,15 @@
     "**Funktion:** stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-musculocutaneus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23058,7 +23398,15 @@
     "**Funktion:** Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-musculocutaneus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23085,7 +23433,15 @@
     "**Funktion:** Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-musculocutaneus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23112,7 +23468,16 @@
     "**Funktion:** stärkster Beuger im Ellenbogen, in Pronation und Supination",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-musculocutaneus-r",
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23137,7 +23502,16 @@
     "**Funktion:** stärkster Beuger im Ellenbogen, in Pronation und Supination",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-musculocutaneus-l",
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23162,7 +23536,16 @@
     "**Funktion:** Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r",
+      "n-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23189,7 +23572,16 @@
     "**Funktion:** Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l",
+      "n-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23216,7 +23608,15 @@
     "**Funktion:** Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23243,7 +23643,15 @@
     "**Funktion:** Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23270,7 +23678,15 @@
     "**Funktion:** Extension im Ellenbogen",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23297,7 +23713,15 @@
     "**Funktion:** Extension im Ellenbogen",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23324,7 +23748,15 @@
     "**Funktion:** schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23349,7 +23781,15 @@
     "**Funktion:** schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation",
     "**Gruppe:** Oberarmmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23374,7 +23814,15 @@
     "**Funktion:** Pronation; Flexion im Ellenbogen (nachrangig)",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23399,7 +23847,15 @@
     "**Funktion:** Pronation; Flexion im Ellenbogen (nachrangig)",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23424,7 +23880,15 @@
     "**Funktion:** Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend)",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23449,7 +23913,15 @@
     "**Funktion:** Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend)",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23474,7 +23946,15 @@
     "**Funktion:** Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23499,7 +23979,15 @@
     "**Funktion:** Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23524,7 +24012,15 @@
     "**Funktion:** Palmarflexion im Handgelenk, Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23549,7 +24045,15 @@
     "**Funktion:** Palmarflexion im Handgelenk, Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23574,7 +24078,15 @@
     "**Funktion:** Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23599,7 +24111,15 @@
     "**Funktion:** Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23624,7 +24144,16 @@
     "**Funktion:** Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r",
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23649,7 +24178,16 @@
     "**Funktion:** Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l",
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23674,7 +24212,15 @@
     "**Funktion:** Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23699,7 +24245,15 @@
     "**Funktion:** Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23724,7 +24278,15 @@
     "**Funktion:** Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23749,7 +24311,15 @@
     "**Funktion:** Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23774,7 +24344,15 @@
     "**Funktion:** Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23799,7 +24377,15 @@
     "**Funktion:** Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23824,7 +24410,15 @@
     "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23849,7 +24443,15 @@
     "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23874,7 +24476,15 @@
     "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23899,7 +24509,15 @@
     "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23924,7 +24542,15 @@
     "**Funktion:** Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23949,7 +24575,15 @@
     "**Funktion:** Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23974,7 +24608,15 @@
     "**Funktion:** Streckung des Fingers V; unterstützt Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -23999,7 +24641,15 @@
     "**Funktion:** Streckung des Fingers V; unterstützt Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24024,7 +24674,15 @@
     "**Funktion:** Ulnarabduktion, Extension im Handgelenk",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24049,7 +24707,15 @@
     "**Funktion:** Ulnarabduktion, Extension im Handgelenk",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24074,7 +24740,15 @@
     "**Funktion:** Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung)",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24099,7 +24773,15 @@
     "**Funktion:** Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung)",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24124,7 +24806,15 @@
     "**Funktion:** Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24149,7 +24839,15 @@
     "**Funktion:** Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24174,7 +24872,15 @@
     "**Funktion:** Extension und Abduktion der Grundphalanx des Daumens",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24199,7 +24905,15 @@
     "**Funktion:** Extension und Abduktion der Grundphalanx des Daumens",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24224,7 +24938,15 @@
     "**Funktion:** kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk)",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24249,7 +24971,15 @@
     "**Funktion:** kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk)",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24274,7 +25004,15 @@
     "**Funktion:** Extension des Zeigefingers",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24299,7 +25037,15 @@
     "**Funktion:** Extension des Zeigefingers",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24324,7 +25070,15 @@
     "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24349,7 +25103,15 @@
     "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24374,7 +25136,16 @@
     "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r",
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24399,7 +25170,16 @@
     "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l",
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24424,7 +25204,15 @@
     "**Funktion:** Opposition des Daumens",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24449,7 +25237,15 @@
     "**Funktion:** Opposition des Daumens",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24474,7 +25270,15 @@
     "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24499,7 +25303,15 @@
     "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24524,7 +25336,15 @@
     "**Funktion:** Abduktion des Kleinfingers",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24549,7 +25369,15 @@
     "**Funktion:** Abduktion des Kleinfingers",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24574,7 +25402,15 @@
     "**Funktion:** Flexion des Kleinfingers im Grundgelenk",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24599,7 +25435,15 @@
     "**Funktion:** Flexion des Kleinfingers im Grundgelenk",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24624,7 +25468,15 @@
     "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24649,7 +25501,15 @@
     "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24674,7 +25534,16 @@
     "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-r",
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24699,7 +25568,16 @@
     "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-medianus-l",
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24724,7 +25602,15 @@
     "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "Das Modell zeigt einen der drei Mm. interossei palmares; Z-Anatomy führt sie als ein Objekt.",
    "quellen": [
     "zusammenfassung"
@@ -24749,7 +25635,15 @@
     "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "Das Modell zeigt einen der drei Mm. interossei palmares; Z-Anatomy führt sie als ein Objekt.",
    "quellen": [
     "zusammenfassung"
@@ -24774,7 +25668,15 @@
     "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24799,7 +25701,15 @@
     "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24824,7 +25734,15 @@
     "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)",
     "**Gruppe:** Bauchmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24849,7 +25767,15 @@
     "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)",
     "**Gruppe:** Bauchmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24874,7 +25800,15 @@
     "**Funktion:** einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24899,7 +25833,15 @@
     "**Funktion:** einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24924,7 +25866,17 @@
     "**Funktion:** einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-iliohypogastricus-r",
+      "n-ilioinguinalis-r",
+      "n-genitofemoralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24949,7 +25901,17 @@
     "**Funktion:** einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-iliohypogastricus-l",
+      "n-ilioinguinalis-l",
+      "n-genitofemoralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24974,7 +25936,17 @@
     "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)",
     "**Gruppe:** Bauchmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-r",
+      "n-ilioinguinalis-r",
+      "n-iliohypogastricus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -24999,7 +25971,17 @@
     "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)",
     "**Gruppe:** Bauchmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-l",
+      "n-ilioinguinalis-l",
+      "n-iliohypogastricus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25074,7 +26056,15 @@
     "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25099,7 +26089,15 @@
     "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25124,7 +26122,15 @@
     "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25149,7 +26155,15 @@
     "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25174,7 +26188,15 @@
     "**Funktion:** Extension und Seitneigung der HWS, unterstützt die Inspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25199,7 +26221,15 @@
     "**Funktion:** Extension und Seitneigung der HWS, unterstützt die Inspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25224,7 +26254,15 @@
     "**Funktion:** Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25249,7 +26287,15 @@
     "**Funktion:** Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25274,7 +26320,15 @@
     "**Funktion:** Extension und Seitneigung in HWS und BWS",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25299,7 +26353,15 @@
     "**Funktion:** Extension und Seitneigung in HWS und BWS",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25324,7 +26386,15 @@
     "**Funktion:** Extension, Rotation und Seitneigung von Kopf und HWS",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25349,7 +26419,15 @@
     "**Funktion:** Extension, Rotation und Seitneigung von Kopf und HWS",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25374,7 +26452,15 @@
     "**Funktion:** Extension der Wirbelsäule",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25399,7 +26485,15 @@
     "**Funktion:** Extension der Wirbelsäule",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25424,7 +26518,15 @@
     "**Funktion:** Extension der Wirbelsäule",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25449,7 +26551,15 @@
     "**Funktion:** Extension der Wirbelsäule",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25474,7 +26584,15 @@
     "**Funktion:** einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25499,7 +26617,15 @@
     "**Funktion:** einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "rr-dorsales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25523,7 +26649,16 @@
     "**Funktion:** wichtigster Inspirationsmuskel (Kuppel flacht ab, Thoraxvolumen nimmt zu), Bauchpresse",
     "**Gruppe:** Atemmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-phrenicus-r",
+      "n-phrenicus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25548,7 +26683,15 @@
     "**Funktion:** heben die Rippen, unterstützen die Inspiration",
     "**Gruppe:** Atemmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25573,7 +26716,15 @@
     "**Funktion:** heben die Rippen, unterstützen die Inspiration",
     "**Gruppe:** Atemmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25598,7 +26749,15 @@
     "**Funktion:** senken die Rippen, unterstützen die Exspiration",
     "**Gruppe:** Atemmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -25623,7 +26782,15 @@
     "**Funktion:** senken die Rippen, unterstützen die Exspiration",
     "**Gruppe:** Atemmuskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -35453,6 +36620,2322 @@
    ],
    "im_skript": true,
    "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "plexus-brachialis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Plexus brachialis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–Th1",
+    "**Verlauf:** Geflecht aus den **ventralen Ästen** der Spinalnerven. Die Wurzeln ziehen durch die **hintere Skalenuslücke** (Spalt zwischen M. scalenus anterior und medius) und bilden dort drei **Trunci**: **Truncus superior** (C5 + C6), **Truncus medius** (C7), **Truncus inferior** (C8 + Th1)"
+   ],
+   "mehr": [
+    "Jeder Truncus gibt einen vorderen und einen hinteren Ast ab (Divisiones anteriores und posteriores), daraus entstehen die **Fasciculi**, benannt nach ihrer Lage zur A. axillaris: **Fasciculus lateralis** (Divisiones anteriores von Truncus superior + medius), **Fasciculus medialis** (Divisio anterior des Truncus inferior), **Fasciculus posterior** (Divisiones posteriores aller drei Trunci).",
+    "Oberhalb der Clavicula liegt die **Pars supraclavicularis** (Trunci; N. dorsalis scapulae, N. subclavius, N. thoracicus longus, N. suprascapularis), unterhalb die **Pars infraclavicularis** (Fasciculi; kurze Äste zur Schulter, N. musculocutaneus, N. medianus, N. ulnaris, N. axillaris, N. radialis)."
+   ],
+   "listen": [
+    {
+     "titel": "Über N. dorsalis scapulae",
+     "ids": [
+      "rhomboideus-major-r",
+      "rhomboideus-minor-r",
+      "levator-scapulae-r"
+     ]
+    },
+    {
+     "titel": "Über N. thoracicus longus",
+     "ids": [
+      "serratus-anterior-r"
+     ]
+    },
+    {
+     "titel": "Über N. suprascapularis",
+     "ids": [
+      "supraspinatus-r",
+      "infraspinatus-r"
+     ]
+    },
+    {
+     "titel": "Über N. subclavius",
+     "ids": [
+      "subclavius-r"
+     ]
+    },
+    {
+     "titel": "Über Nn. pectorales",
+     "ids": [
+      "pectoralis-minor-r",
+      "pectoralis-major-r"
+     ]
+    },
+    {
+     "titel": "Über Nn. subscapulares",
+     "ids": [
+      "subscapularis-r"
+     ]
+    },
+    {
+     "titel": "Über N. thoracodorsalis",
+     "ids": [
+      "latissimus-dorsi-r"
+     ]
+    },
+    {
+     "titel": "Über N. axillaris",
+     "ids": [
+      "deltoideus-clavicularis-r",
+      "deltoideus-acromialis-r",
+      "deltoideus-spinalis-r",
+      "infraspinatus-r",
+      "teres-minor-r",
+      "triceps-brachii-caput-longum-r"
+     ]
+    },
+    {
+     "titel": "Über N. musculocutaneus",
+     "ids": [
+      "coracobrachialis-r",
+      "biceps-brachii-caput-longum-r",
+      "biceps-brachii-caput-breve-r",
+      "brachialis-r"
+     ]
+    },
+    {
+     "titel": "Über N. radialis",
+     "ids": [
+      "brachialis-r",
+      "triceps-brachii-caput-longum-r",
+      "triceps-brachii-caput-laterale-r",
+      "triceps-brachii-caput-mediale-r",
+      "anconeus-r",
+      "brachioradialis-r",
+      "extensor-carpi-radialis-longus-r",
+      "extensor-carpi-radialis-brevis-r",
+      "extensor-digitorum-r",
+      "extensor-digiti-minimi-r",
+      "extensor-carpi-ulnaris-r",
+      "supinator-r",
+      "abductor-pollicis-longus-r",
+      "extensor-pollicis-brevis-r",
+      "extensor-pollicis-longus-r",
+      "extensor-indicis-r"
+     ]
+    },
+    {
+     "titel": "Über N. medianus",
+     "ids": [
+      "pronator-teres-r",
+      "flexor-carpi-radialis-r",
+      "palmaris-longus-r",
+      "flexor-digitorum-superficialis-r",
+      "flexor-digitorum-profundus-r",
+      "flexor-pollicis-longus-r",
+      "pronator-quadratus-r",
+      "abductor-pollicis-brevis-r",
+      "flexor-pollicis-brevis-r",
+      "opponens-pollicis-r",
+      "lumbricales-manus-r"
+     ]
+    },
+    {
+     "titel": "Über N. ulnaris",
+     "ids": [
+      "flexor-carpi-ulnaris-r",
+      "flexor-digitorum-profundus-r",
+      "flexor-pollicis-brevis-r",
+      "adductor-pollicis-r",
+      "abductor-digiti-minimi-manus-r",
+      "flexor-digiti-minimi-brevis-manus-r",
+      "opponens-digiti-minimi-manus-r",
+      "lumbricales-manus-r",
+      "interossei-palmares-r",
+      "interossei-dorsales-manus-r"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-dorsalis-scapulae-r",
+      "n-thoracicus-longus-r",
+      "n-suprascapularis-r",
+      "n-subclavius-r",
+      "n-pectorales-r",
+      "n-subscapulares-r",
+      "n-thoracodorsalis-r",
+      "n-axillaris-r",
+      "n-musculocutaneus-r",
+      "n-radialis-r",
+      "n-medianus-r",
+      "n-ulnaris-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [
+    "rhomboideus-major-r",
+    "rhomboideus-minor-r",
+    "levator-scapulae-r",
+    "serratus-anterior-r",
+    "supraspinatus-r",
+    "infraspinatus-r",
+    "subclavius-r",
+    "pectoralis-minor-r",
+    "pectoralis-major-r",
+    "subscapularis-r",
+    "latissimus-dorsi-r",
+    "deltoideus-clavicularis-r",
+    "deltoideus-acromialis-r",
+    "deltoideus-spinalis-r",
+    "teres-minor-r",
+    "triceps-brachii-caput-longum-r",
+    "coracobrachialis-r",
+    "biceps-brachii-caput-longum-r",
+    "biceps-brachii-caput-breve-r",
+    "brachialis-r",
+    "triceps-brachii-caput-laterale-r",
+    "triceps-brachii-caput-mediale-r",
+    "anconeus-r",
+    "brachioradialis-r",
+    "extensor-carpi-radialis-longus-r",
+    "extensor-carpi-radialis-brevis-r",
+    "extensor-digitorum-r",
+    "extensor-digiti-minimi-r",
+    "extensor-carpi-ulnaris-r",
+    "supinator-r",
+    "abductor-pollicis-longus-r",
+    "extensor-pollicis-brevis-r",
+    "extensor-pollicis-longus-r",
+    "extensor-indicis-r",
+    "pronator-teres-r",
+    "flexor-carpi-radialis-r",
+    "palmaris-longus-r",
+    "flexor-digitorum-superficialis-r",
+    "flexor-digitorum-profundus-r",
+    "flexor-pollicis-longus-r",
+    "pronator-quadratus-r",
+    "abductor-pollicis-brevis-r",
+    "flexor-pollicis-brevis-r",
+    "opponens-pollicis-r",
+    "lumbricales-manus-r",
+    "flexor-carpi-ulnaris-r",
+    "adductor-pollicis-r",
+    "abductor-digiti-minimi-manus-r",
+    "flexor-digiti-minimi-brevis-manus-r",
+    "opponens-digiti-minimi-manus-r",
+    "interossei-palmares-r",
+    "interossei-dorsales-manus-r",
+    "teres-major-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "plexus-brachialis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Plexus brachialis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–Th1",
+    "**Verlauf:** Geflecht aus den **ventralen Ästen** der Spinalnerven. Die Wurzeln ziehen durch die **hintere Skalenuslücke** (Spalt zwischen M. scalenus anterior und medius) und bilden dort drei **Trunci**: **Truncus superior** (C5 + C6), **Truncus medius** (C7), **Truncus inferior** (C8 + Th1)"
+   ],
+   "mehr": [
+    "Jeder Truncus gibt einen vorderen und einen hinteren Ast ab (Divisiones anteriores und posteriores), daraus entstehen die **Fasciculi**, benannt nach ihrer Lage zur A. axillaris: **Fasciculus lateralis** (Divisiones anteriores von Truncus superior + medius), **Fasciculus medialis** (Divisio anterior des Truncus inferior), **Fasciculus posterior** (Divisiones posteriores aller drei Trunci).",
+    "Oberhalb der Clavicula liegt die **Pars supraclavicularis** (Trunci; N. dorsalis scapulae, N. subclavius, N. thoracicus longus, N. suprascapularis), unterhalb die **Pars infraclavicularis** (Fasciculi; kurze Äste zur Schulter, N. musculocutaneus, N. medianus, N. ulnaris, N. axillaris, N. radialis)."
+   ],
+   "listen": [
+    {
+     "titel": "Über N. dorsalis scapulae",
+     "ids": [
+      "rhomboideus-major-l",
+      "rhomboideus-minor-l",
+      "levator-scapulae-l"
+     ]
+    },
+    {
+     "titel": "Über N. thoracicus longus",
+     "ids": [
+      "serratus-anterior-l"
+     ]
+    },
+    {
+     "titel": "Über N. suprascapularis",
+     "ids": [
+      "supraspinatus-l",
+      "infraspinatus-l"
+     ]
+    },
+    {
+     "titel": "Über N. subclavius",
+     "ids": [
+      "subclavius-l"
+     ]
+    },
+    {
+     "titel": "Über Nn. pectorales",
+     "ids": [
+      "pectoralis-minor-l",
+      "pectoralis-major-l"
+     ]
+    },
+    {
+     "titel": "Über Nn. subscapulares",
+     "ids": [
+      "subscapularis-l"
+     ]
+    },
+    {
+     "titel": "Über N. thoracodorsalis",
+     "ids": [
+      "latissimus-dorsi-l"
+     ]
+    },
+    {
+     "titel": "Über N. axillaris",
+     "ids": [
+      "deltoideus-clavicularis-l",
+      "deltoideus-acromialis-l",
+      "deltoideus-spinalis-l",
+      "infraspinatus-l",
+      "teres-minor-l",
+      "triceps-brachii-caput-longum-l"
+     ]
+    },
+    {
+     "titel": "Über N. musculocutaneus",
+     "ids": [
+      "coracobrachialis-l",
+      "biceps-brachii-caput-longum-l",
+      "biceps-brachii-caput-breve-l",
+      "brachialis-l"
+     ]
+    },
+    {
+     "titel": "Über N. radialis",
+     "ids": [
+      "brachialis-l",
+      "triceps-brachii-caput-longum-l",
+      "triceps-brachii-caput-laterale-l",
+      "triceps-brachii-caput-mediale-l",
+      "anconeus-l",
+      "brachioradialis-l",
+      "extensor-carpi-radialis-longus-l",
+      "extensor-carpi-radialis-brevis-l",
+      "extensor-digitorum-l",
+      "extensor-digiti-minimi-l",
+      "extensor-carpi-ulnaris-l",
+      "supinator-l",
+      "abductor-pollicis-longus-l",
+      "extensor-pollicis-brevis-l",
+      "extensor-pollicis-longus-l",
+      "extensor-indicis-l"
+     ]
+    },
+    {
+     "titel": "Über N. medianus",
+     "ids": [
+      "pronator-teres-l",
+      "flexor-carpi-radialis-l",
+      "palmaris-longus-l",
+      "flexor-digitorum-superficialis-l",
+      "flexor-digitorum-profundus-l",
+      "flexor-pollicis-longus-l",
+      "pronator-quadratus-l",
+      "abductor-pollicis-brevis-l",
+      "flexor-pollicis-brevis-l",
+      "opponens-pollicis-l",
+      "lumbricales-manus-l"
+     ]
+    },
+    {
+     "titel": "Über N. ulnaris",
+     "ids": [
+      "flexor-carpi-ulnaris-l",
+      "flexor-digitorum-profundus-l",
+      "flexor-pollicis-brevis-l",
+      "adductor-pollicis-l",
+      "abductor-digiti-minimi-manus-l",
+      "flexor-digiti-minimi-brevis-manus-l",
+      "opponens-digiti-minimi-manus-l",
+      "lumbricales-manus-l",
+      "interossei-palmares-l",
+      "interossei-dorsales-manus-l"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-dorsalis-scapulae-l",
+      "n-thoracicus-longus-l",
+      "n-suprascapularis-l",
+      "n-subclavius-l",
+      "n-pectorales-l",
+      "n-subscapulares-l",
+      "n-thoracodorsalis-l",
+      "n-axillaris-l",
+      "n-musculocutaneus-l",
+      "n-radialis-l",
+      "n-medianus-l",
+      "n-ulnaris-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "gebiet": [],
+   "gebiet_schwach": [
+    "rhomboideus-major-l",
+    "rhomboideus-minor-l",
+    "levator-scapulae-l",
+    "serratus-anterior-l",
+    "supraspinatus-l",
+    "infraspinatus-l",
+    "subclavius-l",
+    "pectoralis-minor-l",
+    "pectoralis-major-l",
+    "subscapularis-l",
+    "latissimus-dorsi-l",
+    "deltoideus-clavicularis-l",
+    "deltoideus-acromialis-l",
+    "deltoideus-spinalis-l",
+    "teres-minor-l",
+    "triceps-brachii-caput-longum-l",
+    "coracobrachialis-l",
+    "biceps-brachii-caput-longum-l",
+    "biceps-brachii-caput-breve-l",
+    "brachialis-l",
+    "triceps-brachii-caput-laterale-l",
+    "triceps-brachii-caput-mediale-l",
+    "anconeus-l",
+    "brachioradialis-l",
+    "extensor-carpi-radialis-longus-l",
+    "extensor-carpi-radialis-brevis-l",
+    "extensor-digitorum-l",
+    "extensor-digiti-minimi-l",
+    "extensor-carpi-ulnaris-l",
+    "supinator-l",
+    "abductor-pollicis-longus-l",
+    "extensor-pollicis-brevis-l",
+    "extensor-pollicis-longus-l",
+    "extensor-indicis-l",
+    "pronator-teres-l",
+    "flexor-carpi-radialis-l",
+    "palmaris-longus-l",
+    "flexor-digitorum-superficialis-l",
+    "flexor-digitorum-profundus-l",
+    "flexor-pollicis-longus-l",
+    "pronator-quadratus-l",
+    "abductor-pollicis-brevis-l",
+    "flexor-pollicis-brevis-l",
+    "opponens-pollicis-l",
+    "lumbricales-manus-l",
+    "flexor-carpi-ulnaris-l",
+    "adductor-pollicis-l",
+    "abductor-digiti-minimi-manus-l",
+    "flexor-digiti-minimi-brevis-manus-l",
+    "opponens-digiti-minimi-manus-l",
+    "interossei-palmares-l",
+    "interossei-dorsales-manus-l",
+    "teres-major-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-dorsalis-scapulae-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. dorsalis scapulae",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C4–C5, WP; DC: überwiegend C5, gelegentlich C4 und C6",
+    "**Verlauf:** durchbohrt den **M. scalenus medius** (DC: auch „überquert“ ihn) und zieht unter bzw. durch den M. levator scapulae zum medialen Schulterblattrand",
+    "**Ausfall:** **Scapula alata** (DC), Atrophie der Mm. rhomboidei; die Atrophie des Levator scapulae wird vom Trapezius kaschiert (DC)."
+   ],
+   "mehr": [
+    "Rein motorisch."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "rhomboideus-major-r",
+      "rhomboideus-minor-r",
+      "levator-scapulae-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "dorsalis scapulae",
+    "Nervus dorsalis scapulae"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "rhomboideus-major-r",
+    "rhomboideus-minor-r",
+    "levator-scapulae-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-dorsalis-scapulae-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. dorsalis scapulae",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C4–C5, WP; DC: überwiegend C5, gelegentlich C4 und C6",
+    "**Verlauf:** durchbohrt den **M. scalenus medius** (DC: auch „überquert“ ihn) und zieht unter bzw. durch den M. levator scapulae zum medialen Schulterblattrand",
+    "**Ausfall:** **Scapula alata** (DC), Atrophie der Mm. rhomboidei; die Atrophie des Levator scapulae wird vom Trapezius kaschiert (DC)."
+   ],
+   "mehr": [
+    "Rein motorisch."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "rhomboideus-major-l",
+      "rhomboideus-minor-l",
+      "levator-scapulae-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "dorsalis scapulae",
+    "Nervus dorsalis scapulae"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "rhomboideus-major-l",
+    "rhomboideus-minor-l",
+    "levator-scapulae-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-thoracicus-longus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. thoracicus longus",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–C7; WP: in etwa 8 % auch C8, in 8 % nur C5–C6",
+    "**Verlauf:** Die Anteile aus C5/C6 durchbohren den **M. scalenus medius**, die aus C7 (ggf. C8) ziehen zwischen M. scalenus medius und minimus (WP).",
+    "**Verlauf:** Dann **über die 1. Rippe** (DC) bzw. zwischen Clavicula und 1. Rippe (WP) und auf dem M. serratus anterior nach kaudal",
+    "**Ausfall:** **Scapula alata**, das Schulterblatt steht mit dem Innenrand vom Brustkorb ab, Anheben und Abspreizen des Arms über 90° (DC) bzw. Vorwärtsverlagerung/Liegestütz (WP) sind schwach."
+   ],
+   "mehr": [
+    "rein motorisch (DC)",
+    "**Ursachen:** Lasten (Rucksack), Schlag auf die Schulter, Achsel-OP, Krücken (WP)"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "serratus-anterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "thoracicus longus",
+    "Nervus thoracicus longus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "serratus-anterior-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-thoracicus-longus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. thoracicus longus",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–C7; WP: in etwa 8 % auch C8, in 8 % nur C5–C6",
+    "**Verlauf:** Die Anteile aus C5/C6 durchbohren den **M. scalenus medius**, die aus C7 (ggf. C8) ziehen zwischen M. scalenus medius und minimus (WP).",
+    "**Verlauf:** Dann **über die 1. Rippe** (DC) bzw. zwischen Clavicula und 1. Rippe (WP) und auf dem M. serratus anterior nach kaudal",
+    "**Ausfall:** **Scapula alata**, das Schulterblatt steht mit dem Innenrand vom Brustkorb ab, Anheben und Abspreizen des Arms über 90° (DC) bzw. Vorwärtsverlagerung/Liegestütz (WP) sind schwach."
+   ],
+   "mehr": [
+    "rein motorisch (DC)",
+    "**Ursachen:** Lasten (Rucksack), Schlag auf die Schulter, Achsel-OP, Krücken (WP)"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "serratus-anterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "thoracicus longus",
+    "Nervus thoracicus longus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "serratus-anterior-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-suprascapularis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. suprascapularis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–C6; DC: in der Nervenseite mit Anteilen aus C4, in der Plexusseite C4–C6",
+    "**Verlauf:** verläuft unter M. trapezius und M. omohyoideus nach lateral und **unter dem Lig. transversum scapulae superius durch die Incisura scapulae** (die A. suprascapularis zieht darüber)",
+    "**Verlauf:** Weiter unter dem Lig. transversum scapulae inferius durch die **Incisura spinoglenoidalis** in die Fossa infraspinata",
+    "**Ausfall bzw. Engstelle:** **Incisura-scapulae-Syndrom** (DC, WP); WP: Ausfall der Rotatorenmanschette, erhöhte Luxationsgefahr des Humeruskopfes."
+   ],
+   "mehr": [
+    "gemischt (DC), entspringt dem Truncus superior",
+    "Dazu Äste zur hinteren und oberen Schultergelenkkapsel."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "supraspinatus-r",
+      "infraspinatus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "suprascapularis",
+    "Nervus suprascapularis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "supraspinatus-r",
+    "infraspinatus-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-suprascapularis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. suprascapularis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–C6; DC: in der Nervenseite mit Anteilen aus C4, in der Plexusseite C4–C6",
+    "**Verlauf:** verläuft unter M. trapezius und M. omohyoideus nach lateral und **unter dem Lig. transversum scapulae superius durch die Incisura scapulae** (die A. suprascapularis zieht darüber)",
+    "**Verlauf:** Weiter unter dem Lig. transversum scapulae inferius durch die **Incisura spinoglenoidalis** in die Fossa infraspinata",
+    "**Ausfall bzw. Engstelle:** **Incisura-scapulae-Syndrom** (DC, WP); WP: Ausfall der Rotatorenmanschette, erhöhte Luxationsgefahr des Humeruskopfes."
+   ],
+   "mehr": [
+    "gemischt (DC), entspringt dem Truncus superior",
+    "Dazu Äste zur hinteren und oberen Schultergelenkkapsel."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "supraspinatus-l",
+      "infraspinatus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "suprascapularis",
+    "Nervus suprascapularis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "supraspinatus-l",
+    "infraspinatus-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-subclavius-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. subclavius",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–C6",
+    "**Verlauf:** zieht mit dem Plexus durch die **Skalenuslücke** und ventral der A. subclavia"
+   ],
+   "mehr": [
+    "zarter Nerv",
+    "Gibt Fasern an den N. phrenicus ab („Nebenphrenikus“, DC; WP: zarter Verbindungsast)."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "subclavius-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "subclavius",
+    "Nervus subclavius"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "subclavius-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-subclavius-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. subclavius",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–C6",
+    "**Verlauf:** zieht mit dem Plexus durch die **Skalenuslücke** und ventral der A. subclavia"
+   ],
+   "mehr": [
+    "zarter Nerv",
+    "Gibt Fasern an den N. phrenicus ab („Nebenphrenikus“, DC; WP: zarter Verbindungsast)."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "subclavius-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "subclavius",
+    "Nervus subclavius"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "subclavius-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-pectorales-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Nn. pectorales",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** **N. pectoralis lateralis (C5–C7)** aus Truncus superior bzw. Fasciculus lateralis, **N. pectoralis medialis (C8–Th1)** aus Truncus inferior bzw. Fasciculus medialis (DC)",
+    "**Verlauf:** Der laterale überkreuzt im **Trigonum deltoideopectorale** die A. + V. axillaris, beide **durchbohren die Fascia clavipectoralis und den Pectoralis minor** (DC)."
+   ],
+   "mehr": [
+    "(WP: beide Nerven C5–Th1.)"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "pectoralis-minor-r",
+      "pectoralis-major-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "N. pectoralis lateralis",
+    "N. pectoralis medialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "pectoralis-minor-r",
+    "pectoralis-major-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-pectorales-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Nn. pectorales",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** **N. pectoralis lateralis (C5–C7)** aus Truncus superior bzw. Fasciculus lateralis, **N. pectoralis medialis (C8–Th1)** aus Truncus inferior bzw. Fasciculus medialis (DC)",
+    "**Verlauf:** Der laterale überkreuzt im **Trigonum deltoideopectorale** die A. + V. axillaris, beide **durchbohren die Fascia clavipectoralis und den Pectoralis minor** (DC)."
+   ],
+   "mehr": [
+    "(WP: beide Nerven C5–Th1.)"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "pectoralis-minor-l",
+      "pectoralis-major-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "N. pectoralis lateralis",
+    "N. pectoralis medialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "pectoralis-minor-l",
+    "pectoralis-major-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-subscapulares-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Nn. subscapulares",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–C6, bisweilen C7",
+    "**Verlauf:** kurze motorische Äste kurz vor der Fasciculus-Bildung bzw. aus dem Fasciculus posterior (DC)"
+   ],
+   "mehr": [
+    "Der obere, kürzere Ast zieht in den oberen Teil des **Subscapularis**, der untere, längere Ast zum **Teres major**; DC-Funktion: **Subscapularis**, gelegentlich **Teres major**."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "subscapularis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Versorgt (oder)",
+     "ids": [
+      "teres-major-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "gebiet": [
+    "subscapularis-r"
+   ],
+   "gebiet_schwach": [
+    "teres-major-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-subscapulares-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Nn. subscapulares",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–C6, bisweilen C7",
+    "**Verlauf:** kurze motorische Äste kurz vor der Fasciculus-Bildung bzw. aus dem Fasciculus posterior (DC)"
+   ],
+   "mehr": [
+    "Der obere, kürzere Ast zieht in den oberen Teil des **Subscapularis**, der untere, längere Ast zum **Teres major**; DC-Funktion: **Subscapularis**, gelegentlich **Teres major**."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "subscapularis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Versorgt (oder)",
+     "ids": [
+      "teres-major-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true,
+   "gebiet": [
+    "subscapularis-l"
+   ],
+   "gebiet_schwach": [
+    "teres-major-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-thoracodorsalis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. thoracodorsalis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C6–C8; DC: C6–C7, bisweilen C8",
+    "**Verlauf:** aus dem Fasciculus posterior **zwischen den Abgängen der oberen und unteren Nn. subscapulares** (WP)",
+    "**Verlauf:** Läuft mit A. subscapularis an der Hinterwand der Axilla, gibt Äste an den Teres major ab und zieht mit A. + V. thoracodorsalis an der Innenseite des Latissimus bis zu dessen Unterrand",
+    "**Ausfall:** der Arm kann in Retroversion nicht mehr adduziert werden (DC); wegen der geringen Einschränkung wird der Nerv als Spender- und Anschlussnerv genutzt."
+   ],
+   "mehr": [
+    "rein motorisch"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "latissimus-dorsi-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Versorgt (oder)",
+     "ids": [
+      "teres-major-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "thoracodorsalis",
+    "Nervus thoracodorsalis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "latissimus-dorsi-r"
+   ],
+   "gebiet_schwach": [
+    "teres-major-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-thoracodorsalis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. thoracodorsalis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C6–C8; DC: C6–C7, bisweilen C8",
+    "**Verlauf:** aus dem Fasciculus posterior **zwischen den Abgängen der oberen und unteren Nn. subscapulares** (WP)",
+    "**Verlauf:** Läuft mit A. subscapularis an der Hinterwand der Axilla, gibt Äste an den Teres major ab und zieht mit A. + V. thoracodorsalis an der Innenseite des Latissimus bis zu dessen Unterrand",
+    "**Ausfall:** der Arm kann in Retroversion nicht mehr adduziert werden (DC); wegen der geringen Einschränkung wird der Nerv als Spender- und Anschlussnerv genutzt."
+   ],
+   "mehr": [
+    "rein motorisch"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "latissimus-dorsi-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Versorgt (oder)",
+     "ids": [
+      "teres-major-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "thoracodorsalis",
+    "Nervus thoracodorsalis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "latissimus-dorsi-l"
+   ],
+   "gebiet_schwach": [
+    "teres-major-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-axillaris-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. axillaris",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–C6",
+    "**Verlauf:** aus dem **Fasciculus posterior** (DC, WP)",
+    "**Verlauf:** Läuft mit A. + V. circumflexa humeri posterior um das **Collum chirurgicum** des Humerus (nahe der Gelenkkapsel) und tritt durch die **laterale Achsellücke** (DC: seitlich vom Humerus und langen Trizepskopf eingefasst, der Nerv überquert den Teres major; WP: zwischen Humerus und langem Trizepskopf, oberhalb des Teres major) unter den Deltoideus",
+    "**Haut:** Sensibler Endast **N. cutaneus brachii lateralis superior**: durchbohrt vor der Achsellücke die Faszie → Haut der seitlichen Schulter."
+   ],
+   "mehr": [
+    "**Gefährdung:** Das Collum chirurgicum bricht besonders häufig, der Nerv ist bei Oberarmbrüchen gefährdet (Bruchstücke, Kallus), bei Schulterluxation kann er überdehnt werden.",
+    "Ein Lähmungsbild nennt keine der beiden Quellen.",
+    "gemischt"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "deltoideus-clavicularis-r",
+      "deltoideus-acromialis-r",
+      "deltoideus-spinalis-r",
+      "infraspinatus-r",
+      "teres-minor-r",
+      "triceps-brachii-caput-longum-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "axillaris",
+    "Nervus axillaris"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "deltoideus-clavicularis-r",
+    "deltoideus-acromialis-r",
+    "deltoideus-spinalis-r",
+    "infraspinatus-r",
+    "teres-minor-r",
+    "triceps-brachii-caput-longum-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-axillaris-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. axillaris",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–C6",
+    "**Verlauf:** aus dem **Fasciculus posterior** (DC, WP)",
+    "**Verlauf:** Läuft mit A. + V. circumflexa humeri posterior um das **Collum chirurgicum** des Humerus (nahe der Gelenkkapsel) und tritt durch die **laterale Achsellücke** (DC: seitlich vom Humerus und langen Trizepskopf eingefasst, der Nerv überquert den Teres major; WP: zwischen Humerus und langem Trizepskopf, oberhalb des Teres major) unter den Deltoideus",
+    "**Haut:** Sensibler Endast **N. cutaneus brachii lateralis superior**: durchbohrt vor der Achsellücke die Faszie → Haut der seitlichen Schulter."
+   ],
+   "mehr": [
+    "**Gefährdung:** Das Collum chirurgicum bricht besonders häufig, der Nerv ist bei Oberarmbrüchen gefährdet (Bruchstücke, Kallus), bei Schulterluxation kann er überdehnt werden.",
+    "Ein Lähmungsbild nennt keine der beiden Quellen.",
+    "gemischt"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "deltoideus-clavicularis-l",
+      "deltoideus-acromialis-l",
+      "deltoideus-spinalis-l",
+      "infraspinatus-l",
+      "teres-minor-l",
+      "triceps-brachii-caput-longum-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "axillaris",
+    "Nervus axillaris"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "deltoideus-clavicularis-l",
+    "deltoideus-acromialis-l",
+    "deltoideus-spinalis-l",
+    "infraspinatus-l",
+    "teres-minor-l",
+    "triceps-brachii-caput-longum-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-musculocutaneus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. musculocutaneus",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–C7",
+    "**Verlauf:** aus dem **Fasciculus lateralis** (DC, WP)",
+    "**Verlauf:** **durchbohrt den M. coracobrachialis** und zieht schräg zwischen **M. biceps brachii und M. brachialis** von medial nach lateral",
+    "**Verlauf:** Oberhalb des Ellenbogens **durchstößt er lateral der Bizepssehne die oberflächliche Faszie** und ist als **N. cutaneus antebrachii lateralis** der Hautast",
+    "**Haut:** radiale (laterale) Seite des Unterarms",
+    "**Ausfall:** Beugung im Ellenbogengelenk fällt aus; je nach Höhe der Läsion auch der Coracobrachialis (schwache Anteversion), mögliche Beeinträchtigung der Supination, Sensibilitätsausfall im Hautgebiet"
+   ],
+   "mehr": [
+    "gemischt",
+    "**Klinik:** Bizepssehnenreflex (C6)"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "coracobrachialis-r",
+      "biceps-brachii-caput-longum-r",
+      "biceps-brachii-caput-breve-r",
+      "brachialis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "musculocutaneus",
+    "Nervus musculocutaneus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "coracobrachialis-r",
+    "biceps-brachii-caput-longum-r",
+    "biceps-brachii-caput-breve-r",
+    "brachialis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-musculocutaneus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. musculocutaneus",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–C7",
+    "**Verlauf:** aus dem **Fasciculus lateralis** (DC, WP)",
+    "**Verlauf:** **durchbohrt den M. coracobrachialis** und zieht schräg zwischen **M. biceps brachii und M. brachialis** von medial nach lateral",
+    "**Verlauf:** Oberhalb des Ellenbogens **durchstößt er lateral der Bizepssehne die oberflächliche Faszie** und ist als **N. cutaneus antebrachii lateralis** der Hautast",
+    "**Haut:** radiale (laterale) Seite des Unterarms",
+    "**Ausfall:** Beugung im Ellenbogengelenk fällt aus; je nach Höhe der Läsion auch der Coracobrachialis (schwache Anteversion), mögliche Beeinträchtigung der Supination, Sensibilitätsausfall im Hautgebiet"
+   ],
+   "mehr": [
+    "gemischt",
+    "**Klinik:** Bizepssehnenreflex (C6)"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "coracobrachialis-l",
+      "biceps-brachii-caput-longum-l",
+      "biceps-brachii-caput-breve-l",
+      "brachialis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "musculocutaneus",
+    "Nervus musculocutaneus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "coracobrachialis-l",
+    "biceps-brachii-caput-longum-l",
+    "biceps-brachii-caput-breve-l",
+    "brachialis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-radialis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. radialis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–C8 bzw. Th1, DC; C5–Th1, WP",
+    "**Verlauf:** aus dem **Fasciculus posterior** (DC, WP)",
+    "**Verlauf:** Zieht mit der **A. profunda brachii** durch den **Trizepsschlitz** (DC) in den **Canalis/Sulcus nervi radialis** um die Rückseite des Humerus; WP: in der Mitte des Oberarms zwischen Caput laterale und mediale des Triceps, **direkt dem Knochen aufliegend**.",
+    "**Verlauf:** Durchstößt das **Septum intermusculare brachii laterale** (DC: ca. 10 cm proximal des Epicondylus lateralis), zieht mit der A. collateralis radialis im Sulcus bicipitalis lateralis durch den **Radialistunnel** zur Fossa cubitalis",
+    "**Ausfall:** **obere Radialislähmung** (z. B. nach Humerusfraktur; WP: meist am Oberarm, wo der Nerv am Knochen anliegt): Ausfall der gesamten Streckmuskulatur von Arm und Hand, die Hand hängt schlaff im Handgelenk (**Fallhand**, WP auch „Kusshand“; Finger und Handgelenk gebeugt durch den relativ höheren Tonus der intakten Beuger)",
+    "**Engstelle:** **Untere Radialislähmung** durch Kompression in der **Supinatorloge** (Supinatortunnel-Syndrom, DC)."
+   ],
+   "mehr": [
+    "**R. profundus:** (motorisch): **durchbohrt den M. supinator** (Supinatorloge), windet sich um den Radius in die Extensorenloge. Der tiefe Endast ist der **N. interosseus posterior** auf der Membrana interossea",
+    "**R. superficialis:** (sensibel): am Brachioradialis entlang zur A. radialis, **unterkreuzt im distalen Drittel des Unterarms die Brachioradialis-Sehne** und gelangt auf die Streckseite",
+    "**Haut:** N. cutaneus brachii lateralis inferior (seitlich-unterer Oberarm), N. cutaneus brachii dorsalis (Rückseite des Oberarms), N. cutaneus antebrachii dorsalis/posterior (Streckseite des Unterarms; geht im Sulcus nervi radialis ab, DC), Handrücken über den R. superficialis: Rückseite der radialen 2½ Finger",
+    "Verletzung des R. superficialis: **Wartenberg-Syndrom** (DC).",
+    "gemischt"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "brachialis-r",
+      "triceps-brachii-caput-longum-r",
+      "triceps-brachii-caput-laterale-r",
+      "triceps-brachii-caput-mediale-r",
+      "anconeus-r",
+      "brachioradialis-r",
+      "extensor-carpi-radialis-longus-r",
+      "extensor-carpi-radialis-brevis-r",
+      "extensor-digitorum-r",
+      "extensor-digiti-minimi-r",
+      "extensor-carpi-ulnaris-r",
+      "supinator-r",
+      "abductor-pollicis-longus-r",
+      "extensor-pollicis-brevis-r",
+      "extensor-pollicis-longus-r",
+      "extensor-indicis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "radialis",
+    "Nervus radialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "brachialis-r",
+    "triceps-brachii-caput-longum-r",
+    "triceps-brachii-caput-laterale-r",
+    "triceps-brachii-caput-mediale-r",
+    "anconeus-r",
+    "brachioradialis-r",
+    "extensor-carpi-radialis-longus-r",
+    "extensor-carpi-radialis-brevis-r",
+    "extensor-digitorum-r",
+    "extensor-digiti-minimi-r",
+    "extensor-carpi-ulnaris-r",
+    "supinator-r",
+    "abductor-pollicis-longus-r",
+    "extensor-pollicis-brevis-r",
+    "extensor-pollicis-longus-r",
+    "extensor-indicis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-radialis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. radialis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–C8 bzw. Th1, DC; C5–Th1, WP",
+    "**Verlauf:** aus dem **Fasciculus posterior** (DC, WP)",
+    "**Verlauf:** Zieht mit der **A. profunda brachii** durch den **Trizepsschlitz** (DC) in den **Canalis/Sulcus nervi radialis** um die Rückseite des Humerus; WP: in der Mitte des Oberarms zwischen Caput laterale und mediale des Triceps, **direkt dem Knochen aufliegend**.",
+    "**Verlauf:** Durchstößt das **Septum intermusculare brachii laterale** (DC: ca. 10 cm proximal des Epicondylus lateralis), zieht mit der A. collateralis radialis im Sulcus bicipitalis lateralis durch den **Radialistunnel** zur Fossa cubitalis",
+    "**Ausfall:** **obere Radialislähmung** (z. B. nach Humerusfraktur; WP: meist am Oberarm, wo der Nerv am Knochen anliegt): Ausfall der gesamten Streckmuskulatur von Arm und Hand, die Hand hängt schlaff im Handgelenk (**Fallhand**, WP auch „Kusshand“; Finger und Handgelenk gebeugt durch den relativ höheren Tonus der intakten Beuger)",
+    "**Engstelle:** **Untere Radialislähmung** durch Kompression in der **Supinatorloge** (Supinatortunnel-Syndrom, DC)."
+   ],
+   "mehr": [
+    "**R. profundus:** (motorisch): **durchbohrt den M. supinator** (Supinatorloge), windet sich um den Radius in die Extensorenloge. Der tiefe Endast ist der **N. interosseus posterior** auf der Membrana interossea",
+    "**R. superficialis:** (sensibel): am Brachioradialis entlang zur A. radialis, **unterkreuzt im distalen Drittel des Unterarms die Brachioradialis-Sehne** und gelangt auf die Streckseite",
+    "**Haut:** N. cutaneus brachii lateralis inferior (seitlich-unterer Oberarm), N. cutaneus brachii dorsalis (Rückseite des Oberarms), N. cutaneus antebrachii dorsalis/posterior (Streckseite des Unterarms; geht im Sulcus nervi radialis ab, DC), Handrücken über den R. superficialis: Rückseite der radialen 2½ Finger",
+    "Verletzung des R. superficialis: **Wartenberg-Syndrom** (DC).",
+    "gemischt"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "brachialis-l",
+      "triceps-brachii-caput-longum-l",
+      "triceps-brachii-caput-laterale-l",
+      "triceps-brachii-caput-mediale-l",
+      "anconeus-l",
+      "brachioradialis-l",
+      "extensor-carpi-radialis-longus-l",
+      "extensor-carpi-radialis-brevis-l",
+      "extensor-digitorum-l",
+      "extensor-digiti-minimi-l",
+      "extensor-carpi-ulnaris-l",
+      "supinator-l",
+      "abductor-pollicis-longus-l",
+      "extensor-pollicis-brevis-l",
+      "extensor-pollicis-longus-l",
+      "extensor-indicis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "radialis",
+    "Nervus radialis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "brachialis-l",
+    "triceps-brachii-caput-longum-l",
+    "triceps-brachii-caput-laterale-l",
+    "triceps-brachii-caput-mediale-l",
+    "anconeus-l",
+    "brachioradialis-l",
+    "extensor-carpi-radialis-longus-l",
+    "extensor-carpi-radialis-brevis-l",
+    "extensor-digitorum-l",
+    "extensor-digiti-minimi-l",
+    "extensor-carpi-ulnaris-l",
+    "supinator-l",
+    "abductor-pollicis-longus-l",
+    "extensor-pollicis-brevis-l",
+    "extensor-pollicis-longus-l",
+    "extensor-indicis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-medianus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. medianus",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C6–Th1, DC; C5–Th1, WP „C5–Th2 oder Th1“, beim Menschen bis Th1",
+    "**Verlauf:** Durch die mediale Ellenbeuge **unter der Aponeurosis musculi bicipitis** (Lacertus fibrosus) zum Unterarm, dort **zwischen den beiden Köpfen des Pronator teres** (Caput humerale und ulnare; DC nennt das **Medianustunnel**, WP: **Pronator-teres-Syndrom**).",
+    "**Verlauf:** Weiter zwischen **Flexor digitorum superficialis und profundus** zum Handgelenk",
+    "**Verlauf:** Dann **unter dem Retinaculum flexorum durch den Canalis carpi (Karpaltunnel)** in die Hohlhand.",
+    "**Haut:** palmar Daumenballen, radiale Hälfte der Hohlhand, Daumen, Zeige-, Mittelfinger und radiale Hälfte des Ringfingers; dorsal die distalen Enden von Finger I–III ab dem proximalen Interphalangealgelenk und das Endglied der radialen Ringfingerhälfte (DC)",
+    "**Ausfall:** **Schwurhand** (Faustschluss nicht möglich; beim Faustschluss bleiben Daumen, Zeige- und Mittelfinger nicht vollständig gebeugt, DC; WP: Zeigefinger gestreckt, Mittelfinger leicht gebeugt, Ring- und Kleinfinger gebeugt, deren tiefe Beuger der N. ulnaris versorgt; Daumen zum Handrücken gebogen, „Affenhand“)",
+    "**Engstelle:** **Karpaltunnelsyndrom**: Parästhesien der Hand, bei längerem Bestehen Atrophie der Thenarmuskulatur (DC)"
+   ],
+   "mehr": [
+    "Äste am Unterarm: Rr. musculares, **N. interosseus anterior**, R. cutaneus palmaris",
+    "Verbindung mit dem N. ulnaris am Unterarm: **Martin-Gruber-Anastomose** (häufige Normvariante, DC, WP).",
+    "Weitere Syndrome (WP): **Pronator-teres-Syndrom** und **Interosseus-anterior-Syndrom** (Kiloh-Nevin, vor allem nach Frakturen).",
+    "gemischt"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "pronator-teres-r",
+      "flexor-carpi-radialis-r",
+      "palmaris-longus-r",
+      "flexor-digitorum-superficialis-r",
+      "flexor-digitorum-profundus-r",
+      "flexor-pollicis-longus-r",
+      "pronator-quadratus-r",
+      "abductor-pollicis-brevis-r",
+      "flexor-pollicis-brevis-r",
+      "opponens-pollicis-r",
+      "lumbricales-manus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "medianus",
+    "Nervus medianus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "pronator-teres-r",
+    "flexor-carpi-radialis-r",
+    "palmaris-longus-r",
+    "flexor-digitorum-superficialis-r",
+    "flexor-digitorum-profundus-r",
+    "flexor-pollicis-longus-r",
+    "pronator-quadratus-r",
+    "abductor-pollicis-brevis-r",
+    "flexor-pollicis-brevis-r",
+    "opponens-pollicis-r",
+    "lumbricales-manus-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-medianus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. medianus",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C6–Th1, DC; C5–Th1, WP „C5–Th2 oder Th1“, beim Menschen bis Th1",
+    "**Verlauf:** Durch die mediale Ellenbeuge **unter der Aponeurosis musculi bicipitis** (Lacertus fibrosus) zum Unterarm, dort **zwischen den beiden Köpfen des Pronator teres** (Caput humerale und ulnare; DC nennt das **Medianustunnel**, WP: **Pronator-teres-Syndrom**).",
+    "**Verlauf:** Weiter zwischen **Flexor digitorum superficialis und profundus** zum Handgelenk",
+    "**Verlauf:** Dann **unter dem Retinaculum flexorum durch den Canalis carpi (Karpaltunnel)** in die Hohlhand.",
+    "**Haut:** palmar Daumenballen, radiale Hälfte der Hohlhand, Daumen, Zeige-, Mittelfinger und radiale Hälfte des Ringfingers; dorsal die distalen Enden von Finger I–III ab dem proximalen Interphalangealgelenk und das Endglied der radialen Ringfingerhälfte (DC)",
+    "**Ausfall:** **Schwurhand** (Faustschluss nicht möglich; beim Faustschluss bleiben Daumen, Zeige- und Mittelfinger nicht vollständig gebeugt, DC; WP: Zeigefinger gestreckt, Mittelfinger leicht gebeugt, Ring- und Kleinfinger gebeugt, deren tiefe Beuger der N. ulnaris versorgt; Daumen zum Handrücken gebogen, „Affenhand“)",
+    "**Engstelle:** **Karpaltunnelsyndrom**: Parästhesien der Hand, bei längerem Bestehen Atrophie der Thenarmuskulatur (DC)"
+   ],
+   "mehr": [
+    "Äste am Unterarm: Rr. musculares, **N. interosseus anterior**, R. cutaneus palmaris",
+    "Verbindung mit dem N. ulnaris am Unterarm: **Martin-Gruber-Anastomose** (häufige Normvariante, DC, WP).",
+    "Weitere Syndrome (WP): **Pronator-teres-Syndrom** und **Interosseus-anterior-Syndrom** (Kiloh-Nevin, vor allem nach Frakturen).",
+    "gemischt"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "pronator-teres-l",
+      "flexor-carpi-radialis-l",
+      "palmaris-longus-l",
+      "flexor-digitorum-superficialis-l",
+      "flexor-digitorum-profundus-l",
+      "flexor-pollicis-longus-l",
+      "pronator-quadratus-l",
+      "abductor-pollicis-brevis-l",
+      "flexor-pollicis-brevis-l",
+      "opponens-pollicis-l",
+      "lumbricales-manus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "medianus",
+    "Nervus medianus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "pronator-teres-l",
+    "flexor-carpi-radialis-l",
+    "palmaris-longus-l",
+    "flexor-digitorum-superficialis-l",
+    "flexor-digitorum-profundus-l",
+    "flexor-pollicis-longus-l",
+    "pronator-quadratus-l",
+    "abductor-pollicis-brevis-l",
+    "flexor-pollicis-brevis-l",
+    "opponens-pollicis-l",
+    "lumbricales-manus-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-ulnaris-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. ulnaris",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C8–Th1",
+    "**Verlauf:** aus dem **Fasciculus medialis** (DC, WP)",
+    "**Verlauf:** Dort **durchstößt er das Septum intermusculare brachii mediale**, überquert (DC) den „mittleren“ Kopf des Triceps und läuft im **Sulcus nervi ulnaris** zwischen Epicondylus medialis und Olecranon (**hinter dem Epicondylus medialis**, hier als Strang tastbar; Stoß löst Schmerz und stromschlagähnliches Gefühl aus, „Musikantenknochen“).",
+    "**Verlauf:** Erreicht den Unterarm zwischen den beiden Köpfen des Flexor carpi ulnaris",
+    "**Verlauf:** durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis",
+    "**Haut:** Kleinfingerballen, ulnare Seite des Handrückens, Kleinfinger und ulnare Hälfte des Ringfingers (palmar)",
+    "**Ausfall:** **Ulnarislähmung = Krallenhand** durch Lähmung der kurzen Fingermuskeln (DC)",
+    "**Engstellen:** **Ulnarisrinnensyndrom** (Sulcus nervi ulnaris, DC, WP) und **Loge-de-Guyon-Syndrom** (DC, WP)."
+   ],
+   "mehr": [
+    "an der Hand R. superficialis (gemischt, überwiegend sensibel; Ast zum Palmaris brevis) und **R. profundus** (rein motorisch) (DC)",
+    "gemischt"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "flexor-carpi-ulnaris-r",
+      "flexor-digitorum-profundus-r",
+      "flexor-pollicis-brevis-r",
+      "adductor-pollicis-r",
+      "abductor-digiti-minimi-manus-r",
+      "flexor-digiti-minimi-brevis-manus-r",
+      "opponens-digiti-minimi-manus-r",
+      "lumbricales-manus-r",
+      "interossei-palmares-r",
+      "interossei-dorsales-manus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "ulnaris",
+    "Nervus ulnaris"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "flexor-carpi-ulnaris-r",
+    "flexor-digitorum-profundus-r",
+    "flexor-pollicis-brevis-r",
+    "adductor-pollicis-r",
+    "abductor-digiti-minimi-manus-r",
+    "flexor-digiti-minimi-brevis-manus-r",
+    "opponens-digiti-minimi-manus-r",
+    "lumbricales-manus-r",
+    "interossei-palmares-r",
+    "interossei-dorsales-manus-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-ulnaris-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. ulnaris",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C8–Th1",
+    "**Verlauf:** aus dem **Fasciculus medialis** (DC, WP)",
+    "**Verlauf:** Dort **durchstößt er das Septum intermusculare brachii mediale**, überquert (DC) den „mittleren“ Kopf des Triceps und läuft im **Sulcus nervi ulnaris** zwischen Epicondylus medialis und Olecranon (**hinter dem Epicondylus medialis**, hier als Strang tastbar; Stoß löst Schmerz und stromschlagähnliches Gefühl aus, „Musikantenknochen“).",
+    "**Verlauf:** Erreicht den Unterarm zwischen den beiden Köpfen des Flexor carpi ulnaris",
+    "**Verlauf:** durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis",
+    "**Haut:** Kleinfingerballen, ulnare Seite des Handrückens, Kleinfinger und ulnare Hälfte des Ringfingers (palmar)",
+    "**Ausfall:** **Ulnarislähmung = Krallenhand** durch Lähmung der kurzen Fingermuskeln (DC)",
+    "**Engstellen:** **Ulnarisrinnensyndrom** (Sulcus nervi ulnaris, DC, WP) und **Loge-de-Guyon-Syndrom** (DC, WP)."
+   ],
+   "mehr": [
+    "an der Hand R. superficialis (gemischt, überwiegend sensibel; Ast zum Palmaris brevis) und **R. profundus** (rein motorisch) (DC)",
+    "gemischt"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "flexor-carpi-ulnaris-l",
+      "flexor-digitorum-profundus-l",
+      "flexor-pollicis-brevis-l",
+      "adductor-pollicis-l",
+      "abductor-digiti-minimi-manus-l",
+      "flexor-digiti-minimi-brevis-manus-l",
+      "opponens-digiti-minimi-manus-l",
+      "lumbricales-manus-l",
+      "interossei-palmares-l",
+      "interossei-dorsales-manus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "ulnaris",
+    "Nervus ulnaris"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "flexor-carpi-ulnaris-l",
+    "flexor-digitorum-profundus-l",
+    "flexor-pollicis-brevis-l",
+    "adductor-pollicis-l",
+    "abductor-digiti-minimi-manus-l",
+    "flexor-digiti-minimi-brevis-manus-l",
+    "opponens-digiti-minimi-manus-l",
+    "lumbricales-manus-l",
+    "interossei-palmares-l",
+    "interossei-dorsales-manus-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-phrenicus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. phrenicus",
+   "deutsch": "",
+   "region": "Plexus cervicalis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C3–C5; DC: C3 und C4 mit Anteilen aus C5",
+    "**Verlauf:** Zieht **auf dem M. scalenus anterior** (DC; WP: davor, hinter der tiefen Halsfaszie und dem M. sternocleidomastoideus) nach unten",
+    "**Verlauf:** **Zwischen A. und V. subclavia** (DC) ins Mediastinum, dort ventral des Lungenstiels **zwischen Pleura mediastinalis und Perikard** (Pericardium fibrosum) zum Zwerchfell",
+    "**Ausfall:** **Phrenikusparese**, das Zwerchfell der Seite erschlafft und steht höher (**Zwerchfellhochstand**, WP). Einseitig symptomlos oder mit Atembeschwerden, **beidseitig lebensbedrohlich** (respiratorische Insuffizienz, DC; WP ebenso)."
+   ],
+   "mehr": [
+    "am Zwerchfell **Rr. phrenicoabdominales** (rechts durch das **Foramen venae cavae**, links durch die Muskelfasern; DC)",
+    "**Sensibel:** Pleura parietalis (Pars mediastinalis und diaphragmatica), Perikard, Peritoneum (besonders von Leber, Gallenblase, Mageneingang).",
+    "Reizung kann in die rechte Schulter ausstrahlen (**Eiselsberg-Phänomen**, DC).",
+    "**Merkspruch:** „Three, four, five keep the diaphragm alive“"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "diaphragma"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "phrenicus",
+    "Nervus phrenicus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "diaphragma"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-phrenicus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. phrenicus",
+   "deutsch": "",
+   "region": "Plexus cervicalis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C3–C5; DC: C3 und C4 mit Anteilen aus C5",
+    "**Verlauf:** Zieht **auf dem M. scalenus anterior** (DC; WP: davor, hinter der tiefen Halsfaszie und dem M. sternocleidomastoideus) nach unten",
+    "**Verlauf:** **Zwischen A. und V. subclavia** (DC) ins Mediastinum, dort ventral des Lungenstiels **zwischen Pleura mediastinalis und Perikard** (Pericardium fibrosum) zum Zwerchfell",
+    "**Ausfall:** **Phrenikusparese**, das Zwerchfell der Seite erschlafft und steht höher (**Zwerchfellhochstand**, WP). Einseitig symptomlos oder mit Atembeschwerden, **beidseitig lebensbedrohlich** (respiratorische Insuffizienz, DC; WP ebenso)."
+   ],
+   "mehr": [
+    "am Zwerchfell **Rr. phrenicoabdominales** (rechts durch das **Foramen venae cavae**, links durch die Muskelfasern; DC)",
+    "**Sensibel:** Pleura parietalis (Pars mediastinalis und diaphragmatica), Perikard, Peritoneum (besonders von Leber, Gallenblase, Mageneingang).",
+    "Reizung kann in die rechte Schulter ausstrahlen (**Eiselsberg-Phänomen**, DC).",
+    "**Merkspruch:** „Three, four, five keep the diaphragm alive“"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "diaphragma"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "phrenicus",
+    "Nervus phrenicus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "diaphragma"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-accessorius-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. accessorius",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** Vorderhorn der Segmente **C1–C5, DC; C1–C6, WP**",
+    "**Verlauf:** Die spinalen Fasern treten seitlich zwischen Vorder- und Hinterwurzel aus, steigen im Subarachnoidalraum auf und ziehen durch das **Foramen magnum** in die Schädelhöhle; beide Wurzeln bilden den Truncus und verlassen den Schädel durch das **Foramen jugulare** (DC, WP).",
+    "**Verlauf:** Der **Ramus externus** zieht meist ventral der V. jugularis interna nach unten (WP: kreuzt sie), hinter dem M. digastricus zum **M. sternocleidomastoideus** und weiter über den M. levator scapulae schräg durch das seitliche Halsdreieck zum **Trapezius**, den er von unten erreicht (WP).",
+    "**Ausfall:** Atrophie von Sternocleidomastoideus und Trapezius, Absinken des Schultergürtels, Vorspringen der Scapula, abgeschwächte Abduktion des Arms."
+   ],
+   "mehr": [
+    "rein motorisch (DC)",
+    "Dort bildet er mit Fasern aus dem Plexus cervicalis ein Geflecht, von dem die Innervation des Trapezius ausgeht"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "trapezius-descendens-r",
+      "trapezius-transversa-r",
+      "trapezius-ascendens-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "accessorius",
+    "Nervus accessorius"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "trapezius-descendens-r",
+    "trapezius-transversa-r",
+    "trapezius-ascendens-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-accessorius-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. accessorius",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** Vorderhorn der Segmente **C1–C5, DC; C1–C6, WP**",
+    "**Verlauf:** Die spinalen Fasern treten seitlich zwischen Vorder- und Hinterwurzel aus, steigen im Subarachnoidalraum auf und ziehen durch das **Foramen magnum** in die Schädelhöhle; beide Wurzeln bilden den Truncus und verlassen den Schädel durch das **Foramen jugulare** (DC, WP).",
+    "**Verlauf:** Der **Ramus externus** zieht meist ventral der V. jugularis interna nach unten (WP: kreuzt sie), hinter dem M. digastricus zum **M. sternocleidomastoideus** und weiter über den M. levator scapulae schräg durch das seitliche Halsdreieck zum **Trapezius**, den er von unten erreicht (WP).",
+    "**Ausfall:** Atrophie von Sternocleidomastoideus und Trapezius, Absinken des Schultergürtels, Vorspringen der Scapula, abgeschwächte Abduktion des Arms."
+   ],
+   "mehr": [
+    "rein motorisch (DC)",
+    "Dort bildet er mit Fasern aus dem Plexus cervicalis ein Geflecht, von dem die Innervation des Trapezius ausgeht"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "trapezius-descendens-l",
+      "trapezius-transversa-l",
+      "trapezius-ascendens-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "accessorius",
+    "Nervus accessorius"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "trapezius-descendens-l",
+    "trapezius-transversa-l",
+    "trapezius-ascendens-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-intercostales-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Nn. intercostales",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** Th1–Th11",
+    "**Verlauf:** Sie verlaufen im Interkostalraum an der **Unterkante der jeweiligen Rippe** mit Arterie und Vene (WP).",
+    "**Haut:** Brustwand und obere Bauchwand (WP), bei Th7–Th11 und N. subcostalis große Teile der Bauchhaut (DC)",
+    "**Ausfall:** Ein einzelner Nerv macht klinisch kaum Ausfälle (Nachbarsegmente überlappen); fallen mehrere benachbarte aus, kommt es zu **streifenförmiger Hypästhesie** und Lähmung der zugehörigen Brust- bzw. Bauchwandmuskeln"
+   ],
+   "mehr": [
+    "die **Rr. anteriores** der Thorakalnerven (DC, WP); 11 pro Seite, der Ast des 12. Thorakalnerven unter der 12. Rippe heißt **N. subcostalis**",
+    "die **Nn. intercostales 7–11 und der N. subcostalis** geben Rr. musculares zu den **Bauchmuskeln** ab (DC; WP: Bauchmuskulatur allgemein)",
+    "**Interkostalneuralgie** (typisch bei Gürtelrose, WP)."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "rectus-abdominis-r",
+      "obliquus-externus-abdominis-r",
+      "transversus-abdominis-r",
+      "intercostales-externi-r",
+      "intercostales-interni-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "N. subcostalis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "rectus-abdominis-r",
+    "obliquus-externus-abdominis-r",
+    "transversus-abdominis-r",
+    "intercostales-externi-r",
+    "intercostales-interni-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-intercostales-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Nn. intercostales",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** Th1–Th11",
+    "**Verlauf:** Sie verlaufen im Interkostalraum an der **Unterkante der jeweiligen Rippe** mit Arterie und Vene (WP).",
+    "**Haut:** Brustwand und obere Bauchwand (WP), bei Th7–Th11 und N. subcostalis große Teile der Bauchhaut (DC)",
+    "**Ausfall:** Ein einzelner Nerv macht klinisch kaum Ausfälle (Nachbarsegmente überlappen); fallen mehrere benachbarte aus, kommt es zu **streifenförmiger Hypästhesie** und Lähmung der zugehörigen Brust- bzw. Bauchwandmuskeln"
+   ],
+   "mehr": [
+    "die **Rr. anteriores** der Thorakalnerven (DC, WP); 11 pro Seite, der Ast des 12. Thorakalnerven unter der 12. Rippe heißt **N. subcostalis**",
+    "die **Nn. intercostales 7–11 und der N. subcostalis** geben Rr. musculares zu den **Bauchmuskeln** ab (DC; WP: Bauchmuskulatur allgemein)",
+    "**Interkostalneuralgie** (typisch bei Gürtelrose, WP)."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "rectus-abdominis-l",
+      "obliquus-externus-abdominis-l",
+      "transversus-abdominis-l",
+      "intercostales-externi-l",
+      "intercostales-interni-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "N. subcostalis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "rectus-abdominis-l",
+    "obliquus-externus-abdominis-l",
+    "transversus-abdominis-l",
+    "intercostales-externi-l",
+    "intercostales-interni-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-iliohypogastricus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. iliohypogastricus",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** Th12–L1; WP: L1, beim Menschen auch Th12",
+    "**Verlauf:** Tritt am oberen seitlichen Rand des **M. psoas major** aus, läuft bogenförmig auf dem **M. quadratus lumborum** (hinter der Niere), **durchbohrt den M. transversus abdominis** und zieht kranial der Crista iliaca zwischen Transversus und Obliquus internus nach ventral.",
+    "**Verlauf:** Der **R. cutaneus anterior** zieht parallel zum Leistenband, aber **kranial und außerhalb des Leistenkanals**, und durchbricht oberhalb des Anulus inguinalis superficialis die Aponeurose des Obliquus externus (DC).",
+    "**Haut:** laterale Glutealregion, Haut kranial des Leistenbands"
+   ],
+   "mehr": [
+    "**Klinik:** Verlauf hinter der Niere, bei Nieren-OP gefährdet; Reizung in der Leiste kann in die Nierengegend schmerzen."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obliquus-internus-abdominis-r",
+      "transversus-abdominis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "iliohypogastricus",
+    "Nervus iliohypogastricus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "obliquus-internus-abdominis-r",
+    "transversus-abdominis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-iliohypogastricus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. iliohypogastricus",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** Th12–L1; WP: L1, beim Menschen auch Th12",
+    "**Verlauf:** Tritt am oberen seitlichen Rand des **M. psoas major** aus, läuft bogenförmig auf dem **M. quadratus lumborum** (hinter der Niere), **durchbohrt den M. transversus abdominis** und zieht kranial der Crista iliaca zwischen Transversus und Obliquus internus nach ventral.",
+    "**Verlauf:** Der **R. cutaneus anterior** zieht parallel zum Leistenband, aber **kranial und außerhalb des Leistenkanals**, und durchbricht oberhalb des Anulus inguinalis superficialis die Aponeurose des Obliquus externus (DC).",
+    "**Haut:** laterale Glutealregion, Haut kranial des Leistenbands"
+   ],
+   "mehr": [
+    "**Klinik:** Verlauf hinter der Niere, bei Nieren-OP gefährdet; Reizung in der Leiste kann in die Nierengegend schmerzen."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obliquus-internus-abdominis-l",
+      "transversus-abdominis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "iliohypogastricus",
+    "Nervus iliohypogastricus"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "obliquus-internus-abdominis-l",
+    "transversus-abdominis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-ilioinguinalis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. ilioinguinalis",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** Th12–L1, DC",
+    "**Verlauf:** Läuft hinter dem M. psoas major auf dem **M. quadratus lumborum**, durchbohrt etwas kranial der Crista iliaca den **M. transversus abdominis** und zieht zwischen Transversus und Obliquus internus nach ventral, parallel zum Leistenband.",
+    "**Verlauf:** Er **durchbricht den Anulus inguinalis superficialis** und verläuft **außerhalb des Funiculus spermaticus am inneren Rand des Leistenkanals**, nicht durch den Anulus inguinalis profundus",
+    "**Haut:** ventromediale Oberschenkelhaut neben dem Genitale, Haut über der Symphyse, beim Mann Nn. scrotales anteriores (vorderes Scrotum, Peniswurzel), bei der Frau Nn. labiales anteriores (Labia majora)"
+   ],
+   "mehr": [
+    "**Klinik:** **Ilioinguinalis-Syndrom** (Kompression beim Austritt durch die Bauchwandmuskulatur, DC)",
+    "**afferenter Schenkel des Cremasterreflexes** (DC)",
+    "Variante: kann vom N. iliohypogastricus mitversorgt werden."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obliquus-internus-abdominis-r",
+      "transversus-abdominis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "ilioinguinalis",
+    "Nervus ilioinguinalis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "obliquus-internus-abdominis-r",
+    "transversus-abdominis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-ilioinguinalis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. ilioinguinalis",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** Th12–L1, DC",
+    "**Verlauf:** Läuft hinter dem M. psoas major auf dem **M. quadratus lumborum**, durchbohrt etwas kranial der Crista iliaca den **M. transversus abdominis** und zieht zwischen Transversus und Obliquus internus nach ventral, parallel zum Leistenband.",
+    "**Verlauf:** Er **durchbricht den Anulus inguinalis superficialis** und verläuft **außerhalb des Funiculus spermaticus am inneren Rand des Leistenkanals**, nicht durch den Anulus inguinalis profundus",
+    "**Haut:** ventromediale Oberschenkelhaut neben dem Genitale, Haut über der Symphyse, beim Mann Nn. scrotales anteriores (vorderes Scrotum, Peniswurzel), bei der Frau Nn. labiales anteriores (Labia majora)"
+   ],
+   "mehr": [
+    "**Klinik:** **Ilioinguinalis-Syndrom** (Kompression beim Austritt durch die Bauchwandmuskulatur, DC)",
+    "**afferenter Schenkel des Cremasterreflexes** (DC)",
+    "Variante: kann vom N. iliohypogastricus mitversorgt werden."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obliquus-internus-abdominis-l",
+      "transversus-abdominis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "ilioinguinalis",
+    "Nervus ilioinguinalis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "obliquus-internus-abdominis-l",
+    "transversus-abdominis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-genitofemoralis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. genitofemoralis",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** L1–L2",
+    "**Verlauf:** **Durchbohrt den M. psoas major** und teilt sich in **R. femoralis** und **R. genitalis**",
+    "**Verlauf:** Der **R. femoralis** (WP: auch N. lumboinguinalis) zieht durch die **Lacuna vasorum** zum **Hiatus saphenus** → Haut an der Innenseite des Oberschenkels (rumpfnah).",
+    "**Verlauf:** Der **R. genitalis** (auch N. spermaticus externus) zieht beim Mann im **Funiculus spermaticus**, bei der Frau mit dem Lig. teres uteri durch den Leistenkanal → **M. cremaster** (motorisch), Haut des Scrotums bzw. der Labia majora"
+   ],
+   "mehr": [
+    "**Klinik:** **Genitofemoralis-Neuralgie** (stechende bis krampfartige Schmerzen in der Leiste, DC)",
+    "**Abweichung zu Spalte I in 3b:** dort steht der N. genitofemoralis bei den unteren Anteilen des Obliquus internus; weder DC noch WP nennen für ihn einen Bauchmuskel, nur den Cremaster."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obliquus-internus-abdominis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "genitofemoralis",
+    "Nervus genitofemoralis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "obliquus-internus-abdominis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-genitofemoralis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. genitofemoralis",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** L1–L2",
+    "**Verlauf:** **Durchbohrt den M. psoas major** und teilt sich in **R. femoralis** und **R. genitalis**",
+    "**Verlauf:** Der **R. femoralis** (WP: auch N. lumboinguinalis) zieht durch die **Lacuna vasorum** zum **Hiatus saphenus** → Haut an der Innenseite des Oberschenkels (rumpfnah).",
+    "**Verlauf:** Der **R. genitalis** (auch N. spermaticus externus) zieht beim Mann im **Funiculus spermaticus**, bei der Frau mit dem Lig. teres uteri durch den Leistenkanal → **M. cremaster** (motorisch), Haut des Scrotums bzw. der Labia majora"
+   ],
+   "mehr": [
+    "**Klinik:** **Genitofemoralis-Neuralgie** (stechende bis krampfartige Schmerzen in der Leiste, DC)",
+    "**Abweichung zu Spalte I in 3b:** dort steht der N. genitofemoralis bei den unteren Anteilen des Obliquus internus; weder DC noch WP nennen für ihn einen Bauchmuskel, nur den Cremaster."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obliquus-internus-abdominis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "genitofemoralis",
+    "Nervus genitofemoralis"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "obliquus-internus-abdominis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "rr-dorsales-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Rr. dorsales",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Der Ramus posterior versorgt die **wirbelsäulennahe Haut** und die **autochthone Rückenmuskulatur** (WP, DC) und spaltet sich in einen **lateralen und einen medialen Ast** (DC)."
+   ],
+   "mehr": [
+    "in 3b: Mm. iliocostales, longissimus (laterale Äste bzw. segmental), M. spinalis, Mm. multifidi (mediale Äste)",
+    "**Beispiele:** Der R. dorsalis von C1 heißt N. suboccipitalis, der stärkste Ast des R. dorsalis von C2 N. occipitalis major."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "iliocostalis-lumborum-r",
+      "iliocostalis-thoracis-r",
+      "iliocostalis-cervicis-r",
+      "longissimus-thoracis-r",
+      "longissimus-cervicis-r",
+      "longissimus-capitis-r",
+      "spinalis-thoracis-r",
+      "spinalis-cervicis-r",
+      "multifidi-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Rr. posteriores",
+    "Rami dorsales",
+    "Rami posteriores"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "iliocostalis-lumborum-r",
+    "iliocostalis-thoracis-r",
+    "iliocostalis-cervicis-r",
+    "longissimus-thoracis-r",
+    "longissimus-cervicis-r",
+    "longissimus-capitis-r",
+    "spinalis-thoracis-r",
+    "spinalis-cervicis-r",
+    "multifidi-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "rr-dorsales-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Rr. dorsales",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Der Ramus posterior versorgt die **wirbelsäulennahe Haut** und die **autochthone Rückenmuskulatur** (WP, DC) und spaltet sich in einen **lateralen und einen medialen Ast** (DC)."
+   ],
+   "mehr": [
+    "in 3b: Mm. iliocostales, longissimus (laterale Äste bzw. segmental), M. spinalis, Mm. multifidi (mediale Äste)",
+    "**Beispiele:** Der R. dorsalis von C1 heißt N. suboccipitalis, der stärkste Ast des R. dorsalis von C2 N. occipitalis major."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "iliocostalis-lumborum-l",
+      "iliocostalis-thoracis-l",
+      "iliocostalis-cervicis-l",
+      "longissimus-thoracis-l",
+      "longissimus-cervicis-l",
+      "longissimus-capitis-l",
+      "spinalis-thoracis-l",
+      "spinalis-cervicis-l",
+      "multifidi-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Rr. posteriores",
+    "Rami dorsales",
+    "Rami posteriores"
+   ],
+   "im_skript": true,
+   "gebiet": [
+    "iliocostalis-lumborum-l",
+    "iliocostalis-thoracis-l",
+    "iliocostalis-cervicis-l",
+    "longissimus-thoracis-l",
+    "longissimus-cervicis-l",
+    "longissimus-capitis-l",
+    "spinalis-thoracis-l",
+    "spinalis-cervicis-l",
+    "multifidi-l"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   }

@@ -58,7 +58,7 @@ def _erwartet():
 def test_ausgeliefertes_modell():
     from tests.test_baendermodell import _gltf_json
 
-    assert GLB.stat().st_size <= 0.5 * 1024 * 1024
+    assert GLB.stat().st_size <= 1.0 * 1024 * 1024  # Bein + Arm und Rumpf (Stufe 6d)
     namen = {n["name"] for n in _gltf_json(GLB)["nodes"] if "name" in n and not n["name"].endswith("__konstruiert")}
     assert len(_erwartet()) == 64
     if namen < _erwartet():
