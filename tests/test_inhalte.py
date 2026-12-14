@@ -396,3 +396,29 @@ def test_6a_zahlen(inhalte_roh, inhalte):
     g = [x for x in inhalte_roh.gelenke if {i for s in x.seiten for i in s} & ids]
     assert len(g) == 7 + 16 + 37
     assert all(x.status == "geprüft" and (x.mittig or x.status_links == "geprüft") for x in p)
+
+
+def test_cli_haengt_die_organe_an(tmp_path):
+    from pipeline.build_inhalte import main
+
+    anker = tmp_path / "anker.json"
+    anker.write_text("{}")
+    aus = tmp_path / "strukturen.json"
+    assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
+    organe = [x for x in json.loads(aus.read_text(encoding="utf-8"))["strukturen"] if x["typ"] == "organ"]
+    assert len(organe) == 31 and organe[0]["id"] == "cor"
+    assert {x["id"] for x in organe if "nicht enthalten" in x["hinweis"]} == {"caecum", "rectum"}
+
+
+def test_cli_schreibt_nichts_bei_fehlerhaften_organen(tmp_path):
+    from pipeline.build_inhalte import main
+
+    kaputt = tmp_path / "organe.toml"
+    kaputt.write_text('[[organ]]\nid = "x"\nlatein = "Cor"\nsystem = "Brustraum"\nzanatomy = ["X"]\n'
+                      'karte = [{ titel = "Lage", text = "im linken Zeh" }]\n', encoding="utf-8")
+    anker = tmp_path / "anker.json"
+    anker.write_text("{}")
+    aus = tmp_path / "strukturen.json"
+    argv = ["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path), "--organe", str(kaputt)]
+    assert main(argv) == 1
+    assert not aus.exists()
