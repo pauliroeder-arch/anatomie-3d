@@ -3,7 +3,7 @@ import { normalisiere } from "./text.js";
 
 // „M.“, „Mm.“ vor Muskeln, „Lig.“, „Ligg.“ vor Bändern, „N.“, „Nn.“ vor Nerven fallen weg, wenn danach noch etwas kommt.
 const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligamentum", "ligamenta", "n", "nn", "nervus", "nervi"]);
-const TYPRANG = { muskel: 0, nerv: 1, band: 2, knochen: 3, knorpel: 4, teil: 5, punkt: 6 };
+const TYPRANG = { muskel: 0, nerv: 1, organ: 2, band: 3, knochen: 4, knorpel: 5, teil: 6, punkt: 7 };
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
 const NERV_VORSATZ = new Set(["n", "nn", "nervus", "nervi"]);
 const NERV_ZUSCHLAG = 25; // mehr als der Abstand zwischen „gleich“ (100) und „beginnt mit“ (80)

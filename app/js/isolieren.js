@@ -1,7 +1,7 @@
 // Isolieren: welche Objekte allein zu sehen sind. Rein, ohne DOM.
 
-/** Typen mit einem eigenen Netz im Modell (Knochen, Muskel, Band, Gelenkknorpel, Nerv); Teile und Punkte liegen auf Knochen. */
-export const EIGENES_NETZ = new Set(["knochen", "muskel", "band", "knorpel", "nerv"]);
+/** Typen mit einem eigenen Netz im Modell (Knochen, Muskel, Band, Gelenkknorpel, Nerv, Organ); Teile und Punkte liegen auf Knochen. */
+export const EIGENES_NETZ = new Set(["knochen", "muskel", "band", "knorpel", "nerv", "organ"]);
 
 /** Objekte einer Struktur: eine mit eigenem Netz selbst, sonst eine Kopie ihres Felds `knochen`; ohne Struktur keine.
  *  Ein Nerv bringt seinen konstruierten Knoten (`<id>__konstruiert`, falls das Modell ihn hat) und sein

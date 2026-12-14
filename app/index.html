@@ -246,7 +246,7 @@ button:hover { border-color: var(--leise); }
   <section id="karte" class="karte" aria-label="Infokarte" hidden></section>
 </aside>
 <main id="buehne" class="buehne">
-  <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen, Bänder, Nerven und Muskeln: Becken, Lendenwirbelsäule und beide Beine"></div>
+  <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen, Bänder, Nerven, Muskeln und Organe: Becken, Lendenwirbelsäule und beide Beine"></div>
   <div id="isoliert" class="isoliert" role="group" aria-label="Isolierte Ansicht" hidden><span>Isoliert</span><button type="button" id="alles-zeigen">Alles zeigen</button></div>
   <p id="lage" class="lage" role="status" aria-live="polite">Modell wird geladen …</p>
   <div class="ebenen" id="ebenen" hidden>
@@ -256,6 +256,7 @@ button:hover { border-color: var(--leise); }
       <label><span>Bänder</span><input type="checkbox" role="switch" id="ebene-baender"></label>
       <label><span>Nerven</span><input type="checkbox" role="switch" id="ebene-nerven"></label>
       <label><span>Muskeln</span><input type="checkbox" role="switch" id="ebene-muskeln"></label>
+      <label><span>Organe</span><input type="checkbox" role="switch" id="ebene-organe"></label>
       <div class="regler-titel"><span id="durchsicht-titel">Durchsichtigkeit: Knochen</span><output id="durchsicht-wert" for="durchsicht">0 %</output></div>
       <input type="range" id="durchsicht" min="0" max="80" step="5" value="0" aria-labelledby="durchsicht-titel">
     </div>

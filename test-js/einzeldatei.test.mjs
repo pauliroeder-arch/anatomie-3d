@@ -63,9 +63,16 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
 test("echte Einzeldatei: keine eigenen Adressen, Inhalte und alle Modelle wie im Repo, klein genug für iOS", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
-  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven"]);
+  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven", "organe"]);
   for (const [name, pfad] of Object.entries(MODELLE)) {
-    const glb = await readFile(new URL(`../app/${pfad}`, import.meta.url));
+    const glb = await readFile(new URL(`../app/${pfad}`, import.meta.url)).catch((fehler) => {
+      if (fehler.code === "ENOENT" && name === "organe") return null; // organe.glb darf (noch) fehlen
+      throw fehler;
+    });
+    if (!glb) {
+      assert.ok(!seite.includes('id="modell-organe"'), "ohne organe.glb auch kein eingebettetes Modell");
+      continue;
+    }
     assert.ok(modell(seite, name).equals(glb), `Modell ${name} weicht von app/${pfad} ab`);
     assert.ok(Buffer.from(inhalt(seite, `modell-${name}`), "base64").length < 0.8 * glb.length, `${name} nicht gepackt`);
   }

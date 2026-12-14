@@ -21,7 +21,7 @@ test("Beschreibung der 3D-Ansicht nennt beide Beine", async () => {
   const label = html.match(/<div id="ansicht"[^>]*aria-label="([^"]*)"/)?.[1];
   assert.ok(label, "aria-label der 3D-Ansicht fehlt");
   assert.match(label, /und beide Beine$/);
-  assert.match(label, /Knochen, Bänder, Nerven und Muskeln/);
+  assert.match(label, /Knochen, Bänder, Nerven, Muskeln und Organe/);
 });
 
 test("Kein Text nennt nur das rechte Bein", async () => {

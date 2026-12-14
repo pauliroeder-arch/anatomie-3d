@@ -38,9 +38,16 @@ const AUSSEHEN = {
   nerv: { farbe: 0xe3bd3f, rauheit: 0.45 },
   // Konstruierter Nervenabschnitt (Knoten `<id>__konstruiert`): heller und halb durchscheinend, damit er sich abhebt.
   konstruiert: { farbe: 0xf0db94, rauheit: 0.45, deckkraft: 0.55 },
+  // Organe: ruhige Gewebetöne je System (Schlüssel `organ-<system>`, siehe organe.js); ohne System der Grundton.
+  organ: { farbe: 0xcf9a95, rauheit: 0.6 },
+  "organ-brustraum": { farbe: 0xd98a8f, rauheit: 0.6 }, // rötlich-rosa
+  "organ-oberbauch": { farbe: 0x94503a, rauheit: 0.6 }, // rotbraun
+  "organ-darm": { farbe: 0xe8a98f, rauheit: 0.6 }, // hell lachs
+  "organ-harnorgane": { farbe: 0x7a2a45, rauheit: 0.55 }, // dunkelrot-violett
+  "organ-becken": { farbe: 0xb59aa0, rauheit: 0.6 }, // grau-rosa
 };
 // Aussehen eines Netzes ohne eigenen Eintrag, je Ebene
-const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", nerven: "nerv", muskeln: "muskel" };
+const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", nerven: "nerv", muskeln: "muskel", organe: "organ" };
 const KONSTRUIERT = "__konstruiert"; // Endung des Knotens mit dem konstruierten Teil eines Nervs
 const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchscheinen
 const NERV_TIEFE = 0.02; // m: so weit darf ein Nerv hinter dem ersten Treffer liegen und trotzdem den Tipp gewinnen

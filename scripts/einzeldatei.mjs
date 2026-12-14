@@ -14,6 +14,9 @@ export const GRENZE = 16 * 1024 * 1024; // Bytes: so groß darf eine Artefakt-Se
 // Bytes: so groß darf die Seite höchstens sein, damit sie in der Claude-App öffnet (Stand 14.12.2026;
 // die frühere Grenze für iOS vor 26.2 entfällt, das Gerät ist aktualisiert).
 export const GROESSEN_GRENZE = 12_000_000;
+// Modelle, die fehlen dürfen (Stufe 7: organe.glb entsteht in einem eigenen Schritt): Die Einzeldatei lässt sie dann
+// weg, die Ebene zeigt in der App ihren Fehlerhinweis. Jedes andere fehlende Modell bricht den Bau ab.
+export const OPTIONALE_MODELLE = new Set(["organe"]);
 
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und Modelle kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. Jedes Modell wird gzip-gepackt (der Browser entpackt es erst, wenn er es
@@ -72,9 +75,15 @@ export async function baueEinzeldatei() {
       write: false,
       logLevel: "silent",
     }),
-    ...namen.map((name) => readFile(new URL(MODELLE[name], APP))),
+    ...namen.map((name) =>
+      readFile(new URL(MODELLE[name], APP)).catch((fehler) => {
+        if (fehler.code !== "ENOENT" || !OPTIONALE_MODELLE.has(name)) throw fehler;
+        console.warn(`Hinweis: app/${MODELLE[name]} fehlt, die Einzeldatei bekommt die Ebene ${name} ohne Modell.`);
+        return null;
+      }),
+    ),
   ]);
-  const modelle = Object.fromEntries(namen.map((name, i) => [name, dateien[i]]));
+  const modelle = Object.fromEntries(namen.flatMap((name, i) => (dateien[i] ? [[name, dateien[i]]] : [])));
   const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, modelle });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
