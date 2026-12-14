@@ -185,3 +185,12 @@ test("Nerven: mit Vorsatz „N.“ steht der Nerv vor gleich guten Treffern ande
   assert.equal(suche(ECHT, "fibularis brevis")[0].typ, "muskel");
   assert.equal(suche(ECHT, "M. plantaris")[0].id, "plantaris-r");
 });
+
+test("echte Daten: „Epicondylus medialis“ zeigt Femur und Humerus, „… humeri“ zuerst den des Humerus", () => {
+  const ids = suche(ECHT, "Epicondylus medialis", 6).map((t) => t.id);
+  assert.ok(ids.includes("epicondylus-medialis"), "Femur fehlt");
+  assert.ok(ids.includes("epicondylus-medialis-humeri"), "Humerus fehlt");
+  const humeri = suche(ECHT, "Epicondylus medialis humeri", 6);
+  assert.equal(humeri[0].id, "epicondylus-medialis-humeri");
+  assert.ok(humeri.every((t) => t.latein === "Epicondylus medialis humeri"), "Femur-Punkt darf bei „humeri“ nicht erscheinen");
+});
