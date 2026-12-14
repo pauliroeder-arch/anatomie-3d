@@ -249,7 +249,7 @@ function ladeEbene(name) {
     const aussehen = Object.fromEntries(
       (atlas.daten?.strukturen ?? [])
         .filter((s) => s.aussehen || s.typ === "organ")
-        .map((s) => [s.id, s.typ === "organ" ? organGewebe(s.system) : s.aussehen]),
+        .map((s) => [s.id, s.typ === "organ" ? organGewebe(s.system, s.durchsichtig) : s.aussehen]),
     );
     await atlas.viewer.ladeEbene(name, puffer, { aussehen });
   })().catch((fehler) => {

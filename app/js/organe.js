@@ -11,7 +11,9 @@ export function normalisiereOrgane(strukturen) {
   );
 }
 
-/** Gewebe-Schlüssel im Viewer für ein Organ: je System ein eigener Farbton, unbekannte Systeme bekommen den Grundton. */
-export function organGewebe(system) {
+/** Gewebe-Schlüssel im Viewer für ein Organ: je System ein eigener Farbton, unbekannte Systeme bekommen den Grundton.
+ *  `durchsichtig` (Pleura): dauerhaft durchscheinend, damit das umhüllte Organ sichtbar bleibt. */
+export function organGewebe(system, durchsichtig = false) {
+  if (durchsichtig) return "organ-durchsichtig";
   return ORGAN_SYSTEME.includes(system) ? `organ-${system.toLowerCase()}` : "organ";
 }

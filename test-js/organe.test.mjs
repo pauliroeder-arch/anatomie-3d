@@ -22,7 +22,7 @@ test("normalisiereOrgane: Ebene und Kartenzeilen; andere Typen bleiben unveränd
 });
 
 test("organGewebe: je System ein Schlüssel, Unbekanntes bekommt den Grundton", () => {
-  assert.deepEqual(ORGAN_SYSTEME.map(organGewebe), ["organ-brustraum", "organ-oberbauch", "organ-darm", "organ-harnorgane", "organ-becken"]);
+  assert.deepEqual(ORGAN_SYSTEME.map((s) => organGewebe(s)), ["organ-brustraum", "organ-oberbauch", "organ-darm", "organ-harnorgane", "organ-becken"]);
   assert.equal(organGewebe("Gehirn"), "organ");
   assert.equal(organGewebe(undefined), "organ");
 });
@@ -49,4 +49,9 @@ test("Karte: Latein zuerst, Deutsch, Kernzeilen, mehr, Hinweis; Isolieren zeigt 
 
 test("Quiz fragt Organe nicht ab", () => {
   assert.equal(abfragbar(ORGANE[0]), false);
+});
+
+test("organGewebe: durchsichtige Organe (Pleura) bekommen das durchscheinende Gewebe", () => {
+  assert.equal(organGewebe("Brustraum", true), "organ-durchsichtig");
+  assert.equal(organGewebe("Brustraum", false), "organ-brustraum");
 });

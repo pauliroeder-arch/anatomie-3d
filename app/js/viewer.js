@@ -45,6 +45,8 @@ const AUSSEHEN = {
   "organ-darm": { farbe: 0xe8a98f, rauheit: 0.6 }, // hell lachs
   "organ-harnorgane": { farbe: 0x7a2a45, rauheit: 0.55 }, // dunkelrot-violett
   "organ-becken": { farbe: 0xb59aa0, rauheit: 0.6 }, // grau-rosa
+  // Pleura umhüllt die Lunge: dauerhaft durchscheinend (Schlüssel aus organGewebe(…, true)).
+  "organ-durchsichtig": { farbe: 0xe2c4c6, rauheit: 0.35, deckkraft: 0.25 },
 };
 // Aussehen eines Netzes ohne eigenen Eintrag, je Ebene
 const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", nerven: "nerv", muskeln: "muskel", organe: "organ" };
