@@ -342,3 +342,156 @@ latein = "Tractus iliotibialis"
 bezug = "Tractus iliotibialis"
 region = "Hüft- und Gesäßmuskeln"
 zanatomy = ["Iliotibial tract.r"]
+
+# ---- Schultergürtelmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "trapezius-descendens-r"
+latein = "M. trapezius, Pars descendens"
+zeile = "Trapezius: Pars descendens"
+zanatomy = ["Descending part of trapezius muscle.r"]  # prüfen
+
+[[muskel]]
+id = "trapezius-transversa-r"
+latein = "M. trapezius, Pars transversa"
+zeile = "Trapezius: Pars transversa"
+zanatomy = ["Transverse part of trapezius muscle.r"]  # prüfen
+
+[[muskel]]
+id = "trapezius-ascendens-r"
+latein = "M. trapezius, Pars ascendens"
+zeile = "Trapezius: Pars ascendens"
+zanatomy = ["Ascending part of trapezius muscle.r"]  # prüfen
+
+[[muskel]]
+id = "rhomboideus-major-r"
+latein = "M. rhomboideus major"
+zeile = "Rhomboideus major"
+zanatomy = ["Rhomboid major muscle.r"]  # prüfen
+deutsch = "Großer Rautenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "rhomboideus-minor-r"
+latein = "M. rhomboideus minor"
+zeile = "Rhomboideus minor"
+zanatomy = ["Rhomboid minor muscle.r"]  # prüfen
+deutsch = "Kleiner Rautenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "levator-scapulae-r"
+latein = "M. levator scapulae"
+zeile = "Levator scapulae"
+zanatomy = ["Levator scapulae muscle.r"]  # prüfen
+deutsch = "Schulterblattheber"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "serratus-anterior-r"
+latein = "M. serratus anterior"
+zeile = "Serratus anterior"
+zanatomy = ["Serratus anterior muscle.r"]  # prüfen
+deutsch = "vorderer Sägemuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "pectoralis-minor-r"
+latein = "M. pectoralis minor"
+zeile = "Pectoralis minor"
+zanatomy = ["Pectoralis minor muscle.r"]  # prüfen
+deutsch = "kleinerer Brustmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "subclavius-r"
+latein = "M. subclavius"
+zeile = "Subclavius"
+zanatomy = ["Subclavius muscle.r"]  # prüfen
+deutsch = "Unterschlüsselbeinmuskel"
+deutsch_quelle = "zusammenfassung"
+
+
+# ---- Schultergelenkmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "deltoideus-clavicularis-r"
+latein = "M. deltoideus, Pars clavicularis"
+zeile = "Deltoideus: Pars clavicularis"
+zanatomy = ["Clavicular part of deltoid muscle.r"]  # prüfen
+
+[[muskel]]
+id = "deltoideus-acromialis-r"
+latein = "M. deltoideus, Pars acromialis"
+zeile = "Deltoideus: Pars acromialis"
+zanatomy = ["Acromial part of deltoid muscle.r"]  # prüfen
+
+[[muskel]]
+id = "deltoideus-spinalis-r"
+latein = "M. deltoideus, Pars spinalis"
+zeile = "Deltoideus: Pars spinalis"
+zanatomy = ["Spinal part of deltoid muscle.r"]  # prüfen
+
+[[muskel]]
+id = "supraspinatus-r"
+latein = "M. supraspinatus"
+zeile = "Supraspinatus"
+zanatomy = ["Supraspinatus muscle.r"]  # prüfen
+deutsch = "Obergrätenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "infraspinatus-r"
+latein = "M. infraspinatus"
+zeile = "Infraspinatus"
+zanatomy = ["Infraspinatus muscle.r"]  # prüfen
+deutsch = "Untergrätenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "teres-minor-r"
+latein = "M. teres minor"
+zeile = "Teres minor"
+zanatomy = ["Teres minor muscle.r"]  # prüfen
+deutsch = "kleinerer Rundmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "subscapularis-r"
+latein = "M. subscapularis"
+zeile = "Subscapularis"
+zanatomy = ["Subscapularis muscle.r"]  # prüfen
+deutsch = "Unterschulterblattmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "teres-major-r"
+latein = "M. teres major"
+zeile = "Teres major"
+zanatomy = ["Teres major muscle.r"]  # prüfen
+deutsch = "größerer Rundmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "latissimus-dorsi-r"
+latein = "M. latissimus dorsi"
+zeile = "Latissimus dorsi"
+zanatomy = ["Latissimus dorsi muscle.r"]  # prüfen
+deutsch = "Großer Rückenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "pectoralis-major-r"
+latein = "M. pectoralis major"
+zeile = "Pectoralis major"
+zanatomy = ["Pectoralis major muscle.r"]  # prüfen
+deutsch = "großer Brustmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "coracobrachialis-r"
+latein = "M. coracobrachialis"
+zeile = "Coracobrachialis"
+zanatomy = ["Coracobrachialis muscle.r"]  # prüfen
+deutsch = "Hakenarmmuskel"
+deutsch_quelle = "zusammenfassung"

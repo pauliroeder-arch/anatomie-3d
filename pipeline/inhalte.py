@@ -235,9 +235,12 @@ def _femurzeilen(zf: Zusammenfassung) -> dict[str, str]:
 
 @functools.lru_cache(maxsize=None)
 def _muskelzeilen(zf: Zusammenfassung) -> tuple[tuple[str, str, str], ...]:
-    """(Muskel, U-Zelle, A-Zelle) aus allen Tabellen von Abschnitt 3 mit Ursprung und Ansatz."""
+    """(Muskel, U-Zelle, A-Zelle) aus allen Tabellen von Abschnitt 3 und den Gruppen von 3b mit Ursprung und Ansatz."""
+    from pipeline.muskeln import OBERE_GRUPPEN  # erst hier: pipeline.muskeln importiert dieses Modul
+
     zeilen: list[tuple[str, str, str]] = []
-    for tabelle in zf.tabellen(ABSCHNITT_MUSKELN):
+    tabellen = [*zf.tabellen(ABSCHNITT_MUSKELN), *(t for gruppe in OBERE_GRUPPEN for t in zf.tabellen(gruppe))]
+    for tabelle in tabellen:
         spalte = {kopf.split(" ")[0]: i for i, kopf in enumerate(tabelle.kopf)}
         if "Ursprung" not in spalte or "Ansatz" not in spalte:
             continue

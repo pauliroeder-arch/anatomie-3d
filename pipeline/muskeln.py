@@ -21,14 +21,19 @@ from pipeline.inhalte import NICHT_IM_SKRIPT
 from pipeline.zusammenfassung import Zusammenfassung, normal
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
-# Überschriften der Muskeltabellen in Abschnitt 3, in dieser Reihenfolge
-GRUPPEN = (
+# Überschriften der Muskeltabellen in Abschnitt 3 (Bein) und 3b (Schulter, Arm, Hand, Rumpf), in dieser Reihenfolge
+BEIN_GRUPPEN = (
     "Hüft- und Gesäßmuskeln",
     "Adduktoren",
     "Kniegelenkmuskeln",
     "Sprunggelenkmuskeln (Unterschenkel)",
     "Kurze Fußmuskeln",
 )
+OBERE_GRUPPEN = (
+    "Schultergürtelmuskeln",
+    "Schultergelenkmuskeln",
+)
+GRUPPEN = BEIN_GRUPPEN + OBERE_GRUPPEN
 _SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _PRAEFIX = re.compile(r"^(?:mm?\.|musculi|musculus)\s+", re.IGNORECASE)
@@ -96,9 +101,9 @@ def lade_muskeln(pfad: str | Path) -> list[Muskel]:
 
 
 @functools.lru_cache(maxsize=None)
-def _tabellenzeilen(zf: Zusammenfassung) -> tuple[tuple[str, Zeile], ...]:
+def _tabellenzeilen(zf: Zusammenfassung, gruppen: tuple[str, ...]) -> tuple[tuple[str, Zeile], ...]:
     zeilen: list[tuple[str, Zeile]] = []
-    for gruppe in GRUPPEN:
+    for gruppe in gruppen:
         for tabelle in zf.tabellen(gruppe):
             spalten = {_SPALTEN[k.split(" ")[0]]: i for i, k in enumerate(tabelle.kopf) if k.split(" ")[0] in _SPALTEN}
             if "U" not in spalten or "A" not in spalten:
@@ -113,9 +118,9 @@ def _tabellenzeilen(zf: Zusammenfassung) -> tuple[tuple[str, Zeile], ...]:
     return tuple(zeilen)
 
 
-def muskelzeilen(zf: Zusammenfassung) -> dict[str, Zeile]:
-    """Erste Zelle → Zeile, für jede Muskelzeile der Tabellen unter `GRUPPEN`."""
-    return dict(_tabellenzeilen(zf))
+def muskelzeilen(zf: Zusammenfassung, gruppen: tuple[str, ...] = GRUPPEN) -> dict[str, Zeile]:
+    """Erste Zelle → Zeile, für jede Muskelzeile der Tabellen unter `gruppen` (Vorgabe: alle `GRUPPEN`)."""
+    return dict(_tabellenzeilen(zf, gruppen))
 
 
 def _kern(text: str) -> str:

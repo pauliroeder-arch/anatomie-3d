@@ -81,3 +81,12 @@ def test_quelle_peroneus(daten):
     quelle = daten["quellen"]["wikipedia-nervus-fibularis-communis"]
     assert quelle["url"] == "https://de.wikipedia.org/wiki/Nervus_fibularis_communis"
     assert quelle["titel"] == "Wikipedia: Nervus fibularis communis"
+
+
+def test_tuberculum_majus_zeigt_die_drei_ansatzmuskeln(ergebnis):
+    assert ergebnis["tuberculum-majus"] == {"A": ["supraspinatus-r", "infraspinatus-r", "teres-minor-r"]}
+    assert ergebnis["tuberculum-majus-l"]["A"] == ["supraspinatus-l", "infraspinatus-l", "teres-minor-l"]
+
+
+def test_acromion_ursprung_und_ansatz_aus_3b(ergebnis):
+    assert ergebnis["acromion"] == {"U": ["deltoideus-acromialis-r"], "A": ["trapezius-transversa-r"]}

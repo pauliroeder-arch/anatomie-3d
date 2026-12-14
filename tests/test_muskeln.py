@@ -33,7 +33,7 @@ def test_jede_muskelzeile_der_zusammenfassung_hat_genau_einen_muskel(muskeln, zf
 
     zeilen = [m.zeile for m in muskeln if m.zeile and not m.zwilling_von]
     assert sorted(zeilen) == sorted(muskelzeilen(zf))
-    assert len(zeilen) == len(set(zeilen)) == 52
+    assert len(zeilen) == len(set(zeilen)) == 72
 
 
 def test_keine_muskeltabelle_uebersehen(zf):
@@ -50,7 +50,7 @@ def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln):
     assert (rechts.id, rechts.seite) == ("psoas-major-r", "rechts")
     assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
     assert links.zanatomy == ["Psoas major.l"]
-    assert len(muskeln) == 2 * 54
+    assert len(muskeln) == 2 * 74
     rectus = {m.id: m for m in muskeln if m.id.startswith("rectus-femoris")}
     assert rectus["rectus-femoris-r"].ueber == ["Patella.r"] and rectus["rectus-femoris-l"].ueber == ["Patella.l"]
 
