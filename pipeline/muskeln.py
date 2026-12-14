@@ -43,6 +43,7 @@ OBERE_GRUPPEN = (
 GRUPPEN = BEIN_GRUPPEN + OBERE_GRUPPEN
 _SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
+_ID_MITTIG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _PRAEFIX = re.compile(r"^(?:mm?\.|musculi|musculus)\s+", re.IGNORECASE)
 _NICHT_WORT = re.compile(r"[^\w]+")
 _SEITENZUSATZ = re.compile(r"\s+(?:manus|pedis)$")
@@ -62,6 +63,8 @@ class Muskel:
     deutsch_quelle: str = ""
     hinweis: str = ""
     ueber: list[str] = field(default_factory=list)  # Z-Anatomy-Knochen (.r), über die die Sehne gelegt wird
+    zanatomy_links: list[str] = field(default_factory=list)  # nur wo Z-Anatomy links anders heißt als „….l“
+    mittig: bool = False  # unpaarig (Diaphragma): ID ohne Seitenendung, kein linker Zwilling
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
 
@@ -82,6 +85,10 @@ def _eintrag(roh: Any) -> Muskel:
     for name, wert in roh.items():
         if name in _ERZEUGT or name not in felder:
             raise ValueError(f"muskeln.toml, {roh.get('id', '?')}: unbekanntes Feld „{name}“")
+        if felder[name] == "bool":
+            if not isinstance(wert, bool):
+                raise ValueError(f"muskeln.toml, {roh.get('id', '?')}: „{name}“ muss true oder false sein")
+            continue
         ist_liste = felder[name].startswith("list")
         if ist_liste != isinstance(wert, list) or (not ist_liste and not isinstance(wert, str)):
             raise ValueError(f"muskeln.toml, {roh.get('id', '?')}: „{name}“ hat den falschen Typ ({felder[name]})")
@@ -92,7 +99,9 @@ def _zwillinge(m: Muskel) -> list[Muskel]:
     def spiegel(namen: list[str]) -> list[str]:
         return [n[:-2] + ".l" if n.endswith(".r") else n for n in namen]
 
-    links = replace(m, id=links_id(m.id), zanatomy=spiegel(m.zanatomy), ueber=spiegel(m.ueber),
+    if m.mittig:
+        return [m]
+    links = replace(m, id=links_id(m.id), zanatomy=m.zanatomy_links or spiegel(m.zanatomy), ueber=spiegel(m.ueber),
                     seite=LINKS, zwilling_von=m.id)
     return [replace(m, seite=RECHTS), links]
 
@@ -164,13 +173,16 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung) -> list[str]:
         if m.id in gesehen:
             fehler.append(f"{m.id}: ID doppelt")
         gesehen[m.id] = m.id
-        if not _ID.match(m.id):
+        if m.mittig:
+            if not _ID_MITTIG.match(m.id) or m.id.endswith(("-r", "-l")):
+                fehler.append(f"{m.id}: ID eines mittigen Muskels ohne Seitenendung")
+        elif not _ID.match(m.id):
             fehler.append(f"{m.id}: ID muss klein geschrieben sein und auf „-r“ enden")
         for name in ("latein", "zanatomy"):
             if not getattr(m, name):
                 fehler.append(f"{m.id}: Pflichtfeld „{name}“ fehlt")
         for name in [*m.zanatomy, *m.ueber]:
-            if not name.endswith(".r"):
+            if not m.mittig and not name.endswith(".r"):
                 fehler.append(f"{m.id}: Z-Anatomy-Name „{name}“ endet nicht auf „.r“, der linke Zwilling fehlt")
         if m.zeile:
             if m.zeile not in zeilen:

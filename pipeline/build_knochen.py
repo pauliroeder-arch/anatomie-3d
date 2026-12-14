@@ -60,6 +60,21 @@ def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
     pfad.write_bytes(trimesh.exchange.gltf.export_glb(szene, include_normals=True))
 
 
+NADEL_LAENGE = 0.04  # m
+NADEL_FORM = 0.02  # 2·Fläche / längste Kante²: fast eine Linie
+
+
+def ohne_nadeln(punkte: np.ndarray, dreiecke: np.ndarray, max_kante: float = np.inf) -> tuple[np.ndarray, np.ndarray]:
+    """Ohne Nadel-Dreiecke: länger als 4 cm und fast eine Linie. Das Glätten erzeugt sie bei wenigen Knochen
+    (z. B. Th8, Humerus) an unsauberen Stellen; in der App wären sie feine Striche durchs Bild."""
+    e = punkte[dreiecke]
+    kanten = np.linalg.norm(e - np.roll(e, 1, axis=1), axis=2)
+    laengste = kanten.max(axis=1)
+    flaeche = 0.5 * np.linalg.norm(np.cross(e[:, 1] - e[:, 0], e[:, 2] - e[:, 0]), axis=1)
+    nadel = ((laengste > NADEL_LAENGE) & (2 * flaeche < NADEL_FORM * laengste**2)) | (laengste > max_kante)
+    return punkte, dreiecke[~nadel]
+
+
 def baue_knochen(bf: BlendFile, knochen: list[tuple[str, str]]) -> tuple[list, dict]:
     """(ID, Z-Anatomy-Name) → geglättete Teile und Bericht je Knochen."""
     teile, bericht = [], {}
@@ -67,7 +82,8 @@ def baue_knochen(bf: BlendFile, knochen: list[tuple[str, str]]) -> tuple[list, d
         p, d = bereinigen(*weltgeometrie(bf, objektname))
         vorher = mittlere_kante(p, d) * 1000
         stufen = stufen_fuer(vorher)
-        pg, dg = glaetten(p, d, stufen)
+        groesse = float(np.linalg.norm(p.max(0) - p.min(0)))  # längste Kante nie über 60 % der Knochengröße
+        pg, dg = bereinigen(*ohne_nadeln(*glaetten(p, d, stufen), max_kante=0.6 * groesse))
         teile.append((kennung, pg, dg))
         bericht[kennung] = {
             "zanatomy": objektname,

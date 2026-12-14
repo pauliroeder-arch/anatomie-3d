@@ -8897,6 +8897,8 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**U:** Latissimus dorsi, M. obliquus internus abdominis, M. transversus abdominis, M. quadratus lumborum, M. iliocostalis lumborum, Mm. multifidi",
+    "**A:** M. obliquus externus abdominis",
     "**Tastbar:** ja",
     "**Knochen:** Os coxae"
    ],
@@ -8907,7 +8909,20 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "latissimus-dorsi-r",
+     "obliquus-internus-abdominis-r",
+     "transversus-abdominis-r",
+     "quadratus-lumborum-r",
+     "iliocostalis-lumborum-r",
+     "multifidi-r"
+    ],
+    "A": [
+     "obliquus-externus-abdominis-r"
+    ]
+   }
   },
   {
    "id": "crista-iliaca-l",
@@ -8930,6 +8945,8 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**U:** Latissimus dorsi, M. obliquus internus abdominis, M. transversus abdominis, M. quadratus lumborum, M. iliocostalis lumborum, Mm. multifidi",
+    "**A:** M. obliquus externus abdominis",
     "**Tastbar:** ja",
     "**Knochen:** Os coxae"
    ],
@@ -8940,7 +8957,20 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "latissimus-dorsi-l",
+     "obliquus-internus-abdominis-l",
+     "transversus-abdominis-l",
+     "quadratus-lumborum-l",
+     "iliocostalis-lumborum-l",
+     "multifidi-l"
+    ],
+    "A": [
+     "obliquus-externus-abdominis-l"
+    ]
+   }
   },
   {
    "id": "spina-iliaca-anterior-superior",
@@ -8963,7 +8993,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**U:** Tensor fasciae latae, Sartorius",
+    "**U:** Tensor fasciae latae, Sartorius, M. obliquus internus abdominis, M. transversus abdominis",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -8980,7 +9010,9 @@
    "abfrage": {
     "U": [
      "tensor-fasciae-latae-r",
-     "sartorius-r"
+     "sartorius-r",
+     "obliquus-internus-abdominis-r",
+     "transversus-abdominis-r"
     ]
    }
   },
@@ -9005,7 +9037,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**U:** Tensor fasciae latae, Sartorius",
+    "**U:** Tensor fasciae latae, Sartorius, M. obliquus internus abdominis, M. transversus abdominis",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -9022,7 +9054,9 @@
    "abfrage": {
     "U": [
      "tensor-fasciae-latae-l",
-     "sartorius-l"
+     "sartorius-l",
+     "obliquus-internus-abdominis-l",
+     "transversus-abdominis-l"
     ]
    }
   },
@@ -10209,6 +10243,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** M. obliquus externus abdominis",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -10218,7 +10253,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "obliquus-externus-abdominis-r"
+    ]
+   }
   },
   {
    "id": "tuberculum-pubicum-l",
@@ -10241,6 +10281,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** M. obliquus externus abdominis",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -10250,7 +10291,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "obliquus-externus-abdominis-l"
+    ]
+   }
   },
   {
    "id": "pecten-ossis-pubis",
@@ -10352,6 +10398,7 @@
    "radius": 0.02,
    "kern": [
     "**U:** Pectineus, Adductor longus",
+    "**A:** M. rectus abdominis",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -10367,6 +10414,9 @@
     "U": [
      "pectineus-r",
      "adductor-longus-r"
+    ],
+    "A": [
+     "rectus-abdominis-r"
     ]
    }
   },
@@ -10392,6 +10442,7 @@
    "radius": 0.02,
    "kern": [
     "**U:** Pectineus, Adductor longus",
+    "**A:** M. rectus abdominis",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -10407,6 +10458,9 @@
     "U": [
      "pectineus-l",
      "adductor-longus-l"
+    ],
+    "A": [
+     "rectus-abdominis-l"
     ]
    }
   },
@@ -15365,6 +15419,8 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Deltoideus: Pars acromialis",
+    "**A:** Trapezius: Pars transversa",
     "**Tastbar:** ja",
     "**Knochen:** Scapula"
    ],
@@ -15376,7 +15432,15 @@
     "doccheck-scapula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "deltoideus-acromialis-r"
+    ],
+    "A": [
+     "trapezius-transversa-r"
+    ]
+   }
   },
   {
    "id": "acromion-l",
@@ -15399,6 +15463,8 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Deltoideus: Pars acromialis",
+    "**A:** Trapezius: Pars transversa",
     "**Tastbar:** ja",
     "**Knochen:** Scapula"
    ],
@@ -15410,7 +15476,15 @@
     "doccheck-scapula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "deltoideus-acromialis-l"
+    ],
+    "A": [
+     "trapezius-transversa-l"
+    ]
+   }
   },
   {
    "id": "spina-scapulae",
@@ -15433,6 +15507,8 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**U:** Deltoideus: Pars spinalis, Supraspinatus",
+    "**A:** Trapezius: Pars ascendens, Rhomboideus major, Rhomboideus minor, Levator scapulae",
     "**Tastbar:** ja",
     "**Knochen:** Scapula"
    ],
@@ -15444,7 +15520,19 @@
     "doccheck-scapula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "deltoideus-spinalis-r",
+     "supraspinatus-r"
+    ],
+    "A": [
+     "trapezius-ascendens-r",
+     "rhomboideus-major-r",
+     "rhomboideus-minor-r",
+     "levator-scapulae-r"
+    ]
+   }
   },
   {
    "id": "spina-scapulae-l",
@@ -15467,6 +15555,8 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**U:** Deltoideus: Pars spinalis, Supraspinatus",
+    "**A:** Trapezius: Pars ascendens, Rhomboideus major, Rhomboideus minor, Levator scapulae",
     "**Tastbar:** ja",
     "**Knochen:** Scapula"
    ],
@@ -15478,7 +15568,19 @@
     "doccheck-scapula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "deltoideus-spinalis-l",
+     "supraspinatus-l"
+    ],
+    "A": [
+     "trapezius-ascendens-l",
+     "rhomboideus-major-l",
+     "rhomboideus-minor-l",
+     "levator-scapulae-l"
+    ]
+   }
   },
   {
    "id": "processus-coracoideus",
@@ -15501,6 +15603,8 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Coracobrachialis, Biceps brachii: Caput breve",
+    "**A:** Pectoralis minor",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15511,7 +15615,16 @@
     "doccheck-scapula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "coracobrachialis-r",
+     "biceps-brachii-caput-breve-r"
+    ],
+    "A": [
+     "pectoralis-minor-r"
+    ]
+   }
   },
   {
    "id": "processus-coracoideus-l",
@@ -15534,6 +15647,8 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Coracobrachialis, Biceps brachii: Caput breve",
+    "**A:** Pectoralis minor",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15544,7 +15659,16 @@
     "doccheck-scapula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "coracobrachialis-l",
+     "biceps-brachii-caput-breve-l"
+    ],
+    "A": [
+     "pectoralis-minor-l"
+    ]
+   }
   },
   {
    "id": "cavitas-glenoidalis",
@@ -15633,6 +15757,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Biceps brachii: Caput longum",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15642,7 +15767,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "biceps-brachii-caput-longum-r"
+    ]
+   }
   },
   {
    "id": "tuberculum-supraglenoidale-l",
@@ -15665,6 +15795,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Biceps brachii: Caput longum",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15674,7 +15805,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "biceps-brachii-caput-longum-l"
+    ]
+   }
   },
   {
    "id": "tuberculum-infraglenoidale",
@@ -15697,6 +15833,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Triceps brachii: Caput longum",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15706,7 +15843,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "triceps-brachii-caput-longum-r"
+    ]
+   }
   },
   {
    "id": "tuberculum-infraglenoidale-l",
@@ -15729,6 +15871,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Triceps brachii: Caput longum",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15738,7 +15881,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "triceps-brachii-caput-longum-l"
+    ]
+   }
   },
   {
    "id": "margo-medialis-scapulae",
@@ -15761,6 +15909,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**A:** Rhomboideus major, Rhomboideus minor, Levator scapulae",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15771,7 +15920,14 @@
     "wikipedia-schulterblatt"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "rhomboideus-major-r",
+     "rhomboideus-minor-r",
+     "levator-scapulae-r"
+    ]
+   }
   },
   {
    "id": "margo-medialis-scapulae-l",
@@ -15794,6 +15950,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**A:** Rhomboideus major, Rhomboideus minor, Levator scapulae",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15804,7 +15961,14 @@
     "wikipedia-schulterblatt"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "rhomboideus-major-l",
+     "rhomboideus-minor-l",
+     "levator-scapulae-l"
+    ]
+   }
   },
   {
    "id": "margo-lateralis-scapulae",
@@ -15827,6 +15991,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**U:** Teres minor",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15837,7 +16002,12 @@
     "wikipedia-schulterblatt"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "teres-minor-r"
+    ]
+   }
   },
   {
    "id": "margo-lateralis-scapulae-l",
@@ -15860,6 +16030,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**U:** Teres minor",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15870,7 +16041,12 @@
     "wikipedia-schulterblatt"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "teres-minor-l"
+    ]
+   }
   },
   {
    "id": "angulus-superior-scapulae",
@@ -15893,6 +16069,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Serratus anterior",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15903,7 +16080,12 @@
     "wikipedia-schulterblatt"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "serratus-anterior-r"
+    ]
+   }
   },
   {
    "id": "angulus-superior-scapulae-l",
@@ -15926,6 +16108,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Serratus anterior",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15936,7 +16119,12 @@
     "wikipedia-schulterblatt"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "serratus-anterior-l"
+    ]
+   }
   },
   {
    "id": "angulus-inferior-scapulae",
@@ -15959,6 +16147,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Teres major, Latissimus dorsi",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -15969,7 +16158,13 @@
     "wikipedia-schulterblatt"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "teres-major-r",
+     "latissimus-dorsi-r"
+    ]
+   }
   },
   {
    "id": "angulus-inferior-scapulae-l",
@@ -15992,6 +16187,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Teres major, Latissimus dorsi",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -16002,7 +16198,13 @@
     "wikipedia-schulterblatt"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "teres-major-l",
+     "latissimus-dorsi-l"
+    ]
+   }
   },
   {
    "id": "fossa-supraspinata",
@@ -16025,6 +16227,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**U:** Supraspinatus",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -16034,7 +16237,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "supraspinatus-r"
+    ]
+   }
   },
   {
    "id": "fossa-supraspinata-l",
@@ -16057,6 +16265,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**U:** Supraspinatus",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -16066,7 +16275,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "supraspinatus-l"
+    ]
+   }
   },
   {
    "id": "fossa-infraspinata",
@@ -16089,6 +16303,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**U:** Infraspinatus",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -16098,7 +16313,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "infraspinatus-r"
+    ]
+   }
   },
   {
    "id": "fossa-infraspinata-l",
@@ -16121,6 +16341,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**U:** Infraspinatus",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -16130,7 +16351,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "infraspinatus-l"
+    ]
+   }
   },
   {
    "id": "fossa-subscapularis",
@@ -16153,6 +16379,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**U:** Subscapularis",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -16162,7 +16389,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "subscapularis-r"
+    ]
+   }
   },
   {
    "id": "fossa-subscapularis-l",
@@ -16185,6 +16417,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**U:** Subscapularis",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -16194,7 +16427,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "subscapularis-l"
+    ]
+   }
   },
   {
    "id": "caput-humeri",
@@ -16413,6 +16651,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Supraspinatus, Infraspinatus, Teres minor",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16422,7 +16661,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "supraspinatus-r",
+     "infraspinatus-r",
+     "teres-minor-r"
+    ]
+   }
   },
   {
    "id": "tuberculum-majus-l",
@@ -16445,6 +16691,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Supraspinatus, Infraspinatus, Teres minor",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16454,7 +16701,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "supraspinatus-l",
+     "infraspinatus-l",
+     "teres-minor-l"
+    ]
+   }
   },
   {
    "id": "tuberculum-minus",
@@ -16477,6 +16731,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Supraspinatus, Subscapularis",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16486,7 +16741,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "supraspinatus-r",
+     "subscapularis-r"
+    ]
+   }
   },
   {
    "id": "tuberculum-minus-l",
@@ -16509,6 +16770,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Supraspinatus, Subscapularis",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16518,7 +16780,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "supraspinatus-l",
+     "subscapularis-l"
+    ]
+   }
   },
   {
    "id": "sulcus-intertubercularis",
@@ -16541,6 +16809,8 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**U:** Biceps brachii: Caput longum",
+    "**A:** Latissimus dorsi",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16550,7 +16820,15 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "biceps-brachii-caput-longum-r"
+    ],
+    "A": [
+     "latissimus-dorsi-r"
+    ]
+   }
   },
   {
    "id": "sulcus-intertubercularis-l",
@@ -16573,6 +16851,8 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**U:** Biceps brachii: Caput longum",
+    "**A:** Latissimus dorsi",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16582,7 +16862,15 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "biceps-brachii-caput-longum-l"
+    ],
+    "A": [
+     "latissimus-dorsi-l"
+    ]
+   }
   },
   {
    "id": "crista-tuberculi-majoris",
@@ -16605,6 +16893,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**A:** Pectoralis major",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16614,7 +16903,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "pectoralis-major-r"
+    ]
+   }
   },
   {
    "id": "crista-tuberculi-majoris-l",
@@ -16637,6 +16931,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**A:** Pectoralis major",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16646,7 +16941,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "pectoralis-major-l"
+    ]
+   }
   },
   {
    "id": "crista-tuberculi-minoris",
@@ -16669,6 +16969,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**A:** Teres major, Latissimus dorsi, Coracobrachialis",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16678,7 +16979,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "teres-major-r",
+     "latissimus-dorsi-r",
+     "coracobrachialis-r"
+    ]
+   }
   },
   {
    "id": "crista-tuberculi-minoris-l",
@@ -16701,6 +17009,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**A:** Teres major, Latissimus dorsi, Coracobrachialis",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16710,7 +17019,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "teres-major-l",
+     "latissimus-dorsi-l",
+     "coracobrachialis-l"
+    ]
+   }
   },
   {
    "id": "tuberositas-deltoidea",
@@ -16733,6 +17049,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**A:** Deltoideus: Pars clavicularis, Deltoideus: Pars acromialis, Deltoideus: Pars spinalis",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16742,7 +17059,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "deltoideus-clavicularis-r",
+     "deltoideus-acromialis-r",
+     "deltoideus-spinalis-r"
+    ]
+   }
   },
   {
    "id": "tuberositas-deltoidea-l",
@@ -16765,6 +17089,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**A:** Deltoideus: Pars clavicularis, Deltoideus: Pars acromialis, Deltoideus: Pars spinalis",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16774,7 +17099,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "deltoideus-clavicularis-l",
+     "deltoideus-acromialis-l",
+     "deltoideus-spinalis-l"
+    ]
+   }
   },
   {
    "id": "epicondylus-medialis-humeri",
@@ -16797,6 +17129,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Pronator teres, Flexor carpi radialis, Palmaris longus, Flexor carpi ulnaris, Flexor digitorum superficialis",
     "**Tastbar:** ja",
     "**Knochen:** Humerus"
    ],
@@ -16807,7 +17140,16 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "pronator-teres-r",
+     "flexor-carpi-radialis-r",
+     "palmaris-longus-r",
+     "flexor-carpi-ulnaris-r",
+     "flexor-digitorum-superficialis-r"
+    ]
+   }
   },
   {
    "id": "epicondylus-medialis-humeri-l",
@@ -16830,6 +17172,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Pronator teres, Flexor carpi radialis, Palmaris longus, Flexor carpi ulnaris, Flexor digitorum superficialis",
     "**Tastbar:** ja",
     "**Knochen:** Humerus"
    ],
@@ -16840,7 +17183,16 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "pronator-teres-l",
+     "flexor-carpi-radialis-l",
+     "palmaris-longus-l",
+     "flexor-carpi-ulnaris-l",
+     "flexor-digitorum-superficialis-l"
+    ]
+   }
   },
   {
    "id": "epicondylus-lateralis-humeri",
@@ -16863,6 +17215,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Anconeus, Extensor carpi radialis brevis, Extensor digitorum, Extensor digiti minimi, Extensor carpi ulnaris, Supinator",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16872,7 +17225,17 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "anconeus-r",
+     "extensor-carpi-radialis-brevis-r",
+     "extensor-digitorum-r",
+     "extensor-digiti-minimi-r",
+     "extensor-carpi-ulnaris-r",
+     "supinator-r"
+    ]
+   }
   },
   {
    "id": "epicondylus-lateralis-humeri-l",
@@ -16895,6 +17258,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Anconeus, Extensor carpi radialis brevis, Extensor digitorum, Extensor digiti minimi, Extensor carpi ulnaris, Supinator",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -16904,7 +17268,17 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "anconeus-l",
+     "extensor-carpi-radialis-brevis-l",
+     "extensor-digitorum-l",
+     "extensor-digiti-minimi-l",
+     "extensor-carpi-ulnaris-l",
+     "supinator-l"
+    ]
+   }
   },
   {
    "id": "sulcus-nervi-ulnaris",
@@ -17253,6 +17627,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Biceps brachii: Caput longum, Biceps brachii: Caput breve",
     "**Knochen:** Radius"
    ],
    "mehr": [],
@@ -17262,7 +17637,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "biceps-brachii-caput-longum-r",
+     "biceps-brachii-caput-breve-r"
+    ]
+   }
   },
   {
    "id": "tuberositas-radii-l",
@@ -17285,6 +17666,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Biceps brachii: Caput longum, Biceps brachii: Caput breve",
     "**Knochen:** Radius"
    ],
    "mehr": [],
@@ -17294,7 +17676,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "biceps-brachii-caput-longum-l",
+     "biceps-brachii-caput-breve-l"
+    ]
+   }
   },
   {
    "id": "processus-styloideus-radii",
@@ -17317,6 +17705,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Brachioradialis",
     "**Knochen:** Radius"
    ],
    "mehr": [],
@@ -17327,7 +17716,12 @@
     "doccheck-radius"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "brachioradialis-r"
+    ]
+   }
   },
   {
    "id": "processus-styloideus-radii-l",
@@ -17350,6 +17744,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Brachioradialis",
     "**Knochen:** Radius"
    ],
    "mehr": [],
@@ -17360,7 +17755,12 @@
     "doccheck-radius"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "brachioradialis-l"
+    ]
+   }
   },
   {
    "id": "olecranon",
@@ -17383,6 +17783,8 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Flexor carpi ulnaris",
+    "**A:** Triceps brachii: Caput longum, Triceps brachii: Caput laterale, Triceps brachii: Caput mediale, Anconeus",
     "**Knochen:** Ulna"
    ],
    "mehr": [],
@@ -17393,7 +17795,18 @@
     "wikipedia-ulna"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "flexor-carpi-ulnaris-r"
+    ],
+    "A": [
+     "triceps-brachii-caput-longum-r",
+     "triceps-brachii-caput-laterale-r",
+     "triceps-brachii-caput-mediale-r",
+     "anconeus-r"
+    ]
+   }
   },
   {
    "id": "olecranon-l",
@@ -17416,6 +17829,8 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Flexor carpi ulnaris",
+    "**A:** Triceps brachii: Caput longum, Triceps brachii: Caput laterale, Triceps brachii: Caput mediale, Anconeus",
     "**Knochen:** Ulna"
    ],
    "mehr": [],
@@ -17426,7 +17841,18 @@
     "wikipedia-ulna"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "flexor-carpi-ulnaris-l"
+    ],
+    "A": [
+     "triceps-brachii-caput-longum-l",
+     "triceps-brachii-caput-laterale-l",
+     "triceps-brachii-caput-mediale-l",
+     "anconeus-l"
+    ]
+   }
   },
   {
    "id": "processus-coronoideus",
@@ -17449,6 +17875,8 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Pronator teres, Flexor digitorum superficialis",
+    "**A:** Brachialis",
     "**Knochen:** Ulna"
    ],
    "mehr": [],
@@ -17458,7 +17886,16 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "pronator-teres-r",
+     "flexor-digitorum-superficialis-r"
+    ],
+    "A": [
+     "brachialis-r"
+    ]
+   }
   },
   {
    "id": "processus-coronoideus-l",
@@ -17481,6 +17918,8 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** Pronator teres, Flexor digitorum superficialis",
+    "**A:** Brachialis",
     "**Knochen:** Ulna"
    ],
    "mehr": [],
@@ -17490,7 +17929,16 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "pronator-teres-l",
+     "flexor-digitorum-superficialis-l"
+    ],
+    "A": [
+     "brachialis-l"
+    ]
+   }
   },
   {
    "id": "tuberositas-ulnae",
@@ -17513,6 +17961,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Brachialis",
     "**Knochen:** Ulna"
    ],
    "mehr": [],
@@ -17522,7 +17971,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "brachialis-r"
+    ]
+   }
   },
   {
    "id": "tuberositas-ulnae-l",
@@ -17545,6 +17999,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**A:** Brachialis",
     "**Knochen:** Ulna"
    ],
    "mehr": [],
@@ -17554,7 +18009,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "A": [
+     "brachialis-l"
+    ]
+   }
   },
   {
    "id": "caput-ulnae",
@@ -17711,6 +18171,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** M. abductor pollicis brevis",
     "**Knochen:** Os scaphoideum"
    ],
    "mehr": [],
@@ -17720,7 +18181,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "abductor-pollicis-brevis-r"
+    ]
+   }
   },
   {
    "id": "tuberculum-ossis-scaphoidei-l",
@@ -17743,6 +18209,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** M. abductor pollicis brevis",
     "**Knochen:** Os scaphoideum"
    ],
    "mehr": [],
@@ -17752,7 +18219,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "abductor-pollicis-brevis-l"
+    ]
+   }
   },
   {
    "id": "hamulus-ossis-hamati",
@@ -17775,6 +18247,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** M. flexor digiti minimi brevis manus, M. opponens digiti minimi manus",
     "**Knochen:** Os hamatum"
    ],
    "mehr": [],
@@ -17785,7 +18258,13 @@
     "doccheck-os-hamatum"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "flexor-digiti-minimi-brevis-manus-r",
+     "opponens-digiti-minimi-manus-r"
+    ]
+   }
   },
   {
    "id": "hamulus-ossis-hamati-l",
@@ -17808,6 +18287,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**U:** M. flexor digiti minimi brevis manus, M. opponens digiti minimi manus",
     "**Knochen:** Os hamatum"
    ],
    "mehr": [],
@@ -17818,7 +18298,13 @@
     "doccheck-os-hamatum"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "abfrage": {
+    "U": [
+     "flexor-digiti-minimi-brevis-manus-l",
+     "opponens-digiti-minimi-manus-l"
+    ]
+   }
   },
   {
    "id": "dens-axis",
@@ -21478,6 +21964,3674 @@
    "aussehen": "sehne"
   },
   {
+   "id": "trapezius-descendens-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. trapezius, Pars descendens",
+   "deutsch": "",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6",
+    "**A:** laterales Drittel Clavicula",
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv)"
+   ],
+   "mehr": [
+    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Trapezius"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "trapezius-descendens-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. trapezius, Pars descendens",
+   "deutsch": "",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6",
+    "**A:** laterales Drittel Clavicula",
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv)"
+   ],
+   "mehr": [
+    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Trapezius"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "trapezius-transversa-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. trapezius, Pars transversa",
+   "deutsch": "",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Dornfortsätze C7–Th3",
+    "**A:** Acromion",
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4"
+   ],
+   "mehr": [
+    "**Funktion:** zieht die Scapula zur Wirbelsäule (Retraktion)",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Trapezius"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "trapezius-transversa-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. trapezius, Pars transversa",
+   "deutsch": "",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Dornfortsätze C7–Th3",
+    "**A:** Acromion",
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4"
+   ],
+   "mehr": [
+    "**Funktion:** zieht die Scapula zur Wirbelsäule (Retraktion)",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Trapezius"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "trapezius-ascendens-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. trapezius, Pars ascendens",
+   "deutsch": "",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Dornfortsätze Th4–Th12",
+    "**A:** Spina scapulae",
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4"
+   ],
+   "mehr": [
+    "**Funktion:** senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale)",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Trapezius"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "trapezius-ascendens-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. trapezius, Pars ascendens",
+   "deutsch": "",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Dornfortsätze Th4–Th12",
+    "**A:** Spina scapulae",
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4"
+   ],
+   "mehr": [
+    "**Funktion:** senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale)",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Trapezius"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "rhomboideus-major-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rhomboideus major",
+   "deutsch": "Großer Rautenmuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Dornfortsätze Th1–Th4, Lig. supraspinale",
+    "**A:** Margo medialis scapulae (unterhalb der Spina scapulae)",
+    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)"
+   ],
+   "mehr": [
+    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "rhomboideus-major-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rhomboideus major",
+   "deutsch": "Großer Rautenmuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Dornfortsätze Th1–Th4, Lig. supraspinale",
+    "**A:** Margo medialis scapulae (unterhalb der Spina scapulae)",
+    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)"
+   ],
+   "mehr": [
+    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "rhomboideus-minor-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rhomboideus minor",
+   "deutsch": "Kleiner Rautenmuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Dornfortsätze C6–C7, Lig. nuchae",
+    "**A:** Margo medialis scapulae (in Höhe der Spina scapulae)",
+    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)"
+   ],
+   "mehr": [
+    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "rhomboideus-minor-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rhomboideus minor",
+   "deutsch": "Kleiner Rautenmuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Dornfortsätze C6–C7, Lig. nuchae",
+    "**A:** Margo medialis scapulae (in Höhe der Spina scapulae)",
+    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)"
+   ],
+   "mehr": [
+    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "levator-scapulae-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. levator scapulae",
+   "deutsch": "Schulterblattheber",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Procc. transversi C1–C2, Tubercula posteriora C3–C4",
+    "**A:** Angulus superior und Margo medialis scapulae (oberhalb der Spina scapulae)",
+    "**I:** N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5)"
+   ],
+   "mehr": [
+    "**Funktion:** hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "levator-scapulae-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. levator scapulae",
+   "deutsch": "Schulterblattheber",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Procc. transversi C1–C2, Tubercula posteriora C3–C4",
+    "**A:** Angulus superior und Margo medialis scapulae (oberhalb der Spina scapulae)",
+    "**I:** N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5)"
+   ],
+   "mehr": [
+    "**Funktion:** hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "serratus-anterior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. serratus anterior",
+   "deutsch": "vorderer Sägemuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Rippen 1–9: Pars superior 1.–2., Pars intermedia 2.–3., Pars inferior 4.–9. Rippe",
+    "**A:** Pars superior: Angulus superior scapulae; Pars intermedia: Margo medialis; Pars inferior: Margo medialis und Angulus inferior",
+    "**I:** N. thoracicus longus (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "serratus-anterior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. serratus anterior",
+   "deutsch": "vorderer Sägemuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Rippen 1–9: Pars superior 1.–2., Pars intermedia 2.–3., Pars inferior 4.–9. Rippe",
+    "**A:** Pars superior: Angulus superior scapulae; Pars intermedia: Margo medialis; Pars inferior: Margo medialis und Angulus inferior",
+    "**I:** N. thoracicus longus (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pectoralis-minor-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pectoralis minor",
+   "deutsch": "kleinerer Brustmuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** 3.–5. Rippe",
+    "**A:** Proc. coracoideus (medialer Rand, kraniale Fläche)",
+    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pectoralis-minor-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pectoralis minor",
+   "deutsch": "kleinerer Brustmuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** 3.–5. Rippe",
+    "**A:** Proc. coracoideus (medialer Rand, kraniale Fläche)",
+    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "subclavius-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. subclavius",
+   "deutsch": "Unterschlüsselbeinmuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** 1. Rippe und 1. Rippenknorpel",
+    "**A:** Unterseite Clavicula (mittleres und laterales Drittel), zwischen Lig. costoclaviculare und Lig. conoideum",
+    "**I:** N. subclavius (C5, C6)"
+   ],
+   "mehr": [
+    "**Funktion:** zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "subclavius-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. subclavius",
+   "deutsch": "Unterschlüsselbeinmuskel",
+   "region": "Schultergürtelmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** 1. Rippe und 1. Rippenknorpel",
+    "**A:** Unterseite Clavicula (mittleres und laterales Drittel), zwischen Lig. costoclaviculare und Lig. conoideum",
+    "**I:** N. subclavius (C5, C6)"
+   ],
+   "mehr": [
+    "**Funktion:** zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen",
+    "**Gruppe:** Schultergürtelmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "deltoideus-clavicularis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. deltoideus, Pars clavicularis",
+   "deutsch": "",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** laterales Drittel Clavicula",
+    "**A:** Tuberositas deltoidea",
+    "**I:** N. axillaris (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Deltoideus"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "deltoideus-clavicularis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. deltoideus, Pars clavicularis",
+   "deutsch": "",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** laterales Drittel Clavicula",
+    "**A:** Tuberositas deltoidea",
+    "**I:** N. axillaris (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Deltoideus"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "deltoideus-acromialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. deltoideus, Pars acromialis",
+   "deutsch": "",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Acromion",
+    "**A:** Tuberositas deltoidea",
+    "**I:** N. axillaris (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Deltoideus"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "deltoideus-acromialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. deltoideus, Pars acromialis",
+   "deutsch": "",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Acromion",
+    "**A:** Tuberositas deltoidea",
+    "**I:** N. axillaris (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Deltoideus"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "deltoideus-spinalis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. deltoideus, Pars spinalis",
+   "deutsch": "",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Spina scapulae",
+    "**A:** Tuberositas deltoidea",
+    "**I:** N. axillaris (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Deltoideus"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "deltoideus-spinalis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. deltoideus, Pars spinalis",
+   "deutsch": "",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Spina scapulae",
+    "**A:** Tuberositas deltoidea",
+    "**I:** N. axillaris (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Deltoideus"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "supraspinatus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. supraspinatus",
+   "deutsch": "Obergrätenmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Fossa supraspinata, Spina scapulae, Fascia supraspinata",
+    "**A:** Tuberculum majus (ventrale Seite), meist auch Tuberculum minus; Gelenkkapsel",
+    "**I:** N. suprascapularis (C4–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "supraspinatus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. supraspinatus",
+   "deutsch": "Obergrätenmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Fossa supraspinata, Spina scapulae, Fascia supraspinata",
+    "**A:** Tuberculum majus (ventrale Seite), meist auch Tuberculum minus; Gelenkkapsel",
+    "**I:** N. suprascapularis (C4–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "infraspinatus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. infraspinatus",
+   "deutsch": "Untergrätenmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Fossa infraspinata",
+    "**A:** Tuberculum majus",
+    "**I:** N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich"
+   ],
+   "mehr": [
+    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "infraspinatus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. infraspinatus",
+   "deutsch": "Untergrätenmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Fossa infraspinata",
+    "**A:** Tuberculum majus",
+    "**I:** N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich"
+   ],
+   "mehr": [
+    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "teres-minor-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. teres minor",
+   "deutsch": "kleinerer Rundmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Margo lateralis scapulae",
+    "**A:** Tuberculum majus (untere Facette)",
+    "**I:** N. axillaris (C5–C6, gelegentlich C4)"
+   ],
+   "mehr": [
+    "**Funktion:** Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "teres-minor-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. teres minor",
+   "deutsch": "kleinerer Rundmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Margo lateralis scapulae",
+    "**A:** Tuberculum majus (untere Facette)",
+    "**I:** N. axillaris (C5–C6, gelegentlich C4)"
+   ],
+   "mehr": [
+    "**Funktion:** Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "subscapularis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. subscapularis",
+   "deutsch": "Unterschulterblattmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Fossa subscapularis",
+    "**A:** Tuberculum minus",
+    "**I:** Nn. subscapulares (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "subscapularis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. subscapularis",
+   "deutsch": "Unterschulterblattmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Fossa subscapularis",
+    "**A:** Tuberculum minus",
+    "**I:** Nn. subscapulares (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "teres-major-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. teres major",
+   "deutsch": "größerer Rundmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Angulus inferior scapulae",
+    "**A:** Crista tuberculi minoris",
+    "**I:** N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Innenrotation, Adduktion, Retroversion (Schürzengriff)",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "teres-major-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. teres major",
+   "deutsch": "größerer Rundmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Angulus inferior scapulae",
+    "**A:** Crista tuberculi minoris",
+    "**I:** N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Innenrotation, Adduktion, Retroversion (Schürzengriff)",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "latissimus-dorsi-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. latissimus dorsi",
+   "deutsch": "Großer Rückenmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Dornfortsätze Th7–Th12 und L1–L5, Os sacrum, Fascia thoracolumbalis (mit Lig. supraspinale), 9.–12. Rippe, Crista iliaca; inkonstant Angulus inferior scapulae",
+    "**A:** Crista tuberculi minoris und Sulcus intertubercularis (zwischen den Ansätzen von Teres major und Pectoralis major)",
+    "**I:** N. thoracodorsalis (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "latissimus-dorsi-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. latissimus dorsi",
+   "deutsch": "Großer Rückenmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Dornfortsätze Th7–Th12 und L1–L5, Os sacrum, Fascia thoracolumbalis (mit Lig. supraspinale), 9.–12. Rippe, Crista iliaca; inkonstant Angulus inferior scapulae",
+    "**A:** Crista tuberculi minoris und Sulcus intertubercularis (zwischen den Ansätzen von Teres major und Pectoralis major)",
+    "**I:** N. thoracodorsalis (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pectoralis-major-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pectoralis major",
+   "deutsch": "großer Brustmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Pars clavicularis: mediale Hälfte Clavicula; Pars sternocostalis: Sternum (Manubrium, Corpus) und Rippenknorpel 2–6 (7); Pars abdominalis: vorderes Blatt der Rektusscheide",
+    "**A:** Crista tuberculi majoris",
+    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pectoralis-major-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pectoralis major",
+   "deutsch": "großer Brustmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Pars clavicularis: mediale Hälfte Clavicula; Pars sternocostalis: Sternum (Manubrium, Corpus) und Rippenknorpel 2–6 (7); Pars abdominalis: vorderes Blatt der Rektusscheide",
+    "**A:** Crista tuberculi majoris",
+    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "coracobrachialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. coracobrachialis",
+   "deutsch": "Hakenarmmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Proc. coracoideus",
+    "**A:** Facies anterior medialis des Humerusschafts (distal der Crista tuberculi minoris)",
+    "**I:** N. musculocutaneus (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Innenrotation, Adduktion, Anteversion",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "coracobrachialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. coracobrachialis",
+   "deutsch": "Hakenarmmuskel",
+   "region": "Schultergelenkmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Proc. coracoideus",
+    "**A:** Facies anterior medialis des Humerusschafts (distal der Crista tuberculi minoris)",
+    "**I:** N. musculocutaneus (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Innenrotation, Adduktion, Anteversion",
+    "**Gruppe:** Schultergelenkmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "biceps-brachii-caput-longum-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. biceps brachii, Caput longum",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuberculum supraglenoidale (Sehne durch den Sulcus intertubercularis)",
+    "**A:** Tuberositas radii (proximal, Apex); Aponeurosis musculi bicipitis in die Unterarmfaszie",
+    "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+   ],
+   "mehr": [
+    "**Funktion:** stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Biceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "biceps-brachii-caput-longum-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. biceps brachii, Caput longum",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuberculum supraglenoidale (Sehne durch den Sulcus intertubercularis)",
+    "**A:** Tuberositas radii (proximal, Apex); Aponeurosis musculi bicipitis in die Unterarmfaszie",
+    "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+   ],
+   "mehr": [
+    "**Funktion:** stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Biceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "biceps-brachii-caput-breve-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. biceps brachii, Caput breve",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Proc. coracoideus",
+    "**A:** Tuberositas radii (distaler Teil); Aponeurosis musculi bicipitis in die Unterarmfaszie",
+    "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Biceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "biceps-brachii-caput-breve-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. biceps brachii, Caput breve",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Proc. coracoideus",
+    "**A:** Tuberositas radii (distaler Teil); Aponeurosis musculi bicipitis in die Unterarmfaszie",
+    "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Biceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "brachialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. brachialis",
+   "deutsch": "Oberarmmuskel",
+   "region": "Oberarmmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** distale Hälfte der Facies anterior und des Margo anterior humeri, Septa intermuscularia brachii (mediale und laterale)",
+    "**A:** Tuberositas ulnae und Proc. coronoideus",
+    "**I:** N. musculocutaneus (C5–C6, ggf. C7); kleiner Teil N. radialis (wohl Propriozeption)"
+   ],
+   "mehr": [
+    "**Funktion:** stärkster Beuger im Ellenbogen, in Pronation und Supination",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "brachialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. brachialis",
+   "deutsch": "Oberarmmuskel",
+   "region": "Oberarmmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** distale Hälfte der Facies anterior und des Margo anterior humeri, Septa intermuscularia brachii (mediale und laterale)",
+    "**A:** Tuberositas ulnae und Proc. coronoideus",
+    "**I:** N. musculocutaneus (C5–C6, ggf. C7); kleiner Teil N. radialis (wohl Propriozeption)"
+   ],
+   "mehr": [
+    "**Funktion:** stärkster Beuger im Ellenbogen, in Pronation und Supination",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "triceps-brachii-caput-longum-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. triceps brachii, Caput longum",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuberculum infraglenoidale",
+    "**A:** Olecranon",
+    "**I:** N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Triceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "triceps-brachii-caput-longum-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. triceps brachii, Caput longum",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuberculum infraglenoidale",
+    "**A:** Olecranon",
+    "**I:** N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Triceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "triceps-brachii-caput-laterale-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. triceps brachii, Caput laterale",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies posterior und Margo lateralis humeri, lateral und proximal des Sulcus nervi radialis; Septum intermusculare laterale",
+    "**A:** Olecranon",
+    "**I:** N. radialis (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Triceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "triceps-brachii-caput-laterale-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. triceps brachii, Caput laterale",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies posterior und Margo lateralis humeri, lateral und proximal des Sulcus nervi radialis; Septum intermusculare laterale",
+    "**A:** Olecranon",
+    "**I:** N. radialis (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Triceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "triceps-brachii-caput-mediale-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. triceps brachii, Caput mediale",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies posterior und Margo medialis humeri, medial und distal des Sulcus nervi radialis; Septum intermusculare mediale",
+    "**A:** Olecranon",
+    "**I:** N. radialis (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Ellenbogen",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Triceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "triceps-brachii-caput-mediale-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. triceps brachii, Caput mediale",
+   "deutsch": "",
+   "region": "Oberarmmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies posterior und Margo medialis humeri, medial und distal des Sulcus nervi radialis; Septum intermusculare mediale",
+    "**A:** Olecranon",
+    "**I:** N. radialis (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Ellenbogen",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Triceps brachii"
+   ],
+   "im_skript": true
+  },
+  {
+   "id": "anconeus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. anconeus",
+   "deutsch": "Ellenbogenmuskel",
+   "region": "Oberarmmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri; teils Gelenkkapsel",
+    "**A:** laterale Seite des Olecranon, proximales Viertel der Hinterfläche der Ulna",
+    "**I:** N. radialis (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "anconeus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. anconeus",
+   "deutsch": "Ellenbogenmuskel",
+   "region": "Oberarmmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri; teils Gelenkkapsel",
+    "**A:** laterale Seite des Olecranon, proximales Viertel der Hinterfläche der Ulna",
+    "**I:** N. radialis (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation",
+    "**Gruppe:** Oberarmmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pronator-teres-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pronator teres",
+   "deutsch": "runder Einwärtsdreher",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput humerale: Epicondylus medialis humeri (gemeinsame Flexorensehne), Fascia antebrachii; Caput ulnare: Proc. coronoideus ulnae",
+    "**A:** Mitte der Außenseite des Radius (mittleres Drittel, Facies lateralis; Tuberositas pronatoria)",
+    "**I:** N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel)"
+   ],
+   "mehr": [
+    "**Funktion:** Pronation; Flexion im Ellenbogen (nachrangig)",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pronator-teres-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pronator teres",
+   "deutsch": "runder Einwärtsdreher",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput humerale: Epicondylus medialis humeri (gemeinsame Flexorensehne), Fascia antebrachii; Caput ulnare: Proc. coronoideus ulnae",
+    "**A:** Mitte der Außenseite des Radius (mittleres Drittel, Facies lateralis; Tuberositas pronatoria)",
+    "**I:** N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel)"
+   ],
+   "mehr": [
+    "**Funktion:** Pronation; Flexion im Ellenbogen (nachrangig)",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-carpi-radialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor carpi radialis",
+   "deutsch": "speichenseitiger Handbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Epicondylus medialis humeri, Fascia antebrachii",
+    "**A:** Basis Os metacarpale II und (kleinerer Teil) III; Sehne in der Furche des Os trapezium",
+    "**I:** N. medianus (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend)",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-carpi-radialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor carpi radialis",
+   "deutsch": "speichenseitiger Handbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Epicondylus medialis humeri, Fascia antebrachii",
+    "**A:** Basis Os metacarpale II und (kleinerer Teil) III; Sehne in der Furche des Os trapezium",
+    "**I:** N. medianus (C5–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend)",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "palmaris-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. palmaris longus",
+   "deutsch": "langer Hohlhandmuskel",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Epicondylus medialis humeri, Fascia antebrachii",
+    "**A:** Retinaculum flexorum (Lig. carpi transversum) und Palmaraponeurose",
+    "**I:** N. medianus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "palmaris-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. palmaris longus",
+   "deutsch": "langer Hohlhandmuskel",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Epicondylus medialis humeri, Fascia antebrachii",
+    "**A:** Retinaculum flexorum (Lig. carpi transversum) und Palmaraponeurose",
+    "**I:** N. medianus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-carpi-ulnaris-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor carpi ulnaris",
+   "deutsch": "ulnarer Handbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput humerale: Epicondylus medialis humeri, Fascia antebrachii; Caput ulnare: Olecranon (medial) und obere 2/3 des Hinterrands der Ulna",
+    "**A:** Os pisiforme, über Bandzüge Os hamatum und Os metacarpale V",
+    "**I:** N. ulnaris (C7–Th1)"
+   ],
+   "mehr": [
+    "**Funktion:** Palmarflexion im Handgelenk, Ulnarabduktion",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-carpi-ulnaris-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor carpi ulnaris",
+   "deutsch": "ulnarer Handbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput humerale: Epicondylus medialis humeri, Fascia antebrachii; Caput ulnare: Olecranon (medial) und obere 2/3 des Hinterrands der Ulna",
+    "**A:** Os pisiforme, über Bandzüge Os hamatum und Os metacarpale V",
+    "**I:** N. ulnaris (C7–Th1)"
+   ],
+   "mehr": [
+    "**Funktion:** Palmarflexion im Handgelenk, Ulnarabduktion",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digitorum-superficialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digitorum superficialis",
+   "deutsch": "oberflächlicher Fingerbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput humeroulnare: Epicondylus medialis humeri, Proc. coronoideus ulnae, Fascia antebrachii; Caput radiale: Vorderfläche des Radius",
+    "**A:** vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Mittelphalangen der Finger II–V",
+    "**I:** N. medianus (C7–Th1)"
+   ],
+   "mehr": [
+    "**Funktion:** Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digitorum-superficialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digitorum superficialis",
+   "deutsch": "oberflächlicher Fingerbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput humeroulnare: Epicondylus medialis humeri, Proc. coronoideus ulnae, Fascia antebrachii; Caput radiale: Vorderfläche des Radius",
+    "**A:** vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Mittelphalangen der Finger II–V",
+    "**I:** N. medianus (C7–Th1)"
+   ],
+   "mehr": [
+    "**Funktion:** Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digitorum-profundus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digitorum profundus",
+   "deutsch": "tiefer Fingerbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies anterior der Ulna, Membrana interossea antebrachii (Palmarseite)",
+    "**A:** vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Endphalangen der Finger II–V",
+    "**I:** N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V (C7–Th1)"
+   ],
+   "mehr": [
+    "**Funktion:** Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digitorum-profundus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digitorum profundus",
+   "deutsch": "tiefer Fingerbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies anterior der Ulna, Membrana interossea antebrachii (Palmarseite)",
+    "**A:** vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Endphalangen der Finger II–V",
+    "**I:** N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V (C7–Th1)"
+   ],
+   "mehr": [
+    "**Funktion:** Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-pollicis-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor pollicis longus",
+   "deutsch": "langer Daumenbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies anterior des Radius, Membrana interossea antebrachii (Palmarseite)",
+    "**A:** Endphalanx des Daumens",
+    "**I:** N. medianus bzw. N. interosseus anterior (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-pollicis-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor pollicis longus",
+   "deutsch": "langer Daumenbeuger",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies anterior des Radius, Membrana interossea antebrachii (Palmarseite)",
+    "**A:** Endphalanx des Daumens",
+    "**I:** N. medianus bzw. N. interosseus anterior (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pronator-quadratus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pronator quadratus",
+   "deutsch": "quadratischer Einwärtswender",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Margo anterior des distalen Viertels der Ulna",
+    "**A:** Facies anterior des Radius (distales Viertel)",
+    "**I:** N. interosseus anterior (aus N. medianus) (C6–Th1)"
+   ],
+   "mehr": [
+    "**Funktion:** Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "pronator-quadratus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pronator quadratus",
+   "deutsch": "quadratischer Einwärtswender",
+   "region": "Unterarmmuskeln (Flexoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Margo anterior des distalen Viertels der Ulna",
+    "**A:** Facies anterior des Radius (distales Viertel)",
+    "**I:** N. interosseus anterior (aus N. medianus) (C6–Th1)"
+   ],
+   "mehr": [
+    "**Funktion:** Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk",
+    "**Gruppe:** Unterarmmuskeln (Flexoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "brachioradialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. brachioradialis",
+   "deutsch": "Oberarm-Speichenmuskel",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** obere 2/3 der Crista supracondylaris lateralis (Margo lateralis humeri), Septum intermusculare brachii laterale",
+    "**A:** Proc. styloideus radii",
+    "**I:** N. radialis (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "brachioradialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. brachioradialis",
+   "deutsch": "Oberarm-Speichenmuskel",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** obere 2/3 der Crista supracondylaris lateralis (Margo lateralis humeri), Septum intermusculare brachii laterale",
+    "**A:** Proc. styloideus radii",
+    "**I:** N. radialis (C5–C6)"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-carpi-radialis-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor carpi radialis longus",
+   "deutsch": "langer speichenseitiger Handstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Crista supracondylaris lateralis (unteres Drittel des Humerus), Septum intermusculare brachii laterale",
+    "**A:** Basis Os metacarpale II (dorsal)",
+    "**I:** N. radialis (C6–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-carpi-radialis-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor carpi radialis longus",
+   "deutsch": "langer speichenseitiger Handstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Crista supracondylaris lateralis (unteres Drittel des Humerus), Septum intermusculare brachii laterale",
+    "**A:** Basis Os metacarpale II (dorsal)",
+    "**I:** N. radialis (C6–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-carpi-radialis-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor carpi radialis brevis",
+   "deutsch": "kurzer speichenseitiger Handstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri",
+    "**A:** Basis Os metacarpale III",
+    "**I:** N. radialis, Ramus profundus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-carpi-radialis-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor carpi radialis brevis",
+   "deutsch": "kurzer speichenseitiger Handstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri",
+    "**A:** Basis Os metacarpale III",
+    "**I:** N. radialis, Ramus profundus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-digitorum-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor digitorum",
+   "deutsch": "Fingerstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri, Septen, Fascia antebrachii",
+    "**A:** vier Sehnen (4. Sehnenfach) in die Dorsalaponeurose der Finger II–V, an Mittel- und Endphalangen",
+    "**I:** N. radialis, Ramus profundus (C6–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-digitorum-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor digitorum",
+   "deutsch": "Fingerstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri, Septen, Fascia antebrachii",
+    "**A:** vier Sehnen (4. Sehnenfach) in die Dorsalaponeurose der Finger II–V, an Mittel- und Endphalangen",
+    "**I:** N. radialis, Ramus profundus (C6–C7)"
+   ],
+   "mehr": [
+    "**Funktion:** Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-digiti-minimi-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor digiti minimi",
+   "deutsch": "Kleinfingerstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri (medial des Extensor digitorum), Septen",
+    "**A:** Dorsalaponeurose des Fingers V, an Mittel- und Endphalanx",
+    "**I:** N. radialis, Ramus profundus (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Streckung des Fingers V; unterstützt Ulnarabduktion",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-digiti-minimi-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor digiti minimi",
+   "deutsch": "Kleinfingerstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri (medial des Extensor digitorum), Septen",
+    "**A:** Dorsalaponeurose des Fingers V, an Mittel- und Endphalanx",
+    "**I:** N. radialis, Ramus profundus (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Streckung des Fingers V; unterstützt Ulnarabduktion",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-carpi-ulnaris-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor carpi ulnaris",
+   "deutsch": "ulnarer Handstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput humerale: Epicondylus lateralis humeri; Caput ulnare: dorsale Kante der Ulna; Fascia antebrachii",
+    "**A:** Basis Os metacarpale V (Tuberculum)",
+    "**I:** N. radialis, Ramus profundus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Ulnarabduktion, Extension im Handgelenk",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-carpi-ulnaris-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor carpi ulnaris",
+   "deutsch": "ulnarer Handstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput humerale: Epicondylus lateralis humeri; Caput ulnare: dorsale Kante der Ulna; Fascia antebrachii",
+    "**A:** Basis Os metacarpale V (Tuberculum)",
+    "**I:** N. radialis, Ramus profundus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Ulnarabduktion, Extension im Handgelenk",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "supinator-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. supinator",
+   "deutsch": "Auswärtsdreher",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri, Lig. collaterale radiale, Lig. anulare, Crista musculi supinatoris (Ulna)",
+    "**A:** oberes Drittel des Radius (manschettenförmig bis zum Ansatz des Pronator teres)",
+    "**I:** N. radialis, Ramus profundus (C5–C6); durchbohrt den Muskel (Leitmuskel)"
+   ],
+   "mehr": [
+    "**Funktion:** Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung)",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "supinator-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. supinator",
+   "deutsch": "Auswärtsdreher",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Epicondylus lateralis humeri, Lig. collaterale radiale, Lig. anulare, Crista musculi supinatoris (Ulna)",
+    "**A:** oberes Drittel des Radius (manschettenförmig bis zum Ansatz des Pronator teres)",
+    "**I:** N. radialis, Ramus profundus (C5–C6); durchbohrt den Muskel (Leitmuskel)"
+   ],
+   "mehr": [
+    "**Funktion:** Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung)",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-pollicis-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor pollicis longus",
+   "deutsch": "langer Daumenspreizer",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies posterior von Ulna und Radius, Membrana interossea antebrachii",
+    "**A:** Basis Os metacarpale I und Os trapezium",
+    "**I:** N. radialis, Ramus profundus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-pollicis-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor pollicis longus",
+   "deutsch": "langer Daumenspreizer",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies posterior von Ulna und Radius, Membrana interossea antebrachii",
+    "**A:** Basis Os metacarpale I und Os trapezium",
+    "**I:** N. radialis, Ramus profundus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-pollicis-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor pollicis brevis",
+   "deutsch": "kurzer Daumenstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies posterior des Radius, Membrana interossea antebrachii",
+    "**A:** proximale Phalanx des Daumens",
+    "**I:** N. radialis, Ramus profundus (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Abduktion der Grundphalanx des Daumens",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-pollicis-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor pollicis brevis",
+   "deutsch": "kurzer Daumenstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies posterior des Radius, Membrana interossea antebrachii",
+    "**A:** proximale Phalanx des Daumens",
+    "**I:** N. radialis, Ramus profundus (C6–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Abduktion der Grundphalanx des Daumens",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-pollicis-longus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor pollicis longus",
+   "deutsch": "langer Daumenstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies posterior der Ulna, Membrana interossea antebrachii",
+    "**A:** Phalanx distalis des Daumens (dorsal)",
+    "**I:** N. interosseus posterior aus dem Ramus profundus des N. radialis (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk)",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-pollicis-longus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor pollicis longus",
+   "deutsch": "langer Daumenstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies posterior der Ulna, Membrana interossea antebrachii",
+    "**A:** Phalanx distalis des Daumens (dorsal)",
+    "**I:** N. interosseus posterior aus dem Ramus profundus des N. radialis (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk)",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-indicis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor indicis",
+   "deutsch": "Zeigefingerstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies posterior der Ulna, Membrana interossea antebrachii",
+    "**A:** Dorsalaponeurose des Zeigefingers (mit der Sehne des Extensor digitorum)",
+    "**I:** N. radialis, Ramus profundus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension des Zeigefingers",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "extensor-indicis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. extensor indicis",
+   "deutsch": "Zeigefingerstrecker",
+   "region": "Unterarmmuskeln (Extensoren)",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies posterior der Ulna, Membrana interossea antebrachii",
+    "**A:** Dorsalaponeurose des Zeigefingers (mit der Sehne des Extensor digitorum)",
+    "**I:** N. radialis, Ramus profundus (C7–C8)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension des Zeigefingers",
+    "**Gruppe:** Unterarmmuskeln (Extensoren)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-pollicis-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor pollicis brevis",
+   "deutsch": "kurzer Daumenspreizer",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Os trapezium, Tuberculum ossis scaphoidei, Retinaculum flexorum",
+    "**A:** über ein Sesambein an der lateralen Seite der Basis der Grundphalanx des Daumens",
+    "**I:** N. medianus"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition",
+    "**Gruppe:** Handmuskeln, Thenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-pollicis-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor pollicis brevis",
+   "deutsch": "kurzer Daumenspreizer",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Os trapezium, Tuberculum ossis scaphoidei, Retinaculum flexorum",
+    "**A:** über ein Sesambein an der lateralen Seite der Basis der Grundphalanx des Daumens",
+    "**I:** N. medianus"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition",
+    "**Gruppe:** Handmuskeln, Thenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-pollicis-brevis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor pollicis brevis",
+   "deutsch": "kurzer Daumenbeuger",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput superficiale: Retinaculum flexorum (distaler Rand), Os trapezium. Caput profundum: Os trapezium, Os trapezoideum",
+    "**A:** über Sesambeine an der Basis der Grundphalanx des Daumens (superficiale: radial, profundum: ulnar)",
+    "**I:** Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition",
+    "**Gruppe:** Handmuskeln, Thenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-pollicis-brevis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor pollicis brevis",
+   "deutsch": "kurzer Daumenbeuger",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput superficiale: Retinaculum flexorum (distaler Rand), Os trapezium. Caput profundum: Os trapezium, Os trapezoideum",
+    "**A:** über Sesambeine an der Basis der Grundphalanx des Daumens (superficiale: radial, profundum: ulnar)",
+    "**I:** Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition",
+    "**Gruppe:** Handmuskeln, Thenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "opponens-pollicis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. opponens pollicis",
+   "deutsch": "Gegensteller des Daumens",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Tuberculum ossis trapezii (Os trapezium), Retinaculum flexorum",
+    "**A:** laterale (radiale) Seite des Os metacarpi I",
+    "**I:** N. medianus"
+   ],
+   "mehr": [
+    "**Funktion:** Opposition des Daumens",
+    "**Gruppe:** Handmuskeln, Thenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "opponens-pollicis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. opponens pollicis",
+   "deutsch": "Gegensteller des Daumens",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Tuberculum ossis trapezii (Os trapezium), Retinaculum flexorum",
+    "**A:** laterale (radiale) Seite des Os metacarpi I",
+    "**I:** N. medianus"
+   ],
+   "mehr": [
+    "**Funktion:** Opposition des Daumens",
+    "**Gruppe:** Handmuskeln, Thenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-pollicis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor pollicis",
+   "deutsch": "Daumenheranzieher",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Caput obliquum: Os capitatum, Basis Os metacarpi II und III, Bänder der Handwurzel. Caput transversum: Corpus Os metacarpi III",
+    "**A:** über ein Sesambein an der Basis der Grundphalanx des Daumens",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition",
+    "**Gruppe:** Handmuskeln, Thenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "adductor-pollicis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. adductor pollicis",
+   "deutsch": "Daumenheranzieher",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Caput obliquum: Os capitatum, Basis Os metacarpi II und III, Bänder der Handwurzel. Caput transversum: Corpus Os metacarpi III",
+    "**A:** über ein Sesambein an der Basis der Grundphalanx des Daumens",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition",
+    "**Gruppe:** Handmuskeln, Thenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-digiti-minimi-manus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor digiti minimi manus",
+   "deutsch": "Kleinfingerspreizer",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Os pisiforme, Sehne des M. flexor carpi ulnaris, Retinaculum flexorum",
+    "**A:** ulnare Seite der Grundphalanx des kleinen Fingers, Dorsalaponeurose",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion des Kleinfingers",
+    "**Gruppe:** Handmuskeln, Hypothenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "abductor-digiti-minimi-manus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. abductor digiti minimi manus",
+   "deutsch": "Kleinfingerspreizer",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Os pisiforme, Sehne des M. flexor carpi ulnaris, Retinaculum flexorum",
+    "**A:** ulnare Seite der Grundphalanx des kleinen Fingers, Dorsalaponeurose",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion des Kleinfingers",
+    "**Gruppe:** Handmuskeln, Hypothenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digiti-minimi-brevis-manus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digiti minimi brevis manus",
+   "deutsch": "kurzer Kleinfingerbeuger",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Hamulus ossis hamati, Retinaculum flexorum",
+    "**A:** ulnare Seite der Basis der Grundphalanx des kleinen Fingers",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion des Kleinfingers im Grundgelenk",
+    "**Gruppe:** Handmuskeln, Hypothenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "flexor-digiti-minimi-brevis-manus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. flexor digiti minimi brevis manus",
+   "deutsch": "kurzer Kleinfingerbeuger",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Hamulus ossis hamati, Retinaculum flexorum",
+    "**A:** ulnare Seite der Basis der Grundphalanx des kleinen Fingers",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion des Kleinfingers im Grundgelenk",
+    "**Gruppe:** Handmuskeln, Hypothenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "opponens-digiti-minimi-manus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. opponens digiti minimi manus",
+   "deutsch": "Kleinfingergegensteller",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Hamulus ossis hamati, Retinaculum flexorum",
+    "**A:** ulnare Seite des Os metacarpi V",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)",
+    "**Gruppe:** Handmuskeln, Hypothenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "opponens-digiti-minimi-manus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. opponens digiti minimi manus",
+   "deutsch": "Kleinfingergegensteller",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Hamulus ossis hamati, Retinaculum flexorum",
+    "**A:** ulnare Seite des Os metacarpi V",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)",
+    "**Gruppe:** Handmuskeln, Hypothenar"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "lumbricales-manus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. lumbricales manus",
+   "deutsch": "wurmförmige Handmuskeln",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Sehnen des M. flexor digitorum profundus",
+    "**A:** Radialseite des jeweiligen Fingers, Dorsalaponeurose der Finger II–V (Höhe Grundgelenk)",
+    "**I:** I–II: N. medianus. III–IV: R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken",
+    "**Gruppe:** Handmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "lumbricales-manus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. lumbricales manus",
+   "deutsch": "wurmförmige Handmuskeln",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Sehnen des M. flexor digitorum profundus",
+    "**A:** Radialseite des jeweiligen Fingers, Dorsalaponeurose der Finger II–V (Höhe Grundgelenk)",
+    "**I:** I–II: N. medianus. III–IV: R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken",
+    "**Gruppe:** Handmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "interossei-palmares-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. interossei palmares",
+   "deutsch": "",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** I: Os metacarpi II (ulnar). II: Os metacarpi IV (radial). III: Os metacarpi V (radial)",
+    "**A:** Grundphalanx und Dorsalaponeurose der Finger II (ulnar), IV (radial), V (radial)",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
+    "**Gruppe:** Handmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "Das Modell zeigt einen der drei Mm. interossei palmares; Z-Anatomy führt sie als ein Objekt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "interossei-palmares-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. interossei palmares",
+   "deutsch": "",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** I: Os metacarpi II (ulnar). II: Os metacarpi IV (radial). III: Os metacarpi V (radial)",
+    "**A:** Grundphalanx und Dorsalaponeurose der Finger II (ulnar), IV (radial), V (radial)",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
+    "**Gruppe:** Handmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "Das Modell zeigt einen der drei Mm. interossei palmares; Z-Anatomy führt sie als ein Objekt.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "interossei-dorsales-manus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. interossei dorsales manus",
+   "deutsch": "",
+   "region": "Handmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** zweiköpfig von den einander zugewandten Seiten benachbarter Ossa metacarpi",
+    "**A:** Grundphalanx und Dorsalaponeurose der Finger II (radial), III (radial und ulnar), IV (ulnar)",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
+    "**Gruppe:** Handmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "interossei-dorsales-manus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. interossei dorsales manus",
+   "deutsch": "",
+   "region": "Handmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** zweiköpfig von den einander zugewandten Seiten benachbarter Ossa metacarpi",
+    "**A:** Grundphalanx und Dorsalaponeurose der Finger II (radial), III (radial und ulnar), IV (ulnar)",
+    "**I:** R. profundus des N. ulnaris"
+   ],
+   "mehr": [
+    "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
+    "**Gruppe:** Handmuskeln, Mittelloge"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "rectus-abdominis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus abdominis",
+   "deutsch": "gerader Bauchmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Knorpel der 5.–7. Rippe (Vorderfläche), Proc. xiphoideus, Ligg. costoxiphoidea",
+    "**A:** Ramus superior ossis pubis, Bänder der Symphysis pubica",
+    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2"
+   ],
+   "mehr": [
+    "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "rectus-abdominis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus abdominis",
+   "deutsch": "gerader Bauchmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Knorpel der 5.–7. Rippe (Vorderfläche), Proc. xiphoideus, Ligg. costoxiphoidea",
+    "**A:** Ramus superior ossis pubis, Bänder der Symphysis pubica",
+    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2"
+   ],
+   "mehr": [
+    "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "obliquus-externus-abdominis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obliquus externus abdominis",
+   "deutsch": "äußerer schräger Bauchmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Außenfläche der 5.–12. Rippe",
+    "**A:** Crus laterale: Labium externum der Crista iliaca, Lig. inguinale, Tuberculum pubicum. Crus mediale: über die Rektusscheide in die Linea alba",
+    "**I:** Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales)"
+   ],
+   "mehr": [
+    "**Funktion:** einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "obliquus-externus-abdominis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obliquus externus abdominis",
+   "deutsch": "äußerer schräger Bauchmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Außenfläche der 5.–12. Rippe",
+    "**A:** Crus laterale: Labium externum der Crista iliaca, Lig. inguinale, Tuberculum pubicum. Crus mediale: über die Rektusscheide in die Linea alba",
+    "**I:** Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales)"
+   ],
+   "mehr": [
+    "**Funktion:** einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "obliquus-internus-abdominis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obliquus internus abdominis",
+   "deutsch": "innerer schräger Bauchmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Lamina profunda der Fascia thoracolumbalis, Linea intermedia der Crista iliaca, laterale Hälfte des Lig. inguinale, Spina iliaca anterior superior",
+    "**A:** Unterränder der Rippenknorpel 9(10)–12, über die Rektusscheide in die Linea alba",
+    "**I:** Rr. anteriores der Spinalnerven Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis"
+   ],
+   "mehr": [
+    "**Funktion:** einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "obliquus-internus-abdominis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obliquus internus abdominis",
+   "deutsch": "innerer schräger Bauchmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Lamina profunda der Fascia thoracolumbalis, Linea intermedia der Crista iliaca, laterale Hälfte des Lig. inguinale, Spina iliaca anterior superior",
+    "**A:** Unterränder der Rippenknorpel 9(10)–12, über die Rektusscheide in die Linea alba",
+    "**I:** Rr. anteriores der Spinalnerven Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis"
+   ],
+   "mehr": [
+    "**Funktion:** einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "transversus-abdominis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. transversus abdominis",
+   "deutsch": "querverlaufender Bauchmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Innenfläche der Rippenknorpel 7–10 und der 11.–12. Rippe, Lamina profunda der Fascia thoracolumbalis, Labium internum der Crista iliaca, Spina iliaca anterior superior, Lig. inguinale",
+    "**A:** Linea alba (Aponeurose bildet die Rektusscheide mit)",
+    "**I:** untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus"
+   ],
+   "mehr": [
+    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "transversus-abdominis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. transversus abdominis",
+   "deutsch": "querverlaufender Bauchmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Innenfläche der Rippenknorpel 7–10 und der 11.–12. Rippe, Lamina profunda der Fascia thoracolumbalis, Labium internum der Crista iliaca, Spina iliaca anterior superior, Lig. inguinale",
+    "**A:** Linea alba (Aponeurose bildet die Rektusscheide mit)",
+    "**I:** untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus"
+   ],
+   "mehr": [
+    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "quadratus-lumborum-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. quadratus lumborum",
+   "deutsch": "quadratischer Lendenmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Crista iliaca, Lig. iliolumbale",
+    "**A:** ventraler Anteil: kaudaler Rand der 12. Rippe. Dorsaler Anteil: Procc. costales LWK 1–4 und 12. Rippe",
+    "**I:** Rr. anteriores der Spinalnerven Th12–L3"
+   ],
+   "mehr": [
+    "**Funktion:** einseitig: zieht die 12. Rippe nach unten, Seitneigung des Rumpfes, hebt bei fixiertem Thorax den Beckenrand. Beidseitig: Extension der LWS, fixiert die 12. Rippe bei forcierter Exspiration",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "quadratus-lumborum-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. quadratus lumborum",
+   "deutsch": "quadratischer Lendenmuskel",
+   "region": "Bauchmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Crista iliaca, Lig. iliolumbale",
+    "**A:** ventraler Anteil: kaudaler Rand der 12. Rippe. Dorsaler Anteil: Procc. costales LWK 1–4 und 12. Rippe",
+    "**I:** Rr. anteriores der Spinalnerven Th12–L3"
+   ],
+   "mehr": [
+    "**Funktion:** einseitig: zieht die 12. Rippe nach unten, Seitneigung des Rumpfes, hebt bei fixiertem Thorax den Beckenrand. Beidseitig: Extension der LWS, fixiert die 12. Rippe bei forcierter Exspiration",
+    "**Gruppe:** Bauchmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "iliocostalis-lumborum-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliocostalis lumborum",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Labium externum der Crista iliaca, Facies dorsalis des Os sacrum, Fascia thoracolumbalis, Procc. spinosi der Lendenwirbel",
+    "**A:** Angulus costae der (5.) 6.–12. Rippe",
+    "**I:** laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "iliocostalis-lumborum-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliocostalis lumborum",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** Labium externum der Crista iliaca, Facies dorsalis des Os sacrum, Fascia thoracolumbalis, Procc. spinosi der Lendenwirbel",
+    "**A:** Angulus costae der (5.) 6.–12. Rippe",
+    "**I:** laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "iliocostalis-thoracis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliocostalis thoracis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Angulus costae der 6 unteren Rippen",
+    "**A:** Angulus costae der 6 oberen Rippen",
+    "**I:** laterale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "iliocostalis-thoracis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliocostalis thoracis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** Angulus costae der 6 unteren Rippen",
+    "**A:** Angulus costae der 6 oberen Rippen",
+    "**I:** laterale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "iliocostalis-cervicis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliocostalis cervicis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Angulus costae der 3.–6. Rippe",
+    "**A:** Tubercula posteriora der Procc. transversi HWK 4–6",
+    "**I:** laterale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung der HWS, unterstützt die Inspiration",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "iliocostalis-cervicis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliocostalis cervicis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** Angulus costae der 3.–6. Rippe",
+    "**A:** Tubercula posteriora der Procc. transversi HWK 4–6",
+    "**I:** laterale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung der HWS, unterstützt die Inspiration",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "longissimus-thoracis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longissimus thoracis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Facies dorsalis des Os sacrum, Procc. spinosi der Lendenwirbel, Procc. transversi der unteren Brustwirbel",
+    "**A:** Procc. transversi (Brust- und Lendenwirbelsäule) und 2.–12. Rippe zwischen Angulus costae und Tuberculum costae",
+    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "longissimus-thoracis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longissimus thoracis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** Facies dorsalis des Os sacrum, Procc. spinosi der Lendenwirbel, Procc. transversi der unteren Brustwirbel",
+    "**A:** Procc. transversi (Brust- und Lendenwirbelsäule) und 2.–12. Rippe zwischen Angulus costae und Tuberculum costae",
+    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "longissimus-cervicis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longissimus cervicis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Procc. transversi BWK 1–6",
+    "**A:** Tubercula posteriora der Procc. transversi HWK 2–7",
+    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung in HWS und BWS",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "longissimus-cervicis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longissimus cervicis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** Procc. transversi BWK 1–6",
+    "**A:** Tubercula posteriora der Procc. transversi HWK 2–7",
+    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension und Seitneigung in HWS und BWS",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "longissimus-capitis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longissimus capitis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Procc. transversi HWK 3 bis BWK 3",
+    "**A:** Proc. mastoideus",
+    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension, Rotation und Seitneigung von Kopf und HWS",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "longissimus-capitis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longissimus capitis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** Procc. transversi HWK 3 bis BWK 3",
+    "**A:** Proc. mastoideus",
+    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+   ],
+   "mehr": [
+    "**Funktion:** Extension, Rotation und Seitneigung von Kopf und HWS",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "spinalis-thoracis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. spinalis thoracis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Procc. spinosi BWK 10–12 und LWK 1–2",
+    "**A:** Procc. spinosi der oberen Brustwirbel",
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension der Wirbelsäule",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "spinalis-thoracis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. spinalis thoracis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** Procc. spinosi BWK 10–12 und LWK 1–2",
+    "**A:** Procc. spinosi der oberen Brustwirbel",
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension der Wirbelsäule",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "spinalis-cervicis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. spinalis cervicis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Procc. spinosi HWK 4–7",
+    "**A:** Procc. spinosi HWK 2–3",
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension der Wirbelsäule",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "spinalis-cervicis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. spinalis cervicis",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** Procc. spinosi HWK 4–7",
+    "**A:** Procc. spinosi HWK 2–3",
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** Extension der Wirbelsäule",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "multifidi-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. multifidi",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "rechts",
+   "kern": [
+    "**U:** HWS: Procc. articulares superiores. BWS: Procc. transversi. LWS: Procc. mamillares. Kaudal auch Os sacrum, Lig. sacroiliacum posterius, Crista iliaca",
+    "**A:** Proc. spinosus des höher gelegenen Wirbels (überspringen 2 bis 5 Wirbel), kranial bis HWK 2",
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "multifidi-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. multifidi",
+   "deutsch": "",
+   "region": "Rückenmuskeln (autochthon)",
+   "seite": "links",
+   "kern": [
+    "**U:** HWS: Procc. articulares superiores. BWS: Procc. transversi. LWS: Procc. mamillares. Kaudal auch Os sacrum, Lig. sacroiliacum posterius, Crista iliaca",
+    "**A:** Proc. spinosus des höher gelegenen Wirbels (überspringen 2 bis 5 Wirbel), kranial bis HWK 2",
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+   ],
+   "mehr": [
+    "**Funktion:** einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental",
+    "**Gruppe:** Rückenmuskeln (autochthon)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "diaphragma",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Diaphragma",
+   "deutsch": "Zwerchfell",
+   "region": "Atemmuskeln",
+   "kern": [
+    "**U:** Pars lumbalis: Crus mediale von LWK 1–4 (rechts) bzw. LWK 1–3 (links), Crus laterale von Arcus lumbocostalis medialis (Psoasarkade) und lateralis (Quadratusarkade). Pars costalis: Innenseite der Rippenknorpel der unteren 6 Rippen. Pars sternalis: Hinterseite des Proc. xiphoideus",
+    "**A:** Centrum tendineum (gemeinsame Zentralsehne)",
+    "**I:** N. phrenicus (Plexus cervicalis, C3–C5)"
+   ],
+   "mehr": [
+    "**Funktion:** wichtigster Inspirationsmuskel (Kuppel flacht ab, Thoraxvolumen nimmt zu), Bauchpresse",
+    "**Gruppe:** Atemmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "intercostales-externi-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. intercostales externi",
+   "deutsch": "äußerer Zwischenrippenmuskel",
+   "region": "Atemmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Unterrand der 1.–11. Rippe (vom Tuberculum costae bis zum Knorpel-Knochen-Übergang)",
+    "**A:** Oberrand der 2.–12. Rippe (jeweils nächsttiefere Rippe)",
+    "**I:** Nn. intercostales (1–11)"
+   ],
+   "mehr": [
+    "**Funktion:** heben die Rippen, unterstützen die Inspiration",
+    "**Gruppe:** Atemmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "intercostales-externi-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. intercostales externi",
+   "deutsch": "äußerer Zwischenrippenmuskel",
+   "region": "Atemmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Unterrand der 1.–11. Rippe (vom Tuberculum costae bis zum Knorpel-Knochen-Übergang)",
+    "**A:** Oberrand der 2.–12. Rippe (jeweils nächsttiefere Rippe)",
+    "**I:** Nn. intercostales (1–11)"
+   ],
+   "mehr": [
+    "**Funktion:** heben die Rippen, unterstützen die Inspiration",
+    "**Gruppe:** Atemmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "intercostales-interni-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. intercostales interni",
+   "deutsch": "innerer Zwischenrippenmuskel",
+   "region": "Atemmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Oberrand der 2.–12. Rippe (vom Rippenknorpel am Sternum bis zum Angulus costae)",
+    "**A:** Unterrand der jeweils nächsthöheren Rippe (Rippen 1–11)",
+    "**I:** Nn. intercostales (1–11, Th1–Th11)"
+   ],
+   "mehr": [
+    "**Funktion:** senken die Rippen, unterstützen die Exspiration",
+    "**Gruppe:** Atemmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
+   "id": "intercostales-interni-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. intercostales interni",
+   "deutsch": "innerer Zwischenrippenmuskel",
+   "region": "Atemmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Oberrand der 2.–12. Rippe (vom Rippenknorpel am Sternum bis zum Angulus costae)",
+    "**A:** Unterrand der jeweils nächsthöheren Rippe (Rippen 1–11)",
+    "**I:** Nn. intercostales (1–11, Th1–Th11)"
+   ],
+   "mehr": [
+    "**Funktion:** senken die Rippen, unterstützen die Exspiration",
+    "**Gruppe:** Atemmuskeln"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": true
+  },
+  {
    "id": "ligg-sacroiliaca-anteriora-r",
    "typ": "band",
    "ebene": "baender",
@@ -21624,10 +25778,18 @@
    "region": "ISG",
    "seite": "rechts",
    "kern": [
+    "**Ursprung von:** M. quadratus lumborum",
     "**Gruppe:** ISG"
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "quadratus-lumborum-r"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -21645,10 +25807,18 @@
    "region": "ISG",
    "seite": "links",
    "kern": [
+    "**Ursprung von:** M. quadratus lumborum",
     "**Gruppe:** ISG"
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "quadratus-lumborum-l"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -22623,7 +26793,7 @@
    "seite": "rechts",
    "kern": [
     "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
-    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus",
+    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus, M. flexor digitorum profundus, M. flexor pollicis longus, M. abductor pollicis longus, M. extensor pollicis brevis, M. extensor pollicis longus, M. extensor indicis",
     "**Gruppe:** Unterschenkel"
    ],
    "mehr": [],
@@ -22635,7 +26805,13 @@
       "extensor-hallucis-longus-r",
       "extensor-digitorum-longus-r",
       "tibialis-posterior-r",
-      "flexor-hallucis-longus-r"
+      "flexor-hallucis-longus-r",
+      "flexor-digitorum-profundus-r",
+      "flexor-pollicis-longus-r",
+      "abductor-pollicis-longus-r",
+      "extensor-pollicis-brevis-r",
+      "extensor-pollicis-longus-r",
+      "extensor-indicis-r"
      ]
     }
    ],
@@ -22657,7 +26833,7 @@
    "seite": "links",
    "kern": [
     "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
-    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus",
+    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus, M. flexor digitorum profundus, M. flexor pollicis longus, M. abductor pollicis longus, M. extensor pollicis brevis, M. extensor pollicis longus, M. extensor indicis",
     "**Gruppe:** Unterschenkel"
    ],
    "mehr": [],
@@ -22669,7 +26845,13 @@
       "extensor-hallucis-longus-l",
       "extensor-digitorum-longus-l",
       "tibialis-posterior-l",
-      "flexor-hallucis-longus-l"
+      "flexor-hallucis-longus-l",
+      "flexor-digitorum-profundus-l",
+      "flexor-pollicis-longus-l",
+      "abductor-pollicis-longus-l",
+      "extensor-pollicis-brevis-l",
+      "extensor-pollicis-longus-l",
+      "extensor-indicis-l"
      ]
     }
    ],

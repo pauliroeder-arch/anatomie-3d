@@ -349,25 +349,25 @@ zanatomy = ["Iliotibial tract.r"]
 id = "trapezius-descendens-r"
 latein = "M. trapezius, Pars descendens"
 zeile = "Trapezius: Pars descendens"
-zanatomy = ["Descending part of trapezius muscle.r"]  # prüfen
+zanatomy = ["Descending part of trapezius muscle.r"]
 
 [[muskel]]
 id = "trapezius-transversa-r"
 latein = "M. trapezius, Pars transversa"
 zeile = "Trapezius: Pars transversa"
-zanatomy = ["Transverse part of trapezius muscle.r"]  # prüfen
+zanatomy = ["Transverse part of trapezius muscle.r"]
 
 [[muskel]]
 id = "trapezius-ascendens-r"
 latein = "M. trapezius, Pars ascendens"
 zeile = "Trapezius: Pars ascendens"
-zanatomy = ["Ascending part of trapezius muscle.r"]  # prüfen
+zanatomy = ["Ascending part of trapezius muscle.r"]
 
 [[muskel]]
 id = "rhomboideus-major-r"
 latein = "M. rhomboideus major"
 zeile = "Rhomboideus major"
-zanatomy = ["Rhomboid major muscle.r"]  # prüfen
+zanatomy = ["Rhomboid major muscle.r"]
 deutsch = "Großer Rautenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -375,7 +375,7 @@ deutsch_quelle = "zusammenfassung"
 id = "rhomboideus-minor-r"
 latein = "M. rhomboideus minor"
 zeile = "Rhomboideus minor"
-zanatomy = ["Rhomboid minor muscle.r"]  # prüfen
+zanatomy = ["Rhomboid minor muscle.r"]
 deutsch = "Kleiner Rautenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -383,7 +383,7 @@ deutsch_quelle = "zusammenfassung"
 id = "levator-scapulae-r"
 latein = "M. levator scapulae"
 zeile = "Levator scapulae"
-zanatomy = ["Levator scapulae muscle.r"]  # prüfen
+zanatomy = ["Levator scapulae.r"]
 deutsch = "Schulterblattheber"
 deutsch_quelle = "zusammenfassung"
 
@@ -391,7 +391,7 @@ deutsch_quelle = "zusammenfassung"
 id = "serratus-anterior-r"
 latein = "M. serratus anterior"
 zeile = "Serratus anterior"
-zanatomy = ["Serratus anterior muscle.r"]  # prüfen
+zanatomy = ["Serratus anterior muscle.r"]
 deutsch = "vorderer Sägemuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -399,7 +399,7 @@ deutsch_quelle = "zusammenfassung"
 id = "pectoralis-minor-r"
 latein = "M. pectoralis minor"
 zeile = "Pectoralis minor"
-zanatomy = ["Pectoralis minor muscle.r"]  # prüfen
+zanatomy = ["Pectoralis minor muscle.r"]
 deutsch = "kleinerer Brustmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -407,7 +407,7 @@ deutsch_quelle = "zusammenfassung"
 id = "subclavius-r"
 latein = "M. subclavius"
 zeile = "Subclavius"
-zanatomy = ["Subclavius muscle.r"]  # prüfen
+zanatomy = ["Subclavius muscle.r"]
 deutsch = "Unterschlüsselbeinmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -418,25 +418,25 @@ deutsch_quelle = "zusammenfassung"
 id = "deltoideus-clavicularis-r"
 latein = "M. deltoideus, Pars clavicularis"
 zeile = "Deltoideus: Pars clavicularis"
-zanatomy = ["Clavicular part of deltoid muscle.r"]  # prüfen
+zanatomy = ["Clavicular part of deltoid muscle.r"]
 
 [[muskel]]
 id = "deltoideus-acromialis-r"
 latein = "M. deltoideus, Pars acromialis"
 zeile = "Deltoideus: Pars acromialis"
-zanatomy = ["Acromial part of deltoid muscle.r"]  # prüfen
+zanatomy = ["Acromial part of deltoid muscle.r"]
 
 [[muskel]]
 id = "deltoideus-spinalis-r"
 latein = "M. deltoideus, Pars spinalis"
 zeile = "Deltoideus: Pars spinalis"
-zanatomy = ["Spinal part of deltoid muscle.r"]  # prüfen
+zanatomy = ["Scapular spinal part of deltoid muscle.r"]
 
 [[muskel]]
 id = "supraspinatus-r"
 latein = "M. supraspinatus"
 zeile = "Supraspinatus"
-zanatomy = ["Supraspinatus muscle.r"]  # prüfen
+zanatomy = ["Supraspinatus muscle.r"]
 deutsch = "Obergrätenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -444,7 +444,7 @@ deutsch_quelle = "zusammenfassung"
 id = "infraspinatus-r"
 latein = "M. infraspinatus"
 zeile = "Infraspinatus"
-zanatomy = ["Infraspinatus muscle.r"]  # prüfen
+zanatomy = ["Infraspinatus muscle.r"]
 deutsch = "Untergrätenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -452,7 +452,7 @@ deutsch_quelle = "zusammenfassung"
 id = "teres-minor-r"
 latein = "M. teres minor"
 zeile = "Teres minor"
-zanatomy = ["Teres minor muscle.r"]  # prüfen
+zanatomy = ["Teres minor muscle.r"]
 deutsch = "kleinerer Rundmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -460,7 +460,7 @@ deutsch_quelle = "zusammenfassung"
 id = "subscapularis-r"
 latein = "M. subscapularis"
 zeile = "Subscapularis"
-zanatomy = ["Subscapularis muscle.r"]  # prüfen
+zanatomy = ["Subscapularis muscle.r"]
 deutsch = "Unterschulterblattmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -468,7 +468,7 @@ deutsch_quelle = "zusammenfassung"
 id = "teres-major-r"
 latein = "M. teres major"
 zeile = "Teres major"
-zanatomy = ["Teres major muscle.r"]  # prüfen
+zanatomy = ["Teres major muscle.r"]
 deutsch = "größerer Rundmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -476,7 +476,7 @@ deutsch_quelle = "zusammenfassung"
 id = "latissimus-dorsi-r"
 latein = "M. latissimus dorsi"
 zeile = "Latissimus dorsi"
-zanatomy = ["Latissimus dorsi muscle.r"]  # prüfen
+zanatomy = ["Latissimus dorsi muscle.r"]
 deutsch = "Großer Rückenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -484,7 +484,7 @@ deutsch_quelle = "zusammenfassung"
 id = "pectoralis-major-r"
 latein = "M. pectoralis major"
 zeile = "Pectoralis major"
-zanatomy = ["Pectoralis major muscle.r"]  # prüfen
+zanatomy = ["Clavicular head of pectoralis major muscle.r", "Sternocostal head of pectoralis major muscle.r", "(Abdominal part of pectoralis major muscle).r"]
 deutsch = "großer Brustmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -492,7 +492,7 @@ deutsch_quelle = "zusammenfassung"
 id = "coracobrachialis-r"
 latein = "M. coracobrachialis"
 zeile = "Coracobrachialis"
-zanatomy = ["Coracobrachialis muscle.r"]  # prüfen
+zanatomy = ["Coracobrachialis muscle.r"]
 deutsch = "Hakenarmmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -502,19 +502,19 @@ deutsch_quelle = "zusammenfassung"
 id = "biceps-brachii-caput-longum-r"
 latein = "M. biceps brachii, Caput longum"
 zeile = "Biceps brachii: Caput longum"
-zanatomy = ["Long head of biceps brachii.r"]  # prüfen
+zanatomy = ["Long head of biceps brachii.r"]
 
 [[muskel]]
 id = "biceps-brachii-caput-breve-r"
 latein = "M. biceps brachii, Caput breve"
 zeile = "Biceps brachii: Caput breve"
-zanatomy = ["Short head of biceps brachii.r"]  # prüfen
+zanatomy = ["Short head of biceps brachii.r"]
 
 [[muskel]]
 id = "brachialis-r"
 latein = "M. brachialis"
 zeile = "Brachialis"
-zanatomy = ["Brachialis muscle.r"]  # prüfen
+zanatomy = ["Brachialis muscle.r"]
 deutsch = "Oberarmmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -522,25 +522,25 @@ deutsch_quelle = "zusammenfassung"
 id = "triceps-brachii-caput-longum-r"
 latein = "M. triceps brachii, Caput longum"
 zeile = "Triceps brachii: Caput longum"
-zanatomy = ["Long head of triceps brachii.r"]  # prüfen
+zanatomy = ["Long head of triceps brachii.r"]
 
 [[muskel]]
 id = "triceps-brachii-caput-laterale-r"
 latein = "M. triceps brachii, Caput laterale"
 zeile = "Triceps brachii: Caput laterale"
-zanatomy = ["Lateral head of triceps brachii.r"]  # prüfen
+zanatomy = ["Lateral head of triceps brachii.r"]
 
 [[muskel]]
 id = "triceps-brachii-caput-mediale-r"
 latein = "M. triceps brachii, Caput mediale"
 zeile = "Triceps brachii: Caput mediale"
-zanatomy = ["Medial head of triceps brachii.r"]  # prüfen
+zanatomy = ["Medial head of triceps brachii.r"]
 
 [[muskel]]
 id = "anconeus-r"
 latein = "M. anconeus"
 zeile = "Anconeus"
-zanatomy = ["Anconeus muscle.r"]  # prüfen
+zanatomy = ["Anconeus muscle.r"]
 deutsch = "Ellenbogenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -551,7 +551,7 @@ deutsch_quelle = "zusammenfassung"
 id = "pronator-teres-r"
 latein = "M. pronator teres"
 zeile = "Pronator teres"
-zanatomy = ["Pronator teres muscle.r"]  # prüfen
+zanatomy = ["Superficial head of pronator teres.r", "Deep head of pronator teres.r"]
 deutsch = "runder Einwärtsdreher"
 deutsch_quelle = "zusammenfassung"
 
@@ -559,7 +559,7 @@ deutsch_quelle = "zusammenfassung"
 id = "flexor-carpi-radialis-r"
 latein = "M. flexor carpi radialis"
 zeile = "Flexor carpi radialis"
-zanatomy = ["Flexor carpi radialis muscle.r"]  # prüfen
+zanatomy = ["Flexor carpi radialis.r"]
 deutsch = "speichenseitiger Handbeuger"
 deutsch_quelle = "zusammenfassung"
 
@@ -567,7 +567,7 @@ deutsch_quelle = "zusammenfassung"
 id = "palmaris-longus-r"
 latein = "M. palmaris longus"
 zeile = "Palmaris longus"
-zanatomy = ["Palmaris longus muscle.r"]  # prüfen
+zanatomy = ["Palmaris longus muscle.r"]
 deutsch = "langer Hohlhandmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -575,7 +575,7 @@ deutsch_quelle = "zusammenfassung"
 id = "flexor-carpi-ulnaris-r"
 latein = "M. flexor carpi ulnaris"
 zeile = "Flexor carpi ulnaris"
-zanatomy = ["Flexor carpi ulnaris muscle.r"]  # prüfen
+zanatomy = ["Humeral head of flexor carpi ulnaris.r", "Ulnar head of flexor carpi ulnaris.r"]
 deutsch = "ulnarer Handbeuger"
 deutsch_quelle = "zusammenfassung"
 
@@ -583,7 +583,7 @@ deutsch_quelle = "zusammenfassung"
 id = "flexor-digitorum-superficialis-r"
 latein = "M. flexor digitorum superficialis"
 zeile = "Flexor digitorum superficialis"
-zanatomy = ["Flexor digitorum superficialis muscle.r"]  # prüfen
+zanatomy = ["Humero-ulnar head of flexor digitorum superficialis.r", "Radial head of flexor digitorum superficialis.r"]
 deutsch = "oberflächlicher Fingerbeuger"
 deutsch_quelle = "zusammenfassung"
 
@@ -591,7 +591,7 @@ deutsch_quelle = "zusammenfassung"
 id = "flexor-digitorum-profundus-r"
 latein = "M. flexor digitorum profundus"
 zeile = "Flexor digitorum profundus"
-zanatomy = ["Flexor digitorum profundus muscle.r"]  # prüfen
+zanatomy = ["Flexor digitorum profundus.r"]
 deutsch = "tiefer Fingerbeuger"
 deutsch_quelle = "zusammenfassung"
 
@@ -599,7 +599,7 @@ deutsch_quelle = "zusammenfassung"
 id = "flexor-pollicis-longus-r"
 latein = "M. flexor pollicis longus"
 zeile = "Flexor pollicis longus"
-zanatomy = ["Flexor pollicis longus muscle.r"]  # prüfen
+zanatomy = ["Flexor pollicis longus.r"]
 deutsch = "langer Daumenbeuger"
 deutsch_quelle = "zusammenfassung"
 
@@ -607,7 +607,7 @@ deutsch_quelle = "zusammenfassung"
 id = "pronator-quadratus-r"
 latein = "M. pronator quadratus"
 zeile = "Pronator quadratus"
-zanatomy = ["Pronator quadratus muscle.r"]  # prüfen
+zanatomy = ["Pronator quadratus.r"]
 deutsch = "quadratischer Einwärtswender"
 deutsch_quelle = "zusammenfassung"
 
@@ -617,7 +617,7 @@ deutsch_quelle = "zusammenfassung"
 id = "brachioradialis-r"
 latein = "M. brachioradialis"
 zeile = "Brachioradialis"
-zanatomy = ["Brachioradialis muscle.r"]  # prüfen
+zanatomy = ["Brachioradialis muscle.r"]
 deutsch = "Oberarm-Speichenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -625,7 +625,7 @@ deutsch_quelle = "zusammenfassung"
 id = "extensor-carpi-radialis-longus-r"
 latein = "M. extensor carpi radialis longus"
 zeile = "Extensor carpi radialis longus"
-zanatomy = ["Extensor carpi radialis longus muscle.r"]  # prüfen
+zanatomy = ["Extensor carpi radialis longus.r"]
 deutsch = "langer speichenseitiger Handstrecker"
 deutsch_quelle = "zusammenfassung"
 
@@ -633,7 +633,7 @@ deutsch_quelle = "zusammenfassung"
 id = "extensor-carpi-radialis-brevis-r"
 latein = "M. extensor carpi radialis brevis"
 zeile = "Extensor carpi radialis brevis"
-zanatomy = ["Extensor carpi radialis brevis muscle.r"]  # prüfen
+zanatomy = ["Extensor carpi radialis brevis.r"]
 deutsch = "kurzer speichenseitiger Handstrecker"
 deutsch_quelle = "zusammenfassung"
 
@@ -641,7 +641,7 @@ deutsch_quelle = "zusammenfassung"
 id = "extensor-digitorum-r"
 latein = "M. extensor digitorum"
 zeile = "Extensor digitorum"
-zanatomy = ["Extensor digitorum muscle.r"]  # prüfen
+zanatomy = ["Extensor digitorum.r"]
 deutsch = "Fingerstrecker"
 deutsch_quelle = "zusammenfassung"
 
@@ -649,7 +649,7 @@ deutsch_quelle = "zusammenfassung"
 id = "extensor-digiti-minimi-r"
 latein = "M. extensor digiti minimi"
 zeile = "Extensor digiti minimi"
-zanatomy = ["Extensor digiti minimi muscle.r"]  # prüfen
+zanatomy = ["Extensor digiti minimi.r"]
 deutsch = "Kleinfingerstrecker"
 deutsch_quelle = "zusammenfassung"
 
@@ -657,7 +657,7 @@ deutsch_quelle = "zusammenfassung"
 id = "extensor-carpi-ulnaris-r"
 latein = "M. extensor carpi ulnaris"
 zeile = "Extensor carpi ulnaris"
-zanatomy = ["Extensor carpi ulnaris muscle.r"]  # prüfen
+zanatomy = ["Humeral head of extensor carpi ulnaris.r", "Ulnar head of extensor carpi ulnaris.r"]
 deutsch = "ulnarer Handstrecker"
 deutsch_quelle = "zusammenfassung"
 
@@ -665,7 +665,7 @@ deutsch_quelle = "zusammenfassung"
 id = "supinator-r"
 latein = "M. supinator"
 zeile = "Supinator"
-zanatomy = ["Supinator muscle.r"]  # prüfen
+zanatomy = ["Supinator.r"]
 deutsch = "Auswärtsdreher"
 deutsch_quelle = "zusammenfassung"
 
@@ -673,7 +673,7 @@ deutsch_quelle = "zusammenfassung"
 id = "abductor-pollicis-longus-r"
 latein = "M. abductor pollicis longus"
 zeile = "Abductor pollicis longus"
-zanatomy = ["Abductor pollicis longus muscle.r"]  # prüfen
+zanatomy = ["Abductor pollicis longus.r"]
 deutsch = "langer Daumenspreizer"
 deutsch_quelle = "zusammenfassung"
 
@@ -681,7 +681,7 @@ deutsch_quelle = "zusammenfassung"
 id = "extensor-pollicis-brevis-r"
 latein = "M. extensor pollicis brevis"
 zeile = "Extensor pollicis brevis"
-zanatomy = ["Extensor pollicis brevis muscle.r"]  # prüfen
+zanatomy = ["Extensor pollicis brevis.r"]
 deutsch = "kurzer Daumenstrecker"
 deutsch_quelle = "zusammenfassung"
 
@@ -689,7 +689,7 @@ deutsch_quelle = "zusammenfassung"
 id = "extensor-pollicis-longus-r"
 latein = "M. extensor pollicis longus"
 zeile = "Extensor pollicis longus"
-zanatomy = ["Extensor pollicis longus muscle.r"]  # prüfen
+zanatomy = ["Extensor pollicis longus.r"]
 deutsch = "langer Daumenstrecker"
 deutsch_quelle = "zusammenfassung"
 
@@ -697,7 +697,7 @@ deutsch_quelle = "zusammenfassung"
 id = "extensor-indicis-r"
 latein = "M. extensor indicis"
 zeile = "Extensor indicis"
-zanatomy = ["Extensor indicis muscle.r"]  # prüfen
+zanatomy = ["Extensor indicis.r"]
 deutsch = "Zeigefingerstrecker"
 deutsch_quelle = "zusammenfassung"
 
@@ -708,7 +708,7 @@ deutsch_quelle = "zusammenfassung"
 id = "abductor-pollicis-brevis-r"
 latein = "M. abductor pollicis brevis"
 zeile = "M. abductor pollicis brevis"
-zanatomy = ["Abductor pollicis brevis muscle.r"]  # prüfen
+zanatomy = ["Abductor pollicis brevis.r"]
 deutsch = "kurzer Daumenspreizer"
 deutsch_quelle = "zusammenfassung"
 
@@ -716,7 +716,7 @@ deutsch_quelle = "zusammenfassung"
 id = "flexor-pollicis-brevis-r"
 latein = "M. flexor pollicis brevis"
 zeile = "M. flexor pollicis brevis"
-zanatomy = ["Superficial head of flexor pollicis brevis.r", "Deep head of flexor pollicis brevis.r"]  # prüfen
+zanatomy = ["Superficial head of flexor pollicis brevis.r", "Deep head of flexor pollicis brevis.r"]
 deutsch = "kurzer Daumenbeuger"
 deutsch_quelle = "zusammenfassung"
 
@@ -724,7 +724,7 @@ deutsch_quelle = "zusammenfassung"
 id = "opponens-pollicis-r"
 latein = "M. opponens pollicis"
 zeile = "M. opponens pollicis"
-zanatomy = ["Opponens pollicis muscle.r"]  # prüfen
+zanatomy = ["Opponens pollicis muscle.r"]
 deutsch = "Gegensteller des Daumens"
 deutsch_quelle = "zusammenfassung"
 
@@ -732,7 +732,7 @@ deutsch_quelle = "zusammenfassung"
 id = "adductor-pollicis-r"
 latein = "M. adductor pollicis"
 zeile = "M. adductor pollicis"
-zanatomy = ["Oblique head of adductor pollicis.r", "Transverse head of adductor pollicis.r"]  # prüfen
+zanatomy = ["Oblique head of adductor pollicis.r", "Transverse head of adductor pollicis.r"]
 deutsch = "Daumenheranzieher"
 deutsch_quelle = "zusammenfassung"
 
@@ -740,7 +740,7 @@ deutsch_quelle = "zusammenfassung"
 id = "abductor-digiti-minimi-manus-r"
 latein = "M. abductor digiti minimi manus"
 zeile = "M. abductor digiti minimi manus"
-zanatomy = ["Abductor digiti minimi of hand.r"]  # prüfen
+zanatomy = ["Abductor digiti minimi of hand.r"]
 deutsch = "Kleinfingerspreizer"
 deutsch_quelle = "zusammenfassung"
 
@@ -748,7 +748,7 @@ deutsch_quelle = "zusammenfassung"
 id = "flexor-digiti-minimi-brevis-manus-r"
 latein = "M. flexor digiti minimi brevis manus"
 zeile = "M. flexor digiti minimi brevis manus"
-zanatomy = ["Flexor digiti minimi of hand.r"]  # prüfen
+zanatomy = ["Flexor digiti minimi of hand.r"]
 deutsch = "kurzer Kleinfingerbeuger"
 deutsch_quelle = "zusammenfassung"
 
@@ -756,7 +756,7 @@ deutsch_quelle = "zusammenfassung"
 id = "opponens-digiti-minimi-manus-r"
 latein = "M. opponens digiti minimi manus"
 zeile = "M. opponens digiti minimi manus"
-zanatomy = ["(Opponens digiti minimi muscle of hand).r"]  # prüfen
+zanatomy = ["Opponens digiti minimi muscle of hand.r"]
 deutsch = "Kleinfingergegensteller"
 deutsch_quelle = "zusammenfassung"
 
@@ -764,7 +764,7 @@ deutsch_quelle = "zusammenfassung"
 id = "lumbricales-manus-r"
 latein = "Mm. lumbricales manus"
 zeile = "Mm. lumbricales manus I–IV"
-zanatomy = ["Lumbrical muscles of hand.r"]  # prüfen
+zanatomy = ["Lumbrical muscles of hand.r"]
 deutsch = "wurmförmige Handmuskeln"
 deutsch_quelle = "zusammenfassung"
 
@@ -772,13 +772,14 @@ deutsch_quelle = "zusammenfassung"
 id = "interossei-palmares-r"
 latein = "Mm. interossei palmares"
 zeile = "Mm. interossei palmares I–III"
-zanatomy = ["Palmar interossei muscles.r"]  # prüfen
+zanatomy = ["Palmar interossei muscles.r"]
+hinweis = "Das Modell zeigt einen der drei Mm. interossei palmares; Z-Anatomy führt sie als ein Objekt."
 
 [[muskel]]
 id = "interossei-dorsales-manus-r"
 latein = "Mm. interossei dorsales manus"
 zeile = "Mm. interossei dorsales I–IV"
-zanatomy = ["Dorsal interossei muscles of hand.r"]  # prüfen
+zanatomy = ["Dorsal interossei muscles of hand.r"]
 
 # ---- Bauchmuskeln (Abschnitt 3b) ----
 
@@ -786,7 +787,7 @@ zanatomy = ["Dorsal interossei muscles of hand.r"]  # prüfen
 id = "rectus-abdominis-r"
 latein = "M. rectus abdominis"
 zeile = "M. rectus abdominis"
-zanatomy = ["Rectus abdominis muscle.r"]  # prüfen
+zanatomy = ["Rectus abdominis muscle.r"]
 deutsch = "gerader Bauchmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -794,7 +795,7 @@ deutsch_quelle = "zusammenfassung"
 id = "obliquus-externus-abdominis-r"
 latein = "M. obliquus externus abdominis"
 zeile = "M. obliquus externus abdominis"
-zanatomy = ["External oblique muscle.r"]  # prüfen
+zanatomy = ["External abdominal oblique muscle.r"]
 deutsch = "äußerer schräger Bauchmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -802,7 +803,7 @@ deutsch_quelle = "zusammenfassung"
 id = "obliquus-internus-abdominis-r"
 latein = "M. obliquus internus abdominis"
 zeile = "M. obliquus internus abdominis"
-zanatomy = ["Internal oblique muscle.r"]  # prüfen
+zanatomy = ["Internal abdominal oblique muscle.r"]
 deutsch = "innerer schräger Bauchmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -810,7 +811,7 @@ deutsch_quelle = "zusammenfassung"
 id = "transversus-abdominis-r"
 latein = "M. transversus abdominis"
 zeile = "M. transversus abdominis"
-zanatomy = ["Transversus abdominis muscle.r"]  # prüfen
+zanatomy = ["Transversus abdominis muscle.r"]
 deutsch = "querverlaufender Bauchmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -818,7 +819,7 @@ deutsch_quelle = "zusammenfassung"
 id = "quadratus-lumborum-r"
 latein = "M. quadratus lumborum"
 zeile = "M. quadratus lumborum"
-zanatomy = ["Quadratus lumborum muscle.r"]  # prüfen
+zanatomy = ["Quadratus lumborum muscle.r"]
 deutsch = "quadratischer Lendenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -829,63 +830,65 @@ deutsch_quelle = "zusammenfassung"
 id = "iliocostalis-lumborum-r"
 latein = "M. iliocostalis lumborum"
 zeile = "M. iliocostalis lumborum"
-zanatomy = ["Iliocostalis lumborum muscle.r"]  # prüfen
+zanatomy = ["Iliocostalis lumborum muscle.r"]
 
 [[muskel]]
 id = "iliocostalis-thoracis-r"
 latein = "M. iliocostalis thoracis"
 zeile = "M. iliocostalis thoracis"
-zanatomy = ["Iliocostalis thoracis muscle.r"]  # prüfen
+zanatomy = ["Iliocostalis thoracis muscle.r"]
 
 [[muskel]]
 id = "iliocostalis-cervicis-r"
 latein = "M. iliocostalis cervicis"
 zeile = "M. iliocostalis cervicis"
-zanatomy = ["Iliocostalis cervicis muscle.r"]  # prüfen
+zanatomy = ["Iliocostalis colli muscle.r"]
+zanatomy_links = ["Iliocostalis colli muscle"]  # Z-Anatomy: links ohne „.l“
 
 [[muskel]]
 id = "longissimus-thoracis-r"
 latein = "M. longissimus thoracis"
 zeile = "M. longissimus thoracis"
-zanatomy = ["Longissimus thoracis muscle.r"]  # prüfen
+zanatomy = ["Longissimus thoracis muscle.r"]
 
 [[muskel]]
 id = "longissimus-cervicis-r"
 latein = "M. longissimus cervicis"
 zeile = "M. longissimus cervicis"
-zanatomy = ["Longissimus cervicis muscle.r"]  # prüfen
+zanatomy = ["Longissimus colli muscle.r"]
 
 [[muskel]]
 id = "longissimus-capitis-r"
 latein = "M. longissimus capitis"
 zeile = "M. longissimus capitis"
-zanatomy = ["Longissimus capitis muscle.r"]  # prüfen
+zanatomy = ["Longissimus capitis muscle.r"]
 
 [[muskel]]
 id = "spinalis-thoracis-r"
 latein = "M. spinalis thoracis"
 zeile = "M. spinalis thoracis"
-zanatomy = ["Spinalis thoracis muscle.r"]  # prüfen
+zanatomy = ["Spinalis thoracis muscle.r"]
 
 [[muskel]]
 id = "spinalis-cervicis-r"
 latein = "M. spinalis cervicis"
 zeile = "M. spinalis cervicis"
-zanatomy = ["Spinalis cervicis muscle.r"]  # prüfen
+zanatomy = ["Spinalis colli muscle.r"]
 
 [[muskel]]
 id = "multifidi-r"
 latein = "Mm. multifidi"
 zeile = "Mm. multifidi"
-zanatomy = ["Multifidus muscle.r"]  # prüfen
+zanatomy = ["Multifidus colli muscle.r", "Multifidus thoracis muscle.r", "Multifidus lumborum muscle.r"]
 
 # ---- Atemmuskeln (Abschnitt 3b) ----
 
 [[muskel]]
-id = "diaphragma-r"
+id = "diaphragma"
 latein = "Diaphragma"
 zeile = "Diaphragma (Zwerchfell)"
-zanatomy = ["Diaphragm.r"]  # prüfen
+zanatomy = ["Diaphragm"]
+mittig = true
 deutsch = "Zwerchfell"
 deutsch_quelle = "zusammenfassung"
 
@@ -893,7 +896,7 @@ deutsch_quelle = "zusammenfassung"
 id = "intercostales-externi-r"
 latein = "Mm. intercostales externi"
 zeile = "Mm. intercostales externi"
-zanatomy = ["External intercostal muscles.r"]  # prüfen
+zanatomy = ["External intercostal muscles.r"]
 deutsch = "äußerer Zwischenrippenmuskel"
 deutsch_quelle = "zusammenfassung"
 
@@ -901,6 +904,6 @@ deutsch_quelle = "zusammenfassung"
 id = "intercostales-interni-r"
 latein = "Mm. intercostales interni"
 zeile = "Mm. intercostales interni"
-zanatomy = ["Internal intercostal muscles.r"]  # prüfen
+zanatomy = ["Internal intercostal muscles.r"]
 deutsch = "innerer Zwischenrippenmuskel"
 deutsch_quelle = "zusammenfassung"

@@ -48,7 +48,7 @@ test("genannteNerven", () => {
 test("pruefeInnervation: jede Lösung der Muskeln ist mit sich selbst richtig", () => {
   const texte = new Set();
   for (const s of strukturen) if (s.typ === "muskel") for (const k of s.kern ?? []) if (k.startsWith("**I:** ")) texte.add(k);
-  assert.equal(texte.size, 20);
+  assert.ok(texte.size >= 71); // Bein 20, dazu Arm und Rumpf (Stufe 6b)
   for (const k of texte) {
     const text = k.slice("**I:** ".length);
     assert.equal(pruefeInnervation(text, text), true, text);

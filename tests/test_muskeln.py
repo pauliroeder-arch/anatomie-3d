@@ -50,7 +50,7 @@ def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln):
     assert (rechts.id, rechts.seite) == ("psoas-major-r", "rechts")
     assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
     assert links.zanatomy == ["Psoas major.l"]
-    assert len(muskeln) == 2 * 127
+    assert len(muskeln) == 2 * 126 + 1  # Diaphragma unpaarig
     rectus = {m.id: m for m in muskeln if m.id.startswith("rectus-femoris")}
     assert rectus["rectus-femoris-r"].ueber == ["Patella.r"] and rectus["rectus-femoris-l"].ueber == ["Patella.l"]
 
@@ -250,8 +250,8 @@ def test_neun_gruppen_von_3b_und_ihre_muskeln(muskeln, zf):
     )
     assert GRUPPEN == BEIN_GRUPPEN + OBERE_GRUPPEN
     assert len(muskelzeilen(zf, BEIN_GRUPPEN)) == 52 and len(muskelzeilen(zf, OBERE_GRUPPEN)) == 73
-    obere = [m for m in muskeln if m.zeile in muskelzeilen(zf, OBERE_GRUPPEN) and m.seite == "rechts"]
-    assert len(obere) == 73
+    obere = [m for m in muskeln if m.zeile in muskelzeilen(zf, OBERE_GRUPPEN) and not m.zwilling_von]
+    assert len(obere) == 73 and [m.id for m in obere if m.mittig] == ["diaphragma"]
     assert all(n.endswith(".r") for m in muskeln if m.seite == "rechts" for n in m.zanatomy)
 
 
@@ -269,7 +269,7 @@ def test_karte_biceps_und_deutsche_namen(karten):
     assert karten["biceps-brachii-caput-breve-l"]["suchbegriffe"] == ["Biceps brachii"]
     assert karten["supraspinatus-r"]["deutsch"] == "Obergrätenmuskel"
     assert karten["supraspinatus-r"]["quellen"] == ["zusammenfassung"]
-    assert karten["diaphragma-l"]["deutsch"] == "Zwerchfell" and karten["diaphragma-l"]["seite"] == "links"
+    assert karten["diaphragma"]["deutsch"] == "Zwerchfell" and not karten["diaphragma"].get("seite")
 
 
 def test_nerv_liste_der_arm_und_rumpfmuskeln_erst_mit_den_nerveneintraegen(muskeln, zf):

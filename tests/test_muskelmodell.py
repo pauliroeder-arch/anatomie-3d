@@ -121,7 +121,7 @@ def test_sehnen_im_modell(teile):
     assert anteil["tendo-calcaneus-r"] == anteil["tractus-iliotibialis-r"] == 1
     assert 0.2 < anteil["rectus-femoris-r"] < 0.6 and 0.2 < anteil["semitendinosus-r"] < 0.8
     assert anteil["gluteus-maximus-r"] == 0
-    assert sum(0 < a < 1 for a in anteil.values()) == 74  # 37 Muskeln je Seite haben Sehne und Bauch
+    assert sum(0 < a < 1 for a in anteil.values()) == 171  # Bein 37 je Seite, dazu Arm und Rumpf (Stufe 6b)
 
 
 def test_jeder_linke_muskel_ist_das_spiegelbild_des_rechten(gebaut, muskeln):
@@ -201,4 +201,4 @@ def test_app_modell_bleibt_im_budget():
     assert MODELL.stat().st_size <= 3_000_000
     gltf = _gltf_json(MODELL)
     dreiecke = sum(gltf["accessors"][p["indices"]]["count"] // 3 for m in gltf["meshes"] for p in m["primitives"])
-    assert dreiecke <= 250_000
+    assert dreiecke <= 400_000  # Stufe 6b: mit Arm und Rumpf, stärker vereinfacht (-si 0.25)
