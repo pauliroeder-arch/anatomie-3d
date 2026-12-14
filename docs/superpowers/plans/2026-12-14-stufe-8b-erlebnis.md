@@ -46,3 +46,12 @@ Während Drehen/Flug `setPixelRatio(1)`, 250 ms nach Ruhe zurück auf min(dpr, 2
 
 ## Global Constraints
 Nur Tokens/Bewegung aus dem Stufe-8-Entwurf; Tippflächen ≥ 44 px; Fokusring nie entfernen; Knopftext bricht nie um; keine neuen Downloads; Seite ≤ 12 MB; alle Tests grün (`npm test`, `npm run e2e`); Conventional Commits auf Deutsch, keine Modellnamen; jeder Task einzeln committet und gepusht.
+
+## J – Feinschliff-Sammlung (eigene Prüfung am iPad, 15.12. nachts)
+Nach E (berührt dieselben Dateien) als ein Chat:
+1. **iPad hoch (≥ 700 px breit, < 900 px):** Kartenblatt höchstens 600 px breit, mittig über dem Dock (Form-Sheet-Gefühl), Dock bleibt zentriert.
+2. **Überlagerungen aufräumen:** Gesten-Hilfe ausblenden, solange die Vorschlagsliste offen ist; Vorschläge decken die Hilfe nie halb durchsichtig zu.
+3. **Listen-Chips mit Gewebepunkt:** Einträge in Kartenlisten (Nerv, Knochen, Muskeln, Knochenpunkte …) bekommen links einen 8-px-Punkt in der Gewebefarbe ihres Typs (Typ aus `nachId`), wie das Art-Wort über dem Titel.
+4. **Tastatur am Desktop:** `/` oder `⌘K`/`Strg+K` fokussiert die Suche; `R` setzt die Ansicht zurück; `1`–`5` schalten Ebenen; Hilfe dazu im Quellen-Dialog („Tastenkürzel“).
+5. **Kernzeilen-Marken:** „U:“, „A:“, „I:“ als hängende Marken in fester Breite (Spalte), Text bündig – nur für einbuchstabige Marken; längere Marken wie heute.
+6. **Leere Zustände:** Suche ohne Treffer zeigt „Keine Struktur gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.“ statt nichts.
