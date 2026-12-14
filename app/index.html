@@ -194,6 +194,8 @@ input[type="range"] { accent-color: var(--eis); }
   min-height: 52px; padding: 6px 12px; border-radius: 14px; cursor: pointer;
   transition: background-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
 }
+.vorschlaege li.gruppe { display: block; min-height: 0; padding: 8px 12px 4px; color: var(--leise); font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; cursor: default; }
+.vorschlaege li.gruppe:hover { background: none; }
 .vorschlaege li:hover, .vorschlaege li[aria-selected="true"] { background: var(--glas-hell-2); }
 .vorschlaege li[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--eis), var(--eis-leuchten); }
 .vorschlaege .ebene { grid-row: span 2; width: 22px; height: 22px; color: var(--leise); }
@@ -317,8 +319,18 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   text-wrap: balance; overflow-wrap: anywhere;
 }
 .karte .untertitel { grid-column: 1; margin: 6px 0 0; color: var(--leise); font-size: 15px; }
+.karte-kopf:has(.merken-knopf) { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 4px; }
+.karte-kopf:has(.merken-knopf) h2 { margin-right: 8px; }
+.merken-knopf {
+  grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 44px; min-height: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; margin: -6px 0 0; color: var(--leise);
+}
+.merken-knopf svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; transition: fill var(--d-farbe) linear, color var(--d-farbe) linear; }
+.merken-knopf[aria-pressed="true"] { color: var(--eis); }
+.merken-knopf[aria-pressed="true"] svg { fill: var(--eis); }
+.merken-knopf.ploppt svg { animation: ploppen var(--d-feder) var(--feder); }
 .schliessen {
-  grid-column: 2; grid-row: 1 / span 2; position: relative; width: 44px; min-height: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+  grid-column: -2; grid-row: 1 / span 2; position: relative; width: 44px; min-height: 44px; height: 44px; padding: 0; display: grid; place-items: center;
   border-radius: 50%; margin: -6px -6px 0 0; color: var(--leise);
 }
 .schliessen::before { content: ""; position: absolute; inset: -6px; }
@@ -408,6 +420,13 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   position: absolute; z-index: 9; right: 12px; bottom: calc(var(--sicher-unten) + var(--dock-h) + 14px);
   width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; color: var(--text);
 }
+.zurueck-chip {
+  position: absolute; z-index: 4; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); left: 10px; display: flex; align-items: center; gap: 6px;
+  min-height: 44px; max-width: min(18rem, calc(100% - 20px)); padding: 0 16px 0 12px; border-radius: 999px; color: var(--text);
+}
+.zurueck-chip span { flex: none; font-size: 22px; line-height: 1; color: var(--eis); }
+.zurueck-chip i { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 600 15px/1.25 var(--schrift); }
+body:has(#isoliert:not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
 .zurueck:hover { background: var(--glas-flaeche); }
 .zurueck svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -445,6 +464,8 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   .karte h2 { font-size: 32px; }
   .ebenen { left: var(--rand); right: calc(var(--panel) + var(--rand) * 2); bottom: var(--rand); }
   .isoliert { top: 84px; left: 24px; }
+  .zurueck-chip { top: 20px; left: 24px; }
+  body:has(#isoliert:not([hidden])) .zurueck-chip { top: 144px; }
   .lage { bottom: calc(var(--rand) + var(--dock-h) + 22px); }
   .gesten { top: 20px; }
   .zurueck { right: var(--rand); bottom: calc(var(--rand) + (var(--dock-h) - 44px) / 2); }
@@ -517,6 +538,7 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 <main id="buehne" class="buehne">
   <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen, Bänder, Nerven, Muskeln und Organe: Becken, Lendenwirbelsäule und beide Beine"></div>
   <div id="isoliert" class="isoliert glas" role="group" aria-label="Isolierte Ansicht" hidden><span>Isoliert</span><button type="button" id="alles-zeigen">Alles zeigen</button></div>
+  <button type="button" id="zurueck-chip" class="zurueck-chip glas einblend" hidden aria-label="Zurück zur vorigen Struktur"><span aria-hidden="true">‹</span><i id="zurueck-name" lang="la"></i></button>
   <p id="lage" class="lage" role="status" aria-live="polite">Modell wird geladen …</p>
   <div id="gesten" class="gesten glas einblend" role="note" aria-label="So bedienst du die 3D-Ansicht" hidden>
     <span class="geste"><svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="20" rx="12" ry="5" stroke-dasharray="2 3.2"/><path d="M6 16c2.5-8 14-12 22-7"/><path d="M24.5 5.5 28.4 9 24 12.2"/></svg><span data-geste="drehen">Drehen</span></span>
