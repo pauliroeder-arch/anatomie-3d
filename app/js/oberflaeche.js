@@ -20,34 +20,198 @@ const ART_DES_TYPS = {
   knorpel: "Gelenkknorpel", nerv: "Nerv", organ: "Organ",
 };
 
-/** Blatt von unten (nur unter 900 px): Ein Tipp auf den Griff oben klappt es ganz auf oder halb zu, Ziehen nach oben
- *  öffnet es ganz, Ziehen nach unten macht es halb hoch und dann zu. */
+/** Blatt von unten (nur unter 900 px) wie ein iOS-Sheet: zwei Rastpunkte (halb, voll), der Griff oben ist ein echter
+ *  Knopf (Tipp, Enter oder Leertaste = nächste Stufe). Ziehen folgt dem Finger 1:1 (nur `transform`), auch im Inhalt, wenn
+ *  der ganz oben steht und man nach unten zieht. Beim Loslassen entscheidet Position + Geschwindigkeit × 0,2 s über das
+ *  Ziel (halb, voll, zu); eingerastet wird per Web Animations API mit der Federkurve. Über „voll“ und unter „halb“ gibt
+ *  es ein Gummiband. Rückgabe: `neuerGriff()` setzt den Griffknopf neu (die Karte wird bei jeder Auswahl neu gezeichnet). */
 function bindeBlatt(blatt, schliessen) {
-  const GRIFF = 30; // px: oberer Rand des Blatts, an dem man es fasst
-  let start = null;
-  const schmal = () => !blatt.ownerDocument.defaultView.matchMedia("(min-width: 900px)").matches;
-  blatt.addEventListener("pointerdown", (ereignis) => {
-    if (!schmal() || ereignis.clientY - blatt.getBoundingClientRect().top > GRIFF) return;
-    start = { y: ereignis.clientY, zeit: ereignis.timeStamp };
-    blatt.setPointerCapture(ereignis.pointerId);
-  });
-  blatt.addEventListener("pointermove", (ereignis) => {
-    if (!start) return;
-    const weg = Math.max(-40, ereignis.clientY - start.y);
-    blatt.style.transform = `translateY(${weg > 0 ? weg : weg / 3}px)`;
-  });
-  const los = (ereignis) => {
-    if (!start) return;
-    const weg = ereignis.clientY - start.y;
-    start = null;
-    blatt.style.transform = "";
-    if (Math.abs(weg) < 6) blatt.classList.toggle("voll");
-    else if (weg < -30) blatt.classList.add("voll");
-    else if (weg > 60 && blatt.classList.contains("voll")) blatt.classList.remove("voll");
-    else if (weg > 60) schliessen();
+  const dokument = blatt.ownerDocument;
+  const fenster = dokument.defaultView;
+  const SCHWELLE = 6; // px, bevor ein Zug als Zug gilt (darunter ist es ein Tipp)
+  const GRIFF_ZONE = 44; // px: oberer Rand des Blatts, an dem man es fasst
+  const SCHLIESS_ZUG = 60; // px unter „halb“ (nach Projektion), ab denen das Blatt schließt
+  const VORAUS = 0.2; // s: so weit wird die Bewegung vorausgerechnet
+  const DAUER = 500; // ms, wie --d-feder
+  const schmal = () => !fenster.matchMedia("(min-width: 900px)").matches;
+  const ohneBewegung = () => fenster.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let griff = null;
+  let anlauf = null; // Finger/Maus ist unten, aber noch kein Zug
+  let zug = null; // { m, y0, startY, y, roh, proben }
+  let lauf = null; // laufende Einrast-Animation
+
+  const beschrifte = () => {
+    if (!griff) return;
+    const voll = blatt.classList.contains("voll");
+    griff.setAttribute("aria-label", voll ? "Karte verkleinern" : "Karte vergrößern");
+    griff.setAttribute("aria-expanded", String(voll));
   };
-  blatt.addEventListener("pointerup", los);
-  blatt.addEventListener("pointercancel", los);
+
+  /** Höhen beider Stufen. Danach liegt das Blatt in der Voll-Lage (class zieht + voll): „halb“ ist dann ein Versatz D nach
+   *  unten, „zu“ ein Versatz C. So bleibt beim Ziehen alles `transform`. */
+  const messe = () => {
+    const warVoll = blatt.classList.contains("voll");
+    blatt.classList.add("zieht");
+    blatt.classList.remove("voll");
+    const halb = blatt.offsetHeight;
+    blatt.classList.add("voll");
+    const voll = blatt.offsetHeight;
+    const oben = blatt.getBoundingClientRect().top;
+    return { D: Math.max(0, voll - halb), C: fenster.innerHeight - oben + 8, y0: warVoll ? 0 : Math.max(0, voll - halb) };
+  };
+  const setze = (y, D) => {
+    blatt.style.transform = `translateY(${y}px)`;
+    const klemm = Math.min(Math.max(y, 0), D);
+    blatt.style.clipPath = klemm > 0 ? `inset(0 0 ${klemm}px 0 round 26px)` : "";
+  };
+  const aufraeumen = () => {
+    blatt.style.transform = "";
+    blatt.style.clipPath = "";
+    blatt.classList.remove("zieht");
+    beschrifte();
+  };
+  /** Gummiband: über „voll“ bremst `zug^0,6`; kurz unter „halb“ (bis zur Schließ-Schwelle) `zug^0,8`, danach folgt es 1:1. */
+  const band = (roh, D) => {
+    if (roh < 0) return -Math.pow(-roh, 0.6);
+    if (roh <= D) return roh;
+    const zug = roh - D;
+    return D + (zug <= SCHLIESS_ZUG ? Math.pow(zug, 0.8) : Math.pow(SCHLIESS_ZUG, 0.8) + zug - SCHLIESS_ZUG);
+  };
+
+  const rastEin = (m, von, ziel) => {
+    // ziel: "voll" | "halb" | "zu"
+    const nach = ziel === "voll" ? 0 : ziel === "halb" ? m.D : m.C;
+    const fertig = () => {
+      lauf = null;
+      if (ziel === "halb") {
+        blatt.classList.remove("voll");
+        void blatt.offsetHeight; // Höhe ohne Übergang setzen, erst danach `zieht` lösen
+      }
+      if (ziel === "zu") schliessen();
+      aufraeumen();
+    };
+    if (ohneBewegung() || von === nach) return fertig();
+    const bild = (y) => ({ transform: `translateY(${y}px)`, clipPath: Math.min(Math.max(y, 0), m.D) > 0 ? `inset(0 0 ${Math.min(Math.max(y, 0), m.D)}px 0 round 26px)` : "inset(0 0 0px 0 round 26px)" });
+    const weg = [bild(von), bild(nach)];
+    const kurve = fenster.getComputedStyle(dokument.documentElement).getPropertyValue("--feder-ruhig").trim();
+    const optionen = ziel === "zu" ? { duration: 260, easing: "ease-in" } : { duration: DAUER, easing: kurve || "ease-out" };
+    try {
+      lauf = blatt.animate(weg, optionen);
+    } catch {
+      lauf = blatt.animate(weg, { ...optionen, easing: "cubic-bezier(.3, 1.25, .5, 1)" }); // ohne linear()
+    }
+    setze(nach, m.D); // Endstand, falls die Animation vor dem Ende abgebrochen wird
+    lauf.onfinish = fertig;
+    lauf.oncancel = () => (lauf = null);
+  };
+
+  const beginne = (clientY) => {
+    const m = messe();
+    zug = { m, y0: m.y0, startY: clientY, y: m.y0, roh: m.y0, proben: [{ roh: m.y0, t: performance.now() }] };
+    setze(m.y0, m.D);
+    blatt.classList.add("zieht");
+  };
+  const bewege = (clientY) => {
+    zug.roh = zug.y0 + (clientY - zug.startY);
+    zug.y = band(zug.roh, zug.m.D);
+    setze(zug.y, zug.m.D);
+    const jetzt = performance.now();
+    zug.proben.push({ roh: zug.roh, t: jetzt });
+    while (zug.proben.length > 2 && jetzt - zug.proben[0].t > 100) zug.proben.shift();
+  };
+  const beende = () => {
+    const { m, proben, roh, y } = zug;
+    zug = null;
+    const erste = proben[0];
+    const letzte = proben[proben.length - 1];
+    const dt = Math.max(letzte.t - erste.t, 1) / 1000;
+    const v = performance.now() - letzte.t > 80 ? 0 : (letzte.roh - erste.roh) / dt; // px/s; wer stehen bleibt, hat keinen Schwung
+    const projektion = roh + v * VORAUS;
+    let ziel;
+    if (projektion > m.D + SCHLIESS_ZUG) ziel = "zu";
+    else ziel = projektion < m.D / 2 ? "voll" : "halb";
+    rastEin(m, y, ziel);
+  };
+
+  /** Tipp auf den Griff: die nächste Stufe. */
+  const wechsle = () => {
+    const m = messe();
+    const warVoll = m.y0 === 0;
+    setze(m.y0, m.D);
+    rastEin(m, m.y0, warVoll ? "halb" : "voll");
+  };
+
+  const imGriff = (ziel, y) => ziel?.closest?.(".griff") || y - blatt.getBoundingClientRect().top <= GRIFF_ZONE;
+  const darfZiehen = (dy) => anlauf.griff || (dy > 0 && blatt.scrollTop <= 0);
+  const pruefeZug = (y) => {
+    // Nach dem Antippen: wird daraus ein Zug? Einmal abgelehnt, bleibt es ein Scrollen bis zum Loslassen.
+    const dy = y - anlauf.y;
+    if (Math.abs(dy) < SCHWELLE) return false;
+    if (!darfZiehen(dy)) {
+      anlauf.abgelehnt = true;
+      return false;
+    }
+    beginne(y);
+    return true;
+  };
+
+  // Maus und Stift (Pointer Events); Finger über Touch Events, weil nur dort das Scrollen im Inhalt zu übernehmen geht.
+  blatt.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || e.button !== 0 || !schmal() || lauf) return;
+    anlauf = { y: e.clientY, griff: !!imGriff(e.target, e.clientY), abgelehnt: false };
+  });
+  blatt.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || !anlauf) return;
+    if (!zug) {
+      if (anlauf.abgelehnt || !pruefeZug(e.clientY)) return;
+      try {
+        blatt.setPointerCapture(e.pointerId);
+      } catch {}
+    }
+    bewege(e.clientY);
+  });
+  const pointerEnde = (e) => {
+    if (e.pointerType === "touch") return;
+    const hatteZug = !!zug;
+    anlauf = null;
+    if (hatteZug) beende();
+  };
+  blatt.addEventListener("pointerup", pointerEnde);
+  blatt.addEventListener("pointercancel", pointerEnde);
+
+  blatt.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1 || !schmal() || lauf) return void (anlauf = null);
+    const t = e.touches[0];
+    anlauf = { y: t.clientY, griff: !!imGriff(e.target, t.clientY), abgelehnt: false };
+  }, { passive: true });
+  blatt.addEventListener("touchmove", (e) => {
+    if (!anlauf || e.touches.length !== 1) return;
+    const y = e.touches[0].clientY;
+    if (!zug && (anlauf.abgelehnt || !pruefeZug(y))) return;
+    if (e.cancelable) e.preventDefault();
+    bewege(y);
+  }, { passive: false });
+  const touchEnde = () => {
+    const hatteZug = !!zug;
+    anlauf = null;
+    if (hatteZug) beende();
+  };
+  blatt.addEventListener("touchend", touchEnde);
+  blatt.addEventListener("touchcancel", touchEnde);
+
+  return {
+    /** Griffknopf (neu) einsetzen; nach jedem Neuzeichnen der Karte aufrufen. */
+    neuerGriff() {
+      griff = dokument.createElement("button");
+      griff.type = "button";
+      griff.className = "griff";
+      griff.addEventListener("click", () => {
+        if (schmal() && !lauf && !zug) wechsle();
+      });
+      blatt.prepend(griff);
+      beschrifte();
+    },
+  };
 }
 
 export function baueOberflaeche(dokument) {
@@ -86,7 +250,7 @@ export function baueOberflaeche(dokument) {
     ebenenKnopf.setAttribute("aria-expanded", String(auf));
   });
 
-  bindeBlatt(karte, () => schliesseKarte());
+  const blatt = bindeBlatt(karte, () => schliesseKarte());
 
   element("quellen-knopf").addEventListener("click", () => quellen.showModal());
   element("quellen-zu").addEventListener("click", () => quellen.close());
@@ -127,6 +291,7 @@ export function baueOberflaeche(dokument) {
       karte.dataset.typ = modell?.typ ?? "";
       karte.dataset.art = ART_DES_TYPS[modell?.typ] ?? "";
       if (!modell) karte.classList.remove("voll");
+      else blatt.neuerGriff();
     },
     /** schalter(an) für den Schalter „Quiz“; er bleibt gesperrt bis `gibQuizFrei()`. starte(), beende() und
      *  zuruecksetzen() gehören den Knöpfen der Quiz-Leiste; „Fortschritt zurücksetzen“ fragt vorher inline nach. */

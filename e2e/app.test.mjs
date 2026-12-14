@@ -781,6 +781,151 @@ test("Karte auf dem Handy: Blatt über dem Dock, höchstens 46 % Höhe, nur eine
   assert.ok(scroll <= sicht, `scrollWidth ${scroll} > clientWidth ${sicht}`);
 });
 
+async function oeffneBlatt(t) {
+  const { seite, konsolenfehler } = await oeffne(t, {
+    breite: 390,
+    hoehe: 844,
+    vorher: (s) => s.route("**/data/strukturen.json", mitPunkten(TROCHANTER, LANG)),
+  });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("probe-lang"));
+  const karte = seite.locator("#karte");
+  await karte.waitFor({ state: "visible", timeout: 2000 });
+  await seite.waitForTimeout(600); // Einblend-Animation abwarten
+  return { seite, karte, konsolenfehler, griff: karte.locator(".griff") };
+}
+const mitte = async (ort) => {
+  const b = await ort.boundingBox();
+  return { x: b.x + b.width / 2, y: b.y + 20 };
+};
+const ruhe = (seite) => seite.waitForTimeout(700); // Einrasten abwarten
+
+test("Blatt: Griff ist ein Knopf, Tipp wechselt zwischen halb und voll", { timeout: 90_000 }, async (t) => {
+  const { seite, karte, griff, konsolenfehler } = await oeffneBlatt(t);
+  assert.equal(await griff.evaluate((g) => g.tagName), "BUTTON");
+  assert.equal(await griff.getAttribute("aria-label"), "Karte vergrößern");
+  assert.equal(await griff.getAttribute("aria-expanded"), "false");
+  const halb = (await karte.boundingBox()).height;
+  await griff.click();
+  await ruhe(seite);
+  assert.equal(await griff.getAttribute("aria-label"), "Karte verkleinern");
+  assert.equal(await griff.getAttribute("aria-expanded"), "true");
+  assert.ok(await karte.evaluate((k) => k.classList.contains("voll")));
+  assert.ok((await karte.boundingBox()).height > halb + 50, "voll ist höher als halb");
+  // Tastatur: Fokus auf den Griff, Enter klappt wieder zu
+  await griff.focus();
+  await seite.keyboard.press("Enter");
+  await ruhe(seite);
+  assert.equal(await griff.getAttribute("aria-expanded"), "false");
+  assert.ok(Math.abs((await karte.boundingBox()).height - halb) < 2);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Blatt: schneller Wisch nach oben = voll, langsames Ziehen kurz nach oben rastet zurück", { timeout: 90_000 }, async (t) => {
+  const { seite, karte, griff } = await oeffneBlatt(t);
+  const p = await mitte(griff);
+  // Kurzer, schneller Wisch (Schwung trägt über die Mitte)
+  await seite.mouse.move(p.x, p.y);
+  await seite.mouse.down();
+  for (let i = 1; i <= 4; i++) {
+    await seite.mouse.move(p.x, p.y - i * 12);
+    await seite.waitForTimeout(8);
+  }
+  await seite.mouse.up();
+  await ruhe(seite);
+  assert.ok(await karte.evaluate((k) => k.classList.contains("voll")), "schneller Wisch → voll");
+  // Zurück auf halb per Tipp, dann langsam wenig ziehen und stehen bleiben → bleibt halb
+  await griff.click();
+  await ruhe(seite);
+  assert.ok(!(await karte.evaluate((k) => k.classList.contains("voll"))));
+  const q = await mitte(griff);
+  await seite.mouse.move(q.x, q.y);
+  await seite.mouse.down();
+  await seite.mouse.move(q.x, q.y - 20, { steps: 4 });
+  await seite.waitForTimeout(300);
+  await seite.mouse.up();
+  await ruhe(seite);
+  assert.ok(!(await karte.evaluate((k) => k.classList.contains("voll"))), "wenig ziehen und stehen = halb");
+});
+
+test("Blatt: Ziehen folgt dem Finger (nur transform) und Ziehen nach unten aus halb schließt", { timeout: 90_000 }, async (t) => {
+  const { seite, karte, griff } = await oeffneBlatt(t);
+  const p = await mitte(griff);
+  await seite.mouse.move(p.x, p.y);
+  await seite.mouse.down();
+  await seite.mouse.move(p.x, p.y + 50, { steps: 5 });
+  const beim = await karte.evaluate((k) => ({ t: k.style.transform, zieht: k.classList.contains("zieht"), tr: getComputedStyle(k).transitionDuration }));
+  assert.ok(beim.zieht && /translateY/.test(beim.t), "während des Ziehens: transform gesetzt");
+  assert.equal(beim.tr, "0s", "keine Transition beim Ziehen");
+  const y1 = (await karte.boundingBox()).y;
+  await seite.mouse.move(p.x, p.y + 150, { steps: 5 });
+  const y2 = (await karte.boundingBox()).y;
+  assert.ok(y2 > y1 + 50, "das Blatt folgt");
+  await seite.mouse.up();
+  await karte.waitFor({ state: "hidden", timeout: 2000 });
+  assert.equal(await auswahl(seite), null);
+});
+
+test("Blatt: Ziehen im Inhalt (ganz oben, nach unten) bewegt das Blatt, sonst scrollt der Inhalt", { timeout: 90_000 }, async (t) => {
+  const { seite, karte, griff } = await oeffneBlatt(t);
+  await karte.getByRole("button", { name: "mehr" }).click();
+  const hoeheHalb = (await karte.boundingBox()).height;
+  await griff.click();
+  await ruhe(seite);
+  const b = await karte.boundingBox();
+  const versatz = b.height - hoeheHalb; // so weit muss man ziehen, um auf halb zu kommen
+  const x = b.x + b.width / 2;
+  const yInhalt = b.y + 150;
+  // Scrollen: Rad im Inhalt scrollt, das Blatt bleibt stehen
+  await seite.mouse.move(x, yInhalt);
+  await seite.mouse.wheel(0, 200);
+  await seite.waitForTimeout(200);
+  assert.ok((await karte.evaluate((k) => k.scrollTop)) > 50, "Inhalt scrollt");
+  assert.ok(await karte.evaluate((k) => k.classList.contains("voll")));
+  await karte.evaluate((k) => (k.scrollTop = 0));
+  // Ganz oben, nach unten ziehen: Blatt geht auf halb
+  await seite.mouse.move(x, yInhalt);
+  await seite.mouse.down();
+  await seite.mouse.move(x, yInhalt + versatz, { steps: 8 });
+  await seite.waitForTimeout(250);
+  await seite.mouse.up();
+  await ruhe(seite);
+  assert.ok(await karte.isVisible(), "noch offen");
+  assert.ok(!(await karte.evaluate((k) => k.classList.contains("voll"))), "Zug im Inhalt → halb");
+  // Nach oben ziehen im Inhalt lässt das Blatt in Ruhe (halb bleibt halb, Inhalt scrollt)
+  await seite.mouse.move(x, yInhalt + 60);
+  await seite.mouse.down();
+  await seite.mouse.move(x, yInhalt - 40, { steps: 6 });
+  await seite.mouse.up();
+  await ruhe(seite);
+  assert.ok(!(await karte.evaluate((k) => k.classList.contains("voll"))));
+});
+
+test("Blatt: Wisch mit dem Finger (Touch) öffnet voll und schließt aus halb", { timeout: 90_000 }, async (t) => {
+  const { seite, karte, griff } = await oeffneBlatt(t);
+  const cdp = await seite.context().newCDPSession(seite);
+  const wisch = async (x, y0, y1, schritte, pause) => {
+    const punkt = (y) => [{ x, y, id: 1 }];
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: punkt(y0) });
+    for (let i = 1; i <= schritte; i++) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: punkt(y0 + ((y1 - y0) * i) / schritte) });
+      await seite.waitForTimeout(pause);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  };
+  const p = await mitte(griff);
+  await wisch(p.x, p.y, p.y - 60, 4, 8);
+  await ruhe(seite);
+  assert.ok(await karte.evaluate((k) => k.classList.contains("voll")), "Wisch nach oben → voll");
+  const q = await mitte(griff);
+  await wisch(q.x, q.y, q.y + 120, 5, 10);
+  await ruhe(seite);
+  assert.ok(await karte.isVisible() && !(await karte.evaluate((k) => k.classList.contains("voll"))), "Wisch nach unten aus voll → halb");
+  const r = await mitte(griff);
+  await wisch(r.x, r.y, r.y + 200, 6, 10);
+  await karte.waitFor({ state: "hidden", timeout: 2000 });
+});
+
 test("Quellen: Dialog mit Z-Anatomy, BodyParts3D, CC BY-SA und den Quellen der Inhalte", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await bereit(seite);
