@@ -720,6 +720,299 @@ Das Skript nennt nur die Logen und ihre Innervation. Ursprung, Ansatz und Funkti
 
 **Merke**: Lumbricales und Interossei beugen im Grundgelenk und strecken in den Zehengelenken. Die Achse für Ab- und Adduktion der Zehen ist die 2. Zehe.
 
+## 3b. Muskulatur der oberen Extremität und des Rumpfes
+
+Aus Nachschlagewerken zusammengestellt (Skript obere Extremität/Rumpf fehlt). Quellen: DocCheck Flexikon (DC) und deutsche Wikipedia (WP), unter jeder Tabelle verlinkt; widersprechen sich die Quellen, steht in der Zelle die DC-Angabe und darunter ein Hinweis.
+
+### Schultergürtelmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Trapezius**: Pars descendens | Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6 | laterales Drittel Clavicula | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv) | hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite |
+| **Trapezius**: Pars transversa | Dornfortsätze C7–Th3 | Acromion | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 | zieht die Scapula zur Wirbelsäule (Retraktion) |
+| **Trapezius**: Pars ascendens | Dornfortsätze Th4–Th12 | Spina scapulae | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 | senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale) |
+| **Rhomboideus major** | Dornfortsätze Th1–Th4, Lig. supraspinale | Margo medialis scapulae (unterhalb der Spina scapulae) | N. dorsalis scapulae (C5, mit C4 und teils C6) | fixiert die Scapula am Rumpf, zieht sie nach kranial-medial |
+| **Rhomboideus minor** | Dornfortsätze C6–C7, Lig. nuchae | Margo medialis scapulae (in Höhe der Spina scapulae) | N. dorsalis scapulae (C5, mit C4 und teils C6) | fixiert die Scapula am Rumpf, zieht sie nach kranial-medial |
+| **Levator scapulae** | Procc. transversi C1–C2, Tubercula posteriora C3–C4 | Angulus superior und Margo medialis scapulae (oberhalb der Spina scapulae) | N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5) | hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite |
+| **Serratus anterior** | Rippen 1–9: Pars superior 1.–2., Pars intermedia 2.–3., Pars inferior 4.–9. Rippe | Pars superior: Angulus superior scapulae; Pars intermedia: Margo medialis; Pars inferior: Margo medialis und Angulus inferior | N. thoracicus longus (C5–C7) | fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen |
+| **Pectoralis minor** | 3.–5. Rippe | Proc. coracoideus (medialer Rand, kraniale Fläche) | Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7) | zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen |
+| **Subclavius** | 1. Rippe und 1. Rippenknorpel | Unterseite Clavicula (mittleres und laterales Drittel), zwischen Lig. costoclaviculare und Lig. conoideum | N. subclavius (C5, C6) | zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen |
+
+Hinweise zu Abweichungen: **Trapezius**: Die Ursprünge der drei Teile stehen so nur in WP (Pars descendens Dornfortsätze **C2–C6**); DC nennt für den Gesamtmuskel Dornfortsätze **C2–C7**, Tuberculum posterius atlantis und die Brustwirbeldornfortsätze ohne Nummern. **Pectoralis minor** Segmente: WP C6–C8, DC C8–Th1 (medialis) und C5–C7 (lateralis). **Rhomboideus minor** Segmente: WP C4–C5, DC C5 (mit C4, teils C6). **Levator scapulae** Segmente: WP C4–C6, DC „3. bis 5. Zervikalnerv“. **Subclavius** Ursprung: WP im Fließtext „Brustbein in Höhe der ersten Rippe“, in der Infobox „1. Rippenknorpel“ (hier DC: 1. Rippe und 1. Rippenknorpel).
+
+Quellen:
+- Trapezius: [DC](https://flexikon.doccheck.com/de/Musculus_trapezius), [WP](https://de.wikipedia.org/wiki/Musculus_trapezius)
+- Rhomboideus major: [DC](https://flexikon.doccheck.com/de/Musculus_rhomboideus_major), [WP](https://de.wikipedia.org/wiki/Musculus_rhomboideus_major)
+- Rhomboideus minor: [DC](https://flexikon.doccheck.com/de/Musculus_rhomboideus_minor), [WP](https://de.wikipedia.org/wiki/Musculus_rhomboideus_minor)
+- Levator scapulae: [DC](https://flexikon.doccheck.com/de/Musculus_levator_scapulae), [WP](https://de.wikipedia.org/wiki/Musculus_levator_scapulae)
+- Serratus anterior: [DC](https://flexikon.doccheck.com/de/Musculus_serratus_anterior), [WP](https://de.wikipedia.org/wiki/Musculus_serratus_anterior)
+- Pectoralis minor: [DC](https://flexikon.doccheck.com/de/Musculus_pectoralis_minor), [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_minor)
+- Subclavius: [DC](https://flexikon.doccheck.com/de/Musculus_subclavius), [WP](https://de.wikipedia.org/wiki/Musculus_subclavius)
+
+### Schultergelenkmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Deltoideus**: Pars clavicularis | laterales Drittel Clavicula | Tuberositas deltoidea | N. axillaris (C5–C6) | Anteversion, Innenrotation; unterstützt Abduktion über 60° |
+| **Deltoideus**: Pars acromialis | Acromion | Tuberositas deltoidea | N. axillaris (C5–C6) | Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion |
+| **Deltoideus**: Pars spinalis | Spina scapulae | Tuberositas deltoidea | N. axillaris (C5–C6) | Retroversion, Außenrotation; unterstützt Abduktion über 60° |
+| **Supraspinatus** | Fossa supraspinata, Spina scapulae, Fascia supraspinata | Tuberculum majus (ventrale Seite), meist auch Tuberculum minus; Gelenkkapsel | N. suprascapularis (C4–C6) | Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel |
+| **Infraspinatus** | Fossa infraspinata | Tuberculum majus | N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich | stärkster Außenrotator; obere Teile schwach Abduktion |
+| **Teres minor** | Margo lateralis scapulae | Tuberculum majus (untere Facette) | N. axillaris (C5–C6, gelegentlich C4) | Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal |
+| **Subscapularis** | Fossa subscapularis | Tuberculum minus | Nn. subscapulares (C5–C7) | wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel |
+| **Teres major** | Angulus inferior scapulae | Crista tuberculi minoris | N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6) | Innenrotation, Adduktion, Retroversion (Schürzengriff) |
+| **Latissimus dorsi** | Dornfortsätze Th7–Th12 und L1–L5, Os sacrum, Fascia thoracolumbalis (mit Lig. supraspinale), 9.–12. Rippe, Crista iliaca; inkonstant Angulus inferior scapulae | Crista tuberculi minoris und Sulcus intertubercularis (zwischen den Ansätzen von Teres major und Pectoralis major) | N. thoracodorsalis (C6–C8) | Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten |
+| **Pectoralis major** | Pars clavicularis: mediale Hälfte Clavicula; Pars sternocostalis: Sternum (Manubrium, Corpus) und Rippenknorpel 2–6 (7); Pars abdominalis: vorderes Blatt der Rektusscheide | Crista tuberculi majoris | Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7) | Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel |
+| **Coracobrachialis** | Proc. coracoideus | Facies anterior medialis des Humerusschafts (distal der Crista tuberculi minoris) | N. musculocutaneus (C5–C7) | Innenrotation, Adduktion, Anteversion |
+
+Hinweise zu Abweichungen: **Pectoralis major** Ansatz: DC nennt **Crista tuberculi majoris**, die WP-Infobox „Crista tuberculi minoris“ (hier DC, passt zu Abschnitt 2b). Rippenursprung: DC Rippenknorpel 2–6 (7), WP obere 4–6 Rippen. **Supraspinatus/Infraspinatus** Segmente: DC C4–C6, WP C5–C6. **Infraspinatus** Funktion: WP-Infobox „Adduktion, Abduktion und Außenrotation“, DC Außenrotation, obere Teile schwach Abduktion, bei gehobenem Arm eher Adduktion. **Teres major** Innervation: DC N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6), WP Nn. subscapulares, gelegentlich N. thoracodorsalis oder N. axillaris (C5–C6). **Latissimus** Ursprung Rippen: DC 9.–12., WP unterste 3 oder 4.
+
+Quellen:
+- Deltoideus: [DC](https://flexikon.doccheck.com/de/Musculus_deltoideus), [WP](https://de.wikipedia.org/wiki/Musculus_deltoideus)
+- Supraspinatus: [DC](https://flexikon.doccheck.com/de/Musculus_supraspinatus), [WP](https://de.wikipedia.org/wiki/Musculus_supraspinatus)
+- Infraspinatus: [DC](https://flexikon.doccheck.com/de/Musculus_infraspinatus), [WP](https://de.wikipedia.org/wiki/Musculus_infraspinatus)
+- Teres minor: [DC](https://flexikon.doccheck.com/de/Musculus_teres_minor), [WP](https://de.wikipedia.org/wiki/Musculus_teres_minor)
+- Subscapularis: [DC](https://flexikon.doccheck.com/de/Musculus_subscapularis), [WP](https://de.wikipedia.org/wiki/Musculus_subscapularis)
+- Teres major: [DC](https://flexikon.doccheck.com/de/Musculus_teres_major), [WP](https://de.wikipedia.org/wiki/Musculus_teres_major)
+- Latissimus dorsi: [DC](https://flexikon.doccheck.com/de/Musculus_latissimus_dorsi), [WP](https://de.wikipedia.org/wiki/Musculus_latissimus_dorsi)
+- Pectoralis major: [DC](https://flexikon.doccheck.com/de/Musculus_pectoralis_major), [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_major)
+- Coracobrachialis: [DC](https://flexikon.doccheck.com/de/Musculus_coracobrachialis), [WP](https://de.wikipedia.org/wiki/Musculus_coracobrachialis)
+
+### Oberarmmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Biceps brachii**: Caput longum | Tuberculum supraglenoidale (Sehne durch den Sulcus intertubercularis) | Tuberositas radii (proximal, Apex); Aponeurosis musculi bicipitis in die Unterarmfaszie | N. musculocutaneus (C5–C6, bzw. C7) | stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion |
+| **Biceps brachii**: Caput breve | Proc. coracoideus | Tuberositas radii (distaler Teil); Aponeurosis musculi bicipitis in die Unterarmfaszie | N. musculocutaneus (C5–C6, bzw. C7) | Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion |
+| **Brachialis** | distale Hälfte der Facies anterior und des Margo anterior humeri, Septa intermuscularia brachii (mediale und laterale) | Tuberositas ulnae und Proc. coronoideus | N. musculocutaneus (C5–C6, ggf. C7); kleiner Teil N. radialis (wohl Propriozeption) | stärkster Beuger im Ellenbogen, in Pronation und Supination |
+| **Triceps brachii**: Caput longum | Tuberculum infraglenoidale | Olecranon | N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris | Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk |
+| **Triceps brachii**: Caput laterale | Facies posterior und Margo lateralis humeri, lateral und proximal des Sulcus nervi radialis; Septum intermusculare laterale | Olecranon | N. radialis (C6–C8) | Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand |
+| **Triceps brachii**: Caput mediale | Facies posterior und Margo medialis humeri, medial und distal des Sulcus nervi radialis; Septum intermusculare mediale | Olecranon | N. radialis (C6–C8) | Extension im Ellenbogen |
+| **Anconeus** | Epicondylus lateralis humeri; teils Gelenkkapsel | laterale Seite des Olecranon, proximales Viertel der Hinterfläche der Ulna | N. radialis (C7–C8) | schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation |
+
+Hinweise zu Abweichungen: **Triceps** Segmente: DC C6–C8, WP C7–C8. **Anconeus** Ursprung: WP nennt zusätzlich das Lig. collaterale laterale des Ellenbogengelenks (DC: Lig. collaterale ulnare). **Biceps** Segmente: DC C5–C6 bzw. C7, WP C5, C6.
+
+Quellen:
+- Biceps brachii: [DC](https://flexikon.doccheck.com/de/Musculus_biceps_brachii), [WP](https://de.wikipedia.org/wiki/Musculus_biceps_brachii)
+- Brachialis: [DC](https://flexikon.doccheck.com/de/Musculus_brachialis), [WP](https://de.wikipedia.org/wiki/Musculus_brachialis)
+- Triceps brachii: [DC](https://flexikon.doccheck.com/de/Musculus_triceps_brachii), [WP](https://de.wikipedia.org/wiki/Musculus_triceps_brachii)
+- Anconeus: [DC](https://flexikon.doccheck.com/de/Musculus_anconeus), [WP](https://de.wikipedia.org/wiki/Musculus_anconeus)
+
+### Unterarmmuskeln (Flexoren)
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Pronator teres** | Caput humerale: Epicondylus medialis humeri (gemeinsame Flexorensehne), Fascia antebrachii; Caput ulnare: Proc. coronoideus ulnae | Mitte der Außenseite des Radius (mittleres Drittel, Facies lateralis; Tuberositas pronatoria) | N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel) | Pronation; Flexion im Ellenbogen (nachrangig) |
+| **Flexor carpi radialis** | Epicondylus medialis humeri, Fascia antebrachii | Basis Os metacarpale II und (kleinerer Teil) III; Sehne in der Furche des Os trapezium | N. medianus (C5–C7) | Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend) |
+| **Palmaris longus** | Epicondylus medialis humeri, Fascia antebrachii | Retinaculum flexorum (Lig. carpi transversum) und Palmaraponeurose | N. medianus (C7–C8) | Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle |
+| **Flexor carpi ulnaris** | Caput humerale: Epicondylus medialis humeri, Fascia antebrachii; Caput ulnare: Olecranon (medial) und obere 2/3 des Hinterrands der Ulna | Os pisiforme, über Bandzüge Os hamatum und Os metacarpale V | N. ulnaris (C7–Th1) | Palmarflexion im Handgelenk, Ulnarabduktion |
+| **Flexor digitorum superficialis** | Caput humeroulnare: Epicondylus medialis humeri, Proc. coronoideus ulnae, Fascia antebrachii; Caput radiale: Vorderfläche des Radius | vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Mittelphalangen der Finger II–V | N. medianus (C7–Th1) | Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V |
+| **Flexor digitorum profundus** | Facies anterior der Ulna, Membrana interossea antebrachii (Palmarseite) | vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Endphalangen der Finger II–V | N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V (C7–Th1) | Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales |
+| **Flexor pollicis longus** | Facies anterior des Radius, Membrana interossea antebrachii (Palmarseite) | Endphalanx des Daumens | N. medianus bzw. N. interosseus anterior (C6–C8) | Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk |
+| **Pronator quadratus** | Margo anterior des distalen Viertels der Ulna | Facies anterior des Radius (distales Viertel) | N. interosseus anterior (aus N. medianus) (C6–Th1) | Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk |
+
+Hinweise zu Abweichungen: **Pronator teres** Ansatz: DC „mittleres Drittel des Radius“, WP „Tuberositas pronatoria“ (Namen ergänzen sich). **Flexor carpi radialis** Segmente: DC C5–C7, WP C6–C8. **Palmaris longus** Segmente: DC C7–C8, WP C7–Th1; Fehlen: DC etwa 20 %, WP 9–13 %. **Flexor carpi ulnaris** Segmente: DC C7–Th1, WP C8–Th1. **Flexor digitorum superficialis**: WP nennt zusätzlich Beugung im Ellenbogen und Segmente C7–C8. **Flexor pollicis longus**: Caput humerale bei etwa 40 % (DC) bzw. etwa 30 % (WP); Segmente DC C6–C8, WP C7–C8. **Pronator quadratus** Segmente: DC C6–Th1, WP C8–Th1.
+
+Quellen:
+- Pronator teres: [DC](https://flexikon.doccheck.com/de/Musculus_pronator_teres), [WP](https://de.wikipedia.org/wiki/Musculus_pronator_teres)
+- Flexor carpi radialis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_carpi_radialis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_radialis)
+- Palmaris longus: [DC](https://flexikon.doccheck.com/de/Musculus_palmaris_longus), [WP](https://de.wikipedia.org/wiki/Musculus_palmaris_longus)
+- Flexor carpi ulnaris: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_carpi_ulnaris), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_ulnaris)
+- Flexor digitorum superficialis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_superficialis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_superficialis)
+- Flexor digitorum profundus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_profundus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_profundus)
+- Flexor pollicis longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_longus)
+- Pronator quadratus: [DC](https://flexikon.doccheck.com/de/Musculus_pronator_quadratus), [WP](https://de.wikipedia.org/wiki/Musculus_pronator_quadratus)
+
+### Unterarmmuskeln (Extensoren)
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Brachioradialis** | obere 2/3 der Crista supracondylaris lateralis (Margo lateralis humeri), Septum intermusculare brachii laterale | Proc. styloideus radii | N. radialis (C5–C6) | Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination |
+| **Extensor carpi radialis longus** | Crista supracondylaris lateralis (unteres Drittel des Humerus), Septum intermusculare brachii laterale | Basis Os metacarpale II (dorsal) | N. radialis (C6–C7) | Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen |
+| **Extensor carpi radialis brevis** | Epicondylus lateralis humeri | Basis Os metacarpale III | N. radialis, Ramus profundus (C7–C8) | Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen |
+| **Extensor digitorum** | Epicondylus lateralis humeri, Septen, Fascia antebrachii | vier Sehnen (4. Sehnenfach) in die Dorsalaponeurose der Finger II–V, an Mittel- und Endphalangen | N. radialis, Ramus profundus (C6–C7) | Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion |
+| **Extensor digiti minimi** | Epicondylus lateralis humeri (medial des Extensor digitorum), Septen | Dorsalaponeurose des Fingers V, an Mittel- und Endphalanx | N. radialis, Ramus profundus (C6–C8) | Streckung des Fingers V; unterstützt Ulnarabduktion |
+| **Extensor carpi ulnaris** | Caput humerale: Epicondylus lateralis humeri; Caput ulnare: dorsale Kante der Ulna; Fascia antebrachii | Basis Os metacarpale V (Tuberculum) | N. radialis, Ramus profundus (C7–C8) | Ulnarabduktion, Extension im Handgelenk |
+| **Supinator** | Epicondylus lateralis humeri, Lig. collaterale radiale, Lig. anulare, Crista musculi supinatoris (Ulna) | oberes Drittel des Radius (manschettenförmig bis zum Ansatz des Pronator teres) | N. radialis, Ramus profundus (C5–C6); durchbohrt den Muskel (Leitmuskel) | Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung) |
+| **Abductor pollicis longus** | Facies posterior von Ulna und Radius, Membrana interossea antebrachii | Basis Os metacarpale I und Os trapezium | N. radialis, Ramus profundus (C7–C8) | Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination |
+| **Extensor pollicis brevis** | Facies posterior des Radius, Membrana interossea antebrachii | proximale Phalanx des Daumens | N. radialis, Ramus profundus (C6–C8) | Extension und Abduktion der Grundphalanx des Daumens |
+| **Extensor pollicis longus** | Facies posterior der Ulna, Membrana interossea antebrachii | Phalanx distalis des Daumens (dorsal) | N. interosseus posterior aus dem Ramus profundus des N. radialis (C7–C8) | kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk) |
+| **Extensor indicis** | Facies posterior der Ulna, Membrana interossea antebrachii | Dorsalaponeurose des Zeigefingers (mit der Sehne des Extensor digitorum) | N. radialis, Ramus profundus (C7–C8) | Extension des Zeigefingers |
+
+Hinweise zu Abweichungen: **Brachioradialis** Segmente: DC C5–C6, WP C5–C7 (Kennmuskel C6). **Extensor carpi radialis brevis** Segmente: DC C7–C8, WP C5–C7. **Extensor digitorum** Segmente: DC C6–C7, WP C7–C8. **Extensor digiti minimi** Ursprung: DC Epicondylus lateralis humeri, WP „gemeinsame Sehne der Extensoren und Membrana interossea“; Segmente DC C6–C8, WP C7–C8. **Supinator** Ansatz: DC „oberes Drittel des Radius“, WP „Vorderfläche des Radius“. **Abductor pollicis longus** Ansatz: DC Os trapezium, WP variabel Os trapezoideum.
+
+Quellen:
+- Brachioradialis: [DC](https://flexikon.doccheck.com/de/Musculus_brachioradialis), [WP](https://de.wikipedia.org/wiki/Musculus_brachioradialis)
+- Extensor carpi radialis longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_carpi_radialis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_longus)
+- Extensor carpi radialis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_carpi_radialis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_brevis)
+- Extensor digitorum: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digitorum), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digitorum)
+- Extensor digiti minimi: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digiti_minimi), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digiti_minimi)
+- Extensor carpi ulnaris: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_carpi_ulnaris), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_ulnaris)
+- Supinator: [DC](https://flexikon.doccheck.com/de/Musculus_supinator), [WP](https://de.wikipedia.org/wiki/Musculus_supinator)
+- Abductor pollicis longus: [DC](https://flexikon.doccheck.com/de/Musculus_abductor_pollicis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_longus)
+- Extensor pollicis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_pollicis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_brevis)
+- Extensor pollicis longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_pollicis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_longus)
+- Extensor indicis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_indicis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_indicis)
+
+### Handmuskeln
+
+Thenar = Daumenballen, Hypothenar = Kleinfingerballen, Mittelloge = Hohlhandmuskeln.
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Thenar** |  |  |  |  |
+| M. abductor pollicis brevis | Os trapezium, Tuberculum ossis scaphoidei, Retinaculum flexorum | über ein Sesambein an der lateralen Seite der Basis der Grundphalanx des Daumens | N. medianus | Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition |
+| M. flexor pollicis brevis | Caput superficiale: Retinaculum flexorum (distaler Rand), Os trapezium. Caput profundum: Os trapezium, Os trapezoideum | über Sesambeine an der Basis der Grundphalanx des Daumens (superficiale: radial, profundum: ulnar) | Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris | Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition |
+| M. opponens pollicis | Tuberculum ossis trapezii (Os trapezium), Retinaculum flexorum | laterale (radiale) Seite des Os metacarpi I | N. medianus | Opposition des Daumens |
+| M. adductor pollicis | Caput obliquum: Os capitatum, Basis Os metacarpi II und III, Bänder der Handwurzel. Caput transversum: Corpus Os metacarpi III | über ein Sesambein an der Basis der Grundphalanx des Daumens | R. profundus des N. ulnaris | Adduktion des Daumens (zum Zeigefinger), Opposition |
+| **Hypothenar** |  |  |  |  |
+| M. abductor digiti minimi manus | Os pisiforme, Sehne des M. flexor carpi ulnaris, Retinaculum flexorum | ulnare Seite der Grundphalanx des kleinen Fingers, Dorsalaponeurose | R. profundus des N. ulnaris | Abduktion des Kleinfingers |
+| M. flexor digiti minimi brevis manus | Hamulus ossis hamati, Retinaculum flexorum | ulnare Seite der Basis der Grundphalanx des kleinen Fingers | R. profundus des N. ulnaris | Flexion des Kleinfingers im Grundgelenk |
+| M. opponens digiti minimi manus | Hamulus ossis hamati, Retinaculum flexorum | ulnare Seite des Os metacarpi V | R. profundus des N. ulnaris | Opposition des Kleinfingers (zieht Os metacarpi V nach palmar) |
+| **Mittelloge** |  |  |  |  |
+| Mm. lumbricales manus I–IV | Sehnen des M. flexor digitorum profundus | Radialseite des jeweiligen Fingers, Dorsalaponeurose der Finger II–V (Höhe Grundgelenk) | I–II: N. medianus. III–IV: R. profundus des N. ulnaris | Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken |
+| Mm. interossei palmares I–III | I: Os metacarpi II (ulnar). II: Os metacarpi IV (radial). III: Os metacarpi V (radial) | Grundphalanx und Dorsalaponeurose der Finger II (ulnar), IV (radial), V (radial) | R. profundus des N. ulnaris | Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken |
+| Mm. interossei dorsales I–IV | zweiköpfig von den einander zugewandten Seiten benachbarter Ossa metacarpi | Grundphalanx und Dorsalaponeurose der Finger II (radial), III (radial und ulnar), IV (ulnar) | R. profundus des N. ulnaris | Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken |
+
+Quellen:
+- DC: [M. abductor pollicis brevis](https://flexikon.doccheck.com/de/Musculus_abductor_pollicis_brevis), [M. flexor pollicis brevis](https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_brevis), [M. opponens pollicis](https://flexikon.doccheck.com/de/Musculus_opponens_pollicis), [M. adductor pollicis](https://flexikon.doccheck.com/de/Musculus_adductor_pollicis), [M. abductor digiti minimi](https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi), [M. flexor digiti minimi brevis](https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis), [M. opponens digiti minimi](https://flexikon.doccheck.com/de/Musculus_opponens_digiti_minimi), [Mm. lumbricales manus](https://flexikon.doccheck.com/de/Musculi_lumbricales_manus), [Mm. interossei palmares](https://flexikon.doccheck.com/de/Musculi_interossei_palmares), [Mm. interossei dorsales](https://flexikon.doccheck.com/de/Musculi_interossei_dorsales)
+- WP: [M. abductor pollicis brevis](https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_brevis), [M. flexor pollicis brevis](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_brevis), [M. opponens pollicis](https://de.wikipedia.org/wiki/Musculus_opponens_pollicis), [M. adductor pollicis](https://de.wikipedia.org/wiki/Musculus_adductor_pollicis), [M. abductor digiti minimi (Hand)](https://de.wikipedia.org/wiki/Musculus_abductor_digiti_minimi_(Hand)), [M. flexor digiti minimi brevis (Hand)](https://de.wikipedia.org/wiki/Musculus_flexor_digiti_minimi_brevis_(Hand)), [M. opponens digiti minimi (Hand)](https://de.wikipedia.org/wiki/Musculus_opponens_digiti_minimi_(Hand)), [Mm. lumbricales (Hand)](https://de.wikipedia.org/wiki/Musculi_lumbricales_(Hand)), [Mm. interossei (Hand)](https://de.wikipedia.org/wiki/Musculi_interossei_(Hand))
+
+Hinweise zu Abweichungen:
+- Lumbricales: DC und WP nennen die Innervation I–II N. medianus, III–IV (III variabel) N. ulnaris; beide erwähnen abweichende Muster (DC: in ca. 20 % der Fälle, WP: 60 % Regelmuster, je 20 % abweichend).
+- Flexor pollicis brevis, Caput profundum: DC „Os trapezium und Os trapezoideum“ (nach anderen Autoren auch Os metacarpi I), WP „Os trapezium, Os capitatum, Basis Os metacarpi I“. Die Tabelle folgt DC.
+
+### Bauchmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| M. rectus abdominis | Knorpel der 5.–7. Rippe (Vorderfläche), Proc. xiphoideus, Ligg. costoxiphoidea | Ramus superior ossis pubis, Bänder der Symphysis pubica | Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2 | Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration) |
+| M. obliquus externus abdominis | Außenfläche der 5.–12. Rippe | Crus laterale: Labium externum der Crista iliaca, Lig. inguinale, Tuberculum pubicum. Crus mediale: über die Rektusscheide in die Linea alba | Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales) | einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration |
+| M. obliquus internus abdominis | Lamina profunda der Fascia thoracolumbalis, Linea intermedia der Crista iliaca, laterale Hälfte des Lig. inguinale, Spina iliaca anterior superior | Unterränder der Rippenknorpel 9(10)–12, über die Rektusscheide in die Linea alba | Rr. anteriores der Spinalnerven Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis | einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration |
+| M. transversus abdominis | Innenfläche der Rippenknorpel 7–10 und der 11.–12. Rippe, Lamina profunda der Fascia thoracolumbalis, Labium internum der Crista iliaca, Spina iliaca anterior superior, Lig. inguinale | Linea alba (Aponeurose bildet die Rektusscheide mit) | untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus | beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration) |
+| M. quadratus lumborum | Crista iliaca, Lig. iliolumbale | ventraler Anteil: kaudaler Rand der 12. Rippe. Dorsaler Anteil: Procc. costales LWK 1–4 und 12. Rippe | Rr. anteriores der Spinalnerven Th12–L3 | einseitig: zieht die 12. Rippe nach unten, Seitneigung des Rumpfes, hebt bei fixiertem Thorax den Beckenrand. Beidseitig: Extension der LWS, fixiert die 12. Rippe bei forcierter Exspiration |
+
+Quellen:
+- DC: [M. rectus abdominis](https://flexikon.doccheck.com/de/Musculus_rectus_abdominis), [M. obliquus externus abdominis](https://flexikon.doccheck.com/de/Musculus_obliquus_externus_abdominis), [M. obliquus internus abdominis](https://flexikon.doccheck.com/de/Musculus_obliquus_internus_abdominis), [M. transversus abdominis](https://flexikon.doccheck.com/de/Musculus_transversus_abdominis), [M. quadratus lumborum](https://flexikon.doccheck.com/de/Musculus_quadratus_lumborum)
+- WP: [M. rectus abdominis](https://de.wikipedia.org/wiki/Musculus_rectus_abdominis), [M. obliquus externus abdominis](https://de.wikipedia.org/wiki/Musculus_obliquus_externus_abdominis), [M. obliquus internus abdominis](https://de.wikipedia.org/wiki/Musculus_obliquus_internus_abdominis), [M. transversus abdominis](https://de.wikipedia.org/wiki/Musculus_transversus_abdominis), [M. quadratus lumborum](https://de.wikipedia.org/wiki/Musculus_quadratus_lumborum)
+
+Hinweise zu Abweichungen (Tabelle folgt DC):
+- Obliquus externus, Innervation: WP „Nn. intercostales (Th5–11), N. subcostalis“, DC Th5–Th12.
+- Obliquus internus, Ursprung: WP nennt zusätzlich „Processus costales L1–L5“; Innervation WP: Nn. intercostales, Nn. subcostales, N. ilioinguinalis, N. iliohypogastricus (Th10–Th12), DC Th8–Th12.
+- Transversus, Ursprung: WP „Knorpel der unteren sechs Rippen“, DC Rippenknorpel 7–10 und Rippen 11–12; Ansatz WP zusätzlich Crista pubica. WP: Beteiligung an der Rotation bei einseitiger Kontraktion „umstritten“ (DC: dreht zur selben Seite).
+- Quadratus lumborum: WP Innervation N. subcostalis und Rr. musculares des Plexus lumbalis (Th12, L1–L4), DC Th12–L3; WP nennt zusätzlich: Hilfsmuskel der Ausatmung, Gegenzug zum Zwerchfell.
+- Rectus abdominis, Ansatz: WP „oberer Schambeinast zwischen Schambeinfuge und Tuberculum pubicum“ (Infobox: Crista pubica).
+
+### Rückenmuskeln (autochthon)
+
+Alle vier gehören zum M. erector spinae bzw. zur autochthonen Rückenmuskulatur: Mm. iliocostales und M. longissimus = sakrospinales System (lateraler Trakt), M. spinalis = interspinales System, Mm. multifidi = medialer Trakt. Hals- und Kopfanteile stehen der Vollständigkeit halber dabei (Kopf- und Halsmuskeln sind nicht Teil von 6b).
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| M. iliocostalis lumborum | Labium externum der Crista iliaca, Facies dorsalis des Os sacrum, Fascia thoracolumbalis, Procc. spinosi der Lendenwirbel | Angulus costae der (5.) 6.–12. Rippe | laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven | Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration |
+| M. iliocostalis thoracis | Angulus costae der 6 unteren Rippen | Angulus costae der 6 oberen Rippen | laterale Äste der Rr. posteriores der Spinalnerven | Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration |
+| M. iliocostalis cervicis | Angulus costae der 3.–6. Rippe | Tubercula posteriora der Procc. transversi HWK 4–6 | laterale Äste der Rr. posteriores der Spinalnerven | Extension und Seitneigung der HWS, unterstützt die Inspiration |
+| M. longissimus thoracis | Facies dorsalis des Os sacrum, Procc. spinosi der Lendenwirbel, Procc. transversi der unteren Brustwirbel | Procc. transversi (Brust- und Lendenwirbelsäule) und 2.–12. Rippe zwischen Angulus costae und Tuberculum costae | Rr. posteriores der Spinalnerven (segmental) | Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration |
+| M. longissimus cervicis | Procc. transversi BWK 1–6 | Tubercula posteriora der Procc. transversi HWK 2–7 | Rr. posteriores der Spinalnerven (segmental) | Extension und Seitneigung in HWS und BWS |
+| M. longissimus capitis | Procc. transversi HWK 3 bis BWK 3 | Proc. mastoideus | Rr. posteriores der Spinalnerven (segmental) | Extension, Rotation und Seitneigung von Kopf und HWS |
+| M. spinalis thoracis | Procc. spinosi BWK 10–12 und LWK 1–2 | Procc. spinosi der oberen Brustwirbel | mediale Äste der Rr. posteriores der Spinalnerven | Extension der Wirbelsäule |
+| M. spinalis cervicis | Procc. spinosi HWK 4–7 | Procc. spinosi HWK 2–3 | mediale Äste der Rr. posteriores der Spinalnerven | Extension der Wirbelsäule |
+| Mm. multifidi | HWS: Procc. articulares superiores. BWS: Procc. transversi. LWS: Procc. mamillares. Kaudal auch Os sacrum, Lig. sacroiliacum posterius, Crista iliaca | Proc. spinosus des höher gelegenen Wirbels (überspringen 2 bis 5 Wirbel), kranial bis HWK 2 | mediale Äste der Rr. posteriores der Spinalnerven | einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental |
+
+Quellen:
+- DC: [M. iliocostalis](https://flexikon.doccheck.com/de/Musculus_iliocostalis), [M. longissimus](https://flexikon.doccheck.com/de/Musculus_longissimus), [M. spinalis](https://flexikon.doccheck.com/de/Musculus_spinalis), [Mm. multifidi](https://flexikon.doccheck.com/de/Musculi_multifidi)
+- WP: [M. iliocostalis](https://de.wikipedia.org/wiki/Musculus_iliocostalis), [M. longissimus](https://de.wikipedia.org/wiki/Musculus_longissimus), [M. spinalis](https://de.wikipedia.org/wiki/Musculus_spinalis), [Mm. multifidi](https://de.wikipedia.org/wiki/Musculi_multifidi)
+
+Hinweise zu Abweichungen (Tabelle folgt DC):
+- Zuordnung: DC und WP sagen, der Lendenanteil des M. longissimus lässt sich nicht klar vom M. iliocostalis trennen. DC führt den M. longissimus lumborum nur als „von manchen Autoren abgegrenzt“ (deshalb keine eigene Zeile), WP führt ihn als Abschnitt (Ursprung Darmbein und Procc. spinosi).
+- M. iliocostalis lumborum, Ansatz: WP „Processus costales der oberen Lendenwirbel und 6.–9. Rippe“, DC Angulus costae der (5.) 6.–12. Rippe.
+- M. spinalis thoracis, Ansatz: WP „Procc. spinosi des 2.–8. Brustwirbels“, DC „der jeweils oberen Brustwirbel“. M. spinalis cervicis: WP inkonstant, Ursprung BWK 2 bis HWK 6, Ansatz HWK 4–2; DC Ursprung HWK 4–7, Ansatz HWK 2–3. WP-Funktion Spinalis: Seitneigung zur selben Seite (einseitig), Rückneigung (beidseitig), Infobox „Stabilisierung“.
+- Mm. multifidi: WP „über drei Wirbelsäulensegmente“ und Ansatz am Dornfortsatz des vorhergehenden Wirbels; DC „überspringen 2 bis 5 Wirbel“.
+
+### Atemmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| Diaphragma (Zwerchfell) | Pars lumbalis: Crus mediale von LWK 1–4 (rechts) bzw. LWK 1–3 (links), Crus laterale von Arcus lumbocostalis medialis (Psoasarkade) und lateralis (Quadratusarkade). Pars costalis: Innenseite der Rippenknorpel der unteren 6 Rippen. Pars sternalis: Hinterseite des Proc. xiphoideus | Centrum tendineum (gemeinsame Zentralsehne) | N. phrenicus (Plexus cervicalis, C3–C5) | wichtigster Inspirationsmuskel (Kuppel flacht ab, Thoraxvolumen nimmt zu), Bauchpresse |
+| Mm. intercostales externi | Unterrand der 1.–11. Rippe (vom Tuberculum costae bis zum Knorpel-Knochen-Übergang) | Oberrand der 2.–12. Rippe (jeweils nächsttiefere Rippe) | Nn. intercostales (1–11) | heben die Rippen, unterstützen die Inspiration |
+| Mm. intercostales interni | Oberrand der 2.–12. Rippe (vom Rippenknorpel am Sternum bis zum Angulus costae) | Unterrand der jeweils nächsthöheren Rippe (Rippen 1–11) | Nn. intercostales (1–11, Th1–Th11) | senken die Rippen, unterstützen die Exspiration |
+
+Quellen:
+- DC: [Zwerchfell](https://flexikon.doccheck.com/de/Zwerchfell), [Diaphragma](https://flexikon.doccheck.com/de/Diaphragma) (nur Begriffsklärung), [Mm. intercostales externi](https://flexikon.doccheck.com/de/Musculi_intercostales_externi), [Mm. intercostales interni](https://flexikon.doccheck.com/de/Musculi_intercostales_interni)
+- WP: [Zwerchfell](https://de.wikipedia.org/wiki/Zwerchfell), [M. intercostalis externus](https://de.wikipedia.org/wiki/Musculi_intercostales_externi), [M. intercostalis internus](https://de.wikipedia.org/wiki/Musculi_intercostales_interni)
+
+Hinweise zu Abweichungen (Tabelle folgt DC):
+- Zwerchfell, Pars costalis: WP „Innenseite der 7. bis letzten Rippe“, DC „Rippenknorpel und angrenzendes Gewebe der unteren 6 Rippen“. Sonst deckungsgleich (Pars sternalis am Proc. xiphoideus, Ansatz Centrum tendineum, N. phrenicus C3–C5, WP Kennsegment C4).
+- Mm. intercostales: WP nennt als Ursprung/Ansatz nur „Rippe“ bzw. „folgende Rippe“; die genauen Rippenzahlen stehen nur bei DC. WP: der knorpelige Anteil der Mm. intercostales interni (Mm. intercartilaginei) wirkt inspiratorisch.
+
+### Deutsche Namen der Muskeln von Arm und Rumpf
+
+| Latein | Deutsch | Quelle |
+| --- | --- | --- |
+| M. trapezius | Trapezmuskel, Kapuzenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_trapezius), [WP](https://de.wikipedia.org/wiki/Musculus_trapezius) |
+| M. rhomboideus major | Großer Rautenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_rhomboideus_major) |
+| M. rhomboideus minor | Kleiner Rautenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_rhomboideus_minor) |
+| M. levator scapulae | Schulterblattheber | [DC](https://flexikon.doccheck.com/de/Musculus_levator_scapulae), [WP](https://de.wikipedia.org/wiki/Musculus_levator_scapulae) |
+| M. serratus anterior | vorderer Sägemuskel, vorderer Sägezahnmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_serratus_anterior), [WP](https://de.wikipedia.org/wiki/Musculus_serratus_anterior) |
+| M. pectoralis minor | kleinerer Brustmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_minor) |
+| M. subclavius | Unterschlüsselbeinmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_subclavius) |
+| M. deltoideus | Deltamuskel | [WP](https://de.wikipedia.org/wiki/Musculus_deltoideus) |
+| M. supraspinatus | Obergrätenmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_supraspinatus) |
+| M. infraspinatus | Untergrätenmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_infraspinatus) |
+| M. teres minor | kleinerer Rundmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_teres_minor) |
+| M. subscapularis | Unterschulterblattmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_subscapularis) |
+| M. teres major | größerer Rundmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_teres_major) |
+| M. latissimus dorsi | Großer Rückenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_latissimus_dorsi), [WP](https://de.wikipedia.org/wiki/Musculus_latissimus_dorsi) |
+| M. pectoralis major | großer Brustmuskel, vorderer Brustmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_major) |
+| M. coracobrachialis | Hakenarmmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_coracobrachialis) |
+| M. biceps brachii | zweiköpfiger Oberarmmuskel, Armbeuger, Bizeps | [DC](https://flexikon.doccheck.com/de/Musculus_biceps_brachii) |
+| M. brachialis | Oberarmmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_brachialis) |
+| M. triceps brachii | dreiköpfiger Oberarmmuskel, Armstrecker, Trizeps | [DC](https://flexikon.doccheck.com/de/Musculus_triceps_brachii) |
+| M. anconeus | Ellenbogenmuskel, Ellenbogenhöckermuskel | [DC](https://flexikon.doccheck.com/de/Musculus_anconeus) |
+| M. pronator teres | runder Einwärtsdreher | [WP](https://de.wikipedia.org/wiki/Musculus_pronator_teres) |
+| M. flexor carpi radialis | speichenseitiger Handbeuger | [WP](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_radialis) |
+| M. palmaris longus | langer Hohlhandmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_palmaris_longus), [WP](https://de.wikipedia.org/wiki/Musculus_palmaris_longus) |
+| M. flexor carpi ulnaris | ulnarer Handbeuger (DC), ellenseitiger Handwurzelbeuger (WP) | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_carpi_ulnaris), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_ulnaris) |
+| M. flexor digitorum superficialis | oberflächlicher Fingerbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_superficialis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_superficialis) |
+| M. flexor digitorum profundus | tiefer Fingerbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_profundus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_profundus) |
+| M. flexor pollicis longus | langer Daumenbeuger | [WP](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_longus) |
+| M. pronator quadratus | quadratischer Einwärtswender | [WP](https://de.wikipedia.org/wiki/Musculus_pronator_quadratus) |
+| M. brachioradialis | Oberarm-Speichenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_brachioradialis) |
+| M. extensor carpi radialis longus | langer speichenseitiger Handstrecker | [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_longus) |
+| M. extensor carpi radialis brevis | kurzer speichenseitiger Handstrecker | [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_brevis) |
+| M. extensor digitorum | Fingerstrecker | [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digitorum), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digitorum) |
+| M. extensor digiti minimi | Kleinfingerstrecker | [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digiti_minimi), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digiti_minimi) |
+| M. extensor carpi ulnaris | ulnarer Handstrecker, ellenseitiger Handstrecker | [DC](https://flexikon.doccheck.com/de/Musculus_extensor_carpi_ulnaris), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_carpi_ulnaris) |
+| M. supinator | Auswärtsdreher | [WP](https://de.wikipedia.org/wiki/Musculus_supinator) |
+| M. abductor pollicis longus | langer Daumenspreizer, langer Daumenabzieher | [WP](https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_longus) |
+| M. extensor pollicis brevis | kurzer Daumenstrecker | [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_brevis) |
+| M. extensor pollicis longus | langer Daumenstrecker | [WP](https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_longus) |
+| M. extensor indicis | Zeigefingerstrecker | [DC](https://flexikon.doccheck.com/de/Musculus_extensor_indicis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_indicis) |
+| Thenar | Daumenballen | [WP](https://de.wikipedia.org/wiki/Musculus_adductor_pollicis) |
+| Hypothenar | Kleinfingerballen | [WP](https://de.wikipedia.org/wiki/Musculus_abductor_digiti_minimi_(Hand)) |
+| M. abductor pollicis brevis | kurzer Daumenspreizer | [DC](https://flexikon.doccheck.com/de/Musculus_abductor_pollicis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_brevis) |
+| M. flexor pollicis brevis | kurzer Daumenbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_brevis) |
+| M. opponens pollicis | Gegensteller des Daumens | [WP](https://de.wikipedia.org/wiki/Musculus_opponens_pollicis) |
+| M. adductor pollicis | Daumenheranzieher (DC: Daumenadduktor) | [WP](https://de.wikipedia.org/wiki/Musculus_adductor_pollicis), [DC](https://flexikon.doccheck.com/de/Musculus_adductor_pollicis) |
+| M. abductor digiti minimi manus | Kleinfingerspreizer | [DC](https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_digiti_minimi_(Hand)) |
+| M. flexor digiti minimi brevis manus | kurzer Kleinfingerbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digiti_minimi_brevis_(Hand)) |
+| M. opponens digiti minimi manus | Kleinfingergegensteller | [WP](https://de.wikipedia.org/wiki/Musculus_opponens_digiti_minimi_(Hand)) |
+| Mm. lumbricales manus | wurmförmige Handmuskeln | [WP](https://de.wikipedia.org/wiki/Musculi_lumbricales_(Hand)) |
+| Mm. interossei (Hand) | Zwischenknochenmuskeln | [WP](https://de.wikipedia.org/wiki/Musculi_interossei_(Hand)) |
+| M. rectus abdominis | gerader Bauchmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_rectus_abdominis), [WP](https://de.wikipedia.org/wiki/Musculus_rectus_abdominis) |
+| M. obliquus externus abdominis | äußerer schräger Bauchmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_obliquus_externus_abdominis) |
+| M. obliquus internus abdominis | innerer schräger Bauchmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_obliquus_internus_abdominis) |
+| M. transversus abdominis | querverlaufender Bauchmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_transversus_abdominis) |
+| M. quadratus lumborum | quadratischer Lendenmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_quadratus_lumborum) |
+| M. erector spinae | Wirbelsäulenaufrichter | [WP](https://de.wikipedia.org/wiki/Musculus_iliocostalis) |
+| M. iliocostalis | Darmbein-Rippen-Muskel | [WP](https://de.wikipedia.org/wiki/Musculus_iliocostalis) |
+| M. longissimus | längster Muskel | [WP](https://de.wikipedia.org/wiki/Musculus_longissimus) |
+| M. spinalis | Dornfortsatzmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_spinalis) |
+| Mm. multifidi | vielgespaltene („viel gefiederte“) Muskeln | [WP](https://de.wikipedia.org/wiki/Musculi_multifidi) |
+| Diaphragma | Zwerchfell | [DC](https://flexikon.doccheck.com/de/Diaphragma), [WP](https://de.wikipedia.org/wiki/Zwerchfell) |
+| M. intercostalis externus | äußerer Zwischenrippenmuskel | [WP](https://de.wikipedia.org/wiki/Musculi_intercostales_externi) |
+| M. intercostalis internus | innerer Zwischenrippenmuskel | [WP](https://de.wikipedia.org/wiki/Musculi_intercostales_interni) |
+
 ## 4. Bewegungen: Anfangs- und Endstellung
 
 Jede Bewegung startet in der **Anfangsstellung** und endet am **Normwert** (aktiv, Neutral-Null-Methode). Das Modell zeigt genau diesen Weg und hebt die arbeitenden Muskeln hervor.
