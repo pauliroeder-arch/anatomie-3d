@@ -4,12 +4,11 @@
 # erzeugten Paars; Paare der rechten Seite, die linken Zwillinge entstehen in pipeline/knorpel.py.
 latein = "Cartilago articularis"
 quelle = "doccheck-gelenkknorpel"
-# Gelenke von Arm und Rumpf (Stufe 6a) stehen mit unter „ohne“: Gelenkknorpel kommt dort erst mit Stufe 6c.
+# Gelenke ohne Gelenkknorpel: Syndesmose, Symphysen, Wirbelsäule, Atlasgelenke und die Rippengelenke (Stufe 6c
+# schaltet nur die Gelenke von Arm und Hand frei).
 ohne = [
   "syndesmosis-tibiofibularis", "isg", "symphyse", "art-sacrococcygea", "zwischenwirbel-*",
-  "art-sternoclavicularis", "art-acromioclavicularis", "art-humeri", "art-cubiti", "art-humero*", "art-radioulnaris-*",
-  "art-radiocarpalis", "art-mediocarpalis", "art-carpometacarpalis-pollicis", "fingergrundgelenk-*",
-  "fingermittelgelenk-*", "fingerendgelenk-*", "art-atlantoaxialis", "rippenwirbelgelenk-*", "sternokostalgelenk-*",
+  "art-atlantoaxialis", "rippenwirbelgelenk-*", "sternokostalgelenk-*",
 ]
 hinweis = "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt."
 
@@ -55,3 +54,20 @@ karte = [{ titel = "Gelenkfläche", text = "Trochlea tali" }]
 knochen = ["fibula-r", "talus-r"]
 fangweite_mm = 4.0
 bewegung = { art = "beugen", achse = ["malleolus-medialis", "malleolus-lateralis"], winkel = [-25, 25, 5] }
+
+# ---------------------------------------------------------------- Arm und Hand (Stufe 6c)
+# Fangweiten stehen auf der Vorgabe; die leitende Sitzung stellt sie beim Bauen ein.
+
+[[paar]]
+knochen = ["scapula-r", "humerus-r"]
+bewegung = { art = "kugel" }
+nachbarn = ["labrum-glenoidale-r"]
+karte = [{ titel = "Gelenkfläche", text = "Caput humeri und Cavitas glenoidalis der Scapula" }]
+
+[[paar]]
+knochen = ["clavicula-r", "scapula-r"]
+nachbarn = ["discus-acromioclavicularis-r"]
+
+[[paar]]
+knochen = ["manubrium-sterni", "clavicula-r"]
+nachbarn = ["discus-articularis-sternoclavicularis-r"]

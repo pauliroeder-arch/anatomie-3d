@@ -44,7 +44,7 @@ def karten(paare, inhalte_roh, zf):
 
 def test_paare_aus_den_gelenken(paare, nach_id):
     rechts = [p for p in paare if not p.zwilling_von]
-    assert len(rechts) == 29
+    assert len(rechts) == 64  # 29 am Bein, 35 an Arm und Hand (Stufe 6c)
     assert rechts[0].id == "knorpel-os-coxae-femur-r"
     assert rechts[0].knochen == ("os-coxae-r", "femur-r")
     assert nach_id["knorpel-talus-calcaneus-r"].gelenke == ["usg-hinten", "usg-vorne"]
@@ -55,7 +55,7 @@ def test_paare_aus_den_gelenken(paare, nach_id):
 
 
 def test_linke_zwillinge(paare, nach_id):
-    assert len(paare) == 58
+    assert len(paare) == 128
     links = nach_id["knorpel-femur-tibia-l"]
     assert links.knochen == ("femur-l", "tibia-l")
     assert links.nachbarn == ["meniscus-medialis-l", "meniscus-lateralis-l"]
@@ -157,3 +157,22 @@ def test_karte_ohne_latein(karten):
     k = karten["knorpel-os-metatarsi-1-phalanx-proximalis-1-r"]
     assert k["kern"][1] == "**Gelenk:** Großzehengrundgelenk"
     assert k["latein"] == "Cartilago articularis (Os metatarsi I – Phalanx proximalis I)"
+
+
+def test_knorpel_von_arm_und_hand(nach_id):
+    schulter = nach_id["knorpel-scapula-humerus-r"]
+    assert schulter.gelenke == ["art-humeri"] and schulter.nachbarn == ["labrum-glenoidale-r"]
+    assert schulter.bewegung == {"art": "kugel"}
+    assert nach_id["knorpel-scapula-humerus-l"].nachbarn == ["labrum-glenoidale-l"]
+    assert nach_id["knorpel-humerus-ulna-r"].gelenke == ["art-cubiti", "art-humeroulnaris"]
+    assert nach_id["knorpel-radius-ulna-r"].gelenke == ["art-radioulnaris-proximalis", "art-radioulnaris-distalis"]
+    # das Manubrium ist unpaarig: links ändert sich nur die Clavicula
+    sc = nach_id["knorpel-manubrium-sterni-clavicula-l"]
+    assert sc.knochen == ("manubrium-sterni", "clavicula-l")
+    assert sc.nachbarn == ["discus-articularis-sternoclavicularis-l"]
+    assert nach_id["knorpel-clavicula-scapula-r"].nachbarn == ["discus-acromioclavicularis-r"]
+    assert len([p for p in nach_id.values() if not p.zwilling_von and ("manus" in p.id or "metacarpi" in p.id)]) == 14
+
+
+def test_wirbelsaeule_und_rippen_bleiben_ohne_knorpel(paare):
+    assert not any(k.startswith(("vertebra", "costa", "atlas")) for p in paare for k in p.knochen)
