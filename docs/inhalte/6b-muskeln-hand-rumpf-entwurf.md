@@ -29,3 +29,24 @@ Quellen:
 Hinweise zu Abweichungen:
 - Lumbricales: DC und WP nennen die Innervation I–II N. medianus, III–IV (III variabel) N. ulnaris; beide erwähnen abweichende Muster (DC: in ca. 20 % der Fälle, WP: 60 % Regelmuster, je 20 % abweichend).
 - Flexor pollicis brevis, Caput profundum: DC „Os trapezium und Os trapezoideum“ (nach anderen Autoren auch Os metacarpi I), WP „Os trapezium, Os capitatum, Basis Os metacarpi I“. Die Tabelle folgt DC.
+
+### Bauchmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| M. rectus abdominis | Knorpel der 5.–7. Rippe (Vorderfläche), Proc. xiphoideus, Ligg. costoxiphoidea | Ramus superior ossis pubis, Bänder der Symphysis pubica | Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2 | Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration) |
+| M. obliquus externus abdominis | Außenfläche der 5.–12. Rippe | Crus laterale: Labium externum der Crista iliaca, Lig. inguinale, Tuberculum pubicum. Crus mediale: über die Rektusscheide in die Linea alba | Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales) | einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration |
+| M. obliquus internus abdominis | Lamina profunda der Fascia thoracolumbalis, Linea intermedia der Crista iliaca, laterale Hälfte des Lig. inguinale, Spina iliaca anterior superior | Unterränder der Rippenknorpel 9(10)–12, über die Rektusscheide in die Linea alba | Rr. anteriores der Spinalnerven Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis | einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration |
+| M. transversus abdominis | Innenfläche der Rippenknorpel 7–10 und der 11.–12. Rippe, Lamina profunda der Fascia thoracolumbalis, Labium internum der Crista iliaca, Spina iliaca anterior superior, Lig. inguinale | Linea alba (Aponeurose bildet die Rektusscheide mit) | untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus | beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration) |
+| M. quadratus lumborum | Crista iliaca, Lig. iliolumbale | ventraler Anteil: kaudaler Rand der 12. Rippe. Dorsaler Anteil: Procc. costales LWK 1–4 und 12. Rippe | Rr. anteriores der Spinalnerven Th12–L3 | einseitig: zieht die 12. Rippe nach unten, Seitneigung des Rumpfes, hebt bei fixiertem Thorax den Beckenrand. Beidseitig: Extension der LWS, fixiert die 12. Rippe bei forcierter Exspiration |
+
+Quellen:
+- DC: [M. rectus abdominis](https://flexikon.doccheck.com/de/Musculus_rectus_abdominis), [M. obliquus externus abdominis](https://flexikon.doccheck.com/de/Musculus_obliquus_externus_abdominis), [M. obliquus internus abdominis](https://flexikon.doccheck.com/de/Musculus_obliquus_internus_abdominis), [M. transversus abdominis](https://flexikon.doccheck.com/de/Musculus_transversus_abdominis), [M. quadratus lumborum](https://flexikon.doccheck.com/de/Musculus_quadratus_lumborum)
+- WP: [M. rectus abdominis](https://de.wikipedia.org/wiki/Musculus_rectus_abdominis), [M. obliquus externus abdominis](https://de.wikipedia.org/wiki/Musculus_obliquus_externus_abdominis), [M. obliquus internus abdominis](https://de.wikipedia.org/wiki/Musculus_obliquus_internus_abdominis), [M. transversus abdominis](https://de.wikipedia.org/wiki/Musculus_transversus_abdominis), [M. quadratus lumborum](https://de.wikipedia.org/wiki/Musculus_quadratus_lumborum)
+
+Hinweise zu Abweichungen (Tabelle folgt DC):
+- Obliquus externus, Innervation: WP „Nn. intercostales (Th5–11), N. subcostalis“, DC Th5–Th12.
+- Obliquus internus, Ursprung: WP nennt zusätzlich „Processus costales L1–L5“; Innervation WP: Nn. intercostales, Nn. subcostales, N. ilioinguinalis, N. iliohypogastricus (Th10–Th12), DC Th8–Th12.
+- Transversus, Ursprung: WP „Knorpel der unteren sechs Rippen“, DC Rippenknorpel 7–10 und Rippen 11–12; Ansatz WP zusätzlich Crista pubica. WP: Beteiligung an der Rotation bei einseitiger Kontraktion „umstritten“ (DC: dreht zur selben Seite).
+- Quadratus lumborum: WP Innervation N. subcostalis und Rr. musculares des Plexus lumbalis (Th12, L1–L4), DC Th12–L3; WP nennt zusätzlich: Hilfsmuskel der Ausatmung, Gegenzug zum Zwerchfell.
+- Rectus abdominis, Ansatz: WP „oberer Schambeinast zwischen Schambeinfuge und Tuberculum pubicum“ (Infobox: Crista pubica).
