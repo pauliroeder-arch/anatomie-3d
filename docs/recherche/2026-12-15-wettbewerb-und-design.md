@@ -32,4 +32,96 @@ Nicht erreichbar: Seiten wurden nur über Suchergebnisse gelesen (kein direkter 
 | **Überladung/Ladezeit/Abstürze** | Anatomy Learning, Anatomyka (Reviews) | schlanke Seite, Ebenen erst beim Einschalten entpackt |
 | **Gesten und Verirren** | [HOOPS-Forum](https://forum.techsoft3d.com/t/discovered-a-conflict-issue-with-two-finger-gestures-on-webview/4200), [SketchUp](https://help.sketchup.com/en/sketchup-viewer/viewing-your-models) | Ansicht-zurück, Gesten-Hinweis (Plan 8b) |
 
-*Teil 1 fertig. Es folgen: Top-10-Vorschläge, Design-Referenzen, Nicht nachmachen.*
+
+**Schon vorhanden (nicht neu vorschlagen):** Rendern nur bei Änderung (`zeichneBald`), Pixelverhältnis ≤ 2, Kontaktschatten als Scheibe, Dämpfung der Steuerung (`app/js/viewer.js`), `backdrop-filter` mit Rückfall, `prefers-reduced-motion` (`app/index.html`).
+**Schon im Plan 8b:** Gesten-Einblendung, Zurück-Chip, Ansicht zurücksetzen, Merken, Pixelverhältnis senken, Querformat. Unten sind sie nur aufgeführt, wo die Recherche etwas **ändert oder ergänzt**.
+
+## 2. Top-10-Vorschläge (nach Wirkung ÷ Aufwand)
+
+Aufwand: **S** = unter 1 Tag, **M** = 1–3 Tage, **L** = mehr.
+
+| # | Vorschlag | Wirkung | Aufwand |
+|---|---|---|---|
+| 1 | Echte Federkurven per `linear()` | sofort „App-Store-Gefühl“ | S |
+| 2 | Glas mit Lichtkante und Eis-Tönung | Optik auf Niveau iOS 26 | S |
+| 3 | Gesten-Hilfe und Ansicht-zurück (Plan 8b, mit 3 Ergänzungen) | weniger Verirren | S |
+| 4 | Blatt mit Rastpunkten, Schwung und Gummiband | fühlt sich „nativ“ an | M |
+| 5 | Prüfungsmodus mündlich + Wiederholungsplan | **Alleinstellung** gegenüber 3D-Apps | M |
+| 6 | Sofort sichtbar beim Start (Poster, gestaffelt laden) | Ladezeit, Absprungrate | M |
+| 7 | Lernpfade und Touren (geführte Kamerafahrt) | Lernen statt Suchen | M |
+| 8 | Flüssig auf alten Geräten (Plan 8b, mit Messung und Notbremse) | Akku, Wärme, Abstürze | S |
+| 9 | Haptik beim Quiz (iOS-Trick, nur als Zugabe) | Rückmeldung | S |
+| 10 | Bewegungsansicht: Muskelaktion und Gelenkweg | **Physio-Lücke aller Wettbewerber** | L |
+
+### 1. Echte Federkurven (`linear()`) statt `cubic-bezier`
+- **Problem/Chance:** `--feder: cubic-bezier(.34,1.56,.64,1)` überschwingt nur einmal und kennt keine Nachschwingung. Echte Apps nutzen Federn, deren Dämpfung man „nach Gefühl“ einstellt ([WWDC18-Nachbau von N. Gitter](https://medium.com/@nathangitter/building-fluid-interfaces-ios-swift-9732bb934bf5)). `linear()` kann Federn abbilden, in Chrome 113, Firefox 112, Safari 17.2 ([Chrome-Doku](https://developer.chrome.com/docs/css-ui/css-linear-easing-function)).
+- **Vorbild:** [Chrome: linear()](https://developer.chrome.com/docs/css-ui/css-linear-easing-function), [Generator von J. Archibald](https://linear-easing-generator.netlify.app), Material 3 Expressive trennt **räumliche** Bewegung (darf überschwingen) von **Effekten** wie Farbe/Deckkraft (nicht) ([9to5Google](https://9to5google.com/2025/05/13/android-16-material-3-expressive-redesign/)).
+- **Umsetzung:** In `app/index.html` (Zeilen ~51–52) zwei Kurven anlegen, Rückfall auf die alte:
+  - `--feder: cubic-bezier(.34,1.56,.64,1);` und darunter `@supports (animation-timing-function: linear(0, 1)) { :root { --feder: linear(0, 0.16, 0.452, 0.715, 0.894, 0.992, 1.032, 1.038, 1.03, 1.019, 1.009, 1.003, 1, 0.999, 0.999, 0.999, 0.999, 1, 1, 1, 1, 1, 1, 1, 1); } }`
+  - Diese Kurve ist von mir **berechnet** (Dämpfung 0,72, ω 16, nach 1 s ruhig, Überschwinger ≈ 4 %). Dauer **450–550 ms**. Für ruhige Dinge (Karte, Dock-Chips) die zweite: Dämpfung 0,85 → `linear(0, 0.122, 0.352, 0.573, 0.745, 0.862, 0.934, 0.975, 0.995, 1.004, 1.006, 1.006, 1.004, 1.003, 1.002, 1.001, 1, 1, 1, 1, 1, 1, 1, 1, 1)`.
+  - **Regel:** Position/Größe/Rundung mit Feder; Farbe und Deckkraft nur mit `--aus`.
+- **Aufwand:** **S**
+
+### 2. Glas mit Lichtkante und Eis-Tönung (Liquid-Glass-light)
+- **Problem/Chance:** Die Leisten sind schon Glas. Apple beschreibt Liquid Glass über **Lichtbrechung am Rand** und **Glanzkanten, die auf Bewegung reagieren** ([Apple Newsroom](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/), [WWDC25 „Meet Liquid Glass“](https://developer.apple.com/videos/play/wwdc2025/219/)). Die echte Brechung per SVG `feDisplacementMap` geht **nur in Chromium** ([Frontend Masters](https://frontendmasters.com/blog/liquid-glass-on-the-web/), [DEV-Überblick](https://dev.to/devyatov/liquid-glass-on-the-web-6-ways-to-build-it-with-css-and-svg-3m07)). Auf iPad/iPhone (Safari) bringt sie nichts.
+- **Vorbild:** [HIG Materials](https://developer.apple.com/design/human-interface-guidelines/materials.md): Glas nur für die **Funktionsebene** (Leisten, Dock), **nicht** für Inhalte; über hellem Grund 35 % dunkle Abdeckung.
+- **Umsetzung (nur CSS, überall gleich):** in der Klasse `.glas` und den Leisten (`app/index.html` ~74, 137, 154, 162, 189, 263, 374)
+  - Lichtkante: `box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 0 0 1px rgb(255 255 255 / .06), …bestehender Schatten`
+  - Glanz oben: `background-image: linear-gradient(180deg, rgb(255 255 255 / .07), transparent 38%)` über der Glasfarbe
+  - `saturate(1.35)` beibehalten (schon da). Auf Chromium **optional** per `@supports` die SVG-Brechung am Dock, mit Rückfall ohne Verzerrung.
+  - Fokus-/Auswahlrand in Eis `#8fd0f5` mit weichem Leuchten (`box-shadow: 0 0 0 3px rgb(143 208 245 / .35)`).
+- **Aufwand:** **S** (Brechung optional **M**, aber nicht empfohlen)
+
+### 3. Gesten-Hilfe und Ansicht zurück (Plan 8b, Tasks 1 und 3) mit Ergänzungen
+- **Problem/Chance:** Eine Finger-Bewegung = drehen ist stabil, **Verschieben mit zwei Fingern kollidiert mit Zoomen** ([HOOPS-Forum](https://forum.techsoft3d.com/t/discovered-a-conflict-issue-with-two-finger-gestures-on-webview/4200), [three.js-Forum](https://discourse.threejs.org/t/orbitcontrol-fingers/87357)). Apple rät zu Hilfe in der App für eigene Gesten und zu Standardgesten ([HIG Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures.md)).
+- **Vorbild:** [model-viewer `interaction-prompt`](https://web.dev/articles/model-viewer): Hinweis nach ca. 3 s ohne Eingabe, Standard laut Quelltext 3000 ms ([Quelltext](https://cdn.jsdelivr.net/npm/model-viewer-module@1.12.1/src/features/controls.ts)).
+- **Umsetzung:** Plan 8b wie geschrieben, dazu:
+  1. **Doppeltippen auf leere Fläche = Ansicht zurücksetzen** (Standardgeste, gleiche Funktion wie der Knopf) in `app/js/viewer.js` (`pointerup`-Zähler, 300 ms).
+  2. Hinweis **wiederholen**, wenn jemand 20 s nichts tut und noch nie gedreht hat (nicht nur einmal beim Start).
+  3. Zwei-Finger-Verschieben beibehalten (`controls.touches.TWO = DOLLY_PAN`), aber **Zoom-Grenzen** `minDistance/maxDistance` sind schon gesetzt.
+- **Aufwand:** **S**
+
+### 4. Blatt mit Rastpunkten, Schwung und Gummiband
+- **Problem/Chance:** Das Kartenblatt hat Griff und „halb/ganz“. Apple-Sheets rasten an **Detents** (mittel/groß) und der Griff **wechselt beim Tippen** die Stufe ([HIG Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets.md)). Das „flüssige“ Gefühl kommt von **Geschwindigkeit mitnehmen** und **Gummiband am Rand** ([WWDC18 „Designing Fluid Interfaces“](https://developer.apple.com/videos/play/wwdc2018/803/), Nachbau: [nathangitter/fluid-interfaces](https://github.com/nathangitter/fluid-interfaces)).
+- **Umsetzung:** In der Blatt-Steuerung (Pointer Events auf dem Griff; Datei: Kartenblatt in `app/js/karte.js`/`app/index.html`):
+  - Beim Loslassen: Zielstufe = **Position + Geschwindigkeit × 0,2 s** (Projektion), dann Federkurve aus Vorschlag 1 mit **Anfangsgeschwindigkeit** (per Web Animations API `element.animate(..., {easing})`).
+  - Über die oberste Stufe hinaus: Gummiband `y = grenze + (zug)^0,6` (Dämpfung wächst).
+  - Während des Ziehens `transition: none`, `will-change: transform`, nur `transform` ändern (kein Layout).
+  - Griff tippen = nächste Stufe; Modell dahinter bleibt sichtbar (Spec).
+- **Aufwand:** **M**
+
+### 5. Prüfungsmodus mündlich + Wiederholungsplan
+- **Problem/Chance:** Das Quiz mit Wiederholung gibt es. Die Wettbewerber, die **Wiederholung** gut können (Kenhub: adaptiv + Prüfungsmodus, [Review](https://www.kenhub.com/en/library/education/is-kenhub-worth-it-a-comprehensive-review)), haben kein 3D für Physio; die 3D-Apps haben schwache Quiz (Visible Body: Nutzer wünschen Freitext, [Review-Zusammenfassung](https://apps.apple.com/US/app/id1034069206)). Die App hat laut README **Nerven noch nicht im Quiz**. Evidenz: verteiltes Abrufen hilft allgemein, Anki-spezifische Ergebnisse sind gemischt ([Review 2026](https://link.springer.com/article/10.1007/s40670-026-02643-5), [Meta-Analyse nur über Zweitquelle](https://studycardsai.com/blog/spaced-repetition-statistics)).
+- **Umsetzung:** `app/js/quiz.js`, `quizsteuerung.js`, `fortschritt.js`:
+  1. **Modus „Prüfer:in“:** Frage „Zeige mir …“ → Tippen (gibt es), danach **Selbstbewertung** in 4 Stufen (nochmal / schwer / gut / leicht) statt nur richtig/falsch; Karte zeigt U-A-I-Innervation verdeckt, aufdecken per Tippen.
+  2. **Plan:** Intervalle nach Stufe (z. B. 1 / 3 / 7 / 16 Tage, einfaches Leitner-Schema); Startseite zeigt „Heute fällig: N“. FSRS ist genauer vorhersagbar als SM-2 in Benchmarks, aber ohne Beleg für bessere Noten ([Zweitquelle](https://studycardsai.com/blog/spaced-repetition-statistics)), also **einfach halten**.
+  3. **Nerven abfragen** („Welcher Nerv versorgt M. gluteus medius?“) und Rückrichtung („Welche Muskeln versorgt der N. femoralis?“).
+  4. Alles in `localStorage` mit try/catch (wie Plan 8b).
+- **Aufwand:** **M**
+
+### 6. Sofort sichtbar beim Start
+- **Problem/Chance:** Eine Einzeldatei bis 12 MB ist beim ersten Öffnen schwer; in Bewertungen anderer Apps tauchen Absturz und Langsamkeit auf ([Anatomy Learning](https://justuseapp.com/en/app/1593953398/3d-anatomy-learning-2022-ed/reviews), [Anatomy 3D Atlas](https://justuseapp.com/en/app/1034069206/anatomy-3d-atlas/reviews)).
+- **Vorbild:** [model-viewer `poster`](https://web.dev/model-viewer/): ein Bild steht sofort da, das Modell kommt nach.
+- **Umsetzung:** (1) In `app/index.html` eine **inline-SVG-Silhouette** des Skeletts (wenige KB, Eisblau auf Vitrine) mit weichem Einblenden, die beim ersten Bild des Modells **überblendet** (`opacity`, 400 ms). (2) Fortschritt als dünne Linie statt Drehkreis. (3) Ebenen bleiben wie jetzt „erst beim Einschalten entpackt“; beim Einschalten **Skelettchen-Platzhalter** (Chip pulsiert) statt Stillstand. (4) Optional Service Worker für Offline nach dem ersten Laden (Datei `scripts/einzeldatei.mjs` prüfen, ob Einzeldatei das erlaubt).
+- **Aufwand:** **M**
+
+### 7. Lernpfade und Touren
+- **Problem/Chance:** Visible Body hat **Touren** und Favoriten als Lernhilfe ([Hilfe](https://help.cengage.com/visible-body/student/visible-body/vb-suite-content-and-features.html)). Neulinge wissen nicht, **was** sie in welcher Reihenfolge lernen sollen.
+- **Vorbild:** [model-viewer-Hotspots](https://modelviewer.dev/examples/annotations/index.html) (Klick fährt die Kamera), [camera-controls](https://npmjs.com/package/camera-controls) (Übergänge mit Easing).
+- **Umsetzung:** Neue Datei `app/js/touren.js` + `app/data/touren.json` (Name, Liste von Struktur-IDs). Eine Tour = **Schritte**: Kamera fliegt (vorhandener Flug), Struktur wird ausgewählt, Karte halb offen, „Weiter ›“ im Dock. Startvorschläge für die mündliche Prüfung: „Hüftgelenk: Bänder und Muskeln“, „N. ischiadicus von L4 bis Fuß“, „Pes anserinus“, „Rotatorenmanschette“. Fortschritt „3 von 8“ als dünne Linie (Quiz-Stil).
+- **Aufwand:** **M**
+
+### 8. Flüssig auf alten Geräten (Plan 8b, Task 5) mit Notbremse
+- **Problem/Chance:** Pixelverhältnis ist der größte Hebel auf dem Handy ([three.js-Forum](https://discourse.threejs.org/t/low-fps-on-ios-mobile-with-pixel-ration-set-as-window-devicepixelratio/4963), [Artikel](https://salivity.github.io/three.js/article/three-js-mobile-performance-limit-device-pixel-ratio)). Ein Nutzer sah beim automatischen Senken nach FPS einen sichtbaren Wechsel scharf → unscharf, also behutsam abstimmen ([Forum](https://discourse.threejs.org/t/changing-pixelratio-based-on-fps-good-or-bad-idea/34563)).
+- **Umsetzung:** `app/js/viewer.js` (Zeile ~172): wie im Plan (während Drehen/Flug 1, 250 ms danach zurück), **dazu** (a) wenn die mittlere Bildzeit über 40 ms liegt: Obergrenze von 2 auf 1,5 senken und merken (`localStorage`), (b) `powerPreference` **nicht** auf „high-performance“ setzen (auf WebKit mit Einbrüchen gemeldet, [Forum](https://discourse.threejs.org/t/inconsistent-performance-of-three-js-animations-in-safari-for-ios/76329)), (c) `webglcontextlost` abfangen und Szene neu aufbauen ([Forum](https://discourse.threejs.org/t/how-to-fix-context-lost-android-iphone-ios/56829.md)).
+- **Aufwand:** **S**
+
+### 9. Haptik beim Quiz
+- **Problem/Chance:** Rückmeldung richtig/falsch fühlbar machen. `navigator.vibrate` gibt es in Safari/iOS **nicht** ([caniuse](https://caniuse.com/mdn-api_navigator_vibrate)). Bekannter Trick: ein verstecktes `<input type="checkbox" switch>`, das beim **echten Antippen** das System-Haptik auslöst; Versionsangabe uneinig (17.4 oder 18), **nur durch direktes Tippen** zuverlässig ([WebHaptics](https://www.mintlify.com/lochie/web-haptics/advanced/browser-support), [Ionic-Issue](https://github.com/ionic-team/ionic-framework/issues/29942)).
+- **Umsetzung:** In `app/js/quizsteuerung.js` die Antwort-Knöpfe als `<label>` über einem versteckten Schalter bauen; Android zusätzlich `navigator.vibrate(12)`. **Immer nur Zugabe** (Quelle: „progressive enhancement“). Auf echtem iPad testen, bevor es in die Hauptlinie kommt. Nicht in Pflichtpfaden verwenden.
+- **Aufwand:** **S** (Risiko: Hack, kann sich mit iOS-Updates ändern)
+
+### 10. Bewegungsansicht: Muskelaktion und Gelenkweg
+- **Problem/Chance:** Die **größte Lücke** der Recherche: Eine Physio-Fallstudie fand bei Complete Anatomy **und** Visible Body Lücken bei der Bewegungsanalyse ([JMLA](https://jmla.pitt.edu/ojs/jmla/article/view/825/1725)); Visible Body hat nur etwa 60 Muskelaktionen mit Farbe während der Aktion ([Hilfe](https://help.cengage.com/visible-body/student/visible-body/vb-suite-content-and-features.html)); eine deutsche Studie sah beim Atlas keinen Vorteil gegenüber dem Buch ([BMC 2024](https://bmcmededuc.biomedcentral.com/articles/10.1186/s12909-024-05484-1)). Eine Nischen-App wirbt gerade mit Gelenkbewegung in drei Ebenen ([Anatomy Master](https://apps.apple.com/de/app/anatomymaster/id6466403145)).
+- **Umsetzung:** Auf der Muskelkarte „**Bewegung zeigen**“: Knochengruppe um eine **Gelenkachse** drehen (Achse und Grenzwinkel je Gelenk als Daten in `app/data/`), **Beweger** farbig, **Gegenspieler** gedämpft; Regler für den Winkel (Gelenkweg = Prüfungsstoff „Bewegungsumfang“). Start klein: Hüfte (Flexion/Extension, Abduktion, Rotation), Knie, Schulter. Keine neuen Downloads, nur Transformationen.
+- **Aufwand:** **L** (Daten sind die Arbeit; fachlich prüfen lassen)
