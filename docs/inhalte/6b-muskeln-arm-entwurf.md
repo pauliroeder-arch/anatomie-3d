@@ -28,3 +28,32 @@ Quellen:
 - Serratus anterior: [DC](https://flexikon.doccheck.com/de/Musculus_serratus_anterior), [WP](https://de.wikipedia.org/wiki/Musculus_serratus_anterior)
 - Pectoralis minor: [DC](https://flexikon.doccheck.com/de/Musculus_pectoralis_minor), [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_minor)
 - Subclavius: [DC](https://flexikon.doccheck.com/de/Musculus_subclavius), [WP](https://de.wikipedia.org/wiki/Musculus_subclavius)
+
+### Schultergelenkmuskeln
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Deltoideus**: Pars clavicularis | laterales Drittel Clavicula | Tuberositas deltoidea | N. axillaris (C5–C6) | Anteversion, Innenrotation; unterstützt Abduktion über 60° |
+| **Deltoideus**: Pars acromialis | Acromion | Tuberositas deltoidea | N. axillaris (C5–C6) | Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion |
+| **Deltoideus**: Pars spinalis | Spina scapulae | Tuberositas deltoidea | N. axillaris (C5–C6) | Retroversion, Außenrotation; unterstützt Abduktion über 60° |
+| **Supraspinatus** | Fossa supraspinata, Spina scapulae, Fascia supraspinata | Tuberculum majus (ventrale Seite), meist auch Tuberculum minus; Gelenkkapsel | N. suprascapularis (C4–C6) | Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel |
+| **Infraspinatus** | Fossa infraspinata | Tuberculum majus | N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich | stärkster Außenrotator; obere Teile schwach Abduktion |
+| **Teres minor** | Margo lateralis scapulae | Tuberculum majus (untere Facette) | N. axillaris (C5–C6, gelegentlich C4) | Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal |
+| **Subscapularis** | Fossa subscapularis | Tuberculum minus | Nn. subscapulares (C5–C7) | wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel |
+| **Teres major** | Angulus inferior scapulae | Crista tuberculi minoris | N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6) | Innenrotation, Adduktion, Retroversion (Schürzengriff) |
+| **Latissimus dorsi** | Dornfortsätze Th7–Th12 und L1–L5, Os sacrum, Fascia thoracolumbalis (mit Lig. supraspinale), 9.–12. Rippe, Crista iliaca; inkonstant Angulus inferior scapulae | Crista tuberculi minoris und Sulcus intertubercularis (zwischen den Ansätzen von Teres major und Pectoralis major) | N. thoracodorsalis (C6–C8) | Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten |
+| **Pectoralis major** | Pars clavicularis: mediale Hälfte Clavicula; Pars sternocostalis: Sternum (Manubrium, Corpus) und Rippenknorpel 2–6 (7); Pars abdominalis: vorderes Blatt der Rektusscheide | Crista tuberculi majoris | Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7) | Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel |
+| **Coracobrachialis** | Proc. coracoideus | Facies anterior medialis des Humerusschafts (distal der Crista tuberculi minoris) | N. musculocutaneus (C5–C7) | Innenrotation, Adduktion, Anteversion |
+
+Hinweise zu Abweichungen: **Pectoralis major** Ansatz: DC nennt **Crista tuberculi majoris**, die WP-Infobox „Crista tuberculi minoris“ (hier DC, passt zu Abschnitt 2b). Rippenursprung: DC Rippenknorpel 2–6 (7), WP obere 4–6 Rippen. **Supraspinatus/Infraspinatus** Segmente: DC C4–C6, WP C5–C6. **Infraspinatus** Funktion: WP-Infobox „Adduktion, Abduktion und Außenrotation“, DC Außenrotation, obere Teile schwach Abduktion, bei gehobenem Arm eher Adduktion. **Teres major** Innervation: DC N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6), WP Nn. subscapulares, gelegentlich N. thoracodorsalis oder N. axillaris (C5–C6). **Latissimus** Ursprung Rippen: DC 9.–12., WP unterste 3 oder 4.
+
+Quellen:
+- Deltoideus: [DC](https://flexikon.doccheck.com/de/Musculus_deltoideus), [WP](https://de.wikipedia.org/wiki/Musculus_deltoideus)
+- Supraspinatus: [DC](https://flexikon.doccheck.com/de/Musculus_supraspinatus), [WP](https://de.wikipedia.org/wiki/Musculus_supraspinatus)
+- Infraspinatus: [DC](https://flexikon.doccheck.com/de/Musculus_infraspinatus), [WP](https://de.wikipedia.org/wiki/Musculus_infraspinatus)
+- Teres minor: [DC](https://flexikon.doccheck.com/de/Musculus_teres_minor), [WP](https://de.wikipedia.org/wiki/Musculus_teres_minor)
+- Subscapularis: [DC](https://flexikon.doccheck.com/de/Musculus_subscapularis), [WP](https://de.wikipedia.org/wiki/Musculus_subscapularis)
+- Teres major: [DC](https://flexikon.doccheck.com/de/Musculus_teres_major), [WP](https://de.wikipedia.org/wiki/Musculus_teres_major)
+- Latissimus dorsi: [DC](https://flexikon.doccheck.com/de/Musculus_latissimus_dorsi), [WP](https://de.wikipedia.org/wiki/Musculus_latissimus_dorsi)
+- Pectoralis major: [DC](https://flexikon.doccheck.com/de/Musculus_pectoralis_major), [WP](https://de.wikipedia.org/wiki/Musculus_pectoralis_major)
+- Coracobrachialis: [DC](https://flexikon.doccheck.com/de/Musculus_coracobrachialis), [WP](https://de.wikipedia.org/wiki/Musculus_coracobrachialis)
