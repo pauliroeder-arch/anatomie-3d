@@ -71,6 +71,7 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
     const eingabe = neu("input");
     beschriftung.htmlFor = eingabe.id = `quiz-feld-${feld.name}`;
     eingabe.type = "text";
+    if (feld.hilfe) eingabe.placeholder = feld.hilfe;
     eingabe.setAttribute("autocomplete", "off");
     eingabe.setAttribute("autocorrect", "off");
     eingabe.setAttribute("autocapitalize", "off");

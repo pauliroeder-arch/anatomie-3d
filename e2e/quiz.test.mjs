@@ -197,29 +197,51 @@ test("Knorpel antippen: normale Karte mit Hinweis", { timeout: 90_000 }, async (
   sauber(geoeffnet);
 });
 
-test("Nerv antippen: Infokarte mit Hinweis, kein Leck, der Stand zählt keine Nerven", { timeout: 90_000 }, async (t) => {
+test("Nerv antippen: Frage nach Name und Muskeln, kein Leck, der Stand zählt Nerven mit", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
   await quizAn(seite);
-  // M aus „… von M geschafft“; wartet, bis der Stand da ist (kein Verschlucken von Fehlern).
   const gesamt = async () => {
     await seite.waitForFunction(() => /von \d+ geschafft/.test(document.getElementById("quiz-stand").textContent));
     return Number((await seite.locator("#quiz-stand").innerText()).match(/von (\d+) geschafft/)[1]);
   };
   const ebene = (name, an) => seite.evaluate(([n, a]) => window.__atlas.zeigeEbene(n, a), [name, an]);
-  await ebene("muskeln", true); // Gegenprobe: eine Abfrage-Ebene ändert M
-  const mitMuskeln = await gesamt();
-  await ebene("muskeln", false);
-  const ohneMuskeln = await gesamt();
-  assert.ok(mitMuskeln > ohneMuskeln, "der Stand reagiert auf Ebenen");
+  const ohne = await gesamt();
   await ebene("nerven", true);
   await seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-femoralis-r"));
-  assert.equal(await gesamt(), ohneMuskeln, "Nerven zählen im Stand nicht mit");
+  assert.equal(await gesamt(), ohne + 37, "Nerven zählen jetzt im Stand mit");
+  await ebene("muskeln", true);
   await tippe(seite, "n-femoralis-r");
-  await seite.locator("#karte h2").waitFor({ state: "visible" });
-  assert.equal(await seite.locator("#karte h2").innerText(), "N. femoralis");
-  assert.match(await seite.locator("#karte .karte-hinweis").innerText(), /Nerven werden noch nicht abgefragt\./);
-  assert.equal(await seite.locator("#karte input").count(), 0);
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+  assert.doesNotMatch(await alleTexte(seite), /femoralis|sartorius|vastus/i, "Name oder Gebiet verraten");
+  assert.doesNotMatch(await seite.locator("#karte").innerText(), /noch nicht abgefragt/);
+  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name", "Welche Muskeln versorgt er?"]);
+  await seite.locator("#quiz-feld-name").fill("N. femoralis");
+  await seite.locator("#quiz-feld-M").fill("Sartorius, Pectineus, Iliacus, Rectus femoris");
+  await seite.keyboard.press("Enter");
+  assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
+  assert.equal(await ergebnis(seite, "M").getAttribute("data-richtig"), "ja");
+  assert.match(await ergebnis(seite, "M").innerText(), /4 von 8 genannt/);
+  assert.match(await ergebnis(seite, "M").innerText(), /Lösung: .*M\. vastus lateralis/);
+  sauber(geoeffnet);
+});
+
+test("Nerv: zu wenige Muskeln sind falsch, ein Nerv ohne Gebiet fragt nur den Namen", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffne(t);
+  const { seite } = geoeffnet;
+  await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-femoralis-r"));
+  await quizAn(seite);
+  await tippe(seite, "n-femoralis-r");
+  await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
+  await seite.locator("#quiz-feld-name").fill("femoralis");
+  await seite.locator("#quiz-feld-M").fill("Sartorius, Pectineus");
+  await seite.getByRole("button", { name: "Auflösen" }).click();
+  assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
+  assert.equal(await ergebnis(seite, "M").getAttribute("data-richtig"), "nein");
+  await tippe(seite, "n-saphenus-r");
+  await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
+  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name"]);
   sauber(geoeffnet);
 });
 
@@ -249,16 +271,16 @@ test("Quiz an, Nerven und Muskeln an: Tipp auf den durchscheinenden Nerv fragt d
   assert.ok(p.erster.length, "keine Stelle mit Muskel vor dem Nerv gefunden");
   await seite.mouse.click(p.x, p.y);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
-  assert.doesNotMatch(await seite.locator("#karte").innerText(), /ischiadicus|Nerven werden noch nicht/, "keine Nervenkarte");
+  assert.doesNotMatch(await seite.locator("#karte").innerText(), /ischiadicus/, "keine Nervenkarte");
   sauber(geoeffnet);
 });
 
-test("Quiz an: Wahl eines Nervs schaltet die Muskelebene nicht ein (der Vorrat bliebe nicht gleich)", { timeout: 90_000 }, async (t) => {
+test("Quiz an: die Frage zu einem Nerv schaltet die Muskelebene nicht ein (der Vorrat bliebe nicht gleich)", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
   await quizAn(seite);
   await tippe(seite, "n-gluteus-superior-r");
-  await seite.locator("#karte h2").waitFor({ state: "visible" });
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), false);
   sauber(geoeffnet);
 });

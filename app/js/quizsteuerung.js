@@ -4,7 +4,7 @@ import { schluessel } from "./pruefen.js";
 import { aktuelle, beantworte, fertig, neuerStapel, standText } from "./stapel.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
-const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true };
+const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte, `fortschritt` =
  *  erstelleFortschritt(). `zufall` mischt die Stapel und wählt links oder rechts. */
@@ -119,16 +119,15 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     if (!abfragbar(struktur)) {
       aktuell = null;
       offenFrei = null;
-      const zusatz =
-        struktur.typ === "nerv" ? "Nerven werden noch nicht abgefragt." : struktur.typ === "organ" ? "Organe werden nicht abgefragt." : "Knorpel wird nicht abgefragt.";
+      const zusatz = struktur.typ === "organ" ? "Organe werden nicht abgefragt." : "Knorpel wird nicht abgefragt.";
       return atlas.waehle(id, { fliegen: false, zusatz, quiz: true });
     }
     // Dieselbe Struktur noch einmal angetippt, solange ihre Frage offen ist: nichts tun (die Eingaben bleiben).
     if (offenFrei === schluessel(struktur)) return;
-    const fragenDaten = frage(struktur);
+    const fragenDaten = frage(struktur, kontext.nachId);
     aktuell = struktur.id;
     offenFrei = schluessel(struktur);
-    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false });
+    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false, ohneGebiet: true });
     ui.quizKarte.zeigeFrage(fragenDaten, {
       beiAufloesen: (antworten) => {
         offenFrei = null;
@@ -194,9 +193,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
         return zeigeStand();
       }
     }
-    const fragenDaten = frage(struktur);
+    const fragenDaten = frage(struktur, kontext.nachId);
     aktuell = struktur.id;
-    atlas.waehle(struktur.id, { fliegen: true, karte: false, schild: false });
+    atlas.waehle(struktur.id, { fliegen: true, karte: false, schild: false, ohneGebiet: true });
     ui.quizKarte.zeigeFrage(fragenDaten, {
       beiAufloesen: (antworten) =>
         loeseAuf(struktur, fragenDaten, antworten, (richtig) => {
