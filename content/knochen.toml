@@ -2348,6 +2348,7 @@ status_links = "geprüft"
 id = "epicondylus-medialis"
 latein = "Epicondylus medialis"
 knochen = "femur-r"
+aliase = ["Epicondylus medialis femoris"]
 form = "punkt"
 anker = [{ merkmal = "Medial epicondyle of femur" }]
 femur_tabelle = "Epicondylus medialis"
@@ -2358,6 +2359,7 @@ status_links = "geprüft"
 id = "epicondylus-lateralis"
 latein = "Epicondylus lateralis"
 knochen = "femur-r"
+aliase = ["Epicondylus lateralis femoris"]
 form = "punkt"
 anker = [{ merkmal = "Lateral epicondyle of femur" }]
 femur_tabelle = "Epicondylus lateralis"

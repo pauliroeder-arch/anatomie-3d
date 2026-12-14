@@ -2,7 +2,7 @@
 
 Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen, Bänder und Muskeln, gebaut zum Lernen für die **mündliche Physio-Prüfung**.
 
-**Stand: Stufe 5a, Quiz und Stufe 4a (Nerven).**
+**Stand: Stufe 5a, Quiz, Stufe 4a (Nerven) und Stufe 6a (Skelett von Arm und Rumpf).**
 - 72 Knochen, die 6 Teile der beiden Hüftbeine und **176 geprüfte Knochenpunkte**, 88 je Seite.
 - **Muskeln:** 52 Muskeln je Bein aus den Tabellen der Zusammenfassung, dazu Achillessehne und Tractus iliotibialis, alle geprüft (`docs/pruefung/stufe-3a.md`).
   - Die Ebene ist beim Start aus und wird erst beim ersten Einschalten entpackt (Menü „Ebenen“).
@@ -15,6 +15,7 @@ Ein **drehbares 3D-Modell** von Becken, Th12 bis L5 und beiden Beinen: Knochen, 
   - **Der Gelenkknorpel ist erzeugt**, nicht aus Z-Anatomy (dort gibt es fürs Bein keinen): eine Schicht dort, wo die Partner über einen engen Spalt nah beieinander liegen oder sich in einer durchgespielten Bewegung berühren, höchstens 45 % des Spalts dick. Die Karte sagt „Vereinfacht dargestellt“.
   - Sind Bänder und Muskeln an, liegt außen der Muskel. Durch Schleimbeutel hindurch bleiben Knochenpunkte antippbar.
   - Gelenkkapseln fehlen bewusst (so entschieden: ohne Kapsel, mit Knorpel).
+- **Skelett von Arm und Rumpf** (Stufe 6a): Schultergürtel, Arme, Hände (27 Knochen je Hand), ganze Wirbelsäule ab C1, Rippen und Sternum; zusammen 181 Knochen. 44 neue Knochenpunkte je Seite (rechts geprüft, links Spiegelbild). Texte aus Abschnitt 2b der Zusammenfassung, aus DocCheck und Wikipedia zusammengestellt, weil das Skript dazu fehlt (`docs/pruefung/stufe-6a.md`).
 - **Nerven** (Stufe 4a): Plexus lumbalis und sacralis mit ihren Nerven fürs Bein, je Seite 16 Nerven als gelbe Röhren aus Z-Anatomy (echte Lage, Dicke aus der Quelle, mindestens 1 mm). Ebene „Nerven“, beim Start aus (`docs/pruefung/stufe-4a.md`).
   - Ein Nerv zeigt auf seiner Karte Segmente, Verlauf und Durchtrittsstellen aus der Zusammenfassung und die versorgten Muskeln („Versorgt direkt“, „Über seine Äste“, „Versorgt (oder)“); seine Muskeln leuchten auf. Jede Muskelkarte hat die Liste „Nerv“.
   - **Konstruiert und gekennzeichnet** (heller, halb durchsichtig): der N. gluteus inferior und die Muskeläste, die Z-Anatomy nicht hat.
