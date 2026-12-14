@@ -724,7 +724,8 @@ test("Handy: Kameraflug rechnet mit der offenen Karte", { timeout: 90_000 }, asy
   await bereit(seite);
   await seite.evaluate(() => window.__atlas.waehle("femur-r"));
   await seite.locator("#karte").waitFor({ state: "visible", timeout: 2000 });
-  const { hoehe, feld } = await seite.evaluate(() => {
+  await seite.waitForTimeout(500); // Blatt-Animation abwarten
+  const { oben, unten, hoehe } = await seite.evaluate(() => {
     const viewer = window.__atlas.viewer;
     viewer.zeichne();
     const netz = viewer.objekte.get("femur-r");
@@ -734,9 +735,14 @@ test("Handy: Kameraflug rechnet mit der offenen Karte", { timeout: 90_000 }, asy
       const ecke = min.clone().set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).applyMatrix4(netz.matrixWorld);
       ys.push(viewer.bildschirmPosition(ecke).y);
     }
-    return { hoehe: Math.max(...ys) - Math.min(...ys), feld: document.getElementById("ansicht").clientHeight };
+    const kopf = document.querySelector(".kopf").getBoundingClientRect();
+    return { oben: Math.min(...ys), unten: Math.max(...ys), hoehe: { kopf: kopf.bottom, karte: document.getElementById("karte").getBoundingClientRect().top } };
   });
-  assert.ok(hoehe >= feld * 0.6, `Femur nur ${Math.round(hoehe)} von ${feld} px hoch`);
+  // Das Femur liegt ganz im freien Teil zwischen Suchleiste und Kartenblatt und füllt ihn gut aus.
+  assert.ok(oben >= hoehe.kopf - 1, `Femur ragt mit y = ${Math.round(oben)} unter die Suchleiste (bis ${Math.round(hoehe.kopf)})`);
+  assert.ok(unten <= hoehe.karte + 1, `Femur reicht bis y = ${Math.round(unten)} unter die Karte (ab ${Math.round(hoehe.karte)})`);
+  const frei = hoehe.karte - hoehe.kopf;
+  assert.ok(unten - oben >= frei * 0.6, `Femur nur ${Math.round(unten - oben)} von ${Math.round(frei)} px freier Höhe`);
 });
 
 // ---- Isolieren ----
