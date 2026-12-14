@@ -20,9 +20,11 @@ from pipeline.zusammenfassung import Zusammenfassung
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
 # Beschriftungen von Ebene 2 in Abschnitt 1 der Zusammenfassung
-GRUPPEN = ("ISG", "Hüfte", "Knie", "Sprunggelenke", "Unterschenkel", "Fuß", "Schleimbeutel")
+GRUPPEN = ("ISG", "Hüfte", "Knie", "Sprunggelenke", "Unterschenkel", "Fuß", "Schleimbeutel",
+           "Schulter", "Ellenbogen", "Hand", "Wirbelsäule", "Brustkorb")
 ARTEN = ("band", "faserknorpel", "fett", "schleimbeutel")
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
+_ID_MITTIG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _ERZEUGT = {"seite", "zwilling_von"}
 # Tabelle „Etage | Bänder | …“ in Abschnitt 2 (Etagen der Fußgewölbe-Verspannung)
 _ABSCHNITT_ETAGEN = "2. Knochen der unteren Extremität"
@@ -43,6 +45,7 @@ class Band:
     bezug: list[str] = field(default_factory=list)
     suchbegriffe: list[str] = field(default_factory=list)
     hinweis: str = ""
+    mittig: bool = False  # unpaarig (Wirbelsäule): ID ohne Seitenendung, kein linker Zwilling, keine Seite
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
 
@@ -65,6 +68,8 @@ def _links(name: str) -> str:
 
 
 def _zwillinge(b: Band) -> list[Band]:
+    if b.mittig:
+        return [b]
     links = replace(b, id=links_id(b.id), zanatomy=[_links(n) for n in b.zanatomy],
                     unterhalb=_links(b.unterhalb), seite=LINKS, zwilling_von=b.id)
     return [replace(b, seite=RECHTS), links]
@@ -91,13 +96,16 @@ def pruefe_baender(baender: list[Band], zf: Zusammenfassung) -> list[str]:
             fehler.append(f"{b.id}: ID doppelt")
             continue
         gesehen.add(b.id)
-        if not _ID.match(b.id):
+        if b.mittig:
+            if not _ID_MITTIG.match(b.id) or b.id.endswith(("-r", "-l")):
+                fehler.append(f"{b.id}: ID eines mittigen Bandes ohne Seitenendung")
+        elif not _ID.match(b.id):
             fehler.append(f"{b.id}: ID muss klein geschrieben sein und auf „-r“ enden")
         for name in ("latein", "gruppe", "zanatomy"):
             if not getattr(b, name):
                 fehler.append(f"{b.id}: Pflichtfeld „{name}“ fehlt")
         for name in [*b.zanatomy, *([b.unterhalb] if b.unterhalb else [])]:
-            if not name.endswith(".r"):
+            if not b.mittig and not name.endswith(".r"):
                 fehler.append(f"{b.id}: Z-Anatomy-Name „{name}“ endet nicht auf „.r“, der linke Zwilling fehlt")
         if b.latein and not latein_beleg(b, zf):
             fehler.append(f"{b.id}: lateinischer Name „{b.latein}“ steht weder in der Zusammenfassung noch in der "
@@ -140,10 +148,10 @@ def band_strukturen(baender: list[Band], zf: Zusammenfassung, muskeln: list[Musk
         karte = [f"**{z['titel']}:** {z['text']}" for z in b.karte]
         listen_ids: list[str] = []
         for spalte, titel in (("U", "Ursprung von"), ("A", "Ansatz von")):
-            treffer = [m for m in muskeln if m.seite == b.seite and m.zeile in zeilen
+            treffer = [m for m in muskeln if (b.mittig or m.seite == b.seite) and m.zeile in zeilen
                        and any(_kommt_vor(t, zeilen[m.zeile].zellen[spalte]) for t in _begriffe(b))]
             if treffer:
-                karte.append(f"**{titel}:** " + ", ".join(m.latein for m in treffer))
+                karte.append(f"**{titel}:** " + ", ".join(dict.fromkeys(m.latein for m in treffer)))
                 listen_ids += [m.id for m in treffer if m.id not in listen_ids]
         if etage := _etage(b, zf):
             karte.append(f"**Etage der Fußgewölbe-Verspannung:** {etage}")

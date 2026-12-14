@@ -53,7 +53,7 @@ def test_alle_angaben_stehen_in_der_zusammenfassung(baender, zf):
 
     assert pruefe_baender(baender, zf) == []
     abschnitt = normal("\n".join(zf._abschnitt("1. Ebenen des Modells")))
-    for gruppe in GRUPPEN:
+    for gruppe in GRUPPEN[:7]:  # Abschnitt 1 beschreibt nur die Ebene 2 des Beins; Arm und Rumpf stehen in 2c
         assert f"{gruppe}:" in abschnitt
 
 
@@ -62,7 +62,7 @@ def test_alle_angaben_stehen_in_der_zusammenfassung(baender, zf):
     [
         ({"latein": "Lig. erfundenum", "beleg": ""}, "lateinischer Name"),
         ({"karte": [{"titel": "Im Skript", "text": "steht nirgends im Skript"}]}, "Karte"),
-        ({"gruppe": "Schulter"}, "Gruppe"),
+        ({"gruppe": "Kopf"}, "Gruppe"),
         ({"art": "knochen"}, "Art"),
         ({"unterhalb": "Patella.r", "zanatomy": ["Fibular collateral ligament.r", "Patella.r"]}, "unterhalb"),
         ({"deutsch": "Außenband"}, "deutscher Name"),
@@ -127,3 +127,20 @@ def test_zanatomy_namen_existieren(blend, baender):
     namen = set(blend.objekte())
     fehlen = [n for b in baender for n in [*b.zanatomy, *([b.unterhalb] if b.unterhalb else [])] if n not in namen]
     assert fehlen == []
+
+
+def test_mittiges_band_hat_keinen_zwilling(zf):
+    from pipeline.baender import Band, _zwillinge, pruefe_baender
+
+    b = Band(id="lig-nuchae", latein="Lig. nuchae", gruppe="Wirbelsäule", zanatomy=["Nuchal ligament"], mittig=True)
+    assert _zwillinge(b) == [b] and b.seite == ""
+    assert pruefe_baender([b], zf) == []
+    assert any("ohne Seitenendung" in f for f in pruefe_baender([replace(b, id="lig-nuchae-r")], zf))
+    # kein „.r“-Zwang bei mittigen Bändern, bei paarigen schon
+    assert any("endet nicht auf" in f for f in pruefe_baender([replace(b, mittig=False, id="lig-nuchae-r")], zf))
+
+
+def test_neue_gruppen_sind_erlaubt():
+    from pipeline.baender import GRUPPEN
+
+    assert {"Schulter", "Ellenbogen", "Hand", "Wirbelsäule", "Brustkorb"} <= set(GRUPPEN)
