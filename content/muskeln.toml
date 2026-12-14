@@ -495,3 +495,118 @@ zeile = "Coracobrachialis"
 zanatomy = ["Coracobrachialis muscle.r"]  # prüfen
 deutsch = "Hakenarmmuskel"
 deutsch_quelle = "zusammenfassung"
+
+# ---- Oberarmmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "biceps-brachii-caput-longum-r"
+latein = "M. biceps brachii, Caput longum"
+zeile = "Biceps brachii: Caput longum"
+zanatomy = ["Long head of biceps brachii.r"]  # prüfen
+
+[[muskel]]
+id = "biceps-brachii-caput-breve-r"
+latein = "M. biceps brachii, Caput breve"
+zeile = "Biceps brachii: Caput breve"
+zanatomy = ["Short head of biceps brachii.r"]  # prüfen
+
+[[muskel]]
+id = "brachialis-r"
+latein = "M. brachialis"
+zeile = "Brachialis"
+zanatomy = ["Brachialis muscle.r"]  # prüfen
+deutsch = "Oberarmmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "triceps-brachii-caput-longum-r"
+latein = "M. triceps brachii, Caput longum"
+zeile = "Triceps brachii: Caput longum"
+zanatomy = ["Long head of triceps brachii.r"]  # prüfen
+
+[[muskel]]
+id = "triceps-brachii-caput-laterale-r"
+latein = "M. triceps brachii, Caput laterale"
+zeile = "Triceps brachii: Caput laterale"
+zanatomy = ["Lateral head of triceps brachii.r"]  # prüfen
+
+[[muskel]]
+id = "triceps-brachii-caput-mediale-r"
+latein = "M. triceps brachii, Caput mediale"
+zeile = "Triceps brachii: Caput mediale"
+zanatomy = ["Medial head of triceps brachii.r"]  # prüfen
+
+[[muskel]]
+id = "anconeus-r"
+latein = "M. anconeus"
+zeile = "Anconeus"
+zanatomy = ["Anconeus muscle.r"]  # prüfen
+deutsch = "Ellenbogenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+
+# ---- Unterarmmuskeln (Flexoren) (Abschnitt 3b) ----
+
+[[muskel]]
+id = "pronator-teres-r"
+latein = "M. pronator teres"
+zeile = "Pronator teres"
+zanatomy = ["Pronator teres muscle.r"]  # prüfen
+deutsch = "runder Einwärtsdreher"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-carpi-radialis-r"
+latein = "M. flexor carpi radialis"
+zeile = "Flexor carpi radialis"
+zanatomy = ["Flexor carpi radialis muscle.r"]  # prüfen
+deutsch = "speichenseitiger Handbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "palmaris-longus-r"
+latein = "M. palmaris longus"
+zeile = "Palmaris longus"
+zanatomy = ["Palmaris longus muscle.r"]  # prüfen
+deutsch = "langer Hohlhandmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-carpi-ulnaris-r"
+latein = "M. flexor carpi ulnaris"
+zeile = "Flexor carpi ulnaris"
+zanatomy = ["Flexor carpi ulnaris muscle.r"]  # prüfen
+deutsch = "ulnarer Handbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-digitorum-superficialis-r"
+latein = "M. flexor digitorum superficialis"
+zeile = "Flexor digitorum superficialis"
+zanatomy = ["Flexor digitorum superficialis muscle.r"]  # prüfen
+deutsch = "oberflächlicher Fingerbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-digitorum-profundus-r"
+latein = "M. flexor digitorum profundus"
+zeile = "Flexor digitorum profundus"
+zanatomy = ["Flexor digitorum profundus muscle.r"]  # prüfen
+deutsch = "tiefer Fingerbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-pollicis-longus-r"
+latein = "M. flexor pollicis longus"
+zeile = "Flexor pollicis longus"
+zanatomy = ["Flexor pollicis longus muscle.r"]  # prüfen
+deutsch = "langer Daumenbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "pronator-quadratus-r"
+latein = "M. pronator quadratus"
+zeile = "Pronator quadratus"
+zanatomy = ["Pronator quadratus muscle.r"]  # prüfen
+deutsch = "quadratischer Einwärtswender"
+deutsch_quelle = "zusammenfassung"
