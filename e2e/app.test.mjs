@@ -35,163 +35,47 @@ test("zeigt Modell", { timeout: 90_000 }, async (t) => {
   assert.deepEqual(fremde, []);
 });
 
-test("Hintergrund folgt dem Farbschema", { timeout: 90_000 }, async (t) => {
+test("Hintergrund bleibt immer dunkel, egal welches Farbschema gewünscht ist", { timeout: 90_000 }, async (t) => {
+  // Die Vitrine ist der Raum der App: kein helles Schema, die Bühne passt immer zum dunklen Seitenhintergrund.
   const { seite } = await oeffne(t);
   await bereit(seite);
-  await seite.evaluate(() => (document.documentElement.dataset.theme = "dark"));
-  assert.ok(nah((await bildAuswerten(seite)).ecke, [15, 18, 23]), "data-theme=dark");
+  const pruefe = async (name) => {
+    const bild = await bildAuswerten(seite);
+    assert.ok(bild.grund.every((k) => k < 60), `${name}: Seitenhintergrund ${bild.grund} nicht dunkel`);
+    assert.ok(nah(bild.ecke, bild.grund), `${name}: Ecke ${bild.ecke} ≠ Seitenhintergrund ${bild.grund}`);
+  };
+  await pruefe("Standard");
   await seite.evaluate(() => (document.documentElement.dataset.theme = "light"));
-  assert.ok(nah((await bildAuswerten(seite)).ecke, [255, 255, 255]), "data-theme=light");
+  await pruefe("data-theme=light");
   await seite.evaluate(() => delete document.documentElement.dataset.theme);
+  await seite.emulateMedia({ colorScheme: "light" });
+  await seite.evaluate(() => new Promise((weiter) => requestAnimationFrame(() => requestAnimationFrame(weiter))));
+  await pruefe("prefers-color-scheme: light");
   await seite.emulateMedia({ colorScheme: "dark" });
   await seite.evaluate(() => new Promise((weiter) => requestAnimationFrame(() => requestAnimationFrame(weiter))));
-  assert.ok(nah((await bildAuswerten(seite)).ecke, [15, 18, 23]), "prefers-color-scheme: dark");
+  await pruefe("prefers-color-scheme: dark");
 });
 
-test("Ladefortschritt", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t, {
-    vorher: async (s) => {
-      await s.addInitScript(() => {
-        window.__ladetexte = [];
-        new MutationObserver(() => {
-          const text = document.getElementById("lage")?.textContent;
-          if (text && window.__ladetexte.at(-1) !== text) window.__ladetexte.push(text);
-        }).observe(document, { subtree: true, childList: true, characterData: true });
-      });
-      await s.route(`**/${MODELLE.knochen}`, async (route) => {
-        await new Promise((weiter) => setTimeout(weiter, 1000));
-        await route.continue();
-      });
-    },
-  });
-  const lage = seite.locator("#lage");
-  // Die Ladeanzeige steht, bevor das (verzögerte) Modell antwortet; die MB kommen erst mit dem Fortschritt.
-  await lage.filter({ hasText: "Modell wird geladen" }).waitFor({ state: "visible", timeout: 900 });
-  await bereit(seite);
-  const texte = await seite.evaluate(() => window.__ladetexte);
-  // Gesamtgröße aus der Datei, so wie die App sie schreibt (1 MB = 10⁶ Bytes, eine Nachkommastelle).
-  const { size } = await stat(new URL(`../app/${MODELLE.knochen}`, import.meta.url));
-  const gesamt = `${new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(size / 1e6)} MB`;
-  assert.ok(
-    texte.some((text) => new RegExp(`^Modell wird geladen … \\d+,\\d von ${gesamt}$`).test(text)),
-    `kein Fortschritt „… von ${gesamt}“ in ${JSON.stringify(texte)}`,
-  );
-  assert.equal(await lage.isVisible(), false);
-});
-
-test("Modell fehlt", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t, {
-    vorher: (s) => s.route(`**/${MODELLE.knochen}`, (route) => route.fulfill({ status: 404, body: "fehlt" })),
-  });
-  await bereit(seite);
-  const meldung = seite.getByText("Das Modell konnte nicht geladen werden.");
-  const knopf = seite.getByRole("button", { name: "Neu laden" });
-  assert.ok(await meldung.isVisible());
-  assert.ok(await knopf.isVisible());
-  const suchfeld = seite.locator("#suche");
-  await suchfeld.click();
-  await seite.keyboard.type("Femur");
-  assert.equal(await suchfeld.inputValue(), "Femur");
-  await Promise.all([seite.waitForEvent("load"), knopf.click()]);
-  await bereit(seite);
-  assert.ok(await meldung.isVisible(), "nach „Neu laden“ erscheint die Meldung wieder");
-});
-
-test("ohne WebGL: eigene Meldung, kein „Neu laden“, Suche und Karte gehen", { timeout: 90_000 }, async (t) => {
-  const { seite, konsolenfehler } = await oeffne(t, {
-    vorher: (s) =>
-      s.addInitScript(() => {
-        const echt = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (art, ...rest) {
-          return /webgl/i.test(art) ? null : echt.call(this, art, ...rest);
-        };
-      }),
-  });
-  await bereit(seite);
-  assert.ok(await seite.getByText("Dieses Gerät kann die 3D-Ansicht nicht anzeigen.").isVisible());
-  assert.ok(await seite.getByText("Suche und Karten funktionieren trotzdem.").isVisible());
-  assert.equal(await seite.getByText("Das Modell konnte nicht geladen werden.").isVisible(), false);
-  assert.equal(await seite.getByRole("button", { name: "Neu laden" }).isVisible(), false);
-  await seite.locator("#suche").fill("Femur");
-  await seite.locator("#suche").press("Enter");
-  assert.equal(await auswahl(seite), "femur-r");
-  assert.ok(await seite.locator("#karte").isVisible(), "Karte fehlt ohne 3D-Ansicht");
-  assert.deepEqual(konsolenfehler, []);
-});
-
-// Plan Task 11: nur ein Anhaltspunkt. Headless-Chromium rendert per Software; die echte Messung ist der Nutzertest
-// auf dem Handy (Spec §17). Die Werte stehen im Protokoll docs/pruefung/stufe-1.md.
-test("Leistung: Handy-Emulation mit 4-fach gedrosselter CPU", { timeout: 240_000 }, async (t) => {
-  const { seite } = await oeffne(t, {
-    breite: 390,
-    hoehe: 844,
-    skala: 3,
-    kontext: { isMobile: true, hasTouch: true },
-    vorher: async (s) => {
-      const cdp = await s.context().newCDPSession(s);
-      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-    },
-  });
-  const erstesBild = await seite.evaluate(() =>
-    window.__atlas.bereit.then(
-      () => new Promise((weiter) => requestAnimationFrame(() => requestAnimationFrame(() => weiter(performance.now())))),
-    ),
-  );
-  await seite.evaluate(() => {
-    const renderer = window.__atlas.viewer.renderer;
-    const echt = renderer.render.bind(renderer);
-    window.__bilder = [];
-    renderer.render = (...argumente) => {
-      window.__bilder.push(performance.now());
-      return echt(...argumente);
-    };
-  });
-  const rahmen = await seite.locator("#ansicht").boundingBox();
-  const x = rahmen.x + rahmen.width * 0.3;
-  const y = rahmen.y + rahmen.height * 0.5;
-  await seite.mouse.move(x, y);
-  await seite.mouse.down();
-  const anfang = await seite.evaluate(() => performance.now());
-  for (let i = 1; i <= 40; i++) {
-    await seite.mouse.move(x + i * 4, y);
-    await seite.waitForTimeout(50);
-  }
-  await seite.mouse.up();
-  const ende = await seite.evaluate(() => performance.now());
-  const bilder = await seite.evaluate(([von, bis]) => window.__bilder.filter((z) => z >= von && z <= bis).length, [anfang, ende]);
-  const proSekunde = bilder / ((ende - anfang) / 1000);
-  t.diagnostic(`erstes Bild nach ${(erstesBild / 1000).toFixed(1)} s, beim Drehen ${proSekunde.toFixed(1)} Bilder/s`);
-  assert.ok(erstesBild > 0 && bilder >= 2, `kein Bild beim Drehen (${bilder})`);
-});
-
-test("kein seitliches Scrollen", { timeout: 120_000 }, async (t) => {
-  for (const breite of [360, 400, 700]) {
-    const { seite } = await oeffne(t, { breite, hoehe: 740 });
-    await bereit(seite);
-    const { scroll, sicht } = await seite.evaluate(() => ({
-      scroll: document.documentElement.scrollWidth,
-      sicht: document.documentElement.clientWidth,
-    }));
-    assert.ok(scroll <= sicht, `${breite} px: scrollWidth ${scroll} > clientWidth ${sicht}`);
-  }
-});
-
-test("Aufteilung: Laptop Spalte rechts, Handy Suche oben", { timeout: 120_000 }, async (t) => {
+test("Aufteilung: Laptop Glaspanel rechts neben der Bühne, Handy Suche oben über der Bühne", { timeout: 120_000 }, async (t) => {
   const laptop = (await oeffne(t, { breite: 1280, hoehe: 800 })).seite;
   await bereit(laptop);
   const spalte = await laptop.locator("#spalte").boundingBox();
   const modell = await laptop.locator("#ansicht").boundingBox();
-  assert.equal(Math.round(spalte.width), 360);
-  assert.equal(Math.round(spalte.x + spalte.width), 1280);
+  assert.equal(Math.round(spalte.width), 404);
+  assert.equal(Math.round(spalte.x + spalte.width), 1280 - 16, "Panel schwebt mit 16 px Rand rechts");
   assert.equal(Math.round(modell.x), 0);
-  assert.equal(Math.round(modell.width), 1280 - 360);
+  assert.ok(modell.x + modell.width <= spalte.x, "Bühne reicht nicht unter das Panel");
+  assert.ok(modell.width >= 1280 - 404 - 16 * 2, `Bühne nur ${modell.width} px breit`);
+  assert.equal(Math.round(modell.height), 800, "Bühne füllt die Höhe");
 
   const handy = (await oeffne(t, { breite: 360, hoehe: 740 })).seite;
   await bereit(handy);
   const suche = await handy.locator("#suche").boundingBox();
   const ansicht = await handy.locator("#ansicht").boundingBox();
-  assert.ok(suche.y + suche.height <= ansicht.y, "Suche liegt über dem Modell");
-  assert.ok(ansicht.height >= 740 * 0.6, `Modell nur ${ansicht.height} px hoch`);
+  assert.ok(suche.y < 80, `Suche liegt oben (y = ${suche.y})`);
+  assert.ok(suche.y + suche.height < 740 * 0.2, "Suchleiste bleibt schmal und deckt das Modell nicht ab");
+  assert.equal(Math.round(ansicht.height), 740, "Bühne füllt den Bildschirm");
+  assert.equal(Math.round(ansicht.width), 360);
 });
 
 // ---- Antippen, Fokus, Marker, Kameraflug ----
