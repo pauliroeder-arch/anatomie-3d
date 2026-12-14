@@ -444,6 +444,8 @@ export function baueOberflaeche(dokument) {
   };
 }
 
+const LEER_TEXT = "Keine Struktur gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.";
+
 /** Suchfeld als Combobox: Vorschläge beim Tippen, Pfeiltasten, Enter wählt, Escape schließt. */
 function baueSuchfeld(dokument, feld, liste) {
   let finde = () => [];
@@ -470,7 +472,19 @@ function baueSuchfeld(dokument, feld, liste) {
   const aktualisiere = () => {
     treffer = finde(feld.value);
     aktiv = -1;
-    if (!treffer.length) return schliesse();
+    if (!treffer.length) {
+      schliesse();
+      // Ab zwei Zeichen ohne Treffer sagt die Liste, was zu tun ist, statt leer zu bleiben.
+      if (feld.value.trim().length >= 2) {
+        const leer = dokument.createElement("li");
+        leer.className = "leer";
+        leer.setAttribute("role", "presentation");
+        leer.textContent = LEER_TEXT;
+        liste.replaceChildren(leer);
+        liste.hidden = false;
+      }
+      return;
+    }
     // Treffer mit `gruppe` (etwa „Gemerkt“ in der leeren Suche) stehen unter einer Überschrift.
     const knoten = [];
     treffer.forEach((eintrag, i) => {

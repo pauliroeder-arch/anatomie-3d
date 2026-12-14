@@ -47,3 +47,48 @@ test("1: Handy – Blatt bleibt über die volle Breite", { timeout: 90_000 }, as
   await seite.waitForTimeout(700);
   assert.ok((await seite.locator("#karte").boundingBox()).width > 370);
 });
+
+const sichtbar = (loc) => loc.waitFor({ state: "visible", timeout: 6000 });
+
+test("2: Gesten-Hilfe weicht der offenen Vorschlagsliste und kommt danach zurück", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => {
+    Object.assign(window.__atlas.orientierung.zeiten, { erst: 200, sichtbar: 20000 });
+    window.__atlas.orientierung.plane();
+  });
+  await sichtbar(seite.locator("#gesten"));
+  await seite.locator("#suche").fill("fem");
+  await sichtbar(seite.locator("#vorschlaege"));
+  assert.equal(await seite.locator("#gesten").isVisible(), false, "Hilfe unter offener Liste nicht sichtbar");
+  const stil = await seite.locator("#gesten").evaluate((el) => getComputedStyle(el).visibility);
+  assert.equal(stil, "hidden");
+  await seite.locator("#suche").press("Escape");
+  await seite.locator("#vorschlaege").waitFor({ state: "hidden" });
+  // Die Eingabe hat die Hilfe ausgeblendet; nach Untätigkeit kommt sie wieder und ist nicht mehr verdeckt.
+  await seite.evaluate(() => {
+    Object.assign(window.__atlas.orientierung.zeiten, { wieder: 200 });
+    window.__atlas.orientierung.plane();
+  });
+  await sichtbar(seite.locator("#gesten"));
+});
+
+test("6: Suche ohne Treffer nennt, was zu tun ist; ein Zeichen und Treffer bleiben unberührt", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const feld = seite.locator("#suche");
+  const liste = seite.locator("#vorschlaege");
+  await feld.fill("x");
+  assert.equal(await liste.isVisible(), false, "ein Zeichen: noch nichts");
+  await feld.fill("qwertzuiop");
+  await sichtbar(liste);
+  assert.equal(await liste.locator("li.leer").textContent(), "Keine Struktur gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.");
+  assert.equal(await liste.locator("[role=option]").count(), 0);
+  await feld.press("Enter");
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null, "Enter wählt nichts");
+  await feld.fill("femur");
+  await liste.locator("[role=option]").first().waitFor({ state: "visible" });
+  assert.equal(await liste.locator("li.leer").count(), 0);
+  await feld.fill("qwertzuiop");
+  await feld.press("Escape");
+  await liste.waitFor({ state: "hidden" });
+  assert.deepEqual(konsolenfehler, []);
+});
