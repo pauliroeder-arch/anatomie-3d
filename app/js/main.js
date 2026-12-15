@@ -12,6 +12,7 @@ import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleStart } from "./start.js";
 import { erstelleVerlauf } from "./verlauf.js";
 import { erstelleMerken } from "./merken.js";
+import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js";
 
 const ui = baueOberflaeche(document);
 const start = erstelleStart(document);
@@ -27,6 +28,8 @@ let nachId = new Map();
 // Rückweg nach Sprüngen aus einer Karte: nur ein Sprung aus der Karte hängt die Auswahl an, jede andere Wahl leert ihn.
 const merken = erstelleMerken();
 const verlauf = erstelleVerlauf();
+const touren = erstelleTouren({ atlas, dokument: document });
+atlas.touren = touren;
 let ausKarte = false;
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
 const anzeige = { knochen: true, baender: false, nerven: false, muskeln: false, organe: false };
@@ -179,7 +182,7 @@ atlas.isoliert = () =>
 /** Bildschirmposition: erster Anker eines Teils oder Punkts, sonst der Schwerpunkt des Knochens. */
 atlas.bildschirmPosition = (id) => atlas.viewer?.bildschirmPosition(atlas.struktur(id)?.anker?.[0] ?? id) ?? null;
 
-/** Leere Suche: die gemerkten Strukturen als erste Gruppe „Gemerkt“ (mit Ebene für das Symbol). */
+/** Leere Suche: erst „Gemerkt“ (die gemerkten Strukturen, mit Ebene für das Symbol), dann „Touren“. Im Quiz gibt es keine Touren. */
 function gemerkteTreffer() {
   return merken
     .liste()
@@ -189,8 +192,13 @@ function gemerkteTreffer() {
 }
 
 ui.verbindeSuche({
-  finde: (text) => (text.trim() === "" ? gemerkteTreffer() : suchindex ? suche(suchindex, text) : []),
-  waehle: (id) => atlas.waehle(id),
+  finde: (text) =>
+    text.trim() === ""
+      ? [...gemerkteTreffer(), ...(atlas.quiz?.an() ? [] : tourTreffer(touren.liste()))]
+      : suchindex
+        ? suche(suchindex, text)
+        : [],
+  waehle: (id) => (tourIdAus(id) ? touren.starte(tourIdAus(id)) : atlas.waehle(id)),
 });
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
@@ -208,12 +216,16 @@ ui.verbindeEbenen({
 // Neue Version im offenen Fenster: Auswahl und Kamera gehen als Zustand mit und kommen beim Neustart zurück.
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ auswahl: atlas.quiz?.an() ? null : gewaehlt, kamera: atlas.viewer?.kameraZustand() ?? null }));
+const tourenGeladen = ladeTouren(document).then(
+  (liste) => touren.setzeTouren(liste),
+  (fehler) => console.error("Touren nicht geladen:", fehler), // ohne Touren bleibt der Rest bedienbar
+);
 const zustand = new Promise((weiter) => {
   if (typeof hot?.ready === "function") hot.ready((daten) => weiter(daten ?? {}));
   else weiter(hot?.data ?? {});
 });
 
-atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet]).then(([, , daten]) => {
+atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen]).then(([, , daten]) => {
   stelleWiederHer(daten);
   return atlas;
 });
@@ -272,7 +284,10 @@ async function ladeInhalte() {
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, fortschritt });
     ui.verbindeQuiz({
       schalter: (an) => {
-        if (an) verlauf.leere();
+        if (an) {
+          verlauf.leere();
+          touren.beende(); // das Quiz und eine Tour (sie nennt die Namen) schließen sich aus
+        }
         atlas.quiz.setzeAn(an);
         zeigeZurueck();
       },
