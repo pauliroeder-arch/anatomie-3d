@@ -182,6 +182,8 @@ class Viewer {
   #verloren = false;
   #kontextTimer = 0;
   #beiKontext = null;
+  #umgebung = null;
+  #umgebungsMaterialien = new Set();
   #ausSchleife = false;
   #letztePosition = new THREE.Vector3();
   /** Testhaken: feste Bildzeit in ms statt der gemessenen (simuliert ein langsames oder schnelles Gerät). */
@@ -229,7 +231,7 @@ class Viewer {
 
     // Licht wie in einer Vitrine: warmes Hauptlicht von oben vorn, kühles Kantenlicht von hinten, dunkler Boden;
     // alle gehen mit der Kamera mit, das Präparat ist also von jeder Seite gleich gut ausgeleuchtet.
-    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.6));
+    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.95));
     const ziel = new THREE.Object3D();
     ziel.position.set(0, 0, -1);
     const haupt = new THREE.DirectionalLight(0xfff0dc, 2.7);
@@ -446,13 +448,14 @@ class Viewer {
   }
 
   /** Gedämpftes Umgebungslicht (ein heller Raum, einmal in eine Spiegelungskarte gerechnet): feuchte Gewebe zeigen
-   *  damit Glanzlichter statt nur Lichtpunkte; Hauptlicht und Kantenlicht der Vitrine bleiben führend. */
+   *  damit Glanzlichter statt nur Lichtpunkte; Hauptlicht und Kantenlicht der Vitrine bleiben führend. Nur Materialien
+   *  mit `umgebung` (siehe ARTEN) bekommen die Karte: Knochen und Muskeln würden sie nur Bildzeit kosten. */
   #baueUmgebung(renderer) {
     const erzeuger = new THREE.PMREMGenerator(renderer);
     const raum = new RoomEnvironment();
-    this.szene.environment?.dispose();
-    this.szene.environment = erzeuger.fromScene(raum, 0.04).texture;
-    this.szene.environmentIntensity = UMGEBUNG;
+    this.#umgebung?.dispose();
+    this.#umgebung = erzeuger.fromScene(raum, 0.04).texture;
+    for (const material of this.#umgebungsMaterialien) material.envMap = this.#umgebung;
     raum.dispose?.();
     erzeuger.dispose();
   }
@@ -507,6 +510,8 @@ class Viewer {
         if (!material?.isMeshPhysicalMaterial) continue;
         material.sheen = 0;
         material.clearcoat = 0;
+        material.envMap = null;
+        this.#umgebungsMaterialien.delete(material);
         material.needsUpdate = true;
       }
     }
@@ -931,7 +936,8 @@ class Viewer {
       const sehnenanteil = gewebe === "muskel" && netz.geometry.hasAttribute("color");
       const art = artVon(gewebe);
       const achse = art === "muskel" || art === "nerv" || art === "sehne" ? laengsachse(netz.geometry) : null;
-      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT });
+      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
+      if (netz.material.userData.mitUmgebung) this.#umgebungsMaterialien.add(netz.material);
       Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
       if (konstruiert) netz.userData.teil = "konstruiert";
       if (name === "nerven") netz.userData.durchschein = this.#baueDurchschein(netz, farbe, rauheit, achse);
@@ -943,7 +949,8 @@ class Viewer {
   /** Kopie eines Nervs ohne Tiefentest über allem anderen (nur zu sehen, wenn auch die Muskeln an sind). Sie hängt am
    *  Netz, folgt also dessen Lage und Sichtbarkeit; angetippt wird sie nicht (der Raycaster geht nur die Netze durch). */
   #baueDurchschein(netz, farbe, rauheit, achse) {
-    const material = ebenenMaterial(this.grund, farbe, rauheit, { art: "nerv", achse, einfach: this.#obergrenze <= OBERGRENZE_NOT });
+    const material = ebenenMaterial(this.grund, farbe, rauheit, { art: "nerv", achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
+    if (material.userData.mitUmgebung) this.#umgebungsMaterialien.add(material);
     Object.assign(material, { depthTest: false, depthWrite: false, transparent: true, opacity: DURCHSCHEIN });
     const kopie = new THREE.Mesh(netz.geometry, material);
     kopie.renderOrder = 2;
@@ -1273,12 +1280,12 @@ vec3 hoeckerNormal(vec3 n, float h, float amp) {
 const ARTEN = {
   knochen: { struktur: "knochen", bump: 4e-4 },
   glatt: { struktur: "keine" },
-  muskel: { struktur: "faser", bump: 2.5e-4, fasern: [380, 1100], kontrast: 0.18, sheen: 0.4, sheenRauheit: 0.5, sheenFarbe: 0xe08272 },
-  sehne: { struktur: "faser", bump: 8e-5, fasern: [500, 1400], kontrast: 0.05, sheen: 0.6, sheenRauheit: 0.35, sheenFarbe: 0xf2eefc },
-  band: { struktur: "keine", clearcoat: 0.5, clearcoatRauheit: 0.2 },
-  knorpel: { struktur: "keine", clearcoat: 0.85, clearcoatRauheit: 0.1, wrap: 0.6, tint: [0.55, 0.85, 1.25] },
-  nerv: { struktur: "faser", bump: 6e-5, fasern: [900, 2400], kontrast: 0.1, sheen: 0.6, sheenRauheit: 0.4, sheenFarbe: 0xfff0b4 },
-  organ: { struktur: "keine", clearcoat: 0.5, clearcoatRauheit: 0.2, wrap: 0.5, tint: [1.25, 0.5, 0.4] },
+  muskel: { struktur: "faser", bump: 2.5e-4, fasern: [380, 1100], kontrast: 0.18 },
+  sehne: { struktur: "faser", umgebung: true, bump: 8e-5, fasern: [500, 1400], kontrast: 0.05, sheen: 0.6, sheenRauheit: 0.35, sheenFarbe: 0xf2eefc },
+  band: { struktur: "keine", umgebung: true, clearcoat: 0.3, clearcoatRauheit: 0.25 },
+  knorpel: { struktur: "keine", umgebung: true, clearcoat: 0.85, clearcoatRauheit: 0.1, wrap: 0.6, tint: [0.55, 0.85, 1.25] },
+  nerv: { struktur: "faser", umgebung: true, bump: 6e-5, fasern: [900, 2400], kontrast: 0.1, sheen: 0.6, sheenRauheit: 0.4, sheenFarbe: 0xfff0b4 },
+  organ: { struktur: "keine", umgebung: true, clearcoat: 0.5, clearcoatRauheit: 0.2, wrap: 0.5, tint: [1.25, 0.5, 0.4] },
 };
 /** Oberflächenart zum Aussehen (Schlüssel von AUSSEHEN). */
 function artVon(gewebe) {
@@ -1317,7 +1324,7 @@ function laengsachse(geometrie) {
  *  zur Sehnenfarbe und macht die Fläche glatter und perlmuttartiger. Die Punktfarbe selbst färbt nichts. `versatz`: zur
  *  Kamera hin versetzt (polygonOffset), damit ein dünner Belag nicht im Knochen darunter flackert. `achse`: Längsachse
  *  des Netzes. `einfach`: ohne Sheen und Clearcoat (Notbremse). */
-function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz = false, art = "knochen", achse = null, einfach = false } = {}) {
+function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
   const eigenschaften = ARTEN[art];
   const { struktur: strukturArt, bump = 0, fasern = [0, 0], kontrast = 0, wrap = 0, tint = [1, 1, 1] } = eigenschaften;
   const zusatz = !!(eigenschaften.sheen || eigenschaften.clearcoat);
@@ -1329,6 +1336,10 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
       material.sheenColor.set(eigenschaften.sheenFarbe);
     }
     if (eigenschaften.clearcoat) Object.assign(material, { clearcoat: eigenschaften.clearcoat, clearcoatRoughness: eigenschaften.clearcoatRauheit });
+  }
+  if (eigenschaften.umgebung && umgebung && !einfach) {
+    Object.assign(material, { envMap: umgebung, envMapIntensity: UMGEBUNG });
+    material.userData.mitUmgebung = true;
   }
   if (versatz) Object.assign(material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
   const uniforms = {
