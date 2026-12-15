@@ -135,3 +135,63 @@ test("5: einbuchstabige Kernzeilen-Marken hängen in fester Spalte, längere Mar
   assert.ok(kurz.every((z) => Math.abs(z.x - kurz[0].x) < 0.5), `Text bündig: ${kurz.map((z) => z.x)}`);
   for (const z of zeilen.filter((z) => !/^\p{L}:$/u.test(z.marke))) assert.equal(z.kurz, false);
 });
+
+const fokusId = (seite) => seite.evaluate(() => document.activeElement?.id);
+
+test("4: Tastatur – „/“ und Strg+K fokussieren die Suche, „R“ setzt zurück, 1–5 schalten Ebenen", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.locator("#ansicht").click({ position: { x: 30, y: 30 } });
+  await seite.keyboard.press("/");
+  assert.equal(await fokusId(seite), "suche");
+  assert.equal(await seite.locator("#suche").inputValue(), "", "der Schrägstrich landet nicht im Feld");
+  await seite.keyboard.type("fe/m"); // im Feld bleibt „/“ ein Zeichen
+  assert.equal(await seite.locator("#suche").inputValue(), "fe/m");
+  await seite.keyboard.press("Escape");
+  await seite.locator("#suche").blur();
+  await seite.keyboard.press("Control+k");
+  assert.equal(await fokusId(seite), "suche");
+  assert.equal(await seite.locator("#suche").inputValue(), "fe/m");
+  await seite.locator("#suche").blur();
+  await seite.keyboard.press("Meta+k");
+  assert.equal(await fokusId(seite), "suche");
+  await seite.locator("#suche").fill("");
+  await seite.locator("#suche").blur();
+
+  // R setzt zurück; im Feld tippt es nur
+  const r = await seite.locator("#ansicht").boundingBox();
+  await seite.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  await seite.mouse.down();
+  await seite.mouse.move(r.x + r.width / 2 + 160, r.y + r.height / 2 + 40, { steps: 8 });
+  await seite.mouse.up();
+  await seite.waitForFunction(() => window.__atlas.viewer.weichtVonStartAb());
+  await seite.keyboard.press("r");
+  await seite.waitForFunction(() => !window.__atlas.viewer.weichtVonStartAb(), null, { timeout: 4000 });
+
+  // 1–5: Ebenen
+  assert.deepEqual(await seite.evaluate(() => window.__atlas.ebenenAn()), { knochen: true, baender: false, nerven: false, muskeln: false, organe: false });
+  await seite.keyboard.press("2");
+  await seite.waitForFunction(() => window.__atlas.ebenenAn().baender && !document.getElementById("ebene-baender").disabled, null, { timeout: 15000 });
+  assert.equal(await seite.locator("#ebene-baender").isChecked(), true, "Schalter folgt");
+  await seite.keyboard.press("2");
+  await seite.waitForFunction(() => !window.__atlas.ebenenAn().baender);
+  await seite.keyboard.press("1");
+  await seite.waitForFunction(() => !window.__atlas.ebenenAn().knochen);
+  await seite.keyboard.press("1");
+  await seite.waitForFunction(() => window.__atlas.ebenenAn().knochen);
+
+  // Im Feld, mit Strg/Alt und im Quellen-Dialog tut nichts etwas
+  await seite.locator("#suche").focus();
+  await seite.keyboard.press("3");
+  await seite.keyboard.press("Control+4");
+  assert.equal(await seite.locator("#suche").inputValue(), "3");
+  assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().nerven || window.__atlas.ebenenAn().muskeln), false);
+  await seite.locator("#suche").fill("");
+  await seite.locator("#suche").blur();
+  await seite.locator("#quellen-knopf").click();
+  await seite.keyboard.press("5");
+  assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().organe), false, "im Dialog keine Ebene");
+  const kuerzel = await seite.locator("#quellen h3", { hasText: "Tastenkürzel" }).count();
+  assert.equal(kuerzel, 1, "Hilfe im Quellen-Dialog");
+  assert.equal(await seite.locator("#quellen .tasten li").count(), 4);
+  assert.deepEqual(konsolenfehler, []);
+});

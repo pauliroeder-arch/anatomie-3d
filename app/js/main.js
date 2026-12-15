@@ -11,12 +11,14 @@ import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleVerlauf } from "./verlauf.js";
 import { erstelleMerken } from "./merken.js";
+import { erstelleTastatur } from "./tastatur.js";
 
 const ui = baueOberflaeche(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
 const atlas = { viewer: null, daten: null };
 const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
+erstelleTastatur({ atlas });
 let gewaehlt = null;
 let isolierung = AUS;
 let suchindex = null;
