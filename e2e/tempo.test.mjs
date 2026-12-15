@@ -55,6 +55,8 @@ test("Pixelverhältnis sinkt beim Drehen, Marker bleiben gleich groß, danach wi
   assert.equal(mitten.marker, 12 * mitten.pixel, "Marker-Punktgröße folgt dem Pixelverhältnis");
 
   await wartePixel(seite, 2); // Dämpfung läuft aus, dann 250 ms Ruhe
+  // Die Marker-Punktgröße folgt im selben Schritt; unter Last gemeinsam abwarten statt einmal zu lesen.
+  await seite.waitForFunction(() => window.__atlas.viewer.markerMaterial.uniforms.uGroesse.value === 24, null, { timeout: 5000, polling: 50 });
   assert.equal(await markerGroesse(seite), 24);
 
   // Im Stand wird nichts mehr gezeichnet (kein Dauerlauf, kein zweites Nachzeichnen).
