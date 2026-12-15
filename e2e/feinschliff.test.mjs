@@ -200,32 +200,40 @@ test("4: Tastatur – „/“ und Strg+K fokussieren die Suche, „R“ setzt zu
 const wegChip = (seite) => seite.locator("#weg-chip");
 const weggenommen = (seite) => seite.evaluate(() => window.__atlas.weggenommen());
 
-/** Bildschirmposition (Mitte der sichtbaren Fläche) einer Struktur, über die der Strahl sie auch wirklich trifft. */
-async function treffpunkt(seite, id) {
-  return seite.evaluate((ziel) => {
+/** Eine Bildschirmposition, an der der Strahl zuerst `id` trifft, mindestens 40 px von `weitWeg` entfernt. */
+async function treffpunkt(seite, id, weitWeg = null) {
+  return seite.evaluate(({ ziel, weit }) => {
     const v = window.__atlas.viewer;
     const r = document.querySelector("#ansicht canvas").getBoundingClientRect();
     for (let y = r.top + 10; y < r.bottom - 10; y += 6) {
-      for (let x = r.left + 10; x < r.right - 10; x += 6) if (v.strahl(x, y)[0]?.id === ziel) return { x, y };
+      for (let x = r.left + 10; x < r.right - 10; x += 6) {
+        if (v.strahl(x, y)[0]?.id !== ziel) continue;
+        if (weit && Math.hypot(weit.x - x, weit.y - y) < 40) continue;
+        return { x, y };
+      }
     }
     return null;
-  }, id);
+  }, { ziel: id, weit: weitWeg });
 }
 
-async function doppeltipp(seite, p) {
+/** Erst einmal antippen (wählt, zeigt Marker), dann an anderer Stelle derselben Struktur doppelt antippen. */
+async function doppeltipp(seite, id) {
+  const erste = await treffpunkt(seite, id);
+  assert.ok(erste, `${id} ist zu treffen`);
+  await seite.mouse.click(erste.x, erste.y);
+  await seite.waitForFunction((x) => window.__atlas.auswahl() === x, id);
+  const p = await treffpunkt(seite, id, erste);
+  assert.ok(p, `${id} hat eine zweite Stelle`);
   await seite.mouse.click(p.x, p.y);
   await seite.mouse.click(p.x, p.y);
+  return p;
 }
 
 test("7: Doppeltipp auf einen Knochen nimmt ihn weg, Karte schließt, Chip zählt, Zurück und Alle zeigen", { timeout: 120_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   await seite.waitForTimeout(1500);
-  const p = await treffpunkt(seite, "femur-r");
-  assert.ok(p, "Femur ist irgendwo zu treffen");
   assert.equal(await wegChip(seite).isHidden(), true);
-  await seite.mouse.click(p.x, p.y); // erster Tipp wählt wie bisher
-  await seite.waitForFunction(() => window.__atlas.auswahl() === "femur-r");
-  await seite.mouse.click(p.x, p.y); // zweiter nimmt weg
+  const p = await doppeltipp(seite, "femur-r"); // der erste Tipp wählt wie bisher, der zweite nimmt weg
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
   assert.deepEqual(await weggenommen(seite), ["femur-r"]);
   assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null, "Auswahl der weggenommenen Struktur ist aufgehoben");
@@ -235,18 +243,14 @@ test("7: Doppeltipp auf einen Knochen nimmt ihn weg, Karte schließt, Chip zähl
   // Nach dem Ausblenden: nicht mehr zu sehen und nicht antippbar
   await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("femur-r").visible === false, null, { timeout: 2000 });
   assert.equal(await seite.evaluate((q) => window.__atlas.viewer.strahl(q.x, q.y).some((h) => h.id === "femur-r"), p), false);
-  assert.ok(!(await seite.evaluate((q) => window.__atlas.viewer.strahl(q.x, q.y)[0]?.id === "femur-r", p)));
   // Zweite Struktur
-  const q = await treffpunkt(seite, "patella-r");
-  if (q) {
-    await doppeltipp(seite, q);
-    await seite.waitForFunction(() => window.__atlas.weggenommen().length === 2);
-    assert.equal(await seite.locator("#weg-zahl").textContent(), "2 ausgeblendet");
-    await seite.locator("#weg-zurueck").click();
-    await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
-    assert.deepEqual(await weggenommen(seite), ["femur-r"], "Zurück holt die letzte zurück");
-    await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("patella-r").visible);
-  }
+  await doppeltipp(seite, "tibia-r");
+  await seite.waitForFunction(() => window.__atlas.weggenommen().length === 2);
+  assert.equal(await seite.locator("#weg-zahl").textContent(), "2 ausgeblendet");
+  await seite.locator("#weg-zurueck").click();
+  await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
+  assert.deepEqual(await weggenommen(seite), ["femur-r"], "Zurück holt die letzte zurück");
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("tibia-r").visible);
   await seite.locator("#weg-alle").click();
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 0);
   await wegChip(seite).waitFor({ state: "hidden" });
@@ -273,10 +277,8 @@ test("7: Weggenommenes bleibt unabhängig von Isolierung; Ebene aus und an holt 
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
   await seite.waitForFunction(() => window.__atlas.viewer.ebenen.has("muskeln") && window.__atlas.ebenenAn().muskeln, null, { timeout: 30000 });
   await seite.waitForTimeout(800);
-  const id = "gluteus-maximus-r";
-  let p = await treffpunkt(seite, id);
-  assert.ok(p, "Gluteus maximus ist zu treffen");
-  await doppeltipp(seite, p);
+  const id = "rectus-femoris-r";
+  await doppeltipp(seite, id);
   await seite.waitForFunction((x) => window.__atlas.weggenommen().includes(x), id);
   await seite.waitForFunction((x) => !window.__atlas.viewer.objekte.get(x).visible, id, { timeout: 2000 });
   // Isolieren und Aufheben ändert nichts am Weggenommenen
@@ -292,7 +294,8 @@ test("7: Weggenommenes bleibt unabhängig von Isolierung; Ebene aus und an holt 
   await seite.waitForFunction((x) => !window.__atlas.weggenommen().includes(x), id);
   assert.equal(await seite.evaluate((x) => window.__atlas.viewer.objekte.get(x).visible, id), true);
   // Gezielt wählen holt ebenfalls zurück
-  await doppeltipp(seite, (p = await treffpunkt(seite, id)));
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  await doppeltipp(seite, id);
   await seite.waitForFunction((x) => window.__atlas.weggenommen().includes(x), id);
   await seite.evaluate((x) => window.__atlas.waehle(x), id);
   assert.ok(!(await weggenommen(seite)).includes(id), "Auswahl über Suche holt zurück");
@@ -301,8 +304,7 @@ test("7: Weggenommenes bleibt unabhängig von Isolierung; Ebene aus und an holt 
 test("7: nicht im Quiz; Quizstart holt alles zurück", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await seite.waitForTimeout(1500);
-  const p = await treffpunkt(seite, "femur-r");
-  await doppeltipp(seite, p);
+  await doppeltipp(seite, "femur-r");
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
   await seite.locator("#quiz-an").check();
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 0);
@@ -318,8 +320,7 @@ test("7: nicht im Quiz; Quizstart holt alles zurück", { timeout: 120_000 }, asy
 test("7: reduzierte Bewegung – sofort weg, ohne Animation", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
   await seite.waitForTimeout(1500);
-  const p = await treffpunkt(seite, "femur-r");
-  await doppeltipp(seite, p);
+  await doppeltipp(seite, "femur-r");
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("femur-r").visible), false, "sofort unsichtbar");
 });
@@ -331,11 +332,12 @@ test("7: Ausblenden dauert 280 ms mit Deckkraft und Schrumpfen", { timeout: 120_
     const v = window.__atlas.viewer;
     const netz = v.objekte.get("femur-r");
     const proben = [];
+    const norm = netz.matrix.elements[0];
     v.nimmWeg("femur-r");
     const start = performance.now();
     while (performance.now() - start < 420) {
       await new Promise((r) => requestAnimationFrame(r));
-      proben.push({ t: Math.round(performance.now() - start), deckkraft: netz.material.opacity, skala: netz.matrix.elements[0], sichtbar: netz.visible });
+      proben.push({ t: Math.round(performance.now() - start), deckkraft: netz.material.opacity, skala: netz.matrix.elements[0] / norm, sichtbar: netz.visible });
     }
     return proben;
   });

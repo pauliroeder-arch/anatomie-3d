@@ -189,7 +189,7 @@ class Viewer {
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
-  #letzterTipp = null; // {x, y, zeit, id} des letzten Tipps (id null: leere Fläche)
+  #letzterTipp = null; // {x, y, zeit, id, netz} des letzten Tipps (id null: leere Fläche; netz: Struktur darunter)
   #beiDoppeltipp = null;
   #weg = new Set(); // IDs der weggenommenen Strukturen in der Reihenfolge der Wegnahme (unabhängig von Isolierung und Ebenen)
   #wegAnim = new Map(); // Netz → {beginn, rein}: läuft gerade das Aus- oder Einblenden
@@ -988,7 +988,8 @@ class Viewer {
     const weg = Math.max(zeiger.weg, Math.hypot(ereignis.clientX - zeiger.x, ereignis.clientY - zeiger.y));
     if (weg >= TIPP_WEG || ereignis.timeStamp - zeiger.zeit >= TIPP_ZEIT) return;
     const marker = this.#markerBei(ereignis.clientX, ereignis.clientY);
-    const id = marker ?? this.strahl(ereignis.clientX, ereignis.clientY)[0]?.id ?? null;
+    const netz = this.strahl(ereignis.clientX, ereignis.clientY)[0]?.id ?? null; // die Struktur unter dem Finger (auch unter einem Marker)
+    const id = marker ?? netz;
     // Doppeltipp (zwei Tipps dicht beieinander): auf leere Fläche setzt er die Ansicht zurück, auf dieselbe Struktur nimmt
     // er sie weg (nur, wenn der Rückruf zustimmt; im Quiz nicht). Der erste Tipp wirkt wie bisher.
     const davor = this.#letzterTipp;
@@ -1001,11 +1002,11 @@ class Viewer {
       this.setzeAnsichtZurueck();
       return;
     }
-    if (doppelt && id !== null && marker === null && davor.id === id && this.#beiDoppeltipp?.(id)) {
+    if (doppelt && netz !== null && davor.netz === netz && this.#beiDoppeltipp?.(netz)) {
       this.#letzterTipp = null;
       return;
     }
-    this.#letzterTipp = { x: ereignis.clientX, y: ereignis.clientY, zeit: ereignis.timeStamp, id };
+    this.#letzterTipp = { x: ereignis.clientX, y: ereignis.clientY, zeit: ereignis.timeStamp, id, netz };
     this.#beiTipp?.(id);
   };
 

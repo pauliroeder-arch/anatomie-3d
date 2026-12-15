@@ -212,7 +212,8 @@ atlas.weggenommen = () => atlas.viewer?.weggenommen() ?? [];
 /** Doppeltipp auf eine Struktur: wegnehmen und die Karte schließen, falls sie zu ihr gehört. Nicht im Quiz. */
 function nimmWeg(id) {
   if (atlas.quiz?.an() || !atlas.viewer?.nimmWeg(id)) return false;
-  if (gewaehlt === id) atlas.waehle(null);
+  // Die Karte schließt, wenn sie zur Struktur gehört: sie selbst oder ein Knochenpunkt auf ihr.
+  if (gewaehlt && (gewaehlt === id || atlas.struktur(gewaehlt)?.knochen?.includes(id))) atlas.waehle(null);
   return true;
 }
 ui.verbindeEbenen({
