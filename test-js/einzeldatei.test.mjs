@@ -78,8 +78,16 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte und alle Modelle wie im
   }
   const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), daten);
+  const touren = JSON.parse(await readFile(new URL("../app/data/touren.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), touren, "Touren eingebettet");
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
   assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
+});
+
+test("Touren: nur mit Daten eingebettet, und `<` im Text bleibt geschützt", () => {
+  assert.ok(!baueSeite(TEILE).includes('id="daten-touren"'));
+  const seite = baueSeite({ ...TEILE, touren: { touren: [{ titel: "</script>" }] } });
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), { touren: [{ titel: "</script>" }] });
 });
 
 test("</body> im Code: Code bleibt unverändert, Inhalte und Modell landen am Ende der Seite", () => {
