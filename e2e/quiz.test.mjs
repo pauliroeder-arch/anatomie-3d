@@ -602,8 +602,13 @@ test("Ebene aus während der Runde: nächste Frage schaltet sie ein", { timeout:
     await warteFrage(seite);
     const frage = NACH_ID.get(await aktuelleId(seite));
     if (frage.typ === "muskel" && i > 0) {
+      // Die Ebene wird asynchron eingeschaltet (kann unter Last dauern): auf den Zustand warten statt ihn einmal zu lesen.
+      await seite
+        .waitForFunction(() => window.__atlas.ebenenAn().muskeln === true && document.getElementById("ebene-muskeln").checked, null, { timeout: 15_000 })
+        .catch(() => {});
       assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), true, "Muskelebene blieb aus");
       assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true, "Schalter Muskeln blieb aus");
+      await seite.waitForFunction(() => [...document.querySelectorAll("#karte label")].some((l) => l.textContent.includes("Ursprung")), null, { timeout: 15_000 });
       assert.deepEqual(await seite.locator("#karte label").allInnerTexts().then((l) => l.includes("Ursprung")), true);
       gesehen = true;
       break;
@@ -613,6 +618,8 @@ test("Ebene aus während der Runde: nächste Frage schaltet sie ein", { timeout:
     await seite.locator("#karte .quiz-ergebnis").first().waitFor();
     await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", false));
     await weiter(seite);
+    // Erst weitermachen, wenn die Ergebnisansicht der alten Frage weg ist (sonst liest der nächste Durchlauf noch die alte Frage).
+    await seite.waitForFunction(() => !document.querySelector("#karte .quiz-ergebnis"), null, { timeout: 15_000 });
   }
   assert.ok(gesehen, "keine Muskelfrage in 12 Fragen");
   sauber(geoeffnet);

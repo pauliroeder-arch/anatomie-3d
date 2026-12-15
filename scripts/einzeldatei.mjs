@@ -21,7 +21,7 @@ export const OPTIONALE_MODELLE = new Set(["organe"]);
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und Modelle kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. Jedes Modell wird gzip-gepackt (der Browser entpackt es erst, wenn er es
  *  braucht). Bricht ab, wenn etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, modelle }) {
+export function baueSeite({ html, code, daten, touren, modelle }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
   if (html.split("</body>").length !== 2) throw new Error("app/index.html: </body> genau einmal erwartet");
   for (const folge of ["</script", "<!--"]) {
@@ -39,6 +39,7 @@ export function baueSeite({ html, code, daten, modelle }) {
       "</body>",
       () =>
         `<script type="application/json" id="daten">${JSON.stringify(daten).replaceAll("<", "\\u003c")}</script>\n` +
+        (touren ? `<script type="application/json" id="daten-touren">${JSON.stringify(touren).replaceAll("<", "\\u003c")}</script>\n` : "") +
         eingebettet.join("") +
         "</body>",
     )
@@ -63,9 +64,10 @@ export function eigeneAdressen(html) {
 /** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map). */
 export async function baueEinzeldatei() {
   const namen = Object.keys(MODELLE);
-  const [html, daten, buendel, ...dateien] = await Promise.all([
+  const [html, daten, touren, buendel, ...dateien] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
       bundle: true,
@@ -84,7 +86,7 @@ export async function baueEinzeldatei() {
     ),
   ]);
   const modelle = Object.fromEntries(namen.flatMap((name, i) => (dateien[i] ? [[name, dateien[i]]] : [])));
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, modelle });
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, modelle });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;
