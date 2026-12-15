@@ -1,4 +1,5 @@
-// Erster Eindruck (Stufe 8b F): Poster-Silhouette und Ladelinie vor dem Modell, eine Überblendung, Ladering am Dock-Chip.
+// Erster Eindruck (Stufe 8b F): Lichtpunkt zeichnet die Silhouette, die Zeichnung ist die Ladeanzeige, dann Überblendung
+// ins Modell; Ladering am Dock-Chip bei später geladenen Ebenen.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -18,7 +19,7 @@ after(async () => {
 });
 
 async function oeffne(t, optionen) {
-  const geoeffnet = await oeffneApp(browser, server.url, optionen);
+  const geoeffnet = await oeffneApp(browser, server.url, { start: true, ...optionen });
   t.after(() => geoeffnet.kontext.close());
   return geoeffnet;
 }
@@ -28,60 +29,96 @@ const verzoegere = (muster, ms) => (seite) =>
     await new Promise((weiter) => setTimeout(weiter, ms));
     await route.continue();
   });
+const zustand = (seite) => seite.evaluate(() => document.documentElement.dataset.start);
+const warteZustand = (seite, soll, timeout = 30_000) =>
+  seite.waitForFunction((w) => document.documentElement.dataset.start === w, soll, { timeout });
 const stil = (seite, wahl, eigenschaft, pseudo = null) =>
   seite.evaluate(([w, e, p]) => getComputedStyle(document.querySelector(w), p)[e], [wahl, eigenschaft, pseudo]);
+const beobachteZeichnung = (s) =>
+  s.addInitScript(() => {
+    window.__stand = [];
+    const lies = () => {
+      const w = Number(document.documentElement.dataset.zeichnung);
+      if (w >= 0 && window.__stand.at(-1) !== w && document.documentElement.dataset.zeichnung) window.__stand.push(w);
+    };
+    new MutationObserver(lies).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-zeichnung"] });
+  });
 
-test("Silhouette und Ladelinie stehen vor dem Modell und sind danach weg", { timeout: 90_000 }, async (t) => {
-  const { seite, konsolenfehler } = await oeffne(t, { vorher: verzoegere(`**/${MODELLE.knochen}`, 1500) });
+test("Lichtpunkt zeichnet, die Zeichnung wächst mit dem Ladestand und bleibt monoton", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, {
+    vorher: async (s) => {
+      await beobachteZeichnung(s);
+      await verzoegere(`**/${MODELLE.knochen}`, 2500)(s);
+    },
+  });
   await seite.locator("#poster .poster-bild").waitFor({ state: "visible", timeout: 900 });
-  assert.equal(await seite.locator("#ladelinie").isVisible(), true);
-  assert.equal(await seite.locator("#lage").isVisible(), true);
-  assert.equal(await seite.evaluate(() => document.documentElement.dataset.start), "laedt");
-  // Silhouette: nur Eis mit 35 % Linienstärke-Deckkraft, atmet über die Deckkraft (2,4 s)
-  assert.equal(await stil(seite, ".poster-bild", "animationName"), "atmen");
-  assert.equal(await stil(seite, ".poster-bild", "animationDuration"), "2.4s");
-  assert.equal(await stil(seite, ".poster-bild", "strokeOpacity"), "0.35");
+  assert.equal(await zustand(seite), "zeichnet");
+  assert.equal(await seite.locator("#poster-punkt").evaluate((e) => e.classList.contains("an")), true);
+  // nach 1,2 s Mindestdauer wartet die Zeichnung auf das Laden: weit unter 100 %
+  await seite.waitForTimeout(1600);
+  const mitten = Number(await seite.evaluate(() => document.documentElement.dataset.zeichnung));
+  assert.ok(mitten > 0.05 && mitten < 0.99, `Zeichnung bei ${mitten} statt zwischen Anfang und Ende, solange das Modell lädt`);
   await bereit(seite);
-  assert.equal(await seite.evaluate(() => document.documentElement.dataset.start), "fertig");
+  const stand = await seite.evaluate(() => window.__stand);
+  assert.ok(stand.length > 5, `zu wenige Zeichenschritte: ${stand.length}`);
+  assert.deepEqual(stand, [...stand].sort((a, b) => a - b), "Zeichnung geht zurück");
+  assert.equal(stand.at(-1), 1);
+  assert.equal(await zustand(seite), "fertig");
   assert.equal(await seite.locator("#poster").isVisible(), false);
-  assert.equal(await seite.locator("#ladelinie").isVisible(), false);
   assert.equal(await stil(seite, ".ansicht canvas", "opacity"), "1");
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Ladelinie zeigt den echten Fortschritt", { timeout: 90_000 }, async (t) => {
+test("Zeichnung dauert mindestens 1,2 s und höchstens 1,8 s plus Rest nach dem Laden", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
-    vorher: async (s) => {
-      await s.addInitScript(() => {
-        window.__anteile = [];
+    vorher: (s) =>
+      s.addInitScript(() => {
         new MutationObserver(() => {
-          const wert = document.getElementById("ladelinie")?.style.getPropertyValue("--p");
-          if (wert && window.__anteile.at(-1) !== wert) window.__anteile.push(wert);
-        }).observe(document, { subtree: true, attributes: true, attributeFilter: ["style"] });
-      });
-      await verzoegere(`**/${MODELLE.knochen}`, 800)(s);
-    },
+          const w = document.documentElement.dataset;
+          window.__zeiten ??= {};
+          if (w.zeichnung && !("anfang" in window.__zeiten)) window.__zeiten.anfang = performance.now();
+          if (w.start === "ein" && !("ein" in window.__zeiten)) window.__zeiten.ein = performance.now();
+        }).observe(document, { attributes: true, subtree: true });
+      }),
   });
   await bereit(seite);
-  const anteile = (await seite.evaluate(() => window.__anteile)).map(Number);
-  assert.ok(anteile.length > 0 && anteile.at(-1) === 1, `Fortschritt ${JSON.stringify(anteile)} endet nicht bei 1`);
-  assert.deepEqual(anteile, [...anteile].sort((a, b) => a - b), "Fortschritt geht zurück");
+  const { anfang, ein } = await seite.evaluate(() => window.__zeiten);
+  const dauer = ein - anfang;
+  assert.ok(dauer >= 1200, `Zeichnung nach ${dauer} ms schon fertig`);
+  assert.ok(dauer < 3500, `Zeichnung dauert ${dauer} ms`);
 });
 
-test("Übergang: Modell wird erst mit dem Heranfahren sichtbar, Dock und Suche folgen gestaffelt", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t, { vorher: verzoegere(`**/${MODELLE.knochen}`, 600) });
-  await seite.waitForFunction(() => document.documentElement.dataset.start === "ein", null, { timeout: 30_000 });
+test("Ein Tipp überspringt die Zeichnung sofort", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { start: { min: 20_000 } });
+  await seite.waitForFunction(() => Boolean(window.__atlas?.viewer), null, { timeout: 30_000 });
+  assert.equal(await zustand(seite), "zeichnet");
+  await seite.mouse.click(300, 300);
+  await warteZustand(seite, "ein", 3000);
+  await bereit(seite);
+});
+
+test("Übergang: Heranfahren, Dock und Suche folgen gestaffelt", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await warteZustand(seite, "ein");
   assert.equal(await stil(seite, ".ansicht canvas", "animationName"), "licht, ort-heranfahren");
   assert.equal(await stil(seite, ".ansicht canvas", "animationDuration"), "0.4s, 0.7s");
   const suche = await stil(seite, ".suche", "animationDelay");
   const dock = await stil(seite, ".ebenen", "animationDelay");
   assert.equal(Math.round((parseFloat(dock) - parseFloat(suche)) * 1000), 60);
   await bereit(seite);
-  assert.equal(await seite.evaluate(() => document.documentElement.dataset.start), "fertig");
+  assert.equal(await zustand(seite), "fertig");
+});
+
+test("Ladelinie gibt es nicht mehr, der Text in #lage bleibt", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { vorher: verzoegere(`**/${MODELLE.knochen}`, 600) });
+  assert.equal(await seite.locator("#ladelinie").count(), 0);
+  assert.equal(await seite.locator("#lage").getAttribute("role"), "status");
+  await seite.locator("#lage").filter({ hasText: "Modell wird geladen" }).waitFor({ state: "visible", timeout: 900 });
+  await bereit(seite);
 });
 
 test("Ebene wird geladen: Dock-Chip zeigt den Ladering, danach nicht mehr", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t, { vorher: verzoegere(`**/${MODELLE.muskeln}`, 1500) });
+  const { seite } = await oeffne(t, { start: false, vorher: verzoegere(`**/${MODELLE.muskeln}`, 1500) });
   await bereit(seite);
   const chip = '.dock-item[data-ebene="muskeln"]';
   assert.equal(await stil(seite, chip, "animationName", "::before"), "none");
@@ -95,13 +132,15 @@ test("Ebene wird geladen: Dock-Chip zeigt den Ladering, danach nicht mehr", { ti
   assert.equal(await stil(seite, chip, "animationName", "::before"), "none");
 });
 
-test("prefers-reduced-motion: keine Animation, Poster sofort weg", { timeout: 90_000 }, async (t) => {
+test("prefers-reduced-motion: statische Silhouette ohne Zeichnung und Animation", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" }, vorher: verzoegere(`**/${MODELLE.knochen}`, 1200) });
   await seite.locator("#poster .poster-bild").waitFor({ state: "visible", timeout: 900 });
+  assert.equal(await zustand(seite), "laedt");
   assert.equal(await stil(seite, ".poster-bild", "animationName"), "none");
-  assert.equal(await stil(seite, ".ladelinie", "transitionDuration"), "0s");
+  assert.equal(await seite.locator("#poster-punkt").evaluate((e) => e.classList.contains("an")), false);
+  assert.equal(await seite.evaluate(() => document.documentElement.dataset.zeichnung ?? null), null);
   await bereit(seite);
-  assert.equal(await seite.evaluate(() => document.documentElement.dataset.start), "fertig");
+  assert.equal(await zustand(seite), "fertig");
   assert.equal(await seite.locator("#poster").isVisible(), false);
   assert.equal(await stil(seite, ".ansicht canvas", "animationName"), "none");
   assert.equal(await stil(seite, ".ansicht canvas", "opacity"), "1");
@@ -114,5 +153,5 @@ test("Modell fehlt: Silhouette verschwindet, Fehlerzustand bleibt", { timeout: 9
   await bereit(seite);
   assert.equal(await seite.locator("#poster").isVisible(), false);
   assert.ok(await seite.getByText("Das Modell konnte nicht geladen werden.").isVisible());
-  assert.equal(await seite.evaluate(() => document.documentElement.dataset.start), "fertig");
+  assert.equal(await zustand(seite), "fertig");
 });
