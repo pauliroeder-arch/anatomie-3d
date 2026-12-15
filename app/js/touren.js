@@ -139,6 +139,7 @@ export function erstelleTouren({ atlas, dokument, touren = [] }) {
     const tour = liste.find((eintrag) => eintrag.id === id);
     if (!tour || atlas.quiz?.an()) return false;
     clearTimeout(abschluss);
+    atlas.viewer?.holeAlleZurueck?.(); // eine weggenommene Struktur wäre im Schritt unsichtbar
     lauf = { tour, i: 0 };
     // Der Fokus bliebe sonst im Suchfeld, und die Pfeiltasten gingen ins Feld.
     if (dokument.activeElement?.tagName === "INPUT") dokument.activeElement.blur();

@@ -56,7 +56,7 @@ test("Karte eines Punkts: Titel Latein, Deutsch darunter, höchstens 3 Kernzeile
   assert.deepEqual(karte.kern[0], [{ text: "U:", fett: true }, { text: " Quadriceps: Vastus lateralis", fett: false }]);
   assert.ok(!karte.kern.flat().some((teil) => teil.text.includes("Knochen")), "Knochen-Zeile ist ein Link, keine Kernzeile");
   assert.deepEqual(karte.listen[0], {
-    titel: "Knochen", offen: true, eintraege: [{ id: "femur-r", text: "Femur", deutsch: "Oberschenkelknochen" }],
+    titel: "Knochen", offen: true, eintraege: [{ id: "femur-r", text: "Femur", deutsch: "Oberschenkelknochen", typ: "knochen" }],
   });
   assert.equal(karte.hinweis, "");
   assert.equal(karte.fehlerZeile, "Fehler bei trochanter-major: ");
@@ -89,8 +89,8 @@ test("Liste „Knochenpunkte“ enthält nur IDs, die in nachId vorkommen, Latei
     {
       titel: "Knochenpunkte", offen: false,
       eintraege: [
-        { id: "trochanter-major", text: "Trochanter major", deutsch: "Großer Rollhügel" },
-        { id: "linea-aspera", text: "Linea aspera", deutsch: "" },
+        { id: "trochanter-major", text: "Trochanter major", deutsch: "Großer Rollhügel", typ: "punkt" },
+        { id: "linea-aspera", text: "Linea aspera", deutsch: "", typ: "punkt" },
       ],
     },
   ]);
@@ -118,12 +118,12 @@ test("Listeneinträge mit Seite bei gleichem Namen", () => {
   const wirbel = { ...L3, listen: [{ titel: "Knochenpunkte", ids: [r.id, l.id] }] };
   const nachId = new Map([wirbel, r, l].map((struktur) => [struktur.id, struktur]));
   assert.deepEqual(karteModell(wirbel, nachId).listen[0].eintraege, [
-    { id: r.id, text: r.latein, deutsch: "rechts" },
-    { id: l.id, text: l.latein, deutsch: "links" },
+    { id: r.id, text: r.latein, deutsch: "rechts", typ: r.typ },
+    { id: l.id, text: l.latein, deutsch: "links", typ: l.typ },
   ]);
   assert.equal(karteModell(l, nachId).untertitel, "links");
   // Ein Name nur einmal in der Liste: ohne Seite.
-  assert.deepEqual(karteModell(l, nachId).listen[0].eintraege, [{ id: "vertebra-l3", text: "Vertebra lumbalis III", deutsch: "3. Lendenwirbel" }]);
+  assert.deepEqual(karteModell(l, nachId).listen[0].eintraege, [{ id: "vertebra-l3", text: "Vertebra lumbalis III", deutsch: "3. Lendenwirbel", typ: "knochen" }]);
 });
 
 // Muskeln mit den echten Daten aus der Pipeline: die Karte liest die Zeilen der Zusammenfassung.
@@ -167,7 +167,7 @@ test("Karte der Achillessehne links: „Ansatz von“, Liste mit den Muskeln der
   assert.deepEqual(karte.kern[0][0], { text: "Ansatz von:", fett: true });
   assert.deepEqual(karte.listen, [{
     titel: "Muskeln", offen: false,
-    eintraege: [{ id: "gastrocnemius-l", text: "M. gastrocnemius", deutsch: "" }, { id: "soleus-l", text: "M. soleus", deutsch: "" }],
+    eintraege: [{ id: "gastrocnemius-l", text: "M. gastrocnemius", deutsch: "", typ: "muskel" }, { id: "soleus-l", text: "M. soleus", deutsch: "", typ: "muskel" }],
   }]);
 });
 

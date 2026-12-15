@@ -515,6 +515,7 @@ test("Tippziel umleiten", { timeout: 90_000 }, async (t) => {
   assert.equal(await seite.evaluate(() => window.__getippt), "femur-r");
   assert.equal(await auswahl(seite), null);
   await seite.evaluate(() => window.__atlas.setzeTippZiel(null));
+  await seite.waitForTimeout(450); // zwei schnelle Tipps auf dieselbe Struktur wären ein Doppeltipp (wegnehmen)
   await seite.mouse.click(p.x, p.y);
   assert.equal(await auswahl(seite), "femur-r");
 });

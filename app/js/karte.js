@@ -20,7 +20,7 @@ const mitSeite = (deutsch, seite) => [deutsch, seite].filter(Boolean).join(", ")
 export function karteModell(struktur, nachId) {
   const eintrag = (id) => {
     const ziel = nachId.get(id);
-    return ziel ? { id, text: ziel.latein, deutsch: ziel.deutsch ?? "" } : null;
+    return ziel ? { id, text: ziel.latein, deutsch: ziel.deutsch ?? "", typ: ziel.typ } : null;
   };
   const eintraegeMitSeite = (eintraege) =>
     eintraege.map((e) =>
@@ -64,16 +64,28 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   };
   const zeile = (teile, tag = "li") => {
     const knoten = neu(tag);
-    for (const teil of teile) knoten.append(teil.fett ? neu("strong", "", teil.text) : dokument.createTextNode(teil.text));
+    // Einbuchstabige Marke („U:“, „A:“, „I:“): hängend in fester Spalte, der Rest als ein Block daneben.
+    const kurz = tag === "li" && teile[0]?.fett && /^\p{L}:$/u.test(teile[0].text.trim());
+    const ziel = kurz ? neu("span") : knoten;
+    for (const [i, teil] of teile.entries()) {
+      const inhalt = teil.fett ? neu("strong", "", teil.text) : dokument.createTextNode(teil.text);
+      if (kurz && i === 0) knoten.append(inhalt);
+      else ziel.append(inhalt);
+    }
+    if (kurz) {
+      knoten.classList.add("marke-kurz");
+      knoten.append(ziel);
+    }
     return knoten;
   };
   const liste = ({ titel, eintraege, offen }) => {
     const block = neu("section", offen ? "liste offen" : "liste");
     block.append(neu("h3", "", titel));
     const ul = neu("ul");
-    for (const { id, text, deutsch } of eintraege) {
+    for (const { id, text, deutsch, typ } of eintraege) {
       const knopf = neu("button", "eintrag");
       knopf.type = "button";
+      if (typ) knopf.dataset.typ = typ; // Punkt in der Gewebefarbe (CSS)
       const latein = neu("strong", "", text);
       latein.lang = "la";
       knopf.append(latein);

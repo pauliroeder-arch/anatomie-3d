@@ -158,7 +158,9 @@ const OBERGRENZE_SCHLUESSEL = "atlas-pixel-obergrenze";
 const MARKER_PX = 12; // Durchmesser eines Markers in CSS-Pixeln
 const TIPP_WEG = 8; // px: mehr Bewegung ist Drehen, kein Tipp
 const TIPP_ZEIT = 500; // ms
-const DOPPEL_ZEIT = 300; // ms: zweiter Tipp auf leere Fläche setzt die Ansicht zurück
+const DOPPEL_ZEIT = 300; // ms: zweiter Tipp auf leere Fläche setzt die Ansicht zurück, auf dieselbe Struktur nimmt sie weg
+const WEG_MS = 280; // ms: Feder-Ausblenden einer weggenommenen Struktur (Deckkraft und leichtes Schrumpfen)
+const WEG_SCHRUMPF = 0.06; // so viel kleiner ist eine Struktur am Ende des Ausblendens
 const DOPPEL_WEG = 24; // px: so weit dürfen die beiden Tipps auseinanderliegen (Finger treffen nicht auf 8 px genau)
 const MARKER_FANG = 22; // px um einen Marker, die noch als Tipp auf ihn zählen
 const MARKER_TIEFE = 0.006; // m: so weit darf der erste Strahltreffer vor einem Marker liegen
@@ -187,7 +189,11 @@ class Viewer {
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
-  #letzterLeerTipp = null; // {x, y, zeit} des letzten Tipps ohne Treffer
+  #letzterTipp = null; // {x, y, zeit, id, netz} des letzten Tipps (id null: leere Fläche; netz: Struktur darunter)
+  #beiDoppeltipp = null;
+  #weg = new Set(); // IDs der weggenommenen Strukturen in der Reihenfolge der Wegnahme (unabhängig von Isolierung und Ebenen)
+  #wegAnim = new Map(); // Netz → {beginn, rein}: läuft gerade das Aus- oder Einblenden
+  #beiWeg = null;
   #zeiger = new Map();
   #strahl = new THREE.Raycaster();
   #schwerpunkte = new Map();
@@ -495,13 +501,142 @@ class Viewer {
       this.#ausSchleife = false;
       const weiter = this.#flug ? this.#flugSchritt(jetzt) : this.steuerung.update();
       if (weiter && (this.#flug || this.#kameraBewegt())) this.#bewegt(jetzt, ausSchleife);
+      const blendet = this.#wegSchritt(jetzt);
       this.renderer.render(this.szene, this.kamera);
       this.#setzeSchild();
+      if (blendet && !weiter) this.zeichneBald();
       if (weiter) {
         this.zeichneBald();
         this.#ausSchleife = true;
       }
     });
+  }
+
+  /** Rückruf bei einem Doppeltipp auf eine Struktur: `rueckruf(id)` gibt true zurück, wenn er sie wegnimmt
+   *  (sonst zählt der zweite Tipp als gewöhnlicher Tipp). */
+  beiDoppeltipp(rueckruf) {
+    this.#beiDoppeltipp = rueckruf;
+  }
+
+  /** Rückruf, wenn sich die Liste der weggenommenen Strukturen ändert: `rueckruf(ids)`. */
+  beiWeggenommen(rueckruf) {
+    this.#beiWeg = rueckruf;
+  }
+
+  /** IDs der weggenommenen Strukturen, die zuletzt weggenommene zuletzt. */
+  weggenommen() {
+    return [...this.#weg];
+  }
+
+  istWeg(id) {
+    return this.#weg.has(id);
+  }
+
+  /** Nimmt eine Struktur weg: sie blendet mit Feder aus und ist nicht mehr zu sehen oder anzutippen, unabhängig von
+   *  Isolierung und Ebenen-Schaltern. false, wenn es sie nicht gibt oder sie schon weg ist. */
+  nimmWeg(id) {
+    const netze = this.#netzeVon(id);
+    if (!netze.length || this.#weg.has(id)) return false;
+    this.#weg.add(id);
+    for (const netz of netze) this.#blende(netz, false);
+    this.#meldeWeg();
+    return true;
+  }
+
+  /** Holt eine weggenommene Struktur zurück (mit Einblenden, soweit Isolierung und Ebene sie zeigen). */
+  holeZurueck(id) {
+    if (!this.#weg.delete(id)) return false;
+    for (const netz of this.#netzeVon(id)) this.#blende(netz, true);
+    this.#meldeWeg();
+    return true;
+  }
+
+  /** Holt alle weggenommenen Strukturen zurück. */
+  holeAlleZurueck() {
+    const ids = [...this.#weg];
+    this.#weg.clear();
+    for (const id of ids) for (const netz of this.#netzeVon(id)) this.#blende(netz, true);
+    if (ids.length) this.#meldeWeg();
+    return ids.length > 0;
+  }
+
+  /** Eine Ebene wird eingeschaltet: ihre weggenommenen Strukturen kommen wieder (Ebene aus/an holt sie zurück). */
+  #holeEbeneZurueck(name) {
+    const ids = [...this.#weg].filter((id) => this.#netzeVon(id).some((netz) => netz.userData.ebene === name));
+    for (const id of ids) {
+      this.#weg.delete(id);
+      for (const netz of this.#netzeVon(id)) this.#blende(netz, true, { sofort: true });
+    }
+    if (ids.length) this.#meldeWeg();
+  }
+
+  #meldeWeg() {
+    this.#beiWeg?.(this.weggenommen());
+    this.zeichneBald();
+  }
+
+  #netzeVon(id) {
+    return [...this.objekte.values()].filter((netz) => netz.userData.id === id);
+  }
+
+  /** Startet das Ausblenden (rein = false) oder Einblenden eines Netzes; ohne Bewegung (reduzierte Bewegung, `sofort`) gleich fertig. */
+  #blende(netz, rein, { sofort = false } = {}) {
+    const sichtbar = !this.#isoliert || this.#isoliert.includes(netz.userData.knoten);
+    if (rein && !sichtbar) return this.#beendeBlende(netz, false);
+    if (sofort || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return this.#beendeBlende(netz, rein);
+    const lauf = this.#wegAnim.get(netz);
+    const von = netz.userData.fade ?? 1;
+    netz.visible = true;
+    // Mitten im Blenden umkehren: von der jetzigen Deckkraft aus weiter (die Zeit wird entsprechend verkürzt).
+    if (!lauf && rein) netz.userData.fade = 0;
+    const beginn = performance.now() - (lauf ? (rein ? von : 1 - von) * WEG_MS : 0);
+    if (!netz.userData.matrixOrig) {
+      netz.updateMatrix();
+      netz.userData.matrixOrig = netz.matrix.clone();
+      netz.matrixAutoUpdate = false;
+    }
+    this.#wegAnim.set(netz, { beginn, rein });
+    this.zeichneBald();
+  }
+
+  /** Blenden gleich fertig: Matrix und Deckkraft zurück, Sichtbarkeit nach Stand der Wegnahme. */
+  #beendeBlende(netz, sichtbar) {
+    this.#wegAnim.delete(netz);
+    if (netz.userData.matrixOrig) {
+      netz.matrix.copy(netz.userData.matrixOrig);
+      netz.matrixAutoUpdate = true;
+      netz.matrixWorldNeedsUpdate = true;
+      delete netz.userData.matrixOrig;
+    }
+    netz.userData.fade = 1;
+    netz.visible = sichtbar && !this.#weg.has(netz.userData.id);
+    this.#materialien();
+  }
+
+  /** Ein Schritt des Aus- und Einblendens aller laufenden Netze; true, solange noch etwas läuft. */
+  #wegSchritt(jetzt) {
+    if (!this.#wegAnim.size) return false;
+    for (const [netz, lauf] of [...this.#wegAnim]) {
+      const t = Math.min(1, Math.max(0, (jetzt - lauf.beginn) / WEG_MS));
+      const e = 1 - (1 - t) ** 3; // sanft auslaufend
+      const f = lauf.rein ? e : 1 - e;
+      if (t >= 1) {
+        this.#beendeBlende(netz, lauf.rein);
+        continue;
+      }
+      netz.userData.fade = f;
+      const kugel = (netz.geometry.boundingSphere ??= (netz.geometry.computeBoundingSphere(), netz.geometry.boundingSphere));
+      const s = 1 - WEG_SCHRUMPF * (1 - f);
+      const mitte = kugel.center;
+      netz.matrix
+        .copy(netz.userData.matrixOrig)
+        .multiply(new THREE.Matrix4().makeTranslation(mitte.x, mitte.y, mitte.z))
+        .multiply(new THREE.Matrix4().makeScale(s, s, s))
+        .multiply(new THREE.Matrix4().makeTranslation(-mitte.x, -mitte.y, -mitte.z));
+      netz.matrixWorldNeedsUpdate = true;
+    }
+    this.#materialien();
+    return this.#wegAnim.size > 0;
   }
 
   /** Rückruf für einen Tipp: ID eines Markers oder Knochens, sonst null (Hintergrund). */
@@ -664,7 +799,7 @@ class Viewer {
     if (bekannt && !bekannt.length) return false;
     // Die ganze Wunschliste merken: Ebenen, die erst später laden (Muskeln eines Nervs), gehören dann dazu.
     this.#isoliert = ids ? [...ids] : null;
-    for (const [id, netz] of this.objekte) netz.visible = !bekannt || bekannt.includes(id);
+    for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
     this.zeichneBald();
     return true;
@@ -688,6 +823,7 @@ class Viewer {
     const gruppe = this.ebenen.get(name);
     if (!gruppe) return false;
     gruppe.visible = Boolean(an);
+    if (an) this.#holeEbeneZurueck(name);
     if (name === "knochen" && this.markerPunkte) this.markerPunkte.visible = gruppe.visible;
     if (name === "knochen") this.schatten.visible = gruppe.visible;
     this.#setzeDurchschein();
@@ -808,17 +944,18 @@ class Viewer {
       const material = netz.material;
       const blass = eigen ? (this.#schwach.has(id) ? SCHWACH : 0) : 1;
       material.userData.uniforms.uBlass.value = blass;
-      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft;
+      const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
+      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
       if (material.transparent !== material.opacity < 1) {
         material.transparent = material.opacity < 1;
         material.needsUpdate = true;
       }
-      material.depthWrite = !geist && deckkraft >= 1;
+      material.depthWrite = !geist && deckkraft >= 1 && fade >= 1;
       netz.userData.geist = geist;
       const schein = netz.userData.durchschein?.material;
       if (schein) {
         schein.userData.uniforms.uBlass.value = blass;
-        schein.opacity = DURCHSCHEIN * (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft;
+        schein.opacity = DURCHSCHEIN * (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
       }
     }
     this.zeichneBald();
@@ -850,19 +987,26 @@ class Viewer {
     if (!zeiger || zeiger.mehrere) return;
     const weg = Math.max(zeiger.weg, Math.hypot(ereignis.clientX - zeiger.x, ereignis.clientY - zeiger.y));
     if (weg >= TIPP_WEG || ereignis.timeStamp - zeiger.zeit >= TIPP_ZEIT) return;
-    const id = this.#markerBei(ereignis.clientX, ereignis.clientY) ?? this.strahl(ereignis.clientX, ereignis.clientY)[0]?.id ?? null;
-    if (id === null) {
-      // Doppeltipp auf leere Fläche: Ansicht zurücksetzen. Der erste Tipp wirkt wie bisher.
-      const davor = this.#letzterLeerTipp;
-      if (davor && ereignis.timeStamp - davor.zeit < DOPPEL_ZEIT && Math.hypot(ereignis.clientX - davor.x, ereignis.clientY - davor.y) < DOPPEL_WEG) {
-        this.#letzterLeerTipp = null;
-        this.setzeAnsichtZurueck();
-        return;
-      }
-      this.#letzterLeerTipp = { x: ereignis.clientX, y: ereignis.clientY, zeit: ereignis.timeStamp };
-    } else {
-      this.#letzterLeerTipp = null;
+    const marker = this.#markerBei(ereignis.clientX, ereignis.clientY);
+    const netz = this.strahl(ereignis.clientX, ereignis.clientY)[0]?.id ?? null; // die Struktur unter dem Finger (auch unter einem Marker)
+    const id = marker ?? netz;
+    // Doppeltipp (zwei Tipps dicht beieinander): auf leere Fläche setzt er die Ansicht zurück, auf dieselbe Struktur nimmt
+    // er sie weg (nur, wenn der Rückruf zustimmt; im Quiz nicht). Der erste Tipp wirkt wie bisher.
+    const davor = this.#letzterTipp;
+    const doppelt =
+      davor &&
+      ereignis.timeStamp - davor.zeit < DOPPEL_ZEIT &&
+      Math.hypot(ereignis.clientX - davor.x, ereignis.clientY - davor.y) < DOPPEL_WEG;
+    if (doppelt && id === null && davor.id === null) {
+      this.#letzterTipp = null;
+      this.setzeAnsichtZurueck();
+      return;
     }
+    if (doppelt && netz !== null && davor.netz === netz && this.#beiDoppeltipp?.(netz)) {
+      this.#letzterTipp = null;
+      return;
+    }
+    this.#letzterTipp = { x: ereignis.clientX, y: ereignis.clientY, zeit: ereignis.timeStamp, id, netz };
     this.#beiTipp?.(id);
   };
 
@@ -897,7 +1041,7 @@ class Viewer {
   #sichtbareNetze({ geister = true } = {}) {
     const deckend = (netz) => !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1;
     return [...this.objekte.values()].filter(
-      (netz) => netz.visible && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
+      (netz) => netz.visible && !this.#weg.has(netz.userData.id) && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
     );
   }
 

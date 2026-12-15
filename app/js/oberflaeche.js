@@ -391,6 +391,27 @@ export function baueOberflaeche(dokument) {
         zurueckChip.__aus = setTimeout(() => (zurueckChip.hidden = true), 340);
       }
     },
+    /** zurueck() holt die zuletzt weggenommene Struktur, alle() alle zurück (Knöpfe im Chip „N ausgeblendet“). */
+    verbindeWeg({ zurueck: letzte, alle }) {
+      element("weg-zurueck").addEventListener("click", () => letzte());
+      element("weg-alle").addEventListener("click", () => alle());
+    },
+    /** Chip „N ausgeblendet“ mit der Anzahl der weggenommenen Strukturen; 0 verbirgt ihn (mit Feder-Ausblenden). */
+    zeigeWeg(anzahl) {
+      const chip = element("weg-chip");
+      clearTimeout(chip.__aus);
+      if (anzahl > 0) {
+        element("weg-zahl").textContent = `${anzahl} ausgeblendet`;
+        if (chip.hidden) {
+          chip.hidden = false;
+          void chip.offsetWidth; // Ausgangszustand festhalten, damit der Übergang läuft
+        }
+        chip.classList.add("da");
+      } else if (!chip.hidden) {
+        chip.classList.remove("da");
+        chip.__aus = setTimeout(() => (chip.hidden = true), 340);
+      }
+    },
     /** Leiste „Isoliert“ zeigen oder verbergen; der Kartenknopf heißt dann „Alles zeigen“ bzw. „Isolieren“. */
     setzeIsoliert(an) {
       isoliertLeiste.hidden = !an;
@@ -445,6 +466,8 @@ export function baueOberflaeche(dokument) {
   };
 }
 
+const LEER_TEXT = "Keine Struktur gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.";
+
 /** Suchfeld als Combobox: Vorschläge beim Tippen, Pfeiltasten, Enter wählt, Escape schließt. */
 function baueSuchfeld(dokument, feld, liste) {
   let finde = () => [];
@@ -471,7 +494,19 @@ function baueSuchfeld(dokument, feld, liste) {
   const aktualisiere = () => {
     treffer = finde(feld.value);
     aktiv = -1;
-    if (!treffer.length) return schliesse();
+    if (!treffer.length) {
+      schliesse();
+      // Ab zwei Zeichen ohne Treffer sagt die Liste, was zu tun ist, statt leer zu bleiben.
+      if (feld.value.trim().length >= 2) {
+        const leer = dokument.createElement("li");
+        leer.className = "leer";
+        leer.setAttribute("role", "presentation");
+        leer.textContent = LEER_TEXT;
+        liste.replaceChildren(leer);
+        liste.hidden = false;
+      }
+      return;
+    }
     // Treffer mit `gruppe` (etwa „Gemerkt“ in der leeren Suche) stehen unter einer Überschrift.
     const knoten = [];
     treffer.forEach((eintrag, i) => {
