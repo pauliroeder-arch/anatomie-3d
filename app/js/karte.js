@@ -52,8 +52,9 @@ export function karteModell(struktur, nachId) {
 }
 
 /** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen().
+ *  Mit `merken` ({ an, beiUmschalten() → neuer Stand }) steht neben „Schließen“ der Stern „Merken“.
  *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
-export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false }) {
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken }) {
   const dokument = element.ownerDocument;
   const neu = (tag, klasse, text) => {
     const knoten = dokument.createElement(tag);
@@ -102,7 +103,9 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   schliessen.setAttribute("aria-label", "Karte schließen");
   schliessen.append(kreuz(dokument));
   schliessen.addEventListener("click", () => beiSchliessen());
-  kopf.append(titel, schliessen);
+  kopf.append(titel);
+  if (merken) kopf.append(sternKnopf(dokument, merken));
+  kopf.append(schliessen);
   if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
   if (beiIsolieren) {
     const isolieren = neu("button", "isolieren-knopf", isoliert ? "Alles zeigen" : "Isolieren");
@@ -192,4 +195,38 @@ function kreuz(dokument) {
   linie.setAttribute("stroke-linecap", "round");
   symbol.append(linie);
   return symbol;
+}
+
+const SVG = "http://www.w3.org/2000/svg";
+
+/** Stern „Merken“: Linienzeichnung, gefüllt in Eis, wenn gemerkt (kleines Ploppen beim Merken). */
+function sternKnopf(dokument, { an, beiUmschalten }) {
+  const knopf = dokument.createElement("button");
+  knopf.type = "button";
+  knopf.className = "merken-knopf";
+  const setze = (gemerkt) => {
+    knopf.setAttribute("aria-pressed", String(gemerkt));
+    knopf.setAttribute("aria-label", gemerkt ? "Nicht mehr merken" : "Merken");
+  };
+  setze(an);
+  const symbol = dokument.createElementNS(SVG, "svg");
+  symbol.setAttribute("viewBox", "0 0 20 20");
+  symbol.setAttribute("width", "22");
+  symbol.setAttribute("height", "22");
+  symbol.setAttribute("aria-hidden", "true");
+  const form = dokument.createElementNS(SVG, "path");
+  form.setAttribute("d", "M10 2.6l2.2 4.8 5.2.6-3.9 3.5 1.1 5.2L10 14.1l-4.6 2.6 1.1-5.2L2.6 8l5.2-.6z");
+  form.setAttribute("stroke-linejoin", "round");
+  symbol.append(form);
+  knopf.append(symbol);
+  knopf.addEventListener("click", () => {
+    const gemerkt = beiUmschalten();
+    setze(gemerkt);
+    knopf.classList.remove("ploppt");
+    if (gemerkt) {
+      void knopf.offsetWidth;
+      knopf.classList.add("ploppt");
+    }
+  });
+  return knopf;
 }
