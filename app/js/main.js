@@ -9,11 +9,13 @@ import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleOrientierung } from "./orientierung.js";
+import { erstelleStart } from "./start.js";
 import { erstelleVerlauf } from "./verlauf.js";
 import { erstelleMerken } from "./merken.js";
 import { erstelleTastatur } from "./tastatur.js";
 
 const ui = baueOberflaeche(document);
+const start = erstelleStart(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
 const atlas = { viewer: null, daten: null };
 const orientierung = erstelleOrientierung({ atlas });
@@ -213,7 +215,7 @@ const zustand = new Promise((weiter) => {
   else weiter(hot?.data ?? {});
 });
 
-atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand]).then(([, , daten]) => {
+atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet]).then(([, , daten]) => {
   stelleWiederHer(daten);
   return atlas;
 });
@@ -328,8 +330,14 @@ async function ladeAnsicht() {
     const { erstelleViewer } = await import("./viewer.js");
     atlas.viewer = await erstelleViewer(ui.ansicht, {
       modell: (await eingebettetesModell(document, "knochen")) ?? MODELLE.knochen,
-      beiFortschritt: ui.zeigeFortschritt,
-      beiFehler: ui.zeigeFehler,
+      beiFortschritt: (geladen, gesamt) => {
+        ui.zeigeFortschritt(geladen, gesamt);
+        start.fortschritt(geladen, gesamt);
+      },
+      beiFehler: (fehler) => {
+        ui.zeigeFehler(fehler);
+        start.fehler();
+      },
     });
     // Im Quiz gewinnt kein durchscheinender Nerv den Tipp (sonst öffnete ein Tipp auf einen Muskel die Nervenkarte).
     atlas.viewer.nervVorrang = () => !atlas.quiz?.an();
@@ -341,11 +349,13 @@ async function ladeAnsicht() {
       else ui.zeigeFehler(new Error("WebGL-Kontext verloren"));
     });
     ui.modellFertig();
+    start.fertig();
     orientierung.starte();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
     quizFreigeben();
   } catch (fehler) {
     ui.zeigeFehler(fehler);
+    start.fehler();
   }
 }

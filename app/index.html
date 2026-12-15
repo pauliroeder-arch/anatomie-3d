@@ -132,10 +132,42 @@ input[type="range"] { accent-color: var(--eis); }
 }
 .ansicht { position: absolute; inset: 0; }
 .ansicht canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-.lage {
-  position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--sicher-unten) + var(--dock-h) + 22px); margin: 0; padding: 0 1rem;
-  text-align: center; color: var(--leise); font-size: 14px; pointer-events: none; text-shadow: 0 1px 8px rgb(4 10 16 / .8);
+.lage { margin: 0; padding: 0 1rem; text-align: center; color: var(--leise); font-size: 13px; text-shadow: 0 1px 8px rgb(4 10 16 / .8); }
+/* Erster Eindruck (js/start.js, html[data-start]): Poster-Silhouette mit Ladelinie, dann eine Bewegung: Poster aus, Modell fährt heran. */
+.ansicht { overflow: hidden; }
+.poster {
+  position: absolute; z-index: 2; left: 0; right: 0; top: var(--frei-oben); bottom: var(--frei-unten); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; pointer-events: none; transition: opacity 400ms var(--aus);
 }
+.poster[hidden] { display: none; }
+.poster-bild * { vector-effect: non-scaling-stroke; }
+.poster-bild {
+  height: calc(100% - 52px); max-width: 100%; width: auto; min-height: 120px; fill: none; stroke: var(--eis); stroke-opacity: .35;
+  stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+}
+html:not([data-start]) .poster-bild { opacity: 0; }
+html[data-start="laedt"] .poster-bild { animation: atmen 2.4s var(--aus) infinite alternate; }
+.poster-punkt { fill: var(--eis); stroke: none; opacity: 0; filter: drop-shadow(0 0 2px var(--eis)) drop-shadow(0 0 6px rgb(143 208 245 / .85)); transition: opacity 200ms var(--aus); }
+.poster-punkt.an { opacity: 1; }
+.striche.glimmt { animation: glimmen 300ms var(--aus); }
+@keyframes glimmen { 50% { stroke-opacity: .85; } }
+@keyframes atmen { from { opacity: .55; } to { opacity: 1; } }
+/* Das Modell bleibt unsichtbar, bis es dran ist; dann Deckkraft (400 ms) und Heranfahren (700 ms, Feder ruhig) zusammen. */
+html[data-start="laedt"] .ansicht canvas { opacity: 0; }
+html[data-start="ein"] .poster { opacity: 0; }
+html[data-start="ein"] .ansicht canvas { animation: licht 400ms var(--aus), ort-heranfahren 700ms var(--feder-ruhig); }
+@keyframes ort-heranfahren { from { transform: scale(1.06); } }
+/* Danach Suchleiste und Dock gestaffelt (60 ms Abstand): nur Deckkraft und 8 px. */
+html[data-start="laedt"]:not([data-suche]) .suche, html[data-start="laedt"] .ebenen { opacity: 0; }
+html[data-start="ein"] .suche { animation: stufe 360ms var(--aus) 420ms both; }
+html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
+@keyframes stufe { from { opacity: 0; transform: translateY(8px); } }
+/* Ebene wird geladen: feiner umlaufender Ring um das Symbol im Dock. */
+.dock-item:has(input:disabled)::before {
+  content: ""; position: absolute; top: calc(50% - 22px); left: calc(50% - 15px); width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid rgb(143 208 245 / .2); border-top-color: var(--eis); animation: ladering 900ms linear infinite; pointer-events: none;
+}
+@keyframes ladering { to { transform: rotate(1turn); } }
 .fehler { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: .75rem; padding: 1.5rem; text-align: center; }
 .fehler p { margin: 0; max-width: 32ch; }
 .fehler .zusatz { color: var(--leise); }
@@ -492,7 +524,6 @@ body:has(#isoliert:not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) +
   .isoliert { top: 84px; left: 24px; }
   .zurueck-chip { top: 20px; left: 24px; }
   body:has(#isoliert:not([hidden])) .zurueck-chip { top: 144px; }
-  .lage { bottom: calc(var(--rand) + var(--dock-h) + 22px); }
   .gesten { top: 20px; }
   .zurueck { right: var(--rand); bottom: calc(var(--rand) + (var(--dock-h) - 44px) / 2); }
   body:has(#quizleiste:not([hidden])) .isoliert { top: 84px; }
@@ -565,7 +596,62 @@ body:has(#isoliert:not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) +
   <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen, Bänder, Nerven, Muskeln und Organe: Becken, Lendenwirbelsäule und beide Beine"></div>
   <div id="isoliert" class="isoliert glas" role="group" aria-label="Isolierte Ansicht" hidden><span>Isoliert</span><button type="button" id="alles-zeigen">Alles zeigen</button></div>
   <button type="button" id="zurueck-chip" class="zurueck-chip glas einblend" hidden aria-label="Zurück zur vorigen Struktur"><span aria-hidden="true">‹</span><i id="zurueck-name" lang="la"></i></button>
-  <p id="lage" class="lage" role="status" aria-live="polite">Modell wird geladen …</p>
+  <div id="poster" class="poster" aria-hidden="false">
+    <svg class="poster-bild" viewBox="0 0 120 300" aria-hidden="true" focusable="false">
+      <g class="striche">
+        <rect x="55" y="0.2" width="10" height="3.200" rx="1.200" data-z="1" data-i="0"/>
+        <rect x="55" y="4.3" width="10" height="3.200" rx="1.200" data-z="1" data-i="1"/>
+        <rect x="55" y="8.4" width="10" height="3.200" rx="1.200" data-z="1" data-i="2"/>
+        <rect x="55" y="12.5" width="10" height="3.200" rx="1.200" data-z="1" data-i="3"/>
+        <rect x="55" y="16.6" width="10" height="3.200" rx="1.200" data-z="1" data-i="4"/>
+        <path d="M54 22V106" data-z="1" data-i="5"/>
+        <path d="M66 22V106" data-z="1" data-i="6"/>
+        <path d="M54 27h12M54 32h12M54 37h12M54 42h12M54 47h12M54 52h12M54 57h12M54 62h12M54 67h12M54 72h12M54 77h12M54 82h12M54 87h12M54 92h12M54 97h12M54 102h12" data-z="1" data-i="7"/>
+        <path d="M54 104h12l-3 20q-3 4-6 0z" data-z="1" data-i="8"/>
+        <rect x="57" y="30" width="6" height="34" rx="3" data-z="2" data-i="9"/>
+        <path d="M57 27C48 24 38 24 27 29" data-z="2" data-i="10"/>
+        <circle cx="26" cy="31" r="3" data-z="2" data-i="11"/>
+        <path d="M54 30C40 28 31 35 33 44C35 52 47 52 57 46" data-z="2" data-i="12"/>
+        <path d="M54 38C40 36 31 43 33 52C35 60 47 60 57 54" data-z="2" data-i="13"/>
+        <path d="M54 46C40 44 31 51 33 60C35 68 47 68 57 62" data-z="2" data-i="14"/>
+        <path d="M54 54C40 52 31 59 33 68C35 76 47 76 57 70" data-z="2" data-i="15"/>
+        <path d="M54 62C40 60 31 67 33 76C35 84 47 84 57 78" data-z="2" data-i="16"/>
+        <path d="M54 100C44 96 32 98 29 108C28 118 36 128 44 134" data-z="2" data-i="17"/>
+        <circle cx="45" cy="137" r="5" data-z="2" data-i="18"/>
+        <path d="M45 142C47 146 54 144 58 139" data-z="2" data-i="19"/>
+        <path d="M24 34C22 55 21 72 21 86M29 34C27 55 25 72 25 86" data-z="3" data-i="20"/>
+        <ellipse cx="23" cy="89" rx="4" ry="3" data-z="3" data-i="21"/>
+        <path d="M20 92C18 108 15 122 13 134M26 92C24 108 20 122 17 134" data-z="3" data-i="22"/>
+        <path d="M12 136C8 150 9 162 12 168C15 172 18 168 18 160C18 152 18 144 17 136z" data-z="3" data-i="23"/>
+        <path d="M40 142C39 165 39 190 40 206M48 143C47 168 45 190 45 206" data-z="4" data-i="24"/>
+        <ellipse cx="43" cy="210" rx="7" ry="4.500" data-z="4" data-i="25"/>
+        <path d="M38 215C38 238 39 258 40 274M48 215C47 238 45 258 44 274M34 219C33 240 36 260 38 276" data-z="4" data-i="26"/>
+        <path d="M38 278C36 288 36 297 44 299H56C58 294 53 286 46 280z" data-z="4" data-i="27"/>
+        <g transform="translate(120 0) scale(-1 1)">
+          <path d="M57 27C48 24 38 24 27 29" data-z="2" data-i="10"/>
+          <circle cx="26" cy="31" r="3" data-z="2" data-i="11"/>
+          <path d="M54 30C40 28 31 35 33 44C35 52 47 52 57 46" data-z="2" data-i="12"/>
+          <path d="M54 38C40 36 31 43 33 52C35 60 47 60 57 54" data-z="2" data-i="13"/>
+          <path d="M54 46C40 44 31 51 33 60C35 68 47 68 57 62" data-z="2" data-i="14"/>
+          <path d="M54 54C40 52 31 59 33 68C35 76 47 76 57 70" data-z="2" data-i="15"/>
+          <path d="M54 62C40 60 31 67 33 76C35 84 47 84 57 78" data-z="2" data-i="16"/>
+          <path d="M54 100C44 96 32 98 29 108C28 118 36 128 44 134" data-z="2" data-i="17"/>
+          <circle cx="45" cy="137" r="5" data-z="2" data-i="18"/>
+          <path d="M45 142C47 146 54 144 58 139" data-z="2" data-i="19"/>
+          <path d="M24 34C22 55 21 72 21 86M29 34C27 55 25 72 25 86" data-z="3" data-i="20"/>
+          <ellipse cx="23" cy="89" rx="4" ry="3" data-z="3" data-i="21"/>
+          <path d="M20 92C18 108 15 122 13 134M26 92C24 108 20 122 17 134" data-z="3" data-i="22"/>
+          <path d="M12 136C8 150 9 162 12 168C15 172 18 168 18 160C18 152 18 144 17 136z" data-z="3" data-i="23"/>
+          <path d="M40 142C39 165 39 190 40 206M48 143C47 168 45 190 45 206" data-z="4" data-i="24"/>
+          <ellipse cx="43" cy="210" rx="7" ry="4.500" data-z="4" data-i="25"/>
+          <path d="M38 215C38 238 39 258 40 274M48 215C47 238 45 258 44 274M34 219C33 240 36 260 38 276" data-z="4" data-i="26"/>
+          <path d="M38 278C36 288 36 297 44 299H56C58 294 53 286 46 280z" data-z="4" data-i="27"/>
+        </g>
+      </g>
+      <circle id="poster-punkt" class="poster-punkt" r="2.300" cx="60" cy="0"/>
+    </svg>
+    <p id="lage" class="lage" role="status" aria-live="polite">Modell wird geladen …</p>
+  </div>
   <div id="gesten" class="gesten glas einblend" role="note" aria-label="So bedienst du die 3D-Ansicht" hidden>
     <span class="geste"><svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="20" rx="12" ry="5" stroke-dasharray="2 3.2"/><path d="M6 16c2.5-8 14-12 22-7"/><path d="M24.5 5.5 28.4 9 24 12.2"/></svg><span data-geste="drehen">Drehen</span></span>
     <span class="geste"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M17 19 7.5 28.5M7.5 22.5v6h6"/><path d="M19 17 28.5 7.5M22.5 7.5h6v6"/><circle cx="18" cy="18" r="1.4"/></svg><span data-geste="zoomen">Zoomen</span></span>
