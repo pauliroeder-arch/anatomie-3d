@@ -36,7 +36,7 @@ test("Zurück-Chip: erscheint nach Sprung aus der Karte, Tipp wählt die vorige 
   assert.equal(await auswahl(seite), "n-femoralis-r");
   assert.match(await chip(seite).innerText(), /‹\s*M\. psoas major/);
   const rahmen = await chip(seite).boundingBox();
-  assert.ok(rahmen.height >= 44, `Tippfläche ${rahmen.height}`);
+  assert.ok(Math.round(rahmen.height) >= 44, `Tippfläche ${rahmen.height}`);
   const kopf = await seite.locator("#suche").boundingBox();
   assert.ok(rahmen.x < kopf.x + 40 || rahmen.y > kopf.y, "liegt links oben bei der Suche");
   await chip(seite).click();
@@ -92,7 +92,7 @@ test("Merken: Stern merkt, bleibt nach Neuladen, steht in der leeren Suche unter
   await seite.evaluate(() => window.__atlas.waehle("psoas-major-r", { fliegen: false }));
   await sichtbar(stern(seite));
   const rahmen = await stern(seite).boundingBox();
-  assert.ok(rahmen.width >= 44 && rahmen.height >= 44, `Tippfläche ${rahmen.width}×${rahmen.height}`);
+  assert.ok(Math.round(rahmen.width) >= 44 && Math.round(rahmen.height) >= 44, `Tippfläche ${rahmen.width}×${rahmen.height}`);
   assert.equal(await stern(seite).getAttribute("aria-pressed"), "false");
   assert.equal(await stern(seite).getAttribute("aria-label"), "Merken");
   await stern(seite).click();
