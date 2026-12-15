@@ -1,5 +1,6 @@
 // Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
 import { zeigeKarte } from "./karte.js";
+import { wegpunktSymbol } from "./touren.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz, mitRueckfrage } from "./quizkarte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -527,17 +528,24 @@ function baueSuchfeld(dokument, feld, liste) {
   const waehle = (i) => {
     const eintrag = treffer[i];
     if (!eintrag) return;
-    feld.value = eintrag.latein;
+    feld.value = eintrag.tour ? "" : eintrag.latein; // eine Tour ist keine Struktur: das Feld bleibt leer
     schliesse();
     // Auf Touch-Geräten die Tastatur schließen, damit Modell und Karte zu sehen sind.
     if (dokument.defaultView.matchMedia("(pointer: coarse)").matches) feld.blur();
     beiWahl(eintrag.id);
   };
 
-  feld.addEventListener("input", aktualisiere);
+  // Escape leert ein Suchfeld von selbst (type=search) und löst dabei „input“ aus: das soll die Liste der leeren Suche
+  // (Gemerkt, Touren) nicht gleich wieder öffnen, sonst brauchte das nächste Escape nur, sie zu schließen.
+  let escapeLeert = false;
+  feld.addEventListener("input", () => (escapeLeert && feld.value === "" ? schliesse() : aktualisiere()));
   // Fokus ohne Text: die gemerkten Strukturen anbieten.
   feld.addEventListener("focus", () => feld.value === "" && aktualisiere());
   feld.addEventListener("keydown", (ereignis) => {
+    if (ereignis.key === "Escape") {
+      escapeLeert = true;
+      setTimeout(() => (escapeLeert = false), 0);
+    }
     if (ereignis.key === "ArrowDown" || ereignis.key === "ArrowUp") {
       if (liste.hidden) aktualisiere();
       if (!treffer.length) return;
@@ -584,9 +592,9 @@ function vorschlag(dokument, eintrag, i) {
   option.setAttribute("role", "option");
   option.setAttribute("aria-selected", "false");
   const latein = dokument.createElement("strong");
-  latein.lang = "la";
+  latein.lang = eintrag.tour ? "de" : "la";
   latein.textContent = eintrag.latein;
-  option.append(ebenenSymbol(dokument, eintrag.ebene), latein);
+  option.append(eintrag.tour ? wegpunktSymbol(dokument) : ebenenSymbol(dokument, eintrag.ebene), latein);
   const unten = [eintrag.deutsch, eintrag.seite].filter(Boolean).join(", ");
   if (unten) {
     const deutsch = dokument.createElement("span");

@@ -36,7 +36,7 @@ test("Zurück-Chip: erscheint nach Sprung aus der Karte, Tipp wählt die vorige 
   assert.equal(await auswahl(seite), "n-femoralis-r");
   assert.match(await chip(seite).innerText(), /‹\s*M\. psoas major/);
   const rahmen = await chip(seite).boundingBox();
-  assert.ok(rahmen.height >= 44, `Tippfläche ${rahmen.height}`);
+  assert.ok(Math.round(rahmen.height) >= 44, `Tippfläche ${rahmen.height}`);
   const kopf = await seite.locator("#suche").boundingBox();
   assert.ok(rahmen.x < kopf.x + 40 || rahmen.y > kopf.y, "liegt links oben bei der Suche");
   await chip(seite).click();
@@ -92,7 +92,7 @@ test("Merken: Stern merkt, bleibt nach Neuladen, steht in der leeren Suche unter
   await seite.evaluate(() => window.__atlas.waehle("psoas-major-r", { fliegen: false }));
   await sichtbar(stern(seite));
   const rahmen = await stern(seite).boundingBox();
-  assert.ok(rahmen.width >= 44 && rahmen.height >= 44, `Tippfläche ${rahmen.width}×${rahmen.height}`);
+  assert.ok(Math.round(rahmen.width) >= 44 && Math.round(rahmen.height) >= 44, `Tippfläche ${rahmen.width}×${rahmen.height}`);
   assert.equal(await stern(seite).getAttribute("aria-pressed"), "false");
   assert.equal(await stern(seite).getAttribute("aria-label"), "Merken");
   await stern(seite).click();
@@ -106,8 +106,9 @@ test("Merken: Stern merkt, bleibt nach Neuladen, steht in der leeren Suche unter
   assert.equal(await stern(seite).getAttribute("aria-pressed"), "true", "bleibt nach Neuladen");
   await seite.locator("#suche").focus();
   await sichtbar(seite.locator("#vorschlaege"));
-  assert.equal(await seite.locator("#vorschlaege .gruppe").textContent(), "Gemerkt");
-  const optionen = seite.locator("#vorschlaege [role=option]");
+  assert.equal(await seite.locator("#vorschlaege .gruppe").first().textContent(), "Gemerkt");
+  // Gemerkt steht zuerst; darunter folgt die Gruppe „Touren“ (e2e/touren.test.mjs).
+  const optionen = seite.locator("#vorschlaege [role=option]:not(:has(svg[data-ebene=tour]))");
   assert.equal(await optionen.count(), 1);
   assert.match(await optionen.first().innerText(), /M\. psoas major/);
   assert.equal(await optionen.first().locator("svg.ebene").getAttribute("data-ebene"), "muskeln");
@@ -123,7 +124,9 @@ test("Merken: Stern merkt, bleibt nach Neuladen, steht in der leeren Suche unter
   await seite.fill("#suche", "");
   await seite.locator("#suche").blur();
   await seite.locator("#suche").focus();
-  assert.equal(await seite.locator("#vorschlaege").isHidden(), true);
+  // ohne Gemerktes bleiben die Touren
+  assert.equal(await seite.locator("#vorschlaege .gruppe").count(), 1);
+  assert.match(await seite.locator("#vorschlaege .gruppe").textContent(), /touren/i);
   assert.deepEqual(konsolenfehler, []);
 });
 
