@@ -48,7 +48,7 @@ export function erstelleOrientierung({ atlas, dokument = document, fenster = win
   const imQuiz = () => Boolean(atlas.quiz?.an());
   const mitZeiger = fenster.matchMedia("(pointer: fine)");
   const beschriftung = () => {
-    const text = mitZeiger.matches ? { drehen: "Ziehen", zoomen: "Mausrad", tippen: "Klicken" } : { drehen: "Drehen", zoomen: "Zoomen", tippen: "Antippen" };
+    const text = mitZeiger.matches ? { drehen: "Ziehen", zoomen: "Mausrad", tippen: "Klicken", wegnehmen: "Doppelklick: wegnehmen" } : { drehen: "Drehen", zoomen: "Zoomen", tippen: "Antippen", wegnehmen: "Doppeltippen: wegnehmen" };
     for (const [name, wert] of Object.entries(text)) hilfe.querySelector(`[data-geste="${name}"]`).textContent = wert;
   };
 

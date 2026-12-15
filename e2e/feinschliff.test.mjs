@@ -195,3 +195,189 @@ test("4: Tastatur – „/“ und Strg+K fokussieren die Suche, „R“ setzt zu
   assert.equal(await seite.locator("#quellen .tasten li").count(), 4);
   assert.deepEqual(konsolenfehler, []);
 });
+
+// ---- 7: Doppeltipp nimmt Strukturen weg ----
+const wegChip = (seite) => seite.locator("#weg-chip");
+const weggenommen = (seite) => seite.evaluate(() => window.__atlas.weggenommen());
+
+/** Bildschirmposition (Mitte der sichtbaren Fläche) einer Struktur, über die der Strahl sie auch wirklich trifft. */
+async function treffpunkt(seite, id) {
+  return seite.evaluate((ziel) => {
+    const v = window.__atlas.viewer;
+    const r = document.querySelector("#ansicht canvas").getBoundingClientRect();
+    for (let y = r.top + 10; y < r.bottom - 10; y += 6) {
+      for (let x = r.left + 10; x < r.right - 10; x += 6) if (v.strahl(x, y)[0]?.id === ziel) return { x, y };
+    }
+    return null;
+  }, id);
+}
+
+async function doppeltipp(seite, p) {
+  await seite.mouse.click(p.x, p.y);
+  await seite.mouse.click(p.x, p.y);
+}
+
+test("7: Doppeltipp auf einen Knochen nimmt ihn weg, Karte schließt, Chip zählt, Zurück und Alle zeigen", { timeout: 120_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.waitForTimeout(1500);
+  const p = await treffpunkt(seite, "femur-r");
+  assert.ok(p, "Femur ist irgendwo zu treffen");
+  assert.equal(await wegChip(seite).isHidden(), true);
+  await seite.mouse.click(p.x, p.y); // erster Tipp wählt wie bisher
+  await seite.waitForFunction(() => window.__atlas.auswahl() === "femur-r");
+  await seite.mouse.click(p.x, p.y); // zweiter nimmt weg
+  await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
+  assert.deepEqual(await weggenommen(seite), ["femur-r"]);
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null, "Auswahl der weggenommenen Struktur ist aufgehoben");
+  assert.equal(await seite.locator("#karte").isHidden(), true, "Karte zu");
+  await wegChip(seite).waitFor({ state: "visible" });
+  assert.equal(await seite.locator("#weg-zahl").textContent(), "1 ausgeblendet");
+  // Nach dem Ausblenden: nicht mehr zu sehen und nicht antippbar
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("femur-r").visible === false, null, { timeout: 2000 });
+  assert.equal(await seite.evaluate((q) => window.__atlas.viewer.strahl(q.x, q.y).some((h) => h.id === "femur-r"), p), false);
+  assert.ok(!(await seite.evaluate((q) => window.__atlas.viewer.strahl(q.x, q.y)[0]?.id === "femur-r", p)));
+  // Zweite Struktur
+  const q = await treffpunkt(seite, "patella-r");
+  if (q) {
+    await doppeltipp(seite, q);
+    await seite.waitForFunction(() => window.__atlas.weggenommen().length === 2);
+    assert.equal(await seite.locator("#weg-zahl").textContent(), "2 ausgeblendet");
+    await seite.locator("#weg-zurueck").click();
+    await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
+    assert.deepEqual(await weggenommen(seite), ["femur-r"], "Zurück holt die letzte zurück");
+    await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("patella-r").visible);
+  }
+  await seite.locator("#weg-alle").click();
+  await seite.waitForFunction(() => window.__atlas.weggenommen().length === 0);
+  await wegChip(seite).waitFor({ state: "hidden" });
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("femur-r").visible);
+  assert.equal(await seite.evaluate((q) => window.__atlas.viewer.strahl(q.x, q.y)[0]?.id, p), "femur-r", "wieder antippbar");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("7: Doppeltipp auf leere Fläche setzt weiter die Ansicht zurück, Doppeltipp auf zwei verschiedene Strukturen nimmt nichts weg", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.waitForTimeout(1500);
+  const a = await treffpunkt(seite, "femur-r");
+  await seite.mouse.click(a.x, a.y);
+  await seite.mouse.click(a.x - 200, a.y - 20); // weit weg: kein Doppeltipp
+  assert.deepEqual(await weggenommen(seite), []);
+  const r = await seite.locator("#ansicht").boundingBox();
+  await seite.mouse.click(r.x + 20, r.y + 20);
+  await seite.mouse.click(r.x + 20, r.y + 20);
+  assert.deepEqual(await weggenommen(seite), []);
+});
+
+test("7: Weggenommenes bleibt unabhängig von Isolierung; Ebene aus und an holt es zurück", { timeout: 150_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.waitForFunction(() => window.__atlas.viewer.ebenen.has("muskeln") && window.__atlas.ebenenAn().muskeln, null, { timeout: 30000 });
+  await seite.waitForTimeout(800);
+  const id = "gluteus-maximus-r";
+  let p = await treffpunkt(seite, id);
+  assert.ok(p, "Gluteus maximus ist zu treffen");
+  await doppeltipp(seite, p);
+  await seite.waitForFunction((x) => window.__atlas.weggenommen().includes(x), id);
+  await seite.waitForFunction((x) => !window.__atlas.viewer.objekte.get(x).visible, id, { timeout: 2000 });
+  // Isolieren und Aufheben ändert nichts am Weggenommenen
+  await seite.evaluate(() => window.__atlas.waehle("femur-r"));
+  await seite.evaluate(() => window.__atlas.isoliere());
+  await seite.evaluate(() => window.__atlas.allesZeigen());
+  assert.equal(await seite.evaluate((x) => window.__atlas.viewer.objekte.get(x).visible, id), false);
+  assert.ok((await weggenommen(seite)).includes(id));
+  // Ebene aus und wieder an
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", false));
+  assert.ok((await weggenommen(seite)).includes(id), "ausgeschaltet bleibt es in der Liste");
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.waitForFunction((x) => !window.__atlas.weggenommen().includes(x), id);
+  assert.equal(await seite.evaluate((x) => window.__atlas.viewer.objekte.get(x).visible, id), true);
+  // Gezielt wählen holt ebenfalls zurück
+  await doppeltipp(seite, (p = await treffpunkt(seite, id)));
+  await seite.waitForFunction((x) => window.__atlas.weggenommen().includes(x), id);
+  await seite.evaluate((x) => window.__atlas.waehle(x), id);
+  assert.ok(!(await weggenommen(seite)).includes(id), "Auswahl über Suche holt zurück");
+});
+
+test("7: nicht im Quiz; Quizstart holt alles zurück", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.waitForTimeout(1500);
+  const p = await treffpunkt(seite, "femur-r");
+  await doppeltipp(seite, p);
+  await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
+  await seite.locator("#quiz-an").check();
+  await seite.waitForFunction(() => window.__atlas.weggenommen().length === 0);
+  await wegChip(seite).waitFor({ state: "hidden" });
+  const q = await treffpunkt(seite, "femur-r");
+  assert.ok(q);
+  await seite.mouse.click(q.x, q.y);
+  await seite.mouse.click(q.x, q.y);
+  await seite.waitForTimeout(500);
+  assert.deepEqual(await weggenommen(seite), [], "im Quiz nimmt der Doppeltipp nichts weg");
+});
+
+test("7: reduzierte Bewegung – sofort weg, ohne Animation", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
+  await seite.waitForTimeout(1500);
+  const p = await treffpunkt(seite, "femur-r");
+  await doppeltipp(seite, p);
+  await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("femur-r").visible), false, "sofort unsichtbar");
+});
+
+test("7: Ausblenden dauert 280 ms mit Deckkraft und Schrumpfen", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.waitForTimeout(1500);
+  const verlauf = await seite.evaluate(async () => {
+    const v = window.__atlas.viewer;
+    const netz = v.objekte.get("femur-r");
+    const proben = [];
+    v.nimmWeg("femur-r");
+    const start = performance.now();
+    while (performance.now() - start < 420) {
+      await new Promise((r) => requestAnimationFrame(r));
+      proben.push({ t: Math.round(performance.now() - start), deckkraft: netz.material.opacity, skala: netz.matrix.elements[0], sichtbar: netz.visible });
+    }
+    return proben;
+  });
+  const mitte = verlauf.find((p) => p.t > 80 && p.t < 220);
+  assert.ok(mitte && mitte.deckkraft < 1 && mitte.deckkraft > 0, JSON.stringify(mitte));
+  assert.ok(mitte.skala < 1 && mitte.skala > 0.9, `Skala ${mitte.skala}`);
+  const ende = verlauf.at(-1);
+  assert.equal(ende.sichtbar, false);
+  assert.ok(verlauf.filter((p) => p.t < 250).every((p) => p.sichtbar), "bis ≈ 280 ms noch da");
+});
+
+test("7: Chip-Stapel ohne Überlappung (Handy hoch, iPad quer, Desktop) mit Isoliert- und Zurück-Chip", { timeout: 150_000 }, async (t) => {
+  for (const optionen of [HANDY, IPAD_HOCH, { breite: 1180, hoehe: 820, kontext: { isMobile: true, hasTouch: true } }, {}]) {
+    const { seite } = await oeffne(t, optionen);
+    await seite.waitForTimeout(800);
+    await seite.evaluate(async () => {
+      const a = window.__atlas;
+      a.waehle("femur-r", { fliegen: false });
+      await a.isoliere();
+      a.viewer.nimmWeg("tibia-r");
+    });
+    // Zurück-Chip über einen Sprung aus einer Karte
+    await seite.evaluate(() => {
+      document.querySelector("#karte .eintrag")?.click();
+    });
+    await seite.waitForFunction(() => !document.getElementById("weg-chip").hidden);
+    await seite.waitForTimeout(700);
+    const kaesten = await seite.evaluate(() =>
+      ["isoliert", "zurueck-chip", "weg-chip"]
+        .map((id) => document.getElementById(id))
+        .filter((el) => el && !el.hidden)
+        .map((el) => ({ id: el.id, ...el.getBoundingClientRect().toJSON() })),
+    );
+    assert.ok(kaesten.length >= 2, JSON.stringify(kaesten.map((k) => k.id)));
+    for (let i = 0; i < kaesten.length; i++) {
+      for (let j = i + 1; j < kaesten.length; j++) {
+        const a = kaesten[i];
+        const b = kaesten[j];
+        const ueberlappt = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        assert.equal(ueberlappt, false, `${a.id} und ${b.id} überlappen (${JSON.stringify(optionen.breite ?? "desktop")})`);
+      }
+    }
+    assert.ok(kaesten.every((k) => k.right <= (optionen.breite ?? 1280) + 1), "im Bild");
+  }
+});

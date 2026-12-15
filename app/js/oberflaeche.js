@@ -390,6 +390,27 @@ export function baueOberflaeche(dokument) {
         zurueckChip.__aus = setTimeout(() => (zurueckChip.hidden = true), 340);
       }
     },
+    /** zurueck() holt die zuletzt weggenommene Struktur, alle() alle zurück (Knöpfe im Chip „N ausgeblendet“). */
+    verbindeWeg({ zurueck: letzte, alle }) {
+      element("weg-zurueck").addEventListener("click", () => letzte());
+      element("weg-alle").addEventListener("click", () => alle());
+    },
+    /** Chip „N ausgeblendet“ mit der Anzahl der weggenommenen Strukturen; 0 verbirgt ihn (mit Feder-Ausblenden). */
+    zeigeWeg(anzahl) {
+      const chip = element("weg-chip");
+      clearTimeout(chip.__aus);
+      if (anzahl > 0) {
+        element("weg-zahl").textContent = `${anzahl} ausgeblendet`;
+        if (chip.hidden) {
+          chip.hidden = false;
+          void chip.offsetWidth; // Ausgangszustand festhalten, damit der Übergang läuft
+        }
+        chip.classList.add("da");
+      } else if (!chip.hidden) {
+        chip.classList.remove("da");
+        chip.__aus = setTimeout(() => (chip.hidden = true), 340);
+      }
+    },
     /** Leiste „Isoliert“ zeigen oder verbergen; der Kartenknopf heißt dann „Alles zeigen“ bzw. „Isolieren“. */
     setzeIsoliert(an) {
       isoliertLeiste.hidden = !an;

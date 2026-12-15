@@ -57,6 +57,8 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   if (!ausKarte) verlauf.leere();
+  // Eine weggenommene Struktur, die man gezielt wählt (Suche, Liste), kommt dabei zurück.
+  if (struktur && atlas.viewer?.istWeg(struktur.id)) atlas.viewer.holeZurueck(struktur.id);
   gewaehlt = struktur?.id ?? null;
   zeigeZurueck();
   // Isoliert: Die Ansicht wechselt zu den Knochen der neuen Auswahl. Kennt das Modell keinen davon, bleibt sie stehen.
@@ -196,6 +198,23 @@ ui.verbindeSuche({
 });
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
+ui.verbindeWeg({
+  zurueck: () => {
+    const ids = atlas.viewer?.weggenommen() ?? [];
+    if (ids.length) atlas.viewer.holeZurueck(ids.at(-1));
+  },
+  alle: () => atlas.viewer?.holeAlleZurueck(),
+});
+
+/** IDs der weggenommenen Strukturen (Doppeltipp), zuletzt weggenommene zuletzt. */
+atlas.weggenommen = () => atlas.viewer?.weggenommen() ?? [];
+
+/** Doppeltipp auf eine Struktur: wegnehmen und die Karte schließen, falls sie zu ihr gehört. Nicht im Quiz. */
+function nimmWeg(id) {
+  if (atlas.quiz?.an() || !atlas.viewer?.nimmWeg(id)) return false;
+  if (gewaehlt === id) atlas.waehle(null);
+  return true;
+}
 ui.verbindeEbenen({
   ebene: (name, an) => atlas.zeigeEbene(name, an),
   // Der Regler gilt der äußersten eingeschalteten Ebene: mit Muskeln den Muskeln, sonst den Nerven, den Bändern, den
@@ -274,7 +293,10 @@ async function ladeInhalte() {
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, fortschritt });
     ui.verbindeQuiz({
       schalter: (an) => {
-        if (an) verlauf.leere();
+        if (an) {
+          verlauf.leere();
+          atlas.viewer?.holeAlleZurueck(); // im Quiz bleibt nichts weggenommen
+        }
         atlas.quiz.setzeAn(an);
         zeigeZurueck();
       },
@@ -342,6 +364,8 @@ async function ladeAnsicht() {
     // Im Quiz gewinnt kein durchscheinender Nerv den Tipp (sonst öffnete ein Tipp auf einen Muskel die Nervenkarte).
     atlas.viewer.nervVorrang = () => !atlas.quiz?.an();
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
+    atlas.viewer.beiDoppeltipp(nimmWeg);
+    atlas.viewer.beiWeggenommen((ids) => ui.zeigeWeg(ids.length));
     atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
     atlas.viewer.beiKontext((zustand) => {
       if (zustand === "verloren") ui.zeigeHinweis(KONTEXT_HINWEIS);
