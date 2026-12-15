@@ -534,10 +534,17 @@ function baueSuchfeld(dokument, feld, liste) {
     beiWahl(eintrag.id);
   };
 
-  feld.addEventListener("input", aktualisiere);
+  // Escape leert ein Suchfeld von selbst (type=search) und löst dabei „input“ aus: das soll die Liste der leeren Suche
+  // (Gemerkt, Touren) nicht gleich wieder öffnen, sonst brauchte das nächste Escape nur, sie zu schließen.
+  let escapeLeert = false;
+  feld.addEventListener("input", () => (escapeLeert && feld.value === "" ? schliesse() : aktualisiere()));
   // Fokus ohne Text: die gemerkten Strukturen anbieten.
   feld.addEventListener("focus", () => feld.value === "" && aktualisiere());
   feld.addEventListener("keydown", (ereignis) => {
+    if (ereignis.key === "Escape") {
+      escapeLeert = true;
+      setTimeout(() => (escapeLeert = false), 0);
+    }
     if (ereignis.key === "ArrowDown" || ereignis.key === "ArrowUp") {
       if (liste.hidden) aktualisiere();
       if (!treffer.length) return;

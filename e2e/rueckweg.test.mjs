@@ -106,8 +106,9 @@ test("Merken: Stern merkt, bleibt nach Neuladen, steht in der leeren Suche unter
   assert.equal(await stern(seite).getAttribute("aria-pressed"), "true", "bleibt nach Neuladen");
   await seite.locator("#suche").focus();
   await sichtbar(seite.locator("#vorschlaege"));
-  assert.equal(await seite.locator("#vorschlaege .gruppe").textContent(), "Gemerkt");
-  const optionen = seite.locator("#vorschlaege [role=option]");
+  assert.equal(await seite.locator("#vorschlaege .gruppe").first().textContent(), "Gemerkt");
+  // Gemerkt steht zuerst; darunter folgt die Gruppe „Touren“ (e2e/touren.test.mjs).
+  const optionen = seite.locator("#vorschlaege [role=option]:not(:has(svg[data-ebene=tour]))");
   assert.equal(await optionen.count(), 1);
   assert.match(await optionen.first().innerText(), /M\. psoas major/);
   assert.equal(await optionen.first().locator("svg.ebene").getAttribute("data-ebene"), "muskeln");
@@ -123,7 +124,9 @@ test("Merken: Stern merkt, bleibt nach Neuladen, steht in der leeren Suche unter
   await seite.fill("#suche", "");
   await seite.locator("#suche").blur();
   await seite.locator("#suche").focus();
-  assert.equal(await seite.locator("#vorschlaege").isHidden(), true);
+  // ohne Gemerktes bleiben die Touren
+  assert.equal(await seite.locator("#vorschlaege .gruppe").count(), 1);
+  assert.match(await seite.locator("#vorschlaege .gruppe").textContent(), /touren/i);
   assert.deepEqual(konsolenfehler, []);
 });
 
