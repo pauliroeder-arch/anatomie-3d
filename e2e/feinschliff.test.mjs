@@ -224,8 +224,16 @@ async function doppeltipp(seite, id) {
   await seite.waitForFunction((x) => window.__atlas.auswahl() === x, id);
   const p = await treffpunkt(seite, id, erste);
   assert.ok(p, `${id} hat eine zweite Stelle`);
-  await seite.mouse.click(p.x, p.y);
-  await seite.mouse.click(p.x, p.y);
+  // Zwei Tipps gelten nur unter 300 ms als Doppeltipp (Zeitstempel der Zeigerereignisse). Unter Last brauchen die zwei Klicks
+  // über die Leitung länger: dann das Paar wiederholen, bis die Struktur weg ist (höchstens 4 Mal).
+  for (let versuch = 0; versuch < 4; versuch++) {
+    await seite.mouse.click(p.x, p.y);
+    await seite.mouse.click(p.x, p.y);
+    const weg = await seite
+      .waitForFunction((x) => window.__atlas.weggenommen().includes(x), id, { timeout: 1500 })
+      .then(() => true, () => false);
+    if (weg) break;
+  }
   return p;
 }
 
