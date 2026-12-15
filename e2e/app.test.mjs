@@ -932,21 +932,24 @@ test("Blatt: Ziehen im Inhalt (ganz oben, nach unten) bewegt das Blatt, sonst sc
 test("Blatt: Wisch mit dem Finger (Touch) öffnet voll und schließt aus halb", { timeout: 90_000 }, async (t) => {
   const { seite, karte, griff } = await oeffneBlatt(t);
   const cdp = await seite.context().newCDPSession(seite);
-  const wisch = async (x, y0, y1, schritte, pause) => {
-    const punkt = (y) => [{ x, y, id: 1 }];
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: punkt(y0) });
-    for (let i = 1; i <= schritte; i++) {
-      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: punkt(y0 + ((y1 - y0) * i) / schritte) });
-      await seite.waitForTimeout(pause);
-    }
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  };
+  // Feste Uhr (siehe mitFesterUhr): die Schwunggeschwindigkeit hängt nur von `pause` ab, nicht von der Last.
+  const wisch = (x, y0, y1, schritte, pause) =>
+    mitFesterUhr(seite, async (uhr, t0) => {
+      const punkt = (y) => [{ x, y, id: 1 }];
+      await uhr.setze(t0);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: punkt(y0) });
+      for (let i = 1; i <= schritte; i++) {
+        await uhr.setze(t0 + i * pause);
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: punkt(y0 + ((y1 - y0) * i) / schritte) });
+      }
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    });
   const p = await mitte(griff);
   await wisch(p.x, p.y, p.y - 60, 4, 8);
   await ruhe(seite);
   assert.ok(await karte.evaluate((k) => k.classList.contains("voll")), "Wisch nach oben → voll");
   const q = await mitte(griff);
-  await wisch(q.x, q.y, q.y + 120, 5, 10);
+  await wisch(q.x, q.y, q.y + 120, 5, 60); // mäßig schnell: 400 px/s, Projektion landet bei „halb“, nicht bei „zu“
   await ruhe(seite);
   assert.ok(await karte.isVisible() && !(await karte.evaluate((k) => k.classList.contains("voll"))), "Wisch nach unten aus voll → halb");
   const r = await mitte(griff);
