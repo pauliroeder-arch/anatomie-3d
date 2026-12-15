@@ -152,7 +152,7 @@ export async function ladeMitFortschritt(adresse, beiFortschritt) {
 
 const RUHE_MS = 250; // so lange Ruhe, bevor das Bild wieder scharf gezeichnet wird
 const OBERGRENZE_START = 2; // höchstes Pixelverhältnis im Stand
-const UMGEBUNG = 0.3; // Stärke der Umgebungsspiegelung (scene.environmentIntensity)
+const UMGEBUNG = 0.25; // Stärke der Umgebungsspiegelung (scene.environmentIntensity)
 const OBERGRENZE_NOT = 1.5; // nach der Notbremse
 const NOTBREMSE_MS = 40; // mittlere Bildzeit in Bewegung, ab der die Notbremse greift
 const NOTBREMSE_BILDER = 30;
@@ -223,7 +223,7 @@ class Viewer {
 
     // Licht wie in einer Vitrine: warmes Hauptlicht von oben vorn, kühles Kantenlicht von hinten, dunkler Boden;
     // alle gehen mit der Kamera mit, das Präparat ist also von jeder Seite gleich gut ausgeleuchtet.
-    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.55));
+    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.6));
     const ziel = new THREE.Object3D();
     ziel.position.set(0, 0, -1);
     const haupt = new THREE.DirectionalLight(0xfff0dc, 2.7);
@@ -487,10 +487,24 @@ class Viewer {
       if (mittel > NOTBREMSE_MS) {
         this.#obergrenze = OBERGRENZE_NOT; // nie automatisch wieder hoch
         speichereObergrenze(OBERGRENZE_NOT);
+        this.#vereinfacheMaterialien();
         this.#bildzeiten = [];
         this.#setzePixel(this.#pixelBewegung());
       }
     }
+  }
+
+  /** Notbremse: Sheen und Clearcoat aus, die Netze bleiben sonst gleich (neue Ebenen starten gleich ohne). */
+  #vereinfacheMaterialien() {
+    for (const netz of this.objekte.values()) {
+      for (const material of [netz.material, netz.userData.durchschein?.material]) {
+        if (!material?.isMeshPhysicalMaterial) continue;
+        material.sheen = 0;
+        material.clearcoat = 0;
+        material.needsUpdate = true;
+      }
+    }
+    this.zeichneBald();
   }
 
   /** Ob sich die Kamera seit dem letzten Bild sichtbar bewegt hat (die lange Dämpfungsschleppe zählt nicht als Bewegung). */
@@ -779,10 +793,12 @@ class Viewer {
       // Muskeln: Die Punktfarbe des Modells trägt den Sehnenanteil (Rot, 0 bis 1; Z-Anatomy-Material „Tendon“).
       // Reine Sehnen haben das Aussehen „sehne“ und sind ganz silbrig-weiß.
       const sehnenanteil = gewebe === "muskel" && netz.geometry.hasAttribute("color");
-      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, versatz });
+      const art = artVon(gewebe);
+      const achse = art === "muskel" || art === "nerv" || art === "sehne" ? laengsachse(netz.geometry) : null;
+      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT });
       Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
       if (konstruiert) netz.userData.teil = "konstruiert";
-      if (name === "nerven") netz.userData.durchschein = this.#baueDurchschein(netz, farbe, rauheit);
+      if (name === "nerven") netz.userData.durchschein = this.#baueDurchschein(netz, farbe, rauheit, achse);
       this.objekte.set(knoten.name, netz);
     }
     this.ebenen.set(name, gruppe);
@@ -790,8 +806,8 @@ class Viewer {
 
   /** Kopie eines Nervs ohne Tiefentest über allem anderen (nur zu sehen, wenn auch die Muskeln an sind). Sie hängt am
    *  Netz, folgt also dessen Lage und Sichtbarkeit; angetippt wird sie nicht (der Raycaster geht nur die Netze durch). */
-  #baueDurchschein(netz, farbe, rauheit) {
-    const material = ebenenMaterial(this.grund, farbe, rauheit);
+  #baueDurchschein(netz, farbe, rauheit, achse) {
+    const material = ebenenMaterial(this.grund, farbe, rauheit, { art: "nerv", achse, einfach: this.#obergrenze <= OBERGRENZE_NOT });
     Object.assign(material, { depthTest: false, depthWrite: false, transparent: true, opacity: DURCHSCHEIN });
     const kopie = new THREE.Mesh(netz.geometry, material);
     kopie.renderOrder = 2;
@@ -1063,6 +1079,8 @@ uniform vec3 uMarkFarbe;
 uniform float uBlass;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
+varying vec3 vAchseW;
+varying vec3 vAchseV;
 float zufall3(vec3 p) {
   p = fract(p * 0.1031);
   p += dot(p, p.zyx + 31.32);
@@ -1083,14 +1101,91 @@ float knochenStruktur(vec3 p) {
   float fein = rauschen3(p * 700.0) * (1.0 - smoothstep(0.35, 1.0, spur * 700.0));
   return clamp(0.65 * grob + 0.35 * fein, -1.0, 1.0);
 }
+// Fasern: Rauschen, das entlang der Achse a (Welt, normiert) etwa 30-mal länger gezogen ist als quer dazu; f1 und f2
+// sind die Querfrequenzen in 1/m der groben und der feinen Lage. Wie oben verblasst, was kleiner als ein Pixel wird.
+float faser(vec3 p, vec3 a, float f1, float f2) {
+  float t = dot(p, a);
+  vec3 q = p - a * t;
+  float spur = length(fwidth(q));
+  float grob = rauschen3(q * f1 + a * (t * f1 * 0.035)) * (1.0 - smoothstep(0.35, 1.0, spur * f1));
+  float fein = rauschen3(q * f2 + a * (t * f2 * 0.035)) * (1.0 - smoothstep(0.35, 1.0, spur * f2));
+  return clamp(0.6 * grob + 0.4 * fein, -1.0, 1.0);
+}
+// Bump: kippt die Normale n (Ansichtsraum) nach dem Höhenverlauf h (Meter = amp * h) über die Bildschirm-Ableitungen.
+vec3 hoeckerNormal(vec3 n, float h, float amp) {
+  vec3 sx = dFdx(-vViewPosition);
+  vec3 sy = dFdy(-vViewPosition);
+  vec3 r1 = cross(sy, n);
+  vec3 r2 = cross(n, sx);
+  float det = dot(sx, r1);
+  vec3 grad = sign(det) * (dFdx(h) * amp * r1 + dFdy(h) * amp * r2);
+  return normalize(abs(det) * n - grad);
+}
 `;
 
-/** Material der Ebenen: Grundfarbe mit feiner Oberflächenstruktur, Markierung um bis zu 8 Anker und Blässe.
+/** Oberflächenart je Gewebe: welche Struktur im Shader liegt und welche Zusatzschichten das Material trägt.
+ *  `sheen` (seidiger Faszienschimmer) und `clearcoat` (feuchter Film) kosten Bildzeit und gehen bei der Notbremse aus.
+ *  `bump`: Höhe der Unebenheit in Metern; `wrap`/`tint`: weiches Durchscheinen (Wrap-Licht) für Knorpel und Organe. */
+const ARTEN = {
+  knochen: { struktur: "knochen", bump: 4e-4 },
+  glatt: { struktur: "keine" },
+  muskel: { struktur: "faser", bump: 2.5e-4, fasern: [380, 1100], kontrast: 0.18, sheen: 0.4, sheenRauheit: 0.5, sheenFarbe: 0xe08272 },
+  sehne: { struktur: "faser", bump: 8e-5, fasern: [500, 1400], kontrast: 0.05, sheen: 0.6, sheenRauheit: 0.35, sheenFarbe: 0xf2eefc },
+  band: { struktur: "keine", clearcoat: 0.5, clearcoatRauheit: 0.2 },
+  knorpel: { struktur: "keine", clearcoat: 0.85, clearcoatRauheit: 0.1, wrap: 0.6, tint: [0.55, 0.85, 1.25] },
+  nerv: { struktur: "faser", bump: 6e-5, fasern: [900, 2400], kontrast: 0.1, sheen: 0.6, sheenRauheit: 0.4, sheenFarbe: 0xfff0b4 },
+  organ: { struktur: "keine", clearcoat: 0.5, clearcoatRauheit: 0.2, wrap: 0.5, tint: [1.25, 0.5, 0.4] },
+};
+/** Oberflächenart zum Aussehen (Schlüssel von AUSSEHEN). */
+function artVon(gewebe) {
+  if (gewebe === "nerv" || gewebe === "konstruiert") return "nerv";
+  if (gewebe.startsWith("organ")) return "organ";
+  if (gewebe === "faserknorpel") return "band";
+  return ARTEN[gewebe] ? gewebe : "glatt";
+}
+
+/** Längsachse eines Netzes (Einheitsvektor, im Netz-Raum): Start ist die längste Seite der Bounding-Box, danach ein paar
+ *  Schritte Hauptachsen-Verfahren über höchstens ~1500 Punkte, damit auch schräg liegende Muskeln stimmen. */
+function laengsachse(geometrie) {
+  const pos = geometrie.getAttribute("position");
+  if (!geometrie.boundingBox) geometrie.computeBoundingBox();
+  const groesse = geometrie.boundingBox.getSize(new THREE.Vector3());
+  const achse = new THREE.Vector3(...(groesse.x >= groesse.y && groesse.x >= groesse.z ? [1, 0, 0] : groesse.y >= groesse.z ? [0, 1, 0] : [0, 0, 1]));
+  const schritt = Math.max(1, Math.floor(pos.count / 1500));
+  const mitte = geometrie.boundingBox.getCenter(new THREE.Vector3());
+  const punkt = new THREE.Vector3();
+  const summe = new THREE.Vector3();
+  for (let wiederholung = 0; wiederholung < 6; wiederholung++) {
+    summe.set(0, 0, 0);
+    for (let i = 0; i < pos.count; i += schritt) {
+      punkt.fromBufferAttribute(pos, i).sub(mitte);
+      summe.addScaledVector(punkt, punkt.dot(achse));
+    }
+    if (summe.lengthSq() === 0) break;
+    achse.copy(summe).normalize();
+  }
+  return achse;
+}
+
+/** Material der Ebenen: Grundfarbe mit Oberflächenstruktur je Gewebeart (Knochen: Unebenheit, Muskeln und Nerven:
+ *  Fasern längs der Netzachse), Markierung um bis zu 8 Anker und Blässe.
  *  `sehnenanteil`: Das Netz trägt je Punkt den Sehnenanteil als Farbe (Rot, 0 bis 1); er mischt die Grundfarbe
- *  zur Sehnenfarbe und macht die Fläche etwas glatter. Die Punktfarbe selbst färbt nichts. `versatz`: zur Kamera hin
- *  versetzt (polygonOffset), damit ein dünner Belag nicht im Knochen darunter flackert. */
-function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz = false } = {}) {
-  const material = new THREE.MeshStandardMaterial({ color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil });
+ *  zur Sehnenfarbe und macht die Fläche glatter und perlmuttartiger. Die Punktfarbe selbst färbt nichts. `versatz`: zur
+ *  Kamera hin versetzt (polygonOffset), damit ein dünner Belag nicht im Knochen darunter flackert. `achse`: Längsachse
+ *  des Netzes. `einfach`: ohne Sheen und Clearcoat (Notbremse). */
+function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz = false, art = "knochen", achse = null, einfach = false } = {}) {
+  const eigenschaften = ARTEN[art];
+  const { struktur: strukturArt, bump = 0, fasern = [0, 0], kontrast = 0, wrap = 0, tint = [1, 1, 1] } = eigenschaften;
+  const zusatz = !!(eigenschaften.sheen || eigenschaften.clearcoat);
+  const grundwerte = { color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil };
+  const material = zusatz ? new THREE.MeshPhysicalMaterial(grundwerte) : new THREE.MeshStandardMaterial(grundwerte);
+  if (zusatz && !einfach) {
+    if (eigenschaften.sheen) {
+      Object.assign(material, { sheen: eigenschaften.sheen, sheenRoughness: eigenschaften.sheenRauheit });
+      material.sheenColor.set(eigenschaften.sheenFarbe);
+    }
+    if (eigenschaften.clearcoat) Object.assign(material, { clearcoat: eigenschaften.clearcoat, clearcoatRoughness: eigenschaften.clearcoatRauheit });
+  }
   if (versatz) Object.assign(material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
   const uniforms = {
     uMarkPunkte: { value: Array.from({ length: MAX_ANKER }, () => new THREE.Vector3()) },
@@ -1100,13 +1195,42 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
     uBlass: { value: 0 },
     uGrund: grund,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
+    uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
   };
   material.userData.uniforms = uniforms;
+  material.userData.art = art;
+  // Höhenverlauf `struktur` (−1 bis 1) je Art; Fasern blenden dort aus, wo die Fläche quer zur Achse steht (Enden, Kuppen).
+  const farbteil = {
+    knochen: `float struktur = knochenStruktur(vWelt);
+float hohl = clamp(-struktur * 1.3, 0.0, 1.0);
+diffuseColor.rgb *= 1.0 + 0.05 * struktur;
+diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.93, 0.72), hohl * 0.75);`,
+    faser: `float laengs = 1.0 - smoothstep(0.35, 0.95, abs(dot(normalize(vNormal), vAchseV)));
+float struktur = faser(vWelt, normalize(vAchseW), ${fasern[0].toFixed(1)}, ${fasern[1].toFixed(1)}) * laengs * (1.0 - 0.85 * sehnenanteil);
+diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`,
+    keine: "float struktur = 0.0;",
+  }[strukturArt];
+  const normalteil = bump ? `normal = hoeckerNormal(normal, struktur, ${bump.toExponential(2)});` : "";
+  const randlicht = wrap
+    ? `#if NUM_DIR_LIGHTS > 0
+{
+  float winkel = dot(normal, directionalLights[0].direction);
+  float durch = max(0.0, (winkel + ${wrap.toFixed(2)}) / ${(1 + wrap).toFixed(2)}) - max(0.0, winkel);
+  totalEmissiveRadiance += diffuseColor.rgb * vec3(${tint.map((t) => t.toFixed(2)).join(", ")}) * directionalLights[0].color * (RECIPROCAL_PI * durch);
+}
+#endif`
+    : "";
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWelt;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWelt = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWelt;\nvarying vec3 vAchseW;\nvarying vec3 vAchseV;\nuniform vec3 uAchse;")
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+vWelt = (modelMatrix * vec4(transformed, 1.0)).xyz;
+vAchseW = mat3(modelMatrix) * uAchse;
+vAchseV = normalize(mat3(modelViewMatrix) * uAchse);`,
+      );
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>\n${RAUSCHEN}`)
       .replace(
@@ -1116,8 +1240,7 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
 sehnenanteil = clamp(vColor.r, 0.0, 1.0);
 diffuseColor.rgb = mix(diffuseColor.rgb, uSehnenFarbe, sehnenanteil);
 #endif
-float struktur = knochenStruktur(vWelt);
-diffuseColor.rgb *= 1.0 + 0.03 * struktur;
+${farbteil}
 float abstand = 1e6;
 for (int i = 0; i < ${MAX_ANKER}; i++) {
   if (i >= uMarkAnzahl) break;
@@ -1132,6 +1255,15 @@ diffuseColor.rgb = mix(diffuseColor.rgb, uMarkFarbe, markierung);`,
 roughnessFactor = mix(roughnessFactor, ${SEHNE_RAUHEIT.toFixed(2)}, sehnenanteil);
 roughnessFactor = clamp(roughnessFactor + 0.08 * struktur, 0.0, 1.0);`,
       )
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${normalteil}`)
+      .replace(
+        "#include <lights_physical_fragment>",
+        `#include <lights_physical_fragment>
+#ifdef USE_SHEEN
+material.sheenColor *= 1.0 + 0.8 * sehnenanteil;
+#endif`,
+      )
+      .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${randlicht}`)
       .replace(
         "#include <colorspace_fragment>",
         `#include <colorspace_fragment>
@@ -1140,7 +1272,7 @@ gl_FragColor.rgb += vec3(0.55, 0.72, 0.90) * 0.16 * saum * (1.0 - uBlass);
 gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});`,
       );
   };
-  material.customProgramCacheKey = () => "knochen-2";
+  material.customProgramCacheKey = () => `gewebe-3-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
   return material;
 }
 
