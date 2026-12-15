@@ -547,6 +547,44 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:has(#quizleiste:not([hidden])) .isoliert { top: 84px; }
 }
 
+/* ---------- Handy quer: Dock senkrecht links, Bühne dazwischen, Spalte rechts (Suche oben, Karte als Seitenblatt) ---------- */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 899.98px) {
+  :root { --sq-links: max(env(safe-area-inset-left), 10px); --sq-rechts: max(env(safe-area-inset-right), 10px); --sq-dock: 72px; --sq-spalte: 40%; --sq-rand: 10px; }
+  .buehne { left: calc(var(--sq-links) + var(--sq-dock) + var(--sq-rand)); right: calc(var(--sq-spalte) + var(--sq-rechts) + var(--sq-rand)); --frei-oben: 8px; --frei-unten: 8px; }
+  .spalte {
+    position: fixed; z-index: 10; top: var(--sicher-oben); right: var(--sq-rechts); bottom: var(--sq-rand); width: var(--sq-spalte);
+    display: flex; flex-direction: column; gap: 8px; min-height: 0; pointer-events: none;
+  }
+  .spalte > * { pointer-events: auto; }
+  .kopf { position: relative; top: auto; left: auto; right: auto; flex: none; }
+  .hinweis { position: static; transform: none; width: auto; max-width: none; margin: 0; flex: none; animation-name: ort-einblenden, licht; }
+  .karte {
+    position: static; flex: 0 1 auto; width: auto; translate: none; min-height: 0; max-height: none; margin: 0; padding: 14px 18px 12px; border-radius: 22px;
+    animation: ort-einblenden var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
+  }
+  .karte.voll { max-height: none; }
+  .griff { display: none; }
+  .karte h2 { font-size: 24px; }
+  .ebenen { left: var(--sq-links); right: auto; top: var(--sicher-oben); bottom: var(--sq-rand); width: var(--sq-dock); display: block; }
+  .dock-leiste { grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: minmax(0, 1fr); width: 100%; height: 100%; padding: 3px 4px; border-radius: 22px; }
+  .dock-item { min-height: 44px; }
+  .dock-item svg { width: 26px; height: 26px; }
+  .dock-item span { font-size: 10.5px; }
+  .regler { position: absolute; left: calc(100% + 8px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
+  .isoliert, .zurueck-chip, .weg-chip { top: 10px; left: 10px; }
+  body:has(#isoliert:not([hidden])) .zurueck-chip, body:has(#isoliert:not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
+  body:has(#isoliert:not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
+  body:has(#quizleiste:not([hidden])) .isoliert { top: 10px; }
+  /* Quiz-Runde: Stand und „Abfrage beenden“ in einer Zeile, damit die Frage darunter ganz sichtbar bleibt */
+  .quizleiste:has(#quiz-ende:not([hidden])) { padding: 8px 8px 10px 14px; gap: 6px; }
+  .quizleiste:has(#quiz-ende:not([hidden])) .quiz-stand { flex: 1 1 0; min-width: 0; }
+  .quizleiste:has(#quiz-ende:not([hidden])) #quiz-ende { order: 1; padding: 0 12px; }
+  .quizleiste:has(#quiz-ende:not([hidden])) .quiz-balken { order: 2; }
+  .quizleiste:has(#quiz-ende:not([hidden])) #quiz-zuruecksetzen { display: none; }
+  .gesten { top: auto; bottom: 10px; max-width: calc(100% - 12px); }
+  .zurueck { right: 10px; bottom: 10px; }
+}
+
 /* ---------- Bewegung ---------- */
 /* Räumliches kommt als Feder aus der Ausgangslage (zwei Stützpunkte, die Kurve macht das Nachschwingen); Deckkraft separat, ohne Feder. */
 @keyframes licht { from { opacity: 0; } }

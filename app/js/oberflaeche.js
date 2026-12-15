@@ -33,7 +33,8 @@ function bindeBlatt(blatt, schliessen) {
   const SCHLIESS_ZUG = 60; // px unter „halb“ (nach Projektion), ab denen das Blatt schließt
   const VORAUS = 0.2; // s: so weit wird die Bewegung vorausgerechnet
   const DAUER = 500; // ms, wie --d-feder
-  const schmal = () => !fenster.matchMedia("(min-width: 900px)").matches;
+  // Blatt zum Ziehen nur im Hochformat unter 900 px; im Querformat (Handy quer) ist die Karte ein festes Seitenblatt.
+  const schmal = () => !fenster.matchMedia("(min-width: 900px), (orientation: landscape) and (max-height: 500px)").matches;
   const ohneBewegung = () => fenster.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let griff = null;
   let anlauf = null; // Finger/Maus ist unten, aber noch kein Zug
