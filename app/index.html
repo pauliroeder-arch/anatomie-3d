@@ -556,7 +556,9 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     display: flex; flex-direction: column; gap: 8px; min-height: 0; pointer-events: none;
   }
   .spalte > * { pointer-events: auto; }
-  .kopf { position: relative; top: auto; left: auto; right: auto; flex: none; }
+  .kopf { position: relative; top: auto; left: auto; right: auto; flex: none; gap: 6px; }
+  .quiz-schalter { padding: 0 8px 0 12px; gap: 6px; }
+  #quellen-knopf { width: 44px; height: 44px; }
   .hinweis { position: static; transform: none; width: auto; max-width: none; margin: 0; flex: none; animation-name: ort-einblenden, licht; }
   .karte {
     position: static; flex: 0 1 auto; width: auto; translate: none; min-height: 0; max-height: none; margin: 0; padding: 14px 18px 12px; border-radius: 22px;
@@ -632,7 +634,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:has(#tour:not([hidden])) .karte, body:has(#tour:not([hidden])) .karte.voll { max-height: none; bottom: auto; }
   body:has(#tour:not([hidden])) .zurueck { bottom: calc(var(--sq-rand) + var(--tour-h) + 8px); }
   body:has(#tour:not([hidden])) .gesten { visibility: hidden; }
-  .vorschlaege { width: auto; right: 0; }
+  .suche { position: static; }
+  .vorschlaege { left: 0; right: 0; width: auto; top: calc(var(--kopf-h) + 4px); max-height: calc(100svh - var(--sicher-oben) - 70px); }
 }
 
 /* ---------- Bewegung ---------- */
