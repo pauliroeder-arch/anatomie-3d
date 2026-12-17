@@ -12,7 +12,7 @@ Du **planst und prüfst** selbst; die **Umsetzung** gibst du in klar abgegrenzte
 
 ## 2. Was die App ist (nicht neu erfinden)
 
-- **Web-App** (three.js, ES-Module, kein Framework), ausgeliefert als **eine HTML-Datei** (`npm run einzeldatei` → `dist/index.html`, ≤ 12 MB) und als **Claude-Artifact** `e76484a4-ed4d-4964-b374-49102f0145ee` veröffentlicht. **Keine native Android/iOS-App**, kein Play Store – Store-, Monetarisierungs- und Android-Wrapper-Themen sind **nicht** Teil dieses Auftrags.
+- **Web-App** (three.js, ES-Module, kein Framework), ausgeliefert als **eine HTML-Datei** (`npm run einzeldatei` → `dist/index.html`, ≤ 12 MB) und als **Claude-Artifact** `e76484a4-ed4d-4964-b374-49102f0145ee` veröffentlicht. **Keine native Android/iOS-App**, kein Play Store – Store-Veröffentlichung kommt **nach** der Probe (Paket P7); Monetarisierung ist nicht Teil dieses Auftrags.
 - **Inhalte:** ganzer Bewegungsapparat ohne Schädel: 181 Knochen, 260 Knochenpunkte, 253 Muskeln/Sehnen, 137 Bänder, 114 Gelenkknorpel, 74 Nerven, 31 Organe. Texte nur aus `content/zusammenfassung.md` (Skript + DocCheck/Wikipedia mit Link); die Pipeline (`pipeline/*.py`, `build_inhalte.py`) prüft jede Kartenzeile wörtlich dagegen. **Keine anatomischen Fakten erfinden**; Varianten und widersprüchliche Quellen kennzeichnen (wie in Abschnitt 5b/7).
 - **Schon gebaut (bewahren):** Design „Vitrine“ (dunkle Bühne, Glas mit Lichtkante, echte Federkurven, Linienzeichnungen), Dock mit 5 Ebenen + Durchsicht-Regler (gilt der obersten sichtbaren Ebene), Karte als natives Blatt (Rastpunkte, Schwung), iPad-Blatt, Querformat, Gesten-Hilfe, Ansicht zurücksetzen, Doppeltipp leer = zurücksetzen / auf Struktur = wegnehmen (mit „Zurück“/„Alle zeigen“), Zurück-Chip, Merken-Stern, Lern-Touren (6), Tastenkürzel, Lichtpunkt-Ladezeichnung, realistische Oberflächen, Quiz mit Freitext, Auto-Abfrage in 10er-Runden mit Wiederholung, Fortschritt in der Artifact-Datenbank. In Arbeit: Prüfungsmodus (Selbstbewertung + Leitner + Nerven im Quiz, Branch `claude/8b-g`), Ladebild ohne Vorschau + Dock mit Wölbung (`claude/8c-dock`).
 - **Pläne und Nachweise:** `docs/superpowers/specs/`, `docs/superpowers/plans/` (zuletzt `2026-12-14-stufe-8b-erlebnis.md`), Recherche `docs/recherche/2026-12-15-wettbewerb-und-design.md`, Prüfbilder `docs/pruefung/`. Projektregeln: `CLAUDE.md` (Deutsch, keine Lernfragen zu Technik an die Nutzerin bzw. den Nutzer, Anatomie-Denkfragen erlaubt).
@@ -27,6 +27,22 @@ Eine **premium wirkende, intuitive Lernplattform**, die (1) Anatomie verständli
 Jede Funktion braucht einen klaren Nutzen; nichts nur Spektakuläres. Bestehendes nicht ohne Grund umbauen; erst lesen, dann ändern. Nichts behaupten, was nicht getestet ist.
 
 ## 5. Arbeitspakete (priorisiert; je Paket Spec → Plan → Umsetzung → Prüfung)
+
+### P0 – Probe-Artefakt für die Klasse (zuerst, Nutzerwunsch 17.12.)
+Das Claude-Artifact ist die **Probe-Version für Klassenkameradinnen und -kameraden**, bevor eine eigenständige App entsteht. Freigeben („Jeder mit dem Link“) macht die Nutzerin bzw. der Nutzer im Teilen-Menü; danach beim Veröffentlichen `shared_live` mitgeben. Bis dahin muss die App **für fremde Nutzer** taugen:
+- **Lernstand pro Person** (Artifact-Datenbank `user`-Bereich) prüfen: niemand sieht oder überschreibt fremden Fortschritt; ohne Anmeldung/Speicher klarer Hinweis, App läuft trotzdem.
+- **„Fehler melden“** schickt heute eine Zeile „im Chat einfügen“ – für Mitschüler unbrauchbar. Ersetzen durch eine **Meldung in die Artifact-Datenbank** (gemeinsame Sammlung „meldungen“: Struktur-ID, Text, Zeit, ohne Namen), die die leitende Sitzung mit `db_list` lesen kann; Danke-Bestätigung in der App.
+- **Erster Eindruck für Fremde:** kurzer Willkommens-Hinweis (Was ist das? Für wen? „Inhalte aus der Zusammenfassung einer Physio-Ausbildung, ohne Gewähr“), Gesten-Hilfe, Quellen/Lizenzen gut erreichbar.
+- **Robustheit:** langsames Netz, alte Geräte, kein WebGL – nie leerer Bildschirm.
+- **Kurze Nutzer-Rückmeldung** (optional, anonym): „Hat dir das geholfen? 👍/👎 + Satz“ in derselben Datenbank-Sammlung.
+
+### P7 – Veröffentlichbare App (nach der Probe)
+Ziel: dieselbe Web-App als **eigenständige, installierbare App** – zuerst **PWA** (Web-App-Manifest, Symbole, Service Worker für Offline, „Zum Home-Bildschirm“), gehostet z. B. über GitHub Pages; danach optional **App Store / Google Play** über eine Hülle (z. B. Capacitor), wenn die PWA trägt. Dafür:
+- **Keine Laufzeit-Abhängigkeit von fremden Servern** (three.js und Literata heute über jsDelivr/Google Fonts → mitliefern), Inhalte offline.
+- **Speicher** ohne Claude-Datenbank (IndexedDB lokal, optional Konto/Sync später) – gleiche Schnittstelle wie heute in `fortschritt.js`.
+- **Lizenzen:** Z-Anatomy-Modelle CC BY-SA 4.0 (Namensnennung + abgeleitete Modelle unter gleicher Lizenz), three.js MIT, Literata OFL – im Info-Dialog und Store-Eintrag; Inhalte der Zusammenfassung: Rechte/Quellen klären (DocCheck/Wikipedia zitiert, keine Skripttexte im Wortlaut).
+- **Datenschutz:** Datenschutzerklärung, keine Tracker; Store-Anforderungen (Altersfreigabe, Barrierefreiheit) prüfen.
+- Store-Texte/-Bilder erst, wenn die App steht (Bildschirmfotos aus `docs/pruefung/`).
 
 ### P1 – Quiz mobil-tauglich (größter Abbruchgrund)
 - **Drei Antwortarten je Frage wählbar:**
