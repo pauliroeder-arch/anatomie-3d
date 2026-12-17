@@ -183,6 +183,24 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
       }
       if (geaendert) schreibe();
     },
+    /** Kopie des ganzen Standes (für „Rückgängig“ nach dem Zurücksetzen). */
+    momentaufnahme: () => ({ geschafft: [...geschafft], karten: Object.fromEntries(karten) }),
+    /** Stellt eine Momentaufnahme wieder her: Geschafftes kommt zurück, bei einer Karte gewinnt die jüngere Bewertung. */
+    stelleWiederHer({ geschafft: liste = [], karten: alte = {} } = {}) {
+      for (const s of liste) {
+        if (!gueltig(s)) continue;
+        geschafft.add(s);
+        grab.delete(s);
+      }
+      for (const [s, k] of Object.entries(alte)) {
+        if (!gueltig(s) || !gueltigeKarte(k)) continue;
+        const eigene = karten.get(s);
+        if (!eigene || eigene.z < k.z) karten.set(s, { fach: k.fach, faellig: k.faellig, z: k.z });
+        grab.delete(s);
+      }
+      melden();
+      schreibe();
+    },
     /** Die Karte im Wiederholungsplan ({ fach, faellig }) oder null, wenn noch nie bewertet. */
     karte: (schluessel) => {
       const k = karten.get(schluessel);

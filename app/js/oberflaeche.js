@@ -1,7 +1,7 @@
 // Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
 import { zeigeKarte } from "./karte.js";
 import { wegpunktSymbol } from "./touren.js";
-import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz, mitRueckfrage } from "./quizkarte.js";
+import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz } from "./quizkarte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 export const EBENEN = ["knochen", "baender", "nerven", "muskeln", "organe"];
@@ -252,6 +252,8 @@ function beobachteTastatur(dokument) {
   pruefe();
 }
 
+const RUECKGAENGIG_MS = 10_000;
+
 export function baueOberflaeche(dokument) {
   const element = (id) => dokument.getElementById(id);
   const lage = element("lage");
@@ -266,7 +268,8 @@ export function baueOberflaeche(dokument) {
   let gescheitert = false;
   let schliesseKarte = () => {};
   let allesZeigen = () => {};
-  let rueckfrageZurueck = () => {};
+  let rueckTimer = null;
+  let rueckaktion = null;
 
   lage.textContent = ladeText(0, 0);
   element("neu-laden").addEventListener("click", () => dokument.defaultView.location.reload());
@@ -276,7 +279,7 @@ export function baueOberflaeche(dokument) {
   // Escape schließt die Karte, ohne Karte beendet es die Isolierung; außer ein anderes Element hat die Taste schon
   // verbraucht (Vorschlagsliste, Dialog).
   dokument.addEventListener("keydown", (ereignis) => {
-    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open) return;
+    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open || element("einstellungen").open) return;
     if (!karte.hidden) schliesseKarte();
     else if (!isoliertLeiste.hidden) allesZeigen();
   });
@@ -294,6 +297,13 @@ export function baueOberflaeche(dokument) {
   const blatt = bindeBlatt(karte, () => schliesseKarte());
   beobachteTastatur(dokument);
 
+  element("rueckgaengig-knopf").addEventListener("click", () => {
+    const aktion = rueckaktion;
+    clearTimeout(rueckTimer);
+    rueckaktion = null;
+    element("rueckgaengig").hidden = true;
+    aktion?.();
+  });
   element("quellen-knopf").addEventListener("click", () => quellen.showModal());
   element("quellen-zu").addEventListener("click", () => quellen.close());
   // Ein Klick neben den Dialog (auf den abgedunkelten Grund) schließt ihn.
@@ -335,14 +345,73 @@ export function baueOberflaeche(dokument) {
       if (!modell) karte.classList.remove("voll");
       else blatt.neuerGriff();
     },
-    /** schalter(an) für den Schalter „Quiz“; er bleibt gesperrt bis `gibQuizFrei()`. starte(), beende() und
-     *  zuruecksetzen() gehören den Knöpfen der Quiz-Leiste; „Fortschritt zurücksetzen“ fragt vorher inline nach. */
-    verbindeQuiz({ schalter, starte, beende, zuruecksetzen }) {
+    /** schalter(an) für den Schalter „Quiz“; er bleibt gesperrt bis `gibQuizFrei()`. starte() und beende() gehören
+     *  den Knöpfen der Quiz-Leiste. */
+    verbindeQuiz({ schalter, starte, beende }) {
       const knopf = element("quiz-an");
       knopf.addEventListener("change", () => schalter(knopf.checked));
       element("quiz-start").addEventListener("click", () => starte?.());
       element("quiz-ende").addEventListener("click", () => beende?.());
-      rueckfrageZurueck = mitRueckfrage(element("quiz-zuruecksetzen"), "Wirklich zurücksetzen?", () => zuruecksetzen?.());
+    },
+    /** Einstellungen-Blatt (Zahnrad im Info-Dialog): „Fortschritt zurücksetzen“ in zwei Schritten (erst die Folge
+     *  lesen, dann „Ja, alles löschen“), danach 10 s „Rückgängig“. anzahl() = Zahl der Strukturen im Vorrat,
+     *  zuruecksetzen() löscht und gibt die Momentaufnahme zurück, stelleWiederHer(momentaufnahme) macht es rückgängig. */
+    verbindeEinstellungen({ anzahl, zuruecksetzen, stelleWiederHer, dauer = RUECKGAENGIG_MS }) {
+      const dialog = element("einstellungen");
+      const frage = element("zuruecksetzen-frage");
+      const start = element("zuruecksetzen-start");
+      const zeigeFrage = (an) => {
+        frage.hidden = !an;
+        start.hidden = an;
+        if (an) {
+          element("zuruecksetzen-folge").textContent = `Alle ${anzahl?.() ?? 0} Strukturen und Wiederholungen werden gelöscht.`;
+          element("zuruecksetzen-nein").focus();
+        }
+      };
+      element("einstellungen-knopf").addEventListener("click", () => {
+        quellen.close();
+        zeigeFrage(false);
+        dialog.showModal();
+      });
+      element("einstellungen-zu").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (ereignis) => ereignis.target === dialog && dialog.close());
+      dialog.addEventListener("close", () => zeigeFrage(false));
+      start.addEventListener("click", () => zeigeFrage(true));
+      element("zuruecksetzen-nein").addEventListener("click", () => {
+        zeigeFrage(false);
+        start.focus();
+      });
+      element("zuruecksetzen-ja").addEventListener("click", async () => {
+        const knopf = element("zuruecksetzen-ja");
+        knopf.disabled = true;
+        try {
+          const vorher = await zuruecksetzen?.();
+          dialog.close();
+          this.zeigeRueckgaengig("Fortschritt gelöscht.", async () => {
+            await stelleWiederHer?.(vorher);
+            this.zeigeHinweis("Fortschritt wiederhergestellt.");
+            setTimeout(() => this.verbirgHinweis("Fortschritt wiederhergestellt."), 4000);
+          }, dauer);
+        } finally {
+          knopf.disabled = false;
+        }
+      });
+    },
+    /** Hinweis mit „Rückgängig“ für `dauer` ms (eine Leiste zeigt, wie viel Zeit bleibt); ein neuer ersetzt den alten. */
+    zeigeRueckgaengig(text, beiRueckgaengig, dauer = RUECKGAENGIG_MS) {
+      const box = element("rueckgaengig");
+      clearTimeout(rueckTimer);
+      element("rueckgaengig-text").textContent = text;
+      box.style.setProperty("--dauer", `${dauer}ms`);
+      box.hidden = false;
+      box.classList.remove("laeuft");
+      void box.offsetWidth; // Leiste von vorn starten
+      box.classList.add("laeuft");
+      rueckaktion = beiRueckgaengig;
+      rueckTimer = setTimeout(() => {
+        box.hidden = true;
+        rueckaktion = null;
+      }, dauer);
     },
     /** Schalter „Quiz“ bedienbar machen (Inhalte und 3D-Ansicht sind da). */
     gibQuizFrei() {
@@ -353,8 +422,6 @@ export function baueOberflaeche(dokument) {
       element("quiz-an").checked = an;
       element("suchform").hidden = an;
       element("quizleiste").hidden = !an;
-      rueckfrageZurueck();
-      element("quiz-zuruecksetzen").hidden = !an;
       suchfeld.leere();
     },
     /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)

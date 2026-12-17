@@ -270,10 +270,20 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     zeigeStand();
   }
 
-  /** Alles Geschaffte vergessen (alle abfragbaren Strukturen aller Ebenen). */
+  /** Alles Geschaffte vergessen (alle abfragbaren Strukturen aller Ebenen). Eine laufende Runde endet. Gibt die
+   *  Momentaufnahme vor dem Löschen zurück (für `stelleWiederHer`). */
   async function setzeZurueck() {
     await fortschritt.bereit;
+    const vorher = fortschritt.momentaufnahme();
+    beendeRunde();
     fortschritt.vergiss(alleSchluessel);
+    zeigeStand();
+    return vorher;
+  }
+
+  /** Das Zurücksetzen rückgängig machen. */
+  function stelleWiederHer(momentaufnahme) {
+    fortschritt.stelleWiederHer(momentaufnahme);
     zeigeStand();
   }
 
@@ -305,6 +315,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     starteRunde,
     beendeRunde,
     setzeZurueck,
+    stelleWiederHer,
+    /** Zahl der abfragbaren Strukturen (alle Ebenen): so viele löscht „Fortschritt zurücksetzen“. */
+    anzahl: () => alleSchluessel.length,
     /** Stand der Leiste neu zeigen (nach einem Ebenenwechsel). */
     aktualisiere: zeigeStand,
   };

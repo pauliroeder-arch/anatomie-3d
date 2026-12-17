@@ -201,3 +201,98 @@ test("Felder einzeln: Enter und Weiter springen, Eingaben bleiben, letztes Feld 
   assert.equal(await seite.locator('#karte .quiz-ergebnis[data-feld="name"]').getAttribute("data-richtig"), "ja");
   sauber(g);
 });
+
+// ---- Einstellungen: Fortschritt zurücksetzen (Punkt 3) ----
+
+/** Ersatz-`window.claude` mit einem Dokument im Speicher (wie in quiz.test.mjs); Schreibvorgänge in `window.__schreibvorgaenge`. */
+const mitSpeicher = (start) => (seite) =>
+  seite.addInitScript((start) => {
+    let dokument = { version: 1, geschafft: start };
+    window.__schreibvorgaenge = [];
+    const db = {
+      doc: () => ({
+        get: async () => ({ exists: true, data: () => dokument }),
+        set: async (obj) => {
+          dokument = structuredClone(obj);
+          window.__schreibvorgaenge.push(structuredClone(obj));
+        },
+      }),
+    };
+    window.claude = { use: async (name) => (name === "db" ? db : name === "user" ? { id: async () => "u1" } : null) };
+  }, start);
+const KNOCHEN = ["knochen:Os coxae", "knochen:Os sacrum", "knochen:Os coccygis"];
+const geschafftText = (seite) => seite.locator("#quiz-stand").textContent();
+const oeffneEinstellungen = async (seite) => {
+  await seite.locator("#quellen-knopf").click();
+  await seite.locator("#einstellungen-knopf").click();
+  await seite.locator("#einstellungen").waitFor({ state: "visible" });
+};
+
+for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer"]) {
+  test(`Zurücksetzen: nur in den Einstellungen, nur mit Bestätigung, danach 10 s Rückgängig (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, geraet, { vorher: mitSpeicher(KNOCHEN) });
+    const { seite } = g;
+    await quizAn(seite);
+    await seite.waitForFunction(() => /^Tippe eine Struktur an\. · 3 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
+    // Raus aus der Quizleiste
+    assert.equal(await seite.locator("#quizleiste").getByText("Fortschritt zurücksetzen").count(), 0);
+    assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+    await oeffneEinstellungen(seite);
+    const dialog = await kasten(seite, "#einstellungen");
+    assert.ok(dialog.oben >= 0 && dialog.unten <= GERAETE[geraet].hoehe && dialog.rechts <= GERAETE[geraet].breite, JSON.stringify(dialog));
+    // Ein Tipp allein löscht nichts: es kommt die Folge, mit Zahl
+    assert.equal(await seite.locator("#zuruecksetzen-frage").isHidden(), true);
+    await seite.locator("#zuruecksetzen-start").click();
+    assert.match(await seite.locator("#zuruecksetzen-folge").innerText(), /^Alle \d+ Strukturen und Wiederholungen werden gelöscht\.$/);
+    await seite.waitForTimeout(300);
+    assert.match(await geschafftText(seite), /3 von \d+ geschafft/);
+    // Abbrechen löscht nichts und nimmt die Rückfrage zurück
+    await seite.locator("#zuruecksetzen-nein").click();
+    assert.equal(await seite.locator("#zuruecksetzen-frage").isHidden(), true);
+    assert.equal(await seite.locator("#zuruecksetzen-start").isVisible(), true);
+    assert.match(await geschafftText(seite), /3 von \d+ geschafft/);
+    assert.equal(await seite.locator("#rueckgaengig").isHidden(), true);
+    // Schließen und wieder öffnen: wieder erst die Frage
+    await seite.keyboard.press("Escape");
+    await oeffneEinstellungen(seite);
+    assert.equal(await seite.locator("#zuruecksetzen-frage").isHidden(), true);
+    // Ja: gelöscht, Blatt zu, 10 s Rückgängig
+    await seite.locator("#zuruecksetzen-start").click();
+    await seite.locator("#zuruecksetzen-ja").click();
+    await seite.waitForFunction(() => /^Tippe eine Struktur an\. · 0 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
+    await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 0);
+    assert.equal(await seite.locator("#einstellungen").isVisible(), false);
+    const rueck = seite.locator("#rueckgaengig");
+    assert.equal(await rueck.isVisible(), true);
+    assert.equal(await rueck.evaluate((e) => e.style.getPropertyValue("--dauer")), "10000ms");
+    const lage = await kasten(seite, "#rueckgaengig");
+    assert.ok(lage.unten <= GERAETE[geraet].hoehe && lage.oben >= 0 && lage.links >= 0 && lage.rechts <= GERAETE[geraet].breite, JSON.stringify(lage));
+    // Rückgängig stellt alles wieder her, auch im Speicher
+    await seite.getByRole("button", { name: "Rückgängig" }).click();
+    await seite.waitForFunction(() => /^Tippe eine Struktur an\. · 3 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
+    await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 3);
+    assert.equal(await rueck.isHidden(), true);
+    sauber(g);
+  });
+}
+
+test("Rückgängig verfällt nach 10 Sekunden; die Runde endet beim Zurücksetzen", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { vorher: mitSpeicher(KNOCHEN) });
+  const { seite } = g;
+  await quizAn(seite);
+  await seite.locator("#quiz-start").click();
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+  await seite.clock.install();
+  await oeffneEinstellungen(seite);
+  await seite.locator("#zuruecksetzen-start").click();
+  await seite.locator("#zuruecksetzen-ja").click();
+  await seite.locator("#rueckgaengig").waitFor({ state: "visible" });
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true, "die Runde läuft nicht mit gelöschtem Stand weiter");
+  assert.equal(await seite.locator("#karte").isHidden(), true);
+  await seite.clock.fastForward(9_000);
+  assert.equal(await seite.locator("#rueckgaengig").isVisible(), true, "nach 9 s noch da");
+  await seite.clock.fastForward(1_500);
+  assert.equal(await seite.locator("#rueckgaengig").isHidden(), true, "nach 10 s weg");
+  assert.equal((await seite.evaluate(() => window.__schreibvorgaenge.at(-1).geschafft)).length, 0, "gelöscht bleibt gelöscht");
+  sauber(g);
+});

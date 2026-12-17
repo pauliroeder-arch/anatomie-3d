@@ -65,10 +65,10 @@ test("Schalter blendet Suche aus und leert sie", { timeout: 90_000 }, async (t) 
   assert.equal(await seite.locator("#suche").inputValue(), "");
   assert.equal(await seite.locator("#quizleiste").isVisible(), true);
   assert.match(await seite.locator("#quiz-stand").textContent(), /^Tippe eine Struktur an\. · \d+ von \d+ geschafft$/);
-  // Freies Üben: Start und Zurücksetzen sind da, Ende nicht; ohne Speicher steht der Hinweis da.
+  // Freies Üben: Start ist da, Ende nicht; „Fortschritt zurücksetzen“ steht nicht mehr in der Leiste (Einstellungen).
   assert.equal(await seite.locator("#quiz-start").isVisible(), true);
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
-  assert.equal(await seite.locator("#quiz-zuruecksetzen").isVisible(), true);
+  assert.equal(await seite.locator("#quizleiste").getByText("Fortschritt zurücksetzen").count(), 0);
   assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt wird nur bis zum Schließen gemerkt.");
   sauber(geoeffnet);
 });
@@ -655,26 +655,19 @@ test("Tipp während der Runde wählt nichts; Quiz aus beendet die Runde", { time
   sauber(geoeffnet);
 });
 
-test("Zurücksetzen mit Rückfrage", { timeout: 90_000 }, async (t) => {
+test("Zurücksetzen über die Einstellungen: erst Folge lesen, dann löschen", { timeout: 90_000 }, async (t) => {
   const start = KNOCHEN_SCHLUESSEL.slice(0, 3);
   const geoeffnet = await oeffneRunde(t, { start });
   const { seite } = geoeffnet;
   await quizAn(seite);
   await warteStand(seite, new RegExp(`3 von ${N} geschafft`));
-  const knopf = seite.locator("#quiz-zuruecksetzen");
-  assert.equal(await knopf.innerText(), "Fortschritt zurücksetzen");
-  await knopf.click();
-  assert.equal(await knopf.innerText(), "Wirklich zurücksetzen?");
-  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`), "erster Klick setzt schon zurück");
-  // Ohne zweiten Klick fällt die Frage nach 5 Sekunden zurück.
-  await seite.waitForFunction(() => document.getElementById("quiz-zuruecksetzen").textContent === "Fortschritt zurücksetzen", null, {
-    timeout: 8000,
-  });
-  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`));
-  await knopf.click();
-  await knopf.click();
+  await seite.locator("#quellen-knopf").click();
+  await seite.locator("#einstellungen-knopf").click();
+  await seite.locator("#zuruecksetzen-start").click();
+  assert.match(await seite.locator("#zuruecksetzen-folge").innerText(), /^Alle \d+ Strukturen und Wiederholungen werden gelöscht\.$/);
+  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`), "die Rückfrage löscht noch nichts");
+  await seite.locator("#zuruecksetzen-ja").click();
   await warteStand(seite, new RegExp(`0 von ${N} geschafft`));
-  assert.equal(await knopf.innerText(), "Fortschritt zurücksetzen");
   await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 0);
   sauber(geoeffnet);
 });
