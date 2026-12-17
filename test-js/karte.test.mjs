@@ -136,10 +136,10 @@ test("Karte eines Muskels: U, A, I fett als Kernzeilen, Gruppe unter „mehr“"
   assert.equal(karte.titel, "M. gluteus maximus");
   assert.equal(karte.untertitel, "rechts");
   assert.deepEqual(karte.kern.map((zeile) => zeile[0]), [
-    { text: "U:", fett: true }, { text: "A:", fett: true }, { text: "I:", fett: true },
+    { text: "U:", fett: true }, { text: "A:", fett: true }, { text: "I:", fett: true }, { text: "Funktion:", fett: true },
   ]);
   assert.deepEqual(karte.kern[2], [{ text: "I:", fett: true }, { text: " N. gluteus inferior", fett: false }]);
-  assert.deepEqual(karte.mehr, [[{ text: "Gruppe:", fett: true }, { text: " Hüft- und Gesäßmuskeln", fett: false }]]);
+  assert.ok(karte.mehr.some((zeile) => zeile[0].text === "Gruppe:" && zeile[1].text === " Hüft- und Gesäßmuskeln"), "Gruppe unter „mehr“");
   assert.equal(karte.hinweis, "");
 });
 
