@@ -1,5 +1,5 @@
-// Die Modelle der Entwicklungsfassung (app/ mit mehreren Dateien). Die veröffentlichte Einzeldatei
-// (npm run einzeldatei) bettet genau diese Dateien gepackt ein, siehe app/js/eingebettet.js.
+// Die Modelle der Entwicklungsfassung (app/ mit mehreren Dateien). Die veröffentlichte Einzeldatei lädt sie als
+// Artifact-Assets, deren Adressen scripts/modell-assets.json nennt (siehe app/js/eingebettet.js).
 export const MODELLE = {
   knochen: "models/knochen.glb",
   baender: "models/baender.glb",

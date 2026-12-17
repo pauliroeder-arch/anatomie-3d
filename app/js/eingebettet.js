@@ -7,6 +7,13 @@ export function eingebetteteDaten(dokument) {
   return element ? JSON.parse(element.textContent) : null;
 }
 
+/** Adressen der Modelle (Artifact-Assets) aus <script type="application/json" id="modell-urls">: Name → URL;
+ *  null, wenn die Seite keine nennt. */
+export function modellUrls(dokument) {
+  const element = dokument.getElementById("modell-urls");
+  return element ? JSON.parse(element.textContent) : null;
+}
+
 /** Modell mit diesem Namen aus <script type="application/octet-stream" id="modell-<name>">: Base64 einer
  *  gzip-Datei, im Browser entpackt. null, wenn keins eingebettet ist (Entwicklungsfassung). */
 export async function eingebettetesModell(dokument, name) {

@@ -1,6 +1,6 @@
 // Einstieg: Oberfläche sofort, Inhalte und 3D-Ansicht parallel. Fällt die 3D-Ansicht aus, bleibt der Rest bedienbar.
 import { DATEIEN_DER_EBENE, MODELLE } from "./modell.js";
-import { eingebetteteDaten, eingebettetesModell } from "./eingebettet.js";
+import { eingebetteteDaten, eingebettetesModell, modellUrls } from "./eingebettet.js";
 import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, suche } from "./suche.js";
@@ -336,6 +336,12 @@ function aeussereEbene() {
   return anzeige.muskeln ? "muskeln" : anzeige.nerven ? "nerven" : anzeige.baender ? "baender" : anzeige.knochen ? "knochen" : anzeige.organe ? "organe" : "knochen";
 }
 
+/** Quelle eines Modells: seine Asset-Adresse (Einzeldatei), sonst eingebettete Bytes, sonst die Datei der
+ *  Entwicklungsfassung. Eine Adresse lädt der Viewer per fetch mit echtem Ladestand. */
+async function modellQuelle(name) {
+  return modellUrls(document)?.[name] ?? (await eingebettetesModell(document, name)) ?? MODELLE[name];
+}
+
 /** Lädt eine Ebene einmal, mit allen ihren Dateien: eingebettet (Einzeldatei) oder als Datei
  *  (Entwicklungsfassung). Scheitert es, darf der nächste Versuch neu laden. */
 function ladeEbene(name) {
@@ -343,7 +349,10 @@ function ladeEbene(name) {
     const { ladeMitFortschritt } = await import("./viewer.js");
     const puffer = await Promise.all(
       (DATEIEN_DER_EBENE[name] ?? [name]).map(
-        async (datei) => (await eingebettetesModell(document, datei)) ?? ladeMitFortschritt(MODELLE[datei], () => {}),
+        async (datei) => {
+          const quelle = await modellQuelle(datei);
+          return typeof quelle === "string" ? ladeMitFortschritt(quelle, () => {}) : quelle;
+        },
       ),
     );
     const aussehen = Object.fromEntries(
@@ -365,7 +374,7 @@ async function ladeAnsicht() {
   try {
     const { erstelleViewer } = await import("./viewer.js");
     atlas.viewer = await erstelleViewer(ui.ansicht, {
-      modell: (await eingebettetesModell(document, "knochen")) ?? MODELLE.knochen,
+      modell: await modellQuelle("knochen"),
       beiFortschritt: (geladen, gesamt) => {
         ui.zeigeFortschritt(geladen, gesamt);
         start.fortschritt(geladen, gesamt);
