@@ -75,6 +75,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     const nr = lauf;
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
+    let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
     const zeichne = () => {
       const richtig = frageRichtig(wertungen);
       // In der Runde klappt „Karte zeigen“ die Karte in der Wertung auf (die Infokarte wäre eine Sackgasse).
@@ -103,7 +104,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
           },
         });
       }
+      const aufgleiten = erstes;
+      erstes = false;
       ui.quizKarte.zeigeWertung(fragenDaten, wertungen, {
+        aufgleiten,
         beiWertung(feld, wert) {
           if (nr !== lauf) return;
           wertungen = wertungen.map((w) => (w.feld === feld ? { ...w, richtig: wert } : w));

@@ -122,8 +122,9 @@ function baueNoten(neu, element, { note, beiNote }) {
 
 /** Wertung: je Feld Antwort, Lösung, Hinweis und das Urteil als Wort und Symbol; darunter das Gesamtergebnis, die ganze
  *  Karte und die Knöpfe. beiWertung(feldname, richtig) für jede Selbst- und Umkehr-Wertung. `bewertung` =
- *  { note, beiNote(id) }: vier Knöpfe „Nochmal“ bis „Leicht“, der gewählte ist `note` (null = keiner). */
-export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeilen = [], knoepfe = [], bewertung = null }) {
+ *  { note, beiNote(id) }: vier Knöpfe „Nochmal“ bis „Leicht“, der gewählte ist `note` (null = keiner). `aufgleiten`
+ *  lässt die Ergebnisse beim ersten Zeigen aufgleiten (nicht beim Neuzeichnen nach einer Wahl). */
+export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeilen = [], knoepfe = [], bewertung = null, aufgleiten = false }) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
   const titel = neu("h2", "", "Auflösung");
@@ -176,6 +177,10 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     k.disabled = Boolean(gesperrt);
     unten.append(k);
   }
+  if (aufgleiten) [gesamt, ...bloecke, noten].filter(Boolean).forEach((knoten, i) => {
+    knoten.classList.add("quiz-aufgleiten");
+    knoten.style.setProperty("--i", String(i));
+  });
   element.replaceChildren(kopf, gesamt, ...bloecke, ...(noten ? [noten] : []), karte, unten);
   element.hidden = false;
   titel.focus({ preventScroll: true });

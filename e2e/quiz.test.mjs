@@ -461,12 +461,14 @@ test("Selbstbewertung: Vorgabe, Wahl, „Nochmal“ lässt eine richtige Frage w
   await antwortFalsch();
   assert.deepEqual(await seite.locator(".quiz-bewertung button").allInnerTexts(), ["Nochmal", "Schwer", "Gut", "Leicht"]);
   assert.deepEqual(await gedrueckt(), ["true", "false", "false", "false"]);
+  assert.ok((await seite.locator("#karte .quiz-aufgleiten").count()) > 0, "die Wertung gleitet beim Zeigen auf");
   const maße = await seite.locator(".quiz-bewertung button").evaluateAll((k) =>
     k.map((b) => ({ h: b.getBoundingClientRect().height, y: Math.round(b.getBoundingClientRect().top), umbruch: b.scrollWidth > b.clientWidth })));
   assert.ok(maße.every((m) => m.h >= 44 && !m.umbruch && m.y === maße[0].y), JSON.stringify(maße));
   // eigene Wahl bleibt, auch nach dem Neuzeichnen
   await seite.getByRole("button", { name: "Schwer" }).click();
   assert.deepEqual(await gedrueckt(), ["false", "true", "false", "false"]);
+  assert.equal(await seite.locator("#karte .quiz-aufgleiten").count(), 0, "beim Neuzeichnen nach einer Wahl gleitet nichts erneut");
   assert.equal(await seite.evaluate(() => document.activeElement.dataset.note), "schwer");
   await weiter(seite);
   // 2. Frage richtig: „Gut“ vorausgewählt; „Nochmal“ gewählt zählt wie falsch
