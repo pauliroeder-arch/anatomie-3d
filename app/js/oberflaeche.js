@@ -227,16 +227,22 @@ function beobachteTastatur(dokument) {
   if (!vv) return;
   const wurzel = dokument.documentElement;
   const beruehrung = fenster.matchMedia?.("(pointer: coarse)");
+  const istFeld = () => Boolean(dokument.activeElement?.matches?.("input:not([type=checkbox]):not([type=range]), textarea"));
+  // `voll`: Höhe des Fensters ohne Tastatur. Sie wird gemerkt, solange kein Textfeld den Fokus hat und im Augenblick, in
+  // dem ein Feld ihn bekommt (die Tastatur fährt erst danach hoch); danach gilt sie, bis das Feld den Fokus verliert.
   let voll = Math.max(fenster.innerHeight, vv.height);
+  let warFeld = false;
   let breite = fenster.innerWidth;
   const pruefe = () => {
+    const feld = istFeld();
     if (fenster.innerWidth !== breite) {
       // Gedreht: die Höhe von vorher gilt nicht mehr.
       breite = fenster.innerWidth;
       voll = Math.max(fenster.innerHeight, vv.height);
+    } else if (!feld) {
+      voll = Math.max(fenster.innerHeight, vv.height);
     }
-    voll = Math.max(voll, fenster.innerHeight);
-    const feld = dokument.activeElement?.matches?.("input:not([type=checkbox]):not([type=range]), textarea");
+    warFeld = feld;
     const offen = Boolean(beruehrung?.matches && feld && voll - vv.height > 120);
     const stil = wurzel.style;
     stil.setProperty("--kb", `${offen ? Math.max(0, Math.round(fenster.innerHeight - vv.height - vv.offsetTop)) : 0}px`);
@@ -248,7 +254,10 @@ function beobachteTastatur(dokument) {
   vv.addEventListener("resize", pruefe);
   vv.addEventListener("scroll", pruefe);
   fenster.addEventListener("resize", pruefe);
-  dokument.addEventListener("focusin", pruefe);
+  dokument.addEventListener("focusin", () => {
+    if (!warFeld) voll = Math.max(fenster.innerHeight, vv.height);
+    pruefe();
+  });
   dokument.addEventListener("focusout", () => setTimeout(pruefe, 0));
   pruefe();
 }

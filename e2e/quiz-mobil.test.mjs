@@ -54,13 +54,17 @@ const kasten = (seite, selektor) =>
     return { oben: r.top, unten: r.bottom, links: r.left, rechts: r.right, hoehe: r.height, breite: r.width };
   });
 
-for (const geraet of ["iPhone 15 hoch", "iPhone SE hoch", "iPad Pro 11 hoch"]) {
-  test(`Frage-Blatt: höchstens 35 % der Höhe (${geraet})`, { timeout: 90_000 }, async (t) => {
+for (const geraet of ["iPhone 15 hoch", "iPhone SE hoch", "iPad Pro 11 hoch", "iPhone 15 quer"]) {
+  test(`Frage-Blatt: hochkant höchstens 35 % der Höhe, quer voll benutzbar (${geraet})`, { timeout: 90_000 }, async (t) => {
     const g = await oeffne(t, geraet);
     await muskelFrage(g.seite);
     const karte = await kasten(g.seite, "#karte");
-    assert.ok(karte.hoehe <= GERAETE[geraet].hoehe * 0.35 + 0.5, `Blatt ${karte.hoehe} px von ${GERAETE[geraet].hoehe}`);
+    if (!geraet.includes("quer")) assert.ok(karte.hoehe <= GERAETE[geraet].hoehe * 0.35 + 0.5, `Blatt ${karte.hoehe} px von ${GERAETE[geraet].hoehe}`);
+    else assert.ok(karte.hoehe >= 150 && (await g.seite.locator("#karte").evaluate((k) => k.scrollHeight <= k.clientHeight + 1)), `Querformat: Blatt ${karte.hoehe} px, scrollt`);
     assert.ok(karte.breite <= 600 + 0.5, `Blatt ${karte.breite} px breit`);
+    // Die Knöpfe stehen in einer Reihe (kein Umbruch, der „Weiß ich nicht“ aus dem Blatt schiebt)
+    const oben = await g.seite.locator("#karte .quiz-knoepfe button:visible").evaluateAll((k) => k.map((b) => Math.round(b.getBoundingClientRect().top)));
+    assert.equal(new Set(oben).size, 1, `Knöpfe umgebrochen: ${oben}`);
     sauber(g);
   });
 }
@@ -95,10 +99,12 @@ for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer", "iPad Pro 11 hoch"]) {
 const mitFalscherTastatur = (seite) =>
   seite.addInitScript(() => {
     const vv = new EventTarget();
-    Object.assign(vv, { width: innerWidth, height: innerHeight, offsetTop: 0, offsetLeft: 0, scale: 1 });
+    let verdeckt = 0;
+    Object.assign(vv, { offsetTop: 0, offsetLeft: 0, scale: 1 });
+    Object.defineProperties(vv, { width: { get: () => innerWidth }, height: { get: () => innerHeight - verdeckt } });
     Object.defineProperty(window, "visualViewport", { value: vv, configurable: true });
     window.__tastatur = (hoehe) => {
-      vv.height = innerHeight - hoehe;
+      verdeckt = hoehe;
       vv.dispatchEvent(new Event("resize"));
     };
   });
@@ -114,6 +120,11 @@ test("Kein Autofokus: eine neue Frage öffnet die Tastatur nicht (freies Üben u
   // Erst ein Tipp ins Feld setzt den Fokus.
   await seite.locator("#quiz-feld-name").click();
   assert.equal(await fokus(), "INPUT");
+  // Tastatur auf und wieder zu: die Klasse geht mit
+  await seite.evaluate(() => window.__tastatur(336));
+  await seite.waitForFunction(() => document.body.classList.contains("tastatur"));
+  await seite.evaluate(() => window.__tastatur(0));
+  await seite.waitForFunction(() => !document.body.classList.contains("tastatur"));
   // Runde: auch hier kein Autofokus
   await seite.locator("#quiz-an").uncheck();
   await seite.locator("#quiz-an").check();
@@ -158,6 +169,11 @@ for (const geraet of Object.keys(TASTATUR)) {
       assert.ok(messung.eingabe[1] <= sichtbar + 0.5 && messung.eingabe[0] >= 0, `Eingabefeld nicht sichtbar. ${ort}`);
       if (messung.leisteSichtbar) assert.ok(messung.karteOben >= messung.leisteUnten - 0.5, `Blatt überlappt die Leiste. ${ort}`);
     }
+    // Ein Tipp auf „Auflösen“ bei offener Tastatur löst auf; ohne Tastatur ist das Blatt wieder an der alten Stelle
+    await seite.getByRole("button", { name: "Auflösen" }).click();
+    await seite.locator("#karte .quiz-ergebnis").first().waitFor();
+    await seite.evaluate(() => window.__tastatur(0));
+    await seite.waitForFunction(() => !document.body.classList.contains("tastatur"));
     sauber(g);
   });
 }

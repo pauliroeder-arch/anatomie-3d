@@ -139,7 +139,11 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
   weiterKnopf.hidden = !mehrere;
   // Bei mehreren Feldern ist „Weiter“ der erste (hervorgehobene) Knopf, „Auflösen“ bleibt daneben erreichbar.
   if (mehrere) knoepfe.append(weiterKnopf);
-  knoepfe.append(aufloesen, knopf(neu, "Weiß ich nicht", () => loese(true)));
+  const weissNicht = knopf(neu, "Weiß ich nicht", () => loese(true));
+  // Auch diese Knöpfe nehmen dem Feld den Fokus nicht: sonst schlösse die Tastatur mitten im Tipp und das Blatt rutschte weg.
+  behalteFokus(aufloesen);
+  behalteFokus(weissNicht);
+  knoepfe.append(aufloesen, weissNicht);
   block.append(knoepfe);
   weiterKnopf.classList.toggle("haupt", mehrere);
   aufloesen.classList.toggle("haupt", !mehrere);
