@@ -1,5 +1,6 @@
 // Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
 import { zeigeKarte } from "./karte.js";
+import { wegpunktSymbol } from "./touren.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz, mitRueckfrage } from "./quizkarte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -33,7 +34,8 @@ function bindeBlatt(blatt, schliessen) {
   const SCHLIESS_ZUG = 60; // px unter „halb“ (nach Projektion), ab denen das Blatt schließt
   const VORAUS = 0.2; // s: so weit wird die Bewegung vorausgerechnet
   const DAUER = 500; // ms, wie --d-feder
-  const schmal = () => !fenster.matchMedia("(min-width: 900px)").matches;
+  // Blatt zum Ziehen nur im Hochformat unter 900 px; im Querformat (Handy quer) ist die Karte ein festes Seitenblatt.
+  const schmal = () => !fenster.matchMedia("(min-width: 900px), (orientation: landscape) and (max-height: 500px)").matches;
   const ohneBewegung = () => fenster.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let griff = null;
   let anlauf = null; // Finger/Maus ist unten, aber noch kein Zug
@@ -223,6 +225,8 @@ export function baueOberflaeche(dokument) {
   const ebenen = element("ebenen");
   const quellen = element("quellen");
   const isoliertLeiste = element("isoliert");
+  const zurueckChip = element("zurueck-chip");
+  let zurueck = () => {};
   let gescheitert = false;
   let schliesseKarte = () => {};
   let allesZeigen = () => {};
@@ -241,6 +245,7 @@ export function baueOberflaeche(dokument) {
     else if (!isoliertLeiste.hidden) allesZeigen();
   });
   element("alles-zeigen").addEventListener("click", () => allesZeigen());
+  zurueckChip.addEventListener("click", () => zurueck());
 
   const ebenenKnopf = element("ebenen-knopf");
   const ebenenFeld = element("regler");
@@ -367,6 +372,47 @@ export function baueOberflaeche(dokument) {
     verbindeIsolieren({ allesZeigen: neu }) {
       allesZeigen = neu;
     },
+    /** zurueck() für den Chip „‹ Name“. */
+    verbindeZurueck({ zurueck: neu }) {
+      zurueck = neu;
+    },
+    /** Chip mit dem lateinischen Namen der vorigen Struktur zeigen; null verbirgt ihn (mit Feder-Ausblenden). */
+    zeigeZurueck(name) {
+      const an = Boolean(name);
+      if (an) element("zurueck-name").textContent = name;
+      clearTimeout(zurueckChip.__aus);
+      if (an) {
+        if (zurueckChip.hidden) {
+          zurueckChip.hidden = false;
+          void zurueckChip.offsetWidth; // Ausgangszustand festhalten, damit der Übergang läuft
+        }
+        zurueckChip.classList.add("da");
+      } else if (!zurueckChip.hidden) {
+        zurueckChip.classList.remove("da");
+        zurueckChip.__aus = setTimeout(() => (zurueckChip.hidden = true), 340);
+      }
+    },
+    /** zurueck() holt die zuletzt weggenommene Struktur, alle() alle zurück (Knöpfe im Chip „N ausgeblendet“). */
+    verbindeWeg({ zurueck: letzte, alle }) {
+      element("weg-zurueck").addEventListener("click", () => letzte());
+      element("weg-alle").addEventListener("click", () => alle());
+    },
+    /** Chip „N ausgeblendet“ mit der Anzahl der weggenommenen Strukturen; 0 verbirgt ihn (mit Feder-Ausblenden). */
+    zeigeWeg(anzahl) {
+      const chip = element("weg-chip");
+      clearTimeout(chip.__aus);
+      if (anzahl > 0) {
+        element("weg-zahl").textContent = `${anzahl} ausgeblendet`;
+        if (chip.hidden) {
+          chip.hidden = false;
+          void chip.offsetWidth; // Ausgangszustand festhalten, damit der Übergang läuft
+        }
+        chip.classList.add("da");
+      } else if (!chip.hidden) {
+        chip.classList.remove("da");
+        chip.__aus = setTimeout(() => (chip.hidden = true), 340);
+      }
+    },
     /** Leiste „Isoliert“ zeigen oder verbergen; der Kartenknopf heißt dann „Alles zeigen“ bzw. „Isolieren“. */
     setzeIsoliert(an) {
       isoliertLeiste.hidden = !an;
@@ -421,6 +467,8 @@ export function baueOberflaeche(dokument) {
   };
 }
 
+const LEER_TEXT = "Keine Struktur gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.";
+
 /** Suchfeld als Combobox: Vorschläge beim Tippen, Pfeiltasten, Enter wählt, Escape schließt. */
 function baueSuchfeld(dokument, feld, liste) {
   let finde = () => [];
@@ -436,17 +484,43 @@ function baueSuchfeld(dokument, feld, liste) {
     feld.setAttribute("aria-expanded", "false");
     feld.removeAttribute("aria-activedescendant");
   };
+  const optionen = () => liste.querySelectorAll("[role=option]");
   const markiere = () => {
-    [...liste.children].forEach((option, i) => option.setAttribute("aria-selected", String(i === aktiv)));
+    const alle = [...optionen()];
+    alle.forEach((option, i) => option.setAttribute("aria-selected", String(i === aktiv)));
     if (aktiv < 0) return feld.removeAttribute("aria-activedescendant");
-    feld.setAttribute("aria-activedescendant", liste.children[aktiv].id);
-    liste.children[aktiv].scrollIntoView({ block: "nearest" });
+    feld.setAttribute("aria-activedescendant", alle[aktiv].id);
+    alle[aktiv].scrollIntoView({ block: "nearest" });
   };
   const aktualisiere = () => {
     treffer = finde(feld.value);
     aktiv = -1;
-    if (!treffer.length) return schliesse();
-    liste.replaceChildren(...treffer.map((eintrag, i) => vorschlag(dokument, eintrag, i)));
+    if (!treffer.length) {
+      schliesse();
+      // Ab zwei Zeichen ohne Treffer sagt die Liste, was zu tun ist, statt leer zu bleiben.
+      if (feld.value.trim().length >= 2) {
+        const leer = dokument.createElement("li");
+        leer.className = "leer";
+        leer.setAttribute("role", "presentation");
+        leer.textContent = LEER_TEXT;
+        liste.replaceChildren(leer);
+        liste.hidden = false;
+      }
+      return;
+    }
+    // Treffer mit `gruppe` (etwa „Gemerkt“ in der leeren Suche) stehen unter einer Überschrift.
+    const knoten = [];
+    treffer.forEach((eintrag, i) => {
+      if (eintrag.gruppe && eintrag.gruppe !== treffer[i - 1]?.gruppe) {
+        const kopf = dokument.createElement("li");
+        kopf.className = "gruppe";
+        kopf.setAttribute("role", "presentation");
+        kopf.textContent = eintrag.gruppe;
+        knoten.push(kopf);
+      }
+      knoten.push(vorschlag(dokument, eintrag, i));
+    });
+    liste.replaceChildren(...knoten);
     liste.hidden = false;
     feld.setAttribute("aria-expanded", "true");
     markiere();
@@ -454,15 +528,24 @@ function baueSuchfeld(dokument, feld, liste) {
   const waehle = (i) => {
     const eintrag = treffer[i];
     if (!eintrag) return;
-    feld.value = eintrag.latein;
+    feld.value = eintrag.tour ? "" : eintrag.latein; // eine Tour ist keine Struktur: das Feld bleibt leer
     schliesse();
     // Auf Touch-Geräten die Tastatur schließen, damit Modell und Karte zu sehen sind.
     if (dokument.defaultView.matchMedia("(pointer: coarse)").matches) feld.blur();
     beiWahl(eintrag.id);
   };
 
-  feld.addEventListener("input", aktualisiere);
+  // Escape leert ein Suchfeld von selbst (type=search) und löst dabei „input“ aus: das soll die Liste der leeren Suche
+  // (Gemerkt, Touren) nicht gleich wieder öffnen, sonst brauchte das nächste Escape nur, sie zu schließen.
+  let escapeLeert = false;
+  feld.addEventListener("input", () => (escapeLeert && feld.value === "" ? schliesse() : aktualisiere()));
+  // Fokus ohne Text: die gemerkten Strukturen anbieten.
+  feld.addEventListener("focus", () => feld.value === "" && aktualisiere());
   feld.addEventListener("keydown", (ereignis) => {
+    if (ereignis.key === "Escape") {
+      escapeLeert = true;
+      setTimeout(() => (escapeLeert = false), 0);
+    }
     if (ereignis.key === "ArrowDown" || ereignis.key === "ArrowUp") {
       if (liste.hidden) aktualisiere();
       if (!treffer.length) return;
@@ -509,9 +592,9 @@ function vorschlag(dokument, eintrag, i) {
   option.setAttribute("role", "option");
   option.setAttribute("aria-selected", "false");
   const latein = dokument.createElement("strong");
-  latein.lang = "la";
+  latein.lang = eintrag.tour ? "de" : "la";
   latein.textContent = eintrag.latein;
-  option.append(ebenenSymbol(dokument, eintrag.ebene), latein);
+  option.append(eintrag.tour ? wegpunktSymbol(dokument) : ebenenSymbol(dokument, eintrag.ebene), latein);
   const unten = [eintrag.deutsch, eintrag.seite].filter(Boolean).join(", ");
   if (unten) {
     const deutsch = dokument.createElement("span");

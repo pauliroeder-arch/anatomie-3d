@@ -515,6 +515,7 @@ test("Tippziel umleiten", { timeout: 90_000 }, async (t) => {
   assert.equal(await seite.evaluate(() => window.__getippt), "femur-r");
   assert.equal(await auswahl(seite), null);
   await seite.evaluate(() => window.__atlas.setzeTippZiel(null));
+  await seite.waitForTimeout(450); // zwei schnelle Tipps auf dieselbe Struktur wären ein Doppeltipp (wegnehmen)
   await seite.mouse.click(p.x, p.y);
   assert.equal(await auswahl(seite), "femur-r");
 });
@@ -821,30 +822,57 @@ test("Blatt: Griff ist ein Knopf, Tipp wechselt zwischen halb und voll", { timeo
   assert.deepEqual(konsolenfehler, []);
 });
 
+/** Ersetzt `performance.now` für die Dauer von `fn` durch eine Uhr, die nur `uhr.setze(ms)` vorstellt. Die Schwunggeschwindigkeit
+ *  des Blatts wird aus den Zeitstempeln der Zeigerereignisse berechnet; unter Last dauert jeder Mausschritt über die Leitung
+ *  unterschiedlich lang. Mit der festen Uhr hängt „schnell“ und „langsam“ nur noch von den gesetzten Zeiten ab. */
+async function mitFesterUhr(seite, fn) {
+  await seite.evaluate(() => {
+    window.__echteUhr = performance.now.bind(performance);
+    window.__uhrMs = window.__echteUhr();
+    performance.now = () => window.__uhrMs;
+  });
+  const uhr = { setze: (ms) => seite.evaluate((m) => (window.__uhrMs = m), ms) };
+  try {
+    return await fn(uhr, await seite.evaluate(() => window.__uhrMs));
+  } finally {
+    await seite.evaluate(() => {
+      performance.now = window.__echteUhr;
+    });
+  }
+}
+
 test("Blatt: schneller Wisch nach oben = voll, langsames Ziehen kurz nach oben rastet zurück", { timeout: 90_000 }, async (t) => {
   const { seite, karte, griff } = await oeffneBlatt(t);
   const p = await mitte(griff);
-  // Kurzer, schneller Wisch (Schwung trägt über die Mitte)
-  await seite.mouse.move(p.x, p.y);
-  await seite.mouse.down();
-  for (let i = 1; i <= 4; i++) {
-    await seite.mouse.move(p.x, p.y - i * 12);
-    await seite.waitForTimeout(8);
-  }
-  await seite.mouse.up();
-  await ruhe(seite);
+  // Kurzer, schneller Wisch (Schwung trägt über die Mitte): 48 px in 32 ms auf der festen Uhr
+  await mitFesterUhr(seite, async (uhr, t0) => {
+    await seite.mouse.move(p.x, p.y);
+    await uhr.setze(t0);
+    await seite.mouse.down();
+    for (let i = 1; i <= 4; i++) {
+      await uhr.setze(t0 + i * 8);
+      await seite.mouse.move(p.x, p.y - i * 12);
+    }
+    await seite.mouse.up();
+  });
+  await seite.waitForFunction(() => document.getElementById("karte").classList.contains("voll") && !document.getElementById("karte").classList.contains("zieht"), null, { timeout: 5000 });
   assert.ok(await karte.evaluate((k) => k.classList.contains("voll")), "schneller Wisch → voll");
   // Zurück auf halb per Tipp, dann langsam wenig ziehen und stehen bleiben → bleibt halb
   await griff.click();
-  await ruhe(seite);
-  assert.ok(!(await karte.evaluate((k) => k.classList.contains("voll"))));
+  await seite.waitForFunction(() => !document.getElementById("karte").classList.contains("voll") && !document.getElementById("karte").classList.contains("zieht"), null, { timeout: 5000 });
   const q = await mitte(griff);
-  await seite.mouse.move(q.x, q.y);
-  await seite.mouse.down();
-  await seite.mouse.move(q.x, q.y - 20, { steps: 4 });
-  await seite.waitForTimeout(300);
-  await seite.mouse.up();
-  await ruhe(seite);
+  await mitFesterUhr(seite, async (uhr, t0) => {
+    await seite.mouse.move(q.x, q.y);
+    await uhr.setze(t0);
+    await seite.mouse.down();
+    for (let i = 1; i <= 4; i++) {
+      await uhr.setze(t0 + i * 75);
+      await seite.mouse.move(q.x, q.y - i * 5);
+    }
+    await uhr.setze(t0 + 600); // dann steht der Finger still: kein Schwung
+    await seite.mouse.up();
+  });
+  await seite.waitForFunction(() => !document.getElementById("karte").classList.contains("zieht"), null, { timeout: 5000 });
   assert.ok(!(await karte.evaluate((k) => k.classList.contains("voll"))), "wenig ziehen und stehen = halb");
 });
 
@@ -904,21 +932,24 @@ test("Blatt: Ziehen im Inhalt (ganz oben, nach unten) bewegt das Blatt, sonst sc
 test("Blatt: Wisch mit dem Finger (Touch) öffnet voll und schließt aus halb", { timeout: 90_000 }, async (t) => {
   const { seite, karte, griff } = await oeffneBlatt(t);
   const cdp = await seite.context().newCDPSession(seite);
-  const wisch = async (x, y0, y1, schritte, pause) => {
-    const punkt = (y) => [{ x, y, id: 1 }];
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: punkt(y0) });
-    for (let i = 1; i <= schritte; i++) {
-      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: punkt(y0 + ((y1 - y0) * i) / schritte) });
-      await seite.waitForTimeout(pause);
-    }
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  };
+  // Feste Uhr (siehe mitFesterUhr): die Schwunggeschwindigkeit hängt nur von `pause` ab, nicht von der Last.
+  const wisch = (x, y0, y1, schritte, pause) =>
+    mitFesterUhr(seite, async (uhr, t0) => {
+      const punkt = (y) => [{ x, y, id: 1 }];
+      await uhr.setze(t0);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: punkt(y0) });
+      for (let i = 1; i <= schritte; i++) {
+        await uhr.setze(t0 + i * pause);
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: punkt(y0 + ((y1 - y0) * i) / schritte) });
+      }
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    });
   const p = await mitte(griff);
   await wisch(p.x, p.y, p.y - 60, 4, 8);
   await ruhe(seite);
   assert.ok(await karte.evaluate((k) => k.classList.contains("voll")), "Wisch nach oben → voll");
   const q = await mitte(griff);
-  await wisch(q.x, q.y, q.y + 120, 5, 10);
+  await wisch(q.x, q.y, q.y + 120, 5, 60); // mäßig schnell: 400 px/s, Projektion landet bei „halb“, nicht bei „zu“
   await ruhe(seite);
   assert.ok(await karte.isVisible() && !(await karte.evaluate((k) => k.classList.contains("voll"))), "Wisch nach unten aus voll → halb");
   const r = await mitte(griff);
