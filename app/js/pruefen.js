@@ -131,8 +131,8 @@ function welcheGruppe(teil, gruppen) {
   return treffer;
 }
 
-/** Muskeln an einem Knochenpunkt: Rohantwort an `, ; + und` und Zeilenumbruch geteilt. */
-export function pruefeMuskeln(antwort, erwartet, namen) {
+/** Muskeln an einem Knochenpunkt (mit `praefix` „knochen:“ auch Knochen, z. B. Gelenkpartner): Rohantwort an `, ; + und` und Zeilenumbruch geteilt. */
+export function pruefeMuskeln(antwort, erwartet, namen, praefix = "muskel:") {
   const gefunden = new Set();
   const fremd = [];
   const teile = String(antwort ?? "").split(/[,;+\n]|\bund\b/i).map((teil) => teil.trim()).filter(Boolean);
@@ -143,7 +143,7 @@ export function pruefeMuskeln(antwort, erwartet, namen) {
       else fremd.push(teil);
       continue;
     }
-    const key = welcherName(teil, namen, (s) => s.startsWith("muskel:"));
+    const key = welcherName(teil, namen, (s) => s.startsWith(praefix));
     if (key && erwartet.includes(key)) gefunden.add(key);
     else fremd.push(teil);
   }
