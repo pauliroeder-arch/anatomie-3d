@@ -251,6 +251,13 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 /* Freies Üben: Stand (zwei Zeilen) und „Abfrage starten“ in einer Reihe, darunter Balken und Pille „Heute fällig“ */
 .quiz-stand { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: grid; gap: 1px; }
 #quiz-start, #quiz-ende { grid-column: 2; grid-row: 1; }
+/* Ladezustand von „Abfrage starten“: Ring vor dem Text */
+#quiz-start.laedt { display: inline-flex; align-items: center; gap: 8px; opacity: .85; cursor: progress; }
+#quiz-start.laedt::before {
+  content: ""; width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid rgb(11 38 56 / .25); border-top-color: var(--eis-tief);
+  animation: quiz-ring 800ms linear infinite;
+}
+@keyframes quiz-ring { to { transform: rotate(360deg); } }
 .quizleiste:has(.quiz-faellig:not([hidden])) .quiz-balken { grid-column: 1; }
 .quiz-anweisung { font-weight: 600; font-size: 16px; line-height: 1.25; }
 .quiz-zahl { color: var(--leise); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; }

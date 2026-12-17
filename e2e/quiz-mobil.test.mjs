@@ -296,3 +296,60 @@ test("Rückgängig verfällt nach 10 Sekunden; die Runde endet beim Zurücksetze
   assert.equal((await seite.evaluate(() => window.__schreibvorgaenge.at(-1).geschafft)).length, 0, "gelöscht bleibt gelöscht");
   sauber(g);
 });
+
+// ---- „Abfrage starten“ wartet auf den Speicher (Punkt 4) ----
+
+/** Ersatz-`window.claude`, dessen Datenbank nie antwortet. */
+const mitHaengendemSpeicher = (seite) =>
+  seite.addInitScript(() => {
+    window.claude = { use: () => new Promise(() => {}) };
+  });
+
+test("Abfrage starten: sofort Ladezustand, nach 8 s Hinweis und Abbruch", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { vorher: mitHaengendemSpeicher });
+  const { seite } = g;
+  await quizAn(seite);
+  await seite.clock.install();
+  const start = seite.locator("#quiz-start");
+  assert.equal(await start.innerText(), "Abfrage starten");
+  assert.equal(await start.getAttribute("aria-busy"), "false");
+  await start.click();
+  // Sofort: Ring, „Lädt …“, gesperrt
+  assert.equal(await start.getAttribute("aria-busy"), "true");
+  assert.equal(await start.isDisabled(), true);
+  assert.equal(await start.innerText(), "Lädt …");
+  const ring = await start.evaluate((e) => {
+    const stil = getComputedStyle(e, "::before");
+    return { inhalt: stil.content, breite: stil.width };
+  });
+  // (Der Test läuft mit „weniger Bewegung“: der Ring steht dann still, der Text „Lädt …“ bleibt.)
+  assert.deepEqual(ring, { inhalt: '""', breite: "16px" });
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  await seite.clock.fastForward(7_500);
+  assert.equal(await start.getAttribute("aria-busy"), "true", "nach 7,5 s wartet er noch");
+  await seite.clock.fastForward(1_000);
+  // Nach 8 s: Hinweis, Knopf wieder frei, keine Runde
+  await seite.waitForFunction(() => document.getElementById("quiz-start").getAttribute("aria-busy") === "false");
+  assert.match(await seite.locator("#quiz-hinweis").innerText(), /^Der Speicher antwortet nicht\. Die Abfrage wurde abgebrochen/);
+  assert.equal(await start.isEnabled(), true);
+  assert.equal(await start.innerText(), "Abfrage starten");
+  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  assert.equal(await seite.locator("#karte").isHidden(), true);
+  // Ein neuer Versuch zeigt den Ring wieder und räumt den Hinweis weg
+  await start.click();
+  assert.equal(await start.getAttribute("aria-busy"), "true");
+  assert.doesNotMatch((await seite.locator("#quiz-hinweis").textContent()) ?? "", /abgebrochen/);
+  sauber(g);
+});
+
+test("Abfrage starten mit schnellem Speicher: kein hängender Ladezustand", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { vorher: mitSpeicher([]) });
+  const { seite } = g;
+  await quizAn(seite);
+  await seite.locator("#quiz-start").click();
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+  assert.equal(await seite.locator("#quiz-start").isHidden(), true);
+  assert.equal(await seite.locator("#quiz-start").getAttribute("aria-busy"), "false");
+  assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
+  sauber(g);
+});

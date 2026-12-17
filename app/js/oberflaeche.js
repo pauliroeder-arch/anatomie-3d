@@ -425,8 +425,8 @@ export function baueOberflaeche(dokument) {
       suchfeld.leere();
     },
     /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)
-     *  und der Hinweis (leer = verborgen); `faellig` > 0 zeigt die Pille „Heute fällig: N“. Alles nur per textContent. */
-    zeigeQuizStand({ text, runde = false, hinweis = "", faellig = 0 }) {
+     *  und der Hinweis (leer = verborgen); `faellig` > 0 zeigt die Pille „Heute fällig: N“; `laedt` zeigt am Startknopf den Ladering. Alles nur per textContent. */
+    zeigeQuizStand({ text, runde = false, hinweis = "", faellig = 0, laedt = false }) {
       // Eine Aussage je Zeile: Anweisung, darunter der Stand mit Balken; der Text bleibt als Ganzes lesbar.
       const stand = element("quiz-stand");
       const [anweisung, ...rest] = text.split(" · ");
@@ -451,7 +451,13 @@ export function baueOberflaeche(dokument) {
       const pille = element("quiz-faellig");
       pille.hidden = !(faellig > 0);
       pille.textContent = `Heute fällig: ${faellig}`;
-      element("quiz-start").hidden = runde;
+      const startKnopf = element("quiz-start");
+      startKnopf.hidden = runde;
+      // Wartet der Start auf den Speicher: Knopf mit Ring statt Text, nicht doppelt auslösbar
+      startKnopf.disabled = laedt;
+      startKnopf.classList.toggle("laedt", laedt);
+      startKnopf.setAttribute("aria-busy", String(laedt));
+      startKnopf.textContent = laedt ? "Lädt …" : "Abfrage starten";
       element("quiz-ende").hidden = !runde;
       element("quiz-hinweis").textContent = hinweis;
       element("quiz-hinweis").hidden = !hinweis;

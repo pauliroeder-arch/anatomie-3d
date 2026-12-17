@@ -5,11 +5,13 @@ import { vorgabe } from "./leitner.js";
 import { aktuelle, beantworte, fertig, neuerStapelGeordnet, standText } from "./stapel.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
+const START_ZEIT = 8000; // so lange wartet „Abfrage starten“ auf den gespeicherten Fortschritt
+const START_ABBRUCH = "Der Speicher antwortet nicht. Die Abfrage wurde abgebrochen – versuche es gleich noch einmal.";
 const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte, `fortschritt` =
  *  erstelleFortschritt(). `zufall` mischt die Stapel und wählt links oder rechts. */
-export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math.random }) {
+export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math.random, startZeit = START_ZEIT }) {
   const kontext = bauePruefkontext(strukturen);
   // Schlüssel → IDs (links und rechts) und alle Schlüssel aller abfragbaren Strukturen, unabhängig von den Ebenen.
   const alle = vorrat(strukturen, ALLE_EBENEN);
@@ -43,7 +45,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     else if (runde) text = `Alles geschafft · ${gesamt}`;
     else text = `Tippe eine Struktur an. · ${gesamt}`;
     const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(strukturen, atlas.ebenenAn()).map((e) => e.schluessel)).length;
-    ui.zeigeQuizStand({ text, runde, faellig, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? NUR_SITZUNG : "") });
+    ui.zeigeQuizStand({ text, runde, faellig, laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? NUR_SITZUNG : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {
@@ -236,14 +238,27 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. */
   async function starteRunde() {
     if (!an || startet) return;
-    // Erst den gespeicherten Fortschritt abwarten (höchstens das Zeitlimit): sonst würde Geschafftes noch einmal gefragt.
+    // Erst den gespeicherten Fortschritt abwarten: sonst würde Geschafftes noch einmal gefragt. Der Knopf zeigt sofort
+    // einen Ladezustand; nach `startZeit` ms ohne Antwort bricht der Start mit einem Hinweis ab.
     startet = true;
+    meldung = "";
+    zeigeStand();
+    let uhr;
+    let rechtzeitig;
     try {
-      await fortschritt.bereit;
+      rechtzeitig = await Promise.race([
+        fortschritt.bereit.then(() => true),
+        new Promise((fertig) => (uhr = setTimeout(() => fertig(false), startZeit))),
+      ]);
     } finally {
+      clearTimeout(uhr);
       startet = false;
     }
     if (!an) return;
+    if (!rechtzeitig) {
+      meldung = START_ABBRUCH;
+      return zeigeStand();
+    }
     const eintraege = vorrat(strukturen, atlas.ebenenAn());
     if (!eintraege.length) return zeigeStand();
     const schluesselListe = eintraege.map((e) => e.schluessel);
