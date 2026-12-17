@@ -81,3 +81,36 @@ Quellen:
 - Semitendinosus: [DC](https://flexikon.doccheck.com/de/Musculus_semitendinosus), [WP](https://de.wikipedia.org/wiki/Musculus_semitendinosus), Abschnitt 4
 - Semimembranosus: [DC](https://flexikon.doccheck.com/de/Musculus_semimembranosus), [WP](https://de.wikipedia.org/wiki/Musculus_semimembranosus), Abschnitt 4
 - Popliteus: [DC](https://flexikon.doccheck.com/de/Musculus_popliteus), [WP](https://de.wikipedia.org/wiki/Musculus_popliteus)
+
+## Sprunggelenkmuskeln (Unterschenkel)
+
+| Muskel | Funktion |
+| --- | --- |
+| **Tibialis anterior** | OSG: Dorsalextension (Abschnitt 4: 1. Dorsalextensor). USG: Supination (hebt den Fußinnenrand), DC nennt zusätzlich Adduktion des Fußes. Stabilisiert beim Gehen das Sprunggelenk, bildet mit dem Fibularis longus den „Steigbügel“, stützt das Quergewölbe (DC, WP) |
+| Extensor hallucis longus | Großzehe: Extension. OSG: beteiligt an der Dorsalextension (WP). USG: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (DC, WP) |
+| Extensor digitorum longus | Zehen II–V: Extension. OSG: Dorsalextension. USG: Pronation (Eversion) (DC, WP) |
+| Fibularis tertius (variabel) | OSG: Dorsalextension. USG: unterstützt die Pronation (DC, WP) |
+| **Fibularis longus** | OSG: Plantarflexion. USG: Pronation (Eversion) (Abschnitt 4: 1. Pronator). Verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP) |
+| Fibularis brevis | USG: Pronation + Abduktion (Eversion), unterstützt die Plantarflexion im OSG (DC); Plantarflexion + Pronation im Sprunggelenk (WP) |
+| **Gastrocnemius** | OSG: Plantarflexion (Triceps surae, Hauptfunktion), USG: Supination. Knie: Flexion (DC, WP). WP nennt zusätzlich eine mögliche Beteiligung des medialen Kopfes an der Innenrotation des Unterschenkels |
+| **Soleus** | OSG: Plantarflexion, USG: Supination (DC, WP). Hält den Unterschenkel im OSG nach vorn aufrecht, sichert den Stand (DC); mehr Halte- und Stützmotorik als der Gastrocnemius (WP) |
+| Plantaris | Funktionell kaum von Bedeutung: schwache Plantarflexion + Knieflexion (DC); Knieflexion und Innenrotation des gebeugten Unterschenkels, nach einigen Quellen schwache Plantarflexion + Supination (WP). Wahrscheinlich Propriozeption (DC) |
+| **Tibialis posterior** | OSG: unterstützt die Plantarflexion. USG: Supination (hebt den Fußinnenrand), DC auch Adduktion. Stabilisiert zusammen mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP) |
+| Flexor digitorum longus | Zehen II–V: Flexion. OSG: Plantarflexion. USG: beteiligt an der Supination (DC, WP). Stabilisiert das mediale Längsgewölbe, wichtig in der Abstoßphase (DC) |
+| Flexor hallucis longus | Großzehe: Flexion. OSG: Plantarflexion; USG: Supination (DC, WP). Spannt das mediale Längsgewölbe, wichtig für das Abrollen im Standbein (DC, WP) |
+
+**Abweichung Extensor hallucis longus:** DC sagt Supination, WP sagt je nach Ausgangsstellung Inversion oder Eversion. **Merke:** In den Quellen heißt Supination = Inversion = Fußinnenrand heben, Pronation = Eversion = Fußaußenrand heben (wie in Abschnitt 4). WP beschreibt beim Tibialis anterior die Wirkung auch als „kippt den Fuß nach außen“, die Zahl der Quellen spricht aber überall von Supination.
+
+Quellen:
+- Tibialis anterior: [DC](https://flexikon.doccheck.com/de/Musculus_tibialis_anterior), [WP](https://de.wikipedia.org/wiki/Musculus_tibialis_anterior), Abschnitt 4
+- Extensor hallucis longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_hallucis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_hallucis_longus)
+- Extensor digitorum longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digitorum_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digitorum_longus)
+- Fibularis tertius: [DC](https://flexikon.doccheck.com/de/Musculus_fibularis_tertius), [WP](https://de.wikipedia.org/wiki/Musculus_fibularis_tertius)
+- Fibularis longus: [DC](https://flexikon.doccheck.com/de/Musculus_fibularis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_fibularis_longus), Abschnitt 4
+- Fibularis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_fibularis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_fibularis_brevis)
+- Gastrocnemius: [DC](https://flexikon.doccheck.com/de/Musculus_gastrocnemius), [WP](https://de.wikipedia.org/wiki/Musculus_gastrocnemius)
+- Soleus: [DC](https://flexikon.doccheck.com/de/Musculus_soleus), [WP](https://de.wikipedia.org/wiki/Musculus_soleus)
+- Plantaris: [DC](https://flexikon.doccheck.com/de/Musculus_plantaris), [WP](https://de.wikipedia.org/wiki/Musculus_plantaris)
+- Tibialis posterior: [DC](https://flexikon.doccheck.com/de/Musculus_tibialis_posterior), [WP](https://de.wikipedia.org/wiki/Musculus_tibialis_posterior)
+- Flexor digitorum longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_longus)
+- Flexor hallucis longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_hallucis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_hallucis_longus)
