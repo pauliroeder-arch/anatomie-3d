@@ -3,6 +3,7 @@
 // Modell fährt heran), dann Suche und Dock gestaffelt. Das Sichtbare steht in index.html; hier der Ablauf über
 // `html[data-start]`: "zeichnet" → "laedt" (nur wenn das Laden länger dauert) → "ein" → "fertig".
 // Ohne Bewegung (prefers-reduced-motion) keine Zeichnung: statische Silhouette, dann direkt "fertig".
+// Solange "zeichnet" oder "laedt" gilt, sind alle Bedienelemente unsichtbar UND `inert` (Tastatur, Screenreader).
 
 export const EINFAHRT_MS = 700; // Heranfahren des Modells (Feder ruhig)
 export const AUSBLENDEN_MS = 400; // Poster: nur Deckkraft
@@ -10,7 +11,6 @@ const MIN_MS = 1200; // so lange dauert die Zeichnung mindestens (auch bei sofor
 const REST_MS = 300; // ist alles geladen, ist der Rest in höchstens so langer Zeit gezeichnet
 const GLIMMEN_MS = 300;
 const TAU_MS = 160; // Glättung des Lichtpunkts auf den Ladestand zu
-const SUCHE_SPAETESTENS_MS = 2500; // dauert das Laden länger, erscheint die Suchleiste trotzdem
 
 /** Anteil 0…1 aus Bytes; null, wenn die Gesamtgröße unbekannt ist. */
 export function ladeAnteil(geladen, gesamt) {
@@ -74,15 +74,18 @@ export function erstelleStart(dokument, { ohneBewegung } = {}) {
   const punkt = dokument.getElementById("poster-punkt");
   const strichGruppe = poster?.querySelector(".striche");
 
+  // Alles Bedienbare: die Spalte (Suche, Quiz, Info, Karte) und in der Bühne alles außer Ansicht, Zeichnung und Fehlertext.
+  const bedienung = [...dokument.querySelectorAll(".spalte, .buehne > :not(.ansicht):not(.poster):not(.fehler)")];
   const setze = (wert) => {
     zustand = wert;
     wurzel.dataset.start = wert;
+    const gesperrt = wert === "zeichnet" || wert === "laedt";
+    for (const el of bedienung) el.inert = gesperrt;
   };
   const verberge = () => {
     if (poster) poster.hidden = true;
   };
   const beende = () => {
-    fenster.clearTimeout(suchTimer);
     setze("fertig");
     aufgeloest();
   };
@@ -176,10 +179,7 @@ export function erstelleStart(dokument, { ohneBewegung } = {}) {
     abschluss(false);
   }
 
-  wurzel.dataset.start = "zeichnet";
-  const suchTimer = fenster.setTimeout(() => {
-    if (zustand === "zeichnet" || zustand === "laedt") wurzel.dataset.suche = "da";
-  }, SUCHE_SPAETESTENS_MS);
+  setze("zeichnet");
 
   if (still() || !zeichnung.length) {
     gezeichnet = true;

@@ -152,14 +152,16 @@ html[data-start="laedt"] .poster-bild { animation: atmen 2.4s var(--aus) infinit
 .striche.glimmt { animation: glimmen 300ms var(--aus); }
 @keyframes glimmen { 50% { stroke-opacity: .85; } }
 @keyframes atmen { from { opacity: .55; } to { opacity: 1; } }
-/* Das Modell bleibt unsichtbar, bis es dran ist; dann Deckkraft (400 ms) und Heranfahren (700 ms, Feder ruhig) zusammen. */
-html[data-start="laedt"] .ansicht canvas { opacity: 0; }
+/* Solange geladen wird ("zeichnet"/"laedt", auch vor dem Start-Skript), sieht man nur die Zeichnung (= Ladeanzeige) und den Ladetext:
+   weder Modell noch Bedienelemente (start.js setzt dazu auch `inert`). Das Modell bleibt unsichtbar, bis es dran ist; dann
+   Deckkraft (400 ms) und Heranfahren (700 ms, Feder ruhig) zusammen. */
+html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) .ansicht canvas { opacity: 0; }
+html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) :is(.spalte, .buehne > :not(.ansicht):not(.poster):not(.fehler)) { visibility: hidden; }
 html[data-start="ein"] .poster { opacity: 0; }
 html[data-start="ein"] .ansicht canvas { animation: licht 400ms var(--aus), ort-heranfahren 700ms var(--feder-ruhig); }
 @keyframes ort-heranfahren { from { transform: scale(1.06); } }
-/* Danach Suchleiste und Dock gestaffelt (60 ms Abstand): nur Deckkraft und 8 px. */
-html[data-start="laedt"]:not([data-suche]) .suche, html[data-start="laedt"] .ebenen { opacity: 0; }
-html[data-start="ein"] .suche { animation: stufe 360ms var(--aus) 420ms both; }
+/* Danach Quiz-Schalter, Info, Suchleiste und Dock gestaffelt (60 ms Abstand): nur Deckkraft und 8 px. */
+html[data-start="ein"] :is(.suche, .quiz-schalter, #quellen-knopf) { animation: stufe 360ms var(--aus) 420ms both; }
 html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 @keyframes stufe { from { opacity: 0; transform: translateY(8px); } }
 /* Ebene wird geladen: feiner umlaufender Ring um das Symbol im Dock. */
