@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lernatlas Bewegungsapparat</title>
+<meta name="version" content="entwicklung">
 <meta name="claude:search" content="Drehbares 3D-Modell von Becken, Lendenwirbelsäule und beiden Beinen zum Lernen für die Physiotherapie-Prüfung: Knochen mit 176 geprüften Knochenpunkten (88 je Seite) eine zuschaltbare Bandebene mit 42 Bändern, Menisken und Schleimbeuteln je Bein samt vereinfachtem Gelenkknorpel und eine zuschaltbare Muskelebene mit 52 Muskeln je Bein, die Sehnen silbrig-weiß vom roten Muskelbauch abgesetzt. Knochen, Punkt, Band oder Muskel antippen oder suchen: Eine Karte zeigt zuerst den lateinischen Namen, dazu Ursprung, Ansatz und Innervation, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung. Die Auswahl lässt sich isoliert ansehen und von allen Seiten drehen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b232b">
@@ -456,6 +457,10 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .melden:hover { color: var(--text); background: var(--glas-hell); }
 .melde-status { margin: 0; font-size: 13px; color: var(--leise); }
 .melde-status:empty { display: none; }
+.melde-form { display: grid; gap: 8px; width: 100%; }
+#melde-text { width: 100%; padding: 10px 12px; resize: none; border-radius: 12px; font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }
+.melde-knoepfe { display: flex; gap: 8px; }
+.melde-knoepfe button { min-height: 44px; min-width: 44px; }
 #fehlerzeile { width: 100%; padding: 10px 12px; resize: none; border-radius: 12px; }
 
 /* Quiz im Blatt */

@@ -1,5 +1,6 @@
 // Infokarte: Daten → Kartenmodell (rein) und Kartenmodell → DOM (nur textContent).
 import { fettTeile } from "./text.js";
+import { MAX_TEXT as MELDE_MAX } from "./meldungen.js";
 
 const KERN_MAX = 3;
 const KNOCHEN_ZEILE = /^\*\*Knochen:\*\*/;
@@ -52,6 +53,7 @@ export function karteModell(struktur, nachId) {
     mehr: [...zeilen.slice(KERN_MAX), ...funktion.slice(1), ...(struktur.mehr ?? [])].map(fettTeile),
     listen,
     hinweis: hinweise.join(" "),
+    id: struktur.id,
     fehlerZeile: fehlerZeile(struktur.id),
   };
 }
@@ -59,7 +61,7 @@ export function karteModell(struktur, nachId) {
 /** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen().
  *  Mit `merken` ({ an, beiUmschalten() → neuer Stand }) steht neben „Schließen“ der Stern „Merken“.
  *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
-export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken }) {
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, meldungen }) {
   const dokument = element.ownerDocument;
   const neu = (tag, klasse, text) => {
     const knoten = dokument.createElement(tag);
@@ -163,7 +165,8 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     element.append(knopf, inhalt);
   }
 
-  // Fehler melden: Zeile kopieren; verweigert die Zwischenablage, steht sie markiert zum Kopieren da.
+  // Fehler melden: mit Datenbank ein kleines Formular (anonym, gemeinsame Sammlung), sonst die Zeile zum Kopieren;
+  // verweigert die Zwischenablage, steht sie markiert zum Kopieren da.
   const fuss = neu("footer", "karte-fuss");
   const melden = neu("button", "melden", "Fehler melden");
   melden.type = "button";
@@ -182,7 +185,7 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     feld.focus();
     feld.select();
   };
-  melden.addEventListener("click", () => {
+  const kopiere = () => {
     let versuch;
     try {
       versuch = dokument.defaultView.navigator.clipboard.writeText(modell.fehlerZeile);
@@ -193,8 +196,54 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
       feld.hidden = true;
       status.textContent = "Kopiert. Im Chat einfügen und dazuschreiben, was falsch ist.";
     }, zeigeFeld);
+  };
+  const form = neu("form", "melde-form");
+  form.hidden = true;
+  const text = neu("textarea");
+  text.id = "melde-text";
+  text.rows = 3;
+  text.maxLength = MELDE_MAX;
+  text.setAttribute("aria-label", "Was ist falsch?");
+  text.placeholder = "Was ist falsch? (ohne Namen)";
+  const senden = neu("button", "haupt-knopf", "Senden");
+  senden.type = "submit";
+  const abbrechen = neu("button", "leise-knopf", "Abbrechen");
+  abbrechen.type = "button";
+  const reihe = neu("div", "melde-knoepfe");
+  reihe.append(senden, abbrechen);
+  form.append(text, reihe);
+  abbrechen.addEventListener("click", () => {
+    form.hidden = true;
+    melden.focus();
   });
-  fuss.append(melden, status, feld);
+  form.addEventListener("submit", async (ereignis) => {
+    ereignis.preventDefault();
+    senden.disabled = true;
+    const ergebnis = await meldungen.meldeFehler({ id: modell.id, text: text.value });
+    senden.disabled = false;
+    if (ergebnis === "ok") {
+      form.hidden = true;
+      text.value = "";
+      status.textContent = "Danke – die Meldung ist angekommen.";
+    } else if (ergebnis === "leer") {
+      status.textContent = "Bitte kurz beschreiben, was falsch ist.";
+      text.focus();
+    } else {
+      form.hidden = true;
+      kopiere();
+    }
+  });
+  melden.addEventListener("click", async () => {
+    if (!form.hidden) return;
+    if (meldungen && (await meldungen.verfuegbar())) {
+      status.textContent = "";
+      form.hidden = false;
+      text.focus();
+    } else {
+      kopiere();
+    }
+  });
+  fuss.append(melden, status, form, feld);
   element.append(fuss);
 }
 

@@ -8,6 +8,7 @@ import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
+import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleStart } from "./start.js";
 import { erstelleVerlauf } from "./verlauf.js";
@@ -18,6 +19,8 @@ import { erstelleTastatur } from "./tastatur.js";
 const ui = baueOberflaeche(document);
 const start = erstelleStart(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
+const VERSION = document.querySelector('meta[name="version"]')?.content ?? "";
+const meldungen = erstelleMeldungen({ claude: window.claude, version: VERSION });
 const atlas = { viewer: null, daten: null };
 const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
@@ -265,6 +268,7 @@ function zeigeKarte(struktur, zusatz = "") {
     beiSchliessen: () => atlas.waehle(null),
     beiIsolieren: atlas.viewer ? () => (isolierung.an ? atlas.allesZeigen() : atlas.isoliere()) : undefined,
     isoliert: isolierung.an,
+    meldungen,
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
     merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
   });
