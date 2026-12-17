@@ -188,7 +188,7 @@ Quelle: A3b (Funktionsspalten Unterarmmuskeln, DC/WP). Keine A4-Normwerte. Beweg
 | **Radialabduktion** | Flexor carpi radialis, Abductor pollicis longus | Extensor carpi radialis longus, Extensor carpi radialis brevis (leichte Radialabduktion) | Flexor carpi ulnaris, Extensor carpi ulnaris, Extensor digitorum, Extensor digiti minimi | – | A3b (DC/WP) |
 | **Ulnarabduktion** | Flexor carpi ulnaris, Extensor carpi ulnaris | Extensor digitorum, Extensor digiti minimi (unterstützt) | Flexor carpi radialis, Abductor pollicis longus, Extensor carpi radialis longus, Extensor carpi radialis brevis | – | A3b (DC/WP) |
 
-**Hinweis:** A3b enthält keine Rangfolge der Handgelenkmuskeln; die Einteilung „Agonist“ = Muskel, dessen erste genannte Funktion die Bewegung ist, „Synergist“ = unterstützend/leicht/zusätzlich genannt. Gelenkseiten: [DC Handgelenk](https://flexikon.doccheck.com/de/Handgelenk), [WP Handgelenk](https://de.wikipedia.org/wiki/Handgelenk) (nur Gelenkaufbau, keine Muskelzuordnung gelesen).
+**Hinweis:** A3b enthält keine Rangfolge der Handgelenkmuskeln; die Einteilung „Agonist“ = Muskel, dessen erste genannte Funktion die Bewegung ist, „Synergist“ = unterstützend/leicht/zusätzlich genannt. Die DC/WP-Gelenkseiten zum Handgelenk enthalten keine Muskelzuordnung zu Bewegungen; Quelle sind die Muskelartikel hinter den Links in Abschnitt 3b.
 
 ---
 
@@ -220,4 +220,53 @@ Quelle: A3b (Funktionsspalten Unterarm- und Handmuskeln, DC/WP). Keine A4-Normwe
 | **Adduktion** (zum Zeigefinger) | Adductor pollicis | – | Abductor pollicis brevis, Abductor pollicis longus | – | A3b (WP) |
 | **Opposition** | Opponens pollicis | Flexor pollicis brevis, Abductor pollicis brevis (unterstützt), Adductor pollicis | – (A3b nennt keinen Gegenspieler; Reposition steht in keiner Quelle) | – | A3b (DC/WP) |
 
-**Hinweis:** Ob Interossei/Lumbricales im Grundgelenk als „Hauptmuskeln“ oder die langen Beuger zählen, legt A3b nicht fest; deshalb stehen die langen Fingerbeuger als Synergisten und sind im Quiz als „richtig, aber kein Pflichtmuskel“ zu werten. Gelenkseiten: [WP Fingergelenke](https://de.wikipedia.org/wiki/Fingergelenke), [DC Fingergelenk](https://flexikon.doccheck.com/de/Fingergelenk), [DC Daumensattelgelenk](https://flexikon.doccheck.com/de/Daumensattelgelenk).
+**Hinweis:** Ob Interossei/Lumbricales im Grundgelenk als „Hauptmuskeln“ oder die langen Beuger zählen, legt A3b nicht fest; deshalb stehen die langen Fingerbeuger als Synergisten und sind im Quiz als „richtig, aber kein Pflichtmuskel“ zu werten. Die DC/WP-Gelenkseiten zu Finger- und Daumengelenken enthalten keine Muskelzuordnung; Quelle sind die Muskelartikel hinter den Links in Abschnitt 3b.
+
+---
+
+## Wirbelsäule (HWS, BWS, LWS)
+
+Quelle: A3b (Funktionsspalten Bauchmuskeln und autochthone Rückenmuskeln, DC/WP). Keine A4-Normwerte. A3b unterscheidet nur die Abschnitte, die in den Muskelnamen oder Funktionen stehen (HWS/BWS/LWS). **Muskeln der HWS-Flexion und der Kopfgelenke** (z. B. Sternocleidomastoideus, Skalenen) **stehen nicht in den Tabellen** und fehlen deshalb. Bewegungsnamen wie bei DC/WP Wirbelsäule: Flexion, Extension, Seitneigung (Lateralflexion), Rotation.
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Flexion (Rumpfbeugung), beidseitig** | M. rectus abdominis | M. obliquus externus abdominis, M. obliquus internus abdominis (jeweils beidseitig), Iliopsoas (LWS: Inklination beidseitig) | M. iliocostalis lumborum, M. iliocostalis thoracis, M. longissimus thoracis, M. spinalis thoracis, Mm. multifidi (beidseitig), M. quadratus lumborum (beidseitig) | M. rectus abdominis: Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration). Iliacus beidseitig: Aufrichten des Rumpfes aus der Rückenlage | A3b (DC/WP) |
+| **Extension BWS + LWS, beidseitig** | M. iliocostalis lumborum, M. iliocostalis thoracis, M. longissimus thoracis, M. spinalis thoracis | Mm. multifidi (beidseitig), M. quadratus lumborum (beidseitig, LWS) | M. rectus abdominis, M. obliquus externus abdominis, M. obliquus internus abdominis, Iliopsoas | Mm. multifidi stabilisieren die Wirbelsäule segmental. M. quadratus lumborum fixiert die 12. Rippe | A3b (DC/WP) |
+| **Extension HWS, beidseitig** | M. iliocostalis cervicis, M. longissimus cervicis, M. longissimus capitis, M. spinalis cervicis | – | – (HWS-Flexoren stehen nicht in den Tabellen) | – | A3b (WP) |
+| **Seitneigung BWS + LWS** (einseitig, zur selben Seite) | M. iliocostalis lumborum, M. iliocostalis thoracis, M. longissimus thoracis, M. quadratus lumborum | M. obliquus externus abdominis, M. obliquus internus abdominis, Mm. multifidi (zur selben Seite), Iliopsoas (Psoas major, LWS einseitig) | gleiche Muskeln der Gegenseite | M. quadratus lumborum hebt bei fixiertem Thorax den Beckenrand und zieht die 12. Rippe nach unten | A3b (DC/WP) |
+| **Seitneigung HWS** (einseitig, zur selben Seite) | M. iliocostalis cervicis, M. longissimus cervicis, M. longissimus capitis | Levator scapulae (bei fixierter Scapula: Neigung und Drehung des Halses zur selben Seite) | gleiche Muskeln der Gegenseite | – | A3b (DC/WP) |
+| **Rotation** (einseitig) | M. obliquus externus abdominis (zur Gegenseite), M. obliquus internus abdominis (zur selben Seite), Mm. multifidi (zur Gegenseite) | M. longissimus capitis (Rotation von Kopf und HWS), Trapezius (Pars descendens) (Kopfdrehung zur Gegenseite) | Muskeln, die zur anderen Seite drehen: Mm. multifidi und M. obliquus externus abdominis dreht zur Gegenseite, M. obliquus internus abdominis zur selben Seite | – | A3b (DC/WP) |
+
+**Hinweise**
+
+- Die Rückenstrecker (M. iliocostalis, M. longissimus, M. spinalis) gehören zum M. erector spinae (Abschnitt 3b). Die Tabelle nennt die Teile einzeln, weil die App sie so führt.
+- Rotation: Die Antagonistenzelle ist keine eigene Quellenaussage; die Gegenseite ergibt sich aus „zur Gegenseite/zur selben Seite“ in A3b.
+- Atemmuskeln (Diaphragma, Mm. intercostales) gehören nicht zu Bewegungen der Wirbelsäule und stehen hier nicht.
+
+---
+
+## Nicht belegbar
+
+Diese Punkte konnte ich in A4, A3/A3b, DocCheck oder Wikipedia **nicht belegen** und habe sie deshalb weggelassen:
+
+- **Normwerte (Neutral-Null)** für Schulter, Schultergürtel, Ellenbogen, Unterarm (Pro-/Supination), Handgelenk, Finger, Daumen und Wirbelsäule. A4 enthält nur das Bein. (DC/WP nennen für Schulter, Ellenbogen und Hals Werte, die hier absichtlich nicht übernommen sind; Bedarf: Anweisung der leitenden Sitzung.)
+- **Arbeitsweise konzentrisch/exzentrisch in einer Alltagssituation** (z. B. Treppe hinab). Die Quellen (A3/A3b, DC, WP) nennen nur Funktionen wie „Einbeinstand“, „Abrollen“, „Klettern“, „Lastentragen“; konzentrisch/exzentrisch steht nirgends. Spalte „Arbeitsweise“ enthält deshalb nur diese wörtlich belegten Aussagen. Treppe: nur als Klinikhinweis beim Ausfall des Gluteus maximus (DC), nicht als Arbeitsweise.
+- **HWS-Flexion** und Kopfgelenke (Muskeln wie Sternocleidomastoideus, Mm. scaleni, Nackenmuskeln fehlen in den Tabellen von Abschnitt 3b).
+- **Daumen-Reposition**; ein Gegenspieler der Opposition.
+- **Zehen: Extension Großzehen-Endgelenk (IP)** und **Extension der Mittelgelenke II–V (PIP)**: A4 nennt zwar 0°, aber keinen Muskel.
+- **Rangfolge „1./2.“** für Knie, Zehen, Hand, Finger, Wirbelsäule: nur bei Hüfte, OSG und USG nennt A4 sie.
+- **Antagonisten** stehen in keiner Quelle als eigene Liste; sie sind als Agonisten der Gegenbewegung abgeleitet (siehe Lesehilfe).
+
+## Widersprüche
+
+- **Knie Flexion/Extension**: NNM-Skript 150° und 0–5°, Anatomie-Skript 130° und 5–10° (A4).
+- **Großzehe MTP**: Skript Extension 45° / Flexion 70°, alle gefundenen Literaturquellen genau umgekehrt (Extension 50–70°, Flexion 40–45°) (A4, „Abgleich mit Literatur“). Im Unterricht nachfragen.
+- **Zehen II–V MTP Flexion**: Skript 80°, mehrere Quellen 40° (A4).
+- **USG Pro-/Supination**: NNM-Skript Pronation 10–20° / Supination 20–30°, Anatomie-Skript USG allein Eversion 10° / Inversion 20°, ganzer Fuß Pronation 30° / Supination 60° (A4). Begriffe Pronation/Supination (NNM) gegen Eversion/Inversion (Anatomie).
+- **Extensor hallucis longus im USG**: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (A3). Er steht deshalb in keiner USG-Zeile.
+- **Tibialis anterior / Tibialis posterior**: DC nennt zusätzlich Adduktion des Fußes (A3), WP nicht.
+- **Iliopsoas bei Rotation**: je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP); A4 führt ihn nur bei Außenrotation.
+- **Piriformis**: DC: ab etwa 80° Hüftflexion Innenrotator, A4 führt ihn nur als Außenrotator.
+- **Infraspinatus**: WP-Infobox „Adduktion, Abduktion und Außenrotation“, DC Außenrotation, obere Teile schwach Abduktion, bei gehobenem Arm eher Adduktion (A3b).
+- **Palmaris longus**: fehlt laut DC in etwa 20 %, laut WP in 9–13 % der Fälle (A3b).
+- **Flexor digitorum superficialis**: WP nennt zusätzlich Beugung im Ellenbogen (A3b); in der Ellenbogen-Tabelle steht er deshalb nicht (DC nennt sie nicht).
