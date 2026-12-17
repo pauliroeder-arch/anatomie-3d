@@ -34,6 +34,8 @@ const quizAn = (seite) => seite.locator("#quiz-an").check();
 const tippe = (seite, id) => seite.evaluate((id) => window.__atlas.quiz.tipp(id), id);
 const position = (seite, id) => seite.evaluate((id) => window.__atlas.bildschirmPosition(id), id);
 const muskelnAn = (seite) => seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+/** Die Felder einer Frage stehen einzeln: erst den Schritt (Knopf oben) wählen, dann ins Feld schreiben. */
+const schritt = (seite, name) => seite.locator(`#karte .quiz-schritt[data-feld="${name}"]`).click();
 const ergebnis = (seite, feld) => seite.locator(`#karte .quiz-ergebnis[data-feld="${feld}"]`);
 
 /** Aller Text und alle Attributwerte (auch verborgener Elemente und eingetippter Werte) in Spalte und Bühne. */
@@ -80,8 +82,8 @@ test("Klick auf Femur fragt nur den Namen; vorher steht der Name nirgends", { ti
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.doesNotMatch(await alleTexte(seite), /femur|oberschenkelknochen/i);
   assert.equal(await seite.locator("#karte input").count(), 1);
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name"]);
-  assert.equal(await seite.evaluate(() => document.activeElement.id), "quiz-feld-name", "Fokus nicht im ersten Feld");
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name"]);
+  assert.notEqual(await seite.evaluate(() => document.activeElement.tagName), "INPUT", "kein Autofokus: die Tastatur kommt erst auf Tipp ins Feld");
   await seite.locator("#quiz-feld-name").fill("femur");
   await seite.keyboard.press("Enter");
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
@@ -104,8 +106,9 @@ test("Knochenpunkt: kein Schild bis zum Auflösen, Muskeln automatisch", { timeo
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.equal(await schild.isVisible(), false, "Schild sichtbar");
   assert.doesNotMatch(await alleTexte(seite), /Tuberositas tibiae/i, "Name steht noch irgendwo");
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name", "Ansatz von"]);
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name", "Ansatz von"]);
   await seite.locator("#quiz-feld-name").fill("Tuberositas tibiae");
+  await schritt(seite, "A");
   await seite.locator("#quiz-feld-A").fill("Quadriceps");
   await seite.keyboard.press("Enter");
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
@@ -123,10 +126,12 @@ test("Muskel: U und A selbst, Innervation automatisch, Umkehr", { timeout: 90_00
   await tippe(seite, "gluteus-medius-r");
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.equal(await seite.locator("#karte input").count(), 4);
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name", "Ursprung", "Ansatz", "Innervation"]);
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name", "Ursprung", "Ansatz", "Innervation"]);
   assert.doesNotMatch(await alleTexte(seite), /gluteus medius/i);
   await seite.locator("#quiz-feld-name").fill("Gluteus medius");
+  await schritt(seite, "U");
   await seite.locator("#quiz-feld-U").fill("Facies glutea");
+  await schritt(seite, "I");
   await seite.locator("#quiz-feld-I").fill("N. gluteus superior");
   await seite.getByRole("button", { name: "Auflösen" }).click();
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
@@ -216,8 +221,9 @@ test("Nerv antippen: Frage nach Name und Muskeln, kein Leck, der Stand zählt Ne
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.doesNotMatch(await alleTexte(seite), /femoralis|sartorius|vastus/i, "Name oder Gebiet verraten");
   assert.doesNotMatch(await seite.locator("#karte").innerText(), /noch nicht abgefragt/);
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name", "Welche Muskeln versorgt er?"]);
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name", "Welche Muskeln versorgt er?"]);
   await seite.locator("#quiz-feld-name").fill("N. femoralis");
+  await schritt(seite, "M");
   await seite.locator("#quiz-feld-M").fill("Sartorius, Pectineus, Iliacus, Rectus femoris");
   await seite.keyboard.press("Enter");
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
@@ -236,13 +242,14 @@ test("Nerv: zu wenige Muskeln sind falsch, ein Nerv ohne Gebiet fragt nur den Na
   await tippe(seite, "n-femoralis-r");
   await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
   await seite.locator("#quiz-feld-name").fill("femoralis");
+  await schritt(seite, "M");
   await seite.locator("#quiz-feld-M").fill("Sartorius, Pectineus");
   await seite.getByRole("button", { name: "Auflösen" }).click();
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
   assert.equal(await ergebnis(seite, "M").getAttribute("data-richtig"), "nein");
   await tippe(seite, "n-saphenus-r");
   await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name"]);
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name"]);
   sauber(geoeffnet);
 });
 
@@ -325,6 +332,7 @@ test("Handy: aktives Feld im sichtbaren Bereich", { timeout: 90_000 }, async (t)
   await muskelnAn(seite);
   await quizAn(seite);
   await tippe(seite, "gluteus-medius-r");
+  await schritt(seite, "I");
   await seite.locator("#quiz-feld-I").focus();
   await seite.evaluate(() => new Promise((weiter) => requestAnimationFrame(() => requestAnimationFrame(weiter))));
   const lage = await seite.evaluate(() => {

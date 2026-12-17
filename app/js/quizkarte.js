@@ -46,11 +46,19 @@ export function mitRueckfrage(knopfElement, frage, aktion, zeit = 5000) {
   return zurueck;
 }
 
-/** Frage: Kopf „Was ist das?“, je Feld Beschriftung und Textfeld. Enter springt weiter, im letzten Feld löst es auf.
- *  Der Name der gefragten Struktur steht nirgends, auch nicht in einem Attribut. */
+const KURZ = { "Ursprung von": "Ursprung", "Ansatz von": "Ansatz", "Welche Muskeln versorgt er?": "Muskeln" };
+
+/** Frage: Kopf „Was ist das?“, darunter die Felder einzeln als Schritte (bei mehreren Feldern oben kompakte Schritt-Knöpfe,
+ *  unten „Weiter“): so bleibt „Auflösen“ auch über der Tastatur erreichbar. Enter springt zum nächsten Feld, im letzten
+ *  löst es auf. Kein Autofokus: die Tastatur kommt erst, wenn die Person ins Feld tippt. Der Name der gefragten Struktur
+ *  steht nirgends, auch nicht in einem Attribut. */
 export function zeigeFrage(element, frage, { beiAufloesen }) {
   const neu = baue(element);
-  const felder = [];
+  const dokument = element.ownerDocument;
+  const felder = []; // [name, eingabe]
+  const zeilen = [];
+  const schritte = [];
+  let aktiv = 0;
   let erledigt = false;
   const loese = (leer) => {
     if (erledigt) return; // zweimal Enter oder Tippen löst nur einmal auf
@@ -65,10 +73,36 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
 
   const block = neu("form", "quiz-frage");
   block.addEventListener("submit", (ereignis) => ereignis.preventDefault());
+  const mehrere = frage.felder.length > 1;
+  const letzter = frage.felder.length - 1;
+  const weiterKnopf = knopf(neu, "Weiter", () => zeige(aktiv + 1));
+  const aufloesen = knopf(neu, "Auflösen", () => loese(false));
+  // Tippen auf einen Schritt oder „Weiter“ lässt die Tastatur, wo sie ist: das Feld behält den Fokus bis zum Wechsel.
+  const behalteFokus = (k) => k.addEventListener("mousedown", (ereignis) => ereignis.preventDefault());
+  behalteFokus(weiterKnopf);
+
+  /** Zeigt Feld i; hatte vorher ein Feld den Fokus, wandert er mit (die Tastatur bleibt dann offen). */
+  function zeige(i) {
+    if (i < 0 || i > letzter) return;
+    const fokus = felder.some(([, eingabe]) => eingabe === dokument.activeElement);
+    zeilen[i].hidden = false;
+    if (fokus) felder[i][1].focus({ preventScroll: true });
+    zeilen.forEach((zeile, j) => (zeile.hidden = j !== i));
+    schritte.forEach((schritt, j) => {
+      if (j === i) schritt.setAttribute("aria-current", "step");
+      else schritt.removeAttribute("aria-current");
+    });
+    aktiv = i;
+    weiterKnopf.hidden = i === letzter;
+    weiterKnopf.classList.toggle("haupt", i !== letzter);
+    aufloesen.classList.toggle("haupt", i === letzter);
+  }
+
+  const reihe = mehrere ? neu("div", "quiz-schritte") : null;
   frage.felder.forEach((feld, i) => {
-    const letztes = i === frage.felder.length - 1;
     const zeile = neu("div", "quiz-feld");
-    const beschriftung = neu("label", "", feld.titel);
+    const kurz = KURZ[feld.titel] ?? feld.titel;
+    const beschriftung = neu("label", kurz === feld.titel && mehrere ? "nur-vorlesen" : "", feld.titel);
     const eingabe = neu("input");
     beschriftung.htmlFor = eingabe.id = `quiz-feld-${feld.name}`;
     eingabe.type = "text";
@@ -77,26 +111,43 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
     eingabe.setAttribute("autocorrect", "off");
     eingabe.setAttribute("autocapitalize", "off");
     eingabe.setAttribute("spellcheck", "false");
-    eingabe.enterKeyHint = letztes ? "done" : "next";
-    eingabe.addEventListener("focus", () => eingabe.scrollIntoView({ block: "nearest" }));
+    eingabe.enterKeyHint = i === letzter ? "done" : "next";
     eingabe.addEventListener("keydown", (ereignis) => {
       if (ereignis.key !== "Enter" || ereignis.isComposing) return;
       ereignis.preventDefault();
-      if (letztes) loese(false);
-      else felder[i + 1][1].focus();
+      if (i === letzter) loese(false);
+      else zeige(i + 1);
     });
     felder.push([feld.name, eingabe]);
     zeile.append(beschriftung, eingabe);
+    zeile.hidden = i !== 0;
+    zeilen.push(zeile);
     block.append(zeile);
+    if (reihe) {
+      const schritt = knopf(neu, kurz, () => zeige(i));
+      schritt.className = "quiz-schritt";
+      schritt.dataset.feld = feld.name;
+      if (i === 0) schritt.setAttribute("aria-current", "step");
+      behalteFokus(schritt);
+      eingabe.addEventListener("input", () => (schritt.dataset.gefuellt = eingabe.value.trim() ? "ja" : "nein"));
+      schritte.push(schritt);
+      reihe.append(schritt);
+    }
   });
+  if (reihe) block.prepend(reihe);
   const knoepfe = neu("div", "quiz-knoepfe");
-  knoepfe.append(knopf(neu, "Auflösen", () => loese(false)), knopf(neu, "Weiß ich nicht", () => loese(true)));
+  weiterKnopf.hidden = !mehrere;
+  // Bei mehreren Feldern ist „Weiter“ der erste (hervorgehobene) Knopf, „Auflösen“ bleibt daneben erreichbar.
+  if (mehrere) knoepfe.append(weiterKnopf);
+  knoepfe.append(aufloesen, knopf(neu, "Weiß ich nicht", () => loese(true)));
   block.append(knoepfe);
+  weiterKnopf.classList.toggle("haupt", mehrere);
+  aufloesen.classList.toggle("haupt", !mehrere);
 
   element.dataset.quiz = "frage";
   element.replaceChildren(kopf, block);
   element.hidden = false;
-  felder[0]?.[1].focus();
+  titel.focus({ preventScroll: true });
 }
 
 /** „Wie war das?“: vier Knöpfe in einer Reihe, einer davon gewählt (aria-pressed). Der Fokus bleibt beim gewählten Knopf. */

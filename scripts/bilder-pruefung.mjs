@@ -42,8 +42,9 @@ await seite.screenshot({ path: `${ziel}1-quizleiste-faellig.png` });
 
 // 2. Nervenfrage
 await seite.evaluate(() => window.__atlas.quiz.tipp("n-femoralis-r"));
-await seite.locator("#quiz-feld-M").waitFor({ state: "visible" });
+await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
 await seite.locator("#quiz-feld-name").fill("N. femoralis");
+await seite.locator('.quiz-schritt[data-feld="M"]').click();
 await seite.waitForTimeout(1500);
 await seite.screenshot({ path: `${ziel}2-nervenfrage.png` });
 

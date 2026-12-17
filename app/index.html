@@ -434,6 +434,25 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .karte[data-quiz="frage"] .untertitel { margin: 0; font-size: 14px; }
 .karte[data-quiz="frage"] .quiz-frage { margin-top: 10px; gap: 10px; }
 .karte[data-quiz="frage"] .quiz-feld input { height: 44px; }
+.karte[data-quiz="frage"] .quiz-feld label:not(.nur-vorlesen) { margin-bottom: 4px; }
+/* Felder einzeln: kompakte Schritt-Knöpfe (Tippfläche über ::after auf 44 px vergrößert) */
+.quiz-schritte { display: flex; gap: 6px; }
+.quiz-schritt {
+  position: relative; flex: 0 1 auto; min-width: 0; min-height: 36px; padding: 0 14px; font-size: 14px;
+  color: var(--leise); background: transparent; border-color: var(--haar);
+}
+.quiz-schritt::after { content: ""; position: absolute; inset: -4px -2px; }
+.quiz-schritt[aria-current="step"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
+.quiz-schritt[data-gefuellt="ja"]:not([aria-current="step"])::before { content: "✓ "; }
+.quiz-frage .quiz-knoepfe button:first-child { color: var(--text); background: var(--glas-hell); border-color: var(--haar); }
+/* Bildschirmtastatur offen (visualViewport, siehe oberflaeche.js): Blatt sitzt direkt über der Tastatur, das Dock macht Platz */
+body.tastatur .ebenen, body.tastatur .zurueck, body.tastatur .gesten { visibility: hidden; }
+body.tastatur .kopf { translate: 0 var(--vv-oben, 0px); grid-template-rows: 0 auto; row-gap: 0; }
+/* Beim Tippen braucht die freie Leiste (nur Stand und Start) den Platz nicht */
+body.tastatur .quizleiste:not(:has(#quiz-ende:not([hidden]))) { display: none; }
+body.tastatur .karte { bottom: calc(var(--kb, 0px) + 8px); }
+body.tastatur .karte[data-quiz="frage"] { max-height: min(calc(var(--voll-h, 100svh) * .35), calc(var(--vv-h, 100svh) - var(--sicher-oben) - 150px)); }
+.quiz-frage .quiz-knoepfe button.haupt { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
 .quiz-frage { margin-top: 14px; display: grid; gap: 14px; }
 .quiz-feld { display: grid; gap: 0; }
 .quiz-feld input { width: 100%; height: 48px; padding: 0 14px; border-radius: 14px; transition: border-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus); }
@@ -533,6 +552,9 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
     -webkit-backdrop-filter: blur(28px) saturate(1.35); backdrop-filter: blur(28px) saturate(1.35);
   }
+  body.tastatur .kopf { translate: none; }
+  body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); bottom: calc(var(--rand) + var(--kb, 0px)); }
+  body.tastatur .karte[data-quiz="frage"] { max-height: none; }
   .kopf { position: static; padding: 14px 14px 0; grid-template: "suche quiz info" 48px "leiste leiste leiste" auto / minmax(0, 1fr) auto auto; }
   .kopf h1 {
     position: fixed; top: 22px; left: 26px; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0;
@@ -584,6 +606,12 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   }
   .karte.voll { max-height: none; }
   .karte[data-quiz="frage"] { max-height: none; padding: 10px 14px; }
+  body.tastatur .kopf { translate: none; }
+  body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); bottom: calc(var(--sq-rand) + var(--kb, 0px)); }
+  body.tastatur .karte, body.tastatur .karte[data-quiz="frage"] { bottom: auto; max-height: none; }
+  /* Tastatur im Querformat: nur Frage und Antwort; Schalter, Infoknopf, freie Leiste und Frage-Kopf machen Platz */
+  body.tastatur .kopf, body.tastatur .karte[data-quiz="frage"] .karte-kopf { display: none; }
+  body.tastatur .karte[data-quiz="frage"] .quiz-frage { margin-top: 0; gap: 8px; }
   .griff { display: none; }
   .karte h2 { font-size: 24px; }
   .ebenen { left: var(--sq-links); right: auto; top: var(--sicher-oben); bottom: var(--sq-rand); width: var(--sq-dock); display: block; }

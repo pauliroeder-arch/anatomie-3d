@@ -216,6 +216,42 @@ function bindeBlatt(blatt, schliessen) {
   };
 }
 
+/** Bildschirmtastatur (nur Touchgeräte, solange ein Textfeld den Fokus hat und die sichtbare Höhe um mehr als 120 px
+ *  unter die größte bekannte schrumpft): setzt die Klasse `tastatur` am body und die Variablen `--kb` (Abstand der
+ *  Tastatur zum unteren Rand des Layout-Fensters), `--vv-h` (sichtbare Höhe), `--vv-oben` (Verschiebung der Sicht, iOS)
+ *  und `--voll-h` (volle Höhe). Das Blatt sitzt dann über der Tastatur, statt dahinter. */
+function beobachteTastatur(dokument) {
+  const fenster = dokument.defaultView;
+  const vv = fenster?.visualViewport;
+  if (!vv) return;
+  const wurzel = dokument.documentElement;
+  const beruehrung = fenster.matchMedia?.("(pointer: coarse)");
+  let voll = Math.max(fenster.innerHeight, vv.height);
+  let breite = fenster.innerWidth;
+  const pruefe = () => {
+    if (fenster.innerWidth !== breite) {
+      // Gedreht: die Höhe von vorher gilt nicht mehr.
+      breite = fenster.innerWidth;
+      voll = Math.max(fenster.innerHeight, vv.height);
+    }
+    voll = Math.max(voll, fenster.innerHeight);
+    const feld = dokument.activeElement?.matches?.("input:not([type=checkbox]):not([type=range]), textarea");
+    const offen = Boolean(beruehrung?.matches && feld && voll - vv.height > 120);
+    const stil = wurzel.style;
+    stil.setProperty("--kb", `${offen ? Math.max(0, Math.round(fenster.innerHeight - vv.height - vv.offsetTop)) : 0}px`);
+    stil.setProperty("--vv-h", `${Math.round(vv.height)}px`);
+    stil.setProperty("--vv-oben", `${offen ? Math.round(vv.offsetTop) : 0}px`);
+    stil.setProperty("--voll-h", `${Math.round(voll)}px`);
+    dokument.body.classList.toggle("tastatur", offen);
+  };
+  vv.addEventListener("resize", pruefe);
+  vv.addEventListener("scroll", pruefe);
+  fenster.addEventListener("resize", pruefe);
+  dokument.addEventListener("focusin", pruefe);
+  dokument.addEventListener("focusout", () => setTimeout(pruefe, 0));
+  pruefe();
+}
+
 export function baueOberflaeche(dokument) {
   const element = (id) => dokument.getElementById(id);
   const lage = element("lage");
@@ -256,6 +292,7 @@ export function baueOberflaeche(dokument) {
   });
 
   const blatt = bindeBlatt(karte, () => schliesseKarte());
+  beobachteTastatur(dokument);
 
   element("quellen-knopf").addEventListener("click", () => quellen.showModal());
   element("quellen-zu").addEventListener("click", () => quellen.close());
