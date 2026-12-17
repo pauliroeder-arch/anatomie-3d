@@ -69,6 +69,7 @@ def test_karte_mit_zeile_zeigt_u_a_i_fett(karten):
         "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
         "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
         "**I:** N. gluteus inferior",
+        "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)",
     ]
     assert k["mehr"] == ["**Gruppe:** Hüft- und Gesäßmuskeln"]
     assert (k["typ"], k["ebene"], k["seite"], k["im_skript"]) == ("muskel", "muskeln", "rechts", True)
@@ -79,10 +80,23 @@ def test_karte_mit_zeile_zeigt_u_a_i_fett(karten):
 
 def test_karte_mit_funktion_und_loge(karten):
     k = karten["abductor-hallucis-r"]
-    assert k["mehr"] == [
-        "**Funktion:** Abduktion + Flexion Großzehe, stützt Längsgewölbe",
-        "**Gruppe:** Kurze Fußmuskeln, Großzehenloge",
-    ]
+    assert k["kern"][-1].startswith("**Funktion:** Abduktion der Großzehe")
+    assert k["mehr"] == ["**Gruppe:** Kurze Fußmuskeln, Großzehenloge"]
+
+
+def test_jeder_beinmuskel_hat_funktion(muskeln, karten, zf):
+    """52 Beinmuskelzeilen (Abschnitt 3) haben eine Funktion, wörtlich in der Zusammenfassung und als Kernzeile."""
+    from pipeline.muskeln import BEIN_GRUPPEN, muskelzeilen
+
+    zeilen = muskelzeilen(zf, BEIN_GRUPPEN)
+    assert len(zeilen) == 52
+    assert [n for n, z in zeilen.items() if not z.zellen.get("F")] == []
+    assert all(zf.enthaelt(z.zellen["F"]) for z in zeilen.values())
+    mit = {i for i, k in karten.items() if k["kern"] and k["kern"][-1].startswith("**Funktion:**")}
+    bein = {m.id for m in muskeln if m.zeile in zeilen}
+    assert bein <= mit and len(bein) == 104  # 52 je Seite
+    assert all(k["kern"][-1] == "**Funktion:** " + zeilen[m.zeile].zellen["F"]
+               for m in muskeln if m.zeile in zeilen for k in [karten[m.id]])
 
 
 def test_zeile_mit_kopf_wird_suchbegriff(karten):
