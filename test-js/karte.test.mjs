@@ -143,11 +143,20 @@ test("Karte eines Muskels: U, A, I fett als Kernzeilen, Gruppe unter „mehr“"
   assert.equal(karte.hinweis, "");
 });
 
-test("Karte eines Fußmuskels: Funktion unter „mehr“", () => {
-  const karte = karteModell(ECHT.get("flexor-hallucis-brevis-r"), ECHT);
-  assert.equal(karte.kern.length, 3);
-  assert.deepEqual(karte.mehr[0][0], { text: "Funktion:", fett: true });
-  assert.deepEqual(karte.mehr[1], [{ text: "Gruppe:", fett: true }, { text: " Kurze Fußmuskeln, Großzehenloge", fett: false }]);
+test("Karte: Funktion ist die 4. Kernzeile und zählt nicht zu den 3 Kernzeilen; weitere Zeilen unter „mehr“", () => {
+  const muskel = {
+    id: "testmuskel-r", typ: "muskel", ebene: "muskeln", latein: "M. testus", deutsch: "", seite: "rechts",
+    kern: ["**U:** eins", "**A:** zwei", "**I:** drei", "**Funktion:** vier"],
+    mehr: ["**Klinik:** fünf", "**Gruppe:** sechs"], listen: [], hinweis: "", quellen: [], suchbegriffe: [], im_skript: true,
+  };
+  const karte = karteModell(muskel, new Map([[muskel.id, muskel]]));
+  assert.deepEqual(karte.kern.map((zeile) => zeile[0].text), ["U:", "A:", "I:", "Funktion:"]);
+  assert.deepEqual(karte.mehr.map((zeile) => zeile[0].text), ["Klinik:", "Gruppe:"]);
+  // Kommt die Funktion vor den anderen Zeilen, bleibt die Reihenfolge U, A, I, Funktion.
+  const vorn = { ...muskel, kern: ["**Funktion:** vier", "**U:** eins", "**A:** zwei", "**I:** drei", "**X:** x"] };
+  const k2 = karteModell(vorn, new Map([[vorn.id, vorn]]));
+  assert.deepEqual(k2.kern.map((zeile) => zeile[0].text), ["U:", "A:", "I:", "Funktion:"]);
+  assert.equal(k2.mehr[0][0].text, "X:");
 });
 
 test("Karte eines Muskels ohne Zeile in der Zusammenfassung: nur „nicht im Skript“", () => {

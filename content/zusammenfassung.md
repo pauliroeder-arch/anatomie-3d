@@ -738,64 +738,116 @@ Jeder Muskel wird mit **U**rsprung, **A**nsatz und **I**nnervation beschrieben. 
 
 ### Hüft- und Gesäßmuskeln
 
-| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) |
-| --- | --- | --- | --- |
-| **Iliopsoas**: Psoas major | Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5 | Trochanter minor | N. femoralis + direkte Äste Pl. lumbalis |
-| **Iliopsoas**: Iliacus | Fossa iliaca | Trochanter minor | N. femoralis |
-| **Gluteus maximus** | Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale | kranial: Tractus iliotibialis; kaudal: Tuberositas glutea | N. gluteus inferior |
-| **Gluteus medius** | Facies glutea zwischen Linea glutea posterior und anterior | Spitze Trochanter major | N. gluteus superior |
-| **Gluteus minimus** | Facies glutea zwischen Linea glutea anterior und inferior | Spitze Trochanter major | N. gluteus superior |
-| Tensor fasciae latae | SIAS | über Tractus iliotibialis an Condylus lateralis tibiae | N. gluteus superior |
-| Piriformis | Os sacrum, Vorderseite (Facies pelvica) | Spitze Trochanter major | direkte Äste Pl. sacralis |
-| Obturatorius internus | Foramen obturatum, Innenseite | Fossa trochanterica | ventrale Äste Pl. sacralis |
-| Gemellus superior | Spina ischiadica | Fossa trochanterica | ventrale Äste Pl. sacralis |
-| Gemellus inferior | Tuber ischiadicum | Fossa trochanterica | ventrale Äste Pl. sacralis |
-| Quadratus femoris | Tuber ischiadicum, lateral | Crista intertrochanterica | Pl. sacralis oder Tibialis-Äste |
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Iliopsoas**: Psoas major | Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5 | Trochanter minor | N. femoralis + direkte Äste Pl. lumbalis | Hüfte: Flexion (stärkster Hüftbeuger), je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP); Kapselspanner (WP). LWS: Seitneigung einseitig, Inklination beidseitig (DC, WP) |
+| **Iliopsoas**: Iliacus | Fossa iliaca | Trochanter minor | N. femoralis | Hüfte: Flexion (stärkster Hüftbeuger), unterstützt Adduktion, je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP). Bei beidseitiger Anspannung Aufrichten des Rumpfes aus der Rückenlage; Iliosakralgelenk: Gegennutation (WP) |
+| **Gluteus maximus** | Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale | kranial: Tractus iliotibialis; kaudal: Tuberositas glutea | N. gluteus inferior | Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP) |
+| **Gluteus medius** | Facies glutea zwischen Linea glutea posterior und anterior | Spitze Trochanter major | N. gluteus superior | Hüfte: wichtigster Abduktor (mit Gluteus minimus); verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Vordere Anteile: Innenrotation + Flexion; hintere Anteile: Außenrotation + Extension (DC, WP). Zentriert und stabilisiert das Hüftgelenk (WP) |
+| **Gluteus minimus** | Facies glutea zwischen Linea glutea anterior und inferior | Spitze Trochanter major | N. gluteus superior | Hüfte: Abduktion, stabilisiert beim Gehen das Becken mit dem Gluteus medius (DC, WP). Vordere Fasern: Innenrotation + Flexion, hintere Fasern: Außenrotation + Extension (DC, WP). Kapselspanner, zentriert das Hüftgelenk (WP) |
+| Tensor fasciae latae | SIAS | über Tractus iliotibialis an Condylus lateralis tibiae | N. gluteus superior | Hüfte: Flexion (kräftiger Beuger trotz kleinem Querschnitt), Abduktion, Innenrotation; spannt Fascia lata und Tractus iliotibialis (DC, WP). Bei fixiertem Bein kippt er das Becken nach vorn, Gegenspieler des Gluteus maximus (WP). Knie: stabilisiert bei gestrecktem Knie (DC) |
+| Piriformis | Os sacrum, Vorderseite (Facies pelvica) | Spitze Trochanter major | direkte Äste Pl. sacralis | Hüfte: Außenrotation, unterstützt Abduktion und Extension (Retroversion) (DC, WP). Ab etwa 80° Hüftflexion wird er Innenrotator (DC) |
+| Obturatorius internus | Foramen obturatum, Innenseite | Fossa trochanterica | ventrale Äste Pl. sacralis | Hüfte: Außenrotation; in Normalstellung unterstützt er Extension + Adduktion, bei gebeugter Hüfte die Abduktion (DC). Funktionelle Einheit mit den Mm. gemelli (DC, WP) |
+| Gemellus superior | Spina ischiadica | Fossa trochanterica | ventrale Äste Pl. sacralis | Hüfte: Außenrotation, Adduktion, Extension (Retroversion); bei gebeugtem Hüftgelenk Abduktion (DC, WP) |
+| Gemellus inferior | Tuber ischiadicum | Fossa trochanterica | ventrale Äste Pl. sacralis | Hüfte: Außenrotation (DC, WP) |
+| Quadratus femoris | Tuber ischiadicum, lateral | Crista intertrochanterica | Pl. sacralis oder Tibialis-Äste | Hüfte: kraftvolle Außenrotation (nach dem Gluteus maximus zweitstärkster Außenrotator, WP), wirkt bei der Adduktion mit (DC, WP); bei gebeugter Hüfte Abduktor des Spielbeins (WP) |
+
+Quellen:
+- Iliopsoas / Psoas major / Iliacus: [DC Iliopsoas](https://flexikon.doccheck.com/de/Musculus_iliopsoas), [DC Psoas major](https://flexikon.doccheck.com/de/Musculus_psoas_major), [DC Iliacus](https://flexikon.doccheck.com/de/Musculus_iliacus), [WP Iliopsoas](https://de.wikipedia.org/wiki/Musculus_iliopsoas), [WP Psoas major](https://de.wikipedia.org/wiki/Musculus_psoas_major), [WP Iliacus](https://de.wikipedia.org/wiki/Musculus_iliacus)
+- Gluteus maximus: [DC](https://flexikon.doccheck.com/de/Musculus_gluteus_maximus), [WP](https://de.wikipedia.org/wiki/Musculus_gluteus_maximus)
+- Gluteus medius: [DC](https://flexikon.doccheck.com/de/Musculus_gluteus_medius), [WP](https://de.wikipedia.org/wiki/Musculus_gluteus_medius)
+- Gluteus minimus: [DC](https://flexikon.doccheck.com/de/Musculus_gluteus_minimus), [WP](https://de.wikipedia.org/wiki/Musculus_gluteus_minimus)
+- Tensor fasciae latae: [DC](https://flexikon.doccheck.com/de/Musculus_tensor_fasciae_latae), [WP](https://de.wikipedia.org/wiki/Musculus_tensor_fasciae_latae)
+- Piriformis: [DC](https://flexikon.doccheck.com/de/Musculus_piriformis), [WP](https://de.wikipedia.org/wiki/Musculus_piriformis)
+- Obturatorius internus: [DC](https://flexikon.doccheck.com/de/Musculus_obturatorius_internus), [WP](https://de.wikipedia.org/wiki/Musculus_obturatorius_internus)
+- Gemellus superior: [DC](https://flexikon.doccheck.com/de/Musculus_gemellus_superior), [WP](https://de.wikipedia.org/wiki/Musculus_gemellus_superior)
+- Gemellus inferior: [DC](https://flexikon.doccheck.com/de/Musculus_gemellus_inferior), [WP](https://de.wikipedia.org/wiki/Musculus_gemellus_inferior)
+- Quadratus femoris: [DC](https://flexikon.doccheck.com/de/Musculus_quadratus_femoris), [WP](https://de.wikipedia.org/wiki/Musculus_quadratus_femoris)
 
 ### Adduktoren
 
-| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) |
-| --- | --- | --- | --- |
-| Obturatorius externus | Foramen obturatum, Außenseite | Fossa trochanterica | N. obturatorius |
-| Pectineus | Ramus superior ossis pubis (Pecten) | Linea pectinea | N. obturatorius + N. femoralis |
-| **Adductor longus** | Ramus superior ossis pubis | Labium mediale Linea aspera, mittleres Drittel | N. obturatorius |
-| Adductor brevis | Ramus inferior ossis pubis | Labium mediale Linea aspera, oberes Drittel | N. obturatorius |
-| **Adductor magnus** | Ramus inferior ossis pubis, Ramus ossis ischii, Tuber ischiadicum | tiefer Teil: Labium mediale, ganze Länge; sehniger Teil: Epicondylus medialis | tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis |
-| Gracilis | Ramus inferior ossis pubis, unterhalb Symphyse | Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae) | N. obturatorius |
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| Obturatorius externus | Foramen obturatum, Außenseite | Fossa trochanterica | N. obturatorius | Hüfte: Außenrotation, unterstützt die Adduktion (DC); Außenrotation (WP) |
+| Pectineus | Ramus superior ossis pubis (Pecten) | Linea pectinea | N. obturatorius + N. femoralis | Hüfte: Adduktion, Außenrotation, leichte Flexion; stabilisiert das Becken in Frontal- und Sagittalebene (DC). Beugt die Hüfte, adduziert, hilft bei der Außenrotation (WP) |
+| **Adductor longus** | Ramus superior ossis pubis | Labium mediale Linea aspera, mittleres Drittel | N. obturatorius | Hüfte: Hauptfunktion Adduktion (Abschnitt 4: 2. Adduktor nach dem Adductor magnus); unterstützt Außenrotation und Flexion, die zur Membrana vastoadductoria ziehenden Fasern die Innenrotation (DC) |
+| Adductor brevis | Ramus inferior ossis pubis | Labium mediale Linea aspera, oberes Drittel | N. obturatorius | Hüfte: Adduktion und Flexion, ab 80° Beugung auch Extension (DC); beugt und adduziert (WP) |
+| **Adductor magnus** | Ramus inferior ossis pubis, Ramus ossis ischii, Tuber ischiadicum | tiefer Teil: Labium mediale, ganze Länge; sehniger Teil: Epicondylus medialis | tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis | Hüfte: Hauptfunktion Adduktion (Abschnitt 4: stärkster Adduktor); unterstützt Extension. Proximaler Teil an der Linea aspera unterstützt Außenrotation; Teil am Tuberculum adductorium bewirkt Innenrotation, wenn das gebeugte Bein nach außen rotiert ist (DC). Beugt und adduziert, der dorsale Anteil (vom Sitzbeinhöcker) streckt (WP) |
+| Gracilis | Ramus inferior ossis pubis, unterhalb Symphyse | Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae) | N. obturatorius | Hüfte: Adduktion, Flexion (DC, WP), Innenrotation (WP). Knie: Flexion + Innenrotation (DC, WP) |
+
+**Abweichung Adductor magnus:** WP nennt Beugung (Flexion) der Hüfte, DC nennt Unterstützung der Extension. Beide Angaben stehen nebeneinander, weil der Muskel mehrere Anteile hat (WP: dorsaler Anteil streckt). Abschnitt 4 führt den Adductor magnus bei der Extension, nicht bei der Flexion.
+
+Quellen:
+- Obturatorius externus: [DC](https://flexikon.doccheck.com/de/Musculus_obturatorius_externus), [WP](https://de.wikipedia.org/wiki/Musculus_obturatorius_externus)
+- Pectineus: [DC](https://flexikon.doccheck.com/de/Musculus_pectineus), [WP](https://de.wikipedia.org/wiki/Musculus_pectineus)
+- Adductor longus: [DC](https://flexikon.doccheck.com/de/Musculus_adductor_longus), [WP](https://de.wikipedia.org/wiki/Musculus_adductor_longus), Abschnitt 4 (Hüftgelenk, Adduktion)
+- Adductor brevis: [DC](https://flexikon.doccheck.com/de/Musculus_adductor_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_adductor_brevis)
+- Adductor magnus: [DC](https://flexikon.doccheck.com/de/Musculus_adductor_magnus), [WP](https://de.wikipedia.org/wiki/Musculus_adductor_magnus), Abschnitt 4
+- Gracilis: [DC](https://flexikon.doccheck.com/de/Musculus_gracilis), [WP](https://de.wikipedia.org/wiki/Musculus_gracilis)
 
 ### Kniegelenkmuskeln
 
-| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) |
-| --- | --- | --- | --- |
-| Sartorius | SIAS | Pes anserinus superficialis, obere Sehne | N. femoralis |
-| **Quadriceps**: Rectus femoris | SIAI, Pfannendach Acetabulum | über Lig. patellae an Tuberositas tibiae | N. femoralis |
-| **Quadriceps**: Vastus medialis | Labium mediale Linea aspera, Linea intertrochanterica | über Lig. patellae an Tuberositas tibiae | N. femoralis |
-| **Quadriceps**: Vastus lateralis | Labium laterale Linea aspera, Trochanter major lateral | über Lig. patellae an Tuberositas tibiae | N. femoralis |
-| **Quadriceps**: Vastus intermedius | Vorderseite Femurschaft | über Lig. patellae an Tuberositas tibiae | N. femoralis |
-| **Biceps femoris**: Caput longum | Tuber ischiadicum, Lig. sacrotuberale | Caput fibulae | N. tibialis |
-| **Biceps femoris**: Caput breve | Labium laterale Linea aspera, mittleres Drittel | Caput fibulae | N. fibularis communis |
-| Semitendinosus | Tuber ischiadicum | Pes anserinus superficialis, untere Sehne | N. tibialis |
-| Semimembranosus | Tuber ischiadicum | Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum | N. tibialis |
-| Popliteus | Condylus lateralis femoris | Facies posterior tibiae | N. tibialis\* |
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| Sartorius | SIAS | Pes anserinus superficialis, obere Sehne | N. femoralis | Hüfte: Flexion, Abduktion, Außenrotation. Knie: Flexion, Innenrotation des Unterschenkels (DC, WP). Einziger Muskel, der in Hüfte und Knie beugt (WP); Schneidersitz (WP) |
+| **Quadriceps**: Rectus femoris | SIAI, Pfannendach Acetabulum | über Lig. patellae an Tuberositas tibiae | N. femoralis | Knie: Extension. Hüfte: Flexion (zweigelenkig); mehr Kraft in der Hüfte bei gebeugtem Knie (DC, WP) |
+| **Quadriceps**: Vastus medialis | Labium mediale Linea aspera, Linea intertrochanterica | über Lig. patellae an Tuberositas tibiae | N. femoralis | Knie: Extension (DC, WP). Distaler Anteil (obliquus) zentriert/stabilisiert die Patella gegen den Seitwärtszug (DC, WP) |
+| **Quadriceps**: Vastus lateralis | Labium laterale Linea aspera, Trochanter major lateral | über Lig. patellae an Tuberositas tibiae | N. femoralis | Knie: Extension (DC, WP); bei gebeugtem Knie Außenrotation (WP) |
+| **Quadriceps**: Vastus intermedius | Vorderseite Femurschaft | über Lig. patellae an Tuberositas tibiae | N. femoralis | Knie: Extension (DC, WP) |
+| **Biceps femoris**: Caput longum | Tuber ischiadicum, Lig. sacrotuberale | Caput fibulae | N. tibialis | Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4: Außenrotation Knie) |
+| **Biceps femoris**: Caput breve | Labium laterale Linea aspera, mittleres Drittel | Caput fibulae | N. fibularis communis | Knie: Flexion, Außenrotation des gebeugten Knies; wirkt nicht auf die Hüfte (DC, WP) |
+| Semitendinosus | Tuber ischiadicum | Pes anserinus superficialis, untere Sehne | N. tibialis | Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren zusammen mit Semimembranosus) |
+| Semimembranosus | Tuber ischiadicum | Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum | N. tibialis | Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4) |
+| Popliteus | Condylus lateralis femoris | Facies posterior tibiae | N. tibialis\* | Knie: Flexion des bereits gebeugten Knies; hebt die Schlussrotation auf (Tibia nach innen, bei aufgestelltem Bein Femur nach außen) und zieht den Außenmeniskus nach dorsal (DC, WP) |
+
+**Abweichung Biceps femoris:** DC sagt, er ist „der einzige Muskel“, der das gebeugte Knie nach außen rotiert. WP nennt „beide Muskeln“ (Caput longum + breve) als Außenrotatoren, beide gehören zum selben Muskel. Kein echter Widerspruch.
+**Hinweis Ischiokrurale:** Eine Mitwirkung der drei Ischiokruralen an der Kniestreckung (bei fixiertem Unterschenkel) heißt Lombardsches Paradoxon (WP).
+
+Quellen:
+- Sartorius: [DC](https://flexikon.doccheck.com/de/Musculus_sartorius), [WP](https://de.wikipedia.org/wiki/Musculus_sartorius)
+- Rectus femoris: [DC](https://flexikon.doccheck.com/de/Musculus_rectus_femoris), [WP](https://de.wikipedia.org/wiki/Musculus_rectus_femoris)
+- Vastus medialis: [DC](https://flexikon.doccheck.com/de/Musculus_vastus_medialis), [WP](https://de.wikipedia.org/wiki/Musculus_vastus_medialis)
+- Vastus lateralis: [DC](https://flexikon.doccheck.com/de/Musculus_vastus_lateralis), [WP](https://de.wikipedia.org/wiki/Musculus_vastus_lateralis)
+- Vastus intermedius: [DC](https://flexikon.doccheck.com/de/Musculus_vastus_intermedius), [WP](https://de.wikipedia.org/wiki/Musculus_vastus_intermedius)
+- Biceps femoris: [DC](https://flexikon.doccheck.com/de/Musculus_biceps_femoris), [WP](https://de.wikipedia.org/wiki/Musculus_biceps_femoris), Abschnitt 4
+- Semitendinosus: [DC](https://flexikon.doccheck.com/de/Musculus_semitendinosus), [WP](https://de.wikipedia.org/wiki/Musculus_semitendinosus), Abschnitt 4
+- Semimembranosus: [DC](https://flexikon.doccheck.com/de/Musculus_semimembranosus), [WP](https://de.wikipedia.org/wiki/Musculus_semimembranosus), Abschnitt 4
+- Popliteus: [DC](https://flexikon.doccheck.com/de/Musculus_popliteus), [WP](https://de.wikipedia.org/wiki/Musculus_popliteus)
 
 **Pes anserinus superficialis** ("Gänsefuß") = gemeinsamer Ansatz am Condylus medialis tibiae: Sartorius (oben), Gracilis (Mitte), Semitendinosus (unten).
 
 ### Sprunggelenkmuskeln (Unterschenkel)
 
-| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) |
-| --- | --- | --- | --- |
-| **Tibialis anterior** | Tibia (Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris | plantar: Os cuneiforme mediale, Basis Os metatarsi I | N. fibularis profundus |
-| Extensor hallucis longus | Fibula (Facies medialis, mittleres Drittel), Membrana interossea | Dorsalaponeurose, Basis Endphalanx Großzehe | N. fibularis profundus |
-| Extensor digitorum longus | Condylus lateralis tibiae, Fibula (Caput, Facies medialis), Membrana interossea | Dorsalaponeurose, Basis Endphalangen II–V | N. fibularis profundus |
-| Fibularis tertius (variabel) | Margo anterior der distalen Fibula | Basis Os metatarsi V | N. fibularis profundus\* |
-| **Fibularis longus** | Caput fibulae, Facies lateralis fibulae (proximale 2/3) | plantar: Os cuneiforme mediale, Basis Os metatarsi I | N. fibularis superficialis |
-| Fibularis brevis | Facies lateralis fibulae (distale Hälfte) | Tuberositas ossis metatarsi V | N. fibularis superficialis |
-| **Gastrocnemius** | Caput mediale + laterale: Epicondylus medialis + lateralis femoris | über Achillessehne an Tuber calcanei | N. tibialis |
-| **Soleus** | Tibia (Linea musculi solei, Arcus tendineus), Fibula (Caput, Collum) | über Achillessehne an Tuber calcanei | N. tibialis |
-| Plantaris | proximal vom Caput laterale des Gastrocnemius | Tuber calcanei\* | N. tibialis |
-| **Tibialis posterior** | Membrana interossea, Rückseite Tibia + Fibula (proximale Hälfte) | Tuberositas ossis navicularis, alle 3 Ossa cuneiformia, Basen Ossa metatarsi II–IV | N. tibialis |
-| Flexor digitorum longus | Tibia-Rückseite, mittleres Drittel | Basen Endphalangen II–V | N. tibialis |
-| Flexor hallucis longus | Fibula-Rückseite (distal), Membrana interossea | Basis Endphalanx Großzehe | N. tibialis |
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
+| --- | --- | --- | --- | --- |
+| **Tibialis anterior** | Tibia (Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris | plantar: Os cuneiforme mediale, Basis Os metatarsi I | N. fibularis profundus | OSG: Dorsalextension (Abschnitt 4: 1. Dorsalextensor). USG: Supination (hebt den Fußinnenrand), DC nennt zusätzlich Adduktion des Fußes. Stabilisiert beim Gehen das Sprunggelenk, bildet mit dem Fibularis longus den „Steigbügel“, stützt das Quergewölbe (DC, WP) |
+| Extensor hallucis longus | Fibula (Facies medialis, mittleres Drittel), Membrana interossea | Dorsalaponeurose, Basis Endphalanx Großzehe | N. fibularis profundus | Großzehe: Extension. OSG: beteiligt an der Dorsalextension (WP). USG: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (DC, WP) |
+| Extensor digitorum longus | Condylus lateralis tibiae, Fibula (Caput, Facies medialis), Membrana interossea | Dorsalaponeurose, Basis Endphalangen II–V | N. fibularis profundus | Zehen II–V: Extension. OSG: Dorsalextension. USG: Pronation (Eversion) (DC, WP) |
+| Fibularis tertius (variabel) | Margo anterior der distalen Fibula | Basis Os metatarsi V | N. fibularis profundus\* | OSG: Dorsalextension. USG: unterstützt die Pronation (DC, WP) |
+| **Fibularis longus** | Caput fibulae, Facies lateralis fibulae (proximale 2/3) | plantar: Os cuneiforme mediale, Basis Os metatarsi I | N. fibularis superficialis | OSG: Plantarflexion. USG: Pronation (Eversion) (Abschnitt 4: 1. Pronator). Verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP) |
+| Fibularis brevis | Facies lateralis fibulae (distale Hälfte) | Tuberositas ossis metatarsi V | N. fibularis superficialis | USG: Pronation + Abduktion (Eversion), unterstützt die Plantarflexion im OSG (DC); Plantarflexion + Pronation im Sprunggelenk (WP) |
+| **Gastrocnemius** | Caput mediale + laterale: Epicondylus medialis + lateralis femoris | über Achillessehne an Tuber calcanei | N. tibialis | OSG: Plantarflexion (Triceps surae, Hauptfunktion), USG: Supination. Knie: Flexion (DC, WP). WP nennt zusätzlich eine mögliche Beteiligung des medialen Kopfes an der Innenrotation des Unterschenkels |
+| **Soleus** | Tibia (Linea musculi solei, Arcus tendineus), Fibula (Caput, Collum) | über Achillessehne an Tuber calcanei | N. tibialis | OSG: Plantarflexion, USG: Supination (DC, WP). Hält den Unterschenkel im OSG nach vorn aufrecht, sichert den Stand (DC); mehr Halte- und Stützmotorik als der Gastrocnemius (WP) |
+| Plantaris | proximal vom Caput laterale des Gastrocnemius | Tuber calcanei\* | N. tibialis | Funktionell kaum von Bedeutung: schwache Plantarflexion + Knieflexion (DC); Knieflexion und Innenrotation des gebeugten Unterschenkels, nach einigen Quellen schwache Plantarflexion + Supination (WP). Wahrscheinlich Propriozeption (DC) |
+| **Tibialis posterior** | Membrana interossea, Rückseite Tibia + Fibula (proximale Hälfte) | Tuberositas ossis navicularis, alle 3 Ossa cuneiformia, Basen Ossa metatarsi II–IV | N. tibialis | OSG: unterstützt die Plantarflexion. USG: Supination (hebt den Fußinnenrand), DC auch Adduktion. Stabilisiert zusammen mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP) |
+| Flexor digitorum longus | Tibia-Rückseite, mittleres Drittel | Basen Endphalangen II–V | N. tibialis | Zehen II–V: Flexion. OSG: Plantarflexion. USG: beteiligt an der Supination (DC, WP). Stabilisiert das mediale Längsgewölbe, wichtig in der Abstoßphase (DC) |
+| Flexor hallucis longus | Fibula-Rückseite (distal), Membrana interossea | Basis Endphalanx Großzehe | N. tibialis | Großzehe: Flexion. OSG: Plantarflexion; USG: Supination (DC, WP). Spannt das mediale Längsgewölbe, wichtig für das Abrollen im Standbein (DC, WP) |
+
+**Abweichung Extensor hallucis longus:** DC sagt Supination, WP sagt je nach Ausgangsstellung Inversion oder Eversion. **Merke:** In den Quellen heißt Supination = Inversion = Fußinnenrand heben, Pronation = Eversion = Fußaußenrand heben (wie in Abschnitt 4). WP beschreibt beim Tibialis anterior die Wirkung auch als „kippt den Fuß nach außen“, die Zahl der Quellen spricht aber überall von Supination.
+
+Quellen:
+- Tibialis anterior: [DC](https://flexikon.doccheck.com/de/Musculus_tibialis_anterior), [WP](https://de.wikipedia.org/wiki/Musculus_tibialis_anterior), Abschnitt 4
+- Extensor hallucis longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_hallucis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_hallucis_longus)
+- Extensor digitorum longus: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digitorum_longus), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digitorum_longus)
+- Fibularis tertius: [DC](https://flexikon.doccheck.com/de/Musculus_fibularis_tertius), [WP](https://de.wikipedia.org/wiki/Musculus_fibularis_tertius)
+- Fibularis longus: [DC](https://flexikon.doccheck.com/de/Musculus_fibularis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_fibularis_longus), Abschnitt 4
+- Fibularis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_fibularis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_fibularis_brevis)
+- Gastrocnemius: [DC](https://flexikon.doccheck.com/de/Musculus_gastrocnemius), [WP](https://de.wikipedia.org/wiki/Musculus_gastrocnemius)
+- Soleus: [DC](https://flexikon.doccheck.com/de/Musculus_soleus), [WP](https://de.wikipedia.org/wiki/Musculus_soleus)
+- Plantaris: [DC](https://flexikon.doccheck.com/de/Musculus_plantaris), [WP](https://de.wikipedia.org/wiki/Musculus_plantaris)
+- Tibialis posterior: [DC](https://flexikon.doccheck.com/de/Musculus_tibialis_posterior), [WP](https://de.wikipedia.org/wiki/Musculus_tibialis_posterior)
+- Flexor digitorum longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_longus)
+- Flexor hallucis longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_hallucis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_hallucis_longus)
 
 - **"Steigbügel"**: Tibialis anterior und Fibularis longus setzen beide plantar an Os cuneiforme mediale und Os metatarsi I an.
 - **Sehnenkreuzungen**: Flexor digitorum longus kreuzt Tibialis posterior oberhalb des Knöchels (Chiasma crurale) und Flexor hallucis longus unterhalb (Chiasma plantare).
@@ -803,7 +855,7 @@ Jeder Muskel wird mit **U**rsprung, **A**nsatz und **I**nnervation beschrieben. 
 
 ### Kurze Fußmuskeln
 
-Das Skript nennt nur die Logen und ihre Innervation. Ursprung, Ansatz und Funktion in der Tabelle unten sind aus Kenhub und DocCheck ergänzt (Quellen in Abschnitt 6). Hauptaufgabe: Verspannung des Fußgewölbes.
+Das Skript nennt nur die Logen und ihre Innervation. Ursprung und Ansatz in der Tabelle unten sind aus Kenhub und DocCheck ergänzt (Quellen in Abschnitt 6), die Funktion ist mit DocCheck (DC) und deutscher Wikipedia (WP) abgeglichen (Quellen unter der Tabelle). Hauptaufgabe: Verspannung des Fußgewölbes.
 
 - **Fußrücken** (N. fibularis profundus): Extensor hallucis brevis, Extensor digitorum brevis
 - **Großzehenloge** (Nn. plantares): Abductor hallucis, Flexor hallucis brevis, Adductor hallucis (Caput obliquum + transversum)
@@ -813,22 +865,39 @@ Das Skript nennt nur die Logen und ihre Innervation. Ursprung, Ansatz und Funkti
 | Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
 | --- | --- | --- | --- | --- |
 | **Fußrücken** |  |  |  |  |
-| Extensor digitorum brevis | Calcaneus dorsolateral, Retinaculum mm. extensorum inferius | Dorsalaponeurose der Zehen II–IV | N. fibularis profundus | Extension Zehen II–IV |
-| Extensor hallucis brevis | Calcaneus dorsal | Grundphalanx bzw. Dorsalaponeurose der Großzehe | N. fibularis profundus | Extension Großzehe im Grundgelenk |
+| Extensor digitorum brevis | Calcaneus dorsolateral, Retinaculum mm. extensorum inferius | Dorsalaponeurose der Zehen II–IV | N. fibularis profundus | Extension (Dorsalextension) der Zehen II–IV (DC, WP) |
+| Extensor hallucis brevis | Calcaneus dorsal | Grundphalanx bzw. Dorsalaponeurose der Großzehe | N. fibularis profundus | Extension (Dorsalextension) der Großzehe (DC) |
 | **Großzehenloge** |  |  |  |  |
-| Abductor hallucis | Tuber calcanei (medial), Plantaraponeurose, Retinaculum mm. flexorum | Grundphalanx I, medial | N. plantaris medialis | Abduktion + Flexion Großzehe, stützt Längsgewölbe |
-| Flexor hallucis brevis | Ossa cuneiformia, Os cuboideum | über das mediale und laterale Sesambein an der Grundphalanx I | Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis | Flexion Großzehe im Grundgelenk, stützt Längsgewölbe |
-| Adductor hallucis | Caput obliquum: Os cuboideum, Os cuneiforme laterale, Basen MT II–IV. Caput transversum: Kapseln der Grundgelenke III–V, Lig. metatarsale transversum profundum | laterales Sesambein, Grundphalanx I lateral | N. plantaris lateralis | Adduktion Großzehe. Caput obliquum → Längsgewölbe, Caput transversum → Quergewölbe |
+| Abductor hallucis | Tuber calcanei (medial), Plantaraponeurose, Retinaculum mm. flexorum | Grundphalanx I, medial | N. plantaris medialis | Abduktion der Großzehe, unterstützt die Flexion im Grundgelenk, verspannt das Längsgewölbe (DC, WP) |
+| Flexor hallucis brevis | Ossa cuneiformia, Os cuboideum | über das mediale und laterale Sesambein an der Grundphalanx I | Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis | Flexion der Großzehe im Grundgelenk; hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP) |
+| Adductor hallucis | Caput obliquum: Os cuboideum, Os cuneiforme laterale, Basen MT II–IV. Caput transversum: Kapseln der Grundgelenke III–V, Lig. metatarsale transversum profundum | laterales Sesambein, Grundphalanx I lateral | N. plantaris lateralis | Adduktion der Großzehe im Grundgelenk, unterstützt die Querverspannung des Fußgewölbes (DC, WP) |
 | **Mittelloge** |  |  |  |  |
-| Flexor digitorum brevis | Tuber calcanei, Plantaraponeurose | Mittelphalangen II–V (Sehnen gespalten, die Sehne des Flexor digitorum longus zieht hindurch) | N. plantaris medialis | Flexion Zehen II–V, stützt Längsgewölbe |
-| Quadratus plantae | Calcaneus, plantar | lateraler Rand der Sehne des Flexor digitorum longus | N. plantaris lateralis | lenkt den Zug der langen Zehenbeuger-Sehne in die Längsrichtung |
-| Lumbricales I–IV | Sehnen des Flexor digitorum longus | Grundphalanx bzw. Dorsalaponeurose II–V, medial | I: N. plantaris medialis, II–IV: N. plantaris lateralis | Flexion im Grundgelenk, Extension in den Zehengelenken |
-| Interossei plantares I–III | MT III–V, mediale Seite | Grundphalanx III–V, medial | N. plantaris lateralis | Adduktion der Zehen III–V zur 2. Zehe hin |
-| Interossei dorsales I–IV | zweiköpfig von den einander zugewandten Seiten MT I–V | I: Grundphalanx II medial, II–IV: Grundphalanx II–IV lateral | N. plantaris lateralis | Abduktion (Spreizen weg von der 2. Zehe) |
+| Flexor digitorum brevis | Tuber calcanei, Plantaraponeurose | Mittelphalangen II–V (Sehnen gespalten, die Sehne des Flexor digitorum longus zieht hindurch) | N. plantaris medialis | Flexion der Zehen II–V in Grund- und Mittelgelenken, verspannt das Längsgewölbe (DC, WP) |
+| Quadratus plantae | Calcaneus, plantar | lateraler Rand der Sehne des Flexor digitorum longus | N. plantaris lateralis | Flexion der Zehen, verstärkt die Wirkung des Flexor digitorum longus (DC); ändert die Zugrichtung der FDL-Sehne (WP) |
+| Lumbricales I–IV | Sehnen des Flexor digitorum longus | Grundphalanx bzw. Dorsalaponeurose II–V, medial | I: N. plantaris medialis, II–IV: N. plantaris lateralis | DC: Flexion + Adduktion der Zehen in den Grundgelenken. WP: Beugung der Zehengrundgelenke. Extension in den Zehengelenken steht nur im bisherigen Eintrag (Kenhub), nicht in DC/WP |
+| Interossei plantares I–III | MT III–V, mediale Seite | Grundphalanx III–V, medial | N. plantaris lateralis | Adduktion der Zehen in den Grundgelenken, Flexion der Grundphalanx, Extension der Mittel- und Endphalangen (DC) |
+| Interossei dorsales I–IV | zweiköpfig von den einander zugewandten Seiten MT I–V | I: Grundphalanx II medial, II–IV: Grundphalanx II–IV lateral | N. plantaris lateralis | Abduktion der Zehen in den Grundgelenken, unterstützen Flexion in den Grundgelenken und Extension der Mittel- und Endphalangen (DC) |
 | **Kleinzehenloge** |  |  |  |  |
-| Abductor digiti minimi | Tuber calcanei, Plantaraponeurose | Grundphalanx V, Tuberositas ossis metatarsi V | N. plantaris lateralis | Abduktion + Flexion Kleinzehe, stützt Längsgewölbe |
-| Flexor digiti minimi brevis | Basis MT V, Lig. plantare longum | Grundphalanx V | N. plantaris lateralis | Flexion Kleinzehe im Grundgelenk |
-| Opponens digiti minimi | Lig. plantare longum, Sehnenscheide des Fibularis longus | lateraler Rand MT V | N. plantaris lateralis | zieht MT V nach plantar und medial |
+| Abductor digiti minimi | Tuber calcanei, Plantaraponeurose | Grundphalanx V, Tuberositas ossis metatarsi V | N. plantaris lateralis | Abduktion + Flexion der Kleinzehe, verspannt das Längsgewölbe (DC) |
+| Flexor digiti minimi brevis | Basis MT V, Lig. plantare longum | Grundphalanx V | N. plantaris lateralis | Flexion der Kleinzehe im Grundgelenk (DC); DC nennt zusätzlich Abduktion |
+| Opponens digiti minimi | Lig. plantare longum, Sehnenscheide des Fibularis longus | lateraler Rand MT V | N. plantaris lateralis | DC: Angaben in der Literatur uneinheitlich. Leichte Rotation/Opposition des Os metatarsale V, stützt die Zuggurtung des Fußgewölbes. Abduktion + Flexion des kleinen Zehs wird auch genannt, schließt sich laut DC aber durch den Ansatz eigentlich aus |
+
+**Hinweis:** Für mehrere Kleinzehen- und Interossei-Muskeln lag keine abrufbare WP-Seite vor, hier gilt nur DC.
+
+Quellen:
+- Extensor digitorum brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digitorum_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digitorum_brevis)
+- Extensor hallucis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_hallucis_brevis)
+- Abductor hallucis: [DC](https://flexikon.doccheck.com/de/Musculus_abductor_hallucis), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_hallucis)
+- Flexor hallucis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_hallucis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_hallucis_brevis)
+- Adductor hallucis: [DC](https://flexikon.doccheck.com/de/Musculus_adductor_hallucis), [WP](https://de.wikipedia.org/wiki/Musculus_adductor_hallucis)
+- Flexor digitorum brevis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_brevis)
+- Quadratus plantae: [DC](https://flexikon.doccheck.com/de/Musculus_quadratus_plantae), [WP](https://de.wikipedia.org/wiki/Musculus_quadratus_plantae)
+- Lumbricales: [DC](https://flexikon.doccheck.com/de/Musculi_lumbricales_pedis), [WP](https://de.wikipedia.org/wiki/Musculi_lumbricales_pedis)
+- Interossei plantares: [DC](https://flexikon.doccheck.com/de/Musculi_interossei_plantares)
+- Interossei dorsales: [DC](https://flexikon.doccheck.com/de/Musculi_interossei_dorsales_pedis)
+- Abductor digiti minimi: [DC](https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi_pedis)
+- Flexor digiti minimi brevis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis_pedis)
+- Opponens digiti minimi: [DC](https://flexikon.doccheck.com/de/Musculus_opponens_digiti_minimi_pedis)
 
 **Merke**: Lumbricales und Interossei beugen im Grundgelenk und strecken in den Zehengelenken. Die Achse für Ab- und Adduktion der Zehen ist die 2. Zehe.
 
@@ -1666,3 +1735,100 @@ Keine Angabe in den Quellen für: Trachea, Thymus, Nebenniere, Appendix (eigene 
 - **Pankreas-Peritoneum:** WP „Bauchspeicheldrüse“ und DC retroperitoneal; WP „Peritoneum“ zählt den Schwanz zusätzlich zu den intraperitonealen Organen (DC: Schwanz mit intraperitonealen Anteilen im Lig. splenorenale).
 - **Head-Zonen:** DC und WP nennen unterschiedliche Segmente (z. B. Herz Th3–4 vs. C3–4, Th1–5; Magen Th8 vs. Th(5)6–9).
 - **Gallenblase/Peritoneum:** DC: die dem Darm zugewandte Seite ist überzogen; WP: alles außer den Anlageflächen an der Leber. Beides vereinbar, aber unterschiedlich formuliert.
+
+## 8. Klinik für die Prüfung
+
+Stand 17.12.2026. Alles aus gelesenen Artikeln. **Quellenkürzel:** DC = DocCheck Flexikon (Links je Eintrag), WP = deutsche Wikipedia, Abschnitt 5b = eigene Zusammenfassung. Muskel-, Nerven- und Bandnamen wie in den Tabellen bzw. in der App. Was keine Quelle nennt, steht nicht da. Die Klinik-Artikel wurden aus DC gelesen, WP nur dort, wo ausdrücklich genannt (WP war während der Recherche zeitweise nicht abrufbar). Die Karten der App zeigen die Zeilen „Klinik:“ aus 8b und 8c (Spalte „In der App“ in 8b nennt die Strukturen; Spalte „Lähmungsbild“ in 8c verweist auf 8a).
+
+### 8a Lähmungs- und Ausfallbilder
+
+#### Lähmungsbilder: Bein
+
+| Bild | Nerv / Ursache | Ausgefallene Muskeln | Typisches Zeichen | Prüfung / Test | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Trendelenburg-Zeichen** | N. gluteus superior (z. B. Injektionslähmung); auch L5-Wurzel (dann immer auch Fuß- und Großzehenheberschwäche), Hüftluxation, geschädigtes Hüftgelenk | Gluteus medius, Gluteus minimus, Tensor fasciae latae (Ausfall des N. gluteus superior) | Beim Stand auf dem erkrankten Bein sinkt das Becken zur gesunden Seite ab | Einbeinstand | [DC Trendelenburg-Zeichen](https://flexikon.doccheck.com/de/Trendelenburg-Zeichen), [DC N. gluteus superior](https://flexikon.doccheck.com/de/Nervus_gluteus_superior) |
+| **Duchenne-Hinken** | wie oben (schwache Abduktoren); auch Coxa valga/vara, Hüftdysplasie, Hüftluxation | Gluteus medius, Gluteus minimus | Im Gang sackt das Becken zur Spielbeinseite ab, **der Rumpf neigt sich kompensatorisch zum Standbein**; die Hüfte des Standbeins rutscht in die Adduktion; meist beidseits. Beidseitiger Ausfall: Watschelgang | Gangbild | [DC Duchenne-Hinken](https://flexikon.doccheck.com/de/Duchenne-Hinken), [DC N. gluteus superior](https://flexikon.doccheck.com/de/Nervus_gluteus_superior), [DC Gluteus medius](https://flexikon.doccheck.com/de/Musculus_gluteus_medius) |
+| **Ausfall Gluteus maximus** | N. gluteus inferior (z. B. fehlerhafte i. m. Injektion, Kompression), einseitig | Gluteus maximus | Streckung und Außenrotation der Hüfte stark beeinträchtigt: Schwierigkeiten beim Aufstehen aus dem Sitzen und beim Treppensteigen; normales Gehen weniger betroffen (Ischiokrurale kompensieren), keine Parästhesien | Aufstehen, Treppensteigen | [DC N. gluteus inferior](https://flexikon.doccheck.com/de/Nervus_gluteus_inferior), [DC Gluteus maximus](https://flexikon.doccheck.com/de/Musculus_gluteus_maximus) |
+| **Fallfuß / Steppergang** | N. fibularis communis (häufig Druck am Fibulaköpfchen: Überschlagen der Beine, enger Gips, Lagerung) oder N. fibularis profundus; auch L5-Syndrom, N. ischiadicus, Polyneuropathie | Tibialis anterior, Extensor digitorum longus, Extensor hallucis longus (alle N. fibularis profundus) | Hängender Fuß, Aufsetzen mit der Fußspitze, Hüfte und Knie werden stärker gebeugt (Steppergang); bei Ausfall des ganzen N. fibularis communis zusätzlich Fibularis longus und brevis weg: **Spitzklumpfuß** (plantarflektiert + supiniert). Sensibilität gestört am lateralen Unterschenkel und Fußrücken | Fußheberkraft gegen Widerstand, Zehenspitzen- und Fersengang, Sensibilität prüfen; Druckschmerz am Fibulaköpfchen (Tinel-Zeichen) | [DC Steppergang](https://flexikon.doccheck.com/de/Steppergang), [DC Peroneusparese](https://flexikon.doccheck.com/de/Peroneusparese), [DC N. fibularis communis](https://flexikon.doccheck.com/de/Nervus_fibularis_communis) |
+| **Lähmung N. femoralis** | Hämatom/Operation in der Leiste, Tumor, Druck, Diabetes u. a.; hoher Schaden im Becken: zusätzlich Hüftbeuger | Quadriceps femoris (Rectus femoris, Vastus medialis, lateralis, intermedius), Sartorius; bei hoher Schädigung zusätzlich Iliopsoas (Psoas major, Iliacus) und Pectineus | Knie lässt sich nicht strecken, das Bein knickt beim Auftreten ein; Aufrichten aus dem Liegen schwer; Atrophie der Oberschenkelmuskulatur, Patella-Tiefstand; Sensibilitätsausfall vorn am Oberschenkel und an der Unterschenkelinnenseite (N. saphenus) | **Patellarsehnenreflex** erloschen; Kniestreckung, Hüftbeugung gegen Widerstand; Treppensteigen | [DC N. femoralis](https://flexikon.doccheck.com/de/Nervus_femoralis), [DC Femoralisparese](https://flexikon.doccheck.com/de/Femoralisparese); WP Iliopsoas (hölzerner Gang, Ausschreiten nicht mehr möglich): [WP](https://de.wikipedia.org/wiki/Musculus_iliopsoas) |
+| **Lähmung N. tibialis** | Schädigung des ganzen N. tibialis | Triceps surae (Gastrocnemius, Soleus), Tibialis posterior, Flexor digitorum longus, Flexor hallucis longus, Plantaris, Popliteus; Semitendinosus, Semimembranosus, Biceps femoris (Caput longum); alle kurzen Fußsohlenmuskeln (über Nn. plantares) | Ausfall der Supinatoren und Flexoren des Unterschenkels; Zehengang eingeschränkt oder unmöglich; Fuß proniert und dorsalextendiert = **Hackenfuß** | Zehenstand / Zehengang | [DC N. tibialis](https://flexikon.doccheck.com/de/Nervus_tibialis) |
+
+#### Lähmungsbilder: Arm
+
+| Bild | Nerv / Ursache | Ausgefallene Muskeln | Typisches Zeichen | Prüfung / Test | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Fallhand** | N. radialis (mittlere Radialislähmung „Parkbanklähmung“ im Sulcus radialis; obere „Krückenlähmung“ in der Axilla, z. B. nach Humerusfraktur) | Bei oberer Lähmung „gesamte Streckmuskulatur von Arm und Hand“ (DC). Vom N. radialis versorgt laut DC N. radialis: Triceps brachii, Anconeus, Brachioradialis, Extensor carpi radialis longus, Extensor carpi radialis brevis, Extensor indicis, Abductor pollicis longus, Supinator, Extensor digitorum, Extensor pollicis longus, Extensor pollicis brevis, Extensor carpi ulnaris, Extensor digiti minimi; je weiter distal die Läsion, desto weniger fallen aus | Hand hängt schlaff herab, Dorsalextension im Handgelenk nicht oder kaum möglich; bei mittlerer Lähmung Pronationsstellung des Unterarms; bei proximaler Schädigung auch keine Ellenbogenstreckung; Kraftminderung beim Faustschluss | Handgelenk gegen Schwerkraft/Widerstand strecken; **Triceps-Sehnenreflex und Radiusperiostreflex** abgeschwächt | [DC Fallhand](https://flexikon.doccheck.com/de/Fallhand), [DC Radialisparese](https://flexikon.doccheck.com/de/Radialisparese), [DC N. radialis](https://flexikon.doccheck.com/de/Nervus_radialis) |
+| **Schwurhand** | N. medianus, **proximale** Schädigung (Ellenbogen, suprakondyläre Humerusfraktur, Pronator-teres-Syndrom) | Flexor pollicis longus, Flexor pollicis brevis, radialer Anteil des Flexor digitorum profundus (außerdem Pronationsschwäche); Thenarmuskeln (Abductor pollicis brevis, Opponens pollicis) | **Beim Faustschluss** bleiben Daumen, Zeige- und Mittelfinger gestreckt; Ring- und Kleinfinger nicht betroffen; Thenaratrophie → „Affenhand“ | **Faustschlussprobe**, Daumen-Kleinfinger-Probe, Flaschenzeichen, Pinch-Sign | [DC Schwurhand](https://flexikon.doccheck.com/de/Schwurhand), [DC Medianusparese](https://flexikon.doccheck.com/de/Medianusparese), [DC N. medianus](https://flexikon.doccheck.com/de/Nervus_medianus) |
+| **Krallenhand** | N. ulnaris (Ellenbogen: Sulcus nervi ulnaris, Fraktur Epicondylus medialis; Handgelenk: Loge-de-Guyon-Syndrom) | Mm. interossei dorsales und palmares, Mm. lumbricales manus (ulnarer Teil), Adductor pollicis; bei proximaler Lähmung zusätzlich Flexor carpi ulnaris und Flexor digitorum profundus | Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben; Sensibilität gestört am Kleinfinger und an der Ulnarseite des Ringfingers; später Atrophie von Hypothenar und Zwischenknochenräumen | **Froment-Zeichen** (Daumenadduktion); Spreizen/Adduktion der Finger | [DC Krallenhand](https://flexikon.doccheck.com/de/Krallenhand), [DC Ulnarisparese](https://flexikon.doccheck.com/de/Ulnarisparese), [DC N. ulnaris](https://flexikon.doccheck.com/de/Nervus_ulnaris) |
+| **Scapula alata** | N. thoracicus longus (häufigste Ursache, z. B. Druck durch schwere Rucksäcke); seltener N. accessorius (Trapezius) oder N. dorsalis scapulae (Rhomboideus major, Rhomboideus minor, Levator scapulae) | Serratus anterior (bei N. thoracicus longus) | Schulterblatt steht flügelartig vom Thorax ab, stärker bei Armerhebung; Elevation über 90° meist nicht mehr möglich. Trapezius-Ausfall: Schulterblatt lateral, medialer Rand steht ab | **Drücken gegen eine Wand** mit nach vorn ausgestreckten Armen, Armelevation | [DC Scapula alata](https://flexikon.doccheck.com/de/Scapula_alata), [DC N. thoracicus longus](https://flexikon.doccheck.com/de/Nervus_thoracicus_longus) |
+| **Obere Plexuslähmung (Erb-Duchenne)** | Plexus brachialis, Segmente **C5–C6** (DC Erb-Lähmung); Geburtstrauma, Kompression der oberen Plexusanteile | Teres minor, Deltoideus (Pars clavicularis, acromialis, spinalis), Biceps brachii (Caput longum, breve), Coracobrachialis, Rhomboideus major, Rhomboideus minor, Levator scapulae, Supraspinatus, Infraspinatus (variabel) | Schlaff herabhängender Arm mit nach hinten gedrehter Handfläche; Sensibilitätsstörung Area deltoidea und radiale Unterarmseite; Neugeborene: Arm in Pronation und Adduktion, **Handgreifreflex erhalten** | Ausfall von **Bizepssehnenreflex** und Radius-Periost-Reflex | [DC Erb-Lähmung](https://flexikon.doccheck.com/de/Erb-L%C3%A4hmung), [DC Plexus brachialis](https://flexikon.doccheck.com/de/Plexus_brachialis) |
+| **Untere Plexuslähmung (Klumpke)** | Plexus brachialis, Segmente **C8 und Th1** (DC Klumpke-Lähmung; DC Plexus brachialis nennt C7, C8, Th1); Hyperabduktion des Arms, Geburtstrauma (Beckenendlage), Pancoast-Tumor, Skalenus-Syndrom | Kleine Handmuskeln: Mm. interossei, M. abductor pollicis brevis, M. flexor pollicis brevis, M. opponens pollicis, M. adductor pollicis, M. abductor digiti minimi manus; zweitrangig Flexor digitorum profundus, Flexor carpi ulnaris, Flexor pollicis longus; Triceps brachii bleibt meist erhalten | Schlaffe Lähmung der kleinen Handmuskeln, Atrophie von Hypothenar und Zwischenknochenräumen, bei ausgeprägter Parese **Krallenhand**; Sensibilität C8/Th1 (ulnare Handkante und Unterarmseite); bei Mitbeteiligung des Halssympathikus Horner-Syndrom; beim Säugling Greifreflex nicht auslösbar | Kraft und Reflexe von Finger- und Handgelenksbeugung, Elektroneurographie | [DC Klumpke-Lähmung](https://flexikon.doccheck.com/de/Klumpke-L%C3%A4hmung), [DC Plexus brachialis](https://flexikon.doccheck.com/de/Plexus_brachialis) |
+
+**Widersprüche zu den Quellen:**
+- **Klumpke-Segmente:** DC-Artikel „Klumpke-Lähmung“ sagt **C8 + Th1**, DC-Artikel „Plexus brachialis“ sagt **C7, C8, Th1** (WP laut Abschnitt 5b: C7–Th1).
+- **Erb-Segmente:** DC C5–C6, WP laut Abschnitt 5b C4–C6.
+- **Scapula alata, Richtung:** DC „Nervus thoracicus longus“ beschreibt ein *mediales* Abstehen des Schulterblatts, DC „Scapula alata“ ein flügelartiges Abstehen vom Thorax (bei Trapezius- und Dorsalis-scapulae-Ausfall mit Lateralstellung). Beides: der mediale Rand steht ab.
+- **Schwurhand-Beteiligung:** Medianus-Thenar (Abductor pollicis brevis, Opponens pollicis) fällt bei distaler wie proximaler Lähmung aus, die Schwurhand und Pronationsschwäche nur bei **proximaler** (DC Medianusparese).
+
+### 8b Häufige Verletzungen
+
+Strukturnamen wie in der App (Latein), bei den Muskeln wie in den Tabellen.
+
+| Verletzung | Beteiligte Strukturen | Kernsatz | Test / Zeichen | In der App | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Kreuzbandriss** | Lig. cruciatum anterius, Lig. cruciatum posterius (dazu oft Knorpel, Meniscus medialis, Lig. collaterale tibiale) | Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt | **Lachman-Test** (vorderes Kreuzband), Schubladentest, Pivot-Shift (seltener); **Godfrey-Zeichen** (hinteres Kreuzband) | Lig. cruciatum anterius; Lig. cruciatum posterius | [DC Kreuzbandruptur](https://flexikon.doccheck.com/de/Kreuzbandruptur), [DC Meniskusläsion](https://flexikon.doccheck.com/de/Menisksl%C3%A4sion) (Unhappy Triad), [DC Semitendinosus](https://flexikon.doccheck.com/de/Musculus_semitendinosus) |
+| **Meniskusläsion** | Meniscus medialis (häufiger betroffen, weil weniger beweglich), Meniscus lateralis; Lig. collaterale tibiale; Lig. cruciatum anterius | Meniskusläsion: Entsteht durch Rotation unter axialer Belastung (jung, traumatisch) oder degenerativ ab etwa 40 Jahren; Schmerz am Gelenkspalt, Schnappen, bei Einklemmung **Gelenkblockade** (Beugen/Strecken aufgehoben). „Unhappy Triad“ = Innenmeniskus + Innenband + vorderes Kreuzband (DC). Verlust von Meniskusgewebe erhöht das Arthroserisiko | **Steinmann-I** (Schmerz bei Außenrotation = Innenmeniskus, bei Innenrotation = Außenmeniskus), Steinmann-II, **Payr**, **Apley**, **McMurray**, Böhler | Meniscus medialis; Meniscus lateralis | [DC Meniskusläsion](https://flexikon.doccheck.com/de/Menisksl%C3%A4sion) |
+| **Außenbandruptur OSG** | Lig. talofibulare anterius (zuerst), Lig. calcaneofibulare, Lig. talofibulare posterius | Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker **Adduktion + Supination** (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich | Gelenk seitlich aufklappbar, Talus nach vorn verschieblich; Röntgen zum Ausschluss einer Fraktur. **Abweichung:** DC nennt die drei Außenbänder im Text als Sicherung des „unteren Sprunggelenks“, die Untersuchung aber am „oberen Sprunggelenk“ | Lig. talofibulare anterius; Lig. calcaneofibulare; Lig. talofibulare posterius | [DC Außenbandruptur](https://flexikon.doccheck.com/de/Au%C3%9Fenbandruptur) |
+| **Achillessehnenruptur** | Tendo calcaneus (Achillessehne) von Gastrocnemius + Soleus (Triceps surae) zum Tuber calcanei | Achillessehnenruptur: Meist Vorschädigung durch Überlastung/Degeneration plus akute Überbelastung („Weekend Warrior“, Männer 30–50); reißt meist **2–6 cm oberhalb des Ansatzes** (schlechteste Durchblutung); peitschenknallartiges Geräusch, bei aktiver Plantarflexion deutlich eingeschränkt, bei passiver Streckung stärkere Dorsalflexion; Kraft wird im Einbeinzehenstand getestet. Risikofaktoren u. a. Glukokortikoidinjektionen, Fluorchinolone, Diabetes | **Thompson-Test**, Matles-Test, Nadeltest nach O'Brien; Einbeinzehenstand | Tendo calcaneus | [DC Achillessehnenruptur](https://flexikon.doccheck.com/de/Achillessehnenruptur) |
+| **Rotatorenmanschettenruptur** | Sehnen von Supraspinatus (am häufigsten), Infraspinatus, Teres minor, Subscapularis (die vier Muskeln der Rotatorenmanschette) | Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei **Abduktion und Elevation**; verlaufen auch asymptomatisch | **Jobe-Test** (Supraspinatus), Außenrotations-Lag-Zeichen (Infraspinatus, Teres minor), Innenrotations-Lag-Zeichen, **Lift-Off**, Belly-Press/Napoleon (Subscapularis) | Supraspinatus; Infraspinatus; Teres minor; Subscapularis | [DC Rotatorenmanschettenruptur](https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur) |
+| **Schenkelhalsfraktur** | Collum femoris (Oberschenkelhals), Caput femoris; am Trochanter major ziehen Gluteus maximus, Gluteus medius, Gluteus minimus | Schenkelhalsfraktur: Sturz oder forcierte Außenrotation, typisch bei Osteoporose (ältere Frauen). **Bein verkürzt und nach außen rotiert** (Zug der Glutealmuskeln); Abduktionsfrakturen können symptomarm sein. Je größer die Dislokation (Garden I–IV, Pauwels I–III), desto höher das Risiko einer Femurkopfnekrose bzw. schlechter Heilung; hohes Thromboserisiko, Thromboseprophylaxe wichtig | Beinverkürzung, Außenrotationsfehlstellung, Stauchungsschmerz; Fußpulse, Motorik und Sensibilität dokumentieren | Collum femoris | [DC Schenkelhalsfraktur](https://flexikon.doccheck.com/de/Schenkelhalsfraktur) |
+| **Bandscheibenvorfall** | Disci intervertebrales (Bandscheiben), Nucleus pulposus, Nervenwurzeln; Rückenmark | Bandscheibenvorfall: Verlagerung/Austritt von Nucleus pulposus mit Kompression von Nervenwurzel oder Rückenmark; an der LWS 90 % in **LWK 4/5 und LWK 5/SWK 1**, an der HWS meist HWK 6/7. Viele sind symptomlos; bei Wurzelreizung **Radikulopathie** (radikuläre Schmerzen, Sensibilitätsstörung, Parese im Versorgungsgebiet). Konus-Kauda-Syndrom: Reithosenanästhesie, Harn-/Stuhlinkontinenz | **Lasègue-Zeichen**, Bragard-, Neri-Zeichen; Reflexdifferenzen, Lähmungen, Sensibilität | Disci intervertebrales | [DC Bandscheibenvorfall](https://flexikon.doccheck.com/de/Bandscheibenvorfall) |
+| **Karpaltunnelsyndrom** | N. medianus unter dem Retinaculum flexorum (Hand) = Lig. carpi transversum („Karpalband“); Thenarmuskeln (M. abductor pollicis brevis) | Karpaltunnelsyndrom: Druckerhöhung im Karpaltunnel komprimiert den N. medianus; **nächtliche** Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur. Die Fingerbeuger sind nicht betroffen, die Fasern gehen vor dem Karpaltunnel ab (DC Medianusparese); Besserung durch Ausschütteln | **Flaschen-Zeichen** (M. abductor pollicis brevis), Hoffmann-Tinel-Zeichen, Phalen-Test, Karpalkompressionstest (Durkan), Tourniquet-Test | Retinaculum flexorum (Hand); N. medianus | [DC Karpaltunnelsyndrom](https://flexikon.doccheck.com/de/Karpaltunnelsyndrom), [DC Medianusparese](https://flexikon.doccheck.com/de/Medianusparese), [DC N. medianus](https://flexikon.doccheck.com/de/Nervus_medianus) |
+
+**Hinweise:** Für die Außenbandruptur nennt DC das Lig. talofibulare anterius als zuerst betroffenes Band. Die Verbindung „Karpalband = Retinaculum flexorum (Hand)“ ist die App-Bezeichnung (Abschnitt 2c/3b), DC nennt als Engstelle das Ligamentum carpi transversum.
+
+### 8c Klinik je Muskel und Nerv
+
+Je ein Satz „Klinik:“, nur wo die Quellen etwas hergeben. Muskeln ohne Eintrag haben in den gelesenen Artikeln keine Klinik-Angabe.
+
+#### Klinik: Muskeln
+
+| Muskel / Gruppe | Klinik | Quelle |
+| --- | --- | --- |
+| **Iliopsoas** | Klinik: Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz bei Überlastung), Iliopsoas-Bursitis (DC); bei Parese des N. femoralis „hölzerner Gang“; **Psoas-Zeichen** (Schmerz im rechten Unterbauch beim Beugen des Oberschenkels) weist auf Appendizitis hin (WP) | [DC](https://flexikon.doccheck.com/de/Musculus_iliopsoas), [WP](https://de.wikipedia.org/wiki/Musculus_iliopsoas) |
+| **Gluteus maximus** | Klinik: Lähmung macht Springen, Aufstehen, Gehen kaum möglich, Außenrotation stark geschwächt; Bursitis der ansatznahen Schleimbeutel („Webersknopf“) (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_gluteus_maximus) |
+| **Gluteus medius** / Gluteus minimus | Klinik: Ausfall → Trendelenburg-Zeichen/Duchenne-Hinken, beidseits Watschelgang; der Gluteus medius wird für intramuskuläre Injektionen genutzt (DC) | [DC Gluteus medius](https://flexikon.doccheck.com/de/Musculus_gluteus_medius) |
+| Tensor fasciae latae | Klinik: Verkürzung wird mit dem **Noble-Kompressionstest** untersucht (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_tensor_fasciae_latae) |
+| Piriformis | Klinik: **Piriformis-Syndrom** = Irritation des N. ischiadicus durch den Muskel (DC); eine tennisballgroße Schwellung im Gesäß kann auf eine Piriformis-Kontraktur hinweisen (DC Gluteus maximus) | [DC](https://flexikon.doccheck.com/de/Musculus_piriformis) |
+| Quadratus femoris | Klinik: hebt bei Kontraktion den N. ischiadicus an und verhindert so dessen Einklemmung zwischen Trochanter major und Tuber ischiadicum (WP) | [WP](https://de.wikipedia.org/wiki/Musculus_quadratus_femoris) |
+| **Adductor longus** / Adductor brevis | Klinik: verletzungsanfällig bei schnellen Richtungswechseln (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis), Leistenschmerz verstärkt bei Adduktion gegen Widerstand (DC) | [DC Adductor longus](https://flexikon.doccheck.com/de/Musculus_adductor_longus), [DC Adductor brevis](https://flexikon.doccheck.com/de/Musculus_adductor_brevis) |
+| Gracilis | Klinik: Risse der Adduktorengruppe gelten gerichtsmedizinisch als Hinweis auf massives gewaltsames Spreizen (forcierte Abduktion) (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_gracilis) |
+| **Quadriceps**: Rectus femoris | Klinik: Faserrisse häufige Sportverletzung (Sprint, Tritte, Fußball) (DC); Dysbalance des Quadriceps (z. B. Lähmung) kann zur habituellen Patellaluxation führen (WP) | [DC](https://flexikon.doccheck.com/de/Musculus_rectus_femoris), [WP](https://de.wikipedia.org/wiki/Musculus_rectus_femoris) |
+| **Quadriceps**: Vastus medialis | Klinik: der distale Anteil (obliquus) stabilisiert die Patella medial; Insuffizienz oder Atrophie wird bei patellofemoraler Instabilität und patellofemoralem Schmerzsyndrom diskutiert (DC); Schädigung → Kniescheibe verkippt nach lateral (WP) | [DC](https://flexikon.doccheck.com/de/Musculus_vastus_medialis), [WP](https://de.wikipedia.org/wiki/Musculus_vastus_medialis) |
+| **Quadriceps**: Vastus lateralis | Klinik: bei Säuglingen Ort für intramuskuläre Injektionen (z. B. Impfungen) (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_vastus_lateralis) |
+| **Biceps femoris**: Caput breve | Klinik: Wegen der Innervation durch den N. fibularis communis bleibt bei proximaler Schädigung des N. tibialis die Kniebeugung erhalten (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_biceps_femoris) |
+| Semitendinosus | Klinik: Ansatzsehne dient als Autograft bei der Kreuzbandplastik (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_semitendinosus) |
+| **Tibialis anterior** | Klinik: Lähmung führt zum **Steppergang** (DC, WP); ermüdet bei langen Märschen als erster Unterschenkelmuskel (WP) | [DC](https://flexikon.doccheck.com/de/Musculus_tibialis_anterior), [WP](https://de.wikipedia.org/wiki/Musculus_tibialis_anterior) |
+| **Tibialis posterior** | Klinik: degenerative Sehnenveränderungen → Tibialis-posterior-Syndrom (PTTD) (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_tibialis_posterior) |
+| Flexor digitorum longus | Klinik: Läsion der Sehne → verminderte Zehenflexion und Gangstörung; Sehne verläuft durch den Tarsaltunnel (Tarsaltunnelsyndrom) (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_longus) |
+| Quadratus plantae | Klinik: Hypertrophie oder Entzündung kann eine **Baxter-Neuropathie** auslösen (DC) | [DC](https://flexikon.doccheck.com/de/Musculus_quadratus_plantae) |
+
+#### Klinik: Nerven
+
+| Nerv | Klinik | Lähmungsbild | Quelle |
+| --- | --- | --- | --- |
+| **N. femoralis** | Klinik: Femoralislähmung → Knie nicht streckbar, Hüftbeugung geschwächt, Patellarsehnenreflex erloschen; Femoralisblock für Beinoperationen (DC) | Lähmung N. femoralis | [DC](https://flexikon.doccheck.com/de/Nervus_femoralis) |
+| **N. obturatorius** | Klinik: Irritation (z. B. Ovarialprozess) → Schmerzen innen am Oberschenkel und Knie (Romberg-Kniephänomen); bei transurethraler Blasenresektion kann Reizung eine Adduktion auslösen (DC); eine eigene Lähmungsbeschreibung fehlt in DC |  | [DC](https://flexikon.doccheck.com/de/Nervus_obturatorius) |
+| **N. gluteus superior** | Klinik: Ausfall von Gluteus medius, Gluteus minimus, Tensor fasciae latae → Trendelenburg-Zeichen/Duchenne-Hinken (DC) | Trendelenburg-Zeichen; Duchenne-Hinken | [DC](https://flexikon.doccheck.com/de/Nervus_gluteus_superior) |
+| **N. gluteus inferior** | Klinik: einseitiger Ausfall des Gluteus maximus (z. B. Injektion, Kompression) → Probleme beim Aufstehen und Treppensteigen, Gehen weniger betroffen (DC) | Ausfall Gluteus maximus | [DC](https://flexikon.doccheck.com/de/Nervus_gluteus_inferior) |
+| **N. ischiadicus** | Klinik: Ischialgie (Lasègue-Zeichen), Verletzung bei Hüft-TEP oder tiefer Injektion in den Gluteus maximus, Piriformis-Syndrom, Ischiadikusblockade (DC) |  | [DC](https://flexikon.doccheck.com/de/Nervus_ischiadicus) |
+| **N. tibialis** | Klinik: Ausfall → Zehengang unmöglich, Hackenfuß; Tarsaltunnelsyndrom (Kompression im Canalis malleolaris: Fußsohlenschmerz, Sensibilitätsstörung, selten Parese der kurzen Fußmuskeln) (DC) | Lähmung N. tibialis | [DC](https://flexikon.doccheck.com/de/Nervus_tibialis) |
+| **N. fibularis communis** | Klinik: Druck am Fibulaköpfchen (Beine überschlagen, Gips, Lagerung), auch Fibulafraktur oder Knieluxation → Fußheberschwäche/Steppergang, Spitzklumpfuß, Sensibilitätsstörung lateraler Unterschenkel und Fußrücken (DC) | Fallfuß / Steppergang | [DC](https://flexikon.doccheck.com/de/Nervus_fibularis_communis) |
+| **N. thoracicus longus** | Klinik: Druckschädigung (schwerer Rucksack) → Scapula alata, Elevation über 90° kaum möglich (DC) | Scapula alata | [DC](https://flexikon.doccheck.com/de/Nervus_thoracicus_longus) |
+| **N. radialis** | Klinik: obere Lähmung (Krückenlähmung, Humerusfraktur) → Fallhand, TSR + RPR abgeschwächt; Supinatortunnel-Syndrom; Wartenberg-Syndrom (Ramus superficialis) (DC) | Fallhand | [DC](https://flexikon.doccheck.com/de/Nervus_radialis) |
+| **N. medianus** | Klinik: Schwurhand beim Faustschluss, Karpaltunnelsyndrom mit Thenaratrophie (DC) | Schwurhand | [DC](https://flexikon.doccheck.com/de/Nervus_medianus) |
+| **N. ulnaris** | Klinik: Verletzung am Ellenbogen („Musikantenknochen“), Ulnarisrinnensyndrom, Loge-de-Guyon-Syndrom, Krallenhand (DC) | Krallenhand | [DC](https://flexikon.doccheck.com/de/Nervus_ulnaris) |
+| **N. musculocutaneus** | Klinik: nur der Bizepssehnenreflex (C6) wird in DC genannt |  | [DC](https://flexikon.doccheck.com/de/Nervus_musculocutaneus) |
+| **Plexus brachialis** | Klinik: Armplexuslähmung nach Wurzelabriss durch Zug oder Geburtstrauma; **obere (Erb-Duchenne)** und **untere (Klumpke)** Lähmung, siehe 8a (DC) | Obere Plexuslähmung (Erb-Duchenne); Untere Plexuslähmung (Klumpke) | [DC](https://flexikon.doccheck.com/de/Plexus_brachialis) |
+
+**Nicht gefunden (bewusst weggelassen):** N. axillaris (DC-Artikel ohne Klinik-Abschnitt), Gesäßmuskeln einzeln bis auf Gluteus medius, Obturatorius internus/externus, Gemelli, Sartorius, Popliteus, Gastrocnemius/Soleus (WP-Klinik betrifft nur Tiere), Extensor- und Fibularis-Muskeln einzeln (Klinik dort nur über Nerv/Steppergang).

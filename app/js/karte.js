@@ -3,6 +3,7 @@ import { fettTeile } from "./text.js";
 
 const KERN_MAX = 3;
 const KNOCHEN_ZEILE = /^\*\*Knochen:\*\*/;
+const FUNKTION_ZEILE = /^\*\*Funktion:\*\*/;
 const NICHT_IM_SKRIPT = "nicht im Skript";
 
 /** Zeile für „Fehler melden“: ID und Platz für die Beschreibung. */
@@ -14,6 +15,7 @@ export function fehlerZeile(id) {
 const mitSeite = (deutsch, seite) => [deutsch, seite].filter(Boolean).join(", ");
 
 /** Kartenmodell einer Struktur. nachId: Map aller freigegebenen Strukturen (nur sie erscheinen in Listen).
+ *  Die Zeile „**Funktion:** …“ (Muskeln) steht als 4. Kernzeile unter U, A, I und zählt nicht zu den 3 Kernzeilen.
  *  Die Zeile „**Knochen:** …“ wird zur Liste „Knochen“ (offen sichtbar) und zählt nicht zu den 3 Kernzeilen.
  *  Die Seite steht im Untertitel, wenn es den lateinischen Namen unter den freigegebenen zweimal gibt, und
  *  in einem Listeneintrag, wenn es ihn in derselben Liste zweimal gibt. */
@@ -28,7 +30,10 @@ export function karteModell(struktur, nachId) {
     );
   let gleichnamige = 0;
   for (const ziel of nachId.values()) if (ziel.latein === struktur.latein) gleichnamige++;
-  const zeilen = (struktur.kern ?? []).filter((zeile) => !KNOCHEN_ZEILE.test(zeile) && zeile !== NICHT_IM_SKRIPT);
+  const alle = (struktur.kern ?? []).filter((zeile) => !KNOCHEN_ZEILE.test(zeile) && zeile !== NICHT_IM_SKRIPT);
+  const herausgehoben = struktur.typ === "muskel";
+  const funktion = herausgehoben ? alle.filter((zeile) => FUNKTION_ZEILE.test(zeile)) : [];
+  const zeilen = herausgehoben ? alle.filter((zeile) => !FUNKTION_ZEILE.test(zeile)) : alle;
   const listen = [];
   if (struktur.typ !== "knochen" && struktur.knochen?.length) {
     const eintraege = eintraegeMitSeite(struktur.knochen.map(eintrag).filter(Boolean));
@@ -43,8 +48,8 @@ export function karteModell(struktur, nachId) {
     typ: struktur.typ,
     titel: struktur.latein,
     untertitel: gleichnamige > 1 ? mitSeite(struktur.deutsch, struktur.seite) : struktur.deutsch ?? "",
-    kern: zeilen.slice(0, KERN_MAX).map(fettTeile),
-    mehr: [...zeilen.slice(KERN_MAX), ...(struktur.mehr ?? [])].map(fettTeile),
+    kern: [...zeilen.slice(0, KERN_MAX), ...funktion.slice(0, 1)].map(fettTeile),
+    mehr: [...zeilen.slice(KERN_MAX), ...funktion.slice(1), ...(struktur.mehr ?? [])].map(fettTeile),
     listen,
     hinweis: hinweise.join(" "),
     fehlerZeile: fehlerZeile(struktur.id),

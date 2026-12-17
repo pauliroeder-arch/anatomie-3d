@@ -32,6 +32,7 @@ from pipeline.inhalte import (  # noqa: E402
     pruefe,
     tabellenbegriffe,
 )
+from pipeline.klinik import klinik_zeilen, mit_klinik  # noqa: E402
 from pipeline.knorpel import Knorpelpaar, knorpel_strukturen, lade_knorpel, pruefe_knorpel  # noqa: E402
 from pipeline.muskeln import lade_muskeln, muskel_strukturen, pruefe_muskeln  # noqa: E402
 from pipeline.nerven import lade_nerven, nerv_strukturen, pruefe_nerven  # noqa: E402
@@ -151,6 +152,13 @@ def main(argv: list[str] | None = None) -> int:
     daten["strukturen"].extend(knorpel_strukturen(knorpel, inhalte, zf))
     daten["strukturen"].extend(nerv_strukturen(nerven, zf, muskeln))
     daten["strukturen"].extend(organ_strukturen(organe))  # ohne Modell-Anker: die Organe stehen im eigenen Modell
+    klinik = klinik_zeilen(zf, muskeln, daten["strukturen"])  # nach allen anderen: Namen wie in der App
+    if klinik.fehler:
+        for zeile in klinik.fehler:
+            print(zeile, file=sys.stderr)
+        print(f"Abbruch: {len(klinik.fehler)} Verstöße in Abschnitt 8, nichts geschrieben.", file=sys.stderr)
+        return 1
+    mit_klinik_anzahl = mit_klinik(daten["strukturen"], klinik)
     for eintrag in daten["strukturen"]:  # Quiz: erwartete Muskeln je Knochenpunkt
         if eintrag["typ"] == "punkt" and eintrag["id"] in abfrage:
             eintrag["abfrage"] = abfrage[eintrag["id"]]
@@ -165,6 +173,8 @@ def main(argv: list[str] | None = None) -> int:
         f"{anzahl['band']} Bänder, {anzahl['knorpel']} Gelenkknorpel, {anzahl['nerv']} Nerven, {anzahl['organ']} Organe"
         + (" (mit ungeprüften)" if args.alle else " (nur geprüfte mit Anker)")
     )
+    print(f"Klinik: {mit_klinik_anzahl} Strukturen mit Klinik-Zeile (Abschnitt 8)"
+          + (f"; nicht zuordenbar: {', '.join(sorted(set(klinik.offen)))}" if klinik.offen else ""))
     print(f"Zum Gegenlesen: {bericht / 'bezuege.txt'}, {bericht / 'namen.txt'}")
     return 0
 

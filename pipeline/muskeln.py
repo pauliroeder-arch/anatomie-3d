@@ -201,6 +201,9 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung) -> list[str]:
             fehler.append(f"{m.id}: deutscher Name „{m.deutsch}“ ohne Quelle und nicht in der Zusammenfassung")
         elif m.deutsch and m.deutsch_quelle == "zusammenfassung" and not zf.enthaelt(m.deutsch):
             fehler.append(f"{m.id}: deutscher Name „{m.deutsch}“ steht nicht in der Zusammenfassung")
+    ohne_funktion = sorted(n for n, z in zeilen.items() if not z.zellen.get("F") and z.gruppe.split(",")[0] in BEIN_GRUPPEN)
+    if ohne_funktion:
+        fehler.append("Beinmuskelzeilen ohne Funktion: " + ", ".join(ohne_funktion))
     fehlen = sorted(set(zeilen) - set(zeile_von))
     if fehlen and zeile_von:
         fehler.append("Muskelzeilen ohne Muskel: " + ", ".join(fehlen))
@@ -209,9 +212,9 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung) -> list[str]:
 
 def _zeilenkarte(zeile: Zeile) -> tuple[list[str], list[str]]:
     z = zeile.zellen
-    kern = [f"**{k}:** {z[k]}" for k in ("U", "A", "I") if z.get(k)]
-    mehr = [*([f"**Funktion:** {z['F']}"] if z.get("F") else []), f"**Gruppe:** {zeile.gruppe}"]
-    return kern, mehr
+    # U, A, I, dann Funktion: Die Funktion steht ohne Aufklappen auf der Karte (karte.js zählt sie nicht zu den 3 Kernzeilen)
+    kern = [f"**{name}:** {z[k]}" for k, name in (("U", "U"), ("A", "A"), ("I", "I"), ("F", "Funktion")) if z.get(k)]
+    return kern, [f"**Gruppe:** {zeile.gruppe}"]
 
 
 def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,

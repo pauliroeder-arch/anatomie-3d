@@ -11207,7 +11207,9 @@
    "kern": [
     "**Knochen:** Femur"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Schenkelhalsfraktur: Sturz oder forcierte Außenrotation, typisch bei Osteoporose (ältere Frauen). Bein verkürzt und nach außen rotiert (Zug der Glutealmuskeln); Abduktionsfrakturen können symptomarm sein. Je größer die Dislokation (Garden I–IV, Pauwels I–III), desto höher das Risiko einer Femurkopfnekrose bzw. schlechter Heilung; hohes Thromboserisiko, Thromboseprophylaxe wichtig"
+   ],
    "listen": [],
    "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
    "quellen": [
@@ -11240,7 +11242,9 @@
    "kern": [
     "**Knochen:** Femur"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Schenkelhalsfraktur: Sturz oder forcierte Außenrotation, typisch bei Osteoporose (ältere Frauen). Bein verkürzt und nach außen rotiert (Zug der Glutealmuskeln); Abduktionsfrakturen können symptomarm sein. Je größer die Dislokation (Garden I–IV, Pauwels I–III), desto höher das Risiko einer Femurkopfnekrose bzw. schlechter Heilung; hohes Thromboserisiko, Thromboseprophylaxe wichtig"
+   ],
    "listen": [],
    "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
    "quellen": [
@@ -18448,10 +18452,12 @@
    "kern": [
     "**U:** Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5",
     "**A:** Trochanter minor",
-    "**I:** N. femoralis + direkte Äste Pl. lumbalis"
+    "**I:** N. femoralis + direkte Äste Pl. lumbalis",
+    "**Funktion:** Hüfte: Flexion (stärkster Hüftbeuger), je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP); Kapselspanner (WP). LWS: Seitneigung einseitig, Inklination beidseitig (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz bei Überlastung), Iliopsoas-Bursitis (DC); bei Parese des N. femoralis „hölzerner Gang“; Psoas-Zeichen (Schmerz im rechten Unterbauch beim Beugen des Oberschenkels) weist auf Appendizitis hin (WP)"
    ],
    "listen": [
     {
@@ -18483,10 +18489,12 @@
    "kern": [
     "**U:** Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5",
     "**A:** Trochanter minor",
-    "**I:** N. femoralis + direkte Äste Pl. lumbalis"
+    "**I:** N. femoralis + direkte Äste Pl. lumbalis",
+    "**Funktion:** Hüfte: Flexion (stärkster Hüftbeuger), je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP); Kapselspanner (WP). LWS: Seitneigung einseitig, Inklination beidseitig (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz bei Überlastung), Iliopsoas-Bursitis (DC); bei Parese des N. femoralis „hölzerner Gang“; Psoas-Zeichen (Schmerz im rechten Unterbauch beim Beugen des Oberschenkels) weist auf Appendizitis hin (WP)"
    ],
    "listen": [
     {
@@ -18518,10 +18526,12 @@
    "kern": [
     "**U:** Fossa iliaca",
     "**A:** Trochanter minor",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Hüfte: Flexion (stärkster Hüftbeuger), unterstützt Adduktion, je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP). Bei beidseitiger Anspannung Aufrichten des Rumpfes aus der Rückenlage; Iliosakralgelenk: Gegennutation (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz bei Überlastung), Iliopsoas-Bursitis (DC); bei Parese des N. femoralis „hölzerner Gang“; Psoas-Zeichen (Schmerz im rechten Unterbauch beim Beugen des Oberschenkels) weist auf Appendizitis hin (WP)"
    ],
    "listen": [
     {
@@ -18552,10 +18562,12 @@
    "kern": [
     "**U:** Fossa iliaca",
     "**A:** Trochanter minor",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Hüfte: Flexion (stärkster Hüftbeuger), unterstützt Adduktion, je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP). Bei beidseitiger Anspannung Aufrichten des Rumpfes aus der Rückenlage; Iliosakralgelenk: Gegennutation (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz bei Überlastung), Iliopsoas-Bursitis (DC); bei Parese des N. femoralis „hölzerner Gang“; Psoas-Zeichen (Schmerz im rechten Unterbauch beim Beugen des Oberschenkels) weist auf Appendizitis hin (WP)"
    ],
    "listen": [
     {
@@ -18586,10 +18598,12 @@
    "kern": [
     "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
     "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
-    "**I:** N. gluteus inferior"
+    "**I:** N. gluteus inferior",
+    "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Lähmung macht Springen, Aufstehen, Gehen kaum möglich, Außenrotation stark geschwächt; Bursitis der ansatznahen Schleimbeutel („Webersknopf“) (DC)"
    ],
    "listen": [
     {
@@ -18618,10 +18632,12 @@
    "kern": [
     "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
     "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
-    "**I:** N. gluteus inferior"
+    "**I:** N. gluteus inferior",
+    "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Lähmung macht Springen, Aufstehen, Gehen kaum möglich, Außenrotation stark geschwächt; Bursitis der ansatznahen Schleimbeutel („Webersknopf“) (DC)"
    ],
    "listen": [
     {
@@ -18650,10 +18666,12 @@
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea posterior und anterior",
     "**A:** Spitze Trochanter major",
-    "**I:** N. gluteus superior"
+    "**I:** N. gluteus superior",
+    "**Funktion:** Hüfte: wichtigster Abduktor (mit Gluteus minimus); verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Vordere Anteile: Innenrotation + Flexion; hintere Anteile: Außenrotation + Extension (DC, WP). Zentriert und stabilisiert das Hüftgelenk (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Ausfall → Trendelenburg-Zeichen/Duchenne-Hinken, beidseits Watschelgang; der Gluteus medius wird für intramuskuläre Injektionen genutzt (DC)"
    ],
    "listen": [
     {
@@ -18682,10 +18700,12 @@
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea posterior und anterior",
     "**A:** Spitze Trochanter major",
-    "**I:** N. gluteus superior"
+    "**I:** N. gluteus superior",
+    "**Funktion:** Hüfte: wichtigster Abduktor (mit Gluteus minimus); verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Vordere Anteile: Innenrotation + Flexion; hintere Anteile: Außenrotation + Extension (DC, WP). Zentriert und stabilisiert das Hüftgelenk (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Ausfall → Trendelenburg-Zeichen/Duchenne-Hinken, beidseits Watschelgang; der Gluteus medius wird für intramuskuläre Injektionen genutzt (DC)"
    ],
    "listen": [
     {
@@ -18714,10 +18734,12 @@
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea anterior und inferior",
     "**A:** Spitze Trochanter major",
-    "**I:** N. gluteus superior"
+    "**I:** N. gluteus superior",
+    "**Funktion:** Hüfte: Abduktion, stabilisiert beim Gehen das Becken mit dem Gluteus medius (DC, WP). Vordere Fasern: Innenrotation + Flexion, hintere Fasern: Außenrotation + Extension (DC, WP). Kapselspanner, zentriert das Hüftgelenk (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Ausfall → Trendelenburg-Zeichen/Duchenne-Hinken, beidseits Watschelgang; der Gluteus medius wird für intramuskuläre Injektionen genutzt (DC)"
    ],
    "listen": [
     {
@@ -18746,10 +18768,12 @@
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea anterior und inferior",
     "**A:** Spitze Trochanter major",
-    "**I:** N. gluteus superior"
+    "**I:** N. gluteus superior",
+    "**Funktion:** Hüfte: Abduktion, stabilisiert beim Gehen das Becken mit dem Gluteus medius (DC, WP). Vordere Fasern: Innenrotation + Flexion, hintere Fasern: Außenrotation + Extension (DC, WP). Kapselspanner, zentriert das Hüftgelenk (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Ausfall → Trendelenburg-Zeichen/Duchenne-Hinken, beidseits Watschelgang; der Gluteus medius wird für intramuskuläre Injektionen genutzt (DC)"
    ],
    "listen": [
     {
@@ -18778,10 +18802,12 @@
    "kern": [
     "**U:** SIAS",
     "**A:** über Tractus iliotibialis an Condylus lateralis tibiae",
-    "**I:** N. gluteus superior"
+    "**I:** N. gluteus superior",
+    "**Funktion:** Hüfte: Flexion (kräftiger Beuger trotz kleinem Querschnitt), Abduktion, Innenrotation; spannt Fascia lata und Tractus iliotibialis (DC, WP). Bei fixiertem Bein kippt er das Becken nach vorn, Gegenspieler des Gluteus maximus (WP). Knie: stabilisiert bei gestrecktem Knie (DC)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Verkürzung wird mit dem Noble-Kompressionstest untersucht (DC)"
    ],
    "listen": [
     {
@@ -18810,10 +18836,12 @@
    "kern": [
     "**U:** SIAS",
     "**A:** über Tractus iliotibialis an Condylus lateralis tibiae",
-    "**I:** N. gluteus superior"
+    "**I:** N. gluteus superior",
+    "**Funktion:** Hüfte: Flexion (kräftiger Beuger trotz kleinem Querschnitt), Abduktion, Innenrotation; spannt Fascia lata und Tractus iliotibialis (DC, WP). Bei fixiertem Bein kippt er das Becken nach vorn, Gegenspieler des Gluteus maximus (WP). Knie: stabilisiert bei gestrecktem Knie (DC)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Verkürzung wird mit dem Noble-Kompressionstest untersucht (DC)"
    ],
    "listen": [
     {
@@ -18842,10 +18870,12 @@
    "kern": [
     "**U:** Os sacrum, Vorderseite (Facies pelvica)",
     "**A:** Spitze Trochanter major",
-    "**I:** direkte Äste Pl. sacralis"
+    "**I:** direkte Äste Pl. sacralis",
+    "**Funktion:** Hüfte: Außenrotation, unterstützt Abduktion und Extension (Retroversion) (DC, WP). Ab etwa 80° Hüftflexion wird er Innenrotator (DC)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Piriformis-Syndrom = Irritation des N. ischiadicus durch den Muskel (DC); eine tennisballgroße Schwellung im Gesäß kann auf eine Piriformis-Kontraktur hinweisen (DC Gluteus maximus)"
    ],
    "listen": [
     {
@@ -18874,10 +18904,12 @@
    "kern": [
     "**U:** Os sacrum, Vorderseite (Facies pelvica)",
     "**A:** Spitze Trochanter major",
-    "**I:** direkte Äste Pl. sacralis"
+    "**I:** direkte Äste Pl. sacralis",
+    "**Funktion:** Hüfte: Außenrotation, unterstützt Abduktion und Extension (Retroversion) (DC, WP). Ab etwa 80° Hüftflexion wird er Innenrotator (DC)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** Piriformis-Syndrom = Irritation des N. ischiadicus durch den Muskel (DC); eine tennisballgroße Schwellung im Gesäß kann auf eine Piriformis-Kontraktur hinweisen (DC Gluteus maximus)"
    ],
    "listen": [
     {
@@ -18906,7 +18938,8 @@
    "kern": [
     "**U:** Foramen obturatum, Innenseite",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis"
+    "**I:** ventrale Äste Pl. sacralis",
+    "**Funktion:** Hüfte: Außenrotation; in Normalstellung unterstützt er Extension + Adduktion, bei gebeugter Hüfte die Abduktion (DC). Funktionelle Einheit mit den Mm. gemelli (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
@@ -18938,7 +18971,8 @@
    "kern": [
     "**U:** Foramen obturatum, Innenseite",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis"
+    "**I:** ventrale Äste Pl. sacralis",
+    "**Funktion:** Hüfte: Außenrotation; in Normalstellung unterstützt er Extension + Adduktion, bei gebeugter Hüfte die Abduktion (DC). Funktionelle Einheit mit den Mm. gemelli (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
@@ -18970,7 +19004,8 @@
    "kern": [
     "**U:** Spina ischiadica",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis"
+    "**I:** ventrale Äste Pl. sacralis",
+    "**Funktion:** Hüfte: Außenrotation, Adduktion, Extension (Retroversion); bei gebeugtem Hüftgelenk Abduktion (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
@@ -19002,7 +19037,8 @@
    "kern": [
     "**U:** Spina ischiadica",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis"
+    "**I:** ventrale Äste Pl. sacralis",
+    "**Funktion:** Hüfte: Außenrotation, Adduktion, Extension (Retroversion); bei gebeugtem Hüftgelenk Abduktion (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
@@ -19034,7 +19070,8 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis"
+    "**I:** ventrale Äste Pl. sacralis",
+    "**Funktion:** Hüfte: Außenrotation (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
@@ -19066,7 +19103,8 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis"
+    "**I:** ventrale Äste Pl. sacralis",
+    "**Funktion:** Hüfte: Außenrotation (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln"
@@ -19098,10 +19136,12 @@
    "kern": [
     "**U:** Tuber ischiadicum, lateral",
     "**A:** Crista intertrochanterica",
-    "**I:** Pl. sacralis oder Tibialis-Äste"
+    "**I:** Pl. sacralis oder Tibialis-Äste",
+    "**Funktion:** Hüfte: kraftvolle Außenrotation (nach dem Gluteus maximus zweitstärkster Außenrotator, WP), wirkt bei der Adduktion mit (DC, WP); bei gebeugter Hüfte Abduktor des Spielbeins (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** hebt bei Kontraktion den N. ischiadicus an und verhindert so dessen Einklemmung zwischen Trochanter major und Tuber ischiadicum (WP)"
    ],
    "listen": [
     {
@@ -19131,10 +19171,12 @@
    "kern": [
     "**U:** Tuber ischiadicum, lateral",
     "**A:** Crista intertrochanterica",
-    "**I:** Pl. sacralis oder Tibialis-Äste"
+    "**I:** Pl. sacralis oder Tibialis-Äste",
+    "**Funktion:** Hüfte: kraftvolle Außenrotation (nach dem Gluteus maximus zweitstärkster Außenrotator, WP), wirkt bei der Adduktion mit (DC, WP); bei gebeugter Hüfte Abduktor des Spielbeins (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Hüft- und Gesäßmuskeln"
+    "**Gruppe:** Hüft- und Gesäßmuskeln",
+    "**Klinik:** hebt bei Kontraktion den N. ischiadicus an und verhindert so dessen Einklemmung zwischen Trochanter major und Tuber ischiadicum (WP)"
    ],
    "listen": [
     {
@@ -19164,7 +19206,8 @@
    "kern": [
     "**U:** Foramen obturatum, Außenseite",
     "**A:** Fossa trochanterica",
-    "**I:** N. obturatorius"
+    "**I:** N. obturatorius",
+    "**Funktion:** Hüfte: Außenrotation, unterstützt die Adduktion (DC); Außenrotation (WP)"
    ],
    "mehr": [
     "**Gruppe:** Adduktoren"
@@ -19196,7 +19239,8 @@
    "kern": [
     "**U:** Foramen obturatum, Außenseite",
     "**A:** Fossa trochanterica",
-    "**I:** N. obturatorius"
+    "**I:** N. obturatorius",
+    "**Funktion:** Hüfte: Außenrotation, unterstützt die Adduktion (DC); Außenrotation (WP)"
    ],
    "mehr": [
     "**Gruppe:** Adduktoren"
@@ -19228,7 +19272,8 @@
    "kern": [
     "**U:** Ramus superior ossis pubis (Pecten)",
     "**A:** Linea pectinea",
-    "**I:** N. obturatorius + N. femoralis"
+    "**I:** N. obturatorius + N. femoralis",
+    "**Funktion:** Hüfte: Adduktion, Außenrotation, leichte Flexion; stabilisiert das Becken in Frontal- und Sagittalebene (DC). Beugt die Hüfte, adduziert, hilft bei der Außenrotation (WP)"
    ],
    "mehr": [
     "**Gruppe:** Adduktoren"
@@ -19261,7 +19306,8 @@
    "kern": [
     "**U:** Ramus superior ossis pubis (Pecten)",
     "**A:** Linea pectinea",
-    "**I:** N. obturatorius + N. femoralis"
+    "**I:** N. obturatorius + N. femoralis",
+    "**Funktion:** Hüfte: Adduktion, Außenrotation, leichte Flexion; stabilisiert das Becken in Frontal- und Sagittalebene (DC). Beugt die Hüfte, adduziert, hilft bei der Außenrotation (WP)"
    ],
    "mehr": [
     "**Gruppe:** Adduktoren"
@@ -19294,10 +19340,12 @@
    "kern": [
     "**U:** Ramus superior ossis pubis",
     "**A:** Labium mediale Linea aspera, mittleres Drittel",
-    "**I:** N. obturatorius"
+    "**I:** N. obturatorius",
+    "**Funktion:** Hüfte: Hauptfunktion Adduktion (Abschnitt 4: 2. Adduktor nach dem Adductor magnus); unterstützt Außenrotation und Flexion, die zur Membrana vastoadductoria ziehenden Fasern die Innenrotation (DC)"
    ],
    "mehr": [
-    "**Gruppe:** Adduktoren"
+    "**Gruppe:** Adduktoren",
+    "**Klinik:** verletzungsanfällig bei schnellen Richtungswechseln (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis), Leistenschmerz verstärkt bei Adduktion gegen Widerstand (DC)"
    ],
    "listen": [
     {
@@ -19326,10 +19374,12 @@
    "kern": [
     "**U:** Ramus superior ossis pubis",
     "**A:** Labium mediale Linea aspera, mittleres Drittel",
-    "**I:** N. obturatorius"
+    "**I:** N. obturatorius",
+    "**Funktion:** Hüfte: Hauptfunktion Adduktion (Abschnitt 4: 2. Adduktor nach dem Adductor magnus); unterstützt Außenrotation und Flexion, die zur Membrana vastoadductoria ziehenden Fasern die Innenrotation (DC)"
    ],
    "mehr": [
-    "**Gruppe:** Adduktoren"
+    "**Gruppe:** Adduktoren",
+    "**Klinik:** verletzungsanfällig bei schnellen Richtungswechseln (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis), Leistenschmerz verstärkt bei Adduktion gegen Widerstand (DC)"
    ],
    "listen": [
     {
@@ -19358,10 +19408,12 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis",
     "**A:** Labium mediale Linea aspera, oberes Drittel",
-    "**I:** N. obturatorius"
+    "**I:** N. obturatorius",
+    "**Funktion:** Hüfte: Adduktion und Flexion, ab 80° Beugung auch Extension (DC); beugt und adduziert (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Adduktoren"
+    "**Gruppe:** Adduktoren",
+    "**Klinik:** verletzungsanfällig bei schnellen Richtungswechseln (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis), Leistenschmerz verstärkt bei Adduktion gegen Widerstand (DC)"
    ],
    "listen": [
     {
@@ -19390,10 +19442,12 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis",
     "**A:** Labium mediale Linea aspera, oberes Drittel",
-    "**I:** N. obturatorius"
+    "**I:** N. obturatorius",
+    "**Funktion:** Hüfte: Adduktion und Flexion, ab 80° Beugung auch Extension (DC); beugt und adduziert (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Adduktoren"
+    "**Gruppe:** Adduktoren",
+    "**Klinik:** verletzungsanfällig bei schnellen Richtungswechseln (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis), Leistenschmerz verstärkt bei Adduktion gegen Widerstand (DC)"
    ],
    "listen": [
     {
@@ -19422,7 +19476,8 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis, Ramus ossis ischii, Tuber ischiadicum",
     "**A:** tiefer Teil: Labium mediale, ganze Länge; sehniger Teil: Epicondylus medialis",
-    "**I:** tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis"
+    "**I:** tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis",
+    "**Funktion:** Hüfte: Hauptfunktion Adduktion (Abschnitt 4: stärkster Adduktor); unterstützt Extension. Proximaler Teil an der Linea aspera unterstützt Außenrotation; Teil am Tuberculum adductorium bewirkt Innenrotation, wenn das gebeugte Bein nach außen rotiert ist (DC). Beugt und adduziert, der dorsale Anteil (vom Sitzbeinhöcker) streckt (WP)"
    ],
    "mehr": [
     "**Gruppe:** Adduktoren"
@@ -19455,7 +19510,8 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis, Ramus ossis ischii, Tuber ischiadicum",
     "**A:** tiefer Teil: Labium mediale, ganze Länge; sehniger Teil: Epicondylus medialis",
-    "**I:** tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis"
+    "**I:** tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis",
+    "**Funktion:** Hüfte: Hauptfunktion Adduktion (Abschnitt 4: stärkster Adduktor); unterstützt Extension. Proximaler Teil an der Linea aspera unterstützt Außenrotation; Teil am Tuberculum adductorium bewirkt Innenrotation, wenn das gebeugte Bein nach außen rotiert ist (DC). Beugt und adduziert, der dorsale Anteil (vom Sitzbeinhöcker) streckt (WP)"
    ],
    "mehr": [
     "**Gruppe:** Adduktoren"
@@ -19488,10 +19544,12 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis, unterhalb Symphyse",
     "**A:** Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae)",
-    "**I:** N. obturatorius"
+    "**I:** N. obturatorius",
+    "**Funktion:** Hüfte: Adduktion, Flexion (DC, WP), Innenrotation (WP). Knie: Flexion + Innenrotation (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Adduktoren"
+    "**Gruppe:** Adduktoren",
+    "**Klinik:** Risse der Adduktorengruppe gelten gerichtsmedizinisch als Hinweis auf massives gewaltsames Spreizen (forcierte Abduktion) (DC)"
    ],
    "listen": [
     {
@@ -19520,10 +19578,12 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis, unterhalb Symphyse",
     "**A:** Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae)",
-    "**I:** N. obturatorius"
+    "**I:** N. obturatorius",
+    "**Funktion:** Hüfte: Adduktion, Flexion (DC, WP), Innenrotation (WP). Knie: Flexion + Innenrotation (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Adduktoren"
+    "**Gruppe:** Adduktoren",
+    "**Klinik:** Risse der Adduktorengruppe gelten gerichtsmedizinisch als Hinweis auf massives gewaltsames Spreizen (forcierte Abduktion) (DC)"
    ],
    "listen": [
     {
@@ -19552,7 +19612,8 @@
    "kern": [
     "**U:** SIAS",
     "**A:** Pes anserinus superficialis, obere Sehne",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Hüfte: Flexion, Abduktion, Außenrotation. Knie: Flexion, Innenrotation des Unterschenkels (DC, WP). Einziger Muskel, der in Hüfte und Knie beugt (WP); Schneidersitz (WP)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -19584,7 +19645,8 @@
    "kern": [
     "**U:** SIAS",
     "**A:** Pes anserinus superficialis, obere Sehne",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Hüfte: Flexion, Abduktion, Außenrotation. Knie: Flexion, Innenrotation des Unterschenkels (DC, WP). Einziger Muskel, der in Hüfte und Knie beugt (WP); Schneidersitz (WP)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -19616,10 +19678,12 @@
    "kern": [
     "**U:** SIAI, Pfannendach Acetabulum",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Knie: Extension. Hüfte: Flexion (zweigelenkig); mehr Kraft in der Hüfte bei gebeugtem Knie (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** Faserrisse häufige Sportverletzung (Sprint, Tritte, Fußball) (DC); Dysbalance des Quadriceps (z. B. Lähmung) kann zur habituellen Patellaluxation führen (WP)"
    ],
    "listen": [
     {
@@ -19650,10 +19714,12 @@
    "kern": [
     "**U:** SIAI, Pfannendach Acetabulum",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Knie: Extension. Hüfte: Flexion (zweigelenkig); mehr Kraft in der Hüfte bei gebeugtem Knie (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** Faserrisse häufige Sportverletzung (Sprint, Tritte, Fußball) (DC); Dysbalance des Quadriceps (z. B. Lähmung) kann zur habituellen Patellaluxation führen (WP)"
    ],
    "listen": [
     {
@@ -19684,10 +19750,12 @@
    "kern": [
     "**U:** Labium mediale Linea aspera, Linea intertrochanterica",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Knie: Extension (DC, WP). Distaler Anteil (obliquus) zentriert/stabilisiert die Patella gegen den Seitwärtszug (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** der distale Anteil (obliquus) stabilisiert die Patella medial; Insuffizienz oder Atrophie wird bei patellofemoraler Instabilität und patellofemoralem Schmerzsyndrom diskutiert (DC); Schädigung → Kniescheibe verkippt nach lateral (WP)"
    ],
    "listen": [
     {
@@ -19718,10 +19786,12 @@
    "kern": [
     "**U:** Labium mediale Linea aspera, Linea intertrochanterica",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Knie: Extension (DC, WP). Distaler Anteil (obliquus) zentriert/stabilisiert die Patella gegen den Seitwärtszug (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** der distale Anteil (obliquus) stabilisiert die Patella medial; Insuffizienz oder Atrophie wird bei patellofemoraler Instabilität und patellofemoralem Schmerzsyndrom diskutiert (DC); Schädigung → Kniescheibe verkippt nach lateral (WP)"
    ],
    "listen": [
     {
@@ -19752,10 +19822,12 @@
    "kern": [
     "**U:** Labium laterale Linea aspera, Trochanter major lateral",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Knie: Extension (DC, WP); bei gebeugtem Knie Außenrotation (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** bei Säuglingen Ort für intramuskuläre Injektionen (z. B. Impfungen) (DC)"
    ],
    "listen": [
     {
@@ -19786,10 +19858,12 @@
    "kern": [
     "**U:** Labium laterale Linea aspera, Trochanter major lateral",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Knie: Extension (DC, WP); bei gebeugtem Knie Außenrotation (WP)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** bei Säuglingen Ort für intramuskuläre Injektionen (z. B. Impfungen) (DC)"
    ],
    "listen": [
     {
@@ -19820,7 +19894,8 @@
    "kern": [
     "**U:** Vorderseite Femurschaft",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Knie: Extension (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -19854,7 +19929,8 @@
    "kern": [
     "**U:** Vorderseite Femurschaft",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis"
+    "**I:** N. femoralis",
+    "**Funktion:** Knie: Extension (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -19888,7 +19964,8 @@
    "kern": [
     "**U:** Tuber ischiadicum, Lig. sacrotuberale",
     "**A:** Caput fibulae",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4: Außenrotation Knie)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -19922,7 +19999,8 @@
    "kern": [
     "**U:** Tuber ischiadicum, Lig. sacrotuberale",
     "**A:** Caput fibulae",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4: Außenrotation Knie)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -19956,10 +20034,12 @@
    "kern": [
     "**U:** Labium laterale Linea aspera, mittleres Drittel",
     "**A:** Caput fibulae",
-    "**I:** N. fibularis communis"
+    "**I:** N. fibularis communis",
+    "**Funktion:** Knie: Flexion, Außenrotation des gebeugten Knies; wirkt nicht auf die Hüfte (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** Wegen der Innervation durch den N. fibularis communis bleibt bei proximaler Schädigung des N. tibialis die Kniebeugung erhalten (DC)"
    ],
    "listen": [
     {
@@ -19990,10 +20070,12 @@
    "kern": [
     "**U:** Labium laterale Linea aspera, mittleres Drittel",
     "**A:** Caput fibulae",
-    "**I:** N. fibularis communis"
+    "**I:** N. fibularis communis",
+    "**Funktion:** Knie: Flexion, Außenrotation des gebeugten Knies; wirkt nicht auf die Hüfte (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** Wegen der Innervation durch den N. fibularis communis bleibt bei proximaler Schädigung des N. tibialis die Kniebeugung erhalten (DC)"
    ],
    "listen": [
     {
@@ -20024,10 +20106,12 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Pes anserinus superficialis, untere Sehne",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren zusammen mit Semimembranosus)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** Ansatzsehne dient als Autograft bei der Kreuzbandplastik (DC)"
    ],
    "listen": [
     {
@@ -20056,10 +20140,12 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Pes anserinus superficialis, untere Sehne",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren zusammen mit Semimembranosus)"
    ],
    "mehr": [
-    "**Gruppe:** Kniegelenkmuskeln"
+    "**Gruppe:** Kniegelenkmuskeln",
+    "**Klinik:** Ansatzsehne dient als Autograft bei der Kreuzbandplastik (DC)"
    ],
    "listen": [
     {
@@ -20088,7 +20174,8 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -20120,7 +20207,8 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -20152,7 +20240,8 @@
    "kern": [
     "**U:** Condylus lateralis femoris",
     "**A:** Facies posterior tibiae",
-    "**I:** N. tibialis*"
+    "**I:** N. tibialis*",
+    "**Funktion:** Knie: Flexion des bereits gebeugten Knies; hebt die Schlussrotation auf (Tibia nach innen, bei aufgestelltem Bein Femur nach außen) und zieht den Außenmeniskus nach dorsal (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -20184,7 +20273,8 @@
    "kern": [
     "**U:** Condylus lateralis femoris",
     "**A:** Facies posterior tibiae",
-    "**I:** N. tibialis*"
+    "**I:** N. tibialis*",
+    "**Funktion:** Knie: Flexion des bereits gebeugten Knies; hebt die Schlussrotation auf (Tibia nach innen, bei aufgestelltem Bein Femur nach außen) und zieht den Außenmeniskus nach dorsal (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -20216,10 +20306,12 @@
    "kern": [
     "**U:** Tibia (Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** OSG: Dorsalextension (Abschnitt 4: 1. Dorsalextensor). USG: Supination (hebt den Fußinnenrand), DC nennt zusätzlich Adduktion des Fußes. Stabilisiert beim Gehen das Sprunggelenk, bildet mit dem Fibularis longus den „Steigbügel“, stützt das Quergewölbe (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)",
+    "**Klinik:** Lähmung führt zum Steppergang (DC, WP); ermüdet bei langen Märschen als erster Unterschenkelmuskel (WP)"
    ],
    "listen": [
     {
@@ -20248,10 +20340,12 @@
    "kern": [
     "**U:** Tibia (Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** OSG: Dorsalextension (Abschnitt 4: 1. Dorsalextensor). USG: Supination (hebt den Fußinnenrand), DC nennt zusätzlich Adduktion des Fußes. Stabilisiert beim Gehen das Sprunggelenk, bildet mit dem Fibularis longus den „Steigbügel“, stützt das Quergewölbe (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)",
+    "**Klinik:** Lähmung führt zum Steppergang (DC, WP); ermüdet bei langen Märschen als erster Unterschenkelmuskel (WP)"
    ],
    "listen": [
     {
@@ -20280,7 +20374,8 @@
    "kern": [
     "**U:** Fibula (Facies medialis, mittleres Drittel), Membrana interossea",
     "**A:** Dorsalaponeurose, Basis Endphalanx Großzehe",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** Großzehe: Extension. OSG: beteiligt an der Dorsalextension (WP). USG: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20312,7 +20407,8 @@
    "kern": [
     "**U:** Fibula (Facies medialis, mittleres Drittel), Membrana interossea",
     "**A:** Dorsalaponeurose, Basis Endphalanx Großzehe",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** Großzehe: Extension. OSG: beteiligt an der Dorsalextension (WP). USG: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20344,7 +20440,8 @@
    "kern": [
     "**U:** Condylus lateralis tibiae, Fibula (Caput, Facies medialis), Membrana interossea",
     "**A:** Dorsalaponeurose, Basis Endphalangen II–V",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** Zehen II–V: Extension. OSG: Dorsalextension. USG: Pronation (Eversion) (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20376,7 +20473,8 @@
    "kern": [
     "**U:** Condylus lateralis tibiae, Fibula (Caput, Facies medialis), Membrana interossea",
     "**A:** Dorsalaponeurose, Basis Endphalangen II–V",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** Zehen II–V: Extension. OSG: Dorsalextension. USG: Pronation (Eversion) (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20408,7 +20506,8 @@
    "kern": [
     "**U:** Margo anterior der distalen Fibula",
     "**A:** Basis Os metatarsi V",
-    "**I:** N. fibularis profundus*"
+    "**I:** N. fibularis profundus*",
+    "**Funktion:** OSG: Dorsalextension. USG: unterstützt die Pronation (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20440,7 +20539,8 @@
    "kern": [
     "**U:** Margo anterior der distalen Fibula",
     "**A:** Basis Os metatarsi V",
-    "**I:** N. fibularis profundus*"
+    "**I:** N. fibularis profundus*",
+    "**Funktion:** OSG: Dorsalextension. USG: unterstützt die Pronation (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20472,7 +20572,8 @@
    "kern": [
     "**U:** Caput fibulae, Facies lateralis fibulae (proximale 2/3)",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
-    "**I:** N. fibularis superficialis"
+    "**I:** N. fibularis superficialis",
+    "**Funktion:** OSG: Plantarflexion. USG: Pronation (Eversion) (Abschnitt 4: 1. Pronator). Verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20504,7 +20605,8 @@
    "kern": [
     "**U:** Caput fibulae, Facies lateralis fibulae (proximale 2/3)",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
-    "**I:** N. fibularis superficialis"
+    "**I:** N. fibularis superficialis",
+    "**Funktion:** OSG: Plantarflexion. USG: Pronation (Eversion) (Abschnitt 4: 1. Pronator). Verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20536,7 +20638,8 @@
    "kern": [
     "**U:** Facies lateralis fibulae (distale Hälfte)",
     "**A:** Tuberositas ossis metatarsi V",
-    "**I:** N. fibularis superficialis"
+    "**I:** N. fibularis superficialis",
+    "**Funktion:** USG: Pronation + Abduktion (Eversion), unterstützt die Plantarflexion im OSG (DC); Plantarflexion + Pronation im Sprunggelenk (WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20568,7 +20671,8 @@
    "kern": [
     "**U:** Facies lateralis fibulae (distale Hälfte)",
     "**A:** Tuberositas ossis metatarsi V",
-    "**I:** N. fibularis superficialis"
+    "**I:** N. fibularis superficialis",
+    "**Funktion:** USG: Pronation + Abduktion (Eversion), unterstützt die Plantarflexion im OSG (DC); Plantarflexion + Pronation im Sprunggelenk (WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20600,7 +20704,8 @@
    "kern": [
     "**U:** Caput mediale + laterale: Epicondylus medialis + lateralis femoris",
     "**A:** über Achillessehne an Tuber calcanei",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** OSG: Plantarflexion (Triceps surae, Hauptfunktion), USG: Supination. Knie: Flexion (DC, WP). WP nennt zusätzlich eine mögliche Beteiligung des medialen Kopfes an der Innenrotation des Unterschenkels"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20632,7 +20737,8 @@
    "kern": [
     "**U:** Caput mediale + laterale: Epicondylus medialis + lateralis femoris",
     "**A:** über Achillessehne an Tuber calcanei",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** OSG: Plantarflexion (Triceps surae, Hauptfunktion), USG: Supination. Knie: Flexion (DC, WP). WP nennt zusätzlich eine mögliche Beteiligung des medialen Kopfes an der Innenrotation des Unterschenkels"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20664,7 +20770,8 @@
    "kern": [
     "**U:** Tibia (Linea musculi solei, Arcus tendineus), Fibula (Caput, Collum)",
     "**A:** über Achillessehne an Tuber calcanei",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** OSG: Plantarflexion, USG: Supination (DC, WP). Hält den Unterschenkel im OSG nach vorn aufrecht, sichert den Stand (DC); mehr Halte- und Stützmotorik als der Gastrocnemius (WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20696,7 +20803,8 @@
    "kern": [
     "**U:** Tibia (Linea musculi solei, Arcus tendineus), Fibula (Caput, Collum)",
     "**A:** über Achillessehne an Tuber calcanei",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** OSG: Plantarflexion, USG: Supination (DC, WP). Hält den Unterschenkel im OSG nach vorn aufrecht, sichert den Stand (DC); mehr Halte- und Stützmotorik als der Gastrocnemius (WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20728,7 +20836,8 @@
    "kern": [
     "**U:** proximal vom Caput laterale des Gastrocnemius",
     "**A:** Tuber calcanei*",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Funktionell kaum von Bedeutung: schwache Plantarflexion + Knieflexion (DC); Knieflexion und Innenrotation des gebeugten Unterschenkels, nach einigen Quellen schwache Plantarflexion + Supination (WP). Wahrscheinlich Propriozeption (DC)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20760,7 +20869,8 @@
    "kern": [
     "**U:** proximal vom Caput laterale des Gastrocnemius",
     "**A:** Tuber calcanei*",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Funktionell kaum von Bedeutung: schwache Plantarflexion + Knieflexion (DC); Knieflexion und Innenrotation des gebeugten Unterschenkels, nach einigen Quellen schwache Plantarflexion + Supination (WP). Wahrscheinlich Propriozeption (DC)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20792,10 +20902,12 @@
    "kern": [
     "**U:** Membrana interossea, Rückseite Tibia + Fibula (proximale Hälfte)",
     "**A:** Tuberositas ossis navicularis, alle 3 Ossa cuneiformia, Basen Ossa metatarsi II–IV",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** OSG: unterstützt die Plantarflexion. USG: Supination (hebt den Fußinnenrand), DC auch Adduktion. Stabilisiert zusammen mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)",
+    "**Klinik:** degenerative Sehnenveränderungen → Tibialis-posterior-Syndrom (PTTD) (DC)"
    ],
    "listen": [
     {
@@ -20824,10 +20936,12 @@
    "kern": [
     "**U:** Membrana interossea, Rückseite Tibia + Fibula (proximale Hälfte)",
     "**A:** Tuberositas ossis navicularis, alle 3 Ossa cuneiformia, Basen Ossa metatarsi II–IV",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** OSG: unterstützt die Plantarflexion. USG: Supination (hebt den Fußinnenrand), DC auch Adduktion. Stabilisiert zusammen mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
    ],
    "mehr": [
-    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)",
+    "**Klinik:** degenerative Sehnenveränderungen → Tibialis-posterior-Syndrom (PTTD) (DC)"
    ],
    "listen": [
     {
@@ -20856,10 +20970,12 @@
    "kern": [
     "**U:** Tibia-Rückseite, mittleres Drittel",
     "**A:** Basen Endphalangen II–V",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Zehen II–V: Flexion. OSG: Plantarflexion. USG: beteiligt an der Supination (DC, WP). Stabilisiert das mediale Längsgewölbe, wichtig in der Abstoßphase (DC)"
    ],
    "mehr": [
-    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)",
+    "**Klinik:** Läsion der Sehne → verminderte Zehenflexion und Gangstörung; Sehne verläuft durch den Tarsaltunnel (Tarsaltunnelsyndrom) (DC)"
    ],
    "listen": [
     {
@@ -20888,10 +21004,12 @@
    "kern": [
     "**U:** Tibia-Rückseite, mittleres Drittel",
     "**A:** Basen Endphalangen II–V",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Zehen II–V: Flexion. OSG: Plantarflexion. USG: beteiligt an der Supination (DC, WP). Stabilisiert das mediale Längsgewölbe, wichtig in der Abstoßphase (DC)"
    ],
    "mehr": [
-    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
+    "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)",
+    "**Klinik:** Läsion der Sehne → verminderte Zehenflexion und Gangstörung; Sehne verläuft durch den Tarsaltunnel (Tarsaltunnelsyndrom) (DC)"
    ],
    "listen": [
     {
@@ -20920,7 +21038,8 @@
    "kern": [
     "**U:** Fibula-Rückseite (distal), Membrana interossea",
     "**A:** Basis Endphalanx Großzehe",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Großzehe: Flexion. OSG: Plantarflexion; USG: Supination (DC, WP). Spannt das mediale Längsgewölbe, wichtig für das Abrollen im Standbein (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20952,7 +21071,8 @@
    "kern": [
     "**U:** Fibula-Rückseite (distal), Membrana interossea",
     "**A:** Basis Endphalanx Großzehe",
-    "**I:** N. tibialis"
+    "**I:** N. tibialis",
+    "**Funktion:** Großzehe: Flexion. OSG: Plantarflexion; USG: Supination (DC, WP). Spannt das mediale Längsgewölbe, wichtig für das Abrollen im Standbein (DC, WP)"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenkmuskeln (Unterschenkel)"
@@ -20984,10 +21104,10 @@
    "kern": [
     "**U:** Calcaneus dorsolateral, Retinaculum mm. extensorum inferius",
     "**A:** Dorsalaponeurose der Zehen II–IV",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** Extension (Dorsalextension) der Zehen II–IV (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Extension Zehen II–IV",
     "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
    ],
    "listen": [
@@ -21017,10 +21137,10 @@
    "kern": [
     "**U:** Calcaneus dorsolateral, Retinaculum mm. extensorum inferius",
     "**A:** Dorsalaponeurose der Zehen II–IV",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** Extension (Dorsalextension) der Zehen II–IV (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Extension Zehen II–IV",
     "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
    ],
    "listen": [
@@ -21050,10 +21170,10 @@
    "kern": [
     "**U:** Calcaneus dorsal",
     "**A:** Grundphalanx bzw. Dorsalaponeurose der Großzehe",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** Extension (Dorsalextension) der Großzehe (DC)"
    ],
    "mehr": [
-    "**Funktion:** Extension Großzehe im Grundgelenk",
     "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
    ],
    "listen": [
@@ -21083,10 +21203,10 @@
    "kern": [
     "**U:** Calcaneus dorsal",
     "**A:** Grundphalanx bzw. Dorsalaponeurose der Großzehe",
-    "**I:** N. fibularis profundus"
+    "**I:** N. fibularis profundus",
+    "**Funktion:** Extension (Dorsalextension) der Großzehe (DC)"
    ],
    "mehr": [
-    "**Funktion:** Extension Großzehe im Grundgelenk",
     "**Gruppe:** Kurze Fußmuskeln, Fußrücken"
    ],
    "listen": [
@@ -21116,10 +21236,10 @@
    "kern": [
     "**U:** Tuber calcanei (medial), Plantaraponeurose, Retinaculum mm. flexorum",
     "**A:** Grundphalanx I, medial",
-    "**I:** N. plantaris medialis"
+    "**I:** N. plantaris medialis",
+    "**Funktion:** Abduktion der Großzehe, unterstützt die Flexion im Grundgelenk, verspannt das Längsgewölbe (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Abduktion + Flexion Großzehe, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
    "listen": [
@@ -21149,10 +21269,10 @@
    "kern": [
     "**U:** Tuber calcanei (medial), Plantaraponeurose, Retinaculum mm. flexorum",
     "**A:** Grundphalanx I, medial",
-    "**I:** N. plantaris medialis"
+    "**I:** N. plantaris medialis",
+    "**Funktion:** Abduktion der Großzehe, unterstützt die Flexion im Grundgelenk, verspannt das Längsgewölbe (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Abduktion + Flexion Großzehe, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
    "listen": [
@@ -21182,10 +21302,10 @@
    "kern": [
     "**U:** Ossa cuneiformia, Os cuboideum",
     "**A:** über das mediale und laterale Sesambein an der Grundphalanx I",
-    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis"
+    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis",
+    "**Funktion:** Flexion der Großzehe im Grundgelenk; hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Flexion Großzehe im Grundgelenk, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
    "listen": [
@@ -21216,10 +21336,10 @@
    "kern": [
     "**U:** Ossa cuneiformia, Os cuboideum",
     "**A:** über das mediale und laterale Sesambein an der Grundphalanx I",
-    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis"
+    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis",
+    "**Funktion:** Flexion der Großzehe im Grundgelenk; hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Flexion Großzehe im Grundgelenk, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
    "listen": [
@@ -21250,10 +21370,10 @@
    "kern": [
     "**U:** Caput obliquum: Os cuboideum, Os cuneiforme laterale, Basen MT II–IV. Caput transversum: Kapseln der Grundgelenke III–V, Lig. metatarsale transversum profundum",
     "**A:** laterales Sesambein, Grundphalanx I lateral",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Adduktion der Großzehe im Grundgelenk, unterstützt die Querverspannung des Fußgewölbes (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Adduktion Großzehe. Caput obliquum → Längsgewölbe, Caput transversum → Quergewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
    "listen": [
@@ -21283,10 +21403,10 @@
    "kern": [
     "**U:** Caput obliquum: Os cuboideum, Os cuneiforme laterale, Basen MT II–IV. Caput transversum: Kapseln der Grundgelenke III–V, Lig. metatarsale transversum profundum",
     "**A:** laterales Sesambein, Grundphalanx I lateral",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Adduktion der Großzehe im Grundgelenk, unterstützt die Querverspannung des Fußgewölbes (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Adduktion Großzehe. Caput obliquum → Längsgewölbe, Caput transversum → Quergewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Großzehenloge"
    ],
    "listen": [
@@ -21316,10 +21436,10 @@
    "kern": [
     "**U:** Tuber calcanei, Plantaraponeurose",
     "**A:** Mittelphalangen II–V (Sehnen gespalten, die Sehne des Flexor digitorum longus zieht hindurch)",
-    "**I:** N. plantaris medialis"
+    "**I:** N. plantaris medialis",
+    "**Funktion:** Flexion der Zehen II–V in Grund- und Mittelgelenken, verspannt das Längsgewölbe (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Flexion Zehen II–V, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
    "listen": [
@@ -21349,10 +21469,10 @@
    "kern": [
     "**U:** Tuber calcanei, Plantaraponeurose",
     "**A:** Mittelphalangen II–V (Sehnen gespalten, die Sehne des Flexor digitorum longus zieht hindurch)",
-    "**I:** N. plantaris medialis"
+    "**I:** N. plantaris medialis",
+    "**Funktion:** Flexion der Zehen II–V in Grund- und Mittelgelenken, verspannt das Längsgewölbe (DC, WP)"
    ],
    "mehr": [
-    "**Funktion:** Flexion Zehen II–V, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
    "listen": [
@@ -21382,11 +21502,12 @@
    "kern": [
     "**U:** Calcaneus, plantar",
     "**A:** lateraler Rand der Sehne des Flexor digitorum longus",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Flexion der Zehen, verstärkt die Wirkung des Flexor digitorum longus (DC); ändert die Zugrichtung der FDL-Sehne (WP)"
    ],
    "mehr": [
-    "**Funktion:** lenkt den Zug der langen Zehenbeuger-Sehne in die Längsrichtung",
-    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge",
+    "**Klinik:** Hypertrophie oder Entzündung kann eine Baxter-Neuropathie auslösen (DC)"
    ],
    "listen": [
     {
@@ -21415,11 +21536,12 @@
    "kern": [
     "**U:** Calcaneus, plantar",
     "**A:** lateraler Rand der Sehne des Flexor digitorum longus",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Flexion der Zehen, verstärkt die Wirkung des Flexor digitorum longus (DC); ändert die Zugrichtung der FDL-Sehne (WP)"
    ],
    "mehr": [
-    "**Funktion:** lenkt den Zug der langen Zehenbeuger-Sehne in die Längsrichtung",
-    "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
+    "**Gruppe:** Kurze Fußmuskeln, Mittelloge",
+    "**Klinik:** Hypertrophie oder Entzündung kann eine Baxter-Neuropathie auslösen (DC)"
    ],
    "listen": [
     {
@@ -21448,10 +21570,10 @@
    "kern": [
     "**U:** Sehnen des Flexor digitorum longus",
     "**A:** Grundphalanx bzw. Dorsalaponeurose II–V, medial",
-    "**I:** I: N. plantaris medialis, II–IV: N. plantaris lateralis"
+    "**I:** I: N. plantaris medialis, II–IV: N. plantaris lateralis",
+    "**Funktion:** DC: Flexion + Adduktion der Zehen in den Grundgelenken. WP: Beugung der Zehengrundgelenke. Extension in den Zehengelenken steht nur im bisherigen Eintrag (Kenhub), nicht in DC/WP"
    ],
    "mehr": [
-    "**Funktion:** Flexion im Grundgelenk, Extension in den Zehengelenken",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
    "listen": [
@@ -21482,10 +21604,10 @@
    "kern": [
     "**U:** Sehnen des Flexor digitorum longus",
     "**A:** Grundphalanx bzw. Dorsalaponeurose II–V, medial",
-    "**I:** I: N. plantaris medialis, II–IV: N. plantaris lateralis"
+    "**I:** I: N. plantaris medialis, II–IV: N. plantaris lateralis",
+    "**Funktion:** DC: Flexion + Adduktion der Zehen in den Grundgelenken. WP: Beugung der Zehengrundgelenke. Extension in den Zehengelenken steht nur im bisherigen Eintrag (Kenhub), nicht in DC/WP"
    ],
    "mehr": [
-    "**Funktion:** Flexion im Grundgelenk, Extension in den Zehengelenken",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
    "listen": [
@@ -21516,10 +21638,10 @@
    "kern": [
     "**U:** MT III–V, mediale Seite",
     "**A:** Grundphalanx III–V, medial",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Adduktion der Zehen in den Grundgelenken, Flexion der Grundphalanx, Extension der Mittel- und Endphalangen (DC)"
    ],
    "mehr": [
-    "**Funktion:** Adduktion der Zehen III–V zur 2. Zehe hin",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
    "listen": [
@@ -21549,10 +21671,10 @@
    "kern": [
     "**U:** MT III–V, mediale Seite",
     "**A:** Grundphalanx III–V, medial",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Adduktion der Zehen in den Grundgelenken, Flexion der Grundphalanx, Extension der Mittel- und Endphalangen (DC)"
    ],
    "mehr": [
-    "**Funktion:** Adduktion der Zehen III–V zur 2. Zehe hin",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
    "listen": [
@@ -21582,10 +21704,10 @@
    "kern": [
     "**U:** zweiköpfig von den einander zugewandten Seiten MT I–V",
     "**A:** I: Grundphalanx II medial, II–IV: Grundphalanx II–IV lateral",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Abduktion der Zehen in den Grundgelenken, unterstützen Flexion in den Grundgelenken und Extension der Mittel- und Endphalangen (DC)"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (Spreizen weg von der 2. Zehe)",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
    "listen": [
@@ -21615,10 +21737,10 @@
    "kern": [
     "**U:** zweiköpfig von den einander zugewandten Seiten MT I–V",
     "**A:** I: Grundphalanx II medial, II–IV: Grundphalanx II–IV lateral",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Abduktion der Zehen in den Grundgelenken, unterstützen Flexion in den Grundgelenken und Extension der Mittel- und Endphalangen (DC)"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (Spreizen weg von der 2. Zehe)",
     "**Gruppe:** Kurze Fußmuskeln, Mittelloge"
    ],
    "listen": [
@@ -21648,10 +21770,10 @@
    "kern": [
     "**U:** Tuber calcanei, Plantaraponeurose",
     "**A:** Grundphalanx V, Tuberositas ossis metatarsi V",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Abduktion + Flexion der Kleinzehe, verspannt das Längsgewölbe (DC)"
    ],
    "mehr": [
-    "**Funktion:** Abduktion + Flexion Kleinzehe, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
    "listen": [
@@ -21681,10 +21803,10 @@
    "kern": [
     "**U:** Tuber calcanei, Plantaraponeurose",
     "**A:** Grundphalanx V, Tuberositas ossis metatarsi V",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Abduktion + Flexion der Kleinzehe, verspannt das Längsgewölbe (DC)"
    ],
    "mehr": [
-    "**Funktion:** Abduktion + Flexion Kleinzehe, stützt Längsgewölbe",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
    "listen": [
@@ -21714,10 +21836,10 @@
    "kern": [
     "**U:** Basis MT V, Lig. plantare longum",
     "**A:** Grundphalanx V",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Flexion der Kleinzehe im Grundgelenk (DC); DC nennt zusätzlich Abduktion"
    ],
    "mehr": [
-    "**Funktion:** Flexion Kleinzehe im Grundgelenk",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
    "listen": [
@@ -21747,10 +21869,10 @@
    "kern": [
     "**U:** Basis MT V, Lig. plantare longum",
     "**A:** Grundphalanx V",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** Flexion der Kleinzehe im Grundgelenk (DC); DC nennt zusätzlich Abduktion"
    ],
    "mehr": [
-    "**Funktion:** Flexion Kleinzehe im Grundgelenk",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
    "listen": [
@@ -21780,10 +21902,10 @@
    "kern": [
     "**U:** Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** lateraler Rand MT V",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** DC: Angaben in der Literatur uneinheitlich. Leichte Rotation/Opposition des Os metatarsale V, stützt die Zuggurtung des Fußgewölbes. Abduktion + Flexion des kleinen Zehs wird auch genannt, schließt sich laut DC aber durch den Ansatz eigentlich aus"
    ],
    "mehr": [
-    "**Funktion:** zieht MT V nach plantar und medial",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
    "listen": [
@@ -21813,10 +21935,10 @@
    "kern": [
     "**U:** Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** lateraler Rand MT V",
-    "**I:** N. plantaris lateralis"
+    "**I:** N. plantaris lateralis",
+    "**Funktion:** DC: Angaben in der Literatur uneinheitlich. Leichte Rotation/Opposition des Os metatarsale V, stützt die Zuggurtung des Fußgewölbes. Abduktion + Flexion des kleinen Zehs wird auch genannt, schließt sich laut DC aber durch den Ansatz eigentlich aus"
    ],
    "mehr": [
-    "**Funktion:** zieht MT V nach plantar und medial",
     "**Gruppe:** Kurze Fußmuskeln, Kleinzehenloge"
    ],
    "listen": [
@@ -21848,7 +21970,8 @@
    ],
    "mehr": [
     "**M. gastrocnemius, A:** über Achillessehne an Tuber calcanei",
-    "**M. soleus, A:** über Achillessehne an Tuber calcanei"
+    "**M. soleus, A:** über Achillessehne an Tuber calcanei",
+    "**Klinik:** Achillessehnenruptur: Meist Vorschädigung durch Überlastung/Degeneration plus akute Überbelastung („Weekend Warrior“, Männer 30–50); reißt meist 2–6 cm oberhalb des Ansatzes (schlechteste Durchblutung); peitschenknallartiges Geräusch, bei aktiver Plantarflexion deutlich eingeschränkt, bei passiver Streckung stärkere Dorsalflexion; Kraft wird im Einbeinzehenstand getestet. Risikofaktoren u. a. Glukokortikoidinjektionen, Fluorchinolone, Diabetes"
    ],
    "listen": [
     {
@@ -21880,7 +22003,8 @@
    ],
    "mehr": [
     "**M. gastrocnemius, A:** über Achillessehne an Tuber calcanei",
-    "**M. soleus, A:** über Achillessehne an Tuber calcanei"
+    "**M. soleus, A:** über Achillessehne an Tuber calcanei",
+    "**Klinik:** Achillessehnenruptur: Meist Vorschädigung durch Überlastung/Degeneration plus akute Überbelastung („Weekend Warrior“, Männer 30–50); reißt meist 2–6 cm oberhalb des Ansatzes (schlechteste Durchblutung); peitschenknallartiges Geräusch, bei aktiver Plantarflexion deutlich eingeschränkt, bei passiver Streckung stärkere Dorsalflexion; Kraft wird im Einbeinzehenstand getestet. Risikofaktoren u. a. Glukokortikoidinjektionen, Fluorchinolone, Diabetes"
    ],
    "listen": [
     {
@@ -21974,10 +22098,10 @@
    "kern": [
     "**U:** Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6",
     "**A:** laterales Drittel Clavicula",
-    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv)"
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv)",
+    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite"
    ],
    "mehr": [
-    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22009,10 +22133,10 @@
    "kern": [
     "**U:** Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6",
     "**A:** laterales Drittel Clavicula",
-    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv)"
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv)",
+    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite"
    ],
    "mehr": [
-    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22044,10 +22168,10 @@
    "kern": [
     "**U:** Dornfortsätze C7–Th3",
     "**A:** Acromion",
-    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4"
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4",
+    "**Funktion:** zieht die Scapula zur Wirbelsäule (Retraktion)"
    ],
    "mehr": [
-    "**Funktion:** zieht die Scapula zur Wirbelsäule (Retraktion)",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22079,10 +22203,10 @@
    "kern": [
     "**U:** Dornfortsätze C7–Th3",
     "**A:** Acromion",
-    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4"
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4",
+    "**Funktion:** zieht die Scapula zur Wirbelsäule (Retraktion)"
    ],
    "mehr": [
-    "**Funktion:** zieht die Scapula zur Wirbelsäule (Retraktion)",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22114,10 +22238,10 @@
    "kern": [
     "**U:** Dornfortsätze Th4–Th12",
     "**A:** Spina scapulae",
-    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4"
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4",
+    "**Funktion:** senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale)"
    ],
    "mehr": [
-    "**Funktion:** senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale)",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22149,10 +22273,10 @@
    "kern": [
     "**U:** Dornfortsätze Th4–Th12",
     "**A:** Spina scapulae",
-    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4"
+    "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4",
+    "**Funktion:** senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale)"
    ],
    "mehr": [
-    "**Funktion:** senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale)",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22184,10 +22308,10 @@
    "kern": [
     "**U:** Dornfortsätze Th1–Th4, Lig. supraspinale",
     "**A:** Margo medialis scapulae (unterhalb der Spina scapulae)",
-    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)"
+    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)",
+    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial"
    ],
    "mehr": [
-    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22217,10 +22341,10 @@
    "kern": [
     "**U:** Dornfortsätze Th1–Th4, Lig. supraspinale",
     "**A:** Margo medialis scapulae (unterhalb der Spina scapulae)",
-    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)"
+    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)",
+    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial"
    ],
    "mehr": [
-    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22250,10 +22374,10 @@
    "kern": [
     "**U:** Dornfortsätze C6–C7, Lig. nuchae",
     "**A:** Margo medialis scapulae (in Höhe der Spina scapulae)",
-    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)"
+    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)",
+    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial"
    ],
    "mehr": [
-    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22283,10 +22407,10 @@
    "kern": [
     "**U:** Dornfortsätze C6–C7, Lig. nuchae",
     "**A:** Margo medialis scapulae (in Höhe der Spina scapulae)",
-    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)"
+    "**I:** N. dorsalis scapulae (C5, mit C4 und teils C6)",
+    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial"
    ],
    "mehr": [
-    "**Funktion:** fixiert die Scapula am Rumpf, zieht sie nach kranial-medial",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22316,10 +22440,10 @@
    "kern": [
     "**U:** Procc. transversi C1–C2, Tubercula posteriora C3–C4",
     "**A:** Angulus superior und Margo medialis scapulae (oberhalb der Spina scapulae)",
-    "**I:** N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5)"
+    "**I:** N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5)",
+    "**Funktion:** hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite"
    ],
    "mehr": [
-    "**Funktion:** hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22349,10 +22473,10 @@
    "kern": [
     "**U:** Procc. transversi C1–C2, Tubercula posteriora C3–C4",
     "**A:** Angulus superior und Margo medialis scapulae (oberhalb der Spina scapulae)",
-    "**I:** N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5)"
+    "**I:** N. dorsalis scapulae; Äste Plexus cervicalis (C3–C5)",
+    "**Funktion:** hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite"
    ],
    "mehr": [
-    "**Funktion:** hebt die Scapula nach kraniomedial, dreht den Angulus inferior nach medial; bei fixierter Scapula Neigung und Drehung des Halses zur selben Seite",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22382,10 +22506,10 @@
    "kern": [
     "**U:** Rippen 1–9: Pars superior 1.–2., Pars intermedia 2.–3., Pars inferior 4.–9. Rippe",
     "**A:** Pars superior: Angulus superior scapulae; Pars intermedia: Margo medialis; Pars inferior: Margo medialis und Angulus inferior",
-    "**I:** N. thoracicus longus (C5–C7)"
+    "**I:** N. thoracicus longus (C5–C7)",
+    "**Funktion:** fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen"
    ],
    "mehr": [
-    "**Funktion:** fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22415,10 +22539,10 @@
    "kern": [
     "**U:** Rippen 1–9: Pars superior 1.–2., Pars intermedia 2.–3., Pars inferior 4.–9. Rippe",
     "**A:** Pars superior: Angulus superior scapulae; Pars intermedia: Margo medialis; Pars inferior: Margo medialis und Angulus inferior",
-    "**I:** N. thoracicus longus (C5–C7)"
+    "**I:** N. thoracicus longus (C5–C7)",
+    "**Funktion:** fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen"
    ],
    "mehr": [
-    "**Funktion:** fixiert die Scapula am Thorax, zieht sie nach ventral, dreht sie (Anteversion und Elevation des Arms); Atemhilfsmuskel bei aufgestützten Armen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22448,10 +22572,10 @@
    "kern": [
     "**U:** 3.–5. Rippe",
     "**A:** Proc. coracoideus (medialer Rand, kraniale Fläche)",
-    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"
+    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)",
+    "**Funktion:** zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen"
    ],
    "mehr": [
-    "**Funktion:** zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22481,10 +22605,10 @@
    "kern": [
     "**U:** 3.–5. Rippe",
     "**A:** Proc. coracoideus (medialer Rand, kraniale Fläche)",
-    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"
+    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)",
+    "**Funktion:** zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen"
    ],
    "mehr": [
-    "**Funktion:** zieht die Scapula nach kaudal-medial-ventral; Atemhilfsmuskel bei fixierten Armen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22514,10 +22638,10 @@
    "kern": [
     "**U:** 1. Rippe und 1. Rippenknorpel",
     "**A:** Unterseite Clavicula (mittleres und laterales Drittel), zwischen Lig. costoclaviculare und Lig. conoideum",
-    "**I:** N. subclavius (C5, C6)"
+    "**I:** N. subclavius (C5, C6)",
+    "**Funktion:** zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen"
    ],
    "mehr": [
-    "**Funktion:** zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22547,10 +22671,10 @@
    "kern": [
     "**U:** 1. Rippe und 1. Rippenknorpel",
     "**A:** Unterseite Clavicula (mittleres und laterales Drittel), zwischen Lig. costoclaviculare und Lig. conoideum",
-    "**I:** N. subclavius (C5, C6)"
+    "**I:** N. subclavius (C5, C6)",
+    "**Funktion:** zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen"
    ],
    "mehr": [
-    "**Funktion:** zieht das laterale Ende der Clavicula nach kaudal, fixiert sie an der 1. Rippe; hält mit Pectoralis minor die V. subclavia offen",
     "**Gruppe:** Schultergürtelmuskeln"
    ],
    "listen": [
@@ -22580,10 +22704,10 @@
    "kern": [
     "**U:** laterales Drittel Clavicula",
     "**A:** Tuberositas deltoidea",
-    "**I:** N. axillaris (C5–C6)"
+    "**I:** N. axillaris (C5–C6)",
+    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°"
    ],
    "mehr": [
-    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -22615,10 +22739,10 @@
    "kern": [
     "**U:** laterales Drittel Clavicula",
     "**A:** Tuberositas deltoidea",
-    "**I:** N. axillaris (C5–C6)"
+    "**I:** N. axillaris (C5–C6)",
+    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°"
    ],
    "mehr": [
-    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -22650,10 +22774,10 @@
    "kern": [
     "**U:** Acromion",
     "**A:** Tuberositas deltoidea",
-    "**I:** N. axillaris (C5–C6)"
+    "**I:** N. axillaris (C5–C6)",
+    "**Funktion:** Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -22685,10 +22809,10 @@
    "kern": [
     "**U:** Acromion",
     "**A:** Tuberositas deltoidea",
-    "**I:** N. axillaris (C5–C6)"
+    "**I:** N. axillaris (C5–C6)",
+    "**Funktion:** Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -22720,10 +22844,10 @@
    "kern": [
     "**U:** Spina scapulae",
     "**A:** Tuberositas deltoidea",
-    "**I:** N. axillaris (C5–C6)"
+    "**I:** N. axillaris (C5–C6)",
+    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°"
    ],
    "mehr": [
-    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -22755,10 +22879,10 @@
    "kern": [
     "**U:** Spina scapulae",
     "**A:** Tuberositas deltoidea",
-    "**I:** N. axillaris (C5–C6)"
+    "**I:** N. axillaris (C5–C6)",
+    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°"
    ],
    "mehr": [
-    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -22790,11 +22914,12 @@
    "kern": [
     "**U:** Fossa supraspinata, Spina scapulae, Fascia supraspinata",
     "**A:** Tuberculum majus (ventrale Seite), meist auch Tuberculum minus; Gelenkkapsel",
-    "**I:** N. suprascapularis (C4–C6)"
+    "**I:** N. suprascapularis (C4–C6)",
+    "**Funktion:** Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel",
-    "**Gruppe:** Schultergelenkmuskeln"
+    "**Gruppe:** Schultergelenkmuskeln",
+    "**Klinik:** Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei Abduktion und Elevation; verlaufen auch asymptomatisch"
    ],
    "listen": [
     {
@@ -22823,11 +22948,12 @@
    "kern": [
     "**U:** Fossa supraspinata, Spina scapulae, Fascia supraspinata",
     "**A:** Tuberculum majus (ventrale Seite), meist auch Tuberculum minus; Gelenkkapsel",
-    "**I:** N. suprascapularis (C4–C6)"
+    "**I:** N. suprascapularis (C4–C6)",
+    "**Funktion:** Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel",
-    "**Gruppe:** Schultergelenkmuskeln"
+    "**Gruppe:** Schultergelenkmuskeln",
+    "**Klinik:** Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei Abduktion und Elevation; verlaufen auch asymptomatisch"
    ],
    "listen": [
     {
@@ -22856,11 +22982,12 @@
    "kern": [
     "**U:** Fossa infraspinata",
     "**A:** Tuberculum majus",
-    "**I:** N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich"
+    "**I:** N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich",
+    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion"
    ],
    "mehr": [
-    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion",
-    "**Gruppe:** Schultergelenkmuskeln"
+    "**Gruppe:** Schultergelenkmuskeln",
+    "**Klinik:** Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei Abduktion und Elevation; verlaufen auch asymptomatisch"
    ],
    "listen": [
     {
@@ -22890,11 +23017,12 @@
    "kern": [
     "**U:** Fossa infraspinata",
     "**A:** Tuberculum majus",
-    "**I:** N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich"
+    "**I:** N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich",
+    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion"
    ],
    "mehr": [
-    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion",
-    "**Gruppe:** Schultergelenkmuskeln"
+    "**Gruppe:** Schultergelenkmuskeln",
+    "**Klinik:** Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei Abduktion und Elevation; verlaufen auch asymptomatisch"
    ],
    "listen": [
     {
@@ -22924,11 +23052,12 @@
    "kern": [
     "**U:** Margo lateralis scapulae",
     "**A:** Tuberculum majus (untere Facette)",
-    "**I:** N. axillaris (C5–C6, gelegentlich C4)"
+    "**I:** N. axillaris (C5–C6, gelegentlich C4)",
+    "**Funktion:** Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal"
    ],
    "mehr": [
-    "**Funktion:** Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal",
-    "**Gruppe:** Schultergelenkmuskeln"
+    "**Gruppe:** Schultergelenkmuskeln",
+    "**Klinik:** Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei Abduktion und Elevation; verlaufen auch asymptomatisch"
    ],
    "listen": [
     {
@@ -22957,11 +23086,12 @@
    "kern": [
     "**U:** Margo lateralis scapulae",
     "**A:** Tuberculum majus (untere Facette)",
-    "**I:** N. axillaris (C5–C6, gelegentlich C4)"
+    "**I:** N. axillaris (C5–C6, gelegentlich C4)",
+    "**Funktion:** Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal"
    ],
    "mehr": [
-    "**Funktion:** Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal",
-    "**Gruppe:** Schultergelenkmuskeln"
+    "**Gruppe:** Schultergelenkmuskeln",
+    "**Klinik:** Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei Abduktion und Elevation; verlaufen auch asymptomatisch"
    ],
    "listen": [
     {
@@ -22990,11 +23120,12 @@
    "kern": [
     "**U:** Fossa subscapularis",
     "**A:** Tuberculum minus",
-    "**I:** Nn. subscapulares (C5–C7)"
+    "**I:** Nn. subscapulares (C5–C7)",
+    "**Funktion:** wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel"
    ],
    "mehr": [
-    "**Funktion:** wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel",
-    "**Gruppe:** Schultergelenkmuskeln"
+    "**Gruppe:** Schultergelenkmuskeln",
+    "**Klinik:** Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei Abduktion und Elevation; verlaufen auch asymptomatisch"
    ],
    "listen": [
     {
@@ -23023,11 +23154,12 @@
    "kern": [
     "**U:** Fossa subscapularis",
     "**A:** Tuberculum minus",
-    "**I:** Nn. subscapulares (C5–C7)"
+    "**I:** Nn. subscapulares (C5–C7)",
+    "**Funktion:** wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel"
    ],
    "mehr": [
-    "**Funktion:** wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel",
-    "**Gruppe:** Schultergelenkmuskeln"
+    "**Gruppe:** Schultergelenkmuskeln",
+    "**Klinik:** Rotatorenmanschettenruptur: Meist chronisch-degenerativ ohne Trauma, im Alter oft nach Sturz; Schmerz, Bewegungseinschränkung vor allem bei Abduktion und Elevation; verlaufen auch asymptomatisch"
    ],
    "listen": [
     {
@@ -23056,10 +23188,10 @@
    "kern": [
     "**U:** Angulus inferior scapulae",
     "**A:** Crista tuberculi minoris",
-    "**I:** N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)"
+    "**I:** N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)",
+    "**Funktion:** Innenrotation, Adduktion, Retroversion (Schürzengriff)"
    ],
    "mehr": [
-    "**Funktion:** Innenrotation, Adduktion, Retroversion (Schürzengriff)",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -23090,10 +23222,10 @@
    "kern": [
     "**U:** Angulus inferior scapulae",
     "**A:** Crista tuberculi minoris",
-    "**I:** N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)"
+    "**I:** N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)",
+    "**Funktion:** Innenrotation, Adduktion, Retroversion (Schürzengriff)"
    ],
    "mehr": [
-    "**Funktion:** Innenrotation, Adduktion, Retroversion (Schürzengriff)",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -23124,10 +23256,10 @@
    "kern": [
     "**U:** Dornfortsätze Th7–Th12 und L1–L5, Os sacrum, Fascia thoracolumbalis (mit Lig. supraspinale), 9.–12. Rippe, Crista iliaca; inkonstant Angulus inferior scapulae",
     "**A:** Crista tuberculi minoris und Sulcus intertubercularis (zwischen den Ansätzen von Teres major und Pectoralis major)",
-    "**I:** N. thoracodorsalis (C6–C8)"
+    "**I:** N. thoracodorsalis (C6–C8)",
+    "**Funktion:** Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten"
    ],
    "mehr": [
-    "**Funktion:** Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -23157,10 +23289,10 @@
    "kern": [
     "**U:** Dornfortsätze Th7–Th12 und L1–L5, Os sacrum, Fascia thoracolumbalis (mit Lig. supraspinale), 9.–12. Rippe, Crista iliaca; inkonstant Angulus inferior scapulae",
     "**A:** Crista tuberculi minoris und Sulcus intertubercularis (zwischen den Ansätzen von Teres major und Pectoralis major)",
-    "**I:** N. thoracodorsalis (C6–C8)"
+    "**I:** N. thoracodorsalis (C6–C8)",
+    "**Funktion:** Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten"
    ],
    "mehr": [
-    "**Funktion:** Adduktion, Innenrotation, unterstützt Retroversion; zieht bei fixiertem Arm den Rumpf heran (Klettern); Hilfsmuskel beim Husten",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -23190,10 +23322,10 @@
    "kern": [
     "**U:** Pars clavicularis: mediale Hälfte Clavicula; Pars sternocostalis: Sternum (Manubrium, Corpus) und Rippenknorpel 2–6 (7); Pars abdominalis: vorderes Blatt der Rektusscheide",
     "**A:** Crista tuberculi majoris",
-    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"
+    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)",
+    "**Funktion:** Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel"
    ],
    "mehr": [
-    "**Funktion:** Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -23223,10 +23355,10 @@
    "kern": [
     "**U:** Pars clavicularis: mediale Hälfte Clavicula; Pars sternocostalis: Sternum (Manubrium, Corpus) und Rippenknorpel 2–6 (7); Pars abdominalis: vorderes Blatt der Rektusscheide",
     "**A:** Crista tuberculi majoris",
-    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)"
+    "**I:** Nn. pectorales medialis (C8–Th1) und lateralis (C5–C7)",
+    "**Funktion:** Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel"
    ],
    "mehr": [
-    "**Funktion:** Anteversion, Adduktion, Innenrotation; bei fixierten Armen Atemhilfsmuskel",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -23256,10 +23388,10 @@
    "kern": [
     "**U:** Proc. coracoideus",
     "**A:** Facies anterior medialis des Humerusschafts (distal der Crista tuberculi minoris)",
-    "**I:** N. musculocutaneus (C5–C7)"
+    "**I:** N. musculocutaneus (C5–C7)",
+    "**Funktion:** Innenrotation, Adduktion, Anteversion"
    ],
    "mehr": [
-    "**Funktion:** Innenrotation, Adduktion, Anteversion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -23289,10 +23421,10 @@
    "kern": [
     "**U:** Proc. coracoideus",
     "**A:** Facies anterior medialis des Humerusschafts (distal der Crista tuberculi minoris)",
-    "**I:** N. musculocutaneus (C5–C7)"
+    "**I:** N. musculocutaneus (C5–C7)",
+    "**Funktion:** Innenrotation, Adduktion, Anteversion"
    ],
    "mehr": [
-    "**Funktion:** Innenrotation, Adduktion, Anteversion",
     "**Gruppe:** Schultergelenkmuskeln"
    ],
    "listen": [
@@ -23322,10 +23454,10 @@
    "kern": [
     "**U:** Tuberculum supraglenoidale (Sehne durch den Sulcus intertubercularis)",
     "**A:** Tuberositas radii (proximal, Apex); Aponeurosis musculi bicipitis in die Unterarmfaszie",
-    "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+    "**I:** N. musculocutaneus (C5–C6, bzw. C7)",
+    "**Funktion:** stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion"
    ],
    "mehr": [
-    "**Funktion:** stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23357,10 +23489,10 @@
    "kern": [
     "**U:** Tuberculum supraglenoidale (Sehne durch den Sulcus intertubercularis)",
     "**A:** Tuberositas radii (proximal, Apex); Aponeurosis musculi bicipitis in die Unterarmfaszie",
-    "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+    "**I:** N. musculocutaneus (C5–C6, bzw. C7)",
+    "**Funktion:** stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion"
    ],
    "mehr": [
-    "**Funktion:** stärkster Supinator, Flexion im Ellenbogen; im Schultergelenk geringe Abduktion und Innenrotation, Anteversion",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23392,10 +23524,10 @@
    "kern": [
     "**U:** Proc. coracoideus",
     "**A:** Tuberositas radii (distaler Teil); Aponeurosis musculi bicipitis in die Unterarmfaszie",
-    "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+    "**I:** N. musculocutaneus (C5–C6, bzw. C7)",
+    "**Funktion:** Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion"
    ],
    "mehr": [
-    "**Funktion:** Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23427,10 +23559,10 @@
    "kern": [
     "**U:** Proc. coracoideus",
     "**A:** Tuberositas radii (distaler Teil); Aponeurosis musculi bicipitis in die Unterarmfaszie",
-    "**I:** N. musculocutaneus (C5–C6, bzw. C7)"
+    "**I:** N. musculocutaneus (C5–C6, bzw. C7)",
+    "**Funktion:** Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion"
    ],
    "mehr": [
-    "**Funktion:** Supination, Flexion im Ellenbogen; im Schultergelenk geringe Adduktion, Anteversion",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23462,10 +23594,10 @@
    "kern": [
     "**U:** distale Hälfte der Facies anterior und des Margo anterior humeri, Septa intermuscularia brachii (mediale und laterale)",
     "**A:** Tuberositas ulnae und Proc. coronoideus",
-    "**I:** N. musculocutaneus (C5–C6, ggf. C7); kleiner Teil N. radialis (wohl Propriozeption)"
+    "**I:** N. musculocutaneus (C5–C6, ggf. C7); kleiner Teil N. radialis (wohl Propriozeption)",
+    "**Funktion:** stärkster Beuger im Ellenbogen, in Pronation und Supination"
    ],
    "mehr": [
-    "**Funktion:** stärkster Beuger im Ellenbogen, in Pronation und Supination",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23496,10 +23628,10 @@
    "kern": [
     "**U:** distale Hälfte der Facies anterior und des Margo anterior humeri, Septa intermuscularia brachii (mediale und laterale)",
     "**A:** Tuberositas ulnae und Proc. coronoideus",
-    "**I:** N. musculocutaneus (C5–C6, ggf. C7); kleiner Teil N. radialis (wohl Propriozeption)"
+    "**I:** N. musculocutaneus (C5–C6, ggf. C7); kleiner Teil N. radialis (wohl Propriozeption)",
+    "**Funktion:** stärkster Beuger im Ellenbogen, in Pronation und Supination"
    ],
    "mehr": [
-    "**Funktion:** stärkster Beuger im Ellenbogen, in Pronation und Supination",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23530,10 +23662,10 @@
    "kern": [
     "**U:** Tuberculum infraglenoidale",
     "**A:** Olecranon",
-    "**I:** N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris"
+    "**I:** N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris",
+    "**Funktion:** Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk"
    ],
    "mehr": [
-    "**Funktion:** Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23566,10 +23698,10 @@
    "kern": [
     "**U:** Tuberculum infraglenoidale",
     "**A:** Olecranon",
-    "**I:** N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris"
+    "**I:** N. radialis (C6–C8); der lange Kopf häufig auch von einem Ast des N. axillaris",
+    "**Funktion:** Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk"
    ],
    "mehr": [
-    "**Funktion:** Extension im Ellenbogen; Retroversion und schwache Adduktion im Schultergelenk",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23602,10 +23734,10 @@
    "kern": [
     "**U:** Facies posterior und Margo lateralis humeri, lateral und proximal des Sulcus nervi radialis; Septum intermusculare laterale",
     "**A:** Olecranon",
-    "**I:** N. radialis (C6–C8)"
+    "**I:** N. radialis (C6–C8)",
+    "**Funktion:** Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand"
    ],
    "mehr": [
-    "**Funktion:** Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23637,10 +23769,10 @@
    "kern": [
     "**U:** Facies posterior und Margo lateralis humeri, lateral und proximal des Sulcus nervi radialis; Septum intermusculare laterale",
     "**A:** Olecranon",
-    "**I:** N. radialis (C6–C8)"
+    "**I:** N. radialis (C6–C8)",
+    "**Funktion:** Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand"
    ],
    "mehr": [
-    "**Funktion:** Extension im Ellenbogen; fixiert das Gelenk bei Feinbewegungen der Hand",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23672,10 +23804,10 @@
    "kern": [
     "**U:** Facies posterior und Margo medialis humeri, medial und distal des Sulcus nervi radialis; Septum intermusculare mediale",
     "**A:** Olecranon",
-    "**I:** N. radialis (C6–C8)"
+    "**I:** N. radialis (C6–C8)",
+    "**Funktion:** Extension im Ellenbogen"
    ],
    "mehr": [
-    "**Funktion:** Extension im Ellenbogen",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23707,10 +23839,10 @@
    "kern": [
     "**U:** Facies posterior und Margo medialis humeri, medial und distal des Sulcus nervi radialis; Septum intermusculare mediale",
     "**A:** Olecranon",
-    "**I:** N. radialis (C6–C8)"
+    "**I:** N. radialis (C6–C8)",
+    "**Funktion:** Extension im Ellenbogen"
    ],
    "mehr": [
-    "**Funktion:** Extension im Ellenbogen",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23742,10 +23874,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri; teils Gelenkkapsel",
     "**A:** laterale Seite des Olecranon, proximales Viertel der Hinterfläche der Ulna",
-    "**I:** N. radialis (C7–C8)"
+    "**I:** N. radialis (C7–C8)",
+    "**Funktion:** schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation"
    ],
    "mehr": [
-    "**Funktion:** schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23775,10 +23907,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri; teils Gelenkkapsel",
     "**A:** laterale Seite des Olecranon, proximales Viertel der Hinterfläche der Ulna",
-    "**I:** N. radialis (C7–C8)"
+    "**I:** N. radialis (C7–C8)",
+    "**Funktion:** schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation"
    ],
    "mehr": [
-    "**Funktion:** schwacher Strecker im Ellenbogen, spannt die Kapsel; führt die Ulna bei der Pronation",
     "**Gruppe:** Oberarmmuskeln"
    ],
    "listen": [
@@ -23808,10 +23940,10 @@
    "kern": [
     "**U:** Caput humerale: Epicondylus medialis humeri (gemeinsame Flexorensehne), Fascia antebrachii; Caput ulnare: Proc. coronoideus ulnae",
     "**A:** Mitte der Außenseite des Radius (mittleres Drittel, Facies lateralis; Tuberositas pronatoria)",
-    "**I:** N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel)"
+    "**I:** N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel)",
+    "**Funktion:** Pronation; Flexion im Ellenbogen (nachrangig)"
    ],
    "mehr": [
-    "**Funktion:** Pronation; Flexion im Ellenbogen (nachrangig)",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -23841,10 +23973,10 @@
    "kern": [
     "**U:** Caput humerale: Epicondylus medialis humeri (gemeinsame Flexorensehne), Fascia antebrachii; Caput ulnare: Proc. coronoideus ulnae",
     "**A:** Mitte der Außenseite des Radius (mittleres Drittel, Facies lateralis; Tuberositas pronatoria)",
-    "**I:** N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel)"
+    "**I:** N. medianus (C6–C7); läuft zwischen beiden Köpfen hindurch (Leitmuskel)",
+    "**Funktion:** Pronation; Flexion im Ellenbogen (nachrangig)"
    ],
    "mehr": [
-    "**Funktion:** Pronation; Flexion im Ellenbogen (nachrangig)",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -23874,10 +24006,10 @@
    "kern": [
     "**U:** Epicondylus medialis humeri, Fascia antebrachii",
     "**A:** Basis Os metacarpale II und (kleinerer Teil) III; Sehne in der Furche des Os trapezium",
-    "**I:** N. medianus (C5–C7)"
+    "**I:** N. medianus (C5–C7)",
+    "**Funktion:** Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend)"
    ],
    "mehr": [
-    "**Funktion:** Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend)",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -23907,10 +24039,10 @@
    "kern": [
     "**U:** Epicondylus medialis humeri, Fascia antebrachii",
     "**A:** Basis Os metacarpale II und (kleinerer Teil) III; Sehne in der Furche des Os trapezium",
-    "**I:** N. medianus (C5–C7)"
+    "**I:** N. medianus (C5–C7)",
+    "**Funktion:** Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend)"
    ],
    "mehr": [
-    "**Funktion:** Palmarflexion im Handgelenk, Radialabduktion; bei gestrecktem Ellenbogen Pronation (unterstützend)",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -23940,10 +24072,10 @@
    "kern": [
     "**U:** Epicondylus medialis humeri, Fascia antebrachii",
     "**A:** Retinaculum flexorum (Lig. carpi transversum) und Palmaraponeurose",
-    "**I:** N. medianus (C7–C8)"
+    "**I:** N. medianus (C7–C8)",
+    "**Funktion:** Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle"
    ],
    "mehr": [
-    "**Funktion:** Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -23973,10 +24105,10 @@
    "kern": [
     "**U:** Epicondylus medialis humeri, Fascia antebrachii",
     "**A:** Retinaculum flexorum (Lig. carpi transversum) und Palmaraponeurose",
-    "**I:** N. medianus (C7–C8)"
+    "**I:** N. medianus (C7–C8)",
+    "**Funktion:** Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle"
    ],
    "mehr": [
-    "**Funktion:** Palmarflexion im Handgelenk, spannt die Palmaraponeurose; fehlt in etwa 20 % der Fälle",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24006,10 +24138,10 @@
    "kern": [
     "**U:** Caput humerale: Epicondylus medialis humeri, Fascia antebrachii; Caput ulnare: Olecranon (medial) und obere 2/3 des Hinterrands der Ulna",
     "**A:** Os pisiforme, über Bandzüge Os hamatum und Os metacarpale V",
-    "**I:** N. ulnaris (C7–Th1)"
+    "**I:** N. ulnaris (C7–Th1)",
+    "**Funktion:** Palmarflexion im Handgelenk, Ulnarabduktion"
    ],
    "mehr": [
-    "**Funktion:** Palmarflexion im Handgelenk, Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24039,10 +24171,10 @@
    "kern": [
     "**U:** Caput humerale: Epicondylus medialis humeri, Fascia antebrachii; Caput ulnare: Olecranon (medial) und obere 2/3 des Hinterrands der Ulna",
     "**A:** Os pisiforme, über Bandzüge Os hamatum und Os metacarpale V",
-    "**I:** N. ulnaris (C7–Th1)"
+    "**I:** N. ulnaris (C7–Th1)",
+    "**Funktion:** Palmarflexion im Handgelenk, Ulnarabduktion"
    ],
    "mehr": [
-    "**Funktion:** Palmarflexion im Handgelenk, Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24072,10 +24204,10 @@
    "kern": [
     "**U:** Caput humeroulnare: Epicondylus medialis humeri, Proc. coronoideus ulnae, Fascia antebrachii; Caput radiale: Vorderfläche des Radius",
     "**A:** vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Mittelphalangen der Finger II–V",
-    "**I:** N. medianus (C7–Th1)"
+    "**I:** N. medianus (C7–Th1)",
+    "**Funktion:** Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V"
    ],
    "mehr": [
-    "**Funktion:** Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24105,10 +24237,10 @@
    "kern": [
     "**U:** Caput humeroulnare: Epicondylus medialis humeri, Proc. coronoideus ulnae, Fascia antebrachii; Caput radiale: Vorderfläche des Radius",
     "**A:** vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Mittelphalangen der Finger II–V",
-    "**I:** N. medianus (C7–Th1)"
+    "**I:** N. medianus (C7–Th1)",
+    "**Funktion:** Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V"
    ],
    "mehr": [
-    "**Funktion:** Beugung im Handgelenk und in den Gelenken bis zum Mittelglied der Finger II–V",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24138,10 +24270,10 @@
    "kern": [
     "**U:** Facies anterior der Ulna, Membrana interossea antebrachii (Palmarseite)",
     "**A:** vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Endphalangen der Finger II–V",
-    "**I:** N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V (C7–Th1)"
+    "**I:** N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V (C7–Th1)",
+    "**Funktion:** Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales"
    ],
    "mehr": [
-    "**Funktion:** Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24172,10 +24304,10 @@
    "kern": [
     "**U:** Facies anterior der Ulna, Membrana interossea antebrachii (Palmarseite)",
     "**A:** vier Sehnen (durch den Karpaltunnel, Chiasma tendineum) an der Basis der Endphalangen der Finger II–V",
-    "**I:** N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V (C7–Th1)"
+    "**I:** N. interosseus anterior (aus N. medianus) für Finger II und III; N. ulnaris für Finger IV und V (C7–Th1)",
+    "**Funktion:** Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales"
    ],
    "mehr": [
-    "**Funktion:** Beugung der Grund-, Mittel- und Endgelenke der Finger II–V, Beugung im Handgelenk; Ursprung der Mm. lumbricales",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24206,10 +24338,10 @@
    "kern": [
     "**U:** Facies anterior des Radius, Membrana interossea antebrachii (Palmarseite)",
     "**A:** Endphalanx des Daumens",
-    "**I:** N. medianus bzw. N. interosseus anterior (C6–C8)"
+    "**I:** N. medianus bzw. N. interosseus anterior (C6–C8)",
+    "**Funktion:** Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk"
    ],
    "mehr": [
-    "**Funktion:** Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24239,10 +24371,10 @@
    "kern": [
     "**U:** Facies anterior des Radius, Membrana interossea antebrachii (Palmarseite)",
     "**A:** Endphalanx des Daumens",
-    "**I:** N. medianus bzw. N. interosseus anterior (C6–C8)"
+    "**I:** N. medianus bzw. N. interosseus anterior (C6–C8)",
+    "**Funktion:** Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk"
    ],
    "mehr": [
-    "**Funktion:** Beugung des Daumens bis zum Endglied, unterstützt Beugung im Handgelenk",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24272,10 +24404,10 @@
    "kern": [
     "**U:** Margo anterior des distalen Viertels der Ulna",
     "**A:** Facies anterior des Radius (distales Viertel)",
-    "**I:** N. interosseus anterior (aus N. medianus) (C6–Th1)"
+    "**I:** N. interosseus anterior (aus N. medianus) (C6–Th1)",
+    "**Funktion:** Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk"
    ],
    "mehr": [
-    "**Funktion:** Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24305,10 +24437,10 @@
    "kern": [
     "**U:** Margo anterior des distalen Viertels der Ulna",
     "**A:** Facies anterior des Radius (distales Viertel)",
-    "**I:** N. interosseus anterior (aus N. medianus) (C6–Th1)"
+    "**I:** N. interosseus anterior (aus N. medianus) (C6–Th1)",
+    "**Funktion:** Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk"
    ],
    "mehr": [
-    "**Funktion:** Pronation (Hauptarbeit der Hand), stabilisiert das distale Radioulnargelenk",
     "**Gruppe:** Unterarmmuskeln (Flexoren)"
    ],
    "listen": [
@@ -24338,10 +24470,10 @@
    "kern": [
     "**U:** obere 2/3 der Crista supracondylaris lateralis (Margo lateralis humeri), Septum intermusculare brachii laterale",
     "**A:** Proc. styloideus radii",
-    "**I:** N. radialis (C5–C6)"
+    "**I:** N. radialis (C5–C6)",
+    "**Funktion:** Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination"
    ],
    "mehr": [
-    "**Funktion:** Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24371,10 +24503,10 @@
    "kern": [
     "**U:** obere 2/3 der Crista supracondylaris lateralis (Margo lateralis humeri), Septum intermusculare brachii laterale",
     "**A:** Proc. styloideus radii",
-    "**I:** N. radialis (C5–C6)"
+    "**I:** N. radialis (C5–C6)",
+    "**Funktion:** Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination"
    ],
    "mehr": [
-    "**Funktion:** Flexion im Ellenbogen (stärkste in Semipronation); je nach Stellung Pronation oder Supination",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24404,10 +24536,10 @@
    "kern": [
     "**U:** Crista supracondylaris lateralis (unteres Drittel des Humerus), Septum intermusculare brachii laterale",
     "**A:** Basis Os metacarpale II (dorsal)",
-    "**I:** N. radialis (C6–C7)"
+    "**I:** N. radialis (C6–C7)",
+    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen"
    ],
    "mehr": [
-    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24437,10 +24569,10 @@
    "kern": [
     "**U:** Crista supracondylaris lateralis (unteres Drittel des Humerus), Septum intermusculare brachii laterale",
     "**A:** Basis Os metacarpale II (dorsal)",
-    "**I:** N. radialis (C6–C7)"
+    "**I:** N. radialis (C6–C7)",
+    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen"
    ],
    "mehr": [
-    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24470,10 +24602,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri",
     "**A:** Basis Os metacarpale III",
-    "**I:** N. radialis, Ramus profundus (C7–C8)"
+    "**I:** N. radialis, Ramus profundus (C7–C8)",
+    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen"
    ],
    "mehr": [
-    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24503,10 +24635,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri",
     "**A:** Basis Os metacarpale III",
-    "**I:** N. radialis, Ramus profundus (C7–C8)"
+    "**I:** N. radialis, Ramus profundus (C7–C8)",
+    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen"
    ],
    "mehr": [
-    "**Funktion:** Extension im Handgelenk, leichte Radialabduktion; Flexion im Ellenbogen",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24536,10 +24668,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri, Septen, Fascia antebrachii",
     "**A:** vier Sehnen (4. Sehnenfach) in die Dorsalaponeurose der Finger II–V, an Mittel- und Endphalangen",
-    "**I:** N. radialis, Ramus profundus (C6–C7)"
+    "**I:** N. radialis, Ramus profundus (C6–C7)",
+    "**Funktion:** Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion"
    ],
    "mehr": [
-    "**Funktion:** Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24569,10 +24701,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri, Septen, Fascia antebrachii",
     "**A:** vier Sehnen (4. Sehnenfach) in die Dorsalaponeurose der Finger II–V, an Mittel- und Endphalangen",
-    "**I:** N. radialis, Ramus profundus (C6–C7)"
+    "**I:** N. radialis, Ramus profundus (C6–C7)",
+    "**Funktion:** Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion"
    ],
    "mehr": [
-    "**Funktion:** Streckung der Finger II–V (Grund-, Mittel-, Endgelenke), Dorsalextension im Handgelenk, Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24602,10 +24734,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri (medial des Extensor digitorum), Septen",
     "**A:** Dorsalaponeurose des Fingers V, an Mittel- und Endphalanx",
-    "**I:** N. radialis, Ramus profundus (C6–C8)"
+    "**I:** N. radialis, Ramus profundus (C6–C8)",
+    "**Funktion:** Streckung des Fingers V; unterstützt Ulnarabduktion"
    ],
    "mehr": [
-    "**Funktion:** Streckung des Fingers V; unterstützt Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24635,10 +24767,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri (medial des Extensor digitorum), Septen",
     "**A:** Dorsalaponeurose des Fingers V, an Mittel- und Endphalanx",
-    "**I:** N. radialis, Ramus profundus (C6–C8)"
+    "**I:** N. radialis, Ramus profundus (C6–C8)",
+    "**Funktion:** Streckung des Fingers V; unterstützt Ulnarabduktion"
    ],
    "mehr": [
-    "**Funktion:** Streckung des Fingers V; unterstützt Ulnarabduktion",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24668,10 +24800,10 @@
    "kern": [
     "**U:** Caput humerale: Epicondylus lateralis humeri; Caput ulnare: dorsale Kante der Ulna; Fascia antebrachii",
     "**A:** Basis Os metacarpale V (Tuberculum)",
-    "**I:** N. radialis, Ramus profundus (C7–C8)"
+    "**I:** N. radialis, Ramus profundus (C7–C8)",
+    "**Funktion:** Ulnarabduktion, Extension im Handgelenk"
    ],
    "mehr": [
-    "**Funktion:** Ulnarabduktion, Extension im Handgelenk",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24701,10 +24833,10 @@
    "kern": [
     "**U:** Caput humerale: Epicondylus lateralis humeri; Caput ulnare: dorsale Kante der Ulna; Fascia antebrachii",
     "**A:** Basis Os metacarpale V (Tuberculum)",
-    "**I:** N. radialis, Ramus profundus (C7–C8)"
+    "**I:** N. radialis, Ramus profundus (C7–C8)",
+    "**Funktion:** Ulnarabduktion, Extension im Handgelenk"
    ],
    "mehr": [
-    "**Funktion:** Ulnarabduktion, Extension im Handgelenk",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24734,10 +24866,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri, Lig. collaterale radiale, Lig. anulare, Crista musculi supinatoris (Ulna)",
     "**A:** oberes Drittel des Radius (manschettenförmig bis zum Ansatz des Pronator teres)",
-    "**I:** N. radialis, Ramus profundus (C5–C6); durchbohrt den Muskel (Leitmuskel)"
+    "**I:** N. radialis, Ramus profundus (C5–C6); durchbohrt den Muskel (Leitmuskel)",
+    "**Funktion:** Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung)"
    ],
    "mehr": [
-    "**Funktion:** Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung)",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24767,10 +24899,10 @@
    "kern": [
     "**U:** Epicondylus lateralis humeri, Lig. collaterale radiale, Lig. anulare, Crista musculi supinatoris (Ulna)",
     "**A:** oberes Drittel des Radius (manschettenförmig bis zum Ansatz des Pronator teres)",
-    "**I:** N. radialis, Ramus profundus (C5–C6); durchbohrt den Muskel (Leitmuskel)"
+    "**I:** N. radialis, Ramus profundus (C5–C6); durchbohrt den Muskel (Leitmuskel)",
+    "**Funktion:** Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung)"
    ],
    "mehr": [
-    "**Funktion:** Supination des Unterarms (aus Pronation oder Neutral-Null-Stellung)",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24800,10 +24932,10 @@
    "kern": [
     "**U:** Facies posterior von Ulna und Radius, Membrana interossea antebrachii",
     "**A:** Basis Os metacarpale I und Os trapezium",
-    "**I:** N. radialis, Ramus profundus (C7–C8)"
+    "**I:** N. radialis, Ramus profundus (C7–C8)",
+    "**Funktion:** Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination"
    ],
    "mehr": [
-    "**Funktion:** Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24833,10 +24965,10 @@
    "kern": [
     "**U:** Facies posterior von Ulna und Radius, Membrana interossea antebrachii",
     "**A:** Basis Os metacarpale I und Os trapezium",
-    "**I:** N. radialis, Ramus profundus (C7–C8)"
+    "**I:** N. radialis, Ramus profundus (C7–C8)",
+    "**Funktion:** Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination"
    ],
    "mehr": [
-    "**Funktion:** Abduktion des Daumens, Radialabduktion der Hand; beteiligt an Supination",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24866,10 +24998,10 @@
    "kern": [
     "**U:** Facies posterior des Radius, Membrana interossea antebrachii",
     "**A:** proximale Phalanx des Daumens",
-    "**I:** N. radialis, Ramus profundus (C6–C8)"
+    "**I:** N. radialis, Ramus profundus (C6–C8)",
+    "**Funktion:** Extension und Abduktion der Grundphalanx des Daumens"
    ],
    "mehr": [
-    "**Funktion:** Extension und Abduktion der Grundphalanx des Daumens",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24899,10 +25031,10 @@
    "kern": [
     "**U:** Facies posterior des Radius, Membrana interossea antebrachii",
     "**A:** proximale Phalanx des Daumens",
-    "**I:** N. radialis, Ramus profundus (C6–C8)"
+    "**I:** N. radialis, Ramus profundus (C6–C8)",
+    "**Funktion:** Extension und Abduktion der Grundphalanx des Daumens"
    ],
    "mehr": [
-    "**Funktion:** Extension und Abduktion der Grundphalanx des Daumens",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24932,10 +25064,10 @@
    "kern": [
     "**U:** Facies posterior der Ulna, Membrana interossea antebrachii",
     "**A:** Phalanx distalis des Daumens (dorsal)",
-    "**I:** N. interosseus posterior aus dem Ramus profundus des N. radialis (C7–C8)"
+    "**I:** N. interosseus posterior aus dem Ramus profundus des N. radialis (C7–C8)",
+    "**Funktion:** kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk)"
    ],
    "mehr": [
-    "**Funktion:** kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk)",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24965,10 +25097,10 @@
    "kern": [
     "**U:** Facies posterior der Ulna, Membrana interossea antebrachii",
     "**A:** Phalanx distalis des Daumens (dorsal)",
-    "**I:** N. interosseus posterior aus dem Ramus profundus des N. radialis (C7–C8)"
+    "**I:** N. interosseus posterior aus dem Ramus profundus des N. radialis (C7–C8)",
+    "**Funktion:** kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk)"
    ],
    "mehr": [
-    "**Funktion:** kräftigster Daumenstrecker (Sattel-, Grund- und Endgelenk)",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -24998,10 +25130,10 @@
    "kern": [
     "**U:** Facies posterior der Ulna, Membrana interossea antebrachii",
     "**A:** Dorsalaponeurose des Zeigefingers (mit der Sehne des Extensor digitorum)",
-    "**I:** N. radialis, Ramus profundus (C7–C8)"
+    "**I:** N. radialis, Ramus profundus (C7–C8)",
+    "**Funktion:** Extension des Zeigefingers"
    ],
    "mehr": [
-    "**Funktion:** Extension des Zeigefingers",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -25031,10 +25163,10 @@
    "kern": [
     "**U:** Facies posterior der Ulna, Membrana interossea antebrachii",
     "**A:** Dorsalaponeurose des Zeigefingers (mit der Sehne des Extensor digitorum)",
-    "**I:** N. radialis, Ramus profundus (C7–C8)"
+    "**I:** N. radialis, Ramus profundus (C7–C8)",
+    "**Funktion:** Extension des Zeigefingers"
    ],
    "mehr": [
-    "**Funktion:** Extension des Zeigefingers",
     "**Gruppe:** Unterarmmuskeln (Extensoren)"
    ],
    "listen": [
@@ -25064,10 +25196,10 @@
    "kern": [
     "**U:** Os trapezium, Tuberculum ossis scaphoidei, Retinaculum flexorum",
     "**A:** über ein Sesambein an der lateralen Seite der Basis der Grundphalanx des Daumens",
-    "**I:** N. medianus"
+    "**I:** N. medianus",
+    "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
    "listen": [
@@ -25097,10 +25229,10 @@
    "kern": [
     "**U:** Os trapezium, Tuberculum ossis scaphoidei, Retinaculum flexorum",
     "**A:** über ein Sesambein an der lateralen Seite der Basis der Grundphalanx des Daumens",
-    "**I:** N. medianus"
+    "**I:** N. medianus",
+    "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
    "listen": [
@@ -25130,10 +25262,10 @@
    "kern": [
     "**U:** Caput superficiale: Retinaculum flexorum (distaler Rand), Os trapezium. Caput profundum: Os trapezium, Os trapezoideum",
     "**A:** über Sesambeine an der Basis der Grundphalanx des Daumens (superficiale: radial, profundum: ulnar)",
-    "**I:** Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris"
+    "**I:** Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris",
+    "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition"
    ],
    "mehr": [
-    "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
    "listen": [
@@ -25164,10 +25296,10 @@
    "kern": [
     "**U:** Caput superficiale: Retinaculum flexorum (distaler Rand), Os trapezium. Caput profundum: Os trapezium, Os trapezoideum",
     "**A:** über Sesambeine an der Basis der Grundphalanx des Daumens (superficiale: radial, profundum: ulnar)",
-    "**I:** Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris"
+    "**I:** Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris",
+    "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition"
    ],
    "mehr": [
-    "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
    "listen": [
@@ -25198,10 +25330,10 @@
    "kern": [
     "**U:** Tuberculum ossis trapezii (Os trapezium), Retinaculum flexorum",
     "**A:** laterale (radiale) Seite des Os metacarpi I",
-    "**I:** N. medianus"
+    "**I:** N. medianus",
+    "**Funktion:** Opposition des Daumens"
    ],
    "mehr": [
-    "**Funktion:** Opposition des Daumens",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
    "listen": [
@@ -25231,10 +25363,10 @@
    "kern": [
     "**U:** Tuberculum ossis trapezii (Os trapezium), Retinaculum flexorum",
     "**A:** laterale (radiale) Seite des Os metacarpi I",
-    "**I:** N. medianus"
+    "**I:** N. medianus",
+    "**Funktion:** Opposition des Daumens"
    ],
    "mehr": [
-    "**Funktion:** Opposition des Daumens",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
    "listen": [
@@ -25264,10 +25396,10 @@
    "kern": [
     "**U:** Caput obliquum: Os capitatum, Basis Os metacarpi II und III, Bänder der Handwurzel. Caput transversum: Corpus Os metacarpi III",
     "**A:** über ein Sesambein an der Basis der Grundphalanx des Daumens",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition"
    ],
    "mehr": [
-    "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
    "listen": [
@@ -25297,10 +25429,10 @@
    "kern": [
     "**U:** Caput obliquum: Os capitatum, Basis Os metacarpi II und III, Bänder der Handwurzel. Caput transversum: Corpus Os metacarpi III",
     "**A:** über ein Sesambein an der Basis der Grundphalanx des Daumens",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition"
    ],
    "mehr": [
-    "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition",
     "**Gruppe:** Handmuskeln, Thenar"
    ],
    "listen": [
@@ -25330,10 +25462,10 @@
    "kern": [
     "**U:** Os pisiforme, Sehne des M. flexor carpi ulnaris, Retinaculum flexorum",
     "**A:** ulnare Seite der Grundphalanx des kleinen Fingers, Dorsalaponeurose",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Abduktion des Kleinfingers"
    ],
    "mehr": [
-    "**Funktion:** Abduktion des Kleinfingers",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
    "listen": [
@@ -25363,10 +25495,10 @@
    "kern": [
     "**U:** Os pisiforme, Sehne des M. flexor carpi ulnaris, Retinaculum flexorum",
     "**A:** ulnare Seite der Grundphalanx des kleinen Fingers, Dorsalaponeurose",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Abduktion des Kleinfingers"
    ],
    "mehr": [
-    "**Funktion:** Abduktion des Kleinfingers",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
    "listen": [
@@ -25396,10 +25528,10 @@
    "kern": [
     "**U:** Hamulus ossis hamati, Retinaculum flexorum",
     "**A:** ulnare Seite der Basis der Grundphalanx des kleinen Fingers",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Flexion des Kleinfingers im Grundgelenk"
    ],
    "mehr": [
-    "**Funktion:** Flexion des Kleinfingers im Grundgelenk",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
    "listen": [
@@ -25429,10 +25561,10 @@
    "kern": [
     "**U:** Hamulus ossis hamati, Retinaculum flexorum",
     "**A:** ulnare Seite der Basis der Grundphalanx des kleinen Fingers",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Flexion des Kleinfingers im Grundgelenk"
    ],
    "mehr": [
-    "**Funktion:** Flexion des Kleinfingers im Grundgelenk",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
    "listen": [
@@ -25462,10 +25594,10 @@
    "kern": [
     "**U:** Hamulus ossis hamati, Retinaculum flexorum",
     "**A:** ulnare Seite des Os metacarpi V",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)"
    ],
    "mehr": [
-    "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
    "listen": [
@@ -25495,10 +25627,10 @@
    "kern": [
     "**U:** Hamulus ossis hamati, Retinaculum flexorum",
     "**A:** ulnare Seite des Os metacarpi V",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)"
    ],
    "mehr": [
-    "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)",
     "**Gruppe:** Handmuskeln, Hypothenar"
    ],
    "listen": [
@@ -25528,10 +25660,10 @@
    "kern": [
     "**U:** Sehnen des M. flexor digitorum profundus",
     "**A:** Radialseite des jeweiligen Fingers, Dorsalaponeurose der Finger II–V (Höhe Grundgelenk)",
-    "**I:** I–II: N. medianus. III–IV: R. profundus des N. ulnaris"
+    "**I:** I–II: N. medianus. III–IV: R. profundus des N. ulnaris",
+    "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
-    "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
    "listen": [
@@ -25562,10 +25694,10 @@
    "kern": [
     "**U:** Sehnen des M. flexor digitorum profundus",
     "**A:** Radialseite des jeweiligen Fingers, Dorsalaponeurose der Finger II–V (Höhe Grundgelenk)",
-    "**I:** I–II: N. medianus. III–IV: R. profundus des N. ulnaris"
+    "**I:** I–II: N. medianus. III–IV: R. profundus des N. ulnaris",
+    "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
-    "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
    "listen": [
@@ -25596,10 +25728,10 @@
    "kern": [
     "**U:** I: Os metacarpi II (ulnar). II: Os metacarpi IV (radial). III: Os metacarpi V (radial)",
     "**A:** Grundphalanx und Dorsalaponeurose der Finger II (ulnar), IV (radial), V (radial)",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
-    "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
    "listen": [
@@ -25629,10 +25761,10 @@
    "kern": [
     "**U:** I: Os metacarpi II (ulnar). II: Os metacarpi IV (radial). III: Os metacarpi V (radial)",
     "**A:** Grundphalanx und Dorsalaponeurose der Finger II (ulnar), IV (radial), V (radial)",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
-    "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
    "listen": [
@@ -25662,10 +25794,10 @@
    "kern": [
     "**U:** zweiköpfig von den einander zugewandten Seiten benachbarter Ossa metacarpi",
     "**A:** Grundphalanx und Dorsalaponeurose der Finger II (radial), III (radial und ulnar), IV (ulnar)",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
    "listen": [
@@ -25695,10 +25827,10 @@
    "kern": [
     "**U:** zweiköpfig von den einander zugewandten Seiten benachbarter Ossa metacarpi",
     "**A:** Grundphalanx und Dorsalaponeurose der Finger II (radial), III (radial und ulnar), IV (ulnar)",
-    "**I:** R. profundus des N. ulnaris"
+    "**I:** R. profundus des N. ulnaris",
+    "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
-    "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken",
     "**Gruppe:** Handmuskeln, Mittelloge"
    ],
    "listen": [
@@ -25728,10 +25860,10 @@
    "kern": [
     "**U:** Knorpel der 5.–7. Rippe (Vorderfläche), Proc. xiphoideus, Ligg. costoxiphoidea",
     "**A:** Ramus superior ossis pubis, Bänder der Symphysis pubica",
-    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2"
+    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2",
+    "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)"
    ],
    "mehr": [
-    "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [
@@ -25761,10 +25893,10 @@
    "kern": [
     "**U:** Knorpel der 5.–7. Rippe (Vorderfläche), Proc. xiphoideus, Ligg. costoxiphoidea",
     "**A:** Ramus superior ossis pubis, Bänder der Symphysis pubica",
-    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2"
+    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2",
+    "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)"
    ],
    "mehr": [
-    "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [
@@ -25794,10 +25926,10 @@
    "kern": [
     "**U:** Außenfläche der 5.–12. Rippe",
     "**A:** Crus laterale: Labium externum der Crista iliaca, Lig. inguinale, Tuberculum pubicum. Crus mediale: über die Rektusscheide in die Linea alba",
-    "**I:** Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales)"
+    "**I:** Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales)",
+    "**Funktion:** einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration"
    ],
    "mehr": [
-    "**Funktion:** einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [
@@ -25827,10 +25959,10 @@
    "kern": [
     "**U:** Außenfläche der 5.–12. Rippe",
     "**A:** Crus laterale: Labium externum der Crista iliaca, Lig. inguinale, Tuberculum pubicum. Crus mediale: über die Rektusscheide in die Linea alba",
-    "**I:** Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales)"
+    "**I:** Rr. anteriores der Spinalnerven Th5–Th12 (Nn. intercostales)",
+    "**Funktion:** einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration"
    ],
    "mehr": [
-    "**Funktion:** einseitig: Drehung zur Gegenseite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [
@@ -25860,10 +25992,10 @@
    "kern": [
     "**U:** Lamina profunda der Fascia thoracolumbalis, Linea intermedia der Crista iliaca, laterale Hälfte des Lig. inguinale, Spina iliaca anterior superior",
     "**A:** Unterränder der Rippenknorpel 9(10)–12, über die Rektusscheide in die Linea alba",
-    "**I:** Rr. anteriores der Spinalnerven Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis"
+    "**I:** Rr. anteriores der Spinalnerven Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis",
+    "**Funktion:** einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration"
    ],
    "mehr": [
-    "**Funktion:** einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [
@@ -25895,10 +26027,10 @@
    "kern": [
     "**U:** Lamina profunda der Fascia thoracolumbalis, Linea intermedia der Crista iliaca, laterale Hälfte des Lig. inguinale, Spina iliaca anterior superior",
     "**A:** Unterränder der Rippenknorpel 9(10)–12, über die Rektusscheide in die Linea alba",
-    "**I:** Rr. anteriores der Spinalnerven Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis"
+    "**I:** Rr. anteriores der Spinalnerven Th8–Th12; untere Anteile: N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis",
+    "**Funktion:** einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration"
    ],
    "mehr": [
-    "**Funktion:** einseitig: Drehung zur selben Seite, Neigung zur selben Seite. Beidseitig: Rumpfbeugung, Bauchpresse, Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [
@@ -25930,10 +26062,10 @@
    "kern": [
     "**U:** Innenfläche der Rippenknorpel 7–10 und der 11.–12. Rippe, Lamina profunda der Fascia thoracolumbalis, Labium internum der Crista iliaca, Spina iliaca anterior superior, Lig. inguinale",
     "**A:** Linea alba (Aponeurose bildet die Rektusscheide mit)",
-    "**I:** untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus"
+    "**I:** untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus",
+    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)"
    ],
    "mehr": [
-    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [
@@ -25965,10 +26097,10 @@
    "kern": [
     "**U:** Innenfläche der Rippenknorpel 7–10 und der 11.–12. Rippe, Lamina profunda der Fascia thoracolumbalis, Labium internum der Crista iliaca, Spina iliaca anterior superior, Lig. inguinale",
     "**A:** Linea alba (Aponeurose bildet die Rektusscheide mit)",
-    "**I:** untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus"
+    "**I:** untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus",
+    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)"
    ],
    "mehr": [
-    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [
@@ -26000,10 +26132,10 @@
    "kern": [
     "**U:** Crista iliaca, Lig. iliolumbale",
     "**A:** ventraler Anteil: kaudaler Rand der 12. Rippe. Dorsaler Anteil: Procc. costales LWK 1–4 und 12. Rippe",
-    "**I:** Rr. anteriores der Spinalnerven Th12–L3"
+    "**I:** Rr. anteriores der Spinalnerven Th12–L3",
+    "**Funktion:** einseitig: zieht die 12. Rippe nach unten, Seitneigung des Rumpfes, hebt bei fixiertem Thorax den Beckenrand. Beidseitig: Extension der LWS, fixiert die 12. Rippe bei forcierter Exspiration"
    ],
    "mehr": [
-    "**Funktion:** einseitig: zieht die 12. Rippe nach unten, Seitneigung des Rumpfes, hebt bei fixiertem Thorax den Beckenrand. Beidseitig: Extension der LWS, fixiert die 12. Rippe bei forcierter Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [],
@@ -26025,10 +26157,10 @@
    "kern": [
     "**U:** Crista iliaca, Lig. iliolumbale",
     "**A:** ventraler Anteil: kaudaler Rand der 12. Rippe. Dorsaler Anteil: Procc. costales LWK 1–4 und 12. Rippe",
-    "**I:** Rr. anteriores der Spinalnerven Th12–L3"
+    "**I:** Rr. anteriores der Spinalnerven Th12–L3",
+    "**Funktion:** einseitig: zieht die 12. Rippe nach unten, Seitneigung des Rumpfes, hebt bei fixiertem Thorax den Beckenrand. Beidseitig: Extension der LWS, fixiert die 12. Rippe bei forcierter Exspiration"
    ],
    "mehr": [
-    "**Funktion:** einseitig: zieht die 12. Rippe nach unten, Seitneigung des Rumpfes, hebt bei fixiertem Thorax den Beckenrand. Beidseitig: Extension der LWS, fixiert die 12. Rippe bei forcierter Exspiration",
     "**Gruppe:** Bauchmuskeln"
    ],
    "listen": [],
@@ -26050,10 +26182,10 @@
    "kern": [
     "**U:** Labium externum der Crista iliaca, Facies dorsalis des Os sacrum, Fascia thoracolumbalis, Procc. spinosi der Lendenwirbel",
     "**A:** Angulus costae der (5.) 6.–12. Rippe",
-    "**I:** laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven"
+    "**I:** laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven",
+    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26083,10 +26215,10 @@
    "kern": [
     "**U:** Labium externum der Crista iliaca, Facies dorsalis des Os sacrum, Fascia thoracolumbalis, Procc. spinosi der Lendenwirbel",
     "**A:** Angulus costae der (5.) 6.–12. Rippe",
-    "**I:** laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven"
+    "**I:** laterale Äste der Rr. posteriores (Rr. dorsales) der Spinalnerven",
+    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26116,10 +26248,10 @@
    "kern": [
     "**U:** Angulus costae der 6 unteren Rippen",
     "**A:** Angulus costae der 6 oberen Rippen",
-    "**I:** laterale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** laterale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26149,10 +26281,10 @@
    "kern": [
     "**U:** Angulus costae der 6 unteren Rippen",
     "**A:** Angulus costae der 6 oberen Rippen",
-    "**I:** laterale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** laterale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung von BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26182,10 +26314,10 @@
    "kern": [
     "**U:** Angulus costae der 3.–6. Rippe",
     "**A:** Tubercula posteriora der Procc. transversi HWK 4–6",
-    "**I:** laterale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** laterale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** Extension und Seitneigung der HWS, unterstützt die Inspiration"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung der HWS, unterstützt die Inspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26215,10 +26347,10 @@
    "kern": [
     "**U:** Angulus costae der 3.–6. Rippe",
     "**A:** Tubercula posteriora der Procc. transversi HWK 4–6",
-    "**I:** laterale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** laterale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** Extension und Seitneigung der HWS, unterstützt die Inspiration"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung der HWS, unterstützt die Inspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26248,10 +26380,10 @@
    "kern": [
     "**U:** Facies dorsalis des Os sacrum, Procc. spinosi der Lendenwirbel, Procc. transversi der unteren Brustwirbel",
     "**A:** Procc. transversi (Brust- und Lendenwirbelsäule) und 2.–12. Rippe zwischen Angulus costae und Tuberculum costae",
-    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+    "**I:** Rr. posteriores der Spinalnerven (segmental)",
+    "**Funktion:** Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26281,10 +26413,10 @@
    "kern": [
     "**U:** Facies dorsalis des Os sacrum, Procc. spinosi der Lendenwirbel, Procc. transversi der unteren Brustwirbel",
     "**A:** Procc. transversi (Brust- und Lendenwirbelsäule) und 2.–12. Rippe zwischen Angulus costae und Tuberculum costae",
-    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+    "**I:** Rr. posteriores der Spinalnerven (segmental)",
+    "**Funktion:** Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung in BWS und LWS, unterstützt die Exspiration",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26314,10 +26446,10 @@
    "kern": [
     "**U:** Procc. transversi BWK 1–6",
     "**A:** Tubercula posteriora der Procc. transversi HWK 2–7",
-    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+    "**I:** Rr. posteriores der Spinalnerven (segmental)",
+    "**Funktion:** Extension und Seitneigung in HWS und BWS"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung in HWS und BWS",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26347,10 +26479,10 @@
    "kern": [
     "**U:** Procc. transversi BWK 1–6",
     "**A:** Tubercula posteriora der Procc. transversi HWK 2–7",
-    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+    "**I:** Rr. posteriores der Spinalnerven (segmental)",
+    "**Funktion:** Extension und Seitneigung in HWS und BWS"
    ],
    "mehr": [
-    "**Funktion:** Extension und Seitneigung in HWS und BWS",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26380,10 +26512,10 @@
    "kern": [
     "**U:** Procc. transversi HWK 3 bis BWK 3",
     "**A:** Proc. mastoideus",
-    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+    "**I:** Rr. posteriores der Spinalnerven (segmental)",
+    "**Funktion:** Extension, Rotation und Seitneigung von Kopf und HWS"
    ],
    "mehr": [
-    "**Funktion:** Extension, Rotation und Seitneigung von Kopf und HWS",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26413,10 +26545,10 @@
    "kern": [
     "**U:** Procc. transversi HWK 3 bis BWK 3",
     "**A:** Proc. mastoideus",
-    "**I:** Rr. posteriores der Spinalnerven (segmental)"
+    "**I:** Rr. posteriores der Spinalnerven (segmental)",
+    "**Funktion:** Extension, Rotation und Seitneigung von Kopf und HWS"
    ],
    "mehr": [
-    "**Funktion:** Extension, Rotation und Seitneigung von Kopf und HWS",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26446,10 +26578,10 @@
    "kern": [
     "**U:** Procc. spinosi BWK 10–12 und LWK 1–2",
     "**A:** Procc. spinosi der oberen Brustwirbel",
-    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** Extension der Wirbelsäule"
    ],
    "mehr": [
-    "**Funktion:** Extension der Wirbelsäule",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26479,10 +26611,10 @@
    "kern": [
     "**U:** Procc. spinosi BWK 10–12 und LWK 1–2",
     "**A:** Procc. spinosi der oberen Brustwirbel",
-    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** Extension der Wirbelsäule"
    ],
    "mehr": [
-    "**Funktion:** Extension der Wirbelsäule",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26512,10 +26644,10 @@
    "kern": [
     "**U:** Procc. spinosi HWK 4–7",
     "**A:** Procc. spinosi HWK 2–3",
-    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** Extension der Wirbelsäule"
    ],
    "mehr": [
-    "**Funktion:** Extension der Wirbelsäule",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26545,10 +26677,10 @@
    "kern": [
     "**U:** Procc. spinosi HWK 4–7",
     "**A:** Procc. spinosi HWK 2–3",
-    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** Extension der Wirbelsäule"
    ],
    "mehr": [
-    "**Funktion:** Extension der Wirbelsäule",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26578,10 +26710,10 @@
    "kern": [
     "**U:** HWS: Procc. articulares superiores. BWS: Procc. transversi. LWS: Procc. mamillares. Kaudal auch Os sacrum, Lig. sacroiliacum posterius, Crista iliaca",
     "**A:** Proc. spinosus des höher gelegenen Wirbels (überspringen 2 bis 5 Wirbel), kranial bis HWK 2",
-    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental"
    ],
    "mehr": [
-    "**Funktion:** einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26611,10 +26743,10 @@
    "kern": [
     "**U:** HWS: Procc. articulares superiores. BWS: Procc. transversi. LWS: Procc. mamillares. Kaudal auch Os sacrum, Lig. sacroiliacum posterius, Crista iliaca",
     "**A:** Proc. spinosus des höher gelegenen Wirbels (überspringen 2 bis 5 Wirbel), kranial bis HWK 2",
-    "**I:** mediale Äste der Rr. posteriores der Spinalnerven"
+    "**I:** mediale Äste der Rr. posteriores der Spinalnerven",
+    "**Funktion:** einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental"
    ],
    "mehr": [
-    "**Funktion:** einseitig: Rotation zur Gegenseite, Seitneigung zur selben Seite. Beidseitig: Extension. Stabilisieren die Wirbelsäule segmental",
     "**Gruppe:** Rückenmuskeln (autochthon)"
    ],
    "listen": [
@@ -26643,10 +26775,10 @@
    "kern": [
     "**U:** Pars lumbalis: Crus mediale von LWK 1–4 (rechts) bzw. LWK 1–3 (links), Crus laterale von Arcus lumbocostalis medialis (Psoasarkade) und lateralis (Quadratusarkade). Pars costalis: Innenseite der Rippenknorpel der unteren 6 Rippen. Pars sternalis: Hinterseite des Proc. xiphoideus",
     "**A:** Centrum tendineum (gemeinsame Zentralsehne)",
-    "**I:** N. phrenicus (Plexus cervicalis, C3–C5)"
+    "**I:** N. phrenicus (Plexus cervicalis, C3–C5)",
+    "**Funktion:** wichtigster Inspirationsmuskel (Kuppel flacht ab, Thoraxvolumen nimmt zu), Bauchpresse"
    ],
    "mehr": [
-    "**Funktion:** wichtigster Inspirationsmuskel (Kuppel flacht ab, Thoraxvolumen nimmt zu), Bauchpresse",
     "**Gruppe:** Atemmuskeln"
    ],
    "listen": [
@@ -26677,10 +26809,10 @@
    "kern": [
     "**U:** Unterrand der 1.–11. Rippe (vom Tuberculum costae bis zum Knorpel-Knochen-Übergang)",
     "**A:** Oberrand der 2.–12. Rippe (jeweils nächsttiefere Rippe)",
-    "**I:** Nn. intercostales (1–11)"
+    "**I:** Nn. intercostales (1–11)",
+    "**Funktion:** heben die Rippen, unterstützen die Inspiration"
    ],
    "mehr": [
-    "**Funktion:** heben die Rippen, unterstützen die Inspiration",
     "**Gruppe:** Atemmuskeln"
    ],
    "listen": [
@@ -26710,10 +26842,10 @@
    "kern": [
     "**U:** Unterrand der 1.–11. Rippe (vom Tuberculum costae bis zum Knorpel-Knochen-Übergang)",
     "**A:** Oberrand der 2.–12. Rippe (jeweils nächsttiefere Rippe)",
-    "**I:** Nn. intercostales (1–11)"
+    "**I:** Nn. intercostales (1–11)",
+    "**Funktion:** heben die Rippen, unterstützen die Inspiration"
    ],
    "mehr": [
-    "**Funktion:** heben die Rippen, unterstützen die Inspiration",
     "**Gruppe:** Atemmuskeln"
    ],
    "listen": [
@@ -26743,10 +26875,10 @@
    "kern": [
     "**U:** Oberrand der 2.–12. Rippe (vom Rippenknorpel am Sternum bis zum Angulus costae)",
     "**A:** Unterrand der jeweils nächsthöheren Rippe (Rippen 1–11)",
-    "**I:** Nn. intercostales (1–11, Th1–Th11)"
+    "**I:** Nn. intercostales (1–11, Th1–Th11)",
+    "**Funktion:** senken die Rippen, unterstützen die Exspiration"
    ],
    "mehr": [
-    "**Funktion:** senken die Rippen, unterstützen die Exspiration",
     "**Gruppe:** Atemmuskeln"
    ],
    "listen": [
@@ -26776,10 +26908,10 @@
    "kern": [
     "**U:** Oberrand der 2.–12. Rippe (vom Rippenknorpel am Sternum bis zum Angulus costae)",
     "**A:** Unterrand der jeweils nächsthöheren Rippe (Rippen 1–11)",
-    "**I:** Nn. intercostales (1–11, Th1–Th11)"
+    "**I:** Nn. intercostales (1–11, Th1–Th11)",
+    "**Funktion:** senken die Rippen, unterstützen die Exspiration"
    ],
    "mehr": [
-    "**Funktion:** senken die Rippen, unterstützen die Exspiration",
     "**Gruppe:** Atemmuskeln"
    ],
    "listen": [
@@ -27605,7 +27737,9 @@
    "kern": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -27626,7 +27760,9 @@
    "kern": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -27647,7 +27783,9 @@
    "kern": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -27668,7 +27806,9 @@
    "kern": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -27832,7 +27972,9 @@
     "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Meniskusläsion: Entsteht durch Rotation unter axialer Belastung (jung, traumatisch) oder degenerativ ab etwa 40 Jahren; Schmerz am Gelenkspalt, Schnappen, bei Einklemmung Gelenkblockade (Beugen/Strecken aufgehoben). „Unhappy Triad“ = Innenmeniskus + Innenband + vorderes Kreuzband (DC). Verlust von Meniskusgewebe erhöht das Arthroserisiko"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -27854,7 +27996,9 @@
     "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Meniskusläsion: Entsteht durch Rotation unter axialer Belastung (jung, traumatisch) oder degenerativ ab etwa 40 Jahren; Schmerz am Gelenkspalt, Schnappen, bei Einklemmung Gelenkblockade (Beugen/Strecken aufgehoben). „Unhappy Triad“ = Innenmeniskus + Innenband + vorderes Kreuzband (DC). Verlust von Meniskusgewebe erhöht das Arthroserisiko"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -27876,7 +28020,9 @@
     "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Meniskusläsion: Entsteht durch Rotation unter axialer Belastung (jung, traumatisch) oder degenerativ ab etwa 40 Jahren; Schmerz am Gelenkspalt, Schnappen, bei Einklemmung Gelenkblockade (Beugen/Strecken aufgehoben). „Unhappy Triad“ = Innenmeniskus + Innenband + vorderes Kreuzband (DC). Verlust von Meniskusgewebe erhöht das Arthroserisiko"
+   ],
    "listen": [],
    "hinweis": "Das Lig. meniscofemorale posterius fehlt im 3D-Modell.",
    "quellen": [
@@ -27898,7 +28044,9 @@
     "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Meniskusläsion: Entsteht durch Rotation unter axialer Belastung (jung, traumatisch) oder degenerativ ab etwa 40 Jahren; Schmerz am Gelenkspalt, Schnappen, bei Einklemmung Gelenkblockade (Beugen/Strecken aufgehoben). „Unhappy Triad“ = Innenmeniskus + Innenband + vorderes Kreuzband (DC). Verlust von Meniskusgewebe erhöht das Arthroserisiko"
+   ],
    "listen": [],
    "hinweis": "Das Lig. meniscofemorale posterius fehlt im 3D-Modell.",
    "quellen": [
@@ -28087,7 +28235,9 @@
    "kern": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -28108,7 +28258,9 @@
    "kern": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -28129,7 +28281,9 @@
    "kern": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -28150,7 +28304,9 @@
    "kern": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -28171,7 +28327,9 @@
    "kern": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -28192,7 +28350,9 @@
    "kern": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -29612,7 +29772,8 @@
     "**Ansatz von:** M. palmaris longus"
    ],
    "mehr": [
-    "**Gruppe:** Hand"
+    "**Gruppe:** Hand",
+    "**Klinik:** Karpaltunnelsyndrom: Druckerhöhung im Karpaltunnel komprimiert den N. medianus; nächtliche Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur. Die Fingerbeuger sind nicht betroffen, die Fasern gehen vor dem Karpaltunnel ab (DC Medianusparese); Besserung durch Ausschütteln"
    ],
    "listen": [
     {
@@ -29653,7 +29814,8 @@
     "**Ansatz von:** M. palmaris longus"
    ],
    "mehr": [
-    "**Gruppe:** Hand"
+    "**Gruppe:** Hand",
+    "**Klinik:** Karpaltunnelsyndrom: Druckerhöhung im Karpaltunnel komprimiert den N. medianus; nächtliche Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur. Die Fingerbeuger sind nicht betroffen, die Fasern gehen vor dem Karpaltunnel ab (DC Medianusparese); Besserung durch Ausschütteln"
    ],
    "listen": [
     {
@@ -30023,7 +30185,8 @@
     "**Funktion:** Verbinden die Wirbel flexibel, wirken als elastisches Druckpolster"
    ],
    "mehr": [
-    "**Gruppe:** Wirbelsäule"
+    "**Gruppe:** Wirbelsäule",
+    "**Klinik:** Bandscheibenvorfall: Verlagerung/Austritt von Nucleus pulposus mit Kompression von Nervenwurzel oder Rückenmark; an der LWS 90 % in LWK 4/5 und LWK 5/SWK 1, an der HWS meist HWK 6/7. Viele sind symptomlos; bei Wurzelreizung Radikulopathie (radikuläre Schmerzen, Sensibilitätsstörung, Parese im Versorgungsgebiet). Konus-Kauda-Syndrom: Reithosenanästhesie, Harn-/Stuhlinkontinenz"
    ],
    "listen": [],
    "hinweis": "Im 3D-Modell: alle 23 Bandscheiben (C2/C3 bis L5/S1) als eine Struktur.",
@@ -34812,7 +34975,10 @@
     "**Verlauf:** durch die **Lacuna musculorum**",
     "**Haut:** Haut vorne am Oberschenkel"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Femoralislähmung → Knie nicht streckbar, Hüftbeugung geschwächt, Patellarsehnenreflex erloschen; Femoralisblock für Beinoperationen (DC)",
+    "**Lähmungsbild:** Lähmung N. femoralis"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -34870,7 +35036,10 @@
     "**Verlauf:** durch die **Lacuna musculorum**",
     "**Haut:** Haut vorne am Oberschenkel"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Femoralislähmung → Knie nicht streckbar, Hüftbeugung geschwächt, Patellarsehnenreflex erloschen; Femoralisblock für Beinoperationen (DC)",
+    "**Lähmungsbild:** Lähmung N. femoralis"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -34986,7 +35155,9 @@
     "**Verlauf:** durch den **Canalis obturatorius**",
     "**Haut:** Kleines Hautfeld an der Innenseite des Oberschenkels"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Irritation (z. B. Ovarialprozess) → Schmerzen innen am Oberschenkel und Knie (Romberg-Kniephänomen); bei transurethraler Blasenresektion kann Reizung eine Adduktion auslösen (DC); eine eigene Lähmungsbeschreibung fehlt in DC"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -35034,7 +35205,9 @@
     "**Verlauf:** durch den **Canalis obturatorius**",
     "**Haut:** Kleines Hautfeld an der Innenseite des Oberschenkels"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Irritation (z. B. Ovarialprozess) → Schmerzen innen am Oberschenkel und Knie (Romberg-Kniephänomen); bei transurethraler Blasenresektion kann Reizung eine Adduktion auslösen (DC); eine eigene Lähmungsbeschreibung fehlt in DC"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -35425,7 +35598,11 @@
     "**Segmente:** L4–S1",
     "**Verlauf:** durch das **Foramen suprapiriforme**"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Ausfall von Gluteus medius, Gluteus minimus, Tensor fasciae latae → Trendelenburg-Zeichen/Duchenne-Hinken (DC)",
+    "**Lähmungsbild:** Trendelenburg-Zeichen",
+    "**Lähmungsbild:** Duchenne-Hinken"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -35466,7 +35643,11 @@
     "**Segmente:** L4–S1",
     "**Verlauf:** durch das **Foramen suprapiriforme**"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** Ausfall von Gluteus medius, Gluteus minimus, Tensor fasciae latae → Trendelenburg-Zeichen/Duchenne-Hinken (DC)",
+    "**Lähmungsbild:** Trendelenburg-Zeichen",
+    "**Lähmungsbild:** Duchenne-Hinken"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -35507,7 +35688,10 @@
     "**Segmente:** L5–S2",
     "**Verlauf:** durch das **Foramen infrapiriforme**"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** einseitiger Ausfall des Gluteus maximus (z. B. Injektion, Kompression) → Probleme beim Aufstehen und Treppensteigen, Gehen weniger betroffen (DC)",
+    "**Lähmungsbild:** Ausfall Gluteus maximus"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -35544,7 +35728,10 @@
     "**Segmente:** L5–S2",
     "**Verlauf:** durch das **Foramen infrapiriforme**"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Klinik:** einseitiger Ausfall des Gluteus maximus (z. B. Injektion, Kompression) → Probleme beim Aufstehen und Treppensteigen, Gehen weniger betroffen (DC)",
+    "**Lähmungsbild:** Ausfall Gluteus maximus"
+   ],
    "listen": [
     {
      "titel": "Versorgt direkt",
@@ -35637,7 +35824,8 @@
    ],
    "mehr": [
     "dickster Nerv des Körpers",
-    "Teilt sich meist an der Spitze der Kniekehle (die Höhe variiert)"
+    "Teilt sich meist an der Spitze der Kniekehle (die Höhe variiert)",
+    "**Klinik:** Ischialgie (Lasègue-Zeichen), Verletzung bei Hüft-TEP oder tiefer Injektion in den Gluteus maximus, Piriformis-Syndrom, Ischiadikusblockade (DC)"
    ],
    "listen": [
     {
@@ -35749,7 +35937,8 @@
    ],
    "mehr": [
     "dickster Nerv des Körpers",
-    "Teilt sich meist an der Spitze der Kniekehle (die Höhe variiert)"
+    "Teilt sich meist an der Spitze der Kniekehle (die Höhe variiert)",
+    "**Klinik:** Ischialgie (Lasègue-Zeichen), Verletzung bei Hüft-TEP oder tiefer Injektion in den Gluteus maximus, Piriformis-Syndrom, Ischiadikusblockade (DC)"
    ],
    "listen": [
     {
@@ -35860,7 +36049,9 @@
     "**Verlauf:** Hinter dem Malleolus medialis durch den **Tarsaltunnel**"
    ],
    "mehr": [
-    "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+    "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln",
+    "**Klinik:** Ausfall → Zehengang unmöglich, Hackenfuß; Tarsaltunnelsyndrom (Kompression im Canalis malleolaris: Fußsohlenschmerz, Sensibilitätsstörung, selten Parese der kurzen Fußmuskeln) (DC)",
+    "**Lähmungsbild:** Lähmung N. tibialis"
    ],
    "listen": [
     {
@@ -35969,7 +36160,9 @@
     "**Verlauf:** Hinter dem Malleolus medialis durch den **Tarsaltunnel**"
    ],
    "mehr": [
-    "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln"
+    "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln",
+    "**Klinik:** Ausfall → Zehengang unmöglich, Hackenfuß; Tarsaltunnelsyndrom (Kompression im Canalis malleolaris: Fußsohlenschmerz, Sensibilitätsstörung, selten Parese der kurzen Fußmuskeln) (DC)",
+    "**Lähmungsbild:** Lähmung N. tibialis"
    ],
    "listen": [
     {
@@ -36266,7 +36459,9 @@
    ],
    "mehr": [
     "Teilt sich in **N. fibularis superficialis** (Fibularis longus + brevis, Haut des Fußrückens) und **N. fibularis profundus** (Extensoren vorne am Unterschenkel, kurze Fußrückenmuskeln, Haut zwischen 1. und 2. Zehe).",
-    "**Denkfrage:** Ein Gips drückt außen direkt unterhalb des Knies. Welcher Nerv liegt dort am Knochen, und welche Bewegung im OSG wird schwach?"
+    "**Denkfrage:** Ein Gips drückt außen direkt unterhalb des Knies. Welcher Nerv liegt dort am Knochen, und welche Bewegung im OSG wird schwach?",
+    "**Klinik:** Druck am Fibulaköpfchen (Beine überschlagen, Gips, Lagerung), auch Fibulafraktur oder Knieluxation → Fußheberschwäche/Steppergang, Spitzklumpfuß, Sensibilitätsstörung lateraler Unterschenkel und Fußrücken (DC)",
+    "**Lähmungsbild:** Fallfuß / Steppergang"
    ],
    "listen": [
     {
@@ -36339,7 +36534,9 @@
    ],
    "mehr": [
     "Teilt sich in **N. fibularis superficialis** (Fibularis longus + brevis, Haut des Fußrückens) und **N. fibularis profundus** (Extensoren vorne am Unterschenkel, kurze Fußrückenmuskeln, Haut zwischen 1. und 2. Zehe).",
-    "**Denkfrage:** Ein Gips drückt außen direkt unterhalb des Knies. Welcher Nerv liegt dort am Knochen, und welche Bewegung im OSG wird schwach?"
+    "**Denkfrage:** Ein Gips drückt außen direkt unterhalb des Knies. Welcher Nerv liegt dort am Knochen, und welche Bewegung im OSG wird schwach?",
+    "**Klinik:** Druck am Fibulaköpfchen (Beine überschlagen, Gips, Lagerung), auch Fibulafraktur oder Knieluxation → Fußheberschwäche/Steppergang, Spitzklumpfuß, Sensibilitätsstörung lateraler Unterschenkel und Fußrücken (DC)",
+    "**Lähmungsbild:** Fallfuß / Steppergang"
    ],
    "listen": [
     {
@@ -36637,7 +36834,10 @@
    ],
    "mehr": [
     "Jeder Truncus gibt einen vorderen und einen hinteren Ast ab (Divisiones anteriores und posteriores), daraus entstehen die **Fasciculi**, benannt nach ihrer Lage zur A. axillaris: **Fasciculus lateralis** (Divisiones anteriores von Truncus superior + medius), **Fasciculus medialis** (Divisio anterior des Truncus inferior), **Fasciculus posterior** (Divisiones posteriores aller drei Trunci).",
-    "Oberhalb der Clavicula liegt die **Pars supraclavicularis** (Trunci; N. dorsalis scapulae, N. subclavius, N. thoracicus longus, N. suprascapularis), unterhalb die **Pars infraclavicularis** (Fasciculi; kurze Äste zur Schulter, N. musculocutaneus, N. medianus, N. ulnaris, N. axillaris, N. radialis)."
+    "Oberhalb der Clavicula liegt die **Pars supraclavicularis** (Trunci; N. dorsalis scapulae, N. subclavius, N. thoracicus longus, N. suprascapularis), unterhalb die **Pars infraclavicularis** (Fasciculi; kurze Äste zur Schulter, N. musculocutaneus, N. medianus, N. ulnaris, N. axillaris, N. radialis).",
+    "**Klinik:** Armplexuslähmung nach Wurzelabriss durch Zug oder Geburtstrauma; obere (Erb-Duchenne) und untere (Klumpke) Lähmung, siehe 8a (DC)",
+    "**Lähmungsbild:** Obere Plexuslähmung (Erb-Duchenne)",
+    "**Lähmungsbild:** Untere Plexuslähmung (Klumpke)"
    ],
    "listen": [
     {
@@ -36854,7 +37054,10 @@
    ],
    "mehr": [
     "Jeder Truncus gibt einen vorderen und einen hinteren Ast ab (Divisiones anteriores und posteriores), daraus entstehen die **Fasciculi**, benannt nach ihrer Lage zur A. axillaris: **Fasciculus lateralis** (Divisiones anteriores von Truncus superior + medius), **Fasciculus medialis** (Divisio anterior des Truncus inferior), **Fasciculus posterior** (Divisiones posteriores aller drei Trunci).",
-    "Oberhalb der Clavicula liegt die **Pars supraclavicularis** (Trunci; N. dorsalis scapulae, N. subclavius, N. thoracicus longus, N. suprascapularis), unterhalb die **Pars infraclavicularis** (Fasciculi; kurze Äste zur Schulter, N. musculocutaneus, N. medianus, N. ulnaris, N. axillaris, N. radialis)."
+    "Oberhalb der Clavicula liegt die **Pars supraclavicularis** (Trunci; N. dorsalis scapulae, N. subclavius, N. thoracicus longus, N. suprascapularis), unterhalb die **Pars infraclavicularis** (Fasciculi; kurze Äste zur Schulter, N. musculocutaneus, N. medianus, N. ulnaris, N. axillaris, N. radialis).",
+    "**Klinik:** Armplexuslähmung nach Wurzelabriss durch Zug oder Geburtstrauma; obere (Erb-Duchenne) und untere (Klumpke) Lähmung, siehe 8a (DC)",
+    "**Lähmungsbild:** Obere Plexuslähmung (Erb-Duchenne)",
+    "**Lähmungsbild:** Untere Plexuslähmung (Klumpke)"
    ],
    "listen": [
     {
@@ -37161,7 +37364,9 @@
    ],
    "mehr": [
     "rein motorisch (DC)",
-    "**Ursachen:** Lasten (Rucksack), Schlag auf die Schulter, Achsel-OP, Krücken (WP)"
+    "**Ursachen:** Lasten (Rucksack), Schlag auf die Schulter, Achsel-OP, Krücken (WP)",
+    "**Klinik:** Druckschädigung (schwerer Rucksack) → Scapula alata, Elevation über 90° kaum möglich (DC)",
+    "**Lähmungsbild:** Scapula alata"
    ],
    "listen": [
     {
@@ -37203,7 +37408,9 @@
    ],
    "mehr": [
     "rein motorisch (DC)",
-    "**Ursachen:** Lasten (Rucksack), Schlag auf die Schulter, Achsel-OP, Krücken (WP)"
+    "**Ursachen:** Lasten (Rucksack), Schlag auf die Schulter, Achsel-OP, Krücken (WP)",
+    "**Klinik:** Druckschädigung (schwerer Rucksack) → Scapula alata, Elevation über 90° kaum möglich (DC)",
+    "**Lähmungsbild:** Scapula alata"
    ],
    "listen": [
     {
@@ -37789,7 +37996,8 @@
    ],
    "mehr": [
     "gemischt",
-    "**Klinik:** Bizepssehnenreflex (C6)"
+    "**Klinik:** Bizepssehnenreflex (C6)",
+    "**Klinik:** nur der Bizepssehnenreflex (C6) wird in DC genannt"
    ],
    "listen": [
     {
@@ -37839,7 +38047,8 @@
    ],
    "mehr": [
     "gemischt",
-    "**Klinik:** Bizepssehnenreflex (C6)"
+    "**Klinik:** Bizepssehnenreflex (C6)",
+    "**Klinik:** nur der Bizepssehnenreflex (C6) wird in DC genannt"
    ],
    "listen": [
     {
@@ -37892,7 +38101,9 @@
     "**R. superficialis:** (sensibel): am Brachioradialis entlang zur A. radialis, **unterkreuzt im distalen Drittel des Unterarms die Brachioradialis-Sehne** und gelangt auf die Streckseite",
     "**Haut:** N. cutaneus brachii lateralis inferior (seitlich-unterer Oberarm), N. cutaneus brachii dorsalis (Rückseite des Oberarms), N. cutaneus antebrachii dorsalis/posterior (Streckseite des Unterarms; geht im Sulcus nervi radialis ab, DC), Handrücken über den R. superficialis: Rückseite der radialen 2½ Finger",
     "Verletzung des R. superficialis: **Wartenberg-Syndrom** (DC).",
-    "gemischt"
+    "gemischt",
+    "**Klinik:** obere Lähmung (Krückenlähmung, Humerusfraktur) → Fallhand, TSR + RPR abgeschwächt; Supinatortunnel-Syndrom; Wartenberg-Syndrom (Ramus superficialis) (DC)",
+    "**Lähmungsbild:** Fallhand"
    ],
    "listen": [
     {
@@ -37969,7 +38180,9 @@
     "**R. superficialis:** (sensibel): am Brachioradialis entlang zur A. radialis, **unterkreuzt im distalen Drittel des Unterarms die Brachioradialis-Sehne** und gelangt auf die Streckseite",
     "**Haut:** N. cutaneus brachii lateralis inferior (seitlich-unterer Oberarm), N. cutaneus brachii dorsalis (Rückseite des Oberarms), N. cutaneus antebrachii dorsalis/posterior (Streckseite des Unterarms; geht im Sulcus nervi radialis ab, DC), Handrücken über den R. superficialis: Rückseite der radialen 2½ Finger",
     "Verletzung des R. superficialis: **Wartenberg-Syndrom** (DC).",
-    "gemischt"
+    "gemischt",
+    "**Klinik:** obere Lähmung (Krückenlähmung, Humerusfraktur) → Fallhand, TSR + RPR abgeschwächt; Supinatortunnel-Syndrom; Wartenberg-Syndrom (Ramus superficialis) (DC)",
+    "**Lähmungsbild:** Fallhand"
    ],
    "listen": [
     {
@@ -38046,7 +38259,10 @@
     "Äste am Unterarm: Rr. musculares, **N. interosseus anterior**, R. cutaneus palmaris",
     "Verbindung mit dem N. ulnaris am Unterarm: **Martin-Gruber-Anastomose** (häufige Normvariante, DC, WP).",
     "Weitere Syndrome (WP): **Pronator-teres-Syndrom** und **Interosseus-anterior-Syndrom** (Kiloh-Nevin, vor allem nach Frakturen).",
-    "gemischt"
+    "gemischt",
+    "**Klinik:** Schwurhand beim Faustschluss, Karpaltunnelsyndrom mit Thenaratrophie (DC)",
+    "**Lähmungsbild:** Schwurhand",
+    "**Klinik:** Karpaltunnelsyndrom: Druckerhöhung im Karpaltunnel komprimiert den N. medianus; nächtliche Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur. Die Fingerbeuger sind nicht betroffen, die Fasern gehen vor dem Karpaltunnel ab (DC Medianusparese); Besserung durch Ausschütteln"
    ],
    "listen": [
     {
@@ -38113,7 +38329,10 @@
     "Äste am Unterarm: Rr. musculares, **N. interosseus anterior**, R. cutaneus palmaris",
     "Verbindung mit dem N. ulnaris am Unterarm: **Martin-Gruber-Anastomose** (häufige Normvariante, DC, WP).",
     "Weitere Syndrome (WP): **Pronator-teres-Syndrom** und **Interosseus-anterior-Syndrom** (Kiloh-Nevin, vor allem nach Frakturen).",
-    "gemischt"
+    "gemischt",
+    "**Klinik:** Schwurhand beim Faustschluss, Karpaltunnelsyndrom mit Thenaratrophie (DC)",
+    "**Lähmungsbild:** Schwurhand",
+    "**Klinik:** Karpaltunnelsyndrom: Druckerhöhung im Karpaltunnel komprimiert den N. medianus; nächtliche Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur. Die Fingerbeuger sind nicht betroffen, die Fasern gehen vor dem Karpaltunnel ab (DC Medianusparese); Besserung durch Ausschütteln"
    ],
    "listen": [
     {
@@ -38179,7 +38398,9 @@
    ],
    "mehr": [
     "an der Hand R. superficialis (gemischt, überwiegend sensibel; Ast zum Palmaris brevis) und **R. profundus** (rein motorisch) (DC)",
-    "gemischt"
+    "gemischt",
+    "**Klinik:** Verletzung am Ellenbogen („Musikantenknochen“), Ulnarisrinnensyndrom, Loge-de-Guyon-Syndrom, Krallenhand (DC)",
+    "**Lähmungsbild:** Krallenhand"
    ],
    "listen": [
     {
@@ -38243,7 +38464,9 @@
    ],
    "mehr": [
     "an der Hand R. superficialis (gemischt, überwiegend sensibel; Ast zum Palmaris brevis) und **R. profundus** (rein motorisch) (DC)",
-    "gemischt"
+    "gemischt",
+    "**Klinik:** Verletzung am Ellenbogen („Musikantenknochen“), Ulnarisrinnensyndrom, Loge-de-Guyon-Syndrom, Krallenhand (DC)",
+    "**Lähmungsbild:** Krallenhand"
    ],
    "listen": [
     {
