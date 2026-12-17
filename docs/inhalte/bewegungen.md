@@ -48,4 +48,23 @@ Quelle der Bewegungen und Reihenfolge: A4. Drehpunkt Flexion/Extension: Trochant
 - Je nach Ausgangsstellung kann der Iliopsoas innen- oder außenrotieren (DC, WP); das Quiz sollte ihn bei Außenrotation nur als Synergist werten, wie A4 es tut.
 - Bei gebeugter Hüfte arbeiten Obturatorius internus, Gemellus superior und Quadratus femoris als Abduktoren (DC, WP; A3); in Normalstellung unterstützen Obturatorius internus und Gemellus superior Extension + Adduktion (DC; A3).
 - Gracilis: Hüfte Adduktion, Flexion (DC, WP), Innenrotation (WP; A3). A4 listet ihn nur bei der Flexion (unter „Adduktoren“).
-- Quellen: [DC Hüftgelenk](https://flexikon.doccheck.com/de/H%C3%BCftgelenk), [WP Hüftgelenk](https://de.wikipedia.org/wiki/H%C3%BCftgelenk) (Gelenkseiten; Muskel-Zuordnung kommt aus A4/A3).
+- Quellen: A4 und A3; die DC/WP-Links stehen je Muskel in `content/zusammenfassung.md`.
+
+---
+
+## Kniegelenk (Art. genus)
+
+Quelle: A4. Drehpunkt: lateraler Kniegelenkspalt. **A4 nennt bei den Knie-Bewegungen keine Rangfolge**, deshalb stehen alle Hauptmuskeln als Agonisten.
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Flexion** (150° NNM-Skript, 130° Anatomie-Skript; Start RL/BL/Sitz, Knie 0°) | Biceps femoris (stärkster), Semimembranosus, Semitendinosus, Sartorius, Gracilis, Gastrocnemius, Popliteus | – (A4 trennt nicht; Plantaris: schwache Knieflexion, A3 DC/WP) | Rectus femoris, Vastus medialis, Vastus lateralis, Vastus intermedius (Quadriceps) | Popliteus beugt das bereits gebeugte Knie und hebt die Schlussrotation auf; Sartorius: Schneidersitz (Hüfte + Knie beugen) | A4; A3 (DC, WP) |
+| **Extension** (0–5°, Start RL, Knie 0°) | Rectus femoris, Vastus medialis, Vastus lateralis, Vastus intermedius (Quadriceps = einziger Strecker) | – | Biceps femoris, Semimembranosus, Semitendinosus, Sartorius, Gracilis, Gastrocnemius, Popliteus | Vastus medialis (distaler Anteil) zentriert die Patella gegen den Seitwärtszug. Rectus femoris: zweigelenkig, wirkt auch als Hüftbeuger. Ischiokrurale helfen bei fixiertem Unterschenkel mit (Lombardsches Paradoxon, WP) | A4; A3 (DC, WP); Hinweis in Abschnitt 3 (WP) |
+| **Innenrotation** (10°, nur im gebeugten Knie, Knie 90°) | Semimembranosus, Semitendinosus (stärkste) | Sartorius, Gracilis, Popliteus | Biceps femoris (Caput longum, Caput breve), Vastus lateralis | – | A4; A3 (DC, WP) |
+| **Außenrotation** (30–40°, Knie 90°) | Biceps femoris (Caput longum, Caput breve) | Vastus lateralis (bei gebeugtem Knie, WP) | Semimembranosus, Semitendinosus, Sartorius, Gracilis, Popliteus | Biceps femoris Caput longum = als einziger Muskel Außenrotation im gebeugten Knie (DC, WP). Rotation geht nur gebeugt, weil die Kollateralbänder dann entspannt sind (A4) | A4; A3 (DC, WP) |
+
+**Hinweise zum Knie**
+
+- **Schlussrotation**: Am Ende der Extension dreht die Tibia automatisch 5–10° nach außen; der Popliteus hebt sie wieder auf (A4; A3 DC, WP).
+- Rotationswerte stammen aus dem Anatomie-Skript, das NNM-Skript misst sie nicht (A4).
+- Nicht im Skript belegte Antagonisten-Feinheit: Gastrocnemius und Popliteus stehen in A4 als Flexions-Hauptmuskeln; die Antagonisten-Spalte der Extension übernimmt sie deshalb mit.
