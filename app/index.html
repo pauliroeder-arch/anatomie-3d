@@ -126,7 +126,8 @@ input[type="checkbox"][role="switch"]:focus-visible { box-shadow: var(--eis-leuc
 input[type="range"] { accent-color: var(--eis); }
 
 /* ---------- Bühne ---------- */
-.buehne { position: fixed; inset: 0; min-width: 0; --frei-oben: 76px; --frei-unten: 96px; }
+.buehne { position: fixed; inset: 0; min-width: 0; --frei-oben: 76px; --frei-unten: 96px; padding-left: var(--frei-links, 0px); padding-right: var(--frei-rechts, 0px); }
+/* --frei-links/--frei-rechts: Teile der Bühne, die Dock bzw. Kartenspalte (Handy quer) verdecken; als Innenabstand, damit js/viewer.js sie als px ausliest. */
 .buehne::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(120% 90% at 50% 38%, rgb(12 17 22 / 0) 42%, rgb(12 17 22 / .55) 78%, rgb(8 12 16 / .85) 100%);
@@ -137,7 +138,7 @@ input[type="range"] { accent-color: var(--eis); }
 /* Erster Eindruck (js/start.js, html[data-start]): Poster-Silhouette mit Ladelinie, dann eine Bewegung: Poster aus, Modell fährt heran. */
 .ansicht { overflow: hidden; }
 .poster {
-  position: absolute; z-index: 2; left: 0; right: 0; top: var(--frei-oben); bottom: var(--frei-unten); display: flex; flex-direction: column;
+  position: absolute; z-index: 2; left: var(--frei-links, 0px); right: var(--frei-rechts, 0px); top: var(--frei-oben); bottom: var(--frei-unten); display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 14px; pointer-events: none; transition: opacity 400ms var(--aus);
 }
 .poster[hidden] { display: none; }
@@ -528,7 +529,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 }
 
 /* ---------- Ab 900 px: Bühne links, Glaspanel rechts ---------- */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 501px) {
   :root { --panel: 404px; --rand: 16px; }
   .buehne { right: calc(var(--panel) + var(--rand)); --frei-oben: 60px; --frei-unten: 90px; }
   .spalte {
@@ -573,9 +574,14 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 }
 
 /* ---------- Handy quer: Dock senkrecht links, Bühne dazwischen, Spalte rechts (Suche oben, Karte als Seitenblatt) ---------- */
-@media (orientation: landscape) and (max-height: 500px) and (max-width: 899.98px) {
-  :root { --sq-links: max(env(safe-area-inset-left), 10px); --sq-rechts: max(env(safe-area-inset-right), 10px); --sq-dock: 72px; --sq-spalte: 40%; --sq-rand: 10px; }
-  .buehne { left: calc(var(--sq-links) + var(--sq-dock) + var(--sq-rand)); right: calc(var(--sq-spalte) + var(--sq-rechts) + var(--sq-rand)); --frei-oben: 8px; --frei-unten: 8px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --sq-links: max(env(safe-area-inset-left), 10px); --sq-rechts: max(env(safe-area-inset-right), 10px); --sq-dock: 72px; --sq-spalte: 40%; --sq-rand: 10px;
+    /* Der freie Kasten zwischen Dock und Kartenspalte: die Bühne selbst füllt den ganzen Bildschirm, Chips und Hilfen sitzen in diesem Kasten. */
+    --kasten-l: calc(var(--sq-links) + var(--sq-dock) + var(--sq-rand)); --kasten-r: calc(var(--sq-spalte) + var(--sq-rechts) + var(--sq-rand));
+  }
+  .buehne { inset: 0; --frei-oben: 8px; --frei-unten: 8px; --frei-links: var(--kasten-l); --frei-rechts: calc(var(--sq-rechts) + var(--sq-rand)); }
+  body:has(#karte:not([hidden])) .buehne { --frei-rechts: var(--kasten-r); }
   .spalte {
     position: fixed; z-index: 10; top: var(--sicher-oben); right: var(--sq-rechts); bottom: var(--sq-rand); width: var(--sq-spalte);
     display: flex; flex-direction: column; gap: 8px; min-height: 0; pointer-events: none;
@@ -600,7 +606,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .dock-item svg { width: 30px; height: 30px; }
   .dock-item span { font-size: 10.5px; }
   .regler { position: absolute; left: calc(100% + 20px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
-  .isoliert, .zurueck-chip, .weg-chip { top: 10px; left: 10px; }
+  .isoliert, .zurueck-chip, .weg-chip { top: 10px; left: calc(var(--kasten-l) + 10px); }
   body:has(#isoliert:not([hidden])) .zurueck-chip, body:has(#isoliert:not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
   body:has(#isoliert:not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
   body:has(#quizleiste:not([hidden])) .isoliert { top: 10px; }
@@ -610,8 +616,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .quizleiste:has(#quiz-ende:not([hidden])) #quiz-ende { order: 1; padding: 0 12px; }
   .quizleiste:has(#quiz-ende:not([hidden])) .quiz-balken { order: 2; }
   .quizleiste:has(#quiz-ende:not([hidden])) #quiz-zuruecksetzen { display: none; }
-  .gesten { top: auto; bottom: 10px; max-width: calc(100% - 12px); }
-  .zurueck { right: 10px; bottom: 10px; }
+  .gesten { top: auto; bottom: 10px; left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); max-width: calc(100% - var(--kasten-l) - var(--kasten-r) - 12px); }
+  .zurueck { right: calc(var(--kasten-r) + 10px); bottom: 10px; }
 }
 
 /* ---------- Touren: Leiste über dem Dock ---------- */
@@ -644,20 +650,20 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   100% { box-shadow: var(--schatten-glas); }
 }
 /* Handy: die Karte rückt über die Leiste, der Zielkreuz-Knopf auch */
-@media (max-width: 899.98px) {
+@media (max-width: 899.98px), (orientation: landscape) and (max-height: 500px) {
   body:has(#tour:not([hidden])) .karte { bottom: calc(var(--sicher-unten) + var(--dock-h) + var(--tour-h) + 18px); max-height: min(34svh, 30rem); }
   body:has(#tour:not([hidden])) .karte.voll { max-height: calc(100svh - var(--sicher-oben) - var(--kopf-h) - var(--sicher-unten) - var(--dock-h) - var(--tour-h) - 34px); }
   body:has(#tour:not([hidden])) .zurueck { bottom: calc(var(--sicher-unten) + var(--dock-h) + var(--tour-h) + 24px); }
 }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 501px) {
   .tour { bottom: calc(var(--rand) + var(--dock-h) + 12px); }
 }
 /* Vorschlagsliste so breit wie Handy-Bildschirm bzw. Panel: lange Tour-Titel brechen nicht in drei Zeilen */
-@media (max-width: 899.98px) { .vorschlaege { right: auto; width: calc(100vw - 20px); } }
-@media (min-width: 900px) { .vorschlaege { right: auto; width: calc(var(--panel) - 28px); } }
+@media (max-width: 899.98px), (orientation: landscape) and (max-height: 500px) { .vorschlaege { right: auto; width: calc(100vw - 20px); } }
+@media (min-width: 900px) and (min-height: 501px) { .vorschlaege { right: auto; width: calc(var(--panel) - 28px); } }
 /* Handy quer: Tour-Leiste unten in der Bühne, Vorschlagsliste so breit wie die Spalte */
-@media (orientation: landscape) and (max-height: 500px) and (max-width: 899.98px) {
-  .tour { bottom: var(--sq-rand); width: calc(100% - 20px); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .tour { bottom: var(--sq-rand); width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
   body:has(#tour:not([hidden])) .karte, body:has(#tour:not([hidden])) .karte.voll { max-height: none; bottom: auto; }
   body:has(#tour:not([hidden])) .zurueck { bottom: calc(var(--sq-rand) + var(--tour-h) + 8px); }
   body:has(#tour:not([hidden])) .gesten { visibility: hidden; }
@@ -702,7 +708,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 /* Nach dem Auflösen gleitet die Wertung (U/A/I-Antworten, Bewertung) auf: ruhige Feder, die Deckkraft blendet nur kurz ein. */
 @keyframes quiz-auf { from { transform: translateY(22px); } }
 .quiz-aufgleiten { animation: quiz-auf var(--d-feder) var(--feder-ruhig) backwards, licht 180ms var(--aus) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
-@media (min-width: 900px) { .hinweis { animation-name: ort-einblenden, licht; } }
+@media (min-width: 900px) and (min-height: 501px) { .hinweis { animation-name: ort-einblenden, licht; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

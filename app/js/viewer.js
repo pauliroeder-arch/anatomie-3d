@@ -304,6 +304,9 @@ class Viewer {
     this.groesse();
     this.startansicht();
     new ResizeObserver(() => this.groesse()).observe(container);
+    // Karte auf oder zu: Handy quer ändert dabei den freien Rand rechts (Bühne selbst behält ihre Größe).
+    const karteEl = document.getElementById("karte");
+    if (karteEl) new MutationObserver(() => this.aktualisiereRand()).observe(karteEl, { attributes: true, attributeFilter: ["hidden"] });
   }
 
   /** Hintergrund der Szene = Hintergrund der Seite (CSS --bg); auch Ziel der Blässe. */
@@ -332,6 +335,12 @@ class Viewer {
     this.zeichneBald();
   }
 
+  /** Ränder der Bühne in px, die Dock oder Kartenspalte verdecken (Handy quer: links das Dock, rechts die Karte). */
+  #seitenRand() {
+    const css = getComputedStyle(this.container.closest(".buehne") ?? this.container);
+    return { links: parseFloat(css.paddingLeft) || 0, rechts: parseFloat(css.paddingRight) || 0 };
+  }
+
   /** Das Blatt der Karte (Handy: fest über dem Dock) deckt unten einen Teil der Bühne ab. Gibt {oben, unten} des
    *  sichtbaren Teils zurück, oder null, wenn keine Karte darüber liegt (Panel ab 900 px, keine Auswahl). */
   #freiBereich() {
@@ -345,15 +354,26 @@ class Viewer {
     return { oben, unten };
   }
 
-  /** Bild so verschieben, dass die Mitte des freien Teils in der Mitte des Bildes liegt (Drehpunkt bleibt die Struktur). */
+  /** Bild so verschieben, dass die Mitte des freien Teils in der Mitte des Bildes liegt (Drehpunkt bleibt die Struktur).
+   *  Seitlich (Dock links, Kartenspalte rechts) gilt das immer, senkrecht nur mit dem Blatt der Karte. */
   #wendeFreiAn() {
     const hoehe = this.container.clientHeight;
     const breite = this.container.clientWidth;
-    if (this.#frei && hoehe && breite) {
-      this.kamera.setViewOffset(breite, hoehe, 0, (this.#frei.unten - this.#frei.oben) / 2, breite, hoehe);
+    if (!hoehe || !breite) return;
+    const { links, rechts } = this.#seitenRand();
+    const x = (rechts - links) / 2;
+    const y = this.#frei ? (this.#frei.unten - this.#frei.oben) / 2 : 0;
+    if (x || y) {
+      this.kamera.setViewOffset(breite, hoehe, x, y, breite, hoehe);
     } else if (this.kamera.view?.enabled) {
       this.kamera.clearViewOffset();
     }
+  }
+
+  /** Layout hat sich geändert (Karte auf oder zu): Bildausschnitt neu setzen. */
+  aktualisiereRand() {
+    this.#wendeFreiAn();
+    this.zeichneBald();
   }
 
   /** Ganzes Modell, schräg von vorne. */
@@ -421,8 +441,10 @@ class Viewer {
     const stil = getComputedStyle(this.container);
     const frei = (parseFloat(stil.getPropertyValue("--frei-oben")) || 0) + (parseFloat(stil.getPropertyValue("--frei-unten")) || 0);
     const anteil = Math.max(0.5, 1 - frei / Math.max(1, this.container.clientHeight));
+    const seite = this.#seitenRand();
+    const anteilH = Math.max(0.3, 1 - (seite.links + seite.rechts) / Math.max(1, this.container.clientWidth));
     const tanV = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * anteil;
-    const tanH = tanV * this.kamera.aspect;
+    const tanH = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * this.kamera.aspect * anteil * anteilH;
     const ecke = new THREE.Vector3();
     let entfernung = 0;
     for (let i = 0; i < 8; i++) {
@@ -700,7 +722,7 @@ class Viewer {
     this.#materialien();
     const anker = struktur && !selbst ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
     this.#fuelleSchild(struktur, schild ? anker[0] : null);
-    if (!struktur && this.#frei) {
+    if (!struktur) {
       this.#frei = null;
       this.#wendeFreiAn();
     }
@@ -738,7 +760,9 @@ class Viewer {
     const hoeheGanz = Math.max(1, this.container.clientHeight);
     const anteil = this.#frei ? Math.max(0.2, (hoeheGanz - this.#frei.oben - this.#frei.unten) / hoeheGanz) : 1;
     const halbV = Math.atan(Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * anteil);
-    const halb = Math.min(halbV, Math.atan(Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * this.kamera.aspect));
+    const seite = this.#seitenRand();
+    const anteilH = Math.max(0.3, 1 - (seite.links + seite.rechts) / Math.max(1, this.container.clientWidth));
+    const halb = Math.min(halbV, Math.atan(Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * this.kamera.aspect * anteilH));
     const entfernung = THREE.MathUtils.clamp(
       (radius / Math.sin(halb)) * 1.15,
       this.steuerung.minDistance,

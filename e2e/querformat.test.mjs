@@ -42,9 +42,8 @@ test("Querformat: Dock senkrecht links, Bühne in der Mitte, Suche oben rechts",
   for (const hoch of await seite.locator(".dock-item").evaluateAll((l) => l.map((e) => e.getBoundingClientRect().height))) {
     assert.ok(hoch >= 44, `Tippfläche ${hoch} px`);
   }
-  assert.ok(buehne.x >= dock.x + dock.width, "Bühne beginnt rechts vom Dock");
+  assert.ok(buehne.x <= 0.5 && buehne.width >= BREITE - 0.5 && buehne.height >= HOEHE - 0.5, "Bühne füllt den ganzen Bildschirm");
   assert.ok(suche.x > BREITE * 0.5 && suche.y < 30, "Suche oben rechts");
-  assert.ok(buehne.x + buehne.width <= suche.x, "Bühne endet vor der Spalte rechts");
   assert.deepEqual(konsolenfehler, []);
 });
 
@@ -64,11 +63,12 @@ test("Querformat: Karte rechts als Seitenblatt, nichts überlappt, Modell im fre
   assert.ok(k.y + k.height <= HOEHE, "Karte endet im Bild");
   assert.equal(await seite.locator(".griff").isVisible(), false, "kein Griff, kein Rastpunkt-Ziehen");
   assert.ok(!schneidet(k, dock) && !schneidet(k, suche), "Karte überlappt weder Dock noch Suche");
-  assert.ok(!schneidet(k, buehne), "Karte überlappt die Bühne nicht");
-  assert.ok(!schneidet(dock, buehne), "Dock überlappt die Bühne nicht");
+  assert.ok(buehne.width >= BREITE - 0.5, "Bühne bleibt der ganze Bildschirm, die Karte liegt darüber");
   const bild = await bildAuswerten(seite);
   assert.ok(bild.anteil > 0.05, `Modell ist zu sehen (Anteil ${bild.anteil})`);
-  assert.ok(bild.mitteX > 0.2 && bild.mitteX < 0.8 && bild.mitteY > 0.2 && bild.mitteY < 0.8, `Modell sitzt in der Bühne (${bild.mitteX}, ${bild.mitteY})`);
+  const mitteX = bild.mitteX * BREITE;
+  assert.ok(mitteX > dock.x + dock.width && mitteX < k.x, `Modellmitte (${mitteX.toFixed(0)}) liegt zwischen Dock und Karte`);
+  assert.ok(bild.mitteY > 0.2 && bild.mitteY < 0.8, `Modell sitzt mittig in der Höhe (${bild.mitteY})`);
   assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, "kein Seitenscroll");
   // Ziehen am Kartenrand bewegt das Blatt nicht (kein Rastpunkt-Ziehen)
   const x = k.x + k.width / 2;
@@ -114,3 +114,33 @@ test("Querformat: iPhone SE (667 × 375) bleibt bedienbar, Quizfrage sichtbar", 
   assert.ok(feld.y >= karte.y && feld.y + feld.height <= karte.y + karte.height + 1, "Eingabefeld liegt in der Karte");
   assert.ok(karte.y + karte.height <= 375);
 });
+
+for (const [breite, hoehe] of [[932, 430], [852, 393]]) {
+  test(`Querformat ${breite} × ${hoehe}: Bühne = ganzer Bildschirm, Modell mittig im freien Bereich (ohne und mit Karte)`, { timeout: 90_000 }, async (t) => {
+    const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe });
+    const buehne = await kasten(seite, "#buehne");
+    assert.ok(buehne.x <= 0.5 && buehne.y <= 0.5 && buehne.width >= breite - 0.5 && buehne.height >= hoehe - 0.5, "Bühne füllt den ganzen Bildschirm");
+    const dock = await kasten(seite, "#ebenen-feld");
+    assert.ok(dock.height > dock.width * 3, `Dock steht auch bei ${breite} px senkrecht`);
+    // Ohne Karte: Mitte zwischen Dock und rechtem Rand (nur die schmale Suchzeile oben rechts)
+    let bild = await bildAuswerten(seite);
+    let mitte = bild.mitteX * breite;
+    const links = dock.x + dock.width;
+    assert.ok(Math.abs(mitte - (links + breite) / 2) < breite * 0.06, `ohne Karte: Mitte ${mitte.toFixed(0)} ≈ ${((links + breite) / 2).toFixed(0)}`);
+    assert.ok(bild.anteil > 0.03, `Modell groß genug (Anteil ${bild.anteil})`);
+    // Mit Karte: Mitte zwischen Dock und Karte
+    await seite.evaluate(() => window.__atlas.waehle("femur-r"));
+    await seite.locator("#karte").waitFor({ state: "visible", timeout: 3000 });
+    await seite.waitForFunction(() => !document.getElementById("karte").getAnimations().length, null, { timeout: 5000 });
+    await seite.waitForTimeout(1200);
+    const k = await kasten(seite, "#karte");
+    bild = await bildAuswerten(seite);
+    mitte = bild.mitteX * breite;
+    assert.ok(mitte > links && mitte < k.x, `mit Karte: Mitte ${mitte.toFixed(0)} zwischen Dock (${links.toFixed(0)}) und Karte (${k.x.toFixed(0)})`);
+    assert.ok(Math.abs(mitte - (links + k.x) / 2) < (k.x - links) * 0.2, `mit Karte: Mitte ${mitte.toFixed(0)} ≈ ${((links + k.x) / 2).toFixed(0)}`);
+    // Karte zu: Modell rückt wieder in die Mitte des größeren freien Bereichs
+    await seite.evaluate(() => window.__atlas.waehle(null));
+    await seite.waitForTimeout(300);
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
