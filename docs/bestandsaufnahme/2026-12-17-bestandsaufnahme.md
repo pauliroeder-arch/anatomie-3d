@@ -119,3 +119,170 @@ Kein Framework, ES-Module, three.js über Import-Map (CDN), Auslieferung als **e
 | Engstellen-Marker, Lähmungsbilder, Fallbeispiele | P4 | Daten teils vorhanden: 11 von 37 Nerven mit „Ausfall“, 4 mit „Engstelle“ |
 | Schädel, Halsmuskeln, Gefäße | P5 | Gefäße nur als Text (Abschnitt 5 der Zusammenfassung) |
 | Hinweis im Info-Dialog, was gespeichert wird; Export/Import | P6 | Info-Dialog hat Quellen, Tastenkürzel, Programm, Inhalte, **nichts zum Speichern** |
+
+---
+
+## 4. Ablauf-Befunde je Gerät
+
+Läufe: `lauf.mjs` (Playwright, Touch-Tipps auf Handy/iPad, Maus am Desktop, Faktor 1). **Frei** = Anteil der Bildfläche, der nicht von Leiste, Karte, Dock, Chips oder Tour-Leiste bedeckt ist (Raster 40 px). Tastatur: iPhone hoch 291 px, iPhone quer 200 px, iPad hoch 313 px, iPad quer 400 px (aus Erfahrungswerten, **nicht** vom echten Gerät).
+
+### 4.1 Tipps bis zum Ziel (gleich auf allen Geräten)
+
+| Ablauf | Tipps | Anmerkung |
+|---|---:|---|
+| Struktur suchen → Karte | **2** (Feld, Vorschlag) + Tippen | Muskelebene schaltet sich dabei **von selbst** ein |
+| Ebene an/aus | **1** | Dock, immer sichtbar |
+| Durchsicht ändern | **2** (Knopf „Durchsicht“, Schieber) | Schieber gilt der obersten sichtbaren Ebene |
+| Isolieren / wieder zeigen | **3** / **1** (Suche 2 + Knopf; „Alles zeigen“) | Knopf in der Karte |
+| Wegnehmen / zurückholen | **2 / 1** (Doppeltipp; „Alle zeigen“) | **bestätigt** |
+| Ansicht zurücksetzen | **1** (Knopf 44 × 44) oder Doppeltipp leer | erscheint erst nach Drehen |
+| Tour starten → erster Schritt | **2** (leere Suche, Tour) | danach **1** je Schritt; „Hüftgelenk“ = 11 Schritte |
+| Quiz Antippen: eine Frage | **3** + Felder (Schalter, Struktur, Auflösen) | Muskel: 4 Felder + 2 Selbstbewertungen + Weiter ≈ **9** |
+| Auto-Abfrage starten | **2** (Schalter, „Abfrage starten“) | 10er-Runde, falsche kommen wieder |
+| Fortschritt zurücksetzen | **2** (Knopf, Rückfrage innerhalb 5 s) | **kein Rückgängig**, Knopf steht neben „Abfrage beenden“ |
+
+### 4.2 iPhone 15 hoch (393 × 659)
+
+| Ablauf | Befund | Bild |
+|---|---|---|
+| Start | Poster-Silhouette nach 0,25 s, „Modell wird geladen … 2,6 von 2,6 MB“; fertig nach 3–4 s (lokal). Frei 82 % | [01](2026-12-17/iphone15-hoch-01-start-poster.jpg), [02](2026-12-17/iphone15-hoch-02-start-fertig.jpg) |
+| Suche | 2 Vorschläge, Liste 118 px hoch, nichts verdeckt | [03](2026-12-17/iphone15-hoch-03-suche-vorschlaege.jpg) |
+| Karte (M. gluteus medius) | Karte 303 px = **46 %** Höhe, **39 % frei**; sichtbar nur Kopf + U, A, I (Rest scrollt), Funktion unter „mehr“ | [04](2026-12-17/iphone15-hoch-04-karte-muskel-erster-stand.jpg) |
+| Ebenen + Durchsicht | Dock 64 px, Regler 86 px; mit allen 5 Ebenen weiter 39 % frei, Modell hinter der Karte kaum erkennbar | [06](2026-12-17/iphone15-hoch-06-ebene-muskeln-an.jpg), [07](2026-12-17/iphone15-hoch-07-durchsicht-50.jpg), [09](2026-12-17/iphone15-hoch-09-alle-ebenen.jpg) |
+| Isolieren | Chip „Isoliert“ 194 × 52, frei 36 % | [10](2026-12-17/iphone15-hoch-10-isoliert.jpg) |
+| Doppeltipp | „1 ausgeblendet“-Chip 317 × 52; leere Fläche → Zurücksetzen-Knopf 44 × 44 | [11](2026-12-17/iphone15-hoch-11-doppeltipp-struktur.jpg) |
+| Touren | 7 Einträge in der leeren Suche (Liste 395 px); Tour-Schritt: Modell nur **28 % frei**, **Tourname abgeschnitten** („Hüftgelenk: Knochen, B…“), Karte zeigt 2 Zeilen | [12](2026-12-17/iphone15-hoch-12-leere-suche-touren.jpg), [13](2026-12-17/iphone15-hoch-13-tour-schritt1.jpg), [14](2026-12-17/iphone15-hoch-14-tour-schritt2.jpg) |
+| Quiz-Leiste | 140 px (Stand, Balken, **„Fortschritt zurücksetzen“ neben dem Startknopf**, Hinweis) | [15](2026-12-17/iphone15-hoch-15-quiz-an.jpg) |
+| Quiz Knochenfrage | Karte 249 px = 38 %, 1 Feld; Modell **28 % frei** | [16](2026-12-17/iphone15-hoch-16-quiz-frage.jpg) |
+| **Quiz Muskelfrage** | Karte 303 px, Inhalt **503 px** (nur 60 % sichtbar), 4 Felder; **„Auflösen“ bei y = 716 > 659 → nur durch Scrollen in der Karte** | [18b](2026-12-17/iphone15-hoch-18b-quiz-muskelfrage.jpg) |
+| **Quiz mit Tastatur** | Felder **Ansatz und Innervation verdeckt**; zwischen Quiz-Leiste (bis y 214) und Karte (ab y 274) bleiben **60 px Modell** (9 % der Höhe). Autofokus öffnet die Tastatur bei jeder Frage sofort | [17](2026-12-17/iphone15-hoch-17-quiz-tastatur-simuliert.jpg), [18c](2026-12-17/iphone15-hoch-18c-quiz-muskel-tastatur-simuliert.jpg) |
+| Quiz Auflösung | 6 Knöpfe (4 × „doch richtig“, „Karte zeigen“, „Weiter“), Inhalt **1002 px** in 301 px Karte = **3,3 Bildschirme scrollen** | [18d](2026-12-17/iphone15-hoch-18d-quiz-muskel-aufloesung.jpg) |
+| Auto-Abfrage | „Frage 1 von 10 · 0 von 367 geschafft“; frei 28 % | [19](2026-12-17/iphone15-hoch-19-quiz-runde-frage.jpg) |
+
+### 4.3 iPhone 15 quer (734 × 343)
+
+| Ablauf | Befund | Bild |
+|---|---|---|
+| Layout | Dock senkrecht links (72 px), Spalte rechts 294 px; Karte 253 px; frei 57 % | [04](2026-12-17/iphone15-quer-04-karte-muskel-erster-stand.jpg) |
+| Tour | Leiste 120 px hoch von 343 → frei 45 % | [13](2026-12-17/iphone15-quer-13-tour-schritt1.jpg) |
+| **Quiz (freies Üben)** | Quiz-Leiste 230 px, **Frage-Karte nur 28 px** (8 % der Höhe; Inhalt 481 px, sichtbar 26 px): **Frage nicht benutzbar** | [18b](2026-12-17/iphone15-quer-18b-quiz-muskelfrage.jpg), [16](2026-12-17/iphone15-quer-16-quiz-frage.jpg) |
+| Quiz-Runde | Karte 177 px (52 %), 2 Felder; knapp, aber bedienbar | [19](2026-12-17/iphone15-quer-19-quiz-runde-frage.jpg) |
+| Tastatur 200 px | Tastatur bedeckt fast die ganze Spalte (Oberkante y = 143 von 343), Feld verdeckt | [17](2026-12-17/iphone15-quer-17-quiz-tastatur-simuliert.jpg) |
+
+### 4.4 iPad Pro 11 hoch (834 × 1194)
+
+| Ablauf | Befund | Bild |
+|---|---|---|
+| Layout | Dock mittig 480 px, Karte 600 × 480 (**40 %**), Quiz-Leiste volle Breite oben (814 × 140); frei 57 % (Karte), 76 % (Quiz-Leiste) | [04](2026-12-17/ipad11-hoch-04-karte-muskel-erster-stand.jpg), [15](2026-12-17/ipad11-hoch-15-quiz-an.jpg) |
+| Quiz mit Tastatur 313 px | Feld knapp verdeckt (Feldkante y 1035 > Tastatur y 881), aber **72 %** Modell oberhalb; Muskelfrage 35 % Höhe, Auflösen erreichbar | [17](2026-12-17/ipad11-hoch-17-quiz-tastatur-simuliert.jpg), [18b](2026-12-17/ipad11-hoch-18b-quiz-muskelfrage.jpg) |
+| Tour | Leiste 480 × 120 über dem Dock, Karte 406 px, frei 57 % | [13](2026-12-17/ipad11-hoch-13-tour-schritt1.jpg) |
+
+### 4.5 iPad Pro 11 quer (1194 × 834) und Desktop (1440 × 900)
+
+| Ablauf | Befund | Bild |
+|---|---|---|
+| Layout | Seitenspalte 404 px rechts, Modell links; frei 65 %; **gute Aufteilung** | [04](2026-12-17/ipad11-quer-04-karte-muskel-erster-stand.jpg), [04](2026-12-17/desktop-1440-04-karte-muskel-erster-stand.jpg) |
+| Quiz | Frage-Karte 592 px (71 %), 4 Felder und Auflösen sichtbar, Tastatur (400 px) verdeckt das Feld **nicht** (iPad quer) | [16](2026-12-17/ipad11-quer-16-quiz-frage.jpg), [18b](2026-12-17/ipad11-quer-18b-quiz-muskelfrage.jpg) |
+| Desktop | Alles bedienbar; Quiz-Karte 658 px; Tastenkürzel vorhanden | [16](2026-12-17/desktop-1440-16-quiz-frage.jpg) |
+
+### 4.6 Fehlerzustände (iPhone 15 hoch, `fehler.mjs`, `fehler3.mjs`)
+
+| Zustand | Ergebnis | Bild |
+|---|---|---|
+| **`localStorage` wirft** | App startet, Karte und Stern funktionieren, **keine Konsolenfehler** | [fehler-1](2026-12-17/fehler-1-ohne-localstorage.jpg) |
+| **Datenbank antwortet nie** (`claude.use` hängt) | „Abfrage starten“ zeigt **7 s lang nichts**, erst dann Frage 1 (Zeitlimit 10 s ab Seitenstart); Hinweis „Fortschritt wird nur bis zum Schließen gemerkt.“ | [fehler-2](2026-12-17/fehler-2-datenbank-haengt.jpg) |
+| **Datenbank liest, aber `set` scheitert** | Hinweis erscheint nach dem ersten „Weiter“ (richtig): „Fortschritt wird nur bis zum Schließen gemerkt.“, Zähler zählt weiter (1 von 240) | [fehler-3](2026-12-17/fehler-3-speichern-scheitert.jpg) |
+| **Kein WebGL** | Text „Dieses Gerät kann die 3D-Ansicht nicht anzeigen.“ + „Suche und Karten funktionieren trotzdem.“, Suche und Karte gehen | [fehler-4](2026-12-17/fehler-4-ohne-webgl.jpg) |
+| **Ebene lädt nicht** (`muskeln.glb` abgebrochen) | Hinweis „Die Muskeln konnten nicht geladen werden.“, Schalter springt zurück auf aus | [fehler-5](2026-12-17/fehler-5-ebene-ladefehler.jpg) |
+| **Laden langsam („Fast 3G“)** | Poster nach 1,3 s, dann **38 s** Ladezeichnung (7,65 MB), Modell bereit nach 41,6 s; kein Abbruch, aber lange Wartezeit (siehe 5.2) | – |
+| **Zeitabhängige Tests** | siehe 5.4 | – |
+
+**Nicht geprüft:** echtes iOS-Verhalten der Tastatur (Seitenverschiebung, `visualViewport`), Berührungsgefühl des Blatts, Apple-Pencil, VoiceOver, Safari-Eigenheiten, Artifact-Umgebung von claude.ai (echte `claude.use("db")`-Antwortzeiten).
+
+---
+
+## 5. Messwerte
+
+Umgebung: Linux-Container, Chromium (Playwright), **Software-WebGL**, `dist/index.html` mit `npm run einzeldatei` neu gebaut (0,6 s).
+
+### 5.1 Seitengröße (`dist/index.html`)
+
+| Teil | MB | Anteil |
+|---|---:|---:|
+| Modell Knochen | 2,38 | 31,0 % |
+| Modell Muskeln | 1,53 | 20,0 % |
+| Modell Knorpel | 0,81 | 10,6 % |
+| Daten (`strukturen.json`) | 0,78 | 10,1 % |
+| Modell Organe | 0,72 | 9,4 % |
+| Modell Bänder | 0,67 | 8,8 % |
+| Modell Nerven | 0,53 | 6,9 % |
+| Code (gebündelt) | 0,17 | 2,2 % |
+| HTML/CSS/Poster | 0,06 | 0,8 % |
+| **Gesamt** | **7,65** | **64 % von 12,0 MB** |
+
+Frei: **4,35 MB**. three.js (≈ 1–2 MB, CDN) kommt zusätzlich und zählt nicht mit. Ein Schädel in der Dichte der Knochen (181 Knochen = 2,38 MB) wäre grob **0,3–0,6 MB** (Schätzung, nicht gemessen).
+
+### 5.2 Ladezeit (Chromium, 393 × 659, Seite aus dem lokalen Server; three.js lokal, also **nicht** gedrosselt)
+
+| Bedingung | Erstbild (FCP) | Seite komplett | Modell bereit |
+|---|---:|---:|---:|
+| ohne Drosselung | 0,08 s | 0,09 s | 3,2 s |
+| „Fast 3G“ (1,6 Mbit/s ↓, 750 kbit/s ↑, 150 ms) | **1,3 s** | **38,4 s** | **41,6 s** |
+
+Die Seite wird beim Laden schon gezeichnet (Poster + Lichtpunkt), aber **die Knochen sind erst nach dem ganzen Download da**: alle sechs Modelle stecken in der einen Datei, auch die vier Ebenen, die beim Start aus sind.
+
+### 5.3 Bildzeit beim Drehen (`scripts/messung-bildzeit.mjs`, Muskeln + Organe, CPU 4×)
+
+| Lauf | Bilder in 4 s | Mittel | Median | p95 | Pixelverhältnis |
+|---|---:|---:|---:|---:|---:|
+| 1 | 13 | 392 ms | 467 ms | 783 ms | 1,33 |
+| 2 | 14 | 352 ms | 450 ms | 650 ms | 1,33 |
+| 3 | 14 | 326 ms | 467 ms | 600 ms | 1,33 |
+
+**Nur Richtung, kein Gerätewert** (Software-GL; `docs/pruefung-stufe-8b-d-bildzeit.md` nennt 256–276 ms nachher in einer anderen Umgebung). Diese Werte sind die **Ausgangsbasis für „höchstens +10 % je Paket“** in genau dieser Umgebung. Die Last ist hoch: alle 5 Ebenen = **951 Draw-Calls, 833 Geometrien, 2,11 Mio. Dreiecke**.
+
+### 5.4 Speicher (JS-Heap, `Performance.getMetrics` nach GC) und GL-Last
+
+| Zustand | JS-Heap | Geometrien | Dreiecke | Draw-Calls |
+|---|---:|---:|---:|---:|
+| Start (Knochen) | 8,4 MB | 182 | 728 000 | 182 |
+| + Muskeln | 12,6 MB | | | |
+| + Bänder (mit Knorpel) | 17,5 MB | | | |
+| + Nerven | 21,8 MB | | | |
+| + Organe (alle 5) | **22,4 MB** | **833** | **2 108 682** | **951** |
+
+DOM: 766 Knoten, 3 Texturen. **GPU-Speicher nicht messbar** (Software-GL); die 2,1 Mio. Dreiecke sind der Wert, der auf alten iPhones zählt.
+
+### 5.5 Tests
+
+| Art | Anzahl | Ergebnis | Laufzeit |
+|---|---:|---|---:|
+| `npm test` (Node) | 128 | **128 grün** | 2,2 s |
+| `pytest` | 375 | **275 grün, 100 übersprungen** (52 brauchen `daten/Startup.blend`, 11 + 2 + 2 + 1 brauchen Pipeline-Ergebnisse `build/…`, Rest je Bedingung) | 45 s |
+| `npm run e2e` (Playwright) | 161 | **159 grün, 2 rot** | **363 s** (während andere Messläufe liefen) |
+
+**Wackelig / rot:**
+1. `e2e/feinschliff.test.mjs:336` „7: Ausblenden dauert 280 ms mit Deckkraft und Schrumpfen“: `mitte.deckkraft < 1 && > 0` ist falsch (Messfenster verfehlt).
+2. `e2e/orientierung.test.mjs:45` „Gesten-Hilfe: erscheint beim ersten Start nach 3 s …“: „auch nach 1 s noch nicht“.
+
+Beide fielen auch **einzeln** erneut durch (21 von 23 grün in beiden Dateien, 131 s). Ursache nicht geklärt; beide messen Zeitfenster, Software-GL ist langsam. Der Masterprompt verlangt „alles grün“; **in dieser Umgebung stimmt das nicht**. Langsamste Tests: „Weggenommenes bleibt unabhängig von Isolierung …“ 59 s, „Leistung: Handy-Emulation“ 38 s.
+
+**Lücken:** kein Unit-Test für `verlauf.js`, `tastatur.js`, `viewer.js`; Quiz-Wertung nur gegen Beispiele (`test-js/pruefen.test.mjs`, 12 Tests), nicht gegen alle 439 Fragen.
+
+### 5.6 Barrierefreiheit
+
+**axe-core wurde nicht ausgeführt:** der Download von `cdn.jsdelivr.net` ging (200, 553 KB), aber die Berechtigungsprüfung lehnte das Ausführen des Fremdskripts im Browser ab. Ersatz: **eigene Prüfung** (`pruefung-a11y.mjs`, ohne Fremdcode).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Tippflächen ≥ 44 px | Start: **0** darunter. Bei geöffneter Karte/Regler: **„Fehler melden“ 117 × 40**, **Durchsicht-Schieber 286 × 40** |
+| Namen für Bedienelemente | alle haben einen Namen (Schieber über `aria-labelledby`) |
+| Fokusring | `outline: solid 2px #8fd0f5` vorhanden |
+| Kontrast (Tokens) | Text `#eee8dc` auf `#1b232b` **13,0:1**; „leise“ `#9aa4ad` **6,3:1**; Eis `#8fd0f5` **9,5:1**; Knopftext auf Eis **9,1:1**; Richtig `#7fd19a` **8,7:1**; Falsch `#ff8f80` **7,2:1** |
+| Kontrast über hellem Knochen | **„leise“-Text auf Glas über hellem Modell ≈ 4,0–4,2:1** (Näherung aus Bildproben, Untertitel „Knochen“/„Muskel“ 15 px) → knapp unter 4,5:1 |
+| `prefers-reduced-motion` | **schaltet alles ab** (`animation/transition: none`), Recherche empfiehlt weiches Einblenden statt Aus |
+| `prefers-reduced-transparency` | nicht vorhanden |
+| Sprache, Live-Regionen | `<html lang="de">`, 5 `role="status"`/`aria-live` |
+| Screenreader im Modell | `#ansicht role="img"` mit festem Text; **keine** Auswahl-Ansage der 3D-Struktur (Karte ist erreichbar) |
+
+Die Zahlen aus der Bildprobe haben Fehler an animierten Knöpfen (Messfehler, nicht gewertet).
