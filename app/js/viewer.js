@@ -32,7 +32,7 @@ const AUSSEHEN = {
   knochen: { farbe: KNOCHEN, rauheit: 0.8 },
   muskel: { farbe: MUSKEL, rauheit: 0.55 },
   sehne: { farbe: SEHNE, rauheit: SEHNE_RAUHEIT },
-  band: { farbe: 0xe6e3dc, rauheit: 0.3 },
+  band: { farbe: 0xd9d5cb, rauheit: 0.45 },
   faserknorpel: { farbe: 0xd2e0ea, rauheit: 0.45 },
   fett: { farbe: 0xe5c46a, rauheit: 0.6 },
   schleimbeutel: { farbe: 0xbcd6ea, rauheit: 0.3, deckkraft: 0.45 },
@@ -1282,7 +1282,8 @@ const ARTEN = {
   glatt: { struktur: "keine" },
   muskel: { struktur: "faser", bump: 2.5e-4, fasern: [380, 1100], kontrast: 0.18 },
   sehne: { struktur: "faser", umgebung: true, bump: 8e-5, fasern: [500, 1400], kontrast: 0.05, sheen: 0.6, sheenRauheit: 0.35, sheenFarbe: 0xf2eefc },
-  band: { struktur: "keine", umgebung: true, clearcoat: 0.3, clearcoatRauheit: 0.25 },
+  // Bänder: straffes kollagenes Gewebe, matt-seidig statt nass (mit Umgebung + Clearcoat wirkten sie überstrahlt)
+  band: { struktur: "faser", bump: 6e-5, fasern: [600, 1600], kontrast: 0.06, sheen: 0.35, sheenRauheit: 0.5, sheenFarbe: 0xe8e4da },
   knorpel: { struktur: "keine", umgebung: true, clearcoat: 0.85, clearcoatRauheit: 0.1, wrap: 0.6, tint: [0.55, 0.85, 1.25] },
   nerv: { struktur: "faser", umgebung: true, bump: 6e-5, fasern: [900, 2400], kontrast: 0.1, sheen: 0.6, sheenRauheit: 0.4, sheenFarbe: 0xfff0b4 },
   organ: { struktur: "keine", umgebung: true, clearcoat: 0.5, clearcoatRauheit: 0.2, wrap: 0.5, tint: [1.25, 0.5, 0.4] },
