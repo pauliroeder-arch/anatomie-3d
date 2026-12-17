@@ -1,0 +1,51 @@
+# Bewegungen: Agonisten, Synergisten, Antagonisten (für den Lernmodus „Bewegung“)
+
+Stand 17.12.2026. Datengrundlage für die Quizfragen „Welche Muskeln arbeiten bei …?“. **Keine Code-Änderung**, nur Recherche.
+
+## Lesehilfe
+
+**Quellenkürzel** (Spalte „Quelle“):
+
+- **A4** = `content/zusammenfassung.md`, Abschnitt 4 (Bewegungstabellen, Muskel-Skript; Beinbewegungen).
+- **A3** = Spalte „Funktion“ in Abschnitt 3 (Beinmuskeln), dort selbst mit DC/WP belegt.
+- **A3b** = Spalte „Funktion“ in Abschnitt 3b (Arm und Rumpf), dort selbst mit DC/WP belegt (Abschnitt 3b nennt keine Skript-Tabelle; Abschnitt 4 deckt nur das Bein ab).
+- **DC** = [DocCheck Flexikon](https://flexikon.doccheck.com/de/), **WP** = [deutsche Wikipedia](https://de.wikipedia.org/), jeweils mit Link in der Zeile oder unter der Tabelle.
+
+**Einteilung der Spalten** (damit die App sie einheitlich liest):
+
+- **Agonisten** = bei A4 die mit „1.“ und „2.“ nummerierten Muskeln. Nennt A4 keine Nummern (Knie, Zehen), gelten alle genannten Hauptmuskeln als Agonisten (Hinweis darunter). Bei Arm und Rumpf gelten Muskeln als Agonisten, deren Funktion in A3b als Hauptfunktion (z. B. „stärkster“, „wichtigster“, „Hauptarbeit“) oder als erste Aufgabe genannt ist.
+- **Synergisten** = übrige in A4 bzw. A3/A3b genannte Mitarbeiter derselben Bewegung.
+- **Antagonisten** = Agonisten (und Synergisten) der **Gegenbewegung** in derselben Tabelle (z. B. Flexion ↔ Extension). Das ist die Definition, keine eigene Aussage der Quelle; Quelle ist deshalb die Zeile der Gegenbewegung.
+- **Bewegungsausmaß** (Neutral-Null, aktiv) steht in der Spalte „Bewegung“ **nur dort, wo A4 es nennt** (Bein).
+
+**Namen** wie in den Tabellen von Abschnitt 3/3b. Gruppenbegriffe aus A4 sind so aufgelöst:
+
+- Iliopsoas = Psoas major + Iliacus
+- Quadriceps = Rectus femoris, Vastus medialis, Vastus lateralis, Vastus intermedius
+- Triceps surae = Gastrocnemius + Soleus
+- Ischiokrurale = Biceps femoris (Caput longum), Semitendinosus, Semimembranosus
+- pelvitrochantäre Muskeln = Piriformis, Obturatorius internus, Gemellus superior, Gemellus inferior, Quadratus femoris (Abschnitt 5, „Direkte Äste“)
+- Adduktoren = Obturatorius externus, Pectineus, Adductor longus, Adductor brevis, Adductor magnus, Gracilis (Tabelle „Adduktoren“ in Abschnitt 3)
+- Biceps femoris ohne Zusatz = Caput longum + Caput breve; Deltoideus, Trapezius, Biceps brachii, Triceps brachii mit Teil in Klammern.
+
+---
+
+## Hüftgelenk (Art. coxae)
+
+Quelle der Bewegungen und Reihenfolge: A4. Drehpunkt Flexion/Extension: Trochanter major; Abduktion/Adduktion: SIAS.
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Flexion** (130°, Start RL, Hüfte 0°) | Iliopsoas (Psoas major, Iliacus), Rectus femoris | Tensor fasciae latae, Sartorius, Gluteus medius + Gluteus minimus (vordere Teile), Adduktoren außer Adductor magnus und Obturatorius externus (Pectineus, Adductor longus, Adductor brevis, Gracilis) | Gluteus maximus, Biceps femoris (Caput longum), Semitendinosus, Semimembranosus, Adductor magnus, pelvitrochantäre Muskeln (siehe Extension) | Iliopsoas = stärkster Hüftbeuger; beidseitig: Aufrichten des Rumpfes aus der Rückenlage (Iliacus). Rectus femoris: mehr Kraft in der Hüfte bei gebeugtem Knie. Sartorius: Schneidersitz | A4; A3 (DC, WP) |
+| **Extension** (10°, Start RL/SL/BL, Gegenbein im Thomas-Handgriff) | Gluteus maximus, Ischiokrurale (Biceps femoris Caput longum, Semitendinosus, Semimembranosus) | Gluteus medius + Gluteus minimus (hintere Teile), Adductor magnus, pelvitrochantäre Muskeln (Piriformis, Obturatorius internus, Gemellus superior, Gemellus inferior, Quadratus femoris) | Iliopsoas, Rectus femoris, Tensor fasciae latae, Sartorius, Pectineus, Adductor longus, Adductor brevis, Gracilis | Gluteus maximus: für den aufrechten Gang unerlässlich; verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn. Ausfall: Probleme beim Aufstehen und Treppensteigen (DC) | A4; A3 (DC, WP); Klinik DC |
+| **Abduktion** (50°, Start RL, Becken fixiert) | Gluteus medius, Gluteus minimus, Tensor fasciae latae | Piriformis, Gluteus maximus (kraniale Teile) | Adductor magnus, Adductor longus, Adductor brevis, Pectineus, Gracilis, Obturatorius externus, Gluteus maximus (kaudale Teile), Quadratus femoris | Gluteus medius = wichtigster Abduktor: verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Gluteus minimus stabilisiert mit dem Gluteus medius beim Gehen das Becken | A4; A3 (DC, WP) |
+| **Adduktion** (30°, Start RL, Becken fixiert) | Adductor magnus (stärkster), Adductor longus | übrige Adduktoren (Adductor brevis, Pectineus, Gracilis, Obturatorius externus), Gluteus maximus (kaudale Teile), Quadratus femoris | Gluteus medius, Gluteus minimus, Tensor fasciae latae, Piriformis, Gluteus maximus (kraniale Teile) | Pectineus stabilisiert das Becken in Frontal- und Sagittalebene (DC) | A4; A3 (DC, WP) |
+| **Innenrotation** (40°, Start RL gestrecktes Bein oder Hüfte + Knie 90°) | Gluteus medius + Gluteus minimus (vordere Teile), Tensor fasciae latae | Adductor magnus (oberflächlicher Teil) | Gluteus maximus, pelvitrochantäre Muskeln, Gluteus medius + Gluteus minimus (hintere Teile), Adductor magnus (tiefer Teil), Sartorius, Biceps femoris (Caput longum), Iliopsoas | Piriformis wird ab etwa 80° Hüftflexion Innenrotator (DC) | A4; A3 (DC) |
+| **Außenrotation** (50°, Start wie Innenrotation) | Gluteus maximus, pelvitrochantäre Muskeln (Piriformis, Obturatorius internus, Gemellus superior, Gemellus inferior, Quadratus femoris) | Gluteus medius + Gluteus minimus (hintere Teile), Adductor magnus (tiefer Teil), Sartorius, Biceps femoris (Caput longum), Iliopsoas | Gluteus medius + Gluteus minimus (vordere Teile), Tensor fasciae latae, Adductor magnus (oberflächlicher Teil) | Quadratus femoris = nach dem Gluteus maximus zweitstärkster Außenrotator (WP) | A4; A3 (DC, WP) |
+
+**Hinweise zur Hüfte**
+
+- Je nach Ausgangsstellung kann der Iliopsoas innen- oder außenrotieren (DC, WP); das Quiz sollte ihn bei Außenrotation nur als Synergist werten, wie A4 es tut.
+- Bei gebeugter Hüfte arbeiten Obturatorius internus, Gemellus superior und Quadratus femoris als Abduktoren (DC, WP; A3); in Normalstellung unterstützen Obturatorius internus und Gemellus superior Extension + Adduktion (DC; A3).
+- Gracilis: Hüfte Adduktion, Flexion (DC, WP), Innenrotation (WP; A3). A4 listet ihn nur bei der Flexion (unter „Adduktoren“).
+- Quellen: [DC Hüftgelenk](https://flexikon.doccheck.com/de/H%C3%BCftgelenk), [WP Hüftgelenk](https://de.wikipedia.org/wiki/H%C3%BCftgelenk) (Gelenkseiten; Muskel-Zuordnung kommt aus A4/A3).
