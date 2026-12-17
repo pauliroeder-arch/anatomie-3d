@@ -144,3 +144,64 @@ for (const [breite, hoehe] of [[932, 430], [852, 393]]) {
     assert.deepEqual(konsolenfehler, []);
   });
 }
+
+for (const [breite, hoehe] of [[932, 430], [852, 393], [667, 375]]) {
+  test(`Querformat ${breite} × ${hoehe}: aktive Ebene rückt nach rechts, Lichtpunkt neben dem Symbol, Beschriftung ganz`, { timeout: 90_000 }, async (t) => {
+    const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe });
+    await seite.waitForTimeout(500);
+    const messen = () =>
+      seite.evaluate(() => {
+        const dock = document.getElementById("ebenen-feld").getBoundingClientRect();
+        return [...document.querySelectorAll(".dock-item")].map((el) => {
+          const r = el.getBoundingClientRect();
+          const symbol = el.querySelector("svg").getBoundingClientRect();
+          const wort = el.querySelector("span");
+          const w = wort.getBoundingClientRect();
+          const punkt = el.dataset.ebene ? getComputedStyle(el, "::after") : null;
+          const p = punkt && { x: r.x + parseFloat(punkt.left), y: r.y + parseFloat(punkt.top), b: parseFloat(punkt.width), h: parseFloat(punkt.height) };
+          return {
+            ebene: el.dataset.ebene ?? "knopf",
+            an: Boolean(el.querySelector("input:checked")),
+            symbolX: symbol.x + symbol.width / 2,
+            abgeschnitten: wort.scrollWidth > wort.clientWidth + 0.5,
+            wortLinks: w.x,
+            wortRechts: w.x + w.width,
+            wortOben: w.y,
+            wortUnten: w.y + w.height,
+            punkt: p,
+            links: r.x,
+            rechts: r.x + r.width,
+            dockRechts: dock.x + dock.width,
+          };
+        });
+      });
+    // Knochen ist an: seine Mitte liegt rechts der inaktiven Ebenen
+    let eintraege = await messen();
+    const knochen = eintraege.find((e) => e.ebene === "knochen");
+    const baender = eintraege.find((e) => e.ebene === "baender");
+    assert.ok(knochen.an && !baender.an);
+    assert.ok(knochen.symbolX > baender.symbolX + 4, `aktive Ebene rechts (${knochen.symbolX.toFixed(1)} > ${baender.symbolX.toFixed(1)})`);
+    // alle Ebenen an
+    for (const id of ["baender", "nerven", "muskeln", "organe"]) await seite.locator(`#ebene-${id}`).evaluate((e) => e.click());
+    await seite.waitForTimeout(700);
+    eintraege = await messen();
+    for (const e of eintraege) {
+      assert.ok(!e.abgeschnitten, `${e.ebene}: Beschriftung nicht abgeschnitten`);
+      assert.ok(e.wortLinks >= e.links - 0.5 && e.wortRechts <= e.dockRechts + 0.5, `${e.ebene}: Beschriftung im Dock`);
+      if (!e.punkt) continue;
+      const p = e.punkt;
+      const ueberlappt = p.x < e.wortRechts && p.x + p.b > e.wortLinks && p.y < e.wortUnten && p.y + p.h > e.wortOben;
+      assert.ok(!ueberlappt, `${e.ebene}: Lichtpunkt überlappt das Wort nicht`);
+      assert.ok(p.x > e.symbolX, `${e.ebene}: Lichtpunkt rechts neben dem Symbol`);
+      assert.ok(p.x + p.b <= e.dockRechts, `${e.ebene}: Lichtpunkt im Dock`);
+    }
+    // Rand: überall rechts der Leiste höchstens so weit wie die Wölbung, keine Linie schneidet die Ecke (Grat startet unter der Rundung)
+    const grat = await seite.locator(".dock-kante .grat").getAttribute("d");
+    const punkte = [...grat.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const breiteLeiste = (await kasten(seite, "#ebenen-feld")).width;
+    const ersteMitWoelbung = punkte.find(([x]) => x > breiteLeiste + 0.5);
+    const rundung = 22;
+    assert.ok(!ersteMitWoelbung || ersteMitWoelbung[1] >= rundung - 1, `Wölbung beginnt unter der Rundung (y ${ersteMitWoelbung?.[1]})`);
+    assert.deepEqual(konsolenfehler, []);
+  });
+}

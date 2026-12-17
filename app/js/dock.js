@@ -37,12 +37,15 @@ export function umriss({ laenge, tiefe, rund, raum, senkrecht, woelbungen }) {
   const r = Math.min(rund, laenge / 2, tiefe / 2);
   const k = r * (1 - KAPPA);
   const rand = [];
+  // Senkrecht: Die Wölbung beginnt erst unterhalb der Eckenrundung (oben wie unten) und blendet über SCHULTER ein, sonst
+  // schneiden sich Rundung und Wölbung und der Rand knickt an der Ecke.
+  const fenster = (u) => (senkrecht ? glatt((u - r) / SCHULTER) * glatt((laenge - r - u) / SCHULTER) : 1);
   for (let u = 0; u <= laenge + 1e-6; u += SCHRITT) {
     const ecke = u < r ? -(r - Math.sqrt(Math.max(0, r * r - (r - u) ** 2))) : u > laenge - r ? -(r - Math.sqrt(Math.max(0, r * r - (u - (laenge - r)) ** 2))) : 0;
-    rand.push([u, ecke + profil(woelbungen, u)]);
+    rand.push([u, ecke + profil(woelbungen, u) * fenster(u)]);
   }
   const letzte = rand.at(-1);
-  if (letzte[0] < laenge) rand.push([laenge, -r + profil(woelbungen, laenge)]);
+  if (letzte[0] < laenge) rand.push([laenge, -r + profil(woelbungen, laenge) * fenster(laenge)]);
   const kante = rand.map(([u, h], i) => `${i ? "L" : "M"}${p(u, h)}`).join("");
   const rahmen =
     `${kante}L${p(laenge, -tiefe + r)}C${p(laenge, -tiefe + k)} ${p(laenge - k, -tiefe)} ${p(laenge - r, -tiefe)}` +

@@ -605,6 +605,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .dock-item { min-height: 48px; translate: calc(var(--stand, 0) * var(--hub)) 0; }
   .dock-item svg { width: 30px; height: 30px; }
   .dock-item span { font-size: 10.5px; }
+  /* Lichtpunkt rechts neben dem Symbol (nicht im Wort); der aktive Eintrag rückt nach rechts, zur Wölbung hin */
+  .dock-item[data-ebene]::after { left: calc(50% + 19px); bottom: auto; top: calc(50% - 12.5px); }
   .regler { position: absolute; left: calc(100% + 20px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
   .isoliert, .zurueck-chip, .weg-chip { top: 10px; left: calc(var(--kasten-l) + 10px); }
   body:has(#isoliert:not([hidden])) .zurueck-chip, body:has(#isoliert:not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
