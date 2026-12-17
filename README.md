@@ -92,7 +92,7 @@ npm run modell-knorpel
 
 ## Veröffentlichen
 
-Das Artefakt ist **eine einzige Datei**. Grund: Auf dem iPhone (Safari) liefert claude.ai außer der Seite selbst keine eigene Datei aus, alles Weitere antwortet mit 403. Darum stecken Code, Inhalte und Modell in der Seite.
+Das Artefakt ist **eine einzige Datei**. Grund: Auf dem iPhone (Safari) liefert claude.ai außer der Seite selbst keine eigene Datei aus, alles Weitere antwortet mit 403. Darum stecken Code und Inhalte in der Seite; die Modelle liegen als **Artifact-Assets** (gleiche Herkunft, `/_blob/<id>`). Große Base64-Blöcke in der Seite verhindern die öffentliche Freigabe, darum stehen dort nur die Adressen.
 
 ```
 npm run einzeldatei
@@ -100,11 +100,13 @@ npm run einzeldatei
 
 1. Das schreibt `dist/index.html`:
    - der Code aus `app/js/`, mit esbuild zu einem Modul gebündelt;
-   - `app/data/strukturen.json` eingebettet, dazu jedes Modell aus `MODELLE` (`app/js/modell.js`), gzip-gepackt; der Browser entpackt es selbst (`DecompressionStream`).
+   - `app/data/strukturen.json` und `touren.json` eingebettet, dazu ein kleines `<script type="application/json" id="modell-urls">` mit den Asset-Adressen aus `scripts/modell-assets.json`; die App lädt die Modelle per `fetch` mit echtem Ladestand.
+   - Der Bau prüft die sha256 jeder `app/models/*.glb` gegen `scripts/modell-assets.json` und bricht ab, wenn ein Modell geändert, aber nicht neu hochgeladen wurde.
    - three.js und die Schrift kommen weiter von ihren CDNs.
 2. Der Bau bricht ab, wenn die Seite über **16 MiB** käme oder noch auf eigene Dateien zeigt.
    - **Seite klein halten:** Ein Test (`GROESSEN_GRENZE` in `scripts/einzeldatei.mjs`) hält die Seite bei höchstens 12 MB. Die Modelle sind dafür mit meshopt gepackt (`gltfpack -cc`, Lage jedes Punkts unverändert); die App entpackt sie mit dem `MeshoptDecoder` von three.js.
-3. `dist/index.html` als **einzige Datei** des Artefakts veröffentlichen. Die übrigen Dateien dabei entfernen (`publish_files` im Modus `replace`).
+3. **Modell geändert?** Ablauf: `.glb` ändern → als Asset hochladen (Artifact-Tool, `asset: true`) → `url` und `sha256` in `scripts/modell-assets.json` eintragen → `npm run einzeldatei` → veröffentlichen.
+4. `dist/index.html` als **einzige Datei** des Artefakts veröffentlichen. Die übrigen Dateien dabei entfernen (`publish_files` im Modus `replace`).
 
 ## Testen
 
@@ -114,7 +116,7 @@ npm test
 npm run e2e
 ```
 
-`e2e/einzeldatei.test.mjs` prüft die Einzeldatei so, wie das iPhone sie bekommt: Jede weitere eigene Datei antwortet mit 403.
+`e2e/einzeldatei.test.mjs` prüft die Einzeldatei so, wie das iPhone sie bekommt: Jede weitere eigene Datei antwortet mit 403, nur die Modell-Assets (`/_blob/<id>`) kommen durch. Ohne erreichbare Assets zeigt die App den Fehlerhinweis.
 
 ## Punkte prüfen
 
