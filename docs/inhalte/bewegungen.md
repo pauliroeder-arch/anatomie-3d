@@ -98,3 +98,28 @@ Quelle: A4. Drehpunkt Pronation: 1. Strahl, Supination: 5. Strahl. Start: Fuß s
 - **Begriffe**: NNM-Skript = Pronation/Supination, Anatomie-Skript = Eversion/Inversion (für das USG) (A4).
 - Extensor hallucis longus im USG: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (A3). Deshalb nicht als Agonist eingetragen (siehe „Widersprüche“).
 - Tibialis anterior: DC nennt zusätzlich Adduktion des Fußes (A3).
+
+---
+
+## Zehengelenke
+
+Quelle: A4 (Zehengelenke). Start: Zehe in 0°. Abduktion/Adduktion messen die Skripte nicht (nur Sichtbefund), die Muskeln dazu stehen in A3 (DC). **A4 nennt keine Rangfolge**, deshalb alle Hauptmuskeln als Agonisten.
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Großzehe, Grundgelenk (MTP I): Extension** (Skript 45°, siehe Widersprüche) | Extensor hallucis longus, Extensor hallucis brevis | – | Flexor hallucis longus, Flexor hallucis brevis | – | A4; A3 (DC) |
+| **Großzehe, Grundgelenk (MTP I): Flexion** (Skript 70°, siehe Widersprüche) | Flexor hallucis longus, Flexor hallucis brevis | Abductor hallucis (unterstützt die Flexion im Grundgelenk) | Extensor hallucis longus, Extensor hallucis brevis | Flexor hallucis brevis hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP). Flexor hallucis longus: Abrollen im Standbein (DC, WP) | A4; A3 (DC, WP) |
+| **Großzehe, Endgelenk (IP): Flexion** (80°) | Flexor hallucis longus | – | – (A4 nennt für die Extension 0° keinen Muskel) | – | A4 |
+| **Zehen II–V, Grundgelenke (MTP): Extension** (40°) | Extensor digitorum longus, Extensor digitorum brevis | – | Flexor digitorum longus, Lumbricales I–IV, Interossei plantares I–III, Interossei dorsales I–IV | – | A4; A3 (DC, WP) |
+| **Zehen II–V, Grundgelenke (MTP): Flexion** (80°, siehe Widersprüche) | Flexor digitorum longus, Lumbricales I–IV, Interossei plantares I–III, Interossei dorsales I–IV | Flexor digitorum brevis, Quadratus plantae (verstärkt den Flexor digitorum longus, DC) | Extensor digitorum longus, Extensor digitorum brevis | – | A4; A3 (DC, WP) |
+| **Zehen II–V, Mittelgelenke (PIP): Flexion** (35°) | Flexor digitorum longus, Flexor digitorum brevis | – | – (A4 nennt für die Extension 0° keinen Muskel) | – | A4 |
+| **Großzehe: Abduktion** (nur Sichtbefund, kein Normwert) | Abductor hallucis | – | Adductor hallucis | Abductor hallucis verspannt das Längsgewölbe (DC, WP) | A3 (DC, WP) |
+| **Großzehe: Adduktion** (nur Sichtbefund) | Adductor hallucis | – | Abductor hallucis | Adductor hallucis unterstützt die Querverspannung des Fußgewölbes (DC, WP) | A3 (DC, WP) |
+| **Zehen II–V: Abduktion** (nur Sichtbefund) | Interossei dorsales I–IV | – | Interossei plantares I–III | – | A3 (DC) |
+| **Zehen II–V: Adduktion** (nur Sichtbefund) | Interossei plantares I–III | Lumbricales I–IV (DC: Flexion + Adduktion) | Interossei dorsales I–IV | – | A3 (DC) |
+| **Kleinzehe: Abduktion** (nur Sichtbefund) | Abductor digiti minimi | – | – | Verspannt das Längsgewölbe (DC) | A3 (DC) |
+
+**Hinweise**
+
+- Die Antagonisten bei Zehen II–V stützen sich auf die Funktionsangaben der Fußmuskeln (A3), nicht auf eine Skript-Zeile. Extension in den Mittel- und Endgelenken: Lumbricales und Interossei (DC, A3).
+- Extensor digitorum brevis wirkt auf die Zehen II–IV (DC, WP), A4 schreibt „Zehen II–V“.
