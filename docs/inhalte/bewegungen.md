@@ -123,3 +123,23 @@ Quelle: A4 (Zehengelenke). Start: Zehe in 0°. Abduktion/Adduktion messen die Sk
 
 - Die Antagonisten bei Zehen II–V stützen sich auf die Funktionsangaben der Fußmuskeln (A3), nicht auf eine Skript-Zeile. Extension in den Mittel- und Endgelenken: Lumbricales und Interossei (DC, A3).
 - Extensor digitorum brevis wirkt auf die Zehen II–IV (DC, WP), A4 schreibt „Zehen II–V“.
+
+---
+
+## Schultergelenk (Art. humeri)
+
+Quelle: A3b (Funktionsspalte Schultergelenkmuskeln, DC/WP); **Abschnitt 4 enthält keine Schulterbewegungen**, deshalb **keine Normwerte** übernommen. Bewegungsnamen wie in A3b: Anteversion/Retroversion, Abduktion/Adduktion, Innen-/Außenrotation. Rangfolge nur, wo A3b sie ausdrückt („stärkster“, „wichtigster“, „Hauptarbeit“, erste genannte Funktion).
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Anteversion** | Deltoideus (Pars clavicularis), Pectoralis major | Deltoideus (Pars acromialis), Coracobrachialis, Biceps brachii (Caput longum), Biceps brachii (Caput breve) | Deltoideus (Pars spinalis), Teres major, Teres minor, Latissimus dorsi, Triceps brachii (Caput longum) | Armerhebung über die Horizontale braucht zusätzlich den Schultergürtel (Serratus anterior: Anteversion und Elevation des Arms; siehe Schultergürtel) | A3b (DC/WP) |
+| **Retroversion** | Deltoideus (Pars spinalis), Teres major, Teres minor | Deltoideus (Pars acromialis), Latissimus dorsi (unterstützt), Triceps brachii (Caput longum) | Deltoideus (Pars clavicularis), Pectoralis major, Coracobrachialis, Biceps brachii (Caput longum), Biceps brachii (Caput breve) | Teres major: Schürzengriff | A3b (DC/WP) |
+| **Abduktion** | Deltoideus (Pars acromialis), Supraspinatus | Deltoideus (Pars clavicularis), Deltoideus (Pars spinalis) (unterstützen über 60°), Infraspinatus (obere Teile, schwach), Biceps brachii (Caput longum) (gering) | Pectoralis major, Latissimus dorsi, Teres major, Teres minor, Coracobrachialis, Subscapularis (bei gehobenem Arm) | Supraspinatus ist bis etwa 15° wichtigster Agonist, dann übernimmt der Deltoideus; Deltoideus (Pars acromialis) leistet bis etwa 60° die Hauptarbeit | A3b (DC/WP) |
+| **Adduktion** | Pectoralis major, Latissimus dorsi, Teres major | Teres minor, Coracobrachialis, Subscapularis (bei gehobenem Arm), Triceps brachii (Caput longum) (schwach), Biceps brachii (Caput breve), Infraspinatus (bei gehobenem Arm, DC) | Deltoideus (Pars acromialis), Supraspinatus | Latissimus dorsi zieht bei fixiertem Arm den Rumpf heran (Klettern). Pectoralis major ist bei fixierten Armen Atemhilfsmuskel | A3b (DC/WP) |
+| **Innenrotation** | Subscapularis (wichtigster Innenrotator), Pectoralis major, Latissimus dorsi, Teres major | Deltoideus (Pars clavicularis), Coracobrachialis, Biceps brachii (Caput longum) | Infraspinatus, Teres minor, Supraspinatus, Deltoideus (Pars spinalis) | Subscapularis spannt die Kapsel | A3b (DC/WP) |
+| **Außenrotation** | Infraspinatus (stärkster Außenrotator), Teres minor | Supraspinatus, Deltoideus (Pars spinalis) | Subscapularis, Pectoralis major, Latissimus dorsi, Teres major, Deltoideus (Pars clavicularis) | Rotatorenmanschette (Supraspinatus, Infraspinatus, Teres minor, Subscapularis) führt und sichert das Gelenk, trägt mehr zur Stabilität bei als die Bänder (DC, WP) | A3b (DC/WP); [DC Schultergelenk](https://flexikon.doccheck.com/de/Schultergelenk), [WP Schultergelenk](https://de.wikipedia.org/wiki/Schultergelenk) |
+
+**Hinweise**
+
+- Über 90° Abduktion/Anteversion (Elevation bis etwa 150–170°, WP; DC: bis 170°) muss der Schultergürtel mithelfen (DC, WP); die Muskeln dazu stehen unter „Schultergürtel“. Die Gradzahlen stehen hier nur als Hinweis, **nicht aus A4**.
+- Infraspinatus: WP-Infobox „Adduktion, Abduktion und Außenrotation“, DC Außenrotation, obere Teile schwach Abduktion, bei gehobenem Arm eher Adduktion (A3b-Hinweis).
