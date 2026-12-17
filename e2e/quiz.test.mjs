@@ -34,6 +34,8 @@ const quizAn = (seite) => seite.locator("#quiz-an").check();
 const tippe = (seite, id) => seite.evaluate((id) => window.__atlas.quiz.tipp(id), id);
 const position = (seite, id) => seite.evaluate((id) => window.__atlas.bildschirmPosition(id), id);
 const muskelnAn = (seite) => seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+/** Die Felder einer Frage stehen einzeln: erst den Schritt (Knopf oben) wählen, dann ins Feld schreiben. */
+const schritt = (seite, name) => seite.locator(`#karte .quiz-schritt[data-feld="${name}"]`).click();
 const ergebnis = (seite, feld) => seite.locator(`#karte .quiz-ergebnis[data-feld="${feld}"]`);
 
 /** Aller Text und alle Attributwerte (auch verborgener Elemente und eingetippter Werte) in Spalte und Bühne. */
@@ -63,10 +65,10 @@ test("Schalter blendet Suche aus und leert sie", { timeout: 90_000 }, async (t) 
   assert.equal(await seite.locator("#suche").inputValue(), "");
   assert.equal(await seite.locator("#quizleiste").isVisible(), true);
   assert.match(await seite.locator("#quiz-stand").textContent(), /^Tippe eine Struktur an\. · \d+ von \d+ geschafft$/);
-  // Freies Üben: Start und Zurücksetzen sind da, Ende nicht; ohne Speicher steht der Hinweis da.
+  // Freies Üben: Start ist da, Ende nicht; „Fortschritt zurücksetzen“ steht nicht mehr in der Leiste (Einstellungen).
   assert.equal(await seite.locator("#quiz-start").isVisible(), true);
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
-  assert.equal(await seite.locator("#quiz-zuruecksetzen").isVisible(), true);
+  assert.equal(await seite.locator("#quizleiste").getByText("Fortschritt zurücksetzen").count(), 0);
   assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt wird nur bis zum Schließen gemerkt.");
   sauber(geoeffnet);
 });
@@ -80,8 +82,8 @@ test("Klick auf Femur fragt nur den Namen; vorher steht der Name nirgends", { ti
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.doesNotMatch(await alleTexte(seite), /femur|oberschenkelknochen/i);
   assert.equal(await seite.locator("#karte input").count(), 1);
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name"]);
-  assert.equal(await seite.evaluate(() => document.activeElement.id), "quiz-feld-name", "Fokus nicht im ersten Feld");
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name"]);
+  assert.notEqual(await seite.evaluate(() => document.activeElement.tagName), "INPUT", "kein Autofokus: die Tastatur kommt erst auf Tipp ins Feld");
   await seite.locator("#quiz-feld-name").fill("femur");
   await seite.keyboard.press("Enter");
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
@@ -104,8 +106,9 @@ test("Knochenpunkt: kein Schild bis zum Auflösen, Muskeln automatisch", { timeo
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.equal(await schild.isVisible(), false, "Schild sichtbar");
   assert.doesNotMatch(await alleTexte(seite), /Tuberositas tibiae/i, "Name steht noch irgendwo");
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name", "Ansatz von"]);
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name", "Ansatz von"]);
   await seite.locator("#quiz-feld-name").fill("Tuberositas tibiae");
+  await schritt(seite, "A");
   await seite.locator("#quiz-feld-A").fill("Quadriceps");
   await seite.keyboard.press("Enter");
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
@@ -123,10 +126,12 @@ test("Muskel: U und A selbst, Innervation automatisch, Umkehr", { timeout: 90_00
   await tippe(seite, "gluteus-medius-r");
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.equal(await seite.locator("#karte input").count(), 4);
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name", "Ursprung", "Ansatz", "Innervation"]);
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name", "Ursprung", "Ansatz", "Innervation"]);
   assert.doesNotMatch(await alleTexte(seite), /gluteus medius/i);
   await seite.locator("#quiz-feld-name").fill("Gluteus medius");
+  await schritt(seite, "U");
   await seite.locator("#quiz-feld-U").fill("Facies glutea");
+  await schritt(seite, "I");
   await seite.locator("#quiz-feld-I").fill("N. gluteus superior");
   await seite.getByRole("button", { name: "Auflösen" }).click();
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
@@ -216,8 +221,9 @@ test("Nerv antippen: Frage nach Name und Muskeln, kein Leck, der Stand zählt Ne
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.doesNotMatch(await alleTexte(seite), /femoralis|sartorius|vastus/i, "Name oder Gebiet verraten");
   assert.doesNotMatch(await seite.locator("#karte").innerText(), /noch nicht abgefragt/);
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name", "Welche Muskeln versorgt er?"]);
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name", "Welche Muskeln versorgt er?"]);
   await seite.locator("#quiz-feld-name").fill("N. femoralis");
+  await schritt(seite, "M");
   await seite.locator("#quiz-feld-M").fill("Sartorius, Pectineus, Iliacus, Rectus femoris");
   await seite.keyboard.press("Enter");
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
@@ -236,13 +242,14 @@ test("Nerv: zu wenige Muskeln sind falsch, ein Nerv ohne Gebiet fragt nur den Na
   await tippe(seite, "n-femoralis-r");
   await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
   await seite.locator("#quiz-feld-name").fill("femoralis");
+  await schritt(seite, "M");
   await seite.locator("#quiz-feld-M").fill("Sartorius, Pectineus");
   await seite.getByRole("button", { name: "Auflösen" }).click();
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
   assert.equal(await ergebnis(seite, "M").getAttribute("data-richtig"), "nein");
   await tippe(seite, "n-saphenus-r");
   await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
-  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name"]);
+  assert.deepEqual(await seite.locator("#karte label").allTextContents(), ["Name"]);
   sauber(geoeffnet);
 });
 
@@ -325,6 +332,7 @@ test("Handy: aktives Feld im sichtbaren Bereich", { timeout: 90_000 }, async (t)
   await muskelnAn(seite);
   await quizAn(seite);
   await tippe(seite, "gluteus-medius-r");
+  await schritt(seite, "I");
   await seite.locator("#quiz-feld-I").focus();
   await seite.evaluate(() => new Promise((weiter) => requestAnimationFrame(() => requestAnimationFrame(weiter))));
   const lage = await seite.evaluate(() => {
@@ -647,26 +655,19 @@ test("Tipp während der Runde wählt nichts; Quiz aus beendet die Runde", { time
   sauber(geoeffnet);
 });
 
-test("Zurücksetzen mit Rückfrage", { timeout: 90_000 }, async (t) => {
+test("Zurücksetzen über die Einstellungen: erst Folge lesen, dann löschen", { timeout: 90_000 }, async (t) => {
   const start = KNOCHEN_SCHLUESSEL.slice(0, 3);
   const geoeffnet = await oeffneRunde(t, { start });
   const { seite } = geoeffnet;
   await quizAn(seite);
   await warteStand(seite, new RegExp(`3 von ${N} geschafft`));
-  const knopf = seite.locator("#quiz-zuruecksetzen");
-  assert.equal(await knopf.innerText(), "Fortschritt zurücksetzen");
-  await knopf.click();
-  assert.equal(await knopf.innerText(), "Wirklich zurücksetzen?");
-  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`), "erster Klick setzt schon zurück");
-  // Ohne zweiten Klick fällt die Frage nach 5 Sekunden zurück.
-  await seite.waitForFunction(() => document.getElementById("quiz-zuruecksetzen").textContent === "Fortschritt zurücksetzen", null, {
-    timeout: 8000,
-  });
-  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`));
-  await knopf.click();
-  await knopf.click();
+  await seite.locator("#quellen-knopf").click();
+  await seite.locator("#einstellungen-knopf").click();
+  await seite.locator("#zuruecksetzen-start").click();
+  assert.match(await seite.locator("#zuruecksetzen-folge").innerText(), /^Alle \d+ Strukturen und Wiederholungen werden gelöscht\.$/);
+  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`), "die Rückfrage löscht noch nichts");
+  await seite.locator("#zuruecksetzen-ja").click();
   await warteStand(seite, new RegExp(`0 von ${N} geschafft`));
-  assert.equal(await knopf.innerText(), "Fortschritt zurücksetzen");
   await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 0);
   sauber(geoeffnet);
 });

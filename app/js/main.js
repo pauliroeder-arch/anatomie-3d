@@ -318,7 +318,11 @@ async function ladeInhalte() {
       },
       starte: () => atlas.quiz.starteRunde(),
       beende: () => atlas.quiz.beendeRunde(),
+    });
+    ui.verbindeEinstellungen({
+      anzahl: () => atlas.quiz.anzahl(),
       zuruecksetzen: () => atlas.quiz.setzeZurueck(),
+      stelleWiederHer: (stand) => atlas.quiz.stelleWiederHer(stand),
     });
     if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt));
     quizFreigeben();
