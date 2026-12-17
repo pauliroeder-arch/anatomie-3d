@@ -10,6 +10,8 @@ import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
+import { erstelleWillkommen } from "./willkommen.js";
+import { verbindeInfo } from "./info.js";
 import { erstelleStart } from "./start.js";
 import { erstelleVerlauf } from "./verlauf.js";
 import { erstelleMerken } from "./merken.js";
@@ -24,6 +26,9 @@ const meldungen = erstelleMeldungen({ claude: window.claude, version: VERSION })
 const atlas = { viewer: null, daten: null };
 const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
+const willkommen = erstelleWillkommen({ atlas });
+atlas.willkommen = willkommen;
+verbindeInfo({ meldungen, willkommen, version: VERSION });
 erstelleTastatur({ atlas });
 let gewaehlt = null;
 let isolierung = AUS;
@@ -408,6 +413,7 @@ async function ladeAnsicht() {
     ui.modellFertig();
     start.fertig();
     orientierung.starte();
+    willkommen.planeErsten();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
     quizFreigeben();

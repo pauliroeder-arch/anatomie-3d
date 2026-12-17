@@ -552,6 +552,17 @@ kbd {
   display: inline-block; min-width: 1.6em; padding: 1px 6px; text-align: center; border-radius: 6px; font: 600 12.5px/1.5 var(--ui);
   color: var(--text); background: var(--glas-hell-2); border: 1px solid var(--haar-2); box-shadow: inset 0 -1px 0 var(--haar);
 }
+.gespeichert { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
+.rueckmeldung { display: grid; gap: 8px; }
+.rueck-daumen { display: flex; gap: 8px; }
+.rueck-daumen button { min-width: 48px; min-height: 48px; font-size: 22px; }
+.rueck-daumen button[aria-pressed="true"] { background: var(--eis-grund); border-color: var(--eis); }
+#rueckmeldung-text { min-height: 44px; padding: 0 12px; border-radius: 12px; font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }
+#rueckmeldung-senden { min-height: 44px; justify-self: start; }
+.quellen .leise { color: var(--leise); font-size: 14px; }
+.willkommen .leise { color: var(--leise); font-size: 14px; }
+.start-punkte { margin: 4px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; font-size: 16px; }
+.start-punkte .leise-knopf { min-height: 44px; margin-left: -.6rem; font-weight: 600; }
 .quellen-liste { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
 
 /* Orientierung: Gesten-Hilfe und Knopf „Ansicht zurücksetzen“ (Federn beim Ein-, Ausblenden; Deckkraft linear) */
@@ -947,6 +958,22 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     <button type="button" id="neu-laden">Neu laden</button>
   </div>
 </main>
+<dialog id="willkommen" class="quellen willkommen" aria-labelledby="willkommen-titel">
+  <div class="quellen-kopf">
+    <h2 id="willkommen-titel">Willkommen</h2>
+    <button type="button" id="willkommen-zu" class="schliessen" aria-label="Schließen">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p><strong>Lernatlas für die Physiotherapie-Ausbildung:</strong> Becken, Wirbelsäule und Beine in 3D, mit Karten zu Ursprung, Ansatz und Innervation.</p>
+  <p class="leise">Die Inhalte stammen aus einer Zusammenfassung mit Quellen (DocCheck, Wikipedia), ohne Gewähr.</p>
+  <h3>Drei Startpunkte</h3>
+  <ol class="start-punkte">
+    <li><strong>Tippe etwas an</strong> – Knochen, Muskel oder Punkt: Die Karte zeigt, was du wissen musst.</li>
+    <li><button type="button" id="willkommen-suche" class="leise-knopf">Touren in der Suche</button> – geführte Wege, z. B. durch ein Gelenk.</li>
+    <li><button type="button" id="willkommen-quiz" class="leise-knopf">Quiz</button> – Strukturen am Modell wiederfinden.</li>
+  </ol>
+</dialog>
 <dialog id="quellen" class="quellen" aria-labelledby="quellen-titel">
   <div class="quellen-kopf">
     <h2 id="quellen-titel">Quellen &amp; Lizenzen</h2>
@@ -958,7 +985,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     </button>
   </div>
   <h3>3D-Modell</h3>
-  <p>Die Knochen, Bänder und Muskeln stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
+  <p>Die Knochen, Bänder, Muskeln, Nerven, Organe sowie Arm und Rumpf stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
   <p>Die Modelldateien dieser App sind daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und beiden Beinen; Knochen geglättet, Bänder mit den Modifiern von Z-Anatomy geformt, Muskeln ungeglättet; leicht vereinfacht, Zahlenformate verkleinert) und stehen ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
   <p>Sehnen sind silbrig-weiß, Muskelbäuche rot. Welche Flächen eines Muskels Sehne sind, ist nicht von Hand gesetzt, sondern nach den Materialien von Z-Anatomy (Material „Tendon“).</p>
   <p>Die Sehne des M. rectus femoris ist über die Patella gelegt, wie es die Zusammenfassung beschreibt (Patella „eingelagert in Quadricepssehne“). Z-Anatomy führt sie durch und hinter die Patella; dafür ist das Netz dort nur nach vorn verschoben.</p>
@@ -970,8 +997,27 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     <li><kbd>1</kbd> Knochen · <kbd>2</kbd> Bänder · <kbd>3</kbd> Nerven · <kbd>4</kbd> Muskeln · <kbd>5</kbd> Organe: Ebene an oder aus</li>
     <li><kbd>Esc</kbd>: Vorschläge, Karte oder Isolierung schließen</li>
   </ul>
+  <h3>Was gespeichert wird</h3>
+  <ul class="gespeichert">
+    <li><strong>Lernstand</strong> (was du geschafft hast, Wiederholungsplan): pro Person in der Datenbank des Artifacts, nur für dich lesbar; ohne Datenbank nur in dieser Sitzung.</li>
+    <li><strong>Gemerkt</strong> und <strong>Hinweise</strong> (z. B. „Willkommen gesehen“): nur lokal in deinem Browser.</li>
+    <li><strong>Meldungen</strong> und Rückmeldungen: anonym (Struktur, Text, Zeit, Version), ohne Name und Konto.</li>
+  </ul>
+  <h3>Rückmeldung zur App</h3>
+  <div id="rueckmeldung" class="rueckmeldung" hidden>
+    <div class="rueck-daumen" role="group" aria-label="Hat dir das geholfen?">
+      <button type="button" data-daumen="hoch" aria-pressed="false" aria-label="Hat geholfen">👍</button>
+      <button type="button" data-daumen="runter" aria-pressed="false" aria-label="Hat nicht geholfen">👎</button>
+    </div>
+    <input type="text" id="rueckmeldung-text" maxlength="500" aria-label="Ein Satz dazu (ohne Namen)" placeholder="Ein Satz dazu (ohne Namen)" autocomplete="off">
+    <button type="button" id="rueckmeldung-senden" class="haupt-knopf">Senden</button>
+    <p id="rueckmeldung-status" class="leise" role="status"></p>
+  </div>
+  <h3>Version und Willkommen</h3>
+  <p>Version: <code id="version"></code></p>
+  <button type="button" id="willkommen-nochmal" class="leise-knopf">Willkommen noch einmal ansehen</button>
   <h3>Programm</h3>
-  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Der Code der App steht unter der MIT-Lizenz.</p>
+  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Modelle: Z-Anatomy (CC BY-SA 4.0). Der Code der App steht unter der MIT-Lizenz.</p>
   <h3>Inhalte</h3>
   <p>Die Karten zeigen Stichpunkte aus der eigenen Zusammenfassung der Unterrichtsskripte, keine Skripttexte im Wortlaut und keine Abbildungen. Deutsche Namen stehen nur mit Quelle da.</p>
   <ul id="quellen-liste" class="quellen-liste"></ul>

@@ -30,9 +30,9 @@ test("Kein Text nennt nur das rechte Bein", async () => {
   }
 });
 
-test("Quellen nennen Knochen, Bänder und Muskeln aus Z-Anatomy", async () => {
+test("Quellen nennen die Modelle aus Z-Anatomy", async () => {
   const html = await lies("app/index.html");
-  assert.match(html, /<p>Die Knochen, Bänder und Muskeln stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
+  assert.match(html, /<p>Die Knochen, Bänder, Muskeln, Nerven, Organe sowie Arm und Rumpf stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
   // „geglättet“ gilt nur für die Knochen: Bänder entstehen aus den Z-Anatomy-Modifiern, Muskeln sind ungeglättet.
   assert.doesNotMatch(html, /Die Modelldatei dieser App ist daraus abgeleitet \([^)]*geglättet/);
   assert.match(html, /Knochen geglättet/);
