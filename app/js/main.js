@@ -178,7 +178,37 @@ atlas.allesZeigen = () => {
   isolierung = AUS;
   atlas.viewer?.isoliere(null);
   ui.setzeIsoliert(false);
+  ui.aktualisiereEbenenBlatt();
   atlas.viewer?.zeigeMarker(marker(gewaehlt ? atlas.struktur(gewaehlt) : null));
+};
+
+/** Eine ganze Ebene isolieren (Ebenen-Blatt): nur ihre Objekte sind zu sehen und anzutippen. Die Ebene geht an, falls nötig. */
+atlas.isoliereEbene = async (name) => {
+  if (!atlas.viewer || !(name in anzeige)) return false;
+  if (!(await atlas.zeigeEbene(name, true))) return false;
+  const ids = [...atlas.viewer.objekte].filter(([, netz]) => netz.userData.ebene === name).map(([id]) => id);
+  if (!ids.length || !atlas.viewer.isoliere(ids)) return false;
+  isolierung = { an: true, ids, ebene: name };
+  ui.setzeIsoliert(true);
+  const rahmen = atlas.viewer.rahmenVonObjekten(ids);
+  if (rahmen) atlas.viewer.fliegeZu(rahmen);
+  return true;
+};
+
+/** „Nur diese Ebene“: sie geht an, alle anderen aus. */
+atlas.nurEbene = async (name) => {
+  if (!atlas.viewer || !(name in anzeige)) return false;
+  const ok = await atlas.zeigeEbene(name, true);
+  for (const andere of Object.keys(anzeige)) if (andere !== name) await atlas.zeigeEbene(andere, false);
+  return ok;
+};
+
+/** Durchsicht einer bestimmten Ebene (Anteil 0–0,8). */
+atlas.setzeDurchsicht = (ebene, anteil) => {
+  if (!(ebene in durchsicht)) return;
+  durchsicht[ebene] = anteil;
+  atlas.viewer?.setzeDurchsicht(anteil, ebene);
+  if (ebene === aeussereEbene()) ui.zeigeDurchsicht(ebene, Math.round(anteil * 100));
 };
 
 /** IDs der sichtbaren Objekte, wenn isoliert ist, sonst null. */
@@ -235,6 +265,17 @@ ui.verbindeEbenen({
     durchsicht[ebene] = anteil;
     atlas.viewer?.setzeDurchsicht(anteil, ebene);
   },
+});
+
+ui.verbindeEbenenBlatt({
+  durchsicht: (name, anteil) => atlas.setzeDurchsicht(name, anteil),
+  nurDiese: (name) => atlas.nurEbene(name),
+  isoliere: async (name) => {
+    await atlas.isoliereEbene(name);
+    ui.aktualisiereEbenenBlatt();
+  },
+  allesZeigen: () => atlas.allesZeigen(),
+  stand: (name) => ({ prozent: Math.round(durchsicht[name] * 100), isoliert: isolierung.an && isolierung.ebene === name }),
 });
 
 // Neue Version im offenen Fenster: Auswahl und Kamera gehen als Zustand mit und kommen beim Neustart zurück.

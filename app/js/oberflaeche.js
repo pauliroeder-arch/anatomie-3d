@@ -1,6 +1,7 @@
 // Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
 import { zeigeKarte } from "./karte.js";
 import { erstelleDock } from "./dock.js";
+import { erstelleEbenenBlatt } from "./ebenenblatt.js";
 import { wegpunktSymbol } from "./touren.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz } from "./quizkarte.js";
 
@@ -305,6 +306,7 @@ export function baueOberflaeche(dokument) {
     ebenenKnopf.setAttribute("aria-expanded", String(auf));
   });
 
+  let ebenenBlatt = null;
   const blatt = bindeBlatt(karte, () => schliesseKarte());
   beobachteTastatur(dokument);
 
@@ -554,6 +556,15 @@ export function baueOberflaeche(dokument) {
         element("durchsicht-wert").textContent = `${regler.value} %`;
         durchsicht(Number(regler.value) / 100);
       });
+    },
+    /** Ebenen-Blatt (langer Druck auf eine Ebene): durchsicht(name, anteil), nurDiese(name), isoliere(name) → Promise,
+     *  allesZeigen(), stand(name) → { prozent, isoliert }. */
+    verbindeEbenenBlatt(an) {
+      ebenenBlatt = erstelleEbenenBlatt(dokument, { namen: EBENEN_NAMEN, an });
+    },
+    /** Blatt neu zeigen (Stand der Durchsicht oder Isolierung hat sich geändert). */
+    aktualisiereEbenenBlatt() {
+      ebenenBlatt?.aktualisiere();
     },
     /** Schalter einer Ebene setzen, ohne Rückruf; solange sie lädt, ist er gesperrt. */
     setzeEbene(name, an, { laedt = false } = {}) {

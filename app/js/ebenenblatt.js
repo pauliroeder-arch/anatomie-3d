@@ -1,0 +1,148 @@
+// Ebenen-Blatt: Langer Druck (≥ 450 ms), Kontextmenü-Taste oder Shift+F10 auf einer Ebene im Dock öffnet ein kleines
+// Glasblatt für genau diese Ebene. Kurz tippen schaltet die Ebene wie bisher an oder aus.
+
+export const LANG_MS = 450; // so lange gedrückt gilt als „lang“
+const WEG_PX = 10; // so weit darf der Finger wandern
+const NACHKLICK_MS = 700; // so lange nach dem langen Druck wird der Klick beim Loslassen geschluckt
+
+/** Der Rückruf-Satz `an`: durchsicht(name, anteil 0–0,8), nurDiese(name), isoliere(name), allesZeigen(),
+ *  stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert). `namen`: Ebene → Anzeigename. */
+export function erstelleEbenenBlatt(dokument, { namen, an }) {
+  const fenster = dokument.defaultView;
+  const blatt = dokument.getElementById("ebenen-blatt");
+  const titel = dokument.getElementById("blatt-titel");
+  const wert = dokument.getElementById("blatt-wert");
+  const regler = dokument.getElementById("blatt-durchsicht");
+  const nur = dokument.getElementById("blatt-nur");
+  const isolieren = dokument.getElementById("blatt-isolieren");
+  const leiste = dokument.getElementById("ebenen-feld");
+  const durchsichtFeld = dokument.getElementById("regler");
+  const durchsichtKnopf = dokument.getElementById("ebenen-knopf");
+  let offen = null; // Name der Ebene, deren Blatt offen ist
+  let ausloeser = null; // Eingabefeld, das den Fokus zurückbekommt
+  let timer = 0;
+  let schluckBis = 0;
+
+  const eintrag = (name) => leiste.querySelector(`.dock-item[data-ebene="${name}"]`);
+
+  function zeige() {
+    if (!offen) return;
+    const { prozent, isoliert } = an.stand(offen);
+    titel.textContent = `Ebene: ${namen[offen]}`;
+    regler.value = String(prozent);
+    wert.textContent = `${prozent} %`;
+    isolieren.textContent = isoliert ? "Alles zeigen" : "Isolieren";
+    isolieren.setAttribute("aria-pressed", String(isoliert));
+  }
+
+  function oeffne(name, von = null) {
+    if (!(name in namen)) return;
+    // Das Durchsicht-Feld der obersten Ebene und das Blatt teilen sich den Platz.
+    durchsichtFeld.hidden = true;
+    durchsichtKnopf.setAttribute("aria-expanded", "false");
+    offen = name;
+    ausloeser = von;
+    blatt.dataset.ebene = name;
+    blatt.hidden = false;
+    zeige();
+  }
+
+  function schliesse({ fokus = true } = {}) {
+    if (!offen) return;
+    offen = null;
+    blatt.hidden = true;
+    if (fokus) ausloeser?.focus?.({ preventScroll: true });
+    ausloeser = null;
+  }
+
+  /** Langer Druck oder Taste: Blatt auf, Symbol glimmt kurz (Ersatz für Haptik). */
+  function lang(el, name, mitFokus) {
+    el.classList.remove("glimmt");
+    void el.offsetWidth;
+    el.classList.add("glimmt");
+    fenster.setTimeout(() => el.classList.remove("glimmt"), 360);
+    oeffne(name, el.querySelector("input"));
+    fenster.navigator?.vibrate?.(12);
+    if (mitFokus) regler.focus({ preventScroll: true });
+  }
+
+  const stopp = () => {
+    fenster.clearTimeout(timer);
+    timer = 0;
+  };
+  let start = null;
+  leiste.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest?.(".dock-item[data-ebene]");
+    if (!el || (e.pointerType === "mouse" && e.button !== 0)) return;
+    start = { x: e.clientX, y: e.clientY };
+    stopp();
+    timer = fenster.setTimeout(() => {
+      timer = 0;
+      schluckBis = Infinity; // bis zum Loslassen; danach läuft NACHKLICK_MS
+      lang(el, el.dataset.ebene, false);
+    }, LANG_MS);
+  });
+  leiste.addEventListener("pointermove", (e) => {
+    if (timer && start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > WEG_PX) stopp();
+  });
+  for (const art of ["pointerup", "pointercancel", "pointerleave"]) {
+    leiste.addEventListener(art, () => {
+      stopp();
+      if (schluckBis === Infinity) schluckBis = fenster.performance.now() + NACHKLICK_MS;
+    });
+  }
+  // Der Klick nach dem langen Druck schaltet die Ebene nicht um.
+  leiste.addEventListener(
+    "click",
+    (e) => {
+      if (schluckBis > fenster.performance.now() && e.target.closest?.(".dock-item[data-ebene]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        schluckBis = 0;
+      }
+    },
+    true,
+  );
+  // Kontextmenü (langes Drücken mancher Geräte, Rechtsklick, Taste, Shift+F10): immer das Blatt statt des Systemmenüs.
+  leiste.addEventListener("contextmenu", (e) => {
+    const el = e.target.closest?.(".dock-item[data-ebene]");
+    if (!el) return;
+    e.preventDefault();
+    if (offen !== el.dataset.ebene) lang(el, el.dataset.ebene, e.detail === 0 && !e.pointerType);
+  });
+  leiste.addEventListener("keydown", (e) => {
+    const el = e.target.closest?.(".dock-item[data-ebene]");
+    if (!el || !(e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey))) return;
+    e.preventDefault();
+    lang(el, el.dataset.ebene, true);
+  });
+
+  regler.addEventListener("input", () => {
+    if (!offen) return;
+    wert.textContent = `${regler.value} %`;
+    an.durchsicht(offen, Number(regler.value) / 100);
+  });
+  nur.addEventListener("click", () => offen && an.nurDiese(offen));
+  isolieren.addEventListener("click", async () => {
+    if (!offen) return;
+    if (an.stand(offen).isoliert) an.allesZeigen();
+    else await an.isoliere(offen);
+    zeige();
+  });
+  // Schließen: Esc, Tippen daneben, anderer Auslöser
+  dokument.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape" || !offen) return;
+      e.preventDefault();
+      schliesse();
+    },
+    true,
+  );
+  dokument.addEventListener("pointerdown", (e) => {
+    if (offen && !blatt.contains(e.target) && !leiste.contains(e.target)) schliesse({ fokus: false });
+  });
+  durchsichtKnopf.addEventListener("click", () => schliesse({ fokus: false }));
+
+  return { oeffne, schliesse, aktualisiere: zeige, offen: () => offen };
+}
