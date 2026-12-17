@@ -98,14 +98,30 @@ test("Ein Tipp überspringt die Zeichnung sofort", { timeout: 90_000 }, async (t
 });
 
 test("Übergang: Heranfahren, Dock und Suche folgen gestaffelt", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t);
-  await warteZustand(seite, "ein");
-  assert.equal(await stil(seite, ".ansicht canvas", "animationName"), "licht, ort-heranfahren");
-  assert.equal(await stil(seite, ".ansicht canvas", "animationDuration"), "0.4s, 0.7s");
-  const suche = await stil(seite, ".suche", "animationDelay");
-  const dock = await stil(seite, ".ebenen", "animationDelay");
-  assert.equal(Math.round((parseFloat(dock) - parseFloat(suche)) * 1000), 60);
+  // Die Stile werden im Augenblick des Wechsels auf "ein" gelesen (nicht erst nach einem Rückruf des Prüfers):
+  // das Fenster "ein" dauert nur 700 ms und kann bei langsamen Bildern vorbei sein, bevor die Abfrage ankommt.
+  const { seite } = await oeffne(t, {
+    vorher: (s) =>
+      s.addInitScript(() => {
+        new MutationObserver(() => {
+          if (document.documentElement.dataset.start !== "ein" || window.__ein) return;
+          const stil = (wahl) => getComputedStyle(document.querySelector(wahl));
+          window.__ein = {
+            name: stil(".ansicht canvas").animationName,
+            dauer: stil(".ansicht canvas").animationDuration,
+            suche: stil(".suche").animationDelay,
+            schalter: stil(".quiz-schalter").animationDelay,
+            dock: stil(".ebenen").animationDelay,
+          };
+        }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-start"] });
+      }),
+  });
   await bereit(seite);
+  const ein = await seite.evaluate(() => window.__ein);
+  assert.equal(ein.name, "licht, ort-heranfahren");
+  assert.equal(ein.dauer, "0.4s, 0.7s");
+  assert.equal(ein.schalter, ein.suche);
+  assert.equal(Math.round((parseFloat(ein.dock) - parseFloat(ein.suche)) * 1000), 60);
   assert.equal(await zustand(seite), "fertig");
 });
 
@@ -154,4 +170,26 @@ test("Modell fehlt: Silhouette verschwindet, Fehlerzustand bleibt", { timeout: 9
   assert.equal(await seite.locator("#poster").isVisible(), false);
   assert.ok(await seite.getByText("Das Modell konnte nicht geladen werden.").isVisible());
   assert.equal(await zustand(seite), "fertig");
+});
+
+test("Beim Laden nur Zeichnung und Ladetext: keine Bedienelemente, kein Modell; danach beides da", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { vorher: verzoegere(`**/${MODELLE.knochen}`, 2500) });
+  await seite.locator("#poster .poster-bild").waitFor({ state: "visible", timeout: 900 });
+  await seite.waitForTimeout(1500); // Zeichnung läuft, das Modell fehlt noch
+  const sichtbar = ["#suche", "#quiz-an", "#quellen-knopf", "#ebenen", "#ebene-knochen", "#ebenen-knopf"];
+  for (const wahl of sichtbar) {
+    assert.equal(await seite.locator(wahl).isVisible(), false, `${wahl} ist beim Laden sichtbar`);
+    assert.equal(await seite.locator(wahl).evaluate((e) => e.closest("[inert]") !== null), true, `${wahl} ist beim Laden nicht inert`);
+  }
+  assert.equal(await seite.locator(".ansicht canvas").evaluateAll((l) => l.every((c) => getComputedStyle(c).opacity === "0")), true);
+  assert.equal(await seite.locator("#poster .poster-bild").isVisible(), true);
+  assert.equal(await seite.locator("#lage").isVisible(), true);
+  // Tastatur kommt nicht an die Bedienung: Tab landet auf nichts Sichtbarem
+  await seite.keyboard.press("Tab");
+  assert.equal(await seite.evaluate(() => document.activeElement === document.body || document.activeElement === null), true);
+  await bereit(seite);
+  assert.equal(await zustand(seite), "fertig");
+  for (const wahl of sichtbar.filter((w) => w !== "#ebene-knochen")) assert.equal(await seite.locator(wahl).isVisible(), true, `${wahl} fehlt nach dem Laden`);
+  assert.equal(await seite.locator("[inert]").count(), 0);
+  assert.equal(await stil(seite, ".ansicht canvas", "opacity"), "1");
 });

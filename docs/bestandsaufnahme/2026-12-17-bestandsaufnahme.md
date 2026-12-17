@@ -5,6 +5,12 @@
 > **Bilder:** `docs/bestandsaufnahme/2026-12-17/` (JPEG, Faktor 1, 110 Dateien, 5,5 MB).
 > **Grenzen:** Chromium mit **Software-WebGL**, kein echtes iPhone/iPad. Die Bildschirmtastatur ist **nachgebaut** (graue Fläche in iOS-Höhe), Zeiten zeigen nur die Richtung. Was nicht gemessen werden konnte, steht ausdrücklich dabei.
 
+> **Nachtrag (17.12., nach Merge von `claude/gallant-sagan-os2tg2`, Masterprompt jetzt mit P0 und P7):** Der Hauptzweig hat sich während der Messung bewegt. **Überholt gegenüber den Abschnitten 1–7:**
+> - **`8b-g` ist gemergt:** Selbstbewertung, Nerven im Quiz, **Leitner mit Intervallen 0/1/3/7/16 Tage und „Heute fällig“** (`app/js/leitner.js`, `quizsteuerung.js:45,250`). Liste A, Punkte 4 und 5 sind damit zum großen Teil erledigt (offen: Prüfung auf dem Gerät, Schema v2 für Streak/Zähler, Karteikarten-Modus, Optik am Handy). `npm test` jetzt **144/144**.
+> - **Modelle sind keine eingebetteten Blobs mehr, sondern Artifact-Assets** (`scripts/modell-assets.json`, URLs `/_blob/<id>`; Grund: Freigabe-Prüfung scheitert an eingebetteten Blobs). `dist/index.html` ist nur noch **1,0 MiB**. **Abschnitt 5.1/5.2 (7,65 MB, 38 s bei „Fast 3G“) gelten nur für den alten Stand**; die Ladezeit hängt jetzt an den Asset-Downloads (nicht neu gemessen, `/_blob/`-URLs gibt es nur im Artifact). Die „4,35 MB Luft“ gelten nicht mehr, die Grenze betrifft jetzt die Assets (32 MiB je Datei).
+> - Die **Geräte-Befunde (Abschnitt 4) und Quiz-Layout-Probleme** stammen vom Stand **vor** dem Merge (`0b0c2b0` ändert die Optik der Bewertung); **nicht neu geprüft**.
+> - Neu gelesen: P0 und P7 → Abschnitte **8** und **9** unten, Einordnung in der Liste unter **„Ganz oben (P0/P7)“**.
+
 ---
 
 ## 1. Kurzfazit
@@ -294,6 +300,22 @@ Die Zahlen aus der Bildprobe haben Fehler an animierten Knöpfen (Messfehler, ni
 **Nutzen** = Wirkung auf die mündliche Prüfung und die Bedienung (hoch/mittel/niedrig). **Aufwand** S < 1 Tag, M 1–3 Tage, L mehr. **Risiko** = was schiefgehen kann (n/m/h). **Bezug** = Paket P1–P6 aus dem Masterprompt, **Q** = Querschnitt (Qualität, Leistung, Barrierefreiheit). **Beleg** = Abschnitt dieses Dokuments oder Datei.
 Reihenfolge = Vorschlag für Phase 3 (Abhängigkeiten stehen unter der Tabelle).
 
+### Ganz oben (P0 und P7, Nutzerwunsch 17.12.)
+
+| # | Problem / Chance | Nutzen | Aufwand | Risiko | Bezug | Beleg |
+|---:|---|---|---|---|---|---|
+| P0-1 | **„Fehler melden“ in die Datenbank** (Sammlung „meldungen“: Struktur-ID, Text, Zeit, ohne Namen) + Danke-Text; heute „im Chat einfügen“ | **hoch** | S–M | m (Schreibregeln: jeder darf anhängen, nur Besitzer lesen; Zeitstempel verraten Besucher) | P0 | Abschnitt 8 |
+| P0-2 | **Willkommens-Hinweis** (Was, für wen, „ohne Gewähr“, Quellen sichtbar) beim ersten Öffnen, einklappbar | **hoch** | S | n | P0 | Abschnitt 8 |
+| P0-3 | **Lernstand pro Person mit zwei Konten testen** (Deklaration `db` + `user` in der Veröffentlichung prüfen, Gast/Link ohne Konto: klarer Hinweis gleich beim Start, nicht erst im Quiz) | **hoch** | S | m (Datenschutz) | P0 | Abschnitt 8 |
+| P0-4 | **Quiz handytauglich** (Liste #1, #2) – die Mitschüler nutzen das Handy | **hoch** | M | m | P0/P1 | 4.2, 4.3 |
+| P0-5 | **Robustheit für Fremde:** 10-s-Wartezeit bei hängender DB (#26), Ladezeit der Asset-Modelle auf Mobilfunk **neu messen**, Echtgerät (#27) | mittel–hoch | S–M | n | P0 | 4.6, Nachtrag |
+| P0-6 | **Rückmeldung 👍/👎 + Satz** (anonym, gleiche Sammlung) | mittel | S | m (Zuordnung über Zeit) | P0 | Abschnitt 8 |
+| P7-1 | **three.js und Literata mitliefern** (esbuild bündelt, Import-Map und SRI entfallen) | **hoch** | M | m (Größe, Einzeldatei-Grenze im Artifact) | P7 | 9.1 |
+| P7-2 | **Modelle ohne `/_blob/`**: Dateien oder IndexedDB, Build-Ziel „Artifact“ vs. „PWA“ trennen | **hoch** | M | **h** (zwei Auslieferungswege, `einzeldatei.mjs`, Tests) | P7 | 9.1 |
+| P7-3 | **Manifest, Symbole, Service Worker, Offline-Test** | hoch | M | m (iOS räumt Speicher) | P7 | 9.2 |
+| P7-4 | **Speicher-Schnittstelle + IndexedDB, Export/Import** (nach Schema v2, #8) | hoch | M | **h** (Datenverlust) | P7 | 9.3 |
+| P7-5 | **Lizenzen klären und nachziehen:** `LICENSE-DATEN.md` aktualisieren, Wikipedia-/DocCheck-Texte, Rechte am Skript; Datenschutzerklärung | **hoch** (Voraussetzung für Store) | M | **h** (rechtlich, mit dir/Lehrkraft klären) | P7 | 9.4 |
+
 ### A – Zuerst (Blocker und Fundament)
 
 | # | Problem / Chance | Nutzen | Aufwand | Risiko | Bezug | Beleg |
@@ -374,7 +396,71 @@ Reihenfolge = Vorschlag für Phase 3 (Abhängigkeiten stehen unter der Tabelle).
 9. **Kapitel:** Soll ein Kapitel eine **Gruppe aus dem Skript** sein (z. B. „Unterarm – Beuger“) oder ein **eigener Lernblock** (z. B. „Hüfte komplett“ mit Knochen, Bändern, Muskeln, Nerven)?
 10. **Schädel und Hals:** Wie wichtig sind sie, und welche Teile zuerst (Kiefergelenk, Kaumuskeln, Halsmuskeln)?
 11. **Klasse:** Soll jemand außer dir den **Lernstand sehen** (Lehrkraft, Lerngruppe) oder bleibt alles pro Person?
-12. **Aussprache:** Brauchst du sie überhaupt, und wie sprecht ihr die lateinischen Namen im Unterricht (klassisch oder deutsch eingefärbt)?
+12. **Mitschüler:** Darf Feedback **anonym** in der Datenbank landen (Zeitstempel können Personen verraten), und wer soll die Meldungen lesen?
+13. **Skript-Rechte:** Dürfen die Inhalte aus dem Skript eurer Ausbildung öffentlich (App/Store) erscheinen, oder nur in der Klasse? Frag die Lehrkraft.
+14. **Aussprache:** Brauchst du sie überhaupt, und wie sprecht ihr die lateinischen Namen im Unterricht (klassisch oder deutsch eingefärbt)?
+
+---
+
+## 8. Tauglich für Mitschüler (P0)
+
+Stand der Prüfung: Code gelesen und im Browser mit **simulierter** Datenbank getestet (Abschnitt 4.6). **Nicht** getestet: echtes Artifact mit zwei fremden Konten, echte Freigabe „Jeder mit dem Link“.
+
+| Frage | Befund | Beleg |
+|---|---|---|
+| **Lernstand pro Person** | `fortschritt.js` legt den Stand unter `data/users/<id>/quiz` ab, `<id>` kommt aus `claude.use("user").id()`. Laut Laufzeit-Beschreibung ist `data/users/<id>/` **privat, auch vor dem Besitzer**; das gilt aber nur, wenn das Artifact `db` **und** `user` deklariert hat. **Nicht geprüft**, ob die Veröffentlichung beide deklariert → mit zwei Konten testen. | `fortschritt.js:118–126`; Beschreibung `db`/`user` |
+| **Ohne Anmeldung / ohne Speicher** | `claude.use` fehlt, `db` oder `id` ist `null` → Status „nur Sitzung“, Hinweis **„Fortschritt wird nur bis zum Schließen gemerkt.“**, App läuft weiter. Geprüft (4.6). **Aber:** der Hinweis steht nur in der Quiz-Leiste, ein Fremder erfährt es erst dort; Link-Besucher ohne Konto bekommen laut Beschreibung `null` | 4.6, `quizsteuerung.js` |
+| **Datenbank hängt** | bis zu **10 s** ohne Rückmeldung nach „Abfrage starten“ | 4.6, Liste #26 |
+| **„Fehler melden“** | kopiert nur eine Zeile (Struktur-ID) in die Zwischenablage, Text „Im Chat einfügen“ → **für Mitschüler unbrauchbar**; Knopf 40 px hoch. Keine Meldung in die Datenbank, keine Bestätigung | `karte.js:161–192` |
+| **Erster Eindruck für Fremde** | **Kein Willkommenstext** (Was ist das, für wen, „ohne Gewähr“). Es gibt Poster/Ladezeichnung, Gesten-Hilfe nach 3 s (1 E2E-Test dazu rot) und den Info-Knopf (Quellen, Tastenkürzel, Lizenzen). Nichts sagt, dass Inhalte aus einer **Ausbildungs-Zusammenfassung** stammen | `index.html`, `grep Gewähr` leer |
+| **Robustheit** | kein WebGL → Text + Suche/Karte gehen; Ebene lädt nicht → Hinweis; Seite ohne `localStorage` läuft; `webglcontextlost` abgefangen. **Offen:** langsames Netz (Assets, neu), alte Geräte (2,1 Mio. Dreiecke bei allen Ebenen), Modelle laden nur im Artifact (`/_blob/`) | 4.6, 5.4 |
+| **Rückmeldung 👍/👎** | nicht vorhanden | – |
+| **Mehrere Nutzer gleichzeitig** | Fortschritt wird beim Schreiben neu gelesen und vereinigt (Grabsteine), ein Konto auf zwei Geräten ist abgedeckt (`test-js/fortschritt.test.mjs`); **gemeinsame Sammlung „meldungen“ existiert nicht** | `fortschritt.js` |
+
+**Datenschutz-Nebenwirkung:** Wer die Seite in einer Organisation freigibt, kann laut Laufzeit-Beschreibung sehen, **wann** jemand sie geöffnet hat; Schreibzeiten von DB-Dokumenten sind lesbar. Bei wenigen Besuchern kann eine „anonyme“ Meldung über die Zeit zugeordnet werden. Das muss im Willkommens-/Info-Text stehen.
+
+---
+
+## 9. Weg zur App (P7)
+
+### 9.1 Laufzeit-Abhängigkeiten von fremden Servern
+
+| Was | Woher | Stelle | Folge ohne Netz |
+|---|---|---|---|
+| **three.js 0.187** (Kern, OrbitControls, GLTFLoader, meshopt, BufferGeometryUtils, SkeletonUtils, RoomEnvironment) | `cdn.jsdelivr.net`, 7 Dateien mit SRI-Prüfsummen | Import-Map `index.html:687–` | **Seite startet nicht** |
+| **Schrift Literata** | `fonts.googleapis.com` + `fonts.gstatic.com` | `index.html:10–12` | Rückfall Georgia/Times (läuft, sieht anders aus); DSGVO: IP geht an Google |
+| **3D-Modelle** | Artifact-Assets `/_blob/<id>` (neu) | `scripts/modell-assets.json`, `eingebettet.js` | **gibt es außerhalb des Artifacts nicht**; für PWA müssen die 6 `.glb` (7,2 MB) wieder als Dateien oder in IndexedDB |
+| Datenbank/Nutzer | `window.claude` (nur im Artifact) | `fortschritt.js` | Fallback „nur Sitzung“ vorhanden |
+| Inhalte, Touren | eingebettet (JSON in der Seite) | `einzeldatei.mjs` | ok |
+
+Sonst **keine** weiteren fremden Adressen (alle Läufe mit gesperrtem Fremdnetz: Liste `fremde` blieb leer, nur three.js und Schrift wurden umgeleitet).
+
+### 9.2 Was für eine PWA fehlt
+
+| Teil | Stand |
+|---|---|
+| Web-App-Manifest (Name, Farben, `display`) | **fehlt**; `theme-color` und `viewport-fit=cover` sind da |
+| Symbole (192/512 px, maskierbar, Apple-Touch-Icon) | **fehlen** |
+| Service Worker, Offline-Cache (Seite, three.js, Schrift, 6 Modelle, Daten) | **fehlt**; Recherche nennt ihn als Option, Einzeldatei-Skript prüft ihn nicht |
+| three.js und Schrift lokal ausliefern | **fehlt** (`node_modules/three` ist da; esbuild kann bündeln, dann entfällt die Import-Map samt SRI) |
+| Hosting (z. B. GitHub Pages), Pfade, HTTPS | offen; Einzeldatei war wegen Artifact-Zwang gewählt |
+| Installieren („Zum Home-Bildschirm“) | offen; iOS: Safari-Eigenheiten, Speicher kann nach Tagen geräumt werden |
+
+### 9.3 Speicher ohne Claude-Datenbank
+
+Heute: Fortschritt nur in der Artifact-DB (`claude.use("db")`), Merken und Hinweise in `localStorage`. Für die App: **IndexedDB** hinter derselben Schnittstelle (`hat`, `merke`, `vergiss`, `status`, `beiAenderung`, `bereit` in `fortschritt.js`); dazu Export/Import (Liste #25), sonst geht der Stand bei Gerätewechsel oder Cache-Räumung verloren. Das Schema (v2: Fach, fällig, Zeitstempel) muss in beiden Speichern gleich sein → **zuerst Schema, dann zweiter Speicher**.
+
+### 9.4 Lizenzlage (kein Rechtsrat)
+
+| Teil | Lizenz | Lage / Lücke |
+|---|---|---|
+| Z-Anatomy-Modelle (abgeleitet) | **CC BY-SA 4.0** | Namensnennung + gleiche Lizenz für die abgeleiteten Modelle; steht in `LICENSE-DATEN.md` und im Quellen-Dialog. **`LICENSE-DATEN.md` ist veraltet:** nennt nur Knochen, Muskeln, Bänder, Knorpel, Becken/Bein (**Nerven, Organe, Arm, Rumpf fehlen**, „52 Muskeln je Bein“) |
+| BodyParts3D (Basis von Z-Anatomy) | CC BY-SA 2.1 JP | genannt |
+| three.js | MIT | im Info-Dialog |
+| Literata | SIL OFL | im Info-Dialog; beim Mitliefern Lizenztext beilegen |
+| Code der App | MIT (`LICENSE`) | – |
+| **Lerntexte** (`zusammenfassung.md`, `strukturen.json`) | „hier ohne Lizenz“ | **Klärung nötig:** Texte stützen sich auf **DocCheck (60 Quellen)** und **Wikipedia (15, CC BY-SA)**; abgeleitete Wikipedia-Texte verlangen Namensnennung und Weitergabe unter gleicher Lizenz. Die Zusammenfassung selbst ist eine eigene Fassung der **Skripte einer Ausbildung** (Rechte des Skripts: ungeklärt) |
+| Datenschutz | – | Schrift von Google (entfällt beim Mitliefern); Datenschutzerklärung nötig; Store: Altersfreigabe, Barrierefreiheit (Abschnitt 5.6: Kontrast, Tippflächen, Reduzierte Bewegung) |
 
 ---
 
