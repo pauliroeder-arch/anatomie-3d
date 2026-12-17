@@ -58,7 +58,7 @@ Kein Framework, ES-Module, three.js über Import-Map (CDN), Auslieferung als **e
 | Teil | Aufgabe | Zeilen | Risiko |
 |---|---|---:|---|
 | `pipeline/inhalte.py` | lädt `content/*.toml`, **prüft jede Kartenzeile wörtlich** gegen `zusammenfassung.md` oder eingetragene Quelle, baut `strukturen.json` | 663 | **mittel:** das Herzstück der Korrektheit; 27 Tests in `tests/test_inhalte.py` |
-| `pipeline/blendfile.py`, `geometrie.py`, `modifier.py`, `zanatomy.py` | liest Z-Anatomy (`daten/Startup.blend`) nur als Daten, Geometrie | 1200+ | **mittel:** braucht `daten/` (nicht im Repo), 52 Tests daran übersprungen |
+| `pipeline/blendfile.py`, `geometrie.py`, `modifier.py`, `zanatomy.py` | liest Z-Anatomy (`daten/Startup.blend`) nur als Daten, Geometrie | 1200+ | **mittel:** braucht `daten/` (nicht im Repo), 77 Tests daran übersprungen |
 | `pipeline/build_*.py` (7) | je Ebene Modell bauen; `gltfpack` verkleinert | je 95–323 | niedrig |
 | `content/*.toml` + `zusammenfassung.md` | Quelle der Inhalte, 485 KB (davon 241 KB Zusammenfassung, 1668 Zeilen) | – | Quellenlage siehe Anhang B |
 | `scripts/einzeldatei.mjs` | Einzeldatei, Grenze `GROESSEN_GRENZE` 12 000 000 B | 101 | niedrig; 11+3 Tests |
@@ -258,7 +258,7 @@ DOM: 766 Knoten, 3 Texturen. **GPU-Speicher nicht messbar** (Software-GL); die 2
 | Art | Anzahl | Ergebnis | Laufzeit |
 |---|---:|---|---:|
 | `npm test` (Node) | 128 | **128 grün** | 2,2 s |
-| `pytest` | 375 | **275 grün, 100 übersprungen** (52 brauchen `daten/Startup.blend`, 11 + 2 + 2 + 1 brauchen Pipeline-Ergebnisse `build/…`, Rest je Bedingung) | 45 s |
+| `pytest` | 375 | **275 grün, 100 übersprungen** (77 brauchen `daten/Startup.blend`, 23 brauchen Pipeline-Ergebnisse unter `build/`) | 45 s |
 | `npm run e2e` (Playwright) | 161 | **159 grün, 2 rot** | **363 s** (während andere Messläufe liefen) |
 
 **Wackelig / rot:**
@@ -286,3 +286,92 @@ Beide fielen auch **einzeln** erneut durch (21 von 23 grün in beiden Dateien, 1
 | Screenreader im Modell | `#ansicht role="img"` mit festem Text; **keine** Auswahl-Ansage der 3D-Struktur (Karte ist erreichbar) |
 
 Die Zahlen aus der Bildprobe haben Fehler an animierten Knöpfen (Messfehler, nicht gewertet).
+
+---
+
+## 6. Priorisierte Problem- und Chancenliste
+
+**Nutzen** = Wirkung auf die mündliche Prüfung und die Bedienung (hoch/mittel/niedrig). **Aufwand** S < 1 Tag, M 1–3 Tage, L mehr. **Risiko** = was schiefgehen kann (n/m/h). **Bezug** = Paket P1–P6 aus dem Masterprompt, **Q** = Querschnitt (Qualität, Leistung, Barrierefreiheit). **Beleg** = Abschnitt dieses Dokuments oder Datei.
+Reihenfolge = Vorschlag für Phase 3 (Abhängigkeiten stehen unter der Tabelle).
+
+### A – Zuerst (Blocker und Fundament)
+
+| # | Problem / Chance | Nutzen | Aufwand | Risiko | Bezug | Beleg |
+|---:|---|---|---|---|---|---|
+| 1 | **Quiz-Blatt kompakt:** iPhone quer ist **unbenutzbar** (Frage-Karte 28 px), iPhone hoch 38–46 % Höhe; Quiz-Leiste (140–230 px) frisst den Platz. Ziel ≤ 35 %, Leiste im Fragemodus auf eine Zeile | **hoch** | M | m (`index.html`, `oberflaeche.js`, `quizkarte.js`) | P1 | 4.2, 4.3, Bilder `iphone15-quer-18b`, `iphone15-hoch-18b` |
+| 2 | **Tastatur:** Autofokus öffnet sie bei jeder Frage sofort; **60 px Modell** bleiben; bei Muskelfragen sind Ansatz/Innervation verdeckt. Fokus erst auf Tipp, Frage oben in die Karte, Felder einzeln statt vier untereinander | **hoch** | S–M | m (echtes iOS-Verhalten ungeprüft) | P1 | 4.2 (17, 18c); `quizkarte.js` (`felder[0]?.[1].focus()`) |
+| 3 | **Antwort-Chips** für Name, Innervation, Ursprung/Ansatz, „Welche Muskeln setzen am Punkt an?“; Ablenker nur aus echten Daten (Anhang A.4) | **hoch** | M–L | m (Ablenker müssen fachlich plausibel sein; Gruppen < 4 Mitglieder brauchen Region/Plexus als Ersatz) | P1 | Anhang A.4 |
+| 4 | **`claude/8b-g` retten:** 40 Commits hinter dem Hauptzweig, E2E „hängt“, Noten ohne Intervalle. Auf den Hauptzweig bringen, **bevor** daran weitergebaut wird | **hoch** | S–M | **h** (Konflikte in `quiz.js`, `quizkarte.js`, `quizsteuerung.js`, `index.html`) | P1 | 3.2 |
+| 5 | **Karteikarte + Selbstbewertung + Wiederholplan** mit echten Intervallen (1/3/7/16 Tage laut Plan 8b) | **hoch** | M | m (Schema des Fortschritts ändert sich, siehe 8) | P1 | `leitner.js` (nur Noten), `docs/superpowers/plans/2026-12-14-stufe-8b-erlebnis.md` Punkt G |
+| 6 | **„Zeigen im 3D“** („Tippe auf …“, falscher Tipp zeigt, was getroffen wurde) | **hoch** | M | m (Kamera/Ebenen dürfen die Antwort nicht verraten; kleine Treffer auf dem Handy) | P1 | `viewer.js:764` (`strahl`), 4.2 |
+| 7 | **„Fortschritt zurücksetzen“ aus der Quiz-Leiste** in ein Einstellungsmenü, Bestätigung, **10 s Rückgängig** (heute 2 Tipps in 5 s, kein Zurück, direkt neben „Abfrage beenden“) | mittel | S | n | P1 | 4.1, Bild `iphone15-hoch-15-quiz-an` |
+| 8 | **Fortschritts-Schema v2:** Zeitstempel, Fach (Leitner), Zähler richtig/falsch, Tage in Folge, letzte Position. Heute nur `{version:1, geschafft:[Schlüssel]}` mit Migration und Vereinigung über Geräte | **hoch** (Voraussetzung für P2) | M | **h** (Datenverlust bei Fehlern; Grabsteine/Vereinigung in `fortschritt.js` neu denken) | P2 | `fortschritt.js:21–110` |
+| 9 | **Muskelfragen: U und A automatisch prüfbar machen.** 250 von 502 Feldern (50 %) sind Selbstbewertung; 91 von 127 Muskeln sind über Knochenpunkte verknüpft (`abfrage`) | **hoch** | M | m | P1 | Anhang A.1, A.4 |
+
+### B – Kern der Premium-Wirkung
+
+| # | Problem / Chance | Nutzen | Aufwand | Risiko | Bezug | Beleg |
+|---:|---|---|---|---|---|---|
+| 10 | **Lernzentrale „Heute“:** fällig, „Weiter, wo du warst“, Tagesziel-Ring, Streak (freundlich) als einklappbares Blatt | **hoch** | M–L | m (darf das Modell nicht verdecken: freie Fläche ist schon knapp) | P2 | 4.2 (28–39 % frei), setzt 5 und 8 voraus |
+| 11 | **Kapitel statt „0 von 439“:** 20 Muskelgruppen, Knochen nach Region (Fuß 27, Hand 27, Wirbelsäule 24, Brustkorb 15 …), Fortschrittsringe | **hoch** | M | n (Daten sind da; 2 Muskeln ohne Gruppe) | P2 | Anhang B.1 |
+| 12 | **Funktion der Beinmuskeln fehlt komplett:** 0 von 39 (Hüft/Gesäß, Adduktoren, Knie, Sprunggelenk). Arm, Hand, Rumpf: 100 %. Abschnitt 4 der Zusammenfassung nennt die Hauptmuskeln je Bewegung | **hoch** | M | m (fachliche Prüfung, Quellen) | P3/P5 | Anhang B.2 |
+| 13 | **Klinischer Hinweis je Struktur:** Muskeln **5 von 127**, Nerven „Ausfall“ 11 von 37, „Engstelle“ 4, Knochen 17 von 105 mit klinischem Wort; Bänder/Punkte fast nichts | **hoch** | L | m (nur aus Quellen, nichts erfinden) | P3/P4/P5 | Anhang B.2 |
+| 14 | **Touren und Karte verdecken das Modell:** iPhone hoch **28 % frei**, Tourname abgeschnitten, Karte zeigt 2 Zeilen. Karte in der Tour als Kurzzeile, Namen umbrechen | mittel | S–M | n | P2/P3 | 4.2 (13), 4.3 |
+| 15 | **Karte auf dem Handy:** 46 % Höhe zeigt nur Kopf + U/A/I, Funktion und Klinik stehen unter „mehr“; gleiche Karte im Quiz-Auflösen ist 3,3 Bildschirme lang | mittel | M | n | P3 | 4.2 (04, 18d) |
+| 16 | **Weitere Fragetiefe:** 180 von 439 Fragen (41 %) sind „nur Name“ (Knochen 105, Bänder 72, Teile 3). Möglich aus vorhandenen Feldern: Gelenkpartner (169 von 181 Knochen), Funktion der Bänder (24 von 72), Verlauf | mittel–hoch | M | m | P1/P5 | Anhang A.1, B.2 |
+| 17 | **Bewegungsansicht** (Hauptmuskeln je Bewegung, Winkel) – **Alleinstellung** laut Recherche; Daten: Normwerte und Hauptmuskeln als **Text** für Hüfte, Knie, OSG, USG, Zehen; **keine Achsen**, keine Schulter/Ellenbogen | **hoch** | L | **h** (fachlich, Animation, Daten fehlen) | P4 | Anhang B.3, `docs/recherche/…` Nr. 10 |
+| 18 | **Engstellen-Marker, Ausfallbilder, Fallbeispiele** | hoch | M–L | m (Marker-Koordinaten fehlen; nur aus Quellen) | P4 | Anhang B.3 |
+| 19 | **Schädel und Halsmuskeln** (Z-Anatomy, Pipeline wie 6a/6b) | hoch | L | m (Pipeline braucht `daten/Startup.blend`, nur in der leitenden Sitzung; **4,35 MB** Platz) | P5 | 5.1, Anhang B.4 |
+| 20 | **Gefäße** (Arterien, Venen; Text in Abschnitt 5 vorhanden, kein 3D) | mittel–hoch | L | m | P5 | Anhang B.4 |
+| 21 | **Lang-Drücken-Blatt je Ebene** (Durchsicht, „nur diese Ebene“, Isolieren) und **Regions-Filter** (Region-Feld vorhanden, 11 Knochenregionen → 3 Gruppen) | mittel | M | m (Dock ist 5-fach belegt) | P3 | 4.1 (Durchsicht 2 Tipps), Anhang B.1 |
+| 22 | **Aussprache:** Latein-Stimmen gibt es auf Handys kaum; **nicht geprüft**, ob eine passende Stimme existiert → nur anbieten, wenn vorhanden | niedrig–mittel | S | m (falsche Aussprache wäre schlimmer als keine) | P3 | `speechSynthesis` nicht im Code (`grep`) |
+| 23 | **Touren ausbauen und mit dem Quiz verbinden** (nur 6 Touren, 4 für Bein/Arm; Tour endet laut Kommentar „mit dem Quiz“) | mittel | S–M | n | P2 | 3.1, `touren.js` |
+
+### C – Datenschutz und Teilen
+
+| # | Problem / Chance | Nutzen | Aufwand | Risiko | Bezug | Beleg |
+|---:|---|---|---|---|---|---|
+| 24 | **Info-Dialog nennt nicht, was gespeichert wird** (Artifact-DB pro Person, `localStorage` für Merken/Hinweise) | mittel | S | n | P6 | 3.3 |
+| 25 | **Export/Import des Lernstands als Datei** (Recherche: „nicht nachmachen: Login-Probleme“) | mittel | S–M | n | P6 | `docs/recherche/…` Abschnitt 4 |
+| 26 | **„Abfrage starten“ zeigt bis zu 7–10 s nichts**, wenn die Datenbank hängt; Ladezustand + Abbruch | mittel | S | n | P1 | 4.6 |
+
+### D – Qualität, Leistung, Barrierefreiheit (Querschnitt)
+
+| # | Problem / Chance | Nutzen | Aufwand | Risiko | Bezug | Beleg |
+|---:|---|---|---|---|---|---|
+| 27 | **Test auf echten Geräten** (iPhone, iPad): Tastatur, Blatt, Bildzeit, GPU; dieses Dokument kennt nur Software-GL | **hoch** | S (Nutzerin testet, wir werten aus) | n | Q | 4, 5.3 |
+| 28 | **GPU-Last:** alle Ebenen = 2,1 Mio. Dreiecke, 951 Draw-Calls; Zusammenfassen der Netze je Ebene/Instancing, Ebene beim Quiz nur bei Bedarf an | mittel | M | **h** (Auswahl/Isolieren hängen am Netz je Struktur, `EIGENES_NETZ`) | Q | 5.4, `isolieren.js` |
+| 29 | **Ladezeit auf Mobilfunk:** 38 s (Fast 3G) bis die Seite komplett ist, weil **alle 6 Modelle** in der Datei stecken (Zwang der Einzeldatei). Hebel: Modelle stärker vereinfachen (Muskeln 1,5 MB, Knorpel 0,8 MB) | mittel | M | **h** (Optik) | Q | 5.1, 5.2 |
+| 30 | **2 rote E2E-Tests** (Zeitfenster), **6 Minuten** Laufzeit; feste Uhr statt Wartezeiten, Smoke- und Voll-Lauf trennen | mittel | S–M | n | Q | 5.5 |
+| 31 | **`index.html` 831 Zeilen mit ~45 KB CSS inline:** jedes Paket berührt sie; CSS in Dateien (esbuild bündelt sie für die Einzeldatei) | mittel | M | m | Q | 2.1 |
+| 32 | **`oberflaeche.js` (643) und `viewer.js` (1460) aufteilen** (Dock, Quiz-Leiste, Blatt; Materialien, Gesten) | mittel | M–L | m | Q | 2.1 |
+| 33 | **Nervenliste in `pruefen.js` von Hand** (30 Namen) statt aus den Daten (34 Nerven); ein neuer Nerv ohne Eintrag wird falsch bewertet | mittel | S | m | P1 | `pruefen.js:6–15`, Anhang A.2 |
+| 34 | **Kontrast „leise“-Text auf Glas über hellem Knochen ≈ 4,0–4,2:1**; zwei Tippflächen 40 px („Fehler melden“, Durchsicht-Schieber) | niedrig–mittel | S | n | Q | 5.6 |
+| 35 | **`prefers-reduced-motion` schaltet alles ab** (Recherche: ersetzen statt abschalten), `prefers-reduced-transparency` fehlt | niedrig | S | n | Q | 5.6 |
+| 36 | **Branch-Pflege:** 38 Branches auf dem Remote (rund 20 alte `*-task-*`), `claude/8c-dock` nicht auffindbar | niedrig | S | n | Q | 3.2 |
+| 37 | **Quiz nur gegen Beispiele getestet** (12 Tests in `pruefen.test.mjs`); **Gegenprobe gegen alle 439 Lösungen** (jede Lösung muss sich selbst als richtig bewerten, Gleichstände listen) | mittel | S | n | P1 | 5.5, `docs/pruefung/quiz-entscheidungen.md` Rulings 9 |
+
+### Abhängigkeiten und Reihenfolge (Vorschlag)
+
+1. **4 → 5 → 8 → 10:** erst `8b-g` zurück in den Hauptzweig, dann Wiederholplan, dann Schema v2, dann „Heute“. Alle berühren `quiz*.js`, `fortschritt.js`, `index.html`: **nacheinander**, nicht parallel.
+2. **1 + 2 vor 3 und 6:** Chips und Zeigen-Modus brauchen das neue, kompakte Blatt.
+3. **9 und 16 hängen an 3** (gleiche Daten, gleiche Dateien).
+4. **12, 13, 19, 20** (Inhalt) sind unabhängig vom Code und können in eigenen Chats laufen; 19/20 brauchen `daten/` und damit die leitende Sitzung.
+5. **27** schon früh: ein Gerätelauf in Phase 3 spart Fehlplanung bei 1, 2, 28.
+
+---
+
+## 7. Offene Fragen an dich (nur Inhalt und Prioritäten)
+
+1. **Prüfung:** Wie läuft deine mündliche Prüfung wirklich ab? (zeigen und benennen, U-A-I aufsagen, Funktion, klinischer Fall?) Das bestimmt, ob **Chips**, **Zeigen im 3D** oder **Freitext** den Vorrang bekommen.
+2. **Geräte:** Lernst du eher am **iPhone** oder am **iPad**, hoch oder quer? Vom iPhone quer ist das Quiz heute nicht benutzbar.
+3. **Reihenfolge:** Soll zuerst das **Quiz handytauglich** werden (P1), oder ist dir **mehr Inhalt** (Schädel, Hals, Gefäße) wichtiger?
+4. **Funktion der Beinmuskeln:** Sie fehlt bei allen 39 Muskeln von Hüfte, Knie, Sprunggelenk und Adduktoren. Darf sie **aus dem Abschnitt „Bewegungen“ deiner Zusammenfassung** abgeleitet werden (Hauptmuskeln je Bewegung), oder steht sie woanders im Skript?
+5. **Klinik:** Welche **10 Krankheits- oder Ausfallbilder** sind bei dir sicher Prüfungsstoff (z. B. Fallhand, Krallenhand, Trendelenburg, Fallfuß)? Daraus bauen wir die Hinweise zuerst.
+6. **Nerven im Quiz:** Die Vorarbeit wertet „richtig“, wenn **mindestens die Hälfte** der versorgten Muskeln genannt ist. Passt das, oder müssen es alle sein?
+7. **Chips:** Lieber **4 oder 6 Antworten**? Und bei Muskeln zuerst **Name**, **Innervation** oder **Ursprung/Ansatz**?
+8. **Streak und Tagesziel:** Motivieren sie dich, oder setzen sie dich unter Druck? (Sonst nur „Heute fällig“ ohne Serie.)
+9. **Kapitel:** Soll ein Kapitel eine **Gruppe aus dem Skript** sein (z. B. „Unterarm – Beuger“) oder ein **eigener Lernblock** (z. B. „Hüfte komplett“ mit Knochen, Bändern, Muskeln, Nerven)?
+10. **Schädel und Hals:** Wie wichtig sind sie, und welche Teile zuerst (Kiefergelenk, Kaumuskeln, Halsmuskeln)?
+11. **Klasse:** Soll jemand außer dir den **Lernstand sehen** (Lehrkraft, Lerngruppe) oder bleibt alles pro Person?
+12. **Aussprache:** Brauchst du sie überhaupt, und wie sprecht ihr die lateinischen Namen im Unterricht (klassisch oder deutsch eingefärbt)?
