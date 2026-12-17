@@ -6,7 +6,8 @@ const WEG_PX = 10; // so weit darf der Finger wandern
 const NACHKLICK_MS = 700; // so lange nach dem langen Druck wird der Klick beim Loslassen geschluckt
 
 /** Der Rückruf-Satz `an`: durchsicht(name, anteil 0–0,8), nurDiese(name), isoliere(name), allesZeigen(),
- *  stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert). `namen`: Ebene → Anzeigename. */
+ *  stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert),
+ *  region(gruppe) beim Wählen im Regions-Schalter, regionStand() → gewählte Gruppe. `namen`: Ebene → Anzeigename. */
 export function erstelleEbenenBlatt(dokument, { namen, an }) {
   const fenster = dokument.defaultView;
   const blatt = dokument.getElementById("ebenen-blatt");
@@ -33,6 +34,8 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     wert.textContent = `${prozent} %`;
     isolieren.textContent = isoliert ? "Alles zeigen" : "Isolieren";
     isolieren.setAttribute("aria-pressed", String(isoliert));
+    const gruppe = an.regionStand?.() ?? "alle";
+    for (const knopf of blatt.querySelectorAll("[data-region]")) knopf.setAttribute("aria-checked", String(knopf.dataset.region === gruppe));
   }
 
   function oeffne(name, von = null) {
@@ -117,6 +120,12 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     lang(el, el.dataset.ebene, true);
   });
 
+  for (const knopf of blatt.querySelectorAll("[data-region]")) {
+    knopf.addEventListener("click", () => {
+      an.region(knopf.dataset.region);
+      zeige();
+    });
+  }
   regler.addEventListener("input", () => {
     if (!offen) return;
     wert.textContent = `${regler.value} %`;

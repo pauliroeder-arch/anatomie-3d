@@ -943,6 +943,13 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
         <button type="button" id="blatt-nur">Nur diese Ebene</button>
         <button type="button" id="blatt-isolieren">Isolieren</button>
       </div>
+      <div class="region" role="radiogroup" aria-label="Region (gilt für alle Ebenen)">
+        <span class="region-titel" aria-hidden="true">Region</span>
+        <button type="button" role="radio" aria-checked="true" data-region="alle">Alle</button>
+        <button type="button" role="radio" aria-checked="false" data-region="obere">Obere Extremität</button>
+        <button type="button" role="radio" aria-checked="false" data-region="untere">Untere Extremität</button>
+        <button type="button" role="radio" aria-checked="false" data-region="rumpf">Rumpf</button>
+      </div>
     </div>
     <div id="ebenen-feld" class="dock-leiste">
       <div class="dock-form" aria-hidden="true">

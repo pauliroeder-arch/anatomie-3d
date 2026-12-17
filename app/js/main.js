@@ -6,6 +6,7 @@ import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, suche } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
+import { inRegion, ausgeblendeteIds } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleOrientierung } from "./orientierung.js";
@@ -203,6 +204,32 @@ atlas.nurEbene = async (name) => {
   return ok;
 };
 
+// Regions-Filter: „alle“, „obere“, „untere“ oder „rumpf“. Strukturen anderer Regionen sind nicht zu sehen, nicht antippbar,
+// und fehlen in Suche und Quiz-Vorrat; unklare Strukturen (ohne Gruppe) bleiben immer.
+let region = "alle";
+atlas.region = () => region;
+atlas.regionErlaubt = (struktur) => inRegion(struktur, region);
+atlas.setzeRegion = (gruppe) => {
+  region = ["obere", "untere", "rumpf"].includes(gruppe) ? gruppe : "alle";
+  const alle = atlas.daten?.strukturen ?? [];
+  atlas.viewer?.setzeRegion(ausgeblendeteIds(alle, region));
+  if (gewaehlt && !inRegion(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);
+  // Die Kamera rahmt die Region: alles, was jetzt zu sehen ist; „alle“ fliegt zur Startansicht.
+  if (atlas.viewer) {
+    if (region === "alle") atlas.viewer.setzeAnsichtZurueck();
+    else {
+      const ids = [...atlas.viewer.objekte]
+        .filter(([, netz]) => anzeige[netz.userData.ebene] && netz.visible)
+        .map(([id]) => id);
+      const rahmen = atlas.viewer.rahmenVonObjekten(ids);
+      if (rahmen) atlas.viewer.fliegeZu(rahmen);
+    }
+  }
+  atlas.quiz?.aktualisiere();
+  ui.aktualisiereEbenenBlatt();
+  return region;
+};
+
 /** Durchsicht einer bestimmten Ebene (Anteil 0–0,8). */
 atlas.setzeDurchsicht = (ebene, anteil) => {
   if (!(ebene in durchsicht)) return;
@@ -232,7 +259,7 @@ ui.verbindeSuche({
     text.trim() === ""
       ? [...gemerkteTreffer(), ...(atlas.quiz?.an() ? [] : tourTreffer(touren.liste()))]
       : suchindex
-        ? suche(suchindex, text)
+        ? suche(suchindex, text).filter((treffer) => inRegion(atlas.struktur(treffer.id) ?? {}, region))
         : [],
   waehle: (id) => (tourIdAus(id) ? touren.starte(tourIdAus(id)) : atlas.waehle(id)),
 });
@@ -275,6 +302,8 @@ ui.verbindeEbenenBlatt({
     ui.aktualisiereEbenenBlatt();
   },
   allesZeigen: () => atlas.allesZeigen(),
+  region: (gruppe) => atlas.setzeRegion(gruppe),
+  regionStand: () => region,
   stand: (name) => ({ prozent: Math.round(durchsicht[name] * 100), isoliert: isolierung.an && isolierung.ebene === name }),
 });
 

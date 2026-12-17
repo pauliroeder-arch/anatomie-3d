@@ -99,3 +99,77 @@ test("„Nur diese Ebene“ und „Isolieren“", { timeout: 90_000 }, async (t)
   assert.equal(await seite.evaluate(() => window.__atlas.isoliert()), null);
   assert.equal(await seite.locator("#isoliert").isVisible(), false);
 });
+
+const gruppen = (seite) =>
+  seite.evaluate(async () => {
+    const { gruppeVon } = await import("./js/region.js");
+    const a = window.__atlas;
+    const aus = { obere: [], untere: [], rumpf: [], unklar: [] };
+    for (const [id, netz] of a.viewer.objekte) {
+      const g = gruppeVon(a.struktur(netz.userData.id)) ?? "unklar";
+      aus[g].push({ id, sichtbar: netz.visible });
+    }
+    return aus;
+  });
+const waehleRegion = async (seite, gruppe) => {
+  await seite.locator("#ebene-knochen").focus();
+  await seite.keyboard.press("Shift+F10");
+  await seite.locator(`#ebenen-blatt [data-region="${gruppe}"]`).click();
+};
+
+test("Region filtert das Bild: andere Regionen sind weg und nicht antippbar, die Kamera rahmt", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const vorher = await seite.evaluate(() => window.__atlas.viewer.kameraZustand());
+  await waehleRegion(seite, "obere");
+  assert.equal(await seite.locator('[data-region="obere"]').getAttribute("aria-checked"), "true");
+  const g = await gruppen(seite);
+  assert.ok(g.obere.length > 5 && g.untere.length > 5, "Daten für beide Gruppen vorhanden");
+  assert.ok(g.obere.every((o) => o.sichtbar), "obere sichtbar");
+  assert.ok(g.untere.every((o) => !o.sichtbar) && g.rumpf.every((o) => !o.sichtbar), "untere und Rumpf weg");
+  // nicht antippbar: Strahl durch den Schwerpunkt eines ausgeblendeten Knochens trifft ihn nicht
+  const getroffen = await seite.evaluate(() => {
+    const a = window.__atlas;
+    const id = [...a.viewer.objekte].find(([, n]) => n.userData.ebene === "knochen" && !n.visible)[0];
+    const p = a.viewer.bildschirmPosition(id);
+    return a.viewer.strahl(p.x, p.y).some((h) => h.id === id);
+  });
+  assert.equal(getroffen, false);
+  await seite.waitForTimeout(1500); // Kameraflug
+  const nachher = await seite.evaluate(() => window.__atlas.viewer.kameraZustand());
+  assert.notDeepEqual(nachher, vorher, "Kamera hat auf die Region gerahmt");
+  await seite.locator('[data-region="alle"]').click();
+  const alle = await gruppen(seite);
+  assert.ok(Object.values(alle).flat().every((o) => o.sichtbar), "alle wieder sichtbar");
+});
+
+test("Region filtert die Suche", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const treffer = async (text) => {
+    await seite.locator("#suche").fill(text);
+    await seite.waitForTimeout(200);
+    return seite.locator("#vorschlaege [role=option]").count();
+  };
+  assert.ok((await treffer("Femur")) > 0, "ohne Filter gefunden");
+  await waehleRegion(seite, "obere");
+  assert.equal(await treffer("Femur"), 0, "Femur ist nicht in der oberen Extremität");
+  assert.ok((await treffer("Humerus")) > 0, "Humerus schon");
+  await seite.locator('[data-region="alle"]').click();
+  assert.ok((await treffer("Femur")) > 0);
+});
+
+test("Region filtert den Vorrat der Abfrage", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.waitForFunction(() => !document.getElementById("quiz-an").disabled);
+  await seite.locator("#quiz-an").check({ force: true });
+  const gesamt = async () => Number((await seite.locator("#quiz-stand").textContent()).match(/von (\d+)/)[1]);
+  await seite.waitForFunction(() => /von \d+/.test(document.getElementById("quiz-stand").textContent));
+  const alle = await gesamt();
+  await seite.evaluate(() => window.__atlas.setzeRegion("obere"));
+  const obere = await gesamt();
+  await seite.evaluate(() => window.__atlas.setzeRegion("untere"));
+  const untere = await gesamt();
+  await seite.evaluate(() => window.__atlas.setzeRegion("rumpf"));
+  const rumpf = await gesamt();
+  assert.ok(obere > 0 && untere > 0 && obere < alle && untere < alle, `${alle}/${obere}/${untere}/${rumpf}`);
+  assert.ok(obere + untere + rumpf >= alle, "unklare Strukturen zählen in jeder Region");
+});

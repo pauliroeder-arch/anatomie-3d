@@ -205,6 +205,7 @@ class Viewer {
   #schildAnker = null;
   #auswahl = null; // zuletzt gewählte Struktur, auch für später geladene Ebenen
   #eigen = null; // IDs, die im Fokus normal bleiben; null: nichts gewählt
+  #regionAus = new Set(); // IDs der Strukturen anderer Regionen (Regions-Filter): nicht zu sehen, nicht antippbar
   #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
   #durchsicht = new Map(); // Ebene → Anteil 0–0,8
   #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
@@ -667,7 +668,7 @@ class Viewer {
       delete netz.userData.matrixOrig;
     }
     netz.userData.fade = 1;
-    netz.visible = sichtbar && !this.#weg.has(netz.userData.id);
+    netz.visible = sichtbar && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id);
     this.#materialien();
   }
 
@@ -859,10 +860,22 @@ class Viewer {
     if (bekannt && !bekannt.length) return false;
     // Die ganze Wunschliste merken: Ebenen, die erst später laden (Muskeln eines Nervs), gehören dann dazu.
     this.#isoliert = ids ? [...ids] : null;
-    for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id);
+    for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
     this.zeichneBald();
     return true;
+  }
+
+  /** Regions-Filter: Strukturen mit diesen IDs (Struktur-IDs, nicht Knoten) sind nicht zu sehen und nicht antippbar; leer: alle. */
+  setzeRegion(ausIds) {
+    this.#regionAus = new Set(ausIds ?? []);
+    for (const [, netz] of this.objekte) {
+      const id = netz.userData.id;
+      const frei = !this.#isoliert || this.#isoliert.includes(netz.userData.knoten);
+      netz.visible = frei && !this.#weg.has(id) && !this.#regionAus.has(id);
+    }
+    this.#markiere();
+    this.zeichneBald();
   }
 
   /** Kugel um die gemeinsame Box dieser Objekte (Ziel des Kameraflugs beim Isolieren); null ohne bekannte ID. */
@@ -906,7 +919,7 @@ class Viewer {
     this.szene.add(gruppe);
     gruppe.updateMatrixWorld(true);
     for (const netz of this.objekte.values()) {
-      if (netz.userData.ebene === name) netz.visible = !this.#isoliert || this.#isoliert.includes(netz.userData.knoten);
+      if (netz.userData.ebene === name) netz.visible = (!this.#isoliert || this.#isoliert.includes(netz.userData.knoten)) && !this.#regionAus.has(netz.userData.id);
     }
     this.#markiere();
     this.#materialien();
@@ -1105,7 +1118,7 @@ class Viewer {
   #sichtbareNetze({ geister = true } = {}) {
     const deckend = (netz) => !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1;
     return [...this.objekte.values()].filter(
-      (netz) => netz.visible && !this.#weg.has(netz.userData.id) && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
+      (netz) => netz.visible && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id) && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
     );
   }
 
