@@ -13,21 +13,19 @@ const glatt = (x) => {
   const t = Math.min(1, Math.max(0, x));
   return t * t * (3 - 2 * t);
 };
-/** Weiche Kappe: bis `kappe` unverändert, darüber läuft es ohne Knick auf kappe + r zu. */
-const weichKappe = (s, kappe, r) => (s <= kappe ? s : kappe + r * (1 - Math.exp(-(s - kappe) / r)));
 const zahl = (x) => (Math.round(x * 10) / 10).toString();
 
 /** Profil: Höhe des oberen Rands über der Leiste bei u (entlang der Leiste); Wölbungen aus [{mitte, halb, hoehe}]. */
 export function profil(woelbungen, u) {
-  let summe = 0;
-  let kappe = 0;
+  // Höchster Wert statt Summe: Liegen aktive Ebenen nebeneinander, berühren sich ihre Kerne, und der Rand läuft als
+  // gerades Plateau durch (keine Dellen oder Buckel an den Übergängen).
+  let hoch = 0;
   for (const { mitte, halb, hoehe } of woelbungen) {
     if (hoehe <= 0) continue;
     const abstand = Math.abs(u - mitte);
-    summe += hoehe * (1 - glatt((abstand - halb) / SCHULTER));
-    kappe = Math.max(kappe, hoehe);
+    hoch = Math.max(hoch, hoehe * (1 - glatt((abstand - halb) / SCHULTER)));
   }
-  return summe === 0 ? 0 : weichKappe(summe, kappe, Math.max(0.3, kappe * 0.1));
+  return hoch;
 }
 
 /** Umriss als Pfad. Rahmen: Länge `laenge` der Leiste, Tiefe `tiefe`, Eckenradius `rund`, `raum` (Platz für die Wölbung),
@@ -91,8 +89,17 @@ export function erstelleDock(dokument) {
     const woelbungen = eintraege.map(({ el, stand }) => {
       const mitte = m.senkrecht ? el.offsetTop + el.offsetHeight / 2 : el.offsetLeft + el.offsetWidth / 2;
       const gross = m.senkrecht ? el.offsetHeight : el.offsetWidth;
-      return { mitte, halb: Math.max(8, gross / 2 - 2), hoehe: Math.max(0, stand) * m.raum };
+      return { mitte, halb: Math.max(8, gross / 2), hoehe: Math.max(0, stand) * m.raum };
     });
+    // „Durchsicht“ (rechts, keine Ebene) folgt der Ebene daneben: Sind die Ebenen bis ans Ende an, läuft der Rand gerade
+    // bis zum Rand durch statt mit einer Stufe zu enden.
+    const knopf = leiste.querySelector("#ebenen-knopf");
+    const letzte = woelbungen.at(-1);
+    if (knopf && letzte) {
+      const mitte = m.senkrecht ? knopf.offsetTop + knopf.offsetHeight / 2 : knopf.offsetLeft + knopf.offsetWidth / 2;
+      const gross = m.senkrecht ? knopf.offsetHeight : knopf.offsetWidth;
+      woelbungen.push({ mitte, halb: Math.max(8, gross / 2) + SCHULTER, hoehe: letzte.hoehe });
+    }
     const { rahmen, grat } = umriss({ laenge, tiefe, rund: m.rund, raum: m.raum, senkrecht: m.senkrecht, woelbungen });
     // Ebene des Glases: Leiste plus Platz für die Wölbung (oben bzw. rechts)
     form.style.left = "0px";

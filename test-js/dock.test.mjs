@@ -51,3 +51,9 @@ test("Umriss senkrecht: Wölbung nach rechts über die Leiste hinaus", () => {
   const ys = koordinaten(d).map(([, y]) => y);
   assert.ok(Math.min(...ys) >= 0 && Math.max(...ys) <= 360);
 });
+
+test("profil: nebeneinander aktive Ebenen ergeben einen geraden Rand ohne Dellen", () => {
+  const breite = 60;
+  const woelbungen = [0, 1, 2, 3, 4].map((i) => ({ mitte: breite * i + breite / 2, halb: breite / 2, hoehe: 10 }));
+  for (let u = breite / 2; u <= breite * 4.5; u += 1) assert.equal(profil(woelbungen, u), 10, `bei u = ${u}`);
+});
