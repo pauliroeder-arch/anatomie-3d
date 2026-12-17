@@ -31,3 +31,53 @@ Quellen:
 - Gemellus superior: [DC](https://flexikon.doccheck.com/de/Musculus_gemellus_superior), [WP](https://de.wikipedia.org/wiki/Musculus_gemellus_superior)
 - Gemellus inferior: [DC](https://flexikon.doccheck.com/de/Musculus_gemellus_inferior), [WP](https://de.wikipedia.org/wiki/Musculus_gemellus_inferior)
 - Quadratus femoris: [DC](https://flexikon.doccheck.com/de/Musculus_quadratus_femoris), [WP](https://de.wikipedia.org/wiki/Musculus_quadratus_femoris)
+
+## Adduktoren
+
+| Muskel | Funktion |
+| --- | --- |
+| Obturatorius externus | Hüfte: Außenrotation, unterstützt die Adduktion (DC); Außenrotation (WP) |
+| Pectineus | Hüfte: Adduktion, Außenrotation, leichte Flexion; stabilisiert das Becken in Frontal- und Sagittalebene (DC). Beugt die Hüfte, adduziert, hilft bei der Außenrotation (WP) |
+| **Adductor longus** | Hüfte: Hauptfunktion Adduktion (Abschnitt 4: 2. Adduktor nach dem Adductor magnus); unterstützt Außenrotation und Flexion, die zur Membrana vastoadductoria ziehenden Fasern die Innenrotation (DC) |
+| Adductor brevis | Hüfte: Adduktion und Flexion, ab 80° Beugung auch Extension (DC); beugt und adduziert (WP) |
+| **Adductor magnus** | Hüfte: Hauptfunktion Adduktion (Abschnitt 4: stärkster Adduktor); unterstützt Extension. Proximaler Teil an der Linea aspera unterstützt Außenrotation; Teil am Tuberculum adductorium bewirkt Innenrotation, wenn das gebeugte Bein nach außen rotiert ist (DC). Beugt und adduziert, der dorsale Anteil (vom Sitzbeinhöcker) streckt (WP) |
+| Gracilis | Hüfte: Adduktion, Flexion (DC, WP), Innenrotation (WP). Knie: Flexion + Innenrotation (DC, WP) |
+
+**Abweichung Adductor magnus:** WP nennt Beugung (Flexion) der Hüfte, DC nennt Unterstützung der Extension. Beide Angaben stehen nebeneinander, weil der Muskel mehrere Anteile hat (WP: dorsaler Anteil streckt). Abschnitt 4 führt den Adductor magnus bei der Extension, nicht bei der Flexion.
+
+Quellen:
+- Obturatorius externus: [DC](https://flexikon.doccheck.com/de/Musculus_obturatorius_externus), [WP](https://de.wikipedia.org/wiki/Musculus_obturatorius_externus)
+- Pectineus: [DC](https://flexikon.doccheck.com/de/Musculus_pectineus), [WP](https://de.wikipedia.org/wiki/Musculus_pectineus)
+- Adductor longus: [DC](https://flexikon.doccheck.com/de/Musculus_adductor_longus), [WP](https://de.wikipedia.org/wiki/Musculus_adductor_longus), Abschnitt 4 (Hüftgelenk, Adduktion)
+- Adductor brevis: [DC](https://flexikon.doccheck.com/de/Musculus_adductor_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_adductor_brevis)
+- Adductor magnus: [DC](https://flexikon.doccheck.com/de/Musculus_adductor_magnus), [WP](https://de.wikipedia.org/wiki/Musculus_adductor_magnus), Abschnitt 4
+- Gracilis: [DC](https://flexikon.doccheck.com/de/Musculus_gracilis), [WP](https://de.wikipedia.org/wiki/Musculus_gracilis)
+
+## Kniegelenkmuskeln
+
+| Muskel | Funktion |
+| --- | --- |
+| Sartorius | Hüfte: Flexion, Abduktion, Außenrotation. Knie: Flexion, Innenrotation des Unterschenkels (DC, WP). Einziger Muskel, der in Hüfte und Knie beugt (WP); Schneidersitz (WP) |
+| **Quadriceps**: Rectus femoris | Knie: Extension. Hüfte: Flexion (zweigelenkig); mehr Kraft in der Hüfte bei gebeugtem Knie (DC, WP) |
+| **Quadriceps**: Vastus medialis | Knie: Extension (DC, WP). Distaler Anteil (obliquus) zentriert/stabilisiert die Patella gegen den Seitwärtszug (DC, WP) |
+| **Quadriceps**: Vastus lateralis | Knie: Extension (DC, WP); bei gebeugtem Knie Außenrotation (WP) |
+| **Quadriceps**: Vastus intermedius | Knie: Extension (DC, WP) |
+| **Biceps femoris**: Caput longum | Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4: Außenrotation Knie) |
+| **Biceps femoris**: Caput breve | Knie: Flexion, Außenrotation des gebeugten Knies; wirkt nicht auf die Hüfte (DC, WP) |
+| Semitendinosus | Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren zusammen mit Semimembranosus) |
+| Semimembranosus | Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4) |
+| Popliteus | Knie: Flexion des bereits gebeugten Knies; hebt die Schlussrotation auf (Tibia nach innen, bei aufgestelltem Bein Femur nach außen) und zieht den Außenmeniskus nach dorsal (DC, WP) |
+
+**Abweichung Biceps femoris:** DC sagt, er ist „der einzige Muskel“, der das gebeugte Knie nach außen rotiert. WP nennt „beide Muskeln“ (Caput longum + breve) als Außenrotatoren, beide gehören zum selben Muskel. Kein echter Widerspruch.
+**Hinweis Ischiokrurale:** Eine Mitwirkung der drei Ischiokruralen an der Kniestreckung (bei fixiertem Unterschenkel) heißt Lombardsches Paradoxon (WP).
+
+Quellen:
+- Sartorius: [DC](https://flexikon.doccheck.com/de/Musculus_sartorius), [WP](https://de.wikipedia.org/wiki/Musculus_sartorius)
+- Rectus femoris: [DC](https://flexikon.doccheck.com/de/Musculus_rectus_femoris), [WP](https://de.wikipedia.org/wiki/Musculus_rectus_femoris)
+- Vastus medialis: [DC](https://flexikon.doccheck.com/de/Musculus_vastus_medialis), [WP](https://de.wikipedia.org/wiki/Musculus_vastus_medialis)
+- Vastus lateralis: [DC](https://flexikon.doccheck.com/de/Musculus_vastus_lateralis), [WP](https://de.wikipedia.org/wiki/Musculus_vastus_lateralis)
+- Vastus intermedius: [DC](https://flexikon.doccheck.com/de/Musculus_vastus_intermedius), [WP](https://de.wikipedia.org/wiki/Musculus_vastus_intermedius)
+- Biceps femoris: [DC](https://flexikon.doccheck.com/de/Musculus_biceps_femoris), [WP](https://de.wikipedia.org/wiki/Musculus_biceps_femoris), Abschnitt 4
+- Semitendinosus: [DC](https://flexikon.doccheck.com/de/Musculus_semitendinosus), [WP](https://de.wikipedia.org/wiki/Musculus_semitendinosus), Abschnitt 4
+- Semimembranosus: [DC](https://flexikon.doccheck.com/de/Musculus_semimembranosus), [WP](https://de.wikipedia.org/wiki/Musculus_semimembranosus), Abschnitt 4
+- Popliteus: [DC](https://flexikon.doccheck.com/de/Musculus_popliteus), [WP](https://de.wikipedia.org/wiki/Musculus_popliteus)
