@@ -44,6 +44,9 @@ async function ziehe(seite, dx = 160, dy = 40) {
 
 test("Gesten-Hilfe: erscheint beim ersten Start nach 3 s, Desktop-Texte, verschwindet bei der ersten Geste", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
+  // Die 3 s laufen ab dem Start der Orientierung; auf langsamen Rechnern ist ein Teil davon schon beim Warten auf
+  // „bereit“ vergangen. Die Untätigkeit hier neu beginnen lassen, damit „nach 1 s noch nicht“ gilt.
+  await seite.evaluate(() => window.__atlas.orientierung.plane());
   assert.equal(await hilfe(seite).isHidden(), true, "nicht sofort");
   await seite.waitForTimeout(1200);
   assert.equal(await hilfe(seite).isHidden(), true, "auch nach 1 s noch nicht");
