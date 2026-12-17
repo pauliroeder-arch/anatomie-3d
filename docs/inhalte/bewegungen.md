@@ -159,3 +159,18 @@ Quelle: A3b (Funktionsspalte Schultergürtelmuskeln, DC/WP). Keine A4-Normwerte.
 | **Scapula-Rotation** (Angulus inferior nach lateral, bei Armerhebung) | Serratus anterior, Trapezius (Pars descendens), Trapezius (Pars ascendens) | – | Levator scapulae (dreht den Angulus inferior nach medial) | Armerhebung über die Horizontale: Trapezius (Pars ascendens) und Serratus anterior drehen die Scapula mit | A3b (DC/WP) |
 
 **Hinweis:** A3b nennt für den Rhomboideus nur „kranial-medial“; Retraktion ist daher die Summe aus Rhomboideus-Zug und Trapezius (Pars transversa). Quellen: Links in Abschnitt 3b (unter „Schultergürtelmuskeln“).
+
+---
+
+## Ellenbogengelenk und Unterarm (Pro-/Supination)
+
+Quelle: A3b (Funktionsspalten Oberarm-, Unterarmmuskeln, DC/WP). Keine A4-Normwerte. Flexion/Extension im Art. humeroulnaris + humeroradialis, Pronation/Supination im Art. radioulnaris proximalis + distalis (DC, WP).
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Flexion** | Brachialis (stärkster Beuger, in Pronation und Supination), Biceps brachii (Caput longum), Biceps brachii (Caput breve) | Brachioradialis (stärkste Flexion in Semipronation), Pronator teres (nachrangig), Extensor carpi radialis longus, Extensor carpi radialis brevis | Triceps brachii (Caput longum), Triceps brachii (Caput laterale), Triceps brachii (Caput mediale), Anconeus | Aktive Ellenbogenbewegung kommt hauptsächlich von der Oberarmmuskulatur (WP) | A3b (DC/WP); [WP Ellenbogengelenk](https://de.wikipedia.org/wiki/Ellenbogengelenk) |
+| **Extension** | Triceps brachii (Caput longum), Triceps brachii (Caput laterale), Triceps brachii (Caput mediale) | Anconeus (schwacher Strecker, spannt die Kapsel) | Brachialis, Biceps brachii (Caput longum), Biceps brachii (Caput breve), Brachioradialis, Pronator teres, Extensor carpi radialis longus, Extensor carpi radialis brevis | Triceps brachii (Caput laterale) fixiert das Gelenk bei Feinbewegungen der Hand | A3b (DC/WP) |
+| **Pronation** | Pronator teres, Pronator quadratus (Hauptarbeit der Hand) | Flexor carpi radialis (bei gestrecktem Ellenbogen, unterstützend), Brachioradialis (je nach Stellung), Anconeus (führt die Ulna bei der Pronation) | Supinator, Biceps brachii (Caput longum), Biceps brachii (Caput breve), Abductor pollicis longus | Pronator quadratus stabilisiert das distale Radioulnargelenk | A3b (DC/WP) |
+| **Supination** | Biceps brachii (Caput longum, stärkster Supinator), Biceps brachii (Caput breve), Supinator | Abductor pollicis longus (beteiligt), Brachioradialis (je nach Stellung) | Pronator teres, Pronator quadratus, Flexor carpi radialis | Supinator supiniert aus Pronation oder Neutral-Null-Stellung. Biceps wirkt als Supinator vor allem bei gebeugtem Ellenbogen: **steht in keiner der Quellen, bleibt weg** | A3b (DC/WP) |
+
+**Hinweis:** Beuger (Biceps brachii, Brachialis) liegen auf der Vorderseite des Oberarms, Strecker (Triceps brachii, Anconeus) auf der Rückseite (WP Ellenbogengelenk).
