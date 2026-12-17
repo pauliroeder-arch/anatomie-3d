@@ -68,3 +68,33 @@ Quelle: A4. Drehpunkt: lateraler Kniegelenkspalt. **A4 nennt bei den Knie-Bewegu
 - **Schlussrotation**: Am Ende der Extension dreht die Tibia automatisch 5–10° nach außen; der Popliteus hebt sie wieder auf (A4; A3 DC, WP).
 - Rotationswerte stammen aus dem Anatomie-Skript, das NNM-Skript misst sie nicht (A4).
 - Nicht im Skript belegte Antagonisten-Feinheit: Gastrocnemius und Popliteus stehen in A4 als Flexions-Hauptmuskeln; die Antagonisten-Spalte der Extension übernimmt sie deshalb mit.
+
+---
+
+## Oberes Sprunggelenk (OSG)
+
+Quelle: A4. Drehpunkt: Malleolus lateralis. Start: RL, Knie mittel gebeugt (Knierolle), Fuß 0° (rechter Winkel zum Unterschenkel).
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Dorsalextension** (30°) | Tibialis anterior | Extensor hallucis longus, Extensor digitorum longus, Fibularis tertius | Gastrocnemius, Soleus, Tibialis posterior, Flexor digitorum longus, Flexor hallucis longus, Fibularis longus, Fibularis brevis | Tibialis anterior stabilisiert beim Gehen das Sprunggelenk und bildet mit dem Fibularis longus den „Steigbügel“ (DC, WP) | A4; A3 (DC, WP) |
+| **Plantarflexion** (50°) | Gastrocnemius, Soleus (Triceps surae) | Tibialis posterior, Flexor digitorum longus, Flexor hallucis longus, Fibularis longus, Fibularis brevis | Tibialis anterior, Extensor hallucis longus, Extensor digitorum longus, Fibularis tertius | Soleus hält den Unterschenkel im OSG nach vorn aufrecht und sichert den Stand (DC). Flexor hallucis longus: wichtig für das Abrollen im Standbein (DC, WP). Flexor digitorum longus: wichtig in der Abstoßphase (DC) | A4; A3 (DC, WP) |
+
+**Hinweis:** Plantaris = funktionell kaum von Bedeutung (schwache Plantarflexion, DC); steht nicht in A4 und bleibt draußen.
+
+---
+
+## Unteres Sprunggelenk (USG) und Fuß
+
+Quelle: A4. Drehpunkt Pronation: 1. Strahl, Supination: 5. Strahl. Start: Fuß steht am Bankende auf.
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Supination** (Inversion; 20–30°) | Gastrocnemius, Soleus (Triceps surae), Tibialis posterior | Tibialis anterior, Flexor digitorum longus, Flexor hallucis longus | Fibularis longus, Fibularis brevis, Extensor digitorum longus, Fibularis tertius | Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP) | A4; A3 (DC, WP) |
+| **Pronation** (Eversion; 10–20°) | Fibularis longus | Fibularis brevis, Extensor digitorum longus, Fibularis tertius | Gastrocnemius, Soleus, Tibialis posterior, Tibialis anterior, Flexor digitorum longus, Flexor hallucis longus | Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP) | A4; A3 (DC, WP) |
+
+**Hinweise**
+
+- **Begriffe**: NNM-Skript = Pronation/Supination, Anatomie-Skript = Eversion/Inversion (für das USG) (A4).
+- Extensor hallucis longus im USG: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (A3). Deshalb nicht als Agonist eingetragen (siehe „Widersprüche“).
+- Tibialis anterior: DC nennt zusätzlich Adduktion des Fußes (A3).
