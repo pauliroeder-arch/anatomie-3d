@@ -462,6 +462,12 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 @keyframes ort-einblenden { from { transform: translateY(6px); } }
 @keyframes richtig { from { transform: scale(.96); } }
 @keyframes falsch { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
+/* ---------- Stufe 8b G: Prüfungsmodus (Selbstbewertung, Wiederholungsplan) ---------- */
+.quiz-bewertung { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--haar); display: grid; gap: 8px; }
+.quiz-bewertung-frage { margin: 0; font: 600 13px/1.2 var(--ui); color: var(--leise); }
+.quiz-bewertung-knoepfe { display: flex; gap: 6px; }
+.quiz-bewertung-knoepfe button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px; font-size: 14px; white-space: nowrap; }
+.quiz-knoepfe .quiz-bewertung-knoepfe button:first-child { color: var(--text); }
 @media (min-width: 900px) { .hinweis { animation-name: ort-einblenden, licht; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

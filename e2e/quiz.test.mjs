@@ -441,6 +441,55 @@ test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000
   sauber(geoeffnet);
 });
 
+test("Selbstbewertung: Vorgabe, Wahl, „Nochmal“ lässt eine richtige Frage wiederkommen", { timeout: 120_000 }, async (t) => {
+  // Handybreite: vier Knöpfe in einer Reihe, nie umgebrochen, mindestens 44 px hoch.
+  const geoeffnet = await oeffneRunde(t, { knochenMax: 2, breite: 390, hoehe: 844, kontext: { hasTouch: true, reducedMotion: "reduce" } });
+  const { seite } = geoeffnet;
+  const gedrueckt = () => seite.locator(".quiz-bewertung button").evaluateAll((k) => k.map((b) => b.getAttribute("aria-pressed")));
+  const antwortFalsch = async () => {
+    const id = await aktuelleId(seite);
+    await seite.locator("#quiz-feld-name").fill("xyz");
+    await seite.keyboard.press("Enter");
+    await seite.locator(".quiz-bewertung").waitFor();
+    return id;
+  };
+  await startRunde(seite);
+  // 1. Frage falsch: „Nochmal“ ist vorausgewählt
+  await antwortFalsch();
+  assert.deepEqual(await seite.locator(".quiz-bewertung button").allInnerTexts(), ["Nochmal", "Schwer", "Gut", "Leicht"]);
+  assert.deepEqual(await gedrueckt(), ["true", "false", "false", "false"]);
+  const maße = await seite.locator(".quiz-bewertung button").evaluateAll((k) =>
+    k.map((b) => ({ h: b.getBoundingClientRect().height, y: Math.round(b.getBoundingClientRect().top), umbruch: b.scrollWidth > b.clientWidth })));
+  assert.ok(maße.every((m) => m.h >= 44 && !m.umbruch && m.y === maße[0].y), JSON.stringify(maße));
+  // eigene Wahl bleibt, auch nach dem Neuzeichnen
+  await seite.getByRole("button", { name: "Schwer" }).click();
+  assert.deepEqual(await gedrueckt(), ["false", "true", "false", "false"]);
+  assert.equal(await seite.evaluate(() => document.activeElement.dataset.note), "schwer");
+  await weiter(seite);
+  // 2. Frage richtig: „Gut“ vorausgewählt; „Nochmal“ gewählt zählt wie falsch
+  await warteFrage(seite);
+  const zweite = await aktuelleId(seite);
+  await seite.locator("#quiz-feld-name").fill(NACH_ID.get(zweite).latein);
+  await seite.keyboard.press("Enter");
+  await seite.locator(".quiz-bewertung").waitFor();
+  assert.deepEqual(await gedrueckt(), ["false", "false", "true", "false"]);
+  await seite.getByRole("button", { name: "Nochmal" }).click();
+  await weiter(seite);
+  await warteFrage(seite);
+  assert.match(await stand(seite), /^Wiederholung: noch 2 /);
+  // falsche kommen wieder (mit der Vorgabe „Nochmal“), die zuletzt richtig + „Gut“ ist dann durch
+  await antwortFalsch();
+  await weiter(seite);
+  await warteFrage(seite);
+  assert.match(await stand(seite), /^Wiederholung: noch 1 /);
+  await seite.locator("#quiz-feld-name").fill(NACH_ID.get(await aktuelleId(seite)).latein);
+  await seite.keyboard.press("Enter");
+  await seite.getByRole("button", { name: "Weiter" }).click();
+  await warteFrage(seite);
+  assert.match(await stand(seite), /^Wiederholung: noch 1 /);
+  sauber(geoeffnet);
+});
+
 test("Nächste 10 nimmt nur Offene", { timeout: 120_000 }, async (t) => {
   const geoeffnet = await oeffneRunde(t);
   const { seite } = geoeffnet;

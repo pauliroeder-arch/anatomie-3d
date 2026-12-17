@@ -1,6 +1,7 @@
 // Quiz-Steuerung: verbindet Atlas, Oberfläche und Quiz-Logik: freies Üben und die Abfrage-Runde zu 10.
 import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
+import { vorgabe } from "./leitner.js";
 import { aktuelle, beantworte, fertig, neuerStapel, standText } from "./stapel.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
@@ -60,9 +61,13 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     atlas.waehle(null, { karte: false });
   }
 
-  /** Wertung zeigen. `fertigMit(richtig)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“ wählt. */
+  /** Wertung zeigen. `fertigMit(richtig, note)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“
+   *  wählt; „Nochmal“ zählt wie falsch. Die Selbstbewertung ist vorbelegt (falsch → Nochmal, richtig → Gut), bis die
+   *  Person selbst wählt. */
   function loeseAuf(struktur, fragenDaten, antworten, fertigMit) {
     let wertungen = werte(fragenDaten, antworten, struktur, kontext);
+    let gewaehlt = null;
+    const aktuelleNote = () => gewaehlt ?? vorgabe(frageRichtig(wertungen));
     const nr = lauf;
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
@@ -88,7 +93,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
           aktion: () => {
             // Ein zweiter Klick auf dieselbe Frage tut nichts.
             if (nr !== lauf) return;
-            fertigMit(frageRichtig(wertungen) === true);
+            const note = aktuelleNote();
+            fertigMit(frageRichtig(wertungen) === true && note !== "nochmal", note);
           },
         });
       }
@@ -97,6 +103,14 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
           if (nr !== lauf) return;
           wertungen = wertungen.map((w) => (w.feld === feld ? { ...w, richtig: wert } : w));
           zeichne();
+        },
+        bewertung: {
+          note: aktuelleNote(),
+          beiNote(note) {
+            if (nr !== lauf) return;
+            gewaehlt = note;
+            zeichne();
+          },
         },
         karteZeilen: [...(struktur.kern ?? []), ...(struktur.mehr ?? [])],
         knoepfe,
