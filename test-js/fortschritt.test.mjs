@@ -109,6 +109,39 @@ test("vergiss entfernt und schreibt", async () => {
   assert.deepEqual(protokoll.at(-1), { version: 1, geschafft: ["b"] });
 });
 
+test("momentaufnahme + stelleWiederHer: Zurücksetzen lässt sich rückgängig machen, auch im Speicher", async () => {
+  const karte = { fach: 3, faellig: 20000, z: 1000 };
+  const { claude, protokoll } = ersatz({ gespeichert: { version: 1, geschafft: ["a", "b"], karten: { a: karte } } });
+  const f = erstelleFortschritt({ claude });
+  await f.bereit;
+  const vorher = f.momentaufnahme();
+  assert.deepEqual(vorher, { geschafft: ["a", "b"], karten: { a: karte } });
+  f.vergiss(["a", "b"]);
+  await warte(5);
+  assert.deepEqual(protokoll.at(-1), { version: 1, geschafft: [] });
+  let gemeldet = 0;
+  f.beiAenderung(() => gemeldet++);
+  f.stelleWiederHer(vorher);
+  await warte(5);
+  assert.equal(f.hat("a"), true);
+  assert.equal(f.hat("b"), true);
+  assert.deepEqual(f.karte("a"), karte);
+  assert.ok(gemeldet > 0);
+  assert.deepEqual(protokoll.at(-1), { version: 1, geschafft: ["a", "b"], karten: { a: karte } });
+});
+
+test("stelleWiederHer: eine inzwischen jüngere Bewertung bleibt, Ungültiges wird ignoriert", async () => {
+  const { claude } = ersatz({ gespeichert: { version: 1, geschafft: [] } });
+  const f = erstelleFortschritt({ claude, uhr: () => 5_000_000 });
+  await f.bereit;
+  f.bewerte("a", "gut");
+  const jetzt = f.karte("a");
+  f.stelleWiederHer({ geschafft: ["b", 7, "x".repeat(400)], karten: { a: { fach: 1, faellig: 1, z: 1 }, kaputt: { fach: 99 } } });
+  assert.deepEqual(f.karte("a"), jetzt, "die jüngere Bewertung gewinnt");
+  assert.equal(f.hat("b"), true);
+  assert.equal(f.karte("kaputt"), null);
+});
+
 test("set wirft: nur-sitzung, hat bleibt wahr, Rückruf kommt", async () => {
   const { claude } = ersatz({ setFehler: true });
   const f = erstelleFortschritt({ claude });

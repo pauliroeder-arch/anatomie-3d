@@ -1460,7 +1460,7 @@ test("Muskeln: Vorschlag mit Muskel-Symbol, Enter öffnet die Karte mit U, A, I 
   assert.equal(await auswahl(seite), "gluteus-maximus-r");
   const karte = seite.locator("#karte");
   assert.equal(await karte.locator("h2").innerText(), "M. gluteus maximus");
-  assert.deepEqual(await karte.locator(".kern strong").allInnerTexts(), ["U:", "A:", "I:"]);
+  assert.deepEqual(await karte.locator(".kern strong").allInnerTexts(), ["U:", "A:", "I:", "Funktion:"]);
   assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true);
   assert.deepEqual(konsolenfehler, []);
 });
