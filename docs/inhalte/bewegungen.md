@@ -171,7 +171,7 @@ Quelle: A3b (Funktionsspalten Oberarm-, Unterarmmuskeln, DC/WP). Keine A4-Normwe
 | **Flexion** | Brachialis (stärkster Beuger, in Pronation und Supination), Biceps brachii (Caput longum), Biceps brachii (Caput breve) | Brachioradialis (stärkste Flexion in Semipronation), Pronator teres (nachrangig), Extensor carpi radialis longus, Extensor carpi radialis brevis | Triceps brachii (Caput longum), Triceps brachii (Caput laterale), Triceps brachii (Caput mediale), Anconeus | Aktive Ellenbogenbewegung kommt hauptsächlich von der Oberarmmuskulatur (WP) | A3b (DC/WP); [WP Ellenbogengelenk](https://de.wikipedia.org/wiki/Ellenbogengelenk) |
 | **Extension** | Triceps brachii (Caput longum), Triceps brachii (Caput laterale), Triceps brachii (Caput mediale) | Anconeus (schwacher Strecker, spannt die Kapsel) | Brachialis, Biceps brachii (Caput longum), Biceps brachii (Caput breve), Brachioradialis, Pronator teres, Extensor carpi radialis longus, Extensor carpi radialis brevis | Triceps brachii (Caput laterale) fixiert das Gelenk bei Feinbewegungen der Hand | A3b (DC/WP) |
 | **Pronation** | Pronator teres, Pronator quadratus (Hauptarbeit der Hand) | Flexor carpi radialis (bei gestrecktem Ellenbogen, unterstützend), Brachioradialis (je nach Stellung), Anconeus (führt die Ulna bei der Pronation) | Supinator, Biceps brachii (Caput longum), Biceps brachii (Caput breve), Abductor pollicis longus | Pronator quadratus stabilisiert das distale Radioulnargelenk | A3b (DC/WP) |
-| **Supination** | Biceps brachii (Caput longum, stärkster Supinator), Biceps brachii (Caput breve), Supinator | Abductor pollicis longus (beteiligt), Brachioradialis (je nach Stellung) | Pronator teres, Pronator quadratus, Flexor carpi radialis | Supinator supiniert aus Pronation oder Neutral-Null-Stellung. Biceps wirkt als Supinator vor allem bei gebeugtem Ellenbogen: **steht in keiner der Quellen, bleibt weg** | A3b (DC/WP) |
+| **Supination** | Biceps brachii (Caput longum, stärkster Supinator), Biceps brachii (Caput breve), Supinator | Abductor pollicis longus (beteiligt), Brachioradialis (je nach Stellung) | Pronator teres, Pronator quadratus, Flexor carpi radialis | Supinator supiniert aus Pronation oder Neutral-Null-Stellung. | A3b (DC/WP) |
 
 **Hinweis:** Beuger (Biceps brachii, Brachialis) liegen auf der Vorderseite des Oberarms, Strecker (Triceps brachii, Anconeus) auf der Rückseite (WP Ellenbogengelenk).
 
@@ -189,3 +189,35 @@ Quelle: A3b (Funktionsspalten Unterarmmuskeln, DC/WP). Keine A4-Normwerte. Beweg
 | **Ulnarabduktion** | Flexor carpi ulnaris, Extensor carpi ulnaris | Extensor digitorum, Extensor digiti minimi (unterstützt) | Flexor carpi radialis, Abductor pollicis longus, Extensor carpi radialis longus, Extensor carpi radialis brevis | – | A3b (DC/WP) |
 
 **Hinweis:** A3b enthält keine Rangfolge der Handgelenkmuskeln; die Einteilung „Agonist“ = Muskel, dessen erste genannte Funktion die Bewegung ist, „Synergist“ = unterstützend/leicht/zusätzlich genannt. Gelenkseiten: [DC Handgelenk](https://flexikon.doccheck.com/de/Handgelenk), [WP Handgelenk](https://de.wikipedia.org/wiki/Handgelenk) (nur Gelenkaufbau, keine Muskelzuordnung gelesen).
+
+---
+
+## Fingergelenke (Finger II–V) und Daumen
+
+Quelle: A3b (Funktionsspalten Unterarm- und Handmuskeln, DC/WP). Keine A4-Normwerte. A3b nennt keine Rangfolge der Fingerbeuger/-strecker, die Zuordnung folgt der erst genannten Funktion.
+
+### Finger II–V
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Flexion im Grundgelenk (MCP)** | Mm. lumbricales manus I–IV, Mm. interossei palmares I–III, Mm. interossei dorsales I–IV | Flexor digitorum superficialis, Flexor digitorum profundus | Extensor digitorum, Extensor indicis, Extensor digiti minimi | – | A3b (DC/WP) |
+| **Flexion im Mittelgelenk (PIP)** | Flexor digitorum superficialis (Beugung bis zum Mittelglied), Flexor digitorum profundus | – | Extensor digitorum, Mm. lumbricales manus I–IV, Mm. interossei palmares I–III, Mm. interossei dorsales I–IV | – | A3b (DC/WP) |
+| **Flexion im Endgelenk (DIP)** | Flexor digitorum profundus | – | Extensor digitorum, Mm. lumbricales manus I–IV, Mm. interossei palmares I–III, Mm. interossei dorsales I–IV | Flexor digitorum profundus = Ursprung der Mm. lumbricales | A3b (DC/WP) |
+| **Extension im Grundgelenk (MCP)** | Extensor digitorum (Finger II–V), Extensor indicis (Zeigefinger), Extensor digiti minimi (Finger V) | – | Flexor digitorum superficialis, Flexor digitorum profundus, Mm. lumbricales manus I–IV, Mm. interossei palmares I–III, Mm. interossei dorsales I–IV | – | A3b (DC/WP) |
+| **Extension in Mittel- und Endgelenken (PIP/DIP)** | Extensor digitorum, Mm. lumbricales manus I–IV, Mm. interossei palmares I–III, Mm. interossei dorsales I–IV | – | Flexor digitorum superficialis, Flexor digitorum profundus | – | A3b (DC/WP) |
+| **Abduktion (Spreizen)** | Mm. interossei dorsales I–IV | Abductor digiti minimi manus (Kleinfinger) | Mm. interossei palmares I–III | – | A3b (WP) |
+| **Adduktion (zum Mittelfinger)** | Mm. interossei palmares I–III | – | Mm. interossei dorsales I–IV, Abductor digiti minimi manus | – | A3b (WP) |
+| **Kleinfinger: Flexion im Grundgelenk** | Flexor digiti minimi brevis manus | – | Extensor digiti minimi | – | A3b (DC/WP) |
+| **Kleinfinger: Opposition** | Opponens digiti minimi manus (zieht Os metacarpi V nach palmar) | – | – | – | A3b (WP) |
+
+### Daumen
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Flexion** | Flexor pollicis longus (bis zum Endglied), Flexor pollicis brevis (Grund- und Sattelgelenk) | – | Extensor pollicis longus, Extensor pollicis brevis | Flexor pollicis longus unterstützt die Beugung im Handgelenk | A3b (DC/WP) |
+| **Extension** | Extensor pollicis longus (kräftigster Daumenstrecker; Sattel-, Grund- und Endgelenk), Extensor pollicis brevis (Extension und Abduktion der Grundphalanx) | – | Flexor pollicis longus, Flexor pollicis brevis | – | A3b (WP) |
+| **Abduktion** (Palmarabduktion und Radialabduktion) | Abductor pollicis brevis (Palmarabduktion), Abductor pollicis longus | Extensor pollicis brevis | Adductor pollicis | – | A3b (DC/WP) |
+| **Adduktion** (zum Zeigefinger) | Adductor pollicis | – | Abductor pollicis brevis, Abductor pollicis longus | – | A3b (WP) |
+| **Opposition** | Opponens pollicis | Flexor pollicis brevis, Abductor pollicis brevis (unterstützt), Adductor pollicis | – (A3b nennt keinen Gegenspieler; Reposition steht in keiner Quelle) | – | A3b (DC/WP) |
+
+**Hinweis:** Ob Interossei/Lumbricales im Grundgelenk als „Hauptmuskeln“ oder die langen Beuger zählen, legt A3b nicht fest; deshalb stehen die langen Fingerbeuger als Synergisten und sind im Quiz als „richtig, aber kein Pflichtmuskel“ zu werten. Gelenkseiten: [WP Fingergelenke](https://de.wikipedia.org/wiki/Fingergelenke), [DC Fingergelenk](https://flexikon.doccheck.com/de/Fingergelenk), [DC Daumensattelgelenk](https://flexikon.doccheck.com/de/Daumensattelgelenk).
