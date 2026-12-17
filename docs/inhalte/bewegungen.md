@@ -143,3 +143,19 @@ Quelle: A3b (Funktionsspalte Schultergelenkmuskeln, DC/WP); **Abschnitt 4 enthä
 
 - Über 90° Abduktion/Anteversion (Elevation bis etwa 150–170°, WP; DC: bis 170°) muss der Schultergürtel mithelfen (DC, WP); die Muskeln dazu stehen unter „Schultergürtel“. Die Gradzahlen stehen hier nur als Hinweis, **nicht aus A4**.
 - Infraspinatus: WP-Infobox „Adduktion, Abduktion und Außenrotation“, DC Außenrotation, obere Teile schwach Abduktion, bei gehobenem Arm eher Adduktion (A3b-Hinweis).
+
+---
+
+## Schultergürtel (Art. sternoclavicularis, Art. acromioclavicularis, Scapula am Thorax)
+
+Quelle: A3b (Funktionsspalte Schultergürtelmuskeln, DC/WP). Keine A4-Normwerte. Bewegungsnamen: **Elevation/Depression** (A3b „hebt“/„senkt die Schulter“), **Retraktion** (A3b), **Protraktion** (aus „zieht die Scapula nach ventral“ abgeleitet), **Scapula-Rotation** (A3b „dreht sie“).
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Elevation** (Schulter heben) | Trapezius (Pars descendens), Levator scapulae | Rhomboideus major, Rhomboideus minor (kranial-medial) | Trapezius (Pars ascendens), Pectoralis minor, Subclavius | Trapezius (Pars descendens): Lastentragen (zieht Scapula nach kranial-medial) | A3b (DC/WP) |
+| **Depression** (Schulter senken) | Trapezius (Pars ascendens), Pectoralis minor | Subclavius (zieht das laterale Clavicula-Ende nach kaudal) | Trapezius (Pars descendens), Levator scapulae | Subclavius hält mit dem Pectoralis minor die V. subclavia offen | A3b (DC/WP) |
+| **Protraktion** (Scapula nach ventral) | Serratus anterior, Pectoralis minor | – | Trapezius (Pars transversa), Rhomboideus major, Rhomboideus minor | Serratus anterior fixiert die Scapula am Thorax; Pectoralis minor ist bei fixierten Armen Atemhilfsmuskel | A3b (DC/WP) |
+| **Retraktion** (Scapula zur Wirbelsäule) | Trapezius (Pars transversa), Rhomboideus major, Rhomboideus minor | – | Serratus anterior, Pectoralis minor | Rhomboideus major/minor fixieren die Scapula am Rumpf | A3b (DC/WP) |
+| **Scapula-Rotation** (Angulus inferior nach lateral, bei Armerhebung) | Serratus anterior, Trapezius (Pars descendens), Trapezius (Pars ascendens) | – | Levator scapulae (dreht den Angulus inferior nach medial) | Armerhebung über die Horizontale: Trapezius (Pars ascendens) und Serratus anterior drehen die Scapula mit | A3b (DC/WP) |
+
+**Hinweis:** A3b nennt für den Rhomboideus nur „kranial-medial“; Retraktion ist daher die Summe aus Rhomboideus-Zug und Trapezius (Pars transversa). Quellen: Links in Abschnitt 3b (unter „Schultergürtelmuskeln“).
