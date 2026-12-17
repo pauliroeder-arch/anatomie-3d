@@ -44,6 +44,13 @@ Ziel: dieselbe Web-App als **eigenständige, installierbare App** – zuerst **P
 - **Datenschutz:** Datenschutzerklärung, keine Tracker; Store-Anforderungen (Altersfreigabe, Barrierefreiheit) prüfen.
 - Store-Texte/-Bilder erst, wenn die App steht (Bildschirmfotos aus `docs/pruefung/`).
 
+### P8 – In der Schule etablieren (Nutzerwunsch 17.12.: „nicht nur meine Vorbereitung“)
+Zielgruppe wird die **ganze Physio-Schule** (mehrere Klassen, Lehrkräfte), nicht nur eine Person:
+- **Verlässlichkeit vor Funktionsfülle:** Inhalte mit Quellen, Fehler-Meldeweg, Versionsstand im Info-Dialog, keine Ausfälle.
+- **Für Lehrkräfte:** Lernmodi und Touren als Unterrichtsmaterial (z. B. „Hüfte heute“), später teilbare Aufgaben-Links (#tour-…, #fokus-…), ohne personenbezogene Daten.
+- **Datenschutz/Schule:** keine Konten nötig, Lernstand lokal; Lizenzen sauber (P7); Einverständnis der Schule einholen.
+- **Weg:** eigene Webseite (GitHub Pages, P7) → Probe in der eigenen Klasse → Rückmeldungen → weitere Klassen.
+
 ### P1 – Quiz mobil-tauglich (größter Abbruchgrund)
 - **Drei Antwortarten je Frage wählbar:**
   1. **Zeigen im 3D** („Tippe auf den M. palmaris longus“): Kamera nicht verraten, Ebenen passend schalten, Treffer über `viewer.strahl`; falscher Tipp zeigt kurz, was getroffen wurde.
