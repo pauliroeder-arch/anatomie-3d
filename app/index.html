@@ -243,25 +243,35 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 
 /* Quiz-Leiste unter der Suche */
 .quizleiste {
-  grid-area: leiste; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; padding: 12px 12px 12px 16px; border-radius: var(--rund);
+  grid-area: leiste; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding: 8px 8px 10px 16px; border-radius: var(--rund);
   background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
   -webkit-backdrop-filter: blur(24px) saturate(1.35); backdrop-filter: blur(24px) saturate(1.35);
 }
-.quiz-stand { margin: 0; flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
-.quiz-anweisung { font-weight: 600; font-size: 16px; }
+/* Freies Üben: Stand (zwei Zeilen) und „Abfrage starten“ in einer Reihe, darunter Balken und Pille „Heute fällig“ */
+.quiz-stand { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: grid; gap: 1px; }
+#quiz-start, #quiz-ende { grid-column: 2; grid-row: 1; }
+.quizleiste:has(.quiz-faellig:not([hidden])) .quiz-balken { grid-column: 1; }
+.quiz-anweisung { font-weight: 600; font-size: 16px; line-height: 1.25; }
 .quiz-zahl { color: var(--leise); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; }
-.quiz-balken { flex: 1 1 100%; height: 6px; border-radius: 99px; background: rgb(222 234 245 / .12); overflow: hidden; }
+.quiz-balken { grid-column: 1 / -1; grid-row: 2; height: 6px; border-radius: 99px; background: rgb(222 234 245 / .12); overflow: hidden; }
 .quiz-balken i {
   display: block; height: 100%; width: calc(var(--anteil, 0) * 100%); min-width: 6px; border-radius: inherit;
   background: linear-gradient(90deg, #6fb9e6, var(--eis)); transition: width 520ms var(--feder-ruhig);
 }
-.quiz-hinweis { order: 9; margin: 0; flex: 1 1 100%; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
+.quiz-hinweis { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: 14px; padding: 0 16px; }
-#quiz-zuruecksetzen { padding: 0 8px; }
 /* Während einer Runde: nur Stand, Balken und „beenden“ – das Modell braucht den Platz */
-.quizleiste:has(#quiz-ende:not([hidden])) { padding: 10px 10px 12px 16px; }
+.quizleiste:has(#quiz-ende:not([hidden])) { display: flex; flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
 .quizleiste:has(#quiz-ende:not([hidden])) .quiz-hinweis { display: none; }
+/* Eine Zeile: Stand (kürzt mit …), schmaler Balken, „Abfrage beenden“; die lange Zahl bleibt nur für Vorlesehilfen */
+.quizleiste:has(#quiz-ende:not([hidden])) .quiz-stand { flex: 1 1 0; min-width: 0; display: flex; }
+.quizleiste:has(#quiz-ende:not([hidden])) .quiz-anweisung { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.quizleiste:has(#quiz-ende:not([hidden])) .quiz-zahl {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.quizleiste:has(#quiz-ende:not([hidden])) .quiz-balken { flex: 0 0 clamp(36px, 14vw, 72px); }
+.quizleiste:has(#quiz-ende:not([hidden])) #quiz-ende { flex: none; padding: 0 12px; }
 
 /* Hinweis als schwebende Zeile unter der Suche */
 .hinweis {
@@ -416,6 +426,14 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 #fehlerzeile { width: 100%; padding: 10px 12px; resize: none; border-radius: 12px; }
 
 /* Quiz im Blatt */
+/* Frage: kompaktes Blatt, höchstens 35 % der Höhe (der Rest bleibt für das Modell); ohne Art-Zeile der Infokarte */
+.karte[data-quiz]::before { display: none; }
+.karte[data-quiz="frage"] { max-height: 35svh; padding: 14px 16px 12px; border-radius: 22px; }
+.karte[data-quiz="frage"] .karte-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.karte[data-quiz="frage"] h2 { font-size: 22px; }
+.karte[data-quiz="frage"] .untertitel { margin: 0; font-size: 14px; }
+.karte[data-quiz="frage"] .quiz-frage { margin-top: 10px; gap: 10px; }
+.karte[data-quiz="frage"] .quiz-feld input { height: 44px; }
 .quiz-frage { margin-top: 14px; display: grid; gap: 14px; }
 .quiz-feld { display: grid; gap: 0; }
 .quiz-feld input { width: 100%; height: 48px; padding: 0 14px; border-radius: 14px; transition: border-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus); }
@@ -565,6 +583,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     animation: ort-einblenden var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
   }
   .karte.voll { max-height: none; }
+  .karte[data-quiz="frage"] { max-height: none; padding: 10px 14px; }
   .griff { display: none; }
   .karte h2 { font-size: 24px; }
   .ebenen { left: var(--sq-links); right: auto; top: var(--sicher-oben); bottom: var(--sq-rand); width: var(--sq-dock); display: block; }
@@ -577,12 +596,6 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:has(#isoliert:not([hidden])) .zurueck-chip, body:has(#isoliert:not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
   body:has(#isoliert:not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
   body:has(#quizleiste:not([hidden])) .isoliert { top: 10px; }
-  /* Quiz-Runde: Stand und „Abfrage beenden“ in einer Zeile, damit die Frage darunter ganz sichtbar bleibt */
-  .quizleiste:has(#quiz-ende:not([hidden])) { padding: 8px 8px 10px 14px; gap: 6px; }
-  .quizleiste:has(#quiz-ende:not([hidden])) .quiz-stand { flex: 1 1 0; min-width: 0; }
-  .quizleiste:has(#quiz-ende:not([hidden])) #quiz-ende { order: 1; padding: 0 12px; }
-  .quizleiste:has(#quiz-ende:not([hidden])) .quiz-balken { order: 2; }
-  .quizleiste:has(#quiz-ende:not([hidden])) #quiz-zuruecksetzen { display: none; }
   .gesten { top: auto; bottom: 10px; max-width: calc(100% - 12px); }
   .zurueck { right: 10px; bottom: 10px; }
 }
@@ -650,7 +663,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 @keyframes richtig { from { transform: scale(.96); } }
 @keyframes falsch { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
 /* ---------- Stufe 8b G: Prüfungsmodus (Selbstbewertung, Wiederholungsplan) ---------- */
-.quiz-faellig { order: 1; margin: 0; padding: 4px 12px; border-radius: 999px; font: 600 13px/1.3 var(--ui); white-space: nowrap; font-variant-numeric: tabular-nums slashed-zero; color: var(--eis); background: var(--eis-grund); border: 1px solid rgb(143 208 245 / .28); }
+.quiz-faellig { grid-column: 2; grid-row: 2; justify-self: end; margin: 0; padding: 4px 12px; border-radius: 999px; font: 600 13px/1.3 var(--ui); white-space: nowrap; font-variant-numeric: tabular-nums slashed-zero; color: var(--eis); background: var(--eis-grund); border: 1px solid rgb(143 208 245 / .28); }
 .quiz-bewertung { min-width: 0; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--haar); display: grid; gap: 8px; }
 .quiz-bewertung-frage { margin: 0; font: 600 13px/1.2 var(--ui); color: var(--leise); }
 /* Glas-Pillen-Reihe: eine Schiene, darin vier Pillen; die gewählte ist gefüllt (Eis). Farbe nur als Punkt zum Wort. */

@@ -93,6 +93,7 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
   knoepfe.append(knopf(neu, "Auflösen", () => loese(false)), knopf(neu, "Weiß ich nicht", () => loese(true)));
   block.append(knoepfe);
 
+  element.dataset.quiz = "frage";
   element.replaceChildren(kopf, block);
   element.hidden = false;
   felder[0]?.[1].focus();
@@ -181,6 +182,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     knoten.classList.add("quiz-aufgleiten");
     knoten.style.setProperty("--i", String(i));
   });
+  element.dataset.quiz = "wertung";
   element.replaceChildren(kopf, gesamt, ...bloecke, ...(noten ? [noten] : []), karte, unten);
   element.hidden = false;
   titel.focus({ preventScroll: true });
@@ -207,6 +209,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
     knoepfe.append(knopf(neu, "Nächste 10", beiNaechste));
   }
   knoepfe.append(knopf(neu, "Abfrage beenden", beiBeenden));
+  element.dataset.quiz = "ende";
   element.replaceChildren(kopf, ...zeilen, knoepfe);
   element.hidden = false;
   titel.focus({ preventScroll: true });
@@ -214,6 +217,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
 
 /** Quiz-Inhalt aus der Karte nehmen und sie verbergen. */
 export function verbergeQuiz(element) {
+  delete element.dataset.quiz;
   element.replaceChildren();
   element.hidden = true;
 }
