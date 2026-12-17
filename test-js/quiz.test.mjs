@@ -7,7 +7,7 @@ const strukturen = JSON.parse(readFileSync(new URL("../app/data/strukturen.json"
 const nachId = (id) => strukturen.find((s) => s.id === id);
 const kontext = bauePruefkontext(strukturen);
 const feldnamen = (id) => frage(nachId(id)).felder.map((f) => f.name);
-const pruefungen = (id) => frage(nachId(id)).felder.map((f) => f.pruefung);
+const pruefungen = (id) => frage(nachId(id), kontext.nachId).felder.map((f) => f.pruefung);
 
 test("abfragbar: Knorpel nicht", () => {
   assert.equal(abfragbar({ typ: "muskel" }), true);
@@ -83,9 +83,33 @@ test("werte: Selbstprüfung ohne Antwort ist falsch", () => {
   assert.equal(frageRichtig(w), false);
 });
 
-test("vorrat: Nerven werden nicht abgefragt, auch wenn ihre Ebene an ist", () => {
-  assert.equal(abfragbar({ typ: "nerv" }), false);
-  assert.equal(vorrat(strukturen, { knochen: false, baender: false, muskeln: false, nerven: true }).length, 0);
+test("vorrat: Nerven werden abgefragt, wenn ihre Ebene an ist", () => {
+  assert.equal(abfragbar({ typ: "nerv" }), true);
+  assert.equal(vorrat(strukturen, { knochen: false, baender: false, muskeln: false, nerven: true }).length, 37);
   const an = { knochen: true, baender: true, muskeln: true };
-  assert.equal(vorrat(strukturen, { ...an, nerven: true }).length, vorrat(strukturen, { ...an, nerven: false }).length);
+  assert.equal(vorrat(strukturen, { ...an, nerven: true }).length, vorrat(strukturen, { ...an, nerven: false }).length + 37);
+});
+
+test("frage: Nerv fragt Name und, wenn er ein Gebiet hat, die Muskeln", () => {
+  const f = frage(nachId("n-femoralis-r"), kontext.nachId);
+  assert.deepEqual(f.felder.map((x) => [x.name, x.pruefung]), [["name", "auto"], ["M", "gebiet"]]);
+  assert.equal(f.felder[1].titel, "Welche Muskeln versorgt er?");
+  assert.match(f.felder[1].loesung, /M\. sartorius/);
+  assert.equal(f.felder[1].loesung.split(", ").length, 8); // links und rechts zusammen, nicht doppelt
+  // N. saphenus hat kein Gebiet: nur der Name
+  assert.deepEqual(frage(nachId("n-saphenus-r"), kontext.nachId).felder.map((x) => x.name), ["name"]);
+});
+
+test("werte: Nerv, Muskeln ab der Hälfte richtig, Rest nur beim Auflösen", () => {
+  const struktur = nachId("n-femoralis-r"); // 8 Muskeln: Psoas major, Iliacus, Pectineus, Sartorius, Rectus femoris, 3 Vasti
+  const f = frage(struktur, kontext.nachId);
+  const mit = (antwort) => werte(f, { name: "N. femoralis", M: antwort }, struktur, kontext).find((w) => w.feld === "M");
+  const vier = mit("Sartorius, Pectineus, Iliacus, Rectus femoris");
+  assert.equal(vier.richtig, true);
+  assert.match(vier.hinweis, /4 von 8 genannt/);
+  assert.equal(mit("Sartorius, Pectineus, Iliacus").richtig, false);
+  assert.equal(mit("Quadriceps, Sartorius").richtig, true); // Gruppenname zählt alle seine Muskeln
+  assert.equal(mit("").richtig, false);
+  assert.match(mit("Sartorius, Pectineus, Iliacus, Rectus femoris, Gracilis").hinweis, /gehört nicht hierher: Gracilis/);
+  assert.equal(werte(f, { name: "femoralis" }, struktur, kontext)[0].richtig, true);
 });

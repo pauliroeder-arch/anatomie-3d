@@ -1,19 +1,35 @@
-// Merkt, welche Strukturen geschafft sind: im privaten Datenbereich der Person
-// (claude.use("db")), sonst nur im Speicher. Gespeicherte Daten sind nie Markup.
+// Merkt, welche Strukturen geschafft sind und in welchem Fach des Wiederholungsplans sie liegen: im privaten
+// Datenbereich der Person (claude.use("db")), sonst nur im Speicher. Gespeicherte Daten sind nie Markup.
+import { MAX_FACH, bewerteKarte, istFaellig, tagVon } from "./leitner.js";
 
 export const ZEITLIMIT = 10_000;
 const MAX_LAENGE = 300;
 
 const gueltig = (s) => typeof s === "string" && s.length <= MAX_LAENGE;
 
-/** Nur Strings bis 300 Zeichen aus einem gelesenen Dokument. */
+const gueltigeKarte = (k) =>
+  k && typeof k === "object" && Number.isInteger(k.fach) && k.fach >= 1 && k.fach <= MAX_FACH && Number.isFinite(k.faellig) && Number.isFinite(k.z);
+
+/** Aus einem gelesenen Dokument: Strings bis 300 Zeichen und Karten { fach, faellig, z } mit gültigen Zahlen. */
 function gelesen(dok) {
-  const liste = dok?.exists ? dok.data()?.geschafft : null;
-  return Array.isArray(liste) ? liste.filter(gueltig) : [];
+  const daten = dok?.exists ? dok.data() : null;
+  const liste = daten?.geschafft;
+  const karten = {};
+  if (daten?.karten && typeof daten.karten === "object") {
+    for (const [schluessel, k] of Object.entries(daten.karten)) {
+      if (gueltig(schluessel) && gueltigeKarte(k)) karten[schluessel] = { fach: k.fach, faellig: k.faellig, z: k.z };
+    }
+  }
+  return { geschafft: Array.isArray(liste) ? liste.filter(gueltig) : [], karten };
 }
 
-export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = globalThis.document } = {}) {
+/** Kanonische Form eines Standes (für den Vergleich „hat sich etwas geändert“). */
+const standVon = (geschafft, karten) =>
+  JSON.stringify([[...new Set(geschafft)].sort(), Object.entries(karten).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))]);
+
+export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = globalThis.document, uhr = () => Date.now() } = {}) {
   const geschafft = new Set();
+  const karten = new Map(); // Schlüssel → { fach, faellig (Tagesnummer), z (Zeitpunkt der Bewertung, ms) }
   // „Grabsteine“: lokal Vergessenes, bis es geschrieben ist; beim Vereinigen mit dem Gespeicherten wird es abgezogen.
   const grab = new Set();
   const hoerer = [];
@@ -23,7 +39,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
   let schreibt = false;
   let nochmal = false;
 
-  const stand = () => JSON.stringify([...geschafft].sort());
+  const stand = () => standVon(geschafft, Object.fromEntries(karten));
   const melden = () => hoerer.forEach((f) => f());
   const setzeStatus = (neu) => {
     if (status === neu) return;
@@ -31,12 +47,20 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     melden();
   };
 
-  /** Vereinigt den gelesenen Stand mit dem lokalen (ohne lokal Vergessenes). true, wenn sich lokal etwas änderte. */
-  function vereinige(liste) {
+  /** Vereinigt den gelesenen Stand mit dem lokalen (ohne lokal Vergessenes); bei einer Karte gewinnt die jüngere
+   *  Bewertung. true, wenn sich lokal etwas änderte. */
+  function vereinige({ geschafft: liste, karten: fremde }) {
     let geaendert = false;
     for (const s of liste) {
       if (grab.has(s) || geschafft.has(s)) continue;
       geschafft.add(s);
+      geaendert = true;
+    }
+    for (const [s, k] of Object.entries(fremde)) {
+      if (grab.has(s)) continue;
+      const eigene = karten.get(s);
+      if (eigene && eigene.z >= k.z) continue;
+      karten.set(s, k);
       geaendert = true;
     }
     return geaendert;
@@ -67,8 +91,8 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
         const mitgenommen = new Set(grab);
         if (frisch && vereinige(frisch)) melden();
         const jetzt = stand();
-        const entfernt = frisch ? JSON.stringify([...new Set(frisch)].sort()) : bekannt;
-        if (jetzt !== entfernt) await dokument.set({ version: 1, geschafft: JSON.parse(jetzt) });
+        const entfernt = frisch ? standVon(frisch.geschafft, frisch.karten) : bekannt;
+        if (jetzt !== entfernt) await dokument.set({ version: 1, geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}) });
         bekannt = jetzt;
         for (const s of mitgenommen) grab.delete(s);
       } while (nochmal);
@@ -85,7 +109,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     const frisch = await lies();
     if (!frisch || schreibt) return;
     if (vereinige(frisch)) {
-      bekannt = JSON.stringify([...new Set(frisch)].sort());
+      bekannt = standVon(frisch.geschafft, frisch.karten);
       melden();
     }
   }
@@ -119,8 +143,9 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
         clearTimeout(zeitUm);
         if (ergebnis) {
           dokument = ergebnis.doc;
-          ergebnis.gelesen.forEach((s) => geschafft.add(s));
-          bekannt = JSON.stringify([...new Set(ergebnis.gelesen)].sort());
+          ergebnis.gelesen.geschafft.forEach((s) => geschafft.add(s));
+          for (const [s, k] of Object.entries(ergebnis.gelesen.karten)) karten.set(s, k);
+          bekannt = standVon(ergebnis.gelesen.geschafft, ergebnis.gelesen.karten);
           status = "gespeichert";
           melden();
           schreibe();
@@ -149,13 +174,36 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     vergiss(schluessel) {
       let geaendert = false;
       for (const s of schluessel) {
-        if (geschafft.delete(s)) {
+        const hatteGeschafft = geschafft.delete(s);
+        const hatteKarte = karten.delete(s);
+        if (hatteGeschafft || hatteKarte) {
           geaendert = true;
           grab.add(s);
         }
       }
       if (geaendert) schreibe();
     },
+    /** Die Karte im Wiederholungsplan ({ fach, faellig }) oder null, wenn noch nie bewertet. */
+    karte: (schluessel) => {
+      const k = karten.get(schluessel);
+      return k ? { fach: k.fach, faellig: k.faellig, z: k.z } : null;
+    },
+    /** Bewertung merken: Fach nach `bewerteKarte`, ausgehend von `ausgang` (Standard: die jetzige Karte). Wer
+     *  dieselbe Frage mehrfach bewertet, übergibt dieselbe `ausgang` – die Bewertung rückt dann nicht doppelt vor. */
+    bewerte(schluessel, note, { ausgang } = {}) {
+      if (!gueltig(schluessel)) return;
+      const zeit = uhr();
+      const von = ausgang === undefined ? karten.get(schluessel) : ausgang;
+      const neu = bewerteKarte(von, note, tagVon(zeit));
+      karten.set(schluessel, { ...neu, z: zeit });
+      grab.delete(schluessel);
+      melden();
+      schreibe();
+    },
+    /** Heute (oder früher) fällige Schlüssel aus `schluessel`, in der Reihenfolge der Eingabe. */
+    faellige: (schluessel) => schluessel.filter((s) => istFaellig(karten.get(s), tagVon(uhr()))),
+    /** Noch nie bewertet und nicht als geschafft vermerkt. */
+    neue: (schluessel) => schluessel.filter((s) => !karten.has(s) && !geschafft.has(s)),
     status: () => status,
     beiAenderung: (rueckruf) => hoerer.push(rueckruf),
     aktualisiere,

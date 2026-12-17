@@ -1,10 +1,11 @@
 // Quiz-Steuerung: verbindet Atlas, Oberfläche und Quiz-Logik: freies Üben und die Abfrage-Runde zu 10.
 import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
-import { aktuelle, beantworte, fertig, neuerStapel, standText } from "./stapel.js";
+import { vorgabe } from "./leitner.js";
+import { aktuelle, beantworte, fertig, neuerStapelGeordnet, standText } from "./stapel.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
-const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true };
+const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte, `fortschritt` =
  *  erstelleFortschritt(). `zufall` mischt die Stapel und wählt links oder rechts. */
@@ -41,7 +42,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     else if (stapel) text = `${standText(stapel)} · ${gesamt}`;
     else if (runde) text = `Alles geschafft · ${gesamt}`;
     else text = `Tippe eine Struktur an. · ${gesamt}`;
-    ui.zeigeQuizStand({ text, runde, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? NUR_SITZUNG : "") });
+    const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(strukturen, atlas.ebenenAn()).map((e) => e.schluessel)).length;
+    ui.zeigeQuizStand({ text, runde, faellig, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? NUR_SITZUNG : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {
@@ -60,12 +62,20 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     atlas.waehle(null, { karte: false });
   }
 
-  /** Wertung zeigen. `fertigMit(richtig)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“ wählt. */
+  /** Wertung zeigen. `fertigMit(richtig, note)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“
+   *  wählt; „Nochmal“ zählt wie falsch. Die Selbstbewertung ist vorbelegt (falsch → Nochmal, richtig → Gut), bis die
+   *  Person selbst wählt. */
   function loeseAuf(struktur, fragenDaten, antworten, fertigMit) {
     let wertungen = werte(fragenDaten, antworten, struktur, kontext);
+    let gewaehlt = null;
+    const aktuelleNote = () => gewaehlt ?? vorgabe(frageRichtig(wertungen));
+    // Stand der Karte vor dieser Frage: mehrfaches Umwählen rückt das Fach nur einmal vor.
+    const key = schluessel(struktur);
+    const ausgang = fortschritt.karte(key);
     const nr = lauf;
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
+    let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
     const zeichne = () => {
       const richtig = frageRichtig(wertungen);
       // In der Runde klappt „Karte zeigen“ die Karte in der Wertung auf (die Infokarte wäre eine Sackgasse).
@@ -88,15 +98,30 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
           aktion: () => {
             // Ein zweiter Klick auf dieselbe Frage tut nichts.
             if (nr !== lauf) return;
-            fertigMit(frageRichtig(wertungen) === true);
+            const note = aktuelleNote();
+            fortschritt.bewerte(key, note, { ausgang });
+            fertigMit(frageRichtig(wertungen) === true && note !== "nochmal");
           },
         });
       }
+      const aufgleiten = erstes;
+      erstes = false;
       ui.quizKarte.zeigeWertung(fragenDaten, wertungen, {
+        aufgleiten,
         beiWertung(feld, wert) {
           if (nr !== lauf) return;
           wertungen = wertungen.map((w) => (w.feld === feld ? { ...w, richtig: wert } : w));
           zeichne();
+        },
+        bewertung: {
+          note: aktuelleNote(),
+          beiNote(note) {
+            if (nr !== lauf) return;
+            gewaehlt = note;
+            // Freies Üben: die ausdrückliche Wahl zählt sofort (in der Runde erst bei „Weiter“).
+            if (!fertigMit) fortschritt.bewerte(key, note, { ausgang });
+            zeichne();
+          },
         },
         karteZeilen: [...(struktur.kern ?? []), ...(struktur.mehr ?? [])],
         knoepfe,
@@ -119,16 +144,15 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     if (!abfragbar(struktur)) {
       aktuell = null;
       offenFrei = null;
-      const zusatz =
-        struktur.typ === "nerv" ? "Nerven werden noch nicht abgefragt." : struktur.typ === "organ" ? "Organe werden nicht abgefragt." : "Knorpel wird nicht abgefragt.";
+      const zusatz = struktur.typ === "organ" ? "Organe werden nicht abgefragt." : "Knorpel wird nicht abgefragt.";
       return atlas.waehle(id, { fliegen: false, zusatz, quiz: true });
     }
     // Dieselbe Struktur noch einmal angetippt, solange ihre Frage offen ist: nichts tun (die Eingaben bleiben).
     if (offenFrei === schluessel(struktur)) return;
-    const fragenDaten = frage(struktur);
+    const fragenDaten = frage(struktur, kontext.nachId);
     aktuell = struktur.id;
     offenFrei = schluessel(struktur);
-    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false });
+    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false, ohneGebiet: true });
     ui.quizKarte.zeigeFrage(fragenDaten, {
       beiAufloesen: (antworten) => {
         offenFrei = null;
@@ -194,9 +218,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
         return zeigeStand();
       }
     }
-    const fragenDaten = frage(struktur);
+    const fragenDaten = frage(struktur, kontext.nachId);
     aktuell = struktur.id;
-    atlas.waehle(struktur.id, { fliegen: true, karte: false, schild: false });
+    atlas.waehle(struktur.id, { fliegen: true, karte: false, schild: false, ohneGebiet: true });
     ui.quizKarte.zeigeFrage(fragenDaten, {
       beiAufloesen: (antworten) =>
         loeseAuf(struktur, fragenDaten, antworten, (richtig) => {
@@ -222,17 +246,19 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     if (!an) return;
     const eintraege = vorrat(strukturen, atlas.ebenenAn());
     if (!eintraege.length) return zeigeStand();
-    const offen = eintraege.map((e) => e.schluessel).filter((s) => !fortschritt.hat(s));
+    const schluesselListe = eintraege.map((e) => e.schluessel);
+    const faellig = fortschritt.faellige(schluesselListe);
+    const neue = fortschritt.neue(schluesselListe);
     lauf += 1;
     meldung = "";
     runde = true;
     ui.quizKarte.verberge();
     atlas.setzeTippZiel(() => {}); // Tipps wählen in der Runde nichts
-    if (!offen.length) {
+    if (!faellig.length && !neue.length) {
       stapel = null;
       return zeigeEnde(true);
     }
-    stapel = neuerStapel(offen, zufall);
+    stapel = neuerStapelGeordnet(faellig, neue, zufall);
     return stelleFrage();
   }
 

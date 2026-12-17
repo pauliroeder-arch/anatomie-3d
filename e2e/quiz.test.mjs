@@ -7,6 +7,7 @@ import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
 import { schluessel } from "../app/js/pruefen.js";
 import { vorrat } from "../app/js/quiz.js";
+import { tagVon } from "../app/js/leitner.js";
 
 let browser;
 let server;
@@ -197,29 +198,51 @@ test("Knorpel antippen: normale Karte mit Hinweis", { timeout: 90_000 }, async (
   sauber(geoeffnet);
 });
 
-test("Nerv antippen: Infokarte mit Hinweis, kein Leck, der Stand zählt keine Nerven", { timeout: 90_000 }, async (t) => {
+test("Nerv antippen: Frage nach Name und Muskeln, kein Leck, der Stand zählt Nerven mit", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
   await quizAn(seite);
-  // M aus „… von M geschafft“; wartet, bis der Stand da ist (kein Verschlucken von Fehlern).
   const gesamt = async () => {
     await seite.waitForFunction(() => /von \d+ geschafft/.test(document.getElementById("quiz-stand").textContent));
     return Number((await seite.locator("#quiz-stand").innerText()).match(/von (\d+) geschafft/)[1]);
   };
   const ebene = (name, an) => seite.evaluate(([n, a]) => window.__atlas.zeigeEbene(n, a), [name, an]);
-  await ebene("muskeln", true); // Gegenprobe: eine Abfrage-Ebene ändert M
-  const mitMuskeln = await gesamt();
-  await ebene("muskeln", false);
-  const ohneMuskeln = await gesamt();
-  assert.ok(mitMuskeln > ohneMuskeln, "der Stand reagiert auf Ebenen");
+  const ohne = await gesamt();
   await ebene("nerven", true);
   await seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-femoralis-r"));
-  assert.equal(await gesamt(), ohneMuskeln, "Nerven zählen im Stand nicht mit");
+  assert.equal(await gesamt(), ohne + 37, "Nerven zählen jetzt im Stand mit");
+  await ebene("muskeln", true);
   await tippe(seite, "n-femoralis-r");
-  await seite.locator("#karte h2").waitFor({ state: "visible" });
-  assert.equal(await seite.locator("#karte h2").innerText(), "N. femoralis");
-  assert.match(await seite.locator("#karte .karte-hinweis").innerText(), /Nerven werden noch nicht abgefragt\./);
-  assert.equal(await seite.locator("#karte input").count(), 0);
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+  assert.doesNotMatch(await alleTexte(seite), /femoralis|sartorius|vastus/i, "Name oder Gebiet verraten");
+  assert.doesNotMatch(await seite.locator("#karte").innerText(), /noch nicht abgefragt/);
+  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name", "Welche Muskeln versorgt er?"]);
+  await seite.locator("#quiz-feld-name").fill("N. femoralis");
+  await seite.locator("#quiz-feld-M").fill("Sartorius, Pectineus, Iliacus, Rectus femoris");
+  await seite.keyboard.press("Enter");
+  assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
+  assert.equal(await ergebnis(seite, "M").getAttribute("data-richtig"), "ja");
+  assert.match(await ergebnis(seite, "M").innerText(), /4 von 8 genannt/);
+  assert.match(await ergebnis(seite, "M").innerText(), /Lösung: .*M\. vastus lateralis/);
+  sauber(geoeffnet);
+});
+
+test("Nerv: zu wenige Muskeln sind falsch, ein Nerv ohne Gebiet fragt nur den Namen", { timeout: 90_000 }, async (t) => {
+  const geoeffnet = await oeffne(t);
+  const { seite } = geoeffnet;
+  await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-femoralis-r"));
+  await quizAn(seite);
+  await tippe(seite, "n-femoralis-r");
+  await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
+  await seite.locator("#quiz-feld-name").fill("femoralis");
+  await seite.locator("#quiz-feld-M").fill("Sartorius, Pectineus");
+  await seite.getByRole("button", { name: "Auflösen" }).click();
+  assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
+  assert.equal(await ergebnis(seite, "M").getAttribute("data-richtig"), "nein");
+  await tippe(seite, "n-saphenus-r");
+  await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
+  assert.deepEqual(await seite.locator("#karte label").allInnerTexts(), ["Name"]);
   sauber(geoeffnet);
 });
 
@@ -249,16 +272,16 @@ test("Quiz an, Nerven und Muskeln an: Tipp auf den durchscheinenden Nerv fragt d
   assert.ok(p.erster.length, "keine Stelle mit Muskel vor dem Nerv gefunden");
   await seite.mouse.click(p.x, p.y);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
-  assert.doesNotMatch(await seite.locator("#karte").innerText(), /ischiadicus|Nerven werden noch nicht/, "keine Nervenkarte");
+  assert.doesNotMatch(await seite.locator("#karte").innerText(), /ischiadicus/, "keine Nervenkarte");
   sauber(geoeffnet);
 });
 
-test("Quiz an: Wahl eines Nervs schaltet die Muskelebene nicht ein (der Vorrat bliebe nicht gleich)", { timeout: 90_000 }, async (t) => {
+test("Quiz an: die Frage zu einem Nerv schaltet die Muskelebene nicht ein (der Vorrat bliebe nicht gleich)", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
   await quizAn(seite);
   await tippe(seite, "n-gluteus-superior-r");
-  await seite.locator("#karte h2").waitFor({ state: "visible" });
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), false);
   sauber(geoeffnet);
 });
@@ -329,9 +352,10 @@ const N = KNOCHEN_SCHLUESSEL.length;
 
 /** Ersatz-`window.claude` wie in test-js/fortschritt.test.mjs: ein Dokument im Speicher, Schreibvorgänge in
  *  `window.__schreibvorgaenge`. */
-function mitSpeicher(seite, start = []) {
-  return seite.addInitScript((start) => {
-    let dokument = start.length ? { version: 1, geschafft: start } : undefined;
+function mitSpeicher(seite, start = [], { karten, jetzt } = {}) {
+  return seite.addInitScript(({ start, karten, jetzt }) => {
+    if (jetzt) Date.now = () => jetzt; // feste Uhr für den Wiederholungsplan
+    let dokument = start.length || karten ? { version: 1, geschafft: start, ...(karten ? { karten } : {}) } : undefined;
     window.__schreibvorgaenge = [];
     const db = {
       doc: () => ({
@@ -343,7 +367,7 @@ function mitSpeicher(seite, start = []) {
       }),
     };
     window.claude = { use: async (name) => (name === "db" ? db : name === "user" ? { id: async () => "u1" } : null) };
-  }, start);
+  }, { start, karten, jetzt });
 }
 
 /** Nur die Typen aus `typen`; Teile und Listen weg, damit jede Knochenfrage nur „Name“ hat. `knochenMax` begrenzt
@@ -356,11 +380,11 @@ const mitTypen = (typen, knochenMax = Infinity) => async (route) => {
     .map((s) => ({ ...s, listen: [] }));
   await route.fulfill({ json: daten });
 };
-const oeffneRunde = (t, { start, speicher = true, typen = ["knochen"], knochenMax, ...optionen } = {}) =>
+const oeffneRunde = (t, { start, karten, jetzt, speicher = true, typen = ["knochen"], knochenMax, ...optionen } = {}) =>
   oeffne(t, {
     ...optionen,
     vorher: async (seite) => {
-      if (speicher) await mitSpeicher(seite, start);
+      if (speicher) await mitSpeicher(seite, start, { karten, jetzt });
       await seite.route("**/data/strukturen.json", mitTypen(typen, knochenMax));
     },
   });
@@ -414,8 +438,100 @@ test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000
   assert.equal(await stand(seite), `Stapel geschafft · 10 von ${N} geschafft`);
   await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 10);
   assert.equal((await geschafft(seite)).length, 10);
-  // Nie zweimal gleichzeitig geschrieben und nur bei echter Änderung: höchstens ein Schreibvorgang je geschaffte Struktur.
-  assert.ok((await seite.evaluate(() => window.__schreibvorgaenge.length)) <= 10);
+  // Nie zweimal gleichzeitig geschrieben und nur bei echter Änderung: höchstens ein Schreibvorgang je beantworteter
+  // Frage (Bewertung und „geschafft“ gehen in einem Schreiben mit): 10 Fragen + 1 Wiederholung.
+  assert.ok((await seite.evaluate(() => window.__schreibvorgaenge.length)) <= 11);
+  sauber(geoeffnet);
+});
+
+test("Selbstbewertung: Vorgabe, Wahl, „Nochmal“ lässt eine richtige Frage wiederkommen", { timeout: 120_000 }, async (t) => {
+  // Handybreite: vier Knöpfe in einer Reihe, nie umgebrochen, mindestens 44 px hoch.
+  const geoeffnet = await oeffneRunde(t, { knochenMax: 3, breite: 390, hoehe: 844, kontext: { hasTouch: true, reducedMotion: "reduce" } });
+  const { seite } = geoeffnet;
+  const gedrueckt = () => seite.locator(".quiz-bewertung button").evaluateAll((k) => k.map((b) => b.getAttribute("aria-pressed")));
+  const antwortFalsch = async () => {
+    const id = await aktuelleId(seite);
+    await seite.locator("#quiz-feld-name").fill("xyz");
+    await seite.keyboard.press("Enter");
+    await seite.locator(".quiz-bewertung").waitFor();
+    return id;
+  };
+  await startRunde(seite);
+  // 1. Frage falsch: „Nochmal“ ist vorausgewählt
+  await antwortFalsch();
+  assert.deepEqual(await seite.locator(".quiz-bewertung button").allInnerTexts(), ["Nochmal", "Schwer", "Gut", "Leicht"]);
+  assert.deepEqual(await gedrueckt(), ["true", "false", "false", "false"]);
+  assert.ok((await seite.locator("#karte .quiz-aufgleiten").count()) > 0, "die Wertung gleitet beim Zeigen auf");
+  const maße = await seite.locator(".quiz-bewertung button").evaluateAll((k) =>
+    k.map((b) => ({ h: b.getBoundingClientRect().height, y: Math.round(b.getBoundingClientRect().top), umbruch: b.scrollWidth > b.clientWidth })));
+  assert.ok(maße.every((m) => m.h >= 44 && !m.umbruch && m.y === maße[0].y), JSON.stringify(maße));
+  // eigene Wahl bleibt, auch nach dem Neuzeichnen
+  await seite.getByRole("button", { name: "Schwer" }).click();
+  assert.deepEqual(await gedrueckt(), ["false", "true", "false", "false"]);
+  assert.equal(await seite.locator("#karte .quiz-aufgleiten").count(), 0, "beim Neuzeichnen nach einer Wahl gleitet nichts erneut");
+  assert.equal(await seite.evaluate(() => document.activeElement.dataset.note), "schwer");
+  await weiter(seite);
+  // 2. Frage richtig: „Gut“ vorausgewählt; „Nochmal“ gewählt zählt wie falsch
+  await warteFrage(seite);
+  const zweite = await aktuelleId(seite);
+  await seite.locator("#quiz-feld-name").fill(NACH_ID.get(zweite).latein);
+  await seite.keyboard.press("Enter");
+  await seite.locator(".quiz-bewertung").waitFor();
+  assert.deepEqual(await gedrueckt(), ["false", "false", "true", "false"]);
+  await seite.getByRole("button", { name: "Nochmal" }).click();
+  await weiter(seite);
+  await warteFrage(seite);
+  assert.match(await stand(seite), /^Wiederholung: noch 2 /);
+  // falsche kommen wieder (mit der Vorgabe „Nochmal“), die zuletzt richtig + „Gut“ ist dann durch
+  await antwortFalsch();
+  await weiter(seite);
+  await warteFrage(seite);
+  assert.match(await stand(seite), /^Wiederholung: noch 1 /);
+  await seite.locator("#quiz-feld-name").fill(NACH_ID.get(await aktuelleId(seite)).latein);
+  await seite.keyboard.press("Enter");
+  await seite.getByRole("button", { name: "Weiter" }).click();
+  await warteFrage(seite);
+  assert.match(await stand(seite), /^Wiederholung: noch 1 /);
+  sauber(geoeffnet);
+});
+
+test("Heute fällig: Pille in der Leiste, Fällige zuerst, danach Neue; Fach und Fälligkeit werden gespeichert", { timeout: 120_000 }, async (t) => {
+  const FEST = new Date(2026, 11, 14, 12, 0).getTime();
+  const heute = tagVon(FEST);
+  // 5 Schlüssel: Os coxae, Os sacrum, Os coccygis, Vertebra thoracica XII, Vertebra lumbalis I
+  const karten = {
+    "knochen:Os coxae": { fach: 2, faellig: heute, z: FEST - 86_400_000 }, // fällig
+    "knochen:Os sacrum": { fach: 3, faellig: heute + 3, z: FEST }, // noch nicht
+    "knochen:Os coccygis": { fach: 1, faellig: heute, z: FEST - 86_400_000 }, // fällig (Fach 1)
+  };
+  const geoeffnet = await oeffneRunde(t, { knochenMax: 6, karten, jetzt: FEST });
+  const { seite } = geoeffnet;
+  await quizAn(seite);
+  await seite.locator("#quiz-faellig").waitFor({ state: "visible" });
+  assert.equal(await seite.locator("#quiz-faellig").innerText(), "Heute fällig: 2");
+  await seite.locator("#quiz-start").click();
+  await warteFrage(seite);
+  assert.equal(await seite.locator("#quiz-faellig").isHidden(), true, "in der Runde keine Pille");
+  assert.match(await stand(seite), /^Frage 1 von 4 /, "2 Fällige + 2 Neue; Os sacrum ist weder fällig noch neu");
+  const gefragt = [];
+  for (let i = 0; i < 4; i++) {
+    await warteFrage(seite);
+    gefragt.push(schluessel(NACH_ID.get(await antworte(seite))));
+  }
+  assert.deepEqual(new Set(gefragt.slice(0, 2)), new Set(["knochen:Os coxae", "knochen:Os coccygis"]), "Fällige zuerst");
+  assert.ok(!gefragt.includes("knochen:Os sacrum"));
+  await seite.locator("#karte").getByText("Beim ersten Versuch richtig: 4 von 4").waitFor();
+  await seite.waitForFunction(() => Object.keys(window.__schreibvorgaenge.at(-1)?.karten ?? {}).length === 5);
+  const gespeichert = await seite.evaluate(() => window.__schreibvorgaenge.at(-1).karten);
+  // „Gut“ (Vorgabe bei richtig): Fach +1; Neue starten in Fach 2
+  assert.deepEqual({ ...gespeichert["knochen:Os coxae"], z: 0 }, { fach: 3, faellig: heute + 3, z: 0 });
+  assert.deepEqual({ ...gespeichert["knochen:Os coccygis"], z: 0 }, { fach: 2, faellig: heute + 1, z: 0 });
+  assert.deepEqual(gespeichert["knochen:Os sacrum"], karten["knochen:Os sacrum"], "unberührt");
+  assert.equal(gespeichert["knochen:Vertebra lumbalis I"].fach, 2);
+  assert.equal(gespeichert["knochen:Vertebra lumbalis I"].faellig, heute + 1);
+  // Zurück ins freie Üben: nichts mehr fällig, die Pille ist weg
+  await seite.locator("#quiz-ende").click();
+  assert.equal(await seite.locator("#quiz-faellig").isHidden(), true);
   sauber(geoeffnet);
 });
 

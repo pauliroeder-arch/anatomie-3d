@@ -1,6 +1,6 @@
 // Einstieg: Oberfläche sofort, Inhalte und 3D-Ansicht parallel. Fällt die 3D-Ansicht aus, bleibt der Rest bedienbar.
 import { DATEIEN_DER_EBENE, MODELLE } from "./modell.js";
-import { eingebetteteDaten, eingebettetesModell } from "./eingebettet.js";
+import { eingebetteteDaten, eingebettetesModell, modellUrls } from "./eingebettet.js";
 import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, suche } from "./suche.js";
@@ -55,8 +55,9 @@ atlas.setzeTippZiel = (ziel) => {
 
 /** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen).
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
- *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false } = {}) => {
+ *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. `ohneGebiet: true` hebt bei einem
+ *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). */
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   if (!ausKarte) verlauf.leere();
@@ -74,7 +75,8 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   // Erst die Karte: auf dem Handy verkleinert sie das Modellfeld, und der Kameraflug soll das schon wissen.
   // Solange das Quiz an ist, öffnet nur das Quiz selbst (`quiz: true`) eine Infokarte: sie würde den Namen verraten.
   if (karte && (!struktur || quiz || !atlas.quiz?.an())) zeigeKarte(struktur, zusatz);
-  atlas.viewer?.waehle(struktur, { fliegen, schild });
+  const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
+  atlas.viewer?.waehle(ansicht, { fliegen, schild });
   atlas.viewer?.zeigeMarker(marker(struktur));
   // Ein Muskel, Band, Knorpel oder Nerv bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
   // mit seinem Netz.
@@ -83,7 +85,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const geladen = struktur?.typ === "nerv" ? atlas.viewer?.ebenen.has(ebene) : atlas.viewer?.objekte.has(struktur?.id);
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
-      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(struktur, { fliegen, schild });
+      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild });
     });
   }
   // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.
@@ -336,6 +338,12 @@ function aeussereEbene() {
   return anzeige.muskeln ? "muskeln" : anzeige.nerven ? "nerven" : anzeige.baender ? "baender" : anzeige.knochen ? "knochen" : anzeige.organe ? "organe" : "knochen";
 }
 
+/** Quelle eines Modells: seine Asset-Adresse (Einzeldatei), sonst eingebettete Bytes, sonst die Datei der
+ *  Entwicklungsfassung. Eine Adresse lädt der Viewer per fetch mit echtem Ladestand. */
+async function modellQuelle(name) {
+  return modellUrls(document)?.[name] ?? (await eingebettetesModell(document, name)) ?? MODELLE[name];
+}
+
 /** Lädt eine Ebene einmal, mit allen ihren Dateien: eingebettet (Einzeldatei) oder als Datei
  *  (Entwicklungsfassung). Scheitert es, darf der nächste Versuch neu laden. */
 function ladeEbene(name) {
@@ -343,7 +351,10 @@ function ladeEbene(name) {
     const { ladeMitFortschritt } = await import("./viewer.js");
     const puffer = await Promise.all(
       (DATEIEN_DER_EBENE[name] ?? [name]).map(
-        async (datei) => (await eingebettetesModell(document, datei)) ?? ladeMitFortschritt(MODELLE[datei], () => {}),
+        async (datei) => {
+          const quelle = await modellQuelle(datei);
+          return typeof quelle === "string" ? ladeMitFortschritt(quelle, () => {}) : quelle;
+        },
       ),
     );
     const aussehen = Object.fromEntries(
@@ -365,7 +376,7 @@ async function ladeAnsicht() {
   try {
     const { erstelleViewer } = await import("./viewer.js");
     atlas.viewer = await erstelleViewer(ui.ansicht, {
-      modell: (await eingebettetesModell(document, "knochen")) ?? MODELLE.knochen,
+      modell: await modellQuelle("knochen"),
       beiFortschritt: (geladen, gesamt) => {
         ui.zeigeFortschritt(geladen, gesamt);
         start.fortschritt(geladen, gesamt);

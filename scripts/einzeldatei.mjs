@@ -1,10 +1,11 @@
-// Baut die Einzeldatei für das Artefakt: dist/index.html mit Code, Inhalten und Modell in der Seite.
+// Baut die Einzeldatei für das Artefakt: dist/index.html mit Code und Inhalten in der Seite; die Modelle liegen als
+// Artifact-Assets (URLs in scripts/modell-assets.json), die Seite trägt nur ihre Adressen.
 // Grund: Im Abfrage-Modus von claude.ai (Safari auf dem iPhone) trägt nur die Seite selbst den Zugangsschlüssel;
 // jede weitere eigene Datei antwortet mit 403. three.js und die Schrift kommen weiter von ihren CDNs.
 // Aufruf: npm run einzeldatei
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 import { MODELLE } from "../app/js/modell.js";
 
@@ -18,20 +19,19 @@ export const GROESSEN_GRENZE = 12_000_000;
 // weg, die Ebene zeigt in der App ihren Fehlerhinweis. Jedes andere fehlende Modell bricht den Bau ab.
 export const OPTIONALE_MODELLE = new Set(["organe"]);
 
-/** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und Modelle kommen vor </body>,
- *  also nach dem sichtbaren Inhalt. Jedes Modell wird gzip-gepackt (der Browser entpackt es erst, wenn er es
- *  braucht). Bricht ab, wenn etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, touren, modelle }) {
+/** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
+ *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
+ *  etwas davon nicht sicher in die Seite passt. */
+export function baueSeite({ html, code, daten, touren, modellUrls }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
   if (html.split("</body>").length !== 2) throw new Error("app/index.html: </body> genau einmal erwartet");
   for (const folge of ["</script", "<!--"]) {
     if (code.toLowerCase().includes(folge)) throw new Error(`Bündel enthält ${folge}: so kann es nicht in die Seite`);
   }
-  const eingebettet = Object.entries(modelle).map(([name, bytes]) => {
+  for (const [name, url] of Object.entries(modellUrls)) {
     if (!/^[a-z]+$/.test(name)) throw new Error(`Modellname ${JSON.stringify(name)}: nur Kleinbuchstaben erlaubt`);
-    const gepackt = gzipSync(bytes, { level: 9 }).toString("base64");
-    return `<script type="application/octet-stream" id="modell-${name}">${gepackt}</script>\n`;
-  });
+    if (typeof url !== "string" || !/^\/[\w./-]+$/.test(url)) throw new Error(`Modell ${name}: Adresse ${JSON.stringify(url)} ungültig`);
+  }
   // Erst </body>, dann der Code: Ein „</body>“ im Code bliebe so unberührt. Ersetzen per Funktion, sonst
   // blieben Folgen wie $& im Code nicht, was sie sind.
   const seite = html
@@ -40,7 +40,7 @@ export function baueSeite({ html, code, daten, touren, modelle }) {
       () =>
         `<script type="application/json" id="daten">${JSON.stringify(daten).replaceAll("<", "\\u003c")}</script>\n` +
         (touren ? `<script type="application/json" id="daten-touren">${JSON.stringify(touren).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        eingebettet.join("") +
+        `<script type="application/json" id="modell-urls">${JSON.stringify(modellUrls)}</script>\n` +
         "</body>",
     )
     .replace(MODUL_SKRIPT, () => `<script type="module">\n${code}</script>`);
@@ -61,13 +61,35 @@ export function eigeneAdressen(html) {
   return adressen;
 }
 
+/** Liest scripts/modell-assets.json und prüft die sha256 jeder app/models/*.glb dagegen. Gibt Name → URL zurück.
+ *  Ein Modell, das geändert, aber nicht neu hochgeladen wurde, bricht den Bau ab. */
+export async function pruefeModellAssets(assets, ordner = APP) {
+  const urls = {};
+  for (const [name, pfad] of Object.entries(MODELLE)) {
+    const datei = pfad.split("/").pop();
+    const bytes = await readFile(new URL(pfad, ordner)).catch((fehler) => {
+      if (fehler.code !== "ENOENT" || !OPTIONALE_MODELLE.has(name)) throw fehler;
+      console.warn(`Hinweis: app/${pfad} fehlt, die Einzeldatei bekommt die Ebene ${name} ohne Modell.`);
+      return null;
+    });
+    if (!bytes) continue;
+    const eintrag = assets[name];
+    if (!eintrag?.url || !eintrag.sha256) throw new Error(`${datei}: kein Eintrag in scripts/modell-assets.json – als Asset hochladen und eintragen`);
+    if (createHash("sha256").update(bytes).digest("hex") !== eintrag.sha256) {
+      throw new Error(`${datei} geändert – neu als Asset hochladen und scripts/modell-assets.json aktualisieren`);
+    }
+    urls[name] = eintrag.url;
+  }
+  return urls;
+}
+
 /** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map). */
 export async function baueEinzeldatei() {
-  const namen = Object.keys(MODELLE);
-  const [html, daten, touren, buendel, ...dateien] = await Promise.all([
+  const [html, daten, touren, assets, buendel] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("modell-assets.json", import.meta.url), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
       bundle: true,
@@ -77,16 +99,9 @@ export async function baueEinzeldatei() {
       write: false,
       logLevel: "silent",
     }),
-    ...namen.map((name) =>
-      readFile(new URL(MODELLE[name], APP)).catch((fehler) => {
-        if (fehler.code !== "ENOENT" || !OPTIONALE_MODELLE.has(name)) throw fehler;
-        console.warn(`Hinweis: app/${MODELLE[name]} fehlt, die Einzeldatei bekommt die Ebene ${name} ohne Modell.`);
-        return null;
-      }),
-    ),
   ]);
-  const modelle = Object.fromEntries(namen.flatMap((name, i) => (dateien[i] ? [[name, dateien[i]]] : [])));
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, modelle });
+  const modellUrls = await pruefeModellAssets(assets);
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, modellUrls });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;

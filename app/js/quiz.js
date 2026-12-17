@@ -1,12 +1,12 @@
 // Quiz: Vorrat, Fragen und Wertung. Rein, ohne DOM.
-import { baueNamen, schluessel, pruefeName, pruefeInnervation, pruefeMuskeln } from "./pruefen.js";
+import { baueNamen, schluessel, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet } from "./pruefen.js";
 
-export const EBENE_DER_ART = { knochen: "knochen", teil: "knochen", punkt: "knochen", band: "baender", muskel: "muskeln" };
-export const ART_NAME = { muskel: "Muskel", punkt: "Knochenpunkt", knochen: "Knochen", teil: "Teil des Hüftbeins", band: "Ebene Bänder" };
+export const EBENE_DER_ART = { knochen: "knochen", teil: "knochen", punkt: "knochen", band: "baender", muskel: "muskeln", nerv: "nerven" };
+export const ART_NAME = { muskel: "Muskel", punkt: "Knochenpunkt", knochen: "Knochen", teil: "Teil des Hüftbeins", band: "Ebene Bänder", nerv: "Nerv" };
 const TITEL_MUSKEL = { U: "Ursprung", A: "Ansatz", I: "Innervation" };
 const TITEL_PUNKT = { U: "Ursprung von", A: "Ansatz von" };
 
-/** Knorpel, Nerven (noch), Organe und alles Unbekannte wird nicht abgefragt. */
+/** Knorpel, Organe und alles Unbekannte wird nicht abgefragt (Nerven schon: Name und Versorgungsgebiet). */
 export function abfragbar(struktur) {
   return struktur.typ in EBENE_DER_ART;
 }
@@ -37,8 +37,18 @@ export function kernWerte(kern) {
   return werte;
 }
 
-/** Die Felder, die zu einer Struktur abgefragt werden. */
-export function frage(struktur) {
+/** Die Muskeln im Gebiet eines Nervs: eindeutige Schlüssel (links/rechts zusammen) mit lateinischem Namen. */
+export function gebietMuskeln(struktur, nachId) {
+  const eindeutig = new Map();
+  for (const id of struktur.gebiet ?? []) {
+    const muskel = nachId.get(id);
+    if (muskel && !eindeutig.has(schluessel(muskel))) eindeutig.set(schluessel(muskel), muskel.latein);
+  }
+  return [...eindeutig].map(([key, name]) => ({ schluessel: key, name }));
+}
+
+/** Die Felder, die zu einer Struktur abgefragt werden. `nachId` (ID → Struktur) braucht nur die Nervenfrage nach Muskeln. */
+export function frage(struktur, nachId = new Map()) {
   const art = struktur.typ;
   const kern = kernWerte(struktur.kern);
   const felder = [{
@@ -57,6 +67,14 @@ export function frage(struktur) {
         felder.push({ name, titel: TITEL_PUNKT[name], loesung: kern[name], pruefung: struktur.abfrage?.[name] ? "auto" : "selbst" });
       }
     }
+  } else if (art === "nerv" && gebietMuskeln(struktur, nachId).length) {
+    felder.push({
+      name: "M",
+      titel: "Welche Muskeln versorgt er?",
+      hilfe: "Mehrere Muskeln, mit Komma getrennt",
+      loesung: gebietMuskeln(struktur, nachId).map((m) => m.name).join(", "),
+      pruefung: "gebiet",
+    });
   }
   return { id: struktur.id, schluessel: schluessel(struktur), art, felder };
 }
@@ -75,6 +93,12 @@ export function werte(frageDaten, antworten, struktur, kontext) {
       wertung.richtig = antwort.trim() ? null : false;
     } else if (feld.name === "name") {
       wertung.richtig = pruefeName(antwort, frageDaten.schluessel, kontext.namen);
+    } else if (feld.pruefung === "gebiet") {
+      const erwartet = gebietMuskeln(struktur, kontext.nachId).map((m) => m.schluessel);
+      const ergebnis = pruefeGebiet(antwort, erwartet, kontext.namen);
+      wertung.richtig = ergebnis.richtig;
+      wertung.hinweis = `${ergebnis.gefunden.length} von ${erwartet.length} genannt (ab ${ergebnis.noetig} gilt als richtig)`;
+      if (ergebnis.fremd.length) wertung.hinweis += `; gehört nicht hierher: ${ergebnis.fremd.join(", ")}`;
     } else if (feld.name === "I") {
       wertung.richtig = pruefeInnervation(antwort, feld.loesung);
     } else {

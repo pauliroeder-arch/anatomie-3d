@@ -1,6 +1,7 @@
 // Quiz-Karte: Frage mit Textfeldern und Wertung. Nur DOM und textContent; die Logik steht in quiz.js und quizsteuerung.js.
 import { ART_NAME, frageRichtig } from "./quiz.js";
 import { fettTeile } from "./text.js";
+import { NOTEN } from "./leitner.js";
 
 const WORT = { ja: "✓ richtig", nein: "✗ falsch", offen: "… offen" };
 const GESAMT = { true: "Richtig", false: "Noch nicht ganz", null: "Selbst bewerten" };
@@ -71,6 +72,7 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
     const eingabe = neu("input");
     beschriftung.htmlFor = eingabe.id = `quiz-feld-${feld.name}`;
     eingabe.type = "text";
+    if (feld.hilfe) eingabe.placeholder = feld.hilfe;
     eingabe.setAttribute("autocomplete", "off");
     eingabe.setAttribute("autocorrect", "off");
     eingabe.setAttribute("autocapitalize", "off");
@@ -96,9 +98,33 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
   felder[0]?.[1].focus();
 }
 
+/** „Wie war das?“: vier Knöpfe in einer Reihe, einer davon gewählt (aria-pressed). Der Fokus bleibt beim gewählten Knopf. */
+function baueNoten(neu, element, { note, beiNote }) {
+  const reihe = neu("div", "quiz-bewertung");
+  reihe.setAttribute("role", "group");
+  reihe.setAttribute("aria-label", "Wie war das?");
+  const frageText = neu("p", "quiz-bewertung-frage", "Wie war das?");
+  frageText.setAttribute("aria-hidden", "true");
+  const knoepfe = NOTEN.map(({ id, text }) => {
+    const k = knopf(neu, text, () => {
+      beiNote(id);
+      element.querySelector(`[data-note="${id}"]`)?.focus();
+    });
+    k.dataset.note = id;
+    k.setAttribute("aria-pressed", String(note === id));
+    return k;
+  });
+  const gruppe = neu("div", "quiz-bewertung-knoepfe");
+  gruppe.append(...knoepfe);
+  reihe.append(frageText, gruppe);
+  return reihe;
+}
+
 /** Wertung: je Feld Antwort, Lösung, Hinweis und das Urteil als Wort und Symbol; darunter das Gesamtergebnis, die ganze
- *  Karte und die Knöpfe. beiWertung(feldname, richtig) für jede Selbst- und Umkehr-Wertung. */
-export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeilen = [], knoepfe = [] }) {
+ *  Karte und die Knöpfe. beiWertung(feldname, richtig) für jede Selbst- und Umkehr-Wertung. `bewertung` =
+ *  { note, beiNote(id) }: vier Knöpfe „Nochmal“ bis „Leicht“, der gewählte ist `note` (null = keiner). `aufgleiten`
+ *  lässt die Ergebnisse beim ersten Zeigen aufgleiten (nicht beim Neuzeichnen nach einer Wahl). */
+export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeilen = [], knoepfe = [], bewertung = null, aufgleiten = false }) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
   const titel = neu("h2", "", "Auflösung");
@@ -133,6 +159,8 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     return block;
   });
 
+  const noten = bewertung ? baueNoten(neu, element, bewertung) : null;
+
   const karte = neu("details", "quiz-karte");
   karte.append(neu("summary", "", "Ganze Karte"));
   const liste = neu("ul");
@@ -149,7 +177,11 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     k.disabled = Boolean(gesperrt);
     unten.append(k);
   }
-  element.replaceChildren(kopf, gesamt, ...bloecke, karte, unten);
+  if (aufgleiten) [gesamt, ...bloecke, noten].filter(Boolean).forEach((knoten, i) => {
+    knoten.classList.add("quiz-aufgleiten");
+    knoten.style.setProperty("--i", String(i));
+  });
+  element.replaceChildren(kopf, gesamt, ...bloecke, ...(noten ? [noten] : []), karte, unten);
   element.hidden = false;
   titel.focus({ preventScroll: true });
 }

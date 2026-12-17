@@ -150,3 +150,11 @@ export function pruefeMuskeln(antwort, erwartet, namen) {
   const fehlend = erwartet.filter((key) => !gefunden.has(key));
   return { richtig: fehlend.length === 0 && fremd.length === 0, gefunden: [...gefunden], fehlend, fremd };
 }
+
+/** Versorgungsgebiet eines Nervs: richtig, wenn mindestens die Hälfte der Muskeln genannt ist (Fremdes zählt nicht
+ *  dagegen, wird aber im Ergebnis gemeldet). `noetig` = die Mindestzahl. */
+export function pruefeGebiet(antwort, erwartet, namen) {
+  const ergebnis = pruefeMuskeln(antwort, erwartet, namen);
+  const noetig = Math.max(1, Math.ceil(erwartet.length / 2));
+  return { ...ergebnis, noetig, richtig: ergebnis.gefunden.length >= noetig };
+}
