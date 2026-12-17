@@ -443,7 +443,7 @@ test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000
 
 test("Selbstbewertung: Vorgabe, Wahl, „Nochmal“ lässt eine richtige Frage wiederkommen", { timeout: 120_000 }, async (t) => {
   // Handybreite: vier Knöpfe in einer Reihe, nie umgebrochen, mindestens 44 px hoch.
-  const geoeffnet = await oeffneRunde(t, { knochenMax: 2, breite: 390, hoehe: 844, kontext: { hasTouch: true, reducedMotion: "reduce" } });
+  const geoeffnet = await oeffneRunde(t, { knochenMax: 3, breite: 390, hoehe: 844, kontext: { hasTouch: true, reducedMotion: "reduce" } });
   const { seite } = geoeffnet;
   const gedrueckt = () => seite.locator(".quiz-bewertung button").evaluateAll((k) => k.map((b) => b.getAttribute("aria-pressed")));
   const antwortFalsch = async () => {
