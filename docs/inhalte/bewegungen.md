@@ -174,3 +174,18 @@ Quelle: A3b (Funktionsspalten Oberarm-, Unterarmmuskeln, DC/WP). Keine A4-Normwe
 | **Supination** | Biceps brachii (Caput longum, stärkster Supinator), Biceps brachii (Caput breve), Supinator | Abductor pollicis longus (beteiligt), Brachioradialis (je nach Stellung) | Pronator teres, Pronator quadratus, Flexor carpi radialis | Supinator supiniert aus Pronation oder Neutral-Null-Stellung. Biceps wirkt als Supinator vor allem bei gebeugtem Ellenbogen: **steht in keiner der Quellen, bleibt weg** | A3b (DC/WP) |
 
 **Hinweis:** Beuger (Biceps brachii, Brachialis) liegen auf der Vorderseite des Oberarms, Strecker (Triceps brachii, Anconeus) auf der Rückseite (WP Ellenbogengelenk).
+
+---
+
+## Handgelenk (Articulationes radiocarpalis + mediocarpalis)
+
+Quelle: A3b (Funktionsspalten Unterarmmuskeln, DC/WP). Keine A4-Normwerte. Bewegungsnamen wie in A3b: Palmarflexion, Dorsalextension/Extension, Radialabduktion, Ulnarabduktion.
+
+| Bewegung | Agonisten (Hauptmuskeln) | Synergisten | Antagonisten | Arbeitsweise im Alltag (nur mit Quelle) | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| **Palmarflexion** | Flexor carpi radialis, Flexor carpi ulnaris, Palmaris longus | Flexor digitorum superficialis, Flexor digitorum profundus, Flexor pollicis longus (unterstützt) | Extensor carpi radialis longus, Extensor carpi radialis brevis, Extensor carpi ulnaris, Extensor digitorum | Palmaris longus spannt die Palmaraponeurose und fehlt in etwa 20 % (DC) bzw. 9–13 % (WP) der Fälle | A3b (DC/WP) |
+| **Dorsalextension** | Extensor carpi radialis longus, Extensor carpi radialis brevis, Extensor carpi ulnaris | Extensor digitorum | Flexor carpi radialis, Flexor carpi ulnaris, Palmaris longus, Flexor digitorum superficialis, Flexor digitorum profundus, Flexor pollicis longus | – | A3b (DC/WP) |
+| **Radialabduktion** | Flexor carpi radialis, Abductor pollicis longus | Extensor carpi radialis longus, Extensor carpi radialis brevis (leichte Radialabduktion) | Flexor carpi ulnaris, Extensor carpi ulnaris, Extensor digitorum, Extensor digiti minimi | – | A3b (DC/WP) |
+| **Ulnarabduktion** | Flexor carpi ulnaris, Extensor carpi ulnaris | Extensor digitorum, Extensor digiti minimi (unterstützt) | Flexor carpi radialis, Abductor pollicis longus, Extensor carpi radialis longus, Extensor carpi radialis brevis | – | A3b (DC/WP) |
+
+**Hinweis:** A3b enthält keine Rangfolge der Handgelenkmuskeln; die Einteilung „Agonist“ = Muskel, dessen erste genannte Funktion die Bewegung ist, „Synergist“ = unterstützend/leicht/zusätzlich genannt. Gelenkseiten: [DC Handgelenk](https://flexikon.doccheck.com/de/Handgelenk), [WP Handgelenk](https://de.wikipedia.org/wiki/Handgelenk) (nur Gelenkaufbau, keine Muskelzuordnung gelesen).
