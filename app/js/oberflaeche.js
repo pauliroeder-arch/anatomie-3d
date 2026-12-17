@@ -1,5 +1,6 @@
 // Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
 import { zeigeKarte } from "./karte.js";
+import { erstelleDock } from "./dock.js";
 import { wegpunktSymbol } from "./touren.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz, mitRueckfrage } from "./quizkarte.js";
 
@@ -247,6 +248,7 @@ export function baueOberflaeche(dokument) {
   element("alles-zeigen").addEventListener("click", () => allesZeigen());
   zurueckChip.addEventListener("click", () => zurueck());
 
+  const dock = erstelleDock(dokument);
   const ebenenKnopf = element("ebenen-knopf");
   const ebenenFeld = element("regler");
   ebenenKnopf.addEventListener("click", () => {
@@ -436,6 +438,7 @@ export function baueOberflaeche(dokument) {
       const schalter = element(`ebene-${name}`);
       schalter.checked = an;
       schalter.disabled = laedt;
+      dock.gleiche();
     },
     /** Der Regler gilt der äußersten eingeschalteten Ebene: Titel und Wert (in Prozent) zeigen sie. */
     zeigeDurchsicht(name, prozent) {

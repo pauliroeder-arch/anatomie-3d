@@ -336,6 +336,15 @@ test("7: reduzierte Bewegung – sofort weg, ohne Animation", { timeout: 120_000
 test("7: Ausblenden dauert 280 ms mit Deckkraft und Schrumpfen", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await seite.waitForTimeout(1500);
+  // Aufwärmen: die ersten Bilder nach dem Wegnehmen kosten (Programme, Puffer) mehrere hundert Millisekunden und
+  // fressen das Fenster des Ausblendens; erst danach wird gemessen.
+  await seite.evaluate(async () => {
+    const v = window.__atlas.viewer;
+    v.nimmWeg("femur-r");
+    await new Promise((r) => setTimeout(r, 900));
+    v.holeZurueck("femur-r");
+    await new Promise((r) => setTimeout(r, 900));
+  });
   const verlauf = await seite.evaluate(async () => {
     const v = window.__atlas.viewer;
     const netz = v.objekte.get("femur-r");

@@ -64,7 +64,8 @@
   --eis-leuchten: 0 0 0 3px rgb(143 208 245 / .35);
   --sicher-oben: max(env(safe-area-inset-top), 10px);
   --sicher-unten: max(env(safe-area-inset-bottom), 10px);
-  --dock-h: 64px;
+  --dock-bar: 70px;
+  --dock-h: calc(var(--dock-bar) + 10px); /* Dock samt Wölbung: darüber stapeln Karte, Tour und Knöpfe */
   --kopf-h: 56px;
 }
 @supports (animation-timing-function: linear(0, 1)) {
@@ -166,7 +167,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 @keyframes stufe { from { opacity: 0; transform: translateY(8px); } }
 /* Ebene wird geladen: feiner umlaufender Ring um das Symbol im Dock. */
 .dock-item:has(input:disabled)::before {
-  content: ""; position: absolute; top: calc(50% - 22px); left: calc(50% - 15px); width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%;
+  content: ""; position: absolute; top: calc(50% - 26px); left: calc(50% - 19px); width: 38px; height: 38px; box-sizing: border-box; border-radius: 50%;
   border: 2px solid rgb(143 208 245 / .2); border-top-color: var(--eis); animation: ladering 900ms linear infinite; pointer-events: none;
 }
 @keyframes ladering { to { transform: rotate(1turn); } }
@@ -278,13 +279,29 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .ebenen {
   position: fixed; z-index: 8; left: 10px; right: 10px; bottom: var(--sicher-unten); display: grid; justify-items: center;
 }
+/* Das Glas hat keinen eigenen Kasten: js/dock.js zeichnet den Umriss (Wölbung über jeder aktiven Ebene) und setzt ihn als
+   clip-path (Glas), Linie (Lichtkante) und Schatten. --woelb: Höhe der Wölbung, --hub: so weit rückt die aktive Ebene hoch. */
 .dock-leiste {
-  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: min(100%, 30rem); height: var(--dock-h); padding: 4px 3px;
-  border-radius: 24px; animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
+  --woelb: 12px; --hub: 9px; --dock-rund: 24px;
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: min(100%, 30rem); height: var(--dock-bar); padding: 4px 3px;
+  border-radius: var(--dock-rund); animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
+.dock-form { position: absolute; left: 0; top: calc(var(--woelb) * -1); right: 0; bottom: 0; z-index: 0; pointer-events: none; }
+.dock-form > * { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dock-glas {
+  background: var(--glas-flaeche); border-radius: var(--dock-rund); margin-top: var(--woelb); height: calc(100% - var(--woelb));
+  -webkit-backdrop-filter: blur(24px) saturate(1.35); backdrop-filter: blur(24px) saturate(1.35);
+}
+.dock-form[data-form] .dock-glas { margin-top: 0; height: 100%; border-radius: 0; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .dock-glas { background: var(--glas-dicht-flaeche); } }
+.dock-schatten path { fill: #000; stroke: none; filter: url(#dock-schatten-filter); }
+.dock-kante path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.dock-kante .umriss { stroke: url(#dock-kante-verlauf); stroke-width: 1.2; }
+.dock-kante .grat { stroke: rgb(255 255 255 / .16); stroke-width: 1.2; }
 .dock-item {
-  position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; margin: 0; border-radius: 18px;
-  color: var(--leise); font: 600 11px/1.1 var(--ui); white-space: nowrap; cursor: pointer; background: transparent; border: 0; padding: 0; min-height: 0;
+  position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 48px; margin: 0; padding: 0 0 6px; border-radius: 18px;
+  color: var(--leise); font: 600 11px/1.1 var(--ui); white-space: nowrap; cursor: pointer; background: transparent; border: 0;
+  translate: 0 calc(var(--stand, 0) * var(--hub) * -1);
   transition: background-color var(--d-farbe) var(--aus), color var(--d-farbe) var(--aus), transform var(--d-feder) var(--feder);
 }
 .dock-item input[type="checkbox"][role="switch"] {
@@ -292,7 +309,7 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 }
 .dock-item input[type="checkbox"][role="switch"]::after { display: none; }
 .dock-item svg {
-  width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
   transition: transform var(--d-feder) var(--feder);
 }
 .dock-item span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; letter-spacing: -.01em; }
@@ -304,13 +321,19 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .dock-item[data-ebene="nerven"] { --ton: var(--nerv); }
 .dock-item[data-ebene="muskeln"] { --ton: var(--muskel); }
 .dock-item[data-ebene="organe"] { --ton: var(--organ); }
-.dock-item:has(input:checked) { color: var(--ton); background: color-mix(in srgb, var(--ton) 15%, transparent); }
+.dock-item:has(input:checked) { color: var(--ton); }
 .dock-item:has(input:checked) svg { animation: ploppen var(--d-feder) var(--feder); }
 .dock-item:has(input:checked) span { color: var(--text); }
+/* Weicher Lichtpunkt unter der aktiven Ebene, in der Gewebefarbe; wächst mit dem Stand der Wölbung. */
+.dock-item[data-ebene]::after {
+  content: ""; position: absolute; left: calc(50% - 2.5px); bottom: 2px; width: 5px; height: 5px; border-radius: 50%; pointer-events: none;
+  background: var(--ton); box-shadow: 0 0 8px 2px color-mix(in srgb, var(--ton) 70%, transparent);
+  opacity: var(--stand, 0); transform: scale(calc(.4 + var(--stand, 0) * .6));
+}
 #ebenen-knopf { color: var(--leise); }
 #ebenen-knopf[aria-expanded="true"] { color: var(--eis); background: var(--eis-grund); }
 .regler {
-  justify-self: end; width: min(20rem, 100%); margin-bottom: 8px; padding: 12px 16px 6px; border-radius: var(--rund);
+  justify-self: end; width: min(20rem, 100%); margin-bottom: 20px; padding: 12px 16px 6px; border-radius: var(--rund);
   order: -1; animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); transform-origin: bottom right;
 }
 .regler-titel { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-weight: 600; font-size: 14px; }
@@ -545,7 +568,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 84px; }
   body:has(#isoliert:not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 204px; }
   .gesten { top: 20px; }
-  .zurueck { right: var(--rand); bottom: calc(var(--rand) + (var(--dock-h) - 44px) / 2); }
+  .zurueck { right: var(--rand); bottom: calc(var(--rand) + (var(--dock-bar) - 44px) / 2); }
   body:has(#quizleiste:not([hidden])) .isoliert { top: 84px; }
 }
 
@@ -570,11 +593,13 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .griff { display: none; }
   .karte h2 { font-size: 24px; }
   .ebenen { left: var(--sq-links); right: auto; top: var(--sicher-oben); bottom: var(--sq-rand); width: var(--sq-dock); display: block; }
-  .dock-leiste { grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: minmax(0, 1fr); width: 100%; height: 100%; padding: 3px 4px; border-radius: 22px; }
-  .dock-item { min-height: 44px; }
-  .dock-item svg { width: 26px; height: 26px; }
+  .dock-leiste { --dock-rund: 22px; grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: minmax(0, 1fr); width: 100%; height: 100%; padding: 3px 4px; }
+  .dock-form { left: 0; top: 0; right: calc(var(--woelb) * -1); bottom: 0; }
+  .dock-glas { margin-top: 0; height: 100%; }
+  .dock-item { min-height: 48px; translate: calc(var(--stand, 0) * var(--hub)) 0; }
+  .dock-item svg { width: 30px; height: 30px; }
   .dock-item span { font-size: 10.5px; }
-  .regler { position: absolute; left: calc(100% + 8px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
+  .regler { position: absolute; left: calc(100% + 20px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
   .isoliert, .zurueck-chip, .weg-chip { top: 10px; left: 10px; }
   body:has(#isoliert:not([hidden])) .zurueck-chip, body:has(#isoliert:not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
   body:has(#isoliert:not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
@@ -788,7 +813,12 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
       <div class="regler-titel"><span id="durchsicht-titel">Durchsichtigkeit: Knochen</span><output id="durchsicht-wert" for="durchsicht">0 %</output></div>
       <input type="range" id="durchsicht" min="0" max="80" step="5" value="0" aria-labelledby="durchsicht-titel">
     </div>
-    <div id="ebenen-feld" class="dock-leiste glas">
+    <div id="ebenen-feld" class="dock-leiste">
+      <div class="dock-form" aria-hidden="true">
+        <svg class="dock-schatten" focusable="false"><defs><filter id="dock-schatten-filter" x="-20%" y="-150%" width="140%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="weit"/><feOffset in="weit" dy="16" result="weitVersetzt"/><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="eng"/><feOffset in="eng" dy="2" result="engVersetzt"/><feComponentTransfer in="weitVersetzt" result="weitDunkel"><feFuncA type="linear" slope=".62"/></feComponentTransfer><feComponentTransfer in="engVersetzt" result="engDunkel"><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge result="summe"><feMergeNode in="weitDunkel"/><feMergeNode in="engDunkel"/></feMerge><feFlood flood-color="#040a10" result="farbe"/><feComposite in="farbe" in2="summe" operator="in" result="tonig"/><feComposite in="tonig" in2="SourceAlpha" operator="out"/></filter></defs><path data-teil="rahmen" d=""/></svg>
+        <div class="dock-glas"></div>
+        <svg class="dock-kante" focusable="false"><defs><linearGradient id="dock-kante-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#dee9f4" stop-opacity=".08"/></linearGradient></defs><path class="umriss" data-teil="rahmen" d=""/><path class="grat" data-teil="grat" d=""/></svg>
+      </div>
       <label class="dock-item" data-ebene="knochen"><input type="checkbox" role="switch" id="ebene-knochen" checked><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11.2" cy="6.4" r="2.7"/><path d="M13.4 8.1 16.6 10c.5-1.5 2.4-2.1 3.6-1.1 1.1.9 1 2.6-.2 3.3l-1.3 12.3c1.2 0 2.3.8 2.4 2 .2 1.5-1.2 2.6-2.7 2.3-.7-.1-1.2-.6-1.5-1.1-.4.6-1.1.9-1.9.9-1.5-.1-2.5-1.5-2-2.9.3-.8 1-1.3 1.8-1.4l1.1-11.6-3.1-1.8"/></svg><span>Knochen</span></label>
       <label class="dock-item" data-ebene="baender"><input type="checkbox" role="switch" id="ebene-baender"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3.5v7c0 2.4 1.7 3.7 3.4 3.7.9 0 1.8-.5 2.4-1.2.3-.4.8-.6 1.2-.6s.9.2 1.2.6c.6.7 1.5 1.2 2.4 1.2 1.7 0 3.4-1.3 3.4-3.7v-7"/><path d="M8.5 28.5v-6.3c0-1.5 1.2-2.7 2.7-2.7h9.6c1.5 0 2.7 1.2 2.7 2.7v6.3"/><path d="M13 14.3l5.6 5.2M19 14.3l-5.6 5.2"/></svg><span>Bänder</span></label>
       <label class="dock-item" data-ebene="nerven"><input type="checkbox" role="switch" id="ebene-nerven"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="4.6" r="1.7"/><path d="M16 6.3v6.2c0 3.2-4.8 4.4-4.8 9.3v6.7M16 12.5c0 3.2 4.8 4.4 4.8 8.4M20.8 20.9l3.1 4.2M20.8 20.9l-1 6.6M11.2 22.6l-3.3 3.1"/></svg><span>Nerven</span></label>
