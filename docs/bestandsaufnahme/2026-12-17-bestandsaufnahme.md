@@ -82,7 +82,7 @@ Kein Framework, ES-Module, three.js über Import-Map (CDN), Auslieferung als **e
 | Dock mit 5 Ebenen + Durchsicht-Regler (oberste sichtbare Ebene) | `oberflaeche.js`, `e2e/app.test.mjs` (81 Tests) |
 | Karte als natives Blatt mit Rastpunkten, Schwung | `karte.js`, `test-js/karte.test.mjs`, `e2e/feinschliff.test.mjs` |
 | iPad-Blatt, Querformat (Dock links, Karte rechts) | `e2e/querformat.test.mjs` (4), `e2e/feinschliff.test.mjs` |
-| Gesten-Hilfe, „Ansicht zurücksetzen“ | `orientierung.js`, `e2e/orientierung.test.mjs` (**1 Test rot**, siehe 5.4) |
+| Gesten-Hilfe, „Ansicht zurücksetzen“ | `orientierung.js`, `e2e/orientierung.test.mjs` (**1 Test rot**, siehe 5.5) |
 | Doppeltipp: leer = zurücksetzen, Struktur = wegnehmen (+ „Zurück“/„Alle zeigen“) | `viewer.js:1033`, `e2e/rueckweg.test.mjs`; **im Lauf bestätigt** (Chip „1 ausgeblendet“) |
 | Zurück-Chip mit Verlauf (max. 20) | `verlauf.js`, `e2e/rueckweg.test.mjs` (**kein** `test-js` dafür) |
 | Merken-Stern (`localStorage`, mit try/catch) | `merken.js`, `test-js/merken.test.mjs`; **ohne `localStorage` im Lauf geprüft:** Karte und Stern da, keine Konsolenfehler |
@@ -156,7 +156,7 @@ Läufe: `lauf.mjs` (Playwright, Touch-Tipps auf Handy/iPad, Maus am Desktop, Fak
 | Quiz Knochenfrage | Karte 249 px = 38 %, 1 Feld; Modell **28 % frei** | [16](2026-12-17/iphone15-hoch-16-quiz-frage.jpg) |
 | **Quiz Muskelfrage** | Karte 303 px, Inhalt **503 px** (nur 60 % sichtbar), 4 Felder; **„Auflösen“ bei y = 716 > 659 → nur durch Scrollen in der Karte** | [18b](2026-12-17/iphone15-hoch-18b-quiz-muskelfrage.jpg) |
 | **Quiz mit Tastatur** | Felder **Ansatz und Innervation verdeckt**; zwischen Quiz-Leiste (bis y 214) und Karte (ab y 274) bleiben **60 px Modell** (9 % der Höhe). Autofokus öffnet die Tastatur bei jeder Frage sofort | [17](2026-12-17/iphone15-hoch-17-quiz-tastatur-simuliert.jpg), [18c](2026-12-17/iphone15-hoch-18c-quiz-muskel-tastatur-simuliert.jpg) |
-| Quiz Auflösung | 6 Knöpfe (4 × „doch richtig“, „Karte zeigen“, „Weiter“), Inhalt **1002 px** in 301 px Karte = **3,3 Bildschirme scrollen** | [18d](2026-12-17/iphone15-hoch-18d-quiz-muskel-aufloesung.jpg) |
+| Quiz Auflösung | 6 Knöpfe (4 × „doch richtig“, „Karte zeigen“, „Weiter“), Inhalt **1002 px** in 301 px Karte = **gut 3 Kartenhöhen scrollen** | [18d](2026-12-17/iphone15-hoch-18d-quiz-muskel-aufloesung.jpg) |
 | Auto-Abfrage | „Frage 1 von 10 · 0 von 367 geschafft“; frei 28 % | [19](2026-12-17/iphone15-hoch-19-quiz-runde-frage.jpg) |
 
 ### 4.3 iPhone 15 quer (734 × 343)
@@ -195,7 +195,7 @@ Läufe: `lauf.mjs` (Playwright, Touch-Tipps auf Handy/iPad, Maus am Desktop, Fak
 | **Kein WebGL** | Text „Dieses Gerät kann die 3D-Ansicht nicht anzeigen.“ + „Suche und Karten funktionieren trotzdem.“, Suche und Karte gehen | [fehler-4](2026-12-17/fehler-4-ohne-webgl.jpg) |
 | **Ebene lädt nicht** (`muskeln.glb` abgebrochen) | Hinweis „Die Muskeln konnten nicht geladen werden.“, Schalter springt zurück auf aus | [fehler-5](2026-12-17/fehler-5-ebene-ladefehler.jpg) |
 | **Laden langsam („Fast 3G“)** | Poster nach 1,3 s, dann **38 s** Ladezeichnung (7,65 MB), Modell bereit nach 41,6 s; kein Abbruch, aber lange Wartezeit (siehe 5.2) | – |
-| **Zeitabhängige Tests** | siehe 5.4 | – |
+| **Zeitabhängige Tests** | siehe 5.5 | – |
 
 **Nicht geprüft:** echtes iOS-Verhalten der Tastatur (Seitenverschiebung, `visualViewport`), Berührungsgefühl des Blatts, Apple-Pencil, VoiceOver, Safari-Eigenheiten, Artifact-Umgebung von claude.ai (echte `claude.use("db")`-Antwortzeiten).
 
@@ -317,7 +317,7 @@ Reihenfolge = Vorschlag für Phase 3 (Abhängigkeiten stehen unter der Tabelle).
 | 12 | **Funktion der Beinmuskeln fehlt komplett:** 0 von 39 (Hüft/Gesäß, Adduktoren, Knie, Sprunggelenk). Arm, Hand, Rumpf: 100 %. Abschnitt 4 der Zusammenfassung nennt die Hauptmuskeln je Bewegung | **hoch** | M | m (fachliche Prüfung, Quellen) | P3/P5 | Anhang B.2 |
 | 13 | **Klinischer Hinweis je Struktur:** Muskeln **5 von 127**, Nerven „Ausfall“ 11 von 37, „Engstelle“ 4, Knochen 17 von 105 mit klinischem Wort; Bänder/Punkte fast nichts | **hoch** | L | m (nur aus Quellen, nichts erfinden) | P3/P4/P5 | Anhang B.2 |
 | 14 | **Touren und Karte verdecken das Modell:** iPhone hoch **28 % frei**, Tourname abgeschnitten, Karte zeigt 2 Zeilen. Karte in der Tour als Kurzzeile, Namen umbrechen | mittel | S–M | n | P2/P3 | 4.2 (13), 4.3 |
-| 15 | **Karte auf dem Handy:** 46 % Höhe zeigt nur Kopf + U/A/I, Funktion und Klinik stehen unter „mehr“; gleiche Karte im Quiz-Auflösen ist 3,3 Bildschirme lang | mittel | M | n | P3 | 4.2 (04, 18d) |
+| 15 | **Karte auf dem Handy:** 46 % Höhe zeigt nur Kopf + U/A/I, Funktion und Klinik stehen unter „mehr“; die Auflösung einer Muskelfrage ist gut 3 Kartenhöhen lang | mittel | M | n | P3 | 4.2 (04, 18d) |
 | 16 | **Weitere Fragetiefe:** 180 von 439 Fragen (41 %) sind „nur Name“ (Knochen 105, Bänder 72, Teile 3). Möglich aus vorhandenen Feldern: Gelenkpartner (169 von 181 Knochen), Funktion der Bänder (24 von 72), Verlauf | mittel–hoch | M | m | P1/P5 | Anhang A.1, B.2 |
 | 17 | **Bewegungsansicht** (Hauptmuskeln je Bewegung, Winkel) – **Alleinstellung** laut Recherche; Daten: Normwerte und Hauptmuskeln als **Text** für Hüfte, Knie, OSG, USG, Zehen; **keine Achsen**, keine Schulter/Ellenbogen | **hoch** | L | **h** (fachlich, Animation, Daten fehlen) | P4 | Anhang B.3, `docs/recherche/…` Nr. 10 |
 | 18 | **Engstellen-Marker, Ausfallbilder, Fallbeispiele** | hoch | M–L | m (Marker-Koordinaten fehlen; nur aus Quellen) | P4 | Anhang B.3 |
@@ -375,3 +375,118 @@ Reihenfolge = Vorschlag für Phase 3 (Abhängigkeiten stehen unter der Tabelle).
 10. **Schädel und Hals:** Wie wichtig sind sie, und welche Teile zuerst (Kiefergelenk, Kaumuskeln, Halsmuskeln)?
 11. **Klasse:** Soll jemand außer dir den **Lernstand sehen** (Lehrkraft, Lerngruppe) oder bleibt alles pro Person?
 12. **Aussprache:** Brauchst du sie überhaupt, und wie sprecht ihr die lateinischen Namen im Unterricht (klassisch oder deutsch eingefärbt)?
+
+---
+
+## Anhang A: Quiz und Lernen im Detail (P1)
+
+### A.1 Fragetypen heute
+
+Es gibt **eine** Antwortart: **Freitext** in Textfeldern (`quizkarte.js`, Karte „Was ist das?“). Die Struktur ist im 3D markiert, der Name steht nirgends. Vorrat bei allen 3 abfragbaren Ebenen: **439 Fragen** (links/rechts zusammen). Nerven, Knorpel und Organe werden **nicht** abgefragt (Nerven nur auf `8b-g`).
+
+| Art | Fragen | Felder je Frage | Felder gesamt | davon automatisch geprüft | davon Selbstbewertung |
+|---|---:|---|---:|---:|---:|
+| Muskel | 127 | Name, Ursprung, Ansatz, Innervation (4; bei 2 nur Name) | 502 | 252 | **250 (50 %)** |
+| Knochenpunkt | 132 | Name + Ursprung von / Ansatz von (1–3) | 232 | 216 | 16 |
+| Knochen | 105 | nur Name | 105 | 105 | 0 |
+| Band | 72 | nur Name | 72 | 72 | 0 |
+| Teil des Hüftbeins | 3 | nur Name | 3 | 3 | 0 |
+| **Summe** | **439** | | **914** | **648** | **266** |
+
+Eine Frage mit nur dem Namensfeld: **180 von 439 (41 %)**. Bei Punkten sind 66 von 132 mit einer Muskelliste (`abfrage`) automatisch prüfbar, die übrigen 66 haben nur Namensfelder oder Selbstbewertung.
+
+### A.2 Antwortprüfung (`pruefen.js`, `quiz.js`)
+
+- **Name:** normalisiert, ohne „rechts/links“ und ohne Vorsatz (M., Lig. …); richtig bei exaktem eigenem Namen oder **eindeutig nächstem** Namen mit Tippfehler-Grenze **1 (bis 8 Zeichen), sonst 2** (Damerau-Levenshtein). Bei Gleichstand zweier Strukturen: falsch.
+- **Innervation:** Nerven werden gegen eine **feste Liste von 30 Namen** erkannt (`NERVEN`, plus „Spinalnerven“ als Notfall); alle genannten müssen zur Lösung gehören, alle der Lösung müssen genannt sein (bei „oder“ genügt einer).
+- **Muskeln am Knochenpunkt:** Antwort an `, ; + und` geteilt; Gruppennamen („Adduktoren“, „Quadriceps“) zählen für alle ihre Mitglieder; Fremdes wird gemeldet.
+- **Ursprung/Ansatz der Muskeln:** Selbstbewertung (✓ richtig / ✗ falsch), leer = falsch.
+- Wertung sofort nach „Auflösen“ oder Enter im letzten Feld; Urteil als **Wort und Symbol** (nicht nur Farbe); jede Wertung per Knopf umkehrbar.
+
+### A.3 Runden und Wiederholung
+
+- **Freies Üben:** Antippen im Modell → Frage; „Karte zeigen“ klappt die Karte auf.
+- **Auto-Abfrage:** 10 zufällige **offene** Fragen aus den eingeschalteten Ebenen; falsche kommen im selben Stapel in neuen Durchgängen wieder, bis jede einmal richtig war (`stapel.js`); danach „Nächste 10“ oder „Abfrage beenden“; Ende: „Beim ersten Versuch richtig: x von 10“.
+- **„Geschafft“** = einmal in einer Runde richtig. Es gibt **kein Vergessen, keine Zeit, keine Wiederholung nach Tagen**. Gespeichert wird nur die Menge der Schlüssel (`data/users/<id>/quiz` in der Artifact-Datenbank).
+- Zähler heute: „0 von 240“ (nur Knochen), „0 von 367“ (mit Muskeln), „0 von 439“ (mit Bändern).
+
+### A.4 Daten für Antwort-Chips (echte Ablenker, Zahlen)
+
+| Chip-Art | Pool aus den Daten | Abdeckung | Lücken |
+|---|---|---|---|
+| **Name eines Muskels** | gleiche **Gruppe** (20 Gruppen, 2–12 Muskeln) | 94 von 127 Muskeln haben ≥ 5 Gruppenmitglieder als Ablenker | 33 haben < 5, davon **19 < 3** (z. B. Atemmuskeln 3, Fußrücken 2) → Region oder Nachbargruppe ergänzen |
+| **Name eines Knochenpunkts** | gleiche **Region** (Becken 29, Femur 22, Fuß 20, Schultergürtel 15, Oberarm 15, Unterschenkel 14 …) | Median 19 Ablenker | 9 Punkte < 5 (Wirbelsäule 4, Hand 2, Brustkorb 2, Knie 1) |
+| **Name eines Knochens** | gleiche Region (Fuß 27, Hand 27, Wirbelsäule 24, Brustkorb 15) | Median 26 | **12 < 5**, einzelne Regionen mit 1 Knochen (Femur, Knie, Oberarm) → Nachbarregion |
+| **Name eines Bandes** | gleiche Region/Gelenk | Median 6 | **20 < 5**, 10 < 3 |
+| **Innervation** | 34 Nerven; **Plexus** als Gruppe: P. brachialis 13, P. sacralis 12, Rumpf 6, P. lumbalis 5, P. cervicalis 1 | 124 von 127 Muskeln haben eine Nerv-Verknüpfung | 3 Muskeln ohne Verknüpfung; Plexus cervicalis hat nur 1 Nerv → Ablenker aus Nachbarplexus |
+| **Ursprung/Ansatz (Text)** | distinkte Texte: 118 Ursprünge, 110 Ansätze bei 127 Muskeln | Texte sind lang („Facies glutea zwischen Linea glutea posterior und anterior“) | 6 von 20 Gruppen haben < 4 verschiedene Texte; besser über **Knochenpunkte** als Chips (132 Punkte) |
+| **Welche Muskeln setzen am Punkt an?** (Mehrfach) | 66 Punkte mit `abfrage`; richtige Muskeln je Punkt 1–7 (Median 2); Muskel-Pool je Region: Becken 28, Oberarm 23, Unterschenkel 19, Schultergürtel 19, Fuß 16, Unterarm 11, Femur 9, Hand 3, Wirbelsäule 1 | 66 von 132 Punkten | Wirbelsäule/Hand zu klein; 66 Punkte ohne Liste |
+| **Umgekehrt: Punkte eines Muskels** | 91 von 127 Muskeln haben ≥ 1 Verknüpfung (aus `abfrage` umgedreht) | 72 % | 36 Muskeln ohne Verknüpfung |
+
+**Fazit:** Für **Name** und **Innervation** reichen die Daten fast überall. Es fehlen **sinnvolle Ablenker bei kleinen Gruppen** und eine **geprüfte Ähnlichkeitsliste** („leicht zu verwechseln“). Die Qualität der Ablenker lässt sich **nur mit dir** (Anatomie) beurteilen, nicht aus den Daten.
+
+### A.5 Wo Nutzer abbrechen würden
+
+1. **Handy quer:** Frage unbenutzbar (28 px).
+2. **Tastatur sofort offen**, Modell weg, bei Muskelfragen vier Felder, zwei verdeckt (4.2).
+3. **Muskelfrage = 4 Felder + 2 Selbstbewertungen + Weiter** (≈ 9 Tipps), Auflösung gut 3 Kartenhöhen lang.
+4. **Latein tippen** mit Handytastatur; Tippfehler-Grenze 1–2 Zeichen ist streng bei langen Namen.
+5. **Zahl „0 von 367/439“** ohne Kapitel; kein sichtbarer Fortschritt pro Tag.
+6. **„Fortschritt zurücksetzen“** direkt neben „Abfrage beenden“, ohne Rückgängig.
+7. Nach „geschafft“ kommt die Frage **nie wieder** (keine Festigung), danach nur „Von vorn“ mit Rückfrage.
+
+---
+
+## Anhang B: Inhalte
+
+### B.1 Mengen (Einträge in `strukturen.json`; Schlüssel = links/rechts zusammen)
+
+| Typ | Einträge | Schlüssel | Besonderheiten |
+|---|---:|---:|---|
+| Knochen | 181 | 105 | `Gelenke` bei 169 (Gelenkpartner), Region: Fuß 27, Hand 27, Wirbelsäule 24, Brustkorb 15, Rest je ≤ 3 |
+| Teil des Hüftbeins | 6 | 3 | |
+| Knochenpunkt | 260 | 132 | U/A-Texte bei 116/84 Einträgen, `abfrage` bei 66 Schlüsseln, „Tastbar“ nur bei 9 |
+| Muskel | 253 | 127 | 20 Gruppen (14 Regionen); U, A, I bei 249/253; 2 ohne Gruppe |
+| Band | 137 | 72 | Funktion bei 24 Schlüsseln |
+| Knorpel | 114 | 57 | erzeugt, „vereinfacht dargestellt“ |
+| Nerv | 74 | 37 | 34 Nerven + 3 Plexus; 1 konstruiert (N. gluteus inferior); Ausfall 11, Engstelle 4 |
+| Organ | 31 | 27 | 5 Systeme; **nicht aus dem Skript** (`im_skript: false`) |
+| **Summe** | **1056** | **560** | 165 Gelenke, 76 Quellen |
+
+### B.2 Funktion und Klinik je Karte
+
+| Feld | Vorhanden | Fehlt |
+|---|---|---|
+| **Funktion Muskel** | **86 von 127 (68 %)**: Schultergürtel, Schultergelenk, Oberarm, Unterarm, Hand, Bauch, Rücken, Atmung, kurze Fußmuskeln = **100 %** | **Hüft- und Gesäßmuskeln 0/11, Adduktoren 0/6, Kniegelenkmuskeln 0/10, Sprunggelenkmuskeln 0/12, 2 ohne Gruppe** = 41 Muskeln, alle **am Bein** |
+| Funktion Band | 24 von 72 (33 %) | 48 |
+| Funktion Knochen | 3 von 181 | fast alle (Knochen haben „Gelenke“ und freien Text) |
+| Funktion Organ | 31 von 31 | – |
+| **Klinischer Hinweis Muskel** | **5 von 127** (Feld `hinweis`) | 122 |
+| Nerv: Ausfall | 11 von 37 | 26 |
+| Nerv: Engstelle | 4 von 37 | 33 |
+| Nerv: Klinik/Ursachen/Gefährdung | 6 von 37 | 31 |
+| Knochen mit klinischem Stichwort (Fraktur, Nekrose, Luxation, Coxa …) | 17 von 105 | 88 |
+| Knochenpunkt „Tastbar“ | 9 von 132 | 123 |
+
+Die Beinmuskeln sind der **Schwerpunkt der Prüfung** (Skript „Untere Extremität“) und haben die schlechteste Kartenqualität.
+
+### B.3 Daten für P4 (Klinik, Bewegung)
+
+- **Bewegungen** (Abschnitt 4 der Zusammenfassung): Tabellen mit Anfangsstellung, **Normwert in Grad** und Hauptmuskeln für Hüfte, Knie, OSG, USG und Zehen; **nicht** für Schulter, Ellenbogen, Wirbelsäule. Gelenke in den Daten: 165, aber ohne Achse oder Winkel (`gelenke[].seiten`, `quellen` nur).
+- **Nerven:** Ausfall (11), Engstelle (4), Versorgungsgebiet (`gebiet`, `gebiet_schwach`) vorhanden; **keine Koordinaten** für Engstellen im Modell.
+- **Fallbeispiele:** keine Daten.
+
+### B.4 Lücken
+
+- **Schädel:** nicht im Modell, nicht in `zusammenfassung.md` (nur Erwähnungen von Halswirbeln und Kopfgelenken).
+- **Halsmuskeln:** nicht im Modell; Muskeln des Halses fehlen in den 20 Gruppen.
+- **Gefäße:** Abschnitt 5 der Zusammenfassung hat Arterien und Venen des Beins **als Text** (A. femoralis bis A. dorsalis pedis, Venen, Durchtrittsstellen), **kein Modell, keine Strukturen**. Das Skript „Leitungsbahnen & Topographie der unteren Extremität“ liegt laut Abschnitt 6 **nicht** vor.
+- **Offene Punkte der Zusammenfassung:** Abschnitt 6 „Offene Punkte und Quellen“ (u. a. Skript Leitungsbahnen, Fragen für den Unterricht).
+
+### B.5 Quellenlage
+
+- **76 Quellen:** DocCheck Flexikon **60**, Wikipedia **15**, die eigene Zusammenfassung **1**. **Jeder** der 1056 Einträge nennt `zusammenfassung`; **421** haben zusätzlich eine Quelle (DocCheck/Wikipedia).
+- **38 Einträge nicht aus dem Skript** (`im_skript: false`): alle 31 Organe und 7 Knochen. Texte dort aus DocCheck/Wikipedia.
+- **323 Einträge mit Hinweis** (Vereinfachungen, Varianten, widersprüchliche Quellen), z. B. Segmente „Skript: L5–S3, viele Lehrbücher: L4–S4“.
+- **Prüfung:** `pipeline/inhalte.py` meldet jede Kartenzeile, die weder in der Zusammenfassung steht noch durch eine eingetragene Quelle gedeckt ist (`tests/test_inhalte.py`, 27 Tests).
+- **Risiko:** Die Zusammenfassung ist ein **Claude-Dokument** (`claude.ai/artifact/FzneziHvJkvcM6ifkBKuCo`), nicht das Originalskript; sie stützt sich an vielen Stellen auf DocCheck/Wikipedia. Für Fachprüfung (Anatomie-Ausbilder) ist sie **Sekundärquelle**.
