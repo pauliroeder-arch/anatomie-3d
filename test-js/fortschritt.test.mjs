@@ -200,3 +200,83 @@ test("Sichtbar werden: Stand neu laden und melden", async () => {
   assert.equal(gemeldet, 1);
   assert.equal(e.z.maximal <= 1, true);
 });
+
+// ---- Wiederholungsplan (Leitner) mit fester Uhr ----
+
+const TAG = 24 * 3600 * 1000;
+const START = new Date(2026, 11, 14, 12, 0).getTime();
+
+test("bewerte: Fach, Fälligkeit nach festem Tag, faellige/neue", () => {
+  let jetzt = START;
+  const f = erstelleFortschritt({ uhr: () => jetzt });
+  assert.equal(f.karte("a"), null);
+  assert.deepEqual(f.neue(["a", "b"]), ["a", "b"]);
+  f.bewerte("a", "gut");
+  assert.equal(f.karte("a").fach, 2);
+  assert.deepEqual(f.faellige(["a", "b"]), [], "Fach 2: erst morgen fällig");
+  assert.deepEqual(f.neue(["a", "b"]), ["b"], "bewertete sind nicht mehr neu");
+  jetzt = START + TAG;
+  assert.deepEqual(f.faellige(["a", "b"]), ["a"], "am nächsten Tag fällig");
+  f.bewerte("a", "leicht"); // Fach 2 + 2 = 4, 7 Tage
+  assert.equal(f.karte("a").fach, 4);
+  jetzt = START + 7 * TAG;
+  assert.deepEqual(f.faellige(["a"]), [], "6 Tage später noch nicht");
+  jetzt = START + 8 * TAG;
+  assert.deepEqual(f.faellige(["a"]), ["a"]);
+});
+
+test("bewerte: Nochmal liegt in Fach 1 und ist sofort wieder fällig", () => {
+  const f = erstelleFortschritt({ uhr: () => START });
+  f.bewerte("a", "leicht");
+  f.bewerte("a", "nochmal");
+  assert.equal(f.karte("a").fach, 1);
+  assert.deepEqual(f.faellige(["a"]), ["a"]);
+});
+
+test("bewerte: dieselbe Ausgangskarte rückt das Fach nur einmal vor", () => {
+  const f = erstelleFortschritt({ uhr: () => START });
+  const ausgang = f.karte("a");
+  f.bewerte("a", "gut", { ausgang });
+  f.bewerte("a", "leicht", { ausgang });
+  f.bewerte("a", "gut", { ausgang });
+  assert.equal(f.karte("a").fach, 2);
+});
+
+test("Karten werden gespeichert und beim nächsten Start geladen; vergiss löscht sie", async () => {
+  const { claude, protokoll, daten } = ersatz();
+  const f = erstelleFortschritt({ claude, uhr: () => START });
+  await f.bereit;
+  f.bewerte("a", "gut");
+  f.merke("a");
+  await warte(10);
+  const gespeichert = protokoll.at(-1);
+  assert.equal(gespeichert.version, 1);
+  assert.deepEqual(gespeichert.geschafft, ["a"]);
+  assert.equal(gespeichert.karten.a.fach, 2);
+  assert.equal(gespeichert.karten.a.z, START);
+  const neu = erstelleFortschritt({ claude, uhr: () => START + TAG });
+  await neu.bereit;
+  assert.deepEqual(neu.karte("a").fach, 2);
+  assert.deepEqual(neu.faellige(["a"]), ["a"]);
+  neu.vergiss(["a"]);
+  await warte(10);
+  assert.equal(neu.karte("a"), null);
+  assert.equal(protokoll.at(-1).karten, undefined);
+  assert.ok(daten.size === 1);
+});
+
+test("Zusammenführen: die jüngere Bewertung einer Karte gewinnt, ungültige Karten fallen weg", async () => {
+  const { claude } = ersatz({
+    gespeichert: {
+      version: 1,
+      geschafft: [],
+      karten: { a: { fach: 3, faellig: 99999, z: START + 5 }, b: { fach: 9, faellig: 1, z: 1 }, c: { fach: 2 }, d: "x" },
+    },
+  });
+  const f = erstelleFortschritt({ claude, uhr: () => START });
+  await f.bereit;
+  assert.equal(f.karte("a").fach, 3);
+  assert.equal(f.karte("b"), null, "Fach außerhalb 1–5");
+  assert.equal(f.karte("c"), null);
+  assert.equal(f.karte("d"), null);
+});

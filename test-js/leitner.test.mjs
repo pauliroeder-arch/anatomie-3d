@@ -12,3 +12,47 @@ test("vorgabe: falsch → Nochmal, richtig → Gut, offen → keine", () => {
   assert.equal(vorgabe(true), "gut");
   assert.equal(vorgabe(null), null);
 });
+
+import { INTERVALLE, bewerteKarte, istFaellig, neuesFach, tagVon } from "../app/js/leitner.js";
+
+test("Intervalle: Fach 1–5 warten 0/1/3/7/16 Tage", () => {
+  assert.deepEqual(INTERVALLE, [0, 1, 3, 7, 16]);
+});
+
+test("neuesFach: Nochmal → 1, Schwer gleich, Gut +1, Leicht +2, nie über 5", () => {
+  assert.equal(neuesFach(4, "nochmal"), 1);
+  assert.equal(neuesFach(3, "schwer"), 3);
+  assert.equal(neuesFach(3, "gut"), 4);
+  assert.equal(neuesFach(3, "leicht"), 5);
+  assert.equal(neuesFach(5, "gut"), 5);
+  assert.equal(neuesFach(5, "leicht"), 5);
+  assert.throws(() => neuesFach(2, "egal"));
+});
+
+test("neuesFach: eine neue Karte startet in Fach 1", () => {
+  assert.equal(neuesFach(undefined, "schwer"), 1);
+  assert.equal(neuesFach(null, "gut"), 2);
+  assert.equal(neuesFach(undefined, "leicht"), 3);
+});
+
+test("bewerteKarte: fällig am Tag + Intervall des neuen Fachs", () => {
+  assert.deepEqual(bewerteKarte(null, "gut", 100), { fach: 2, faellig: 101 });
+  assert.deepEqual(bewerteKarte({ fach: 2, faellig: 101 }, "leicht", 101), { fach: 4, faellig: 108 });
+  assert.deepEqual(bewerteKarte({ fach: 4, faellig: 108 }, "leicht", 108), { fach: 5, faellig: 124 });
+  assert.deepEqual(bewerteKarte({ fach: 4, faellig: 108 }, "nochmal", 108), { fach: 1, faellig: 108 });
+});
+
+test("istFaellig: ab dem Tag, nicht davor, ohne Karte nie", () => {
+  assert.equal(istFaellig({ fach: 3, faellig: 50 }, 49), false);
+  assert.equal(istFaellig({ fach: 3, faellig: 50 }, 50), true);
+  assert.equal(istFaellig({ fach: 3, faellig: 50 }, 51), true);
+  assert.equal(istFaellig(null, 50), false);
+});
+
+test("tagVon: gleicher Kalendertag, nächster Tag +1", () => {
+  const morgens = new Date(2026, 11, 14, 0, 5).getTime();
+  const abends = new Date(2026, 11, 14, 23, 55).getTime();
+  const naechster = new Date(2026, 11, 15, 0, 1).getTime();
+  assert.equal(tagVon(morgens), tagVon(abends));
+  assert.equal(tagVon(naechster), tagVon(abends) + 1);
+});

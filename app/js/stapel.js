@@ -16,6 +16,12 @@ export function neuerStapel(offen, zufall, groesse = 10) {
   return { reihe, pos: 0, falsch: [], durchgang: 1, anzahl: reihe.length, ersterVersuchRichtig: 0 };
 }
 
+/** Stapel aus den ersten `groesse`: zuerst die Fälligen, dann die Neuen, jede Gruppe für sich gemischt. */
+export function neuerStapelGeordnet(faellig, neue, zufall, groesse = 10) {
+  const reihe = [...mische(faellig, zufall), ...mische(neue, zufall)].slice(0, groesse);
+  return { reihe, pos: 0, falsch: [], durchgang: 1, anzahl: reihe.length, ersterVersuchRichtig: 0 };
+}
+
 /** Schlüssel der aktuellen Frage; null, wenn der Stapel geschafft ist. */
 export function aktuelle(stapel) {
   return stapel.reihe[stapel.pos] ?? null;

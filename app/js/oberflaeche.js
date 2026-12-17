@@ -321,8 +321,8 @@ export function baueOberflaeche(dokument) {
       suchfeld.leere();
     },
     /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)
-     *  und der Hinweis (leer = verborgen). Alles nur per textContent. */
-    zeigeQuizStand({ text, runde = false, hinweis = "" }) {
+     *  und der Hinweis (leer = verborgen); `faellig` > 0 zeigt die Pille „Heute fällig: N“. Alles nur per textContent. */
+    zeigeQuizStand({ text, runde = false, hinweis = "", faellig = 0 }) {
       // Eine Aussage je Zeile: Anweisung, darunter der Stand mit Balken; der Text bleibt als Ganzes lesbar.
       const stand = element("quiz-stand");
       const [anweisung, ...rest] = text.split(" · ");
@@ -344,6 +344,9 @@ export function baueOberflaeche(dokument) {
       const balken = element("quiz-balken");
       balken.hidden = !gesamt;
       if (gesamt) balken.style.setProperty("--anteil", String(Math.min(1, Number(geschafft) / Number(gesamt))));
+      const pille = element("quiz-faellig");
+      pille.hidden = !(faellig > 0);
+      pille.textContent = `Heute fällig: ${faellig}`;
       element("quiz-start").hidden = runde;
       element("quiz-ende").hidden = !runde;
       element("quiz-hinweis").textContent = hinweis;

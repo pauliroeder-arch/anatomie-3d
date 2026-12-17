@@ -7,6 +7,7 @@ import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
 import { schluessel } from "../app/js/pruefen.js";
 import { vorrat } from "../app/js/quiz.js";
+import { tagVon } from "../app/js/leitner.js";
 
 let browser;
 let server;
@@ -351,9 +352,10 @@ const N = KNOCHEN_SCHLUESSEL.length;
 
 /** Ersatz-`window.claude` wie in test-js/fortschritt.test.mjs: ein Dokument im Speicher, Schreibvorgänge in
  *  `window.__schreibvorgaenge`. */
-function mitSpeicher(seite, start = []) {
-  return seite.addInitScript((start) => {
-    let dokument = start.length ? { version: 1, geschafft: start } : undefined;
+function mitSpeicher(seite, start = [], { karten, jetzt } = {}) {
+  return seite.addInitScript(({ start, karten, jetzt }) => {
+    if (jetzt) Date.now = () => jetzt; // feste Uhr für den Wiederholungsplan
+    let dokument = start.length || karten ? { version: 1, geschafft: start, ...(karten ? { karten } : {}) } : undefined;
     window.__schreibvorgaenge = [];
     const db = {
       doc: () => ({
@@ -365,7 +367,7 @@ function mitSpeicher(seite, start = []) {
       }),
     };
     window.claude = { use: async (name) => (name === "db" ? db : name === "user" ? { id: async () => "u1" } : null) };
-  }, start);
+  }, { start, karten, jetzt });
 }
 
 /** Nur die Typen aus `typen`; Teile und Listen weg, damit jede Knochenfrage nur „Name“ hat. `knochenMax` begrenzt
@@ -378,11 +380,11 @@ const mitTypen = (typen, knochenMax = Infinity) => async (route) => {
     .map((s) => ({ ...s, listen: [] }));
   await route.fulfill({ json: daten });
 };
-const oeffneRunde = (t, { start, speicher = true, typen = ["knochen"], knochenMax, ...optionen } = {}) =>
+const oeffneRunde = (t, { start, karten, jetzt, speicher = true, typen = ["knochen"], knochenMax, ...optionen } = {}) =>
   oeffne(t, {
     ...optionen,
     vorher: async (seite) => {
-      if (speicher) await mitSpeicher(seite, start);
+      if (speicher) await mitSpeicher(seite, start, { karten, jetzt });
       await seite.route("**/data/strukturen.json", mitTypen(typen, knochenMax));
     },
   });
@@ -436,8 +438,9 @@ test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000
   assert.equal(await stand(seite), `Stapel geschafft · 10 von ${N} geschafft`);
   await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 10);
   assert.equal((await geschafft(seite)).length, 10);
-  // Nie zweimal gleichzeitig geschrieben und nur bei echter Änderung: höchstens ein Schreibvorgang je geschaffte Struktur.
-  assert.ok((await seite.evaluate(() => window.__schreibvorgaenge.length)) <= 10);
+  // Nie zweimal gleichzeitig geschrieben und nur bei echter Änderung: höchstens ein Schreibvorgang je beantworteter
+  // Frage (Bewertung und „geschafft“ gehen in einem Schreiben mit): 10 Fragen + 1 Wiederholung.
+  assert.ok((await seite.evaluate(() => window.__schreibvorgaenge.length)) <= 11);
   sauber(geoeffnet);
 });
 
@@ -487,6 +490,46 @@ test("Selbstbewertung: Vorgabe, Wahl, „Nochmal“ lässt eine richtige Frage w
   await seite.getByRole("button", { name: "Weiter" }).click();
   await warteFrage(seite);
   assert.match(await stand(seite), /^Wiederholung: noch 1 /);
+  sauber(geoeffnet);
+});
+
+test("Heute fällig: Pille in der Leiste, Fällige zuerst, danach Neue; Fach und Fälligkeit werden gespeichert", { timeout: 120_000 }, async (t) => {
+  const FEST = new Date(2026, 11, 14, 12, 0).getTime();
+  const heute = tagVon(FEST);
+  // 5 Schlüssel: Os coxae, Os sacrum, Os coccygis, Vertebra thoracica XII, Vertebra lumbalis I
+  const karten = {
+    "knochen:Os coxae": { fach: 2, faellig: heute, z: FEST - 86_400_000 }, // fällig
+    "knochen:Os sacrum": { fach: 3, faellig: heute + 3, z: FEST }, // noch nicht
+    "knochen:Os coccygis": { fach: 1, faellig: heute, z: FEST - 86_400_000 }, // fällig (Fach 1)
+  };
+  const geoeffnet = await oeffneRunde(t, { knochenMax: 6, karten, jetzt: FEST });
+  const { seite } = geoeffnet;
+  await quizAn(seite);
+  await seite.locator("#quiz-faellig").waitFor({ state: "visible" });
+  assert.equal(await seite.locator("#quiz-faellig").innerText(), "Heute fällig: 2");
+  await seite.locator("#quiz-start").click();
+  await warteFrage(seite);
+  assert.equal(await seite.locator("#quiz-faellig").isHidden(), true, "in der Runde keine Pille");
+  assert.match(await stand(seite), /^Frage 1 von 4 /, "2 Fällige + 2 Neue; Os sacrum ist weder fällig noch neu");
+  const gefragt = [];
+  for (let i = 0; i < 4; i++) {
+    await warteFrage(seite);
+    gefragt.push(schluessel(NACH_ID.get(await antworte(seite))));
+  }
+  assert.deepEqual(new Set(gefragt.slice(0, 2)), new Set(["knochen:Os coxae", "knochen:Os coccygis"]), "Fällige zuerst");
+  assert.ok(!gefragt.includes("knochen:Os sacrum"));
+  await seite.locator("#karte").getByText("Beim ersten Versuch richtig: 4 von 4").waitFor();
+  await seite.waitForFunction(() => Object.keys(window.__schreibvorgaenge.at(-1)?.karten ?? {}).length === 5);
+  const gespeichert = await seite.evaluate(() => window.__schreibvorgaenge.at(-1).karten);
+  // „Gut“ (Vorgabe bei richtig): Fach +1; Neue starten in Fach 2
+  assert.deepEqual({ ...gespeichert["knochen:Os coxae"], z: 0 }, { fach: 3, faellig: heute + 3, z: 0 });
+  assert.deepEqual({ ...gespeichert["knochen:Os coccygis"], z: 0 }, { fach: 2, faellig: heute + 1, z: 0 });
+  assert.deepEqual(gespeichert["knochen:Os sacrum"], karten["knochen:Os sacrum"], "unberührt");
+  assert.equal(gespeichert["knochen:Vertebra lumbalis I"].fach, 2);
+  assert.equal(gespeichert["knochen:Vertebra lumbalis I"].faellig, heute + 1);
+  // Zurück ins freie Üben: nichts mehr fällig, die Pille ist weg
+  await seite.locator("#quiz-ende").click();
+  assert.equal(await seite.locator("#quiz-faellig").isHidden(), true);
   sauber(geoeffnet);
 });
 
