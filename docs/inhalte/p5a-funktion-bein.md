@@ -114,3 +114,44 @@ Quellen:
 - Tibialis posterior: [DC](https://flexikon.doccheck.com/de/Musculus_tibialis_posterior), [WP](https://de.wikipedia.org/wiki/Musculus_tibialis_posterior)
 - Flexor digitorum longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_longus)
 - Flexor hallucis longus: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_hallucis_longus), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_hallucis_longus)
+
+## Kurze Fußmuskeln
+
+In Abschnitt 3 steht für diese Gruppe schon eine Spalte „Funktion“ (aus Kenhub + DocCheck). Die Tabelle hier ist der **Abgleich mit DC und WP**: Wo DC/WP dasselbe sagen, kann die vorhandene Funktion bleiben, Abweichungen und Ergänzungen stehen in der Zelle.
+
+| Muskel | Funktion |
+| --- | --- |
+| **Fußrücken** |  |
+| Extensor digitorum brevis | Extension (Dorsalextension) der Zehen II–IV (DC, WP) |
+| Extensor hallucis brevis | Extension (Dorsalextension) der Großzehe (DC) |
+| **Großzehenloge** |  |
+| Abductor hallucis | Abduktion der Großzehe, unterstützt die Flexion im Grundgelenk, verspannt das Längsgewölbe (DC, WP) |
+| Flexor hallucis brevis | Flexion der Großzehe im Grundgelenk; hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP) |
+| Adductor hallucis | Adduktion der Großzehe im Grundgelenk, unterstützt die Querverspannung des Fußgewölbes (DC, WP) |
+| **Mittelloge** |  |
+| Flexor digitorum brevis | Flexion der Zehen II–V in Grund- und Mittelgelenken, verspannt das Längsgewölbe (DC, WP) |
+| Quadratus plantae | Flexion der Zehen, verstärkt die Wirkung des Flexor digitorum longus (DC); ändert die Zugrichtung der FDL-Sehne (WP). Klinik DC: Hypertrophie oder Entzündung kann eine Baxter-Neuropathie auslösen |
+| Lumbricales I–IV | DC: Flexion + Adduktion der Zehen in den Grundgelenken. WP: Beugung der Zehengrundgelenke. **Abweichung:** Abschnitt 3 nennt zusätzlich Extension in den Zehengelenken, das steht in DC/WP-Fußtexten nicht |
+| Interossei plantares I–III | Adduktion der Zehen in den Grundgelenken, Flexion der Grundphalanx, Extension der Mittel- und Endphalangen (DC) |
+| Interossei dorsales I–IV | Abduktion der Zehen in den Grundgelenken, unterstützen Flexion in den Grundgelenken und Extension der Mittel- und Endphalangen (DC) |
+| **Kleinzehenloge** |  |
+| Abductor digiti minimi | Abduktion + Flexion der Kleinzehe, verspannt das Längsgewölbe (DC) |
+| Flexor digiti minimi brevis | Flexion der Kleinzehe im Grundgelenk (DC); DC nennt zusätzlich Abduktion (Abschnitt 3: nur Flexion) |
+| Opponens digiti minimi | DC: Angaben in der Literatur uneinheitlich. Leichte Rotation/Opposition des Os metatarsale V, stützt die Zuggurtung des Fußgewölbes. Abduktion + Flexion des kleinen Zehs wird auch genannt, schließt sich laut DC aber durch den Ansatz eigentlich aus |
+
+**Hinweis:** Für mehrere Kleinzehen- und Interossei-Muskeln lag keine abrufbare WP-Seite vor, hier gilt nur DC.
+
+Quellen:
+- Extensor digitorum brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_digitorum_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_extensor_digitorum_brevis)
+- Extensor hallucis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_extensor_hallucis_brevis)
+- Abductor hallucis: [DC](https://flexikon.doccheck.com/de/Musculus_abductor_hallucis), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_hallucis)
+- Flexor hallucis brevis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_hallucis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_hallucis_brevis)
+- Adductor hallucis: [DC](https://flexikon.doccheck.com/de/Musculus_adductor_hallucis), [WP](https://de.wikipedia.org/wiki/Musculus_adductor_hallucis)
+- Flexor digitorum brevis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_brevis)
+- Quadratus plantae: [DC](https://flexikon.doccheck.com/de/Musculus_quadratus_plantae), [WP](https://de.wikipedia.org/wiki/Musculus_quadratus_plantae)
+- Lumbricales: [DC](https://flexikon.doccheck.com/de/Musculi_lumbricales_pedis), [WP](https://de.wikipedia.org/wiki/Musculi_lumbricales_pedis)
+- Interossei plantares: [DC](https://flexikon.doccheck.com/de/Musculi_interossei_plantares)
+- Interossei dorsales: [DC](https://flexikon.doccheck.com/de/Musculi_interossei_dorsales_pedis)
+- Abductor digiti minimi: [DC](https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi_pedis)
+- Flexor digiti minimi brevis: [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis_pedis)
+- Opponens digiti minimi: [DC](https://flexikon.doccheck.com/de/Musculus_opponens_digiti_minimi_pedis)
