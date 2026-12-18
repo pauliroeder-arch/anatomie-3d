@@ -86,6 +86,31 @@ test("Notbremse: flotte Bilder lassen die Obergrenze bei 2", async (t) => {
   assert.equal(await seite.evaluate(() => localStorage.getItem("atlas-pixel-obergrenze")), null);
 });
 
+/** Knochenmaterial: Relief (COLOR_0 im Netz) und Mikrostruktur-Schalter. */
+const knochenMaterial = (seite) =>
+  seite.evaluate(() => {
+    const netz = window.__atlas.viewer.objekte.get("femur-r");
+    return { farben: netz.geometry.hasAttribute("color"), vertexColors: netz.material.vertexColors, mikro: netz.material.userData.uniforms.uMikro.value };
+  });
+
+test("Knochen tragen das gebackene Relief; die Mikrostruktur ist an", async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  assert.deepEqual(await knochenMaterial(seite), { farben: true, vertexColors: true, mikro: 1 });
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Notbremse: schaltet die Mikrostruktur der Knochen ab, das Relief bleibt", async (t) => {
+  const { seite } = await oeffne(t, { bildzeit: 60 });
+  await ziehe(seite, { schritte: 10 });
+  await wartePixel(seite, 1.5);
+  assert.deepEqual(await knochenMaterial(seite), { farben: true, vertexColors: true, mikro: 0 });
+});
+
+test("Gemerkte Notbremse: Knochen starten ohne Mikrostruktur", async (t) => {
+  const { seite } = await oeffne(t, { vorher: (s) => s.addInitScript(() => localStorage.setItem("atlas-pixel-obergrenze", "1.5")) });
+  assert.deepEqual(await knochenMaterial(seite), { farben: true, vertexColors: true, mikro: 0 });
+});
+
 test("Gemerkte Obergrenze gilt beim nächsten Start; nie unter 1 in Bewegung", async (t) => {
   const { seite } = await oeffne(t, { vorher: (s) => s.addInitScript(() => localStorage.setItem("atlas-pixel-obergrenze", "1.5")) });
   await pause(seite, 500);

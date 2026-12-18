@@ -33,6 +33,7 @@ from pipeline.geometrie import (  # noqa: E402
     stufen_fuer,
 )
 from pipeline.inhalte import Punkt, Teil, lade_inhalte  # noqa: E402
+from pipeline.relief import relief  # noqa: E402
 from pipeline.zanatomy import merkmal_anker, weltgeometrie  # noqa: E402
 from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
@@ -42,13 +43,15 @@ def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
 
     Teil: (ID, Punkte, Dreiecke[, Sehnenanteil[, Normalen nach Fläche]]). Der Sehnenanteil (0 bis 1 je Punkt) wird
     die Punktfarbe COLOR_0: grau, Rot = Anteil. Die App liest daraus nur den Anteil und wählt die Farben selbst
-    (`app/js/viewer.js`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
+    (`app/js/viewer.js`). Bei Knochen sind es (n, 3) Werte: AO, Grat, Mulde (`pipeline/relief.py`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
     szene = trimesh.Scene()
     for kennung, punkte, dreiecke, *rest in teile:
         farben = None
         if rest:
-            grau = np.round(np.clip(rest[0], 0, 1) * 255)
-            farben = np.c_[grau, grau, grau, np.full(len(grau), 255)].astype(np.uint8)
+            werte = np.round(np.clip(rest[0], 0, 1) * 255)
+            if werte.ndim == 1:  # Sehnenanteil: grau
+                werte = np.c_[werte, werte, werte]
+            farben = np.c_[werte, np.full(len(werte), 255)].astype(np.uint8)  # sonst (n, 3): drei Kanäle, siehe relief.py
         normalen = punktnormalen(punkte, dreiecke, nach_flaeche=rest[1] if len(rest) > 1 else None)
         netz = trimesh.Trimesh(
             vertices=punkte, faces=dreiecke, vertex_normals=normalen,
@@ -207,7 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     aus = Path(args.aus)
-    schreibe_glb(teile, aus / "knochen.glb")
+    # Relief (AO, Grat, Mulde) je Ecke auf dem vollen Netz; gltfpack behält die Werte der übrigen Punkte
+    schreibe_glb([(k, p, d, relief(p, d, punktnormalen(p, d))) for k, p, d in teile], aus / "knochen.glb")
     summe = sum(b["dreiecke"] for b in bericht.values())
     (aus / "knochen_bericht.json").write_text(
         json.dumps({"summe_dreiecke": summe, "knochen": bericht}, ensure_ascii=False, indent=1) + "\n",
