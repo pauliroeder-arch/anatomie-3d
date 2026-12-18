@@ -9,7 +9,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | Recherche Bewegungen | session_01N3Bf6QC7Acm1ZXNzQqVs9f | claude/recherche-bewegungen | docs/inhalte/bewegungen.md | **gemergt 18.12. 01:50** (64 Bewegungen) |
 | P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js, info.js, willkommen.js, meldungen.js, fortschritt.js | **gemergt 02:57** (npm test 161) + Folge je Nutzer-ID + Flacker-Fix gemergt 03:09 (npm test 252) – **abgeschlossen** |
 | P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | **gemergt inkl. Folge 07:45** (npm test 266) – abgeschlossen |
-| P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js | gemergt; **Folge 13:38**: Überlappung Engstellen-Karte am iPhone SE (Audit) |
+| P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js | gemergt inkl. SE-Fix 13:51 – abgeschlossen |
 | P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute.js, heuteblatt.js, fortschritt.js, leitner.js, quizsteuerung.js | **abgeschlossen** (inkl. Chip-Zeile-Fix 08:27; e2e beim Kind 246/247, Rest = Feinschliff-Test 7 „Weggenommenes…“ Doppeltipp-Timeout unter Last, einzeln grün → QA/Flaky-Liste) |
 | Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
 | QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **gemergt 13:02** (`docs/bestandsaufnahme/2026-12-17-qa-audit.md`, 8 Aufträge) – abgeschlossen |
@@ -61,6 +61,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 18.12. 08:28: **Release mit Schädel/Hals**: Artifact → `1797578834-7ab6`; lernatlas main → `ea6024e`, Pages-Lauf success.
 
 - 18.12. 13:02: Audit-Auftrag 2 (B4/B5 Quiz-Layout) an P1b gegeben. Offen aus Audit: **Auftrag 5 Renderlast** (951 Draw-Calls, 2,1 Mio. Dreiecke – nach P1b/Relief-Merge; vorher FPS-Anzeige für Messung am echten iPhone), **Auftrag 6 Web offline/mitliefern** (P7).
+
+- Wackelig (noch offen): e2e `tempo` „Notbremse“ und `engstellen` „Gesten-Hilfe nicht dahinter“ nur unter Last rot → beim nächsten Test-Auftrag entwackeln.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
