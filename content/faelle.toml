@@ -170,3 +170,231 @@ loesung = ["infraspinatus-r", "teres-minor-r"]
 modus = "alle"
 erklaerung = "Das Außenrotations-Lag-Zeichen prüft Infraspinatus und Teres minor; der Innenrotations-Lag prüft dagegen den Subscapularis. Die Ruptur der Rotatorenmanschette verläuft meist chronisch-degenerativ."
 quellen = ["zusammenfassung 8b Rotatorenmanschettenruptur", "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"]
+
+# ---------------------------------------------------------------- untere Extremität
+
+[[fall]]
+id = "ue-01-haengender-fuss"
+titel = "Hängender Fuß nach dem Gips"
+region = "untere Extremität"
+schwierigkeit = 1
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einem zu engen Gips bis unter das Knie kann ein Mann den Fuß nicht mehr heben und setzt beim Gehen mit der Fußspitze auf; Hüfte und Knie werden stark gebeugt (Steppergang). Gefühllos sind die Außenseite des Unterschenkels und der Fußrücken, am Köpfchen des Wadenbeins besteht Druckschmerz."
+loesung = ["n-fibularis-communis-r"]
+modus = "eine"
+erklaerung = "Fallfuß/Steppergang: Der Nerv windet sich um das Collum fibulae und ist dort druckgefährdet (Gips, Überschlagen der Beine, Lagerung). Sensibilitätsstörung am lateralen Unterschenkel und Fußrücken, Druckschmerz und Tinel-Zeichen am Fibulaköpfchen."
+quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "zusammenfassung 5 Nerven (N. fibularis communis)", "https://flexikon.doccheck.com/de/Steppergang", "https://flexikon.doccheck.com/de/Peroneusparese", "https://flexikon.doccheck.com/de/Nervus_fibularis_communis"]
+hinweis = "Fallfuß kann auch bei L5-Syndrom, Ischiadicus-Schaden oder Polyneuropathie vorkommen (DC)."
+
+[[fall]]
+id = "ue-02-fersengang-unmoeglich"
+titel = "Fußspitze hebt sich nicht"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welche drei Muskeln, die den Fuß und die Zehen heben, fallen aus? Zeige alle."
+fall = "Eine Patientin kann nicht auf den Fersen gehen, die Fußspitze bleibt beim Abrollen unten und schleift. Die Fußhebung gegen Widerstand ist stark geschwächt, die Wadenmuskeln arbeiten normal."
+loesung = ["tibialis-anterior-r", "extensor-digitorum-longus-r", "extensor-hallucis-longus-r"]
+modus = "alle"
+erklaerung = "Beim Fallfuß fallen Tibialis anterior, Extensor digitorum longus und Extensor hallucis longus aus (alle vom N. fibularis profundus). Geprüft werden Fußheberkraft gegen Widerstand sowie Zehenspitzen- und Fersengang."
+quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "https://flexikon.doccheck.com/de/Steppergang", "https://flexikon.doccheck.com/de/Peroneusparese"]
+hinweis = "Die Quelle nennt Fersengang als Prüfung beim Fallfuß; dass Fersengang-Unfähigkeit genau die Fußheber betrifft, ist eine Schlussfolgerung aus dieser Zeile."
+
+[[fall]]
+id = "ue-03-spitzklumpfuss"
+titel = "Fuß steht nach unten und innen"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welcher Nerv ist komplett ausgefallen, und welche zwei Muskeln fallen zusätzlich zu den Fußhebern aus? Zeige alle drei."
+fall = "Nach einer Knieluxation steht der Fuß schlaff in Plantarflexion und Supination, ein Spitzklumpfuß. Er lässt sich weder heben noch nach außen kippen; die Gefühlsstörung betrifft den seitlichen Unterschenkel und den Fußrücken."
+loesung = ["n-fibularis-communis-r", "fibularis-longus-r", "fibularis-brevis-r"]
+modus = "alle"
+erklaerung = "Fällt der ganze N. fibularis communis aus, entfallen zusätzlich zu den Fußhebern (N. fibularis profundus) auch Fibularis longus und brevis (Pronatoren/Plantarflexoren). Es entsteht ein Spitzklumpfuß; Ursachen u. a. Fibulafraktur oder Knieluxation."
+quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "zusammenfassung 8c N. fibularis communis", "https://flexikon.doccheck.com/de/Nervus_fibularis_communis"]
+hinweis = "Die Funktionsrichtung der Fibularis-Muskeln (Pronation, Plantarflexion) steht in Abschnitt 3 der Zusammenfassung, nicht in der Klinikzeile."
+
+[[fall]]
+id = "ue-04-trendelenburg"
+titel = "Becken sinkt beim Einbeinstand ab"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist geschädigt? Zeige ihn."
+fall = "Nach einer Spritze, die versehentlich im falschen Teil des Gesäßes gesetzt wurde, sinkt das Becken beim Stand auf dem rechten Bein zur linken Seite ab."
+loesung = ["n-gluteus-superior-r"]
+modus = "eine"
+erklaerung = "Trendelenburg-Zeichen: Beim Stand auf dem erkrankten Bein sinkt das Becken zur gesunden Seite. Der Nerv versorgt Gluteus medius, Gluteus minimus und Tensor fasciae latae (Injektionslähmung); er zieht durch das Foramen suprapiriforme."
+quellen = ["zusammenfassung 8a Trendelenburg-Zeichen", "zusammenfassung 5 Nerven (N. gluteus superior)", "https://flexikon.doccheck.com/de/Trendelenburg-Zeichen", "https://flexikon.doccheck.com/de/Nervus_gluteus_superior"]
+hinweis = "Weitere Ursachen laut DC: L5-Wurzel (dann auch Fuß- und Großzehenheberschwäche), Hüftluxation, geschädigtes Hüftgelenk."
+
+[[fall]]
+id = "ue-05-duchenne-hinken"
+titel = "Watschelgang"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welche beiden Muskeln sind zu schwach? Zeige beide."
+fall = "Ein Mann mit Hüftdysplasie geht beidseits watschelnd. Im Gang sackt das Becken zur Spielbeinseite ab, während sich der Rumpf kompensatorisch zum Standbein neigt."
+loesung = ["gluteus-medius-r", "gluteus-minimus-r"]
+modus = "alle"
+erklaerung = "Duchenne-Hinken: schwache Abduktoren (Gluteus medius und minimus), der Rumpf neigt sich zum Standbein; beidseitiger Ausfall gibt den Watschelgang. Ursachen laut DC u. a. Coxa valga/vara, Hüftdysplasie, Hüftluxation, Schaden des N. gluteus superior."
+quellen = ["zusammenfassung 8a Duchenne-Hinken", "zusammenfassung 8c Gluteus medius", "https://flexikon.doccheck.com/de/Duchenne-Hinken", "https://flexikon.doccheck.com/de/Musculus_gluteus_medius"]
+
+[[fall]]
+id = "ue-06-aufstehen-treppe"
+titel = "Probleme beim Aufstehen und Treppensteigen"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Muskel fällt aus und welcher Nerv versorgt ihn? Zeige beides."
+fall = "Nach einer fehlerhaften intramuskulären Injektion im Gesäß hat eine Patientin einseitig Mühe beim Aufstehen aus dem Sitzen und beim Treppensteigen. Normales Gehen gelingt weitgehend, Kribbeln besteht nicht; Streckung und Außenrotation der Hüfte sind stark geschwächt."
+loesung = ["n-gluteus-inferior-r", "gluteus-maximus-r"]
+modus = "alle"
+erklaerung = "Der Ausfall des Gluteus maximus durch den N. gluteus inferior (Injektion, Kompression) beeinträchtigt Streckung und Außenrotation der Hüfte. Normales Gehen ist weniger betroffen, weil die ischiokruralen Muskeln kompensieren."
+quellen = ["zusammenfassung 8a Ausfall Gluteus maximus", "https://flexikon.doccheck.com/de/Nervus_gluteus_inferior", "https://flexikon.doccheck.com/de/Musculus_gluteus_maximus"]
+
+[[fall]]
+id = "ue-07-knie-knickt-ein"
+titel = "Knie knickt beim Auftreten ein"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einer Operation mit Hämatom in der Leiste kann ein Patient das Knie nicht mehr strecken; das Bein knickt beim Auftreten ein, Treppensteigen ist unmöglich. Der Patellarsehnenreflex fehlt, vorne am Oberschenkel und an der Innenseite des Unterschenkels fehlt die Empfindung."
+loesung = ["n-femoralis-r"]
+modus = "eine"
+erklaerung = "Die Femoralislähmung lähmt den Quadriceps femoris und Sartorius; bei hohem Schaden fallen zusätzlich Iliopsoas und Pectineus aus. Der Patellarsehnenreflex erlischt, der N. saphenus (Innenseite des Unterschenkels) ist sensibel mitbetroffen."
+quellen = ["zusammenfassung 8a Lähmung N. femoralis", "https://flexikon.doccheck.com/de/Nervus_femoralis", "https://flexikon.doccheck.com/de/Femoralisparese"]
+
+[[fall]]
+id = "ue-08-zehengang"
+titel = "Zehengang gelingt nicht"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einer ausgedehnten Verletzung in der Kniekehle kann eine Patientin weder auf den Zehenspitzen stehen noch gehen. Der Fuß steht proniert und dorsalextendiert (Hackenfuß); Fußsohle und kurze Fußmuskeln sind mitbetroffen."
+loesung = ["n-tibialis-r"]
+modus = "eine"
+erklaerung = "Bei Ausfall des ganzen Nerven fallen Triceps surae, tiefe Flexoren, ischiokrurale Muskeln und alle kurzen Fußsohlenmuskeln aus; Zehenstand/Zehengang sind unmöglich, der Fuß steht als Hackenfuß."
+quellen = ["zusammenfassung 8a Lähmung N. tibialis", "https://flexikon.doccheck.com/de/Nervus_tibialis"]
+hinweis = "Die Ursache „Verletzung in der Kniekehle“ im Falltext ist aus dem Verlauf (Fossa poplitea, Abschnitt 5) abgeleitet; die Quelle nennt für die Lähmung keine bestimmte Ursache."
+
+[[fall]]
+id = "ue-09-peitschenknall"
+titel = "Peitschenknall in der Wade"
+region = "untere Extremität"
+schwierigkeit = 1
+frage = "Welche Struktur ist gerissen? Zeige sie."
+fall = "Ein 40-jähriger Hobbysportler hört beim Sprint am Wochenende einen peitschenknallartigen Knall an der Ferse. Die aktive Plantarflexion ist deutlich eingeschränkt, der Einbeinzehenstand gelingt nicht; der Thompson-Test ist positiv."
+loesung = ["tendo-calcaneus-r"]
+modus = "eine"
+erklaerung = "Achillessehnenruptur: meist Vorschädigung plus akute Überlastung (Männer 30–50), Riss typischerweise 2–6 cm oberhalb des Ansatzes am Tuber calcanei, wo die Durchblutung am schlechtesten ist. Geprüft werden Thompson-Test und Einbeinzehenstand."
+quellen = ["zusammenfassung 8b Achillessehnenruptur", "https://flexikon.doccheck.com/de/Achillessehnenruptur"]
+
+[[fall]]
+id = "ue-10-fusssohle-brennt"
+titel = "Brennende Fußsohle nach Umknicken"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welcher Nerv wird hinter dem Innenknöchel eingeengt? Zeige ihn."
+fall = "Nach einer Sprunggelenksfraktur klagt ein Mann über Schmerzen und Kribbeln an der Fußsohle und am Innenrand des Fußes, nachts und bei Belastung. Die Zehen lassen sich schlecht spreizen; an der Stelle hinter dem Innenknöchel ist das Hoffmann-Tinel-Zeichen positiv."
+loesung = ["n-tibialis-r"]
+modus = "eine"
+erklaerung = "Hinteres Tarsaltunnelsyndrom: Der Nerv wird im Tarsaltunnel (Canalis malleolaris) unter dem Retinaculum mm. flexorum komprimiert. Folgen: Schmerzen und Sensibilitätsstörungen an medialem Fußrand und Fußsohle, bei ausgeprägtem Befund Parese der kurzen Fußmuskeln (gestörte Zehenspreizung, Krallenfuß)."
+quellen = ["zusammenfassung 5 Durchtrittsstellen (Tarsaltunnel)", "zusammenfassung 8c N. tibialis", "https://flexikon.doccheck.com/de/Tarsaltunnelsyndrom", "https://flexikon.doccheck.com/de/Nervus_tibialis"]
+hinweis = "Der Tarsaltunnel selbst (Retinaculum mm. flexorum pedis) ist im Modell keine eigene Struktur; als Lösung gilt der Nerv. Das vordere Tarsaltunnelsyndrom betrifft dagegen den N. fibularis profundus (DC)."
+
+[[fall]]
+id = "ue-11-meralgia"
+titel = "Brennen an der Oberschenkelaußenseite"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welcher rein sensible Nerv ist betroffen? Zeige ihn."
+fall = "Ein Patient hat brennende, stechende Missempfindungen an der Außenseite des Oberschenkels bis oberhalb des Knies, die bei längerem Stehen und Überstrecken des Beins zunehmen und bei Hüftbeugung nachlassen. Zwei Querfinger medial der Spina iliaca anterior superior besteht Druckschmerz; Kraft und Reflexe sind normal."
+loesung = ["n-cutaneus-femoris-lateralis-r"]
+modus = "eine"
+erklaerung = "Meralgia paraesthetica: Kompression des N. cutaneus femoris lateralis (L2–L3) unter dem Leistenband bzw. beim Durchtritt zwischen den Fasern der schrägen Bauchmuskeln. Der Nerv ist rein sensibel und versorgt die Haut an der Außenseite des Oberschenkels; deshalb gibt es keine Lähmung."
+quellen = ["zusammenfassung 5 Nerven (N. cutaneus femoris lateralis)", "https://flexikon.doccheck.com/de/Meralgia_paraesthetica", "https://de.wikipedia.org/wiki/Meralgia_paraesthetica"]
+hinweis = "Die Klinik (Meralgia paraesthetica) steht nicht in Abschnitt 8 der Zusammenfassung, sondern wurde ergänzend aus DC/WP gelesen; „keine Lähmung“ folgt aus „rein sensibel“."
+
+[[fall]]
+id = "ue-12-lachman"
+titel = "Knie gibt beim Sport nach"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welche Struktur ist verletzt? Zeige sie."
+fall = "Eine Fußballspielerin erleidet beim Drehen im Sprint einen Knieschmerz mit Erguss. Später gibt das Knie immer wieder nach (Giving-way); der Lachman-Test ist positiv."
+loesung = ["lig-cruciatum-anterius-r"]
+modus = "eine"
+erklaerung = "Der Lachman-Test ist der wichtigste Test für das vordere Kreuzband, das Godfrey-Zeichen prüft das hintere. Kreuzbandrisse sind meist Sportverletzungen; häufig sind Kombinationsverletzungen mit Menisken und Seitenbändern, Spätfolge ist die Kniearthrose."
+quellen = ["zusammenfassung 8b Kreuzbandriss", "https://flexikon.doccheck.com/de/Kreuzbandruptur"]
+
+[[fall]]
+id = "ue-13-steinmann"
+titel = "Gelenkspaltschmerz und Blockade im Knie"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welche Struktur ist wahrscheinlich geschädigt? Zeige sie."
+fall = "Ein junger Mann hat sich beim Drehen unter Belastung das Knie verletzt. Er hat Schmerz am Gelenkspalt, spürt ein Schnappen und das Knie lässt sich zeitweise weder beugen noch strecken. Bei Steinmann-I-Test entsteht der Schmerz bei Außenrotation."
+loesung = ["meniscus-medialis-r"]
+modus = "eine"
+erklaerung = "Beim Steinmann-I-Zeichen weist Schmerz bei Außenrotation auf den Innenmeniskus, bei Innenrotation auf den Außenmeniskus. Der mediale Meniskus ist häufiger betroffen, weil er weniger beweglich ist; die Einklemmung führt zur Gelenkblockade."
+quellen = ["zusammenfassung 8b Meniskusläsion", "https://flexikon.doccheck.com/de/Menisksl%C3%A4sion"]
+
+[[fall]]
+id = "ue-14-unhappy-triad"
+titel = "Skiunfall mit Dreifachverletzung"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welche drei Strukturen bilden die „Unhappy Triad“? Zeige alle drei."
+fall = "Ein Skifahrer stürzt mit verdrehtem Knie. Es besteht Erguss, Schmerz an der Innenseite des Kniegelenks und ein Gefühl der Instabilität beim Gehen."
+loesung = ["meniscus-medialis-r", "lig-collaterale-tibiale-r", "lig-cruciatum-anterius-r"]
+modus = "alle"
+erklaerung = "Die „Unhappy Triad“ ist die Kombination aus Innenmeniskus, Innenband (Lig. collaterale tibiale) und vorderem Kreuzband. Häufigste Kombinationsverletzung bei Kreuzbandriss und Meniskusläsion."
+quellen = ["zusammenfassung 8b Meniskusläsion / Kreuzbandriss", "https://flexikon.doccheck.com/de/Menisksl%C3%A4sion"]
+hinweis = "Der Unfallhergang „Skisturz“ ist als Beispiel gewählt; die Quelle nennt nur die Struktur-Kombination."
+
+[[fall]]
+id = "ue-15-umknicken-aussen"
+titel = "Krachen beim Umknicken nach außen"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welches Band reißt zuerst? Zeige es."
+fall = "Ein Mann knickt beim Laufen mit dem Fuß nach außen um (Supination und Adduktion) und hört ein Krachen. Das Sprunggelenk schwillt an, ein Bluterguss entsteht, Auftreten ist kaum möglich; der Talus lässt sich nach vorn verschieben."
+loesung = ["lig-talofibulare-anterius-r"]
+modus = "eine"
+erklaerung = "Die Außenbandruptur ist die häufigste Bandverletzung; zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch Lig. calcaneofibulare und Lig. talofibulare posterius. Zum Ausschluss einer Fraktur wird geröntgt."
+quellen = ["zusammenfassung 8b Außenbandruptur OSG", "https://flexikon.doccheck.com/de/Au%C3%9Fenbandruptur"]
+hinweis = "DC nennt die drei Außenbänder im Text beim „unteren“ Sprunggelenk, die Untersuchung aber am „oberen“ Sprunggelenk."
+
+[[fall]]
+id = "ue-16-bein-verkuerzt-aussen"
+titel = "Verkürztes, nach außen gedrehtes Bein nach Sturz"
+region = "untere Extremität"
+schwierigkeit = 1
+frage = "Welcher Knochenabschnitt ist gebrochen? Zeige ihn."
+fall = "Eine 82-jährige Frau mit Osteoporose stürzt in der Wohnung. Das rechte Bein ist verkürzt und nach außen gedreht, Stauchungsschmerz in der Leiste."
+loesung = ["collum-femoris"]
+modus = "eine"
+erklaerung = "Schenkelhalsfraktur: Das Bein steht verkürzt und außenrotiert (Zug der Glutealmuskeln am Trochanter major). Je größer die Dislokation (Garden I–IV, Pauwels I–III), desto höher das Risiko einer Femurkopfnekrose; hohes Thromboserisiko."
+quellen = ["zusammenfassung 8b Schenkelhalsfraktur", "https://flexikon.doccheck.com/de/Schenkelhalsfraktur"]
+
+[[fall]]
+id = "ue-17-gesaessschwellung-ischias"
+titel = "Ischiasschmerz bei Schwellung im Gesäß"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welcher Muskel reizt welchen Nerv? Zeige beide."
+fall = "Eine Frau hat Schmerzen im Gesäß mit Ausstrahlung ins Bein. Im Gesäß tastet man eine tennisballgroße, harte Schwellung; das Lasègue-Zeichen ist positiv."
+loesung = ["piriformis-r", "n-ischiadicus-r"]
+modus = "alle"
+erklaerung = "Piriformis-Syndrom: Irritation des N. ischiadicus durch den Piriformis; eine tennisballgroße Schwellung im Gesäß kann auf eine Piriformis-Kontraktur hinweisen. Der Nerv zieht durch das Foramen infrapiriforme unter dem Gluteus maximus nach unten."
+quellen = ["zusammenfassung 8c Piriformis, N. ischiadicus", "https://flexikon.doccheck.com/de/Musculus_piriformis", "https://flexikon.doccheck.com/de/Nervus_ischiadicus"]
+hinweis = "Die tennisballgroße Schwellung nennt DC im Artikel Gluteus maximus als möglichen Hinweis."
+
+[[fall]]
+id = "ue-18-leistenschmerz-adduktion"
+titel = "Leistenschmerz nach Richtungswechsel"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welche beiden Muskeln sind verletzungsanfällig? Zeige beide."
+fall = "Ein Fußballer hat nach schnellen Richtungswechseln Leistenschmerz, der sich verstärkt, wenn er das Bein gegen Widerstand nach innen zieht. Am Schambein besteht ein Ansatzschmerz."
+loesung = ["adductor-longus-r", "adductor-brevis-r"]
+modus = "alle"
+erklaerung = "Adductor longus und Adductor brevis sind bei schnellen Richtungswechseln verletzungsanfällig (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis); der Leistenschmerz nimmt bei Adduktion gegen Widerstand zu."
+quellen = ["zusammenfassung 8c Adductor longus / brevis", "https://flexikon.doccheck.com/de/Musculus_adductor_longus", "https://flexikon.doccheck.com/de/Musculus_adductor_brevis"]
