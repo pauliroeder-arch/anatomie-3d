@@ -26,6 +26,7 @@ const STIL = `
 .karte[data-bewegung] { max-height: min(42svh, 26rem); padding: 14px 16px 14px; border-radius: 24px; --ton: var(--eis); }
 .karte[data-bewegung="ergebnis"] { max-height: min(60svh, 31rem); }
 .karte[data-bewegung]::before { display: none; }
+.karte[data-bewegung] { hyphens: manual; }
 .karte[data-bewegung] h2:focus-visible { outline: none; }
 .karte[data-bewegung] .karte-kopf { grid-template-columns: minmax(0, 1fr) auto; }
 .karte[data-bewegung] h2 { font-size: 21px; line-height: 1.2; }
@@ -364,7 +365,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       if (ergebnis) karte.append(ergebnis.oben);
       karte.append(zahlBlock(b));
       if (b.ausgangsstellung && !ergebnis) karte.append(neu("p", "bw-leise", `Ausgangsstellung: ${b.ausgangsstellung}`));
-      karte.append(legende(b));
+      if (!ergebnis) karte.append(legende(b));
       infoZeile = neu("p", "bw-info", "Tippe einen Muskel an: seine Rolle steht hier.");
       infoZeile.setAttribute("role", "status");
       if (!ergebnis) karte.append(infoZeile);

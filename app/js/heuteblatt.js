@@ -256,7 +256,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       const sicher = stande.reduce((n, z) => n + z.sicher, 0);
       const gesamt = stande.reduce((n, z) => n + z.gesamt, 0);
       const t = bau("span", "heute-gruppe-text");
-      t.append(bau("strong", "", "Bewegungen üben"), bau("span", "heute-sub", `Muskeln und Gelenkwinkel · ${sicher} von ${gesamt} sicher`));
+      t.append(bau("strong", "", "Bewegungen üben"), bau("span", "heute-sub", `${sicher} von ${gesamt} sicher`));
       const r = ring({ anteil: gesamt ? sicher / gesamt : 0, beschriftung: "", klasse: "klein-nicht" });
       r.removeAttribute("role");
       r.setAttribute("aria-hidden", "true");

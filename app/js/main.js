@@ -447,16 +447,16 @@ function bewegungsKnoepfe(struktur) {
   if (!struktur || atlas.quiz?.an() || !bewegung.liste().length) return [];
   const fokus = atlas.quiz?.fokusDaten;
   let treffer = [];
-  let titel = "Bewegungen";
+  let unter = "";
   if (struktur.typ === "knochen" || struktur.typ === "knorpel") {
     const gelenke = (struktur.typ === "knochen" ? fokus?.gelenkeDes(struktur.id) : fokus?.gelenkeDesKnorpels(struktur)) ?? [];
     treffer = bewegung.fuerGelenke(gelenke.map((g) => g.id));
-    titel = `Bewegungen · ${struktur.deutsch || struktur.latein}`;
+    unter = struktur.deutsch || struktur.latein;
   } else if (struktur.typ === "muskel") {
     treffer = bewegung.bewegungenDesMuskels(struktur.id);
-    titel = "Bewegungen dieses Muskels";
+    unter = struktur.latein;
   }
-  return treffer.length ? [{ text: "Bewegungen", beiKlick: () => bewegung.zeigeListe(treffer, titel, struktur.latein) }] : [];
+  return treffer.length ? [{ text: "Bewegungen", beiKlick: () => bewegung.zeigeListe(treffer, "Bewegungen", unter) }] : [];
 }
 
 /** Knöpfe „Darüber abfragen“ (Lernmodus Fokus): ein Knochen fragt über sich und je Gelenk, ein Gelenkknorpel über sein Gelenk.
