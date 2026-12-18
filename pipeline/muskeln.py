@@ -13,11 +13,12 @@ from __future__ import annotations
 import functools
 import re
 import tomllib
+from urllib.parse import urlparse
 from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any
 
-from pipeline.inhalte import NICHT_IM_SKRIPT
+from pipeline.inhalte import NICHT_IM_SKRIPT, QUELLEN_HOSTS
 from pipeline.zusammenfassung import Zusammenfassung, normal
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
@@ -46,6 +47,7 @@ _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _ID_MITTIG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _PRAEFIX = re.compile(r"^(?:mm?\.|musculi|musculus)\s+", re.IGNORECASE)
 _NICHT_WORT = re.compile(r"[^\w]+")
+_SEITENENDUNG = {"rechts": ("-r",), "links": ("-l",), "": ("",)}
 _SEITENZUSATZ = re.compile(r"\s+(?:manus|pedis)$")
 # Zusammenfassung, Abschnitt 6: „Mit * markierte Begriffe stehen nicht im Skript-Text und sind als Standardbegriffe ergänzt.“
 STERN_HINWEIS = "* = steht nicht im Skript-Text, als Standardbegriff ergänzt."
@@ -65,6 +67,16 @@ class Muskel:
     ueber: list[str] = field(default_factory=list)  # Z-Anatomy-Knochen (.r), über die die Sehne gelegt wird
     zanatomy_links: list[str] = field(default_factory=list)  # nur wo Z-Anatomy links anders heißt als „….l“
     mittig: bool = False  # unpaarig (Diaphragma): ID ohne Seitenendung, kein linker Zwilling
+    # Muskeln außerhalb des Skripts (Hals, Kopf): Karte aus einer eigenen Quelle statt aus einer Tabellenzeile.
+    quelle: str = ""  # Schlüssel in [quellen]; Seite von flexikon.doccheck.com oder de.wikipedia.org
+    karte_ursprung: str = ""
+    karte_ansatz: str = ""
+    karte_innervation: str = ""
+    karte_funktion: str = ""
+    knochen: list[str] = field(default_factory=list)  # Knochen (ID rechts, „-r“), an denen er entspringt/ansetzt
+    nerven: list[str] = field(default_factory=list)  # Nerven ohne Seitenendung („n-accessorius“), soweit in der App
+    karte_ursprung_punkte: list[str] = field(default_factory=list)  # Knochenpunkte (ID rechts), die als U auf der Karte stehen
+    karte_ansatz_punkte: list[str] = field(default_factory=list)
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
 
@@ -102,7 +114,8 @@ def _zwillinge(m: Muskel) -> list[Muskel]:
     if m.mittig:
         return [m]
     links = replace(m, id=links_id(m.id), zanatomy=m.zanatomy_links or spiegel(m.zanatomy), ueber=spiegel(m.ueber),
-                    seite=LINKS, zwilling_von=m.id)
+                    knochen=[links_id(k) for k in m.knochen], karte_ursprung_punkte=[p + "-l" for p in m.karte_ursprung_punkte],
+                    karte_ansatz_punkte=[p + "-l" for p in m.karte_ansatz_punkte], seite=LINKS, zwilling_von=m.id)
     return [replace(m, seite=RECHTS), links]
 
 
@@ -161,8 +174,22 @@ def _bezugsmuskeln(m: Muskel, alle: list[Muskel], zf: Zusammenfassung) -> list[t
             if n.seite == m.seite and n.zeile in zeilen and begriff in zeilen[n.zeile].zellen["A"]]
 
 
-def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung) -> list[str]:
-    """Jede Angabe, die nicht zur Zusammenfassung passt. Leer heißt: alles in Ordnung."""
+def _pruefe_ausserhalb(m: Muskel, quellen: dict[str, dict[str, str]], fehler: list[str]) -> None:
+    """Muskel außerhalb des Skripts: keine Zeile/kein Bezug, dafür Quelle (erlaubte Seite) und alle vier Kartenangaben."""
+    if m.zeile or m.bezug:
+        fehler.append(f"{m.id}: quelle nur ohne Zeile und Bezug (sonst gilt die Zusammenfassung)")
+    if m.quelle not in quellen:
+        fehler.append(f"{m.id}: unbekannte Quelle „{m.quelle}“")
+    elif urlparse(str(quellen[m.quelle].get("url", ""))).hostname not in QUELLEN_HOSTS:
+        fehler.append(f"{m.id}: Quelle „{m.quelle}“ nicht von {' oder '.join(QUELLEN_HOSTS)}")
+    for name in ("karte_ursprung", "karte_ansatz", "karte_innervation", "karte_funktion"):
+        if not getattr(m, name).strip():
+            fehler.append(f"{m.id}: „{name}“ fehlt (Quelle {m.quelle})")
+
+
+def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung, quellen: dict[str, dict[str, str]] | None = None) -> list[str]:
+    """Jede Angabe, die nicht zur Zusammenfassung passt. Leer heißt: alles in Ordnung.
+    `quellen`: die Quellen von content/knochen.toml, nötig für Muskeln mit `quelle`."""
     fehler: list[str] = []
     zeilen = muskelzeilen(zf)
     gesehen: dict[str, str] = {}
@@ -197,6 +224,10 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung) -> list[str]:
                 fehler.append(f"{m.id}: kein Ansatz nennt „{m.bezug}“")
         if not m.zeile and not m.region:
             fehler.append(f"{m.id}: Pflichtfeld „region“ fehlt (ohne Zeile gibt es keine Gruppe)")
+        if m.quelle:
+            _pruefe_ausserhalb(m, quellen or {}, fehler)
+        elif any((m.karte_ursprung, m.karte_ansatz, m.karte_innervation, m.karte_funktion)):
+            fehler.append(f"{m.id}: Ursprung/Ansatz/Innervation/Funktion ohne Quelle")
         if m.deutsch and not (m.deutsch_quelle or zf.enthaelt_wort(m.deutsch)):
             fehler.append(f"{m.id}: deutscher Name „{m.deutsch}“ ohne Quelle und nicht in der Zusammenfassung")
         elif m.deutsch and m.deutsch_quelle == "zusammenfassung" and not zf.enthaelt(m.deutsch):
@@ -230,10 +261,17 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
     for m in muskeln:
         listen: list[dict[str, Any]] = []
         nerven = [n for n in muskel_nerven(m, zf) if nerven_ids is None or n in nerven_ids]
-        if nerven:  # Zeile I: ein Tipp wählt den Nerv
+        if nerven and not m.quelle:  # Zeile I: ein Tipp wählt den Nerv
             listen.append({"titel": "Nerv", "ids": nerven, "offen": True})
         suchbegriffe: list[str] = []
-        if m.zeile in zeilen:
+        if m.quelle:  # außerhalb des Skripts: die Karte stammt aus der eigenen Quelle
+            kern = [f"**{name}:** {text}" for name, text in
+                    (("U", m.karte_ursprung), ("A", m.karte_ansatz), ("I", m.karte_innervation), ("Funktion", m.karte_funktion))]
+            mehr, region = [f"**Gruppe:** {m.region}"], m.region
+            nerven = [n + suffix for n in m.nerven for suffix in _SEITENENDUNG[m.seite]]
+            nerven = [n for n in nerven if nerven_ids is None or n in nerven_ids]
+            listen = [{"titel": "Nerv", "ids": nerven, "offen": True}] if nerven else []
+        elif m.zeile in zeilen:
             kern, mehr = _zeilenkarte(zeilen[m.zeile])
             region = zeilen[m.zeile].gruppe.split(",")[0]
             if ": " in m.zeile:  # „Iliopsoas: Psoas major“: der Oberbegriff findet den Muskel
@@ -252,8 +290,9 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
             "latein": m.latein, "deutsch": m.deutsch, "region": region,
             **({"seite": m.seite} if m.seite else {}),
             "kern": kern, "mehr": mehr, "listen": listen, "hinweis": hinweis,
-            "quellen": list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),
-            "suchbegriffe": suchbegriffe, "im_skript": kern != [NICHT_IM_SKRIPT],
+            "quellen": [m.quelle] if m.quelle else list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),
+            **({"knochen": list(m.knochen)} if m.knochen else {}),
+            "suchbegriffe": suchbegriffe, "im_skript": not m.quelle and kern != [NICHT_IM_SKRIPT],
             **({"aussehen": "sehne"} if m.bezug else {}),  # Sehnen und Faszien: silbrig-weiß statt rot
         })
     return strukturen

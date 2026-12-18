@@ -1,9 +1,27 @@
 {
   "_hinweis": "Artifact-Assets der Modelle (Artifact e76484a4-ed4d-4964-b374-49102f0145ee). Nach jeder Änderung an app/models/*.glb neu hochladen (upload_asset) und hier die url und sha256 eintragen.",
-  "knochen": { "url": "/_blob/b15b033964cc7186e55fd87413d96cc4", "sha256": "9d66048b002cdf7acd636088401bfc7b7e3535ba155db141a7dcf6f2844caeab" },
-  "baender": { "url": "/_blob/b28961790438dc980cf4c63f943d32ff", "sha256": "e9f62e37a3ee2c90b0730f3a6af2f0121dc2e9fa9a85f3e28a83b5bbbcb29858" },
-  "knorpel": { "url": "/_blob/637186ac32871e3ba545c49cd5d0c3d6", "sha256": "df3184efa703fc9448af2a84a3b66e447d3c9ad6c74787c19554c94df4bed844" },
-  "muskeln": { "url": "/_blob/b41db979158143bb17a75106f843e424", "sha256": "202a7b2f00d9ade952fa24a7bfda8866b62a2c26911d39940397492946b84c31" },
-  "nerven": { "url": "/_blob/78351260424840e6ceb668f5365d0700", "sha256": "40090f7a0d33dcbc637f22af495dd09d4487f3d5a1ea81b696c0853b52a0998e" },
-  "organe": { "url": "/_blob/ec5ff357d4ac0261fb87c160c0c3c208", "sha256": "e84bb742d7f38885998dab5bd85409d790c518787ba3c7f0388226422ae1734a" }
+  "knochen": {
+    "url": "/_blob/7f0bd67b9300c89c68b4e05356231f80",
+    "sha256": "dbd7a667471893076a22ee13744f50f1237d9d95806c4ee8e2febb2038cb8cb1"
+  },
+  "baender": {
+    "url": "/_blob/b28961790438dc980cf4c63f943d32ff",
+    "sha256": "e9f62e37a3ee2c90b0730f3a6af2f0121dc2e9fa9a85f3e28a83b5bbbcb29858"
+  },
+  "knorpel": {
+    "url": "/_blob/637186ac32871e3ba545c49cd5d0c3d6",
+    "sha256": "df3184efa703fc9448af2a84a3b66e447d3c9ad6c74787c19554c94df4bed844"
+  },
+  "muskeln": {
+    "url": "/_blob/c1da46422ca4550f78dfcca39a8cf7c0",
+    "sha256": "e8ef60aea1bea77faac718b705150a626092a605e0afedf7f9ba502ef911e0d7"
+  },
+  "nerven": {
+    "url": "/_blob/78351260424840e6ceb668f5365d0700",
+    "sha256": "40090f7a0d33dcbc637f22af495dd09d4487f3d5a1ea81b696c0853b52a0998e"
+  },
+  "organe": {
+    "url": "/_blob/ec5ff357d4ac0261fb87c160c0c3c208",
+    "sha256": "e84bb742d7f38885998dab5bd85409d790c518787ba3c7f0388226422ae1734a"
+  }
 }

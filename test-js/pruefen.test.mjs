@@ -51,7 +51,8 @@ test("pruefeInnervation: jede Lösung der Muskeln ist mit sich selbst richtig", 
   assert.ok(texte.size >= 71); // Bein 20, dazu Arm und Rumpf (Stufe 6b)
   for (const k of texte) {
     const text = k.slice("**I:** ".length);
-    assert.equal(pruefeInnervation(text, text), true, text);
+    // Hals- und Kaumuskeln (P5) nennen Hirnnerven und die Ansa cervicalis: sie kennt die Prüfung nicht, die Frage wird selbst bewertet.
+    if (genannteNerven(text).length) assert.equal(pruefeInnervation(text, text), true, text);
   }
 });
 

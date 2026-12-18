@@ -1,6 +1,7 @@
 // Kleiner statischer Server für die E2E-Tests: liefert app/ aus, .glb als model/gltf-binary.
 // `nurSeite`: wie claude.ai im Abfrage-Modus (Safari auf dem iPhone): Nur die Seite selbst kommt, jede weitere
 // eigene Datei antwortet mit 403.
+// `praefix`: z. B. "/lernatlas/": die Dateien liegen unter diesem Unterordner (GitHub-Pages-Projektseite), außerhalb 404.
 // `blobs`: Pfad (z. B. "/_blob/<id>") → Datei; diese Pfade antworten auch bei `nurSeite`, wie die Artifact-Assets.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -18,16 +19,20 @@ const ARTEN = {
   ".glb": "model/gltf-binary",
 };
 
-export async function starteServer(wurzel, { nurSeite = false, blobs = {} } = {}) {
+export async function starteServer(wurzel, { nurSeite = false, blobs = {}, praefix = "/" } = {}) {
   const basis = resolve(wurzel);
   const server = createServer(async (anfrage, antwort) => {
     try {
-      const pfad = decodeURIComponent(new URL(anfrage.url, "http://lokal").pathname);
+      let pfad = decodeURIComponent(new URL(anfrage.url, "http://lokal").pathname);
       if (Object.hasOwn(blobs, pfad)) {
         const inhalt = await readFile(blobs[pfad]);
         antwort.writeHead(200, { "content-type": "application/octet-stream", "content-length": inhalt.length, "cache-control": "no-store" });
         antwort.end(anfrage.method === "HEAD" ? undefined : inhalt);
         return;
+      }
+      if (praefix !== "/") {
+        if (!pfad.startsWith(praefix)) throw new Error("außerhalb des Unterordners");
+        pfad = "/" + pfad.slice(praefix.length);
       }
       if (nurSeite && pfad !== "/" && pfad !== "/index.html") {
         antwort.writeHead(403, { "content-type": "text/plain; charset=utf-8" });
@@ -51,7 +56,7 @@ export async function starteServer(wurzel, { nurSeite = false, blobs = {} } = {}
   });
   await new Promise((fertig) => server.listen(0, "127.0.0.1", fertig));
   return {
-    url: `http://127.0.0.1:${server.address().port}/`,
+    url: `http://127.0.0.1:${server.address().port}${praefix}`,
     stop: () =>
       new Promise((fertig) => {
         server.closeAllConnections();

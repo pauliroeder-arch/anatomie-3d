@@ -1,5 +1,5 @@
 // Quiz: Vorrat, Fragen und Wertung. Rein, ohne DOM.
-import { baueNamen, schluessel, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet } from "./pruefen.js";
+import { baueNamen, schluessel, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet, genannteNerven } from "./pruefen.js";
 
 export const EBENE_DER_ART = { knochen: "knochen", teil: "knochen", punkt: "knochen", band: "baender", muskel: "muskeln", nerv: "nerven" };
 export const ART_NAME = { muskel: "Muskel", punkt: "Knochenpunkt", knochen: "Knochen", teil: "Teil des Hüftbeins", band: "Ebene Bänder", nerv: "Nerv" };
@@ -59,7 +59,9 @@ export function frage(struktur, nachId = new Map()) {
   }];
   if (art === "muskel") {
     for (const name of ["U", "A", "I"]) {
-      if (kern[name]) felder.push({ name, titel: TITEL_MUSKEL[name], loesung: kern[name], pruefung: name === "I" ? "auto" : "selbst" });
+      // Innervation: automatisch nur, wo die Lösung einen der bekannten Nerven nennt (Hirnnerven, Ansa cervicalis: selbst prüfen).
+      const auto = name === "I" && genannteNerven(kern[name]).length > 0;
+      if (kern[name]) felder.push({ name, titel: TITEL_MUSKEL[name], loesung: kern[name], pruefung: auto ? "auto" : "selbst" });
     }
   } else if (art === "punkt") {
     for (const name of ["U", "A"]) {

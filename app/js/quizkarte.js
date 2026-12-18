@@ -252,7 +252,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
 
 /** Ende eines Stapels: Ergebnis des ersten Versuchs, Gesamtstand und die Wege weiter. Ist alles geschafft, gibt es statt
  *  „Nächste 10“ ein „Von vorn“ mit Rückfrage. */
-export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft, fokus = "" }, { beiNaechste, beiBeenden, beiVonVorn }) {
+export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft, fokus = "", beendenText = "" }, { beiNaechste, beiBeenden, beiVonVorn }) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
   const titel = neu("h2", "", allesGeschafft ? "Alles geschafft" : "Stapel geschafft");
@@ -270,7 +270,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
   } else {
     knoepfe.append(knopf(neu, "Nächste 10", beiNaechste));
   }
-  knoepfe.append(knopf(neu, fokus ? "Fokus beenden" : "Abfrage beenden", beiBeenden));
+  knoepfe.append(knopf(neu, beendenText || (fokus ? "Fokus beenden" : "Abfrage beenden"), beiBeenden));
   element.dataset.quiz = "ende";
   delete element.dataset.art;
   delete element.dataset.mehrfach;

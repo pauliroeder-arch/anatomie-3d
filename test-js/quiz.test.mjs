@@ -32,6 +32,17 @@ test("kernWerte: eine Zeile mit mehreren Werten", () => {
   assert.deepEqual(kernWerte(["**Gruppe:** ISG"]), {});
 });
 
+test("frage: Innervation der Hals- und Kaumuskeln (Hirnnerven) bewertet die Person selbst, SCM mit N. accessorius automatisch", () => {
+  assert.deepEqual(feldnamen("masseter-r"), ["name", "U", "A", "I"]);
+  assert.deepEqual(pruefungen("masseter-r"), ["auto", "selbst", "selbst", "selbst"]);
+  assert.deepEqual(pruefungen("sternocleidomastoideus-r"), ["auto", "selbst", "selbst", "auto"]);
+});
+
+test("frage: Knochenpunkt am Schädel mit Muskeln aus der Zeile „A:“ wird automatisch geprüft", () => {
+  assert.deepEqual(feldnamen("processus-mastoideus"), ["name", "A"]);
+  assert.deepEqual(pruefungen("processus-mastoideus"), ["auto", "auto"]);
+});
+
 test("frage: Felder je Art", () => {
   assert.deepEqual(feldnamen("gluteus-medius-r"), ["name", "U", "A", "I"]);
   assert.deepEqual(pruefungen("gluteus-medius-r"), ["auto", "selbst", "selbst", "auto"]);
