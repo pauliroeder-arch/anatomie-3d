@@ -704,7 +704,7 @@ test("Fehler melden: Zeile in die Zwischenablage", { timeout: 90_000 }, async (t
   await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
   await seite.locator("#karte").getByRole("button", { name: "Fehler melden" }).click();
   assert.equal(await seite.evaluate(() => window.__kopiert), "Fehler bei trochanter-major: ");
-  assert.match(await seite.locator("#karte [role=status]").innerText(), /Kopiert/);
+  assert.match(await seite.locator("#karte [role=status]").innerText(), /Kopiert. Schick die Zeile an die Person/);
   assert.equal(await seite.locator("#fehlerzeile").isVisible(), false);
 });
 
@@ -727,7 +727,7 @@ test("Zwischenablage verweigert: Zeile erscheint markiert zum Kopieren", { timeo
   assert.match(await feld.inputValue(), /^Fehler bei trochanter-major/);
   const markiert = await feld.evaluate((f) => [f.selectionStart, f.selectionEnd, f.value.length, document.activeElement === f]);
   assert.deepEqual(markiert, [0, markiert[2], markiert[2], true]);
-  assert.equal(await seite.getByText("Kopieren und im Chat einfügen.").isVisible(), true);
+  assert.equal(await seite.getByText("Kopieren und an die Person schicken, die dir den Link gegeben hat.").isVisible(), true);
   assert.deepEqual(konsolenfehler, []);
 });
 

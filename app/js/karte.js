@@ -179,7 +179,7 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   feld.hidden = true;
   feld.setAttribute("aria-label", "Zeile zum Kopieren");
   const zeigeFeld = () => {
-    status.textContent = "Kopieren und im Chat einfügen.";
+    status.textContent = "Kopieren und an die Person schicken, die dir den Link gegeben hat.";
     feld.value = modell.fehlerZeile;
     feld.hidden = false;
     feld.focus();
@@ -194,7 +194,7 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     }
     Promise.resolve(versuch).then(() => {
       feld.hidden = true;
-      status.textContent = "Kopiert. Im Chat einfügen und dazuschreiben, was falsch ist.";
+      status.textContent = "Kopiert. Schick die Zeile an die Person, die dir den Link gegeben hat.";
     }, zeigeFeld);
   };
   const form = neu("form", "melde-form");
