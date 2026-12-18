@@ -23,7 +23,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **gemergt 13:38** (npm test 296; e2e beim Kind 245/248, Rest Zeit/Last) – abgeschlossen. Offen: Quiz-Schritt-Chips 36 px (P1b) |
 | QA-Robust (Audit-Aufträge 4+7+8) | session_01N3Bf6PJ5ZRfQU37sKuu97K | claude/qa-robust | rueckweg-stapel.js (neu), main.js, ebenenblatt.js, oberflaeche.js, fortschritt.js, Tests | **gemergt 13:50** (npm test 307; e2e beim Kind 256/256) – abgeschlossen. Am echten Gerät prüfen: Zurück-Geste, Kontrast Glas über 3D |
 | Bewegungs-Modus (P10) | session_01N3Bf6MQXCoa5hoVeon4RUp | claude/modus-bewegung | bewegung*.js, winkelmesser.js, Heute-Einstieg | **läuft ab 14:04** |
-| P9 Mündliche Prüfung (UI) | session_01N3Bf6MR3iSsZtMiB53Tbvi | claude/p9-pruefung | pruefung.js, pruefungsblatt.js, index.html, Heute-/Fokus-Einstieg | fertig 23:50 (npm test 352) → Folge: richtige Fakten anderer Felder nicht als Verwechslung, Mitnehmen ins Gespräch. **Vor Veröffentlichung: declare_capabilities tts, dictation, sample** |
+| P9 Mündliche Prüfung (UI) | session_01N3Bf6MR3iSsZtMiB53Tbvi | claude/p9-pruefung | pruefung.js, pruefungsblatt.js | **gemergt + live 00:04** (npm test 357, e2e 301/301); sample auf modelTier default korrigiert; Fähigkeiten tts/dictation/sample deklariert – abgeschlossen |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
@@ -72,6 +72,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 18.12. 23:35: **Nutzerwunsch: Nach Ende dieses Limit-Fensters PAUSE.** Wecker `trig_0135fTbuxGqPuoFSQD2Ni9df` gelöscht; keine neuen Wecker setzen, am Limit gestoppte Chats **nicht** anstupsen, bis die Person wieder schreibt. Beim Wiedereinstieg: Ledger lesen, gestoppte Chats (Bewegung, P9-UI, Relief, Tasten) anstupsen, fertige mergen.
 
 - 18.12. 23:55: **Release Relief/Röntgenblick** – e2e 296/296; Artifact → `1797634483-6dcd`; lernatlas main → `3dec67b`.
+
+- 19.12. 00:04: **Release Mündliche Prüfung** – Artifact → `1797635073-7266` (Fähigkeiten: assets, db, user, tts, dictation, sample); lernatlas main → `3b2e6bb`.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
