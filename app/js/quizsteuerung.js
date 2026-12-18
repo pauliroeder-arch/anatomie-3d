@@ -7,6 +7,7 @@ import { FOKUS_PRAEFIX, erstelleFokus, fokusFrage } from "./fokus.js";
 import { normalisiere } from "./text.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
+const NUR_LOKAL = "Fortschritt bleibt in diesem Browser auf diesem Gerät.";
 const START_ZEIT = 8000; // so lange wartet „Abfrage starten“ auf den gespeicherten Fortschritt
 const START_ABBRUCH = "Der Speicher antwortet nicht. Die Abfrage wurde abgebrochen – versuche es gleich noch einmal.";
 const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
@@ -53,7 +54,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     else if (runde) text = fokus ? `Fokus: ${fokus.titel} · Alles geschafft · ${gesamt}` : `Alles geschafft · ${gesamt}`;
     else text = `Tippe eine Struktur an. · ${gesamt}`;
     const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(strukturen, atlas.ebenenAn()).map((e) => e.schluessel)).length;
-    ui.zeigeQuizStand({ text, runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? NUR_SITZUNG : "") });
+    ui.zeigeQuizStand({ text, runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {

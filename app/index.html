@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lernatlas Bewegungsapparat</title>
+<meta name="version" content="entwicklung">
 <meta name="claude:search" content="Drehbares 3D-Modell von Becken, Lendenwirbelsäule und beiden Beinen zum Lernen für die Physiotherapie-Prüfung: Knochen mit 176 geprüften Knochenpunkten (88 je Seite) eine zuschaltbare Bandebene mit 42 Bändern, Menisken und Schleimbeuteln je Bein samt vereinfachtem Gelenkknorpel und eine zuschaltbare Muskelebene mit 52 Muskeln je Bein, die Sehnen silbrig-weiß vom roten Muskelbauch abgesetzt. Knochen, Punkt, Band oder Muskel antippen oder suchen: Eine Karte zeigt zuerst den lateinischen Namen, dazu Ursprung, Ansatz und Innervation, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung. Die Auswahl lässt sich isoliert ansehen und von allen Seiten drehen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b232b">
@@ -471,6 +472,10 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .melden:hover { color: var(--text); background: var(--glas-hell); }
 .melde-status { margin: 0; font-size: 13px; color: var(--leise); }
 .melde-status:empty { display: none; }
+.melde-form { display: grid; gap: 8px; width: 100%; }
+#melde-text { width: 100%; padding: 10px 12px; resize: none; border-radius: 12px; font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }
+.melde-knoepfe { display: flex; gap: 8px; }
+.melde-knoepfe button { min-height: 44px; min-width: 44px; }
 #fehlerzeile { width: 100%; padding: 10px 12px; resize: none; border-radius: 12px; }
 
 /* Quiz im Blatt */
@@ -562,6 +567,24 @@ kbd {
   display: inline-block; min-width: 1.6em; padding: 1px 6px; text-align: center; border-radius: 6px; font: 600 12.5px/1.5 var(--ui);
   color: var(--text); background: var(--glas-hell-2); border: 1px solid var(--haar-2); box-shadow: inset 0 -1px 0 var(--haar);
 }
+.gespeichert { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
+.rueckmeldung { display: grid; gap: 8px; }
+.rueck-daumen { display: flex; gap: 8px; }
+.rueck-daumen button { min-width: 48px; min-height: 48px; font-size: 22px; }
+.rueck-daumen button[aria-pressed="true"] { background: var(--eis-grund); border-color: var(--eis); }
+#rueckmeldung-text { min-height: 44px; padding: 0 12px; border-radius: 12px; font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }
+#rueckmeldung-senden { min-height: 44px; justify-self: start; }
+.quellen .leise { color: var(--leise); font-size: 14px; }
+.willkommen .leise { color: var(--leise); font-size: 14px; }
+.start-punkte { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.start-zeile {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: center; width: 100%; min-height: 64px; padding: 10px 14px;
+  height: auto; white-space: normal; text-align: left; border-radius: 18px; color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar);
+}
+.start-zeile svg { width: 36px; height: 36px; justify-self: center; fill: none; stroke: var(--eis); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.start-text { display: grid; gap: 2px; min-width: 0; }
+.start-text strong { font: 600 16px/1.25 var(--ui); }
+.start-text span { color: var(--leise); font: 400 14px/1.35 var(--ui); }
 .quellen-liste { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
 
 /* Orientierung: Gesten-Hilfe und Knopf „Ansicht zurücksetzen“ (Federn beim Ein-, Ausblenden; Deckkraft linear) */
@@ -959,6 +982,22 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     <button type="button" id="neu-laden">Neu laden</button>
   </div>
 </main>
+<dialog id="willkommen" class="quellen willkommen" aria-labelledby="willkommen-titel">
+  <div class="quellen-kopf">
+    <h2 id="willkommen-titel">Willkommen</h2>
+    <button type="button" id="willkommen-zu" class="schliessen" aria-label="Schließen">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p><strong>Lernatlas für die Physiotherapie-Ausbildung:</strong> Der Bewegungsapparat in 3D, mit Karten zu Ursprung, Ansatz, Innervation und Funktion.</p>
+  <p class="leise">Die Inhalte stammen aus einer Zusammenfassung mit Quellen (DocCheck, Wikipedia), ohne Gewähr.</p>
+  <h3>Drei Startpunkte</h3>
+  <ul class="start-punkte">
+    <li><button type="button" id="willkommen-los" class="start-zeile"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M14 17V8.5a2.2 2.2 0 0 1 4.4 0V17l5.2.9c1.6.3 2.6 1.6 2.4 3.2L25 28c-.2 1.3-1.3 2.2-2.6 2.2h-6.5c-.9 0-1.7-.4-2.200-1.100L9 23.600c-.7-1 0-2.400 1.200-2.500 1-.1 1.800.3 2.400 1.100L14 24"/></svg><span class="start-text"><strong>Los geht’s – tippe etwas an</strong><span>Knochen, Muskel oder Punkt: Die Karte zeigt, was du wissen musst.</span></span></button></li>
+    <li><button type="button" id="willkommen-suche" class="start-zeile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/></svg><span class="start-text"><strong>Touren in der Suche</strong><span>Geführte Wege, z. B. durch ein Gelenk.</span></span></button></li>
+    <li><button type="button" id="willkommen-quiz" class="start-zeile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.500"/><path d="M12.300 12.600c.4-2.100 2-3.300 3.800-3.300 2.200 0 3.700 1.400 3.700 3.200 0 2.700-3.500 2.800-3.500 5.600"/><circle cx="16.300" cy="22.200" r=".5"/></svg><span class="start-text"><strong>Quiz</strong><span>Strukturen am Modell wiederfinden.</span></span></button></li>
+  </ul>
+</dialog>
 <dialog id="quellen" class="quellen" aria-labelledby="quellen-titel">
   <div class="quellen-kopf">
     <h2 id="quellen-titel">Quellen &amp; Lizenzen</h2>
@@ -970,7 +1009,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     </button>
   </div>
   <h3>3D-Modell</h3>
-  <p>Die Knochen, Bänder und Muskeln stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
+  <p>Die Knochen, Bänder, Muskeln, Nerven, Organe sowie Arm und Rumpf stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
   <p>Die Modelldateien dieser App sind daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und beiden Beinen; Knochen geglättet, Bänder mit den Modifiern von Z-Anatomy geformt, Muskeln ungeglättet; leicht vereinfacht, Zahlenformate verkleinert) und stehen ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
   <p>Sehnen sind silbrig-weiß, Muskelbäuche rot. Welche Flächen eines Muskels Sehne sind, ist nicht von Hand gesetzt, sondern nach den Materialien von Z-Anatomy (Material „Tendon“).</p>
   <p>Die Sehne des M. rectus femoris ist über die Patella gelegt, wie es die Zusammenfassung beschreibt (Patella „eingelagert in Quadricepssehne“). Z-Anatomy führt sie durch und hinter die Patella; dafür ist das Netz dort nur nach vorn verschoben.</p>
@@ -982,8 +1021,27 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     <li><kbd>1</kbd> Knochen · <kbd>2</kbd> Bänder · <kbd>3</kbd> Nerven · <kbd>4</kbd> Muskeln · <kbd>5</kbd> Organe: Ebene an oder aus</li>
     <li><kbd>Esc</kbd>: Vorschläge, Karte oder Isolierung schließen</li>
   </ul>
+  <h3>Was gespeichert wird</h3>
+  <ul class="gespeichert">
+    <li><strong>Lernstand</strong> (was du geschafft hast, Wiederholungsplan): pro Person in der Datenbank des Artifacts, nur für dich lesbar; zusätzlich in diesem Browser auf diesem Gerät, ohne Datenbank nur dort.</li>
+    <li><strong>Gemerkt</strong> und <strong>Hinweise</strong> (z. B. „Willkommen gesehen“): nur lokal in deinem Browser.</li>
+    <li><strong>Meldungen</strong> und Rückmeldungen: anonym (Struktur, Text, Zeit, Version), ohne Name und Konto; für andere Nutzer der App lesbar, ohne Namen.</li>
+  </ul>
+  <h3>Rückmeldung zur App</h3>
+  <div id="rueckmeldung" class="rueckmeldung" hidden>
+    <div class="rueck-daumen" role="group" aria-label="Hat dir das geholfen?">
+      <button type="button" data-daumen="hoch" aria-pressed="false" aria-label="Hat geholfen">👍</button>
+      <button type="button" data-daumen="runter" aria-pressed="false" aria-label="Hat nicht geholfen">👎</button>
+    </div>
+    <input type="text" id="rueckmeldung-text" maxlength="500" aria-label="Ein Satz dazu (ohne Namen)" placeholder="Ein Satz dazu (ohne Namen)" autocomplete="off">
+    <button type="button" id="rueckmeldung-senden" class="haupt-knopf">Senden</button>
+    <p id="rueckmeldung-status" class="leise" role="status"></p>
+  </div>
+  <h3>Version und Willkommen</h3>
+  <p>Version: <code id="version"></code></p>
+  <button type="button" id="willkommen-nochmal" class="leise-knopf">Willkommen noch einmal ansehen</button>
   <h3>Programm</h3>
-  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Der Code der App steht unter der MIT-Lizenz.</p>
+  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Modelle: Z-Anatomy (CC BY-SA 4.0). Der Code der App steht unter der MIT-Lizenz.</p>
   <h3>Inhalte</h3>
   <p>Die Karten zeigen Stichpunkte aus der eigenen Zusammenfassung der Unterrichtsskripte, keine Skripttexte im Wortlaut und keine Abbildungen. Deutsche Namen stehen nur mit Quelle da.</p>
   <ul id="quellen-liste" class="quellen-liste"></ul>
