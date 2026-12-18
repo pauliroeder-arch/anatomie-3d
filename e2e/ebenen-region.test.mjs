@@ -104,7 +104,7 @@ const gruppen = (seite) =>
   seite.evaluate(async () => {
     const { gruppeVon } = await import("./js/region.js");
     const a = window.__atlas;
-    const aus = { obere: [], untere: [], rumpf: [], unklar: [] };
+    const aus = { obere: [], untere: [], rumpf: [], kopf: [], unklar: [] };
     for (const [id, netz] of a.viewer.objekte) {
       const g = gruppeVon(a.struktur(netz.userData.id)) ?? "unklar";
       aus[g].push({ id, sichtbar: netz.visible });
@@ -125,7 +125,7 @@ test("Region filtert das Bild: andere Regionen sind weg und nicht antippbar, die
   const g = await gruppen(seite);
   assert.ok(g.obere.length > 5 && g.untere.length > 5, "Daten für beide Gruppen vorhanden");
   assert.ok(g.obere.every((o) => o.sichtbar), "obere sichtbar");
-  assert.ok(g.untere.every((o) => !o.sichtbar) && g.rumpf.every((o) => !o.sichtbar), "untere und Rumpf weg");
+  assert.ok(g.untere.every((o) => !o.sichtbar) && g.rumpf.every((o) => !o.sichtbar) && g.kopf.every((o) => !o.sichtbar), "untere, Rumpf und Kopf weg");
   // nicht antippbar: Strahl durch den Schwerpunkt eines ausgeblendeten Knochens trifft ihn nicht
   const getroffen = await seite.evaluate(() => {
     const a = window.__atlas;
@@ -262,8 +262,11 @@ test("Region filtert den Vorrat der Abfrage", { timeout: 90_000 }, async (t) => 
   const untere = await gesamt();
   await seite.evaluate(() => window.__atlas.setzeRegion("rumpf"));
   const rumpf = await gesamt();
+  await seite.evaluate(() => window.__atlas.setzeRegion("kopf"));
+  const kopf = await gesamt();
+  assert.ok(kopf > 0, "Kopf und Hals haben Strukturen (P5)");
   assert.ok(obere > 0 && untere > 0 && obere < alle && untere < alle, `${alle}/${obere}/${untere}/${rumpf}`);
-  assert.ok(obere + untere + rumpf >= alle, "unklare Strukturen zählen in jeder Region");
+  assert.ok(obere + untere + rumpf + kopf >= alle, "unklare Strukturen zählen in jeder Region");
 });
 
 test("Blatt schließt bei Tipp aufs Modell (wählt dabei), nicht beim Ziehen; Karte und Esc schließen es", { timeout: 90_000 }, async (t) => {

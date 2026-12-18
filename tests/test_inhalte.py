@@ -217,7 +217,7 @@ def test_cli_haengt_die_muskeln_an(tmp_path):
     aus = tmp_path / "strukturen.json"
     assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
     muskeln = [x for x in json.loads(aus.read_text(encoding="utf-8"))["strukturen"] if x["typ"] == "muskel"]
-    assert len(muskeln) == 253 and muskeln[0]["id"] == "psoas-major-r"
+    assert len(muskeln) == 253 + 2 * 19 and muskeln[0]["id"] == "psoas-major-r"  # P5: 19 Hals- und Kaumuskeln je Seite
 
 
 def test_cli_schreibt_nichts_bei_fehlerhaften_muskeln(tmp_path):
@@ -389,7 +389,7 @@ def test_6a_zahlen(inhalte_roh, inhalte):
     neu = {"Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb"}
     wirbel = re.compile(r"vertebra-(c\d|th([1-9]|1[01])$)")
     k = [x for x in inhalte_roh.knochen if x.region in neu or wirbel.match(x.id)]
-    assert len(k) == 21 + 44 and len(inhalte.knochen) == 72 + 21 + 2 * 44
+    assert len(k) == 21 + 44 and len(inhalte.knochen) == 72 + 21 + 2 * 44 + 7 + 2 * 8  # P5: 15 Schädelknochen, 8 davon paarig
     ids = {x.id for x in k}
     p = [x for x in inhalte_roh.punkte if set(x.knochen) & ids]
     assert len(p) == 38 + 2 + 4 and sum(x.mittig for x in p) == 4
