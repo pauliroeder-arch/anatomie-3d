@@ -1968,3 +1968,195 @@ quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
 
+[[bewegung]]
+id = "ws-flexion"
+gelenk = "Wirbelsäule (BWS, LWS)"
+bewegung = "Flexion (Rumpfbeugung), beidseitig"
+normwert_grad = 50
+spanne = [45, 50]
+werte = [
+  { wert = 47.5, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Thorakolumbal 45–50°" },
+  { wert = 50, quelle = "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar) – Lumbal 50°" },
+  { wert = 45, quelle = "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule – BWS 45° vorwärts" },
+]
+gegenbewegung = ["ws-extension-bws-lws"]
+agonisten = [
+  "rectus-abdominis-r",
+]
+synergisten = [
+  "obliquus-externus-abdominis-r",
+  "obliquus-internus-abdominis-r",
+  "psoas-major-r",
+  "iliacus-r",
+]
+antagonisten = [
+  "iliocostalis-lumborum-r",
+  "iliocostalis-thoracis-r",
+  "longissimus-thoracis-r",
+  "spinalis-thoracis-r",
+  "multifidi-r",
+  "quadratus-lumborum-r",
+]
+hinweis = "Gemischte Messregion: Thorakolumbal (WikEM) bzw. nur LWS (Physiopedia-LWS) bzw. nur BWS (DC-BWS). Richtwert für die Rumpfbeugung, kein segmentgenauer Wert. HWS-Flexion fehlt. Arbeitsweise: M. rectus abdominis: Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration). Iliacus beidseitig: Aufrichten des Rumpfes aus der Rückenlage"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
+]
+
+[[bewegung]]
+id = "ws-extension-bws-lws"
+gelenk = "Wirbelsäule (BWS, LWS)"
+bewegung = "Extension BWS + LWS, beidseitig"
+normwert_grad = 20
+spanne = [15, 26]
+werte = [
+  { wert = 25, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Thorakolumbal Hyperextension 25°" },
+  { wert = 15, quelle = "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar) – Lumbal 15°" },
+  { wert = 26, quelle = "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule – BWS 26° rückwärts" },
+]
+gegenbewegung = ["ws-flexion"]
+agonisten = [
+  "iliocostalis-lumborum-r",
+  "iliocostalis-thoracis-r",
+  "longissimus-thoracis-r",
+  "spinalis-thoracis-r",
+]
+synergisten = [
+  "multifidi-r",
+  "quadratus-lumborum-r",
+]
+antagonisten = [
+  "rectus-abdominis-r",
+  "obliquus-externus-abdominis-r",
+  "obliquus-internus-abdominis-r",
+  "psoas-major-r",
+  "iliacus-r",
+]
+hinweis = "Gemischte Messregion (Thorakolumbal, LWS, BWS). Richtwert. Arbeitsweise: Mm. multifidi stabilisieren die Wirbelsäule segmental. M. quadratus lumborum fixiert die 12. Rippe"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
+]
+
+[[bewegung]]
+id = "ws-extension-hws"
+gelenk = "Wirbelsäule (HWS)"
+bewegung = "Extension HWS, beidseitig"
+normwert_grad = 60
+spanne = [45, 75]
+werte = [
+  { wert = 45, quelle = "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur über Websuche belegt, Seite nicht abrufbar) – Inklination/Reklination 45/0/45" },
+  { wert = 75, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Hyperextension HWS 75°" },
+]
+gegenbewegung = []
+gegenbewegung_hinweis = "HWS-Flexion (Muskeln der Kopfgelenke, Sternocleidomastoideus, Skalenen) steht nicht in den Tabellen von Abschnitt 3b."
+agonisten = [
+  "iliocostalis-cervicis-r",
+  "longissimus-cervicis-r",
+  "longissimus-capitis-r",
+  "spinalis-cervicis-r",
+]
+synergisten = []
+antagonisten = []
+hinweis = "Nur zwei Quellen mit großem Abstand (AMBOSS 45°, WikEM 75°). Dünne Datenlage."
+quellen = [
+  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "ws-seitneigung-bws-lws"
+gelenk = "Wirbelsäule (BWS, LWS)"
+bewegung = "Seitneigung BWS + LWS (einseitig)"
+normwert_grad = 25
+spanne = [20, 29]
+werte = [
+  { wert = 25, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Thorakolumbal 25°" },
+  { wert = 20, quelle = "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar) – Lumbal 20° je Seite" },
+  { wert = 29, quelle = "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule – BWS 25–33°, Mitte 29°" },
+]
+gegenbewegung = []
+gegenbewegung_hinweis = "Gegenbewegung = Seitneigung zur anderen Seite (gleiche Muskeln der Gegenseite)."
+agonisten = [
+  "iliocostalis-lumborum-r",
+  "iliocostalis-thoracis-r",
+  "longissimus-thoracis-r",
+  "quadratus-lumborum-r",
+]
+synergisten = [
+  "obliquus-externus-abdominis-r",
+  "obliquus-internus-abdominis-r",
+  "multifidi-r",
+  "psoas-major-r",
+]
+antagonisten = []
+hinweis = "Gemischte Messregion (Thorakolumbal, LWS, BWS). Richtwert je Seite. Arbeitsweise: M. quadratus lumborum hebt bei fixiertem Thorax den Beckenrand und zieht die 12. Rippe nach unten"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
+]
+
+[[bewegung]]
+id = "ws-seitneigung-hws"
+gelenk = "Wirbelsäule (HWS)"
+bewegung = "Seitneigung HWS (einseitig)"
+normwert_grad = 45
+spanne = [45, 45]
+werte = [
+  { wert = 45, quelle = "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur über Websuche belegt, Seite nicht abrufbar) – Lateralflexion 45/0/45" },
+  { wert = 45, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – HWS 45°" },
+]
+gegenbewegung = []
+gegenbewegung_hinweis = "Gegenbewegung = Seitneigung zur anderen Seite (gleiche Muskeln der Gegenseite)."
+agonisten = [
+  "iliocostalis-cervicis-r",
+  "longissimus-cervicis-r",
+  "longissimus-capitis-r",
+]
+synergisten = [
+  "levator-scapulae-r",
+]
+antagonisten = []
+hinweis = "Je Seite."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "ws-rotation"
+gelenk = "Wirbelsäule (HWS, BWS, LWS)"
+bewegung = "Rotation (einseitig, Rumpf)"
+normwert_grad = 30
+spanne = [30, 33]
+werte = [
+  { wert = 30, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Thorakolumbal 30° (Rumpf)" },
+  { wert = 33, quelle = "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule – Rumpfdrehung durch BWS 33°" },
+]
+gegenbewegung = []
+gegenbewegung_hinweis = "Gegenbewegung = Rotation in die Gegenrichtung (gleiche Muskeln der Gegenseite)."
+agonisten = [
+  "obliquus-externus-abdominis-r",
+  "obliquus-internus-abdominis-r",
+  "multifidi-r",
+]
+synergisten = [
+  "longissimus-capitis-r",
+  "trapezius-descendens-r",
+]
+antagonisten = []
+hinweis = "Rumpfrotation (BWS+LWS). Die HWS-Rotation liegt deutlich höher: 80° je Seite (AMBOSS, WikEM); sie ist hier nicht in den Mittelwert gemischt. Rotation im Atlantoaxialgelenk allein etwa 30° je Seite (DC-HWS)."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
+]
+
