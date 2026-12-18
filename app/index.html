@@ -255,6 +255,8 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 /* Freies Üben: Stand (zwei Zeilen) und „Abfrage starten“ in einer Reihe, darunter Balken und Pille „Heute fällig“ */
 .quiz-stand { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: grid; gap: 1px; }
 #quiz-start, #quiz-ende { grid-column: 2; grid-row: 1; }
+.quizleiste:has(#quiz-start:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.quizleiste:has(#quiz-start:not([hidden])) #quiz-start { grid-column: 3; }
 /* Ladezustand von „Abfrage starten“: Ring vor dem Text */
 #quiz-start.laedt { display: inline-flex; align-items: center; gap: 8px; opacity: .85; cursor: progress; }
 #quiz-start.laedt::before {
@@ -270,6 +272,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
   display: block; height: 100%; width: calc(var(--anteil, 0) * 100%); min-width: 6px; border-radius: inherit;
   background: linear-gradient(90deg, #6fb9e6, var(--eis)); transition: width 520ms var(--feder-ruhig);
 }
+.quiz-fokus { grid-column: 2; grid-row: 1; padding: 0 12px; }
 .quiz-hinweis { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: 14px; padding: 0 16px; }
 /* Während einer Runde: nur Stand, Balken und „beenden“ – das Modell braucht den Platz */
@@ -411,6 +414,14 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   border-radius: 50%; margin: -6px -6px 0 0; color: var(--leise);
 }
 .schliessen::before { content: ""; position: absolute; inset: -6px; }
+.fokus-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.fokus-knopf { min-height: 44px; color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.fokus-knopf:hover { background: #a9dcf8; }
+.fokus-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: min(50vh, 26rem); overflow-y: auto; }
+.fokus-eintrag { width: 100%; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; text-align: left; align-items: center; padding: 8px 14px; }
+.fokus-eintrag strong { font: italic 600 15px/1.2 var(--schrift); color: var(--eis); }
+.fokus-eintrag .art { color: var(--leise); font: 400 12px/1.2 var(--ui); }
+.fokus-eintrag .stand { grid-column: 2; grid-row: 1 / span 2; color: var(--leise); font: 600 13px/1 var(--ui); font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; }
 .isolieren-knopf { grid-column: 1 / -1; justify-self: start; margin-top: 14px; min-height: 44px; color: var(--eis); }
 .kern { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font: 400 17px/1.5 var(--schrift); }
 .kern li > strong:first-child { font: 600 13px/1 var(--ui); color: var(--leise); margin-right: .35em; }
@@ -833,6 +844,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
       <button type="button" id="quiz-start" hidden>Abfrage starten</button>
       <button type="button" id="quiz-ende" hidden>Abfrage beenden</button>
       <p id="quiz-hinweis" class="quiz-hinweis" hidden></p>
+      <button type="button" id="quiz-fokus" class="quiz-fokus" hidden>Fokus wählen</button>
     </div>
   </header>
   <p id="hinweis" class="hinweis" role="status" hidden></p>
@@ -989,6 +1001,17 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
       <button type="button" id="zuruecksetzen-ja" class="gefahr">Ja, alles löschen</button>
     </div>
   </div>
+</dialog>
+<dialog id="fokus-dialog" class="quellen einstellungen" aria-labelledby="fokus-titel">
+  <div class="quellen-kopf">
+    <h2 id="fokus-titel">Fokus wählen</h2>
+    <button type="button" id="fokus-zu" class="schliessen" aria-label="Schließen">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="leise">Ein Knochen oder Gelenk, rundum abgefragt.</p>
+  <input type="search" id="fokus-suche" placeholder="Knochen oder Gelenk suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Knochen oder Gelenk suchen">
+  <ul id="fokus-liste" class="fokus-liste" aria-label="Treffer"></ul>
 </dialog>
 <div id="rueckgaengig" class="rueckgaengig" role="status" hidden>
   <p id="rueckgaengig-text"></p>

@@ -267,8 +267,59 @@ function zeigeKarte(struktur, zusatz = "") {
     isoliert: isolierung.an,
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
     merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
+    fokus: fokusKnoepfe(struktur),
   });
 }
+
+/** Knöpfe „Darüber abfragen“ (Lernmodus Fokus): ein Knochen fragt über sich und je Gelenk, ein Gelenkknorpel über sein Gelenk.
+ *  Im Quiz gibt es keine Infokarte, also auch keine Knöpfe. */
+function fokusKnoepfe(struktur) {
+  const fokus = atlas.quiz?.fokusDaten;
+  if (!struktur || !fokus || atlas.quiz.an()) return [];
+  const gelenk = (g) => ({ text: `${g.deutsch || g.latein} abfragen`, beiKlick: () => atlas.starteFokus(g.id) });
+  if (struktur.typ === "knochen" && fokus.pool(struktur.id)?.schluessel.length) {
+    return [{ text: "Darüber abfragen", beiKlick: () => atlas.starteFokus(struktur.id) }, ...fokus.gelenkeDes(struktur.id).map(gelenk)];
+  }
+  if (struktur.typ === "knorpel") return fokus.gelenkeDesKnorpels(struktur).map(gelenk);
+  return [];
+}
+
+/** Quiz anschalten (falls nötig) und eine Fokus-Runde zu einem Knochen oder Gelenk starten. */
+atlas.starteFokus = async (id) => {
+  if (!atlas.quiz) return false;
+  if (!atlas.quiz.an()) {
+    verlauf.leere();
+    touren.beende();
+    atlas.viewer?.holeAlleZurueck();
+    atlas.quiz.setzeAn(true);
+    zeigeZurueck();
+  }
+  return atlas.quiz.starteFokus(id);
+};
+
+// Fokus: Ebenen, die der Pool braucht, gehen an (und danach wieder auf den alten Stand); alles außer dem Pool wird blass.
+let fokusEbenenVorher = null;
+
+/** Zeigt den Pool eines Fokus: nötige Ebenen an, Rest ausgeblendet, Kamera auf Knochen und Gelenkpartner. */
+atlas.fokusAn = async (pool) => {
+  if (!atlas.viewer) return;
+  fokusEbenenVorher ??= atlas.ebenenAn();
+  const noetig = new Set(pool.sichtbar.map((id) => atlas.daten.strukturen.find((s) => s.id === id)?.ebene).filter((e) => e && e !== "organe"));
+  for (const ebene of noetig) if (!atlas.ebenenAn()[ebene]) await atlas.zeigeEbene(ebene, true);
+  const ids = pool.sichtbar.filter((id) => atlas.viewer.objekte.has(id));
+  if (!ids.length || !atlas.viewer.isoliere(pool.sichtbar)) return;
+  const rahmen = atlas.viewer.rahmenVonObjekten([...pool.gruppen.knochen, ...pool.gruppen.partner]);
+  if (rahmen) atlas.viewer.fliegeZu(rahmen);
+};
+
+/** Fokus beenden: Ansicht und Ebenen wie vorher. */
+atlas.fokusAus = () => {
+  atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null);
+  const vorher = fokusEbenenVorher;
+  fokusEbenenVorher = null;
+  if (!vorher) return;
+  for (const [ebene, an] of Object.entries(vorher)) if (!an && atlas.ebenenAn()[ebene]) atlas.zeigeEbene(ebene, false);
+};
 
 function stelleWiederHer(daten) {
   const kamera = atlas.viewer?.setzeKameraZustand(daten?.kamera) ?? false;
@@ -305,7 +356,7 @@ async function ladeInhalte() {
     suchindex = baueIndex(atlas.daten.strukturen);
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
-    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, fortschritt });
+    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt });
     ui.verbindeQuiz({
       schalter: (an) => {
         if (an) {
@@ -319,6 +370,7 @@ async function ladeInhalte() {
       starte: () => atlas.quiz.starteRunde(),
       beende: () => atlas.quiz.beendeRunde(),
     });
+    ui.verbindeFokus({ treffer: (text) => atlas.quiz.fokusTreffer(text), waehle: (id) => atlas.starteFokus(id) });
     ui.verbindeEinstellungen({
       anzahl: () => atlas.quiz.anzahl(),
       zuruecksetzen: () => atlas.quiz.setzeZurueck(),

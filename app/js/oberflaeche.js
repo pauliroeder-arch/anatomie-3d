@@ -289,7 +289,7 @@ export function baueOberflaeche(dokument) {
   // Escape schließt die Karte, ohne Karte beendet es die Isolierung; außer ein anderes Element hat die Taste schon
   // verbraucht (Vorschlagsliste, Dialog).
   dokument.addEventListener("keydown", (ereignis) => {
-    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open || element("einstellungen").open) return;
+    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open || element("einstellungen").open || element("fokus-dialog").open) return;
     if (!karte.hidden) schliesseKarte();
     else if (!isoliertLeiste.hidden) allesZeigen();
   });
@@ -364,6 +364,56 @@ export function baueOberflaeche(dokument) {
       element("quiz-start").addEventListener("click", () => starte?.());
       element("quiz-ende").addEventListener("click", () => beende?.());
     },
+    /** „Fokus wählen“ in der Quiz-Leiste: Dialog mit Suche über Knochen und Gelenke. treffer(text) → [{ id, art, latein,
+     *  deutsch, geschafft, gesamt }], waehle(id) startet den Fokus. Alles nur per textContent. */
+    verbindeFokus({ treffer, waehle }) {
+      const dialog = element("fokus-dialog");
+      const feld = element("fokus-suche");
+      const liste = element("fokus-liste");
+      const zeichne = () => {
+        liste.replaceChildren();
+        const gefunden = treffer?.(feld.value) ?? [];
+        if (!gefunden.length) {
+          const leer = dokument.createElement("li");
+          leer.className = "leise";
+          leer.textContent = "Nichts gefunden.";
+          liste.append(leer);
+          return;
+        }
+        for (const e of gefunden) {
+          const li = dokument.createElement("li");
+          const knopf = dokument.createElement("button");
+          knopf.type = "button";
+          knopf.className = "fokus-eintrag";
+          knopf.dataset.id = e.id;
+          knopf.dataset.art = e.art;
+          const name = dokument.createElement("strong");
+          name.lang = "la";
+          name.textContent = e.latein;
+          const art = dokument.createElement("span");
+          art.className = "art";
+          art.textContent = [e.art === "gelenk" ? "Gelenk" : "Knochen", e.deutsch].filter(Boolean).join(" · ");
+          const stand = dokument.createElement("span");
+          stand.className = "stand";
+          stand.textContent = `${e.geschafft} von ${e.gesamt}`;
+          knopf.append(name, art, stand);
+          knopf.addEventListener("click", () => {
+            dialog.close();
+            waehle?.(e.id);
+          });
+          li.append(knopf);
+          liste.append(li);
+        }
+      };
+      element("quiz-fokus").addEventListener("click", () => {
+        feld.value = "";
+        zeichne();
+        dialog.showModal();
+      });
+      feld.addEventListener("input", zeichne);
+      element("fokus-zu").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (ereignis) => ereignis.target === dialog && dialog.close());
+    },
     /** Einstellungen-Blatt (Zahnrad im Info-Dialog): „Fortschritt zurücksetzen“ in zwei Schritten (erst die Folge
      *  lesen, dann „Ja, alles löschen“), danach 10 s „Rückgängig“. anzahl() = Zahl der Strukturen im Vorrat,
      *  zuruecksetzen() löscht und gibt die Momentaufnahme zurück, stelleWiederHer(momentaufnahme) macht es rückgängig. */
@@ -437,7 +487,7 @@ export function baueOberflaeche(dokument) {
     },
     /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)
      *  und der Hinweis (leer = verborgen); `faellig` > 0 zeigt die Pille „Heute fällig: N“; `laedt` zeigt am Startknopf den Ladering. Alles nur per textContent. */
-    zeigeQuizStand({ text, runde = false, hinweis = "", faellig = 0, laedt = false }) {
+    zeigeQuizStand({ text, runde = false, hinweis = "", faellig = 0, laedt = false, fokus = false }) {
       // Eine Aussage je Zeile: Anweisung, darunter der Stand mit Balken; der Text bleibt als Ganzes lesbar.
       const stand = element("quiz-stand");
       const [anweisung, ...rest] = text.split(" · ");
@@ -470,6 +520,8 @@ export function baueOberflaeche(dokument) {
       startKnopf.setAttribute("aria-busy", String(laedt));
       startKnopf.textContent = laedt ? "Lädt …" : "Abfrage starten";
       element("quiz-ende").hidden = !runde;
+      element("quiz-ende").textContent = fokus ? "Fokus beenden" : "Abfrage beenden";
+      element("quiz-fokus").hidden = runde;
       element("quiz-hinweis").textContent = hinweis;
       element("quiz-hinweis").hidden = !hinweis;
     },

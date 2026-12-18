@@ -58,8 +58,9 @@ export function karteModell(struktur, nachId) {
 
 /** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen().
  *  Mit `merken` ({ an, beiUmschalten() → neuer Stand }) steht neben „Schließen“ der Stern „Merken“.
+ *  Mit `fokus` ([{ text, beiKlick }]) stehen unter dem Kern die Knöpfe „Darüber abfragen“ (Lernmodus Fokus).
  *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
-export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken }) {
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, fokus = [] }) {
   const dokument = element.ownerDocument;
   const neu = (tag, klasse, text) => {
     const knoten = dokument.createElement(tag);
@@ -136,6 +137,16 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     const kern = neu("ul", "kern");
     kern.append(...modell.kern.map((teile) => zeile(teile)));
     element.append(kern);
+  }
+  if (fokus.length) {
+    const reihe = neu("div", "fokus-knoepfe");
+    for (const { text, beiKlick } of fokus) {
+      const knopf = neu("button", "fokus-knopf", text);
+      knopf.type = "button";
+      knopf.addEventListener("click", () => beiKlick());
+      reihe.append(knopf);
+    }
+    element.append(reihe);
   }
   if (modell.hinweis) element.append(neu("p", "karte-hinweis", modell.hinweis));
   for (const offen of modell.listen.filter((l) => l.offen)) element.append(liste(offen));
