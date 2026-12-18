@@ -264,6 +264,8 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 /* Freies Üben: Stand (zwei Zeilen) und „Abfrage starten“ in einer Reihe, darunter Balken und Pille „Heute fällig“ */
 .quiz-stand { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: grid; gap: 1px; }
 #quiz-start, #quiz-ende { grid-column: 2; grid-row: 1; }
+.quizleiste:has(#quiz-start:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.quizleiste:has(#quiz-start:not([hidden])) #quiz-start { grid-column: 3; }
 /* Ladezustand von „Abfrage starten“: Ring vor dem Text */
 #quiz-start.laedt { display: inline-flex; align-items: center; gap: 8px; opacity: .85; cursor: progress; }
 #quiz-start.laedt::before {
@@ -279,6 +281,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
   display: block; height: 100%; width: calc(var(--anteil, 0) * 100%); min-width: 6px; border-radius: inherit;
   background: linear-gradient(90deg, #6fb9e6, var(--eis)); transition: width 520ms var(--feder-ruhig);
 }
+.quiz-fokus { grid-column: 2; grid-row: 1; padding: 0 12px; }
 .quiz-hinweis { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: 14px; padding: 0 16px; }
 /* Während einer Runde: nur Stand, Balken und „beenden“ – das Modell braucht den Platz */
@@ -435,7 +438,19 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
   border-radius: 50%; margin: -6px -6px 0 0; color: var(--leise);
 }
 .schliessen::before { content: ""; position: absolute; inset: -6px; }
-.isolieren-knopf { grid-column: 1 / -1; justify-self: start; margin-top: 14px; min-height: 44px; color: var(--eis); }
+.fokus-ring { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 5; pointer-events: none; }
+.fokus-ring i { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--eis); box-shadow: 0 0 14px rgb(143 208 245 / .6); animation: fokus-puls 1.6s ease-out infinite; }
+@keyframes fokus-puls { 0% { transform: scale(.6); opacity: .95; } 70% { transform: scale(1.25); opacity: .4; } 100% { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fokus-ring i { animation: none; } }
+.karte-aktionen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.aktion-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
+.aktion-knopf svg { flex: none; }
+.fokus-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: min(50vh, 26rem); overflow-y: auto; }
+.fokus-eintrag { width: 100%; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; text-align: left; align-items: center; padding: 8px 14px; }
+.fokus-eintrag strong { font: italic 600 15px/1.2 var(--schrift); color: var(--eis); }
+.fokus-eintrag .art { color: var(--leise); font: 400 12px/1.2 var(--ui); }
+.fokus-eintrag .stand { grid-column: 2; grid-row: 1 / span 2; color: var(--leise); font: 600 13px/1 var(--ui); font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; }
+.isolieren-knopf, .fokus-knopf { min-height: 44px; color: var(--eis); }
 .kern { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font: 400 17px/1.5 var(--schrift); }
 .kern li > strong:first-child { font: 600 13px/1 var(--ui); color: var(--leise); margin-right: .35em; }
 /* Einbuchstabige Marken („U:“, „A:“, „I:“) hängen in fester Spalte, der Text steht bündig */
@@ -880,6 +895,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
       <button type="button" id="quiz-start" hidden>Abfrage starten</button>
       <button type="button" id="quiz-ende" hidden>Abfrage beenden</button>
       <p id="quiz-hinweis" class="quiz-hinweis" hidden></p>
+      <button type="button" id="quiz-fokus" class="quiz-fokus" hidden>Fokus wählen</button>
     </div>
   </header>
   <p id="hinweis" class="hinweis" role="status" hidden></p>
@@ -887,6 +903,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 </aside>
 <main id="buehne" class="buehne">
   <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen, Bänder, Nerven, Muskeln und Organe: Rumpf, beide Arme und beide Beine"></div>
+  <div id="fokus-ring" class="fokus-ring" hidden aria-hidden="true"><i></i></div>
   <div class="chips">
   <div id="isoliert" class="isoliert glas" role="group" aria-label="Isolierte Ansicht" hidden><span>Isoliert</span><button type="button" id="alles-zeigen">Alles zeigen</button></div>
   <div id="region-chip" class="isoliert glas" role="group" aria-label="Region" hidden><span id="region-name"></span><button type="button" id="region-aus" aria-label="Region aufheben: Alle zeigen">✕</button></div>
@@ -1086,6 +1103,17 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
       <button type="button" id="zuruecksetzen-ja" class="gefahr">Ja, alles löschen</button>
     </div>
   </div>
+</dialog>
+<dialog id="fokus-dialog" class="quellen einstellungen" aria-labelledby="fokus-titel">
+  <div class="quellen-kopf">
+    <h2 id="fokus-titel">Fokus wählen</h2>
+    <button type="button" id="fokus-zu" class="schliessen" aria-label="Schließen">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="leise">Ein Knochen oder Gelenk, rundum abgefragt.</p>
+  <input type="search" id="fokus-suche" placeholder="Knochen oder Gelenk suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Knochen oder Gelenk suchen">
+  <ul id="fokus-liste" class="fokus-liste" aria-label="Treffer"></ul>
 </dialog>
 <div id="rueckgaengig" class="rueckgaengig" role="status" hidden>
   <p id="rueckgaengig-text"></p>

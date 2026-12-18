@@ -3,6 +3,8 @@ import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat
 import { schluessel } from "./pruefen.js";
 import { vorgabe } from "./leitner.js";
 import { aktuelle, beantworte, fertig, neuerStapelGeordnet, standText } from "./stapel.js";
+import { FOKUS_PRAEFIX, erstelleFokus, fokusFrage } from "./fokus.js";
+import { normalisiere } from "./text.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
 const NUR_LOKAL = "Fortschritt bleibt in diesem Browser auf diesem Gerät.";
@@ -12,8 +14,10 @@ const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true 
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte, `fortschritt` =
  *  erstelleFortschritt(). `zufall` mischt die Stapel und wählt links oder rechts. */
-export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math.random, startZeit = START_ZEIT }) {
+export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt, zufall = Math.random, startZeit = START_ZEIT }) {
   const kontext = bauePruefkontext(strukturen);
+  const fokusDaten = erstelleFokus({ strukturen, gelenke });
+  let fokus = null; // Pool des Fokus, solange eine Fokus-Runde läuft
   // Schlüssel → IDs (links und rechts) und alle Schlüssel aller abfragbaren Strukturen, unabhängig von den Ebenen.
   const alle = vorrat(strukturen, ALLE_EBENEN);
   const idsVon = new Map(alle.map((eintrag) => [eintrag.schluessel, eintrag.ids]));
@@ -32,7 +36,11 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
 
   // Der Regions-Filter der Ansicht gilt auch für den Vorrat der Abfrage.
   const imVorrat = () => strukturen.filter((s) => atlas.regionErlaubt?.(s) ?? true);
+  /** Schlüssel des Bereichs, in dem gerade gelernt wird: der Fokus-Pool oder der Vorrat der eingeschalteten Ebenen. */
+  const bereichSchluessel = () => (fokus ? fokus.schluessel : vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel));
+
   const gesamtText = () => {
+    if (fokus) return `${fortschritt.anzahlVon(fokus.schluessel)} von ${fokus.schluessel.length} geschafft`;
     const eintraege = vorrat(imVorrat(), atlas.ebenenAn());
     if (!eintraege.length) return null;
     return `${fortschritt.anzahlVon(eintraege.map((e) => e.schluessel))} von ${eintraege.length} geschafft`;
@@ -44,11 +52,11 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     const gesamt = gesamtText();
     let text;
     if (gesamt === null) text = "Schalte eine Ebene ein.";
-    else if (stapel) text = `${standText(stapel)} · ${gesamt}`;
-    else if (runde) text = `Alles geschafft · ${gesamt}`;
+    else if (stapel) text = fokus ? `Fokus: ${fokus.titel} · ${standText(stapel)} · ${gesamt}` : `${standText(stapel)} · ${gesamt}`;
+    else if (runde) text = fokus ? `Fokus: ${fokus.titel} · Alles geschafft · ${gesamt}` : `Alles geschafft · ${gesamt}`;
     else text = `Tippe eine Struktur an. · ${gesamt}`;
     const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel)).length;
-    ui.zeigeQuizStand({ text, runde, faellig, laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
+    ui.zeigeQuizStand({ text, runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {
@@ -75,11 +83,11 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     let gewaehlt = null;
     const aktuelleNote = () => gewaehlt ?? vorgabe(frageRichtig(wertungen));
     // Stand der Karte vor dieser Frage: mehrfaches Umwählen rückt das Fach nur einmal vor.
-    const key = schluessel(struktur);
+    const key = fragenDaten.schluessel ?? schluessel(struktur);
     const ausgang = fortschritt.karte(key);
     const nr = lauf;
     // Jetzt darf das Namensschild erscheinen.
-    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
+    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true, glimm: Boolean(fokus) });
     let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
     const zeichne = () => {
       const richtig = frageRichtig(wertungen);
@@ -170,6 +178,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   /** Stapel (Zustand und Karte) und Auswahl weg; im freien Üben wählen Tipps wieder. */
   function raeume() {
     lauf += 1;
+    if (fokus) {
+      fokus = null;
+      atlas.fokusAus?.();
+    }
     runde = false;
     stapel = null;
     aktuell = null;
@@ -183,21 +195,22 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     lauf += 1;
     aktuell = null;
     atlas.waehle(null, { karte: false });
-    const eintraege = vorrat(imVorrat(), atlas.ebenenAn());
+    const keys = bereichSchluessel();
     ui.quizKarte.zeigeStapelEnde(
       {
         ersterVersuchRichtig: stapel?.ersterVersuchRichtig ?? 0,
         anzahl: stapel?.anzahl ?? 0,
-        geschafft: fortschritt.anzahlVon(eintraege.map((e) => e.schluessel)),
-        gesamt: eintraege.length,
+        geschafft: fortschritt.anzahlVon(keys),
+        gesamt: keys.length,
         allesGeschafft: alles,
+        fokus: fokus?.titel ?? "",
       },
       {
         beiNaechste: () => starteRunde(),
         beiBeenden: () => beendeRunde(),
         beiVonVorn: async () => {
           await fortschritt.bereit;
-          fortschritt.vergiss(eintraege.map((e) => e.schluessel));
+          fortschritt.vergiss(keys);
           return starteRunde();
         },
       },
@@ -210,8 +223,16 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     const nr = ++lauf;
     const key = aktuelle(stapel);
     if (key === null) return zeigeEnde(false);
-    const ids = idsVon.get(key);
-    const struktur = kontext.nachId.get(ids[Math.floor(zufall() * ids.length)]);
+    let struktur;
+    let fragenDaten;
+    if (key.startsWith(FOKUS_PRAEFIX)) {
+      ({ struktur, daten: fragenDaten } = fokusFrage(fokus, key, kontext.nachId));
+    } else {
+      // Im Fokus wird die Seite des Fokus gefragt (beide Körperseiten zählen als eine Struktur).
+      const alleIds = idsVon.get(key);
+      const ids = fokus ? alleIds.filter((id) => fokus.ids.has(id)) : alleIds;
+      struktur = kontext.nachId.get((ids.length ? ids : alleIds)[Math.floor(zufall() * (ids.length || alleIds.length))]);
+    }
     const ebene = EBENE_DER_ART[struktur.typ];
     if (!atlas.ebenenAn()[ebene]) {
       const ok = await atlas.zeigeEbene(ebene, true);
@@ -223,9 +244,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
         return zeigeStand();
       }
     }
-    const fragenDaten = frage(struktur, kontext.nachId);
+    fragenDaten ??= frage(struktur, kontext.nachId);
     aktuell = struktur.id;
-    atlas.waehle(struktur.id, { fliegen: true, karte: false, schild: false, ohneGebiet: true });
+    // Im Fokus fliegt die Kamera nicht zur Struktur, sondern bleibt auf dem Fokus-Bereich; die Struktur leuchtet.
+    atlas.waehle(struktur.id, { fliegen: !fokus, karte: false, schild: false, ohneGebiet: true, glimm: Boolean(fokus) });
     ui.quizKarte.zeigeFrage(fragenDaten, {
       beiAufloesen: (antworten) =>
         loeseAuf(struktur, fragenDaten, antworten, (richtig) => {
@@ -235,6 +257,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
           return fertig(stapel) ? zeigeEnde(false) : stelleFrage();
         }),
     });
+    if (fokus) {
+      atlas.fokusRahmen?.(); // nach dem Blatt: der freie Bereich steht jetzt fest
+      atlas.fokusRing?.(struktur);
+    }
     zeigeStand();
   }
 
@@ -262,13 +288,24 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
       meldung = START_ABBRUCH;
       return zeigeStand();
     }
-    const eintraege = vorrat(imVorrat(), atlas.ebenenAn());
-    if (!eintraege.length) return zeigeStand();
-    const schluesselListe = eintraege.map((e) => e.schluessel);
+    const schluesselListe = bereichSchluessel();
+    if (!schluesselListe.length) return zeigeStand();
     const faellig = fortschritt.faellige(schluesselListe);
     const neue = fortschritt.neue(schluesselListe);
     lauf += 1;
     meldung = "";
+    if (fokus) {
+      // Ebenen laden und die Ansicht auf den Fokus stellen, bevor die erste Frage kommt (der Knopf zeigt den Ladering).
+      const nr = lauf;
+      startet = true;
+      zeigeStand();
+      try {
+        await atlas.fokusAn?.(fokus);
+      } finally {
+        startet = false;
+      }
+      if (!an || nr !== lauf) return;
+    }
     runde = true;
     ui.quizKarte.verberge();
     atlas.setzeTippZiel(() => {}); // Tipps wählen in der Runde nichts
@@ -278,6 +315,41 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     }
     stapel = neuerStapelGeordnet(faellig, neue, zufall);
     return stelleFrage();
+  }
+
+  /** Runde zu einem Knochen oder Gelenk: nur Fragen aus dem Pool des Fokus. false, wenn es dazu nichts zu fragen gibt. */
+  async function starteFokus(id) {
+    if (!an || startet) return false;
+    const pool = fokusDaten.pool(id);
+    if (!pool || !pool.schluessel.length) return false;
+    if (runde) raeume();
+    fokus = pool;
+    await starteRunde();
+    if (!runde && fokus === pool) {
+      fokus = null; // der Start kam nicht zustande (Speicher antwortet nicht): nichts bleibt im Fokus hängen
+      atlas.fokusAus?.();
+    }
+    return runde;
+  }
+
+  /** Treffer für „Fokus wählen“: Knochen und Gelenke, die zum Text passen (ohne Text die ersten), mit ihrem Stand. */
+  function fokusTreffer(text = "", max = 30) {
+    const suche = normalisiere(text);
+    const treffer = fokusDaten
+      .liste()
+      .map((e) => {
+        const namen = e.suchen.filter(Boolean).map(normalisiere);
+        const rang = !suche ? 2 : namen.some((n) => n.startsWith(suche)) ? 0 : namen.some((n) => n.includes(suche)) ? 1 : 3;
+        return { e, rang };
+      })
+      .filter(({ rang }) => rang < 3)
+      .sort((a, b) => a.rang - b.rang || (a.e.art === b.e.art ? 0 : a.e.art === "gelenk" ? -1 : 1))
+      .slice(0, max);
+    return treffer.map(({ e }) => {
+      const pool = fokusDaten.pool(e.id);
+      const gesamt = pool?.schluessel.length ?? 0;
+      return { id: e.id, art: e.art, latein: e.latein, deutsch: e.deutsch, geschafft: pool ? fortschritt.anzahlVon(pool.schluessel) : 0, gesamt };
+    });
   }
 
   /** Runde beenden: zurück ins freie Üben; Geschafftes bleibt. */
@@ -295,6 +367,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     const vorher = fortschritt.momentaufnahme();
     beendeRunde();
     fortschritt.vergiss(alleSchluessel);
+    // auch die zusätzlichen Fokus-Fragen („Welcher Muskel entspringt an …?“)
+    fortschritt.vergiss(fokusDaten.liste().flatMap((e) => [...(fokusDaten.pool(e.id)?.extra.keys() ?? [])]));
     zeigeStand();
     return vorher;
   }
@@ -331,6 +405,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     tipp,
     aktuelleId: () => aktuell,
     starteRunde,
+    starteFokus,
+    fokusTreffer,
+    fokusDaten,
+    fokusId: () => fokus?.id ?? null,
     beendeRunde,
     setzeZurueck,
     stelleWiederHer,

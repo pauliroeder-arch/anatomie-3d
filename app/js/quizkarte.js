@@ -67,7 +67,7 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
   };
 
   const kopf = neu("header", "karte-kopf");
-  const titel = neu("h2", "", "Was ist das?");
+  const titel = neu("h2", "", frage.ueberschrift ?? "Was ist das?");
   titel.tabIndex = -1;
   kopf.append(titel, neu("p", "untertitel", ART_NAME[frage.art] ?? ""));
 
@@ -245,7 +245,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
 
 /** Ende eines Stapels: Ergebnis des ersten Versuchs, Gesamtstand und die Wege weiter. Ist alles geschafft, gibt es statt
  *  „Nächste 10“ ein „Von vorn“ mit Rückfrage. */
-export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft }, { beiNaechste, beiBeenden, beiVonVorn }) {
+export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft, fokus = "" }, { beiNaechste, beiBeenden, beiVonVorn }) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
   const titel = neu("h2", "", allesGeschafft ? "Alles geschafft" : "Stapel geschafft");
@@ -253,7 +253,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
   kopf.append(titel);
   const zeilen = [];
   if (!allesGeschafft) zeilen.push(neu("p", "quiz-gesamt", `Beim ersten Versuch richtig: ${ersterVersuchRichtig} von ${anzahl}`));
-  zeilen.push(neu("p", "quiz-stand-gesamt", `${geschafft} von ${gesamt} geschafft`));
+  zeilen.push(neu("p", "quiz-stand-gesamt", `${fokus ? `${fokus}: ` : ""}${geschafft} von ${gesamt} geschafft`));
   const knoepfe = neu("div", "quiz-knoepfe");
   if (allesGeschafft) {
     const vonVorn = neu("button", "", "Von vorn");
@@ -263,7 +263,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
   } else {
     knoepfe.append(knopf(neu, "Nächste 10", beiNaechste));
   }
-  knoepfe.append(knopf(neu, "Abfrage beenden", beiBeenden));
+  knoepfe.append(knopf(neu, fokus ? "Fokus beenden" : "Abfrage beenden", beiBeenden));
   element.dataset.quiz = "ende";
   element.replaceChildren(kopf, ...zeilen, knoepfe);
   element.hidden = false;

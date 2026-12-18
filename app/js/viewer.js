@@ -192,6 +192,7 @@ class Viewer {
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
   kontextWartezeit = 8000;
   #flug = null;
+  #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
@@ -747,7 +748,8 @@ class Viewer {
    *  und die Muskeln seines Gebiets normal (über Äste halb blass), alles andere blass. Teil oder
    *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker (mit `schild: false`
    *  geleert und verborgen). null hebt alles auf. */
-  waehle(struktur, { fliegen = false, schild = true } = {}) {
+  waehle(struktur, { fliegen = false, schild = true, glimm = false } = {}) {
+    this.#glimm = Boolean(glimm);
     const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
     const nerv = struktur?.typ === "nerv";
     this.#eigen = !struktur
@@ -858,6 +860,51 @@ class Viewer {
       this.#flug = { start, ziel, entfernung, richtung, beginn: performance.now() };
     }
     this.zeichneBald();
+  }
+
+  /** „Rücke ins Freie“: Liegt der Weltpunkt unter der Karte oder dem Blatt (oder am Rand), wird die Kamera so
+   *  verschoben, dass er in der Mitte des freien Bereichs liegt – nur Pan, kein Zoom, keine Drehung, weich (bei
+   *  reduzierter Bewegung sofort). Liegt er schon frei, geschieht nichts. true, wenn verschoben wurde. */
+  rueckeInsFreie(mitte, rand = 24) {
+    this.groesse();
+    const frei = this.#freiBereich();
+    const hoehe = this.container.clientHeight;
+    const breite = this.container.clientWidth;
+    if (!frei || !hoehe || !breite) return false;
+    const punkt = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
+    const fenster = this.renderer.domElement.getBoundingClientRect();
+    const p = this.bildschirmPosition(punkt);
+    const x = p.x - fenster.left;
+    const y = p.y - fenster.top;
+    const { links, rechts } = this.#seitenRand();
+    const obenFrei = frei.oben + rand;
+    const untenFrei = hoehe - frei.unten - rand;
+    if (p.sichtbar && y >= obenFrei && y <= untenFrei && x >= links + rand && x <= breite - rechts - rand) return false;
+    // Gewünschte Bildschirmposition: Mitte des freien Bereichs; Verschiebung in Weltmaßen auf der Tiefe des Punkts.
+    const ziel = { x: (links + breite - rechts) / 2, y: (frei.oben + hoehe - frei.unten) / 2 };
+    const ndc = punkt.clone().project(this.kamera);
+    const dx = (ziel.x / breite) * 2 - 1 - ndc.x;
+    const dy = 1 - (ziel.y / hoehe) * 2 - ndc.y;
+    const tiefe = this.kamera.position.distanceTo(punkt);
+    const halbH = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * tiefe;
+    const rechtsV = new THREE.Vector3().setFromMatrixColumn(this.kamera.matrixWorld, 0);
+    const obenV = new THREE.Vector3().setFromMatrixColumn(this.kamera.matrixWorld, 1);
+    const schub = new THREE.Vector3().addScaledVector(rechtsV, -dx * halbH * this.kamera.aspect).addScaledVector(obenV, -dy * halbH);
+    this.steuerung.enableDamping = false;
+    this.steuerung.update();
+    this.steuerung.enableDamping = true;
+    const neuesZiel = this.steuerung.target.clone().add(schub);
+    const richtung = new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
+    const entfernung = this.kamera.position.distanceTo(this.steuerung.target);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.#flug = null;
+      this.#setzeKamera(neuesZiel, richtung, entfernung);
+    } else {
+      const start = { ziel: this.steuerung.target.clone(), entfernung };
+      this.#flug = { start, ziel: neuesZiel, entfernung, richtung, beginn: performance.now() };
+    }
+    this.zeichneBald();
+    return true;
   }
 
   /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst. Ausgeblendetes (Ebene aus
@@ -1102,6 +1149,7 @@ class Viewer {
       const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;
       const warn = l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0;
       material.userData.uniforms.uBlass.value = blass;
+      material.userData.uniforms.uGlimm.value = this.#glimm && this.#auswahl?.id === id ? 1 : 0;
       material.userData.uniforms.uWarn.value = warn;
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
@@ -1348,6 +1396,7 @@ uniform int uMarkAnzahl;
 uniform float uMarkRadius;
 uniform vec3 uMarkFarbe;
 uniform float uBlass;
+uniform float uGlimm;
 uniform float uWarn;
 uniform vec3 uWarnFarbe;
 uniform vec3 uGrund;
@@ -1471,6 +1520,7 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
     uMarkRadius: { value: 0.01 },
     uMarkFarbe: { value: new THREE.Color(KARMIN) },
     uBlass: { value: 0 },
+    uGlimm: { value: 0 },
     uWarn: { value: 0 },
     uWarnFarbe: { value: new THREE.Color(WARN) },
     uGrund: grund,
@@ -1550,6 +1600,7 @@ material.sheenColor *= 1.0 + 0.8 * sehnenanteil;
         `#include <colorspace_fragment>
 float saum = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0);
 gl_FragColor.rgb += vec3(0.55, 0.72, 0.90) * 0.16 * saum * (1.0 - uBlass);
+gl_FragColor.rgb += vec3(0.40, 0.74, 1.0) * uGlimm * (0.22 + 0.55 * saum);
 gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});
 gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;`,
       );
