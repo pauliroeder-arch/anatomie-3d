@@ -80,6 +80,13 @@ Schädel und Halsmuskulatur aus Z-Anatomy (Objekte prüfen, Pipeline wie Stufe 6
 ### P6 – Teilen und Datenschutz
 Mehrere Nutzerinnen und Nutzer (Klasse): Fortschritt bleibt pro Person in der Artifact-Datenbank; keine personenbezogenen Daten in Inhalte oder Logs; Hinweis im Info-Dialog, was gespeichert wird.
 
+### P9–P13 – Nutzen für andere (Produktvision 17.12., `docs/vision/2026-12-17-produktvision.md`)
+- **P9 Prüfungssimulation mündlich:** Prüfer fragt (zeigen + U-A-I + Funktion + Klinik + Nachfrage), Antwort getippt oder per Tastatur-Diktat, **Begriffs-Abgleich gegen Kartenzeilen** (Kernbegriffe, Synonyme, tippfehlertolerant), optional `tts`/`dictation`/`sample` wo verfügbar; nie ohne Quelle bewerten.
+- **P10 Gelenkmessung (Neutral-Null):** Bewegung am Modell bis Endstellung, Winkelmesser mit Normwert, Drehpunkt, Ausgangsstellung, Hauptmuskeln in Rangfolge – Daten aus den Bewegungstabellen der Zusammenfassung.
+- **P11 Haut + Tasten:** Haut-Ebene, tastbare Knochenpunkte, Tast-Übung mit Abstand in cm.
+- **P12 Klassenzimmer:** Beamer-Modus, Live-Klassenquiz (`room`, anonym), Aufgaben-Links/QR (`#kapitel-`, `#tour-`, `#fokus-`, `#fall-`).
+- **P13 Reichweite:** Inhaltspakete je Beruf, Englisch, Patienten-Erklärmodus (nach P7, fachlich geprüft).
+
 ## 6. Qualität (bei jedem Paket)
 
 - **Tests:** `npm test`, `npm run e2e` (Playwright; alles grün, nichts überspringen, zeitabhängige Tests deterministisch machen), `.venv/bin/pytest -o addopts="" -q` bei Pipeline-Änderungen, `npm run einzeldatei` + `node --test test-js/einzeldatei.test.mjs`.

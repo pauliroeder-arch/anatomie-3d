@@ -1,0 +1,44 @@
+# Nachtschicht 17./18.12.2026 – laufende Chats (Ledger der leitenden Sitzung)
+
+Leitende Sitzung: `session_01N3Bf6NwKuHLQCQixWaguFv`, Branch `claude/gallant-sagan-os2tg2`.
+Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd93` (vor dieser Welle).
+
+| Chat | Session | Branch | Berührt | Status |
+|---|---|---|---|---|
+| Fokus-Modus | session_01N3Bf6MpTsbF46Z4zoQkTBZ | claude/modus-fokus | quiz*.js, karte.js (Knopf) | läuft |
+| Recherche Bewegungen | session_01N3Bf6QC7Acm1ZXNzQqVs9f | claude/recherche-bewegungen | docs/inhalte/bewegungen.md | **gemergt 18.12. 01:50** (64 Bewegungen) |
+| P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js Fuß, Info-Dialog, Willkommen, LICENSE-DATEN.md | läuft |
+| P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | dock.js, index.html, viewer.js (Filter) | läuft |
+| P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js Marker, content | läuft |
+| P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **pausiert** (Limit; nach Fokus-Merge anstupsen) |
+| Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | läuft |
+| QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **pausiert** (Limit; nach den Code-Merges auf neuem Stand anstupsen) |
+| P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
+
+## Merge-Reihenfolge (Konflikte klein halten)
+1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
+2. P0 → P3 → P4 → Fokus → P2 (Code; nach jedem Merge gezielte Tests).
+3. P5 zuletzt; danach `build_inhalte.py --anker build/anker.json` hier neu bauen, geänderte GLB als Asset hochladen, `scripts/modell-assets.json` anpassen.
+4. Dann einmal komplett: `npm test`, `npm run e2e`, pytest, `npm run einzeldatei` + Test, Artifact aktualisieren.
+
+## Nächste Welle (nach den Merges)
+- Bewegungs-Modus bauen (aus `docs/inhalte/bewegungen.md`, Entwurf `2026-12-17-lernmodi-design.md`).
+- P1b: Antwort-Chips, Zeigen im 3D, Karteikarte (nach Fokus, gleiche Dateien).
+- Fall-Modus (aus `content/faelle.toml`) nach P4.
+- Aussprache (P3-Rest), Lehrkraft-Links #tour/#fokus (P8), Befunde aus dem QA-Audit.
+- Nicht anfangen: GitHub Pages / P7 (macht die Nutzerin bzw. der Nutzer am 18.12.).
+
+## Verlauf
+- 17.12. 22:55 (Berlin): alle 9 Chats gleichzeitig am 5-h-Limit (nach ~8 min, je ~1,4 $). Lehre: 9 parallel verbrennen das Fenster, ohne dass etwas fertig wird.
+- 18.12. 02:45: Limit frei. Angestupst: Fokus, P3, P0, P4, P5, Fälle. Pausiert: P2, QA (Ruling unten). Bewegungs-Recherche gemergt.
+
+## Rulings
+- Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
+- Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
+- Ruling: Normwerte nur fürs Bein (A4); Arm/WS ohne Normwerte, bis die Nutzerin bzw. der Nutzer entscheidet — Quellenpflicht — wenn falsch: Arm-Normwerte fehlen vorerst.
+
+## Braucht Zustimmung / Entscheidung der Nutzerin bzw. des Nutzers (für die 7-Uhr-Nachricht)
+1. **GitHub Pages** (öffentliche Webseite für die Klasse): neues öffentliches Repo anlegen – macht die Person selbst am 18.12. (Formular über `offer_new_repository`, wenn sie es sagt).
+2. **Darf die Zusammenfassung öffentlich sein?** (Voraussetzung für die eigene Webseite.)
+3. **Anatomie-Widersprüche** aus `docs/inhalte/bewegungen.md` (welcher Wert gilt in deiner Schule?): Knie Flexion 150° (NNM-Skript) oder 130° (Anatomie-Skript), Extension 0–5° oder 5–10°; Großzehe MTP Skript Ext 45°/Flex 70° gegen Literatur umgekehrt; Zehen II–V Flexion 80° oder 40°; USG Pronation/Supination (NNM) oder Eversion/Inversion (Anatomie).
+4. **Normwerte für Arm und Wirbelsäule** aus DocCheck/Wikipedia übernehmen? (Skript hat nur das Bein.)
