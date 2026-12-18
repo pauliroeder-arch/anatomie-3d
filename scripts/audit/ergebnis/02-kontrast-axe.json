@@ -6,25 +6,25 @@
      "art": "symbol",
      "el": "svg",
      "text": "",
-     "kontrast": 1.27,
+     "kontrast": 1.29,
      "noetig": 3,
      "ok": false,
      "px": 15,
      "gewicht": 400,
      "fg": "rgb(238, 232, 220)",
-     "deck": 0.81
+     "deck": 0.9
     },
     {
      "art": "symbol",
      "el": "svg",
      "text": "",
-     "kontrast": 1.27,
+     "kontrast": 1.29,
      "noetig": 3,
      "ok": false,
      "px": 15,
      "gewicht": 400,
      "fg": "rgb(238, 232, 220)",
-     "deck": 0.81
+     "deck": 0.9
     }
    ],
    "hell": [],
@@ -195,16 +195,16 @@
   "i15h/quiz-aufgeloest": {
    "dunkel": [
     {
-     "art": "symbol",
-     "el": "svg",
-     "text": "",
-     "kontrast": 1.32,
-     "noetig": 3,
+     "art": "text",
+     "el": "p.quiz-bewertung-frage",
+     "text": "Wie war das?",
+     "kontrast": 3.77,
+     "noetig": 4.5,
      "ok": false,
-     "px": 15,
-     "gewicht": 400,
-     "fg": "rgb(238, 232, 220)",
-     "deck": 1
+     "px": 13,
+     "gewicht": 600,
+     "fg": "rgb(154, 164, 173)",
+     "deck": 0.75
     },
     {
      "art": "symbol",
@@ -232,7 +232,7 @@
     }
    ],
    "hell": [],
-   "gemessen": 40
+   "gemessen": 37
   },
   "i15h/info-dialog": {
    "dunkel": [
@@ -331,7 +331,9 @@
      "gewicht": 400,
      "fg": "rgb(238, 232, 220)",
      "deck": 1
-    },
+    }
+   ],
+   "hell": [
     {
      "art": "symbol",
      "el": "svg",
@@ -357,8 +359,7 @@
      "deck": 0.81
     }
    ],
-   "hell": [],
-   "gemessen": 19
+   "gemessen": 5
   },
   "desk/karte-alle-ebenen": {
    "dunkel": [
@@ -430,7 +431,7 @@
     }
    ],
    "hell": [],
-   "gemessen": 27
+   "gemessen": 28
   },
   "desk/leere-suche-touren": {
    "dunkel": [
@@ -490,7 +491,7 @@
     }
    ],
    "hell": [],
-   "gemessen": 17
+   "gemessen": 22
   },
   "desk/quiz-frage": {
    "dunkel": [
@@ -547,10 +548,22 @@
      "gewicht": 400,
      "fg": "rgb(238, 232, 220)",
      "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
     }
    ],
    "hell": [],
-   "gemessen": 43
+   "gemessen": 41
   },
   "desk/info-dialog": {
    "dunkel": [

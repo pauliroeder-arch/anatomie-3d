@@ -106,24 +106,8 @@ export function erstelleEngstellen({ atlas, dokument }) {
     if (text !== undefined) knoten.textContent = text;
     return knoten;
   };
-  // Escape und Zurück-Geste (Verlaufseintrag) beenden das Lähmungsbild, Escape sonst die Engstellen-Karte.
-  dokument.addEventListener(
-    "keydown",
-    (ereignis) => {
-      if (ereignis.key !== "Escape" || ereignis.defaultPrevented || !(modus || karte)) return;
-      ereignis.preventDefault();
-      ereignis.stopImmediatePropagation();
-      if (modus) beendeModus();
-      else schliesseKarte();
-    },
-    true,
-  );
-  dokument.defaultView?.addEventListener("popstate", () => {
-    if (modus) {
-      modus.historie = false;
-      beendeModus({ ausHistorie: true });
-    }
-  });
+  // Escape und Zurück-Geste gehören dem Rückweg-Stapel (`atlas.rueckweg`): er schließt zuerst die oberste Ebene, hier
+  // das Lähmungsbild oder die Engstellen-Karte.
   const stil = dokument.createElement("style");
   stil.textContent = STIL;
   dokument.head.append(stil);
@@ -151,21 +135,26 @@ export function erstelleEngstellen({ atlas, dokument }) {
   }
 
   function schliesseKarte() {
-    karte?.element.remove();
+    if (!karte) return;
+    const { element, ausloeser } = karte;
+    const hatteFokus = element.contains(dokument.activeElement);
+    element.remove();
     karte = null;
+    atlas.rueckweg?.loese("engstellenkarte");
+    if (hatteFokus) ausloeser?.focus?.({ preventScroll: true }); // per Tastatur zurück zum Marker
   }
 
-  function beendeModus({ karteZeigen = true, ausHistorie = false } = {}) {
+  function beendeModus({ karteZeigen = true } = {}) {
     zaehler += 1;
     if (!modus) return;
-    if (modus.historie && !ausHistorie) {
-      modus.historie = false;
-      dokument.defaultView?.history.back(); // der Eintrag der Zurück-Geste wird wieder abgebaut
-    }
-    modus.leiste.remove();
+    const { leiste, ausloeser } = modus;
+    const hatteFokus = leiste.contains(dokument.activeElement);
+    leiste.remove();
     modus = null;
+    atlas.rueckweg?.loese("laehmung");
     atlas.viewer?.zeigeLaehmung(null);
     if (karteZeigen) atlas.karteAn(true);
+    if (hatteFokus) ausloeser?.focus?.({ preventScroll: true });
   }
 
   /** Nerv wählen (oder null): Marker seiner Engstellen zeigen; Karte und Lähmungsbild einer früheren Wahl enden. */
@@ -175,6 +164,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
       modus.leiste.remove();
       modus = null;
       zaehler += 1;
+      atlas.rueckweg?.loese("laehmung");
     }
     raeumeMarkerAuf();
     nerv = struktur?.typ === "nerv" ? struktur : null;
@@ -189,7 +179,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
       knopf.type = "button";
       knopf.setAttribute("aria-label", `Engstelle ${e.name}: Karte öffnen`);
       knopf.append(neu("span", "engstelle-name", e.name));
-      knopf.addEventListener("click", () => oeffneKarte(e));
+      knopf.addEventListener("click", (klick) => oeffneKarte(e, { tastatur: klick.detail === 0, ausloeser: knopf }));
       ebene.append(knopf);
       return { e, knopf, punkt: null, frei: true };
     });
@@ -249,7 +239,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
   }
 
   /** Kleine Karte: Name, Kernsätze mit Quelle, Lähmungsbild, betroffene Muskeln (antippbar). */
-  function oeffneKarte(e) {
+  function oeffneKarte(e, { tastatur = false, ausloeser = null } = {}) {
     if (modus) return;
     schliesseKarte();
     const element = neu("section", "engstelle-karte glas");
@@ -274,7 +264,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     if (bild.hinweis) element.append(neu("span", "quelle", bild.hinweis));
     const zeigen = neu("button", "haupt-knopf zeigen", "Lähmungsbild zeigen");
     zeigen.type = "button";
-    zeigen.addEventListener("click", () => starteLaehmung(e));
+    zeigen.addEventListener("click", (klick) => starteLaehmung(e, { tastatur: klick.detail === 0, ausloeser: karte?.ausloeser ?? null }));
     element.append(zeigen);
     const ausfaelle = muskelChips(bild.ausfall, false);
     const schwache = muskelChips(bild.schwach, true);
@@ -285,11 +275,16 @@ export function erstelleEngstellen({ atlas, dokument }) {
       element.append(ul);
     }
     dokument.body.append(element);
-    karte = { e, element };
+    karte = { e, element, ausloeser };
+    atlas.rueckweg?.halte("engstellenkarte", schliesseKarte);
+    if (tastatur) {
+      element.tabIndex = -1; // per Tastatur geöffnet: der Fokus geht in die Karte
+      element.focus({ preventScroll: true });
+    }
   }
 
   /** Lähmungsbild: Muskelebene an, ausfallende Muskeln in Warnfarbe, Überschrift mit dem Bild, „zurück“ beendet. */
-  async function starteLaehmung(e) {
+  async function starteLaehmung(e, { tastatur = false, ausloeser = null } = {}) {
     const mein = ++zaehler;
     const viewer = atlas.viewer;
     if (!viewer) return;
@@ -321,13 +316,9 @@ export function erstelleEngstellen({ atlas, dokument }) {
     leiste.append(kopfzeile, neu("p", "unter", `Engstelle ${e.name}: ${ausfall.length + schwach.length} Muskeln${schwach.length ? " (davon " + schwach.length + " zweitrangig)" : ""}`));
     if (e.bild.hinweis) leiste.append(neu("p", "bild-hinweis", e.bild.hinweis));
     dokument.body.append(leiste);
-    modus = { e, leiste, historie: false };
-    try {
-      dokument.defaultView.history.pushState({ laehmung: e.id }, "");
-      modus.historie = true;
-    } catch {
-      /* ohne Verlauf bleibt der Knopf */
-    }
+    modus = { e, leiste, ausloeser };
+    atlas.rueckweg?.halte("laehmung", () => beendeModus());
+    if (tastatur) zurueck.focus({ preventScroll: true }); // per Tastatur geöffnet: der Fokus geht in die Leiste
   }
 
   /** Abschnitt „Engstellen“ in die Nervenkarte (nach dem Zeichnen der Karte); je Engstelle Name und „Lähmungsbild zeigen“. */
@@ -354,7 +345,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
       const zeigen = neu("button", "leise-knopf", "Lähmungsbild zeigen");
       zeigen.type = "button";
       zeigen.setAttribute("aria-label", `Lähmungsbild zeigen: ${e.bild.titel} (${e.name})`);
-      zeigen.addEventListener("click", () => starteLaehmung(e));
+      zeigen.addEventListener("click", (klick) => starteLaehmung(e, { tastatur: klick.detail === 0, ausloeser: karte?.ausloeser ?? null }));
       const li = neu("li");
       li.append(name, zeigen);
       ul.append(li);

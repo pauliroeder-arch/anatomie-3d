@@ -265,7 +265,7 @@ function beobachteTastatur(dokument) {
 
 const RUECKGAENGIG_MS = 10_000;
 
-export function baueOberflaeche(dokument) {
+export function baueOberflaeche(dokument, { rueckweg } = {}) {
   const element = (id) => dokument.getElementById(id);
   const lage = element("lage");
   const fehler = element("fehler");
@@ -287,13 +287,31 @@ export function baueOberflaeche(dokument) {
   element("suchform").addEventListener("submit", (ereignis) => ereignis.preventDefault());
   const suchfeld = baueSuchfeld(dokument, element("suche"), element("vorschlaege"));
 
-  // Escape schließt die Karte, ohne Karte beendet es die Isolierung; außer ein anderes Element hat die Taste schon
-  // verbraucht (Vorschlagsliste, Dialog).
+  // Escape wirkt wie die Zurück-Geste: es schließt die oberste offene Ebene (Karte, Blatt, Lähmungsbild); ohne Ebene
+  // beendet es die Isolierung. Außer ein anderes Element hat die Taste schon verbraucht (Vorschlagsliste, Dialog).
   dokument.addEventListener("keydown", (ereignis) => {
-    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open || element("einstellungen").open || element("willkommen").open || element("fokus-dialog").open) return;
+    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || dokument.querySelector("dialog[open]")) return;
+    if (rueckweg?.schliesseOberste()) return void ereignis.preventDefault();
     if (!karte.hidden) schliesseKarte();
     else if (!isoliertLeiste.hidden) allesZeigen();
   });
+  // Die Zurück-Geste schließt Dialoge und das Heute-Blatt (sie melden sich selbst beim Stapel, solange sie offen sind).
+  for (const name of ["quellen", "einstellungen", "willkommen", "fokus-dialog"]) rueckweg?.beobachteDialog(element(name));
+  rueckweg?.beobachteAufklapper(element("heute-chip"), "heute", () => element("heute-zu").click());
+  // Die Vorschlagsliste bedient man per Pfeiltasten im Suchfeld (Combobox), sie ist kein eigener Tab-Stopp.
+  element("vorschlaege").tabIndex = -1;
+  // Willkommen per Escape geschlossen und der Fokus hat kein Ziel: er geht ins Suchfeld (nicht am Handy: dort käme die Tastatur).
+  {
+    const willkommen = element("willkommen");
+    let perEscape = false;
+    willkommen.addEventListener("keydown", (ereignis) => ereignis.key === "Escape" && (perEscape = true));
+    willkommen.addEventListener("close", () => {
+      const tastatur = perEscape;
+      perEscape = false;
+      const ohneZiel = !dokument.activeElement || dokument.activeElement === dokument.body;
+      if (tastatur && ohneZiel) element("suche").focus({ preventScroll: true });
+    });
+  }
   element("alles-zeigen").addEventListener("click", () => allesZeigen());
   zurueckChip.addEventListener("click", () => zurueck());
 
@@ -346,6 +364,8 @@ export function baueOberflaeche(dokument) {
     zeigeKarte(modell, rueckrufe) {
       schliesseKarte = rueckrufe.beiSchliessen;
       zeigeKarte(karte, modell, rueckrufe);
+      if (modell) rueckweg?.halte("karte", () => schliesseKarte());
+      else rueckweg?.loese("karte");
       karte.dataset.typ = modell?.typ ?? "";
       karte.dataset.art = ART_DES_TYPS[modell?.typ] ?? "";
       if (!modell) karte.classList.remove("voll");
@@ -524,18 +544,22 @@ export function baueOberflaeche(dokument) {
     quizKarte: {
       zeigeFrage(frage, rueckrufe) {
         schliesseKarte = rueckrufe.beiSchliessen ?? (() => {});
+        rueckweg?.loese("karte"); // eine Quiz-Karte ist keine Ebene der Zurück-Geste
         zeigeFrage(karte, frage, rueckrufe);
       },
       zeigeWertung(frage, wertungen, rueckrufe) {
         schliesseKarte = rueckrufe.beiSchliessen ?? (() => {});
+        rueckweg?.loese("karte"); // eine Quiz-Karte ist keine Ebene der Zurück-Geste
         zeigeWertung(karte, frage, wertungen, rueckrufe);
       },
       zeigeStapelEnde(ergebnis, rueckrufe) {
         schliesseKarte = () => {};
+        rueckweg?.loese("karte"); // eine Quiz-Karte ist keine Ebene der Zurück-Geste
         zeigeStapelEnde(karte, ergebnis, rueckrufe);
       },
       verberge() {
         schliesseKarte = () => {};
+        rueckweg?.loese("karte"); // eine Quiz-Karte ist keine Ebene der Zurück-Geste
         verbergeQuiz(karte);
       },
     },
@@ -600,7 +624,7 @@ export function baueOberflaeche(dokument) {
     /** Ebenen-Blatt (langer Druck auf eine Ebene): durchsicht(name, anteil), nurDiese(name), isoliere(name) → Promise,
      *  allesZeigen(), stand(name) → { prozent, isoliert }. */
     verbindeEbenenBlatt(an) {
-      ebenenBlatt = erstelleEbenenBlatt(dokument, { namen: EBENEN_NAMEN, an: { ...an, karteZu: () => !karte.hidden && schliesseKarte() } });
+      ebenenBlatt = erstelleEbenenBlatt(dokument, { namen: EBENEN_NAMEN, rueckweg, an: { ...an, karteZu: () => !karte.hidden && schliesseKarte() } });
     },
     /** Blatt neu zeigen (Stand der Durchsicht oder Isolierung hat sich geändert). */
     aktualisiereEbenenBlatt() {
