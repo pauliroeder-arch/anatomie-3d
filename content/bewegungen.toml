@@ -982,3 +982,989 @@ quellen = [
   "Muskeln: A3 (DC) (siehe docs/inhalte/bewegungen.md)",
 ]
 
+[[bewegung]]
+id = "schulter-anteversion"
+gelenk = "Schultergelenk (Art. humeri)"
+bewegung = "Anteversion (Vorheben)"
+normwert_grad = 170
+spanne = [160, 180]
+werte = [
+  { wert = 170, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – Elevation „bis maximal 170°“" },
+  { wert = 160, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – Elevation 150–170°" },
+  { wert = 160, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – Extension/Flexion 40/0/160" },
+  { wert = 170, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 40°-0°-170°" },
+  { wert = 180, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Schulterflexion 180°" },
+]
+gegenbewegung = ["schulter-retroversion"]
+agonisten = [
+  "deltoideus-clavicularis-r",
+  "pectoralis-major-r",
+]
+synergisten = [
+  "deltoideus-acromialis-r",
+  "coracobrachialis-r",
+  "biceps-brachii-caput-longum-r",
+  "biceps-brachii-caput-breve-r",
+]
+antagonisten = [
+  "deltoideus-spinalis-r",
+  "teres-major-r",
+  "teres-minor-r",
+  "latissimus-dorsi-r",
+  "triceps-brachii-caput-longum-r",
+]
+hinweis = "Messdefinition: Gesamtbewegung des Arms (NNM, Schultergelenk + Schultergürtel + Wirbelsäule). Das Schultergelenk allein erreicht nur etwa 90° (WP, DC); mit 90° gerechnet wäre das Ergebnis eine andere Größe und nicht vergleichbar. Hier nicht gemittelt. Arbeitsweise: Armerhebung über die Horizontale braucht zusätzlich den Schultergürtel (Serratus anterior: Anteversion und Elevation des Arms; siehe Schultergürtel)"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Schultergelenk",
+  "https://de.wikipedia.org/wiki/Schultergelenk",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "schulter-retroversion"
+gelenk = "Schultergelenk (Art. humeri)"
+bewegung = "Retroversion (Rückheben)"
+normwert_grad = 45
+spanne = [40, 50]
+werte = [
+  { wert = 50, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – „bis maximal 50°“" },
+  { wert = 40, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – „bis 40°“" },
+  { wert = 40, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – Extension/Flexion 40/0/160" },
+  { wert = 40, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 40°-0°-170°" },
+]
+gegenbewegung = ["schulter-anteversion"]
+agonisten = [
+  "deltoideus-spinalis-r",
+  "teres-major-r",
+  "teres-minor-r",
+]
+synergisten = [
+  "deltoideus-acromialis-r",
+  "latissimus-dorsi-r",
+  "triceps-brachii-caput-longum-r",
+]
+antagonisten = [
+  "deltoideus-clavicularis-r",
+  "pectoralis-major-r",
+  "coracobrachialis-r",
+  "biceps-brachii-caput-longum-r",
+  "biceps-brachii-caput-breve-r",
+]
+hinweis = "Spanne 40–50°. AMBOSS nennt für das Schultergelenk isoliert 30° (nicht gezählt, andere Messdefinition). Arbeitsweise: Teres major: Schürzengriff"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Schultergelenk",
+  "https://de.wikipedia.org/wiki/Schultergelenk",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "schulter-abduktion"
+gelenk = "Schultergelenk (Art. humeri)"
+bewegung = "Abduktion (Abspreizen)"
+normwert_grad = 175
+spanne = [160, 180]
+werte = [
+  { wert = 180, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – bis 90° im Schultergelenk, mit Schultergürtel und Wirbelsäule bis 180°" },
+  { wert = 160, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – Elevation 150–170°, volle 180° nur mit Wirbelsäule" },
+  { wert = 180, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – Abduktion/Adduktion 180-0-20 bis 40" },
+  { wert = 180, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – Abduktion/Adduktion 180/0/40" },
+  { wert = 180, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Schulterabduktion 180°" },
+]
+gegenbewegung = ["schulter-adduktion"]
+agonisten = [
+  "deltoideus-acromialis-r",
+  "supraspinatus-r",
+]
+synergisten = [
+  "deltoideus-clavicularis-r",
+  "deltoideus-spinalis-r",
+  "infraspinatus-r",
+  "biceps-brachii-caput-longum-r",
+]
+antagonisten = [
+  "pectoralis-major-r",
+  "latissimus-dorsi-r",
+  "teres-major-r",
+  "teres-minor-r",
+  "coracobrachialis-r",
+  "subscapularis-r",
+]
+hinweis = "Messdefinition: Gesamtbewegung des Arms. Im Schultergelenk allein nur bis 90° (WP, DC); über 90° hilft der Schultergürtel (Elevation bis 150–170°), 180° nur mit Wirbelsäule und Außenrotation. DC-NNM und DC-Schulter sind verschiedene Artikel mit derselben Zahl, beide gezählt. Arbeitsweise: Supraspinatus ist bis etwa 15° wichtigster Agonist, dann übernimmt der Deltoideus; Deltoideus (Pars acromialis) leistet bis etwa 60° die Hauptarbeit"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Schultergelenk",
+  "https://de.wikipedia.org/wiki/Schultergelenk",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "schulter-adduktion"
+gelenk = "Schultergelenk (Art. humeri)"
+bewegung = "Adduktion (Heranführen)"
+normwert_grad = 35
+spanne = [30, 45]
+werte = [
+  { wert = 30, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – 20 bis 40°" },
+  { wert = 45, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – „bis 45°“" },
+  { wert = 30, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – 20–40°" },
+  { wert = 40, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 180/0/40" },
+]
+gegenbewegung = ["schulter-abduktion"]
+agonisten = [
+  "pectoralis-major-r",
+  "latissimus-dorsi-r",
+  "teres-major-r",
+]
+synergisten = [
+  "teres-minor-r",
+  "coracobrachialis-r",
+  "subscapularis-r",
+  "triceps-brachii-caput-longum-r",
+  "biceps-brachii-caput-breve-r",
+  "infraspinatus-r",
+]
+antagonisten = [
+  "deltoideus-acromialis-r",
+  "supraspinatus-r",
+]
+hinweis = "Spanne 30–45°. AMBOSS nennt für das Schultergelenk isoliert 20° (nicht gezählt). Arbeitsweise: Latissimus dorsi zieht bei fixiertem Arm den Rumpf heran (Klettern). Pectoralis major ist bei fixierten Armen Atemhilfsmuskel"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Schultergelenk",
+  "https://de.wikipedia.org/wiki/Schultergelenk",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "schulter-innenrotation"
+gelenk = "Schultergelenk (Art. humeri)"
+bewegung = "Innenrotation"
+normwert_grad = 85
+spanne = [70, 95]
+werte = [
+  { wert = 70, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – Oberarm anliegend" },
+  { wert = 95, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – Oberarm anliegend; bei 90° Abduktion 70°" },
+  { wert = 90, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – Außen-/Innenrotation 60/0/90" },
+  { wert = 90, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 90°-0°-90°" },
+]
+gegenbewegung = ["schulter-aussenrotation"]
+agonisten = [
+  "subscapularis-r",
+  "pectoralis-major-r",
+  "latissimus-dorsi-r",
+  "teres-major-r",
+]
+synergisten = [
+  "deltoideus-clavicularis-r",
+  "coracobrachialis-r",
+  "biceps-brachii-caput-longum-r",
+]
+antagonisten = [
+  "infraspinatus-r",
+  "teres-minor-r",
+  "supraspinatus-r",
+  "deltoideus-spinalis-r",
+]
+hinweis = "Oberarm am Körper anliegend. Bei 90° abduziertem Oberarm 70° (WP). AMBOSS nennt isoliert 70° (nicht gezählt). Arbeitsweise: Subscapularis spannt die Kapsel"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Schultergelenk",
+  "https://de.wikipedia.org/wiki/Schultergelenk",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "schulter-aussenrotation"
+gelenk = "Schultergelenk (Art. humeri)"
+bewegung = "Außenrotation"
+normwert_grad = 65
+spanne = [50, 90]
+werte = [
+  { wert = 60, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – Oberarm anliegend" },
+  { wert = 50, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – 40–60° Oberarm anliegend; bei 90° Abduktion 70°" },
+  { wert = 60, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 60/0/90" },
+  { wert = 90, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 90°-0°-90° (höchster Wert)" },
+]
+gegenbewegung = ["schulter-innenrotation"]
+agonisten = [
+  "infraspinatus-r",
+  "teres-minor-r",
+]
+synergisten = [
+  "supraspinatus-r",
+  "deltoideus-spinalis-r",
+]
+antagonisten = [
+  "subscapularis-r",
+  "pectoralis-major-r",
+  "latissimus-dorsi-r",
+  "teres-major-r",
+  "deltoideus-clavicularis-r",
+]
+hinweis = "Oberarm anliegend. Bei 90° abduziertem Oberarm 70° (WP). Gumpert 90° ist der höchste Wert (Ausreißer nach oben, wegen der Mittelungs-Regel mitgezählt). AMBOSS nennt isoliert 60° (nicht gezählt). Arbeitsweise: Rotatorenmanschette (Supraspinatus, Infraspinatus, Teres minor, Subscapularis) führt und sichert das Gelenk, trägt mehr zur Stabilität bei als die Bänder (DC, WP)"
+quellen = [
+  "Muskeln: A3b (DC/WP); [DC Schultergelenk](https://flexikon.doccheck.com/de/Schultergelenk), [WP Schultergelenk](https://de.wikipedia.org/wiki/Schultergelenk) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Schultergelenk",
+  "https://de.wikipedia.org/wiki/Schultergelenk",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "schultergurtel-elevation"
+gelenk = "Schultergürtel"
+bewegung = "Elevation (Schulter heben)"
+werte = []
+gegenbewegung = ["schultergurtel-depression"]
+agonisten = [
+  "trapezius-descendens-r",
+  "levator-scapulae-r",
+]
+synergisten = [
+  "rhomboideus-major-r",
+  "rhomboideus-minor-r",
+]
+antagonisten = [
+  "trapezius-ascendens-r",
+  "pectoralis-minor-r",
+  "subclavius-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Trapezius (Pars descendens): Lastentragen (zieht Scapula nach kranial-medial)"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "schultergurtel-depression"
+gelenk = "Schultergürtel"
+bewegung = "Depression (Schulter senken)"
+werte = []
+gegenbewegung = ["schultergurtel-elevation"]
+agonisten = [
+  "trapezius-ascendens-r",
+  "pectoralis-minor-r",
+]
+synergisten = [
+  "subclavius-r",
+]
+antagonisten = [
+  "trapezius-descendens-r",
+  "levator-scapulae-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Subclavius hält mit dem Pectoralis minor die V. subclavia offen"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "schultergurtel-protraktion"
+gelenk = "Schultergürtel"
+bewegung = "Protraktion (Scapula nach ventral)"
+werte = []
+gegenbewegung = ["schultergurtel-retraktion"]
+agonisten = [
+  "serratus-anterior-r",
+  "pectoralis-minor-r",
+]
+synergisten = []
+antagonisten = [
+  "trapezius-transversa-r",
+  "rhomboideus-major-r",
+  "rhomboideus-minor-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Serratus anterior fixiert die Scapula am Thorax; Pectoralis minor ist bei fixierten Armen Atemhilfsmuskel"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "schultergurtel-retraktion"
+gelenk = "Schultergürtel"
+bewegung = "Retraktion (Scapula zur Wirbelsäule)"
+werte = []
+gegenbewegung = ["schultergurtel-protraktion"]
+agonisten = [
+  "trapezius-transversa-r",
+  "rhomboideus-major-r",
+  "rhomboideus-minor-r",
+]
+synergisten = []
+antagonisten = [
+  "serratus-anterior-r",
+  "pectoralis-minor-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Rhomboideus major/minor fixieren die Scapula am Rumpf"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "schultergurtel-scapula-rotation"
+gelenk = "Schultergürtel"
+bewegung = "Scapula-Rotation (Angulus inferior nach lateral)"
+werte = []
+gegenbewegung = []
+gegenbewegung_hinweis = "Gegenrichtung (Angulus inferior nach medial) hat nur den Levator scapulae als Muskel."
+agonisten = [
+  "serratus-anterior-r",
+  "trapezius-descendens-r",
+  "trapezius-ascendens-r",
+]
+synergisten = []
+antagonisten = [
+  "levator-scapulae-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Armerhebung über die Horizontale: Trapezius (Pars ascendens) und Serratus anterior drehen die Scapula mit"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "ellenbogen-flexion"
+gelenk = "Ellenbogengelenk (Art. cubiti)"
+bewegung = "Flexion (Beugung)"
+ausgangsstellung = "gestreckter Ellenbogen, Unterarm in Mittelstellung zwischen Supination und Pronation (Daumen zeigt nach vorn)"
+normwert_grad = 145
+spanne = [140, 150]
+werte = [
+  { wert = 150, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode – Streckung/Beugung 10-0-150" },
+  { wert = 150, quelle = "https://de.wikipedia.org/wiki/Ellenbogengelenk – „bis zu 150°“" },
+  { wert = 150, quelle = "https://flexikon.doccheck.com/de/Ellenbogengelenk – „bis zu 150°“" },
+  { wert = 150, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – Beugung 150°, Streckung 10°" },
+  { wert = 140, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 10/0/130–150, Mitte 140°" },
+  { wert = 140, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Ellbogenbeugung 140°" },
+  { wert = 140, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Ellbogenflexion 140°" },
+]
+gegenbewegung = ["ellenbogen-extension"]
+agonisten = [
+  "brachialis-r",
+  "biceps-brachii-caput-longum-r",
+  "biceps-brachii-caput-breve-r",
+]
+synergisten = [
+  "brachioradialis-r",
+  "pronator-teres-r",
+  "extensor-carpi-radialis-longus-r",
+  "extensor-carpi-radialis-brevis-r",
+]
+antagonisten = [
+  "triceps-brachii-caput-longum-r",
+  "triceps-brachii-caput-laterale-r",
+  "triceps-brachii-caput-mediale-r",
+  "anconeus-r",
+]
+hinweis = "Mittel 145° (Spanne 140–150°). Neutralstellung laut WP: gestreckter Ellenbogen, Unterarm in Mittelstellung. Arbeitsweise: Aktive Ellenbogenbewegung kommt hauptsächlich von der Oberarmmuskulatur (WP)"
+quellen = [
+  "Muskeln: A3b (DC/WP); [WP Ellenbogengelenk](https://de.wikipedia.org/wiki/Ellenbogengelenk) (siehe docs/inhalte/bewegungen.md)",
+  "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
+  "https://de.wikipedia.org/wiki/Ellenbogengelenk",
+  "https://flexikon.doccheck.com/de/Ellenbogengelenk",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "ellenbogen-extension"
+gelenk = "Ellenbogengelenk (Art. cubiti)"
+bewegung = "Extension (Streckung)"
+ausgangsstellung = "gestreckter Ellenbogen, Unterarm in Mittelstellung zwischen Supination und Pronation (Daumen zeigt nach vorn)"
+normwert_grad = 10
+spanne = [0, 10]
+werte = [
+  { wert = 10, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode" },
+  { wert = 10, quelle = "https://de.wikipedia.org/wiki/Ellenbogengelenk – Überstreckbarkeit bei Kindern und Frauen ca. 10°" },
+  { wert = 10, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 10, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 10/0/130–150" },
+  { wert = 0, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Ellbogenextension 0°" },
+]
+gegenbewegung = ["ellenbogen-flexion"]
+agonisten = [
+  "triceps-brachii-caput-longum-r",
+  "triceps-brachii-caput-laterale-r",
+  "triceps-brachii-caput-mediale-r",
+]
+synergisten = [
+  "anconeus-r",
+]
+antagonisten = [
+  "brachialis-r",
+  "biceps-brachii-caput-longum-r",
+  "biceps-brachii-caput-breve-r",
+  "brachioradialis-r",
+  "pronator-teres-r",
+  "extensor-carpi-radialis-longus-r",
+  "extensor-carpi-radialis-brevis-r",
+]
+hinweis = "Überstreckung; bei Kindern und Frauen ca. 10° (WP). Physiopedia nennt 0°. Arbeitsweise: Triceps brachii (Caput laterale) fixiert das Gelenk bei Feinbewegungen der Hand"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
+  "https://de.wikipedia.org/wiki/Ellenbogengelenk",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "unterarm-pronation"
+gelenk = "Unterarm (Articulationes radioulnares)"
+bewegung = "Pronation"
+ausgangsstellung = "Mittelstellung des Unterarms (Daumen zeigt nach vorn)"
+normwert_grad = 85
+spanne = [80, 90]
+werte = [
+  { wert = 85, quelle = "https://flexikon.doccheck.com/de/Ellenbogengelenk – 80–90°" },
+  { wert = 85, quelle = "https://de.wikipedia.org/wiki/Ellenbogengelenk – 80–90°" },
+  { wert = 90, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 90°-0°-90°" },
+  { wert = 90, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 90/0/90" },
+  { wert = 80, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – 80°" },
+  { wert = 80, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – 80°" },
+]
+gegenbewegung = ["unterarm-supination"]
+agonisten = [
+  "pronator-teres-r",
+  "pronator-quadratus-r",
+]
+synergisten = [
+  "flexor-carpi-radialis-r",
+  "brachioradialis-r",
+  "anconeus-r",
+]
+antagonisten = [
+  "supinator-r",
+  "biceps-brachii-caput-longum-r",
+  "biceps-brachii-caput-breve-r",
+  "abductor-pollicis-longus-r",
+]
+hinweis = "Pro-/Supination im proximalen und distalen Radioulnargelenk (DC, WP). Dippold (LMU) nennt als akzeptabel Pronation bis 75° (nicht gezählt, keine Normwert-Angabe). Arbeitsweise: Pronator quadratus stabilisiert das distale Radioulnargelenk"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Ellenbogengelenk",
+  "https://de.wikipedia.org/wiki/Ellenbogengelenk",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "unterarm-supination"
+gelenk = "Unterarm (Articulationes radioulnares)"
+bewegung = "Supination"
+ausgangsstellung = "Mittelstellung des Unterarms (Daumen zeigt nach vorn)"
+normwert_grad = 85
+spanne = [80, 90]
+werte = [
+  { wert = 85, quelle = "https://flexikon.doccheck.com/de/Ellenbogengelenk – 80–90°" },
+  { wert = 85, quelle = "https://de.wikipedia.org/wiki/Ellenbogengelenk – 80–90°" },
+  { wert = 90, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 90°-0°-90°" },
+  { wert = 90, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 90/0/90" },
+  { wert = 80, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – 80°" },
+  { wert = 80, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – 80°" },
+]
+gegenbewegung = ["unterarm-pronation"]
+agonisten = [
+  "biceps-brachii-caput-longum-r",
+  "biceps-brachii-caput-breve-r",
+  "supinator-r",
+]
+synergisten = [
+  "abductor-pollicis-longus-r",
+  "brachioradialis-r",
+]
+antagonisten = [
+  "pronator-teres-r",
+  "pronator-quadratus-r",
+  "flexor-carpi-radialis-r",
+]
+hinweis = "Dippold (LMU) nennt als akzeptabel Supination bis 85° (nicht gezählt, keine Normwert-Angabe). Arbeitsweise: Supinator supiniert aus Pronation oder Neutral-Null-Stellung."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Ellenbogengelenk",
+  "https://de.wikipedia.org/wiki/Ellenbogengelenk",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "handgelenk-palmarflexion"
+gelenk = "Handgelenk (Articulationes radiocarpalis + mediocarpalis)"
+bewegung = "Palmarflexion"
+normwert_grad = 65
+spanne = [55, 80]
+werte = [
+  { wert = 80, quelle = "https://de.wikipedia.org/wiki/Handgelenk – „bis zu circa 80°“" },
+  { wert = 55, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 50–60°" },
+  { wert = 60, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 60, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 60, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)" },
+]
+gegenbewegung = ["handgelenk-dorsalextension"]
+agonisten = [
+  "flexor-carpi-radialis-r",
+  "flexor-carpi-ulnaris-r",
+  "palmaris-longus-r",
+]
+synergisten = [
+  "flexor-digitorum-superficialis-r",
+  "flexor-digitorum-profundus-r",
+  "flexor-pollicis-longus-r",
+]
+antagonisten = [
+  "extensor-carpi-radialis-longus-r",
+  "extensor-carpi-radialis-brevis-r",
+  "extensor-carpi-ulnaris-r",
+  "extensor-digitorum-r",
+]
+hinweis = "Spanne 55–80°; WP (80°) ist der höchste Wert. Arbeitsweise: Palmaris longus spannt die Palmaraponeurose und fehlt in etwa 20 % (DC) bzw. 9–13 % (WP) der Fälle"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://de.wikipedia.org/wiki/Handgelenk",
+  "https://flexikon.doccheck.com/de/Handgelenk",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "handgelenk-dorsalextension"
+gelenk = "Handgelenk (Articulationes radiocarpalis + mediocarpalis)"
+bewegung = "Dorsalextension"
+normwert_grad = 55
+spanne = [40, 70]
+werte = [
+  { wert = 70, quelle = "https://de.wikipedia.org/wiki/Handgelenk – „bis zu circa 70°“" },
+  { wert = 50, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 40–60°" },
+  { wert = 40, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 60, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 60, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)" },
+]
+gegenbewegung = ["handgelenk-palmarflexion"]
+agonisten = [
+  "extensor-carpi-radialis-longus-r",
+  "extensor-carpi-radialis-brevis-r",
+  "extensor-carpi-ulnaris-r",
+]
+synergisten = [
+  "extensor-digitorum-r",
+]
+antagonisten = [
+  "flexor-carpi-radialis-r",
+  "flexor-carpi-ulnaris-r",
+  "palmaris-longus-r",
+  "flexor-digitorum-superficialis-r",
+  "flexor-digitorum-profundus-r",
+  "flexor-pollicis-longus-r",
+]
+hinweis = "Spanne 40–70°; Gumpert (40°) der niedrigste, WP (70°) der höchste Wert."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://de.wikipedia.org/wiki/Handgelenk",
+  "https://flexikon.doccheck.com/de/Handgelenk",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "handgelenk-radialabduktion"
+gelenk = "Handgelenk (Articulationes radiocarpalis + mediocarpalis)"
+bewegung = "Radialabduktion"
+normwert_grad = 20
+spanne = [20, 25]
+werte = [
+  { wert = 20, quelle = "https://de.wikipedia.org/wiki/Handgelenk – „bis zu circa 20°“" },
+  { wert = 25, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 20–30°" },
+  { wert = 20, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 20, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Radialduktion 20°" },
+]
+gegenbewegung = ["handgelenk-ulnarabduktion"]
+agonisten = [
+  "flexor-carpi-radialis-r",
+  "abductor-pollicis-longus-r",
+]
+synergisten = [
+  "extensor-carpi-radialis-longus-r",
+  "extensor-carpi-radialis-brevis-r",
+]
+antagonisten = [
+  "flexor-carpi-ulnaris-r",
+  "extensor-carpi-ulnaris-r",
+  "extensor-digitorum-r",
+  "extensor-digiti-minimi-r",
+]
+hinweis = "Spanne 20–25°."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://de.wikipedia.org/wiki/Handgelenk",
+  "https://flexikon.doccheck.com/de/Handgelenk",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "handgelenk-ulnarabduktion"
+gelenk = "Handgelenk (Articulationes radiocarpalis + mediocarpalis)"
+bewegung = "Ulnarabduktion"
+normwert_grad = 30
+spanne = [20, 40]
+werte = [
+  { wert = 40, quelle = "https://de.wikipedia.org/wiki/Handgelenk – „bis zu circa 40°“" },
+  { wert = 35, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 30–40°" },
+  { wert = 25, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 30, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 20, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Ulnarduktion 20°" },
+]
+gegenbewegung = ["handgelenk-radialabduktion"]
+agonisten = [
+  "flexor-carpi-ulnaris-r",
+  "extensor-carpi-ulnaris-r",
+]
+synergisten = [
+  "extensor-digitorum-r",
+  "extensor-digiti-minimi-r",
+]
+antagonisten = [
+  "flexor-carpi-radialis-r",
+  "abductor-pollicis-longus-r",
+  "extensor-carpi-radialis-longus-r",
+  "extensor-carpi-radialis-brevis-r",
+]
+hinweis = "Spanne 20–40°."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://de.wikipedia.org/wiki/Handgelenk",
+  "https://flexikon.doccheck.com/de/Handgelenk",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "finger-mcp-flexion"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Flexion im Grundgelenk (MCP)"
+normwert_grad = 90
+spanne = [86, 90]
+werte = [
+  { wert = 90, quelle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar) – Fingergrundgelenk 0–90°" },
+  { wert = 86, quelle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar) – Zeigefinger MCP im Mittel ca. 86°" },
+]
+gegenbewegung = ["finger-mcp-extension"]
+agonisten = [
+  "lumbricales-manus-r",
+  "interossei-palmares-r",
+  "interossei-dorsales-manus-r",
+]
+synergisten = [
+  "flexor-digitorum-superficialis-r",
+  "flexor-digitorum-profundus-r",
+]
+antagonisten = [
+  "extensor-digitorum-r",
+  "extensor-indicis-r",
+  "extensor-digiti-minimi-r",
+]
+hinweis = "Nur zwei Quellen. Wert gilt für Zeigefinger bis Kleinfinger nur als Richtwert."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "finger-pip-flexion"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Flexion im Mittelgelenk (PIP)"
+normwert_grad = 100
+spanne = [97, 100]
+werte = [
+  { wert = 100, quelle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar) – PIP 0–100°" },
+  { wert = 100, quelle = "https://de.wikipedia.org/wiki/Fingergelenk – Mittelgelenke „um 100°“" },
+  { wert = 97, quelle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar) – Zeigefinger PIP im Mittel ca. 97°" },
+]
+gegenbewegung = ["finger-pip-dip-extension"]
+agonisten = [
+  "flexor-digitorum-superficialis-r",
+  "flexor-digitorum-profundus-r",
+]
+synergisten = []
+antagonisten = [
+  "extensor-digitorum-r",
+  "lumbricales-manus-r",
+  "interossei-palmares-r",
+  "interossei-dorsales-manus-r",
+]
+hinweis = "Drei Quellen; PMC9218764 und WP-Finger gleiche Zahl, evtl. gleiche Primärquelle."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://de.wikipedia.org/wiki/Fingergelenk",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "finger-dip-flexion"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Flexion im Endgelenk (DIP)"
+normwert_grad = 75
+spanne = [70, 82]
+werte = [
+  { wert = 70, quelle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar) – DIP 0–70°" },
+  { wert = 70, quelle = "https://de.wikipedia.org/wiki/Fingergelenk – Endgelenke „um 70°“" },
+  { wert = 82, quelle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar) – Zeigefinger DIP im Mittel ca. 82°" },
+]
+gegenbewegung = ["finger-pip-dip-extension"]
+agonisten = [
+  "flexor-digitorum-profundus-r",
+]
+synergisten = []
+antagonisten = [
+  "extensor-digitorum-r",
+  "lumbricales-manus-r",
+  "interossei-palmares-r",
+  "interossei-dorsales-manus-r",
+]
+hinweis = "Spanne 70–82°: Tabellen/WP 70°, Messstudie Zeigefinger ca. 82°. Arbeitsweise: Flexor digitorum profundus = Ursprung der Mm. lumbricales"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://de.wikipedia.org/wiki/Fingergelenk",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "finger-mcp-extension"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Extension im Grundgelenk (MCP)"
+werte = []
+gegenbewegung = ["finger-mcp-flexion"]
+agonisten = [
+  "extensor-digitorum-r",
+  "extensor-indicis-r",
+  "extensor-digiti-minimi-r",
+]
+synergisten = []
+antagonisten = [
+  "flexor-digitorum-superficialis-r",
+  "flexor-digitorum-profundus-r",
+  "lumbricales-manus-r",
+  "interossei-palmares-r",
+  "interossei-dorsales-manus-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "finger-pip-dip-extension"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Extension in Mittel- und Endgelenken (PIP/DIP)"
+werte = []
+gegenbewegung = ["finger-pip-flexion", "finger-dip-flexion"]
+agonisten = [
+  "extensor-digitorum-r",
+  "lumbricales-manus-r",
+  "interossei-palmares-r",
+  "interossei-dorsales-manus-r",
+]
+synergisten = []
+antagonisten = [
+  "flexor-digitorum-superficialis-r",
+  "flexor-digitorum-profundus-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "finger-abduktion"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Abduktion (Spreizen)"
+werte = []
+gegenbewegung = ["finger-adduktion"]
+agonisten = [
+  "interossei-dorsales-manus-r",
+]
+synergisten = [
+  "abductor-digiti-minimi-manus-r",
+]
+antagonisten = [
+  "interossei-palmares-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "finger-adduktion"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Adduktion (zum Mittelfinger)"
+werte = []
+gegenbewegung = ["finger-abduktion"]
+agonisten = [
+  "interossei-palmares-r",
+]
+synergisten = []
+antagonisten = [
+  "interossei-dorsales-manus-r",
+  "abductor-digiti-minimi-manus-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "kleinfinger-mcp-flexion"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Kleinfinger: Flexion im Grundgelenk"
+werte = []
+gegenbewegung = []
+gegenbewegung_hinweis = "Gegenbewegung ist die Extension des Kleinfingers (Extensor digiti minimi, dort als Antagonist geführt); eigene Zeile fehlt."
+agonisten = [
+  "flexor-digiti-minimi-brevis-manus-r",
+]
+synergisten = []
+antagonisten = [
+  "extensor-digiti-minimi-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "kleinfinger-opposition"
+gelenk = "Fingergelenke (Finger II–V)"
+bewegung = "Kleinfinger: Opposition"
+werte = []
+gegenbewegung = []
+gegenbewegung_hinweis = "A3b nennt keinen Gegenspieler."
+agonisten = [
+  "opponens-digiti-minimi-manus-r",
+]
+synergisten = []
+antagonisten = []
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "daumen-flexion"
+gelenk = "Daumengelenke"
+bewegung = "Daumen: Flexion"
+werte = []
+gegenbewegung = ["daumen-extension"]
+agonisten = [
+  "flexor-pollicis-longus-r",
+  "flexor-pollicis-brevis-r",
+]
+synergisten = []
+antagonisten = [
+  "extensor-pollicis-longus-r",
+  "extensor-pollicis-brevis-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Flexor pollicis longus unterstützt die Beugung im Handgelenk"
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "daumen-extension"
+gelenk = "Daumengelenke"
+bewegung = "Daumen: Extension"
+werte = []
+gegenbewegung = ["daumen-flexion"]
+agonisten = [
+  "extensor-pollicis-longus-r",
+  "extensor-pollicis-brevis-r",
+]
+synergisten = []
+antagonisten = [
+  "flexor-pollicis-longus-r",
+  "flexor-pollicis-brevis-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "daumen-abduktion"
+gelenk = "Daumengelenke"
+bewegung = "Daumen: Abduktion (Palmar- und Radialabduktion)"
+werte = []
+gegenbewegung = ["daumen-adduktion"]
+agonisten = [
+  "abductor-pollicis-brevis-r",
+  "abductor-pollicis-longus-r",
+]
+synergisten = [
+  "extensor-pollicis-brevis-r",
+]
+antagonisten = [
+  "adductor-pollicis-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "daumen-adduktion"
+gelenk = "Daumengelenke"
+bewegung = "Daumen: Adduktion (zum Zeigefinger)"
+werte = []
+gegenbewegung = ["daumen-abduktion"]
+agonisten = [
+  "adductor-pollicis-r",
+]
+synergisten = []
+antagonisten = [
+  "abductor-pollicis-brevis-r",
+  "abductor-pollicis-longus-r",
+]
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "daumen-opposition"
+gelenk = "Daumengelenke"
+bewegung = "Daumen: Opposition"
+werte = []
+gegenbewegung = []
+gegenbewegung_hinweis = "A3b nennt keinen Gegenspieler; Reposition steht in keiner Quelle."
+agonisten = [
+  "opponens-pollicis-r",
+]
+synergisten = [
+  "flexor-pollicis-brevis-r",
+  "abductor-pollicis-brevis-r",
+  "adductor-pollicis-r",
+]
+antagonisten = []
+hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+quellen = [
+  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
