@@ -9,7 +9,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | Recherche Bewegungen | session_01N3Bf6QC7Acm1ZXNzQqVs9f | claude/recherche-bewegungen | docs/inhalte/bewegungen.md | **gemergt 18.12. 01:50** (64 Bewegungen) |
 | P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js, info.js, willkommen.js, meldungen.js, fortschritt.js | **gemergt 02:57** (npm test 161) + Folge je Nutzer-ID + Flacker-Fix gemergt 03:09 (npm test 252) – **abgeschlossen** |
 | P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | **gemergt inkl. Folge 07:45** (npm test 266) – abgeschlossen |
-| P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js, main.js | **gemergt 03:08** (npm test 252; e2e beim Kind 206) – abgeschlossen |
+| P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js | gemergt; **Folge 13:38**: Überlappung Engstellen-Karte am iPhone SE (Audit) |
 | P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute.js, heuteblatt.js, fortschritt.js, leitner.js, quizsteuerung.js | **abgeschlossen** (inkl. Chip-Zeile-Fix 08:27; e2e beim Kind 246/247, Rest = Feinschliff-Test 7 „Weggenommenes…“ Doppeltipp-Timeout unter Last, einzeln grün → QA/Flaky-Liste) |
 | Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
 | QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **gemergt 13:02** (`docs/bestandsaufnahme/2026-12-17-qa-audit.md`, 8 Aufträge) – abgeschlossen |
@@ -20,7 +20,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
 | Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **wieder angestoßen 12:51** |
 | Knochen-Relief (Teil A) | session_01N3Bf6LSfR2H3ffZq6JNGS9 | claude/knochen-relief | pipeline (AO/Krümmung), viewer.js Knochenmaterial, knochen.glb | **läuft ab 12:51** (Teil B nach P1b) |
-| QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **läuft ab 13:02** |
+| QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **gemergt 13:38** (npm test 296; e2e beim Kind 245/248, Rest Zeit/Last) – abgeschlossen. Offen: Quiz-Schritt-Chips 36 px (P1b) |
 | QA-Robust (Audit-Aufträge 4+7+8) | session_01N3Bf6PJ5ZRfQU37sKuu97K | claude/qa-robust | main.js, ebenenblatt.js, oberflaeche.js, fortschritt.js, Tests | **läuft ab 13:02** |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
