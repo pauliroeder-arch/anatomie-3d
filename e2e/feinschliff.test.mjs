@@ -216,21 +216,48 @@ async function treffpunkt(seite, id, weitWeg = null) {
   }, { ziel: id, weit: weitWeg });
 }
 
-/** Erst einmal antippen (wählt, zeigt Marker), dann an anderer Stelle derselben Struktur doppelt antippen. */
+/** Wartet, bis die Kamera steht: die Bildschirmposition der Struktur ändert sich über mehrere Bilder nicht mehr.
+ *  Ein Flug oder das Ausschwingen (etwa nach „Rücke ins Freie“) verschiebt sonst den Treffpunkt zwischen Messen und Tippen. */
+function kameraRuhig(seite, id) {
+  return seite.waitForFunction(
+    (x) => {
+      const p = window.__atlas.bildschirmPosition(x);
+      const alt = window.__ruhe;
+      if (p && alt && alt.id === x && Math.hypot(alt.x - p.x, alt.y - p.y) < 0.5) alt.n += 1;
+      else window.__ruhe = p ? { id: x, x: p.x, y: p.y, n: 0 } : null;
+      return Boolean(window.__ruhe && window.__ruhe.n >= 8);
+    },
+    id,
+    { polling: "raf", timeout: 60_000 },
+  );
+}
+
+/** Erst einmal antippen (wählt, zeigt Marker), dann an anderer Stelle derselben Struktur doppelt antippen. Jeder Schritt
+ *  misst den Treffpunkt neu, nachdem die Kamera steht, und wiederholt sich bei einem Fehlschlag, statt 30 s zu warten. */
 async function doppeltipp(seite, id) {
-  const erste = await treffpunkt(seite, id);
-  assert.ok(erste, `${id} ist zu treffen`);
-  await seite.mouse.click(erste.x, erste.y);
-  await seite.waitForFunction((x) => window.__atlas.auswahl() === x, id);
-  const p = await treffpunkt(seite, id, erste);
-  assert.ok(p, `${id} hat eine zweite Stelle`);
+  let erste = null;
+  for (let versuch = 0; versuch < 6 && !erste; versuch++) {
+    await kameraRuhig(seite, id);
+    const punkt = await treffpunkt(seite, id);
+    assert.ok(punkt, `${id} ist zu treffen`);
+    await seite.mouse.click(punkt.x, punkt.y);
+    const gewaehlt = await seite
+      .waitForFunction((x) => window.__atlas.auswahl() === x, id, { timeout: 4000 })
+      .then(() => true, () => false);
+    if (gewaehlt) erste = punkt;
+  }
+  assert.ok(erste, `${id} lässt sich antippen`);
   // Zwei Tipps gelten nur unter 300 ms als Doppeltipp (Zeitstempel der Zeigerereignisse). Unter Last brauchen die zwei Klicks
-  // über die Leitung länger: dann das Paar wiederholen, bis die Struktur weg ist (höchstens 4 Mal).
-  for (let versuch = 0; versuch < 4; versuch++) {
+  // über die Leitung länger: dann das Paar wiederholen, bis die Struktur weg ist (höchstens 6 Mal).
+  let p = null;
+  for (let versuch = 0; versuch < 6; versuch++) {
+    await kameraRuhig(seite, id); // das Wählen kann die Kamera noch ins Freie rücken
+    p = await treffpunkt(seite, id, erste);
+    assert.ok(p, `${id} hat eine zweite Stelle`);
     await seite.mouse.click(p.x, p.y);
     await seite.mouse.click(p.x, p.y);
     const weg = await seite
-      .waitForFunction((x) => window.__atlas.weggenommen().includes(x), id, { timeout: 1500 })
+      .waitForFunction((x) => window.__atlas.weggenommen().includes(x), id, { timeout: 3000 })
       .then(() => true, () => false);
     if (weg) break;
   }
@@ -239,7 +266,6 @@ async function doppeltipp(seite, id) {
 
 test("7: Doppeltipp auf einen Knochen nimmt ihn weg, Karte schließt, Chip zählt, Zurück und Alle zeigen", { timeout: 120_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
-  await seite.waitForTimeout(1500);
   assert.equal(await wegChip(seite).isHidden(), true);
   const p = await doppeltipp(seite, "femur-r"); // der erste Tipp wählt wie bisher, der zweite nimmt weg
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
@@ -249,7 +275,7 @@ test("7: Doppeltipp auf einen Knochen nimmt ihn weg, Karte schließt, Chip zähl
   await wegChip(seite).waitFor({ state: "visible" });
   assert.equal(await seite.locator("#weg-zahl").textContent(), "1 ausgeblendet");
   // Nach dem Ausblenden: nicht mehr zu sehen und nicht antippbar
-  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("femur-r").visible === false, null, { timeout: 2000 });
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("femur-r").visible === false, null, { timeout: 20_000 });
   assert.equal(await seite.evaluate((q) => window.__atlas.viewer.strahl(q.x, q.y).some((h) => h.id === "femur-r"), p), false);
   // Zweite Struktur
   await doppeltipp(seite, "tibia-r");
@@ -269,7 +295,7 @@ test("7: Doppeltipp auf einen Knochen nimmt ihn weg, Karte schließt, Chip zähl
 
 test("7: Doppeltipp auf leere Fläche setzt weiter die Ansicht zurück, Doppeltipp auf zwei verschiedene Strukturen nimmt nichts weg", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.waitForTimeout(1500);
+  await kameraRuhig(seite, "femur-r");
   const a = await treffpunkt(seite, "femur-r");
   await seite.mouse.click(a.x, a.y);
   await seite.mouse.click(a.x - 200, a.y - 20); // weit weg: kein Doppeltipp
@@ -284,11 +310,10 @@ test("7: Weggenommenes bleibt unabhängig von Isolierung; Ebene aus und an holt 
   const { seite } = await oeffne(t);
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
   await seite.waitForFunction(() => window.__atlas.viewer.ebenen.has("muskeln") && window.__atlas.ebenenAn().muskeln, null, { timeout: 30000 });
-  await seite.waitForTimeout(800);
   const id = "rectus-femoris-r";
   await doppeltipp(seite, id);
   await seite.waitForFunction((x) => window.__atlas.weggenommen().includes(x), id);
-  await seite.waitForFunction((x) => !window.__atlas.viewer.objekte.get(x).visible, id, { timeout: 2000 });
+  await seite.waitForFunction((x) => !window.__atlas.viewer.objekte.get(x).visible, id, { timeout: 20_000 });
   // Isolieren und Aufheben ändert nichts am Weggenommenen
   await seite.evaluate(() => window.__atlas.waehle("femur-r"));
   await seite.evaluate(() => window.__atlas.isoliere());
@@ -311,7 +336,6 @@ test("7: Weggenommenes bleibt unabhängig von Isolierung; Ebene aus und an holt 
 
 test("7: nicht im Quiz; Quizstart holt alles zurück", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.waitForTimeout(1500);
   await doppeltipp(seite, "femur-r");
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
   await seite.locator("#quiz-an").check();
@@ -327,7 +351,6 @@ test("7: nicht im Quiz; Quizstart holt alles zurück", { timeout: 120_000 }, asy
 
 test("7: reduzierte Bewegung – sofort weg, ohne Animation", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
-  await seite.waitForTimeout(1500);
   await doppeltipp(seite, "femur-r");
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("femur-r").visible), false, "sofort unsichtbar");
@@ -335,36 +358,36 @@ test("7: reduzierte Bewegung – sofort weg, ohne Animation", { timeout: 120_000
 
 test("7: Ausblenden dauert 280 ms mit Deckkraft und Schrumpfen", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.waitForTimeout(1500);
-  // Aufwärmen: die ersten Bilder nach dem Wegnehmen kosten (Programme, Puffer) mehrere hundert Millisekunden und
-  // fressen das Fenster des Ausblendens; erst danach wird gemessen.
-  await seite.evaluate(async () => {
-    const v = window.__atlas.viewer;
-    v.nimmWeg("femur-r");
-    await new Promise((r) => setTimeout(r, 900));
-    v.holeZurueck("femur-r");
-    await new Promise((r) => setTimeout(r, 900));
+  // Eingespeiste Uhr (Playwright-`clock`): performance.now() und Bildtakt laufen nur, wenn der Test sie weiterstellt. So
+  // misst der Test die Animation Bild für Bild (alle 20 ms), unabhängig davon, wie langsam der Rechner die Bilder zeichnet.
+  await seite.clock.install();
+  await seite.clock.pauseAt(new Date(Date.now() + 10_000));
+  const start = await seite.evaluate(() => {
+    const netz = window.__atlas.viewer.objekte.get("femur-r");
+    window.__norm = netz.matrix.elements[0];
+    window.__atlas.viewer.nimmWeg("femur-r");
+    return performance.now();
   });
-  const verlauf = await seite.evaluate(async () => {
-    const v = window.__atlas.viewer;
-    const netz = v.objekte.get("femur-r");
-    const proben = [];
-    const norm = netz.matrix.elements[0];
-    v.nimmWeg("femur-r");
-    const start = performance.now();
-    while (performance.now() - start < 420) {
-      await new Promise((r) => requestAnimationFrame(r));
-      proben.push({ t: Math.round(performance.now() - start), deckkraft: netz.material.opacity, skala: netz.matrix.elements[0] / norm, sichtbar: netz.visible });
-    }
-    return proben;
-  });
-  // Unter Last kann ein Bild lang dauern: irgendein Bild mitten im Ausblenden (nicht am Rand), statt eines festen Zeitfensters.
-  const mitte = verlauf.find((p) => p.t > 40 && p.t < 260 && p.deckkraft < 1);
-  assert.ok(mitte && mitte.deckkraft < 1 && mitte.deckkraft > 0, JSON.stringify(mitte));
-  assert.ok(mitte.skala < 1 && mitte.skala > 0.9, `Skala ${mitte.skala}`);
-  const ende = verlauf.at(-1);
-  assert.equal(ende.sichtbar, false);
-  assert.ok(verlauf.filter((p) => p.t < 250).every((p) => p.sichtbar), "bis ≈ 280 ms noch da");
+  const verlauf = [];
+  for (let i = 0; i < 20; i++) {
+    await seite.clock.runFor(20);
+    verlauf.push(
+      await seite.evaluate((t0) => {
+        const netz = window.__atlas.viewer.objekte.get("femur-r");
+        return { t: Math.round(performance.now() - t0), deckkraft: netz.material.opacity, skala: netz.matrix.elements[0] / window.__norm, sichtbar: netz.visible };
+      }, start),
+    );
+  }
+  const text = JSON.stringify(verlauf.map((p) => [p.t, +p.deckkraft.toFixed(2), +p.skala.toFixed(3), p.sichtbar]));
+  // Mitten im Ausblenden: durchscheinend und etwas geschrumpft
+  const mitte = verlauf.find((p) => p.t === 100);
+  assert.ok(mitte.deckkraft > 0 && mitte.deckkraft < 1 && mitte.sichtbar, text);
+  assert.ok(mitte.skala < 1 && mitte.skala > 0.9, `Skala ${mitte.skala} in ${text}`);
+  // Die Deckkraft sinkt Bild für Bild, bis das Netz nach 280 ms verschwindet
+  const waehrend = verlauf.filter((p) => p.t <= 260);
+  for (let i = 1; i < waehrend.length; i++) assert.ok(waehrend[i].deckkraft <= waehrend[i - 1].deckkraft, `Deckkraft steigt: ${text}`);
+  assert.ok(waehrend.every((p) => p.sichtbar), `bis 260 ms noch da: ${text}`);
+  assert.equal(verlauf.find((p) => p.t === 300).sichtbar, false, `nach 300 ms weg: ${text}`);
 });
 
 test("7: Chip-Stapel ohne Überlappung (Handy hoch, iPad quer, Desktop) mit Isoliert- und Zurück-Chip", { timeout: 150_000 }, async (t) => {

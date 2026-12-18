@@ -357,12 +357,27 @@ test("unbekanntes Feld oder fehlende Struktur: leeres Ergebnis ohne Absturz", ()
   assert.equal(b("os-coxae-r", "I", "N. femoralis").sicher, false, "Knochen haben keine Innervation");
 });
 
-test("sehr lange Antwort: richtige Teile werden trotzdem gefunden, Zeit bleibt klein", () => {
-  const fuell = "also ich würde sagen dass das ein ziemlich wichtiger muskel ist den man oft bei sport verletzt ".repeat(12);
-  const start = performance.now();
-  const r = b("brachialis-r", "A", `${fuell} Tuberositas ulnae ${fuell} und der Proc. coronoideus ${fuell}`);
+test("sehr lange Antwort: richtige Teile werden trotzdem gefunden, der Aufwand wächst nicht überlinear", () => {
+  const fuell = "also ich würde sagen dass das ein ziemlich wichtiger muskel ist den man oft bei sport verletzt ";
+  const antwort = (k) => `${fuell.repeat(k)} Tuberositas ulnae ${fuell.repeat(k)} und der Proc. coronoideus ${fuell.repeat(k)}`;
+  const r = b("brachialis-r", "A", antwort(12));
   assert.equal(r.sicher, true);
-  assert.ok(performance.now() - start < 50);
+  // Keine feste Millisekunden-Grenze (die kippt auf einem ausgelasteten Rechner), sondern ein Verhältnis: dreimal so viel
+  // Text darf höchstens ungefähr dreimal so viel kosten (Grenze ×6; ein quadratisches Wachstum gäbe ×9). Das Minimum
+  // aus mehreren Läufen schluckt Störungen durch andere Prozesse; beide Messungen leiden gleich unter der Last.
+  const dauer = (k) => {
+    const text = antwort(k);
+    let kleinste = Infinity;
+    for (let i = 0; i < 15; i++) {
+      const start = performance.now();
+      b("brachialis-r", "A", text);
+      kleinste = Math.min(kleinste, performance.now() - start);
+    }
+    return kleinste;
+  };
+  const klein = dauer(4);
+  const gross = dauer(12);
+  assert.ok(gross < Math.max(klein, 0.05) * 6, `4× Text: ${klein.toFixed(2)} ms, 12× Text: ${gross.toFixed(2)} ms`);
 });
 
 test("links und rechts bewerten gleich", () => {
