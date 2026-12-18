@@ -71,9 +71,14 @@ const STIL = `
 .engstelle-karte .quelle, .engstelle-karte .ungefaehr, .laehmung-leiste .bild-hinweis { display: block; color: var(--leise, #9aa4ad); font-size: 12px; }
 .engstelle-karte button, .laehmung-leiste button, .engstellen-liste button { min-height: 44px; }
 .engstelle-karte .schliessen { min-width: 44px; }
-.engstelle-karte .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
-.engstelle-karte .chip { min-height: 36px; padding: 4px 10px; border-radius: 14px; font: italic 600 13px/1.2 var(--schrift, Georgia, serif); }
-.engstelle-karte .chip[data-schwach] { opacity: .75; }
+.engstelle-karte .eng-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.engstelle-karte .eng-chips li { position: static; margin: 0; }
+.engstelle-karte .eng-chip {
+  position: static; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 12px 4px 10px; border-radius: 16px; white-space: normal; text-align: left;
+  font: italic 600 13px/1.2 var(--schrift, Georgia, serif); color: var(--eis, #8fd0f5); background: var(--glas-hell, rgb(236 242 248 / .07)); border: 1px solid var(--haar, rgb(222 234 245 / .1));
+}
+.engstelle-karte .eng-chip::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muskel, #d0645b); }
+.engstelle-karte .eng-chip[data-schwach] { opacity: .75; }
 .engstelle-karte .zeigen { margin-top: 10px; width: 100%; }
 .laehmung-leiste { max-height: none; overflow: visible; border-color: rgb(255 138 61 / .7); }
 .laehmung-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -235,7 +240,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     for (const id of ids) {
       const struktur = atlas.struktur(id);
       if (!struktur) continue;
-      const knopf = neu("button", "eintrag chip", struktur.latein);
+      const knopf = neu("button", "eng-chip", struktur.latein);
       knopf.type = "button";
       knopf.dataset.typ = "muskel";
       knopf.dataset.id = id;
@@ -280,7 +285,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     const schwache = muskelChips(bild.schwach, true);
     if (ausfaelle.length || schwache.length) {
       element.append(neu("h3", "", "Betroffene Muskeln"));
-      const ul = neu("ul", "chips");
+      const ul = neu("ul", "eng-chips");
       ul.append(...ausfaelle, ...schwache);
       element.append(ul);
     }
