@@ -69,7 +69,7 @@ test("Schalter blendet Suche aus und leert sie", { timeout: 90_000 }, async (t) 
   assert.equal(await seite.locator("#quiz-start").isVisible(), true);
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
   assert.equal(await seite.locator("#quizleiste").getByText("Fortschritt zurücksetzen").count(), 0);
-  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt wird nur bis zum Schließen gemerkt.");
+  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt bleibt in diesem Browser auf diesem Gerät.");
   sauber(geoeffnet);
 });
 
@@ -591,7 +591,7 @@ test("Ohne Speicher: Hinweis, Runde läuft", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffneRunde(t, { speicher: false });
   const { seite } = geoeffnet;
   await startRunde(seite);
-  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt wird nur bis zum Schließen gemerkt.");
+  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt bleibt in diesem Browser auf diesem Gerät.");
   assert.equal(await stand(seite), `Frage 1 von 10 · 0 von ${N} geschafft`);
   await antworte(seite);
   await warteFrage(seite);

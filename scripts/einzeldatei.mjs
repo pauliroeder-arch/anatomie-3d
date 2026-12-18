@@ -4,12 +4,14 @@
 // jede weitere eigene Datei antwortet mit 403. three.js und die Schrift kommen weiter von ihren CDNs.
 // Aufruf: npm run einzeldatei
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { MODELLE } from "../app/js/modell.js";
 
 const APP = new URL("../app/", import.meta.url);
+export const VERSION_META = '<meta name="version" content="entwicklung">';
 export const MODUL_SKRIPT = '<script type="module" src="js/main.js"></script>';
 export const GRENZE = 16 * 1024 * 1024; // Bytes: so groß darf eine Artefakt-Seite höchstens sein
 // Bytes: so groß darf die Seite höchstens sein, damit sie in der Claude-App öffnet (Stand 14.12.2026;
@@ -22,8 +24,10 @@ export const OPTIONALE_MODELLE = new Set(["organe"]);
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
  *  etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, touren, engstellen, modellUrls }) {
+export function baueSeite({ html, code, daten, touren, engstellen, modellUrls, version }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
+  if (version !== undefined && !/^[\w.-]{1,40}$/.test(version)) throw new Error(`Versionsstand ${JSON.stringify(version)} ungültig`);
+  if (version !== undefined && html.split(VERSION_META).length !== 2) throw new Error(`app/index.html: ${VERSION_META} genau einmal erwartet`);
   if (html.split("</body>").length !== 2) throw new Error("app/index.html: </body> genau einmal erwartet");
   for (const folge of ["</script", "<!--"]) {
     if (code.toLowerCase().includes(folge)) throw new Error(`Bündel enthält ${folge}: so kann es nicht in die Seite`);
@@ -35,6 +39,7 @@ export function baueSeite({ html, code, daten, touren, engstellen, modellUrls })
   // Erst </body>, dann der Code: Ein „</body>“ im Code bliebe so unberührt. Ersetzen per Funktion, sonst
   // blieben Folgen wie $& im Code nicht, was sie sind.
   const seite = html
+    .replace(VERSION_META, (alt) => (version === undefined ? alt : `<meta name="version" content="${version}">`))
     .replace(
       "</body>",
       () =>
@@ -84,6 +89,16 @@ export async function pruefeModellAssets(assets, ordner = APP) {
   return urls;
 }
 
+/** Kurz-ID des aktuellen Commits (mit „-geaendert“ bei ungesicherten Änderungen); ohne git „unbekannt“. */
+export function gitKurz() {
+  try {
+    const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return git("rev-parse", "--short", "HEAD") + (git("status", "--porcelain", "--", "app") ? "-geaendert" : "");
+  } catch {
+    return "unbekannt";
+  }
+}
+
 /** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map). */
 export async function baueEinzeldatei() {
   const [html, daten, touren, engstellen, assets, buendel] = await Promise.all([
@@ -103,7 +118,7 @@ export async function baueEinzeldatei() {
     }),
   ]);
   const modellUrls = await pruefeModellAssets(assets);
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, modellUrls });
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, modellUrls, version: gitKurz() });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;

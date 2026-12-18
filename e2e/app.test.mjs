@@ -704,7 +704,7 @@ test("Fehler melden: Zeile in die Zwischenablage", { timeout: 90_000 }, async (t
   await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
   await seite.locator("#karte").getByRole("button", { name: "Fehler melden" }).click();
   assert.equal(await seite.evaluate(() => window.__kopiert), "Fehler bei trochanter-major: ");
-  assert.match(await seite.locator("#karte [role=status]").innerText(), /Kopiert/);
+  assert.match(await seite.locator("#karte [role=status]").innerText(), /Kopiert. Schick die Zeile an die Person/);
   assert.equal(await seite.locator("#fehlerzeile").isVisible(), false);
 });
 
@@ -727,7 +727,39 @@ test("Zwischenablage verweigert: Zeile erscheint markiert zum Kopieren", { timeo
   assert.match(await feld.inputValue(), /^Fehler bei trochanter-major/);
   const markiert = await feld.evaluate((f) => [f.selectionStart, f.selectionEnd, f.value.length, document.activeElement === f]);
   assert.deepEqual(markiert, [0, markiert[2], markiert[2], true]);
-  assert.equal(await seite.getByText("Kopieren und im Chat einfügen.").isVisible(), true);
+  assert.equal(await seite.getByText("Kopieren und an die Person schicken, die dir den Link gegeben hat.").isVisible(), true);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Fehler melden mit Datenbank: Formular, anonyme Meldung, Danke", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, {
+    vorher: async (s) => {
+      await s.route("**/data/strukturen.json", mitPunkten(TROCHANTER));
+      await s.addInitScript(() => {
+        window.__meldungen = [];
+        const db = { collection: (name) => ({ add: async (daten) => window.__meldungen.push({ name, daten }) }), doc: () => ({ get: async () => ({ exists: false }), set: async () => {} }) };
+        window.claude = { use: async (n) => (n === "db" ? db : n === "user" ? { id: async () => "u1" } : null) };
+      });
+    },
+  });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
+  await seite.locator("#karte").getByRole("button", { name: "Fehler melden" }).click();
+  const feld = seite.locator("#melde-text");
+  await feld.waitFor({ state: "visible", timeout: 2000 });
+  const senden = seite.locator("#karte").getByRole("button", { name: "Senden" });
+  const kasten = await senden.boundingBox();
+  assert.ok(kasten.height >= 44 && kasten.width >= 44, "Tippfläche mindestens 44 px");
+  await feld.fill("Ansatz stimmt nicht");
+  await senden.click();
+  await seite.getByText("Danke – die Meldung ist angekommen.").waitFor({ timeout: 2000 });
+  const meldungen = await seite.evaluate(() => window.__meldungen);
+  assert.equal(meldungen.length, 1);
+  assert.equal(meldungen[0].name, "meldungen");
+  assert.deepEqual(Object.keys(meldungen[0].daten).sort(), ["art", "id", "text", "version", "zeit"]);
+  assert.equal(meldungen[0].daten.id, "trochanter-major");
+  assert.equal(meldungen[0].daten.text, "Ansatz stimmt nicht");
+  assert.equal(await seite.locator("#fehlerzeile").isVisible(), false);
   assert.deepEqual(konsolenfehler, []);
 });
 
