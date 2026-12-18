@@ -33,8 +33,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   // Einmalige Meldung in der Hinweiszeile der Leiste; verschwindet mit dem nächsten Start oder Quiz aus.
   let meldung = "";
 
+  // Der Regions-Filter der Ansicht gilt auch für den Vorrat der Abfrage.
+  const imVorrat = () => strukturen.filter((s) => atlas.regionErlaubt?.(s) ?? true);
   const gesamtText = () => {
-    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    const eintraege = vorrat(imVorrat(), atlas.ebenenAn());
     if (!eintraege.length) return null;
     return `${fortschritt.anzahlVon(eintraege.map((e) => e.schluessel))} von ${eintraege.length} geschafft`;
   };
@@ -48,7 +50,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     else if (stapel) text = `${standText(stapel)} · ${gesamt}`;
     else if (runde) text = `Alles geschafft · ${gesamt}`;
     else text = `Tippe eine Struktur an. · ${gesamt}`;
-    const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(strukturen, atlas.ebenenAn()).map((e) => e.schluessel)).length;
+    const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel)).length;
     ui.zeigeQuizStand({ text, runde, faellig, laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
@@ -246,7 +248,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
 
   /** Vorrat der Runde: bei einer Runde für ein Kapitel (oder „fällig“) dessen Schlüssel aus allen Ebenen, sonst die der
    *  eingeschalteten Ebenen. */
-  const rundenVorrat = () => (runden ? alle.filter((e) => runden.has(e.schluessel)) : vorrat(strukturen, atlas.ebenenAn()));
+  const rundenVorrat = () => (runden ? alle.filter((e) => runden.has(e.schluessel)) : vorrat(imVorrat(), atlas.ebenenAn()));
 
   /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. Mit `{ schluessel: [...] }` nur aus diesen
    *  (Kapitel-Quiz, „Wiederholen“); `{ behalte: true }` führt eine solche Runde fort („Nächste 10“). */
