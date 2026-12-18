@@ -193,6 +193,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
           // Karteikarte im freien Üben: die Note zählt sofort, dann ist die Karte zu
           const key = fragenDaten.schluessel ?? schluessel(struktur);
           fortschritt.bewerte(key, ergebnis.nurNote, { ausgang: fortschritt.karte(key) });
+          fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: ergebnis.nurNote !== "nochmal" });
           return tipp(null);
         }
         loeseAuf(struktur, fragenDaten, ergebnis.antworten, undefined, ergebnis);
@@ -301,6 +302,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
         if (ergebnis.nurNote) {
           // Karteikarte: die Note ist die Wertung („Nochmal“ zählt wie falsch)
           fortschritt.bewerte(key, ergebnis.nurNote, { ausgang: fortschritt.karte(key) });
+          fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: ergebnis.nurNote !== "nochmal" });
           return weiter(ergebnis.nurNote !== "nochmal");
         }
         loeseAuf(struktur, fragenDaten, ergebnis.antworten, weiter, ergebnis);
