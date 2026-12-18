@@ -48,6 +48,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - **Achtung:** `build/` der leitenden Sitzung ist seit P5 veraltet (anker.json ohne Schädelpunkte). Vor einem lokalen `build_inhalte.py` erst `build_knochen.py` + `build_muskeln.py` neu laufen lassen – oder Daten-Schritte in Kind-Chats (die holen `daten/` selbst über `scripts/daten_holen.sh`).
 - Offen aus P5: Organe Kopf/Hals fehlen (Larynx, Schilddrüse, Pharynx …), Kiefer leicht offen (Z-Anatomy-Pose), Os ethmoidale Zuordnung (Neuro- vs. Viszerokranium) im Protokoll.
 
+- 18.12. 08:21: **GitHub Pages aktiv** (Nutzer hat eingeschaltet). Deployment `success`: **https://pauliroeder-arch.github.io/lernatlas/** (Stand 5a0e024 = Heute, noch ohne Schädel). Künftige Updates: `npm run web` → Inhalt von `/home/user/lernatlas` ersetzen → push `main` → Pages baut selbst (Status über `repos/…/actions/runs`).
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
