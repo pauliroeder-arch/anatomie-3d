@@ -53,6 +53,17 @@ for (const [geraet, optionen] of Object.entries(GERAETE)) {
     await seite.waitForTimeout(2500);
     await seite.locator("#ansicht").screenshot({ path: `${ziel}${phase}-${geraet}-${name}.png` });
   }
+  // Röntgenblick: verdeckte Strukturen im Knie, gewählt mit Kameraflug der App
+  for (const [name, id] of [["8-kreuzband-vorn", "lig-cruciatum-anterius-r"], ["9-kreuzband-hinten", "lig-cruciatum-posterius-r"], ["10-meniskus-medial", "meniscus-medialis-r"]]) {
+    if (nur && !name.includes(nur)) continue;
+    await seite.evaluate(() => { for (const m of window.__atlas.viewer.objekte.values()) m.visible = true; });
+    await seite.evaluate(() => window.__atlas.zeigeEbene("baender", true));
+    await seite.waitForFunction((i) => window.__atlas.viewer.objekte.has(i), id, { timeout: 30000 });
+    await seite.evaluate((i) => window.__atlas.waehle(i, { fliegen: true, schild: false }), id);
+    await seite.waitForTimeout(3000);
+    await seite.locator("#ansicht").screenshot({ path: `${ziel}${phase}-${geraet}-${name}.png` });
+    await seite.evaluate(() => window.__atlas.waehle(null));
+  }
   console.log(geraet, "Obergrenze:", await seite.evaluate(() => localStorage.getItem("atlas-pixel-obergrenze")));
   if (konsolenfehler.length) console.log(geraet, konsolenfehler.slice(0, 3));
 }
