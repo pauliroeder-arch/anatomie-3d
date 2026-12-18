@@ -593,7 +593,7 @@ export function baueOberflaeche(dokument) {
     setzeIsoliert(an) {
       isoliertLeiste.hidden = !an;
       const knopf = karte.querySelector(".isolieren-knopf");
-      if (knopf) knopf.textContent = an ? "Alles zeigen" : "Isolieren";
+      if (knopf) (knopf.querySelector(".knopf-text") ?? knopf).textContent = an ? "Alles zeigen" : "Isolieren";
     },
     /** ebene(name, an: boolean) für die Schalter Knochen, Bänder, Nerven, Muskeln und Organe, durchsicht(anteil 0–0,8) für den Regler. */
     verbindeEbenen({ ebene, durchsicht }) {

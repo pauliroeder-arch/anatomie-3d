@@ -414,15 +414,15 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   border-radius: 50%; margin: -6px -6px 0 0; color: var(--leise);
 }
 .schliessen::before { content: ""; position: absolute; inset: -6px; }
-.fokus-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.fokus-knopf { min-height: 44px; color: var(--eis-tief); background: var(--eis); border-color: transparent; }
-.fokus-knopf:hover { background: #a9dcf8; }
+.karte-aktionen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.aktion-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
+.aktion-knopf svg { flex: none; }
 .fokus-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: min(50vh, 26rem); overflow-y: auto; }
 .fokus-eintrag { width: 100%; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; text-align: left; align-items: center; padding: 8px 14px; }
 .fokus-eintrag strong { font: italic 600 15px/1.2 var(--schrift); color: var(--eis); }
 .fokus-eintrag .art { color: var(--leise); font: 400 12px/1.2 var(--ui); }
 .fokus-eintrag .stand { grid-column: 2; grid-row: 1 / span 2; color: var(--leise); font: 600 13px/1 var(--ui); font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; }
-.isolieren-knopf { grid-column: 1 / -1; justify-self: start; margin-top: 14px; min-height: 44px; color: var(--eis); }
+.isolieren-knopf, .fokus-knopf { min-height: 44px; color: var(--eis); }
 .kern { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font: 400 17px/1.5 var(--schrift); }
 .kern li > strong:first-child { font: 600 13px/1 var(--ui); color: var(--leise); margin-right: .35em; }
 /* Einbuchstabige Marken („U:“, „A:“, „I:“) hängen in fester Spalte, der Text steht bündig */
