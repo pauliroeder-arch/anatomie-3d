@@ -193,6 +193,9 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       faellig.append(bau("p", "", d.hatDaten ? "Nichts fällig – gut gemacht." : "Noch nichts gelernt – such dir ein Kapitel aus oder starte eine Abfrage."), b);
     }
     const teile = [oben, sr, faellig];
+    if (atlas.pruefung) {
+      teile.push(abschnitt("Prüfung", zeile({ titel: bau("strong", "", "Mündliche Prüfung üben"), sub: "Zeigen, aufsagen, erklären – wie vor dem Prüfer", klasse: "pruefung-zeile", name: "pruefung", aktion: () => (schliesse({ fokus: false }), atlas.pruefung.oeffne()) })));
+    }
     const weiter = weiterZeile(d.heute.zuletzt);
     if (weiter) teile.push(abschnitt("Weiter, wo du warst", weiter));
     // Schwächen nur aus echten Antworten
@@ -447,5 +450,5 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   ordneChips();
   zeichne(); // sofort mit dem, was lokal da ist; nach `bereit` noch einmal mit dem gespeicherten Stand
 
-  return { oeffne, schliesse, offen: () => offen, zeichne };
+  return { oeffne, schliesse, offen: () => offen, zeichne, startRunde };
 }

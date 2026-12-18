@@ -1,0 +1,150 @@
+// Mündliche Prüfung üben: Ablauf mit getippten Antworten, Zeigen-Schritt, Rückmeldung, Ende, ohne window.claude und mit
+// nachgebildetem tts/sample. Die Uhr läuft echt, es wird nie gewartet.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp } from "./hilfen.mjs";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+async function oeffne(t, { zufall = 0.99, claude = false, breite = 390, hoehe = 844, kontext = {} } = {}) {
+  const g = await oeffneApp(browser, server.url, {
+    breite, hoehe, kontext: { hasTouch: true, reducedMotion: "reduce", ...kontext },
+    vorher: async (seite) => {
+      await seite.addInitScript(({ zufall, claude }) => {
+        localStorage.setItem("atlas.willkommen.gesehen", "1");
+        window.__quizZufall = () => zufall;
+        window.__aufrufe = { speak: [], sample: [] };
+        if (claude) {
+          window.claude = {
+            use: async (name) => {
+              if (name === "tts") return { speak: async (text) => void window.__aufrufe.speak.push(text), stop: () => {} };
+              if (name === "sample") {
+                const f = async (anfrage) => (window.__aufrufe.sample.push(anfrage), { text: "Dein Ansatz stimmt, der Ursprung fehlt." });
+                return f;
+              }
+              return null;
+            },
+          };
+        }
+      }, { zufall, claude });
+    },
+  });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  return g;
+}
+const sauber = ({ konsolenfehler, fremde }) => {
+  assert.deepEqual(konsolenfehler, []);
+  assert.deepEqual(fremde, []);
+};
+async function startePruefung(seite, { dauer = 5 } = {}) {
+  await seite.locator("#heute-chip").click();
+  await seite.locator("#heute.da").waitFor();
+  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.locator("#pruefung.da").waitFor();
+  await seite.locator("[data-thema=kapitel]").click();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator(`[data-dauer="${dauer}"]`).click();
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+}
+
+test("Ablauf ohne window.claude: Fragen, freie Antworten, Rückmeldung, Ende-Übersicht mit Wiederholen", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  assert.equal(await seite.evaluate(() => "claude" in window), false);
+  await startePruefung(seite);
+  assert.equal(await seite.locator("#pruefung-mic").count(), 0); // kein Diktat ohne Fähigkeit
+  assert.equal(await seite.locator("#pruefung-spricht").count(), 0); // headless: keine deutsche Stimme
+  let fragen = 0;
+  let gesehenLuecke = false;
+  for (let i = 0; i < 40 && (await seite.locator("#pruefung").getAttribute("data-phase")) === "gespraech"; i++) {
+    const frage = await seite.locator("#pruefung-frage").innerText();
+    assert.ok(frage.length > 3);
+    if (/Was ist das\?/.test(frage)) {
+      const ziel = await seite.evaluate(() => window.__atlas.pruefung.aktuell().struktur.latein);
+      await seite.locator("#pruefung-antwort").fill(ziel);
+    } else await seite.locator("#pruefung-antwort").fill("Ursprung Becken, Ansatz Femur");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-rueck").waitFor();
+    const text = await seite.locator("#pruefung-rueck").innerText();
+    assert.ok(text.length > 5);
+    if (/fehlt/.test(text)) gesehenLuecke = true;
+    fragen += 1;
+    await seite.locator("#pruefung-weiter").click();
+  }
+  assert.ok(fragen >= 3, `Fragen: ${fragen}`);
+  assert.ok(gesehenLuecke);
+  assert.equal(await seite.locator("#pruefung").getAttribute("data-phase"), "ende");
+  assert.match(await seite.locator(".pruef-prozent").innerText(), /Kernbegriffe getroffen: \d+ %/);
+  assert.ok((await seite.locator(".pruef-uzeile").count()) >= 1);
+  assert.equal(await seite.locator("#pruefung").innerText().then((x) => /Note|Punkte/.test(x)), false);
+  assert.ok(await seite.locator("#pruefung-wiederholen").isVisible());
+  await seite.locator("#pruefung-wiederholen").click();
+  await seite.locator("#quiz-an:checked").waitFor({ state: "attached" });
+  assert.equal(await seite.locator("#pruefung").isHidden(), true);
+  sauber(g);
+});
+
+test("Zeigen-Schritt: Tippen auf das Ziel zählt, „Weiß ich nicht“ zeigt das Ziel", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0 });
+  const { seite } = g;
+  await startePruefung(seite, { dauer: 10 });
+  assert.match(await seite.locator("#pruefung-frage").innerText(), /Zeigen Sie mir/);
+  const key = await seite.evaluate(() => window.__atlas.pruefung.aktuell().schritt.ziele[0]);
+  await seite.evaluate((k) => window.__atlas.pruefung.zeigen.tippeSchluessel(k), key);
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.equal(await seite.locator("#pruefung-rueck .pruef-feld").getAttribute("data-sicher"), "ja");
+  await seite.locator("#pruefung-weiter").click();
+  // nächste Frage des Gesprächs ist eine freie Antwort
+  await seite.locator("#pruefung-antwort").waitFor();
+  await seite.locator("#pruefung-weiss-nicht").click();
+  assert.match(await seite.locator("#pruefung-rueck").innerText(), /fehlt/);
+  sauber(g);
+});
+
+test("Zeigen: „Weiß ich nicht“ gilt als nicht gewusst und zeigt das Ziel", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0 });
+  const { seite } = g;
+  await startePruefung(seite);
+  await seite.locator("#pruefung-weiss-nicht").click();
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.equal(await seite.locator("#pruefung-rueck .pruef-feld").getAttribute("data-sicher"), "nein");
+  sauber(g);
+});
+
+test("Mit nachgebildetem tts und sample: Prüfer spricht, ausführliche Rückmeldung schickt nur Frage, Antwort, Kartenzeilen", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { claude: true });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.pruefeFaehigkeiten());
+  await seite.locator("#heute-chip").click();
+  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.locator("#pruefung-spricht").check();
+  await seite.locator("[data-thema=kapitel]").click();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  assert.ok((await seite.evaluate(() => window.__aufrufe.speak)).length >= 1);
+  await seite.locator("#pruefung-antwort").fill("Trochanter minor");
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-sample").click();
+  await seite.locator(".pruef-ki", { hasText: "Dein Ansatz stimmt" }).waitFor();
+  const anfrage = (await seite.evaluate(() => window.__aufrufe.sample))[0];
+  assert.match(anfrage, /Kartenzeilen:/);
+  assert.match(anfrage, /Antwort: Trochanter minor/);
+  assert.match(anfrage, /Ergänze nichts/);
+  assert.doesNotMatch(anfrage, /pauliroeder|@/);
+  sauber(g);
+});

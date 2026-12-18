@@ -1093,6 +1093,70 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .karte .engstellen-liste li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .karte .engstellen-liste .leise-knopf { justify-self: start; }
 /* ===== Ende QA-UI ===== */
+/* ===== P9 Mündliche Prüfung üben ===== */
+.pruefung {
+  position: absolute; z-index: 9; left: 50%; translate: -50% 0; width: min(32rem, calc(100% - 16px)); display: flex; flex-direction: column;
+  bottom: calc(var(--sicher-unten) + var(--dock-h) + 8px + var(--pruef-tastatur, 0px)); max-height: min(58svh, calc(var(--pruef-hoehe, 100svh) - 150px)); padding: 0 18px 14px; border-radius: 26px; overflow: hidden;
+  background: var(--glas-dicht-flaeche); opacity: 0; transform: translateY(28px); outline: none;
+  transition: transform var(--d-feder) var(--feder-ruhig), opacity 180ms var(--aus);
+}
+.pruefung.da { opacity: 1; transform: none; }
+.pruefung-kopf { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.pruefung-kopf h2 { flex: 1 1 auto; margin: 0; font: 600 20px/1.2 var(--ui); }
+.pruefung-kopf .schliessen { margin: 0; }
+.pruefung[data-phase="wahl"] #pruefung-beenden, .pruefung[data-phase="ende"] #pruefung-beenden { display: none; }
+.pruefung-inhalt { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 14px; align-content: start; padding: 2px 2px 4px 0; }
+.pruef-einleitung, .pruef-sub, .pruef-hinweis, .pruef-meldung { margin: 0; color: var(--leise); font-size: 14px; line-height: 1.4; }
+.pruef-gruppe { display: grid; gap: 8px; }
+.pruef-gruppe h3 { margin: 0; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.pruef-reihe, .pruef-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.pruef-wahl { min-height: 44px; min-width: 44px; padding: 0 16px; font-size: 15px; color: var(--leise); background: transparent; }
+.pruef-wahl[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.pruef-auswahl { min-height: 44px; width: 100%; padding: 0 12px; font: 500 15px var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar-2); border-radius: 14px; }
+.pruef-schalter { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; }
+.pruef-schalter input { width: 22px; height: 22px; accent-color: var(--eis); }
+.pruef-haupt { min-height: 48px; padding: 0 22px; font-size: 16px; color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.pruef-haupt:hover { background: #a9dcf8; }
+.pruef-leise { min-height: 44px; padding: 0 16px; font-size: 15px; color: var(--text); }
+.pruef-stand { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums slashed-zero; }
+.pruef-band { grid-column: 1 / -1; height: 4px; border-radius: 99px; background: var(--haar-2); overflow: hidden; }
+.pruef-band span { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--eis); transform-origin: left; transform: scaleX(var(--a, 1)); transition: transform 900ms linear; }
+.pruef-frage { margin: 0; font: 500 21px/1.35 var(--schrift); text-wrap: balance; }
+.pruef-eingabe { display: flex; gap: 8px; align-items: flex-start; }
+.pruef-antwort { flex: 1 1 auto; min-width: 0; min-height: 88px; max-height: 30svh; resize: none; padding: 12px 14px; font: 400 17px/1.4 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar-2); border-radius: 16px; }
+.pruef-antwort:focus-visible, .pruef-auswahl:focus-visible, .pruef-mic:focus-visible { outline: 2px solid var(--eis); outline-offset: 2px; }
+.pruef-mic { flex: none; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+.pruef-mic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pruef-mic[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis); }
+.pruef-rueck { display: grid; gap: 12px; animation: licht 220ms var(--aus); }
+.pruef-feld { display: grid; gap: 6px; }
+.pruef-feld h3 { margin: 0; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.pruef-zeilen { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.pruef-zeile { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.pruef-symbol { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pruef-symbol.getroffen, .pruef-symbol.sicher { color: var(--richtig, #7fd19a); }
+.pruef-symbol.luecke, .pruef-symbol.teilweise, .pruef-symbol.ueberzaehlig { color: #e8c170; }
+.pruef-symbol.nicht, .pruef-symbol.verwechslung { color: #f0907e; }
+.pruef-karte { font-size: 14px; color: var(--leise); }
+.pruef-karte summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.pruef-karte p { margin: 0 0 6px; }
+.pruef-quelle { display: inline-block; min-height: 32px; margin-right: 10px; color: var(--eis); overflow-wrap: anywhere; }
+.pruef-ki { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--glas-hell); font-size: 15px; line-height: 1.4; }
+.pruef-prozent { margin: 0; font: 600 26px/1.2 var(--ui); }
+.pruef-uebersicht { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pruef-uzeile { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 52px; padding: 6px 14px 6px 10px; border-radius: 16px; background: var(--glas-hell); }
+.pruef-uname em { font: italic 600 15px/1.25 var(--schrift); }
+.pruef-uname small { display: block; color: var(--leise); font: 400 12.5px/1.3 var(--ui); }
+.pruef-upro { color: var(--leise); font: 500 13px var(--ui); font-variant-numeric: tabular-nums; }
+@media (min-width: 700px) and (max-width: 899.98px) { .pruefung { width: min(600px, calc(100% - 16px)); } }
+@media (min-width: 900px) and (min-height: 501px) { .pruefung { bottom: calc(var(--rand) + var(--dock-h) + 12px + var(--pruef-tastatur, 0px)); } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .pruefung { top: var(--sicher-oben); bottom: var(--sq-rand); max-height: none; width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
+  .pruef-frage { font-size: 18px; }
+  .pruef-antwort { min-height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .pruef-band span { transition: none; } .pruef-rueck { animation: none; } }
+/* ===== Ende P9 ===== */
 </style>
 <!-- importmap:anfang -->
 <script type="importmap">
@@ -1225,6 +1289,15 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
       <button type="button" id="heute-zu" class="schliessen" aria-label="Schließen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div id="heute-inhalt" class="heute-inhalt"></div>
+  </section>
+  <!-- P9 Mündliche Prüfung üben -->
+  <section id="pruefung" class="pruefung glas" role="dialog" aria-modal="false" aria-labelledby="pruefung-titel" tabindex="-1" hidden>
+    <div class="pruefung-kopf">
+      <h2 id="pruefung-titel">Mündliche Prüfung</h2>
+      <button type="button" id="pruefung-beenden" class="leise-knopf">Beenden</button>
+      <button type="button" id="pruefung-zu" class="schliessen" aria-label="Schließen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div id="pruefung-inhalt" class="pruefung-inhalt"></div>
   </section>
   <section id="tour" class="tour glas einblend" role="group" aria-label="Geführte Tour" hidden>
     <div class="tour-kopf">
