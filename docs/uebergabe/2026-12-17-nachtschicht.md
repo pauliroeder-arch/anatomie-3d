@@ -12,13 +12,13 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js, main.js | **gemergt 03:08** (npm test 252; e2e beim Kind 206) – abgeschlossen |
 | P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute.js, heuteblatt.js, fortschritt.js, leitner.js, quizsteuerung.js | gemergt inkl. Folge; **e2e nach P5-Merge 242/243: Heute-Chip überdeckt Region-✕** → Fix beim Kind (gemeinsame Chip-Zeile) |
 | Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
-| QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **läuft ab 07:56** auf neuem Stand (inkl. Web-Ausgabe) |
+| QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **unterbrochen 08:26** (Limit 12 %) → nach Reset anstupsen |
 | P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | **gemergt 08:06** (15 Knochen, 9 Punkte, 19 Muskeln; pytest 410). Assets neu: knochen `/_blob/7f0bd67b…`, muskeln `/_blob/c1da4642…` |
 | P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
 | P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips/karteikarte, quiz*.js schlank | **läuft ab 07:46** |
 | Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **gemergt 08:12** (66 Bewegungen, 45 mit Mittelwert; Prüfskript OK) |
 | Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
-| Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **läuft ab 08:26** |
+| Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **unterbrochen 08:26** (Limit 12 %) → nach Reset anstupsen |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
@@ -51,6 +51,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 18.12. 08:25: Nutzer bestätigt: App lädt auf der Webseite; Thema Webseite abgeschlossen.
 - 18.12. 08:21: **GitHub Pages aktiv** (Nutzer hat eingeschaltet). Deployment `success`: **https://pauliroeder-arch.github.io/lernatlas/** (Stand 5a0e024 = Heute, noch ohne Schädel). Künftige Updates: `npm run web` → Inhalt von `/home/user/lernatlas` ersetzen → push `main` → Pages baut selbst (Status über `repos/…/actions/runs`).
+
+- 18.12. 08:26: Nutzer: nur noch **12 % Limit**. QA + Tasten unterbrochen, P1b + Chip-Fix laufen weiter. Wecker `trig_01BVw6khYuELWXfyuWPq7Exj` **11:50 UTC (12:50 Berlin)**. Release mit Schädel wartet auf Chip-Fix.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
