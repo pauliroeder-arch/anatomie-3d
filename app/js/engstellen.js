@@ -59,8 +59,8 @@ const STIL = `
 }
 .engstelle-marker.links .engstelle-name { left: auto; right: 36px; }
 .engstelle-karte, .laehmung-leiste {
-  position: absolute; z-index: 5; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem;
-  margin: 0 auto; padding: 12px 14px; border-radius: 18px; max-height: 46svh; overflow: auto; overscroll-behavior: contain;
+  position: fixed; z-index: 30; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem;
+  margin: 0 auto; padding: 12px 14px; border-radius: 18px; max-height: 52svh; overflow: auto; overscroll-behavior: contain;
   background: var(--glas-dicht-flaeche, rgb(19 26 33 / .92)); border: 1px solid rgb(143 208 245 / .45); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: var(--text, #eee8dc);
 }
@@ -74,8 +74,8 @@ const STIL = `
 .engstelle-karte .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .engstelle-karte .chip { min-height: 36px; padding: 4px 10px; border-radius: 14px; font: italic 600 13px/1.2 var(--schrift, Georgia, serif); }
 .engstelle-karte .chip[data-schwach] { opacity: .75; }
-.engstelle-karte .zeigen { margin-top: 12px; width: 100%; }
-.laehmung-leiste { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; border-color: rgb(255 138 61 / .7); }
+.engstelle-karte .zeigen { margin-top: 10px; width: 100%; }
+.laehmung-leiste { max-height: none; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; border-color: rgb(255 138 61 / .7); }
 .laehmung-leiste strong { grid-column: 1; font: italic 600 20px/1.2 var(--schrift, Georgia, serif); color: #ffa766; }
 .laehmung-leiste .unter { grid-column: 1; font-size: 13px; color: var(--leise, #9aa4ad); }
 .laehmung-leiste .hinweis { grid-column: 1 / -1; }
@@ -248,6 +248,10 @@ export function erstelleEngstellen({ atlas, dokument }) {
     element.append(neu("h3", "", `Lähmungsbild: ${bild.titel}`));
     if (bild.zeichen) element.append(fett(neu("p", "zeichen"), bild.zeichen));
     if (bild.hinweis) element.append(neu("span", "quelle", bild.hinweis));
+    const zeigen = neu("button", "haupt-knopf zeigen", "Lähmungsbild zeigen");
+    zeigen.type = "button";
+    zeigen.addEventListener("click", () => starteLaehmung(e));
+    element.append(zeigen);
     const ausfaelle = muskelChips(bild.ausfall, false);
     const schwache = muskelChips(bild.schwach, true);
     if (ausfaelle.length || schwache.length) {
@@ -256,11 +260,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
       ul.append(...ausfaelle, ...schwache);
       element.append(ul);
     }
-    const zeigen = neu("button", "haupt-knopf zeigen", "Lähmungsbild zeigen");
-    zeigen.type = "button";
-    zeigen.addEventListener("click", () => starteLaehmung(e));
-    element.append(zeigen);
-    atlas.viewer?.container.append(element);
+    dokument.body.append(element);
     karte = { e, element };
   }
 
@@ -288,7 +288,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     zurueck.type = "button";
     zurueck.addEventListener("click", () => beendeModus());
     leiste.append(zurueck);
-    viewer.container.append(leiste);
+    dokument.body.append(leiste);
     modus = { e, leiste };
   }
 

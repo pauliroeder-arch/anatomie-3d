@@ -1,0 +1,78 @@
+// Engstellen (P4): Marker bei Nervwahl, Karte öffnet, Lähmungsbild hebt die richtigen Muskeln hervor, zurück beendet.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp } from "./hilfen.mjs";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+async function oeffne(t) {
+  const g = await oeffneApp(browser, server.url, { breite: 393, hoehe: 852, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  return g;
+}
+const waehle = (seite, id) => seite.evaluate((i) => window.__atlas.waehle(i), id);
+
+test("N. ulnaris: zwei Ring-Marker, Tipp öffnet die Karte mit Kernsatz, Lähmungsbild und Muskeln", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await waehle(seite, "n-ulnaris-r");
+  const marker = seite.locator(".engstelle-marker");
+  await marker.first().waitFor({ state: "attached", timeout: 30_000 });
+  assert.equal(await marker.count(), 2);
+  assert.deepEqual(await marker.locator(".engstelle-name").allTextContents(), ["Sulcus nervi ulnaris", "Loge de Guyon (Canalis ulnaris)"]);
+  await seite.locator(".engstelle-marker", { hasText: "Sulcus nervi ulnaris" }).dispatchEvent("click");
+  const karte = seite.locator(".engstelle-karte");
+  await karte.waitFor({ state: "visible" });
+  assert.match(await karte.innerText(), /Sulcus nervi ulnaris[\s\S]*Musikantenknochen[\s\S]*Lähmungsbild: Krallenhand[\s\S]*Interossei/i);
+  assert.ok((await karte.locator(".chip").count()) >= 5);
+  // Liste in der Nervenkarte
+  assert.equal(await seite.locator("#karte .engstellen-liste li").count(), 2);
+  // Anderer Nerv ohne Engstelle: keine Marker, Karte weg
+  await waehle(seite, "n-musculocutaneus-r");
+  assert.equal(await seite.locator(".engstelle-marker").count(), 0);
+  assert.equal(await seite.locator(".engstelle-karte").count(), 0);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Fallhand: Lähmungsbild färbt die Streckmuskeln, nicht den Triceps; zurück beendet", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await waehle(seite, "n-radialis-r");
+  await seite.locator("#karte .engstellen-liste li", { hasText: "Sulcus nervi radialis" }).locator("text=Lähmungsbild zeigen").click();
+  const leiste = seite.locator(".laehmung-leiste");
+  await leiste.waitFor({ state: "visible", timeout: 60_000 });
+  assert.match(await leiste.innerText(), /Fallhand/);
+  const warn = await seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const w = (id) => v.objekte.get(id)?.material.userData.uniforms.uWarn.value;
+    return { ed: w("extensor-digitorum-r"), tri: w("triceps-brachii-caput-longum-r"), fl: w("flexor-carpi-radialis-r") };
+  });
+  assert.deepEqual(warn, { ed: 1, tri: 0.5, fl: 0 });
+  assert.equal(await seite.locator("#karte").isHidden(), true);
+  await leiste.locator("button").click();
+  await leiste.waitFor({ state: "detached" });
+  const danach = await seite.evaluate(() => window.__atlas.viewer.objekte.get("extensor-digitorum-r").material.userData.uniforms.uWarn.value);
+  assert.equal(danach, 0);
+  assert.equal(await seite.locator("#karte").isVisible(), true);
+});
+
+test("Fallfuß: Collum fibulae zeigt die fünf Fußheber und Fibularis", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await waehle(seite, "n-fibularis-communis-l");
+  await seite.locator(".engstelle-marker").waitFor({ state: "attached", timeout: 30_000 });
+  await seite.locator(".engstelle-marker").dispatchEvent("click");
+  await seite.locator(".engstelle-karte .zeigen").click();
+  await seite.locator(".laehmung-leiste").waitFor({ state: "visible", timeout: 60_000 });
+  const an = await seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.material.userData.uniforms.uWarn.value === 1).map(([id]) => id).sort());
+  assert.deepEqual(an, ["extensor-digitorum-longus-l", "extensor-hallucis-longus-l", "fibularis-brevis-l", "fibularis-longus-l", "tibialis-anterior-l"]);
+});
