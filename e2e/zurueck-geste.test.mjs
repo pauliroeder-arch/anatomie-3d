@@ -126,12 +126,12 @@ async function pruefeEbenen(t, adresse) {
   assert.deepEqual(await offene(seite), ["karte"], "die Karte ist wieder da");
   assert.equal(await imApp(seite, adresse), true);
 
-  // Stapel: Karte, darüber Heute: Zurück schließt erst Heute, dann die Karte
-  await tippe("#heute-chip");
-  await sichtbar(seite.locator("#heute"));
-  assert.deepEqual(await offene(seite), ["karte", "heute"]);
+  // Stapel: Karte, darüber der Info-Dialog: Zurück schließt erst den Dialog, dann die Karte
+  await tippe("#quellen-knopf");
+  await sichtbar(seite.locator("#quellen"));
+  assert.deepEqual(await offene(seite), ["karte", "quellen"]);
   await zurueck(seite);
-  await weg(seite.locator("#heute"));
+  await weg(seite.locator("#quellen"));
   assert.deepEqual(await offene(seite), ["karte"]);
   await zurueck(seite);
   await weg(seite.locator("#karte"));
