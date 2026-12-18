@@ -10,6 +10,7 @@ import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleHeute } from "./heuteblatt.js";
+import { erstellePruefungsblatt } from "./pruefungsblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleWillkommen } from "./willkommen.js";
@@ -466,7 +467,7 @@ function fokusKnoepfe(struktur) {
   if (!struktur || !fokus || atlas.quiz.an()) return [];
   const gelenk = (g) => ({ text: `${g.deutsch || g.latein} abfragen`, beiKlick: () => atlas.starteFokus(g.id) });
   if (struktur.typ === "knochen" && fokus.pool(struktur.id)?.schluessel.length) {
-    return [{ text: "Darüber abfragen", beiKlick: () => atlas.starteFokus(struktur.id) }, ...fokus.gelenkeDes(struktur.id).map(gelenk)];
+    return [{ text: "Darüber abfragen", beiKlick: () => atlas.starteFokus(struktur.id) }, { text: "Mündlich prüfen", beiKlick: () => atlas.pruefung?.oeffne({ fokus: struktur.id }) }, ...fokus.gelenkeDes(struktur.id).map(gelenk)];
   }
   if (struktur.typ === "knorpel") return fokus.gelenkeDesKnorpels(struktur).map(gelenk);
   return [];
@@ -609,6 +610,7 @@ async function ladeInhalte() {
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
+    atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
     atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
     ui.verbindeQuiz({
       schalter: (an) => {

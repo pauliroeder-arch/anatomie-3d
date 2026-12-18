@@ -1,0 +1,673 @@
+// Blatt „Mündliche Prüfung üben“: Thema und Dauer wählen, Gespräch führen, Übersicht. Die Logik steht in pruefung.js;
+// hier nur Darstellung und Verdrahtung (Zeigen aus zeigen.js, Leitner/Heute über fortschritt). Texte nur per textContent.
+// Claude-Fähigkeiten (tts, dictation, sample) nur, wo `window.claude.use` sie liefert; nie Pflicht.
+import { baueBewertungskontext } from "./bewertung.js";
+import { ladeEngstellen } from "./engstellen.js";
+import { kapitelAus, kapitelId } from "./heute.js";
+import { schluessel } from "./pruefen.js";
+import { DAUERN, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, planeGespraech } from "./pruefung.js";
+import { EBENE_DER_ART } from "./quiz.js";
+import { erstelleZeigen } from "./zeigen.js";
+
+const SVG = "http://www.w3.org/2000/svg";
+const ZU_MS = 340;
+const SPRECHER_KEY = "lernatlas:pruefer-spricht";
+const IOS_HINWEIS_KEY = "lernatlas:diktat-hinweis";
+const NOTE = { sicher: "gut", luecke: "schwer", nicht: "nochmal" };
+const STATUS_TEXT = { sicher: "sicher", luecke: "lückenhaft", nicht: "nicht gewusst" };
+const SYMBOL = {
+  sicher: "M4.5 12.5 9.5 17.5 19.5 6.5",
+  getroffen: "M4.5 12.5 9.5 17.5 19.5 6.5",
+  luecke: "M4 13c2.5-4 4.500-4 6.500 0s4 4 6.500 0",
+  nicht: "M6 6l12 12M18 6 6 18",
+  vorab: "M4.5 12.5 9.5 17.5 19.5 6.5",
+  verwechslung: "M7 8h11l-3-3M17 16H6l3 3",
+  ueberzaehlig: "M12 6v7M12 17v.5",
+  teilweise: "M4 13c2.5-4 4.500-4 6.500 0s4 4 6.500 0",
+};
+
+const lokal = () => {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+};
+const lies = (k) => {
+  try {
+    return lokal()?.getItem(k) ?? null;
+  } catch {
+    return null;
+  }
+};
+const schreib = (k, w) => {
+  try {
+    lokal()?.setItem(k, w);
+  } catch {
+    /* Speicher gesperrt: gilt nur bis zum Schließen */
+  }
+};
+const mmss = (ms) => {
+  const s = Math.ceil(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+/** `atlas` wie in main.js, `fortschritt`, `strukturen`, `gelenke`. `uhr`/`zufall`/`fenster` lassen sich in Tests ersetzen. */
+export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke = [], dokument = document, fenster = window, uhr = () => Date.now(), zufall = Math.random }) {
+  const blatt = dokument.getElementById("pruefung");
+  const inhalt = dokument.getElementById("pruefung-inhalt");
+  const nachId = new Map(strukturen.map((s) => [s.id, s]));
+  const idsVonKey = new Map();
+  for (const s of strukturen) {
+    const key = schluessel(s);
+    if (!idsVonKey.has(key)) idsVonKey.set(key, []);
+    idsVonKey.get(key).push(s.id);
+  }
+  const kapitel = kapitelAus(strukturen);
+  const zeigen = erstelleZeigen({ atlas, nachId, idsVon: (key) => idsVonKey.get(key) ?? [] });
+  const still = () => Boolean(fenster.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+
+  let offen = false;
+  let schliessTimer = null;
+  let kontext = null;
+  let engstellen = null;
+  let lauf = null; // { p, dauer, takt, mic, … }
+  let ebenenVorher = null; // Ebenen vor der Prüfung: kommen am Ende zurück
+  let wahl = { thema: "querbeet", fokus: null, kapitel: null, dauer: STANDARD_DAUER };
+
+  // ---------- Fähigkeiten (alle optional) ----------
+  const claudeNutzen = async (name) => {
+    try {
+      return (await fenster.claude?.use?.(name)) ?? null;
+    } catch {
+      return null;
+    }
+  };
+  const faehig = { tts: null, dictation: null, sample: null, geprueft: false };
+  async function pruefeFaehigkeiten() {
+    if (faehig.geprueft) return;
+    faehig.geprueft = true;
+    [faehig.tts, faehig.dictation, faehig.sample] = await Promise.all(["tts", "dictation", "sample"].map(claudeNutzen));
+    if (lauf) zeichneGespraech();
+    else if (offen) zeichneWahl();
+  }
+  const synthese = () => fenster.speechSynthesis ?? null;
+  const deutscheStimme = () => synthese()?.getVoices?.().find((v) => /^de/i.test(v.lang)) ?? null;
+  const sprechenMoeglich = () => Boolean(faehig.tts || (synthese() && deutscheStimme()));
+  const prueferSpricht = () => sprechenMoeglich() && lies(SPRECHER_KEY) === "ja";
+  function sprich(text) {
+    if (!prueferSpricht() || !text) return;
+    if (faehig.tts) return void faehig.tts.speak(text, { language: "de" }).catch(() => {});
+    try {
+      synthese().cancel();
+      const u = new fenster.SpeechSynthesisUtterance(text);
+      u.lang = "de-DE";
+      u.voice = deutscheStimme();
+      synthese().speak(u);
+    } catch {
+      /* ohne Sprache geht es mit Text weiter */
+    }
+  }
+  const stoppeSprache = () => {
+    try {
+      faehig.tts?.stop?.();
+      synthese()?.cancel?.();
+    } catch {
+      /* egal */
+    }
+  };
+
+  // ---------- Bausteine ----------
+  const bau = (tag, klasse, text) => {
+    const k = dokument.createElement(tag);
+    if (klasse) k.className = klasse;
+    if (text !== undefined) k.textContent = text;
+    return k;
+  };
+  const knopf = (text, klasse, rueckruf, extra = {}) => {
+    const b = bau("button", klasse, text);
+    b.type = "button";
+    for (const [n, w] of Object.entries(extra)) b.setAttribute(n, w);
+    b.addEventListener("click", rueckruf);
+    return b;
+  };
+  function symbol(art) {
+    const s = dokument.createElementNS(SVG, "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("focusable", "false");
+    s.setAttribute("class", `pruef-symbol ${art}`);
+    const p = dokument.createElementNS(SVG, "path");
+    p.setAttribute("d", SYMBOL[art] ?? SYMBOL.luecke);
+    s.append(p);
+    return s;
+  }
+  const lateinText = (s) => bau("em", "", s.latein);
+
+  // ---------- Wahl ----------
+  function fokusListe() {
+    return atlas.quiz?.fokusDaten?.liste?.() ?? [];
+  }
+  function zeichneWahl() {
+    stoppeSprache();
+    const teile = [];
+    teile.push(bau("p", "pruef-einleitung", "Wie vor dem Prüfer: Er zeigt oder fragt, du antwortest frei – und er hakt nach."));
+    const thema = bau("div", "pruef-gruppe");
+    thema.setAttribute("role", "group");
+    thema.setAttribute("aria-label", "Thema");
+    thema.append(bau("h3", "", "Thema"));
+    const reihe = bau("div", "pruef-reihe");
+    for (const [id, text] of [["fokus", "Knochen/Gelenk"], ["kapitel", "Kapitel"], ["querbeet", "Querbeet"]]) {
+      const b = knopf(text, "pruef-wahl", () => {
+        wahl.thema = id;
+        zeichneWahl();
+      }, { "aria-pressed": String(wahl.thema === id), "data-thema": id });
+      reihe.append(b);
+    }
+    thema.append(reihe);
+    if (wahl.thema === "fokus") {
+      const liste = fokusListe();
+      const sel = bau("select", "pruef-auswahl");
+      sel.setAttribute("aria-label", "Knochen oder Gelenk wählen");
+      sel.id = "pruefung-fokus";
+      for (const e of liste) {
+        const o = bau("option", "", e.deutsch ? `${e.latein} (${e.deutsch})` : e.latein);
+        o.value = e.id;
+        sel.append(o);
+      }
+      if (!wahl.fokus || !liste.some((e) => e.id === wahl.fokus)) wahl.fokus = liste[0]?.id ?? null;
+      sel.value = wahl.fokus ?? "";
+      sel.addEventListener("change", () => (wahl.fokus = sel.value));
+      thema.append(sel);
+    } else if (wahl.thema === "kapitel") {
+      const sel = bau("select", "pruef-auswahl");
+      sel.setAttribute("aria-label", "Kapitel wählen");
+      sel.id = "pruefung-kapitel";
+      for (const k of kapitel) {
+        const o = bau("option", "", k.titel);
+        o.value = k.id;
+        sel.append(o);
+      }
+      if (!wahl.kapitel || !kapitel.some((k) => k.id === wahl.kapitel)) wahl.kapitel = kapitel[0]?.id ?? null;
+      sel.value = wahl.kapitel ?? "";
+      sel.addEventListener("change", () => (wahl.kapitel = sel.value));
+      thema.append(sel);
+    }
+    teile.push(thema);
+    const dauer = bau("div", "pruef-gruppe");
+    dauer.setAttribute("role", "group");
+    dauer.setAttribute("aria-label", "Dauer");
+    dauer.append(bau("h3", "", "Dauer"));
+    const dr = bau("div", "pruef-reihe");
+    for (const d of DAUERN) {
+      dr.append(knopf(`${d} min`, "pruef-wahl", () => {
+        wahl.dauer = d;
+        zeichneWahl();
+      }, { "aria-pressed": String(wahl.dauer === d), "data-dauer": String(d) }));
+    }
+    dauer.append(dr);
+    teile.push(dauer);
+    if (sprechenMoeglich()) teile.push(sprecherSchalter());
+    const meldung = bau("p", "pruef-meldung");
+    meldung.id = "pruefung-meldung";
+    meldung.setAttribute("role", "status");
+    const start = knopf("Prüfung starten", "pruef-haupt", () => starte(meldung), { id: "pruefung-start" });
+    teile.push(start, meldung);
+    inhalt.replaceChildren(...teile);
+    blatt.dataset.phase = "wahl";
+    el("pruefung-titel").textContent = "Mündliche Prüfung";
+  }
+  const el = (id) => dokument.getElementById(id);
+
+  function sprecherSchalter() {
+    const label = bau("label", "pruef-schalter");
+    const cb = bau("input");
+    cb.type = "checkbox";
+    cb.checked = lies(SPRECHER_KEY) === "ja";
+    cb.id = "pruefung-spricht";
+    cb.addEventListener("change", () => {
+      schreib(SPRECHER_KEY, cb.checked ? "ja" : "nein");
+      if (!cb.checked) stoppeSprache();
+      else if (lauf?.aktuell) sprich(lauf.aktuell.schritt.frage);
+    });
+    label.append(cb, bau("span", "", "Prüfer spricht"));
+    return label;
+  }
+
+  // ---------- Start ----------
+  async function starte(meldung) {
+    kontext ??= baueBewertungskontext(strukturen);
+    engstellen ??= await ladeEngstellen(dokument).catch(() => []);
+    const fokusDaten = atlas.quiz?.fokusDaten;
+    let liste = null;
+    if (wahl.thema === "fokus" && wahl.fokus) liste = (fokusDaten?.pool(wahl.fokus)?.schluessel ?? []).filter((k) => !k.startsWith("fokus:"));
+    else if (wahl.thema === "kapitel") liste = kapitel.find((k) => k.id === wahl.kapitel)?.schluessel ?? [];
+    const partnerVon = (s) => (fokusDaten?.pool(s.id)?.gruppen.partner ?? []).map((id) => nachId.get(id)).filter(Boolean);
+    const plan = planeGespraech({ strukturen, schluesselListe: liste, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon });
+    if (!plan.length) {
+      meldung.textContent = "Dazu gibt es noch kein Gespräch – wähle ein anderes Thema.";
+      return;
+    }
+    atlas.waehle?.(null, { karte: false });
+    atlas.viewer?.setzeMarkStil?.("eis");
+    ebenenVorher ??= { ...(atlas.ebenenAn?.() ?? {}) };
+    lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, engstellen }), dauer: wahl.dauer, takt: null, aktuell: null, rueck: null, mic: null };
+    lauf.aktuell = lauf.p.aktuell();
+    lauf.takt = fenster.setInterval(zeitBand, 1000);
+    zeichneGespraech();
+  }
+
+  // ---------- Gespräch ----------
+  function zeitBand() {
+    if (!lauf) return;
+    const rest = lauf.p.verbleibendMs();
+    const band = el("pruefung-band");
+    if (band) band.style.setProperty("--a", String(Math.max(0, rest / (lauf.dauer * 60_000))));
+    const z = el("pruefung-zeit");
+    if (z) z.textContent = rest > 0 ? mmss(rest) : "Zeit um";
+  }
+
+  function kopfZeile(a) {
+    const kopf = bau("div", "pruef-stand");
+    const t = bau("span", "", `Frage ${a.nr} von ${a.von}`);
+    const z = bau("span", "pruef-zeit", "");
+    z.id = "pruefung-zeit";
+    const b = bau("div", "pruef-band");
+    b.id = "pruefung-band";
+    b.setAttribute("role", "presentation");
+    b.append(bau("span", ""));
+    kopf.append(t, z, b);
+    return kopf;
+  }
+
+  function zeichneGespraech() {
+    if (!lauf) return;
+    const a = lauf.aktuell;
+    if (!a) return zeichneEnde();
+    if (!lauf.rueck) zeigen.abbrechen(); // nach „Ziel zeigen“ bleibt das Ziel markiert, bis es weitergeht
+    blatt.dataset.phase = "gespraech";
+    const teile = [kopfZeile(a)];
+    const s = a.struktur;
+    const frage = bau("p", "pruef-frage", a.schritt.frage);
+    frage.id = "pruefung-frage";
+    if (a.vorab?.length && !lauf.rueck) {
+      const v = bau("ul", "pruef-zeilen pruef-vorab");
+      v.id = "pruefung-vorab";
+      for (const titel of a.vorab) v.append(zeile("vorab", `${titel} hast du schon genannt`));
+      teile.push(v);
+    }
+    teile.push(frage);
+    if (a.schritt.art === "zeigen") teile.push(...zeigenTeile(a));
+    else teile.push(...antwortTeile(a));
+    if (lauf.rueck) teile.push(rueckmeldung(lauf.rueck, a));
+    inhalt.replaceChildren(...teile);
+    el("pruefung-titel").textContent = "Mündliche Prüfung";
+    zeitBand();
+    if (!lauf.rueck) {
+      if (a.schritt.art === "erkennen") zeigeStruktur(s);
+      else if (a.schritt.art === "zeigen") atlas.waehle?.(null, { karte: false });
+      else if (a.schritt.art === "frei" && s.typ === "punkt") zeigeStruktur(s);
+      sprich(a.schritt.frage);
+      if (a.schritt.art === "zeigen") starteZeigen(a);
+      else el("pruefung-antwort")?.focus({ preventScroll: true });
+    }
+  }
+
+  function zeigeStruktur(s) {
+    atlas.waehle?.(s.id, { fliegen: true, karte: false, schild: false, ohneGebiet: true });
+    if (["knochen", "teil", "punkt"].includes(s.typ)) atlas.quizZeige?.(s);
+  }
+
+  function zeigenTeile(a) {
+    const teile = [];
+    const hinweis = bau("p", "pruef-hinweis", "Tippe im Modell darauf.");
+    hinweis.id = "pruefung-zeige-hinweis";
+    hinweis.setAttribute("role", "status");
+    const reihe = bau("div", "pruef-knoepfe");
+    lauf.zielKnopf = knopf("Ziel zeigen", "pruef-leise", () => zeigen.zielZeigen(), { id: "pruefung-ziel" });
+    lauf.zielKnopf.hidden = true;
+    reihe.append(knopf("Weiß ich nicht", "pruef-leise", () => (zeigen.aktiv() ? zeigen.zielZeigen() : null), { id: "pruefung-weiss-nicht" }), lauf.zielKnopf);
+    teile.push(hinweis, reihe);
+    return teile;
+  }
+
+  function starteZeigen(a) {
+    const schritt = a.schritt;
+    const meldung = el("pruefung-zeige-hinweis");
+    zeigen.zeigeAuf({
+      ziele: new Set(schritt.ziele),
+      modus: "eine",
+      ebenen: [schritt.ebene ?? EBENE_DER_ART[a.struktur.typ]],
+      beiFehl: ({ name, hilfe }) => {
+        if (meldung) meldung.textContent = `Das ist: ${name}. Versuch es noch einmal.`;
+        if (hilfe && lauf?.zielKnopf) lauf.zielKnopf.hidden = false;
+      },
+      beiFertig: ({ richtig, hilfe }) => {
+        if (!lauf || lauf.aktuell !== a) return;
+        lauf.rueck = lauf.p.zeigenErgebnis({ richtig, hilfe });
+        zeichneGespraech();
+      },
+    });
+  }
+
+  function antwortTeile(a) {
+    const teile = [];
+    const feld = bau("textarea", "pruef-antwort");
+    feld.id = "pruefung-antwort";
+    feld.rows = a.schritt.art === "uai" ? 4 : 3;
+    feld.setAttribute("aria-labelledby", "pruefung-frage");
+    feld.setAttribute("autocapitalize", "sentences");
+    feld.setAttribute("autocomplete", "off");
+    feld.setAttribute("spellcheck", "false");
+    feld.placeholder = a.schritt.art === "uai" ? "z. B. Ursprung …, Ansatz …, Innervation …" : "Deine Antwort";
+    feld.disabled = Boolean(lauf.rueck);
+    if (lauf.rueck) {
+      feld.rows = 2;
+      feld.classList.add("fertig");
+    }
+    if (lauf.rueck) feld.value = lauf.rueck.antwort;
+    feld.addEventListener("focus", () => fenster.setTimeout(() => feld.scrollIntoView?.({ block: "nearest" }), 250));
+    feld.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        gibAb(feld);
+      }
+    });
+    const zeile = bau("div", "pruef-eingabe");
+    zeile.append(feld);
+    if (faehig.dictation && !lauf.rueck) zeile.append(mikrofon(feld));
+    teile.push(zeile);
+    if (!lauf.rueck) {
+      const h = diktierHinweis();
+      if (h) teile.push(h);
+      const reihe = bau("div", "pruef-knoepfe");
+      reihe.append(
+        knopf("Antworten", "pruef-haupt", () => gibAb(feld), { id: "pruefung-antworten" }),
+        knopf("Weiß ich nicht", "pruef-leise", () => { lauf.rueck = lauf.p.weissNicht(); zeichneGespraech(); }, { id: "pruefung-weiss-nicht" }),
+      );
+      teile.push(reihe);
+    }
+    return teile;
+  }
+
+  function gibAb(feld) {
+    if (!lauf || lauf.rueck) return;
+    lauf.mic?.beenden?.();
+    lauf.rueck = lauf.p.antworte(feld.value);
+    zeichneGespraech();
+  }
+
+  /** Auf iPhone/iPad gibt es kein Mikrofon der Seite: die Diktiertaste der Tastatur tut es. Einmalig zeigen. */
+  function diktierHinweis() {
+    if (faehig.dictation || lies(IOS_HINWEIS_KEY) === "ja") return null;
+    const ua = fenster.navigator?.userAgent ?? "";
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (fenster.navigator?.maxTouchPoints ?? 0) > 1);
+    if (!ios) return null;
+    schreib(IOS_HINWEIS_KEY, "ja");
+    const p = bau("p", "pruef-hinweis diktat-hinweis", "Tipp: Sprich deine Antwort mit der Diktiertaste (Mikrofon) deiner Tastatur ein.");
+    return p;
+  }
+
+  function mikrofon(feld) {
+    const b = knopf("", "pruef-mic", () => {}, { "aria-label": "Antwort diktieren", "aria-pressed": "false", id: "pruefung-mic" });
+    const s = dokument.createElementNS(SVG, "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    const p = dokument.createElementNS(SVG, "path");
+    p.setAttribute("d", "M12 4a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3ZM6 11.500a6 6 0 0 0 12 0M12 17.500V21");
+    s.append(p);
+    b.append(s);
+    let basis = "";
+    const d = faehig.dictation;
+    const stand = (an) => b.setAttribute("aria-pressed", String(an));
+    d.onState?.(({ state }) => stand(state === "listening" || state === "starting"));
+    d.onPartial?.(({ text }) => (feld.value = `${basis}${text}`));
+    d.onFinal?.(({ text }) => {
+      basis = `${basis}${text} `;
+      feld.value = basis;
+    });
+    lauf.mic = { beenden: () => d.stop?.().catch?.(() => {}) };
+    b.addEventListener("click", () => {
+      if (b.getAttribute("aria-pressed") === "true") return void d.stop().catch(() => {});
+      basis = feld.value ? `${feld.value.trimEnd()} ` : "";
+      stoppeSprache();
+      d.start().catch((e) => {
+        if (e?.code === "not_granted") b.hidden = true; // nein heißt nein: weiter mit Tippen
+      });
+    });
+    return b;
+  }
+
+  // ---------- Rückmeldung ----------
+  function rueckmeldung(r, a) {
+    const box = bau("div", "pruef-rueck");
+    box.id = "pruefung-rueck";
+    box.setAttribute("role", "status");
+    for (const f of r.felder) {
+      const abschnitt = bau("section", "pruef-feld");
+      abschnitt.dataset.feld = f.feld;
+      abschnitt.dataset.sicher = f.sicher ? "ja" : "nein";
+      abschnitt.append(bau("h3", "", f.vorab ? `${f.titel} · schon genannt` : f.titel));
+      const ul = bau("ul", "pruef-zeilen");
+      if (!f.zeilen.length) ul.append(zeile("luecke", "Dazu gab es keine Antwort."));
+      for (const z of f.zeilen) ul.append(zeile(z.art, z.text));
+      abschnitt.append(ul);
+      if (f.karte.zeilen.length || f.karte.quellen.length) abschnitt.append(kartenzeile(f.karte));
+      box.append(abschnitt);
+    }
+    if (r.notizen?.length) {
+      const n = bau("ul", "pruef-zeilen pruef-vorab");
+      n.setAttribute("aria-label", "Schon richtig genannt");
+      for (const x of r.notizen.filter((x) => x.sicher || x.begriffe.length)) n.append(zeile("vorab", `Richtig – gehört ${{ Ursprung: "zum Ursprung", Ansatz: "zum Ansatz", Innervation: "zur Innervation", Funktion: "zur Funktion", Klinik: "zur Klinik" }[x.titel] ?? `zu: ${x.titel}`}: ${x.begriffe.join(", ")} (wird gleich gefragt)`));
+      box.append(n);
+    }
+    const reihe = bau("div", "pruef-knoepfe");
+    const sample = sampleKnopf(r, a, box);
+    if (sample) reihe.append(sample);
+    const weiter = knopf(lauf.p.abgelaufen() && a.schrittNr === a.schritte ? "Zur Übersicht" : "Weiter", "pruef-haupt", naechster, { id: "pruefung-weiter" });
+    reihe.append(weiter);
+    box.append(reihe);
+    fenster.setTimeout(() => weiter.focus({ preventScroll: true }), 0);
+    return box;
+  }
+  function zeile(art, text) {
+    const li = bau("li", `pruef-zeile ${art}`);
+    li.append(symbol(art), bau("span", "", text));
+    return li;
+  }
+  function kartenzeile(karte) {
+    const d = bau("details", "pruef-karte");
+    d.append(bau("summary", "", "Kartenzeile & Quelle"));
+    for (const z of karte.zeilen) d.append(bau("p", "", z));
+    for (const q of karte.quellen) {
+      if (q.url && /^https:\/\//.test(q.url)) {
+        const a = bau("a", "pruef-quelle", q.titel);
+        a.href = q.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        d.append(a);
+      } else d.append(bau("p", "pruef-quelle", q.titel));
+    }
+    return d;
+  }
+
+  /** „Ausführliche Rückmeldung“: schickt nur Frage, Antwort und Kartenzeilen mit Quellen. Aus bei `not_granted`, bei Limit später erneut. */
+  function sampleKnopf(r, a, box) {
+    if (!faehig.sample || !r.antwort) return null;
+    const b = knopf("Ausführliche Rückmeldung", "pruef-leise", async () => {
+      b.disabled = true;
+      const aus = bau("p", "pruef-ki");
+      aus.setAttribute("role", "status");
+      aus.textContent = "Einen Moment …";
+      box.insertBefore(aus, box.lastChild);
+      try {
+        const res = await faehig.sample(baueSampleAnfrage({ frage: a.schritt.frage, antwort: r.antwort, felder: r.felder }), { modelTier: "default", cache: false });
+        aus.textContent = res.text;
+        b.remove();
+      } catch (e) {
+        if (e?.code === "not_granted") {
+          aus.remove();
+          b.remove();
+        } else {
+          aus.textContent = e?.code === "rate_limited" ? "Gerade zu viele Anfragen – versuch es später noch einmal." : "Das hat gerade nicht geklappt.";
+          b.disabled = false; // später erneut anbieten, nie automatisch wiederholen
+        }
+      }
+    }, { id: "pruefung-sample" });
+    return b;
+  }
+
+  function naechster() {
+    if (!lauf) return;
+    lauf.rueck = null;
+    lauf.mic?.beenden?.();
+    stoppeSprache();
+    lauf.aktuell = lauf.p.weiter();
+    zeichneGespraech();
+  }
+
+  function stelleEbenenWiederHer() {
+    const vorher = ebenenVorher;
+    ebenenVorher = null;
+    if (!vorher) return;
+    const jetzt = atlas.ebenenAn?.() ?? {};
+    for (const [ebene, an] of Object.entries(vorher)) if (jetzt[ebene] !== an) atlas.zeigeEbene?.(ebene, an);
+  }
+
+  // ---------- Ende ----------
+  function zeichneEnde() {
+    zeigen.abbrechen();
+    stoppeSprache();
+    fenster.clearInterval(lauf.takt);
+    atlas.viewer?.setzeMarkStil?.("karmin");
+    atlas.quizZeige?.(null);
+    atlas.waehle?.(null, { karte: false });
+    stelleEbenenWiederHer();
+    const u = lauf.p.uebersicht();
+    blatt.dataset.phase = "ende";
+    const teile = [];
+    if (!lauf.gemeldet) {
+      lauf.gemeldet = true;
+      for (const z of u.zeilen) {
+        fortschritt.bewerte(z.key, NOTE[z.status]);
+        fortschritt.meldeAntwort({ kapitel: kapitelId(z.struktur), richtig: z.status === "sicher" });
+      }
+    }
+    teile.push(bau("p", "pruef-prozent", `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
+    teile.push(bau("p", "pruef-sub", u.besprochen ? `${u.besprochen} ${u.besprochen === 1 ? "Struktur" : "Strukturen"} besprochen` : "Noch nichts besprochen."));
+    const ul = bau("ul", "pruef-uebersicht");
+    for (const z of u.zeilen) {
+      const li = bau("li", `pruef-uzeile ${z.status}`);
+      li.dataset.status = z.status;
+      const text = bau("span", "pruef-uname");
+      text.append(lateinText(z.struktur), bau("small", "", z.status === "sicher" ? STATUS_TEXT.sicher : `${STATUS_TEXT[z.status]}${z.luecken.length ? ` · ${z.luecken.join(", ")}` : ""}`));
+      li.append(symbol(z.status), text, bau("span", "pruef-upro", `${Math.round(z.anteil * 100)} %`));
+      ul.append(li);
+    }
+    teile.push(ul);
+    const reihe = bau("div", "pruef-knoepfe");
+    if (u.wiederholen.length) {
+      reihe.append(knopf(`Diese ${u.wiederholen.length} wiederholen`, "pruef-haupt", () => {
+        const keys = u.wiederholen.map((z) => z.key);
+        beende();
+        atlas.heute?.startRunde?.({ schluessel: keys }, null);
+      }, { id: "pruefung-wiederholen" }));
+    }
+    reihe.append(knopf("Noch eine Runde", "pruef-leise", () => { lauf = null; zeichneWahl(); }, { id: "pruefung-nochmal" }), knopf("Fertig", "pruef-leise", () => schliesse(), { id: "pruefung-fertig" }));
+    teile.push(reihe);
+    inhalt.replaceChildren(...teile);
+    el("pruefung-titel").textContent = "Übersicht";
+    el("pruefung-wiederholen")?.focus({ preventScroll: true }) ?? el("pruefung-fertig").focus({ preventScroll: true });
+  }
+
+  function beende() {
+    if (lauf) {
+      fenster.clearInterval(lauf.takt);
+      lauf.mic?.beenden?.();
+      lauf = null;
+    }
+    zeigen.abbrechen();
+    stoppeSprache();
+    atlas.viewer?.setzeMarkStil?.("karmin");
+    atlas.quizZeige?.(null);
+    schliesse({ fokus: false });
+  }
+
+  /** „Beenden“ mitten im Gespräch: zur Übersicht des bisher Besprochenen. */
+  function vorzeitig() {
+    if (!lauf || blatt.dataset.phase === "ende") return schliesse();
+    lauf.p.beende();
+    lauf.aktuell = null;
+    lauf.rueck = null;
+    zeichneEnde();
+  }
+
+  // ---------- Öffnen und Schließen ----------
+  function oeffne(optionen = {}) {
+    if (atlas.quiz?.an?.()) {
+      const an = el("quiz-an");
+      if (an?.checked) {
+        an.checked = false;
+        an.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    atlas.touren?.beende?.();
+    if (optionen.fokus) wahl = { ...wahl, thema: "fokus", fokus: optionen.fokus };
+    clearTimeout(schliessTimer);
+    pruefeFaehigkeiten();
+    if (!offen) {
+      offen = true;
+      blatt.hidden = false;
+      void blatt.offsetWidth;
+      blatt.classList.add("da");
+    }
+    if (lauf) zeichneGespraech();
+    else zeichneWahl();
+    blatt.focus({ preventScroll: true });
+    passeTastaturAn();
+  }
+  function schliesse({ fokus = true } = {}) {
+    if (!offen) return;
+    if (lauf && blatt.dataset.phase !== "ende") {
+      // Schließen mitten im Gespräch beendet es (Zeigen aufräumen)
+      fenster.clearInterval(lauf.takt);
+      lauf.mic?.beenden?.();
+      lauf = null;
+    } else if (lauf) lauf = null;
+    zeigen.abbrechen();
+    stoppeSprache();
+    atlas.viewer?.setzeMarkStil?.("karmin");
+    atlas.quizZeige?.(null);
+    stelleEbenenWiederHer();
+    offen = false;
+    blatt.classList.remove("da");
+    clearTimeout(schliessTimer);
+    schliessTimer = setTimeout(() => (blatt.hidden = true), still() ? 0 : ZU_MS);
+    if (fokus) fenster.document?.getElementById("heute-chip")?.focus?.({ preventScroll: true });
+  }
+
+  // ---------- Tastatur: das Modell bleibt sichtbar ----------
+  function passeTastaturAn() {
+    const vv = fenster.visualViewport;
+    if (!vv) return;
+    const verdeckt = Math.max(0, fenster.innerHeight - vv.height - vv.offsetTop);
+    blatt.style.setProperty("--pruef-tastatur", `${Math.round(verdeckt)}px`);
+    blatt.style.setProperty("--pruef-hoehe", `${Math.round(vv.height)}px`);
+  }
+  fenster.visualViewport?.addEventListener("resize", passeTastaturAn);
+  fenster.visualViewport?.addEventListener("scroll", passeTastaturAn);
+
+  el("pruefung-zu").addEventListener("click", () => schliesse());
+  el("pruefung-beenden").addEventListener("click", () => vorzeitig());
+  dokument.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && offen && !e.defaultPrevented && !dokument.querySelector("dialog[open]")) {
+      e.preventDefault();
+      schliesse();
+    }
+  });
+  el("quiz-an")?.addEventListener("change", () => {
+    if (el("quiz-an").checked) schliesse({ fokus: false });
+  });
+
+  return { oeffne, schliesse, offen: () => offen, laeuft: () => Boolean(lauf), pruefeFaehigkeiten, zeigen, aktuell: () => lauf?.aktuell ?? null };
+}

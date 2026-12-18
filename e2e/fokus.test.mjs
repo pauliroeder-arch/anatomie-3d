@@ -50,7 +50,7 @@ test("Start aus der Knochenkarte: nur Pool, Leiste zeigt den Fokus, Beenden räu
   await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
   const knopf = seite.locator("#karte .fokus-knopf", { hasText: "Darüber abfragen" });
   await knopf.waitFor();
-  assert.deepEqual(await seite.locator("#karte .fokus-knopf").allInnerTexts(), ["Darüber abfragen", "Hüftgelenk abfragen", "Kniegelenk abfragen", "Bewegungen"]);
+  assert.deepEqual(await seite.locator("#karte .fokus-knopf").allInnerTexts(), ["Darüber abfragen", "Mündlich prüfen", "Hüftgelenk abfragen", "Kniegelenk abfragen", "Bewegungen"]);
   await knopf.click();
   await seite.locator("#quiz-ende").waitFor({ state: "visible" });
   assert.equal(await seite.locator("#quiz-an").isChecked(), true);
