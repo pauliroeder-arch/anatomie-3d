@@ -1007,11 +1007,9 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
   .start-punkte { gap: 6px; }
   .start-text span { font-size: 13px; line-height: 1.3; }
 }
-/* Engstellen-Zeile (B9): auf schmalen Karten steht „Lähmungsbild zeigen“ unter dem Namen, damit der Name nicht in drei Zeilen bricht */
-@media (max-width: 479.98px) {
-  .karte .engstellen-liste li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .karte .engstellen-liste .leise-knopf { justify-self: start; }
-}
+/* Engstellen-Zeile (B9): „Lähmungsbild zeigen“ steht unter dem Namen (auch in der schmalen Querformat-Spalte), damit der Name nicht in drei Zeilen bricht */
+.karte .engstellen-liste li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.karte .engstellen-liste .leise-knopf { justify-self: start; }
 /* ===== Ende QA-UI ===== */
 </style>
 <!-- importmap:anfang -->
@@ -1046,7 +1044,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
     </div>
     <form id="suchform" class="suche" role="search">
       <label for="suche" class="nur-vorlesen">Struktur suchen</label>
-      <input id="suche" type="search" placeholder="Name suchen" autocomplete="off" spellcheck="false" enterkeyhint="search"
+      <input id="suche" type="search" placeholder="Suche" autocomplete="off" spellcheck="false" enterkeyhint="search"
         role="combobox" aria-controls="vorschlaege" aria-expanded="false" aria-autocomplete="list">
       <ul id="vorschlaege" class="vorschlaege" role="listbox" aria-label="Vorschläge" hidden></ul>
     </form>

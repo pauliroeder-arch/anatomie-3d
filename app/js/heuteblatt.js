@@ -226,7 +226,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       const kopf = bau("summary", "heute-gruppe-kopf");
       kopf.dataset.fokus = `gruppe-${ebene}`;
       const t = bau("span", "heute-gruppe-text");
-      t.append(bau("strong", "", EBENEN_TEXT[ebene]), bau("span", "heute-sub", `${summeSicher} von ${summeGesamt} sicher · ${mit.length} Kapitel`));
+      t.append(bau("strong", "", EBENEN_TEXT[ebene]), bau("span", "heute-sub", `${summeSicher} von ${summeGesamt} sicher`));
       kopf.append(ring({ anteil: summeGesamt ? summeSicher / summeGesamt : 0, beschriftung: "", klasse: "klein-nicht" }), t);
       kopf.firstChild.removeAttribute("role");
       kopf.firstChild.setAttribute("aria-hidden", "true");
