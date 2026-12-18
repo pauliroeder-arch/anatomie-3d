@@ -97,7 +97,10 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
       if (blattDa) nachBlatt(); // später gezeigt (nach dem Zeigen-Schritt)
     };
     const zeigenErst = schritte[0].typ === "zeigen";
-    if (zeigenErst) atlas.waehle(null, { karte: false });
+    if (zeigenErst) {
+      atlas.waehle(null, { karte: false });
+      atlas.quizZeige?.(null); // Zeigen-Fragen werden nie isoliert: es verriete die Antwort
+    }
     else zeigeStrukturEinmal();
     const nameIndex = schritte.findIndex((s) => s.name === "name");
 
@@ -124,6 +127,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             if (gezeigt) {
               gezeigt = false;
               atlas.waehle(null, { karte: false });
+              atlas.quizZeige?.(null);
             }
           } else zeigeStrukturEinmal();
         },

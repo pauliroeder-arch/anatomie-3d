@@ -94,12 +94,12 @@ for (const [name, breite, hoehe] of GERAETE) {
   await bild(5, "chips-name");
   await seite.locator("#karte .antwort-chip").first().click();
   await bild(6, "chips-rueckmeldung");
-  await seite.locator("#karte .antwort-weiter").click();
+  await seite.locator("#karte .antwort-weiter").click({ timeout: 1500 }).catch(() => {}); // eine richtige Antwort geht von selbst weiter
   await bild(7, "chips-ursprung");
   for (let i = 0; i < 6; i++) {
     if (!(await seite.locator("#karte .antwort-chip").count())) break;
     await seite.locator("#karte .antwort-chip").first().click();
-    await seite.locator("#karte .antwort-weiter").click();
+    await seite.locator("#karte .antwort-weiter").click({ timeout: 1500 }).catch(() => {}); // eine richtige Antwort geht von selbst weiter
   }
   await bild(8, "chips-wertung");
 
@@ -121,6 +121,18 @@ for (const [name, breite, hoehe] of GERAETE) {
   await seite.keyboard.press(" ");
   await seite.locator("#karte .karteikarte-noten").waitFor();
   await bild(11, "karte-hinten");
+
+  // Knochenfragen: Knochen isoliert, Punkt optimal im Blick
+  await seite.evaluate(() => window.__atlas.zeigeEbene("knochen", true));
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+  await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("femur-r"));
+  await seite.locator("#karte .antwort-chip").first().waitFor();
+  await bild(13, "knochen-isoliert");
+  await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("tuberositas-tibiae"));
+  await seite.locator("#karte .antwort-chip").first().waitFor();
+  await bild(14, "punkt-im-blick");
 
   // Freitext („Text“)
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("frei"));

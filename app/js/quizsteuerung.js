@@ -80,6 +80,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   /** Ohne Quiz-Frage: Auswahl weg, Karte zu. */
   function zu() {
     arten.abbrechen();
+    atlas.quizZeige?.(null);
     aktuell = null;
     offenFrei = null;
     ui.quizKarte.verberge();
@@ -101,6 +102,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const nr = lauf;
     // Freies Üben: die Antwort zählt beim Auflösen (offen = keine Wertung; nur ein klares „falsch“ ist ein Fehler).
     if (!fertigMit) fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: frageRichtig(wertungen) === false ? false : true });
+    atlas.quizZeige?.(null); // nach der Antwort ist die Isolierung wieder aufgehoben
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true, glimm: Boolean(fokus) });
     let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
@@ -187,6 +189,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       fragenDaten,
       runde: false,
       zeigeStruktur: () => atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false, ohneGebiet: true }),
+      nachBlatt: () => atlas.quizZeige?.(struktur),
       beiErgebnis: (ergebnis) => {
         offenFrei = null;
         if (ergebnis.nurNote) {
@@ -205,6 +208,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   /** Stapel (Zustand und Karte) und Auswahl weg; im freien Üben wählen Tipps wieder. */
   function raeume() {
     arten.abbrechen();
+    atlas.quizZeige?.(null);
     lauf += 1;
     runden = null;
     rundenEnde = null;
@@ -280,8 +284,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     // Im Fokus fliegt die Kamera nicht zur Struktur, sondern bleibt auf dem Fokus-Bereich; die Struktur leuchtet.
     const zeigeStruktur = () => atlas.waehle(struktur.id, { fliegen: !fokus, karte: false, schild: false, ohneGebiet: true, glimm: Boolean(fokus) });
     const nachBlatt = () => {
+      // Knochenfragen: der Knochen isoliert, im freien Bereich über dem Blatt gerahmt (nach dem Blatt steht dieser fest)
+      const isoliert = atlas.quizZeige?.(struktur);
       if (!fokus) return;
-      atlas.fokusRahmen?.(); // nach dem Blatt: der freie Bereich steht jetzt fest
+      if (!isoliert) atlas.fokusRahmen?.();
       atlas.fokusRing?.(struktur);
     };
     arten.stelle({

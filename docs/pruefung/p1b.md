@@ -23,5 +23,9 @@ Kleine Eingriffe: `quizsteuerung.js` (zwei Stellen rufen `arten.stelle(...)`; `l
 - **Rückfall**: Gibt es für eine Frage keine drei echten Ablenker (bisher nur die 6 „Teile des Hüftbeins“), wird sie zur **Karteikarte**. Fokus-Zusatzfragen (Listen) bleiben Freitext.
 - Ablenker: nie derselbe Wert oder Teilstück, nie derselbe Nerv (Innervation), nie ein Synonym (`pruefeName`), bei Funktionen nie einer, dessen Wörter im richtigen Text stecken, bei Punkten nie einer mit denselben Muskeln (links/rechts gleich gezählt). Gleiche Region zuerst.
 
+## Ergänzungen (Nutzerwunsch)
+- **Knochenfragen isoliert**: `atlas.quizZeige(struktur)` (main.js) isoliert bei Knochen/Teil den Knochen, bei einem Punkt den zugehörigen Knochen und rahmt ihn über dem Blatt. Gilt für Chips, Karteikarte, Freitext und freies Üben; **nicht** für „Zeigen“ (verriete die Antwort; erst nach dem Treffer). Aufgehoben bei der Auflösung, bei Fragen zu anderem, beim Ende der Runde; im Fokus kehrt die Ansicht auf den Pool zurück. Nur eine Sicht des Viewers: Nutzer-Isolierung, Ebenen und Region bleiben unberührt.
+- **`viewer.zeigePunkt(anker, { grad, rand, mindestRadius })`**: Kamera blickt entlang der nach außen gerichteten Flächennormale (~20° gekippt), Punkt im freien Bereich über dem Blatt. `fliegeZu` kennt dafür die Option `richtung`. Wiederverwendbar.
+
 ## Tests
 `npm test`: Ablenker, Treffer-Logik, Karteikarte, Antwortart-Speicher. `e2e/antwortarten.test.mjs`: je Antwortart auf iPhone 15 hoch/quer und iPad Pro 11 (Zufall und Uhr eingespeist).

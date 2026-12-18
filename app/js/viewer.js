@@ -845,7 +845,7 @@ class Viewer {
   }
 
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
-  fliegeZu({ mitte, radius }, { rand = 1.15 } = {}) {
+  fliegeZu({ mitte, radius }, { rand = 1.15, richtung: blick = null } = {}) {
     this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
     const ziel = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
     // Liegt die Karte als Blatt über der Bühne, rahmt der Flug die Struktur im freien Teil darüber.
@@ -866,7 +866,8 @@ class Viewer {
     this.steuerung.enableDamping = false;
     this.steuerung.update();
     this.steuerung.enableDamping = true;
-    const richtung = new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
+    // `richtung` (optional): von der Mitte zur Kamera; sonst bleibt die Blickrichtung.
+    const richtung = blick ? blick.clone().normalize() : new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       this.#flug = null;
       this.#setzeKamera(ziel, richtung, entfernung);
@@ -875,6 +876,42 @@ class Viewer {
       this.#flug = { start, ziel, entfernung, richtung, beginn: performance.now() };
     }
     this.zeichneBald();
+  }
+
+  /** Knochenpunkt optimal zeigen: die Kamera blickt von außen auf die Oberfläche am Anker (entlang der nach außen
+   *  gerichteten Flächennormale, um ~20° gekippt), der Punkt liegt im freien Bereich über dem Blatt. `anker` = Liste von
+   *  [x, y, z]; bei mehreren (Flächen, Linien) rahmt der Flug alle. Wiederverwendbar für jeden Schritt, der einen Punkt zeigt.
+   *  false, wenn es keine Anker gibt. */
+  zeigePunkt(anker, { grad = 20, rand = 1.3, mindestRadius = 0.07 } = {}) {
+    const punkte = (anker ?? []).map((p) => (p.isVector3 ? p.clone() : new THREE.Vector3(...p)));
+    if (!punkte.length) return false;
+    const mitte = punkte.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(punkte.length);
+    const radius = Math.max(mindestRadius, ...punkte.map((p) => p.distanceTo(mitte) * 1.4));
+    const knochen = [...this.objekte.values()].filter((netz) => netz.visible && netz.userData.ebene === "knochen");
+    let normale = null;
+    if (knochen.length) {
+      // Außen = weg vom Schwerpunkt der sichtbaren Knochen; von dort zurück zum Anker liefert die Fläche und ihre Normale.
+      const box = new THREE.Box3();
+      for (const netz of knochen) box.expandByObject(netz);
+      const aussen = new THREE.Vector3().subVectors(mitte, box.getCenter(new THREE.Vector3()));
+      if (aussen.lengthSq() < 1e-12) aussen.set(0, 0, 1);
+      aussen.normalize();
+      this.#strahl.set(mitte.clone().addScaledVector(aussen, 0.15), aussen.clone().negate());
+      this.#strahl.far = 0.3;
+      const treffer = this.#strahl.intersectObjects(knochen, false)[0];
+      this.#strahl.far = Infinity;
+      if (treffer?.face) {
+        normale = treffer.face.normal.clone().transformDirection(treffer.object.matrixWorld);
+        if (normale.dot(aussen) < 0) normale.negate();
+      } else normale = aussen;
+    }
+    normale ??= new THREE.Vector3().subVectors(this.kamera.position, mitte).normalize();
+    // leicht schräg: um die Querachse (senkrecht zur Normale, möglichst waagerecht) kippen
+    const achse = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), normale);
+    if (achse.lengthSq() < 1e-6) achse.set(1, 0, 0);
+    const blick = normale.clone().applyAxisAngle(achse.normalize(), THREE.MathUtils.degToRad(grad));
+    this.fliegeZu({ mitte, radius }, { rand, richtung: blick });
+    return true;
   }
 
   /** „Rücke ins Freie“: Liegt der Weltpunkt unter der Karte oder dem Blatt (oder am Rand), wird die Kamera so

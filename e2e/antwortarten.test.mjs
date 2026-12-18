@@ -450,3 +450,80 @@ test("reduzierte Bewegung: keine Chip-Animation", { timeout: 90_000 }, async (t)
   assert.equal(anim, "none");
   sauber(g);
 });
+
+// ---- Knochenfragen isoliert zeigen ----
+const sichtbareNetze = (seite) => seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id));
+
+test("Knochenfrage: nur der Knochen ist sichtbar; Ende der Runde stellt den Zustand wieder her", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { saat: 3 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+  await seite.locator("#quiz-an").check();
+  const vorher = await sichtbareNetze(seite);
+  assert.ok(vorher.length > 20);
+  await seite.evaluate(() => window.__atlas.quiz.tipp("femur-r"));
+  await blatt(seite).locator(".antwort-chip").first().waitFor();
+  assert.deepEqual(await sichtbareNetze(seite), ["femur-r"]);
+  // Karteikarte: ebenfalls isoliert
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("karte"));
+  await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("tibia-r"));
+  await blatt(seite).getByRole("button", { name: "Aufdecken" }).waitFor();
+  assert.deepEqual(await sichtbareNetze(seite), ["tibia-r"]);
+  // Eine Muskelfrage hebt die Isolierung auf
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
+  await blatt(seite).getByRole("button", { name: "Aufdecken" }).waitFor();
+  assert.deepEqual((await sichtbareNetze(seite)).length > 20, true);
+  // Quiz aus: alles wie vorher
+  await seite.evaluate(() => window.__atlas.quiz.tipp("femur-r"));
+  await seite.locator("#quiz-an").uncheck();
+  const nachher = new Set(await sichtbareNetze(seite));
+  assert.ok(vorher.every((id) => nachher.has(id)), "Sichtbarkeit nicht wie vorher");
+  sauber(g);
+});
+
+test("Punktfrage: zugehöriger Knochen isoliert, der Punkt liegt frei im Bild über dem Blatt", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { saat: 3 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+  await seite.locator("#quiz-an").check();
+  const punkt = nachId.get("tuberositas-tibiae");
+  await seite.evaluate((id) => window.__atlas.quiz.tipp(id), punkt.id);
+  await blatt(seite).locator(".antwort-chip").first().waitFor();
+  const sichtbar = await sichtbareNetze(seite);
+  assert.deepEqual(sichtbar.sort(), [...punkt.knochen].sort());
+  const lage = await seite.evaluate((anker) => {
+    const v = window.__atlas.viewer;
+    v.zeichne();
+    const p = v.bildschirmPosition(anker);
+    const t = v.strahl(p.x, p.y)[0];
+    return { ...p, treffer: t?.id ?? null, blattOben: document.getElementById("karte").getBoundingClientRect().top };
+  }, punkt.anker[0]);
+  assert.ok(lage.sichtbar && lage.y < lage.blattOben, `Punkt nicht frei im Bild: ${JSON.stringify(lage)}`);
+  assert.ok(punkt.knochen.includes(lage.treffer), `Punkt verdeckt: ${lage.treffer}`);
+  sauber(g);
+});
+
+test("Zeigen-Frage wird nicht isoliert (es verriete die Antwort); danach ist der Zustand wie vorher", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { saat: 6 });
+  const { seite } = g;
+  await seite.evaluate(async () => {
+    await window.__atlas.zeigeEbene("muskeln", false);
+    await window.__atlas.zeigeEbene("knochen", true);
+  });
+  const vorher = await sichtbareNetze(seite);
+  await seite.locator("#quiz-an").check();
+  // Knochenpunkte lassen sich nicht zeigen (kein eigenes Netz): so lange neu starten, bis ein Knochen drankommt
+  for (let i = 0; i < 12; i++) {
+    await seite.locator("#quiz-start").click();
+    await blatt(seite).locator("h2").waitFor();
+    if (/^Tippe auf: /.test(await blatt(seite).locator("h2").textContent())) break;
+    await seite.locator("#quiz-ende").click();
+  }
+  assert.match(await blatt(seite).locator("h2").textContent(), /^Tippe auf: /);
+  assert.deepEqual((await sichtbareNetze(seite)).sort(), [...vorher].sort());
+  await seite.locator("#quiz-ende").click();
+  assert.deepEqual((await sichtbareNetze(seite)).sort(), [...vorher].sort());
+  sauber(g);
+});

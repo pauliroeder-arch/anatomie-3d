@@ -450,16 +450,41 @@ atlas.fokusAn = async (pool) => {
   const ids = pool.sichtbar.filter((id) => atlas.viewer.objekte.has(id));
   if (!ids.length || !atlas.viewer.isoliere(pool.sichtbar)) return;
   fokusKugel = [...pool.gruppen.knochen, ...pool.gruppen.partner];
+  fokusSichtbar = pool.sichtbar;
   atlas.fokusRahmen();
 };
 
 let fokusKugel = null;
+let fokusSichtbar = null; // IDs des Fokus-Pools: darauf kehrt die Ansicht nach einer Knochenfrage zurück
 const FOKUS_MIN_RADIUS = 0.18; // m: so viel Umgebung bleibt mindestens im Bild (Nachbarknochen)
 
 /** Kamera auf den ganzen Fokus-Bereich im freien Teil über dem Quizblatt; gleitet weich (Federkurve des Flugs). */
 atlas.fokusRahmen = () => {
   const rahmen = fokusKugel && atlas.viewer?.rahmenVonObjekten(fokusKugel);
   if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
+};
+
+// Quiz: Knochenfragen zeigen den Knochen isoliert (bei einem Punkt der zugehörige Knochen, der Punkt optimal im Blick).
+// Das ist nur eine Sicht des Viewers: die Isolierung des Nutzers (`isolierung`), Ebenen und Region bleiben unberührt und
+// kommen wieder, sobald `atlas.quizZeige(null)` oder eine Frage zu etwas anderem sie aufhebt (im Fokus: zurück auf den Pool).
+let quizIsoliert = false;
+atlas.quizZeige = (struktur) => {
+  const knochenArt = struktur && ["knochen", "teil", "punkt"].includes(struktur.typ);
+  const ids = knochenArt ? sichtbarVon(struktur).filter((id) => atlas.viewer?.objekte.has(id)) : [];
+  if (!ids.length || !atlas.viewer?.isoliere(ids)) {
+    if (quizIsoliert) {
+      quizIsoliert = false;
+      atlas.viewer?.isoliere(fokusSichtbar ?? (isolierung.an ? isolierung.ids : null));
+    }
+    return false;
+  }
+  quizIsoliert = true;
+  if (struktur.typ === "punkt" && struktur.anker?.length) atlas.viewer.zeigePunkt(struktur.anker);
+  else {
+    const rahmen = atlas.viewer.rahmenVonObjekten(ids);
+    if (rahmen) atlas.viewer.fliegeZu(rahmen);
+  }
+  return true;
 };
 
 // Ring um kleine Strukturen (Punkte, kurze Bänder): folgt der Struktur, auch während die Kamera gleitet.
@@ -487,6 +512,8 @@ atlas.fokusRing = (struktur) => {
 /** Fokus beenden: Ansicht und Ebenen wie vorher. */
 atlas.fokusAus = () => {
   fokusKugel = null;
+  fokusSichtbar = null;
+  quizIsoliert = false;
   atlas.fokusRing(null);
   atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null);
   const vorher = fokusEbenenVorher;
