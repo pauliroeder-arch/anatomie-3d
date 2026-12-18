@@ -9,7 +9,10 @@ import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
+import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
+import { erstelleWillkommen } from "./willkommen.js";
+import { verbindeInfo } from "./info.js";
 import { erstelleStart } from "./start.js";
 import { erstelleVerlauf } from "./verlauf.js";
 import { erstelleMerken } from "./merken.js";
@@ -19,9 +22,14 @@ import { erstelleTastatur } from "./tastatur.js";
 const ui = baueOberflaeche(document);
 const start = erstelleStart(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
+const VERSION = document.querySelector('meta[name="version"]')?.content ?? "";
+const meldungen = erstelleMeldungen({ claude: window.claude, version: VERSION });
 const atlas = { viewer: null, daten: null };
 const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
+const willkommen = erstelleWillkommen({ atlas });
+atlas.willkommen = willkommen;
+verbindeInfo({ meldungen, willkommen, version: VERSION });
 erstelleTastatur({ atlas });
 let gewaehlt = null;
 let isolierung = AUS;
@@ -351,6 +359,7 @@ function zeigeKarte(struktur, zusatz = "") {
     beiSchliessen: () => atlas.waehle(null),
     beiIsolieren: atlas.viewer ? () => (isolierung.an ? atlas.allesZeigen() : atlas.isoliere()) : undefined,
     isoliert: isolierung.an,
+    meldungen,
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
     merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
   });
@@ -490,6 +499,7 @@ async function ladeAnsicht() {
     ui.modellFertig();
     start.fertig();
     orientierung.starte();
+    willkommen.planeErsten();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
     quizFreigeben();
