@@ -526,7 +526,8 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .antwort-frage { gap: 8px; }
 .karte[data-quiz="frage"] .antwort-frage { margin-top: 8px; gap: 8px; }
 .antwort-koerper { display: grid; gap: 8px; min-width: 0; }
-.antwort-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; min-width: 0; }
+.antwort-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.karte[data-quiz="frage"][data-mehrfach] { max-height: min(46svh, 30rem); }
 .antwort-chip {
   display: flex; align-items: flex-start; gap: 6px; min-width: 0; min-height: 48px; padding: 8px 10px; text-align: left;
   font-size: 14px; line-height: 1.25; white-space: normal; color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar-2); border-radius: 14px;
@@ -541,7 +542,10 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-width: 0; flex: 1;
   overflow-wrap: normal; word-break: normal; hyphens: manual;
 }
-.antwort-chip:focus-visible .chip-text { -webkit-line-clamp: unset; line-clamp: unset; }
+.antwort-chip:focus-visible .chip-text, .antwort-chip[data-voll] .chip-text { -webkit-line-clamp: unset; line-clamp: unset; }
+.antwort-chip { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.antwort-aktion { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.antwort-aktion .antwort-meldung { display: block; }
 .antwort-chip[data-zustand="richtig"] { border-color: var(--richtig); background: color-mix(in srgb, var(--richtig) 14%, transparent); }
 .antwort-chip[data-zustand="richtig"] .chip-marke { color: var(--richtig); }
 .antwort-chip[data-zustand="falsch"] { border-color: var(--falsch); background: color-mix(in srgb, var(--falsch) 14%, transparent); animation: falsch 420ms var(--aus); }
@@ -561,7 +565,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .antwort-treffer { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .antwort-vorschlag { width: 100%; min-height: 44px; justify-content: flex-start; text-align: left; font-size: 14px; background: transparent; border-color: var(--haar); }
 .antwort-weiter { justify-self: start; }
-.antwort-fuss { margin-top: 10px; }
+.antwort-fuss { margin-top: 8px; }
 .art-wahl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 14px; background: var(--glas-hell); border: 1px solid var(--haar); }
 .art-knopf { position: relative; min-height: 36px; padding: 0 4px; font-size: 13.5px; color: var(--leise); background: transparent; border-color: transparent; border-radius: 11px; white-space: nowrap; }
 .art-knopf::after { content: ""; position: absolute; inset: -5px 0; } /* 36 px + 2 × 4 px um den Rand = 44 px Tippfläche */

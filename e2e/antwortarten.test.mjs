@@ -304,7 +304,7 @@ test("Nerv → Muskeln: sechs Chips, Mehrfachwahl, „Prüfen“ erst bei richti
   assert.equal(await blatt(seite).locator(".antwort-chip").count(), 6);
   const pruefen = blatt(seite).getByRole("button", { name: "Prüfen" });
   assert.equal(await pruefen.isDisabled(), true);
-  const n = Number((await meldung(seite).textContent()).match(/Wähle (\d)/)[1]);
+  const n = Number((await blatt(seite).locator("h2").textContent()).match(/Wähle (\d)/)[1]);
   const gebiet = new Set(nachId.get("n-femoralis-r").gebiet.map((id) => nachId.get(id).latein));
   const chips = blatt(seite).locator(".antwort-chip");
   let gewaehlt = 0;

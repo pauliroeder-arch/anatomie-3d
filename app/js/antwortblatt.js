@@ -9,6 +9,7 @@ import { noteVonTaste, noteVonWischen } from "./karteikarte.js";
 import { SCHILD_MS } from "./zeigen.js";
 
 export const WEITER_MS = 450; // nach einer richtigen Antwort geht es von selbst weiter
+const LANGER_DRUCK_MS = 450; // so lange liegt der Finger auf einem Chip, bis sein voller Text erscheint
 const ALLE_HINWEIS = "Tippe im Modell auf die Muskeln, dann „Fertig“.";
 
 function baue(dokument) {
@@ -100,7 +101,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
   function aktualisiereKopf() {
     const s = schritte[aktiv];
     titel.textContent = s.typ === "zeigen" ? s.aufgabe : s.frage;
-    unter.textContent = nameBekannt(ergebnisse) && name ? `${untertitel} · ${name}` : untertitel;
+    unter.textContent = nameBekannt(ergebnisse) && name ? name : untertitel; // der Name ersetzt die Art, sobald er verraten sein darf
     tabKnoepfe.forEach((k, i) => {
       if (i === aktiv) k.setAttribute("aria-current", "step");
       else k.removeAttribute("aria-current");
@@ -141,7 +142,10 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     else baueChips(i);
     // Die Meldung steht bei Zeigen über den Knöpfen (Anweisung), sonst unter den Chips, vor „Weiter“.
     if (schritte[i].typ === "zeigen" && !ergebnisse[i]) koerper.prepend(meldung);
-    else koerper.append(meldung);
+    else if (!ergebnisse[i] && !meldung.isConnected) koerper.append(meldung);
+    // Sechs Chips (Nerv → Muskeln) brauchen mehr Platz als das kompakte Blatt
+    element.dataset.mehrfach = !ergebnisse[i] && schritte[i].mehrfach ? "ja" : "";
+    if (!element.dataset.mehrfach) delete element.dataset.mehrfach;
     beiSchritt?.(i, ergebnisse);
   }
 
@@ -150,17 +154,17 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     meldung.dataset.art = art;
   }
 
-  function weiterKnopf(text) {
-    const k = knopf(neu, text, naechster, "haupt antwort-weiter");
-    return k;
+  /** Meldung (Ergebnis in Worten) und „Weiter“ in einer Zeile unter den Chips: beides ohne Scrollen sichtbar. */
+  function zeigeWeiter(text) {
+    const zeile = neu("div", "antwort-aktion");
+    zeile.append(meldung, knopf(neu, text, naechster, "haupt antwort-weiter"));
+    koerper.append(zeile);
   }
 
   function zeigeErledigt(i) {
     const e = ergebnisse[i];
     setzeMeldung(`${e.richtig ? "✓ Richtig" : "✗ Nicht ganz"}. Lösung: ${schritte[i].loesung}`, e.richtig ? "ja" : "nein");
-    const knoepfe = neu("div", "quiz-knoepfe");
-    knoepfe.append(weiterKnopf(ergebnisse.every(Boolean) ? "Auflösung" : "Weiter"));
-    koerper.append(knoepfe);
+    zeigeWeiter(ergebnisse.every(Boolean) ? "Auflösung" : "Weiter");
   }
 
   // ---- Chips ----
@@ -175,9 +179,30 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
       k.type = "button";
       k.setAttribute(s.mehrfach ? "aria-pressed" : "aria-checked", "false");
       if (!s.mehrfach) k.setAttribute("role", "radio");
-      k.title = chip.text; // voller Text bei langem Drücken oder Hover
+      k.title = chip.text; // voller Text bei Hover
       k.append(neu("span", "chip-marke"), neu("span", "chip-text", chip.text));
-      k.addEventListener("click", () => {
+      // Langer Druck zeigt den ganzen Text, solange der Finger liegt; das Loslassen wählt dann nichts.
+      let druck = null;
+      let lang = false;
+      k.addEventListener("pointerdown", () => {
+        lang = false;
+        druck = setTimeout(() => {
+          lang = true;
+          k.dataset.voll = "ja";
+        }, LANGER_DRUCK_MS);
+      });
+      const loslassen = () => {
+        clearTimeout(druck);
+        delete k.dataset.voll;
+      };
+      for (const ereignis of ["pointerup", "pointercancel", "pointerleave"]) k.addEventListener(ereignis, loslassen);
+      k.addEventListener("contextmenu", (e) => e.preventDefault());
+      k.addEventListener("click", (e) => {
+        if (lang) {
+          lang = false;
+          e.preventDefault();
+          return;
+        }
         if (s.mehrfach) {
           if (gewaehlt.has(j)) gewaehlt.delete(j);
           else gewaehlt.add(j);
@@ -191,9 +216,14 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     gruppe.append(...knoepfe);
     const bestaetige = knopf(neu, "Prüfen", () => werte([...gewaehlt]), "haupt antwort-pruefen");
     bestaetige.disabled = true;
-    bestaetige.hidden = !s.mehrfach;
-    if (s.mehrfach) setzeMeldung(`${s.frage}`);
-    koerper.append(gruppe, bestaetige);
+    koerper.append(gruppe);
+    if (s.mehrfach) {
+      // Zähler und „Prüfen“ in einer Zeile direkt unter den Chips
+      setzeMeldung(`0 von ${s.anzahlRichtig} gewählt`);
+      const zeile = neu("div", "antwort-aktion");
+      zeile.append(meldung, bestaetige);
+      koerper.append(zeile);
+    }
 
     function werte(wahl) {
       if (ergebnisse[i]) return;
@@ -208,18 +238,14 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
         marke.textContent = chip.richtig ? "✓" : gewaehltJa ? "✗" : "";
         if (chip.richtig || gewaehltJa) k.append(neu("span", "nur-vorlesen", chip.richtig ? " (richtig)" : " (falsch)"));
       });
-      bestaetige.hidden = true;
+      bestaetige.remove();
       schliesse(i, ergebnis);
       setzeMeldung(w.richtig ? "✓ Richtig" : `✗ Nicht ganz. Richtig: ${s.chips.filter((c) => c.richtig).map((c) => c.text).join(", ")}`, w.richtig ? "ja" : "nein");
       const letzter = ergebnisse.every(Boolean);
-      if (w.richtig) {
-        // richtig: kurz sehen, dann weiter (Knopf bleibt als Abkürzung)
-        koerper.append(weiterKnopf(letzter ? "Auflösung" : "Weiter"));
-        weiterTimer = setTimeout(naechster, WEITER_MS);
-      } else {
-        koerper.append(weiterKnopf(letzter ? "Auflösung" : "Weiter"));
-        koerper.querySelector(".antwort-weiter")?.focus({ preventScroll: true });
-      }
+      zeigeWeiter(letzter ? "Auflösung" : "Weiter");
+      // richtig: kurz sehen, dann weiter (der Knopf bleibt als Abkürzung); falsch: wartet auf „Weiter“
+      if (w.richtig) weiterTimer = setTimeout(naechster, WEITER_MS);
+      else koerper.querySelector(".antwort-weiter")?.focus({ preventScroll: true });
     }
   }
 
@@ -277,8 +303,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
           richtig ? `✓ Richtig${erg.fehl ? ` – nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}` : `✗ Nicht ganz${hinweis ? `: ${hinweis}` : ""}`,
           richtig ? "ja" : "nein",
         );
-        const letzter = ergebnisse.every(Boolean);
-        koerper.append(weiterKnopf(letzter ? "Auflösung" : "Weiter"));
+        zeigeWeiter(ergebnisse.every(Boolean) ? "Auflösung" : "Weiter");
         if (richtig && !alle) weiterTimer = setTimeout(naechster, WEITER_MS);
         else koerper.querySelector(".antwort-weiter")?.focus({ preventScroll: true });
       },
@@ -429,6 +454,7 @@ export function zeigeKarteikarte(element, { inhalt, artWahl, beiNote }) {
   fuss.append(baueArtWahl(neu, artWahl));
   element.dataset.quiz = "frage";
   element.dataset.art = "karte";
+  delete element.dataset.mehrfach;
   element.replaceChildren(kopf, koerper, fuss);
   element.hidden = false;
   titel.focus({ preventScroll: true });

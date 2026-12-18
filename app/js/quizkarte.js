@@ -146,7 +146,10 @@ export function zeigeFrage(element, frage, { beiAufloesen, fuss = null }) {
   knoepfe.append(aufloesen, weissNicht);
   block.append(knoepfe);
   if (fuss) element.dataset.art = "frei";
-  else delete element.dataset.art;
+  else {
+    delete element.dataset.art;
+    delete element.dataset.mehrfach;
+  }
   weiterKnopf.classList.toggle("haupt", mehrere);
   aufloesen.classList.toggle("haupt", !mehrere);
 
@@ -241,6 +244,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
   });
   element.dataset.quiz = "wertung";
   delete element.dataset.art;
+  delete element.dataset.mehrfach;
   element.replaceChildren(kopf, gesamt, ...bloecke, ...(noten ? [noten] : []), karte, unten);
   element.hidden = false;
   titel.focus({ preventScroll: true });
@@ -269,6 +273,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
   knoepfe.append(knopf(neu, fokus ? "Fokus beenden" : "Abfrage beenden", beiBeenden));
   element.dataset.quiz = "ende";
   delete element.dataset.art;
+  delete element.dataset.mehrfach;
   element.replaceChildren(kopf, ...zeilen, knoepfe);
   element.hidden = false;
   titel.focus({ preventScroll: true });
@@ -278,6 +283,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
 export function verbergeQuiz(element) {
   delete element.dataset.quiz;
   delete element.dataset.art;
+  delete element.dataset.mehrfach;
   element.replaceChildren();
   element.hidden = true;
 }

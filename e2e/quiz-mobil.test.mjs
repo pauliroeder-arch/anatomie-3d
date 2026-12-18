@@ -60,7 +60,15 @@ for (const geraet of ["iPhone 15 hoch", "iPhone SE hoch", "iPad Pro 11 hoch", "i
     await muskelFrage(g.seite);
     const karte = await kasten(g.seite, "#karte");
     if (!geraet.includes("quer")) assert.ok(karte.hoehe <= GERAETE[geraet].hoehe * 0.35 + 0.5, `Blatt ${karte.hoehe} px von ${GERAETE[geraet].hoehe}`);
-    else assert.ok(karte.hoehe >= 150 && (await g.seite.locator("#karte").evaluate((k) => k.scrollHeight <= k.clientHeight + 1)), `Querformat: Blatt ${karte.hoehe} px, scrollt`);
+    else {
+      // Querformat: Frage und Knöpfe stehen ohne Scrollen im Blatt; nur die Auswahl der Antwortart (P1b, ganz unten) darf darunter liegen.
+      const unten = await g.seite.locator("#karte").evaluate((k) => {
+        const knoepfe = k.querySelector(".quiz-knoepfe").getBoundingClientRect().bottom;
+        const fuss = k.querySelector(".antwort-fuss")?.getBoundingClientRect().height ?? 0;
+        return { knoepfe, rand: k.getBoundingClientRect().bottom, ueberstand: k.scrollHeight - k.clientHeight, fuss };
+      });
+      assert.ok(karte.hoehe >= 150 && unten.knoepfe <= unten.rand && unten.ueberstand <= unten.fuss + 10, `Querformat: Blatt ${karte.hoehe} px, ${JSON.stringify(unten)}`);
+    }
     assert.ok(karte.breite <= 600 + 0.5, `Blatt ${karte.breite} px breit`);
     // Die Knöpfe stehen in einer Reihe (kein Umbruch, der „Weiß ich nicht“ aus dem Blatt schiebt)
     const oben = await g.seite.locator("#karte .quiz-knoepfe button:visible").evaluateAll((k) => k.map((b) => Math.round(b.getBoundingClientRect().top)));
