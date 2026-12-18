@@ -36,6 +36,9 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 17.12. 22:55 (Berlin): alle 9 Chats gleichzeitig am 5-h-Limit (nach ~8 min, je ~1,4 $). Lehre: 9 parallel verbrennen das Fenster, ohne dass etwas fertig wird.
 - 18.12. 02:45: Limit frei. Angestupst: Fokus, P3, P0, P4, P5, Fälle. Pausiert: P2, QA (Ruling unten). Bewegungs-Recherche gemergt.
 
+- 18.12. 03:12–03:25: P3 und Fokus gemergt (Konflikt quizsteuerung/index.html selbst gelöst: Region gilt auch im Fokus), e2e 222/223 → Schleimbeutel-Test an „Rücke ins Freie“ angepasst, dann grün. 03:25–07:40 Pause (Limit).
+- 18.12. 07:41: **Artifact aktualisiert → Version `1797576066-f1f4`** (P0, P3, P4, Fokus, P9-Kern, Fälle-Daten). db-Regel `write:"view"` wird abgelehnt: Viewer können nie gemeinsam schreiben → Meldungen von Externen nur per Kopier-Zeile. P5, P2, P3-Folge angestupst.
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.

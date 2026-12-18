@@ -1572,11 +1572,9 @@ test("Schleimbeutel durchscheinend: Knochenpunkt dahinter antippbar, daneben wä
     });
     const netz = viewer.objekte.get("recessus-suprapatellaris-r");
     const vorher = { deckkraft: netz.userData.deckkraft, tiefe: netz.material.depthWrite, opazitaet: netz.material.opacity };
-    atlas.waehle("femur-r", { fliegen: false });
-    return {
-      vorn: treffer[0].id, ...vorher,
-      daneben: viewer.bildschirmPosition(viewer.schwerpunkt(netz.userData.id).add({ x: 0, y: 0.02, z: 0 })),
-    };
+    // Ohne Karte: sonst rückt die Kamera den Femur ins Freie (gewollt), und der Blick auf den Recessus wäre weg.
+    atlas.waehle("femur-r", { fliegen: false, karte: false });
+    return { vorn: treffer[0].id, ...vorher };
   }, m);
   assert.equal(lage.vorn, "recessus-suprapatellaris-r");
   // Durchscheinend schon ohne Auswahl, und ohne Tiefenpuffer: Marker dahinter bleiben zu sehen
@@ -1585,8 +1583,15 @@ test("Schleimbeutel durchscheinend: Knochenpunkt dahinter antippbar, daneben wä
   const punkt = await position(seite, "probe-hinten");
   await seite.mouse.click(punkt.x, punkt.y);
   assert.equal(await auswahl(seite), "probe-hinten");
-  assert.ok(abstand(lage.daneben, punkt) > 22, "zu nah am Marker");
-  await seite.mouse.click(lage.daneben.x, lage.daneben.y);
+  // Nach dem Tipp geht die Karte auf und die Kamera rückt den Punkt ggf. ins Freie: Lagen neu messen.
+  const nachher = await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    const netz = viewer.objekte.get("recessus-suprapatellaris-r");
+    return viewer.bildschirmPosition(viewer.schwerpunkt(netz.userData.id).add({ x: 0, y: 0.02, z: 0 }));
+  });
+  const punktNachher = await position(seite, "probe-hinten");
+  assert.ok(abstand(nachher, punktNachher) > 22, "zu nah am Marker");
+  await seite.mouse.click(nachher.x, nachher.y);
   assert.equal(await auswahl(seite), "recessus-suprapatellaris-r");
 });
 
