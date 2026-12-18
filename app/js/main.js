@@ -20,13 +20,19 @@ import { erstelleMerken } from "./merken.js";
 import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js";
 import { erstelleTastatur } from "./tastatur.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
+import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 
-const ui = baueOberflaeche(document);
+// Zurück-Geste: schließt zuerst die oberste offene Ebene (Karte, Blatt, Dialog), erst ganz unten verlässt sie die App.
+const rueckweg = erstelleRueckwegStapel({ fenster: window });
+const ui = baueOberflaeche(document, { rueckweg });
 const start = erstelleStart(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
 const VERSION = document.querySelector('meta[name="version"]')?.content ?? "";
+// Antwortet der Speicher nicht gleich, sagt ein Hinweis es; die App läuft solange mit dem lokalen Stand.
+const LERNSTAND_LAEDT = "Lernstand wird geladen …";
+fortschritt.beiLangsamerLadung((langsam) => (langsam ? ui.zeigeHinweis(LERNSTAND_LAEDT) : ui.verbirgHinweis(LERNSTAND_LAEDT)));
 const meldungen = erstelleMeldungen({ claude: window.claude, version: VERSION });
-const atlas = { viewer: null, daten: null };
+const atlas = { viewer: null, daten: null, rueckweg };
 const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
 const willkommen = erstelleWillkommen({ atlas });

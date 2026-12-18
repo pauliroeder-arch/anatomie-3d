@@ -34,7 +34,7 @@
   "zustand": {
    "fehlerSichtbar": true,
    "fehlerText": "Das Modell konnte nicht geladen werden.",
-   "zusatz": "",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
    "posterDa": false,
    "lage": "Modell wird geladen …",
    "suche": true,
@@ -43,7 +43,7 @@
   },
   "konsolenfehler": [
    "Failed to load resource: net::ERR_FAILED",
-   "3D-Ansicht nicht verfügbar: TypeError: Failed to fetch\n    at ladeMitFortschritt (http://127.0.0.1:39635/js/viewer.js:124:25)\n    at erstelleViewer (http://127.0.0.1:39635/js/viewer.js:112:55)\n    at async ladeAnsicht (http://127.0.0.1:39635/js/main.js:608:20)\n    at async Promise.all (index 1)"
+   "3D-Ansicht nicht verfügbar: TypeError: Failed to fetch\n    at ladeMitFortschritt (http://127.0.0.1:36073/js/viewer.js:124:25)\n    at erstelleViewer (http://127.0.0.1:36073/js/viewer.js:112:55)\n    at async ladeAnsicht (http://127.0.0.1:36073/js/main.js:614:20)\n    at async Promise.all (index 1)"
   ],
   "karteNachSuche": true
  },
@@ -51,7 +51,7 @@
   "zustand": {
    "fehlerSichtbar": true,
    "fehlerText": "Das Modell konnte nicht geladen werden.",
-   "zusatz": "",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
    "posterDa": false,
    "lage": "Modell wird geladen …",
    "suche": true,
@@ -60,7 +60,7 @@
   },
   "konsolenfehler": [
    "Failed to load resource: the server responded with a status of 404 (Not Found)",
-   "3D-Ansicht nicht verfügbar: Error: models/knochen.glb: HTTP 404\n    at ladeMitFortschritt (http://127.0.0.1:39635/js/viewer.js:125:26)\n    at async erstelleViewer (http://127.0.0.1:39635/js/viewer.js:112:49)\n    at async ladeAnsicht (http://127.0.0.1:39635/js/main.js:608:20)\n    at async Promise.all (index 1)"
+   "3D-Ansicht nicht verfügbar: Error: models/knochen.glb: HTTP 404\n    at ladeMitFortschritt (http://127.0.0.1:36073/js/viewer.js:125:26)\n    at async erstelleViewer (http://127.0.0.1:36073/js/viewer.js:112:49)\n    at async ladeAnsicht (http://127.0.0.1:36073/js/main.js:614:20)\n    at async Promise.all (index 1)"
   ],
   "karteNachSuche": true
  },
@@ -68,7 +68,7 @@
   "zustand": {
    "fehlerSichtbar": true,
    "fehlerText": "Das Modell konnte nicht geladen werden.",
-   "zusatz": "",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
    "posterDa": false,
    "lage": "Modell wird geladen … 0,3 von 0,3 MB",
    "suche": true,
@@ -76,7 +76,7 @@
    "ebenenSichtbar": false
   },
   "konsolenfehler": [
-   "3D-Ansicht nicht verfügbar: RangeError: Invalid typed array length: 1066428\n    at new Uint8Array (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js:1694:20"
+   "3D-Ansicht nicht verfügbar: RangeError: Invalid typed array length: 1179271\n    at new Uint8Array (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js:1694:20"
   ],
   "karteNachSuche": true
  },
@@ -86,7 +86,7 @@
    "fehlerText": "Das Modell konnte nicht geladen werden.",
    "zusatz": "",
    "posterDa": false,
-   "lage": "Modell wird geladen … 2,6 von 2,6 MB",
+   "lage": "Modell wird geladen … 3,0 von 3,0 MB",
    "suche": true,
    "quizAn": true,
    "ebenenSichtbar": true
@@ -102,7 +102,7 @@
   "vorher": {
    "fehlerSichtbar": true,
    "fehlerText": "Das Modell konnte nicht geladen werden.",
-   "zusatz": "",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
    "posterDa": false,
    "lage": "Modell wird geladen …",
    "suche": true,
@@ -114,14 +114,14 @@
    "fehlerText": "Das Modell konnte nicht geladen werden.",
    "zusatz": "",
    "posterDa": false,
-   "lage": "Modell wird geladen … 2,6 von 2,6 MB",
+   "lage": "Modell wird geladen … 3,0 von 3,0 MB",
    "suche": true,
    "quizAn": true,
    "ebenenSichtbar": true
   }
  },
  "speicher-localStorage-wirft": {
-  "dauerQuizStart_ms": 1399,
+  "dauerQuizStart_ms": 1275,
   "konsolenfehler": [],
   "hinweis": [
    "Fortschritt wird nur bis zum Schließen gemerkt."
@@ -129,15 +129,16 @@
   "heuteBlatt": false
  },
  "speicher-claude-db-haengt": {
-  "dauerQuizStart_ms": 15685,
+  "dauerQuizStart_ms": 2173,
   "konsolenfehler": [],
   "hinweis": [
-   "Der Speicher antwortet nicht. Die Abfrage wurde abgebrochen – versuche es gleich noch einmal."
+   "Fortschritt bleibt in diesem Browser auf diesem Gerät.",
+   "Lernstand wird geladen …"
   ],
   "heuteBlatt": false
  },
  "speicher-claude-db-wirft": {
-  "dauerQuizStart_ms": 1682,
+  "dauerQuizStart_ms": 1314,
   "konsolenfehler": [],
   "hinweis": [
    "Fortschritt bleibt in diesem Browser auf diesem Gerät."
@@ -145,7 +146,7 @@
   "heuteBlatt": false
  },
  "speicher-indexedDB-weg": {
-  "dauerQuizStart_ms": 1397,
+  "dauerQuizStart_ms": 1310,
   "konsolenfehler": [],
   "hinweis": [
    "Fortschritt bleibt in diesem Browser auf diesem Gerät."
@@ -228,7 +229,7 @@
     {
      "el": "span „Doppeltippen: wegnehmen“",
      "l": 264,
-     "r": 347
+     "r": 346
     }
    ],
    "kartenText": "M. subclavius\n\nUnterschlüsselbeinmuskel, rechts\n\nIsolieren\nU",
@@ -362,8 +363,8 @@
  },
  "mehrfachTippen": {
   "ebene": {
-   "schalter": true,
-   "atlas": true
+   "schalter": false,
+   "atlas": false
   },
   "offeneDialoge": [],
   "quizSchalter": false,
@@ -459,7 +460,7 @@
    "fehlerText": "Das Modell konnte nicht geladen werden.",
    "zusatz": "",
    "posterDa": false,
-   "lage": "Modell wird geladen … 2,6 von 2,6 MB",
+   "lage": "Modell wird geladen … 3,0 von 3,0 MB",
    "suche": true,
    "quizAn": true,
    "ebenenSichtbar": true
@@ -475,7 +476,7 @@
   "willkommenText": "\n  \n    Willkommen\n    \n      \n    \n  \n  Lernatlas für die Physiotherapie-Ausbildung: Der Bewegungsapparat in 3D, mit Karten zu Ursprung, Ansatz, Innervation und Funktion.\n  Die Inhalte stammen aus ei",
   "infoText": {
    "lernstand": "Lernstand (was du geschafft hast, Wiederholungsplan): nur in diesem Browser auf diesem Gerät. Er wird nirgends hingeschickt und nicht zwischen Geräten abgeglich",
-   "version": "972e2b8"
+   "version": "f3e9343-geaendert"
   },
   "status404": 404
  }

@@ -1,15 +1,15 @@
 {
  "ebenenblatt": {
   "offen": true,
-  "fokusNachOeffnen": "#ebenen-knopf Durchsicht",
+  "fokusNachOeffnen": "#blatt-durchsicht Durchsichtigkeit d [ebenen-blatt]",
   "tabFolge": [
-   "body. Lernatlas Bewegung",
-   "#quiz-an ",
-   "#quellen-knopf Quellen",
-   "#suche ",
-   "#vorschlaege Vorschläge",
-   "#heute-chip Heute · Los geht’s",
-   "#blatt-durchsicht Durchsichtigkeit d [ebenen-blatt]"
+   "#blatt-nur Nur diese Ebene [ebenen-blatt]",
+   "#blatt-isolieren Isolieren [ebenen-blatt]",
+   "button. Alle [ebenen-blatt]",
+   "button. Obere Extremität [ebenen-blatt]",
+   "button. Untere Extremität [ebenen-blatt]",
+   "button. Rumpf [ebenen-blatt]",
+   "button. Kopf & Hals [ebenen-blatt]"
   ],
   "nachEscape": {
    "zu": true
