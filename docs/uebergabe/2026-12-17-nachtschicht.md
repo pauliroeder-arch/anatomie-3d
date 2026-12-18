@@ -7,7 +7,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 |---|---|---|---|---|
 | Fokus-Modus | session_01N3Bf6MpTsbF46Z4zoQkTBZ | claude/modus-fokus | fokus.js, quiz*.js, karte.js, main.js | fertig 02:53 → Nachbesserung (Kamera rahmt Fokus-Bereich statt Zoom, „Darüber abfragen“ neben Isolieren, Struktur über Karte) |
 | Recherche Bewegungen | session_01N3Bf6QC7Acm1ZXNzQqVs9f | claude/recherche-bewegungen | docs/inhalte/bewegungen.md | **gemergt 18.12. 01:50** (64 Bewegungen) |
-| P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js, info.js, willkommen.js, meldungen.js, fortschritt.js | **gemergt 02:57** (npm test 161) → kleine Folge: localStorage-Schlüssel je Nutzer-ID |
+| P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js, info.js, willkommen.js, meldungen.js, fortschritt.js | **gemergt 02:57** (npm test 161) + Folge je Nutzer-ID gemergt 02:59 (npm test 163) – **abgeschlossen** |
 | P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | fertig 02:47 → Nachbesserung (Kamera füllt Sichtbereich, Durchsicht öffnet Blatt, Region-Chip, Marker ausgeblendet, Suche ausgegraut) |
 | P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js, main.js, einzeldatei.mjs, content/engstellen.toml | fertig 02:55 (12 Engstellen) → Nachbesserung (Überlappung Banner, Chips abgeschnitten, Zurück-Knopf) |
 | P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **pausiert** (Limit; nach Fokus-Merge anstupsen) |
