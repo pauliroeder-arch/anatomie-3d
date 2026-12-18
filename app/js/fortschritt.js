@@ -10,24 +10,43 @@ const gueltig = (s) => typeof s === "string" && s.length <= MAX_LAENGE;
 const gueltigeKarte = (k) =>
   k && typeof k === "object" && Number.isInteger(k.fach) && k.fach >= 1 && k.fach <= MAX_FACH && Number.isFinite(k.faellig) && Number.isFinite(k.z);
 
-/** Aus einem gelesenen Dokument: Strings bis 300 Zeichen und Karten { fach, faellig, z } mit gültigen Zahlen. */
-function gelesen(dok) {
-  const daten = dok?.exists ? dok.data() : null;
-  const liste = daten?.geschafft;
+export const LOKAL_SCHLUESSEL = "atlas.lernstand.v1"; // Version im Schlüssel: ein anderes Format bekommt einen neuen
+export const LOKAL_MAX = 400_000; // Zeichen: größer wird nicht lokal gespeichert (Browser-Speicher ist knapp)
+const MAX_EINTRAEGE = 5000;
+
+/** Aus gespeicherten Daten (Datenbank oder lokal): Strings bis 300 Zeichen und Karten { fach, faellig, z } mit gültigen Zahlen. */
+function bereinige(daten) {
+  if (!daten || typeof daten !== "object" || Array.isArray(daten)) return { geschafft: [], karten: {} };
+  const liste = daten.geschafft;
   const karten = {};
-  if (daten?.karten && typeof daten.karten === "object") {
-    for (const [schluessel, k] of Object.entries(daten.karten)) {
+  if (daten.karten && typeof daten.karten === "object") {
+    for (const [schluessel, k] of Object.entries(daten.karten).slice(0, MAX_EINTRAEGE)) {
       if (gueltig(schluessel) && gueltigeKarte(k)) karten[schluessel] = { fach: k.fach, faellig: k.faellig, z: k.z };
     }
   }
-  return { geschafft: Array.isArray(liste) ? liste.filter(gueltig) : [], karten };
+  return { geschafft: Array.isArray(liste) ? liste.filter(gueltig).slice(0, MAX_EINTRAEGE) : [], karten };
+}
+
+function gelesen(dok) {
+  return bereinige(dok?.exists ? dok.data() : null);
+}
+
+/** Lokal gespeicherter Stand: kaputtes JSON, fremde Form oder andere Version ergeben einen leeren Stand. */
+function lokalGelesen(roh) {
+  try {
+    const daten = JSON.parse(roh);
+    if (daten?.version !== 1) return { geschafft: [], karten: {}, grab: [] };
+    return { ...bereinige(daten), grab: Array.isArray(daten.grab) ? daten.grab.filter(gueltig).slice(0, MAX_EINTRAEGE) : [] };
+  } catch {
+    return { geschafft: [], karten: {}, grab: [] };
+  }
 }
 
 /** Kanonische Form eines Standes (für den Vergleich „hat sich etwas geändert“). */
 const standVon = (geschafft, karten) =>
   JSON.stringify([[...new Set(geschafft)].sort(), Object.entries(karten).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))]);
 
-export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = globalThis.document, uhr = () => Date.now() } = {}) {
+export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = globalThis.document, uhr = () => Date.now(), speicher } = {}) {
   const geschafft = new Set();
   const karten = new Map(); // Schlüssel → { fach, faellig (Tagesnummer), z (Zeitpunkt der Bewertung, ms) }
   // „Grabsteine“: lokal Vergessenes, bis es geschrieben ist; beim Vereinigen mit dem Gespeicherten wird es abgezogen.
@@ -39,8 +58,43 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
   let schreibt = false;
   let nochmal = false;
 
+  // Lokaler Speicher (localStorage, try/catch): Rückfall ohne Datenbank und Zwischenspeicher; die Datenbank wird wie
+  // bisher damit vereinigt. Ist er gesperrt oder voll, gilt der Stand für diese Sitzung.
+  const holeSpeicher = () => {
+    try {
+      return speicher ?? globalThis.localStorage ?? null;
+    } catch {
+      return null;
+    }
+  };
+  let lokalGeht = false;
+  try {
+    const roh = holeSpeicher()?.getItem(LOKAL_SCHLUESSEL);
+    lokalGeht = holeSpeicher() !== null;
+    if (roh) {
+      const lokal = lokalGelesen(roh);
+      lokal.geschafft.forEach((s) => geschafft.add(s));
+      for (const [s, k] of Object.entries(lokal.karten)) karten.set(s, k);
+      lokal.grab.forEach((s) => grab.add(s));
+    }
+  } catch {
+    lokalGeht = false;
+  }
+  function sichereLokal() {
+    try {
+      const roh = JSON.stringify({ version: 1, geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...(grab.size ? { grab: [...grab] } : {}) });
+      if (roh.length > LOKAL_MAX) return;
+      holeSpeicher()?.setItem(LOKAL_SCHLUESSEL, roh);
+    } catch {
+      /* gesperrt oder voll: der Stand gilt dann nur für diese Sitzung */
+    }
+  }
+
   const stand = () => standVon(geschafft, Object.fromEntries(karten));
-  const melden = () => hoerer.forEach((f) => f());
+  const melden = () => {
+    sichereLokal();
+    hoerer.forEach((f) => f());
+  };
   const setzeStatus = (neu) => {
     if (status === neu) return;
     status = neu;
@@ -95,6 +149,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
         if (jetzt !== entfernt) await dokument.set({ version: 1, geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}) });
         bekannt = jetzt;
         for (const s of mitgenommen) grab.delete(s);
+        sichereLokal();
       } while (nochmal);
     } catch {
       setzeStatus("nur-sitzung");
@@ -143,8 +198,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
         clearTimeout(zeitUm);
         if (ergebnis) {
           dokument = ergebnis.doc;
-          ergebnis.gelesen.geschafft.forEach((s) => geschafft.add(s));
-          for (const [s, k] of Object.entries(ergebnis.gelesen.karten)) karten.set(s, k);
+          vereinige(ergebnis.gelesen); // Lokales und Gespeichertes: die jüngere Bewertung gewinnt, Vergessenes bleibt weg
           bekannt = standVon(ergebnis.gelesen.geschafft, ergebnis.gelesen.karten);
           status = "gespeichert";
           melden();
@@ -169,6 +223,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
       if (!gueltig(schluessel) || geschafft.has(schluessel)) return;
       geschafft.add(schluessel);
       grab.delete(schluessel);
+      sichereLokal();
       schreibe();
     },
     vergiss(schluessel) {
@@ -181,7 +236,10 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
           grab.add(s);
         }
       }
-      if (geaendert) schreibe();
+      if (geaendert) {
+        sichereLokal();
+        schreibe();
+      }
     },
     /** Kopie des ganzen Standes (für „Rückgängig“ nach dem Zurücksetzen). */
     momentaufnahme: () => ({ geschafft: [...geschafft], karten: Object.fromEntries(karten) }),
@@ -223,6 +281,8 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     /** Noch nie bewertet und nicht als geschafft vermerkt. */
     neue: (schluessel) => schluessel.filter((s) => !karten.has(s) && !geschafft.has(s)),
     status: () => status,
+    /** Bleibt der Stand ohne Datenbank in diesem Browser (lokaler Speicher da)? */
+    lokal: () => lokalGeht,
     beiAenderung: (rueckruf) => hoerer.push(rueckruf),
     aktualisiere,
     bereit,
