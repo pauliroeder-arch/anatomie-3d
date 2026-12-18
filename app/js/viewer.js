@@ -57,6 +57,7 @@ const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchsc
 const NERV_TIEFE = 0.02; // m: so weit darf ein Nerv hinter dem ersten Treffer liegen und trotzdem den Tipp gewinnen
 const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
+const WARN = 0xff8a3d; // Lähmungsbild: ausfallende Muskeln leuchten in dieser Warnfarbe
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
 // Von der Modellmitte zur Kamera: rechts vorne, leicht von oben (App-Achsen: y oben, z vorne, Körper rechts = −x).
@@ -208,6 +209,8 @@ class Viewer {
   #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
   #durchsicht = new Map(); // Ebene → Anteil 0–0,8
   #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
+  #laehmung = null; // {ausfall: Set, schwach: Set}: Lähmungsbild, ausfallende Muskeln in Warnfarbe; null: aus
+  #beiBild = null;
 
   constructor(container, renderer, modell) {
     this.container = container;
@@ -462,6 +465,7 @@ class Viewer {
     if (!this.#flug) this.steuerung.update();
     this.renderer.render(this.szene, this.kamera);
     this.#setzeSchild();
+    this.#beiBild?.();
   }
 
   /** Rückruf bei Kontextverlust: `rueckruf("verloren" | "zurueck" | "fehler")`; „fehler“, wenn er nicht wiederkommt. */
@@ -562,6 +566,7 @@ class Viewer {
       const blendet = this.#wegSchritt(jetzt);
       this.renderer.render(this.szene, this.kamera);
       this.#setzeSchild();
+      this.#beiBild?.();
       if (blendet && !weiter) this.zeichneBald();
       if (weiter) {
         this.zeichneBald();
@@ -717,6 +722,7 @@ class Viewer {
           ? [struktur.id]
           : (struktur.knochen ?? []);
     this.#schwach = new Set(nerv ? (struktur.gebiet_schwach ?? []) : []);
+    this.#laehmung = null;
     this.#auswahl = struktur;
     this.#markiere();
     this.#materialien();
@@ -748,6 +754,25 @@ class Viewer {
       this.szene.add(this.markerPunkte);
     }
     this.zeichneBald();
+  }
+
+  /** Lähmungsbild: die ausfallenden Muskeln leuchten in Warnfarbe (`schwach` zweitrangig, halb), alles andere außer
+   *  dem gewählten Nerv ist blass. Ohne Muskeln (leere Listen oder null) endet es. Eine neue Auswahl beendet es auch. */
+  zeigeLaehmung(laehmung) {
+    const ausfall = new Set(laehmung?.ausfall ?? []);
+    const schwach = new Set(laehmung?.schwach ?? []);
+    this.#laehmung = ausfall.size || schwach.size ? { ausfall, schwach } : null;
+    this.#materialien();
+  }
+
+  /** Rückruf nach jedem gezeichneten Bild (Overlays wie die Engstellen-Marker folgen so der Kamera). */
+  beiBild(rueckruf) {
+    this.#beiBild = rueckruf;
+  }
+
+  /** Liegt der Weltpunkt vor dem ersten deckenden Treffer (nicht hinter einem Knochen)? */
+  istFrei(punkt) {
+    return this.#markerFrei(punkt.isVector3 ? punkt : new THREE.Vector3(...punkt));
   }
 
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
@@ -1003,11 +1028,14 @@ class Viewer {
   #materialien() {
     for (const netz of this.objekte.values()) {
       const { id, ebene, deckkraft = 1 } = netz.userData;
-      const eigen = !this.#eigen || this.#eigen.includes(id);
+      const l = this.#laehmung;
+      const eigen = l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id);
       const geist = ebene !== "knochen" && !eigen;
       const material = netz.material;
-      const blass = eigen ? (this.#schwach.has(id) ? SCHWACH : 0) : 1;
+      const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;
+      const warn = l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0;
       material.userData.uniforms.uBlass.value = blass;
+      material.userData.uniforms.uWarn.value = warn;
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
       if (material.transparent !== material.opacity < 1) {
@@ -1019,6 +1047,7 @@ class Viewer {
       const schein = netz.userData.durchschein?.material;
       if (schein) {
         schein.userData.uniforms.uBlass.value = blass;
+        schein.userData.uniforms.uWarn.value = warn;
         schein.opacity = DURCHSCHEIN * (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
       }
     }
@@ -1252,6 +1281,8 @@ uniform int uMarkAnzahl;
 uniform float uMarkRadius;
 uniform vec3 uMarkFarbe;
 uniform float uBlass;
+uniform float uWarn;
+uniform vec3 uWarnFarbe;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
 varying vec3 vAchseW;
@@ -1373,6 +1404,8 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
     uMarkRadius: { value: 0.01 },
     uMarkFarbe: { value: new THREE.Color(KARMIN) },
     uBlass: { value: 0 },
+    uWarn: { value: 0 },
+    uWarnFarbe: { value: new THREE.Color(WARN) },
     uGrund: grund,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
     uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
@@ -1427,7 +1460,8 @@ for (int i = 0; i < ${MAX_ANKER}; i++) {
   abstand = min(abstand, distance(vWelt, uMarkPunkte[i]));
 }
 float markierung = uMarkAnzahl > 0 ? 1.0 - smoothstep(uMarkRadius * 0.7, uMarkRadius, abstand) : 0.0;
-diffuseColor.rgb = mix(diffuseColor.rgb, uMarkFarbe, markierung);`,
+diffuseColor.rgb = mix(diffuseColor.rgb, uMarkFarbe, markierung);
+diffuseColor.rgb = mix(diffuseColor.rgb, uWarnFarbe, uWarn * 0.75);`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -1449,10 +1483,11 @@ material.sheenColor *= 1.0 + 0.8 * sehnenanteil;
         `#include <colorspace_fragment>
 float saum = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0);
 gl_FragColor.rgb += vec3(0.55, 0.72, 0.90) * 0.16 * saum * (1.0 - uBlass);
-gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});`,
+gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});
+gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-3-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
+  material.customProgramCacheKey = () => `gewebe-4-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
   return material;
 }
 
