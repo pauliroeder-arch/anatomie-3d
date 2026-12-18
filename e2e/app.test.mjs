@@ -1442,7 +1442,7 @@ test("Muskeln: Sehnen silbrig-weiß, Muskelbauch rot", { timeout: 90_000 }, asyn
   assert.deepEqual(netze.gluteus, { anteil: true, punktfarben: true });
   assert.deepEqual(netze.achilles, { anteil: false, punktfarben: false }, "reine Sehne: ganz silbrig über „sehne“");
   assert.equal(netze.achillesFarbe, "d9d5ca");
-  assert.deepEqual(netze.knochen, { anteil: false, punktfarben: false });
+  assert.deepEqual(netze.knochen, { anteil: true, punktfarben: true }, "Knochen: Punktfarbe = gebackenes Relief (AO, Grat, Mulde), kein Sehnenanteil");
   // M. rectus femoris allein: Bauch rot, Sehnen oben und unten silbrig-weiß.
   await isoliere(seite, "rectus-femoris-r");
   const rectus = await farbAnteile(seite);
