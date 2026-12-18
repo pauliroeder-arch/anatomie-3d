@@ -571,7 +571,8 @@ class Viewer {
     }
   }
 
-  /** Notbremse: Sheen und Clearcoat aus, die Netze bleiben sonst gleich (neue Ebenen starten gleich ohne). */
+  /** Notbremse: Sheen, Clearcoat und die Mikrostruktur der Knochen aus, die Netze bleiben sonst gleich (neue Ebenen
+   *  starten gleich ohne). Relief (AO, Grat, Mulde) kostet kaum etwas und bleibt. */
   #vereinfacheMaterialien() {
     for (const netz of this.objekte.values()) {
       for (const material of [netz.material, netz.userData.durchschein?.material]) {
@@ -582,6 +583,7 @@ class Viewer {
         this.#umgebungsMaterialien.delete(material);
         material.needsUpdate = true;
       }
+      if (netz.material?.userData.uniforms) netz.material.userData.uniforms.uMikro.value = 0; // Knochen: ohne Mikrostruktur
     }
     this.zeichneBald();
   }
@@ -1102,9 +1104,11 @@ class Viewer {
       // Muskeln: Die Punktfarbe des Modells trägt den Sehnenanteil (Rot, 0 bis 1; Z-Anatomy-Material „Tendon“).
       // Reine Sehnen haben das Aussehen „sehne“ und sind ganz silbrig-weiß.
       const sehnenanteil = gewebe === "muskel" && netz.geometry.hasAttribute("color");
+      // Knochen: COLOR_0 trägt das gebackene Relief (R = Umgebungsverdeckung, G = Grat, B = Mulde; pipeline/relief.py).
+      const relief = gewebe === "knochen" && netz.geometry.hasAttribute("color");
       const art = artVon(gewebe);
       const achse = art === "muskel" || art === "nerv" || art === "sehne" ? laengsachse(netz.geometry) : null;
-      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
+      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, relief, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
       if (netz.material.userData.mitUmgebung) this.#umgebungsMaterialien.add(netz.material);
       Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
       if (konstruiert) netz.userData.teil = "konstruiert";
@@ -1406,6 +1410,7 @@ uniform float uWarn;
 uniform vec3 uWarnFarbe;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
+uniform float uMikro;
 varying vec3 vAchseW;
 varying vec3 vAchseV;
 float zufall3(vec3 p) {
@@ -1449,6 +1454,31 @@ vec3 hoeckerNormal(vec3 n, float h, float amp) {
   return normalize(abs(det) * n - grad);
 }
 `;
+
+// Gebackenes Relief der Knochen (COLOR_0: R = Umgebungsverdeckung, G = Grat, B = Mulde): Verdeckung dunkelt sanft ab (nie
+// unter die Hälfte), Grate werden etwas heller, Mulden etwas dunkler und wärmer.
+const RELIEF_FARBE = /* glsl */ `
+#ifdef USE_COLOR
+ao = vColor.r;
+grat = vColor.g;
+mulde = vColor.b;
+#endif
+diffuseColor.rgb *= mix(0.4, 1.0, smoothstep(0.7, 1.0, ao));
+diffuseColor.rgb *= 1.0 + 0.6 * (grat - 0.12) - 0.7 * mulde;
+diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 0.93, 0.74), clamp(mulde * 1.5, 0.0, 1.0) * 0.45);`;
+// Muskeln: Die Punktfarbe (Rot) ist der Sehnenanteil und mischt die Sehnenfarbe ein.
+const SEHNEN_FARBE = /* glsl */ `
+#ifdef USE_COLOR
+sehnenanteil = clamp(vColor.r, 0.0, 1.0);
+diffuseColor.rgb = mix(diffuseColor.rgb, uSehnenFarbe, sehnenanteil);
+#endif`;
+// Weiches Streiflicht: ein Licht, das mit der Kamera mitgeht und flach von der Seite auf die Fläche fällt. Es zeichnet
+// Grate und Mulden bei jeder Drehung nach; die Verdeckung dämpft es in Gruben.
+const RELIEF_STREIF = /* glsl */ `
+{
+  float streif = max(dot(normal, normalize(vec3(0.84, 0.38, 0.40))), 0.0);
+  reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.0, 0.9, 0.76) * (RECIPROCAL_PI * 0.8 * streif * mix(0.35, 1.0, ao));
+}`;
 
 /** Oberflächenart je Gewebe: welche Struktur im Shader liegt und welche Zusatzschichten das Material trägt.
  *  `sheen` (seidiger Faszienschimmer) und `clearcoat` (feuchter Film) kosten Bildzeit und gehen bei der Notbremse aus.
@@ -1501,11 +1531,11 @@ function laengsachse(geometrie) {
  *  zur Sehnenfarbe und macht die Fläche glatter und perlmuttartiger. Die Punktfarbe selbst färbt nichts. `versatz`: zur
  *  Kamera hin versetzt (polygonOffset), damit ein dünner Belag nicht im Knochen darunter flackert. `achse`: Längsachse
  *  des Netzes. `einfach`: ohne Sheen und Clearcoat (Notbremse). */
-function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
+function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, relief = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
   const eigenschaften = ARTEN[art];
   const { struktur: strukturArt, bump = 0, fasern = [0, 0], kontrast = 0, wrap = 0, tint = [1, 1, 1] } = eigenschaften;
   const zusatz = !!(eigenschaften.sheen || eigenschaften.clearcoat);
-  const grundwerte = { color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil };
+  const grundwerte = { color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil || relief };
   const material = zusatz ? new THREE.MeshPhysicalMaterial(grundwerte) : new THREE.MeshStandardMaterial(grundwerte);
   if (zusatz && !einfach) {
     if (eigenschaften.sheen) {
@@ -1531,15 +1561,20 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
     uGrund: grund,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
     uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
+    uMikro: { value: einfach ? 0 : 1 }, // Knochen: feine Mikrostruktur (0 bei schwachen Geräten)
   };
   material.userData.uniforms = uniforms;
   material.userData.art = art;
   // Höhenverlauf `struktur` (−1 bis 1) je Art; Fasern blenden dort aus, wo die Fläche quer zur Achse steht (Enden, Kuppen).
   const farbteil = {
-    knochen: `float struktur = knochenStruktur(vWelt);
+    knochen: `float struktur = uMikro > 0.5 ? knochenStruktur(vWelt) : 0.0;
 float hohl = clamp(-struktur * 1.3, 0.0, 1.0);
 diffuseColor.rgb *= 1.0 + 0.05 * struktur;
-diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.93, 0.72), hohl * 0.75);`,
+diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.93, 0.72), hohl * 0.75);
+float ao = 1.0;
+float grat = 0.0;
+float mulde = 0.0;
+${relief ? RELIEF_FARBE : ""}`,
     faser: `float laengs = 1.0 - smoothstep(0.35, 0.95, abs(dot(normalize(vNormal), vAchseV)));
 float struktur = faser(vWelt, normalize(vAchseW), ${fasern[0].toFixed(1)}, ${fasern[1].toFixed(1)}) * laengs * (1.0 - 0.85 * sehnenanteil);
 diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`,
@@ -1571,10 +1606,7 @@ vAchseV = normalize(mat3(modelViewMatrix) * uAchse);`,
       .replace(
         "#include <color_fragment>",
         `float sehnenanteil = 0.0;
-#ifdef USE_COLOR
-sehnenanteil = clamp(vColor.r, 0.0, 1.0);
-diffuseColor.rgb = mix(diffuseColor.rgb, uSehnenFarbe, sehnenanteil);
-#endif
+${sehnenanteil ? SEHNEN_FARBE : ""}
 ${farbteil}
 float abstand = 1e6;
 for (int i = 0; i < ${MAX_ANKER}; i++) {
@@ -1599,7 +1631,7 @@ roughnessFactor = clamp(roughnessFactor + 0.08 * struktur, 0.0, 1.0);`,
 material.sheenColor *= 1.0 + 0.8 * sehnenanteil;
 #endif`,
       )
-      .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${randlicht}`)
+      .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${randlicht}${relief ? RELIEF_STREIF : ""}`)
       .replace(
         "#include <colorspace_fragment>",
         `#include <colorspace_fragment>
@@ -1610,7 +1642,7 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)})
 gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-4-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
+  material.customProgramCacheKey = () => `gewebe-5-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}`;
   return material;
 }
 

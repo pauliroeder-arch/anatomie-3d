@@ -21,10 +21,13 @@ const SZENEN = [
   ["3-scapula-dorsal", ["scapula-r"], [-0.2, 0.1, -1], 2.8, [0.5, 0.5, 0.5]],
   ["4-schaedel-seitlich", ["os-frontale", "os-parietale-r", "os-occipitale", "os-temporale-r", "mandibula"], [-1, 0.05, 0.25], 2.6, [0.5, 0.5, 0.5]],
   ["5-gesamt", null],
+  ["6-femur-linea-aspera", ["femur-r"], [0.3, 0, -1], 1.0, [0.5, 0.5, 0.5]],
+  ["7-tibia-tuberositas", ["tibia-r"], [-0.4, 0.1, 1], 0.9, [0.5, 0.9, 0.5]],
 ];
 for (const [geraet, optionen] of Object.entries(GERAETE)) {
   const { seite, konsolenfehler } = await oeffneApp(b, server.url, { skala: 1, ...optionen });
-  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  // Die Notbremse der App (langsame Software-Grafik) soll die Bilder nicht verändern: feste Bildzeit melden
+  await seite.evaluate(() => window.__atlas.bereit.then(() => (window.__atlas.viewer.bildzeitHaken = 5)));
   for (const e of ["muskeln", "baender", "nerven", "organe", "knorpel"]) await seite.evaluate((n) => window.__atlas.zeigeEbene(n, false), e).catch(() => {});
   for (const [name, ids, richtung, faktor, anteil] of SZENEN) {
     if (nur && !name.includes(nur)) continue;
@@ -50,6 +53,7 @@ for (const [geraet, optionen] of Object.entries(GERAETE)) {
     await seite.waitForTimeout(2500);
     await seite.locator("#ansicht").screenshot({ path: `${ziel}${phase}-${geraet}-${name}.png` });
   }
+  console.log(geraet, "Obergrenze:", await seite.evaluate(() => localStorage.getItem("atlas-pixel-obergrenze")));
   if (konsolenfehler.length) console.log(geraet, konsolenfehler.slice(0, 3));
 }
 await b.close();
