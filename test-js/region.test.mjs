@@ -39,3 +39,10 @@ test("Filter: alle zeigt alles, eine Gruppe nur sich und Unklares", () => {
 test("Alle echten Regionen der Daten sind abgebildet, bis auf wenige unklare", () => {
   assert.deepEqual(unklareRegionen(strukturen), ["Schleimbeutel"]);
 });
+
+test("Kopf und Hals bilden eine eigene Gruppe", () => {
+  assert.equal(gruppeVonRegion("Kopf"), "kopf");
+  assert.equal(gruppeVonRegion("Hals"), "kopf");
+  assert.equal(inRegion({ region: "Kopf" }, "obere"), false);
+  assert.equal(inRegion({ region: "Kopf" }, "kopf"), true);
+});

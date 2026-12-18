@@ -355,6 +355,8 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   order: -1; animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); transform-origin: bottom right;
 }
 .ebenen-blatt { width: min(22rem, 100%); padding-bottom: 12px; }
+/* Das Blatt liegt über dem Knopf „Ansicht zurücksetzen“ (Handy hoch): solange es offen ist, tritt der Knopf zurück */
+body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .ebenen-blatt .regler-titel { margin-bottom: 2px; }
 .blatt-knoepfe { display: flex; gap: 8px; margin: 2px 0 10px; }
 .blatt-knoepfe button { flex: 1; min-height: 44px; }
@@ -949,6 +951,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
         <button type="button" role="radio" aria-checked="false" data-region="obere">Obere Extremität</button>
         <button type="button" role="radio" aria-checked="false" data-region="untere">Untere Extremität</button>
         <button type="button" role="radio" aria-checked="false" data-region="rumpf">Rumpf</button>
+        <button type="button" role="radio" aria-checked="false" data-region="kopf" hidden>Kopf &amp; Hals</button>
       </div>
     </div>
     <div id="ebenen-feld" class="dock-leiste">

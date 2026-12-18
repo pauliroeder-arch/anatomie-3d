@@ -7,6 +7,7 @@ const NACHKLICK_MS = 700; // so lange nach dem langen Druck wird der Klick beim 
 
 /** Der Rückruf-Satz `an`: durchsicht(name, anteil 0–0,8), nurDiese(name), isoliere(name), allesZeigen(),
  *  stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert),
+ *  regionen() → Set der Gruppen mit Strukturen (leere Gruppen fehlen im Schalter),
  *  region(gruppe) beim Wählen im Regions-Schalter, regionStand() → gewählte Gruppe. `namen`: Ebene → Anzeigename. */
 export function erstelleEbenenBlatt(dokument, { namen, an }) {
   const fenster = dokument.defaultView;
@@ -35,6 +36,8 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     isolieren.textContent = isoliert ? "Alles zeigen" : "Isolieren";
     isolieren.setAttribute("aria-pressed", String(isoliert));
     const gruppe = an.regionStand?.() ?? "alle";
+    const da = an.regionen?.();
+    for (const knopf of blatt.querySelectorAll("[data-region]")) if (da) knopf.hidden = knopf.dataset.region !== "alle" && !da.has(knopf.dataset.region);
     for (const knopf of blatt.querySelectorAll("[data-region]")) knopf.setAttribute("aria-checked", String(knopf.dataset.region === gruppe));
   }
 

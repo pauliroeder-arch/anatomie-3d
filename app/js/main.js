@@ -6,7 +6,7 @@ import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, suche } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
-import { inRegion, ausgeblendeteIds } from "./region.js";
+import { inRegion, ausgeblendeteIds, gruppeVon } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleOrientierung } from "./orientierung.js";
@@ -210,7 +210,7 @@ let region = "alle";
 atlas.region = () => region;
 atlas.regionErlaubt = (struktur) => inRegion(struktur, region);
 atlas.setzeRegion = (gruppe) => {
-  region = ["obere", "untere", "rumpf"].includes(gruppe) ? gruppe : "alle";
+  region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) ? gruppe : "alle";
   const alle = atlas.daten?.strukturen ?? [];
   atlas.viewer?.setzeRegion(ausgeblendeteIds(alle, region));
   if (gewaehlt && !inRegion(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);
@@ -304,6 +304,7 @@ ui.verbindeEbenenBlatt({
   allesZeigen: () => atlas.allesZeigen(),
   region: (gruppe) => atlas.setzeRegion(gruppe),
   regionStand: () => region,
+  regionen: () => new Set((atlas.daten?.strukturen ?? []).map((s) => gruppeVon(s)).filter(Boolean)),
   stand: (name) => ({ prozent: Math.round(durchsicht[name] * 100), isoliert: isolierung.an && isolierung.ebene === name }),
 });
 

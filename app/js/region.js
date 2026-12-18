@@ -1,20 +1,22 @@
 // Regions-Filter: Das Feld `region` der Strukturen (fein: „Oberarm“, „Fuß“, „Plexus sacralis“ …) wird auf drei Gruppen
 // abgebildet: Obere Extremität, Untere Extremität, Rumpf. Rein, ohne DOM.
 
-export const GRUPPEN = { alle: "Alle", obere: "Obere Extremität", untere: "Untere Extremität", rumpf: "Rumpf" };
+export const GRUPPEN = { alle: "Alle", obere: "Obere Extremität", untere: "Untere Extremität", rumpf: "Rumpf", kopf: "Kopf & Hals" };
 
 // Schultergürtel und Beckengürtel zählen zur jeweiligen Extremität (so stehen sie in den Lehrbüchern und so entspringen
 // dort die Muskeln); Wirbelsäule, Brustkorb, Bauch und Organe sind Rumpf.
 const OBERE = /^(Hand|Handmuskeln|Oberarm|Oberarmmuskeln|Unterarm.*|Ellenbogen.*|Schulter.*|Akromioklavikulargelenk|Sternoklavikulargelenk|Daumensattelgelenk|Finger.*|Mittelgelenk .+|distales Handgelenk|proximales Handgelenk|proximales Radioulnargelenk|Plexus brachialis)$/;
 const UNTERE = /^(Fuß|Kurze Fußmuskeln|Femur|Hüfte|Hüftgelenk|Hüft- und Gesäßmuskeln|Becken|ISG|Adduktoren|Knie.*|Unterschenkel|Sprunggelenk.*|Oberes Sprunggelenk|Unteres Sprunggelenk.*|Chopart-Gelenklinie|Lisfranc-Gelenklinie|Tibiofibulargelenk|Zehen.*|Großzehen.*|Plexus lumbalis|Plexus sacralis)$/;
+const KOPF = /^(Kopf|Hals)$/;
 const RUMPF = /^(Rumpf|Brustkorb|Brustraum|Wirbelsäule|Bauchmuskeln|Atemmuskeln|Rückenmuskeln.*|Oberbauch|Darm|Harnorgane|Plexus cervicalis)$/;
 
-/** Gruppe zum Wert des Felds `region`: „obere“, „untere“, „rumpf“; null, wenn unklar (die Struktur bleibt dann sichtbar). */
+/** Gruppe zum Wert des Felds `region`: „obere“, „untere“, „rumpf“, „kopf“; null, wenn unklar (die Struktur bleibt dann sichtbar). */
 export function gruppeVonRegion(region) {
   const text = String(region ?? "").trim();
   if (OBERE.test(text)) return "obere";
   if (UNTERE.test(text)) return "untere";
   if (RUMPF.test(text)) return "rumpf";
+  if (KOPF.test(text)) return "kopf";
   return null;
 }
 
