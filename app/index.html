@@ -811,6 +811,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .karte[data-quiz="frage"] { max-height: none; padding: 10px 14px; }
   /* Offene Frage im Querformat: der Hinweis der Leiste und enge Abstände geben der Frage den Platz */
   body:has(.karte[data-quiz="frage"]:not([hidden])) .quiz-hinweis { display: none; }
+  /* … und die Knopfzeile des freien Übens (Fokus wählen, Abfrage starten): solange eine Frage offen ist, braucht sie den Platz */
+  body:has(.karte[data-quiz="frage"]:not([hidden])) .quizleiste:has(#quiz-start:not([hidden])) :is(#quiz-start, .quiz-fokus, .quiz-faellig) { display: none; }
   .karte[data-quiz="frage"] .quiz-frage { margin-top: 6px; gap: 8px; }
   body.tastatur .kopf { translate: none; }
   body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); bottom: calc(var(--sq-rand) + var(--kb, 0px)); }
