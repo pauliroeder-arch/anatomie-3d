@@ -11,7 +11,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | fertig 02:47 → Nachbesserung (Kamera füllt Sichtbereich, Durchsicht öffnet Blatt, Region-Chip, Marker ausgeblendet, Suche ausgegraut) |
 | P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js Marker, content | läuft |
 | P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **pausiert** (Limit; nach Fokus-Merge anstupsen) |
-| Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | läuft |
+| Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
 | QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **pausiert** (Limit; nach den Code-Merges auf neuem Stand anstupsen) |
 | P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
 
@@ -22,9 +22,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 4. Dann einmal komplett: `npm test`, `npm run e2e`, pytest, `npm run einzeldatei` + Test, Artifact aktualisieren.
 
 ## Nächste Welle (nach den Merges)
-- Bewegungs-Modus bauen (aus `docs/inhalte/bewegungen.md`, Entwurf `2026-12-17-lernmodi-design.md`).
-- P1b: Antwort-Chips, Zeigen im 3D, Karteikarte (nach Fokus, gleiche Dateien).
-- Fall-Modus (aus `content/faelle.toml`) nach P4.
+- **Reihenfolge (Ruling: gemeinsamer Baustein zuerst):** P1b nach Fokus – baut den wiederverwendbaren Antwort-Baustein „**Zeigen im 3D**“ (+ Chips, Karteikarte). Danach **Bewegungs-Modus** und **Fall-Modus** (beide nutzen „Zeigen“; parallel möglich, wenn sie je eigene Dateien haben).
 - Aussprache (P3-Rest), Lehrkraft-Links #tour/#fokus (P8), Befunde aus dem QA-Audit.
 - Nicht anfangen: GitHub Pages / P7 (macht die Nutzerin bzw. der Nutzer am 18.12.).
 
