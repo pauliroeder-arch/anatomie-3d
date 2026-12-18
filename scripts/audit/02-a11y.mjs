@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mitApp, oeffneGeraet, GERAETE, bild, speichere, messeLayout } from "./lib.mjs";
 import { messeKontrast } from "./kontrast.mjs";
 
-const AXE = "/tmp/claude-0/s/879485652847/scratchpad/axe.min.js";
+const AXE = process.env.AUDIT_AXE ?? "/tmp/claude-0/s/879485652847/scratchpad/axe.min.js";
 if (!existsSync(AXE)) execSync(`curl -sSL https://cdn.jsdelivr.net/npm/axe-core@4.10.2/axe.min.js -o ${AXE}`);
 const axeQuelle = readFileSync(AXE, "utf8");
 const aus = { kontrast: {}, axe: {}, tab: {}, dialoge: {}, bewegung: {}, zoom: {} };
