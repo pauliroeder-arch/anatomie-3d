@@ -17,7 +17,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
 | P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips/karteikarte, quiz*.js schlank | **läuft ab 07:46** |
 | Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **läuft ab 07:45** (Nutzer: Mittelwert aus Internet-Werten) |
-| Web-Ausgabe (GitHub Pages) | (Titel „Web-Ausgabe für GitHub Pages …“) | claude/web-ausgabe | scripts/web.mjs → dist-web/, Positivliste, Manifest | **läuft ab 07:50**; danach: Repo lernatlas befüllen, Pages einschalten |
+| Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/, Positivliste, Manifest | **läuft ab 07:50**; danach: Repo lernatlas befüllen, Pages einschalten |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
