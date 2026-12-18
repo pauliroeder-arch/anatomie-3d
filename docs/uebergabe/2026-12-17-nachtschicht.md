@@ -71,6 +71,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 18.12. 23:35: **Nutzerwunsch: Nach Ende dieses Limit-Fensters PAUSE.** Wecker `trig_0135fTbuxGqPuoFSQD2Ni9df` gelöscht; keine neuen Wecker setzen, am Limit gestoppte Chats **nicht** anstupsen, bis die Person wieder schreibt. Beim Wiedereinstieg: Ledger lesen, gestoppte Chats (Bewegung, P9-UI, Relief, Tasten) anstupsen, fertige mergen.
 
+- 18.12. 23:55: **Release Relief/Röntgenblick** – e2e 296/296; Artifact → `1797634483-6dcd`; lernatlas main → `3dec67b`.
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
