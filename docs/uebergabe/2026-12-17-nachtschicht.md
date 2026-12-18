@@ -10,7 +10,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js, info.js, willkommen.js, meldungen.js, fortschritt.js | **gemergt 02:57** (npm test 161) + Folge je Nutzer-ID + Flacker-Fix gemergt 03:09 (npm test 252) – **abgeschlossen** |
 | P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | **gemergt inkl. Folge 07:45** (npm test 266) – abgeschlossen |
 | P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js, main.js | **gemergt 03:08** (npm test 252; e2e beim Kind 206) – abgeschlossen |
-| P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **wieder angestoßen 03:10** (nach P0/P4/P9-Merge) |
+| P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute.js, heuteblatt.js, fortschritt.js, leitner.js, quizsteuerung.js | **gemergt 08:10** (npm test 294; e2e beim Kind 233) → kleine Folge: zurück zu Heute nach Runde, „10 von 61“, Chip-Zeile |
 | Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
 | QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **pausiert** (Limit; nach den Code-Merges auf neuem Stand anstupsen) |
 | P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
