@@ -57,6 +57,7 @@ const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchsc
 const NERV_TIEFE = 0.02; // m: so weit darf ein Nerv hinter dem ersten Treffer liegen und trotzdem den Tipp gewinnen
 const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
+const WARN = 0xff8a3d; // Lähmungsbild: ausfallende Muskeln leuchten in dieser Warnfarbe
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
 // Von der Modellmitte zur Kamera: rechts vorne, leicht von oben (App-Achsen: y oben, z vorne, Körper rechts = −x).
@@ -191,6 +192,7 @@ class Viewer {
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
   kontextWartezeit = 8000;
   #flug = null;
+  #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
@@ -205,9 +207,12 @@ class Viewer {
   #schildAnker = null;
   #auswahl = null; // zuletzt gewählte Struktur, auch für später geladene Ebenen
   #eigen = null; // IDs, die im Fokus normal bleiben; null: nichts gewählt
+  #regionAus = new Set(); // IDs der Strukturen anderer Regionen (Regions-Filter): nicht zu sehen, nicht antippbar
   #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
   #durchsicht = new Map(); // Ebene → Anteil 0–0,8
   #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
+  #laehmung = null; // {ausfall: Set, schwach: Set}: Lähmungsbild, ausfallende Muskeln in Warnfarbe; null: aus
+  #beiBild = null;
 
   constructor(container, renderer, modell) {
     this.container = container;
@@ -217,6 +222,7 @@ class Viewer {
     this.grund = { value: new THREE.Vector3(1, 1, 1) };
     this.objekte = new Map();
     this.marker = [];
+    this.markerSichtbar = [];
     /** Ob ein durchscheinender Nerv den Tipp vor dem Muskel gewinnt; main.js schaltet das im Quiz aus. */
     this.nervVorrang = () => true;
     this.markerPunkte = null;
@@ -306,6 +312,14 @@ class Viewer {
     new ResizeObserver(() => this.groesse()).observe(container);
     // Karte auf oder zu: Handy quer ändert dabei den freien Rand rechts (Bühne selbst behält ihre Größe).
     const karteEl = document.getElementById("karte");
+    const blattEl = document.getElementById("ebenen-blatt");
+    // Blatt auf oder zu: der Bildausschnitt folgt (die Kamera selbst bleibt).
+    if (blattEl) {
+      new MutationObserver(() => {
+        this.#frei = this.#freiBereich();
+        this.aktualisiereRand();
+      }).observe(blattEl, { attributes: true, attributeFilter: ["hidden"] });
+    }
     if (karteEl) new MutationObserver(() => this.aktualisiereRand()).observe(karteEl, { attributes: true, attributeFilter: ["hidden"] });
   }
 
@@ -338,20 +352,43 @@ class Viewer {
   /** Ränder der Bühne in px, die Dock oder Kartenspalte verdecken (Handy quer: links das Dock, rechts die Karte). */
   #seitenRand() {
     const css = getComputedStyle(this.container.closest(".buehne") ?? this.container);
-    return { links: parseFloat(css.paddingLeft) || 0, rechts: parseFloat(css.paddingRight) || 0 };
+    let links = parseFloat(css.paddingLeft) || 0;
+    // Querformat: Das Ebenen-Blatt liegt neben dem Dock über der Bühne; frei ist der Teil rechts davon.
+    const blatt = this.#blatt();
+    if (blatt && getComputedStyle(blatt).position === "absolute") {
+      links = Math.max(links, blatt.getBoundingClientRect().right - this.container.getBoundingClientRect().left + 8);
+    }
+    return { links, rechts: parseFloat(css.paddingRight) || 0 };
+  }
+
+  /** Das Ebenen-Blatt, wenn es offen ist. */
+  #blatt() {
+    const blatt = document.getElementById("ebenen-blatt");
+    return blatt && !blatt.hidden && blatt.offsetHeight ? blatt : null;
   }
 
   /** Das Blatt der Karte (Handy: fest über dem Dock) deckt unten einen Teil der Bühne ab. Gibt {oben, unten} des
    *  sichtbaren Teils zurück, oder null, wenn keine Karte darüber liegt (Panel ab 900 px, keine Auswahl). */
   #freiBereich() {
     const karte = document.getElementById("karte");
-    if (!karte || karte.hidden || !karte.offsetHeight) return null;
-    const stil = getComputedStyle(karte);
-    if (stil.position !== "fixed") return null;
     const css = getComputedStyle(this.container);
     const oben = parseFloat(css.getPropertyValue("--frei-oben")) || 0;
-    const unten = Math.max(parseFloat(css.getPropertyValue("--frei-unten")) || 0, (parseFloat(stil.bottom) || 0) + karte.offsetHeight + 8);
-    return { oben, unten };
+    let unten = parseFloat(css.getPropertyValue("--frei-unten")) || 0;
+    let verdeckt = false;
+    if (karte && !karte.hidden && karte.offsetHeight) {
+      const stil = getComputedStyle(karte);
+      if (stil.position === "fixed") {
+        unten = Math.max(unten, (parseFloat(stil.bottom) || 0) + karte.offsetHeight + 8);
+        verdeckt = true;
+      }
+    }
+    // Handy hoch: Das Ebenen-Blatt liegt über dem Dock und deckt unten einen Teil der Bühne ab.
+    const blatt = this.#blatt();
+    if (blatt && getComputedStyle(blatt).position !== "absolute") {
+      unten = Math.max(unten, this.container.getBoundingClientRect().bottom - blatt.getBoundingClientRect().top + 8);
+      verdeckt = true;
+    }
+    return verdeckt ? { oben, unten } : null;
   }
 
   /** Bild so verschieben, dass die Mitte des freien Teils in der Mitte des Bildes liegt (Drehpunkt bleibt die Struktur).
@@ -416,6 +453,8 @@ class Viewer {
   /** Zurück zur Startansicht, mit Kameraflug (ohne Bewegung sofort). Auswahl und Isolierung bleiben. */
   setzeAnsichtZurueck() {
     this.groesse();
+    this.#frei = this.#freiBereich();
+    this.#wendeFreiAn();
     const start = this.#startpose();
     // Restschwung der Steuerung verwerfen, sonst dreht sie gegen den Flug weiter.
     this.steuerung.enableDamping = false;
@@ -439,7 +478,8 @@ class Viewer {
     const oben = new THREE.Vector3().crossVectors(rechts, vorne);
     // Oben die Suchleiste, unten das Dock (CSS --frei-oben/--frei-unten in px): das Modell passt in den freien Teil.
     const stil = getComputedStyle(this.container);
-    const frei = (parseFloat(stil.getPropertyValue("--frei-oben")) || 0) + (parseFloat(stil.getPropertyValue("--frei-unten")) || 0);
+    const verdeckt = this.#freiBereich();
+    const frei = (parseFloat(stil.getPropertyValue("--frei-oben")) || 0) + (verdeckt ? verdeckt.unten : parseFloat(stil.getPropertyValue("--frei-unten")) || 0);
     const anteil = Math.max(0.5, 1 - frei / Math.max(1, this.container.clientHeight));
     const seite = this.#seitenRand();
     const anteilH = Math.max(0.3, 1 - (seite.links + seite.rechts) / Math.max(1, this.container.clientWidth));
@@ -462,6 +502,7 @@ class Viewer {
     if (!this.#flug) this.steuerung.update();
     this.renderer.render(this.szene, this.kamera);
     this.#setzeSchild();
+    this.#beiBild?.();
   }
 
   /** Rückruf bei Kontextverlust: `rueckruf("verloren" | "zurueck" | "fehler")`; „fehler“, wenn er nicht wiederkommt. */
@@ -562,6 +603,7 @@ class Viewer {
       const blendet = this.#wegSchritt(jetzt);
       this.renderer.render(this.szene, this.kamera);
       this.#setzeSchild();
+      this.#beiBild?.();
       if (blendet && !weiter) this.zeichneBald();
       if (weiter) {
         this.zeichneBald();
@@ -667,7 +709,7 @@ class Viewer {
       delete netz.userData.matrixOrig;
     }
     netz.userData.fade = 1;
-    netz.visible = sichtbar && !this.#weg.has(netz.userData.id);
+    netz.visible = sichtbar && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id);
     this.#materialien();
   }
 
@@ -706,7 +748,8 @@ class Viewer {
    *  und die Muskeln seines Gebiets normal (über Äste halb blass), alles andere blass. Teil oder
    *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker (mit `schild: false`
    *  geleert und verborgen). null hebt alles auf. */
-  waehle(struktur, { fliegen = false, schild = true } = {}) {
+  waehle(struktur, { fliegen = false, schild = true, glimm = false } = {}) {
+    this.#glimm = Boolean(glimm);
     const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
     const nerv = struktur?.typ === "nerv";
     this.#eigen = !struktur
@@ -717,6 +760,7 @@ class Viewer {
           ? [struktur.id]
           : (struktur.knochen ?? []);
     this.#schwach = new Set(nerv ? (struktur.gebiet_schwach ?? []) : []);
+    this.#laehmung = null;
     this.#auswahl = struktur;
     this.#markiere();
     this.#materialien();
@@ -733,25 +777,60 @@ class Viewer {
 
   /** Kleine Punkte für Knochenpunkte: [{id, anker: [[x, y, z], …]}]; ein Punkt je Anker. */
   zeigeMarker(liste) {
-    this.marker = liste.flatMap(({ id, anker }) => anker.map((punkt) => ({ id, punkt: new THREE.Vector3(...punkt) })));
+    // `knochen` (optional): die Knochen, auf denen der Punkt liegt; sind alle ausgeblendet, ist der Marker weg.
+    this.marker = liste.flatMap(({ id, anker, knochen }) => anker.map((punkt) => ({ id, knochen, punkt: new THREE.Vector3(...punkt) })));
+    this.#baueMarker();
+  }
+
+  /** Marker, deren Knochen zu sehen sind (Ebene an, nicht isoliert weg, nicht weggenommen, Region). */
+  #markerEignerSichtbar(marker) {
+    if (!marker.knochen?.length) return true;
+    return marker.knochen.some((id) => {
+      const netz = this.objekte.get(id);
+      return Boolean(netz && netz.visible && this.ebenen.get(netz.userData.ebene)?.visible);
+    });
+  }
+
+  /** Punktwolke der Marker neu bauen, nur mit den sichtbaren; sie sind dann auch nicht antippbar. */
+  #baueMarker() {
+    this.markerSichtbar = this.marker.filter((marker) => this.#markerEignerSichtbar(marker));
     if (this.markerPunkte) {
       this.szene.remove(this.markerPunkte);
       this.markerPunkte.geometry.dispose();
       this.markerPunkte = null;
     }
-    if (this.marker.length) {
-      const geometrie = new THREE.BufferGeometry().setFromPoints(this.marker.map((marker) => marker.punkt));
+    if (this.markerSichtbar.length) {
+      const geometrie = new THREE.BufferGeometry().setFromPoints(this.markerSichtbar.map((marker) => marker.punkt));
       this.markerPunkte = new THREE.Points(geometrie, this.markerMaterial);
       this.markerPunkte.frustumCulled = false;
       this.markerPunkte.renderOrder = 1;
-      this.markerPunkte.visible = this.modell.visible;
+      this.markerPunkte.visible = this.modell.visible && (this.ebenen.get("knochen")?.visible ?? true);
       this.szene.add(this.markerPunkte);
     }
     this.zeichneBald();
   }
 
+  /** Lähmungsbild: die ausfallenden Muskeln leuchten in Warnfarbe (`schwach` zweitrangig, halb), alles andere außer
+   *  dem gewählten Nerv ist blass. Ohne Muskeln (leere Listen oder null) endet es. Eine neue Auswahl beendet es auch. */
+  zeigeLaehmung(laehmung) {
+    const ausfall = new Set(laehmung?.ausfall ?? []);
+    const schwach = new Set(laehmung?.schwach ?? []);
+    this.#laehmung = ausfall.size || schwach.size ? { ausfall, schwach } : null;
+    this.#materialien();
+  }
+
+  /** Rückruf nach jedem gezeichneten Bild (Overlays wie die Engstellen-Marker folgen so der Kamera). */
+  beiBild(rueckruf) {
+    this.#beiBild = rueckruf;
+  }
+
+  /** Liegt der Weltpunkt vor dem ersten deckenden Treffer (nicht hinter einem Knochen)? */
+  istFrei(punkt) {
+    return this.#markerFrei(punkt.isVector3 ? punkt : new THREE.Vector3(...punkt));
+  }
+
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
-  fliegeZu({ mitte, radius }) {
+  fliegeZu({ mitte, radius }, { rand = 1.15 } = {}) {
     this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
     const ziel = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
     // Liegt die Karte als Blatt über der Bühne, rahmt der Flug die Struktur im freien Teil darüber.
@@ -764,7 +843,7 @@ class Viewer {
     const anteilH = Math.max(0.3, 1 - (seite.links + seite.rechts) / Math.max(1, this.container.clientWidth));
     const halb = Math.min(halbV, Math.atan(Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * this.kamera.aspect * anteilH));
     const entfernung = THREE.MathUtils.clamp(
-      (radius / Math.sin(halb)) * 1.15,
+      (radius / Math.sin(halb)) * rand,
       this.steuerung.minDistance,
       this.steuerung.maxDistance,
     );
@@ -781,6 +860,51 @@ class Viewer {
       this.#flug = { start, ziel, entfernung, richtung, beginn: performance.now() };
     }
     this.zeichneBald();
+  }
+
+  /** „Rücke ins Freie“: Liegt der Weltpunkt unter der Karte oder dem Blatt (oder am Rand), wird die Kamera so
+   *  verschoben, dass er in der Mitte des freien Bereichs liegt – nur Pan, kein Zoom, keine Drehung, weich (bei
+   *  reduzierter Bewegung sofort). Liegt er schon frei, geschieht nichts. true, wenn verschoben wurde. */
+  rueckeInsFreie(mitte, rand = 24) {
+    this.groesse();
+    const frei = this.#freiBereich();
+    const hoehe = this.container.clientHeight;
+    const breite = this.container.clientWidth;
+    if (!frei || !hoehe || !breite) return false;
+    const punkt = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
+    const fenster = this.renderer.domElement.getBoundingClientRect();
+    const p = this.bildschirmPosition(punkt);
+    const x = p.x - fenster.left;
+    const y = p.y - fenster.top;
+    const { links, rechts } = this.#seitenRand();
+    const obenFrei = frei.oben + rand;
+    const untenFrei = hoehe - frei.unten - rand;
+    if (p.sichtbar && y >= obenFrei && y <= untenFrei && x >= links + rand && x <= breite - rechts - rand) return false;
+    // Gewünschte Bildschirmposition: Mitte des freien Bereichs; Verschiebung in Weltmaßen auf der Tiefe des Punkts.
+    const ziel = { x: (links + breite - rechts) / 2, y: (frei.oben + hoehe - frei.unten) / 2 };
+    const ndc = punkt.clone().project(this.kamera);
+    const dx = (ziel.x / breite) * 2 - 1 - ndc.x;
+    const dy = 1 - (ziel.y / hoehe) * 2 - ndc.y;
+    const tiefe = this.kamera.position.distanceTo(punkt);
+    const halbH = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * tiefe;
+    const rechtsV = new THREE.Vector3().setFromMatrixColumn(this.kamera.matrixWorld, 0);
+    const obenV = new THREE.Vector3().setFromMatrixColumn(this.kamera.matrixWorld, 1);
+    const schub = new THREE.Vector3().addScaledVector(rechtsV, -dx * halbH * this.kamera.aspect).addScaledVector(obenV, -dy * halbH);
+    this.steuerung.enableDamping = false;
+    this.steuerung.update();
+    this.steuerung.enableDamping = true;
+    const neuesZiel = this.steuerung.target.clone().add(schub);
+    const richtung = new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
+    const entfernung = this.kamera.position.distanceTo(this.steuerung.target);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.#flug = null;
+      this.#setzeKamera(neuesZiel, richtung, entfernung);
+    } else {
+      const start = { ziel: this.steuerung.target.clone(), entfernung };
+      this.#flug = { start, ziel: neuesZiel, entfernung, richtung, beginn: performance.now() };
+    }
+    this.zeichneBald();
+    return true;
   }
 
   /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst. Ausgeblendetes (Ebene aus
@@ -859,10 +983,24 @@ class Viewer {
     if (bekannt && !bekannt.length) return false;
     // Die ganze Wunschliste merken: Ebenen, die erst später laden (Muskeln eines Nervs), gehören dann dazu.
     this.#isoliert = ids ? [...ids] : null;
-    for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id);
+    for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
+    this.#baueMarker();
     this.zeichneBald();
     return true;
+  }
+
+  /** Regions-Filter: Strukturen mit diesen IDs (Struktur-IDs, nicht Knoten) sind nicht zu sehen und nicht antippbar; leer: alle. */
+  setzeRegion(ausIds) {
+    this.#regionAus = new Set(ausIds ?? []);
+    for (const [, netz] of this.objekte) {
+      const id = netz.userData.id;
+      const frei = !this.#isoliert || this.#isoliert.includes(netz.userData.knoten);
+      netz.visible = frei && !this.#weg.has(id) && !this.#regionAus.has(id);
+    }
+    this.#markiere();
+    this.#baueMarker();
+    this.zeichneBald();
   }
 
   /** Kugel um die gemeinsame Box dieser Objekte (Ziel des Kameraflugs beim Isolieren); null ohne bekannte ID. */
@@ -887,6 +1025,7 @@ class Viewer {
     if (name === "knochen" && this.markerPunkte) this.markerPunkte.visible = gruppe.visible;
     if (name === "knochen") this.schatten.visible = gruppe.visible;
     this.#setzeDurchschein();
+    this.#baueMarker();
     this.zeichneBald();
     return true;
   }
@@ -906,7 +1045,7 @@ class Viewer {
     this.szene.add(gruppe);
     gruppe.updateMatrixWorld(true);
     for (const netz of this.objekte.values()) {
-      if (netz.userData.ebene === name) netz.visible = !this.#isoliert || this.#isoliert.includes(netz.userData.knoten);
+      if (netz.userData.ebene === name) netz.visible = (!this.#isoliert || this.#isoliert.includes(netz.userData.knoten)) && !this.#regionAus.has(netz.userData.id);
     }
     this.#markiere();
     this.#materialien();
@@ -1003,11 +1142,15 @@ class Viewer {
   #materialien() {
     for (const netz of this.objekte.values()) {
       const { id, ebene, deckkraft = 1 } = netz.userData;
-      const eigen = !this.#eigen || this.#eigen.includes(id);
+      const l = this.#laehmung;
+      const eigen = l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id);
       const geist = ebene !== "knochen" && !eigen;
       const material = netz.material;
-      const blass = eigen ? (this.#schwach.has(id) ? SCHWACH : 0) : 1;
+      const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;
+      const warn = l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0;
       material.userData.uniforms.uBlass.value = blass;
+      material.userData.uniforms.uGlimm.value = this.#glimm && this.#auswahl?.id === id ? 1 : 0;
+      material.userData.uniforms.uWarn.value = warn;
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
       if (material.transparent !== material.opacity < 1) {
@@ -1019,6 +1162,7 @@ class Viewer {
       const schein = netz.userData.durchschein?.material;
       if (schein) {
         schein.userData.uniforms.uBlass.value = blass;
+        schein.userData.uniforms.uWarn.value = warn;
         schein.opacity = DURCHSCHEIN * (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
       }
     }
@@ -1081,7 +1225,7 @@ class Viewer {
     if (!this.modell.visible) return null;
     let gefunden = null;
     let naechster = MARKER_FANG;
-    for (const marker of this.marker) {
+    for (const marker of this.markerSichtbar) {
       const p = this.bildschirmPosition(marker.punkt);
       const entfernung = Math.hypot(p.x - x, p.y - y);
       if (!p.sichtbar || entfernung > naechster || !this.#markerFrei(marker.punkt)) continue;
@@ -1105,7 +1249,7 @@ class Viewer {
   #sichtbareNetze({ geister = true } = {}) {
     const deckend = (netz) => !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1;
     return [...this.objekte.values()].filter(
-      (netz) => netz.visible && !this.#weg.has(netz.userData.id) && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
+      (netz) => netz.visible && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id) && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
     );
   }
 
@@ -1252,6 +1396,9 @@ uniform int uMarkAnzahl;
 uniform float uMarkRadius;
 uniform vec3 uMarkFarbe;
 uniform float uBlass;
+uniform float uGlimm;
+uniform float uWarn;
+uniform vec3 uWarnFarbe;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
 varying vec3 vAchseW;
@@ -1373,6 +1520,9 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
     uMarkRadius: { value: 0.01 },
     uMarkFarbe: { value: new THREE.Color(KARMIN) },
     uBlass: { value: 0 },
+    uGlimm: { value: 0 },
+    uWarn: { value: 0 },
+    uWarnFarbe: { value: new THREE.Color(WARN) },
     uGrund: grund,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
     uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
@@ -1427,7 +1577,8 @@ for (int i = 0; i < ${MAX_ANKER}; i++) {
   abstand = min(abstand, distance(vWelt, uMarkPunkte[i]));
 }
 float markierung = uMarkAnzahl > 0 ? 1.0 - smoothstep(uMarkRadius * 0.7, uMarkRadius, abstand) : 0.0;
-diffuseColor.rgb = mix(diffuseColor.rgb, uMarkFarbe, markierung);`,
+diffuseColor.rgb = mix(diffuseColor.rgb, uMarkFarbe, markierung);
+diffuseColor.rgb = mix(diffuseColor.rgb, uWarnFarbe, uWarn * 0.75);`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -1449,10 +1600,12 @@ material.sheenColor *= 1.0 + 0.8 * sehnenanteil;
         `#include <colorspace_fragment>
 float saum = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0);
 gl_FragColor.rgb += vec3(0.55, 0.72, 0.90) * 0.16 * saum * (1.0 - uBlass);
-gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});`,
+gl_FragColor.rgb += vec3(0.40, 0.74, 1.0) * uGlimm * (0.22 + 0.55 * saum);
+gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});
+gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-3-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
+  material.customProgramCacheKey = () => `gewebe-4-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
   return material;
 }
 

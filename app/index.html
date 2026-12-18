@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lernatlas Bewegungsapparat</title>
+<meta name="version" content="entwicklung">
 <meta name="claude:search" content="Drehbares 3D-Modell von Becken, Lendenwirbelsäule und beiden Beinen zum Lernen für die Physiotherapie-Prüfung: Knochen mit 176 geprüften Knochenpunkten (88 je Seite) eine zuschaltbare Bandebene mit 42 Bändern, Menisken und Schleimbeuteln je Bein samt vereinfachtem Gelenkknorpel und eine zuschaltbare Muskelebene mit 52 Muskeln je Bein, die Sehnen silbrig-weiß vom roten Muskelbauch abgesetzt. Knochen, Punkt, Band oder Muskel antippen oder suchen: Eine Karte zeigt zuerst den lateinischen Namen, dazu Ursprung, Ansatz und Innervation, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung. Die Auswahl lässt sich isoliert ansehen und von allen Seiten drehen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b232b">
@@ -175,12 +176,18 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .fehler { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: .75rem; padding: 1.5rem; text-align: center; }
 .fehler p { margin: 0; max-width: 32ch; }
 .fehler .zusatz { color: var(--leise); }
-.isoliert {
-  position: absolute; z-index: 4; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); left: 10px; display: flex; align-items: center; gap: .5rem;
-  padding: 3px 3px 3px 14px; border-radius: 999px; animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
+.chips {
+  position: absolute; z-index: 4; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); left: 10px; right: 10px; display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 6px; pointer-events: none;
 }
+.chips > * { pointer-events: auto; }
+.isoliert {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  padding: 3px 3px 3px 10px; border-radius: 999px; animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
+}
+.isoliert[hidden] { display: none; }
 .isoliert span { color: var(--leise); font-size: 13px; font-weight: 600; }
-.isoliert button { min-height: 44px; }
+.isoliert button { min-height: 44px; flex: none; }
+.isoliert span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Schild an der Auswahl (Hinweislinie) */
 .schild-ebene { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
 .schildlinie { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -234,6 +241,8 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .vorschlaege li.gruppe:hover { background: none; }
 .vorschlaege li:hover, .vorschlaege li[aria-selected="true"] { background: var(--glas-hell-2); }
 .vorschlaege li[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--eis), var(--eis-leuchten); }
+.vorschlaege li.ausserhalb { opacity: .55; }
+.vorschlaege li.ausserhalb .region-hinweis { color: var(--eis); }
 .vorschlaege li.leer { display: block; min-height: 0; padding: 12px 14px; color: var(--leise); font-size: 14px; line-height: 1.4; cursor: default; }
 .vorschlaege li.leer:hover { background: none; }
 .vorschlaege .ebene { grid-row: span 2; width: 22px; height: 22px; color: var(--leise); }
@@ -255,6 +264,8 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 /* Freies Üben: Stand (zwei Zeilen) und „Abfrage starten“ in einer Reihe, darunter Balken und Pille „Heute fällig“ */
 .quiz-stand { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: grid; gap: 1px; }
 #quiz-start, #quiz-ende { grid-column: 2; grid-row: 1; }
+.quizleiste:has(#quiz-start:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.quizleiste:has(#quiz-start:not([hidden])) #quiz-start { grid-column: 3; }
 /* Ladezustand von „Abfrage starten“: Ring vor dem Text */
 #quiz-start.laedt { display: inline-flex; align-items: center; gap: 8px; opacity: .85; cursor: progress; }
 #quiz-start.laedt::before {
@@ -270,6 +281,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
   display: block; height: 100%; width: calc(var(--anteil, 0) * 100%); min-width: 6px; border-radius: inherit;
   background: linear-gradient(90deg, #6fb9e6, var(--eis)); transition: width 520ms var(--feder-ruhig);
 }
+.quiz-fokus { grid-column: 2; grid-row: 1; padding: 0 12px; }
 .quiz-hinweis { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: 14px; padding: 0 16px; }
 /* Während einer Runde: nur Stand, Balken und „beenden“ – das Modell braucht den Platz */
@@ -291,7 +303,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
   background: var(--glas-dicht-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   animation: ort-hinweis var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
-body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])) .isoliert { top: calc(var(--sicher-oben) + var(--kopf-h) + 84px); }
+body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])) .chips { top: calc(var(--sicher-oben) + var(--kopf-h) + 84px); }
 
 /* ---------- Dock: Ebenen ---------- */
 .ebenen {
@@ -354,6 +366,21 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   justify-self: end; width: min(20rem, 100%); margin-bottom: 20px; padding: 12px 16px 6px; border-radius: var(--rund);
   order: -1; animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); transform-origin: bottom right;
 }
+.ebenen-blatt { width: min(22rem, 100%); padding-bottom: 12px; }
+/* Das Blatt liegt über dem Knopf „Ansicht zurücksetzen“ (Handy hoch): solange es offen ist, tritt der Knopf zurück */
+body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
+.ebenen-blatt .regler-titel { margin-bottom: 2px; }
+.blatt-knoepfe { display: flex; gap: 8px; margin: 2px 0 10px; }
+.blatt-knoepfe button { flex: 1; min-height: 44px; }
+.blatt-knoepfe button[aria-pressed="true"] { color: var(--eis); background: var(--eis-grund); }
+.region { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.region-titel { flex: 0 0 100%; color: var(--leise); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.region button { flex: 1 1 auto; min-height: 44px; padding: 0 .7rem; font-size: 13px; }
+.region button[aria-checked="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .5); }
+/* Langer Druck: das Symbol glimmt kurz auf (Ersatz für Haptik) */
+.dock-item.glimmt svg { animation: dock-glimmen 320ms var(--aus); }
+@keyframes dock-glimmen { 40% { filter: drop-shadow(0 0 8px var(--ton, var(--eis))) brightness(1.5); transform: scale(1.18); } }
+.dock-item[data-ebene] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .regler-titel { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-weight: 600; font-size: 14px; }
 .regler-titel output { color: var(--leise); font-variant-numeric: tabular-nums slashed-zero; }
 .regler input[type="range"] { width: 100%; height: 40px; margin: 0; }
@@ -411,7 +438,19 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   border-radius: 50%; margin: -6px -6px 0 0; color: var(--leise);
 }
 .schliessen::before { content: ""; position: absolute; inset: -6px; }
-.isolieren-knopf { grid-column: 1 / -1; justify-self: start; margin-top: 14px; min-height: 44px; color: var(--eis); }
+.fokus-ring { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 5; pointer-events: none; }
+.fokus-ring i { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--eis); box-shadow: 0 0 14px rgb(143 208 245 / .6); animation: fokus-puls 1.6s ease-out infinite; }
+@keyframes fokus-puls { 0% { transform: scale(.6); opacity: .95; } 70% { transform: scale(1.25); opacity: .4; } 100% { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fokus-ring i { animation: none; } }
+.karte-aktionen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.aktion-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
+.aktion-knopf svg { flex: none; }
+.fokus-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: min(50vh, 26rem); overflow-y: auto; }
+.fokus-eintrag { width: 100%; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; text-align: left; align-items: center; padding: 8px 14px; }
+.fokus-eintrag strong { font: italic 600 15px/1.2 var(--schrift); color: var(--eis); }
+.fokus-eintrag .art { color: var(--leise); font: 400 12px/1.2 var(--ui); }
+.fokus-eintrag .stand { grid-column: 2; grid-row: 1 / span 2; color: var(--leise); font: 600 13px/1 var(--ui); font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; }
+.isolieren-knopf, .fokus-knopf { min-height: 44px; color: var(--eis); }
 .kern { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font: 400 17px/1.5 var(--schrift); }
 .kern li > strong:first-child { font: 600 13px/1 var(--ui); color: var(--leise); margin-right: .35em; }
 /* Einbuchstabige Marken („U:“, „A:“, „I:“) hängen in fester Spalte, der Text steht bündig */
@@ -456,6 +495,10 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .melden:hover { color: var(--text); background: var(--glas-hell); }
 .melde-status { margin: 0; font-size: 13px; color: var(--leise); }
 .melde-status:empty { display: none; }
+.melde-form { display: grid; gap: 8px; width: 100%; }
+#melde-text { width: 100%; padding: 10px 12px; resize: none; border-radius: 12px; font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }
+.melde-knoepfe { display: flex; gap: 8px; }
+.melde-knoepfe button { min-height: 44px; min-width: 44px; }
 #fehlerzeile { width: 100%; padding: 10px 12px; resize: none; border-radius: 12px; }
 
 /* Quiz im Blatt */
@@ -547,6 +590,24 @@ kbd {
   display: inline-block; min-width: 1.6em; padding: 1px 6px; text-align: center; border-radius: 6px; font: 600 12.5px/1.5 var(--ui);
   color: var(--text); background: var(--glas-hell-2); border: 1px solid var(--haar-2); box-shadow: inset 0 -1px 0 var(--haar);
 }
+.gespeichert { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
+.rueckmeldung { display: grid; gap: 8px; }
+.rueck-daumen { display: flex; gap: 8px; }
+.rueck-daumen button { min-width: 48px; min-height: 48px; font-size: 22px; }
+.rueck-daumen button[aria-pressed="true"] { background: var(--eis-grund); border-color: var(--eis); }
+#rueckmeldung-text { min-height: 44px; padding: 0 12px; border-radius: 12px; font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }
+#rueckmeldung-senden { min-height: 44px; justify-self: start; }
+.quellen .leise { color: var(--leise); font-size: 14px; }
+.willkommen .leise { color: var(--leise); font-size: 14px; }
+.start-punkte { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.start-zeile {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: center; width: 100%; min-height: 64px; padding: 10px 14px;
+  height: auto; white-space: normal; text-align: left; border-radius: 18px; color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar);
+}
+.start-zeile svg { width: 36px; height: 36px; justify-self: center; fill: none; stroke: var(--eis); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.start-text { display: grid; gap: 2px; min-width: 0; }
+.start-text strong { font: 600 16px/1.25 var(--ui); }
+.start-text span { color: var(--leise); font: 400 14px/1.35 var(--ui); }
 .quellen-liste { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
 
 /* Orientierung: Gesten-Hilfe und Knopf „Ansicht zurücksetzen“ (Federn beim Ein-, Ausblenden; Deckkraft linear) */
@@ -575,7 +636,7 @@ body:has(#vorschlaege:not([hidden])) .gesten { visibility: hidden; opacity: 0; }
 }
 .zurueck-chip span { flex: none; font-size: 22px; line-height: 1; color: var(--eis); }
 .zurueck-chip i { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 600 15px/1.25 var(--schrift); }
-body:has(#isoliert:not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
+body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
 /* Chip „N ausgeblendet“: steht unter Isoliert-Chip und Zurück-Chip (60 px je sichtbarem Chip, keine Überlappung) */
 .weg-chip {
   position: absolute; z-index: 4; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); left: 10px; display: flex; align-items: center; gap: .25rem;
@@ -584,9 +645,9 @@ body:has(#isoliert:not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) +
 .weg-chip span { margin-right: .35rem; color: var(--leise); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .weg-chip button { min-height: 44px; padding: 0 .85rem; color: var(--eis); background: transparent; border-color: transparent; }
 .weg-chip button:hover { background: var(--eis-grund); }
-body:has(#isoliert:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
+body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
 body:has(#zurueck-chip:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
-body:has(#isoliert:not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 128px); }
+body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 128px); }
 body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 .zurueck:hover { background: var(--glas-flaeche); }
 .zurueck svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -632,16 +693,16 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .griff { display: none; }
   .karte h2 { font-size: 32px; }
   .ebenen { left: var(--rand); right: calc(var(--panel) + var(--rand) * 2); bottom: var(--rand); }
-  .isoliert { top: 84px; left: 24px; }
+  .chips { top: 84px; left: 24px; }
   .zurueck-chip { top: 20px; left: 24px; }
-  body:has(#isoliert:not([hidden])) .zurueck-chip { top: 144px; }
+  body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip { top: 144px; }
   .weg-chip { top: 84px; left: 24px; }
-  body:has(#isoliert:not([hidden])) .weg-chip { top: 144px; }
+  body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip { top: 144px; }
   body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 84px; }
-  body:has(#isoliert:not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 204px; }
+  body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 204px; }
   .gesten { top: 20px; }
   .zurueck { right: var(--rand); bottom: calc(var(--rand) + (var(--dock-bar) - 44px) / 2); }
-  body:has(#quizleiste:not([hidden])) .isoliert { top: 84px; }
+  body:has(#quizleiste:not([hidden])) .chips { top: 84px; }
 }
 
 /* ---------- Handy quer: Dock senkrecht links, Bühne dazwischen, Spalte rechts (Suche oben, Karte als Seitenblatt) ---------- */
@@ -689,10 +750,11 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   /* Lichtpunkt rechts neben dem Symbol (nicht im Wort); der aktive Eintrag rückt nach rechts, zur Wölbung hin */
   .dock-item[data-ebene]::after { left: calc(50% + 19px); bottom: auto; top: calc(50% - 12.5px); }
   .regler { position: absolute; left: calc(100% + 20px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
-  .isoliert, .zurueck-chip, .weg-chip { top: 10px; left: calc(var(--kasten-l) + 10px); }
-  body:has(#isoliert:not([hidden])) .zurueck-chip, body:has(#isoliert:not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
-  body:has(#isoliert:not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
-  body:has(#quizleiste:not([hidden])) .isoliert { top: 10px; }
+  .ebenen-blatt { width: 18rem; max-height: calc(100vh - var(--sicher-oben) - 24px); overflow: auto; }
+  .chips, .zurueck-chip, .weg-chip { top: 10px; left: calc(var(--kasten-l) + 10px); }
+  body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip, body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
+  body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
+  body:has(#quizleiste:not([hidden])) .chips { top: 10px; }
   .gesten { top: auto; bottom: 10px; left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); max-width: calc(100% - var(--kasten-l) - var(--kasten-r) - 12px); }
   .zurueck { right: calc(var(--kasten-r) + 10px); bottom: 10px; }
 }
@@ -833,6 +895,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
       <button type="button" id="quiz-start" hidden>Abfrage starten</button>
       <button type="button" id="quiz-ende" hidden>Abfrage beenden</button>
       <p id="quiz-hinweis" class="quiz-hinweis" hidden></p>
+      <button type="button" id="quiz-fokus" class="quiz-fokus" hidden>Fokus wählen</button>
     </div>
   </header>
   <p id="hinweis" class="hinweis" role="status" hidden></p>
@@ -840,7 +903,11 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 </aside>
 <main id="buehne" class="buehne">
   <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen, Bänder, Nerven, Muskeln und Organe: Rumpf, beide Arme und beide Beine"></div>
+  <div id="fokus-ring" class="fokus-ring" hidden aria-hidden="true"><i></i></div>
+  <div class="chips">
   <div id="isoliert" class="isoliert glas" role="group" aria-label="Isolierte Ansicht" hidden><span>Isoliert</span><button type="button" id="alles-zeigen">Alles zeigen</button></div>
+  <div id="region-chip" class="isoliert glas" role="group" aria-label="Region" hidden><span id="region-name"></span><button type="button" id="region-aus" aria-label="Region aufheben: Alle zeigen">✕</button></div>
+  </div>
   <div id="weg-chip" class="weg-chip glas einblend" role="group" aria-label="Ausgeblendete Strukturen" hidden><span id="weg-zahl" role="status"></span><button type="button" id="weg-zurueck">Zurück</button><button type="button" id="weg-alle">Alle zeigen</button></div>
   <button type="button" id="zurueck-chip" class="zurueck-chip glas einblend" hidden aria-label="Zurück zur vorigen Struktur"><span aria-hidden="true">‹</span><i id="zurueck-name" lang="la"></i></button>
   <div id="poster" class="poster" aria-hidden="false">
@@ -918,9 +985,21 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     </div>
   </section>
   <nav class="ebenen" id="ebenen" aria-label="Ebenen" hidden>
-    <div id="regler" class="regler glas" hidden>
-      <div class="regler-titel"><span id="durchsicht-titel">Durchsichtigkeit: Knochen</span><output id="durchsicht-wert" for="durchsicht">0 %</output></div>
-      <input type="range" id="durchsicht" min="0" max="80" step="5" value="0" aria-labelledby="durchsicht-titel">
+    <div id="ebenen-blatt" class="regler ebenen-blatt glas" role="dialog" aria-labelledby="blatt-titel" hidden>
+      <div class="regler-titel"><span id="blatt-titel">Ebene</span><output id="blatt-wert" for="blatt-durchsicht">0 %</output></div>
+      <input type="range" id="blatt-durchsicht" min="0" max="80" step="5" value="0" aria-label="Durchsichtigkeit dieser Ebene">
+      <div class="blatt-knoepfe">
+        <button type="button" id="blatt-nur">Nur diese Ebene</button>
+        <button type="button" id="blatt-isolieren">Isolieren</button>
+      </div>
+      <div class="region" role="radiogroup" aria-label="Region (gilt für alle Ebenen)">
+        <span class="region-titel" aria-hidden="true">Region</span>
+        <button type="button" role="radio" aria-checked="true" data-region="alle">Alle</button>
+        <button type="button" role="radio" aria-checked="false" data-region="obere">Obere Extremität</button>
+        <button type="button" role="radio" aria-checked="false" data-region="untere">Untere Extremität</button>
+        <button type="button" role="radio" aria-checked="false" data-region="rumpf">Rumpf</button>
+        <button type="button" role="radio" aria-checked="false" data-region="kopf" hidden>Kopf &amp; Hals</button>
+      </div>
     </div>
     <div id="ebenen-feld" class="dock-leiste">
       <div class="dock-form" aria-hidden="true">
@@ -928,12 +1007,12 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
         <div class="dock-glas"></div>
         <svg class="dock-kante" focusable="false"><defs><linearGradient id="dock-kante-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#dee9f4" stop-opacity=".08"/></linearGradient></defs><path class="umriss" data-teil="rahmen" d=""/><path class="grat" data-teil="grat" d=""/></svg>
       </div>
-      <label class="dock-item" data-ebene="knochen"><input type="checkbox" role="switch" id="ebene-knochen" checked><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11.2" cy="6.4" r="2.7"/><path d="M13.4 8.1 16.6 10c.5-1.5 2.4-2.1 3.6-1.1 1.1.9 1 2.6-.2 3.3l-1.3 12.3c1.2 0 2.3.8 2.4 2 .2 1.5-1.2 2.6-2.7 2.3-.7-.1-1.2-.6-1.5-1.1-.4.6-1.1.9-1.9.9-1.5-.1-2.5-1.5-2-2.9.3-.8 1-1.3 1.8-1.4l1.1-11.6-3.1-1.8"/></svg><span>Knochen</span></label>
-      <label class="dock-item" data-ebene="baender"><input type="checkbox" role="switch" id="ebene-baender"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3.5v7c0 2.4 1.7 3.7 3.4 3.7.9 0 1.8-.5 2.4-1.2.3-.4.8-.6 1.2-.6s.9.2 1.2.6c.6.7 1.5 1.2 2.4 1.2 1.7 0 3.4-1.3 3.4-3.7v-7"/><path d="M8.5 28.5v-6.3c0-1.5 1.2-2.7 2.7-2.7h9.6c1.5 0 2.7 1.2 2.7 2.7v6.3"/><path d="M13 14.3l5.6 5.2M19 14.3l-5.6 5.2"/></svg><span>Bänder</span></label>
-      <label class="dock-item" data-ebene="nerven"><input type="checkbox" role="switch" id="ebene-nerven"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="4.6" r="1.7"/><path d="M16 6.3v6.2c0 3.2-4.8 4.4-4.8 9.3v6.7M16 12.5c0 3.2 4.8 4.4 4.8 8.4M20.8 20.9l3.1 4.2M20.8 20.9l-1 6.6M11.2 22.6l-3.3 3.1"/></svg><span>Nerven</span></label>
-      <label class="dock-item" data-ebene="muskeln"><input type="checkbox" role="switch" id="ebene-muskeln"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v4.2M16 24.8V29"/><path d="M16 7.2c-4.7 2.6-6.6 5.7-6.6 8.8s1.9 6.2 6.6 8.8c4.7-2.6 6.6-5.7 6.6-8.8s-1.9-6.2-6.6-8.8z"/><path d="M13.3 11c-1 3.3-1 6.7 0 10M18.7 11c1 3.3 1 6.7 0 10M16 9.4v13.2" stroke-width="1" opacity=".7"/></svg><span>Muskeln</span></label>
-      <label class="dock-item" data-ebene="organe"><input type="checkbox" role="switch" id="ebene-organe"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.2 9.6c-4.2.2-6.6 3.7-6.1 7.9.6 4.9 4.5 8.6 9.3 10.7 1.1.5 2.2.4 3.1-.2 4.1-2.8 7.4-6.5 7.4-11.1 0-3.8-2.3-6.9-5.9-6.9-1.4 0-2.7.5-3.6 1.4"/><path d="M13 9.7V4.6M16.4 10.4V6.2c0-1.3 1-2.3 2.3-2.3h2.1M9.7 10.6 7.3 7.9M20.5 12.6c-1.6.8-2.6 2.4-2.6 4.4"/></svg><span>Organe</span></label>
-      <button type="button" class="dock-item" id="ebenen-knopf" aria-expanded="false" aria-controls="regler"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5"/><path d="M16 6.5a9.5 9.5 0 0 1 0 19z" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M16 6.5v19"/></svg><span>Durchsicht</span></button>
+      <label class="dock-item" data-ebene="knochen"><input type="checkbox" role="switch" id="ebene-knochen" aria-haspopup="dialog" checked><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11.2" cy="6.4" r="2.7"/><path d="M13.4 8.1 16.6 10c.5-1.5 2.4-2.1 3.6-1.1 1.1.9 1 2.6-.2 3.3l-1.3 12.3c1.2 0 2.3.8 2.4 2 .2 1.5-1.2 2.6-2.7 2.3-.7-.1-1.2-.6-1.5-1.1-.4.6-1.1.9-1.9.9-1.5-.1-2.5-1.5-2-2.9.3-.8 1-1.3 1.8-1.4l1.1-11.6-3.1-1.8"/></svg><span>Knochen</span></label>
+      <label class="dock-item" data-ebene="baender"><input type="checkbox" role="switch" id="ebene-baender" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3.5v7c0 2.4 1.7 3.7 3.4 3.7.9 0 1.8-.5 2.4-1.2.3-.4.8-.6 1.2-.6s.9.2 1.2.6c.6.7 1.5 1.2 2.4 1.2 1.7 0 3.4-1.3 3.4-3.7v-7"/><path d="M8.5 28.5v-6.3c0-1.5 1.2-2.7 2.7-2.7h9.6c1.5 0 2.7 1.2 2.7 2.7v6.3"/><path d="M13 14.3l5.6 5.2M19 14.3l-5.6 5.2"/></svg><span>Bänder</span></label>
+      <label class="dock-item" data-ebene="nerven"><input type="checkbox" role="switch" id="ebene-nerven" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="4.6" r="1.7"/><path d="M16 6.3v6.2c0 3.2-4.8 4.4-4.8 9.3v6.7M16 12.5c0 3.2 4.8 4.4 4.8 8.4M20.8 20.9l3.1 4.2M20.8 20.9l-1 6.6M11.2 22.6l-3.3 3.1"/></svg><span>Nerven</span></label>
+      <label class="dock-item" data-ebene="muskeln"><input type="checkbox" role="switch" id="ebene-muskeln" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v4.2M16 24.8V29"/><path d="M16 7.2c-4.7 2.6-6.6 5.7-6.6 8.8s1.9 6.2 6.6 8.8c4.7-2.6 6.6-5.7 6.6-8.8s-1.9-6.2-6.6-8.8z"/><path d="M13.3 11c-1 3.3-1 6.7 0 10M18.7 11c1 3.3 1 6.7 0 10M16 9.4v13.2" stroke-width="1" opacity=".7"/></svg><span>Muskeln</span></label>
+      <label class="dock-item" data-ebene="organe"><input type="checkbox" role="switch" id="ebene-organe" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.2 9.6c-4.2.2-6.6 3.7-6.1 7.9.6 4.9 4.5 8.6 9.3 10.7 1.1.5 2.2.4 3.1-.2 4.1-2.8 7.4-6.5 7.4-11.1 0-3.8-2.3-6.9-5.9-6.9-1.4 0-2.7.5-3.6 1.4"/><path d="M13 9.7V4.6M16.4 10.4V6.2c0-1.3 1-2.3 2.3-2.3h2.1M9.7 10.6 7.3 7.9M20.5 12.6c-1.6.8-2.6 2.4-2.6 4.4"/></svg><span>Organe</span></label>
+      <button type="button" class="dock-item" id="ebenen-knopf" aria-expanded="false" aria-controls="ebenen-blatt" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5"/><path d="M16 6.5a9.5 9.5 0 0 1 0 19z" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M16 6.5v19"/></svg><span>Durchsicht</span></button>
     </div>
   </nav>
   <div id="fehler" class="fehler" role="alert" hidden>
@@ -942,6 +1021,22 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     <button type="button" id="neu-laden">Neu laden</button>
   </div>
 </main>
+<dialog id="willkommen" class="quellen willkommen" aria-labelledby="willkommen-titel">
+  <div class="quellen-kopf">
+    <h2 id="willkommen-titel">Willkommen</h2>
+    <button type="button" id="willkommen-zu" class="schliessen" aria-label="Schließen">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p><strong>Lernatlas für die Physiotherapie-Ausbildung:</strong> Der Bewegungsapparat in 3D, mit Karten zu Ursprung, Ansatz, Innervation und Funktion.</p>
+  <p class="leise">Die Inhalte stammen aus einer Zusammenfassung mit Quellen (DocCheck, Wikipedia), ohne Gewähr.</p>
+  <h3>Drei Startpunkte</h3>
+  <ul class="start-punkte">
+    <li><button type="button" id="willkommen-los" class="start-zeile"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M14 17V8.5a2.2 2.2 0 0 1 4.4 0V17l5.2.9c1.6.3 2.6 1.6 2.4 3.2L25 28c-.2 1.3-1.3 2.2-2.6 2.2h-6.5c-.9 0-1.7-.4-2.200-1.100L9 23.600c-.7-1 0-2.400 1.200-2.500 1-.1 1.800.3 2.400 1.100L14 24"/></svg><span class="start-text"><strong>Los geht’s – tippe etwas an</strong><span>Knochen, Muskel oder Punkt: Die Karte zeigt, was du wissen musst.</span></span></button></li>
+    <li><button type="button" id="willkommen-suche" class="start-zeile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/></svg><span class="start-text"><strong>Touren in der Suche</strong><span>Geführte Wege, z. B. durch ein Gelenk.</span></span></button></li>
+    <li><button type="button" id="willkommen-quiz" class="start-zeile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.500"/><path d="M12.300 12.600c.4-2.100 2-3.300 3.800-3.300 2.200 0 3.700 1.400 3.700 3.200 0 2.700-3.500 2.800-3.500 5.600"/><circle cx="16.300" cy="22.200" r=".5"/></svg><span class="start-text"><strong>Quiz</strong><span>Strukturen am Modell wiederfinden.</span></span></button></li>
+  </ul>
+</dialog>
 <dialog id="quellen" class="quellen" aria-labelledby="quellen-titel">
   <div class="quellen-kopf">
     <h2 id="quellen-titel">Quellen &amp; Lizenzen</h2>
@@ -953,7 +1048,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     </button>
   </div>
   <h3>3D-Modell</h3>
-  <p>Die Knochen, Bänder und Muskeln stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
+  <p>Die Knochen, Bänder, Muskeln, Nerven, Organe sowie Arm und Rumpf stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
   <p>Die Modelldateien dieser App sind daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und beiden Beinen; Knochen geglättet, Bänder mit den Modifiern von Z-Anatomy geformt, Muskeln ungeglättet; leicht vereinfacht, Zahlenformate verkleinert) und stehen ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
   <p>Sehnen sind silbrig-weiß, Muskelbäuche rot. Welche Flächen eines Muskels Sehne sind, ist nicht von Hand gesetzt, sondern nach den Materialien von Z-Anatomy (Material „Tendon“).</p>
   <p>Die Sehne des M. rectus femoris ist über die Patella gelegt, wie es die Zusammenfassung beschreibt (Patella „eingelagert in Quadricepssehne“). Z-Anatomy führt sie durch und hinter die Patella; dafür ist das Netz dort nur nach vorn verschoben.</p>
@@ -965,8 +1060,27 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     <li><kbd>1</kbd> Knochen · <kbd>2</kbd> Bänder · <kbd>3</kbd> Nerven · <kbd>4</kbd> Muskeln · <kbd>5</kbd> Organe: Ebene an oder aus</li>
     <li><kbd>Esc</kbd>: Vorschläge, Karte oder Isolierung schließen</li>
   </ul>
+  <h3>Was gespeichert wird</h3>
+  <ul class="gespeichert">
+    <li><strong>Lernstand</strong> (was du geschafft hast, Wiederholungsplan): pro Person in der Datenbank des Artifacts, nur für dich lesbar; zusätzlich in diesem Browser auf diesem Gerät, ohne Datenbank nur dort.</li>
+    <li><strong>Gemerkt</strong> und <strong>Hinweise</strong> (z. B. „Willkommen gesehen“): nur lokal in deinem Browser.</li>
+    <li><strong>Meldungen</strong> und Rückmeldungen: anonym (Struktur, Text, Zeit, Version), ohne Name und Konto; für andere Nutzer der App lesbar, ohne Namen.</li>
+  </ul>
+  <h3>Rückmeldung zur App</h3>
+  <div id="rueckmeldung" class="rueckmeldung" hidden>
+    <div class="rueck-daumen" role="group" aria-label="Hat dir das geholfen?">
+      <button type="button" data-daumen="hoch" aria-pressed="false" aria-label="Hat geholfen">👍</button>
+      <button type="button" data-daumen="runter" aria-pressed="false" aria-label="Hat nicht geholfen">👎</button>
+    </div>
+    <input type="text" id="rueckmeldung-text" maxlength="500" aria-label="Ein Satz dazu (ohne Namen)" placeholder="Ein Satz dazu (ohne Namen)" autocomplete="off">
+    <button type="button" id="rueckmeldung-senden" class="haupt-knopf">Senden</button>
+    <p id="rueckmeldung-status" class="leise" role="status"></p>
+  </div>
+  <h3>Version und Willkommen</h3>
+  <p>Version: <code id="version"></code></p>
+  <button type="button" id="willkommen-nochmal" class="leise-knopf">Willkommen noch einmal ansehen</button>
   <h3>Programm</h3>
-  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Der Code der App steht unter der MIT-Lizenz.</p>
+  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Modelle: Z-Anatomy (CC BY-SA 4.0). Der Code der App steht unter der MIT-Lizenz.</p>
   <h3>Inhalte</h3>
   <p>Die Karten zeigen Stichpunkte aus der eigenen Zusammenfassung der Unterrichtsskripte, keine Skripttexte im Wortlaut und keine Abbildungen. Deutsche Namen stehen nur mit Quelle da.</p>
   <ul id="quellen-liste" class="quellen-liste"></ul>
@@ -989,6 +1103,17 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
       <button type="button" id="zuruecksetzen-ja" class="gefahr">Ja, alles löschen</button>
     </div>
   </div>
+</dialog>
+<dialog id="fokus-dialog" class="quellen einstellungen" aria-labelledby="fokus-titel">
+  <div class="quellen-kopf">
+    <h2 id="fokus-titel">Fokus wählen</h2>
+    <button type="button" id="fokus-zu" class="schliessen" aria-label="Schließen">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="leise">Ein Knochen oder Gelenk, rundum abgefragt.</p>
+  <input type="search" id="fokus-suche" placeholder="Knochen oder Gelenk suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Knochen oder Gelenk suchen">
+  <ul id="fokus-liste" class="fokus-liste" aria-label="Treffer"></ul>
 </dialog>
 <div id="rueckgaengig" class="rueckgaengig" role="status" hidden>
   <p id="rueckgaengig-text"></p>

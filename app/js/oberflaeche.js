@@ -1,6 +1,7 @@
 // Oberfläche ohne 3D: Ladeanzeige, Fehlermeldung, Hinweise, Karte, Ebenen-Leiste und Quellen. Texte nur per textContent.
 import { zeigeKarte } from "./karte.js";
 import { erstelleDock } from "./dock.js";
+import { erstelleEbenenBlatt } from "./ebenenblatt.js";
 import { wegpunktSymbol } from "./touren.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz } from "./quizkarte.js";
 
@@ -289,7 +290,7 @@ export function baueOberflaeche(dokument) {
   // Escape schließt die Karte, ohne Karte beendet es die Isolierung; außer ein anderes Element hat die Taste schon
   // verbraucht (Vorschlagsliste, Dialog).
   dokument.addEventListener("keydown", (ereignis) => {
-    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open || element("einstellungen").open) return;
+    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open || element("einstellungen").open || element("willkommen").open || element("fokus-dialog").open) return;
     if (!karte.hidden) schliesseKarte();
     else if (!isoliertLeiste.hidden) allesZeigen();
   });
@@ -297,14 +298,8 @@ export function baueOberflaeche(dokument) {
   zurueckChip.addEventListener("click", () => zurueck());
 
   const dock = erstelleDock(dokument);
-  const ebenenKnopf = element("ebenen-knopf");
-  const ebenenFeld = element("regler");
-  ebenenKnopf.addEventListener("click", () => {
-    const auf = ebenenFeld.hidden;
-    ebenenFeld.hidden = !auf;
-    ebenenKnopf.setAttribute("aria-expanded", String(auf));
-  });
 
+  let ebenenBlatt = null;
   const blatt = bindeBlatt(karte, () => schliesseKarte());
   beobachteTastatur(dokument);
 
@@ -363,6 +358,56 @@ export function baueOberflaeche(dokument) {
       knopf.addEventListener("change", () => schalter(knopf.checked));
       element("quiz-start").addEventListener("click", () => starte?.());
       element("quiz-ende").addEventListener("click", () => beende?.());
+    },
+    /** „Fokus wählen“ in der Quiz-Leiste: Dialog mit Suche über Knochen und Gelenke. treffer(text) → [{ id, art, latein,
+     *  deutsch, geschafft, gesamt }], waehle(id) startet den Fokus. Alles nur per textContent. */
+    verbindeFokus({ treffer, waehle }) {
+      const dialog = element("fokus-dialog");
+      const feld = element("fokus-suche");
+      const liste = element("fokus-liste");
+      const zeichne = () => {
+        liste.replaceChildren();
+        const gefunden = treffer?.(feld.value) ?? [];
+        if (!gefunden.length) {
+          const leer = dokument.createElement("li");
+          leer.className = "leise";
+          leer.textContent = "Nichts gefunden.";
+          liste.append(leer);
+          return;
+        }
+        for (const e of gefunden) {
+          const li = dokument.createElement("li");
+          const knopf = dokument.createElement("button");
+          knopf.type = "button";
+          knopf.className = "fokus-eintrag";
+          knopf.dataset.id = e.id;
+          knopf.dataset.art = e.art;
+          const name = dokument.createElement("strong");
+          name.lang = "la";
+          name.textContent = e.latein;
+          const art = dokument.createElement("span");
+          art.className = "art";
+          art.textContent = [e.art === "gelenk" ? "Gelenk" : "Knochen", e.deutsch].filter(Boolean).join(" · ");
+          const stand = dokument.createElement("span");
+          stand.className = "stand";
+          stand.textContent = `${e.geschafft} von ${e.gesamt}`;
+          knopf.append(name, art, stand);
+          knopf.addEventListener("click", () => {
+            dialog.close();
+            waehle?.(e.id);
+          });
+          li.append(knopf);
+          liste.append(li);
+        }
+      };
+      element("quiz-fokus").addEventListener("click", () => {
+        feld.value = "";
+        zeichne();
+        dialog.showModal();
+      });
+      feld.addEventListener("input", zeichne);
+      element("fokus-zu").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (ereignis) => ereignis.target === dialog && dialog.close());
     },
     /** Einstellungen-Blatt (Zahnrad im Info-Dialog): „Fortschritt zurücksetzen“ in zwei Schritten (erst die Folge
      *  lesen, dann „Ja, alles löschen“), danach 10 s „Rückgängig“. anzahl() = Zahl der Strukturen im Vorrat,
@@ -437,7 +482,7 @@ export function baueOberflaeche(dokument) {
     },
     /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)
      *  und der Hinweis (leer = verborgen); `faellig` > 0 zeigt die Pille „Heute fällig: N“; `laedt` zeigt am Startknopf den Ladering. Alles nur per textContent. */
-    zeigeQuizStand({ text, runde = false, hinweis = "", faellig = 0, laedt = false }) {
+    zeigeQuizStand({ text, runde = false, hinweis = "", faellig = 0, laedt = false, fokus = false }) {
       // Eine Aussage je Zeile: Anweisung, darunter der Stand mit Balken; der Text bleibt als Ganzes lesbar.
       const stand = element("quiz-stand");
       const [anweisung, ...rest] = text.split(" · ");
@@ -470,6 +515,8 @@ export function baueOberflaeche(dokument) {
       startKnopf.setAttribute("aria-busy", String(laedt));
       startKnopf.textContent = laedt ? "Lädt …" : "Abfrage starten";
       element("quiz-ende").hidden = !runde;
+      element("quiz-ende").textContent = fokus ? "Fokus beenden" : "Abfrage beenden";
+      element("quiz-fokus").hidden = runde;
       element("quiz-hinweis").textContent = hinweis;
       element("quiz-hinweis").hidden = !hinweis;
     },
@@ -541,19 +588,23 @@ export function baueOberflaeche(dokument) {
     setzeIsoliert(an) {
       isoliertLeiste.hidden = !an;
       const knopf = karte.querySelector(".isolieren-knopf");
-      if (knopf) knopf.textContent = an ? "Alles zeigen" : "Isolieren";
+      if (knopf) (knopf.querySelector(".knopf-text") ?? knopf).textContent = an ? "Alles zeigen" : "Isolieren";
     },
     /** ebene(name, an: boolean) für die Schalter Knochen, Bänder, Nerven, Muskeln und Organe, durchsicht(anteil 0–0,8) für den Regler. */
-    verbindeEbenen({ ebene, durchsicht }) {
+    verbindeEbenen({ ebene }) {
       for (const name of EBENEN) {
         const schalter = element(`ebene-${name}`);
         schalter.addEventListener("change", () => ebene(name, schalter.checked));
       }
-      const regler = element("durchsicht");
-      regler.addEventListener("input", () => {
-        element("durchsicht-wert").textContent = `${regler.value} %`;
-        durchsicht(Number(regler.value) / 100);
-      });
+    },
+    /** Ebenen-Blatt (langer Druck auf eine Ebene): durchsicht(name, anteil), nurDiese(name), isoliere(name) → Promise,
+     *  allesZeigen(), stand(name) → { prozent, isoliert }. */
+    verbindeEbenenBlatt(an) {
+      ebenenBlatt = erstelleEbenenBlatt(dokument, { namen: EBENEN_NAMEN, an });
+    },
+    /** Blatt neu zeigen (Stand der Durchsicht oder Isolierung hat sich geändert). */
+    aktualisiereEbenenBlatt() {
+      ebenenBlatt?.aktualisiere();
     },
     /** Schalter einer Ebene setzen, ohne Rückruf; solange sie lädt, ist er gesperrt. */
     setzeEbene(name, an, { laedt = false } = {}) {
@@ -562,11 +613,13 @@ export function baueOberflaeche(dokument) {
       schalter.disabled = laedt;
       dock.gleiche();
     },
-    /** Der Regler gilt der äußersten eingeschalteten Ebene: Titel und Wert (in Prozent) zeigen sie. */
-    zeigeDurchsicht(name, prozent) {
-      element("durchsicht-titel").textContent = `Durchsichtigkeit: ${EBENEN_NAMEN[name]}`;
-      element("durchsicht").value = String(prozent);
-      element("durchsicht-wert").textContent = `${prozent} %`;
+    /** Chip „<Region> ✕“ zeigen (Name) oder verbergen (null); ✕ ruft aus(). */
+    verbindeRegionChip({ aus }) {
+      element("region-aus").addEventListener("click", () => aus());
+    },
+    zeigeRegion(name) {
+      element("region-chip").hidden = !name;
+      element("region-name").textContent = name ?? "";
     },
     /** Quellen der Inhalte: [{titel, url}]; nur https-Adressen werden zu Links. */
     zeigeQuellen(eintraege) {
@@ -725,6 +778,14 @@ function vorschlag(dokument, eintrag, i) {
     const deutsch = dokument.createElement("span");
     deutsch.textContent = unten;
     option.append(deutsch);
+  }
+  // Treffer außerhalb der gewählten Region: ausgegraut, ein Tipp wechselt zu „Alle“.
+  if (eintrag.ausserhalb) {
+    option.classList.add("ausserhalb");
+    const hinweis = dokument.createElement("span");
+    hinweis.className = "region-hinweis";
+    hinweis.textContent = "andere Region – tippen wechselt zu Alle";
+    option.append(hinweis);
   }
   return option;
 }

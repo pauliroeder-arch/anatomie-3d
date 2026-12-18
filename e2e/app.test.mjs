@@ -704,7 +704,7 @@ test("Fehler melden: Zeile in die Zwischenablage", { timeout: 90_000 }, async (t
   await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
   await seite.locator("#karte").getByRole("button", { name: "Fehler melden" }).click();
   assert.equal(await seite.evaluate(() => window.__kopiert), "Fehler bei trochanter-major: ");
-  assert.match(await seite.locator("#karte [role=status]").innerText(), /Kopiert/);
+  assert.match(await seite.locator("#karte [role=status]").innerText(), /Kopiert. Schick die Zeile an die Person/);
   assert.equal(await seite.locator("#fehlerzeile").isVisible(), false);
 });
 
@@ -727,7 +727,39 @@ test("Zwischenablage verweigert: Zeile erscheint markiert zum Kopieren", { timeo
   assert.match(await feld.inputValue(), /^Fehler bei trochanter-major/);
   const markiert = await feld.evaluate((f) => [f.selectionStart, f.selectionEnd, f.value.length, document.activeElement === f]);
   assert.deepEqual(markiert, [0, markiert[2], markiert[2], true]);
-  assert.equal(await seite.getByText("Kopieren und im Chat einfügen.").isVisible(), true);
+  assert.equal(await seite.getByText("Kopieren und an die Person schicken, die dir den Link gegeben hat.").isVisible(), true);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Fehler melden mit Datenbank: Formular, anonyme Meldung, Danke", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, {
+    vorher: async (s) => {
+      await s.route("**/data/strukturen.json", mitPunkten(TROCHANTER));
+      await s.addInitScript(() => {
+        window.__meldungen = [];
+        const db = { collection: (name) => ({ add: async (daten) => window.__meldungen.push({ name, daten }) }), doc: () => ({ get: async () => ({ exists: false }), set: async () => {} }) };
+        window.claude = { use: async (n) => (n === "db" ? db : n === "user" ? { id: async () => "u1" } : null) };
+      });
+    },
+  });
+  await bereit(seite);
+  await seite.evaluate(() => window.__atlas.waehle("trochanter-major"));
+  await seite.locator("#karte").getByRole("button", { name: "Fehler melden" }).click();
+  const feld = seite.locator("#melde-text");
+  await feld.waitFor({ state: "visible", timeout: 2000 });
+  const senden = seite.locator("#karte").getByRole("button", { name: "Senden" });
+  const kasten = await senden.boundingBox();
+  assert.ok(kasten.height >= 44 && kasten.width >= 44, "Tippfläche mindestens 44 px");
+  await feld.fill("Ansatz stimmt nicht");
+  await senden.click();
+  await seite.getByText("Danke – die Meldung ist angekommen.").waitFor({ timeout: 2000 });
+  const meldungen = await seite.evaluate(() => window.__meldungen);
+  assert.equal(meldungen.length, 1);
+  assert.equal(meldungen[0].name, "meldungen");
+  assert.deepEqual(Object.keys(meldungen[0].daten).sort(), ["art", "id", "text", "version", "zeit"]);
+  assert.equal(meldungen[0].daten.id, "trochanter-major");
+  assert.equal(meldungen[0].daten.text, "Ansatz stimmt nicht");
+  assert.equal(await seite.locator("#fehlerzeile").isVisible(), false);
   assert.deepEqual(konsolenfehler, []);
 });
 
@@ -991,7 +1023,7 @@ test("Ebenen: Knochen ausblenden und durchsichtig machen", { timeout: 90_000 }, 
   assert.ok((await bildAuswerten(seite)).anteil > 0.02);
 
   await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
-  assert.equal(await seite.locator("#durchsicht-wert").innerText(), "50 %");
+  assert.equal(await seite.locator("#blatt-wert").innerText(), "50 %");
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("femur-r").material.opacity), 0.5);
 });
 
@@ -1257,6 +1289,8 @@ async function muskelnAn(seite) {
   await seite.getByRole("button", { name: "Durchsicht" }).click();
   await muskelSchalter(seite).check();
   await geladen(seite, "gluteus-maximus-r");
+  // Das Blatt (Durchsicht) liegt über dem Modell: wieder schließen, damit Tipps aufs Modell treffen.
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
 }
 
 test("Muskeln: beim Start aus und nicht entpackt, der Schalter zeigt sie", { timeout: 90_000 }, async (t) => {
@@ -1363,12 +1397,13 @@ test("Muskeln: Durchsichtigkeit wirkt auf die Muskeln, solange sie an sind", { t
   const { seite } = await oeffne(t);
   await bereit(seite);
   await muskelnAn(seite);
+  await seite.getByRole("button", { name: "Durchsicht" }).click(); // Blatt wieder auf
   await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
   const deckend = (id) => seite.evaluate((id) => window.__atlas.viewer.objekte.get(id).material.opacity, id);
   assert.equal(await deckend("sartorius-r"), 0.5);
   assert.equal(await deckend("femur-r"), 1);
   await muskelSchalter(seite).uncheck();
-  assert.equal(await seite.locator("#durchsicht-wert").innerText(), "0 %", "Regler zeigt jetzt die Knochen");
+  assert.equal(await seite.locator("#blatt-wert").innerText(), "0 %", "Regler zeigt jetzt die Knochen");
 });
 
 /** Anteile roter Pixel (Muskelbauch) und silbrig-weißer Pixel (Sehne: hell, kaum Farbe, nicht der Hintergrund). */
@@ -1540,11 +1575,9 @@ test("Schleimbeutel durchscheinend: Knochenpunkt dahinter antippbar, daneben wä
     });
     const netz = viewer.objekte.get("recessus-suprapatellaris-r");
     const vorher = { deckkraft: netz.userData.deckkraft, tiefe: netz.material.depthWrite, opazitaet: netz.material.opacity };
-    atlas.waehle("femur-r", { fliegen: false });
-    return {
-      vorn: treffer[0].id, ...vorher,
-      daneben: viewer.bildschirmPosition(viewer.schwerpunkt(netz.userData.id).add({ x: 0, y: 0.02, z: 0 })),
-    };
+    // Ohne Karte: sonst rückt die Kamera den Femur ins Freie (gewollt), und der Blick auf den Recessus wäre weg.
+    atlas.waehle("femur-r", { fliegen: false, karte: false });
+    return { vorn: treffer[0].id, ...vorher };
   }, m);
   assert.equal(lage.vorn, "recessus-suprapatellaris-r");
   // Durchscheinend schon ohne Auswahl, und ohne Tiefenpuffer: Marker dahinter bleiben zu sehen
@@ -1553,8 +1586,15 @@ test("Schleimbeutel durchscheinend: Knochenpunkt dahinter antippbar, daneben wä
   const punkt = await position(seite, "probe-hinten");
   await seite.mouse.click(punkt.x, punkt.y);
   assert.equal(await auswahl(seite), "probe-hinten");
-  assert.ok(abstand(lage.daneben, punkt) > 22, "zu nah am Marker");
-  await seite.mouse.click(lage.daneben.x, lage.daneben.y);
+  // Nach dem Tipp geht die Karte auf und die Kamera rückt den Punkt ggf. ins Freie: Lagen neu messen.
+  const nachher = await seite.evaluate(() => {
+    const viewer = window.__atlas.viewer;
+    const netz = viewer.objekte.get("recessus-suprapatellaris-r");
+    return viewer.bildschirmPosition(viewer.schwerpunkt(netz.userData.id).add({ x: 0, y: 0.02, z: 0 }));
+  });
+  const punktNachher = await position(seite, "probe-hinten");
+  assert.ok(abstand(nachher, punktNachher) > 22, "zu nah am Marker");
+  await seite.mouse.click(nachher.x, nachher.y);
   assert.equal(await auswahl(seite), "recessus-suprapatellaris-r");
 });
 
@@ -1599,7 +1639,7 @@ test("Knorpel zeichnet vor dem Knochen, Durchsicht der Bänder wirkt auf ihn", {
   assert.ok((await deckend("knorpel-os-coxae-femur-r")) < 1, "Knorpel bleibt deckend");
   assert.equal(await deckend("lig-patellae-r"), 0.5);
   assert.equal(await deckend("femur-r"), 1);
-  assert.equal(await seite.locator("#durchsicht-titel").innerText(), "Durchsichtigkeit: Bänder");
+  assert.equal(await seite.locator("#blatt-titel").innerText(), "Ebene: Bänder");
 });
 
 test("Band aus der Suche bei ausgeschalteter Ebene: Ebene an, Auswahl, Flug", { timeout: 90_000 }, async (t) => {
@@ -1854,7 +1894,7 @@ test("Organe: Schalter aus, Modell erst beim Einschalten, Antippen wählt, Karte
   await organeSchalter(seite).check();
   await geladen(seite, organ.id);
   await knochenSchalter(seite).uncheck();
-  assert.equal(await seite.locator("#durchsicht-titel").innerText(), "Durchsichtigkeit: Organe", "ohne Knochen gilt der Regler den Organen");
+  assert.equal(await seite.locator("#blatt-titel").innerText(), "Ebene: Organe", "ohne Knochen gilt der Regler den Organen");
   const p = await blickAufOrgan(seite, organ.id);
   const erster = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, p);
   const typ = await seite.evaluate((id) => window.__atlas.struktur(id)?.typ, erster);

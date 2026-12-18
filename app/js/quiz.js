@@ -95,6 +95,12 @@ export function werte(frageDaten, antworten, struktur, kontext) {
       wertung.richtig = antwort.trim() ? null : false;
     } else if (feld.name === "name") {
       wertung.richtig = pruefeName(antwort, frageDaten.schluessel, kontext.namen);
+    } else if (feld.pruefung === "liste") {
+      // Fokus-Fragen: Liste von Muskeln oder Knochen, alle müssen genannt sein, nichts Fremdes.
+      const ergebnis = pruefeMuskeln(antwort, feld.erwartet, kontext.namen, feld.praefix);
+      wertung.richtig = ergebnis.richtig;
+      wertung.hinweis = `${ergebnis.gefunden.length} von ${feld.erwartet.length} genannt`;
+      if (ergebnis.fremd.length) wertung.hinweis += `; gehört nicht hierher: ${ergebnis.fremd.join(", ")}`;
     } else if (feld.pruefung === "gebiet") {
       const erwartet = gebietMuskeln(struktur, kontext.nachId).map((m) => m.schluessel);
       const ergebnis = pruefeGebiet(antwort, erwartet, kontext.namen);

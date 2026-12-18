@@ -105,3 +105,12 @@ test("</body> im Code: Code bleibt unverändert, Inhalte und Modell-Adressen lan
   assert.ok(seite.indexOf('id="modell-urls"') > seite.indexOf("<p>x</p>"), "Modell nicht am Ende");
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), TEILE.daten);
 });
+
+test("Versionsstand ersetzt die Platzhalter-Meta; ungültige Version bricht ab", () => {
+  const html = `<!doctype html><html><head><meta name="version" content="entwicklung">${MODUL_SKRIPT}</head><body></body></html>`;
+  const seite = baueSeite({ ...TEILE, html, version: "abc1234-geaendert" });
+  assert.ok(seite.includes('<meta name="version" content="abc1234-geaendert">'));
+  assert.ok(!seite.includes("entwicklung"));
+  assert.throws(() => baueSeite({ ...TEILE, html, version: '"><x' }), /ungültig/);
+  assert.throws(() => baueSeite({ ...TEILE, version: "abc1234" }), /genau einmal/);
+});

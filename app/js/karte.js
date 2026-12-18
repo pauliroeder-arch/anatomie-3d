@@ -1,5 +1,6 @@
 // Infokarte: Daten → Kartenmodell (rein) und Kartenmodell → DOM (nur textContent).
 import { fettTeile } from "./text.js";
+import { MAX_TEXT as MELDE_MAX } from "./meldungen.js";
 
 const KERN_MAX = 3;
 const KNOCHEN_ZEILE = /^\*\*Knochen:\*\*/;
@@ -52,14 +53,16 @@ export function karteModell(struktur, nachId) {
     mehr: [...zeilen.slice(KERN_MAX), ...funktion.slice(1), ...(struktur.mehr ?? [])].map(fettTeile),
     listen,
     hinweis: hinweise.join(" "),
+    id: struktur.id,
     fehlerZeile: fehlerZeile(struktur.id),
   };
 }
 
 /** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen().
  *  Mit `merken` ({ an, beiUmschalten() → neuer Stand }) steht neben „Schließen“ der Stern „Merken“.
+ *  Mit `fokus` ([{ text, beiKlick }]) stehen unter dem Kern die Knöpfe „Darüber abfragen“ (Lernmodus Fokus).
  *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
-export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken }) {
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, meldungen, fokus = [] }) {
   const dokument = element.ownerDocument;
   const neu = (tag, klasse, text) => {
     const knoten = dokument.createElement(tag);
@@ -124,11 +127,20 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   if (merken) kopf.append(sternKnopf(dokument, merken));
   kopf.append(schliessen);
   if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
-  if (beiIsolieren) {
-    const isolieren = neu("button", "isolieren-knopf", isoliert ? "Alles zeigen" : "Isolieren");
-    isolieren.type = "button";
-    isolieren.addEventListener("click", () => beiIsolieren());
-    kopf.append(isolieren);
+  if (beiIsolieren || fokus.length) {
+    // Aktionen gleichrangig nebeneinander: Isolieren und (bei Knochen, Gelenken, Knorpel) „Darüber abfragen“.
+    const aktionen = neu("div", "karte-aktionen");
+    if (beiIsolieren) {
+      const isolieren = aktionsKnopf(neu, "isolieren-knopf", "M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M6 6h4v4H6z", isoliert ? "Alles zeigen" : "Isolieren");
+      isolieren.addEventListener("click", () => beiIsolieren());
+      aktionen.append(isolieren);
+    }
+    for (const { text, beiKlick } of fokus) {
+      const knopf = aktionsKnopf(neu, "fokus-knopf", "M8 14.2a6.2 6.2 0 1 0 0-12.4 6.2 6.2 0 0 0 0 12.4zM6.2 6.3a1.9 1.9 0 1 1 2.6 1.7c-.6.3-.8.6-.8 1.2M8 11.4v.1", text);
+      knopf.addEventListener("click", () => beiKlick());
+      aktionen.append(knopf);
+    }
+    kopf.append(aktionen);
   }
   element.append(kopf);
 
@@ -163,7 +175,8 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     element.append(knopf, inhalt);
   }
 
-  // Fehler melden: Zeile kopieren; verweigert die Zwischenablage, steht sie markiert zum Kopieren da.
+  // Fehler melden: mit Datenbank ein kleines Formular (anonym, gemeinsame Sammlung), sonst die Zeile zum Kopieren;
+  // verweigert die Zwischenablage, steht sie markiert zum Kopieren da.
   const fuss = neu("footer", "karte-fuss");
   const melden = neu("button", "melden", "Fehler melden");
   melden.type = "button";
@@ -176,13 +189,13 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   feld.hidden = true;
   feld.setAttribute("aria-label", "Zeile zum Kopieren");
   const zeigeFeld = () => {
-    status.textContent = "Kopieren und im Chat einfügen.";
+    status.textContent = "Kopieren und an die Person schicken, die dir den Link gegeben hat.";
     feld.value = modell.fehlerZeile;
     feld.hidden = false;
     feld.focus();
     feld.select();
   };
-  melden.addEventListener("click", () => {
+  const kopiere = () => {
     let versuch;
     try {
       versuch = dokument.defaultView.navigator.clipboard.writeText(modell.fehlerZeile);
@@ -191,11 +204,70 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     }
     Promise.resolve(versuch).then(() => {
       feld.hidden = true;
-      status.textContent = "Kopiert. Im Chat einfügen und dazuschreiben, was falsch ist.";
+      status.textContent = "Kopiert. Schick die Zeile an die Person, die dir den Link gegeben hat.";
     }, zeigeFeld);
+  };
+  const form = neu("form", "melde-form");
+  form.hidden = true;
+  const text = neu("textarea");
+  text.id = "melde-text";
+  text.rows = 3;
+  text.maxLength = MELDE_MAX;
+  text.setAttribute("aria-label", "Was ist falsch?");
+  text.placeholder = "Was ist falsch? (ohne Namen)";
+  const senden = neu("button", "haupt-knopf", "Senden");
+  senden.type = "submit";
+  const abbrechen = neu("button", "leise-knopf", "Abbrechen");
+  abbrechen.type = "button";
+  const reihe = neu("div", "melde-knoepfe");
+  reihe.append(senden, abbrechen);
+  form.append(text, reihe);
+  abbrechen.addEventListener("click", () => {
+    form.hidden = true;
+    melden.focus();
   });
-  fuss.append(melden, status, feld);
+  form.addEventListener("submit", async (ereignis) => {
+    ereignis.preventDefault();
+    senden.disabled = true;
+    const ergebnis = await meldungen.meldeFehler({ id: modell.id, text: text.value });
+    senden.disabled = false;
+    if (ergebnis === "ok") {
+      form.hidden = true;
+      text.value = "";
+      status.textContent = "Danke – die Meldung ist angekommen.";
+    } else if (ergebnis === "leer") {
+      status.textContent = "Bitte kurz beschreiben, was falsch ist.";
+      text.focus();
+    } else {
+      form.hidden = true;
+      kopiere();
+    }
+  });
+  melden.addEventListener("click", async () => {
+    if (!form.hidden) return;
+    if (meldungen && (await meldungen.verfuegbar())) {
+      status.textContent = "";
+      form.hidden = false;
+      text.focus();
+    } else {
+      kopiere();
+    }
+  });
+  fuss.append(melden, status, form, feld);
   element.append(fuss);
+}
+
+/** Knopf mit Linien-Symbol (16×16, Pfad `d`) und Text in einem Span `.knopf-text`. */
+function aktionsKnopf(neu, klasse, d, text) {
+  const knopf = neu("button", `${klasse} aktion-knopf`);
+  knopf.type = "button";
+  const symbol = knopf.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [name, wert] of Object.entries({ viewBox: "0 0 16 16", width: "16", height: "16", "aria-hidden": "true", fill: "none", stroke: "currentColor", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" })) symbol.setAttribute(name, wert);
+  const pfad = knopf.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "path");
+  pfad.setAttribute("d", d);
+  symbol.append(pfad);
+  knopf.append(symbol, neu("span", "knopf-text", text));
+  return knopf;
 }
 
 function kreuz(dokument) {

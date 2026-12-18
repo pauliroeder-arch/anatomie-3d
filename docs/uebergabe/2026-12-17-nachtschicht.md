@@ -1,0 +1,56 @@
+# Nachtschicht 17./18.12.2026 – laufende Chats (Ledger der leitenden Sitzung)
+
+Leitende Sitzung: `session_01N3Bf6NwKuHLQCQixWaguFv`, Branch `claude/gallant-sagan-os2tg2`.
+Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd93` (vor dieser Welle).
+
+| Chat | Session | Branch | Berührt | Status |
+|---|---|---|---|---|
+| Fokus-Modus | session_01N3Bf6MpTsbF46Z4zoQkTBZ | claude/modus-fokus | fokus.js, quiz*.js, karte.js, main.js, viewer.js | Nachbesserung fertig 03:05; Merge-Konflikte → Kind merged gallant selbst + „Rücke ins Freie“ beim Antippen |
+| Recherche Bewegungen | session_01N3Bf6QC7Acm1ZXNzQqVs9f | claude/recherche-bewegungen | docs/inhalte/bewegungen.md | **gemergt 18.12. 01:50** (64 Bewegungen) |
+| P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js, info.js, willkommen.js, meldungen.js, fortschritt.js | **gemergt 02:57** (npm test 161) + Folge je Nutzer-ID + Flacker-Fix gemergt 03:09 (npm test 252) – **abgeschlossen** |
+| P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | **gemergt 03:12** (npm test 258; e2e beim Kind 213) → kleine Folge: Blatt schließt bei Außen-Tipp, Querformat-Rahmen unter Kopfleiste |
+| P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js, main.js | **gemergt 03:08** (npm test 252; e2e beim Kind 206) – abgeschlossen |
+| P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **wieder angestoßen 03:10** (nach P0/P4/P9-Merge) |
+| Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
+| QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **pausiert** (Limit; nach den Code-Merges auf neuem Stand anstupsen) |
+| P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
+| P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
+
+## Merge-Reihenfolge (Konflikte klein halten)
+1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
+2. P0 → P3 → P4 → Fokus → P2 (Code; nach jedem Merge gezielte Tests).
+3. P5 zuletzt; danach `build_inhalte.py --anker build/anker.json` hier neu bauen, geänderte GLB als Asset hochladen, `scripts/modell-assets.json` anpassen.
+4. Dann einmal komplett: `npm test`, `npm run e2e`, pytest, `npm run einzeldatei` + Test, Artifact aktualisieren.
+
+## Nächste Welle (nach den Merges)
+- **Reihenfolge (Ruling: gemeinsamer Baustein zuerst):** P1b nach Fokus – baut den wiederverwendbaren Antwort-Baustein „**Zeigen im 3D**“ (+ Chips, Karteikarte). Danach **Bewegungs-Modus** und **Fall-Modus** (beide nutzen „Zeigen“; parallel möglich, wenn sie je eigene Dateien haben).
+- Aussprache (P3-Rest), Lehrkraft-Links #tour/#fokus (P8), Befunde aus dem QA-Audit.
+- Nicht anfangen: GitHub Pages / P7 (macht die Nutzerin bzw. der Nutzer am 18.12.).
+
+## Entwürfe bereit (für die nächste Welle)
+- P1b Antwortarten: `docs/superpowers/specs/2026-12-18-p1b-antwortarten-design.md` (nach Fokus-Merge starten)
+- P9 Prüfungssimulation: `docs/superpowers/specs/2026-12-18-p9-pruefungssimulation-design.md` (Kern läuft; Oberfläche nach P1b, nutzt `zeigen.js`)
+- P2 Heute: `docs/superpowers/specs/2026-12-17-heute-design.md` (Chat pausiert)
+
+## Verlauf
+- 17.12. 22:55 (Berlin): alle 9 Chats gleichzeitig am 5-h-Limit (nach ~8 min, je ~1,4 $). Lehre: 9 parallel verbrennen das Fenster, ohne dass etwas fertig wird.
+- 18.12. 02:45: Limit frei. Angestupst: Fokus, P3, P0, P4, P5, Fälle. Pausiert: P2, QA (Ruling unten). Bewegungs-Recherche gemergt.
+
+- 18.12. 03:12–03:25: P3 und Fokus gemergt (Konflikt quizsteuerung/index.html selbst gelöst: Region gilt auch im Fokus), e2e 222/223 → Schleimbeutel-Test an „Rücke ins Freie“ angepasst, dann grün. 03:25–07:40 Pause (Limit).
+- 18.12. 07:41: **Artifact aktualisiert → Version `1797576066-f1f4`** (P0, P3, P4, Fokus, P9-Kern, Fälle-Daten). db-Regel `write:"view"` wird abgelehnt: Viewer können nie gemeinsam schreiben → Meldungen von Externen nur per Kopier-Zeile. P5, P2, P3-Folge angestupst.
+
+## Rulings
+- Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
+- Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
+- Ruling: Normwerte nur fürs Bein (A4); Arm/WS ohne Normwerte, bis die Nutzerin bzw. der Nutzer entscheidet — Quellenpflicht — wenn falsch: Arm-Normwerte fehlen vorerst.
+
+## Erkenntnisse
+- **Artifact-Datenbank:** Personen außerhalb der Organisation (Mitschüler über öffentlichen Link) können **nichts speichern**; Viewer schreiben standardmäßig nicht. Folge: Lernstand braucht lokalen Rückfall (beauftragt), Meldungen von Externen nur per Kopier-Zeile. Auf GitHub Pages gibt es keine Claude-Datenbank → dort Meldungen z. B. über vorbefülltes GitHub-Issue oder Formular (P7-Entscheidung).
+- **Plattform-Fähigkeiten** für P9/P12: `tts` (Externe: null), `dictation` (nur Chromium/Desktop, nicht iOS; Externe: nie), `sample` (KI, Limits der Betrachtenden), `room` (live; Events nur ab Contributor). Kern jeder Funktion muss ohne sie laufen.
+- Beim Veröffentlichen von P0: `declare_capabilities` mit db-Regel für `meldungen` (Vorschlag Chat: read/write `view`; prüfen, ob angenommen) + `user:{}`; vorher `read_declaration`.
+
+## Braucht Zustimmung / Entscheidung der Nutzerin bzw. des Nutzers (für die 7-Uhr-Nachricht)
+1. **GitHub Pages** (öffentliche Webseite für die Klasse): neues öffentliches Repo anlegen – macht die Person selbst am 18.12. (Formular über `offer_new_repository`, wenn sie es sagt).
+2. **Darf die Zusammenfassung öffentlich sein?** (Voraussetzung für die eigene Webseite.)
+3. **Anatomie-Widersprüche** aus `docs/inhalte/bewegungen.md` (welcher Wert gilt in deiner Schule?): Knie Flexion 150° (NNM-Skript) oder 130° (Anatomie-Skript), Extension 0–5° oder 5–10°; Großzehe MTP Skript Ext 45°/Flex 70° gegen Literatur umgekehrt; Zehen II–V Flexion 80° oder 40°; USG Pronation/Supination (NNM) oder Eversion/Inversion (Anatomie).
+4. **Normwerte für Arm und Wirbelsäule** aus DocCheck/Wikipedia übernehmen? (Skript hat nur das Bein.)

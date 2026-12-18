@@ -21,6 +21,6 @@ export const AUS = Object.freeze({ an: false, ids: Object.freeze([]) });
  *  Auswahl (null) oder eine Struktur ohne Objekte lässt sie, wie sie ist; ist sie aus, bleibt sie aus. */
 export function nachAuswahl(isolierung, struktur) {
   const ids = sichtbarVon(struktur);
-  if (!isolierung.an || !ids.length) return isolierung;
+  if (!isolierung.an || isolierung.ebene || !ids.length) return isolierung; // eine isolierte Ebene bleibt, wie sie ist
   return { an: true, ids };
 }
