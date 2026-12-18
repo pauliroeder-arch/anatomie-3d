@@ -530,6 +530,11 @@ export function baueOberflaeche(dokument) {
         schliesseKarte = rueckrufe.beiSchliessen ?? (() => {});
         zeigeWertung(karte, frage, wertungen, rueckrufe);
       },
+      /** Eigenes Quiz-Blatt (Antwortarten): `baue(karte)` füllt die Karte; Escape ruft `beiSchliessen`. */
+      zeigeEigene(baue, beiSchliessen) {
+        schliesseKarte = beiSchliessen ?? (() => {});
+        baue(karte);
+      },
       zeigeStapelEnde(ergebnis, rueckrufe) {
         schliesseKarte = () => {};
         zeigeStapelEnde(karte, ergebnis, rueckrufe);

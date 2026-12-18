@@ -522,6 +522,68 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .quiz-schritt[data-gefuellt="ja"]:not([aria-current="step"])::before { content: "✓ "; }
 .quiz-frage .quiz-knoepfe button { padding: 0 12px; font-size: 14px; }
 .quiz-frage .quiz-knoepfe button:first-child { color: var(--text); background: var(--glas-hell); border-color: var(--haar); }
+/* Antwortarten (P1b): Zeigen, Chips, Karteikarte; das Blatt bleibt das kompakte Frage-Blatt (data-quiz="frage") */
+.antwort-frage { gap: 8px; }
+.karte[data-quiz="frage"] .antwort-frage { margin-top: 8px; gap: 8px; }
+.antwort-koerper { display: grid; gap: 8px; min-width: 0; }
+.antwort-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; min-width: 0; }
+.antwort-chip {
+  display: flex; align-items: flex-start; gap: 6px; min-width: 0; min-height: 48px; padding: 8px 10px; text-align: left;
+  font-size: 14px; line-height: 1.25; white-space: normal; color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar-2); border-radius: 14px;
+  transition: background var(--d-farbe) var(--aus), border-color var(--d-farbe) var(--aus), transform var(--d-feder) var(--feder);
+}
+.antwort-chip:not(:disabled):active { transform: scale(.97); }
+.antwort-chip:not(:disabled):hover { background: var(--glas-hell-2); }
+.antwort-chip[aria-pressed="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .5); }
+.antwort-chip:disabled { opacity: 1; cursor: default; }
+.chip-marke { flex: none; width: 1.1em; font-weight: 700; }
+.chip-text {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-width: 0; flex: 1;
+  overflow-wrap: normal; word-break: normal; hyphens: manual;
+}
+.antwort-chip:focus-visible .chip-text { -webkit-line-clamp: unset; line-clamp: unset; }
+.antwort-chip[data-zustand="richtig"] { border-color: var(--richtig); background: color-mix(in srgb, var(--richtig) 14%, transparent); }
+.antwort-chip[data-zustand="richtig"] .chip-marke { color: var(--richtig); }
+.antwort-chip[data-zustand="falsch"] { border-color: var(--falsch); background: color-mix(in srgb, var(--falsch) 14%, transparent); animation: falsch 420ms var(--aus); }
+.antwort-chip[data-zustand="falsch"] .chip-marke { color: var(--falsch); }
+.antwort-meldung { margin: 0; min-height: 1.3em; font-size: 14px; line-height: 1.3; color: var(--leise); }
+.antwort-meldung:empty { display: none; }
+.antwort-meldung[data-art="ja"] { color: var(--richtig); font-weight: 600; }
+.antwort-meldung[data-art="nein"] { color: var(--falsch); font-weight: 600; }
+.antwort-frage .quiz-schritt[data-richtig="true"]:not([aria-current="step"])::before { content: "✓ "; color: var(--richtig); }
+.antwort-frage .quiz-schritt[data-richtig="false"]:not([aria-current="step"])::before { content: "✗ "; color: var(--falsch); }
+.antwort-frage .quiz-knoepfe button { padding: 0 12px; font-size: 14px; }
+.antwort-frage .quiz-schritte { gap: 4px; }
+.antwort-frage .quiz-schritt { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: 12.5px; white-space: nowrap; }
+.antwort-zeigen-knoepfe button:first-child:not(.haupt) { color: var(--text); background: var(--glas-hell); border-color: var(--haar); }
+.antwort-liste { display: grid; gap: 6px; }
+.antwort-liste input { width: 100%; height: 44px; padding: 0 14px; border-radius: 14px; }
+.antwort-treffer { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.antwort-vorschlag { width: 100%; min-height: 44px; justify-content: flex-start; text-align: left; font-size: 14px; background: transparent; border-color: var(--haar); }
+.antwort-weiter { justify-self: start; }
+.antwort-fuss { margin-top: 10px; }
+.art-wahl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 14px; background: var(--glas-hell); border: 1px solid var(--haar); }
+.art-knopf { position: relative; min-height: 36px; padding: 0 4px; font-size: 13.5px; color: var(--leise); background: transparent; border-color: transparent; border-radius: 11px; white-space: nowrap; }
+.art-knopf::after { content: ""; position: absolute; inset: -5px 0; } /* 36 px + 2 × 4 px um den Rand = 44 px Tippfläche */
+.antwort-frage .quiz-schritt::after { inset: -5px -2px; }
+.art-knopf[aria-checked="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
+body.tastatur .antwort-fuss { display: none; }
+.karteikarte { display: grid; gap: 10px; margin-top: 8px; min-width: 0; }
+.karteikarte-vorn { display: grid; gap: 10px; justify-items: start; }
+.karteikarte-hinweis { margin: 0; color: var(--leise); font-size: 14px; line-height: 1.35; }
+.karteikarte-aufdecken { min-width: 160px; }
+.karteikarte-liste { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font: 400 15px/1.45 var(--schrift); }
+.karteikarte-quelle { margin: 0; color: var(--leise); font-size: 13px; }
+.karteikarte-noten { position: sticky; bottom: -12px; z-index: 1; margin-top: 0; padding: 10px 0 4px; background: #161d24; }
+.karteikarte-noten .quiz-bewertung-frage { display: none; }
+.karte[data-art="karte"] { overscroll-behavior: contain; touch-action: pan-y; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .antwort-chip { min-height: 44px; padding: 5px 9px; }
+  .antwort-chips, .antwort-koerper, .antwort-frage { gap: 5px; }
+  .antwort-fuss { margin-top: 4px; }
+  .antwort-meldung { font-size: 13px; line-height: 1.25; }
+}
+@media (prefers-reduced-motion: reduce) { .antwort-chip, .antwort-chip[data-zustand="falsch"] { transition: none; animation: none; } .antwort-chip:not(:disabled):active { transform: none; } }
 /* Bildschirmtastatur offen (visualViewport, siehe oberflaeche.js): Blatt sitzt direkt über der Tastatur, das Dock macht Platz */
 body.tastatur .ebenen, body.tastatur .zurueck, body.tastatur .gesten { visibility: hidden; }
 body.tastatur .kopf { translate: 0 var(--vv-oben, 0px); grid-template-rows: 0 auto; row-gap: 0; }

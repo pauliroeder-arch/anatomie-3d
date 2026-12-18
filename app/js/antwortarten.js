@@ -1,0 +1,169 @@
+// Antwortarten im Quiz: verbindet Schritte (Zeigen, Chips), Karteikarte und Freitext mit dem Atlas. Die Quiz-Steuerung ruft
+// nur `stelle(...)`; hier wird gewählt, gemerkt und gezeigt. Ergebnisse gehen als `beiErgebnis(...)` zurück.
+import { baueSchritte, ARTEN, VORGABE_ART } from "./schritte.js";
+import { karteninhalt } from "./karteikarte.js";
+import { baueArtWahl, zeigeKarteikarte, zeigeSchritte } from "./antwortblatt.js";
+import { erstelleZeigen } from "./zeigen.js";
+import { schluessel } from "./pruefen.js";
+import { ART_NAME } from "./quiz.js";
+
+const SPEICHER_KEY = "lernatlas:antwortart";
+const GUELTIG = new Set(ARTEN.map((a) => a.id));
+
+/** Gemerkte Antwortart dieses Geräts; ohne (oder bei gesperrtem Speicher) die Vorgabe „Zeigen“. */
+export function ladeArt(speicher) {
+  try {
+    const wert = speicher?.getItem(SPEICHER_KEY);
+    return GUELTIG.has(wert) ? wert : VORGABE_ART;
+  } catch {
+    return VORGABE_ART;
+  }
+}
+
+export function speichereArt(speicher, art) {
+  try {
+    speicher?.setItem(SPEICHER_KEY, art);
+  } catch {
+    /* Speicher gesperrt: die Wahl gilt dann nur bis zum Schließen */
+  }
+}
+
+const sicherSpeicher = () => {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+};
+
+/** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` alle Strukturen, `kontext` = bauePruefkontext, `idsVon`
+ *  Schlüssel → IDs. `speicher` (localStorage) und `zufall` lassen sich in Tests ersetzen. */
+export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, zufall = Math.random, speicher = sicherSpeicher(), dokument = document }) {
+  let art = ladeArt(speicher);
+  const zeigen = erstelleZeigen({ atlas, nachId: kontext.nachId, idsVon });
+  let blatt = null; // das gerade offene Schritt- oder Karteiblatt
+
+  function abbrechen() {
+    blatt?.stoppe?.();
+    blatt = null;
+    zeigen.abbrechen();
+  }
+
+  /** Knoten der Antwortart-Auswahl für das Freitext-Blatt (die anderen Blätter bauen ihn selbst). */
+  function artKnoten(wahl) {
+    const neu = (tag, klasse, text) => Object.assign(dokument.createElement(tag), { ...(klasse ? { className: klasse } : {}), ...(text !== undefined ? { textContent: text } : {}) });
+    const fuss = neu("div", "antwort-fuss");
+    fuss.append(baueArtWahl(neu, wahl));
+    return fuss;
+  }
+
+  /** Eine Frage in der gewählten Antwortart stellen. `opts`:
+   *  struktur, fragenDaten, key, runde, nurFrei (Fokus-Zusatzfragen bleiben Freitext),
+   *  zeigeStruktur() (Auswahl und Kamera auf die Struktur, wie bisher), beiErgebnis(ergebnis), beiSchliessen().
+   *  `ergebnis` = { antworten } (Freitext) | { wertungen, fragenDaten, note } (Zeigen, Chips) | { nurNote } (Karteikarte). */
+  function stelle(opts) {
+    abbrechen();
+    const { struktur, fragenDaten, runde, zeigeStruktur, nachBlatt = () => {}, beiErgebnis, beiSchliessen } = opts;
+    let blattDa = false; // erst wenn das Blatt steht, ist der freie Bereich für den Fokus-Rahmen fest
+    const waehleArt = (neu, { fokus = false } = {}) => {
+      art = neu;
+      speichereArt(speicher, art);
+      stelle(opts);
+      if (fokus) dokument.querySelector(`#karte .art-knopf[data-art="${neu}"]`)?.focus({ preventScroll: true });
+    };
+    const wirksam = opts.nurFrei ? "frei" : art;
+    const artWahl = { art: wirksam, beiWahl: waehleArt };
+
+    if (wirksam === "frei") {
+      zeigeStruktur();
+      ui.quizKarte.zeigeFrage(fragenDaten, {
+        beiAufloesen: (antworten) => beiErgebnis({ antworten }),
+        beiSchliessen,
+        fuss: opts.nurFrei ? null : artKnoten(artWahl),
+      });
+      return nachBlatt();
+    }
+    if (wirksam === "karte") return stelleKarte();
+
+    // Im freien Üben ist die Struktur schon angetippt: „Zeigen“ hätte nichts zu suchen, der Name kommt dann als Chips.
+    const schritte = baueSchritte({ art: wirksam === "zeigen" && runde ? "zeigen" : "chips", struktur, fragenDaten, strukturen, kontext, zufall });
+    if (!schritte.length) return stelleKarte(); // nicht genug echte Ablenker: Karteikarte statt erfundener Antworten
+
+    let gezeigt = false;
+    const zeigeStrukturEinmal = () => {
+      if (gezeigt) return;
+      gezeigt = true;
+      zeigeStruktur();
+      if (blattDa) nachBlatt(); // später gezeigt (nach dem Zeigen-Schritt)
+    };
+    const zeigenErst = schritte[0].typ === "zeigen";
+    if (zeigenErst) atlas.waehle(null, { karte: false });
+    else zeigeStrukturEinmal();
+    const nameIndex = schritte.findIndex((s) => s.name === "name");
+
+    blatt = null;
+    const neuesBlatt = (element) =>
+      zeigeSchritte(element, {
+        untertitel: ART_NAME[fragenDaten.art] ?? "",
+        schritte,
+        artWahl,
+        name: nameIndex >= 0 ? kontext.nachId.get(fragenDaten.id)?.latein ?? "" : "",
+        nameBekannt: (ergebnisse) => nameIndex < 0 || Boolean(ergebnisse[nameIndex]),
+        starteZeigen: (schritt, api) =>
+          zeigen.zeigeAuf({
+            ziele: schritt.ziele,
+            modus: schritt.modus,
+            ebenen: schritt.ebenen,
+            mindestens: schritt.mindestens,
+            beiFehl: ({ name, hilfe }) => api.fehltipp(name, hilfe),
+            beiAuswahl: ({ anzahl }) => api.auswahl(anzahl),
+            beiFertig: (erg) => api.fertig(erg),
+          }),
+        beiSchritt: (i) => {
+          if (schritte[i].typ === "zeigen") {
+            if (gezeigt) {
+              gezeigt = false;
+              atlas.waehle(null, { karte: false });
+            }
+          } else zeigeStrukturEinmal();
+        },
+        beiFertig: (ergebnisse) => {
+          zeigen.abbrechen();
+          const richtig = ergebnisse.every((e) => e.richtig);
+          const fehl = ergebnisse.some((e) => (e.fehl ?? 0) > 0);
+          beiErgebnis({
+            wertungen: schritte.map((s, i) => ({ feld: s.name, antwort: ergebnisse[i].antwort, richtig: ergebnisse[i].richtig, hinweis: ergebnisse[i].hinweis ?? "" })),
+            fragenDaten: { ...fragenDaten, felder: schritte.map((s) => ({ name: s.name, titel: s.titel, loesung: s.loesung, pruefung: "auto" })) },
+            // Richtig erst nach Fehltipps: eher „Schwer“ als „Gut“
+            note: richtig && fehl ? "schwer" : null,
+          });
+        },
+      });
+    ui.quizKarte.zeigeEigene((element) => (blatt = neuesBlatt(element)), beiSchliessen);
+    blattDa = true;
+    if (gezeigt) nachBlatt();
+
+    function stelleKarte() {
+      zeigeStruktur();
+      const inhalt = karteninhalt(struktur, atlas.daten?.quellen ?? {});
+      ui.quizKarte.zeigeEigene((element) => {
+        blatt = zeigeKarteikarte(element, { inhalt, artWahl: { ...artWahl, art: "karte" }, beiNote: (note) => beiErgebnis({ nurNote: note }) });
+      }, beiSchliessen);
+      nachBlatt();
+    }
+  }
+
+  return {
+    art: () => art,
+    setzeArt(neu) {
+      if (!GUELTIG.has(neu)) return;
+      art = neu;
+      speichereArt(speicher, art);
+    },
+    stelle,
+    abbrechen,
+    zeigen,
+    /** Schlüssel einer Struktur (für Tests und die Steuerung). */
+    schluesselVon: schluessel,
+  };
+}

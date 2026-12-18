@@ -52,7 +52,7 @@ const KURZ = { "Ursprung von": "Ursprung", "Ansatz von": "Ansatz", "Welche Muske
  *  unten „Weiter“): so bleibt „Auflösen“ auch über der Tastatur erreichbar. Enter springt zum nächsten Feld, im letzten
  *  löst es auf. Kein Autofokus: die Tastatur kommt erst, wenn die Person ins Feld tippt. Der Name der gefragten Struktur
  *  steht nirgends, auch nicht in einem Attribut. */
-export function zeigeFrage(element, frage, { beiAufloesen }) {
+export function zeigeFrage(element, frage, { beiAufloesen, fuss = null }) {
   const neu = baue(element);
   const dokument = element.ownerDocument;
   const felder = []; // [name, eingabe]
@@ -145,11 +145,13 @@ export function zeigeFrage(element, frage, { beiAufloesen }) {
   behalteFokus(weissNicht);
   knoepfe.append(aufloesen, weissNicht);
   block.append(knoepfe);
+  if (fuss) element.dataset.art = "frei";
+  else delete element.dataset.art;
   weiterKnopf.classList.toggle("haupt", mehrere);
   aufloesen.classList.toggle("haupt", !mehrere);
 
   element.dataset.quiz = "frage";
-  element.replaceChildren(kopf, block);
+  element.replaceChildren(kopf, block, ...(fuss ? [fuss] : []));
   element.hidden = false;
   titel.focus({ preventScroll: true });
 }
@@ -238,6 +240,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     knoten.style.setProperty("--i", String(i));
   });
   element.dataset.quiz = "wertung";
+  delete element.dataset.art;
   element.replaceChildren(kopf, gesamt, ...bloecke, ...(noten ? [noten] : []), karte, unten);
   element.hidden = false;
   titel.focus({ preventScroll: true });
@@ -265,6 +268,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
   }
   knoepfe.append(knopf(neu, fokus ? "Fokus beenden" : "Abfrage beenden", beiBeenden));
   element.dataset.quiz = "ende";
+  delete element.dataset.art;
   element.replaceChildren(kopf, ...zeilen, knoepfe);
   element.hidden = false;
   titel.focus({ preventScroll: true });
@@ -273,6 +277,7 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
 /** Quiz-Inhalt aus der Karte nehmen und sie verbergen. */
 export function verbergeQuiz(element) {
   delete element.dataset.quiz;
+  delete element.dataset.art;
   element.replaceChildren();
   element.hidden = true;
 }
