@@ -16,7 +16,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
 | P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
 | P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips/karteikarte, quiz*.js schlank | **läuft ab 07:46** |
-| Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **läuft ab 07:45** (Nutzer: Mittelwert aus Internet-Werten) |
+| Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **gemergt 08:12** (66 Bewegungen, 45 mit Mittelwert; Prüfskript OK) |
 | Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
@@ -33,7 +33,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 ## Entwürfe bereit (für die nächste Welle)
 - P1b Antwortarten: `docs/superpowers/specs/2026-12-18-p1b-antwortarten-design.md` (nach Fokus-Merge starten)
 - P9 Prüfungssimulation: `docs/superpowers/specs/2026-12-18-p9-pruefungssimulation-design.md` (Kern läuft; Oberfläche nach P1b, nutzt `zeigen.js`)
-- P2 Heute: `docs/superpowers/specs/2026-12-17-heute-design.md` (Chat pausiert)
+- P2 Heute: gemergt
+- **Bewegungs-Modus + Gelenkmessung:** `docs/superpowers/specs/2026-12-18-bewegung-design.md` (starten, sobald P1b mit `zeigen.js` gemergt ist)
 
 ## Verlauf
 - 17.12. 22:55 (Berlin): alle 9 Chats gleichzeitig am 5-h-Limit (nach ~8 min, je ~1,4 $). Lehre: 9 parallel verbrennen das Fenster, ohne dass etwas fertig wird.
