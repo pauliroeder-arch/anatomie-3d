@@ -200,3 +200,67 @@ test("baueSampleAnfrage: nur Frage, Antwort, Kartenzeilen, Quellen; Anweisung ge
   assert.match(text, /Trochanter minor/);
   assert.match(text, /Quellen:/);
 });
+
+// ---------------------------------------------------------------- Didaktik: Mitnehmen wie im Gespräch
+
+function psoasLauf() {
+  const plan = planeGespraech({ strukturen, schluesselListe: [schluessel(s("psoas-major-r"))], dauer: 10, zufall: nieZeigen, kontext, engstellen });
+  return erstellePruefung({ plan, dauer: 10, uhr: () => 0, kontext, quellen: daten.quellen, engstellen });
+}
+const UAI_RICHTIG = "Ursprung Seitenflächen der Wirbelkörper Th12 bis L4 und Procc. costales L1-L5, Ansatz Trochanter minor, Innervation N. femoralis";
+
+test("Psoas: auf „Was ist das?“ U, A, I genannt – keine Verwechslung, sondern „richtig, gehört zum …“", () => {
+  const p = psoasLauf();
+  assert.equal(p.aktuell().schritt.art, "erkennen");
+  const r = p.antworte(UAI_RICHTIG);
+  assert.equal(r.felder[0].bewertung.verwechselt.length, 0);
+  assert.ok(!r.felder[0].zeilen.some((z) => z.art === "verwechslung"));
+  assert.deepEqual(r.notizen.map((n) => n.titel), ["Ursprung", "Ansatz", "Innervation", "Funktion"].filter((t) => r.notizen.some((n) => n.titel === t)));
+  for (const t of ["Ursprung", "Ansatz", "Innervation"]) assert.ok(r.notizen.some((n) => n.titel === t && n.sicher), t);
+  assert.ok(r.notizen.find((n) => n.titel === "Ansatz").begriffe.includes("Trochanter minor"));
+  // der Name fehlt weiterhin
+  assert.ok(r.felder[0].zeilen.some((z) => z.art === "luecke" && /Name fehlt/.test(z.text)));
+});
+
+test("Psoas: schon genannte Felder werden vorab gutgeschrieben, das Gespräch springt zur Funktion", () => {
+  const p = psoasLauf();
+  p.antworte(UAI_RICHTIG);
+  const a = p.weiter();
+  assert.equal(a.schritt.id, "funktion");
+  assert.deepEqual(a.vorab, ["Ursprung", "Ansatz", "Innervation"]);
+  const u = p.protokoll()[0].eintraege.find((e) => e.vorab);
+  assert.deepEqual(u.felder.map((f) => f.feld), ["U", "A", "I"]);
+  assert.ok(u.felder.every((f) => f.sicher));
+});
+
+test("Teilweise genannt: nur Fehlendes wird nachgefragt, Genanntes zählt in der Übersicht", () => {
+  const p = psoasLauf();
+  p.antworte("Ansatz Trochanter minor, Innervation N. femoralis");
+  const a = p.weiter();
+  assert.equal(a.schritt.id, "uai");
+  assert.deepEqual(a.schritt.felder, ["U"]);
+  assert.match(a.schritt.frage, /Ursprung/);
+  assert.doesNotMatch(a.schritt.frage, /Ansatz|Innervation/);
+  assert.deepEqual(a.vorab, ["Ansatz", "Innervation"]);
+  const r = p.antworte("Wirbelkörper Th12 bis L4 Seitenflächen, Procc. costales L1-L5");
+  assert.deepEqual(r.felder.map((f) => f.feld).sort(), ["A", "I", "U"]);
+  assert.ok(r.felder.every((f) => f.sicher));
+  assert.equal(r.sicher, true);
+});
+
+test("Echte Verwechslung bleibt: Ansatz als Ursprung genannt, wenn der Ursprung gefragt war", () => {
+  const p = psoasLauf();
+  p.antworte("Psoas");
+  const a = p.weiter();
+  assert.equal(a.schritt.id, "uai");
+  const r = p.antworte("Ursprung Trochanter minor, Ansatz Wirbelkörper");
+  assert.ok(r.felder.find((f) => f.feld === "U").zeilen.some((z) => z.art === "verwechslung"));
+});
+
+test("Falsch Genanntes wird nicht gutgeschrieben, Unvollständiges auch nicht", () => {
+  const p = psoasLauf();
+  p.antworte("Trochanter major, N. ischiadicus");
+  const a = p.weiter();
+  assert.deepEqual(a.schritt.felder, ["U", "A", "I"]);
+  assert.deepEqual(a.vorab, []);
+});

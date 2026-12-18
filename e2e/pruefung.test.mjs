@@ -148,3 +148,29 @@ test("Mit nachgebildetem tts und sample: Prüfer spricht, ausführliche Rückmel
   assert.doesNotMatch(anfrage, /pauliroeder|@/);
   sauber(g);
 });
+
+test("Mitnehmen: U, A, I auf „Was ist das?“ genannt – keine Verwechslung, später nicht erneut gefragt", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await seite.locator("#heute-chip").click();
+  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.locator("[data-thema=kapitel]").click();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  // erste Frage ist „Was ist das?“; die Karte des gefragten Muskels liefert die Antwort auf U, A und I
+  const zeilen = await seite.evaluate(() => {
+    const s = window.__atlas.pruefung.aktuell().struktur;
+    const w = (f) => (s.kern.find((z) => z.startsWith(`**${f}:**`)) ?? "").replace(/^\*\*[^*]+\*\*\s*/, "");
+    return `Ursprung ${w("U")}, Ansatz ${w("A")}, Innervation ${w("I")}`;
+  });
+  await seite.locator("#pruefung-antwort").fill(zeilen);
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.equal(await seite.locator("#pruefung-rueck .pruef-zeile.verwechslung").count(), 0);
+  assert.ok((await seite.locator("#pruefung-rueck .pruef-vorab .pruef-zeile").count()) >= 1);
+  await seite.locator("#pruefung-weiter").click();
+  await seite.locator("#pruefung-vorab").waitFor();
+  assert.doesNotMatch(await seite.locator("#pruefung-frage").innerText(), /Nennen Sie Ursprung/);
+  sauber(g);
+});

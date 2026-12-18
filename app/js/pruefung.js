@@ -55,6 +55,15 @@ export function bewerteUAI({ antwort, struktur, kontext, felder = ["U", "A", "I"
   return aus;
 }
 
+/** Richtig Genanntes, das zu einem anderen Feld derselben Struktur gehört, ist keine Verwechslung. `sicher` wird dann
+ *  neu aus dem Rest bestimmt (die Kernregel hatte die Verwechslung eingerechnet). */
+export function ohneFeldverwechslung(r) {
+  const vorher = r.verwechselt.length;
+  r.verwechselt = r.verwechselt.filter((v) => !(v.gehoertZu && !v.gehoertZu.struktur));
+  if (vorher && !r.verwechselt.length) r.sicher = !r.fehlt.length && r.getroffen.some((g) => g.pflicht !== false);
+  return r;
+}
+
 // ---------------------------------------------------------------- Listen (Gelenkpartner, Versorgungsgebiet, Engstellen)
 
 /** Wie viele der erwarteten Namen kommen in der Antwort vor (Tippfehler- und Reihenfolge-tolerant)? */
@@ -76,6 +85,9 @@ export function bewerteListe({ antwort, erwartet, mindestens }) {
 
 // ---------------------------------------------------------------- Gesprächsfolge je Struktur
 
+/** Frage nach Ursprung/Ansatz/Innervation (oder dem, was nach „schon genannt“ noch fehlt). */
+export const uaiFrage = (felder) => `Nennen Sie ${felder.map((f) => FELD_TITEL[f]).join(", ").replace(/, ([^,]*)$/, " und $1")}.`;
+
 const hatBegriffe = (struktur, feld, kontext) => kernbegriffe(struktur, feld, kontext).some((b) => b.pflicht);
 
 /** Die Schritte, die ein Prüfer zu dieser Struktur stellen kann. Jeder Schritt: `{ id, art, felder?, frage, … }`.
@@ -93,8 +105,7 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     const roh = kernWerte(struktur.kern);
     const felder = ["U", "A", "I"].filter((f) => roh[f] && hatBegriffe(struktur, f, kontext));
     if (felder.length) {
-      const wort = { U: "Ursprung", A: "Ansatz", I: "Innervation" };
-      schritte.push({ id: "uai", art: "uai", felder, frage: `Nennen Sie ${felder.map((f) => wort[f]).join(", ").replace(/, ([^,]*)$/, " und $1")}.` });
+      schritte.push({ id: "uai", art: "uai", felder, frage: uaiFrage(felder) });
     }
     if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: "Welche Funktion hat der Muskel?" });
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Und was ist klinisch wichtig, was passiert bei Ausfall oder Überlastung?" });
@@ -202,37 +213,105 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   let i = 0; // Struktur
   let j = 0; // Schritt
   let beendet = plan.length === 0;
-  const protokoll = plan.map((p) => ({ key: p.key, struktur: p.struktur, eintraege: [] }));
+  let schritt = null; // der Schritt, wie er gestellt wird (nach „schon genannt“ evtl. verkürzt)
+  let vorabHinweise = []; // Felder, die für diesen Schritt schon gutgeschrieben wurden
+  const protokoll = plan.map((p) => ({ key: p.key, struktur: p.struktur, eintraege: [], vorab: {} }));
 
   const aktuell = () => {
     if (beendet) return null;
     const p = plan[i];
-    return { struktur: p.struktur, key: p.key, schritt: p.schritte[j], nr: i + 1, von: plan.length, schrittNr: j + 1, schritte: p.schritte.length };
+    return { struktur: p.struktur, key: p.key, schritt, nr: i + 1, von: plan.length, schrittNr: j + 1, schritte: p.schritte.length, vorab: vorabHinweise };
   };
   const verbleibendMs = () => Math.max(0, ende - uhr());
   const abgelaufen = () => uhr() >= ende;
 
+  function baueFeld(struktur, art, feld, rr, extra = {}) {
+    const karte = kartenzeilen(struktur, feld, quellen);
+    return { feld, titel: FELD_TITEL[feld], zeilen: zeilenAus(rr, feld), sicher: rr.sicher, anteil: rr.anteil, ...zaehle(rr), karte: art === "liste" ? { zeilen: [], quellen: karte.quellen } : karte, bewertung: rr, ...extra };
+  }
+
+  /** Zum Schritt (i, j) gehen: schon richtig Genanntes wird gutgeschrieben, nur Fehlendes bleibt Frage. */
+  function betritt() {
+    vorabHinweise = [];
+    while (!beendet) {
+      const p = plan[i];
+      const s = p.schritte[j];
+      const kredit = protokoll[i].vorab;
+      const felder = s.felder ?? [];
+      const schon = s.art === "uai" || s.art === "frei" ? felder.filter((f) => kredit[f]) : [];
+      if (schon.length === felder.length && schon.length) {
+        protokoll[i].eintraege.push({ schritt: s.id, vorab: true, felder: schon.map((f) => baueFeld(p.struktur, s.art, f, kredit[f], { vorab: true })) });
+        vorabHinweise.push(...schon.map((f) => FELD_TITEL[f]));
+        if (j + 1 < p.schritte.length) {
+          j += 1;
+          continue;
+        }
+        if (i + 1 >= plan.length || abgelaufen()) {
+          beendet = true;
+          schritt = null;
+          return;
+        }
+        i += 1;
+        j = 0;
+        vorabHinweise = [];
+        continue;
+      }
+      if (schon.length) {
+        const rest = felder.filter((f) => !kredit[f]);
+        schritt = { ...s, felder: rest, vorabFelder: schon, frage: s.art === "uai" ? uaiFrage(rest) : s.frage };
+        vorabHinweise.push(...schon.map((f) => FELD_TITEL[f]));
+      } else schritt = s;
+      return;
+    }
+    schritt = null;
+  }
+  if (!beendet) betritt();
+
   function trage(eintrag) {
     protokoll[i].eintraege.push(eintrag);
+  }
+
+  /** Felder, nach denen dieser Struktur später noch gefragt wird und die noch nicht gutgeschrieben sind. */
+  function offeneFelder() {
+    const p = plan[i];
+    const aus = new Set();
+    for (const s of p.schritte.slice(j + 1)) if (s.art === "uai" || s.art === "frei") for (const f of s.felder ?? []) if (!protokoll[i].vorab[f]) aus.add(f);
+    return aus;
   }
 
   /** Antwort auf den aktuellen Schritt (frei/uai/erkennen/liste). Ergebnis: Rückmeldung. */
   function antworte(text) {
     const a = aktuell();
     if (!a || a.schritt.art === "zeigen") return null;
-    const { struktur, schritt } = a;
+    const { struktur, schritt: s } = a;
     const ergebnisse = [];
     const t = String(text ?? "");
-    if (schritt.art === "liste") {
-      const r = bewerteListe({ antwort: t, erwartet: schritt.erwartet, mindestens: schritt.mindestens });
-      ergebnisse.push({ feld: schritt.feld, r });
-    } else if (schritt.art === "uai") {
-      const alle = bewerteUAI({ antwort: t, struktur, kontext, felder: schritt.felder });
-      for (const f of schritt.felder) ergebnisse.push({ feld: f, r: alle[f] });
+    if (s.art === "liste") {
+      const r = bewerteListe({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens });
+      ergebnisse.push({ feld: s.feld, r });
+    } else if (s.art === "uai") {
+      const alle = bewerteUAI({ antwort: t, struktur, kontext, felder: s.felder });
+      for (const f of s.felder) ergebnisse.push({ feld: f, r: alle[f] });
     } else {
-      for (const f of schritt.felder) ergebnisse.push({ feld: f, r: bewerteAntwort({ antwort: t, feld: f, struktur, kontext }) });
+      for (const f of s.felder) {
+        // Richtig Genanntes zu einem anderen Feld derselben Struktur ist keine Verwechslung (siehe Notizen unten)
+        const r = ohneFeldverwechslung(bewerteAntwort({ antwort: t, feld: f, struktur, kontext }));
+        ergebnisse.push({ feld: f, r });
+      }
     }
-    return abschliesse(a, t, ergebnisse);
+    // Vorab: was zu später gefragten Feldern schon stimmt, wird notiert und (wenn vollständig) gutgeschrieben
+    const notizen = [];
+    if (t.trim() && s.art !== "liste") {
+      for (const f of offeneFelder()) {
+        if (s.felder?.includes(f)) continue;
+        const r = ohneFeldverwechslung(bewerteAntwort({ antwort: t, feld: f, struktur, kontext }));
+        const pflicht = r.getroffen.filter((g) => g.pflicht !== false);
+        if (!pflicht.length) continue;
+        notizen.push({ feld: f, titel: FELD_TITEL[f], begriffe: pflicht.map((g) => g.begriff), sicher: r.sicher });
+        if (r.sicher) protokoll[i].vorab[f] = r;
+      }
+    }
+    return abschliesse(a, t, ergebnisse, { notizen });
   }
 
   /** Ergebnis des Zeigen-Schritts: `{ richtig, hilfe }`. */
@@ -258,12 +337,13 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
         // leere Antwort: alle Pflichtbegriffe fehlen
         rr = bewerteAntwort({ antwort: "", feld, struktur: a.struktur, kontext });
       }
-      const karte = kartenzeilen(a.struktur, feld, quellen);
-      return { feld, titel: FELD_TITEL[feld], zeilen: zeilenAus(rr, feld), sicher: rr.sicher, anteil: rr.anteil, ...zaehle(rr), karte: a.schritt.art === "liste" ? { zeilen: [], quellen: karte.quellen } : karte, bewertung: rr };
+      return baueFeld(a.struktur, a.schritt.art, feld, rr);
     });
+    // Schon vorab gutgeschriebene Felder dieses Schritts stehen mit in der Wertung
+    for (const f of a.schritt.vorabFelder ?? []) felder.push(baueFeld(a.struktur, a.schritt.art, f, protokoll[i].vorab[f], { vorab: true }));
     const eintrag = { schritt: a.schritt.id, antwort, felder, ...extra };
     trage(eintrag);
-    return { schritt: a.schritt, felder, sicher: felder.every((f) => f.sicher), antwort, ...extra };
+    return { schritt: a.schritt, felder, sicher: felder.every((f) => f.sicher), antwort, vorab: a.vorab, ...extra };
   }
 
   /** Zum nächsten Schritt; null, wenn das Gespräch zu Ende ist (Zeit um, nach der letzten Struktur). */
@@ -272,15 +352,15 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     const p = plan[i];
     if (j + 1 < p.schritte.length) {
       j += 1;
-      return aktuell();
-    }
-    // Strukturwechsel: ist die Zeit um, endet das Gespräch hier
-    if (i + 1 >= plan.length || abgelaufen()) {
+    } else if (i + 1 >= plan.length || abgelaufen()) {
+      // Strukturwechsel: ist die Zeit um, endet das Gespräch hier
       beendet = true;
       return null;
+    } else {
+      i += 1;
+      j = 0;
     }
-    i += 1;
-    j = 0;
+    betritt();
     return aktuell();
   }
 

@@ -20,6 +20,7 @@ const SYMBOL = {
   getroffen: "M4.5 12.5 9.5 17.5 19.5 6.5",
   luecke: "M4 13c2.5-4 4.500-4 6.500 0s4 4 6.500 0",
   nicht: "M6 6l12 12M18 6 6 18",
+  vorab: "M4.5 12.5 9.5 17.5 19.5 6.5",
   verwechslung: "M7 8h11l-3-3M17 16H6l3 3",
   ueberzaehlig: "M12 6v7M12 17v.5",
   teilweise: "M4 13c2.5-4 4.500-4 6.500 0s4 4 6.500 0",
@@ -289,6 +290,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const s = a.struktur;
     const frage = bau("p", "pruef-frage", a.schritt.frage);
     frage.id = "pruefung-frage";
+    if (a.vorab?.length && !lauf.rueck) {
+      const v = bau("ul", "pruef-zeilen pruef-vorab");
+      v.id = "pruefung-vorab";
+      for (const titel of a.vorab) v.append(zeile("vorab", `${titel} hast du schon genannt`));
+      teile.push(v);
+    }
     teile.push(frage);
     if (a.schritt.art === "zeigen") teile.push(...zeigenTeile(a));
     else teile.push(...antwortTeile(a));
@@ -440,13 +447,19 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       const abschnitt = bau("section", "pruef-feld");
       abschnitt.dataset.feld = f.feld;
       abschnitt.dataset.sicher = f.sicher ? "ja" : "nein";
-      abschnitt.append(bau("h3", "", f.titel));
+      abschnitt.append(bau("h3", "", f.vorab ? `${f.titel} · schon genannt` : f.titel));
       const ul = bau("ul", "pruef-zeilen");
       if (!f.zeilen.length) ul.append(zeile("luecke", "Dazu gab es keine Antwort."));
       for (const z of f.zeilen) ul.append(zeile(z.art, z.text));
       abschnitt.append(ul);
       if (f.karte.zeilen.length || f.karte.quellen.length) abschnitt.append(kartenzeile(f.karte));
       box.append(abschnitt);
+    }
+    if (r.notizen?.length) {
+      const n = bau("ul", "pruef-zeilen pruef-vorab");
+      n.setAttribute("aria-label", "Schon richtig genannt");
+      for (const x of r.notizen.filter((x) => x.sicher || x.begriffe.length)) n.append(zeile("vorab", `Richtig – gehört ${{ Ursprung: "zum Ursprung", Ansatz: "zum Ansatz", Innervation: "zur Innervation", Funktion: "zur Funktion", Klinik: "zur Klinik" }[x.titel] ?? `zu: ${x.titel}`}: ${x.begriffe.join(", ")} (wird gleich gefragt)`));
+      box.append(n);
     }
     const reihe = bau("div", "pruef-knoepfe");
     const sample = sampleKnopf(r, a, box);
