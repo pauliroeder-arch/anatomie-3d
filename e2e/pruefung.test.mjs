@@ -88,7 +88,7 @@ test("Ablauf ohne window.claude: Fragen, freie Antworten, Rückmeldung, Ende-Üb
   assert.ok(fragen >= 3, `Fragen: ${fragen}`);
   assert.ok(gesehenLuecke);
   assert.equal(await seite.locator("#pruefung").getAttribute("data-phase"), "ende");
-  assert.match(await seite.locator(".pruef-prozent").innerText(), /Kernbegriffe getroffen: \d+ %/);
+  assert.match(await seite.locator(".pruef-prozent").innerText(), /Kernbegriffe getroffen: \d+\s%/);
   assert.ok((await seite.locator(".pruef-uzeile").count()) >= 1);
   assert.equal(await seite.locator("#pruefung").innerText().then((x) => /Note|Punkte/.test(x)), false);
   assert.ok(await seite.locator("#pruefung-wiederholen").isVisible());
