@@ -139,6 +139,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     koerper.replaceChildren();
     if (ergebnisse[i]) zeigeErledigt(i);
     else if (schritte[i].typ === "zeigen") baueZeigen(i);
+    else if (schritte[i].typ === "selbst") baueSelbst(i);
     else baueChips(i);
     // Die Meldung steht bei Zeigen über den Knöpfen (Anweisung), sonst unter den Chips, vor „Weiter“.
     if (schritte[i].typ === "zeigen" && !ergebnisse[i]) koerper.prepend(meldung);
@@ -165,6 +166,27 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     const e = ergebnisse[i];
     setzeMeldung(`${e.richtig ? "✓ Richtig" : "✗ Nicht ganz"}. Lösung: ${schritte[i].loesung}`, e.richtig ? "ja" : "nein");
     zeigeWeiter(ergebnisse.every(Boolean) ? "Auflösung" : "Weiter");
+  }
+
+  // ---- Karteikarten-Schritt: aufdecken und selbst bewerten (kein sauberer Kern für Chips) ----
+  function baueSelbst(i) {
+    const s = schritte[i];
+    setzeMeldung("Sag dir die Antwort vor, dann decke auf.");
+    const knoepfe = neu("div", "quiz-knoepfe");
+    const aufdecken = knopf(neu, "Aufdecken", () => {
+      setzeMeldung(`Lösung: ${s.loesung}`);
+      const gewusst = knopf(neu, "✓ Gewusst", () => bewerte(true), "haupt");
+      const nicht = knopf(neu, "✗ Nicht gewusst", () => bewerte(false));
+      knoepfe.replaceChildren(nicht, gewusst);
+      gewusst.focus({ preventScroll: true });
+    }, "haupt");
+    knoepfe.append(aufdecken);
+    koerper.append(knoepfe);
+    function bewerte(richtig) {
+      if (ergebnisse[i]) return;
+      schliesse(i, { richtig, antwort: richtig ? "gewusst (selbst bewertet)" : "nicht gewusst (selbst bewertet)", hinweis: "" });
+      zeigeErledigt(i);
+    }
   }
 
   // ---- Chips ----
@@ -240,11 +262,14 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
       });
       bestaetige.remove();
       schliesse(i, ergebnis);
-      setzeMeldung(w.richtig ? "✓ Richtig" : `✗ Nicht ganz. Richtig: ${s.chips.filter((c) => c.richtig).map((c) => c.text).join(", ")}`, w.richtig ? "ja" : "nein");
+      // Chips zeigen nur den Kern; der volle Text der Karte steht erst jetzt in der Rückmeldung
+      const richtigText = s.chips.filter((c) => c.richtig).map((c) => c.text).join(", ");
+      const mehr = !s.mehrfach && s.name !== "name" && s.loesung && s.loesung !== richtigText ? ` Ganze Karte: ${s.loesung}` : "";
+      setzeMeldung(w.richtig ? `✓ Richtig.${mehr}` : `✗ Nicht ganz. Richtig: ${richtigText}.${mehr}`, w.richtig ? "ja" : "nein");
       const letzter = ergebnisse.every(Boolean);
       zeigeWeiter(letzter ? "Auflösung" : "Weiter");
       // richtig: kurz sehen, dann weiter (der Knopf bleibt als Abkürzung); falsch: wartet auf „Weiter“
-      if (w.richtig) weiterTimer = setTimeout(naechster, WEITER_MS);
+      if (w.richtig && !mehr) weiterTimer = setTimeout(naechster, WEITER_MS); // mit Volltext: erst lesen, dann „Weiter“
       else koerper.querySelector(".antwort-weiter")?.focus({ preventScroll: true });
     }
   }

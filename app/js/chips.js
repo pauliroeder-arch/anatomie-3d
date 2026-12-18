@@ -24,14 +24,39 @@ export function kernWert(kern, name) {
   return undefined;
 }
 
-/** Chip-Text einer Funktion: ohne Quellenkürzel „(DC, WP)“, höchstens ~110 Zeichen, am Wortende gekürzt. */
-export function kurzText(text) {
-  const rein = String(text).replace(/\s*\((?:[A-ZÄÖÜ]{2,4}(?:,\s*)?)+\)/g, "").replace(/\s+/g, " ").trim();
-  const satz = rein.search(/\.\s/);
-  if (satz >= 30 && satz <= MAX_LAENGE) return rein.slice(0, satz);
-  if (rein.length <= MAX_LAENGE) return rein;
-  const bis = rein.slice(0, MAX_LAENGE);
-  return `${bis.slice(0, Math.max(bis.lastIndexOf(" "), 40)).replace(/[,;:(\s]+$/, "")} …`;
+const MAX_KERN = 45; // so lang darf ein Chip-Text höchstens sein
+const MAX_ERSTES = 52; // ein einzelner Fachbegriff darf etwas länger sein, wird aber nie gekürzt
+/** Fließtext statt Fachbegriffen: Artikel am Anfang oder ein Verb mit Subjekt („… entspringt …“, „… erfolgt durch …“). */
+const FLIESSTEXT = /^(der|die|das|dem|den|des|ein|eine|einer|zur|zum|am|im)\s|\b(entspringt|entspringen|ansetzt|ansetzen|setzt|setzen|erfolgt|erfolgen|verläuft|verlaufen|zieht|ziehen|geht|gehen|hervor|bündeln|wird|werden|ist|sind|liegt|liegen|entsteht|beginnt|endet|führt|reicht|bildet|bilden|bedeckt|verbindet|ihm|ihr|seinem|seiner|welche|welcher|welches|dass|sowie)\b/i;
+
+/** Kurzer Kern eines Kartenwerts für einen Chip: die ersten Fachbegriffe (an Komma, Semikolon, Punkt oder „…“ getrennt),
+ *  bis ~45 Zeichen, nie mitten im Wort gekürzt, ohne Quellenkürzel „(DC, WP)“. `null`, wenn der Wert Fließtext ist oder
+ *  schon der erste Begriff zu lang wäre: dann taugt er nicht als Chip. */
+export function kernText(text) {
+  const rein = String(text ?? "").replace(/\s*\((?:[A-ZÄÖÜ]{2,4}(?:,\s*)?)+\)/g, "").replace(/\s+/g, " ").trim();
+  if (!rein || FLIESSTEXT.test(rein)) return null;
+  // oberste Trennstellen: Komma und Semikolon außerhalb von Klammern, Punkt mit Leerzeichen, „…“
+  const teile = [];
+  let tiefe = 0;
+  let start = 0;
+  for (let i = 0; i < rein.length; i++) {
+    const c = rein[i];
+    if (c === "(") tiefe += 1;
+    else if (c === ")") tiefe = Math.max(0, tiefe - 1);
+    else if (!tiefe && (c === "," || c === ";" || c === "…" || (c === "." && rein[i + 1] === " " && /[A-ZÄÖÜ]/.test(rein[i + 2] ?? "") && /[a-zäöüß)]/.test(rein[i - 1] ?? "")))) {
+      teile.push(rein.slice(start, i));
+      start = i + 1;
+    }
+  }
+  teile.push(rein.slice(start));
+  const stuecke = teile.map((t) => t.trim()).filter(Boolean);
+  if (!stuecke.length || stuecke[0].length > MAX_ERSTES) return null;
+  let kern = stuecke[0];
+  for (const stueck of stuecke.slice(1)) {
+    if (FLIESSTEXT.test(stueck) || `${kern}, ${stueck}`.length > MAX_KERN) break;
+    kern = `${kern}, ${stueck}`;
+  }
+  return kern;
 }
 
 /** Zwei Werte gelten als dasselbe, wenn sie gleich sind oder einer im anderen steckt. */
@@ -54,8 +79,7 @@ const teilt = (a, b) => [...a].some((n) => b.has(n));
 /** Feldwert (U, A, I, Funktion) einer Struktur als Chip-Text. */
 function wertVon(struktur, feld) {
   const roh = kernWert(struktur.kern, feld);
-  if (roh === undefined) return undefined;
-  return feld === "Funktion" ? kurzText(roh) : roh;
+  return roh === undefined ? undefined : (kernText(roh) ?? undefined);
 }
 
 /** Kandidaten in der Reihenfolge: gleiche Region zuerst, dann der Rest; innerhalb jeder Gruppe gemischt. */

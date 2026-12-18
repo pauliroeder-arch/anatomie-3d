@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
 import { kernWerte } from "../app/js/quiz.js";
-import { kernWert, kurzText } from "../app/js/chips.js";
+import { kernWert, kernText } from "../app/js/chips.js";
 
 let browser;
 let server;
@@ -108,13 +108,20 @@ async function chipsRichtig(seite, struktur, { weiter = true } = {}) {
   const kern = kernWerte(struktur.kern);
   const richtig = {
     name: struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein,
-    U: kern.U,
-    A: kern.A,
-    I: kern.I,
-    Funktion: struktur.typ === "muskel" ? kurzText(kernWert(struktur.kern, "Funktion") ?? "") : undefined,
+    U: kernText(kern.U),
+    A: kernText(kern.A),
+    I: kernText(kern.I),
+    Funktion: struktur.typ === "muskel" ? kernText(kernWert(struktur.kern, "Funktion") ?? "") : undefined,
   };
   for (let runde = 0; runde < 8; runde++) {
     if (await seite.locator("#karte .quiz-gesamt").count()) return;
+    // Felder ohne sauberen Kern (Fließtext bei Kopf/Hals) sind Karteikarten-Schritte: aufdecken, „Gewusst“
+    if (await seite.locator("#karte .antwort-meldung", { hasText: /Sag dir die Antwort vor/ }).count()) {
+      await blatt(seite).getByRole("button", { name: "Aufdecken" }).click();
+      await blatt(seite).getByRole("button", { name: "✓ Gewusst" }).click();
+      if (weiter) await seite.locator("#karte .antwort-weiter").click();
+      continue;
+    }
     if (!(await seite.locator("#karte .antwort-chip").count())) return;
     const frage = await seite.locator("#karte .antwort-chips").getAttribute("aria-label");
     const feld = { "Wie heißt die Struktur?": "name", "Ursprung?": "U", "Ansatz?": "A", "Innervation?": "I", "Funktion?": "Funktion" }[frage];

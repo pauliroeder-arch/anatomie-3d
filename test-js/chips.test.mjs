@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { abfragbar, bauePruefkontext, frage } from "../app/js/quiz.js";
-import { baueChips, bewerteWahl, kernWert, kurzText, ueberlappt, ANZAHL_CHIPS, ANZAHL_CHIPS_MEHRFACH } from "../app/js/chips.js";
+import { baueChips, bewerteWahl, kernWert, kernText, ueberlappt, ANZAHL_CHIPS, ANZAHL_CHIPS_MEHRFACH } from "../app/js/chips.js";
 import { baueSchritte } from "../app/js/schritte.js";
 import { genannteNerven, pruefeName, schluessel } from "../app/js/pruefen.js";
 import { normalisiere } from "../app/js/text.js";
@@ -21,11 +21,15 @@ const saat = (a) => () => {
 };
 const chipsZu = (id, feld, s = 1) => baueChips({ struktur: nachId(id), feld, strukturen, kontext, zufall: saat(s) });
 
-test("kernWert und kurzText", () => {
+test("kernWert und kernText", () => {
   assert.equal(kernWert(["**U:** a; **A:** b"], "A"), "b");
   assert.equal(kernWert(["**U:** a"], "I"), undefined);
-  assert.ok(kurzText("Hüfte: Flexion und Adduktion des Oberschenkels (DC, WP). Rest, der nicht mehr in den Chip soll") === "Hüfte: Flexion und Adduktion des Oberschenkels");
-  assert.ok(kurzText("x ".repeat(200)).length <= 115);
+  assert.equal(kernText("Hüfte: Flexion und Adduktion des Oberschenkels (DC, WP). Rest, der nicht mehr in den Chip soll"), "Hüfte: Flexion und Adduktion des Oberschenkels");
+  assert.equal(kernText("Hüfte: Flexion (stärkster Hüftbeuger), je nach Ausgangsstellung Innen- oder Außenrotation"), "Hüfte: Flexion (stärkster Hüftbeuger)");
+  assert.equal(kernText("Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5"), "Seitenflächen Wirbelkörper Th12–L4");
+  assert.equal(kernText("Linea aspera, Procc. costales"), "Linea aspera, Procc. costales"); // Procc. ist keine Satzgrenze
+  assert.equal(kernText("Der oberflächliche Anteil des Musculus masseter entspringt mit einer dicken Aponeurose"), null); // Fließtext
+  assert.equal(kernText("x ".repeat(200)), null); // ein einziger endloser „Begriff“
   assert.ok(ueberlappt("Trochanter minor", "trochanter minor, Linea") && !ueberlappt("Fossa iliaca", "Trochanter minor"));
 });
 
@@ -117,9 +121,10 @@ test("zu wenige Kandidaten → null (Rückfall auf die Karteikarte)", () => {
   assert.equal(baueChips({ struktur: nachId("psoas-major-r"), feld: "A", strukturen: wenige, kontext, zufall: saat(1) }), null);
   assert.equal(baueChips({ struktur: nachId("psoas-major-r"), feld: "name", strukturen: wenige, kontext, zufall: saat(1) }), null);
   assert.equal(baueChips({ struktur: nachId("psoas-major-r"), feld: "gibt-es-nicht", strukturen, kontext }), null);
-  // ohne Chips-Schritte → leere Liste, die Steuerung nimmt die Karteikarte
+  // Name ohne Chips fällt weg, die Werte werden zu Karteikarten-Schritten („selbst“): nie erfundene Antworten
   const s = nachId("psoas-major-r");
-  assert.deepEqual(baueSchritte({ art: "chips", struktur: s, fragenDaten: frage(s, kontext.nachId), strukturen: wenige, kontext }), []);
+  const st = baueSchritte({ art: "chips", struktur: s, fragenDaten: frage(s, kontext.nachId), strukturen: wenige, kontext });
+  assert.deepEqual(st.map((x) => `${x.name}:${x.typ}`), ["U:selbst", "A:selbst", "I:selbst", "Funktion:selbst"]);
 });
 
 test("Wertung einer Wahl: Einzel- und Mehrfachwahl", () => {
@@ -137,4 +142,51 @@ test("Schritte: Zeigen für den Namen (Muskel, Nerv-Muskeln), Chips für den Res
   assert.deepEqual(nerv.map((s) => `${s.name}:${s.typ}:${s.modus ?? ""}`), ["name:zeigen:eine", "M:zeigen:alle"]);
   assert.ok(nerv[1].ziele.size >= 2 && nerv[1].mindestens >= 1);
   assert.equal(schritte("tuberositas-tibiae", "zeigen")[0].typ, "chips");
+});
+
+test("Chip-Texte sind kurze Kerne: nie Fließtext, nie länger als ~52 Zeichen, nie mitten im Wort gekürzt – Arm, Bein, Kopf, Hals", () => {
+  const gruppen = { kopfHals: /Kopf|Hals|Gesicht|Kau|Zunge|Nacken/i };
+  let chipsGesamt = 0;
+  let selbst = 0;
+  let felder = 0;
+  const proFeld = new Map();
+  for (const s of strukturen.filter((x) => x.typ === "muskel")) {
+    const fd = frage(s, kontext.nachId);
+    const schritte = baueSchritte({ art: "chips", struktur: s, fragenDaten: fd, strukturen, kontext, zufall: saat(s.id.length) });
+    for (const st of schritte) {
+      if (st.name === "name") continue;
+      felder += 1;
+      if (st.typ === "selbst") {
+        selbst += 1;
+        proFeld.set(`${s.id}/${st.name}`, "selbst");
+        continue;
+      }
+      chipsGesamt += 1;
+      const voll = kernWert(s.kern, st.name);
+      for (const chip of st.chips) {
+        assert.ok(chip.text.length <= 52, `${s.id}/${st.name}: ${chip.text.length} Zeichen: ${chip.text}`);
+        assert.ok(!/^(Der|Die|Das|Ein|Eine)\s/.test(chip.text), `Fließtext: ${chip.text}`);
+        assert.ok(!/…$/.test(chip.text) && !/[,;(]$/.test(chip.text), `abgeschnitten: ${chip.text}`);
+        // jeder Chip ist ein ganzer Anfang eines Kartenwerts (Wortgrenze), nicht mitten im Wort gekürzt
+        if (chip.richtig) assert.ok(normalisiere(voll).startsWith(normalisiere(chip.text).replace(/\s*\((?:[a-z]{2,4}(?:, )?)+\)/g, "")) || normalisiere(voll).includes(normalisiere(chip.text).split(" ")[0]), `${s.id}: ${chip.text}`);
+      }
+    }
+  }
+  assert.ok(chipsGesamt > 500, `nur ${chipsGesamt} Chip-Schritte`);
+  assert.ok(selbst > 0 && selbst < felder, `${selbst} von ${felder} Feldern ohne Chips`);
+  // Kopf/Hals-Prosa: Masseter und Temporalis bekommen Karteikarte statt Prosa-Chips
+  for (const id of ["masseter-r", "temporalis-r"]) {
+    const m = nachId(id);
+    if (!m) continue;
+    const st = baueSchritte({ art: "chips", struktur: m, fragenDaten: frage(m, kontext.nachId), strukturen, kontext, zufall: saat(1) });
+    for (const f of ["U", "I"]) {
+      const eintrag = st.find((x) => x.name === f);
+      assert.ok(!eintrag || eintrag.typ === "selbst", `${id}/${f} ist Chips`);
+    }
+  }
+  // Arm- und Beinmuskeln: überwiegend echte Chips
+  const bein = strukturen.find((x) => x.id === "psoas-major-r");
+  const sb = baueSchritte({ art: "chips", struktur: bein, fragenDaten: frage(bein, kontext.nachId), strukturen, kontext, zufall: saat(1) });
+  assert.deepEqual(sb.map((x) => x.typ), ["chips", "chips", "chips", "chips", "chips"]);
+  void gruppen;
 });

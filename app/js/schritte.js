@@ -62,6 +62,9 @@ export function baueSchritte({ art, struktur, fragenDaten, strukturen, kontext, 
     }
     const chips = baueChips({ struktur, feld: name, strukturen, kontext, zufall });
     if (chips) schritte.push({ ...kopf, typ: "chips", ...chips, titel: kopf.titel });
+    // Kein sauberer Kern oder zu wenige echte Ablenker (z. B. lange Fließtexte bei Kopf und Hals): dieses Feld wird zur
+    // Karteikarte (aufdecken, selbst bewerten), statt abgeschnittene Prosa als Chips zu zeigen.
+    else if (["U", "A", "I", "Funktion"].includes(name) && loesung) schritte.push({ ...kopf, typ: "selbst", frage: `${kopf.titel}?` });
   }
   return schritte;
 }
