@@ -60,8 +60,9 @@ export function karteModell(struktur, nachId) {
 
 /** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen().
  *  Mit `merken` ({ an, beiUmschalten() → neuer Stand }) steht neben „Schließen“ der Stern „Merken“.
+ *  Mit `fokus` ([{ text, beiKlick }]) stehen unter dem Kern die Knöpfe „Darüber abfragen“ (Lernmodus Fokus).
  *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
-export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, meldungen }) {
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, meldungen, fokus = [] }) {
   const dokument = element.ownerDocument;
   const neu = (tag, klasse, text) => {
     const knoten = dokument.createElement(tag);
@@ -126,11 +127,20 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   if (merken) kopf.append(sternKnopf(dokument, merken));
   kopf.append(schliessen);
   if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
-  if (beiIsolieren) {
-    const isolieren = neu("button", "isolieren-knopf", isoliert ? "Alles zeigen" : "Isolieren");
-    isolieren.type = "button";
-    isolieren.addEventListener("click", () => beiIsolieren());
-    kopf.append(isolieren);
+  if (beiIsolieren || fokus.length) {
+    // Aktionen gleichrangig nebeneinander: Isolieren und (bei Knochen, Gelenken, Knorpel) „Darüber abfragen“.
+    const aktionen = neu("div", "karte-aktionen");
+    if (beiIsolieren) {
+      const isolieren = aktionsKnopf(neu, "isolieren-knopf", "M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M6 6h4v4H6z", isoliert ? "Alles zeigen" : "Isolieren");
+      isolieren.addEventListener("click", () => beiIsolieren());
+      aktionen.append(isolieren);
+    }
+    for (const { text, beiKlick } of fokus) {
+      const knopf = aktionsKnopf(neu, "fokus-knopf", "M8 14.2a6.2 6.2 0 1 0 0-12.4 6.2 6.2 0 0 0 0 12.4zM6.2 6.3a1.9 1.9 0 1 1 2.6 1.7c-.6.3-.8.6-.8 1.2M8 11.4v.1", text);
+      knopf.addEventListener("click", () => beiKlick());
+      aktionen.append(knopf);
+    }
+    kopf.append(aktionen);
   }
   element.append(kopf);
 
@@ -245,6 +255,19 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   });
   fuss.append(melden, status, form, feld);
   element.append(fuss);
+}
+
+/** Knopf mit Linien-Symbol (16×16, Pfad `d`) und Text in einem Span `.knopf-text`. */
+function aktionsKnopf(neu, klasse, d, text) {
+  const knopf = neu("button", `${klasse} aktion-knopf`);
+  knopf.type = "button";
+  const symbol = knopf.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [name, wert] of Object.entries({ viewBox: "0 0 16 16", width: "16", height: "16", "aria-hidden": "true", fill: "none", stroke: "currentColor", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" })) symbol.setAttribute(name, wert);
+  const pfad = knopf.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "path");
+  pfad.setAttribute("d", d);
+  symbol.append(pfad);
+  knopf.append(symbol, neu("span", "knopf-text", text));
+  return knopf;
 }
 
 function kreuz(dokument) {

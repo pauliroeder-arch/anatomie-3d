@@ -69,7 +69,7 @@ atlas.setzeTippZiel = (ziel) => {
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
  *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. `ohneGebiet: true` hebt bei einem
  *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false } = {}) => {
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   if (!ausKarte) verlauf.leere();
@@ -86,10 +86,17 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   }
   // Erst die Karte: auf dem Handy verkleinert sie das Modellfeld, und der Kameraflug soll das schon wissen.
   // Solange das Quiz an ist, öffnet nur das Quiz selbst (`quiz: true`) eine Infokarte: sie würde den Namen verraten.
-  if (karte && (!struktur || quiz || !atlas.quiz?.an())) zeigeKarte(struktur, zusatz);
+  const kartePasst = karte && (!struktur || quiz || !atlas.quiz?.an());
+  if (kartePasst) zeigeKarte(struktur, zusatz);
   const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
-  atlas.viewer?.waehle(ansicht, { fliegen, schild });
+  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm });
   atlas.viewer?.zeigeMarker(marker(struktur));
+  // Antippen: kein Zoom. Verschwände die Struktur unter der aufgehenden Karte, rückt die Kamera sie ins Freie.
+  if (!fliegen && struktur && kartePasst) {
+    const ziel = zielpunkt(struktur);
+    if (ziel) atlas.viewer?.rueckeInsFreie(ziel);
+  }
+  if (!struktur) atlas.fokusRing(null);
   engstellen.zeige(atlas.quiz?.an() ? null : struktur); // Engstellen eines gewählten Nervs (Marker im 3D)
   // Ein Muskel, Band, Knorpel oder Nerv bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
   // mit seinem Netz.
@@ -98,13 +105,23 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const geladen = struktur?.typ === "nerv" ? atlas.viewer?.ebenen.has(ebene) : atlas.viewer?.objekte.has(struktur?.id);
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
-      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild });
+      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm });
     });
   }
   // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.
   if (struktur?.typ === "nerv" && !atlas.quiz?.an()) zeigeGebiet(struktur);
   return true;
 };
+
+/** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
+function zielpunkt(struktur) {
+  const anker = struktur.anker ?? [];
+  if (anker.length) {
+    const summe = anker.reduce((s, a) => [s[0] + a[0], s[1] + a[1], s[2] + a[2]], [0, 0, 0]);
+    return summe.map((w) => w / anker.length);
+  }
+  return atlas.viewer?.rahmenVonObjekten(sichtbarVon(struktur))?.mitte ?? null;
+}
 
 /** Sprung aus einer Karte (Listeneintrag, Nerv-Link, Gebiet): die bisherige Auswahl kommt in den Verlauf. */
 function waehleAusKarte(id) {
@@ -387,9 +404,93 @@ function zeigeKarte(struktur, zusatz = "") {
     meldungen,
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
     merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
+    fokus: fokusKnoepfe(struktur),
   });
   if (modell) engstellen.ergaenzeKarte(struktur); // Nerv: Abschnitt „Engstellen“ mit „Lähmungsbild zeigen“
 }
+
+/** Knöpfe „Darüber abfragen“ (Lernmodus Fokus): ein Knochen fragt über sich und je Gelenk, ein Gelenkknorpel über sein Gelenk.
+ *  Im Quiz gibt es keine Infokarte, also auch keine Knöpfe. */
+function fokusKnoepfe(struktur) {
+  const fokus = atlas.quiz?.fokusDaten;
+  if (!struktur || !fokus || atlas.quiz.an()) return [];
+  const gelenk = (g) => ({ text: `${g.deutsch || g.latein} abfragen`, beiKlick: () => atlas.starteFokus(g.id) });
+  if (struktur.typ === "knochen" && fokus.pool(struktur.id)?.schluessel.length) {
+    return [{ text: "Darüber abfragen", beiKlick: () => atlas.starteFokus(struktur.id) }, ...fokus.gelenkeDes(struktur.id).map(gelenk)];
+  }
+  if (struktur.typ === "knorpel") return fokus.gelenkeDesKnorpels(struktur).map(gelenk);
+  return [];
+}
+
+/** Quiz anschalten (falls nötig) und eine Fokus-Runde zu einem Knochen oder Gelenk starten. */
+atlas.starteFokus = async (id) => {
+  if (!atlas.quiz) return false;
+  if (!atlas.quiz.an()) {
+    verlauf.leere();
+    touren.beende();
+    atlas.viewer?.holeAlleZurueck();
+    atlas.quiz.setzeAn(true);
+    zeigeZurueck();
+  }
+  return atlas.quiz.starteFokus(id);
+};
+
+// Fokus: Ebenen, die der Pool braucht, gehen an (und danach wieder auf den alten Stand); alles außer dem Pool wird blass.
+let fokusEbenenVorher = null;
+
+/** Zeigt den Pool eines Fokus: nötige Ebenen an, Rest ausgeblendet, Kamera auf Knochen und Gelenkpartner. */
+atlas.fokusAn = async (pool) => {
+  if (!atlas.viewer) return;
+  fokusEbenenVorher ??= atlas.ebenenAn();
+  const noetig = new Set(pool.sichtbar.map((id) => atlas.daten.strukturen.find((s) => s.id === id)?.ebene).filter((e) => e && e !== "organe"));
+  for (const ebene of noetig) if (!atlas.ebenenAn()[ebene]) await atlas.zeigeEbene(ebene, true);
+  const ids = pool.sichtbar.filter((id) => atlas.viewer.objekte.has(id));
+  if (!ids.length || !atlas.viewer.isoliere(pool.sichtbar)) return;
+  fokusKugel = [...pool.gruppen.knochen, ...pool.gruppen.partner];
+  atlas.fokusRahmen();
+};
+
+let fokusKugel = null;
+const FOKUS_MIN_RADIUS = 0.18; // m: so viel Umgebung bleibt mindestens im Bild (Nachbarknochen)
+
+/** Kamera auf den ganzen Fokus-Bereich im freien Teil über dem Quizblatt; gleitet weich (Federkurve des Flugs). */
+atlas.fokusRahmen = () => {
+  const rahmen = fokusKugel && atlas.viewer?.rahmenVonObjekten(fokusKugel);
+  if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
+};
+
+// Ring um kleine Strukturen (Punkte, kurze Bänder): folgt der Struktur, auch während die Kamera gleitet.
+let ringLauf = 0;
+atlas.fokusRing = (struktur) => {
+  const ring = document.getElementById("fokus-ring");
+  const nr = ++ringLauf;
+  let ziel = null;
+  if (struktur && atlas.viewer) {
+    if (struktur.typ === "punkt" || struktur.typ === "teil") ziel = struktur.anker?.[0] ?? null;
+    else if (struktur.typ !== "nerv" && atlas.viewer.objekte.has(struktur.id) && (atlas.viewer.rahmenVonObjekten([struktur.id])?.radius ?? 1) < 0.05) ziel = struktur.id;
+  }
+  if (ring) ring.hidden = !ziel;
+  if (!ziel || !ring) return;
+  const schritt = () => {
+    if (nr !== ringLauf) return;
+    const p = atlas.viewer.bildschirmPosition(ziel);
+    ring.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    ring.style.visibility = p.sichtbar ? "visible" : "hidden";
+    requestAnimationFrame(schritt);
+  };
+  schritt();
+};
+
+/** Fokus beenden: Ansicht und Ebenen wie vorher. */
+atlas.fokusAus = () => {
+  fokusKugel = null;
+  atlas.fokusRing(null);
+  atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null);
+  const vorher = fokusEbenenVorher;
+  fokusEbenenVorher = null;
+  if (!vorher) return;
+  for (const [ebene, an] of Object.entries(vorher)) if (!an && atlas.ebenenAn()[ebene]) atlas.zeigeEbene(ebene, false);
+};
 
 function stelleWiederHer(daten) {
   const kamera = atlas.viewer?.setzeKameraZustand(daten?.kamera) ?? false;
@@ -426,7 +527,7 @@ async function ladeInhalte() {
     suchindex = baueIndex(atlas.daten.strukturen);
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
-    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, fortschritt });
+    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt });
     ui.verbindeQuiz({
       schalter: (an) => {
         if (an) {
@@ -441,6 +542,7 @@ async function ladeInhalte() {
       starte: () => atlas.quiz.starteRunde(),
       beende: () => atlas.quiz.beendeRunde(),
     });
+    ui.verbindeFokus({ treffer: (text) => atlas.quiz.fokusTreffer(text), waehle: (id) => atlas.starteFokus(id) });
     ui.verbindeEinstellungen({
       anzahl: () => atlas.quiz.anzahl(),
       zuruecksetzen: () => atlas.quiz.setzeZurueck(),
