@@ -2,6 +2,7 @@
 import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
 import { vorgabe } from "./leitner.js";
+import { kapitelId } from "./heute.js";
 import { aktuelle, beantworte, fertig, neuerStapelGeordnet, standText } from "./stapel.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
@@ -24,6 +25,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   let offenFrei = null;
   let runde = false;
   let startet = false; // Start wartet auf den Fortschritt
+  // Runde nur für diese Schlüssel (Kapitel oder „fällig“, von der Lernzentrale „Heute“); null = alle offenen der eingeschalteten Ebenen.
+  let runden = null;
   let stapel = null;
   // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
   let lauf = 0;
@@ -76,6 +79,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     const key = schluessel(struktur);
     const ausgang = fortschritt.karte(key);
     const nr = lauf;
+    // Freies Üben: die Antwort zählt beim Auflösen (offen = keine Wertung; nur ein klares „falsch“ ist ein Fehler).
+    if (!fertigMit) fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: frageRichtig(wertungen) === false ? false : true });
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
     let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
@@ -103,7 +108,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
             if (nr !== lauf) return;
             const note = aktuelleNote();
             fortschritt.bewerte(key, note, { ausgang });
-            fertigMit(frageRichtig(wertungen) === true && note !== "nochmal");
+            const geschafft = frageRichtig(wertungen) === true && note !== "nochmal";
+            fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: geschafft });
+            fertigMit(geschafft);
           },
         });
       }
@@ -168,6 +175,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   /** Stapel (Zustand und Karte) und Auswahl weg; im freien Üben wählen Tipps wieder. */
   function raeume() {
     lauf += 1;
+    runden = null;
     runde = false;
     stapel = null;
     aktuell = null;
@@ -181,7 +189,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     lauf += 1;
     aktuell = null;
     atlas.waehle(null, { karte: false });
-    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    const eintraege = rundenVorrat();
     ui.quizKarte.zeigeStapelEnde(
       {
         ersterVersuchRichtig: stapel?.ersterVersuchRichtig ?? 0,
@@ -191,12 +199,12 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
         allesGeschafft: alles,
       },
       {
-        beiNaechste: () => starteRunde(),
+        beiNaechste: () => starteRunde({ behalte: true }),
         beiBeenden: () => beendeRunde(),
         beiVonVorn: async () => {
           await fortschritt.bereit;
           fortschritt.vergiss(eintraege.map((e) => e.schluessel));
-          return starteRunde();
+          return starteRunde({ behalte: true });
         },
       },
     );
@@ -236,9 +244,15 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     zeigeStand();
   }
 
-  /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. */
-  async function starteRunde() {
+  /** Vorrat der Runde: bei einer Runde für ein Kapitel (oder „fällig“) dessen Schlüssel aus allen Ebenen, sonst die der
+   *  eingeschalteten Ebenen. */
+  const rundenVorrat = () => (runden ? alle.filter((e) => runden.has(e.schluessel)) : vorrat(strukturen, atlas.ebenenAn()));
+
+  /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. Mit `{ schluessel: [...] }` nur aus diesen
+   *  (Kapitel-Quiz, „Wiederholen“); `{ behalte: true }` führt eine solche Runde fort („Nächste 10“). */
+  async function starteRunde(optionen = {}) {
     if (!an || startet) return;
+    if (!optionen.behalte) runden = Array.isArray(optionen.schluessel) ? new Set(optionen.schluessel) : null;
     // Erst den gespeicherten Fortschritt abwarten: sonst würde Geschafftes noch einmal gefragt. Der Knopf zeigt sofort
     // einen Ladezustand; nach `startZeit` ms ohne Antwort bricht der Start mit einem Hinweis ab.
     startet = true;
@@ -260,7 +274,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
       meldung = START_ABBRUCH;
       return zeigeStand();
     }
-    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    const eintraege = rundenVorrat();
     if (!eintraege.length) return zeigeStand();
     const schluesselListe = eintraege.map((e) => e.schluessel);
     const faellig = fortschritt.faellige(schluesselListe);
@@ -281,6 +295,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   /** Runde beenden: zurück ins freie Üben; Geschafftes bleibt. */
   function beendeRunde() {
     if (!runde) return;
+    runden = null;
     raeume();
     if (an) atlas.setzeTippZiel((id) => tipp(id));
     zeigeStand();
