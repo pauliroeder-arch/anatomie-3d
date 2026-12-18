@@ -98,6 +98,32 @@ def namen_bericht(inhalte: Inhalte, zf: Zusammenfassung, baender: list[Band] = (
     return "\n".join(zeilen) + "\n"
 
 
+def ergaenze_punkte(strukturen: list[dict], muskeln: list, abfrage: dict[str, dict[str, list[str]]]) -> None:
+    """Knochenpunkte außerhalb des Skripts: Muskeln mit eigener Quelle (`karte_ursprung_punkte`, `karte_ansatz_punkte`)
+    kommen als Zeile „U:“ bzw. „A:“ auf die Karte des Punkts und in die Quizantwort (`abfrage`). Ein Punkt ohne
+    linken Zwilling (mittig) bekommt nur die Muskeln der rechten Seite."""
+    nach_id = {s["id"]: s for s in strukturen}
+    latein = {m.id: m.latein for m in muskeln}
+    for art, feld in (("U", "karte_ursprung_punkte"), ("A", "karte_ansatz_punkte")):
+        je_punkt: dict[str, list[str]] = {}
+        for m in muskeln:
+            for pid in getattr(m, feld):
+                if pid in nach_id:
+                    je_punkt.setdefault(pid, []).append(m.id)
+                elif pid.endswith("-l") and pid[:-2] in nach_id and m.seite == "rechts":
+                    je_punkt.setdefault(pid[:-2], []).append(m.id)
+        for pid, ids in je_punkt.items():
+            kern = nach_id[pid]["kern"]
+            namen = ", ".join(latein[i] for i in ids)
+            vorhanden = next((i for i, z in enumerate(kern) if z.startswith(f"**{art}:** ")), None)
+            if vorhanden is not None:
+                kern[vorhanden] += ", " + namen
+            else:
+                ende = next((i for i, z in enumerate(kern) if z.startswith("**Knochen:**")), len(kern))
+                kern.insert(ende, f"**{art}:** {namen}")
+            abfrage.setdefault(pid, {}).setdefault(art, []).extend(ids)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Baut strukturen.json und prüft die Inhalte.")
     parser.add_argument("--anker", required=True, help="build/anker.json aus build_knochen.py")
@@ -146,6 +172,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Abbruch: {len(fehler)} Verstöße, nichts geschrieben.", file=sys.stderr)
         return 1
 
+    punkt_ids = {p.id for p in inhalte.punkte}
+    fehler = [f"{m.id}: Knochenpunkt „{pid}“ gibt es nicht" for m in muskeln if m.quelle
+              for pid in (*m.karte_ursprung_punkte, *m.karte_ansatz_punkte)
+              if pid not in punkt_ids and pid.removesuffix("-l") not in punkt_ids]
+    fehler += [f"{m.id}: Knochen „{k}“ gibt es nicht" for m in muskeln if m.quelle
+               for k in m.knochen if k not in {x.id for x in inhalte.knochen}]
+    if fehler:
+        for zeile in fehler:
+            print(zeile, file=sys.stderr)
+        print(f"Abbruch: {len(fehler)} Verstöße, nichts geschrieben.", file=sys.stderr)
+        return 1
     daten = baue_strukturen(inhalte, zf, anker, alle=args.alle)
     daten["strukturen"].extend(muskel_strukturen(muskeln, zf, {n.id for n in nerven}))
     daten["strukturen"].extend(band_strukturen(baender, zf, muskeln))
@@ -159,6 +196,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Abbruch: {len(klinik.fehler)} Verstöße in Abschnitt 8, nichts geschrieben.", file=sys.stderr)
         return 1
     mit_klinik_anzahl = mit_klinik(daten["strukturen"], klinik)
+    ergaenze_punkte(daten["strukturen"], muskeln, abfrage)
     for eintrag in daten["strukturen"]:  # Quiz: erwartete Muskeln je Knochenpunkt
         if eintrag["typ"] == "punkt" and eintrag["id"] in abfrage:
             eintrag["abfrage"] = abfrage[eintrag["id"]]

@@ -364,6 +364,86 @@
   "doccheck-os-hyoideum": {
    "titel": "DocCheck Flexikon: Os hyoideum",
    "url": "https://flexikon.doccheck.com/de/Os_hyoideum"
+  },
+  "wp-hinterhauptbein": {
+   "titel": "Wikipedia: Hinterhauptbein",
+   "url": "https://de.wikipedia.org/wiki/Hinterhauptbein"
+  },
+  "doccheck-sternocleidomastoideus": {
+   "titel": "DocCheck Flexikon: M. sternocleidomastoideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_sternocleidomastoideus"
+  },
+  "doccheck-scalenus-anterior": {
+   "titel": "DocCheck Flexikon: M. scalenus anterior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_scalenus_anterior"
+  },
+  "doccheck-scalenus-medius": {
+   "titel": "DocCheck Flexikon: M. scalenus medius",
+   "url": "https://flexikon.doccheck.com/de/Musculus_scalenus_medius"
+  },
+  "doccheck-scalenus-posterior": {
+   "titel": "DocCheck Flexikon: M. scalenus posterior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_scalenus_posterior"
+  },
+  "doccheck-platysma": {
+   "titel": "DocCheck Flexikon: Platysma",
+   "url": "https://flexikon.doccheck.com/de/Platysma"
+  },
+  "doccheck-digastricus": {
+   "titel": "DocCheck Flexikon: M. digastricus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_digastricus"
+  },
+  "doccheck-stylohyoideus": {
+   "titel": "DocCheck Flexikon: M. stylohyoideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_stylohyoideus"
+  },
+  "doccheck-mylohyoideus": {
+   "titel": "DocCheck Flexikon: M. mylohyoideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_mylohyoideus"
+  },
+  "doccheck-geniohyoideus": {
+   "titel": "DocCheck Flexikon: M. geniohyoideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_geniohyoideus"
+  },
+  "doccheck-sternohyoideus": {
+   "titel": "DocCheck Flexikon: M. sternohyoideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_sternohyoideus"
+  },
+  "doccheck-omohyoideus": {
+   "titel": "DocCheck Flexikon: M. omohyoideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_omohyoideus"
+  },
+  "doccheck-sternothyroideus": {
+   "titel": "DocCheck Flexikon: M. sternothyroideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_sternothyroideus"
+  },
+  "doccheck-thyrohyoideus": {
+   "titel": "DocCheck Flexikon: M. thyrohyoideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_thyrohyoideus"
+  },
+  "doccheck-longus-colli": {
+   "titel": "DocCheck Flexikon: M. longus colli",
+   "url": "https://flexikon.doccheck.com/de/Musculus_longus_colli"
+  },
+  "doccheck-longus-capitis": {
+   "titel": "DocCheck Flexikon: M. longus capitis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_longus_capitis"
+  },
+  "doccheck-splenius-capitis": {
+   "titel": "DocCheck Flexikon: M. splenius capitis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_splenius_capitis"
+  },
+  "doccheck-splenius-cervicis": {
+   "titel": "DocCheck Flexikon: M. splenius cervicis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_splenius_cervicis"
+  },
+  "doccheck-masseter": {
+   "titel": "DocCheck Flexikon: M. masseter",
+   "url": "https://flexikon.doccheck.com/de/Musculus_masseter"
+  },
+  "doccheck-temporalis": {
+   "titel": "DocCheck Flexikon: M. temporalis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_temporalis"
   }
  },
  "gelenke": [
@@ -8488,7 +8568,16 @@
     "**Beschreibung:** Das Os occipitale ist ein platter Schädelknochen und ein Teil des Neurokraniums. Es grenzt oben mit der Sutura lambdoidea an die beiden Ossa parietalia, seitlich an das Os temporale und unten an das Os sphenoidale."
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "protuberantia-occipitalis-externa",
+      "linea-nuchae-superior",
+      "linea-nuchae-superior-l"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-os-occipitale"
@@ -8511,7 +8600,15 @@
     "**Beschreibung:** Das Os temporale, deutsch Schläfenbein, gehört zu den Schädelknochen. Es ist einer der detailreichsten Knochen des menschlichen Körpers."
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "processus-mastoideus",
+      "processus-styloideus"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-os-temporale"
@@ -8531,7 +8628,15 @@
     "**Beschreibung:** Das Os temporale, deutsch Schläfenbein, gehört zu den Schädelknochen. Es ist einer der detailreichsten Knochen des menschlichen Körpers."
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "processus-mastoideus-l",
+      "processus-styloideus-l"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-os-temporale"
@@ -8634,7 +8739,18 @@
     "**Beschreibung:** Die Mandibula, kurz UK für Unterkiefer, ist der größte und stärkste Knochen des Gesichtsschädels. Er besteht aus einem U-förmig gebogenen Körper, dem Corpus mandibulae, und zwei rechts und links an den Kieferwinkeln (Anguli mandibulae) aufsteigenden Ästen, den Rami mandibulae."
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "linea-mylohyoidea",
+      "linea-mylohyoidea-l",
+      "fossa-digastrica",
+      "fossa-digastrica-l",
+      "spina-mentalis-inferior"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-mandibula"
@@ -8886,7 +9002,16 @@
     "**Beschreibung:** Das Os hyoideum ist ein kleiner, hufeisenförmiger Knochen, der bisweilen zu den Schädelknochen gezählt wird. Er ist über das rechte und linke Ligamentum stylohyoideum mit den gleichnamigen Fortsätzen (Processus) des Os temporale verbunden und besitzt keine Gelenkverbindung zu anderen Knochen."
    ],
    "mehr": [],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Knochenpunkte",
+     "ids": [
+      "corpus-ossis-hyoidei",
+      "cornu-majus-ossis-hyoidei",
+      "cornu-majus-ossis-hyoidei-l"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-os-hyoideum"
@@ -18980,6 +19105,608 @@
    "im_skript": true
   },
   {
+   "id": "processus-mastoideus",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Processus mastoideus",
+   "deutsch": "Warzenfortsatz",
+   "region": "Kopf",
+   "seite": "rechts",
+   "knochen": [
+    "os-temporale-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.05538,
+     1.56171,
+     -0.01612
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Im unteren Anteil sieht man einen markanten, konisch zulaufenden Knochenwulst, den Processus mastoideus (Warzenfortsatz), der bei Männern in der Regel stärker ausgeprägt ist als bei Frauen. Auf der medialen Seite des Processus mastoideus sieht man einen deutlichen Einschnitt, die Incisura mastoidea, den Ursprung des hinteren Digastricusbauchs.",
+    "**A:** M. longissimus capitis, M. sternocleidomastoideus, M. splenius capitis",
+    "**Knochen:** Os temporale"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-temporale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "A": [
+     "longissimus-capitis-r",
+     "sternocleidomastoideus-r",
+     "splenius-capitis-r"
+    ]
+   }
+  },
+  {
+   "id": "processus-mastoideus-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Processus mastoideus",
+   "deutsch": "Warzenfortsatz",
+   "region": "Kopf",
+   "seite": "links",
+   "knochen": [
+    "os-temporale-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.05538,
+     1.56171,
+     -0.01612
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Im unteren Anteil sieht man einen markanten, konisch zulaufenden Knochenwulst, den Processus mastoideus (Warzenfortsatz), der bei Männern in der Regel stärker ausgeprägt ist als bei Frauen. Auf der medialen Seite des Processus mastoideus sieht man einen deutlichen Einschnitt, die Incisura mastoidea, den Ursprung des hinteren Digastricusbauchs.",
+    "**A:** M. longissimus capitis, M. sternocleidomastoideus, M. splenius capitis",
+    "**Knochen:** Os temporale"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-temporale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "A": [
+     "longissimus-capitis-l",
+     "sternocleidomastoideus-l",
+     "splenius-capitis-l"
+    ]
+   }
+  },
+  {
+   "id": "protuberantia-occipitalis-externa",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Protuberantia occipitalis externa",
+   "deutsch": "",
+   "region": "Kopf",
+   "knochen": [
+    "os-occipitale"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.0,
+     1.57296,
+     -0.08396
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Auf der äußeren Oberfläche lassen sich hinten die 4 Nackenlinien und die Protuberantia occipitalis externa, eine Ursprungsstelle der Pars descendens des Musculus trapezius, erkennen.",
+    "**U:** Trapezius: Pars descendens",
+    "**Knochen:** Os occipitale"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-occipitale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "trapezius-descendens-r"
+    ]
+   }
+  },
+  {
+   "id": "linea-nuchae-superior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea nuchae superior",
+   "deutsch": "obere Nackenlinie",
+   "region": "Kopf",
+   "seite": "rechts",
+   "knochen": [
+    "os-occipitale"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.0207,
+     1.57266,
+     -0.07796
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Beschreibung:** Zwischen Ober- und Unterschuppe verläuft die Sutura mendosa. Sie verknöchert im 3. Lebensmonat und ist dann als Linea nuchae superior (obere Nackenlinie) am Knochen sichtbar.",
+    "**U:** Trapezius: Pars descendens",
+    "**A:** M. sternocleidomastoideus, M. splenius capitis",
+    "**Knochen:** Os occipitale"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "wp-hinterhauptbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "trapezius-descendens-r"
+    ],
+    "A": [
+     "sternocleidomastoideus-r",
+     "splenius-capitis-r"
+    ]
+   }
+  },
+  {
+   "id": "linea-nuchae-superior-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea nuchae superior",
+   "deutsch": "obere Nackenlinie",
+   "region": "Kopf",
+   "seite": "links",
+   "knochen": [
+    "os-occipitale"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.0207,
+     1.57266,
+     -0.07796
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Beschreibung:** Zwischen Ober- und Unterschuppe verläuft die Sutura mendosa. Sie verknöchert im 3. Lebensmonat und ist dann als Linea nuchae superior (obere Nackenlinie) am Knochen sichtbar.",
+    "**U:** Trapezius: Pars descendens",
+    "**A:** M. sternocleidomastoideus, M. splenius capitis",
+    "**Knochen:** Os occipitale"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "wp-hinterhauptbein"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "trapezius-descendens-l"
+    ],
+    "A": [
+     "sternocleidomastoideus-l",
+     "splenius-capitis-l"
+    ]
+   }
+  },
+  {
+   "id": "processus-styloideus",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Processus styloideus",
+   "deutsch": "Griffelfortsatz",
+   "region": "Kopf",
+   "seite": "rechts",
+   "knochen": [
+    "os-temporale-r"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.03903,
+     1.54873,
+     0.00108
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Der Musculus stylohyoideus entspringt am Processus styloideus (Griffelfortsatz) des Os temporale und setzt am Körper und großen Horn (Cornu majus) des Os hyoideum (Zungenbein) an.",
+    "**U:** M. stylohyoideus",
+    "**Knochen:** Os temporale"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-stylohyoideus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "stylohyoideus-r"
+    ]
+   }
+  },
+  {
+   "id": "processus-styloideus-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Processus styloideus",
+   "deutsch": "Griffelfortsatz",
+   "region": "Kopf",
+   "seite": "links",
+   "knochen": [
+    "os-temporale-l"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.03903,
+     1.54873,
+     0.00108
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Der Musculus stylohyoideus entspringt am Processus styloideus (Griffelfortsatz) des Os temporale und setzt am Körper und großen Horn (Cornu majus) des Os hyoideum (Zungenbein) an.",
+    "**U:** M. stylohyoideus",
+    "**Knochen:** Os temporale"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-stylohyoideus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "stylohyoideus-l"
+    ]
+   }
+  },
+  {
+   "id": "linea-mylohyoidea",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea mylohyoidea",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "rechts",
+   "knochen": [
+    "mandibula"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     -0.03056,
+     1.52799,
+     0.03231
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Beschreibung:** Nach dorsal und kranial steigt – den Verlauf der außen liegenden Linea obliqua imitierend – beidseits die Linea mylohyoidea mandibulae auf.",
+    "**U:** M. mylohyoideus",
+    "**Knochen:** Mandibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "doccheck-mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "mylohyoideus-r"
+    ]
+   }
+  },
+  {
+   "id": "linea-mylohyoidea-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Linea mylohyoidea",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "links",
+   "knochen": [
+    "mandibula"
+   ],
+   "form": "linie",
+   "anker": [
+    [
+     0.03056,
+     1.52799,
+     0.03231
+    ]
+   ],
+   "radius": 0.02,
+   "kern": [
+    "**Beschreibung:** Nach dorsal und kranial steigt – den Verlauf der außen liegenden Linea obliqua imitierend – beidseits die Linea mylohyoidea mandibulae auf.",
+    "**U:** M. mylohyoideus",
+    "**Knochen:** Mandibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Die Markierung zeigt die Lage, nicht die genaue Ausdehnung.",
+   "quellen": [
+    "doccheck-mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "mylohyoideus-l"
+    ]
+   }
+  },
+  {
+   "id": "fossa-digastrica",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa digastrica",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "rechts",
+   "knochen": [
+    "mandibula"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.00632,
+     1.50038,
+     0.06879
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Unterhalb der Spinae liegt die kleine ovale Fossa digastrica mandibulae, die den Ursprung des Musculus digastricus darstellt.",
+    "**U:** M. digastricus",
+    "**Knochen:** Mandibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "digastricus-r"
+    ]
+   }
+  },
+  {
+   "id": "fossa-digastrica-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Fossa digastrica",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "links",
+   "knochen": [
+    "mandibula"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.00632,
+     1.50038,
+     0.06879
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Unterhalb der Spinae liegt die kleine ovale Fossa digastrica mandibulae, die den Ursprung des Musculus digastricus darstellt.",
+    "**U:** M. digastricus",
+    "**Knochen:** Mandibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "digastricus-l"
+    ]
+   }
+  },
+  {
+   "id": "spina-mentalis-inferior",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Spina mentalis inferior",
+   "deutsch": "",
+   "region": "Kopf",
+   "knochen": [
+    "mandibula"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.00162,
+     1.50298,
+     0.06951
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Ursprung des Musculus geniohyoideus ist die Spina mentalis inferior des Unterkieferknochens (Mandibula).",
+    "**U:** M. geniohyoideus",
+    "**Knochen:** Mandibula"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-geniohyoideus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "U": [
+     "geniohyoideus-r"
+    ]
+   }
+  },
+  {
+   "id": "corpus-ossis-hyoidei",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Corpus ossis hyoidei",
+   "deutsch": "Zungenbeinkörper",
+   "region": "Kopf",
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.00627,
+     1.49196,
+     0.0344
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Der Ansatz des Musculus sternohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich medial der Insertion des Musculus omohyoideus, dessen Verlauf er im kranialen Teil begleitet.",
+    "**A:** M. stylohyoideus, M. mylohyoideus, M. geniohyoideus, M. sternohyoideus, M. omohyoideus",
+    "**Knochen:** Os hyoideum"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-sternohyoideus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "A": [
+     "stylohyoideus-r",
+     "mylohyoideus-r",
+     "geniohyoideus-r",
+     "sternohyoideus-r",
+     "omohyoideus-r"
+    ]
+   }
+  },
+  {
+   "id": "cornu-majus-ossis-hyoidei",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Cornu majus",
+   "deutsch": "großes Zungenbeinhorn",
+   "region": "Kopf",
+   "seite": "rechts",
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     -0.02045,
+     1.50421,
+     0.01374
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Der Ansatz des Musculus thyrohyoideus liegt am unteren Rand der Basis des großen Zungenbeinhorns (Cornua majora des Os hyoideum), gleich lateral und distal der Insertion des Musculus omohyoideus, dessen Verlauf er begleitet.",
+    "**A:** M. stylohyoideus, M. thyrohyoideus",
+    "**Knochen:** Os hyoideum"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-thyrohyoideus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "A": [
+     "stylohyoideus-r",
+     "thyrohyoideus-r"
+    ]
+   }
+  },
+  {
+   "id": "cornu-majus-ossis-hyoidei-l",
+   "typ": "punkt",
+   "ebene": "knochen",
+   "latein": "Cornu majus",
+   "deutsch": "großes Zungenbeinhorn",
+   "region": "Kopf",
+   "seite": "links",
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "form": "punkt",
+   "anker": [
+    [
+     0.02045,
+     1.50421,
+     0.01374
+    ]
+   ],
+   "radius": 0.01,
+   "kern": [
+    "**Beschreibung:** Der Ansatz des Musculus thyrohyoideus liegt am unteren Rand der Basis des großen Zungenbeinhorns (Cornua majora des Os hyoideum), gleich lateral und distal der Insertion des Musculus omohyoideus, dessen Verlauf er begleitet.",
+    "**A:** M. stylohyoideus, M. thyrohyoideus",
+    "**Knochen:** Os hyoideum"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-thyrohyoideus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "abfrage": {
+    "A": [
+     "stylohyoideus-l",
+     "thyrohyoideus-l"
+    ]
+   }
+  },
+  {
    "id": "psoas-major-r",
    "typ": "muskel",
    "ebene": "muskeln",
@@ -27467,6 +28194,1202 @@
    ],
    "suchbegriffe": [],
    "im_skript": true
+  },
+  {
+   "id": "sternocleidomastoideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sternocleidomastoideus",
+   "deutsch": "Kopfnicker",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Ursprung des Caput laterale liegt an der Oberkante und Vorderfläche des medialen Drittels der Clavicula (Schlüsselbein). … Das Caput mediale entspringt an der Vorderfläche des Manubrium sterni des Brustbeins.",
+    "**A:** Der Ansatz des Musculus sternocleidomastoideus liegt zum größten Teil an der Lateralseite des Processus mastoideus des Os temporale. Über eine dünne Aponeurose inseriert er weiterhin an der lateralen Hälfte der Linea nuchae superior des Os occipitale.",
+    "**I:** Die motorische Innervation des Musculus sternocleidomastoideus erfolgt durch den Nervus accessorius und direkte Nervenäste aus dem Plexus cervicalis (Segmente: C1 bis C3/C4).",
+    "**Funktion:** Die einseitige Kontraktion des Musculus sternocleidomastoideus bewirkt eine seitliche Neigung des Kopfes in Richtung der Schulter (Lateralflexion) sowie eine leichte Beugung nach hinten. Gleichzeitig findet eine Rotation zur Gegenseite statt. … Bei beidseitiger Kontraktion führt der Muskel eine Dorsalextension des Kopfes aus."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-accessorius-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-sternocleidomastoideus"
+   ],
+   "knochen": [
+    "clavicula-r",
+    "manubrium-sterni",
+    "os-temporale-r",
+    "os-occipitale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "sternocleidomastoideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sternocleidomastoideus",
+   "deutsch": "Kopfnicker",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Ursprung des Caput laterale liegt an der Oberkante und Vorderfläche des medialen Drittels der Clavicula (Schlüsselbein). … Das Caput mediale entspringt an der Vorderfläche des Manubrium sterni des Brustbeins.",
+    "**A:** Der Ansatz des Musculus sternocleidomastoideus liegt zum größten Teil an der Lateralseite des Processus mastoideus des Os temporale. Über eine dünne Aponeurose inseriert er weiterhin an der lateralen Hälfte der Linea nuchae superior des Os occipitale.",
+    "**I:** Die motorische Innervation des Musculus sternocleidomastoideus erfolgt durch den Nervus accessorius und direkte Nervenäste aus dem Plexus cervicalis (Segmente: C1 bis C3/C4).",
+    "**Funktion:** Die einseitige Kontraktion des Musculus sternocleidomastoideus bewirkt eine seitliche Neigung des Kopfes in Richtung der Schulter (Lateralflexion) sowie eine leichte Beugung nach hinten. Gleichzeitig findet eine Rotation zur Gegenseite statt. … Bei beidseitiger Kontraktion führt der Muskel eine Dorsalextension des Kopfes aus."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-accessorius-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-sternocleidomastoideus"
+   ],
+   "knochen": [
+    "clavicula-l",
+    "manubrium-sterni",
+    "os-temporale-l",
+    "os-occipitale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "scalenus-anterior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. scalenus anterior",
+   "deutsch": "vorderer Treppenmuskel",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ursprünge des Musculus scalenus anterior sind die Tubercula anteriora der Processus transversi der Halswirbel 3-6.",
+    "**A:** Nach schrägem Verlauf nach kaudal setzt der Musculus scalenus anterior am Tuberculum musculi scaleni anterioris der 1. Rippe an.",
+    "**I:** Die Innervation des Musculus scalenus anterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C5-7.",
+    "**Funktion:** Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-scalenus-anterior"
+   ],
+   "knochen": [
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "costa-1-r"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "scalenus-anterior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. scalenus anterior",
+   "deutsch": "vorderer Treppenmuskel",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Ursprünge des Musculus scalenus anterior sind die Tubercula anteriora der Processus transversi der Halswirbel 3-6.",
+    "**A:** Nach schrägem Verlauf nach kaudal setzt der Musculus scalenus anterior am Tuberculum musculi scaleni anterioris der 1. Rippe an.",
+    "**I:** Die Innervation des Musculus scalenus anterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C5-7.",
+    "**Funktion:** Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-scalenus-anterior"
+   ],
+   "knochen": [
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "costa-1-l"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "scalenus-medius-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. scalenus medius",
+   "deutsch": "mittlerer Treppenmuskel",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ursprünge des Musculus scalenus medius sind die Querfortsätze der Halswirbel 2 oder 3 bis 7.",
+    "**A:** Ansatz des Musculus scalenus ist meistens die 1. Rippe, dorsal des Verlaufs der Arteria subclavia, gelegentlich auch die Außenfläche der 2. Rippe.",
+    "**I:** Die Innervation des Musculus scalenus medius erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C4-7.",
+    "**Funktion:** Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen)."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-scalenus-medius"
+   ],
+   "knochen": [
+    "vertebra-c2",
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "vertebra-c7",
+    "costa-1-r",
+    "costa-2-r"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "scalenus-medius-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. scalenus medius",
+   "deutsch": "mittlerer Treppenmuskel",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Ursprünge des Musculus scalenus medius sind die Querfortsätze der Halswirbel 2 oder 3 bis 7.",
+    "**A:** Ansatz des Musculus scalenus ist meistens die 1. Rippe, dorsal des Verlaufs der Arteria subclavia, gelegentlich auch die Außenfläche der 2. Rippe.",
+    "**I:** Die Innervation des Musculus scalenus medius erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C4-7.",
+    "**Funktion:** Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen)."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-scalenus-medius"
+   ],
+   "knochen": [
+    "vertebra-c2",
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "vertebra-c7",
+    "costa-1-l",
+    "costa-2-l"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "scalenus-posterior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. scalenus posterior",
+   "deutsch": "hinterer Treppenmuskel",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ursprung des Musculus scalenus posterior sind die Tubercula posteriora der Querfortsätze von Halswirbel 5 und 6.",
+    "**A:** Ansatz ist die Außenfläche der 2. Rippe, gelegentlich auch der 3. Rippe.",
+    "**I:** Die Innervation des Musculus scalenus posterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C7 und C8.",
+    "**Funktion:** Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-scalenus-posterior"
+   ],
+   "knochen": [
+    "vertebra-c5",
+    "vertebra-c6",
+    "costa-2-r"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "scalenus-posterior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. scalenus posterior",
+   "deutsch": "hinterer Treppenmuskel",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Ursprung des Musculus scalenus posterior sind die Tubercula posteriora der Querfortsätze von Halswirbel 5 und 6.",
+    "**A:** Ansatz ist die Außenfläche der 2. Rippe, gelegentlich auch der 3. Rippe.",
+    "**I:** Die Innervation des Musculus scalenus posterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C7 und C8.",
+    "**Funktion:** Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-scalenus-posterior"
+   ],
+   "knochen": [
+    "vertebra-c5",
+    "vertebra-c6",
+    "costa-2-l"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "platysma-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Platysma",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Ursprung des Platysmas liegt an der Faszie, welche die oberen Anteile des Musculus pectoralis major und des Musculus deltoideus bedeckt. Darüber hinaus entspringen zahlreiche Fasern aus der Haut von Brust, Hals und Schulter.",
+    "**A:** Der Ansatz des Platysmas liegt kaudal der Linea obliqua des Unterkiefers (Mandibula).",
+    "**I:** Das Platysma wird vom Ramus colli des Nervus facialis innerviert.",
+    "**Funktion:** Die Kontraktion des Platysmas führt zu einem Herabziehen des Unterkiefers, der Mundwinkel und der Unterlippe. Bei fixiertem Unterkiefer wird die Halshaut gespannt und verkürzt."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-platysma"
+   ],
+   "knochen": [
+    "mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "platysma-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Platysma",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Ursprung des Platysmas liegt an der Faszie, welche die oberen Anteile des Musculus pectoralis major und des Musculus deltoideus bedeckt. Darüber hinaus entspringen zahlreiche Fasern aus der Haut von Brust, Hals und Schulter.",
+    "**A:** Der Ansatz des Platysmas liegt kaudal der Linea obliqua des Unterkiefers (Mandibula).",
+    "**I:** Das Platysma wird vom Ramus colli des Nervus facialis innerviert.",
+    "**Funktion:** Die Kontraktion des Platysmas führt zu einem Herabziehen des Unterkiefers, der Mundwinkel und der Unterlippe. Bei fixiertem Unterkiefer wird die Halshaut gespannt und verkürzt."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-platysma"
+   ],
+   "knochen": [
+    "mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "digastricus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. digastricus",
+   "deutsch": "zweibäuchiger Muskel",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Ursprung des kleineren Venter anterior ist die Fossa digastrica des Unterkieferknochens (Mandibula) in der Nähe der Symphyse. … Der Ursprung des größeren Venter posterior ist die Incisura mastoidea des Schläfenbeins (Os temporale).",
+    "**A:** Der gemeinsame Ansatz beider Muskelbäuche ist die angerundete Zwischensehne des Muskels, die den Musculus stylohyoideus perforiert. Sie ist durch ein ringförmiges Band am Zungenbein fixiert.",
+    "**I:** Die Innervation des Venter anterior erfolgt durch den Nervus mylohyoideus aus dem dritten Trigeminusast (Nervus V3), die Innervation des Venter posterior erfolgt durch den Ramus digastricus des Nervus facialis.",
+    "**Funktion:** Der Musculus digastricus ist am Schluckvorgang beteiligt, indem er das Zungenbein hebt bzw. fixiert. Ferner wirkt er bei der Kieferöffnung mit."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-digastricus"
+   ],
+   "knochen": [
+    "mandibula",
+    "os-temporale-r",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "digastricus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. digastricus",
+   "deutsch": "zweibäuchiger Muskel",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Ursprung des kleineren Venter anterior ist die Fossa digastrica des Unterkieferknochens (Mandibula) in der Nähe der Symphyse. … Der Ursprung des größeren Venter posterior ist die Incisura mastoidea des Schläfenbeins (Os temporale).",
+    "**A:** Der gemeinsame Ansatz beider Muskelbäuche ist die angerundete Zwischensehne des Muskels, die den Musculus stylohyoideus perforiert. Sie ist durch ein ringförmiges Band am Zungenbein fixiert.",
+    "**I:** Die Innervation des Venter anterior erfolgt durch den Nervus mylohyoideus aus dem dritten Trigeminusast (Nervus V3), die Innervation des Venter posterior erfolgt durch den Ramus digastricus des Nervus facialis.",
+    "**Funktion:** Der Musculus digastricus ist am Schluckvorgang beteiligt, indem er das Zungenbein hebt bzw. fixiert. Ferner wirkt er bei der Kieferöffnung mit."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-digastricus"
+   ],
+   "knochen": [
+    "mandibula",
+    "os-temporale-l",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "stylohyoideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. stylohyoideus",
+   "deutsch": "Griffelzungenbeinmuskel",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Processus styloideus (Griffelfortsatz) des Os temporale",
+    "**A:** am Körper und großen Horn (Cornu majus) des Os hyoideum (Zungenbein)",
+    "**I:** Die Innervation des Musculus stylohyoideus erfolgt durch den Nervus facialis, der einen Ramus stylohyoideus zum Muskel entsendet.",
+    "**Funktion:** Der Musculus stylohyoideus zieht das Os hyoideum nach dorsal-kranial. … Ferner wirkt der Muskel bei der Kieferöffnung mit."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-stylohyoideus"
+   ],
+   "knochen": [
+    "os-temporale-r",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "stylohyoideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. stylohyoideus",
+   "deutsch": "Griffelzungenbeinmuskel",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Processus styloideus (Griffelfortsatz) des Os temporale",
+    "**A:** am Körper und großen Horn (Cornu majus) des Os hyoideum (Zungenbein)",
+    "**I:** Die Innervation des Musculus stylohyoideus erfolgt durch den Nervus facialis, der einen Ramus stylohyoideus zum Muskel entsendet.",
+    "**Funktion:** Der Musculus stylohyoideus zieht das Os hyoideum nach dorsal-kranial. … Ferner wirkt der Muskel bei der Kieferöffnung mit."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-stylohyoideus"
+   ],
+   "knochen": [
+    "os-temporale-l",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "mylohyoideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. mylohyoideus",
+   "deutsch": "Kieferzungenbeinmuskel",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ursprung des Musculus mylohyoideus ist die Linea mylohyoidea, die an der Innenseite des Unterkieferknochens (Mandibula) zu finden ist.",
+    "**A:** Der Musculus mylohyoideus setzt mit seinen hinteren Fasern am Zungenbeinkörper an.",
+    "**I:** Die Innervation erfolgt durch den Nervus mylohyoideus, einen Ast aus dem Nervus alveolaris inferior des Nervus mandibularis.",
+    "**Funktion:** Der Musculus mylohyoideus ist am Schluckvorgang beteiligt, indem er das Zungenbein nach vorne zieht. Ferner wirkt er bei der Kieferöffnung sowie bei der Mahlbewegung mit."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-mylohyoideus"
+   ],
+   "knochen": [
+    "mandibula",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "mylohyoideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. mylohyoideus",
+   "deutsch": "Kieferzungenbeinmuskel",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Ursprung des Musculus mylohyoideus ist die Linea mylohyoidea, die an der Innenseite des Unterkieferknochens (Mandibula) zu finden ist.",
+    "**A:** Der Musculus mylohyoideus setzt mit seinen hinteren Fasern am Zungenbeinkörper an.",
+    "**I:** Die Innervation erfolgt durch den Nervus mylohyoideus, einen Ast aus dem Nervus alveolaris inferior des Nervus mandibularis.",
+    "**Funktion:** Der Musculus mylohyoideus ist am Schluckvorgang beteiligt, indem er das Zungenbein nach vorne zieht. Ferner wirkt er bei der Kieferöffnung sowie bei der Mahlbewegung mit."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-mylohyoideus"
+   ],
+   "knochen": [
+    "mandibula",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "geniohyoideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. geniohyoideus",
+   "deutsch": "Kinnzungenbeinmuskel",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Ursprung des Musculus geniohyoideus ist die Spina mentalis inferior des Unterkieferknochens (Mandibula).",
+    "**A:** und setzt am Zungenbeinkörper (Os hyoideum) an.",
+    "**I:** Die Innervation erfolgt durch die Radix superior der Ansa cervicalis profunda (Segmente C1 und C2).",
+    "**Funktion:** Der Musculus geniohyoideus ist am Schluckvorgang beteiligt, indem er das Zungenbein fixiert bzw. nach vorne und oben zieht. Dadurch wird der Nahrungsbrei vom Mundraum in den Pharynx befördert. Ferner wirkt der Musculus geniohyoideus bei der Kieferöffnung mit."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-geniohyoideus"
+   ],
+   "knochen": [
+    "mandibula",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "geniohyoideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. geniohyoideus",
+   "deutsch": "Kinnzungenbeinmuskel",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Ursprung des Musculus geniohyoideus ist die Spina mentalis inferior des Unterkieferknochens (Mandibula).",
+    "**A:** und setzt am Zungenbeinkörper (Os hyoideum) an.",
+    "**I:** Die Innervation erfolgt durch die Radix superior der Ansa cervicalis profunda (Segmente C1 und C2).",
+    "**Funktion:** Der Musculus geniohyoideus ist am Schluckvorgang beteiligt, indem er das Zungenbein fixiert bzw. nach vorne und oben zieht. Dadurch wird der Nahrungsbrei vom Mundraum in den Pharynx befördert. Ferner wirkt der Musculus geniohyoideus bei der Kieferöffnung mit."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-geniohyoideus"
+   ],
+   "knochen": [
+    "mandibula",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "sternohyoideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sternohyoideus",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Ursprung des Musculus sternohyoideus liegt am Manubrium sterni des Brustbeins (Sternum) und am medialen Ende des Schlüsselbeins (Clavicula) sowie am Sternoclaviculargelenk.",
+    "**A:** Der Ansatz des Musculus sternohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich medial der Insertion des Musculus omohyoideus, dessen Verlauf er im kranialen Teil begleitet.",
+    "**I:** Die Innervation des Musculus sternohyoideus erfolgt wie bei den anderen infrahyalen Muskeln durch Nervenfasern aus der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird.",
+    "**Funktion:** Der Musculus sternohyoideus zieht das Zungenbein nach unten und stellt es bei Aktionen der suprahyoidalen Muskulatur fest."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-sternohyoideus"
+   ],
+   "knochen": [
+    "manubrium-sterni",
+    "clavicula-r",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "sternohyoideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sternohyoideus",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Ursprung des Musculus sternohyoideus liegt am Manubrium sterni des Brustbeins (Sternum) und am medialen Ende des Schlüsselbeins (Clavicula) sowie am Sternoclaviculargelenk.",
+    "**A:** Der Ansatz des Musculus sternohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich medial der Insertion des Musculus omohyoideus, dessen Verlauf er im kranialen Teil begleitet.",
+    "**I:** Die Innervation des Musculus sternohyoideus erfolgt wie bei den anderen infrahyalen Muskeln durch Nervenfasern aus der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird.",
+    "**Funktion:** Der Musculus sternohyoideus zieht das Zungenbein nach unten und stellt es bei Aktionen der suprahyoidalen Muskulatur fest."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-sternohyoideus"
+   ],
+   "knochen": [
+    "manubrium-sterni",
+    "clavicula-l",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "omohyoideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. omohyoideus",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Ursprung des Musculus omohyoideus liegt am Oberrand (Margo superior) der Scapula, unmittelbar medial der Incisura scapulae.",
+    "**A:** Der Ansatz des Musculus omohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich lateral der Insertion des Musculus sternohyoideus.",
+    "**I:** Die Innervation des Musculus omohyoideus erfolgt durch die Ansa cervicalis profunda aus dem Plexus cervicalis (Segmente: C1-C3)",
+    "**Funktion:** Der Musculus omohyoideus zieht das Zungenbein nach unten und hinten und unterstützt den Schluckakt."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-omohyoideus"
+   ],
+   "knochen": [
+    "scapula-r",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "omohyoideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. omohyoideus",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Ursprung des Musculus omohyoideus liegt am Oberrand (Margo superior) der Scapula, unmittelbar medial der Incisura scapulae.",
+    "**A:** Der Ansatz des Musculus omohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich lateral der Insertion des Musculus sternohyoideus.",
+    "**I:** Die Innervation des Musculus omohyoideus erfolgt durch die Ansa cervicalis profunda aus dem Plexus cervicalis (Segmente: C1-C3)",
+    "**Funktion:** Der Musculus omohyoideus zieht das Zungenbein nach unten und hinten und unterstützt den Schluckakt."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-omohyoideus"
+   ],
+   "knochen": [
+    "scapula-l",
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "sternothyroideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sternothyroideus",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Ursprung des Musculus sternothyroideus liegt an der dorsalen Seite des Manubrium sterni des Brustbeins (Sternum) und am Rippenknorpel der ersten Rippe.",
+    "**A:** Der Ansatz des Musculus sternothyroideus liegt an der Linea obliqua des Schildknorpels (Cartilago thyroidea).",
+    "**I:** Die Innervation des Musculus sternothyroideus erfolgt wie bei den anderen infrahyalen Muskeln durch Nervenfasern aus der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird.",
+    "**Funktion:** Der Musculus sternothyroideus zieht den Schildknorpel und damit den Kehlkopf nach kaudal."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-sternothyroideus"
+   ],
+   "knochen": [
+    "manubrium-sterni",
+    "costa-1-r"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "sternothyroideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sternothyroideus",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Ursprung des Musculus sternothyroideus liegt an der dorsalen Seite des Manubrium sterni des Brustbeins (Sternum) und am Rippenknorpel der ersten Rippe.",
+    "**A:** Der Ansatz des Musculus sternothyroideus liegt an der Linea obliqua des Schildknorpels (Cartilago thyroidea).",
+    "**I:** Die Innervation des Musculus sternothyroideus erfolgt wie bei den anderen infrahyalen Muskeln durch Nervenfasern aus der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird.",
+    "**Funktion:** Der Musculus sternothyroideus zieht den Schildknorpel und damit den Kehlkopf nach kaudal."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-sternothyroideus"
+   ],
+   "knochen": [
+    "manubrium-sterni",
+    "costa-1-l"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "thyrohyoideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. thyrohyoideus",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Ursprung des Musculus thyrohyoideus liegt an der Linea obliqua des Schildknorpels (Cartilago thyroidea).",
+    "**A:** Der Ansatz des Musculus thyrohyoideus liegt am unteren Rand der Basis des großen Zungenbeinhorns (Cornua majora des Os hyoideum), gleich lateral und distal der Insertion des Musculus omohyoideus, dessen Verlauf er begleitet.",
+    "**I:** Die Innervation des Musculus thyrohyoideus erfolgt über den Ramus thyrohyoideus aus der Radix superior der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird.",
+    "**Funktion:** Der Musculus thyrohyoideus verkürzt den Abstand zwischen Zungenbein und Schildknorpel und sorgt dadurch für einen Verschluss des Kehlkopfes."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-thyrohyoideus"
+   ],
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "thyrohyoideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. thyrohyoideus",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Ursprung des Musculus thyrohyoideus liegt an der Linea obliqua des Schildknorpels (Cartilago thyroidea).",
+    "**A:** Der Ansatz des Musculus thyrohyoideus liegt am unteren Rand der Basis des großen Zungenbeinhorns (Cornua majora des Os hyoideum), gleich lateral und distal der Insertion des Musculus omohyoideus, dessen Verlauf er begleitet.",
+    "**I:** Die Innervation des Musculus thyrohyoideus erfolgt über den Ramus thyrohyoideus aus der Radix superior der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird.",
+    "**Funktion:** Der Musculus thyrohyoideus verkürzt den Abstand zwischen Zungenbein und Schildknorpel und sorgt dadurch für einen Verschluss des Kehlkopfes."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-thyrohyoideus"
+   ],
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "longus-colli-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longus colli",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels.",
+    "**A:** Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). … Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels.",
+    "**I:** Die Innervation des Musculus longus colli erfolgt durch die Rami ventrales der Spinalnerven C2-C7 (C1-C8) bzw. über die prävertebralen Äste des Plexus cervicalis.",
+    "**Funktion:** Der Musculus longus colli bewirkt eine Flexion (Beugung) von Kopf und Hals nach vorne. Bei einseitiger Kontraktion erzeugt er eine Rotation zur gleichen Seite (Pars superior) bzw. zur Gegenseite (Pars inferior)."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-longus-colli"
+   ],
+   "knochen": [
+    "vertebra-c1",
+    "vertebra-c2",
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "vertebra-c7",
+    "vertebra-th1",
+    "vertebra-th2",
+    "vertebra-th3"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "longus-colli-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longus colli",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels.",
+    "**A:** Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). … Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels.",
+    "**I:** Die Innervation des Musculus longus colli erfolgt durch die Rami ventrales der Spinalnerven C2-C7 (C1-C8) bzw. über die prävertebralen Äste des Plexus cervicalis.",
+    "**Funktion:** Der Musculus longus colli bewirkt eine Flexion (Beugung) von Kopf und Hals nach vorne. Bei einseitiger Kontraktion erzeugt er eine Rotation zur gleichen Seite (Pars superior) bzw. zur Gegenseite (Pars inferior)."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-longus-colli"
+   ],
+   "knochen": [
+    "vertebra-c1",
+    "vertebra-c2",
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "vertebra-c7",
+    "vertebra-th1",
+    "vertebra-th2",
+    "vertebra-th3"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "longus-capitis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longus capitis",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Musculus longus capitis entspringt an den anterioren Tuberkeln der Processus transversi des 3.-6. Halswirbels und zieht dann schräg nach kraniomedial.",
+    "**A:** Der Muskel setzt lateral des Tuberculum pharyngeum am Hinterhauptbein (Os occipitale) an.",
+    "**I:** Die Innervation des Musculus longus capitis erfolgt durch die Rami ventrales der Spinalnerven C1-C3 über die prävertebralen Äste des Plexus cervicalis.",
+    "**Funktion:** Der Musculus longus capitis bewirkt eine Flexion (Beugung) des Kopfes nach vorne und wirkt als Antagonist der Nackenmuskulatur. Bei einseitiger Kontraktion löst er eine Rotation des Kopfes aus."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-longus-capitis"
+   ],
+   "knochen": [
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "os-occipitale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "longus-capitis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. longus capitis",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Musculus longus capitis entspringt an den anterioren Tuberkeln der Processus transversi des 3.-6. Halswirbels und zieht dann schräg nach kraniomedial.",
+    "**A:** Der Muskel setzt lateral des Tuberculum pharyngeum am Hinterhauptbein (Os occipitale) an.",
+    "**I:** Die Innervation des Musculus longus capitis erfolgt durch die Rami ventrales der Spinalnerven C1-C3 über die prävertebralen Äste des Plexus cervicalis.",
+    "**Funktion:** Der Musculus longus capitis bewirkt eine Flexion (Beugung) des Kopfes nach vorne und wirkt als Antagonist der Nackenmuskulatur. Bei einseitiger Kontraktion löst er eine Rotation des Kopfes aus."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-longus-capitis"
+   ],
+   "knochen": [
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "os-occipitale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "splenius-capitis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. splenius capitis",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Im kopfnahen Bereich entspringt der Musculus splenius capitis von den Processus spinosi des 3. - 7. Halswirbels sowie des 1. - 3. Brustwirbels und vom Ligamentum nuchae.",
+    "**A:** Er setzt am Processus mastoideus des Os temporale sowie an den lateralen Anteilen der Linea nuchae superior an.",
+    "**I:** Die Innervation des Musculus splenius erfolgt durch laterale Äste der Rami posteriores aus den segmentalen Spinalnerven, darunter der Nervus occipitalis major. … An der Innervation sind Spinalnerven der Rückenmarkssegmente C2 bis Th3, nach manchen Autoren auch C1 bis Th6 beteiligt.",
+    "**Funktion:** Bei einseitiger Kontraktion führt der Musculus splenius zu einer ipsilateralen Seitneigung (Lateralflexion) und Rotation des Kopfes und der Halswirbelsäule. … Bei beidseitiger Kontraktion erfolgt eine Reklination des Kopfes bzw. eine Streckung (Dorsalextension) der Halswirbelsäule."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-splenius-capitis"
+   ],
+   "knochen": [
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "vertebra-c7",
+    "vertebra-th1",
+    "vertebra-th2",
+    "vertebra-th3",
+    "os-temporale-r",
+    "os-occipitale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "splenius-capitis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. splenius capitis",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Im kopfnahen Bereich entspringt der Musculus splenius capitis von den Processus spinosi des 3. - 7. Halswirbels sowie des 1. - 3. Brustwirbels und vom Ligamentum nuchae.",
+    "**A:** Er setzt am Processus mastoideus des Os temporale sowie an den lateralen Anteilen der Linea nuchae superior an.",
+    "**I:** Die Innervation des Musculus splenius erfolgt durch laterale Äste der Rami posteriores aus den segmentalen Spinalnerven, darunter der Nervus occipitalis major. … An der Innervation sind Spinalnerven der Rückenmarkssegmente C2 bis Th3, nach manchen Autoren auch C1 bis Th6 beteiligt.",
+    "**Funktion:** Bei einseitiger Kontraktion führt der Musculus splenius zu einer ipsilateralen Seitneigung (Lateralflexion) und Rotation des Kopfes und der Halswirbelsäule. … Bei beidseitiger Kontraktion erfolgt eine Reklination des Kopfes bzw. eine Streckung (Dorsalextension) der Halswirbelsäule."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-splenius-capitis"
+   ],
+   "knochen": [
+    "vertebra-c3",
+    "vertebra-c4",
+    "vertebra-c5",
+    "vertebra-c6",
+    "vertebra-c7",
+    "vertebra-th1",
+    "vertebra-th2",
+    "vertebra-th3",
+    "os-temporale-l",
+    "os-occipitale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "splenius-cervicis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. splenius cervicis",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Processus spinosus des 3. bis 5., nach manchen Autoren auch des 6. Brustwirbels",
+    "**A:** Tubercula posteriora der Querfortsätze (Processus transversus) des 1. - 3. Halswirbels",
+    "**I:** Die Innervation des Musculus splenius erfolgt durch laterale Äste der Rami posteriores aus den segmentalen Spinalnerven, darunter der Nervus occipitalis major. … An der Innervation sind Spinalnerven der Rückenmarkssegmente C2 bis Th3, nach manchen Autoren auch C1 bis Th6 beteiligt.",
+    "**Funktion:** Bei einseitiger Kontraktion führt der Musculus splenius zu einer ipsilateralen Seitneigung (Lateralflexion) und Rotation des Kopfes und der Halswirbelsäule. … Bei beidseitiger Kontraktion erfolgt eine Reklination des Kopfes bzw. eine Streckung (Dorsalextension) der Halswirbelsäule."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-splenius-cervicis"
+   ],
+   "knochen": [
+    "vertebra-c1",
+    "vertebra-c2",
+    "vertebra-c3",
+    "vertebra-th3",
+    "vertebra-th4",
+    "vertebra-th5"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "splenius-cervicis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. splenius cervicis",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**U:** Processus spinosus des 3. bis 5., nach manchen Autoren auch des 6. Brustwirbels",
+    "**A:** Tubercula posteriora der Querfortsätze (Processus transversus) des 1. - 3. Halswirbels",
+    "**I:** Die Innervation des Musculus splenius erfolgt durch laterale Äste der Rami posteriores aus den segmentalen Spinalnerven, darunter der Nervus occipitalis major. … An der Innervation sind Spinalnerven der Rückenmarkssegmente C2 bis Th3, nach manchen Autoren auch C1 bis Th6 beteiligt.",
+    "**Funktion:** Bei einseitiger Kontraktion führt der Musculus splenius zu einer ipsilateralen Seitneigung (Lateralflexion) und Rotation des Kopfes und der Halswirbelsäule. … Bei beidseitiger Kontraktion erfolgt eine Reklination des Kopfes bzw. eine Streckung (Dorsalextension) der Halswirbelsäule."
+   ],
+   "mehr": [
+    "**Gruppe:** Hals"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-splenius-cervicis"
+   ],
+   "knochen": [
+    "vertebra-c1",
+    "vertebra-c2",
+    "vertebra-c3",
+    "vertebra-th3",
+    "vertebra-th4",
+    "vertebra-th5"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "masseter-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. masseter",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der oberflächliche Anteil des Musculus masseter entspringt mit einer dicken, sehnigen Aponeurose von den vorderen zwei Dritteln des Jochbogens … Der tiefe Anteil entspringt am Unterrand des hinteren Drittels des Jochbogens",
+    "**A:** zur Tuberositas masseterica, seinem Ansatz am Angulus mandibulae … senkrecht nach kaudal zum Ramus mandibulae",
+    "**I:** Die Innervation des Musculus masseter erfolgt durch den Nervus massetericus, welcher aus dem Nervus mandibularis, dem 3. Ast des Nervus trigeminus, hervorgeht.",
+    "**Funktion:** Der Musculus masseter ist für das Schließen des Kiefers (Adduktion) verantwortlich. … Der Musculus masseter ist der mächtigste Kaumuskel und erbringt etwa die Hälfte der Kauleistung."
+   ],
+   "mehr": [
+    "**Gruppe:** Kopf"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-masseter"
+   ],
+   "knochen": [
+    "os-zygomaticum-r",
+    "mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "masseter-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. masseter",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**U:** Der oberflächliche Anteil des Musculus masseter entspringt mit einer dicken, sehnigen Aponeurose von den vorderen zwei Dritteln des Jochbogens … Der tiefe Anteil entspringt am Unterrand des hinteren Drittels des Jochbogens",
+    "**A:** zur Tuberositas masseterica, seinem Ansatz am Angulus mandibulae … senkrecht nach kaudal zum Ramus mandibulae",
+    "**I:** Die Innervation des Musculus masseter erfolgt durch den Nervus massetericus, welcher aus dem Nervus mandibularis, dem 3. Ast des Nervus trigeminus, hervorgeht.",
+    "**Funktion:** Der Musculus masseter ist für das Schließen des Kiefers (Adduktion) verantwortlich. … Der Musculus masseter ist der mächtigste Kaumuskel und erbringt etwa die Hälfte der Kauleistung."
+   ],
+   "mehr": [
+    "**Gruppe:** Kopf"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-masseter"
+   ],
+   "knochen": [
+    "os-zygomaticum-l",
+    "mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "temporalis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. temporalis",
+   "deutsch": "Schläfenmuskel",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Der Musculus temporalis entspringt großflächig von der Außenseite der Facies temporalis der Schläfenbeinschuppe zwischen Linea temporalis inferior und Crista infratemporalis.",
+    "**A:** Die weitläufigen Muskelfasern des Musculus temporalis bündeln sich im Verlauf zu einer kräftigen Sehne, die am Processus coronoideus und der Crista temporalis der Mandibula ansetzt.",
+    "**I:** Die Innervation des Musculus temporalis erfolgt durch die Nervi temporales profundi, welche aus dem Nervus mandibularis (V3) hervorgehen.",
+    "**Funktion:** Der Musculus temporalis ist zusammen mit dem Musculus masseter und dem Musculus pterygoideus medialis für das Schließen des Kiefers verantwortlich (Adduktion). … Der Musculus temporalis ist dabei einzeln betrachtet der stärkste Schließmuskel des Kiefers."
+   ],
+   "mehr": [
+    "**Gruppe:** Kopf"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-temporalis"
+   ],
+   "knochen": [
+    "os-temporale-r",
+    "os-frontale",
+    "os-parietale-r",
+    "os-zygomaticum-r",
+    "os-sphenoidale",
+    "mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "temporalis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. temporalis",
+   "deutsch": "Schläfenmuskel",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**U:** Der Musculus temporalis entspringt großflächig von der Außenseite der Facies temporalis der Schläfenbeinschuppe zwischen Linea temporalis inferior und Crista infratemporalis.",
+    "**A:** Die weitläufigen Muskelfasern des Musculus temporalis bündeln sich im Verlauf zu einer kräftigen Sehne, die am Processus coronoideus und der Crista temporalis der Mandibula ansetzt.",
+    "**I:** Die Innervation des Musculus temporalis erfolgt durch die Nervi temporales profundi, welche aus dem Nervus mandibularis (V3) hervorgehen.",
+    "**Funktion:** Der Musculus temporalis ist zusammen mit dem Musculus masseter und dem Musculus pterygoideus medialis für das Schließen des Kiefers verantwortlich (Adduktion). … Der Musculus temporalis ist dabei einzeln betrachtet der stärkste Schließmuskel des Kiefers."
+   ],
+   "mehr": [
+    "**Gruppe:** Kopf"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-temporalis"
+   ],
+   "knochen": [
+    "os-temporale-l",
+    "os-frontale",
+    "os-parietale-l",
+    "os-zygomaticum-l",
+    "os-sphenoidale",
+    "mandibula"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
   },
   {
    "id": "ligg-sacroiliaca-anteriora-r",

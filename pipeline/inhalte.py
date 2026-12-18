@@ -62,6 +62,9 @@ class Knochen:
     im_skript: bool = False
     quelle: str = ""  # nur außerhalb des Skripts: Quelle von Name und Beschreibung (Schlüssel in [quellen])
     beschreibung: str = ""  # Kurzbeschreibung der Karte, nur mit quelle
+    # true: Z-Anatomys linkes Objekt ist kein genaues Spiegelbild des rechten (Os parietale: bis 4 mm Unterschied);
+    # der linke Zwilling entsteht dann aus dem gespiegelten rechten Objekt, damit das Modell spiegelgleich bleibt.
+    links_gespiegelt: bool = False
     aliase: list[str] = field(default_factory=list)
     seite: str = ""  # erzeugt (pipeline/zwillinge.py): „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
@@ -387,8 +390,12 @@ def _pruefe_anker(e: Teil | Punkt, eigene_knochen: list[str], melde: Callable[[s
             if set(a) != {"spiegel"} or not e.zwilling_von or a["spiegel"] != e.zwilling_von:
                 melde(f"{e.id}: Spiegel-Anker gibt es nur am linken Zwilling, auf sein Original: {a}")
         elif "merkmal" in a:
-            if set(a) != {"merkmal"} or not isinstance(a["merkmal"], str) or not a["merkmal"].strip():
+            # gespiegelt = true: Z-Anatomy beschriftet das Merkmal auf der linken Seite eines einzelnen (unpaarigen)
+            # Knochens; das Original steht rechts, also wird die Lage an x = 0 gespiegelt.
+            if (set(a) - {"gespiegelt"}) != {"merkmal"} or not isinstance(a["merkmal"], str) or not a["merkmal"].strip():
                 melde(f"{e.id}: Merkmal-Anker braucht genau einen Merkmalnamen: {a}")
+            elif "gespiegelt" in a and a["gespiegelt"] is not True:
+                melde(f"{e.id}: gespiegelt darf nur true sein: {a}")
         elif a.get("regel") == "extrem":
             rest = set(a) - {"regel", "knochen", "richtung", "box", "nahe", "nahe_mm"}
             if rest:
@@ -671,7 +678,7 @@ def baue_strukturen(
         })
 
     for p in punkte:
-        kern = [f"**Beschreibung:** {p.beschreibung}"] if p.quelle else _bezugszeilen(p, zf)
+        kern = [f"**Beschreibung:** {p.beschreibung}", *_bezugszeilen(p, zf)] if p.quelle else _bezugszeilen(p, zf)
         if p.tastbar:
             kern.append("**Tastbar:** ja")
         kern.append("**Knochen:** " + ", ".join(knochen[i].latein for i in p.knochen))

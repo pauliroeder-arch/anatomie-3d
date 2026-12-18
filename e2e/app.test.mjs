@@ -1304,6 +1304,9 @@ test("Muskeln: im Fokus wählt ein Tipp auf einen anderen, durchsichtigen Muskel
   const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" } });
   await bereit(seite);
   await muskelnAn(seite);
+  // Mit Kopf (P5) rahmt die Startansicht den Körper kleiner: Das Schienbein liegt nun unter der geöffneten Durchsicht-Leiste,
+  // die den Tipp abfängt. Leiste zu, dann zählt der Tipp aufs Modell.
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   // Ohne Auswahl liegt hier der M. tibialis anterior vorn.
   const schienbein = await position(seite, "tibialis-anterior-r");
   assert.equal(await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, schienbein), "tibialis-anterior-r");
