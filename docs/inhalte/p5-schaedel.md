@@ -119,3 +119,10 @@ Innervation dieser Muskeln selbst (`app/js/quiz.js`: automatisch nur, wenn die L
 
 Vorhanden sind nur Brust- und Bauchorgane (Cor … Glandula vesiculosa; Trachea und Oesophagus beginnen am Hals). Es fehlen u. a.
 Larynx, Glandula thyroidea, Pharynx, Glandulae salivariae (Parotis, Submandibularis), Zunge, Gehirn, Augen, Ohr. Z-Anatomy hat Objekte dafür.
+
+## Messungen
+
+- **Bildzeit** (`scripts/messung-bildzeit.mjs`, Muskeln + Organe an, CPU 4× gedrosselt, Software-Rendering, stark streuend): vorher mittel 324 ms / Median 433 ms, nachher 317 / 383 ms. Kein messbarer Unterschied.
+- **GLB:** knochen.glb 2 609 424 → 2 957 140 Bytes (+23 Knochen, rund +55 000 Dreiecke), muskeln.glb 1 669 844 → 1 812 568 Bytes. Übrige Modelle byte-gleich nachgebaut.
+- **Startansicht:** die Kamera rahmt die Modellbox; sie wächst mit dem Kopf, eine Anpassung war nicht nötig. Prüfbilder: `docs/pruefung/p5-schaedel/`.
+- **Offen:** `scripts/modell-assets.json` (sha256 und Adresse von knochen.glb und muskeln.glb) nach dem Neuhochladen; bis dahin schlagen die Einzeldatei-Tests absichtlich fehl.
