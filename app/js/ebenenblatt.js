@@ -44,6 +44,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
 
   function oeffne(name, von = null, { folge = false } = {}) {
     if (!(name in namen)) return;
+    an.karteZu?.(); // nie zwei Blätter übereinander
     folgt = folge;
     durchsichtKnopf.setAttribute("aria-expanded", String(folge));
     offen = name;
@@ -153,10 +154,24 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     },
     true,
   );
+  // Ein Tipp (kein Drehen oder Ziehen) außerhalb schließt das Blatt; der Tipp wählt dabei wie gewohnt.
+  let druck = null;
   dokument.addEventListener("pointerdown", (e) => {
-    // Über „Durchsicht“ geöffnet bleibt es stehen (man stellt ein und tippt dabei aufs Modell), wie das frühere Feld.
-    if (offen && !folgt && !blatt.contains(e.target) && !leiste.contains(e.target)) schliesse({ fokus: false });
+    druck = { x: e.clientX, y: e.clientY, id: e.pointerId };
   });
+  dokument.addEventListener("pointerup", (e) => {
+    const von = druck;
+    druck = null;
+    if (!offen || !von || von.id !== e.pointerId || Math.hypot(e.clientX - von.x, e.clientY - von.y) > WEG_PX) return;
+    if (!blatt.contains(e.target) && !leiste.contains(e.target)) schliesse({ fokus: false });
+  });
+  // Geht eine Karte auf, schließt das Blatt: nie zwei Blätter übereinander.
+  const karte = dokument.getElementById("karte");
+  if (karte) {
+    new fenster.MutationObserver(() => {
+      if (!karte.hidden) schliesse({ fokus: false });
+    }).observe(karte, { attributes: true, attributeFilter: ["hidden"] });
+  }
   // Kurzes Tippen auf „Durchsicht“: dasselbe Blatt für die oberste eingeschaltete Ebene; noch einmal tippen schließt es.
   durchsichtKnopf.addEventListener("click", () => {
     if (offen && folgt) schliesse({ fokus: false });

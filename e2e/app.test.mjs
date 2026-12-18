@@ -1022,6 +1022,9 @@ test("Ebenen: Knochen ausblenden und durchsichtig machen", { timeout: 90_000 }, 
   await knochen.check();
   assert.ok((await bildAuswerten(seite)).anteil > 0.02);
 
+  // Der Tipp aufs Modell hat das Blatt geschlossen: wieder öffnen
+  assert.equal(await seite.locator("#ebenen-blatt").isVisible(), false);
+  await knopf.click();
   await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
   assert.equal(await seite.locator("#blatt-wert").innerText(), "50 %");
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("femur-r").material.opacity), 0.5);
@@ -1186,6 +1189,7 @@ test("Isoliert: Alles zeigen, Esc und Ebenen", { timeout: 90_000 }, async (t) =>
   await schalter.check();
   assert.deepEqual(await sichtbareNetze(seite), ["femur-r"]);
   await seite.getByRole("button", { name: "Durchsicht" }).click();
+  await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false })); // das Blatt hat die Karte geschlossen
   // Esc schließt erst die Vorschläge, dann die Karte, dann die Isolierung.
   const feld = seite.locator("#suche");
   await feld.fill("tib");
@@ -1504,7 +1508,7 @@ const knochenSchalter = (seite) => seite.getByRole("switch", { name: "Knochen" }
 const baenderSchalter = (seite) => seite.getByRole("switch", { name: "Bänder" });
 /** Ebenen über ihre Schalter einschalten (ein Öffnen des Felds) und warten, bis ihre Netze da sind. */
 async function ebenenAn(seite, ...namen) {
-  await seite.getByRole("button", { name: "Durchsicht" }).click();
+  // Die Schalter im Dock sind immer zu bedienen; das Blatt (Durchsicht) bleibt zu und liegt nicht über dem Modell.
   for (const name of namen) await seite.getByRole("switch", { name }).check();
   if (namen.includes("Bänder")) {
     await geladen(seite, "lig-patellae-r");
@@ -1626,6 +1630,7 @@ test("Knorpel zeichnet vor dem Knochen, Durchsicht der Bänder wirkt auf ihn", {
   });
   assert.equal(material.an, true);
   assert.ok(material.faktor < 0, `polygonOffsetFactor ${material.faktor}`);
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
   await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
   const deckend = (id) => seite.evaluate((id) => window.__atlas.viewer.objekte.get(id).material.opacity, id);
   assert.ok((await deckend("knorpel-os-coxae-femur-r")) < 1, "Knorpel bleibt deckend");

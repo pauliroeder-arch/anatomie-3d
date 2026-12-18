@@ -383,11 +383,16 @@ class Viewer {
     }
     // Handy hoch: Das Ebenen-Blatt liegt über dem Dock und deckt unten einen Teil der Bühne ab.
     const blatt = this.#blatt();
-    if (blatt && getComputedStyle(blatt).position !== "absolute") {
-      unten = Math.max(unten, this.container.getBoundingClientRect().bottom - blatt.getBoundingClientRect().top + 8);
+    let obenFrei = oben;
+    if (blatt) {
+      const flaeche = this.container.getBoundingClientRect();
+      if (getComputedStyle(blatt).position !== "absolute") unten = Math.max(unten, flaeche.bottom - blatt.getBoundingClientRect().top + 8);
+      // Querformat: Die Kopfleiste (Suche, Quiz, Info) liegt rechts oben über der Bühne; der Rahmen beginnt darunter.
+      const kopf = document.querySelector(".kopf")?.getBoundingClientRect();
+      if (kopf && kopf.width < flaeche.width * 0.8 && kopf.bottom > flaeche.top) obenFrei = Math.max(obenFrei, kopf.bottom - flaeche.top + 8);
       verdeckt = true;
     }
-    return verdeckt ? { oben, unten } : null;
+    return verdeckt ? { oben: obenFrei, unten } : null;
   }
 
   /** Bild so verschieben, dass die Mitte des freien Teils in der Mitte des Bildes liegt (Drehpunkt bleibt die Struktur).

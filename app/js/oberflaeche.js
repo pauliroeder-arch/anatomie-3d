@@ -548,7 +548,7 @@ export function baueOberflaeche(dokument) {
     /** Ebenen-Blatt (langer Druck auf eine Ebene): durchsicht(name, anteil), nurDiese(name), isoliere(name) → Promise,
      *  allesZeigen(), stand(name) → { prozent, isoliert }. */
     verbindeEbenenBlatt(an) {
-      ebenenBlatt = erstelleEbenenBlatt(dokument, { namen: EBENEN_NAMEN, an });
+      ebenenBlatt = erstelleEbenenBlatt(dokument, { namen: EBENEN_NAMEN, an: { ...an, karteZu: () => !karte.hidden && schliesseKarte() } });
     },
     /** Blatt neu zeigen (Stand der Durchsicht oder Isolierung hat sich geändert). */
     aktualisiereEbenenBlatt() {
