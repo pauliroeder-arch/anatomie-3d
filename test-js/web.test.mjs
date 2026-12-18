@@ -1,0 +1,89 @@
+// Sperre gegen das Veröffentlichen von Quellen: baut die Web-Ausgabe und prüft, dass nur die gebaute App darin liegt.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, extname } from "node:path";
+import { pathToFileURL } from "node:url";
+import { baueWeb, webSeite, ERLAUBTE_ENDUNGEN } from "../scripts/web.mjs";
+import { eigeneAdressen } from "../scripts/einzeldatei.mjs";
+
+const GRENZE_DATEI = 15 * 1024 * 1024;
+let ordner;
+let ziel;
+let liste;
+let seite;
+before(async () => {
+  ordner = await mkdtemp(join(tmpdir(), "web-"));
+  ziel = pathToFileURL(join(ordner, "dist-web") + "/");
+  ({ seite, dateien: liste } = await baueWeb(ziel));
+});
+after(() => rm(ordner, { recursive: true, force: true }));
+
+test("keine Quell-Dateien: kein .md, .pdf, .toml, .py, .json", () => {
+  const verboten = liste.filter((d) => /\.(md|pdf|toml|py|json|mjs|js|map)$/i.test(d));
+  assert.deepEqual(verboten, []);
+});
+
+test("nur erlaubte Dateiarten und kein Ordner content, docs, pipeline", () => {
+  assert.deepEqual(liste.filter((d) => !ERLAUBTE_ENDUNGEN.has(extname(d))), []);
+  assert.deepEqual(liste.filter((d) => /(^|\/)(content|docs|pipeline|tests?|test-js|e2e|scripts|daten|build)\//.test(d)), []);
+});
+
+test("jede Datei höchstens 15 MB", async () => {
+  for (const d of liste) assert.ok((await stat(new URL(d, ziel))).size <= GRENZE_DATEI, `${d} ist größer als 15 MB`);
+});
+
+test("kein /_blob/ in der Seite, auch nicht im Code; kein Claude-Artifact-Bezug in den Info-Texten", () => {
+  assert.ok(!seite.includes("/_blob/"));
+  assert.ok(!seite.includes("Datenbank des Artifacts"));
+  assert.ok(!seite.includes('name="claude:search"'));
+  assert.ok(seite.includes("nur in diesem Browser auf diesem Gerät"));
+});
+
+test("alle referenzierten Dateien existieren: Seite, Manifest, Modelle", async () => {
+  const fehlend = [];
+  const pruefe = async (adresse) => {
+    const pfad = adresse.split(/[?#]/)[0];
+    if (!pfad || pfad.startsWith("/")) return fehlend.push(adresse);
+    if (!liste.includes(pfad.replace(/^\.\//, ""))) fehlend.push(adresse);
+  };
+  for (const a of eigeneAdressen(seite)) await pruefe(a);
+  const manifest = JSON.parse(await readFile(new URL("manifest.webmanifest", ziel), "utf8"));
+  assert.equal(manifest.start_url, "./");
+  assert.equal(manifest.scope, "./");
+  for (const i of manifest.icons) await pruefe(i.src);
+  const { MODELLE } = await import("../app/js/modell.js");
+  for (const pfad of Object.values(MODELLE)) await pruefe(pfad);
+  assert.deepEqual(fehlend, []);
+  for (const d of [".nojekyll", "404.html", "LIZENZEN.txt", "apple-touch-icon.png"]) assert.ok(liste.includes(d), `${d} fehlt`);
+});
+
+test("Manifest und Symbole: 192, 512, maskable; Apple-Symbol 180 px", async () => {
+  const manifest = JSON.parse(await readFile(new URL("manifest.webmanifest", ziel), "utf8"));
+  assert.deepEqual(manifest.icons.map((i) => `${i.sizes} ${i.purpose}`), ["192x192 any", "512x512 any", "512x512 maskable"]);
+  const breite = async (d) => (await readFile(new URL(d, ziel))).readUInt32BE(16);
+  assert.equal(await breite("symbol-192.png"), 192);
+  assert.equal(await breite("symbol-512.png"), 512);
+  assert.equal(await breite("symbol-maskable-512.png"), 512);
+  assert.equal(await breite("apple-touch-icon.png"), 180);
+  assert.match(seite, /<meta name="theme-color" content="#1b232b">/);
+  assert.match(seite, /<meta name="apple-mobile-web-app-capable" content="yes">/);
+  assert.match(seite, /<link rel="apple-touch-icon" href="apple-touch-icon\.png">/);
+});
+
+test("Lizenzen nennen Z-Anatomy mit CC BY-SA 4.0, three.js MIT, Literata OFL, DocCheck und Wikipedia", async () => {
+  const text = await readFile(new URL("LIZENZEN.txt", ziel), "utf8");
+  for (const muster of [/Z-Anatomy/, /CC BY-SA 4\.0/, /abgeleitet/, /three\.js[^\n]*MIT/, /Literata[^\n]*\n?[^\n]*Open Font License/, /DocCheck/, /Wikipedia/]) {
+    assert.match(text, muster);
+  }
+});
+
+test("Seite hat keinen Service Worker", () => {
+  assert.ok(!seite.includes("serviceWorker.register"));
+  assert.ok(!liste.some((d) => /sw\.js|service-?worker/i.test(d)));
+});
+
+test("webSeite bricht ab, wenn eine Ersetzung nicht mehr passt", () => {
+  assert.throws(() => webSeite("<html></html>"), /genau einmal/);
+});

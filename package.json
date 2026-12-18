@@ -13,6 +13,7 @@
     "modell-organe": "gltfpack -i build/organe.glb -o app/models/organe.glb -kn -km -si 0.15 -cc",
     "importmap": "node scripts/importmap.mjs",
     "einzeldatei": "node scripts/einzeldatei.mjs",
+    "web": "node scripts/web.mjs",
     "test": "node --test \"test-js/*.test.mjs\"",
     "e2e": "node --test \"e2e/*.test.mjs\""
   },

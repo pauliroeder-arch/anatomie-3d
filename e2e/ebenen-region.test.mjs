@@ -265,3 +265,60 @@ test("Region filtert den Vorrat der Abfrage", { timeout: 90_000 }, async (t) => 
   assert.ok(obere > 0 && untere > 0 && obere < alle && untere < alle, `${alle}/${obere}/${untere}/${rumpf}`);
   assert.ok(obere + untere + rumpf >= alle, "unklare Strukturen zählen in jeder Region");
 });
+
+test("Blatt schließt bei Tipp aufs Modell (wählt dabei), nicht beim Ziehen; Karte und Esc schließen es", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.locator("#ebenen-knopf").click();
+  assert.equal(await seite.locator("#ebenen-blatt").isVisible(), true);
+  // ein Knochen, der nicht unter dem Blatt liegt und sich dort antippen lässt
+  const p = await seite.evaluate(() => {
+    const a = window.__atlas;
+    const oben = document.getElementById("ebenen-blatt").getBoundingClientRect().top - 20;
+    for (const [id] of a.viewer.objekte) {
+      const q = a.viewer.bildschirmPosition(id);
+      if (q.sichtbar && q.y > 120 && q.y < oben && a.viewer.strahl(q.x, q.y)[0]?.id) return { ...q, id: a.viewer.strahl(q.x, q.y)[0].id };
+    }
+    return null;
+  });
+  assert.ok(p, "antippbarer Punkt über dem Blatt");
+  // Ziehen (Drehen) lässt es offen
+  await seite.mouse.move(p.x - 40, 200);
+  await seite.mouse.down();
+  await seite.mouse.move(p.x + 40, 240, { steps: 5 });
+  await seite.mouse.up();
+  assert.equal(await seite.locator("#ebenen-blatt").isVisible(), true, "Ziehen schließt nicht");
+  // Tipp aufs Modell schließt und wählt
+  await seite.mouse.click(p.x, p.y);
+  await seite.waitForFunction(() => window.__atlas.auswahl());
+  assert.equal(await seite.locator("#ebenen-blatt").isVisible(), false);
+  // Karte auf → Blatt zu
+  assert.equal(await seite.locator("#karte").isVisible(), true);
+  await seite.locator("#ebenen-knopf").click();
+  assert.equal(await seite.locator("#karte").isVisible(), false, "Blatt auf: Karte zu");
+  await seite.evaluate(() => window.__atlas.waehle("femur-l"));
+  assert.equal(await seite.locator("#ebenen-blatt").isVisible(), false, "Karte auf: Blatt zu");
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  await seite.locator("#ebenen-knopf").click();
+  await seite.keyboard.press("Escape");
+  assert.equal(await seite.locator("#ebenen-blatt").isVisible(), false);
+});
+
+test("Querformat: Rahmung beginnt unter der Kopfleiste", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 852, hoehe: 393, kontext: { isMobile: true, hasTouch: true } });
+  await waehleRegion(seite, "obere");
+  await seite.waitForTimeout(1500);
+  const r = await seite.evaluate(() => {
+    const a = window.__atlas;
+    let minY = 1e9;
+    for (const [, n] of a.viewer.objekte) {
+      if (!n.visible) continue;
+      const pos = n.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += 37) {
+        const v = new (a.viewer.kamera.position.constructor)().fromBufferAttribute(pos, i).applyMatrix4(n.matrixWorld);
+        minY = Math.min(minY, a.viewer.bildschirmPosition(v).y);
+      }
+    }
+    return { minY, kopfUnten: document.querySelector(".kopf").getBoundingClientRect().bottom };
+  });
+  assert.ok(r.minY >= r.kopfUnten - 2, `Oberkante ${r.minY} unter Kopfleiste ${r.kopfUnten}`);
+});
