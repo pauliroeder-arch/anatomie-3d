@@ -8,3 +8,4 @@
 ## 18.12.2026 (morgens)
 - **Normwerte (Neutral-Null):** „Mittelwert aus Werten im Internet“. Umsetzung: je Bewegung alle belegten Werte (Skript A4, DocCheck, Wikipedia, weitere seriöse Quellen) sammeln, **arithmetisches Mittel**, auf 5° gerundet; **Spanne und Quellen** immer mit anzeigen. Gilt auch für die Widersprüche (Knie, Großzehe, Zehen II–V, USG) und für Arm und Wirbelsäule.
 - **Eigene Webseite (GitHub Pages):** gewünscht, Formular für das öffentliche Repo „lernatlas“ angefordert → Inhalte der Zusammenfassung werden damit öffentlich (nach Hinweis zugestimmt).
+- **Öffentlichkeit (präzisiert):** Die **Zusammenfassung darf öffentlich sein**, **das Skript der Schule nie** (auch nicht in Teilen als Datei). Folge: Das öffentliche Repo `lernatlas` enthält **nur die gebaute App** (Positivliste, Test sichert es ab); Quellen (`content/`, `docs/`, Pipeline) bleiben im privaten Repo `anatomie-3d`.
