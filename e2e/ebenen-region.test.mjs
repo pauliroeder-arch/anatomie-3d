@@ -142,19 +142,111 @@ test("Region filtert das Bild: andere Regionen sind weg und nicht antippbar, die
   assert.ok(Object.values(alle).flat().every((o) => o.sichtbar), "alle wieder sichtbar");
 });
 
-test("Region filtert die Suche", { timeout: 90_000 }, async (t) => {
+test("Suche: Treffer außerhalb der Region sind ausgegraut, ein Tipp wechselt zu Alle", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  const treffer = async (text) => {
+  const optionen = async (text) => {
     await seite.locator("#suche").fill(text);
     await seite.waitForTimeout(200);
-    return seite.locator("#vorschlaege [role=option]").count();
+    return { innen: await seite.locator("#vorschlaege [role=option]:not(.ausserhalb)").count(), aussen: await seite.locator("#vorschlaege [role=option].ausserhalb").count() };
   };
-  assert.ok((await treffer("Femur")) > 0, "ohne Filter gefunden");
+  assert.ok((await optionen("Femur")).innen > 0, "ohne Filter gefunden");
   await waehleRegion(seite, "obere");
-  assert.equal(await treffer("Femur"), 0, "Femur ist nicht in der oberen Extremität");
-  assert.ok((await treffer("Humerus")) > 0, "Humerus schon");
-  await seite.locator('[data-region="alle"]').click();
-  assert.ok((await treffer("Femur")) > 0);
+  const femur = await optionen("Femur");
+  assert.equal(femur.innen, 0, "Femur ist nicht in der oberen Extremität");
+  assert.ok(femur.aussen > 0, "Femur bleibt als ausgegrauter Treffer stehen");
+  assert.match(await seite.locator("#vorschlaege .ausserhalb .region-hinweis").first().textContent(), /andere Region – tippen wechselt zu Alle/);
+  assert.ok((await optionen("Humerus")).innen > 0, "Humerus gehört dazu");
+  await optionen("Femur");
+  await seite.locator("#vorschlaege .ausserhalb").first().click();
+  assert.equal(await seite.evaluate(() => window.__atlas.region()), "alle");
+  assert.equal(await seite.locator("#region-chip").isVisible(), false);
+});
+
+test("Chip „Region ✕“ steht nebeneinander mit „Isoliert“; ✕ setzt auf Alle", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  assert.equal(await seite.locator("#region-chip").isVisible(), false);
+  await waehleRegion(seite, "obere");
+  const chip = seite.locator("#region-chip");
+  assert.equal(await chip.isVisible(), true);
+  assert.match(await chip.locator("#region-name").textContent(), /Obere Extremität/);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.nurEbene("muskeln")));
+  await seite.evaluate(() => window.__atlas.isoliereEbene("muskeln"));
+  const k1 = await chip.boundingBox();
+  const k2 = await seite.locator("#isoliert").boundingBox();
+  assert.ok(k2, "Isoliert-Chip da");
+  assert.ok(Math.abs(k1.y - k2.y) < 4, "nebeneinander, nicht gestapelt");
+  assert.ok(k1.x >= k2.x + k2.width - 1 || k2.x >= k1.x + k1.width - 1, "ohne Überlappung");
+  await seite.locator("#region-aus").click();
+  assert.equal(await seite.evaluate(() => window.__atlas.region()), "alle");
+  assert.equal(await chip.isVisible(), false);
+});
+
+test("Kurzes Tippen auf „Durchsicht“ öffnet das Blatt der obersten Ebene, folgt ihr, zweites Tippen schließt", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const knopf = seite.locator("#ebenen-knopf");
+  await knopf.click();
+  assert.equal(await knopf.getAttribute("aria-expanded"), "true");
+  assert.match(await seite.locator("#blatt-titel").textContent(), /Knochen/);
+  assert.equal(await seite.locator('#ebenen-blatt [data-region="obere"]').isVisible(), true, "Region im selben Blatt");
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  assert.match(await seite.locator("#blatt-titel").textContent(), /Muskeln/, "folgt der obersten Ebene");
+  await knopf.click();
+  assert.equal(await seite.locator("#ebenen-blatt").isVisible(), false);
+  assert.equal(await knopf.getAttribute("aria-expanded"), "false");
+});
+
+test("Kamera rahmt die Region im sichtbaren Bereich (über dem Blatt, unter der Kopfleiste) mit Rand", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await waehleRegion(seite, "obere");
+  await seite.waitForTimeout(1500);
+  const r = await seite.evaluate(() => {
+    const a = window.__atlas;
+    const ids = [...a.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id);
+    let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    for (const id of ids) {
+      const box = new (a.viewer.kamera.position.constructor)();
+      void box;
+      const netz = a.viewer.objekte.get(id);
+      const pos = netz.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += 37) {
+        const v = new (a.viewer.kamera.position.constructor)().fromBufferAttribute(pos, i).applyMatrix4(netz.matrixWorld);
+        const p = a.viewer.bildschirmPosition(v);
+        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+      }
+    }
+    return { minY, maxY, minX, maxX, blattOben: document.getElementById("ebenen-blatt").getBoundingClientRect().top, kopfUnten: document.querySelector(".kopf").getBoundingClientRect().bottom, breite: innerWidth };
+  });
+  assert.ok(r.maxY <= r.blattOben + 4, `Unterkante ${r.maxY} über Blatt ${r.blattOben}`);
+  assert.ok(r.minY >= r.kopfUnten - 4, `Oberkante ${r.minY} unter Kopf ${r.kopfUnten}`);
+  const frei = r.blattOben - r.kopfUnten;
+  assert.ok(r.maxY - r.minY > frei * 0.6, `füllt den freien Bereich (${Math.round(r.maxY - r.minY)} von ${Math.round(frei)})`);
+});
+
+test("Marker ausgeblendeter Strukturen sind weg und nicht antippbar (Region, Nur diese Ebene)", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const stand = () =>
+    seite.evaluate(() => {
+      const v = window.__atlas.viewer;
+      return { sichtbar: v.markerSichtbar.length, gesamt: v.marker.length, punkte: v.markerPunkte?.geometry.attributes.position.count ?? 0 };
+    });
+  // Marker auf einem Femur (untere) und einem Humerus (obere): beide gesetzt
+  await seite.evaluate(() => {
+    const a = window.__atlas;
+    const pro = (kn) => a.daten.strukturen.filter((s) => s.typ === "punkt" && s.anker?.length && s.knochen?.some((k) => k === kn)).slice(0, 3);
+    const liste = [...pro("femur-r"), ...pro("humerus-r")].map((p) => ({ id: p.id, anker: p.anker, knochen: p.knochen }));
+    a.viewer.zeigeMarker(liste);
+  });
+  const alle = await stand();
+  assert.ok(alle.gesamt > 0 && alle.sichtbar === alle.gesamt, JSON.stringify(alle));
+  await seite.evaluate(() => window.__atlas.setzeRegion("obere"));
+  const obere = await stand();
+  assert.ok(obere.sichtbar > 0 && obere.sichtbar < alle.gesamt && obere.punkte === obere.sichtbar, JSON.stringify(obere));
+  await seite.evaluate(() => window.__atlas.setzeRegion("alle"));
+  assert.equal((await stand()).sichtbar, alle.gesamt);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.nurEbene("muskeln")));
+  const nurMuskeln = await stand();
+  assert.equal(nurMuskeln.sichtbar, 0, "ohne Knochen keine Knochenpunkte");
+  assert.equal(nurMuskeln.punkte, 0);
 });
 
 test("Region filtert den Vorrat der Abfrage", { timeout: 90_000 }, async (t) => {

@@ -298,13 +298,6 @@ export function baueOberflaeche(dokument) {
   zurueckChip.addEventListener("click", () => zurueck());
 
   const dock = erstelleDock(dokument);
-  const ebenenKnopf = element("ebenen-knopf");
-  const ebenenFeld = element("regler");
-  ebenenKnopf.addEventListener("click", () => {
-    const auf = ebenenFeld.hidden;
-    ebenenFeld.hidden = !auf;
-    ebenenKnopf.setAttribute("aria-expanded", String(auf));
-  });
 
   let ebenenBlatt = null;
   const blatt = bindeBlatt(karte, () => schliesseKarte());
@@ -546,16 +539,11 @@ export function baueOberflaeche(dokument) {
       if (knopf) knopf.textContent = an ? "Alles zeigen" : "Isolieren";
     },
     /** ebene(name, an: boolean) für die Schalter Knochen, Bänder, Nerven, Muskeln und Organe, durchsicht(anteil 0–0,8) für den Regler. */
-    verbindeEbenen({ ebene, durchsicht }) {
+    verbindeEbenen({ ebene }) {
       for (const name of EBENEN) {
         const schalter = element(`ebene-${name}`);
         schalter.addEventListener("change", () => ebene(name, schalter.checked));
       }
-      const regler = element("durchsicht");
-      regler.addEventListener("input", () => {
-        element("durchsicht-wert").textContent = `${regler.value} %`;
-        durchsicht(Number(regler.value) / 100);
-      });
     },
     /** Ebenen-Blatt (langer Druck auf eine Ebene): durchsicht(name, anteil), nurDiese(name), isoliere(name) → Promise,
      *  allesZeigen(), stand(name) → { prozent, isoliert }. */
@@ -573,11 +561,13 @@ export function baueOberflaeche(dokument) {
       schalter.disabled = laedt;
       dock.gleiche();
     },
-    /** Der Regler gilt der äußersten eingeschalteten Ebene: Titel und Wert (in Prozent) zeigen sie. */
-    zeigeDurchsicht(name, prozent) {
-      element("durchsicht-titel").textContent = `Durchsichtigkeit: ${EBENEN_NAMEN[name]}`;
-      element("durchsicht").value = String(prozent);
-      element("durchsicht-wert").textContent = `${prozent} %`;
+    /** Chip „<Region> ✕“ zeigen (Name) oder verbergen (null); ✕ ruft aus(). */
+    verbindeRegionChip({ aus }) {
+      element("region-aus").addEventListener("click", () => aus());
+    },
+    zeigeRegion(name) {
+      element("region-chip").hidden = !name;
+      element("region-name").textContent = name ?? "";
     },
     /** Quellen der Inhalte: [{titel, url}]; nur https-Adressen werden zu Links. */
     zeigeQuellen(eintraege) {
@@ -736,6 +726,14 @@ function vorschlag(dokument, eintrag, i) {
     const deutsch = dokument.createElement("span");
     deutsch.textContent = unten;
     option.append(deutsch);
+  }
+  // Treffer außerhalb der gewählten Region: ausgegraut, ein Tipp wechselt zu „Alle“.
+  if (eintrag.ausserhalb) {
+    option.classList.add("ausserhalb");
+    const hinweis = dokument.createElement("span");
+    hinweis.className = "region-hinweis";
+    hinweis.textContent = "andere Region – tippen wechselt zu Alle";
+    option.append(hinweis);
   }
   return option;
 }

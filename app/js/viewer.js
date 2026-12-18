@@ -218,6 +218,7 @@ class Viewer {
     this.grund = { value: new THREE.Vector3(1, 1, 1) };
     this.objekte = new Map();
     this.marker = [];
+    this.markerSichtbar = [];
     /** Ob ein durchscheinender Nerv den Tipp vor dem Muskel gewinnt; main.js schaltet das im Quiz aus. */
     this.nervVorrang = () => true;
     this.markerPunkte = null;
@@ -307,6 +308,14 @@ class Viewer {
     new ResizeObserver(() => this.groesse()).observe(container);
     // Karte auf oder zu: Handy quer ändert dabei den freien Rand rechts (Bühne selbst behält ihre Größe).
     const karteEl = document.getElementById("karte");
+    const blattEl = document.getElementById("ebenen-blatt");
+    // Blatt auf oder zu: der Bildausschnitt folgt (die Kamera selbst bleibt).
+    if (blattEl) {
+      new MutationObserver(() => {
+        this.#frei = this.#freiBereich();
+        this.aktualisiereRand();
+      }).observe(blattEl, { attributes: true, attributeFilter: ["hidden"] });
+    }
     if (karteEl) new MutationObserver(() => this.aktualisiereRand()).observe(karteEl, { attributes: true, attributeFilter: ["hidden"] });
   }
 
@@ -339,20 +348,43 @@ class Viewer {
   /** Ränder der Bühne in px, die Dock oder Kartenspalte verdecken (Handy quer: links das Dock, rechts die Karte). */
   #seitenRand() {
     const css = getComputedStyle(this.container.closest(".buehne") ?? this.container);
-    return { links: parseFloat(css.paddingLeft) || 0, rechts: parseFloat(css.paddingRight) || 0 };
+    let links = parseFloat(css.paddingLeft) || 0;
+    // Querformat: Das Ebenen-Blatt liegt neben dem Dock über der Bühne; frei ist der Teil rechts davon.
+    const blatt = this.#blatt();
+    if (blatt && getComputedStyle(blatt).position === "absolute") {
+      links = Math.max(links, blatt.getBoundingClientRect().right - this.container.getBoundingClientRect().left + 8);
+    }
+    return { links, rechts: parseFloat(css.paddingRight) || 0 };
+  }
+
+  /** Das Ebenen-Blatt, wenn es offen ist. */
+  #blatt() {
+    const blatt = document.getElementById("ebenen-blatt");
+    return blatt && !blatt.hidden && blatt.offsetHeight ? blatt : null;
   }
 
   /** Das Blatt der Karte (Handy: fest über dem Dock) deckt unten einen Teil der Bühne ab. Gibt {oben, unten} des
    *  sichtbaren Teils zurück, oder null, wenn keine Karte darüber liegt (Panel ab 900 px, keine Auswahl). */
   #freiBereich() {
     const karte = document.getElementById("karte");
-    if (!karte || karte.hidden || !karte.offsetHeight) return null;
-    const stil = getComputedStyle(karte);
-    if (stil.position !== "fixed") return null;
     const css = getComputedStyle(this.container);
     const oben = parseFloat(css.getPropertyValue("--frei-oben")) || 0;
-    const unten = Math.max(parseFloat(css.getPropertyValue("--frei-unten")) || 0, (parseFloat(stil.bottom) || 0) + karte.offsetHeight + 8);
-    return { oben, unten };
+    let unten = parseFloat(css.getPropertyValue("--frei-unten")) || 0;
+    let verdeckt = false;
+    if (karte && !karte.hidden && karte.offsetHeight) {
+      const stil = getComputedStyle(karte);
+      if (stil.position === "fixed") {
+        unten = Math.max(unten, (parseFloat(stil.bottom) || 0) + karte.offsetHeight + 8);
+        verdeckt = true;
+      }
+    }
+    // Handy hoch: Das Ebenen-Blatt liegt über dem Dock und deckt unten einen Teil der Bühne ab.
+    const blatt = this.#blatt();
+    if (blatt && getComputedStyle(blatt).position !== "absolute") {
+      unten = Math.max(unten, this.container.getBoundingClientRect().bottom - blatt.getBoundingClientRect().top + 8);
+      verdeckt = true;
+    }
+    return verdeckt ? { oben, unten } : null;
   }
 
   /** Bild so verschieben, dass die Mitte des freien Teils in der Mitte des Bildes liegt (Drehpunkt bleibt die Struktur).
@@ -417,6 +449,8 @@ class Viewer {
   /** Zurück zur Startansicht, mit Kameraflug (ohne Bewegung sofort). Auswahl und Isolierung bleiben. */
   setzeAnsichtZurueck() {
     this.groesse();
+    this.#frei = this.#freiBereich();
+    this.#wendeFreiAn();
     const start = this.#startpose();
     // Restschwung der Steuerung verwerfen, sonst dreht sie gegen den Flug weiter.
     this.steuerung.enableDamping = false;
@@ -440,7 +474,8 @@ class Viewer {
     const oben = new THREE.Vector3().crossVectors(rechts, vorne);
     // Oben die Suchleiste, unten das Dock (CSS --frei-oben/--frei-unten in px): das Modell passt in den freien Teil.
     const stil = getComputedStyle(this.container);
-    const frei = (parseFloat(stil.getPropertyValue("--frei-oben")) || 0) + (parseFloat(stil.getPropertyValue("--frei-unten")) || 0);
+    const verdeckt = this.#freiBereich();
+    const frei = (parseFloat(stil.getPropertyValue("--frei-oben")) || 0) + (verdeckt ? verdeckt.unten : parseFloat(stil.getPropertyValue("--frei-unten")) || 0);
     const anteil = Math.max(0.5, 1 - frei / Math.max(1, this.container.clientHeight));
     const seite = this.#seitenRand();
     const anteilH = Math.max(0.3, 1 - (seite.links + seite.rechts) / Math.max(1, this.container.clientWidth));
@@ -734,25 +769,41 @@ class Viewer {
 
   /** Kleine Punkte für Knochenpunkte: [{id, anker: [[x, y, z], …]}]; ein Punkt je Anker. */
   zeigeMarker(liste) {
-    this.marker = liste.flatMap(({ id, anker }) => anker.map((punkt) => ({ id, punkt: new THREE.Vector3(...punkt) })));
+    // `knochen` (optional): die Knochen, auf denen der Punkt liegt; sind alle ausgeblendet, ist der Marker weg.
+    this.marker = liste.flatMap(({ id, anker, knochen }) => anker.map((punkt) => ({ id, knochen, punkt: new THREE.Vector3(...punkt) })));
+    this.#baueMarker();
+  }
+
+  /** Marker, deren Knochen zu sehen sind (Ebene an, nicht isoliert weg, nicht weggenommen, Region). */
+  #markerEignerSichtbar(marker) {
+    if (!marker.knochen?.length) return true;
+    return marker.knochen.some((id) => {
+      const netz = this.objekte.get(id);
+      return Boolean(netz && netz.visible && this.ebenen.get(netz.userData.ebene)?.visible);
+    });
+  }
+
+  /** Punktwolke der Marker neu bauen, nur mit den sichtbaren; sie sind dann auch nicht antippbar. */
+  #baueMarker() {
+    this.markerSichtbar = this.marker.filter((marker) => this.#markerEignerSichtbar(marker));
     if (this.markerPunkte) {
       this.szene.remove(this.markerPunkte);
       this.markerPunkte.geometry.dispose();
       this.markerPunkte = null;
     }
-    if (this.marker.length) {
-      const geometrie = new THREE.BufferGeometry().setFromPoints(this.marker.map((marker) => marker.punkt));
+    if (this.markerSichtbar.length) {
+      const geometrie = new THREE.BufferGeometry().setFromPoints(this.markerSichtbar.map((marker) => marker.punkt));
       this.markerPunkte = new THREE.Points(geometrie, this.markerMaterial);
       this.markerPunkte.frustumCulled = false;
       this.markerPunkte.renderOrder = 1;
-      this.markerPunkte.visible = this.modell.visible;
+      this.markerPunkte.visible = this.modell.visible && (this.ebenen.get("knochen")?.visible ?? true);
       this.szene.add(this.markerPunkte);
     }
     this.zeichneBald();
   }
 
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
-  fliegeZu({ mitte, radius }) {
+  fliegeZu({ mitte, radius }, { rand = 1.15 } = {}) {
     this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
     const ziel = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
     // Liegt die Karte als Blatt über der Bühne, rahmt der Flug die Struktur im freien Teil darüber.
@@ -765,7 +816,7 @@ class Viewer {
     const anteilH = Math.max(0.3, 1 - (seite.links + seite.rechts) / Math.max(1, this.container.clientWidth));
     const halb = Math.min(halbV, Math.atan(Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * this.kamera.aspect * anteilH));
     const entfernung = THREE.MathUtils.clamp(
-      (radius / Math.sin(halb)) * 1.15,
+      (radius / Math.sin(halb)) * rand,
       this.steuerung.minDistance,
       this.steuerung.maxDistance,
     );
@@ -862,6 +913,7 @@ class Viewer {
     this.#isoliert = ids ? [...ids] : null;
     for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
+    this.#baueMarker();
     this.zeichneBald();
     return true;
   }
@@ -875,6 +927,7 @@ class Viewer {
       netz.visible = frei && !this.#weg.has(id) && !this.#regionAus.has(id);
     }
     this.#markiere();
+    this.#baueMarker();
     this.zeichneBald();
   }
 
@@ -900,6 +953,7 @@ class Viewer {
     if (name === "knochen" && this.markerPunkte) this.markerPunkte.visible = gruppe.visible;
     if (name === "knochen") this.schatten.visible = gruppe.visible;
     this.#setzeDurchschein();
+    this.#baueMarker();
     this.zeichneBald();
     return true;
   }
@@ -1094,7 +1148,7 @@ class Viewer {
     if (!this.modell.visible) return null;
     let gefunden = null;
     let naechster = MARKER_FANG;
-    for (const marker of this.marker) {
+    for (const marker of this.markerSichtbar) {
       const p = this.bildschirmPosition(marker.punkt);
       const entfernung = Math.hypot(p.x - x, p.y - y);
       if (!p.sichtbar || entfernung > naechster || !this.#markerFrei(marker.punkt)) continue;

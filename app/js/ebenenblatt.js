@@ -6,7 +6,7 @@ const WEG_PX = 10; // so weit darf der Finger wandern
 const NACHKLICK_MS = 700; // so lange nach dem langen Druck wird der Klick beim Loslassen geschluckt
 
 /** Der Rückruf-Satz `an`: durchsicht(name, anteil 0–0,8), nurDiese(name), isoliere(name), allesZeigen(),
- *  stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert),
+ *  oberste() → Name der obersten eingeschalteten Ebene, stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert),
  *  regionen() → Set der Gruppen mit Strukturen (leere Gruppen fehlen im Schalter),
  *  region(gruppe) beim Wählen im Regions-Schalter, regionStand() → gewählte Gruppe. `namen`: Ebene → Anzeigename. */
 export function erstelleEbenenBlatt(dokument, { namen, an }) {
@@ -18,10 +18,10 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
   const nur = dokument.getElementById("blatt-nur");
   const isolieren = dokument.getElementById("blatt-isolieren");
   const leiste = dokument.getElementById("ebenen-feld");
-  const durchsichtFeld = dokument.getElementById("regler");
   const durchsichtKnopf = dokument.getElementById("ebenen-knopf");
   let offen = null; // Name der Ebene, deren Blatt offen ist
   let ausloeser = null; // Eingabefeld, das den Fokus zurückbekommt
+  let folgt = false; // vom Knopf „Durchsicht“ geöffnet: das Blatt gilt immer der obersten eingeschalteten Ebene
   let timer = 0;
   let schluckBis = 0;
 
@@ -29,6 +29,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
 
   function zeige() {
     if (!offen) return;
+    if (folgt) offen = an.oberste();
     const { prozent, isoliert } = an.stand(offen);
     titel.textContent = `Ebene: ${namen[offen]}`;
     regler.value = String(prozent);
@@ -41,11 +42,10 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     for (const knopf of blatt.querySelectorAll("[data-region]")) knopf.setAttribute("aria-checked", String(knopf.dataset.region === gruppe));
   }
 
-  function oeffne(name, von = null) {
+  function oeffne(name, von = null, { folge = false } = {}) {
     if (!(name in namen)) return;
-    // Das Durchsicht-Feld der obersten Ebene und das Blatt teilen sich den Platz.
-    durchsichtFeld.hidden = true;
-    durchsichtKnopf.setAttribute("aria-expanded", "false");
+    folgt = folge;
+    durchsichtKnopf.setAttribute("aria-expanded", String(folge));
     offen = name;
     ausloeser = von;
     blatt.dataset.ebene = name;
@@ -56,6 +56,8 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
   function schliesse({ fokus = true } = {}) {
     if (!offen) return;
     offen = null;
+    folgt = false;
+    durchsichtKnopf.setAttribute("aria-expanded", "false");
     blatt.hidden = true;
     if (fokus) ausloeser?.focus?.({ preventScroll: true });
     ausloeser = null;
@@ -152,9 +154,14 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     true,
   );
   dokument.addEventListener("pointerdown", (e) => {
-    if (offen && !blatt.contains(e.target) && !leiste.contains(e.target)) schliesse({ fokus: false });
+    // Über „Durchsicht“ geöffnet bleibt es stehen (man stellt ein und tippt dabei aufs Modell), wie das frühere Feld.
+    if (offen && !folgt && !blatt.contains(e.target) && !leiste.contains(e.target)) schliesse({ fokus: false });
   });
-  durchsichtKnopf.addEventListener("click", () => schliesse({ fokus: false }));
+  // Kurzes Tippen auf „Durchsicht“: dasselbe Blatt für die oberste eingeschaltete Ebene; noch einmal tippen schließt es.
+  durchsichtKnopf.addEventListener("click", () => {
+    if (offen && folgt) schliesse({ fokus: false });
+    else oeffne(an.oberste(), durchsichtKnopf, { folge: true });
+  });
 
   return { oeffne, schliesse, aktualisiere: zeige, offen: () => offen };
 }
