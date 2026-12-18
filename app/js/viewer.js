@@ -193,6 +193,8 @@ class Viewer {
   kontextWartezeit = 8000;
   #flug = null;
   #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
+  #eis = new Set(); // „Zeigen“ (Quiz): getroffene Netze leuchten in Eis-Blau
+  #warm = new Set(); // „Zeigen“: Fehltipp, kurz in Warnfarbe
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
@@ -780,6 +782,14 @@ class Viewer {
     this.zeichneBald();
   }
 
+  /** Quiz „Zeigen“: `eis` = getroffene Netze (Eis-Blau), `warm` = Fehltipp (Warnfarbe); leer hebt beides auf. Ändert
+   *  weder Auswahl noch Kamera. */
+  zeigeMarkierung({ eis = [], warm = [] } = {}) {
+    this.#eis = new Set(eis);
+    this.#warm = new Set(warm);
+    this.#materialien();
+  }
+
   /** Kleine Punkte für Knochenpunkte: [{id, anker: [[x, y, z], …]}]; ein Punkt je Anker. */
   zeigeMarker(liste) {
     // `knochen` (optional): die Knochen, auf denen der Punkt liegt; sind alle ausgeblendet, ist der Marker weg.
@@ -1152,9 +1162,9 @@ class Viewer {
       const geist = ebene !== "knochen" && !eigen;
       const material = netz.material;
       const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;
-      const warn = l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0;
+      const warn = Math.max(l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0, this.#warm.has(id) ? 1 : 0);
       material.userData.uniforms.uBlass.value = blass;
-      material.userData.uniforms.uGlimm.value = this.#glimm && this.#auswahl?.id === id ? 1 : 0;
+      material.userData.uniforms.uGlimm.value = (this.#glimm && this.#auswahl?.id === id) || this.#eis.has(id) ? 1 : 0;
       material.userData.uniforms.uWarn.value = warn;
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;

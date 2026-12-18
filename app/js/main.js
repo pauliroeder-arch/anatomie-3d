@@ -64,6 +64,8 @@ atlas.ebenenAn = () => ({ ...anzeige });
 atlas.setzeTippZiel = (ziel) => {
   tippZiel = ziel;
 };
+/** Der gerade gesetzte Tipp-Rückruf (damit „Zeigen“ ihn danach wiederherstellen kann). */
+atlas.tippZiel = () => tippZiel;
 
 /** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen).
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
