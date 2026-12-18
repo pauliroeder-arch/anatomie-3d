@@ -309,7 +309,7 @@ fall = "Ein Patient hat brennende, stechende Missempfindungen an der Außenseite
 loesung = ["n-cutaneus-femoris-lateralis-r"]
 modus = "eine"
 erklaerung = "Meralgia paraesthetica: Kompression des N. cutaneus femoris lateralis (L2–L3) unter dem Leistenband bzw. beim Durchtritt zwischen den Fasern der schrägen Bauchmuskeln. Der Nerv ist rein sensibel und versorgt die Haut an der Außenseite des Oberschenkels; deshalb gibt es keine Lähmung."
-quellen = ["zusammenfassung 5 Nerven (N. cutaneus femoris lateralis)", "https://flexikon.doccheck.com/de/Meralgia_paraesthetica", "https://de.wikipedia.org/wiki/Meralgia_paraesthetica"]
+quellen = ["zusammenfassung 5 Nerven (N. cutaneus femoris lateralis)", "https://flexikon.doccheck.com/de/Meralgia_paraesthetica"]
 hinweis = "Die Klinik (Meralgia paraesthetica) steht nicht in Abschnitt 8 der Zusammenfassung, sondern wurde ergänzend aus DC/WP gelesen; „keine Lähmung“ folgt aus „rein sensibel“."
 
 [[fall]]
