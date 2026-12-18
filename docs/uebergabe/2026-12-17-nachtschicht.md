@@ -77,6 +77,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 19.12. 00:10: lokale `build/` wird neu gebaut (build_knochen + modell), damit pytest hier wieder stimmt (test_geometrie las veraltete anker.json); embreex in .venv installiert.
 
+- 19.12. 00:20: **Release Bewegungs-Modus** – Artifact → `1797636023-804f`; lernatlas main → `bac89c1`. Lokaler Neubau knochen.glb byte-gleich (6d851e27…), pytest test_geometrie 24/24.
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
