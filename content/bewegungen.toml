@@ -1,0 +1,984 @@
+# Bewegungsdaten (Neutral-Null-Methode) für den Bewegungs-Modus. Stand 18.12.2026.
+# Erzeugt aus docs/inhalte/bewegungen.md (Muskeln) und je Bewegung gesammelten Normwerten.
+# Normwert = arithmetisches Mittel aller Werte, gerundet auf 5° (kaufmännisch). Prüfung: scripts/pruefe_bewegungen.py
+# Quellen mit „nur über Websuche belegt“: Zahl stammt aus einem Such-Auszug, die Seite war nicht abrufbar.
+
+[[bewegung]]
+id = "huefte-flexion"
+gelenk = "Hüftgelenk (Art. coxae)"
+bewegung = "Flexion (Beugung)"
+ausgangsstellung = "RL, Hüfte 0°"
+drehpunkt = "Trochanter major"
+normwert_grad = 125
+spanne = [100, 140]
+werte = [
+  { wert = 130, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 140, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – Angabe „bis ca. 140°“" },
+  { wert = 120, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode – Hüfte 10-0-120" },
+  { wert = 120, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – Extension/Flexion 10-0-120" },
+  { wert = 140, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – Extension/Flexion 20/0/140" },
+  { wert = 100, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Hüftflexion 100°" },
+]
+gegenbewegung = ["huefte-extension"]
+agonisten = [
+  "psoas-major-r",
+  "iliacus-r",
+  "rectus-femoris-r",
+]
+synergisten = [
+  "tensor-fasciae-latae-r",
+  "sartorius-r",
+  "gluteus-medius-r",
+  "gluteus-minimus-r",
+  "pectineus-r",
+  "adductor-longus-r",
+  "adductor-brevis-r",
+  "gracilis-r",
+]
+antagonisten = [
+  "gluteus-maximus-r",
+  "biceps-femoris-caput-longum-r",
+  "semitendinosus-r",
+  "semimembranosus-r",
+  "adductor-magnus-r",
+  "piriformis-r",
+  "obturatorius-internus-r",
+  "gemellus-superior-r",
+  "gemellus-inferior-r",
+  "quadratus-femoris-r",
+]
+rang = { "1" = ["psoas-major-r", "iliacus-r"], "2" = ["rectus-femoris-r"] }
+hinweis = "Mittel 125° liegt zwischen NNM-Standard (120°) und Skript (130°). Literaturbereich laut A4-Abgleich: 120–140°. Physiopedia nennt mit 100° den niedrigsten Wert. Arbeitsweise: Iliopsoas = stärkster Hüftbeuger; beidseitig: Aufrichten des Rumpfes aus der Rückenlage (Iliacus). Rectus femoris: mehr Kraft in der Hüfte bei gebeugtem Knie. Sartorius: Schneidersitz"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
+  "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "huefte-extension"
+gelenk = "Hüftgelenk (Art. coxae)"
+bewegung = "Extension (Streckung)"
+ausgangsstellung = "RL, SL oder BL, Hüfte 0°, Gegenbein im Thomas-Handgriff"
+drehpunkt = "Trochanter major"
+normwert_grad = 15
+spanne = [10, 30]
+werte = [
+  { wert = 10, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 20, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – Angabe „bis ca. 20°“" },
+  { wert = 10, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode" },
+  { wert = 10, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode" },
+  { wert = 20, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 30, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Hyperextension 30°" },
+]
+gegenbewegung = ["huefte-flexion"]
+agonisten = [
+  "gluteus-maximus-r",
+  "biceps-femoris-caput-longum-r",
+  "semitendinosus-r",
+  "semimembranosus-r",
+]
+synergisten = [
+  "gluteus-medius-r",
+  "gluteus-minimus-r",
+  "adductor-magnus-r",
+  "piriformis-r",
+  "obturatorius-internus-r",
+  "gemellus-superior-r",
+  "gemellus-inferior-r",
+  "quadratus-femoris-r",
+]
+antagonisten = [
+  "psoas-major-r",
+  "iliacus-r",
+  "rectus-femoris-r",
+  "tensor-fasciae-latae-r",
+  "sartorius-r",
+  "pectineus-r",
+  "adductor-longus-r",
+  "adductor-brevis-r",
+  "gracilis-r",
+]
+rang = { "1" = ["gluteus-maximus-r"], "2" = ["biceps-femoris-caput-longum-r", "semitendinosus-r", "semimembranosus-r"] }
+hinweis = "Streuung 10–30°: DGUV-nahe Quellen (WP-NNM, DC-NNM, Skript) 10°, Lehrbuch-/Wiki-Angaben 20–30°. A4-Abgleich: 10–20°. Arbeitsweise: Gluteus maximus: für den aufrechten Gang unerlässlich; verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn. Ausfall: Probleme beim Aufstehen und Treppensteigen (DC)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP); Klinik DC (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
+  "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "huefte-abduktion"
+gelenk = "Hüftgelenk (Art. coxae)"
+bewegung = "Abduktion (Abspreizen)"
+ausgangsstellung = "RL, Hüfte 0°, Becken fixiert"
+drehpunkt = "SIAS"
+normwert_grad = 50
+spanne = [45, 50]
+werte = [
+  { wert = 50, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 50, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – bei gestrecktem Hüftgelenk" },
+  { wert = 45, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode – Abspreizen/Anführen 45-0-30" },
+  { wert = 45, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode" },
+]
+gegenbewegung = ["huefte-adduktion"]
+agonisten = [
+  "gluteus-medius-r",
+  "gluteus-minimus-r",
+  "tensor-fasciae-latae-r",
+]
+synergisten = [
+  "piriformis-r",
+  "gluteus-maximus-r",
+]
+antagonisten = [
+  "adductor-magnus-r",
+  "adductor-longus-r",
+  "adductor-brevis-r",
+  "pectineus-r",
+  "gracilis-r",
+  "obturatorius-externus-r",
+  "gluteus-maximus-r",
+  "quadratus-femoris-r",
+]
+teilweise_gegenlaeufig = ["gluteus-maximus-r"]
+rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
+hinweis = "Zählung: WP-NNM und DC-NNM nennen 45°, Skript und WP-Hüfte 50°. Arbeitsweise: Gluteus medius = wichtigster Abduktor: verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Gluteus minimus stabilisiert mit dem Gluteus medius beim Gehen das Becken"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
+  "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+]
+
+[[bewegung]]
+id = "huefte-adduktion"
+gelenk = "Hüftgelenk (Art. coxae)"
+bewegung = "Adduktion (Heranführen)"
+ausgangsstellung = "RL, Hüfte 0°, Becken fixiert"
+drehpunkt = "SIAS"
+normwert_grad = 30
+spanne = [30, 30]
+werte = [
+  { wert = 30, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 30, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – bei gestrecktem Hüftgelenk" },
+  { wert = 30, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode" },
+  { wert = 30, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode" },
+]
+gegenbewegung = ["huefte-abduktion"]
+agonisten = [
+  "adductor-magnus-r",
+  "adductor-longus-r",
+]
+synergisten = [
+  "obturatorius-externus-r",
+  "pectineus-r",
+  "adductor-brevis-r",
+  "gracilis-r",
+  "gluteus-maximus-r",
+  "quadratus-femoris-r",
+]
+antagonisten = [
+  "gluteus-medius-r",
+  "gluteus-minimus-r",
+  "tensor-fasciae-latae-r",
+  "piriformis-r",
+  "gluteus-maximus-r",
+]
+teilweise_gegenlaeufig = ["gluteus-maximus-r"]
+rang = { "1" = ["adductor-magnus-r"], "2" = ["adductor-longus-r"] }
+hinweis = "Arbeitsweise: Pectineus stabilisiert das Becken in Frontal- und Sagittalebene (DC)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
+  "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+]
+
+[[bewegung]]
+id = "huefte-innenrotation"
+gelenk = "Hüftgelenk (Art. coxae)"
+bewegung = "Innenrotation"
+ausgangsstellung = "RL mit gestrecktem Bein oder Hüfte + Knie 90° gebeugt; alternativ BL mit Knie 90°"
+normwert_grad = 40
+spanne = [40, 40]
+werte = [
+  { wert = 40, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 40, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – bei 90° gebeugtem Hüftgelenk; bei gestrecktem ebenfalls 40°" },
+  { wert = 40, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode" },
+  { wert = 40, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode" },
+]
+gegenbewegung = ["huefte-aussenrotation"]
+agonisten = [
+  "gluteus-medius-r",
+  "gluteus-minimus-r",
+  "tensor-fasciae-latae-r",
+]
+synergisten = [
+  "adductor-magnus-r",
+]
+antagonisten = [
+  "gluteus-maximus-r",
+  "piriformis-r",
+  "obturatorius-internus-r",
+  "gemellus-superior-r",
+  "gemellus-inferior-r",
+  "quadratus-femoris-r",
+  "gluteus-medius-r",
+  "gluteus-minimus-r",
+  "adductor-magnus-r",
+  "sartorius-r",
+  "biceps-femoris-caput-longum-r",
+  "psoas-major-r",
+  "iliacus-r",
+]
+teilweise_gegenlaeufig = ["adductor-magnus-r", "gluteus-medius-r", "gluteus-minimus-r"]
+rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
+hinweis = "Wikipedia (Hüftgelenk) nennt 40° sowohl bei gestrecktem als auch bei 90° gebeugtem Hüftgelenk. Arbeitsweise: Piriformis wird ab etwa 80° Hüftflexion Innenrotator (DC)"
+quellen = [
+  "Muskeln: A4; A3 (DC) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
+  "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+]
+
+[[bewegung]]
+id = "huefte-aussenrotation"
+gelenk = "Hüftgelenk (Art. coxae)"
+bewegung = "Außenrotation"
+ausgangsstellung = "wie Innenrotation"
+normwert_grad = 50
+spanne = [50, 50]
+werte = [
+  { wert = 50, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 50, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – bei 90° gebeugtem Hüftgelenk; bei gestrecktem nur 30°" },
+  { wert = 50, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode" },
+  { wert = 50, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode" },
+]
+gegenbewegung = ["huefte-innenrotation"]
+agonisten = [
+  "gluteus-maximus-r",
+  "piriformis-r",
+  "obturatorius-internus-r",
+  "gemellus-superior-r",
+  "gemellus-inferior-r",
+  "quadratus-femoris-r",
+]
+synergisten = [
+  "gluteus-medius-r",
+  "gluteus-minimus-r",
+  "adductor-magnus-r",
+  "sartorius-r",
+  "biceps-femoris-caput-longum-r",
+  "psoas-major-r",
+  "iliacus-r",
+]
+antagonisten = [
+  "gluteus-medius-r",
+  "gluteus-minimus-r",
+  "tensor-fasciae-latae-r",
+  "adductor-magnus-r",
+]
+teilweise_gegenlaeufig = ["adductor-magnus-r", "gluteus-medius-r", "gluteus-minimus-r"]
+rang = { "1" = ["gluteus-maximus-r"], "2" = ["piriformis-r", "obturatorius-internus-r", "gemellus-superior-r", "gemellus-inferior-r", "quadratus-femoris-r"] }
+hinweis = "Wikipedia (Hüftgelenk): bei 90° gebeugter Hüfte 50°, bei gestreckter nur 30°. Hier zählt der Wert der gebeugten Hüfte (passt zur Skript-Ausgangsstellung). Mit 30° gerechnet: Mittel 45°. Arbeitsweise: Quadratus femoris = nach dem Gluteus maximus zweitstärkster Außenrotator (WP)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
+  "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+]
+
+[[bewegung]]
+id = "knie-flexion"
+gelenk = "Kniegelenk (Art. genus)"
+bewegung = "Flexion (Beugung)"
+ausgangsstellung = "RL, BL oder Sitz, Knie 0°"
+drehpunkt = "lateraler Kniegelenkspalt"
+normwert_grad = 140
+spanne = [130, 160]
+werte = [
+  { wert = 150, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 130, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 130, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – Extension/Flexion (5-10)-0-130" },
+  { wert = 160, quelle = "https://de.wikipedia.org/wiki/Kniegelenk – „bis etwa 160°“ (Obergrenze, eher passiv)" },
+  { wert = 132.5, quelle = "https://flexikon.doccheck.com/de/Knee_joint – aktiv 125° (Hüfte gestreckt) bis 140° (Hüfte gebeugt), Mitte 132,5°; passiv 160° nicht mitgezählt" },
+  { wert = 130, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 5-10° – 0° – 130°" },
+  { wert = 150, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Kniebeugung 150°" },
+]
+gegenbewegung = ["knie-extension"]
+agonisten = [
+  "biceps-femoris-caput-longum-r",
+  "biceps-femoris-caput-breve-r",
+  "semimembranosus-r",
+  "semitendinosus-r",
+  "sartorius-r",
+  "gracilis-r",
+  "gastrocnemius-r",
+  "popliteus-r",
+]
+synergisten = []
+antagonisten = [
+  "rectus-femoris-r",
+  "vastus-medialis-r",
+  "vastus-lateralis-r",
+  "vastus-intermedius-r",
+]
+hinweis = "Widerspruch aufgelöst: NNM-Skript 150°, Anatomie-Skript 130°. A4 nennt Synergisten nicht getrennt; Plantaris (schwache Knieflexion, A3) bleibt draußen. WP „bis etwa 160°“ ist eine Obergrenze (passiv nahe). Arbeitsweise: Popliteus beugt das bereits gebeugte Knie und hebt die Schlussrotation auf; Sartorius: Schneidersitz (Hüfte + Knie beugen)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://de.wikipedia.org/wiki/Kniegelenk",
+  "https://flexikon.doccheck.com/de/Knee_joint",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "knie-extension"
+gelenk = "Kniegelenk (Art. genus)"
+bewegung = "Extension (Streckung)"
+ausgangsstellung = "RL, Knie 0°"
+drehpunkt = "lateraler Kniegelenkspalt"
+normwert_grad = 5
+spanne = [0, 10]
+werte = [
+  { wert = 2.5, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – 0–5°" },
+  { wert = 7.5, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – 5–10°" },
+  { wert = 7.5, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – (5-10)-0-130" },
+  { wert = 10, quelle = "https://de.wikipedia.org/wiki/Kniegelenk – Streckung „bis etwa 10°“" },
+  { wert = 0, quelle = "https://flexikon.doccheck.com/de/Knee_joint – aktive Streckung bis 0°; passive Überstreckung 5–10° nicht mitgezählt" },
+  { wert = 7.5, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 5-10°" },
+  { wert = 0, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Kniestreckung 0°" },
+]
+gegenbewegung = ["knie-flexion"]
+agonisten = [
+  "rectus-femoris-r",
+  "vastus-medialis-r",
+  "vastus-lateralis-r",
+  "vastus-intermedius-r",
+]
+synergisten = []
+antagonisten = [
+  "biceps-femoris-caput-longum-r",
+  "biceps-femoris-caput-breve-r",
+  "semimembranosus-r",
+  "semitendinosus-r",
+  "sartorius-r",
+  "gracilis-r",
+  "gastrocnemius-r",
+  "popliteus-r",
+]
+hinweis = "Widerspruch aufgelöst: NNM-Skript 0–5°, Anatomie-Skript 5–10°. Überstreckung (passiv) bis 5–10° laut DC-Knie nicht mitgezählt, dort nur die aktive Streckung bis 0°. Arbeitsweise: Vastus medialis (distaler Anteil) zentriert die Patella gegen den Seitwärtszug. Rectus femoris: zweigelenkig, wirkt auch als Hüftbeuger. Ischiokrurale helfen bei fixiertem Unterschenkel mit (Lombardsches Paradoxon, WP)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP); Hinweis in Abschnitt 3 (WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://de.wikipedia.org/wiki/Kniegelenk",
+  "https://flexikon.doccheck.com/de/Knee_joint",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "knie-innenrotation"
+gelenk = "Kniegelenk (Art. genus)"
+bewegung = "Innenrotation (Endorotation, Knie gebeugt)"
+ausgangsstellung = "Knie 90° gebeugt"
+drehpunkt = "lateraler Kniegelenkspalt"
+normwert_grad = 10
+spanne = [10, 10]
+werte = [
+  { wert = 10, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 10, quelle = "https://de.wikipedia.org/wiki/Kniegelenk – bei 90° Beugung" },
+  { wert = 10, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – Endorotation bei gebeugtem Knie" },
+  { wert = 10, quelle = "https://flexikon.doccheck.com/de/Knee_joint – Innenrotation „bis 10°“" },
+]
+gegenbewegung = ["knie-aussenrotation"]
+agonisten = [
+  "semimembranosus-r",
+  "semitendinosus-r",
+]
+synergisten = [
+  "sartorius-r",
+  "gracilis-r",
+  "popliteus-r",
+]
+antagonisten = [
+  "biceps-femoris-caput-longum-r",
+  "biceps-femoris-caput-breve-r",
+  "vastus-lateralis-r",
+]
+hinweis = "Rotation nur im gebeugten Knie (Kollateralbänder entspannt). Wikipedia nennt außerdem „in Beugehaltung 20–45° nach innen rotierbar“ (anderer Messansatz, nicht mitgezählt)."
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/Kniegelenk",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Knee_joint",
+]
+
+[[bewegung]]
+id = "knie-aussenrotation"
+gelenk = "Kniegelenk (Art. genus)"
+bewegung = "Außenrotation (Exorotation, Knie gebeugt)"
+ausgangsstellung = "Knie 90° gebeugt"
+drehpunkt = "lateraler Kniegelenkspalt"
+normwert_grad = 35
+spanne = [30, 35]
+werte = [
+  { wert = 35, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4) – 30–40°" },
+  { wert = 35, quelle = "https://de.wikipedia.org/wiki/Kniegelenk – 30–40° bei 90° Beugung" },
+  { wert = 35, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – (30-40)" },
+  { wert = 30, quelle = "https://flexikon.doccheck.com/de/Knee_joint – ca. 30°" },
+]
+gegenbewegung = ["knie-innenrotation"]
+agonisten = [
+  "biceps-femoris-caput-longum-r",
+  "biceps-femoris-caput-breve-r",
+]
+synergisten = [
+  "vastus-lateralis-r",
+]
+antagonisten = [
+  "semimembranosus-r",
+  "semitendinosus-r",
+  "sartorius-r",
+  "gracilis-r",
+  "popliteus-r",
+]
+hinweis = "Wikipedia nennt außerdem „in Beugehaltung 10–20° nach außen“ (anderer Messansatz, nicht mitgezählt). Arbeitsweise: Biceps femoris Caput longum = als einziger Muskel Außenrotation im gebeugten Knie (DC, WP). Rotation geht nur gebeugt, weil die Kollateralbänder dann entspannt sind (A4)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/Kniegelenk",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/Knee_joint",
+]
+
+[[bewegung]]
+id = "osg-dorsalextension"
+gelenk = "Oberes Sprunggelenk (OSG)"
+bewegung = "Dorsalextension (Fußheben)"
+ausgangsstellung = "RL, Knie mittel gebeugt (Knierolle), Fuß 0° (rechter Winkel zum Unterschenkel)"
+drehpunkt = "Malleolus lateralis"
+normwert_grad = 25
+spanne = [20, 30]
+werte = [
+  { wert = 30, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 25, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – 20 bis 30°" },
+  { wert = 30, quelle = "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk – 50°–0°–30°" },
+  { wert = 25, quelle = "https://flexikon.doccheck.com/de/Articulatio_talocruralis – 20–30°" },
+  { wert = 20, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 20°-0°-40°" },
+  { wert = 30, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Dorsalflexion 30°" },
+]
+gegenbewegung = ["osg-plantarflexion"]
+agonisten = [
+  "tibialis-anterior-r",
+]
+synergisten = [
+  "extensor-hallucis-longus-r",
+  "extensor-digitorum-longus-r",
+  "fibularis-tertius-r",
+]
+antagonisten = [
+  "gastrocnemius-r",
+  "soleus-r",
+  "tibialis-posterior-r",
+  "flexor-digitorum-longus-r",
+  "flexor-hallucis-longus-r",
+  "fibularis-longus-r",
+  "fibularis-brevis-r",
+]
+rang = { "1" = ["tibialis-anterior-r"] }
+hinweis = "Streuung 20–30°. Gumpert (20°) ist der niedrigste Wert. Arbeitsweise: Tibialis anterior stabilisiert beim Gehen das Sprunggelenk und bildet mit dem Fibularis longus den „Steigbügel“ (DC, WP)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
+  "https://flexikon.doccheck.com/de/Articulatio_talocruralis",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "osg-plantarflexion"
+gelenk = "Oberes Sprunggelenk (OSG)"
+bewegung = "Plantarflexion (Fußsenken)"
+ausgangsstellung = "wie Dorsalextension"
+drehpunkt = "Malleolus lateralis"
+normwert_grad = 45
+spanne = [40, 50]
+werte = [
+  { wert = 50, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 45, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – 40 bis 50°" },
+  { wert = 50, quelle = "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk" },
+  { wert = 45, quelle = "https://flexikon.doccheck.com/de/Articulatio_talocruralis – 40–50°" },
+  { wert = 40, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
+  { wert = 40, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Plantarflexion 40°" },
+]
+gegenbewegung = ["osg-dorsalextension"]
+agonisten = [
+  "gastrocnemius-r",
+  "soleus-r",
+]
+synergisten = [
+  "tibialis-posterior-r",
+  "flexor-digitorum-longus-r",
+  "flexor-hallucis-longus-r",
+  "fibularis-longus-r",
+  "fibularis-brevis-r",
+]
+antagonisten = [
+  "tibialis-anterior-r",
+  "extensor-hallucis-longus-r",
+  "extensor-digitorum-longus-r",
+  "fibularis-tertius-r",
+]
+rang = { "1" = ["gastrocnemius-r", "soleus-r"] }
+hinweis = "Streuung 40–50°. Arbeitsweise: Soleus hält den Unterschenkel im OSG nach vorn aufrecht und sichert den Stand (DC). Flexor hallucis longus: wichtig für das Abrollen im Standbein (DC, WP). Flexor digitorum longus: wichtig in der Abstoßphase (DC)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
+  "https://flexikon.doccheck.com/de/Articulatio_talocruralis",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "usg-supination"
+gelenk = "Unteres Sprunggelenk (USG) und Fuß"
+bewegung = "Supination (Begriff NNM-Skript, ganzer Fuß)"
+ausgangsstellung = "Fuß steht am Bankende auf"
+drehpunkt = "5. Strahl"
+normwert_grad = 45
+spanne = [25, 60]
+werte = [
+  { wert = 25, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – Supination 20–30°" },
+  { wert = 60, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – ganzer Fuß Supination 60° (A4-Abgleich nennt dieselbe Zahl: 60°, zählt einmal)" },
+]
+gegenbewegung = ["usg-pronation"]
+agonisten = [
+  "gastrocnemius-r",
+  "soleus-r",
+  "tibialis-posterior-r",
+]
+synergisten = [
+  "tibialis-anterior-r",
+  "flexor-digitorum-longus-r",
+  "flexor-hallucis-longus-r",
+]
+antagonisten = [
+  "fibularis-longus-r",
+  "fibularis-brevis-r",
+  "extensor-digitorum-longus-r",
+  "fibularis-tertius-r",
+]
+rang = { "1" = ["gastrocnemius-r", "soleus-r"], "2" = ["tibialis-posterior-r"] }
+hinweis = "Begriffsgruppe Pronation/Supination (NNM-Skript USG-Teil, Anatomie-Skript ganzer Fuß). Nur zwei Skript-Werte, daher dünne Datenlage. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+]
+
+[[bewegung]]
+id = "usg-inversion"
+gelenk = "Unteres Sprunggelenk (USG) und Fuß"
+bewegung = "Inversion (Begriff Anatomie-Skript, USG allein)"
+ausgangsstellung = "Fuß steht am Bankende auf"
+drehpunkt = "5. Strahl"
+normwert_grad = 30
+spanne = [20, 35]
+werte = [
+  { wert = 20, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – USG allein Inversion 20°" },
+  { wert = 35, quelle = "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk – Inversion 35°" },
+  { wert = 35, quelle = "https://flexikon.doccheck.com/de/Articulatio_subtalaris – Inversion „bis etwa 35°“" },
+]
+gegenbewegung = ["usg-eversion"]
+agonisten = [
+  "gastrocnemius-r",
+  "soleus-r",
+  "tibialis-posterior-r",
+]
+synergisten = [
+  "tibialis-anterior-r",
+  "flexor-digitorum-longus-r",
+  "flexor-hallucis-longus-r",
+]
+antagonisten = [
+  "fibularis-longus-r",
+  "fibularis-brevis-r",
+  "extensor-digitorum-longus-r",
+  "fibularis-tertius-r",
+]
+rang = { "1" = ["gastrocnemius-r", "soleus-r"], "2" = ["tibialis-posterior-r"] }
+hinweis = "Begriffsgruppe Eversion/Inversion (USG allein, Anatomie-Skript und Lehrbuch). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC nennen dieselben Zahlen (20/35), vermutlich gleiche Primärquelle; hier trotzdem beide gezählt (verschiedene Artikel). Muskeln wie Supination. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
+  "https://flexikon.doccheck.com/de/Articulatio_subtalaris",
+]
+
+[[bewegung]]
+id = "usg-pronation"
+gelenk = "Unteres Sprunggelenk (USG) und Fuß"
+bewegung = "Pronation (Begriff NNM-Skript, ganzer Fuß)"
+ausgangsstellung = "Fuß steht am Bankende auf"
+drehpunkt = "1. Strahl"
+normwert_grad = 25
+spanne = [15, 30]
+werte = [
+  { wert = 15, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – Pronation 10–20°" },
+  { wert = 30, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – ganzer Fuß Pronation 30° (A4-Abgleich nennt dieselbe Zahl: 30°, zählt einmal)" },
+]
+gegenbewegung = ["usg-supination"]
+agonisten = [
+  "fibularis-longus-r",
+]
+synergisten = [
+  "fibularis-brevis-r",
+  "extensor-digitorum-longus-r",
+  "fibularis-tertius-r",
+]
+antagonisten = [
+  "gastrocnemius-r",
+  "soleus-r",
+  "tibialis-posterior-r",
+  "tibialis-anterior-r",
+  "flexor-digitorum-longus-r",
+  "flexor-hallucis-longus-r",
+]
+rang = { "1" = ["fibularis-longus-r"] }
+hinweis = "Begriffsgruppe Pronation/Supination (NNM-Skript USG-Teil, Anatomie-Skript ganzer Fuß). Nur zwei Skript-Werte, daher dünne Datenlage. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+]
+
+[[bewegung]]
+id = "usg-eversion"
+gelenk = "Unteres Sprunggelenk (USG) und Fuß"
+bewegung = "Eversion (Begriff Anatomie-Skript, USG allein)"
+ausgangsstellung = "Fuß steht am Bankende auf"
+drehpunkt = "1. Strahl"
+normwert_grad = 15
+spanne = [10, 20]
+werte = [
+  { wert = 10, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – USG allein Eversion 10°" },
+  { wert = 20, quelle = "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk – Eversion 20°" },
+  { wert = 20, quelle = "https://flexikon.doccheck.com/de/Articulatio_subtalaris – Eversion „bis etwa 20°“" },
+]
+gegenbewegung = ["usg-inversion"]
+agonisten = [
+  "fibularis-longus-r",
+]
+synergisten = [
+  "fibularis-brevis-r",
+  "extensor-digitorum-longus-r",
+  "fibularis-tertius-r",
+]
+antagonisten = [
+  "gastrocnemius-r",
+  "soleus-r",
+  "tibialis-posterior-r",
+  "tibialis-anterior-r",
+  "flexor-digitorum-longus-r",
+  "flexor-hallucis-longus-r",
+]
+rang = { "1" = ["fibularis-longus-r"] }
+hinweis = "Begriffsgruppe Eversion/Inversion (USG allein). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC nennen dieselben Zahlen, vermutlich gleiche Primärquelle; hier beide gezählt. Muskeln wie Pronation. Arbeitsweise: Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
+  "https://flexikon.doccheck.com/de/Articulatio_subtalaris",
+]
+
+[[bewegung]]
+id = "zehe1-mtp-extension"
+gelenk = "Zehengelenke"
+bewegung = "Großzehe, Grundgelenk (MTP I): Extension"
+ausgangsstellung = "Zehe in 0°"
+normwert_grad = 65
+spanne = [45, 80]
+werte = [
+  { wert = 45, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4) – Skript-Wert, laut A4-Abgleich vermutlich vertauscht" },
+  { wert = 70, quelle = "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar) – MTP-Extension 70°" },
+  { wert = 80, quelle = "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar) – typisch 70–90°" },
+]
+gegenbewegung = ["zehe1-mtp-flexion"]
+agonisten = [
+  "extensor-hallucis-longus-r",
+  "extensor-hallucis-brevis-r",
+]
+synergisten = []
+antagonisten = [
+  "flexor-hallucis-longus-r",
+  "flexor-hallucis-brevis-r",
+]
+hinweis = "Widerspruch aufgelöst, drei Quellen: Skript 45° (laut A4-Abgleich vertauscht), Norkin 70°, QUT 70–90°. Ohne den Skript-Wert wäre das Mittel 75°. Im Unterricht nachfragen."
+quellen = [
+  "Muskeln: A4; A3 (DC) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "zehe1-mtp-flexion"
+gelenk = "Zehengelenke"
+bewegung = "Großzehe, Grundgelenk (MTP I): Flexion"
+ausgangsstellung = "Zehe in 0°"
+normwert_grad = 55
+spanne = [45, 70]
+werte = [
+  { wert = 70, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4) – Skript-Wert, laut A4-Abgleich vermutlich vertauscht" },
+  { wert = 45, quelle = "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar) – MTP-Flexion 45°" },
+  { wert = 45, quelle = "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar) – Plantarflexion ca. 45°" },
+]
+gegenbewegung = ["zehe1-mtp-extension"]
+agonisten = [
+  "flexor-hallucis-longus-r",
+  "flexor-hallucis-brevis-r",
+]
+synergisten = [
+  "abductor-hallucis-r",
+]
+antagonisten = [
+  "extensor-hallucis-longus-r",
+  "extensor-hallucis-brevis-r",
+]
+hinweis = "Widerspruch aufgelöst, drei Quellen: Skript 70° (laut A4-Abgleich vertauscht), Norkin 45°, QUT ca. 45°. Ohne den Skript-Wert wäre das Mittel 45°. Im Unterricht nachfragen. Arbeitsweise: Flexor hallucis brevis hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP). Flexor hallucis longus: Abrollen im Standbein (DC, WP)"
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "zehe1-ip-flexion"
+gelenk = "Zehengelenke"
+bewegung = "Großzehe, Endgelenk (IP): Flexion"
+ausgangsstellung = "Zehe in 0°"
+normwert_grad = 85
+spanne = [80, 90]
+werte = [
+  { wert = 80, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 90, quelle = "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar) – IP-Flexion 90°" },
+]
+gegenbewegung = []
+gegenbewegung_hinweis = "A4 nennt für die Extension 0° keinen Muskel."
+agonisten = [
+  "flexor-hallucis-longus-r",
+]
+synergisten = []
+antagonisten = []
+hinweis = "Nur Skript 80° und Norkin 90°. Der A4-Abgleich nennt „0/0/90 (mehrere Quellen)“."
+quellen = [
+  "Muskeln: A4 (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "zehen2-5-mtp-extension"
+gelenk = "Zehengelenke"
+bewegung = "Zehen II–V, Grundgelenke (MTP): Extension"
+ausgangsstellung = "Zehe in 0°"
+normwert_grad = 40
+spanne = [40, 40]
+werte = [
+  { wert = 40, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 40, quelle = "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar) – laterale vier Zehen MTP 40°" },
+]
+gegenbewegung = ["zehen2-5-mtp-flexion"]
+agonisten = [
+  "extensor-digitorum-longus-r",
+  "extensor-digitorum-brevis-r",
+]
+synergisten = []
+antagonisten = [
+  "flexor-digitorum-longus-r",
+  "lumbricales-r",
+  "interossei-plantares-r",
+  "interossei-dorsales-r",
+]
+hinweis = "Skript und Norkin stimmen überein (40°)."
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "zehen2-5-mtp-flexion"
+gelenk = "Zehengelenke"
+bewegung = "Zehen II–V, Grundgelenke (MTP): Flexion"
+ausgangsstellung = "Zehe in 0°"
+normwert_grad = 60
+spanne = [40, 80]
+werte = [
+  { wert = 80, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4) – Skript-Wert, im A4-Abgleich doppelt so groß wie die Literatur" },
+  { wert = 40, quelle = "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar) – laterale vier Zehen MTP 40°" },
+]
+gegenbewegung = ["zehen2-5-mtp-extension"]
+agonisten = [
+  "flexor-digitorum-longus-r",
+  "lumbricales-r",
+  "interossei-plantares-r",
+  "interossei-dorsales-r",
+]
+synergisten = [
+  "flexor-digitorum-brevis-r",
+  "quadratus-plantae-r",
+]
+antagonisten = [
+  "extensor-digitorum-longus-r",
+  "extensor-digitorum-brevis-r",
+]
+hinweis = "Widerspruch aufgelöst, zwei Quellen: Skript 80°, Norkin 40°. Der A4-Abgleich nennt „40/0/40 (mehrere Quellen)“. Ohne Skript-Wert wäre das Mittel 40°. Im Unterricht nachfragen."
+quellen = [
+  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "zehen2-5-pip-flexion"
+gelenk = "Zehengelenke"
+bewegung = "Zehen II–V, Mittelgelenke (PIP): Flexion"
+ausgangsstellung = "Zehe in 0°"
+normwert_grad = 35
+spanne = [35, 35]
+werte = [
+  { wert = 35, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
+  { wert = 35, quelle = "https://www.orthopaedicsone.com/orthopaedicsone-articles-lesser-toe-joints-passive-range-of-motion/ (passiv gemessen; nur über den Abgleich in Skript-Abschnitt 4 belegt, Seite nicht abrufbar) – Mittelgelenke 35°" },
+]
+gegenbewegung = []
+gegenbewegung_hinweis = "A4 nennt für die Extension 0° keinen Muskel."
+agonisten = [
+  "flexor-digitorum-longus-r",
+  "flexor-digitorum-brevis-r",
+]
+synergisten = []
+antagonisten = []
+hinweis = "OrthopaedicsOne-Wert kommt nur über den A4-Abgleich (passiv gemessen)."
+quellen = [
+  "Muskeln: A4 (siehe docs/inhalte/bewegungen.md)",
+  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "https://www.orthopaedicsone.com/orthopaedicsone-articles-lesser-toe-joints-passive-range-of-motion/ (passiv gemessen; nur über den Abgleich in Skript-Abschnitt 4 belegt, Seite nicht abrufbar)",
+]
+
+[[bewegung]]
+id = "zehe1-abduktion"
+gelenk = "Zehengelenke"
+bewegung = "Großzehe: Abduktion"
+werte = []
+gegenbewegung = ["zehe1-adduktion"]
+agonisten = [
+  "abductor-hallucis-r",
+]
+synergisten = []
+antagonisten = [
+  "adductor-hallucis-r",
+]
+hinweis = "Nur Sichtbefund, kein Normwert in den Quellen. Arbeitsweise: Abductor hallucis verspannt das Längsgewölbe (DC, WP)"
+quellen = [
+  "Muskeln: A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "zehe1-adduktion"
+gelenk = "Zehengelenke"
+bewegung = "Großzehe: Adduktion"
+werte = []
+gegenbewegung = ["zehe1-abduktion"]
+agonisten = [
+  "adductor-hallucis-r",
+]
+synergisten = []
+antagonisten = [
+  "abductor-hallucis-r",
+]
+hinweis = "Nur Sichtbefund, kein Normwert in den Quellen. Arbeitsweise: Adductor hallucis unterstützt die Querverspannung des Fußgewölbes (DC, WP)"
+quellen = [
+  "Muskeln: A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "zehen2-5-abduktion"
+gelenk = "Zehengelenke"
+bewegung = "Zehen II–V: Abduktion"
+werte = []
+gegenbewegung = ["zehen2-5-adduktion"]
+agonisten = [
+  "interossei-dorsales-r",
+]
+synergisten = []
+antagonisten = [
+  "interossei-plantares-r",
+]
+hinweis = "Nur Sichtbefund, kein Normwert in den Quellen."
+quellen = [
+  "Muskeln: A3 (DC) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "zehen2-5-adduktion"
+gelenk = "Zehengelenke"
+bewegung = "Zehen II–V: Adduktion"
+werte = []
+gegenbewegung = ["zehen2-5-abduktion"]
+agonisten = [
+  "interossei-plantares-r",
+]
+synergisten = [
+  "lumbricales-r",
+]
+antagonisten = [
+  "interossei-dorsales-r",
+]
+hinweis = "Nur Sichtbefund, kein Normwert in den Quellen."
+quellen = [
+  "Muskeln: A3 (DC) (siehe docs/inhalte/bewegungen.md)",
+]
+
+[[bewegung]]
+id = "kleinzehe-abduktion"
+gelenk = "Zehengelenke"
+bewegung = "Kleinzehe: Abduktion"
+werte = []
+gegenbewegung = []
+gegenbewegung_hinweis = "Gegenbewegung (Adduktion der Kleinzehe) steht in keiner Quelle."
+agonisten = [
+  "abductor-digiti-minimi-r",
+]
+synergisten = []
+antagonisten = []
+hinweis = "Nur Sichtbefund, kein Normwert in den Quellen. Arbeitsweise: Verspannt das Längsgewölbe (DC)"
+quellen = [
+  "Muskeln: A3 (DC) (siehe docs/inhalte/bewegungen.md)",
+]
+
