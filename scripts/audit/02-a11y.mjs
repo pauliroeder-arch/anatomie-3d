@@ -104,7 +104,7 @@ await mitApp(async ({ browser, server }) => {
     await seite.evaluate(() => window.__atlas.waehle("gluteus-medius-r")); await seite.waitForTimeout(900);
     const url0 = seite.url();
     await seite.goBack({ timeout: 3000 }).catch(() => {}); await seite.waitForTimeout(600);
-    d.zurueckGeste = { url0, url1: seite.url(), auswahlDanach: await seite.evaluate(() => window.__atlas.auswahl()), seiteNoch: seite.url().startsWith(server.url) };
+    d.zurueckGeste = { url0, url1: seite.url(), auswahlDanach: await seite.evaluate(() => window.__atlas.auswahl()).catch(() => "Seite verlassen (kein __atlas)"), seiteNoch: seite.url().startsWith(server.url) };
     aus.dialoge[k] = d;
     await kontext.close();
   }

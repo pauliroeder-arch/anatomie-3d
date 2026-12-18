@@ -1,0 +1,1758 @@
+{
+ "se": {
+  "befunde": {
+   "01-poster": {
+    "text": "Ladebild",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "02-start": {
+    "text": "bereit",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "03-suche": {
+    "text": "Suche Vorschläge",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "04-karte": {
+    "text": "Karte Muskel",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 262,
+     "h": 307,
+     "vh": 667
+    }
+   },
+   "04b-karte-voll": {
+    "text": "Karte nach oben gezogen",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 0,
+     "h": 0
+    }
+   },
+   "04c-karte-runter": {
+    "text": "Karte nach unten gezogen",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 0,
+     "h": 0,
+     "hidden": true
+    }
+   },
+   "05-alle-ebenen": {
+    "text": "alle Ebenen an",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06-durchsicht-blatt": {
+    "text": "Ebenen-Blatt über Durchsicht",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 318,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06b-langdruck-blatt": {
+    "text": "Ebenen-Blatt per Langdruck",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 318,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "07-info-dialog": {
+    "text": "Info-Dialog",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "nachEscapeOffen": false
+   },
+   "08-heute": {
+    "text": "Lernzentrale Heute",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#heute-griff „Heute schließen“",
+      "w": 321,
+      "h": 30
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.heute-zeile „Muskeln · Sprunggelenkmusk“",
+      "zeilen": 2,
+      "h": 68
+     }
+    ],
+    "ueberRand": []
+   },
+   "09-leere-suche": {
+    "text": "leere Suche, Touren",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "10-tour": {
+    "text": "Tour Schritt 1",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "11-tour-2": {
+    "text": "Tour Schritt 2",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "12-nerv-karte": {
+    "text": "Nerv-Karte",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.eintrag „Foramen infrapiriforme“",
+      "zeilen": 3,
+      "h": 72
+     }
+    ],
+    "ueberRand": []
+   },
+   "13-knochen-karte": {
+    "text": "Knochen-Karte mit Darüber abfragen",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "14-quiz-an": {
+    "text": "Quiz an",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "15-quiz-frage": {
+    "text": "Quiz Frage",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.quiz-schritt „Name“",
+      "w": 58,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Muskeln“",
+      "w": 75,
+      "h": 36
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "16-quiz-aufloesung": {
+    "text": "Quiz aufgelöst",
+    "vw": 375,
+    "vh": 667,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   }
+  },
+  "log": [],
+  "konsolenfehler": [],
+  "fremde": []
+ },
+ "i15h": {
+  "befunde": {
+   "01-poster": {
+    "text": "Ladebild",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "02-start": {
+    "text": "bereit",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "03-suche": {
+    "text": "Suche Vorschläge",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "04-karte": {
+    "text": "Karte Muskel",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 362,
+     "h": 392,
+     "vh": 852
+    }
+   },
+   "04b-karte-voll": {
+    "text": "Karte nach oben gezogen",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 0,
+     "h": 0
+    }
+   },
+   "04c-karte-runter": {
+    "text": "Karte nach unten gezogen",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 0,
+     "h": 0,
+     "hidden": true
+    }
+   },
+   "05-alle-ebenen": {
+    "text": "alle Ebenen an",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06-durchsicht-blatt": {
+    "text": "Ebenen-Blatt über Durchsicht",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 318,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06b-langdruck-blatt": {
+    "text": "Ebenen-Blatt per Langdruck",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 318,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "07-info-dialog": {
+    "text": "Info-Dialog",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "nachEscapeOffen": false
+   },
+   "08-heute": {
+    "text": "Lernzentrale Heute",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#heute-griff „Heute schließen“",
+      "w": 339,
+      "h": 30
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.heute-zeile „Muskeln · Sprunggelenkmusk“",
+      "zeilen": 2,
+      "h": 68
+     }
+    ],
+    "ueberRand": []
+   },
+   "09-leere-suche": {
+    "text": "leere Suche, Touren",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "10-tour": {
+    "text": "Tour Schritt 1",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "11-tour-2": {
+    "text": "Tour Schritt 2",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "12-nerv-karte": {
+    "text": "Nerv-Karte",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.eintrag „Foramen infrapiriforme“",
+      "zeilen": 2,
+      "h": 54
+     }
+    ],
+    "ueberRand": []
+   },
+   "13-knochen-karte": {
+    "text": "Knochen-Karte mit Darüber abfragen",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "14-quiz-an": {
+    "text": "Quiz an",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "15-quiz-frage": {
+    "text": "Quiz Frage",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "16-quiz-aufloesung": {
+    "text": "Quiz aufgelöst",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   }
+  },
+  "log": [],
+  "konsolenfehler": [],
+  "fremde": []
+ },
+ "i15q": {
+  "befunde": {
+   "01-poster": {
+    "text": "Ladebild",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "02-start": {
+    "text": "bereit",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "03-suche": {
+    "text": "Suche Vorschläge",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "04-karte": {
+    "text": "Karte Muskel",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 124,
+     "h": 259,
+     "vh": 393
+    }
+   },
+   "05-alle-ebenen": {
+    "text": "alle Ebenen an",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06-durchsicht-blatt": {
+    "text": "Ebenen-Blatt über Durchsicht",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 252,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06b-langdruck-blatt": {
+    "text": "Ebenen-Blatt per Langdruck",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 254,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "07-info-dialog": {
+    "text": "Info-Dialog",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "nachEscapeOffen": false
+   },
+   "08-heute": {
+    "text": "Lernzentrale Heute",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#heute-griff „Heute schließen“",
+      "w": 341,
+      "h": 30
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.heute-zeile „Muskeln · Sprunggelenkmusk“",
+      "zeilen": 2,
+      "h": 68
+     }
+    ],
+    "ueberRand": []
+   },
+   "09-leere-suche": {
+    "text": "leere Suche, Touren",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "10-tour": {
+    "text": "Tour Schritt 1",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "11-tour-2": {
+    "text": "Tour Schritt 2",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "12-nerv-karte": {
+    "text": "Nerv-Karte",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.eintrag „Foramen infrapiriforme“",
+      "zeilen": 3,
+      "h": 72
+     }
+    ],
+    "ueberRand": []
+   },
+   "13-knochen-karte": {
+    "text": "Knochen-Karte mit Darüber abfragen",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "14-quiz-an": {
+    "text": "Quiz an",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "15-quiz-frage": {
+    "text": "Quiz Frage",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.quiz-schritt „Name“",
+      "w": 58,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Ansatz“",
+      "w": 66,
+      "h": 36
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "16-quiz-aufloesung": {
+    "text": "Quiz aufgelöst",
+    "vw": 852,
+    "vh": 393,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   }
+  },
+  "log": [],
+  "konsolenfehler": [],
+  "fremde": []
+ },
+ "i15pq": {
+  "befunde": {
+   "01-poster": {
+    "text": "Ladebild",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "02-start": {
+    "text": "bereit",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "03-suche": {
+    "text": "Suche Vorschläge",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "04-karte": {
+    "text": "Karte Muskel",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 124,
+     "h": 296,
+     "vh": 430
+    }
+   },
+   "05-alle-ebenen": {
+    "text": "alle Ebenen an",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06-durchsicht-blatt": {
+    "text": "Ebenen-Blatt über Durchsicht",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 253,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06b-langdruck-blatt": {
+    "text": "Ebenen-Blatt per Langdruck",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 254,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "07-info-dialog": {
+    "text": "Info-Dialog",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "nachEscapeOffen": false
+   },
+   "08-heute": {
+    "text": "Lernzentrale Heute",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#heute-griff „Heute schließen“",
+      "w": 389,
+      "h": 30
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "09-leere-suche": {
+    "text": "leere Suche, Touren",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "10-tour": {
+    "text": "Tour Schritt 1",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "11-tour-2": {
+    "text": "Tour Schritt 2",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "12-nerv-karte": {
+    "text": "Nerv-Karte",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.eintrag „Foramen infrapiriforme“",
+      "zeilen": 2,
+      "h": 54
+     }
+    ],
+    "ueberRand": []
+   },
+   "13-knochen-karte": {
+    "text": "Knochen-Karte mit Darüber abfragen",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "14-quiz-an": {
+    "text": "Quiz an",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "15-quiz-frage": {
+    "text": "Quiz Frage",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.quiz-schritt „Name“",
+      "w": 58,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Ursprung“",
+      "w": 81,
+      "h": 36
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "16-quiz-aufloesung": {
+    "text": "Quiz aufgelöst",
+    "vw": 932,
+    "vh": 430,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   }
+  },
+  "log": [],
+  "konsolenfehler": [],
+  "fremde": []
+ },
+ "ipadh": {
+  "befunde": {
+   "01-poster": {
+    "text": "Ladebild",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "02-start": {
+    "text": "bereit",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "03-suche": {
+    "text": "Suche Vorschläge",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "04-karte": {
+    "text": "Karte Muskel",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 616,
+     "h": 480,
+     "vh": 1194
+    }
+   },
+   "04b-karte-voll": {
+    "text": "Karte nach oben gezogen",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 0,
+     "h": 0
+    }
+   },
+   "04c-karte-runter": {
+    "text": "Karte nach unten gezogen",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 0,
+     "h": 0,
+     "hidden": true
+    }
+   },
+   "05-alle-ebenen": {
+    "text": "alle Ebenen an",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06-durchsicht-blatt": {
+    "text": "Ebenen-Blatt über Durchsicht",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 316,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06b-langdruck-blatt": {
+    "text": "Ebenen-Blatt per Langdruck",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 318,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "07-info-dialog": {
+    "text": "Info-Dialog",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "nachEscapeOffen": false
+   },
+   "08-heute": {
+    "text": "Lernzentrale Heute",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#heute-griff „Heute schließen“",
+      "w": 562,
+      "h": 30
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "09-leere-suche": {
+    "text": "leere Suche, Touren",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "10-tour": {
+    "text": "Tour Schritt 1",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "11-tour-2": {
+    "text": "Tour Schritt 2",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "12-nerv-karte": {
+    "text": "Nerv-Karte",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "13-knochen-karte": {
+    "text": "Knochen-Karte mit Darüber abfragen",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "14-quiz-an": {
+    "text": "Quiz an",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "15-quiz-frage": {
+    "text": "Quiz Frage",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.quiz-schritt „Name“",
+      "w": 58,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Ursprung“",
+      "w": 81,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Ansatz“",
+      "w": 66,
+      "h": 36
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "16-quiz-aufloesung": {
+    "text": "Quiz aufgelöst",
+    "vw": 834,
+    "vh": 1194,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   }
+  },
+  "log": [],
+  "konsolenfehler": [],
+  "fremde": []
+ },
+ "ipadq": {
+  "befunde": {
+   "01-poster": {
+    "text": "Ladebild",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "02-start": {
+    "text": "bereit",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "03-suche": {
+    "text": "Suche Vorschläge",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "04-karte": {
+    "text": "Karte Muskel",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 130,
+     "h": 688,
+     "vh": 834
+    }
+   },
+   "05-alle-ebenen": {
+    "text": "alle Ebenen an",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06-durchsicht-blatt": {
+    "text": "Ebenen-Blatt über Durchsicht",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 317,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06b-langdruck-blatt": {
+    "text": "Ebenen-Blatt per Langdruck",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 318,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "07-info-dialog": {
+    "text": "Info-Dialog",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "nachEscapeOffen": false
+   },
+   "08-heute": {
+    "text": "Lernzentrale Heute",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#heute-griff „Heute schließen“",
+      "w": 442,
+      "h": 30
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "09-leere-suche": {
+    "text": "leere Suche, Touren",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "10-tour": {
+    "text": "Tour Schritt 1",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "11-tour-2": {
+    "text": "Tour Schritt 2",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "12-nerv-karte": {
+    "text": "Nerv-Karte",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.eintrag „Foramen infrapiriforme“",
+      "zeilen": 2,
+      "h": 54
+     }
+    ],
+    "ueberRand": []
+   },
+   "13-knochen-karte": {
+    "text": "Knochen-Karte mit Darüber abfragen",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "14-quiz-an": {
+    "text": "Quiz an",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "15-quiz-frage": {
+    "text": "Quiz Frage",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.quiz-schritt „Name“",
+      "w": 58,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Ursprung“",
+      "w": 81,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Ansatz“",
+      "w": 66,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Innervation“",
+      "w": 94,
+      "h": 36
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "16-quiz-aufloesung": {
+    "text": "Quiz aufgelöst",
+    "vw": 1194,
+    "vh": 834,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   }
+  },
+  "log": [],
+  "konsolenfehler": [],
+  "fremde": []
+ },
+ "desk": {
+  "befunde": {
+   "01-poster": {
+    "text": "Ladebild",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "02-start": {
+    "text": "bereit",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "03-suche": {
+    "text": "Suche Vorschläge",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "04-karte": {
+    "text": "Karte Muskel",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": [],
+    "karteInfo": {
+     "y": 130,
+     "h": 754,
+     "vh": 900
+    }
+   },
+   "05-alle-ebenen": {
+    "text": "alle Ebenen an",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06-durchsicht-blatt": {
+    "text": "Ebenen-Blatt über Durchsicht",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 318,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "06b-langdruck-blatt": {
+    "text": "Ebenen-Blatt per Langdruck",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#blatt-durchsicht „Durchsichtigkeit dieser Eb“",
+      "w": 318,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "07-info-dialog": {
+    "text": "Info-Dialog",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [],
+    "nachEscapeOffen": false
+   },
+   "08-heute": {
+    "text": "Lernzentrale Heute",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#heute-griff „Heute schließen“",
+      "w": 442,
+      "h": 30
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "09-leere-suche": {
+    "text": "leere Suche, Touren",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "10-tour": {
+    "text": "Tour Schritt 1",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "11-tour-2": {
+    "text": "Tour Schritt 2",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "12-nerv-karte": {
+    "text": "Nerv-Karte",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.eintrag „Foramen infrapiriforme“",
+      "zeilen": 2,
+      "h": 54
+     }
+    ],
+    "ueberRand": []
+   },
+   "13-knochen-karte": {
+    "text": "Knochen-Karte mit Darüber abfragen",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "14-quiz-an": {
+    "text": "Quiz an",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "15-quiz-frage": {
+    "text": "Quiz Frage",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.quiz-schritt „Name“",
+      "w": 58,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Ursprung“",
+      "w": 81,
+      "h": 36
+     }
+    ],
+    "umbruch": [],
+    "ueberRand": []
+   },
+   "16-quiz-aufloesung": {
+    "text": "Quiz aufgelöst",
+    "vw": 1440,
+    "vh": 900,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": []
+   }
+  },
+  "log": [],
+  "konsolenfehler": [],
+  "fremde": []
+ }
+}
