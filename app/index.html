@@ -1102,7 +1102,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 }
 .pruefung.da { opacity: 1; transform: none; }
 .pruefung-kopf { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; }
-.pruefung-kopf h2 { flex: 1 1 auto; margin: 0; font: 600 20px/1.2 var(--ui); }
+.pruefung-kopf h2 { flex: 1 1 auto; margin: 0; font: 600 clamp(17px, 5vw, 20px)/1.2 var(--ui); white-space: nowrap; }
 .pruefung-kopf .schliessen { margin: 0; }
 .pruefung[data-phase="wahl"] #pruefung-beenden, .pruefung[data-phase="ende"] #pruefung-beenden { display: none; }
 .pruefung-inhalt { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 14px; align-content: start; padding: 2px 2px 4px 0; }
@@ -1128,7 +1128,9 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .pruef-mic { flex: none; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
 .pruef-mic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .pruef-mic[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis); }
+.pruef-antwort.fertig { min-height: 0; max-height: 4.6em; padding: 8px 12px; font-size: 15px; color: var(--leise); }
 .pruef-rueck { display: grid; gap: 12px; animation: licht 220ms var(--aus); }
+.pruef-rueck > .pruef-knoepfe { position: sticky; bottom: -4px; padding: 10px 0 4px; background: #182029; box-shadow: 0 -10px 12px -4px #182029; }
 .pruef-feld { display: grid; gap: 6px; }
 .pruef-feld h3 { margin: 0; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
 .pruef-zeilen { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
@@ -1142,7 +1144,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .pruef-karte p { margin: 0 0 6px; }
 .pruef-quelle { display: inline-block; min-height: 32px; margin-right: 10px; color: var(--eis); overflow-wrap: anywhere; }
 .pruef-ki { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--glas-hell); font-size: 15px; line-height: 1.4; }
-.pruef-prozent { margin: 0; font: 600 26px/1.2 var(--ui); }
+.pruef-prozent { margin: 0; font: 600 22px/1.25 var(--ui); }
 .pruef-uebersicht { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .pruef-uzeile { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 52px; padding: 6px 14px 6px 10px; border-radius: 16px; background: var(--glas-hell); }
 .pruef-uname em { font: italic 600 15px/1.25 var(--schrift); }

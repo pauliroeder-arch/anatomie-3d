@@ -71,6 +71,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   let kontext = null;
   let engstellen = null;
   let lauf = null; // { p, dauer, takt, mic, … }
+  let ebenenVorher = null; // Ebenen vor der Prüfung: kommen am Ende zurück
   let wahl = { thema: "querbeet", fokus: null, kapitel: null, dauer: STANDARD_DAUER };
 
   // ---------- Fähigkeiten (alle optional) ----------
@@ -155,7 +156,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     thema.setAttribute("aria-label", "Thema");
     thema.append(bau("h3", "", "Thema"));
     const reihe = bau("div", "pruef-reihe");
-    for (const [id, text] of [["fokus", "Knochen oder Gelenk"], ["kapitel", "Kapitel"], ["querbeet", "Querbeet"]]) {
+    for (const [id, text] of [["fokus", "Knochen/Gelenk"], ["kapitel", "Kapitel"], ["querbeet", "Querbeet"]]) {
       const b = knopf(text, "pruef-wahl", () => {
         wahl.thema = id;
         zeichneWahl();
@@ -248,6 +249,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     }
     atlas.waehle?.(null, { karte: false });
     atlas.viewer?.setzeMarkStil?.("eis");
+    ebenenVorher ??= { ...(atlas.ebenenAn?.() ?? {}) };
     lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, engstellen }), dauer: wahl.dauer, takt: null, aktuell: null, rueck: null, mic: null };
     lauf.aktuell = lauf.p.aktuell();
     lauf.takt = fenster.setInterval(zeitBand, 1000);
@@ -352,6 +354,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     feld.setAttribute("spellcheck", "false");
     feld.placeholder = a.schritt.art === "uai" ? "z. B. Ursprung …, Ansatz …, Innervation …" : "Deine Antwort";
     feld.disabled = Boolean(lauf.rueck);
+    if (lauf.rueck) {
+      feld.rows = 2;
+      feld.classList.add("fertig");
+    }
     if (lauf.rueck) feld.value = lauf.rueck.antwort;
     feld.addEventListener("focus", () => fenster.setTimeout(() => feld.scrollIntoView?.({ block: "nearest" }), 250));
     feld.addEventListener("keydown", (e) => {
@@ -507,6 +513,14 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     zeichneGespraech();
   }
 
+  function stelleEbenenWiederHer() {
+    const vorher = ebenenVorher;
+    ebenenVorher = null;
+    if (!vorher) return;
+    const jetzt = atlas.ebenenAn?.() ?? {};
+    for (const [ebene, an] of Object.entries(vorher)) if (jetzt[ebene] !== an) atlas.zeigeEbene?.(ebene, an);
+  }
+
   // ---------- Ende ----------
   function zeichneEnde() {
     zeigen.abbrechen();
@@ -515,6 +529,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.viewer?.setzeMarkStil?.("karmin");
     atlas.quizZeige?.(null);
     atlas.waehle?.(null, { karte: false });
+    stelleEbenenWiederHer();
     const u = lauf.p.uebersicht();
     blatt.dataset.phase = "ende";
     const teile = [];
@@ -525,7 +540,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
         fortschritt.meldeAntwort({ kapitel: kapitelId(z.struktur), richtig: z.status === "sicher" });
       }
     }
-    teile.push(bau("p", "pruef-prozent", `Kernbegriffe getroffen: ${u.getroffenProzent} %`));
+    teile.push(bau("p", "pruef-prozent", `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
     teile.push(bau("p", "pruef-sub", u.besprochen ? `${u.besprochen} ${u.besprochen === 1 ? "Struktur" : "Strukturen"} besprochen` : "Noch nichts besprochen."));
     const ul = bau("ul", "pruef-uebersicht");
     for (const z of u.zeilen) {
@@ -609,6 +624,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     zeigen.abbrechen();
     stoppeSprache();
     atlas.viewer?.setzeMarkStil?.("karmin");
+    atlas.quizZeige?.(null);
+    stelleEbenenWiederHer();
     offen = false;
     blatt.classList.remove("da");
     clearTimeout(schliessTimer);
