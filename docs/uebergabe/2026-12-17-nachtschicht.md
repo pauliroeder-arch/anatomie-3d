@@ -19,10 +19,10 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **gemergt 08:12** (66 Bewegungen, 45 mit Mittelwert; Prüfskript OK) |
 | Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
 | Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **wieder angestoßen 12:51** |
-| Knochen-Relief (Teil A) + Röntgenblick | session_01N3Bf6LSfR2H3ffZq6JNGS9 | claude/knochen-relief | pipeline/relief.py, viewer.js, knochen.glb | **gemergt 23:47** (knochen.glb +21 %, Bildzeit +2 %); Asset neu `/_blob/047c062b…`. Folge: Patella mit durchsichtig, Auswahl-Glimmen |
+| Knochen-Relief (Teil A) + Röntgenblick | session_01N3Bf6LSfR2H3ffZq6JNGS9 | claude/knochen-relief | pipeline/relief.py, viewer.js, knochen.glb | gemergt inkl. Folge (Patella durchsichtig, Eis-Glimmen) 00:08 – abgeschlossen |
 | QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **gemergt 13:38** (npm test 296; e2e beim Kind 245/248, Rest Zeit/Last) – abgeschlossen. Offen: Quiz-Schritt-Chips 36 px (P1b) |
 | QA-Robust (Audit-Aufträge 4+7+8) | session_01N3Bf6PJ5ZRfQU37sKuu97K | claude/qa-robust | rueckweg-stapel.js (neu), main.js, ebenenblatt.js, oberflaeche.js, fortschritt.js, Tests | **gemergt 13:50** (npm test 307; e2e beim Kind 256/256) – abgeschlossen. Am echten Gerät prüfen: Zurück-Geste, Kontrast Glas über 3D |
-| Bewegungs-Modus (P10) | session_01N3Bf6MQXCoa5hoVeon4RUp | claude/modus-bewegung | bewegung*.js, winkelmesser.js, Heute-Einstieg | **läuft ab 14:04** |
+| Bewegungs-Modus (P10) | session_01N3Bf6MQXCoa5hoVeon4RUp | claude/modus-bewegung | bewegung*.js, winkelmesser, app/data/bewegungen.json, scripts/baue_bewegungen.py | **gemergt 00:08** (npm test 376; e2e 312/313, Rest Kameraflug-Zeit unter Last, einzeln grün). Bilder geprüft (Knie, Hüfte ok). Nutzer-Stichprobe Anatomie (Ebenen/Richtungen) erbeten |
 | P9 Mündliche Prüfung (UI) | session_01N3Bf6MR3iSsZtMiB53Tbvi | claude/p9-pruefung | pruefung.js, pruefungsblatt.js | **gemergt + live 00:04** (npm test 357, e2e 301/301); sample auf modelTier default korrigiert; Fähigkeiten tts/dictation/sample deklariert – abgeschlossen |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
@@ -74,6 +74,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 18.12. 23:55: **Release Relief/Röntgenblick** – e2e 296/296; Artifact → `1797634483-6dcd`; lernatlas main → `3dec67b`.
 
 - 19.12. 00:04: **Release Mündliche Prüfung** – Artifact → `1797635073-7266` (Fähigkeiten: assets, db, user, tts, dictation, sample); lernatlas main → `3b2e6bb`.
+
+- 19.12. 00:10: lokale `build/` wird neu gebaut (build_knochen + modell), damit pytest hier wieder stimmt (test_geometrie las veraltete anker.json); embreex in .venv installiert.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
