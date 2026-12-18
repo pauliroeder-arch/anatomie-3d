@@ -888,14 +888,18 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
   .heute { bottom: calc(var(--rand) + var(--dock-h) + 12px); }
   .heute-chip { background: var(--glas-hell); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-/* Handy hoch/iPad: der Heute-Chip liegt frei über der Bühne in der Zeile der linken Chips (Isoliert, Zurück, Ausgeblendet).
-   js/heuteblatt.js setzt --heute-x (neben den ersten linken Chip) und body[data-heute-reihe]: "neben" = es ist Platz, sonst
-   "unter" = die linken Chips rücken 52 px nach unten. Der Heute-Chip gehört nicht zur Kopfhöhe: das Modell rahmt sich wie zuvor. */
+/* Handy hoch/iPad: der Heute-Chip steht in der Flex-Zeile .chips (js/heuteblatt.js zieht ihn dorthin) und bricht mit den anderen
+   Chips um statt zu überlappen; zu eng → kompakt (Ring + Zahl). Zurück- und Ausgeblendet-Chip rücken per --chips-versatz. */
+.heute-chip-kurz { display: none; }
+.heute-chip.kompakt .heute-chip-text { display: none; }
+.heute-chip.kompakt .heute-chip-kurz { display: inline; font-variant-numeric: tabular-nums slashed-zero; }
+.heute-chip.kompakt { padding-right: 12px; gap: 8px; }
 @media (max-width: 899.98px) and (min-height: 501px) {
-  .heute-chip { grid-area: auto; position: absolute; left: 0; top: calc(var(--kopf-h) + 8px); translate: var(--heute-x, 0px) 0; }
-  body[data-heute-reihe="unter"]:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) :is(.isoliert, .zurueck-chip, .weg-chip) { translate: 0 52px; }
-  body:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) :is(.hinweis) { translate: 0 52px; }
-  body:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) .gesten { translate: -50% 52px; }
+  .chips { flex-wrap: wrap; row-gap: 8px; }
+  .chips .heute-chip { flex: 0 0 auto; }
+  body:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) :is(.zurueck-chip, .weg-chip) { translate: 0 var(--chips-versatz, 0px); }
+  body:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) .hinweis { translate: 0 calc(52px + var(--chips-zeile2, 0px)); }
+  body:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) .gesten { translate: -50% calc(52px + var(--chips-zeile2, 0px)); }
 }
 /* Handy quer: das Blatt füllt den freien Kasten zwischen Dock und Kartenspalte */
 @media (orientation: landscape) and (max-height: 500px) {

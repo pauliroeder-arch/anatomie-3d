@@ -89,7 +89,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     r.removeAttribute("role");
     r.setAttribute("aria-hidden", "true");
     r.removeAttribute("aria-label");
-    const kinder = [r, bau("span", "heute-chip-text", text)];
+    const kurz = d.faellig.length ? String(d.faellig.length) : d.hatDaten ? "0" : "Heute";
+    const kinder = [r, bau("span", "heute-chip-text", text), bau("span", "heute-chip-kurz", kurz)];
     if (d.serie.tage > 0) {
       const sp = bau("span", "heute-chip-serie");
       sp.append(flamme(), dokument.createTextNode(d.serie.tage === 1 ? "1 Tag" : `${d.serie.tage} Tage`));
@@ -375,31 +376,38 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       return starteQuiz(optionen);
     };
   }
-  // Chip-Zeile (Handy hoch): neben den ersten linken Chip, wenn Platz ist, sonst rücken die linken Chips nach unten (CSS)
-  const linke = ["isoliert", "zurueck-chip", "weg-chip"].map(el);
+  // Chip-Zeile (Handy hoch/iPad): der Heute-Chip steht mit Isoliert- und Region-Chip in einer gemeinsamen Flex-Zeile (.chips,
+  // Umbruch statt Überlappung); passt es nicht, wird er kompakt (Ring + Zahl), dann bricht die Zeile um. Auf Desktop und im
+  // Querformat bleibt er unter der Suche im Kopf. Die Chips Zurück und Ausgeblendet (fest positioniert) rücken per --chips-versatz.
+  const chips = dokument.querySelector(".chips");
+  const kopfOrt = chip.parentElement;
   const phoneHoch = fenster.matchMedia?.("(max-width: 899.98px) and (min-height: 501px)");
+  const sichtbar = (c) => c && !c.hidden && c.offsetParent !== null;
   function ordneChips() {
-    const body = dokument.body;
-    const sichtbar = linke.filter((c) => c && !c.hidden && c.offsetParent !== null);
-    let reihe = "unter";
-    let x = 0;
-    if (!phoneHoch?.matches || chip.hidden) reihe = "neben";
-    else if (!sichtbar.length) reihe = "neben";
-    else {
-      const erster = sichtbar.reduce((a, b) => (b.offsetTop < a.offsetTop ? b : a));
-      x = erster.offsetLeft + erster.offsetWidth + 10 - 10;
-      if (erster.offsetLeft + erster.offsetWidth + 10 + chip.offsetWidth <= fenster.innerWidth - 10) reihe = "neben";
+    const imChips = Boolean(phoneHoch?.matches && chips);
+    if (imChips && chip.parentElement !== chips) chips.prepend(chip);
+    else if (!imChips && chip.parentElement !== kopfOrt) kopfOrt.append(chip);
+    chip.classList.remove("kompakt");
+    let zeilen = 1;
+    const andere = ["isoliert", "region-chip"].some((id) => sichtbar(el(id)));
+    if (imChips && sichtbar(chip)) {
+      const umbricht = () => [...chips.children].filter(sichtbar).some((c) => c.offsetTop > chip.offsetTop + 4);
+      if (umbricht()) {
+        chip.classList.add("kompakt");
+        if (umbricht()) zeilen = 2;
+      }
     }
-    if (reihe === "neben" && sichtbar.length && phoneHoch?.matches) chip.style.setProperty("--heute-x", `${x}px`);
-    else chip.style.removeProperty("--heute-x");
-    if (body.dataset.heuteReihe !== reihe) body.dataset.heuteReihe = reihe;
+    const versatz = imChips && sichtbar(chip) && (zeilen === 2 || !andere) ? 52 : 0;
+    dokument.body.style.setProperty("--chips-versatz", `${versatz}px`);
+    dokument.body.style.setProperty("--chips-zeile2", zeilen === 2 ? "52px" : "0px");
   }
   if (typeof fenster.ResizeObserver === "function") {
     const beobachter = new fenster.ResizeObserver(ordneChips);
-    [chip, ...linke].forEach((c) => c && beobachter.observe(c));
+    [chip, ...["isoliert", "region-chip", "zurueck-chip", "weg-chip"].map(el)].forEach((c) => c && beobachter.observe(c));
   }
-  new fenster.MutationObserver(ordneChips).observe(dokument.body, { attributes: true, attributeFilter: ["hidden"], subtree: true, childList: false });
+  new fenster.MutationObserver(ordneChips).observe(dokument.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
   fenster.addEventListener("resize", ordneChips);
+  phoneHoch?.addEventListener?.("change", ordneChips);
   fortschritt.beiAenderung(() => {
     try {
       const d = lies();
