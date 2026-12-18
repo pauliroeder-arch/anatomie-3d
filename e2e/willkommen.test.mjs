@@ -28,6 +28,8 @@ test("Willkommen kommt einmal, vor der Gesten-Hilfe, und ist im Info-Dialog wied
   const blatt = seite.locator("#willkommen");
   await blatt.waitFor({ state: "visible", timeout: 8000 });
   assert.match(await blatt.innerText(), /Physiotherapie-Ausbildung/);
+  assert.match(await blatt.innerText(), /Bewegungsapparat in 3D.*Ursprung, Ansatz, Innervation und Funktion/s);
+  assert.doesNotMatch(await blatt.innerText(), /Becken|Wirbelsäule/);
   assert.match(await blatt.innerText(), /DocCheck, Wikipedia.*ohne Gewähr/s);
   assert.equal(await seite.locator("#gesten").isHidden(), true, "Gesten-Hilfe wartet");
   await seite.locator("#willkommen-zu").click();
