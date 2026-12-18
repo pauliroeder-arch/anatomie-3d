@@ -238,14 +238,17 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     k.disabled = Boolean(gesperrt);
     unten.append(k);
   }
-  if (aufgleiten) [gesamt, ...bloecke, noten].filter(Boolean).forEach((knoten, i) => {
+  // Bewertung und Knöpfe bilden den Fuß, der beim Scrollen am Boden des Blatts bleibt (über dem Dock)
+  const fuss = neu("div", "quiz-fuss");
+  fuss.append(...(noten ? [noten] : []), unten);
+  if (aufgleiten) [gesamt, ...bloecke, fuss].filter(Boolean).forEach((knoten, i) => {
     knoten.classList.add("quiz-aufgleiten");
     knoten.style.setProperty("--i", String(i));
   });
   element.dataset.quiz = "wertung";
   delete element.dataset.art;
   delete element.dataset.mehrfach;
-  element.replaceChildren(kopf, gesamt, ...bloecke, ...(noten ? [noten] : []), karte, unten);
+  element.replaceChildren(kopf, gesamt, ...bloecke, karte, fuss);
   element.hidden = false;
   titel.focus({ preventScroll: true });
 }

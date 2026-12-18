@@ -289,12 +289,13 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .quizleiste:has(#quiz-ende:not([hidden])) .quiz-hinweis { display: none; }
 /* Eine Zeile: Stand (kürzt mit …), schmaler Balken, „Abfrage beenden“; die lange Zahl bleibt nur für Vorlesehilfen */
 .quizleiste:has(#quiz-ende:not([hidden])) .quiz-stand { flex: 1 1 0; min-width: 0; display: flex; }
-.quizleiste:has(#quiz-ende:not([hidden])) .quiz-anweisung { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.quizleiste:has(#quiz-ende:not([hidden])) .quiz-anweisung { min-width: 0; align-self: center; white-space: normal; overflow-wrap: normal; font-size: 15px; line-height: 1.2; } /* bricht um statt abzuschneiden */
 .quizleiste:has(#quiz-ende:not([hidden])) .quiz-zahl {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .quizleiste:has(#quiz-ende:not([hidden])) .quiz-balken { flex: 0 0 clamp(36px, 14vw, 72px); }
 .quizleiste:has(#quiz-ende:not([hidden])) #quiz-ende { flex: none; padding: 0 12px; }
+@media (orientation: landscape) and (max-height: 500px) { .quizleiste:has(#quiz-ende:not([hidden])) .quiz-balken { flex-basis: 28px; } }
 
 /* Hinweis als schwebende Zeile unter der Suche */
 .hinweis {
@@ -588,6 +589,13 @@ body.tastatur .antwort-fuss { display: none; }
   .antwort-meldung { font-size: 13px; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) { .antwort-chip, .antwort-chip[data-zustand="falsch"] { transition: none; animation: none; } .antwort-chip:not(:disabled):active { transform: none; } }
+/* Auflösung: Bewertung und Knöpfe bleiben am Boden des Blatts (über dem Dock), die Ergebnisse scrollen darüber */
+.quiz-fuss { position: sticky; bottom: -18px; z-index: 1; margin: 12px -4px -18px; padding: 8px 4px 18px; background: #161d24; border-top: 1px solid var(--haar); display: grid; gap: 8px; }
+.quiz-fuss .quiz-bewertung { margin-top: 0; padding-top: 0; border-top: 0; }
+.quiz-fuss .quiz-bewertung-frage { display: none; }
+.quiz-fuss .quiz-knoepfe button { min-height: 44px; }
+.quiz-fuss .quiz-knoepfe button:first-child:not(:only-child) { color: var(--text); background: var(--glas-hell); border-color: var(--haar); }
+.quiz-fuss .quiz-knoepfe button:last-child:not(:only-child) { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
 /* Bildschirmtastatur offen (visualViewport, siehe oberflaeche.js): Blatt sitzt direkt über der Tastatur, das Dock macht Platz */
 body.tastatur .ebenen, body.tastatur .zurueck, body.tastatur .gesten { visibility: hidden; }
 body.tastatur .kopf { translate: 0 var(--vv-oben, 0px); grid-template-rows: 0 auto; row-gap: 0; }
