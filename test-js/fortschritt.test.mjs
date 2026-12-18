@@ -347,6 +347,7 @@ test("nur lokal: Stand überlebt ein Neuladen, auch Karten", async () => {
 test("lokal + Datenbank: vereinigt, jüngere Bewertung gewinnt, Vergessenes bleibt weg", async () => {
   const lokal = {
     version: 1,
+    von: "u1",
     geschafft: ["a", "b"],
     karten: { k: { fach: 3, faellig: 100, z: 2000 }, alt: { fach: 2, faellig: 50, z: 100 } },
     grab: ["b-db"],
@@ -364,7 +365,7 @@ test("lokal + Datenbank: vereinigt, jüngere Bewertung gewinnt, Vergessenes blei
   assert.equal(f.karte("k").fach, 3, "lokal jünger");
   assert.equal(f.karte("alt").fach, 5, "Datenbank jünger");
   assert.deepEqual(protokoll.at(-1).geschafft, ["a", "b", "c"]);
-  assert.equal(JSON.parse(speicher.daten.get(KEY)).grab, undefined, "Grabstein nach dem Schreiben weg");
+  assert.equal(JSON.parse(speicher.daten.get(`${KEY}.u1`)).grab, undefined, "Grabstein nach dem Schreiben weg");
 });
 
 test("kaputter oder fremder localStorage-Inhalt: leer anfangen, nichts wirft", () => {
@@ -390,4 +391,49 @@ test("Speicher voll, gesperrt oder zu groß: Sitzungsstand geht weiter", () => {
   f.merke("k".repeat(300));
   for (let i = 0; i < 1400; i++) f.merke(`${i}`.padEnd(299, "x"));
   assert.ok(!gross.daten.has(KEY) || gross.daten.get(KEY).length <= 400_000);
+});
+
+test("geteiltes Gerät: Schlüssel je Person, fremder allgemeiner Stand geht nicht ins Konto", async () => {
+  const speicher = lokalSpeicher();
+  // Ohne Konto: allgemeiner Schlüssel
+  const anonym = erstelleFortschritt({ speicher });
+  anonym.merke("fremd");
+  assert.ok(speicher.daten.has(KEY));
+  // Person u1 meldet sich am selben Gerät an: bekommt den allgemeinen Stand nicht
+  const { claude } = ersatz();
+  const f = erstelleFortschritt({ claude, speicher });
+  assert.equal(f.hat("fremd"), true, "bis die Person bekannt ist, gilt der allgemeine Stand");
+  await f.bereit;
+  assert.equal(f.hat("fremd"), false);
+  f.merke("meins");
+  assert.ok(speicher.daten.has(`${KEY}.u1`));
+  assert.equal(JSON.parse(speicher.daten.get(`${KEY}.u1`)).von, "u1");
+  assert.equal(JSON.parse(speicher.daten.get(KEY)).geschafft.includes("meins"), false, "allgemeiner Schlüssel bleibt unberührt");
+  // Zweite Person am selben Gerät sieht „meins“ nicht
+  const zweite = { use: async (n) => (n === "user" ? { id: async () => "u2" } : null) };
+  const g = erstelleFortschritt({ claude: zweite, speicher });
+  await g.bereit;
+  assert.equal(g.hat("meins"), false);
+  assert.equal(g.hat("fremd"), false);
+  // u1 kommt zurück: eigener Stand ist da
+  const h = erstelleFortschritt({ claude, speicher });
+  await h.bereit;
+  assert.equal(h.hat("meins"), true);
+});
+
+test("allgemeiner Stand stammt von genau dieser ID: wird übernommen; sonst nicht", async () => {
+  const stand = (von) => JSON.stringify({ version: 1, ...(von ? { von } : {}), geschafft: ["a"] });
+  const eigen = lokalSpeicher({ start: { [KEY]: stand("u1") } });
+  const claude = ersatz().claude;
+  const f = erstelleFortschritt({ claude, speicher: eigen });
+  await f.bereit;
+  assert.equal(f.hat("a"), true);
+  const fremd = lokalSpeicher({ start: { [KEY]: stand("u9") } });
+  const g = erstelleFortschritt({ claude: ersatz().claude, speicher: fremd });
+  await g.bereit;
+  assert.equal(g.hat("a"), false);
+  const anonym = lokalSpeicher({ start: { [KEY]: stand(null) } });
+  const h = erstelleFortschritt({ claude: ersatz().claude, speicher: anonym });
+  await h.bereit;
+  assert.equal(h.hat("a"), false, "anonymer Stand wird nicht automatisch übernommen");
 });

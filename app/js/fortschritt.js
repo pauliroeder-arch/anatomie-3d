@@ -13,6 +13,7 @@ const gueltigeKarte = (k) =>
 export const LOKAL_SCHLUESSEL = "atlas.lernstand.v1"; // Version im Schlüssel: ein anderes Format bekommt einen neuen
 export const LOKAL_MAX = 400_000; // Zeichen: größer wird nicht lokal gespeichert (Browser-Speicher ist knapp)
 const MAX_EINTRAEGE = 5000;
+const MAX_ID = 200;
 
 /** Aus gespeicherten Daten (Datenbank oder lokal): Strings bis 300 Zeichen und Karten { fach, faellig, z } mit gültigen Zahlen. */
 function bereinige(daten) {
@@ -35,10 +36,14 @@ function gelesen(dok) {
 function lokalGelesen(roh) {
   try {
     const daten = JSON.parse(roh);
-    if (daten?.version !== 1) return { geschafft: [], karten: {}, grab: [] };
-    return { ...bereinige(daten), grab: Array.isArray(daten.grab) ? daten.grab.filter(gueltig).slice(0, MAX_EINTRAEGE) : [] };
+    if (daten?.version !== 1) return { geschafft: [], karten: {}, grab: [], von: null };
+    return {
+      ...bereinige(daten),
+      grab: Array.isArray(daten.grab) ? daten.grab.filter(gueltig).slice(0, MAX_EINTRAEGE) : [],
+      von: typeof daten.von === "string" && daten.von.length <= MAX_ID ? daten.von : null, // Person, von der der Stand stammt
+    };
   } catch {
-    return { geschafft: [], karten: {}, grab: [] };
+    return { geschafft: [], karten: {}, grab: [], von: null };
   }
 }
 
@@ -67,27 +72,58 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
       return null;
     }
   };
+  // Schlüssel: ohne bekannte Person der allgemeine; sobald die Nutzer-ID da ist, `<allgemein>.<id>` (geteilte Geräte).
+  // Der allgemeine Stand geht nie automatisch in ein Konto über – nur, wenn er von genau dieser ID stammt (`von`).
   let lokalGeht = false;
+  let lokalId = null;
+  let allgemeinVon = null;
+  const ausAllgemein = { geschafft: new Set(), karten: new Map(), grab: new Set() };
+  const lokalSchluessel = () => (lokalId ? `${LOKAL_SCHLUESSEL}.${lokalId}` : LOKAL_SCHLUESSEL);
+  const holeLokal = (schluessel) => {
+    const roh = holeSpeicher()?.getItem(schluessel);
+    return roh ? lokalGelesen(roh) : null;
+  };
   try {
-    const roh = holeSpeicher()?.getItem(LOKAL_SCHLUESSEL);
     lokalGeht = holeSpeicher() !== null;
-    if (roh) {
-      const lokal = lokalGelesen(roh);
-      lokal.geschafft.forEach((s) => geschafft.add(s));
-      for (const [s, k] of Object.entries(lokal.karten)) karten.set(s, k);
-      lokal.grab.forEach((s) => grab.add(s));
+    const lokal = holeLokal(LOKAL_SCHLUESSEL);
+    if (lokal) {
+      allgemeinVon = lokal.von;
+      lokal.geschafft.forEach((s) => (geschafft.add(s), ausAllgemein.geschafft.add(s)));
+      for (const [s, k] of Object.entries(lokal.karten)) (karten.set(s, k), ausAllgemein.karten.set(s, k.z));
+      lokal.grab.forEach((s) => (grab.add(s), ausAllgemein.grab.add(s)));
     }
   } catch {
     lokalGeht = false;
   }
   function sichereLokal() {
     try {
-      const roh = JSON.stringify({ version: 1, geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...(grab.size ? { grab: [...grab] } : {}) });
+      const roh = JSON.stringify({ version: 1, ...(lokalId ? { von: lokalId } : {}), geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...(grab.size ? { grab: [...grab] } : {}) });
       if (roh.length > LOKAL_MAX) return;
-      holeSpeicher()?.setItem(LOKAL_SCHLUESSEL, roh);
+      holeSpeicher()?.setItem(lokalSchluessel(), roh);
     } catch {
       /* gesperrt oder voll: der Stand gilt dann nur für diese Sitzung */
     }
+  }
+  /** Die Person ist bekannt: Stand aus dem allgemeinen Schlüssel nur behalten, wenn er von ihr stammt; dazu ihr eigener Stand. */
+  function zuPerson(id) {
+    if (!id || typeof id !== "string" || id.length > MAX_ID || lokalId === id) return;
+    lokalId = id;
+    try {
+      if (allgemeinVon !== id) {
+        for (const s of ausAllgemein.geschafft) geschafft.delete(s);
+        for (const [s, z] of ausAllgemein.karten) if (karten.get(s)?.z === z) karten.delete(s);
+        for (const s of ausAllgemein.grab) grab.delete(s);
+      }
+      const eigen = holeLokal(lokalSchluessel());
+      if (eigen) {
+        eigen.geschafft.forEach((s) => !grab.has(s) && geschafft.add(s));
+        for (const [s, k] of Object.entries(eigen.karten)) if (!grab.has(s) && !(karten.get(s)?.z >= k.z)) karten.set(s, k);
+        eigen.grab.forEach((s) => grab.add(s));
+      }
+    } catch {
+      /* gesperrt: der Stand bleibt, wie er ist */
+    }
+    sichereLokal();
   }
 
   const stand = () => standVon(geschafft, Object.fromEntries(karten));
@@ -176,6 +212,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     const db = await claude?.use?.("db");
     const user = await claude?.use?.("user");
     const id = await user?.id();
+    zuPerson(id);
     if (!db || !id) return null;
     const doc = db.doc(`data/users/${id}/quiz`);
     return { doc, gelesen: gelesen(await doc.get()) };
