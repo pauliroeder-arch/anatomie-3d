@@ -25,6 +25,9 @@ const KNOCHEN = 0xdccfb2;
 const MUSKEL = 0x9e3b35;
 const SEHNE = 0xd9d5ca; // silbrig-weiß
 const SEHNE_RAUHEIT = 0.4; // Sehnen glänzen etwas mehr als der Muskelbauch
+const ROENTGEN = 0.2; // Deckkraft der Strukturen, die die gewählte verdecken (Röntgenblick)
+const ROENTGEN_PAUSE = 600; // ms: höchstens so oft wird die Verdeckung beim Drehen geprüft (danach einmal in Ruhe)
+const GELENK_RADIUS = 0.09; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
 // Aussehen je Gewebe: Farbe, Rauheit, eigene Deckkraft (Schleimbeutel scheinen durch), Versatz zur Kamera (dünner
 // Gelenkknorpel auf dem Knochen zeichnet vor ihm).
@@ -215,6 +218,9 @@ class Viewer {
   #beiWeg = null;
   #zeiger = new Map();
   #strahl = new THREE.Raycaster();
+  #roentgen = new Set(); // IDs der Netze vor der gewählten Struktur, die für die Dauer der Auswahl durchsichtig sind
+  #roentgenZeit = 0;
+  #roentgenTimer = null;
   #schwerpunkte = new Map();
   #schildAnker = null;
   #auswahl = null; // zuletzt gewählte Struktur, auch für später geladene Ebenen
@@ -573,6 +579,7 @@ class Viewer {
     if (!ausSchleife || jetzt - this.#letzteBewegung > RUHE_MS) this.#bildzeiten = [];
     else this.#bildzeiten.push(this.bildzeitHaken ?? jetzt - this.#letzteBewegung);
     this.#letzteBewegung = jetzt;
+    this.#planeRoentgen(jetzt);
     if (this.#bildzeiten.length > NOTBREMSE_BILDER) this.#bildzeiten.shift();
     if (this.#obergrenze > OBERGRENZE_NOT && this.#bildzeiten.length >= NOTBREMSE_BILDER) {
       const mittel = this.#bildzeiten.reduce((a, b) => a + b, 0) / this.#bildzeiten.length;
@@ -586,7 +593,8 @@ class Viewer {
     }
   }
 
-  /** Notbremse: Sheen und Clearcoat aus, die Netze bleiben sonst gleich (neue Ebenen starten gleich ohne). */
+  /** Notbremse: Sheen, Clearcoat und die Mikrostruktur der Knochen aus, die Netze bleiben sonst gleich (neue Ebenen
+   *  starten gleich ohne). Relief (AO, Grat, Mulde) kostet kaum etwas und bleibt. */
   #vereinfacheMaterialien() {
     for (const netz of this.objekte.values()) {
       for (const material of [netz.material, netz.userData.durchschein?.material]) {
@@ -597,6 +605,7 @@ class Viewer {
         this.#umgebungsMaterialien.delete(material);
         material.needsUpdate = true;
       }
+      if (netz.material?.userData.uniforms) netz.material.userData.uniforms.uMikro.value = 0; // Knochen: ohne Mikrostruktur
     }
     this.zeichneBald();
   }
@@ -792,8 +801,101 @@ class Viewer {
       this.#wendeFreiAn();
     }
     const rahmen = fliegen && struktur ? this.#rahmenVon(struktur) : null;
-    if (rahmen) this.fliegeZu(rahmen);
+    if (rahmen) this.fliegeZu(rahmen, rahmen.klein ? { richtung: this.#freiesteRichtung(struktur, rahmen) } : {});
+    this.#fuehreRoentgenAus();
     this.zeichneBald();
+  }
+
+  /** Netze, die die Sichtpunkte der Struktur verdecken: Sichtlinien von der Kamera (`von`) auf bis zu `n` Punkte; ein
+   *  Netz davor (außer den eigenen) zählt. Gibt Anteil verdeckter Punkte und die verdeckenden Netze zurück. */
+  #verdeckung(struktur, von, n = 24) {
+    const { punkte, toleranz, eigene } = this.#sichtZiele(struktur, n);
+    if (!punkte.length) return { anteil: 0, netze: new Set() };
+    const kandidaten = [...this.objekte.values()].filter(
+      (netz) =>
+        netz.visible && !eigene.has(netz) && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id) &&
+        this.ebenen.get(netz.userData.ebene)?.visible && (!netz.userData.geist || this.#roentgen.has(netz.userData.id)) &&
+        (netz.userData.deckkraft ?? 1) >= 1,
+    );
+    const netze = new Set();
+    let verdeckt = 0;
+    const r = new THREE.Raycaster();
+    for (const p of punkte) {
+      const weg = new THREE.Vector3().subVectors(p, von);
+      const laenge = weg.length();
+      r.set(von, weg.divideScalar(laenge));
+      r.far = Math.max(0, laenge - toleranz);
+      const treffer = r.intersectObjects(kandidaten, false);
+      if (treffer.length) verdeckt += 1;
+      for (const t of treffer) netze.add(t.object);
+    }
+    return { anteil: verdeckt / punkte.length, netze };
+  }
+
+  /** Punkte, an denen man die Struktur sieht: Netzpunkte (eigenes Netz) oder ihre Anker (auf dem Knochen, dessen eigene
+   *  Fläche dann nicht verdeckt). `toleranz`: so viel davor zählt nicht als Verdeckung. */
+  #sichtZiele(struktur, n) {
+    const holeNetz = (netz) => {
+      const lage = netz.geometry.getAttribute("position");
+      const schritt = Math.max(1, Math.floor(lage.count / n));
+      netz.updateWorldMatrix(true, false);
+      const aus = [];
+      for (let i = 0; i < lage.count && aus.length < n; i += schritt) aus.push(new THREE.Vector3().fromBufferAttribute(lage, i).applyMatrix4(netz.matrixWorld));
+      return aus;
+    };
+    if (EIGENES_NETZ.has(struktur.typ)) {
+      const netz = this.objekte.get(struktur.id);
+      return netz?.visible ? { punkte: holeNetz(netz), toleranz: 0.0015, eigene: new Set([netz]) } : { punkte: [], toleranz: 0, eigene: new Set() };
+    }
+    const eigene = new Set((struktur.knochen ?? []).map((id) => this.objekte.get(id)).filter(Boolean));
+    return { punkte: (struktur.anker ?? []).slice(0, n).map((p) => new THREE.Vector3(...p)), toleranz: MARKER_TIEFE, eigene };
+  }
+
+  /** Röntgenblick: Ist die gewählte Struktur teilweise (mehr als ein Zwölftel der Sichtpunkte) verdeckt, werden die Netze
+   *  davor für die Dauer der Auswahl durchsichtig (ROENTGEN); Abwählen oder freie Sicht stellt sie zurück. */
+  #fuehreRoentgenAus() {
+    clearTimeout(this.#roentgenTimer);
+    this.#roentgenTimer = null;
+    const struktur = this.#auswahl;
+    let neu = new Set();
+    if (struktur) {
+      this.kamera.updateMatrixWorld();
+      const { anteil, netze } = this.#verdeckung(struktur, this.kamera.position);
+      if (anteil > 0.08) neu = new Set([...netze].map((netz) => netz.userData.id));
+    }
+    const gleich = neu.size === this.#roentgen.size && [...neu].every((id) => this.#roentgen.has(id));
+    if (gleich) return;
+    this.#roentgen = neu;
+    this.#materialien();
+  }
+
+  /** Beim Drehen nachführen, gedrosselt: höchstens alle ROENTGEN_PAUSE ms (nicht nach der Notbremse), sonst erst in Ruhe. */
+  #planeRoentgen(jetzt) {
+    if (!this.#auswahl && !this.#roentgen.size) return;
+    clearTimeout(this.#roentgenTimer);
+    this.#roentgenTimer = setTimeout(() => this.#fuehreRoentgenAus(), RUHE_MS + 50);
+    if (this.#obergrenze > OBERGRENZE_NOT && jetzt - this.#roentgenZeit > ROENTGEN_PAUSE) {
+      this.#roentgenZeit = jetzt;
+      this.#fuehreRoentgenAus();
+      this.#roentgenTimer = setTimeout(() => this.#fuehreRoentgenAus(), RUHE_MS + 50);
+    }
+  }
+
+  /** Blickrichtung (von der Mitte zur Kamera) mit den wenigsten verdeckten Sichtpunkten unter zwölf Richtungen rund
+   *  um das Gelenk, leicht von oben; bei Gleichstand die nächste zur jetzigen. Für kleine Strukturen im Gelenk. */
+  #freiesteRichtung(struktur, rahmen) {
+    const jetzt = new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
+    const abstand = Math.max(0.3, rahmen.radius * 3);
+    const hoehe = THREE.MathUtils.degToRad(12);
+    let beste = null;
+    for (let k = 0; k < 12; k++) {
+      const w = (k * Math.PI) / 6;
+      const richtung = new THREE.Vector3(Math.cos(hoehe) * Math.sin(w), Math.sin(hoehe), Math.cos(hoehe) * Math.cos(w));
+      const { anteil } = this.#verdeckung(struktur, rahmen.mitte.clone().addScaledVector(richtung, abstand), 6);
+      const wert = anteil - 0.02 * richtung.dot(jetzt);
+      if (!beste || wert < beste.wert) beste = { wert, richtung };
+    }
+    return beste?.richtung ?? jetzt;
   }
 
   /** Anteil (0–1) der geprüften Sichtlinien, auf denen eines dieser Netze zuerst getroffen wird: von acht waagerechten
@@ -1251,9 +1353,11 @@ class Viewer {
       // Muskeln: Die Punktfarbe des Modells trägt den Sehnenanteil (Rot, 0 bis 1; Z-Anatomy-Material „Tendon“).
       // Reine Sehnen haben das Aussehen „sehne“ und sind ganz silbrig-weiß.
       const sehnenanteil = gewebe === "muskel" && netz.geometry.hasAttribute("color");
+      // Knochen: COLOR_0 trägt das gebackene Relief (R = Umgebungsverdeckung, G = Grat, B = Mulde; pipeline/relief.py).
+      const relief = gewebe === "knochen" && netz.geometry.hasAttribute("color");
       const art = artVon(gewebe);
       const achse = art === "muskel" || art === "nerv" || art === "sehne" ? laengsachse(netz.geometry) : null;
-      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
+      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, relief, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
       if (netz.material.userData.mitUmgebung) this.#umgebungsMaterialien.add(netz.material);
       Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
       if (konstruiert) netz.userData.teil = "konstruiert";
@@ -1302,6 +1406,7 @@ class Viewer {
         ? ebene === "knochen" || Boolean(rolle)
         : l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id);
       const geist = ebene !== "knochen" && !eigen;
+      const roe = !geist && this.#roentgen.has(id);
       const material = netz.material;
       const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;
       const warn = Math.max(l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0, this.#warm.has(id) ? 1 : 0);
@@ -1313,13 +1418,13 @@ class Viewer {
       material.userData.uniforms.uRolleMuster.value = rf?.muster ?? 0;
       if (rf) material.userData.uniforms.uRolleFarbe.value.set(rf.farbe);
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
-      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
+      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : roe ? ROENTGEN : 1) * deckkraft * fade;
       if (material.transparent !== material.opacity < 1) {
         material.transparent = material.opacity < 1;
         material.needsUpdate = true;
       }
-      material.depthWrite = !geist && deckkraft >= 1 && fade >= 1;
-      netz.userData.geist = geist;
+      material.depthWrite = !geist && !roe && deckkraft >= 1 && fade >= 1;
+      netz.userData.geist = geist || roe; // durchsichtig: Tipps gehen hindurch
       const schein = netz.userData.durchschein?.material;
       if (schein) {
         schein.userData.uniforms.uBlass.value = blass;
@@ -1432,7 +1537,9 @@ class Viewer {
       const netz = this.objekte.get(struktur.id);
       if (!netz) return null;
       const kugel = new THREE.Box3().setFromObject(netz).getBoundingSphere(new THREE.Sphere());
-      return { mitte: kugel.center, radius: kugel.radius };
+      // Kleine Strukturen im Gelenk (Kreuzbänder, Menisken, Knorpel): das Gelenk als Ganzes zeigen, nicht bildschirmfüllend
+      const klein = struktur.typ === "band" || struktur.typ === "knorpel";
+      return { mitte: kugel.center, radius: klein ? Math.max(kugel.radius, GELENK_RADIUS) : kugel.radius, klein };
     }
     const anker = (struktur.anker ?? []).map((punkt) => new THREE.Vector3(...punkt));
     if (!anker.length) return null;
@@ -1566,6 +1673,7 @@ uniform float uRolleMuster;
 uniform vec3 uRolleFarbe;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
+uniform float uMikro;
 varying vec3 vAchseW;
 varying vec3 vAchseV;
 float zufall3(vec3 p) {
@@ -1609,6 +1717,31 @@ vec3 hoeckerNormal(vec3 n, float h, float amp) {
   return normalize(abs(det) * n - grad);
 }
 `;
+
+// Gebackenes Relief der Knochen (COLOR_0: R = Umgebungsverdeckung, G = Grat, B = Mulde): Verdeckung dunkelt sanft ab (nie
+// unter die Hälfte), Grate werden etwas heller, Mulden etwas dunkler und wärmer.
+const RELIEF_FARBE = /* glsl */ `
+#ifdef USE_COLOR
+ao = vColor.r;
+grat = vColor.g;
+mulde = vColor.b;
+#endif
+diffuseColor.rgb *= mix(0.4, 1.0, smoothstep(0.7, 1.0, ao));
+diffuseColor.rgb *= 1.0 + 0.6 * (grat - 0.12) - 0.7 * mulde;
+diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 0.93, 0.74), clamp(mulde * 1.5, 0.0, 1.0) * 0.45);`;
+// Muskeln: Die Punktfarbe (Rot) ist der Sehnenanteil und mischt die Sehnenfarbe ein.
+const SEHNEN_FARBE = /* glsl */ `
+#ifdef USE_COLOR
+sehnenanteil = clamp(vColor.r, 0.0, 1.0);
+diffuseColor.rgb = mix(diffuseColor.rgb, uSehnenFarbe, sehnenanteil);
+#endif`;
+// Weiches Streiflicht: ein Licht, das mit der Kamera mitgeht und flach von der Seite auf die Fläche fällt. Es zeichnet
+// Grate und Mulden bei jeder Drehung nach; die Verdeckung dämpft es in Gruben.
+const RELIEF_STREIF = /* glsl */ `
+{
+  float streif = max(dot(normal, normalize(vec3(0.84, 0.38, 0.40))), 0.0);
+  reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.0, 0.9, 0.76) * (RECIPROCAL_PI * 0.8 * streif * mix(0.35, 1.0, ao));
+}`;
 
 /** Oberflächenart je Gewebe: welche Struktur im Shader liegt und welche Zusatzschichten das Material trägt.
  *  `sheen` (seidiger Faszienschimmer) und `clearcoat` (feuchter Film) kosten Bildzeit und gehen bei der Notbremse aus.
@@ -1661,11 +1794,11 @@ function laengsachse(geometrie) {
  *  zur Sehnenfarbe und macht die Fläche glatter und perlmuttartiger. Die Punktfarbe selbst färbt nichts. `versatz`: zur
  *  Kamera hin versetzt (polygonOffset), damit ein dünner Belag nicht im Knochen darunter flackert. `achse`: Längsachse
  *  des Netzes. `einfach`: ohne Sheen und Clearcoat (Notbremse). */
-function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
+function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, relief = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
   const eigenschaften = ARTEN[art];
   const { struktur: strukturArt, bump = 0, fasern = [0, 0], kontrast = 0, wrap = 0, tint = [1, 1, 1] } = eigenschaften;
   const zusatz = !!(eigenschaften.sheen || eigenschaften.clearcoat);
-  const grundwerte = { color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil };
+  const grundwerte = { color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil || relief };
   const material = zusatz ? new THREE.MeshPhysicalMaterial(grundwerte) : new THREE.MeshStandardMaterial(grundwerte);
   if (zusatz && !einfach) {
     if (eigenschaften.sheen) {
@@ -1694,15 +1827,20 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
     uGrund: grund,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
     uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
+    uMikro: { value: einfach ? 0 : 1 }, // Knochen: feine Mikrostruktur (0 bei schwachen Geräten)
   };
   material.userData.uniforms = uniforms;
   material.userData.art = art;
   // Höhenverlauf `struktur` (−1 bis 1) je Art; Fasern blenden dort aus, wo die Fläche quer zur Achse steht (Enden, Kuppen).
   const farbteil = {
-    knochen: `float struktur = knochenStruktur(vWelt);
+    knochen: `float struktur = uMikro > 0.5 ? knochenStruktur(vWelt) : 0.0;
 float hohl = clamp(-struktur * 1.3, 0.0, 1.0);
 diffuseColor.rgb *= 1.0 + 0.05 * struktur;
-diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.93, 0.72), hohl * 0.75);`,
+diffuseColor.rgb *= mix(vec3(1.0), vec3(1.05, 0.93, 0.72), hohl * 0.75);
+float ao = 1.0;
+float grat = 0.0;
+float mulde = 0.0;
+${relief ? RELIEF_FARBE : ""}`,
     faser: `float laengs = 1.0 - smoothstep(0.35, 0.95, abs(dot(normalize(vNormal), vAchseV)));
 float struktur = faser(vWelt, normalize(vAchseW), ${fasern[0].toFixed(1)}, ${fasern[1].toFixed(1)}) * laengs * (1.0 - 0.85 * sehnenanteil);
 diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`,
@@ -1734,10 +1872,7 @@ vAchseV = normalize(mat3(modelViewMatrix) * uAchse);`,
       .replace(
         "#include <color_fragment>",
         `float sehnenanteil = 0.0;
-#ifdef USE_COLOR
-sehnenanteil = clamp(vColor.r, 0.0, 1.0);
-diffuseColor.rgb = mix(diffuseColor.rgb, uSehnenFarbe, sehnenanteil);
-#endif
+${sehnenanteil ? SEHNEN_FARBE : ""}
 ${farbteil}
 float abstand = 1e6;
 for (int i = 0; i < ${MAX_ANKER}; i++) {
@@ -1764,7 +1899,7 @@ roughnessFactor = clamp(roughnessFactor + 0.08 * struktur, 0.0, 1.0);`,
 material.sheenColor *= 1.0 + 0.8 * sehnenanteil;
 #endif`,
       )
-      .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${randlicht}`)
+      .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${randlicht}${relief ? RELIEF_STREIF : ""}`)
       .replace(
         "#include <colorspace_fragment>",
         `#include <colorspace_fragment>
@@ -1776,7 +1911,7 @@ gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
 gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-5-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
+  material.customProgramCacheKey = () => `gewebe-6-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}`;
   return material;
 }
 

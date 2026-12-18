@@ -1,8 +1,8 @@
 {
   "_hinweis": "Artifact-Assets der Modelle (Artifact e76484a4-ed4d-4964-b374-49102f0145ee). Nach jeder Änderung an app/models/*.glb neu hochladen (upload_asset) und hier die url und sha256 eintragen.",
   "knochen": {
-    "url": "/_blob/7f0bd67b9300c89c68b4e05356231f80",
-    "sha256": "dbd7a667471893076a22ee13744f50f1237d9d95806c4ee8e2febb2038cb8cb1"
+    "url": "/_blob/047c062b7544433a52841c482200e5b5",
+    "sha256": "6d851e27a506e13ddef53d87f1307bc2c4c434d7f00e8e883d66890baf5074ee"
   },
   "baender": {
     "url": "/_blob/b28961790438dc980cf4c63f943d32ff",
