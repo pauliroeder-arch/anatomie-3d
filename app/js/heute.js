@@ -1,0 +1,242 @@
+// Lernzentrale „Heute“: reine Logik ohne DOM und ohne Uhr (der Zeitpunkt kommt von außen). Tagesziel, Serie, Kapitel,
+// Schwächen und der Speicherstand `heute` { ziel, zielZ, log, zuletzt }. Tage sind Lerntag-Nummern aus `tagVon`
+// (Wechsel um 04:00 Uhr). Alles hier ist freundlich gemeint: nichts wird bestraft, Zahlen kommen nur aus echten Antworten.
+import { tagVon } from "./leitner.js";
+import { EBENE_DER_ART, abfragbar } from "./quiz.js";
+import { schluessel } from "./pruefen.js";
+
+export const ZIELE = [5, 10, 20];
+export const STANDARD_ZIEL = 10;
+export const ZAEHLER_TAGE = 400; // Antwortzahl je Tag (für die Serie) so lange behalten
+export const FEHLER_TAGE = 30; // Fehler je Kapitel nur so lange behalten
+export const SCHWAECHE_TAGE = 14; // Fenster für „Hier lohnt sich Üben“
+export const MIN_FEHLER = 2; // darunter ist es Zufall, keine Schwäche
+export const MAX_SCHWAECHEN = 3;
+const MAX_ID = 300;
+const ARTEN = ["tour", "quiz", "struktur"];
+
+const gueltigeId = (s) => typeof s === "string" && s.length > 0 && s.length <= MAX_ID;
+const ganz = (x, min = 0) => Number.isInteger(x) && x >= min;
+
+/** Vorgabe: Tagesziel 10, kein Log, nichts „zuletzt“. */
+export function heuteLeer() {
+  return { ziel: STANDARD_ZIEL, zielZ: 0, log: {}, zuletzt: null };
+}
+
+/** Aus gespeicherten Daten (auch aus alten ohne `heute`): ungültige Teile entfallen, fehlende gelten als Vorgabe. */
+export function normalisiereHeute(roh) {
+  const heute = heuteLeer();
+  if (!roh || typeof roh !== "object" || Array.isArray(roh)) return heute;
+  if (ZIELE.includes(roh.ziel)) heute.ziel = roh.ziel;
+  if (Number.isFinite(roh.zielZ) && roh.zielZ > 0) heute.zielZ = roh.zielZ;
+  if (roh.log && typeof roh.log === "object") {
+    for (const [tag, e] of Object.entries(roh.log).slice(0, ZAEHLER_TAGE + 5)) {
+      if (!ganz(Number(tag)) || !e || typeof e !== "object" || !ganz(e.a, 1)) continue;
+      const eintrag = { a: e.a, z: ZIELE.includes(e.z) ? e.z : heute.ziel };
+      if (e.f && typeof e.f === "object") {
+        const f = {};
+        for (const [kapitel, n] of Object.entries(e.f).slice(0, 200)) if (gueltigeId(kapitel) && ganz(n, 1)) f[kapitel] = n;
+        if (Object.keys(f).length) eintrag.f = f;
+      }
+      heute.log[String(Number(tag))] = eintrag;
+    }
+  }
+  const z = roh.zuletzt;
+  if (z && typeof z === "object" && ARTEN.includes(z.art) && gueltigeId(z.id) && Number.isFinite(z.z)) heute.zuletzt = { art: z.art, id: z.id, z: z.z };
+  return heute;
+}
+
+/** Kanonische Zeichenkette (Schlüssel sortiert) für „hat sich etwas geändert“. */
+export function heuteKanon(heute) {
+  const h = heute ?? heuteLeer();
+  const tage = Object.keys(h.log ?? {}).sort((a, b) => a - b);
+  return JSON.stringify([
+    h.ziel,
+    h.zielZ,
+    tage.map((t) => [t, h.log[t].a, h.log[t].z, Object.entries(h.log[t].f ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))]),
+    h.zuletzt ? [h.zuletzt.art, h.zuletzt.id, h.zuletzt.z] : null,
+  ]);
+}
+
+/** Zwei Stände (zwei Geräte) zusammenführen: je Tag und Kapitel der größere Zähler, Ziel und „zuletzt“ der jüngere. */
+export function vereinigeHeute(a, b) {
+  const heute = heuteLeer();
+  const neuerZiel = (b?.zielZ ?? 0) > (a?.zielZ ?? 0) ? b : a;
+  heute.ziel = neuerZiel?.ziel ?? STANDARD_ZIEL;
+  heute.zielZ = neuerZiel?.zielZ ?? 0;
+  for (const quelle of [a, b]) {
+    for (const [tag, e] of Object.entries(quelle?.log ?? {})) {
+      const da = heute.log[tag];
+      if (!da) {
+        heute.log[tag] = structuredClone(e);
+        continue;
+      }
+      if (e.a > da.a) {
+        da.a = e.a;
+        da.z = e.z;
+      }
+      for (const [kapitel, n] of Object.entries(e.f ?? {})) {
+        da.f ??= {};
+        da.f[kapitel] = Math.max(da.f[kapitel] ?? 0, n);
+      }
+    }
+  }
+  const zuletzt = [a?.zuletzt, b?.zuletzt].filter(Boolean).sort((x, y) => y.z - x.z)[0];
+  heute.zuletzt = zuletzt ? { ...zuletzt } : null;
+  return heute;
+}
+
+/** Alte Einträge entfernen (Fehler nach FEHLER_TAGE, Zähler nach ZAEHLER_TAGE). */
+function raeume(heute, tag) {
+  for (const t of Object.keys(heute.log)) {
+    if (Number(t) < tag - ZAEHLER_TAGE) delete heute.log[t];
+    else if (Number(t) < tag - FEHLER_TAGE) delete heute.log[t].f;
+  }
+  return heute;
+}
+
+/** Stand nach einer Antwort zum Zeitpunkt `ms`: Zähler +1, bei `richtig === false` ein Fehler im Kapitel. Neues Objekt. */
+export function meldeAntwort(heute, { ms, kapitel, richtig }) {
+  const neu = structuredClone(heute);
+  const tag = tagVon(ms);
+  const e = (neu.log[tag] ??= { a: 0, z: neu.ziel });
+  e.a += 1;
+  e.z = neu.ziel;
+  if (richtig === false && gueltigeId(kapitel)) {
+    e.f ??= {};
+    e.f[kapitel] = (e.f[kapitel] ?? 0) + 1;
+  }
+  return raeume(neu, tag);
+}
+
+/** Neues Tagesziel (5, 10 oder 20); andere Werte ändern nichts. */
+export function setzeZiel(heute, ziel, ms) {
+  if (!ZIELE.includes(ziel) || ziel === heute.ziel) return heute;
+  return { ...structuredClone(heute), ziel, zielZ: ms };
+}
+
+/** Woran die Person zuletzt war: Art `tour`, `quiz` oder `struktur` mit ID. Ungültiges ändert nichts. */
+export function merkeZuletzt(heute, { art, id }, ms) {
+  if (!ARTEN.includes(art) || !gueltigeId(id)) return heute;
+  return { ...structuredClone(heute), zuletzt: { art, id, z: ms } };
+}
+
+/** Tagesziel am Lerntag `tag`: Antworten, Ziel, Anteil 0…1, erreicht. */
+export function tagesStand(heute, tag) {
+  const antworten = heute.log[tag]?.a ?? 0;
+  return { antworten, ziel: heute.ziel, anteil: Math.min(1, antworten / heute.ziel), erreicht: antworten >= heute.ziel };
+}
+
+/** Wochentag eines Lerntags, Montag = 0 (Tag 0 ist Donnerstag, der 1.1.1970). */
+export const wochentag = (tag) => (((tag + 3) % 7) + 7) % 7;
+const wocheVon = (tag) => Math.floor((tag + 3) / 7);
+
+/** Serie: Tage in Folge mit erreichtem Tagesziel, bis einschließlich `tag`. Ein Tag ohne erreichtes Ziel je Woche (Mo–So)
+ *  ist frei und bricht nichts ab; er zählt aber auch nicht mit. Der heutige Tag bricht nie ab, solange er noch läuft.
+ *  Status: "laeuft" (Serie > 0), "neu" (es gab früher erreichte Tage, jetzt keine Serie) oder "keine" (noch nie). */
+export function serie(heute, tag) {
+  const erreicht = (t) => {
+    const e = heute.log[t];
+    return Boolean(e) && e.a >= (t === tag ? heute.ziel : e.z);
+  };
+  const tage = Object.keys(heute.log).map(Number);
+  if (!tage.length) return { tage: 0, status: "keine", heuteErreicht: false };
+  const frueh = Math.min(...tage);
+  const heuteErreicht = erreicht(tag);
+  let n = heuteErreicht ? 1 : 0;
+  let freiInWoche = null;
+  for (let t = tag - 1; t >= frueh; t--) {
+    if (erreicht(t)) {
+      n += 1;
+    } else {
+      const woche = wocheVon(t);
+      if (freiInWoche === woche) break;
+      freiInWoche = woche;
+    }
+  }
+  const frueher = tage.some((t) => t <= tag && erreicht(t));
+  return { tage: n, status: n > 0 ? "laeuft" : frueher ? "neu" : "keine", heuteErreicht };
+}
+
+/** Freundlicher Satz zur Serie. */
+export function serienText({ tage, status }) {
+  if (status === "laeuft") return tage === 1 ? "1 Tag in Folge" : `${tage} Tage in Folge`;
+  if (status === "neu") return "Neue Serie – du schaffst das";
+  return "Erreiche dein Tagesziel und starte eine Serie";
+}
+
+/** Satz zum Tagesziel. */
+export function zielText({ antworten, ziel, erreicht }) {
+  if (erreicht) return "Tagesziel geschafft";
+  const rest = ziel - antworten;
+  return rest === 1 ? "Noch 1 Antwort bis zum Ziel" : `Noch ${rest} Antworten bis zum Ziel`;
+}
+
+// ---------- Kapitel ----------
+
+const EBENEN_ORDNUNG = ["knochen", "baender", "nerven", "muskeln"];
+const EBENEN_TITEL = { knochen: "Knochen", baender: "Bänder", nerven: "Nerven", muskeln: "Muskeln" };
+
+/** Kennung des Kapitels einer Struktur: Ebene und Feinregion („muskeln|Oberarmmuskeln“). */
+export function kapitelId(struktur) {
+  return `${EBENE_DER_ART[struktur.typ] ?? struktur.ebene}|${struktur.region || "Weitere"}`;
+}
+
+/** Kapitel aus den Strukturen: eine Struktur je Schlüssel (links und rechts zählen einmal), nur Abfragbares, in
+ *  Datenreihenfolge. [{ id, ebene, region, titel, schluessel }] */
+export function kapitelAus(strukturen) {
+  const kapitel = new Map();
+  for (const s of strukturen) {
+    if (!abfragbar(s)) continue;
+    const id = kapitelId(s);
+    if (!kapitel.has(id)) {
+      const ebene = EBENE_DER_ART[s.typ];
+      const region = s.region || "Weitere";
+      kapitel.set(id, { id, ebene, region, titel: `${EBENEN_TITEL[ebene]} · ${region}`, schluessel: [] });
+    }
+    const liste = kapitel.get(id).schluessel;
+    const key = schluessel(s);
+    if (!liste.includes(key)) liste.push(key);
+  }
+  return [...kapitel.values()];
+}
+
+/** Sicher gewusst: als geschafft vermerkt und – falls bewertet – nicht zuletzt „Nochmal“ (Fach 1). */
+export const sicherGewusst = (key, { hat, karte }) => hat(key) && (karte(key)?.fach ?? 2) >= 2;
+
+/** Stand eines Kapitels: sicher gewusst, gesamt, Anteil 0…1, angefangen (mindestens eine Antwort gespeichert). */
+export function kapitelStand(kapitel, { hat, karte }) {
+  const gesamt = kapitel.schluessel.length;
+  const sicher = kapitel.schluessel.filter((key) => sicherGewusst(key, { hat, karte })).length;
+  const angefangen = kapitel.schluessel.some((key) => hat(key) || karte(key));
+  return { sicher, gesamt, anteil: gesamt ? sicher / gesamt : 0, angefangen };
+}
+
+/** Reihenfolge: angefangene (unfertige) zuerst, dann unberührte, fertige zuletzt; innerhalb nach Ebene, dann Datenreihenfolge. */
+export function kapitelSortiert(kapitel, standVon) {
+  const rang = (k) => {
+    const s = standVon(k);
+    return s.angefangen && s.sicher < s.gesamt ? 0 : s.angefangen ? 2 : 1;
+  };
+  return kapitel
+    .map((k, i) => ({ k, i }))
+    .sort((a, b) => rang(a.k) - rang(b.k) || EBENEN_ORDNUNG.indexOf(a.k.ebene) - EBENEN_ORDNUNG.indexOf(b.k.ebene) || a.i - b.i)
+    .map(({ k }) => k);
+}
+
+/** Heute fällige Schlüssel (Reihenfolge der Eingabe). `karte(key)` liefert { faellig } oder null. */
+export const faelligVon = (schluesselListe, karte, tag) => schluesselListe.filter((key) => (karte(key)?.faellig ?? Infinity) <= tag);
+
+/** Die Kapitel mit den meisten Fehlern der letzten 14 Tage (höchstens 3, mindestens MIN_FEHLER); ohne Daten leer. */
+export function schwaechen(heute, kapitel, tag) {
+  const summe = new Map();
+  for (const [t, e] of Object.entries(heute.log)) {
+    if (Number(t) <= tag - SCHWAECHE_TAGE || Number(t) > tag) continue;
+    for (const [id, n] of Object.entries(e.f ?? {})) summe.set(id, (summe.get(id) ?? 0) + n);
+  }
+  return kapitel
+    .filter((k) => (summe.get(k.id) ?? 0) >= MIN_FEHLER)
+    .map((k) => ({ kapitel: k, fehler: summe.get(k.id) }))
+    .sort((a, b) => b.fehler - a.fehler || a.kapitel.titel.localeCompare(b.kapitel.titel, "de"))
+    .slice(0, MAX_SCHWAECHEN);
+}

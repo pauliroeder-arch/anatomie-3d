@@ -1,6 +1,7 @@
 // Merkt, welche Strukturen geschafft sind und in welchem Fach des Wiederholungsplans sie liegen: im privaten
 // Datenbereich der Person (claude.use("db")), sonst nur im Speicher. Gespeicherte Daten sind nie Markup.
 import { MAX_FACH, bewerteKarte, istFaellig, tagVon } from "./leitner.js";
+import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzeZiel, vereinigeHeute } from "./heute.js";
 
 export const ZEITLIMIT = 10_000;
 const MAX_LAENGE = 300;
@@ -17,7 +18,7 @@ const MAX_ID = 200;
 
 /** Aus gespeicherten Daten (Datenbank oder lokal): Strings bis 300 Zeichen und Karten { fach, faellig, z } mit gültigen Zahlen. */
 function bereinige(daten) {
-  if (!daten || typeof daten !== "object" || Array.isArray(daten)) return { geschafft: [], karten: {} };
+  if (!daten || typeof daten !== "object" || Array.isArray(daten)) return { geschafft: [], karten: {}, heute: normalisiereHeute(null) };
   const liste = daten.geschafft;
   const karten = {};
   if (daten.karten && typeof daten.karten === "object") {
@@ -25,7 +26,8 @@ function bereinige(daten) {
       if (gueltig(schluessel) && gueltigeKarte(k)) karten[schluessel] = { fach: k.fach, faellig: k.faellig, z: k.z };
     }
   }
-  return { geschafft: Array.isArray(liste) ? liste.filter(gueltig).slice(0, MAX_EINTRAEGE) : [], karten };
+  // `heute` (Tagesziel, Tageslog, zuletzt) ist neu: fehlt es in alten Daten, gelten die Vorgaben – nichts geht verloren.
+  return { geschafft: Array.isArray(liste) ? liste.filter(gueltig).slice(0, MAX_EINTRAEGE) : [], karten, heute: normalisiereHeute(daten.heute) };
 }
 
 function gelesen(dok) {
@@ -36,20 +38,20 @@ function gelesen(dok) {
 function lokalGelesen(roh) {
   try {
     const daten = JSON.parse(roh);
-    if (daten?.version !== 1) return { geschafft: [], karten: {}, grab: [], von: null };
+    if (daten?.version !== 1) return { geschafft: [], karten: {}, heute: normalisiereHeute(null), grab: [], von: null };
     return {
       ...bereinige(daten),
       grab: Array.isArray(daten.grab) ? daten.grab.filter(gueltig).slice(0, MAX_EINTRAEGE) : [],
       von: typeof daten.von === "string" && daten.von.length <= MAX_ID ? daten.von : null, // Person, von der der Stand stammt
     };
   } catch {
-    return { geschafft: [], karten: {}, grab: [], von: null };
+    return { geschafft: [], karten: {}, heute: normalisiereHeute(null), grab: [], von: null };
   }
 }
 
 /** Kanonische Form eines Standes (für den Vergleich „hat sich etwas geändert“). */
-const standVon = (geschafft, karten) =>
-  JSON.stringify([[...new Set(geschafft)].sort(), Object.entries(karten).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))]);
+const standVon = (geschafft, karten, heute) =>
+  JSON.stringify([[...new Set(geschafft)].sort(), Object.entries(karten).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)), heuteKanon(heute)]);
 
 export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = globalThis.document, uhr = () => Date.now(), speicher } = {}) {
   const geschafft = new Set();
@@ -57,6 +59,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
   // „Grabsteine“: lokal Vergessenes, bis es geschrieben ist; beim Vereinigen mit dem Gespeicherten wird es abgezogen.
   const grab = new Set();
   const hoerer = [];
+  let heuteDaten = normalisiereHeute(null); // Tagesziel, Tageslog, zuletzt (siehe heute.js)
   let status = "laedt";
   let dokument = null;
   let bekannt = ""; // zuletzt gelesener/geschriebener Stand: nur echte Änderungen schreiben
@@ -77,7 +80,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
   let lokalGeht = false;
   let lokalId = null;
   let allgemeinVon = null;
-  const ausAllgemein = { geschafft: new Set(), karten: new Map(), grab: new Set() };
+  const ausAllgemein = { geschafft: new Set(), karten: new Map(), grab: new Set(), heute: false };
   const lokalSchluessel = () => (lokalId ? `${LOKAL_SCHLUESSEL}.${lokalId}` : LOKAL_SCHLUESSEL);
   const holeLokal = (schluessel) => {
     const roh = holeSpeicher()?.getItem(schluessel);
@@ -91,13 +94,17 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
       lokal.geschafft.forEach((s) => (geschafft.add(s), ausAllgemein.geschafft.add(s)));
       for (const [s, k] of Object.entries(lokal.karten)) (karten.set(s, k), ausAllgemein.karten.set(s, k.z));
       lokal.grab.forEach((s) => (grab.add(s), ausAllgemein.grab.add(s)));
+      heuteDaten = lokal.heute;
+      ausAllgemein.heute = true;
     }
   } catch {
     lokalGeht = false;
   }
+  /** Das Feld `heute` fürs Speichern; ohne Inhalt (alle Vorgaben) fehlt es, damit alte Formate gleich bleiben. */
+  const heuteFeld = () => (heuteKanon(heuteDaten) === heuteKanon(heuteLeer()) ? {} : { heute: heuteDaten });
   function sichereLokal() {
     try {
-      const roh = JSON.stringify({ version: 1, ...(lokalId ? { von: lokalId } : {}), geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...(grab.size ? { grab: [...grab] } : {}) });
+      const roh = JSON.stringify({ version: 1, ...(lokalId ? { von: lokalId } : {}), geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...(grab.size ? { grab: [...grab] } : {}), ...heuteFeld() });
       if (roh.length > LOKAL_MAX) return;
       holeSpeicher()?.setItem(lokalSchluessel(), roh);
     } catch {
@@ -113,12 +120,14 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
         for (const s of ausAllgemein.geschafft) geschafft.delete(s);
         for (const [s, z] of ausAllgemein.karten) if (karten.get(s)?.z === z) karten.delete(s);
         for (const s of ausAllgemein.grab) grab.delete(s);
+        if (ausAllgemein.heute) heuteDaten = normalisiereHeute(null);
       }
       const eigen = holeLokal(lokalSchluessel());
       if (eigen) {
         eigen.geschafft.forEach((s) => !grab.has(s) && geschafft.add(s));
         for (const [s, k] of Object.entries(eigen.karten)) if (!grab.has(s) && !(karten.get(s)?.z >= k.z)) karten.set(s, k);
         eigen.grab.forEach((s) => grab.add(s));
+        heuteDaten = vereinigeHeute(heuteDaten, eigen.heute);
       }
     } catch {
       /* gesperrt: der Stand bleibt, wie er ist */
@@ -126,7 +135,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     sichereLokal();
   }
 
-  const stand = () => standVon(geschafft, Object.fromEntries(karten));
+  const stand = () => standVon(geschafft, Object.fromEntries(karten), heuteDaten);
   const melden = () => {
     sichereLokal();
     hoerer.forEach((f) => f());
@@ -139,8 +148,15 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
 
   /** Vereinigt den gelesenen Stand mit dem lokalen (ohne lokal Vergessenes); bei einer Karte gewinnt die jüngere
    *  Bewertung. true, wenn sich lokal etwas änderte. */
-  function vereinige({ geschafft: liste, karten: fremde }) {
+  function vereinige({ geschafft: liste, karten: fremde, heute: fremdHeute }) {
     let geaendert = false;
+    if (fremdHeute) {
+      const neu = vereinigeHeute(heuteDaten, fremdHeute);
+      if (heuteKanon(neu) !== heuteKanon(heuteDaten)) {
+        heuteDaten = neu;
+        geaendert = true;
+      }
+    }
     for (const s of liste) {
       if (grab.has(s) || geschafft.has(s)) continue;
       geschafft.add(s);
@@ -181,8 +197,8 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
         const mitgenommen = new Set(grab);
         if (frisch && vereinige(frisch)) melden();
         const jetzt = stand();
-        const entfernt = frisch ? standVon(frisch.geschafft, frisch.karten) : bekannt;
-        if (jetzt !== entfernt) await dokument.set({ version: 1, geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}) });
+        const entfernt = frisch ? standVon(frisch.geschafft, frisch.karten, frisch.heute) : bekannt;
+        if (jetzt !== entfernt) await dokument.set({ version: 1, geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...heuteFeld() });
         bekannt = jetzt;
         for (const s of mitgenommen) grab.delete(s);
         sichereLokal();
@@ -200,7 +216,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     const frisch = await lies();
     if (!frisch || schreibt) return;
     if (vereinige(frisch)) {
-      bekannt = standVon(frisch.geschafft, frisch.karten);
+      bekannt = standVon(frisch.geschafft, frisch.karten, frisch.heute);
       melden();
     }
   }
@@ -236,7 +252,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
         if (ergebnis) {
           dokument = ergebnis.doc;
           vereinige(ergebnis.gelesen); // Lokales und Gespeichertes: die jüngere Bewertung gewinnt, Vergessenes bleibt weg
-          bekannt = standVon(ergebnis.gelesen.geschafft, ergebnis.gelesen.karten);
+          bekannt = standVon(ergebnis.gelesen.geschafft, ergebnis.gelesen.karten, ergebnis.gelesen.heute);
           status = "gespeichert";
           melden();
           schreibe();
@@ -251,6 +267,14 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
         fertig();
       },
     );
+  }
+
+  /** Neuen Heute-Stand übernehmen (nur bei echter Änderung), speichern und melden. */
+  function aendereHeute(neu) {
+    if (heuteKanon(neu) === heuteKanon(heuteDaten)) return;
+    heuteDaten = neu;
+    melden();
+    schreibe();
   }
 
   return {
@@ -317,6 +341,20 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     faellige: (schluessel) => schluessel.filter((s) => istFaellig(karten.get(s), tagVon(uhr()))),
     /** Noch nie bewertet und nicht als geschafft vermerkt. */
     neue: (schluessel) => schluessel.filter((s) => !karten.has(s) && !geschafft.has(s)),
+    /** Jetzt in ms (die Uhr des Speichers; Tests speisen sie ein). */
+    jetzt: () => uhr(),
+    /** Tagesziel, Tageslog und „zuletzt“ (nur lesen; Änderungen über die Methoden darunter). */
+    heute: () => heuteDaten,
+    /** Eine Antwort ins Tageslog: `kapitel` (Kennung) und `richtig` (false zählt als Fehler im Kapitel). */
+    meldeAntwort({ kapitel, richtig }) {
+      aendereHeute(meldeAntwort(heuteDaten, { ms: uhr(), kapitel, richtig }));
+    },
+    setzeTagesziel(ziel) {
+      aendereHeute(setzeZiel(heuteDaten, ziel, uhr()));
+    },
+    merkeZuletzt(art, id) {
+      aendereHeute(merkeZuletzt(heuteDaten, { art, id }, uhr()));
+    },
     status: () => status,
     /** Bleibt der Stand ohne Datenbank in diesem Browser (lokaler Speicher da)? */
     lokal: () => lokalGeht,
