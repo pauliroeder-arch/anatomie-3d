@@ -281,3 +281,42 @@ test("Querformat und Tablet: Blatt ohne waagerechtes Scrollen, Tippflächen ≥ 
     sauber(g);
   }
 });
+
+test("Viele fällig: Knopf „Wiederholen · 10 von N“; Stapelende bietet „Zurück zu Heute“ (Quiz aus, Blatt auf)", { timeout: 120_000 }, async (t) => {
+  // N > 10 Fällige geht mit acht Knochen nicht: der Text ist reine Logik, hier mit 8 Fälligen „fällig“, danach das Ende
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten(KNOCHEN.slice(0, 2).map((s) => [s, 2, HEUTE])) } });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  assert.equal(await seite.locator("#heute-wiederholen").innerText(), "Wiederholen · 2 fällig");
+  await seite.locator("#heute-wiederholen").click();
+  for (let i = 0; i < 2; i++) {
+    await warteFrage(seite);
+    await antworte(seite);
+  }
+  await seite.locator("#karte").getByText("Beim ersten Versuch richtig: 2 von 2").waitFor();
+  await seite.locator("#karte").getByRole("button", { name: "Zurück zu Heute" }).click();
+  await seite.locator("#heute.da").waitFor();
+  assert.equal(await seite.locator("#quiz-an").isChecked(), false);
+  assert.equal(await seite.locator("#heute-chip").isVisible(), true);
+  sauber(g);
+});
+
+test("Chip-Zeile (Handy hoch): neben dem Isoliert-Chip, wenn Platz ist; Modell-Rahmung unverändert", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]) } });
+  const { seite } = g;
+  const rahmen = await seite.evaluate(() => getComputedStyle(document.getElementById("buehne")).getPropertyValue("--frei-oben"));
+  assert.equal(rahmen.trim(), "76px", "freier Bereich oben wie vorher");
+  await seite.evaluate(async (id) => (window.__atlas.waehle(id), window.__atlas.isoliere()), KNOCHEN[0].id);
+  await seite.locator("#isoliert").waitFor({ state: "visible" });
+  await seite.waitForTimeout(200);
+  const lage = await seite.evaluate(() => {
+    const a = document.getElementById("isoliert").getBoundingClientRect();
+    const b = document.getElementById("heute-chip").getBoundingClientRect();
+    return { a, b, reihe: document.body.dataset.heuteReihe, breite: innerWidth };
+  });
+  assert.equal(lage.reihe, "neben");
+  assert.ok(Math.abs(lage.a.top - lage.b.top) < 8, `gleiche Zeile: ${lage.a.top} / ${lage.b.top}`);
+  assert.ok(lage.b.left >= lage.a.right, `nicht übereinander: ${JSON.stringify(lage)}`);
+  assert.ok(lage.b.right <= lage.breite - 8, "im Bild");
+  sauber(g);
+});

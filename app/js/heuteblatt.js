@@ -176,7 +176,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     // Wiederholen
     const faellig = bau("div", "heute-faellig");
     if (d.faellig.length) {
-      const b = bau("button", "heute-haupt", `Wiederholen · ${d.faellig.length} fällig`);
+      const n = d.faellig.length;
+      const b = bau("button", "heute-haupt", n > 10 ? `Wiederholen · 10 von ${n}` : `Wiederholen · ${n} fällig`);
       b.type = "button";
       b.id = "heute-wiederholen";
       b.dataset.fokus = "wiederholen";
@@ -240,6 +241,17 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       schalter.dispatchEvent(new Event("change", { bubbles: true }));
     }
     if (zuletztId) fortschritt.merkeZuletzt("quiz", zuletztId);
+    // Nach dem Ende (Stapelende oder Abbrechen) zurück zu Heute: Quiz aus, Blatt auf
+    atlas.quiz.setzeRundenEnde?.({
+      text: "Zurück zu Heute",
+      beiEnde: () => {
+        if (el("quiz-an").checked) {
+          el("quiz-an").checked = false;
+          el("quiz-an").dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        oeffne();
+      },
+    });
     await atlas.quiz.starteRunde(optionen);
   }
   const startFaellig = () => startRunde({ schluessel: faelligVon(alleSchluessel, kontext.karte, tagVon(fortschritt.jetzt())) }, "faellig");
@@ -363,6 +375,31 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       return starteQuiz(optionen);
     };
   }
+  // Chip-Zeile (Handy hoch): neben den ersten linken Chip, wenn Platz ist, sonst rücken die linken Chips nach unten (CSS)
+  const linke = ["isoliert", "zurueck-chip", "weg-chip"].map(el);
+  const phoneHoch = fenster.matchMedia?.("(max-width: 899.98px) and (min-height: 501px)");
+  function ordneChips() {
+    const body = dokument.body;
+    const sichtbar = linke.filter((c) => c && !c.hidden && c.offsetParent !== null);
+    let reihe = "unter";
+    let x = 0;
+    if (!phoneHoch?.matches || chip.hidden) reihe = "neben";
+    else if (!sichtbar.length) reihe = "neben";
+    else {
+      const erster = sichtbar.reduce((a, b) => (b.offsetTop < a.offsetTop ? b : a));
+      x = erster.offsetLeft + erster.offsetWidth + 10 - 10;
+      if (erster.offsetLeft + erster.offsetWidth + 10 + chip.offsetWidth <= fenster.innerWidth - 10) reihe = "neben";
+    }
+    if (reihe === "neben" && sichtbar.length && phoneHoch?.matches) chip.style.setProperty("--heute-x", `${x}px`);
+    else chip.style.removeProperty("--heute-x");
+    if (body.dataset.heuteReihe !== reihe) body.dataset.heuteReihe = reihe;
+  }
+  if (typeof fenster.ResizeObserver === "function") {
+    const beobachter = new fenster.ResizeObserver(ordneChips);
+    [chip, ...linke].forEach((c) => c && beobachter.observe(c));
+  }
+  new fenster.MutationObserver(ordneChips).observe(dokument.body, { attributes: true, attributeFilter: ["hidden"], subtree: true, childList: false });
+  fenster.addEventListener("resize", ordneChips);
   fortschritt.beiAenderung(() => {
     try {
       const d = lies();
@@ -373,6 +410,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   });
   dokument.addEventListener("visibilitychange", () => dokument.visibilityState === "visible" && zeichne());
   fortschritt.bereit.then(() => zeichne());
+  ordneChips();
   zeichne(); // sofort mit dem, was lokal da ist; nach `bereit` noch einmal mit dem gespeicherten Stand
 
   return { oeffne, schliesse, offen: () => offen, zeichne };
