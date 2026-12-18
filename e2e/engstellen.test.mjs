@@ -76,3 +76,49 @@ test("Fallfuß: Collum fibulae zeigt die fünf Fußheber und Fibularis", { timeo
   const an = await seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.material.userData.uniforms.uWarn.value === 1).map(([id]) => id).sort());
   assert.deepEqual(an, ["extensor-digitorum-longus-l", "extensor-hallucis-longus-l", "fibularis-brevis-l", "fibularis-longus-l", "tibialis-anterior-l"]);
 });
+
+test("Lähmungsbild: ein Glasblatt ohne Überlappung auf 375 px, Zurück-Knopf ≥ 44 px, Escape und Zurück-Geste beenden", { timeout: 150_000 }, async (t) => {
+  const g = await oeffneApp(browser, server.url, { breite: 375, hoehe: 667, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
+  t.after(() => g.kontext.close());
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  const starte = async () => {
+    await waehle(seite, "n-radialis-r");
+    await seite.locator("#karte .engstellen-liste li", { hasText: "Sulcus nervi radialis" }).locator("text=Lähmungsbild zeigen").click();
+    await seite.locator(".laehmung-leiste").waitFor({ state: "visible", timeout: 60_000 });
+  };
+  await starte();
+  const leiste = seite.locator(".laehmung-leiste");
+  assert.equal(await leiste.count(), 1);
+  const kasten = await leiste.boundingBox();
+  for (const teil of await leiste.locator("strong, p, button").all()) {
+    const b = await teil.boundingBox();
+    assert.ok(b.y >= kasten.y - 1 && b.y + b.height <= kasten.y + kasten.height + 1, `Inhalt liegt im Blatt ${JSON.stringify([b, kasten])}`);
+    assert.ok(b.x + b.width <= kasten.x + kasten.width + 1);
+  }
+  const knopf = await leiste.locator("button").boundingBox();
+  assert.ok(knopf.width >= 44 && knopf.height >= 44, `${knopf.width}×${knopf.height}`);
+  assert.equal(await leiste.locator("button svg").count(), 1);
+  await seite.keyboard.press("Escape");
+  await leiste.waitFor({ state: "detached" });
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("extensor-digitorum-r").material.userData.uniforms.uWarn.value), 0);
+  await starte();
+  await seite.goBack();
+  await leiste.waitFor({ state: "detached" });
+  await starte();
+  await leiste.locator("button").click();
+  await leiste.waitFor({ state: "detached" });
+});
+
+test("Engstellen-Karte: Knopf ohne Scrollen erreichbar, Gesten-Hilfe nicht dahinter", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await waehle(seite, "n-ulnaris-r");
+  await seite.locator(".engstelle-marker").first().waitFor({ state: "attached", timeout: 30_000 });
+  await seite.locator(".engstelle-marker").first().dispatchEvent("click");
+  const karte = seite.locator(".engstelle-karte");
+  const k = await karte.boundingBox();
+  const z = await karte.locator(".zeigen").boundingBox();
+  assert.ok(z.y + z.height <= k.y + k.height, "Knopf im sichtbaren Teil");
+  assert.equal(await seite.evaluate(() => window.__atlas.engstellen.offen()), true);
+  assert.equal(await seite.locator("#gesten.da").count(), 0);
+});

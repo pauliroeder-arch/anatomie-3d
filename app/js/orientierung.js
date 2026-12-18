@@ -58,7 +58,7 @@ export function erstelleOrientierung({ atlas, dokument = document, fenster = win
   }
 
   function zeige() {
-    if (imQuiz() || gedreht || !atlas.viewer) return;
+    if (imQuiz() || gedreht || !atlas.viewer || atlas.engstellen?.offen()) return;
     beschriftung();
     blende(hilfe, true);
     gesehen = true;
