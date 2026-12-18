@@ -1,0 +1,327 @@
+// „Mündliche Prüfung üben“: Gesprächsfolge, Rückmeldung, Zeitbudget und Ende-Übersicht. Rein, ohne DOM, ohne KI.
+// Bewertet wird nur gegen Kartenzeilen (bewertung.js); Nachfragen gibt es nur, wo Daten dafür da sind.
+import { kernWerte, EBENE_DER_ART } from "./quiz.js";
+import { schluessel } from "./pruefen.js";
+import { bewerteAntwort, kernbegriffe, woerter, wortGrenze } from "./bewertung.js";
+import { damerau } from "./suche.js";
+import { istZeigbar } from "./schritte.js";
+
+export const DAUERN = [5, 10, 15];
+export const STANDARD_DAUER = 10;
+/** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
+export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40 };
+/** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
+export const LUECKE_AB = 0.25;
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle" };
+
+const MARKEN = /(?:\b(Ursprung|Urspr(?:ü|ue)nge|entspringt|Ansatz|Ans(?:ä|ae)tze|setzt\s+an|inseriert|Innervation|innerviert)\b|(?:^|[\s,;.])([UAI])\s*:)\s*:?/gi;
+const MARKE_FELD = (m) => {
+  const w = m.toLowerCase().replace(/\s+/g, " ");
+  if (/^(u|ursprung|urspr|entspringt)/.test(w)) return "U";
+  if (/^(a|ansatz|ans|setzt an|inseriert)/.test(w)) return "A";
+  return "I";
+};
+
+/** Teilt eine freie U-A-I-Antwort an Stichwörtern („Ursprung …, Ansatz …“). Ohne Stichwörter: `markiert` false. */
+export function teileUAI(text) {
+  const t = String(text ?? "");
+  const marken = [...t.matchAll(MARKEN)].map((m) => ({ feld: MARKE_FELD(m[1] ?? m[2]), start: m.index, ende: m.index + m[0].length }));
+  const teile = { U: "", A: "", I: "" };
+  if (marken.length < 2) return { teile, markiert: false };
+  marken.forEach((m, i) => {
+    const bis = i + 1 < marken.length ? marken[i + 1].start : t.length;
+    teile[m.feld] += ` ${t.slice(m.ende, bis)}`;
+  });
+  return { teile, markiert: true };
+}
+
+/** Bewertet eine einzige Antwort für U, A und I. Mit Stichwörtern je Teil (Verwechslung U↔A bleibt sichtbar),
+ *  ohne Stichwörter den ganzen Text je Feld, aber ohne Verwechslungen innerhalb derselben Struktur
+ *  (alles in einem Atemzug zu sagen ist keine Verwechslung). */
+export function bewerteUAI({ antwort, struktur, kontext, felder = ["U", "A", "I"] }) {
+  const { teile, markiert } = teileUAI(antwort);
+  const aus = {};
+  for (const feld of felder) {
+    const text = markiert && teile[feld].trim() ? teile[feld] : antwort;
+    const r = bewerteAntwort({ antwort: text, feld, struktur, kontext });
+    if (!(markiert && teile[feld].trim())) {
+      r.verwechselt = r.verwechselt.filter((v) => !(v.gehoertZu && !v.gehoertZu.struktur && v.gehoertZu.feld !== feld && felder.includes(v.gehoertZu.feld)));
+      r.ueberzaehlig = r.ueberzaehlig.filter((u) => !/Segmente/.test(u.hinweis ?? ""));
+      // Die Kern-Regel war wegen der gestrichenen Verwechslung „nicht sicher“: neu aus dem Rest ableiten
+      r.sicher = !r.verwechselt.length && !r.fehlt.length && r.getroffen.some((g) => g.pflicht !== false);
+    }
+    aus[feld] = r;
+  }
+  return aus;
+}
+
+// ---------------------------------------------------------------- Listen (Gelenkpartner, Versorgungsgebiet, Engstellen)
+
+/** Wie viele der erwarteten Namen kommen in der Antwort vor (Tippfehler- und Reihenfolge-tolerant)? */
+export function bewerteListe({ antwort, erwartet, mindestens }) {
+  const a = woerter(String(antwort ?? ""));
+  const hat = (name) => {
+    const w = woerter(name);
+    return w.length > 0 && w.every((x) => a.some((y) => damerau(x, y) <= wortGrenze(Math.min(x.length, y.length))));
+  };
+  const getroffen = erwartet.filter((e) => hat(e.name)).map((e) => ({ begriff: e.name, pflicht: true }));
+  const fehlt = erwartet.filter((e) => !hat(e.name)).map((e) => ({ begriff: e.name }));
+  const noetig = Math.max(1, mindestens ?? erwartet.length);
+  return {
+    getroffen, fehlt: getroffen.length >= noetig ? [] : fehlt, teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [],
+    sicher: getroffen.length >= noetig,
+    anteil: erwartet.length ? Math.min(1, getroffen.length / noetig) : 0,
+  };
+}
+
+// ---------------------------------------------------------------- Gesprächsfolge je Struktur
+
+const hatBegriffe = (struktur, feld, kontext) => kernbegriffe(struktur, feld, kontext).some((b) => b.pflicht);
+
+/** Die Schritte, die ein Prüfer zu dieser Struktur stellen kann. Jeder Schritt: `{ id, art, felder?, frage, … }`.
+ *  `art`: zeigen | erkennen | uai | punkt | frei | liste. Nur, wofür Daten da sind. `zufall` entscheidet zwischen
+ *  „Zeigen Sie mir …“ und „Was ist das?“. `optionen`: nachId, kontext, engstellen (Liste), partnerVon(struktur) → Strukturen. */
+export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partnerVon, zufall = Math.random }) {
+  const schritte = [];
+  const nameText = struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein;
+  if (struktur.typ !== "punkt" && struktur.typ !== "teil" && istZeigbar(struktur) && zufall() < 0.7) {
+    schritte.push({ id: "zeigen", art: "zeigen", frage: `Zeigen Sie mir: ${nameText}.`, ziele: [schluessel(struktur)], ebene: EBENE_DER_ART[struktur.typ] });
+  } else {
+    schritte.push({ id: "erkennen", art: "erkennen", felder: ["name"], frage: "Was ist das?" });
+  }
+  if (struktur.typ === "muskel") {
+    const roh = kernWerte(struktur.kern);
+    const felder = ["U", "A", "I"].filter((f) => roh[f] && hatBegriffe(struktur, f, kontext));
+    if (felder.length) {
+      const wort = { U: "Ursprung", A: "Ansatz", I: "Innervation" };
+      schritte.push({ id: "uai", art: "uai", felder, frage: `Nennen Sie ${felder.map((f) => wort[f]).join(", ").replace(/, ([^,]*)$/, " und $1")}.` });
+    }
+    if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: "Welche Funktion hat der Muskel?" });
+    if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Und was ist klinisch wichtig, was passiert bei Ausfall oder Überlastung?" });
+  } else if (struktur.typ === "punkt") {
+    for (const f of ["U", "A"]) {
+      if (struktur.abfrage?.[f]?.length) schritte.push({ id: f, art: "frei", felder: [f], frage: f === "U" ? "Welche Muskeln entspringen hier?" : "Welche Muskeln setzen hier an?" });
+    }
+  } else if (struktur.typ === "nerv") {
+    const gebiet = [...new Map((struktur.gebiet ?? []).map((id) => nachId.get(id)).filter(Boolean).map((m) => [schluessel(m), { name: m.latein }])).values()];
+    if (gebiet.length) schritte.push({ id: "gebiet", art: "liste", feld: "gebiet", erwartet: gebiet, mindestens: Math.min(3, Math.ceil(gebiet.length / 2)), frage: "Welche Muskeln versorgt er? Nennen Sie einige." });
+    const eng = engstellen.filter((e) => e.nerv === struktur.id && e.name);
+    if (eng.length) schritte.push({ id: "engstelle", art: "liste", feld: "engstelle", erwartet: eng.map((e) => ({ name: e.name })), mindestens: 1, nachfrage: true, frage: "Wo ist er besonders gefährdet, durch welche Engstelle läuft er?" });
+    if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Was passiert bei einem Ausfall?" });
+  } else if (struktur.typ === "band") {
+    if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: "Welche Funktion hat das Band?" });
+    if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Was ist klinisch wichtig?" });
+  } else if (struktur.typ === "knochen") {
+    const partner = [...new Map((partnerVon?.(struktur) ?? []).map((s) => [schluessel(s), { name: s.latein }])).values()];
+    if (partner.length) schritte.push({ id: "partner", art: "liste", feld: "partner", erwartet: partner, mindestens: Math.min(partner.length, 2), nachfrage: true, frage: "Mit welchen Knochen bildet er Gelenke?" });
+  }
+  return schritte;
+}
+
+/** Wie viele Sekunden das Gespräch zu einer Struktur etwa dauert. */
+export const dauerVon = (schritte) => schritte.reduce((n, s) => n + (SEKUNDEN[s.art === "frei" ? (s.nachfrage ? "nachfrage" : "funktion") : s.art] ?? 30), 0);
+
+// ---------------------------------------------------------------- Auswahl
+
+const mische = (liste, zufall) => {
+  const a = [...liste];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(zufall() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+/** Die Gespräche für ein Thema und eine Dauer. `schluesselListe`: Kandidaten (Struktur-Schlüssel); leer = alle abfragbaren.
+ *  Strukturen ohne mehr als einen Schritt zählen nur, wenn nichts Besseres da ist (Knochen ohne Gelenkpartner). */
+export function planeGespraech({ strukturen, schluesselListe, dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon }) {
+  const nachId = new Map(strukturen.map((s) => [s.id, s]));
+  const vertreter = new Map();
+  for (const s of strukturen) {
+    if (!(s.typ in EBENE_DER_ART) || s.typ === "teil") continue;
+    const key = schluessel(s);
+    if (!vertreter.has(key) || (vertreter.get(key).seite !== "rechts" && s.seite === "rechts")) vertreter.set(key, s);
+  }
+  const erlaubt = schluesselListe?.length ? new Set(schluesselListe) : null;
+  const kandidaten = [];
+  for (const [key, s] of vertreter) {
+    if (erlaubt && !erlaubt.has(key)) continue;
+    const schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, zufall });
+    if (schritte.length < 2) continue; // nur Name: kein Gespräch
+    kandidaten.push({ key, struktur: s, schritte });
+  }
+  const budget = dauer * 60;
+  const plan = [];
+  let summe = 0;
+  for (const k of mische(kandidaten, zufall)) {
+    const d = dauerVon(k.schritte);
+    if (plan.length && summe + d > budget) continue;
+    plan.push(k);
+    summe += d;
+    if (summe >= budget) break;
+  }
+  return plan;
+}
+
+// ---------------------------------------------------------------- Rückmeldung
+
+/** Kartenzeilen mit Quelle, gegen die bewertet wird (auch für die ausführliche Rückmeldung). */
+export function kartenzeilen(struktur, feld, quellen = {}) {
+  const zeilen = [...(struktur.kern ?? []), ...(struktur.mehr ?? [])];
+  const titel = { U: "U", A: "A", I: "I", funktion: "Funktion", klinik: "Klinik" }[feld];
+  const treffer = feld === "name" ? [] : zeilen.filter((z) => new RegExp(`^\\*\\*${titel}:\\*\\*`).test(z) || (feld === "klinik" && /^\*\*(Ausfall|Lähmungsbild):\*\*/.test(z)));
+  const q = (struktur.quellen ?? []).map((k) => quellen[k]).filter(Boolean).map((x) => ({ titel: x.titel, url: x.url }));
+  return { zeilen: treffer.map((z) => z.replace(/\*\*/g, "")), quellen: q };
+}
+
+/** Eine Bewertung → ruhige Zeilen: `{ art: "getroffen" | "luecke" | "teilweise" | "verwechslung" | "ueberzaehlig", text }`. */
+export function zeilenAus(r, feld) {
+  const z = [];
+  for (const g of r.getroffen.filter((x) => x.pflicht !== false)) z.push({ art: "getroffen", text: g.begriff });
+  for (const f of r.fehlt) {
+    const teil = r.teilweise.find((t) => t.begriff === f.begriff);
+    z.push({ art: "luecke", text: `${FELD_TITEL[feld]} fehlt: ${f.begriff}${f.hinweis ? ` (${f.hinweis})` : teil ? " (angedeutet)" : ""}` });
+  }
+  for (const v of r.verwechselt) z.push({ art: "verwechslung", text: v.hinweis ? `Du hast ${v.hinweis.replace(/^(.*?) gehört/, "„$1“ genannt – das gehört")}` : `„${v.begriff}“ gehört woanders hin.` });
+  for (const u of r.ueberzaehlig) z.push({ art: "ueberzaehlig", text: u.hinweis ? `${u.begriff}: ${u.hinweis}` : `${u.begriff} passt hier nicht.` });
+  return z;
+}
+
+/** Anzahl getroffener und erwarteter Pflichtbegriffe einer Bewertung. */
+export function zaehle(r) {
+  const treffer = r.getroffen.filter((g) => g.pflicht !== false).length;
+  return { treffer, gesamt: treffer + r.fehlt.length };
+}
+
+// ---------------------------------------------------------------- Ablauf
+
+/** Das Gespräch als Zustandsautomat. `uhr` ist eingespeist (ms), `dauer` in Minuten. */
+export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Date.now(), kontext, quellen = {}, engstellen = [] }) {
+  const start = uhr();
+  const ende = start + dauer * 60_000;
+  let i = 0; // Struktur
+  let j = 0; // Schritt
+  let beendet = plan.length === 0;
+  const protokoll = plan.map((p) => ({ key: p.key, struktur: p.struktur, eintraege: [] }));
+
+  const aktuell = () => {
+    if (beendet) return null;
+    const p = plan[i];
+    return { struktur: p.struktur, key: p.key, schritt: p.schritte[j], nr: i + 1, von: plan.length, schrittNr: j + 1, schritte: p.schritte.length };
+  };
+  const verbleibendMs = () => Math.max(0, ende - uhr());
+  const abgelaufen = () => uhr() >= ende;
+
+  function trage(eintrag) {
+    protokoll[i].eintraege.push(eintrag);
+  }
+
+  /** Antwort auf den aktuellen Schritt (frei/uai/erkennen/liste). Ergebnis: Rückmeldung. */
+  function antworte(text) {
+    const a = aktuell();
+    if (!a || a.schritt.art === "zeigen") return null;
+    const { struktur, schritt } = a;
+    const ergebnisse = [];
+    const t = String(text ?? "");
+    if (schritt.art === "liste") {
+      const r = bewerteListe({ antwort: t, erwartet: schritt.erwartet, mindestens: schritt.mindestens });
+      ergebnisse.push({ feld: schritt.feld, r });
+    } else if (schritt.art === "uai") {
+      const alle = bewerteUAI({ antwort: t, struktur, kontext, felder: schritt.felder });
+      for (const f of schritt.felder) ergebnisse.push({ feld: f, r: alle[f] });
+    } else {
+      for (const f of schritt.felder) ergebnisse.push({ feld: f, r: bewerteAntwort({ antwort: t, feld: f, struktur, kontext }) });
+    }
+    return abschliesse(a, t, ergebnisse);
+  }
+
+  /** Ergebnis des Zeigen-Schritts: `{ richtig, hilfe }`. */
+  function zeigenErgebnis({ richtig, hilfe = false }) {
+    const a = aktuell();
+    if (!a || a.schritt.art !== "zeigen") return null;
+    const r = { feld: "name", getroffen: richtig ? [{ begriff: a.struktur.latein, pflicht: true }] : [], fehlt: richtig ? [] : [{ begriff: a.struktur.latein }], teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [], sicher: richtig && !hilfe, anteil: richtig && !hilfe ? 1 : 0 };
+    return abschliesse(a, "", [{ feld: "name", r }], { zeigen: true });
+  }
+
+  /** „Weiß ich nicht“: alles fehlt, die Karte nennt die Lösung. */
+  function weissNicht() {
+    const a = aktuell();
+    if (!a) return null;
+    if (a.schritt.art === "zeigen") return zeigenErgebnis({ richtig: false, hilfe: true });
+    return antworte("");
+  }
+
+  function abschliesse(a, antwort, ergebnisse, extra = {}) {
+    const felder = ergebnisse.map(({ feld, r }) => {
+      let rr = r;
+      if (!rr.getroffen.length && !rr.fehlt.length && a.schritt.art !== "liste") {
+        // leere Antwort: alle Pflichtbegriffe fehlen
+        rr = bewerteAntwort({ antwort: "", feld, struktur: a.struktur, kontext });
+      }
+      const karte = kartenzeilen(a.struktur, feld, quellen);
+      return { feld, titel: FELD_TITEL[feld], zeilen: zeilenAus(rr, feld), sicher: rr.sicher, anteil: rr.anteil, ...zaehle(rr), karte: a.schritt.art === "liste" ? { zeilen: [], quellen: karte.quellen } : karte, bewertung: rr };
+    });
+    const eintrag = { schritt: a.schritt.id, antwort, felder, ...extra };
+    trage(eintrag);
+    return { schritt: a.schritt, felder, sicher: felder.every((f) => f.sicher), antwort, ...extra };
+  }
+
+  /** Zum nächsten Schritt; null, wenn das Gespräch zu Ende ist (Zeit um, nach der letzten Struktur). */
+  function weiter() {
+    if (beendet) return null;
+    const p = plan[i];
+    if (j + 1 < p.schritte.length) {
+      j += 1;
+      return aktuell();
+    }
+    // Strukturwechsel: ist die Zeit um, endet das Gespräch hier
+    if (i + 1 >= plan.length || abgelaufen()) {
+      beendet = true;
+      return null;
+    }
+    i += 1;
+    j = 0;
+    return aktuell();
+  }
+
+  function beende() {
+    beendet = true;
+  }
+
+  /** Übersicht: je besprochener Struktur ✓/~/✗, „Kernbegriffe getroffen: x %“, die drei zum Wiederholen. */
+  function uebersicht() {
+    const zeilen = [];
+    let treffer = 0;
+    let gesamt = 0;
+    for (const p of protokoll) {
+      if (!p.eintraege.length) continue;
+      const felder = p.eintraege.flatMap((e) => e.felder);
+      const t = felder.reduce((n, f) => n + f.treffer, 0);
+      const g = felder.reduce((n, f) => n + f.gesamt, 0);
+      treffer += t;
+      gesamt += g;
+      const anteil = g ? t / g : 0;
+      const alleSicher = felder.every((f) => f.sicher);
+      const status = alleSicher ? "sicher" : anteil >= LUECKE_AB ? "luecke" : "nicht";
+      zeilen.push({ key: p.key, struktur: p.struktur, status, anteil, treffer: t, gesamt: g, luecken: felder.filter((f) => !f.sicher).map((f) => f.titel) });
+    }
+    const rang = { nicht: 0, luecke: 1, sicher: 2 };
+    const wiederholen = zeilen.filter((z) => z.status !== "sicher").sort((a, b) => rang[a.status] - rang[b.status] || a.anteil - b.anteil).slice(0, 3);
+    return { zeilen, wiederholen, getroffenProzent: gesamt ? Math.round((treffer / gesamt) * 100) : 0, besprochen: zeilen.length };
+  }
+
+  return { aktuell, antworte, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
+}
+
+/** Text für die ausführliche Rückmeldung (`sample`): nur Frage, Antwort und Kartenzeilen mit Quellen. */
+export function baueSampleAnfrage({ frage, antwort, felder }) {
+  const zeilen = felder.flatMap((f) => f.karte.zeilen.map((z) => `- ${z}`));
+  const quellen = [...new Set(felder.flatMap((f) => f.karte.quellen.map((q) => q.titel)))].map((q) => `- ${q}`);
+  return [
+    "Du bist ein freundlicher Prüfer für Physiotherapie-Anatomie. Bewerte die Antwort NUR gegen die Kartenzeilen unten. Nenne in höchstens 3 Sätzen auf Deutsch, was stimmt und welche Punkte der Kartenzeilen fehlen. Ergänze nichts, was nicht in den Kartenzeilen steht, und erfinde nichts.",
+    `Frage: ${frage}`,
+    `Antwort: ${antwort || "(keine Antwort)"}`,
+    `Kartenzeilen:\n${zeilen.join("\n") || "- (keine)"}`,
+    `Quellen:\n${quellen.join("\n") || "- (keine)"}`,
+  ].join("\n\n");
+}
