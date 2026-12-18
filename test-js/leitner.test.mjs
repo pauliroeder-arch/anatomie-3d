@@ -49,10 +49,12 @@ test("istFaellig: ab dem Tag, nicht davor, ohne Karte nie", () => {
   assert.equal(istFaellig(null, 50), false);
 });
 
-test("tagVon: gleicher Kalendertag, nächster Tag +1", () => {
-  const morgens = new Date(2026, 11, 14, 0, 5).getTime();
+test("tagVon: gleicher Lerntag, nächster Tag +1; der Tag wechselt um 04:00", () => {
+  const frueh = new Date(2026, 11, 14, 4, 0).getTime();
   const abends = new Date(2026, 11, 14, 23, 55).getTime();
-  const naechster = new Date(2026, 11, 15, 0, 1).getTime();
-  assert.equal(tagVon(morgens), tagVon(abends));
+  const nachts = new Date(2026, 11, 15, 3, 59).getTime();
+  const naechster = new Date(2026, 11, 15, 4, 0).getTime();
+  assert.equal(tagVon(frueh), tagVon(abends));
+  assert.equal(tagVon(nachts), tagVon(abends), "Nachtlernen zählt zum Vortag");
   assert.equal(tagVon(naechster), tagVon(abends) + 1);
 });
