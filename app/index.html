@@ -893,6 +893,10 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
   body:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) :is(.isoliert, .zurueck-chip, .weg-chip, .hinweis) { translate: 0 52px; }
   body:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) .gesten { translate: -50% 52px; }
 }
+@media (max-width: 899.98px) and (min-height: 501px) {
+  /* Das Modell rahmt sich unter dem Heute-Chip, nicht dahinter */
+  body:has(#heute-chip:not([hidden])):not(:has(#quizleiste:not([hidden]))) .buehne { --frei-oben: 128px; }
+}
 /* Handy quer: das Blatt füllt den freien Kasten zwischen Dock und Kartenspalte */
 @media (orientation: landscape) and (max-height: 500px) {
   .heute { top: var(--sicher-oben); bottom: var(--sq-rand); max-height: none; width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
