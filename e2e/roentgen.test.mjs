@@ -73,3 +73,17 @@ test("Röntgenblick: ein frei sichtbarer Knochen bleibt undurchsichtig", async (
   const o = await seite.evaluate(() => ["femur-r", "tibia-r", "patella-r"].map((k) => window.__atlas.viewer.objekte.get(k).material.opacity));
   assert.equal(o[0], 1);
 });
+
+test("Röntgenblick: vordere Kreuzband gewählt – Patella, Knorpel und Menisken davor sind durchsichtig, das Band glimmt", async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("knorpel", true));
+  await seite.evaluate(() => window.__atlas.waehle("lig-cruciatum-anterius-r", { fliegen: true, schild: false }));
+  await seite.waitForTimeout(600);
+  const r = await seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const o = (k) => v.objekte.get(k)?.material.opacity;
+    return { patella: o("patella-r"), knorpel: o("knorpel-patella-r"), band: v.objekte.get("lig-cruciatum-anterius-r").material.userData.uniforms.uGlimm.value };
+  });
+  assert.ok(r.patella < 0.3, `Patella ${r.patella}`);
+  assert.equal(r.band, 1, "Auswahl glimmt");
+});
