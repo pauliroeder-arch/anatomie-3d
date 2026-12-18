@@ -8,7 +8,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | Fokus-Modus | session_01N3Bf6MpTsbF46Z4zoQkTBZ | claude/modus-fokus | quiz*.js, karte.js (Knopf) | läuft |
 | Recherche Bewegungen | session_01N3Bf6QC7Acm1ZXNzQqVs9f | claude/recherche-bewegungen | docs/inhalte/bewegungen.md | **gemergt 18.12. 01:50** (64 Bewegungen) |
 | P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js Fuß, Info-Dialog, Willkommen, fortschritt.js | fertig 02:46 → Nachbesserung (Willkommen-Text/Layout, Rückfall-Text, **localStorage-Rückfall für Lernstand**) |
-| P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | dock.js, index.html, viewer.js (Filter) | läuft |
+| P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | fertig 02:47 → Nachbesserung (Kamera füllt Sichtbereich, Durchsicht öffnet Blatt, Region-Chip, Marker ausgeblendet, Suche ausgegraut) |
 | P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js Marker, content | läuft |
 | P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **pausiert** (Limit; nach Fokus-Merge anstupsen) |
 | Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | läuft |
