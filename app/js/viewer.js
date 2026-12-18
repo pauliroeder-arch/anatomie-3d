@@ -810,6 +810,51 @@ class Viewer {
     this.zeichneBald();
   }
 
+  /** „Rücke ins Freie“: Liegt der Weltpunkt unter der Karte oder dem Blatt (oder am Rand), wird die Kamera so
+   *  verschoben, dass er in der Mitte des freien Bereichs liegt – nur Pan, kein Zoom, keine Drehung, weich (bei
+   *  reduzierter Bewegung sofort). Liegt er schon frei, geschieht nichts. true, wenn verschoben wurde. */
+  rueckeInsFreie(mitte, rand = 24) {
+    this.groesse();
+    const frei = this.#freiBereich();
+    const hoehe = this.container.clientHeight;
+    const breite = this.container.clientWidth;
+    if (!frei || !hoehe || !breite) return false;
+    const punkt = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
+    const fenster = this.renderer.domElement.getBoundingClientRect();
+    const p = this.bildschirmPosition(punkt);
+    const x = p.x - fenster.left;
+    const y = p.y - fenster.top;
+    const { links, rechts } = this.#seitenRand();
+    const obenFrei = frei.oben + rand;
+    const untenFrei = hoehe - frei.unten - rand;
+    if (p.sichtbar && y >= obenFrei && y <= untenFrei && x >= links + rand && x <= breite - rechts - rand) return false;
+    // Gewünschte Bildschirmposition: Mitte des freien Bereichs; Verschiebung in Weltmaßen auf der Tiefe des Punkts.
+    const ziel = { x: (links + breite - rechts) / 2, y: (frei.oben + hoehe - frei.unten) / 2 };
+    const ndc = punkt.clone().project(this.kamera);
+    const dx = (ziel.x / breite) * 2 - 1 - ndc.x;
+    const dy = 1 - (ziel.y / hoehe) * 2 - ndc.y;
+    const tiefe = this.kamera.position.distanceTo(punkt);
+    const halbH = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * tiefe;
+    const rechtsV = new THREE.Vector3().setFromMatrixColumn(this.kamera.matrixWorld, 0);
+    const obenV = new THREE.Vector3().setFromMatrixColumn(this.kamera.matrixWorld, 1);
+    const schub = new THREE.Vector3().addScaledVector(rechtsV, -dx * halbH * this.kamera.aspect).addScaledVector(obenV, -dy * halbH);
+    this.steuerung.enableDamping = false;
+    this.steuerung.update();
+    this.steuerung.enableDamping = true;
+    const neuesZiel = this.steuerung.target.clone().add(schub);
+    const richtung = new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
+    const entfernung = this.kamera.position.distanceTo(this.steuerung.target);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.#flug = null;
+      this.#setzeKamera(neuesZiel, richtung, entfernung);
+    } else {
+      const start = { ziel: this.steuerung.target.clone(), entfernung };
+      this.#flug = { start, ziel: neuesZiel, entfernung, richtung, beginn: performance.now() };
+    }
+    this.zeichneBald();
+    return true;
+  }
+
   /** Alle Treffer eines Strahls durch eine Fensterposition (CSS-Pixel), der nächste zuerst. Ausgeblendetes (Ebene aus
    *  oder nicht isoliert) zählt nicht; fast durchsichtige Muskeln im Fokus zählen: Ein Tipp auf sie wählt sie. */
   strahl(x, y) {

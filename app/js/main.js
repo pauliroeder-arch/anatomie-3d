@@ -85,10 +85,16 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   }
   // Erst die Karte: auf dem Handy verkleinert sie das Modellfeld, und der Kameraflug soll das schon wissen.
   // Solange das Quiz an ist, öffnet nur das Quiz selbst (`quiz: true`) eine Infokarte: sie würde den Namen verraten.
-  if (karte && (!struktur || quiz || !atlas.quiz?.an())) zeigeKarte(struktur, zusatz);
+  const kartePasst = karte && (!struktur || quiz || !atlas.quiz?.an());
+  if (kartePasst) zeigeKarte(struktur, zusatz);
   const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
   atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm });
   atlas.viewer?.zeigeMarker(marker(struktur));
+  // Antippen: kein Zoom. Verschwände die Struktur unter der aufgehenden Karte, rückt die Kamera sie ins Freie.
+  if (!fliegen && struktur && kartePasst) {
+    const ziel = zielpunkt(struktur);
+    if (ziel) atlas.viewer?.rueckeInsFreie(ziel);
+  }
   if (!struktur) atlas.fokusRing(null);
   engstellen.zeige(atlas.quiz?.an() ? null : struktur); // Engstellen eines gewählten Nervs (Marker im 3D)
   // Ein Muskel, Band, Knorpel oder Nerv bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
@@ -105,6 +111,16 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   if (struktur?.typ === "nerv" && !atlas.quiz?.an()) zeigeGebiet(struktur);
   return true;
 };
+
+/** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
+function zielpunkt(struktur) {
+  const anker = struktur.anker ?? [];
+  if (anker.length) {
+    const summe = anker.reduce((s, a) => [s[0] + a[0], s[1] + a[1], s[2] + a[2]], [0, 0, 0]);
+    return summe.map((w) => w / anker.length);
+  }
+  return atlas.viewer?.rahmenVonObjekten(sichtbarVon(struktur))?.mitte ?? null;
+}
 
 /** Sprung aus einer Karte (Listeneintrag, Nerv-Link, Gebiet): die bisherige Auswahl kommt in den Verlauf. */
 function waehleAusKarte(id) {
