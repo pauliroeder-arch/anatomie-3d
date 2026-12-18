@@ -8,19 +8,28 @@ import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
+import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
+import { erstelleWillkommen } from "./willkommen.js";
+import { verbindeInfo } from "./info.js";
 import { erstelleStart } from "./start.js";
 import { erstelleVerlauf } from "./verlauf.js";
 import { erstelleMerken } from "./merken.js";
 import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js";
 import { erstelleTastatur } from "./tastatur.js";
+import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 
 const ui = baueOberflaeche(document);
 const start = erstelleStart(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
+const VERSION = document.querySelector('meta[name="version"]')?.content ?? "";
+const meldungen = erstelleMeldungen({ claude: window.claude, version: VERSION });
 const atlas = { viewer: null, daten: null };
 const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
+const willkommen = erstelleWillkommen({ atlas });
+atlas.willkommen = willkommen;
+verbindeInfo({ meldungen, willkommen, version: VERSION });
 erstelleTastatur({ atlas });
 let gewaehlt = null;
 let isolierung = AUS;
@@ -32,6 +41,8 @@ const merken = erstelleMerken();
 const verlauf = erstelleVerlauf();
 const touren = erstelleTouren({ atlas, dokument: document });
 atlas.touren = touren;
+const engstellen = erstelleEngstellen({ atlas, dokument: document });
+atlas.engstellen = engstellen;
 let ausKarte = false;
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
 const anzeige = { knochen: true, baender: false, nerven: false, muskeln: false, organe: false };
@@ -78,6 +89,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
   atlas.viewer?.waehle(ansicht, { fliegen, schild });
   atlas.viewer?.zeigeMarker(marker(struktur));
+  engstellen.zeige(atlas.quiz?.an() ? null : struktur); // Engstellen eines gewählten Nervs (Marker im 3D)
   // Ein Muskel, Band, Knorpel oder Nerv bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
   // mit seinem Netz.
   const ebene = struktur?.ebene;
@@ -103,6 +115,16 @@ function waehleAusKarte(id) {
     ausKarte = false;
   }
 }
+
+/** Sprung aus einer Karte (etwa auf einen Muskel der Engstellen-Karte); der Rückweg bleibt erhalten. */
+atlas.springe = (id) => waehleAusKarte(id);
+
+/** Infokarte der Auswahl aus- oder wieder einblenden (Lähmungsbild: das Modell soll frei sein); die Auswahl bleibt. */
+atlas.karteAn = (an) => {
+  if (an) {
+    if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt));
+  } else ui.zeigeKarte(null, {});
+};
 
 /** Chip „‹ Name“ für die vorige Struktur; im Quiz und bei leerem Verlauf weg. */
 function zeigeZurueck() {
@@ -244,12 +266,23 @@ const tourenGeladen = ladeTouren(document).then(
   (liste) => touren.setzeTouren(liste),
   (fehler) => console.error("Touren nicht geladen:", fehler), // ohne Touren bleibt der Rest bedienbar
 );
+const engstellenGeladen = ladeEngstellen(document).then(
+  (liste) => {
+    engstellen.setzeListe(liste);
+    const nerv = gewaehlt ? atlas.struktur(gewaehlt) : null;
+    if (nerv?.typ === "nerv" && !atlas.quiz?.an()) {
+      engstellen.zeige(nerv);
+      if (atlas.daten) zeigeKarte(nerv); // die Karte kam vielleicht vor den Engstellen: Abschnitt nachtragen
+    }
+  },
+  (fehler) => console.error("Engstellen nicht geladen:", fehler), // ohne Engstellen bleibt der Rest bedienbar
+);
 const zustand = new Promise((weiter) => {
   if (typeof hot?.ready === "function") hot.ready((daten) => weiter(daten ?? {}));
   else weiter(hot?.data ?? {});
 });
 
-atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen]).then(([, , daten]) => {
+atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen]).then(([, , daten]) => {
   stelleWiederHer(daten);
   return atlas;
 });
@@ -265,9 +298,11 @@ function zeigeKarte(struktur, zusatz = "") {
     beiSchliessen: () => atlas.waehle(null),
     beiIsolieren: atlas.viewer ? () => (isolierung.an ? atlas.allesZeigen() : atlas.isoliere()) : undefined,
     isoliert: isolierung.an,
+    meldungen,
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
     merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
   });
+  if (modell) engstellen.ergaenzeKarte(struktur); // Nerv: Abschnitt „Engstellen“ mit „Lähmungsbild zeigen“
 }
 
 function stelleWiederHer(daten) {
@@ -310,6 +345,7 @@ async function ladeInhalte() {
       schalter: (an) => {
         if (an) {
           verlauf.leere();
+          engstellen.zeige(null); // im Quiz keine Engstellen-Marker (sie verrieten den Nerv)
           touren.beende(); // das Quiz und eine Tour (sie nennt die Namen) schließen sich aus
           atlas.viewer?.holeAlleZurueck(); // im Quiz bleibt nichts weggenommen
         }
@@ -402,8 +438,10 @@ async function ladeAnsicht() {
       else ui.zeigeFehler(new Error("WebGL-Kontext verloren"));
     });
     ui.modellFertig();
+    engstellen.aktualisiere(); // ein vor der Ansicht gewählter Nerv bekommt jetzt seine Marker
     start.fertig();
     orientierung.starte();
+    willkommen.planeErsten();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
     quizFreigeben();

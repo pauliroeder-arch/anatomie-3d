@@ -10,7 +10,7 @@ export function erstelleTastatur({ atlas, dokument = document }) {
   const feld = dokument.getElementById("suche");
   const quellen = dokument.getElementById("quellen");
   dokument.addEventListener("keydown", (ereignis) => {
-    if (ereignis.defaultPrevented || ereignis.isComposing || quellen.open) return;
+    if (ereignis.defaultPrevented || ereignis.isComposing || quellen.open || dokument.getElementById("willkommen").open) return;
     const befehl = ereignis.metaKey || ereignis.ctrlKey;
     const taste = ereignis.key;
     if (befehl && !ereignis.altKey && taste.toLowerCase() === "k") {

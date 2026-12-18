@@ -1,0 +1,1069 @@
+{
+ "version": 1,
+ "engstellen": [
+  {
+   "id": "collum-fibulae-r",
+   "name": "Collum fibulae",
+   "nerv": "n-fibularis-communis-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.11548,
+     0.38056,
+     -0.04072
+    ]
+   ],
+   "knochen": [],
+   "genau": true,
+   "saetze": [
+    {
+     "text": "**windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)",
+     "quelle": "Abschnitt 5, N. fibularis communis"
+    },
+    {
+     "text": "Druck am Fibulaköpfchen (Beine überschlagen, Gips, Lagerung), auch Fibulafraktur oder Knieluxation → Fußheberschwäche/Steppergang, Spitzklumpfuß",
+     "quelle": "Abschnitt 8c (DC N. fibularis communis)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Fallfuß / Steppergang",
+    "zeichen": "Hängender Fuß, Aufsetzen mit der Fußspitze, Hüfte und Knie werden stärker gebeugt (Steppergang)",
+    "quelle": "Abschnitt 8a (DC Steppergang, DC Peroneusparese)",
+    "hinweis": "",
+    "ausfall": [
+     "tibialis-anterior-r",
+     "extensor-digitorum-longus-r",
+     "extensor-hallucis-longus-r",
+     "fibularis-longus-r",
+     "fibularis-brevis-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "collum-fibulae-l",
+   "name": "Collum fibulae",
+   "nerv": "n-fibularis-communis-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.11548,
+     0.38056,
+     -0.04072
+    ]
+   ],
+   "knochen": [],
+   "genau": true,
+   "saetze": [
+    {
+     "text": "**windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)",
+     "quelle": "Abschnitt 5, N. fibularis communis"
+    },
+    {
+     "text": "Druck am Fibulaköpfchen (Beine überschlagen, Gips, Lagerung), auch Fibulafraktur oder Knieluxation → Fußheberschwäche/Steppergang, Spitzklumpfuß",
+     "quelle": "Abschnitt 8c (DC N. fibularis communis)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Fallfuß / Steppergang",
+    "zeichen": "Hängender Fuß, Aufsetzen mit der Fußspitze, Hüfte und Knie werden stärker gebeugt (Steppergang)",
+    "quelle": "Abschnitt 8a (DC Steppergang, DC Peroneusparese)",
+    "hinweis": "",
+    "ausfall": [
+     "tibialis-anterior-l",
+     "extensor-digitorum-longus-l",
+     "extensor-hallucis-longus-l",
+     "fibularis-longus-l",
+     "fibularis-brevis-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "sulcus-nervi-ulnaris-r",
+   "name": "Sulcus nervi ulnaris",
+   "nerv": "n-ulnaris-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.20242,
+     1.09598,
+     -0.03775
+    ]
+   ],
+   "knochen": [],
+   "genau": true,
+   "saetze": [
+    {
+     "text": "läuft im **Sulcus nervi ulnaris** zwischen Epicondylus medialis und Olecranon (**hinter dem Epicondylus medialis**, hier als Strang tastbar; Stoß löst Schmerz und stromschlagähnliches Gefühl aus, „Musikantenknochen“)",
+     "quelle": "Abschnitt 5b, N. ulnaris"
+    },
+    {
+     "text": "**Ulnarisrinnensyndrom** (Sulcus nervi ulnaris, DC, WP)",
+     "quelle": "Abschnitt 5b, N. ulnaris (Engstellen)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Krallenhand",
+    "zeichen": "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben",
+    "quelle": "Abschnitt 8a (DC Krallenhand, DC Ulnarisparese)",
+    "hinweis": "",
+    "ausfall": [
+     "interossei-dorsales-manus-r",
+     "interossei-palmares-r",
+     "lumbricales-manus-r",
+     "adductor-pollicis-r",
+     "flexor-carpi-ulnaris-r",
+     "flexor-digitorum-profundus-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "sulcus-nervi-ulnaris-l",
+   "name": "Sulcus nervi ulnaris",
+   "nerv": "n-ulnaris-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.20242,
+     1.09598,
+     -0.03775
+    ]
+   ],
+   "knochen": [],
+   "genau": true,
+   "saetze": [
+    {
+     "text": "läuft im **Sulcus nervi ulnaris** zwischen Epicondylus medialis und Olecranon (**hinter dem Epicondylus medialis**, hier als Strang tastbar; Stoß löst Schmerz und stromschlagähnliches Gefühl aus, „Musikantenknochen“)",
+     "quelle": "Abschnitt 5b, N. ulnaris"
+    },
+    {
+     "text": "**Ulnarisrinnensyndrom** (Sulcus nervi ulnaris, DC, WP)",
+     "quelle": "Abschnitt 5b, N. ulnaris (Engstellen)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Krallenhand",
+    "zeichen": "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben",
+    "quelle": "Abschnitt 8a (DC Krallenhand, DC Ulnarisparese)",
+    "hinweis": "",
+    "ausfall": [
+     "interossei-dorsales-manus-l",
+     "interossei-palmares-l",
+     "lumbricales-manus-l",
+     "adductor-pollicis-l",
+     "flexor-carpi-ulnaris-l",
+     "flexor-digitorum-profundus-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "sulcus-nervi-radialis-r",
+   "name": "Sulcus nervi radialis",
+   "nerv": "n-radialis-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.20792,
+     1.23315,
+     -0.0327
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "in den **Canalis/Sulcus nervi radialis** um die Rückseite des Humerus; WP: in der Mitte des Oberarms zwischen Caput laterale und mediale des Triceps, **direkt dem Knochen aufliegend**",
+     "quelle": "Abschnitt 5b, N. radialis"
+    },
+    {
+     "text": "mittlere Radialislähmung „Parkbanklähmung“ im Sulcus radialis",
+     "quelle": "Abschnitt 8a (DC Fallhand)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Fallhand",
+    "zeichen": "Hand hängt schlaff herab, Dorsalextension im Handgelenk nicht oder kaum möglich",
+    "quelle": "Abschnitt 8a (DC Fallhand, DC Radialisparese)",
+    "hinweis": "Je weiter distal die Läsion, desto weniger fallen aus; die Ellenbogenstreckung (Triceps) fällt nur bei proximaler Schädigung aus (DC).",
+    "ausfall": [
+     "anconeus-r",
+     "brachioradialis-r",
+     "extensor-carpi-radialis-longus-r",
+     "extensor-carpi-radialis-brevis-r",
+     "extensor-indicis-r",
+     "abductor-pollicis-longus-r",
+     "supinator-r",
+     "extensor-digitorum-r",
+     "extensor-pollicis-longus-r",
+     "extensor-pollicis-brevis-r",
+     "extensor-carpi-ulnaris-r",
+     "extensor-digiti-minimi-r"
+    ],
+    "schwach": [
+     "triceps-brachii-caput-longum-r",
+     "triceps-brachii-caput-laterale-r",
+     "triceps-brachii-caput-mediale-r"
+    ]
+   }
+  },
+  {
+   "id": "sulcus-nervi-radialis-l",
+   "name": "Sulcus nervi radialis",
+   "nerv": "n-radialis-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.20792,
+     1.23315,
+     -0.0327
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "in den **Canalis/Sulcus nervi radialis** um die Rückseite des Humerus; WP: in der Mitte des Oberarms zwischen Caput laterale und mediale des Triceps, **direkt dem Knochen aufliegend**",
+     "quelle": "Abschnitt 5b, N. radialis"
+    },
+    {
+     "text": "mittlere Radialislähmung „Parkbanklähmung“ im Sulcus radialis",
+     "quelle": "Abschnitt 8a (DC Fallhand)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Fallhand",
+    "zeichen": "Hand hängt schlaff herab, Dorsalextension im Handgelenk nicht oder kaum möglich",
+    "quelle": "Abschnitt 8a (DC Fallhand, DC Radialisparese)",
+    "hinweis": "Je weiter distal die Läsion, desto weniger fallen aus; die Ellenbogenstreckung (Triceps) fällt nur bei proximaler Schädigung aus (DC).",
+    "ausfall": [
+     "anconeus-l",
+     "brachioradialis-l",
+     "extensor-carpi-radialis-longus-l",
+     "extensor-carpi-radialis-brevis-l",
+     "extensor-indicis-l",
+     "abductor-pollicis-longus-l",
+     "supinator-l",
+     "extensor-digitorum-l",
+     "extensor-pollicis-longus-l",
+     "extensor-pollicis-brevis-l",
+     "extensor-carpi-ulnaris-l",
+     "extensor-digiti-minimi-l"
+    ],
+    "schwach": [
+     "triceps-brachii-caput-longum-l",
+     "triceps-brachii-caput-laterale-l",
+     "triceps-brachii-caput-mediale-l"
+    ]
+   }
+  },
+  {
+   "id": "supinatorkanal-r",
+   "name": "Supinatorkanal (Supinatorloge)",
+   "nerv": "n-radialis-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.24589,
+     1.08731,
+     -0.02807
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "**R. profundus** (motorisch): **durchbohrt den M. supinator** (Supinatorloge), windet sich um den Radius in die Extensorenloge",
+     "quelle": "Abschnitt 5b, N. radialis"
+    },
+    {
+     "text": "**Untere Radialislähmung** durch Kompression in der **Supinatorloge** (Supinatortunnel-Syndrom, DC)",
+     "quelle": "Abschnitt 5b, N. radialis (Ausfall)"
+    }
+   ],
+   "bild": {
+    "art": "gebiet",
+    "titel": "Supinatortunnel-Syndrom",
+    "zeichen": "",
+    "quelle": "",
+    "hinweis": "Die Quelle nennt die betroffenen Muskeln nicht: gezeigt wird das ganze Versorgungsgebiet des N. radialis.",
+    "ausfall": [
+     "brachialis-r",
+     "triceps-brachii-caput-longum-r",
+     "triceps-brachii-caput-laterale-r",
+     "triceps-brachii-caput-mediale-r",
+     "anconeus-r",
+     "brachioradialis-r",
+     "extensor-carpi-radialis-longus-r",
+     "extensor-carpi-radialis-brevis-r",
+     "extensor-digitorum-r",
+     "extensor-digiti-minimi-r",
+     "extensor-carpi-ulnaris-r",
+     "supinator-r",
+     "abductor-pollicis-longus-r",
+     "extensor-pollicis-brevis-r",
+     "extensor-pollicis-longus-r",
+     "extensor-indicis-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "supinatorkanal-l",
+   "name": "Supinatorkanal (Supinatorloge)",
+   "nerv": "n-radialis-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.24589,
+     1.08731,
+     -0.02807
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "**R. profundus** (motorisch): **durchbohrt den M. supinator** (Supinatorloge), windet sich um den Radius in die Extensorenloge",
+     "quelle": "Abschnitt 5b, N. radialis"
+    },
+    {
+     "text": "**Untere Radialislähmung** durch Kompression in der **Supinatorloge** (Supinatortunnel-Syndrom, DC)",
+     "quelle": "Abschnitt 5b, N. radialis (Ausfall)"
+    }
+   ],
+   "bild": {
+    "art": "gebiet",
+    "titel": "Supinatortunnel-Syndrom",
+    "zeichen": "",
+    "quelle": "",
+    "hinweis": "Die Quelle nennt die betroffenen Muskeln nicht: gezeigt wird das ganze Versorgungsgebiet des N. radialis.",
+    "ausfall": [
+     "brachialis-l",
+     "triceps-brachii-caput-longum-l",
+     "triceps-brachii-caput-laterale-l",
+     "triceps-brachii-caput-mediale-l",
+     "anconeus-l",
+     "brachioradialis-l",
+     "extensor-carpi-radialis-longus-l",
+     "extensor-carpi-radialis-brevis-l",
+     "extensor-digitorum-l",
+     "extensor-digiti-minimi-l",
+     "extensor-carpi-ulnaris-l",
+     "supinator-l",
+     "abductor-pollicis-longus-l",
+     "extensor-pollicis-brevis-l",
+     "extensor-pollicis-longus-l",
+     "extensor-indicis-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "karpaltunnel-r",
+   "name": "Karpaltunnel",
+   "nerv": "n-medianus-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.2637,
+     0.84631,
+     0.02882
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "Druckerhöhung im Karpaltunnel komprimiert den N. medianus; **nächtliche** Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur",
+     "quelle": "Abschnitt 8b (DC Karpaltunnelsyndrom)"
+    },
+    {
+     "text": "**unter dem Retinaculum flexorum durch den Canalis carpi (Karpaltunnel)** in die Hohlhand",
+     "quelle": "Abschnitt 5b, N. medianus"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Thenaratrophie (Karpaltunnelsyndrom)",
+    "zeichen": "bei längerem Bestehen Atrophie der Thenarmuskulatur",
+    "quelle": "Abschnitt 8b, 8a (Medianus-Thenar: Abductor pollicis brevis, Opponens pollicis)",
+    "hinweis": "Die Fingerbeuger sind nicht betroffen, ihre Fasern gehen vor dem Karpaltunnel ab (DC).",
+    "ausfall": [
+     "abductor-pollicis-brevis-r",
+     "opponens-pollicis-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "karpaltunnel-l",
+   "name": "Karpaltunnel",
+   "nerv": "n-medianus-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.2637,
+     0.84631,
+     0.02882
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "Druckerhöhung im Karpaltunnel komprimiert den N. medianus; **nächtliche** Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur",
+     "quelle": "Abschnitt 8b (DC Karpaltunnelsyndrom)"
+    },
+    {
+     "text": "**unter dem Retinaculum flexorum durch den Canalis carpi (Karpaltunnel)** in die Hohlhand",
+     "quelle": "Abschnitt 5b, N. medianus"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Thenaratrophie (Karpaltunnelsyndrom)",
+    "zeichen": "bei längerem Bestehen Atrophie der Thenarmuskulatur",
+    "quelle": "Abschnitt 8b, 8a (Medianus-Thenar: Abductor pollicis brevis, Opponens pollicis)",
+    "hinweis": "Die Fingerbeuger sind nicht betroffen, ihre Fasern gehen vor dem Karpaltunnel ab (DC).",
+    "ausfall": [
+     "abductor-pollicis-brevis-l",
+     "opponens-pollicis-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "loge-de-guyon-r",
+   "name": "Loge de Guyon (Canalis ulnaris)",
+   "nerv": "n-ulnaris-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.25298,
+     0.84024,
+     0.03304
+    ]
+   ],
+   "knochen": [
+    "os-pisiforme-r"
+   ],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis",
+     "quelle": "Abschnitt 5b, N. ulnaris"
+    },
+    {
+     "text": "**Loge-de-Guyon-Syndrom** (DC, WP)",
+     "quelle": "Abschnitt 5b, N. ulnaris (Engstellen)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Krallenhand",
+    "zeichen": "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben",
+    "quelle": "Abschnitt 8a (DC Krallenhand: Handgelenk, Loge-de-Guyon-Syndrom)",
+    "hinweis": "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle).",
+    "ausfall": [
+     "interossei-dorsales-manus-r",
+     "interossei-palmares-r",
+     "lumbricales-manus-r",
+     "adductor-pollicis-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "loge-de-guyon-l",
+   "name": "Loge de Guyon (Canalis ulnaris)",
+   "nerv": "n-ulnaris-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.25298,
+     0.84024,
+     0.03304
+    ]
+   ],
+   "knochen": [
+    "os-pisiforme-l"
+   ],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis",
+     "quelle": "Abschnitt 5b, N. ulnaris"
+    },
+    {
+     "text": "**Loge-de-Guyon-Syndrom** (DC, WP)",
+     "quelle": "Abschnitt 5b, N. ulnaris (Engstellen)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Krallenhand",
+    "zeichen": "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben",
+    "quelle": "Abschnitt 8a (DC Krallenhand: Handgelenk, Loge-de-Guyon-Syndrom)",
+    "hinweis": "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle).",
+    "ausfall": [
+     "interossei-dorsales-manus-l",
+     "interossei-palmares-l",
+     "lumbricales-manus-l",
+     "adductor-pollicis-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "foramen-infrapiriforme-r",
+   "name": "Foramen infrapiriforme",
+   "nerv": "n-ischiadicus-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.06227,
+     0.90917,
+     -0.03123
+    ]
+   ],
+   "knochen": [],
+   "genau": true,
+   "saetze": [
+    {
+     "text": "Durch das **Foramen infrapiriforme**, unter dem Gluteus maximus nach unten",
+     "quelle": "Abschnitt 5, N. ischiadicus"
+    },
+    {
+     "text": "**Piriformis-Syndrom** = Irritation des N. ischiadicus durch den Muskel (DC)",
+     "quelle": "Abschnitt 8c, Piriformis"
+    }
+   ],
+   "bild": {
+    "art": "gebiet",
+    "titel": "Ausfall N. ischiadicus",
+    "zeichen": "",
+    "quelle": "",
+    "hinweis": "Die Quelle nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet.",
+    "ausfall": [
+     "adductor-magnus-r",
+     "biceps-femoris-caput-longum-r",
+     "semitendinosus-r",
+     "semimembranosus-r",
+     "popliteus-r",
+     "gastrocnemius-r",
+     "soleus-r",
+     "plantaris-r",
+     "tibialis-posterior-r",
+     "flexor-digitorum-longus-r",
+     "flexor-hallucis-longus-r",
+     "abductor-hallucis-r",
+     "flexor-hallucis-brevis-r",
+     "flexor-digitorum-brevis-r",
+     "lumbricales-r",
+     "adductor-hallucis-r",
+     "quadratus-plantae-r",
+     "interossei-plantares-r",
+     "interossei-dorsales-r",
+     "abductor-digiti-minimi-r",
+     "flexor-digiti-minimi-brevis-r",
+     "opponens-digiti-minimi-r",
+     "biceps-femoris-caput-breve-r",
+     "fibularis-longus-r",
+     "fibularis-brevis-r",
+     "tibialis-anterior-r",
+     "extensor-hallucis-longus-r",
+     "extensor-digitorum-longus-r",
+     "fibularis-tertius-r",
+     "extensor-digitorum-brevis-r",
+     "extensor-hallucis-brevis-r",
+     "quadratus-femoris-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "foramen-infrapiriforme-l",
+   "name": "Foramen infrapiriforme",
+   "nerv": "n-ischiadicus-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.06227,
+     0.90917,
+     -0.03123
+    ]
+   ],
+   "knochen": [],
+   "genau": true,
+   "saetze": [
+    {
+     "text": "Durch das **Foramen infrapiriforme**, unter dem Gluteus maximus nach unten",
+     "quelle": "Abschnitt 5, N. ischiadicus"
+    },
+    {
+     "text": "**Piriformis-Syndrom** = Irritation des N. ischiadicus durch den Muskel (DC)",
+     "quelle": "Abschnitt 8c, Piriformis"
+    }
+   ],
+   "bild": {
+    "art": "gebiet",
+    "titel": "Ausfall N. ischiadicus",
+    "zeichen": "",
+    "quelle": "",
+    "hinweis": "Die Quelle nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet.",
+    "ausfall": [
+     "adductor-magnus-l",
+     "biceps-femoris-caput-longum-l",
+     "semitendinosus-l",
+     "semimembranosus-l",
+     "popliteus-l",
+     "gastrocnemius-l",
+     "soleus-l",
+     "plantaris-l",
+     "tibialis-posterior-l",
+     "flexor-digitorum-longus-l",
+     "flexor-hallucis-longus-l",
+     "abductor-hallucis-l",
+     "flexor-hallucis-brevis-l",
+     "flexor-digitorum-brevis-l",
+     "lumbricales-l",
+     "adductor-hallucis-l",
+     "quadratus-plantae-l",
+     "interossei-plantares-l",
+     "interossei-dorsales-l",
+     "abductor-digiti-minimi-l",
+     "flexor-digiti-minimi-brevis-l",
+     "opponens-digiti-minimi-l",
+     "biceps-femoris-caput-breve-l",
+     "fibularis-longus-l",
+     "fibularis-brevis-l",
+     "tibialis-anterior-l",
+     "extensor-hallucis-longus-l",
+     "extensor-digitorum-longus-l",
+     "fibularis-tertius-l",
+     "extensor-digitorum-brevis-l",
+     "extensor-hallucis-brevis-l",
+     "quadratus-femoris-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "lacuna-musculorum-r",
+   "name": "Lacuna musculorum",
+   "nerv": "n-femoralis-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.07639,
+     0.89614,
+     0.04971
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "durch die **Lacuna musculorum** → Iliopsoas, Pectineus, Sartorius, Quadriceps femoris",
+     "quelle": "Abschnitt 5, N. femoralis"
+    },
+    {
+     "text": "unter dem Leistenband, lateral (Grenze: Arcus iliopectineus)",
+     "quelle": "Abschnitt 5, Durchtrittsstellen"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Lähmung N. femoralis",
+    "zeichen": "Knie lässt sich nicht strecken, das Bein knickt beim Auftreten ein",
+    "quelle": "Abschnitt 8a (DC N. femoralis, DC Femoralisparese)",
+    "hinweis": "Hoher Schaden im Becken (vor der Lacuna): zusätzlich Iliopsoas und Pectineus.",
+    "ausfall": [
+     "rectus-femoris-r",
+     "vastus-medialis-r",
+     "vastus-lateralis-r",
+     "vastus-intermedius-r",
+     "sartorius-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "lacuna-musculorum-l",
+   "name": "Lacuna musculorum",
+   "nerv": "n-femoralis-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.07639,
+     0.89614,
+     0.04971
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "durch die **Lacuna musculorum** → Iliopsoas, Pectineus, Sartorius, Quadriceps femoris",
+     "quelle": "Abschnitt 5, N. femoralis"
+    },
+    {
+     "text": "unter dem Leistenband, lateral (Grenze: Arcus iliopectineus)",
+     "quelle": "Abschnitt 5, Durchtrittsstellen"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Lähmung N. femoralis",
+    "zeichen": "Knie lässt sich nicht strecken, das Bein knickt beim Auftreten ein",
+    "quelle": "Abschnitt 8a (DC N. femoralis, DC Femoralisparese)",
+    "hinweis": "Hoher Schaden im Becken (vor der Lacuna): zusätzlich Iliopsoas und Pectineus.",
+    "ausfall": [
+     "rectus-femoris-l",
+     "vastus-medialis-l",
+     "vastus-lateralis-l",
+     "vastus-intermedius-l",
+     "sartorius-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "tarsaltunnel-r",
+   "name": "Tarsaltunnel (Canalis malleolaris)",
+   "nerv": "n-tibialis-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.05275,
+     0.07057,
+     -0.03533
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "Tarsaltunnelsyndrom (Kompression im Canalis malleolaris: Fußsohlenschmerz, Sensibilitätsstörung, selten Parese der kurzen Fußmuskeln)",
+     "quelle": "Abschnitt 8c (DC N. tibialis)"
+    },
+    {
+     "text": "Hinter dem Malleolus medialis durch den **Tarsaltunnel**",
+     "quelle": "Abschnitt 5, N. tibialis"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Tarsaltunnelsyndrom",
+    "zeichen": "",
+    "quelle": "Abschnitt 8c, 8a (alle kurzen Fußsohlenmuskeln über die Nn. plantares)",
+    "hinweis": "Selten: Parese der kurzen Fußmuskeln (DC).",
+    "ausfall": [
+     "abductor-hallucis-r",
+     "flexor-hallucis-brevis-r",
+     "flexor-digitorum-brevis-r",
+     "lumbricales-r",
+     "adductor-hallucis-r",
+     "quadratus-plantae-r",
+     "interossei-plantares-r",
+     "interossei-dorsales-r",
+     "abductor-digiti-minimi-r",
+     "flexor-digiti-minimi-brevis-r",
+     "opponens-digiti-minimi-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "tarsaltunnel-l",
+   "name": "Tarsaltunnel (Canalis malleolaris)",
+   "nerv": "n-tibialis-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.05275,
+     0.07057,
+     -0.03533
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "Tarsaltunnelsyndrom (Kompression im Canalis malleolaris: Fußsohlenschmerz, Sensibilitätsstörung, selten Parese der kurzen Fußmuskeln)",
+     "quelle": "Abschnitt 8c (DC N. tibialis)"
+    },
+    {
+     "text": "Hinter dem Malleolus medialis durch den **Tarsaltunnel**",
+     "quelle": "Abschnitt 5, N. tibialis"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Tarsaltunnelsyndrom",
+    "zeichen": "",
+    "quelle": "Abschnitt 8c, 8a (alle kurzen Fußsohlenmuskeln über die Nn. plantares)",
+    "hinweis": "Selten: Parese der kurzen Fußmuskeln (DC).",
+    "ausfall": [
+     "abductor-hallucis-l",
+     "flexor-hallucis-brevis-l",
+     "flexor-digitorum-brevis-l",
+     "lumbricales-l",
+     "adductor-hallucis-l",
+     "quadratus-plantae-l",
+     "interossei-plantares-l",
+     "interossei-dorsales-l",
+     "abductor-digiti-minimi-l",
+     "flexor-digiti-minimi-brevis-l",
+     "opponens-digiti-minimi-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "skalenusluecke-r",
+   "name": "Hintere Skalenuslücke",
+   "nerv": "plexus-brachialis-r",
+   "seite": "rechts",
+   "anker": [],
+   "knochen": [
+    "costa-1-r"
+   ],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "Die Wurzeln ziehen durch die **hintere Skalenuslücke** (Spalt zwischen M. scalenus anterior und medius)",
+     "quelle": "Abschnitt 5b, Plexus brachialis"
+    },
+    {
+     "text": "**Engstelle:** die hintere Skalenuslücke (**Skalenussyndrom**; WP: ulnare Seite von Unterarm und Hand schmerzhaft, bei hängendem Arm schlimmer, Zyanose und Ödem, Adson-Test positiv)",
+     "quelle": "Abschnitt 5b, Plexus brachialis (Ausfall)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Untere Plexuslähmung (Klumpke)",
+    "zeichen": "Schlaffe Lähmung der kleinen Handmuskeln, Atrophie von Hypothenar und Zwischenknochenräumen, bei ausgeprägter Parese **Krallenhand**",
+    "quelle": "Abschnitt 8a (DC Klumpke-Lähmung; Ursache u. a. Skalenus-Syndrom)",
+    "hinweis": "Zweitrangig (blasser): Flexor digitorum profundus, Flexor carpi ulnaris, Flexor pollicis longus.",
+    "ausfall": [
+     "interossei-palmares-r",
+     "interossei-dorsales-manus-r",
+     "abductor-pollicis-brevis-r",
+     "flexor-pollicis-brevis-r",
+     "opponens-pollicis-r",
+     "adductor-pollicis-r",
+     "abductor-digiti-minimi-manus-r"
+    ],
+    "schwach": [
+     "flexor-digitorum-profundus-r",
+     "flexor-carpi-ulnaris-r",
+     "flexor-pollicis-longus-r"
+    ]
+   }
+  },
+  {
+   "id": "skalenusluecke-l",
+   "name": "Hintere Skalenuslücke",
+   "nerv": "plexus-brachialis-l",
+   "seite": "links",
+   "anker": [],
+   "knochen": [
+    "costa-1-l"
+   ],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "Die Wurzeln ziehen durch die **hintere Skalenuslücke** (Spalt zwischen M. scalenus anterior und medius)",
+     "quelle": "Abschnitt 5b, Plexus brachialis"
+    },
+    {
+     "text": "**Engstelle:** die hintere Skalenuslücke (**Skalenussyndrom**; WP: ulnare Seite von Unterarm und Hand schmerzhaft, bei hängendem Arm schlimmer, Zyanose und Ödem, Adson-Test positiv)",
+     "quelle": "Abschnitt 5b, Plexus brachialis (Ausfall)"
+    }
+   ],
+   "bild": {
+    "art": "bild",
+    "titel": "Untere Plexuslähmung (Klumpke)",
+    "zeichen": "Schlaffe Lähmung der kleinen Handmuskeln, Atrophie von Hypothenar und Zwischenknochenräumen, bei ausgeprägter Parese **Krallenhand**",
+    "quelle": "Abschnitt 8a (DC Klumpke-Lähmung; Ursache u. a. Skalenus-Syndrom)",
+    "hinweis": "Zweitrangig (blasser): Flexor digitorum profundus, Flexor carpi ulnaris, Flexor pollicis longus.",
+    "ausfall": [
+     "interossei-palmares-l",
+     "interossei-dorsales-manus-l",
+     "abductor-pollicis-brevis-l",
+     "flexor-pollicis-brevis-l",
+     "opponens-pollicis-l",
+     "adductor-pollicis-l",
+     "abductor-digiti-minimi-manus-l"
+    ],
+    "schwach": [
+     "flexor-digitorum-profundus-l",
+     "flexor-carpi-ulnaris-l",
+     "flexor-pollicis-longus-l"
+    ]
+   }
+  },
+  {
+   "id": "laterale-achsel-luecke-r",
+   "name": "Laterale Achsellücke",
+   "nerv": "n-axillaris-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.16725,
+     1.35339,
+     -0.02156
+    ]
+   ],
+   "knochen": [],
+   "genau": true,
+   "saetze": [
+    {
+     "text": "tritt durch die **laterale Achsellücke** (DC: seitlich vom Humerus und langen Trizepskopf eingefasst, der Nerv überquert den Teres major; WP: zwischen Humerus und langem Trizepskopf, oberhalb des Teres major) unter den Deltoideus",
+     "quelle": "Abschnitt 5b, N. axillaris"
+    },
+    {
+     "text": "Das Collum chirurgicum bricht besonders häufig, der Nerv ist bei Oberarmbrüchen gefährdet (Bruchstücke, Kallus), bei Schulterluxation kann er überdehnt werden.",
+     "quelle": "Abschnitt 5b, N. axillaris (WP)"
+    }
+   ],
+   "bild": {
+    "art": "gebiet",
+    "titel": "Ausfall N. axillaris",
+    "zeichen": "",
+    "quelle": "",
+    "hinweis": "Die Quellen nennen kein Lähmungsbild: gezeigt wird das Versorgungsgebiet (Deltoideus, Teres minor).",
+    "ausfall": [
+     "deltoideus-clavicularis-r",
+     "deltoideus-acromialis-r",
+     "deltoideus-spinalis-r",
+     "teres-minor-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "laterale-achsel-luecke-l",
+   "name": "Laterale Achsellücke",
+   "nerv": "n-axillaris-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.16725,
+     1.35339,
+     -0.02156
+    ]
+   ],
+   "knochen": [],
+   "genau": true,
+   "saetze": [
+    {
+     "text": "tritt durch die **laterale Achsellücke** (DC: seitlich vom Humerus und langen Trizepskopf eingefasst, der Nerv überquert den Teres major; WP: zwischen Humerus und langem Trizepskopf, oberhalb des Teres major) unter den Deltoideus",
+     "quelle": "Abschnitt 5b, N. axillaris"
+    },
+    {
+     "text": "Das Collum chirurgicum bricht besonders häufig, der Nerv ist bei Oberarmbrüchen gefährdet (Bruchstücke, Kallus), bei Schulterluxation kann er überdehnt werden.",
+     "quelle": "Abschnitt 5b, N. axillaris (WP)"
+    }
+   ],
+   "bild": {
+    "art": "gebiet",
+    "titel": "Ausfall N. axillaris",
+    "zeichen": "",
+    "quelle": "",
+    "hinweis": "Die Quellen nennen kein Lähmungsbild: gezeigt wird das Versorgungsgebiet (Deltoideus, Teres minor).",
+    "ausfall": [
+     "deltoideus-clavicularis-l",
+     "deltoideus-acromialis-l",
+     "deltoideus-spinalis-l",
+     "teres-minor-l"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "incisura-scapulae-r",
+   "name": "Incisura scapulae",
+   "nerv": "n-suprascapularis-r",
+   "seite": "rechts",
+   "anker": [
+    [
+     -0.1105,
+     1.40019,
+     -0.03804
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "**unter dem Lig. transversum scapulae superius durch die Incisura scapulae** (die A. suprascapularis zieht darüber)",
+     "quelle": "Abschnitt 5b, N. suprascapularis"
+    },
+    {
+     "text": "Ausfall bzw. Engstelle: **Incisura-scapulae-Syndrom** (DC, WP); WP: Ausfall der Rotatorenmanschette, erhöhte Luxationsgefahr des Humeruskopfes.",
+     "quelle": "Abschnitt 5b, N. suprascapularis"
+    }
+   ],
+   "bild": {
+    "art": "gebiet",
+    "titel": "Ausfall N. suprascapularis",
+    "zeichen": "",
+    "quelle": "",
+    "hinweis": "Die Quellen nennen kein Lähmungsbild: gezeigt wird das Versorgungsgebiet (Supraspinatus, Infraspinatus).",
+    "ausfall": [
+     "supraspinatus-r",
+     "infraspinatus-r"
+    ],
+    "schwach": []
+   }
+  },
+  {
+   "id": "incisura-scapulae-l",
+   "name": "Incisura scapulae",
+   "nerv": "n-suprascapularis-l",
+   "seite": "links",
+   "anker": [
+    [
+     0.1105,
+     1.40019,
+     -0.03804
+    ]
+   ],
+   "knochen": [],
+   "genau": false,
+   "saetze": [
+    {
+     "text": "**unter dem Lig. transversum scapulae superius durch die Incisura scapulae** (die A. suprascapularis zieht darüber)",
+     "quelle": "Abschnitt 5b, N. suprascapularis"
+    },
+    {
+     "text": "Ausfall bzw. Engstelle: **Incisura-scapulae-Syndrom** (DC, WP); WP: Ausfall der Rotatorenmanschette, erhöhte Luxationsgefahr des Humeruskopfes.",
+     "quelle": "Abschnitt 5b, N. suprascapularis"
+    }
+   ],
+   "bild": {
+    "art": "gebiet",
+    "titel": "Ausfall N. suprascapularis",
+    "zeichen": "",
+    "quelle": "",
+    "hinweis": "Die Quellen nennen kein Lähmungsbild: gezeigt wird das Versorgungsgebiet (Supraspinatus, Infraspinatus).",
+    "ausfall": [
+     "supraspinatus-l",
+     "infraspinatus-l"
+    ],
+    "schwach": []
+   }
+  }
+ ]
+}
