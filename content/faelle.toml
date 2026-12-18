@@ -1,0 +1,172 @@
+# Klinische Fallbeispiele für P4 „Fallbeispiele“ (Masterplan docs/masterprompt-premium.md).
+# Lesbare Fassung mit Quellen, Verworfenem und Prüfprotokoll: docs/inhalte/faelle.md
+# Prüfung: .venv/bin/python -I scripts/pruefe_faelle.py
+#
+# Felder je [[fall]]:
+#   id             eindeutig, Muster <region>-<nr>-<stichwort>
+#   titel          kurz, nennt die Lösung nicht
+#   region         obere Extremität | untere Extremität | Rumpf
+#   schwierigkeit  1 = ein Merkmal -> eine Struktur; 2 = Bild muss gedeutet werden;
+#                  3 = Kombination, Abgrenzung oder Engstelle
+#   frage          Aufgabe an die Lernenden
+#   fall           2–3 Sätze Patientensprache/Befund, ohne Lösungsnamen
+#   loesung        Struktur-IDs aus app/data/strukturen.json. Immer die RECHTE Seite
+#                  (…-r bzw. ohne Endung); die App spiegelt auf …-l. Siehe docs/inhalte/faelle.md.
+#   modus          "eine" = Tippen auf irgendeine ID der Liste zählt;
+#                  "alle" = alle IDs der Liste müssen gezeigt werden
+#   erklaerung     2–3 Sätze, eng an der Quelle
+#   quellen        "zusammenfassung <Abschnitt>" und/oder DocCheck-/Wikipedia-Link
+#   hinweis        (optional) Unsicherheit, Variante oder Abweichung der Quellen
+
+# ---------------------------------------------------------------- obere Extremität
+
+[[fall]]
+id = "oe-01-haengende-hand"
+titel = "Hängende Hand nach der Parkbank"
+region = "obere Extremität"
+schwierigkeit = 1
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Ein Mann ist nachts mit dem Oberarm über einer Parkbanklehne eingeschlafen. Seitdem hängt die Hand schlaff herab, das Handgelenk lässt sich nicht mehr anheben und der Faustschluss ist kraftlos."
+loesung = ["n-radialis-r"]
+modus = "eine"
+erklaerung = "Typisches Bild der Fallhand: Der Nerv liegt in der Mitte des Oberarms direkt dem Knochen auf und wird dort gedrückt (mittlere Lähmung, „Parkbanklähmung“). Die Handgelenksstrecker fallen aus, Triceps- und Radiusperiostreflex sind abgeschwächt."
+quellen = ["zusammenfassung 8a Fallhand", "zusammenfassung 5b N. radialis", "https://flexikon.doccheck.com/de/Fallhand", "https://flexikon.doccheck.com/de/Nervus_radialis"]
+
+[[fall]]
+id = "oe-02-schwurhand"
+titel = "Faust schließt nicht vollständig"
+region = "obere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einer suprakondylären Humerusfraktur kann eine Patientin keine vollständige Faust mehr machen: Daumen, Zeige- und Mittelfinger bleiben gestreckt, Ring- und Kleinfinger beugen normal. Der Daumenballen ist abgemagert, die Unterarmdrehung nach innen ist geschwächt."
+loesung = ["n-medianus-r"]
+modus = "eine"
+erklaerung = "Schwurhand beim Faustschluss entsteht bei proximaler Schädigung des Nerven am Ellenbogen: Flexor pollicis longus und der radiale Anteil des Flexor digitorum profundus fallen aus, dazu Pronationsschwäche und Thenaratrophie. Ring- und Kleinfinger sind nicht betroffen."
+quellen = ["zusammenfassung 8a Schwurhand", "https://flexikon.doccheck.com/de/Schwurhand", "https://flexikon.doccheck.com/de/Medianusparese"]
+hinweis = "Die Schwurhand gilt nur für die proximale Läsion; bei distaler Läsion fällt nur die Thenarmuskulatur aus (DC Medianusparese)."
+
+[[fall]]
+id = "oe-03-krallenhand"
+titel = "Klauenstellung der Finger"
+region = "obere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einer Fraktur am inneren Knochenvorsprung des Ellenbogens stehen die Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt. Die Finger lassen sich nicht spreizen, der Kleinfinger und die Kleinfingerseite des Ringfingers sind gefühllos; beim Festhalten eines Blatts Papier gibt der Daumen nach (Froment-Zeichen)."
+loesung = ["n-ulnaris-r"]
+modus = "eine"
+erklaerung = "Krallenhand: Interossei, ulnare Lumbricales und Adductor pollicis fallen aus; bei proximaler Läsion zusätzlich Flexor carpi ulnaris und ulnarer Teil des Flexor digitorum profundus. Das Froment-Zeichen prüft die Daumenadduktion."
+quellen = ["zusammenfassung 8a Krallenhand", "https://flexikon.doccheck.com/de/Krallenhand", "https://flexikon.doccheck.com/de/Ulnarisparese"]
+
+[[fall]]
+id = "oe-04-ellenbogen-stromschlag"
+titel = "Stromschlag am Ellenbogen"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Wo liegt die Engstelle? Zeige sie."
+fall = "Eine Patientin stößt sich an der Ellenbogeninnenseite und spürt einen stromschlagartigen Schmerz, der in den Kleinfinger zieht. Seit Wochen kribbelt der Kleinfinger, später magern der Kleinfingerballen und die Räume zwischen den Mittelhandknochen ab."
+loesung = ["sulcus-nervi-ulnaris"]
+modus = "eine"
+erklaerung = "Der Nerv läuft hinter dem Epicondylus medialis in einer Rinne und ist dort tastbar („Musikantenknochen“). Druckschädigung dort heißt Ulnarisrinnensyndrom; ein Stoß löst Schmerz und ein stromschlagähnliches Gefühl aus."
+quellen = ["zusammenfassung 2b Ulna (Sulcus nervi ulnaris)", "zusammenfassung 5b N. ulnaris", "zusammenfassung 8c N. ulnaris", "https://flexikon.doccheck.com/de/Nervus_ulnaris"]
+hinweis = "Beide Engstellen am Nerven (Ellenbogenrinne und Guyon-Loge am Handgelenk) nennt die Quelle; im Modell ist nur die Rinne als eigene Struktur angelegt."
+
+[[fall]]
+id = "oe-05-nachts-kribbeln"
+titel = "Nachts kribbelnde Finger"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welcher Nerv wird wo eingeengt? Zeige Nerv und Engstelle."
+fall = "Eine Büroangestellte wacht nachts mit Schmerzen und Kribbeln in Mittel- und Ringfinger auf; später betrifft es auch Daumen und Zeigefinger. Ausschütteln bessert die Beschwerden, der Daumenballen ist abgemagert und das Flaschenzeichen ist positiv."
+loesung = ["n-medianus-r", "retinaculum-flexorum-manus-r"]
+modus = "alle"
+erklaerung = "Karpaltunnelsyndrom: Der Nerv wird unter dem Retinaculum flexorum (Lig. carpi transversum) komprimiert. Die Fingerbeuger sind nicht betroffen, weil ihre Äste vor dem Tunnel abgehen; das Flaschenzeichen prüft den Abductor pollicis brevis."
+quellen = ["zusammenfassung 8b Karpaltunnelsyndrom", "zusammenfassung 2c Hand (Retinaculum flexorum)", "https://flexikon.doccheck.com/de/Karpaltunnelsyndrom", "https://flexikon.doccheck.com/de/Medianusparese"]
+hinweis = "„Karpalband = Retinaculum flexorum (Hand)“ ist die App-Bezeichnung; DC nennt als Engstelle das Ligamentum carpi transversum."
+
+[[fall]]
+id = "oe-06-fallfinger"
+titel = "Zwei Finger fallen beim Strecken zurück"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welcher Nerv ist betroffen und in welchem Muskel wird er eingeengt? Zeige beides."
+fall = "Nach einer Radiusfraktur kann ein Mann Mittel- und Ringfinger nicht mehr strecken, Zeige- und Kleinfinger strecken normal. Das Handgelenk lässt sich noch anheben, es gibt keine Gefühlsstörung, nur einen dumpfen Druckschmerz am Unterarm nahe dem Ellenbogen."
+loesung = ["n-radialis-r", "supinator-r"]
+modus = "alle"
+erklaerung = "Supinatortunnel-Syndrom (untere Radialislähmung): Der tiefe motorische Ast durchbohrt den Supinator und wird in der Supinatorloge eingeengt (Frohse-Arkade). Sensibilität und Extensor carpi radialis bleiben intakt, es fallen die langen Finger- und Daumenstrecker aus."
+quellen = ["zusammenfassung 5b N. radialis", "https://flexikon.doccheck.com/de/Supinatorsyndrom", "https://flexikon.doccheck.com/de/Nervus_radialis"]
+hinweis = "Der Ast (R. profundus / N. interosseus posterior) hat im Modell keine eigene Struktur; als Lösung gilt der Hauptnerv."
+
+[[fall]]
+id = "oe-07-fluegelschulter"
+titel = "Abstehendes Schulterblatt nach dem Rucksack"
+region = "obere Extremität"
+schwierigkeit = 2
+frage = "Welcher Muskel fällt aus und welcher Nerv versorgt ihn? Zeige beides."
+fall = "Nach einer langen Wanderung mit sehr schwerem Rucksack steht das Schulterblatt flügelartig vom Brustkorb ab, besonders beim Heben des Arms. Über die Waagerechte gelingt das Anheben nicht mehr; beim Drücken gegen eine Wand wird das Abstehen deutlich."
+loesung = ["serratus-anterior-r", "n-thoracicus-longus-r"]
+modus = "alle"
+erklaerung = "Scapula alata durch Ausfall des Serratus anterior bei Druckschädigung des N. thoracicus longus (häufigste Ursache). Seltener entsteht sie durch Ausfall des Trapezius (N. accessorius) oder der Rhomboidei und des Levator scapulae (N. dorsalis scapulae)."
+quellen = ["zusammenfassung 8a Scapula alata", "zusammenfassung 5b N. thoracicus longus", "https://flexikon.doccheck.com/de/Scapula_alata", "https://flexikon.doccheck.com/de/Nervus_thoracicus_longus"]
+hinweis = "Richtung des Abstehens: DC N. thoracicus longus nennt „medial“, DC Scapula alata „flügelartig“; beides meint den medialen Rand."
+
+[[fall]]
+id = "oe-08-schlaffer-arm-neugeborenes"
+titel = "Schlaffer Arm nach der Geburt"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welche große Nervenstruktur ist geschädigt? Zeige sie."
+fall = "Ein Neugeborenes liegt nach schwerer Geburt mit schlaff herabhängendem Arm in Pronation und Adduktion. Der Handgreifreflex ist auslösbar, der Bizepssehnenreflex fehlt, am Oberarm und an der Speichenseite des Unterarms fehlt die Empfindung."
+loesung = ["plexus-brachialis-r"]
+modus = "eine"
+erklaerung = "Obere Plexuslähmung (Erb-Duchenne) mit Schaden der oberen Anteile, Segmente C5–C6: Deltoideus, Biceps brachii, Teres minor u. a. fallen aus, der Handgreifreflex bleibt erhalten, weil die Handmuskeln (C8/Th1) intakt sind. Bizepssehnenreflex und Radius-Periost-Reflex fallen aus."
+quellen = ["zusammenfassung 8a Obere Plexuslähmung (Erb-Duchenne)", "https://flexikon.doccheck.com/de/Erb-L%C3%A4hmung", "https://flexikon.doccheck.com/de/Plexus_brachialis"]
+hinweis = "Segmente: DC C5–C6, WP laut Zusammenfassung 5b C4–C6. Die Aussage, die Handmuskeln seien deshalb intakt, ist eine Ableitung aus „Handgreifreflex erhalten“ (DC), nicht wörtlich zitiert."
+
+[[fall]]
+id = "oe-09-handmuskeln-gelaehmt"
+titel = "Gelähmte kleine Handmuskeln und hängendes Lid"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welche große Nervenstruktur ist geschädigt (nicht nur ein Einzelnerv)? Zeige sie."
+fall = "Ein Mann hat sich bei einem Sturz den Arm nach oben gerissen. Die kleinen Handmuskeln sind schlaff gelähmt, Kleinfingerballen und Zwischenknochenräume magern ab, die Hand steht in Krallenstellung, die Kleinfingerkante von Hand und Unterarm ist gefühllos; zusätzlich hängt das Oberlid und die Pupille ist eng (Horner-Syndrom)."
+loesung = ["plexus-brachialis-r"]
+modus = "eine"
+erklaerung = "Untere Plexuslähmung (Klumpke), Segmente C8 und Th1: Lähmung der kleinen Handmuskeln mit Atrophie und Krallenhand. Das Horner-Syndrom entsteht bei Mitbeteiligung des Halssympathikus; Ursachen sind u. a. Hyperabduktion, Geburtstrauma, Pancoast-Tumor, Skalenus-Syndrom."
+quellen = ["zusammenfassung 8a Untere Plexuslähmung (Klumpke)", "https://flexikon.doccheck.com/de/Klumpke-L%C3%A4hmung", "https://flexikon.doccheck.com/de/Plexus_brachialis"]
+hinweis = "Segmente: DC Klumpke-Lähmung C8–Th1, DC Plexus brachialis C7–Th1 (WP laut 5b C7–Th1). Abgrenzung zur Ulnarislähmung: Horner und Ausdehnung der Sensibilität."
+
+[[fall]]
+id = "oe-10-schulter-abduktion"
+titel = "Schulterschmerz beim Armheben"
+region = "obere Extremität"
+schwierigkeit = 2
+frage = "Welcher Muskel ist am häufigsten betroffen? Zeige ihn."
+fall = "Ein älterer Mann hat seit Monaten Schmerzen in der Schulter, vor allem beim seitlichen Anheben des Arms (Abduktion und Elevation). Er erinnert sich an kein Trauma; der Jobe-Test ist positiv."
+loesung = ["supraspinatus-r"]
+modus = "eine"
+erklaerung = "Rotatorenmanschettenruptur: meist chronisch-degenerativ ohne Trauma, am häufigsten ist die Sehne des Supraspinatus betroffen. Der Jobe-Test prüft den Supraspinatus."
+quellen = ["zusammenfassung 8b Rotatorenmanschettenruptur", "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"]
+
+[[fall]]
+id = "oe-11-hand-nicht-vom-ruecken"
+titel = "Hand lässt sich nicht vom Rücken abheben"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welcher Muskel der Rotatorenmanschette ist betroffen? Zeige ihn."
+fall = "Eine ältere Patientin kann nach einem Sturz die Hand nicht mehr vom Rücken abheben, der Lift-Off-Test ist positiv. Auch der Belly-Press-Test gelingt nur schwach."
+loesung = ["subscapularis-r"]
+modus = "eine"
+erklaerung = "Lift-Off, Innenrotations-Lag-Zeichen und Belly-Press/Napoleon prüfen den Subscapularis, die vierte Sehne der Rotatorenmanschette. Die Ruptur ist meist degenerativ, im Alter oft nach einem Sturz."
+quellen = ["zusammenfassung 8b Rotatorenmanschettenruptur", "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"]
+
+[[fall]]
+id = "oe-12-aussenrotation-lag"
+titel = "Arm bleibt nicht in Außendrehung stehen"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welche beiden Muskeln der Rotatorenmanschette sind betroffen? Zeige beide."
+fall = "Ein älterer Patient hat nach einem Sturz Schulterschmerzen bei Abduktion und Elevation. Das Außenrotations-Lag-Zeichen ist positiv."
+loesung = ["infraspinatus-r", "teres-minor-r"]
+modus = "alle"
+erklaerung = "Das Außenrotations-Lag-Zeichen prüft Infraspinatus und Teres minor; der Innenrotations-Lag prüft dagegen den Subscapularis. Die Ruptur der Rotatorenmanschette verläuft meist chronisch-degenerativ."
+quellen = ["zusammenfassung 8b Rotatorenmanschettenruptur", "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"]
