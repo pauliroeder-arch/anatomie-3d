@@ -3,7 +3,8 @@
 import { MAX_FACH, bewerteKarte, istFaellig, tagVon } from "./leitner.js";
 import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzeZiel, vereinigeHeute } from "./heute.js";
 
-export const ZEITLIMIT = 10_000;
+export const ZEITLIMIT = 3_000; // so lange wartet die App auf den gespeicherten Stand; danach gilt der lokale (spätere Antwort wird vereinigt)
+export const LANGSAM_NACH = 2_000; // ab hier sagt ein Hinweis „Lernstand wird geladen …“
 const MAX_LAENGE = 300;
 
 const gueltig = (s) => typeof s === "string" && s.length <= MAX_LAENGE;
@@ -53,12 +54,20 @@ function lokalGelesen(roh) {
 const standVon = (geschafft, karten, heute) =>
   JSON.stringify([[...new Set(geschafft)].sort(), Object.entries(karten).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)), heuteKanon(heute)]);
 
-export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = globalThis.document, uhr = () => Date.now(), speicher } = {}) {
+export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach = LANGSAM_NACH, seite = globalThis.document, uhr = () => Date.now(), speicher } = {}) {
   const geschafft = new Set();
   const karten = new Map(); // Schlüssel → { fach, faellig (Tagesnummer), z (Zeitpunkt der Bewertung, ms) }
   // „Grabsteine“: lokal Vergessenes, bis es geschrieben ist; beim Vereinigen mit dem Gespeicherten wird es abgezogen.
   const grab = new Set();
   const hoerer = [];
+  const langsamHoerer = []; // f(true) = das Laden dauert (Hinweis zeigen), f(false) = fertig oder aufgegeben
+  let langsam = false;
+  let langsamUhr;
+  const meldeLangsam = (an) => {
+    if (langsam === an) return;
+    langsam = an;
+    langsamHoerer.forEach((f) => f(an));
+  };
   let heuteDaten = normalisiereHeute(null); // Tagesziel, Tageslog, zuletzt (siehe heute.js)
   let status = "laedt";
   let dokument = null;
@@ -243,12 +252,16 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     fertig();
   } else {
     zeitUm = setTimeout(() => {
-      setzeStatus("nur-sitzung");
+      meldeLangsam(false);
+      setzeStatus("nur-sitzung"); // lokal weitermachen; antwortet der Speicher später, wird vereinigt
       fertig();
     }, zeitlimit);
+    langsamUhr = setTimeout(() => status === "laedt" && meldeLangsam(true), Math.min(langsamNach, zeitlimit));
     lade().then(
       (ergebnis) => {
         clearTimeout(zeitUm);
+        clearTimeout(langsamUhr);
+        meldeLangsam(false);
         if (ergebnis) {
           dokument = ergebnis.doc;
           vereinige(ergebnis.gelesen); // Lokales und Gespeichertes: die jüngere Bewertung gewinnt, Vergessenes bleibt weg
@@ -263,6 +276,8 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
       },
       () => {
         clearTimeout(zeitUm);
+        clearTimeout(langsamUhr);
+        meldeLangsam(false);
         setzeStatus("nur-sitzung");
         fertig();
       },
@@ -360,6 +375,8 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     /** Bleibt der Stand ohne Datenbank in diesem Browser (lokaler Speicher da)? */
     lokal: () => lokalGeht,
     beiAenderung: (rueckruf) => hoerer.push(rueckruf),
+    /** `rueckruf(true)`, wenn das Laden des gespeicherten Standes länger als ~2 s dauert; `rueckruf(false)`, sobald es vorbei ist. */
+    beiLangsamerLadung: (rueckruf) => langsamHoerer.push(rueckruf),
     aktualisiere,
     bereit,
   };

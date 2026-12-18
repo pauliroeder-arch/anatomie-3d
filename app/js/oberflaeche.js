@@ -346,14 +346,19 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
       lage.hidden = true;
       ebenen.hidden = true;
       if (grund?.name === "KeinWebGL") {
-        // Kein Fehler der App: Neu laden hilft nicht, Suche und Karten gehen weiter.
+        // Kein Fehler der App: Neu laden hilft nicht.
         console.warn("3D-Ansicht nicht verfügbar:", grund.message);
         element("fehler-text").textContent = "Dieses Gerät kann die 3D-Ansicht nicht anzeigen.";
-        element("fehler-zusatz").hidden = false;
         element("neu-laden").hidden = true;
       } else {
         console.error("3D-Ansicht nicht verfügbar:", grund);
+        // Ohne Netz ist der Grund ein anderer als bei einer kaputten Datei: das sagt der Text, „Neu laden“ bleibt.
+        if (dokument.defaultView?.navigator?.onLine === false) {
+          element("fehler-text").textContent = "Keine Verbindung: Das Modell konnte nicht geladen werden.";
+        }
       }
+      // Suche, Karten und Quiz laufen auch ohne Modell: das sagt jede Fehlermeldung der 3D-Ansicht dazu.
+      element("fehler-zusatz").hidden = false;
       fehler.hidden = false;
     },
     modellFertig() {
