@@ -7,3 +7,4 @@ dist/
 daten/
 *.pyc
 .superpowers/
+dist-web/
