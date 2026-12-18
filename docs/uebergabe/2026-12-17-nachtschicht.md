@@ -35,6 +35,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - P1b Antwortarten: `docs/superpowers/specs/2026-12-18-p1b-antwortarten-design.md` (nach Fokus-Merge starten)
 - P9 Prüfungssimulation: `docs/superpowers/specs/2026-12-18-p9-pruefungssimulation-design.md` (Kern läuft; Oberfläche nach P1b, nutzt `zeigen.js`)
 - P2 Heute: gemergt
+- **Knochen-Relief + Punkte optimal sichtbar:** `docs/superpowers/specs/2026-12-18-knochen-relief-design.md` (Nutzerwunsch 18.12.; Kind-Chat holt `daten/` selbst; starten nach P1b-Merge, nutzt ggf. `viewer.zeigePunkt` aus P1b)
 - **Bewegungs-Modus + Gelenkmessung:** `docs/superpowers/specs/2026-12-18-bewegung-design.md` (starten, sobald P1b mit `zeigen.js` gemergt ist)
 
 ## Verlauf
