@@ -38,11 +38,11 @@
   --knochen: #e4d6b8;
   --band: #cdd7de;
   --nerv: #e8c14a;
-  --muskel: #d0645b;
+  --muskel: #d0655b; /* Rot: Muskel, Karmin, Falsch teilen den Farbton 5° (QA B12); Organ bleibt als Rosé (356°) bewusst eigen */
   --organ: #d98a8f;
-  --karmin: #ff6b6b;
+  --karmin: #ff776b;
   --richtig: #7fd19a;
-  --falsch: #ff8f80;
+  --falsch: #ff8b80;
   --schatten: 0 18px 48px -12px rgb(4 10 16 / .6), 0 2px 6px rgb(4 10 16 / .35);
   --schrift: "Literata", Georgia, "Times New Roman", serif;
   --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
@@ -80,7 +80,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: non
 body {
   height: 100svh; background: var(--vitrine); color: var(--text);
   font: 400 15px/1.45 var(--ui); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
-  font-variant-numeric: slashed-zero; hanging-punctuation: first last; overflow-wrap: anywhere;
+  font-variant-numeric: slashed-zero; hanging-punctuation: first last; overflow-wrap: break-word; hyphens: auto; /* QA B9: Silbentrennung statt Bruch mitten im Wort */
 }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--eis); outline-offset: 2px; }
@@ -110,7 +110,7 @@ button:active { transform: scale(.95); transition: transform 100ms var(--aus), b
 input[type="search"], .quiz-feld input, #fehlerzeile {
   font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar);
 }
-input::placeholder, textarea::placeholder { color: var(--leise); opacity: 1; }
+input::placeholder, textarea::placeholder { color: #a3acb4; opacity: 1; } /* QA B13: ≥ 4,5:1 auf Glas */
 /* Schalter: Schiene mit Knopf, der Knopf federt mit Nachschwingen */
 input[type="checkbox"][role="switch"] {
   appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0;
@@ -383,7 +383,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .dock-item[data-ebene] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .regler-titel { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-weight: 600; font-size: 14px; }
 .regler-titel output { color: var(--leise); font-variant-numeric: tabular-nums slashed-zero; }
-.regler input[type="range"] { width: 100%; height: 40px; margin: 0; }
+.regler input[type="range"] { width: 100%; height: 44px; margin: 0; } /* QA B1: Schieberfläche ≥ 44 px */
 
 /* ---------- Karte: Blatt von unten (Handy), Spalte im Panel (ab 900 px) ---------- */
 .karte {
@@ -420,7 +420,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; }
 .karte h2 {
   grid-column: 1; margin: 0; font: italic 600 28px/1.12 var(--schrift); font-optical-sizing: auto; letter-spacing: -.005em;
-  text-wrap: balance; overflow-wrap: anywhere;
+  text-wrap: balance; overflow-wrap: break-word; hyphens: auto;
 }
 .karte .untertitel { grid-column: 1; margin: 6px 0 0; color: var(--leise); font-size: 15px; }
 .karte-kopf:has(.merken-knopf) { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 4px; }
@@ -429,7 +429,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
   grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 44px; min-height: 44px; height: 44px; padding: 0; display: grid; place-items: center;
   border-radius: 50%; margin: -6px 0 0; color: var(--leise);
 }
-.merken-knopf svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; transition: fill var(--d-farbe) linear, color var(--d-farbe) linear; }
+.merken-knopf svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; transition: fill var(--d-farbe) var(--aus), color var(--d-farbe) var(--aus); }
 .merken-knopf[aria-pressed="true"] { color: var(--eis); }
 .merken-knopf[aria-pressed="true"] svg { fill: var(--eis); }
 .merken-knopf.ploppt svg { animation: ploppen var(--d-feder) var(--feder); }
@@ -445,7 +445,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte-aktionen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .aktion-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
 .aktion-knopf svg { flex: none; }
-.fokus-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: min(50vh, 26rem); overflow-y: auto; }
+.fokus-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: min(50svh, 26rem); overflow-y: auto; }
 .fokus-eintrag { width: 100%; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; text-align: left; align-items: center; padding: 8px 14px; }
 .fokus-eintrag strong { font: italic 600 15px/1.2 var(--schrift); color: var(--eis); }
 .fokus-eintrag .art { color: var(--leise); font: 400 12px/1.2 var(--ui); }
@@ -491,7 +491,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .mehr { animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); }
 .mehr-zeilen { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 8px; font: 400 16px/1.5 var(--schrift); }
 .karte-fuss { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--haar); display: grid; gap: 6px; justify-items: start; }
-.melden { min-height: 40px; padding: 0 10px; margin-left: -10px; color: var(--leise); background: transparent; border-color: transparent; font-weight: 500; font-size: 14px; }
+.melden { min-height: 44px; padding: 0 10px; margin-left: -10px; color: var(--leise); background: transparent; border-color: transparent; font-weight: 500; font-size: 14px; }
 .melden:hover { color: var(--text); background: var(--glas-hell); }
 .melde-status { margin: 0; font-size: 13px; color: var(--leise); }
 .melde-status:empty { display: none; }
@@ -514,10 +514,9 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 /* Felder einzeln: kompakte Schritt-Knöpfe (Tippfläche über ::after auf 44 px vergrößert) */
 .quiz-schritte { display: flex; gap: 6px; }
 .quiz-schritt {
-  position: relative; flex: 0 1 auto; min-width: 0; min-height: 36px; padding: 0 9px; font-size: 13.5px;
+  position: relative; flex: 0 1 auto; min-width: 0; min-height: 44px; padding: 0 9px; font-size: 13.5px; /* QA B1 */
   color: var(--leise); background: transparent; border-color: var(--haar);
 }
-.quiz-schritt::after { content: ""; position: absolute; inset: -4px -2px; }
 .quiz-schritt[aria-current="step"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
 .quiz-schritt[data-gefuellt="ja"]:not([aria-current="step"])::before { content: "✓ "; }
 .quiz-frage .quiz-knoepfe button { padding: 0 12px; font-size: 14px; }
@@ -610,8 +609,8 @@ kbd {
 .start-text span { color: var(--leise); font: 400 14px/1.35 var(--ui); }
 .quellen-liste { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
 
-/* Orientierung: Gesten-Hilfe und Knopf „Ansicht zurücksetzen“ (Federn beim Ein-, Ausblenden; Deckkraft linear) */
-.einblend { opacity: 0; transform: translateY(8px) scale(.94); transition: opacity var(--d-farbe) linear, transform var(--weich) var(--feder-ruhig); }
+/* Orientierung: Gesten-Hilfe und Knopf „Ansicht zurücksetzen“ (Federn beim Ein-, Ausblenden; Deckkraft mit --aus, nie linear) */
+.einblend { opacity: 0; transform: translateY(8px) scale(.94); transition: opacity var(--d-farbe) var(--aus), transform var(--weich) var(--feder-ruhig); }
 .einblend.da { opacity: 1; transform: none; }
 .einblend.da:active { transform: scale(.92); transition-duration: var(--d-farbe), 100ms; }
 .gesten {
@@ -746,11 +745,11 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .dock-glas { margin-top: 0; height: 100%; }
   .dock-item { min-height: 48px; translate: calc(var(--stand, 0) * var(--hub)) 0; }
   .dock-item svg { width: 30px; height: 30px; }
-  .dock-item span { font-size: 10.5px; }
+  .dock-item span { font-size: 11px; }
   /* Lichtpunkt rechts neben dem Symbol (nicht im Wort); der aktive Eintrag rückt nach rechts, zur Wölbung hin */
   .dock-item[data-ebene]::after { left: calc(50% + 19px); bottom: auto; top: calc(50% - 12.5px); }
   .regler { position: absolute; left: calc(100% + 20px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
-  .ebenen-blatt { width: 18rem; max-height: calc(100vh - var(--sicher-oben) - 24px); overflow: auto; }
+  .ebenen-blatt { width: 18rem; max-height: calc(100svh - var(--sicher-oben) - 24px); overflow: auto; }
   .chips, .zurueck-chip, .weg-chip { top: 10px; left: calc(var(--kasten-l) + 10px); }
   body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip, body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
   body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
@@ -843,9 +842,8 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 }
 .heute.da { opacity: 1; transform: none; }
 .heute.zieht { transition: none; }
-.heute-griff { position: relative; flex: none; width: 100%; height: 30px; min-height: 30px; margin: 0 0 -4px; padding: 0; border: 0; border-radius: 0; background: none; cursor: grab; touch-action: none; }
+.heute-griff { position: relative; flex: none; width: 100%; height: 44px; min-height: 44px; margin: 0 0 -18px; padding: 0; border: 0; border-radius: 0; background: none; cursor: grab; touch-action: none; }
 .heute-griff::before { content: ""; position: absolute; top: 9px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 99px; background: var(--haar-2); }
-.heute-griff::after { content: ""; position: absolute; inset: 0 0 -14px; }
 .heute-kopf { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
 .heute-kopf h2 { margin: 0; font: 600 20px/1.2 var(--ui); }
 .heute-kopf .schliessen { margin: 0; }
@@ -882,6 +880,29 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-zeile[data-ebene="muskeln"] { --ton: var(--muskel); }
 .heute-zeile .heute-sub::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--ton, var(--leise)); vertical-align: 1px; }
 .heute-zeile.weiter .heute-sub::before { display: none; }
+.heute-gruppen { display: grid; gap: 8px; }
+.heute-gruppe { display: grid; gap: 6px; }
+.heute-gruppe-kopf {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px 6px 10px; border-radius: 18px; cursor: pointer; list-style: none;
+  color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar);
+}
+.heute-gruppe-kopf::-webkit-details-marker { display: none; }
+.heute-gruppe-kopf:hover { background: var(--glas-hell-2); }
+.heute-gruppe-kopf .ring { --ring: 34px; }
+.heute-gruppe-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.heute-gruppe-text strong { font: 600 16px/1.25 var(--ui); }
+.heute-gruppe-text .heute-sub { color: var(--leise); font: 400 12.5px/1.3 var(--ui); }
+.heute-gruppe[data-ebene="knochen"] { --ton: var(--knochen); }
+.heute-gruppe[data-ebene="baender"] { --ton: var(--band); }
+.heute-gruppe[data-ebene="nerven"] { --ton: var(--nerv); }
+.heute-gruppe[data-ebene="muskeln"] { --ton: var(--muskel); }
+.heute-gruppe-text .heute-sub::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--ton, var(--leise)); vertical-align: 1px; }
+.heute-gruppe-kopf::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 3px 0; border-right: 1.75px solid var(--leise); border-bottom: 1.75px solid var(--leise);
+  transform: rotate(45deg); transition: transform var(--d-feder) var(--aus);
+}
+.heute-gruppe[open] > .heute-gruppe-kopf::after { transform: rotate(225deg); margin-bottom: -3px; }
+.heute-gruppe[open] > .heute-liste { animation: licht 180ms var(--aus); }
 .heute-hinweis { margin: 0; color: var(--leise); font-size: 12.5px; }
 @media (min-width: 700px) and (max-width: 899.98px) { .heute { width: min(600px, calc(100% - 16px)); } }
 @media (min-width: 900px) and (min-height: 501px) {
@@ -948,6 +969,49 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* ===== QA-UI (Audit B2/B3/B10/B15): kleine Fenster, Zoom, Platz in der Kopfzone ===== */
+/* Heute-Chip nur auf der leeren Ansicht (Handy, iPad hoch und quer): solange eine Karte, ein Blatt oder eine Tour offen ist, gehört die Kopfzone Suche und Chips */
+@media (max-width: 899.98px), (orientation: landscape) and (max-height: 500px) {
+  body:has(:is(#karte, #tour):not([hidden])) .heute-chip { display: none; }
+}
+/* Schmal (< 360 px, auch Zoom 200 %): Gesten in 2×2, Dock als Symbolleiste, Titel kleiner, Chip nur Zahl, nichts wird abgeschnitten */
+@media (max-width: 359.98px) {
+  .gesten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 0; padding: 8px 4px; width: max-content; max-width: calc(100% - 20px); }
+  .geste { min-width: 0; padding: 0 8px; }
+  .geste-weg { min-width: 0; }
+  .geste + .geste { border-left: 0; }
+  .geste:nth-child(even) { border-left: 1px solid var(--haar); }
+  .geste-weg > span { max-width: none; }
+  .dock-item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dock-item { padding-bottom: 0; }
+  .dock-item svg { width: 28px; height: 28px; }
+  .karte h2, .karte[data-quiz="frage"] h2 { font-size: 22px; }
+  .heute-chip .heute-chip-text { display: none; }
+  .heute-chip .heute-chip-kurz { display: inline; font-variant-numeric: tabular-nums slashed-zero; }
+  .heute-chip { padding-right: 12px; gap: 8px; }
+}
+/* Querformat und kleine Höhe bei schmaler Breite (Desktop-Zoom 400 %, 360×225): Dock bleibt Symbolleiste, Quiz-Schalter nur der Schalter */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 480px) {
+  :root { --sq-spalte: 54%; }
+  .dock-item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .quiz-schalter { padding: 0 10px; }
+  .quiz-schalter > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .karte h2 { font-size: 20px; }
+}
+/* Kurze Bildschirme (iPhone SE): Willkommen-Startpunkte kompakter, damit alle drei ohne Scrollen sichtbar sind */
+@media (max-height: 700px) and (max-width: 899.98px) {
+  .willkommen h3 { margin-top: 14px; }
+  .willkommen p { margin-bottom: 8px; }
+  .start-zeile { min-height: 56px; padding: 6px 12px; }
+  .start-punkte { gap: 6px; }
+  .start-text span { font-size: 13px; line-height: 1.3; }
+}
+/* Engstellen-Zeile (B9): auf schmalen Karten steht „Lähmungsbild zeigen“ unter dem Namen, damit der Name nicht in drei Zeilen bricht */
+@media (max-width: 479.98px) {
+  .karte .engstellen-liste li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .karte .engstellen-liste .leise-knopf { justify-self: start; }
+}
+/* ===== Ende QA-UI ===== */
 </style>
 <!-- importmap:anfang -->
 <script type="importmap">
@@ -981,7 +1045,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
     </div>
     <form id="suchform" class="suche" role="search">
       <label for="suche" class="nur-vorlesen">Struktur suchen</label>
-      <input id="suche" type="search" placeholder="Suchen: Latein oder Deutsch" autocomplete="off" spellcheck="false" enterkeyhint="search"
+      <input id="suche" type="search" placeholder="Name suchen" autocomplete="off" spellcheck="false" enterkeyhint="search"
         role="combobox" aria-controls="vorschlaege" aria-expanded="false" aria-autocomplete="list">
       <ul id="vorschlaege" class="vorschlaege" role="listbox" aria-label="Vorschläge" hidden></ul>
     </form>
@@ -1140,7 +1204,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
   <p class="leise">Die Inhalte stammen aus einer Zusammenfassung mit Quellen (DocCheck, Wikipedia), ohne Gewähr.</p>
   <h3>Drei Startpunkte</h3>
   <ul class="start-punkte">
-    <li><button type="button" id="willkommen-los" class="start-zeile"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M14 17V8.5a2.2 2.2 0 0 1 4.4 0V17l5.2.9c1.6.3 2.6 1.6 2.4 3.2L25 28c-.2 1.3-1.3 2.2-2.6 2.2h-6.5c-.9 0-1.7-.4-2.200-1.100L9 23.600c-.7-1 0-2.400 1.200-2.500 1-.1 1.800.3 2.400 1.100L14 24"/></svg><span class="start-text"><strong>Los geht’s – tippe etwas an</strong><span>Knochen, Muskel oder Punkt: Die Karte zeigt, was du wissen musst.</span></span></button></li>
+    <li><button type="button" id="willkommen-los" class="start-zeile"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M14 17V8.5a2.2 2.2 0 0 1 4.4 0V17l5.2.9c1.6.3 2.6 1.6 2.4 3.2L25 28c-.2 1.3-1.3 2.2-2.6 2.2h-6.5c-.9 0-1.7-.4-2.200-1.100L9 23.600c-.7-1 0-2.400 1.200-2.500 1-.1 1.800.3 2.400 1.100L14 24"/></svg><span class="start-text"><strong>Tippe etwas an</strong><span>Knochen, Muskel oder Punkt: Die Karte zeigt, was du wissen musst.</span></span></button></li>
     <li><button type="button" id="willkommen-suche" class="start-zeile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/></svg><span class="start-text"><strong>Touren in der Suche</strong><span>Geführte Wege, z. B. durch ein Gelenk.</span></span></button></li>
     <li><button type="button" id="willkommen-quiz" class="start-zeile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.500"/><path d="M12.300 12.600c.4-2.100 2-3.300 3.800-3.300 2.200 0 3.700 1.400 3.700 3.200 0 2.700-3.500 2.800-3.500 5.600"/><circle cx="16.300" cy="22.200" r=".5"/></svg><span class="start-text"><strong>Quiz</strong><span>Strukturen am Modell wiederfinden.</span></span></button></li>
   </ul>

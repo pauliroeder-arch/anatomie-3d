@@ -6,8 +6,8 @@ import { chromium, oeffneApp } from "../../e2e/hilfen.mjs";
 
 export { chromium, oeffneApp, starteServer };
 export const APP = fileURLToPath(new URL("../../app/", import.meta.url));
-export const BILDER = fileURLToPath(new URL("../../docs/bestandsaufnahme/2026-12-17-qa/", import.meta.url));
-export const ERGEBNIS = fileURLToPath(new URL("./ergebnis/", import.meta.url));
+export const BILDER = process.env.AUDIT_BILDER ?? fileURLToPath(new URL("../../docs/bestandsaufnahme/2026-12-17-qa/", import.meta.url));
+export const ERGEBNIS = process.env.AUDIT_ERGEBNIS ?? fileURLToPath(new URL("./ergebnis/", import.meta.url));
 mkdirSync(BILDER, { recursive: true });
 mkdirSync(ERGEBNIS, { recursive: true });
 
