@@ -30,8 +30,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
   // Einmalige Meldung in der Hinweiszeile der Leiste; verschwindet mit dem nächsten Start oder Quiz aus.
   let meldung = "";
 
+  // Der Regions-Filter der Ansicht gilt auch für den Vorrat der Abfrage.
+  const imVorrat = () => strukturen.filter((s) => atlas.regionErlaubt?.(s) ?? true);
   const gesamtText = () => {
-    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    const eintraege = vorrat(imVorrat(), atlas.ebenenAn());
     if (!eintraege.length) return null;
     return `${fortschritt.anzahlVon(eintraege.map((e) => e.schluessel))} von ${eintraege.length} geschafft`;
   };
@@ -45,7 +47,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     else if (stapel) text = `${standText(stapel)} · ${gesamt}`;
     else if (runde) text = `Alles geschafft · ${gesamt}`;
     else text = `Tippe eine Struktur an. · ${gesamt}`;
-    const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(strukturen, atlas.ebenenAn()).map((e) => e.schluessel)).length;
+    const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel)).length;
     ui.zeigeQuizStand({ text, runde, faellig, laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
@@ -181,7 +183,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
     lauf += 1;
     aktuell = null;
     atlas.waehle(null, { karte: false });
-    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    const eintraege = vorrat(imVorrat(), atlas.ebenenAn());
     ui.quizKarte.zeigeStapelEnde(
       {
         ersterVersuchRichtig: stapel?.ersterVersuchRichtig ?? 0,
@@ -260,7 +262,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, fortschritt, zufall = Math
       meldung = START_ABBRUCH;
       return zeigeStand();
     }
-    const eintraege = vorrat(strukturen, atlas.ebenenAn());
+    const eintraege = vorrat(imVorrat(), atlas.ebenenAn());
     if (!eintraege.length) return zeigeStand();
     const schluesselListe = eintraege.map((e) => e.schluessel);
     const faellig = fortschritt.faellige(schluesselListe);

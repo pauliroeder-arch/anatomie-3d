@@ -1023,7 +1023,7 @@ test("Ebenen: Knochen ausblenden und durchsichtig machen", { timeout: 90_000 }, 
   assert.ok((await bildAuswerten(seite)).anteil > 0.02);
 
   await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
-  assert.equal(await seite.locator("#durchsicht-wert").innerText(), "50 %");
+  assert.equal(await seite.locator("#blatt-wert").innerText(), "50 %");
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("femur-r").material.opacity), 0.5);
 });
 
@@ -1289,6 +1289,8 @@ async function muskelnAn(seite) {
   await seite.getByRole("button", { name: "Durchsicht" }).click();
   await muskelSchalter(seite).check();
   await geladen(seite, "gluteus-maximus-r");
+  // Das Blatt (Durchsicht) liegt über dem Modell: wieder schließen, damit Tipps aufs Modell treffen.
+  await seite.getByRole("button", { name: "Durchsicht" }).click();
 }
 
 test("Muskeln: beim Start aus und nicht entpackt, der Schalter zeigt sie", { timeout: 90_000 }, async (t) => {
@@ -1392,12 +1394,13 @@ test("Muskeln: Durchsichtigkeit wirkt auf die Muskeln, solange sie an sind", { t
   const { seite } = await oeffne(t);
   await bereit(seite);
   await muskelnAn(seite);
+  await seite.getByRole("button", { name: "Durchsicht" }).click(); // Blatt wieder auf
   await seite.getByRole("slider", { name: "Durchsichtigkeit" }).fill("50");
   const deckend = (id) => seite.evaluate((id) => window.__atlas.viewer.objekte.get(id).material.opacity, id);
   assert.equal(await deckend("sartorius-r"), 0.5);
   assert.equal(await deckend("femur-r"), 1);
   await muskelSchalter(seite).uncheck();
-  assert.equal(await seite.locator("#durchsicht-wert").innerText(), "0 %", "Regler zeigt jetzt die Knochen");
+  assert.equal(await seite.locator("#blatt-wert").innerText(), "0 %", "Regler zeigt jetzt die Knochen");
 });
 
 /** Anteile roter Pixel (Muskelbauch) und silbrig-weißer Pixel (Sehne: hell, kaum Farbe, nicht der Hintergrund). */
@@ -1628,7 +1631,7 @@ test("Knorpel zeichnet vor dem Knochen, Durchsicht der Bänder wirkt auf ihn", {
   assert.ok((await deckend("knorpel-os-coxae-femur-r")) < 1, "Knorpel bleibt deckend");
   assert.equal(await deckend("lig-patellae-r"), 0.5);
   assert.equal(await deckend("femur-r"), 1);
-  assert.equal(await seite.locator("#durchsicht-titel").innerText(), "Durchsichtigkeit: Bänder");
+  assert.equal(await seite.locator("#blatt-titel").innerText(), "Ebene: Bänder");
 });
 
 test("Band aus der Suche bei ausgeschalteter Ebene: Ebene an, Auswahl, Flug", { timeout: 90_000 }, async (t) => {
@@ -1883,7 +1886,7 @@ test("Organe: Schalter aus, Modell erst beim Einschalten, Antippen wählt, Karte
   await organeSchalter(seite).check();
   await geladen(seite, organ.id);
   await knochenSchalter(seite).uncheck();
-  assert.equal(await seite.locator("#durchsicht-titel").innerText(), "Durchsichtigkeit: Organe", "ohne Knochen gilt der Regler den Organen");
+  assert.equal(await seite.locator("#blatt-titel").innerText(), "Ebene: Organe", "ohne Knochen gilt der Regler den Organen");
   const p = await blickAufOrgan(seite, organ.id);
   const erster = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, p);
   const typ = await seite.evaluate((id) => window.__atlas.struktur(id)?.typ, erster);

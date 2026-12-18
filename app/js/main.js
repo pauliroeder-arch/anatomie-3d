@@ -6,6 +6,7 @@ import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, suche } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
+import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleMeldungen } from "./meldungen.js";
@@ -150,7 +151,7 @@ function geheZurueck() {
 atlas.zeigeEbene = async (name, an) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
   anzeige[name] = Boolean(an);
-  ui.zeigeDurchsicht(aeussereEbene(), Math.round(durchsicht[aeussereEbene()] * 100));
+  ui.aktualisiereEbenenBlatt();
   atlas.quiz?.aktualisiere(); // der Gesamtstand des Quiz hängt von den eingeschalteten Ebenen ab
   if (anzeige[name] && !atlas.viewer.ebenen.has(name)) {
     ui.setzeEbene(name, true, { laedt: true });
@@ -160,7 +161,7 @@ atlas.zeigeEbene = async (name, an) => {
       console.error(`Ebene ${name} nicht geladen:`, fehler);
       anzeige[name] = false;
       ui.setzeEbene(name, false);
-      ui.zeigeDurchsicht(aeussereEbene(), Math.round(durchsicht[aeussereEbene()] * 100));
+      ui.aktualisiereEbenenBlatt();
       ui.zeigeHinweis(`Die ${EBENEN_NAMEN[name]} konnten nicht geladen werden.`);
       atlas.quiz?.aktualisiere();
       return false;
@@ -200,7 +201,69 @@ atlas.allesZeigen = () => {
   isolierung = AUS;
   atlas.viewer?.isoliere(null);
   ui.setzeIsoliert(false);
+  ui.aktualisiereEbenenBlatt();
   atlas.viewer?.zeigeMarker(marker(gewaehlt ? atlas.struktur(gewaehlt) : null));
+};
+
+/** Eine ganze Ebene isolieren (Ebenen-Blatt): nur ihre Objekte sind zu sehen und anzutippen. Die Ebene geht an, falls nötig. */
+atlas.isoliereEbene = async (name) => {
+  if (!atlas.viewer || !(name in anzeige)) return false;
+  if (!(await atlas.zeigeEbene(name, true))) return false;
+  const ids = [...atlas.viewer.objekte].filter(([, netz]) => netz.userData.ebene === name).map(([id]) => id);
+  if (!ids.length || !atlas.viewer.isoliere(ids)) return false;
+  isolierung = { an: true, ids, ebene: name };
+  ui.setzeIsoliert(true);
+  const rahmen = atlas.viewer.rahmenVonObjekten(ids);
+  if (rahmen) atlas.viewer.fliegeZu(rahmen);
+  return true;
+};
+
+/** „Nur diese Ebene“: sie geht an, alle anderen aus. */
+atlas.nurEbene = async (name) => {
+  if (!atlas.viewer || !(name in anzeige)) return false;
+  const ok = await atlas.zeigeEbene(name, true);
+  for (const andere of Object.keys(anzeige)) if (andere !== name) await atlas.zeigeEbene(andere, false);
+  // Eine Auswahl auf einer jetzt ausgeblendeten Ebene wird aufgehoben (Marker und Namensschild verschwinden mit).
+  const auswahl = gewaehlt ? atlas.struktur(gewaehlt) : null;
+  if (auswahl) {
+    const ebene = atlas.viewer.objekte.get(auswahl.id)?.userData.ebene ?? auswahl.ebene ?? "knochen";
+    if (ebene !== name) atlas.waehle(null);
+  }
+  return ok;
+};
+
+// Regions-Filter: „alle“, „obere“, „untere“ oder „rumpf“. Strukturen anderer Regionen sind nicht zu sehen, nicht antippbar,
+// und fehlen in Suche und Quiz-Vorrat; unklare Strukturen (ohne Gruppe) bleiben immer.
+let region = "alle";
+atlas.region = () => region;
+atlas.regionErlaubt = (struktur) => inRegion(struktur, region);
+atlas.setzeRegion = (gruppe) => {
+  region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) ? gruppe : "alle";
+  const alle = atlas.daten?.strukturen ?? [];
+  atlas.viewer?.setzeRegion(ausgeblendeteIds(alle, region));
+  if (gewaehlt && !inRegion(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);
+  // Die Kamera rahmt die Region: alles, was jetzt zu sehen ist; „alle“ fliegt zur Startansicht.
+  if (atlas.viewer) {
+    if (region === "alle") atlas.viewer.setzeAnsichtZurueck();
+    else {
+      const ids = [...atlas.viewer.objekte]
+        .filter(([, netz]) => anzeige[netz.userData.ebene] && netz.visible)
+        .map(([id]) => id);
+      const rahmen = atlas.viewer.rahmenVonObjekten(ids);
+      if (rahmen) atlas.viewer.fliegeZu(rahmen, { rand: 1.08 });
+    }
+  }
+  ui.zeigeRegion(region === "alle" ? null : GRUPPEN[region]);
+  atlas.quiz?.aktualisiere();
+  ui.aktualisiereEbenenBlatt();
+  return region;
+};
+
+/** Durchsicht einer bestimmten Ebene (Anteil 0–0,8). */
+atlas.setzeDurchsicht = (ebene, anteil) => {
+  if (!(ebene in durchsicht)) return;
+  durchsicht[ebene] = anteil;
+  atlas.viewer?.setzeDurchsicht(anteil, ebene);
 };
 
 /** IDs der sichtbaren Objekte, wenn isoliert ist, sonst null. */
@@ -219,17 +282,30 @@ function gemerkteTreffer() {
     .map(({ id, latein, deutsch = "", typ, ebene, seite }) => ({ id, latein, deutsch, typ, ...(ebene && { ebene }), ...(seite && { seite }), gruppe: "Gemerkt" }));
 }
 
+/** Treffer der Suche: Treffer innerhalb der Region zuerst, die außerhalb markiert (ausgegraut mit Hinweis). */
+function regionTreffer(treffer) {
+  if (region === "alle") return treffer;
+  const markiert = treffer.map((t) => ({ ...t, ausserhalb: !inRegion(atlas.struktur(t.id) ?? {}, region) }));
+  return [...markiert.filter((t) => !t.ausserhalb), ...markiert.filter((t) => t.ausserhalb)];
+}
+
 ui.verbindeSuche({
   finde: (text) =>
     text.trim() === ""
       ? [...gemerkteTreffer(), ...(atlas.quiz?.an() ? [] : tourTreffer(touren.liste()))]
       : suchindex
-        ? suche(suchindex, text)
+        ? regionTreffer(suche(suchindex, text))
         : [],
-  waehle: (id) => (tourIdAus(id) ? touren.starte(tourIdAus(id)) : atlas.waehle(id)),
+  waehle: (id) => {
+    if (tourIdAus(id)) return touren.starte(tourIdAus(id));
+    // Ein Treffer außerhalb der gewählten Region holt „Alle“ zurück, sonst bliebe er unsichtbar.
+    if (!inRegion(atlas.struktur(id) ?? {}, region)) atlas.setzeRegion("alle");
+    return atlas.waehle(id);
+  },
 });
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
+ui.verbindeRegionChip({ aus: () => atlas.setzeRegion("alle") });
 ui.verbindeWeg({
   zurueck: () => {
     const ids = atlas.viewer?.weggenommen() ?? [];
@@ -250,13 +326,23 @@ function nimmWeg(id) {
 }
 ui.verbindeEbenen({
   ebene: (name, an) => atlas.zeigeEbene(name, an),
-  // Der Regler gilt der äußersten eingeschalteten Ebene: mit Muskeln den Muskeln, sonst den Nerven, den Bändern, den
-  // Knochen, zuletzt den Organen (sie liegen innen: erst mit den Knochen aus gilt der Regler ihnen).
-  durchsicht: (anteil) => {
-    const ebene = aeussereEbene();
-    durchsicht[ebene] = anteil;
-    atlas.viewer?.setzeDurchsicht(anteil, ebene);
+});
+
+ui.verbindeEbenenBlatt({
+  durchsicht: (name, anteil) => atlas.setzeDurchsicht(name, anteil),
+  nurDiese: (name) => atlas.nurEbene(name),
+  isoliere: async (name) => {
+    await atlas.isoliereEbene(name);
+    ui.aktualisiereEbenenBlatt();
   },
+  allesZeigen: () => atlas.allesZeigen(),
+  region: (gruppe) => atlas.setzeRegion(gruppe),
+  regionStand: () => region,
+  regionen: () => new Set((atlas.daten?.strukturen ?? []).map((s) => gruppeVon(s)).filter(Boolean)),
+  // „Durchsicht“ öffnet das Blatt für die äußerste eingeschaltete Ebene: mit Muskeln den Muskeln, sonst den Nerven, den
+  // Bändern, den Knochen, zuletzt den Organen (sie liegen innen: erst mit den Knochen aus gilt es ihnen).
+  oberste: () => aeussereEbene(),
+  stand: (name) => ({ prozent: Math.round(durchsicht[name] * 100), isoliert: isolierung.an && isolierung.ebene === name }),
 });
 
 // Neue Version im offenen Fenster: Auswahl und Kamera gehen als Zustand mit und kommen beim Neustart zurück.
@@ -323,7 +409,7 @@ function markerFuer(knochen, ohne) {
       (punkt) =>
         punkt.typ === "punkt" && punkt.id !== ohne && punkt.anker?.length && punkt.knochen?.some((id) => knochen.includes(id)),
     )
-    .map((punkt) => ({ id: punkt.id, anker: punkt.anker }));
+    .map((punkt) => ({ id: punkt.id, anker: punkt.anker, knochen: punkt.knochen }));
 }
 
 /** Inhalte der Entwicklungsfassung; die Einzeldatei bringt sie eingebettet mit. */
