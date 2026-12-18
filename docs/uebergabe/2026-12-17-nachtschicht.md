@@ -15,13 +15,15 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **gemergt 13:02** (`docs/bestandsaufnahme/2026-12-17-qa-audit.md`, 8 Aufträge) – abgeschlossen |
 | P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | **gemergt 08:06** (15 Knochen, 9 Punkte, 19 Muskeln; pytest 410). Assets neu: knochen `/_blob/7f0bd67b…`, muskeln `/_blob/c1da4642…` |
 | P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
-| P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips.js, schritte, karteikarte, quiz*.js, viewer.zeigePunkt | fertig 13:16 (npm test 320, e2e 268/270) → **Nachbesserung**: Chip-Kerne statt Prosa, Eis-Blau-Punktmarker, Quizleiste-Überlappung (B5), Tiefen-Hinweis beim Zeigen |
+| P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips.js, karteikarte.js, quiz*.js, viewer.zeigePunkt/sichtAnteil | **gemergt 14:04** (npm test 334) – abgeschlossen |
 | Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **gemergt 08:12** (66 Bewegungen, 45 mit Mittelwert; Prüfskript OK) |
 | Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
 | Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **wieder angestoßen 12:51** |
 | Knochen-Relief (Teil A) | session_01N3Bf6LSfR2H3ffZq6JNGS9 | claude/knochen-relief | pipeline (AO/Krümmung), viewer.js Knochenmaterial, knochen.glb | **läuft ab 12:51** (Teil B nach P1b) |
 | QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **gemergt 13:38** (npm test 296; e2e beim Kind 245/248, Rest Zeit/Last) – abgeschlossen. Offen: Quiz-Schritt-Chips 36 px (P1b) |
 | QA-Robust (Audit-Aufträge 4+7+8) | session_01N3Bf6PJ5ZRfQU37sKuu97K | claude/qa-robust | rueckweg-stapel.js (neu), main.js, ebenenblatt.js, oberflaeche.js, fortschritt.js, Tests | **gemergt 13:50** (npm test 307; e2e beim Kind 256/256) – abgeschlossen. Am echten Gerät prüfen: Zurück-Geste, Kontrast Glas über 3D |
+| Bewegungs-Modus (P10) | session_01N3Bf6MQXCoa5hoVeon4RUp | claude/modus-bewegung | bewegung*.js, winkelmesser.js, Heute-Einstieg | **läuft ab 14:04** |
+| P9 Mündliche Prüfung (UI) | session_01N3Bf6MR3iSsZtMiB53Tbvi | claude/p9-pruefung | pruefung*.js, Heute-Einstieg; nutzt bewertung.js/zeigen.js; Claude-Fähigkeiten → Deklaration durch mich | **läuft ab 14:04** |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
@@ -30,6 +32,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 4. Dann einmal komplett: `npm test`, `npm run e2e`, pytest, `npm run einzeldatei` + Test, Artifact aktualisieren.
 
 ## Nächste Welle (nach den Merges)
+- **Fall-Modus** (content/faelle.toml, zeigen.js) startet, sobald Bewegung oder P9 gemergt ist (Ruling: höchstens 2 Code-Chats am Heute-Blatt).
 - **Reihenfolge (Ruling: gemeinsamer Baustein zuerst):** P1b nach Fokus – baut den wiederverwendbaren Antwort-Baustein „**Zeigen im 3D**“ (+ Chips, Karteikarte). Danach **Bewegungs-Modus** und **Fall-Modus** (beide nutzen „Zeigen“; parallel möglich, wenn sie je eigene Dateien haben).
 - Aussprache (P3-Rest), Lehrkraft-Links #tour/#fokus (P8), Befunde aus dem QA-Audit.
 - Nicht anfangen: GitHub Pages / P7 (macht die Nutzerin bzw. der Nutzer am 18.12.).
