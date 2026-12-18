@@ -34,7 +34,8 @@ export function erstelleWillkommen({ atlas, dokument = document, fenster = windo
   dialog.addEventListener("close", () => atlas.orientierung?.plane());
   dokument.getElementById("willkommen-zu").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (ereignis) => ereignis.target === dialog && dialog.close());
-  // Startpunkte: Suche und Quiz führen direkt hin.
+  // Startpunkte: Los geht’s schließt das Blatt, Suche und Quiz führen direkt hin.
+  dokument.getElementById("willkommen-los").addEventListener("click", () => dialog.close());
   dokument.getElementById("willkommen-suche").addEventListener("click", () => {
     dialog.close();
     dokument.getElementById("suche").focus();
