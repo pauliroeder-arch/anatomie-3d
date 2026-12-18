@@ -501,7 +501,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       aus.textContent = "Einen Moment …";
       box.insertBefore(aus, box.lastChild);
       try {
-        const res = await faehig.sample(baueSampleAnfrage({ frage: a.schritt.frage, antwort: r.antwort, felder: r.felder }), { modelTier: "quick", cache: false });
+        const res = await faehig.sample(baueSampleAnfrage({ frage: a.schritt.frage, antwort: r.antwort, felder: r.felder }), { modelTier: "default", cache: false });
         aus.textContent = res.text;
         b.remove();
       } catch (e) {
