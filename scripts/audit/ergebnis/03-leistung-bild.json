@@ -1,0 +1,63 @@
+{
+ "laden": {},
+ "bild": {
+  "iPhone15-hoch CPU×1": {
+   "bilder": 11,
+   "fps_mittel": 2.5,
+   "mittel_ms": 404.5,
+   "median_ms": 400,
+   "p95_ms": 433.3,
+   "max_ms": 433.3,
+   "drawCalls": 951,
+   "dreiecke": 2108682,
+   "geometrien": 833,
+   "texturen": 3,
+   "pixelRatio": 1.3333333333333333,
+   "jsHeap_MB": 31
+  },
+  "iPhone15-hoch CPU×4": {
+   "bilder": 14,
+   "fps_mittel": 2.1,
+   "mittel_ms": 482.1,
+   "median_ms": 483.2,
+   "p95_ms": 600,
+   "max_ms": 600,
+   "drawCalls": 951,
+   "dreiecke": 2108682,
+   "geometrien": 833,
+   "texturen": 3,
+   "pixelRatio": 1.3333333333333333,
+   "jsHeap_MB": 37
+  },
+  "Desktop CPU×1": {
+   "bilder": 14,
+   "fps_mittel": 2.7,
+   "mittel_ms": 373.8,
+   "median_ms": 366.7,
+   "p95_ms": 450,
+   "max_ms": 450,
+   "drawCalls": 951,
+   "dreiecke": 2108682,
+   "geometrien": 833,
+   "texturen": 3,
+   "pixelRatio": 1,
+   "jsHeap_MB": 43
+  },
+  "Desktop CPU×4": {
+   "bilder": 14,
+   "fps_mittel": 2,
+   "mittel_ms": 491.6,
+   "median_ms": 466.7,
+   "p95_ms": 599.9,
+   "max_ms": 599.9,
+   "drawCalls": 951,
+   "dreiecke": 2108682,
+   "geometrien": 833,
+   "texturen": 3,
+   "pixelRatio": 1,
+   "jsHeap_MB": 49
+  }
+ },
+ "tippen": {},
+ "fps": {}
+}

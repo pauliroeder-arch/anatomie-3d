@@ -1,0 +1,684 @@
+{
+ "kontrast": {
+  "i15h/start": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.27,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 0.81
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.27,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 0.81
+    }
+   ],
+   "hell": [],
+   "gemessen": 19
+  },
+  "i15h/karte-alle-ebenen": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.85,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 600,
+     "fg": "rgb(154, 164, 173)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 34
+  },
+  "i15h/durchsicht": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 26
+  },
+  "i15h/leere-suche-touren": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 19
+  },
+  "i15h/quiz-an": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 22
+  },
+  "i15h/quiz-frage": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 25
+  },
+  "i15h/quiz-aufgeloest": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 40
+  },
+  "i15h/info-dialog": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.89,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 600,
+     "fg": "rgb(154, 164, 173)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 33
+  },
+  "i15h/einstellungen": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.89,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 600,
+     "fg": "rgb(154, 164, 173)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 25
+  },
+  "desk/start": {
+   "dunkel": [
+    {
+     "art": "platzhalter",
+     "el": "#suche",
+     "text": "Suchen: Latein oder Deutsch",
+     "kontrast": 4.48,
+     "noetig": 4.5,
+     "ok": false,
+     "px": 16,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.27,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 0.81
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.27,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 0.81
+    }
+   ],
+   "hell": [],
+   "gemessen": 19
+  },
+  "desk/karte-alle-ebenen": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.6,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 600,
+     "fg": "rgb(154, 164, 173)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 37
+  },
+  "desk/durchsicht": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 27
+  },
+  "desk/leere-suche-touren": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 19
+  },
+  "desk/quiz-an": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 17
+  },
+  "desk/quiz-frage": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 25
+  },
+  "desk/quiz-aufgeloest": {
+   "dunkel": [
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 43
+  },
+  "desk/info-dialog": {
+   "dunkel": [
+    {
+     "art": "platzhalter",
+     "el": "#suche",
+     "text": "Suchen: Latein oder Deutsch",
+     "kontrast": 4.48,
+     "noetig": 4.5,
+     "ok": false,
+     "px": 16,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.89,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 600,
+     "fg": "rgb(154, 164, 173)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 53
+  },
+  "desk/einstellungen": {
+   "dunkel": [
+    {
+     "art": "platzhalter",
+     "el": "#suche",
+     "text": "Suchen: Latein oder Deutsch",
+     "kontrast": 4.48,
+     "noetig": 4.5,
+     "ok": false,
+     "px": 16,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.32,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 400,
+     "fg": "rgb(238, 232, 220)",
+     "deck": 1
+    },
+    {
+     "art": "symbol",
+     "el": "svg",
+     "text": "",
+     "kontrast": 1.89,
+     "noetig": 3,
+     "ok": false,
+     "px": 15,
+     "gewicht": 600,
+     "fg": "rgb(154, 164, 173)",
+     "deck": 1
+    }
+   ],
+   "hell": [],
+   "gemessen": 25
+  }
+ },
+ "axe": {
+  "i15h/start": [],
+  "i15h/karte-alle-ebenen": [],
+  "i15h/durchsicht": [],
+  "i15h/leere-suche-touren": [],
+  "i15h/quiz-an": [],
+  "i15h/quiz-frage": [],
+  "i15h/quiz-aufgeloest": [],
+  "i15h/info-dialog": [],
+  "i15h/einstellungen": [],
+  "desk/start": [],
+  "desk/karte-alle-ebenen": [],
+  "desk/durchsicht": [],
+  "desk/leere-suche-touren": [],
+  "desk/quiz-an": [],
+  "desk/quiz-frage": [],
+  "desk/quiz-aufgeloest": [],
+  "desk/info-dialog": [],
+  "desk/einstellungen": []
+ }
+}

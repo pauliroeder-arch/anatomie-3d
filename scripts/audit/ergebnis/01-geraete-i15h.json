@@ -1,0 +1,1240 @@
+{
+ "i15h": {
+  "befunde": {
+   "01-poster": {
+    "text": "Ladebild",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     }
+    ]
+   },
+   "02-start": {
+    "text": "bereit",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     }
+    ]
+   },
+   "03-suche": {
+    "text": "Suche Vorschläge",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [],
+    "umbruch": [],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     }
+    ]
+   },
+   "04-karte": {
+    "text": "Karte Muskel",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.isolieren-knopf „Isolieren“",
+      "h": 44,
+      "text": "Isolieren"
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "h": 48,
+      "text": "mehr"
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "h": 40,
+      "text": "Fehler melden"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     },
+     {
+      "el": "h3 „Nerv“",
+      "l": 29,
+      "r": 364,
+      "b": 862
+     },
+     {
+      "el": "button.eintrag „N. gluteus superior“",
+      "l": 29,
+      "r": 194,
+      "b": 914
+     },
+     {
+      "el": "strong „N. gluteus superior“",
+      "l": 60,
+      "r": 179,
+      "b": 905
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "l": 29,
+      "r": 364,
+      "b": 980
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "l": 19,
+      "r": 136,
+      "b": 1051
+     }
+    ],
+    "karteInfo": {
+     "x": 196.5,
+     "y": 376.09375,
+     "h": 391.90625,
+     "vh": 852,
+     "klassen": "karte"
+    }
+   },
+   "05-alle-ebenen": {
+    "text": "alle Ebenen an",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.isolieren-knopf „Isolieren“",
+      "h": 44,
+      "text": "Isolieren"
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "h": 48,
+      "text": "mehr"
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "h": 40,
+      "text": "Fehler melden"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     },
+     {
+      "el": "h3 „Nerv“",
+      "l": 29,
+      "r": 364,
+      "b": 862
+     },
+     {
+      "el": "button.eintrag „N. gluteus superior“",
+      "l": 29,
+      "r": 194,
+      "b": 914
+     },
+     {
+      "el": "strong „N. gluteus superior“",
+      "l": 60,
+      "r": 179,
+      "b": 905
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "l": 29,
+      "r": 364,
+      "b": 980
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "l": 19,
+      "r": 136,
+      "b": 1051
+     }
+    ]
+   },
+   "06-durchsicht": {
+    "text": "Durchsicht-Regler",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     },
+     {
+      "el": "#durchsicht",
+      "w": 286,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.isolieren-knopf „Isolieren“",
+      "h": 44,
+      "text": "Isolieren"
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "h": 48,
+      "text": "mehr"
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "h": 40,
+      "text": "Fehler melden"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     },
+     {
+      "el": "h3 „Nerv“",
+      "l": 29,
+      "r": 364,
+      "b": 862
+     },
+     {
+      "el": "button.eintrag „N. gluteus superior“",
+      "l": 29,
+      "r": 194,
+      "b": 914
+     },
+     {
+      "el": "strong „N. gluteus superior“",
+      "l": 60,
+      "r": 179,
+      "b": 905
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "l": 29,
+      "r": 364,
+      "b": 980
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "l": 19,
+      "r": 136,
+      "b": 1051
+     }
+    ]
+   },
+   "07-info-dialog": {
+    "text": "Quellen/Info-Dialog",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     },
+     {
+      "el": "#durchsicht",
+      "w": 286,
+      "h": 40
+     },
+     {
+      "el": "a „Z-Anatomy“",
+      "w": 74,
+      "h": 17
+     },
+     {
+      "el": "a „CC BY-SA 4.0“",
+      "w": 95,
+      "h": 17
+     },
+     {
+      "el": "a „CC BY-SA 2.1 JP“",
+      "w": 112,
+      "h": 17
+     },
+     {
+      "el": "a „CC BY-SA 4.0“",
+      "w": 95,
+      "h": 17
+     },
+     {
+      "el": "a „three.js“",
+      "w": 47,
+      "h": 17
+     },
+     {
+      "el": "a „Zusammenfassung „Anatomi“",
+      "w": 279,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Os co“",
+      "w": 201,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Brust“",
+      "w": 230,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Lende“",
+      "w": 242,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Tarsu“",
+      "w": 204,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Os cu“",
+      "w": 217,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Os me“",
+      "w": 217,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Phala“",
+      "w": 177,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Phala“",
+      "w": 217,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Phala“",
+      "w": 223,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Ossa “",
+      "w": 266,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Hüftg“",
+      "w": 196,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Knieg“",
+      "w": 197,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 274,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 264,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 254,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Chopa“",
+      "w": 252,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Großz“",
+      "w": 269,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Zehen“",
+      "w": 206,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Bands“",
+      "w": 205,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Zwisc“",
+      "w": 265,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Os il“",
+      "w": 180,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Os pu“",
+      "w": 181,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Aceta“",
+      "w": 201,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Femur“",
+      "w": 167,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Fibul“",
+      "w": 167,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Calca“",
+      "w": 190,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Synde“",
+      "w": 207,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 284,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Gelen“",
+      "w": 217,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Sitzbein“",
+      "w": 119,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Oberschenkelk“",
+      "w": 203,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Nervus fibula“",
+      "w": 233,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Schienbein“",
+      "w": 136,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Sprungbein“",
+      "w": 139,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Mittelfußknoc“",
+      "w": 177,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Lendenwirbel“",
+      "w": 153,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Radius (Anato“",
+      "w": 184,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Oberarmknoche“",
+      "w": 174,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Humer“",
+      "w": 183,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Ulna“",
+      "w": 157,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Ulna“",
+      "w": 99,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 268,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 230,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 239,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 268,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Clavi“",
+      "w": 186,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Schulterblatt“",
+      "w": 146,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Radiu“",
+      "w": 170,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Scapu“",
+      "w": 176,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „Wikipedia: Handwurzelkno“",
+      "w": 194,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Handg“",
+      "w": 275,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Os me“",
+      "w": 221,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Os ha“",
+      "w": 205,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Finge“",
+      "w": 207,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Finge“",
+      "w": 229,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Halswirbel“",
+      "w": 136,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Verte“",
+      "w": 246,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Axis“",
+      "w": 156,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Brustbein“",
+      "w": 128,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Halsw“",
+      "w": 225,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 276,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Rippe“",
+      "w": 212,
+      "h": 16
+     },
+     {
+      "el": "a „Wikipedia: Brustkorb“",
+      "w": 130,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Atlas“",
+      "w": 159,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Stern“",
+      "w": 179,
+      "h": 16
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 192,
+      "h": 39
+     },
+     {
+      "el": "a „DocCheck Flexikon: Artic“",
+      "w": 278,
+      "h": 16
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.isolieren-knopf „Isolieren“",
+      "h": 44,
+      "text": "Isolieren"
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "h": 48,
+      "text": "mehr"
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "h": 40,
+      "text": "Fehler melden"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     },
+     {
+      "el": "h3 „Nerv“",
+      "l": 29,
+      "r": 364,
+      "b": 862
+     },
+     {
+      "el": "button.eintrag „N. gluteus superior“",
+      "l": 29,
+      "r": 194,
+      "b": 914
+     },
+     {
+      "el": "strong „N. gluteus superior“",
+      "l": 60,
+      "r": 179,
+      "b": 905
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "l": 29,
+      "r": 364,
+      "b": 980
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "l": 19,
+      "r": 136,
+      "b": 1051
+     },
+     {
+      "el": "p „Der Gelenkknorpel ist er“",
+      "l": 44,
+      "r": 349,
+      "b": 932
+     },
+     {
+      "el": "h3 „Tastenkürzel“",
+      "l": 44,
+      "r": 349,
+      "b": 972
+     },
+     {
+      "el": "kbd „/“",
+      "l": 62,
+      "r": 82,
+      "b": 1002
+     },
+     {
+      "el": "kbd „Strg“",
+      "l": 116,
+      "r": 155,
+      "b": 1002
+     },
+     {
+      "el": "kbd „K“",
+      "l": 171,
+      "r": 194,
+      "b": 1002
+     },
+     {
+      "el": "kbd „⌘“",
+      "l": 237,
+      "r": 263,
+      "b": 1002
+     }
+    ],
+    "nachEscapeOffen": false
+   },
+   "08-leere-suche": {
+    "text": "leere Suche, Touren",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     },
+     {
+      "el": "#durchsicht",
+      "w": 286,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.isolieren-knopf „Isolieren“",
+      "h": 44,
+      "text": "Isolieren"
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "h": 48,
+      "text": "mehr"
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "h": 40,
+      "text": "Fehler melden"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     },
+     {
+      "el": "h3 „Nerv“",
+      "l": 29,
+      "r": 364,
+      "b": 862
+     },
+     {
+      "el": "button.eintrag „N. gluteus superior“",
+      "l": 29,
+      "r": 194,
+      "b": 914
+     },
+     {
+      "el": "strong „N. gluteus superior“",
+      "l": 60,
+      "r": 179,
+      "b": 905
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "l": 29,
+      "r": 364,
+      "b": 980
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "l": 19,
+      "r": 136,
+      "b": 1051
+     }
+    ]
+   },
+   "09-tour": {
+    "text": "Tour Schritt 1",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     },
+     {
+      "el": "#durchsicht",
+      "w": 286,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.isolieren-knopf „Isolieren“",
+      "h": 44,
+      "text": "Isolieren"
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "h": 48,
+      "text": "mehr"
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "h": 40,
+      "text": "Fehler melden"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     },
+     {
+      "el": "h3 „Nerv“",
+      "l": 29,
+      "r": 364,
+      "b": 862
+     },
+     {
+      "el": "button.eintrag „N. gluteus superior“",
+      "l": 29,
+      "r": 194,
+      "b": 914
+     },
+     {
+      "el": "strong „N. gluteus superior“",
+      "l": 60,
+      "r": 179,
+      "b": 905
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "l": 29,
+      "r": 364,
+      "b": 980
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "l": 19,
+      "r": 136,
+      "b": 1051
+     }
+    ]
+   },
+   "10-tour-2": {
+    "text": "Tour Schritt 2",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.melden „Fehler melden“",
+      "w": 117,
+      "h": 40
+     },
+     {
+      "el": "#durchsicht",
+      "w": 286,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "button.isolieren-knopf „Isolieren“",
+      "h": 44,
+      "text": "Isolieren"
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "h": 48,
+      "text": "mehr"
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "h": 40,
+      "text": "Fehler melden"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 81
+     },
+     {
+      "el": "h3 „Nerv“",
+      "l": 29,
+      "r": 364,
+      "b": 862
+     },
+     {
+      "el": "button.eintrag „N. gluteus superior“",
+      "l": 29,
+      "r": 194,
+      "b": 914
+     },
+     {
+      "el": "strong „N. gluteus superior“",
+      "l": 60,
+      "r": 179,
+      "b": 905
+     },
+     {
+      "el": "button.mehr-knopf „mehr“",
+      "l": 29,
+      "r": 364,
+      "b": 980
+     },
+     {
+      "el": "button.melden „Fehler melden“",
+      "l": 19,
+      "r": 136,
+      "b": 1051
+     }
+    ]
+   },
+   "11-quiz-an": {
+    "text": "Quiz an",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#quiz-start „Abfrage starten“",
+      "w": 140,
+      "h": 44
+     },
+     {
+      "el": "#durchsicht",
+      "w": 286,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "#quiz-start „Abfrage starten“",
+      "h": 44,
+      "text": "Abfrage starten"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 130
+     }
+    ]
+   },
+   "12-quiz-frage": {
+    "text": "Quiz Frage",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "button.quiz-schritt „Name“",
+      "w": 58,
+      "h": 36
+     },
+     {
+      "el": "button.quiz-schritt „Muskeln“",
+      "w": 75,
+      "h": 36
+     },
+     {
+      "el": "#durchsicht",
+      "w": 286,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "#quiz-ende „Abfrage beenden“",
+      "h": 44,
+      "text": "Abfrage beenden"
+     },
+     {
+      "el": "button.quiz-schritt „Name“",
+      "h": 36,
+      "text": "Name"
+     },
+     {
+      "el": "button.quiz-schritt „Muskeln“",
+      "h": 36,
+      "text": "Muskeln"
+     },
+     {
+      "el": "button.haupt „Weiter“",
+      "h": 44,
+      "text": "Weiter"
+     },
+     {
+      "el": "button „Auflösen“",
+      "h": 44,
+      "text": "Auflösen"
+     },
+     {
+      "el": "button „Weiß ich nicht“",
+      "h": 44,
+      "text": "Weiß ich nicht"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 110
+     }
+    ]
+   },
+   "13-quiz-aufloesung": {
+    "text": "Quiz aufgelöst",
+    "vw": 393,
+    "vh": 852,
+    "scrollX": false,
+    "klein": [
+     {
+      "el": "#durchsicht",
+      "w": 286,
+      "h": 40
+     }
+    ],
+    "umbruch": [
+     {
+      "el": "#quiz-ende „Abfrage beenden“",
+      "h": 44,
+      "text": "Abfrage beenden"
+     },
+     {
+      "el": "button „doch richtig“",
+      "h": 44,
+      "text": "doch richtig"
+     },
+     {
+      "el": "button „doch richtig“",
+      "h": 44,
+      "text": "doch richtig"
+     },
+     {
+      "el": "button „Nochmal“",
+      "h": 44,
+      "text": "Nochmal"
+     },
+     {
+      "el": "button „Schwer“",
+      "h": 44,
+      "text": "Schwer"
+     },
+     {
+      "el": "button „Gut“",
+      "h": 44,
+      "text": "Gut"
+     },
+     {
+      "el": "button „Leicht“",
+      "h": 44,
+      "text": "Leicht"
+     },
+     {
+      "el": "button „Karte zeigen“",
+      "h": 44,
+      "text": "Karte zeigen"
+     },
+     {
+      "el": "button „Weiter“",
+      "h": 44,
+      "text": "Weiter"
+     }
+    ],
+    "ueberRand": [
+     {
+      "el": "span „Bewegungsapparat“",
+      "l": 154,
+      "r": 439,
+      "b": 110
+     },
+     {
+      "el": "button „doch richtig“",
+      "l": 29,
+      "r": 151,
+      "b": 882
+     },
+     {
+      "el": "p.quiz-bewertung-frage „Wie war das?“",
+      "l": 29,
+      "r": 364,
+      "b": 925
+     },
+     {
+      "el": "button „Nochmal“",
+      "l": 34,
+      "r": 128,
+      "b": 982
+     },
+     {
+      "el": "button „Schwer“",
+      "l": 132,
+      "r": 217,
+      "b": 982
+     },
+     {
+      "el": "button „Gut“",
+      "l": 221,
+      "r": 279,
+      "b": 982
+     },
+     {
+      "el": "button „Leicht“",
+      "l": 283,
+      "r": 359,
+      "b": 982
+     },
+     {
+      "el": "summary „Ganze Karte“",
+      "l": 29,
+      "r": 364,
+      "b": 1045
+     },
+     {
+      "el": "strong „Segmente:“",
+      "l": 47,
+      "r": 118,
+      "b": 1065
+     },
+     {
+      "el": "strong „Verlauf:“",
+      "l": 47,
+      "r": 103,
+      "b": 1095
+     },
+     {
+      "el": "li „Versorgt vor allem Hüftb“",
+      "l": 47,
+      "r": 364,
+      "b": 1153
+     },
+     {
+      "el": "button „Karte zeigen“",
+      "l": 29,
+      "r": 156,
+      "b": 1089
+     }
+    ]
+   }
+  },
+  "log": [
+   "TIPP-FEHLER #tour-weiter: locator.tap: Timeout 4000ms exceeded.",
+   "TIPP-FEHLER #tour-ende: locator.tap: Timeout 4000ms exceeded."
+  ],
+  "konsolenfehler": [],
+  "fremde": []
+ }
+}
