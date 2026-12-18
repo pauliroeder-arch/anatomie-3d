@@ -247,6 +247,36 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppe.append(kopf, liste);
       gruppen.append(gruppe);
     }
+    // Bewegungen (Bewegungs-Modus): ein einklappbarer Kopf wie die Ebenen, je Gelenk ein Kapitel „Bewegungen · Gelenk“
+    const bewKapitel = atlas.bewegung?.kapitel?.() ?? [];
+    if (bewKapitel.length) {
+      const stande = bewKapitel.map((k) => ({ k, ...kapitelStand(k, kontext) }));
+      const gruppe = bau("details", "heute-gruppe");
+      gruppe.dataset.ebene = "bewegung";
+      gruppe.open = gruppenWahl.has("bewegung") ? gruppenWahl.get("bewegung") : false;
+      const kopf = bau("summary", "heute-gruppe-kopf");
+      kopf.dataset.fokus = "gruppe-bewegung";
+      const sicher = stande.reduce((n, z) => n + z.sicher, 0);
+      const gesamt = stande.reduce((n, z) => n + z.gesamt, 0);
+      const t = bau("span", "heute-gruppe-text");
+      t.append(bau("strong", "", "Bewegungen üben"), bau("span", "heute-sub", `${sicher} von ${gesamt} sicher`));
+      const r = ring({ anteil: gesamt ? sicher / gesamt : 0, beschriftung: "", klasse: "klein-nicht" });
+      r.removeAttribute("role");
+      r.setAttribute("aria-hidden", "true");
+      r.removeAttribute("aria-label");
+      kopf.append(r, t);
+      kopf.addEventListener("click", () => gruppenWahl.set("bewegung", !gruppe.open));
+      const liste = bau("div", "heute-liste");
+      for (const z of stande) {
+        const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.titel), ebene: "bewegung", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `bewegung-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), atlas.bewegung.uebeKapitel(z.k.id)) });
+        b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
+        b.dataset.bewegungKapitel = z.k.id;
+        liste.append(b);
+      }
+      gruppe.append(kopf, liste);
+      gruppen.append(gruppe);
+    }
     teile.push(abschnitt(`Kapitel (${kapitel.length})`, gruppen));
     if (fortschritt.status() === "nur-sitzung" && !fortschritt.lokal()) teile.push(bau("p", "heute-hinweis", "Fortschritt wird nur bis zum Schließen gemerkt."));
     inhalt.replaceChildren(...teile);

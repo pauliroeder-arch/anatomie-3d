@@ -58,6 +58,13 @@ const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", nerven: "nerv"
 const KONSTRUIERT = "__konstruiert"; // Endung des Knotens mit dem konstruierten Teil eines Nervs
 const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchscheinen
 const NERV_TIEFE = 0.02; // m: so weit darf ein Nerv hinter dem ersten Treffer liegen und trotzdem den Tipp gewinnen
+// Bewegungs-Modus: Farbe, Stärke und Muster je Rolle (Rolle steht zusätzlich als Text und Muster, nie nur als Farbe)
+const ROLLEN_LOOK = {
+  agonist1: { farbe: "#3fb4ff", st: 0.9, muster: 0 },
+  agonist2: { farbe: "#79c6f5", st: 0.68, muster: 0 },
+  synergist: { farbe: "#a9d8f2", st: 0.34, muster: 0 },
+  antagonist: { farbe: "#d99a5b", st: 0.6, muster: 1 },
+};
 const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
 const MARK_EIS = 0x8fd0f5; // Quiz: Eis-Blau statt Karmin (Rot wirkt dort wie ein Fehler)
@@ -224,6 +231,8 @@ class Viewer {
   #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
   #laehmung = null; // {ausfall: Set, schwach: Set}: Lähmungsbild, ausfallende Muskeln in Warnfarbe; null: aus
   #beiBild = null;
+  #beiBilder = []; // weitere Rückrufe nach jedem Bild (Winkelmesser u. a.)
+  #rollen = null; // Bewegungs-Modus: Map ID → Rolle (agonist1 | agonist2 | synergist | antagonist); null: aus
 
   constructor(container, renderer, modell) {
     this.container = container;
@@ -519,6 +528,7 @@ class Viewer {
     this.renderer.render(this.szene, this.kamera);
     this.#setzeSchild();
     this.#beiBild?.();
+    for (const f of this.#beiBilder) f();
   }
 
   /** Rückruf bei Kontextverlust: `rueckruf("verloren" | "zurueck" | "fehler")`; „fehler“, wenn er nicht wiederkommt. */
@@ -623,6 +633,7 @@ class Viewer {
       this.renderer.render(this.szene, this.kamera);
       this.#setzeSchild();
       this.#beiBild?.();
+    for (const f of this.#beiBilder) f();
       if (blendet && !weiter) this.zeichneBald();
       if (weiter) {
         this.zeichneBald();
@@ -991,6 +1002,55 @@ class Viewer {
     this.#beiBild = rueckruf;
   }
 
+  /** Weiterer Rückruf nach jedem Bild; gibt eine Funktion zurück, die ihn wieder abmeldet. */
+  beiBildZusatz(rueckruf) {
+    this.#beiBilder.push(rueckruf);
+    return () => {
+      this.#beiBilder = this.#beiBilder.filter((f) => f !== rueckruf);
+    };
+  }
+
+  /** Bewegungs-Modus: Muskeln leuchten nach Rolle (`rollen`: Map ID → „agonist1“ | „agonist2“ | „synergist“ | „antagonist“),
+   *  übrige Muskeln sind blass; Knochen bleiben normal. null beendet es. Ändert weder Auswahl noch Kamera. */
+  zeigeRollen(rollen) {
+    this.#rollen = rollen && rollen.size ? new Map(rollen) : null;
+    this.#materialien();
+  }
+
+  /** Berührpunkt zweier Knochengruppen (Gelenkmitte): Mittelpunkt der Stellen, an denen sie sich am nächsten kommen.
+   *  Weltpunkt [x, y, z] oder null, wenn eine Gruppe fehlt. */
+  beruehrpunkt(idsA, idsB) {
+    const punkte = (ids) => {
+      const aus = [];
+      for (const id of ids) {
+        const netz = this.objekte.get(id);
+        if (!netz) continue;
+        netz.updateWorldMatrix(true, false);
+        const lage = netz.geometry.getAttribute("position");
+        const schritt = Math.max(1, Math.floor(lage.count / 1500));
+        for (let i = 0; i < lage.count; i += schritt) aus.push(new THREE.Vector3().fromBufferAttribute(lage, i).applyMatrix4(netz.matrixWorld));
+      }
+      return aus;
+    };
+    const a = punkte(idsA);
+    const b = punkte(idsB);
+    if (!a.length || !b.length) return null;
+    let kleinster = Infinity;
+    for (const p of a) for (const q of b) kleinster = Math.min(kleinster, p.distanceToSquared(q));
+    const grenze = kleinster * 4 + 1e-8;
+    const summe = new THREE.Vector3();
+    let n = 0;
+    for (const p of a) {
+      for (const q of b) {
+        if (p.distanceToSquared(q) <= grenze) {
+          summe.add(p).add(q);
+          n += 2;
+        }
+      }
+    }
+    return summe.divideScalar(n).toArray();
+  }
+
   /** Liegt der Weltpunkt vor dem ersten deckenden Treffer (nicht hinter einem Knochen)? */
   istFrei(punkt) {
     return this.#markerFrei(punkt.isVector3 ? punkt : new THREE.Vector3(...punkt));
@@ -1028,6 +1088,11 @@ class Viewer {
       this.#flug = { start, ziel, entfernung, richtung, beginn: performance.now() };
     }
     this.zeichneBald();
+  }
+
+  /** Wie `fliegeZu`, mit Blickrichtung als [x, y, z] (von der Mitte zur Kamera). */
+  fliegeZuAus(rahmen, richtung, optionen = {}) {
+    this.fliegeZu(rahmen, { ...optionen, richtung: new THREE.Vector3(...richtung) });
   }
 
   /** Knochenpunkt optimal zeigen: die Kamera blickt von außen auf die Oberfläche am Anker (entlang der nach außen
@@ -1349,7 +1414,10 @@ class Viewer {
     for (const netz of this.objekte.values()) {
       const { id, ebene, deckkraft = 1 } = netz.userData;
       const l = this.#laehmung;
-      const eigen = l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id);
+      const rolle = this.#rollen?.get(id);
+      const eigen = this.#rollen
+        ? ebene === "knochen" || Boolean(rolle)
+        : l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id);
       const geist = ebene !== "knochen" && !eigen;
       const roe = !geist && this.#roentgen.has(id);
       const material = netz.material;
@@ -1358,6 +1426,10 @@ class Viewer {
       material.userData.uniforms.uBlass.value = blass;
       material.userData.uniforms.uGlimm.value = ((this.#glimm || this.#roentgen.size > 0) && this.#auswahl?.id === id) || this.#eis.has(id) ? 1 : 0; // Röntgenblick: die Auswahl leuchtet eisblau
       material.userData.uniforms.uWarn.value = warn;
+      const rf = ROLLEN_LOOK[rolle];
+      material.userData.uniforms.uRolleSt.value = rf ? rf.st : 0;
+      material.userData.uniforms.uRolleMuster.value = rf?.muster ?? 0;
+      if (rf) material.userData.uniforms.uRolleFarbe.value.set(rf.farbe);
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : roe ? ROENTGEN : 1) * deckkraft * fade;
       if (material.transparent !== material.opacity < 1) {
@@ -1370,6 +1442,7 @@ class Viewer {
       if (schein) {
         schein.userData.uniforms.uBlass.value = blass;
         schein.userData.uniforms.uWarn.value = warn;
+        schein.userData.uniforms.uRolleSt.value = 0;
         schein.opacity = DURCHSCHEIN * (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
       }
     }
@@ -1608,6 +1681,9 @@ uniform float uBlass;
 uniform float uGlimm;
 uniform float uWarn;
 uniform vec3 uWarnFarbe;
+uniform float uRolleSt;
+uniform float uRolleMuster;
+uniform vec3 uRolleFarbe;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
 uniform float uMikro;
@@ -1757,6 +1833,9 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, relief = 
     uBlass: { value: 0 },
     uGlimm: { value: 0 },
     uWarn: { value: 0 },
+    uRolleSt: { value: 0 },
+    uRolleMuster: { value: 0 },
+    uRolleFarbe: { value: new THREE.Color("#3fb4ff") },
     uWarnFarbe: { value: new THREE.Color(WARN) },
     uGrund: grund,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
@@ -1815,7 +1894,9 @@ for (int i = 0; i < ${MAX_ANKER}; i++) {
 }
 float markierung = uMarkAnzahl > 0 ? 1.0 - smoothstep(uMarkRadius * 0.7, uMarkRadius, abstand) : 0.0;
 diffuseColor.rgb = mix(diffuseColor.rgb, uMarkFarbe, markierung);
-diffuseColor.rgb = mix(diffuseColor.rgb, uWarnFarbe, uWarn * 0.75);`,
+diffuseColor.rgb = mix(diffuseColor.rgb, uWarnFarbe, uWarn * 0.75);
+float streifen = step(0.5, fract((vWelt.x + vWelt.y + vWelt.z) * 110.0));
+diffuseColor.rgb = mix(diffuseColor.rgb, uRolleFarbe, uRolleSt * mix(1.0, 0.35 + 0.65 * streifen, uRolleMuster));`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -1839,10 +1920,11 @@ float saum = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.
 gl_FragColor.rgb += vec3(0.55, 0.72, 0.90) * 0.16 * saum * (1.0 - uBlass);
 gl_FragColor.rgb += vec3(0.40, 0.74, 1.0) * uGlimm * (0.22 + 0.55 * saum);
 gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});
-gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;`,
+gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
+gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-5-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}`;
+  material.customProgramCacheKey = () => `gewebe-6-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}`;
   return material;
 }
 
