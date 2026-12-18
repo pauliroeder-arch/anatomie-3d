@@ -304,6 +304,66 @@
   "doccheck-art-sternocostalis": {
    "titel": "DocCheck Flexikon: Articulatio sternocostalis",
    "url": "https://flexikon.doccheck.com/de/Articulatio_sternocostalis"
+  },
+  "doccheck-os-frontale": {
+   "titel": "DocCheck Flexikon: Os frontale",
+   "url": "https://flexikon.doccheck.com/de/Os_frontale"
+  },
+  "doccheck-os-parietale": {
+   "titel": "DocCheck Flexikon: Os parietale",
+   "url": "https://flexikon.doccheck.com/de/Os_parietale"
+  },
+  "doccheck-os-occipitale": {
+   "titel": "DocCheck Flexikon: Os occipitale",
+   "url": "https://flexikon.doccheck.com/de/Os_occipitale"
+  },
+  "doccheck-os-temporale": {
+   "titel": "DocCheck Flexikon: Os temporale",
+   "url": "https://flexikon.doccheck.com/de/Os_temporale"
+  },
+  "doccheck-os-sphenoidale": {
+   "titel": "DocCheck Flexikon: Os sphenoidale",
+   "url": "https://flexikon.doccheck.com/de/Os_sphenoidale"
+  },
+  "doccheck-os-ethmoidale": {
+   "titel": "DocCheck Flexikon: Os ethmoidale",
+   "url": "https://flexikon.doccheck.com/de/Os_ethmoidale"
+  },
+  "doccheck-maxilla": {
+   "titel": "DocCheck Flexikon: Maxilla",
+   "url": "https://flexikon.doccheck.com/de/Maxilla"
+  },
+  "doccheck-mandibula": {
+   "titel": "DocCheck Flexikon: Mandibula",
+   "url": "https://flexikon.doccheck.com/de/Mandibula"
+  },
+  "doccheck-os-zygomaticum": {
+   "titel": "DocCheck Flexikon: Os zygomaticum",
+   "url": "https://flexikon.doccheck.com/de/Os_zygomaticum"
+  },
+  "doccheck-os-nasale": {
+   "titel": "DocCheck Flexikon: Os nasale",
+   "url": "https://flexikon.doccheck.com/de/Os_nasale"
+  },
+  "doccheck-os-lacrimale": {
+   "titel": "DocCheck Flexikon: Os lacrimale",
+   "url": "https://flexikon.doccheck.com/de/Os_lacrimale"
+  },
+  "doccheck-os-palatinum": {
+   "titel": "DocCheck Flexikon: Os palatinum",
+   "url": "https://flexikon.doccheck.com/de/Os_palatinum"
+  },
+  "doccheck-vomer": {
+   "titel": "DocCheck Flexikon: Vomer",
+   "url": "https://flexikon.doccheck.com/de/Vomer"
+  },
+  "doccheck-concha-nasalis-inferior": {
+   "titel": "DocCheck Flexikon: Concha nasalis inferior",
+   "url": "https://flexikon.doccheck.com/de/Concha_nasalis_inferior"
+  },
+  "doccheck-os-hyoideum": {
+   "titel": "DocCheck Flexikon: Os hyoideum",
+   "url": "https://flexikon.doccheck.com/de/Os_hyoideum"
   }
  },
  "gelenke": [
@@ -8357,6 +8417,484 @@
    ],
    "suchbegriffe": [],
    "im_skript": true
+  },
+  {
+   "id": "os-frontale",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os frontale",
+   "deutsch": "Stirnbein",
+   "region": "Kopf",
+   "kern": [
+    "**Beschreibung:** Das Os frontale ist ein muschelförmiger Schädelknochen, der unter anderem die knöcherne Grundlage der oberen Orbitaränder und der Stirn darstellt. Er gehört zum Neurocranium."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-frontale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-parietale-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os parietale",
+   "deutsch": "Scheitelbein",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Beschreibung:** Das paarige Os parietale ist ein Schädelknochen, der zum Hirnschädel gehört. Er bildet das Schädeldach und den größten Teil der Seitenwand des Schädels."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-parietale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-parietale-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os parietale",
+   "deutsch": "Scheitelbein",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Beschreibung:** Das paarige Os parietale ist ein Schädelknochen, der zum Hirnschädel gehört. Er bildet das Schädeldach und den größten Teil der Seitenwand des Schädels."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-parietale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-occipitale",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os occipitale",
+   "deutsch": "Hinterhauptbein",
+   "region": "Kopf",
+   "kern": [
+    "**Beschreibung:** Das Os occipitale ist ein platter Schädelknochen und ein Teil des Neurokraniums. Es grenzt oben mit der Sutura lambdoidea an die beiden Ossa parietalia, seitlich an das Os temporale und unten an das Os sphenoidale."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-occipitale"
+   ],
+   "suchbegriffe": [
+    "Hinterhauptsbein",
+    "Occiput"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "os-temporale-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os temporale",
+   "deutsch": "Schläfenbein",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Beschreibung:** Das Os temporale, deutsch Schläfenbein, gehört zu den Schädelknochen. Es ist einer der detailreichsten Knochen des menschlichen Körpers."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-temporale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-temporale-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os temporale",
+   "deutsch": "Schläfenbein",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Beschreibung:** Das Os temporale, deutsch Schläfenbein, gehört zu den Schädelknochen. Es ist einer der detailreichsten Knochen des menschlichen Körpers."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-temporale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-sphenoidale",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os sphenoidale",
+   "deutsch": "Keilbein",
+   "region": "Kopf",
+   "kern": [
+    "**Beschreibung:** Das Os sphenoidale ist ein Schädelknochen des Neurocraniums, der frontal der beiden Ossa temporalia und des Os occipitale an der Schädelbasis liegt. Von dorsal betrachtet hat er die Form eines Schmetterlings mit einem Körper (Corpus ossis sphenoidalis), je 2 nach lateral abstrahlenden Flügeln (Alae majores und minores) und den nach kaudal abstrahlenden Processus pterygoidei."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-sphenoidale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-ethmoidale",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os ethmoidale",
+   "deutsch": "Siebbein",
+   "region": "Kopf",
+   "kern": [
+    "**Beschreibung:** Das Os ethmoidale ist ein kleiner, leichter, von außen nicht sichtbarer Schädelknochen im Bereich der Schädelbasis bzw. des Nasendachs. Er gehört zum Viszerokranium."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-ethmoidale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "maxilla-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Maxilla",
+   "deutsch": "Oberkiefer",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Beschreibung:** Die Maxilla ist nach dem Unterkieferknochen der größte Knochen des Gesichtsschädels. Die rechte und linke Maxilla formen zusammen den Oberkiefer, kurz OK. Der Knochen bildet die Grenzwände von drei wichtigen Körperhöhlen: Das Dach der Mundhöhle, den Boden und die Seitenwand der Nasenhöhle und den Boden der Orbita."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-maxilla"
+   ],
+   "suchbegriffe": [
+    "Oberkieferknochen",
+    "Os maxillare"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "maxilla-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Maxilla",
+   "deutsch": "Oberkiefer",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Beschreibung:** Die Maxilla ist nach dem Unterkieferknochen der größte Knochen des Gesichtsschädels. Die rechte und linke Maxilla formen zusammen den Oberkiefer, kurz OK. Der Knochen bildet die Grenzwände von drei wichtigen Körperhöhlen: Das Dach der Mundhöhle, den Boden und die Seitenwand der Nasenhöhle und den Boden der Orbita."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-maxilla"
+   ],
+   "suchbegriffe": [
+    "Oberkieferknochen",
+    "Os maxillare"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "mandibula",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Mandibula",
+   "deutsch": "Unterkiefer",
+   "region": "Kopf",
+   "kern": [
+    "**Beschreibung:** Die Mandibula, kurz UK für Unterkiefer, ist der größte und stärkste Knochen des Gesichtsschädels. Er besteht aus einem U-förmig gebogenen Körper, dem Corpus mandibulae, und zwei rechts und links an den Kieferwinkeln (Anguli mandibulae) aufsteigenden Ästen, den Rami mandibulae."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-mandibula"
+   ],
+   "suchbegriffe": [
+    "Unterkieferknochen",
+    "Mandibel",
+    "Os mandibulare"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "os-zygomaticum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os zygomaticum",
+   "deutsch": "Jochbein",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Beschreibung:** Das Os zygomaticum ist ein kleiner Schädelknochen des Gesichtsschädels. Er bildet die laterale Begrenzung der Augenhöhle (Orbita)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-zygomaticum"
+   ],
+   "suchbegriffe": [
+    "Wangenbein",
+    "Os jugale"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "os-zygomaticum-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os zygomaticum",
+   "deutsch": "Jochbein",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Beschreibung:** Das Os zygomaticum ist ein kleiner Schädelknochen des Gesichtsschädels. Er bildet die laterale Begrenzung der Augenhöhle (Orbita)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-zygomaticum"
+   ],
+   "suchbegriffe": [
+    "Wangenbein",
+    "Os jugale"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "os-nasale-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os nasale",
+   "deutsch": "Nasenbein",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Beschreibung:** Das Os nasale oder Nasenbein ist ein kleiner, länglicher, paariger Knochen, der zum Gesichtsschädel gehört. Es bildet den vorderen Teil des Nasendachs."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-nasale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-nasale-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os nasale",
+   "deutsch": "Nasenbein",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Beschreibung:** Das Os nasale oder Nasenbein ist ein kleiner, länglicher, paariger Knochen, der zum Gesichtsschädel gehört. Es bildet den vorderen Teil des Nasendachs."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-nasale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-lacrimale-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os lacrimale",
+   "deutsch": "Tränenbein",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Beschreibung:** Das paarige Os lacrimale ist der kleinste und zerbrechlichste Knochen des menschlichen Schädels. Er liegt an der medialen Wand der Augenhöhle (Orbita)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-lacrimale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-lacrimale-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os lacrimale",
+   "deutsch": "Tränenbein",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Beschreibung:** Das paarige Os lacrimale ist der kleinste und zerbrechlichste Knochen des menschlichen Schädels. Er liegt an der medialen Wand der Augenhöhle (Orbita)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-lacrimale"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-palatinum-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os palatinum",
+   "deutsch": "Gaumenbein",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Beschreibung:** Das Os palatinum oder Gaumenbein ist ein Knochen des Gesichtsschädels (Splanchnocranium). Es trägt neben der Maxilla zur Abgrenzung von Mund- und Nasenhöhle bei und stützt den hinteren Teil des harten Gaumens (Palatum durum)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-palatinum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "os-palatinum-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os palatinum",
+   "deutsch": "Gaumenbein",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Beschreibung:** Das Os palatinum oder Gaumenbein ist ein Knochen des Gesichtsschädels (Splanchnocranium). Es trägt neben der Maxilla zur Abgrenzung von Mund- und Nasenhöhle bei und stützt den hinteren Teil des harten Gaumens (Palatum durum)."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-palatinum"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "vomer",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Vomer",
+   "deutsch": "Pflugscharbein",
+   "region": "Kopf",
+   "kern": [
+    "**Beschreibung:** Der Vomer ist ein flacher, dünner, unpaarer Schädelknochen des Gesichtsschädels, der einen großen Teil des knöchernen Nasenseptums bildet."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-vomer"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "concha-nasalis-inferior-r",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Concha nasalis inferior",
+   "deutsch": "untere Nasenmuschel",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Beschreibung:** Die Concha nasalis inferior ist ein Schädelknochen, der die knöcherne Grundlage der gleichnamigen Nasenmuschel ist."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-concha-nasalis-inferior"
+   ],
+   "suchbegriffe": [
+    "Concha nasi inferior"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "concha-nasalis-inferior-l",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Concha nasalis inferior",
+   "deutsch": "untere Nasenmuschel",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Beschreibung:** Die Concha nasalis inferior ist ein Schädelknochen, der die knöcherne Grundlage der gleichnamigen Nasenmuschel ist."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-concha-nasalis-inferior"
+   ],
+   "suchbegriffe": [
+    "Concha nasi inferior"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "os-hyoideum",
+   "typ": "knochen",
+   "ebene": "knochen",
+   "latein": "Os hyoideum",
+   "deutsch": "Zungenbein",
+   "region": "Kopf",
+   "kern": [
+    "**Beschreibung:** Das Os hyoideum ist ein kleiner, hufeisenförmiger Knochen, der bisweilen zu den Schädelknochen gezählt wird. Er ist über das rechte und linke Ligamentum stylohyoideum mit den gleichnamigen Fortsätzen (Processus) des Os temporale verbunden und besitzt keine Gelenkverbindung zu anderen Knochen."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-os-hyoideum"
+   ],
+   "suchbegriffe": [
+    "Hyoid"
+   ],
+   "im_skript": false
   },
   {
    "id": "os-ilium",
