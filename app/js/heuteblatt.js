@@ -376,8 +376,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       return starteQuiz(optionen);
     };
   }
-  // Chip-Zeile (Handy hoch/iPad): der Heute-Chip steht mit Isoliert- und Region-Chip in einer gemeinsamen Flex-Zeile (.chips,
-  // Umbruch statt Überlappung); passt es nicht, wird er kompakt (Ring + Zahl), dann bricht die Zeile um. Auf Desktop und im
+  // Chip-Zeile (Handy hoch/iPad): der Heute-Chip steht (als letzter) mit Isoliert- und Region-Chip in einer gemeinsamen Flex-Zeile (.chips,
+  // Umbruch statt Überlappung; Isoliert und Region bleiben nebeneinander); passt es nicht, wird er kompakt (Ring + Zahl), dann bricht die Zeile um. Auf Desktop und im
   // Querformat bleibt er unter der Suche im Kopf. Die Chips Zurück und Ausgeblendet (fest positioniert) rücken per --chips-versatz.
   const chips = dokument.querySelector(".chips");
   const kopfOrt = chip.parentElement;
@@ -385,13 +385,16 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   const sichtbar = (c) => c && !c.hidden && c.offsetParent !== null;
   function ordneChips() {
     const imChips = Boolean(phoneHoch?.matches && chips);
-    if (imChips && chip.parentElement !== chips) chips.prepend(chip);
+    if (imChips && chip.parentElement !== chips) chips.append(chip);
     else if (!imChips && chip.parentElement !== kopfOrt) kopfOrt.append(chip);
     chip.classList.remove("kompakt");
     let zeilen = 1;
     const andere = ["isoliert", "region-chip"].some((id) => sichtbar(el(id)));
     if (imChips && sichtbar(chip)) {
-      const umbricht = () => [...chips.children].filter(sichtbar).some((c) => c.offsetTop > chip.offsetTop + 4);
+      const umbricht = () => {
+        const alle = [...chips.children].filter(sichtbar);
+        return alle.some((c) => c.offsetTop > alle[0].offsetTop + 4);
+      };
       if (umbricht()) {
         chip.classList.add("kompakt");
         if (umbricht()) zeilen = 2;
