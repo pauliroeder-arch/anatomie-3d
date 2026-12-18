@@ -10,14 +10,14 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js, info.js, willkommen.js, meldungen.js, fortschritt.js | **gemergt 02:57** (npm test 161) + Folge je Nutzer-ID + Flacker-Fix gemergt 03:09 (npm test 252) – **abgeschlossen** |
 | P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | **gemergt inkl. Folge 07:45** (npm test 266) – abgeschlossen |
 | P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js, main.js | **gemergt 03:08** (npm test 252; e2e beim Kind 206) – abgeschlossen |
-| P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **wieder angestoßen 03:10** (nach P0/P4/P9-Merge) |
+| P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute.js, heuteblatt.js, fortschritt.js, leitner.js, quizsteuerung.js | **gemergt inkl. Folge 08:02** (npm test 294) – abgeschlossen; nächstes Release nimmt die Folge mit |
 | Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
-| QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **pausiert** (Limit; nach den Code-Merges auf neuem Stand anstupsen) |
-| P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
+| QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **läuft ab 07:56** auf neuem Stand (inkl. Web-Ausgabe) |
+| P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | **gemergt 08:06** (15 Knochen, 9 Punkte, 19 Muskeln; pytest 410). Assets neu: knochen `/_blob/7f0bd67b…`, muskeln `/_blob/c1da4642…` |
 | P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
 | P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips/karteikarte, quiz*.js schlank | **läuft ab 07:46** |
-| Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **läuft ab 07:45** (Nutzer: Mittelwert aus Internet-Werten) |
-| Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/, Positivliste, Manifest | **läuft ab 07:50**; danach: Repo lernatlas befüllen, Pages einschalten |
+| Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **gemergt 08:12** (66 Bewegungen, 45 mit Mittelwert; Prüfskript OK) |
+| Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
@@ -33,7 +33,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 ## Entwürfe bereit (für die nächste Welle)
 - P1b Antwortarten: `docs/superpowers/specs/2026-12-18-p1b-antwortarten-design.md` (nach Fokus-Merge starten)
 - P9 Prüfungssimulation: `docs/superpowers/specs/2026-12-18-p9-pruefungssimulation-design.md` (Kern läuft; Oberfläche nach P1b, nutzt `zeigen.js`)
-- P2 Heute: `docs/superpowers/specs/2026-12-17-heute-design.md` (Chat pausiert)
+- P2 Heute: gemergt
+- **Bewegungs-Modus + Gelenkmessung:** `docs/superpowers/specs/2026-12-18-bewegung-design.md` (starten, sobald P1b mit `zeigen.js` gemergt ist)
 
 ## Verlauf
 - 17.12. 22:55 (Berlin): alle 9 Chats gleichzeitig am 5-h-Limit (nach ~8 min, je ~1,4 $). Lehre: 9 parallel verbrennen das Fenster, ohne dass etwas fertig wird.
@@ -41,6 +42,11 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 18.12. 03:12–03:25: P3 und Fokus gemergt (Konflikt quizsteuerung/index.html selbst gelöst: Region gilt auch im Fokus), e2e 222/223 → Schleimbeutel-Test an „Rücke ins Freie“ angepasst, dann grün. 03:25–07:40 Pause (Limit).
 - 18.12. 07:41: **Artifact aktualisiert → Version `1797576066-f1f4`** (P0, P3, P4, Fokus, P9-Kern, Fälle-Daten). db-Regel `write:"view"` wird abgelehnt: Viewer können nie gemeinsam schreiben → Meldungen von Externen nur per Kopier-Zeile. P5, P2, P3-Folge angestupst.
+
+- 18.12. 08:00: e2e komplett **241/241**, npm test 294. **Artifact → `1797577169-df69`** (mit Heute). **Repo lernatlas main → 5a0e024** (gleicher Stand). Pages noch nicht eingeschaltet (keine Deployments sichtbar; github.io ist aus diesem Container nicht erreichbar → Prüfung über `repos/…/deployments`).
+
+- **Achtung:** `build/` der leitenden Sitzung ist seit P5 veraltet (anker.json ohne Schädelpunkte). Vor einem lokalen `build_inhalte.py` erst `build_knochen.py` + `build_muskeln.py` neu laufen lassen – oder Daten-Schritte in Kind-Chats (die holen `daten/` selbst über `scripts/daten_holen.sh`).
+- Offen aus P5: Organe Kopf/Hals fehlen (Larynx, Schilddrüse, Pharynx …), Kiefer leicht offen (Z-Anatomy-Pose), Os ethmoidale Zuordnung (Neuro- vs. Viszerokranium) im Protokoll.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.

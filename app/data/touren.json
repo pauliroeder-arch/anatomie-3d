@@ -88,6 +88,21 @@
         { "id": "duodenum", "ebenen": ["knochen", "organe"], "text": "C-förmig um den Pankreaskopf" },
         { "id": "splen", "ebenen": ["knochen", "organe"], "text": "linker Oberbauch (Regio hypochondriaca sinistra) in der Milznische" }
       ]
+    },
+    {
+      "id": "kopf-hals",
+      "titel": "Kopf und Hals: Schädel, Zungenbein, Halsmuskeln",
+      "kurz": "Schädelknochen, Zungenbein und die wichtigsten Hals- und Kaumuskeln (außerhalb des Skripts, Quelle auf jeder Karte).",
+      "schritte": [
+        { "id": "os-frontale", "ebenen": ["knochen"], "text": "Er gehört zum Neurocranium." },
+        { "id": "mandibula", "ebenen": ["knochen"], "text": "ist der größte und stärkste Knochen des Gesichtsschädels" },
+        { "id": "os-hyoideum", "ebenen": ["knochen"], "text": "besitzt keine Gelenkverbindung zu anderen Knochen" },
+        { "id": "processus-mastoideus", "ebenen": ["knochen"], "text": "stärker ausgeprägt ist als bei Frauen" },
+        { "id": "sternocleidomastoideus-r", "ebenen": ["knochen", "muskeln"], "text": "Bei beidseitiger Kontraktion führt der Muskel eine Dorsalextension des Kopfes aus." },
+        { "id": "scalenus-anterior-r", "ebenen": ["knochen", "muskeln"], "text": "wirkt so als Atemhilfsmuskel" },
+        { "id": "temporalis-r", "ebenen": ["knochen", "muskeln"], "text": "der stärkste Schließmuskel des Kiefers" },
+        { "id": "masseter-r", "ebenen": ["knochen", "muskeln"], "text": "der mächtigste Kaumuskel" }
+      ]
     }
   ]
 }

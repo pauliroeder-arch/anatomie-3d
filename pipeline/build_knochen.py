@@ -75,11 +75,17 @@ def ohne_nadeln(punkte: np.ndarray, dreiecke: np.ndarray, max_kante: float = np.
     return punkte, dreiecke[~nadel]
 
 
-def baue_knochen(bf: BlendFile, knochen: list[tuple[str, str]]) -> tuple[list, dict]:
-    """(ID, Z-Anatomy-Name) → geglättete Teile und Bericht je Knochen."""
+def baue_knochen(bf: BlendFile, knochen: list[tuple]) -> tuple[list, dict]:
+    """(ID, Z-Anatomy-Name[, gespiegelt]) → geglättete Teile und Bericht je Knochen. Mit `gespiegelt` (linker Zwilling,
+    dessen Z-Anatomy-Objekt kein genaues Spiegelbild ist) kommt die Geometrie vom rechten Objekt, an x = 0 gespiegelt."""
     teile, bericht = [], {}
-    for kennung, objektname in knochen:
-        p, d = bereinigen(*weltgeometrie(bf, objektname))
+    for kennung, objektname, *rest in knochen:
+        if rest and rest[0]:
+            p, d = weltgeometrie(bf, objektname[:-2] + ".r")
+            p, d = p * np.array([-1.0, 1.0, 1.0]), np.ascontiguousarray(d[:, ::-1])
+        else:
+            p, d = weltgeometrie(bf, objektname)
+        p, d = bereinigen(p, d)
         vorher = mittlere_kante(p, d) * 1000
         stufen = stufen_fuer(vorher)
         groesse = float(np.linalg.norm(p.max(0) - p.min(0)))  # längste Kante nie über 60 % der Knochengröße
@@ -87,6 +93,7 @@ def baue_knochen(bf: BlendFile, knochen: list[tuple[str, str]]) -> tuple[list, d
         teile.append((kennung, pg, dg))
         bericht[kennung] = {
             "zanatomy": objektname,
+            **({"gespiegelt_von": objektname[:-2] + ".r"} if rest and rest[0] else {}),
             "punkte": int(len(pg)),
             "dreiecke": int(len(dg)),
             "kante_vorher_mm": round(vorher, 3),
@@ -115,6 +122,8 @@ def baue_anker(
                     if q is None:
                         fehler.append(f"{e.id}: Merkmal „{a['merkmal']}“ fehlt in Z-Anatomy")
                         continue
+                    if a.get("gespiegelt"):  # beschriftet auf der linken Seite eines einzelnen Knochens: Original rechts
+                        q = q * np.array([-1.0, 1.0, 1.0])
                 else:
                     nahe = None
                     if "nahe" in a:
@@ -184,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
 
     bf = BlendFile(args.blend)
     inhalte = mit_zwillingen(lade_inhalte(args.inhalte))
-    teile, bericht = baue_knochen(bf, [(k.id, k.zanatomy) for k in inhalte.knochen])
+    teile, bericht = baue_knochen(bf, [(k.id, k.zanatomy, k.links_gespiegelt and k.seite == "links") for k in inhalte.knochen])
     flaechen = {kennung: (p, d) for kennung, p, d in teile}
     eintraege = [*inhalte.teile, *inhalte.punkte]
     originale, fehler = baue_anker(bf, [e for e in eintraege if not e.zwilling_von], flaechen)

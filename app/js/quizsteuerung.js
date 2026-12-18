@@ -2,6 +2,7 @@
 import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
 import { vorgabe } from "./leitner.js";
+import { kapitelId } from "./heute.js";
 import { aktuelle, beantworte, fertig, neuerStapelGeordnet, standText } from "./stapel.js";
 import { FOKUS_PRAEFIX, erstelleFokus, fokusFrage } from "./fokus.js";
 import { normalisiere } from "./text.js";
@@ -28,6 +29,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   let offenFrei = null;
   let runde = false;
   let startet = false; // Start wartet auf den Fortschritt
+  // Runde nur für diese Schlüssel (Kapitel oder „fällig“, von der Lernzentrale „Heute“); null = alle offenen der eingeschalteten Ebenen.
+  let runden = null;
+  // Von der Lernzentrale „Heute“: Beschriftung des Knopfs am Ende und Rückruf, wenn die Runde endet (Stapelende oder Abbrechen).
+  let rundenEnde = null;
   let stapel = null;
   // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
   let lauf = 0;
@@ -37,7 +42,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   // Der Regions-Filter der Ansicht gilt auch für den Vorrat der Abfrage.
   const imVorrat = () => strukturen.filter((s) => atlas.regionErlaubt?.(s) ?? true);
   /** Schlüssel des Bereichs, in dem gerade gelernt wird: der Fokus-Pool oder der Vorrat der eingeschalteten Ebenen. */
-  const bereichSchluessel = () => (fokus ? fokus.schluessel : vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel));
+  // Runde für ein Kapitel oder „fällig“ (Lernzentrale „Heute“): nur diese Schlüssel, ohne Fokus-Ansicht im 3D-Modell.
+  const bereichSchluessel = () =>
+    fokus ? fokus.schluessel : runden ? alleSchluessel.filter((k) => runden.has(k)) : vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel);
 
   const gesamtText = () => {
     if (fokus) return `${fortschritt.anzahlVon(fokus.schluessel)} von ${fokus.schluessel.length} geschafft`;
@@ -86,6 +93,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const key = fragenDaten.schluessel ?? schluessel(struktur);
     const ausgang = fortschritt.karte(key);
     const nr = lauf;
+    // Freies Üben: die Antwort zählt beim Auflösen (offen = keine Wertung; nur ein klares „falsch“ ist ein Fehler).
+    if (!fertigMit) fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: frageRichtig(wertungen) === false ? false : true });
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true, glimm: Boolean(fokus) });
     let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
@@ -113,7 +122,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
             if (nr !== lauf) return;
             const note = aktuelleNote();
             fortschritt.bewerte(key, note, { ausgang });
-            fertigMit(frageRichtig(wertungen) === true && note !== "nochmal");
+            const geschafft = frageRichtig(wertungen) === true && note !== "nochmal";
+            fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: geschafft });
+            fertigMit(geschafft);
           },
         });
       }
@@ -178,6 +189,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   /** Stapel (Zustand und Karte) und Auswahl weg; im freien Üben wählen Tipps wieder. */
   function raeume() {
     lauf += 1;
+    runden = null;
+    rundenEnde = null;
     if (fokus) {
       fokus = null;
       atlas.fokusAus?.();
@@ -204,14 +217,15 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
         gesamt: keys.length,
         allesGeschafft: alles,
         fokus: fokus?.titel ?? "",
+        beendenText: rundenEnde?.text ?? "",
       },
       {
-        beiNaechste: () => starteRunde(),
+        beiNaechste: () => starteRunde({ behalte: true }),
         beiBeenden: () => beendeRunde(),
         beiVonVorn: async () => {
           await fortschritt.bereit;
           fortschritt.vergiss(keys);
-          return starteRunde();
+          return starteRunde({ behalte: true });
         },
       },
     );
@@ -264,9 +278,11 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     zeigeStand();
   }
 
-  /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. */
-  async function starteRunde() {
+  /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. Mit `{ schluessel: [...] }` nur aus diesen
+   *  (Kapitel-Quiz, „Wiederholen“); `{ behalte: true }` führt eine solche Runde fort („Nächste 10“). */
+  async function starteRunde(optionen = {}) {
     if (!an || startet) return;
+    if (!optionen.behalte) runden = Array.isArray(optionen.schluessel) ? new Set(optionen.schluessel) : null;
     // Erst den gespeicherten Fortschritt abwarten: sonst würde Geschafftes noch einmal gefragt. Der Knopf zeigt sofort
     // einen Ladezustand; nach `startZeit` ms ohne Antwort bricht der Start mit einem Hinweis ab.
     startet = true;
@@ -355,9 +371,12 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   /** Runde beenden: zurück ins freie Üben; Geschafftes bleibt. */
   function beendeRunde() {
     if (!runde) return;
+    const danach = rundenEnde?.beiEnde;
+    runden = null;
     raeume();
     if (an) atlas.setzeTippZiel((id) => tipp(id));
     zeigeStand();
+    danach?.();
   }
 
   /** Alles Geschaffte vergessen (alle abfragbaren Strukturen aller Ebenen). Eine laufende Runde endet. Gibt die
@@ -405,6 +424,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     tipp,
     aktuelleId: () => aktuell,
     starteRunde,
+    /** Für „Heute“: Knopftext am Stapelende und Rückruf nach dem Ende der Runde ({ text, beiEnde }). */
+    setzeRundenEnde: (ende) => (rundenEnde = ende),
     starteFokus,
     fokusTreffer,
     fokusDaten,
