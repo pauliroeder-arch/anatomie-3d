@@ -14,7 +14,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
 | QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **pausiert** (Limit; nach den Code-Merges auf neuem Stand anstupsen) |
 | P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
-| P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | läuft (ab 02:50) |
+| P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
