@@ -210,26 +210,49 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       }
       teile.push(abschnitt("Hier lohnt sich Üben", liste));
     }
-    // Kapitel
-    const liste = bau("div", "heute-liste");
-    for (const z of kapitelZeilen()) {
-      const { k, sicher, gesamt, anteil } = z;
-      const r = ring({ anteil, beschriftung: `${sicher} von ${gesamt} sicher gewusst` });
-      const b = zeile({
-        ring: r, titel: bau("strong", "", k.region), ebene: k.ebene, sub: `${EBENEN_TEXT[k.ebene]} · ${sicher} von ${gesamt} sicher`,
-        name: `kapitel-${k.id}`, aktion: () => startKapitel(k),
-      });
-      b.setAttribute("aria-label", `${k.titel}: ${sicher} von ${gesamt} sicher gewusst. Quiz starten`);
-      b.dataset.kapitel = k.id;
-      liste.append(b);
+    // Kapitel, nach Ebene gegliedert (Hick/Miller): vier einklappbare Köpfe statt einer Liste mit 42 Zeilen. Offen ist zunächst nur
+    // die Ebene mit dem angefangenen Kapitel ganz oben; was die Person von Hand auf- oder zuklappt, bleibt bei jedem Neuzeichnen.
+    const zeilen = kapitelZeilen();
+    const erste = zeilen.find((z) => z.angefangen && z.sicher < z.gesamt)?.k.ebene;
+    const gruppen = bau("div", "heute-gruppen");
+    for (const ebene of EBENEN_REIHE) {
+      const mit = zeilen.filter((z) => z.k.ebene === ebene);
+      if (!mit.length) continue;
+      const summeSicher = mit.reduce((n, z) => n + z.sicher, 0);
+      const summeGesamt = mit.reduce((n, z) => n + z.gesamt, 0);
+      const gruppe = bau("details", "heute-gruppe");
+      gruppe.dataset.ebene = ebene;
+      gruppe.open = gruppenWahl.has(ebene) ? gruppenWahl.get(ebene) : ebene === erste;
+      const kopf = bau("summary", "heute-gruppe-kopf");
+      kopf.dataset.fokus = `gruppe-${ebene}`;
+      const t = bau("span", "heute-gruppe-text");
+      t.append(bau("strong", "", EBENEN_TEXT[ebene]), bau("span", "heute-sub", `${summeSicher} von ${summeGesamt} sicher · ${mit.length} Kapitel`));
+      kopf.append(ring({ anteil: summeGesamt ? summeSicher / summeGesamt : 0, beschriftung: "", klasse: "klein-nicht" }), t);
+      kopf.firstChild.removeAttribute("role");
+      kopf.firstChild.setAttribute("aria-hidden", "true");
+      kopf.firstChild.removeAttribute("aria-label");
+      kopf.addEventListener("click", () => gruppenWahl.set(ebene, !gruppe.open)); // nur echte Bedienung zählt, nicht das Vorbelegen
+      const liste = bau("div", "heute-liste");
+      for (const z of mit) {
+        const { k, sicher, gesamt, anteil } = z;
+        const r = ring({ anteil, beschriftung: `${sicher} von ${gesamt} sicher gewusst` });
+        const b = zeile({ ring: r, titel: bau("strong", "", k.region), ebene: k.ebene, sub: `${sicher} von ${gesamt} sicher`, name: `kapitel-${k.id}`, aktion: () => startKapitel(k) });
+        b.setAttribute("aria-label", `${k.titel}: ${sicher} von ${gesamt} sicher gewusst. Quiz starten`);
+        b.dataset.kapitel = k.id;
+        liste.append(b);
+      }
+      gruppe.append(kopf, liste);
+      gruppen.append(gruppe);
     }
-    teile.push(abschnitt(`Kapitel (${kapitel.length})`, liste));
+    teile.push(abschnitt(`Kapitel (${kapitel.length})`, gruppen));
     if (fortschritt.status() === "nur-sitzung" && !fortschritt.lokal()) teile.push(bau("p", "heute-hinweis", "Fortschritt wird nur bis zum Schließen gemerkt."));
     inhalt.replaceChildren(...teile);
     inhalt.scrollTop = scroll;
     if (fokusName) inhalt.querySelector(`[data-fokus="${CSS.escape(fokusName)}"]`)?.focus({ preventScroll: true });
   }
   const EBENEN_TEXT = { knochen: "Knochen", baender: "Bänder", nerven: "Nerven", muskeln: "Muskeln" };
+  const EBENEN_REIHE = ["knochen", "baender", "nerven", "muskeln"];
+  const gruppenWahl = new Map(); // Ebene → von Hand geöffnet (true) oder geschlossen (false)
 
   // ---------- Starten ----------
   /** Quiz einschalten (über den Schalter, so läuft derselbe Weg wie von Hand) und die Runde starten. */

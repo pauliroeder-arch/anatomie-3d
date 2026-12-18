@@ -152,6 +152,7 @@ test("Kapitel-Tipp startet das Kapitel-Quiz; „Nächste 10“ bleibt im Kapitel
   const kapitelId = `knochen|${KNOCHEN[0].region}`;
   const imKapitel = new Set(KNOCHEN.filter((s) => s.region === KNOCHEN[0].region).map(KEY));
   await oeffneBlatt(seite);
+  await seite.locator('#heute [data-fokus="gruppe-knochen"]').click(); // Kapitel sind nach Ebene gegliedert und zunächst zu
   const zeile = seite.locator(`#heute [data-kapitel="${kapitelId}"]`);
   assert.match(await zeile.getAttribute("aria-label"), new RegExp(`^Knochen · ${KNOCHEN[0].region}: 0 von ${imKapitel.size} sicher gewusst`));
   await zeile.click();
@@ -221,6 +222,22 @@ test("Serie: Lücke bis vorgestern ohne Ruhetag → freundlicher Neustart ohne S
   const g2 = await oeffne(t, { jetzt: nacht, dokument: { version: 1, geschafft: [], heute: { ziel: 10, zielZ: 1, log: { [HEUTE]: { a: 10, z: 10 } } } } });
   assert.match(await chipText(g2.seite), /1 Tag/);
   sauber(g);
+});
+
+test("Kapitel sind nach Ebene gegliedert: Köpfe einklappbar, Wahl bleibt, angefangene Ebene zuerst offen (QA B6)", { timeout: 90_000 }, async (t) => {
+  const leer = await oeffne(t);
+  await oeffneBlatt(leer.seite);
+  const koepfe = leer.seite.locator("#heute .heute-gruppe-kopf");
+  assert.ok((await koepfe.count()) >= 1 && (await koepfe.count()) <= 4, "höchstens vier Ebenen-Köpfe");
+  assert.equal(await leer.seite.locator("#heute .heute-gruppe[open]").count(), 0, "ohne Fortschritt ist alles zu");
+  assert.equal(await leer.seite.locator("#heute .heute-zeile[data-kapitel]:visible").count(), 0, "keine Kapitelzeilen am Stück");
+  await koepfe.first().click();
+  assert.ok((await leer.seite.locator("#heute .heute-zeile[data-kapitel]:visible").count()) >= 1);
+  const angefangen = await oeffne(t, { dokument: { version: 1, geschafft: [KEY(KNOCHEN[0])], karten: karten([[KNOCHEN[1], 1, HEUTE + 1]]) } });
+  await oeffneBlatt(angefangen.seite);
+  assert.equal(await angefangen.seite.locator('#heute .heute-gruppe[data-ebene="knochen"][open]').count(), 1, "Ebene mit angefangenem Kapitel ist offen");
+  sauber(leer);
+  sauber(angefangen);
 });
 
 test("Schwächen: „Hier lohnt sich Üben“ nur mit echten Fehlern, ein Tipp startet das Kapitel", { timeout: 120_000 }, async (t) => {
