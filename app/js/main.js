@@ -8,6 +8,7 @@ import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
+import { erstelleHeute } from "./heuteblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleWillkommen } from "./willkommen.js";
@@ -341,6 +342,7 @@ async function ladeInhalte() {
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, fortschritt });
+    atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
     ui.verbindeQuiz({
       schalter: (an) => {
         if (an) {
