@@ -6,8 +6,8 @@ import { chromium, oeffneApp } from "../../e2e/hilfen.mjs";
 
 export { chromium, oeffneApp, starteServer };
 export const APP = fileURLToPath(new URL("../../app/", import.meta.url));
-export const BILDER = fileURLToPath(new URL("../../docs/bestandsaufnahme/2026-12-17-qa/", import.meta.url));
-export const ERGEBNIS = fileURLToPath(new URL("./ergebnis/", import.meta.url));
+export const BILDER = process.env.AUDIT_BILDER ?? fileURLToPath(new URL("../../docs/bestandsaufnahme/2026-12-17-qa/", import.meta.url));
+export const ERGEBNIS = process.env.AUDIT_ERGEBNIS ?? fileURLToPath(new URL("./ergebnis/", import.meta.url));
 mkdirSync(BILDER, { recursive: true });
 mkdirSync(ERGEBNIS, { recursive: true });
 
@@ -52,7 +52,7 @@ export async function tippe(seite, sel, mobil) {
 export function messeLayout(seite) {
   return seite.evaluate(() => {
     const vw = innerWidth, vh = innerHeight;
-    const sicht = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0.05 && !e.closest("[hidden]") && !(s.clipPath && s.clipPath.startsWith("inset(50%")) && !(e.closest(".nur-vorlesen,.kopf h1")); };
+    const sicht = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0.05 && !e.closest("[hidden]") && !(e.closest("details:not([open])") && !e.closest("summary")) && !(s.clipPath && s.clipPath.startsWith("inset(50%")) && !(e.closest(".nur-vorlesen,.kopf h1")); };
     const txt = (e) => (e.getAttribute("aria-label") || e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 26);
     const name = (e) => (e.id ? "#" + e.id : e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/)[0] : "")) + (txt(e) ? ` „${txt(e)}“` : "");
     // Zeilen je Textknoten (Symbole zählen nicht): bricht ein einzelner Text in mehr als eine Zeile um?
