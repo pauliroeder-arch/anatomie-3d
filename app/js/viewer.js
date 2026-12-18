@@ -191,6 +191,7 @@ class Viewer {
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
   kontextWartezeit = 8000;
   #flug = null;
+  #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
@@ -706,7 +707,8 @@ class Viewer {
    *  und die Muskeln seines Gebiets normal (über Äste halb blass), alles andere blass. Teil oder
    *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker (mit `schild: false`
    *  geleert und verborgen). null hebt alles auf. */
-  waehle(struktur, { fliegen = false, schild = true } = {}) {
+  waehle(struktur, { fliegen = false, schild = true, glimm = false } = {}) {
+    this.#glimm = Boolean(glimm);
     const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
     const nerv = struktur?.typ === "nerv";
     this.#eigen = !struktur
@@ -1008,6 +1010,7 @@ class Viewer {
       const material = netz.material;
       const blass = eigen ? (this.#schwach.has(id) ? SCHWACH : 0) : 1;
       material.userData.uniforms.uBlass.value = blass;
+      material.userData.uniforms.uGlimm.value = this.#glimm && this.#auswahl?.id === id ? 1 : 0;
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
       if (material.transparent !== material.opacity < 1) {
@@ -1252,6 +1255,7 @@ uniform int uMarkAnzahl;
 uniform float uMarkRadius;
 uniform vec3 uMarkFarbe;
 uniform float uBlass;
+uniform float uGlimm;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
 varying vec3 vAchseW;
@@ -1373,6 +1377,7 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
     uMarkRadius: { value: 0.01 },
     uMarkFarbe: { value: new THREE.Color(KARMIN) },
     uBlass: { value: 0 },
+    uGlimm: { value: 0 },
     uGrund: grund,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
     uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
@@ -1449,10 +1454,11 @@ material.sheenColor *= 1.0 + 0.8 * sehnenanteil;
         `#include <colorspace_fragment>
 float saum = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0);
 gl_FragColor.rgb += vec3(0.55, 0.72, 0.90) * 0.16 * saum * (1.0 - uBlass);
+gl_FragColor.rgb += vec3(0.40, 0.74, 1.0) * uGlimm * (0.22 + 0.55 * saum);
 gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-3-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
+  material.customProgramCacheKey = () => `gewebe-4-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}`;
   return material;
 }
 

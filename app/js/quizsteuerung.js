@@ -84,7 +84,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const ausgang = fortschritt.karte(key);
     const nr = lauf;
     // Jetzt darf das Namensschild erscheinen.
-    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true });
+    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true, glimm: Boolean(fokus) });
     let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
     const zeichne = () => {
       const richtig = frageRichtig(wertungen);
@@ -243,7 +243,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     }
     fragenDaten ??= frage(struktur, kontext.nachId);
     aktuell = struktur.id;
-    atlas.waehle(struktur.id, { fliegen: true, karte: false, schild: false, ohneGebiet: true });
+    // Im Fokus fliegt die Kamera nicht zur Struktur, sondern bleibt auf dem Fokus-Bereich; die Struktur leuchtet.
+    atlas.waehle(struktur.id, { fliegen: !fokus, karte: false, schild: false, ohneGebiet: true, glimm: Boolean(fokus) });
     ui.quizKarte.zeigeFrage(fragenDaten, {
       beiAufloesen: (antworten) =>
         loeseAuf(struktur, fragenDaten, antworten, (richtig) => {
@@ -253,6 +254,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
           return fertig(stapel) ? zeigeEnde(false) : stelleFrage();
         }),
     });
+    if (fokus) {
+      atlas.fokusRahmen?.(); // nach dem Blatt: der freie Bereich steht jetzt fest
+      atlas.fokusRing?.(struktur);
+    }
     zeigeStand();
   }
 

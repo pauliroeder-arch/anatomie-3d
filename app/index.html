@@ -414,6 +414,10 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   border-radius: 50%; margin: -6px -6px 0 0; color: var(--leise);
 }
 .schliessen::before { content: ""; position: absolute; inset: -6px; }
+.fokus-ring { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 5; pointer-events: none; }
+.fokus-ring i { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--eis); box-shadow: 0 0 14px rgb(143 208 245 / .6); animation: fokus-puls 1.6s ease-out infinite; }
+@keyframes fokus-puls { 0% { transform: scale(.6); opacity: .95; } 70% { transform: scale(1.25); opacity: .4; } 100% { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fokus-ring i { animation: none; } }
 .karte-aktionen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .aktion-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
 .aktion-knopf svg { flex: none; }
@@ -852,6 +856,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 </aside>
 <main id="buehne" class="buehne">
   <div id="ansicht" class="ansicht" role="img" aria-label="3D-Modell der Knochen, Bänder, Nerven, Muskeln und Organe: Rumpf, beide Arme und beide Beine"></div>
+  <div id="fokus-ring" class="fokus-ring" hidden aria-hidden="true"><i></i></div>
   <div id="isoliert" class="isoliert glas" role="group" aria-label="Isolierte Ansicht" hidden><span>Isoliert</span><button type="button" id="alles-zeigen">Alles zeigen</button></div>
   <div id="weg-chip" class="weg-chip glas einblend" role="group" aria-label="Ausgeblendete Strukturen" hidden><span id="weg-zahl" role="status"></span><button type="button" id="weg-zurueck">Zurück</button><button type="button" id="weg-alle">Alle zeigen</button></div>
   <button type="button" id="zurueck-chip" class="zurueck-chip glas einblend" hidden aria-label="Zurück zur vorigen Struktur"><span aria-hidden="true">‹</span><i id="zurueck-name" lang="la"></i></button>

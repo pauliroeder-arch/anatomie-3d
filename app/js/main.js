@@ -57,7 +57,7 @@ atlas.setzeTippZiel = (ziel) => {
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
  *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. `ohneGebiet: true` hebt bei einem
  *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false } = {}) => {
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   if (!ausKarte) verlauf.leere();
@@ -76,8 +76,9 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   // Solange das Quiz an ist, öffnet nur das Quiz selbst (`quiz: true`) eine Infokarte: sie würde den Namen verraten.
   if (karte && (!struktur || quiz || !atlas.quiz?.an())) zeigeKarte(struktur, zusatz);
   const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
-  atlas.viewer?.waehle(ansicht, { fliegen, schild });
+  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm });
   atlas.viewer?.zeigeMarker(marker(struktur));
+  if (!struktur) atlas.fokusRing(null);
   // Ein Muskel, Band, Knorpel oder Nerv bei ausgeschalteter Ebene: Ebene an, dann Auswahl und Flug noch einmal, jetzt
   // mit seinem Netz.
   const ebene = struktur?.ebene;
@@ -85,7 +86,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const geladen = struktur?.typ === "nerv" ? atlas.viewer?.ebenen.has(ebene) : atlas.viewer?.objekte.has(struktur?.id);
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
-      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild });
+      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm });
     });
   }
   // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.
@@ -308,12 +309,45 @@ atlas.fokusAn = async (pool) => {
   for (const ebene of noetig) if (!atlas.ebenenAn()[ebene]) await atlas.zeigeEbene(ebene, true);
   const ids = pool.sichtbar.filter((id) => atlas.viewer.objekte.has(id));
   if (!ids.length || !atlas.viewer.isoliere(pool.sichtbar)) return;
-  const rahmen = atlas.viewer.rahmenVonObjekten([...pool.gruppen.knochen, ...pool.gruppen.partner]);
-  if (rahmen) atlas.viewer.fliegeZu(rahmen);
+  fokusKugel = [...pool.gruppen.knochen, ...pool.gruppen.partner];
+  atlas.fokusRahmen();
+};
+
+let fokusKugel = null;
+const FOKUS_MIN_RADIUS = 0.18; // m: so viel Umgebung bleibt mindestens im Bild (Nachbarknochen)
+
+/** Kamera auf den ganzen Fokus-Bereich im freien Teil über dem Quizblatt; gleitet weich (Federkurve des Flugs). */
+atlas.fokusRahmen = () => {
+  const rahmen = fokusKugel && atlas.viewer?.rahmenVonObjekten(fokusKugel);
+  if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
+};
+
+// Ring um kleine Strukturen (Punkte, kurze Bänder): folgt der Struktur, auch während die Kamera gleitet.
+let ringLauf = 0;
+atlas.fokusRing = (struktur) => {
+  const ring = document.getElementById("fokus-ring");
+  const nr = ++ringLauf;
+  let ziel = null;
+  if (struktur && atlas.viewer) {
+    if (struktur.typ === "punkt" || struktur.typ === "teil") ziel = struktur.anker?.[0] ?? null;
+    else if (struktur.typ !== "nerv" && atlas.viewer.objekte.has(struktur.id) && (atlas.viewer.rahmenVonObjekten([struktur.id])?.radius ?? 1) < 0.05) ziel = struktur.id;
+  }
+  if (ring) ring.hidden = !ziel;
+  if (!ziel || !ring) return;
+  const schritt = () => {
+    if (nr !== ringLauf) return;
+    const p = atlas.viewer.bildschirmPosition(ziel);
+    ring.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    ring.style.visibility = p.sichtbar ? "visible" : "hidden";
+    requestAnimationFrame(schritt);
+  };
+  schritt();
 };
 
 /** Fokus beenden: Ansicht und Ebenen wie vorher. */
 atlas.fokusAus = () => {
+  fokusKugel = null;
+  atlas.fokusRing(null);
   atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null);
   const vorher = fokusEbenenVorher;
   fokusEbenenVorher = null;
