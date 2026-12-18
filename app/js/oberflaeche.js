@@ -289,7 +289,7 @@ export function baueOberflaeche(dokument) {
   // Escape schließt die Karte, ohne Karte beendet es die Isolierung; außer ein anderes Element hat die Taste schon
   // verbraucht (Vorschlagsliste, Dialog).
   dokument.addEventListener("keydown", (ereignis) => {
-    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open || element("einstellungen").open) return;
+    if (ereignis.key !== "Escape" || ereignis.defaultPrevented || quellen.open || element("einstellungen").open || element("willkommen").open) return;
     if (!karte.hidden) schliesseKarte();
     else if (!isoliertLeiste.hidden) allesZeigen();
   });
