@@ -43,6 +43,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 18.12. 03:12–03:25: P3 und Fokus gemergt (Konflikt quizsteuerung/index.html selbst gelöst: Region gilt auch im Fokus), e2e 222/223 → Schleimbeutel-Test an „Rücke ins Freie“ angepasst, dann grün. 03:25–07:40 Pause (Limit).
 - 18.12. 07:41: **Artifact aktualisiert → Version `1797576066-f1f4`** (P0, P3, P4, Fokus, P9-Kern, Fälle-Daten). db-Regel `write:"view"` wird abgelehnt: Viewer können nie gemeinsam schreiben → Meldungen von Externen nur per Kopier-Zeile. P5, P2, P3-Folge angestupst.
 
+- 18.12. 08:00: e2e komplett **241/241**, npm test 294. **Artifact → `1797577169-df69`** (mit Heute). **Repo lernatlas main → 5a0e024** (gleicher Stand). Pages noch nicht eingeschaltet (keine Deployments sichtbar; github.io ist aus diesem Container nicht erreichbar → Prüfung über `repos/…/deployments`).
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
