@@ -57,6 +57,9 @@ const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchsc
 const NERV_TIEFE = 0.02; // m: so weit darf ein Nerv hinter dem ersten Treffer liegen und trotzdem den Tipp gewinnen
 const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
+const MARK_EIS = 0x8fd0f5; // Quiz: Eis-Blau statt Karmin (Rot wirkt dort wie ein Fehler)
+let markFarbeObjekt = null; // eine Farbe für alle Netze: `setzeMarkStil` ändert sie für alle (three.js ist hier noch nicht geladen)
+const markFarbe = () => (markFarbeObjekt ??= new THREE.Color(KARMIN));
 const WARN = 0xff8a3d; // Lähmungsbild: ausfallende Muskeln leuchten in dieser Warnfarbe
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
@@ -193,6 +196,8 @@ class Viewer {
   kontextWartezeit = 8000;
   #flug = null;
   #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
+  #eis = new Set(); // „Zeigen“ (Quiz): getroffene Netze leuchten in Eis-Blau
+  #warm = new Set(); // „Zeigen“: Fehltipp, kurz in Warnfarbe
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
@@ -782,6 +787,48 @@ class Viewer {
     this.zeichneBald();
   }
 
+  /** Anteil (0–1) der geprüften Sichtlinien, auf denen eines dieser Netze zuerst getroffen wird: von acht waagerechten
+   *  Richtungen (man dreht um den Körper) auf zehn Punkte der Netze. Niedrig = liegt unter anderen Strukturen. Für den
+   *  Hinweis „Liegt in der Tiefe“ beim Zeigen im Quiz. Ohne sichtbares Netz: 1. */
+  sichtAnteil(ids) {
+    const ziele = ids.map((id) => this.objekte.get(id)).filter((netz) => netz?.visible);
+    if (!ziele.length) return 1;
+    const deckend = this.#sichtbareNetze({ geister: false });
+    const richtungen = Array.from({ length: 8 }, (_, i) => new THREE.Vector3(Math.cos((i * Math.PI) / 4), 0, Math.sin((i * Math.PI) / 4)));
+    const p = new THREE.Vector3();
+    let frei = 0;
+    let gesamt = 0;
+    for (const netz of ziele) {
+      const lage = netz.geometry.getAttribute("position");
+      const schritt = Math.max(1, Math.floor(lage.count / 10));
+      netz.updateWorldMatrix(true, false);
+      for (let i = 0; i < lage.count; i += schritt) {
+        p.fromBufferAttribute(lage, i).applyMatrix4(netz.matrixWorld);
+        for (const r of richtungen) {
+          this.#strahl.set(p.clone().addScaledVector(r, 3), r.clone().negate());
+          const erster = this.#strahl.intersectObjects(deckend, false)[0];
+          gesamt += 1;
+          if (erster && ziele.includes(erster.object)) frei += 1;
+        }
+      }
+    }
+    return gesamt ? frei / gesamt : 1;
+  }
+
+  /** Farbe der Markierung am Knochenpunkt: „karmin“ (Infokarte) oder „eis“ (Quiz, Vitrine-Stil). */
+  setzeMarkStil(stil) {
+    markFarbe().set(stil === "eis" ? MARK_EIS : KARMIN);
+    this.zeichneBald();
+  }
+
+  /** Quiz „Zeigen“: `eis` = getroffene Netze (Eis-Blau), `warm` = Fehltipp (Warnfarbe); leer hebt beides auf. Ändert
+   *  weder Auswahl noch Kamera. */
+  zeigeMarkierung({ eis = [], warm = [] } = {}) {
+    this.#eis = new Set(eis);
+    this.#warm = new Set(warm);
+    this.#materialien();
+  }
+
   /** Kleine Punkte für Knochenpunkte: [{id, anker: [[x, y, z], …]}]; ein Punkt je Anker. */
   zeigeMarker(liste) {
     // `knochen` (optional): die Knochen, auf denen der Punkt liegt; sind alle ausgeblendet, ist der Marker weg.
@@ -837,7 +884,7 @@ class Viewer {
   }
 
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
-  fliegeZu({ mitte, radius }, { rand = 1.15 } = {}) {
+  fliegeZu({ mitte, radius }, { rand = 1.15, richtung: blick = null } = {}) {
     this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
     const ziel = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
     // Liegt die Karte als Blatt über der Bühne, rahmt der Flug die Struktur im freien Teil darüber.
@@ -858,7 +905,8 @@ class Viewer {
     this.steuerung.enableDamping = false;
     this.steuerung.update();
     this.steuerung.enableDamping = true;
-    const richtung = new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
+    // `richtung` (optional): von der Mitte zur Kamera; sonst bleibt die Blickrichtung.
+    const richtung = blick ? blick.clone().normalize() : new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       this.#flug = null;
       this.#setzeKamera(ziel, richtung, entfernung);
@@ -867,6 +915,42 @@ class Viewer {
       this.#flug = { start, ziel, entfernung, richtung, beginn: performance.now() };
     }
     this.zeichneBald();
+  }
+
+  /** Knochenpunkt optimal zeigen: die Kamera blickt von außen auf die Oberfläche am Anker (entlang der nach außen
+   *  gerichteten Flächennormale, um ~20° gekippt), der Punkt liegt im freien Bereich über dem Blatt. `anker` = Liste von
+   *  [x, y, z]; bei mehreren (Flächen, Linien) rahmt der Flug alle. Wiederverwendbar für jeden Schritt, der einen Punkt zeigt.
+   *  false, wenn es keine Anker gibt. */
+  zeigePunkt(anker, { grad = 20, rand = 1.3, mindestRadius = 0.07 } = {}) {
+    const punkte = (anker ?? []).map((p) => (p.isVector3 ? p.clone() : new THREE.Vector3(...p)));
+    if (!punkte.length) return false;
+    const mitte = punkte.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(punkte.length);
+    const radius = Math.max(mindestRadius, ...punkte.map((p) => p.distanceTo(mitte) * 1.4));
+    const knochen = [...this.objekte.values()].filter((netz) => netz.visible && netz.userData.ebene === "knochen");
+    let normale = null;
+    if (knochen.length) {
+      // Außen = weg vom Schwerpunkt der sichtbaren Knochen; von dort zurück zum Anker liefert die Fläche und ihre Normale.
+      const box = new THREE.Box3();
+      for (const netz of knochen) box.expandByObject(netz);
+      const aussen = new THREE.Vector3().subVectors(mitte, box.getCenter(new THREE.Vector3()));
+      if (aussen.lengthSq() < 1e-12) aussen.set(0, 0, 1);
+      aussen.normalize();
+      this.#strahl.set(mitte.clone().addScaledVector(aussen, 0.15), aussen.clone().negate());
+      this.#strahl.far = 0.3;
+      const treffer = this.#strahl.intersectObjects(knochen, false)[0];
+      this.#strahl.far = Infinity;
+      if (treffer?.face) {
+        normale = treffer.face.normal.clone().transformDirection(treffer.object.matrixWorld);
+        if (normale.dot(aussen) < 0) normale.negate();
+      } else normale = aussen;
+    }
+    normale ??= new THREE.Vector3().subVectors(this.kamera.position, mitte).normalize();
+    // leicht schräg: um die Querachse (senkrecht zur Normale, möglichst waagerecht) kippen
+    const achse = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), normale);
+    if (achse.lengthSq() < 1e-6) achse.set(1, 0, 0);
+    const blick = normale.clone().applyAxisAngle(achse.normalize(), THREE.MathUtils.degToRad(grad));
+    this.fliegeZu({ mitte, radius }, { rand, richtung: blick });
+    return true;
   }
 
   /** „Rücke ins Freie“: Liegt der Weltpunkt unter der Karte oder dem Blatt (oder am Rand), wird die Kamera so
@@ -1156,9 +1240,9 @@ class Viewer {
       const geist = ebene !== "knochen" && !eigen;
       const material = netz.material;
       const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;
-      const warn = l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0;
+      const warn = Math.max(l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0, this.#warm.has(id) ? 1 : 0);
       material.userData.uniforms.uBlass.value = blass;
-      material.userData.uniforms.uGlimm.value = this.#glimm && this.#auswahl?.id === id ? 1 : 0;
+      material.userData.uniforms.uGlimm.value = (this.#glimm && this.#auswahl?.id === id) || this.#eis.has(id) ? 1 : 0;
       material.userData.uniforms.uWarn.value = warn;
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : 1) * deckkraft * fade;
@@ -1553,7 +1637,7 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, relief = 
     uMarkPunkte: { value: Array.from({ length: MAX_ANKER }, () => new THREE.Vector3()) },
     uMarkAnzahl: { value: 0 },
     uMarkRadius: { value: 0.01 },
-    uMarkFarbe: { value: new THREE.Color(KARMIN) },
+    uMarkFarbe: { value: markFarbe() },
     uBlass: { value: 0 },
     uGlimm: { value: 0 },
     uWarn: { value: 0 },

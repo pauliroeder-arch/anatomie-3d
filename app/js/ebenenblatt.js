@@ -9,7 +9,7 @@ const NACHKLICK_MS = 700; // so lange nach dem langen Druck wird der Klick beim 
  *  oberste() → Name der obersten eingeschalteten Ebene, stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert),
  *  regionen() → Set der Gruppen mit Strukturen (leere Gruppen fehlen im Schalter),
  *  region(gruppe) beim Wählen im Regions-Schalter, regionStand() → gewählte Gruppe. `namen`: Ebene → Anzeigename. */
-export function erstelleEbenenBlatt(dokument, { namen, an }) {
+export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
   const fenster = dokument.defaultView;
   const blatt = dokument.getElementById("ebenen-blatt");
   const titel = dokument.getElementById("blatt-titel");
@@ -52,6 +52,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     blatt.dataset.ebene = name;
     blatt.hidden = false;
     zeige();
+    rueckweg?.halte("ebenenblatt", () => schliesse());
   }
 
   function schliesse({ fokus = true } = {}) {
@@ -60,6 +61,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     folgt = false;
     durchsichtKnopf.setAttribute("aria-expanded", "false");
     blatt.hidden = true;
+    rueckweg?.loese("ebenenblatt");
     if (fokus) ausloeser?.focus?.({ preventScroll: true });
     ausloeser = null;
   }
@@ -144,16 +146,14 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     else await an.isoliere(offen);
     zeige();
   });
-  // Schließen: Esc, Tippen daneben, anderer Auslöser
-  dokument.addEventListener(
-    "keydown",
-    (e) => {
-      if (e.key !== "Escape" || !offen) return;
+  // Schließen: Esc (über den Rückweg-Stapel, wie die Zurück-Geste), Tippen daneben, anderer Auslöser
+  if (!rueckweg) {
+    dokument.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !offen || e.defaultPrevented) return;
       e.preventDefault();
       schliesse();
-    },
-    true,
-  );
+    });
+  }
   // Ein Tipp (kein Drehen oder Ziehen) außerhalb schließt das Blatt; der Tipp wählt dabei wie gewohnt.
   let druck = null;
   dokument.addEventListener("pointerdown", (e) => {
@@ -173,9 +173,11 @@ export function erstelleEbenenBlatt(dokument, { namen, an }) {
     }).observe(karte, { attributes: true, attributeFilter: ["hidden"] });
   }
   // Kurzes Tippen auf „Durchsicht“: dasselbe Blatt für die oberste eingeschaltete Ebene; noch einmal tippen schließt es.
-  durchsichtKnopf.addEventListener("click", () => {
-    if (offen && folgt) schliesse({ fokus: false });
-    else oeffne(an.oberste(), durchsichtKnopf, { folge: true });
+  durchsichtKnopf.addEventListener("click", (e) => {
+    if (offen && folgt) return schliesse({ fokus: false });
+    oeffne(an.oberste(), durchsichtKnopf, { folge: true });
+    // Per Tastatur (Enter, Leertaste) geht der Fokus ins Blatt, sonst brauchte man sieben Tab-Schritte dorthin.
+    if (e.detail === 0) regler.focus({ preventScroll: true });
   });
 
   return { oeffne, schliesse, aktualisiere: zeige, offen: () => offen };

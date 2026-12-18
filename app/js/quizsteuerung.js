@@ -6,6 +6,7 @@ import { kapitelId } from "./heute.js";
 import { aktuelle, beantworte, fertig, neuerStapelGeordnet, standText } from "./stapel.js";
 import { FOKUS_PRAEFIX, erstelleFokus, fokusFrage } from "./fokus.js";
 import { normalisiere } from "./text.js";
+import { erstelleAntwortarten } from "./antwortarten.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
 const NUR_LOKAL = "Fortschritt bleibt in diesem Browser auf diesem Gerät.";
@@ -23,6 +24,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   const alle = vorrat(strukturen, ALLE_EBENEN);
   const idsVon = new Map(alle.map((eintrag) => [eintrag.schluessel, eintrag.ids]));
   const alleSchluessel = alle.map((eintrag) => eintrag.schluessel);
+  // Antwortarten (Zeigen, Chips, Karteikarte, Freitext): welche gilt, bestimmt die Person im Blatt.
+  const arten = erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon: (key) => idsVon.get(key) ?? [], zufall });
   let an = false;
   let aktuell = null;
   // Schlüssel der Struktur, deren Frage im freien Üben gerade offen ist (noch nicht aufgelöst).
@@ -76,6 +79,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
 
   /** Ohne Quiz-Frage: Auswahl weg, Karte zu. */
   function zu() {
+    arten.abbrechen();
+    atlas.quizZeige?.(null);
     aktuell = null;
     offenFrei = null;
     ui.quizKarte.verberge();
@@ -85,16 +90,19 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   /** Wertung zeigen. `fertigMit(richtig, note)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“
    *  wählt; „Nochmal“ zählt wie falsch. Die Selbstbewertung ist vorbelegt (falsch → Nochmal, richtig → Gut), bis die
    *  Person selbst wählt. */
-  function loeseAuf(struktur, fragenDaten, antworten, fertigMit) {
-    let wertungen = werte(fragenDaten, antworten, struktur, kontext);
+  function loeseAuf(struktur, fragenDaten, antworten, fertigMit, vor = {}) {
+    // `vor` (Zeigen, Chips): fertige Wertungen und eine eigene Vorgabe-Note, statt aus Texteingaben zu werten
+    if (vor.fragenDaten) fragenDaten = vor.fragenDaten;
+    let wertungen = vor.wertungen ?? werte(fragenDaten, antworten, struktur, kontext);
     let gewaehlt = null;
-    const aktuelleNote = () => gewaehlt ?? vorgabe(frageRichtig(wertungen));
+    const aktuelleNote = () => gewaehlt ?? (frageRichtig(wertungen) === true ? vor.note : null) ?? vorgabe(frageRichtig(wertungen));
     // Stand der Karte vor dieser Frage: mehrfaches Umwählen rückt das Fach nur einmal vor.
     const key = fragenDaten.schluessel ?? schluessel(struktur);
     const ausgang = fortschritt.karte(key);
     const nr = lauf;
     // Freies Üben: die Antwort zählt beim Auflösen (offen = keine Wertung; nur ein klares „falsch“ ist ein Fehler).
     if (!fertigMit) fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: frageRichtig(wertungen) === false ? false : true });
+    atlas.quizZeige?.(null); // nach der Antwort ist die Isolierung wieder aufgehoben
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true, glimm: Boolean(fokus) });
     let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
@@ -176,11 +184,22 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const fragenDaten = frage(struktur, kontext.nachId);
     aktuell = struktur.id;
     offenFrei = schluessel(struktur);
-    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false, ohneGebiet: true });
-    ui.quizKarte.zeigeFrage(fragenDaten, {
-      beiAufloesen: (antworten) => {
+    arten.stelle({
+      struktur,
+      fragenDaten,
+      runde: false,
+      zeigeStruktur: () => atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false, ohneGebiet: true }),
+      nachBlatt: () => atlas.quizZeige?.(struktur),
+      beiErgebnis: (ergebnis) => {
         offenFrei = null;
-        loeseAuf(struktur, fragenDaten, antworten);
+        if (ergebnis.nurNote) {
+          // Karteikarte im freien Üben: die Note zählt sofort, dann ist die Karte zu
+          const key = fragenDaten.schluessel ?? schluessel(struktur);
+          fortschritt.bewerte(key, ergebnis.nurNote, { ausgang: fortschritt.karte(key) });
+          fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: ergebnis.nurNote !== "nochmal" });
+          return tipp(null);
+        }
+        loeseAuf(struktur, fragenDaten, ergebnis.antworten, undefined, ergebnis);
       },
       beiSchliessen: () => tipp(null),
     });
@@ -188,6 +207,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
 
   /** Stapel (Zustand und Karte) und Auswahl weg; im freien Üben wählen Tipps wieder. */
   function raeume() {
+    arten.abbrechen();
+    atlas.quizZeige?.(null);
     lauf += 1;
     runden = null;
     rundenEnde = null;
@@ -261,20 +282,38 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     fragenDaten ??= frage(struktur, kontext.nachId);
     aktuell = struktur.id;
     // Im Fokus fliegt die Kamera nicht zur Struktur, sondern bleibt auf dem Fokus-Bereich; die Struktur leuchtet.
-    atlas.waehle(struktur.id, { fliegen: !fokus, karte: false, schild: false, ohneGebiet: true, glimm: Boolean(fokus) });
-    ui.quizKarte.zeigeFrage(fragenDaten, {
-      beiAufloesen: (antworten) =>
-        loeseAuf(struktur, fragenDaten, antworten, (richtig) => {
+    const zeigeStruktur = () => atlas.waehle(struktur.id, { fliegen: !fokus, karte: false, schild: false, ohneGebiet: true, glimm: Boolean(fokus) });
+    const nachBlatt = () => {
+      // Knochenfragen: der Knochen isoliert, im freien Bereich über dem Blatt gerahmt (nach dem Blatt steht dieser fest)
+      const isoliert = atlas.quizZeige?.(struktur);
+      if (!fokus) return;
+      if (!isoliert) atlas.fokusRahmen?.();
+      atlas.fokusRing?.(struktur);
+    };
+    arten.stelle({
+      struktur,
+      fragenDaten,
+      runde: true,
+      key,
+      nurFrei: key.startsWith(FOKUS_PRAEFIX), // die Zusatzfragen des Fokus (Listen) bleiben Freitext
+      zeigeStruktur,
+      nachBlatt,
+      beiErgebnis: (ergebnis) => {
+        const weiter = (richtig) => {
           if (richtig) fortschritt.merke(key);
           lauf += 1;
           stapel = beantworte(stapel, richtig, zufall);
           return fertig(stapel) ? zeigeEnde(false) : stelleFrage();
-        }),
+        };
+        if (ergebnis.nurNote) {
+          // Karteikarte: die Note ist die Wertung („Nochmal“ zählt wie falsch)
+          fortschritt.bewerte(key, ergebnis.nurNote, { ausgang: fortschritt.karte(key) });
+          fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: ergebnis.nurNote !== "nochmal" });
+          return weiter(ergebnis.nurNote !== "nochmal");
+        }
+        loeseAuf(struktur, fragenDaten, ergebnis.antworten, weiter, ergebnis);
+      },
     });
-    if (fokus) {
-      atlas.fokusRahmen?.(); // nach dem Blatt: der freie Bereich steht jetzt fest
-      atlas.fokusRing?.(struktur);
-    }
     zeigeStand();
   }
 
@@ -430,6 +469,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     fokusTreffer,
     fokusDaten,
     fokusId: () => fokus?.id ?? null,
+    /** Antwortart des Geräts („zeigen“, „chips“, „karte“, „frei“); gilt ab der nächsten Frage. */
+    antwortart: () => arten.art(),
+    setzeAntwortart: (art) => arten.setzeArt(art),
     beendeRunde,
     setzeZurueck,
     stelleWiederHer,

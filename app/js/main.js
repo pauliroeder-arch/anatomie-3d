@@ -20,13 +20,19 @@ import { erstelleMerken } from "./merken.js";
 import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js";
 import { erstelleTastatur } from "./tastatur.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
+import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 
-const ui = baueOberflaeche(document);
+// Zurück-Geste: schließt zuerst die oberste offene Ebene (Karte, Blatt, Dialog), erst ganz unten verlässt sie die App.
+const rueckweg = erstelleRueckwegStapel({ fenster: window });
+const ui = baueOberflaeche(document, { rueckweg });
 const start = erstelleStart(document);
 const fortschritt = erstelleFortschritt({ claude: window.claude });
 const VERSION = document.querySelector('meta[name="version"]')?.content ?? "";
+// Antwortet der Speicher nicht gleich, sagt ein Hinweis es; die App läuft solange mit dem lokalen Stand.
+const LERNSTAND_LAEDT = "Lernstand wird geladen …";
+fortschritt.beiLangsamerLadung((langsam) => (langsam ? ui.zeigeHinweis(LERNSTAND_LAEDT) : ui.verbirgHinweis(LERNSTAND_LAEDT)));
 const meldungen = erstelleMeldungen({ claude: window.claude, version: VERSION });
-const atlas = { viewer: null, daten: null };
+const atlas = { viewer: null, daten: null, rueckweg };
 const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
 const willkommen = erstelleWillkommen({ atlas });
@@ -65,6 +71,8 @@ atlas.ebenenAn = () => ({ ...anzeige });
 atlas.setzeTippZiel = (ziel) => {
   tippZiel = ziel;
 };
+/** Der gerade gesetzte Tipp-Rückruf (damit „Zeigen“ ihn danach wiederherstellen kann). */
+atlas.tippZiel = () => tippZiel;
 
 /** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen).
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
@@ -336,8 +344,14 @@ ui.verbindeWeg({
 atlas.weggenommen = () => atlas.viewer?.weggenommen() ?? [];
 
 /** Doppeltipp auf eine Struktur: wegnehmen und die Karte schließen, falls sie zu ihr gehört. Nicht im Quiz. */
+let quizDoppeltipp = null;
+/** Quiz „Zeigen“: ein Doppeltipp auf eine Struktur ruft `rueckruf(id)` (nimmt sie weg, ohne zu werten); null: nichts. */
+atlas.setzeDoppeltippZiel = (rueckruf) => {
+  quizDoppeltipp = rueckruf;
+};
 function nimmWeg(id) {
-  if (atlas.quiz?.an() || !atlas.viewer?.nimmWeg(id)) return false;
+  if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
+  if (!atlas.viewer?.nimmWeg(id)) return false;
   // Die Karte schließt, wenn sie zur Struktur gehört: sie selbst oder ein Knochenpunkt auf ihr.
   if (gewaehlt && (gewaehlt === id || atlas.struktur(gewaehlt)?.knochen?.includes(id))) atlas.waehle(null);
   return true;
@@ -448,16 +462,45 @@ atlas.fokusAn = async (pool) => {
   const ids = pool.sichtbar.filter((id) => atlas.viewer.objekte.has(id));
   if (!ids.length || !atlas.viewer.isoliere(pool.sichtbar)) return;
   fokusKugel = [...pool.gruppen.knochen, ...pool.gruppen.partner];
+  fokusSichtbar = pool.sichtbar;
   atlas.fokusRahmen();
 };
 
 let fokusKugel = null;
+let fokusSichtbar = null; // IDs des Fokus-Pools: darauf kehrt die Ansicht nach einer Knochenfrage zurück
 const FOKUS_MIN_RADIUS = 0.18; // m: so viel Umgebung bleibt mindestens im Bild (Nachbarknochen)
 
 /** Kamera auf den ganzen Fokus-Bereich im freien Teil über dem Quizblatt; gleitet weich (Federkurve des Flugs). */
 atlas.fokusRahmen = () => {
   const rahmen = fokusKugel && atlas.viewer?.rahmenVonObjekten(fokusKugel);
   if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
+};
+
+// Quiz: Knochenfragen zeigen den Knochen isoliert (bei einem Punkt der zugehörige Knochen, der Punkt optimal im Blick).
+// Das ist nur eine Sicht des Viewers: die Isolierung des Nutzers (`isolierung`), Ebenen und Region bleiben unberührt und
+// kommen wieder, sobald `atlas.quizZeige(null)` oder eine Frage zu etwas anderem sie aufhebt (im Fokus: zurück auf den Pool).
+let quizIsoliert = false;
+atlas.quizZeige = (struktur) => {
+  const knochenArt = struktur && ["knochen", "teil", "punkt"].includes(struktur.typ);
+  const ids = knochenArt ? sichtbarVon(struktur).filter((id) => atlas.viewer?.objekte.has(id)) : [];
+  if (!ids.length || !atlas.viewer?.isoliere(ids)) {
+    if (!fokusKugel) atlas.fokusRing(null);
+    if (quizIsoliert) {
+      quizIsoliert = false;
+      atlas.viewer?.isoliere(fokusSichtbar ?? (isolierung.an ? isolierung.ids : null));
+    }
+    return false;
+  }
+  quizIsoliert = true;
+  if (struktur.typ === "punkt" && struktur.anker?.length) {
+    atlas.viewer.zeigePunkt(struktur.anker);
+    atlas.fokusRing(struktur); // Eis-Blau-Ring um den Punkt, bildschirmkonstant
+  }
+  else {
+    const rahmen = atlas.viewer.rahmenVonObjekten(ids);
+    if (rahmen) atlas.viewer.fliegeZu(rahmen);
+  }
+  return true;
 };
 
 // Ring um kleine Strukturen (Punkte, kurze Bänder): folgt der Struktur, auch während die Kamera gleitet.
@@ -485,6 +528,8 @@ atlas.fokusRing = (struktur) => {
 /** Fokus beenden: Ansicht und Ebenen wie vorher. */
 atlas.fokusAus = () => {
   fokusKugel = null;
+  fokusSichtbar = null;
+  quizIsoliert = false;
   atlas.fokusRing(null);
   atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null);
   const vorher = fokusEbenenVorher;
@@ -528,7 +573,7 @@ async function ladeInhalte() {
     suchindex = baueIndex(atlas.daten.strukturen);
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
-    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt });
+    atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
     atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
     ui.verbindeQuiz({
       schalter: (an) => {
@@ -538,6 +583,7 @@ async function ladeInhalte() {
           touren.beende(); // das Quiz und eine Tour (sie nennt die Namen) schließen sich aus
           atlas.viewer?.holeAlleZurueck(); // im Quiz bleibt nichts weggenommen
         }
+        atlas.viewer?.setzeMarkStil(an ? "eis" : "karmin"); // im Quiz keine rote Markierung
         atlas.quiz.setzeAn(an);
         zeigeZurueck();
       },

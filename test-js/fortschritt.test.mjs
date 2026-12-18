@@ -1,6 +1,6 @@
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
-import { ZEITLIMIT, erstelleFortschritt } from "../app/js/fortschritt.js";
+import { LANGSAM_NACH, ZEITLIMIT, erstelleFortschritt } from "../app/js/fortschritt.js";
 
 // Keine echte Zeit: Ohne Verzögerung läuft der Ersatz-Speicher nur über Promises (`spuele`), mit Verzögerung über
 // die Test-Zeitgeber von Node (`vorspulen`). So hängt kein Test an der Geschwindigkeit des Rechners.
@@ -49,7 +49,10 @@ function ersatz({ gespeichert, getVerzoegerung = 0, setVerzoegerung = 0, setFehl
   return { claude, protokoll, z, daten };
 }
 
-test("ZEITLIMIT ist 10 Sekunden", () => assert.equal(ZEITLIMIT, 10_000));
+test("ZEITLIMIT ist 3 Sekunden, der Hinweis kommt nach 2", () => {
+  assert.equal(ZEITLIMIT, 3_000);
+  assert.equal(LANGSAM_NACH, 2_000);
+});
 
 test("ohne claude: sofort nur-sitzung, merke/hat gehen", async () => {
   const f = erstelleFortschritt();
@@ -186,6 +189,47 @@ test("späte Antwort nach dem Zeitlimit: erst nur-sitzung, dann gespeichert mit 
   assert.equal(f.hat("neu"), true);
   assert.deepEqual(stati.slice(0, 2), ["nur-sitzung", "gespeichert"]);
   assert.deepEqual(protokoll.at(-1), { version: 1, geschafft: ["alt", "neu"] });
+});
+
+test("hängender Speicher: nach 2 s der Hinweis, nach 3 s lokal weiter (Hinweis wieder weg), späte Antwort wird vereinigt", async (t) => {
+  mock.timers.enable({ apis: ["setTimeout"] });
+  t.after(() => mock.timers.reset());
+  const speicher = { daten: JSON.stringify({ version: 1, geschafft: ["lokal"] }), getItem() { return this.daten; }, setItem(_, w) { this.daten = w; } };
+  let antworten;
+  const db = { doc: () => ({ get: () => new Promise((r) => (antworten = r)), set: async () => {} }) };
+  const claude = { use: async (name) => (name === "db" ? db : { id: async () => "u1" }) };
+  const f = erstelleFortschritt({ claude, speicher });
+  const hinweise = [];
+  f.beiLangsamerLadung((an) => hinweise.push(an));
+  await spuele();
+  await vorspulen(LANGSAM_NACH - 1);
+  assert.deepEqual(hinweise, [], "vor 2 s noch kein Hinweis");
+  await vorspulen(1);
+  assert.deepEqual(hinweise, [true], "nach 2 s: Lernstand wird geladen");
+  assert.equal(f.hat("lokal"), true, "der lokale Stand ist schon nutzbar");
+  await vorspulen(ZEITLIMIT - LANGSAM_NACH);
+  await f.bereit;
+  assert.deepEqual(hinweise, [true, false], "nach 3 s ist der Hinweis wieder weg");
+  assert.equal(f.status(), "nur-sitzung");
+  antworten({ exists: true, data: () => ({ version: 1, geschafft: ["spaet"] }) });
+  await spuele();
+  assert.equal(f.status(), "gespeichert");
+  assert.equal(f.hat("lokal"), true);
+  assert.equal(f.hat("spaet"), true, "die späte Antwort wird mit dem lokalen Stand vereinigt");
+  assert.deepEqual(hinweise, [true, false], "kein zweiter Hinweis");
+});
+
+test("schnelle Antwort: kein Hinweis", async (t) => {
+  mock.timers.enable({ apis: ["setTimeout"] });
+  t.after(() => mock.timers.reset());
+  const { claude } = ersatz({ gespeichert: { version: 1, geschafft: ["a"] } });
+  const f = erstelleFortschritt({ claude });
+  const hinweise = [];
+  f.beiLangsamerLadung((an) => hinweise.push(an));
+  await f.bereit;
+  await vorspulen(LANGSAM_NACH + 10);
+  assert.deepEqual(hinweise, []);
+  assert.equal(f.status(), "gespeichert");
 });
 
 test("Nicht-Strings, zu lange Strings und falsche Form werden ignoriert", async () => {

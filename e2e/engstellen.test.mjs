@@ -35,7 +35,7 @@ test("N. ulnaris: zwei Ring-Marker, Tipp öffnet die Karte mit Kernsatz, Lähmun
   const karte = seite.locator(".engstelle-karte");
   await karte.waitFor({ state: "visible" });
   assert.match(await karte.innerText(), /Sulcus nervi ulnaris[\s\S]*Musikantenknochen[\s\S]*Lähmungsbild: Krallenhand[\s\S]*Interossei/i);
-  assert.ok((await karte.locator(".chip").count()) >= 5);
+  assert.ok((await karte.locator(".eng-chip").count()) >= 5);
   // Liste in der Nervenkarte
   assert.equal(await seite.locator("#karte .engstellen-liste li").count(), 2);
   // Anderer Nerv ohne Engstelle: keine Marker, Karte weg
@@ -111,7 +111,16 @@ test("Lähmungsbild: ein Glasblatt ohne Überlappung auf 375 px, Zurück-Knopf �
 });
 
 test("Engstellen-Karte: Knopf ohne Scrollen erreichbar, Gesten-Hilfe nicht dahinter", { timeout: 90_000 }, async (t) => {
-  const { seite } = await oeffne(t);
+  // Erstbesuch-Hilfe schon gesehen: sie käme sonst nach 3 s von selbst (dann ist der Tipp, der sie ausblendet, ein echter)
+  const g = await oeffneApp(browser, server.url, {
+    breite: 393,
+    hoehe: 852,
+    vorher: (s) => s.addInitScript(() => localStorage.setItem("atlas.gesten.gesehen", "1")),
+    kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" },
+  });
+  t.after(() => g.kontext.close());
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
   await waehle(seite, "n-ulnaris-r");
   await seite.locator(".engstelle-marker").first().waitFor({ state: "attached", timeout: 30_000 });
   await seite.locator(".engstelle-marker").first().dispatchEvent("click");
@@ -121,4 +130,40 @@ test("Engstellen-Karte: Knopf ohne Scrollen erreichbar, Gesten-Hilfe nicht dahin
   assert.ok(z.y + z.height <= k.y + k.height, "Knopf im sichtbaren Teil");
   assert.equal(await seite.evaluate(() => window.__atlas.engstellen.offen()), true);
   assert.equal(await seite.locator("#gesten.da").count(), 0);
+});
+
+test("iPhone SE 375×667, N. ischiadicus (viele Chips): nichts überlappt, Chips ≥ 44 px, Knopf ohne Scrollen, Karte scrollt innen", { timeout: 90_000 }, async (t) => {
+  const g = await oeffneApp(browser, server.url, { breite: 375, hoehe: 667, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
+  t.after(() => g.kontext.close());
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await waehle(seite, "n-ischiadicus-r");
+  await seite.locator(".engstelle-marker").first().waitFor({ state: "attached", timeout: 30_000 });
+  await seite.locator(".engstelle-marker").first().dispatchEvent("click");
+  const karte = seite.locator(".engstelle-karte");
+  await karte.waitFor({ state: "visible" });
+  const k = await karte.boundingBox();
+  const z = await karte.locator(".zeigen").boundingBox();
+  assert.ok(z.y + z.height <= k.y + k.height, "Knopf ohne Scrollen sichtbar");
+  assert.ok(z.height >= 44);
+  // Kinder der Karte (Überschriften, Absätze, Knopf, Chip-Liste) liegen untereinander, ohne sich zu überdecken
+  const kinder = [];
+  for (const kind of await karte.locator(":scope > *").all()) kinder.push(await kind.boundingBox());
+  for (let i = 1; i < kinder.length; i++) assert.ok(kinder[i].y >= kinder[i - 1].y + kinder[i - 1].height - 1, `Kind ${i} überlappt das vorige`);
+  const chips = await karte.locator(".eng-chip").all();
+  assert.ok(chips.length > 20);
+  const kasten = [];
+  for (const chip of chips) {
+    const b = await chip.boundingBox();
+    assert.ok(b.height >= 43.5, `Chip ${b.height} px hoch`);
+    kasten.push(b);
+  }
+  for (let i = 0; i < kasten.length; i++)
+    for (let j = i + 1; j < kasten.length; j++) {
+      const a = kasten[i];
+      const b = kasten[j];
+      const ueberlappt = a.x < b.x + b.width - 1 && b.x < a.x + a.width - 1 && a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1;
+      assert.ok(!ueberlappt, `Chips ${i} und ${j} überlappen`);
+    }
+  assert.ok(await karte.evaluate((el) => el.scrollHeight > el.clientHeight), "Karte scrollt innen");
 });
