@@ -1,0 +1,33 @@
+{
+ "laden": {
+  "Fast 3G": {
+   "ersteSeite_ms": 2384,
+   "posterDa_ms": 197,
+   "bereitBisBedienbar_ms": 15237,
+   "suchantwort_ms": 318,
+   "uebertragen_KB": 4872,
+   "dateien": [
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js 117KB @6ms",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js 643KB @18ms",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js 1440KB @122ms",
+    "models/knochen.glb 2548KB @766ms"
+   ]
+  },
+  "4G": {
+   "ersteSeite_ms": 620,
+   "posterDa_ms": 197,
+   "bereitBisBedienbar_ms": 4458,
+   "suchantwort_ms": 331,
+   "uebertragen_KB": 4872,
+   "dateien": [
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js 117KB @5ms",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js 643KB @18ms",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js 1440KB @131ms",
+    "models/knochen.glb 2548KB @381ms"
+   ]
+  }
+ },
+ "bild": {},
+ "tippen": {},
+ "fps": {}
+}

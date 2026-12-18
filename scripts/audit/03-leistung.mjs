@@ -14,7 +14,7 @@ const wollen = (n) => !teil || teil === n;
 const ordner = await mkdtemp(join(tmpdir(), "audit-web-"));
 await baueWeb(pathToFileURL(join(ordner, "dist-web") + "/"));
 const server = await starteServer(join(ordner, "dist-web"), { praefix: "/lernatlas/" });
-const URL_ = server.url + "lernatlas/";
+const URL_ = server.url;
 const browser = await chromium.launch();
 const aus = { laden: {}, bild: {}, tippen: {}, fps: {} };
 const PROFILE = {
@@ -65,7 +65,7 @@ if (wollen("bild")) {
       const t = await seite.evaluate(() => { window.__stop = true; return window.__t.slice(5); });
       const s = [...t].sort((a, c) => a - c); const m = t.reduce((a, c) => a + c, 0) / t.length;
       const info = await seite.evaluate(() => { const v = window.__atlas.viewer; const i = v.renderer.info; return { drawCalls: i.render.calls, dreiecke: i.render.triangles, geometrien: i.memory.geometries, texturen: i.memory.textures, pixelRatio: v.renderer.getPixelRatio() }; });
-      const heap = await cdp.send("Performance.getMetrics").then((x) => Math.round(x.metrics.find((q) => q.name === "JSHeapUsedSize").value / 1048576));
+      await cdp.send("Performance.enable"); const heap = await cdp.send("Performance.getMetrics").then((x) => Math.round(x.metrics.find((q) => q.name === "JSHeapUsedSize").value / 1048576));
       aus.bild[`${name} CPU×${rate}`] = { bilder: t.length, fps_mittel: +(1000 / m).toFixed(1), mittel_ms: +m.toFixed(1), median_ms: +s[t.length >> 1].toFixed(1), p95_ms: +s[Math.floor(t.length * 0.95)].toFixed(1), max_ms: +s[t.length - 1].toFixed(1), ...info, jsHeap_MB: heap };
     }
     await kontext.close();

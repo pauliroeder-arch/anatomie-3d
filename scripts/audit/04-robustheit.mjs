@@ -105,6 +105,8 @@ for (const [name, skript] of [
   await g.seite.keyboard.press("Escape");
   const q = g.seite.locator("label.quiz-schalter"); for (let i = 0; i < 9; i++) await q.tap({ timeout: 1500, force: true }).catch(() => {});
   await g.seite.waitForTimeout(800);
+  aus.mehrfachQuizStand = await g.seite.evaluate(() => ({ an: document.querySelector("#quiz-an").checked, leiste: !document.querySelector("#quizleiste").hidden }));
+  await g.seite.evaluate(() => { const q = document.querySelector("#quiz-an"); if (q.checked) q.click(); }); await g.seite.waitForTimeout(600);
   // Suchvorschlag mehrfach hintereinander
   await g.seite.locator("#suche").fill("");
   for (const w of ["psoas", "gluteus", "femur", "ischiadicus", "tibia"]) { await g.seite.locator("#suche").fill(w); await g.seite.keyboard.press("Enter"); await g.seite.waitForTimeout(60); }
@@ -138,7 +140,7 @@ for (const [name, skript] of [
 }
 // 8) Web-Ausgabe /lernatlas/
 {
-  const g = await oeffneApp(b, webserver.url + "lernatlas/", { breite: 393, hoehe: 852, kontext: mobil });
+  const g = await oeffneApp(b, webserver.url, { breite: 393, hoehe: 852, kontext: mobil });
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true)).catch(() => {});
   await g.seite.waitForTimeout(1000);
   const web = { fremde: g.fremde, konsolenfehler: g.konsolenfehler, zustand: await zustand(g.seite) };
@@ -151,7 +153,7 @@ for (const [name, skript] of [
   await g.seite.locator("#quellen-knopf").tap(); await g.seite.waitForTimeout(500);
   web.infoText = await g.seite.evaluate(() => ({ lernstand: [...document.querySelectorAll("#quellen li")].find((l) => /Lernstand/.test(l.textContent))?.textContent.slice(0, 160), version: document.querySelector("#version")?.textContent }));
   await bild(g.seite, "robust-07-web-info");
-  const r404 = await g.seite.evaluate((u) => fetch(u + "gibts-nicht").then((r) => r.status), webserver.url + "lernatlas/");
+  const r404 = await g.seite.evaluate((u) => fetch(u + "gibts-nicht").then((r) => r.status), webserver.url);
   web.status404 = r404;
   aus.web = web; await g.kontext.close();
   // Ohne Slash / Wurzel

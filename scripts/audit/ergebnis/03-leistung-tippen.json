@@ -1,0 +1,92 @@
+{
+ "laden": {},
+ "bild": {},
+ "tippen": {
+  "Ebene Muskeln einschalten (Dock) bis Schalter an": 411,
+  "Suchfeld tippen bis Vorschlag": 95,
+  "Vorschlag antippen bis Karte sichtbar": 223,
+  "Heute-Chip bis Blatt offen": 148,
+  "Quiz-Schalter bis Leiste": 115,
+  "lange Aufgaben (ms, >50) während aller Schritte, CPU×4": [
+   144,
+   705,
+   67,
+   700,
+   499,
+   701,
+   90,
+   719,
+   56,
+   633
+  ],
+  "Raycast alle Ebenen an (viewer.strahl), CPU×4": {
+   "dauer_ms": 37.8,
+   "treffer": [
+    {
+     "id": "obliquus-externus-abdominis-r",
+     "punkt": [
+      -0.12248308411409534,
+      1.0661371464971026,
+      0.01408755198243239
+     ],
+     "abstand": 1.6552451393106258
+    },
+    {
+     "id": "obliquus-internus-abdominis-r",
+     "punkt": [
+      -0.12100496271002542,
+      1.0660653970804934,
+      0.010802837751165806
+     ],
+     "abstand": 1.658847824204568
+    },
+    {
+     "id": "costa-11-r",
+     "punkt": [
+      -0.11716794936236555,
+      1.0658791448088887,
+      0.002276141423032063
+     ],
+     "abstand": 1.6681999315398697
+    },
+    {
+     "id": "obliquus-internus-abdominis-r",
+     "punkt": [
+      -0.11063295813295868,
+      1.0655619301288464,
+      -0.012246061308982523
+     ],
+     "abstand": 1.684127929145074
+    },
+    {
+     "id": "obliquus-externus-abdominis-r",
+     "punkt": [
+      -0.11059463050785273,
+      1.0655600696695269,
+      -0.012331233809218078
+     ],
+     "abstand": 1.6842213466110614
+    },
+    {
+     "id": "obliquus-internus-abdominis-r",
+     "punkt": [
+      -0.10938421425668554,
+      1.0655013149152583,
+      -0.015021047700700674
+     ],
+     "abstand": 1.6871715429423337
+    },
+    {
+     "id": "latissimus-dorsi-r",
+     "punkt": [
+      -0.09535123756929281,
+      1.0648201409008387,
+      -0.04620544033935109
+     ],
+     "abstand": 1.7213746828126486
+    }
+   ]
+  }
+ },
+ "fps": {}
+}
