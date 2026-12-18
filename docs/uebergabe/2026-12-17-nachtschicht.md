@@ -15,7 +15,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **pausiert** (Limit; nach den Code-Merges auf neuem Stand anstupsen) |
 | P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
 | P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
-| P1b Antwortarten | (siehe list_sessions, Titel „P1b: Antwortarten …“) | claude/p1b-antwortarten | zeigen.js, chips/karteikarte, quiz*.js schlank | **läuft ab 07:46** |
+| P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips/karteikarte, quiz*.js schlank | **läuft ab 07:46** |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
