@@ -57,6 +57,9 @@ const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchsc
 const NERV_TIEFE = 0.02; // m: so weit darf ein Nerv hinter dem ersten Treffer liegen und trotzdem den Tipp gewinnen
 const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
+const MARK_EIS = 0x8fd0f5; // Quiz: Eis-Blau statt Karmin (Rot wirkt dort wie ein Fehler)
+let markFarbeObjekt = null; // eine Farbe für alle Netze: `setzeMarkStil` ändert sie für alle (three.js ist hier noch nicht geladen)
+const markFarbe = () => (markFarbeObjekt ??= new THREE.Color(KARMIN));
 const WARN = 0xff8a3d; // Lähmungsbild: ausfallende Muskeln leuchten in dieser Warnfarbe
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
@@ -779,6 +782,40 @@ class Viewer {
     }
     const rahmen = fliegen && struktur ? this.#rahmenVon(struktur) : null;
     if (rahmen) this.fliegeZu(rahmen);
+    this.zeichneBald();
+  }
+
+  /** Anteil (0–1) der geprüften Sichtlinien, auf denen eines dieser Netze zuerst getroffen wird: von acht waagerechten
+   *  Richtungen (man dreht um den Körper) auf zehn Punkte der Netze. Niedrig = liegt unter anderen Strukturen. Für den
+   *  Hinweis „Liegt in der Tiefe“ beim Zeigen im Quiz. Ohne sichtbares Netz: 1. */
+  sichtAnteil(ids) {
+    const ziele = ids.map((id) => this.objekte.get(id)).filter((netz) => netz?.visible);
+    if (!ziele.length) return 1;
+    const deckend = this.#sichtbareNetze({ geister: false });
+    const richtungen = Array.from({ length: 8 }, (_, i) => new THREE.Vector3(Math.cos((i * Math.PI) / 4), 0, Math.sin((i * Math.PI) / 4)));
+    const p = new THREE.Vector3();
+    let frei = 0;
+    let gesamt = 0;
+    for (const netz of ziele) {
+      const lage = netz.geometry.getAttribute("position");
+      const schritt = Math.max(1, Math.floor(lage.count / 10));
+      netz.updateWorldMatrix(true, false);
+      for (let i = 0; i < lage.count; i += schritt) {
+        p.fromBufferAttribute(lage, i).applyMatrix4(netz.matrixWorld);
+        for (const r of richtungen) {
+          this.#strahl.set(p.clone().addScaledVector(r, 3), r.clone().negate());
+          const erster = this.#strahl.intersectObjects(deckend, false)[0];
+          gesamt += 1;
+          if (erster && ziele.includes(erster.object)) frei += 1;
+        }
+      }
+    }
+    return gesamt ? frei / gesamt : 1;
+  }
+
+  /** Farbe der Markierung am Knochenpunkt: „karmin“ (Infokarte) oder „eis“ (Quiz, Vitrine-Stil). */
+  setzeMarkStil(stil) {
+    markFarbe().set(stil === "eis" ? MARK_EIS : KARMIN);
     this.zeichneBald();
   }
 
@@ -1570,7 +1607,7 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, versatz =
     uMarkPunkte: { value: Array.from({ length: MAX_ANKER }, () => new THREE.Vector3()) },
     uMarkAnzahl: { value: 0 },
     uMarkRadius: { value: 0.01 },
-    uMarkFarbe: { value: new THREE.Color(KARMIN) },
+    uMarkFarbe: { value: markFarbe() },
     uBlass: { value: 0 },
     uGlimm: { value: 0 },
     uWarn: { value: 0 },

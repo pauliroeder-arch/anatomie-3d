@@ -7,6 +7,7 @@ import { erstelleZeigen } from "./zeigen.js";
 import { schluessel } from "./pruefen.js";
 import { ART_NAME } from "./quiz.js";
 
+const TIEF_ANTEIL = 0.08; // so wenige Sichtlinien dürfen das Ziel treffen, damit es als „in der Tiefe“ gilt
 const SPEICHER_KEY = "lernatlas:antwortart";
 const GUELTIG = new Set(ARTEN.map((a) => a.id));
 
@@ -112,8 +113,8 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
         artWahl,
         name: nameIndex >= 0 ? kontext.nachId.get(fragenDaten.id)?.latein ?? "" : "",
         nameBekannt: (ergebnisse) => nameIndex < 0 || Boolean(ergebnisse[nameIndex]),
-        starteZeigen: (schritt, api) =>
-          zeigen.zeigeAuf({
+        starteZeigen: (schritt, api) => {
+          const steuer = zeigen.zeigeAuf({
             ziele: schritt.ziele,
             modus: schritt.modus,
             ebenen: schritt.ebenen,
@@ -121,7 +122,17 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             beiFehl: ({ name, hilfe }) => api.fehltipp(name, hilfe),
             beiAuswahl: ({ anzahl }) => api.auswahl(anzahl),
             beiFertig: (erg) => api.fertig(erg),
-          }),
+          });
+          // Liegt das Ziel aus keiner Richtung frei, steht ein ruhiger Hinweis darunter (nennt das Ziel nicht).
+          if (schritt.modus === "eine") {
+            setTimeout(() => {
+              if (!api.lebt()) return;
+              const ids = [...schritt.ziele].flatMap((k) => idsVon(k) ?? []);
+              if (atlas.viewer?.sichtAnteil && atlas.viewer.sichtAnteil(ids) < TIEF_ANTEIL) api.tiefenHinweis();
+            }, 60);
+          }
+          return steuer;
+        },
         beiSchritt: (i) => {
           if (schritte[i].typ === "zeigen") {
             if (gezeigt) {

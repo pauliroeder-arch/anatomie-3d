@@ -71,9 +71,12 @@ for (const [name, breite, hoehe] of GERAETE) {
   const falsch = await stelle(null);
   if (falsch) {
     await seite.touchscreen.tap(falsch.x, falsch.y);
+    await seite.waitForTimeout(400); // der Fehltipp wartet kurz auf einen möglichen Doppeltipp
     await bild(2, "zeigen-fehltipp");
-    await seite.touchscreen.tap(falsch.x, falsch.y);
-    await seite.touchscreen.tap(falsch.x, falsch.y);
+    for (let i = 0; i < 2; i++) {
+      await seite.touchscreen.tap(falsch.x, falsch.y);
+      await seite.waitForTimeout(400);
+    }
     await seite.waitForTimeout(100);
     await bild(3, "zeigen-ziel-zeigen-angeboten");
   }

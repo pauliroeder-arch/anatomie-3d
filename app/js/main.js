@@ -338,8 +338,14 @@ ui.verbindeWeg({
 atlas.weggenommen = () => atlas.viewer?.weggenommen() ?? [];
 
 /** Doppeltipp auf eine Struktur: wegnehmen und die Karte schließen, falls sie zu ihr gehört. Nicht im Quiz. */
+let quizDoppeltipp = null;
+/** Quiz „Zeigen“: ein Doppeltipp auf eine Struktur ruft `rueckruf(id)` (nimmt sie weg, ohne zu werten); null: nichts. */
+atlas.setzeDoppeltippZiel = (rueckruf) => {
+  quizDoppeltipp = rueckruf;
+};
 function nimmWeg(id) {
-  if (atlas.quiz?.an() || !atlas.viewer?.nimmWeg(id)) return false;
+  if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
+  if (!atlas.viewer?.nimmWeg(id)) return false;
   // Die Karte schließt, wenn sie zur Struktur gehört: sie selbst oder ein Knochenpunkt auf ihr.
   if (gewaehlt && (gewaehlt === id || atlas.struktur(gewaehlt)?.knochen?.includes(id))) atlas.waehle(null);
   return true;
@@ -472,6 +478,7 @@ atlas.quizZeige = (struktur) => {
   const knochenArt = struktur && ["knochen", "teil", "punkt"].includes(struktur.typ);
   const ids = knochenArt ? sichtbarVon(struktur).filter((id) => atlas.viewer?.objekte.has(id)) : [];
   if (!ids.length || !atlas.viewer?.isoliere(ids)) {
+    if (!fokusKugel) atlas.fokusRing(null);
     if (quizIsoliert) {
       quizIsoliert = false;
       atlas.viewer?.isoliere(fokusSichtbar ?? (isolierung.an ? isolierung.ids : null));
@@ -479,7 +486,10 @@ atlas.quizZeige = (struktur) => {
     return false;
   }
   quizIsoliert = true;
-  if (struktur.typ === "punkt" && struktur.anker?.length) atlas.viewer.zeigePunkt(struktur.anker);
+  if (struktur.typ === "punkt" && struktur.anker?.length) {
+    atlas.viewer.zeigePunkt(struktur.anker);
+    atlas.fokusRing(struktur); // Eis-Blau-Ring um den Punkt, bildschirmkonstant
+  }
   else {
     const rahmen = atlas.viewer.rahmenVonObjekten(ids);
     if (rahmen) atlas.viewer.fliegeZu(rahmen);
@@ -567,6 +577,7 @@ async function ladeInhalte() {
           touren.beende(); // das Quiz und eine Tour (sie nennt die Namen) schließen sich aus
           atlas.viewer?.holeAlleZurueck(); // im Quiz bleibt nichts weggenommen
         }
+        atlas.viewer?.setzeMarkStil(an ? "eis" : "karmin"); // im Quiz keine rote Markierung
         atlas.quiz.setzeAn(an);
         zeigeZurueck();
       },

@@ -13,20 +13,24 @@ const nachId = new Map(strukturen.map((s) => [s.id, s]));
 const idsVon = (key) => strukturen.filter((s) => `${s.typ}:${s.latein}` === key).map((s) => s.id);
 
 /** Atlas-Attrappe mit Tipp-Rückruf, Viewer-Markierung und Protokoll. */
-function umgebung() {
+function umgebung({ doppelMs = 0 } = {}) {
   const protokoll = { markierung: [], waehle: [], ebenen: [] };
   let tipp = "alt";
-  const uhr = { aufgaben: [], setze: (f, ms) => (uhr.aufgaben.push({ f, ms }), uhr.aufgaben.length), loesche: () => {} };
+  let doppel = null;
+  protokoll.weg = [];
+  protokoll.zurueck = [];
+  const uhr = { aufgaben: [], setze: (f, ms) => (uhr.aufgaben.push({ f, ms }), uhr.aufgaben.length), loesche: (t) => { if (t) uhr.aufgaben[t - 1].f = () => {}; } };
   const atlas = {
-    viewer: { zeigeMarkierung: (m) => protokoll.markierung.push(m), rahmenVonObjekten: () => ({ mitte: 0, radius: 1 }), fliegeZzu: () => {}, fliegeZu: () => protokoll.waehle.push("flug") },
+    viewer: { nimmWeg: (id) => (protokoll.weg.push(id), true), holeZurueck: (id) => protokoll.zurueck.push(id), zeigeMarkierung: (m) => protokoll.markierung.push(m), rahmenVonObjekten: () => ({ mitte: 0, radius: 1 }), fliegeZzu: () => {}, fliegeZu: () => protokoll.waehle.push("flug") },
     setzeTippZiel: (f) => (tipp = f),
+    setzeDoppeltippZiel: (f) => (doppel = f),
     tippZiel: () => tipp,
     ebenenAn: () => ({ muskeln: false }),
     zeigeEbene: (e) => protokoll.ebenen.push(e),
     waehle: (id, o) => protokoll.waehle.push([id, o]),
   };
-  const zeigen = erstelleZeigen({ atlas, nachId, idsVon, zeit: uhr, vibriere: (ms) => protokoll.vibration = ms });
-  return { zeigen, atlas, protokoll, uhr, tipp: () => tipp };
+  const zeigen = erstelleZeigen({ atlas, nachId, idsVon, doppelMs, zeit: uhr, vibriere: (ms) => protokoll.vibration = ms });
+  return { zeigen, atlas, protokoll, uhr, tipp: () => tipp, doppel: () => doppel };
 }
 
 test("bewerteTipp: Seite egal, Fehltipp nennt den Namen, Hintergrund zählt nicht", () => {
@@ -143,4 +147,41 @@ test("Eine neue Aufgabe ersetzt die laufende; ihre Rückrufe tun nichts mehr", (
   assert.deepEqual(alt, []);
   u.zeigen.abbrechen();
   assert.equal(u.tipp(), "alt"); // beim Ersetzen bleibt das ursprüngliche Tippziel erhalten
+});
+
+test("Doppeltipp: der Fehltipp wartet 300 ms; ein Doppeltipp nimmt die Struktur weg, ohne zu werten; am Ende kommt sie zurück", () => {
+  const u = umgebung({ doppelMs: 300 });
+  const fehl = [];
+  const fertig = [];
+  u.zeigen.zeigeAuf({ ziele: new Set(["muskel:M. supinator"]), beiFehl: (f) => fehl.push(f), beiFertig: (e) => fertig.push(e) });
+  u.tipp()("extensor-r"); // erster Tipp des Doppeltipps: wartet
+  assert.deepEqual(fehl, []);
+  assert.equal(u.uhr.aufgaben[0].ms, 300);
+  assert.equal(u.doppel()("extensor-r"), true); // der Viewer meldet den Doppeltipp
+  assert.deepEqual(u.protokoll.weg, ["extensor-r"]);
+  u.uhr.aufgaben[0].f(); // die Wartezeit läuft ab: nichts wird gewertet
+  assert.deepEqual(fehl, []);
+  // ein einzelner Tipp zählt nach Ablauf
+  u.tipp()("humerus-r");
+  u.uhr.aufgaben.at(-1).f();
+  assert.deepEqual(fehl.map((f) => [f.name, f.fehl]), [["Humerus (Oberarmknochen)", 1]]);
+  // ein weiterer Tipp wertet den wartenden sofort
+  u.tipp()("extensor-r");
+  u.tipp()("bizeps-r");
+  u.uhr.aufgaben.at(-1).f();
+  assert.deepEqual(fehl.map((f) => f.fehl), [1, 2, 3]);
+  u.tipp()("supinator-r");
+  assert.deepEqual(fertig.map((e) => [e.richtig, e.fehl, e.versuche]), [[true, 3, 4]]);
+  u.zeigen.abbrechen();
+  assert.deepEqual(u.protokoll.zurueck, ["extensor-r"]);
+  assert.equal(u.doppel(), null);
+});
+
+test("Treffer während eines wartenden Fehltipps: der Fehltipp zählt zuerst", () => {
+  const u = umgebung({ doppelMs: 300 });
+  const fertig = [];
+  u.zeigen.zeigeAuf({ ziele: new Set(["muskel:M. supinator"]), beiFertig: (e) => fertig.push(e) });
+  u.tipp()("humerus-r");
+  u.tipp()("supinator-r");
+  assert.deepEqual(fertig.map((e) => [e.richtig, e.fehl]), [[true, 1]]);
 });

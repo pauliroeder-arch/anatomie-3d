@@ -178,15 +178,18 @@ for (const geraet of Object.keys(GERAETE)) {
     const falsch = await stelleAuf(seite, null, { nicht: struktur.id });
     assert.ok(falsch, "keine andere Struktur im Bild");
     await tippe(seite, falsch);
+    await seite.clock.fastForward(350); // der Fehltipp wartet kurz auf einen möglichen Doppeltipp
     await meldung(seite).filter({ hasText: /^Das war: / }).waitFor();
     const fehlName = nachId.get(falsch.treffer).latein;
     assert.ok((await meldung(seite).textContent()).includes(fehlName), `${await meldung(seite).textContent()} ≠ ${fehlName}`);
     await seite.clock.fastForward(1600); // das Schild ist nach 1,5 s weg
-    assert.equal(await meldung(seite).textContent(), "Tippe im Modell darauf.");
+    assert.match(await meldung(seite).textContent(), /^(Tippe im Modell darauf\.|Liegt in der Tiefe)/); // Schild weg, Anweisung wieder da
     // „Ziel zeigen“ erst nach drei Fehltipps
     assert.equal(await blatt(seite).getByRole("button", { name: "Ziel zeigen" }).isVisible(), false);
     await tippe(seite, falsch);
+    await seite.clock.fastForward(350);
     await tippe(seite, falsch);
+    await seite.clock.fastForward(350);
     await blatt(seite).getByRole("button", { name: "Ziel zeigen" }).waitFor();
     // Treffer auf dem Ziel (Seite egal)
     const ziel = await stelleAuf(seite, struktur.id);
@@ -223,7 +226,7 @@ test("Zeigen: Zeigen-Fehler zählen nicht, wenn der Hintergrund getippt wird", {
   const { seite } = g;
   await starteRunde(seite);
   await tippe(seite, { x: 8, y: 160 }); // leerer Hintergrund neben dem Körper
-  assert.match(await meldung(seite).textContent(), /^Tippe im Modell darauf\.$/);
+  assert.match(await meldung(seite).textContent(), /^(Tippe im Modell darauf\.|Liegt in der Tiefe)/);
   sauber(g);
 });
 
@@ -532,5 +535,131 @@ test("Zeigen-Frage wird nicht isoliert (es verriete die Antwort); danach ist der
   assert.deepEqual((await sichtbareNetze(seite)).sort(), [...vorher].sort());
   await seite.locator("#quiz-ende").click();
   assert.deepEqual((await sichtbareNetze(seite)).sort(), [...vorher].sort());
+  sauber(g);
+});
+
+// ---- Nachbesserungen: kurze Chip-Kerne, Eis-Blau-Marker, Quizleiste, tiefe Muskeln ----
+test("Chips: Beinmuskel mit kurzen Kernen (≤ 52 Zeichen); Kopfmuskel mit Fließtext wird Karteikarten-Schritt", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { saat: 2 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
+  for (const feld of ["U", "A", "I", "Funktion"]) {
+    await blatt(seite).locator(`.quiz-schritt[data-feld=${feld}]`).click();
+    const texte = await blatt(seite).locator(".antwort-chip .chip-text").allTextContents();
+    assert.equal(texte.length, 4, feld);
+    for (const text of texte) assert.ok(text.length <= 52 && !/^(Der|Die|Das)\s/.test(text), `${feld}: ${text}`);
+  }
+  // Masseter: Ursprung ist Fließtext → aufdecken und selbst bewerten, keine abgeschnittene Prosa
+  await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("masseter-r"));
+  await blatt(seite).locator(".quiz-schritt[data-feld=U]").click();
+  assert.equal(await blatt(seite).locator(".antwort-chip").count(), 0);
+  await blatt(seite).getByRole("button", { name: "Aufdecken" }).click();
+  assert.match(await meldung(seite).textContent(), /^Lösung: Der oberflächliche Anteil/);
+  await blatt(seite).getByRole("button", { name: "✓ Gewusst" }).click();
+  assert.match(await meldung(seite).textContent(), /^✓ Richtig/);
+  sauber(g);
+});
+
+test("Chips: nach der Antwort steht die ganze Kartenzeile in der Rückmeldung", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { saat: 2 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
+  await blatt(seite).locator(".quiz-schritt[data-feld=Funktion]").click();
+  await blatt(seite).locator(".antwort-chip").first().click();
+  assert.match(await meldung(seite).textContent(), /Ganze Karte: Hüfte: Flexion \(stärkster Hüftbeuger\)/);
+  sauber(g);
+});
+
+test("Quiz: Marker am Knochenpunkt ist Eis-Blau mit Ring, nicht rot", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch");
+  const { seite } = g;
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("tuberositas-tibiae"));
+  await blatt(seite).locator(".antwort-chip").first().waitFor();
+  const farbe = await seite.evaluate((anker) => {
+    const v = window.__atlas.viewer;
+    v.zeichne();
+    const p = v.bildschirmPosition(anker);
+    const gl = v.renderer.getContext();
+    const r = v.renderer.domElement.getBoundingClientRect();
+    const px = new Uint8Array(4);
+    gl.readPixels(Math.floor(((p.x - r.left) / r.width) * gl.drawingBufferWidth), Math.floor(gl.drawingBufferHeight - ((p.y - r.top) / r.height) * gl.drawingBufferHeight), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    return { rgb: [...px].slice(0, 3), ring: !document.getElementById("fokus-ring").hidden };
+  }, nachId.get("tuberositas-tibiae").anker[0]);
+  assert.ok(farbe.rgb[2] > farbe.rgb[0], `nicht blau: ${farbe.rgb}`);
+  assert.equal(farbe.ring, true, "Ring fehlt");
+  // außerhalb des Quiz wieder Karmin (Infokarte)
+  await seite.locator("#quiz-an").uncheck();
+  await seite.evaluate(() => window.__atlas.waehle("tuberositas-tibiae"));
+  const rot = await seite.evaluate((anker) => {
+    const v = window.__atlas.viewer;
+    v.zeichne();
+    const p = v.bildschirmPosition(anker);
+    const gl = v.renderer.getContext();
+    const r = v.renderer.domElement.getBoundingClientRect();
+    const px = new Uint8Array(4);
+    gl.readPixels(Math.floor(((p.x - r.left) / r.width) * gl.drawingBufferWidth), Math.floor(gl.drawingBufferHeight - ((p.y - r.top) / r.height) * gl.drawingBufferHeight), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    return [...px].slice(0, 3);
+  }, nachId.get("tuberositas-tibiae").anker[0]);
+  assert.ok(rot[0] > rot[2] + 40, `Infokarte nicht karmin: ${rot}`);
+  sauber(g);
+});
+
+for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer", "iPad Pro 11 hoch"]) {
+  test(`Quizleiste im freien Üben: keine Überlappung, nichts abgeschnitten (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, geraet);
+    const { seite } = g;
+    await seite.locator("#quiz-an").check();
+    const k = await seite.evaluate(() => {
+      const kasten = (id) => document.getElementById(id).getBoundingClientRect().toJSON();
+      const text = document.querySelector(".quiz-anweisung");
+      return { stand: kasten("quiz-stand"), fokus: kasten("quiz-fokus"), start: kasten("quiz-start"), leiste: kasten("quizleiste"), abgeschnitten: text.scrollWidth > text.clientWidth + 1 };
+    });
+    const schneidet = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    assert.equal(schneidet(k.stand, k.fokus) || schneidet(k.stand, k.start) || schneidet(k.fokus, k.start), false, JSON.stringify(k));
+    assert.equal(k.abgeschnitten, false);
+    assert.ok(k.start.right <= k.leiste.right && k.fokus.left >= k.leiste.left);
+    sauber(g);
+  });
+}
+
+test("Tiefer Muskel: Hinweis in der Tiefe; Doppeltipp nimmt den davor liegenden weg, ohne zu werten; danach kommt er zurück", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch");
+  const { seite } = g;
+  await seite.evaluate(async () => {
+    await window.__atlas.zeigeEbene("muskeln", true);
+    await window.__atlas.zeigeEbene("knochen", false);
+  });
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("zeigen"));
+  await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["muskel:M. vastus intermedius"] }));
+  await blatt(seite).locator("h2").filter({ hasText: /vastus intermedius/ }).waitFor();
+  await meldung(seite).filter({ hasText: /^Liegt in der Tiefe/ }).waitFor({ timeout: 10_000 });
+  assert.equal(await meldung(seite).textContent(), "Liegt in der Tiefe – Doppeltipp nimmt darüberliegende Muskeln weg.");
+  // Doppeltipp auf einen Muskel davor
+  const davor = await stelleAuf(seite, null, { nicht: "vastus-intermedius-r" });
+  assert.ok(davor);
+  await tippe(seite, davor);
+  await tippe(seite, davor);
+  await seite.waitForFunction((id) => window.__atlas.viewer.istWeg(id), davor.treffer);
+  await seite.waitForTimeout(500); // länger als die Wartezeit des Fehltipps
+  assert.match(await meldung(seite).textContent(), /^Liegt in der Tiefe/); // kein „Das war: …“, die Anweisung bleibt
+  // Ziel treffen (Kamera rückt für den Test auf das Ziel, andere Muskeln aus dem Weg)
+  const ziel = await stelleAuf(seite, "vastus-intermedius-r");
+  assert.ok(ziel);
+  await tippe(seite, ziel);
+  await meldung(seite).filter({ hasText: /^✓ Richtig/ }).waitFor();
+  assert.match(await meldung(seite).textContent(), /^✓ Richtig$/); // ohne Fehltipp: der Doppeltipp zählte nicht
+  // Zeigen beendet (Weiter/Chips folgen): der weggenommene Muskel ist zurück
+  await seite.locator("#karte .quiz-schritt[aria-current]:not([data-feld=name])").waitFor();
+  assert.equal(await seite.evaluate((id) => window.__atlas.viewer.istWeg(id), davor.treffer), false);
   sauber(g);
 });

@@ -14,6 +14,7 @@ import { schluessel } from "./pruefen.js";
 
 export const MAX_FEHL = 3; // nach so vielen Fehltipps erscheint „Ziel zeigen“
 export const SCHILD_MS = 1500; // so lange steht der Name der falsch getroffenen Struktur
+export const DOPPEL_MS = 300; // so lange wartet ein Fehltipp: kommt ein Doppeltipp, nimmt er die Struktur weg, statt zu werten (wie im Viewer)
 
 /** Name einer Struktur für das Schild („Das war: …“). */
 export const anzeigeName = (struktur) => (struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein);
@@ -39,7 +40,7 @@ export function bewerteAlle(gewaehlt, ziele, mindestens = ziele.size) {
 
 /** `atlas` wie in main.js (viewer, setzeTippZiel, tippZiel, ebenenAn, zeigeEbene, regionErlaubt, waehle), `nachId` ID →
  *  Struktur, `idsVon` Schlüssel → IDs (links und rechts). `zeit` ersetzt die Uhr in Tests. */
-export function erstelleZeigen({ atlas, nachId, idsVon = () => [], zeit = { setze: (f, ms) => setTimeout(f, ms), loesche: (t) => clearTimeout(t) }, vibriere = (ms) => globalThis.navigator?.vibrate?.(ms) }) {
+export function erstelleZeigen({ atlas, nachId, idsVon = () => [], doppelMs = DOPPEL_MS, zeit = { setze: (f, ms) => setTimeout(f, ms), loesche: (t) => clearTimeout(t) }, vibriere = (ms) => globalThis.navigator?.vibrate?.(ms) }) {
   let lauf = null; // Zustand der laufenden Aufgabe
   let nr = 0;
 
@@ -52,8 +53,11 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], zeit = { setz
     lauf = null;
     nr += 1;
     zeit.loesche(l.schildTimer);
+    zeit.loesche(l.wartet?.timer);
     setzeMarkierung();
     atlas.setzeTippZiel(l.vorher ?? null);
+    atlas.setzeDoppeltippZiel?.(null);
+    for (const id of l.weg) viewer()?.holeZurueck?.(id); // was per Doppeltipp weggenommen war, kommt zurück
   }
 
   /** Aufgabe starten (eine läuft höchstens): siehe Kopf der Datei. Gibt das Steuerobjekt zurück. */
@@ -74,18 +78,34 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], zeit = { setz
       vorher,
       schildTimer: null,
       fertig: false,
+      wartet: null, // ein Fehltipp, der auf einen möglichen Doppeltipp wartet
+      weg: [], // per Doppeltipp weggenommene IDs
     };
     const l = lauf;
     atlas.setzeTippZiel((id) => tippe(id));
+    // Doppeltipp (nur „eine“): die getippte Struktur wird weggenommen, der wartende Fehltipp zählt nicht. So kommt man
+    // an tiefer liegende Muskeln.
+    if (modus === "eine") {
+      atlas.setzeDoppeltippZiel?.((id) => {
+        if (nr !== mein || l.fertig || !viewer()?.nimmWeg?.(id)) return false;
+        zeit.loesche(l.wartet?.timer);
+        l.wartet = null;
+        l.versuche -= 1; // der Doppeltipp war kein Versuch
+        l.weg.push(id);
+        return true;
+      });
+    }
     for (const ebene of ebenen) if (!atlas.ebenenAn?.()[ebene]) atlas.zeigeEbene?.(ebene, true);
 
     function beende(ergebnis) {
       if (nr !== mein || l.fertig) return;
       l.fertig = true;
+      zeit.loesche(l.wartet?.timer);
+      l.wartet = null;
       beiFertig?.({ versuche: l.versuche, fehl: l.fehl, ...ergebnis });
     }
 
-    function tippeSchluesselUndId(key, id) {
+    function tippeSchluesselUndId(key, id, nachListe = false) {
       if (nr !== mein || l.fertig) return { art: "leer" };
       const struktur = nachId.get(id);
       const art = l.ziele.has(key) ? "treffer" : "fehl";
@@ -96,6 +116,13 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], zeit = { setz
         beiAuswahl?.({ anzahl: l.gewaehlt.size, schluessel: [...l.gewaehlt.keys()], gewaehlt: l.gewaehlt.has(key), key, name: struktur ? anzeigeName(struktur) : key });
         return { art: "markiert", key };
       }
+      // Ein Fehltipp wartet kurz auf einen möglichen Doppeltipp; ein weiterer Tipp wertet den wartenden sofort.
+      if (l.wartet) {
+        zeit.loesche(l.wartet.timer);
+        const alt = l.wartet;
+        l.wartet = null;
+        fehltipp(alt.key, alt.id, nachId.get(alt.id));
+      }
       l.versuche += 1;
       if (art === "treffer") {
         setzeMarkierung([id]);
@@ -104,6 +131,15 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], zeit = { setz
         beende({ richtig: true, hilfe: false });
         return { art, key, id };
       }
+      if (doppelMs > 0 && !nachListe) {
+        l.wartet = { key, id, timer: zeit.setze(() => { l.wartet = null; fehltipp(key, id, nachId.get(id)); }, doppelMs) };
+        return { art: "wartet", key, id };
+      }
+      return fehltipp(key, id, struktur);
+    }
+
+    function fehltipp(key, id, struktur) {
+      if (nr !== mein || l.fertig) return { art: "leer" };
       l.fehl += 1;
       zeit.loesche(l.schildTimer);
       setzeMarkierung([], [id]);
@@ -112,7 +148,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], zeit = { setz
       l.schildTimer = zeit.setze(() => {
         if (nr === mein && !l.fertig) setzeMarkierung();
       }, SCHILD_MS);
-      return { art, key, id, name };
+      return { art: "fehl", key, id, name };
     }
 
     /** Tipp auf eine ID (Modell oder Marker). Hintergrund und Unbekanntes zählen nicht. */
@@ -125,7 +161,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], zeit = { setz
     /** Wahl über „Aus Liste wählen“: wie ein Tipp auf die Struktur mit diesem Schlüssel. */
     function tippeSchluessel(key) {
       const id = (idsVon(key) ?? [])[0];
-      return tippeSchluesselUndId(key, id);
+      return tippeSchluesselUndId(key, id, true);
     }
 
     /** Modus „alle“: gewählte Strukturen werten. */

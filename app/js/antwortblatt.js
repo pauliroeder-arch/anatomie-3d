@@ -10,6 +10,7 @@ import { SCHILD_MS } from "./zeigen.js";
 
 export const WEITER_MS = 450; // nach einer richtigen Antwort geht es von selbst weiter
 const LANGER_DRUCK_MS = 450; // so lange liegt der Finger auf einem Chip, bis sein voller Text erscheint
+const TIEFEN_HINWEIS = "Liegt in der Tiefe – Doppeltipp nimmt darüberliegende Muskeln weg.";
 const ALLE_HINWEIS = "Tippe im Modell auf die Muskeln, dann „Fertig“.";
 
 function baue(dokument) {
@@ -290,10 +291,19 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     const liste = neu("div", "antwort-liste");
     liste.hidden = true;
     koerper.append(knoepfe, liste);
-    setzeMeldung(alle ? ALLE_HINWEIS : "Tippe im Modell darauf.");
+    let standardText = alle ? ALLE_HINWEIS : "Tippe im Modell darauf."; // Anweisung unter der Überschrift
+    setzeMeldung(standardText);
     let schildTimer = null;
 
     const api = {
+      lebt: () => aktiv === i && !ergebnisse[i] && !beendet,
+      /** Ruhiger Hinweis, ohne das Ziel zu nennen: es liegt unter anderen Strukturen. Er ersetzt die Anweisung „Tippe im
+       *  Modell darauf.“ (die Überschrift sagt es schon) und spart so eine Zeile. */
+      tiefenHinweis() {
+        const war = standardText;
+        standardText = TIEFEN_HINWEIS;
+        if (meldung.textContent === war) setzeMeldung(standardText);
+      },
       fehltipp(name, hilfe) {
         const text = `Das war: ${name}`;
         setzeMeldung(text, "nein");
@@ -301,7 +311,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
         // Das Schild steht 1,5 s, danach wieder die Aufgabe (der Screenreader hat es da schon gesagt)
         clearTimeout(schildTimer);
         schildTimer = setTimeout(() => {
-          if (meldung.textContent === text) setzeMeldung(alle ? ALLE_HINWEIS : "Tippe im Modell darauf.");
+          if (meldung.textContent === text) setzeMeldung(standardText);
         }, SCHILD_MS);
       },
       auswahl(anzahl) {
