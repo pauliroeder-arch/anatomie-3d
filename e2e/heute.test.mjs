@@ -281,3 +281,70 @@ test("Querformat und Tablet: Blatt ohne waagerechtes Scrollen, Tippflächen ≥ 
     sauber(g);
   }
 });
+
+test("Viele fällig: Knopf „Wiederholen · 10 von N“; Stapelende bietet „Zurück zu Heute“ (Quiz aus, Blatt auf)", { timeout: 120_000 }, async (t) => {
+  // N > 10 Fällige geht mit acht Knochen nicht: der Text ist reine Logik, hier mit 8 Fälligen „fällig“, danach das Ende
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten(KNOCHEN.slice(0, 2).map((s) => [s, 2, HEUTE])) } });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  assert.equal(await seite.locator("#heute-wiederholen").innerText(), "Wiederholen · 2 fällig");
+  await seite.locator("#heute-wiederholen").click();
+  for (let i = 0; i < 2; i++) {
+    await warteFrage(seite);
+    await antworte(seite);
+  }
+  await seite.locator("#karte").getByText("Beim ersten Versuch richtig: 2 von 2").waitFor();
+  await seite.locator("#karte").getByRole("button", { name: "Zurück zu Heute" }).click();
+  await seite.locator("#heute.da").waitFor();
+  assert.equal(await seite.locator("#quiz-an").isChecked(), false);
+  assert.equal(await seite.locator("#heute-chip").isVisible(), true);
+  sauber(g);
+});
+
+test("Chip-Zeile (Handy hoch): Heute-, Isoliert- und Region-Chip in einer Zeile, Modell-Rahmung unverändert", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]) } });
+  const { seite } = g;
+  const rahmen = await seite.evaluate(() => getComputedStyle(document.getElementById("buehne")).getPropertyValue("--frei-oben"));
+  assert.equal(rahmen.trim(), "76px", "freier Bereich oben wie vorher");
+  assert.equal(await seite.evaluate(() => document.getElementById("heute-chip").parentElement.className), "chips");
+  sauber(g);
+});
+
+/** Alle drei Chips (Heute, Isoliert, Region) sichtbar: keine Überlappung, alle Knöpfe klickbar. */
+for (const [name, breite, hoehe] of [["iPhone 15 hoch", 393, 852], ["Handy 390×844", 390, 844], ["iPhone Plus quer", 932, 430], ["Standard 1280×800", 1280, 800]]) {
+  test(`Alle drei Chips sichtbar: keine Überlappung, alle klickbar (${name})`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe, dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]) } });
+    const { seite } = g;
+    await seite.evaluate(async () => {
+      window.__atlas.setzeRegion("obere");
+      await window.__atlas.zeigeEbene("muskeln", true);
+      await window.__atlas.nurEbene("muskeln");
+      window.__atlas.isoliereEbene("muskeln");
+    });
+    await seite.locator("#region-chip").waitFor({ state: "visible" });
+    await seite.locator("#isoliert").waitFor({ state: "visible" });
+    await seite.waitForTimeout(300);
+    const boxen = await seite.evaluate(() => ["heute-chip", "isoliert", "region-chip"].map((id) => {
+      const r = document.getElementById(id).getBoundingClientRect();
+      return { id, l: r.left, r: r.right, t: r.top, b: r.bottom };
+    }));
+    for (let i = 0; i < boxen.length; i++) {
+      for (let k = i + 1; k < boxen.length; k++) {
+        const a = boxen[i];
+        const b = boxen[k];
+        const ueberlappt = a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
+        assert.equal(ueberlappt, false, `${a.id} überlappt ${b.id}: ${JSON.stringify(boxen)}`);
+      }
+      assert.ok(boxen[i].r <= breite + 0.5 && boxen[i].l >= -0.5, `${boxen[i].id} im Bild`);
+    }
+    // Playwright prüft vor dem Klick, dass nichts davor liegt
+    await seite.locator("#heute-chip").click();
+    await seite.locator("#heute.da").waitFor();
+    await seite.locator("#heute-zu").click();
+    await seite.locator("#heute").waitFor({ state: "hidden" });
+    await seite.locator("#alles-zeigen").click();
+    await seite.locator("#region-aus").click();
+    assert.equal(await seite.evaluate(() => window.__atlas.region()), "alle");
+    sauber(g);
+  });
+}

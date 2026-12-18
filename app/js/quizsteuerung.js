@@ -31,6 +31,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   let startet = false; // Start wartet auf den Fortschritt
   // Runde nur für diese Schlüssel (Kapitel oder „fällig“, von der Lernzentrale „Heute“); null = alle offenen der eingeschalteten Ebenen.
   let runden = null;
+  // Von der Lernzentrale „Heute“: Beschriftung des Knopfs am Ende und Rückruf, wenn die Runde endet (Stapelende oder Abbrechen).
+  let rundenEnde = null;
   let stapel = null;
   // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
   let lauf = 0;
@@ -188,6 +190,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   function raeume() {
     lauf += 1;
     runden = null;
+    rundenEnde = null;
     if (fokus) {
       fokus = null;
       atlas.fokusAus?.();
@@ -214,6 +217,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
         gesamt: keys.length,
         allesGeschafft: alles,
         fokus: fokus?.titel ?? "",
+        beendenText: rundenEnde?.text ?? "",
       },
       {
         beiNaechste: () => starteRunde({ behalte: true }),
@@ -367,10 +371,12 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   /** Runde beenden: zurück ins freie Üben; Geschafftes bleibt. */
   function beendeRunde() {
     if (!runde) return;
+    const danach = rundenEnde?.beiEnde;
     runden = null;
     raeume();
     if (an) atlas.setzeTippZiel((id) => tipp(id));
     zeigeStand();
+    danach?.();
   }
 
   /** Alles Geschaffte vergessen (alle abfragbaren Strukturen aller Ebenen). Eine laufende Runde endet. Gibt die
@@ -418,6 +424,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     tipp,
     aktuelleId: () => aktuell,
     starteRunde,
+    /** Für „Heute“: Knopftext am Stapelende und Rückruf nach dem Ende der Runde ({ text, beiEnde }). */
+    setzeRundenEnde: (ende) => (rundenEnde = ende),
     starteFokus,
     fokusTreffer,
     fokusDaten,

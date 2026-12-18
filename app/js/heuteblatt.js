@@ -89,7 +89,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     r.removeAttribute("role");
     r.setAttribute("aria-hidden", "true");
     r.removeAttribute("aria-label");
-    const kinder = [r, bau("span", "heute-chip-text", text)];
+    const kurz = d.faellig.length ? String(d.faellig.length) : d.hatDaten ? "0" : "Heute";
+    const kinder = [r, bau("span", "heute-chip-text", text), bau("span", "heute-chip-kurz", kurz)];
     if (d.serie.tage > 0) {
       const sp = bau("span", "heute-chip-serie");
       sp.append(flamme(), dokument.createTextNode(d.serie.tage === 1 ? "1 Tag" : `${d.serie.tage} Tage`));
@@ -176,7 +177,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     // Wiederholen
     const faellig = bau("div", "heute-faellig");
     if (d.faellig.length) {
-      const b = bau("button", "heute-haupt", `Wiederholen · ${d.faellig.length} fällig`);
+      const n = d.faellig.length;
+      const b = bau("button", "heute-haupt", n > 10 ? `Wiederholen · 10 von ${n}` : `Wiederholen · ${n} fällig`);
       b.type = "button";
       b.id = "heute-wiederholen";
       b.dataset.fokus = "wiederholen";
@@ -240,6 +242,17 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       schalter.dispatchEvent(new Event("change", { bubbles: true }));
     }
     if (zuletztId) fortschritt.merkeZuletzt("quiz", zuletztId);
+    // Nach dem Ende (Stapelende oder Abbrechen) zurück zu Heute: Quiz aus, Blatt auf
+    atlas.quiz.setzeRundenEnde?.({
+      text: "Zurück zu Heute",
+      beiEnde: () => {
+        if (el("quiz-an").checked) {
+          el("quiz-an").checked = false;
+          el("quiz-an").dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        oeffne();
+      },
+    });
     await atlas.quiz.starteRunde(optionen);
   }
   const startFaellig = () => startRunde({ schluessel: faelligVon(alleSchluessel, kontext.karte, tagVon(fortschritt.jetzt())) }, "faellig");
@@ -363,6 +376,41 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       return starteQuiz(optionen);
     };
   }
+  // Chip-Zeile (Handy hoch/iPad): der Heute-Chip steht (als letzter) mit Isoliert- und Region-Chip in einer gemeinsamen Flex-Zeile (.chips,
+  // Umbruch statt Überlappung; Isoliert und Region bleiben nebeneinander); passt es nicht, wird er kompakt (Ring + Zahl), dann bricht die Zeile um. Auf Desktop und im
+  // Querformat bleibt er unter der Suche im Kopf. Die Chips Zurück und Ausgeblendet (fest positioniert) rücken per --chips-versatz.
+  const chips = dokument.querySelector(".chips");
+  const kopfOrt = chip.parentElement;
+  const phoneHoch = fenster.matchMedia?.("(max-width: 899.98px) and (min-height: 501px)");
+  const sichtbar = (c) => c && !c.hidden && c.offsetParent !== null;
+  function ordneChips() {
+    const imChips = Boolean(phoneHoch?.matches && chips);
+    if (imChips && chip.parentElement !== chips) chips.append(chip);
+    else if (!imChips && chip.parentElement !== kopfOrt) kopfOrt.append(chip);
+    chip.classList.remove("kompakt");
+    let zeilen = 1;
+    const andere = ["isoliert", "region-chip"].some((id) => sichtbar(el(id)));
+    if (imChips && sichtbar(chip)) {
+      const umbricht = () => {
+        const alle = [...chips.children].filter(sichtbar);
+        return alle.some((c) => c.offsetTop > alle[0].offsetTop + 4);
+      };
+      if (umbricht()) {
+        chip.classList.add("kompakt");
+        if (umbricht()) zeilen = 2;
+      }
+    }
+    const versatz = imChips && sichtbar(chip) && (zeilen === 2 || !andere) ? 52 : 0;
+    dokument.body.style.setProperty("--chips-versatz", `${versatz}px`);
+    dokument.body.style.setProperty("--chips-zeile2", zeilen === 2 ? "52px" : "0px");
+  }
+  if (typeof fenster.ResizeObserver === "function") {
+    const beobachter = new fenster.ResizeObserver(ordneChips);
+    [chip, ...["isoliert", "region-chip", "zurueck-chip", "weg-chip"].map(el)].forEach((c) => c && beobachter.observe(c));
+  }
+  new fenster.MutationObserver(ordneChips).observe(dokument.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
+  fenster.addEventListener("resize", ordneChips);
+  phoneHoch?.addEventListener?.("change", ordneChips);
   fortschritt.beiAenderung(() => {
     try {
       const d = lies();
@@ -373,6 +421,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   });
   dokument.addEventListener("visibilitychange", () => dokument.visibilityState === "visible" && zeichne());
   fortschritt.bereit.then(() => zeichne());
+  ordneChips();
   zeichne(); // sofort mit dem, was lokal da ist; nach `bereit` noch einmal mit dem gespeicherten Stand
 
   return { oeffne, schliesse, offen: () => offen, zeichne };

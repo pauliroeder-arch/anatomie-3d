@@ -211,7 +211,7 @@ def test_budget():
     assert MODELL.stat().st_size <= 8_000_000
     gltf = _gltf_json(MODELL)
     dreiecke = sum(gltf["accessors"][p["indices"]]["count"] // 3 for m in gltf["meshes"] for p in m["primitives"])
-    assert dreiecke <= 800_000  # Stufe 6a: mit Arm, Hand, Wirbelsäule und Brustkorb
+    assert dreiecke <= 860_000  # Stufe 6a: Arm, Hand, Wirbelsäule, Brustkorb (800 000); P5: Schädel und Zungenbein (+ rund 30 000)
     bericht = WURZEL / "build" / "knochen_bericht.json"
     if bericht.exists():  # nach einem Bau (build/ ist nicht eingecheckt): Modell und Bericht passen zusammen.
         # gltfpack vereinfacht leicht (-si 0.94), damit beide Beine ins Budget passen.

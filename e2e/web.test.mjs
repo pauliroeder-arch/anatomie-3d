@@ -87,9 +87,14 @@ test("Quiz läuft, der Lernstand bleibt nach dem Neuladen (localStorage)", { tim
   const id = await seite.evaluate(() => window.__atlas.quiz.aktuelleId());
   const latein = await seite.evaluate((id) => window.__atlas.struktur(id).latein, id);
   await seite.locator("#quiz-feld-name").fill(latein);
-  await seite.keyboard.press("Enter");
+  // Je nach Frage sind es mehrere Felder (Enter springt dann weiter): auflösen, übrige Felder selbst als richtig werten.
+  await seite.getByRole("button", { name: "Auflösen" }).click();
   await seite.locator("#karte .quiz-ergebnis").first().waitFor();
   assert.equal(await seite.locator('#karte .quiz-ergebnis[data-feld="name"]').getAttribute("data-richtig"), "ja");
+  for (const ergebnis of await seite.locator("#karte .quiz-ergebnis").all()) {
+    if ((await ergebnis.getAttribute("data-richtig")) === "ja") continue;
+    await ergebnis.getByRole("button", { name: /richtig/ }).first().click();
+  }
   await seite.getByRole("button", { name: "Weiter" }).click();
   const gespeichert = await seite.evaluate(() => localStorage.getItem("atlas.lernstand.v1"));
   assert.equal(JSON.parse(gespeichert ?? "{}").geschafft?.length, 1, `Lernstand lokal nicht gespeichert: ${gespeichert}`);

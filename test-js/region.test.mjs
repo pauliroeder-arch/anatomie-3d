@@ -33,7 +33,7 @@ test("Filter: alle zeigt alles, eine Gruppe nur sich und Unklares", () => {
   const nurObere = ausgeblendeteIds(strukturen, "obere");
   const byId = new Map(strukturen.map((s) => [s.id, s]));
   assert.ok(nurObere.length > 0 && nurObere.length < strukturen.length);
-  assert.ok(nurObere.every((id) => ["untere", "rumpf"].includes(gruppeVon(byId.get(id)))));
+  assert.ok(nurObere.every((id) => ["untere", "rumpf", "kopf"].includes(gruppeVon(byId.get(id)))));
 });
 
 test("Alle echten Regionen der Daten sind abgebildet, bis auf wenige unklare", () => {
