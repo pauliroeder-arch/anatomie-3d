@@ -7,7 +7,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 |---|---|---|---|---|
 | Fokus-Modus | session_01N3Bf6MpTsbF46Z4zoQkTBZ | claude/modus-fokus | quiz*.js, karte.js (Knopf) | läuft |
 | Recherche Bewegungen | session_01N3Bf6QC7Acm1ZXNzQqVs9f | claude/recherche-bewegungen | docs/inhalte/bewegungen.md | **gemergt 18.12. 01:50** (64 Bewegungen) |
-| P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js Fuß, Info-Dialog, Willkommen, LICENSE-DATEN.md | läuft |
+| P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js Fuß, Info-Dialog, Willkommen, fortschritt.js | fertig 02:46 → Nachbesserung (Willkommen-Text/Layout, Rückfall-Text, **localStorage-Rückfall für Lernstand**) |
 | P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | dock.js, index.html, viewer.js (Filter) | läuft |
 | P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js Marker, content | läuft |
 | P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **pausiert** (Limit; nach Fokus-Merge anstupsen) |
@@ -36,6 +36,11 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
 - Ruling: Normwerte nur fürs Bein (A4); Arm/WS ohne Normwerte, bis die Nutzerin bzw. der Nutzer entscheidet — Quellenpflicht — wenn falsch: Arm-Normwerte fehlen vorerst.
+
+## Erkenntnisse
+- **Artifact-Datenbank:** Personen außerhalb der Organisation (Mitschüler über öffentlichen Link) können **nichts speichern**; Viewer schreiben standardmäßig nicht. Folge: Lernstand braucht lokalen Rückfall (beauftragt), Meldungen von Externen nur per Kopier-Zeile. Auf GitHub Pages gibt es keine Claude-Datenbank → dort Meldungen z. B. über vorbefülltes GitHub-Issue oder Formular (P7-Entscheidung).
+- **Plattform-Fähigkeiten** für P9/P12: `tts` (Externe: null), `dictation` (nur Chromium/Desktop, nicht iOS; Externe: nie), `sample` (KI, Limits der Betrachtenden), `room` (live; Events nur ab Contributor). Kern jeder Funktion muss ohne sie laufen.
+- Beim Veröffentlichen von P0: `declare_capabilities` mit db-Regel für `meldungen` (Vorschlag Chat: read/write `view`; prüfen, ob angenommen) + `user:{}`; vorher `read_declaration`.
 
 ## Braucht Zustimmung / Entscheidung der Nutzerin bzw. des Nutzers (für die 7-Uhr-Nachricht)
 1. **GitHub Pages** (öffentliche Webseite für die Klasse): neues öffentliches Repo anlegen – macht die Person selbst am 18.12. (Formular über `offer_new_repository`, wenn sie es sagt).
