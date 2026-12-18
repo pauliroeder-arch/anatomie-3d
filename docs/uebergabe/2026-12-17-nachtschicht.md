@@ -16,6 +16,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P5 Schädel/Hals | session_01N3Bf6LbyW6TKHv1fbzXPfD | claude/p5-schaedel | pipeline, content, GLB, strukturen.json | läuft |
 | P9 Kern Bewertung | session_01N3Bf6MoXZpot5QYMkHoJNT | claude/p9-bewertung | nur neue app/js/bewertung.js + Tests | **gemergt 03:05** (80 Tests, 732/734 Karten selbst sicher, 3/363 falsch-sicher) |
 | P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips/karteikarte, quiz*.js schlank | **läuft ab 07:46** |
+| Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **läuft ab 07:45** (Nutzer: Mittelwert aus Internet-Werten) |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
@@ -50,7 +51,11 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - **Plattform-Fähigkeiten** für P9/P12: `tts` (Externe: null), `dictation` (nur Chromium/Desktop, nicht iOS; Externe: nie), `sample` (KI, Limits der Betrachtenden), `room` (live; Events nur ab Contributor). Kern jeder Funktion muss ohne sie laufen.
 - Beim Veröffentlichen von P0: `declare_capabilities` mit db-Regel für `meldungen` (Vorschlag Chat: read/write `view`; prüfen, ob angenommen) + `user:{}`; vorher `read_declaration`.
 
-## Braucht Zustimmung / Entscheidung der Nutzerin bzw. des Nutzers (für die 7-Uhr-Nachricht)
+## Entschieden am 18.12. morgens
+- Normwerte = Mittelwert (auf 5° gerundet, Spanne + Quellen) → Chat „Normwerte“.
+- Eigene Webseite: ja; Formular für öffentliches Repo „lernatlas“ angefordert (`offer_new_repository`). Danach: Web-App ohne Claude-Abhängigkeiten dorthin, GitHub Pages einschalten (P7-Teil), Link an Nutzer.
+
+## Braucht Zustimmung (alt) / Entscheidung der Nutzerin bzw. des Nutzers (für die 7-Uhr-Nachricht)
 1. **GitHub Pages** (öffentliche Webseite für die Klasse): neues öffentliches Repo anlegen – macht die Person selbst am 18.12. (Formular über `offer_new_repository`, wenn sie es sagt).
 2. **Darf die Zusammenfassung öffentlich sein?** (Voraussetzung für die eigene Webseite.)
 3. **Anatomie-Widersprüche** aus `docs/inhalte/bewegungen.md` (welcher Wert gilt in deiner Schule?): Knie Flexion 150° (NNM-Skript) oder 130° (Anatomie-Skript), Extension 0–5° oder 5–10°; Großzehe MTP Skript Ext 45°/Flex 70° gegen Literatur umgekehrt; Zehen II–V Flexion 80° oder 40°; USG Pronation/Supination (NNM) oder Eversion/Inversion (Anatomie).
