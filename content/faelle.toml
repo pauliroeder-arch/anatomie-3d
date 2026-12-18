@@ -398,3 +398,57 @@ loesung = ["adductor-longus-r", "adductor-brevis-r"]
 modus = "alle"
 erklaerung = "Adductor longus und Adductor brevis sind bei schnellen Richtungswechseln verletzungsanfällig (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis); der Leistenschmerz nimmt bei Adduktion gegen Widerstand zu."
 quellen = ["zusammenfassung 8c Adductor longus / brevis", "https://flexikon.doccheck.com/de/Musculus_adductor_longus", "https://flexikon.doccheck.com/de/Musculus_adductor_brevis"]
+
+# ---------------------------------------------------------------- Rumpf
+
+[[fall]]
+id = "rumpf-01-ruecken-bein"
+titel = "Rückenschmerz mit Ausstrahlung ins Bein"
+region = "Rumpf"
+schwierigkeit = 2
+frage = "Dieser Befund tritt zu etwa 90 % in zwei Höhen der Lendenwirbelsäule auf. Zeige die drei beteiligten Knochen."
+fall = "Eine Frau hat Rückenschmerz mit Ausstrahlung ins Bein, dazu eine Gefühlsstörung und eine Schwäche im zugehörigen Versorgungsgebiet des Beins. Das Lasègue-Zeichen ist positiv; Blasen- und Mastdarmfunktion sind ungestört."
+loesung = ["vertebra-l4", "vertebra-l5", "os-sacrum"]
+modus = "alle"
+erklaerung = "Bandscheibenvorfall: Nucleus pulposus komprimiert eine Nervenwurzel (Radikulopathie mit radikulärem Schmerz, Sensibilitätsstörung, Parese). An der LWS liegen 90 % in LWK 4/5 und LWK 5/SWK 1; Lasègue-, Bragard- und Neri-Zeichen sind die Tests."
+quellen = ["zusammenfassung 8b Bandscheibenvorfall", "https://flexikon.doccheck.com/de/Bandscheibenvorfall"]
+hinweis = "Welche Wurzel (L5, S1) welches Dermatom und welchen Kennmuskel betrifft, steht nicht in den Quellen und ist bewusst nicht Teil des Falls. Konus-Kauda-Syndrom (Reithosenanästhesie, Inkontinenz) wird in der Erklärung nicht ausgeführt."
+
+[[fall]]
+id = "rumpf-02-nacken-arm"
+titel = "Nackenschmerz mit Armbeschwerden"
+region = "Rumpf"
+schwierigkeit = 2
+frage = "An der Halswirbelsäule betrifft dieser Befund meist zwei Wirbel. Zeige sie."
+fall = "Ein Mann hat Nackenschmerzen mit Ausstrahlung in den Arm, dazu Sensibilitätsstörung und Parese im Versorgungsgebiet. Eine Nervenwurzel ist gereizt, das Rückenmark ist nicht betroffen."
+loesung = ["vertebra-c6", "vertebra-c7"]
+modus = "alle"
+erklaerung = "Beim Bandscheibenvorfall an der HWS ist meist die Höhe HWK 6/7 betroffen. Viele Vorfälle sind symptomlos; bei Wurzelreizung entsteht eine Radikulopathie, bei Druck auf das Rückenmark kommen weitere Ausfälle hinzu."
+quellen = ["zusammenfassung 8b Bandscheibenvorfall", "https://flexikon.doccheck.com/de/Bandscheibenvorfall"]
+hinweis = "Die Quelle nennt nur die Höhe („meist HWK 6/7“), keine Wurzel-Zuordnung. Der Falltext ist aus dem allgemeinen Radikulopathie-Bild gebaut."
+
+[[fall]]
+id = "rumpf-03-unterbauch-beugen"
+titel = "Schmerz im Unterbauch beim Beinheben"
+region = "Rumpf"
+schwierigkeit = 2
+frage = "Welche beiden Muskeln werden bei diesem Zeichen gedehnt bzw. gereizt? Zeige beide."
+fall = "Ein Jugendlicher hat Bauchschmerzen. Beim Beugen des rechten Oberschenkels (gegen Widerstand) verstärkt sich der Schmerz im rechten Unterbauch; die Ärztin denkt an eine Blinddarmentzündung."
+loesung = ["psoas-major-r", "iliacus-r"]
+modus = "alle"
+erklaerung = "Psoas-Zeichen: Schmerz im rechten Unterbauch beim Beugen des Oberschenkels weist auf eine Appendizitis hin. Der Iliopsoas besteht aus Psoas major und Iliacus; weitere Klinik: Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz), Bursitis."
+quellen = ["zusammenfassung 8c Iliopsoas", "https://flexikon.doccheck.com/de/Musculus_iliopsoas", "https://de.wikipedia.org/wiki/Musculus_iliopsoas"]
+hinweis = "Das Psoas-Zeichen nennt nur WP (nicht DC). Die Zuordnung zur Appendizitis ist eine klinische Hilfsaussage; sie ist nicht Teil der Lösung."
+
+[[fall]]
+id = "rumpf-04-schulter-haengt"
+titel = "Hängende Schulter mit abstehendem Schulterblatt"
+region = "Rumpf"
+schwierigkeit = 3
+frage = "Welcher Nerv ist betroffen und welche drei Anteile des Muskels fallen aus? Zeige alle."
+fall = "Bei einem Patienten hängt die Schulter, das Schulterblatt steht seitlich verschoben und sein innerer Rand steht vom Brustkorb ab. Bei Armhebung wird das deutlicher; es besteht keine Rucksack-Anamnese."
+loesung = ["n-accessorius-r", "trapezius-descendens-r", "trapezius-transversa-r", "trapezius-ascendens-r"]
+modus = "alle"
+erklaerung = "Seltenere Ursache der Scapula alata: Ausfall des Trapezius bei Schaden des N. accessorius (Schulterblatt nach lateral, medialer Rand steht ab). Der Ramus externus (C1–C5/6) versorgt den Muskel; häufiger ist die Scapula alata durch den Serratus anterior (N. thoracicus longus)."
+quellen = ["zusammenfassung 8a Scapula alata", "zusammenfassung 5b N. accessorius", "https://flexikon.doccheck.com/de/Scapula_alata"]
+hinweis = "Die Quelle nennt keinen Auslöser, deshalb steht im Falltext keine Ursache. Das Trapezius-Feld ist in der App in drei Teile gegliedert."
