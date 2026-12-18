@@ -18,6 +18,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips/karteikarte, quiz*.js schlank | **läuft ab 07:46** |
 | Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **gemergt 08:12** (66 Bewegungen, 45 mit Mittelwert; Prüfskript OK) |
 | Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
+| Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **läuft ab 08:26** |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
@@ -48,6 +49,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - **Achtung:** `build/` der leitenden Sitzung ist seit P5 veraltet (anker.json ohne Schädelpunkte). Vor einem lokalen `build_inhalte.py` erst `build_knochen.py` + `build_muskeln.py` neu laufen lassen – oder Daten-Schritte in Kind-Chats (die holen `daten/` selbst über `scripts/daten_holen.sh`).
 - Offen aus P5: Organe Kopf/Hals fehlen (Larynx, Schilddrüse, Pharynx …), Kiefer leicht offen (Z-Anatomy-Pose), Os ethmoidale Zuordnung (Neuro- vs. Viszerokranium) im Protokoll.
 
+- 18.12. 08:25: Nutzer bestätigt: App lädt auf der Webseite; Thema Webseite abgeschlossen.
 - 18.12. 08:21: **GitHub Pages aktiv** (Nutzer hat eingeschaltet). Deployment `success`: **https://pauliroeder-arch.github.io/lernatlas/** (Stand 5a0e024 = Heute, noch ohne Schädel). Künftige Updates: `npm run web` → Inhalt von `/home/user/lernatlas` ersetzen → push `main` → Pages baut selbst (Status über `repos/…/actions/runs`).
 
 ## Rulings
