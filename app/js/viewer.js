@@ -27,7 +27,7 @@ const SEHNE = 0xd9d5ca; // silbrig-weiß
 const SEHNE_RAUHEIT = 0.4; // Sehnen glänzen etwas mehr als der Muskelbauch
 const ROENTGEN = 0.2; // Deckkraft der Strukturen, die die gewählte verdecken (Röntgenblick)
 const ROENTGEN_PAUSE = 600; // ms: höchstens so oft wird die Verdeckung beim Drehen geprüft (danach einmal in Ruhe)
-const GELENK_RADIUS = 0.09; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
+const GELENK_RADIUS = 0.06; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
 // Aussehen je Gewebe: Farbe, Rauheit, eigene Deckkraft (Schleimbeutel scheinen durch), Versatz zur Kamera (dünner
 // Gelenkknorpel auf dem Knochen zeichnet vor ihm).
@@ -797,7 +797,7 @@ class Viewer {
 
   /** Netze, die die Sichtpunkte der Struktur verdecken: Sichtlinien von der Kamera (`von`) auf bis zu `n` Punkte; ein
    *  Netz davor (außer den eigenen) zählt. Gibt Anteil verdeckter Punkte und die verdeckenden Netze zurück. */
-  #verdeckung(struktur, von, n = 24) {
+  #verdeckung(struktur, von, n = 64) {
     const { punkte, toleranz, eigene } = this.#sichtZiele(struktur, n);
     if (!punkte.length) return { anteil: 0, netze: new Set() };
     const kandidaten = [...this.objekte.values()].filter(
@@ -850,7 +850,20 @@ class Viewer {
     if (struktur) {
       this.kamera.updateMatrixWorld();
       const { anteil, netze } = this.#verdeckung(struktur, this.kamera.position);
-      if (anteil > 0.08) neu = new Set([...netze].map((netz) => netz.userData.id));
+      if (anteil > 0.08) {
+        // Auch alles, was im Gelenk um die Struktur liegt (z. B. die Patella hinter dem Kreuzband), liegt sonst als
+        // helle Fläche im Bild: durchsichtig wie die Verdecker.
+        const rahmen = this.#rahmenVon(struktur);
+        const { eigene } = this.#sichtZiele(struktur, 1);
+        if (rahmen) {
+          const kugel = new THREE.Sphere(rahmen.mitte, Math.max(rahmen.radius, GELENK_RADIUS));
+          for (const netz of this.objekte.values()) {
+            const frei = netz.visible && !eigene.has(netz) && !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1 && this.ebenen.get(netz.userData.ebene)?.visible;
+            if (frei && new THREE.Box3().setFromObject(netz).intersectsSphere(kugel)) netze.add(netz);
+          }
+        }
+        neu = new Set([...netze].map((netz) => netz.userData.id));
+      }
     }
     const gleich = neu.size === this.#roentgen.size && [...neu].every((id) => this.#roentgen.has(id));
     if (gleich) return;
@@ -1343,7 +1356,7 @@ class Viewer {
       const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;
       const warn = Math.max(l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0, this.#warm.has(id) ? 1 : 0);
       material.userData.uniforms.uBlass.value = blass;
-      material.userData.uniforms.uGlimm.value = (this.#glimm && this.#auswahl?.id === id) || this.#eis.has(id) ? 1 : 0;
+      material.userData.uniforms.uGlimm.value = ((this.#glimm || this.#roentgen.size > 0) && this.#auswahl?.id === id) || this.#eis.has(id) ? 1 : 0; // Röntgenblick: die Auswahl leuchtet eisblau
       material.userData.uniforms.uWarn.value = warn;
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : roe ? ROENTGEN : 1) * deckkraft * fade;
