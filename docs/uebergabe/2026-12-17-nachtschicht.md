@@ -23,7 +23,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **gemergt 13:38** (npm test 296; e2e beim Kind 245/248, Rest Zeit/Last) – abgeschlossen. Offen: Quiz-Schritt-Chips 36 px (P1b) |
 | QA-Robust (Audit-Aufträge 4+7+8) | session_01N3Bf6PJ5ZRfQU37sKuu97K | claude/qa-robust | rueckweg-stapel.js (neu), main.js, ebenenblatt.js, oberflaeche.js, fortschritt.js, Tests | **gemergt 13:50** (npm test 307; e2e beim Kind 256/256) – abgeschlossen. Am echten Gerät prüfen: Zurück-Geste, Kontrast Glas über 3D |
 | Bewegungs-Modus (P10) | session_01N3Bf6MQXCoa5hoVeon4RUp | claude/modus-bewegung | bewegung*.js, winkelmesser.js, Heute-Einstieg | **läuft ab 14:04** |
-| P9 Mündliche Prüfung (UI) | session_01N3Bf6MR3iSsZtMiB53Tbvi | claude/p9-pruefung | pruefung*.js, Heute-Einstieg; nutzt bewertung.js/zeigen.js; Claude-Fähigkeiten → Deklaration durch mich | **läuft ab 14:04** |
+| P9 Mündliche Prüfung (UI) | session_01N3Bf6MR3iSsZtMiB53Tbvi | claude/p9-pruefung | pruefung.js, pruefungsblatt.js, index.html, Heute-/Fokus-Einstieg | fertig 23:50 (npm test 352) → Folge: richtige Fakten anderer Felder nicht als Verwechslung, Mitnehmen ins Gespräch. **Vor Veröffentlichung: declare_capabilities tts, dictation, sample** |
 
 ## Merge-Reihenfolge (Konflikte klein halten)
 1. Reine Doku/Inhalte (Recherchen, QA-Audit) sofort.
