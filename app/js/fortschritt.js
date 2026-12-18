@@ -270,11 +270,11 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
   }
 
   /** Neuen Heute-Stand übernehmen (nur bei echter Änderung), speichern und melden. */
-  function aendereHeute(neu) {
+  function aendereHeute(neu, { schreiben = true } = {}) {
     if (heuteKanon(neu) === heuteKanon(heuteDaten)) return;
     heuteDaten = neu;
     melden();
-    schreibe();
+    if (schreiben) schreibe();
   }
 
   return {
@@ -352,8 +352,9 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, seite = glo
     setzeTagesziel(ziel) {
       aendereHeute(setzeZiel(heuteDaten, ziel, uhr()));
     },
+    /** „Zuletzt“ bleibt lokal und geht mit dem nächsten echten Schreiben in die Datenbank (kein eigener Schreibvorgang). */
     merkeZuletzt(art, id) {
-      aendereHeute(merkeZuletzt(heuteDaten, { art, id }, uhr()));
+      aendereHeute(merkeZuletzt(heuteDaten, { art, id }, uhr()), { schreiben: false });
     },
     status: () => status,
     /** Bleibt der Stand ohne Datenbank in diesem Browser (lokaler Speicher da)? */
