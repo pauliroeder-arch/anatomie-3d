@@ -21,6 +21,8 @@ import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js"
 import { erstelleTastatur } from "./tastatur.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
+import { erstelleBewegung, ladeBewegungen } from "./bewegungsblatt.js";
+import { PRAEFIX as BEWEGUNG_PRAEFIX, bewegungName, gelenkName } from "./bewegung.js";
 
 // Zurück-Geste: schließt zuerst die oberste offene Ebene (Karte, Blatt, Dialog), erst ganz unten verlässt sie die App.
 const rueckweg = erstelleRueckwegStapel({ fenster: window });
@@ -51,6 +53,8 @@ const touren = erstelleTouren({ atlas, dokument: document });
 atlas.touren = touren;
 const engstellen = erstelleEngstellen({ atlas, dokument: document });
 atlas.engstellen = engstellen;
+const bewegung = erstelleBewegung({ atlas, ui, fortschritt });
+atlas.bewegung = bewegung;
 let ausKarte = false;
 // Ebenen: Stand der Schalter, Durchsicht je Ebene, und das Laden der Ebenen außer den Knochen (einmal).
 const anzeige = { knochen: true, baender: false, nerven: false, muskeln: false, organe: false };
@@ -308,6 +312,15 @@ function gemerkteTreffer() {
     .map(({ id, latein, deutsch = "", typ, ebene, seite }) => ({ id, latein, deutsch, typ, ...(ebene && { ebene }), ...(seite && { seite }), gruppe: "Gemerkt" }));
 }
 
+/** Bewegungen als Treffer der Suche („Knieflexion“); im Quiz nicht (sie verrieten Muskeln und Namen). */
+function bewegungTreffer(text) {
+  if (atlas.quiz?.an()) return [];
+  return bewegung
+    .suche(text)
+    .slice(0, 4)
+    .map((b) => ({ id: `${BEWEGUNG_PRAEFIX}${b.id}`, latein: `${bewegungName(b)} · ${gelenkName(b)}`, deutsch: "Bewegung", typ: "bewegung", gruppe: "Bewegungen" }));
+}
+
 /** Treffer der Suche: Treffer innerhalb der Region zuerst, die außerhalb markiert (ausgegraut mit Hinweis). */
 function regionTreffer(treffer) {
   if (region === "alle") return treffer;
@@ -320,9 +333,10 @@ ui.verbindeSuche({
     text.trim() === ""
       ? [...gemerkteTreffer(), ...(atlas.quiz?.an() ? [] : tourTreffer(touren.liste()))]
       : suchindex
-        ? regionTreffer(suche(suchindex, text))
+        ? [...regionTreffer(suche(suchindex, text)), ...bewegungTreffer(text)]
         : [],
   waehle: (id) => {
+    if (id.startsWith(BEWEGUNG_PRAEFIX)) return bewegung.oeffne(id.slice(BEWEGUNG_PRAEFIX.length));
     if (tourIdAus(id)) return touren.starte(tourIdAus(id));
     // Ein Treffer außerhalb der gewählten Region holt „Alle“ zurück, sonst bliebe er unsichtbar.
     if (!inRegion(atlas.struktur(id) ?? {}, region)) atlas.setzeRegion("alle");
@@ -395,12 +409,16 @@ const engstellenGeladen = ladeEngstellen(document).then(
   },
   (fehler) => console.error("Engstellen nicht geladen:", fehler), // ohne Engstellen bleibt der Rest bedienbar
 );
+const bewegungenGeladen = ladeBewegungen(document).then(
+  (liste) => bewegung.setzeListe(liste),
+  (fehler) => console.error("Bewegungen nicht geladen:", fehler), // ohne Bewegungen bleibt der Rest bedienbar
+);
 const zustand = new Promise((weiter) => {
   if (typeof hot?.ready === "function") hot.ready((daten) => weiter(daten ?? {}));
   else weiter(hot?.data ?? {});
 });
 
-atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen]).then(([, , daten]) => {
+atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen]).then(([, , daten]) => {
   stelleWiederHer(daten);
   return atlas;
 });
@@ -419,9 +437,26 @@ function zeigeKarte(struktur, zusatz = "") {
     meldungen,
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
     merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
-    fokus: fokusKnoepfe(struktur),
+    fokus: [...fokusKnoepfe(struktur), ...bewegungsKnoepfe(struktur)],
   });
   if (modell) engstellen.ergaenzeKarte(struktur); // Nerv: Abschnitt „Engstellen“ mit „Lähmungsbild zeigen“
+}
+
+/** Knopf „Bewegungen“ in Knochen-, Knorpel- und Muskelkarten: die Bewegungen dieses Gelenks bzw. Muskels. Im Quiz keiner. */
+function bewegungsKnoepfe(struktur) {
+  if (!struktur || atlas.quiz?.an() || !bewegung.liste().length) return [];
+  const fokus = atlas.quiz?.fokusDaten;
+  let treffer = [];
+  let titel = "Bewegungen";
+  if (struktur.typ === "knochen" || struktur.typ === "knorpel") {
+    const gelenke = (struktur.typ === "knochen" ? fokus?.gelenkeDes(struktur.id) : fokus?.gelenkeDesKnorpels(struktur)) ?? [];
+    treffer = bewegung.fuerGelenke(gelenke.map((g) => g.id));
+    titel = `Bewegungen · ${struktur.deutsch || struktur.latein}`;
+  } else if (struktur.typ === "muskel") {
+    treffer = bewegung.bewegungenDesMuskels(struktur.id);
+    titel = "Bewegungen dieses Muskels";
+  }
+  return treffer.length ? [{ text: "Bewegungen", beiKlick: () => bewegung.zeigeListe(treffer, titel, struktur.latein) }] : [];
 }
 
 /** Knöpfe „Darüber abfragen“ (Lernmodus Fokus): ein Knochen fragt über sich und je Gelenk, ein Gelenkknorpel über sein Gelenk.

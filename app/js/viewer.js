@@ -227,8 +227,6 @@ class Viewer {
   #beiBild = null;
   #beiBilder = []; // weitere Rückrufe nach jedem Bild (Winkelmesser u. a.)
   #rollen = null; // Bewegungs-Modus: Map ID → Rolle (agonist1 | agonist2 | synergist | antagonist); null: aus
-  #beiBilder = []; // weitere Rückrufe nach jedem Bild (Winkelmesser u. a.)
-  #rollen = null; // Bewegungs-Modus: Map ID → Rolle (agonist1 | agonist2 | synergist | antagonist); null: aus
 
   constructor(container, renderer, modell) {
     this.container = container;
@@ -975,6 +973,11 @@ class Viewer {
       this.#flug = { start, ziel, entfernung, richtung, beginn: performance.now() };
     }
     this.zeichneBald();
+  }
+
+  /** Wie `fliegeZu`, mit Blickrichtung als [x, y, z] (von der Mitte zur Kamera). */
+  fliegeZuAus(rahmen, richtung, optionen = {}) {
+    this.fliegeZu(rahmen, { ...optionen, richtung: new THREE.Vector3(...richtung) });
   }
 
   /** Knochenpunkt optimal zeigen: die Kamera blickt von außen auf die Oberfläche am Anker (entlang der nach außen

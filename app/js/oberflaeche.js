@@ -573,6 +573,26 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
         verbergeQuiz(karte);
       },
     },
+    /** Bewegungs-Modus: eigenes Blatt in der Karte. `baue(karte)` füllt sie; die Zurück-Geste und Escape rufen `beiSchliessen`. */
+    bewegungKarte: {
+      zeige(baue, beiSchliessen) {
+        schliesseKarte = beiSchliessen ?? (() => {});
+        karte.hidden = false;
+        karte.dataset.typ = "";
+        karte.dataset.art = "";
+        karte.dataset.bewegung = "ja";
+        karte.classList.remove("voll");
+        baue(karte);
+        rueckweg?.halte("karte", () => schliesseKarte());
+      },
+      verberge() {
+        schliesseKarte = () => {};
+        delete karte.dataset.bewegung;
+        karte.hidden = true;
+        karte.replaceChildren();
+        rueckweg?.loese("karte");
+      },
+    },
     /** allesZeigen() für die Leiste „Isoliert“ und für Escape ohne offene Karte. */
     verbindeIsolieren({ allesZeigen: neu }) {
       allesZeigen = neu;
