@@ -5,11 +5,11 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 | Chat | Session | Branch | Berührt | Status |
 |---|---|---|---|---|
-| Fokus-Modus | session_01N3Bf6MpTsbF46Z4zoQkTBZ | claude/modus-fokus | fokus.js, quiz*.js, karte.js, main.js | fertig 02:53 → Nachbesserung (Kamera rahmt Fokus-Bereich statt Zoom, „Darüber abfragen“ neben Isolieren, Struktur über Karte) |
+| Fokus-Modus | session_01N3Bf6MpTsbF46Z4zoQkTBZ | claude/modus-fokus | fokus.js, quiz*.js, karte.js, main.js, viewer.js | Nachbesserung fertig 03:05; Merge-Konflikte → Kind merged gallant selbst + „Rücke ins Freie“ beim Antippen |
 | Recherche Bewegungen | session_01N3Bf6QC7Acm1ZXNzQqVs9f | claude/recherche-bewegungen | docs/inhalte/bewegungen.md | **gemergt 18.12. 01:50** (64 Bewegungen) |
 | P0/P6 Klasse | session_01N3Bf6NzeaTg5x7KGAYbp5W | claude/p0-klasse | karte.js, info.js, willkommen.js, meldungen.js, fortschritt.js | **gemergt 02:57** (npm test 161) + Folge je Nutzer-ID gemergt 02:59 (npm test 163) – **abgeschlossen** |
 | P3 Ebenen/Regionen | session_01N3Bf6PKmWwKAWjfbn9eJH7 | claude/p3-ebenen-regionen | ebenenblatt.js, region.js, main.js, viewer.js | fertig 02:47 → Nachbesserung (Kamera füllt Sichtbereich, Durchsicht öffnet Blatt, Region-Chip, Marker ausgeblendet, Suche ausgegraut) |
-| P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js, main.js, einzeldatei.mjs, content/engstellen.toml | fertig 02:55 (12 Engstellen) → Nachbesserung (Überlappung Banner, Chips abgeschnitten, Zurück-Knopf) |
+| P4 Engstellen | session_01N3Bf6MntMoeCMYHQZGNeCw | claude/p4-engstellen | engstellen.js, viewer.js, main.js | **gemergt 03:08** (npm test 252; e2e beim Kind 206) – abgeschlossen |
 | P2 Heute | session_01N3Bf6PYtZCG6A296CPeFgX | claude/p2-heute | heute*.js, quiz-Anknüpfung | **pausiert** (Limit; nach Fokus-Merge anstupsen) |
 | Recherche Fälle | session_01N3Bf6Mbv4CYn3FVcUGP1Jt | claude/recherche-faelle | content/faelle.toml, docs | **gemergt 02:50** (34 Fälle, Prüfskript OK; fachliches Gegenlesen durch Nutzer empfohlen) |
 | QA-Audit | session_01N3Bf6LP7bdbThFuEgVaWWC | claude/qa-audit | nur docs/scripts/audit | **pausiert** (Limit; nach den Code-Merges auf neuem Stand anstupsen) |
