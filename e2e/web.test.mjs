@@ -135,33 +135,41 @@ const standaloneVortaeuschen = (kuerzung) => (seite) =>
 
 const telefon = { breite: 390, hoehe: 844, skala: 1, kontext: { hasTouch: true, isMobile: true } };
 
-test("Home-Bildschirm-App (Standalone, Fenster 54 px zu kurz): Bühne und Dock reichen bis unten, kein Streifen", { timeout: 120_000 }, async (t) => {
+test("Standalone: Dock springt nicht (3 s stabil), Bühne und Dock reichen bis unten, unterste Pixelzeile dunkel", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, { ...telefon, vorher: standaloneVortaeuschen(54) });
-  assert.equal(await seite.evaluate(() => document.documentElement.hasAttribute("data-vollbild")), true);
-  const masse = await seite.evaluate(() => {
+  const messe = () => seite.evaluate(() => {
     const r = (s) => document.querySelector(s).getBoundingClientRect();
-    return { app: getComputedStyle(document.documentElement).getPropertyValue("--app-h"), screen: screen.height, body: r("body").bottom, buehne: r(".buehne").bottom, dock: r(".ebenen").bottom };
+    return { screen: screen.height, body: r("body").bottom, buehne: r(".buehne").bottom, dock: r(".ebenen").bottom, attr: document.documentElement.hasAttribute("data-vollbild") };
   });
-  assert.equal(masse.app.trim(), `${masse.screen}px`);
-  assert.equal(masse.body, masse.screen);
-  assert.equal(masse.buehne, masse.screen);
-  assert.ok(Math.abs(masse.dock - (masse.screen - 10)) <= 1, `Dock endet bei ${masse.dock}, erwartet ${masse.screen - 10}`);
-  // Pixelprobe: unterste Zeile ist dunkel wie die Bühne (kein heller Streifen).
-  const png = await seite.screenshot({ clip: { x: 0, y: masse.screen - 2, width: 390, height: 2 } });
-  const probe = await seite.evaluate(async (b64) => {
+  const erste = await messe();
+  assert.equal(erste.attr, false, "kein JS-Umschalten mehr");
+  assert.equal(erste.body, erste.screen);
+  assert.equal(erste.buehne, erste.screen);
+  assert.ok(Math.abs(erste.dock - (erste.screen - 10)) <= 1, `Dock endet bei ${erste.dock}`);
+  for (let i = 0; i < 6; i++) {
+    await seite.waitForTimeout(500);
+    assert.deepEqual(await messe(), erste, "Layout wechselt");
+  }
+  const png = await seite.screenshot({ clip: { x: 0, y: erste.screen - 2, width: 390, height: 2 } });
+  const hell = await seite.evaluate(async (b64) => {
     const bild = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
     const c = new OffscreenCanvas(bild.width, bild.height).getContext("2d");
     c.drawImage(bild, 0, 0);
     const d = c.getImageData(0, bild.height - 1, bild.width, 1).data;
-    let hell = 0;
-    for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 3 * 90) hell++;
-    return { hell, breite: bild.width };
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 270) n++;
+    return n;
   }, png.toString("base64"));
-  assert.equal(probe.hell, 0, "heller Streifen am unteren Rand");
+  assert.equal(hell, 0, "heller Streifen am unteren Rand");
 });
 
-test("normaler Modus (kein Standalone): nichts ändert sich", { timeout: 120_000 }, async (t) => {
+test("normaler Modus: Dock-Position gleich, Anzeige prüfen zeigt Werte", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, telefon);
   assert.equal(await seite.evaluate(() => document.documentElement.hasAttribute("data-vollbild")), false);
-  assert.equal(await seite.evaluate(() => document.documentElement.style.getPropertyValue("--app-h")), "");
+  await seite.evaluate(() => document.getElementById("quellen").showModal());
+  await seite.locator("#anzeige-pruefen summary").click();
+  await seite.waitForFunction(() => document.getElementById("anzeige-werte").children.length > 0);
+  const text = await seite.locator("#anzeige-werte").innerText();
+  assert.match(text, /Standalone\s+nein/);
+  assert.match(text, /100svh/);
 });

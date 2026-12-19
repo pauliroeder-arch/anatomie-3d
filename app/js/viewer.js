@@ -50,6 +50,14 @@ const AUSSEHEN = {
   "organ-darm": { farbe: 0xe8a98f, rauheit: 0.6 }, // hell lachs
   "organ-harnorgane": { farbe: 0x7a2a45, rauheit: 0.55 }, // dunkelrot-violett
   "organ-becken": { farbe: 0xb59aa0, rauheit: 0.6 }, // grau-rosa
+  // Kopf und Hals (P5b): ruhige Töne, das Gehirn dezent (rosé-grau), das Auge matt (Sklera)
+  "organ-gehirn": { farbe: 0xcdaeaa, rauheit: 0.7 },
+  "organ-auge": { farbe: 0xe4ddd0, rauheit: 0.8 },
+  "organ-zunge": { farbe: 0xc9737a, rauheit: 0.6 },
+  "organ-speicheldrüsen": { farbe: 0xd7a07a, rauheit: 0.6 },
+  "organ-kehlkopf": { farbe: 0xd6cdc3, rauheit: 0.5 },
+  "organ-rachen": { farbe: 0xd48a89, rauheit: 0.6 },
+  "organ-schilddrüse": { farbe: 0xa6594c, rauheit: 0.55 },
   // Pleura umhüllt die Lunge: dauerhaft durchscheinend (Schlüssel aus organGewebe(…, true)).
   "organ-durchsichtig": { farbe: 0xe2c4c6, rauheit: 0.35, deckkraft: 0.25 },
 };

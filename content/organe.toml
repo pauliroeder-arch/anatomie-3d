@@ -471,3 +471,261 @@ karte = [
   { titel = "Peritoneum", text = "die nach kranial-dorsal zeigende Kuppe ist oft noch vom Peritoneum bedeckt, die größten Drüsenanteile haben keinen Bauchfellbezug (DC)." },
   { titel = "Funktion", text = "bildet ein alkalisches, fruktosereiches Sekret, etwa 70 % des Ejakulats, Energielieferant der Spermien (DC/WP); der Ausführungsgang vereint sich mit dem Samenleiter zum Ductus ejaculatorius, der in die Harnröhre mündet (DC)." },
 ]
+
+
+# ================================================================ Kopf und Hals (P5b, außerhalb des Skripts)
+# Diese Organe stehen nicht in der Zusammenfassung (Abschnitt 7 behandelt den Rumpf). Sie tragen `quelle` (Schlüssel in
+# [quellen] unten, nur DocCheck Flexikon oder de.wikipedia.org) und `region` = „Kopf“ oder „Hals“; die Karte zeigt „nicht im
+# Skript“. Kartentexte sind wörtliche Ausschnitte der Quellseite (Abruf 19.12.2026); mehrere Ausschnitte einer Zeile
+# stehen mit „ … “ verbunden. Nichts ist ergänzt, übersetzt oder umformuliert. Protokoll: docs/inhalte/p5b-organe-kopf.md.
+# Die Trachea (Halsabschnitt) und der Oesophagus (Halsteil) stehen oben bei den Organen des Brustraums und reichen im
+# 3D-Modell schon bis zum Ringknorpel bzw. zum Rachen.
+
+[[organ]]
+id = "larynx"
+latein = "Larynx"
+deutsch = "Kehlkopf"
+system = "Kehlkopf"
+region = "Hals"
+quelle = "doccheck-larynx"
+zanatomy = ["Thyroid cartilage", "Cricoid cartilage", "Epiglottis"]
+hinweis = "Im 3D-Modell: Schildknorpel, Ringknorpel und Kehldeckel; Stellknorpel, Muskeln und Bänder des Kehlkopfs fehlen."
+suchbegriffe = ["Kehlkopf", "Schildknorpel", "Ringknorpel", "Kehldeckel", "Epiglottis"]
+karte = [
+  { titel = "Lage", text = "Der Larynx ist ein aus Knorpelteilen, Muskeln und Faserzügen aufgebauter Verschlussapparat, der die Luftröhre (Trachea) von der Speiseröhre (Ösophagus) trennt. … Dieses Knorpelgerüst ist kranial am Os hyoideum (Zungenbein) aufgehängt." },
+  { titel = "Aufbau", text = "Die Form des Larynx wird durch ein Knorpelgerüst vorgegeben, das sich aus 4 Elementen zusammensetzt: … Cartilago cricoidea (Krikoid oder Ringknorpel) … Cartilago thyroidea (Schildknorpel) … Cartilago epiglottica (Kehldeckelknorpel) … Cartilagines arytaenoideae (Stellknorpel oder Aryknorpel)" },
+  { titel = "Funktion", text = "Schutzfunktion für die Atemwege … Stimmbildung (Phonation) … Während des Schluckakts werden die Stimmritze und der Kehldeckel (Epiglottis) verschlossen. Dadurch wird verhindert, dass Speisebrei aus der Mundhöhle bzw. dem Rachenraum in die unteren Atemwege gelangt." },
+  { titel = "Klinik", text = "Die pathologischen Veränderungen im Bereich des Larynx sind die Domäne der HNO-Heilkunde. … Laryngitis (Entzündung des Kehlkopfes) … Larynxkarzinom (Kehlkopfkrebs) … Die Methode der Wahl zur Untersuchung des Kehlkopfs ist die Laryngoskopie." },
+]
+
+[[organ]]
+id = "glandula-thyroidea"
+latein = "Glandula thyroidea"
+deutsch = "Schilddrüse"
+system = "Schilddrüse"
+region = "Hals"
+quelle = "doccheck-schilddruese"
+zanatomy = ["Thyroid gland"]
+hinweis = "Im 3D-Modell sitzt die Drüse etwas höher als im Lehrbuch (Isthmus in Höhe des Ringknorpels); die Nebenschilddrüsen fehlen."
+suchbegriffe = ["Schilddrüse", "Thyreoidea"]
+karte = [
+  { titel = "Lage", text = "Die Schilddrüse liegt beim Erwachsenen unter der Lamina praetrachealis, ungefähr auf Höhe von C6 bis C7. Sie befindet sich ventral vor der Trachea. Ihr Isthmus liegt auf Höhe des 2.–4. Trachealknorpels." },
+  { titel = "Nachbarn", text = "Dorsomedial der Schilddrüse liegt der Nervus laryngeus recurrens, lateral davon die Vagina carotica (Verletzungsgefahr bei Strumaoperationen). Ventrolateral wird die Schilddrüse vom Musculus sternohyoideus und Musculus sternothyroideus bedeckt, ganz lateral verläuft der Musculus sternocleidomastoideus." },
+  { titel = "Aufbau", text = "Anatomisch setzt sich die Schilddrüse aus zwei Lappen zusammen, die über eine schmale Gewebebrücke (Isthmus glandulae thyroideae) in Verbindung stehen. … Jeder Schilddrüsenlappen hat etwa die Dimension einer größeren Olive. … Zwischen den beiden Kapseln befinden sich auf der Dorsalseite die Nebenschilddrüsen." },
+  { titel = "Funktion", text = "Die Schilddrüse ist die größte reine Hormondrüse des menschlichen Körpers. Sie hat eine fundamentale Bedeutung für Entwicklung und Stoffwechsel, da sie mehrere Schilddrüsenhormone, u.a. Trijodthyronin (T3), Thyroxin (T4) und Calcitonin produziert." },
+  { titel = "Klinik", text = "Unterfunktion der Schilddrüse (Hypothyreose) … Überfunktion der Schilddrüse (Hyperthyreose) … Struma (vergrößerte Schilddrüse, \"Kropf\")" },
+]
+
+[[organ]]
+id = "pharynx"
+latein = "Pharynx"
+deutsch = "Rachen"
+system = "Rachen"
+region = "Hals"
+quelle = "doccheck-pharynx"
+zanatomy = ["Nasopharynx", "Oropharynx", "Laryngopharynx"]
+suchbegriffe = ["Schlund", "Rachenraum"]
+karte = [
+  { titel = "Lage", text = "Als Pharynx bezeichnet man den dorsal von Mund- und Nasenhöhle gelegenen gemeinsamen Atem- und Speiseweg, der sich von der Schädelbasis bis zu Ösophagus und Trachea erstreckt. Er ist ein fibromuskulärer Schlauch von 12-15 cm Länge. … Der Pharynx beginnt kaudal des Os sphenoidale der Schädelbasis und zieht sich schlauchförmig hinter der Nasen- und der Mundhöhle etwa bis zur Höhe des Ringknorpels." },
+  { titel = "Aufbau", text = "Epipharynx: oberer Abschnitt bis etwa auf Höhe des Velum palatinum … Mesopharynx: mittlerer Abschnitt bis etwa zur Spitze der Epiglottis … Hypopharynx: unterer Abschnitt hinter dem Larynx bis etwa zum Ringknorpel … Die Seitenwände und die Rückwand des Pharynx werden von einer Schicht aus Schlundbogenmuskulatur gebildet, vor allem aus den Musculi constrictores pharyngis superior, medius und inferior." },
+  { titel = "Funktion", text = "Der Pharynx ist die Verbindung zwischen Nasenhöhle und Trachea sowie zwischen Mundhöhle und Ösophagus. In seinem Bereich überkreuzen sich der Atem- und der Speiseweg." },
+  { titel = "Klinik", text = "Neben den vergleichsweise harmlosen und häufigen Erkrankungen wie Pharyngitis und Angina tonsillaris stellen besonders obstruierende Erkrankungen wie die Diphtherie eine Bedrohung dar, da sie zur Erstickung führen können." },
+]
+
+[[organ]]
+id = "cerebrum"
+latein = "Cerebrum"
+deutsch = "Großhirn"
+system = "Gehirn"
+region = "Kopf"
+quelle = "doccheck-grosshirn"
+beidseits = true
+zanatomy = [
+  "Superior frontal gyrus.r", "Middle frontal gyrus.r", "Opercular part of inferior frontal gyrus.r",
+  "Triangular part of inferior frontal gyrus.r", "Orbital part of  inferior frontal gyrus.r", "Orbital gyri.r",
+  "Straight gyrus (Gyrus rectus).r", "Transverse frontopolar gyrus and sulcus*.r", "Precentral gyrus.r",
+  "Paracentral gyrus and sulcus*.r", "Postcentral gyrus.r", "Superior parietal lobule.r", "Supramarginal gyrus.r",
+  "Angular gyrus.r", "Precuneus.r", "Cuneus.r", "Lingual gyrus.r", "Superior occipital gyri.r",
+  "Lateral occipital gyrus (Middle occipital gyrus*).r", "Inferior occipital gyrus and sulcus*.r", "Occipital pole.r",
+  "Superior temporal gyrus (Lateral part).r", "Transverse temporal gyri.r", "Middle temporal gyrus.r",
+  "Inferior temporal gyrus.r", "Lateral occipitotemporal gyrus.r", "Medial occipitotemporal gyrus (Parahippocampal*).r",
+  "Temporal pole.r", "Temporal plane.r", "Insula (Subcentral gyrus and ant. and post. sulci*).r",
+  "Cingulate gyrus (Posteroventral part*).r", "Cingulate gyrus and sulcus (Middle anterior part).r",
+  "Cingulate gyrus and sulcus (Middle posterior part).r", "Cingulate gyrus and sulcus (Posterior dorsal part).r",
+]
+hinweis = "Im 3D-Modell stark vereinfacht: nur die Rindenwindungen, ohne Mark, Kerngebiete und Ventrikel."
+suchbegriffe = ["Gehirn", "Endhirn", "Telencephalon", "Großhirnrinde"]
+karte = [
+  { titel = "Lage", text = "Das Großhirn liegt kranial dem Schädeldach an und kaudal der vorderen und mittleren Schädelgrube auf. Durch den Interhemisphärenspalt (Fissura longitudinalis cerebri) ist es in zwei Halbkugeln (Hemisphären) getrennt." },
+  { titel = "Aufbau", text = "Anhand der Windungen und Furchungen lässt sich das Großhirn in einzelne Lobi cerebri gliedern: … Frontallappen (Lobus frontalis) … Parietallappen (Lobus parietalis) … Temporallappen (Lobus temporalis) … Okzipitallappen (Lobus occipitalis) … Insula (Lobus insularis) … Limbischer Lappen (Lobus limbicus)" },
+  { titel = "Furchen", text = "Von den daraus entstehenden Furchen (Sulci) und Windungen (Gyri) sind von außen gesehen der Sulcus centralis, der den Frontal- vom Parietallappen trennt, und der Sulcus lateralis, der den Frontal- und den Parietallappen vom Temporallappen trennt, besonders prominent." },
+  { titel = "Funktion", text = "Das Groß- oder Endhirn bildet mit ungefähr 80% den größten Teil des menschlichen Gehirns und den differenziertesten des Zentralnervensystems. Es ist verantwortlich für viele Denk- und Handlungsprozesse, die den Menschen von anderen Lebewesen unterscheiden." },
+]
+
+[[organ]]
+id = "cerebellum"
+latein = "Cerebellum"
+deutsch = "Kleinhirn"
+system = "Gehirn"
+region = "Kopf"
+quelle = "doccheck-kleinhirn"
+beidseits = true
+zanatomy = [
+  "Anterior quadrangular lobule.r", "Posterior quadrangular lobule.r", "Superior semilunar lobule.r",
+  "Inferior semilunar lobule.r", "Biventral lobule.r", "Gracile lobule.r", "Tonsil of cerebellum.r", "Flocculus.r",
+  "Wing of central lobule.r",
+  "Central lobule", "Culmen", "Declive", "Folium of vermis", "Tuber of vermis", "Pyramis of vermis", "Uvula of vermis",
+  "Nodule of vermis", "Lingula of cerebellum",
+]
+hinweis = "Im 3D-Modell stark vereinfacht: nur die Läppchen der Rinde (Hemisphären und Vermis)."
+suchbegriffe = ["Cerebellum", "Kleinhirnwurm", "Vermis"]
+karte = [
+  { titel = "Lage", text = "Das Kleinhirn liegt in der hinteren Schädelgrube und wird durch das Tentorium cerebelli vom Großhirn getrennt. … Es grenzt an die Medulla oblongata und den Pons und bildet das Dach des 4. Ventrikels." },
+  { titel = "Aufbau", text = "Das Kleinhirn ist über die drei Kleinhirnstiele mit dem Hirnstamm verbunden. … Die zwei Kleinhirnhemisphären werden durch zwei Furchen in drei Hauptlappen geteilt: Lobus anterior cerebelli Lobus posterior cerebelli Lobus flocculonodularis" },
+  { titel = "Funktion", text = "Das Kleinhirn bzw. Cerebellum ist ein Teil des Metencephalon und dient als Kontrollinstanz für die Koordination und Feinabstimmung von Bewegungsabläufen." },
+  { titel = "Klinik", text = "Die zwischen Kleinhirn und Medulla oblongata gelegene Cisterna cerebellomedullaris ist klinisch von großer Bedeutung, da hier bei der Subokzipitalpunktion Liquor zu Diagnosezwecken entnommen wird." },
+]
+
+[[organ]]
+id = "truncus-encephali"
+latein = "Truncus encephali"
+deutsch = "Hirnstamm"
+system = "Gehirn"
+region = "Kopf"
+quelle = "doccheck-hirnstamm"
+beidseits = true
+zanatomy = ["Midbrain.r", "Pons.r", "Medulla oblongata.r"]
+suchbegriffe = ["Truncus cerebri", "Mittelhirn", "Pons", "Brücke", "Medulla oblongata", "verlängertes Mark"]
+karte = [
+  { titel = "Lage", text = "Als Hirnstamm werden alle unterhalb des Diencephalons liegenden Hirnabschnitte – mit Ausnahme des Cerebellum (Kleinhirn) – bezeichnet. Dazu gehören: … Mesencephalon (Mittelhirn) und … Rhombencephalon (Rautenhirn) mit Pons (Brücke) und Myelencephalon (spätere Medulla oblongata)." },
+  { titel = "Aufbau", text = "Im Hirnstamm verlaufen vor allem die Bahnen der protopathischen und epikritischen Sensibilität, die Kleinhirnseitenstrangbahnen sowie die Bahnen des pyramidalen und extrapyramidalen Systems. … In Pons und Medulla oblongata liegen die restlichen Hirnnervenkerne V bis XII." },
+  { titel = "Funktion", text = "Weiterhin dienen die zum Hirnstamm zugehörigen Gehirnteile der Regulation, Koordination und Modulation essenzieller Lebensfunktionen, z.B. Steuerung der Herzfrequenz und der Atmung. Zudem ist er notwendig für die sogenannten Hirnstammreflexe (Lidschluss-, Hustenreflex)" },
+]
+
+[[organ]]
+id = "bulbus-oculi-r"
+latein = "Bulbus oculi"
+deutsch = "Augapfel"
+system = "Auge"
+region = "Kopf"
+quelle = "doccheck-bulbus-oculi"
+paarig = true
+zanatomy = ["Sclera.r", "Cornea.r"]
+hinweis = "Im 3D-Modell: Lederhaut (Sklera) und Hornhaut (Cornea); Iris, Linse, Glaskörper und Netzhaut fehlen."
+suchbegriffe = ["Auge", "Sklera", "Lederhaut", "Hornhaut", "Cornea"]
+karte = [
+  { titel = "Lage", text = "Der Bulbus oculi ist ein kugelförmiges, in der Orbita liegendes Organ. Er ist Teil des Sehorgans (Organon visus). Bei einem Erwachsenen beträgt der mittlere Durchmesser etwa 2,5 cm." },
+  { titel = "Aufbau", text = "Äußere Augenhaut (Tunica fibrosa bulbi, Tunica externa bulbi) … Sklera (Lederhaut) … Cornea (Hornhaut) … Mittlere Augenhaut oder Uvea (Tunica vasculosa bulbi, Tunica media bulbi) … Innere Augenhaut oder Retina (Tunica interna bulbi)" },
+  { titel = "Inhalt", text = "Der Bulbus oculi enthält unter anderem die für das Sehen mit dem Auge notwendigen optischen (Iris und Linse) und nervösen (Retina) Strukturen." },
+]
+
+[[organ]]
+id = "lingua"
+latein = "Lingua"
+deutsch = "Zunge"
+system = "Zunge"
+region = "Kopf"
+quelle = "doccheck-zunge"
+zanatomy = ["Tongue"]
+suchbegriffe = ["Glossa"]
+karte = [
+  { titel = "Lage", text = "Die Zunge ist ein längliches, von spezialisierter Schleimhaut überzogenes Muskelorgan, das zum oberen Verdauungstrakt zählt. Sie liegt auf dem Boden der Mundhöhle und füllt diese bei geschlossenen Kiefern fast ganz aus. … Die Zungenwurzel ist am Zungenbein (Os hyoideum) befestigt" },
+  { titel = "Aufbau", text = "Die Zunge wird makroskopisch in folgende Abschnitte eingeteilt: … Zungenwurzel (Radix linguae) … Zungenkörper (Corpus linguae) … Zungenspitze (Apex linguae)" },
+  { titel = "Funktion", text = "Nahrungstransport: Die Zunge verteilt die Nahrung zwischen den Zahnreihen und leitet den Nahrungsbrei in den Rachen weiter. … Geschmackswahrnehmung: Die Geschmacksknospen liefern dem Gehirn Informationen über die Qualität der Nahrung. … Sprechfunktion: Artikulation von Zungenlauten beim Sprechen." },
+  { titel = "Klinik", text = "Die Überprüfung der Zunge ist ein wichtiger Teil der körperlichen Untersuchung, die erste Hinweise auf den Gesundheitszustand des Patienten geben kann. … Himbeerzunge -> fieberhafte Infekte (z.B. Scharlach)" },
+]
+
+[[organ]]
+id = "glandula-parotidea-r"
+latein = "Glandula parotidea"
+deutsch = "Ohrspeicheldrüse"
+system = "Speicheldrüsen"
+region = "Kopf"
+quelle = "doccheck-ohrspeicheldruese"
+paarig = true
+zanatomy = ["Parotid gland.r"]
+suchbegriffe = ["Parotis", "Speicheldrüse"]
+karte = [
+  { titel = "Lage", text = "Die Ohrspeicheldrüse befindet sich zum überwiegenden Teil in der Fossa retromandibularis." },
+  { titel = "Aufbau", text = "Die paarigen Ohrspeicheldrüsen sind die größten Speicheldrüsen des menschlichen Körpers. … Ihr Ausführungsgang, der Ductus parotideus oder Stenon-Gang, verläuft über dem Musculus masseter, durchbricht den Musculus buccinator und mündet gegenüber dem zweiten oberen Molaren in der Papilla ductus parotidei in das Vestibulum oris der Mundhöhle." },
+  { titel = "Klinik", text = "Die häufigste Erkrankung der Ohrspeicheldrüse ist die durch Paramyxoviren ausgelöste Parotitis epidemica (Mumps), die hauptsächlich als Kinderkrankheit auftritt. … Die operative Entfernung von Parotistumoren ist schwierig, da es leicht zu einer Schädigung des Plexus parotideus kommen kann, die zu einer peripheren Fazialislähmung führt." },
+]
+
+[[organ]]
+id = "glandula-submandibularis-r"
+latein = "Glandula submandibularis"
+deutsch = "Unterkieferspeicheldrüse"
+system = "Speicheldrüsen"
+region = "Kopf"
+quelle = "doccheck-submandibularis"
+paarig = true
+zanatomy = ["Submandibular gland.r"]
+suchbegriffe = ["Speicheldrüse", "Unterkieferdrüse"]
+karte = [
+  { titel = "Lage", text = "Die Glandula submandibularis liegt in dem Trigonum submandibulare, in der Nische zwischen dem Unterkiefer (Mandibula) und dem Venter anterior und Venter posterior des Musculus digastricus." },
+  { titel = "Aufbau", text = "Die Glandula submandibularis ist eine gemischte seromuköse Speicheldrüse mit tubuloazinöser Architektur." },
+  { titel = "Funktion", text = "Die Glandula submandibularis gehört zu den großen Speicheldrüsen des Kopfes. Sie ist für ca. 70 % der Speichelproduktion verantwortlich." },
+  { titel = "Klinik", text = "Die Glandula submandibularis ist am häufigsten von Speichelsteinen (Sialolithiasis) befallen." },
+]
+
+[[organ]]
+id = "glandula-sublingualis-r"
+latein = "Glandula sublingualis"
+deutsch = "Unterzungenspeicheldrüse"
+system = "Speicheldrüsen"
+region = "Kopf"
+quelle = "doccheck-sublingualis"
+paarig = true
+zanatomy = ["Sublingual gland.r"]
+suchbegriffe = ["Speicheldrüse"]
+karte = [
+  { titel = "Lage", text = "Die Glandula sublingualis befindet sich - tief in die Mundschleimhaut eingebettet - unterhalb der Zunge im Spatium sublinguale." },
+  { titel = "Aufbau", text = "Die Glandula sublingualis ist eine unterhalb der Zunge befindliche Speicheldrüse. Sie ist die kleinste der drei großen Speicheldrüsen. … Die Unterzungenspeicheldrüse ist eine gemischte, jedoch überwiegend muköse Drüse, daher wird sie auch als mukoseröse Drüse bezeichnet." },
+]
+
+
+# ---- Quellen der Organe außerhalb des Skripts (nur diese beiden Hosts sind erlaubt, pipeline/inhalte.py: QUELLEN_HOSTS)
+
+[quellen.doccheck-larynx]
+titel = "DocCheck Flexikon: Larynx"
+url = "https://flexikon.doccheck.com/de/Larynx"
+
+[quellen.doccheck-schilddruese]
+titel = "DocCheck Flexikon: Schilddrüse"
+url = "https://flexikon.doccheck.com/de/Schilddr%C3%BCse"
+
+[quellen.doccheck-pharynx]
+titel = "DocCheck Flexikon: Pharynx"
+url = "https://flexikon.doccheck.com/de/Pharynx"
+
+[quellen.doccheck-grosshirn]
+titel = "DocCheck Flexikon: Großhirn"
+url = "https://flexikon.doccheck.com/de/Gro%C3%9Fhirn"
+
+[quellen.doccheck-kleinhirn]
+titel = "DocCheck Flexikon: Kleinhirn"
+url = "https://flexikon.doccheck.com/de/Kleinhirn"
+
+[quellen.doccheck-hirnstamm]
+titel = "DocCheck Flexikon: Hirnstamm"
+url = "https://flexikon.doccheck.com/de/Hirnstamm"
+
+[quellen.doccheck-bulbus-oculi]
+titel = "DocCheck Flexikon: Bulbus oculi"
+url = "https://flexikon.doccheck.com/de/Bulbus_oculi"
+
+[quellen.doccheck-zunge]
+titel = "DocCheck Flexikon: Zunge"
+url = "https://flexikon.doccheck.com/de/Zunge"
+
+[quellen.doccheck-ohrspeicheldruese]
+titel = "DocCheck Flexikon: Ohrspeicheldrüse"
+url = "https://flexikon.doccheck.com/de/Glandula_parotidea"
+
+[quellen.doccheck-submandibularis]
+titel = "DocCheck Flexikon: Glandula submandibularis"
+url = "https://flexikon.doccheck.com/de/Glandula_submandibularis"
+
+[quellen.doccheck-sublingualis]
+titel = "DocCheck Flexikon: Glandula sublingualis"
+url = "https://flexikon.doccheck.com/de/Glandula_sublingualis"

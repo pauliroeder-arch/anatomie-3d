@@ -28,6 +28,23 @@ test("Organe liegen im Rumpf, auch mit Region „Becken“", () => {
   assert.equal(gruppeVon({ typ: "knochen", region: "Becken" }), "untere");
 });
 
+test("Organe von Kopf und Hals (P5b) gehören zur Gruppe „Kopf & Hals“, Rumpforgane bleiben im Rumpf", () => {
+  for (const region of ["Kopf", "Hals"]) {
+    assert.equal(gruppeVon({ typ: "organ", region }), "kopf", region);
+    assert.equal(inRegion({ typ: "organ", region }, "rumpf"), false, region);
+    assert.equal(inRegion({ typ: "organ", region }, "kopf"), true, region);
+  }
+  assert.equal(inRegion({ typ: "organ", region: "Brustraum" }, "kopf"), false);
+  const organe = strukturen.filter((s) => s.typ === "organ");
+  const kopf = organe.filter((s) => gruppeVon(s) === "kopf").map((s) => s.id);
+  assert.deepEqual(kopf.sort(), [
+    "bulbus-oculi-l", "bulbus-oculi-r", "cerebellum", "cerebrum", "glandula-parotidea-l", "glandula-parotidea-r",
+    "glandula-sublingualis-l", "glandula-sublingualis-r", "glandula-submandibularis-l", "glandula-submandibularis-r",
+    "glandula-thyroidea", "larynx", "lingua", "pharynx", "truncus-encephali",
+  ]);
+  assert.ok(organe.filter((s) => gruppeVon(s) === "rumpf").length >= 31);
+});
+
 test("Filter: alle zeigt alles, eine Gruppe nur sich und Unklares", () => {
   assert.deepEqual(ausgeblendeteIds(strukturen, "alle"), []);
   const nurObere = ausgeblendeteIds(strukturen, "obere");
