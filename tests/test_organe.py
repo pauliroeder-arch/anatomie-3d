@@ -44,13 +44,13 @@ def test_inhalt_der_spec(organe):
     nach_id = {o.id: o for o in organe}
     assert nach_id["cor"].zanatomy == ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"]
     assert len(nach_id["pulmo-dexter"].zanatomy) == 3 and len(nach_id["pulmo-sinister"].zanatomy) == 2
-    assert {o.id for o in organe if o.kurve} == {"oesophagus", "intestinum-tenue", "ureter-r", "ureter-l"}
+    assert {o.id for o in organe if o.kurve and o.ebene != "nerven"} == {"oesophagus", "intestinum-tenue", "ureter-r", "ureter-l"}
     assert nach_id["intestinum-tenue"].zanatomy == ["Jejunum"]
     assert [o.id for o in organe if o.durchsichtig] == ["pleura"]
     colon = [o for o in organe if o.id.startswith("colon-")]
     assert [o.id for o in colon] == ["colon-ascendens", "colon-transversum", "colon-descendens", "colon-sigmoideum"]
     assert all({"Colon", "Dickdarm"} <= set(o.suchbegriffe) for o in colon)
-    ohne = [o.id for o in organe if not o.zanatomy]
+    ohne = [o.id for o in organe if not o.zanatomy and not o.bau]
     assert ohne == ["caecum", "rectum"]
     assert all(nach_id[i].hinweis == "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle)." for i in ohne)
 
@@ -99,8 +99,9 @@ def test_unbekanntes_feld_und_abschnitt(tmp_path):
 
 
 def test_strukturen_nach_schnittstelle(strukturen):
-    # 29 Rumpforgane mit 3D (25 + 4 linke Zwillinge), Caecum, Rectum und 15 Organe von Kopf und Hals (P5b)
-    assert len(strukturen) == 31 + 15
+    # 29 Rumpforgane mit 3D (25 + 4 linke Zwillinge), Caecum, Rectum, 15 Organe von Kopf und Hals (P5b) und
+    # 9 Einträge des Nervensystems (Rückenmark, Conus, Cauda equina, Wurzeln, Spinalganglien; ebene „nerven“)
+    assert len(strukturen) == 31 + 15 + 9
     cor = strukturen["cor"]
     assert cor["typ"] == "organ" and cor["system"] == "Brustraum" and "seite" not in cor
     assert cor["latein"] == "Cor" and cor["deutsch"] == "Herz"

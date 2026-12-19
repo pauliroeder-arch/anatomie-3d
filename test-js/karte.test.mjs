@@ -193,3 +193,10 @@ test("Karte: Liste mit offen: true ist offen, ohne offen bleibt sie zu", () => {
   const karte = karteModell(muskel, nachId);
   assert.deepEqual(karte.listen.map((l) => [l.titel, l.offen]), [["Nerv", true], ["Muskeln", false]]);
 });
+
+test("karteModell: Einträge der Nervenebene nennen ZNS oder PNS (Feld teil), andere haben keins", () => {
+  const rueckenmark = { id: "medulla-spinalis", typ: "organ", ebene: "nerven", teil: "ZNS", latein: "Medulla spinalis", deutsch: "Rückenmark", kern: ["**Lage:** im Spinalkanal"] };
+  const herz = { id: "cor", typ: "organ", ebene: "organe", latein: "Cor", deutsch: "Herz", kern: [] };
+  assert.equal(karteModell(rueckenmark, new Map()).teil, "ZNS");
+  assert.equal("teil" in karteModell(herz, new Map()), false);
+});

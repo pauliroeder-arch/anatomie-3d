@@ -55,15 +55,22 @@ def _erwartet():
     return {n.id for n in lade_nerven(Path(__file__).resolve().parents[1] / "content" / "nerven.toml") if n.zanatomy}
 
 
+def _zns_ids():
+    from pipeline.organe import lade_organe
+
+    return {o.id for o in lade_organe(Path(__file__).resolve().parents[1] / "content" / "organe.toml") if o.ebene == "nerven" and (o.zanatomy or o.bau)}
+
+
 def test_ausgeliefertes_modell():
     from tests.test_baendermodell import _gltf_json
 
-    assert GLB.stat().st_size <= 1.0 * 1024 * 1024  # Bein + Arm und Rumpf (Stufe 6d)
+    assert GLB.stat().st_size <= 1.25 * 1024 * 1024  # Bein, Arm und Rumpf (Stufe 6d) und das Nervensystem (Gehirn auf 15 %, Rückenmark, Wurzeln)
     namen = {n["name"] for n in _gltf_json(GLB)["nodes"] if "name" in n and not n["name"].endswith("__konstruiert")}
     assert len(_erwartet()) == 64
     if namen < _erwartet():
         pytest.skip("app/models/nerven.glb ist noch nicht mit den Nerven von Arm und Rumpf gebaut (Stufe 6d)")
-    assert namen == _erwartet()
+    assert namen - _erwartet() == _zns_ids()  # dazu die Knoten des Nervensystems (content/organe.toml, ebene „nerven“)
+    assert _erwartet() <= namen
 
 
 def test_links_ist_spiegelbild():

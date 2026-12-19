@@ -5,6 +5,8 @@ export const ORGAN_SYSTEME = [
   "Brustraum", "Oberbauch", "Darm", "Harnorgane", "Becken",
   // Kopf und Hals (P5b): je Organgruppe ein Farbton
   "Gehirn", "Auge", "Zunge", "Speicheldrüsen", "Kehlkopf", "Rachen", "Schilddrüse",
+  // Nervenebene: Gehirn und Rückenmark (ZNS), Wurzeln, Spinalganglien und Cauda equina (PNS)
+  "Rückenmark", "Spinalnerven",
 ];
 
 /** Kartenzeilen eines Organs stehen in `karte` (Schnittstelle von Stufe 7), die anderen Typen nennen sie `kern`.

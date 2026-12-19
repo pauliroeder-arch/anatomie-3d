@@ -16,7 +16,8 @@ PACKAGE = WURZEL / "package.json"
 def organe():
     from pipeline.organe import lade_organe
 
-    return lade_organe(WURZEL / "content" / "organe.toml")
+    # Die Einträge der Nervenebene (Gehirn, Rückenmark, Wurzeln) baut pipeline/zns.py in nerven.glb (tests/test_zns.py)
+    return [o for o in lade_organe(WURZEL / "content" / "organe.toml") if o.ebene != "nerven"]
 
 
 @pytest.fixture(scope="module")
@@ -43,7 +44,7 @@ def test_jedes_organ_mit_modell_hat_einen_knoten(teile, organe):
     knoten, bericht = teile
     erwartet = [o.id for o in organe if o.zanatomy]
     assert sorted(knoten) == sorted(erwartet) == sorted(bericht)
-    assert len(erwartet) == 29 + 15  # Rumpf und Kopf/Hals (P5b)
+    assert len(erwartet) == 29 + 12  # Rumpf und Kopf/Hals (P5b) ohne das Gehirn (liegt in nerven.glb)
     for kennung, (p, d) in knoten.items():
         assert len(p) and len(d) and d.min() >= 0 and d.max() == len(p) - 1, kennung
         assert np.all(np.isfinite(p)), kennung

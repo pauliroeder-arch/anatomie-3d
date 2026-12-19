@@ -47,6 +47,7 @@ export function karteModell(struktur, nachId) {
   const hinweise = [struktur.hinweis, struktur.im_skript === false ? NICHT_IM_SKRIPT : ""].filter(Boolean);
   return {
     typ: struktur.typ,
+    ...(struktur.teil ? { teil: struktur.teil } : {}),
     titel: struktur.latein,
     untertitel: gleichnamige > 1 ? mitSeite(struktur.deutsch, struktur.seite) : struktur.deutsch ?? "",
     kern: [...zeilen.slice(0, KERN_MAX), ...funktion.slice(0, 1)].map(fettTeile),

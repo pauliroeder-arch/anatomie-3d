@@ -488,6 +488,30 @@
   "doccheck-sublingualis": {
    "titel": "DocCheck Flexikon: Glandula sublingualis",
    "url": "https://flexikon.doccheck.com/de/Glandula_sublingualis"
+  },
+  "doccheck-rueckenmark": {
+   "titel": "DocCheck Flexikon: Rückenmark",
+   "url": "https://flexikon.doccheck.com/de/R%C3%BCckenmark"
+  },
+  "doccheck-conus-medullaris": {
+   "titel": "DocCheck Flexikon: Conus medullaris",
+   "url": "https://flexikon.doccheck.com/de/Conus_medullaris"
+  },
+  "doccheck-cauda-equina": {
+   "titel": "DocCheck Flexikon: Cauda equina",
+   "url": "https://flexikon.doccheck.com/de/Cauda_equina"
+  },
+  "doccheck-spinalnerv": {
+   "titel": "DocCheck Flexikon: Spinalnerv",
+   "url": "https://flexikon.doccheck.com/de/Spinalnerv"
+  },
+  "doccheck-spinalganglion": {
+   "titel": "DocCheck Flexikon: Spinalganglion",
+   "url": "https://flexikon.doccheck.com/de/Spinalganglion"
+  },
+  "wikipedia-rueckenmark": {
+   "titel": "Wikipedia: Rückenmark",
+   "url": "https://de.wikipedia.org/wiki/R%C3%BCckenmark"
   }
  },
  "gelenke": [
@@ -42823,7 +42847,8 @@
   {
    "id": "cerebrum",
    "typ": "organ",
-   "ebene": "organe",
+   "ebene": "nerven",
+   "teil": "ZNS",
    "latein": "Cerebrum",
    "deutsch": "Großhirn",
    "region": "Kopf",
@@ -42857,7 +42882,8 @@
   {
    "id": "cerebellum",
    "typ": "organ",
-   "ebene": "organe",
+   "ebene": "nerven",
+   "teil": "ZNS",
    "latein": "Cerebellum",
    "deutsch": "Kleinhirn",
    "region": "Kopf",
@@ -42890,7 +42916,8 @@
   {
    "id": "truncus-encephali",
    "typ": "organ",
-   "ebene": "organe",
+   "ebene": "nerven",
+   "teil": "ZNS",
    "latein": "Truncus encephali",
    "deutsch": "Hirnstamm",
    "region": "Kopf",
@@ -43201,6 +43228,348 @@
    ],
    "suchbegriffe": [
     "Speicheldrüse"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "medulla-spinalis",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "ZNS",
+   "latein": "Medulla spinalis",
+   "deutsch": "Rückenmark",
+   "region": "Wirbelsäule",
+   "system": "Rückenmark",
+   "karte": [
+    "**Lage:** Das Rückenmark (Medulla spinalis) ist ein Teil des zentralen Nervensystems (ZNS), das innerhalb der Wirbelsäule im Spinalkanal verläuft. Es ist eine Verbindungsstruktur zwischen den Nerven der Körperperipherie und dem Gehirn.",
+    "**Segmente:** Zervikalmark (Pars cervicalis medullae spinalis): Segmente C1 bis C8 … Thorakalmark (Pars thoracalis medullae spinalis): Segmente Th1 bis Th12 … Lumbalmark (Pars lumbalis medullae spinalis): Segmente L1 bis L5 … Sakralmark (Pars sacralis medullae spinalis): Segmente S1 bis S5",
+    "**Verdickungen:** Im Bereich des Zervikalmarks und des Lumbalmarks weist das Rückenmark eine makroskopisch sichtbare Dickenzunahme auf, die durch die in diesen Bereichen erhöhte Nervenzelldichte bedingt ist. Die beiden Abschnitte bezeichnet man als Intumescentia cervicalis und Intumescentia lumbosacralis. Sie sind auf die hier entspringenden Extremitätennerven zurückzuführen.",
+    "**Ende:** endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts."
+   ],
+   "kern": [
+    "**Lage:** Das Rückenmark (Medulla spinalis) ist ein Teil des zentralen Nervensystems (ZNS), das innerhalb der Wirbelsäule im Spinalkanal verläuft. Es ist eine Verbindungsstruktur zwischen den Nerven der Körperperipherie und dem Gehirn.",
+    "**Segmente:** Zervikalmark (Pars cervicalis medullae spinalis): Segmente C1 bis C8 … Thorakalmark (Pars thoracalis medullae spinalis): Segmente Th1 bis Th12 … Lumbalmark (Pars lumbalis medullae spinalis): Segmente L1 bis L5 … Sakralmark (Pars sacralis medullae spinalis): Segmente S1 bis S5",
+    "**Verdickungen:** Im Bereich des Zervikalmarks und des Lumbalmarks weist das Rückenmark eine makroskopisch sichtbare Dickenzunahme auf, die durch die in diesen Bereichen erhöhte Nervenzelldichte bedingt ist. Die beiden Abschnitte bezeichnet man als Intumescentia cervicalis und Intumescentia lumbosacralis. Sie sind auf die hier entspringenden Extremitätennerven zurückzuführen.",
+    "**Ende:** endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts."
+   ],
+   "mehr": [
+    "**Wurzeln:** Zwischen dem Hinter- und Seitenstrang treten im Sulcus lateralis posterior die Radices posteriores (Hinterwurzeln) der Spinalnerven aus dem Rückenmark aus. Die Radices anteriores (Vorderwurzeln) verlassen das Rückenmark zwischen dem Seiten- und dem Vorderstrang im Sulcus lateralis anterior.",
+    "**Topografie:** Die Lage der Rückenmarkssegmente stimmt topografisch nicht mit den Wirbelkörpern überein. Während des Wachstums des Menschen wächst die Wirbelsäule schneller als das Rückenmark, so dass das Rückenmark auf Höhe des 1. oder 2. Lendenwirbels im so genannten Conus medullaris endet.",
+    "**Pyramidenbahn:** Pyramidenkreuzung: etwa 70–90 % der Fasern kreuzen und ziehen im Tractus corticospinalis lateralis abwärts.",
+    "**Klinik:** Rückenmarksverletzungen können durch Druck (Tumor), Durchtrennung (Querschnittslähmung), Entzündungen (Myelitis), Durchblutungsstörungen, Einblutungen (Hämatomyelie) oder degenerative Prozesse ausgelöst werden."
+   ],
+   "listen": [],
+   "hinweis": "Im 3D-Modell folgt das Mark der Achse aus Z-Anatomy (Medulla oblongata bis Conusspitze); die Dicke mit den beiden Verdickungen ist nachempfunden, ohne graue und weiße Substanz.",
+   "quellen": [
+    "doccheck-rueckenmark",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Rückenmark",
+    "Medulla spinalis",
+    "Myelon",
+    "Spinalmark",
+    "Intumescentia cervicalis",
+    "Intumescentia lumbosacralis",
+    "Halsmark",
+    "Lendenmark",
+    "ZNS"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "conus-medullaris",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "ZNS",
+   "latein": "Conus medullaris",
+   "deutsch": "Markkegel",
+   "region": "Wirbelsäule",
+   "system": "Rückenmark",
+   "karte": [
+    "**Lage:** Als Conus medullaris bezeichnet man das konisch zulaufende, kaudale Ende des Rückenmarks.",
+    "**Höhe:** Der Conus medullaris befindet sich beim Erwachsenen meist in Höhe des 1. oder 2. Lendenwirbels. Normvarianten können vom 12. Brustwirbel bis zum 3 Lendenwirbel reichen.",
+    "**Ende:** endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts.",
+    "**Filum terminale:** Die von hier weiter nach kaudal ziehenden Spinalnervenwurzeln nennt man Cauda equina, die Verlängerung der Pia mater spinalis heißt Filum terminale."
+   ],
+   "kern": [
+    "**Lage:** Als Conus medullaris bezeichnet man das konisch zulaufende, kaudale Ende des Rückenmarks.",
+    "**Höhe:** Der Conus medullaris befindet sich beim Erwachsenen meist in Höhe des 1. oder 2. Lendenwirbels. Normvarianten können vom 12. Brustwirbel bis zum 3 Lendenwirbel reichen.",
+    "**Ende:** endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts.",
+    "**Filum terminale:** Die von hier weiter nach kaudal ziehenden Spinalnervenwurzeln nennt man Cauda equina, die Verlängerung der Pia mater spinalis heißt Filum terminale."
+   ],
+   "mehr": [
+    "**Aszensus:** Da die Wirbelsäule schneller wächst als das Rückenmark, verlagert sich der Conus medullaris im Laufe des Längenwachstums immer mehr nach kranial. Bei der Geburt liegt der Conus medullaris etwa noch auf der Höhe des 3. Lendenwirbels.",
+    "**Häufigkeit:** beim ausgewachsenen Menschen endet das Rückenmark in 95 % der Fälle auf Höhe von L2 oder höher.",
+    "**Endfaden:** Dessen Spitze setzt das etwa 1 mm dicke Filum terminale (Endfaden) fort",
+    "**Klinik:** Ein Querschnittsyndrom auf der Höhe des Conus medullaris bezeichnet man als Konus-Syndrom. Es ist durch die Schädigung der Rückenmarkssegmente S2-S5 gekennzeichnet"
+   ],
+   "listen": [],
+   "hinweis": "Im 3D-Modell endet die Achse aus Z-Anatomy in Höhe des 2. Lendenwirbels; der Kegel ist nachempfunden.",
+   "quellen": [
+    "doccheck-conus-medullaris",
+    "wikipedia-rueckenmark",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Conus",
+    "Markkegel",
+    "Rückenmarksende",
+    "Konus-Syndrom"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "cauda-equina",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "PNS",
+   "latein": "Cauda equina",
+   "deutsch": "Pferdeschweif",
+   "region": "Wirbelsäule",
+   "system": "Spinalnerven",
+   "karte": [
+    "**Lage:** Die Cauda equina ist eine Ansammlung intradural verlaufender Spinalnervenwurzeln am Ende des Rückenmarks.",
+    "**Entstehung:** Die Cauda equina entsteht durch das ungleiche Längenwachstum von Rückenmark und Wirbelsäule. Das Rückenmark reicht nur bis in Höhe des 1. oder 2. Lendenwirbels. Die Spinalnervenwurzeln der unteren Rückenmarkssegmente verlaufen dadurch wie ein \"Pferdeschweif\" vom unteren Ende des Rückenmarks zu den Foramina intervertebralia, wo sie aus der Wirbelsäule austreten.",
+    "**Ende:** endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts.",
+    "**Klinik:** Die neurologischen Ausfallsstörungen, die bei einer massiven Quetschung der Cauda equina auftreten, bezeichnet man als Cauda-Equina-Syndrom."
+   ],
+   "kern": [
+    "**Lage:** Die Cauda equina ist eine Ansammlung intradural verlaufender Spinalnervenwurzeln am Ende des Rückenmarks.",
+    "**Entstehung:** Die Cauda equina entsteht durch das ungleiche Längenwachstum von Rückenmark und Wirbelsäule. Das Rückenmark reicht nur bis in Höhe des 1. oder 2. Lendenwirbels. Die Spinalnervenwurzeln der unteren Rückenmarkssegmente verlaufen dadurch wie ein \"Pferdeschweif\" vom unteren Ende des Rückenmarks zu den Foramina intervertebralia, wo sie aus der Wirbelsäule austreten.",
+    "**Ende:** endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts.",
+    "**Klinik:** Die neurologischen Ausfallsstörungen, die bei einer massiven Quetschung der Cauda equina auftreten, bezeichnet man als Cauda-Equina-Syndrom."
+   ],
+   "mehr": [
+    "**Lumbalpunktion:** Dieser Umstand erlaubt eine Lumbalpunktion, bei der Liquor zu diagnostischen Zwecken aus dem Rückenmarkskanal entnommen wird, ohne bleibende Schäden hervorzurufen."
+   ],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Wurzelfasern unterhalb des Conus (aus Z-Anatomy, gespiegelt) mit dem mittigen Faden, dem Filum terminale.",
+   "quellen": [
+    "doccheck-cauda-equina",
+    "doccheck-rueckenmark",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Cauda",
+    "Pferdeschweif",
+    "Cauda-equina-Syndrom",
+    "Filum terminale",
+    "Lumbalpunktion"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "radices-anteriores-r",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "PNS",
+   "latein": "Radices anteriores",
+   "deutsch": "Vorderwurzeln",
+   "region": "Wirbelsäule",
+   "system": "Spinalnerven",
+   "seite": "rechts",
+   "karte": [
+    "**Aufbau:** Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern).",
+    "**Austritt:** Die Radices anteriores (Vorderwurzeln) verlassen das Rückenmark zwischen dem Seiten- und dem Vorderstrang im Sulcus lateralis anterior.",
+    "**Weg zum Muskel:** Vorderwurzel → Spinalnerv → Plexus → Nerv → motorische Endplatte → Muskel."
+   ],
+   "kern": [
+    "**Aufbau:** Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern).",
+    "**Austritt:** Die Radices anteriores (Vorderwurzeln) verlassen das Rückenmark zwischen dem Seiten- und dem Vorderstrang im Sulcus lateralis anterior.",
+    "**Weg zum Muskel:** Vorderwurzel → Spinalnerv → Plexus → Nerv → motorische Endplatte → Muskel."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Wurzeln der Segmente C2 bis L2 aus Z-Anatomy; die tieferen Wurzeln laufen in der Cauda equina.",
+   "quellen": [
+    "doccheck-spinalnerv",
+    "doccheck-rueckenmark",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Vorderwurzel",
+    "Radix anterior",
+    "Wurzel",
+    "motorische Wurzel",
+    "Spinalnervenwurzel"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "radices-anteriores-l",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "PNS",
+   "latein": "Radices anteriores",
+   "deutsch": "Vorderwurzeln",
+   "region": "Wirbelsäule",
+   "system": "Spinalnerven",
+   "seite": "links",
+   "karte": [
+    "**Aufbau:** Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern).",
+    "**Austritt:** Die Radices anteriores (Vorderwurzeln) verlassen das Rückenmark zwischen dem Seiten- und dem Vorderstrang im Sulcus lateralis anterior.",
+    "**Weg zum Muskel:** Vorderwurzel → Spinalnerv → Plexus → Nerv → motorische Endplatte → Muskel."
+   ],
+   "kern": [
+    "**Aufbau:** Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern).",
+    "**Austritt:** Die Radices anteriores (Vorderwurzeln) verlassen das Rückenmark zwischen dem Seiten- und dem Vorderstrang im Sulcus lateralis anterior.",
+    "**Weg zum Muskel:** Vorderwurzel → Spinalnerv → Plexus → Nerv → motorische Endplatte → Muskel."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Wurzeln der Segmente C2 bis L2 aus Z-Anatomy; die tieferen Wurzeln laufen in der Cauda equina.",
+   "quellen": [
+    "doccheck-spinalnerv",
+    "doccheck-rueckenmark",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Vorderwurzel",
+    "Radix anterior",
+    "Wurzel",
+    "motorische Wurzel",
+    "Spinalnervenwurzel"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "radices-posteriores-r",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "PNS",
+   "latein": "Radices posteriores",
+   "deutsch": "Hinterwurzeln",
+   "region": "Wirbelsäule",
+   "system": "Spinalnerven",
+   "seite": "rechts",
+   "karte": [
+    "**Aufbau:** Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern). In die Radix posterior ist jeweils ein Spinalganglion eingeschaltet.",
+    "**Eintritt:** Zwischen dem Hinter- und Seitenstrang treten im Sulcus lateralis posterior die Radices posteriores (Hinterwurzeln) der Spinalnerven aus dem Rückenmark aus.",
+    "**Weg der Sensibilität:** Weg: Rezeptor → peripherer Nerv (Afferenz) → Hinterwurzel → Hinterstrangbahn oder Tractus spinothalamicus, je nach Qualität des Reizes → Thalamus („Tor zum Bewusstsein“) → sensorischer Kortex."
+   ],
+   "kern": [
+    "**Aufbau:** Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern). In die Radix posterior ist jeweils ein Spinalganglion eingeschaltet.",
+    "**Eintritt:** Zwischen dem Hinter- und Seitenstrang treten im Sulcus lateralis posterior die Radices posteriores (Hinterwurzeln) der Spinalnerven aus dem Rückenmark aus.",
+    "**Weg der Sensibilität:** Weg: Rezeptor → peripherer Nerv (Afferenz) → Hinterwurzel → Hinterstrangbahn oder Tractus spinothalamicus, je nach Qualität des Reizes → Thalamus („Tor zum Bewusstsein“) → sensorischer Kortex."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Wurzeln der Segmente C2 bis L2 aus Z-Anatomy; die tieferen Wurzeln laufen in der Cauda equina.",
+   "quellen": [
+    "doccheck-spinalnerv",
+    "doccheck-rueckenmark",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Hinterwurzel",
+    "Radix posterior",
+    "Wurzel",
+    "sensible Wurzel",
+    "Spinalnervenwurzel"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "radices-posteriores-l",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "PNS",
+   "latein": "Radices posteriores",
+   "deutsch": "Hinterwurzeln",
+   "region": "Wirbelsäule",
+   "system": "Spinalnerven",
+   "seite": "links",
+   "karte": [
+    "**Aufbau:** Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern). In die Radix posterior ist jeweils ein Spinalganglion eingeschaltet.",
+    "**Eintritt:** Zwischen dem Hinter- und Seitenstrang treten im Sulcus lateralis posterior die Radices posteriores (Hinterwurzeln) der Spinalnerven aus dem Rückenmark aus.",
+    "**Weg der Sensibilität:** Weg: Rezeptor → peripherer Nerv (Afferenz) → Hinterwurzel → Hinterstrangbahn oder Tractus spinothalamicus, je nach Qualität des Reizes → Thalamus („Tor zum Bewusstsein“) → sensorischer Kortex."
+   ],
+   "kern": [
+    "**Aufbau:** Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern). In die Radix posterior ist jeweils ein Spinalganglion eingeschaltet.",
+    "**Eintritt:** Zwischen dem Hinter- und Seitenstrang treten im Sulcus lateralis posterior die Radices posteriores (Hinterwurzeln) der Spinalnerven aus dem Rückenmark aus.",
+    "**Weg der Sensibilität:** Weg: Rezeptor → peripherer Nerv (Afferenz) → Hinterwurzel → Hinterstrangbahn oder Tractus spinothalamicus, je nach Qualität des Reizes → Thalamus („Tor zum Bewusstsein“) → sensorischer Kortex."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Wurzeln der Segmente C2 bis L2 aus Z-Anatomy; die tieferen Wurzeln laufen in der Cauda equina.",
+   "quellen": [
+    "doccheck-spinalnerv",
+    "doccheck-rueckenmark",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Hinterwurzel",
+    "Radix posterior",
+    "Wurzel",
+    "sensible Wurzel",
+    "Spinalnervenwurzel"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "ganglia-spinalia-r",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "PNS",
+   "latein": "Ganglion spinale",
+   "deutsch": "Spinalganglion",
+   "region": "Wirbelsäule",
+   "system": "Spinalnerven",
+   "seite": "rechts",
+   "karte": [
+    "**Lage:** Ein Spinalganglion ist eine Ansammlung von Nervenzellkörpern (Ganglion), die man an der dorsalen Wurzel (Radix posterior) jedes Spinalnerven antrifft. … Die Spinalganglien befinden sich im bzw. an den Foramina intervertebralia der Wirbelsäule zwischen zwei benachbarten Wirbeln. Sie sind etwa 4 bis 7 mm groß und haben eine spindelförmige Gestalt.",
+    "**Erstes Neuron:** Der Zellkörper des 1. Neurons liegt im Spinalganglion."
+   ],
+   "kern": [
+    "**Lage:** Ein Spinalganglion ist eine Ansammlung von Nervenzellkörpern (Ganglion), die man an der dorsalen Wurzel (Radix posterior) jedes Spinalnerven antrifft. … Die Spinalganglien befinden sich im bzw. an den Foramina intervertebralia der Wirbelsäule zwischen zwei benachbarten Wirbeln. Sie sind etwa 4 bis 7 mm groß und haben eine spindelförmige Gestalt.",
+    "**Erstes Neuron:** Der Zellkörper des 1. Neurons liegt im Spinalganglion."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-spinalganglion",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Spinalganglien",
+    "Dorsalganglion",
+    "Hinterwurzelganglion",
+    "Ganglion sensorium nervi spinalis"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "ganglia-spinalia-l",
+   "typ": "organ",
+   "ebene": "nerven",
+   "teil": "PNS",
+   "latein": "Ganglion spinale",
+   "deutsch": "Spinalganglion",
+   "region": "Wirbelsäule",
+   "system": "Spinalnerven",
+   "seite": "links",
+   "karte": [
+    "**Lage:** Ein Spinalganglion ist eine Ansammlung von Nervenzellkörpern (Ganglion), die man an der dorsalen Wurzel (Radix posterior) jedes Spinalnerven antrifft. … Die Spinalganglien befinden sich im bzw. an den Foramina intervertebralia der Wirbelsäule zwischen zwei benachbarten Wirbeln. Sie sind etwa 4 bis 7 mm groß und haben eine spindelförmige Gestalt.",
+    "**Erstes Neuron:** Der Zellkörper des 1. Neurons liegt im Spinalganglion."
+   ],
+   "kern": [
+    "**Lage:** Ein Spinalganglion ist eine Ansammlung von Nervenzellkörpern (Ganglion), die man an der dorsalen Wurzel (Radix posterior) jedes Spinalnerven antrifft. … Die Spinalganglien befinden sich im bzw. an den Foramina intervertebralia der Wirbelsäule zwischen zwei benachbarten Wirbeln. Sie sind etwa 4 bis 7 mm groß und haben eine spindelförmige Gestalt.",
+    "**Erstes Neuron:** Der Zellkörper des 1. Neurons liegt im Spinalganglion."
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-spinalganglion",
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Spinalganglien",
+    "Dorsalganglion",
+    "Hinterwurzelganglion",
+    "Ganglion sensorium nervi spinalis"
    ],
    "im_skript": false
   }
