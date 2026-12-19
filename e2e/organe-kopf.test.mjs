@@ -22,8 +22,9 @@ async function oeffne(t, ebenen = ["organe"]) {
   const g = await oeffneApp(browser, server.url, { breite: 1000, hoehe: 800, kontext: { reducedMotion: "reduce" } });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => (window.__atlas.viewer.bildzeitHaken = 5)));
+  // Das Gehirn liegt seit dem ZNS-Auftrag in der Nervenebene (nerven.glb), nicht mehr bei den Organen.
   await g.seite.evaluate(async (liste) => {
-    for (const e of liste) await window.__atlas.zeigeEbene(e, true);
+    for (const e of [...liste, "nerven"]) await window.__atlas.zeigeEbene(e, true);
   }, ebenen);
   await g.seite.waitForFunction(() => window.__atlas.viewer.objekte.has("cerebrum") && window.__atlas.viewer.objekte.has("cor"), null, { timeout: 60000 });
   return g;

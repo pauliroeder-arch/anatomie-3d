@@ -68,6 +68,15 @@ for (const [name, g] of Object.entries(GERAETE)) {
   await bild("13-gehirn-seitlich");
   await ansicht(KOPF, [0, 0.1, 1]);
   await bild("14-gehirn-vorn");
+  // Tour „ZNS – vom Gehirn zum Nerv“: je Station ein Bild
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  await seite.evaluate(() => window.__atlas.touren.starte("zns"));
+  for (let i = 1; i <= 7; i += 1) {
+    await seite.waitForFunction((n) => window.__atlas.touren.stand()?.schritt === n - 1, i, { timeout: 30000 });
+    await seite.waitForTimeout(1200);
+    await bild(`tour-${i}`);
+    if (i < 7) await seite.locator("#tour-weiter").click();
+  }
   if (konsolenfehler.length) console.error(name, "Konsolenfehler:", konsolenfehler);
 }
 await browser.close();
