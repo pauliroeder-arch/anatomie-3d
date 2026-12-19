@@ -122,3 +122,46 @@ test("404.html leitet in den Projektordner um", { timeout: 60_000 }, async (t) =
   await seite.goto(`${server.url}404.html`);
   await seite.waitForURL(server.url);
 });
+
+// iOS-Home-Bildschirm-App: innerHeight kommt um die Statusleiste (54 px) zu kurz, matchMedia/navigator melden Standalone.
+const standaloneVortaeuschen = (kuerzung) => (seite) =>
+  seite.addInitScript((k) => {
+    const echt = Object.getOwnPropertyDescriptor(window, "innerHeight");
+    Object.defineProperty(window, "innerHeight", { configurable: true, get: () => echt.get.call(window) - k });
+    Object.defineProperty(navigator, "standalone", { configurable: true, get: () => true });
+    const mm = window.matchMedia.bind(window);
+    window.matchMedia = (q) => (/display-mode:\s*standalone/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : mm(q));
+  }, kuerzung);
+
+const telefon = { breite: 390, hoehe: 844, skala: 1, kontext: { hasTouch: true, isMobile: true } };
+
+test("Home-Bildschirm-App (Standalone, Fenster 54 px zu kurz): Bühne und Dock reichen bis unten, kein Streifen", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, { ...telefon, vorher: standaloneVortaeuschen(54) });
+  assert.equal(await seite.evaluate(() => document.documentElement.hasAttribute("data-vollbild")), true);
+  const masse = await seite.evaluate(() => {
+    const r = (s) => document.querySelector(s).getBoundingClientRect();
+    return { app: getComputedStyle(document.documentElement).getPropertyValue("--app-h"), screen: screen.height, body: r("body").bottom, buehne: r(".buehne").bottom, dock: r(".ebenen").bottom };
+  });
+  assert.equal(masse.app.trim(), `${masse.screen}px`);
+  assert.equal(masse.body, masse.screen);
+  assert.equal(masse.buehne, masse.screen);
+  assert.ok(Math.abs(masse.dock - (masse.screen - 10)) <= 1, `Dock endet bei ${masse.dock}, erwartet ${masse.screen - 10}`);
+  // Pixelprobe: unterste Zeile ist dunkel wie die Bühne (kein heller Streifen).
+  const png = await seite.screenshot({ clip: { x: 0, y: masse.screen - 2, width: 390, height: 2 } });
+  const probe = await seite.evaluate(async (b64) => {
+    const bild = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+    const c = new OffscreenCanvas(bild.width, bild.height).getContext("2d");
+    c.drawImage(bild, 0, 0);
+    const d = c.getImageData(0, bild.height - 1, bild.width, 1).data;
+    let hell = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 3 * 90) hell++;
+    return { hell, breite: bild.width };
+  }, png.toString("base64"));
+  assert.equal(probe.hell, 0, "heller Streifen am unteren Rand");
+});
+
+test("normaler Modus (kein Standalone): nichts ändert sich", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, telefon);
+  assert.equal(await seite.evaluate(() => document.documentElement.hasAttribute("data-vollbild")), false);
+  assert.equal(await seite.evaluate(() => document.documentElement.style.getPropertyValue("--app-h")), "");
+});
