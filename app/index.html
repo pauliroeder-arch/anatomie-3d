@@ -669,7 +669,7 @@ body.tastatur .karte[data-quiz="frage"] { max-height: min(calc(var(--voll-h, 100
 .quellen h3 { margin: 22px 0 6px; font: 600 14px/1.3 var(--ui); color: var(--leise); }
 .quellen p { margin: 0 0 10px; }
 .quellen a { color: var(--eis); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.tasten { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
+.tasten, .gesten-liste { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
 kbd {
   display: inline-block; min-width: 1.6em; padding: 1px 6px; text-align: center; border-radius: 6px; font: 600 12.5px/1.5 var(--ui);
   color: var(--text); background: var(--glas-hell-2); border: 1px solid var(--haar-2); box-shadow: inset 0 -1px 0 var(--haar);
@@ -1395,7 +1395,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
     <li><kbd>Esc</kbd>: Vorschläge, Karte oder Isolierung schließen</li>
   </ul>
   <h3>Gesten</h3>
-  <ul class="tasten">
+  <ul class="gesten-liste">
     <li><strong>Drehen:</strong> ein Finger ziehen, Maus ziehen. Gedreht wird um den Punkt, der in der Bildmitte liegt.</li>
     <li><strong>Zoomen:</strong> zwei Finger spreizen oder Mausrad, auf die Stelle unter den Fingern bzw. dem Zeiger.</li>
     <li><strong>Verschieben:</strong> zwei Finger zusammen bewegen, rechte Maustaste oder <kbd>Shift</kbd> + Ziehen.</li>
