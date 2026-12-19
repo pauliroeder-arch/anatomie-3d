@@ -46,6 +46,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - **Knochen-Relief + Punkte optimal sichtbar:** `docs/superpowers/specs/2026-12-18-knochen-relief-design.md` (Nutzerwunsch 18.12.; Kind-Chat holt `daten/` selbst; starten nach P1b-Merge, nutzt ggf. `viewer.zeigePunkt` aus P1b)
 - **Bewegungs-Modus + Gelenkmessung:** `docs/superpowers/specs/2026-12-18-bewegung-design.md` (starten, sobald P1b mit `zeigen.js` gemergt ist)
 
+- **P14 Physiologie** (neu 19.12., Masterplan): erst Skript der Person sichten (liegt vermutlich in Google Drive/GoodNotes – fragen bzw. mit Erlaubnis suchen), dann Entwurf; Themen: Muskel & Nerv → Herz-Kreislauf → Atmung.
+
 ## Verlauf
 - 17.12. 22:55 (Berlin): alle 9 Chats gleichzeitig am 5-h-Limit (nach ~8 min, je ~1,4 $). Lehre: 9 parallel verbrennen das Fenster, ohne dass etwas fertig wird.
 - 18.12. 02:45: Limit frei. Angestupst: Fokus, P3, P0, P4, P5, Fälle. Pausiert: P2, QA (Ruling unten). Bewegungs-Recherche gemergt.

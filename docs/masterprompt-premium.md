@@ -87,6 +87,8 @@ Mehrere Nutzerinnen und Nutzer (Klasse): Fortschritt bleibt pro Person in der Ar
 - **P12 Klassenzimmer:** Beamer-Modus, Live-Klassenquiz (`room`, anonym), Aufgaben-Links/QR (`#kapitel-`, `#tour-`, `#fokus-`, `#fall-`).
 - **P13 Reichweite:** Inhaltspakete je Beruf, Englisch, Patienten-Erklärmodus (nach P7, fachlich geprüft).
 
+- **P14 Physiologie anschaulich (Nutzerwunsch 19.12.):** geführte, animierte Mini-Lektionen (30–90 s, schrittweise wie Touren) **direkt am 3D-Modell**, wo es um Funktion geht, plus schematische 2D-Einblendungen für die Mikro-Ebene. Reihenfolge laut Nutzer: **1. Muskel & Nerv** (Sarkomer/Gleitfilament, Aktionspotenzial, Nervenleitung, motorische Einheit, Reflexbogen z. B. Patellarsehnenreflex – Reiz → N. femoralis → Rückenmark L2–L4 → M. quadriceps), **2. Herz-Kreislauf** (Herzzyklus, Blutfluss, Blutdruck, Anpassung an Training – braucht Herz + Gefäße), **3. Atmung** (Atemmechanik mit Zwerchfell und Atemhilfsmuskeln am Modell, Gasaustausch, Volumina). Danach ggf. Verdauung/Niere. **Quelle:** Physiologie-Skript der Nutzerin bzw. des Nutzers (Umfang noch unklar) → zuerst sichten, Zusammenfassung mit Quellen wie bei der Anatomie (`content/zusammenfassung.md`-Muster), Lücken aus DocCheck/Wikipedia, Nutzer liest gegen. Jede Lektion mit Quiz-Anschluss (Reihenfolge ordnen, Strukturen zeigen).
+
 ## 6. Qualität (bei jedem Paket)
 
 - **Tests:** `npm test`, `npm run e2e` (Playwright; alles grün, nichts überspringen, zeitabhängige Tests deterministisch machen), `.venv/bin/pytest -o addopts="" -q` bei Pipeline-Änderungen, `npm run einzeldatei` + `node --test test-js/einzeldatei.test.mjs`.
