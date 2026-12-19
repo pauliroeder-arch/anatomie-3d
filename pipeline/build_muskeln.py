@@ -116,8 +116,8 @@ def veredle(teile: list[tuple], anker: dict[str, np.ndarray] | None = None, ohne
     mulde = np.clip(-kruemmung(alle_p, alle_d, alle_n), 0.0, 1.0)
     aus = []
     for i, (kennung, p, d, sehne, flaechig) in enumerate(teile):
-        if kennung in ohne:  # reine Sehnen: wie bisher nur der (weiße) Sehnenanteil, die App färbt sie über „sehne“
-            aus.append((kennung, p, d, sehne, flaechig))
+        if kennung in ohne:  # reine Sehnen: keine Punktfarbe (war ganz weiß, gltfpack ließ sie weg); die App färbt sie über „sehne“
+            aus.append((kennung, p, d, None, flaechig))
             continue
         s = slice(versatz[i], versatz[i + 1])
         ursprung, ansatz = _enden(kennung, p, anker or {})

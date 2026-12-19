@@ -42,14 +42,14 @@ from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
     """Ein Knoten je Teil (Knochen oder Muskel), Knotenname = ID, glatte Normalen je Punkt.
 
-    Teil: (ID, Punkte, Dreiecke[, Sehnenanteil[, Normalen nach Fläche]]). Der Sehnenanteil (0 bis 1 je Punkt) wird
+    Teil: (ID, Punkte, Dreiecke[, Sehnenanteil[, Normalen nach Fläche[, Faserkoordinate]]]); Sehnenanteil None: keine Punktfarbe. Der Sehnenanteil (0 bis 1 je Punkt) wird
     die Punktfarbe COLOR_0: grau, Rot = Anteil. Die App liest daraus nur den Anteil und wählt die Farben selbst
     (`app/js/viewer.js`). Bei Knochen sind es (n, 3) Werte: AO, Grat, Mulde (`pipeline/relief.py`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
     szene = trimesh.Scene()
     hat_koordinate = False
     for kennung, punkte, dreiecke, *rest in teile:
         farben = None
-        if rest:
+        if rest and rest[0] is not None:
             werte = np.round(np.clip(rest[0], 0, 1) * 255)
             if werte.ndim == 1:  # Sehnenanteil: grau
                 werte = np.c_[werte, werte, werte]
