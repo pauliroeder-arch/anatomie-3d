@@ -101,3 +101,38 @@ test("Drehpunkt wandert ohne Sprung; Ansicht zurücksetzen stellt alles zurück"
   const zurueck = await ziel(seite);
   zurueck.forEach((z, i) => assert.ok(Math.abs(z - start[i]) < 1e-3, `Ziel ${i}: ${z} vs ${start[i]}`));
 });
+
+/** Höhe des ganzen Skeletts (Box) auf dem Bildschirm und Höhe der Bühne. */
+const skelettHoehe = (seite) =>
+  seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    let oben = Infinity;
+    let unten = -Infinity;
+    for (let i = 0; i < 8; i++) {
+      const p = window.__atlas.bildschirmPosition([i & 1 ? v.box.max.x : v.box.min.x, i & 2 ? v.box.max.y : v.box.min.y, i & 4 ? v.box.max.z : v.box.min.z]);
+      oben = Math.min(oben, p.y);
+      unten = Math.max(unten, p.y);
+    }
+    const css = getComputedStyle(v.container);
+    const frei = v.renderer.domElement.getBoundingClientRect().height - (parseFloat(css.getPropertyValue("--frei-oben")) || 0) - (parseFloat(css.getPropertyValue("--frei-unten")) || 0);
+    return { hoehe: unten - oben, buehne: frei };
+  });
+
+for (const [name, breite, hoehe] of [["Desktop", 1000, 800], ["Handy hoch", 393, 852]]) {
+  test(`Rauszoomen ist begrenzt (${name}): das ganze Skelett bleibt füllend im Bild`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffneApp(browser, server.url, { breite, hoehe, kontext: { reducedMotion: "reduce" } });
+    t.after(() => g.kontext.close());
+    const { seite } = g;
+    await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+    const start = await skelettHoehe(seite);
+    await seite.mouse.move(breite / 2, hoehe / 2);
+    for (let i = 0; i < 30; i++) await seite.mouse.wheel(0, 300);
+    await seite.evaluate(async () => {
+      const v = window.__atlas.viewer;
+      for (let i = 0; i < 60; i++) await new Promise((r) => requestAnimationFrame(() => (v.zeichne(), r())));
+    });
+    const { hoehe: h, buehne } = await skelettHoehe(seite);
+    assert.ok(h >= 0.9 * buehne && h >= 0.97 * start.hoehe, `Skelett ${Math.round(h)} px von ${Math.round(buehne)} px freier Höhe (Start ${Math.round(start.hoehe)})`);
+    assert.ok(h <= buehne * 1.02, `Skelett nicht größer als die Bühne (${Math.round(h)} px)`);
+  });
+}

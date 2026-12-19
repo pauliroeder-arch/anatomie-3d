@@ -190,6 +190,7 @@ const DOPPEL_WEG = 24; // px: so weit dürfen die beiden Tipps auseinanderliegen
 const MARKER_FANG = 22; // px um einen Marker, die noch als Tipp auf ihn zählen
 const MARKER_TIEFE = 0.006; // m: so weit darf der erste Strahltreffer vor einem Marker liegen
 const FLUGZEIT = 650; // ms
+const GRENZE_MAX = 8; // m: härteste Obergrenze des Abstands
 const NAH = 0.08; // m: so nah darf die Kamera an ihr Ziel
 const NAH_ISOLIERT = 0.03; // m: isoliert näher, damit auch Sesambeine und Endglieder groß werden
 const SVG = "http://www.w3.org/2000/svg";
@@ -213,6 +214,7 @@ class Viewer {
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
   kontextWartezeit = 8000;
   #flug = null;
+  #grenze = null; // weich nachgeführter größter Abstand: ganzes Skelett gerade im freien Bereich
   #drehpunktOffen = false; // Zoomen/Verschieben ist zu Ende, der Drehpunkt muss noch auf die Bildmitte
   #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
   #eis = new Set(); // „Zeigen“ (Quiz): getroffene Netze leuchten in Eis-Blau
@@ -296,7 +298,7 @@ class Viewer {
       enableDamping: true,
       dampingFactor: 0.12,
       minDistance: NAH,
-      maxDistance: 8,
+      maxDistance: GRENZE_MAX,
       rotateSpeed: 0.8,
       zoomSpeed: 0.9,
       zoomToCursor: true, // Pinch und Mausrad zoomen auf den Punkt unter Fingern bzw. Zeiger
@@ -511,6 +513,11 @@ class Viewer {
 
   /** Abstand, bei dem alle Ecken der Modellbox ins Bild passen. */
   passendeEntfernung(mitte, richtung) {
+    return THREE.MathUtils.clamp(this.#rohEntfernung(mitte, richtung), this.steuerung.minDistance, GRENZE_MAX);
+  }
+
+  /** Wie `passendeEntfernung`, ohne Begrenzung. */
+  #rohEntfernung(mitte, richtung) {
     const vorne = richtung.clone().negate();
     const rechts = new THREE.Vector3().crossVectors(vorne, this.kamera.up).normalize();
     const oben = new THREE.Vector3().crossVectors(rechts, vorne);
@@ -532,7 +539,7 @@ class Viewer {
       const tiefe = ecke.dot(richtung);
       entfernung = Math.max(entfernung, tiefe + Math.abs(ecke.dot(rechts)) / tanH, tiefe + Math.abs(ecke.dot(oben)) / tanV);
     }
-    return THREE.MathUtils.clamp(entfernung * 1.06, this.steuerung.minDistance, this.steuerung.maxDistance);
+    return entfernung * 1.06;
   }
 
   /** Drehpunkt auf den Modellpunkt in der Mitte des freien Bereichs setzen (der Strahl der optischen Achse; das
@@ -572,8 +579,28 @@ class Viewer {
     return tiefe;
   }
 
+  /** Rauszoomen begrenzen: größter Abstand = ganzes Skelett gerade im freien Bereich (wie die Startansicht), je nach
+   *  Bildgröße, Ausrichtung, Karte/Blatt und Blickrichtung. Die Grenze folgt weich; vor ihr bremst das Zoomen ab. */
+  #fuehreGrenzeNach() {
+    const st = this.steuerung;
+    const weg = this.kamera.position.clone().sub(st.target);
+    const abstand = weg.length();
+    if (abstand < 1e-6 || !this.container.clientHeight) return;
+    const roh = Math.min(GRENZE_MAX, this.#rohEntfernung(st.target, weg.divideScalar(abstand)));
+    if (this.#grenze === null || Math.abs(this.#grenze - roh) < 1e-4) this.#grenze = roh;
+    else this.#grenze += (roh - this.#grenze) * 0.25;
+    const grenze = Math.max(this.#grenze, st.minDistance * 1.5);
+    st.maxDistance = grenze;
+    // Im letzten Fünftel vor der Grenze schrumpft jeder Rauszoom-Schritt auf null (weiches Abbremsen, kein Anschlag).
+    const weich = grenze * 0.8;
+    if (abstand > weich && typeof st._scale === "number" && st._scale > 1) {
+      st._scale = 1 + (st._scale - 1) * Math.max(0, (grenze - abstand) / (grenze - weich));
+    }
+  }
+
   /** Sofort zeichnen (für Tests und Bildschirmfotos). */
   zeichne() {
+    this.#fuehreGrenzeNach();
     if (!this.#flug) this.steuerung.update();
     this.renderer.render(this.szene, this.kamera);
     this.#setzeSchild();
@@ -677,6 +704,7 @@ class Viewer {
       const jetzt = performance.now();
       const ausSchleife = this.#ausSchleife;
       this.#ausSchleife = false;
+      this.#fuehreGrenzeNach();
       let weiter = this.#flug ? this.#flugSchritt(jetzt) : this.steuerung.update();
       if (!weiter && this.#drehpunktOffen && !this.#flug && this.steuerung.state === -1) this.richteDrehpunktAus();
       if (weiter && (this.#flug || this.#kameraBewegt())) this.#bewegt(jetzt, ausSchleife);
@@ -1123,7 +1151,7 @@ class Viewer {
     const entfernung = THREE.MathUtils.clamp(
       (radius / Math.sin(halb)) * rand,
       this.steuerung.minDistance,
-      this.steuerung.maxDistance,
+      GRENZE_MAX,
     );
     // Restschwung der Steuerung verwerfen, sonst dreht sie gegen den Flug weiter.
     this.steuerung.enableDamping = false;
