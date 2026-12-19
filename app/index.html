@@ -1167,6 +1167,23 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 }
 @media (prefers-reduced-motion: reduce) { .pruef-band span { transition: none; } .pruef-rueck { animation: none; } }
 /* ===== Ende P9 ===== */
+
+/* ===== Handy hoch: Suche als Lupe, Heute-Chip in der Kopfzeile ===== */
+.suche-knopf, .suche-zu { display: none; }
+@keyframes suche-auf { from { opacity: 0; transform: scaleX(.18); } }
+@media (max-width: 699.98px) and (min-height: 501px) {
+  .buehne { --frei-oben: 64px; }
+  .kopf { grid-template: "lupe heute quiz info" var(--kopf-h) "leiste leiste leiste leiste" auto / 48px minmax(0, 1fr) auto auto; column-gap: 6px; row-gap: 8px; }
+  .suche-knopf { display: grid; grid-area: lupe; width: 48px; height: 48px; border-radius: 50%; color: var(--text); }
+  .suche { display: none; }
+  body.suche-offen .suche { display: block; grid-area: 1 / 1 / 2 / -1; z-index: 2; transform-origin: left center; animation: suche-auf 240ms var(--aus); }
+  body.suche-offen :is(.suche-knopf, .quiz-schalter, #quellen-knopf, .heute-chip) { visibility: hidden; }
+  body.suche-offen .suche input { padding-right: 52px; }
+  .suche input::-webkit-search-cancel-button { display: none; }
+  .suche-zu { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--leise); }
+  .heute-chip { grid-area: heute; justify-self: start; min-width: 0; }
+  .vorschlaege { top: calc(100% + 6px); }
+}
 </style>
 <!-- importmap:anfang -->
 <script type="importmap">
@@ -1195,6 +1212,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
   <header class="kopf">
     <div class="titelzeile">
       <h1>Lernatlas <span>Bewegungsapparat</span></h1>
+      <button type="button" id="suche-knopf" class="suche-knopf rund-knopf glas" aria-label="Suche" aria-expanded="false" aria-controls="suchform"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg></button>
       <label class="quiz-schalter"><span>Quiz</span><input type="checkbox" role="switch" id="quiz-an" disabled></label>
       <button type="button" id="quellen-knopf" class="rund-knopf glas" title="Quellen und Lizenzen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".4" fill="currentColor"/></svg><span class="nur-vorlesen">Quellen</span></button>
     </div>
@@ -1202,6 +1220,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
       <label for="suche" class="nur-vorlesen">Struktur suchen</label>
       <input id="suche" type="search" placeholder="Suche" autocomplete="off" spellcheck="false" enterkeyhint="search"
         role="combobox" aria-controls="vorschlaege" aria-expanded="false" aria-autocomplete="list">
+      <button type="button" id="suche-zu" class="suche-zu" aria-label="Suche schließen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <ul id="vorschlaege" class="vorschlaege" role="listbox" aria-label="Vorschläge" hidden></ul>
     </form>
     <div id="quizleiste" class="quizleiste" hidden>

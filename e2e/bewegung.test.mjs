@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneSuche } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -66,7 +66,8 @@ for (const [name, b, h] of GERAETE) {
 
 test("Suche „Knieflexion“ öffnet die Bewegung mit 140° und Spanne 130–160°", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
-  await seite.locator("#suche, input[type=search]").first().fill("Knieflexion");
+  await oeffneSuche(seite);
+await seite.locator("#suche, input[type=search]").first().fill("Knieflexion");
   const option = seite.locator("[role=option]", { hasText: "Kniegelenk" }).first();
   await option.waitFor();
   assert.match(await option.innerText(), /Flexion/);

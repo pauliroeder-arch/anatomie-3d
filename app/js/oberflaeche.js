@@ -3,6 +3,7 @@ import { zeigeKarte } from "./karte.js";
 import { erstelleDock } from "./dock.js";
 import { erstelleEbenenBlatt } from "./ebenenblatt.js";
 import { wegpunktSymbol } from "./touren.js";
+import { baueSuchKnopf } from "./suchknopf.js";
 import { baueAnzeigePruefung } from "./anzeige.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz } from "./quizkarte.js";
 
@@ -287,6 +288,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
   element("neu-laden").addEventListener("click", () => dokument.defaultView.location.reload());
   element("suchform").addEventListener("submit", (ereignis) => ereignis.preventDefault());
   const suchfeld = baueSuchfeld(dokument, element("suche"), element("vorschlaege"));
+  baueSuchKnopf(dokument, { feld: element("suche"), form: element("suchform"), knopf: element("suche-knopf"), zu: element("suche-zu"), suchfeld, rueckweg });
 
   // Escape wirkt wie die Zurück-Geste: es schließt die oberste offene Ebene (Karte, Blatt, Lähmungsbild); ohne Ebene
   // beendet es die Isolierung. Außer ein anderes Element hat die Taste schon verbraucht (Vorschlagsliste, Dialog).
@@ -504,6 +506,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
     setzeQuiz(an) {
       element("quiz-an").checked = an;
       element("suchform").hidden = an;
+      element("suche-knopf").hidden = an;
       element("quizleiste").hidden = !an;
       suchfeld.leere();
     },
@@ -709,6 +712,7 @@ function baueSuchfeld(dokument, feld, liste) {
   let beiWahl = () => {};
   let treffer = [];
   let aktiv = -1;
+  let nachWahl = () => {};
 
   const schliesse = () => {
     treffer = [];
@@ -766,6 +770,7 @@ function baueSuchfeld(dokument, feld, liste) {
     schliesse();
     // Auf Touch-Geräten die Tastatur schließen, damit Modell und Karte zu sehen sind.
     if (dokument.defaultView.matchMedia("(pointer: coarse)").matches) feld.blur();
+    nachWahl(); // vor der Wahl: die Suche gibt ihren Verlaufseintrag ab, bevor die Karte einen neuen braucht
     beiWahl(eintrag.id);
   };
 
@@ -805,6 +810,10 @@ function baueSuchfeld(dokument, feld, liste) {
   });
 
   return {
+    /** Rückruf, nachdem ein Vorschlag gewählt wurde (Handy: Suchfeld klappt zu). */
+    nachWahl(fn) {
+      nachWahl = fn;
+    },
     /** Feld leeren und Vorschläge schließen. */
     leere() {
       feld.value = "";

@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneSuche } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -145,6 +145,7 @@ test("Region filtert das Bild: andere Regionen sind weg und nicht antippbar, die
 test("Suche: Treffer außerhalb der Region sind ausgegraut, ein Tipp wechselt zu Alle", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   const optionen = async (text) => {
+    await oeffneSuche(seite);
     await seite.locator("#suche").fill(text);
     await seite.waitForTimeout(200);
     return { innen: await seite.locator("#vorschlaege [role=option]:not(.ausserhalb)").count(), aussen: await seite.locator("#vorschlaege [role=option].ausserhalb").count() };

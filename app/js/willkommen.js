@@ -38,7 +38,9 @@ export function erstelleWillkommen({ atlas, dokument = document, fenster = windo
   dokument.getElementById("willkommen-los").addEventListener("click", () => dialog.close());
   dokument.getElementById("willkommen-suche").addEventListener("click", () => {
     dialog.close();
-    dokument.getElementById("suche").focus();
+    const lupe = dokument.getElementById("suche-knopf");
+    if (lupe && lupe.offsetParent !== null) lupe.click();
+    else dokument.getElementById("suche").focus();
   });
   dokument.getElementById("willkommen-quiz").addEventListener("click", () => {
     dialog.close();

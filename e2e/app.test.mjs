@@ -198,7 +198,7 @@ test("Aufteilung: Laptop Glaspanel rechts neben der Bühne, Handy Suche oben üb
 
   const handy = (await oeffne(t, { breite: 360, hoehe: 740 })).seite;
   await bereit(handy);
-  const suche = await handy.locator("#suche").boundingBox();
+  const suche = await handy.locator("#suche-knopf").boundingBox(); // Handy hoch: Lupe statt Feld
   const ansicht = await handy.locator("#ansicht").boundingBox();
   assert.ok(suche.y < 80, `Suche liegt oben (y = ${suche.y})`);
   assert.ok(suche.y + suche.height < 740 * 0.2, "Suchleiste bleibt schmal und deckt das Modell nicht ab");

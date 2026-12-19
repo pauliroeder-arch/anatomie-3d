@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneSuche } from "./hilfen.mjs";
 import { MODELLE } from "../app/js/modell.js";
 
 const HANDY = { breite: 393, hoehe: 852, kontext: { isMobile: true, hasTouch: true } };
@@ -60,6 +60,7 @@ for (const [name, route, offline, erwartet] of [
     await seite.getByText(erwartet, { exact: true }).waitFor({ state: "visible", timeout: 10_000 });
     assert.ok(await seite.getByText("Suche und Karten funktionieren trotzdem.").isVisible(), "Zusatz fehlt");
     assert.ok(await seite.getByRole("button", { name: "Neu laden" }).isVisible());
+    await oeffneSuche(seite);
     await seite.locator("#suche").fill("Femur");
     await seite.locator("#suche").press("Enter");
     await seite.locator("#karte").waitFor({ state: "visible" });

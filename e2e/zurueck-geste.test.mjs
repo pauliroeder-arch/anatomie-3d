@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneSuche } from "./hilfen.mjs";
 import { baueWeb } from "../scripts/web.mjs";
 import { baueEinzeldatei } from "../scripts/einzeldatei.mjs";
 import { MODELLE } from "../app/js/modell.js";
@@ -63,6 +63,7 @@ async function pruefeEbenen(t, adresse) {
   const tippe = (sel) => seite.locator(sel).tap({ timeout: 8000 });
 
   // Karte: Suche → Karte; Zurück schließt die Karte
+  await oeffneSuche(seite);
   await seite.locator("#suche").fill("Femur");
   await seite.locator("#suche").press("Enter");
   await sichtbar(seite.locator("#karte"));
@@ -138,6 +139,7 @@ async function pruefeEbenen(t, adresse) {
   assert.deepEqual(await offene(seite), []);
 
   // Escape wirkt wie Zurück: oberste Ebene zuerst, und der Verlauf bleibt stimmig (kein hängender Eintrag)
+  await oeffneSuche(seite);
   await seite.locator("#suche").fill("Femur");
   await seite.locator("#suche").press("Enter");
   await sichtbar(seite.locator("#karte"));
@@ -165,6 +167,7 @@ test("Zurück-Geste in der Web-Ausgabe unter /lernatlas/", { timeout: 240_000 },
 test("Zurück-Geste: Neuöffnen im selben Augenblick (Karte weicht Blatt) lässt keinen Verlaufseintrag hängen", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, dev.url);
   const laenge0 = await seite.evaluate(() => history.length);
+  await oeffneSuche(seite);
   await seite.locator("#suche").fill("Femur");
   await seite.locator("#suche").press("Enter");
   await sichtbar(seite.locator("#karte"));
@@ -195,6 +198,7 @@ test("Zurück-Geste im Claude-Artifact (Einzeldatei im sandboxed iframe ohne eig
     throw new Error("Rahmen fehlt");
   })();
   await rahmen.evaluate(() => window.__atlas.bereit.then(() => true));
+  await oeffneSuche(rahmen);
   await rahmen.locator("#suche").fill("Femur");
   await rahmen.locator("#suche").press("Enter");
   await rahmen.locator("#karte").waitFor({ state: "visible" });
