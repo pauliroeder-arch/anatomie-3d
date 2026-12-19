@@ -36,7 +36,7 @@ from pipeline.klinik import klinik_zeilen, mit_klinik  # noqa: E402
 from pipeline.knorpel import Knorpelpaar, knorpel_strukturen, lade_knorpel, pruefe_knorpel  # noqa: E402
 from pipeline.muskeln import lade_muskeln, muskel_strukturen, pruefe_muskeln  # noqa: E402
 from pipeline.nerven import lade_nerven, nerv_strukturen, pruefe_nerven  # noqa: E402
-from pipeline.organe import lade_organe, organ_strukturen, pruefe_organe  # noqa: E402
+from pipeline.organe import lade_organ_quellen, lade_organe, organ_strukturen, pruefe_organe  # noqa: E402
 from pipeline.zusammenfassung import Zusammenfassung  # noqa: E402
 from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
@@ -146,6 +146,7 @@ def main(argv: list[str] | None = None) -> int:
         knorpel = lade_knorpel(args.knorpel, inhalte.gelenke)
         nerven = lade_nerven(args.nerven)
         organe = lade_organe(args.organe)
+        organ_quellen = lade_organ_quellen(args.organe)
         roh = json.loads(Path(args.anker).read_text(encoding="utf-8"))
         anker = {kennung: eintrag["anker"] for kennung, eintrag in roh.items()}
     except (OSError, ValueError, KeyError, TypeError) as fehler:
@@ -158,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     (bericht / "bezuege.txt").write_text(bezuege_bericht(inhalte, zf), encoding="utf-8")
     (bericht / "namen.txt").write_text(namen_bericht(inhalte, zf, baender, knorpel), encoding="utf-8")
 
-    fehler = pruefe(inhalte, zf) + pruefe_muskeln(muskeln, zf, inhalte.quellen) + pruefe_baender(baender, zf) + pruefe_nerven(nerven, zf) + pruefe_organe(organe, zf)
+    fehler = pruefe(inhalte, zf) + pruefe_muskeln(muskeln, zf, inhalte.quellen) + pruefe_baender(baender, zf) + pruefe_nerven(nerven, zf) + pruefe_organe(organe, zf, organ_quellen)
     fehler += pruefe_knorpel(knorpel, zf, {k.id for k in inhalte.knochen}, {p.id for p in inhalte.punkte},
                              {b.id for b in baender})
     fehler += [f"{p.id}: unbekannte Quelle „{p.quelle}“" for p in knorpel[:1] if p.quelle not in inhalte.quellen]
@@ -189,6 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     daten["strukturen"].extend(knorpel_strukturen(knorpel, inhalte, zf))
     daten["strukturen"].extend(nerv_strukturen(nerven, zf, muskeln))
     daten["strukturen"].extend(organ_strukturen(organe))  # ohne Modell-Anker: die Organe stehen im eigenen Modell
+    daten["quellen"].update({s: {"titel": q["titel"], "url": q["url"]} for s, q in organ_quellen.items()})
     klinik = klinik_zeilen(zf, muskeln, daten["strukturen"])  # nach allen anderen: Namen wie in der App
     if klinik.fehler:
         for zeile in klinik.fehler:

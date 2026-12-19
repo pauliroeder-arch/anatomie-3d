@@ -43,7 +43,7 @@ def test_jedes_organ_mit_modell_hat_einen_knoten(teile, organe):
     knoten, bericht = teile
     erwartet = [o.id for o in organe if o.zanatomy]
     assert sorted(knoten) == sorted(erwartet) == sorted(bericht)
-    assert len(erwartet) == 29
+    assert len(erwartet) == 29 + 15  # Rumpf und Kopf/Hals (P5b)
     for kennung, (p, d) in knoten.items():
         assert len(p) and len(d) and d.min() >= 0 and d.max() == len(p) - 1, kennung
         assert np.all(np.isfinite(p)), kennung
@@ -79,7 +79,7 @@ def test_jeder_linke_zwilling_ist_das_spiegelbild(teile, organe):
     auf 2 cm (die rechte Nebenniere ist pyramidenförmig, die linke halbmondförmig), Mittelpunkt des Spiegelbilds auf 4 cm."""
     knoten, _ = teile
     paare = [o for o in organe if o.paarig and not o.zwilling_von]
-    assert len(paare) == 4
+    assert len(paare) == 4 + 4  # Niere, Nebenniere, Harnleiter, Bläschendrüse; Auge, drei Speicheldrüsen
     for o in paare:
         p, q = knoten[o.id][0], knoten[o.id[:-2] + "-l"][0]
         assert p[:, 0].mean() < 0 < q[:, 0].mean(), o.id

@@ -24,6 +24,7 @@ def strukturen(organe):
 
 
 def test_zwillinge_und_unpaarige(organe):
+    organe = [o for o in organe if not o.quelle]  # Rumpf; Kopf und Hals: test_kopf_und_hals_*
     paarig = [o for o in organe if o.paarig and not o.zwilling_von]
     assert {o.id for o in paarig} == {"ren-r", "glandula-suprarenalis-r", "ureter-r", "glandula-vesiculosa-r"}
     for o in paarig:
@@ -55,10 +56,11 @@ def test_inhalt_der_spec(organe):
 
 
 def test_alle_angaben_stehen_in_der_zusammenfassung(organe, zf):
-    from pipeline.organe import SYSTEME, pruefe_organe
+    from pipeline.organe import SYSTEME, SYSTEME_RUMPF, lade_organ_quellen, pruefe_organe
 
-    assert pruefe_organe(organe, zf) == []
+    assert pruefe_organe(organe, zf, lade_organ_quellen(ORGANE)) == []
     assert {o.system for o in organe} == set(SYSTEME)
+    assert {o.system for o in organe if not o.quelle} == set(SYSTEME_RUMPF)  # Rumpf: Abschnitt 7 der Zusammenfassung
 
 
 def test_keine_angabe_steht_nicht_auf_der_karte(organe):
@@ -97,7 +99,8 @@ def test_unbekanntes_feld_und_abschnitt(tmp_path):
 
 
 def test_strukturen_nach_schnittstelle(strukturen):
-    assert len(strukturen) == 31  # 29 mit 3D (25 + 4 linke Zwillinge) und Caecum, Rectum
+    # 29 Rumpforgane mit 3D (25 + 4 linke Zwillinge), Caecum, Rectum und 15 Organe von Kopf und Hals (P5b)
+    assert len(strukturen) == 31 + 15
     cor = strukturen["cor"]
     assert cor["typ"] == "organ" and cor["system"] == "Brustraum" and "seite" not in cor
     assert cor["latein"] == "Cor" and cor["deutsch"] == "Herz"
@@ -123,3 +126,53 @@ def test_organ_ohne_modell_und_ohne_hinweis_erscheint_nicht(organe):
 
     stumm = replace(next(o for o in organe if o.id == "cor"), zanatomy=[], hinweis="")
     assert organ_strukturen([stumm]) == []
+
+
+KOPF_HALS = ["larynx", "glandula-thyroidea", "pharynx", "cerebrum", "cerebellum", "truncus-encephali", "bulbus-oculi-r",
+             "bulbus-oculi-l", "lingua", "glandula-parotidea-r", "glandula-parotidea-l", "glandula-submandibularis-r",
+             "glandula-submandibularis-l", "glandula-sublingualis-r", "glandula-sublingualis-l"]
+
+
+def test_kopf_und_hals_organe_stehen_ausserhalb_des_skripts(strukturen):
+    """P5b: Quelle je Karte (nur DocCheck Flexikon oder de.wikipedia.org), Region Kopf oder Hals, nicht im Skript."""
+    from pipeline.organe import lade_organ_quellen
+
+    quellen = lade_organ_quellen(ORGANE)
+    assert [i for i, s in strukturen.items() if s["region"] in ("Kopf", "Hals")] == KOPF_HALS
+    for i in KOPF_HALS:
+        s = strukturen[i]
+        assert s["im_skript"] is False and s["quellen"] and all(q in quellen for q in s["quellen"]), i
+        assert s["region"] == ("Hals" if i in ("larynx", "glandula-thyroidea", "pharynx") else "Kopf"), i
+        assert s["karte"] and s["karte"][0].startswith("**Lage:**"), i
+    assert strukturen["bulbus-oculi-l"]["seite"] == "links" and strukturen["bulbus-oculi-l"]["quellen"] == ["doccheck-bulbus-oculi"]
+    assert strukturen["cerebrum"]["system"] == "Gehirn" and "seite" not in strukturen["cerebrum"]
+    assert strukturen["cerebrum"]["hinweis"].startswith("Im 3D-Modell stark vereinfacht")
+
+
+def test_kopf_und_hals_beidseits_und_zwillinge(organe):
+    nach_id = {o.id: o for o in organe}
+    cerebrum = nach_id["cerebrum"].zanatomy
+    assert len(cerebrum) == 68 and sum(n.endswith(".l") for n in cerebrum) == 34 and not nach_id["cerebrum"].paarig
+    assert all(n[:-2] + ".r" in cerebrum for n in cerebrum if n.endswith(".l"))
+    kleinhirn = nach_id["cerebellum"].zanatomy
+    assert "Culmen" in kleinhirn and "Culmen.l" not in kleinhirn  # Vermis ist unpaarig
+    assert nach_id["glandula-parotidea-l"].zanatomy == ["Parotid gland.l"] and nach_id["glandula-parotidea-l"].zwilling_von == "glandula-parotidea-r"
+
+
+def test_regeln_fuer_organe_ausserhalb_des_skripts(organe, zf):
+    from pipeline.organe import lade_organ_quellen, pruefe_organe
+
+    quellen = lade_organ_quellen(ORGANE)
+    larynx = next(o for o in organe if o.id == "larynx")
+    assert pruefe_organe([larynx], zf, quellen) == []
+    for fehlerhaft, stichwort in (
+        (replace(larynx, quelle="gibt-es-nicht"), "unbekannte Quelle"),
+        (replace(larynx, region=""), "region"),
+        (replace(larynx, system="Brustraum"), "System"),
+        (replace(larynx, karte=[]), "Karte ist leer"),
+    ):
+        assert any(stichwort in f for f in pruefe_organe([fehlerhaft], zf, quellen)), stichwort
+    fremd = {**quellen, "doccheck-larynx": {"titel": "x", "url": "https://example.org/larynx"}}
+    assert any("nicht von" in f for f in pruefe_organe([larynx], zf, fremd))
+    ohne_quelle = replace(larynx, quelle="")  # dann gilt die Zusammenfassung, und Larynx steht da nicht
+    assert any("region nur zusammen mit quelle" in f for f in pruefe_organe([ohne_quelle], zf, quellen))

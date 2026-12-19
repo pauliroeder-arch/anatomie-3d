@@ -1,7 +1,11 @@
 // Ebene „Organe“: Strukturen mit `typ: "organ"` an die Form der anderen Ebenen angleichen. Rein, ohne DOM.
 
 /** Systeme der Organe in den Inhalten (`system`); die Farben dazu stehen im Viewer. */
-export const ORGAN_SYSTEME = ["Brustraum", "Oberbauch", "Darm", "Harnorgane", "Becken"];
+export const ORGAN_SYSTEME = [
+  "Brustraum", "Oberbauch", "Darm", "Harnorgane", "Becken",
+  // Kopf und Hals (P5b): je Organgruppe ein Farbton
+  "Gehirn", "Auge", "Zunge", "Speicheldrüsen", "Kehlkopf", "Rachen", "Schilddrüse",
+];
 
 /** Kartenzeilen eines Organs stehen in `karte` (Schnittstelle von Stufe 7), die anderen Typen nennen sie `kern`.
  *  Organe bekommen `ebene: "organe"` und `kern`, falls die Daten sie nicht schon mitbringen; alles andere bleibt. */
