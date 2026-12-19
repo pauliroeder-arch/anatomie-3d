@@ -18,9 +18,11 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips.js, karteikarte.js, quiz*.js, viewer.zeigePunkt/sichtAnteil | **gemergt 14:04** (npm test 334) – abgeschlossen |
 | Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **gemergt 08:12** (66 Bewegungen, 45 mit Mittelwert; Prüfskript OK) |
 | Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
-| Fix PWA-Vollbild (iOS-Streifen) | session_01N3Bf6LYJVo5Hw7Fr3yvkpR | claude/pwa-vollbild | index.html CSS, Info „Anzeige prüfen“ | v1 (JS) sprang → v2 CSS-only **live 14:57** (Artifact `1797688563-6664`, Web `d762ae9`); wartet auf Diagnose-Foto vom Nutzer; **Kopfzeile (Lupe + Heute-Chip oben) in Arbeit** |
+| Fix PWA-Vollbild (iOS-Streifen) | session_01N3Bf6LYJVo5Hw7Fr3yvkpR | claude/pwa-vollbild | web.mjs Meta, index.html CSS | v1 JS sprang, v2/v3 CSS → Rand blieb; **v4 (selbst, 16:40): Statusleiste „black“ statt „black-translucent“** live (Web `2afb644`). Nutzer soll Home-Symbol neu anlegen und testen |
 | P5b Organe Kopf/Hals | session_01N3Bf6NbXmfe95dVs2AbFWX | claude/p5b-organe-kopf | organe.glb, content/organe.toml, strukturen.json | **gemergt 15:17** (15 Organe; organe.glb +37 %); Asset neu `/_blob/66ceefd3…`. Offen: Schilddrüse sitzt in Z-Anatomy ~2 cm hoch (Karte vermerkt); Filter Kopf&Hals blendet Trachea/Oesophagus aus |
 | Drehpunkt folgt Zoom | session_01N3Bf6QSniAh5XgLAQC9qcX | claude/drehpunkt | viewer.js Steuerung | **live 16:01** (+ Zoom-Grenze, Kameraflug-Test stabil; e2e 329/329) – abgeschlossen |
+| ZNS (Rückenmark + Gehirn in Nerven-Ebene) | session_01N3Bf6P59hD4LMkeBcTGA6t | claude/zns | nerven pipeline, nerven.glb, organe.glb, strukturen.json, Tour | **läuft ab 16:32** (Nutzerwunsch) |
+| Muskelfasern (Faserrichtung je Muskel) | session_01N3Bf6Ns5fDt67pTn6TNCor | claude/muskelfasern | muskeln pipeline, muskeln.glb, viewer.js Muskelmaterial | **läuft ab 16:35** (Nutzer: Gluteus ohne Faserstruktur) |
 | Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **wieder angestoßen 12:51** |
 | Knochen-Relief (Teil A) + Röntgenblick | session_01N3Bf6LSfR2H3ffZq6JNGS9 | claude/knochen-relief | pipeline/relief.py, viewer.js, knochen.glb | gemergt inkl. Folge (Patella durchsichtig, Eis-Glimmen) 00:08 – abgeschlossen |
 | QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **gemergt 13:38** (npm test 296; e2e beim Kind 245/248, Rest Zeit/Last) – abgeschlossen. Offen: Quiz-Schritt-Chips 36 px (P1b) |
@@ -91,6 +93,10 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 19.12. 15:44: **Release Kopfzeile (Lupe, Heute-Chip oben) + App-Rand v3** (Standalone: + env(safe-area-inset-top)) – Artifact → `1797691422-9e98`; lernatlas → `4f8a8ac`. Wartet auf iPhone-Rückmeldung. Drehpunkt-Branch noch nicht gemergt (Zoom-Grenze + Kameraflug-Test ausstehend).
 
 - 19.12. 16:01: **Release Drehpunkt/Zoom-Grenze** – Artifact → `1797692485-6b53`; lernatlas → `b943fca`.
+
+- 19.12. 16:40: Nutzerwunsch: **falls Limit ausläuft, um 19:35 weitermachen** → Wecker per send_later gesetzt (ersetzt für dieses Fenster die Pause-Regel).
+
+- 19.12. 19:35: Wecker gefeuert; ZNS, Muskelfasern (beide 16:37 am Limit gestoppt, noch ohne Commit) und Tasten angestoßen.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.

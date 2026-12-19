@@ -78,7 +78,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 html { background: var(--vitrine); } /* Sicherheitsnetz: eine Lücke unten zeigt nie einen hellen Streifen */
-/* Home-Bildschirm-App (iOS, black-translucent): Der Inhalt beginnt unter der Statusleiste, der Layout-Viewport ist aber um deren Höhe
+/* Home-Bildschirm-App (iOS). Seit 19.12. Statusleiste „black“ (scripts/web.mjs): der Inhalt beginnt UNTER der Statusleiste, safe-area-inset-top
+   ist dann 0 und --zusatz damit 0 – die Lücke unten bei „black-translucent“ entfällt. Früher (black-translucent): Layout-Viewport um deren Höhe
    (= safe-area-inset-top) zu kurz. Rein CSS: html um --zusatz verlängern (body füllt es); contain macht den body zum Bezug aller
    fixed-Elemente (Bühne, Dock, Blätter, Karte, Chips), deren bottom damit am echten unteren Rand hängt. Sonst ist --zusatz 0. */
 :root { --zusatz: 0px; }
