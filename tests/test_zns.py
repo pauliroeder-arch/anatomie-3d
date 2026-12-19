@@ -25,7 +25,7 @@ def zns(blend, eintraege):
 
     knochen = WURZEL / "build" / "knochen.glb"
     teile, bericht = baue_zns(blend, eintraege, lade_knochennetze(knochen) if knochen.exists() else None)
-    return {k: (p, d) for k, p, d in teile}, bericht
+    return {t[0]: (t[1], t[2]) for t in teile}, bericht
 
 
 def test_eintraege_der_nervenebene(eintraege):
@@ -87,10 +87,10 @@ def test_wurzeln_und_ganglien_beider_seiten(zns):
     assert wurzel[:, 1].max() > 1.52 and wurzel[:, 1].min() < 1.07  # C-Segmente bis L2
 
 
-def test_gehirn_auf_etwa_15_prozent(zns):
+def test_gehirn_vereinfacht_wie_in_organe_glb(zns):
     _, bericht = zns
-    assert 9000 < bericht["cerebrum"]["dreiecke"] < 12000  # Original 68 646 Dreiecke
-    assert bericht["cerebrum"]["teile"] == 68
+    assert 20000 < bericht["cerebrum"]["dreiecke"] < 45000  # Original 68 646 Dreiecke (gltfpack -si 0.15 mit Fehlergrenze)
+    assert bericht["cerebellum"]["dreiecke"] < 25000 and bericht["truncus-encephali"]["dreiecke"] < 10000
 
 
 def test_anschluss_an_plexus_und_nerven(blend, zns):
