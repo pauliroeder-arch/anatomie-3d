@@ -22,6 +22,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P5b Organe Kopf/Hals | session_01N3Bf6NbXmfe95dVs2AbFWX | claude/p5b-organe-kopf | organe.glb, content/organe.toml, strukturen.json | **gemergt 15:17** (15 Organe; organe.glb +37 %); Asset neu `/_blob/66ceefd3…`. Offen: Schilddrüse sitzt in Z-Anatomy ~2 cm hoch (Karte vermerkt); Filter Kopf&Hals blendet Trachea/Oesophagus aus |
 | Drehpunkt folgt Zoom | session_01N3Bf6QSniAh5XgLAQC9qcX | claude/drehpunkt | viewer.js Steuerung | **live 16:01** (+ Zoom-Grenze, Kameraflug-Test stabil; e2e 329/329) – abgeschlossen |
 | ZNS (Rückenmark + Gehirn in Nerven-Ebene) | session_01N3Bf6P59hD4LMkeBcTGA6t | claude/zns | nerven pipeline, nerven.glb, organe.glb, strukturen.json, Tour | **läuft ab 16:32** (Nutzerwunsch) |
+| Muskelfasern (Faserrichtung je Muskel) | session_01N3Bf6Ns5fDt67pTn6TNCor | claude/muskelfasern | muskeln pipeline, muskeln.glb, viewer.js Muskelmaterial | **läuft ab 16:35** (Nutzer: Gluteus ohne Faserstruktur) |
 | Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **wieder angestoßen 12:51** |
 | Knochen-Relief (Teil A) + Röntgenblick | session_01N3Bf6LSfR2H3ffZq6JNGS9 | claude/knochen-relief | pipeline/relief.py, viewer.js, knochen.glb | gemergt inkl. Folge (Patella durchsichtig, Eis-Glimmen) 00:08 – abgeschlossen |
 | QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **gemergt 13:38** (npm test 296; e2e beim Kind 245/248, Rest Zeit/Last) – abgeschlossen. Offen: Quiz-Schritt-Chips 36 px (P1b) |
@@ -92,6 +93,10 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 19.12. 15:44: **Release Kopfzeile (Lupe, Heute-Chip oben) + App-Rand v3** (Standalone: + env(safe-area-inset-top)) – Artifact → `1797691422-9e98`; lernatlas → `4f8a8ac`. Wartet auf iPhone-Rückmeldung. Drehpunkt-Branch noch nicht gemergt (Zoom-Grenze + Kameraflug-Test ausstehend).
 
 - 19.12. 16:01: **Release Drehpunkt/Zoom-Grenze** – Artifact → `1797692485-6b53`; lernatlas → `b943fca`.
+
+- 19.12. 16:40: Nutzerwunsch: **falls Limit ausläuft, um 19:35 weitermachen** → Wecker per send_later gesetzt (ersetzt für dieses Fenster die Pause-Regel).
+
+- 19.12. 19:35: Wecker gefeuert; ZNS, Muskelfasern (beide 16:37 am Limit gestoppt, noch ohne Commit) und Tasten angestoßen.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
