@@ -415,12 +415,29 @@ test("reduzierte Bewegung", { timeout: 90_000 }, async (t) => {
 test("Kameraflug dauert etwa 650 ms", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await bereit(seite);
+  // Eigene Uhr statt Wanduhr: Der Flug rechnet mit performance.now(); so hängt das Ergebnis nicht von der Last ab.
+  await seite.evaluate(() => {
+    let jetzt = performance.now();
+    const echt = performance.now.bind(performance);
+    window.__uhr = { setze: (ms) => (jetzt = ms), start: jetzt, echt };
+    performance.now = () => jetzt;
+  });
+  const bei = async (ms) => {
+    await seite.evaluate((ms) => {
+      window.__uhr.setze(window.__uhr.start + ms);
+      window.__atlas.viewer.zeichneBald();
+    }, ms);
+    await naechstesBild(seite);
+    await naechstesBild(seite);
+    return patellaLage(seite);
+  };
   await seite.evaluate(() => window.__atlas.waehle("patella-r"));
-  await naechstesBild(seite);
-  const anfang = await patellaLage(seite);
+  const anfang = await bei(0);
   assert.ok(abstand(anfang.ziel, anfang.ansicht) > 10 || anfang.entfernung > 0.3, "kein Flug, sondern ein Sprung");
-  await seite.waitForTimeout(900);
-  const ende = await patellaLage(seite);
+  const mitte = await bei(325);
+  assert.ok(mitte.entfernung > 0.3 || abstand(mitte.ziel, mitte.ansicht) > 2, "nach der Hälfte der Zeit schon am Ziel");
+  assert.notDeepEqual(mitte.ziel, anfang.ziel, "nach der Hälfte der Zeit noch am Start");
+  const ende = await bei(700);
   assert.ok(abstand(ende.ziel, ende.ansicht) < 2, "Flug endet nicht an der Patella");
   assert.ok(ende.entfernung < 0.3, `Kamera ${ende.entfernung.toFixed(2)} m von der Patella`);
 });
