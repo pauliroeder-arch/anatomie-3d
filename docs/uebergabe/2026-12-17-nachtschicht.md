@@ -18,7 +18,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P1b Antwortarten | session_01N3Bf6PfMzTREf7Qmfu73F4 | claude/p1b-antwortarten | zeigen.js, chips.js, karteikarte.js, quiz*.js, viewer.zeigePunkt/sichtAnteil | **gemergt 14:04** (npm test 334) – abgeschlossen |
 | Normwerte + bewegungen.toml | session_01N3Bf6NEZhMDPXmfAMAMBps | claude/normwerte | content/bewegungen.toml, docs, scripts | **gemergt 08:12** (66 Bewegungen, 45 mit Mittelwert; Prüfskript OK) |
 | Web-Ausgabe (GitHub Pages) | session_01N3Bf6PkvLxpuBfxHhb8cTz | claude/web-ausgabe | scripts/web.mjs → dist-web/ | **gemergt 08:05** (npm test 275, e2e/web 6) → **Repo `lernatlas` befüllt (main 7f95511)**; Pages-API für Claude gesperrt → Nutzer schaltet Pages in Settings ein |
-| Fix PWA-Vollbild (iOS-Streifen) | (Titel „Fix: Leerer Streifen unten …“) | claude/pwa-vollbild | index.html CSS, kleines JS, scripts/web.mjs | **läuft ab 15:35** (Nutzerbericht mit Bild) |
+| Fix PWA-Vollbild (iOS-Streifen) | session_01N3Bf6LYJVo5Hw7Fr3yvkpR | claude/pwa-vollbild | vollbild.js, index.html CSS | **live 14:48** (Artifact `1797688055-8336`, Web `3553fc8`) – Nutzer testet am iPhone |
 | P5b Organe Kopf/Hals | (Titel „P5b: Organe in Kopf und Hals“) | claude/p5b-organe-kopf | pipeline organe, content/organe.toml, organe.glb, strukturen.json | **läuft ab 15:40** (Nutzer: vorgezogen, Ebenen vollständig) |
 | Drehpunkt folgt Zoom | session_01N3Bf6QSniAh5XgLAQC9qcX | claude/drehpunkt | viewer.js Steuerung, Gesten-Hilfe | **läuft ab 15:45** (Nutzerbericht: dreht immer um die Hüfte) |
 | Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **wieder angestoßen 12:51** |
@@ -83,6 +83,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 19.12. 00:10: lokale `build/` wird neu gebaut (build_knochen + modell), damit pytest hier wieder stimmt (test_geometrie las veraltete anker.json); embreex in .venv installiert.
 
 - 19.12. 00:20: **Release Bewegungs-Modus** – Artifact → `1797636023-804f`; lernatlas main → `bac89c1`. Lokaler Neubau knochen.glb byte-gleich (6d851e27…), pytest test_geometrie 24/24.
+
+- Nutzerwunsch 19.12.: **bei jeder Änderung, die live geht, kurz Bescheid geben** (was neu, was testen).
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
