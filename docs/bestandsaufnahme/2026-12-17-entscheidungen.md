@@ -12,3 +12,4 @@
 - **Quiz (18.12., 08:30):** Wird ein **Knochen** abgefragt, erscheint er **isoliert** (bei Knochenpunkten der zugehörige Knochen + Punktmarker); nicht bei „Zeigen im 3D“-Fragen (würde die Antwort verraten). Danach Zustand wiederherstellen. → an P1b-Chat übergeben.
 - **Kreuzband „fehlt“ (18.12., 13:10):** ist im Modell, aber beim Anwählen völlig von Patella/Femur verdeckt (Bild `2026-12-18-kreuzband-verdeckt.png`). Lösung: **Röntgenblick** – Verdecker werden während der Auswahl durchsichtig; Rahmung zeigt das ganze Gelenk. → Knochen-Relief-Chat (Teil B erweitert auf alle Strukturen).
 - **Physiologie (19.12.):** neues Paket P14 – animierte Lektionen am Modell. Wichtigste Themen: **Muskel & Nerv, Herz-Kreislauf, Atmung**. Grundlage: eigenes Physiologie-Skript (Umfang unklar) → erst sichten.
+- **Physiologie-Form (19.12.):** Lektionen **direkt am 3D-Modell** statt Videos („alles auf einer Ebene“); Videos höchstens später als Export für den Unterricht.
