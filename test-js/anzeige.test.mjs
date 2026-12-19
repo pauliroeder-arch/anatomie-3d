@@ -16,5 +16,6 @@ test("Anzeige prüfen: liefert alle Werte, Standalone und Ausrichtung aus dem Fe
   assert.equal(w["visualViewport.height"], "798");
   assert.equal(w["100vh / 100svh"], "100 / 100");
   assert.equal(w["safe-area oben / unten"], "100 / 100");
-  assert.equal(Object.keys(w).length, 10);
+  assert.equal(w["Unterkante body / Bühne"], "– / –");
+  assert.equal(Object.keys(w).length, 12);
 });

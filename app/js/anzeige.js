@@ -19,6 +19,10 @@ export function messeAnzeige(fenster, dokument) {
     el.remove();
     return `${Math.round(h)}`;
   };
+  const unten = (sel) => {
+    const e = dokument.querySelector?.(sel);
+    return e ? String(Math.round(e.getBoundingClientRect().bottom)) : "–";
+  };
   const vv = fenster.visualViewport;
   const standalone = fenster.navigator?.standalone === true || Boolean(fenster.matchMedia?.("(display-mode: standalone)")?.matches);
   return [
@@ -32,6 +36,8 @@ export function messeAnzeige(fenster, dokument) {
     ["100vh / 100svh", `${mess("100vh")} / ${mess("100svh")}`],
     ["100dvh / 100lvh", `${mess("100dvh")} / ${mess("100lvh")}`],
     ["safe-area oben / unten", `${rand("top")} / ${rand("bottom")}`],
+    ["Unterkante body / Bühne", `${unten("body")} / ${unten(".buehne")}`],
+    ["Unterkante Dock (screen.height)", `${unten(".ebenen")} (${fenster.screen?.height})`],
   ];
 }
 

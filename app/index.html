@@ -78,8 +78,15 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 html { background: var(--vitrine); } /* Sicherheitsnetz: eine Lücke unten zeigt nie einen hellen Streifen */
-/* Home-Bildschirm-App: svh kann dort zu kurz ausfallen; die Höhe folgt stabil dem Fenster (html). Kein JS, kein Umschalten. */
-@media (display-mode: standalone) { body { height: 100%; } }
+/* Home-Bildschirm-App (iOS, black-translucent): Der Inhalt beginnt unter der Statusleiste, der Layout-Viewport ist aber um deren Höhe
+   (= safe-area-inset-top) zu kurz. Rein CSS: html um --zusatz verlängern (body füllt es); contain macht den body zum Bezug aller
+   fixed-Elemente (Bühne, Dock, Blätter, Karte, Chips), deren bottom damit am echten unteren Rand hängt. Sonst ist --zusatz 0. */
+:root { --zusatz: 0px; }
+@media (display-mode: standalone) {
+  :root { --zusatz: env(safe-area-inset-top, 0px); }
+  html { height: calc(100% + var(--zusatz)); }
+  body { height: 100%; contain: layout; } /* 100 % des verlängerten html */
+}
 .anzeige-werte { font: 12px/1.5 ui-monospace, monospace; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; margin: 8px 0 0; }
 .anzeige-werte dt { color: var(--leise); } .anzeige-werte dd { margin: 0; }
 .anzeige-mess { position: fixed; left: 0; top: 0; width: 0; visibility: hidden; pointer-events: none; }
