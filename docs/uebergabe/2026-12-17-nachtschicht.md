@@ -94,6 +94,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 19.12. 16:01: **Release Drehpunkt/Zoom-Grenze** – Artifact → `1797692485-6b53`; lernatlas → `b943fca`.
 
+- 19.12. 16:40: Nutzerwunsch: **falls Limit ausläuft, um 19:35 weitermachen** → Wecker per send_later gesetzt (ersetzt für dieses Fenster die Pause-Regel).
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
