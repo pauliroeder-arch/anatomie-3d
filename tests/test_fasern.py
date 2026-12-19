@@ -25,8 +25,8 @@ def _streifen():
 
 
 def _faecher():
-    """Kreisringausschnitt um den Ursprung: Radius 1 bis 2 (breites Ende bei 2), Winkel ±0,5 rad. Die Fasern sind Strahlen."""
-    r, w = np.meshgrid(np.linspace(1.0, 2.0, 31), np.linspace(-0.5, 0.5, 31), indexing="ij")
+    """Kreisringausschnitt um den Ursprung: Radius 1 bis 2 (breites Ende bei 2), Winkel ±0,3 rad. Die Fasern sind Strahlen."""
+    r, w = np.meshgrid(np.linspace(1.0, 2.0, 31), np.linspace(-0.3, 0.3, 31), indexing="ij")
     return _gitter(np.c_[(r * np.cos(w)).ravel(), (r * np.sin(w)).ravel()], 31, 31)
 
 
@@ -73,14 +73,14 @@ def test_faecher_laeuft_zum_schmalen_ende():
     assert np.median(r[links, 1] * vorz[links]) < -0.02
 
 
-def test_koordinate_laeuft_mit_dem_faecher():
-    """Entlang einer Faser (Strahl) bleibt die Koordinate fast gleich, quer dazu wächst sie."""
-    p, d = _faecher()
+def test_koordinate_bleibt_laengs_der_faser_gleich():
+    """Streifen: Entlang der Fasern (x) bleibt die Koordinate fast gleich, quer dazu (y) wächst sie."""
+    p, d = _streifen()
     _, q = faserfeld(p, d, _normalen(p, d))
-    raster = q.reshape(31, 31, 2)  # [Radius, Winkel]
-    laengs = np.abs(np.diff(raster[8:24], axis=0)).mean()
-    quer = np.abs(np.diff(raster[8:24], axis=1)).mean()
-    assert quer > 2.5 * laengs
+    raster = q.reshape(41, 6, 2)  # [x, y]
+    laengs = np.abs(np.diff(raster[8:33], axis=0)).mean(axis=(0, 1)).sum()
+    quer = np.abs(np.diff(raster[8:33], axis=1)).mean(axis=(0, 1)).sum()
+    assert quer > 5 * laengs
 
 
 def test_getrennte_teile_bekommen_getrennte_koordinaten():

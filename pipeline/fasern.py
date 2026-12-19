@@ -36,8 +36,9 @@ MISCHUNG = 0.7  # größter Anteil der Lagekoordinate
 GLAETTUNG_Q = 30  # leichte Glättungen der Koordinate danach
 GLAETTUNG_RADIUS = 0.03  # m: Radius, über den das Richtungsfeld geglättet wird (Durchgänge je nach Kantenlänge)
 ANKER_RADIUS = 0.03  # m: Enden um Ankerpunkte reichen so weit
-ASYMMETRIE = 2.0  # Gewicht der Verjüngung (breites gegen schmales Ende) bei der Wahl der Achse
-SEHNE_GEWICHT = 1.5  # Gewicht des Sehnenanteils an einem Ende bei der Wahl der Achse
+ASYMMETRIE = 1.5  # Gewicht der Verjüngung (breites gegen schmales Ende) bei der Wahl der Achse
+SEHNE_GEWICHT = 1.5
+PLATTE = 0.5  # die zweite Hauptachse kommt nur in Frage, wenn sie mindestens so viel der ersten misst (Platte, nicht Strang)  # Gewicht des Sehnenanteils an einem Ende bei der Wahl der Achse
 MIN_PUNKTE = 12  # kleinere Teile bekommen einfach die Hauptachse
 
 
@@ -205,17 +206,19 @@ def _waehle_achse(punkte: np.ndarray, mitte: np.ndarray, vektoren: np.ndarray, s
     """Achse für die Enden: Eine fächerförmige Platte ist oft breiter als lang, ihre Hauptachse läge quer. Darum zählt je
     Hauptachse die Spanne, mal Verjüngung (breite gegen schmale Endkappe) und Sehnenanteil (Sehne am einen Ende, nicht am
     anderen). Rückgabe: Achse, Lage entlang der Achse, Spanne."""
-    beste = None
+    beste, laengste = None, 0.0
     for k in (2, 1):  # die beiden größten Hauptachsen; die kleinste ist die Dicke
         achse = vektoren[:, k] * (1.0 if vektoren[np.argmax(np.abs(vektoren[:, k])), k] > 0 else -1.0)
         t = (punkte - mitte) @ achse
         spanne = float(t.max() - t.min())
-        if spanne <= 1e-9:
+        laengste = max(laengste, spanne)
+        if spanne <= 1e-9 or spanne < PLATTE * laengste:
             continue
         a, b = t <= t.min() + ENDE * spanne, t >= t.max() - ENDE * spanne
         if a.sum() < 3 or b.sum() < 3:
             continue
-        wa, wb = _breite(punkte[a]), _breite(punkte[b])
+        quer = vektoren[:, 1 if k == 2 else 2]  # Breite einer Endkappe: Ausdehnung quer zur Achse in der Plattenebene
+        wa, wb = float(np.ptp(punkte[a] @ quer)), float(np.ptp(punkte[b] @ quer))
         verjuengung = max(wa, wb) / max(min(wa, wb), 1e-9) - 1.0
         sehnig = abs(float(sehne[a].mean()) - float(sehne[b].mean())) if sehne is not None else 0.0
         wert = spanne * (1.0 + ASYMMETRIE * min(verjuengung, 2.0)) * (1.0 + SEHNE_GEWICHT * sehnig)
