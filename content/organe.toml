@@ -489,7 +489,7 @@ system = "Kehlkopf"
 region = "Hals"
 quelle = "doccheck-larynx"
 zanatomy = ["Thyroid cartilage", "Cricoid cartilage", "Epiglottis"]
-hinweis = "Im 3D-Modell: Schildknorpel, Ringknorpel und Kehldeckel; Stellknorpel, Muskeln und Bänder des Kehlkopfs sind nicht dabei."
+hinweis = "Im 3D-Modell: Schildknorpel, Ringknorpel und Kehldeckel; Stellknorpel, Muskeln und Bänder des Kehlkopfs fehlen."
 suchbegriffe = ["Kehlkopf", "Schildknorpel", "Ringknorpel", "Kehldeckel", "Epiglottis"]
 karte = [
   { titel = "Lage", text = "Der Larynx ist ein aus Knorpelteilen, Muskeln und Faserzügen aufgebauter Verschlussapparat, der die Luftröhre (Trachea) von der Speiseröhre (Ösophagus) trennt. … Dieses Knorpelgerüst ist kranial am Os hyoideum (Zungenbein) aufgehängt." },
@@ -506,7 +506,7 @@ system = "Schilddrüse"
 region = "Hals"
 quelle = "doccheck-schilddruese"
 zanatomy = ["Thyroid gland"]
-hinweis = "Im 3D-Modell sitzt die Drüse etwas höher als im Lehrbuch (Isthmus in Höhe des Ringknorpels); die Nebenschilddrüsen sind nicht enthalten."
+hinweis = "Im 3D-Modell sitzt die Drüse etwas höher als im Lehrbuch (Isthmus in Höhe des Ringknorpels); die Nebenschilddrüsen fehlen."
 suchbegriffe = ["Schilddrüse", "Thyreoidea"]
 karte = [
   { titel = "Lage", text = "Die Schilddrüse liegt beim Erwachsenen unter der Lamina praetrachealis, ungefähr auf Höhe von C6 bis C7. Sie befindet sich ventral vor der Trachea. Ihr Isthmus liegt auf Höhe des 2.–4. Trachealknorpels." },
@@ -611,7 +611,7 @@ region = "Kopf"
 quelle = "doccheck-bulbus-oculi"
 paarig = true
 zanatomy = ["Sclera.r", "Cornea.r"]
-hinweis = "Im 3D-Modell: Lederhaut (Sklera) und Hornhaut (Cornea); Iris, Linse, Glaskörper und Netzhaut sind nicht enthalten."
+hinweis = "Im 3D-Modell: Lederhaut (Sklera) und Hornhaut (Cornea); Iris, Linse, Glaskörper und Netzhaut fehlen."
 suchbegriffe = ["Auge", "Sklera", "Lederhaut", "Hornhaut", "Cornea"]
 karte = [
   { titel = "Lage", text = "Der Bulbus oculi ist ein kugelförmiges, in der Orbita liegendes Organ. Er ist Teil des Sehorgans (Organon visus). Bei einem Erwachsenen beträgt der mittlere Durchmesser etwa 2,5 cm." },

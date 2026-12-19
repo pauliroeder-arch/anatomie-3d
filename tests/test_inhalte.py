@@ -406,8 +406,10 @@ def test_cli_haengt_die_organe_an(tmp_path):
     aus = tmp_path / "strukturen.json"
     assert main(["--anker", str(anker), "--aus", str(aus), "--bericht", str(tmp_path)]) == 0
     organe = [x for x in json.loads(aus.read_text(encoding="utf-8"))["strukturen"] if x["typ"] == "organ"]
-    assert len(organe) == 31 and organe[0]["id"] == "cor"
+    assert len(organe) == 31 + 15 and organe[0]["id"] == "cor"  # Rumpf (Abschnitt 7) und Kopf/Hals (P5b)
     assert {x["id"] for x in organe if "nicht enthalten" in x["hinweis"]} == {"caecum", "rectum"}
+    assert organe[-1]["id"] == "glandula-sublingualis-l" and organe[-1]["region"] == "Kopf"
+    assert "doccheck-larynx" in json.loads(aus.read_text(encoding="utf-8"))["quellen"]
 
 
 def test_cli_schreibt_nichts_bei_fehlerhaften_organen(tmp_path):
