@@ -69,7 +69,7 @@ const sauber = ({ konsolenfehler, fremde }) => {
   assert.deepEqual(fremde, []);
 };
 const karten = (liste) => Object.fromEntries(liste.map(([s, fach, faellig]) => [KEY(s), { fach, faellig, z: FEST - TAG }]));
-const chipText = (seite) => seite.locator("#heute-chip").innerText();
+const chipLabel = (seite) => seite.locator("#heute-chip").getAttribute("aria-label"); // am Handy ist der Chip kompakt (Ring + Zahl), der Name steht im aria-label
 const oeffneBlatt = async (seite) => {
   await seite.locator("#heute-chip").click();
   await seite.locator("#heute.da").waitFor();
@@ -89,7 +89,7 @@ const ringZahl = (seite) => seite.locator("#heute .heute-oben .ring").getAttribu
 
 test("Erstbesuch: Chip „Los geht’s“, aber kein offenes Heute-Blatt", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, { speicher: false });
-  assert.equal(await chipText(g.seite), "Heute · Los geht’s");
+  assert.match(await chipLabel(g.seite), /^Heute · Los geht’s/);
   assert.equal(await g.seite.locator("#heute").isHidden(), true);
   assert.equal(await g.seite.locator("#heute-chip").getAttribute("aria-expanded"), "false");
   sauber(g);
@@ -101,7 +101,7 @@ test("Wiederkehrende: Chip zeigt Fälliges und Serie; Blatt öffnet und schließ
     dokument: { version: 1, geschafft: [KEY(KNOCHEN[0])], karten: karten([[KNOCHEN[0], 2, HEUTE], [KNOCHEN[1], 2, HEUTE]]), heute: { ziel: 10, zielZ: 1, log: Object.fromEntries(tage) } },
   });
   const { seite } = g;
-  assert.match(await chipText(seite), /Heute: (\d+) fällig\s+3 Tage/);
+  assert.match(await chipLabel(seite), /^Heute: (\d+) fällig.*3 Tage/);
   assert.equal(await seite.locator("#heute").isHidden(), true);
   await oeffneBlatt(seite);
   assert.equal(await seite.locator("#heute-chip").getAttribute("aria-expanded"), "true");
@@ -130,7 +130,7 @@ test("Wiederholen startet die fällige Runde (nur Fällige, auch ohne eingeschal
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE], [KNOCHEN[1], 1, HEUTE - 2], [KNOCHEN[2], 3, HEUTE + 3]]) } });
   const { seite } = g;
   const fallig = new Set([KEY(KNOCHEN[0]), KEY(KNOCHEN[1])]);
-  assert.equal(await chipText(seite), "Heute: 2 fällig");
+  assert.match(await chipLabel(seite), /^Heute: 2 fällig/);
   await oeffneBlatt(seite);
   assert.equal(await seite.locator("#heute-wiederholen").innerText(), "Wiederholen · 2 fällig");
   await seite.locator("#heute-wiederholen").click();
@@ -200,7 +200,7 @@ test("Tagesziel erreicht: Chip-Ring und Blatt zeigen es; Serie zählt heute mit 
   const log = { [HEUTE - 1]: { a: 12, z: 10 }, [HEUTE]: { a: 10, z: 10 } };
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], heute: { ziel: 10, zielH: 0, zielZ: 1, log } } });
   const { seite } = g;
-  assert.match(await chipText(seite), /2 Tage/);
+  assert.match(await chipLabel(seite), /2 Tage/);
   await oeffneBlatt(seite);
   assert.equal(await ringZahl(seite), "Tagesziel: 10 von 10");
   assert.match(await seite.locator(".heute-ziel-text").innerText(), /Tagesziel geschafft/);
@@ -220,7 +220,7 @@ test("Serie: Lücke bis vorgestern ohne Ruhetag → freundlicher Neustart ohne S
   // 03:30 in der Nacht auf Mittwoch gehört noch zu Dienstag (zählt als gestern/heute des Vortags)
   const nacht = new Date(2026, 11, 16, 3, 30).getTime();
   const g2 = await oeffne(t, { jetzt: nacht, dokument: { version: 1, geschafft: [], heute: { ziel: 10, zielZ: 1, log: { [HEUTE]: { a: 10, z: 10 } } } } });
-  assert.match(await chipText(g2.seite), /1 Tag/);
+  assert.match(await chipLabel(g2.seite), /1 Tag/);
   sauber(g);
 });
 
@@ -318,12 +318,12 @@ test("Viele fällig: Knopf „Wiederholen · 10 von N“; Stapelende bietet „Z
   sauber(g);
 });
 
-test("Chip-Zeile (Handy hoch): Heute-, Isoliert- und Region-Chip in einer Zeile, Modell-Rahmung unverändert", { timeout: 120_000 }, async (t) => {
+test("Handy hoch: Heute-Chip steht in der Kopfzeile, freier Bereich oben schlanker", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]) } });
   const { seite } = g;
   const rahmen = await seite.evaluate(() => getComputedStyle(document.getElementById("buehne")).getPropertyValue("--frei-oben"));
-  assert.equal(rahmen.trim(), "76px", "freier Bereich oben wie vorher");
-  assert.equal(await seite.evaluate(() => document.getElementById("heute-chip").parentElement.className), "chips");
+  assert.equal(rahmen.trim(), "64px", "freier Bereich oben");
+  assert.equal(await seite.evaluate(() => document.getElementById("heute-chip").parentElement.className), "titelzeile");
   sauber(g);
 });
 

@@ -88,6 +88,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 19.12. 15:25: **Release Organe Kopf/Hals** – e2e 318/319 (Kameraflug-Zeit, bekannt); Artifact → `1797690279-a367`; lernatlas → `6496ff2`. Drehpunkt-Chat hat zusätzlich: Rauszoomen begrenzen (ganzes Skelett), Kameraflug-Test entwackeln.
 
+- 19.12. 15:44: **Release Kopfzeile (Lupe, Heute-Chip oben) + App-Rand v3** (Standalone: + env(safe-area-inset-top)) – Artifact → `1797691422-9e98`; lernatlas → `4f8a8ac`. Wartet auf iPhone-Rückmeldung. Drehpunkt-Branch noch nicht gemergt (Zoom-Grenze + Kameraflug-Test ausstehend).
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.

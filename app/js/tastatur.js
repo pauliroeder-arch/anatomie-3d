@@ -8,6 +8,12 @@ function schreibt(ziel) {
 
 export function erstelleTastatur({ atlas, dokument = document }) {
   const feld = dokument.getElementById("suche");
+  const knopf = dokument.getElementById("suche-knopf");
+  const oeffneSuche = () => {
+    if (knopf && knopf.offsetParent !== null) return knopf.click(); // Handy: Lupe klappt das Feld auf
+    feld.focus();
+    feld.select();
+  };
   const quellen = dokument.getElementById("quellen");
   dokument.addEventListener("keydown", (ereignis) => {
     if (ereignis.defaultPrevented || ereignis.isComposing || quellen.open || dokument.getElementById("willkommen").open) return;
@@ -15,15 +21,13 @@ export function erstelleTastatur({ atlas, dokument = document }) {
     const taste = ereignis.key;
     if (befehl && !ereignis.altKey && taste.toLowerCase() === "k") {
       ereignis.preventDefault();
-      feld.focus();
-      feld.select();
+      oeffneSuche();
       return;
     }
     if (befehl || ereignis.altKey || schreibt(ereignis.target)) return;
     if (taste === "/") {
       ereignis.preventDefault(); // sonst landet der Schrägstrich im Suchfeld
-      feld.focus();
-      feld.select();
+      oeffneSuche();
     } else if (taste === "r" || taste === "R") {
       atlas.viewer?.setzeAnsichtZurueck();
     } else if (/^[1-5]$/.test(taste)) {

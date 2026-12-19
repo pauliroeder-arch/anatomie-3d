@@ -109,3 +109,9 @@ export function pixelBei(seite, x, y) {
     [x, y],
   );
 }
+
+/** Handy hoch: die Suche steht als Lupe da; ein Tipp klappt das Feld auf. Sonst (Desktop, iPad, quer) bleibt alles, wie es ist. */
+export async function oeffneSuche(seite) {
+  const lupe = seite.locator("#suche-knopf");
+  if (await lupe.isVisible()) await lupe.click();
+}

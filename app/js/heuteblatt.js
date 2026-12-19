@@ -438,15 +438,22 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   const chips = dokument.querySelector(".chips");
   const kopfOrt = chip.parentElement;
   const phoneHoch = fenster.matchMedia?.("(max-width: 899.98px) and (min-height: 501px)");
+  const handyHoch = fenster.matchMedia?.("(max-width: 699.98px) and (min-height: 501px)"); // Chip steht in der Kopfzeile
+  const kopfZeile = dokument.querySelector(".titelzeile");
   const sichtbar = (c) => c && !c.hidden && c.offsetParent !== null;
   function ordneChips() {
-    const imChips = Boolean(phoneHoch?.matches && chips);
-    if (imChips && chip.parentElement !== chips) chips.append(chip);
-    else if (!imChips && chip.parentElement !== kopfOrt) kopfOrt.append(chip);
+    const imKopf = Boolean(handyHoch?.matches && kopfZeile);
+    const imChips = Boolean(!imKopf && phoneHoch?.matches && chips);
+    const ziel = imKopf ? kopfZeile : imChips ? chips : kopfOrt;
+    if (chip.parentElement !== ziel) ziel.append(chip);
     chip.classList.remove("kompakt");
     let zeilen = 1;
     const andere = ["isoliert", "region-chip"].some((id) => sichtbar(el(id)));
-    if (imChips && sichtbar(chip)) {
+    if (imKopf && sichtbar(chip)) {
+      // Kopfzeile: erst voller Text, passt er nicht in die Spalte neben Lupe und Quiz, Ring + Zahl.
+      const text = chip.querySelector(".heute-chip-text");
+      if (text && text.scrollWidth > text.clientWidth + 1) chip.classList.add("kompakt");
+    } else if (imChips && sichtbar(chip)) {
       const umbricht = () => {
         const alle = [...chips.children].filter(sichtbar);
         return alle.some((c) => c.offsetTop > alle[0].offsetTop + 4);
@@ -467,6 +474,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   new fenster.MutationObserver(ordneChips).observe(dokument.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
   fenster.addEventListener("resize", ordneChips);
   phoneHoch?.addEventListener?.("change", ordneChips);
+  handyHoch?.addEventListener?.("change", ordneChips);
   fortschritt.beiAenderung(() => {
     try {
       const d = lies();
