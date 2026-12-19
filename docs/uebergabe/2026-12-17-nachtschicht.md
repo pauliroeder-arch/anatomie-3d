@@ -96,6 +96,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 19.12. 16:40: Nutzerwunsch: **falls Limit ausläuft, um 19:35 weitermachen** → Wecker per send_later gesetzt (ersetzt für dieses Fenster die Pause-Regel).
 
+- 19.12. 19:35: Wecker gefeuert; ZNS, Muskelfasern (beide 16:37 am Limit gestoppt, noch ohne Commit) und Tasten angestoßen.
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
