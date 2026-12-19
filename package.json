@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "modell": "gltfpack -i build/knochen.glb -o app/models/knochen.glb -kn -km -si 0.94 -cc",
-    "modell-muskeln": "gltfpack -i build/muskeln.glb -o app/models/muskeln.glb -kn -km -si 0.25 -cc",
+    "modell-muskeln": "gltfpack -i build/muskeln.glb -o app/models/muskeln.glb -kn -km -si 0.25 -cc -kv -vtf",
     "modell-baender": "gltfpack -i build/baender.glb -o app/models/baender.glb -kn -km -si 0.5 -cc",
     "modell-knorpel": "gltfpack -i build/knorpel.glb -o app/models/knorpel.glb -kn -km -cc",
     "modell-nerven": "gltfpack -i build/nerven.glb -o app/models/nerven.glb -kn -km -cc",

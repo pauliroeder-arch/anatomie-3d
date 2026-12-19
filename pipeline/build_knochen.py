@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import struct
 import sys
 from pathlib import Path
 
@@ -45,6 +46,7 @@ def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
     die Punktfarbe COLOR_0: grau, Rot = Anteil. Die App liest daraus nur den Anteil und wählt die Farben selbst
     (`app/js/viewer.js`). Bei Knochen sind es (n, 3) Werte: AO, Grat, Mulde (`pipeline/relief.py`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
     szene = trimesh.Scene()
+    hat_koordinate = False
     for kennung, punkte, dreiecke, *rest in teile:
         farben = None
         if rest:
@@ -57,10 +59,29 @@ def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
             vertices=punkte, faces=dreiecke, vertex_normals=normalen,
             vertex_colors=farben, process=False,
         )
+        if len(rest) > 2:  # Faserkoordinate (n, 2) → TEXCOORD_0, siehe `_als_texcoord`
+            netz.vertex_attributes["_FASER"] = np.asarray(rest[2], dtype=np.float32).reshape(len(punkte), 2)
+            hat_koordinate = True
         szene.add_geometry(netz, node_name=kennung, geom_name=kennung)
     pfad = Path(pfad)
     pfad.parent.mkdir(parents=True, exist_ok=True)
-    pfad.write_bytes(trimesh.exchange.gltf.export_glb(szene, include_normals=True))
+    glb = trimesh.exchange.gltf.export_glb(szene, include_normals=True)
+    pfad.write_bytes(_als_texcoord(glb) if hat_koordinate else glb)
+
+
+def _als_texcoord(glb: bytes) -> bytes:
+    """trimesh schreibt eigene Attribute nur mit Unterstrich (`_FASER`), gltfpack behält aber nur Standardnamen.
+    Darum heißt das Attribut im JSON-Teil danach TEXCOORD_0 (mit `-kv -vtf` behält gltfpack es unverändert); die Binärdaten bleiben unverändert."""
+    laenge = struct.unpack("<I", glb[12:16])[0]
+    gltf = json.loads(glb[20 : 20 + laenge])
+    for netz in gltf["meshes"]:
+        for teil in netz["primitives"]:
+            if "_FASER" in teil["attributes"]:
+                teil["attributes"]["TEXCOORD_0"] = teil["attributes"].pop("_FASER")
+    text = json.dumps(gltf, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    rest = glb[20 + laenge :]
+    return b"glTF" + struct.pack("<III", 2, 20 + len(text) + len(rest), len(text)) + b"JSON" + text + rest
 
 
 NADEL_LAENGE = 0.04  # m

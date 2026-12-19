@@ -1449,7 +1449,9 @@ class Viewer {
       const relief = gewebe === "knochen" && netz.geometry.hasAttribute("color");
       const art = artVon(gewebe);
       const achse = art === "muskel" || art === "nerv" || art === "sehne" ? laengsachse(netz.geometry) : null;
-      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, relief, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
+      // Muskeln: TEXCOORD_0 trägt je Ecke die Faserkoordinate (Startpunkt der Faser, pipeline/fasern.py), COLOR_0 zusätzlich G = Verdeckung, B = Mulde.
+      const faserKoord = gewebe === "muskel" && netz.geometry.hasAttribute("uv") && sehnenanteil;
+      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, faserKoord, relief, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
       if (netz.material.userData.mitUmgebung) this.#umgebungsMaterialien.add(netz.material);
       Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
       if (konstruiert) netz.userData.teil = "konstruiert";
@@ -1766,6 +1768,7 @@ uniform vec3 uRolleFarbe;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
 uniform float uMikro;
+varying vec2 vFaser;
 varying vec3 vAchseW;
 varying vec3 vAchseV;
 float zufall3(vec3 p) {
@@ -1821,6 +1824,26 @@ mulde = vColor.b;
 diffuseColor.rgb *= mix(0.4, 1.0, smoothstep(0.7, 1.0, ao));
 diffuseColor.rgb *= 1.0 + 0.6 * (grat - 0.12) - 0.7 * mulde;
 diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 0.93, 0.74), clamp(mulde * 1.5, 0.0, 1.0) * 0.45);`;
+// Muskelfasern entlang der gebackenen Faserlinien: q (vFaser, Meter) ist je Faser fast konstant und wächst quer dazu
+// (pipeline/fasern.py), Rauschen darüber ergibt Streifen, die der Zugrichtung folgen, auch fächerförmig. Entlang der Faser bringt
+// ein langsames Weltrauschen leichte Unregelmäßigkeit. Drei Lagen: Bündel (grob), Faszikel, feine Fasern; was kleiner als ein
+// Pixel wird, verblasst.
+const MUSKEL_FASERN = /* glsl */ `
+float muskelFasern(vec2 q, vec3 p, float fein) {
+  vec2 spur2 = fwidth(q);
+  float spur = max(spur2.x, spur2.y);
+  float lang = rauschen3(p * 70.0);
+  float g1 = 1.0 - smoothstep(0.3, 0.9, spur * 90.0);
+  float s = 0.45 * rauschen3(vec3(q * 90.0, lang * 0.07)) * g1;
+  float g2 = 1.0 - smoothstep(0.3, 0.9, spur * 240.0);
+  s += 0.75 * (1.0 - 2.0 * abs(rauschen3(vec3(q * 240.0, lang * 0.1 + 5.0)))) * g2 - 0.35 * g2;
+  if (fein > 0.5) {
+    float g3 = 1.0 - smoothstep(0.3, 0.9, spur * 650.0);
+    s += 0.5 * (1.0 - 2.0 * abs(rauschen3(vec3(q * 650.0, lang * 0.14 + 9.0)))) * g3 - 0.25 * g3;
+  }
+  return clamp(s, -1.0, 1.0);
+}
+`;
 // Muskeln: Die Punktfarbe (Rot) ist der Sehnenanteil und mischt die Sehnenfarbe ein.
 const SEHNEN_FARBE = /* glsl */ `
 #ifdef USE_COLOR
@@ -1841,7 +1864,7 @@ const RELIEF_STREIF = /* glsl */ `
 const ARTEN = {
   knochen: { struktur: "knochen", bump: 4e-4 },
   glatt: { struktur: "keine" },
-  muskel: { struktur: "faser", bump: 2.5e-4, fasern: [380, 1100], kontrast: 0.18 },
+  muskel: { struktur: "faser", bump: 5e-4, fasern: [380, 1100], kontrast: 0.28 },
   sehne: { struktur: "faser", umgebung: true, bump: 8e-5, fasern: [500, 1400], kontrast: 0.05, sheen: 0.6, sheenRauheit: 0.35, sheenFarbe: 0xf2eefc },
   // Bänder: straffes kollagenes Gewebe, matt-seidig statt nass (mit Umgebung + Clearcoat wirkten sie überstrahlt)
   band: { struktur: "faser", bump: 6e-5, fasern: [600, 1600], kontrast: 0.06, sheen: 0.35, sheenRauheit: 0.5, sheenFarbe: 0xe8e4da },
@@ -1886,7 +1909,7 @@ function laengsachse(geometrie) {
  *  zur Sehnenfarbe und macht die Fläche glatter und perlmuttartiger. Die Punktfarbe selbst färbt nichts. `versatz`: zur
  *  Kamera hin versetzt (polygonOffset), damit ein dünner Belag nicht im Knochen darunter flackert. `achse`: Längsachse
  *  des Netzes. `einfach`: ohne Sheen und Clearcoat (Notbremse). */
-function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, relief = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
+function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, faserKoord = false, relief = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
   const eigenschaften = ARTEN[art];
   const { struktur: strukturArt, bump = 0, fasern = [0, 0], kontrast = 0, wrap = 0, tint = [1, 1, 1] } = eigenschaften;
   const zusatz = !!(eigenschaften.sheen || eigenschaften.clearcoat);
@@ -1933,7 +1956,19 @@ float ao = 1.0;
 float grat = 0.0;
 float mulde = 0.0;
 ${relief ? RELIEF_FARBE : ""}`,
-    faser: `float laengs = 1.0 - smoothstep(0.35, 0.95, abs(dot(normalize(vNormal), vAchseV)));
+    faser: faserKoord
+      ? `float struktur = muskelFasern(vFaser, vWelt, uMikro) * (1.0 - 0.85 * sehnenanteil);
+float faserAO = 1.0;
+float faserMulde = 0.0;
+#ifdef USE_COLOR
+faserAO = vColor.g;
+faserMulde = vColor.b;
+#endif
+diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;
+diffuseColor.rgb *= mix(0.5, 1.0, smoothstep(0.6, 1.0, faserAO));
+diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.0, 0.82, 0.78), clamp(faserMulde * 1.4, 0.0, 1.0) * 0.5);
+float ao = faserAO;`
+      : `float laengs = 1.0 - smoothstep(0.35, 0.95, abs(dot(normalize(vNormal), vAchseV)));
 float struktur = faser(vWelt, normalize(vAchseW), ${fasern[0].toFixed(1)}, ${fasern[1].toFixed(1)}) * laengs * (1.0 - 0.85 * sehnenanteil);
 diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`,
     keine: "float struktur = 0.0;",
@@ -1951,16 +1986,17 @@ diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`,
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWelt;\nvarying vec3 vAchseW;\nvarying vec3 vAchseV;\nuniform vec3 uAchse;")
+      .replace("#include <common>", `#include <common>\nvarying vec3 vWelt;\nvarying vec2 vFaser;\nvarying vec3 vAchseW;\nvarying vec3 vAchseV;\nuniform vec3 uAchse;`)
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
 vWelt = (modelMatrix * vec4(transformed, 1.0)).xyz;
+${faserKoord ? "vFaser = uv;" : "vFaser = vec2(0.0);"}
 vAchseW = mat3(modelMatrix) * uAchse;
 vAchseV = normalize(mat3(modelViewMatrix) * uAchse);`,
       );
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\n${RAUSCHEN}`)
+      .replace("#include <common>", `#include <common>\n${RAUSCHEN}${faserKoord ? MUSKEL_FASERN : ""}`)
       .replace(
         "#include <color_fragment>",
         `float sehnenanteil = 0.0;
@@ -2003,7 +2039,7 @@ gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
 gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-6-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}`;
+  material.customProgramCacheKey = () => `gewebe-6-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserKoord ? "f" : ""}`;
   return material;
 }
 

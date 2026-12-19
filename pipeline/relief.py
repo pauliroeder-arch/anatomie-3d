@@ -61,8 +61,8 @@ def _richtungen(normalen: np.ndarray) -> np.ndarray:
     return lokal[..., 0:1] * t1[:, None] + lokal[..., 1:2] * t2[:, None] + lokal[..., 2:3] * normalen[:, None]
 
 
-def umgebungsverdeckung(punkte: np.ndarray, dreiecke: np.ndarray, normalen: np.ndarray) -> np.ndarray:
-    """AO je Ecke, 0 (ganz verdeckt) bis 1 (frei). Strahlen bis REICHWEITE; ein Treffer verdeckt um so mehr, je
+def umgebungsverdeckung(punkte: np.ndarray, dreiecke: np.ndarray, normalen: np.ndarray, reichweite: float = REICHWEITE) -> np.ndarray:
+    """AO je Ecke, 0 (ganz verdeckt) bis 1 (frei). Strahlen bis `reichweite` (Vorgabe REICHWEITE); ein Treffer verdeckt um so mehr, je
     näher er liegt (1 − Abstand / REICHWEITE). Rohwerte rauschen leicht, darum folgt eine kurze Glättung."""
     from trimesh.ray.ray_pyembree import RayMeshIntersector  # embreex
 
@@ -81,7 +81,7 @@ def umgebungsverdeckung(punkte: np.ndarray, dreiecke: np.ndarray, normalen: np.n
         gewicht = np.zeros(n * STRAHLEN)
         if len(welcher):
             abstand = np.linalg.norm(ort - ursprung[welcher], axis=1)
-            gewicht[welcher] = np.clip(1.0 - abstand / REICHWEITE, 0.0, 1.0)
+            gewicht[welcher] = np.clip(1.0 - abstand / reichweite, 0.0, 1.0)
         verdeckt[s] = gewicht.reshape(n, STRAHLEN).mean(axis=1)
     verdeckt[np.linalg.norm(normalen, axis=1) == 0] = 0.0
     a, b, grad = _nachbarn(len(punkte), dreiecke)

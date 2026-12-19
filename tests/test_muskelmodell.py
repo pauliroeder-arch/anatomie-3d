@@ -197,8 +197,22 @@ def test_app_modell_traegt_den_sehnenanteil(muskeln):
     assert {kennung for kennung, ja in farbig.items() if not ja} == {m.id for m in muskeln if m.bezug}
 
 
+def test_app_modell_traegt_die_faserkoordinate(muskeln):
+    # Jeder Muskel mit Bauch hat TEXCOORD_0 (Faserkoordinate, pipeline/fasern.py); gltfpack behält sie mit `-kv -vtf`.
+    # Reine Sehnen haben weder sie noch Relief in COLOR_0.
+    gltf = _gltf_json(MODELL)
+    knoten = gltf["nodes"]
+    mit = {}
+    for n in knoten:
+        if "name" in n:
+            kinder = [knoten[c] for c in n.get("children", [])]
+            (mit_netz,) = [k for k in [n, *kinder] if "mesh" in k]
+            mit[n["name"]] = all("TEXCOORD_0" in p["attributes"] for p in gltf["meshes"][mit_netz["mesh"]]["primitives"])
+    assert {kennung for kennung, ja in mit.items() if not ja} == {m.id for m in muskeln if m.bezug}
+
+
 def test_app_modell_bleibt_im_budget():
-    assert MODELL.stat().st_size <= 3_000_000
+    assert MODELL.stat().st_size <= 2_540_000  # Faserlinien und Relief: höchstens +40 % gegenüber 1,81 MB vorher
     gltf = _gltf_json(MODELL)
     dreiecke = sum(gltf["accessors"][p["indices"]]["count"] // 3 for m in gltf["meshes"] for p in m["primitives"])
     assert dreiecke <= 400_000  # Stufe 6b: mit Arm und Rumpf, stärker vereinfacht (-si 0.25)

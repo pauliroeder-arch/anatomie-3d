@@ -5,11 +5,15 @@
 Ein Knoten je Muskel-ID (content/muskeln.toml); mehrere Z-Anatomy-Objekte eines Eintrags werden ein Netz.
 Je Punkt kommt der Sehnenanteil mit (Z-Anatomy-Material „Tendon“, `zanatomy.sehnenanteil`), als Punktfarbe:
 Die App zeigt die Sehnen damit silbrig-weiß, den Muskelbauch rot.
+Muskeln mit Bauch bekommen außerdem (`veredle`): in COLOR_0 G = Umgebungsverdeckung (gegen alle Muskeln, Rillen zwischen ihnen)
+und B = Mulde (wie beim Knochen-Relief, `pipeline/relief.py`) sowie als TEXCOORD_0 die Faserkoordinate (`pipeline/fasern.py`:
+Fasern vom Ursprung zum Ansatz, bei Fächern gefächert); der Shader legt Faserstreifen darüber. Reine Sehnen bekommen nichts davon.
 Nennt ein Eintrag `ueber` (z. B. die Patella beim M. rectus femoris), wird das Netz dort über den Knochen gelegt
 (`geometrie.ueber_legen`): als dünne Platte 1 mm vor seiner Vorderfläche, mit glattem Übergang ins übrige Netz.
 Die Normalen der dabei verschobenen Punkte werden nach Fläche gewichtet (`geometrie.punktnormalen`).
 Anders als die Knochen ungeglättet: Die Muskelnetze sind fein genug, und das Budget der Seite ist knapp.
-Danach `npm run modell-muskeln`: gltfpack quantisiert, vereinfacht und packt (meshopt) nach app/models/muskeln.glb.
+Danach `npm run modell-muskeln`: gltfpack quantisiert, vereinfacht und packt (meshopt) nach app/models/muskeln.glb
+(`-kv -vtf`: die Faserkoordinate bleibt als TEXCOORD_0 erhalten, in Gleitkomma).
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
 
@@ -28,8 +32,10 @@ if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket lieg
 
 from pipeline.blendfile import BlendFile  # noqa: E402
 from pipeline.build_knochen import schreibe_glb  # noqa: E402
-from pipeline.geometrie import bereinigen, ueber_legen  # noqa: E402
+from pipeline.fasern import ENDEN, faserfeld  # noqa: E402
+from pipeline.geometrie import bereinigen, punktnormalen, ueber_legen  # noqa: E402
 from pipeline.muskeln import Muskel, lade_muskeln  # noqa: E402
+from pipeline.relief import kruemmung, umgebungsverdeckung  # noqa: E402
 from pipeline.zanatomy import sehnenanteil, weltgeometrie  # noqa: E402
 
 
@@ -72,16 +78,75 @@ def baue_muskeln(
     return teile, bericht
 
 
+AO_REICHWEITE = 0.02  # m: Verdeckung nur von nahen Flächen (Rillen zwischen Muskeln), nicht vom ganzen Körper
+
+
+def _enden(kennung: str, punkte: np.ndarray, anker: dict[str, np.ndarray]) -> tuple[np.ndarray | None, np.ndarray | None]:
+    """Ankerpunkte (Ursprung, Ansatz) eines Muskels aus `fasern.ENDEN`, sonst (None, None)."""
+    seite = kennung[-2:]  # „-r“ oder „-l“
+    angabe = ENDEN.get(kennung[:-2])
+    if angabe is None or seite not in ("-r", "-l"):
+        return None, None
+
+    def aufloesen(namen: list[str]) -> np.ndarray | None:
+        orte = []
+        for name in namen:
+            if name == "@mitte":
+                orte.append(punkte[np.argmin(np.abs(punkte[:, 0]))])
+            elif name + seite in anker:
+                orte.append(anker[name + seite])
+            elif name in anker and seite == "-r":
+                orte.append(anker[name])
+        return np.array(orte) if orte else None
+
+    return aufloesen(angabe[0]), aufloesen(angabe[1])
+
+
+def veredle(teile: list[tuple], anker: dict[str, np.ndarray] | None = None, ohne: frozenset[str] = frozenset()) -> list[tuple]:
+    """Hängt an jeden Teil Relief und Faserkoordinate: (ID, Punkte, Dreiecke, Farben (n, 3), Fläche, Koordinate (n, 2)).
+
+    `ohne`: IDs reiner Sehnen, sie bekommen nichts davon. Farben COLOR_0: R = Sehnenanteil (wie bisher), G = Umgebungsverdeckung 0 bis 1 (gegen alle Muskeln zusammen, so dunkeln
+    auch Fugen zwischen Muskeln), B = Mulde 0 bis 1 (`relief.kruemmung`). Koordinate: `fasern.faserfeld`, je Muskel (TEXCOORD_0)."""
+    normalen = [punktnormalen(p, d, nach_flaeche=f) for _, p, d, _, f in teile]
+    versatz = np.cumsum([0] + [len(p) for _, p, *_ in teile])
+    alle_p = np.concatenate([t[1] for t in teile])
+    alle_d = np.concatenate([t[2] + v for t, v in zip(teile, versatz)])
+    alle_n = np.concatenate(normalen)
+    ao = umgebungsverdeckung(alle_p, alle_d, alle_n, AO_REICHWEITE)
+    mulde = np.clip(-kruemmung(alle_p, alle_d, alle_n), 0.0, 1.0)
+    aus = []
+    for i, (kennung, p, d, sehne, flaechig) in enumerate(teile):
+        if kennung in ohne:  # reine Sehnen: wie bisher nur der (weiße) Sehnenanteil, die App färbt sie über „sehne“
+            aus.append((kennung, p, d, sehne, flaechig))
+            continue
+        s = slice(versatz[i], versatz[i + 1])
+        ursprung, ansatz = _enden(kennung, p, anker or {})
+        _, koordinate = faserfeld(p, d, normalen[i], ursprung, ansatz, sehne)
+        aus.append((kennung, p, d, np.stack([sehne, ao[s], mulde[s]], axis=1), flaechig, koordinate))
+    return aus
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Muskeln aus Z-Anatomy als Modell.")
     parser.add_argument("--blend", default=str(WURZEL / "daten" / "Startup.blend"))
     parser.add_argument("--inhalte", default=str(WURZEL / "content" / "muskeln.toml"))
     parser.add_argument("--aus", default=str(WURZEL / "build"))
+    parser.add_argument("--strukturen", default=str(WURZEL / "app" / "data" / "strukturen.json"), help="Ankerpunkte der Knochenpunkte")
+    parser.add_argument("--nur", default="", help="nur diese Muskel-IDs (Komma, Entwicklung); Ausgabe ist dann unvollständig")
     args = parser.parse_args(argv)
 
-    teile, bericht = baue_muskeln(BlendFile(args.blend), lade_muskeln(args.inhalte))
+    muskeln = lade_muskeln(args.inhalte)
+    if args.nur:
+        muskeln = [m for m in muskeln if m.id in args.nur.split(",")]
+    teile, bericht = baue_muskeln(BlendFile(args.blend), muskeln)
     aus = Path(args.aus)
-    schreibe_glb(teile, aus / "muskeln.glb")
+    anker = {}
+    if Path(args.strukturen).exists():
+        for s in json.loads(Path(args.strukturen).read_text(encoding="utf-8"))["strukturen"]:
+            if s.get("typ") == "punkt" and s.get("anker"):
+                anker[s["id"]] = np.mean(s["anker"], axis=0)
+    sehnen = frozenset(m.id for m in muskeln if m.bezug)
+    schreibe_glb(veredle(teile, anker, sehnen), aus / "muskeln.glb")
     summe = sum(b["dreiecke"] for b in bericht.values())
     (aus / "muskeln_bericht.json").write_text(
         json.dumps({"summe_dreiecke": summe, "muskeln": bericht}, ensure_ascii=False, indent=1) + "\n",
