@@ -3,6 +3,7 @@ import { zeigeKarte } from "./karte.js";
 import { erstelleDock } from "./dock.js";
 import { erstelleEbenenBlatt } from "./ebenenblatt.js";
 import { wegpunktSymbol } from "./touren.js";
+import { baueAnzeigePruefung } from "./anzeige.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz } from "./quizkarte.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -320,6 +321,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
   let ebenenBlatt = null;
   const blatt = bindeBlatt(karte, () => schliesseKarte());
   beobachteTastatur(dokument);
+  baueAnzeigePruefung(dokument);
 
   element("rueckgaengig-knopf").addEventListener("click", () => {
     const aktion = rueckaktion;
