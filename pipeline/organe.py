@@ -4,6 +4,11 @@
 3D-Knoten entsteht (Herz: vier Kammern, Lungen: ihre Lappen). Organe ohne `zanatomy` (Caecum, Rectum) haben nur
 die Karte und einen Hinweis. Unpaarige Organe haben keine Seite; paarige (`paarig = true`, ID auf „-r“) bekommen
 hier den linken Zwilling aus den Z-Anatomy-Objekten `.l`.
+
+Organe außerhalb des Skripts (Kopf und Hals, P5b) tragen `quelle` (Schlüssel in `[quellen]` der Datei): Name und
+Karte stammen dann wörtlich aus einer Seite von DocCheck Flexikon oder der deutschen Wikipedia statt aus der
+Zusammenfassung; die Karte zeigt „nicht im Skript“. `region` („Kopf“ oder „Hals“) ordnet sie dem Regionsfilter zu.
+`beidseits`: ein unpaariges Organ (Großhirn) besteht aus rechten und linken Z-Anatomy-Objekten, jedes `.r` bekommt ein `.l`.
 """
 
 from __future__ import annotations
@@ -14,10 +19,17 @@ from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any
 
+from urllib.parse import urlparse
+
+from pipeline.inhalte import QUELLEN_HOSTS
 from pipeline.zusammenfassung import Zusammenfassung
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
-SYSTEME = ("Brustraum", "Oberbauch", "Darm", "Harnorgane", "Becken")
+SYSTEME_RUMPF = ("Brustraum", "Oberbauch", "Darm", "Harnorgane", "Becken")
+# Kopf und Hals: je Organgruppe ein eigener Farbton in der App (Schlüssel `organ-<system>`)
+SYSTEME_KOPF_HALS = ("Gehirn", "Auge", "Zunge", "Speicheldrüsen", "Kehlkopf", "Rachen", "Schilddrüse")
+SYSTEME = SYSTEME_RUMPF + SYSTEME_KOPF_HALS
+REGIONEN_KOPF_HALS = ("Kopf", "Hals")
 NICHT_ENTHALTEN = "nicht enthalten"
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _ERZEUGT = {"seite", "zwilling_von"}
@@ -30,6 +42,9 @@ class Organ:
     deutsch: str = ""
     system: str = ""
     paarig: bool = False  # ID auf „-r“, Z-Anatomy-Namen auf „.r“, linker Zwilling entsteht
+    beidseits: bool = False  # unpaarig, aber aus .r- und .l-Objekten (Großhirn): jedes „.r“ bekommt sein „.l“
+    quelle: str = ""  # nur außerhalb des Skripts: Quelle von Name und Karte (Schlüssel in [quellen])
+    region: str = ""  # nur Kopf und Hals: „Kopf“ oder „Hals“; sonst gilt das System als Region
     zanatomy: list[str] = field(default_factory=list)
     kurve: bool = False  # Z-Anatomy-Objekte sind Kurven → Röhren
     durchsichtig: bool = False  # nur die Pleura
@@ -52,7 +67,10 @@ def _eintrag(roh: Any) -> Organ:
         erwartet = bool if felder[name] == "bool" else str
         if ist_liste != isinstance(wert, list) or (not ist_liste and not isinstance(wert, erwartet)):
             raise ValueError(f"organe.toml, {roh.get('id', '?')}: „{name}“ hat den falschen Typ ({felder[name]})")
-    return Organ(**roh)
+    organ = Organ(**roh)
+    if organ.beidseits:
+        organ.zanatomy = [x for n in organ.zanatomy for x in ([n, _links(n)] if n.endswith(".r") else [n])]
+    return organ
 
 
 def _links(name: str) -> str:
@@ -70,14 +88,41 @@ def lade_organe(pfad: str | Path) -> list[Organ]:
     """Alle Organe, jeder linke Zwilling direkt hinter seinem rechten Original."""
     with open(pfad, "rb") as datei:
         roh = tomllib.load(datei)
-    unbekannt = set(roh) - {"organ"}
+    unbekannt = set(roh) - {"organ", "quellen"}
     if unbekannt:
         raise ValueError(f"organe.toml: unbekannter Abschnitt „{sorted(unbekannt)[0]}“")
     return [z for e in roh.get("organ", []) for z in _zwillinge(_eintrag(e))]
 
 
-def pruefe_organe(organe: list[Organ], zf: Zusammenfassung) -> list[str]:
-    """Jede Angabe, die nicht zur Zusammenfassung passt. Leer heißt: alles in Ordnung."""
+def lade_organ_quellen(pfad: str | Path) -> dict[str, dict[str, str]]:
+    """Abschnitt `[quellen]` der Datei: Schlüssel → {titel, url}."""
+    with open(pfad, "rb") as datei:
+        return {k: dict(v) for k, v in tomllib.load(datei).get("quellen", {}).items()}
+
+
+def _pruefe_ausserhalb(o: Organ, quellen: dict[str, dict[str, str]]) -> list[str]:
+    fehler = []
+    if o.quelle not in quellen:
+        fehler.append(f"{o.id}: unbekannte Quelle „{o.quelle}“")
+    elif urlparse(str(quellen[o.quelle].get("url", ""))).hostname not in QUELLEN_HOSTS:
+        fehler.append(f"{o.id}: Quelle „{o.quelle}“ nicht von {' oder '.join(QUELLEN_HOSTS)}")
+    if o.region not in REGIONEN_KOPF_HALS:
+        fehler.append(f"{o.id}: Organ außerhalb des Skripts braucht region „Kopf“ oder „Hals“")
+    if not o.latein or not o.deutsch:
+        fehler.append(f"{o.id}: lateinischer und deutscher Name stehen in der Quelle und müssen da sein")
+    if not o.zanatomy:
+        fehler.append(f"{o.id}: Organ außerhalb des Skripts ohne Z-Anatomy-Objekt")
+    if not o.karte:
+        fehler.append(f"{o.id}: Karte ist leer")
+    for zeile in [*o.karte, *o.mehr]:
+        if set(zeile) != {"titel", "text"} or not zeile["text"].strip():
+            fehler.append(f"{o.id}: Kartenzeile braucht titel und text")
+    return fehler
+
+
+def pruefe_organe(organe: list[Organ], zf: Zusammenfassung, quellen: dict[str, dict[str, str]] | None = None) -> list[str]:
+    """Jede Angabe, die nicht zur Zusammenfassung passt (bei Organen mit `quelle`: nicht zur Quelle). Leer heißt: in Ordnung."""
+    quellen = quellen or {}
     fehler: list[str] = []
     gesehen: set[str] = set()
     for o in organe:
@@ -87,6 +132,17 @@ def pruefe_organe(organe: list[Organ], zf: Zusammenfassung) -> list[str]:
             fehler.append(f"{o.id}: ID doppelt")
             continue
         gesehen.add(o.id)
+        if o.quelle:  # außerhalb des Skripts: Namen und Karte stehen in der Quelle, nicht in der Zusammenfassung
+            if not _ID.match(o.id):
+                fehler.append(f"{o.id}: ID muss klein geschrieben sein (Buchstaben, Ziffern, Bindestriche)")
+            elif o.paarig != o.id.endswith("-r") or o.id.endswith("-l"):
+                fehler.append(f"{o.id}: paarig-Feld und ID (-r) passen nicht zusammen")
+            if o.system not in SYSTEME_KOPF_HALS:
+                fehler.append(f"{o.id}: unbekanntes System „{o.system}“ (Kopf und Hals: {', '.join(SYSTEME_KOPF_HALS)})")
+            fehler += _pruefe_ausserhalb(o, quellen)
+            continue
+        if o.region:
+            fehler.append(f"{o.id}: region nur zusammen mit quelle (Organ außerhalb des Skripts)")
         if not _ID.match(o.id):
             fehler.append(f"{o.id}: ID muss klein geschrieben sein (Buchstaben, Ziffern, Bindestriche)")
         elif o.paarig != o.id.endswith("-r") or o.id.endswith("-l"):
@@ -95,7 +151,7 @@ def pruefe_organe(organe: list[Organ], zf: Zusammenfassung) -> list[str]:
         for name in ("latein", "system"):
             if not getattr(o, name):
                 fehler.append(f"{o.id}: Pflichtfeld „{name}“ fehlt")
-        if o.system and o.system not in SYSTEME:
+        if o.system and o.system not in SYSTEME_RUMPF:
             fehler.append(f"{o.id}: unbekanntes System „{o.system}“")
         if o.paarig:
             for name in o.zanatomy:
@@ -131,11 +187,11 @@ def organ_strukturen(organe: list[Organ]) -> list[dict[str, Any]]:
         karte = [_zeile(z) for z in o.karte]
         strukturen.append({
             "id": o.id, "typ": "organ", "ebene": "organe",
-            "latein": o.latein, "deutsch": o.deutsch, "region": o.system, "system": o.system,
+            "latein": o.latein, "deutsch": o.deutsch, "region": o.region or o.system, "system": o.system,
             **({"seite": o.seite} if o.seite else {}),
             "karte": karte, "kern": karte, "mehr": [_zeile(z) for z in o.mehr],
             "listen": [], "hinweis": o.hinweis,
-            "quellen": ["zusammenfassung"],
+            "quellen": [o.quelle or "zusammenfassung"],
             "suchbegriffe": list(o.suchbegriffe), "im_skript": False,
             **({"durchsichtig": True} if o.durchsichtig else {}),
         })

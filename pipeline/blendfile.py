@@ -22,7 +22,7 @@ CD_MLOOP = 26
 CD_MVERT_SKIN = 36
 CD_CREASE = 30
 MODIFIER_HOOK = 9
-MODIFIER_TYPEN = {1: "subsurf", 9: "hook", 33: "solidify", 42: "skin"}
+MODIFIER_TYPEN = {1: "subsurf", 5: "mirror", 9: "hook", 33: "solidify", 42: "skin"}
 MODIFIER_FUERS_RENDERN = 2  # ModifierData.mode: eModifierMode_Render
 
 
@@ -501,6 +501,13 @@ class BlendFile:
                     "art": self._wert(d, "SubsurfModifierData", "subdivType"),
                     "rand": self._wert(d, "SubsurfModifierData", "boundary_smooth"),
                     "falten": (int(self._wert(d, "SubsurfModifierData", "flags")) >> 4) & 1,  # UseCrease
+                }
+            elif typ == "mirror":
+                werte = {
+                    "achsen": int(self._wert(d, "MirrorModifierData", "flag")) >> 3 & 7,  # Bit 0/1/2 = X/Y/Z
+                    "ohne_verschmelzen": int(self._wert(d, "MirrorModifierData", "flag")) >> 7 & 1,
+                    "toleranz": self._wert(d, "MirrorModifierData", "tolerance"),
+                    "spiegelobjekt": self._zeiger_bei(d, self._strukturen["MirrorModifierData"]["mirror_ob"][0]),
                 }
             elif typ == "solidify":
                 werte = {

@@ -20,9 +20,10 @@ export function gruppeVonRegion(region) {
   return null;
 }
 
-/** Gruppe einer Struktur. Organe liegen immer im Rumpf (ihre Region „Becken“ meint den Beckenraum). */
+/** Gruppe einer Struktur. Organe liegen im Rumpf (ihre Region „Becken“ meint den Beckenraum), außer den Organen
+ *  von Kopf und Hals (Region „Kopf“ oder „Hals“: Gehirn, Auge, Zunge, Speicheldrüsen, Kehlkopf, Rachen, Schilddrüse). */
 export function gruppeVon(struktur) {
-  if (struktur?.typ === "organ") return "rumpf";
+  if (struktur?.typ === "organ") return gruppeVonRegion(struktur.region) === "kopf" ? "kopf" : "rumpf";
   return gruppeVonRegion(struktur?.region);
 }
 
