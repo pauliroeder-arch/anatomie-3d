@@ -78,9 +78,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 html { background: var(--vitrine); } /* Sicherheitsnetz: eine Lücke unten zeigt nie einen hellen Streifen */
-/* iOS-Home-Bildschirm-App: echte Höhe aus vollbild.js; contain macht den body zum Bezug für alle fixed-Elemente (Dock, Blätter). */
-html[data-vollbild], html[data-vollbild] body { height: var(--app-h); }
-html[data-vollbild] body { contain: layout; }
+/* Home-Bildschirm-App: svh kann dort zu kurz ausfallen; die Höhe folgt stabil dem Fenster (html). Kein JS, kein Umschalten. */
+@media (display-mode: standalone) { body { height: 100%; } }
+.anzeige-werte { font: 12px/1.5 ui-monospace, monospace; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; margin: 8px 0 0; }
+.anzeige-werte dt { color: var(--leise); } .anzeige-werte dd { margin: 0; }
+.anzeige-mess { position: fixed; left: 0; top: 0; width: 0; visibility: hidden; pointer-events: none; }
 body {
   height: 100svh; background: var(--vitrine); color: var(--text);
   font: 400 15px/1.45 var(--ui); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
@@ -1411,6 +1413,10 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
     <p id="rueckmeldung-status" class="leise" role="status"></p>
   </div>
   <h3>Version und Willkommen</h3>
+  <details id="anzeige-pruefen"><summary>Anzeige prüfen</summary>
+    <p class="leise">Für Fehlersuche: Bildschirmfoto davon schicken.</p>
+    <dl id="anzeige-werte" class="anzeige-werte"></dl>
+  </details>
   <p>Version: <code id="version"></code></p>
   <button type="button" id="willkommen-nochmal" class="leise-knopf">Willkommen noch einmal ansehen</button>
   <h3>Programm</h3>
