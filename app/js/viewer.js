@@ -205,6 +205,7 @@ class Viewer {
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
   kontextWartezeit = 8000;
   #flug = null;
+  #drehpunktOffen = false; // Zoomen/Verschieben ist zu Ende, der Drehpunkt muss noch auf die Bildmitte
   #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
   #eis = new Set(); // „Zeigen“ (Quiz): getroffene Netze leuchten in Eis-Blau
   #warm = new Set(); // „Zeigen“: Fehltipp, kurz in Warnfarbe
@@ -290,12 +291,16 @@ class Viewer {
       maxDistance: 8,
       rotateSpeed: 0.8,
       zoomSpeed: 0.9,
+      zoomToCursor: true, // Pinch und Mausrad zoomen auf den Punkt unter Fingern bzw. Zeiger
     });
     this.steuerung.addEventListener("change", () => {
       this.zeichneBald();
       this.#beiKamera?.();
     });
     this.steuerung.addEventListener("start", () => (this.#flug = null));
+    // Nach Zoomen oder Verschieben: der Drehpunkt wandert (sobald die Bewegung ausgeklungen ist) auf den Modellpunkt in
+    // der Bildmitte des freien Bereichs, damit man um das dreht, was man sieht.
+    this.steuerung.addEventListener("end", () => (this.#drehpunktOffen = true));
 
     // WebGL-Kontext weg (iOS bei Speicherdruck, Tab im Hintergrund): Standardverhalten verhindern, sonst kommt er nie
     // zurück. three.js baut bei „restored“ Programme, Puffer und Texturen selbst neu auf (alles hängt am Renderer).
@@ -522,6 +527,43 @@ class Viewer {
     return THREE.MathUtils.clamp(entfernung * 1.06, this.steuerung.minDistance, this.steuerung.maxDistance);
   }
 
+  /** Drehpunkt auf den Modellpunkt in der Mitte des freien Bereichs setzen (der Strahl der optischen Achse; das
+   *  Bildversatz-Fenster legt die Mitte des freien Bereichs genau dorthin). Das Ziel gleitet nur entlang dieser Achse:
+   *  Kamera und Blick bleiben, das Bild springt nicht. Tiefe = Mitte zwischen erstem und letztem Treffer (so liegt der
+   *  Punkt im Fuß, nicht auf der Haut davor); trifft der Strahl nichts, zählt das nächste sichtbare Teil, sonst bleibt
+   *  die Tiefe. Gibt die neue Tiefe zurück. */
+  richteDrehpunktAus() {
+    this.#drehpunktOffen = false;
+    this.kamera.updateMatrixWorld();
+    const ort = this.kamera.position;
+    const vor = this.kamera.getWorldDirection(new THREE.Vector3());
+    const netze = this.#sichtbareNetze({ geister: false });
+    this.#strahl.set(ort.clone(), vor);
+    const treffer = this.#strahl.intersectObjects(netze, false);
+    let tiefe = this.kamera.position.distanceTo(this.steuerung.target);
+    if (treffer.length) {
+      tiefe = (treffer[0].distance + treffer[treffer.length - 1].distance) / 2;
+    } else {
+      let beste = Infinity;
+      const mitte = new THREE.Vector3();
+      const box = new THREE.Box3();
+      for (const netz of netze) {
+        box.setFromObject(netz).getCenter(mitte);
+        const entlang = mitte.clone().sub(ort).dot(vor);
+        if (entlang <= 0) continue;
+        const abstand = mitte.distanceTo(ort.clone().addScaledVector(vor, entlang)) - box.getSize(new THREE.Vector3()).length() / 2;
+        if (abstand < beste) {
+          beste = abstand;
+          tiefe = entlang;
+        }
+      }
+    }
+    tiefe = THREE.MathUtils.clamp(tiefe, this.steuerung.minDistance, this.steuerung.maxDistance);
+    this.steuerung.target.copy(ort).addScaledVector(vor, tiefe);
+    this.steuerung.update();
+    return tiefe;
+  }
+
   /** Sofort zeichnen (für Tests und Bildschirmfotos). */
   zeichne() {
     if (!this.#flug) this.steuerung.update();
@@ -627,7 +669,8 @@ class Viewer {
       const jetzt = performance.now();
       const ausSchleife = this.#ausSchleife;
       this.#ausSchleife = false;
-      const weiter = this.#flug ? this.#flugSchritt(jetzt) : this.steuerung.update();
+      let weiter = this.#flug ? this.#flugSchritt(jetzt) : this.steuerung.update();
+      if (!weiter && this.#drehpunktOffen && !this.#flug && this.steuerung.state === -1) this.richteDrehpunktAus();
       if (weiter && (this.#flug || this.#kameraBewegt())) this.#bewegt(jetzt, ausSchleife);
       const blendet = this.#wegSchritt(jetzt);
       this.renderer.render(this.szene, this.kamera);
