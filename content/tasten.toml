@@ -1,0 +1,198 @@
+# Tastbare Strukturen (Palpation) – nur aus content/zusammenfassung.md belegt.
+# Stand: DocCheck/Wikipedia konnten in dieser Sitzung nicht abgerufen werden (siehe docs/inhalte/tasten.md).
+# schwierigkeit_belegt=false: Stufe vorläufig, Quelle nennt nur „tastbar“. Leere anleitung = nicht belegt.
+
+[[tasten]]
+id = "trochanter-major"
+name = "Trochanter major"
+region = "Femur"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = ""
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 28 (Plan Haut + Tasten, Beispiel)", "content/zusammenfassung.md, Zeile 40"]
+
+[[tasten]]
+id = "crista-iliaca"
+name = "Crista iliaca"
+region = "Becken"
+art = "Knochenrand"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = ""
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 28", "content/zusammenfassung.md, Zeile 40"]
+
+[[tasten]]
+id = "facies-medialis-tibiae"
+name = "Facies medialis tibiae"
+region = "Unterschenkel"
+art = "Knochenfläche"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = ""
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 28", "content/zusammenfassung.md, Zeile 86 („tastbar“)"]
+
+[[tasten]]
+id = "collum-fibulae"
+name = "Collum fibulae"
+region = "Unterschenkel"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = ""
+klinik = "Der N. fibularis communis windet sich um das Collum fibulae; dort tastbar und druckgefährdet."
+quellen = ["content/zusammenfassung.md, Zeile 1323"]
+
+[[tasten]]
+id = "clavicula-r"
+name = "Clavicula"
+region = "Schultergürtel"
+art = "Knochenfläche"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = ""
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 242 („direkt unter der Haut tastbar“)", "DC: Clavicula (https://flexikon.doccheck.com/de/Clavicula)"]
+
+[[tasten]]
+id = "spina-scapulae"
+name = "Spina scapulae"
+region = "Schultergürtel"
+art = "Knochenrand"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = "Beim Menschen auf ganzer Länge tastbar (Knochenleiste quer über die Rückenfläche)."
+orientierung = "teilt die Rückenfläche der Scapula in Fossa supraspinata (kleiner) und Fossa infraspinata (größer)"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 255"]
+
+[[tasten]]
+id = "acromion"
+name = "Acromion"
+region = "Schultergürtel"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "höchster Punkt des Schulterblatts; Fortsatz der Spina scapulae; überdacht das Schultergelenk; ovale Fläche zur Clavicula (AC-Gelenk)"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 256 („tastbar“)"]
+
+[[tasten]]
+id = "incisura-jugularis"
+name = "Incisura jugularis"
+region = "Brustkorb"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "zwischen den medialen Schlüsselbeinenden, am oberen Rand des Manubrium sterni"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 434 („gut tastbar“)"]
+
+[[tasten]]
+id = "angulus-sterni"
+name = "Angulus sterni"
+region = "Brustkorb"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "stumpfer Winkel zwischen Manubrium und Corpus sterni; Ansatz der 2. Rippe, liegt in Höhe der 2. Rippe"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 435 („stumpfer, gut tastbarer Winkel“)"]
+
+[[tasten]]
+id = "epicondylus-medialis-humeri"
+name = "Epicondylus medialis humeri"
+region = "Oberarm"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "kräftiger als der laterale; Ursprung der oberflächlichen Flexoren"
+klinik = "Hinter dem Epicondylus medialis ist der N. ulnaris als Strang tastbar (Sulcus nervi ulnaris); Stoß löst Schmerz und stromschlagähnliches Gefühl aus („Musikantenknochen“)."
+quellen = ["content/zusammenfassung.md, Zeile 292 („direkt unter der Haut tastbar“)", "content/zusammenfassung.md, Zeile 1492"]
+
+[[tasten]]
+id = "olecranon"
+name = "Olecranon"
+region = "Unterarm"
+art = "Knochenfläche"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "hintere Fläche direkt unter der Haut (Bursa olecrani); Ansatz der Trizepssehne"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 313 („direkt unter der Haut“)"]
+
+[[tasten]]
+id = "processus-styloideus-ulnae"
+name = "Proc. styloideus ulnae"
+region = "Unterarm"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "tastbarer „Handknöchel“ an der Kleinfingerseite; medial vom Caput, reicht weiter distal"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 318"]
+
+[[tasten]]
+id = "vertebra-prominens"
+name = "Vertebra prominens (C7)"
+region = "Wirbelsäule"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Übergang HWS/BWS; langer, nicht gespaltener Proc. spinosus"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 408 („im Nacken meist gut tastbar“)", "DC: Vertebra prominens (https://flexikon.doccheck.com/de/Vertebra_prominens)"]
+
+[[tasten]]
+id = "costa-11-r"
+name = "Rippe 11 (Spitze)"
+region = "Brustkorb"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Spitze der Rippe 11 seitlich tastbar"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 447 (WP: Brustkorb)"]
+
+[[tasten]]
+id = "costa-12-r"
+name = "Rippe 12 (Spitze)"
+region = "Brustkorb"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Spitze der Rippe 12 hinten tastbar"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 447 (WP: Brustkorb)"]
