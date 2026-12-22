@@ -52,7 +52,7 @@ const KURZ = { "Ursprung von": "Ursprung", "Ansatz von": "Ansatz", "Welche Muske
  *  unten „Weiter“): so bleibt „Auflösen“ auch über der Tastatur erreichbar. Enter springt zum nächsten Feld, im letzten
  *  löst es auf. Kein Autofokus: die Tastatur kommt erst, wenn die Person ins Feld tippt. Der Name der gefragten Struktur
  *  steht nirgends, auch nicht in einem Attribut. */
-export function zeigeFrage(element, frage, { beiAufloesen, fuss = null }) {
+export function zeigeFrage(element, frage, { beiAufloesen, artWahl = null }) {
   const neu = baue(element);
   const dokument = element.ownerDocument;
   const felder = []; // [name, eingabe]
@@ -145,7 +145,10 @@ export function zeigeFrage(element, frage, { beiAufloesen, fuss = null }) {
   behalteFokus(weissNicht);
   knoepfe.append(aufloesen, weissNicht);
   block.append(knoepfe);
-  if (fuss) element.dataset.art = "frei";
+  if (artWahl) {
+    element.dataset.art = "frei";
+    kopf.append(artWahl);
+  }
   else {
     delete element.dataset.art;
     delete element.dataset.mehrfach;
@@ -154,7 +157,7 @@ export function zeigeFrage(element, frage, { beiAufloesen, fuss = null }) {
   aufloesen.classList.toggle("haupt", !mehrere);
 
   element.dataset.quiz = "frage";
-  element.replaceChildren(kopf, block, ...(fuss ? [fuss] : []));
+  element.replaceChildren(kopf, block);
   element.hidden = false;
   titel.focus({ preventScroll: true });
 }

@@ -6,6 +6,10 @@
 
 **Jetzt (v3):** Kein JS. Im Standalone `--zusatz: env(safe-area-inset-top)`; `html` ist `100% + --zusatz` hoch, `body` füllt es und hat `contain: layout` (Bezug aller fixed-Elemente: Bühne, Dock, Blätter). Außerhalb des App-Modus ist `--zusatz` 0, nichts ändert sich. Dazu `html`-Hintergrund = Bühnenfarbe als Sicherheitsnetz. Dock und Blätter bleiben über `env(safe-area-inset-bottom)` verankert.
 
+**v4 (19.12.):** Statusleiste „black“ statt „black-translucent“. iOS liest das nur beim Anlegen des Symbols; alte Symbole blieben unverändert.
+
+**v5 (22.12.), Annahme zur Ursache:** WebKit-Fehler 301108 (iOS 26): Die App bekommt eine um die Statusleiste zu kurze Fläche, solange das Dokument nicht höher ist als diese; alles darunter wird nicht gezeichnet. v3 machte `html` zwar höher, ließ es aber mit `overflow: hidden` gesperrt und ohne Deckel. Berichte anderer Projekte: erst ohne die Sperre wächst die Fläche. Jetzt: `html[data-app]` mit `min-height: min(100lvh, calc(100% + env(safe-area-inset-top)))`, `overflow: visible`, kein `contain` mehr. Erkennung per Skript im `<head>` (`navigator.standalone` oder `display-mode`), weil `display-mode` auf iOS 26 falsch melden kann. Hintergrund in der Farbe des unteren Bühnenrands als Sicherheitsnetz. **Hier nicht nachstellbar, am iPhone noch zu bestätigen.** Hilft auch das nicht: Bildschirmfoto von „Anzeige prüfen“ nötig.
+
 **Diagnose:** Info-Dialog ganz unten, „Anzeige prüfen“: innerHeight, screen, visualViewport, clientHeight, 100vh/svh/dvh/lvh, Randwerte, Standalone, Ausrichtung (live, jede Sekunde).
 
 **Am iPhone:** App neu öffnen (Symbol ggf. neu anlegen), Info → „Anzeige prüfen“ aufklappen (zeigt jetzt auch die Unterkanten von body, Bühne und Dock gegen `screen.height`), Bildschirmfoto schicken. Prüfen: Dock stabil, kein heller Streifen, Dock nicht abgeschnitten. Bleibt ein dunkler Rand unten, liefern die Werte die richtige Höhe für den nächsten Schritt.

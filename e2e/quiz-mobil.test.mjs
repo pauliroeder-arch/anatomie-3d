@@ -377,3 +377,102 @@ test("Abfrage starten mit schnellem Speicher: kein hängender Ladezustand", { ti
   assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
   sauber(g);
 });
+
+// ---- Quiz kompakt (Variante A): eine Zeile oben, keine Ebenen-Leiste, Schritte ohne Überlappung ----
+const SCHMAL = [["iPhone 15", 393, 852], ["iPhone SE", 375, 667]];
+async function oeffneGroesse(t, breite, hoehe) {
+  const g = await oeffneApp(browser, server.url, { breite, hoehe, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  return g;
+}
+const dockSichtbar = (seite) => seite.locator("#ebenen").isVisible();
+
+for (const [name, breite, hoehe] of SCHMAL) {
+  test(`Offene Frage: Quizleiste höchstens 60 px, auch im freien Üben (${name})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffneGroesse(t, breite, hoehe);
+    const { seite } = g;
+    await muskelFrage(seite); // freies Üben
+    let leiste = await kasten(seite, "#quizleiste");
+    assert.ok(leiste.hoehe <= 60, `freies Üben: Leiste ${leiste.hoehe} px`);
+    assert.equal(await seite.locator("#quiz-start").isVisible(), false);
+    // Frage zu: die Leiste ist wieder die volle
+    await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+    assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+    await seite.locator("#quiz-start").click(); // Runde
+    await seite.locator("#karte input").first().waitFor({ state: "visible" });
+    leiste = await kasten(seite, "#quizleiste");
+    assert.ok(leiste.hoehe <= 60, `Runde: Leiste ${leiste.hoehe} px`);
+    sauber(g);
+  });
+}
+
+test("Ebenen-Leiste: am Handy hoch während Runde und offener Frage weg, danach wieder da; gedreht sichtbar", { timeout: 90_000 }, async (t) => {
+  const g = await oeffneGroesse(t, 393, 852);
+  const { seite } = g;
+  await quizAn(seite);
+  assert.equal(await dockSichtbar(seite), true, "Quiz an, noch keine Frage");
+  await seite.evaluate(() => window.__atlas.quiz.tipp("femur-r"));
+  await seite.locator("#karte .quiz-frage").waitFor();
+  assert.equal(await dockSichtbar(seite), false, "offene Frage (freies Üben)");
+  // Das Blatt rückt in den frei gewordenen Platz
+  assert.ok((await kasten(seite, "#karte")).unten >= 852 - 30, "Blatt bleibt über dem unsichtbaren Dock hängen");
+  await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+  assert.equal(await dockSichtbar(seite), true, "Frage zu");
+  await seite.locator("#quiz-start").click();
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+  assert.equal(await dockSichtbar(seite), false, "Runde");
+  // Mitten in der Frage gedreht: quer steht das Dock links, ohne das Blatt zu berühren; zurück wieder weg
+  await seite.setViewportSize({ width: 852, height: 393 });
+  assert.equal(await dockSichtbar(seite), true, "quer");
+  const [dock, karte] = [await kasten(seite, "#ebenen"), await kasten(seite, "#karte")];
+  assert.ok(dock.rechts <= karte.links, `Dock ${dock.rechts} überlappt Blatt ${karte.links}`);
+  await seite.setViewportSize({ width: 393, height: 852 });
+  assert.equal(await dockSichtbar(seite), false, "wieder hoch");
+  await seite.locator("#quiz-ende").click();
+  assert.equal(await dockSichtbar(seite), true, "Runde beendet");
+  // Quiz mitten in der Runde ausschalten: auch dann ist das Dock wieder da
+  await seite.locator("#quiz-start").click();
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+  await seite.locator("#quiz-an").uncheck();
+  assert.equal(await dockSichtbar(seite), true, "Quiz aus");
+  sauber(g);
+});
+
+test("Ebenen-Leiste bleibt auf dem iPad quer immer sichtbar", { timeout: 90_000 }, async (t) => {
+  const g = await oeffneGroesse(t, 1194, 834);
+  const { seite } = g;
+  await quizAn(seite);
+  await seite.locator("#quiz-start").click();
+  await seite.locator("#karte input").first().waitFor({ state: "visible" });
+  assert.equal(await dockSichtbar(seite), true);
+  sauber(g);
+});
+
+for (const [geraet, id, ebene] of [["iPhone SE hoch", "femur-r", null], ["iPhone SE hoch", MUSKEL, "muskeln"], ["iPhone 15 hoch", "os-coxae-r", null]]) {
+  test(`Auflösung: das Gefragte liegt über dem Blatt, Ebenen-Leiste erst danach wieder da (${geraet}, ${id})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, geraet);
+    const { seite } = g;
+    if (ebene) await seite.evaluate((e) => window.__atlas.zeigeEbene(e, true), ebene);
+    await quizAn(seite);
+    await seite.evaluate((x) => window.__atlas.quiz.tipp(x), id);
+    await seite.locator("#karte .quiz-frage").waitFor({ state: "visible" });
+    await seite.getByRole("button", { name: "Auflösen" }).click();
+    await seite.locator('#karte[data-quiz="wertung"]').waitFor();
+    await seite.waitForTimeout(500);
+    const l = await seite.evaluate((x) => {
+      const v = window.__atlas.viewer;
+      return { y: v.bildschirmPosition(v.rahmenVonObjekten([x]).mitte).y, blatt: document.getElementById("karte").getBoundingClientRect().top, dock: getComputedStyle(document.querySelector(".ebenen")).visibility };
+    }, id);
+    if (process.env.BILD) await seite.screenshot({ path: `${process.env.BILD}/aufl-${geraet.slice(7, 9)}-${id}.png` });
+    assert.ok(l.y > 60 && l.y < l.blatt - 20, `verdeckt: ${JSON.stringify(l)}`);
+    assert.ok(l.blatt >= GERAETE[geraet].hoehe * 0.38, `Blatt zu hoch: ${JSON.stringify(l)}`);
+    assert.equal(l.dock, "hidden");
+    const loesung = await kasten(seite, "#karte .quiz-ergebnis:first-of-type p:nth-of-type(3)");
+    const fuss = await kasten(seite, "#karte .quiz-fuss");
+    assert.ok(loesung.unten <= fuss.oben + 6, `Lösung unter der Fußzeile: ${loesung.unten} > ${fuss.oben}`);
+    await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+    assert.equal(await seite.locator(".ebenen").evaluate((e) => getComputedStyle(e).visibility), "visible");
+    sauber(g);
+  });
+}

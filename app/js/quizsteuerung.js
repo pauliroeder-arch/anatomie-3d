@@ -160,6 +160,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
         // In der Runde schließt Escape nichts.
         ...(fertigMit ? {} : { beiSchliessen: () => tipp(null) }),
       });
+      if (aufgleiten && !fokus) atlas.quizRahme?.(struktur); // das Blatt der Auflösung ist höher: das Gefragte darüber zeigen
     };
     zeichne();
   }

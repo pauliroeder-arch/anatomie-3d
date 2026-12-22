@@ -223,6 +223,8 @@ class Viewer {
   #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
   #eis = new Set(); // „Zeigen“ (Quiz): getroffene Netze leuchten in Eis-Blau
   #warm = new Set(); // „Zeigen“: Fehltipp, kurz in Warnfarbe
+  #pruefOben = null; // Oberkante des Prüfungsblatts beim letzten Nachziehen
+  #pruefRahmen = null; // letzter Flug während der Prüfung: [rahmen, optionen]
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
   #beiKamera = null;
@@ -361,6 +363,14 @@ class Viewer {
       }).observe(blattEl, { attributes: true, attributeFilter: ["hidden"] });
     }
     if (karteEl) new MutationObserver(() => this.aktualisiereRand()).observe(karteEl, { attributes: true, attributeFilter: ["hidden"] });
+    // Prüfungsblatt auf, zu, höher (Rückmeldung) oder über der Tastatur: das Gefragte bleibt ganz im freien Teil darüber.
+    const pruefung = document.getElementById("pruefung");
+    if (pruefung) {
+      const folge = () => this.#folgePruefung();
+      new ResizeObserver(folge).observe(pruefung);
+      new MutationObserver(folge).observe(pruefung, { attributes: true, attributeFilter: ["hidden", "style"] });
+      this.steuerung.addEventListener("start", () => (this.#pruefRahmen = null)); // selbst gedreht oder gezoomt: nicht dazwischenfunken
+    }
   }
 
   /** Hintergrund der Szene = Hintergrund der Seite (CSS --bg); auch Ziel der Blässe. */
@@ -410,6 +420,24 @@ class Viewer {
     return null;
   }
 
+  /** Oberkante des offenen Prüfungsblatts in px unter der Oberkante der Bühne (ohne Einblend-Bewegung), sonst null. */
+  #pruefungOben() {
+    const p = document.getElementById("pruefung");
+    if (!p || p.hidden || !p.offsetHeight) return null;
+    const bezug = p.offsetParent?.getBoundingClientRect().top ?? 0;
+    return bezug + p.offsetTop - this.container.getBoundingClientRect().top;
+  }
+
+  /** Das Prüfungsblatt hat Größe oder Lage geändert: Ausschnitt nachziehen und das zuletzt angeflogene Ziel neu einpassen. */
+  #folgePruefung() {
+    const oben = this.#pruefungOben();
+    if (oben === this.#pruefOben) return;
+    this.#pruefOben = oben;
+    if (oben !== null && this.#pruefRahmen) return this.fliegeZu(...this.#pruefRahmen);
+    this.#frei = this.#freiBereich();
+    this.aktualisiereRand();
+  }
+
   /** Das Blatt der Karte (Handy: fest über dem Dock) deckt unten einen Teil der Bühne ab. Gibt {oben, unten} des
    *  sichtbaren Teils zurück, oder null, wenn keine Karte darüber liegt (Panel ab 900 px, keine Auswahl). */
   #freiBereich() {
@@ -424,6 +452,11 @@ class Viewer {
         unten = Math.max(unten, (parseFloat(stil.bottom) || 0) + karte.offsetHeight + 8);
         verdeckt = true;
       }
+    }
+    const pruefOben = this.#pruefungOben();
+    if (pruefOben !== null) {
+      unten = Math.max(unten, this.container.clientHeight - pruefOben + 8);
+      verdeckt = true;
     }
     // Handy hoch: Das Ebenen-Blatt liegt über dem Dock und deckt unten einen Teil der Bühne ab.
     const blatt = this.#blatt();
@@ -1156,6 +1189,8 @@ class Viewer {
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
   fliegeZu({ mitte, radius }, { rand = 1.15, richtung: blick = null } = {}) {
     this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
+    this.#pruefOben = this.#pruefungOben();
+    this.#pruefRahmen = this.#pruefOben === null ? null : [{ mitte, radius }, { rand, richtung: blick }];
     const ziel = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
     // Liegt die Karte als Blatt über der Bühne, rahmt der Flug die Struktur im freien Teil darüber.
     this.#frei = this.#freiBereich();

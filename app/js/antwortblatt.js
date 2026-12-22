@@ -29,11 +29,26 @@ function knopf(neu, text, aktion, klasse = "") {
   return k;
 }
 
-/** Auswahl der Antwortart: vier Knöpfe in einer Reihe (Radiogruppe), der gewählte ist `art`. */
-export function baueArtWahl(neu, { art, beiWahl }) {
+/** Auswahl der Antwortart: ein kleiner Knopf zeigt die aktuelle Art (`art`) und öffnet die vier Arten darunter
+ *  (Radiogruppe). Eine Wahl oder Escape schließt sie wieder; `offen` baut sie gleich geöffnet (Wechsel per Pfeiltaste). */
+export function baueArtWahl(neu, { art, beiWahl, offen = false }) {
+  const feld = neu("div", "art-feld");
+  const aktuell = ARTEN.find((a) => a.id === art) ?? ARTEN[0];
+  const oeffner = neu("button", "art-oeffner", aktuell.text);
+  oeffner.type = "button";
+  oeffner.setAttribute("aria-label", `Antwortart: ${aktuell.text}`);
   const gruppe = neu("div", "art-wahl");
   gruppe.setAttribute("role", "radiogroup");
   gruppe.setAttribute("aria-label", "Antwortart");
+  const setzeOffen = (ja) => {
+    gruppe.hidden = !ja;
+    oeffner.setAttribute("aria-expanded", String(ja));
+  };
+  oeffner.addEventListener("click", () => setzeOffen(gruppe.hidden));
+  const schliesse = () => {
+    setzeOffen(false);
+    oeffner.focus({ preventScroll: true });
+  };
   const knoepfe = ARTEN.map(({ id, text, lang }) => {
     const k = neu("button", "art-knopf", text);
     k.type = "button";
@@ -42,7 +57,7 @@ export function baueArtWahl(neu, { art, beiWahl }) {
     k.setAttribute("aria-label", lang);
     k.dataset.art = id;
     k.tabIndex = id === art ? 0 : -1;
-    k.addEventListener("click", () => id !== art && beiWahl(id));
+    k.addEventListener("click", () => (id === art ? schliesse() : beiWahl(id)));
     return k;
   });
   // Pfeiltasten springen wie in jeder Radiogruppe
@@ -54,8 +69,17 @@ export function baueArtWahl(neu, { art, beiWahl }) {
     const ziel = ARTEN[(i + schritt + ARTEN.length) % ARTEN.length].id;
     beiWahl(ziel, { fokus: true });
   });
+  // Escape schließt nur das Menü, nicht die Frage dahinter
+  feld.addEventListener("keydown", (ereignis) => {
+    if (ereignis.key !== "Escape" || gruppe.hidden) return;
+    ereignis.preventDefault();
+    ereignis.stopPropagation();
+    schliesse();
+  });
   gruppe.append(...knoepfe);
-  return gruppe;
+  setzeOffen(offen);
+  feld.append(oeffner, gruppe);
+  return feld;
 }
 
 /** Schritte: je Schritt eine Chip-Reihe oder eine Zeigen-Aufgabe, oben Schritt-Tabs (bei mehr als einem Schritt).
@@ -63,7 +87,7 @@ export function baueArtWahl(neu, { art, beiWahl }) {
  *  zielZeigen, abbrechen }` zurück, `api` = { fehltipp(name, hilfe), treffer(), auswahl(anzahl), fertig(ergebnis) };
  *  `beiSchritt(i, ergebnisse)` meldet jeden neuen Schritt; `beiFertig(ergebnisse)` den Abschluss. `ergebnis` je Schritt:
  *  { richtig, antwort, hinweis }. */
-export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZeigen, beiSchritt, beiFertig, nameBekannt = () => true, name = "" }) {
+export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZeigen, beiSchritt, beiAntwort, beiFertig, nameBekannt = () => true, name = "" }) {
   const neu = baue(element.ownerDocument);
   const ergebnisse = schritte.map(() => null);
   let aktiv = 0;
@@ -89,6 +113,23 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
   const meldung = neu("p", "antwort-meldung");
   meldung.setAttribute("role", "status");
   meldung.setAttribute("aria-live", "polite");
+  // Lange Rückmeldungen stehen auf zwei Zeilen; „Mehr“ klappt sie auf (nichts wird abgeschnitten)
+  const mehr = knopf(neu, "Mehr", () => klappe(!antwortText.dataset.offen), "leise-knopf antwort-mehr");
+  const antwortText = neu("div", "antwort-text");
+  antwortText.append(meldung, mehr);
+  function klappe(auf) {
+    if (auf) antwortText.dataset.offen = "ja";
+    else delete antwortText.dataset.offen;
+    mehr.textContent = auf ? "Weniger" : "Mehr";
+    mehr.setAttribute("aria-expanded", String(auf));
+    if (auf) beiAntwort?.(); // das Blatt wird höher: das Gefragte rückt darüber
+  }
+  function pruefeLaenge() {
+    if (!antwortText.dataset.offen) mehr.hidden = !(meldung.scrollHeight > meldung.clientHeight + 1);
+  }
+  klappe(false);
+  mehr.hidden = true;
+  new element.ownerDocument.defaultView.ResizeObserver(pruefeLaenge).observe(meldung); // gedreht: andere Zeilenzahl
   const block = neu("div", "quiz-frage antwort-frage");
   block.append(...(tabs ? [tabs] : []), koerper);
 
@@ -134,8 +175,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
   function gehe(i) {
     stoppe();
     aktiv = i;
-    meldung.textContent = "";
-    meldung.dataset.art = "";
+    setzeMeldung("", "");
     aktualisiereKopf();
     koerper.replaceChildren();
     if (ergebnisse[i]) zeigeErledigt(i);
@@ -143,8 +183,9 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     else if (schritte[i].typ === "selbst") baueSelbst(i);
     else baueChips(i);
     // Die Meldung steht bei Zeigen über den Knöpfen (Anweisung), sonst unter den Chips, vor „Weiter“.
-    if (schritte[i].typ === "zeigen" && !ergebnisse[i]) koerper.prepend(meldung);
-    else if (!ergebnisse[i] && !meldung.isConnected) koerper.append(meldung);
+    if (schritte[i].typ === "zeigen" && !ergebnisse[i]) koerper.prepend(antwortText);
+    else if (!ergebnisse[i] && !antwortText.isConnected) koerper.append(antwortText);
+    pruefeLaenge();
     // Sechs Chips (Nerv → Muskeln) brauchen mehr Platz als das kompakte Blatt
     element.dataset.mehrfach = !ergebnisse[i] && schritte[i].mehrfach ? "ja" : "";
     if (!element.dataset.mehrfach) delete element.dataset.mehrfach;
@@ -152,21 +193,30 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
   }
 
   function setzeMeldung(text, art = "info") {
+    klappe(false);
     meldung.textContent = text;
     meldung.dataset.art = art;
+    pruefeLaenge();
   }
 
   /** Meldung (Ergebnis in Worten) und „Weiter“ in einer Zeile unter den Chips: beides ohne Scrollen sichtbar. */
   function zeigeWeiter(text) {
     const zeile = neu("div", "antwort-aktion");
-    zeile.append(meldung, knopf(neu, text, naechster, "haupt antwort-weiter"));
+    zeile.append(antwortText, knopf(neu, text, naechster, "haupt antwort-weiter"));
     koerper.append(zeile);
+    pruefeLaenge();
   }
 
   function zeigeErledigt(i) {
     const e = ergebnisse[i];
     setzeMeldung(`${e.richtig ? "✓ Richtig" : "✗ Nicht ganz"}. Lösung: ${schritte[i].loesung}`, e.richtig ? "ja" : "nein");
     zeigeWeiter(ergebnisse.every(Boolean) ? "Auflösung" : "Weiter");
+  }
+
+  /** Die Rückmeldung bleibt stehen: Fokus auf „Weiter“, das Gefragte bleibt über dem höheren Blatt. */
+  function wartet() {
+    koerper.querySelector(".antwort-weiter")?.focus({ preventScroll: true });
+    beiAntwort?.();
   }
 
   // ---- Karteikarten-Schritt: aufdecken und selbst bewerten (kein sauberer Kern für Chips) ----
@@ -244,7 +294,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
       // Zähler und „Prüfen“ in einer Zeile direkt unter den Chips
       setzeMeldung(`0 von ${s.anzahlRichtig} gewählt`);
       const zeile = neu("div", "antwort-aktion");
-      zeile.append(meldung, bestaetige);
+      zeile.append(antwortText, bestaetige);
       koerper.append(zeile);
     }
 
@@ -265,13 +315,13 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
       schliesse(i, ergebnis);
       // Chips zeigen nur den Kern; der volle Text der Karte steht erst jetzt in der Rückmeldung
       const richtigText = s.chips.filter((c) => c.richtig).map((c) => c.text).join(", ");
-      const mehr = !s.mehrfach && s.name !== "name" && s.loesung && s.loesung !== richtigText ? ` Ganze Karte: ${s.loesung}` : "";
-      setzeMeldung(w.richtig ? `✓ Richtig.${mehr}` : `✗ Nicht ganz. Richtig: ${richtigText}.${mehr}`, w.richtig ? "ja" : "nein");
+      const volltext = !s.mehrfach && s.name !== "name" && s.loesung && s.loesung !== richtigText ? ` Ganze Karte: ${s.loesung}` : "";
+      setzeMeldung(w.richtig ? `✓ Richtig.${volltext}` : `✗ Nicht ganz. Richtig: ${richtigText}.${volltext}`, w.richtig ? "ja" : "nein");
       const letzter = ergebnisse.every(Boolean);
       zeigeWeiter(letzter ? "Auflösung" : "Weiter");
       // richtig: kurz sehen, dann weiter (der Knopf bleibt als Abkürzung); falsch: wartet auf „Weiter“
-      if (w.richtig && !mehr) weiterTimer = setTimeout(naechster, WEITER_MS); // mit Volltext: erst lesen, dann „Weiter“
-      else koerper.querySelector(".antwort-weiter")?.focus({ preventScroll: true });
+      if (w.richtig && !volltext) weiterTimer = setTimeout(naechster, WEITER_MS); // mit Volltext: erst lesen, dann „Weiter“
+      else wartet();
     }
   }
 
@@ -340,7 +390,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
         );
         zeigeWeiter(ergebnisse.every(Boolean) ? "Auflösung" : "Weiter");
         if (richtig && !alle) weiterTimer = setTimeout(naechster, WEITER_MS);
-        else koerper.querySelector(".antwort-weiter")?.focus({ preventScroll: true });
+        else wartet();
       },
     };
     steuer = starteZeigen(s, api);
@@ -380,11 +430,10 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
 
   const kurz = (key) => key.replace(/^[a-z]+:/, "");
 
-  const fuss = neu("div", "antwort-fuss");
-  fuss.append(baueArtWahl(neu, artWahl));
+  kopf.append(baueArtWahl(neu, artWahl));
   element.dataset.quiz = "frage";
   element.dataset.art = "schritte";
-  element.replaceChildren(kopf, block, fuss);
+  element.replaceChildren(kopf, block);
   element.hidden = false;
   const erste = 0;
   gehe(erste);
@@ -485,12 +534,11 @@ export function zeigeKarteikarte(element, { inhalt, artWahl, beiNote }) {
   );
   koerper.addEventListener("pointercancel", () => (start = null), { signal: abbruch.signal });
 
-  const fuss = neu("div", "antwort-fuss");
-  fuss.append(baueArtWahl(neu, artWahl));
+  kopf.append(baueArtWahl(neu, artWahl));
   element.dataset.quiz = "frage";
   element.dataset.art = "karte";
   delete element.dataset.mehrfach;
-  element.replaceChildren(kopf, koerper, fuss);
+  element.replaceChildren(kopf, koerper);
   element.hidden = false;
   titel.focus({ preventScroll: true });
   return { stoppe: () => abbruch.abort(), deckeAuf };

@@ -123,51 +123,51 @@ test("404.html leitet in den Projektordner um", { timeout: 60_000 }, async (t) =
   await seite.waitForURL(server.url);
 });
 
-// iOS-Home-Bildschirm-App: innerHeight kommt um die Statusleiste (54 px) zu kurz, matchMedia/navigator melden Standalone.
-const standaloneVortaeuschen = (kuerzung) => (seite) =>
-  seite.addInitScript((k) => {
-    const echt = Object.getOwnPropertyDescriptor(window, "innerHeight");
-    Object.defineProperty(window, "innerHeight", { configurable: true, get: () => echt.get.call(window) - k });
-    Object.defineProperty(navigator, "standalone", { configurable: true, get: () => true });
-    const mm = window.matchMedia.bind(window);
-    window.matchMedia = (q) => (/display-mode:\s*standalone/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : mm(q));
-  }, kuerzung);
-
-const telefon = { breite: 390, hoehe: 844, skala: 1, kontext: { hasTouch: true, isMobile: true } };
-
-/** Standalone-Regeln der Seite ohne Medienbedingung anwenden (Chromium kennt „display-mode: standalone“ nicht auf Abruf) und die
- *  obere sichere Zone auf 54 px setzen (env() lässt sich nicht überschreiben). */
-const standaloneRegeln = (seite, zusatz = 54) =>
-  seite.evaluate((z) => {
-    const regeln = [...document.styleSheets].flatMap((b) => { try { return [...b.cssRules]; } catch { return []; } }).filter((r) => r.media && /display-mode:\s*standalone/.test(r.conditionText ?? r.media.mediaText));
-    assert_(regeln.length === 1, "Standalone-Regelblock fehlt");
-    function assert_(w, m) { if (!w) throw new Error(m); }
-    const stil = document.createElement("style");
-    stil.textContent = [...regeln[0].cssRules].map((r) => r.cssText).join("\n") + `\n:root { --zusatz: ${z}px !important; }`;
-    document.head.append(stil);
-  }, zusatz);
+// iOS-Home-Bildschirm-App. iOS 26 gibt ihr eine um die Statusleiste zu kurze Fläche, solange das Dokument nicht höher ist (WebKit 301108);
+// ein gesperrtes Dokument (overflow: hidden) zählt dabei nicht. Nachstellen lässt sich hier nur, was die Seite dafür tun muss.
+const appModus = (seite) => seite.addInitScript(() => Object.defineProperty(navigator, "standalone", { configurable: true, get: () => true }));
+const telefon = { breite: 393, hoehe: 852, skala: 1, kontext: { hasTouch: true, isMobile: true } };
+const sichereZonen = async (seite, top, bottom) => {
+  const cdp = await seite.context().newCDPSession(seite);
+  await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top, bottom } });
+};
 const unterkanten = (seite) =>
   seite.evaluate(() => {
     const r = (s) => document.querySelector(s).getBoundingClientRect().bottom;
     return { fenster: window.innerHeight, html: r("html"), body: r("body"), buehne: r(".buehne"), dock: r(".ebenen") };
   });
 
-test("Standalone (obere sichere Zone 54 px): Bühne und Dock reichen um 54 px weiter nach unten, Dock über dem Home-Balken, stabil", { timeout: 120_000 }, async (t) => {
-  const { seite } = await oeffne(t, telefon);
-  const vorher = await unterkanten(seite);
-  await standaloneRegeln(seite);
-  const nachher = await unterkanten(seite);
-  assert.equal(nachher.body, vorher.fenster + 54);
-  assert.equal(nachher.buehne, vorher.fenster + 54);
-  assert.ok(Math.abs(nachher.dock - (vorher.dock + 54)) <= 1, `Dock ${vorher.dock} → ${nachher.dock}`);
-  for (let i = 0; i < 4; i++) {
-    await seite.waitForTimeout(500);
-    assert.deepEqual(await unterkanten(seite), nachher, "Layout wechselt");
-  }
+test("App-Modus (Home-Bildschirm): Dokument fordert den ganzen Bildschirm an, ohne zu scrollen; Bühne und Dock reichen nach unten", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, { ...telefon, vorher: appModus });
+  await sichereZonen(seite, 59, 34);
+  const stil = await seite.evaluate(() => {
+    const h = getComputedStyle(document.documentElement);
+    return { app: document.documentElement.hasAttribute("data-app"), html: h.overflowY, body: getComputedStyle(document.body).overflowY, min: h.minHeight, scroll: document.documentElement.scrollHeight };
+  });
+  assert.equal(stil.app, true);
+  assert.equal(stil.html, "visible", "gesperrtes html: iOS vergrößert die Fläche nicht");
+  assert.equal(stil.body, "visible");
+  assert.match(stil.min, /min\(852px, .*59px/, `min-height: ${stil.min}`);
+  assert.equal(stil.scroll, 852, "höher als der Bildschirm: die Seite ließe sich verschieben");
+  assert.equal(await seite.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(27, 35, 43)", "Bühnenfarbe (viewer.js liest sie vom body)");
+  const u = await unterkanten(seite);
+  assert.equal(u.html, 852);
+  assert.equal(u.buehne, 852);
+  assert.ok(u.dock > 852 - 40 && u.dock <= 852 - 16, `Dock endet bei ${u.dock}`);
+});
+
+test("App-Modus: feste Statusleiste (oben 0) und Querformat scrollen ebenso wenig", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, { ...telefon, vorher: appModus });
+  await sichereZonen(seite, 0, 34);
+  const hoehe = () => seite.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
+  assert.deepEqual(await hoehe(), [852, 852]);
+  await seite.setViewportSize({ width: 852, height: 393 });
+  assert.deepEqual(await hoehe(), [393, 393]);
 });
 
 test("normaler Modus: Dock-Position gleich, Anzeige prüfen zeigt Werte", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, telefon);
+  assert.equal(await seite.evaluate(() => document.documentElement.hasAttribute("data-app")), false);
   const u = await unterkanten(seite);
   assert.equal(u.body, u.fenster, "normaler Modus: body endet am Fenster");
   assert.equal(u.buehne, u.fenster);

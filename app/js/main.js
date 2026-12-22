@@ -513,6 +513,17 @@ atlas.fokusRahmen = () => {
   if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
 };
 
+/** Auflösung im Quiz: Knochen neu im freien Teil über dem Blatt einpassen, alles andere nur hineinschieben, wenn es verdeckt ist. */
+atlas.quizRahme = (struktur) => {
+  const v = atlas.viewer;
+  if (!v) return;
+  if (struktur.typ === "punkt" && struktur.anker?.length) return void v.rueckeInsFreie(struktur.anker[0]);
+  const rahmen = v.rahmenVonObjekten(sichtbarVon(struktur).filter((id) => v.objekte.has(id)));
+  if (!rahmen) return;
+  if (["knochen", "teil"].includes(struktur.typ)) v.fliegeZu(rahmen);
+  else v.rueckeInsFreie(rahmen.mitte);
+};
+
 // Quiz: Knochenfragen zeigen den Knochen isoliert (bei einem Punkt der zugehörige Knochen, der Punkt optimal im Blick).
 // Das ist nur eine Sicht des Viewers: die Isolierung des Nutzers (`isolierung`), Ebenen und Region bleiben unberührt und
 // kommen wieder, sobald `atlas.quizZeige(null)` oder eine Frage zu etwas anderem sie aufhebt (im Fokus: zurück auf den Pool).

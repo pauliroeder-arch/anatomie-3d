@@ -213,6 +213,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     meldung.setAttribute("role", "status");
     const start = knopf("Prüfung starten", "pruef-haupt", () => starte(meldung), { id: "pruefung-start" });
     teile.push(start, meldung);
+    raeumeKopfAuf();
     inhalt.replaceChildren(...teile);
     blatt.dataset.phase = "wahl";
     el("pruefung-titel").textContent = "Mündliche Prüfung";
@@ -267,6 +268,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (z) z.textContent = rest > 0 ? mmss(rest) : "Zeit um";
   }
 
+  // Im Gespräch wandern Zähler und Zeit in die Kopfreihe, „Weiter“ in einen Fuß unter dem Scrollbereich.
+  function raeumeKopfAuf() {
+    for (const k of blatt.querySelectorAll(".pruef-stand, .pruef-fuss")) k.remove();
+  }
+
+  /** Das Textfeld beginnt einzeilig und wächst mit dem Text (Obergrenze: max-height im CSS). */
+  function wachse(feld) {
+    feld.style.height = "";
+    if (feld.scrollHeight) feld.style.height = `${feld.scrollHeight + 2}px`;
+  }
+
   function kopfZeile(a) {
     const kopf = bau("div", "pruef-stand");
     const t = bau("span", "", `Frage ${a.nr} von ${a.von}`);
@@ -286,7 +298,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (!a) return zeichneEnde();
     if (!lauf.rueck) zeigen.abbrechen(); // nach „Ziel zeigen“ bleibt das Ziel markiert, bis es weitergeht
     blatt.dataset.phase = "gespraech";
-    const teile = [kopfZeile(a)];
+    passeTastaturAn();
+    raeumeKopfAuf();
+    blatt.querySelector(".pruefung-kopf").prepend(kopfZeile(a));
+    const teile = [];
     const s = a.struktur;
     const frage = bau("p", "pruef-frage", a.schritt.frage);
     frage.id = "pruefung-frage";
@@ -301,6 +316,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     else teile.push(...antwortTeile(a));
     if (lauf.rueck) teile.push(rueckmeldung(lauf.rueck, a));
     inhalt.replaceChildren(...teile);
+    if (lauf.rueck) blatt.append(fussZeile(lauf.rueck, a));
     el("pruefung-titel").textContent = "Mündliche Prüfung";
     zeitBand();
     if (!lauf.rueck) {
@@ -351,21 +367,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   }
 
   function antwortTeile(a) {
+    if (lauf.rueck) return []; // bei der Rückmeldung braucht das Modell den Platz, nicht das eigene Textfeld
     const teile = [];
     const feld = bau("textarea", "pruef-antwort");
     feld.id = "pruefung-antwort";
-    feld.rows = a.schritt.art === "uai" ? 4 : 3;
+    feld.rows = 1;
     feld.setAttribute("aria-labelledby", "pruefung-frage");
     feld.setAttribute("autocapitalize", "sentences");
     feld.setAttribute("autocomplete", "off");
     feld.setAttribute("spellcheck", "false");
-    feld.placeholder = a.schritt.art === "uai" ? "z. B. Ursprung …, Ansatz …, Innervation …" : "Deine Antwort";
-    feld.disabled = Boolean(lauf.rueck);
-    if (lauf.rueck) {
-      feld.rows = 2;
-      feld.classList.add("fertig");
-    }
-    if (lauf.rueck) feld.value = lauf.rueck.antwort;
+    feld.placeholder = a.schritt.art === "uai" ? "z. B. Ursprung …, Ansatz …" : "Deine Antwort";
+    feld.addEventListener("input", () => wachse(feld));
     feld.addEventListener("focus", () => fenster.setTimeout(() => feld.scrollIntoView?.({ block: "nearest" }), 250));
     feld.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
@@ -375,18 +387,16 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     });
     const zeile = bau("div", "pruef-eingabe");
     zeile.append(feld);
-    if (faehig.dictation && !lauf.rueck) zeile.append(mikrofon(feld));
+    if (faehig.dictation) zeile.append(mikrofon(feld));
     teile.push(zeile);
-    if (!lauf.rueck) {
-      const h = diktierHinweis();
-      if (h) teile.push(h);
-      const reihe = bau("div", "pruef-knoepfe");
-      reihe.append(
-        knopf("Antworten", "pruef-haupt", () => gibAb(feld), { id: "pruefung-antworten" }),
-        knopf("Weiß ich nicht", "pruef-leise", () => { lauf.rueck = lauf.p.weissNicht(); zeichneGespraech(); }, { id: "pruefung-weiss-nicht" }),
-      );
-      teile.push(reihe);
-    }
+    const h = diktierHinweis();
+    if (h) teile.push(h);
+    const reihe = bau("div", "pruef-knoepfe");
+    reihe.append(
+      knopf("Antworten", "pruef-haupt", () => gibAb(feld), { id: "pruefung-antworten" }),
+      knopf("Weiß ich nicht", "pruef-leise", () => { lauf.rueck = lauf.p.weissNicht(); zeichneGespraech(); }, { id: "pruefung-weiss-nicht" }),
+    );
+    teile.push(reihe);
     return teile;
   }
 
@@ -421,10 +431,14 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const d = faehig.dictation;
     const stand = (an) => b.setAttribute("aria-pressed", String(an));
     d.onState?.(({ state }) => stand(state === "listening" || state === "starting"));
-    d.onPartial?.(({ text }) => (feld.value = `${basis}${text}`));
+    const setze = (wert) => {
+      feld.value = wert;
+      wachse(feld);
+    };
+    d.onPartial?.(({ text }) => setze(`${basis}${text}`));
     d.onFinal?.(({ text }) => {
       basis = `${basis}${text} `;
-      feld.value = basis;
+      setze(basis);
     });
     lauf.mic = { beenden: () => d.stop?.().catch?.(() => {}) };
     b.addEventListener("click", () => {
@@ -461,14 +475,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       for (const x of r.notizen.filter((x) => x.sicher || x.begriffe.length)) n.append(zeile("vorab", `Richtig – gehört ${{ Ursprung: "zum Ursprung", Ansatz: "zum Ansatz", Innervation: "zur Innervation", Funktion: "zur Funktion", Klinik: "zur Klinik" }[x.titel] ?? `zu: ${x.titel}`}: ${x.begriffe.join(", ")} (wird gleich gefragt)`));
       box.append(n);
     }
-    const reihe = bau("div", "pruef-knoepfe");
-    const sample = sampleKnopf(r, a, box);
+    return box;
+  }
+
+  function fussZeile(r, a) {
+    const reihe = bau("div", "pruef-knoepfe pruef-fuss");
+    const sample = sampleKnopf(r, a, el("pruefung-rueck"));
     if (sample) reihe.append(sample);
     const weiter = knopf(lauf.p.abgelaufen() && a.schrittNr === a.schritte ? "Zur Übersicht" : "Weiter", "pruef-haupt", naechster, { id: "pruefung-weiter" });
     reihe.append(weiter);
-    box.append(reihe);
     fenster.setTimeout(() => weiter.focus({ preventScroll: true }), 0);
-    return box;
+    return reihe;
   }
   function zeile(art, text) {
     const li = bau("li", `pruef-zeile ${art}`);
@@ -499,7 +516,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       const aus = bau("p", "pruef-ki");
       aus.setAttribute("role", "status");
       aus.textContent = "Einen Moment …";
-      box.insertBefore(aus, box.lastChild);
+      box.append(aus);
+      aus.scrollIntoView({ block: "nearest" });
       try {
         const res = await faehig.sample(baueSampleAnfrage({ frage: a.schritt.frage, antwort: r.antwort, felder: r.felder }), { modelTier: "default", cache: false });
         aus.textContent = res.text;
@@ -565,6 +583,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       ul.append(li);
     }
     teile.push(ul);
+    raeumeKopfAuf();
     const reihe = bau("div", "pruef-knoepfe");
     if (u.wiederholen.length) {
       reihe.append(knopf(`Diese ${u.wiederholen.length} wiederholen`, "pruef-haupt", () => {
@@ -640,6 +659,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.quizZeige?.(null);
     stelleEbenenWiederHer();
     offen = false;
+    passeTastaturAn();
     blatt.classList.remove("da");
     clearTimeout(schliessTimer);
     schliessTimer = setTimeout(() => (blatt.hidden = true), still() ? 0 : ZU_MS);
@@ -651,6 +671,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const vv = fenster.visualViewport;
     if (!vv) return;
     const verdeckt = Math.max(0, fenster.innerHeight - vv.height - vv.offsetTop);
+    // Tastatur offen: Kopfleiste und „schon genannt“ machen Platz (CSS), das Modell beginnt am oberen Rand des Sichtbaren.
+    const auf = offen && verdeckt > 120 && blatt.dataset.phase === "gespraech";
+    const buehne = dokument.querySelector(".buehne");
+    if (auf) buehne?.style.setProperty("--frei-oben", `${Math.round(vv.offsetTop) + 12}px`);
+    else buehne?.style.removeProperty("--frei-oben");
+    blatt.dataset.tastatur = auf ? "auf" : "zu";
     blatt.style.setProperty("--pruef-tastatur", `${Math.round(verdeckt)}px`);
     blatt.style.setProperty("--pruef-hoehe", `${Math.round(vv.height)}px`);
   }
