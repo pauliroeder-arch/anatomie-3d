@@ -1,0 +1,95 @@
+# Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
+
+Stand: 22.12.2026 (nach Liquid Glass, live).
+
+## Auftrag an den neuen Chat
+Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
+
+## So arbeitest du mit mir
+- Deutsch, kurz, das Wichtige **fett**, ADHS-freundlich. Vor einem Themenwechsel fragen, ob das letzte Thema fertig ist.
+- **Technik entscheidest du selbst.** Denkfragen an mich nur zur Anatomie.
+- Bei jeder Änderung, die live geht: kurz sagen, **was neu ist und was ich testen soll**.
+- **Guthaben sparen:** ein Thema pro Chat, keine parallelen Unter-Chats, ohne dass ich es sage. Keine Wecker setzen.
+
+## Was es ist
+Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iPhone und iPad, später für die ganze Schule. Technik: three.js ohne Framework, Modelle aus Z-Anatomy.
+
+| Was | Wo |
+|---|---|
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `dde05a0`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `9768a8c`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797938279-b1bd`) |
+
+**Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
+
+## ✅ Fertig (nicht neu bauen)
+- [x] **Inhalt** (1156 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 137 Bänder, 114 Gelenkknorpel, 74 Nerven, 55 Organe
+- [x] **Schädel, Hals, Organe in Kopf und Hals**
+- [x] **ZNS:** Gehirn, Rückenmark und passende Tour
+- [x] **Ansehen:** 5 Ebenen mit Durchsicht, Regions-Filter, Isolieren, Röntgenblick, Suche, 8 Lern-Touren, Engstellen der Nerven, Knochen-Relief, Drehpunkt folgt dem Zoom
+- [x] **Quiz:** Zeigen im 3D, Chips, Karteikarte, Freitext
+- [x] **„Heute“:** Wiederholungen, Tagesziel, Serie
+- [x] **Fokus-Modus**, **mündliche Prüfung**, **Bewegungs-Modus** mit Winkelmesser
+- [x] **Webseite** über GitHub Pages
+- [x] **Recherche:** 66 Bewegungen, Normwerte, 34 klinische Fälle (nur Daten, siehe geplant)
+
+- [x] **Liquid Glass und kompakte Abfrage** (live 22.12.): gemeinsame Glas-Regel in `app/index.html`, Prüfungsblatt und Quiz kompakt, Kamera hält das Gefragte über dem Blatt, auch in der Auflösung
+
+Letzter Gesamttest am 22.12.: npm **379/379**, e2e **358/361**. Rot, aber schon vor dem Umbau (`e8a6a97`) in dieser Umgebung rot: `e2e/feinschliff.test.mjs` „7: Weggenommenes bleibt unabhängig von Isolierung“ (Timeout) und `e2e/quiz-mobil.test.mjs` „Abfrage starten: sofort Ladezustand“. „Notbremse … Obergrenze auf 1,5“ (`e2e/tempo.test.mjs`) scheitert nur unter Last, einzeln grün.
+
+## 🟡 Angefangen (hier direkt anschließen)
+
+### 0. Glas am echten iPhone prüfen (wartet auf mich)
+- Mündliche Prüfung mit offener Tastatur (hier nur nachgestellt), Lesbarkeit auf Glas, Flüssigkeit beim Drehen und Zoomen.
+- Bekannt: Bei Knochen**punkten** kann der Rand eines großen Knochens abgeschnitten sein. SE und Handy quer: nach „Mehr“ im Quiz liegt „Weiter“ teils erst nach dem Scrollen frei.
+
+### A. Muskelfasern
+- **Ziel:** glatte Fasern in anatomisch richtiger Richtung. Gluteus maximus schräg von medial oben nach lateral unten.
+- **Branch:** `claude/muskelfasern`, Stand `4f036f7` (**Version 2**, alles gepusht, Bilder in `docs/pruefung/muskelfasern/`).
+- **Befund 22.12.:** Gesäß oben besser, aber Holzmaserung an der Brust, Zickzack an Schulter und unterem Gesäß. **Nicht übernommen.** Offene Entscheidung (ich): jetzige Fasern behalten oder Version 3.
+- **Beim Übernehmen:** Branch ändert auch `app/js/viewer.js` (Konflikte möglich); `muskeln.glb` als Artifact-Asset hochladen und `scripts/modell-assets.json` anpassen.
+- **Fertig, wenn:** Vorher-nachher-Bilder klar besser sind und alle Tests grün sind.
+- **Entwurf:** `docs/superpowers/specs/2026-12-19-muskelfasern-design.md` auf demselben Branch.
+
+### B. Leerer Rand unten in der iPhone-App
+- **Stand:** Vierter Versuch ist live (Statusleiste „black“). Ob er hilft, ist **nicht bestätigt**.
+- **Nächster Schritt (ich):** Home-Symbol löschen und neu anlegen, dann Foto von ⓘ → ganz unten → „Anzeige prüfen“ schicken.
+- **Danach (Claude):** bei Erfolg abhaken, sonst mit den Werten aus dem Foto korrigieren. Vorgeschichte: `docs/bestandsaufnahme/2026-12-19-pwa-streifen.md`.
+
+### C. Recherche tastbare Strukturen (P11)
+- **Stand:** gestartet, aber **nichts geschrieben**. Der alte Chat wartet auf mein direktes Ja.
+- **Nächster Schritt (ich):** im neuen Chat erlauben, Seiten von `flexikon.doccheck.com` und `de.wikipedia.org` nur lesend zu laden.
+- **Danach (Claude):** `content/tasten.toml` mit Quelle je Eintrag anlegen, Branch `claude/recherche-tasten`.
+
+## 📋 Geplant (noch nicht begonnen)
+1. [ ] **Fall-Modus:** Bedienung für die 34 Fälle in `content/faelle.toml` bauen, `zeigen.js` wiederverwenden. Fälle vorher fachlich gegenlesen.
+2. [ ] **Physiologie (P14):** Lektionen direkt am 3D-Modell, keine Videos. Reihenfolge: Muskel & Nerv, Herz-Kreislauf, Atmung. Zuerst mein Physiologie-Skript sichten, ich muss es noch bereitstellen.
+3. [ ] **Haut-Ebene und Tast-Übung** (P11, braucht C)
+4. [ ] **Leistung:** 951 Zeichenaufrufe senken, vorher am echten iPhone messen
+5. [ ] **Offline-Nutzung** der Webseite (P7)
+6. [ ] **Aussprache** und **Links für Lehrkräfte** (P3, P8)
+7. [ ] **Gefäße**
+8. [ ] **Später:** Klassenzimmer-Modus (P12), weitere Berufe und Englisch (P13)
+
+**Kleine Punkte:**
+- [ ] Schilddrüse sitzt im Ausgangsmodell etwa 2 cm zu hoch
+- [ ] Filter „Kopf & Hals“ blendet Luft- und Speiseröhre aus
+- [ ] Bewegungsrichtungen im Bewegungs-Modus stichprobenartig prüfen (ich)
+
+## So bleibt die Liste aktuell
+Am Ende jeder Aufgabe verschiebst du sie in die richtige Liste. Bei „Angefangen“ immer **Branch, Stand und nächster Schritt** eintragen und den Stand vorher pushen. Lege diese Datei dafür beim ersten Commit als `docs/uebergabe/STAND.md` im Arbeits-Branch ab.
+
+## Entscheidungen, die gelten
+- **Nichts erfinden:** Jede Kartenzeile stammt aus `content/zusammenfassung.md` mit Quelle.
+- **Normwerte:** Mittelwert aus belegten Quellen, auf 5° gerundet, mit Spanne und Quellen.
+- **Öffentlich** darf nur die Zusammenfassung sein, **nie das Schulskript**.
+- Im Quiz wird ein abgefragter Knochen isoliert gezeigt, außer bei „Zeigen im 3D“.
+- Design „Vitrine“ (dunkle Bühne, Glas) bleibt. iPhone und iPad sind gleich wichtig, hoch und quer.
+- Modelle: Z-Anatomy, CC BY-SA 4.0, Namensnennung bleibt drin.
+
+## Nachschlagen nur bei Bedarf
+- Neue Funktion planen: `docs/masterprompt-premium.md`
+- Verlauf und Fallstricke: `docs/uebergabe/2026-12-17-nachtschicht.md`
+- Webseite aktualisieren: `docs/web-veroeffentlichen.md`
+- Modelle bauen, Artifact veröffentlichen: `README.md` (Zahlen dort sind veraltet)
+- Tests: `npm test`, `npm run e2e`, `.venv/bin/pytest -o addopts="" -q`

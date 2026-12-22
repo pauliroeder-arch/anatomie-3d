@@ -97,13 +97,14 @@ export async function dateien(ordner, vor = "") {
 
 /** Baut die Web-Ausgabe nach `ziel` (Ordner-URL, wird vorher geleert). Gibt { seite, dateien } zurück. */
 export async function baueWeb(ziel = ZIEL) {
-  const [html, daten, touren, engstellen, bewegungen, tasten, buendel] = await Promise.all([
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, buendel] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/engstellen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/bewegungen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/tasten.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/faelle.json", APP), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
       bundle: true,
@@ -115,7 +116,7 @@ export async function baueWeb(ziel = ZIEL) {
     }),
   ]);
   // Keine Modell-Adressen: die App fällt dann auf die relativen Pfade models/<name>.glb zurück (siehe main.js: modellQuelle).
-  const seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, modellUrls: {}, version: gitKurz() });
+  const seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, modellUrls: {}, version: gitKurz() });
   const eigene = eigeneAdressen(seite);
   if (eigene.some((a) => a.startsWith("/"))) throw new Error(`Web-Ausgabe zeigt auf Adressen ab /: ${eigene.join(", ")}`);
 

@@ -102,6 +102,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 22.12. 12:14: Nutzer „weiter geht“ → Fall-Modus gestartet, Tasten-Recherche erneut angestoßen; Muskelfasern v2 läuft (WIP Stromfunktion).
 
+- 22.12. 12:55: **Zweite leitende Sitzung entdeckt** (Branch `claude/sleepy-sagan-jx6fj9`): hat „Liquid Glass“, kompaktes Quiz/Prüfungsblatt, PWA-Höhe gebaut und selbst veröffentlicht (Artifact `1797938279-b1bd`, Web `9768a8c`). Ihr Branch (17 Commits, Basis e8a6a97) in gallant gemergt (konfliktfrei, npm test 390). Vor jedem Release: get_artifact-Version prüfen und fremde Branches mergen. Fall-Modus + Tasten-Daten sind nur bei uns.
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.

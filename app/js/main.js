@@ -11,6 +11,7 @@ import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleHeute } from "./heuteblatt.js";
 import { erstellePruefungsblatt } from "./pruefungsblatt.js";
+import { erstelleFaelleblatt } from "./faelleblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleWillkommen } from "./willkommen.js";
@@ -85,7 +86,7 @@ atlas.tippZiel = () => tippZiel;
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
  *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. `ohneGebiet: true` hebt bei einem
  *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false } = {}) => {
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [] } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   if (!ausKarte) verlauf.leere();
@@ -105,7 +106,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const kartePasst = karte && (!struktur || quiz || !atlas.quiz?.an());
   if (kartePasst) zeigeKarte(struktur, zusatz);
   const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
-  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm });
+  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm, mit });
   atlas.viewer?.zeigeMarker(marker(struktur));
   // Antippen: kein Zoom. Verschwände die Struktur unter der aufgehenden Karte, rückt die Kamera sie ins Freie.
   if (!fliegen && struktur && kartePasst) {
@@ -121,11 +122,11 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const geladen = struktur?.typ === "nerv" ? atlas.viewer?.ebenen.has(ebene) : atlas.viewer?.objekte.has(struktur?.id);
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
-      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm });
+      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm, mit });
     });
   }
   // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.
-  if (struktur?.typ === "nerv" && !atlas.quiz?.an()) zeigeGebiet(struktur);
+  if (struktur?.typ === "nerv" && !atlas.quiz?.an() && !ohneGebiet) zeigeGebiet(struktur);
   return true;
 };
 
@@ -524,6 +525,17 @@ atlas.fokusRahmen = () => {
   if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
 };
 
+/** Auflösung im Quiz: Knochen neu im freien Teil über dem Blatt einpassen, alles andere nur hineinschieben, wenn es verdeckt ist. */
+atlas.quizRahme = (struktur) => {
+  const v = atlas.viewer;
+  if (!v) return;
+  if (struktur.typ === "punkt" && struktur.anker?.length) return void v.rueckeInsFreie(struktur.anker[0]);
+  const rahmen = v.rahmenVonObjekten(sichtbarVon(struktur).filter((id) => v.objekte.has(id)));
+  if (!rahmen) return;
+  if (["knochen", "teil"].includes(struktur.typ)) v.fliegeZu(rahmen);
+  else v.rueckeInsFreie(rahmen.mitte);
+};
+
 // Quiz: Knochenfragen zeigen den Knochen isoliert (bei einem Punkt der zugehörige Knochen, der Punkt optimal im Blick).
 // Das ist nur eine Sicht des Viewers: die Isolierung des Nutzers (`isolierung`), Ebenen und Region bleiben unberührt und
 // kommen wieder, sobald `atlas.quizZeige(null)` oder eine Frage zu etwas anderem sie aufhebt (im Fokus: zurück auf den Pool).
@@ -623,6 +635,8 @@ async function ladeInhalte() {
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
+    atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
+    await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar
     atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
     ui.verbindeQuiz({
       schalter: (an) => {
@@ -720,7 +734,7 @@ async function ladeAnsicht() {
       },
     });
     // Im Quiz gewinnt kein durchscheinender Nerv den Tipp (sonst öffnete ein Tipp auf einen Muskel die Nervenkarte).
-    atlas.viewer.nervVorrang = () => !atlas.quiz?.an();
+    atlas.viewer.nervVorrang = () => !atlas.quiz?.an() && !atlas.nervVorrangAus; // Fälle ohne gesuchten Nerv: er gewinnt nicht
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiDoppeltipp(nimmWeg);
     atlas.viewer.beiWeggenommen((ids) => ui.zeigeWeg(ids.length));

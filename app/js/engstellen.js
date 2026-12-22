@@ -61,8 +61,8 @@ const STIL = `
 .engstelle-karte, .laehmung-leiste {
   position: fixed; z-index: 30; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem;
   margin: 0 auto; padding: 12px 14px; border-radius: 18px; max-height: 52svh; overflow: auto; padding-bottom: 26px; -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); overscroll-behavior: contain;
-  background: var(--glas-dicht-flaeche, rgb(19 26 33 / .92)); border: 1px solid rgb(143 208 245 / .45); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: var(--text, #eee8dc);
+  background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid rgb(143 208 245 / .45); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
+  color: var(--text, #eee8dc);
 }
 .engstelle-karte header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
 .engstelle-karte h2 { margin: 0; font: italic 600 17px/1.25 var(--schrift, Georgia, serif); color: var(--eis, #8fd0f5); }
@@ -152,13 +152,14 @@ export function erstelleEngstellen({ atlas, dokument }) {
   function beendeModus({ karteZeigen = true } = {}) {
     zaehler += 1;
     if (!modus) return;
-    const { leiste, ausloeser } = modus;
+    const { leiste, ausloeser, beiEnde } = modus;
     const hatteFokus = leiste.contains(dokument.activeElement);
     leiste.remove();
     modus = null;
     atlas.rueckweg?.loese("laehmung");
     atlas.viewer?.zeigeLaehmung(null);
-    if (karteZeigen) atlas.karteAn(true);
+    if (beiEnde) beiEnde(); // der Aufrufer (Fall-Blatt) übernimmt, statt der Infokarte
+    else if (karteZeigen) atlas.karteAn(true);
     if (hatteFokus) ausloeser?.focus?.({ preventScroll: true });
   }
 
@@ -289,7 +290,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
   }
 
   /** Lähmungsbild: Muskelebene an, ausfallende Muskeln in Warnfarbe, Überschrift mit dem Bild, „zurück“ beendet. */
-  async function starteLaehmung(e, { tastatur = false, ausloeser = null } = {}) {
+  async function starteLaehmung(e, { tastatur = false, ausloeser = null, beiEnde = null } = {}) {
     const mein = ++zaehler;
     const viewer = atlas.viewer;
     if (!viewer) return;
@@ -321,7 +322,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     leiste.append(kopfzeile, neu("p", "unter", `Engstelle ${e.name}: ${ausfall.length + schwach.length} Muskeln${schwach.length ? " (davon " + schwach.length + " zweitrangig)" : ""}`));
     if (e.bild.hinweis) leiste.append(neu("p", "bild-hinweis", e.bild.hinweis));
     dokument.body.append(leiste);
-    modus = { e, leiste, ausloeser };
+    modus = { e, leiste, ausloeser, beiEnde };
     atlas.rueckweg?.halte("laehmung", () => beendeModus());
     if (tastatur) zurueck.focus({ preventScroll: true }); // per Tastatur geöffnet: der Fokus geht in die Leiste
   }
@@ -367,6 +368,13 @@ export function erstelleEngstellen({ atlas, dokument }) {
     },
     liste: () => liste,
     zeige,
+    /** Lähmungsbild einer Engstelle von außen (ihr Nerv muss gewählt sein); `beiEnde` läuft bei „zurück“. true, wenn es steht. */
+    zeigeLaehmung: async (id, optionen) => {
+      const e = liste.find((x) => x.id === id);
+      if (!e) return false;
+      await starteLaehmung(e, optionen);
+      return modus?.e === e;
+    },
     ergaenzeKarte,
     oeffneKarte,
     beende: () => beendeModus(),
