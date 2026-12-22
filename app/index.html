@@ -305,18 +305,18 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .quiz-fokus { grid-column: 2; grid-row: 1; padding: 0 12px; }
 .quiz-hinweis { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: 14px; padding: 0 16px; }
-/* Während einer Runde: nur Stand, Balken und „beenden“ – das Modell braucht den Platz */
-.quizleiste:has(#quiz-ende:not([hidden])) { display: flex; flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
-.quizleiste:has(#quiz-ende:not([hidden])) .quiz-hinweis { display: none; }
+/* Während einer Runde oder offenen Frage: eine Zeile aus Stand, Balken und (in der Runde) „beenden“ – das Modell braucht den Platz */
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste { display: flex; flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste :is(.quiz-hinweis, .quiz-fokus, .quiz-faellig, #quiz-start) { display: none; }
 /* Eine Zeile: Stand (kürzt mit …), schmaler Balken, „Abfrage beenden“; die lange Zahl bleibt nur für Vorlesehilfen */
-.quizleiste:has(#quiz-ende:not([hidden])) .quiz-stand { flex: 1 1 0; min-width: 0; display: flex; }
-.quizleiste:has(#quiz-ende:not([hidden])) .quiz-anweisung { min-width: 0; align-self: center; white-space: normal; overflow-wrap: normal; font-size: 15px; line-height: 1.2; } /* bricht um statt abzuschneiden */
-.quizleiste:has(#quiz-ende:not([hidden])) .quiz-zahl {
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-stand { flex: 1 1 0; min-width: 0; display: flex; }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-anweisung { min-width: 0; align-self: center; white-space: normal; overflow-wrap: normal; font-size: 15px; line-height: 1.2; } /* bricht um statt abzuschneiden */
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-zahl {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.quizleiste:has(#quiz-ende:not([hidden])) .quiz-balken { flex: 0 0 clamp(36px, 14vw, 72px); }
-.quizleiste:has(#quiz-ende:not([hidden])) #quiz-ende { flex: none; padding: 0 12px; }
-@media (orientation: landscape) and (max-height: 500px) { .quizleiste:has(#quiz-ende:not([hidden])) .quiz-balken { flex-basis: 28px; } }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-balken { flex: 0 0 clamp(36px, 14vw, 72px); }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste #quiz-ende { flex: none; padding: 0 12px; }
+@media (orientation: landscape) and (max-height: 500px) { body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-balken { flex-basis: 28px; } }
 
 /* Hinweis als schwebende Zeile unter der Suche */
 .hinweis {
@@ -821,10 +821,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   }
   .karte.voll { max-height: none; }
   .karte[data-quiz="frage"] { max-height: none; padding: 10px 14px; }
-  /* Offene Frage im Querformat: der Hinweis der Leiste und enge Abstände geben der Frage den Platz */
-  body:has(.karte[data-quiz="frage"]:not([hidden])) .quiz-hinweis { display: none; }
-  /* … und die Knopfzeile des freien Übens (Fokus wählen, Abfrage starten): solange eine Frage offen ist, braucht sie den Platz */
-  body:has(.karte[data-quiz="frage"]:not([hidden])) .quizleiste:has(#quiz-start:not([hidden])) :is(#quiz-start, .quiz-fokus, .quiz-faellig) { display: none; }
+  /* Offene Frage im Querformat: enge Abstände geben der Frage den Platz */
   .karte[data-quiz="frage"] .quiz-frage { margin-top: 6px; gap: 8px; }
   body.tastatur .kopf { translate: none; }
   body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); bottom: calc(var(--sq-rand) + var(--kb, 0px)); }
