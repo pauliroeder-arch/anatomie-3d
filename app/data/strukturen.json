@@ -19787,7 +19787,7 @@
    "kern": [
     "**U:** Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5",
     "**A:** Trochanter minor",
-    "**I:** N. femoralis + direkte Äste Pl. lumbalis",
+    "**I:** N. femoralis + direkte Äste Pl. lumbalis (L1–L4)",
     "**Funktion:** Hüfte: Flexion (stärkster Hüftbeuger), je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP); Kapselspanner (WP). LWS: Seitneigung einseitig, Inklination beidseitig (DC, WP)"
    ],
    "mehr": [
@@ -19824,7 +19824,7 @@
    "kern": [
     "**U:** Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5",
     "**A:** Trochanter minor",
-    "**I:** N. femoralis + direkte Äste Pl. lumbalis",
+    "**I:** N. femoralis + direkte Äste Pl. lumbalis (L1–L4)",
     "**Funktion:** Hüfte: Flexion (stärkster Hüftbeuger), je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP); Kapselspanner (WP). LWS: Seitneigung einseitig, Inklination beidseitig (DC, WP)"
    ],
    "mehr": [
@@ -19861,7 +19861,7 @@
    "kern": [
     "**U:** Fossa iliaca",
     "**A:** Trochanter minor",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L3–L4)",
     "**Funktion:** Hüfte: Flexion (stärkster Hüftbeuger), unterstützt Adduktion, je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP). Bei beidseitiger Anspannung Aufrichten des Rumpfes aus der Rückenlage; Iliosakralgelenk: Gegennutation (WP)"
    ],
    "mehr": [
@@ -19897,7 +19897,7 @@
    "kern": [
     "**U:** Fossa iliaca",
     "**A:** Trochanter minor",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L3–L4)",
     "**Funktion:** Hüfte: Flexion (stärkster Hüftbeuger), unterstützt Adduktion, je nach Ausgangsstellung Innen- oder Außenrotation (DC, WP). Bei beidseitiger Anspannung Aufrichten des Rumpfes aus der Rückenlage; Iliosakralgelenk: Gegennutation (WP)"
    ],
    "mehr": [
@@ -19933,7 +19933,7 @@
    "kern": [
     "**U:** Crista iliaca, Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum und Os coccygis, Fascia thoracolumbalis, Lig. sacrotuberale",
     "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
-    "**I:** N. gluteus inferior",
+    "**I:** N. gluteus inferior (L5–S2)",
     "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)"
    ],
    "mehr": [
@@ -19967,7 +19967,7 @@
    "kern": [
     "**U:** Crista iliaca, Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum und Os coccygis, Fascia thoracolumbalis, Lig. sacrotuberale",
     "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
-    "**I:** N. gluteus inferior",
+    "**I:** N. gluteus inferior (L5–S2)",
     "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)"
    ],
    "mehr": [
@@ -20001,7 +20001,7 @@
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea posterior und anterior",
     "**A:** Spitze Trochanter major",
-    "**I:** N. gluteus superior",
+    "**I:** N. gluteus superior (L4–S1)",
     "**Funktion:** Hüfte: wichtigster Abduktor (mit Gluteus minimus); verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Vordere Anteile: Innenrotation + Flexion; hintere Anteile: Außenrotation + Extension (DC, WP). Zentriert und stabilisiert das Hüftgelenk (WP)"
    ],
    "mehr": [
@@ -20035,7 +20035,7 @@
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea posterior und anterior",
     "**A:** Spitze Trochanter major",
-    "**I:** N. gluteus superior",
+    "**I:** N. gluteus superior (L4–S1)",
     "**Funktion:** Hüfte: wichtigster Abduktor (mit Gluteus minimus); verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Vordere Anteile: Innenrotation + Flexion; hintere Anteile: Außenrotation + Extension (DC, WP). Zentriert und stabilisiert das Hüftgelenk (WP)"
    ],
    "mehr": [
@@ -20069,7 +20069,7 @@
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea anterior und inferior",
     "**A:** Trochanter major, lateral am Vorderrand",
-    "**I:** N. gluteus superior",
+    "**I:** N. gluteus superior (L4–L5)",
     "**Funktion:** Hüfte: Abduktion, stabilisiert beim Gehen das Becken mit dem Gluteus medius (DC, WP). Vordere Fasern: Innenrotation + Flexion, hintere Fasern: Außenrotation + Extension (DC, WP). Kapselspanner, zentriert das Hüftgelenk (WP)"
    ],
    "mehr": [
@@ -20103,7 +20103,7 @@
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea anterior und inferior",
     "**A:** Trochanter major, lateral am Vorderrand",
-    "**I:** N. gluteus superior",
+    "**I:** N. gluteus superior (L4–L5)",
     "**Funktion:** Hüfte: Abduktion, stabilisiert beim Gehen das Becken mit dem Gluteus medius (DC, WP). Vordere Fasern: Innenrotation + Flexion, hintere Fasern: Außenrotation + Extension (DC, WP). Kapselspanner, zentriert das Hüftgelenk (WP)"
    ],
    "mehr": [
@@ -20137,7 +20137,7 @@
    "kern": [
     "**U:** SIAS",
     "**A:** über Tractus iliotibialis an Condylus lateralis tibiae",
-    "**I:** N. gluteus superior",
+    "**I:** N. gluteus superior (L4–S1)",
     "**Funktion:** Hüfte: Flexion (kräftiger Beuger trotz kleinem Querschnitt), Abduktion, Innenrotation; spannt Fascia lata und Tractus iliotibialis (DC, WP). Bei fixiertem Bein kippt er das Becken nach vorn, Gegenspieler des Gluteus maximus (WP). Knie: stabilisiert bei gestrecktem Knie (DC)"
    ],
    "mehr": [
@@ -20171,7 +20171,7 @@
    "kern": [
     "**U:** SIAS",
     "**A:** über Tractus iliotibialis an Condylus lateralis tibiae",
-    "**I:** N. gluteus superior",
+    "**I:** N. gluteus superior (L4–S1)",
     "**Funktion:** Hüfte: Flexion (kräftiger Beuger trotz kleinem Querschnitt), Abduktion, Innenrotation; spannt Fascia lata und Tractus iliotibialis (DC, WP). Bei fixiertem Bein kippt er das Becken nach vorn, Gegenspieler des Gluteus maximus (WP). Knie: stabilisiert bei gestrecktem Knie (DC)"
    ],
    "mehr": [
@@ -20205,7 +20205,7 @@
    "kern": [
     "**U:** Os sacrum, Vorderseite (Facies pelvica)",
     "**A:** Spitze Trochanter major",
-    "**I:** direkte Äste Pl. sacralis",
+    "**I:** direkte Äste Pl. sacralis (L5–S2)",
     "**Funktion:** Hüfte: Außenrotation, unterstützt Abduktion und Extension (Retroversion) (DC, WP). Ab etwa 80° Hüftflexion wird er Innenrotator (DC)"
    ],
    "mehr": [
@@ -20239,7 +20239,7 @@
    "kern": [
     "**U:** Os sacrum, Vorderseite (Facies pelvica)",
     "**A:** Spitze Trochanter major",
-    "**I:** direkte Äste Pl. sacralis",
+    "**I:** direkte Äste Pl. sacralis (L5–S2)",
     "**Funktion:** Hüfte: Außenrotation, unterstützt Abduktion und Extension (Retroversion) (DC, WP). Ab etwa 80° Hüftflexion wird er Innenrotator (DC)"
    ],
    "mehr": [
@@ -20273,7 +20273,7 @@
    "kern": [
     "**U:** Foramen obturatum, Innenseite",
     "**A:** Fossa trochanterica",
-    "**I:** N. musculi obturatorii interni (Pl. sacralis)",
+    "**I:** N. musculi obturatorii interni (Pl. sacralis, L5–S2)",
     "**Funktion:** Hüfte: Außenrotation; in Normalstellung unterstützt er Extension + Adduktion, bei gebeugter Hüfte die Abduktion (DC). Funktionelle Einheit mit den Mm. gemelli (DC, WP)"
    ],
    "mehr": [
@@ -20306,7 +20306,7 @@
    "kern": [
     "**U:** Foramen obturatum, Innenseite",
     "**A:** Fossa trochanterica",
-    "**I:** N. musculi obturatorii interni (Pl. sacralis)",
+    "**I:** N. musculi obturatorii interni (Pl. sacralis, L5–S2)",
     "**Funktion:** Hüfte: Außenrotation; in Normalstellung unterstützt er Extension + Adduktion, bei gebeugter Hüfte die Abduktion (DC). Funktionelle Einheit mit den Mm. gemelli (DC, WP)"
    ],
    "mehr": [
@@ -20339,7 +20339,7 @@
    "kern": [
     "**U:** Spina ischiadica",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis",
+    "**I:** ventrale Äste Pl. sacralis (L5–S2)",
     "**Funktion:** Hüfte: Außenrotation, Adduktion, Extension (Retroversion); bei gebeugtem Hüftgelenk Abduktion (DC, WP)"
    ],
    "mehr": [
@@ -20372,7 +20372,7 @@
    "kern": [
     "**U:** Spina ischiadica",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis",
+    "**I:** ventrale Äste Pl. sacralis (L5–S2)",
     "**Funktion:** Hüfte: Außenrotation, Adduktion, Extension (Retroversion); bei gebeugtem Hüftgelenk Abduktion (DC, WP)"
    ],
    "mehr": [
@@ -20405,7 +20405,7 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis",
+    "**I:** ventrale Äste Pl. sacralis (L5–S2)",
     "**Funktion:** Hüfte: Außenrotation (DC, WP)"
    ],
    "mehr": [
@@ -20438,7 +20438,7 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis",
+    "**I:** ventrale Äste Pl. sacralis (L5–S2)",
     "**Funktion:** Hüfte: Außenrotation (DC, WP)"
    ],
    "mehr": [
@@ -20471,7 +20471,7 @@
    "kern": [
     "**U:** Tuber ischiadicum, lateral",
     "**A:** Crista intertrochanterica",
-    "**I:** N. musculi quadrati femoris (Pl. sacralis), selten N. ischiadicus (WP)",
+    "**I:** N. musculi quadrati femoris (Pl. sacralis, L5–S2), selten N. ischiadicus (WP)",
     "**Funktion:** Hüfte: kraftvolle Außenrotation (nach dem Gluteus maximus zweitstärkster Außenrotator, WP), wirkt bei der Adduktion mit (DC, WP); bei gebeugter Hüfte Abduktor des Spielbeins (WP)"
    ],
    "mehr": [
@@ -20505,7 +20505,7 @@
    "kern": [
     "**U:** Tuber ischiadicum, lateral",
     "**A:** Crista intertrochanterica",
-    "**I:** N. musculi quadrati femoris (Pl. sacralis), selten N. ischiadicus (WP)",
+    "**I:** N. musculi quadrati femoris (Pl. sacralis, L5–S2), selten N. ischiadicus (WP)",
     "**Funktion:** Hüfte: kraftvolle Außenrotation (nach dem Gluteus maximus zweitstärkster Außenrotator, WP), wirkt bei der Adduktion mit (DC, WP); bei gebeugter Hüfte Abduktor des Spielbeins (WP)"
    ],
    "mehr": [
@@ -20539,7 +20539,7 @@
    "kern": [
     "**U:** Foramen obturatum, Außenseite",
     "**A:** Fossa trochanterica",
-    "**I:** N. obturatorius",
+    "**I:** N. obturatorius (L4)",
     "**Funktion:** Hüfte: Außenrotation, unterstützt die Adduktion (DC); Außenrotation (WP)"
    ],
    "mehr": [
@@ -20572,7 +20572,7 @@
    "kern": [
     "**U:** Foramen obturatum, Außenseite",
     "**A:** Fossa trochanterica",
-    "**I:** N. obturatorius",
+    "**I:** N. obturatorius (L4)",
     "**Funktion:** Hüfte: Außenrotation, unterstützt die Adduktion (DC); Außenrotation (WP)"
    ],
    "mehr": [
@@ -20605,7 +20605,7 @@
    "kern": [
     "**U:** Ramus superior ossis pubis (Pecten)",
     "**A:** Linea pectinea",
-    "**I:** N. obturatorius + N. femoralis",
+    "**I:** N. obturatorius + N. femoralis (L2–L4)",
     "**Funktion:** Hüfte: Adduktion, Außenrotation, leichte Flexion; stabilisiert das Becken in Frontal- und Sagittalebene (DC). Beugt die Hüfte, adduziert, hilft bei der Außenrotation (WP)"
    ],
    "mehr": [
@@ -20639,7 +20639,7 @@
    "kern": [
     "**U:** Ramus superior ossis pubis (Pecten)",
     "**A:** Linea pectinea",
-    "**I:** N. obturatorius + N. femoralis",
+    "**I:** N. obturatorius + N. femoralis (L2–L4)",
     "**Funktion:** Hüfte: Adduktion, Außenrotation, leichte Flexion; stabilisiert das Becken in Frontal- und Sagittalebene (DC). Beugt die Hüfte, adduziert, hilft bei der Außenrotation (WP)"
    ],
    "mehr": [
@@ -20673,7 +20673,7 @@
    "kern": [
     "**U:** Ramus superior ossis pubis",
     "**A:** Labium mediale Linea aspera, mittleres Drittel",
-    "**I:** N. obturatorius",
+    "**I:** N. obturatorius (L3–L4)",
     "**Funktion:** Hüfte: Hauptfunktion Adduktion (Abschnitt 4: 2. Adduktor nach dem Adductor magnus); unterstützt Außenrotation und Flexion, die zur Membrana vastoadductoria ziehenden Fasern die Innenrotation (DC)"
    ],
    "mehr": [
@@ -20707,7 +20707,7 @@
    "kern": [
     "**U:** Ramus superior ossis pubis",
     "**A:** Labium mediale Linea aspera, mittleres Drittel",
-    "**I:** N. obturatorius",
+    "**I:** N. obturatorius (L3–L4)",
     "**Funktion:** Hüfte: Hauptfunktion Adduktion (Abschnitt 4: 2. Adduktor nach dem Adductor magnus); unterstützt Außenrotation und Flexion, die zur Membrana vastoadductoria ziehenden Fasern die Innenrotation (DC)"
    ],
    "mehr": [
@@ -20741,7 +20741,7 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis",
     "**A:** Labium mediale Linea aspera, oberes Drittel",
-    "**I:** N. obturatorius",
+    "**I:** N. obturatorius (L2–L4)",
     "**Funktion:** Hüfte: Adduktion und Flexion, ab 80° Beugung auch Extension (DC); beugt und adduziert (WP)"
    ],
    "mehr": [
@@ -20775,7 +20775,7 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis",
     "**A:** Labium mediale Linea aspera, oberes Drittel",
-    "**I:** N. obturatorius",
+    "**I:** N. obturatorius (L2–L4)",
     "**Funktion:** Hüfte: Adduktion und Flexion, ab 80° Beugung auch Extension (DC); beugt und adduziert (WP)"
    ],
    "mehr": [
@@ -20809,7 +20809,7 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis, Ramus ossis ischii, Tuber ischiadicum",
     "**A:** tiefer Teil: Labium mediale, ganze Länge; sehniger Teil: Epicondylus medialis",
-    "**I:** tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis",
+    "**I:** tiefer Teil: N. obturatorius (L2–L4); sehniger Teil: N. tibialis (L4–L5)",
     "**Funktion:** Hüfte: Hauptfunktion Adduktion (Abschnitt 4: stärkster Adduktor); unterstützt Extension. Proximaler Teil an der Linea aspera unterstützt Außenrotation; Teil am Tuberculum adductorium bewirkt Innenrotation, wenn das gebeugte Bein nach außen rotiert ist (DC). Beugt und adduziert, der dorsale Anteil (vom Sitzbeinhöcker) streckt (WP)"
    ],
    "mehr": [
@@ -20843,7 +20843,7 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis, Ramus ossis ischii, Tuber ischiadicum",
     "**A:** tiefer Teil: Labium mediale, ganze Länge; sehniger Teil: Epicondylus medialis",
-    "**I:** tiefer Teil: N. obturatorius; sehniger Teil: N. tibialis",
+    "**I:** tiefer Teil: N. obturatorius (L2–L4); sehniger Teil: N. tibialis (L4–L5)",
     "**Funktion:** Hüfte: Hauptfunktion Adduktion (Abschnitt 4: stärkster Adduktor); unterstützt Extension. Proximaler Teil an der Linea aspera unterstützt Außenrotation; Teil am Tuberculum adductorium bewirkt Innenrotation, wenn das gebeugte Bein nach außen rotiert ist (DC). Beugt und adduziert, der dorsale Anteil (vom Sitzbeinhöcker) streckt (WP)"
    ],
    "mehr": [
@@ -20877,7 +20877,7 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis, unterhalb Symphyse",
     "**A:** Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae)",
-    "**I:** N. obturatorius",
+    "**I:** N. obturatorius (L2–L4)",
     "**Funktion:** Hüfte: Adduktion, Flexion (DC, WP), Innenrotation (WP). Knie: Flexion + Innenrotation (DC, WP)"
    ],
    "mehr": [
@@ -20911,7 +20911,7 @@
    "kern": [
     "**U:** Ramus inferior ossis pubis, unterhalb Symphyse",
     "**A:** Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae)",
-    "**I:** N. obturatorius",
+    "**I:** N. obturatorius (L2–L4)",
     "**Funktion:** Hüfte: Adduktion, Flexion (DC, WP), Innenrotation (WP). Knie: Flexion + Innenrotation (DC, WP)"
    ],
    "mehr": [
@@ -20945,7 +20945,7 @@
    "kern": [
     "**U:** SIAS",
     "**A:** Pes anserinus superficialis, obere Sehne",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L3)",
     "**Funktion:** Hüfte: Flexion, Abduktion, Außenrotation. Knie: Flexion, Innenrotation des Unterschenkels (DC, WP). Einziger Muskel, der in Hüfte und Knie beugt (WP); Schneidersitz (WP)"
    ],
    "mehr": [
@@ -20978,7 +20978,7 @@
    "kern": [
     "**U:** SIAS",
     "**A:** Pes anserinus superficialis, obere Sehne",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L3)",
     "**Funktion:** Hüfte: Flexion, Abduktion, Außenrotation. Knie: Flexion, Innenrotation des Unterschenkels (DC, WP). Einziger Muskel, der in Hüfte und Knie beugt (WP); Schneidersitz (WP)"
    ],
    "mehr": [
@@ -21011,7 +21011,7 @@
    "kern": [
     "**U:** SIAI, Pfannendach Acetabulum",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L4)",
     "**Funktion:** Knie: Extension. Hüfte: Flexion (zweigelenkig); mehr Kraft in der Hüfte bei gebeugtem Knie (DC, WP)"
    ],
    "mehr": [
@@ -21047,7 +21047,7 @@
    "kern": [
     "**U:** SIAI, Pfannendach Acetabulum",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L4)",
     "**Funktion:** Knie: Extension. Hüfte: Flexion (zweigelenkig); mehr Kraft in der Hüfte bei gebeugtem Knie (DC, WP)"
    ],
    "mehr": [
@@ -21083,7 +21083,7 @@
    "kern": [
     "**U:** Labium mediale Linea aspera, Linea intertrochanterica",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L4)",
     "**Funktion:** Knie: Extension (DC, WP). Distaler Anteil (obliquus) zentriert/stabilisiert die Patella gegen den Seitwärtszug (DC, WP)"
    ],
    "mehr": [
@@ -21119,7 +21119,7 @@
    "kern": [
     "**U:** Labium mediale Linea aspera, Linea intertrochanterica",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L4)",
     "**Funktion:** Knie: Extension (DC, WP). Distaler Anteil (obliquus) zentriert/stabilisiert die Patella gegen den Seitwärtszug (DC, WP)"
    ],
    "mehr": [
@@ -21155,7 +21155,7 @@
    "kern": [
     "**U:** Labium laterale Linea aspera, Trochanter major lateral",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L4)",
     "**Funktion:** Knie: Extension (DC, WP); bei gebeugtem Knie Außenrotation (WP)"
    ],
    "mehr": [
@@ -21191,7 +21191,7 @@
    "kern": [
     "**U:** Labium laterale Linea aspera, Trochanter major lateral",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L4)",
     "**Funktion:** Knie: Extension (DC, WP); bei gebeugtem Knie Außenrotation (WP)"
    ],
    "mehr": [
@@ -21227,7 +21227,7 @@
    "kern": [
     "**U:** Vorderseite Femurschaft",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L4)",
     "**Funktion:** Knie: Extension (DC, WP)"
    ],
    "mehr": [
@@ -21262,7 +21262,7 @@
    "kern": [
     "**U:** Vorderseite Femurschaft",
     "**A:** über Lig. patellae an Tuberositas tibiae",
-    "**I:** N. femoralis",
+    "**I:** N. femoralis (L2–L4)",
     "**Funktion:** Knie: Extension (DC, WP)"
    ],
    "mehr": [
@@ -21297,7 +21297,7 @@
    "kern": [
     "**U:** Tuber ischiadicum, Lig. sacrotuberale",
     "**A:** Caput fibulae",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S2)",
     "**Funktion:** Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4: Außenrotation Knie)"
    ],
    "mehr": [
@@ -21332,7 +21332,7 @@
    "kern": [
     "**U:** Tuber ischiadicum, Lig. sacrotuberale",
     "**A:** Caput fibulae",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S2)",
     "**Funktion:** Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4: Außenrotation Knie)"
    ],
    "mehr": [
@@ -21367,7 +21367,7 @@
    "kern": [
     "**U:** Labium laterale Linea aspera, mittleres Drittel",
     "**A:** Caput fibulae",
-    "**I:** N. fibularis communis",
+    "**I:** N. fibularis communis (L5–S2)",
     "**Funktion:** Knie: Flexion, Außenrotation des gebeugten Knies; wirkt nicht auf die Hüfte (DC, WP)"
    ],
    "mehr": [
@@ -21403,7 +21403,7 @@
    "kern": [
     "**U:** Labium laterale Linea aspera, mittleres Drittel",
     "**A:** Caput fibulae",
-    "**I:** N. fibularis communis",
+    "**I:** N. fibularis communis (L5–S2)",
     "**Funktion:** Knie: Flexion, Außenrotation des gebeugten Knies; wirkt nicht auf die Hüfte (DC, WP)"
    ],
    "mehr": [
@@ -21439,7 +21439,7 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Pes anserinus superficialis, untere Sehne",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S2)",
     "**Funktion:** Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren zusammen mit Semimembranosus)"
    ],
    "mehr": [
@@ -21473,7 +21473,7 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Pes anserinus superficialis, untere Sehne",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S2)",
     "**Funktion:** Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren zusammen mit Semimembranosus)"
    ],
    "mehr": [
@@ -21507,7 +21507,7 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S2)",
     "**Funktion:** Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4)"
    ],
    "mehr": [
@@ -21540,7 +21540,7 @@
    "kern": [
     "**U:** Tuber ischiadicum",
     "**A:** Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S2)",
     "**Funktion:** Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4)"
    ],
    "mehr": [
@@ -21573,7 +21573,7 @@
    "kern": [
     "**U:** Condylus lateralis femoris",
     "**A:** Facies posterior tibiae",
-    "**I:** N. tibialis*",
+    "**I:** N. tibialis (L4–L5)*",
     "**Funktion:** Knie: Flexion des bereits gebeugten Knies; hebt die Schlussrotation auf (Tibia nach innen, bei aufgestelltem Bein Femur nach außen) und zieht den Außenmeniskus nach dorsal (DC, WP)"
    ],
    "mehr": [
@@ -21606,7 +21606,7 @@
    "kern": [
     "**U:** Condylus lateralis femoris",
     "**A:** Facies posterior tibiae",
-    "**I:** N. tibialis*",
+    "**I:** N. tibialis (L4–L5)*",
     "**Funktion:** Knie: Flexion des bereits gebeugten Knies; hebt die Schlussrotation auf (Tibia nach innen, bei aufgestelltem Bein Femur nach außen) und zieht den Außenmeniskus nach dorsal (DC, WP)"
    ],
    "mehr": [
@@ -21639,7 +21639,7 @@
    "kern": [
     "**U:** Tibia (Condylus lateralis, Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L5–S1)",
     "**Funktion:** OSG: Dorsalextension (Abschnitt 4: 1. Dorsalextensor). USG: Supination (hebt den Fußinnenrand), DC nennt zusätzlich Adduktion des Fußes. Stabilisiert beim Gehen das Sprunggelenk, bildet mit dem Fibularis longus den „Steigbügel“, stützt das Quergewölbe (DC, WP)"
    ],
    "mehr": [
@@ -21673,7 +21673,7 @@
    "kern": [
     "**U:** Tibia (Condylus lateralis, Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L5–S1)",
     "**Funktion:** OSG: Dorsalextension (Abschnitt 4: 1. Dorsalextensor). USG: Supination (hebt den Fußinnenrand), DC nennt zusätzlich Adduktion des Fußes. Stabilisiert beim Gehen das Sprunggelenk, bildet mit dem Fibularis longus den „Steigbügel“, stützt das Quergewölbe (DC, WP)"
    ],
    "mehr": [
@@ -21707,7 +21707,7 @@
    "kern": [
     "**U:** Fibula (Facies medialis, mittleres Drittel), Membrana interossea",
     "**A:** Dorsalaponeurose, Basis Endphalanx Großzehe",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L4–S1)",
     "**Funktion:** Großzehe: Extension. OSG: beteiligt an der Dorsalextension (WP). USG: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (DC, WP)"
    ],
    "mehr": [
@@ -21740,7 +21740,7 @@
    "kern": [
     "**U:** Fibula (Facies medialis, mittleres Drittel), Membrana interossea",
     "**A:** Dorsalaponeurose, Basis Endphalanx Großzehe",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L4–S1)",
     "**Funktion:** Großzehe: Extension. OSG: beteiligt an der Dorsalextension (WP). USG: DC Supination, WP je nach Ausgangsstellung Inversion oder Eversion (DC, WP)"
    ],
    "mehr": [
@@ -21773,7 +21773,7 @@
    "kern": [
     "**U:** Condylus lateralis tibiae, Fibula (Caput, Facies medialis), Membrana interossea",
     "**A:** Dorsalaponeurose, Basis Endphalangen II–V",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L5–S1)",
     "**Funktion:** Zehen II–V: Extension. OSG: Dorsalextension. USG: Pronation (Eversion) (DC, WP)"
    ],
    "mehr": [
@@ -21806,7 +21806,7 @@
    "kern": [
     "**U:** Condylus lateralis tibiae, Fibula (Caput, Facies medialis), Membrana interossea",
     "**A:** Dorsalaponeurose, Basis Endphalangen II–V",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L5–S1)",
     "**Funktion:** Zehen II–V: Extension. OSG: Dorsalextension. USG: Pronation (Eversion) (DC, WP)"
    ],
    "mehr": [
@@ -21839,7 +21839,7 @@
    "kern": [
     "**U:** Fibula (distales laterales Drittel), Membrana interossea",
     "**A:** Basis Os metatarsi V",
-    "**I:** N. fibularis profundus*",
+    "**I:** N. fibularis profundus (L5–S1)*",
     "**Funktion:** OSG: Dorsalextension. USG: unterstützt die Pronation (DC, WP)"
    ],
    "mehr": [
@@ -21872,7 +21872,7 @@
    "kern": [
     "**U:** Fibula (distales laterales Drittel), Membrana interossea",
     "**A:** Basis Os metatarsi V",
-    "**I:** N. fibularis profundus*",
+    "**I:** N. fibularis profundus (L5–S1)*",
     "**Funktion:** OSG: Dorsalextension. USG: unterstützt die Pronation (DC, WP)"
    ],
    "mehr": [
@@ -21905,7 +21905,7 @@
    "kern": [
     "**U:** Caput fibulae, Facies lateralis fibulae (proximale 2/3)",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
-    "**I:** N. fibularis superficialis",
+    "**I:** N. fibularis superficialis (L5–S1)",
     "**Funktion:** OSG: Plantarflexion. USG: Pronation (Eversion) (Abschnitt 4: 1. Pronator). Verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
    ],
    "mehr": [
@@ -21938,7 +21938,7 @@
    "kern": [
     "**U:** Caput fibulae, Facies lateralis fibulae (proximale 2/3)",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
-    "**I:** N. fibularis superficialis",
+    "**I:** N. fibularis superficialis (L5–S1)",
     "**Funktion:** OSG: Plantarflexion. USG: Pronation (Eversion) (Abschnitt 4: 1. Pronator). Verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
    ],
    "mehr": [
@@ -21971,7 +21971,7 @@
    "kern": [
     "**U:** Facies lateralis fibulae (distale Hälfte)",
     "**A:** Tuberositas ossis metatarsi V",
-    "**I:** N. fibularis superficialis",
+    "**I:** N. fibularis superficialis (L5–S1)",
     "**Funktion:** USG: Pronation + Abduktion (Eversion), unterstützt die Plantarflexion im OSG (DC); Plantarflexion + Pronation im Sprunggelenk (WP)"
    ],
    "mehr": [
@@ -22004,7 +22004,7 @@
    "kern": [
     "**U:** Facies lateralis fibulae (distale Hälfte)",
     "**A:** Tuberositas ossis metatarsi V",
-    "**I:** N. fibularis superficialis",
+    "**I:** N. fibularis superficialis (L5–S1)",
     "**Funktion:** USG: Pronation + Abduktion (Eversion), unterstützt die Plantarflexion im OSG (DC); Plantarflexion + Pronation im Sprunggelenk (WP)"
    ],
    "mehr": [
@@ -22037,7 +22037,7 @@
    "kern": [
     "**U:** Caput mediale + laterale: Epicondylus medialis + lateralis femoris",
     "**A:** über Achillessehne an Tuber calcanei",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (S1–S2)",
     "**Funktion:** OSG: Plantarflexion (Triceps surae, Hauptfunktion), USG: Supination. Knie: Flexion (DC, WP). WP nennt zusätzlich eine mögliche Beteiligung des medialen Kopfes an der Innenrotation des Unterschenkels"
    ],
    "mehr": [
@@ -22070,7 +22070,7 @@
    "kern": [
     "**U:** Caput mediale + laterale: Epicondylus medialis + lateralis femoris",
     "**A:** über Achillessehne an Tuber calcanei",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (S1–S2)",
     "**Funktion:** OSG: Plantarflexion (Triceps surae, Hauptfunktion), USG: Supination. Knie: Flexion (DC, WP). WP nennt zusätzlich eine mögliche Beteiligung des medialen Kopfes an der Innenrotation des Unterschenkels"
    ],
    "mehr": [
@@ -22103,7 +22103,7 @@
    "kern": [
     "**U:** Tibia (Linea musculi solei, Arcus tendineus), Fibula (Caput, Collum)",
     "**A:** über Achillessehne an Tuber calcanei",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (S1–S2)",
     "**Funktion:** OSG: Plantarflexion, USG: Supination (DC, WP). Hält den Unterschenkel im OSG nach vorn aufrecht, sichert den Stand (DC); mehr Halte- und Stützmotorik als der Gastrocnemius (WP)"
    ],
    "mehr": [
@@ -22136,7 +22136,7 @@
    "kern": [
     "**U:** Tibia (Linea musculi solei, Arcus tendineus), Fibula (Caput, Collum)",
     "**A:** über Achillessehne an Tuber calcanei",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (S1–S2)",
     "**Funktion:** OSG: Plantarflexion, USG: Supination (DC, WP). Hält den Unterschenkel im OSG nach vorn aufrecht, sichert den Stand (DC); mehr Halte- und Stützmotorik als der Gastrocnemius (WP)"
    ],
    "mehr": [
@@ -22169,7 +22169,7 @@
    "kern": [
     "**U:** proximal vom Caput laterale des Gastrocnemius",
     "**A:** Tuber calcanei*",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S1)",
     "**Funktion:** Funktionell kaum von Bedeutung: schwache Plantarflexion + Knieflexion (DC); Knieflexion und Innenrotation des gebeugten Unterschenkels, nach einigen Quellen schwache Plantarflexion + Supination (WP). Wahrscheinlich Propriozeption (DC)"
    ],
    "mehr": [
@@ -22202,7 +22202,7 @@
    "kern": [
     "**U:** proximal vom Caput laterale des Gastrocnemius",
     "**A:** Tuber calcanei*",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S1)",
     "**Funktion:** Funktionell kaum von Bedeutung: schwache Plantarflexion + Knieflexion (DC); Knieflexion und Innenrotation des gebeugten Unterschenkels, nach einigen Quellen schwache Plantarflexion + Supination (WP). Wahrscheinlich Propriozeption (DC)"
    ],
    "mehr": [
@@ -22235,7 +22235,7 @@
    "kern": [
     "**U:** Membrana interossea, Rückseite Tibia + Fibula (proximale Hälfte)",
     "**A:** Tuberositas ossis navicularis, alle 3 Ossa cuneiformia, Basen Ossa metatarsi II–IV",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L4–S1)",
     "**Funktion:** OSG: unterstützt die Plantarflexion. USG: Supination (hebt den Fußinnenrand), DC auch Adduktion. Stabilisiert zusammen mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
    ],
    "mehr": [
@@ -22269,7 +22269,7 @@
    "kern": [
     "**U:** Membrana interossea, Rückseite Tibia + Fibula (proximale Hälfte)",
     "**A:** Tuberositas ossis navicularis, alle 3 Ossa cuneiformia, Basen Ossa metatarsi II–IV",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L4–S1)",
     "**Funktion:** OSG: unterstützt die Plantarflexion. USG: Supination (hebt den Fußinnenrand), DC auch Adduktion. Stabilisiert zusammen mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
    ],
    "mehr": [
@@ -22303,7 +22303,7 @@
    "kern": [
     "**U:** Tibia-Rückseite, mittleres Drittel",
     "**A:** Basen Endphalangen II–V",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (S1–S2)",
     "**Funktion:** Zehen II–V: Flexion. OSG: Plantarflexion. USG: beteiligt an der Supination (DC, WP). Stabilisiert das mediale Längsgewölbe, wichtig in der Abstoßphase (DC)"
    ],
    "mehr": [
@@ -22337,7 +22337,7 @@
    "kern": [
     "**U:** Tibia-Rückseite, mittleres Drittel",
     "**A:** Basen Endphalangen II–V",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (S1–S2)",
     "**Funktion:** Zehen II–V: Flexion. OSG: Plantarflexion. USG: beteiligt an der Supination (DC, WP). Stabilisiert das mediale Längsgewölbe, wichtig in der Abstoßphase (DC)"
    ],
    "mehr": [
@@ -22371,7 +22371,7 @@
    "kern": [
     "**U:** Fibula-Rückseite (distal), Membrana interossea",
     "**A:** Basis Endphalanx Großzehe",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S2)",
     "**Funktion:** Großzehe: Flexion. OSG: Plantarflexion; USG: Supination (DC, WP). Spannt das mediale Längsgewölbe, wichtig für das Abrollen im Standbein (DC, WP)"
    ],
    "mehr": [
@@ -22404,7 +22404,7 @@
    "kern": [
     "**U:** Fibula-Rückseite (distal), Membrana interossea",
     "**A:** Basis Endphalanx Großzehe",
-    "**I:** N. tibialis",
+    "**I:** N. tibialis (L5–S2)",
     "**Funktion:** Großzehe: Flexion. OSG: Plantarflexion; USG: Supination (DC, WP). Spannt das mediale Längsgewölbe, wichtig für das Abrollen im Standbein (DC, WP)"
    ],
    "mehr": [
@@ -22437,7 +22437,7 @@
    "kern": [
     "**U:** Calcaneus dorsolateral, Retinaculum mm. extensorum inferius",
     "**A:** Dorsalaponeurose der Zehen II–IV",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L5–S1)",
     "**Funktion:** Extension (Dorsalextension) der Zehen II–IV (DC, WP)"
    ],
    "mehr": [
@@ -22470,7 +22470,7 @@
    "kern": [
     "**U:** Calcaneus dorsolateral, Retinaculum mm. extensorum inferius",
     "**A:** Dorsalaponeurose der Zehen II–IV",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L5–S1)",
     "**Funktion:** Extension (Dorsalextension) der Zehen II–IV (DC, WP)"
    ],
    "mehr": [
@@ -22503,7 +22503,7 @@
    "kern": [
     "**U:** Calcaneus dorsal",
     "**A:** Grundphalanx bzw. Dorsalaponeurose der Großzehe",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L5–S1)",
     "**Funktion:** Extension (Dorsalextension) der Großzehe (DC)"
    ],
    "mehr": [
@@ -22536,7 +22536,7 @@
    "kern": [
     "**U:** Calcaneus dorsal",
     "**A:** Grundphalanx bzw. Dorsalaponeurose der Großzehe",
-    "**I:** N. fibularis profundus",
+    "**I:** N. fibularis profundus (L5–S1)",
     "**Funktion:** Extension (Dorsalextension) der Großzehe (DC)"
    ],
    "mehr": [
@@ -22569,7 +22569,7 @@
    "kern": [
     "**U:** Tuber calcanei (medial), Plantaraponeurose, Retinaculum mm. flexorum",
     "**A:** Grundphalanx I, medial",
-    "**I:** N. plantaris medialis",
+    "**I:** N. plantaris medialis (S1–S2)",
     "**Funktion:** Abduktion der Großzehe, unterstützt die Flexion im Grundgelenk, verspannt das Längsgewölbe (DC, WP)"
    ],
    "mehr": [
@@ -22602,7 +22602,7 @@
    "kern": [
     "**U:** Tuber calcanei (medial), Plantaraponeurose, Retinaculum mm. flexorum",
     "**A:** Grundphalanx I, medial",
-    "**I:** N. plantaris medialis",
+    "**I:** N. plantaris medialis (S1–S2)",
     "**Funktion:** Abduktion der Großzehe, unterstützt die Flexion im Grundgelenk, verspannt das Längsgewölbe (DC, WP)"
    ],
    "mehr": [
@@ -22635,7 +22635,7 @@
    "kern": [
     "**U:** Ossa cuneiformia, Os cuboideum",
     "**A:** über das mediale und laterale Sesambein an der Grundphalanx I",
-    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis",
+    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis (ganzer Muskel: S1–S2)",
     "**Funktion:** Flexion der Großzehe im Grundgelenk; hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP)"
    ],
    "mehr": [
@@ -22669,7 +22669,7 @@
    "kern": [
     "**U:** Ossa cuneiformia, Os cuboideum",
     "**A:** über das mediale und laterale Sesambein an der Grundphalanx I",
-    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis",
+    "**I:** Caput mediale: N. plantaris medialis, Caput laterale: N. plantaris lateralis (ganzer Muskel: S1–S2)",
     "**Funktion:** Flexion der Großzehe im Grundgelenk; hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP)"
    ],
    "mehr": [
@@ -22703,7 +22703,7 @@
    "kern": [
     "**U:** Caput obliquum: Os cuboideum, Os cuneiforme laterale, Basen MT II–IV. Caput transversum: Kapseln der Grundgelenke III–V, Lig. metatarsale transversum profundum",
     "**A:** laterales Sesambein, Grundphalanx I lateral",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S3)",
     "**Funktion:** Adduktion der Großzehe im Grundgelenk, unterstützt die Querverspannung des Fußgewölbes (DC, WP)"
    ],
    "mehr": [
@@ -22736,7 +22736,7 @@
    "kern": [
     "**U:** Caput obliquum: Os cuboideum, Os cuneiforme laterale, Basen MT II–IV. Caput transversum: Kapseln der Grundgelenke III–V, Lig. metatarsale transversum profundum",
     "**A:** laterales Sesambein, Grundphalanx I lateral",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S3)",
     "**Funktion:** Adduktion der Großzehe im Grundgelenk, unterstützt die Querverspannung des Fußgewölbes (DC, WP)"
    ],
    "mehr": [
@@ -22769,7 +22769,7 @@
    "kern": [
     "**U:** Tuber calcanei, Plantaraponeurose",
     "**A:** Mittelphalangen II–V (Sehnen gespalten, die Sehne des Flexor digitorum longus zieht hindurch)",
-    "**I:** N. plantaris medialis",
+    "**I:** N. plantaris medialis (S1–S2)",
     "**Funktion:** Flexion der Zehen II–V in Grund- und Mittelgelenken, verspannt das Längsgewölbe (DC, WP)"
    ],
    "mehr": [
@@ -22802,7 +22802,7 @@
    "kern": [
     "**U:** Tuber calcanei, Plantaraponeurose",
     "**A:** Mittelphalangen II–V (Sehnen gespalten, die Sehne des Flexor digitorum longus zieht hindurch)",
-    "**I:** N. plantaris medialis",
+    "**I:** N. plantaris medialis (S1–S2)",
     "**Funktion:** Flexion der Zehen II–V in Grund- und Mittelgelenken, verspannt das Längsgewölbe (DC, WP)"
    ],
    "mehr": [
@@ -22835,7 +22835,7 @@
    "kern": [
     "**U:** Calcaneus, plantar",
     "**A:** lateraler Rand der Sehne des Flexor digitorum longus",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S2)",
     "**Funktion:** Flexion der Zehen, verstärkt die Wirkung des Flexor digitorum longus (DC); ändert die Zugrichtung der FDL-Sehne (WP)"
    ],
    "mehr": [
@@ -22869,7 +22869,7 @@
    "kern": [
     "**U:** Calcaneus, plantar",
     "**A:** lateraler Rand der Sehne des Flexor digitorum longus",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S2)",
     "**Funktion:** Flexion der Zehen, verstärkt die Wirkung des Flexor digitorum longus (DC); ändert die Zugrichtung der FDL-Sehne (WP)"
    ],
    "mehr": [
@@ -22903,7 +22903,7 @@
    "kern": [
     "**U:** Sehnen des Flexor digitorum longus",
     "**A:** Grundphalanx bzw. Dorsalaponeurose II–V, medial",
-    "**I:** I–II: N. plantaris medialis, III–IV: N. plantaris lateralis (DC); andere Aufteilung (Kenhub): nur I medialis",
+    "**I:** I–II: N. plantaris medialis, III–IV: N. plantaris lateralis (S1–S2) (DC); andere Aufteilung (Kenhub): nur I medialis",
     "**Funktion:** DC: Flexion + Adduktion der Zehen in den Grundgelenken. WP: Beugung der Zehengrundgelenke. Extension in den Zehengelenken steht nur im bisherigen Eintrag (Kenhub), nicht in DC/WP"
    ],
    "mehr": [
@@ -22937,7 +22937,7 @@
    "kern": [
     "**U:** Sehnen des Flexor digitorum longus",
     "**A:** Grundphalanx bzw. Dorsalaponeurose II–V, medial",
-    "**I:** I–II: N. plantaris medialis, III–IV: N. plantaris lateralis (DC); andere Aufteilung (Kenhub): nur I medialis",
+    "**I:** I–II: N. plantaris medialis, III–IV: N. plantaris lateralis (S1–S2) (DC); andere Aufteilung (Kenhub): nur I medialis",
     "**Funktion:** DC: Flexion + Adduktion der Zehen in den Grundgelenken. WP: Beugung der Zehengrundgelenke. Extension in den Zehengelenken steht nur im bisherigen Eintrag (Kenhub), nicht in DC/WP"
    ],
    "mehr": [
@@ -22971,7 +22971,7 @@
    "kern": [
     "**U:** MT III–V, mediale Seite",
     "**A:** Grundphalanx III–V, medial",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S2)",
     "**Funktion:** Adduktion der Zehen in den Grundgelenken, Flexion der Grundphalanx, Extension der Mittel- und Endphalangen (DC)"
    ],
    "mehr": [
@@ -23004,7 +23004,7 @@
    "kern": [
     "**U:** MT III–V, mediale Seite",
     "**A:** Grundphalanx III–V, medial",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S2)",
     "**Funktion:** Adduktion der Zehen in den Grundgelenken, Flexion der Grundphalanx, Extension der Mittel- und Endphalangen (DC)"
    ],
    "mehr": [
@@ -23037,7 +23037,7 @@
    "kern": [
     "**U:** zweiköpfig von den einander zugewandten Seiten MT I–V",
     "**A:** I: Grundphalanx II medial, II–IV: Grundphalanx II–IV lateral",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S2)",
     "**Funktion:** Abduktion der Zehen in den Grundgelenken, unterstützen Flexion in den Grundgelenken und Extension der Mittel- und Endphalangen (DC)"
    ],
    "mehr": [
@@ -23070,7 +23070,7 @@
    "kern": [
     "**U:** zweiköpfig von den einander zugewandten Seiten MT I–V",
     "**A:** I: Grundphalanx II medial, II–IV: Grundphalanx II–IV lateral",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S2)",
     "**Funktion:** Abduktion der Zehen in den Grundgelenken, unterstützen Flexion in den Grundgelenken und Extension der Mittel- und Endphalangen (DC)"
    ],
    "mehr": [
@@ -23103,7 +23103,7 @@
    "kern": [
     "**U:** Tuber calcanei, Plantaraponeurose",
     "**A:** Grundphalanx V, Tuberositas ossis metatarsi V",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S2)",
     "**Funktion:** Abduktion + Flexion der Kleinzehe, verspannt das Längsgewölbe (DC)"
    ],
    "mehr": [
@@ -23136,7 +23136,7 @@
    "kern": [
     "**U:** Tuber calcanei, Plantaraponeurose",
     "**A:** Grundphalanx V, Tuberositas ossis metatarsi V",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S1–S2)",
     "**Funktion:** Abduktion + Flexion der Kleinzehe, verspannt das Längsgewölbe (DC)"
    ],
    "mehr": [
@@ -23169,7 +23169,7 @@
    "kern": [
     "**U:** Basis MT V, Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** Grundphalanx V",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S2–S3)",
     "**Funktion:** Flexion der Kleinzehe im Grundgelenk (DC); DC nennt zusätzlich Abduktion"
    ],
    "mehr": [
@@ -23202,7 +23202,7 @@
    "kern": [
     "**U:** Basis MT V, Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** Grundphalanx V",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S2–S3)",
     "**Funktion:** Flexion der Kleinzehe im Grundgelenk (DC); DC nennt zusätzlich Abduktion"
    ],
    "mehr": [
@@ -23235,7 +23235,7 @@
    "kern": [
     "**U:** Basis MT V, Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** lateraler Rand MT V",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S2–S3)",
     "**Funktion:** DC: Angaben in der Literatur uneinheitlich. Leichte Rotation/Opposition des Os metatarsale V, stützt die Zuggurtung des Fußgewölbes. Abduktion + Flexion des kleinen Zehs wird auch genannt, schließt sich laut DC aber durch den Ansatz eigentlich aus"
    ],
    "mehr": [
@@ -23268,7 +23268,7 @@
    "kern": [
     "**U:** Basis MT V, Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** lateraler Rand MT V",
-    "**I:** N. plantaris lateralis",
+    "**I:** N. plantaris lateralis (S2–S3)",
     "**Funktion:** DC: Angaben in der Literatur uneinheitlich. Leichte Rotation/Opposition des Os metatarsale V, stützt die Zuggurtung des Fußgewölbes. Abduktion + Flexion des kleinen Zehs wird auch genannt, schließt sich laut DC aber durch den Ansatz eigentlich aus"
    ],
    "mehr": [
@@ -26529,7 +26529,7 @@
    "kern": [
     "**U:** Os trapezium, Tuberculum ossis scaphoidei, Retinaculum flexorum",
     "**A:** über ein Sesambein an der lateralen Seite der Basis der Grundphalanx des Daumens",
-    "**I:** N. medianus",
+    "**I:** N. medianus (C8–Th1)",
     "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition"
    ],
    "mehr": [
@@ -26562,7 +26562,7 @@
    "kern": [
     "**U:** Os trapezium, Tuberculum ossis scaphoidei, Retinaculum flexorum",
     "**A:** über ein Sesambein an der lateralen Seite der Basis der Grundphalanx des Daumens",
-    "**I:** N. medianus",
+    "**I:** N. medianus (C8–Th1)",
     "**Funktion:** Abduktion (Palmarabduktion) des Daumens, unterstützt die Opposition"
    ],
    "mehr": [
@@ -26595,7 +26595,7 @@
    "kern": [
     "**U:** Caput superficiale: Retinaculum flexorum (distaler Rand), Os trapezium. Caput profundum: Os trapezium, Os trapezoideum",
     "**A:** über Sesambeine an der Basis der Grundphalanx des Daumens (superficiale: radial, profundum: ulnar)",
-    "**I:** Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris",
+    "**I:** Caput superficiale: N. medianus (C8, mit Anteilen aus C7 und Th1). Caput profundum: R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition"
    ],
    "mehr": [
@@ -26629,7 +26629,7 @@
    "kern": [
     "**U:** Caput superficiale: Retinaculum flexorum (distaler Rand), Os trapezium. Caput profundum: Os trapezium, Os trapezoideum",
     "**A:** über Sesambeine an der Basis der Grundphalanx des Daumens (superficiale: radial, profundum: ulnar)",
-    "**I:** Caput superficiale: N. medianus. Caput profundum: R. profundus des N. ulnaris",
+    "**I:** Caput superficiale: N. medianus (C8, mit Anteilen aus C7 und Th1). Caput profundum: R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Flexion im Daumengrundgelenk und im Sattelgelenk, Opposition"
    ],
    "mehr": [
@@ -26663,7 +26663,7 @@
    "kern": [
     "**U:** Tuberculum ossis trapezii (Os trapezium), Retinaculum flexorum",
     "**A:** laterale (radiale) Seite des Os metacarpi I",
-    "**I:** N. medianus",
+    "**I:** N. medianus (uneinheitlich angegeben: C6–C8 bzw. C8–Th1)",
     "**Funktion:** Opposition des Daumens"
    ],
    "mehr": [
@@ -26696,7 +26696,7 @@
    "kern": [
     "**U:** Tuberculum ossis trapezii (Os trapezium), Retinaculum flexorum",
     "**A:** laterale (radiale) Seite des Os metacarpi I",
-    "**I:** N. medianus",
+    "**I:** N. medianus (uneinheitlich angegeben: C6–C8 bzw. C8–Th1)",
     "**Funktion:** Opposition des Daumens"
    ],
    "mehr": [
@@ -26729,7 +26729,7 @@
    "kern": [
     "**U:** Caput obliquum: Os capitatum, Basis Os metacarpi II und III, Bänder der Handwurzel. Caput transversum: Corpus Os metacarpi III",
     "**A:** über ein Sesambein an der Basis der Grundphalanx des Daumens",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition"
    ],
    "mehr": [
@@ -26762,7 +26762,7 @@
    "kern": [
     "**U:** Caput obliquum: Os capitatum, Basis Os metacarpi II und III, Bänder der Handwurzel. Caput transversum: Corpus Os metacarpi III",
     "**A:** über ein Sesambein an der Basis der Grundphalanx des Daumens",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Adduktion des Daumens (zum Zeigefinger), Opposition"
    ],
    "mehr": [
@@ -26795,7 +26795,7 @@
    "kern": [
     "**U:** Os pisiforme, Sehne des M. flexor carpi ulnaris, Retinaculum flexorum",
     "**A:** ulnare Seite der Grundphalanx des kleinen Fingers, Dorsalaponeurose",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Abduktion des Kleinfingers"
    ],
    "mehr": [
@@ -26828,7 +26828,7 @@
    "kern": [
     "**U:** Os pisiforme, Sehne des M. flexor carpi ulnaris, Retinaculum flexorum",
     "**A:** ulnare Seite der Grundphalanx des kleinen Fingers, Dorsalaponeurose",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Abduktion des Kleinfingers"
    ],
    "mehr": [
@@ -26861,7 +26861,7 @@
    "kern": [
     "**U:** Hamulus ossis hamati, Retinaculum flexorum",
     "**A:** ulnare Seite der Basis der Grundphalanx des kleinen Fingers",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Flexion des Kleinfingers im Grundgelenk"
    ],
    "mehr": [
@@ -26894,7 +26894,7 @@
    "kern": [
     "**U:** Hamulus ossis hamati, Retinaculum flexorum",
     "**A:** ulnare Seite der Basis der Grundphalanx des kleinen Fingers",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Flexion des Kleinfingers im Grundgelenk"
    ],
    "mehr": [
@@ -26927,7 +26927,7 @@
    "kern": [
     "**U:** Hamulus ossis hamati, Retinaculum flexorum",
     "**A:** ulnare Seite des Os metacarpi V",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)"
    ],
    "mehr": [
@@ -26960,7 +26960,7 @@
    "kern": [
     "**U:** Hamulus ossis hamati, Retinaculum flexorum",
     "**A:** ulnare Seite des Os metacarpi V",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Opposition des Kleinfingers (zieht Os metacarpi V nach palmar)"
    ],
    "mehr": [
@@ -26993,7 +26993,7 @@
    "kern": [
     "**U:** Sehnen des M. flexor digitorum profundus",
     "**A:** Radialseite des jeweiligen Fingers, Dorsalaponeurose der Finger II–V (Höhe Grundgelenk)",
-    "**I:** I–II: N. medianus. III–IV: R. profundus des N. ulnaris",
+    "**I:** I–II: N. medianus (C8–Th1). III–IV: R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
@@ -27027,7 +27027,7 @@
    "kern": [
     "**U:** Sehnen des M. flexor digitorum profundus",
     "**A:** Radialseite des jeweiligen Fingers, Dorsalaponeurose der Finger II–V (Höhe Grundgelenk)",
-    "**I:** I–II: N. medianus. III–IV: R. profundus des N. ulnaris",
+    "**I:** I–II: N. medianus (C8–Th1). III–IV: R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Flexion in den Fingergrundgelenken, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
@@ -27061,7 +27061,7 @@
    "kern": [
     "**U:** I: Os metacarpi II (ulnar). II: Os metacarpi IV (radial). III: Os metacarpi V (radial)",
     "**A:** Grundphalanx und Dorsalaponeurose der Finger II (ulnar), IV (radial), V (radial)",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
@@ -27094,7 +27094,7 @@
    "kern": [
     "**U:** I: Os metacarpi II (ulnar). II: Os metacarpi IV (radial). III: Os metacarpi V (radial)",
     "**A:** Grundphalanx und Dorsalaponeurose der Finger II (ulnar), IV (radial), V (radial)",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Adduktion der Finger (zum Mittelfinger hin), Flexion im Grundgelenk, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
@@ -27127,7 +27127,7 @@
    "kern": [
     "**U:** zweiköpfig von den einander zugewandten Seiten benachbarter Ossa metacarpi",
     "**A:** Grundphalanx und Dorsalaponeurose der Finger II (radial), III (radial und ulnar), IV (ulnar)",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
@@ -27160,7 +27160,7 @@
    "kern": [
     "**U:** zweiköpfig von den einander zugewandten Seiten benachbarter Ossa metacarpi",
     "**A:** Grundphalanx und Dorsalaponeurose der Finger II (radial), III (radial und ulnar), IV (ulnar)",
-    "**I:** R. profundus des N. ulnaris",
+    "**I:** R. profundus des N. ulnaris (C8–Th1)",
     "**Funktion:** Abduktion (Spreizen) der Finger, Flexion im Grundgelenk, Extension in Mittel- und Endgelenken"
    ],
    "mehr": [
