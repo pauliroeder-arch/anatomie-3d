@@ -454,6 +454,20 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte .untertitel { grid-column: 1; margin: 6px 0 0; color: var(--leise); font-size: 15px; }
 .karte-kopf:has(.merken-knopf) { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 4px; }
 .karte-kopf:has(.merken-knopf) h2 { margin-right: 8px; }
+/* Lautsprecher am Ende des Namens: fließt mit dem Text; Tippfläche 44 px, ohne die Zeile höher zu machen */
+.karte-titel { grid-column: 1; min-width: 0; font-size: 0; line-height: 0; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.karte-titel h2 { display: inline; }
+.karte-kopf:has(.merken-knopf) .karte-titel h2 { margin: 0; }
+.aussprache-knopf {
+  position: relative; top: -7px; display: inline-grid; place-items: center; vertical-align: middle; width: 44px; min-height: 44px; height: 44px; margin: -16px -8px -16px 0; padding: 0;
+  border-radius: 50%; color: var(--leise); background: transparent; border-color: transparent; font-size: 16px; line-height: 1;
+}
+.aussprache-knopf[hidden] { display: none; }
+.aussprache-knopf svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.aussprache-knopf[data-spricht] { color: var(--eis); }
+.aussprache-knopf[data-spricht] .welle { animation: sprechwelle 900ms ease-in-out infinite alternate; }
+.aussprache-knopf[data-spricht] .welle:last-child { animation-delay: 220ms; }
+@keyframes sprechwelle { from { opacity: .25; } to { opacity: 1; } }
 .merken-knopf {
   grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 44px; min-height: 44px; height: 44px; padding: 0; display: grid; place-items: center;
   border-radius: 50%; margin: -6px 0 0; color: var(--leise);
@@ -529,8 +543,11 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .mehr { animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); }
 .mehr-zeilen { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 8px; font: 400 16px/1.5 var(--schrift); }
 .karte-fuss { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--haar); display: grid; gap: 6px; justify-items: start; }
-.melden { min-height: 44px; padding: 0 10px; margin-left: -10px; color: var(--leise); background: transparent; border-color: transparent; font-weight: 500; font-size: 14px; }
-.melden:hover { color: var(--text); background: var(--glas-hell); }
+.karte-fuss-reihe { display: flex; flex-wrap: wrap; justify-content: space-between; width: 100%; }
+.karte-link { margin-right: -10px; }
+.melden { margin-left: -10px; }
+.melden, .karte-link { min-height: 44px; padding: 0 10px; color: var(--leise); background: transparent; border-color: transparent; font-weight: 500; font-size: 14px; }
+.melden:hover, .karte-link:hover { color: var(--text); background: var(--glas-hell); }
 .melde-status { margin: 0; font-size: 13px; color: var(--leise); }
 .melde-status:empty { display: none; }
 .melde-form { display: grid; gap: 8px; width: 100%; }
