@@ -108,6 +108,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 
 - 22.12. 13:40: Nachricht der anderen leitenden Sitzung (session_01N3Bf6MLzNhTZbJnhHo3D7F, Branch `claude/sleepy-sagan-jx6fj9`): hat unseren Stand 806327f gemergt, bringt Muskelfasern v3 + Trapezius-Korrektur live (laut ihr vom Nutzer freigegeben). **Regel ab jetzt: vor jedem Release von hier zuerst `claude/sleepy-sagan-jx6fj9` mergen und get_artifact-Version prüfen.** Muskelfasern v2 hier bleibt pausiert (nicht mehr nötig).
 
+- 22.12. 14:38: Andere Sitzung meldet **live: Web `5718611`, Artifact `1797946642-c437`** (aus d2a641d: unser Stand + Fasern v3, Trapezius-Korrektur, neues Layout). Ihr Branch hier gemergt, damit gallant aktuell ist.
+
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
 - Ruling: Bewegungs-Modus erst nach dem Fokus-Merge (beide hängen sich ins Quiz-Menü) — Konflikte in quiz*.js vermeiden — wenn falsch: Bewegungs-Modus kommt ein Fenster später.
