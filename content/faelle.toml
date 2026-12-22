@@ -29,7 +29,7 @@ frage = "Welcher Nerv ist betroffen? Zeige ihn."
 fall = "Ein Mann ist nachts mit dem Oberarm über einer Parkbanklehne eingeschlafen. Seitdem hängt die Hand schlaff herab, das Handgelenk lässt sich nicht mehr anheben und der Faustschluss ist kraftlos."
 loesung = ["n-radialis-r"]
 modus = "eine"
-erklaerung = "Typisches Bild der Fallhand: Der Nerv liegt in der Mitte des Oberarms direkt dem Knochen auf und wird dort gedrückt (mittlere Lähmung, „Parkbanklähmung“). Die Handgelenksstrecker fallen aus, Triceps- und Radiusperiostreflex sind abgeschwächt."
+erklaerung = "Typisches Bild der Fallhand: Der Nerv liegt in der Mitte des Oberarms direkt dem Knochen auf und wird dort gedrückt (mittlere Lähmung, „Parkbanklähmung“). Die Handgelenksstrecker fallen aus; Triceps- und Radiusperiostreflex sind bei der oberen Radialislähmung abgeschwächt."
 quellen = ["zusammenfassung 8a Fallhand", "zusammenfassung 5b N. radialis", "https://flexikon.doccheck.com/de/Fallhand", "https://flexikon.doccheck.com/de/Nervus_radialis"]
 
 [[fall]]
@@ -270,7 +270,7 @@ frage = "Welcher Nerv ist betroffen? Zeige ihn."
 fall = "Nach einer ausgedehnten Verletzung in der Kniekehle kann eine Patientin weder auf den Zehenspitzen stehen noch gehen. Der Fuß steht proniert und dorsalextendiert (Hackenfuß); Fußsohle und kurze Fußmuskeln sind mitbetroffen."
 loesung = ["n-tibialis-r"]
 modus = "eine"
-erklaerung = "Bei Ausfall des ganzen Nerven fallen Triceps surae, tiefe Flexoren, ischiokrurale Muskeln und alle kurzen Fußsohlenmuskeln aus; Zehenstand/Zehengang sind unmöglich, der Fuß steht als Hackenfuß."
+erklaerung = "Bei Schädigung in der Kniekehle fallen Triceps surae, tiefe Flexoren und alle kurzen Fußsohlenmuskeln aus (die Äste zu den ischiokruralen Muskeln gehen schon am Oberschenkel ab); Zehenstand/Zehengang sind unmöglich, der Fuß steht als Hackenfuß."
 quellen = ["zusammenfassung 8a Lähmung N. tibialis", "https://flexikon.doccheck.com/de/Nervus_tibialis"]
 hinweis = "Die Ursache „Verletzung in der Kniekehle“ im Falltext ist aus dem Verlauf (Fossa poplitea, Abschnitt 5) abgeleitet; die Quelle nennt für die Lähmung keine bestimmte Ursache."
 
@@ -358,7 +358,7 @@ frage = "Welches Band reißt zuerst? Zeige es."
 fall = "Ein Mann knickt beim Laufen mit dem Fuß nach außen um (Supination und Adduktion) und hört ein Krachen. Das Sprunggelenk schwillt an, ein Bluterguss entsteht, Auftreten ist kaum möglich; der Talus lässt sich nach vorn verschieben."
 loesung = ["lig-talofibulare-anterius-r"]
 modus = "eine"
-erklaerung = "Die Außenbandruptur ist die häufigste Bandverletzung; zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch Lig. calcaneofibulare und Lig. talofibulare posterius. Zum Ausschluss einer Fraktur wird geröntgt."
+erklaerung = "Die Außenbandruptur ist die häufigste Bandverletzung; zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten. Zum Ausschluss einer Fraktur wird geröntgt."
 quellen = ["zusammenfassung 8b Außenbandruptur OSG", "https://flexikon.doccheck.com/de/Au%C3%9Fenbandruptur"]
 hinweis = "DC nennt die drei Außenbänder im Text beim „unteren“ Sprunggelenk, die Untersuchung aber am „oberen“ Sprunggelenk."
 
@@ -368,7 +368,7 @@ titel = "Verkürztes, nach außen gedrehtes Bein nach Sturz"
 region = "untere Extremität"
 schwierigkeit = 1
 frage = "Welcher Knochenabschnitt ist gebrochen? Zeige ihn."
-fall = "Eine 82-jährige Frau mit Osteoporose stürzt in der Wohnung. Das rechte Bein ist verkürzt und nach außen gedreht, Stauchungsschmerz in der Leiste."
+fall = "Eine 82-jährige Frau mit Osteoporose stürzt in der Wohnung. Das rechte Bein ist verkürzt und nach außen gedreht, Stauchungsschmerz in der Leiste. Im Röntgenbild liegt die Bruchlinie zwischen Hüftkopf und Trochanteren."
 loesung = ["collum-femoris"]
 modus = "eine"
 erklaerung = "Schenkelhalsfraktur: Das Bein steht verkürzt und außenrotiert (Zug der Glutealmuskeln am Trochanter major). Je größer die Dislokation (Garden I–IV, Pauwels I–III), desto höher das Risiko einer Femurkopfnekrose; hohes Thromboserisiko."
@@ -392,11 +392,11 @@ id = "ue-18-leistenschmerz-adduktion"
 titel = "Leistenschmerz nach Richtungswechsel"
 region = "untere Extremität"
 schwierigkeit = 2
-frage = "Welche beiden Muskeln sind verletzungsanfällig? Zeige beide."
+frage = "Welcher Muskel ist am ehesten verletzt? Zeige ihn."
 fall = "Ein Fußballer hat nach schnellen Richtungswechseln Leistenschmerz, der sich verstärkt, wenn er das Bein gegen Widerstand nach innen zieht. Am Schambein besteht ein Ansatzschmerz."
-loesung = ["adductor-longus-r", "adductor-brevis-r"]
-modus = "alle"
-erklaerung = "Adductor longus und Adductor brevis sind bei schnellen Richtungswechseln verletzungsanfällig (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis); der Leistenschmerz nimmt bei Adduktion gegen Widerstand zu."
+loesung = ["adductor-longus-r"]
+modus = "eine"
+erklaerung = "Der Adductor longus ist vor allem bei schnellen Richtungswechseln verletzungsanfällig (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis); der Adductor brevis ist häufig mitbetroffen; der Leistenschmerz nimmt bei Adduktion gegen Widerstand zu."
 quellen = ["zusammenfassung 8c Adductor longus / brevis", "https://flexikon.doccheck.com/de/Musculus_adductor_longus", "https://flexikon.doccheck.com/de/Musculus_adductor_brevis"]
 
 # ---------------------------------------------------------------- Rumpf
@@ -432,13 +432,13 @@ id = "rumpf-03-unterbauch-beugen"
 titel = "Schmerz im Unterbauch beim Beinheben"
 region = "Rumpf"
 schwierigkeit = 2
-frage = "Welche beiden Muskeln werden bei diesem Zeichen gedehnt bzw. gereizt? Zeige beide."
+frage = "Welche beiden Muskeln werden bei diesem Zeichen angespannt? Zeige beide."
 fall = "Ein Jugendlicher hat Bauchschmerzen. Beim Beugen des rechten Oberschenkels (gegen Widerstand) verstärkt sich der Schmerz im rechten Unterbauch; die Ärztin denkt an eine Blinddarmentzündung."
 loesung = ["psoas-major-r", "iliacus-r"]
 modus = "alle"
 erklaerung = "Psoas-Zeichen: Schmerz im rechten Unterbauch beim Beugen des Oberschenkels weist auf eine Appendizitis hin. Der Iliopsoas besteht aus Psoas major und Iliacus; weitere Klinik: Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz), Bursitis."
-quellen = ["zusammenfassung 8c Iliopsoas", "https://flexikon.doccheck.com/de/Musculus_iliopsoas", "https://de.wikipedia.org/wiki/Musculus_iliopsoas"]
-hinweis = "Das Psoas-Zeichen nennt nur WP (nicht DC). Die Zuordnung zur Appendizitis ist eine klinische Hilfsaussage; sie ist nicht Teil der Lösung."
+quellen = ["zusammenfassung 8c Iliopsoas", "https://flexikon.doccheck.com/de/Musculus_iliopsoas", "https://de.wikipedia.org/wiki/Musculus_iliopsoas", "https://flexikon.doccheck.com/de/Psoaszeichen"]
+hinweis = "DC nennt beim Psoas-Zeichen nur den Psoas major, WP den ganzen Iliopsoas. Die Zuordnung zur Appendizitis ist nicht Teil der Lösung."
 
 [[fall]]
 id = "rumpf-04-schulter-haengt"
@@ -446,7 +446,7 @@ titel = "Hängende Schulter mit abstehendem Schulterblatt"
 region = "Rumpf"
 schwierigkeit = 3
 frage = "Welcher Nerv ist betroffen und welche drei Anteile des Muskels fallen aus? Zeige alle."
-fall = "Bei einem Patienten hängt die Schulter, das Schulterblatt steht seitlich verschoben und sein innerer Rand steht vom Brustkorb ab. Bei Armhebung wird das deutlicher; es besteht keine Rucksack-Anamnese."
+fall = "Bei einem Patienten hängt die Schulter, das Schulterblatt steht seitlich verschoben und sein innerer Rand steht vom Brustkorb ab. Bei Armhebung wird das deutlicher, das Hochziehen der Schulter gegen Widerstand ist schwach; es besteht keine Rucksack-Anamnese."
 loesung = ["n-accessorius-r", "trapezius-descendens-r", "trapezius-transversa-r", "trapezius-ascendens-r"]
 modus = "alle"
 erklaerung = "Seltenere Ursache der Scapula alata: Ausfall des Trapezius bei Schaden des N. accessorius (Schulterblatt nach lateral, medialer Rand steht ab). Der Ramus externus (C1–C5/6) versorgt den Muskel; häufiger ist die Scapula alata durch den Serratus anterior (N. thoracicus longus)."

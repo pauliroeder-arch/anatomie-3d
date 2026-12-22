@@ -116,6 +116,9 @@
      "interossei-palmares-r",
      "lumbricales-manus-r",
      "adductor-pollicis-r",
+     "abductor-digiti-minimi-manus-r",
+     "flexor-digiti-minimi-brevis-manus-r",
+     "opponens-digiti-minimi-manus-r",
      "flexor-carpi-ulnaris-r",
      "flexor-digitorum-profundus-r"
     ],
@@ -157,6 +160,9 @@
      "interossei-palmares-l",
      "lumbricales-manus-l",
      "adductor-pollicis-l",
+     "abductor-digiti-minimi-manus-l",
+     "flexor-digiti-minimi-brevis-manus-l",
+     "opponens-digiti-minimi-manus-l",
      "flexor-carpi-ulnaris-l",
      "flexor-digitorum-profundus-l"
     ],
@@ -290,30 +296,18 @@
     }
    ],
    "bild": {
-    "art": "gebiet",
+    "art": "bild",
     "titel": "Supinatortunnel-Syndrom",
-    "zeichen": "",
-    "quelle": "",
-    "hinweis": "Die Quelle nennt die betroffenen Muskeln nicht: gezeigt wird das ganze Versorgungsgebiet des N. radialis.",
+    "zeichen": "Lähmung der langen Finger- und Daumenstrecker, vor allem 3. und 4. Finger, Supinator fakultativ; Extensor carpi radialis und Haut bleiben verschont",
+    "quelle": "Abschnitt 8c, N. radialis (DC Supinatorsyndrom)",
+    "hinweis": "Welche Daumenstrecker genau, nennt DC nicht; gezeigt wird der Extensor pollicis longus.",
     "ausfall": [
-     "brachialis-r",
-     "triceps-brachii-caput-longum-r",
-     "triceps-brachii-caput-laterale-r",
-     "triceps-brachii-caput-mediale-r",
-     "anconeus-r",
-     "brachioradialis-r",
-     "extensor-carpi-radialis-longus-r",
-     "extensor-carpi-radialis-brevis-r",
      "extensor-digitorum-r",
-     "extensor-digiti-minimi-r",
-     "extensor-carpi-ulnaris-r",
-     "supinator-r",
-     "abductor-pollicis-longus-r",
-     "extensor-pollicis-brevis-r",
-     "extensor-pollicis-longus-r",
-     "extensor-indicis-r"
+     "extensor-pollicis-longus-r"
     ],
-    "schwach": []
+    "schwach": [
+     "supinator-r"
+    ]
    }
   },
   {
@@ -341,30 +335,18 @@
     }
    ],
    "bild": {
-    "art": "gebiet",
+    "art": "bild",
     "titel": "Supinatortunnel-Syndrom",
-    "zeichen": "",
-    "quelle": "",
-    "hinweis": "Die Quelle nennt die betroffenen Muskeln nicht: gezeigt wird das ganze Versorgungsgebiet des N. radialis.",
+    "zeichen": "Lähmung der langen Finger- und Daumenstrecker, vor allem 3. und 4. Finger, Supinator fakultativ; Extensor carpi radialis und Haut bleiben verschont",
+    "quelle": "Abschnitt 8c, N. radialis (DC Supinatorsyndrom)",
+    "hinweis": "Welche Daumenstrecker genau, nennt DC nicht; gezeigt wird der Extensor pollicis longus.",
     "ausfall": [
-     "brachialis-l",
-     "triceps-brachii-caput-longum-l",
-     "triceps-brachii-caput-laterale-l",
-     "triceps-brachii-caput-mediale-l",
-     "anconeus-l",
-     "brachioradialis-l",
-     "extensor-carpi-radialis-longus-l",
-     "extensor-carpi-radialis-brevis-l",
      "extensor-digitorum-l",
-     "extensor-digiti-minimi-l",
-     "extensor-carpi-ulnaris-l",
-     "supinator-l",
-     "abductor-pollicis-longus-l",
-     "extensor-pollicis-brevis-l",
-     "extensor-pollicis-longus-l",
-     "extensor-indicis-l"
+     "extensor-pollicis-longus-l"
     ],
-    "schwach": []
+    "schwach": [
+     "supinator-l"
+    ]
    }
   },
   {
@@ -459,7 +441,7 @@
    "genau": false,
    "saetze": [
     {
-     "text": "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis",
+     "text": "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, ulnar begrenzt vom Os pisiforme, radial vom Hamulus ossis hamati, palmar vom Lig. palmare carpi und M. palmaris brevis",
      "quelle": "Abschnitt 5b, N. ulnaris"
     },
     {
@@ -477,7 +459,10 @@
      "interossei-dorsales-manus-r",
      "interossei-palmares-r",
      "lumbricales-manus-r",
-     "adductor-pollicis-r"
+     "adductor-pollicis-r",
+     "abductor-digiti-minimi-manus-r",
+     "flexor-digiti-minimi-brevis-manus-r",
+     "opponens-digiti-minimi-manus-r"
     ],
     "schwach": []
    }
@@ -500,7 +485,7 @@
    "genau": false,
    "saetze": [
     {
-     "text": "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis",
+     "text": "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, ulnar begrenzt vom Os pisiforme, radial vom Hamulus ossis hamati, palmar vom Lig. palmare carpi und M. palmaris brevis",
      "quelle": "Abschnitt 5b, N. ulnaris"
     },
     {
@@ -518,7 +503,10 @@
      "interossei-dorsales-manus-l",
      "interossei-palmares-l",
      "lumbricales-manus-l",
-     "adductor-pollicis-l"
+     "adductor-pollicis-l",
+     "abductor-digiti-minimi-manus-l",
+     "flexor-digiti-minimi-brevis-manus-l",
+     "opponens-digiti-minimi-manus-l"
     ],
     "schwach": []
    }
@@ -552,7 +540,7 @@
     "titel": "Ausfall N. ischiadicus",
     "zeichen": "",
     "quelle": "",
-    "hinweis": "Die Quelle nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet.",
+    "hinweis": "DC nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet.",
     "ausfall": [
      "adductor-magnus-r",
      "biceps-femoris-caput-longum-r",
@@ -619,7 +607,7 @@
     "titel": "Ausfall N. ischiadicus",
     "zeichen": "",
     "quelle": "",
-    "hinweis": "Die Quelle nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet.",
+    "hinweis": "DC nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet.",
     "ausfall": [
      "adductor-magnus-l",
      "biceps-femoris-caput-longum-l",
@@ -1020,7 +1008,7 @@
     "titel": "Ausfall N. suprascapularis",
     "zeichen": "",
     "quelle": "",
-    "hinweis": "Die Quellen nennen kein Lähmungsbild: gezeigt wird das Versorgungsgebiet (Supraspinatus, Infraspinatus).",
+    "hinweis": "Je nach Ort der Schädigung fallen Supraspinatus und/oder Infraspinatus aus (WP).",
     "ausfall": [
      "supraspinatus-r",
      "infraspinatus-r"
@@ -1057,7 +1045,7 @@
     "titel": "Ausfall N. suprascapularis",
     "zeichen": "",
     "quelle": "",
-    "hinweis": "Die Quellen nennen kein Lähmungsbild: gezeigt wird das Versorgungsgebiet (Supraspinatus, Infraspinatus).",
+    "hinweis": "Je nach Ort der Schädigung fallen Supraspinatus und/oder Infraspinatus aus (WP).",
     "ausfall": [
      "supraspinatus-l",
      "infraspinatus-l"

@@ -55,7 +55,7 @@ titel = "Krallenhand"
 zeichen = "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben"
 quelle = "Abschnitt 8a (DC Krallenhand, DC Ulnarisparese)"
 # am Ellenbogen = proximale Lähmung: zusätzlich Flexor carpi ulnaris und Flexor digitorum profundus
-ausfall = ["interossei-dorsales-manus", "interossei-palmares", "lumbricales-manus", "adductor-pollicis", "flexor-carpi-ulnaris", "flexor-digitorum-profundus"]
+ausfall = ["interossei-dorsales-manus", "interossei-palmares", "lumbricales-manus", "adductor-pollicis", "abductor-digiti-minimi-manus", "flexor-digiti-minimi-brevis-manus", "opponens-digiti-minimi-manus", "flexor-carpi-ulnaris", "flexor-digitorum-profundus"]
 schwach = []
 
 [[engstelle]]
@@ -100,11 +100,13 @@ text = "**Untere Radialislähmung** durch Kompression in der **Supinatorloge** (
 quelle = "Abschnitt 5b, N. radialis (Ausfall)"
 
 [engstelle.bild]
-art = "gebiet"
+art = "bild"
 titel = "Supinatortunnel-Syndrom"
-hinweis = "Die Quelle nennt die betroffenen Muskeln nicht: gezeigt wird das ganze Versorgungsgebiet des N. radialis."
-ausfall = ["@gebiet"]
-schwach = []
+zeichen = "Lähmung der langen Finger- und Daumenstrecker, vor allem 3. und 4. Finger, Supinator fakultativ; Extensor carpi radialis und Haut bleiben verschont"
+quelle = "Abschnitt 8c, N. radialis (DC Supinatorsyndrom)"
+hinweis = "Welche Daumenstrecker genau, nennt DC nicht; gezeigt wird der Extensor pollicis longus."
+ausfall = ["extensor-digitorum", "extensor-pollicis-longus"]
+schwach = ["supinator"]
 
 [[engstelle]]
 id = "karpaltunnel"
@@ -140,7 +142,7 @@ ort = ["p:hamulus-ossis-hamati", "k:os-pisiforme"]
 genau = false
 
 [[engstelle.satz]]
-text = "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis"
+text = "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, ulnar begrenzt vom Os pisiforme, radial vom Hamulus ossis hamati, palmar vom Lig. palmare carpi und M. palmaris brevis"
 quelle = "Abschnitt 5b, N. ulnaris"
 
 [[engstelle.satz]]
@@ -153,7 +155,7 @@ titel = "Krallenhand"
 zeichen = "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben"
 quelle = "Abschnitt 8a (DC Krallenhand: Handgelenk, Loge-de-Guyon-Syndrom)"
 hinweis = "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle)."
-ausfall = ["interossei-dorsales-manus", "interossei-palmares", "lumbricales-manus", "adductor-pollicis"]
+ausfall = ["interossei-dorsales-manus", "interossei-palmares", "lumbricales-manus", "adductor-pollicis", "abductor-digiti-minimi-manus", "flexor-digiti-minimi-brevis-manus", "opponens-digiti-minimi-manus"]
 schwach = []
 
 [[engstelle]]
@@ -175,7 +177,7 @@ quelle = "Abschnitt 8c, Piriformis"
 [engstelle.bild]
 art = "gebiet"
 titel = "Ausfall N. ischiadicus"
-hinweis = "Die Quelle nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet."
+hinweis = "DC nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet."
 ausfall = ["@gebiet"]
 schwach = []
 
@@ -295,6 +297,6 @@ quelle = "Abschnitt 5b, N. suprascapularis"
 [engstelle.bild]
 art = "gebiet"
 titel = "Ausfall N. suprascapularis"
-hinweis = "Die Quellen nennen kein Lähmungsbild: gezeigt wird das Versorgungsgebiet (Supraspinatus, Infraspinatus)."
+hinweis = "Je nach Ort der Schädigung fallen Supraspinatus und/oder Infraspinatus aus (WP)."
 ausfall = ["supraspinatus", "infraspinatus"]
 schwach = []

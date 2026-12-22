@@ -98,7 +98,7 @@ system = "Brustraum"
 zanatomy = ["Trachea"]
 karte = [
   { titel = "Lage", text = "Verbindung von Kehlkopf zu den beiden Hauptbronchien, 10–12 cm lang, mit 15–20 (WP: 16–20) hufeisenförmigen Knorpelspangen (DC/WP)." },
-  { titel = "Skeletotopie", text = "beginnt am Unterrand des Ringknorpels; Pars cervicalis endet an der oberen Thoraxöffnung etwa in Höhe des 6. Halswirbelkörpers (DC); **Bifurcatio tracheae: Höhe des 4. Brustwirbelkörpers (DC), WP: 4. bis 5. Brustwirbel**." },
+  { titel = "Skeletotopie", text = "beginnt am Unterrand des Ringknorpels; Pars cervicalis endet an der oberen Thoraxöffnung, die hinten der 1. Brustwirbel begrenzt (DC); **Bifurcatio tracheae: Höhe des 4. Brustwirbelkörpers (DC), WP: 4. bis 5. Brustwirbel**." },
   { titel = "Nachbarn", text = "dorsal der Ösophagus (Sulcus oesophageotrachealis mit N. laryngeus recurrens); ventral im mittleren Drittel des Halsteils die Schilddrüse; dorsolateral A. carotis communis, V. jugularis und N. vagus (DC)." },
   { titel = "Funktion", text = "leitet die Luft; die Knorpelspangen verhindern das Kollabieren (DC/WP); Flimmerepithel befördert Schleim und Staub nach oben (WP)." },
 ]
@@ -247,7 +247,7 @@ suchbegriffe = ["Jejunum", "Ileum", "Leerdarm", "Krummdarm"]
 karte = [
   { titel = "Lage", text = "Schlingen im zentralen Teil der Bauchhöhle; an drei Seiten vom Colon eingerahmt, nach unten reicht ein Teil bis unter die Apertura pelvis superior (DC). Jejunum = Leerdarm, Ileum = Krummdarm (DC/WP); die Grenze zwischen beiden ist nicht scharf (DC/WP). Länge: Dünndarm gesamt 5–6 m (DC); WP: Jejunum und Ileum zusammen 3–5 m, Jejunum bis 2 m, Ileum bis 3 m." },
   { titel = "Skeletotopie", text = "Beginn des Jejunums an der Flexura duodenojejunalis in Höhe des 2. Lendenwirbelkörpers (WP); sonst keine Angabe." },
-  { titel = "Nachbarn", text = "vom Dickdarm rahmenartig umgeben (DC/WP); Duodenum davor (Oberbauch)." },
+  { titel = "Nachbarn", text = "vom Dickdarm rahmenartig umgeben (DC/WP); beginnt an der Flexura duodenojejunalis, am Ende des Duodenums (DC)." },
   { titel = "Peritoneum", text = "Jejunum und Ileum liegen auf ganzer Länge intraperitoneal (WP), mit Mesenterium (Mesojejunum, Radix mesenterii) an der hinteren Bauchwand aufgehängt (DC/WP)." },
   { titel = "Funktion", text = "Verdauung und Resorption der Nahrungsbestandteile und des Wassers; Weitertransport durch Peristaltik (DC)." },
   { titel = "Head-Zone", text = "DC: Dünndarm Th10, paraumbilikal; WP: Jejunum Th8–11, links; Ileum Th9–11, beidseits." },
@@ -268,7 +268,7 @@ karte = [
   { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
 ]
 mehr = [
-  { titel = "Dickdarm gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+  { titel = "Colon gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
 ]
 
 [[organ]]
@@ -286,7 +286,7 @@ karte = [
   { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
 ]
 mehr = [
-  { titel = "Dickdarm gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+  { titel = "Colon gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
 ]
 
 [[organ]]
@@ -305,7 +305,7 @@ karte = [
   { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
 ]
 mehr = [
-  { titel = "Dickdarm gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+  { titel = "Colon gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
 ]
 
 [[organ]]
@@ -317,13 +317,13 @@ zanatomy = ["Sigmoid colon"]
 suchbegriffe = ["Colon", "Dickdarm"]
 karte = [
   { titel = "Lage", text = "beginnt am Übergang vom Colon descendens etwa an der oberen Apertur des kleinen Beckens, verläuft ventral des Os sacrum zur rechten Beckenseite, dann zurück zur Medianlinie und endet kaudal im Rektum; S-Schleife von ca. 40 cm (DC)." },
-  { titel = "Nachbarn", text = "keine weitere Angabe in den Quellen." },
+  { titel = "Nachbarn", text = "Dorsal liegen die Aa. iliacae externae und der linke Anteil des Plexus sacralis; ventral trennen Dünndarmschlingen das Sigmoid von der Harnblase (Mann) bzw. vom Uterus (Frau) (DC)." },
   { titel = "Peritoneum", text = "vollständig intraperitoneal, am Mesocolon sigmoideum an der hinteren Bauchwand angeheftet, sehr beweglich, an den Übergängen zum Rektum und Colon descendens fixiert (DC)." },
   { titel = "Funktion", text = "weiterer Wasserentzug und Retention des Stuhls (DC)." },
   { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
 ]
 mehr = [
-  { titel = "Dickdarm gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+  { titel = "Colon gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
 ]
 
 [[organ]]

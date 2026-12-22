@@ -51,7 +51,7 @@ zanatomy = [
 ]
 karte = [
   { titel = "Verlauf", text = "Zieht durch den **Adduktorenkanal** und verlässt ihn durch die Membrana vastoadductoria, nicht durch den Hiatus adductorius" },
-  { titel = "Haut", text = "Haut an der Innenseite von Knie und Unterschenkel" },
+  { titel = "Haut", text = "Haut an der Innenseite von Knie, Unterschenkel und Fuß (DC)" },
 ]
 mehr = [
   { titel = "", text = "rein sensibel" },
@@ -197,7 +197,7 @@ plexus = "Plexus sacralis"
 eltern = "n-ischiadicus-r"
 zanatomy = ["Common fibular nerve.r", "Sural communicating branch of common fibular nerve.r"]
 karte = [
-  { titel = "Verlauf", text = "lateral an der Bizepssehne entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)" },
+  { titel = "Verlauf", text = "in der Kniekehle medial am Biceps femoris entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)" },
 ]
 mehr = [
   { titel = "", text = "Teilt sich in **N. fibularis superficialis** (Fibularis longus + brevis, Haut des Fußrückens) und **N. fibularis profundus** (Extensoren vorne am Unterschenkel, kurze Fußrückenmuskeln, Haut zwischen 1. und 2. Zehe)." },
@@ -502,7 +502,7 @@ karte = [
   { titel = "Verlauf", text = "aus dem **Fasciculus medialis** (DC, WP)" },
   { titel = "Verlauf", text = "Dort **durchstößt er das Septum intermusculare brachii mediale**, überquert (DC) den „mittleren“ Kopf des Triceps und läuft im **Sulcus nervi ulnaris** zwischen Epicondylus medialis und Olecranon (**hinter dem Epicondylus medialis**, hier als Strang tastbar; Stoß löst Schmerz und stromschlagähnliches Gefühl aus, „Musikantenknochen“)." },
   { titel = "Verlauf", text = "Erreicht den Unterarm zwischen den beiden Köpfen des Flexor carpi ulnaris" },
-  { titel = "Verlauf", text = "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, lateral begrenzt vom Os pisiforme, palmar vom Lig. palmare carpi und M. palmaris brevis" },
+  { titel = "Verlauf", text = "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, ulnar begrenzt vom Os pisiforme, radial vom Hamulus ossis hamati, palmar vom Lig. palmare carpi und M. palmaris brevis" },
   { titel = "Haut", text = "Kleinfingerballen, ulnare Seite des Handrückens, Kleinfinger und ulnare Hälfte des Ringfingers (palmar)" },
   { titel = "Ausfall", text = "**Ulnarislähmung = Krallenhand** durch Lähmung der kurzen Fingermuskeln (DC)" },
   { titel = "Engstellen", text = "**Ulnarisrinnensyndrom** (Sulcus nervi ulnaris, DC, WP) und **Loge-de-Guyon-Syndrom** (DC, WP)." },
