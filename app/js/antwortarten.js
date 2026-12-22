@@ -53,34 +53,32 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
   /** Knoten der Antwortart-Auswahl für das Freitext-Blatt (die anderen Blätter bauen ihn selbst). */
   function artKnoten(wahl) {
     const neu = (tag, klasse, text) => Object.assign(dokument.createElement(tag), { ...(klasse ? { className: klasse } : {}), ...(text !== undefined ? { textContent: text } : {}) });
-    const fuss = neu("div", "antwort-fuss");
-    fuss.append(baueArtWahl(neu, wahl));
-    return fuss;
+    return baueArtWahl(neu, wahl);
   }
 
   /** Eine Frage in der gewählten Antwortart stellen. `opts`:
    *  struktur, fragenDaten, key, runde, nurFrei (Fokus-Zusatzfragen bleiben Freitext),
    *  zeigeStruktur() (Auswahl und Kamera auf die Struktur, wie bisher), beiErgebnis(ergebnis), beiSchliessen().
    *  `ergebnis` = { antworten } (Freitext) | { wertungen, fragenDaten, note } (Zeigen, Chips) | { nurNote } (Karteikarte). */
-  function stelle(opts) {
+  function stelle(opts, { menueOffen = false } = {}) {
     abbrechen();
     const { struktur, fragenDaten, runde, zeigeStruktur, nachBlatt = () => {}, beiErgebnis, beiSchliessen } = opts;
     let blattDa = false; // erst wenn das Blatt steht, ist der freie Bereich für den Fokus-Rahmen fest
     const waehleArt = (neu, { fokus = false } = {}) => {
       art = neu;
       speichereArt(speicher, art);
-      stelle(opts);
+      stelle(opts, { menueOffen: fokus });
       if (fokus) dokument.querySelector(`#karte .art-knopf[data-art="${neu}"]`)?.focus({ preventScroll: true });
     };
     const wirksam = opts.nurFrei ? "frei" : art;
-    const artWahl = { art: wirksam, beiWahl: waehleArt };
+    const artWahl = { art: wirksam, beiWahl: waehleArt, offen: menueOffen };
 
     if (wirksam === "frei") {
       zeigeStruktur();
       ui.quizKarte.zeigeFrage(fragenDaten, {
         beiAufloesen: (antworten) => beiErgebnis({ antworten }),
         beiSchliessen,
-        fuss: opts.nurFrei ? null : artKnoten(artWahl),
+        artWahl: opts.nurFrei ? null : artKnoten(artWahl),
       });
       return nachBlatt();
     }
@@ -104,6 +102,9 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
     }
     else zeigeStrukturEinmal();
     const nameIndex = schritte.findIndex((s) => s.name === "name");
+
+    // Markiert ist, was wirklich erscheint: ohne Zeigen-Schritt (freies Üben, Punkte) sind es Chips, nicht „Zeigen“
+    if (wirksam === "zeigen" && !schritte.some((s) => s.typ === "zeigen")) artWahl.art = "chips";
 
     blatt = null;
     const neuesBlatt = (element) =>
@@ -142,6 +143,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             }
           } else zeigeStrukturEinmal();
         },
+        beiAntwort: () => gezeigt && nachBlatt(), // höheres Blatt: Knochen neu darüber einpassen
         beiFertig: (ergebnisse) => {
           zeigen.abbrechen();
           const richtig = ergebnisse.every((e) => e.richtig);
