@@ -88,7 +88,7 @@ test("Start aus der Knochenkarte: nur Pool, Leiste zeigt den Fokus, Beenden räu
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
   assert.equal(await seite.locator("#quiz-fokus").isVisible(), true);
   assert.match(await stand(seite), /^Tippe eine Struktur an\. · \d+ von \d+ geschafft$/);
-  const alleSichtbar = await seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, netz]) => !netz.visible).length);
+  const alleSichtbar = await seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([id, netz]) => !netz.visible && !window.__atlas.viewer.istHuelle(id)).length); // Kapseln und Sehnenscheiden sind beim Start aus
   assert.equal(alleSichtbar, 0);
   assert.deepEqual(await seite.evaluate(() => window.__atlas.ebenenAn()), { knochen: true, baender: false, nerven: false, muskeln: false, organe: false });
   sauber(geoeffnet);
@@ -142,7 +142,7 @@ test("Fokus-Fragen: „Welcher Muskel entspringt an …?“ und „Mit welchen K
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
   await seite.locator("#quiz-an").check();
   await seite.evaluate(() => window.__atlas.starteFokus("femur-r"));
-  assert.match(await stand(seite), /Frage 1 von 2 · 63 von 65 geschafft/);
+  assert.match(await stand(seite), /Frage 1 von 2 · 66 von 68 geschafft/);
   const gesehen = [];
   for (let i = 0; i < 2; i++) {
     await seite.locator("#karte .quiz-frage").waitFor();
@@ -165,7 +165,7 @@ test("Fokus-Fragen: „Welcher Muskel entspringt an …?“ und „Mit welchen K
   assert.equal(gesehen.length, 2);
   assert.notEqual(gesehen[0], gesehen[1]);
   await seite.locator("#karte h2", { hasText: "Stapel geschafft" }).waitFor();
-  assert.match(await seite.locator("#karte .quiz-stand-gesamt").innerText(), /^Femur: 65 von 65 geschafft$/);
+  assert.match(await seite.locator("#karte .quiz-stand-gesamt").innerText(), /^Femur: 68 von 68 geschafft$/);
   await seite.locator("#karte button", { hasText: "Fokus beenden" }).click();
   await seite.locator("#quiz-start").waitFor({ state: "visible" });
   assert.equal(await seite.evaluate(() => window.__atlas.quiz.fokusId()), null);

@@ -27,12 +27,12 @@ if (navigator.standalone === true || matchMedia("(display-mode: standalone)").ma
   color-scheme: dark;
   --vitrine: #1b232b;
   --vitrine-tief: #0c1116;
-  --glas: rgb(20 28 36 / .4); /* Liquid Glass: durchscheinend; Lesbarkeit sichert brightness() im Filter, siehe „Glas“ */
+  --glas: linear-gradient(118deg, rgb(120 196 240 / .25), rgb(150 170 225 / .13) 50%, rgb(236 186 150 / .17)); /* Liquid Glass: heller Schimmer von Eisblau nach Warm; Lesbarkeit sichert der Filter, siehe „Glas“ */
   --glas-dicht: rgb(24 31 39 / .94);
-  --glas-hell: rgb(236 242 248 / .07);
-  --glas-hell-2: rgb(236 242 248 / .12);
-  --haar: rgb(222 234 245 / .1);
-  --haar-2: rgb(222 234 245 / .18);
+  --glas-hell: rgb(236 242 248 / .1);
+  --glas-hell-2: rgb(236 242 248 / .17);
+  --haar: rgb(222 234 245 / .2);
+  --haar-2: rgb(222 234 245 / .28);
   --text: #eee8dc;
   --leise: #9aa4ad;
   --eis: #8fd0f5;
@@ -62,7 +62,7 @@ if (navigator.standalone === true || matchMedia("(display-mode: standalone)").ma
   --d-farbe: 160ms;
   --lichtkante: inset 0 1px 0 rgb(255 255 255 / .38), inset 1px 0 0 rgb(255 255 255 / .1), inset 0 -1px 0 rgb(255 255 255 / .14), inset 0 0 18px rgb(214 234 250 / .07);
   --glanz: radial-gradient(120% 80px at 18% 0, rgb(255 255 255 / .13), transparent 70%), linear-gradient(180deg, rgb(255 255 255 / .05), transparent 38%);
-  --glas-flaeche: var(--glanz), linear-gradient(var(--glas), var(--glas));
+  --glas-flaeche: var(--glanz), var(--glas);
   --glas-dicht-flaeche: var(--glanz), linear-gradient(var(--glas-dicht), var(--glas-dicht));
   --schatten-glas: var(--lichtkante), var(--schatten);
   --eis-leuchten: 0 0 0 3px rgb(143 208 245 / .35);
@@ -103,15 +103,15 @@ body {
 
 /* ---------- Glas und Bedienelemente ---------- */
 .glas { background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas); }
-/* Liquid Glass, eine Stelle für alle Flächen: wenig Unschärfe (Formen dahinter bleiben ahnbar), kräftige Farbe, und brightness()
-   dunkelt nur das Durchscheinende ab – so bleibt Text auch vor hellem Knochen lesbar (e2e/glas.test.mjs misst das).
+/* Liquid Glass, eine Stelle für alle Flächen: wenig Unschärfe (Formen dahinter bleiben ahnbar), kräftige Farbe, contrast() und
+   brightness() heben die dunkle Bühne an und dämpfen hellen Knochen – so ist das Glas hell und trotzdem bleibt Text vor Knochen lesbar (e2e/glas.test.mjs misst das).
    Die Werte stehen ausgeschrieben: Safari vor 18 nimmt in -webkit-backdrop-filter keine Variablen. */
 .glas, .schild, .suche input, .quiz-schalter, .quizleiste, .dock-glas, .karte, .heute-chip, .heute, .vorschlaege, .hinweis, .quellen, .rueckgaengig {
   --leise: #cbd4db;
-  -webkit-backdrop-filter: blur(8px) saturate(1.6) brightness(.7); backdrop-filter: blur(8px) saturate(1.6) brightness(.7);
+  -webkit-backdrop-filter: blur(9px) saturate(1.9) contrast(.62) brightness(.5); backdrop-filter: blur(9px) saturate(1.9) contrast(.62) brightness(.5);
 }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: var(--glas-dicht); } }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glas: var(--glas-dicht); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); } }
 button {
   min-height: 44px; padding: 0 1.05rem; font: 600 15px/1 var(--ui); color: var(--text); white-space: nowrap; cursor: pointer;
   background: var(--glas-hell); border: 1px solid var(--haar); border-radius: 999px;
@@ -804,7 +804,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .spalte::before {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glas-flaeche);
     border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
-    -webkit-backdrop-filter: blur(8px) saturate(1.6) brightness(.7); backdrop-filter: blur(8px) saturate(1.6) brightness(.7);
+    -webkit-backdrop-filter: blur(9px) saturate(1.9) contrast(.62) brightness(.5); backdrop-filter: blur(9px) saturate(1.9) contrast(.62) brightness(.5);
   }
   body.tastatur .kopf { translate: none; }
   body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); bottom: calc(var(--rand) + var(--kb, 0px)); }

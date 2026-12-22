@@ -1558,7 +1558,7 @@ test("Bänder: beim Start aus, Schalter zeigt sie, Tipp öffnet die Karte", { ti
   assert.equal(await auswahl(seite), "lig-collaterale-fibulare-r");
   const karte = seite.locator("#karte");
   assert.equal(await karte.locator("h2").innerText(), "Lig. collaterale fibulare");
-  assert.match(await karte.locator(".kern").innerText(), /Gruppe:\s*Knie/);
+  assert.match(await karte.locator(".kern").innerText(), /Verlauf:\s*rundlich vom Epicondylus lateralis femoris/);
   assert.deepEqual(konsolenfehler, []);
   assert.deepEqual(fremde, []);
 });
@@ -1569,7 +1569,8 @@ test("Bänder und Muskeln: außen gewinnt der Muskel", { timeout: 90_000 }, asyn
   await ebenenAn(seite, "Bänder", "Muskeln");
   await knochenSchalter(seite).uncheck();
   const p = await blickAuf(seite, "lig-patellae-r", [0, 0, 1]);
-  const erster = () => seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id, p);
+  // Vor dem Band liegt noch die durchscheinende Bursa subcutanea infrapatellaris.
+  const erster = () => seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y).find((t) => !t.id.startsWith("bursa-"))?.id, p);
   assert.equal(await erster(), "rectus-femoris-r");
   await muskelSchalter(seite).uncheck();
   assert.equal(await erster(), "lig-patellae-r");

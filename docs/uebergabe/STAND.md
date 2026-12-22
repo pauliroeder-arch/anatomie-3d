@@ -28,6 +28,8 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - **Muskelfasern Version 3** (`docs/superpowers/specs/2026-12-22-muskelfasern-v3-design.md`), **Trapezius-Teile** richtig zugeordnet.
 - **Fall-Modus, Haut-Ebene, Tast-Übung** (Branch `claude/gallant-sagan-os2tg2`, hier zusammengeführt).
 
+**Helleres Glas (22.12., gebaut, noch nicht live):** Schimmer von Eisblau nach Warm, Werte in `app/index.html` (`--glas` und der Filter), Lesbarkeit misst `e2e/glas.test.mjs`.
+
 **Gelenkhilfen am ganzen Körper (22.12., gebaut, noch nicht live; Entwurf `docs/superpowers/specs/2026-12-22-gelenkhilfen-design.md`):**
 - 172 neue Einträge: Kapseln, Schleimbeutel, Haltebänder, Sehnenscheiden, Becken-, Hand- und Kieferbänder; Texte in Abschnitt 2d und 2e der Zusammenfassung, alle belegt. Beinbänder haben jetzt Verlauf und Funktion.
 - Kapseln und Sehnenscheiden sind durchscheinend und beim Start aus; Schalter „Kapseln und Sehnenscheiden“ im Ebenen-Blatt. Gewählt oder isoliert sind sie immer zu sehen.
