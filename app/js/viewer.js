@@ -1,5 +1,6 @@
 // 3D-Ansicht: Laden mit Fortschritt, Knochenmaterial, Licht, Kamera und Steuerung.
 import { EIGENES_NETZ } from "./isolieren.js";
+import { einpassung } from "./ueberblick.js";
 
 // three.js kommt erst mit der Ansicht (dynamischer Import). So hängen Suche und Karten nicht daran, auch nicht in der
 // Einzeldatei: Dort zöge esbuild statische Importe an den Anfang des Bündels.
@@ -220,6 +221,7 @@ class Viewer {
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
   kontextWartezeit = 8000;
   #flug = null;
+  #passend = 0; // Abstand der eingepassten Figur (passeEin): so weit darf man mindestens heraus
   #grenze = null; // weich nachgeführter größter Abstand: ganzes Skelett gerade im freien Bereich
   #drehpunktOffen = false; // Zoomen/Verschieben ist zu Ende, der Drehpunkt muss noch auf die Bildmitte
   #glimm = false; // die gewählte Struktur leuchtet in Eis-Blau (Lernmodus Fokus)
@@ -547,6 +549,7 @@ class Viewer {
 
   /** Zurück zur Startansicht, mit Kameraflug (ohne Bewegung sofort). Auswahl und Isolierung bleiben. */
   setzeAnsichtZurueck() {
+    this.#passend = 0;
     this.groesse();
     this.#frei = this.#freiBereich();
     this.#wendeFreiAn();
@@ -641,7 +644,7 @@ class Viewer {
     const weg = this.kamera.position.clone().sub(st.target);
     const abstand = weg.length();
     if (abstand < 1e-6 || !this.container.clientHeight) return;
-    const roh = Math.min(GRENZE_MAX, this.#rohEntfernung(st.target, weg.divideScalar(abstand)));
+    const roh = Math.min(GRENZE_MAX, Math.max(this.#passend, this.#rohEntfernung(st.target, weg.divideScalar(abstand))));
     if (this.#grenze === null || Math.abs(this.#grenze - roh) < 1e-4) this.#grenze = roh;
     else this.#grenze += (roh - this.#grenze) * 0.25;
     const grenze = Math.max(this.#grenze, st.minDistance * 1.5);
@@ -1201,6 +1204,7 @@ class Viewer {
 
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
   fliegeZu({ mitte, radius }, { rand = 1.15, richtung: blick = null } = {}) {
+    this.#passend = 0;
     this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
     this.#pruefOben = this.#pruefungOben();
     this.#pruefRahmen = this.#pruefOben === null ? null : [{ mitte, radius }, { rand, richtung: blick }];
@@ -1238,6 +1242,46 @@ class Viewer {
   /** Wie `fliegeZu`, mit Blickrichtung als [x, y, z] (von der Mitte zur Kamera). */
   fliegeZuAus(rahmen, richtung, optionen = {}) {
     this.fliegeZu(rahmen, { ...optionen, richtung: new THREE.Vector3(...richtung) });
+  }
+
+  /** Diese Objekte ganz und so groß wie möglich in den freien Teil der Bühne einpassen (Quiz „Tippe auf …“). `frei` = Ränder in px,
+   *  die Bedienteile verdecken; `spalte` px bleiben rechts zusätzlich frei; ohne `richtung` ([x, y, z]) bleibt der Blick. */
+  passeEin(ids, { frei, spalte = 0, rand = 10, richtung: blick = null }) {
+    this.groesse();
+    this.#frei = { oben: frei.oben, unten: frei.unten };
+    this.#wendeFreiAn();
+    const von = this.kamera.position.clone().sub(this.steuerung.target);
+    const start = { ziel: this.steuerung.target.clone(), entfernung: von.length(), richtung: von.normalize() };
+    const richtung = blick ? new THREE.Vector3(...blick).normalize() : start.richtung.clone();
+    const rechts = new THREE.Vector3().crossVectors(this.kamera.up, richtung).normalize();
+    const achsen = [rechts, new THREE.Vector3().crossVectors(richtung, rechts), richtung];
+    const box = new THREE.Box3();
+    const punkte = [];
+    for (const id of ids) {
+      box.setFromObject(this.objekte.get(id));
+      for (let i = 0; i < 8; i++) {
+        const ecke = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z);
+        punkte.push(achsen.map((a) => ecke.dot(a)));
+      }
+    }
+    if (!punkte.length) return;
+    // Winkel (Tangens) von der Blickachse, die in der Mitte des freien Teils liegt, bis zu seinen Rändern
+    const proPx = (2 * Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2))) / this.container.clientHeight;
+    const halbB = Math.max(60, (this.container.clientWidth - frei.links - frei.rechts) / 2 - rand);
+    const halbH = Math.max(60, (this.container.clientHeight - frei.oben - frei.unten) / 2 - rand);
+    const passend = einpassung(punkte, { links: halbB * proPx, rechts: Math.max(30, halbB - spalte) * proPx, oben: halbH * proPx, unten: halbH * proPx });
+    const ziel = achsen.reduce((summe, a, i) => summe.addScaledVector(a, passend.ziel[i]), new THREE.Vector3());
+    const entfernung = THREE.MathUtils.clamp(passend.entfernung, this.steuerung.minDistance, GRENZE_MAX);
+    this.#passend = Math.max(this.#passend, entfernung * 1.001);
+    this.#grenze = Math.max(this.#grenze ?? 0, this.#passend);
+    this.steuerung.maxDistance = Math.max(this.steuerung.maxDistance, this.#grenze);
+    this.steuerung.enableDamping = false; // Restschwung verwerfen, sonst dreht er gegen den Flug weiter
+    this.steuerung.update();
+    this.steuerung.enableDamping = true;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.#flug = still ? null : { start, ziel, entfernung, richtung, beginn: performance.now() };
+    if (still) this.#setzeKamera(ziel, richtung, entfernung);
+    this.zeichneBald();
   }
 
   /** Knochenpunkt optimal zeigen: die Kamera blickt von außen auf die Oberfläche am Anker (entlang der nach außen

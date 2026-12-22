@@ -45,6 +45,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
   let blatt = null; // das gerade offene Schritt- oder Karteiblatt
 
   function abbrechen() {
+    atlas.quizUeberblick?.(false);
     blatt?.stoppe?.();
     blatt = null;
     zeigen.abbrechen();
@@ -122,7 +123,16 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             mindestens: schritt.mindestens,
             beiFehl: ({ name, hilfe }) => api.fehltipp(name, hilfe),
             beiAuswahl: ({ anzahl }) => api.auswahl(anzahl),
-            beiFertig: (erg) => api.fertig(erg),
+            beiFertig: (erg) => {
+              atlas.quizUeberblick?.(false);
+              api.fertig(erg);
+              if (!erg.hilfe || schritt.modus !== "eine") return;
+              // Das Blatt hat jetzt „Weiter“ statt der Knöpfe: das gezeigte Ziel noch einmal in den freien Teil darüber holen
+              // (die Seite, die auch die Auflösung zeigt)
+              const ids = [...schritt.ziele].flatMap((k) => idsVon(k) ?? []);
+              const id = ids.includes(struktur.id) ? struktur.id : ids[0];
+              if (id) atlas.waehle(id, { fliegen: true, karte: false, schild: true, glimm: true });
+            },
           });
           // Liegt das Ziel aus keiner Richtung frei, steht ein ruhiger Hinweis darunter (nennt das Ziel nicht).
           if (schritt.modus === "eine") {
@@ -134,13 +144,15 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
           }
           return steuer;
         },
-        beiSchritt: (i) => {
+        beiSchritt: (i, ergebnisse) => {
+          atlas.quizUeberblick?.(false);
           if (schritte[i].typ === "zeigen") {
             if (gezeigt) {
               gezeigt = false;
               atlas.waehle(null, { karte: false });
               atlas.quizZeige?.(null);
             }
+            if (blattDa && !ergebnisse[i]) atlas.quizUeberblick?.(true);
           } else zeigeStrukturEinmal();
         },
         beiAntwort: () => gezeigt && nachAntwort(), // höheres Blatt: das Gefragte neu darüber zeigen
@@ -159,6 +171,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
     ui.quizKarte.zeigeEigene((element) => (blatt = neuesBlatt(element)), beiSchliessen);
     blattDa = true;
     if (gezeigt) nachBlatt();
+    if (zeigenErst) atlas.quizUeberblick?.(true); // die Karte steht: jetzt ist der freie Teil der Bühne bekannt
 
     function stelleKarte() {
       zeigeStruktur();

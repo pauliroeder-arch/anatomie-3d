@@ -1,0 +1,234 @@
+// Quiz „Tippe auf …“: ganze Figur zwischen Kopfleiste und Quizkarte, Knöpfe Kopf/Arm/Rumpf/Bein, „Weiß ich nicht“ von
+// Anfang an; „Heute“: die Übungsarten sind ohne Scrollen zu sehen. iPhone SE bis iPad quer.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp } from "./hilfen.mjs";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+const GERAETE = {
+  "iPhone SE hoch": [375, 667],
+  "iPhone 15 hoch": [393, 852],
+  "iPhone 15 quer": [852, 393],
+  "iPad hoch": [820, 1180],
+  "iPad quer": [1180, 820],
+};
+const TEILE = ["Kopf", "Arm", "Rumpf", "Bein"];
+
+async function oeffne(t, geraet) {
+  const [breite, hoehe] = GERAETE[geraet];
+  const g = await oeffneApp(browser, server.url, { breite, hoehe, antwortart: null, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  return g;
+}
+const sauber = ({ konsolenfehler, fremde }) => {
+  assert.deepEqual(konsolenfehler, []);
+  assert.deepEqual(fremde, []);
+};
+/** Runde nur mit diesem Knochen (Knochenpunkte haben keinen Zeigen-Schritt). */
+async function starteRunde(seite, id) {
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate((id) => {
+    const s = window.__atlas.struktur(id);
+    return window.__atlas.quiz.starteRunde({ schluessel: [`${s.typ}:${s.latein}`] });
+  }, id);
+  await seite.locator("#karte h2", { hasText: "Tippe auf" }).waitFor();
+  await seite.waitForTimeout(250); // der Hinweis „Liegt in der Tiefe“ kommt kurz nach der Frage und macht das Blatt höher
+}
+const aktuelle = (seite) => seite.evaluate(() => window.__atlas.quiz.aktuelleId());
+const kamera = (seite) => seite.evaluate(() => window.__atlas.viewer.kameraZustand());
+const gruppe = (seite) => seite.getByRole("group", { name: "Näher heran" });
+const teil = (seite, name) => gruppe(seite).getByRole("button", { name, exact: true });
+/** Knochen (IDs, die `muster` erfüllen), von denen ein Punkt der Oberfläche unter einem Bedienteil oder außerhalb des Bildes liegt. */
+const verdeckte = (seite, muster = ".") =>
+  seite.evaluate((muster) => {
+    const v = window.__atlas.viewer;
+    v.zeichne();
+    const kaesten = ["#karte", ".kopf", "#quizleiste", ".titelzeile", ".dock-leiste", ".koerperwahl", "#ansicht-zurueck"]
+      .flatMap((s) => [...document.querySelectorAll(s)].map((e) => [s, e]))
+      .filter(([, e]) => e.offsetParent !== null || getComputedStyle(e).position === "fixed")
+      .filter(([, e]) => getComputedStyle(e).visibility !== "hidden" && !e.hidden)
+      .map(([s, e]) => [s, e.getBoundingClientRect()])
+      .filter(([, r]) => r.width && r.height);
+    const schlecht = {};
+    for (const [id, netz] of v.objekte) {
+      if (netz.userData.ebene !== "knochen" || !new RegExp(muster).test(id)) continue;
+      const lage = netz.geometry.getAttribute("position");
+      netz.updateWorldMatrix(true, false);
+      const p = v.kamera.position.clone();
+      for (let i = 0; i < lage.count; i += Math.max(1, Math.floor(lage.count / 60))) {
+        const s = v.bildschirmPosition(p.fromBufferAttribute(lage, i).applyMatrix4(netz.matrixWorld).clone());
+        const unter = s.x < 0 || s.y < 0 || s.x > innerWidth || s.y > innerHeight ? "Rand" : kaesten.find(([, r]) => s.x > r.left && s.x < r.right && s.y > r.top && s.y < r.bottom)?.[0];
+        if (unter) schlecht[id] = unter;
+      }
+    }
+    return schlecht;
+  }, muster);
+const groesseVon = (seite, id) =>
+  seite.evaluate((id) => {
+    const v = window.__atlas.viewer;
+    const { mitte, radius } = v.rahmenVonObjekten([id]);
+    return (radius / v.kamera.position.distanceTo(mitte)) * innerHeight;
+  }, id);
+
+for (const geraet of Object.keys(GERAETE)) {
+  test(`„Tippe auf …“: ganze Figur frei, Kopf/Arm/Rumpf/Bein fahren heran und zurück (${geraet})`, { timeout: 150_000 }, async (t) => {
+    const g = await oeffne(t, geraet);
+    const { seite } = g;
+    assert.equal(await gruppe(seite).count(), 0, "ohne Quizfrage keine Knöpfe");
+    await starteRunde(seite, "os-lacrimale-r");
+    assert.deepEqual(await verdeckte(seite), {}, "Knochen verdeckt");
+    // Reihenfolge fest, keine Hervorhebung, groß genug zum Tippen
+    const knoepfe = gruppe(seite).getByRole("button");
+    assert.deepEqual(await knoepfe.allTextContents(), TEILE);
+    assert.deepEqual(await knoepfe.evaluateAll((k) => k.map((b) => b.getAttribute("aria-pressed"))), TEILE.map(() => "false"));
+    for (const m of await knoepfe.evaluateAll((k) => k.map((b) => [b.offsetWidth, b.offsetHeight]))) assert.ok(m[0] >= 44 && m[1] >= 44, `Tippfläche ${m}`);
+    const ganz = await kamera(seite);
+    const klein = await groesseVon(seite, "os-lacrimale-r");
+    await teil(seite, "Kopf").tap();
+    assert.equal(await teil(seite, "Kopf").getAttribute("aria-pressed"), "true");
+    assert.ok((await groesseVon(seite, "os-lacrimale-r")) > klein * 3, "der Kopf wird deutlich größer");
+    assert.deepEqual(await verdeckte(seite, "^os-(frontale|parietale|occipitale|temporale|nasale|lacrimale|zygomaticum)|^maxilla|^mandibula"), {}, "Kopf verdeckt");
+    await teil(seite, "Arm").tap();
+    assert.deepEqual(await knoepfe.evaluateAll((k) => k.map((b) => b.getAttribute("aria-pressed"))), ["false", "true", "false", "false"]);
+    assert.deepEqual(await verdeckte(seite, "^(humerus|radius|ulna|scapula|clavicula)-r$"), {}, "Arm verdeckt");
+    await teil(seite, "Bein").tap();
+    assert.deepEqual(await verdeckte(seite, "^(femur|patella|tibia|fibula|calcaneus|talus)-"), {}, "Bein verdeckt");
+    await teil(seite, "Rumpf").tap();
+    assert.deepEqual(await verdeckte(seite, "^(costa|vertebra|corpus-sterni)"), {}, "Rumpf verdeckt");
+    await teil(seite, "Rumpf").tap(); // nochmal: zurück zur ganzen Figur
+    assert.equal(await teil(seite, "Rumpf").getAttribute("aria-pressed"), "false");
+    const zurueck = await kamera(seite);
+    for (const feld of ["position", "ziel"]) zurueck[feld].forEach((w, i) => assert.ok(Math.abs(w - ganz[feld][i]) < 0.01, `${feld}: ${zurueck[feld]} ≠ ${ganz[feld]}`));
+    // Antwort gegeben: die Knöpfe verschwinden
+    await seite.locator("#karte").getByRole("button", { name: "Weiß ich nicht" }).tap();
+    assert.equal(await gruppe(seite).count(), 0, "nach der Antwort keine Knöpfe");
+    sauber(g);
+  });
+}
+
+test("Knöpfe und Kamera verraten das Ziel nicht: gleiche Ansicht bei jeder Frage", { timeout: 150_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch");
+  const { seite } = g;
+  const stand = async (id) => {
+    await starteRunde(seite, id);
+    const s = { kamera: await kamera(seite), html: await gruppe(seite).evaluate((e) => e.outerHTML) };
+    await seite.evaluate(() => window.__atlas.quiz.beendeRunde());
+    return s;
+  };
+  const [a, b, c] = [await stand("os-lacrimale-r"), await stand("femur-r"), await stand("costa-4-r")];
+  assert.equal(a.html, b.html);
+  assert.equal(a.html, c.html);
+  for (const x of [b, c]) for (const feld of ["position", "ziel"]) x.kamera[feld].forEach((w, i) => assert.ok(Math.abs(w - a.kamera[feld][i]) < 0.02, `${feld}: ${x.kamera[feld]} ≠ ${a.kamera[feld]}`));
+  sauber(g);
+});
+
+test("Fokus-Abfrage: der Bereich bleibt im Bild, keine Körperteil-Knöpfe; andere Antwortarten haben keine", { timeout: 150_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone SE hoch");
+  const { seite } = g;
+  // der Pool mischt auch andere Fragen: neu starten, bis die erste „Tippe auf …“ ist
+  for (let i = 0; i < 12; i++) {
+    await seite.evaluate(() => window.__atlas.starteFokus("os-lunatum-r"));
+    await seite.locator("#karte h2").first().waitFor();
+    if (/^Tippe auf/.test(await seite.locator("#karte h2").first().textContent())) break;
+    await seite.evaluate(() => window.__atlas.quiz.beendeRunde());
+  }
+  assert.match(await seite.locator("#karte h2").first().textContent(), /^Tippe auf/);
+  await seite.waitForTimeout(250);
+  assert.equal(await gruppe(seite).count(), 0);
+  assert.deepEqual(await verdeckte(seite, "^os-lunatum-r$"), {});
+  await seite.evaluate(() => { window.__atlas.quiz.beendeRunde(); window.__atlas.quiz.setzeAntwortart("chips"); });
+  await seite.evaluate(() => { const s = window.__atlas.struktur("femur-r"); return window.__atlas.quiz.starteRunde({ schluessel: [`${s.typ}:${s.latein}`] }); });
+  await seite.locator("#karte .antwort-chip").first().waitFor();
+  assert.equal(await gruppe(seite).count(), 0);
+  sauber(g);
+});
+
+test("Region „Obere Extremität“: nur Teile, die es dort gibt", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch");
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.setzeRegion("obere"));
+  await starteRunde(seite, "humerus-r");
+  assert.deepEqual(await gruppe(seite).getByRole("button").allTextContents(), ["Arm"]);
+  assert.deepEqual(await verdeckte(seite, "^(humerus|radius|ulna|scapula|clavicula)-"), {});
+  sauber(g);
+});
+
+test("Zeigen: „Weiß ich nicht“ von Anfang an, zeigt das Ziel frei über dem Blatt und zählt nicht als gewusst", { timeout: 150_000 }, async (t) => {
+  for (const geraet of ["iPhone SE hoch", "iPhone 15 quer"]) {
+    const g = await oeffne(t, geraet);
+    const { seite } = g;
+    await starteRunde(seite, geraet.includes("SE") ? "calcaneus-r" : "os-lacrimale-r");
+    const id = await aktuelle(seite);
+    const knopf = seite.locator("#karte").getByRole("button", { name: "Weiß ich nicht", exact: true });
+    assert.equal(await knopf.isVisible(), true, "von Anfang an da");
+    const mass = await seite.evaluate(() => [...document.querySelectorAll("#karte .quiz-knoepfe button")].filter((b) => b.offsetParent).map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), r.width, r.height, r.bottom <= document.getElementById("karte").getBoundingClientRect().bottom]; }));
+    assert.equal(new Set(mass.map((m) => m[0])).size, 1, `eine Reihe: ${JSON.stringify(mass)}`);
+    assert.ok(mass.every((m) => m[1] >= 44 && m[2] >= 44 && m[3]), JSON.stringify(mass));
+    await knopf.tap();
+    await seite.locator("#karte .antwort-meldung", { hasText: "Hier liegt es." }).waitFor();
+    assert.deepEqual(await verdeckte(seite, `^${id}$`), {}, `${geraet}: Ziel verdeckt`);
+    await seite.locator("#karte .antwort-weiter").tap();
+    for (let i = 0; i < 6 && !(await seite.locator("#karte .quiz-gesamt").count()); i++) {
+      if (await seite.locator("#karte .antwort-chip:enabled").count()) await seite.locator("#karte .antwort-chip").first().tap();
+      await seite.locator("#karte .antwort-weiter").tap().catch(() => {});
+    }
+    assert.equal(await seite.locator('#karte [data-note="nochmal"]').getAttribute("aria-pressed"), "true", "vorbelegt: Nochmal");
+    sauber(g);
+  }
+});
+
+for (const geraet of Object.keys(GERAETE)) {
+  test(`Heute: vier Übungsarten ohne Scrollen sichtbar, Serie in einer Zeile (${geraet})`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, geraet);
+    const { seite } = g;
+    await seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.faelle?.liste().length && window.__atlas.bewegung?.liste().length);
+    await seite.locator("#heute-chip").tap();
+    await seite.locator("#heute.da").waitFor();
+    const arten = seite.locator("#heute").getByRole("group", { name: "Übungsarten" });
+    const mass = await arten.getByRole("button").evaluateAll((knoepfe) => {
+      const kasten = document.getElementById("heute-inhalt").getBoundingClientRect();
+      return knoepfe.map((k) => {
+        const r = k.getBoundingClientRect();
+        return { text: k.querySelector("strong").textContent, x: Math.round(r.left), y: Math.round(r.top), sichtbar: r.top >= kasten.top && r.bottom <= kasten.bottom + 1, gross: r.width >= 44 && r.height >= 44, schmal: k.scrollWidth > k.clientWidth + 1 };
+      });
+    });
+    assert.deepEqual(mass.map((m) => m.text), ["Mündliche Prüfung", "Tasten", "Fälle", "Bewegungen"]);
+    assert.ok(mass.every((m) => m.sichtbar && m.gross && !m.schmal), JSON.stringify(mass));
+    assert.deepEqual([new Set(mass.map((m) => m.x)).size, new Set(mass.map((m) => m.y)).size], [2, 2], `2×2: ${JSON.stringify(mass)}`);
+    const serie = await seite.locator("#heute .heute-serie").evaluate((e) => {
+      const text = e.querySelector("span > span");
+      return { hoehe: e.getBoundingClientRect().height, zeilen: text.getBoundingClientRect().height / 20, breit: text.scrollWidth - text.parentElement.clientWidth };
+    });
+    assert.ok(serie.hoehe <= 30 && serie.zeilen < 1.5 && serie.breit <= 0, `Serie ${JSON.stringify(serie)}`);
+    // Reihenfolge für Tastatur und Vorlesehilfe: Tagesziel, Übungsarten, dann der Rest
+    const reihe = await seite.locator("#heute-inhalt button").evaluateAll((k) => k.map((b) => b.dataset.fokus));
+    assert.deepEqual(reihe.slice(3, 7), ["pruefung", "tasten", "faelle", "bewegung"], String(reihe.slice(0, 9)));
+    for (const name of [/^Mündliche Prüfung üben/, /^Tasten üben/, /^Fälle üben/, /^Bewegungen üben/]) assert.equal(await arten.getByRole("button", { name }).count(), 1, String(name));
+    sauber(g);
+  });
+}
+
+test("Heute: Kachel „Bewegungen“ startet eine Runde", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone SE hoch");
+  const { seite } = g;
+  await seite.waitForFunction(() => window.__atlas.bewegung?.liste().length);
+  await seite.locator("#heute-chip").tap();
+  await seite.locator('#heute [data-fokus="bewegung"]').tap();
+  await seite.locator("#karte .bw-runde").waitFor();
+  await seite.locator("#karte").getByRole("button", { name: "Weiß ich nicht", exact: true }).waitFor();
+  sauber(g);
+});
