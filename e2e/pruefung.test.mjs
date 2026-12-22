@@ -185,7 +185,8 @@ const lageDerFrage = (seite) =>
     const h = v.container.clientHeight;
     const tan = Math.tan((v.kamera.fov * Math.PI) / 360);
     const px = (radius / v.kamera.position.distanceTo(p.punkt ?? v.steuerung.target) / tan) * (h / 2);
-    return { y: p.y, px, blatt: document.getElementById("pruefung").getBoundingClientRect().top };
+    const b = document.getElementById("pruefung").getBoundingClientRect();
+    return { x: p.x, y: p.y, px, blatt: b.top, blattLinks: b.left, dock: document.querySelector("#ebenen .dock-leiste")?.getBoundingClientRect().right ?? 0, hoehe: innerHeight };
   });
 
 for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 375, 667], ["Handy quer", 852, 393]]) {
@@ -203,7 +204,9 @@ for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 37
       t.diagnostic(`${phase}: Mitte ${l.y.toFixed(0)}, Radius ${l.px.toFixed(0)}, Blatt ab ${l.blatt.toFixed(0)}`);
       // Hochformat: oben liegt die Kopfleiste (40 px); Handy quer: über dem freien Kasten steht nichts
       assert.ok(l.y - l.px >= (hoehe > 500 ? 40 : 0), `${phase}: oben abgeschnitten (${JSON.stringify(l)})`);
-      assert.ok(l.y + l.px <= l.blatt + 4, `${phase}: liegt hinter dem Blatt (${JSON.stringify(l)})`);
+      // Handy quer: Das Blatt steht rechts daneben, das Modell hat die ganze Höhe zwischen Dock und Blatt.
+      if (hoehe <= 500) assert.ok(l.x + l.px <= l.blattLinks + 4 && l.x - l.px >= l.dock - 4 && l.y + l.px <= l.hoehe, `${phase}: verdeckt (${JSON.stringify(l)})`);
+      else assert.ok(l.y + l.px <= l.blatt + 4, `${phase}: liegt hinter dem Blatt (${JSON.stringify(l)})`);
     };
     await pruefe("Frage");
     await seite.locator("#pruefung-antwort").fill("Femur");

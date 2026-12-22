@@ -75,6 +75,7 @@ const STIL = `
 .bw-noten button { min-width: 44px; padding: 0 12px; font-size: 14px; }
 .bw-noten button[aria-checked="true"] { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
 .bw-runde { color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums slashed-zero; margin: 0 0 2px; }
+@media (min-width: 900px) and (min-height: 501px) { .karte[data-bewegung], .karte[data-bewegung="ergebnis"] { max-height: none; border-radius: 0 0 28px 28px; } }
 @media (orientation: landscape) and (max-height: 500px) { .karte[data-bewegung] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); } .bw-gross { font-size: 36px; } }
 @media (prefers-reduced-motion: reduce) { .karte[data-bewegung] { animation: none; } }
 ${WINKEL_STIL}`;

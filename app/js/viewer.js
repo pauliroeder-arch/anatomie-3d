@@ -416,19 +416,28 @@ class Viewer {
     return { links, rechts: parseFloat(css.paddingRight) || 0 };
   }
 
+  /** Breite links und rechts, die Dock, Spalte oder Blatt von der Bühne verdecken (px). */
+  get verdeckteRaender() {
+    return this.#seitenRand();
+  }
+
   /** Das Ebenen-Blatt oder das Fall-Blatt, wenn eines offen ist. */
   #blatt() {
     for (const id of ["ebenen-blatt", "faelle"]) {
       const blatt = document.getElementById(id);
-      if (blatt && !blatt.hidden && blatt.offsetHeight && !blatt.classList.contains("weg")) return blatt;
+      if (!blatt || blatt.hidden || !blatt.offsetHeight || blatt.classList.contains("weg")) continue;
+      // iPad quer: Das Fall-Blatt liegt in der Spalte neben der Bühne und deckt nichts ab.
+      if (blatt.getBoundingClientRect().left < this.container.getBoundingClientRect().right - 1) return blatt;
     }
     return null;
   }
 
-  /** Oberkante des offenen Prüfungsblatts in px unter der Oberkante der Bühne (ohne Einblend-Bewegung), sonst null. */
+  /** Oberkante des offenen Prüfungsblatts in px unter der Oberkante der Bühne (ohne Einblend-Bewegung), sonst null;
+   *  -1, wenn es neben dem Modell steht (Handy quer: Spalte rechts, die Bühne kennt sie über --frei-rechts). */
   #pruefungOben() {
     const p = document.getElementById("pruefung");
     if (!p || p.hidden || !p.offsetHeight) return null;
+    if (p.getBoundingClientRect().left > this.container.getBoundingClientRect().left + this.container.clientWidth * 0.3) return -1; // nicht offsetLeft: am Handy hoch ist das Blatt mit translate mittig gesetzt
     const bezug = p.offsetParent?.getBoundingClientRect().top ?? 0;
     return bezug + p.offsetTop - this.container.getBoundingClientRect().top;
   }
@@ -459,7 +468,7 @@ class Viewer {
       }
     }
     const pruefOben = this.#pruefungOben();
-    if (pruefOben !== null) {
+    if (pruefOben !== null && pruefOben >= 0) {
       unten = Math.max(unten, this.container.clientHeight - pruefOben + 8);
       verdeckt = true;
     }

@@ -108,6 +108,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       const g = bau("div", "faelle-gruppe");
       g.setAttribute("role", "group");
       g.setAttribute("aria-label", name);
+      g.dataset.feld = feld;
       g.append(bau("h3", "", name));
       const reihe = bau("div", "faelle-reihe");
       for (const [wert, text] of eintraege) {
@@ -342,8 +343,8 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     box.id = "faelle-ergebnis";
     const urteil = bau("p", "faelle-urteil", erg.richtig
       ? `✓ Richtig${erg.fehl ? ` – nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}`
-      : erg.hilfe ? "✗ Das war die Lösung" : "✗ Nicht ganz");
-    urteil.dataset.richtig = erg.richtig ? "ja" : "nein";
+      : erg.hilfe ? "Das ist die Lösung" : "✗ Nicht ganz");
+    urteil.dataset.richtig = erg.richtig ? "ja" : erg.hilfe ? "gezeigt" : "nein";
     urteil.setAttribute("role", "status");
     box.append(urteil);
     if (!erg.richtig && erg.fehlend?.length) box.append(bau("p", "faelle-leise", `Es fehlte: ${namenVonKeys(erg.fehlend)}`));

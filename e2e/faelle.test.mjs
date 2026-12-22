@@ -109,7 +109,7 @@ test("Falsch: „Das war: …“, nach drei Fehltipps „Ziel zeigen“, Karte z
   assert.match(await seite.locator("#faelle-meldung").innerText(), /Das war: /);
   await seite.locator("#faelle-ziel").click();
   await seite.locator("#faelle-ergebnis").waitFor();
-  assert.match(await seite.locator("#faelle-ergebnis").innerText(), /✗ Das war die Lösung/);
+  assert.match(await seite.locator("#faelle-ergebnis").innerText(), /Das ist die Lösung/);
   assert.equal((await karte(seite, "oe-01-haengende-hand")).fach, 1);
   sauber(g);
 });

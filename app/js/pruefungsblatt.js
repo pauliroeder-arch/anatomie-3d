@@ -212,9 +212,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     meldung.id = "pruefung-meldung";
     meldung.setAttribute("role", "status");
     const start = knopf("Prüfung starten", "pruef-haupt", () => starte(meldung), { id: "pruefung-start" });
-    teile.push(start, meldung);
+    teile.push(meldung);
     raeumeKopfAuf();
     inhalt.replaceChildren(...teile);
+    const fuss = bau("div", "pruef-fuss pruef-start"); // unter dem Scrollbereich: immer ganz zu sehen
+    fuss.append(start);
+    blatt.append(fuss);
     blatt.dataset.phase = "wahl";
     el("pruefung-titel").textContent = "Mündliche Prüfung";
   }

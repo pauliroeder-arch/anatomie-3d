@@ -3,6 +3,8 @@
 // (pipeline/engstellen.py); alles hier ist DOM-Overlay über der Ansicht, der Viewer liefert nur Bildschirmpositionen.
 import { fettTeile } from "./text.js";
 
+const NAME_ABSTAND = 22; // px: vom Mittelpunkt der Marke bis zum Namen, samt Luft zum Rand
+const NAME_MINDEST = 72; // schmaler wird ein Name nicht, dann ragt er lieber über den Rand
 const PRUEF_MS = 200; // so oft wird geprüft, ob ein Marker hinter einem Knochen liegt (Strahlenprüfung ist teuer)
 const FLUG_RADIUS = 0.1; // m: Kamera rahmt beim Antippen in der Liste so viel um die Engstelle
 const ORT_UNGEFAEHR = "Lage ungefähr (Mitte zwischen Knochenpunkten, die Quelle nennt keinen eigenen).";
@@ -53,7 +55,7 @@ const STIL = `
 @media (prefers-reduced-motion: reduce) { .engstelle-marker::after { animation: none; opacity: .5; transform: scale(1.7); } }
 .engstelle-marker.verdeckt { opacity: .55; }
 .engstelle-name {
-  position: absolute; left: 36px; top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 2px 9px; border-radius: 999px;
+  position: absolute; left: 36px; top: 50%; transform: translateY(-50%); width: max-content; box-sizing: border-box; white-space: normal; text-align: left; padding: 2px 9px; border-radius: 12px;
   font: 600 12px/1.4 var(--ui, system-ui, sans-serif); background: rgb(13 40 56 / .78); border: 1px solid rgb(143 208 245 / .5);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
@@ -103,6 +105,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
   let modus = null; // Lähmungsbild: {e, leiste}
   let verbunden = null; // Viewer, an dem der Bildrückruf hängt
   let geprueft = 0;
+  let rand = { links: 0, rechts: 0 }; // von Dock, Spalte oder Blatt verdeckt
   let zaehler = 0; // verwirft veraltete asynchrone Starts des Lähmungsbilds
 
   const neu = (tag, klasse, text) => {
@@ -187,7 +190,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
       knopf.append(neu("span", "engstelle-name", e.name));
       knopf.addEventListener("click", (klick) => oeffneKarte(e, { tastatur: klick.detail === 0, ausloeser: knopf }));
       ebene.append(knopf);
-      return { e, knopf, punkt: null, frei: true };
+      return { e, knopf, name: knopf.firstChild, breite: 0, punkt: null, frei: true };
     });
     positioniere(true);
   }
@@ -206,6 +209,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     const pruefen = erzwingen || jetzt - geprueft > PRUEF_MS;
     if (pruefen) geprueft = jetzt;
     const rahmen = viewer.container.getBoundingClientRect();
+    if (pruefen) rand = viewer.verdeckteRaender ?? rand;
     for (const m of marker) {
       m.punkt ??= ort(m.e);
       if (!m.punkt) {
@@ -218,7 +222,14 @@ export function erstelleEngstellen({ atlas, dokument }) {
       if (!sichtbar) continue;
       const x = p.x - rahmen.left;
       m.knopf.style.transform = `translate(${x.toFixed(1)}px, ${(p.y - rahmen.top).toFixed(1)}px)`;
-      m.knopf.classList.toggle("links", x > rahmen.width * 0.6);
+      // Der Name steht auf der Seite mit mehr freiem Platz und bricht um, statt am Rand oder unter einem Blatt zu verschwinden.
+      m.breite ||= m.name.offsetWidth;
+      const platzRechts = rahmen.width - rand.rechts - x - NAME_ABSTAND;
+      const platzLinks = x - rand.links - NAME_ABSTAND;
+      const links = platzRechts < m.breite && platzLinks > platzRechts;
+      m.knopf.classList.toggle("links", links);
+      const platz = Math.floor(Math.max(NAME_MINDEST, links ? platzLinks : platzRechts));
+      if (m.platz !== platz) m.name.style.maxWidth = `${(m.platz = platz)}px`;
       if (pruefen) {
         m.frei = viewer.istFrei(m.punkt);
         m.knopf.classList.toggle("verdeckt", !m.frei);
