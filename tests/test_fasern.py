@@ -74,13 +74,77 @@ def test_faecher_laeuft_zum_schmalen_ende():
 
 
 def test_koordinate_bleibt_laengs_der_faser_gleich():
-    """Streifen: Entlang der Fasern (x) bleibt die Koordinate fast gleich, quer dazu (y) wächst sie."""
+    """Streifen: Entlang der Fasern (x) bleibt die Quer-Koordinate q[:, 0] gleich, quer dazu (y) wächst sie."""
     p, d = _streifen()
     _, q = faserfeld(p, d, _normalen(p, d))
-    raster = q.reshape(41, 6, 2)  # [x, y]
-    laengs = np.abs(np.diff(raster[8:33], axis=0)).mean(axis=(0, 1)).sum()
-    quer = np.abs(np.diff(raster[8:33], axis=1)).mean(axis=(0, 1)).sum()
-    assert quer > 5 * laengs
+    raster = q[:, 0].reshape(41, 6)  # [x, y]
+    laengs = np.abs(np.diff(raster[8:33], axis=0)).mean()
+    quer = np.abs(np.diff(raster[8:33], axis=1)).mean()
+    assert quer > 20 * laengs
+    # Die Lage entlang der Faser (q[:, 1]) wächst dagegen längs der Faser
+    entlang = q[:, 1].reshape(41, 6)
+    assert np.abs(np.diff(entlang[8:33], axis=0)).mean() > 20 * np.abs(np.diff(entlang[8:33], axis=1)).mean()
+
+
+def test_koordinate_folgt_dem_faecher():
+    """Fächer: Die Quer-Koordinate ist auf jedem Strahl (Winkel konstant) nahezu konstant und wächst mit dem Winkel."""
+    p, d = _faecher()
+    _, q = faserfeld(p, d, _normalen(p, d))
+    raster = q[:, 0].reshape(31, 31)  # [Radius, Winkel]
+    kern = raster[8:24, 3:28]
+    assert np.abs(np.diff(kern, axis=0)).mean() * 8 < np.abs(np.diff(kern, axis=1)).mean()
+    zeilen = np.diff(kern, axis=1)
+    assert (np.sign(zeilen) == np.sign(zeilen.mean())).mean() > 0.95  # monoton quer
+
+
+def test_koordinate_ist_glatt():
+    """Keine Treppen: Benachbarte Ecken eines glatten Netzes unterscheiden sich in der Quer-Koordinate etwa gleich stark
+    (der Maßstab ist 1 m je m quer zur Faser), nirgends sprunghaft."""
+    p, d = _faecher()
+    _, q = faserfeld(p, d, _normalen(p, d))
+    e = np.unique(np.sort(np.r_[d[:, [0, 1]], d[:, [1, 2]], d[:, [2, 0]]], axis=1), axis=0)
+    steigung = np.abs(q[e[:, 0], 0] - q[e[:, 1], 0]) / np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1)
+    assert steigung.max() < 4.0 * np.median(steigung[steigung > 0.05])
+
+
+def _spindel(ringe: int = 24, segmente: int = 32):
+    """Geschlossenes Spindelnetz (Ellipsoid 0,3 m lang, 0,06 m Durchmesser) entlang x, mit Polen."""
+    punkte = [[-0.15, 0.0, 0.0]]
+    for i in range(1, ringe):
+        t = np.pi * i / ringe
+        for j in range(segmente):
+            w = 2 * np.pi * j / segmente
+            punkte.append([-0.15 * np.cos(t), 0.03 * np.sin(t) * np.cos(w), 0.03 * np.sin(t) * np.sin(w)])
+    punkte.append([0.15, 0.0, 0.0])
+    p = np.array(punkte)
+    d = [[0, 1 + (j + 1) % segmente, 1 + j] for j in range(segmente)]
+    for i in range(ringe - 2):
+        for j in range(segmente):
+            a, b = 1 + i * segmente + j, 1 + i * segmente + (j + 1) % segmente
+            c, e = a + segmente, b + segmente
+            d += [[a, b, e], [a, e, c]]
+    fuss = 1 + (ringe - 2) * segmente
+    d += [[len(p) - 1, fuss + j, fuss + (j + 1) % segmente] for j in range(segmente)]
+    return p, np.array(d)
+
+
+def test_spindel_richtung_und_koordinate_glatt():
+    """Geschlossene Spindel (Umlauf um die Enden, Schnitt nötig): Richtung läuft längs, Nachbarecken knicken nirgends um mehr
+    als 25° ab, die Quer-Koordinate wächst um die Spindel und springt höchstens an einer Naht."""
+    p, d = _spindel()
+    n = _normalen(p, d)
+    r, q = faserfeld(p, d, n)
+    mitte = np.abs(p[:, 0]) < 0.1
+    assert np.abs(r[mitte, 0]).min() > 0.9
+    e = np.unique(np.sort(np.r_[d[:, [0, 1]], d[:, [1, 2]], d[:, [2, 0]]], axis=1), axis=0)
+    winkel = np.degrees(np.arccos(np.clip((r[e[:, 0]] * r[e[:, 1]]).sum(axis=1), -1, 1)))
+    assert winkel.max() < 25.0
+    dq = np.abs(q[e[:, 0], 0] - q[e[:, 1], 0])
+    dist = np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1)
+    im_bauch = (np.abs(p[e[:, 0], 0]) < 0.09) & (np.abs(p[e[:, 1], 0]) < 0.09)
+    steigung = (dq / dist)[im_bauch]
+    assert (steigung < 3.0 * np.median(steigung)).mean() > 0.95  # höchstens die Naht fällt heraus
+    assert np.isfinite(q).all()
 
 
 def test_getrennte_teile_bekommen_getrennte_koordinaten():

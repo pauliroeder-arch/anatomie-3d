@@ -1824,22 +1824,22 @@ mulde = vColor.b;
 diffuseColor.rgb *= mix(0.4, 1.0, smoothstep(0.7, 1.0, ao));
 diffuseColor.rgb *= 1.0 + 0.6 * (grat - 0.12) - 0.7 * mulde;
 diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 0.93, 0.74), clamp(mulde * 1.5, 0.0, 1.0) * 0.45);`;
-// Muskelfasern entlang der gebackenen Faserlinien: q (vFaser, Meter) ist je Faser fast konstant und wächst quer dazu
-// (pipeline/fasern.py), Rauschen darüber ergibt Streifen, die der Zugrichtung folgen, auch fächerförmig. Entlang der Faser bringt
-// ein langsames Weltrauschen leichte Unregelmäßigkeit. Drei Lagen: Bündel (grob), Faszikel, feine Fasern; was kleiner als ein
-// Pixel wird, verblasst.
+// Muskelfasern entlang der gebackenen Faserlinien: q.x (vFaser, Meter) ist die Stromfunktion der Fasern (pipeline/fasern.py):
+// je Faser konstant, quer dazu wachsend; q.y ist die Lage entlang der Faser. Rauschen über q.x, entlang q.y ~25-mal gestreckt,
+// ergibt Streifen, die der Zugrichtung folgen, auch fächerförmig. Drei Lagen: Bündel (grob), Faszikel, feine Fasern. Jede
+// verblasst über die Bildschirm-Ableitung, sobald ihr Abstand unter etwa 3 Pixel fällt (kein Flimmern, kein Moiré, an der
+// Naht der Stromfunktion und wo sich die Fasern zum Ansatz bündeln ebenso).
 const MUSKEL_FASERN = /* glsl */ `
-float muskelFasern(vec2 q, vec3 p, float fein) {
-  vec2 spur2 = fwidth(q);
-  float spur = max(spur2.x, spur2.y);
-  float lang = rauschen3(p * 70.0);
-  float g1 = 1.0 - smoothstep(0.3, 0.9, spur * 90.0);
-  float s = 0.45 * rauschen3(vec3(q * 90.0, lang * 0.07)) * g1;
-  float g2 = 1.0 - smoothstep(0.3, 0.9, spur * 240.0);
-  s += 0.75 * (1.0 - 2.0 * abs(rauschen3(vec3(q * 240.0, lang * 0.1 + 5.0)))) * g2 - 0.35 * g2;
+float muskelFasern(vec2 q, float fein) {
+  float breite = fwidth(q.x);
+  float s = 0.0;
+  float g1 = 1.0 - smoothstep(0.12, 0.3, breite * 170.0);
+  s += 0.5 * rauschen3(vec3(q.x * 170.0, q.y * 6.0, 1.0)) * g1;
+  float g2 = 1.0 - smoothstep(0.12, 0.3, breite * 480.0);
+  s += 0.6 * (1.0 - 2.0 * abs(rauschen3(vec3(q.x * 480.0, q.y * 15.0, 7.0)))) * g2 - 0.25 * g2;
   if (fein > 0.5) {
-    float g3 = 1.0 - smoothstep(0.3, 0.9, spur * 650.0);
-    s += 0.5 * (1.0 - 2.0 * abs(rauschen3(vec3(q * 650.0, lang * 0.14 + 9.0)))) * g3 - 0.25 * g3;
+    float g3 = 1.0 - smoothstep(0.12, 0.3, breite * 1000.0);
+    s += 0.35 * (1.0 - 2.0 * abs(rauschen3(vec3(q.x * 1000.0, q.y * 30.0, 13.0)))) * g3 - 0.15 * g3;
   }
   return clamp(s, -1.0, 1.0);
 }
@@ -1864,7 +1864,7 @@ const RELIEF_STREIF = /* glsl */ `
 const ARTEN = {
   knochen: { struktur: "knochen", bump: 4e-4 },
   glatt: { struktur: "keine" },
-  muskel: { struktur: "faser", bump: 5e-4, fasern: [380, 1100], kontrast: 0.28 },
+  muskel: { struktur: "faser", bump: 3e-4, fasern: [380, 1100], kontrast: 0.2 },
   sehne: { struktur: "faser", umgebung: true, bump: 8e-5, fasern: [500, 1400], kontrast: 0.05, sheen: 0.6, sheenRauheit: 0.35, sheenFarbe: 0xf2eefc },
   // Bänder: straffes kollagenes Gewebe, matt-seidig statt nass (mit Umgebung + Clearcoat wirkten sie überstrahlt)
   band: { struktur: "faser", bump: 6e-5, fasern: [600, 1600], kontrast: 0.06, sheen: 0.35, sheenRauheit: 0.5, sheenFarbe: 0xe8e4da },
@@ -1957,7 +1957,7 @@ float grat = 0.0;
 float mulde = 0.0;
 ${relief ? RELIEF_FARBE : ""}`,
     faser: faserKoord
-      ? `float struktur = muskelFasern(vFaser, vWelt, uMikro) * (1.0 - 0.85 * sehnenanteil);
+      ? `float struktur = muskelFasern(vFaser, uMikro) * (1.0 - 0.85 * sehnenanteil);
 float faserAO = 1.0;
 float faserMulde = 0.0;
 #ifdef USE_COLOR

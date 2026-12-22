@@ -8,10 +8,13 @@ Die Muskelnetze sind geschlossene Flächen. Je zusammenhängendem Teil gilt:
    sind die Fasern: Bei fächerförmigen Muskeln (Glutei, M. pectoralis major, Trapezius, Deltoideus, Latissimus) laufen
    sie vom breiten Ursprung gebündelt zum schmalen Ansatz, bei Spindelmuskeln längs, bei schrägen Muskeln schräg.
 3. `richtung`: Einheitsvektor je Ecke = Gradient von u, in die Tangentialebene projiziert (vom Ursprung zum Ansatz).
-4. `koordinate`: je Ecke zwei Zahlen (Meter): die Lage des Startpunkts ihrer Faser am Ursprungsende (u = 0). Sie wird so
-   berechnet, dass sie entlang der Fasern konstant bleibt (flussabwärts weitergereicht, siehe `_weiterreichen`) und quer
-   dazu wächst. Der Shader würfelt damit Rauschen und bekommt Streifen, die den
-   Fasern folgen, auch wo sie sich fächern. Als TEXCOORD_0 gespeichert.
+4. `koordinate`: je Ecke zwei Zahlen (Meter): (v, u·L). v ist die zu u konjugierte Stromfunktion: Ihre Niveaulinien sind
+   genau die Faserlinien (ihr Gradient ist der um 90° gedrehte Gradient von u), im Maßstab 1 m je m quer zur Faser im Mittel. Sie wird als glattes Feld durch
+   kleinste Quadrate über alle Kanten gelöst (ein Poisson-Problem, kein Weiterreichen entlang von Dreieckskanten: das gab
+   Treppen). Weil das Netz um die Enden herum „im Kreis“ läuft, wird es vorher längs kürzester Pfade zwischen den Enden
+   aufgeschnitten; dort springt v (eine haarfeine Naht, der Shader blendet sie aus). u·L (L: Abstand der Enden) ist die
+   Lage entlang der Faser. Der Shader würfelt damit Rauschen und bekommt Streifen, die den Fasern folgen, auch wo sie sich
+   fächern. Als TEXCOORD_0 gespeichert.
 
 Alles ist deterministisch (keine Zufallszahlen) und läuft nur mit numpy.
 """
@@ -29,11 +32,8 @@ MAX_SCHRITTE = 1500  # Höchstzahl der CG-Schritte je Teil
 ENDEN = {
     "gluteus-maximus": (["linea-glutea-posterior", "@mitte"], ["tuberositas-glutea", "trochanter-major"]),
 }
-STEIL = 0.5  # nur Nachbarn mit mindestens diesem Anteil des größten Gefälles reichen die Koordinate weiter
-MAX_TRANSPORT = 1500  # Höchstzahl der Weiterreichungen je Teil
-FLACH = 0.3  # Wachstum der Koordinate quer (m je m), darunter wird Lagekoordinate beigemischt
-MISCHUNG = 0.7  # größter Anteil der Lagekoordinate
-GLAETTUNG_Q = 30  # leichte Glättungen der Koordinate danach
+NEUGEWICHTUNGEN = 8  # Runden der robusten Neugewichtung der Stromfunktion
+NAHT_MASS = 0.02  # Abweichung einer Kante (in Einheiten von u), ab der sie nur noch schwach zählt (Naht)
 GLAETTUNG_RADIUS = 0.03  # m: Radius, über den das Richtungsfeld geglättet wird (Durchgänge je nach Kantenlänge)
 ANKER_RADIUS = 0.03  # m: Enden um Ankerpunkte reichen so weit
 ASYMMETRIE = 1.5  # Gewicht der Verjüngung (breites gegen schmales Ende) bei der Wahl der Achse
@@ -144,47 +144,127 @@ def _ende_an(punkte: np.ndarray, anker: np.ndarray) -> np.ndarray:
     return maske
 
 
-def _weiterreichen(
-    n: int, a: np.ndarray, b: np.ndarray, laenge: np.ndarray, u: np.ndarray, start: np.ndarray, koordinate: np.ndarray,
-) -> np.ndarray:
-    """Koordinate (n, 2) entlang des Flusses von u weiterreichen: Am Ursprungsende (`start`) gilt die Lage selbst; jede
-    andere Ecke mittelt die Werte ihrer Nachbarn mit niedrigerem u, gewichtet nach Gefälle, und nur von den steilsten
-    (mindestens `STEIL` des größten Gefälles): So bleibt der Wert entlang der Faser erhalten und fließt nicht quer. Ecken
-    ohne Nachbarn flussaufwärts (lokale Minima) nehmen den Schnitt aller Nachbarn. Danach `GLAETTUNG_Q` leichte Glättungen."""
-    tief = np.where(u[a] < u[b], a, b)
-    hoch = np.where(u[a] < u[b], b, a)
-    gefaelle = np.abs(u[a] - u[b]) / np.maximum(laenge, 1e-12)
-    groesstes = np.zeros(n)
-    np.maximum.at(groesstes, hoch, gefaelle)
-    steil = gefaelle >= STEIL * groesstes[hoch]
-    gew = np.where(steil, gefaelle, 0.0)
-    nenner = np.bincount(hoch, weights=gew, minlength=n)
-    grad = np.maximum(np.bincount(a, minlength=n) + np.bincount(b, minlength=n), 1)
-    hat = (nenner > 0) & ~start
-    q = koordinate.copy()
-    for _ in range(MAX_TRANSPORT):
-        neu = q.copy()
-        for c in range(2):
-            oben = np.bincount(hoch, weights=gew * q[tief, c], minlength=n)
-            neu[hat, c] = oben[hat] / nenner[hat]
-            frei = ~hat & ~start
-            schnitt = (np.bincount(a, weights=q[b, c], minlength=n) + np.bincount(b, weights=q[a, c], minlength=n)) / grad
-            neu[frei, c] = schnitt[frei]
-        abweichung = float(np.abs(neu - q).max())
-        q = neu
-        if abweichung < 1e-6:
-            break
-    for _ in range(GLAETTUNG_Q):
-        for c in range(2):
-            schnitt = (np.bincount(a, weights=q[b, c], minlength=n) + np.bincount(b, weights=q[a, c], minlength=n)) / grad
-            q[~start, c] = 0.5 * q[~start, c] + 0.5 * schnitt[~start]
-    # Wo die weitergereichte Koordinate quer kaum wächst (Gefälle < FLACH), reichen Streifen nicht: dort Lagekoordinate beimischen
-    dq = np.linalg.norm(q[a] - q[b], axis=1) / np.maximum(laenge, 1e-12)
-    wachstum = (np.bincount(a, weights=dq, minlength=n) + np.bincount(b, weights=dq, minlength=n)) / grad
-    anteil = np.clip((FLACH - wachstum) / FLACH, 0.0, 1.0) * MISCHUNG
-    for _ in range(4):  # Mischanteil glätten, sonst Sprünge
-        anteil = 0.5 * anteil + 0.5 * (np.bincount(a, weights=anteil[b], minlength=n) + np.bincount(b, weights=anteil[a], minlength=n)) / grad
-    return (1.0 - anteil)[:, None] * q + anteil[:, None] * koordinate
+def _flaechengraph(n: int, dreiecke: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Kantenindex je Dreiecksecke und Flächennachbarn. Rückgabe: (Kante je Zeile (3f), Flächen-Paare fa, fb). Zeile = Ecke · f +
+    Fläche; die Kante der Zeile liegt der Ecke gegenüber. Kantenindex wie in `_kantengewichte` (Schlüssel a · n + b, a < b)."""
+    f = len(dreiecke)
+    ecken = np.concatenate([dreiecke[:, [1, 2]], dreiecke[:, [2, 0]], dreiecke[:, [0, 1]]])
+    s = np.sort(ecken, axis=1)
+    _, rueck = np.unique(s[:, 0].astype(np.int64) * n + s[:, 1], return_inverse=True)
+    reihenfolge = np.argsort(rueck, kind="stable")
+    k = rueck[reihenfolge]
+    gleich = k[1:] == k[:-1]
+    flaeche = reihenfolge % f
+    return rueck, flaeche[:-1][gleich], flaeche[1:][gleich]
+
+
+def _baum(n: int, a: np.ndarray, b: np.ndarray, laenge: np.ndarray, wunsch: np.ndarray, gut: np.ndarray) -> np.ndarray:
+    """Erste Näherung der Stromfunktion: die gewünschten Differenzen entlang der kürzesten Pfade (Dijkstra) von einem Punkt
+    aus aufsummieren. Wo sich die Pfade treffen und das Feld nicht aufgeht (Umlauf um ein Ende, Henkel), passen die
+    Nicht-Baumkanten nicht: Das ist der Schnitt."""
+    import heapq
+
+    nachbar: list[list[tuple[int, float, float]]] = [[] for _ in range(n)]
+    for e in np.flatnonzero(gut).tolist():
+        nachbar[a[e]].append((int(b[e]), float(wunsch[e]), float(laenge[e])))
+        nachbar[b[e]].append((int(a[e]), -float(wunsch[e]), float(laenge[e])))
+    v = np.zeros(n)
+    abstand = np.full(n, np.inf)
+    wurzel = int(np.argmax([len(x) for x in nachbar]))
+    abstand[wurzel] = 0.0
+    halde = [(0.0, wurzel)]
+    while halde:
+        d, x = heapq.heappop(halde)
+        if d > abstand[x]:
+            continue
+        for y, dv, l in nachbar[x]:
+            if d + l < abstand[y]:
+                abstand[y] = d + l
+                v[y] = v[x] + dv
+                heapq.heappush(halde, (d + l, y))
+    return v
+
+
+def _stromfunktion(
+    punkte: np.ndarray, dreiecke: np.ndarray, normalen: np.ndarray, u: np.ndarray, ende: np.ndarray,
+    a: np.ndarray, b: np.ndarray, w: np.ndarray, laenge: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """(v, g): g = geglättetes Gefälle von u je Dreieck (f, 3), in den Enden aus der Umgebung gefüllt.
+
+    Zu u konjugierte Stromfunktion v (Meter) je Punkt: ∇v ∥ n × ∇u (Maßstab siehe unten).
+
+    Kleinste Quadrate über die Kanten außerhalb der Enden (dort ist ∇u = 0) mit leicht geglättetem Gradientenfeld. Weil v um
+    ein Ende herum nicht eindeutig ist, startet die Lösung mit einer Baumsumme (`_baum`) und gewichtet danach Kanten, die nicht
+    zu ihr passen, immer weiter herunter (robuste Neugewichtung): Dort bleibt eine Naht, überall sonst ist v glatt.
+    Punkte ganz innerhalb der Enden bekommen den harmonischen Mittelwert ihrer Umgebung."""
+    n, f = len(punkte), len(dreiecke)
+    g, _ = _gradient(punkte, dreiecke, u)
+    nf = _einheit(np.cross(punkte[dreiecke[:, 1]] - punkte[dreiecke[:, 0]], punkte[dreiecke[:, 2]] - punkte[dreiecke[:, 0]]))
+    rueck, fa, fb = _flaechengraph(n, dreiecke)
+    gueltig = (~ende[dreiecke].all(axis=1)).astype(float)  # Flächen ganz in einem Ende haben kein Gefälle
+    g = g * gueltig[:, None]
+    nenner = np.bincount(fa, weights=gueltig[fb], minlength=f) + np.bincount(fb, weights=gueltig[fa], minlength=f)
+    nenner_alle = np.bincount(fa, minlength=f) + np.bincount(fb, minlength=f)
+    kante = float(np.mean(laenge))
+    for _ in range(int(np.clip(round(3.3 * (GLAETTUNG_RADIUS / max(kante, 1e-6)) ** 2), 10, 300))):
+        mittel = np.stack(
+            [np.bincount(fa, weights=g[fb, c] * gueltig[fb], minlength=f) + np.bincount(fb, weights=g[fa, c] * gueltig[fa], minlength=f) for c in range(3)],
+            axis=1,
+        ) / np.maximum(nenner, 1e-12)[:, None]
+        g = np.where(((nenner > 0) & (gueltig > 0))[:, None], 0.5 * g + 0.5 * mittel, g)
+    g -= nf * np.einsum("ij,ij->i", g, nf)[:, None]
+    gefuellt = g.copy()
+    ganz = gueltig == 0
+    for _ in range(400):  # Enden füllen (nur für die Richtung): die übrigen Flächen bleiben fest
+        mittel = np.stack([np.bincount(fa, weights=gefuellt[fb, c], minlength=f) + np.bincount(fb, weights=gefuellt[fa, c], minlength=f) for c in range(3)], axis=1)
+        gefuellt = np.where((ganz & (nenner_alle > 0))[:, None], mittel / np.maximum(nenner_alle, 1.0)[:, None], gefuellt)
+    drehung = np.cross(nf, g)  # ∇v = n × ∇u
+    ecken = np.concatenate([dreiecke[:, [1, 2]], dreiecke[:, [2, 0]], dreiecke[:, [0, 1]]])
+    lo, hi = np.minimum(ecken[:, 0], ecken[:, 1]), np.maximum(ecken[:, 0], ecken[:, 1])
+    zeile = np.tile(np.arange(f), 3)
+    dv = np.einsum("ij,ij->i", drehung[zeile], punkte[hi] - punkte[lo]) * gueltig[zeile]
+    ne = len(a)
+    anzahl = np.bincount(rueck, weights=gueltig[zeile], minlength=ne)
+    wunsch = np.bincount(rueck, weights=dv, minlength=ne) / np.maximum(anzahl, 1.0)  # gewünschtes v[b] − v[a] je Kante (a < b)
+    gut = (anzahl > 0) & ~(ende[a] & ende[b])
+    grund = np.where(gut, w, 0.0)
+    x = _baum(n, a, b, laenge, wunsch, gut)
+    frei_start = np.bincount(a, weights=grund, minlength=n) + np.bincount(b, weights=grund, minlength=n) > 0
+    for runde in range(NEUGEWICHTUNGEN):
+        gew = grund / (1.0 + ((x[b] - x[a] - wunsch) / NAHT_MASS) ** 2)
+        diag = np.bincount(a, weights=gew, minlength=n) + np.bincount(b, weights=gew, minlength=n)
+        rhs = -np.bincount(a, weights=gew * wunsch, minlength=n) + np.bincount(b, weights=gew * wunsch, minlength=n)
+        frei = frei_start.copy()
+        frei[int(np.argmax(np.where(frei_start, diag, -1.0)))] = False  # ein Punkt fest (v nur bis auf eine Konstante bestimmt)
+        d_inv = np.where(frei & (diag > 0), 1.0 / np.maximum(diag, 1e-30), 0.0)
+
+        def laplace(y: np.ndarray) -> np.ndarray:
+            return diag * y - np.bincount(a, weights=gew * y[b], minlength=n) - np.bincount(b, weights=gew * y[a], minlength=n)
+
+        r = np.where(frei, rhs - laplace(x), 0.0)
+        z = d_inv * r
+        p = z.copy()
+        rz = float(r @ z)
+        stopp = 1e-14 * max(float(rhs @ rhs), 1e-30)
+        for _ in range(4 * MAX_SCHRITTE):
+            if float(r @ r) <= stopp:
+                break
+            ap = np.where(frei, laplace(p), 0.0)
+            alpha = rz / max(float(p @ ap), 1e-30)
+            x += alpha * p
+            r -= alpha * ap
+            z = d_inv * r
+            rz_neu = float(r @ z)
+            p = z + (rz_neu / max(rz, 1e-30)) * p
+            rz = rz_neu
+    if (~frei_start).any() and frei_start.any():  # Punkte ganz innerhalb eines Endes: harmonisch aus der Umgebung füllen
+        x = _harmonisch(n, a, b, w, frei_start, x)
+    # Maßstab: Im Mittel (Median über die Kanten ohne Naht) wächst v um einen Meter je Meter quer zur Faser, damit die Streifen
+    # des Shaders überall etwa gleich fein sind; wo sich die Fasern bündeln, rücken sie enger zusammen.
+    glatt = grund / (1.0 + ((x[b] - x[a] - wunsch) / NAHT_MASS) ** 2) > 0.5 * grund
+    glatt &= grund > 0
+    steigung = np.abs(x[b] - x[a])[glatt] / np.maximum(laenge[glatt], 1e-9)
+    return x / max(float(np.median(steigung)) if len(steigung) else 1.0, 1e-9), gefuellt
 
 
 def _glatt(richtung: np.ndarray, a: np.ndarray, b: np.ndarray, normalen: np.ndarray, rueckfall: np.ndarray, kante: float) -> np.ndarray:
@@ -268,8 +348,12 @@ def _teil(
         return achse_je, koordinate
     a, b, w, laenge = _kantengewichte(punkte, dreiecke)
     u = _harmonisch(n, a, b, w, a_ende | b_ende, np.where(b_ende, 1.0, 0.0))
-    # Gradient je Dreieck, flächengewichtet je Punkt, in die Tangentialebene
-    g, f2 = _gradient(punkte, dreiecke, u)
+    ende = a_ende | b_ende
+    abstand = float(np.linalg.norm(punkte[a_ende].mean(axis=0) - punkte[b_ende].mean(axis=0)))
+    l_ende = max(abstand, 0.5 * spanne, 1e-3)
+    v, g = _stromfunktion(punkte, dreiecke, normalen, u, ende, a, b, w, laenge)
+    # Richtung je Punkt: Gefälle der Dreiecke (nach Fläche gewichtet), in die Tangentialebene, danach leicht geglättet
+    f2 = np.linalg.norm(np.cross(punkte[dreiecke[:, 1]] - punkte[dreiecke[:, 0]], punkte[dreiecke[:, 2]] - punkte[dreiecke[:, 0]]), axis=1)
     summe = np.zeros((n, 3))
     for k in range(3):
         for c in range(3):
@@ -278,8 +362,7 @@ def _teil(
     betrag = np.linalg.norm(summe, axis=1)
     richtung = np.where((betrag > 1e-9 * max(betrag.max(), 1e-30))[:, None], _einheit(summe), achse_je)
     richtung = _glatt(richtung, a, b, normalen, achse_je, float(laenge.mean()))
-    q = _weiterreichen(n, a, b, laenge, u, a_ende, koordinate)
-    return richtung, q
+    return richtung, np.stack([v, u * l_ende], axis=1)
 
 
 def faserfeld(
