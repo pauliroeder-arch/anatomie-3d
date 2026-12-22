@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,600&display=swap">
+<script>
+if (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches) document.documentElement.setAttribute("data-app", "");
+</script>
 <style>
 /* VITRINE  Das Präparat steht in einer beleuchteten Vitrine; alles Bedienbare schwebt als mattes Glas darüber.
    FARBE    Schiefer #1b232b (Bühne), Glas rgb(22 29 36 / .74), Etikett #eee8dc (Text), Grau #9aa4ad, Eis #8fd0f5 (Bedienung,
@@ -78,16 +81,12 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 html { background: var(--vitrine); } /* Sicherheitsnetz: eine Lücke unten zeigt nie einen hellen Streifen */
-/* Home-Bildschirm-App (iOS). Seit 19.12. Statusleiste „black“ (scripts/web.mjs): der Inhalt beginnt UNTER der Statusleiste, safe-area-inset-top
-   ist dann 0 und --zusatz damit 0 – die Lücke unten bei „black-translucent“ entfällt. Früher (black-translucent): Layout-Viewport um deren Höhe
-   (= safe-area-inset-top) zu kurz. Rein CSS: html um --zusatz verlängern (body füllt es); contain macht den body zum Bezug aller
-   fixed-Elemente (Bühne, Dock, Blätter, Karte, Chips), deren bottom damit am echten unteren Rand hängt. Sonst ist --zusatz 0. */
-:root { --zusatz: 0px; }
-@media (display-mode: standalone) {
-  :root { --zusatz: env(safe-area-inset-top, 0px); }
-  html { height: calc(100% + var(--zusatz)); }
-  body { height: 100%; contain: layout; } /* 100 % des verlängerten html */
-}
+/* Home-Bildschirm-App (html[data-app], gesetzt im <head>). iOS 26 gibt ihr eine Fläche, die um die Statusleiste zu kurz ist, solange das
+   Dokument nicht höher ist (WebKit 301108); alles darunter bleibt ein leerer Balken. Darum fordert html die volle Höhe an und ist NICHT
+   gesperrt (ein Dokument mit overflow: hidden zählt nicht). 100lvh als Deckel: Ist die Fläche einmal voll, gibt es nichts zu scrollen.
+   Hintergrund wie der untere Bühnenrand: Bliebe doch ein Rest, wäre er nicht als Balken zu sehen. */
+html[data-app] { height: auto; min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px))); overflow: visible; background: #11171d; }
+html[data-app] body { height: auto; overflow: visible; } /* seine Farbe behält er: js/viewer.js liest sie für die Bühne */
 .anzeige-werte { font: 12px/1.5 ui-monospace, monospace; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; margin: 8px 0 0; }
 .anzeige-werte dt { color: var(--leise); } .anzeige-werte dd { margin: 0; }
 .anzeige-mess { position: fixed; left: 0; top: 0; width: 0; visibility: hidden; pointer-events: none; }
