@@ -476,3 +476,45 @@ for (const [geraet, id, ebene] of [["iPhone SE hoch", "femur-r", null], ["iPhone
     sauber(g);
   });
 }
+
+// ---- Lange Rückmeldung aufgeklappt („Mehr“): „Weiter“ bleibt ohne Scrollen frei, das Gefragte bleibt sichtbar ----
+GERAETE["iPhone SE quer"] = { breite: 667, hoehe: 375 };
+for (const geraet of ["iPhone SE hoch", "iPhone 15 quer", "iPhone SE quer"]) {
+  test(`„Mehr“ in der Rückmeldung: „Weiter“ steht sofort und beim Scrollen frei (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, geraet);
+    const { seite } = g;
+    await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+    await quizAn(seite);
+    await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+    await seite.evaluate((id) => window.__atlas.quiz.tipp(id), MUSKEL);
+    await seite.locator('#karte .quiz-schritt[data-feld="Funktion"]').click();
+    await seite.locator("#karte .antwort-chip").first().click();
+    await seite.locator("#karte .antwort-mehr").click();
+    const messen = () =>
+      seite.evaluate((id) => {
+        const karte = document.getElementById("karte");
+        const k = karte.getBoundingClientRect();
+        const knopf = karte.querySelector(".antwort-weiter");
+        const w = knopf.getBoundingClientRect();
+        const text = karte.querySelector(".antwort-text").getBoundingClientRect();
+        const v = window.__atlas.viewer;
+        const p = v.bildschirmPosition(v.rahmenVonObjekten([id]).mitte);
+        return {
+          weiter: [w.top, w.bottom], karte: [k.top, k.bottom], textRechts: text.right, weiterLinks: w.left, ueberstand: karte.scrollHeight - karte.clientHeight,
+          frei: knopf.contains(document.elementFromPoint((w.left + w.right) / 2, (w.top + w.bottom) / 2)),
+          gefragtesFrei: p.y > 0 && (p.y < k.top || p.x < k.left),
+        };
+      }, MUSKEL);
+    for (const anteil of [0, 0.5, 1]) {
+      await seite.locator("#karte").evaluate((k, a) => (k.scrollTop = (k.scrollHeight - k.clientHeight) * a), anteil);
+      const m = await messen();
+      const ort = `${geraet}, gescrollt ${anteil}: ${JSON.stringify(m)}`;
+      assert.ok(m.ueberstand > 0, `Text zu kurz für den Test. ${ort}`);
+      assert.ok(m.frei && m.weiter[0] >= m.karte[0] && m.weiter[1] <= m.karte[1] + 0.5, `„Weiter“ nicht frei. ${ort}`);
+      assert.ok(m.textRechts <= m.weiterLinks, `„Weiter“ liegt über dem Text. ${ort}`);
+      assert.ok(m.gefragtesFrei, `Gefragtes verdeckt. ${ort}`);
+    }
+    await seite.locator("#karte .antwort-weiter").click();
+    sauber(g);
+  });
+}

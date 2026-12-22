@@ -191,6 +191,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       runde: false,
       zeigeStruktur: () => atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false, ohneGebiet: true }),
       nachBlatt: () => atlas.quizZeige?.(struktur),
+      // Rückmeldung (und „Mehr“) macht das Blatt höher: Knochen neu einpassen, alles andere darüber schieben, wenn es verdeckt ist
+      nachAntwort: () => atlas.quizZeige?.(struktur) || atlas.quizRahme?.(struktur),
       beiErgebnis: (ergebnis) => {
         offenFrei = null;
         if (ergebnis.nurNote) {
@@ -287,9 +289,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const nachBlatt = () => {
       // Knochenfragen: der Knochen isoliert, im freien Bereich über dem Blatt gerahmt (nach dem Blatt steht dieser fest)
       const isoliert = atlas.quizZeige?.(struktur);
-      if (!fokus) return;
+      if (!fokus) return isoliert;
       if (!isoliert) atlas.fokusRahmen?.();
       atlas.fokusRing?.(struktur);
+      return true;
     };
     arten.stelle({
       struktur,
@@ -299,6 +302,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       nurFrei: key.startsWith(FOKUS_PRAEFIX), // die Zusatzfragen des Fokus (Listen) bleiben Freitext
       zeigeStruktur,
       nachBlatt,
+      nachAntwort: () => nachBlatt() || atlas.quizRahme?.(struktur),
       beiErgebnis: (ergebnis) => {
         const weiter = (richtig) => {
           if (richtig) fortschritt.merke(key);

@@ -55,6 +55,8 @@ class Organ:
     region: str = ""  # nur Kopf und Hals: „Kopf“ oder „Hals“; sonst gilt das System als Region
     auch_region: str = ""  # Rumpforgan mit Halsteil (Luftröhre, Speiseröhre): zählt im Regionsfilter zusätzlich zu „Hals“
     zanatomy: list[str] = field(default_factory=list)
+    # Lagekorrektur gegenüber der Modellquelle in mm, App-Achsen [x, y nach oben, z nach vorn]; Beleg beim Eintrag, Hinweis Pflicht
+    verschiebung_mm: list[float] = field(default_factory=list)
     kurve: bool = False  # Z-Anatomy-Objekte sind Kurven → Röhren
     ebene: str = ""  # „nerven“: der Knoten steht im Modell der Nervenebene (Gehirn, Rückenmark, Wurzeln), sonst Organe
     teil: str = ""  # nur Nervenebene: „ZNS“ oder „PNS“ (steht auf der Karte)
@@ -160,6 +162,11 @@ def pruefe_organe(organe: list[Organ], zf: Zusammenfassung, quellen: dict[str, d
             fehler.append(f"{o.id}: ID doppelt")
             continue
         gesehen.add(o.id)
+        if o.verschiebung_mm:
+            if len(o.verschiebung_mm) != 3 or not all(isinstance(v, (int, float)) and abs(v) <= 50 for v in o.verschiebung_mm):
+                fehler.append(f"{o.id}: verschiebung_mm braucht drei Zahlen (x, y, z) bis 50 mm")
+            if not o.zanatomy or not o.hinweis:
+                fehler.append(f"{o.id}: verschiebung_mm braucht ein Z-Anatomy-Objekt und einen Hinweis auf der Karte")
         if o.auch_region and (o.quelle or o.auch_region not in REGIONEN_KOPF_HALS):
             fehler.append(f"{o.id}: auch_region nur bei Rumpforganen und nur {' oder '.join(f'„{x}“' for x in REGIONEN_KOPF_HALS)}")
         if o.quelle:  # außerhalb des Skripts: Namen und Karte stehen in der Quelle, nicht in der Zusammenfassung

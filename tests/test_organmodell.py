@@ -95,3 +95,25 @@ def test_unpaarige_organe_liegen_im_rumpf(teile, organe):
     for kennung in ("cor", "hepar", "pleura"):
         p = knoten[kennung][0]
         assert 0.6 < p[:, 1].mean() < 1.7, kennung
+
+
+def test_schilddruese_liegt_vor_der_zweiten_bis_vierten_knorpelspange(blend, teile):
+    """DocCheck/Wikipedia „Schilddrüse“: Isthmus auf Höhe des 2.–4. Trachealknorpels, ventral der Trachea, Drüse etwa auf C6–C7."""
+    from pipeline.build_organe import _netz
+
+    knoten, bericht = teile
+    p = knoten["glandula-thyroidea"][0] * 1000
+    ring_unten = _netz(blend, "Cricoid cartilage")[0][:, 1].min() * 1000  # Unterrand des Ringknorpels: hier beginnt die Trachea
+    # Isthmus: seitlich neben der Mittellinie (in der Mitte sitzt der Lobus pyramidalis auf)
+    isthmus = p[(np.abs(p[:, 0]) > 4.5) & (np.abs(p[:, 0]) < 7.5)]
+    # Spangen im Modell: erste ab dem Ringknorpel, die Rillen liegen 6,5 / 12,7 / 18,2 / 23,7 mm darunter → 2.–4. Spange 6,5 bis 23,7 mm
+    tiefe = ring_unten - isthmus[:, 1]
+    assert 6.5 <= tiefe.min() and tiefe.max() <= 23.7
+    trachea = knoten["trachea"][0] * 1000
+    vorn = trachea[(np.abs(trachea[:, 0]) < 7.5) & (np.abs(trachea[:, 1] - isthmus[:, 1].mean()) < 6)]
+    assert isthmus[:, 2].min() > vorn[:, 2].max() - 4 and isthmus[:, 2].mean() > vorn[:, 2].max()  # davor
+    abstand = np.sqrt(((isthmus[:, None] - vorn[None]) ** 2).sum(2).min(1)).min()
+    assert abstand < 3, "Isthmus schwebt vor der Trachea"
+    oben, unten = _netz(blend, "Vertebra C6")[0][:, 1].max() * 1000, _netz(blend, "Vertebra C7")[0][:, 1].min() * 1000
+    assert ((p[:, 1] < oben) & (p[:, 1] > unten)).mean() > 0.9
+    assert bericht["glandula-thyroidea"]["verschiebung_mm"] == [0, -19, -3]

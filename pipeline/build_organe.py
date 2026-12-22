@@ -8,6 +8,7 @@ ihre Lappen). Netze entstehen wie in Blender aus dem Modifier-Stapel (`modifier.
 bereinigt (entartete und doppelte Flächen), nicht geschlossen: die Pleura ist eine dünne Hülle.
 Organe mit `kurve = true` (Oesophagus, Jejunum, Ureter) sind in Z-Anatomy Kurven und werden wie die Nerven zu
 Röhren (`build_nerven.nervengeometrie` + `roehre`). Organe ohne Z-Anatomy-Namen (Caecum, Rectum) haben keinen Knoten.
+Ein Eintrag mit `verschiebung_mm` (Schilddrüse) wird danach starr verschoben: Die Modellquelle hat ihn an falscher Stelle.
 Der Bericht nennt je Organ die Dreiecke (Pleura ~450 000, Herzkammern je ~90 000 im Original).
 Danach `npm run modell-organe`: gltfpack vereinfacht, quantisiert und packt (meshopt) nach app/models/organe.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
@@ -67,9 +68,12 @@ def baue_organe(bf: BlendFile, organe: list[Organ]) -> tuple[list[tuple[str, np.
             dreiecke.append(d + versatz)
             versatz += len(p)
         alle_p, alle_d = np.concatenate(punkte), np.concatenate(dreiecke).astype(np.int32)
+        if o.verschiebung_mm:  # Lagekorrektur (Schilddrüse): starr, Form und Größe bleiben
+            alle_p = alle_p + np.array(o.verschiebung_mm, dtype=alle_p.dtype) / 1000
         teile.append((o.id, alle_p, alle_d))
         bericht[o.id] = {
             "zanatomy": o.zanatomy, "kurve": o.kurve, "teile": len(stuecke),
+            **({"verschiebung_mm": o.verschiebung_mm} if o.verschiebung_mm else {}),
             "punkte": int(len(alle_p)), "dreiecke": int(len(alle_d)),
         }
     return teile, bericht

@@ -62,7 +62,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
    *  `ergebnis` = { antworten } (Freitext) | { wertungen, fragenDaten, note } (Zeigen, Chips) | { nurNote } (Karteikarte). */
   function stelle(opts, { menueOffen = false } = {}) {
     abbrechen();
-    const { struktur, fragenDaten, runde, zeigeStruktur, nachBlatt = () => {}, beiErgebnis, beiSchliessen } = opts;
+    const { struktur, fragenDaten, runde, zeigeStruktur, nachBlatt = () => {}, nachAntwort = nachBlatt, beiErgebnis, beiSchliessen } = opts;
     let blattDa = false; // erst wenn das Blatt steht, ist der freie Bereich für den Fokus-Rahmen fest
     const waehleArt = (neu, { fokus = false } = {}) => {
       art = neu;
@@ -143,7 +143,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             }
           } else zeigeStrukturEinmal();
         },
-        beiAntwort: () => gezeigt && nachBlatt(), // höheres Blatt: Knochen neu darüber einpassen
+        beiAntwort: () => gezeigt && nachAntwort(), // höheres Blatt: das Gefragte neu darüber zeigen
         beiFertig: (ergebnisse) => {
           zeigen.abbrechen();
           const richtig = ergebnisse.every((e) => e.richtig);

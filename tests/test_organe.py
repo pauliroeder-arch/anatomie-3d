@@ -187,3 +187,14 @@ def test_halsteil_von_luft_und_speiseroehre(organe, strukturen, zf):
     assert strukturen["trachea"]["region"] == strukturen["oesophagus"]["region"] == "Brustraum"
     falsch = replace(next(o for o in organe if o.id == "trachea"), auch_region="Bein")
     assert any("auch_region" in f for f in pruefe_organe([falsch], zf))
+
+
+def test_lagekorrektur_der_schilddruese(organe, strukturen):
+    """Nur die Schilddrüse ist verschoben, und die Karte sagt es."""
+    from pipeline.organe import pruefe_organe
+
+    assert {o.id: o.verschiebung_mm for o in organe if o.verschiebung_mm} == {"glandula-thyroidea": [0, -19, -3]}
+    assert "nach unten gerückt" in strukturen["glandula-thyroidea"]["hinweis"]
+    druese = next(o for o in organe if o.id == "glandula-thyroidea")
+    for falsch in (replace(druese, verschiebung_mm=[0, -19]), replace(druese, verschiebung_mm=[0, -190, 0]), replace(druese, hinweis="")):
+        assert any("verschiebung_mm" in f for f in pruefe_organe([falsch], None, {"doccheck-schilddruese": {"url": "https://flexikon.doccheck.com/x"}}))
