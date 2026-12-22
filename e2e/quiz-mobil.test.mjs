@@ -323,9 +323,12 @@ test("Rückgängig verfällt nach 10 Sekunden; die Runde endet beim Zurücksetze
 
 // ---- „Abfrage starten“ wartet auf den Speicher (Punkt 4) ----
 
-/** Ersatz-`window.claude`, dessen Datenbank nie antwortet. */
+/** Ersatz-`window.claude`, dessen Datenbank nie antwortet. Von sich aus gibt die App den Speicher 3 s nach dem Öffnen auf
+ *  und startet dann mit dem lokalen Stand (e2e/fehlerfaelle.test.mjs). Hier geht es um das Netz darunter, den Abbruch beim
+ *  Start selbst: dafür liegt jene Frist so weit weg, dass sie auch auf langsamen Rechnern nicht dazwischenkommt. */
 const mitHaengendemSpeicher = (seite) =>
   seite.addInitScript(() => {
+    window.__speicherZeitlimit = 600_000;
     window.claude = { use: () => new Promise(() => {}) };
   });
 
@@ -333,7 +336,9 @@ test("Abfrage starten: sofort Ladezustand, nach 8 s Hinweis und Abbruch", { time
   const g = await oeffne(t, "iPhone 15 hoch", { vorher: mitHaengendemSpeicher });
   const { seite } = g;
   await quizAn(seite);
+  // Die Uhr steht und läuft nur mit fastForward weiter: sonst zählte die Rechenzeit des Tests zu den 8 s dazu.
   await seite.clock.install();
+  await seite.clock.pauseAt(new Date(Date.now() + 10_000));
   const start = seite.locator("#quiz-start");
   assert.equal(await start.innerText(), "Abfrage starten");
   assert.equal(await start.getAttribute("aria-busy"), "false");
