@@ -618,7 +618,7 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 .karteikarte-aufdecken { min-width: 160px; }
 .karteikarte-liste { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font: 400 15px/1.45 var(--schrift); }
 .karteikarte-quelle { margin: 0; color: var(--leise); font-size: 13px; }
-.karteikarte-noten { position: sticky; bottom: -12px; z-index: 1; margin-top: 0; padding: 10px 0 4px; background: #161d24; }
+.karteikarte-noten { position: sticky; bottom: -12px; z-index: 1; margin-top: 0; padding: 10px 0 4px; background: linear-gradient(transparent, rgb(20 28 36 / .9) 12px); }
 .karteikarte-noten .quiz-bewertung-frage { display: none; }
 .karte[data-art="karte"] { overscroll-behavior: contain; touch-action: pan-y; }
 @media (orientation: landscape) and (max-height: 500px) {
@@ -628,7 +628,7 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 }
 @media (prefers-reduced-motion: reduce) { .antwort-chip, .antwort-chip[data-zustand="falsch"] { transition: none; animation: none; } .antwort-chip:not(:disabled):active { transform: none; } }
 /* Auflösung: Bewertung und Knöpfe bleiben am Boden des Blatts (über dem Dock), die Ergebnisse scrollen darüber */
-.quiz-fuss { position: sticky; bottom: -18px; z-index: 1; margin: 12px -4px -18px; padding: 8px 4px 18px; background: #161d24; border-top: 1px solid var(--haar); display: grid; gap: 8px; }
+.quiz-fuss { position: sticky; bottom: -18px; z-index: 1; margin: 12px -4px -18px; padding: 8px 4px 18px; background: linear-gradient(transparent, rgb(20 28 36 / .9) 12px); display: grid; gap: 8px; }
 .quiz-fuss .quiz-bewertung { margin-top: 0; padding-top: 0; border-top: 0; }
 .quiz-fuss .quiz-bewertung-frage { display: none; }
 .quiz-fuss .quiz-knoepfe button { min-height: 44px; }
