@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 22.12.2026 (nach Liquid Glass, live).
+Stand: 22.12.2026 (Muskelfasern v3 live).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -16,17 +16,20 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `dde05a0`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `9768a8c`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797938279-b1bd`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `f03f97c` + `387995e`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `5e60176`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797946376-1076`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ⏳ Auf dem Branch, noch NICHT live
-- **Leerer Balken unten in der Home-Bildschirm-App:** behoben nach Berichten anderer Projekte (`docs/bestandsaufnahme/2026-12-19-pwa-streifen.md`), nur am echten iPhone endgültig prüfbar.
-- **Muskelfasern Version 3** (`docs/superpowers/specs/2026-12-22-muskelfasern-v3-design.md`) und **Trapezius-Teile richtig zugeordnet** (Pars ascendens und descendens waren vertauscht, live noch falsch).
-- Beim Live-Stellen `muskeln.glb` und `nerven.glb` als Artifact-Assets neu hochladen; bis dahin sind 9 Browsertests und 1 Grundtest zur Einzeldatei rot.
-- **Layout am Handy:** nur Skizze gezeigt (Knopfreihe auf der Karte, Leiste tiefer, Gesten-Hilfe unten), wartet auf Zustimmung.
+- **Neues Layout am Handy** (`9ed4d5e`, `629edb9`): Kartenknöpfe in einer Reihe, Gelenkwahl hinter „Abfragen“, Dock tiefer, Gesten-Hilfe unten. Getestet, wartet auf das Ja zum Live-Stellen.
+- Zwei Browsertests schwanken unter Last, auch auf älteren Ständen: „Speicher hängt“ und „Notbremse: lange Bildzeit“.
+
+## 🚀 Zuletzt live (22.12.)
+- **Leerer Balken in der Home-Bildschirm-App:** behoben, am iPhone bestätigt.
+- **Muskelfasern Version 3** (`docs/superpowers/specs/2026-12-22-muskelfasern-v3-design.md`), **Trapezius-Teile** richtig zugeordnet.
+- **Fall-Modus, Haut-Ebene, Tast-Übung** (Branch `claude/gallant-sagan-os2tg2`, hier zusammengeführt).
 
 ## ✅ Fertig (nicht neu bauen)
 - [x] **Inhalt** (1156 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 137 Bänder, 114 Gelenkknorpel, 74 Nerven, 55 Organe
