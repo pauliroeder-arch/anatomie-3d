@@ -1355,6 +1355,10 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
         <button type="button" id="blatt-nur">Nur diese Ebene</button>
         <button type="button" id="blatt-isolieren">Isolieren</button>
       </div>
+      <div class="blatt-haut">
+        <label><input type="checkbox" role="switch" id="haut-an"> Haut</label><output id="haut-wert" for="haut-deckkraft">35 %</output>
+        <input type="range" id="haut-deckkraft" min="10" max="70" step="5" value="35" aria-label="Deckkraft der Haut">
+      </div>
       <div class="region" role="radiogroup" aria-label="Region (gilt für alle Ebenen)">
         <span class="region-titel" aria-hidden="true">Region</span>
         <button type="button" role="radio" aria-checked="true" data-region="alle">Alle</button>
