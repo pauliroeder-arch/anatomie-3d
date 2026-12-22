@@ -1,0 +1,3336 @@
+{
+ "strukturen": [
+  {
+   "id": "aorta",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Aorta",
+   "deutsch": "Hauptschlagader",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** von der linken Herzkammer im Bogen über die Trachea, dann nach unten; durch das Zwerchfell im **Hiatus aortae**, Ende an der Teilung in die beiden Aa. iliacae communes.",
+    "**Äste im Bogen:** Truncus brachiocephalicus, linke A. carotis communis, linke A. subclavia.",
+    "**Besonderheit:** größte Arterie des Körpers, beim Erwachsenen etwa 2,5 bis 3,5 cm Durchmesser."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "truncus-brachiocephalicus",
+      "a-carotis-communis-l",
+      "a-subclavia-l",
+      "a-iliaca-communis-r",
+      "a-iliaca-communis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Aorta",
+     "url": "https://flexikon.doccheck.com/de/Aorta"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "truncus-brachiocephalicus",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Truncus brachiocephalicus",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** erster großer Ast der Aorta, bei den meisten nur **rechts**; teilt sich in rechte A. subclavia und rechte A. carotis communis.",
+    "**Versorgt:** rechter Arm, rechte Hälfte von Kopf, Hals und Gehirn."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-carotis-communis-r",
+      "a-subclavia-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Truncus brachiocephalicus",
+     "url": "https://flexikon.doccheck.com/de/Truncus_brachiocephalicus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-carotis-communis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. carotis communis",
+   "deutsch": "Halsschlagader",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** unter dem M. sternocleidomastoideus, lateral der Trachea nach oben; rechts aus dem Truncus brachiocephalicus, links direkt aus dem Aortenbogen.",
+    "**Teilung:** im **Trigonum caroticum** in A. carotis interna und externa, meist auf Höhe des 4. Halswirbels.",
+    "**Puls:** am Hals tastbar (Carotispuls)."
+   ],
+   "mehr": [
+    "**Nachbarn:** liegt mit V. jugularis interna (lateral) und N. vagus (dazwischen) in der Vagina carotica.",
+    "**Klinik:** Eine arteriosklerotische Carotisstenose sitzt meist an der Teilungsstelle."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "truncus-brachiocephalicus"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-carotis-externa-r",
+      "a-carotis-interna-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria carotis communis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-carotis-communis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. carotis communis",
+   "deutsch": "Halsschlagader",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** unter dem M. sternocleidomastoideus, lateral der Trachea nach oben; rechts aus dem Truncus brachiocephalicus, links direkt aus dem Aortenbogen.",
+    "**Teilung:** im **Trigonum caroticum** in A. carotis interna und externa, meist auf Höhe des 4. Halswirbels.",
+    "**Puls:** am Hals tastbar (Carotispuls)."
+   ],
+   "mehr": [
+    "**Nachbarn:** liegt mit V. jugularis interna (lateral) und N. vagus (dazwischen) in der Vagina carotica.",
+    "**Klinik:** Eine arteriosklerotische Carotisstenose sitzt meist an der Teilungsstelle."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-carotis-externa-l",
+      "a-carotis-interna-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria carotis communis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-carotis-externa-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. carotis externa",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Trigonum caroticum nach oben, durch die Ohrspeicheldrüse bis etwa auf Höhe des Collum mandibulae.",
+    "**Versorgt:** den größten Teil der Weichteile von Kopf und Hals, Teile des Schädels und der Dura mater."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-carotis-communis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria carotis externa",
+     "url": "https://flexikon.doccheck.com/de/Arteria_carotis_externa"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-carotis-externa-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. carotis externa",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Trigonum caroticum nach oben, durch die Ohrspeicheldrüse bis etwa auf Höhe des Collum mandibulae.",
+    "**Versorgt:** den größten Teil der Weichteile von Kopf und Hals, Teile des Schädels und der Dura mater."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-carotis-communis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria carotis externa",
+     "url": "https://flexikon.doccheck.com/de/Arteria_carotis_externa"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-carotis-interna-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. carotis interna",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Karotisgabel zur Schädelbasis und durch den **Canalis caroticus** in den Schädel.",
+    "**Versorgt:** den vorderen Teil des Gehirns und das Auge."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-carotis-communis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria carotis interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_carotis_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-carotis-interna-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. carotis interna",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Karotisgabel zur Schädelbasis und durch den **Canalis caroticus** in den Schädel.",
+    "**Versorgt:** den vorderen Teil des Gehirns und das Auge."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-carotis-communis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria carotis interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_carotis_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-subclavia-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. subclavia",
+   "deutsch": "Unterschlüsselbeinarterie",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch die **Skalenuslücke** zwischen M. scalenus anterior und medius; ab dem lateralen Rand der 1. Rippe heißt sie A. axillaris.",
+    "**Herkunft:** rechts aus dem Truncus brachiocephalicus, links aus dem Aortenbogen.",
+    "**Versorgt:** Kopf, Hals, Arm und Schulter."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "truncus-brachiocephalicus"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-vertebralis-r",
+      "a-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria subclavia",
+     "url": "https://flexikon.doccheck.com/de/Arteria_subclavia"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-subclavia-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. subclavia",
+   "deutsch": "Unterschlüsselbeinarterie",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch die **Skalenuslücke** zwischen M. scalenus anterior und medius; ab dem lateralen Rand der 1. Rippe heißt sie A. axillaris.",
+    "**Herkunft:** rechts aus dem Truncus brachiocephalicus, links aus dem Aortenbogen.",
+    "**Versorgt:** Kopf, Hals, Arm und Schulter."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-vertebralis-l",
+      "a-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria subclavia",
+     "url": "https://flexikon.doccheck.com/de/Arteria_subclavia"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-vertebralis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. vertebralis",
+   "deutsch": "Wirbelarterie",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** aus der A. subclavia zum 6. Halswirbel, durch die **Foramina transversaria** von C6 bis C1, hinter dem Atlasbogen und durch das **Foramen magnum** in den Schädel.",
+    "**Versorgt:** Teile von Gehirn und Rückenmark, tiefe Nackenmuskeln."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subclavia-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria vertebralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_vertebralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-vertebralis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. vertebralis",
+   "deutsch": "Wirbelarterie",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** aus der A. subclavia zum 6. Halswirbel, durch die **Foramina transversaria** von C6 bis C1, hinter dem Atlasbogen und durch das **Foramen magnum** in den Schädel.",
+    "**Versorgt:** Teile von Gehirn und Rückenmark, tiefe Nackenmuskeln."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subclavia-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria vertebralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_vertebralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-axillaris-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. axillaris",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom äußeren Rand der 1. Rippe durch die Achselhöhle bis zum Unterrand der Sehne des M. teres major, dann heißt sie A. brachialis.",
+    "**Nachbarn:** enge Lagebeziehung zum **Plexus brachialis**.",
+    "**Tasten:** tief in der Achselhöhle, zwischen M. pectoralis major und M. coracobrachialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subclavia-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-circumflexa-humeri-posterior-r",
+      "a-brachialis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria axillaris",
+     "url": "https://flexikon.doccheck.com/de/Arteria_axillaris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-axillaris-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. axillaris",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom äußeren Rand der 1. Rippe durch die Achselhöhle bis zum Unterrand der Sehne des M. teres major, dann heißt sie A. brachialis.",
+    "**Nachbarn:** enge Lagebeziehung zum **Plexus brachialis**.",
+    "**Tasten:** tief in der Achselhöhle, zwischen M. pectoralis major und M. coracobrachialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subclavia-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-circumflexa-humeri-posterior-l",
+      "a-brachialis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria axillaris",
+     "url": "https://flexikon.doccheck.com/de/Arteria_axillaris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-humeri-posterior-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa humeri posterior",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** mit dem **N. axillaris** durch die laterale Achsellücke nach hinten und um den Humerushals.",
+    "**Versorgt:** Teile des Schultergelenks, M. deltoideus, Mm. teretes major und minor."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa humeri posterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_humeri_posterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-humeri-posterior-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa humeri posterior",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** mit dem **N. axillaris** durch die laterale Achsellücke nach hinten und um den Humerushals.",
+    "**Versorgt:** Teile des Schultergelenks, M. deltoideus, Mm. teretes major und minor."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa humeri posterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_humeri_posterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-brachialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. brachialis",
+   "deutsch": "Oberarmarterie",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** im **Sulcus bicipitalis medialis** zur Ellenbeuge; dort teilt sie sich in A. radialis und A. ulnaris.",
+    "**Puls:** am ulnaren Rand des Bizeps im Sulcus bicipitalis medialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-profunda-brachii-r",
+      "a-radialis-r",
+      "a-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria brachialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_brachialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-brachialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. brachialis",
+   "deutsch": "Oberarmarterie",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** im **Sulcus bicipitalis medialis** zur Ellenbeuge; dort teilt sie sich in A. radialis und A. ulnaris.",
+    "**Puls:** am ulnaren Rand des Bizeps im Sulcus bicipitalis medialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-profunda-brachii-l",
+      "a-radialis-l",
+      "a-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria brachialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_brachialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-profunda-brachii-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. profunda brachii",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch den **Trizepsschlitz** nach hinten, dann mit dem **N. radialis** im Sulcus nervi radialis des Humerus.",
+    "**Versorgt:** die umgebenden Muskeln; ihre Äste speisen das Gefäßnetz am Ellenbogen.",
+    "**Endäste:** A. collateralis radialis und A. collateralis media."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-brachialis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria profunda brachii",
+     "url": "https://flexikon.doccheck.com/de/Arteria_profunda_brachii"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-profunda-brachii-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. profunda brachii",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch den **Trizepsschlitz** nach hinten, dann mit dem **N. radialis** im Sulcus nervi radialis des Humerus.",
+    "**Versorgt:** die umgebenden Muskeln; ihre Äste speisen das Gefäßnetz am Ellenbogen.",
+    "**Endäste:** A. collateralis radialis und A. collateralis media."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-brachialis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria profunda brachii",
+     "url": "https://flexikon.doccheck.com/de/Arteria_profunda_brachii"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-radialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. radialis",
+   "deutsch": "Speichenarterie",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Ellenbeuge am Radius entlang, dem M. brachioradialis folgend; am Handgelenk nach dorsal und zwischen Os metacarpale I und II in die Hohlhand.",
+    "**Puls:** proximal des Handgelenks gegen den Knochen gedrückt; die am häufigsten genutzte Arterie zum Pulstasten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-brachialis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "arcus-palmaris-profundus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria radialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_radialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-radialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. radialis",
+   "deutsch": "Speichenarterie",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Ellenbeuge am Radius entlang, dem M. brachioradialis folgend; am Handgelenk nach dorsal und zwischen Os metacarpale I und II in die Hohlhand.",
+    "**Puls:** proximal des Handgelenks gegen den Knochen gedrückt; die am häufigsten genutzte Arterie zum Pulstasten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-brachialis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "arcus-palmaris-profundus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria radialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_radialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-ulnaris-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. ulnaris",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** unter M. pronator teres und M. flexor digitorum superficialis nach ulnar, dann am M. flexor carpi ulnaris zur Handwurzel und mit dem **N. ulnaris** durch die **Guyon-Loge**.",
+    "**Versorgt:** bildet den oberflächlichen Hohlhandbogen, von dem die Fingerarterien abgehen."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-brachialis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "arcus-palmaris-superficialis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria ulnaris",
+     "url": "https://flexikon.doccheck.com/de/Arteria_ulnaris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-ulnaris-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. ulnaris",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** unter M. pronator teres und M. flexor digitorum superficialis nach ulnar, dann am M. flexor carpi ulnaris zur Handwurzel und mit dem **N. ulnaris** durch die **Guyon-Loge**.",
+    "**Versorgt:** bildet den oberflächlichen Hohlhandbogen, von dem die Fingerarterien abgehen."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-brachialis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "arcus-palmaris-superficialis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria ulnaris",
+     "url": "https://flexikon.doccheck.com/de/Arteria_ulnaris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "arcus-palmaris-superficialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Arcus palmaris superficialis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Gefäßbogen direkt unter der Palmaraponeurose, über den Beugesehnen; der Scheitel liegt etwa über der Mitte der Basis des Os metacarpale III.",
+    "**Bildung:** Ende der A. ulnaris mit einem Ast der A. radialis.",
+    "**Versorgt:** die Finger, über 3 bis 4 gemeinsame Fingerarterien."
+   ],
+   "mehr": [
+    "**Besonderheit:** Ein geschlossener Bogen kommt nur bei etwa 37 bis 42 % der Menschen vor."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arcus palmaris superficialis",
+     "url": "https://flexikon.doccheck.com/de/Arcus_palmaris_superficialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "arcus-palmaris-superficialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Arcus palmaris superficialis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Gefäßbogen direkt unter der Palmaraponeurose, über den Beugesehnen; der Scheitel liegt etwa über der Mitte der Basis des Os metacarpale III.",
+    "**Bildung:** Ende der A. ulnaris mit einem Ast der A. radialis.",
+    "**Versorgt:** die Finger, über 3 bis 4 gemeinsame Fingerarterien."
+   ],
+   "mehr": [
+    "**Besonderheit:** Ein geschlossener Bogen kommt nur bei etwa 37 bis 42 % der Menschen vor."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arcus palmaris superficialis",
+     "url": "https://flexikon.doccheck.com/de/Arcus_palmaris_superficialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "arcus-palmaris-profundus-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Arcus palmaris profundus",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Gefäßbogen in der Tiefe der Hohlhand, auf den proximalen Enden der Mittelhandknochen und den Mm. interossei palmares, begleitet vom Ramus profundus des N. ulnaris.",
+    "**Bildung:** Ende der A. radialis mit dem Ramus palmaris profundus der A. ulnaris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arcus palmaris profundus",
+     "url": "https://flexikon.doccheck.com/de/Arcus_palmaris_profundus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "arcus-palmaris-profundus-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Arcus palmaris profundus",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Gefäßbogen in der Tiefe der Hohlhand, auf den proximalen Enden der Mittelhandknochen und den Mm. interossei palmares, begleitet vom Ramus profundus des N. ulnaris.",
+    "**Bildung:** Ende der A. radialis mit dem Ramus palmaris profundus der A. ulnaris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arcus palmaris profundus",
+     "url": "https://flexikon.doccheck.com/de/Arcus_palmaris_profundus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-iliaca-communis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. iliaca communis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** aus der Teilung der Aorta; teilt sich nach etwa 3 bis 4 cm in der Nähe des Iliosakralgelenks in A. iliaca interna und externa.",
+    "**Versorgt:** Becken und Bein."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-iliaca-interna-r",
+      "a-iliaca-externa-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria iliaca communis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_communis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-iliaca-communis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. iliaca communis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** aus der Teilung der Aorta; teilt sich nach etwa 3 bis 4 cm in der Nähe des Iliosakralgelenks in A. iliaca interna und externa.",
+    "**Versorgt:** Becken und Bein."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-iliaca-interna-l",
+      "a-iliaca-externa-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria iliaca communis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_communis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-iliaca-interna-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. iliaca interna",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** ab der Höhe des Lumbosakralgelenks über den oberen Rand des Foramen ischiadicum majus nach unten, etwa 4 cm lang.",
+    "**Versorgt:** Beckenwand und Beckenorgane, Gesäß, mediale Anteile des Oberschenkels."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-communis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-glutea-superior-r",
+      "a-glutea-inferior-r",
+      "a-obturatoria-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria iliaca interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-iliaca-interna-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. iliaca interna",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** ab der Höhe des Lumbosakralgelenks über den oberen Rand des Foramen ischiadicum majus nach unten, etwa 4 cm lang.",
+    "**Versorgt:** Beckenwand und Beckenorgane, Gesäß, mediale Anteile des Oberschenkels."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-communis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-glutea-superior-l",
+      "a-glutea-inferior-l",
+      "a-obturatoria-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria iliaca interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-iliaca-externa-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. iliaca externa",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** am M. psoas major entlang zum Leistenband; in der **Lacuna vasorum** wird sie zur A. femoralis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-communis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria iliaca externa",
+     "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_externa"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-iliaca-externa-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. iliaca externa",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** am M. psoas major entlang zum Leistenband; in der **Lacuna vasorum** wird sie zur A. femoralis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-communis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria iliaca externa",
+     "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_externa"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-glutea-superior-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. glutea superior",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch das **Foramen suprapiriforme** aus dem Becken; ein Ast zieht in den M. gluteus maximus, einer unter den M. gluteus medius.",
+    "**Besonderheit:** größter Ast der A. iliaca interna."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-interna-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria glutea superior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_glutea_superior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-glutea-superior-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. glutea superior",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch das **Foramen suprapiriforme** aus dem Becken; ein Ast zieht in den M. gluteus maximus, einer unter den M. gluteus medius.",
+    "**Besonderheit:** größter Ast der A. iliaca interna."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-interna-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria glutea superior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_glutea_superior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-glutea-inferior-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. glutea inferior",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch das **Foramen infrapiriforme**, dann zwischen Trochanter major und Tuber ischiadicum mit dem N. ischiadicus nach unten, bedeckt vom M. gluteus maximus.",
+    "**Versorgt:** Teile der Gesäßmuskeln, M. piriformis, M. quadratus femoris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-interna-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria glutea inferior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_glutea_inferior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-glutea-inferior-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. glutea inferior",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch das **Foramen infrapiriforme**, dann zwischen Trochanter major und Tuber ischiadicum mit dem N. ischiadicus nach unten, bedeckt vom M. gluteus maximus.",
+    "**Versorgt:** Teile der Gesäßmuskeln, M. piriformis, M. quadratus femoris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-interna-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria glutea inferior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_glutea_inferior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-obturatoria-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. obturatoria",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** an der Seitenwand des Beckens nach vorn und durch den **Canalis obturatorius**.",
+    "**Versorgt:** Adduktoren, proximales Femur und Fossa acetabuli."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-interna-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria obturatoria",
+     "url": "https://flexikon.doccheck.com/de/Arteria_obturatoria"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-obturatoria-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. obturatoria",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** an der Seitenwand des Beckens nach vorn und durch den **Canalis obturatorius**.",
+    "**Versorgt:** Adduktoren, proximales Femur und Fossa acetabuli."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-interna-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria obturatoria",
+     "url": "https://flexikon.doccheck.com/de/Arteria_obturatoria"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-femoralis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. femoralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** hinter dem Leistenband durch die **Lacuna vasorum** ins Trigonum femorale, durch den **Adduktorenkanal** und den Hiatus adductorius in die Kniekehle; ab dort A. poplitea.",
+    "**Puls:** im Trigonum femorale gut tastbar.",
+    "**Nachbarn:** von lateral nach medial: N. femoralis, A. femoralis, V. femoralis."
+   ],
+   "mehr": [
+    "**Versorgt:** Hauptgefäß des Beins."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-externa-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-profunda-femoris-r",
+      "a-poplitea-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria femoralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_femoralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-femoralis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. femoralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** hinter dem Leistenband durch die **Lacuna vasorum** ins Trigonum femorale, durch den **Adduktorenkanal** und den Hiatus adductorius in die Kniekehle; ab dort A. poplitea.",
+    "**Puls:** im Trigonum femorale gut tastbar.",
+    "**Nachbarn:** von lateral nach medial: N. femoralis, A. femoralis, V. femoralis."
+   ],
+   "mehr": [
+    "**Versorgt:** Hauptgefäß des Beins."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-externa-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-profunda-femoris-l",
+      "a-poplitea-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria femoralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_femoralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-profunda-femoris-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. profunda femoris",
+   "deutsch": "tiefe Oberschenkelarterie",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** 3 bis 6 cm unter dem Leistenband aus der A. femoralis, nahe am Femur zwischen M. pectineus und M. adductor longus nach unten.",
+    "**Äste:** A. circumflexa femoris medialis und lateralis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-femoralis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-circumflexa-femoris-medialis-r",
+      "a-circumflexa-femoris-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria profunda femoris",
+     "url": "https://flexikon.doccheck.com/de/Arteria_profunda_femoris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-profunda-femoris-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. profunda femoris",
+   "deutsch": "tiefe Oberschenkelarterie",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** 3 bis 6 cm unter dem Leistenband aus der A. femoralis, nahe am Femur zwischen M. pectineus und M. adductor longus nach unten.",
+    "**Äste:** A. circumflexa femoris medialis und lateralis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-femoralis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-circumflexa-femoris-medialis-l",
+      "a-circumflexa-femoris-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria profunda femoris",
+     "url": "https://flexikon.doccheck.com/de/Arteria_profunda_femoris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-femoris-medialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa femoris medialis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** um die mediale Seite des Femurs, zuerst zwischen M. pectineus und M. iliopsoas.",
+    "**Versorgt:** Weichteile und Knochen am Schenkelhals, hauptsächlich den **Femurkopf**.",
+    "**Klinik:** Reißt sie bei einer verschobenen Schenkelhalsfraktur, droht eine Femurkopfnekrose."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-profunda-femoris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa femoris medialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_femoris_medialis"
+    },
+    {
+     "titel": "AMBOSS: Proximale Femurfraktur",
+     "url": "https://www.amboss.com/de/wissen/proximale-femurfrakturen/"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-femoris-medialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa femoris medialis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** um die mediale Seite des Femurs, zuerst zwischen M. pectineus und M. iliopsoas.",
+    "**Versorgt:** Weichteile und Knochen am Schenkelhals, hauptsächlich den **Femurkopf**.",
+    "**Klinik:** Reißt sie bei einer verschobenen Schenkelhalsfraktur, droht eine Femurkopfnekrose."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-profunda-femoris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa femoris medialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_femoris_medialis"
+    },
+    {
+     "titel": "AMBOSS: Proximale Femurfraktur",
+     "url": "https://www.amboss.com/de/wissen/proximale-femurfrakturen/"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-femoris-lateralis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa femoris lateralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** zwischen den Ästen des N. femoralis zur Seite, bedeckt von M. sartorius und M. rectus femoris; ein Ast läuft auf dem M. vastus lateralis bis zum Knie.",
+    "**Versorgt:** den oberen Teil des seitlichen Oberschenkels."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-profunda-femoris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa femoris lateralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_femoris_lateralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-femoris-lateralis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa femoris lateralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** zwischen den Ästen des N. femoralis zur Seite, bedeckt von M. sartorius und M. rectus femoris; ein Ast läuft auf dem M. vastus lateralis bis zum Knie.",
+    "**Versorgt:** den oberen Teil des seitlichen Oberschenkels."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-profunda-femoris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa femoris lateralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_femoris_lateralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-poplitea-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. poplitea",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Hiatus adductorius durch die Kniekehle bis zum Unterrand des **M. popliteus**.",
+    "**Puls:** in der unteren Kniekehle bei etwa 45° gebeugtem Knie, gegen die Tibia gedrückt.",
+    "**Versorgt:** Knie, Unterschenkelmuskeln und Teile der Oberschenkelmuskeln."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-femoralis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-tibialis-anterior-r",
+      "a-tibialis-posterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria poplitea",
+     "url": "https://flexikon.doccheck.com/de/Arteria_poplitea"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-poplitea-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. poplitea",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Hiatus adductorius durch die Kniekehle bis zum Unterrand des **M. popliteus**.",
+    "**Puls:** in der unteren Kniekehle bei etwa 45° gebeugtem Knie, gegen die Tibia gedrückt.",
+    "**Versorgt:** Knie, Unterschenkelmuskeln und Teile der Oberschenkelmuskeln."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-femoralis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-tibialis-anterior-l",
+      "a-tibialis-posterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria poplitea",
+     "url": "https://flexikon.doccheck.com/de/Arteria_poplitea"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-tibialis-anterior-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. tibialis anterior",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch die **Membrana interossea cruris** in die Extensorenloge, mit dem N. fibularis profundus nach unten; auf dem Fußrücken heißt sie A. dorsalis pedis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-poplitea-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-dorsalis-pedis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria tibialis anterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-tibialis-anterior-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. tibialis anterior",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch die **Membrana interossea cruris** in die Extensorenloge, mit dem N. fibularis profundus nach unten; auf dem Fußrücken heißt sie A. dorsalis pedis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-poplitea-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-dorsalis-pedis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria tibialis anterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-dorsalis-pedis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. dorsalis pedis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** lateral der Sehne des M. extensor hallucis longus über den Fußrücken.",
+    "**Puls:** auf dem Fußrücken tastbar, wichtig bei der Prüfung der Durchblutung des Beins."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-anterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria dorsalis pedis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_dorsalis_pedis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-dorsalis-pedis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. dorsalis pedis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** lateral der Sehne des M. extensor hallucis longus über den Fußrücken.",
+    "**Puls:** auf dem Fußrücken tastbar, wichtig bei der Prüfung der Durchblutung des Beins."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-anterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria dorsalis pedis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_dorsalis_pedis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-tibialis-posterior-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. tibialis posterior",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** mit dem **N. tibialis** unter dem Sehnenbogen des M. soleus in die tiefe Flexorenloge, dann durch den **Tarsaltunnel** zur Fußsohle.",
+    "**Puls:** hinter dem Malleolus medialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-poplitea-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-plantaris-medialis-r",
+      "a-plantaris-lateralis-r",
+      "a-fibularis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria tibialis posterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-tibialis-posterior-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. tibialis posterior",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** mit dem **N. tibialis** unter dem Sehnenbogen des M. soleus in die tiefe Flexorenloge, dann durch den **Tarsaltunnel** zur Fußsohle.",
+    "**Puls:** hinter dem Malleolus medialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-poplitea-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-plantaris-medialis-l",
+      "a-plantaris-lateralis-l",
+      "a-fibularis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria tibialis posterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-plantaris-medialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. plantaris medialis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** am medialen Fußrand, zuerst über dem M. abductor hallucis, dann zwischen ihm und dem M. flexor digitorum brevis, zur Großzehe.",
+    "**Versorgt:** die mediale Seite der Großzehe; speist den Arcus plantaris profundus mit."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria plantaris medialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_plantaris_medialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-plantaris-medialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. plantaris medialis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** am medialen Fußrand, zuerst über dem M. abductor hallucis, dann zwischen ihm und dem M. flexor digitorum brevis, zur Großzehe.",
+    "**Versorgt:** die mediale Seite der Großzehe; speist den Arcus plantaris profundus mit."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria plantaris medialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_plantaris_medialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-plantaris-lateralis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. plantaris lateralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** mit dem **N. plantaris lateralis** schräg nach lateral zur Basis des Os metatarsale V, dann als Bogen (**Arcus plantaris profundus**) bis zum Os metatarsale I.",
+    "**Versorgt:** über den Bogen Fußsohle und Zehen.",
+    "**Besonderheit:** größer als die A. plantaris medialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria plantaris lateralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_plantaris_lateralis"
+    },
+    {
+     "titel": "DC: Arcus plantaris profundus",
+     "url": "https://flexikon.doccheck.com/de/Arcus_plantaris_profundus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-plantaris-lateralis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. plantaris lateralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** mit dem **N. plantaris lateralis** schräg nach lateral zur Basis des Os metatarsale V, dann als Bogen (**Arcus plantaris profundus**) bis zum Os metatarsale I.",
+    "**Versorgt:** über den Bogen Fußsohle und Zehen.",
+    "**Besonderheit:** größer als die A. plantaris medialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria plantaris lateralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_plantaris_lateralis"
+    },
+    {
+     "titel": "DC: Arcus plantaris profundus",
+     "url": "https://flexikon.doccheck.com/de/Arcus_plantaris_profundus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-fibularis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. fibularis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** zweigt dicht unter dem Knie von der A. tibialis posterior ab und läuft medial der Fibula in der tiefen Flexorenloge nach unten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria fibularis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_fibularis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-fibularis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. fibularis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** zweigt dicht unter dem Knie von der A. tibialis posterior ab und läuft medial der Fibula in der tiefen Flexorenloge nach unten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria fibularis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_fibularis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-cava-superior",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. cava superior",
+   "deutsch": "obere Hohlvene",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** entsteht aus der rechten und linken V. brachiocephalica auf Höhe der 1. Rippe und mündet in den rechten Vorhof.",
+    "**Besonderheit:** etwa 7 cm lang, ohne Venenklappen."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-brachiocephalica-r",
+      "v-brachiocephalica-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena cava superior",
+     "url": "https://flexikon.doccheck.com/de/Vena_cava_superior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-cava-inferior",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. cava inferior",
+   "deutsch": "untere Hohlvene",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** entsteht meist auf Höhe des 5. Lendenwirbels aus den beiden Vv. iliacae communes, zieht rechts neben der Aorta nach oben, durch das **Foramen venae cavae** des Zwerchfells und in den rechten Vorhof."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-iliaca-communis-r",
+      "v-iliaca-communis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena cava inferior",
+     "url": "https://flexikon.doccheck.com/de/Vena_cava_inferior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-brachiocephalica-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. brachiocephalica",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** entsteht hinter dem Sternoklavikulargelenk aus V. subclavia und V. jugularis interna; beide Seiten bilden zusammen die V. cava superior.",
+    "**Besonderheit:** rechts etwa 2,5 cm, links etwa 6 cm lang; die linke kreuzt hinter dem Manubrium sterni nach rechts."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-cava-superior"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-jugularis-interna-r",
+      "v-subclavia-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena brachiocephalica",
+     "url": "https://flexikon.doccheck.com/de/Vena_brachiocephalica"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-brachiocephalica-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. brachiocephalica",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** entsteht hinter dem Sternoklavikulargelenk aus V. subclavia und V. jugularis interna; beide Seiten bilden zusammen die V. cava superior.",
+    "**Besonderheit:** rechts etwa 2,5 cm, links etwa 6 cm lang; die linke kreuzt hinter dem Manubrium sterni nach rechts."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-cava-superior"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-jugularis-interna-l",
+      "v-subclavia-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena brachiocephalica",
+     "url": "https://flexikon.doccheck.com/de/Vena_brachiocephalica"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-jugularis-interna-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. jugularis interna",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom **Foramen jugulare** mit A. carotis interna und N. vagus, bedeckt vom M. sternocleidomastoideus, zum **Venenwinkel** hinter dem Sternoklavikulargelenk."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-brachiocephalica-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena jugularis interna",
+     "url": "https://flexikon.doccheck.com/de/Vena_jugularis_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-jugularis-interna-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. jugularis interna",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom **Foramen jugulare** mit A. carotis interna und N. vagus, bedeckt vom M. sternocleidomastoideus, zum **Venenwinkel** hinter dem Sternoklavikulargelenk."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-brachiocephalica-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena jugularis interna",
+     "url": "https://flexikon.doccheck.com/de/Vena_jugularis_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-subclavia-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. subclavia",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** ab dem lateralen Rand der 1. Rippe über die Rippe hinter das Schlüsselbein, **vor** dem M. scalenus anterior (die Arterie läuft dahinter).",
+    "**Mündung:** bildet mit der V. jugularis interna im Venenwinkel die V. brachiocephalica."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-brachiocephalica-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena subclavia",
+     "url": "https://flexikon.doccheck.com/de/Vena_subclavia"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-subclavia-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. subclavia",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** ab dem lateralen Rand der 1. Rippe über die Rippe hinter das Schlüsselbein, **vor** dem M. scalenus anterior (die Arterie läuft dahinter).",
+    "**Mündung:** bildet mit der V. jugularis interna im Venenwinkel die V. brachiocephalica."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-brachiocephalica-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena subclavia",
+     "url": "https://flexikon.doccheck.com/de/Vena_subclavia"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-axillaris-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. axillaris",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Unterrand des M. teres major bis zum lateralen Rand der 1. Rippe, dort wird sie zur V. subclavia; Begleitvene der A. axillaris.",
+    "**Zuflüsse:** unter anderem V. cephalica und V. basilica."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-subclavia-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-cephalica-r",
+      "v-basilica-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena axillaris",
+     "url": "https://flexikon.doccheck.com/de/Vena_axillaris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-axillaris-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. axillaris",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Unterrand des M. teres major bis zum lateralen Rand der 1. Rippe, dort wird sie zur V. subclavia; Begleitvene der A. axillaris.",
+    "**Zuflüsse:** unter anderem V. cephalica und V. basilica."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-subclavia-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-cephalica-l",
+      "v-basilica-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena axillaris",
+     "url": "https://flexikon.doccheck.com/de/Vena_axillaris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-cephalica-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. cephalica",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Handrücken an der radialen Seite des Unterarms, lateral am Bizeps und im **Sulcus deltoideopectoralis** nach oben; mündet in die V. axillaris.",
+    "**Klinik:** gut geeignet für Blutentnahme und Venenkatheter.",
+    "**Lage:** oberflächlich, über der Faszie."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena cephalica",
+     "url": "https://flexikon.doccheck.com/de/Vena_cephalica"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-cephalica-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. cephalica",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Handrücken an der radialen Seite des Unterarms, lateral am Bizeps und im **Sulcus deltoideopectoralis** nach oben; mündet in die V. axillaris.",
+    "**Klinik:** gut geeignet für Blutentnahme und Venenkatheter.",
+    "**Lage:** oberflächlich, über der Faszie."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena cephalica",
+     "url": "https://flexikon.doccheck.com/de/Vena_cephalica"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-basilica-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. basilica",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Handrücken an der ulnaren Seite des Unterarms zur Ellenbeuge; etwa in der Mitte des Oberarms durch den **Hiatus basilicus** in die Tiefe.",
+    "**Mündung:** bildet mit der V. brachialis die V. axillaris.",
+    "**Lage:** über den größten Teil oberflächlich."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-axillaris-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-mediana-cubiti-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena basilica",
+     "url": "https://flexikon.doccheck.com/de/Vena_basilica"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-basilica-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. basilica",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Handrücken an der ulnaren Seite des Unterarms zur Ellenbeuge; etwa in der Mitte des Oberarms durch den **Hiatus basilicus** in die Tiefe.",
+    "**Mündung:** bildet mit der V. brachialis die V. axillaris.",
+    "**Lage:** über den größten Teil oberflächlich."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-axillaris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-mediana-cubiti-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena basilica",
+     "url": "https://flexikon.doccheck.com/de/Vena_basilica"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-mediana-cubiti-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. mediana cubiti",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** quer durch die Ellenbeuge, verbindet V. cephalica und V. basilica.",
+    "**Klinik:** häufig gewählte Stelle für die Blutentnahme.",
+    "**Lage:** oberflächliche Hautvene."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-basilica-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena mediana cubiti",
+     "url": "https://flexikon.doccheck.com/de/Vena_mediana_cubiti"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-mediana-cubiti-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. mediana cubiti",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** quer durch die Ellenbeuge, verbindet V. cephalica und V. basilica.",
+    "**Klinik:** häufig gewählte Stelle für die Blutentnahme.",
+    "**Lage:** oberflächliche Hautvene."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-basilica-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena mediana cubiti",
+     "url": "https://flexikon.doccheck.com/de/Vena_mediana_cubiti"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-iliaca-communis-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. iliaca communis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** aus V. iliaca externa und interna nach oben und medial; beide Seiten bilden auf Höhe des 5. Lendenwirbels die V. cava inferior.",
+    "**Klinik:** Die rechte A. iliaca communis kreuzt über die linke Vene und kann sie einengen (May-Thurner-Syndrom)."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-cava-inferior"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-iliaca-externa-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena iliaca communis",
+     "url": "https://flexikon.doccheck.com/de/Vena_iliaca_communis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-iliaca-communis-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. iliaca communis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** aus V. iliaca externa und interna nach oben und medial; beide Seiten bilden auf Höhe des 5. Lendenwirbels die V. cava inferior.",
+    "**Klinik:** Die rechte A. iliaca communis kreuzt über die linke Vene und kann sie einengen (May-Thurner-Syndrom)."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-cava-inferior"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-iliaca-externa-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena iliaca communis",
+     "url": "https://flexikon.doccheck.com/de/Vena_iliaca_communis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-iliaca-externa-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. iliaca externa",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Unterrand des Leistenbands mit der A. iliaca externa ins kleine Becken; bildet mit der V. iliaca interna die V. iliaca communis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-iliaca-communis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena iliaca externa",
+     "url": "https://flexikon.doccheck.com/de/Vena_iliaca_externa"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-iliaca-externa-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. iliaca externa",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Unterrand des Leistenbands mit der A. iliaca externa ins kleine Becken; bildet mit der V. iliaca interna die V. iliaca communis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-iliaca-communis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena iliaca externa",
+     "url": "https://flexikon.doccheck.com/de/Vena_iliaca_externa"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-femoralis-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. femoralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Hiatus adductorius durch den Adduktorenkanal ins Trigonum femorale und durch die **Lacuna vasorum**; dann heißt sie V. iliaca externa.",
+    "**Nachbarn:** liegt in der Leiste medial der A. femoralis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-iliaca-externa-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-poplitea-r",
+      "v-saphena-magna-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena femoralis",
+     "url": "https://flexikon.doccheck.com/de/Vena_femoralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-femoralis-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. femoralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Hiatus adductorius durch den Adduktorenkanal ins Trigonum femorale und durch die **Lacuna vasorum**; dann heißt sie V. iliaca externa.",
+    "**Nachbarn:** liegt in der Leiste medial der A. femoralis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-iliaca-externa-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-poplitea-l",
+      "v-saphena-magna-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena femoralis",
+     "url": "https://flexikon.doccheck.com/de/Vena_femoralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-poplitea-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. poplitea",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** entsteht aus den Vv. tibiales anteriores und posteriores, zieht mit der A. poplitea durch die Kniekehle und den Hiatus adductorius.",
+    "**Zuflüsse:** unter anderem die V. saphena parva."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-femoralis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "vv-tibiales-anteriores-r",
+      "vv-tibiales-posteriores-r",
+      "v-saphena-parva-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-poplitea-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. poplitea",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** entsteht aus den Vv. tibiales anteriores und posteriores, zieht mit der A. poplitea durch die Kniekehle und den Hiatus adductorius.",
+    "**Zuflüsse:** unter anderem die V. saphena parva."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-femoralis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "vv-tibiales-anteriores-l",
+      "vv-tibiales-posteriores-l",
+      "v-saphena-parva-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "vv-tibiales-anteriores-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "Vv. tibiales anteriores",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** begleiten die A. tibialis anterior durch die Membrana interossea cruris; bilden mit den Vv. tibiales posteriores die V. poplitea.",
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    {
+     "titel": "DC: Arteria tibialis anterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "vv-tibiales-anteriores-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "Vv. tibiales anteriores",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** begleiten die A. tibialis anterior durch die Membrana interossea cruris; bilden mit den Vv. tibiales posteriores die V. poplitea.",
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    {
+     "titel": "DC: Arteria tibialis anterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "vv-tibiales-posteriores-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "Vv. tibiales posteriores",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** begleiten die A. tibialis posterior und den N. tibialis in der tiefen Flexorenloge.",
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    {
+     "titel": "DC: Arteria tibialis posterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "vv-tibiales-posteriores-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "Vv. tibiales posteriores",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** begleiten die A. tibialis posterior und den N. tibialis in der tiefen Flexorenloge.",
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    {
+     "titel": "DC: Arteria tibialis posterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-saphena-magna-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. saphena magna",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom medialen Fußrand **vor dem Malleolus medialis** an der Innenseite von Unterschenkel und Oberschenkel nach oben; durch den **Hiatus saphenus** in die V. femoralis.",
+    "**Besonderheit:** größte oberflächliche Vene des Beins."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena saphena magna",
+     "url": "https://flexikon.doccheck.com/de/Vena_saphena_magna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-saphena-magna-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. saphena magna",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom medialen Fußrand **vor dem Malleolus medialis** an der Innenseite von Unterschenkel und Oberschenkel nach oben; durch den **Hiatus saphenus** in die V. femoralis.",
+    "**Besonderheit:** größte oberflächliche Vene des Beins."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena saphena magna",
+     "url": "https://flexikon.doccheck.com/de/Vena_saphena_magna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-saphena-parva-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. saphena parva",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom lateralen Fußrand am Malleolus lateralis vorbei auf die Rückseite des Unterschenkels, mit dem N. suralis; zwischen den Köpfen des M. gastrocnemius in die V. poplitea.",
+    "**Lage:** oberflächlich; durch Perforansvenen mit den tiefen Venen verbunden."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena saphena parva",
+     "url": "https://flexikon.doccheck.com/de/Vena_saphena_parva"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-saphena-parva-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. saphena parva",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom lateralen Fußrand am Malleolus lateralis vorbei auf die Rückseite des Unterschenkels, mit dem N. suralis; zwischen den Köpfen des M. gastrocnemius in die V. poplitea.",
+    "**Lage:** oberflächlich; durch Perforansvenen mit den tiefen Venen verbunden."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena saphena parva",
+     "url": "https://flexikon.doccheck.com/de/Vena_saphena_parva"
+    }
+   ],
+   "abfragbar": false
+  }
+ ]
+}
