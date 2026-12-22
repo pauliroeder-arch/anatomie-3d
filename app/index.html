@@ -379,6 +379,16 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   background: var(--ton); box-shadow: 0 0 8px 2px color-mix(in srgb, var(--ton) 70%, transparent);
   opacity: var(--stand, 0); transform: scale(calc(.4 + var(--stand, 0) * .6));
 }
+/* Chip „Kapseln“ über (quer: neben) dem Eintrag Bänder: ein Tipp schaltet Kapseln und Sehnenscheiden, der Ring ist zugleich Farblegende */
+.huellen-chip {
+  --ton: #a98bdc;
+  position: absolute; z-index: 2; left: 25%; translate: -50% 0; bottom: calc(100% + var(--woelb) + 6px); display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 14px;
+  border-radius: 22px; color: var(--text); font: 600 14px/1 var(--ui); white-space: nowrap; cursor: pointer; animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
+}
+.huellen-chip i { width: 13px; height: 13px; border: 2px solid var(--ton); border-radius: 50%; transition: background-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus); }
+.huellen-chip[aria-pressed="true"] { border-color: var(--ton); }
+.huellen-chip[aria-pressed="true"] i { background: var(--ton); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ton) 70%, transparent); }
+body:has(:is(#karte, #heute, #pruefung, #faelle, #tour, #ebenen-blatt, #quizleiste):not([hidden])) .huellen-chip, .dock-leiste:not(:has(#ebene-baender:checked:not(:disabled))) .huellen-chip { display: none; }
 #ebenen-knopf { color: var(--leise); }
 #ebenen-knopf[aria-expanded="true"] { color: var(--eis); background: var(--eis-grund); }
 .regler {
@@ -884,6 +894,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .dock-item span { font-size: 11px; }
   /* Lichtpunkt rechts neben dem Symbol (nicht im Wort); der aktive Eintrag rückt nach rechts, zur Wölbung hin */
   .dock-item[data-ebene]::after { left: calc(50% + 19px); bottom: auto; top: calc(50% - 12.5px); }
+  .huellen-chip { left: calc(100% + var(--woelb) + 8px); top: 25%; bottom: auto; translate: 0 -50%; }
   .regler { position: absolute; left: calc(100% + 20px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
   .ebenen-blatt { width: 18rem; max-height: calc(100svh - var(--sicher-oben) - 24px); overflow: auto; }
   .chips, .zurueck-chip, .weg-chip { top: 10px; left: calc(var(--kasten-l) + 10px); }
@@ -1522,6 +1533,7 @@ body:has(#pruefung[data-tastatur="auf"]:not([hidden])) .kopf { visibility: hidde
       <label class="dock-item" data-ebene="muskeln"><input type="checkbox" role="switch" id="ebene-muskeln" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v4.2M16 24.8V29"/><path d="M16 7.2c-4.7 2.6-6.6 5.7-6.6 8.8s1.9 6.2 6.6 8.8c4.7-2.6 6.6-5.7 6.6-8.8s-1.9-6.2-6.6-8.8z"/><path d="M13.3 11c-1 3.3-1 6.7 0 10M18.7 11c1 3.3 1 6.7 0 10M16 9.4v13.2" stroke-width="1" opacity=".7"/></svg><span>Muskeln</span></label>
       <label class="dock-item" data-ebene="organe"><input type="checkbox" role="switch" id="ebene-organe" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.2 9.6c-4.2.2-6.6 3.7-6.1 7.9.6 4.9 4.5 8.6 9.3 10.7 1.1.5 2.2.4 3.1-.2 4.1-2.8 7.4-6.5 7.4-11.1 0-3.8-2.3-6.9-5.9-6.9-1.4 0-2.7.5-3.6 1.4"/><path d="M13 9.7V4.6M16.4 10.4V6.2c0-1.3 1-2.3 2.3-2.3h2.1M9.7 10.6 7.3 7.9M20.5 12.6c-1.6.8-2.6 2.4-2.6 4.4"/></svg><span>Organe</span></label>
       <button type="button" class="dock-item" id="ebenen-knopf" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5"/><path d="M16 6.5a9.5 9.5 0 0 1 0 19z" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M16 6.5v19"/></svg><span>Durchsicht</span></button>
+      <button type="button" id="huellen-chip" class="huellen-chip glas" aria-pressed="false" aria-label="Kapseln und Sehnenscheiden"><i aria-hidden="true"></i>Kapseln</button>
     </div>
   </nav>
   <div id="fehler" class="fehler" role="alert" hidden>

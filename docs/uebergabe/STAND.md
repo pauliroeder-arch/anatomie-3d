@@ -39,13 +39,15 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - Kapseln und Sehnenscheiden sind durchscheinend und beim Start aus; Schalter „Kapseln und Sehnenscheiden“ im Ebenen-Blatt. Gewählt oder isoliert sind sie immer zu sehen.
 - Alles aus 2e (`skript = false`) wird nicht abgefragt.
 - Fehler in den Quelldaten umgangen: Lig. laterale des Kiefergelenks (rechts/links vertauscht), Y-förmiges Retinaculum extensorum inferius (heißt dort „Superior fibular retinaculum“).
-- **Fehlt, weil Form oder Quelle fehlt:** Retinacula der Fibularismuskeln, Kapsel des oberen Sprunggelenks, Bursa olecrani, Bursa subtendinea m. subscapularis, Lig. meniscofemorale posterius; Schleimbeutel an Knöcheln, Ferse (Haut), Acromion (Haut), Sartorius, Teres major, Trapezius, Iliacus, Sitzbein.
+- Ergänzung (noch nicht live): 23 weitere Karten je Seite (Abschnitt 2f am Dateiende der Zusammenfassung): Bänder von Hand- und Fußwurzel, Lig. transversum humeri, Bursa ischiadica m. glutei maximi, Bursae gluteofemorales und andere.
+- **Keine passende Form in Z-Anatomy:** Retinacula der Fibularismuskeln, Kapsel des oberen Sprunggelenks, Bursa olecrani, Bursa subtendinea m. subscapularis, Lig. meniscofemorale posterius; Bursa des Teres major (liegt dort fälschlich im Humerus).
+- **Form vorhanden, aber kein Beleg in DocCheck oder Wikipedia:** Schleimbeutel an beiden Knöcheln, Ferse (Haut), Acromion (Haut), Sartorius, Trapezius, Iliacus, Ursprung des Biceps femoris.
 - **Bei jeder Änderung vor dem Live-Stellen:** neues `baender.glb` ins Artifact laden und `scripts/modell-assets.json` anpassen (solange ist ein Test in `npm test` rot).
 
 Zwei Browsertests schwanken unter Last, auch auf älteren Ständen: „Speicher hängt“ und „Notbremse: lange Bildzeit“.
 
 ## ✅ Fertig (nicht neu bauen)
-- [x] **Inhalt** (1328 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 309 Bänder, Kapseln, Schleimbeutel und Sehnenscheiden, 114 Gelenkknorpel, 74 Nerven, 55 Organe
+- [x] **Inhalt** (1374 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 355 Bänder, Kapseln, Schleimbeutel und Sehnenscheiden, 114 Gelenkknorpel, 74 Nerven, 55 Organe
 - [x] **Schädel, Hals, Organe in Kopf und Hals**
 - [x] **ZNS:** Gehirn, Rückenmark und passende Tour
 - [x] **Ansehen:** 5 Ebenen mit Durchsicht, Regions-Filter, Isolieren, Röntgenblick, Suche, 8 Lern-Touren, Engstellen der Nerven, Knochen-Relief, Drehpunkt folgt dem Zoom

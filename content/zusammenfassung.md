@@ -2029,3 +2029,50 @@ Je ein Satz „Klinik:“, nur wo die Quellen etwas hergeben. Muskeln ohne Eintr
 | **Plexus brachialis** | Klinik: Armplexuslähmung nach Wurzelabriss durch Zug oder Geburtstrauma; **obere (Erb-Duchenne)** und **untere (Klumpke)** Lähmung, siehe 8a (DC) | Obere Plexuslähmung (Erb-Duchenne); Untere Plexuslähmung (Klumpke) | [DC](https://flexikon.doccheck.com/de/Plexus_brachialis) |
 
 **Nicht gefunden (bewusst weggelassen):** N. axillaris (DC-Artikel ohne Klinik-Abschnitt), Gesäßmuskeln einzeln bis auf Gluteus medius, Obturatorius internus/externus, Gemelli, Sartorius, Popliteus, Gastrocnemius/Soleus (WP-Klinik betrifft nur Tiere), Extensor- und Fibularis-Muskeln einzeln (Klinik dort nur über Nerv/Steppergang).
+
+## 2f. Weitere Schleimbeutel, Bänder und Sehnenscheiden (Ergänzung zu 2e)
+
+Aus Nachschlagewerken zusammengestellt, in eigenen Worten und nur aus gelesenen Seiten des DocCheck Flexikons (DC) und der deutschen Wikipedia (WP). Wo eine Quelle nichts nennt, fehlt die Angabe. Steht am Ende der Datei, damit Zeilenangaben auf ältere Abschnitte gültig bleiben.
+
+### Ergänzung: Schleimbeutel
+- **Bursae gluteofemorales**: **Lage:** zwischen der Sehne des M. gluteus maximus und der Tuberositas glutea.
+- **Bursa ischiadica m. glutei maximi**: **Funktion:** polstert zusammen mit weiteren Schleimbeuteln die Ansatz- und Auflagestellen des M. gluteus maximus.
+- **Bursa subtendinea m. obturatorii interni**: **Lage:** am Ansatz des M. obturatorius internus am Femur, nicht bei jedem Menschen vorhanden.
+
+Quellen: [WP: Musculus gluteus maximus](https://de.wikipedia.org/wiki/Musculus_gluteus_maximus), [WP: Musculus obturatorius internus](https://de.wikipedia.org/wiki/Musculus_obturatorius_internus)
+
+### Ergänzung: Fuß
+- **Lig. talocalcaneum anterius**: **Verlauf:** im Sinus tarsi von der Oberseite des Calcaneus steil nach vorne oben zur Außenseite des Collum tali. **Funktion:** stabilisiert mit dem Lig. talocalcaneum interosseum das untere Sprunggelenk. **Klinik:** vor allem bei Inversionsverletzungen gefährdet.
+- **Ligg. cuneonavicularia**: **Verlauf:** vom Os naviculare zu den drei Ossa cuneiformia, dorsal und plantar. **Funktion:** stabilisieren die Articulatio cuneonavicularis.
+- **Lig. cuboideonaviculare**: **Verlauf:** vom Os cuboideum zum Os naviculare, je ein Band dorsal und plantar.
+- **Lig. cuneocuboideum**: **Verlauf:** verbindet das Os cuneiforme laterale mit dem Os cuboideum: dorsal, plantar und dazwischen (interosseum). **Funktion:** Der tiefe Anteil stabilisiert die Articulatio cuneocuboidea.
+- **Ligg. intercuneiformia**: **Verlauf:** kurze Faserzüge zwischen den drei Ossa cuneiformia: dorsal, plantar und dazwischen (interossea). **Funktion:** Die tiefen Anteile stützen das Quergewölbe des Fußes mit.
+- **Ligg. cuneometatarsalia interossea**: **Verlauf:** zwischen den einander zugewandten Flächen der Ossa cuneiformia und der Basen der Mittelfußknochen. **Funktion:** stabilisieren die Tarsometatarsalgelenke.
+- **Ligg. metatarsalia**: **Verlauf:** quer zwischen den Basen der Mittelfußknochen II bis V: dorsal, plantar und dazwischen (interossea). **Funktion:** stabilisieren mit ihren queren Zügen das Quergewölbe des Fußes.
+- **Lig. metatarsale transversum superficiale**: **Verlauf:** quere Faserzüge auf Höhe der Metatarsalköpfchen, die die Plantaraponeurose verspannen. **Funktion:** stabilisiert das Quergewölbe des Vorfußes.
+
+Quellen: [DC: Ligamentum talocalcaneum anterius](https://flexikon.doccheck.com/de/Ligamentum_talocalcaneum_anterius), [DC: Ligamenta cuneonavicularia dorsalia](https://flexikon.doccheck.com/de/Ligamenta_cuneonavicularia_dorsalia), [DC: Ligamenta cuneonavicularia plantaria](https://flexikon.doccheck.com/de/Ligamenta_cuneonavicularia_plantaria), [DC: Ligamentum cuboideonaviculare dorsale](https://flexikon.doccheck.com/de/Ligamentum_cuboideonaviculare_dorsale), [DC: Ligamentum cuboideonaviculare plantare](https://flexikon.doccheck.com/de/Ligamentum_cuboideonaviculare_plantare), [DC: Ligamentum cuneocuboideum dorsale](https://flexikon.doccheck.com/de/Ligamentum_cuneocuboideum_dorsale), [DC: Ligamentum cuneocuboideum plantare](https://flexikon.doccheck.com/de/Ligamentum_cuneocuboideum_plantare), [DC: Ligamentum cuneocuboideum interosseum](https://flexikon.doccheck.com/de/Ligamentum_cuneocuboideum_interosseum), [DC: Ligamenta intercuneiformia dorsalia](https://flexikon.doccheck.com/de/Ligamenta_intercuneiformia_dorsalia), [DC: Ligamenta intercuneiformia plantaria](https://flexikon.doccheck.com/de/Ligamenta_intercuneiformia_plantaria), [DC: Ligamenta intercuneiformia interossea](https://flexikon.doccheck.com/de/Ligamenta_intercuneiformia_interossea), [DC: Ligamenta cuneometatarsalia interossea](https://flexikon.doccheck.com/de/Ligamenta_cuneometatarsalia_interossea), [DC: Ligamenta metatarsalia dorsalia](https://flexikon.doccheck.com/de/Ligamenta_metatarsalia_dorsalia), [DC: Ligamenta metatarsalia plantaria](https://flexikon.doccheck.com/de/Ligamenta_metatarsalia_plantaria), [DC: Ligamenta metatarsalia interossea](https://flexikon.doccheck.com/de/Ligamenta_metatarsalia_interossea), [DC: Ligamentum metatarsale transversum superficiale](https://flexikon.doccheck.com/de/Ligamentum_metatarsale_transversum_superficiale)
+
+### Ergänzung: Schulter, Brustkorb und Kopf
+- **Lig. transversum humeri**: **Verlauf:** verbindet Tuberculum majus und Tuberculum minus und überbrückt den Sulcus intertubercularis. **Funktion:** hält die Sehne des Caput longum des M. biceps brachii im Sulcus. **Deutung:** Manche Autoren sehen darin nur Ausläufer des M. subscapularis oder der Gelenkkapsel.
+- **Lig. capitis costae intraarticulare**: **Verlauf:** von der Crista capitis costae am Rippenkopf zur benachbarten Bandscheibe. **Funktion:** teilt das Rippenkopfgelenk in zwei Kammern. **Vorkommen:** fehlt an der 1., 11. und 12. Rippe.
+- **Lig. pterygospinale**: **Verlauf:** von der Lamina lateralis des Processus pterygoideus zur Spina ossis sphenoidalis, also innerhalb des Keilbeins. **Klinik:** Verknöchert es, kann es den N. mandibularis einengen oder reizen.
+
+Quellen: [DC: Ligamentum transversum humeri](https://flexikon.doccheck.com/de/Ligamentum_transversum_humeri), [DC: Ligamentum capitis costae intraarticulare](https://flexikon.doccheck.com/de/Ligamentum_capitis_costae_intraarticulare), [DC: Ligamentum pterygospinale](https://flexikon.doccheck.com/de/Ligamentum_pterygospinale)
+
+### Ergänzung: Hand
+- **Lig. radioscaphocapitatum**: **Verlauf:** palmar vom unteren Ende des Radius über das Os scaphoideum zum Os capitatum. **Zuordnung:** gehört zum Lig. radiocarpale palmare.
+- **Lig. ulnocarpale dorsale**: **Verlauf:** vom Processus styloideus ulnae zur Rückseite der Handwurzelknochen.
+- **Ligg. intercarpalia dorsalia**: **Verlauf:** quer über die Rückseite der Handwurzel, verbinden die Handwurzelknochen untereinander. **Zuordnung:** Teil der Bandmanschette rund um die Handwurzel.
+- **Ligg. intercarpalia palmaria**: **Verlauf:** kurze Bänder, die auf der Palmarseite die Handwurzelknochen untereinander verbinden. **Vergleich:** stärker als die Ligg. intercarpalia dorsalia.
+- **Ligg. intercarpalia interossea**: **Verlauf:** kurz und tief in den Gelenkspalten zwischen benachbarten Handwurzelknochen. **Funktion:** verhindern, dass die Gelenkspalten klaffen, lassen aber kleine Verschiebungen zu.
+- **Ligg. carpometacarpalia**: **Verlauf:** kurze, straffe Züge von der distalen Reihe der Handwurzelknochen zu den Basen der Mittelhandknochen II bis V, dorsal und palmar.
+- **Ligg. metacarpalia**: **Verlauf:** kurz und straff zwischen den Basen der Mittelhandknochen II bis V: dorsal, palmar und dazwischen (interossea). **Funktion:** schränken die Beweglichkeit zwischen den Mittelhandknochen ein, erlauben aber kleine Verschiebungen.
+
+Quellen: [DC: Ligamentum radioscaphocapitatum](https://flexikon.doccheck.com/de/Ligamentum_radioscaphocapitatum), [DC: Ligamentum ulnocarpale dorsale](https://flexikon.doccheck.com/de/Ligamentum_ulnocarpale_dorsale), [DC: Ligamenta intercarpalia dorsalia](https://flexikon.doccheck.com/de/Ligamenta_intercarpalia_dorsalia), [DC: Ligamenta intercarpalia palmaria](https://flexikon.doccheck.com/de/Ligamenta_intercarpalia_palmaria), [DC: Ligamenta intercarpalia interossea](https://flexikon.doccheck.com/de/Ligamenta_intercarpalia_interossea), [DC: Ligamenta carpometacarpalia dorsalia](https://flexikon.doccheck.com/de/Ligamenta_carpometacarpalia_dorsalia), [DC: Ligamenta carpometacarpalia palmaria](https://flexikon.doccheck.com/de/Ligamenta_carpometacarpalia_palmaria), [DC: Ligamenta metacarpalia dorsalia](https://flexikon.doccheck.com/de/Ligamenta_metacarpalia_dorsalia), [DC: Ligamenta metacarpalia palmaria](https://flexikon.doccheck.com/de/Ligamenta_metacarpalia_palmaria), [DC: Ligamenta metacarpalia interossea](https://flexikon.doccheck.com/de/Ligamenta_metacarpalia_interossea)
+
+### Ergänzung: Sehnenscheiden
+- **Vagina tendinis musculi flexoris carpi radialis**: **Lage:** radial neben dem Karpaltunnel, durch Bindegewebe von ihm getrennt. **Inhalt:** die Sehne des M. flexor carpi radialis.
+- **Vagina plantaris tendinis musculi fibularis longi**: **Inhalt:** die Sehne des M. fibularis longus, wo sie am Os cuboideum in die Fußsohle zieht.
+
+Quellen: [DC: Karpaltunnel](https://flexikon.doccheck.com/de/Karpaltunnel), [WP: Musculus flexor carpi radialis](https://de.wikipedia.org/wiki/Musculus_flexor_carpi_radialis), [DC: Musculus fibularis longus](https://flexikon.doccheck.com/de/Musculus_fibularis_longus), [DC: Musculus adductor hallucis](https://flexikon.doccheck.com/de/Musculus_adductor_hallucis)

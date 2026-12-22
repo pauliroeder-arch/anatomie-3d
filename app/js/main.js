@@ -265,6 +265,7 @@ atlas.zeigeHuellen = async (an) => {
     atlas.viewer?.setzeHuellen(wert);
     const schalter = document.getElementById("huellen-an");
     if (schalter) schalter.checked = wert;
+    document.getElementById("huellen-chip")?.setAttribute("aria-pressed", String(wert));
   };
   setze(Boolean(an));
   if (!huellenAn || anzeige.baender) return true;
@@ -280,6 +281,7 @@ atlas.huellenRuhen = (grund, an) => {
   atlas.viewer?.setzeHuellenRuhen(huellenGruende.size > 0);
 };
 document.getElementById("huellen-an")?.addEventListener("change", (e) => atlas.zeigeHuellen(e.target.checked));
+document.getElementById("huellen-chip")?.addEventListener("click", () => atlas.zeigeHuellen(!huellenAn));
 
 /** „Nur diese Ebene“: sie geht an, alle anderen aus. */
 atlas.nurEbene = async (name) => {

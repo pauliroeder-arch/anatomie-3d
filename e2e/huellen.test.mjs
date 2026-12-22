@@ -77,3 +77,22 @@ test("Bänder aus: auch der Schalter der Hüllen steht auf aus", async () => {
   await seite.evaluate(() => window.__atlas.zeigeEbene("baender", true));
   assert.equal(await zuSehen("capsula-genus-r"), false);
 });
+
+test("Chip „Kapseln“: nur bei eingeschalteten Bändern zu sehen, schaltet mit einem Tipp, groß genug und frei", async () => {
+  await seite.evaluate(async () => { const a = window.__atlas; a.schliesseKarte?.(); a.zeigeHuellen(false); await a.zeigeEbene("baender", false); });
+  const chip = seite.locator("#huellen-chip");
+  await seite.locator("#karte").waitFor({ state: "hidden" });
+  assert.equal(await chip.isVisible(), false);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("baender", true));
+  await chip.waitFor({ state: "visible" });
+  const k = await chip.boundingBox();
+  assert.ok(k.height >= 44 && k.x >= 0 && k.x + k.width <= 390, JSON.stringify(k));
+  await chip.tap();
+  assert.equal(await zuSehen("capsula-coxae-r"), true);
+  assert.equal(await chip.getAttribute("aria-pressed"), "true");
+  assert.equal(await seite.locator("#huellen-an").isChecked(), true);
+  await chip.tap();
+  assert.equal(await zuSehen("capsula-coxae-r"), false);
+  await seite.evaluate(() => window.__atlas.waehle("femur-r"));
+  assert.equal(await chip.isVisible(), false, "eine offene Karte geht vor");
+});

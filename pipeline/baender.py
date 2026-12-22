@@ -49,7 +49,7 @@ class Band:
     hinweis: str = ""
     flaeche: bool = False  # dünne offene Fläche: wird von beiden Seiten gezeichnet, statt geschlossen zu werden
     ohne_an: list[str] = field(default_factory=list)  # Knochen (Z-Anatomy): Flächen, die ihnen am nächsten liegen, entfallen
-    skript: bool = True  # false: steht nicht im Skript (Abschnitt 2e aus Nachschlagewerken); die Karte sagt es
+    skript: bool = True  # false: steht nicht im Skript (Abschnitte 2e und 2f aus Nachschlagewerken); die Karte sagt es
     mittig: bool = False  # unpaarig (Wirbelsäule): ID ohne Seitenendung, kein linker Zwilling, keine Seite
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
@@ -69,8 +69,14 @@ def _eintrag(roh: Any) -> Band:
     return Band(**roh)
 
 
+# Objekte ohne Gegenstück „.l“: Links heißt dort wie rechts, nur ohne Endung (liegt bei +x).
+_LINKS_OHNE_ENDUNG = {"Intra-articular ligament of head of rib.r"}
+
+
 def _links(name: str) -> str:
     """Das Objekt der Gegenseite. Auch .l → .r: Beim Lig. laterale des Kiefergelenks sind die Seiten in Z-Anatomy vertauscht."""
+    if name in _LINKS_OHNE_ENDUNG:
+        return name[:-2]
     return name[:-2] + {".r": ".l", ".l": ".r"}[name[-2:]] if name[-2:] in (".r", ".l") else name
 
 

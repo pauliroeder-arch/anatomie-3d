@@ -43,7 +43,9 @@ def test_zwillinge(baender):
     assert len(baender) == 2 * len(rechts) + 11
     for b in links:
         assert b.id.endswith("-l") and b.seite == "links"
-        if b.id != "lig-laterale-temporomandibularis-l":  # dort sind die Seiten in Z-Anatomy vertauscht
+        if b.id == "lig-capitis-costae-intraarticulare-l":  # dort heißt links wie rechts, nur ohne Endung
+            assert b.zanatomy == ["Intra-articular ligament of head of rib"]
+        elif b.id != "lig-laterale-temporomandibularis-l":  # dort sind die Seiten in Z-Anatomy vertauscht
             assert all(n.endswith(".l") for n in b.zanatomy)
     patellae = next(b for b in links if b.id == "lig-patellae-l")
     assert patellae.unterhalb == "Patella.l"
@@ -56,7 +58,7 @@ def test_alle_angaben_stehen_in_der_zusammenfassung(baender, zf):
 
     assert pruefe_baender(baender, zf) == []
     abschnitt = normal("\n".join(zf._abschnitt("1. Ebenen des Modells")))
-    for gruppe in GRUPPEN[:6]:  # Abschnitt 1 beschreibt nur die Ebene 2 des Beins; alles andere steht in 2c bis 2e
+    for gruppe in GRUPPEN[:6]:  # Abschnitt 1 beschreibt nur die Ebene 2 des Beins; alles andere steht in 2c bis 2f
         assert f"{gruppe}:" in abschnitt
 
 
