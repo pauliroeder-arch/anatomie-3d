@@ -11,6 +11,7 @@
     "modell-knorpel": "gltfpack -i build/knorpel.glb -o app/models/knorpel.glb -kn -km -cc",
     "modell-nerven": "gltfpack -i build/nerven.glb -o app/models/nerven.glb -kn -km -cc",
     "modell-organe": "gltfpack -i build/organe.glb -o app/models/organe.glb -kn -km -si 0.15 -cc",
+    "modell-haut": "gltfpack -i build/haut.glb -o app/models/haut.glb -kn -km -si 0.6 -cc",
     "importmap": "node scripts/importmap.mjs",
     "einzeldatei": "node scripts/einzeldatei.mjs",
     "web": "node scripts/web.mjs",

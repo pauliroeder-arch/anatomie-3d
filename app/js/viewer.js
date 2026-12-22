@@ -889,7 +889,7 @@ class Viewer {
     return this.#wegAnim.size > 0;
   }
 
-  /** Rückruf für einen Tipp: ID eines Markers oder Knochens, sonst null (Hintergrund). */
+  /** Rückruf für einen Tipp: ID eines Markers oder Knochens, sonst null (Hintergrund), und der Ort {x, y}. */
   beiTipp(rueckruf) {
     this.#beiTipp = rueckruf;
   }
@@ -1628,7 +1628,7 @@ class Viewer {
       return;
     }
     this.#letzterTipp = { x: ereignis.clientX, y: ereignis.clientY, zeit: ereignis.timeStamp, id, netz };
-    this.#beiTipp?.(id);
+    this.#beiTipp?.(id, { x: ereignis.clientX, y: ereignis.clientY }); // Ort: für Haut und Marker (Tasten)
   };
 
   #zeigerWeg = (ereignis) => this.#zeiger.delete(ereignis.pointerId);

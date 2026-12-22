@@ -372,6 +372,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
     /** Karte zeigen (modell null → verbergen); beiSchliessen gilt auch für Escape. Rückrufe wie zeigeKarte in karte.js. */
     zeigeKarte(modell, rueckrufe) {
       schliesseKarte = rueckrufe.beiSchliessen;
+      delete karte.dataset.tast;
       zeigeKarte(karte, modell, rueckrufe);
       if (modell) rueckweg?.halte("karte", () => schliesseKarte());
       else rueckweg?.loese("karte");
@@ -594,6 +595,25 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
       verberge() {
         schliesseKarte = () => {};
         delete karte.dataset.bewegung;
+        karte.hidden = true;
+        karte.replaceChildren();
+        rueckweg?.loese("karte");
+      },
+    },
+    /** Tast-Übung: eigenes Blatt in der Karte, wie `bewegungKarte`. */
+    tastKarte: {
+      zeige(baue, beiSchliessen) {
+        schliesseKarte = beiSchliessen ?? (() => {});
+        karte.hidden = false;
+        karte.dataset.typ = "";
+        karte.dataset.art = "";
+        karte.classList.remove("voll");
+        baue(karte);
+        rueckweg?.halte("karte", () => schliesseKarte());
+      },
+      verberge() {
+        schliesseKarte = () => {};
+        delete karte.dataset.tast;
         karte.hidden = true;
         karte.replaceChildren();
         rueckweg?.loese("karte");

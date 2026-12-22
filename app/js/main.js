@@ -25,6 +25,8 @@ import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 import { erstelleBewegung, ladeBewegungen } from "./bewegungsblatt.js";
 import { PRAEFIX as BEWEGUNG_PRAEFIX, bewegungName, gelenkName } from "./bewegung.js";
+import { erstelleTastModus } from "./tastmodus.js";
+import { ladeTasten } from "./tasten.js";
 
 // Zurück-Geste: schließt zuerst die oberste offene Ebene (Karte, Blatt, Dialog), erst ganz unten verlässt sie die App.
 const rueckweg = erstelleRueckwegStapel({ fenster: window });
@@ -127,6 +129,10 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   if (struktur?.typ === "nerv" && !atlas.quiz?.an() && !ohneGebiet) zeigeGebiet(struktur);
   return true;
 };
+
+// Nach atlas.waehle: der Tast-Modus beendet sich, wenn etwas anderes gewählt wird.
+const tasten = erstelleTastModus({ atlas, ui, fortschritt, ladeModell: () => ladeBytes("haut") }); // Haut und Tast-Übung (P11)
+atlas.tasten = tasten;
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
 function zielpunkt(struktur) {
@@ -366,6 +372,7 @@ atlas.setzeDoppeltippZiel = (rueckruf) => {
   quizDoppeltipp = rueckruf;
 };
 function nimmWeg(id) {
+  if (tasten.aktiv()) return false; // in der Tast-Übung wird nichts weggenommen
   if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
   if (!atlas.viewer?.nimmWeg(id)) return false;
   // Die Karte schließt, wenn sie zur Struktur gehört: sie selbst oder ein Knochenpunkt auf ihr.
@@ -411,6 +418,10 @@ const engstellenGeladen = ladeEngstellen(document).then(
   },
   (fehler) => console.error("Engstellen nicht geladen:", fehler), // ohne Engstellen bleibt der Rest bedienbar
 );
+const tastenGeladen = ladeTasten(document).then(
+  (liste) => tasten.setzeListe(liste),
+  (fehler) => console.error("Tastpunkte nicht geladen:", fehler), // ohne sie bleibt der Rest bedienbar
+);
 const bewegungenGeladen = ladeBewegungen(document).then(
   (liste) => bewegung.setzeListe(liste),
   (fehler) => console.error("Bewegungen nicht geladen:", fehler), // ohne Bewegungen bleibt der Rest bedienbar
@@ -420,7 +431,7 @@ const zustand = new Promise((weiter) => {
   else weiter(hot?.data ?? {});
 });
 
-atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen]).then(([, , daten]) => {
+atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen]).then(([, , daten]) => {
   stelleWiederHer(daten);
   return atlas;
 });
@@ -442,6 +453,7 @@ function zeigeKarte(struktur, zusatz = "") {
     fokus: [...fokusKnoepfe(struktur), ...bewegungsKnoepfe(struktur)],
   });
   if (modell) engstellen.ergaenzeKarte(struktur); // Nerv: Abschnitt „Engstellen“ mit „Lähmungsbild zeigen“
+  if (modell) tasten.ergaenzeKarte(struktur); // tastbar: Abschnitt „Tasten“
 }
 
 /** Knopf „Bewegungen“ in Knochen-, Knorpel- und Muskelkarten: die Bewegungen dieses Gelenks bzw. Muskels. Im Quiz keiner. */
@@ -697,6 +709,14 @@ function ladeEbene(name) {
   return ebeneGeladen[name];
 }
 
+/** Bytes eines Modells außerhalb der Ebenen (Haut). */
+async function ladeBytes(name) {
+  const quelle = await modellQuelle(name);
+  if (typeof quelle !== "string") return quelle;
+  const { ladeMitFortschritt } = await import("./viewer.js");
+  return ladeMitFortschritt(quelle, () => {});
+}
+
 const KONTEXT_HINWEIS = "3D-Ansicht wird neu aufgebaut …";
 
 async function ladeAnsicht() {
@@ -718,7 +738,7 @@ async function ladeAnsicht() {
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiDoppeltipp(nimmWeg);
     atlas.viewer.beiWeggenommen((ids) => ui.zeigeWeg(ids.length));
-    atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
+    atlas.viewer.beiTipp((id, ort) => (tippZiel ? tippZiel(id, ort) : tasten.tippeMarker(ort) || atlas.waehle(id, { fliegen: false })));
     atlas.viewer.beiKontext((zustand) => {
       if (zustand === "verloren") ui.zeigeHinweis(KONTEXT_HINWEIS);
       else if (zustand === "zurueck") ui.verbirgHinweis(KONTEXT_HINWEIS);
