@@ -942,7 +942,7 @@ quelle = "doccheck-scalenus-anterior"
 karte_ursprung = "Ursprünge des Musculus scalenus anterior sind die Tubercula anteriora der Processus transversi der Halswirbel 3-6."
 karte_ansatz = "Nach schrägem Verlauf nach kaudal setzt der Musculus scalenus anterior am Tuberculum musculi scaleni anterioris der 1. Rippe an."
 karte_innervation = "Die Innervation des Musculus scalenus anterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C5-7."
-karte_funktion = "Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel."
+karte_funktion = "Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel. … Ist der Thorax fixiert, bewirkt der Musculus scalenus anterior bei beidseitiger Kontraktion eine Flexion der HWS. … Bei einseitiger Kontraktion wirkt der Muskel bei der Lateralflexion der Halswirbelsäule zur gleichen Seite mit, sowie an der Rotation zur Gegenseite."
 knochen = ["vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "costa-1-r"]
 
 [[muskel]]
@@ -956,7 +956,7 @@ quelle = "doccheck-scalenus-medius"
 karte_ursprung = "Ursprünge des Musculus scalenus medius sind die Querfortsätze der Halswirbel 2 oder 3 bis 7."
 karte_ansatz = "Ansatz des Musculus scalenus ist meistens die 1. Rippe, dorsal des Verlaufs der Arteria subclavia, gelegentlich auch die Außenfläche der 2. Rippe."
 karte_innervation = "Die Innervation des Musculus scalenus medius erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C4-7."
-karte_funktion = "Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen)."
+karte_funktion = "Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen). … Bei einseitiger Kontraktion und fixiertem Thorax (Punctum fixum an den Rippen) bewirkt der Musculus scalenus medius eine Lateralflexion des Halses zur gleichen Seite (ipsilateral)."
 knochen = ["vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "costa-1-r", "costa-2-r"]
 
 [[muskel]]
@@ -970,7 +970,7 @@ quelle = "doccheck-scalenus-posterior"
 karte_ursprung = "Ursprung des Musculus scalenus posterior sind die Tubercula posteriora der Querfortsätze von Halswirbel 5 und 6."
 karte_ansatz = "Ansatz ist die Außenfläche der 2. Rippe, gelegentlich auch der 3. Rippe."
 karte_innervation = "Die Innervation des Musculus scalenus posterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C7 und C8."
-karte_funktion = "Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel."
+karte_funktion = "Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel. Bei einseitiger Kontraktion kann der Muskel die Halswirbelsäule geringfügig neigen."
 knochen = ["vertebra-c5", "vertebra-c6", "costa-2-r"]
 
 [[muskel]]
@@ -1105,8 +1105,8 @@ latein = "M. longus colli"
 region = "Hals"
 zanatomy = ["Longus colli muscle.r"]
 quelle = "doccheck-longus-colli"
-karte_ursprung = "Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels."
-karte_ansatz = "Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). … Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels."
+karte_ursprung = "Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels. … Die Pars obliqua inferior ist der kleinste Teil des Muskels. Er entspringt an den anterioren Flächen der Wirbelkörper der 1. bis 3. Brustwirbel."
+karte_ansatz = "Pars obliqua superior: Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). Pars recta: Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels. Pars obliqua inferior: Von hier ziehen die Fasern schräg nach lateral und inserieren an den anterioren Tuberkeln der Processus transversi des 5. und 6. Halswirbels."
 karte_innervation = "Die Innervation des Musculus longus colli erfolgt durch die Rami ventrales der Spinalnerven C2-C7 (C1-C8) bzw. über die prävertebralen Äste des Plexus cervicalis."
 karte_funktion = "Der Musculus longus colli bewirkt eine Flexion (Beugung) von Kopf und Hals nach vorne. Bei einseitiger Kontraktion erzeugt er eine Rotation zur gleichen Seite (Pars superior) bzw. zur Gegenseite (Pars inferior)."
 knochen = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3"]

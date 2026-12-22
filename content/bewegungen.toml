@@ -138,6 +138,7 @@ agonisten = [
 synergisten = [
   "piriformis-r",
   "gluteus-maximus-r",
+  "sartorius-r",
 ]
 antagonisten = [
   "adductor-magnus-r",
@@ -148,6 +149,9 @@ antagonisten = [
   "obturatorius-externus-r",
   "gluteus-maximus-r",
   "quadratus-femoris-r",
+  "obturatorius-internus-r",
+  "gemellus-superior-r",
+  "iliacus-r",
 ]
 teilweise_gegenlaeufig = ["gluteus-maximus-r"]
 rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
@@ -186,6 +190,9 @@ synergisten = [
   "gracilis-r",
   "gluteus-maximus-r",
   "quadratus-femoris-r",
+  "obturatorius-internus-r",
+  "gemellus-superior-r",
+  "iliacus-r",
 ]
 antagonisten = [
   "gluteus-medius-r",
@@ -193,6 +200,7 @@ antagonisten = [
   "tensor-fasciae-latae-r",
   "piriformis-r",
   "gluteus-maximus-r",
+  "sartorius-r",
 ]
 teilweise_gegenlaeufig = ["gluteus-maximus-r"]
 rang = { "1" = ["adductor-magnus-r"], "2" = ["adductor-longus-r"] }
@@ -241,6 +249,9 @@ antagonisten = [
   "biceps-femoris-caput-longum-r",
   "psoas-major-r",
   "iliacus-r",
+  "obturatorius-externus-r",
+  "pectineus-r",
+  "adductor-longus-r",
 ]
 teilweise_gegenlaeufig = ["adductor-magnus-r", "gluteus-medius-r", "gluteus-minimus-r"]
 rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
@@ -283,6 +294,9 @@ synergisten = [
   "biceps-femoris-caput-longum-r",
   "psoas-major-r",
   "iliacus-r",
+  "obturatorius-externus-r",
+  "pectineus-r",
+  "adductor-longus-r",
 ]
 antagonisten = [
   "gluteus-medius-r",
@@ -1709,6 +1723,8 @@ antagonisten = [
   "lumbricales-manus-r",
   "interossei-palmares-r",
   "interossei-dorsales-manus-r",
+  "extensor-indicis-r",
+  "extensor-digiti-minimi-r",
 ]
 hinweis = "Drei Quellen; PMC9218764 und WP-Finger gleiche Zahl, evtl. gleiche Primärquelle."
 quellen = [
@@ -1739,6 +1755,8 @@ antagonisten = [
   "lumbricales-manus-r",
   "interossei-palmares-r",
   "interossei-dorsales-manus-r",
+  "extensor-indicis-r",
+  "extensor-digiti-minimi-r",
 ]
 hinweis = "Spanne 70–82°: Tabellen/WP 70°, Messstudie Zeigefinger ca. 82°. Arbeitsweise: Flexor digitorum profundus = Ursprung der Mm. lumbricales"
 quellen = [
@@ -1789,7 +1807,10 @@ agonisten = [
   "interossei-palmares-r",
   "interossei-dorsales-manus-r",
 ]
-synergisten = []
+synergisten = [
+  "extensor-indicis-r",
+  "extensor-digiti-minimi-r",
+]
 antagonisten = [
   "flexor-digitorum-superficialis-r",
   "flexor-digitorum-profundus-r",
@@ -2155,12 +2176,9 @@ agonisten = [
   "obliquus-internus-abdominis-r",
   "multifidi-l",
 ]
-synergisten = [
-  "longissimus-capitis-r",
-  "trapezius-descendens-l",
-]
+synergisten = []
 antagonisten = []
-hinweis = "Rumpfrotation (BWS+LWS) nach rechts: Obliquus externus, Multifidi und Trapezius (Pars descendens) drehen zur Gegenseite, deshalb arbeiten hier die linken; der Obliquus internus dreht zur eigenen Seite (DC). Die HWS-Rotation liegt deutlich höher: 80° je Seite (AMBOSS, WikEM); sie ist hier nicht in den Mittelwert gemischt. Rotation im Atlantoaxialgelenk allein etwa 30° je Seite (DC-HWS)."
+hinweis = "Rumpfrotation (BWS+LWS) nach rechts: Obliquus externus und Multifidi drehen zur Gegenseite, deshalb arbeiten hier die linken; der Obliquus internus dreht zur eigenen Seite (DC). Die HWS-Rotation liegt deutlich höher: 80° je Seite (AMBOSS, WikEM); sie ist hier nicht in den Mittelwert gemischt. Rotation im Atlantoaxialgelenk allein etwa 30° je Seite (DC-HWS)."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
   "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",

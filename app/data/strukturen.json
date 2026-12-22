@@ -9628,7 +9628,7 @@
    ],
    "radius": 0.02,
    "kern": [
-    "**U:** Latissimus dorsi, M. obliquus internus abdominis, M. transversus abdominis, M. quadratus lumborum, M. iliocostalis lumborum, Mm. multifidi",
+    "**U:** Gluteus maximus, Latissimus dorsi, M. obliquus internus abdominis, M. transversus abdominis, M. quadratus lumborum, M. iliocostalis lumborum, Mm. multifidi",
     "**A:** M. obliquus externus abdominis",
     "**Tastbar:** ja",
     "**Knochen:** Os coxae"
@@ -9643,6 +9643,7 @@
    "im_skript": true,
    "abfrage": {
     "U": [
+     "gluteus-maximus-r",
      "latissimus-dorsi-r",
      "obliquus-internus-abdominis-r",
      "transversus-abdominis-r",
@@ -9676,7 +9677,7 @@
    ],
    "radius": 0.02,
    "kern": [
-    "**U:** Latissimus dorsi, M. obliquus internus abdominis, M. transversus abdominis, M. quadratus lumborum, M. iliocostalis lumborum, Mm. multifidi",
+    "**U:** Gluteus maximus, Latissimus dorsi, M. obliquus internus abdominis, M. transversus abdominis, M. quadratus lumborum, M. iliocostalis lumborum, Mm. multifidi",
     "**A:** M. obliquus externus abdominis",
     "**Tastbar:** ja",
     "**Knochen:** Os coxae"
@@ -9691,6 +9692,7 @@
    "im_skript": true,
    "abfrage": {
     "U": [
+     "gluteus-maximus-l",
      "latissimus-dorsi-l",
      "obliquus-internus-abdominis-l",
      "transversus-abdominis-l",
@@ -10112,7 +10114,7 @@
    ],
    "radius": 0.02,
    "kern": [
-    "**U:** Gluteus maximus (Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale), Gluteus medius (Facies glutea zwischen Linea glutea posterior und anterior)",
+    "**U:** Gluteus maximus (Crista iliaca, Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum und Os coccygis, Fascia thoracolumbalis, Lig. sacrotuberale), Gluteus medius (Facies glutea zwischen Linea glutea posterior und anterior)",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -10151,7 +10153,7 @@
    ],
    "radius": 0.02,
    "kern": [
-    "**U:** Gluteus maximus (Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale), Gluteus medius (Facies glutea zwischen Linea glutea posterior und anterior)",
+    "**U:** Gluteus maximus (Crista iliaca, Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum und Os coccygis, Fascia thoracolumbalis, Lig. sacrotuberale), Gluteus medius (Facies glutea zwischen Linea glutea posterior und anterior)",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12098,7 +12100,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**A:** Gluteus medius, Gluteus minimus, Piriformis",
+    "**A:** Gluteus medius, Piriformis; am Vorderrand: Gluteus minimus",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -12132,7 +12134,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**A:** Gluteus medius, Gluteus minimus, Piriformis",
+    "**A:** Gluteus medius, Piriformis; am Vorderrand: Gluteus minimus",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -14254,7 +14256,7 @@
    ],
    "radius": 0.025,
    "kern": [
-    "**U:** Extensor hallucis longus, Extensor digitorum longus, Fibularis tertius (variabel), Fibularis longus, Fibularis brevis, Tibialis posterior, Flexor hallucis longus",
+    "**U:** Extensor hallucis longus, Extensor digitorum longus, Fibularis longus, Fibularis brevis, Tibialis posterior, Flexor hallucis longus",
     "**Knochen:** Fibula"
    ],
    "mehr": [],
@@ -14270,7 +14272,6 @@
     "U": [
      "extensor-hallucis-longus-r",
      "extensor-digitorum-longus-r",
-     "fibularis-tertius-r",
      "fibularis-longus-r",
      "fibularis-brevis-r",
      "tibialis-posterior-r",
@@ -14299,7 +14300,7 @@
    ],
    "radius": 0.025,
    "kern": [
-    "**U:** Extensor hallucis longus, Extensor digitorum longus, Fibularis tertius (variabel), Fibularis longus, Fibularis brevis, Tibialis posterior, Flexor hallucis longus",
+    "**U:** Extensor hallucis longus, Extensor digitorum longus, Fibularis longus, Fibularis brevis, Tibialis posterior, Flexor hallucis longus",
     "**Knochen:** Fibula"
    ],
    "mehr": [],
@@ -14315,7 +14316,6 @@
     "U": [
      "extensor-hallucis-longus-l",
      "extensor-digitorum-longus-l",
-     "fibularis-tertius-l",
      "fibularis-longus-l",
      "fibularis-brevis-l",
      "tibialis-posterior-l",
@@ -15692,7 +15692,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**U:** Flexor digiti minimi brevis",
+    "**U:** Flexor digiti minimi brevis, Opponens digiti minimi",
     "**A:** Fibularis tertius (variabel)",
     "**Knochen:** Os metatarsi V"
    ],
@@ -15710,7 +15710,8 @@
    "im_skript": true,
    "abfrage": {
     "U": [
-     "flexor-digiti-minimi-brevis-r"
+     "flexor-digiti-minimi-brevis-r",
+     "opponens-digiti-minimi-r"
     ],
     "A": [
      "fibularis-tertius-r"
@@ -15738,7 +15739,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**U:** Flexor digiti minimi brevis",
+    "**U:** Flexor digiti minimi brevis, Opponens digiti minimi",
     "**A:** Fibularis tertius (variabel)",
     "**Knochen:** Os metatarsi V"
    ],
@@ -15756,7 +15757,8 @@
    "im_skript": true,
    "abfrage": {
     "U": [
-     "flexor-digiti-minimi-brevis-l"
+     "flexor-digiti-minimi-brevis-l",
+     "opponens-digiti-minimi-l"
     ],
     "A": [
      "fibularis-tertius-l"
@@ -19929,7 +19931,7 @@
    "region": "Hüft- und Gesäßmuskeln",
    "seite": "rechts",
    "kern": [
-    "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
+    "**U:** Crista iliaca, Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum und Os coccygis, Fascia thoracolumbalis, Lig. sacrotuberale",
     "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
     "**I:** N. gluteus inferior",
     "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)"
@@ -19963,7 +19965,7 @@
    "region": "Hüft- und Gesäßmuskeln",
    "seite": "links",
    "kern": [
-    "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
+    "**U:** Crista iliaca, Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum und Os coccygis, Fascia thoracolumbalis, Lig. sacrotuberale",
     "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
     "**I:** N. gluteus inferior",
     "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)"
@@ -20066,7 +20068,7 @@
    "seite": "rechts",
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea anterior und inferior",
-    "**A:** Spitze Trochanter major",
+    "**A:** Trochanter major, lateral am Vorderrand",
     "**I:** N. gluteus superior",
     "**Funktion:** Hüfte: Abduktion, stabilisiert beim Gehen das Becken mit dem Gluteus medius (DC, WP). Vordere Fasern: Innenrotation + Flexion, hintere Fasern: Außenrotation + Extension (DC, WP). Kapselspanner, zentriert das Hüftgelenk (WP)"
    ],
@@ -20100,7 +20102,7 @@
    "seite": "links",
    "kern": [
     "**U:** Facies glutea zwischen Linea glutea anterior und inferior",
-    "**A:** Spitze Trochanter major",
+    "**A:** Trochanter major, lateral am Vorderrand",
     "**I:** N. gluteus superior",
     "**Funktion:** Hüfte: Abduktion, stabilisiert beim Gehen das Becken mit dem Gluteus medius (DC, WP). Vordere Fasern: Innenrotation + Flexion, hintere Fasern: Außenrotation + Extension (DC, WP). Kapselspanner, zentriert das Hüftgelenk (WP)"
    ],
@@ -20271,7 +20273,7 @@
    "kern": [
     "**U:** Foramen obturatum, Innenseite",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis",
+    "**I:** N. musculi obturatorii interni (Pl. sacralis)",
     "**Funktion:** Hüfte: Außenrotation; in Normalstellung unterstützt er Extension + Adduktion, bei gebeugter Hüfte die Abduktion (DC). Funktionelle Einheit mit den Mm. gemelli (DC, WP)"
    ],
    "mehr": [
@@ -20304,7 +20306,7 @@
    "kern": [
     "**U:** Foramen obturatum, Innenseite",
     "**A:** Fossa trochanterica",
-    "**I:** ventrale Äste Pl. sacralis",
+    "**I:** N. musculi obturatorii interni (Pl. sacralis)",
     "**Funktion:** Hüfte: Außenrotation; in Normalstellung unterstützt er Extension + Adduktion, bei gebeugter Hüfte die Abduktion (DC). Funktionelle Einheit mit den Mm. gemelli (DC, WP)"
    ],
    "mehr": [
@@ -20469,7 +20471,7 @@
    "kern": [
     "**U:** Tuber ischiadicum, lateral",
     "**A:** Crista intertrochanterica",
-    "**I:** Pl. sacralis oder Tibialis-Äste",
+    "**I:** N. musculi quadrati femoris (Pl. sacralis), selten N. ischiadicus (WP)",
     "**Funktion:** Hüfte: kraftvolle Außenrotation (nach dem Gluteus maximus zweitstärkster Außenrotator, WP), wirkt bei der Adduktion mit (DC, WP); bei gebeugter Hüfte Abduktor des Spielbeins (WP)"
    ],
    "mehr": [
@@ -20480,8 +20482,7 @@
     {
      "titel": "Nerv",
      "ids": [
-      "plexus-sacralis-r",
-      "n-tibialis-r"
+      "plexus-sacralis-r"
      ],
      "offen": true
     }
@@ -20504,7 +20505,7 @@
    "kern": [
     "**U:** Tuber ischiadicum, lateral",
     "**A:** Crista intertrochanterica",
-    "**I:** Pl. sacralis oder Tibialis-Äste",
+    "**I:** N. musculi quadrati femoris (Pl. sacralis), selten N. ischiadicus (WP)",
     "**Funktion:** Hüfte: kraftvolle Außenrotation (nach dem Gluteus maximus zweitstärkster Außenrotator, WP), wirkt bei der Adduktion mit (DC, WP); bei gebeugter Hüfte Abduktor des Spielbeins (WP)"
    ],
    "mehr": [
@@ -20515,8 +20516,7 @@
     {
      "titel": "Nerv",
      "ids": [
-      "plexus-sacralis-l",
-      "n-tibialis-l"
+      "plexus-sacralis-l"
      ],
      "offen": true
     }
@@ -21637,7 +21637,7 @@
    "region": "Sprunggelenkmuskeln (Unterschenkel)",
    "seite": "rechts",
    "kern": [
-    "**U:** Tibia (Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
+    "**U:** Tibia (Condylus lateralis, Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
     "**I:** N. fibularis profundus",
     "**Funktion:** OSG: Dorsalextension (Abschnitt 4: 1. Dorsalextensor). USG: Supination (hebt den Fußinnenrand), DC nennt zusätzlich Adduktion des Fußes. Stabilisiert beim Gehen das Sprunggelenk, bildet mit dem Fibularis longus den „Steigbügel“, stützt das Quergewölbe (DC, WP)"
@@ -21671,7 +21671,7 @@
    "region": "Sprunggelenkmuskeln (Unterschenkel)",
    "seite": "links",
    "kern": [
-    "**U:** Tibia (Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
+    "**U:** Tibia (Condylus lateralis, Facies lateralis, obere 2/3), Membrana interossea, Fascia cruris",
     "**A:** plantar: Os cuneiforme mediale, Basis Os metatarsi I",
     "**I:** N. fibularis profundus",
     "**Funktion:** OSG: Dorsalextension (Abschnitt 4: 1. Dorsalextensor). USG: Supination (hebt den Fußinnenrand), DC nennt zusätzlich Adduktion des Fußes. Stabilisiert beim Gehen das Sprunggelenk, bildet mit dem Fibularis longus den „Steigbügel“, stützt das Quergewölbe (DC, WP)"
@@ -21837,7 +21837,7 @@
    "region": "Sprunggelenkmuskeln (Unterschenkel)",
    "seite": "rechts",
    "kern": [
-    "**U:** Margo anterior der distalen Fibula",
+    "**U:** Fibula (distales laterales Drittel), Membrana interossea",
     "**A:** Basis Os metatarsi V",
     "**I:** N. fibularis profundus*",
     "**Funktion:** OSG: Dorsalextension. USG: unterstützt die Pronation (DC, WP)"
@@ -21870,7 +21870,7 @@
    "region": "Sprunggelenkmuskeln (Unterschenkel)",
    "seite": "links",
    "kern": [
-    "**U:** Margo anterior der distalen Fibula",
+    "**U:** Fibula (distales laterales Drittel), Membrana interossea",
     "**A:** Basis Os metatarsi V",
     "**I:** N. fibularis profundus*",
     "**Funktion:** OSG: Dorsalextension. USG: unterstützt die Pronation (DC, WP)"
@@ -22903,7 +22903,7 @@
    "kern": [
     "**U:** Sehnen des Flexor digitorum longus",
     "**A:** Grundphalanx bzw. Dorsalaponeurose II–V, medial",
-    "**I:** I: N. plantaris medialis, II–IV: N. plantaris lateralis",
+    "**I:** I–II: N. plantaris medialis, III–IV: N. plantaris lateralis (DC); andere Aufteilung (Kenhub): nur I medialis",
     "**Funktion:** DC: Flexion + Adduktion der Zehen in den Grundgelenken. WP: Beugung der Zehengrundgelenke. Extension in den Zehengelenken steht nur im bisherigen Eintrag (Kenhub), nicht in DC/WP"
    ],
    "mehr": [
@@ -22937,7 +22937,7 @@
    "kern": [
     "**U:** Sehnen des Flexor digitorum longus",
     "**A:** Grundphalanx bzw. Dorsalaponeurose II–V, medial",
-    "**I:** I: N. plantaris medialis, II–IV: N. plantaris lateralis",
+    "**I:** I–II: N. plantaris medialis, III–IV: N. plantaris lateralis (DC); andere Aufteilung (Kenhub): nur I medialis",
     "**Funktion:** DC: Flexion + Adduktion der Zehen in den Grundgelenken. WP: Beugung der Zehengrundgelenke. Extension in den Zehengelenken steht nur im bisherigen Eintrag (Kenhub), nicht in DC/WP"
    ],
    "mehr": [
@@ -23167,7 +23167,7 @@
    "region": "Kurze Fußmuskeln",
    "seite": "rechts",
    "kern": [
-    "**U:** Basis MT V, Lig. plantare longum",
+    "**U:** Basis MT V, Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** Grundphalanx V",
     "**I:** N. plantaris lateralis",
     "**Funktion:** Flexion der Kleinzehe im Grundgelenk (DC); DC nennt zusätzlich Abduktion"
@@ -23200,7 +23200,7 @@
    "region": "Kurze Fußmuskeln",
    "seite": "links",
    "kern": [
-    "**U:** Basis MT V, Lig. plantare longum",
+    "**U:** Basis MT V, Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** Grundphalanx V",
     "**I:** N. plantaris lateralis",
     "**Funktion:** Flexion der Kleinzehe im Grundgelenk (DC); DC nennt zusätzlich Abduktion"
@@ -23233,7 +23233,7 @@
    "region": "Kurze Fußmuskeln",
    "seite": "rechts",
    "kern": [
-    "**U:** Lig. plantare longum, Sehnenscheide des Fibularis longus",
+    "**U:** Basis MT V, Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** lateraler Rand MT V",
     "**I:** N. plantaris lateralis",
     "**Funktion:** DC: Angaben in der Literatur uneinheitlich. Leichte Rotation/Opposition des Os metatarsale V, stützt die Zuggurtung des Fußgewölbes. Abduktion + Flexion des kleinen Zehs wird auch genannt, schließt sich laut DC aber durch den Ansatz eigentlich aus"
@@ -23266,7 +23266,7 @@
    "region": "Kurze Fußmuskeln",
    "seite": "links",
    "kern": [
-    "**U:** Lig. plantare longum, Sehnenscheide des Fibularis longus",
+    "**U:** Basis MT V, Lig. plantare longum, Sehnenscheide des Fibularis longus",
     "**A:** lateraler Rand MT V",
     "**I:** N. plantaris lateralis",
     "**Funktion:** DC: Angaben in der Literatur uneinheitlich. Leichte Rotation/Opposition des Os metatarsale V, stützt die Zuggurtung des Fußgewölbes. Abduktion + Flexion des kleinen Zehs wird auch genannt, schließt sich laut DC aber durch den Ansatz eigentlich aus"
@@ -27193,7 +27193,7 @@
    "kern": [
     "**U:** Knorpel der 5.–7. Rippe (Vorderfläche), Proc. xiphoideus, Ligg. costoxiphoidea",
     "**A:** Ramus superior ossis pubis, Bänder der Symphysis pubica",
-    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2",
+    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12) und L1–L2",
     "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)"
    ],
    "mehr": [
@@ -27226,7 +27226,7 @@
    "kern": [
     "**U:** Knorpel der 5.–7. Rippe (Vorderfläche), Proc. xiphoideus, Ligg. costoxiphoidea",
     "**A:** Ramus superior ossis pubis, Bänder der Symphysis pubica",
-    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12), Th12 und L1–L2",
+    "**I:** Rr. anteriores der Nn. intercostales (Th7–Th12) und L1–L2",
     "**Funktion:** Rumpfbeugung (Flexion der Wirbelsäule), Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration)"
    ],
    "mehr": [
@@ -27396,7 +27396,7 @@
     "**U:** Innenfläche der Rippenknorpel 7–10 und der 11.–12. Rippe, Lamina profunda der Fascia thoracolumbalis, Labium internum der Crista iliaca, Spina iliaca anterior superior, Lig. inguinale",
     "**A:** Linea alba (Aponeurose bildet die Rektusscheide mit)",
     "**I:** untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus",
-    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)"
+    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration); einseitig: dreht den Rumpf zur selben Seite (DC; laut WP umstritten)"
    ],
    "mehr": [
     "**Gruppe:** Bauchmuskeln"
@@ -27431,7 +27431,7 @@
     "**U:** Innenfläche der Rippenknorpel 7–10 und der 11.–12. Rippe, Lamina profunda der Fascia thoracolumbalis, Labium internum der Crista iliaca, Spina iliaca anterior superior, Lig. inguinale",
     "**A:** Linea alba (Aponeurose bildet die Rektusscheide mit)",
     "**I:** untere Nn. intercostales, N. ilioinguinalis, N. iliohypogastricus",
-    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration)"
+    "**Funktion:** beidseitig: schnürt die Bauchorgane ein (Bauchpresse, Exspiration); einseitig: dreht den Rumpf zur selben Seite (DC; laut WP umstritten)"
    ],
    "mehr": [
     "**Gruppe:** Bauchmuskeln"
@@ -28353,7 +28353,7 @@
     "**U:** Ursprünge des Musculus scalenus anterior sind die Tubercula anteriora der Processus transversi der Halswirbel 3-6.",
     "**A:** Nach schrägem Verlauf nach kaudal setzt der Musculus scalenus anterior am Tuberculum musculi scaleni anterioris der 1. Rippe an.",
     "**I:** Die Innervation des Musculus scalenus anterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C5-7.",
-    "**Funktion:** Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel."
+    "**Funktion:** Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel. … Ist der Thorax fixiert, bewirkt der Musculus scalenus anterior bei beidseitiger Kontraktion eine Flexion der HWS. … Bei einseitiger Kontraktion wirkt der Muskel bei der Lateralflexion der Halswirbelsäule zur gleichen Seite mit, sowie an der Rotation zur Gegenseite."
    ],
    "mehr": [
     "**Gruppe:** Hals"
@@ -28385,7 +28385,7 @@
     "**U:** Ursprünge des Musculus scalenus anterior sind die Tubercula anteriora der Processus transversi der Halswirbel 3-6.",
     "**A:** Nach schrägem Verlauf nach kaudal setzt der Musculus scalenus anterior am Tuberculum musculi scaleni anterioris der 1. Rippe an.",
     "**I:** Die Innervation des Musculus scalenus anterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C5-7.",
-    "**Funktion:** Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel."
+    "**Funktion:** Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel. … Ist der Thorax fixiert, bewirkt der Musculus scalenus anterior bei beidseitiger Kontraktion eine Flexion der HWS. … Bei einseitiger Kontraktion wirkt der Muskel bei der Lateralflexion der Halswirbelsäule zur gleichen Seite mit, sowie an der Rotation zur Gegenseite."
    ],
    "mehr": [
     "**Gruppe:** Hals"
@@ -28417,7 +28417,7 @@
     "**U:** Ursprünge des Musculus scalenus medius sind die Querfortsätze der Halswirbel 2 oder 3 bis 7.",
     "**A:** Ansatz des Musculus scalenus ist meistens die 1. Rippe, dorsal des Verlaufs der Arteria subclavia, gelegentlich auch die Außenfläche der 2. Rippe.",
     "**I:** Die Innervation des Musculus scalenus medius erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C4-7.",
-    "**Funktion:** Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen)."
+    "**Funktion:** Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen). … Bei einseitiger Kontraktion und fixiertem Thorax (Punctum fixum an den Rippen) bewirkt der Musculus scalenus medius eine Lateralflexion des Halses zur gleichen Seite (ipsilateral)."
    ],
    "mehr": [
     "**Gruppe:** Hals"
@@ -28452,7 +28452,7 @@
     "**U:** Ursprünge des Musculus scalenus medius sind die Querfortsätze der Halswirbel 2 oder 3 bis 7.",
     "**A:** Ansatz des Musculus scalenus ist meistens die 1. Rippe, dorsal des Verlaufs der Arteria subclavia, gelegentlich auch die Außenfläche der 2. Rippe.",
     "**I:** Die Innervation des Musculus scalenus medius erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C4-7.",
-    "**Funktion:** Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen)."
+    "**Funktion:** Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen). … Bei einseitiger Kontraktion und fixiertem Thorax (Punctum fixum an den Rippen) bewirkt der Musculus scalenus medius eine Lateralflexion des Halses zur gleichen Seite (ipsilateral)."
    ],
    "mehr": [
     "**Gruppe:** Hals"
@@ -28487,7 +28487,7 @@
     "**U:** Ursprung des Musculus scalenus posterior sind die Tubercula posteriora der Querfortsätze von Halswirbel 5 und 6.",
     "**A:** Ansatz ist die Außenfläche der 2. Rippe, gelegentlich auch der 3. Rippe.",
     "**I:** Die Innervation des Musculus scalenus posterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C7 und C8.",
-    "**Funktion:** Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel."
+    "**Funktion:** Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel. Bei einseitiger Kontraktion kann der Muskel die Halswirbelsäule geringfügig neigen."
    ],
    "mehr": [
     "**Gruppe:** Hals"
@@ -28517,7 +28517,7 @@
     "**U:** Ursprung des Musculus scalenus posterior sind die Tubercula posteriora der Querfortsätze von Halswirbel 5 und 6.",
     "**A:** Ansatz ist die Außenfläche der 2. Rippe, gelegentlich auch der 3. Rippe.",
     "**I:** Die Innervation des Musculus scalenus posterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C7 und C8.",
-    "**Funktion:** Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel."
+    "**Funktion:** Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel. Bei einseitiger Kontraktion kann der Muskel die Halswirbelsäule geringfügig neigen."
    ],
    "mehr": [
     "**Gruppe:** Hals"
@@ -29066,8 +29066,8 @@
    "region": "Hals",
    "seite": "rechts",
    "kern": [
-    "**U:** Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels.",
-    "**A:** Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). … Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels.",
+    "**U:** Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels. … Die Pars obliqua inferior ist der kleinste Teil des Muskels. Er entspringt an den anterioren Flächen der Wirbelkörper der 1. bis 3. Brustwirbel.",
+    "**A:** Pars obliqua superior: Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). Pars recta: Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels. Pars obliqua inferior: Von hier ziehen die Fasern schräg nach lateral und inserieren an den anterioren Tuberkeln der Processus transversi des 5. und 6. Halswirbels.",
     "**I:** Die Innervation des Musculus longus colli erfolgt durch die Rami ventrales der Spinalnerven C2-C7 (C1-C8) bzw. über die prävertebralen Äste des Plexus cervicalis.",
     "**Funktion:** Der Musculus longus colli bewirkt eine Flexion (Beugung) von Kopf und Hals nach vorne. Bei einseitiger Kontraktion erzeugt er eine Rotation zur gleichen Seite (Pars superior) bzw. zur Gegenseite (Pars inferior)."
    ],
@@ -29103,8 +29103,8 @@
    "region": "Hals",
    "seite": "links",
    "kern": [
-    "**U:** Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels.",
-    "**A:** Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). … Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels.",
+    "**U:** Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels. … Die Pars obliqua inferior ist der kleinste Teil des Muskels. Er entspringt an den anterioren Flächen der Wirbelkörper der 1. bis 3. Brustwirbel.",
+    "**A:** Pars obliqua superior: Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). Pars recta: Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels. Pars obliqua inferior: Von hier ziehen die Fasern schräg nach lateral und inserieren an den anterioren Tuberkeln der Processus transversi des 5. und 6. Halswirbels.",
     "**I:** Die Innervation des Musculus longus colli erfolgt durch die Rami ventrales der Spinalnerven C2-C7 (C1-C8) bzw. über die prävertebralen Äste des Plexus cervicalis.",
     "**Funktion:** Der Musculus longus colli bewirkt eine Flexion (Beugung) von Kopf und Hals nach vorne. Bei einseitiger Kontraktion erzeugt er eine Rotation zur gleichen Seite (Pars superior) bzw. zur Gegenseite (Pars inferior)."
    ],
@@ -30837,7 +30837,7 @@
    "seite": "rechts",
    "kern": [
     "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
-    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus",
+    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. fibularis tertius, M. tibialis posterior, M. flexor hallucis longus",
     "**Gruppe:** Unterschenkel"
    ],
    "mehr": [],
@@ -30848,6 +30848,7 @@
       "tibialis-anterior-r",
       "extensor-hallucis-longus-r",
       "extensor-digitorum-longus-r",
+      "fibularis-tertius-r",
       "tibialis-posterior-r",
       "flexor-hallucis-longus-r"
      ]
@@ -30871,7 +30872,7 @@
    "seite": "links",
    "kern": [
     "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
-    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus",
+    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. fibularis tertius, M. tibialis posterior, M. flexor hallucis longus",
     "**Gruppe:** Unterschenkel"
    ],
    "mehr": [],
@@ -30882,6 +30883,7 @@
       "tibialis-anterior-l",
       "extensor-hallucis-longus-l",
       "extensor-digitorum-longus-l",
+      "fibularis-tertius-l",
       "tibialis-posterior-l",
       "flexor-hallucis-longus-l"
      ]
@@ -42407,7 +42409,8 @@
       "piriformis-r",
       "obturatorius-internus-r",
       "gemellus-superior-r",
-      "gemellus-inferior-r"
+      "gemellus-inferior-r",
+      "quadratus-femoris-r"
      ],
      "offen": true
     },
@@ -42462,12 +42465,6 @@
      ]
     },
     {
-     "titel": "Versorgt (oder)",
-     "ids": [
-      "quadratus-femoris-r"
-     ]
-    },
-    {
      "titel": "Äste",
      "ids": [
       "n-gluteus-superior-r",
@@ -42487,7 +42484,8 @@
     "piriformis-r",
     "obturatorius-internus-r",
     "gemellus-superior-r",
-    "gemellus-inferior-r"
+    "gemellus-inferior-r",
+    "quadratus-femoris-r"
    ],
    "gebiet_schwach": [
     "gluteus-medius-r",
@@ -42524,8 +42522,7 @@
     "extensor-digitorum-longus-r",
     "fibularis-tertius-r",
     "extensor-digitorum-brevis-r",
-    "extensor-hallucis-brevis-r",
-    "quadratus-femoris-r"
+    "extensor-hallucis-brevis-r"
    ],
    "konstruiert": false
   },
@@ -42551,7 +42548,8 @@
       "piriformis-l",
       "obturatorius-internus-l",
       "gemellus-superior-l",
-      "gemellus-inferior-l"
+      "gemellus-inferior-l",
+      "quadratus-femoris-l"
      ],
      "offen": true
     },
@@ -42606,12 +42604,6 @@
      ]
     },
     {
-     "titel": "Versorgt (oder)",
-     "ids": [
-      "quadratus-femoris-l"
-     ]
-    },
-    {
      "titel": "Äste",
      "ids": [
       "n-gluteus-superior-l",
@@ -42631,7 +42623,8 @@
     "piriformis-l",
     "obturatorius-internus-l",
     "gemellus-superior-l",
-    "gemellus-inferior-l"
+    "gemellus-inferior-l",
+    "quadratus-femoris-l"
    ],
    "gebiet_schwach": [
     "gluteus-medius-l",
@@ -42668,8 +42661,7 @@
     "extensor-digitorum-longus-l",
     "fibularis-tertius-l",
     "extensor-digitorum-brevis-l",
-    "extensor-hallucis-brevis-l",
-    "quadratus-femoris-l"
+    "extensor-hallucis-brevis-l"
    ],
    "konstruiert": false
   },
@@ -43005,8 +42997,7 @@
     "extensor-digitorum-longus-r",
     "fibularis-tertius-r",
     "extensor-digitorum-brevis-r",
-    "extensor-hallucis-brevis-r",
-    "quadratus-femoris-r"
+    "extensor-hallucis-brevis-r"
    ],
    "konstruiert": false
   },
@@ -43118,8 +43109,7 @@
     "extensor-digitorum-longus-l",
     "fibularis-tertius-l",
     "extensor-digitorum-brevis-l",
-    "extensor-hallucis-brevis-l",
-    "quadratus-femoris-l"
+    "extensor-hallucis-brevis-l"
    ],
    "konstruiert": false
   },
@@ -43182,12 +43172,6 @@
      ]
     },
     {
-     "titel": "Versorgt (oder)",
-     "ids": [
-      "quadratus-femoris-r"
-     ]
-    },
-    {
      "titel": "Äste",
      "ids": [
       "n-plantaris-medialis-r",
@@ -43229,8 +43213,7 @@
     "interossei-dorsales-r",
     "abductor-digiti-minimi-r",
     "flexor-digiti-minimi-brevis-r",
-    "opponens-digiti-minimi-r",
-    "quadratus-femoris-r"
+    "opponens-digiti-minimi-r"
    ],
    "konstruiert": false
   },
@@ -43293,12 +43276,6 @@
      ]
     },
     {
-     "titel": "Versorgt (oder)",
-     "ids": [
-      "quadratus-femoris-l"
-     ]
-    },
-    {
      "titel": "Äste",
      "ids": [
       "n-plantaris-medialis-l",
@@ -43340,8 +43317,7 @@
     "interossei-dorsales-l",
     "abductor-digiti-minimi-l",
     "flexor-digiti-minimi-brevis-l",
-    "opponens-digiti-minimi-l",
-    "quadratus-femoris-l"
+    "opponens-digiti-minimi-l"
    ],
    "konstruiert": false
   },

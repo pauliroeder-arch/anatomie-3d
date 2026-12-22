@@ -149,7 +149,7 @@ test("Rotation nach rechts: Muskeln, die zur Gegenseite drehen, stehen links", (
   assert.equal(r.get("obliquus-internus-abdominis-r"), "agonist1");
   assert.equal(r.get("obliquus-externus-abdominis-l"), "agonist1");
   assert.equal(r.get("multifidi-l"), "agonist1");
-  assert.equal(r.get("trapezius-descendens-l"), "synergist");
+  for (const id of ["trapezius-descendens-l", "longissimus-capitis-r"]) assert.equal(r.has(id), false, `${id} dreht nur Kopf und Hals`);
   for (const id of ["obliquus-externus-abdominis-r", "multifidi-r", "obliquus-internus-abdominis-l"]) assert.equal(r.has(id), false, id);
   // Die Gegenseite dreht zurück: beim Antippen keine Rolle. Ein rein rechts gelisteter Muskel zählt sonst auf beiden Seiten.
   assert.equal(rolleVon(b, "obliquus-externus-abdominis-r"), null);

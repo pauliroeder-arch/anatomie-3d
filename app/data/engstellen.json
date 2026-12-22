@@ -572,8 +572,7 @@
      "extensor-digitorum-longus-r",
      "fibularis-tertius-r",
      "extensor-digitorum-brevis-r",
-     "extensor-hallucis-brevis-r",
-     "quadratus-femoris-r"
+     "extensor-hallucis-brevis-r"
     ],
     "schwach": []
    }
@@ -639,8 +638,7 @@
      "extensor-digitorum-longus-l",
      "fibularis-tertius-l",
      "extensor-digitorum-brevis-l",
-     "extensor-hallucis-brevis-l",
-     "quadratus-femoris-l"
+     "extensor-hallucis-brevis-l"
     ],
     "schwach": []
    }

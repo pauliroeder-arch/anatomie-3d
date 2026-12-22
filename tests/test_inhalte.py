@@ -82,7 +82,7 @@ def test_muskelbezuege_an_wortgrenzen(inhalte, zf):
 def test_femur_tabelle_wortgetreu(inhalte, zf):
     s = baue_strukturen(inhalte, zf, {"trochanter-major-spitze": [[0, 0, 0]], "linea-intertrochanterica": [[0, 0, 0]]})
     (e,) = [x for x in s["strukturen"] if x["id"] == "trochanter-major-spitze"]
-    assert "A: Gluteus medius, Gluteus minimus, Piriformis" in normal(" ".join(e["kern"]))
+    assert "A: Gluteus medius, Piriformis; am Vorderrand: Gluteus minimus" in normal(" ".join(e["kern"]))
     # zweite Zelle wörtlich, nur „U:“ und „A:“ fett
     (l,) = [x for x in s["strukturen"] if x["id"] == "linea-intertrochanterica"]
     assert l["kern"][0] == "Gelenkkapsel, Lig. iliofemorale; **U:** Vastus medialis"

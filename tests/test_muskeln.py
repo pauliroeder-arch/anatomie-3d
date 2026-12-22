@@ -66,7 +66,7 @@ def test_latein_passt_zur_zeile(muskeln):
 def test_karte_mit_zeile_zeigt_u_a_i_fett(karten):
     k = karten["gluteus-maximus-r"]
     assert k["kern"] == [
-        "**U:** Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum, Fascia thoracolumbalis, Lig. sacrotuberale",
+        "**U:** Crista iliaca, Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum und Os coccygis, Fascia thoracolumbalis, Lig. sacrotuberale",
         "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
         "**I:** N. gluteus inferior",
         "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)",

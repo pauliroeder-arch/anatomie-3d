@@ -138,14 +138,13 @@ def test_versorgung_zaehlt_wie_die_uebersicht(gebiete):
         "n-femoralis": 8, "n-obturatorius": 6, "n-gluteus-superior": 3, "n-gluteus-inferior": 1,
         "n-tibialis": 11, "n-fibularis-communis": 1, "n-fibularis-profundus": 6,
         "n-fibularis-superficialis": 2, "n-plantaris-medialis": 4, "n-plantaris-lateralis": 9,
-        "plexus-lumbalis": 1, "plexus-sacralis": 4,
+        "plexus-lumbalis": 1, "plexus-sacralis": 5,
     }
     for nerv, anzahl in erwartet.items():
         for seite in ("r", "l"):
             assert len(gebiete[f"{nerv}-{seite}"]["direkt"]) == anzahl, (nerv, seite)
     for nerv in ("n-tibialis", "plexus-sacralis"):
-        assert gebiete[f"{nerv}-r"]["oder"] == ["quadratus-femoris-r"]
-        assert gebiete[f"{nerv}-l"]["oder"] == ["quadratus-femoris-l"]
+        assert gebiete[f"{nerv}-r"]["oder"] == gebiete[f"{nerv}-l"]["oder"] == []
     for nerv in ("n-saphenus", "n-suralis", "n-ischiadicus", "n-cutaneus-femoris-lateralis"):
         assert gebiete[f"{nerv}-r"] == {"direkt": [], "oder": []}
     assert all(i.endswith("-l") for i in gebiete["n-femoralis-l"]["direkt"])
@@ -159,12 +158,13 @@ def test_pectineus_zwei_nerven(muskelkarten):
     assert links["ids"] == ["n-obturatorius-l", "n-femoralis-l"]
 
 
-def test_oder_steht_getrennt(karten, muskelkarten):
-    for nerv in ("n-tibialis-r", "plexus-sacralis-r"):
-        assert "quadratus-femoris-r" not in (_liste(karten[nerv], "Versorgt direkt") or [])
-        assert _liste(karten[nerv], "Versorgt (oder)") == ["quadratus-femoris-r"]
+def test_quadratus_femoris_aus_dem_plexus_sacralis(karten, muskelkarten):
+    # DC und WP: N. musculi quadrati femoris aus dem Plexus sacralis; „Tibialis-Äste“ steht in keiner Quelle.
+    assert "quadratus-femoris-r" in _liste(karten["plexus-sacralis-r"], "Versorgt direkt")
+    assert "quadratus-femoris-r" not in _liste(karten["n-tibialis-r"], "Versorgt direkt")
+    assert _liste(karten["plexus-sacralis-r"], "Versorgt (oder)") is None
     liste = next(x for x in muskelkarten["quadratus-femoris-r"]["listen"] if x["titel"] == "Nerv")
-    assert liste["ids"] == ["plexus-sacralis-r", "n-tibialis-r"]
+    assert liste["ids"] == ["plexus-sacralis-r"]
 
 
 def test_beide_nervenkarten_listen_den_pectineus(karten):
