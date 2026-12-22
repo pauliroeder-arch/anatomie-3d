@@ -714,6 +714,8 @@ kbd {
 .geste + .geste { border-left: 1px solid var(--haar); }
 .geste svg { width: 36px; height: 36px; fill: none; stroke: var(--eis); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .geste span { color: var(--text); }
+/* Beschriftung darf umbrechen („Zoomen · Schieben“ läuft sonst in „Antippen“ über) */
+.geste > span { max-width: 6.5em; text-align: center; white-space: normal; line-height: 1.2; }
 .geste-weg { min-width: 96px; }
 .geste-weg > span { max-width: 7.5em; text-align: center; white-space: normal; line-height: 1.2; }
 /* Vorschlagsliste offen: die Gesten-Hilfe tritt zurück, statt halb durchsichtig darunter zu liegen */
