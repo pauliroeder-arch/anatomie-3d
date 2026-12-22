@@ -107,7 +107,7 @@ body {
 /* Liquid Glass, eine Stelle für alle Flächen: wenig Unschärfe (Formen dahinter bleiben ahnbar), kräftige Farbe, und brightness()
    dunkelt nur das Durchscheinende ab – so bleibt Text auch vor hellem Knochen lesbar (e2e/glas.test.mjs misst das).
    Die Werte stehen ausgeschrieben: Safari vor 18 nimmt in -webkit-backdrop-filter keine Variablen. */
-.glas, .schild, .suche input, .quiz-schalter, .quizleiste, .dock-glas, .karte, .heute-chip, .heute, .vorschlaege, .hinweis, .quellen {
+.glas, .schild, .suche input, .quiz-schalter, .quizleiste, .dock-glas, .karte, .heute-chip, .heute, .vorschlaege, .hinweis, .quellen, .rueckgaengig {
   --leise: #cbd4db;
   -webkit-backdrop-filter: blur(8px) saturate(1.6) brightness(.7); backdrop-filter: blur(8px) saturate(1.6) brightness(.7);
 }
@@ -664,7 +664,7 @@ body.tastatur .karte[data-quiz="frage"] { max-height: min(calc(var(--voll-h, 100
 .rueckgaengig {
   position: fixed; z-index: 30; left: 50%; translate: -50% 0; width: min(30rem, calc(100vw - 24px));
   bottom: calc(var(--sicher-unten) + var(--dock-h) + 16px); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; overflow: hidden;
-  border-radius: 999px; background: var(--glas-dicht-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
+  border-radius: 999px; background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   animation: licht 180ms var(--aus);
 }
 .rueckgaengig p { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 14px; }
@@ -1109,7 +1109,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .pruefung {
   position: absolute; z-index: 9; left: 50%; translate: -50% 0; width: min(32rem, calc(100% - 16px)); display: flex; flex-direction: column;
   bottom: calc(var(--sicher-unten) + var(--dock-h) + 8px + var(--pruef-tastatur, 0px)); max-height: min(58svh, calc(var(--pruef-hoehe, 100svh) - 150px)); padding: 0 18px 14px; border-radius: 26px; overflow: hidden;
-  background: var(--glas-dicht-flaeche); opacity: 0; transform: translateY(28px); outline: none;
+  background: var(--glas-flaeche); opacity: 0; transform: translateY(28px); outline: none;
   transition: transform var(--d-feder) var(--feder-ruhig), opacity 180ms var(--aus);
 }
 .pruefung.da { opacity: 1; transform: none; }
@@ -1190,7 +1190,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 /* Am Handy und am iPad hoch macht die Ebenen-Leiste dem Gespräch Platz; --dock-h: 0 setzt alles darüber an den Rand */
 @media (orientation: portrait) and (max-width: 899.98px) {
   body:has(#pruefung[data-phase="gespraech"]:not([hidden])) { --dock-h: 0px; }
-  body:has(#pruefung[data-phase="gespraech"]:not([hidden])) .ebenen { display: none; }
+  body:has(#pruefung[data-phase="gespraech"]:not([hidden])) :is(.ebenen, #ansicht-zurueck) { display: none; } /* der runde Knopf läge sonst hinter dem Glas */
 }
 /* Tastatur offen: jeder Pixel gehört Frage, Feld und Modell */
 body:has(#pruefung[data-tastatur="auf"]:not([hidden])) .kopf { visibility: hidden; }

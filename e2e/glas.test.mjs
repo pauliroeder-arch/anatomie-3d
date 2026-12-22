@@ -67,6 +67,10 @@ const OEFFNEN = {
     await seite.mouse.up();
     await seite.locator("#ebenen-blatt").waitFor({ state: "visible" });
   },
+  async "#pruefung"(seite) {
+    await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+    await seite.locator("#pruefung.da").waitFor();
+  },
   async "#tour"(seite) {
     await seite.evaluate(() => window.__atlas.touren.starte("pes-anserinus"));
     await seite.locator("#tour").waitFor({ state: "visible" });
