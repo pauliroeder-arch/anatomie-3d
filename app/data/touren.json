@@ -103,6 +103,20 @@
         { "id": "temporalis-r", "ebenen": ["knochen", "muskeln"], "text": "der stärkste Schließmuskel des Kiefers" },
         { "id": "masseter-r", "ebenen": ["knochen", "muskeln"], "text": "der mächtigste Kaumuskel" }
       ]
+    },
+    {
+      "id": "zns",
+      "titel": "ZNS – vom Gehirn zum Nerv",
+      "kurz": "Gehirn, Rückenmark, Cauda equina, Wurzeln und Plexus bis in den Arm – ohne Knochen sichtbar.",
+      "schritte": [
+        { "id": "cerebrum", "ebenen": ["nerven"], "text": "bildet mit ungefähr 80% den größten Teil des menschlichen Gehirns" },
+        { "id": "medulla-spinalis", "ebenen": ["nerven"], "text": "Es ist eine Verbindungsstruktur zwischen den Nerven der Körperperipherie und dem Gehirn." },
+        { "id": "conus-medullaris", "ebenen": ["nerven"], "text": "endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris)" },
+        { "id": "cauda-equina", "ebenen": ["nerven"], "text": "Ansammlung intradural verlaufender Spinalnervenwurzeln am Ende des Rückenmarks" },
+        { "id": "radices-posteriores-r", "ebenen": ["nerven"], "text": "In die Radix posterior ist jeweils ein Spinalganglion eingeschaltet." },
+        { "id": "plexus-brachialis-r", "ebenen": ["nerven", "muskeln"], "text": "Geflecht aus den ventralen Ästen der Spinalnerven" },
+        { "id": "n-medianus-r", "ebenen": ["nerven", "muskeln"], "text": "Weiter zwischen Flexor digitorum superficialis und profundus zum Handgelenk" }
+      ]
     }
   ]
 }

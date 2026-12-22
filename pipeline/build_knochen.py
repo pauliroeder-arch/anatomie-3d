@@ -42,7 +42,7 @@ from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
     """Ein Knoten je Teil (Knochen oder Muskel), Knotenname = ID, glatte Normalen je Punkt.
 
-    Teil: (ID, Punkte, Dreiecke[, Sehnenanteil[, Normalen nach Fläche[, Faserkoordinate]]]); Sehnenanteil None: keine Punktfarbe. Der Sehnenanteil (0 bis 1 je Punkt) wird
+    Teil: (ID, Punkte, Dreiecke[, Sehnenanteil[, Normalen nach Fläche[, Normalen[, Faserkoordinate]]]]); `None` lässt den Eintrag aus. Der Sehnenanteil (0 bis 1 je Punkt) wird
     die Punktfarbe COLOR_0: grau, Rot = Anteil. Die App liest daraus nur den Anteil und wählt die Farben selbst
     (`app/js/viewer.js`). Bei Knochen sind es (n, 3) Werte: AO, Grat, Mulde (`pipeline/relief.py`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
     szene = trimesh.Scene()
@@ -54,13 +54,14 @@ def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
             if werte.ndim == 1:  # Sehnenanteil: grau
                 werte = np.c_[werte, werte, werte]
             farben = np.c_[werte, np.full(len(werte), 255)].astype(np.uint8)  # sonst (n, 3): drei Kanäle, siehe relief.py
-        normalen = punktnormalen(punkte, dreiecke, nach_flaeche=rest[1] if len(rest) > 1 else None)
+        normalen = rest[2] if len(rest) > 2 and rest[2] is not None else punktnormalen(
+            punkte, dreiecke, nach_flaeche=rest[1] if len(rest) > 1 else None)
         netz = trimesh.Trimesh(
             vertices=punkte, faces=dreiecke, vertex_normals=normalen,
             vertex_colors=farben, process=False,
         )
-        if len(rest) > 2:  # Faserkoordinate (n, 2) → TEXCOORD_0, siehe `_als_texcoord`
-            netz.vertex_attributes["_FASER"] = np.asarray(rest[2], dtype=np.float32).reshape(len(punkte), 2)
+        if len(rest) > 3 and rest[3] is not None:  # Faserkoordinate (n, 2) → TEXCOORD_0, siehe `_als_texcoord`
+            netz.vertex_attributes["_FASER"] = np.asarray(rest[3], dtype=np.float32).reshape(len(punkte), 2)
             hat_koordinate = True
         szene.add_geometry(netz, node_name=kennung, geom_name=kennung)
     pfad = Path(pfad)

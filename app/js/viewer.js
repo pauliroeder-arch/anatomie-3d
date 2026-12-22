@@ -51,7 +51,11 @@ const AUSSEHEN = {
   "organ-harnorgane": { farbe: 0x7a2a45, rauheit: 0.55 }, // dunkelrot-violett
   "organ-becken": { farbe: 0xb59aa0, rauheit: 0.6 }, // grau-rosa
   // Kopf und Hals (P5b): ruhige Töne, das Gehirn dezent (rosé-grau), das Auge matt (Sklera)
-  "organ-gehirn": { farbe: 0xcdaeaa, rauheit: 0.7 },
+  // Nervenebene: ZNS (Gehirn, Rückenmark) in hellem Elfenbein, dezent anders als das gelbe PNS; Wurzeln, Ganglien und
+  // Cauda equina (System „Spinalnerven“) haben den Ton der Nerven.
+  "organ-gehirn": { farbe: 0xe9dcc2, rauheit: 0.6 },
+  "organ-rückenmark": { farbe: 0xf4ecd4, rauheit: 0.5 },
+  "organ-spinalnerven": { farbe: 0xe3bd3f, rauheit: 0.45 },
   "organ-auge": { farbe: 0xe4ddd0, rauheit: 0.8 },
   "organ-zunge": { farbe: 0xc9737a, rauheit: 0.6 },
   "organ-speicheldrüsen": { farbe: 0xd7a07a, rauheit: 0.6 },
@@ -1266,7 +1270,7 @@ class Viewer {
     // Sind Nerven und Muskeln an, scheinen die Nerven durch die Muskeln: Ein Nerv höchstens 2 cm hinter dem ersten
     // Treffer wählt den Nerv. Im Quiz (`nervVorrang()` false) nie, sonst öffnete ein Tipp die Nervenkarte.
     if (this.nervVorrang() && this.#nervenDurchscheinen() && treffer.length) {
-      const nerv = treffer.findIndex((t) => t.object.userData.ebene === "nerven");
+      const nerv = treffer.findIndex((t) => t.object.userData.ebene === "nerven" && t.object.userData.durchschein);
       if (nerv > 0 && treffer[nerv].distance <= treffer[0].distance + NERV_TIEFE) treffer.unshift(...treffer.splice(nerv, 1));
     }
     // Durchsichtige Hüllen (Pleura) liegen um ein Organ: Ein Tipp geht durch sie hindurch auf das, was dahinter liegt.
@@ -1455,7 +1459,8 @@ class Viewer {
       if (netz.material.userData.mitUmgebung) this.#umgebungsMaterialien.add(netz.material);
       Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
       if (konstruiert) netz.userData.teil = "konstruiert";
-      if (name === "nerven") netz.userData.durchschein = this.#baueDurchschein(netz, farbe, rauheit, achse);
+      // Gehirn, Rückenmark und Wurzeln (Gewebe „organ-…“) liegen im Knochen: keine Kopie, die über den Muskeln scheint.
+      if (name === "nerven" && !gewebe.startsWith("organ")) netz.userData.durchschein = this.#baueDurchschein(netz, farbe, rauheit, achse);
       this.objekte.set(knoten.name, netz);
     }
     this.ebenen.set(name, gruppe);
@@ -1874,7 +1879,7 @@ const ARTEN = {
 };
 /** Oberflächenart zum Aussehen (Schlüssel von AUSSEHEN). */
 function artVon(gewebe) {
-  if (gewebe === "nerv" || gewebe === "konstruiert") return "nerv";
+  if (gewebe === "nerv" || gewebe === "konstruiert" || gewebe === "organ-rückenmark" || gewebe === "organ-spinalnerven") return "nerv";
   if (gewebe.startsWith("organ")) return "organ";
   if (gewebe === "faserknorpel") return "band";
   return ARTEN[gewebe] ? gewebe : "glatt";

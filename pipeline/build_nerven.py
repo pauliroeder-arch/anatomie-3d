@@ -7,6 +7,7 @@ Kurven eines Eintrags werden ein Netz. Jede Kurve wird wie in Blender als Röhre
 Dicke = Bevel-Tiefe × Radius des Stützpunkts. Einträge ohne Z-Anatomy-Namen (Plexus lumbalis, N. gluteus inferior)
 bekommen hier keinen Knoten. Der Bericht listet Abschnitte, deren Mittellinie mehr als 1 mm in einem Knochen
 liegt (`build/knochen.glb`); sie werden auf den Prüfbildern entschieden.
+Dazu kommen die Knoten des Nervensystems aus `content/organe.toml` (`ebene = "nerven"`, `pipeline/zns.py`).
 Danach `npm run modell-nerven`: gltfpack quantisiert und packt (meshopt) nach app/models/nerven.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
@@ -233,6 +234,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--blend", default=str(WURZEL / "daten" / "Startup.blend"))
     parser.add_argument("--inhalte", default=str(WURZEL / "content" / "nerven.toml"))
     parser.add_argument("--knochen", default=str(WURZEL / "build" / "knochen.glb"))
+    parser.add_argument("--organe", default=str(WURZEL / "content" / "organe.toml"))
     parser.add_argument("--muskeln", default=str(WURZEL / "content" / "muskeln.toml"))
     parser.add_argument("--muskelmodell", default=str(WURZEL / "build" / "muskeln.glb"))
     parser.add_argument("--aus", default=str(WURZEL / "build"))
@@ -253,6 +255,11 @@ def main(argv: list[str] | None = None) -> int:
             {k: (np.asarray(n.vertices), np.asarray(n.faces)) for k, n in knochen.items()},
         )
         teile += extra
+    from pipeline.organe import lade_organe
+    from pipeline.zns import baue_zns
+
+    zns, bericht["zns"] = baue_zns(bf, lade_organe(args.organe), knochen)  # Gehirn, Rückenmark, Wurzeln (Nervenebene, ZNS-Auftrag)
+    teile += zns
     aus = Path(args.aus)
     schreibe_glb(teile, aus / "nerven.glb")
     (aus / "nerven_bericht.json").write_text(json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

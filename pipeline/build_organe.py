@@ -54,7 +54,7 @@ def baue_organe(bf: BlendFile, organe: list[Organ]) -> tuple[list[tuple[str, np.
     """(ID, Punkte, Dreiecke) je Organ mit Z-Anatomy-Objekten, alle Teile eines Eintrags in einem Netz, und ein Bericht."""
     teile, bericht = [], {}
     for o in organe:
-        if not o.zanatomy:
+        if not o.zanatomy or o.ebene == "nerven":  # Nervenebene: baut pipeline/zns.py ins Modell der Nerven
             continue
         stuecke = []
         for name in o.zanatomy:

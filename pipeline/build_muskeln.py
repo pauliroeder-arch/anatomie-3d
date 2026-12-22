@@ -122,7 +122,7 @@ def veredle(teile: list[tuple], anker: dict[str, np.ndarray] | None = None, ohne
         s = slice(versatz[i], versatz[i + 1])
         ursprung, ansatz = _enden(kennung, p, anker or {})
         _, koordinate = faserfeld(p, d, normalen[i], ursprung, ansatz, sehne)
-        aus.append((kennung, p, d, np.stack([sehne, ao[s], mulde[s]], axis=1), flaechig, koordinate))
+        aus.append((kennung, p, d, np.stack([sehne, ao[s], mulde[s]], axis=1), flaechig, None, koordinate))
     return aus
 
 

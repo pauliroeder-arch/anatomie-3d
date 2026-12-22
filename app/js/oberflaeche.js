@@ -375,8 +375,9 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
       zeigeKarte(karte, modell, rueckrufe);
       if (modell) rueckweg?.halte("karte", () => schliesseKarte());
       else rueckweg?.loese("karte");
-      karte.dataset.typ = modell?.typ ?? "";
-      karte.dataset.art = ART_DES_TYPS[modell?.typ] ?? "";
+      // Nervenebene: die Karte nennt ZNS oder PNS (Gehirn, Rückenmark → ZNS; Wurzeln, Ganglien, Cauda equina → PNS)
+      karte.dataset.typ = modell?.teil ? "nerv" : modell?.typ ?? "";
+      karte.dataset.art = modell?.teil || (ART_DES_TYPS[modell?.typ] ?? "");
       if (!modell) karte.classList.remove("voll");
       else blatt.neuerGriff();
     },

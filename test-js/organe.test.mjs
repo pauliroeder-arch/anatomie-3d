@@ -25,6 +25,7 @@ test("organGewebe: je System ein Schlüssel, Unbekanntes bekommt den Grundton", 
   assert.deepEqual(ORGAN_SYSTEME.map((s) => organGewebe(s)), [
     "organ-brustraum", "organ-oberbauch", "organ-darm", "organ-harnorgane", "organ-becken",
     "organ-gehirn", "organ-auge", "organ-zunge", "organ-speicheldrüsen", "organ-kehlkopf", "organ-rachen", "organ-schilddrüse",
+    "organ-rückenmark", "organ-spinalnerven",
   ]);
   assert.equal(organGewebe("Nebenniere"), "organ");
   assert.equal(organGewebe(undefined), "organ");
