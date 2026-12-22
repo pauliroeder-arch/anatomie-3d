@@ -3,7 +3,7 @@
 Daten: `content/tasten.toml` · Prüfung: `.venv/bin/python -I scripts/pruefe_tasten.py`
 Quellen: `content/zusammenfassung.md`, DocCheck Flexikon (DC), de.wikipedia (WP), jeweils per `curl` gelesen und nach „tast/palp“ durchsucht. Es steht nur drin, was dort steht.
 
-## Belegt (26)
+## Belegt (51)
 
 | Struktur (ID) | Region | Art | Stufe | Quellen |
 |---|---|---|---|---|
@@ -35,11 +35,34 @@ Quellen: `content/zusammenfassung.md`, DocCheck Flexikon (DC), de.wikipedia (WP)
 | Rippe 11 (Spitze) (`costa-11-r`) | Brustkorb | Knochenpunkt | 2* | content/zusammenfassung.md, Zeile 447 (WP: Brustkorb) |
 | Rippe 12 (Spitze) (`costa-12-r`) | Brustkorb | Knochenpunkt | 2* | content/zusammenfassung.md, Zeile 447 (WP: Brustkorb) |
 | Processus mastoideus (`processus-mastoideus`) | Kopf | Knochenpunkt | 1 | DC: Processus mastoideus (https://flexikon.doccheck.com/de/Processus_mastoideus) |
+| Patella (Kniescheibe) (`patella-r`) | Knie | Knochenfläche | 1* | DC: Tanzende Patella (https://flexikon.doccheck.com/de/Tanzende_Patella); DC: Patella (https://flexikon.doccheck.com/de/Patella) |
+| Margo anterior tibiae (Schienbeinkante) (`margo-anterior-tibiae`) | Unterschenkel | Knochenrand | 1 | DC: Crista anterior tibiae (https://flexikon.doccheck.com/de/Margo_anterior_tibiae); WP: Schienbein (https://de.wikipedia.org/wiki/Schienbein) |
+| Achillessehne (Tendo calcaneus) (`tendo-calcaneus-r`) | Sprunggelenkmuskeln (Unterschenkel) | Sehne | 1* | DC: Achillessehnenruptur (https://flexikon.doccheck.com/de/Achillessehnenruptur); DC: Apophysitis calcanei (https://flexikon.doccheck.com/de/Apophysitis_calcanei); WP: Achillessehne (https://de.wikipedia.org/wiki/Achillessehne) |
+| Sehne des M. extensor hallucis longus (`extensor-hallucis-longus-r`) | Sprunggelenkmuskeln (Unterschenkel) | Sehne | 2* | WP: Musculus extensor hallucis longus (https://de.wikipedia.org/wiki/Musculus_extensor_hallucis_longus); DC: Arteria dorsalis pedis (https://flexikon.doccheck.com/de/Arteria_dorsalis_pedis) |
+| Sehnen des M. extensor digitorum longus (`extensor-digitorum-longus-r`) | Sprunggelenkmuskeln (Unterschenkel) | Sehne | 2* | WP: Musculus extensor digitorum longus (https://de.wikipedia.org/wiki/Musculus_extensor_digitorum_longus) |
+| Sehne des M. tibialis posterior (`tibialis-posterior-r`) | Sprunggelenkmuskeln (Unterschenkel) | Sehne | 2* | DC: Tibialis-posterior-Reflex (https://flexikon.doccheck.com/de/Tibialis-posterior-Reflex) |
+| Tuberositas ossis navicularis (`tuberositas-ossis-navicularis`) | Fuß | Knochenpunkt | 2* | DC: Navicular-Drop-Test (https://flexikon.doccheck.com/de/Navicular-Drop-Test); DC: Os naviculare (https://flexikon.doccheck.com/de/Os_naviculare) |
+| Tuberositas ossis metatarsi V (Basis) (`tuberositas-ossis-metatarsi-5`) | Fuß | Knochenpunkt | 2* | WP: Mittelfußknochen (https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen) |
+| Caput ossis metatarsi III (Fußsohle) (`caput-ossis-metatarsi-3`) | Fuß | Knochenpunkt | 2* | WP: Fuß (https://de.wikipedia.org/wiki/Fu%C3%9F); DC: Metatarsalgie (https://flexikon.doccheck.com/de/Metatarsalgie) |
+| Muskelbauch des M. abductor hallucis (`abductor-hallucis-r`) | Kurze Fußmuskeln | Muskelbauch | 2* | WP: Musculus abductor hallucis (https://de.wikipedia.org/wiki/Musculus_abductor_hallucis) |
+| Extremitas sternalis der Clavicula (Sternoklavikulargelenk) (`extremitas-sternalis`) | Schultergürtel | Knochenpunkt | 2* | WP: Sternoklavikulargelenk (https://de.wikipedia.org/wiki/Sternoklavikulargelenk); WP: Schlüsselbein (https://de.wikipedia.org/wiki/Schl%C3%BCsselbein) |
+| Proc. coracoideus (Rabenschnabelfortsatz) (`processus-coracoideus`) | Schultergürtel | Knochenpunkt | 2 | DC: Fossa infraclavicularis (https://flexikon.doccheck.com/de/Fossa_infraclavicularis); WP: Musculus deltoideus (https://de.wikipedia.org/wiki/Musculus_deltoideus); DC: Processus coracoideus (https://flexikon.doccheck.com/de/Processus_coracoideus) |
+| M. trapezius, Pars descendens (`trapezius-descendens-r`) | Schultergürtelmuskeln | Muskelbauch | 2* | WP: Musculus trapezius (https://de.wikipedia.org/wiki/Musculus_trapezius) |
+| Epicondylus lateralis humeri (`epicondylus-lateralis-humeri`) | Oberarm | Knochenpunkt | 2* | WP: Ellenbogengelenk (https://de.wikipedia.org/wiki/Ellenbogengelenk); DC: Epicondylitis humeri lateralis (https://flexikon.doccheck.com/de/Epicondylitis_humeri_radialis); DC: Epicondylus lateralis humeri (https://flexikon.doccheck.com/de/Epicondylus_lateralis_humeri) |
+| N. ulnaris im Sulcus nervi ulnaris (`sulcus-nervi-ulnaris`) | Oberarm | Nerv | 2* | WP: Nervus ulnaris (https://de.wikipedia.org/wiki/Nervus_ulnaris); content/zusammenfassung.md, Zeile 1689 |
+| Ansatzsehne des M. flexor carpi ulnaris (`flexor-carpi-ulnaris-r`) | Unterarmmuskeln (Flexoren) | Sehne | 1 | WP: Musculus flexor carpi ulnaris (https://de.wikipedia.org/wiki/Musculus_flexor_carpi_ulnaris) |
+| Hamulus ossis hamati (`hamulus-ossis-hamati`) | Hand | Knochenpunkt | 1 | WP: Hakenbein (https://de.wikipedia.org/wiki/Hakenbein); DC: Hamulus ossis hamati (https://flexikon.doccheck.com/de/Hamulus_ossis_hamati) |
+| Dornfortsatz C6 (`vertebra-c6`) | Wirbelsäule | Knochenpunkt | 1 | DC: Processus spinosus (https://flexikon.doccheck.com/de/Processus_spinosus) |
+| Dornfortsatz L4 (`vertebra-l4`) | Wirbelsäule | Knochenpunkt | 2* | DC: Lendenwirbelsäule (https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule); DC: Jacoby-Linie (https://flexikon.doccheck.com/de/Jacoby-Linie) |
+| Os zygomaticum (Wangenknochen) (`os-zygomaticum-r`) | Kopf | Knochenfläche | 2* | DC: Os zygomaticum (https://flexikon.doccheck.com/de/Os_zygomaticum); WP: Jochbein (https://de.wikipedia.org/wiki/Jochbein) |
+| Gelenkfortsatz des Unterkiefers (Proc. condylaris) (`mandibula`) | Kopf | Knochenpunkt | 2* | WP: Unterkiefer (https://de.wikipedia.org/wiki/Unterkiefer) |
+| Zungenbein (Os hyoideum) (`corpus-ossis-hyoidei`) | Kopf | Knochenpunkt | 2* | WP: Zungenbein (https://de.wikipedia.org/wiki/Zungenbein); DC: Os hyoideum (https://flexikon.doccheck.com/de/Os_hyoideum) |
+| Schildknorpel des Kehlkopfs (Adamsapfel) (`larynx`) | Hals | Knorpel | 2* | WP: Kehlkopf (https://de.wikipedia.org/wiki/Kehlkopf); DC: Cartilago thyroidea (https://flexikon.doccheck.com/de/Cartilago_thyroidea); DC: Koniotomie (https://flexikon.doccheck.com/de/Koniotomie) |
 
 \* Stufe vorläufig (`schwierigkeit_belegt = false`): die Quelle sagt nur „tastbar“ ohne Abstufung.
 Stufe 3 nur bei der Spina ischiadica („nur bei sehr mageren Menschen tastbar“, WP).
 
-**Ausgangsstellung:** in keiner Quelle genannt, deshalb überall leer. **Anleitungen** (Bewegung/Orientierung) gibt es nur, wo die Quelle sie nennt: Tuberositas tibiae, Pisiforme (Pro-/Supination), Caput/Collum fibulae, Meniskus, Spina scapulae, Incisura jugularis, Vertebra prominens, Tuberculum scaphoidei.
+**Ausgangsstellung:** nur bei der Patella genannt (DC: Tanzende Patella), sonst leer. **Anleitungen** (Bewegung/Orientierung) gibt es nur, wo die Quelle sie nennt: Tuberositas tibiae, Pisiforme (Pro-/Supination), Caput/Collum fibulae, Meniskus, Spina scapulae, Incisura jugularis, Vertebra prominens, Tuberculum scaphoidei.
 
 ## Ohne passende ID (Vorschlag)
 - **Tuberculum iliacum** (WP: Crista iliaca): Höcker am Labium externum, ca. **4 cm hinter der SIAS** an der Vereinigung von Linea glutea anterior und Crista iliaca „gut tastbar“. Fehlt in `strukturen.json`; als Punkt am Os ilium sinnvoll.
@@ -49,14 +72,22 @@ Stufe 3 nur bei der Spina ischiadica („nur bei sehr mageren Menschen tastbar�
 - **Sternoklavikulargelenk** (WP: „sicht- und tastbar“): im Modell nur Bänder/Discus (`lig-sternoclaviculare-*`, `discus-articularis-sternoclavicularis-r`).
 
 ## Nicht belegt / Verworfen
-- In DC und WP **ohne Tast-Aussage** (nicht aufgenommen): Trochanter major (nur Zusammenfassung-Plan), Symphyse/Tuberculum pubicum, Patella, Epicondylen des Femurs, Tuber calcanei, Sustentaculum tali, Tuberositas ossis navicularis, Basis MT V, Achillessehne, Caput radii, Proc. styloideus radii, Hamulus, Angulus inferior scapulae, Proc. coracoideus, Tubercula humeri, Protuberantia occipitalis externa (nur „oberflächlicher Markierungspunkt“, Inion), Kiefergelenk (nur „Palpation“ als Untersuchung), Tractus iliotibialis, Pes anserinus, Rippen allgemein. Die Seiten `Os naviculare` (WP), `Os sacrum` (WP) u. a. lieferten nur Weiterleitungen.
+- **Zweite Suche (22.12.):** auch verwandte Seiten (Gelenk, Muskel, Untersuchung, Krankheitsbild) gelesen; daraus 23 neue Punkte. Früher verworfen, jetzt belegt: Patella, Tuberositas ossis navicularis, Basis MT V, Achillessehne, Hamulus, Proc. coracoideus.
+- In DC und WP weiter **ohne Aussage „tastbar“** (nicht aufgenommen, Vorschlagsliste):
+  - **Tuber calcanei:** nur krankhaft („palpatorisch … auffällige Prominenz der dorsalen Calcaneuskontur“, DC: Haglund-Syndrom); Fußsohle „so gut wie nicht zu ertasten“ (WP: Fuß).
+  - **Angulus inferior scapulae:** nur Höhe („7. Rippe und 7. Zwischenrippenraum“, WP: Brustkorb); **Angulus superior:** nichts.
+  - **Protuberantia occipitalis externa:** „wichtiger oberflächlicher anatomischer Markierungspunkt“ (Inion, WP: Hinterhauptbein), nicht „tastbar“.
+  - **Proc. styloideus radii:** nur „distaler Knochenvorsprung am Unterarm“ (DC: Malleolus).
+  - **Tuberculum majus:** nur „außerhalb der Kapsel“ (DC: Schultergelenk), nicht „tastbar“.
+  - **Epicondylen des Femurs, Caput radii, Tuberculum pubicum, Proc. xiphoideus, Sustentaculum tali, Tractus iliotibialis, Pes anserinus:** keine Fundstelle.
+- Belegt, aber nicht als Punkt aufgenommen: Erector spinae als Wulst neben dem Rückgrat (WP; im Modell mehrere Muskeln), M. rhomboideus major im Winkel zwischen Trapezius und Latissimus (WP; Stelle im Modell nicht eindeutig), Dornfortsätze der BWS (DC; kein einzelner Wirbel genannt), Margo interosseus radii (WP) und Ringknorpel (DC: Koniotomie; beide ohne eigene ID), Enden der Fingerknochen (DC: Malleolus; keine bestimmte Phalanx), Steißbein (DC; nur rektal).
 - **Malleolen** auf Wunsch der Nutzerin bzw. des Nutzers ergänzt (22.12.): „tastbar“ steht so nicht in DC/WP, deshalb ohne Anleitung und mit vorläufiger Stufe; Lage und Klinik sind belegt.
 - Trochanter major steht trotzdem drin, weil die Zusammenfassung ihn als Plan-Beispiel nennt (Z. 28, 40); eine Anleitung fehlt.
 - Proc. spinosus allgemein: DC „C6 ist in der Regel der oberste gut tastbare“ – als Orientierung bei C7 vermerkt.
 - Humerusschaft: „unter der Muskelschicht tastbar“ (WP) – keine eigene Struktur-ID, Schaft nicht als Punkt.
 - Gallenblase (Z. 1643): klinischer Befund, keine Palpationsstruktur. Rippe 1 (Z. 447): Lage, nicht „tastbar“.
-- Ohne Quelle nicht ergänzt: Standard-Palpationshinweise aus dem Lehrbuch (z. B. Tuber calcanei).
+- Ohne Quelle nicht ergänzt: Standard-Palpationshinweise aus dem Lehrbuch (z. B. Angulus inferior scapulae).
 
 ## Prüfprotokoll
-- `scripts/pruefe_tasten.py`: 28 Einträge, 0 Fehler (Pflichtfelder, IDs, Regionen, Dubletten, Quellen nur aus dem Skript und den beiden erlaubten Hosts).
+- `scripts/pruefe_tasten.py`: 51 Einträge, 0 Fehler (Pflichtfelder, IDs, Regionen, Dubletten, Quellen nur aus dem Skript und den beiden erlaubten Hosts).
 - Abruf: 63 DC- und 63 WP-Seiten einmal gelesen (Scratchpad). WP-Seiten für Symphyse, Os naviculare, Os sacrum, Clavicula, Rippen, Vertebra prominens waren nur Kurz-/Weiterleitungsseiten.

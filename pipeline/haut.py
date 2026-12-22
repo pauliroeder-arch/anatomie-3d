@@ -117,6 +117,25 @@ NETZ_REGELN = {
     "os-pisiforme-r": ("Pisiform bone.r", "mitte"),
     "costa-11-r": ("Eleventh rib.r", "rippenende"),
     "costa-12-r": ("Twelfth rib.r", "rippenende"),
+    "patella-r": ("Patella.r", "vorderflaeche"),
+    "extensor-digitorum-longus-r": ("Tendon of extensor digitorum longus.r", "sehnen_fussruecken"),
+}
+# Netze ohne Anker (oder mit mehreren Stellen): in Scheiben senkrecht zur Achse (0 = x, 1 = y, 2 = z) an den Werten (m)
+# der Punkt der rechten Seite, der am weitesten in die Richtung reicht: (Z-Anatomy-Objekt, Achse, Werte, Richtung)
+SCHNITTE = {
+    "margo-anterior-tibiae": ("Tibia.r", 1, (0.18, 0.23, 0.28, 0.33), (0, 0, 1)),
+    "mandibula": ("Mandible", 2, (0.009,), (0, 1, 0)),  # Gelenkfortsatz, dicht vor dem äußeren Gehörgang
+    "os-zygomaticum-r": ("Zygomatic bone.r", 1, (1.575,), (-0.6, 0, 0.8)),
+    "corpus-ossis-hyoidei": ("Hyoid bone", 0, (0.0,), (0, 0, 1)),
+    "larynx": ("Thyroid cartilage", 0, (0.0,), (0, 0, 1)),
+    "vertebra-c6": ("Vertebra C6", 1, (1.459,), (0, 0, -1)),
+    "vertebra-l4": ("Vertebra L4", 1, (1.003,), (0, 0, -1)),
+    "tendo-calcaneus-r": ("Calcaneal tendon.r", 1, (0.05, 0.075, 0.1), (0, 0, -1)),
+    "tibialis-posterior-r": ("Tibialis posterior muscle.r", 1, (0.056, 0.07), (1, 0, 0)),
+    "extensor-hallucis-longus-r": ("Extensor hallucis longus.r", 2, (0.02, 0.045, 0.07), (0, 1, 0)),
+    "abductor-hallucis-r": ("Abductor hallucis.r", 2, (-0.03, -0.01), (1, 0, 0)),
+    "flexor-carpi-ulnaris-r": ("Humeral head of flexor carpi ulnaris.r", 1, (0.86, 0.875), (0, 0, 1)),
+    "trapezius-descendens-r": ("Ascending part of trapezius muscle.r", 0, (-0.05, -0.065, -0.08), (0, 1, 0)),
 }
 # Ränder und Flächen: Zwischenpunkte (Anteile) auf der Strecke zum zweiten Punkt, auf den Knochen eingerastet
 STRECKEN = {
@@ -134,7 +153,29 @@ RICHTUNG = {
     "angulus-sterni": (0.0, 0.0, 1.0),
     "processus-mastoideus": (-1.0, 0.0, 0.0),
     "trochanter-major": (-1.0, 0.0, 0.0),
+    "sulcus-nervi-ulnaris": (0.7, 0.0, -1.0),
+    "vertebra-c6": (0.0, 0.0, -1.0),
+    "vertebra-l4": (0.0, 0.0, -1.0),
+    "tendo-calcaneus-r": (0.0, 0.0, -1.0),
+    "mandibula": (-1.0, 0.0, 0.0),
+    "processus-coracoideus": (0.0, 0.0, 1.0),
+    "hamulus-ossis-hamati": (0.0, 0.0, 1.0),
+    "larynx": (0.0, 0.0, 1.0),
+    "patella-r": (0.0, 0.0, 1.0),
+    "caput-ossis-metatarsi-3": (0.0, -1.0, 0.0),
 }
+
+
+def schnitt_punkte(punkte: np.ndarray, achse: int, werte, richtung, halb: float = 0.006) -> list[np.ndarray]:
+    """Je Wert der Punkt der Scheibe (± `halb`) auf der rechten Seite, der am weitesten in `richtung` reicht."""
+    p = np.asarray(punkte)
+    aus = []
+    for wert in werte:
+        nah = p[(np.abs(p[:, achse] - wert) < halb) & (p[:, 0] < 0.002)]
+        if not len(nah):
+            raise ValueError(f"Schnitt: kein Punkt bei {wert} (Achse {achse})")
+        aus.append(nah[np.argmax(nah @ np.asarray(richtung, dtype=np.float64))])
+    return aus
 
 
 def netz_punkte(punkte: np.ndarray, regel: str) -> list[np.ndarray]:
@@ -142,6 +183,9 @@ def netz_punkte(punkte: np.ndarray, regel: str) -> list[np.ndarray]:
     p = np.asarray(punkte)
     if regel == "mitte":
         return [p.mean(axis=0)]
+    if regel == "vorderflaeche":  # Mitte der Vorderfläche
+        mitte = (p.min(axis=0) + p.max(axis=0)) / 2
+        return [p[np.argmin(np.linalg.norm(p - [mitte[0], mitte[1], p[:, 2].max() + 0.01], axis=1))]]
     if regel == "innen":  # vorne innen am Gelenkspalt
         return [p[np.argmax(p[:, 0] + 0.5 * p[:, 2])]]
     if regel == "rippenende":  # das Ende, das am weitesten von der Wirbelsäule weg ist
@@ -164,6 +208,14 @@ def netz_punkte(punkte: np.ndarray, regel: str) -> list[np.ndarray]:
             if not len(nah):
                 raise ValueError(f"Sehne: kein Punkt bei y = {y}")
             aus.append(nah[np.argmax(nah[:, 2])])
+        return aus
+    if regel == "sehnen_fussruecken":  # vier Sehnen zu den Zehen II–V: je die Oberseite, an zwei Stellen des Fußrückens
+        aus = []
+        for z in (0.04, 0.07):
+            nah = p[np.abs(p[:, 2] - z) < 0.004]
+            nah = nah[np.argsort(nah[:, 0])]
+            sehnen = np.split(nah, np.flatnonzero(np.diff(nah[:, 0]) > 0.003) + 1)
+            aus.extend(s[np.argmax(s[:, 1])] for s in sehnen)
         return aus
     raise ValueError(f"unbekannte Regel {regel}")
 
@@ -189,6 +241,9 @@ def knochen_punkte(bf, kennung: str, anker: dict[str, list], netze: dict) -> lis
     if kennung in NETZ_REGELN:
         objekt, regel = NETZ_REGELN[kennung]
         return netz_punkte(netz(objekt)[0], regel)
+    if kennung in SCHNITTE:
+        objekt, achse, werte, richtung = SCHNITTE[kennung]
+        return schnitt_punkte(netz(objekt)[0], achse, werte, richtung)
     eigen = [np.array(a, dtype=np.float64) for a in anker.get(kennung, [])]
     if not eigen:
         raise ValueError(f"{kennung}: kein Anker und keine Regel")

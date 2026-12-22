@@ -21,7 +21,7 @@ TASTEN = WURZEL / "content" / "tasten.toml"
 PFLICHT = ("id", "name", "region", "art", "schwierigkeit", "schwierigkeit_belegt",
            "ausgangsstellung", "anleitung", "orientierung", "klinik", "quellen")
 ARTEN = ("Knochenpunkt", "Knochenrand", "Knochenfläche", "Sehne", "Muskelbauch",
-         "Band", "Gelenkspalt", "Puls")
+         "Band", "Gelenkspalt", "Puls", "Nerv", "Knorpel")
 HOSTS = ("https://flexikon.doccheck.com/", "https://de.wikipedia.org/")
 SKRIPT = "content/zusammenfassung.md"
 

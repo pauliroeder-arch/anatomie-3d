@@ -6,6 +6,7 @@ import {
   RUNDE, abstandCm, bewerte, cmText, eintragFuer, kapitelTasten, naechstesZiel, normalisiereTasten, schluesselVon,
   strukturDerSeite, waehleRunde,
 } from "../app/js/tasten.js";
+import { BLICK, GEGEND, blickFuer } from "../app/js/tastmodus.js";
 
 const rechts = [-0.17, 0.84, 0];
 const links = [0.17, 0.84, 0];
@@ -35,12 +36,12 @@ test("Seitenregel: die Struktur der getippten Seite (rechts ist x < 0)", () => {
   assert.equal(strukturDerSeite("angulus-sterni", 0.1, gibt(["angulus-sterni"])), "angulus-sterni");
 });
 
-test("Daten: 28 Einträge mit Hautpunkten, je Region ein Kapitel, Karte findet beide Seiten", async () => {
+test("Daten: 51 Einträge mit Hautpunkten, je Region ein Kapitel, Karte findet beide Seiten", async () => {
   const roh = JSON.parse(await readFile(new URL("../app/data/tasten.json", import.meta.url), "utf8"));
   const liste = normalisiereTasten(roh);
-  assert.equal(liste.length, 28);
+  assert.equal(liste.length, 51);
   const kapitel = kapitelTasten(liste);
-  assert.equal(kapitel.reduce((n, k) => n + k.schluessel.length, 0), 28);
+  assert.equal(kapitel.reduce((n, k) => n + k.schluessel.length, 0), 51);
   assert.ok(kapitel.every((k) => k.titel.startsWith("Tasten · ")));
   assert.equal(eintragFuer(liste, "clavicula-l").id, "clavicula-r");
   for (const id of ["malleolus-medialis", "malleolus-lateralis"]) {
@@ -56,4 +57,27 @@ test("Runde: Fällige zuerst, dann Neue (leicht zuerst); höchstens fünf", () =
   const runde = waehleRunde(liste, { karte: (k) => karten[k] ?? null, hat: () => false, tag: 20, zufall: () => 0.5 });
   assert.equal(runde.length, RUNDE);
   assert.deepEqual(runde.slice(0, 2).map((t) => t.id), ["s7", "s6"]);
+});
+
+test("Blick je Eintrag: jede Region hat eine Gegend, und der Punkt liegt im Ausschnitt und auf der Kameraseite", async () => {
+  const roh = JSON.parse(await readFile(new URL("../app/data/tasten.json", import.meta.url), "utf8"));
+  const liste = normalisiereTasten(roh);
+  for (const id of Object.keys(BLICK)) assert.ok(liste.some((t) => t.id === id), `${id} ist ein Tastpunkt`);
+  for (const t of liste) {
+    assert.ok(GEGEND[t.region], `Gegend für ${t.region}`);
+    const { rahmen, aus } = blickFuer(t);
+    const im = t.haut.filter((h) => Math.hypot(...h.map((v, i) => v - rahmen.mitte[i])) < rahmen.radius * 1.25);
+    assert.ok(im.length, `${t.id} liegt im Ausschnitt`);
+    if (!BLICK[t.id]) continue;
+    // Vom Knochen zur Haut zeigt es bei mindestens einer Seite zur Kamera.
+    const zurKamera = t.haut.some((h, n) => h.reduce((s, v, i) => s + (v - t.anker[n][i]) * aus[i], 0) > 0);
+    assert.ok(zurKamera, `${t.id} ist der Kamera zugewandt`);
+  }
+  assert.deepEqual(blickFuer({ id: "trochanter-major", region: "Femur" }).aus, [-0.3, 0.08, 1]);
+  assert.equal(blickFuer({ id: "vertebra-prominens", region: "Wirbelsäule" }).aus[2], -1);
+});
+
+test("Karten zeigen keine internen Verweise", async () => {
+  const roh = await readFile(new URL("../app/data/tasten.json", import.meta.url), "utf8");
+  assert.doesNotMatch(roh, /Ohne passende ID|\(siehe „/);
 });
