@@ -174,3 +174,40 @@ test("Mitnehmen: U, A, I auf „Was ist das?“ genannt – keine Verwechslung, 
   assert.doesNotMatch(await seite.locator("#pruefung-frage").innerText(), /Nennen Sie Ursprung/);
   sauber(g);
 });
+
+/** Kugel um die gefragte Struktur auf dem Bildschirm und Oberkante des Blatts (CSS-px). */
+const lageDerFrage = (seite) =>
+  seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const s = window.__atlas.pruefung.aktuell().struktur;
+    const { mitte, radius } = v.rahmenVonObjekten([s.id]);
+    const p = v.bildschirmPosition(mitte);
+    const h = v.container.clientHeight;
+    const tan = Math.tan((v.kamera.fov * Math.PI) / 360);
+    const px = (radius / v.kamera.position.distanceTo(p.punkt ?? v.steuerung.target) / tan) * (h / 2);
+    return { y: p.y, px, blatt: document.getElementById("pruefung").getBoundingClientRect().top };
+  });
+
+for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852]]) {
+  test(`Der gefragte Knochen bleibt ganz über dem Blatt, auch bei der Rückmeldung (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const { seite } = await oeffne(t, { breite, hoehe });
+    await seite.locator("#heute-chip").click();
+    await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+    await seite.locator("[data-thema=kapitel]").click();
+    await seite.locator("#pruefung-kapitel").selectOption({ label: "Knochen · Becken" });
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage").waitFor();
+    const pruefe = async (phase) => {
+      await seite.waitForTimeout(500);
+      const l = await lageDerFrage(seite);
+      t.diagnostic(`${phase}: Mitte ${l.y.toFixed(0)}, Radius ${l.px.toFixed(0)}, Blatt ab ${l.blatt.toFixed(0)}`);
+      assert.ok(l.y - l.px >= 40, `${phase}: oben abgeschnitten (${JSON.stringify(l)})`);
+      assert.ok(l.y + l.px <= l.blatt + 4, `${phase}: liegt hinter dem Blatt (${JSON.stringify(l)})`);
+    };
+    await pruefe("Frage");
+    await seite.locator("#pruefung-antwort").fill("Femur");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-rueck").waitFor();
+    await pruefe("Rückmeldung");
+  });
+}
