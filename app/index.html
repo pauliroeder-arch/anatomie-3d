@@ -107,7 +107,7 @@ body {
 /* Liquid Glass, eine Stelle für alle Flächen: wenig Unschärfe (Formen dahinter bleiben ahnbar), kräftige Farbe, und brightness()
    dunkelt nur das Durchscheinende ab – so bleibt Text auch vor hellem Knochen lesbar (e2e/glas.test.mjs misst das).
    Die Werte stehen ausgeschrieben: Safari vor 18 nimmt in -webkit-backdrop-filter keine Variablen. */
-.glas, .schild, .suche input, .quiz-schalter, .quizleiste, .dock-glas, .karte, .heute-chip {
+.glas, .schild, .suche input, .quiz-schalter, .quizleiste, .dock-glas, .karte, .heute-chip, .heute, .vorschlaege, .hinweis, .quellen {
   --leise: #cbd4db;
   -webkit-backdrop-filter: blur(8px) saturate(1.6) brightness(.7); backdrop-filter: blur(8px) saturate(1.6) brightness(.7);
 }
@@ -245,7 +245,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .vorschlaege {
   position: absolute; z-index: 12; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none;
   max-height: min(60svh, 26rem); overflow-y: auto; overscroll-behavior: contain; border-radius: 20px;
-  background: var(--glas-dicht-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
+  background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 .vorschlaege li {
@@ -322,7 +322,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .hinweis {
   position: fixed; z-index: 9; top: calc(var(--sicher-oben) + var(--kopf-h) + 10px); left: 50%; transform: translateX(-50%);
   width: max-content; max-width: calc(100vw - 20px); margin: 0; padding: 10px 16px; border-radius: 16px; font-size: 14px;
-  background: var(--glas-dicht-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
+  background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   animation: ort-hinweis var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])) .chips { top: calc(var(--sicher-oben) + var(--kopf-h) + 84px); }
@@ -645,7 +645,7 @@ body.tastatur .karte[data-quiz="frage"] { max-height: min(calc(var(--voll-h, 100
 /* ---------- Quellen ---------- */
 .quellen {
   width: min(38rem, calc(100vw - 20px)); max-height: min(85svh, 48rem); padding: 18px 24px 24px; color: var(--text);
-  background: var(--glas-dicht-flaeche); border: 1px solid var(--haar); border-radius: 26px; box-shadow: var(--schatten-glas);
+  background: var(--glas-flaeche); border: 1px solid var(--haar); border-radius: 26px; box-shadow: var(--schatten-glas);
   font: 400 16px/1.55 var(--schrift); animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 .quellen::backdrop { background: rgb(8 12 16 / .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -933,7 +933,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute {
   position: absolute; z-index: 9; left: 50%; translate: -50% 0; width: min(30rem, calc(100% - 16px)); display: flex; flex-direction: column;
   bottom: calc(var(--sicher-unten) + var(--dock-h) + 8px); max-height: 60svh; padding: 0 18px 14px; border-radius: 26px; overflow: hidden;
-  background: var(--glas-dicht-flaeche); opacity: 0; transform: translateY(28px); outline: none;
+  background: var(--glas-flaeche); opacity: 0; transform: translateY(28px); outline: none;
   transition: transform var(--d-feder) var(--feder-ruhig), opacity 180ms var(--aus);
 }
 .heute.da { opacity: 1; transform: none; }

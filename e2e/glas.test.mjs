@@ -47,22 +47,49 @@ async function glasFarbe(seite, selektor, grund) {
   }, bild.toString("base64"));
 }
 
-test("Glas: Text lesbar vor hellem Knochen, Modell scheint durch", { timeout: 90_000 }, async (t) => {
-  const { kontext, seite } = await oeffneApp(browser, server.url, { breite: 393, hoehe: 852, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
-  t.after(() => kontext.close());
-  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await seite.evaluate(() => window.__atlas.waehle("femur-r", {}));
-  await seite.locator("#karte").waitFor({ state: "visible" });
-  await seite.waitForTimeout(700);
-  const knochen = await glasFarbe(seite, "#karte", "rgb(228, 214, 184)");
-  const leer = await glasFarbe(seite, "#karte", "rgb(27, 35, 43)");
-  const text = [238, 232, 220];
-  const leise = [203, 212, 219];
-  t.diagnostic(`Glas vor Knochen rgb(${knochen}), vor leerer Bühne rgb(${leer}); Text ${kontrast(text, knochen).toFixed(1)}, leise ${kontrast(leise, knochen).toFixed(1)}`);
-  assert.ok(kontrast(text, knochen) >= 4.5, `Text vor Knochen: ${kontrast(text, knochen).toFixed(2)}`);
-  assert.ok(kontrast(leise, knochen) >= 3.5, `leiser Text vor Knochen: ${kontrast(leise, knochen).toFixed(2)}`);
-  assert.ok(kontrast(knochen, leer) >= 1.8, `Knochen hinter dem Glas hebt sich ab: ${kontrast(knochen, leer).toFixed(2)}`);
-});
+/** Öffnet die Fläche `id` in der App, bevor gemessen wird (jede Fläche hat ihren eigenen Weg). */
+const OEFFNEN = {
+  async "#karte"(seite) {
+    await seite.evaluate(() => window.__atlas.waehle("femur-r", {}));
+    await seite.locator("#karte").waitFor({ state: "visible" });
+  },
+  async "#heute"(seite) {
+    await seite.evaluate(() => { document.getElementById("heute-chip").hidden = false; });
+    await seite.locator("#heute-chip").click();
+    await seite.locator("#heute.da").waitFor();
+  },
+  async "#ebenen-blatt"(seite) {
+    await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+    const k = await seite.locator('.dock-item[data-ebene="muskeln"]').boundingBox();
+    await seite.mouse.move(k.x + k.width / 2, k.y + k.height / 2);
+    await seite.mouse.down();
+    await seite.waitForTimeout(520);
+    await seite.mouse.up();
+    await seite.locator("#ebenen-blatt").waitFor({ state: "visible" });
+  },
+  async "#tour"(seite) {
+    await seite.evaluate(() => window.__atlas.touren.starte("pes-anserinus"));
+    await seite.locator("#tour").waitFor({ state: "visible" });
+  },
+};
+
+for (const flaeche of Object.keys(OEFFNEN)) {
+  test(`Glas ${flaeche}: Text lesbar vor hellem Knochen, Modell scheint durch`, { timeout: 90_000 }, async (t) => {
+    const { kontext, seite } = await oeffneApp(browser, server.url, { breite: 393, hoehe: 852, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
+    t.after(() => kontext.close());
+    await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+    await OEFFNEN[flaeche](seite);
+    await seite.waitForTimeout(700);
+    const knochen = await glasFarbe(seite, flaeche, "rgb(228, 214, 184)");
+    const leer = await glasFarbe(seite, flaeche, "rgb(27, 35, 43)");
+    const text = [238, 232, 220];
+    const leise = [203, 212, 219];
+    t.diagnostic(`${flaeche}: Glas vor Knochen rgb(${knochen}), vor leerer Bühne rgb(${leer}); Text ${kontrast(text, knochen).toFixed(1)}, leise ${kontrast(leise, knochen).toFixed(1)}`);
+    assert.ok(kontrast(text, knochen) >= 4.5, `${flaeche} Text vor Knochen: ${kontrast(text, knochen).toFixed(2)}`);
+    assert.ok(kontrast(leise, knochen) >= 3.5, `${flaeche} leiser Text vor Knochen: ${kontrast(leise, knochen).toFixed(2)}`);
+    assert.ok(kontrast(knochen, leer) >= 1.8, `${flaeche} Knochen hinter dem Glas hebt sich ab: ${kontrast(knochen, leer).toFixed(2)}`);
+  });
+}
 
 // Gesten-Hinweis: die vier Beschriftungen liegen nebeneinander, ohne sich zu überlagern, und bleiben im Bild.
 for (const [breite, hoehe] of [[393, 852], [375, 667]]) {
