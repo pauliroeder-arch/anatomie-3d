@@ -177,3 +177,21 @@ def test_gleichnamige_baender_von_arm_und_bein_sind_unterscheidbar(baender):
     latein = [b.latein for b in baender if not b.zwilling_von]
     assert len(latein) == len(set(latein))
     assert "Lig. collaterale ulnare (Ellenbogen)" in latein and "Lig. collaterale carpi ulnare" in latein
+
+
+def test_muskeln_nur_am_richtigen_band(karten):
+    """Unterarm- und Unterschenkelmembran nicht verwechseln; „zwischen Lig. … und …“ ist nur eine Lage."""
+    bein = karten["membrana-interossea-cruris-r"]["listen"][0]["ids"]
+    assert bein == ["tibialis-anterior-r", "extensor-hallucis-longus-r", "extensor-digitorum-longus-r",
+                    "tibialis-posterior-r", "flexor-hallucis-longus-r"]
+    assert "flexor-pollicis-longus-r" in karten["membrana-interossea-antebrachii-r"]["listen"][0]["ids"]
+    assert karten["lig-costoclaviculare-r"]["listen"] == []
+
+
+def test_ausnahmen_stehen_in_den_muskeltabellen(baender, zf):
+    from pipeline.muskeln import muskelzeilen
+
+    zellen = [t for z in muskelzeilen(zf).values() for t in (z.zellen["U"], z.zellen["A"])]
+    for b in baender:
+        for stelle in b.nicht:
+            assert any(stelle in t for t in zellen), f"{b.id}: „{stelle}“ kommt in keiner Zelle vor"

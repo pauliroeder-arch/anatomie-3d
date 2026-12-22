@@ -16,6 +16,7 @@
 # deutsch         nur mit deutsch_quelle (Quellen-ID) oder wörtlich in der Zusammenfassung.
 # karte           Zeilen der Karte {titel, text}; text steht wörtlich in der Zusammenfassung.
 # bezug           weitere Begriffe für „Ursprung von“ / „Ansatz von“ (U-/A-Zellen der Muskeltabellen).
+# nicht           Wortlaute dieser Zellen, die ein anderes Band oder nur eine Lage meinen (z. B. „zwischen … und …“).
 # suchbegriffe    zusätzliche Begriffe für die Suche.
 # hinweis         steht unter den Kernzeilen der Karte (was das 3D-Modell zeigt oder nicht zeigt).
 
@@ -338,6 +339,7 @@ latein = "Membrana interossea cruris"
 gruppe = "Unterschenkel"
 zanatomy = ["Interosseous membrane of leg.r"]
 bezug = ["Membrana interossea"]
+nicht = ["Membrana interossea antebrachii"]
 karte = [{ titel = "Im Skript", text = "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis" }]
 
 [[band]]
@@ -638,6 +640,7 @@ zanatomy = ["Costoclavicular ligament.r"]
 karte = [
   { titel = "Funktion", text = "Wichtigster passiver Stabilisator des SC-Gelenks" },
 ]
+nicht = ["zwischen Lig. costoclaviculare und Lig. conoideum"]
 suchbegriffe = ["Lig. rhomboideum", "Halsted-Ligament"]
 
 [[band]]
@@ -811,6 +814,8 @@ id = "lig-supraspinale"
 latein = "Lig. supraspinale"
 gruppe = "Wirbelsäule"
 zanatomy = ["Supraspinous ligament"]
+deutsch = "Überdornfortsatzband"
+deutsch_quelle = "zusammenfassung"
 mittig = true
 karte = [
   { titel = "Funktion", text = "Verspannt die Wirbelsäule dorsal, hemmt die Rumpfbeugung" },
@@ -1415,7 +1420,7 @@ art = "faserknorpel"
 zanatomy = ["Interpubic disc"]
 mittig = true
 skript = false
-deutsch = "Schambeinfuge"
+deutsch = "Faserknorpelscheibe der Schambeinfuge"
 deutsch_quelle = "zusammenfassung"
 karte = [
   { titel = "Aufbau", text = "Faserknorpel, der die beiden Schambeine verbindet; bei der Frau breiter als beim Mann" },
@@ -1774,7 +1779,7 @@ deutsch = "SL-Band"
 deutsch_quelle = "zusammenfassung"
 karte = [
   { titel = "Verlauf", text = "zwischen Os scaphoideum und Os lunatum" },
-  { titel = "Klinik", text = "Ein Riss führt zur skapholunären Dissoziation, der häufigsten Instabilität der Handwurzel" },
+  { titel = "Klinik", text = "Ein Riss kann zur skapholunären Dissoziation führen, der häufigsten Instabilität der Handwurzel" },
 ]
 suchbegriffe = ["skapholunäres Band"]
 
@@ -1822,7 +1827,7 @@ zanatomy = ["Collateral metacarpophalangeal ligaments.r", "Collateral interphala
 skript = false
 karte = [
   { titel = "Verlauf", text = "je Gelenk zwei; am Grundgelenk von dorsal am Metacarpalkopf nach palmar zur Grundphalanx" },
-  { titel = "Funktion", text = "spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk kaum spreizen" },
+  { titel = "Funktion", text = "spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk weniger gut spreizen" },
 ]
 suchbegriffe = ["Seitenbänder der Finger"]
 

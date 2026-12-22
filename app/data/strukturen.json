@@ -30837,7 +30837,7 @@
    "seite": "rechts",
    "kern": [
     "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
-    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus, M. flexor digitorum profundus, M. flexor pollicis longus, M. abductor pollicis longus, M. extensor pollicis brevis, M. extensor pollicis longus, M. extensor indicis",
+    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus",
     "**Gruppe:** Unterschenkel"
    ],
    "mehr": [],
@@ -30849,13 +30849,7 @@
       "extensor-hallucis-longus-r",
       "extensor-digitorum-longus-r",
       "tibialis-posterior-r",
-      "flexor-hallucis-longus-r",
-      "flexor-digitorum-profundus-r",
-      "flexor-pollicis-longus-r",
-      "abductor-pollicis-longus-r",
-      "extensor-pollicis-brevis-r",
-      "extensor-pollicis-longus-r",
-      "extensor-indicis-r"
+      "flexor-hallucis-longus-r"
      ]
     }
    ],
@@ -30877,7 +30871,7 @@
    "seite": "links",
    "kern": [
     "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
-    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus, M. flexor digitorum profundus, M. flexor pollicis longus, M. abductor pollicis longus, M. extensor pollicis brevis, M. extensor pollicis longus, M. extensor indicis",
+    "**Ursprung von:** M. tibialis anterior, M. extensor hallucis longus, M. extensor digitorum longus, M. tibialis posterior, M. flexor hallucis longus",
     "**Gruppe:** Unterschenkel"
    ],
    "mehr": [],
@@ -30889,13 +30883,7 @@
       "extensor-hallucis-longus-l",
       "extensor-digitorum-longus-l",
       "tibialis-posterior-l",
-      "flexor-hallucis-longus-l",
-      "flexor-digitorum-profundus-l",
-      "flexor-pollicis-longus-l",
-      "abductor-pollicis-longus-l",
-      "extensor-pollicis-brevis-l",
-      "extensor-pollicis-longus-l",
-      "extensor-indicis-l"
+      "flexor-hallucis-longus-l"
      ]
     }
    ],
@@ -30981,7 +30969,7 @@
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
-    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
    "hinweis": "",
@@ -31009,7 +30997,7 @@
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
-    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
    "hinweis": "",
@@ -31037,7 +31025,7 @@
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
-    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
    "hinweis": "",
@@ -31064,7 +31052,7 @@
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
-    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
    "hinweis": "",
@@ -31091,7 +31079,7 @@
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
-    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
    "hinweis": "",
@@ -31118,7 +31106,7 @@
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
-    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch die anderen; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
+    "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
    "hinweis": "",
@@ -32261,18 +32249,10 @@
    "seite": "rechts",
    "kern": [
     "**Funktion:** Wichtigster passiver Stabilisator des SC-Gelenks",
-    "**Ansatz von:** M. subclavius",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
-   "listen": [
-    {
-     "titel": "Muskeln",
-     "ids": [
-      "subclavius-r"
-     ]
-    }
-   ],
+   "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -32294,18 +32274,10 @@
    "seite": "links",
    "kern": [
     "**Funktion:** Wichtigster passiver Stabilisator des SC-Gelenks",
-    "**Ansatz von:** M. subclavius",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
-   "listen": [
-    {
-     "titel": "Muskeln",
-     "ids": [
-      "subclavius-l"
-     ]
-    }
-   ],
+   "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -32917,7 +32889,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. supraspinale",
-   "deutsch": "",
+   "deutsch": "Überdornfortsatzband",
    "region": "Wirbelsäule",
    "kern": [
     "**Funktion:** Verspannt die Wirbelsäule dorsal, hemmt die Rumpfbeugung",
@@ -34948,7 +34920,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Discus interpubicus",
-   "deutsch": "Schambeinfuge",
+   "deutsch": "Faserknorpelscheibe der Schambeinfuge",
    "region": "Becken",
    "kern": [
     "**Aufbau:** Faserknorpel, der die beiden Schambeine verbindet; bei der Frau breiter als beim Mann",
@@ -36315,7 +36287,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** zwischen Os scaphoideum und Os lunatum",
-    "**Klinik:** Ein Riss führt zur skapholunären Dissoziation, der häufigsten Instabilität der Handwurzel",
+    "**Klinik:** Ein Riss kann zur skapholunären Dissoziation führen, der häufigsten Instabilität der Handwurzel",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -36340,7 +36312,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** zwischen Os scaphoideum und Os lunatum",
-    "**Klinik:** Ein Riss führt zur skapholunären Dissoziation, der häufigsten Instabilität der Handwurzel",
+    "**Klinik:** Ein Riss kann zur skapholunären Dissoziation führen, der häufigsten Instabilität der Handwurzel",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -36509,7 +36481,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** je Gelenk zwei; am Grundgelenk von dorsal am Metacarpalkopf nach palmar zur Grundphalanx",
-    "**Funktion:** spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk kaum spreizen",
+    "**Funktion:** spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk weniger gut spreizen",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -36534,7 +36506,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** je Gelenk zwei; am Grundgelenk von dorsal am Metacarpalkopf nach palmar zur Grundphalanx",
-    "**Funktion:** spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk kaum spreizen",
+    "**Funktion:** spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk weniger gut spreizen",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -41849,7 +41821,7 @@
     "art-sternoclavicularis"
    ],
    "kern": [
-    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gewebe:** Faserknorpel",
     "**Gelenk:** Art. sternoclavicularis (Sternoklavikulargelenk)"
    ],
    "mehr": [],
@@ -41888,7 +41860,7 @@
     "art-sternoclavicularis-l"
    ],
    "kern": [
-    "**Gewebe:** hyaliner Gelenkknorpel",
+    "**Gewebe:** Faserknorpel",
     "**Gelenk:** Art. sternoclavicularis (Sternoklavikulargelenk)"
    ],
    "mehr": [],

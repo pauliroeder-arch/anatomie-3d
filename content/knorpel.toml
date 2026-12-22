@@ -77,6 +77,7 @@ nachbarn = ["discus-acromioclavicularis-r"]
 [[paar]]
 knochen = ["manubrium-sterni", "clavicula-r"]
 nachbarn = ["discus-articularis-sternoclavicularis-r"]
+gewebe = "Faserknorpel" # DC: Articulatio sternoclavicularis – beide Gelenkflächen
 
 [[paar]]
 knochen = ["humerus-r", "radius-r"]

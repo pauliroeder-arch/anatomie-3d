@@ -19,10 +19,10 @@ from pipeline.zusammenfassung import Zusammenfassung
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
 ARTEN = ("kugel", "beugen", "gleiten")
-GEWEBE = "hyaliner Gelenkknorpel"
+GEWEBE = "hyaliner Gelenkknorpel"  # Vorgabe; einzelne Gelenke setzen `gewebe`
 _KOPF = {"latein", "quelle", "ohne", "ohne_paare", "hinweis", "vorgabe", "paar"}
 _VORGABEN = ("fangweite_mm", "obergrenze_mm")
-_AUS_DER_DATEI = {"knochen", "fangweite_mm", "obergrenze_mm", "bewegung", "frei", "nahe", "nachbarn", "karte", "formregel"}
+_AUS_DER_DATEI = {"knochen", "fangweite_mm", "obergrenze_mm", "bewegung", "frei", "nahe", "nachbarn", "karte", "formregel", "gewebe"}
 
 
 @dataclass
@@ -40,6 +40,7 @@ class Knorpelpaar:
     # Fläche, die keine Bewegung erreicht (Patella-Rückfläche): auf `knochen` alle Punkte, deren Normale in
     # `richtung` zeigt, oberhalb des unteren Anteils `ueber_spitze` (Spitze ohne Knorpel)
     formregel: dict[str, Any] = field(default_factory=dict)
+    gewebe: str = GEWEBE
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
     latein: str = ""  # aus dem Kopf der Datei, für alle Paare gleich
@@ -134,8 +135,8 @@ def pruefe_knorpel(paare: list[Knorpelpaar], zf: Zusammenfassung, knochen_ids: s
         melde = fehler.append
         if not p.latein or not latein_beleg(p, zf):
             melde(f"{p.id}: lateinischer Name „{p.latein}“ steht weder in der Zusammenfassung noch in der Namenstabelle")
-        if not zf.enthaelt(GEWEBE):
-            melde(f"{p.id}: „{GEWEBE}“ steht nicht in der Zusammenfassung")
+        if not zf.enthaelt(p.gewebe):
+            melde(f"{p.id}: „{p.gewebe}“ steht nicht in der Zusammenfassung")
         for zeile in p.karte:
             if set(zeile) != {"titel", "text"} or not zf.enthaelt(zeile.get("text", "")):
                 melde(f"{p.id}: Karte – Text steht nicht wörtlich in der Zusammenfassung: {zeile.get('text', '')}")
@@ -182,7 +183,7 @@ def knorpel_strukturen(paare: list[Knorpelpaar], inhalte: Inhalte, zf: Zusammenf
         a, b = (knochen[k] for k in p.knochen)
         eigene = [gelenke[g] for g in p.gelenke]
         zeilen = [
-            f"**Gewebe:** {GEWEBE}",
+            f"**Gewebe:** {p.gewebe}",
             "**Gelenk:** " + "; ".join(_gelenkname(g) for g in eigene),
             *(f"**{z['titel']}:** {z['text']}" for z in p.karte),
         ]

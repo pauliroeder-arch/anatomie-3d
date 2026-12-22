@@ -44,6 +44,7 @@ class Band:
     deutsch_quelle: str = ""
     karte: list[dict[str, str]] = field(default_factory=list)
     bezug: list[str] = field(default_factory=list)
+    nicht: list[str] = field(default_factory=list)  # Wortlaute der U-/A-Zellen, die nicht dieses Band als Ursprung/Ansatz meinen
     suchbegriffe: list[str] = field(default_factory=list)
     hinweis: str = ""
     flaeche: bool = False  # dünne offene Fläche: wird von beiden Seiten gezeichnet, statt geschlossen zu werden
@@ -136,6 +137,13 @@ def _begriffe(b: Band) -> list[str]:
     return [t for t in (b.latein, b.deutsch, *b.bezug) if t]
 
 
+def _zelle(b: Band, text: str) -> str:
+    """U-/A-Zelle ohne die Stellen, die ein anderes Band oder nur eine Lage meinen (`nicht`)."""
+    for stelle in b.nicht:
+        text = text.replace(stelle, " ")
+    return text
+
+
 def _etage(b: Band, zf: Zusammenfassung) -> str:
     for tabelle in zf.tabellen(_ABSCHNITT_ETAGEN):
         if tabelle.kopf[:2] != ["Etage", "Bänder"]:
@@ -155,7 +163,7 @@ def band_strukturen(baender: list[Band], zf: Zusammenfassung, muskeln: list[Musk
         listen_ids: list[str] = []
         for spalte, titel in (("U", "Ursprung von"), ("A", "Ansatz von")):
             treffer = [m for m in muskeln if (b.mittig or m.seite == b.seite) and m.zeile in zeilen
-                       and any(_kommt_vor(t, zeilen[m.zeile].zellen[spalte]) for t in _begriffe(b))]
+                       and any(_kommt_vor(t, _zelle(b, zeilen[m.zeile].zellen[spalte])) for t in _begriffe(b))]
             if treffer:
                 karte.append(f"**{titel}:** " + ", ".join(dict.fromkeys(m.latein for m in treffer)))
                 listen_ids += [m.id for m in treffer if m.id not in listen_ids]
