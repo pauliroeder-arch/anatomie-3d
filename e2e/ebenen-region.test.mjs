@@ -142,6 +142,20 @@ test("Region filtert das Bild: andere Regionen sind weg und nicht antippbar, die
   assert.ok(Object.values(alle).flat().every((o) => o.sichtbar), "alle wieder sichtbar");
 });
 
+test("Region „Kopf & Hals“ zeigt Luft- und Speiseröhre, „Rumpf“ auch, die Extremitäten nicht", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("organe", true));
+  const sichtbar = () => seite.evaluate(() => Object.fromEntries(["trachea", "oesophagus", "larynx", "cor"].map((id) => [id, window.__atlas.viewer.objekte.get(id).visible])));
+  for (const [region, erwartet] of [
+    ["kopf", { trachea: true, oesophagus: true, larynx: true, cor: false }],
+    ["rumpf", { trachea: true, oesophagus: true, larynx: false, cor: true }],
+    ["obere", { trachea: false, oesophagus: false, larynx: false, cor: false }],
+  ]) {
+    await seite.evaluate((r) => window.__atlas.setzeRegion(r), region);
+    assert.deepEqual(await sichtbar(), erwartet, region);
+  }
+});
+
 test("Suche: Treffer außerhalb der Region sind ausgegraut, ein Tipp wechselt zu Alle", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   const optionen = async (text) => {

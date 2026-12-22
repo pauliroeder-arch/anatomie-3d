@@ -63,3 +63,14 @@ test("Kopf und Hals bilden eine eigene Gruppe", () => {
   assert.equal(inRegion({ region: "Kopf" }, "obere"), false);
   assert.equal(inRegion({ region: "Kopf" }, "kopf"), true);
 });
+
+test("Luft- und Speiseröhre: Halsteil zählt zu „Kopf & Hals“, im Rumpf bleiben sie auch", () => {
+  const byId = new Map(strukturen.map((s) => [s.id, s]));
+  for (const id of ["trachea", "oesophagus"]) {
+    assert.equal(gruppeVon(byId.get(id)), "rumpf", id);
+    for (const [gruppe, sichtbar] of [["kopf", true], ["rumpf", true], ["alle", true], ["obere", false], ["untere", false]])
+      assert.equal(!ausgeblendeteIds(strukturen, gruppe).includes(id), sichtbar, `${id} bei „${gruppe}“`);
+  }
+  // sonst gehört nichts zu zwei Gruppen
+  assert.deepEqual(strukturen.filter((s) => s.auch_region).map((s) => s.id).sort(), ["oesophagus", "trachea"]);
+});

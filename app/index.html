@@ -632,7 +632,8 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .antwort-liste input { width: 100%; height: 44px; padding: 0 14px; border-radius: 14px; }
 .antwort-treffer { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .antwort-vorschlag { width: 100%; min-height: 44px; justify-content: flex-start; text-align: left; font-size: 14px; background: transparent; border-color: var(--haar); }
-.antwort-weiter { justify-self: start; }
+/* Lange Rückmeldung („Mehr“): Nur der Text scrollt, „Weiter“ bleibt daneben am Boden des Blatts stehen */
+.antwort-weiter { justify-self: start; position: sticky; bottom: 0; }
 /* Antwortart: kleiner Knopf rechts im Kopf des Blatts, die vier Arten klappen darunter auf */
 .art-feld { display: contents; }
 .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { position: relative; padding-right: 82px; min-height: 32px; }

@@ -15,6 +15,10 @@
 # karte           Zeilen der Karte {titel, text}; text steht wörtlich in Abschnitt 7 (Lage, Skeletotopie, Nachbarn, Peritoneum,
 #                 Funktion, Head-Zone).
 # mehr            Zeilen unter „mehr“, ebenso (Längeres und Besonderes: Aufbau, Schmerz, Widerspruch …).
+# verschiebung_mm [x, y, z] in mm (y nach oben, z nach vorn): starre Lagekorrektur, wenn die Modellquelle das Organ an falscher
+#                 Stelle hat. Messung und Beleg im Kommentar beim Eintrag, hinweis ist Pflicht.
+# auch_region     „Hals“ oder „Kopf“: Das Organ liegt im Rumpf und hat dort einen eigenen Teil (Pars cervicalis); der Regionsfilter
+#                 zeigt es in beiden Gruppen, immer als Ganzes. Beleg im Kommentar beim Eintrag.
 # hinweis         steht unter der Karte (Organe ohne 3D: „Im 3D-Modell nicht enthalten …“).
 # suchbegriffe    zusätzliche Begriffe für die Suche.
 
@@ -95,6 +99,7 @@ id = "trachea"
 latein = "Trachea"
 deutsch = "Luftröhre"
 system = "Brustraum"
+auch_region = "Hals"  # DocCheck Flexikon „Trachea“: Pars cervicalis vom Unterrand der Cartilago cricoidea bis zur Apertura thoracis superior
 zanatomy = ["Trachea"]
 karte = [
   { titel = "Lage", text = "Verbindung von Kehlkopf zu den beiden Hauptbronchien, 10–12 cm lang, mit 15–20 (WP: 16–20) hufeisenförmigen Knorpelspangen (DC/WP)." },
@@ -108,6 +113,7 @@ id = "oesophagus"
 latein = "Oesophagus"
 deutsch = "Speiseröhre"
 system = "Brustraum"
+auch_region = "Hals"  # DocCheck Flexikon „Ösophagus“: „eine Pars cervicalis (HWK 6 bis BWK 1)“
 zanatomy = ["Oesophagus"]
 kurve = true
 suchbegriffe = ["Ösophagus"]
@@ -506,7 +512,12 @@ system = "Schilddrüse"
 region = "Hals"
 quelle = "doccheck-schilddruese"
 zanatomy = ["Thyroid gland"]
-hinweis = "Im 3D-Modell sitzt die Drüse etwas höher als im Lehrbuch (Isthmus in Höhe des Ringknorpels); die Nebenschilddrüsen fehlen."
+# Lage: Der Isthmus gehört vor die 2.–4. Knorpelspange der Trachea (DocCheck und Wikipedia „Schilddrüse“), die Drüse etwa auf C6–C7
+# (DocCheck). In Z-Anatomy liegt er 1455–1467 mm über dem Boden (Mitte 1461) vor dem Ringknorpel (Unterrand 1457); die 2.–4. Spange
+# liegen bei 1433–1450 mm (Mitte 1442). Also 19 mm nach unten; 3 mm nach hinten, weil die Trachea schräg nach hinten zieht
+# (Abstand zur Trachea danach etwa 0,5 mm ohne Durchdringung, vorher 1,2 mm). Der Lobus pyramidalis reicht so vor Ring- und Schildknorpel.
+verschiebung_mm = [0, -19, -3]
+hinweis = "Im 3D-Modell um rund 2 cm nach unten gerückt, damit der Isthmus vor der 2.–4. Knorpelspange liegt (in der Modellquelle liegt er vor dem Ringknorpel); die Nebenschilddrüsen fehlen."
 suchbegriffe = ["Schilddrüse", "Thyreoidea"]
 karte = [
   { titel = "Lage", text = "Die Schilddrüse liegt beim Erwachsenen unter der Lamina praetrachealis, ungefähr auf Höhe von C6 bis C7. Sie befindet sich ventral vor der Trachea. Ihr Isthmus liegt auf Höhe des 2.–4. Trachealknorpels." },
