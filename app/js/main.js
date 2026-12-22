@@ -27,6 +27,7 @@ import { erstelleBewegung, ladeBewegungen } from "./bewegungsblatt.js";
 import { PRAEFIX as BEWEGUNG_PRAEFIX, bewegungName, gelenkName } from "./bewegung.js";
 import { erstelleTastModus } from "./tastmodus.js";
 import { ladeTasten } from "./tasten.js";
+import { GEFAESS_DATEN, GEFAESS_MODELL, erstelleGefaesse } from "./gefaesse.js";
 
 // Zurück-Geste: schließt zuerst die oberste offene Ebene (Karte, Blatt, Dialog), erst ganz unten verlässt sie die App.
 const rueckweg = erstelleRueckwegStapel({ fenster: window });
@@ -132,6 +133,12 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
 
 // Nach atlas.waehle: der Tast-Modus beendet sich, wenn etwas anderes gewählt wird.
 const tasten = erstelleTastModus({ atlas, ui, fortschritt, ladeModell: () => ladeBytes("haut") }); // Haut und Tast-Übung (P11)
+// Gefäße (Prototyp): eigene Dateien, Schalter nur mit `?gefaesse` in der Adresse
+const holeGefaesse = async (adresse, art) => {
+  const antwort = await fetch(adresse);
+  if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
+  return antwort[art]();
+};
 atlas.tasten = tasten;
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
@@ -364,6 +371,11 @@ ui.verbindeSuche({
     return atlas.waehle(id);
   },
 });
+// Erst hier: Die Gefäße hängen sich an die fertigen atlas.waehle und atlas.setzeRegion.
+const gefaesse = erstelleGefaesse({
+  atlas, ui, meldungen, ladeModell: () => holeGefaesse(GEFAESS_MODELL, "arrayBuffer"), ladeDaten: () => holeGefaesse(GEFAESS_DATEN, "json"),
+});
+atlas.gefaesse = gefaesse;
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeRegionChip({ aus: () => atlas.setzeRegion("alle") });
@@ -756,7 +768,7 @@ async function ladeAnsicht() {
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiDoppeltipp(nimmWeg);
     atlas.viewer.beiWeggenommen((ids) => ui.zeigeWeg(ids.length));
-    atlas.viewer.beiTipp((id, ort) => (tippZiel ? tippZiel(id, ort) : tasten.tippeMarker(ort) || atlas.waehle(id, { fliegen: false })));
+    atlas.viewer.beiTipp((id, ort) => (tippZiel ? tippZiel(id, ort) : tasten.tippeMarker(ort) || gefaesse.tippe(ort) || atlas.waehle(id, { fliegen: false })));
     atlas.viewer.beiKontext((zustand) => {
       if (zustand === "verloren") ui.zeigeHinweis(KONTEXT_HINWEIS);
       else if (zustand === "zurueck") ui.verbirgHinweis(KONTEXT_HINWEIS);
