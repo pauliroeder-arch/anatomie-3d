@@ -1,5 +1,5 @@
 // Mittlere Bildzeit beim Drehen, CPU 4x gedrosselt. Aufruf: node scripts/messung-bildzeit.mjs <Name>
-// EBENEN=muskeln,organe (Vorgabe) oder z. B. knochen,baender,nerven,muskeln,knorpel,organe; APP=Ordner der App (Vorgabe app/).
+// HAUT=1 schaltet die Haut ein. EBENEN=muskeln,organe (Vorgabe) oder z. B. knochen,baender,nerven,muskeln,knorpel,organe; APP=Ordner der App (Vorgabe app/).
 import { starteServer } from "../e2e/server.mjs";
 import { chromium, oeffneApp } from "../e2e/hilfen.mjs";
 const server = await starteServer(process.env.APP ?? new URL("../app/", import.meta.url).pathname);
@@ -7,6 +7,7 @@ const b = await chromium.launch();
 const { seite, kontext } = await oeffneApp(b, server.url, { skala: 2, breite: 820, hoehe: 1100 });
 await seite.evaluate(() => window.__atlas.bereit.then(() => true));
 for (const e of (process.env.EBENEN ?? "muskeln,organe").split(",")) await seite.evaluate((n) => window.__atlas.zeigeEbene(n, true), e);
+if (process.env.HAUT) await seite.evaluate(() => window.__atlas.tasten.setzeHaut(true));
 await seite.waitForTimeout(1500);
 const cdp = await kontext.newCDPSession(seite);
 await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
