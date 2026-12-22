@@ -26,7 +26,7 @@ WURZEL = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket liegt eine Ebene höher
     sys.path.insert(0, str(WURZEL))
 
-from pipeline.baender import Band, lade_baender  # noqa: E402
+from pipeline.baender import HUELLEN, Band, lade_baender  # noqa: E402
 from pipeline.blendfile import BlendFile  # noqa: E402
 from pipeline.build_knochen import schreibe_glb  # noqa: E402
 from pipeline.build_muskeln import UEBER  # noqa: E402
@@ -53,8 +53,49 @@ def _geschlossen_nach_aussen(p: np.ndarray, d: np.ndarray) -> tuple[np.ndarray, 
     return p, d
 
 
+def offen(d: np.ndarray) -> bool:
+    """Hat die Fläche einen Rand? (Kapsel, dünnes Halteband: bleiben offen, `packe_baender.py` macht sie beidseitig.)"""
+    kanten = np.sort(np.concatenate([d[:, [0, 1]], d[:, [1, 2]], d[:, [2, 0]]]), axis=1)
+    return bool((np.unique(kanten, axis=0, return_counts=True)[1] == 1).any())
+
+
+def _ohne(bf: BlendFile, b: Band, p: np.ndarray, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Abschneiden, wo ein Knochen aus `ohne_an` näher liegt als die Mittelhand II bis V (Palmaraponeurose: ohne Finger
+    und Daumenballen). Der Schnitt läuft glatt durch die Dreiecke, nicht um sie herum."""
+    mittelhand = [f"{n} metacarpal bone{b.ohne_an[0][-2:]}" for n in ("Second", "Third", "Fourth", "Fifth")]
+
+    def abstand(namen: list[str]) -> np.ndarray:
+        wolke = np.concatenate([weltgeometrie(bf, n)[0] for n in namen])
+        return np.array([np.sqrt(((wolke - q) ** 2).sum(axis=1).min()) for q in p])
+
+    wert = abstand(b.ohne_an) - abstand(mittelhand)  # > 0: bleibt
+    punkte, neu, schnitt = list(p), [], {}
+
+    def grenze(i: int, j: int) -> int:
+        k = (min(i, j), max(i, j))
+        if k not in schnitt:
+            t = wert[i] / (wert[i] - wert[j])
+            punkte.append(p[i] + t * (p[j] - p[i]))
+            schnitt[k] = len(punkte) - 1
+        return schnitt[k]
+
+    for dreieck in d.tolist():
+        ring = []
+        for i, j in zip(dreieck, dreieck[1:] + dreieck[:1]):
+            if wert[i] > 0:
+                ring.append(i)
+            if (wert[i] > 0) != (wert[j] > 0):
+                ring.append(grenze(i, j))
+        neu += [[ring[0], ring[k], ring[k + 1]] for k in range(1, len(ring) - 1)]
+    return np.array(punkte), np.array(neu, dtype=np.int32)
+
+
 def _teilnetz(bf: BlendFile, b: Band, name: str, muskeln: list[Muskel]) -> tuple[np.ndarray, np.ndarray]:
     p, d = modellgeometrie(bf, name)
+    if b.ohne_an:
+        p, d = _ohne(bf, b, p, d)
+    if (b.flaeche or b.art in HUELLEN) and offen(bereinigen(p, d)[1]):
+        return bereinigen(p, d)
     if not b.unterhalb:
         return _geschlossen_nach_aussen(p, d)
     p, d = bereinigen(p, d)

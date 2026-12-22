@@ -22,6 +22,11 @@ export function fehlerZeile(id) {
 /** Deutscher Name und Seite: „Oberschenkelknochen, links“; ohne deutschen Namen nur „links“. */
 const mitSeite = (deutsch, seite) => [deutsch, seite].filter(Boolean).join(", ");
 
+/** Was über dem Titel steht, wenn eine Struktur der Bandebene kein Band ist. */
+const ART_DES_AUSSEHENS = {
+  schleimbeutel: "Schleimbeutel", kapsel: "Gelenkkapsel", sehnenscheide: "Sehnenscheide", faserknorpel: "Faserknorpel", fett: "Fettkörper",
+};
+
 /** Kartenmodell einer Struktur. nachId: Map aller freigegebenen Strukturen (nur sie erscheinen in Listen).
  *  Die Zeile „**Funktion:** …“ (Muskeln) steht als 4. Kernzeile unter U, A, I und zählt nicht zu den 3 Kernzeilen.
  *  Die Zeile „**Knochen:** …“ wird zur Liste „Knochen“ (offen sichtbar) und zählt nicht zu den 3 Kernzeilen.
@@ -55,6 +60,7 @@ export function karteModell(struktur, nachId) {
   return {
     typ: struktur.typ,
     ...(struktur.teil ? { teil: struktur.teil } : {}),
+    ...(struktur.typ === "band" && ART_DES_AUSSEHENS[struktur.aussehen] ? { artwort: ART_DES_AUSSEHENS[struktur.aussehen] } : {}),
     titel: struktur.latein,
     untertitel: gleichnamige > 1 ? mitSeite(struktur.deutsch, struktur.seite) : struktur.deutsch ?? "",
     kern: [...zeilen.slice(0, KERN_MAX), ...funktion.slice(0, 1)].map(fettTeile),

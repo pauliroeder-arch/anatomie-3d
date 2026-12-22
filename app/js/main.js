@@ -247,7 +247,7 @@ atlas.allesZeigen = () => {
 atlas.isoliereEbene = async (name) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
   if (!(await atlas.zeigeEbene(name, true))) return false;
-  const ids = [...atlas.viewer.objekte].filter(([, netz]) => netz.userData.ebene === name).map(([id]) => id);
+  const ids = [...atlas.viewer.objekte].filter(([id, netz]) => netz.userData.ebene === name && (huellenAn || !atlas.viewer.istHuelle(id))).map(([id]) => id);
   if (!ids.length || !atlas.viewer.isoliere(ids)) return false;
   isolierung = { an: true, ids, ebene: name };
   ui.setzeIsoliert(true);
@@ -255,6 +255,19 @@ atlas.isoliereEbene = async (name) => {
   if (rahmen) atlas.viewer.fliegeZu(rahmen);
   return true;
 };
+
+/** Gelenkkapseln und Sehnenscheiden zeigen (beim Start aus, sie umhüllen alles darin); „an“ schaltet die Bänder mit ein. */
+let huellenAn = false;
+atlas.zeigeHuellen = async (an) => {
+  huellenAn = Boolean(an);
+  atlas.viewer?.setzeHuellen(huellenAn);
+  const schalter = document.getElementById("huellen-an");
+  if (schalter) schalter.checked = huellenAn;
+  // War die Bandebene als Ganzes isoliert, gehören die Hüllen jetzt dazu oder nicht mehr.
+  if (isolierung.an && isolierung.ebene === "baender") return atlas.isoliereEbene("baender");
+  return huellenAn ? atlas.zeigeEbene("baender", true) : true;
+};
+document.getElementById("huellen-an")?.addEventListener("change", (e) => atlas.zeigeHuellen(e.target.checked));
 
 /** „Nur diese Ebene“: sie geht an, alle anderen aus. */
 atlas.nurEbene = async (name) => {

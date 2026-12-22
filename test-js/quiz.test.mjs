@@ -124,3 +124,11 @@ test("werte: Nerv, Muskeln ab der Hälfte richtig, Rest nur beim Auflösen", () 
   assert.match(mit("Sartorius, Pectineus, Iliacus, Rectus femoris, Gracilis").hinweis, /gehört nicht hierher: Gracilis/);
   assert.equal(werte(f, { name: "femoralis" }, struktur, kontext)[0].richtig, true);
 });
+
+test("vorrat: Bänder, die nicht im Skript stehen (Kapseln, Schleimbeutel aus 2e), werden nicht abgefragt", () => {
+  const schluessel = new Set(vorrat(strukturen, { baender: true }).map((e) => e.schluessel));
+  const nicht = strukturen.filter((s) => s.typ === "band" && s.im_skript === false);
+  assert.ok(nicht.some((s) => s.aussehen === "kapsel") && nicht.some((s) => s.aussehen === "schleimbeutel"));
+  for (const s of nicht) assert.ok(!schluessel.has(`band:${s.latein}`), s.id);
+  assert.ok(schluessel.has("band:Lig. cruciatum anterius"));
+});

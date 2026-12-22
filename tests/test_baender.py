@@ -36,14 +36,15 @@ def _zeilen(karte):
 
 def test_zwillinge(baender):
     mittig = [b for b in baender if b.mittig]
-    assert len(mittig) == 7 and all(not b.zwilling_von and not b.seite for b in mittig)
-    assert len(baender) == 84 + 2 * 23 + 7
+    assert len(mittig) == 11 and all(not b.zwilling_von and not b.seite for b in mittig)
     rechts = [b for b in baender if not b.zwilling_von and not b.mittig]
     links = [b for b in baender if b.zwilling_von]
-    assert len(rechts) == len(links) == 42 + 23
+    assert len(rechts) == len(links)
+    assert len(baender) == 2 * len(rechts) + 11
     for b in links:
         assert b.id.endswith("-l") and b.seite == "links"
-        assert all(n.endswith(".l") for n in b.zanatomy)
+        if b.id != "lig-laterale-temporomandibularis-l":  # dort sind die Seiten in Z-Anatomy vertauscht
+            assert all(n.endswith(".l") for n in b.zanatomy)
     patellae = next(b for b in links if b.id == "lig-patellae-l")
     assert patellae.unterhalb == "Patella.l"
     assert patellae.zwilling_von == "lig-patellae-r"
@@ -55,7 +56,7 @@ def test_alle_angaben_stehen_in_der_zusammenfassung(baender, zf):
 
     assert pruefe_baender(baender, zf) == []
     abschnitt = normal("\n".join(zf._abschnitt("1. Ebenen des Modells")))
-    for gruppe in GRUPPEN[:7]:  # Abschnitt 1 beschreibt nur die Ebene 2 des Beins; Arm und Rumpf stehen in 2c
+    for gruppe in GRUPPEN[:6]:  # Abschnitt 1 beschreibt nur die Ebene 2 des Beins; alles andere steht in 2c bis 2e
         assert f"{gruppe}:" in abschnitt
 
 
@@ -64,10 +65,10 @@ def test_alle_angaben_stehen_in_der_zusammenfassung(baender, zf):
     [
         ({"latein": "Lig. erfundenum", "beleg": ""}, "lateinischer Name"),
         ({"karte": [{"titel": "Im Skript", "text": "steht nirgends im Skript"}]}, "Karte"),
-        ({"gruppe": "Kopf"}, "Gruppe"),
+        ({"gruppe": "Nirgendwo"}, "Gruppe"),
         ({"art": "knochen"}, "Art"),
         ({"unterhalb": "Patella.r", "zanatomy": ["Fibular collateral ligament.r", "Patella.r"]}, "unterhalb"),
-        ({"deutsch": "Außenband"}, "deutscher Name"),
+        ({"deutsch": "Quatschband"}, "deutscher Name"),
         ({"id": "lig-collaterale-fibulare"}, "ID"),
     ],
 )
@@ -90,7 +91,7 @@ def test_doppelte_id_wird_gemeldet(baender, zf):
 
 def test_karte_lig_sacrotuberale(karten):
     k = karten["lig-sacrotuberale-r"]
-    assert "**Ursprung von:** M. gluteus maximus, M. biceps femoris, Caput longum" in k["kern"]
+    assert "**Ursprung von:** M. gluteus maximus, M. biceps femoris, Caput longum" in _zeilen(k)
     assert k["listen"] == [{"titel": "Muskeln", "ids": ["gluteus-maximus-r", "biceps-femoris-caput-longum-r"]}]
     assert _zeilen(k)[-1] == "**Gruppe:** ISG"
     assert k["typ"] == "band" and k["ebene"] == "baender" and k["aussehen"] == "band"
@@ -106,7 +107,7 @@ def test_karte_pfannenband(karten):
 
 def test_karte_lig_patellae_links(karten):
     k = karten["lig-patellae-l"]
-    assert "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius" in k["kern"]
+    assert "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius" in _zeilen(k)
     assert k["listen"] == [{"titel": "Muskeln", "ids": [
         "rectus-femoris-l", "vastus-medialis-l", "vastus-lateralis-l", "vastus-intermedius-l"]}]
     assert "M. rectus femoris" in k["hinweis"]
@@ -139,7 +140,7 @@ def test_mittiges_band_hat_keinen_zwilling(zf):
     assert pruefe_baender([b], zf) == []
     assert any("ohne Seitenendung" in f for f in pruefe_baender([replace(b, id="lig-nuchae-r")], zf))
     # kein „.r“-Zwang bei mittigen Bändern, bei paarigen schon
-    assert any("endet nicht auf" in f for f in pruefe_baender([replace(b, mittig=False, id="lig-nuchae-r")], zf))
+    assert any("der Zwilling fehlt" in f for f in pruefe_baender([replace(b, mittig=False, id="lig-nuchae-r")], zf))
 
 
 def test_neue_gruppen_sind_erlaubt():

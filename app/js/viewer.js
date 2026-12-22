@@ -39,6 +39,9 @@ const AUSSEHEN = {
   faserknorpel: { farbe: 0xd2e0ea, rauheit: 0.45 },
   fett: { farbe: 0xe5c46a, rauheit: 0.6 },
   schleimbeutel: { farbe: 0xbcd6ea, rauheit: 0.3, deckkraft: 0.45 },
+  // Hüllen (Gelenkkapsel, Sehnenscheide): durchscheinend und beim Start aus, sonst verdecken sie alles darin.
+  kapsel: { farbe: 0xe6d3b8, rauheit: 0.4, deckkraft: 0.5, huelle: true },
+  sehnenscheide: { farbe: 0x9fd0d6, rauheit: 0.3, deckkraft: 0.55, huelle: true },
   knorpel: { farbe: 0xc9dcef, rauheit: 0.25, versatz: true },
   nerv: { farbe: 0xe3bd3f, rauheit: 0.45 },
   // Konstruierter Nervenabschnitt (Knoten `<id>__konstruiert`): heller und halb durchscheinend, damit er sich abhebt.
@@ -244,6 +247,8 @@ class Viewer {
   #auswahl = null; // zuletzt gewählte Struktur, auch für später geladene Ebenen
   #eigen = null; // IDs, die im Fokus normal bleiben; null: nichts gewählt
   #regionAus = new Set(); // IDs der Strukturen anderer Regionen (Regions-Filter): nicht zu sehen, nicht antippbar
+  #huellen = new Set(); // IDs der Gelenkkapseln und Sehnenscheiden
+  #huellenAn = false; // Schalter „Kapseln und Sehnenscheiden“
   #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
   #durchsicht = new Map(); // Ebene → Anteil 0–0,8
   #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
@@ -859,7 +864,7 @@ class Viewer {
       delete netz.userData.matrixOrig;
     }
     netz.userData.fade = 1;
-    netz.visible = sichtbar && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id);
+    netz.visible = sichtbar && !this.#weg.has(netz.userData.id) && !this.#verborgen(netz.userData.id);
     this.#materialien();
   }
 
@@ -913,7 +918,10 @@ class Viewer {
     if (this.#mit.length) this.#eigen.push(...this.#mit);
     this.#schwach = new Set(nerv ? (struktur.gebiet_schwach ?? []) : []);
     this.#laehmung = null;
+    const vorher = this.#auswahl;
     this.#auswahl = struktur;
+    // Eine Hülle ist bei ausgeschaltetem Schalter nur zu sehen, solange sie gewählt ist.
+    if (!this.#huellenAn && [vorher?.id, struktur?.id, ...this.#mit].some((id) => this.#huellen.has(id))) this.#sichtbarkeitNeu();
     this.#markiere();
     this.#materialien();
     const anker = struktur && !selbst ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
@@ -935,7 +943,7 @@ class Viewer {
     if (!punkte.length) return { anteil: 0, netze: new Set() };
     const kandidaten = [...this.objekte.values()].filter(
       (netz) =>
-        netz.visible && !eigene.has(netz) && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id) &&
+        netz.visible && !eigene.has(netz) && !this.#weg.has(netz.userData.id) && !this.#verborgen(netz.userData.id) &&
         this.ebenen.get(netz.userData.ebene)?.visible && (!netz.userData.geist || this.#roentgen.has(netz.userData.id)) &&
         (netz.userData.deckkraft ?? 1) >= 1,
     );
@@ -1384,21 +1392,43 @@ class Viewer {
     if (bekannt && !bekannt.length) return false;
     // Die ganze Wunschliste merken: Ebenen, die erst später laden (Muskeln eines Nervs), gehören dann dazu.
     this.#isoliert = ids ? [...ids] : null;
-    for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id);
+    for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id) && !this.#verborgen(netz.userData.id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
     this.#baueMarker();
     this.zeichneBald();
     return true;
   }
 
+  /** Nicht zu sehen und nicht antippbar: andere Region, oder eine Hülle bei ausgeschaltetem Schalter, außer sie ist
+   *  selbst gewählt oder isoliert. */
+  #verborgen(id) {
+    if (this.#regionAus.has(id)) return true;
+    return this.#huellen.has(id) && !this.#huellenAn && this.#auswahl?.id !== id && !this.#mit.includes(id) && !this.#isoliert?.includes(id);
+  }
+
+  istHuelle(id) {
+    return this.#huellen.has(id);
+  }
+
+  /** Schalter „Kapseln und Sehnenscheiden“. */
+  setzeHuellen(an) {
+    this.#huellenAn = Boolean(an);
+    this.#sichtbarkeitNeu();
+    this.#markiere();
+    this.zeichneBald();
+  }
+
+  #sichtbarkeitNeu() {
+    for (const netz of this.objekte.values()) {
+      const id = netz.userData.id;
+      netz.visible = (!this.#isoliert || this.#isoliert.includes(netz.userData.knoten)) && !this.#weg.has(id) && !this.#verborgen(id);
+    }
+  }
+
   /** Regions-Filter: Strukturen mit diesen IDs (Struktur-IDs, nicht Knoten) sind nicht zu sehen und nicht antippbar; leer: alle. */
   setzeRegion(ausIds) {
     this.#regionAus = new Set(ausIds ?? []);
-    for (const [, netz] of this.objekte) {
-      const id = netz.userData.id;
-      const frei = !this.#isoliert || this.#isoliert.includes(netz.userData.knoten);
-      netz.visible = frei && !this.#weg.has(id) && !this.#regionAus.has(id);
-    }
+    this.#sichtbarkeitNeu();
     this.#markiere();
     this.#baueMarker();
     this.zeichneBald();
@@ -1446,7 +1476,7 @@ class Viewer {
     this.szene.add(gruppe);
     gruppe.updateMatrixWorld(true);
     for (const netz of this.objekte.values()) {
-      if (netz.userData.ebene === name) netz.visible = (!this.#isoliert || this.#isoliert.includes(netz.userData.knoten)) && !this.#regionAus.has(netz.userData.id);
+      if (netz.userData.ebene === name) netz.visible = (!this.#isoliert || this.#isoliert.includes(netz.userData.knoten)) && !this.#verborgen(netz.userData.id);
     }
     this.#markiere();
     this.#materialien();
@@ -1494,7 +1524,8 @@ class Viewer {
         : AUSSEHEN[aussehen[id]]
           ? aussehen[id]
           : (AUSSEHEN_DER_EBENE[name] ?? "knochen");
-      const { farbe, rauheit, deckkraft = 1, versatz = false } = AUSSEHEN[gewebe];
+      const { farbe, rauheit, deckkraft = 1, versatz = false, huelle = false } = AUSSEHEN[gewebe];
+      if (huelle) this.#huellen.add(id);
       // Muskeln: Die Punktfarbe des Modells trägt den Sehnenanteil (Rot, 0 bis 1; Z-Anatomy-Material „Tendon“).
       // Reine Sehnen haben das Aussehen „sehne“ und sind ganz silbrig-weiß.
       const sehnenanteil = gewebe === "muskel" && netz.geometry.hasAttribute("color");
@@ -1504,7 +1535,9 @@ class Viewer {
       // Muskeln und Sehnen: COLOR_0 trägt je Ecke Sehnenanteil (R) und Faserrichtung (G, B, A), siehe pipeline/fasern.py
       const faserfeld = (gewebe === "muskel" || gewebe === "sehne") && netz.geometry.getAttribute("color")?.itemSize === 4;
       const achse = art === "muskel" || art === "nerv" || art === "sehne" ? laengsachse(netz.geometry) : null;
+      const beidseitig = netz.material?.side === THREE.DoubleSide; // offene Kapsel oder dünnes Blatt (pipeline/packe_baender.py)
       netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, faserfeld, relief, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
+      if (beidseitig && name === "baender") netz.material.side = THREE.DoubleSide;
       if (netz.material.userData.mitUmgebung) this.#umgebungsMaterialien.add(netz.material);
       Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
       if (konstruiert) netz.userData.teil = "konstruiert";
@@ -1664,7 +1697,7 @@ class Viewer {
   #sichtbareNetze({ geister = true } = {}) {
     const deckend = (netz) => !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1;
     return [...this.objekte.values()].filter(
-      (netz) => netz.visible && !this.#weg.has(netz.userData.id) && !this.#regionAus.has(netz.userData.id) && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
+      (netz) => netz.visible && !this.#weg.has(netz.userData.id) && !this.#verborgen(netz.userData.id) && (geister || deckend(netz)) && this.ebenen.get(netz.userData.ebene)?.visible,
     );
   }
 

@@ -28,10 +28,18 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - **Muskelfasern Version 3** (`docs/superpowers/specs/2026-12-22-muskelfasern-v3-design.md`), **Trapezius-Teile** richtig zugeordnet.
 - **Fall-Modus, Haut-Ebene, Tast-Übung** (Branch `claude/gallant-sagan-os2tg2`, hier zusammengeführt).
 
+**Gelenkhilfen am ganzen Körper (22.12., gebaut, noch nicht live; Entwurf `docs/superpowers/specs/2026-12-22-gelenkhilfen-design.md`):**
+- 172 neue Einträge: Kapseln, Schleimbeutel, Haltebänder, Sehnenscheiden, Becken-, Hand- und Kieferbänder; Texte in Abschnitt 2d und 2e der Zusammenfassung, alle belegt. Beinbänder haben jetzt Verlauf und Funktion.
+- Kapseln und Sehnenscheiden sind durchscheinend und beim Start aus; Schalter „Kapseln und Sehnenscheiden“ im Ebenen-Blatt. Gewählt oder isoliert sind sie immer zu sehen.
+- Alles aus 2e (`skript = false`) wird nicht abgefragt.
+- Fehler in den Quelldaten umgangen: Lig. laterale des Kiefergelenks (rechts/links vertauscht), Y-förmiges Retinaculum extensorum inferius (heißt dort „Superior fibular retinaculum“).
+- **Fehlt, weil Form oder Quelle fehlt:** Retinacula der Fibularismuskeln, Kapsel des oberen Sprunggelenks, Bursa olecrani, Bursa subtendinea m. subscapularis, Lig. meniscofemorale posterius; Schleimbeutel an Knöcheln, Ferse (Haut), Acromion (Haut), Sartorius, Teres major, Trapezius, Iliacus, Sitzbein.
+- **Vor dem Live-Stellen:** neues `baender.glb` ins Artifact laden und `scripts/modell-assets.json` anpassen (solange ist ein Test in `npm test` rot).
+
 Zwei Browsertests schwanken unter Last, auch auf älteren Ständen: „Speicher hängt“ und „Notbremse: lange Bildzeit“.
 
 ## ✅ Fertig (nicht neu bauen)
-- [x] **Inhalt** (1156 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 137 Bänder, 114 Gelenkknorpel, 74 Nerven, 55 Organe
+- [x] **Inhalt** (1328 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 309 Bänder, Kapseln, Schleimbeutel und Sehnenscheiden, 114 Gelenkknorpel, 74 Nerven, 55 Organe
 - [x] **Schädel, Hals, Organe in Kopf und Hals**
 - [x] **ZNS:** Gehirn, Rückenmark und passende Tour
 - [x] **Ansehen:** 5 Ebenen mit Durchsicht, Regions-Filter, Isolieren, Röntgenblick, Suche, 8 Lern-Touren, Engstellen der Nerven, Knochen-Relief, Drehpunkt folgt dem Zoom

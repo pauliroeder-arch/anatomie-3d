@@ -15,6 +15,7 @@ export function abfragbar(struktur) {
 export function vorrat(strukturen, ebenenAn) {
   const eintraege = new Map();
   for (const struktur of strukturen) {
+    if (struktur.typ === "band" && struktur.im_skript === false) continue; // Bänder, die nicht im Skript stehen
     if (!abfragbar(struktur) || !ebenenAn[EBENE_DER_ART[struktur.typ]]) continue;
     const key = schluessel(struktur);
     if (!eintraege.has(key)) eintraege.set(key, { schluessel: key, ids: [] });

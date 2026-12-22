@@ -65,7 +65,7 @@ export function erstelleFokus({ strukturen, gelenke = [] }) {
   /** Gelenke (der gleichen Seite), an denen der Knochen beteiligt ist. */
   const gelenkeVon = (knochenId) => gelenke.filter((g) => knochenIds(g).includes(knochenId));
 
-  /** Bänder dieser Gelenke (Seite wie das Gelenk). */
+  /** Bänder dieser Gelenke (Seite wie das Gelenk), nur die aus dem Skript: keine Kapseln, Schleimbeutel usw. aus 2e. */
   function baenderVon(gelenkListe) {
     const ids = [];
     for (const g of gelenkListe) {
@@ -73,7 +73,7 @@ export function erstelleFokus({ strukturen, gelenke = [] }) {
       const basis = g.id.replace(/-l$/, "");
       for (const regel of BAND_REGELN.filter((r) => r.gelenke.includes(basis))) {
         for (const s of strukturen) {
-          if (s.typ !== "band" || s.region !== regel.region || links(s) !== seiteLinks) continue;
+          if (s.typ !== "band" || s.im_skript === false || s.region !== regel.region || links(s) !== seiteLinks) continue;
           if (regel.name && !regel.name.test(`${s.latein} ${s.deutsch}`)) continue;
           ids.push(s.id);
         }

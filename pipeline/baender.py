@@ -20,9 +20,10 @@ from pipeline.zusammenfassung import Zusammenfassung
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
 # Beschriftungen von Ebene 2 in Abschnitt 1 der Zusammenfassung
-GRUPPEN = ("ISG", "Hüfte", "Knie", "Sprunggelenke", "Unterschenkel", "Fuß", "Schleimbeutel",
-           "Schulter", "Ellenbogen", "Hand", "Wirbelsäule", "Brustkorb")
-ARTEN = ("band", "faserknorpel", "fett", "schleimbeutel")
+GRUPPEN = ("ISG", "Hüfte", "Knie", "Sprunggelenke", "Unterschenkel", "Fuß", "Becken",
+           "Schulter", "Ellenbogen", "Hand", "Wirbelsäule", "Brustkorb", "Kopf")
+ARTEN = ("band", "faserknorpel", "fett", "schleimbeutel", "kapsel", "sehnenscheide")
+HUELLEN = ("kapsel", "sehnenscheide")  # umschließen Gelenk oder Sehne: beim Start aus, sonst verdecken sie alles darin
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _ID_MITTIG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _ERZEUGT = {"seite", "zwilling_von"}
@@ -45,6 +46,9 @@ class Band:
     bezug: list[str] = field(default_factory=list)
     suchbegriffe: list[str] = field(default_factory=list)
     hinweis: str = ""
+    flaeche: bool = False  # dünne offene Fläche: wird von beiden Seiten gezeichnet, statt geschlossen zu werden
+    ohne_an: list[str] = field(default_factory=list)  # Knochen (Z-Anatomy): Flächen, die ihnen am nächsten liegen, entfallen
+    skript: bool = True  # false: steht nicht im Skript (Abschnitt 2e aus Nachschlagewerken); die Karte sagt es
     mittig: bool = False  # unpaarig (Wirbelsäule): ID ohne Seitenendung, kein linker Zwilling, keine Seite
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
@@ -65,13 +69,14 @@ def _eintrag(roh: Any) -> Band:
 
 
 def _links(name: str) -> str:
-    return name[:-2] + ".l" if name.endswith(".r") else name
+    """Das Objekt der Gegenseite. Auch .l → .r: Beim Lig. laterale des Kiefergelenks sind die Seiten in Z-Anatomy vertauscht."""
+    return name[:-2] + {".r": ".l", ".l": ".r"}[name[-2:]] if name[-2:] in (".r", ".l") else name
 
 
 def _zwillinge(b: Band) -> list[Band]:
     if b.mittig:
         return [b]
-    links = replace(b, id=links_id(b.id), zanatomy=[_links(n) for n in b.zanatomy],
+    links = replace(b, id=links_id(b.id), zanatomy=[_links(n) for n in b.zanatomy], ohne_an=[_links(n) for n in b.ohne_an],
                     unterhalb=_links(b.unterhalb), seite=LINKS, zwilling_von=b.id)
     return [replace(b, seite=RECHTS), links]
 
@@ -106,8 +111,8 @@ def pruefe_baender(baender: list[Band], zf: Zusammenfassung) -> list[str]:
             if not getattr(b, name):
                 fehler.append(f"{b.id}: Pflichtfeld „{name}“ fehlt")
         for name in [*b.zanatomy, *([b.unterhalb] if b.unterhalb else [])]:
-            if not b.mittig and not name.endswith(".r"):
-                fehler.append(f"{b.id}: Z-Anatomy-Name „{name}“ endet nicht auf „.r“, der linke Zwilling fehlt")
+            if not b.mittig and not name.endswith((".r", ".l")):
+                fehler.append(f"{b.id}: Z-Anatomy-Name „{name}“ endet weder auf „.r“ noch auf „.l“, der Zwilling fehlt")
         if b.latein and not latein_beleg(b, zf):
             fehler.append(f"{b.id}: lateinischer Name „{b.latein}“ steht weder in der Zusammenfassung noch in der "
                           "Namenstabelle, und kein Beleg trägt ihn")
@@ -165,6 +170,6 @@ def band_strukturen(baender: list[Band], zf: Zusammenfassung, muskeln: list[Musk
             "listen": [{"titel": "Muskeln", "ids": listen_ids}] if listen_ids else [],
             "hinweis": b.hinweis,
             "quellen": list(dict.fromkeys(q for q in ("zusammenfassung", b.deutsch_quelle) if q)),
-            "suchbegriffe": b.suchbegriffe, "im_skript": True, "aussehen": b.art,
+            "suchbegriffe": b.suchbegriffe, "im_skript": b.skript, "aussehen": b.art,
         })
     return strukturen

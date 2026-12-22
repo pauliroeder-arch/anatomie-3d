@@ -46,8 +46,9 @@ const STIL = `
 .tast-karte-abschnitt { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--haar); }
 .tast-karte-abschnitt h3.tast-titel { margin: 0; font: 600 15px/1.3 var(--ui); color: var(--eis); }
 .heute-zeile[data-ebene="tasten"], .heute-gruppe[data-ebene="tasten"] { --ton: var(--eis); }
+.blatt-huellen { margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
 .blatt-haut { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
-.blatt-haut label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
+:is(.blatt-haut, .blatt-huellen) label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
 .blatt-haut output { color: var(--leise); font-size: 14px; font-variant-numeric: tabular-nums slashed-zero; }
 .blatt-haut input[type="range"] { grid-column: 1 / -1; }
 .blatt-haut:has(input[type="checkbox"]:not(:checked)) :is(output, input[type="range"]) { display: none; }

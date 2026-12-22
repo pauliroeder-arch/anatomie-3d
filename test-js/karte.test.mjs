@@ -200,3 +200,11 @@ test("karteModell: Einträge der Nervenebene nennen ZNS oder PNS (Feld teil), an
   assert.equal(karteModell(rueckenmark, new Map()).teil, "ZNS");
   assert.equal("teil" in karteModell(herz, new Map()), false);
 });
+
+test("Karte nennt Gelenkkapsel, Schleimbeutel und Menisken beim Namen statt „Band“", () => {
+  const art = (aussehen) => karteModell({ ...TROCHANTER, typ: "band", aussehen }, NACH_ID).artwort;
+  assert.equal(art("kapsel"), "Gelenkkapsel");
+  assert.equal(art("schleimbeutel"), "Schleimbeutel");
+  assert.equal(art("faserknorpel"), "Faserknorpel");
+  assert.equal(art("band"), undefined);
+});

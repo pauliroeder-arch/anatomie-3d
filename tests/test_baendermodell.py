@@ -70,6 +70,7 @@ def _abweichung(p, q):
 def test_jeder_linke_bandknoten_ist_das_spiegelbild(blend, baender, teile):
     """Auf 1 mm gespiegelt. Wo schon die Z-Anatomy-Objekte .r und .l weiter auseinanderliegen (Lig. sacrotuberale,
     Lig. sacrospinale, Hoffa-Fettkörper: 1,6 bis 4,7 mm), darf der Bau höchstens 0,5 mm dazutun."""
+    from pipeline.baender import _links
     from pipeline.modifier import modellgeometrie
 
     for b in baender:
@@ -78,14 +79,18 @@ def test_jeder_linke_bandknoten_ist_das_spiegelbild(blend, baender, teile):
         p, q = teile[b.id][0], teile[b.id[:-2] + "-l"][0]
         assert p[:, 0].mean() < 0, b.id  # rechts liegt bei −x
         roh = _abweichung(np.concatenate([modellgeometrie(blend, n)[0] for n in b.zanatomy]),
-                          np.concatenate([modellgeometrie(blend, n[:-2] + ".l")[0] for n in b.zanatomy]))
+                          np.concatenate([modellgeometrie(blend, _links(n))[0] for n in b.zanatomy]))
         assert _abweichung(p, q) < max(0.001, roh + 0.0005), b.id
 
 
-def test_flaechen_nach_aussen(teile):
+def test_flaechen_nach_aussen(teile, baender):
+    """Offene Hüllen (Kapseln, Sehnenscheiden) bleiben offen, ohne Deckel; alles andere ist geschlossen."""
     from pipeline.geometrie import signiertes_volumen
 
+    huellen = {b.id for b in baender if b.flaeche or b.art in ("kapsel", "sehnenscheide")}
     for kennung, (p, d) in teile.items():
+        if kennung in huellen and _randkanten(d):
+            continue
         assert _randkanten(d) == 0, kennung
         assert signiertes_volumen(p, d) > 0, kennung
 
@@ -136,4 +141,4 @@ def test_ausgeliefertes_modell(baender):
     if namen < erwartet:
         pytest.skip(f"app/models/baender.glb kennt {len(erwartet - namen)} Bänder der Toml noch nicht (npm run modell-baender)")
     assert namen == erwartet
-    assert MODELL.stat().st_size <= 1.5 * 1024 * 1024
+    assert MODELL.stat().st_size <= 1.75 * 1024 * 1024

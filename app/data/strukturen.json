@@ -29468,6 +29468,8 @@
    "region": "ISG",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** von der Vorderseite des 1. und 2. Kreuzbeinwirbels zum Os ilium",
+    "**Lage:** begrenzen mit dem ISG das Foramen ischiadicum majus nach oben",
     "**Gruppe:** ISG"
    ],
    "mehr": [],
@@ -29477,7 +29479,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Ligg. sacroiliaca"
+    "Ligg. sacroiliaca",
+    "Ligg. sacroiliaca ventralia"
    ],
    "im_skript": true,
    "aussehen": "band"
@@ -29491,6 +29494,8 @@
    "region": "ISG",
    "seite": "links",
    "kern": [
+    "**Verlauf:** von der Vorderseite des 1. und 2. Kreuzbeinwirbels zum Os ilium",
+    "**Lage:** begrenzen mit dem ISG das Foramen ischiadicum majus nach oben",
     "**Gruppe:** ISG"
    ],
    "mehr": [],
@@ -29500,7 +29505,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Ligg. sacroiliaca"
+    "Ligg. sacroiliaca",
+    "Ligg. sacroiliaca ventralia"
    ],
    "im_skript": true,
    "aussehen": "band"
@@ -29514,6 +29520,8 @@
    "region": "ISG",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** kurze, meist quere Fasern von der Tuberositas iliaca zur Tuberositas ossis sacri",
+    "**Funktion:** halten Sacrum und Ilium zusammen und lassen im ISG nur wenig Bewegung zu",
     "**Gruppe:** ISG"
    ],
    "mehr": [],
@@ -29537,6 +29545,8 @@
    "region": "ISG",
    "seite": "links",
    "kern": [
+    "**Verlauf:** kurze, meist quere Fasern von der Tuberositas iliaca zur Tuberositas ossis sacri",
+    "**Funktion:** halten Sacrum und Ilium zusammen und lassen im ISG nur wenig Bewegung zu",
     "**Gruppe:** ISG"
    ],
    "mehr": [],
@@ -29560,6 +29570,8 @@
    "region": "ISG",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** von der Tuberositas iliaca zum Kreuzbein",
+    "**Funktion:** stabilisieren zusammen mit den vorderen und den interossären Bändern das ISG",
     "**Gruppe:** ISG"
    ],
    "mehr": [],
@@ -29569,7 +29581,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Ligg. sacroiliaca"
+    "Ligg. sacroiliaca",
+    "Ligg. sacroiliaca dorsalia"
    ],
    "im_skript": true,
    "aussehen": "band"
@@ -29583,6 +29596,8 @@
    "region": "ISG",
    "seite": "links",
    "kern": [
+    "**Verlauf:** von der Tuberositas iliaca zum Kreuzbein",
+    "**Funktion:** stabilisieren zusammen mit den vorderen und den interossären Bändern das ISG",
     "**Gruppe:** ISG"
    ],
    "mehr": [],
@@ -29592,7 +29607,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Ligg. sacroiliaca"
+    "Ligg. sacroiliaca",
+    "Ligg. sacroiliaca dorsalia"
    ],
    "im_skript": true,
    "aussehen": "band"
@@ -29606,10 +29622,14 @@
    "region": "ISG",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** von den Processus costales des 4. und 5. Lendenwirbels zur Crista iliaca und zu den Ligg. sacroiliaca anteriora",
+    "**Funktion:** verbessert die Druckübertragung im ISG und verhindert, dass die Beckenschaufeln unter Last auseinanderweichen",
+    "**Lage:** Der M. quadratus lumborum verläuft zwischen seinen beiden Anteilen"
+   ],
+   "mehr": [
     "**Ursprung von:** M. quadratus lumborum",
     "**Gruppe:** ISG"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -29635,10 +29655,14 @@
    "region": "ISG",
    "seite": "links",
    "kern": [
+    "**Verlauf:** von den Processus costales des 4. und 5. Lendenwirbels zur Crista iliaca und zu den Ligg. sacroiliaca anteriora",
+    "**Funktion:** verbessert die Druckübertragung im ISG und verhindert, dass die Beckenschaufeln unter Last auseinanderweichen",
+    "**Lage:** Der M. quadratus lumborum verläuft zwischen seinen beiden Anteilen"
+   ],
+   "mehr": [
     "**Ursprung von:** M. quadratus lumborum",
     "**Gruppe:** ISG"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -29664,10 +29688,15 @@
    "region": "ISG",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** breit von Spina iliaca posterior superior, Seitenrand des Sacrums und Os coccygis zum Innenrand des Tuber ischiadicum",
+    "**Funktion:** verhindert mit dem Lig. sacrospinale, dass das Sacrum nach vorne kippt (Nutation)",
+    "**Lage:** liegt hinter dem Lig. sacrospinale; beide begrenzen das Foramen ischiadicum minus"
+   ],
+   "mehr": [
+    "**Verbindung:** geht unten in die Ursprungssehne des Caput longum des M. biceps femoris über",
     "**Ursprung von:** M. gluteus maximus, M. biceps femoris, Caput longum",
     "**Gruppe:** ISG"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -29681,7 +29710,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Nutation"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -29694,10 +29725,15 @@
    "region": "ISG",
    "seite": "links",
    "kern": [
+    "**Verlauf:** breit von Spina iliaca posterior superior, Seitenrand des Sacrums und Os coccygis zum Innenrand des Tuber ischiadicum",
+    "**Funktion:** verhindert mit dem Lig. sacrospinale, dass das Sacrum nach vorne kippt (Nutation)",
+    "**Lage:** liegt hinter dem Lig. sacrospinale; beide begrenzen das Foramen ischiadicum minus"
+   ],
+   "mehr": [
+    "**Verbindung:** geht unten in die Ursprungssehne des Caput longum des M. biceps femoris über",
     "**Ursprung von:** M. gluteus maximus, M. biceps femoris, Caput longum",
     "**Gruppe:** ISG"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -29711,7 +29747,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Nutation"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -29724,15 +29762,21 @@
    "region": "ISG",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** breit vom Seitenrand von Sacrum und Os coccygis zur Spitze der Spina ischiadica",
+    "**Funktion:** verhindert mit dem Lig. sacrotuberale, dass das Promontorium nach vorne kippt",
+    "**Lage:** liegt vor dem Lig. sacrotuberale"
+   ],
+   "mehr": [
     "**Gruppe:** ISG"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Nutation"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -29745,15 +29789,21 @@
    "region": "ISG",
    "seite": "links",
    "kern": [
+    "**Verlauf:** breit vom Seitenrand von Sacrum und Os coccygis zur Spitze der Spina ischiadica",
+    "**Funktion:** verhindert mit dem Lig. sacrotuberale, dass das Promontorium nach vorne kippt",
+    "**Lage:** liegt vor dem Lig. sacrotuberale"
+   ],
+   "mehr": [
     "**Gruppe:** ISG"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Nutation"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -29762,7 +29812,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. iliofemorale",
-   "deutsch": "",
+   "deutsch": "Y-Band",
    "region": "Hüfte",
    "seite": "rechts",
    "kern": [
@@ -29775,7 +29825,10 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Bigelow-Ligament",
+    "Y-Band von Bigelow"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -29784,7 +29837,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. iliofemorale",
-   "deutsch": "",
+   "deutsch": "Y-Band",
    "region": "Hüfte",
    "seite": "links",
    "kern": [
@@ -29797,7 +29850,10 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Bigelow-Ligament",
+    "Y-Band von Bigelow"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -29810,6 +29866,8 @@
    "region": "Hüfte",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** vom Ramus superior ossis pubis zur Linea intertrochanterica, unterhalb des Gelenks in die Kapsel eingewebt",
+    "**Funktion:** begrenzt die Abduktion",
     "**Gruppe:** Hüfte"
    ],
    "mehr": [],
@@ -29831,6 +29889,8 @@
    "region": "Hüfte",
    "seite": "links",
    "kern": [
+    "**Verlauf:** vom Ramus superior ossis pubis zur Linea intertrochanterica, unterhalb des Gelenks in die Kapsel eingewebt",
+    "**Funktion:** begrenzt die Abduktion",
     "**Gruppe:** Hüfte"
    ],
    "mehr": [],
@@ -29852,6 +29912,8 @@
    "region": "Hüfte",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** an der Gelenkrückseite vom Os ischii zur Linea intertrochanterica; strahlt in die ringförmigen Kapselfasern ein",
+    "**Funktion:** begrenzt die Innenrotation, hemmt außerdem die extreme Adduktion",
     "**Gruppe:** Hüfte"
    ],
    "mehr": [],
@@ -29873,6 +29935,8 @@
    "region": "Hüfte",
    "seite": "links",
    "kern": [
+    "**Verlauf:** an der Gelenkrückseite vom Os ischii zur Linea intertrochanterica; strahlt in die ringförmigen Kapselfasern ein",
+    "**Funktion:** begrenzt die Innenrotation, hemmt außerdem die extreme Adduktion",
     "**Gruppe:** Hüfte"
    ],
    "mehr": [],
@@ -29894,6 +29958,8 @@
    "region": "Hüfte",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** Fasern der Gelenkkapsel, die den Schenkelhals wie eine Schlinge umfassen",
+    "**Funktion:** sichert den Hüftkopf vor dem Abgleiten aus der Pfanne",
     "**Gruppe:** Hüfte"
    ],
    "mehr": [],
@@ -29915,6 +29981,8 @@
    "region": "Hüfte",
    "seite": "links",
    "kern": [
+    "**Verlauf:** Fasern der Gelenkkapsel, die den Schenkelhals wie eine Schlinge umfassen",
+    "**Funktion:** sichert den Hüftkopf vor dem Abgleiten aus der Pfanne",
     "**Gruppe:** Hüfte"
    ],
    "mehr": [],
@@ -29932,7 +30000,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. capitis femoris",
-   "deutsch": "",
+   "deutsch": "Hüftkopfband",
    "region": "Hüfte",
    "seite": "rechts",
    "kern": [
@@ -29945,7 +30013,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Lig. teres femoris"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -29954,7 +30024,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. capitis femoris",
-   "deutsch": "",
+   "deutsch": "Hüftkopfband",
    "region": "Hüfte",
    "seite": "links",
    "kern": [
@@ -29967,7 +30037,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Lig. teres femoris"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -29989,7 +30061,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Gelenklippe der Hüfte"
+   ],
    "im_skript": true,
    "aussehen": "faserknorpel"
   },
@@ -30011,7 +30085,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Gelenklippe der Hüfte"
+   ],
    "im_skript": true,
    "aussehen": "faserknorpel"
   },
@@ -30020,14 +30096,18 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. patellae",
-   "deutsch": "",
+   "deutsch": "Kniescheibensehne",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** vom unteren Pol der Patella zur Tuberositas tibiae, etwa 5 cm lang",
+    "**Funktion:** setzt die Sehne des M. quadriceps femoris fort, in die die Patella als Sesambein eingelassen ist",
+    "**Lage:** Dahinter liegt der Hoffa-Fettkörper"
+   ],
+   "mehr": [
     "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -30043,7 +30123,10 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Patellarsehne",
+    "Knieband"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30052,14 +30135,18 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. patellae",
-   "deutsch": "",
+   "deutsch": "Kniescheibensehne",
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Verlauf:** vom unteren Pol der Patella zur Tuberositas tibiae, etwa 5 cm lang",
+    "**Funktion:** setzt die Sehne des M. quadriceps femoris fort, in die die Patella als Sesambein eingelassen ist",
+    "**Lage:** Dahinter liegt der Hoffa-Fettkörper"
+   ],
+   "mehr": [
     "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -30075,7 +30162,10 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Patellarsehne",
+    "Knieband"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30088,6 +30178,8 @@
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** aus der Aponeurose des M. vastus medialis innen an der Patella vorbei zur Tibia, medial der Tuberositas tibiae",
+    "**Funktion:** hält die Patella dagegen, wenn sie nach lateral strebt",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30097,7 +30189,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Retinacula patellae"
+    "Retinacula patellae",
+    "Halteband der Kniescheibe"
    ],
    "im_skript": true,
    "aussehen": "band"
@@ -30111,6 +30204,8 @@
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Verlauf:** aus der Aponeurose des M. vastus medialis innen an der Patella vorbei zur Tibia, medial der Tuberositas tibiae",
+    "**Funktion:** hält die Patella dagegen, wenn sie nach lateral strebt",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30120,7 +30215,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Retinacula patellae"
+    "Retinacula patellae",
+    "Halteband der Kniescheibe"
    ],
    "im_skript": true,
    "aussehen": "band"
@@ -30134,6 +30230,8 @@
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** aus Fasern von M. vastus lateralis, M. rectus femoris und Tractus iliotibialis außen an der Patella vorbei zur Tibia, lateral der Tuberositas tibiae",
+    "**Funktion:** verstärkt mit dem Lig. patellae die Kapsel vorne und wirkt an der Extension im Knie mit",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30143,7 +30241,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Retinacula patellae"
+    "Retinacula patellae",
+    "Halteband der Kniescheibe"
    ],
    "im_skript": true,
    "aussehen": "band"
@@ -30157,6 +30256,8 @@
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Verlauf:** aus Fasern von M. vastus lateralis, M. rectus femoris und Tractus iliotibialis außen an der Patella vorbei zur Tibia, lateral der Tuberositas tibiae",
+    "**Funktion:** verstärkt mit dem Lig. patellae die Kapsel vorne und wirkt an der Extension im Knie mit",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30166,7 +30267,8 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Retinacula patellae"
+    "Retinacula patellae",
+    "Halteband der Kniescheibe"
    ],
    "im_skript": true,
    "aussehen": "band"
@@ -30176,19 +30278,28 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. collaterale tibiale",
-   "deutsch": "",
+   "deutsch": "Knieinnenband",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** breit und flach vom Epicondylus medialis femoris zur Tibia unterhalb des Condylus medialis",
+    "**Funktion:** sichert gegen Valgusstress, also gegen das Aufklappen des Gelenks an der Innenseite; bremst mit dem Außenband die Außenrotation",
+    "**Verbindung:** Die tiefen Fasern sind mit dem Innenmeniskus verwachsen"
+   ],
+   "mehr": [
+    "**Klinik:** geprüft mit dem Valgusstresstest",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Innenband Knie",
+    "mediales Seitenband",
+    "MCL"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30197,19 +30308,28 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. collaterale tibiale",
-   "deutsch": "",
+   "deutsch": "Knieinnenband",
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Verlauf:** breit und flach vom Epicondylus medialis femoris zur Tibia unterhalb des Condylus medialis",
+    "**Funktion:** sichert gegen Valgusstress, also gegen das Aufklappen des Gelenks an der Innenseite; bremst mit dem Außenband die Außenrotation",
+    "**Verbindung:** Die tiefen Fasern sind mit dem Innenmeniskus verwachsen"
+   ],
+   "mehr": [
+    "**Klinik:** geprüft mit dem Valgusstresstest",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Innenband Knie",
+    "mediales Seitenband",
+    "MCL"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30218,19 +30338,27 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. collaterale fibulare",
-   "deutsch": "",
+   "deutsch": "Knieaußenband",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** rundlich vom Epicondylus lateralis femoris zum Caput fibulae",
+    "**Funktion:** sichert gegen Varusstress, also gegen das Aufklappen des Gelenks an der Außenseite",
+    "**Verbindung:** ist nicht mit dem Außenmeniskus verwachsen"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Außenband Knie",
+    "laterales Seitenband",
+    "LCL"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30239,19 +30367,27 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. collaterale fibulare",
-   "deutsch": "",
+   "deutsch": "Knieaußenband",
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Verlauf:** rundlich vom Epicondylus lateralis femoris zum Caput fibulae",
+    "**Funktion:** sichert gegen Varusstress, also gegen das Aufklappen des Gelenks an der Außenseite",
+    "**Verbindung:** ist nicht mit dem Außenmeniskus verwachsen"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Außenband Knie",
+    "laterales Seitenband",
+    "LCL"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30260,13 +30396,17 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. cruciatum anterius",
-   "deutsch": "",
+   "deutsch": "vorderes Kreuzband",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
-    "**Gruppe:** Knie"
+    "**Verlauf:** von hinten-oben-außen (Condylus lateralis femoris, Fossa intercondylaris) nach vorne-unten-innen zur Area intercondylaris anterior",
+    "**Funktion:** bremst vor allem die Verschiebung der Tibia nach vorne; begrenzt mit dem hinteren Kreuzband die Innenrotation",
+    "**Bündel:** Das anteromediale Bündel spannt sich in Flexion, das posterolaterale in Extension und Rotation"
    ],
    "mehr": [
+    "**Lage:** innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle",
+    "**Gruppe:** Knie",
     "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
    ],
    "listen": [],
@@ -30274,7 +30414,11 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "VKB",
+    "ACL",
+    "Kreuzband"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30283,13 +30427,17 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. cruciatum anterius",
-   "deutsch": "",
+   "deutsch": "vorderes Kreuzband",
    "region": "Knie",
    "seite": "links",
    "kern": [
-    "**Gruppe:** Knie"
+    "**Verlauf:** von hinten-oben-außen (Condylus lateralis femoris, Fossa intercondylaris) nach vorne-unten-innen zur Area intercondylaris anterior",
+    "**Funktion:** bremst vor allem die Verschiebung der Tibia nach vorne; begrenzt mit dem hinteren Kreuzband die Innenrotation",
+    "**Bündel:** Das anteromediale Bündel spannt sich in Flexion, das posterolaterale in Extension und Rotation"
    ],
    "mehr": [
+    "**Lage:** innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle",
+    "**Gruppe:** Knie",
     "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
    ],
    "listen": [],
@@ -30297,7 +30445,11 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "VKB",
+    "ACL",
+    "Kreuzband"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30306,13 +30458,17 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. cruciatum posterius",
-   "deutsch": "",
+   "deutsch": "hinteres Kreuzband",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
-    "**Gruppe:** Knie"
+    "**Verlauf:** von vorne-oben-innen (Condylus medialis femoris) nach hinten-unten-außen zur Area intercondylaris posterior",
+    "**Funktion:** verhindert, dass die Tibia gegenüber dem Femur nach hinten gleitet",
+    "**Bündel:** Das anterolaterale Bündel spannt sich in Flexion, das posteromediale in Extension"
    ],
    "mehr": [
+    "**Klinik:** kräftigstes Band des Kniegelenks; ein Riss zeigt sich in der hinteren Schublade",
+    "**Gruppe:** Knie",
     "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
    ],
    "listen": [],
@@ -30320,7 +30476,11 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "HKB",
+    "PCL",
+    "Kreuzband"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30329,13 +30489,17 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. cruciatum posterius",
-   "deutsch": "",
+   "deutsch": "hinteres Kreuzband",
    "region": "Knie",
    "seite": "links",
    "kern": [
-    "**Gruppe:** Knie"
+    "**Verlauf:** von vorne-oben-innen (Condylus medialis femoris) nach hinten-unten-außen zur Area intercondylaris posterior",
+    "**Funktion:** verhindert, dass die Tibia gegenüber dem Femur nach hinten gleitet",
+    "**Bündel:** Das anterolaterale Bündel spannt sich in Flexion, das posteromediale in Extension"
    ],
    "mehr": [
+    "**Klinik:** kräftigstes Band des Kniegelenks; ein Riss zeigt sich in der hinteren Schublade",
+    "**Gruppe:** Knie",
     "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
    ],
    "listen": [],
@@ -30343,7 +30507,11 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "HKB",
+    "PCL",
+    "Kreuzband"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30356,6 +30524,8 @@
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** verbindet die Vorderhörner von Innen- und Außenmeniskus",
+    "**Funktion:** verhindert bei Extension, dass die Vorderhörner nach vorne rutschen",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30377,6 +30547,8 @@
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Verlauf:** verbindet die Vorderhörner von Innen- und Außenmeniskus",
+    "**Funktion:** verhindert bei Extension, dass die Vorderhörner nach vorne rutschen",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30394,14 +30566,18 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. popliteum obliquum",
-   "deutsch": "",
+   "deutsch": "schräges Kniekehlenband",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** vom Hinterrand des Tibiakopfs schräg nach oben außen zur Rückfläche des Femurs",
+    "**Funktion:** verstärkt die Kapsel hinten und bildet den Boden der Fossa poplitea",
+    "**Verbindung:** nimmt Fasern aus der Sehne des M. semimembranosus auf"
+   ],
+   "mehr": [
     "**Ansatz von:** M. semimembranosus",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -30423,14 +30599,18 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. popliteum obliquum",
-   "deutsch": "",
+   "deutsch": "schräges Kniekehlenband",
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Verlauf:** vom Hinterrand des Tibiakopfs schräg nach oben außen zur Rückfläche des Femurs",
+    "**Funktion:** verstärkt die Kapsel hinten und bildet den Boden der Fossa poplitea",
+    "**Verbindung:** nimmt Fasern aus der Sehne des M. semimembranosus auf"
+   ],
+   "mehr": [
     "**Ansatz von:** M. semimembranosus",
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -30452,10 +30632,12 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. popliteum arcuatum",
-   "deutsch": "",
+   "deutsch": "bogenförmiges Kniekehlenband",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** Y-förmig von der Spitze des Fibulakopfs in die hintere äußere Kapsel und in das Lig. popliteum obliquum",
+    "**Funktion:** stabilisiert das Knie hinten außen und fixiert den M. popliteus an der Kapsel",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30473,10 +30655,12 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. popliteum arcuatum",
-   "deutsch": "",
+   "deutsch": "bogenförmiges Kniekehlenband",
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Verlauf:** Y-förmig von der Spitze des Fibulakopfs in die hintere äußere Kapsel und in das Lig. popliteum obliquum",
+    "**Funktion:** stabilisiert das Knie hinten außen und fixiert den M. popliteus an der Kapsel",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30494,7 +30678,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Meniscus medialis",
-   "deutsch": "",
+   "deutsch": "Innenmeniskus",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
@@ -30509,7 +30693,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Meniskus"
+   ],
    "im_skript": true,
    "aussehen": "faserknorpel"
   },
@@ -30518,7 +30704,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Meniscus medialis",
-   "deutsch": "",
+   "deutsch": "Innenmeniskus",
    "region": "Knie",
    "seite": "links",
    "kern": [
@@ -30533,7 +30719,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Meniskus"
+   ],
    "im_skript": true,
    "aussehen": "faserknorpel"
   },
@@ -30542,7 +30730,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Meniscus lateralis",
-   "deutsch": "",
+   "deutsch": "Außenmeniskus",
    "region": "Knie",
    "seite": "rechts",
    "kern": [
@@ -30557,7 +30745,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Meniskus"
+   ],
    "im_skript": true,
    "aussehen": "faserknorpel"
   },
@@ -30566,7 +30756,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Meniscus lateralis",
-   "deutsch": "",
+   "deutsch": "Außenmeniskus",
    "region": "Knie",
    "seite": "links",
    "kern": [
@@ -30581,7 +30771,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Meniskus"
+   ],
    "im_skript": true,
    "aussehen": "faserknorpel"
   },
@@ -30594,6 +30786,8 @@
    "region": "Knie",
    "seite": "rechts",
    "kern": [
+    "**Lage:** zwischen Tibiakopf und Patella, direkt hinter dem Lig. patellae",
+    "**Klinik:** Eine Hypertrophie führt zum Hoffa-Kastert-Syndrom",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30602,7 +30796,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Hoffa"
+   ],
    "im_skript": true,
    "aussehen": "fett"
   },
@@ -30615,6 +30811,8 @@
    "region": "Knie",
    "seite": "links",
    "kern": [
+    "**Lage:** zwischen Tibiakopf und Patella, direkt hinter dem Lig. patellae",
+    "**Klinik:** Eine Hypertrophie führt zum Hoffa-Kastert-Syndrom",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -30623,7 +30821,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Hoffa"
+   ],
    "im_skript": true,
    "aussehen": "fett"
   },
@@ -30716,17 +30916,24 @@
    "region": "Unterschenkel",
    "seite": "rechts",
    "kern": [
-    "**Verbindet:** distale Enden von Tibia und Fibula",
+    "**Funktion:** stabilisiert die Sprunggelenkgabel",
+    "**Klinik:** kann bei Weber-B- und Weber-C-Frakturen reißen",
+    "**Verbindet:** distale Enden von Tibia und Fibula"
+   ],
+   "mehr": [
     "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
     "**Gruppe:** Unterschenkel"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "Im 3D-Modell: die Bänder vorne und hinten zwischen den distalen Enden von Tibia und Fibula.",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Syndesmose",
+    "Lig. tibiofibulare anterius",
+    "Lig. tibiofibulare posterius"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30739,17 +30946,24 @@
    "region": "Unterschenkel",
    "seite": "links",
    "kern": [
-    "**Verbindet:** distale Enden von Tibia und Fibula",
+    "**Funktion:** stabilisiert die Sprunggelenkgabel",
+    "**Klinik:** kann bei Weber-B- und Weber-C-Frakturen reißen",
+    "**Verbindet:** distale Enden von Tibia und Fibula"
+   ],
+   "mehr": [
     "**Im Skript:** Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis",
     "**Gruppe:** Unterschenkel"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "Im 3D-Modell: die Bänder vorne und hinten zwischen den distalen Enden von Tibia und Fibula.",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Syndesmose",
+    "Lig. tibiofibulare anterius",
+    "Lig. tibiofibulare posterius"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30762,6 +30976,8 @@
    "region": "Sprunggelenke",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus",
+    "**Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
@@ -30772,7 +30988,10 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Außenband Sprunggelenk",
+    "Lig. fibulotalare anterius"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30785,6 +31004,8 @@
    "region": "Sprunggelenke",
    "seite": "links",
    "kern": [
+    "**Verlauf:** vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus",
+    "**Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
@@ -30795,7 +31016,10 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Außenband Sprunggelenk",
+    "Lig. fibulotalare anterius"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30808,6 +31032,8 @@
    "region": "Sprunggelenke",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** fast waagrecht von der Fossa malleoli lateralis zum Höcker an der Rückseite des Talus",
+    "**Lage:** liegt lateral der Rinne für die Sehne des M. flexor hallucis longus",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
@@ -30818,7 +31044,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Außenband Sprunggelenk"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30831,6 +31059,8 @@
    "region": "Sprunggelenke",
    "seite": "links",
    "kern": [
+    "**Verlauf:** fast waagrecht von der Fossa malleoli lateralis zum Höcker an der Rückseite des Talus",
+    "**Lage:** liegt lateral der Rinne für die Sehne des M. flexor hallucis longus",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
@@ -30841,7 +31071,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Außenband Sprunggelenk"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30854,6 +31086,8 @@
    "region": "Sprunggelenke",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus",
+    "**Lage:** wird von den Sehnen der Mm. fibulares longus und brevis bedeckt",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
@@ -30864,7 +31098,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Außenband Sprunggelenk"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30877,6 +31113,8 @@
    "region": "Sprunggelenke",
    "seite": "links",
    "kern": [
+    "**Verlauf:** von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus",
+    "**Lage:** wird von den Sehnen der Mm. fibulares longus und brevis bedeckt",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [
@@ -30887,7 +31125,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Außenband Sprunggelenk"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30896,7 +31136,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. deltoideum",
-   "deutsch": "",
+   "deutsch": "Deltaband",
    "region": "Sprunggelenke",
    "seite": "rechts",
    "kern": [
@@ -30909,7 +31149,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Innenband Sprunggelenk"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30918,7 +31160,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Lig. deltoideum",
-   "deutsch": "",
+   "deutsch": "Deltaband",
    "region": "Sprunggelenke",
    "seite": "links",
    "kern": [
@@ -30931,7 +31173,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Innenband Sprunggelenk"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30944,11 +31188,12 @@
    "region": "Sprunggelenke",
    "seite": "rechts",
    "kern": [
+    "**Funktion:** bildet mit Calcaneus und Os naviculare die Pfanne für den Taluskopf und sichert den Talus",
     "**Verlauf:** vom Sustentaculum tali zum Os naviculare",
-    "**Plattfuß:** diffuse Sohlenschmerzen am gedehnten Pfannenband",
-    "**Etage der Fußgewölbe-Verspannung:** 3. OG"
+    "**Plattfuß:** diffuse Sohlenschmerzen am gedehnten Pfannenband"
    ],
    "mehr": [
+    "**Etage der Fußgewölbe-Verspannung:** 3. OG",
     "**Gruppe:** Sprunggelenke"
    ],
    "listen": [],
@@ -30956,7 +31201,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Springligament"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30969,11 +31216,12 @@
    "region": "Sprunggelenke",
    "seite": "links",
    "kern": [
+    "**Funktion:** bildet mit Calcaneus und Os naviculare die Pfanne für den Taluskopf und sichert den Talus",
     "**Verlauf:** vom Sustentaculum tali zum Os naviculare",
-    "**Plattfuß:** diffuse Sohlenschmerzen am gedehnten Pfannenband",
-    "**Etage der Fußgewölbe-Verspannung:** 3. OG"
+    "**Plattfuß:** diffuse Sohlenschmerzen am gedehnten Pfannenband"
    ],
    "mehr": [
+    "**Etage der Fußgewölbe-Verspannung:** 3. OG",
     "**Gruppe:** Sprunggelenke"
    ],
    "listen": [],
@@ -30981,7 +31229,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Springligament"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -30994,6 +31244,8 @@
    "region": "Sprunggelenke",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** im Sinus tarsi vom Sulcus tali zum Sulcus calcanei",
+    "**Funktion:** wichtigstes Band zwischen Talus und Calcaneus; stabilisiert das untere Sprunggelenk und trennt dessen beide Kammern",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -31015,6 +31267,8 @@
    "region": "Sprunggelenke",
    "seite": "links",
    "kern": [
+    "**Verlauf:** im Sinus tarsi vom Sulcus tali zum Sulcus calcanei",
+    "**Funktion:** wichtigstes Band zwischen Talus und Calcaneus; stabilisiert das untere Sprunggelenk und trennt dessen beide Kammern",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -31036,6 +31290,8 @@
    "region": "Sprunggelenke",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** vom Calcaneus aufgeteilt zu Os naviculare und Os cuboideum",
+    "**Funktion:** stabilisiert die Verbindung des Calcaneus mit diesen beiden Knochen",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -31044,7 +31300,10 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Lig. calcaneonaviculare",
+    "Lig. calcaneocuboideum"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -31057,6 +31316,8 @@
    "region": "Sprunggelenke",
    "seite": "links",
    "kern": [
+    "**Verlauf:** vom Calcaneus aufgeteilt zu Os naviculare und Os cuboideum",
+    "**Funktion:** stabilisiert die Verbindung des Calcaneus mit diesen beiden Knochen",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -31065,7 +31326,10 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Lig. calcaneonaviculare",
+    "Lig. calcaneocuboideum"
+   ],
    "im_skript": true,
    "aussehen": "band"
   },
@@ -31363,18 +31627,24 @@
    "ebene": "baender",
    "latein": "Bursa iliopectinea",
    "deutsch": "",
-   "region": "Schleimbeutel",
+   "region": "Hüfte",
    "seite": "rechts",
    "kern": [
-    "**Gruppe:** Schleimbeutel"
+    "**Lage:** zwischen der Sehne des M. iliopsoas und der Eminentia iliopubica, größter Schleimbeutel am Hüftgelenk",
+    "**Verbindung:** kann mit dem Hüftgelenk in Verbindung stehen",
+    "**Klinik:** Bursitis iliopectinea, zum Beispiel durch Überlastung"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Gruppe:** Hüfte"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Bursitis"
+   ],
    "im_skript": true,
    "aussehen": "schleimbeutel"
   },
@@ -31384,18 +31654,24 @@
    "ebene": "baender",
    "latein": "Bursa iliopectinea",
    "deutsch": "",
-   "region": "Schleimbeutel",
+   "region": "Hüfte",
    "seite": "links",
    "kern": [
-    "**Gruppe:** Schleimbeutel"
+    "**Lage:** zwischen der Sehne des M. iliopsoas und der Eminentia iliopubica, größter Schleimbeutel am Hüftgelenk",
+    "**Verbindung:** kann mit dem Hüftgelenk in Verbindung stehen",
+    "**Klinik:** Bursitis iliopectinea, zum Beispiel durch Überlastung"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Gruppe:** Hüfte"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Bursitis"
+   ],
    "im_skript": true,
    "aussehen": "schleimbeutel"
   },
@@ -31405,18 +31681,24 @@
    "ebene": "baender",
    "latein": "Recessus suprapatellaris",
    "deutsch": "",
-   "region": "Schleimbeutel",
+   "region": "Knie",
    "seite": "rechts",
    "kern": [
-    "**Gruppe:** Schleimbeutel"
+    "**Lage:** zwischen dem unteren Femur und der Sehne des M. quadriceps femoris",
+    "**Funktion:** lässt die Quadrizepssehne bei der Beugung fast reibungsfrei über das Femur gleiten",
+    "**Verbindung:** steht mit der Gelenkhöhle des Knies in Verbindung"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Gruppe:** Knie"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Bursa suprapatellaris"
+   ],
    "im_skript": true,
    "aussehen": "schleimbeutel"
   },
@@ -31426,18 +31708,24 @@
    "ebene": "baender",
    "latein": "Recessus suprapatellaris",
    "deutsch": "",
-   "region": "Schleimbeutel",
+   "region": "Knie",
    "seite": "links",
    "kern": [
-    "**Gruppe:** Schleimbeutel"
+    "**Lage:** zwischen dem unteren Femur und der Sehne des M. quadriceps femoris",
+    "**Funktion:** lässt die Quadrizepssehne bei der Beugung fast reibungsfrei über das Femur gleiten",
+    "**Verbindung:** steht mit der Gelenkhöhle des Knies in Verbindung"
    ],
-   "mehr": [],
+   "mehr": [
+    "**Gruppe:** Knie"
+   ],
    "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Bursa suprapatellaris"
+   ],
    "im_skript": true,
    "aussehen": "schleimbeutel"
   },
@@ -31447,10 +31735,12 @@
    "ebene": "baender",
    "latein": "Bursa m. semimembranosi",
    "deutsch": "",
-   "region": "Schleimbeutel",
+   "region": "Knie",
    "seite": "rechts",
    "kern": [
-    "**Gruppe:** Schleimbeutel"
+    "**Lage:** zwischen dem Condylus medialis tibiae und der Ansatzsehne des M. semimembranosus",
+    "**Verbindung:** steht meist mit der Gelenkhöhle des Knies in Verbindung",
+    "**Gruppe:** Knie"
    ],
    "mehr": [],
    "listen": [],
@@ -31458,7 +31748,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Bursa subtendinea musculi semimembranosi"
+   ],
    "im_skript": true,
    "aussehen": "schleimbeutel"
   },
@@ -31468,10 +31760,12 @@
    "ebene": "baender",
    "latein": "Bursa m. semimembranosi",
    "deutsch": "",
-   "region": "Schleimbeutel",
+   "region": "Knie",
    "seite": "links",
    "kern": [
-    "**Gruppe:** Schleimbeutel"
+    "**Lage:** zwischen dem Condylus medialis tibiae und der Ansatzsehne des M. semimembranosus",
+    "**Verbindung:** steht meist mit der Gelenkhöhle des Knies in Verbindung",
+    "**Gruppe:** Knie"
    ],
    "mehr": [],
    "listen": [],
@@ -31479,7 +31773,9 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Bursa subtendinea musculi semimembranosi"
+   ],
    "im_skript": true,
    "aussehen": "schleimbeutel"
   },
@@ -32826,6 +33122,4296 @@
    ],
    "im_skript": true,
    "aussehen": "band"
+  },
+  {
+   "id": "bursa-trochanterica-glutei-maximi-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa trochanterica m. glutei maximi",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen Trochanter major und der Sehne des M. gluteus maximus",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa trochanterica"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-trochanterica-glutei-maximi-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa trochanterica m. glutei maximi",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen Trochanter major und der Sehne des M. gluteus maximus",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa trochanterica"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-trochanterica-glutei-medii-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa trochanterica m. glutei medii",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen dem oberen Teil des Trochanter major und der Sehne des M. gluteus medius",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa trochanterica"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-trochanterica-glutei-medii-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa trochanterica m. glutei medii",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen dem oberen Teil des Trochanter major und der Sehne des M. gluteus medius",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa trochanterica"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-trochanterica-glutei-minimi-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa trochanterica m. glutei minimi",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen Trochanter major und der Sehne des M. gluteus minimus",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa trochanterica"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-trochanterica-glutei-minimi-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa trochanterica m. glutei minimi",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen Trochanter major und der Sehne des M. gluteus minimus",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa trochanterica"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subcutanea-trochanterica-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subcutanea trochanterica",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen Trochanter major und Haut",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subcutanea-trochanterica-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subcutanea trochanterica",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen Trochanter major und Haut",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-m-piriformis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa m. piriformis",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Sehne des M. piriformis und dem Femur am Trochanter major",
+    "**Funktion:** mindert die Reibung der Ansatzsehne am Femur und am M. gemellus superior",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-m-piriformis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa m. piriformis",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Sehne des M. piriformis und dem Femur am Trochanter major",
+    "**Funktion:** mindert die Reibung der Ansatzsehne am Femur und am M. gemellus superior",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-ischiadica-m-obturatorii-interni-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa ischiadica m. obturatorii interni",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen dem M. obturatorius internus und der Incisura ischiadica minor",
+    "**Funktion:** mindert die Reibung dort, wo die Sehne scharf umgelenkt wird",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-ischiadica-m-obturatorii-interni-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa ischiadica m. obturatorii interni",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen dem M. obturatorius internus und der Incisura ischiadica minor",
+    "**Funktion:** mindert die Reibung dort, wo die Sehne scharf umgelenkt wird",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subcutanea-praepatellaris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subcutanea praepatellaris",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Vorderfläche der Patella und der Haut",
+    "**Funktion:** polstert das Gewebe über der Kniescheibe und hält es beim Beugen verschieblich",
+    "**Klinik:** Bursitis praepatellaris, oft durch langes Arbeiten im Knien"
+   ],
+   "mehr": [
+    "**Gruppe:** Knie"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa prepatellaris",
+    "Bursitis"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subcutanea-praepatellaris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subcutanea praepatellaris",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Vorderfläche der Patella und der Haut",
+    "**Funktion:** polstert das Gewebe über der Kniescheibe und hält es beim Beugen verschieblich",
+    "**Klinik:** Bursitis praepatellaris, oft durch langes Arbeiten im Knien"
+   ],
+   "mehr": [
+    "**Gruppe:** Knie"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa prepatellaris",
+    "Bursitis"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subfascialis-praepatellaris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subfascialis praepatellaris",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** unter der Faszie, die die Kniescheibe vorne überzieht",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa prepatellaris"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subfascialis-praepatellaris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subfascialis praepatellaris",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** unter der Faszie, die die Kniescheibe vorne überzieht",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa prepatellaris"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-praepatellaris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea praepatellaris",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** unter den Sehnenfasern, die vorne über die Kniescheibe ziehen",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa prepatellaris"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-praepatellaris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea praepatellaris",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** unter den Sehnenfasern, die vorne über die Kniescheibe ziehen",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa prepatellaris"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-infrapatellaris-profunda-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa infrapatellaris profunda",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen dem Lig. patellae und dem oberen Ende der Tibia",
+    "**Funktion:** lässt die Patellarsehne beim Beugen fast reibungsfrei über die Tibia gleiten",
+    "**Klinik:** Bursitis infrapatellaris, meist durch langes Arbeiten im Knien"
+   ],
+   "mehr": [
+    "**Gruppe:** Knie"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursitis"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-infrapatellaris-profunda-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa infrapatellaris profunda",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen dem Lig. patellae und dem oberen Ende der Tibia",
+    "**Funktion:** lässt die Patellarsehne beim Beugen fast reibungsfrei über die Tibia gleiten",
+    "**Klinik:** Bursitis infrapatellaris, meist durch langes Arbeiten im Knien"
+   ],
+   "mehr": [
+    "**Gruppe:** Knie"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursitis"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subcutanea-infrapatellaris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subcutanea infrapatellaris",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen dem Lig. patellae und der Haut",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subcutanea-infrapatellaris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subcutanea infrapatellaris",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen dem Lig. patellae und der Haut",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subcutanea-tuberositatis-tibiae-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subcutanea tuberositatis tibiae",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** einer der drei Hautschleimbeutel des Knies, direkt unter der Haut",
+    "**Klinik:** wegen der oberflächlichen Lage anfällig für mechanische Reizung und Infektionen",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursitis"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subcutanea-tuberositatis-tibiae-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subcutanea tuberositatis tibiae",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** einer der drei Hautschleimbeutel des Knies, direkt unter der Haut",
+    "**Klinik:** wegen der oberflächlichen Lage anfällig für mechanische Reizung und Infektionen",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursitis"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-anserina-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa anserina",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen dem Pes anserinus und dem Lig. collaterale tibiale",
+    "**Funktion:** hält die Sehnen von M. sartorius, M. gracilis und M. semitendinosus gegen das Innenband verschieblich",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Pes anserinus"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-anserina-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa anserina",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen dem Pes anserinus und dem Lig. collaterale tibiale",
+    "**Funktion:** hält die Sehnen von M. sartorius, M. gracilis und M. semitendinosus gegen das Innenband verschieblich",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Pes anserinus"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-bicipitis-femoris-inferior-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. bicipitis femoris inferior",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Sehne des M. biceps femoris und dem Lig. collaterale fibulare",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-bicipitis-femoris-inferior-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. bicipitis femoris inferior",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Sehne des M. biceps femoris und dem Lig. collaterale fibulare",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-gastrocnemii-medialis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. gastrocnemii medialis",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen dem Condylus medialis femoris und dem Ursprung des medialen Gastrocnemius-Kopfs",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-gastrocnemii-medialis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. gastrocnemii medialis",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen dem Condylus medialis femoris und dem Ursprung des medialen Gastrocnemius-Kopfs",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-gastrocnemii-lateralis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. gastrocnemii lateralis",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen dem Condylus lateralis femoris und dem Ursprung des lateralen Gastrocnemius-Kopfs",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-gastrocnemii-lateralis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. gastrocnemii lateralis",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen dem Condylus lateralis femoris und dem Ursprung des lateralen Gastrocnemius-Kopfs",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-tendinis-calcanei-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa tendinis calcanei",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Achillessehne und dem oberen Teil des Tuber calcanei",
+    "**Klinik:** eine chronische Entzündung schmerzt stark und wird leicht mit einem Fersensporn verwechselt",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa subachillea",
+    "Bursa retrocalcanea"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-tendinis-calcanei-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa tendinis calcanei",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Achillessehne und dem oberen Teil des Tuber calcanei",
+    "**Klinik:** eine chronische Entzündung schmerzt stark und wird leicht mit einem Fersensporn verwechselt",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa subachillea",
+    "Bursa retrocalcanea"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-tibialis-anterioris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. tibialis anterioris",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen Sehne und Knochen nahe dem Ansatz des M. tibialis anterior",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-tibialis-anterioris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. tibialis anterioris",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen Sehne und Knochen nahe dem Ansatz des M. tibialis anterior",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subacromialis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subacromialis",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Sehne des M. supraspinatus und dem Schulterdach aus Acromion und Lig. coracoacromiale",
+    "**Funktion:** lässt Oberarmkopf und Supraspinatus-Sehne unter dem Schulterdach gleiten; bildet mit der Bursa subdeltoidea das subakromiale Nebengelenk",
+    "**Klinik:** Bursitis subacromialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Schulter"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursitis",
+    "subakromiales Nebengelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subacromialis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subacromialis",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Sehne des M. supraspinatus und dem Schulterdach aus Acromion und Lig. coracoacromiale",
+    "**Funktion:** lässt Oberarmkopf und Supraspinatus-Sehne unter dem Schulterdach gleiten; bildet mit der Bursa subdeltoidea das subakromiale Nebengelenk",
+    "**Klinik:** Bursitis subacromialis"
+   ],
+   "mehr": [
+    "**Gruppe:** Schulter"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursitis",
+    "subakromiales Nebengelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subdeltoidea-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subdeltoidea",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Kapsel des Schultergelenks und dem M. deltoideus, reicht bis unter das Acromion",
+    "**Verbindung:** meist ohne erkennbare Trennung mit der Bursa subacromialis verbunden",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "subakromiales Nebengelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subdeltoidea-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subdeltoidea",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Kapsel des Schultergelenks und dem M. deltoideus, reicht bis unter das Acromion",
+    "**Verbindung:** meist ohne erkennbare Trennung mit der Bursa subacromialis verbunden",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "subakromiales Nebengelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-m-coracobrachialis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa m. coracobrachialis",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** direkt unter dem Processus coracoideus, neben der Bursa subtendinea m. subscapularis",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa subcoracoidea"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-m-coracobrachialis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa m. coracobrachialis",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Lage:** direkt unter dem Processus coracoideus, neben der Bursa subtendinea m. subscapularis",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Bursa subcoracoidea"
+   ],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-infraspinati-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. infraspinati",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Ansatzsehne des M. infraspinatus und der Kapsel des Schultergelenks",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-infraspinati-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. infraspinati",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Ansatzsehne des M. infraspinatus und der Kapsel des Schultergelenks",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-bicipitoradialis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa bicipitoradialis",
+   "deutsch": "",
+   "region": "Ellenbogen",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Ansatzsehne des M. biceps brachii und der Tuberositas radii",
+    "**Funktion:** lässt die Bizepssehne bei Pronation und Supination fast reibungsfrei am Radius gleiten",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-bicipitoradialis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa bicipitoradialis",
+   "deutsch": "",
+   "region": "Ellenbogen",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Ansatzsehne des M. biceps brachii und der Tuberositas radii",
+    "**Funktion:** lässt die Bizepssehne bei Pronation und Supination fast reibungsfrei am Radius gleiten",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-tricipitis-brachii-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. tricipitis brachii",
+   "deutsch": "",
+   "region": "Ellenbogen",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen der Ansatzsehne des M. triceps brachii und der Spitze des Olecranon",
+    "**Funktion:** schützt die Trizepssehne vor Reibung am Olecranon",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "bursa-subtendinea-m-tricipitis-brachii-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Bursa subtendinea m. tricipitis brachii",
+   "deutsch": "",
+   "region": "Ellenbogen",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen der Ansatzsehne des M. triceps brachii und der Spitze des Olecranon",
+    "**Funktion:** schützt die Trizepssehne vor Reibung am Olecranon",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "schleimbeutel"
+  },
+  {
+   "id": "capsula-coxae-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. coxae)",
+   "deutsch": "Kapsel des Hüftgelenks",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Ansatz am Becken:** am knöchernen Pfannenrand und am Lig. transversum acetabuli",
+    "**Ansatz am Femur:** vorne an der Linea intertrochanterica, hinten etwa 1,5 cm weiter oben; der untere Teil des Schenkelhalses bleibt dort frei",
+    "**Entspannt:** bei leichter Flexion, Außenrotation und Abduktion, deshalb die Schonhaltung bei Entzündung"
+   ],
+   "mehr": [
+    "**Aufbau:** außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet",
+    "**Gruppe:** Hüfte"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Hüftgelenkskapsel",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-coxae-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. coxae)",
+   "deutsch": "Kapsel des Hüftgelenks",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Ansatz am Becken:** am knöchernen Pfannenrand und am Lig. transversum acetabuli",
+    "**Ansatz am Femur:** vorne an der Linea intertrochanterica, hinten etwa 1,5 cm weiter oben; der untere Teil des Schenkelhalses bleibt dort frei",
+    "**Entspannt:** bei leichter Flexion, Außenrotation und Abduktion, deshalb die Schonhaltung bei Entzündung"
+   ],
+   "mehr": [
+    "**Aufbau:** außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet",
+    "**Gruppe:** Hüfte"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Hüftgelenkskapsel",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-genus-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. genus)",
+   "deutsch": "Kapsel des Kniegelenks",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Umfang:** umschließt das Gelenk zwischen Femur und Tibia und das zwischen Femur und Patella gemeinsam",
+    "**Verbindung:** Die breite Außenseite der Menisken ist mit ihr verwachsen",
+    "**Aufbau:** außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet"
+   ],
+   "mehr": [
+    "**Gruppe:** Knie"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kniegelenkskapsel",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-genus-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. genus)",
+   "deutsch": "Kapsel des Kniegelenks",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Umfang:** umschließt das Gelenk zwischen Femur und Tibia und das zwischen Femur und Patella gemeinsam",
+    "**Verbindung:** Die breite Außenseite der Menisken ist mit ihr verwachsen",
+    "**Aufbau:** außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet"
+   ],
+   "mehr": [
+    "**Gruppe:** Knie"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kniegelenkskapsel",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-tibiofibularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. tibiofibularis)",
+   "deutsch": "Kapsel des oberen Tibiofibulargelenks",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Umfang:** verbindet die flachen Gelenkflächen von Tibia und Fibulakopf; anhängende Bänder verstärken sie",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-tibiofibularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. tibiofibularis)",
+   "deutsch": "Kapsel des oberen Tibiofibulargelenks",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Umfang:** verbindet die flachen Gelenkflächen von Tibia und Fibulakopf; anhängende Bänder verstärken sie",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsulae-metatarsophalangeales-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsulae articulares (Artt. metatarsophalangeales)",
+   "deutsch": "Kapseln der Zehengrundgelenke",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Verstärkung:** je Gelenk zwei Seitenbänder und ein plantares Band, oben die Fasern der Strecksehnen",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsulae-metatarsophalangeales-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsulae articulares (Artt. metatarsophalangeales)",
+   "deutsch": "Kapseln der Zehengrundgelenke",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Verstärkung:** je Gelenk zwei Seitenbänder und ein plantares Band, oben die Fasern der Strecksehnen",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsulae-interphalangeales-pedis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsulae articulares (Artt. interphalangeales pedis)",
+   "deutsch": "Kapseln der Zehengelenke",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Verstärkung:** seitlich durch Bänder, an den Mittelgelenken oben durch die Dorsalaponeurose",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsulae-interphalangeales-pedis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsulae articulares (Artt. interphalangeales pedis)",
+   "deutsch": "Kapseln der Zehengelenke",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Verstärkung:** seitlich durch Bänder, an den Mittelgelenken oben durch die Dorsalaponeurose",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-humeri-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. humeri)",
+   "deutsch": "Kapsel des Schultergelenks",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Form:** weit, dünn und schlaff; unten liegt eine Reservefalte, der Recessus axillaris",
+    "**Klinik:** Wird der Arm lange herabhängend ruhiggestellt, schrumpft der Recessus axillaris und die Beweglichkeit nimmt ab",
+    "**Umfang:** schließt die Sehne des Caput longum des M. biceps brachii ein; die beiden Tubercula des Humerus liegen außerhalb"
+   ],
+   "mehr": [
+    "**Aufbau:** außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet",
+    "**Gruppe:** Schulter"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Schultergelenkskapsel",
+    "Recessus axillaris",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-humeri-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. humeri)",
+   "deutsch": "Kapsel des Schultergelenks",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Form:** weit, dünn und schlaff; unten liegt eine Reservefalte, der Recessus axillaris",
+    "**Klinik:** Wird der Arm lange herabhängend ruhiggestellt, schrumpft der Recessus axillaris und die Beweglichkeit nimmt ab",
+    "**Umfang:** schließt die Sehne des Caput longum des M. biceps brachii ein; die beiden Tubercula des Humerus liegen außerhalb"
+   ],
+   "mehr": [
+    "**Aufbau:** außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet",
+    "**Gruppe:** Schulter"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Schultergelenkskapsel",
+    "Recessus axillaris",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-acromioclavicularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. acromioclavicularis)",
+   "deutsch": "Kapsel des Schultereckgelenks",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verstärkung:** durch Bänder, die eine Luxation unter Belastung verhindern",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-acromioclavicularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. acromioclavicularis)",
+   "deutsch": "Kapsel des Schultereckgelenks",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verstärkung:** durch Bänder, die eine Luxation unter Belastung verhindern",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-sternoclavicularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. sternoclavicularis)",
+   "deutsch": "Kapsel des Brustbein-Schlüsselbein-Gelenks",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verstärkung:** durch das Lig. sternoclaviculare anterius und posterius",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-sternoclavicularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. sternoclavicularis)",
+   "deutsch": "Kapsel des Brustbein-Schlüsselbein-Gelenks",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verstärkung:** durch das Lig. sternoclaviculare anterius und posterius",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-cubiti-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. cubiti)",
+   "deutsch": "Kapsel des Ellenbogengelenks",
+   "region": "Ellenbogen",
+   "seite": "rechts",
+   "kern": [
+    "**Umfang:** umschließt alle drei Teilgelenke gemeinsam",
+    "**Form:** Am Radius bildet sie den weiten Recessus sacciformis",
+    "**Bewegung:** In Streckung legt sich die Rückseite in Falten, in Beugung die Vorderseite; Fasern von M. triceps und M. brachialis spannen sie, damit nichts einklemmt"
+   ],
+   "mehr": [
+    "**Aufbau:** außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ellenbogenkapsel",
+    "Recessus sacciformis",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-cubiti-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. cubiti)",
+   "deutsch": "Kapsel des Ellenbogengelenks",
+   "region": "Ellenbogen",
+   "seite": "links",
+   "kern": [
+    "**Umfang:** umschließt alle drei Teilgelenke gemeinsam",
+    "**Form:** Am Radius bildet sie den weiten Recessus sacciformis",
+    "**Bewegung:** In Streckung legt sich die Rückseite in Falten, in Beugung die Vorderseite; Fasern von M. triceps und M. brachialis spannen sie, damit nichts einklemmt"
+   ],
+   "mehr": [
+    "**Aufbau:** außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Ellenbogenkapsel",
+    "Recessus sacciformis",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-radiocarpalis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. radiocarpalis)",
+   "deutsch": "Kapsel des proximalen Handgelenks",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Form:** schlaff, durch viele einstrahlende Bänder verstärkt",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Handgelenkskapsel",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-radiocarpalis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. radiocarpalis)",
+   "deutsch": "Kapsel des proximalen Handgelenks",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Form:** schlaff, durch viele einstrahlende Bänder verstärkt",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Handgelenkskapsel",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsulae-metacarpophalangeales-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsulae articulares (Artt. metacarpophalangeales)",
+   "deutsch": "Kapseln der Fingergrundgelenke",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verstärkung:** seitlich durch je zwei Kollateralbänder, palmar durch das Lig. palmare, dorsal durch Fasern der Strecksehnen",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsulae-metacarpophalangeales-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsulae articulares (Artt. metacarpophalangeales)",
+   "deutsch": "Kapseln der Fingergrundgelenke",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verstärkung:** seitlich durch je zwei Kollateralbänder, palmar durch das Lig. palmare, dorsal durch Fasern der Strecksehnen",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsulae-interphalangeales-manus-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsulae articulares (Artt. interphalangeales manus)",
+   "deutsch": "Kapseln der Fingergelenke",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verstärkung:** durch Kollateralbänder und die palmare Platte",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsulae-interphalangeales-manus-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsulae articulares (Artt. interphalangeales manus)",
+   "deutsch": "Kapseln der Fingergelenke",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verstärkung:** durch Kollateralbänder und die palmare Platte",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-temporomandibularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. temporomandibularis)",
+   "deutsch": "Kapsel des Kiefergelenks",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Form:** sehr weit und reich an elastischen Fasern",
+    "**Verstärkung:** an den Seiten durch Bindegewebszüge, mechanisch wichtig ist nur das Lig. laterale",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenkskapsel",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "capsula-temporomandibularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Capsula articularis (Art. temporomandibularis)",
+   "deutsch": "Kapsel des Kiefergelenks",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Form:** sehr weit und reich an elastischen Fasern",
+    "**Verstärkung:** an den Seiten durch Bindegewebszüge, mechanisch wichtig ist nur das Lig. laterale",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenkskapsel",
+    "Gelenkkapsel"
+   ],
+   "im_skript": false,
+   "aussehen": "kapsel"
+  },
+  {
+   "id": "discus-interpubicus",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus interpubicus",
+   "deutsch": "Schambeinfuge",
+   "region": "Becken",
+   "kern": [
+    "**Aufbau:** Faserknorpel, der die beiden Schambeine verbindet; bei der Frau breiter als beim Mann",
+    "**Belastung:** Beim Stehen wird der Oberrand zusammengedrückt, der Unterrand auseinandergezogen; beim Gehen wirken Scherkräfte",
+    "**Klinik:** kann sich in der Schwangerschaft schmerzhaft lockern"
+   ],
+   "mehr": [
+    "**Gruppe:** Becken"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Symphyse",
+    "Symphysis pubica"
+   ],
+   "im_skript": false,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "lig-pubicum-superius",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. pubicum superius",
+   "deutsch": "",
+   "region": "Becken",
+   "kern": [
+    "**Verlauf:** verbindet oberhalb der Symphyse die oberen Schambeinäste",
+    "**Gruppe:** Becken"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Symphyse"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-pubicum-inferius",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. pubicum inferius",
+   "deutsch": "",
+   "region": "Becken",
+   "kern": [
+    "**Verlauf:** verbindet bogenförmig unterhalb der Symphyse die unteren Schambeinäste",
+    "**Gruppe:** Becken"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. arcuatum pubis",
+    "Symphyse"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "membrana-obturatoria-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Membrana obturatoria",
+   "deutsch": "",
+   "region": "Becken",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** verschließt das Foramen obturatum fast vollständig, die Fasern verlaufen überwiegend quer",
+    "**Öffnung:** Oben bleibt der Canalis obturatorius frei, durch ihn ziehen Gefäße und Nerv zum Oberschenkel",
+    "**Funktion:** Ursprung der Mm. obturatorii externus und internus"
+   ],
+   "mehr": [
+    "**Gruppe:** Becken"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Canalis obturatorius"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "membrana-obturatoria-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Membrana obturatoria",
+   "deutsch": "",
+   "region": "Becken",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** verschließt das Foramen obturatum fast vollständig, die Fasern verlaufen überwiegend quer",
+    "**Öffnung:** Oben bleibt der Canalis obturatorius frei, durch ihn ziehen Gefäße und Nerv zum Oberschenkel",
+    "**Funktion:** Ursprung der Mm. obturatorii externus und internus"
+   ],
+   "mehr": [
+    "**Gruppe:** Becken"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Canalis obturatorius"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-inguinale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. inguinale",
+   "deutsch": "Leistenband",
+   "region": "Becken",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Spina iliaca anterior superior zum Tuberculum pubicum",
+    "**Aufbau:** entsteht aus dem unteren Rand der Aponeurosen der Bauchmuskeln",
+    "**Lage:** Darunter liegen Lacuna vasorum und Lacuna musculorum; es bildet die vordere und untere Wand des Leistenkanals"
+   ],
+   "mehr": [
+    "**Ursprung von:** M. obliquus internus abdominis, M. transversus abdominis",
+    "**Ansatz von:** M. obliquus externus abdominis",
+    "**Gruppe:** Becken"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "obliquus-internus-abdominis-r",
+      "transversus-abdominis-r",
+      "obliquus-externus-abdominis-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Poupart-Band"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-inguinale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. inguinale",
+   "deutsch": "Leistenband",
+   "region": "Becken",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Spina iliaca anterior superior zum Tuberculum pubicum",
+    "**Aufbau:** entsteht aus dem unteren Rand der Aponeurosen der Bauchmuskeln",
+    "**Lage:** Darunter liegen Lacuna vasorum und Lacuna musculorum; es bildet die vordere und untere Wand des Leistenkanals"
+   ],
+   "mehr": [
+    "**Ursprung von:** M. obliquus internus abdominis, M. transversus abdominis",
+    "**Ansatz von:** M. obliquus externus abdominis",
+    "**Gruppe:** Becken"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "obliquus-internus-abdominis-l",
+      "transversus-abdominis-l",
+      "obliquus-externus-abdominis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Poupart-Band"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-transversum-acetabuli-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. transversum acetabuli",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** überspannt und verschließt die Incisura acetabuli",
+    "**Funktion:** vervollständigt das Labrum acetabuli zum Ring",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-transversum-acetabuli-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. transversum acetabuli",
+   "deutsch": "",
+   "region": "Hüfte",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** überspannt und verschließt die Incisura acetabuli",
+    "**Funktion:** vervollständigt das Labrum acetabuli zum Ring",
+    "**Gruppe:** Hüfte"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-meniscotibialia-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. meniscotibialia",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Vorder- und vom Hinterhorn der Menisken zur Tibia, vor und hinter der Eminentia intercondylaris",
+    "**Funktion:** befestigen die Menisken an der Tibia; das vordere Band des Innenmeniskus bremst die Verschiebung der Tibia nach vorne",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Meniskus"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-meniscotibialia-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. meniscotibialia",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Vorder- und vom Hinterhorn der Menisken zur Tibia, vor und hinter der Eminentia intercondylaris",
+    "**Funktion:** befestigen die Menisken an der Tibia; das vordere Band des Innenmeniskus bremst die Verschiebung der Tibia nach vorne",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Meniskus"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-popliteofibulare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. popliteofibulare",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Übergang zwischen Muskel und Sehne des M. popliteus zur Spitze des Fibulakopfs",
+    "**Funktion:** stabilisiert das Knie hinten außen",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "PFL"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-popliteofibulare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. popliteofibulare",
+   "deutsch": "",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Übergang zwischen Muskel und Sehne des M. popliteus zur Spitze des Fibulakopfs",
+    "**Funktion:** stabilisiert das Knie hinten außen",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "PFL"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-capitis-fibulae-anterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. capitis fibulae anterius",
+   "deutsch": "vorderes Wadenbeinkopfband",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Vorderseite des Fibulakopfs zur Tibia",
+    "**Funktion:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-capitis-fibulae-anterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. capitis fibulae anterius",
+   "deutsch": "vorderes Wadenbeinkopfband",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Vorderseite des Fibulakopfs zur Tibia",
+    "**Funktion:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-capitis-fibulae-posterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. capitis fibulae posterius",
+   "deutsch": "hinteres Wadenbeinkopfband",
+   "region": "Knie",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Hinterseite des Fibulakopfs zur Tibia",
+    "**Funktion:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-capitis-fibulae-posterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. capitis fibulae posterius",
+   "deutsch": "hinteres Wadenbeinkopfband",
+   "region": "Knie",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Hinterseite des Fibulakopfs zur Tibia",
+    "**Funktion:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
+    "**Gruppe:** Knie"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talocalcaneum-laterale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talocalcaneum laterale",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** unterhalb des Malleolus lateralis von der Außenfläche des Talus zur Außenfläche des Calcaneus, fast parallel zum Lig. calcaneofibulare",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talocalcaneum-laterale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talocalcaneum laterale",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** unterhalb des Malleolus lateralis von der Außenfläche des Talus zur Außenfläche des Calcaneus, fast parallel zum Lig. calcaneofibulare",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talocalcaneum-mediale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talocalcaneum mediale",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom medialen Höcker an der Rückseite des Talus zum hinteren Teil des Sustentaculum tali",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talocalcaneum-mediale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talocalcaneum mediale",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom medialen Höcker an der Rückseite des Talus zum hinteren Teil des Sustentaculum tali",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talonaviculare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talonaviculare",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** breit und dünn vom Collum tali zur Oberseite des Os naviculare",
+    "**Funktion:** verstärkt die Gelenkkapsel von oben",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talonaviculare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talonaviculare",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** breit und dünn vom Collum tali zur Oberseite des Os naviculare",
+    "**Funktion:** verstärkt die Gelenkkapsel von oben",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-calcaneocuboideum-plantare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. calcaneocuboideum plantare",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** plantar vom Tuber calcanei zum Os cuboideum; gilt oft als tiefer Teil des Lig. plantare longum",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. plantare breve"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-calcaneocuboideum-plantare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. calcaneocuboideum plantare",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** plantar vom Tuber calcanei zum Os cuboideum; gilt oft als tiefer Teil des Lig. plantare longum",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. plantare breve"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-tarsometatarsalia-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. tarsometatarsalia",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** kurze Züge zwischen den Fußwurzelknochen und den Basen der Mittelfußknochen, dorsal und plantar",
+    "**Funktion:** sichern die Lisfranc-Gelenklinie; die Gelenke sind Amphiarthrosen und kaum beweglich",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lisfranc"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-tarsometatarsalia-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. tarsometatarsalia",
+   "deutsch": "",
+   "region": "Fuß",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** kurze Züge zwischen den Fußwurzelknochen und den Basen der Mittelfußknochen, dorsal und plantar",
+    "**Funktion:** sichern die Lisfranc-Gelenklinie; die Gelenke sind Amphiarthrosen und kaum beweglich",
+    "**Gruppe:** Fuß"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lisfranc"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-extensorum-superius-pedis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum musculorum extensorum superius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** quer vom unteren Ende der Fibula zum unteren Ende der Tibia",
+    "**Funktion:** hält die Strecksehnen beim Strecken am Unterschenkel und lenkt ihren Zug zum Fuß um",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. transversum cruris",
+    "Halteband"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-extensorum-superius-pedis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum musculorum extensorum superius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** quer vom unteren Ende der Fibula zum unteren Ende der Tibia",
+    "**Funktion:** hält die Strecksehnen beim Strecken am Unterschenkel und lenkt ihren Zug zum Fuß um",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. transversum cruris",
+    "Halteband"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-extensorum-inferius-pedis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum musculorum extensorum inferius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Y-förmig vom Calcaneus nach medial: ein Schenkel zum Malleolus medialis, einer zum Rand der Plantaraponeurose",
+    "**Funktion:** hält die Strecksehnen beim Strecken am Fußrücken fest",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. cruciforme cruris",
+    "Halteband"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-extensorum-inferius-pedis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum musculorum extensorum inferius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Y-förmig vom Calcaneus nach medial: ein Schenkel zum Malleolus medialis, einer zum Rand der Plantaraponeurose",
+    "**Funktion:** hält die Strecksehnen beim Strecken am Fußrücken fest",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. cruciforme cruris",
+    "Halteband"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-flexorum-pedis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum musculorum flexorum pedis",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Malleolus medialis zur medialen Fläche des Calcaneus, bildet das Dach des Tarsaltunnels",
+    "**Funktion:** hält die Sehnen der tiefen Beuger in ihrer Lage",
+    "**Inhalt:** Darunter ziehen M. tibialis posterior, M. flexor digitorum longus, Arteria und Vena tibialis posterior, N. tibialis und M. flexor hallucis longus"
+   ],
+   "mehr": [
+    "**Klinik:** Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Tarsaltunnel",
+    "Lig. laciniatum",
+    "Halteband"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "retinaculum-flexorum-pedis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Retinaculum musculorum flexorum pedis",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Malleolus medialis zur medialen Fläche des Calcaneus, bildet das Dach des Tarsaltunnels",
+    "**Funktion:** hält die Sehnen der tiefen Beuger in ihrer Lage",
+    "**Inhalt:** Darunter ziehen M. tibialis posterior, M. flexor digitorum longus, Arteria und Vena tibialis posterior, N. tibialis und M. flexor hallucis longus"
+   ],
+   "mehr": [
+    "**Klinik:** Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Tarsaltunnel",
+    "Lig. laciniatum",
+    "Halteband"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-transversum-scapulae-superius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. transversum scapulae superius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** überspannt die Incisura scapulae",
+    "**Lage:** Der N. suprascapularis zieht darunter, die Arteria suprascapularis darüber",
+    "**Klinik:** Verknöchert es, kann es den N. suprascapularis einengen"
+   ],
+   "mehr": [
+    "**Gruppe:** Schulter"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-transversum-scapulae-superius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. transversum scapulae superius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** überspannt die Incisura scapulae",
+    "**Lage:** Der N. suprascapularis zieht darunter, die Arteria suprascapularis darüber",
+    "**Klinik:** Verknöchert es, kann es den N. suprascapularis einengen"
+   ],
+   "mehr": [
+    "**Gruppe:** Schulter"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-transversum-scapulae-inferius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. transversum scapulae inferius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Seitenrand der Spina scapulae zum hinteren Rand der Cavitas glenoidalis, nicht bei jedem Menschen vorhanden",
+    "**Lage:** Darunter ziehen N. und Arteria suprascapularis in die Fossa infraspinata",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-transversum-scapulae-inferius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. transversum scapulae inferius",
+   "deutsch": "",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Seitenrand der Spina scapulae zum hinteren Rand der Cavitas glenoidalis, nicht bei jedem Menschen vorhanden",
+    "**Lage:** Darunter ziehen N. und Arteria suprascapularis in die Fossa infraspinata",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-interclaviculare",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. interclaviculare",
+   "deutsch": "",
+   "region": "Schulter",
+   "kern": [
+    "**Verlauf:** bogenförmig zwischen den inneren Enden beider Schlüsselbeine, setzt auch am Manubrium sterni an",
+    "**Funktion:** stabilisiert beide Sternoklavikulargelenke",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-quadratum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. quadratum",
+   "deutsch": "",
+   "region": "Ellenbogen",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom unteren Rand der Incisura radialis ulnae zum Collum radii",
+    "**Funktion:** fixiert den Radius an der Ulna und verhindert eine übertriebene Supination",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-quadratum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. quadratum",
+   "deutsch": "",
+   "region": "Ellenbogen",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom unteren Rand der Incisura radialis ulnae zum Collum radii",
+    "**Funktion:** fixiert den Radius an der Ulna und verhindert eine übertriebene Supination",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "membrana-interossea-antebrachii-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Membrana interossea antebrachii",
+   "deutsch": "",
+   "region": "Ellenbogen",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Kante des Radius schräg nach innen unten zur Kante der Ulna",
+    "**Funktion:** verbindet und stabilisiert beide Unterarmknochen und dient Unterarmmuskeln als Ursprung",
+    "**Öffnung:** Unten treten Gefäße und Nervus interosseus anterior durch eine Lücke"
+   ],
+   "mehr": [
+    "**Ursprung von:** M. flexor digitorum profundus, M. flexor pollicis longus, M. abductor pollicis longus, M. extensor pollicis brevis, M. extensor pollicis longus, M. extensor indicis",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "flexor-digitorum-profundus-r",
+      "flexor-pollicis-longus-r",
+      "abductor-pollicis-longus-r",
+      "extensor-pollicis-brevis-r",
+      "extensor-pollicis-longus-r",
+      "extensor-indicis-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Chorda obliqua"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "membrana-interossea-antebrachii-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Membrana interossea antebrachii",
+   "deutsch": "",
+   "region": "Ellenbogen",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Kante des Radius schräg nach innen unten zur Kante der Ulna",
+    "**Funktion:** verbindet und stabilisiert beide Unterarmknochen und dient Unterarmmuskeln als Ursprung",
+    "**Öffnung:** Unten treten Gefäße und Nervus interosseus anterior durch eine Lücke"
+   ],
+   "mehr": [
+    "**Ursprung von:** M. flexor digitorum profundus, M. flexor pollicis longus, M. abductor pollicis longus, M. extensor pollicis brevis, M. extensor pollicis longus, M. extensor indicis",
+    "**Gruppe:** Ellenbogen"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "flexor-digitorum-profundus-l",
+      "flexor-pollicis-longus-l",
+      "abductor-pollicis-longus-l",
+      "extensor-pollicis-brevis-l",
+      "extensor-pollicis-longus-l",
+      "extensor-indicis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Chorda obliqua"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-intertransversaria-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. intertransversaria",
+   "deutsch": "",
+   "region": "Wirbelsäule",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** zwischen den Querfortsätzen benachbarter Wirbel",
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Bänder einer Seite als eine Struktur.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-intertransversaria-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. intertransversaria",
+   "deutsch": "",
+   "region": "Wirbelsäule",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** zwischen den Querfortsätzen benachbarter Wirbel",
+    "**Gruppe:** Wirbelsäule"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Bänder einer Seite als eine Struktur.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-radiocarpale-dorsale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. radiocarpale dorsale",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** dorsal vom Radius schräg nach innen unten zu Os scaphoideum, Os lunatum und Os triquetrum",
+    "**Vergleich:** schwächer als das Lig. radiocarpale palmare",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-radiocarpale-dorsale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. radiocarpale dorsale",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** dorsal vom Radius schräg nach innen unten zu Os scaphoideum, Os lunatum und Os triquetrum",
+    "**Vergleich:** schwächer als das Lig. radiocarpale palmare",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-ulnocarpale-palmare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. ulnocarpale palmare",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** in drei Zügen von Ulna und Discus zu Os lunatum, Os capitatum und Os triquetrum",
+    "**Funktion:** verstärkt die ulnare Seite des Handgelenks",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. ulnotriquetrum",
+    "Lig. ulnocapitatum"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-ulnocarpale-palmare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. ulnocarpale palmare",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** in drei Zügen von Ulna und Discus zu Os lunatum, Os capitatum und Os triquetrum",
+    "**Funktion:** verstärkt die ulnare Seite des Handgelenks",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. ulnotriquetrum",
+    "Lig. ulnocapitatum"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-carpi-radiatum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. carpi radiatum",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** palmar strahlenförmig vom Os capitatum zu fast allen Handwurzelknochen",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-carpi-radiatum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. carpi radiatum",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** palmar strahlenförmig vom Os capitatum zu fast allen Handwurzelknochen",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-pisohamatum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. pisohamatum",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Os pisiforme zum Hamulus ossis hamati",
+    "**Lage:** begrenzt die Guyon-Loge",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Guyon-Loge"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-pisohamatum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. pisohamatum",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Os pisiforme zum Hamulus ossis hamati",
+    "**Lage:** begrenzt die Guyon-Loge",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Guyon-Loge"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-pisometacarpale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. pisometacarpale",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Os pisiforme zur Basis des Os metacarpale V",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-pisometacarpale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. pisometacarpale",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Os pisiforme zur Basis des Os metacarpale V",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-scapholunatum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. scapholunatum",
+   "deutsch": "SL-Band",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** zwischen Os scaphoideum und Os lunatum",
+    "**Klinik:** Ein Riss führt zur skapholunären Dissoziation, der häufigsten Instabilität der Handwurzel",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "skapholunäres Band"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-scapholunatum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. scapholunatum",
+   "deutsch": "SL-Band",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** zwischen Os scaphoideum und Os lunatum",
+    "**Klinik:** Ein Riss führt zur skapholunären Dissoziation, der häufigsten Instabilität der Handwurzel",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "skapholunäres Band"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-lunotriquetrum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. lunotriquetrum",
+   "deutsch": "LT-Band",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** zwischen Os lunatum und Os triquetrum",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-lunotriquetrum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. lunotriquetrum",
+   "deutsch": "LT-Band",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** zwischen Os lunatum und Os triquetrum",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-radioulnare-palmare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. radioulnare palmare",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** palmar vom Radius zur Ulna, Teil des TFCC",
+    "**Funktion:** spannt sich in Supination und stabilisiert sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "TFCC"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-radioulnare-palmare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. radioulnare palmare",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** palmar vom Radius zur Ulna, Teil des TFCC",
+    "**Funktion:** spannt sich in Supination und stabilisiert sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "TFCC"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-radioulnare-dorsale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. radioulnare dorsale",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** dorsal vom Radius zur Ulna, Teil des TFCC",
+    "**Funktion:** spannt sich in Pronation und stabilisiert sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "TFCC"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-radioulnare-dorsale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. radioulnare dorsale",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** dorsal vom Radius zur Ulna, Teil des TFCC",
+    "**Funktion:** spannt sich in Pronation und stabilisiert sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "TFCC"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-collateralia-manus-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. collateralia (Finger)",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** je Gelenk zwei; am Grundgelenk von dorsal am Metacarpalkopf nach palmar zur Grundphalanx",
+    "**Funktion:** spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk kaum spreizen",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Seitenbänder der Finger"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-collateralia-manus-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. collateralia (Finger)",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** je Gelenk zwei; am Grundgelenk von dorsal am Metacarpalkopf nach palmar zur Grundphalanx",
+    "**Funktion:** spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk kaum spreizen",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Seitenbänder der Finger"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-palmaria-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. palmaria",
+   "deutsch": "palmare Platte",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** auf der Palmarseite in die Kapsel der Fingergelenke eingewebt, mit den Seitenbändern verwachsen",
+    "**Funktion:** verhindern die Überstreckung der Finger",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die palmaren Bänder der Fingergelenke, ohne die der Grundgelenke.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "ligg-palmaria-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Ligg. palmaria",
+   "deutsch": "palmare Platte",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** auf der Palmarseite in die Kapsel der Fingergelenke eingewebt, mit den Seitenbändern verwachsen",
+    "**Funktion:** verhindern die Überstreckung der Finger",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die palmaren Bänder der Fingergelenke, ohne die der Grundgelenke.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-metacarpale-transversum-profundum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. metacarpale transversum profundum",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** verbindet palmar die Köpfe der Mittelhandknochen II bis V",
+    "**Funktion:** verspannt die Mittelhand und erschwert das Spreizen der Finger",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-metacarpale-transversum-profundum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. metacarpale transversum profundum",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** verbindet palmar die Köpfe der Mittelhandknochen II bis V",
+    "**Funktion:** verspannt die Mittelhand und erschwert das Spreizen der Finger",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-metacarpale-transversum-superficiale-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. metacarpale transversum superficiale",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** quer auf Höhe der Basen der Grundphalangen II bis V",
+    "**Funktion:** verhindert ein zu starkes Abspreizen der Finger",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. natatorium"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-metacarpale-transversum-superficiale-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. metacarpale transversum superficiale",
+   "deutsch": "",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** quer auf Höhe der Basen der Grundphalangen II bis V",
+    "**Funktion:** verhindert ein zu starkes Abspreizen der Finger",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Lig. natatorium"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "aponeurosis-palmaris-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Aponeurosis palmaris",
+   "deutsch": "Palmaraponeurose",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** fächerförmig in der Hohlhand; an der Spitze strahlt die Sehne des M. palmaris longus ein, zu den Fingern ziehen vier Züge",
+    "**Funktion:** spannt die Haut der Hohlhand beim Greifen und schützt Gefäße und Nerven darunter",
+    "**Klinik:** Dupuytren-Kontraktur"
+   ],
+   "mehr": [
+    "**Ansatz von:** M. palmaris longus",
+    "**Gruppe:** Hand"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "palmaris-longus-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Dupuytren"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "aponeurosis-palmaris-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Aponeurosis palmaris",
+   "deutsch": "Palmaraponeurose",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** fächerförmig in der Hohlhand; an der Spitze strahlt die Sehne des M. palmaris longus ein, zu den Fingern ziehen vier Züge",
+    "**Funktion:** spannt die Haut der Hohlhand beim Greifen und schützt Gefäße und Nerven darunter",
+    "**Klinik:** Dupuytren-Kontraktur"
+   ],
+   "mehr": [
+    "**Ansatz von:** M. palmaris longus",
+    "**Gruppe:** Hand"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "palmaris-longus-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Dupuytren"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "discus-temporomandibularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus articularis (Art. temporomandibularis)",
+   "deutsch": "Gelenkscheibe des Kiefergelenks",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** teilt das Kiefergelenk in eine obere und eine untere Kammer",
+    "**Funktion:** begleitet den Unterkieferkopf bei seinen Verschiebungen; oben wird vor allem geglitten, unten gedreht",
+    "**Verbindung:** Fasern des M. pterygoideus lateralis strahlen ein"
+   ],
+   "mehr": [
+    "**Gruppe:** Kopf"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenk",
+    "Discus"
+   ],
+   "im_skript": false,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "discus-temporomandibularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Discus articularis (Art. temporomandibularis)",
+   "deutsch": "Gelenkscheibe des Kiefergelenks",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Lage:** teilt das Kiefergelenk in eine obere und eine untere Kammer",
+    "**Funktion:** begleitet den Unterkieferkopf bei seinen Verschiebungen; oben wird vor allem geglitten, unten gedreht",
+    "**Verbindung:** Fasern des M. pterygoideus lateralis strahlen ein"
+   ],
+   "mehr": [
+    "**Gruppe:** Kopf"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenk",
+    "Discus"
+   ],
+   "im_skript": false,
+   "aussehen": "faserknorpel"
+  },
+  {
+   "id": "lig-laterale-temporomandibularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. laterale (Art. temporomandibularis)",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Arcus zygomaticus zum Processus condylaris",
+    "**Funktion:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-laterale-temporomandibularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. laterale (Art. temporomandibularis)",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Arcus zygomaticus zum Processus condylaris",
+    "**Funktion:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sphenomandibulare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sphenomandibulare",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Os sphenoidale zur Lingula mandibulae an der Innenseite des Unterkiefers",
+    "**Funktion:** stabilisiert das Kiefergelenk",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-sphenomandibulare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. sphenomandibulare",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Os sphenoidale zur Lingula mandibulae an der Innenseite des Unterkiefers",
+    "**Funktion:** stabilisiert das Kiefergelenk",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-stylomandibulare-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. stylomandibulare",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Processus styloideus zum hinteren Rand des Angulus mandibulae",
+    "**Funktion:** gehört zu den Sicherungsbändern des Kiefergelenks",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-stylomandibulare-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. stylomandibulare",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Processus styloideus zum hinteren Rand des Angulus mandibulae",
+    "**Funktion:** gehört zu den Sicherungsbändern des Kiefergelenks",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Kiefergelenk"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-stylohyoideum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. stylohyoideum",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vom Processus styloideus zum kleinen Horn des Zungenbeins",
+    "**Klinik:** kann im Alter verkalken und Schluckbeschwerden machen (Eagle-Syndrom)",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Eagle-Syndrom"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-stylohyoideum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. stylohyoideum",
+   "deutsch": "",
+   "region": "Kopf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vom Processus styloideus zum kleinen Horn des Zungenbeins",
+    "**Klinik:** kann im Alter verkalken und Schluckbeschwerden machen (Eagle-Syndrom)",
+    "**Gruppe:** Kopf"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Eagle-Syndrom"
+   ],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "vagina-intertubercularis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vagina tendinis intertubercularis",
+   "deutsch": "Sehnenscheide der langen Bizepssehne",
+   "region": "Schulter",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** umgibt die Sehne des Caput longum des M. biceps brachii im Sulcus intertubercularis",
+    "**Verbindung:** setzt die Kapsel des Schultergelenks fort",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vagina-intertubercularis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vagina tendinis intertubercularis",
+   "deutsch": "Sehnenscheide der langen Bizepssehne",
+   "region": "Schulter",
+   "seite": "links",
+   "kern": [
+    "**Lage:** umgibt die Sehne des Caput longum des M. biceps brachii im Sulcus intertubercularis",
+    "**Verbindung:** setzt die Kapsel des Schultergelenks fort",
+    "**Gruppe:** Schulter"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vagina-communis-flexorum-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vagina communis tendinum musculorum flexorum",
+   "deutsch": "gemeinsame Sehnenscheide der Fingerbeuger",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Inhalt:** die Sehnen der Mm. flexores digitorum superficialis und profundus im Karpaltunnel (ulnarer Sack)",
+    "**Funktion:** mindert die Reibung der Sehnen und schützt sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Karpaltunnel",
+    "ulnarer Sack"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vagina-communis-flexorum-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vagina communis tendinum musculorum flexorum",
+   "deutsch": "gemeinsame Sehnenscheide der Fingerbeuger",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Inhalt:** die Sehnen der Mm. flexores digitorum superficialis und profundus im Karpaltunnel (ulnarer Sack)",
+    "**Funktion:** mindert die Reibung der Sehnen und schützt sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Karpaltunnel",
+    "ulnarer Sack"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vagina-flexoris-pollicis-longi-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vagina tendinis musculi flexoris pollicis longi",
+   "deutsch": "Sehnenscheide des langen Daumenbeugers",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Inhalt:** die Sehne des M. flexor pollicis longus bis kurz vor ihren Ansatz am Daumenendglied (radialer Sack)",
+    "**Funktion:** mindert die Reibung der Sehnen und schützt sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Karpaltunnel",
+    "radialer Sack"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vagina-flexoris-pollicis-longi-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vagina tendinis musculi flexoris pollicis longi",
+   "deutsch": "Sehnenscheide des langen Daumenbeugers",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Inhalt:** die Sehne des M. flexor pollicis longus bis kurz vor ihren Ansatz am Daumenendglied (radialer Sack)",
+    "**Funktion:** mindert die Reibung der Sehnen und schützt sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Karpaltunnel",
+    "radialer Sack"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vaginae-digitorum-manus-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vaginae synoviales digitorum manus",
+   "deutsch": "Sehnenscheiden der Finger",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** umhüllen die Beugesehnen der Finger",
+    "**Funktion:** mindert die Reibung der Sehnen und schützt sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vaginae-digitorum-manus-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vaginae synoviales digitorum manus",
+   "deutsch": "Sehnenscheiden der Finger",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Lage:** umhüllen die Beugesehnen der Finger",
+    "**Funktion:** mindert die Reibung der Sehnen und schützt sie",
+    "**Gruppe:** Hand"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vaginae-extensorum-manus-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vaginae tendinum musculorum extensorum",
+   "deutsch": "Sehnenscheiden der Strecksehnen am Handgelenk",
+   "region": "Hand",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** in den sechs Strecksehnenfächern unter dem Retinaculum extensorum",
+    "**Reihenfolge:** von radial nach ulnar: 1. Mm. abductor pollicis longus und extensor pollicis brevis, 2. Mm. extensores carpi radiales, 3. M. extensor pollicis longus, 4. Mm. extensor digitorum und extensor indicis, 5. M. extensor digiti minimi, 6. M. extensor carpi ulnaris",
+    "**Klinik:** Tendovaginitis stenosans de Quervain im ersten Fach"
+   ],
+   "mehr": [
+    "**Gruppe:** Hand"
+   ],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: alle sechs Sehnenfächer als eine Struktur.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Strecksehnenfächer",
+    "de Quervain"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vaginae-extensorum-manus-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vaginae tendinum musculorum extensorum",
+   "deutsch": "Sehnenscheiden der Strecksehnen am Handgelenk",
+   "region": "Hand",
+   "seite": "links",
+   "kern": [
+    "**Lage:** in den sechs Strecksehnenfächern unter dem Retinaculum extensorum",
+    "**Reihenfolge:** von radial nach ulnar: 1. Mm. abductor pollicis longus und extensor pollicis brevis, 2. Mm. extensores carpi radiales, 3. M. extensor pollicis longus, 4. Mm. extensor digitorum und extensor indicis, 5. M. extensor digiti minimi, 6. M. extensor carpi ulnaris",
+    "**Klinik:** Tendovaginitis stenosans de Quervain im ersten Fach"
+   ],
+   "mehr": [
+    "**Gruppe:** Hand"
+   ],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: alle sechs Sehnenfächer als eine Struktur.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Strecksehnenfächer",
+    "de Quervain"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vaginae-extensorum-pedis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vaginae tendinum musculorum extensorum pedis",
+   "deutsch": "Sehnenscheiden der Strecksehnen am Fuß",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** vorne am oberen Sprunggelenk unter den Retinacula der Strecker",
+    "**Inhalt:** die Sehnen von M. tibialis anterior, M. extensor hallucis longus und M. extensor digitorum longus",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vaginae-extensorum-pedis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vaginae tendinum musculorum extensorum pedis",
+   "deutsch": "Sehnenscheiden der Strecksehnen am Fuß",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Lage:** vorne am oberen Sprunggelenk unter den Retinacula der Strecker",
+    "**Inhalt:** die Sehnen von M. tibialis anterior, M. extensor hallucis longus und M. extensor digitorum longus",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vaginae-flexorum-pedis-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vaginae tendinum musculorum flexorum pedis",
+   "deutsch": "Sehnenscheiden im Tarsaltunnel",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** hinter dem Malleolus medialis unter dem Retinaculum musculorum flexorum pedis",
+    "**Reihenfolge:** von vorne nach hinten: M. tibialis posterior, M. flexor digitorum longus, M. flexor hallucis longus",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Tarsaltunnel"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vaginae-flexorum-pedis-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vaginae tendinum musculorum flexorum pedis",
+   "deutsch": "Sehnenscheiden im Tarsaltunnel",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Lage:** hinter dem Malleolus medialis unter dem Retinaculum musculorum flexorum pedis",
+    "**Reihenfolge:** von vorne nach hinten: M. tibialis posterior, M. flexor digitorum longus, M. flexor hallucis longus",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Tarsaltunnel"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vagina-communis-fibularium-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vagina communis tendinum musculorum fibularium",
+   "deutsch": "gemeinsame Sehnenscheide der Fibularissehnen",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** um den Malleolus lateralis, gehalten von den Retinacula musculorum fibularium",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Peroneussehnen"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
+  },
+  {
+   "id": "vagina-communis-fibularium-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Vagina communis tendinum musculorum fibularium",
+   "deutsch": "gemeinsame Sehnenscheide der Fibularissehnen",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Lage:** um den Malleolus lateralis, gehalten von den Retinacula musculorum fibularium",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Peroneussehnen"
+   ],
+   "im_skript": false,
+   "aussehen": "sehnenscheide"
   },
   {
    "id": "knorpel-os-coxae-femur-r",
