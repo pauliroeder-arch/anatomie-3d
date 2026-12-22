@@ -1,5 +1,6 @@
 """Baut app/data/strukturen.json aus content/knochen.toml, content/muskeln.toml, content/baender.toml,
 content/knorpel.toml, content/nerven.toml und content/organe.toml und prüft alles gegen die Zusammenfassung.
+Die Begriffe aus content/suchbegriffe.toml kommen nur für die Suche dazu, sie stehen auf keiner Karte.
 
     .venv/bin/python -I pipeline/build_inhalte.py --anker build/anker.json --aus app/data/strukturen.json [--alle]
 
@@ -37,6 +38,7 @@ from pipeline.knorpel import Knorpelpaar, knorpel_strukturen, lade_knorpel, prue
 from pipeline.muskeln import lade_muskeln, muskel_strukturen, pruefe_muskeln  # noqa: E402
 from pipeline.nerven import lade_nerven, nerv_strukturen, pruefe_nerven  # noqa: E402
 from pipeline.organe import lade_organ_quellen, lade_organe, organ_strukturen, pruefe_organe  # noqa: E402
+from pipeline.suchbegriffe import ergaenze_suchbegriffe, lade_suchbegriffe  # noqa: E402
 from pipeline.zusammenfassung import Zusammenfassung  # noqa: E402
 from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
@@ -136,6 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--knorpel", default=str(WURZEL / "content" / "knorpel.toml"))
     parser.add_argument("--nerven", default=str(WURZEL / "content" / "nerven.toml"))
     parser.add_argument("--organe", default=str(WURZEL / "content" / "organe.toml"))
+    parser.add_argument("--suchbegriffe", default=str(WURZEL / "content" / "suchbegriffe.toml"))
     parser.add_argument("--zusammenfassung", default=str(WURZEL / "content" / "zusammenfassung.md"))
     args = parser.parse_args(argv)
 
@@ -147,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
         nerven = lade_nerven(args.nerven)
         organe = lade_organe(args.organe)
         organ_quellen = lade_organ_quellen(args.organe)
+        suchbegriffe = lade_suchbegriffe(args.suchbegriffe)
         roh = json.loads(Path(args.anker).read_text(encoding="utf-8"))
         anker = {kennung: eintrag["anker"] for kennung, eintrag in roh.items()}
     except (OSError, ValueError, KeyError, TypeError) as fehler:
@@ -202,6 +206,11 @@ def main(argv: list[str] | None = None) -> int:
     for eintrag in daten["strukturen"]:  # Quiz: erwartete Muskeln je Knochenpunkt
         if eintrag["typ"] == "punkt" and eintrag["id"] in abfrage:
             eintrag["abfrage"] = abfrage[eintrag["id"]]
+    if fehler := ergaenze_suchbegriffe(daten["strukturen"], suchbegriffe):
+        for zeile in fehler:
+            print(zeile, file=sys.stderr)
+        print(f"Abbruch: {len(fehler)} Verstöße in den Suchbegriffen, nichts geschrieben.", file=sys.stderr)
+        return 1
     aus = Path(args.aus)
     aus.parent.mkdir(parents=True, exist_ok=True)
     aus.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

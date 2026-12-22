@@ -1,0 +1,632 @@
+# Gebräuchliche Bezeichnungen für die Suche: deutsche Namen, Synonyme, Abkürzungen und Begriffe, die zu einer Struktur
+# führen, ohne ihr Name zu sein („Karpaltunnel“ → N. medianus). Sie gelten NUR für die Suche: Sie stehen auf keiner Karte,
+# und das Quiz wertet sie nicht (dafür gibt es `aliase` und `suchbegriffe` in den anderen Dateien).
+# pipeline/suchbegriffe.py hängt sie als `stichworte` an die Strukturen in app/data/strukturen.json, auch an den linken Zwilling.
+# Begriffe, die schon in knochen.toml, baender.toml, nerven.toml oder organe.toml stehen, bleiben dort.
+#
+# ids        Strukturen der rechten Seite (oder ohne Seite), die der Begriff meint. Mehrere: die Suche zeigt alle.
+# texte      die Begriffe, wie man sie tippt. k/c, z/c, Umlaute und Bindestriche gleicht die Suche selbst aus.
+# quelle     wo die Begriffe stehen: „DC <Seite>“ = flexikon.doccheck.com, „WP <Seite>“ = de.wikipedia.org,
+#            „ZF“ = content/zusammenfassung.md.
+
+# ================================================================ Muskeln: Bein
+
+[[begriff]]
+ids = ["rectus-femoris-r", "vastus-medialis-r", "vastus-lateralis-r", "vastus-intermedius-r"]
+texte = ["Quadriceps femoris", "vierköpfiger Oberschenkelmuskel", "vierköpfiger Schenkelstrecker"]
+quelle = "DC Musculus quadriceps femoris"
+
+[[begriff]]
+ids = ["rectus-femoris-r", "vastus-medialis-r", "vastus-lateralis-r", "vastus-intermedius-r"]
+texte = ["Kniestrecker", "Unterschenkelstrecker"]
+quelle = "ZF, WP Musculus quadriceps femoris"
+
+[[begriff]]
+ids = ["biceps-femoris-caput-longum-r", "biceps-femoris-caput-breve-r", "semitendinosus-r", "semimembranosus-r"]
+texte = ["Ischiokrurale Muskulatur", "Hamstrings", "Oberschenkelflexoren"]
+quelle = "DC Ischiokrurale Muskulatur"
+
+[[begriff]]
+ids = ["biceps-femoris-caput-longum-r", "biceps-femoris-caput-breve-r"]
+texte = ["Schenkelbeuger", "Beinbeuger"]
+quelle = "WP Musculus biceps femoris"
+
+[[begriff]]
+ids = ["biceps-femoris-caput-longum-r", "biceps-femoris-caput-breve-r"]
+texte = ["Bizeps"]
+quelle = "WP Musculus biceps femoris (der Bizeps des Oberschenkels; ohne Zusatz meint „Bizeps“ meist den des Oberarms)"
+
+[[begriff]]
+ids = ["gastrocnemius-r"]
+texte = ["Zwillingswadenmuskel", "zweiköpfiger Wadenmuskel"]
+quelle = "DC Musculus gastrocnemius"
+
+[[begriff]]
+ids = ["soleus-r"]
+texte = ["Schollenmuskel"]
+quelle = "DC Musculus soleus"
+
+[[begriff]]
+ids = ["gastrocnemius-r", "soleus-r"]
+texte = ["Triceps surae", "Wadenmuskel", "dreiköpfiger Wadenmuskel"]
+quelle = "DC Musculus triceps surae, WP Musculus triceps surae"
+
+[[begriff]]
+ids = ["gluteus-maximus-r"]
+texte = ["großer Gesäßmuskel"]
+quelle = "DC Musculus gluteus maximus"
+
+[[begriff]]
+ids = ["gluteus-medius-r"]
+texte = ["mittlerer Gesäßmuskel"]
+quelle = "WP Musculus gluteus medius"
+
+[[begriff]]
+ids = ["gluteus-minimus-r"]
+texte = ["kleiner Gesäßmuskel"]
+quelle = "DC Musculus gluteus minimus"
+
+[[begriff]]
+ids = ["psoas-major-r"]
+texte = ["großer Lendenmuskel"]
+quelle = "DC Musculus psoas major"
+
+[[begriff]]
+ids = ["iliacus-r"]
+texte = ["Darmbeinmuskel"]
+quelle = "WP Musculus iliacus"
+
+[[begriff]]
+ids = ["psoas-major-r", "iliacus-r"]
+texte = ["Hüftbeuger"]
+quelle = "ZF (Iliacus: stärkster Hüftbeuger), DC Musculus psoas major"
+
+[[begriff]]
+ids = ["sartorius-r"]
+texte = ["Schneidermuskel"]
+quelle = "DC Musculus sartorius"
+
+[[begriff]]
+ids = ["tensor-fasciae-latae-r"]
+texte = ["Oberschenkelbindenspanner", "Schenkelbindenspanner"]
+quelle = "DC Musculus tensor fasciae latae"
+
+[[begriff]]
+ids = ["tractus-iliotibialis-r"]
+texte = ["iliotibiales Band"]
+quelle = "WP Läuferknie"
+
+[[begriff]]
+ids = ["piriformis-r"]
+texte = ["birnenförmiger Muskel"]
+quelle = "WP Musculus piriformis"
+
+[[begriff]]
+ids = ["obturatorius-internus-r"]
+texte = ["innerer Hüftlochmuskel"]
+quelle = "DC Musculus obturatorius internus"
+
+[[begriff]]
+ids = ["gracilis-r"]
+texte = ["Schlankmuskel", "schlanker Muskel"]
+quelle = "DC Musculus gracilis, WP Musculus gracilis"
+
+[[begriff]]
+ids = ["pectineus-r"]
+texte = ["Kammmuskel"]
+quelle = "DC Musculus pectineus"
+
+[[begriff]]
+ids = ["popliteus-r"]
+texte = ["Kniekehlenmuskel"]
+quelle = "DC Musculus popliteus"
+
+[[begriff]]
+ids = ["plantaris-r"]
+texte = ["Fußsohlenmuskel"]
+quelle = "DC Musculus plantaris"
+
+[[begriff]]
+ids = ["tibialis-anterior-r"]
+texte = ["vorderer Schienbeinmuskel"]
+quelle = "DC Musculus tibialis anterior"
+
+[[begriff]]
+ids = ["tibialis-posterior-r"]
+texte = ["hinterer Schienbeinmuskel"]
+quelle = "DC Musculus tibialis posterior"
+
+[[begriff]]
+ids = ["fibularis-longus-r"]
+texte = ["langer Wadenbeinmuskel", "Peroneus longus", "Musculus peronaeus longus"]
+quelle = "DC Musculus fibularis longus"
+
+[[begriff]]
+ids = ["fibularis-brevis-r"]
+texte = ["kurzer Wadenbeinmuskel", "Peroneus brevis", "Musculus peronaeus brevis"]
+quelle = "DC Musculus fibularis brevis"
+
+[[begriff]]
+ids = ["fibularis-tertius-r"]
+texte = ["dritter Wadenbeinmuskel", "Peroneus tertius", "Musculus peronaeus tertius"]
+quelle = "DC Musculus fibularis tertius"
+
+[[begriff]]
+ids = ["fibularis-longus-r", "fibularis-brevis-r", "fibularis-tertius-r", "n-fibularis-communis-r", "n-fibularis-superficialis-r", "n-fibularis-profundus-r"]
+texte = ["Peroneus"]
+quelle = "DC Musculus fibularis longus, DC Nervus fibularis communis"
+
+[[begriff]]
+ids = ["extensor-hallucis-longus-r"]
+texte = ["langer Großzehenstrecker"]
+quelle = "DC Musculus extensor hallucis longus"
+
+[[begriff]]
+ids = ["extensor-digitorum-longus-r"]
+texte = ["langer Zehenstrecker"]
+quelle = "DC Musculus extensor digitorum longus"
+
+[[begriff]]
+ids = ["flexor-hallucis-longus-r"]
+texte = ["langer Großzehenbeuger"]
+quelle = "DC Musculus flexor hallucis longus"
+
+[[begriff]]
+ids = ["flexor-digitorum-brevis-r"]
+texte = ["kurzer Zehenbeuger"]
+quelle = "DC Musculus flexor digitorum brevis"
+
+[[begriff]]
+ids = ["extensor-digitorum-brevis-r"]
+texte = ["kurzer Zehenstrecker"]
+quelle = "DC Musculus extensor digitorum brevis"
+
+[[begriff]]
+ids = ["extensor-hallucis-brevis-r"]
+texte = ["kurzer Großzehenstrecker"]
+quelle = "DC Musculus extensor hallucis brevis"
+
+# ================================================================ Muskeln: Arm, Rumpf, Kopf
+
+[[begriff]]
+ids = ["supraspinatus-r", "infraspinatus-r", "teres-minor-r", "subscapularis-r"]
+texte = ["Rotatorenmanschette"]
+quelle = "ZF, DC Rotatorenmanschette"
+
+[[begriff]]
+ids = ["biceps-brachii-caput-longum-r", "biceps-brachii-caput-breve-r"]
+texte = ["Bizeps", "Armbeuger", "zweiköpfiger Oberarmmuskel"]
+quelle = "ZF, DC Musculus biceps brachii"
+
+[[begriff]]
+ids = ["triceps-brachii-caput-longum-r", "triceps-brachii-caput-laterale-r", "triceps-brachii-caput-mediale-r"]
+texte = ["Trizeps", "Armstrecker", "dreiköpfiger Oberarmmuskel"]
+quelle = "ZF, DC Musculus triceps brachii"
+
+[[begriff]]
+ids = ["deltoideus-clavicularis-r", "deltoideus-acromialis-r", "deltoideus-spinalis-r"]
+texte = ["Deltamuskel"]
+quelle = "ZF, DC Musculus deltoideus"
+
+[[begriff]]
+ids = ["trapezius-descendens-r", "trapezius-transversa-r", "trapezius-ascendens-r"]
+texte = ["Trapezmuskel", "Kapuzenmuskel"]
+quelle = "ZF, DC Musculus trapezius"
+
+[[begriff]]
+ids = ["iliocostalis-lumborum-r", "iliocostalis-thoracis-r", "iliocostalis-cervicis-r", "longissimus-thoracis-r", "longissimus-cervicis-r", "longissimus-capitis-r", "spinalis-thoracis-r", "spinalis-cervicis-r"]
+texte = ["Erector spinae", "Rückenstrecker", "Wirbelsäulenaufrichter"]
+quelle = "ZF, DC Musculus erector spinae, WP Musculus erector spinae"
+
+[[begriff]]
+ids = ["sternocleidomastoideus-r"]
+texte = ["Kopfwendermuskel"]
+quelle = "WP Musculus sternocleidomastoideus"
+
+[[begriff]]
+ids = ["masseter-r"]
+texte = ["Kaumuskel"]
+quelle = "DC Musculus masseter"
+
+# ================================================================ Knochen und Knochenpunkte
+
+[[begriff]]
+ids = ["os-coxae-r"]
+texte = ["Hüftknochen"]
+quelle = "DC Os coxae"
+
+[[begriff]]
+ids = ["os-coccygis"]
+texte = ["Coccyx"]
+quelle = "DC Os coccygis"
+
+[[begriff]]
+ids = ["tibia-r"]
+texte = ["Schienbeinknochen"]
+quelle = "DC Tibia"
+
+[[begriff]]
+ids = ["clavicula-r"]
+texte = ["Klavikel"]
+quelle = "DC Clavicula"
+
+[[begriff]]
+ids = ["calcaneus-r"]
+texte = ["Os calcis"]
+quelle = "DC Fersenbein"
+
+[[begriff]]
+ids = ["crista-iliaca"]
+texte = ["Beckenkamm"]
+quelle = "WP Darmbein"
+
+[[begriff]]
+ids = ["malleolus-lateralis", "malleolus-medialis"]
+texte = ["Knöchel", "Malleolus"]
+quelle = "DC Malleolus"
+
+[[begriff]]
+ids = ["malleolus-lateralis"]
+texte = ["Wadenbeinknöchel"]
+quelle = "DC Malleolus lateralis"
+
+[[begriff]]
+ids = ["malleolus-medialis"]
+texte = ["Schienbeinknöchel"]
+quelle = "DC Malleolus medialis"
+
+[[begriff]]
+ids = ["collum-femoris"]
+texte = ["Schenkelhals", "Femurhals"]
+quelle = "ZF, DC Collum femoris"
+
+[[begriff]]
+ids = ["caput-femoris"]
+texte = ["Hüftkopf", "Femurkopf"]
+quelle = "DC Caput femoris"
+
+[[begriff]]
+ids = ["acetabulum"]
+texte = ["Hüftgelenkspfanne"]
+quelle = "DC Acetabulum"
+
+[[begriff]]
+ids = ["caput-humeri"]
+texte = ["Humeruskopf"]
+quelle = "DC Humerus"
+
+[[begriff]]
+ids = ["caput-fibulae"]
+texte = ["Fibulaköpfchen"]
+quelle = "ZF, DC Nervus fibularis communis"
+
+[[begriff]]
+ids = ["caput-radii"]
+texte = ["Radiusköpfchen"]
+quelle = "DC Caput radii"
+
+[[begriff]]
+ids = ["tuberositas-tibiae"]
+texte = ["Schienbeinhöcker"]
+quelle = "DC Tuberositas tibiae"
+
+[[begriff]]
+ids = ["tuberculum-pubicum"]
+texte = ["Schambeinhügel"]
+quelle = "DC Tuberculum pubicum"
+
+[[begriff]]
+ids = ["sulcus-nervi-ulnaris", "n-ulnaris-r"]
+texte = ["Musikantenknochen", "Musikknochen"]
+quelle = "DC Sulcus nervi ulnaris, WP Nervus ulnaris"
+
+# Wirbelkörper: HWK, BWK, LWK mit Nummer (DC Halswirbel, BWK, LWK)
+
+[[begriff]]
+ids = ["vertebra-c1"]
+texte = ["HWK 1"]
+quelle = "DC Halswirbel"
+
+[[begriff]]
+ids = ["vertebra-c2"]
+texte = ["HWK 2"]
+quelle = "DC Halswirbel"
+
+[[begriff]]
+ids = ["vertebra-c3"]
+texte = ["HWK 3"]
+quelle = "DC Halswirbel"
+
+[[begriff]]
+ids = ["vertebra-c4"]
+texte = ["HWK 4"]
+quelle = "DC Halswirbel"
+
+[[begriff]]
+ids = ["vertebra-c5"]
+texte = ["HWK 5"]
+quelle = "DC Halswirbel"
+
+[[begriff]]
+ids = ["vertebra-c6"]
+texte = ["HWK 6"]
+quelle = "DC Halswirbel"
+
+[[begriff]]
+ids = ["vertebra-c7"]
+texte = ["HWK 7"]
+quelle = "DC Halswirbel"
+
+[[begriff]]
+ids = ["vertebra-th1"]
+texte = ["BWK 1"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th2"]
+texte = ["BWK 2"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th3"]
+texte = ["BWK 3"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th4"]
+texte = ["BWK 4"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th5"]
+texte = ["BWK 5"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th6"]
+texte = ["BWK 6"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th7"]
+texte = ["BWK 7"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th8"]
+texte = ["BWK 8"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th9"]
+texte = ["BWK 9"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th10"]
+texte = ["BWK 10"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th11"]
+texte = ["BWK 11"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-th12"]
+texte = ["BWK 12"]
+quelle = "DC BWK"
+
+[[begriff]]
+ids = ["vertebra-l1"]
+texte = ["LWK 1"]
+quelle = "DC LWK"
+
+[[begriff]]
+ids = ["vertebra-l2"]
+texte = ["LWK 2"]
+quelle = "DC LWK"
+
+[[begriff]]
+ids = ["vertebra-l3"]
+texte = ["LWK 3"]
+quelle = "DC LWK"
+
+[[begriff]]
+ids = ["vertebra-l4"]
+texte = ["LWK 4"]
+quelle = "DC LWK"
+
+[[begriff]]
+ids = ["vertebra-l5"]
+texte = ["LWK 5"]
+quelle = "DC LWK"
+
+# ================================================================ Bänder, Menisken, Haltebänder, Schleimbeutel
+
+[[begriff]]
+ids = ["lig-cruciatum-anterius-r"]
+texte = ["LCA"]
+quelle = "DC Vorderes Kreuzband"
+
+[[begriff]]
+ids = ["lig-cruciatum-posterius-r"]
+texte = ["LCP"]
+quelle = "WP Kreuzband"
+
+[[begriff]]
+ids = ["meniscus-medialis-r", "meniscus-lateralis-r"]
+texte = ["Menisken"]
+quelle = "ZF"
+
+[[begriff]]
+ids = ["lig-collaterale-tibiale-r"]
+texte = ["inneres Kollateralband"]
+quelle = "DC Ligamentum collaterale tibiale"
+
+[[begriff]]
+ids = ["lig-collaterale-fibulare-r"]
+texte = ["äußeres Kollateralband"]
+quelle = "DC Ligamentum collaterale fibulare"
+
+[[begriff]]
+ids = ["lig-collaterale-fibulare-r", "lig-talofibulare-anterius-r", "lig-talofibulare-posterius-r", "lig-calcaneofibulare-r"]
+texte = ["Außenband", "Außenbänder"]
+quelle = "DC Ligamentum collaterale fibulare, WP Oberes Sprunggelenk"
+
+[[begriff]]
+ids = ["lig-collaterale-tibiale-r", "lig-deltoideum-r"]
+texte = ["Innenband", "Innenbänder"]
+quelle = "DC Ligamentum collaterale tibiale, ZF"
+
+[[begriff]]
+ids = ["aponeurosis-plantaris-r"]
+texte = ["Plantarfaszie", "Fußsohlensehnenplatte"]
+quelle = "DC Plantaraponeurose, WP Plantaraponeurose"
+
+[[begriff]]
+ids = ["ligg-sacroiliaca-anteriora-r", "ligg-sacroiliaca-interossea-r", "ligg-sacroiliaca-posteriora-r"]
+texte = ["ISG", "Iliosakralgelenk", "Sakroiliakalgelenk", "Kreuzbein-Darmbein-Gelenk"]
+quelle = "ZF, DC Iliosakralgelenk"
+
+[[begriff]]
+ids = ["capsula-acromioclavicularis-r", "lig-acromioclaviculare-r", "lig-coracoclaviculare-r", "discus-acromioclavicularis-r"]
+texte = ["Schultereckgelenk", "AC-Gelenk", "Akromioklavikulargelenk"]
+quelle = "DC Akromioklavikulargelenk"
+
+[[begriff]]
+ids = ["discus-articularis-radioulnaris-distalis-r"]
+texte = ["TFCC", "Discus articularis ulnocarpalis"]
+quelle = "WP Triangulärer fibrokartilaginärer Komplex"
+
+[[begriff]]
+ids = ["retinaculum-flexorum-manus-r", "n-medianus-r"]
+texte = ["Karpaltunnel", "Canalis carpi"]
+quelle = "DC Karpaltunnel"
+
+[[begriff]]
+ids = ["lig-bifurcatum-r"]
+texte = ["Chopart-Band"]
+quelle = "DC Ligamentum bifurcatum"
+
+[[begriff]]
+ids = ["bursa-anserina-r"]
+texte = ["Gänsefuß"]
+quelle = "DC Pes anserinus (seit jeher Suchbegriff „Pes anserinus“ in baender.toml)"
+
+[[begriff]]
+ids = ["sartorius-r", "gracilis-r", "semitendinosus-r"]
+texte = ["Gänsefuß", "Pes anserinus"]
+quelle = "DC Pes anserinus"
+
+[[begriff]]
+ids = ["bursa-subcutanea-praepatellaris-r", "bursa-subfascialis-praepatellaris-r", "bursa-subtendinea-praepatellaris-r"]
+texte = ["Schleimbeutel vor der Kniescheibe", "Kniescheibenschleimbeutel", "Bursa praepatellaris"]
+quelle = "DC Bursa praepatellaris, DC Bursitis praepatellaris"
+
+[[begriff]]
+ids = ["bursa-tendinis-calcanei-r"]
+texte = ["Schleimbeutel zwischen Fersenbein und Achillessehne"]
+quelle = "DC Bursa tendinis calcanei"
+
+[[begriff]]
+ids = ["retinaculum-patellae-mediale-r", "retinaculum-patellae-laterale-r", "retinaculum-flexorum-manus-r", "retinaculum-extensorum-manus-r"]
+texte = ["Halteband"]
+quelle = "DC Retinaculum"
+
+# ================================================================ Nerven
+
+[[begriff]]
+ids = ["n-ischiadicus-r"]
+texte = ["Ischiasnerv", "Ischias", "Hüftnerv", "Sitzbeinnerv"]
+quelle = "DC Nervus ischiadicus, WP Nervus ischiadicus"
+
+[[begriff]]
+ids = ["n-tibialis-r"]
+texte = ["Schienbeinnerv"]
+quelle = "WP Nervus tibialis"
+
+[[begriff]]
+ids = ["n-femoralis-r"]
+texte = ["Oberschenkelnerv", "Femoralnerv"]
+quelle = "WP Nervus femoralis, DC Nervus femoralis"
+
+[[begriff]]
+ids = ["n-fibularis-communis-r"]
+texte = ["Nervus peroneus communis", "Nervus peronaeus communis"]
+quelle = "DC Nervus fibularis communis"
+
+[[begriff]]
+ids = ["n-fibularis-superficialis-r"]
+texte = ["Nervus peroneus superficialis", "Nervus peronaeus superficialis"]
+quelle = "DC Nervus fibularis superficialis"
+
+[[begriff]]
+ids = ["n-fibularis-profundus-r"]
+texte = ["Nervus peroneus profundus", "Nervus peronaeus profundus"]
+quelle = "DC Nervus fibularis profundus"
+
+[[begriff]]
+ids = ["n-gluteus-superior-r"]
+texte = ["oberer Gesäßnerv"]
+quelle = "DC Nervus gluteus superior"
+
+[[begriff]]
+ids = ["n-cutaneus-femoris-lateralis-r"]
+texte = ["Jeansnerv"]
+quelle = "DC Nervus cutaneus femoris lateralis"
+
+[[begriff]]
+ids = ["n-cutaneus-femoris-posterior-r"]
+texte = ["hinterer Oberschenkelhautnerv"]
+quelle = "DC Nervus cutaneus femoris posterior"
+
+[[begriff]]
+ids = ["n-radialis-r"]
+texte = ["Speichennerv"]
+quelle = "DC Nervus radialis"
+
+[[begriff]]
+ids = ["n-ulnaris-r"]
+texte = ["Ellennerv"]
+quelle = "DC Nervus ulnaris"
+
+[[begriff]]
+ids = ["n-medianus-r"]
+texte = ["Mediannerv", "Mittelarmnerv", "mittlerer Armnerv"]
+quelle = "WP Nervus medianus, DC Nervus medianus"
+
+[[begriff]]
+ids = ["n-phrenicus-r"]
+texte = ["Zwerchfellnerv"]
+quelle = "DC Nervus phrenicus"
+
+[[begriff]]
+ids = ["n-accessorius-r"]
+texte = ["11. Hirnnerv"]
+quelle = "DC Nervus accessorius"
+
+[[begriff]]
+ids = ["n-thoracicus-longus-r"]
+texte = ["langer Brustnerv"]
+quelle = "DC Nervus thoracicus longus"
+
+[[begriff]]
+ids = ["n-intercostales-r"]
+texte = ["Zwischenrippennerv", "Interkostalnerv"]
+quelle = "DC Nervus intercostalis"
+
+[[begriff]]
+ids = ["plexus-brachialis-r"]
+texte = ["Armgeflecht", "Armplexus"]
+quelle = "DC Plexus brachialis"
+
+[[begriff]]
+ids = ["plexus-lumbalis-r"]
+texte = ["Lendenplexus", "Lendennervengeflecht"]
+quelle = "DC Plexus lumbalis"
+
+[[begriff]]
+ids = ["plexus-sacralis-r"]
+texte = ["Sakralplexus", "Kreuzbeinnervengeflecht"]
+quelle = "DC Plexus sacralis"

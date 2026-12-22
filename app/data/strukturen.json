@@ -3325,7 +3325,10 @@
     "doccheck-hueftgelenk"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Hüftknochen"
+   ]
   },
   {
    "id": "os-coxae-l",
@@ -3370,7 +3373,10 @@
     "doccheck-hueftgelenk"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Hüftknochen"
+   ]
   },
   {
    "id": "os-sacrum",
@@ -3420,7 +3426,10 @@
     "doccheck-sacrococcygea"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Coccyx"
+   ]
   },
   {
    "id": "vertebra-th12",
@@ -3455,7 +3464,10 @@
    "suchbegriffe": [
     "Th12"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "BWK 12"
+   ]
   },
   {
    "id": "vertebra-l1",
@@ -3491,7 +3503,10 @@
    "suchbegriffe": [
     "L1"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "LWK 1"
+   ]
   },
   {
    "id": "vertebra-l2",
@@ -3527,7 +3542,10 @@
    "suchbegriffe": [
     "L2"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "LWK 2"
+   ]
   },
   {
    "id": "vertebra-l3",
@@ -3563,7 +3581,10 @@
    "suchbegriffe": [
     "L3"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "LWK 3"
+   ]
   },
   {
    "id": "vertebra-l4",
@@ -3599,7 +3620,10 @@
    "suchbegriffe": [
     "L4"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "LWK 4"
+   ]
   },
   {
    "id": "vertebra-l5",
@@ -3633,7 +3657,10 @@
    "suchbegriffe": [
     "L5"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "LWK 5"
+   ]
   },
   {
    "id": "femur-r",
@@ -3842,7 +3869,10 @@
     "doccheck-talocruralis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schienbeinknochen"
+   ]
   },
   {
    "id": "tibia-l",
@@ -3883,7 +3913,10 @@
     "doccheck-talocruralis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schienbeinknochen"
+   ]
   },
   {
    "id": "fibula-r",
@@ -4056,7 +4089,10 @@
     "doccheck-chopart"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Os calcis"
+   ]
   },
   {
    "id": "calcaneus-l",
@@ -4093,7 +4129,10 @@
     "doccheck-chopart"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Os calcis"
+   ]
   },
   {
    "id": "os-naviculare-r",
@@ -5554,7 +5593,10 @@
     "doccheck-art-sternoclavicularis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Klavikel"
+   ]
   },
   {
    "id": "clavicula-l",
@@ -5589,7 +5631,10 @@
     "doccheck-art-sternoclavicularis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Klavikel"
+   ]
   },
   {
    "id": "scapula-r",
@@ -7341,7 +7386,10 @@
     "C1",
     "Atlas (C1)"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "HWK 1"
+   ]
   },
   {
    "id": "vertebra-c2",
@@ -7378,7 +7426,10 @@
     "C2",
     "Axis (C2)"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "HWK 2"
+   ]
   },
   {
    "id": "vertebra-c3",
@@ -7406,7 +7457,10 @@
    "suchbegriffe": [
     "C3"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "HWK 3"
+   ]
   },
   {
    "id": "vertebra-c4",
@@ -7434,7 +7488,10 @@
    "suchbegriffe": [
     "C4"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "HWK 4"
+   ]
   },
   {
    "id": "vertebra-c5",
@@ -7462,7 +7519,10 @@
    "suchbegriffe": [
     "C5"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "HWK 5"
+   ]
   },
   {
    "id": "vertebra-c6",
@@ -7490,7 +7550,10 @@
    "suchbegriffe": [
     "C6"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "HWK 6"
+   ]
   },
   {
    "id": "vertebra-c7",
@@ -7524,7 +7587,10 @@
     "C7",
     "Vertebra prominens"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "HWK 7"
+   ]
   },
   {
    "id": "vertebra-th1",
@@ -7553,7 +7619,10 @@
    "suchbegriffe": [
     "Th1"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 1"
+   ]
   },
   {
    "id": "vertebra-th2",
@@ -7582,7 +7651,10 @@
    "suchbegriffe": [
     "Th2"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 2"
+   ]
   },
   {
    "id": "vertebra-th3",
@@ -7611,7 +7683,10 @@
    "suchbegriffe": [
     "Th3"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 3"
+   ]
   },
   {
    "id": "vertebra-th4",
@@ -7640,7 +7715,10 @@
    "suchbegriffe": [
     "Th4"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 4"
+   ]
   },
   {
    "id": "vertebra-th5",
@@ -7669,7 +7747,10 @@
    "suchbegriffe": [
     "Th5"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 5"
+   ]
   },
   {
    "id": "vertebra-th6",
@@ -7698,7 +7779,10 @@
    "suchbegriffe": [
     "Th6"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 6"
+   ]
   },
   {
    "id": "vertebra-th7",
@@ -7727,7 +7811,10 @@
    "suchbegriffe": [
     "Th7"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 7"
+   ]
   },
   {
    "id": "vertebra-th8",
@@ -7756,7 +7843,10 @@
    "suchbegriffe": [
     "Th8"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 8"
+   ]
   },
   {
    "id": "vertebra-th9",
@@ -7785,7 +7875,10 @@
    "suchbegriffe": [
     "Th9"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 9"
+   ]
   },
   {
    "id": "vertebra-th10",
@@ -7814,7 +7907,10 @@
    "suchbegriffe": [
     "Th10"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 10"
+   ]
   },
   {
    "id": "vertebra-th11",
@@ -7843,7 +7939,10 @@
    "suchbegriffe": [
     "Th11"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "BWK 11"
+   ]
   },
   {
    "id": "manubrium-sterni",
@@ -9653,7 +9752,10 @@
     "A": [
      "obliquus-externus-abdominis-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Beckenkamm"
+   ]
   },
   {
    "id": "crista-iliaca-l",
@@ -9701,7 +9803,10 @@
     "A": [
      "obliquus-externus-abdominis-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Beckenkamm"
+   ]
   },
   {
    "id": "spina-iliaca-anterior-superior",
@@ -10989,7 +11094,10 @@
     "A": [
      "obliquus-externus-abdominis-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Schambeinhügel"
+   ]
   },
   {
    "id": "tuberculum-pubicum-l",
@@ -11027,7 +11135,10 @@
     "A": [
      "obliquus-externus-abdominis-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Schambeinhügel"
+   ]
   },
   {
    "id": "pecten-ossis-pubis",
@@ -11377,7 +11488,10 @@
     "U": [
      "rectus-femoris-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Hüftgelenkspfanne"
+   ]
   },
   {
    "id": "acetabulum-l",
@@ -11415,7 +11529,10 @@
     "U": [
      "rectus-femoris-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Hüftgelenkspfanne"
+   ]
   },
   {
    "id": "facies-lunata",
@@ -11814,7 +11931,11 @@
     "doccheck-femur"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Hüftkopf",
+    "Femurkopf"
+   ]
   },
   {
    "id": "caput-femoris-l",
@@ -11847,7 +11968,11 @@
     "doccheck-femur"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Hüftkopf",
+    "Femurkopf"
+   ]
   },
   {
    "id": "fovea-capitis",
@@ -11948,7 +12073,11 @@
     "doccheck-femur"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schenkelhals",
+    "Femurhals"
+   ]
   },
   {
    "id": "collum-femoris-l",
@@ -11983,7 +12112,11 @@
     "doccheck-femur"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schenkelhals",
+    "Femurhals"
+   ]
   },
   {
    "id": "trochanter-major",
@@ -13760,7 +13893,10 @@
      "vastus-lateralis-r",
      "vastus-intermedius-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Schienbeinhöcker"
+   ]
   },
   {
    "id": "tuberositas-tibiae-l",
@@ -13801,7 +13937,10 @@
      "vastus-lateralis-l",
      "vastus-intermedius-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Schienbeinhöcker"
+   ]
   },
   {
    "id": "facies-medialis-tibiae",
@@ -13964,7 +14103,12 @@
     "wikipedia-schienbein"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Knöchel",
+    "Malleolus",
+    "Schienbeinknöchel"
+   ]
   },
   {
    "id": "malleolus-medialis-l",
@@ -13997,7 +14141,12 @@
     "wikipedia-schienbein"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Knöchel",
+    "Malleolus",
+    "Schienbeinknöchel"
+   ]
   },
   {
    "id": "facies-articularis-inferior",
@@ -14107,7 +14256,10 @@
      "biceps-femoris-caput-longum-r",
      "biceps-femoris-caput-breve-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Fibulaköpfchen"
+   ]
   },
   {
    "id": "caput-fibulae-l",
@@ -14153,7 +14305,10 @@
      "biceps-femoris-caput-longum-l",
      "biceps-femoris-caput-breve-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Fibulaköpfchen"
+   ]
   },
   {
    "id": "collum-fibulae",
@@ -14354,7 +14509,12 @@
     "doccheck-fibula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Knöchel",
+    "Malleolus",
+    "Wadenbeinknöchel"
+   ]
   },
   {
    "id": "malleolus-lateralis-l",
@@ -14387,7 +14547,12 @@
     "doccheck-fibula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Knöchel",
+    "Malleolus",
+    "Wadenbeinknöchel"
+   ]
   },
   {
    "id": "trochlea-tali",
@@ -17200,7 +17365,10 @@
     "doccheck-humerus"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Humeruskopf"
+   ]
   },
   {
    "id": "caput-humeri-l",
@@ -17233,7 +17401,10 @@
     "doccheck-humerus"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Humeruskopf"
+   ]
   },
   {
    "id": "collum-anatomicum",
@@ -18045,7 +18216,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musikantenknochen",
+    "Musikknochen"
+   ]
   },
   {
    "id": "sulcus-nervi-ulnaris-l",
@@ -18077,7 +18252,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musikantenknochen",
+    "Musikknochen"
+   ]
   },
   {
    "id": "capitulum-humeri",
@@ -18306,7 +18485,10 @@
     "wikipedia-radius"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Radiusköpfchen"
+   ]
   },
   {
    "id": "caput-radii-l",
@@ -18339,7 +18521,10 @@
     "wikipedia-radius"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Radiusköpfchen"
+   ]
   },
   {
    "id": "tuberositas-radii",
@@ -19809,7 +19994,11 @@
    "suchbegriffe": [
     "Iliopsoas"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "großer Lendenmuskel",
+    "Hüftbeuger"
+   ]
   },
   {
    "id": "psoas-major-l",
@@ -19846,7 +20035,11 @@
    "suchbegriffe": [
     "Iliopsoas"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "großer Lendenmuskel",
+    "Hüftbeuger"
+   ]
   },
   {
    "id": "iliacus-r",
@@ -19882,7 +20075,11 @@
    "suchbegriffe": [
     "Iliopsoas"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Darmbeinmuskel",
+    "Hüftbeuger"
+   ]
   },
   {
    "id": "iliacus-l",
@@ -19918,7 +20115,11 @@
    "suchbegriffe": [
     "Iliopsoas"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Darmbeinmuskel",
+    "Hüftbeuger"
+   ]
   },
   {
    "id": "gluteus-maximus-r",
@@ -19952,7 +20153,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "großer Gesäßmuskel"
+   ]
   },
   {
    "id": "gluteus-maximus-l",
@@ -19986,7 +20190,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "großer Gesäßmuskel"
+   ]
   },
   {
    "id": "gluteus-medius-r",
@@ -20020,7 +20227,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "mittlerer Gesäßmuskel"
+   ]
   },
   {
    "id": "gluteus-medius-l",
@@ -20054,7 +20264,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "mittlerer Gesäßmuskel"
+   ]
   },
   {
    "id": "gluteus-minimus-r",
@@ -20088,7 +20301,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kleiner Gesäßmuskel"
+   ]
   },
   {
    "id": "gluteus-minimus-l",
@@ -20122,7 +20338,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kleiner Gesäßmuskel"
+   ]
   },
   {
    "id": "tensor-fasciae-latae-r",
@@ -20156,7 +20375,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Oberschenkelbindenspanner",
+    "Schenkelbindenspanner"
+   ]
   },
   {
    "id": "tensor-fasciae-latae-l",
@@ -20190,7 +20413,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Oberschenkelbindenspanner",
+    "Schenkelbindenspanner"
+   ]
   },
   {
    "id": "piriformis-r",
@@ -20224,7 +20451,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "birnenförmiger Muskel"
+   ]
   },
   {
    "id": "piriformis-l",
@@ -20258,7 +20488,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "birnenförmiger Muskel"
+   ]
   },
   {
    "id": "obturatorius-internus-r",
@@ -20291,7 +20524,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "innerer Hüftlochmuskel"
+   ]
   },
   {
    "id": "obturatorius-internus-l",
@@ -20324,7 +20560,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "innerer Hüftlochmuskel"
+   ]
   },
   {
    "id": "gemellus-superior-r",
@@ -20626,7 +20865,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Kammmuskel"
+   ]
   },
   {
    "id": "pectineus-l",
@@ -20660,7 +20902,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Kammmuskel"
+   ]
   },
   {
    "id": "adductor-longus-r",
@@ -20898,7 +21143,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schlankmuskel",
+    "schlanker Muskel",
+    "Gänsefuß",
+    "Pes anserinus"
+   ]
   },
   {
    "id": "gracilis-l",
@@ -20932,7 +21183,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schlankmuskel",
+    "schlanker Muskel",
+    "Gänsefuß",
+    "Pes anserinus"
+   ]
   },
   {
    "id": "sartorius-r",
@@ -20965,7 +21222,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schneidermuskel",
+    "Gänsefuß",
+    "Pes anserinus"
+   ]
   },
   {
    "id": "sartorius-l",
@@ -20998,7 +21260,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schneidermuskel",
+    "Gänsefuß",
+    "Pes anserinus"
+   ]
   },
   {
    "id": "rectus-femoris-r",
@@ -21034,7 +21301,14 @@
    "suchbegriffe": [
     "Quadriceps"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Quadriceps femoris",
+    "vierköpfiger Oberschenkelmuskel",
+    "vierköpfiger Schenkelstrecker",
+    "Kniestrecker",
+    "Unterschenkelstrecker"
+   ]
   },
   {
    "id": "rectus-femoris-l",
@@ -21070,7 +21344,14 @@
    "suchbegriffe": [
     "Quadriceps"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Quadriceps femoris",
+    "vierköpfiger Oberschenkelmuskel",
+    "vierköpfiger Schenkelstrecker",
+    "Kniestrecker",
+    "Unterschenkelstrecker"
+   ]
   },
   {
    "id": "vastus-medialis-r",
@@ -21106,7 +21387,14 @@
    "suchbegriffe": [
     "Quadriceps"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Quadriceps femoris",
+    "vierköpfiger Oberschenkelmuskel",
+    "vierköpfiger Schenkelstrecker",
+    "Kniestrecker",
+    "Unterschenkelstrecker"
+   ]
   },
   {
    "id": "vastus-medialis-l",
@@ -21142,7 +21430,14 @@
    "suchbegriffe": [
     "Quadriceps"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Quadriceps femoris",
+    "vierköpfiger Oberschenkelmuskel",
+    "vierköpfiger Schenkelstrecker",
+    "Kniestrecker",
+    "Unterschenkelstrecker"
+   ]
   },
   {
    "id": "vastus-lateralis-r",
@@ -21178,7 +21473,14 @@
    "suchbegriffe": [
     "Quadriceps"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Quadriceps femoris",
+    "vierköpfiger Oberschenkelmuskel",
+    "vierköpfiger Schenkelstrecker",
+    "Kniestrecker",
+    "Unterschenkelstrecker"
+   ]
   },
   {
    "id": "vastus-lateralis-l",
@@ -21214,7 +21516,14 @@
    "suchbegriffe": [
     "Quadriceps"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Quadriceps femoris",
+    "vierköpfiger Oberschenkelmuskel",
+    "vierköpfiger Schenkelstrecker",
+    "Kniestrecker",
+    "Unterschenkelstrecker"
+   ]
   },
   {
    "id": "vastus-intermedius-r",
@@ -21249,7 +21558,14 @@
    "suchbegriffe": [
     "Quadriceps"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Quadriceps femoris",
+    "vierköpfiger Oberschenkelmuskel",
+    "vierköpfiger Schenkelstrecker",
+    "Kniestrecker",
+    "Unterschenkelstrecker"
+   ]
   },
   {
    "id": "vastus-intermedius-l",
@@ -21284,7 +21600,14 @@
    "suchbegriffe": [
     "Quadriceps"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Quadriceps femoris",
+    "vierköpfiger Oberschenkelmuskel",
+    "vierköpfiger Schenkelstrecker",
+    "Kniestrecker",
+    "Unterschenkelstrecker"
+   ]
   },
   {
    "id": "biceps-femoris-caput-longum-r",
@@ -21319,7 +21642,15 @@
    "suchbegriffe": [
     "Biceps femoris"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ischiokrurale Muskulatur",
+    "Hamstrings",
+    "Oberschenkelflexoren",
+    "Schenkelbeuger",
+    "Beinbeuger",
+    "Bizeps"
+   ]
   },
   {
    "id": "biceps-femoris-caput-longum-l",
@@ -21354,7 +21685,15 @@
    "suchbegriffe": [
     "Biceps femoris"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ischiokrurale Muskulatur",
+    "Hamstrings",
+    "Oberschenkelflexoren",
+    "Schenkelbeuger",
+    "Beinbeuger",
+    "Bizeps"
+   ]
   },
   {
    "id": "biceps-femoris-caput-breve-r",
@@ -21390,7 +21729,15 @@
    "suchbegriffe": [
     "Biceps femoris"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ischiokrurale Muskulatur",
+    "Hamstrings",
+    "Oberschenkelflexoren",
+    "Schenkelbeuger",
+    "Beinbeuger",
+    "Bizeps"
+   ]
   },
   {
    "id": "biceps-femoris-caput-breve-l",
@@ -21426,7 +21773,15 @@
    "suchbegriffe": [
     "Biceps femoris"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ischiokrurale Muskulatur",
+    "Hamstrings",
+    "Oberschenkelflexoren",
+    "Schenkelbeuger",
+    "Beinbeuger",
+    "Bizeps"
+   ]
   },
   {
    "id": "semitendinosus-r",
@@ -21460,7 +21815,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ischiokrurale Muskulatur",
+    "Hamstrings",
+    "Oberschenkelflexoren",
+    "Gänsefuß",
+    "Pes anserinus"
+   ]
   },
   {
    "id": "semitendinosus-l",
@@ -21494,7 +21856,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ischiokrurale Muskulatur",
+    "Hamstrings",
+    "Oberschenkelflexoren",
+    "Gänsefuß",
+    "Pes anserinus"
+   ]
   },
   {
    "id": "semimembranosus-r",
@@ -21527,7 +21896,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ischiokrurale Muskulatur",
+    "Hamstrings",
+    "Oberschenkelflexoren"
+   ]
   },
   {
    "id": "semimembranosus-l",
@@ -21560,7 +21934,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ischiokrurale Muskulatur",
+    "Hamstrings",
+    "Oberschenkelflexoren"
+   ]
   },
   {
    "id": "popliteus-r",
@@ -21593,7 +21972,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Kniekehlenmuskel"
+   ]
   },
   {
    "id": "popliteus-l",
@@ -21626,7 +22008,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Kniekehlenmuskel"
+   ]
   },
   {
    "id": "tibialis-anterior-r",
@@ -21660,7 +22045,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "vorderer Schienbeinmuskel"
+   ]
   },
   {
    "id": "tibialis-anterior-l",
@@ -21694,7 +22082,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "vorderer Schienbeinmuskel"
+   ]
   },
   {
    "id": "extensor-hallucis-longus-r",
@@ -21727,7 +22118,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer Großzehenstrecker"
+   ]
   },
   {
    "id": "extensor-hallucis-longus-l",
@@ -21760,7 +22154,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer Großzehenstrecker"
+   ]
   },
   {
    "id": "extensor-digitorum-longus-r",
@@ -21793,7 +22190,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer Zehenstrecker"
+   ]
   },
   {
    "id": "extensor-digitorum-longus-l",
@@ -21826,7 +22226,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer Zehenstrecker"
+   ]
   },
   {
    "id": "fibularis-tertius-r",
@@ -21859,7 +22262,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "dritter Wadenbeinmuskel",
+    "Peroneus tertius",
+    "Musculus peronaeus tertius",
+    "Peroneus"
+   ]
   },
   {
    "id": "fibularis-tertius-l",
@@ -21892,7 +22301,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "dritter Wadenbeinmuskel",
+    "Peroneus tertius",
+    "Musculus peronaeus tertius",
+    "Peroneus"
+   ]
   },
   {
    "id": "fibularis-longus-r",
@@ -21925,7 +22340,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer Wadenbeinmuskel",
+    "Peroneus longus",
+    "Musculus peronaeus longus",
+    "Peroneus"
+   ]
   },
   {
    "id": "fibularis-longus-l",
@@ -21958,7 +22379,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer Wadenbeinmuskel",
+    "Peroneus longus",
+    "Musculus peronaeus longus",
+    "Peroneus"
+   ]
   },
   {
    "id": "fibularis-brevis-r",
@@ -21991,7 +22418,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Wadenbeinmuskel",
+    "Peroneus brevis",
+    "Musculus peronaeus brevis",
+    "Peroneus"
+   ]
   },
   {
    "id": "fibularis-brevis-l",
@@ -22024,7 +22457,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Wadenbeinmuskel",
+    "Peroneus brevis",
+    "Musculus peronaeus brevis",
+    "Peroneus"
+   ]
   },
   {
    "id": "gastrocnemius-r",
@@ -22057,7 +22496,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Zwillingswadenmuskel",
+    "zweiköpfiger Wadenmuskel",
+    "Triceps surae",
+    "Wadenmuskel",
+    "dreiköpfiger Wadenmuskel"
+   ]
   },
   {
    "id": "gastrocnemius-l",
@@ -22090,7 +22536,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Zwillingswadenmuskel",
+    "zweiköpfiger Wadenmuskel",
+    "Triceps surae",
+    "Wadenmuskel",
+    "dreiköpfiger Wadenmuskel"
+   ]
   },
   {
    "id": "soleus-r",
@@ -22123,7 +22576,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schollenmuskel",
+    "Triceps surae",
+    "Wadenmuskel",
+    "dreiköpfiger Wadenmuskel"
+   ]
   },
   {
    "id": "soleus-l",
@@ -22156,7 +22615,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schollenmuskel",
+    "Triceps surae",
+    "Wadenmuskel",
+    "dreiköpfiger Wadenmuskel"
+   ]
   },
   {
    "id": "plantaris-r",
@@ -22189,7 +22654,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Fußsohlenmuskel"
+   ]
   },
   {
    "id": "plantaris-l",
@@ -22222,7 +22690,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Fußsohlenmuskel"
+   ]
   },
   {
    "id": "tibialis-posterior-r",
@@ -22256,7 +22727,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "hinterer Schienbeinmuskel"
+   ]
   },
   {
    "id": "tibialis-posterior-l",
@@ -22290,7 +22764,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "hinterer Schienbeinmuskel"
+   ]
   },
   {
    "id": "flexor-digitorum-longus-r",
@@ -22391,7 +22868,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer Großzehenbeuger"
+   ]
   },
   {
    "id": "flexor-hallucis-longus-l",
@@ -22424,7 +22904,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer Großzehenbeuger"
+   ]
   },
   {
    "id": "extensor-digitorum-brevis-r",
@@ -22457,7 +22940,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Zehenstrecker"
+   ]
   },
   {
    "id": "extensor-digitorum-brevis-l",
@@ -22490,7 +22976,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Zehenstrecker"
+   ]
   },
   {
    "id": "extensor-hallucis-brevis-r",
@@ -22523,7 +23012,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Großzehenstrecker"
+   ]
   },
   {
    "id": "extensor-hallucis-brevis-l",
@@ -22556,7 +23048,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Großzehenstrecker"
+   ]
   },
   {
    "id": "abductor-hallucis-r",
@@ -22789,7 +23284,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Zehenbeuger"
+   ]
   },
   {
    "id": "flexor-digitorum-brevis-l",
@@ -22822,7 +23320,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Zehenbeuger"
+   ]
   },
   {
    "id": "quadratus-plantae-r",
@@ -23386,7 +23887,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "sehne"
+   "aussehen": "sehne",
+   "stichworte": [
+    "iliotibiales Band"
+   ]
   },
   {
    "id": "tractus-iliotibialis-l",
@@ -23418,7 +23922,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "sehne"
+   "aussehen": "sehne",
+   "stichworte": [
+    "iliotibiales Band"
+   ]
   },
   {
    "id": "trapezius-descendens-r",
@@ -23453,7 +23960,11 @@
    "suchbegriffe": [
     "Trapezius"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trapezmuskel",
+    "Kapuzenmuskel"
+   ]
   },
   {
    "id": "trapezius-descendens-l",
@@ -23488,7 +23999,11 @@
    "suchbegriffe": [
     "Trapezius"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trapezmuskel",
+    "Kapuzenmuskel"
+   ]
   },
   {
    "id": "trapezius-transversa-r",
@@ -23523,7 +24038,11 @@
    "suchbegriffe": [
     "Trapezius"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trapezmuskel",
+    "Kapuzenmuskel"
+   ]
   },
   {
    "id": "trapezius-transversa-l",
@@ -23558,7 +24077,11 @@
    "suchbegriffe": [
     "Trapezius"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trapezmuskel",
+    "Kapuzenmuskel"
+   ]
   },
   {
    "id": "trapezius-ascendens-r",
@@ -23593,7 +24116,11 @@
    "suchbegriffe": [
     "Trapezius"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trapezmuskel",
+    "Kapuzenmuskel"
+   ]
   },
   {
    "id": "trapezius-ascendens-l",
@@ -23628,7 +24155,11 @@
    "suchbegriffe": [
     "Trapezius"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trapezmuskel",
+    "Kapuzenmuskel"
+   ]
   },
   {
    "id": "rhomboideus-major-r",
@@ -24059,7 +24590,10 @@
    "suchbegriffe": [
     "Deltoideus"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Deltamuskel"
+   ]
   },
   {
    "id": "deltoideus-clavicularis-l",
@@ -24094,7 +24628,10 @@
    "suchbegriffe": [
     "Deltoideus"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Deltamuskel"
+   ]
   },
   {
    "id": "deltoideus-acromialis-r",
@@ -24129,7 +24666,10 @@
    "suchbegriffe": [
     "Deltoideus"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Deltamuskel"
+   ]
   },
   {
    "id": "deltoideus-acromialis-l",
@@ -24164,7 +24704,10 @@
    "suchbegriffe": [
     "Deltoideus"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Deltamuskel"
+   ]
   },
   {
    "id": "deltoideus-spinalis-r",
@@ -24199,7 +24742,10 @@
    "suchbegriffe": [
     "Deltoideus"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Deltamuskel"
+   ]
   },
   {
    "id": "deltoideus-spinalis-l",
@@ -24234,7 +24780,10 @@
    "suchbegriffe": [
     "Deltoideus"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Deltamuskel"
+   ]
   },
   {
    "id": "supraspinatus-r",
@@ -24268,7 +24817,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rotatorenmanschette"
+   ]
   },
   {
    "id": "supraspinatus-l",
@@ -24302,7 +24854,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rotatorenmanschette"
+   ]
   },
   {
    "id": "infraspinatus-r",
@@ -24337,7 +24892,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rotatorenmanschette"
+   ]
   },
   {
    "id": "infraspinatus-l",
@@ -24372,7 +24930,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rotatorenmanschette"
+   ]
   },
   {
    "id": "teres-minor-r",
@@ -24406,7 +24967,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rotatorenmanschette"
+   ]
   },
   {
    "id": "teres-minor-l",
@@ -24440,7 +25004,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rotatorenmanschette"
+   ]
   },
   {
    "id": "subscapularis-r",
@@ -24474,7 +25041,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rotatorenmanschette"
+   ]
   },
   {
    "id": "subscapularis-l",
@@ -24508,7 +25078,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rotatorenmanschette"
+   ]
   },
   {
    "id": "teres-major-r",
@@ -24809,7 +25382,12 @@
    "suchbegriffe": [
     "Biceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Bizeps",
+    "Armbeuger",
+    "zweiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "biceps-brachii-caput-longum-l",
@@ -24844,7 +25422,12 @@
    "suchbegriffe": [
     "Biceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Bizeps",
+    "Armbeuger",
+    "zweiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "biceps-brachii-caput-breve-r",
@@ -24879,7 +25462,12 @@
    "suchbegriffe": [
     "Biceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Bizeps",
+    "Armbeuger",
+    "zweiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "biceps-brachii-caput-breve-l",
@@ -24914,7 +25502,12 @@
    "suchbegriffe": [
     "Biceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Bizeps",
+    "Armbeuger",
+    "zweiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "brachialis-r",
@@ -25018,7 +25611,12 @@
    "suchbegriffe": [
     "Triceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trizeps",
+    "Armstrecker",
+    "dreiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "triceps-brachii-caput-longum-l",
@@ -25054,7 +25652,12 @@
    "suchbegriffe": [
     "Triceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trizeps",
+    "Armstrecker",
+    "dreiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "triceps-brachii-caput-laterale-r",
@@ -25089,7 +25692,12 @@
    "suchbegriffe": [
     "Triceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trizeps",
+    "Armstrecker",
+    "dreiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "triceps-brachii-caput-laterale-l",
@@ -25124,7 +25732,12 @@
    "suchbegriffe": [
     "Triceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trizeps",
+    "Armstrecker",
+    "dreiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "triceps-brachii-caput-mediale-r",
@@ -25159,7 +25772,12 @@
    "suchbegriffe": [
     "Triceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trizeps",
+    "Armstrecker",
+    "dreiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "triceps-brachii-caput-mediale-l",
@@ -25194,7 +25812,12 @@
    "suchbegriffe": [
     "Triceps brachii"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trizeps",
+    "Armstrecker",
+    "dreiköpfiger Oberarmmuskel"
+   ]
   },
   {
    "id": "anconeus-r",
@@ -27535,7 +28158,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "iliocostalis-lumborum-l",
@@ -27568,7 +28196,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "iliocostalis-thoracis-r",
@@ -27601,7 +28234,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "iliocostalis-thoracis-l",
@@ -27634,7 +28272,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "iliocostalis-cervicis-r",
@@ -27667,7 +28310,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "iliocostalis-cervicis-l",
@@ -27700,7 +28348,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "longissimus-thoracis-r",
@@ -27733,7 +28386,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "longissimus-thoracis-l",
@@ -27766,7 +28424,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "longissimus-cervicis-r",
@@ -27799,7 +28462,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "longissimus-cervicis-l",
@@ -27832,7 +28500,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "longissimus-capitis-r",
@@ -27865,7 +28538,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "longissimus-capitis-l",
@@ -27898,7 +28576,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "spinalis-thoracis-r",
@@ -27931,7 +28614,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "spinalis-thoracis-l",
@@ -27964,7 +28652,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "spinalis-cervicis-r",
@@ -27997,7 +28690,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "spinalis-cervicis-l",
@@ -28030,7 +28728,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Erector spinae",
+    "Rückenstrecker",
+    "Wirbelsäulenaufrichter"
+   ]
   },
   {
    "id": "multifidi-r",
@@ -28300,7 +29003,10 @@
     "os-occipitale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Kopfwendermuskel"
+   ]
   },
   {
    "id": "sternocleidomastoideus-l",
@@ -28339,7 +29045,10 @@
     "os-occipitale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Kopfwendermuskel"
+   ]
   },
   {
    "id": "scalenus-anterior-r",
@@ -29362,7 +30071,10 @@
     "mandibula"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Kaumuskel"
+   ]
   },
   {
    "id": "masseter-l",
@@ -29391,7 +30103,10 @@
     "mandibula"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Kaumuskel"
+   ]
   },
   {
    "id": "temporalis-r",
@@ -29483,7 +30198,13 @@
     "Ligg. sacroiliaca ventralia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "ISG",
+    "Iliosakralgelenk",
+    "Sakroiliakalgelenk",
+    "Kreuzbein-Darmbein-Gelenk"
+   ]
   },
   {
    "id": "ligg-sacroiliaca-anteriora-l",
@@ -29509,7 +30230,13 @@
     "Ligg. sacroiliaca ventralia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "ISG",
+    "Iliosakralgelenk",
+    "Sakroiliakalgelenk",
+    "Kreuzbein-Darmbein-Gelenk"
+   ]
   },
   {
    "id": "ligg-sacroiliaca-interossea-r",
@@ -29534,7 +30261,13 @@
     "Ligg. sacroiliaca"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "ISG",
+    "Iliosakralgelenk",
+    "Sakroiliakalgelenk",
+    "Kreuzbein-Darmbein-Gelenk"
+   ]
   },
   {
    "id": "ligg-sacroiliaca-interossea-l",
@@ -29559,7 +30292,13 @@
     "Ligg. sacroiliaca"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "ISG",
+    "Iliosakralgelenk",
+    "Sakroiliakalgelenk",
+    "Kreuzbein-Darmbein-Gelenk"
+   ]
   },
   {
    "id": "ligg-sacroiliaca-posteriora-r",
@@ -29585,7 +30324,13 @@
     "Ligg. sacroiliaca dorsalia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "ISG",
+    "Iliosakralgelenk",
+    "Sakroiliakalgelenk",
+    "Kreuzbein-Darmbein-Gelenk"
+   ]
   },
   {
    "id": "ligg-sacroiliaca-posteriora-l",
@@ -29611,7 +30356,13 @@
     "Ligg. sacroiliaca dorsalia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "ISG",
+    "Iliosakralgelenk",
+    "Sakroiliakalgelenk",
+    "Kreuzbein-Darmbein-Gelenk"
+   ]
   },
   {
    "id": "lig-iliolumbale-r",
@@ -30193,7 +30944,10 @@
     "Halteband der Kniescheibe"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Halteband"
+   ]
   },
   {
    "id": "retinaculum-patellae-mediale-l",
@@ -30219,7 +30973,10 @@
     "Halteband der Kniescheibe"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Halteband"
+   ]
   },
   {
    "id": "retinaculum-patellae-laterale-r",
@@ -30245,7 +31002,10 @@
     "Halteband der Kniescheibe"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Halteband"
+   ]
   },
   {
    "id": "retinaculum-patellae-laterale-l",
@@ -30271,7 +31031,10 @@
     "Halteband der Kniescheibe"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Halteband"
+   ]
   },
   {
    "id": "lig-collaterale-tibiale-r",
@@ -30301,7 +31064,12 @@
     "MCL"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "inneres Kollateralband",
+    "Innenband",
+    "Innenbänder"
+   ]
   },
   {
    "id": "lig-collaterale-tibiale-l",
@@ -30331,7 +31099,12 @@
     "MCL"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "inneres Kollateralband",
+    "Innenband",
+    "Innenbänder"
+   ]
   },
   {
    "id": "lig-collaterale-fibulare-r",
@@ -30360,7 +31133,12 @@
     "LCL"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "äußeres Kollateralband",
+    "Außenband",
+    "Außenbänder"
+   ]
   },
   {
    "id": "lig-collaterale-fibulare-l",
@@ -30389,7 +31167,12 @@
     "LCL"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "äußeres Kollateralband",
+    "Außenband",
+    "Außenbänder"
+   ]
   },
   {
    "id": "lig-cruciatum-anterius-r",
@@ -30420,7 +31203,10 @@
     "Kreuzband"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "LCA"
+   ]
   },
   {
    "id": "lig-cruciatum-anterius-l",
@@ -30451,7 +31237,10 @@
     "Kreuzband"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "LCA"
+   ]
   },
   {
    "id": "lig-cruciatum-posterius-r",
@@ -30482,7 +31271,10 @@
     "Kreuzband"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "LCP"
+   ]
   },
   {
    "id": "lig-cruciatum-posterius-l",
@@ -30513,7 +31305,10 @@
     "Kreuzband"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "LCP"
+   ]
   },
   {
    "id": "lig-transversum-genus-r",
@@ -30697,7 +31492,10 @@
     "Meniskus"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "Menisken"
+   ]
   },
   {
    "id": "meniscus-medialis-l",
@@ -30723,7 +31521,10 @@
     "Meniskus"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "Menisken"
+   ]
   },
   {
    "id": "meniscus-lateralis-r",
@@ -30749,7 +31550,10 @@
     "Meniskus"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "Menisken"
+   ]
   },
   {
    "id": "meniscus-lateralis-l",
@@ -30775,7 +31579,10 @@
     "Meniskus"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "Menisken"
+   ]
   },
   {
    "id": "corpus-adiposum-infrapatellare-r",
@@ -30993,7 +31800,11 @@
     "Lig. fibulotalare anterius"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Außenband",
+    "Außenbänder"
+   ]
   },
   {
    "id": "lig-talofibulare-anterius-l",
@@ -31021,7 +31832,11 @@
     "Lig. fibulotalare anterius"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Außenband",
+    "Außenbänder"
+   ]
   },
   {
    "id": "lig-talofibulare-posterius-r",
@@ -31048,7 +31863,11 @@
     "Außenband Sprunggelenk"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Außenband",
+    "Außenbänder"
+   ]
   },
   {
    "id": "lig-talofibulare-posterius-l",
@@ -31075,7 +31894,11 @@
     "Außenband Sprunggelenk"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Außenband",
+    "Außenbänder"
+   ]
   },
   {
    "id": "lig-calcaneofibulare-r",
@@ -31102,7 +31925,11 @@
     "Außenband Sprunggelenk"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Außenband",
+    "Außenbänder"
+   ]
   },
   {
    "id": "lig-calcaneofibulare-l",
@@ -31129,7 +31956,11 @@
     "Außenband Sprunggelenk"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Außenband",
+    "Außenbänder"
+   ]
   },
   {
    "id": "lig-deltoideum-r",
@@ -31153,7 +31984,11 @@
     "Innenband Sprunggelenk"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Innenband",
+    "Innenbänder"
+   ]
   },
   {
    "id": "lig-deltoideum-l",
@@ -31177,7 +32012,11 @@
     "Innenband Sprunggelenk"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Innenband",
+    "Innenbänder"
+   ]
   },
   {
    "id": "lig-calcaneonaviculare-plantare-r",
@@ -31305,7 +32144,10 @@
     "Lig. calcaneocuboideum"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Chopart-Band"
+   ]
   },
   {
    "id": "lig-bifurcatum-l",
@@ -31331,7 +32173,10 @@
     "Lig. calcaneocuboideum"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Chopart-Band"
+   ]
   },
   {
    "id": "lig-plantare-longum-r",
@@ -31434,7 +32279,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Plantarfaszie",
+    "Fußsohlensehnenplatte"
+   ]
   },
   {
    "id": "aponeurosis-plantaris-l",
@@ -31471,7 +32320,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Plantarfaszie",
+    "Fußsohlensehnenplatte"
+   ]
   },
   {
    "id": "lig-metatarsale-transversum-profundum-r",
@@ -31800,7 +32653,12 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Schultereckgelenk",
+    "AC-Gelenk",
+    "Akromioklavikulargelenk"
+   ]
   },
   {
    "id": "lig-acromioclaviculare-l",
@@ -31823,7 +32681,12 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Schultereckgelenk",
+    "AC-Gelenk",
+    "Akromioklavikulargelenk"
+   ]
   },
   {
    "id": "lig-coracoclaviculare-r",
@@ -31849,7 +32712,12 @@
     "Lig. conoideum"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Schultereckgelenk",
+    "AC-Gelenk",
+    "Akromioklavikulargelenk"
+   ]
   },
   {
    "id": "lig-coracoclaviculare-l",
@@ -31875,7 +32743,12 @@
     "Lig. conoideum"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Schultereckgelenk",
+    "AC-Gelenk",
+    "Akromioklavikulargelenk"
+   ]
   },
   {
    "id": "lig-coracoacromiale-r",
@@ -32387,7 +33260,12 @@
     "Gelenkzwischenscheibe"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "Schultereckgelenk",
+    "AC-Gelenk",
+    "Akromioklavikulargelenk"
+   ]
   },
   {
    "id": "discus-acromioclavicularis-l",
@@ -32411,7 +33289,12 @@
     "Gelenkzwischenscheibe"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "Schultereckgelenk",
+    "AC-Gelenk",
+    "Akromioklavikulargelenk"
+   ]
   },
   {
    "id": "lig-collaterale-ulnare-ellenbogen-r",
@@ -32623,7 +33506,12 @@
     "Lig. carpi transversum"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Karpaltunnel",
+    "Canalis carpi",
+    "Halteband"
+   ]
   },
   {
    "id": "retinaculum-flexorum-manus-l",
@@ -32665,7 +33553,12 @@
     "Lig. carpi transversum"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Karpaltunnel",
+    "Canalis carpi",
+    "Halteband"
+   ]
   },
   {
    "id": "retinaculum-extensorum-manus-r",
@@ -32689,7 +33582,10 @@
     "Retinaculum extensorum"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Halteband"
+   ]
   },
   {
    "id": "retinaculum-extensorum-manus-l",
@@ -32713,7 +33609,10 @@
     "Retinaculum extensorum"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Halteband"
+   ]
   },
   {
    "id": "lig-collaterale-carpi-ulnare-r",
@@ -32822,7 +33721,11 @@
     "Discus ulnocarpalis"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "TFCC",
+    "Discus articularis ulnocarpalis"
+   ]
   },
   {
    "id": "discus-articularis-radioulnaris-distalis-l",
@@ -32847,7 +33750,11 @@
     "Discus ulnocarpalis"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "TFCC",
+    "Discus articularis ulnocarpalis"
+   ]
   },
   {
    "id": "lig-longitudinale-anterius",
@@ -33429,7 +34336,12 @@
     "Bursitis"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Schleimbeutel vor der Kniescheibe",
+    "Kniescheibenschleimbeutel",
+    "Bursa praepatellaris"
+   ]
   },
   {
    "id": "bursa-subcutanea-praepatellaris-l",
@@ -33457,7 +34369,12 @@
     "Bursitis"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Schleimbeutel vor der Kniescheibe",
+    "Kniescheibenschleimbeutel",
+    "Bursa praepatellaris"
+   ]
   },
   {
    "id": "bursa-subfascialis-praepatellaris-r",
@@ -33481,7 +34398,12 @@
     "Bursa prepatellaris"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Schleimbeutel vor der Kniescheibe",
+    "Kniescheibenschleimbeutel",
+    "Bursa praepatellaris"
+   ]
   },
   {
    "id": "bursa-subfascialis-praepatellaris-l",
@@ -33505,7 +34427,12 @@
     "Bursa prepatellaris"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Schleimbeutel vor der Kniescheibe",
+    "Kniescheibenschleimbeutel",
+    "Bursa praepatellaris"
+   ]
   },
   {
    "id": "bursa-subtendinea-praepatellaris-r",
@@ -33529,7 +34456,12 @@
     "Bursa prepatellaris"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Schleimbeutel vor der Kniescheibe",
+    "Kniescheibenschleimbeutel",
+    "Bursa praepatellaris"
+   ]
   },
   {
    "id": "bursa-subtendinea-praepatellaris-l",
@@ -33553,7 +34485,12 @@
     "Bursa prepatellaris"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Schleimbeutel vor der Kniescheibe",
+    "Kniescheibenschleimbeutel",
+    "Bursa praepatellaris"
+   ]
   },
   {
    "id": "bursa-infrapatellaris-profunda-r",
@@ -33726,7 +34663,10 @@
     "Pes anserinus"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Gänsefuß"
+   ]
   },
   {
    "id": "bursa-anserina-l",
@@ -33751,7 +34691,10 @@
     "Pes anserinus"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Gänsefuß"
+   ]
   },
   {
    "id": "bursa-subtendinea-m-bicipitis-femoris-inferior-r",
@@ -33909,7 +34852,10 @@
     "Bursa retrocalcanea"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Schleimbeutel zwischen Fersenbein und Achillessehne"
+   ]
   },
   {
    "id": "bursa-tendinis-calcanei-l",
@@ -33935,7 +34881,10 @@
     "Bursa retrocalcanea"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "stichworte": [
+    "Schleimbeutel zwischen Fersenbein und Achillessehne"
+   ]
   },
   {
    "id": "bursa-subtendinea-m-tibialis-anterioris-r",
@@ -34611,7 +35560,12 @@
     "Gelenkkapsel"
    ],
    "im_skript": false,
-   "aussehen": "kapsel"
+   "aussehen": "kapsel",
+   "stichworte": [
+    "Schultereckgelenk",
+    "AC-Gelenk",
+    "Akromioklavikulargelenk"
+   ]
   },
   {
    "id": "capsula-acromioclavicularis-l",
@@ -34635,7 +35589,12 @@
     "Gelenkkapsel"
    ],
    "im_skript": false,
-   "aussehen": "kapsel"
+   "aussehen": "kapsel",
+   "stichworte": [
+    "Schultereckgelenk",
+    "AC-Gelenk",
+    "Akromioklavikulargelenk"
+   ]
   },
   {
    "id": "capsula-sternoclavicularis-r",
@@ -41994,7 +42953,11 @@
     "adductor-magnus-r",
     "gracilis-r"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Lendenplexus",
+    "Lendennervengeflecht"
+   ]
   },
   {
    "id": "plexus-lumbalis-l",
@@ -42075,7 +43038,11 @@
     "adductor-magnus-l",
     "gracilis-l"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Lendenplexus",
+    "Lendennervengeflecht"
+   ]
   },
   {
    "id": "n-femoralis-r",
@@ -42136,7 +43103,11 @@
     "vastus-intermedius-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Oberschenkelnerv",
+    "Femoralnerv"
+   ]
   },
   {
    "id": "n-femoralis-l",
@@ -42197,7 +43168,11 @@
     "vastus-intermedius-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Oberschenkelnerv",
+    "Femoralnerv"
+   ]
   },
   {
    "id": "n-saphenus-r",
@@ -42383,7 +43358,10 @@
    "im_skript": true,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Jeansnerv"
+   ]
   },
   {
    "id": "n-cutaneus-femoris-lateralis-l",
@@ -42411,7 +43389,10 @@
    "im_skript": true,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Jeansnerv"
+   ]
   },
   {
    "id": "plexus-sacralis-r",
@@ -42555,7 +43536,11 @@
     "extensor-hallucis-brevis-r",
     "quadratus-femoris-r"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Sakralplexus",
+    "Kreuzbeinnervengeflecht"
+   ]
   },
   {
    "id": "plexus-sacralis-l",
@@ -42699,7 +43684,11 @@
     "extensor-hallucis-brevis-l",
     "quadratus-femoris-l"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Sakralplexus",
+    "Kreuzbeinnervengeflecht"
+   ]
   },
   {
    "id": "n-gluteus-superior-r",
@@ -42744,7 +43733,10 @@
     "tensor-fasciae-latae-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "oberer Gesäßnerv"
+   ]
   },
   {
    "id": "n-gluteus-superior-l",
@@ -42789,7 +43781,10 @@
     "tensor-fasciae-latae-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "oberer Gesäßnerv"
+   ]
   },
   {
    "id": "n-gluteus-inferior-r",
@@ -42896,7 +43891,10 @@
    "im_skript": true,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "hinterer Oberschenkelhautnerv"
+   ]
   },
   {
    "id": "n-cutaneus-femoris-posterior-l",
@@ -42923,7 +43921,10 @@
    "im_skript": true,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "hinterer Oberschenkelhautnerv"
+   ]
   },
   {
    "id": "n-ischiadicus-r",
@@ -43036,7 +44037,13 @@
     "extensor-hallucis-brevis-r",
     "quadratus-femoris-r"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Ischiasnerv",
+    "Ischias",
+    "Hüftnerv",
+    "Sitzbeinnerv"
+   ]
   },
   {
    "id": "n-ischiadicus-l",
@@ -43149,7 +44156,13 @@
     "extensor-hallucis-brevis-l",
     "quadratus-femoris-l"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Ischiasnerv",
+    "Ischias",
+    "Hüftnerv",
+    "Sitzbeinnerv"
+   ]
   },
   {
    "id": "n-tibialis-r",
@@ -43260,7 +44273,10 @@
     "opponens-digiti-minimi-r",
     "quadratus-femoris-r"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Schienbeinnerv"
+   ]
   },
   {
    "id": "n-tibialis-l",
@@ -43371,7 +44387,10 @@
     "opponens-digiti-minimi-l",
     "quadratus-femoris-l"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Schienbeinnerv"
+   ]
   },
   {
    "id": "n-plantaris-medialis-r",
@@ -43634,7 +44653,12 @@
     "extensor-digitorum-brevis-r",
     "extensor-hallucis-brevis-r"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Peroneus",
+    "Nervus peroneus communis",
+    "Nervus peronaeus communis"
+   ]
   },
   {
    "id": "n-fibularis-communis-l",
@@ -43709,7 +44733,12 @@
     "extensor-digitorum-brevis-l",
     "extensor-hallucis-brevis-l"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Peroneus",
+    "Nervus peroneus communis",
+    "Nervus peronaeus communis"
+   ]
   },
   {
    "id": "n-fibularis-superficialis-r",
@@ -43747,7 +44776,12 @@
     "fibularis-brevis-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Peroneus",
+    "Nervus peroneus superficialis",
+    "Nervus peronaeus superficialis"
+   ]
   },
   {
    "id": "n-fibularis-superficialis-l",
@@ -43785,7 +44819,12 @@
     "fibularis-brevis-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Peroneus",
+    "Nervus peroneus superficialis",
+    "Nervus peronaeus superficialis"
+   ]
   },
   {
    "id": "n-fibularis-profundus-r",
@@ -43831,7 +44870,12 @@
     "extensor-hallucis-brevis-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Peroneus",
+    "Nervus peroneus profundus",
+    "Nervus peronaeus profundus"
+   ]
   },
   {
    "id": "n-fibularis-profundus-l",
@@ -43877,7 +44921,12 @@
     "extensor-hallucis-brevis-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Peroneus",
+    "Nervus peroneus profundus",
+    "Nervus peronaeus profundus"
+   ]
   },
   {
    "id": "n-suralis-r",
@@ -44153,7 +45202,11 @@
     "interossei-dorsales-manus-r",
     "teres-major-r"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Armgeflecht",
+    "Armplexus"
+   ]
   },
   {
    "id": "plexus-brachialis-l",
@@ -44373,7 +45426,11 @@
     "interossei-dorsales-manus-l",
     "teres-major-l"
    ],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Armgeflecht",
+    "Armplexus"
+   ]
   },
   {
    "id": "n-dorsalis-scapulae-r",
@@ -44505,7 +45562,10 @@
     "serratus-anterior-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "langer Brustnerv"
+   ]
   },
   {
    "id": "n-thoracicus-longus-l",
@@ -44549,7 +45609,10 @@
     "serratus-anterior-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "langer Brustnerv"
+   ]
   },
   {
    "id": "n-suprascapularis-r",
@@ -45272,7 +46335,10 @@
     "extensor-indicis-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Speichennerv"
+   ]
   },
   {
    "id": "n-radialis-l",
@@ -45351,7 +46417,10 @@
     "extensor-indicis-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Speichennerv"
+   ]
   },
   {
    "id": "n-medianus-r",
@@ -45421,7 +46490,14 @@
     "lumbricales-manus-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Karpaltunnel",
+    "Canalis carpi",
+    "Mediannerv",
+    "Mittelarmnerv",
+    "mittlerer Armnerv"
+   ]
   },
   {
    "id": "n-medianus-l",
@@ -45491,7 +46567,14 @@
     "lumbricales-manus-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Karpaltunnel",
+    "Canalis carpi",
+    "Mediannerv",
+    "Mittelarmnerv",
+    "mittlerer Armnerv"
+   ]
   },
   {
    "id": "n-ulnaris-r",
@@ -45557,7 +46640,12 @@
     "interossei-dorsales-manus-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Musikantenknochen",
+    "Musikknochen",
+    "Ellennerv"
+   ]
   },
   {
    "id": "n-ulnaris-l",
@@ -45623,7 +46711,12 @@
     "interossei-dorsales-manus-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Musikantenknochen",
+    "Musikknochen",
+    "Ellennerv"
+   ]
   },
   {
    "id": "n-phrenicus-r",
@@ -45667,7 +46760,10 @@
     "diaphragma"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Zwerchfellnerv"
+   ]
   },
   {
    "id": "n-phrenicus-l",
@@ -45711,7 +46807,10 @@
     "diaphragma"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Zwerchfellnerv"
+   ]
   },
   {
    "id": "n-accessorius-r",
@@ -45757,7 +46856,10 @@
     "trapezius-ascendens-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "11. Hirnnerv"
+   ]
   },
   {
    "id": "n-accessorius-l",
@@ -45803,7 +46905,10 @@
     "trapezius-ascendens-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "11. Hirnnerv"
+   ]
   },
   {
    "id": "n-intercostales-r",
@@ -45853,7 +46958,11 @@
     "intercostales-interni-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Zwischenrippennerv",
+    "Interkostalnerv"
+   ]
   },
   {
    "id": "n-intercostales-l",
@@ -45903,7 +47012,11 @@
     "intercostales-interni-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Zwischenrippennerv",
+    "Interkostalnerv"
+   ]
   },
   {
    "id": "n-iliohypogastricus-r",

@@ -8,6 +8,21 @@ const TYPRANG = { muskel: 0, nerv: 1, organ: 2, band: 3, knochen: 4, knorpel: 5,
 const NERV_VORSATZ = new Set(["n", "nn", "nervus", "nervi"]);
 const NERV_ZUSCHLAG = 25; // mehr als der Abstand zwischen „gleich“ (100) und „beginnt mit“ (80)
 const SPRACHRANG = { latein: 0, begriff: 1, deutsch: 2 };
+const GLEICH = 100;
+const WORTANFANG = 60;
+const ZUSAMMENGESETZT = 50; // unter den Wortanfängen (60), über den Tippfehlern (höchstens 36)
+/** So viele gleich gute Treffer zeigt ein mehrdeutiger Begriff („Schleimbeutel“: 23 je Seite). */
+const HOECHSTENS = 48;
+// Wörter für die Art einer Struktur. Die Namen der Hüllen und Schleimbeutel sind oft nur lateinisch; ihre Art findet sie alle.
+const ARTNAMEN = {
+  kapsel: ["Kapsel", "Kapseln", "Gelenkkapsel", "Capsula"],
+  schleimbeutel: ["Schleimbeutel", "Bursa", "Bursae"],
+  sehnenscheide: ["Sehnenscheide", "Sehnenscheiden"],
+};
+const ARTWOERTER = {
+  knochen: ["knochen"], muskel: ["muskel", "muskeln"], nerv: ["nerv", "nerven"], band: ["band", "baender", "ligament"], organ: ["organ", "organe"],
+};
+const TEIL_MINDESTENS = 4; // kürzester Teil eines zusammengesetzten Worts („Knie“, „Hand“, „Band“)
 
 /** Damerau-Abstand (Optimal String Alignment). Liegt er über `max`, kommt `max + 1` zurück. */
 export function damerau(a, b, max = Infinity) {
@@ -30,6 +45,11 @@ export function damerau(a, b, max = Infinity) {
   return Math.min(vorher[b.length], max + 1);
 }
 
+/** Eingedeutschte und lateinische Schreibweise gleich machen: „Bizeps“ = „Biceps“, „Akromion“ = „Acromion“. */
+function schreibweise(text) {
+  return text.replace(/[kz]/g, "c");
+}
+
 /** Vorsatz („M.“, „Musculus“, „Lig.“, „Ligamentum“ …) fällt weg, wenn danach noch etwas kommt. */
 export function ohneVorsatz(text) {
   const woerter = text.split(" ");
@@ -45,23 +65,42 @@ export function baueIndex(strukturen) {
   const eintraege = sichtbar.map((struktur) => {
     const namen = [];
     const merke = (text, sprache) => {
-      const norm = ohneVorsatz(normalisiere(text));
+      const norm = schreibweise(ohneVorsatz(normalisiere(text)));
       if (norm) namen.push({ text: norm, woerter: norm.split(" "), sprache });
     };
     merke(struktur.latein, "latein");
     merke(struktur.deutsch, "deutsch");
-    for (const begriff of struktur.suchbegriffe ?? []) merke(begriff, "begriff");
+    for (const begriff of [...(struktur.suchbegriffe ?? []), ...(struktur.stichworte ?? [])]) merke(begriff, "begriff");
+    for (const begriff of ARTNAMEN[struktur.aussehen] ?? []) merke(begriff, "begriff");
+    // Alle Wörter der Struktur samt Körperregion und Art: für „Schleimbeutel Knie“ und „Schulterkapsel“.
+    const umfeld = schreibweise(normalisiere(struktur.region)).split(" ").filter(Boolean);
+    const art = struktur.typ === "band" && struktur.aussehen && struktur.aussehen !== "band" ? [] : (ARTWOERTER[struktur.typ] ?? []).map(schreibweise);
+    const wortschatz = [...new Set([...namen.flatMap((name) => name.woerter), ...umfeld, ...art])];
     const seite = haeufigkeit.get(struktur.latein) > 1 ? struktur.seite : undefined;
-    return { id: struktur.id, latein: struktur.latein, deutsch: struktur.deutsch ?? "", typ: struktur.typ, ebene: struktur.ebene, seite, namen };
+    return { id: struktur.id, latein: struktur.latein, deutsch: struktur.deutsch ?? "", typ: struktur.typ, ebene: struktur.ebene, seite, namen, wortschatz };
   });
   return { eintraege };
 }
 
-/** Rang eines Namens: gleich 100, beginnt mit 80, Wortanfänge 60, Tippfehler 40 − 5 × Abstand, sonst 0. */
+/** Steht das Wort am Anfang eines Worts der Struktur, ganz oder in zwei Teilen („schulter|kapsel“, auch mit Fugen-s)?
+ *  Kürzere Wörter („ISG“) müssen ganz stimmen. */
+function passtZusammen(wort, wortschatz) {
+  const beginnt = (teil) => wortschatz.some((w) => (teil.length < TEIL_MINDESTENS ? w === teil : w.startsWith(teil)));
+  if (beginnt(wort)) return true;
+  for (let i = TEIL_MINDESTENS; i <= wort.length - TEIL_MINDESTENS; i++) {
+    if (!beginnt(wort.slice(i))) continue;
+    const vorn = wort.slice(0, i);
+    if (beginnt(vorn) || (vorn.length > TEIL_MINDESTENS && vorn.endsWith("s") && beginnt(vorn.slice(0, -1)))) return true;
+  }
+  return false;
+}
+
+/** Rang eines Namens: gleich 100, beginnt mit 80, Wortanfänge 60, Tippfehler 40 − 5 × Abstand (+ 1, wenn der ganze
+ *  Name etwa so lang ist wie die Eingabe), sonst 0. */
 function bewerte(name, eingabe, woerter) {
-  if (name.text === eingabe) return 100;
+  if (name.text === eingabe) return GLEICH;
   if (name.text.startsWith(eingabe)) return 80;
-  if (woerter.every((wort) => name.woerter.some((namenswort) => namenswort.startsWith(wort)))) return 60;
+  if (woerter.every((wort) => name.woerter.some((namenswort) => namenswort.startsWith(wort)))) return WORTANFANG;
   let summe = 0;
   for (const wort of woerter) {
     const erlaubt = wort.length <= 3 ? 0 : wort.length <= 6 ? 1 : 2;
@@ -76,33 +115,54 @@ function bewerte(name, eingabe, woerter) {
     if (bester > erlaubt) return 0;
     summe += bester;
   }
-  return 40 - 5 * summe;
+  return 40 - 5 * summe + (Math.abs(name.text.length - eingabe.length) <= 2 ? 1 : 0);
 }
 
-/** Höchstens `max` Treffer {id, latein, deutsch, typ, ebene?, seite?}; Eingaben unter 2 Zeichen finden nichts.
+/** Treffer {id, latein, deutsch, typ, ebene?, seite?}, der beste zuerst; Eingaben unter 2 Zeichen finden nichts.
+ *  Höchstens `max`; nur wenn die Eingabe genau ein Name oder eine Zusammensetzung ist, die mehreren Strukturen gehört
+ *  („Rotatorenmanschette“, „Schleimbeutel Knie“), kommen alle gleich guten, höchstens `HOECHSTENS`.
  *  ebene steht nur da, wenn die Struktur eine hat (für das Ebenen-Symbol im Vorschlag). */
 export function suche(index, eingabe, max = 6) {
   const roh = normalisiere(eingabe);
-  const text = ohneVorsatz(roh);
+  const ohne = ohneVorsatz(roh);
   // Mit Vorsatz „N.“, „Nn.“, „Nervus“, „Nervi“ steht ein Nerv vor Treffern anderer Typen.
-  const nervGesucht = text !== roh && NERV_VORSATZ.has(roh.split(" ")[0]);
-  if (text.replaceAll(" ", "").length < 2) return [];
+  const nervGesucht = ohne !== roh && NERV_VORSATZ.has(roh.split(" ")[0]);
+  if (ohne.replaceAll(" ", "").length < 2) return [];
+  const text = schreibweise(ohne);
   const woerter = text.split(" ");
-  const treffer = [];
+  let treffer = [];
   for (const eintrag of index.eintraege) {
     let bester = null;
+    let benannt = 1; // 0, wenn der lateinische oder deutsche Name selbst passt, nicht nur ein Suchbegriff
     for (const name of eintrag.namen) {
       const wert = bewerte(name, text, woerter);
       if (wert <= 0) continue;
+      if (name.sprache !== "begriff" && wert >= WORTANFANG) benannt = 0;
       const kandidat = { wert, sprache: SPRACHRANG[name.sprache], laenge: name.text.length };
       if (!bester || vergleiche(kandidat, bester) < 0) bester = kandidat;
     }
-    // „N. plantaris“ meint den Nerv, auch wenn „M. plantaris“ genauer trifft: Nerven bekommen einen Zuschlag.
-    if (bester && nervGesucht && eintrag.typ === "nerv") bester.wert += NERV_ZUSCHLAG;
-    if (bester) treffer.push({ ...bester, typ: TYPRANG[eintrag.typ] ?? 9, eintrag });
+    if (bester) treffer.push({ ...bester, benannt, eintrag });
   }
-  treffer.sort((a, b) => vergleiche(a, b) || a.typ - b.typ || a.laenge - b.laenge || a.eintrag.latein.localeCompare(b.eintrag.latein, "de"));
-  return treffer.slice(0, max).map(({ eintrag: { id, latein, deutsch, typ, ebene, seite } }) => ({
+  // Beginnt kein Name so, zählen auch zusammengesetzte Wörter, Körperregion und Art; sie gehen vor Tippfehlern.
+  const hoechster = treffer.reduce((wert, t) => Math.max(wert, t.wert), 0);
+  let alleBis = GLEICH; // ab diesem Rang kommen alle Treffer, auch über `max` hinaus
+  if (hoechster <= WORTANFANG) {
+    const schon = new Set(treffer.filter((t) => t.wert === WORTANFANG).map((t) => t.eintrag));
+    const dazu = index.eintraege.filter((eintrag) => !schon.has(eintrag) && woerter.every((wort) => passtZusammen(wort, eintrag.wortschatz)));
+    if (dazu.length) {
+      const neu = new Set(dazu);
+      treffer = [...treffer.filter((t) => !neu.has(t.eintrag)), ...dazu.map((eintrag) => ({ wert: ZUSAMMENGESETZT, sprache: 0, laenge: eintrag.latein.length, benannt: 1, eintrag }))];
+      alleBis = ZUSAMMENGESETZT;
+    }
+  }
+  const alle = treffer.filter((t) => t.wert >= alleBis).length;
+  for (const t of treffer) {
+    t.typ = TYPRANG[t.eintrag.typ] ?? 9;
+    // „N. plantaris“ meint den Nerv, auch wenn „M. plantaris“ genauer trifft: Nerven bekommen einen Zuschlag.
+    if (nervGesucht && t.eintrag.typ === "nerv") t.wert += NERV_ZUSCHLAG;
+  }
+  treffer.sort((a, b) => vergleiche(a, b) || a.typ - b.typ || a.benannt - b.benannt || a.laenge - b.laenge || a.eintrag.latein.localeCompare(b.eintrag.latein, "de"));
+  return treffer.slice(0, Math.max(max, Math.min(alle, HOECHSTENS))).map(({ eintrag: { id, latein, deutsch, typ, ebene, seite } }) => ({
     id, latein, deutsch, typ, ...(ebene && { ebene }), ...(seite && { seite }),
   }));
 }
