@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 22.12.2026, zusammengefasst aus den bisherigen Chats. Letzte Arbeit am Projekt: 19.12.2026.
+Stand: 22.12.2026 (nach Liquid Glass, live).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -16,9 +16,9 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/gallant-sagan-os2tg2`** (Stand `e8a6a97`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `91f5061`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797709357-44da`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `dde05a0`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `9768a8c`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797938279-b1bd`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
@@ -33,22 +33,21 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - [x] **Webseite** über GitHub Pages
 - [x] **Recherche:** 66 Bewegungen, Normwerte, 34 klinische Fälle (nur Daten, siehe geplant)
 
-Letzter Gesamttest am 19.12.: **333 von 333 grün**.
+- [x] **Liquid Glass und kompakte Abfrage** (live 22.12.): gemeinsame Glas-Regel in `app/index.html`, Prüfungsblatt und Quiz kompakt, Kamera hält das Gefragte über dem Blatt, auch in der Auflösung
+
+Letzter Gesamttest am 22.12.: npm **379/379**, e2e **358/361**. Rot, aber schon vor dem Umbau (`e8a6a97`) in dieser Umgebung rot: `e2e/feinschliff.test.mjs` „7: Weggenommenes bleibt unabhängig von Isolierung“ (Timeout) und `e2e/quiz-mobil.test.mjs` „Abfrage starten: sofort Ladezustand“. „Notbremse … Obergrenze auf 1,5“ (`e2e/tempo.test.mjs`) scheitert nur unter Last, einzeln grün.
 
 ## 🟡 Angefangen (hier direkt anschließen)
 
-### 0. Liquid Glass und kompakte Abfrage (22.12.)
-- **Branch:** `claude/sleepy-sagan-jx6fj9` (neuer Arbeits-Branch, baut auf `claude/gallant-sagan-os2tg2` auf). Noch **nicht live**.
-- **Fertig:** Glas-Regel für alle Flächen, Kamera hält den gefragten Knochen über dem Prüfungsblatt.
-- **Läuft in eigenen Chats:** `claude/glas-pruefung`, `claude/glas-quiz`, `claude/glas-feinschliff`.
-- **Nächster Schritt:** zusammenführen, siehe `docs/superpowers/plans/2026-12-22-glas-und-kompakte-abfrage.md`.
+### 0. Glas am echten iPhone prüfen (wartet auf mich)
+- Mündliche Prüfung mit offener Tastatur (hier nur nachgestellt), Lesbarkeit auf Glas, Flüssigkeit beim Drehen und Zoomen.
+- Bekannt: Bei Knochen**punkten** kann der Rand eines großen Knochens abgeschnitten sein. SE und Handy quer: nach „Mehr“ im Quiz liegt „Weiter“ teils erst nach dem Scrollen frei.
 
 ### A. Muskelfasern
 - **Ziel:** glatte Fasern in anatomisch richtiger Richtung. Gluteus maximus schräg von medial oben nach lateral unten.
-- **Branch:** `claude/muskelfasern`, Stand `02a2b92`. Das ist **Version 1, abgelehnt**: Treppenkanten, Holzmaserung, teils waagerechte Rillen. Nicht übernehmen.
-- **Version 2:** am 19.12. am Wochenlimit abgebrochen. Änderungen sind **nicht auf GitHub**, sie liegen nur im Chat „Muskelfasern v2“ (`session_01N3Bf6NtUFCJB8PSGkmmYn2`). Betroffen: `pipeline/fasern.py`, `app/js/viewer.js`, `tests/test_fasern.py`, `app/models/muskeln.glb`. Das Modell wurde gerade neu gebaut, die Tests wurden umgeschrieben.
-- **22.12.:** Chat wieder angestoßen, soll zuerst seinen Stand pushen.
-- **Falls er weiter am Limit hängt:** Im Chat „Muskelfasern v2“ nur schreiben: „Committe und pushe deinen jetzigen Stand, sonst nichts.“ Danach im neuen Chat vom Branch weiterarbeiten. Ist der Stand dort verloren, von Version 1 aus neu ansetzen: Faserfeld glätten, Muster nach Pixelgröße filtern, Richtung je Muskel mit Pfeilbildern belegen.
+- **Branch:** `claude/muskelfasern`, Stand `4f036f7` (**Version 2**, alles gepusht, Bilder in `docs/pruefung/muskelfasern/`).
+- **Befund 22.12.:** Gesäß oben besser, aber Holzmaserung an der Brust, Zickzack an Schulter und unterem Gesäß. **Nicht übernommen.** Offene Entscheidung (ich): jetzige Fasern behalten oder Version 3.
+- **Beim Übernehmen:** Branch ändert auch `app/js/viewer.js` (Konflikte möglich); `muskeln.glb` als Artifact-Asset hochladen und `scripts/modell-assets.json` anpassen.
 - **Fertig, wenn:** Vorher-nachher-Bilder klar besser sind und alle Tests grün sind.
 - **Entwurf:** `docs/superpowers/specs/2026-12-19-muskelfasern-design.md` auf demselben Branch.
 

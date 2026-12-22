@@ -1,6 +1,6 @@
 # Liquid Glass und kompakte Abfrage – Bauplan
 
-> **Für ausführende Chats:** nur die eigene Aufgabe bauen, Test zuerst (superpowers:test-driven-development), Häkchen (`- [ ]`) pflegt die leitende Sitzung.
+> **Für ausführende Chats:** nur die eigene Aufgabe bauen, Test zuerst (superpowers:test-driven-development), Häkchen (`- [x]`) pflegt die leitende Sitzung.
 
 **Goal:** Das Gefragte bleibt in Prüfung und Quiz sichtbar, alle Flächen sind lesbares Liquid Glass.
 
@@ -33,28 +33,28 @@
 ### Task 2: Prüfungsblatt kompakt (Sonnet, Branch `claude/glas-pruefung`)
 **Files:** Modify `app/js/pruefungsblatt.js`, `app/index.html` (nur Block „P9 Mündliche Prüfung üben“), Test `e2e/pruefung.test.mjs`
 **Interfaces:** Consumes: Kamera folgt Größe, `hidden` und `style` von `#pruefung` selbst. Alle bestehenden ids bleiben (`pruefung-frage`, `-antwort`, `-antworten`, `-weiss-nicht`, `-rueck`, `-weiter`, `-beenden`, `-zu`, `-zeit`, `-band`).
-- [ ] Test: Blatt in `data-phase="gespraech"` bei der Frage ≤ 230 px hoch (393×852, 375×667); `#pruefung-antwort` anfangs ≤ 52 px, nach fünf Zeilen Text höher als vorher und ≤ 30svh; den Test „Der gefragte Knochen …“ um `["iPhone SE", 375, 667]` erweitern.
-- [ ] Test: `.ebenen` bei 393×852 im Gespräch unsichtbar, nach Beenden wieder sichtbar; bei 1194×834 immer sichtbar.
-- [ ] Test Tastatur: `--pruef-tastatur: 300px`, `--pruef-hoehe: 367px` bei 375×667 gesetzt → Frage und Feld im sichtbaren Teil, über dem Blatt bleiben ≥ 110 px frei.
-- [ ] Umsetzen: im Gespräch entfällt der Titel sichtbar (für Vorlesehilfen als `.nur-vorlesen` behalten), eine Kopfreihe aus Zähler, Zeit und „Beenden“ mit dem Balken darunter, ✕ nur in Wahl und Ende. Textfeld einzeilig, wächst bei `input`. Rückmeldung ohne das eigene Textfeld, „Weiter“ klebt unten ohne deckenden Kasten (`#182029` weg). Ebenen-Leiste per `body:has(#pruefung[data-phase="gespraech"]:not([hidden]))` im Hochformat unter 900 px aus, dabei `--dock-h: 0px`.
-- [ ] Bilder aller fünf Größen ansehen (Frage, Rückmeldung), Tests grün, einzeln committen, pushen.
+- [x] Test: Blatt in `data-phase="gespraech"` bei der Frage ≤ 230 px hoch (393×852, 375×667); `#pruefung-antwort` anfangs ≤ 52 px, nach fünf Zeilen Text höher als vorher und ≤ 30svh; den Test „Der gefragte Knochen …“ um `["iPhone SE", 375, 667]` erweitern.
+- [x] Test: `.ebenen` bei 393×852 im Gespräch unsichtbar, nach Beenden wieder sichtbar; bei 1194×834 immer sichtbar.
+- [x] Test Tastatur: `--pruef-tastatur: 300px`, `--pruef-hoehe: 367px` bei 375×667 gesetzt → Frage und Feld im sichtbaren Teil, über dem Blatt bleiben ≥ 110 px frei.
+- [x] Umsetzen: im Gespräch entfällt der Titel sichtbar (für Vorlesehilfen als `.nur-vorlesen` behalten), eine Kopfreihe aus Zähler, Zeit und „Beenden“ mit dem Balken darunter, ✕ nur in Wahl und Ende. Textfeld einzeilig, wächst bei `input`. Rückmeldung ohne das eigene Textfeld, „Weiter“ klebt unten ohne deckenden Kasten (`#182029` weg). Ebenen-Leiste per `body:has(#pruefung[data-phase="gespraech"]:not([hidden]))` im Hochformat unter 900 px aus, dabei `--dock-h: 0px`.
+- [x] Bilder aller fünf Größen ansehen (Frage, Rückmeldung), Tests grün, einzeln committen, pushen.
 
 ### Task 3: Quiz kompakt (Sonnet, Branch `claude/glas-quiz`)
 **Files:** Modify `app/js/antwortblatt.js`, `app/js/antwortarten.js`, `app/js/quizkarte.js`, `app/js/quizsteuerung.js`, `app/index.html` (nur Quiz-Regeln), Test `e2e/quiz-mobil.test.mjs`, `e2e/antwortarten.test.mjs`
 **Interfaces:** `baueArtWahl(neu, { art, beiWahl })` behält Signatur, `role="radiogroup"` und `.art-knopf[data-art]`; sie liefert künftig einen Behälter mit Knopf `.art-oeffner` (`aria-expanded`, zeigt die aktuelle Art) und der zunächst verborgenen Gruppe `.art-wahl`.
-- [ ] Test: bei offener Frage ist `#quizleiste` ≤ 60 px hoch (393×852, 375×667), auch im freien Üben.
-- [ ] Test: `.art-wahl` anfangs verborgen; Tipp auf `.art-oeffner` zeigt vier Arten ≥ 44 px; Wahl schließt das Menü, die Frage bleibt; Escape schließt.
-- [ ] Test: falsche Chip-Antwort mit langer Rückmeldung: `.antwort-meldung` höchstens zwei Zeilen plus „Mehr“ (`aria-expanded`), kein Knopf ragt aus dem Blatt.
-- [ ] Test: `.ebenen` bei 393×852 während Runde oder offener Frage unsichtbar, danach sichtbar; bei 1194×834 immer sichtbar.
-- [ ] Umsetzen; dabei zwei Mängel beheben: Schritt-Knöpfe („Innervation“, „Funktion“) überlappen mit ✓/✗, und bei Muskelfragen ist „Zeigen“ als aktive Art markiert, obwohl Chips erscheinen.
-- [ ] Bilder ansehen, Tests grün, einzeln committen, pushen.
+- [x] Test: bei offener Frage ist `#quizleiste` ≤ 60 px hoch (393×852, 375×667), auch im freien Üben.
+- [x] Test: `.art-wahl` anfangs verborgen; Tipp auf `.art-oeffner` zeigt vier Arten ≥ 44 px; Wahl schließt das Menü, die Frage bleibt; Escape schließt.
+- [x] Test: falsche Chip-Antwort mit langer Rückmeldung: `.antwort-meldung` höchstens zwei Zeilen plus „Mehr“ (`aria-expanded`), kein Knopf ragt aus dem Blatt.
+- [x] Test: `.ebenen` bei 393×852 während Runde oder offener Frage unsichtbar, danach sichtbar; bei 1194×834 immer sichtbar.
+- [x] Umsetzen; dabei zwei Mängel beheben: Schritt-Knöpfe („Innervation“, „Funktion“) überlappen mit ✓/✗, und bei Muskelfragen ist „Zeigen“ als aktive Art markiert, obwohl Chips erscheinen.
+- [x] Bilder ansehen, Tests grün, einzeln committen, pushen.
 
 ### Task 4: Glas-Feinschliff (Haiku, Branch `claude/glas-feinschliff`)
 **Files:** Modify `app/index.html` (nur `.gesten`, `.vorschlaege`, `.quellen`, `.hinweis`, Tour, Meldungen, Ebenen-Blatt), `app/js/engstellen.js`, `app/js/bewegungsblatt.js` (nur Stile), Test `e2e/glas.test.mjs`
-- [ ] Test: Kontrastmessung aus `e2e/glas.test.mjs` läuft als Schleife über `#karte`, `#heute`, `#ebenen-blatt`, `#tour`.
-- [ ] Test: in `#gesten` überlappen sich bei 393 und 375 px die Beschriftungen nicht („Zoomen · Schieben“ läuft heute in „Antippen“).
-- [ ] Umsetzen: jede dort noch deckende Fläche über dem Modell in die gemeinsame Glas-Regel aufnehmen (Selektor ergänzen, keinen eigenen Filter schreiben); Flächen ohne Modell dahinter bleiben.
-- [ ] Bilder aller fünf Größen ansehen, Tests grün, einzeln committen, pushen.
+- [x] Test: Kontrastmessung aus `e2e/glas.test.mjs` läuft als Schleife über `#karte`, `#heute`, `#ebenen-blatt`, `#tour`.
+- [x] Test: in `#gesten` überlappen sich bei 393 und 375 px die Beschriftungen nicht („Zoomen · Schieben“ läuft heute in „Antippen“).
+- [x] Umsetzen: jede dort noch deckende Fläche über dem Modell in die gemeinsame Glas-Regel aufnehmen (Selektor ergänzen, keinen eigenen Filter schreiben); Flächen ohne Modell dahinter bleiben.
+- [x] Bilder aller fünf Größen ansehen, Tests grün, einzeln committen, pushen.
 
 ### Task 5: Zusammenführen (leitende Sitzung)
-- [ ] Branches nacheinander mergen, Diff lesen, alle Tests, Bilder, `npm run web`, danach Freigabe zum Veröffentlichen holen.
+- [x] Branches nacheinander mergen, Diff lesen, alle Tests, Bilder, `npm run web`, danach Freigabe zum Veröffentlichen holen.
