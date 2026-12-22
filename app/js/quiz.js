@@ -11,12 +11,15 @@ export function abfragbar(struktur) {
   return struktur.typ in EBENE_DER_ART;
 }
 
+/** Wird diese Struktur auch wirklich gefragt? Bänder, die nicht im Skript stehen (Kapseln, Schleimbeutel …), sind nur zum
+ *  Ansehen. Gilt für Quiz, Kapitel und mündliche Prüfung gleich. */
+export const wirdGefragt = (struktur) => abfragbar(struktur) && !(struktur.typ === "band" && struktur.im_skript === false);
+
 /** Abfragbare Strukturen eingeschalteter Ebenen, ein Eintrag je Schlüssel (links/rechts zusammen), in Datenreihenfolge. */
 export function vorrat(strukturen, ebenenAn) {
   const eintraege = new Map();
   for (const struktur of strukturen) {
-    if (struktur.typ === "band" && struktur.im_skript === false) continue; // Bänder, die nicht im Skript stehen
-    if (!abfragbar(struktur) || !ebenenAn[EBENE_DER_ART[struktur.typ]]) continue;
+    if (!wirdGefragt(struktur) || !ebenenAn[EBENE_DER_ART[struktur.typ]]) continue;
     const key = schluessel(struktur);
     if (!eintraege.has(key)) eintraege.set(key, { schluessel: key, ids: [] });
     eintraege.get(key).ids.push(struktur.id);

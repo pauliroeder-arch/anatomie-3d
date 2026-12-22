@@ -49,3 +49,31 @@ test("Der Schalter zeigt alle Hüllen und nimmt sie wieder weg; die isolierte Ba
   await seite.waitForFunction(() => !window.__atlas.viewer.objekte.get("capsula-coxae-r").visible);
   await seite.evaluate(() => window.__atlas.allesZeigen());
 });
+
+test("Bandebene isoliert, dann eine Kapsel gewählt: sie ist zu sehen", async () => {
+  await seite.evaluate(async () => { await window.__atlas.isoliereEbene("baender"); window.__atlas.waehle("capsula-genus-r"); });
+  assert.equal(await zuSehen("capsula-genus-r"), true);
+  assert.equal(await zuSehen("capsula-coxae-r"), false);
+  await seite.evaluate(() => { window.__atlas.waehle(null); window.__atlas.allesZeigen(); });
+});
+
+test("Im Quiz und beim Zeigen treten eingeschaltete Hüllen zurück und kommen danach wieder", async () => {
+  await seite.evaluate(() => window.__atlas.zeigeHuellen(true));
+  assert.equal(await zuSehen("capsula-genus-r"), true);
+  await seite.evaluate(() => window.__atlas.quiz.setzeAn(true));
+  assert.equal(await zuSehen("capsula-genus-r"), false);
+  assert.equal(await seite.evaluate(() => document.getElementById("huellen-an").checked), true);
+  await seite.evaluate(() => window.__atlas.quiz.setzeAn(false));
+  assert.equal(await zuSehen("capsula-genus-r"), true);
+  await seite.evaluate(() => { window.__atlas.huellenRuhen("a", true); window.__atlas.huellenRuhen("b", true); window.__atlas.huellenRuhen("a", false); });
+  assert.equal(await zuSehen("capsula-genus-r"), false);
+  await seite.evaluate(() => window.__atlas.huellenRuhen("b", false));
+  assert.equal(await zuSehen("capsula-genus-r"), true);
+});
+
+test("Bänder aus: auch der Schalter der Hüllen steht auf aus", async () => {
+  await seite.evaluate(() => window.__atlas.zeigeEbene("baender", false));
+  assert.equal(await seite.evaluate(() => document.getElementById("huellen-an").checked), false);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("baender", true));
+  assert.equal(await zuSehen("capsula-genus-r"), false);
+});

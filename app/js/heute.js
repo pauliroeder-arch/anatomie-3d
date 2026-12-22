@@ -2,7 +2,7 @@
 // Schwächen und der Speicherstand `heute` { ziel, zielZ, log, zuletzt }. Tage sind Lerntag-Nummern aus `tagVon`
 // (Wechsel um 04:00 Uhr). Alles hier ist freundlich gemeint: nichts wird bestraft, Zahlen kommen nur aus echten Antworten.
 import { tagVon } from "./leitner.js";
-import { EBENE_DER_ART, abfragbar } from "./quiz.js";
+import { EBENE_DER_ART, wirdGefragt } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
 
 export const ZIELE = [5, 10, 20];
@@ -187,7 +187,7 @@ export function kapitelId(struktur) {
 export function kapitelAus(strukturen) {
   const kapitel = new Map();
   for (const s of strukturen) {
-    if (!abfragbar(s)) continue;
+    if (!wirdGefragt(s)) continue;
     const id = kapitelId(s);
     if (!kapitel.has(id)) {
       const ebene = EBENE_DER_ART[s.typ];

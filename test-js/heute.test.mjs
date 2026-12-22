@@ -1,6 +1,8 @@
 // Lernzentrale „Heute“: Tagesziel, Serie (Ruhetag, Tageswechsel 04:00), Kapitel, Schwächen, Migration.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { vorrat } from "../app/js/quiz.js";
 import {
   FEHLER_TAGE, MIN_FEHLER, ZAEHLER_TAGE, faelligVon, heuteKanon, heuteLeer, kapitelAus, kapitelId, kapitelSortiert, kapitelStand,
   merkeZuletzt, meldeAntwort, normalisiereHeute, schwaechen, serie, serienText, setzeZiel, tagesStand, vereinigeHeute, wochentag, zielText,
@@ -126,6 +128,15 @@ test("Kapitel: Ebene × Region, Seiten zählen einmal, Knorpel und Organe nicht"
   assert.deepEqual(kapitel.map((k) => [k.id, k.schluessel.length]), [["muskeln|Arm", 2], ["knochen|Fuß", 2], ["muskeln|Weitere", 1]]);
   assert.equal(kapitel[0].titel, "Muskeln · Arm");
   assert.equal(kapitelId(STRUKTUREN[0]), "muskeln|Arm");
+});
+
+test("Kapitel zählen nur, was das Quiz auch fragt: Bänder außerhalb des Skripts nicht, leere Kapitel entfallen", () => {
+  const { strukturen } = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
+  const gefragt = new Set(vorrat(strukturen, { knochen: true, baender: true, muskeln: true, nerven: true }).map((e) => e.schluessel));
+  const kapitel = kapitelAus(strukturen);
+  for (const k of kapitel) assert.deepEqual(k.schluessel.filter((key) => !gefragt.has(key)), [], k.titel);
+  assert.equal(kapitel.some((k) => k.id === "baender|Kopf"), false);
+  assert.ok(kapitel.some((k) => k.id === "baender|Knie"));
 });
 
 test("Kapitelstand: sicher gewusst = geschafft und nicht zuletzt „Nochmal“; Sortierung angefangen zuerst", () => {

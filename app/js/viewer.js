@@ -26,7 +26,6 @@ const MUSKEL = 0x9e3b35;
 const SEHNE = 0xd9d5ca; // silbrig-weiß
 const SEHNE_RAUHEIT = 0.4; // Sehnen glänzen etwas mehr als der Muskelbauch
 const ROENTGEN = 0.2; // Deckkraft der Strukturen, die die gewählte verdecken (Röntgenblick)
-const ROENTGEN_PAUSE = 600; // ms: höchstens so oft wird die Verdeckung beim Drehen geprüft (danach einmal in Ruhe)
 const GELENK_RADIUS = 0.06; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
 // Aussehen je Gewebe: Farbe, Rauheit, eigene Deckkraft (Schleimbeutel scheinen durch), Versatz zur Kamera (dünner
@@ -40,7 +39,7 @@ const AUSSEHEN = {
   fett: { farbe: 0xe5c46a, rauheit: 0.6 },
   schleimbeutel: { farbe: 0xbcd6ea, rauheit: 0.3, deckkraft: 0.45 },
   // Hüllen (Gelenkkapsel, Sehnenscheide): durchscheinend und beim Start aus, sonst verdecken sie alles darin.
-  kapsel: { farbe: 0xe6d3b8, rauheit: 0.4, deckkraft: 0.5, huelle: true },
+  kapsel: { farbe: 0xa98bdc, rauheit: 0.4, deckkraft: 0.55, huelle: true },
   sehnenscheide: { farbe: 0x9fd0d6, rauheit: 0.3, deckkraft: 0.55, huelle: true },
   knorpel: { farbe: 0xc9dcef, rauheit: 0.25, versatz: true },
   nerv: { farbe: 0xe3bd3f, rauheit: 0.45 },
@@ -239,7 +238,6 @@ class Viewer {
   #zeiger = new Map();
   #strahl = new THREE.Raycaster();
   #roentgen = new Set(); // IDs der Netze vor der gewählten Struktur, die für die Dauer der Auswahl durchsichtig sind
-  #roentgenZeit = 0;
   #mit = [];
   #roentgenTimer = null;
   #schwerpunkte = new Map();
@@ -249,6 +247,8 @@ class Viewer {
   #regionAus = new Set(); // IDs der Strukturen anderer Regionen (Regions-Filter): nicht zu sehen, nicht antippbar
   #huellen = new Set(); // IDs der Gelenkkapseln und Sehnenscheiden
   #huellenAn = false; // Schalter „Kapseln und Sehnenscheiden“
+  #huellenRuhen = false; // Quiz und „Zeigen“: eingeschaltete Hüllen treten zurück, sonst fangen sie die Tipps ab
+  #ganzeEbene = false; // isoliert ist eine Ebene, nicht einzelne Strukturen: über Hüllen entscheidet dann der Schalter
   #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
   #durchsicht = new Map(); // Ebene → Anteil 0–0,8
   #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
@@ -702,7 +702,7 @@ class Viewer {
     if (!ausSchleife || jetzt - this.#letzteBewegung > RUHE_MS) this.#bildzeiten = [];
     else this.#bildzeiten.push(this.bildzeitHaken ?? jetzt - this.#letzteBewegung);
     this.#letzteBewegung = jetzt;
-    this.#planeRoentgen(jetzt);
+    this.#planeRoentgen();
     if (this.#bildzeiten.length > NOTBREMSE_BILDER) this.#bildzeiten.shift();
     if (this.#obergrenze > OBERGRENZE_NOT && this.#bildzeiten.length >= NOTBREMSE_BILDER) {
       const mittel = this.#bildzeiten.reduce((a, b) => a + b, 0) / this.#bildzeiten.length;
@@ -921,7 +921,7 @@ class Viewer {
     const vorher = this.#auswahl;
     this.#auswahl = struktur;
     // Eine Hülle ist bei ausgeschaltetem Schalter nur zu sehen, solange sie gewählt ist.
-    if (!this.#huellenAn && [vorher?.id, struktur?.id, ...this.#mit].some((id) => this.#huellen.has(id))) this.#sichtbarkeitNeu();
+    if ([vorher?.id, struktur?.id, ...this.#mit].some((id) => this.#huellen.has(id))) this.#sichtbarkeitNeu();
     this.#markiere();
     this.#materialien();
     const anker = struktur && !selbst ? (struktur.anker ?? []).slice(0, MAX_ANKER) : [];
@@ -1020,16 +1020,12 @@ class Viewer {
     this.#materialien();
   }
 
-  /** Beim Drehen nachführen, gedrosselt: höchstens alle ROENTGEN_PAUSE ms (nicht nach der Notbremse), sonst erst in Ruhe. */
-  #planeRoentgen(jetzt) {
+  /** Nach dem Drehen nachführen: erst in Ruhe. Die Prüfung schickt 64 Strahlen durch alle Netze und hielt sonst jedes
+   *  Drehen mit gewählter Struktur an. */
+  #planeRoentgen() {
     if (!this.#auswahl && !this.#roentgen.size) return;
     clearTimeout(this.#roentgenTimer);
     this.#roentgenTimer = setTimeout(() => this.#fuehreRoentgenAus(), RUHE_MS + 50);
-    if (this.#obergrenze > OBERGRENZE_NOT && jetzt - this.#roentgenZeit > ROENTGEN_PAUSE) {
-      this.#roentgenZeit = jetzt;
-      this.#fuehreRoentgenAus();
-      this.#roentgenTimer = setTimeout(() => this.#fuehreRoentgenAus(), RUHE_MS + 50);
-    }
   }
 
   /** Blickrichtung (von der Mitte zur Kamera) mit den wenigsten verdeckten Sichtpunkten unter zwölf Richtungen rund
@@ -1387,11 +1383,12 @@ class Viewer {
 
   /** Isolieren: nur diese Knochen zeigen, null zeigt wieder alle. Unbekannte IDs zählen nicht; bleibt keine übrig,
    *  ändert sich nichts (Rückgabe false). Isoliert darf die Kamera bis auf 3 cm heran, sonst bis auf 8 cm. */
-  isoliere(ids) {
+  isoliere(ids, { ganzeEbene = false } = {}) {
     const bekannt = ids ? ids.filter((id) => this.objekte.has(id)) : null;
     if (bekannt && !bekannt.length) return false;
     // Die ganze Wunschliste merken: Ebenen, die erst später laden (Muskeln eines Nervs), gehören dann dazu.
     this.#isoliert = ids ? [...ids] : null;
+    this.#ganzeEbene = Boolean(ids && ganzeEbene);
     for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id) && !this.#verborgen(netz.userData.id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
     this.#baueMarker();
@@ -1403,7 +1400,8 @@ class Viewer {
    *  selbst gewählt oder isoliert. */
   #verborgen(id) {
     if (this.#regionAus.has(id)) return true;
-    return this.#huellen.has(id) && !this.#huellenAn && this.#auswahl?.id !== id && !this.#mit.includes(id) && !this.#isoliert?.includes(id);
+    if (!this.#huellen.has(id) || (this.#huellenAn && !this.#huellenRuhen)) return false;
+    return this.#auswahl?.id !== id && !this.#mit.includes(id) && (this.#ganzeEbene || !this.#isoliert?.includes(id));
   }
 
   istHuelle(id) {
@@ -1413,6 +1411,15 @@ class Viewer {
   /** Schalter „Kapseln und Sehnenscheiden“. */
   setzeHuellen(an) {
     this.#huellenAn = Boolean(an);
+    this.#sichtbarkeitNeu();
+    this.#markiere();
+    this.zeichneBald();
+  }
+
+  /** Hüllen für die Dauer einer Übung zurücktreten lassen; der Schalter behält seinen Stand. */
+  setzeHuellenRuhen(an) {
+    if (this.#huellenRuhen === Boolean(an)) return;
+    this.#huellenRuhen = Boolean(an);
     this.#sichtbarkeitNeu();
     this.#markiere();
     this.zeichneBald();

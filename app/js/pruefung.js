@@ -1,6 +1,6 @@
 // „Mündliche Prüfung üben“: Gesprächsfolge, Rückmeldung, Zeitbudget und Ende-Übersicht. Rein, ohne DOM, ohne KI.
 // Bewertet wird nur gegen Kartenzeilen (bewertung.js); Nachfragen gibt es nur, wo Daten dafür da sind.
-import { kernWerte, EBENE_DER_ART } from "./quiz.js";
+import { kernWerte, EBENE_DER_ART, wirdGefragt } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
 import { bewerteAntwort, kernbegriffe, woerter, wortGrenze } from "./bewertung.js";
 import { damerau } from "./suche.js";
@@ -149,7 +149,7 @@ export function planeGespraech({ strukturen, schluesselListe, dauer = STANDARD_D
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
-    if (!(s.typ in EBENE_DER_ART) || s.typ === "teil") continue;
+    if (!wirdGefragt(s) || s.typ === "teil") continue;
     const key = schluessel(s);
     if (!vertreter.has(key) || (vertreter.get(key).seite !== "rechts" && s.seite === "rechts")) vertreter.set(key, s);
   }

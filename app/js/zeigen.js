@@ -52,6 +52,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], doppelMs = DO
     const l = lauf;
     lauf = null;
     nr += 1;
+    atlas.huellenRuhen?.("zeigen", false);
     zeit.loesche(l.schildTimer);
     zeit.loesche(l.wartet?.timer);
     setzeMarkierung();
@@ -64,6 +65,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], doppelMs = DO
   function zeigeAuf({ ziele, modus = "eine", ebenen = [], mindestens, beiTreffer, beiFehl, beiAuswahl, beiFertig }) {
     const vorher = lauf ? lauf.vorher : atlas.tippZiel?.() ?? null;
     if (lauf) abbrechen();
+    atlas.huellenRuhen?.("zeigen", true);
     const mein = ++nr;
     // Ziele außerhalb der Region sind nicht antippbar: sie zählen nicht mit.
     const erlaubt = (key) => (idsVon(key) ?? []).some((id) => !nachId.get(id) || (atlas.regionErlaubt?.(nachId.get(id)) ?? true));

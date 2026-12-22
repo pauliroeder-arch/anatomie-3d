@@ -441,6 +441,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   function setzeAn(neu) {
     neu = Boolean(neu);
     if (neu === an) return;
+    atlas.huellenRuhen?.("quiz", neu);
     if (neu) {
       an = true;
       ui.setzeQuiz(true);

@@ -189,6 +189,7 @@ function geheZurueck() {
 atlas.zeigeEbene = async (name, an) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
   anzeige[name] = Boolean(an);
+  if (name === "baender" && !an && huellenAn) atlas.zeigeHuellen(false); // ohne Bandebene zeigt auch dieser Schalter „aus“
   ui.aktualisiereEbenenBlatt();
   atlas.quiz?.aktualisiere(); // der Gesamtstand des Quiz hängt von den eingeschalteten Ebenen ab
   if (anzeige[name] && !atlas.viewer.ebenen.has(name)) {
@@ -247,8 +248,8 @@ atlas.allesZeigen = () => {
 atlas.isoliereEbene = async (name) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
   if (!(await atlas.zeigeEbene(name, true))) return false;
-  const ids = [...atlas.viewer.objekte].filter(([id, netz]) => netz.userData.ebene === name && (huellenAn || !atlas.viewer.istHuelle(id))).map(([id]) => id);
-  if (!ids.length || !atlas.viewer.isoliere(ids)) return false;
+  const ids = [...atlas.viewer.objekte].filter(([id, netz]) => netz.userData.ebene === name).map(([id]) => id);
+  if (!ids.length || !atlas.viewer.isoliere(ids, { ganzeEbene: true })) return false;
   isolierung = { an: true, ids, ebene: name };
   ui.setzeIsoliert(true);
   const rahmen = atlas.viewer.rahmenVonObjekten(ids);
@@ -259,13 +260,24 @@ atlas.isoliereEbene = async (name) => {
 /** Gelenkkapseln und Sehnenscheiden zeigen (beim Start aus, sie umhüllen alles darin); „an“ schaltet die Bänder mit ein. */
 let huellenAn = false;
 atlas.zeigeHuellen = async (an) => {
-  huellenAn = Boolean(an);
-  atlas.viewer?.setzeHuellen(huellenAn);
-  const schalter = document.getElementById("huellen-an");
-  if (schalter) schalter.checked = huellenAn;
-  // War die Bandebene als Ganzes isoliert, gehören die Hüllen jetzt dazu oder nicht mehr.
-  if (isolierung.an && isolierung.ebene === "baender") return atlas.isoliereEbene("baender");
-  return huellenAn ? atlas.zeigeEbene("baender", true) : true;
+  const setze = (wert) => {
+    huellenAn = wert;
+    atlas.viewer?.setzeHuellen(wert);
+    const schalter = document.getElementById("huellen-an");
+    if (schalter) schalter.checked = wert;
+  };
+  setze(Boolean(an));
+  if (!huellenAn || anzeige.baender) return true;
+  const ok = await atlas.zeigeEbene("baender", true);
+  if (!ok) setze(false); // Bänder nicht geladen: der Schalter soll nichts versprechen
+  return ok;
+};
+/** Während Quiz und „Zeigen“ treten eingeschaltete Hüllen zurück (`grund` je Übung); danach sind sie wieder da. */
+const huellenGruende = new Set();
+atlas.huellenRuhen = (grund, an) => {
+  if (an) huellenGruende.add(grund);
+  else huellenGruende.delete(grund);
+  atlas.viewer?.setzeHuellenRuhen(huellenGruende.size > 0);
 };
 document.getElementById("huellen-an")?.addEventListener("change", (e) => atlas.zeigeHuellen(e.target.checked));
 
@@ -558,6 +570,7 @@ atlas.quizRahme = (struktur) => {
 // Das ist nur eine Sicht des Viewers: die Isolierung des Nutzers (`isolierung`), Ebenen und Region bleiben unberührt und
 // kommen wieder, sobald `atlas.quizZeige(null)` oder eine Frage zu etwas anderem sie aufhebt (im Fokus: zurück auf den Pool).
 let quizIsoliert = false;
+const isoliereWieVorher = () => atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null, { ganzeEbene: Boolean(isolierung.ebene) });
 atlas.quizZeige = (struktur) => {
   const knochenArt = struktur && ["knochen", "teil", "punkt"].includes(struktur.typ);
   const ids = knochenArt ? sichtbarVon(struktur).filter((id) => atlas.viewer?.objekte.has(id)) : [];
@@ -565,7 +578,8 @@ atlas.quizZeige = (struktur) => {
     if (!fokusKugel) atlas.fokusRing(null);
     if (quizIsoliert) {
       quizIsoliert = false;
-      atlas.viewer?.isoliere(fokusSichtbar ?? (isolierung.an ? isolierung.ids : null));
+      if (fokusSichtbar) atlas.viewer?.isoliere(fokusSichtbar);
+      else isoliereWieVorher();
     }
     return false;
   }
@@ -609,7 +623,7 @@ atlas.fokusAus = () => {
   fokusSichtbar = null;
   quizIsoliert = false;
   atlas.fokusRing(null);
-  atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null);
+  isoliereWieVorher();
   const vorher = fokusEbenenVorher;
   fokusEbenenVorher = null;
   if (!vorher) return;

@@ -264,3 +264,8 @@ test("Falsch Genanntes wird nicht gutgeschrieben, Unvollständiges auch nicht", 
   assert.deepEqual(a.schritt.felder, ["U", "A", "I"]);
   assert.deepEqual(a.vorab, []);
 });
+
+test("planeGespraech: nur Strukturen aus dem Skript, keine Kapsel und keine Sehnenscheide", () => {
+  const fremd = strukturen.filter((x) => x.typ === "band" && x.im_skript === false).map(schluessel);
+  assert.equal(planeGespraech({ strukturen, schluesselListe: fremd, dauer: 15, zufall: () => 0.5, kontext, engstellen }).length, 0);
+});
