@@ -90,6 +90,8 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle al
   assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), touren, "Touren eingebettet");
   const bewegungen = JSON.parse(await readFile(new URL("../app/data/bewegungen.json", import.meta.url), "utf8"));
   assert.deepEqual(JSON.parse(inhalt(seite, "daten-bewegungen")), bewegungen, "Bewegungen eingebettet");
+  const faelle = JSON.parse(await readFile(new URL("../app/data/faelle.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-faelle")), faelle, "Fälle eingebettet");
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
   assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
 });

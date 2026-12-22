@@ -235,6 +235,7 @@ class Viewer {
   #strahl = new THREE.Raycaster();
   #roentgen = new Set(); // IDs der Netze vor der gewählten Struktur, die für die Dauer der Auswahl durchsichtig sind
   #roentgenZeit = 0;
+  #mit = [];
   #roentgenTimer = null;
   #schwerpunkte = new Map();
   #schildAnker = null;
@@ -400,10 +401,13 @@ class Viewer {
     return { links, rechts: parseFloat(css.paddingRight) || 0 };
   }
 
-  /** Das Ebenen-Blatt, wenn es offen ist. */
+  /** Das Ebenen-Blatt oder das Fall-Blatt, wenn eines offen ist. */
   #blatt() {
-    const blatt = document.getElementById("ebenen-blatt");
-    return blatt && !blatt.hidden && blatt.offsetHeight ? blatt : null;
+    for (const id of ["ebenen-blatt", "faelle"]) {
+      const blatt = document.getElementById(id);
+      if (blatt && !blatt.hidden && blatt.offsetHeight && !blatt.classList.contains("weg")) return blatt;
+    }
+    return null;
   }
 
   /** Das Blatt der Karte (Handy: fest über dem Dock) deckt unten einen Teil der Bühne ab. Gibt {oben, unten} des
@@ -428,7 +432,7 @@ class Viewer {
       const flaeche = this.container.getBoundingClientRect();
       if (getComputedStyle(blatt).position !== "absolute") unten = Math.max(unten, flaeche.bottom - blatt.getBoundingClientRect().top + 8);
       // Querformat: Die Kopfleiste (Suche, Quiz, Info) liegt rechts oben über der Bühne; der Rahmen beginnt darunter.
-      const kopf = document.querySelector(".kopf")?.getBoundingClientRect();
+      const kopf = blatt.id === "ebenen-blatt" ? document.querySelector(".kopf")?.getBoundingClientRect() : null;
       if (kopf && kopf.width < flaeche.width * 0.8 && kopf.bottom > flaeche.top) obenFrei = Math.max(obenFrei, kopf.bottom - flaeche.top + 8);
       verdeckt = true;
     }
@@ -861,8 +865,9 @@ class Viewer {
    *  und die Muskeln seines Gebiets normal (über Äste halb blass), alles andere blass. Teil oder
    *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker (mit `schild: false`
    *  geleert und verborgen). null hebt alles auf. */
-  waehle(struktur, { fliegen = false, schild = true, glimm = false } = {}) {
+  waehle(struktur, { fliegen = false, schild = true, glimm = false, mit = [] } = {}) {
     this.#glimm = Boolean(glimm);
+    this.#mit = struktur ? mit : []; // weitere Netze der Auswahl (Fall-Lösung aus mehreren Strukturen)
     const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
     const nerv = struktur?.typ === "nerv";
     this.#eigen = !struktur
@@ -872,6 +877,7 @@ class Viewer {
         : selbst
           ? [struktur.id]
           : (struktur.knochen ?? []);
+    if (this.#mit.length) this.#eigen.push(...this.#mit);
     this.#schwach = new Set(nerv ? (struktur.gebiet_schwach ?? []) : []);
     this.#laehmung = null;
     this.#auswahl = struktur;
@@ -943,7 +949,15 @@ class Viewer {
     let neu = new Set();
     if (struktur) {
       this.kamera.updateMatrixWorld();
-      const { anteil, netze } = this.#verdeckung(struktur, this.kamera.position);
+      let { anteil, netze } = this.#verdeckung(struktur, this.kamera.position);
+      // Mehrere gesuchte Strukturen: jede darf frei zu sehen sein, keine verdeckt die andere durchsichtig.
+      const mitNetze = this.#mit.map((id) => this.objekte.get(id)).filter(Boolean);
+      for (const id of this.#mit) {
+        const v = this.#verdeckung({ id, typ: "muskel" }, this.kamera.position);
+        anteil = Math.max(anteil, v.anteil);
+        for (const netz of v.netze) netze.add(netz);
+      }
+      if (mitNetze.length) for (const netz of [...mitNetze, this.objekte.get(struktur.id)]) netze.delete(netz);
       if (anteil > 0.08) {
         // Auch alles, was im Gelenk um die Struktur liegt (z. B. die Patella hinter dem Kreuzband), liegt sonst als
         // helle Fläche im Bild: durchsichtig wie die Verdecker.
@@ -952,7 +966,7 @@ class Viewer {
         if (rahmen) {
           const kugel = new THREE.Sphere(rahmen.mitte, Math.max(rahmen.radius, GELENK_RADIUS));
           for (const netz of this.objekte.values()) {
-            const frei = netz.visible && !eigene.has(netz) && !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1 && this.ebenen.get(netz.userData.ebene)?.visible;
+            const frei = netz.visible && !eigene.has(netz) && !mitNetze.includes(netz) && !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1 && this.ebenen.get(netz.userData.ebene)?.visible;
             if (frei && new THREE.Box3().setFromObject(netz).intersectsSphere(kugel)) netze.add(netz);
           }
         }
