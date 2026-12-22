@@ -23,7 +23,7 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | Drehpunkt folgt Zoom | session_01N3Bf6QSniAh5XgLAQC9qcX | claude/drehpunkt | viewer.js Steuerung | **live 16:01** (+ Zoom-Grenze, Kameraflug-Test stabil; e2e 329/329) – abgeschlossen |
 | ZNS (Rückenmark + Gehirn in Nerven-Ebene) | session_01N3Bf6P59hD4LMkeBcTGA6t | claude/zns | nerven.glb, organe.glb, Tour | **live 20:43** (e2e 333/333; Artifact `1797709357-44da`, Web `91f5061`) – abgeschlossen |
 | Muskelfasern (Faserrichtung je Muskel) | v1 session_01N3Bf6Ns5fDt67pTn6TNCor (Limit) → **v2 session_01N3Bf6NtUFCJB8PSGkmmYn2** | claude/muskelfasern | pipeline/fasern.py, viewer.js MUSKEL_FASERN, muskeln.glb | v1 abgelehnt; v2 läuft ab 20:35 (glattes Feld, fwidth-Filter, Richtungsbeleg) |
-| Fall-Modus | session_01N3Bf6NGdEAuNnd7yW2VT5t | claude/modus-faelle | faelle*.js, app/data/faelle.json, Heute-Einstieg | **läuft ab 22.12. 12:14** |
+| Fall-Modus | session_01N3Bf6NGdEAuNnd7yW2VT5t | claude/modus-faelle | faelle*.js, app/data/faelle.json | **live 13:08** (zusammen mit Liquid Glass) – abgeschlossen |
 | P11 Haut + Tasten | session_01N3Bf6N5wnSt96p4fhjeErC | claude/p11-haut-tasten | haut.glb (neu, Asset!), viewer.js Ebene, Ebenen-Blatt, Heute-Einstieg | **läuft ab 12:20** (Haut nicht als 7. Dock-Knopf, sondern im Ebenen-Blatt) |
 | Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **gemergt 22.12. 12:20** (26 tastbare Strukturen; Prüfskript 0 Fehler; Ausgangsstellungen in keiner Quelle) – abgeschlossen. Nächster Schritt: Haut-Ebene + Tast-Übung bauen |
 | Knochen-Relief (Teil A) + Röntgenblick | session_01N3Bf6LSfR2H3ffZq6JNGS9 | claude/knochen-relief | pipeline/relief.py, viewer.js, knochen.glb | gemergt inkl. Folge (Patella durchsichtig, Eis-Glimmen) 00:08 – abgeschlossen |
@@ -103,6 +103,8 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 22.12. 12:14: Nutzer „weiter geht“ → Fall-Modus gestartet, Tasten-Recherche erneut angestoßen; Muskelfasern v2 läuft (WIP Stromfunktion).
 
 - 22.12. 12:55: **Zweite leitende Sitzung entdeckt** (Branch `claude/sleepy-sagan-jx6fj9`): hat „Liquid Glass“, kompaktes Quiz/Prüfungsblatt, PWA-Höhe gebaut und selbst veröffentlicht (Artifact `1797938279-b1bd`, Web `9768a8c`). Ihr Branch (17 Commits, Basis e8a6a97) in gallant gemergt (konfliktfrei, npm test 390). Vor jedem Release: get_artifact-Version prüfen und fremde Branches mergen. Fall-Modus + Tasten-Daten sind nur bei uns.
+
+- 22.12. 13:08: **Release kombiniert (Fall-Modus + Tasten-Daten + Liquid Glass der anderen Sitzung)** – e2e 371/372 (Notbremse, einzeln grün); Artifact → `1797941282-90f5`; lernatlas → `be5e8e7`.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.
