@@ -488,7 +488,8 @@ for (const geraet of ["iPhone SE hoch", "iPhone 15 quer", "iPhone SE quer"]) {
     await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
     await seite.evaluate((id) => window.__atlas.quiz.tipp(id), MUSKEL);
     await seite.locator('#karte .quiz-schritt[data-feld="Funktion"]').click();
-    await seite.locator("#karte .antwort-chip").first().click();
+    // immer eine falsche Antwort: nur dann steht die lange Rückmeldung da (richtige Lösung und ganze Karte)
+    await seite.locator("#karte .antwort-chip", { hasNotText: "stärkster" }).first().click();
     await seite.locator("#karte .antwort-mehr").click();
     const messen = () =>
       seite.evaluate((id) => {
