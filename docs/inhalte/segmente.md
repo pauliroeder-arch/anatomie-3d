@@ -20,7 +20,7 @@ Stand 22.12.2026. Ergänzt in der Spalte „Innervation (I)“ von `content/zusa
 | Adductor magnus | N. obturatorius L2–L4, N. tibialis L4–L5 | L3, L4 |
 | Gracilis | L2–L4 | L2, L3 |
 | Biceps femoris (beide Köpfe) | L5–S2 | L5, S1 |
-| Tibialis anterior | L5–S1 | L4, L5 |
+| Tibialis anterior | L5–S1, nach anderer Quelle L4–L5 (prüfungsrelevant, deshalb beide) | L4, L5 |
 | Extensor hallucis longus | L4–S1 | L5, S1 |
 | Gastrocnemius | S1–S2 | S1–S2 (L5) |
 | Soleus | S1–S2 | L5, S1 |
