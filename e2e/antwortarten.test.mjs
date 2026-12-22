@@ -131,6 +131,8 @@ async function chipsRichtig(seite, struktur, { weiter = true } = {}) {
 }
 const escape = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const oeffneArten = (seite) => blatt(seite).locator(".art-oeffner").click();
+
 /** Tippflächen mindestens 44 px (ein sichtbarer Knopf darf kleiner sein, wenn sein Rand die Tippfläche vergrößert). */
 async function pruefeTippflaechen(seite, selektor) {
   const kleine = await seite.locator(selektor).evaluateAll((knoepfe) =>
@@ -371,6 +373,7 @@ test("Antwortart wählen: Auswahl wirkt sofort, wird pro Gerät gemerkt, Freitex
   const { seite } = g;
   await starteRunde(seite);
   assert.equal(await blatt(seite).locator(".art-knopf[aria-checked=true]").textContent(), "Zeigen"); // Vorgabe
+  await oeffneArten(seite);
   await blatt(seite).getByRole("radio", { name: "Freitext (Profi)" }).click();
   await blatt(seite).locator("input").first().waitFor();
   assert.equal(await blatt(seite).locator(".art-knopf[aria-checked=true]").textContent(), "Text");
@@ -381,6 +384,7 @@ test("Antwortart wählen: Auswahl wirkt sofort, wird pro Gerät gemerkt, Freitex
   await starteRunde(seite);
   assert.equal(await blatt(seite).locator(".art-knopf[aria-checked=true]").textContent(), "Text");
   // Pfeiltaste wechselt in der Radiogruppe
+  await oeffneArten(seite);
   await blatt(seite).locator(".art-knopf[aria-checked=true]").focus();
   await seite.keyboard.press("ArrowRight"); // Text → Zeigen (ringförmig)
   await blatt(seite).locator(".antwort-frage").waitFor();
@@ -397,7 +401,9 @@ test("Freies Üben: „Zeigen“ fragt den schon angetippten Muskel als Chips; K
   await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
   await blatt(seite).locator(".antwort-chip").first().waitFor();
   assert.equal(await blatt(seite).locator(".quiz-schritt").first().textContent(), "Name");
-  assert.equal(await blatt(seite).locator(".art-knopf[aria-checked=true]").textContent(), "Zeigen");
+  // Es erscheinen Chips, also ist auch „Chips“ markiert (nicht „Zeigen“)
+  assert.equal(await blatt(seite).locator(".art-knopf[aria-checked=true]").textContent(), "Chips");
+  await oeffneArten(seite);
   await blatt(seite).getByRole("radio", { name: "Karteikarte" }).click();
   await blatt(seite).getByRole("button", { name: "Aufdecken" }).click();
   await blatt(seite).locator('[data-note="leicht"]').click();
@@ -661,5 +667,127 @@ test("Tiefer Muskel: Hinweis in der Tiefe; Doppeltipp nimmt den davor liegenden 
   // Zeigen beendet (Weiter/Chips folgen): der weggenommene Muskel ist zurück
   await seite.locator("#karte .quiz-schritt[aria-current]:not([data-feld=name])").waitFor();
   assert.equal(await seite.evaluate((id) => window.__atlas.viewer.istWeg(id), davor.treffer), false);
+  sauber(g);
+});
+
+// ---- Quiz kompakt (Variante A): Antwortart hinter einem Knopf, lange Rückmeldung gekürzt ----
+test("Antwortart: Menü zu, Knopf öffnet vier Arten ab 44 px, Wahl und Escape schließen, die Frage bleibt", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { saat: 5 });
+  const { seite } = g;
+  await starteRunde(seite, "chips");
+  const struktur = await aktuelleStruktur(seite);
+  const menue = blatt(seite).locator(".art-wahl");
+  const oeffner = blatt(seite).locator(".art-oeffner");
+  assert.equal(await menue.isVisible(), false);
+  assert.equal(await oeffner.getAttribute("aria-expanded"), "false");
+  assert.match(await oeffner.textContent(), /Chips/);
+  await pruefeTippflaechen(seite, "#karte .art-oeffner");
+  await oeffneArten(seite);
+  assert.equal(await oeffner.getAttribute("aria-expanded"), "true");
+  assert.equal(await blatt(seite).locator(".art-knopf:visible").count(), 4);
+  await pruefeTippflaechen(seite, "#karte .art-knopf");
+  // Escape schließt nur das Menü, nicht die Frage
+  await seite.keyboard.press("Escape");
+  assert.equal(await menue.isVisible(), false);
+  assert.equal(await blatt(seite).isVisible(), true);
+  assert.equal((await aktuelleStruktur(seite)).id, struktur.id);
+  // Wahl schließt das Menü, die Frage bleibt dieselbe
+  await oeffneArten(seite);
+  await blatt(seite).getByRole("radio", { name: "Karteikarte" }).click();
+  await blatt(seite).getByRole("button", { name: "Aufdecken" }).waitFor();
+  assert.equal(await menue.isVisible(), false);
+  assert.equal((await aktuelleStruktur(seite)).id, struktur.id);
+  // Die gewählte Art noch einmal: nur zu
+  await oeffneArten(seite);
+  await blatt(seite).getByRole("radio", { name: "Karteikarte" }).click();
+  assert.equal(await menue.isVisible(), false);
+  sauber(g);
+});
+
+for (const [name, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 375, 667]]) {
+  test(`Lange Rückmeldung: zwei Zeilen plus „Mehr“, kein Knopf ragt aus dem Blatt, Schritte überlappen nicht (${name})`, { timeout: 90_000 }, async (t) => {
+    GERAETE[name] = { breite, hoehe };
+    const g = await oeffne(t, name, { saat: 2 });
+    const { seite } = g;
+    await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+    await seite.locator("#quiz-an").check();
+    await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+    await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
+    for (const feld of ["name", "U", "A", "I", "Funktion"]) {
+      await blatt(seite).locator(`.quiz-schritt[data-feld=${feld}]`).click();
+      await blatt(seite).locator(".antwort-chip").first().click();
+    }
+    const messen = () =>
+      seite.evaluate(() => {
+        const karte = document.getElementById("karte").getBoundingClientRect();
+        const m = document.querySelector("#karte .antwort-meldung");
+        const draussen = [...document.querySelectorAll("#karte button")]
+          .filter((k) => k.offsetParent !== null && !k.classList.contains("antwort-chip"))
+          .filter((k) => {
+            const r = k.getBoundingClientRect();
+            return r.bottom > karte.bottom + 0.5 || r.top < karte.top - 0.5 || r.right > karte.right + 0.5 || r.left < karte.left - 0.5;
+          })
+          .map((k) => k.textContent);
+        const tabs = [...document.querySelectorAll("#karte .quiz-schritt")].map((k) => {
+          // Breite des Worts selbst (scrollWidth zählte die vergrößerte Tippfläche mit)
+          const wort = document.createRange();
+          wort.selectNodeContents(k);
+          const r = k.getBoundingClientRect();
+          return { r, voll: wort.getBoundingClientRect().width - r.width };
+        });
+        const ueberlappt = tabs.some((a, i) => a.voll > 0 || (i && a.r.top < tabs[i - 1].r.bottom && a.r.left < tabs[i - 1].r.right - 0.5));
+        return { zeilen: m.getBoundingClientRect().height / parseFloat(getComputedStyle(m).lineHeight), draussen, ueberlappt };
+      });
+    const zu = await messen();
+    assert.ok(zu.zeilen <= 2.1, `Meldung ${zu.zeilen} Zeilen`);
+    assert.deepEqual(zu.draussen, []);
+    assert.equal(zu.ueberlappt, false, "Schritt-Knöpfe überlappen");
+    const mehr = blatt(seite).locator(".antwort-mehr");
+    assert.equal(await mehr.getAttribute("aria-expanded"), "false");
+    await mehr.click();
+    assert.equal(await mehr.getAttribute("aria-expanded"), "true");
+    assert.equal(await meldung(seite).evaluate((m) => m.scrollHeight <= m.clientHeight + 1), true, "aufgeklappt noch abgeschnitten");
+    assert.ok((await messen()).zeilen > 2.1);
+    sauber(g);
+  });
+}
+
+test("Kurze Rückmeldung: kein „Mehr“", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { saat: 5 });
+  const { seite } = g;
+  await starteRunde(seite, "chips");
+  const struktur = await aktuelleStruktur(seite);
+  const richtigText = struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein;
+  await seite.clock.install();
+  await blatt(seite).locator(".antwort-chip", { has: seite.locator(".chip-text", { hasText: new RegExp(`^${escape(richtigText)}$`) }) }).click();
+  assert.equal(await blatt(seite).locator(".antwort-mehr").isVisible(), false);
+  sauber(g);
+});
+
+test("iPad quer: aufgeklappte Rückmeldung steht ganz im Panel, „Weiter“ bleibt sichtbar", { timeout: 90_000 }, async (t) => {
+  GERAETE["iPad quer"] = { breite: 1194, hoehe: 834 };
+  const g = await oeffne(t, "iPad quer", { saat: 2 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
+  await blatt(seite).locator(".quiz-schritt[data-feld=Funktion]").click();
+  await blatt(seite).locator(".antwort-chip").first().click();
+  await blatt(seite).locator(".antwort-mehr").click();
+  assert.equal(await seite.locator("#karte").evaluate((k) => k.scrollHeight <= k.clientHeight + 1), true, "Panel-Blatt scrollt trotz Platz");
+  sauber(g);
+});
+
+test("Chips: lange Wörter werden umbrochen, nicht seitlich abgeschnitten (iPhone SE)", { timeout: 90_000 }, async (t) => {
+  GERAETE["iPhone SE"] = { breite: 375, hoehe: 667 };
+  const g = await oeffne(t, "iPhone SE", { saat: 2 });
+  const { seite } = g;
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("femur-r"));
+  await blatt(seite).locator(".antwort-chip").first().waitFor();
+  const zuBreit = await blatt(seite).locator(".chip-text").evaluateAll((e) => e.filter((x) => x.scrollWidth > x.clientWidth + 1).map((x) => x.textContent));
+  assert.deepEqual(zuBreit, []);
   sauber(g);
 });
