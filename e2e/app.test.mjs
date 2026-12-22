@@ -1457,7 +1457,7 @@ test("Muskeln: Sehnen silbrig-weiß, Muskelbauch rot", { timeout: 90_000 }, asyn
   });
   assert.deepEqual(netze.rectus, { anteil: true, punktfarben: true }, "Rectus femoris ohne Sehnenanteil");
   assert.deepEqual(netze.gluteus, { anteil: true, punktfarben: true });
-  assert.deepEqual(netze.achilles, { anteil: false, punktfarben: false }, "reine Sehne: ganz silbrig über „sehne“");
+  assert.deepEqual(netze.achilles, { anteil: true, punktfarben: true }, "auch reine Sehnen tragen die Faserrichtung (pipeline/fasern.py)");
   assert.equal(netze.achillesFarbe, "d9d5ca");
   assert.deepEqual(netze.knochen, { anteil: true, punktfarben: true }, "Knochen: Punktfarbe = gebackenes Relief (AO, Grat, Mulde), kein Sehnenanteil");
   // M. rectus femoris allein: Bauch rot, Sehnen oben und unten silbrig-weiß.

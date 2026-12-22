@@ -22,6 +22,12 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
+## ⏳ Auf dem Branch, noch NICHT live
+- **Leerer Balken unten in der Home-Bildschirm-App:** behoben nach Berichten anderer Projekte (`docs/bestandsaufnahme/2026-12-19-pwa-streifen.md`), nur am echten iPhone endgültig prüfbar.
+- **Muskelfasern Version 3** (`docs/superpowers/specs/2026-12-22-muskelfasern-v3-design.md`) und **Trapezius-Teile richtig zugeordnet** (Pars ascendens und descendens waren vertauscht, live noch falsch).
+- Beim Live-Stellen `muskeln.glb` und `nerven.glb` als Artifact-Assets neu hochladen; bis dahin sind 9 Browsertests und 1 Grundtest zur Einzeldatei rot.
+- **Layout am Handy:** nur Skizze gezeigt (Knopfreihe auf der Karte, Leiste tiefer, Gesten-Hilfe unten), wartet auf Zustimmung.
+
 ## ✅ Fertig (nicht neu bauen)
 - [x] **Inhalt** (1156 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 137 Bänder, 114 Gelenkknorpel, 74 Nerven, 55 Organe
 - [x] **Schädel, Hals, Organe in Kopf und Hals**
