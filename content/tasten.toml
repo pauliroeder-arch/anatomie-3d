@@ -364,3 +364,302 @@ anleitung = ""
 orientierung = ""
 klinik = "Bei Mastoiditis oder Otitis media ist das Mastoid klopfschmerzhaft."
 quellen = ["DC: Processus mastoideus (https://flexikon.doccheck.com/de/Processus_mastoideus)"]
+
+[[tasten]]
+id = "patella-r"
+name = "Patella (Kniescheibe)"
+region = "Knie"
+art = "Knochenfläche"
+schwierigkeit = 1
+schwierigkeit_belegt = false
+ausgangsstellung = "im Liegen, Knie gestreckt"
+anleitung = "Von vorn auf die Kniescheibe tasten."
+orientierung = "Sesambein in der Sehne des M. quadriceps femoris, vor dem Kniegelenk"
+klinik = "Tanzende Patella: Bei einem Kniegelenkserguss federt die Kniescheibe beim Tasten zurück."
+quellen = ["DC: Tanzende Patella (https://flexikon.doccheck.com/de/Tanzende_Patella)", "DC: Patella (https://flexikon.doccheck.com/de/Patella)"]
+
+[[tasten]]
+id = "margo-anterior-tibiae"
+name = "Margo anterior tibiae (Schienbeinkante)"
+region = "Unterschenkel"
+art = "Knochenrand"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "scharfe Vorderkante des Schienbeins zwischen medialer und lateraler Fläche; oben geht sie in die Tuberositas tibiae über, unten reicht sie bis zum Malleolus medialis"
+klinik = "Liegt direkt unter der Haut und ist deshalb besonders stoßempfindlich."
+quellen = ["DC: Crista anterior tibiae (https://flexikon.doccheck.com/de/Margo_anterior_tibiae)", "WP: Schienbein (https://de.wikipedia.org/wiki/Schienbein)"]
+
+[[tasten]]
+id = "tendo-calcaneus-r"
+name = "Achillessehne (Tendo calcaneus)"
+region = "Sprunggelenkmuskeln (Unterschenkel)"
+art = "Sehne"
+schwierigkeit = 1
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "setzt hinten oben am Fersenbeinhöcker (Tuber calcanei) an; schmalste Stelle etwa 4 cm darüber"
+klinik = "Achillessehnenriss: Wenige Zentimeter oberhalb des Fersenbeinansatzes lässt sich eine Lücke in der Sehne tasten."
+quellen = ["DC: Achillessehnenruptur (https://flexikon.doccheck.com/de/Achillessehnenruptur)", "DC: Apophysitis calcanei (https://flexikon.doccheck.com/de/Apophysitis_calcanei)", "WP: Achillessehne (https://de.wikipedia.org/wiki/Achillessehne)"]
+
+[[tasten]]
+id = "extensor-hallucis-longus-r"
+name = "Sehne des M. extensor hallucis longus"
+region = "Sprunggelenkmuskeln (Unterschenkel)"
+art = "Sehne"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "von außen tastbare Sehne; zieht über den Fußrücken zur Großzehe"
+klinik = "Fußpuls der A. dorsalis pedis: am Fußrücken seitlich (lateral) dieser Sehne."
+quellen = ["WP: Musculus extensor hallucis longus (https://de.wikipedia.org/wiki/Musculus_extensor_hallucis_longus)", "DC: Arteria dorsalis pedis (https://flexikon.doccheck.com/de/Arteria_dorsalis_pedis)"]
+
+[[tasten]]
+id = "extensor-digitorum-longus-r"
+name = "Sehnen des M. extensor digitorum longus"
+region = "Sprunggelenkmuskeln (Unterschenkel)"
+art = "Sehne"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "vier von außen tastbare Sehnen, die zu den Rücken der 2. bis 5. Zehe ziehen"
+klinik = ""
+quellen = ["WP: Musculus extensor digitorum longus (https://de.wikipedia.org/wiki/Musculus_extensor_digitorum_longus)"]
+
+[[tasten]]
+id = "tibialis-posterior-r"
+name = "Sehne des M. tibialis posterior"
+region = "Sprunggelenkmuskeln (Unterschenkel)"
+art = "Sehne"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = "Die Person supiniert den Fuß, dann ist die Sehne unterhalb des Innenknöchels besser zu tasten."
+orientierung = "unterhalb des Innenknöchels (Malleolus medialis)"
+klinik = "Schlag auf die entspannte Sehne löst den Tibialis-posterior-Reflex aus (L5, S1)."
+quellen = ["DC: Tibialis-posterior-Reflex (https://flexikon.doccheck.com/de/Tibialis-posterior-Reflex)"]
+
+[[tasten]]
+id = "tuberositas-ossis-navicularis"
+name = "Tuberositas ossis navicularis"
+region = "Fuß"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "an der medialen Seite des Os naviculare; Ansatz des M. tibialis posterior"
+klinik = "Navicular-Drop-Test: Die Tuberositas wird palpiert und mit einem Stift markiert; gemessen wird, wie weit sie unter Belastung absinkt."
+quellen = ["DC: Navicular-Drop-Test (https://flexikon.doccheck.com/de/Navicular-Drop-Test)", "DC: Os naviculare (https://flexikon.doccheck.com/de/Os_naviculare)"]
+
+[[tasten]]
+id = "tuberositas-ossis-metatarsi-5"
+name = "Tuberositas ossis metatarsi V (Basis)"
+region = "Fuß"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Fortsatz an der Basis des 5. Mittelfußknochens, am lateralen Fußrand; Ansatz des M. fibularis brevis"
+klinik = ""
+quellen = ["WP: Mittelfußknochen (https://de.wikipedia.org/wiki/Mittelfu%C3%9Fknochen)"]
+
+[[tasten]]
+id = "caput-ossis-metatarsi-3"
+name = "Caput ossis metatarsi III (Fußsohle)"
+region = "Fuß"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Durch den Fettkörper der Fußsohle sind außer den Mittelfußköpfchen der mittleren Strahlen kaum Strukturen zu ertasten."
+klinik = "Metatarsalgie: Bei fortgeschrittenem Verlauf sind die Mittelfußköpfchen eventuell direkt unter der Haut zu tasten."
+quellen = ["WP: Fuß (https://de.wikipedia.org/wiki/Fu%C3%9F)", "DC: Metatarsalgie (https://flexikon.doccheck.com/de/Metatarsalgie)"]
+
+[[tasten]]
+id = "abductor-hallucis-r"
+name = "Muskelbauch des M. abductor hallucis"
+region = "Kurze Fußmuskeln"
+art = "Muskelbauch"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "bildet den inneren (medialen) Fußrand; der Muskelbauch ist im proximalen Abschnitt tastbar"
+klinik = ""
+quellen = ["WP: Musculus abductor hallucis (https://de.wikipedia.org/wiki/Musculus_abductor_hallucis)"]
+
+[[tasten]]
+id = "extremitas-sternalis"
+name = "Extremitas sternalis der Clavicula (Sternoklavikulargelenk)"
+region = "Schultergürtel"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Das Gelenk am oberen Ende des Brustbeins überragt dessen Oberrand und ist deshalb durch die Haut zu sehen und zu tasten."
+klinik = ""
+quellen = ["WP: Sternoklavikulargelenk (https://de.wikipedia.org/wiki/Sternoklavikulargelenk)", "WP: Schlüsselbein (https://de.wikipedia.org/wiki/Schl%C3%BCsselbein)"]
+
+[[tasten]]
+id = "processus-coracoideus"
+name = "Proc. coracoideus (Rabenschnabelfortsatz)"
+region = "Schultergürtel"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = "Im lateralen Teil der Fossa infraclavicularis bei tiefer Palpation zu ertasten."
+orientierung = "Spitze unter den Fasern des M. deltoideus; Ursprung von M. coracobrachialis und Caput breve des M. biceps brachii, Ansatz des M. pectoralis minor"
+klinik = "Landmarke bei der infraklavikulären Plexusblockade."
+quellen = ["DC: Fossa infraclavicularis (https://flexikon.doccheck.com/de/Fossa_infraclavicularis)", "WP: Musculus deltoideus (https://de.wikipedia.org/wiki/Musculus_deltoideus)", "DC: Processus coracoideus (https://flexikon.doccheck.com/de/Processus_coracoideus)"]
+
+[[tasten]]
+id = "trapezius-descendens-r"
+name = "M. trapezius, Pars descendens"
+region = "Schultergürtelmuskeln"
+art = "Muskelbauch"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "der im Nacken tastbare Teil oberhalb des Schulterblatts"
+klinik = ""
+quellen = ["WP: Musculus trapezius (https://de.wikipedia.org/wiki/Musculus_trapezius)"]
+
+[[tasten]]
+id = "epicondylus-lateralis-humeri"
+name = "Epicondylus lateralis humeri"
+region = "Oberarm"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "laterale Seite des Humerus, gleich neben dem distalen Gelenkkopf; gemeinsamer Ursprung mehrerer Unterarmextensoren"
+klinik = "Cozen-Test („Tennisellenbogen“): Der Epicondylus lateralis wird palpiert, während das Handgelenk mit geballter Faust gegen Widerstand gestreckt wird."
+quellen = ["WP: Ellenbogengelenk (https://de.wikipedia.org/wiki/Ellenbogengelenk)", "DC: Epicondylitis humeri lateralis (https://flexikon.doccheck.com/de/Epicondylitis_humeri_radialis)", "DC: Epicondylus lateralis humeri (https://flexikon.doccheck.com/de/Epicondylus_lateralis_humeri)"]
+
+[[tasten]]
+id = "sulcus-nervi-ulnaris"
+name = "N. ulnaris im Sulcus nervi ulnaris"
+region = "Oberarm"
+art = "Nerv"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "an der Rückseite des Epicondylus medialis, zwischen Epicondylus medialis und Olecranon; der Nerv ist als Strang durch die Haut tastbar"
+klinik = "Anstoßen kann eine heftige Schmerzreaktion im Versorgungsgebiet auslösen („Musikantenknochen“)."
+quellen = ["WP: Nervus ulnaris (https://de.wikipedia.org/wiki/Nervus_ulnaris)", "content/zusammenfassung.md, Zeile 1689"]
+
+[[tasten]]
+id = "flexor-carpi-ulnaris-r"
+name = "Ansatzsehne des M. flexor carpi ulnaris"
+region = "Unterarmmuskeln (Flexoren)"
+art = "Sehne"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = "Proximal des Erbsenbeins (Os pisiforme) leicht zu tasten."
+orientierung = "zieht nicht durch den Karpaltunnel; Leitmuskel für A., V. und N. ulnaris"
+klinik = ""
+quellen = ["WP: Musculus flexor carpi ulnaris (https://de.wikipedia.org/wiki/Musculus_flexor_carpi_ulnaris)"]
+
+[[tasten]]
+id = "hamulus-ossis-hamati"
+name = "Hamulus ossis hamati"
+region = "Hand"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = "Auf der Handinnenfläche (palmar) gut durch die Haut zu tasten."
+orientierung = "kleiner, nach lateral gekrümmter Haken des Os hamatum"
+klinik = "Bildet die radiale Begrenzung der Guyon-Loge."
+quellen = ["WP: Hakenbein (https://de.wikipedia.org/wiki/Hakenbein)", "DC: Hamulus ossis hamati (https://flexikon.doccheck.com/de/Hamulus_ossis_hamati)"]
+
+[[tasten]]
+id = "vertebra-c6"
+name = "Dornfortsatz C6"
+region = "Wirbelsäule"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "in der Regel der oberste Dornfortsatz, der durch die Haut gut zu tasten ist; direkt darunter folgt C7 (Vertebra prominens)"
+klinik = ""
+quellen = ["DC: Processus spinosus (https://flexikon.doccheck.com/de/Processus_spinosus)"]
+
+[[tasten]]
+id = "vertebra-l4"
+name = "Dornfortsatz L4"
+region = "Wirbelsäule"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = "In der Vertiefung zwischen den Muskelbäuchen der Rückenmuskulatur zu tasten."
+orientierung = "Die Verbindungslinie der höchsten Punkte beider Darmbeinkämme (Jacoby-Linie) schneidet im Idealfall den Dornfortsatz L4."
+klinik = "Die Jacoby-Linie dient als Orientierung für die Lumbalpunktion."
+quellen = ["DC: Lendenwirbelsäule (https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule)", "DC: Jacoby-Linie (https://flexikon.doccheck.com/de/Jacoby-Linie)"]
+
+[[tasten]]
+id = "os-zygomaticum-r"
+name = "Os zygomaticum (Wangenknochen)"
+region = "Kopf"
+art = "Knochenfläche"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "konvexe Außenfläche (Facies lateralis), durch die Weichteile des Gesichts zu ertasten; Ursprung von M. zygomaticus major und minor"
+klinik = ""
+quellen = ["DC: Os zygomaticum (https://flexikon.doccheck.com/de/Os_zygomaticum)", "WP: Jochbein (https://de.wikipedia.org/wiki/Jochbein)"]
+
+[[tasten]]
+id = "mandibula"
+name = "Gelenkfortsatz des Unterkiefers (Proc. condylaris)"
+region = "Kopf"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = "Dicht vor der Mündung des äußeren Gehörgangs tasten."
+orientierung = "trägt das Kiefergelenksköpfchen (Caput mandibulae)"
+klinik = ""
+quellen = ["WP: Unterkiefer (https://de.wikipedia.org/wiki/Unterkiefer)"]
+
+[[tasten]]
+id = "corpus-ossis-hyoidei"
+name = "Zungenbein (Os hyoideum)"
+region = "Kopf"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "unterhalb des Mundbodens, etwa auf Höhe des 3. bis 4. Halswirbels; nur an Muskeln und Bändern aufgehängt"
+klinik = ""
+quellen = ["WP: Zungenbein (https://de.wikipedia.org/wiki/Zungenbein)", "DC: Os hyoideum (https://flexikon.doccheck.com/de/Os_hyoideum)"]
+
+[[tasten]]
+id = "larynx"
+name = "Schildknorpel des Kehlkopfs (Adamsapfel)"
+region = "Hals"
+art = "Knorpel"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "vor allem an der Oberkante von außen zu sehen und zu tasten; am Ende der Einkerbung (Incisura thyroidea superior) springt die Prominentia laryngea vor"
+klinik = "Vor einer Koniotomie werden Schild- und Ringknorpel bei leicht überstrecktem Kopf ertastet."
+quellen = ["WP: Kehlkopf (https://de.wikipedia.org/wiki/Kehlkopf)", "DC: Cartilago thyroidea (https://flexikon.doccheck.com/de/Cartilago_thyroidea)", "DC: Koniotomie (https://flexikon.doccheck.com/de/Koniotomie)"]

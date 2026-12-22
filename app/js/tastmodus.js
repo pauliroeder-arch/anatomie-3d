@@ -14,9 +14,35 @@ export const GEGEND = {
   Becken: [[0, 0.93, 0], 0.24], Femur: [[0, 0.76, 0], 0.27], Knie: [[0, 0.45, 0], 0.2], Unterschenkel: [[0, 0.3, 0], 0.27],
   "Sprunggelenkmuskeln (Unterschenkel)": [[0, 0.2, 0], 0.22], Schultergürtel: [[0, 1.38, 0], 0.27], Brustkorb: [[0, 1.27, 0], 0.27],
   Oberarm: [[-0.2, 1.17, 0], 0.22], Unterarm: [[-0.24, 0.98, 0], 0.24], Hand: [[-0.27, 0.82, 0], 0.15],
-  Wirbelsäule: [[0, 1.4, 0], 0.22], Kopf: [[0, 1.55, 0], 0.18],
+  Wirbelsäule: [[0, 1.4, 0], 0.22], Kopf: [[0, 1.55, 0], 0.18], Hals: [[0, 1.47, 0], 0.15],
+  Fuß: [[0, 0.06, 0], 0.18], "Kurze Fußmuskeln": [[0, 0.06, 0], 0.18],
+  Schultergürtelmuskeln: [[0, 1.4, 0], 0.27], "Unterarmmuskeln (Flexoren)": [[-0.24, 0.98, 0], 0.24],
 };
-const VON_HINTEN = new Set(["Wirbelsäule"]);
+const VON_VORN = [-0.3, 0.08, 1];
+const VON_HINTEN = [0.25, 0.1, -1];
+// Wo die Gegend den Punkt verdecken oder abschneiden würde: eigene Blickrichtung, eigener Ausschnitt.
+export const BLICK = {
+  "tendo-calcaneus-r": { aus: VON_HINTEN },
+  "extensor-hallucis-longus-r": { aus: [-0.3, 0.9, 1], gegend: GEGEND.Fuß },
+  "extensor-digitorum-longus-r": { aus: [-0.3, 0.9, 1], gegend: GEGEND.Fuß },
+  "tibialis-posterior-r": { aus: [-1, 0.25, 0.5], gegend: GEGEND.Fuß },
+  "tuberositas-ossis-navicularis": { aus: [-0.8, 0.5, 1] },
+  "tuberositas-ossis-metatarsi-5": { aus: [-1, 0.5, 0.6] },
+  "caput-ossis-metatarsi-3": { aus: [-0.2, -1, 0.35] },
+  "abductor-hallucis-r": { aus: [-1, 0.3, 0.4] },
+  "trapezius-descendens-r": { aus: VON_HINTEN },
+  "epicondylus-lateralis-humeri": { aus: [-1, 0.1, -0.5] },
+  "sulcus-nervi-ulnaris": { aus: VON_HINTEN },
+  "vertebra-l4": { gegend: [[0, 1.1, 0], 0.27] },
+  mandibula: { aus: [-1, 0.05, 0.35] },
+  "corpus-ossis-hyoidei": { aus: [-0.3, -0.3, 1], gegend: GEGEND.Hals },
+  larynx: { aus: [-0.3, -0.1, 1] },
+};
+/** Blick auf die Gegend eines Eintrags: `rahmen` (Mitte, Radius) und `aus` (Richtung zur Kamera). */
+export function blickFuer({ id, region }) {
+  const [mitte, radius] = BLICK[id]?.gegend ?? GEGEND[region] ?? [[0, 0.9, 0], 0.9];
+  return { rahmen: { mitte, radius }, aus: BLICK[id]?.aus ?? (region === "Wirbelsäule" ? VON_HINTEN : VON_VORN) };
+}
 
 const STIL = `
 .karte[data-tast] { max-height: min(42svh, 26rem); padding: 14px 16px; border-radius: 24px; --ton: var(--eis); hyphens: manual; }
@@ -225,8 +251,8 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
   }
 
   function blickAuf(eintrag) {
-    const [mitte, radius] = GEGEND[eintrag.region] ?? [[0, 0.9, 0], 0.9];
-    atlas.viewer.fliegeZuAus({ mitte, radius }, VON_HINTEN.has(eintrag.region) ? [0.25, 0.1, -1] : [-0.3, 0.08, 1]);
+    const { rahmen, aus } = blickFuer(eintrag);
+    atlas.viewer.fliegeZuAus(rahmen, aus);
   }
 
   function stelleFrage() {
