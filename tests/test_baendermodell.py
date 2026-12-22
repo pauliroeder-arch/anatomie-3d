@@ -130,7 +130,9 @@ def test_lage(teile):
     assert mitte("lig-talofibulare-anterius-r")[2] > mitte("lig-talofibulare-posterius-r")[2]
     assert teile["recessus-suprapatellaris-r"][0][:, 1].min() > teile["lig-patellae-r"][0][:, 1].max()
     rechts = [k for k in teile if k.endswith("-r")]
-    assert min(rechts, key=lambda k: teile[k][0][:, 1].min()) == "aponeurosis-plantaris-r"
+    tief = sorted(rechts, key=lambda k: teile[k][0][:, 1].min())
+    # Das quere Band verspannt die Plantaraponeurose vorne und liegt mit ihr zuunterst (0,2 mm Unterschied).
+    assert set(tief[:2]) == {"aponeurosis-plantaris-r", "lig-metatarsale-transversum-superficiale-r"}
 
 
 def test_ausgeliefertes_modell(baender):
