@@ -306,17 +306,17 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .quiz-hinweis { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: 14px; padding: 0 16px; }
 /* Während einer Runde oder offenen Frage: eine Zeile aus Stand, Balken und (in der Runde) „beenden“ – das Modell braucht den Platz */
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste { display: flex; flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste :is(.quiz-hinweis, .quiz-fokus, .quiz-faellig, #quiz-start) { display: none; }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste { display: flex; flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste :is(.quiz-hinweis, .quiz-fokus, .quiz-faellig, #quiz-start) { display: none; }
 /* Eine Zeile: Stand (kürzt mit …), schmaler Balken, „Abfrage beenden“; die lange Zahl bleibt nur für Vorlesehilfen */
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-stand { flex: 1 1 0; min-width: 0; display: flex; }
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-anweisung { min-width: 0; align-self: center; white-space: normal; overflow-wrap: normal; font-size: 15px; line-height: 1.2; } /* bricht um statt abzuschneiden */
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-zahl {
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-stand { flex: 1 1 0; min-width: 0; display: flex; }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-anweisung { min-width: 0; align-self: center; white-space: normal; overflow-wrap: normal; font-size: 15px; line-height: 1.2; } /* bricht um statt abzuschneiden */
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-zahl {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-balken { flex: 0 0 clamp(36px, 14vw, 72px); }
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste #quiz-ende { flex: none; padding: 0 12px; }
-@media (orientation: landscape) and (max-height: 500px) { body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .quizleiste .quiz-balken { flex-basis: 28px; } }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { flex: 0 0 clamp(36px, 14vw, 72px); }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste #quiz-ende { flex: none; padding: 0 12px; }
+@media (orientation: landscape) and (max-height: 500px) { body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { flex-basis: 28px; } }
 
 /* Hinweis als schwebende Zeile unter der Suche */
 .hinweis {
@@ -524,10 +524,24 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 /* Frage: kompaktes Blatt, höchstens 35 % der Höhe (der Rest bleibt für das Modell); ohne Art-Zeile der Infokarte */
 .karte[data-quiz]::before { display: none; }
 .karte[data-quiz="frage"] { max-height: 35svh; padding: 14px 16px 12px; border-radius: 22px; transition: none; } /* ohne Übergang: die Kamera misst sofort */
+.karte[data-quiz="wertung"] { transition: none; }
+@media (max-width: 899px) {
+  /* Auflösung am Handy: Kopf in einer Zeile, damit die Lösung ohne Scrollen über der Fußzeile steht */
+  .karte[data-quiz="wertung"] { padding: 14px 16px 18px; border-radius: 22px; }
+  .karte[data-quiz="wertung"] .karte-kopf { display: flex; align-items: baseline; gap: 10px; }
+  .karte[data-quiz="wertung"] h2 { font-size: 20px; }
+  .karte[data-quiz="wertung"] .untertitel { margin: 0; }
+  .karte[data-quiz="wertung"] .quiz-gesamt { margin: 2px 0 6px; font-size: 16px; }
+  .karte[data-quiz="wertung"] .quiz-ergebnis { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: baseline; margin-top: 0; padding-top: 8px; }
+  .karte[data-quiz="wertung"] .quiz-ergebnis > * { grid-column: 1 / -1; }
+  .karte[data-quiz="wertung"] .quiz-ergebnis > h3 { grid-column: 1; margin: 0; }
+  .karte[data-quiz="wertung"] .quiz-ergebnis > .quiz-wort { grid-column: 2; margin: 0; }
+}
 /* Ebenen-Leiste: am Handy hoch während Runde oder offener Frage aus, das Blatt rückt an den unteren Rand */
 @media (orientation: portrait) and (max-width: 899px) {
-  body:has(:is(#quizleiste:not([hidden]) #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) { --dock-h: 0px; }
-  body:has(:is(#quizleiste:not([hidden]) #quiz-ende:not([hidden]), #karte[data-quiz="frage"]:not([hidden]))) .ebenen { visibility: hidden; }
+  body:has(#quizleiste:not([hidden])) .buehne { --frei-oben: 116px; } /* Kopf und einzeilige Quiz-Leiste: die Kamera rahmt darunter */
+  body:has(:is(#quizleiste:not([hidden]) #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) { --dock-h: 0px; }
+  body:has(:is(#quizleiste:not([hidden]) #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .ebenen { visibility: hidden; }
   /* Nach der Antwort darf das Blatt höher werden: Rückmeldung und „Weiter“ stehen ganz darin (der Platz des Docks ist frei) */
   .karte[data-quiz="frage"]:has(.antwort-weiter, .art-wahl:not([hidden])) { max-height: min(52svh, 32rem); }
   .karte[data-quiz="frage"]:has(.antwort-text[data-offen]) { max-height: min(60svh, 36rem); }
@@ -618,7 +632,7 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 .karteikarte-aufdecken { min-width: 160px; }
 .karteikarte-liste { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font: 400 15px/1.45 var(--schrift); }
 .karteikarte-quelle { margin: 0; color: var(--leise); font-size: 13px; }
-.karteikarte-noten { position: sticky; bottom: -12px; z-index: 1; margin-top: 0; padding: 10px 0 4px; background: linear-gradient(transparent, rgb(20 28 36 / .9) 12px); }
+.karteikarte-noten { position: sticky; bottom: -12px; z-index: 1; margin-top: 0; padding: 10px 0 4px; background: linear-gradient(transparent, rgb(18 26 34) 8px); }
 .karteikarte-noten .quiz-bewertung-frage { display: none; }
 .karte[data-art="karte"] { overscroll-behavior: contain; touch-action: pan-y; }
 @media (orientation: landscape) and (max-height: 500px) {
@@ -628,7 +642,7 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 }
 @media (prefers-reduced-motion: reduce) { .antwort-chip, .antwort-chip[data-zustand="falsch"] { transition: none; animation: none; } .antwort-chip:not(:disabled):active { transform: none; } }
 /* Auflösung: Bewertung und Knöpfe bleiben am Boden des Blatts (über dem Dock), die Ergebnisse scrollen darüber */
-.quiz-fuss { position: sticky; bottom: -18px; z-index: 1; margin: 12px -4px -18px; padding: 8px 4px 18px; background: linear-gradient(transparent, rgb(20 28 36 / .9) 12px); display: grid; gap: 8px; }
+.quiz-fuss { position: sticky; bottom: -18px; z-index: 1; margin: 12px -4px -18px; padding: 8px 4px 18px; background: linear-gradient(transparent, rgb(18 26 34) 8px); display: grid; gap: 8px; }
 .quiz-fuss .quiz-bewertung { margin-top: 0; padding-top: 0; border-top: 0; }
 .quiz-fuss .quiz-bewertung-frage { display: none; }
 .quiz-fuss .quiz-knoepfe button { min-height: 44px; }

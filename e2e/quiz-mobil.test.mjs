@@ -448,3 +448,31 @@ test("Ebenen-Leiste bleibt auf dem iPad quer immer sichtbar", { timeout: 90_000 
   assert.equal(await dockSichtbar(seite), true);
   sauber(g);
 });
+
+for (const [geraet, id, ebene] of [["iPhone SE hoch", "femur-r", null], ["iPhone SE hoch", MUSKEL, "muskeln"], ["iPhone 15 hoch", "os-coxae-r", null]]) {
+  test(`Auflösung: das Gefragte liegt über dem Blatt, Ebenen-Leiste erst danach wieder da (${geraet}, ${id})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, geraet);
+    const { seite } = g;
+    if (ebene) await seite.evaluate((e) => window.__atlas.zeigeEbene(e, true), ebene);
+    await quizAn(seite);
+    await seite.evaluate((x) => window.__atlas.quiz.tipp(x), id);
+    await seite.locator("#karte .quiz-frage").waitFor({ state: "visible" });
+    await seite.getByRole("button", { name: "Auflösen" }).click();
+    await seite.locator('#karte[data-quiz="wertung"]').waitFor();
+    await seite.waitForTimeout(500);
+    const l = await seite.evaluate((x) => {
+      const v = window.__atlas.viewer;
+      return { y: v.bildschirmPosition(v.rahmenVonObjekten([x]).mitte).y, blatt: document.getElementById("karte").getBoundingClientRect().top, dock: getComputedStyle(document.querySelector(".ebenen")).visibility };
+    }, id);
+    if (process.env.BILD) await seite.screenshot({ path: `${process.env.BILD}/aufl-${geraet.slice(7, 9)}-${id}.png` });
+    assert.ok(l.y > 60 && l.y < l.blatt - 20, `verdeckt: ${JSON.stringify(l)}`);
+    assert.ok(l.blatt >= GERAETE[geraet].hoehe * 0.38, `Blatt zu hoch: ${JSON.stringify(l)}`);
+    assert.equal(l.dock, "hidden");
+    const loesung = await kasten(seite, "#karte .quiz-ergebnis:first-of-type p:nth-of-type(3)");
+    const fuss = await kasten(seite, "#karte .quiz-fuss");
+    assert.ok(loesung.unten <= fuss.oben + 6, `Lösung unter der Fußzeile: ${loesung.unten} > ${fuss.oben}`);
+    await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+    assert.equal(await seite.locator(".ebenen").evaluate((e) => getComputedStyle(e).visibility), "visible");
+    sauber(g);
+  });
+}
