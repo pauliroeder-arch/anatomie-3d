@@ -77,7 +77,7 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
 test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle als Assets, keine Blobs, klein", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
-  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven", "organe"]);
+  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven", "organe", "haut"]);
   const assets = JSON.parse(await readFile(new URL("../scripts/modell-assets.json", import.meta.url), "utf8"));
   const urls = JSON.parse(inhalt(seite, "modell-urls"));
   for (const name of Object.keys(MODELLE)) assert.equal(urls[name], assets[name].url, name);
@@ -90,6 +90,8 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle al
   assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), touren, "Touren eingebettet");
   const bewegungen = JSON.parse(await readFile(new URL("../app/data/bewegungen.json", import.meta.url), "utf8"));
   assert.deepEqual(JSON.parse(inhalt(seite, "daten-bewegungen")), bewegungen, "Bewegungen eingebettet");
+  const faelle = JSON.parse(await readFile(new URL("../app/data/faelle.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-faelle")), faelle, "Fälle eingebettet");
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
   assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
 });

@@ -22,8 +22,10 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 | P5b Organe Kopf/Hals | session_01N3Bf6NbXmfe95dVs2AbFWX | claude/p5b-organe-kopf | organe.glb, content/organe.toml, strukturen.json | **gemergt 15:17** (15 Organe; organe.glb +37 %); Asset neu `/_blob/66ceefd3…`. Offen: Schilddrüse sitzt in Z-Anatomy ~2 cm hoch (Karte vermerkt); Filter Kopf&Hals blendet Trachea/Oesophagus aus |
 | Drehpunkt folgt Zoom | session_01N3Bf6QSniAh5XgLAQC9qcX | claude/drehpunkt | viewer.js Steuerung | **live 16:01** (+ Zoom-Grenze, Kameraflug-Test stabil; e2e 329/329) – abgeschlossen |
 | ZNS (Rückenmark + Gehirn in Nerven-Ebene) | session_01N3Bf6P59hD4LMkeBcTGA6t | claude/zns | nerven.glb, organe.glb, Tour | **live 20:43** (e2e 333/333; Artifact `1797709357-44da`, Web `91f5061`) – abgeschlossen |
-| Muskelfasern (Faserrichtung je Muskel) | v1 session_01N3Bf6Ns5fDt67pTn6TNCor (Limit) → **v2 session_01N3Bf6NtUFCJB8PSGkmmYn2** | claude/muskelfasern | pipeline/fasern.py, viewer.js MUSKEL_FASERN, muskeln.glb | v1 abgelehnt; v2 läuft ab 20:35 (glattes Feld, fwidth-Filter, Richtungsbeleg) |
-| Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **wieder angestoßen 12:51** |
+| Muskelfasern (Faserrichtung je Muskel) | v2 session_01N3Bf6NtUFCJB8PSGkmmYn2 | claude/muskelfasern | fasern.py, viewer.js, muskeln.glb | **pausiert 13:27** – die andere leitende Sitzung (sleepy-sagan) baut parallel „Muskelfasern v3“ (f4b9142, e2d67bd, inkl. neuer muskeln.glb/nerven.glb) → Doppelarbeit vermeiden, Nutzer entscheidet, wer führt |
+| Fall-Modus | session_01N3Bf6NGdEAuNnd7yW2VT5t | claude/modus-faelle | faelle*.js, app/data/faelle.json | **live 13:08** (zusammen mit Liquid Glass) – abgeschlossen |
+| P11 Haut + Tasten | session_01N3Bf6N5wnSt96p4fhjeErC | claude/p11-haut-tasten | haut.glb, haut.js, tasten.js | **live 13:26** (e2e 382/382; Artifact `1797942389-23c4`, Web `5919c46`) – abgeschlossen |
+| Recherche Tasten (P11) | session_01N3Bf6PH2pJPVjx1f2jwPcH | claude/recherche-tasten | content/tasten.toml, docs, scripts | **gemergt 22.12. 12:20** (26 tastbare Strukturen; Prüfskript 0 Fehler; Ausgangsstellungen in keiner Quelle) – abgeschlossen. Nächster Schritt: Haut-Ebene + Tast-Übung bauen |
 | Knochen-Relief (Teil A) + Röntgenblick | session_01N3Bf6LSfR2H3ffZq6JNGS9 | claude/knochen-relief | pipeline/relief.py, viewer.js, knochen.glb | gemergt inkl. Folge (Patella durchsichtig, Eis-Glimmen) 00:08 – abgeschlossen |
 | QA-UI (Audit-Aufträge 1+3, H1/2/4) | session_01N3Bf6Lzmx1qHfi8vyyrkvZ | claude/qa-ui | index.html CSS, orientierung.js, heuteblatt.js, heute.js | **gemergt 13:38** (npm test 296; e2e beim Kind 245/248, Rest Zeit/Last) – abgeschlossen. Offen: Quiz-Schritt-Chips 36 px (P1b) |
 | QA-Robust (Audit-Aufträge 4+7+8) | session_01N3Bf6PJ5ZRfQU37sKuu97K | claude/qa-robust | rueckweg-stapel.js (neu), main.js, ebenenblatt.js, oberflaeche.js, fortschritt.js, Tests | **gemergt 13:50** (npm test 307; e2e beim Kind 256/256) – abgeschlossen. Am echten Gerät prüfen: Zurück-Geste, Kontrast Glas über 3D |
@@ -97,6 +99,12 @@ Artifact `e76484a4-ed4d-4964-b374-49102f0145ee`, zuletzt Version `1797543438-dd9
 - 19.12. 16:40: Nutzerwunsch: **falls Limit ausläuft, um 19:35 weitermachen** → Wecker per send_later gesetzt (ersetzt für dieses Fenster die Pause-Regel).
 
 - 19.12. 19:35: Wecker gefeuert; ZNS, Muskelfasern (beide 16:37 am Limit gestoppt, noch ohne Commit) und Tasten angestoßen.
+
+- 22.12. 12:14: Nutzer „weiter geht“ → Fall-Modus gestartet, Tasten-Recherche erneut angestoßen; Muskelfasern v2 läuft (WIP Stromfunktion).
+
+- 22.12. 12:55: **Zweite leitende Sitzung entdeckt** (Branch `claude/sleepy-sagan-jx6fj9`): hat „Liquid Glass“, kompaktes Quiz/Prüfungsblatt, PWA-Höhe gebaut und selbst veröffentlicht (Artifact `1797938279-b1bd`, Web `9768a8c`). Ihr Branch (17 Commits, Basis e8a6a97) in gallant gemergt (konfliktfrei, npm test 390). Vor jedem Release: get_artifact-Version prüfen und fremde Branches mergen. Fall-Modus + Tasten-Daten sind nur bei uns.
+
+- 22.12. 13:08: **Release kombiniert (Fall-Modus + Tasten-Daten + Liquid Glass der anderen Sitzung)** – e2e 371/372 (Notbremse, einzeln grün); Artifact → `1797941282-90f5`; lernatlas → `be5e8e7`.
 
 ## Rulings
 - Ruling: höchstens ~6 Chats je Limit-Fenster, angefangene zuerst fertig machen — halbfertige Branches kosten beim Wiederaufnehmen erneut den ganzen Kontext — wenn falsch: P2/QA starten 5 h später.

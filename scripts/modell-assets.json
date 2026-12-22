@@ -23,5 +23,9 @@
   "organe": {
     "url": "/_blob/8863c52fc24e2b3756534500288055d6",
     "sha256": "9f9dcf96e31f1f45c3245dcdc33a7fd415d0f6701eefa0febb1d06578882a360"
+  },
+  "haut": {
+    "url": "/_blob/9e4fba8f628e1072ddb18c318e55a9eb",
+    "sha256": "88e99975af792fd92ee64c87dfca551c534a3ff0bf1d10530a81fd0bc2dc5eba"
   }
 }

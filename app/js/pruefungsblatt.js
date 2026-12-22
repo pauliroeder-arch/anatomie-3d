@@ -631,6 +631,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       }
     }
     atlas.touren?.beende?.();
+    atlas.tasten?.beende();
     if (optionen.fokus) wahl = { ...wahl, thema: "fokus", fokus: optionen.fokus };
     clearTimeout(schliessTimer);
     pruefeFaehigkeiten();

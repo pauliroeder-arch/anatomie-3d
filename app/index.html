@@ -1231,6 +1231,77 @@ body:has(#pruefung[data-tastatur="auf"]:not([hidden])) .kopf { visibility: hidde
 @media (prefers-reduced-motion: reduce) { .pruef-band span { transition: none; } .pruef-rueck { animation: none; } }
 /* ===== Ende P9 ===== */
 
+/* ===== P4 Fall-Modus ===== */
+.faelle {
+  position: fixed; z-index: 9; left: 50%; translate: -50% 0; width: min(32rem, calc(100% - 16px)); display: flex; flex-direction: column;
+  bottom: calc(var(--sicher-unten) + var(--dock-h) + 8px); max-height: 56svh; padding: 0 16px 12px; border-radius: 26px; overflow: hidden;
+  background: var(--glas-dicht-flaeche); opacity: 0; transform: translateY(28px); outline: none;
+  transition: transform var(--d-feder) var(--feder-ruhig), opacity 180ms var(--aus), visibility 0s;
+}
+.faelle.da { opacity: 1; transform: none; }
+.faelle.weg { opacity: 0; transform: translateY(28px); visibility: hidden; transition: none; }
+.faelle[data-phase="frage"] { max-height: 52svh; }
+.faelle[data-phase="ergebnis"] { max-height: 47svh; }
+@media (orientation: portrait) and (max-height: 700px) { .faelle[data-phase="frage"] { max-height: 61svh; } }
+.faelle[data-phase="frage"].sucht { max-height: min(70svh, 34rem); }
+.faelle-kopf { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.faelle-kopf h2 { flex: 1 1 auto; min-width: 0; margin: 0; font: 600 clamp(15px, 4.4vw, 18px)/1.2 var(--ui); text-wrap: balance; }
+.faelle-kopf .schliessen { flex: none; margin: 0; }
+.faelle-klein { flex: none; min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 14px; }
+.faelle-inhalt { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-content: start; padding: 2px 2px 8px 0; }
+.faelle-fuss { flex: none; display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--haar); }
+.faelle.klein .faelle-inhalt { display: none; }
+.faelle-meta, .faelle-leise { margin: 0; color: var(--leise); font-size: 13.5px; line-height: 1.4; }
+.faelle-text { margin: 0; font: 400 17px/1.5 var(--schrift); }
+.faelle-frage { margin: 0; font: 600 18px/1.35 var(--schrift); color: var(--eis); }
+.faelle-meldung { margin: 0; font-size: 14px; line-height: 1.35; color: var(--leise); }
+.faelle-meldung[data-art="nein"] { color: #f0907e; font-weight: 600; }
+.faelle-gruppe { display: grid; gap: 8px; }
+.faelle-gruppe h3, .faelle-ergebnis h3 { margin: 0; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.faelle-reihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.faelle-wahl { min-height: 44px; min-width: 44px; padding: 0 14px; font-size: 14.5px; color: var(--leise); background: transparent; }
+.faelle-wahl[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.faelle-haupt { min-height: 48px; padding: 0 22px; font-size: 16px; color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.faelle-haupt:hover:not(:disabled) { background: #a9dcf8; }
+.faelle-haupt:disabled { opacity: .5; }
+.faelle-fuss > .faelle-haupt { width: 100%; }
+.faelle-laehmung { max-width: 100%; white-space: normal; text-align: left; }
+.faelle-leise-knopf { min-height: 44px; padding: 0 14px; font-size: 14.5px; color: var(--text); }
+.faelle-liste { display: grid; gap: 6px; }
+.faelle-liste input { min-height: 44px; width: 100%; padding: 0 14px; font: 500 16px var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar-2); border-radius: 14px; }
+.faelle-treffer { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; max-height: 26svh; overflow-y: auto; }
+.faelle-vorschlag { width: 100%; min-height: 44px; padding: 4px 14px; text-align: left; font: italic 600 15px/1.25 var(--schrift); }
+.faelle :is(button, input, a, h2):focus-visible { outline: 2px solid var(--eis); outline-offset: 2px; }
+.faelle-ergebnis { display: grid; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--haar); animation: licht 220ms var(--aus); }
+.faelle-urteil { margin: 0; font: 600 19px/1.3 var(--ui); }
+.faelle-urteil[data-richtig="ja"] { color: var(--richtig, #7fd19a); }
+.faelle-urteil[data-richtig="nein"] { color: #f0907e; }
+.faelle-loesung { margin: 0; font-size: 16px; line-height: 1.4; }
+.faelle-loesung strong { font: italic 600 16px/1.4 var(--schrift); color: var(--eis); }
+.faelle-erklaerung { margin: 0; font: 400 16px/1.5 var(--schrift); }
+.faelle-quellen { margin: 0; padding: 0; list-style: none; display: grid; font-size: 13.5px; color: var(--leise); }
+.faelle-quellen li { display: flex; align-items: center; min-height: 32px; overflow-wrap: anywhere; }
+.faelle-quellen a { display: inline-flex; align-items: center; min-height: 44px; color: var(--eis); }
+.faelle[data-phase="ergebnis"] > .faelle-inhalt > .faelle-meta ~ * { color: var(--leise); }
+.faelle[data-phase="ergebnis"] .faelle-text { font-size: 15px; }
+.heute-zeile[data-ebene="faelle"] { --ton: var(--eis); }
+.heute-gruppe[data-ebene="faelle"] { --ton: var(--eis); }
+@media (min-width: 900px) and (min-height: 501px) {
+  .faelle { position: absolute; left: var(--rand); translate: none; top: calc(var(--sicher-oben) + 8px); bottom: var(--rand); width: min(24rem, 36vw); max-height: none; }
+  .faelle[data-phase], .faelle[data-phase="frage"].sucht { max-height: none; }
+  .faelle-klein { display: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .faelle { position: absolute; left: calc(var(--kasten-l) + 8px); translate: none; top: var(--sicher-oben); bottom: var(--sq-rand); width: min(22rem, 44vw); max-height: none; }
+  .faelle[data-phase], .faelle[data-phase="frage"].sucht { max-height: none; }
+  .faelle-klein { display: none; }
+  .faelle-text { font-size: 15.5px; }
+  .faelle-frage { font-size: 16px; }
+  .faelle-kopf { min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .faelle, .faelle-ergebnis { animation: none; transition: none; } }
+/* ===== Ende P4 Fälle ===== */
+
 /* ===== Handy hoch: Suche als Lupe, Heute-Chip in der Kopfzeile ===== */
 .suche-knopf, .suche-zu { display: none; }
 @keyframes suche-auf { from { opacity: 0; transform: scaleX(.18); } }
@@ -1409,6 +1480,10 @@ body:has(#pruefung[data-tastatur="auf"]:not([hidden])) .kopf { visibility: hidde
       <div class="blatt-knoepfe">
         <button type="button" id="blatt-nur">Nur diese Ebene</button>
         <button type="button" id="blatt-isolieren">Isolieren</button>
+      </div>
+      <div class="blatt-haut">
+        <label><input type="checkbox" role="switch" id="haut-an"> Haut</label><output id="haut-wert" for="haut-deckkraft">35 %</output>
+        <input type="range" id="haut-deckkraft" min="10" max="70" step="5" value="35" aria-label="Deckkraft der Haut">
       </div>
       <div class="region" role="radiogroup" aria-label="Region (gilt für alle Ebenen)">
         <span class="region-titel" aria-hidden="true">Region</span>

@@ -152,13 +152,14 @@ export function erstelleEngstellen({ atlas, dokument }) {
   function beendeModus({ karteZeigen = true } = {}) {
     zaehler += 1;
     if (!modus) return;
-    const { leiste, ausloeser } = modus;
+    const { leiste, ausloeser, beiEnde } = modus;
     const hatteFokus = leiste.contains(dokument.activeElement);
     leiste.remove();
     modus = null;
     atlas.rueckweg?.loese("laehmung");
     atlas.viewer?.zeigeLaehmung(null);
-    if (karteZeigen) atlas.karteAn(true);
+    if (beiEnde) beiEnde(); // der Aufrufer (Fall-Blatt) übernimmt, statt der Infokarte
+    else if (karteZeigen) atlas.karteAn(true);
     if (hatteFokus) ausloeser?.focus?.({ preventScroll: true });
   }
 
@@ -289,7 +290,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
   }
 
   /** Lähmungsbild: Muskelebene an, ausfallende Muskeln in Warnfarbe, Überschrift mit dem Bild, „zurück“ beendet. */
-  async function starteLaehmung(e, { tastatur = false, ausloeser = null } = {}) {
+  async function starteLaehmung(e, { tastatur = false, ausloeser = null, beiEnde = null } = {}) {
     const mein = ++zaehler;
     const viewer = atlas.viewer;
     if (!viewer) return;
@@ -321,7 +322,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     leiste.append(kopfzeile, neu("p", "unter", `Engstelle ${e.name}: ${ausfall.length + schwach.length} Muskeln${schwach.length ? " (davon " + schwach.length + " zweitrangig)" : ""}`));
     if (e.bild.hinweis) leiste.append(neu("p", "bild-hinweis", e.bild.hinweis));
     dokument.body.append(leiste);
-    modus = { e, leiste, ausloeser };
+    modus = { e, leiste, ausloeser, beiEnde };
     atlas.rueckweg?.halte("laehmung", () => beendeModus());
     if (tastatur) zurueck.focus({ preventScroll: true }); // per Tastatur geöffnet: der Fokus geht in die Leiste
   }
@@ -367,6 +368,13 @@ export function erstelleEngstellen({ atlas, dokument }) {
     },
     liste: () => liste,
     zeige,
+    /** Lähmungsbild einer Engstelle von außen (ihr Nerv muss gewählt sein); `beiEnde` läuft bei „zurück“. true, wenn es steht. */
+    zeigeLaehmung: async (id, optionen) => {
+      const e = liste.find((x) => x.id === id);
+      if (!e) return false;
+      await starteLaehmung(e, optionen);
+      return modus?.e === e;
+    },
     ergaenzeKarte,
     oeffneKarte,
     beende: () => beendeModus(),

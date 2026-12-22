@@ -11,6 +11,7 @@ import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleHeute } from "./heuteblatt.js";
 import { erstellePruefungsblatt } from "./pruefungsblatt.js";
+import { erstelleFaelleblatt } from "./faelleblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleWillkommen } from "./willkommen.js";
@@ -24,6 +25,8 @@ import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 import { erstelleBewegung, ladeBewegungen } from "./bewegungsblatt.js";
 import { PRAEFIX as BEWEGUNG_PRAEFIX, bewegungName, gelenkName } from "./bewegung.js";
+import { erstelleTastModus } from "./tastmodus.js";
+import { ladeTasten } from "./tasten.js";
 
 // Zurück-Geste: schließt zuerst die oberste offene Ebene (Karte, Blatt, Dialog), erst ganz unten verlässt sie die App.
 const rueckweg = erstelleRueckwegStapel({ fenster: window });
@@ -83,7 +86,7 @@ atlas.tippZiel = () => tippZiel;
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
  *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. `ohneGebiet: true` hebt bei einem
  *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false } = {}) => {
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [] } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   if (!ausKarte) verlauf.leere();
@@ -103,7 +106,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const kartePasst = karte && (!struktur || quiz || !atlas.quiz?.an());
   if (kartePasst) zeigeKarte(struktur, zusatz);
   const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
-  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm });
+  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm, mit });
   atlas.viewer?.zeigeMarker(marker(struktur));
   // Antippen: kein Zoom. Verschwände die Struktur unter der aufgehenden Karte, rückt die Kamera sie ins Freie.
   if (!fliegen && struktur && kartePasst) {
@@ -119,13 +122,17 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const geladen = struktur?.typ === "nerv" ? atlas.viewer?.ebenen.has(ebene) : atlas.viewer?.objekte.has(struktur?.id);
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
-      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm });
+      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm, mit });
     });
   }
   // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.
-  if (struktur?.typ === "nerv" && !atlas.quiz?.an()) zeigeGebiet(struktur);
+  if (struktur?.typ === "nerv" && !atlas.quiz?.an() && !ohneGebiet) zeigeGebiet(struktur);
   return true;
 };
+
+// Nach atlas.waehle: der Tast-Modus beendet sich, wenn etwas anderes gewählt wird.
+const tasten = erstelleTastModus({ atlas, ui, fortschritt, ladeModell: () => ladeBytes("haut") }); // Haut und Tast-Übung (P11)
+atlas.tasten = tasten;
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
 function zielpunkt(struktur) {
@@ -365,6 +372,7 @@ atlas.setzeDoppeltippZiel = (rueckruf) => {
   quizDoppeltipp = rueckruf;
 };
 function nimmWeg(id) {
+  if (tasten.aktiv()) return false; // in der Tast-Übung wird nichts weggenommen
   if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
   if (!atlas.viewer?.nimmWeg(id)) return false;
   // Die Karte schließt, wenn sie zur Struktur gehört: sie selbst oder ein Knochenpunkt auf ihr.
@@ -410,6 +418,10 @@ const engstellenGeladen = ladeEngstellen(document).then(
   },
   (fehler) => console.error("Engstellen nicht geladen:", fehler), // ohne Engstellen bleibt der Rest bedienbar
 );
+const tastenGeladen = ladeTasten(document).then(
+  (liste) => tasten.setzeListe(liste),
+  (fehler) => console.error("Tastpunkte nicht geladen:", fehler), // ohne sie bleibt der Rest bedienbar
+);
 const bewegungenGeladen = ladeBewegungen(document).then(
   (liste) => bewegung.setzeListe(liste),
   (fehler) => console.error("Bewegungen nicht geladen:", fehler), // ohne Bewegungen bleibt der Rest bedienbar
@@ -419,7 +431,7 @@ const zustand = new Promise((weiter) => {
   else weiter(hot?.data ?? {});
 });
 
-atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen]).then(([, , daten]) => {
+atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen]).then(([, , daten]) => {
   stelleWiederHer(daten);
   return atlas;
 });
@@ -441,6 +453,7 @@ function zeigeKarte(struktur, zusatz = "") {
     fokus: [...fokusKnoepfe(struktur), ...bewegungsKnoepfe(struktur)],
   });
   if (modell) engstellen.ergaenzeKarte(struktur); // Nerv: Abschnitt „Engstellen“ mit „Lähmungsbild zeigen“
+  if (modell) tasten.ergaenzeKarte(struktur); // tastbar: Abschnitt „Tasten“
 }
 
 /** Knopf „Bewegungen“ in Knochen-, Knorpel- und Muskelkarten: die Bewegungen dieses Gelenks bzw. Muskels. Im Quiz keiner. */
@@ -622,6 +635,8 @@ async function ladeInhalte() {
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
+    atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
+    await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar
     atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
     ui.verbindeQuiz({
       schalter: (an) => {
@@ -694,6 +709,14 @@ function ladeEbene(name) {
   return ebeneGeladen[name];
 }
 
+/** Bytes eines Modells außerhalb der Ebenen (Haut). */
+async function ladeBytes(name) {
+  const quelle = await modellQuelle(name);
+  if (typeof quelle !== "string") return quelle;
+  const { ladeMitFortschritt } = await import("./viewer.js");
+  return ladeMitFortschritt(quelle, () => {});
+}
+
 const KONTEXT_HINWEIS = "3D-Ansicht wird neu aufgebaut …";
 
 async function ladeAnsicht() {
@@ -711,11 +734,11 @@ async function ladeAnsicht() {
       },
     });
     // Im Quiz gewinnt kein durchscheinender Nerv den Tipp (sonst öffnete ein Tipp auf einen Muskel die Nervenkarte).
-    atlas.viewer.nervVorrang = () => !atlas.quiz?.an();
+    atlas.viewer.nervVorrang = () => !atlas.quiz?.an() && !atlas.nervVorrangAus; // Fälle ohne gesuchten Nerv: er gewinnt nicht
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiDoppeltipp(nimmWeg);
     atlas.viewer.beiWeggenommen((ids) => ui.zeigeWeg(ids.length));
-    atlas.viewer.beiTipp((id) => (tippZiel ? tippZiel(id) : atlas.waehle(id, { fliegen: false })));
+    atlas.viewer.beiTipp((id, ort) => (tippZiel ? tippZiel(id, ort) : tasten.tippeMarker(ort) || atlas.waehle(id, { fliegen: false })));
     atlas.viewer.beiKontext((zustand) => {
       if (zustand === "verloren") ui.zeigeHinweis(KONTEXT_HINWEIS);
       else if (zustand === "zurueck") ui.verbirgHinweis(KONTEXT_HINWEIS);

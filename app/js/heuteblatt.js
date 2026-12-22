@@ -1,5 +1,6 @@
 // Lernzentrale „Heute“: Chip unter der Suche (eingeklappt) und Glasblatt (ausgeklappt). Alle Zahlen kommen aus
 // heute.js und dem Fortschritt; hier nur Darstellung und Verdrahtung. Texte nur per textContent.
+import { kapitelFaelle, schluesselVon as fallSchluessel } from "./faelle.js";
 import { vorrat } from "./quiz.js";
 import { tagVon } from "./leitner.js";
 import { ZIELE, faelligVon, kapitelAus, kapitelSortiert, kapitelStand, schwaechen, serie, serienText, tagesStand, zielText } from "./heute.js";
@@ -196,6 +197,16 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     if (atlas.pruefung) {
       teile.push(abschnitt("Prüfung", zeile({ titel: bau("strong", "", "Mündliche Prüfung üben"), sub: "Zeigen, aufsagen, erklären – wie vor dem Prüfer", klasse: "pruefung-zeile", name: "pruefung", aktion: () => (schliesse({ fokus: false }), atlas.pruefung.oeffne()) })));
     }
+    if (atlas.tasten?.liste().length) {
+      teile.push(abschnitt("Tasten", zeile({ titel: bau("strong", "", "Tasten üben"), sub: "Wo liegt es? Auf die Haut tippen – 5 Fragen", ebene: "tasten", klasse: "tast-zeile", name: "tasten", aktion: () => (schliesse({ fokus: false }), atlas.tasten.starte()) })));
+    }
+    const faelle = atlas.faelle?.liste() ?? [];
+    if (faelle.length) {
+      const offen = faelle.filter((f) => (fortschritt.karte(fallSchluessel(f.id))?.faellig ?? Infinity) <= d.jetzt).length;
+      const neue = faelle.filter((f) => !fortschritt.karte(fallSchluessel(f.id))).length;
+      const sub = offen ? `${offen} fällig · ${neue} neu` : `${neue} neu · Befund lesen, Struktur zeigen`;
+      teile.push(abschnitt("Fälle", zeile({ titel: bau("strong", "", "Fälle üben"), sub, klasse: "faelle-zeile", name: "faelle", aktion: () => atlas.faelle.oeffne() })));
+    }
     const weiter = weiterZeile(d.heute.zuletzt);
     if (weiter) teile.push(abschnitt("Weiter, wo du warst", weiter));
     // Schwächen nur aus echten Antworten
@@ -272,6 +283,64 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
         const b = zeile({ ring: rr, titel: bau("strong", "", z.k.titel), ebene: "bewegung", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `bewegung-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), atlas.bewegung.uebeKapitel(z.k.id)) });
         b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
         b.dataset.bewegungKapitel = z.k.id;
+        liste.append(b);
+      }
+      gruppe.append(kopf, liste);
+      gruppen.append(gruppe);
+    }
+    // Tasten (P11): ein Kopf wie die Ebenen, je Region ein Kapitel „Tasten · Region“
+    const tastKapitel = atlas.tasten?.kapitel() ?? [];
+    if (tastKapitel.length) {
+      const stande = tastKapitel.map((k) => ({ k, ...kapitelStand(k, kontext) }));
+      const gruppe = bau("details", "heute-gruppe");
+      gruppe.dataset.ebene = "tasten";
+      gruppe.open = gruppenWahl.get("tasten") ?? false;
+      const kopf = bau("summary", "heute-gruppe-kopf");
+      kopf.dataset.fokus = "gruppe-tasten";
+      const sicher = stande.reduce((n, z) => n + z.sicher, 0);
+      const gesamt = stande.reduce((n, z) => n + z.gesamt, 0);
+      const t = bau("span", "heute-gruppe-text");
+      t.append(bau("strong", "", "Tasten"), bau("span", "heute-sub", `${sicher} von ${gesamt} sicher`));
+      const r = ring({ anteil: gesamt ? sicher / gesamt : 0, beschriftung: "", klasse: "klein-nicht" });
+      r.removeAttribute("role");
+      r.setAttribute("aria-hidden", "true");
+      r.removeAttribute("aria-label");
+      kopf.append(r, t);
+      kopf.addEventListener("click", () => gruppenWahl.set("tasten", !gruppe.open));
+      const liste = bau("div", "heute-liste");
+      for (const z of stande) {
+        const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.region), ebene: "tasten", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `tasten-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), atlas.tasten.uebeKapitel(z.k.id)) });
+        b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
+        b.dataset.tastKapitel = z.k.id;
+        liste.append(b);
+      }
+      gruppe.append(kopf, liste);
+      gruppen.append(gruppe);
+    }
+    // Fälle: je Region ein Kapitel „Fälle · Region“
+    if (faelle.length) {
+      const stande = kapitelFaelle(faelle).map((k) => ({ k, ...kapitelStand(k, kontext) }));
+      const gruppe = bau("details", "heute-gruppe");
+      gruppe.dataset.ebene = "faelle";
+      gruppe.open = gruppenWahl.has("faelle") ? gruppenWahl.get("faelle") : false;
+      const kopf = bau("summary", "heute-gruppe-kopf");
+      kopf.dataset.fokus = "gruppe-faelle";
+      const sicher = stande.reduce((n, z) => n + z.sicher, 0);
+      const t = bau("span", "heute-gruppe-text");
+      t.append(bau("strong", "", "Klinische Fälle"), bau("span", "heute-sub", `${sicher} von ${faelle.length} sicher`));
+      const r = ring({ anteil: sicher / faelle.length, beschriftung: "", klasse: "klein-nicht" });
+      r.removeAttribute("role");
+      r.setAttribute("aria-hidden", "true");
+      r.removeAttribute("aria-label");
+      kopf.append(r, t);
+      kopf.addEventListener("click", () => gruppenWahl.set("faelle", !gruppe.open));
+      const liste = bau("div", "heute-liste");
+      for (const z of stande) {
+        const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.titel), ebene: "faelle", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `faelle-${z.k.id}`, aktion: () => atlas.faelle.oeffne({ region: z.k.region, direkt: true }) });
+        b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
+        b.dataset.faelleKapitel = z.k.region;
         liste.append(b);
       }
       gruppe.append(kopf, liste);
