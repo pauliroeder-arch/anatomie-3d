@@ -32,7 +32,7 @@ import { ladeTasten } from "./tasten.js";
 const rueckweg = erstelleRueckwegStapel({ fenster: window });
 const ui = baueOberflaeche(document, { rueckweg });
 const start = erstelleStart(document);
-const fortschritt = erstelleFortschritt({ claude: window.claude });
+const fortschritt = erstelleFortschritt({ claude: window.claude, zeitlimit: window.__speicherZeitlimit }); // __speicherZeitlimit: nur für die E2E-Tests, sonst gilt die Vorgabe
 const VERSION = document.querySelector('meta[name="version"]')?.content ?? "";
 // Antwortet der Speicher nicht gleich, sagt ein Hinweis es; die App läuft solange mit dem lokalen Stand.
 const LERNSTAND_LAEDT = "Lernstand wird geladen …";

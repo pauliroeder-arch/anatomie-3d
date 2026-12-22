@@ -247,20 +247,14 @@ async function doppeltipp(seite, id) {
     if (gewaehlt) erste = punkt;
   }
   assert.ok(erste, `${id} lässt sich antippen`);
-  // Zwei Tipps gelten nur unter 300 ms als Doppeltipp (Zeitstempel der Zeigerereignisse). Unter Last brauchen die zwei Klicks
-  // über die Leitung länger: dann das Paar wiederholen, bis die Struktur weg ist (höchstens 6 Mal).
-  let p = null;
-  for (let versuch = 0; versuch < 6; versuch++) {
-    await kameraRuhig(seite, id); // das Wählen kann die Kamera noch ins Freie rücken
-    p = await treffpunkt(seite, id, erste);
-    assert.ok(p, `${id} hat eine zweite Stelle`);
-    await seite.mouse.click(p.x, p.y);
-    await seite.mouse.click(p.x, p.y);
-    const weg = await seite
-      .waitForFunction((x) => window.__atlas.weggenommen().includes(x), id, { timeout: 3000 })
-      .then(() => true, () => false);
-    if (weg) break;
-  }
+  // Zwei Tipps gelten nur unter 300 ms als Doppeltipp (Zeitstempel der Zeigerereignisse, also wann der Finger tippt, nicht
+  // wann die App dazu kommt). Zwei einzelne `click` taugen dafür nicht: Playwright schickt den zweiten erst, wenn das Bild
+  // nach dem ersten fertig ist, ohne Grafikkarte nach 300 bis 2000 ms. `dblclick` schickt beide, ohne dazwischen zu warten.
+  await kameraRuhig(seite, id); // das Wählen kann die Kamera noch ins Freie rücken
+  const p = await treffpunkt(seite, id, erste);
+  assert.ok(p, `${id} hat eine zweite Stelle`);
+  await seite.mouse.dblclick(p.x, p.y);
+  await seite.waitForFunction((x) => window.__atlas.weggenommen().includes(x), id);
   return p;
 }
 
@@ -301,8 +295,7 @@ test("7: Doppeltipp auf leere Fläche setzt weiter die Ansicht zurück, Doppelti
   await seite.mouse.click(a.x - 200, a.y - 20); // weit weg: kein Doppeltipp
   assert.deepEqual(await weggenommen(seite), []);
   const r = await seite.locator("#ansicht").boundingBox();
-  await seite.mouse.click(r.x + 20, r.y + 20);
-  await seite.mouse.click(r.x + 20, r.y + 20);
+  await seite.mouse.dblclick(r.x + 20, r.y + 20);
   assert.deepEqual(await weggenommen(seite), []);
 });
 
@@ -343,8 +336,7 @@ test("7: nicht im Quiz; Quizstart holt alles zurück", { timeout: 120_000 }, asy
   await wegChip(seite).waitFor({ state: "hidden" });
   const q = await treffpunkt(seite, "femur-r");
   assert.ok(q);
-  await seite.mouse.click(q.x, q.y);
-  await seite.mouse.click(q.x, q.y);
+  await seite.mouse.dblclick(q.x, q.y);
   await seite.waitForTimeout(500);
   assert.deepEqual(await weggenommen(seite), [], "im Quiz nimmt der Doppeltipp nichts weg");
 });
