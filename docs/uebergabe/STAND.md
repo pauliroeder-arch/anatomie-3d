@@ -17,8 +17,8 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 | Was | Wo |
 |---|---|
 | Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `d2a641d`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `5718611`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797946642-c437`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `6be3138`, aus `43bb978`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797956144-2bf4`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
@@ -28,15 +28,19 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - **Muskelfasern Version 3** (`docs/superpowers/specs/2026-12-22-muskelfasern-v3-design.md`), **Trapezius-Teile** richtig zugeordnet.
 - **Fall-Modus, Haut-Ebene, Tast-Übung** (Branch `claude/gallant-sagan-os2tg2`, hier zusammengeführt).
 
-**Helleres Glas (22.12., gebaut, noch nicht live):** Schimmer von Eisblau nach Warm, Werte in `app/index.html` (`--glas` und der Filter), Lesbarkeit misst `e2e/glas.test.mjs`.
+**Tastpunkte (22.12., live):** Malleolus medialis und lateralis ergänzt, jetzt 28.
 
-**Gelenkhilfen am ganzen Körper (22.12., gebaut, noch nicht live; Entwurf `docs/superpowers/specs/2026-12-22-gelenkhilfen-design.md`):**
+**Bekannt rot, auch in älteren Ständen:** „Abfrage starten: sofort Ladezustand“, „7: Weggenommenes bleibt“.
+
+**Helleres Glas (22.12., live):** Schimmer von Eisblau nach Warm, Werte in `app/index.html` (`--glas` und der Filter), Lesbarkeit misst `e2e/glas.test.mjs`.
+
+**Gelenkhilfen am ganzen Körper (22.12., live; Entwurf `docs/superpowers/specs/2026-12-22-gelenkhilfen-design.md`):**
 - 172 neue Einträge: Kapseln, Schleimbeutel, Haltebänder, Sehnenscheiden, Becken-, Hand- und Kieferbänder; Texte in Abschnitt 2d und 2e der Zusammenfassung, alle belegt. Beinbänder haben jetzt Verlauf und Funktion.
 - Kapseln und Sehnenscheiden sind durchscheinend und beim Start aus; Schalter „Kapseln und Sehnenscheiden“ im Ebenen-Blatt. Gewählt oder isoliert sind sie immer zu sehen.
 - Alles aus 2e (`skript = false`) wird nicht abgefragt.
 - Fehler in den Quelldaten umgangen: Lig. laterale des Kiefergelenks (rechts/links vertauscht), Y-förmiges Retinaculum extensorum inferius (heißt dort „Superior fibular retinaculum“).
 - **Fehlt, weil Form oder Quelle fehlt:** Retinacula der Fibularismuskeln, Kapsel des oberen Sprunggelenks, Bursa olecrani, Bursa subtendinea m. subscapularis, Lig. meniscofemorale posterius; Schleimbeutel an Knöcheln, Ferse (Haut), Acromion (Haut), Sartorius, Teres major, Trapezius, Iliacus, Sitzbein.
-- **Vor dem Live-Stellen:** neues `baender.glb` ins Artifact laden und `scripts/modell-assets.json` anpassen (solange ist ein Test in `npm test` rot).
+- **Bei jeder Änderung vor dem Live-Stellen:** neues `baender.glb` ins Artifact laden und `scripts/modell-assets.json` anpassen (solange ist ein Test in `npm test` rot).
 
 Zwei Browsertests schwanken unter Last, auch auf älteren Ständen: „Speicher hängt“ und „Notbremse: lange Bildzeit“.
 
