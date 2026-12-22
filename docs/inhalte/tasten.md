@@ -17,6 +17,8 @@ Quellen: `content/zusammenfassung.md`, DocCheck Flexikon (DC), de.wikipedia (WP)
 | Facies medialis tibiae (`facies-medialis-tibiae`) | Unterschenkel | Knochenfläche | 1 | content/zusammenfassung.md, Zeile 28, 86; DC: Tibia (https://flexikon.doccheck.com/de/Tibia) |
 | Caput fibulae (Wadenbeinköpfchen) (`caput-fibulae`) | Unterschenkel | Knochenpunkt | 1 | DC: Fibula (https://flexikon.doccheck.com/de/Fibula) |
 | Collum fibulae (`collum-fibulae`) | Unterschenkel | Knochenpunkt | 1 | DC: Fibula (https://flexikon.doccheck.com/de/Fibula); content/zusammenfassung.md, Zeile 1323 |
+| Malleolus medialis (Innenknöchel) (`malleolus-medialis`) | Unterschenkel | Knochenpunkt | 1* | DC: Malleolus medialis (https://flexikon.doccheck.com/de/Malleolus_medialis); DC: Malleolus lateralis (https://flexikon.doccheck.com/de/Malleolus_lateralis); DC: Fußpuls (https://flexikon.doccheck.com/de/Fu%C3%9Fpuls) |
+| Malleolus lateralis (Außenknöchel) (`malleolus-lateralis`) | Unterschenkel | Knochenpunkt | 1* | DC: Malleolus lateralis (https://flexikon.doccheck.com/de/Malleolus_lateralis); content/zusammenfassung.md, Zeile 758 |
 | Innenmeniskus (Gelenkspalt Knie) (`meniscus-medialis-r`) | Knie | Gelenkspalt | 2* | WP: Kniegelenk (https://de.wikipedia.org/wiki/Kniegelenk) |
 | Sehne des M. tibialis anterior (`tibialis-anterior-r`) | Sprunggelenkmuskeln (Unterschenkel) | Sehne | 2* | WP: Musculus tibialis anterior (https://de.wikipedia.org/wiki/Musculus_tibialis_anterior) |
 | Clavicula (laterales Drittel, Oberseite) (`clavicula-r`) | Schultergürtel | Knochenfläche | 1 | content/zusammenfassung.md, Zeile 242; DC: Clavicula (https://flexikon.doccheck.com/de/Clavicula) |
@@ -47,13 +49,14 @@ Stufe 3 nur bei der Spina ischiadica („nur bei sehr mageren Menschen tastbar�
 - **Sternoklavikulargelenk** (WP: „sicht- und tastbar“): im Modell nur Bänder/Discus (`lig-sternoclaviculare-*`, `discus-articularis-sternoclavicularis-r`).
 
 ## Nicht belegt / Verworfen
-- In DC und WP **ohne Tast-Aussage** (nicht aufgenommen): Trochanter major (nur Zusammenfassung-Plan), Symphyse/Tuberculum pubicum, Patella, Epicondylen des Femurs, Malleolen, Tuber calcanei, Sustentaculum tali, Tuberositas ossis navicularis, Basis MT V, Achillessehne, Caput radii, Proc. styloideus radii, Hamulus, Angulus inferior scapulae, Proc. coracoideus, Tubercula humeri, Protuberantia occipitalis externa (nur „oberflächlicher Markierungspunkt“, Inion), Kiefergelenk (nur „Palpation“ als Untersuchung), Tractus iliotibialis, Pes anserinus, Rippen allgemein. Die Seiten `Os naviculare` (WP), `Os sacrum` (WP) u. a. lieferten nur Weiterleitungen.
+- In DC und WP **ohne Tast-Aussage** (nicht aufgenommen): Trochanter major (nur Zusammenfassung-Plan), Symphyse/Tuberculum pubicum, Patella, Epicondylen des Femurs, Tuber calcanei, Sustentaculum tali, Tuberositas ossis navicularis, Basis MT V, Achillessehne, Caput radii, Proc. styloideus radii, Hamulus, Angulus inferior scapulae, Proc. coracoideus, Tubercula humeri, Protuberantia occipitalis externa (nur „oberflächlicher Markierungspunkt“, Inion), Kiefergelenk (nur „Palpation“ als Untersuchung), Tractus iliotibialis, Pes anserinus, Rippen allgemein. Die Seiten `Os naviculare` (WP), `Os sacrum` (WP) u. a. lieferten nur Weiterleitungen.
+- **Malleolen** auf Wunsch der Nutzerin bzw. des Nutzers ergänzt (22.12.): „tastbar“ steht so nicht in DC/WP, deshalb ohne Anleitung und mit vorläufiger Stufe; Lage und Klinik sind belegt.
 - Trochanter major steht trotzdem drin, weil die Zusammenfassung ihn als Plan-Beispiel nennt (Z. 28, 40); eine Anleitung fehlt.
 - Proc. spinosus allgemein: DC „C6 ist in der Regel der oberste gut tastbare“ – als Orientierung bei C7 vermerkt.
 - Humerusschaft: „unter der Muskelschicht tastbar“ (WP) – keine eigene Struktur-ID, Schaft nicht als Punkt.
 - Gallenblase (Z. 1643): klinischer Befund, keine Palpationsstruktur. Rippe 1 (Z. 447): Lage, nicht „tastbar“.
-- Ohne Quelle nicht ergänzt: Standard-Palpationshinweise aus dem Lehrbuch (z. B. Tuber calcanei, Malleolen).
+- Ohne Quelle nicht ergänzt: Standard-Palpationshinweise aus dem Lehrbuch (z. B. Tuber calcanei).
 
 ## Prüfprotokoll
-- `scripts/pruefe_tasten.py`: 26 Einträge, 0 Fehler (Pflichtfelder, IDs, Regionen, Dubletten, Quellen nur aus dem Skript und den beiden erlaubten Hosts).
+- `scripts/pruefe_tasten.py`: 28 Einträge, 0 Fehler (Pflichtfelder, IDs, Regionen, Dubletten, Quellen nur aus dem Skript und den beiden erlaubten Hosts).
 - Abruf: 63 DC- und 63 WP-Seiten einmal gelesen (Scratchpad). WP-Seiten für Symphyse, Os naviculare, Os sacrum, Clavicula, Rippen, Vertebra prominens waren nur Kurz-/Weiterleitungsseiten.

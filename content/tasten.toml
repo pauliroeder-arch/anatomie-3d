@@ -132,6 +132,32 @@ klinik = "Der N. fibularis communis windet sich um das Collum fibulae; dort tast
 quellen = ["DC: Fibula (https://flexikon.doccheck.com/de/Fibula)", "content/zusammenfassung.md, Zeile 1323"]
 
 [[tasten]]
+id = "malleolus-medialis"
+name = "Malleolus medialis (Innenknöchel)"
+region = "Unterschenkel"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Knochenvorsprung innen am unteren Ende der Tibia; steht höher als der Außenknöchel"
+klinik = "Fußpuls der A. tibialis posterior: hinter dem Innenknöchel, in der Mitte zwischen Malleolus medialis und Achillessehne."
+quellen = ["DC: Malleolus medialis (https://flexikon.doccheck.com/de/Malleolus_medialis)", "DC: Malleolus lateralis (https://flexikon.doccheck.com/de/Malleolus_lateralis)", "DC: Fußpuls (https://flexikon.doccheck.com/de/Fu%C3%9Fpuls)"]
+
+[[tasten]]
+id = "malleolus-lateralis"
+name = "Malleolus lateralis (Außenknöchel)"
+region = "Unterschenkel"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Knochenvorsprung außen am unteren Ende der Fibula; reicht im Schnitt 1–1,5 cm weiter nach unten als der Innenknöchel"
+klinik = "Am Vorderrand beginnt das Lig. talofibulare anterius, eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss)."
+quellen = ["DC: Malleolus lateralis (https://flexikon.doccheck.com/de/Malleolus_lateralis)", "content/zusammenfassung.md, Zeile 758"]
+
+[[tasten]]
 id = "meniscus-medialis-r"
 name = "Innenmeniskus (Gelenkspalt Knie)"
 region = "Knie"

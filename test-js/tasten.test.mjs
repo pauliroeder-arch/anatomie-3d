@@ -35,14 +35,18 @@ test("Seitenregel: die Struktur der getippten Seite (rechts ist x < 0)", () => {
   assert.equal(strukturDerSeite("angulus-sterni", 0.1, gibt(["angulus-sterni"])), "angulus-sterni");
 });
 
-test("Daten: 26 Einträge mit Hautpunkten, je Region ein Kapitel, Karte findet beide Seiten", async () => {
+test("Daten: 28 Einträge mit Hautpunkten, je Region ein Kapitel, Karte findet beide Seiten", async () => {
   const roh = JSON.parse(await readFile(new URL("../app/data/tasten.json", import.meta.url), "utf8"));
   const liste = normalisiereTasten(roh);
-  assert.equal(liste.length, 26);
+  assert.equal(liste.length, 28);
   const kapitel = kapitelTasten(liste);
-  assert.equal(kapitel.reduce((n, k) => n + k.schluessel.length, 0), 26);
+  assert.equal(kapitel.reduce((n, k) => n + k.schluessel.length, 0), 28);
   assert.ok(kapitel.every((k) => k.titel.startsWith("Tasten · ")));
   assert.equal(eintragFuer(liste, "clavicula-l").id, "clavicula-r");
+  for (const id of ["malleolus-medialis", "malleolus-lateralis"]) {
+    assert.equal(eintragFuer(liste, `${id}-l`).id, id);
+    assert.ok(liste.find((t) => t.id === id).haut.every(([, y]) => y > 0.04 && y < 0.12), `${id} liegt auf Knöchelhöhe`);
+  }
   assert.equal(eintragFuer(liste, "musculus-unbekannt-r"), null);
 });
 
