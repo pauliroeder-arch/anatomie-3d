@@ -1,6 +1,70 @@
-# Tastbare Strukturen (Palpation) – nur aus content/zusammenfassung.md belegt.
-# Stand: DocCheck/Wikipedia konnten in dieser Sitzung nicht abgerufen werden (siehe docs/inhalte/tasten.md).
-# schwierigkeit_belegt=false: Stufe vorläufig, Quelle nennt nur „tastbar“. Leere anleitung = nicht belegt.
+# Tastbare Strukturen (Palpation). Quellen: content/zusammenfassung.md, DocCheck Flexikon, de.wikipedia.
+# schwierigkeit_belegt=false: Stufe vorläufig (Quelle sagt nur „tastbar“ ohne Abstufung). Leere anleitung/ausgangsstellung = in den Quellen nicht belegt.
+
+[[tasten]]
+id = "spina-iliaca-anterior-superior"
+name = "Spina iliaca anterior superior (SIAS)"
+region = "Becken"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "liegt kranial der Spina iliaca anterior inferior am Vorderrand der Darmbeinschaufel; Orientierungspunkt für Therapeuten (McBurney-Punkt, Lanz-Punkt, Leistenregion) und bei i.m. Injektionen in der Glutealgegend"
+klinik = ""
+quellen = ["DC: Spina iliaca anterior superior (https://flexikon.doccheck.com/de/Spina_iliaca_anterior_superior)", "WP: Os ilium (https://de.wikipedia.org/wiki/Os_ilium)"]
+
+[[tasten]]
+id = "crista-iliaca"
+name = "Crista iliaca (Darmbeinkamm)"
+region = "Becken"
+art = "Knochenrand"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "läuft vorn in die SIAS aus; Tuberculum iliacum etwa 4 cm hinter der SIAS (siehe „Ohne passende ID“)"
+klinik = "Wegen des leichten Zugangs Entnahmestelle für Knochenmark."
+quellen = ["content/zusammenfassung.md, Zeile 28, 40", "DC: Crista iliaca (https://flexikon.doccheck.com/de/Crista_iliaca)", "DC: Os ilium (Tastpunkte) (https://flexikon.doccheck.com/de/Os_ilium)"]
+
+[[tasten]]
+id = "spina-iliaca-posterior-superior"
+name = "Spina iliaca posterior superior (SIPS)"
+region = "Becken"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "bildet den seitlichen Eckpunkt der Lendenraute"
+klinik = ""
+quellen = ["DC: Os ilium (Tastpunkte) (https://flexikon.doccheck.com/de/Os_ilium)"]
+
+[[tasten]]
+id = "tuber-ischiadicum"
+name = "Tuber ischiadicum (Sitzbeinhöcker)"
+region = "Becken"
+art = "Knochenpunkt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "hinterer unterer Rand des Sitzbeins; Muskelursprung und Sitzpunkt; von einem Fettpolster überlagert"
+klinik = ""
+quellen = ["WP: Os ischii (https://de.wikipedia.org/wiki/Os_ischii)"]
+
+[[tasten]]
+id = "spina-ischiadica"
+name = "Spina ischiadica (Sitzbeindorn)"
+region = "Becken"
+art = "Knochenpunkt"
+schwierigkeit = 3
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "oberhalb des Tuber ischiadicum; teilt Incisura ischiadica major und minor"
+klinik = "Nur bei sehr mageren Menschen tastbar."
+quellen = ["WP: Os ischii (https://de.wikipedia.org/wiki/Os_ischii)"]
 
 [[tasten]]
 id = "trochanter-major"
@@ -13,20 +77,20 @@ ausgangsstellung = ""
 anleitung = ""
 orientierung = ""
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 28 (Plan Haut + Tasten, Beispiel)", "content/zusammenfassung.md, Zeile 40"]
+quellen = ["content/zusammenfassung.md, Zeile 28 (Plan Haut + Tasten), 40"]
 
 [[tasten]]
-id = "crista-iliaca"
-name = "Crista iliaca"
-region = "Becken"
-art = "Knochenrand"
+id = "tuberositas-tibiae"
+name = "Tuberositas tibiae"
+region = "Unterschenkel"
+art = "Knochenpunkt"
 schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
-anleitung = ""
-orientierung = ""
+anleitung = "Direkt unterhalb der beiden Tibiakondylen gut zu palpieren; hier strahlt die Patellasehne ein."
+orientierung = "direkt unterhalb der Tibiakondylen; Ansatz der Patellasehne (Kraftübertragung des M. quadriceps femoris)"
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 28", "content/zusammenfassung.md, Zeile 40"]
+quellen = ["DC: Tuberositas tibiae (https://flexikon.doccheck.com/de/Tuberositas_tibiae)"]
 
 [[tasten]]
 id = "facies-medialis-tibiae"
@@ -37,35 +101,87 @@ schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
 anleitung = ""
-orientierung = ""
+orientierung = "der Rest der medialen Fläche (distal des Pes anserinus superficialis) liegt sehr oberflächlich, nicht von Muskeln bedeckt"
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 28", "content/zusammenfassung.md, Zeile 86 („tastbar“)"]
+quellen = ["content/zusammenfassung.md, Zeile 28, 86", "DC: Tibia (https://flexikon.doccheck.com/de/Tibia)"]
+
+[[tasten]]
+id = "caput-fibulae"
+name = "Caput fibulae (Wadenbeinköpfchen)"
+region = "Unterschenkel"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = "Gut an der lateralen Seite des Knies zu ertasten; ebenso der anschließende Hals (Collum fibulae)."
+orientierung = "laterale Kniegelenkseite; Gelenk zum Condylus lateralis tibiae"
+klinik = ""
+quellen = ["DC: Fibula (https://flexikon.doccheck.com/de/Fibula)"]
 
 [[tasten]]
 id = "collum-fibulae"
 name = "Collum fibulae"
 region = "Unterschenkel"
 art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = "Wie das Köpfchen gut an der lateralen Seite des Knies zu ertasten."
+orientierung = "unmittelbar am Caput fibulae"
+klinik = "Der N. fibularis communis windet sich um das Collum fibulae; dort tastbar und druckgefährdet."
+quellen = ["DC: Fibula (https://flexikon.doccheck.com/de/Fibula)", "content/zusammenfassung.md, Zeile 1323"]
+
+[[tasten]]
+id = "meniscus-medialis-r"
+name = "Innenmeniskus (Gelenkspalt Knie)"
+region = "Knie"
+art = "Gelenkspalt"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = "Im Gelenkspalt zur Mitte hin am Kniescheibenband tastbar."
+orientierung = "Gelenkspalt zur Mitte hin, am Kniescheibenband"
+klinik = "Bei Innenmeniskusschäden ist hier ein Druckschmerz auslösbar."
+quellen = ["WP: Kniegelenk (https://de.wikipedia.org/wiki/Kniegelenk)"]
+
+[[tasten]]
+id = "tibialis-anterior-r"
+name = "Sehne des M. tibialis anterior"
+region = "Sprunggelenkmuskeln (Unterschenkel)"
+art = "Sehne"
 schwierigkeit = 2
 schwierigkeit_belegt = false
 ausgangsstellung = ""
 anleitung = ""
-orientierung = ""
-klinik = "Der N. fibularis communis windet sich um das Collum fibulae; dort tastbar und druckgefährdet."
-quellen = ["content/zusammenfassung.md, Zeile 1323"]
+orientierung = "von außen tastbare Sehne; wird von den Bändern des Sprunggelenks umgelenkt und endet an der Fußinnenseite etwa in der Mitte der Fußwölbung"
+klinik = ""
+quellen = ["WP: Musculus tibialis anterior (https://de.wikipedia.org/wiki/Musculus_tibialis_anterior)"]
 
 [[tasten]]
 id = "clavicula-r"
-name = "Clavicula"
+name = "Clavicula (laterales Drittel, Oberseite)"
 region = "Schultergürtel"
 art = "Knochenfläche"
 schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
 anleitung = ""
-orientierung = ""
+orientierung = "zwischen Ansatz des M. deltoideus (anterior) und M. trapezius (posterior); S-förmig, nahezu waagerecht über dem vorderen oberen Thorax"
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 242 („direkt unter der Haut tastbar“)", "DC: Clavicula (https://flexikon.doccheck.com/de/Clavicula)"]
+quellen = ["content/zusammenfassung.md, Zeile 242", "DC: Clavicula (https://flexikon.doccheck.com/de/Clavicula)"]
+
+[[tasten]]
+id = "acromion"
+name = "Acromion"
+region = "Schultergürtel"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "höchster Punkt des Schulterblatts; Facies superior und lateraler Rand liegen direkt subkutan; mediale Fläche zur Clavicula (AC-Gelenk)"
+klinik = ""
+quellen = ["content/zusammenfassung.md, Zeile 256", "DC: Acromion (https://flexikon.doccheck.com/de/Acromion)", "WP: Acromion (https://de.wikipedia.org/wiki/Acromion)"]
 
 [[tasten]]
 id = "spina-scapulae"
@@ -75,23 +191,10 @@ art = "Knochenrand"
 schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
-anleitung = "Beim Menschen auf ganzer Länge tastbar (Knochenleiste quer über die Rückenfläche)."
-orientierung = "teilt die Rückenfläche der Scapula in Fossa supraspinata (kleiner) und Fossa infraspinata (größer)"
+anleitung = "Beim Menschen auf ihrer ganzen Länge tastbare Knochenleiste quer über die Rückenfläche."
+orientierung = "teilt Fossa supraspinata (kleiner) und Fossa infraspinata (größer); Acromion als lateraler Fortsatz"
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 255"]
-
-[[tasten]]
-id = "acromion"
-name = "Acromion"
-region = "Schultergürtel"
-art = "Knochenpunkt"
-schwierigkeit = 2
-schwierigkeit_belegt = false
-ausgangsstellung = ""
-anleitung = ""
-orientierung = "höchster Punkt des Schulterblatts; Fortsatz der Spina scapulae; überdacht das Schultergelenk; ovale Fläche zur Clavicula (AC-Gelenk)"
-klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 256 („tastbar“)"]
+quellen = ["content/zusammenfassung.md, Zeile 255", "WP: Spina scapulae (https://de.wikipedia.org/wiki/Spina_scapulae)"]
 
 [[tasten]]
 id = "incisura-jugularis"
@@ -101,10 +204,10 @@ art = "Knochenpunkt"
 schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
-anleitung = ""
-orientierung = "zwischen den medialen Schlüsselbeinenden, am oberen Rand des Manubrium sterni"
+anleitung = "Am oberen Ende des Manubrium sterni zwischen den medialen Enden der Schlüsselbeine durch die Haut zu tasten."
+orientierung = "zwischen den medialen Schlüsselbeinenden; seitlich die Gelenkflächen der Sternoklavikulargelenke"
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 434 („gut tastbar“)"]
+quellen = ["content/zusammenfassung.md, Zeile 434", "DC: Sternum (https://flexikon.doccheck.com/de/Sternum)", "WP: Sternum (https://de.wikipedia.org/wiki/Sternum)"]
 
 [[tasten]]
 id = "angulus-sterni"
@@ -115,9 +218,9 @@ schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
 anleitung = ""
-orientierung = "stumpfer Winkel zwischen Manubrium und Corpus sterni; Ansatz der 2. Rippe, liegt in Höhe der 2. Rippe"
+orientierung = "stumpfer Winkel zwischen Manubrium und Corpus sterni; hier setzt die 2. Rippe an"
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 435 („stumpfer, gut tastbarer Winkel“)"]
+quellen = ["content/zusammenfassung.md, Zeile 435", "DC: Sternum (https://flexikon.doccheck.com/de/Sternum)"]
 
 [[tasten]]
 id = "epicondylus-medialis-humeri"
@@ -130,7 +233,7 @@ ausgangsstellung = ""
 anleitung = ""
 orientierung = "kräftiger als der laterale; Ursprung der oberflächlichen Flexoren"
 klinik = "Hinter dem Epicondylus medialis ist der N. ulnaris als Strang tastbar (Sulcus nervi ulnaris); Stoß löst Schmerz und stromschlagähnliches Gefühl aus („Musikantenknochen“)."
-quellen = ["content/zusammenfassung.md, Zeile 292 („direkt unter der Haut tastbar“)", "content/zusammenfassung.md, Zeile 1492"]
+quellen = ["content/zusammenfassung.md, Zeile 292, 1492", "WP: Humerus (https://de.wikipedia.org/wiki/Humerus)"]
 
 [[tasten]]
 id = "olecranon"
@@ -143,7 +246,7 @@ ausgangsstellung = ""
 anleitung = ""
 orientierung = "hintere Fläche direkt unter der Haut (Bursa olecrani); Ansatz der Trizepssehne"
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 313 („direkt unter der Haut“)"]
+quellen = ["content/zusammenfassung.md, Zeile 313"]
 
 [[tasten]]
 id = "processus-styloideus-ulnae"
@@ -151,12 +254,38 @@ name = "Proc. styloideus ulnae"
 region = "Unterarm"
 art = "Knochenpunkt"
 schwierigkeit = 1
-schwierigkeit_belegt = false
+schwierigkeit_belegt = true
 ausgangsstellung = ""
 anleitung = ""
-orientierung = "tastbarer „Handknöchel“ an der Kleinfingerseite; medial vom Caput, reicht weiter distal"
+orientierung = "tastbarer „Handknöchel“ an der Kleinfingerseite oberhalb des Handgelenks; Teil des Ellenkopfs"
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 318"]
+quellen = ["content/zusammenfassung.md, Zeile 318", "WP: Ulna (https://de.wikipedia.org/wiki/Ulna)"]
+
+[[tasten]]
+id = "os-pisiforme-r"
+name = "Os pisiforme (Erbsenbein)"
+region = "Hand"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = "Bei Pronation und Supination des Unterarms lässt es sich auf dem Os triquetrum hin und her bewegen."
+orientierung = "am proximalen Ende des Kleinfingerballens, lateral und distal der Ulna; in die Sehne des M. flexor carpi ulnaris eingebettet"
+klinik = "Lateral begrenzt es die Guyon-Loge (Canalis ulnaris)."
+quellen = ["WP: Os pisiforme (https://de.wikipedia.org/wiki/Os_pisiforme)", "content/zusammenfassung.md, Zeile 1492"]
+
+[[tasten]]
+id = "tuberculum-ossis-scaphoidei"
+name = "Tuberculum ossis scaphoidei"
+region = "Hand"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = "Auf der Handinnenfläche (palmar) gut durch die Haut zu tasten."
+orientierung = "Hypomochlion für die Sehne des M. flexor carpi radialis"
+klinik = ""
+quellen = ["WP: Os scaphoideum (https://de.wikipedia.org/wiki/Os_scaphoideum)"]
 
 [[tasten]]
 id = "vertebra-prominens"
@@ -166,10 +295,10 @@ art = "Knochenpunkt"
 schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
-anleitung = ""
-orientierung = "Übergang HWS/BWS; langer, nicht gespaltener Proc. spinosus"
+anleitung = "Der lange, nicht gespaltene Dornfortsatz lässt sich im Nacken durch die Haut tasten."
+orientierung = "In der Regel ist der Dornfortsatz C6 der oberste, der durch die Haut gut zu tasten ist; C7 ist besonders gut tastbar und klinisch wichtig."
 klinik = ""
-quellen = ["content/zusammenfassung.md, Zeile 408 („im Nacken meist gut tastbar“)", "DC: Vertebra prominens (https://flexikon.doccheck.com/de/Vertebra_prominens)"]
+quellen = ["content/zusammenfassung.md, Zeile 408", "DC: Vertebra prominens (https://flexikon.doccheck.com/de/Vertebra_prominens)", "DC: Processus spinosus (https://flexikon.doccheck.com/de/Processus_spinosus)"]
 
 [[tasten]]
 id = "costa-11-r"
@@ -196,3 +325,16 @@ anleitung = ""
 orientierung = "Spitze der Rippe 12 hinten tastbar"
 klinik = ""
 quellen = ["content/zusammenfassung.md, Zeile 447 (WP: Brustkorb)"]
+
+[[tasten]]
+id = "processus-mastoideus"
+name = "Processus mastoideus"
+region = "Kopf"
+art = "Knochenpunkt"
+schwierigkeit = 1
+schwierigkeit_belegt = true
+ausgangsstellung = ""
+anleitung = ""
+orientierung = ""
+klinik = "Bei Mastoiditis oder Otitis media ist das Mastoid klopfschmerzhaft."
+quellen = ["DC: Processus mastoideus (https://flexikon.doccheck.com/de/Processus_mastoideus)"]
