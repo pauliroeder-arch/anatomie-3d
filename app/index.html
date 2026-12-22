@@ -1190,6 +1190,12 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
   body:has(#pruefung[data-phase="gespraech"]:not([hidden])) { --dock-h: 0px; }
   body:has(#pruefung[data-phase="gespraech"]:not([hidden])) .ebenen { display: none; }
 }
+/* Tastatur offen: jeder Pixel gehört Frage, Feld und Modell */
+body:has(#pruefung[data-tastatur="auf"]:not([hidden])) .kopf { visibility: hidden; }
+.pruefung[data-tastatur="auf"] .pruef-vorab, .pruefung[data-tastatur="auf"] .diktat-hinweis { display: none; }
+.pruefung[data-tastatur="auf"] { bottom: calc(8px + var(--pruef-tastatur, 0px)); max-height: calc(var(--pruef-hoehe, 100svh) - 124px); } /* die Tastatur deckt den sicheren Rand unten schon ab */
+.pruefung[data-tastatur="auf"] #pruefung-beenden { margin-block: -7px; }
+.pruefung[data-tastatur="auf"] .pruef-knoepfe > button { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .pruef-band span { transition: none; } .pruef-rueck { animation: none; } }
 /* ===== Ende P9 ===== */
 

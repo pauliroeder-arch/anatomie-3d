@@ -298,6 +298,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (!a) return zeichneEnde();
     if (!lauf.rueck) zeigen.abbrechen(); // nach „Ziel zeigen“ bleibt das Ziel markiert, bis es weitergeht
     blatt.dataset.phase = "gespraech";
+    passeTastaturAn();
     raeumeKopfAuf();
     blatt.querySelector(".pruefung-kopf").prepend(kopfZeile(a));
     const teile = [];
@@ -658,6 +659,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.quizZeige?.(null);
     stelleEbenenWiederHer();
     offen = false;
+    passeTastaturAn();
     blatt.classList.remove("da");
     clearTimeout(schliessTimer);
     schliessTimer = setTimeout(() => (blatt.hidden = true), still() ? 0 : ZU_MS);
@@ -669,6 +671,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const vv = fenster.visualViewport;
     if (!vv) return;
     const verdeckt = Math.max(0, fenster.innerHeight - vv.height - vv.offsetTop);
+    // Tastatur offen: Kopfleiste und „schon genannt“ machen Platz (CSS), das Modell beginnt am oberen Rand des Sichtbaren.
+    const auf = offen && verdeckt > 120 && blatt.dataset.phase === "gespraech";
+    const buehne = dokument.querySelector(".buehne");
+    if (auf) buehne?.style.setProperty("--frei-oben", `${Math.round(vv.offsetTop) + 12}px`);
+    else buehne?.style.removeProperty("--frei-oben");
+    blatt.dataset.tastatur = auf ? "auf" : "zu";
     blatt.style.setProperty("--pruef-tastatur", `${Math.round(verdeckt)}px`);
     blatt.style.setProperty("--pruef-hoehe", `${Math.round(vv.height)}px`);
   }

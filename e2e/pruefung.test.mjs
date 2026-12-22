@@ -286,23 +286,39 @@ test("Ebenen-Leiste: am Handy hoch während des Gesprächs aus, danach wieder da
   sauber(quer);
 });
 
-test("Tastatur offen am iPhone SE: Frage und Textfeld sichtbar, darüber bleibt Platz fürs Modell", { timeout: 90_000 }, async (t) => {
-  const g = await oeffne(t, { breite: 375, hoehe: 667 });
-  const { seite } = g;
-  await startePruefung(seite);
-  await seite.evaluate(() => {
-    const b = document.getElementById("pruefung");
-    b.style.setProperty("--pruef-tastatur", "300px");
-    b.style.setProperty("--pruef-hoehe", "367px");
+/** Bildschirmtastatur nachbilden: der sichtbare Teil der Seite wird um `px` kleiner (0 = zu). */
+const tastatur = (seite, px) =>
+  seite.evaluate((px) => {
+    Object.defineProperty(window.visualViewport, "height", { configurable: true, get: () => window.innerHeight - px });
+    window.visualViewport.dispatchEvent(new Event("resize"));
+  }, px);
+
+for (const [geraet, breite, hoehe, px] of [["iPhone SE", 375, 667, 300], ["iPhone 15", 393, 852, 336]]) {
+  test(`Tastatur offen: Frage, Feld und Knöpfe sichtbar, der Muskel darüber auch (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe });
+    const { seite } = g;
+    await startePruefung(seite);
+    await tastatur(seite, px);
+    for (let frage = 1; frage <= 2; frage++) {
+      await seite.waitForTimeout(500);
+      const k = await seite.evaluate(() => {
+        const r = (id) => document.getElementById(id).getBoundingClientRect();
+        return { blatt: r("pruefung").top, blattUnten: r("pruefung").bottom, inhalt: r("pruefung-inhalt").bottom, frage: r("pruefung-frage").top, knopf: r("pruefung-weiss-nicht").bottom };
+      });
+      assert.ok(k.blattUnten <= hoehe - px, JSON.stringify(k));
+      assert.ok(k.frage >= k.blatt && k.knopf <= k.inhalt + 1, `Knöpfe abgeschnitten: ${JSON.stringify(k)}`);
+      const l = await lageDerFrage(seite);
+      t.diagnostic(`Frage ${frage}: Blatt ab ${k.blatt.toFixed(0)}, Muskel ${(l.y - l.px).toFixed(0)}–${(l.y + l.px).toFixed(0)}`);
+      assert.ok(k.blatt >= 124, JSON.stringify(k));
+      assert.ok(l.y - l.px >= -4 && l.y + l.px <= k.blatt + 4, `Muskel nicht frei: ${JSON.stringify(l)}`);
+      if (process.env.BILD) await seite.screenshot({ path: `${process.env.BILD}/tast-${breite}-${frage}.png` });
+      if (frage === 2) break;
+      await seite.locator("#pruefung-weiss-nicht").click();
+      await seite.locator("#pruefung-weiter").click();
+      await seite.locator("#pruefung-antwort").waitFor();
+    }
+    await tastatur(seite, 0);
+    await seite.locator(".kopf").waitFor({ state: "visible" });
+    sauber(g);
   });
-  await seite.waitForTimeout(400);
-  const l = await seite.evaluate(() => {
-    const r = (id) => document.getElementById(id).getBoundingClientRect();
-    const i = r("pruefung-inhalt");
-    return { blattOben: r("pruefung").top, blattUnten: r("pruefung").bottom, oben: i.top, unten: i.bottom, frage: r("pruefung-frage").top, feld: r("pruefung-antwort").bottom };
-  });
-  assert.ok(l.blattOben >= 110, JSON.stringify(l));
-  assert.ok(l.blattUnten <= 367, JSON.stringify(l));
-  assert.ok(l.frage >= l.oben - 1 && l.feld <= l.unten + 1, JSON.stringify(l));
-  sauber(g);
-});
+}
