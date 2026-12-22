@@ -39,6 +39,20 @@ def ringe(radius: float) -> int:
     return 6 if radius < 0.0015 else 8 if radius < 0.004 else 12 if radius < 0.009 else 16
 
 
+def deckel_trennen(punkte: np.ndarray, dreiecke: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Eigene Punkte für die beiden Deckel einer Röhre (ihre Mitten sind die letzten zwei Punkte). Sonst mischen sich
+    dort die Normalen, und wo zwei Gefäße aneinanderstoßen, sieht man einen dunklen Ring."""
+    n = len(punkte)
+    deckel = (dreiecke >= n - 2).any(axis=1)
+    rand = np.unique(dreiecke[deckel])
+    rand = rand[rand < n - 2]
+    neu = np.arange(n)
+    neu[rand] = n + np.arange(len(rand))
+    aus = dreiecke.copy()
+    aus[deckel] = neu[dreiecke[deckel]]
+    return np.vstack([punkte, punkte[rand]]), aus
+
+
 def ausduennen(linie: np.ndarray, radien: np.ndarray, toleranz: float = TOLERANZ) -> tuple[np.ndarray, np.ndarray]:
     """Douglas-Peucker über Lage und Radius (4D): Anfang und Ende bleiben, der Rest nur, wo er etwas ausmacht."""
     werte = np.c_[linie, radien]
@@ -102,7 +116,7 @@ def neben_knochen(
         k = quadrat.argmin(axis=1)
         normale = alle[k, 3:]
         hoehe = ((punkte - alle[k, :3]) * normale).sum(axis=1)
-        steckt = np.sqrt(np.maximum(quadrat[np.arange(len(k)), k], 0)) < dicke  # berührt die Oberfläche
+        steckt = np.zeros(len(punkte), dtype=bool)
         for ecken, flaechen in netze:
             frei = ~steckt & np.all((punkte > ecken.min(axis=0)) & (punkte < ecken.max(axis=0)), axis=1)
             if frei.any():
@@ -156,8 +170,8 @@ def baue_gefaesse(bf: BlendFile, gefaesse: list[Gefaess], knochen: dict | None =
                 for k, n in (knochen or {}).items()}
     for g in gefaesse:
         linien[g.id] = [
-            (l, np.maximum(r, MINDESTRADIUS)) for name in g.zanatomy for l, r in nervengeometrie(bf, name)
-            if len(np.unique(l.round(7), axis=0)) > 1
+            (l, np.maximum(r, MINDESTRADIUS)) for name in g.zanatomy for i, (l, r) in enumerate(nervengeometrie(bf, name))
+            if i not in g.ohne_teile and len(np.unique(l.round(7), axis=0)) > 1
         ]
         if not linien[g.id]:
             raise ValueError(f"{g.id}: aus {g.zanatomy} entsteht keine Röhre")
@@ -169,7 +183,7 @@ def baue_gefaesse(bf: BlendFile, gefaesse: list[Gefaess], knochen: dict | None =
     for g in gefaesse:
         punkte, dreiecke, versatz, funde = [], [], 0, []
         for linie, radien in linien[g.id]:
-            p, d = roehre(*ausduennen(linie, radien), ringe=ringe(float(np.median(radien))))
+            p, d = deckel_trennen(*roehre(*ausduennen(linie, radien), ringe=ringe(float(np.median(radien)))))
             punkte.append(p)
             dreiecke.append(d + versatz)
             versatz += len(p)

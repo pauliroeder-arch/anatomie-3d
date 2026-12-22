@@ -1,8 +1,9 @@
 # Gefäßebene (Prototyp): große Arterien und Venen, je Eintrag die rechte Seite; den linken Zwilling erzeugt
-# pipeline/gefaesse.py. Die Kartentexte stehen in content/zusammenfassung.md, Abschnitt 5c, nicht hier.
+# pipeline/gefaesse.py. Die Kartentexte stehen in content/zusammenfassung.md, Abschnitt 9, nicht hier.
 # id        endet auf „-r“, wenn es das Gefäß auf beiden Seiten gibt
 # eltern    Arterie: woraus sie entspringt; Vene: wohin sie mündet. Links gilt eine eigene Regel für A. carotis
 #           communis und A. subclavia (Aortenbogen): eltern_links.
+# ohne_teile  Kurventeile, die ein anderes Gefäß sind (V. mediana cubiti: Teil 1 ist die V. mediana antebrachii)
 # durch_knochen  zieht durch Löcher im Knochen (Schädelbasis, Halswirbel): bleibt genau wie in der Quelle; alle anderen
 #           schiebt der Bau an die Knochenoberfläche, wo die Quelle sie ein Stück durch den Knochen führt.
 # zanatomy  Kurven in Z-Anatomy, rechts; zanatomy_links nur, wenn der linke Name nicht aus dem rechten folgt.
@@ -96,7 +97,7 @@ latein = "A. profunda brachii"
 art = "arterie"
 region = "Arm"
 eltern = "a-brachialis-r"
-zanatomy = ["Deep brachial artery.r"]
+zanatomy = ["Deep brachial artery.r", "Radial collateral artery.r", "Middle collateral artery.r"]
 
 [[gefaess]]
 id = "a-radialis-r"
@@ -113,6 +114,22 @@ art = "arterie"
 region = "Arm"
 eltern = "a-brachialis-r"
 zanatomy = ["Ulnar artery.r"]
+
+[[gefaess]]
+id = "arcus-palmaris-superficialis-r"
+latein = "Arcus palmaris superficialis"
+art = "arterie"
+region = "Arm"
+eltern = "a-ulnaris-r"
+zanatomy = ["Superficial palmar arch.r"]
+
+[[gefaess]]
+id = "arcus-palmaris-profundus-r"
+latein = "Arcus palmaris profundus"
+art = "arterie"
+region = "Arm"
+eltern = "a-radialis-r"
+zanatomy = ["Deep palmar arch.r"]
 
 [[gefaess]]
 id = "a-iliaca-communis-r"
@@ -228,6 +245,22 @@ eltern = "a-poplitea-r"
 zanatomy = ["Posterior tibial artery.r"]
 
 [[gefaess]]
+id = "a-plantaris-medialis-r"
+latein = "A. plantaris medialis"
+art = "arterie"
+region = "Becken und Bein"
+eltern = "a-tibialis-posterior-r"
+zanatomy = ["Medial plantar artery.r"]
+
+[[gefaess]]
+id = "a-plantaris-lateralis-r"
+latein = "A. plantaris lateralis"
+art = "arterie"
+region = "Becken und Bein"
+eltern = "a-tibialis-posterior-r"
+zanatomy = ["Lateral plantar artery.r", "Plantar arch.r"]
+
+[[gefaess]]
 id = "a-fibularis-r"
 latein = "A. fibularis"
 art = "arterie"
@@ -305,6 +338,7 @@ art = "vene"
 region = "Arm"
 eltern = "v-basilica-r"
 zanatomy = ["Median cubital vein.r"]
+ohne_teile = [1]
 
 [[gefaess]]
 id = "v-iliaca-communis-r"
@@ -337,6 +371,22 @@ art = "vene"
 region = "Becken und Bein"
 eltern = "v-femoralis-r"
 zanatomy = ["Popliteal vein.r"]
+
+[[gefaess]]
+id = "vv-tibiales-anteriores-r"
+latein = "Vv. tibiales anteriores"
+art = "vene"
+region = "Becken und Bein"
+eltern = "v-poplitea-r"
+zanatomy = ["Anterior tibial veins.r"]
+
+[[gefaess]]
+id = "vv-tibiales-posteriores-r"
+latein = "Vv. tibiales posteriores"
+art = "vene"
+region = "Becken und Bein"
+eltern = "v-poplitea-r"
+zanatomy = ["Posterior tibial veins.r"]
 
 [[gefaess]]
 id = "v-saphena-magna-r"

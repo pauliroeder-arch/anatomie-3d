@@ -27,7 +27,7 @@ export function gewinnt(gefaess, anderer) {
 
 /** Kartenmodell eines Gefäßes: wie jede andere Karte, dazu Art und Quellen; ohne Abfrage. */
 export function gefaessKarte(gefaess, nachId) {
-  const modell = karteModell({ ...gefaess, typ: gefaess.art }, nachId);
+  const modell = karteModell(gefaess, nachId);
   modell.artwort = gefaess.art === "arterie" ? "Arterie" : "Vene";
   return modell;
 }

@@ -2,7 +2,7 @@
  "strukturen": [
   {
    "id": "aorta",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "Aorta",
@@ -38,7 +38,7 @@
   },
   {
    "id": "truncus-brachiocephalicus",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "Truncus brachiocephalicus",
@@ -77,7 +77,7 @@
   },
   {
    "id": "a-carotis-communis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. carotis communis",
@@ -120,7 +120,7 @@
   },
   {
    "id": "a-carotis-communis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. carotis communis",
@@ -163,7 +163,7 @@
   },
   {
    "id": "a-carotis-externa-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. carotis externa",
@@ -194,7 +194,7 @@
   },
   {
    "id": "a-carotis-externa-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. carotis externa",
@@ -225,7 +225,7 @@
   },
   {
    "id": "a-carotis-interna-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. carotis interna",
@@ -256,7 +256,7 @@
   },
   {
    "id": "a-carotis-interna-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. carotis interna",
@@ -287,7 +287,7 @@
   },
   {
    "id": "a-subclavia-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. subclavia",
@@ -327,7 +327,7 @@
   },
   {
    "id": "a-subclavia-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. subclavia",
@@ -367,7 +367,7 @@
   },
   {
    "id": "a-vertebralis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. vertebralis",
@@ -398,7 +398,7 @@
   },
   {
    "id": "a-vertebralis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. vertebralis",
@@ -429,7 +429,7 @@
   },
   {
    "id": "a-axillaris-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. axillaris",
@@ -469,7 +469,7 @@
   },
   {
    "id": "a-axillaris-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. axillaris",
@@ -509,7 +509,7 @@
   },
   {
    "id": "a-circumflexa-humeri-posterior-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. circumflexa humeri posterior",
@@ -540,7 +540,7 @@
   },
   {
    "id": "a-circumflexa-humeri-posterior-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. circumflexa humeri posterior",
@@ -571,7 +571,7 @@
   },
   {
    "id": "a-brachialis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. brachialis",
@@ -611,7 +611,7 @@
   },
   {
    "id": "a-brachialis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. brachialis",
@@ -651,7 +651,7 @@
   },
   {
    "id": "a-profunda-brachii-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. profunda brachii",
@@ -660,7 +660,8 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** durch den **Trizepsschlitz** nach hinten, dann mit dem **N. radialis** im Sulcus nervi radialis des Humerus.",
-    "**Versorgt:** die umgebenden Muskeln; ihre Äste speisen das Gefäßnetz am Ellenbogen."
+    "**Versorgt:** die umgebenden Muskeln; ihre Äste speisen das Gefäßnetz am Ellenbogen.",
+    "**Endäste:** A. collateralis radialis und A. collateralis media."
    ],
    "mehr": [],
    "listen": [
@@ -682,7 +683,7 @@
   },
   {
    "id": "a-profunda-brachii-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. profunda brachii",
@@ -691,7 +692,8 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** durch den **Trizepsschlitz** nach hinten, dann mit dem **N. radialis** im Sulcus nervi radialis des Humerus.",
-    "**Versorgt:** die umgebenden Muskeln; ihre Äste speisen das Gefäßnetz am Ellenbogen."
+    "**Versorgt:** die umgebenden Muskeln; ihre Äste speisen das Gefäßnetz am Ellenbogen.",
+    "**Endäste:** A. collateralis radialis und A. collateralis media."
    ],
    "mehr": [],
    "listen": [
@@ -713,7 +715,7 @@
   },
   {
    "id": "a-radialis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. radialis",
@@ -730,6 +732,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-brachialis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "arcus-palmaris-profundus-r"
      ],
      "offen": true
     }
@@ -744,7 +753,7 @@
   },
   {
    "id": "a-radialis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. radialis",
@@ -763,6 +772,13 @@
       "a-brachialis-l"
      ],
      "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "arcus-palmaris-profundus-l"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
@@ -775,7 +791,7 @@
   },
   {
    "id": "a-ulnaris-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. ulnaris",
@@ -794,6 +810,13 @@
       "a-brachialis-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "arcus-palmaris-superficialis-r"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
@@ -806,7 +829,7 @@
   },
   {
    "id": "a-ulnaris-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. ulnaris",
@@ -825,6 +848,13 @@
       "a-brachialis-l"
      ],
      "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "arcus-palmaris-superficialis-l"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
@@ -836,8 +866,138 @@
    "abfragbar": false
   },
   {
+   "id": "arcus-palmaris-superficialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Arcus palmaris superficialis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Gefäßbogen direkt unter der Palmaraponeurose, über den Beugesehnen; der Scheitel liegt etwa über der Mitte der Basis des Os metacarpale III.",
+    "**Bildung:** Ende der A. ulnaris mit einem Ast der A. radialis.",
+    "**Versorgt:** die Finger, über 3 bis 4 gemeinsame Fingerarterien."
+   ],
+   "mehr": [
+    "**Besonderheit:** Ein geschlossener Bogen kommt nur bei etwa 37 bis 42 % der Menschen vor."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-ulnaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arcus palmaris superficialis",
+     "url": "https://flexikon.doccheck.com/de/Arcus_palmaris_superficialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "arcus-palmaris-superficialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Arcus palmaris superficialis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Gefäßbogen direkt unter der Palmaraponeurose, über den Beugesehnen; der Scheitel liegt etwa über der Mitte der Basis des Os metacarpale III.",
+    "**Bildung:** Ende der A. ulnaris mit einem Ast der A. radialis.",
+    "**Versorgt:** die Finger, über 3 bis 4 gemeinsame Fingerarterien."
+   ],
+   "mehr": [
+    "**Besonderheit:** Ein geschlossener Bogen kommt nur bei etwa 37 bis 42 % der Menschen vor."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-ulnaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arcus palmaris superficialis",
+     "url": "https://flexikon.doccheck.com/de/Arcus_palmaris_superficialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "arcus-palmaris-profundus-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Arcus palmaris profundus",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Gefäßbogen in der Tiefe der Hohlhand, auf den proximalen Enden der Mittelhandknochen und den Mm. interossei palmares, begleitet vom Ramus profundus des N. ulnaris.",
+    "**Bildung:** Ende der A. radialis mit dem Ramus palmaris profundus der A. ulnaris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-radialis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arcus palmaris profundus",
+     "url": "https://flexikon.doccheck.com/de/Arcus_palmaris_profundus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "arcus-palmaris-profundus-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Arcus palmaris profundus",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Gefäßbogen in der Tiefe der Hohlhand, auf den proximalen Enden der Mittelhandknochen und den Mm. interossei palmares, begleitet vom Ramus profundus des N. ulnaris.",
+    "**Bildung:** Ende der A. radialis mit dem Ramus palmaris profundus der A. ulnaris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-radialis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arcus palmaris profundus",
+     "url": "https://flexikon.doccheck.com/de/Arcus_palmaris_profundus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
    "id": "a-iliaca-communis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. iliaca communis",
@@ -876,7 +1036,7 @@
   },
   {
    "id": "a-iliaca-communis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. iliaca communis",
@@ -915,7 +1075,7 @@
   },
   {
    "id": "a-iliaca-interna-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. iliaca interna",
@@ -955,7 +1115,7 @@
   },
   {
    "id": "a-iliaca-interna-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. iliaca interna",
@@ -995,7 +1155,7 @@
   },
   {
    "id": "a-iliaca-externa-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. iliaca externa",
@@ -1032,7 +1192,7 @@
   },
   {
    "id": "a-iliaca-externa-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. iliaca externa",
@@ -1069,7 +1229,7 @@
   },
   {
    "id": "a-glutea-superior-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. glutea superior",
@@ -1100,7 +1260,7 @@
   },
   {
    "id": "a-glutea-superior-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. glutea superior",
@@ -1131,7 +1291,7 @@
   },
   {
    "id": "a-glutea-inferior-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. glutea inferior",
@@ -1162,7 +1322,7 @@
   },
   {
    "id": "a-glutea-inferior-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. glutea inferior",
@@ -1193,7 +1353,7 @@
   },
   {
    "id": "a-obturatoria-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. obturatoria",
@@ -1224,7 +1384,7 @@
   },
   {
    "id": "a-obturatoria-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. obturatoria",
@@ -1255,7 +1415,7 @@
   },
   {
    "id": "a-femoralis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. femoralis",
@@ -1297,7 +1457,7 @@
   },
   {
    "id": "a-femoralis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. femoralis",
@@ -1339,7 +1499,7 @@
   },
   {
    "id": "a-profunda-femoris-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. profunda femoris",
@@ -1378,7 +1538,7 @@
   },
   {
    "id": "a-profunda-femoris-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. profunda femoris",
@@ -1417,7 +1577,7 @@
   },
   {
    "id": "a-circumflexa-femoris-medialis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. circumflexa femoris medialis",
@@ -1453,7 +1613,7 @@
   },
   {
    "id": "a-circumflexa-femoris-medialis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. circumflexa femoris medialis",
@@ -1489,7 +1649,7 @@
   },
   {
    "id": "a-circumflexa-femoris-lateralis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. circumflexa femoris lateralis",
@@ -1520,7 +1680,7 @@
   },
   {
    "id": "a-circumflexa-femoris-lateralis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. circumflexa femoris lateralis",
@@ -1551,7 +1711,7 @@
   },
   {
    "id": "a-poplitea-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. poplitea",
@@ -1591,7 +1751,7 @@
   },
   {
    "id": "a-poplitea-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. poplitea",
@@ -1631,7 +1791,7 @@
   },
   {
    "id": "a-tibialis-anterior-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. tibialis anterior",
@@ -1668,7 +1828,7 @@
   },
   {
    "id": "a-tibialis-anterior-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. tibialis anterior",
@@ -1705,7 +1865,7 @@
   },
   {
    "id": "a-dorsalis-pedis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. dorsalis pedis",
@@ -1736,7 +1896,7 @@
   },
   {
    "id": "a-dorsalis-pedis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. dorsalis pedis",
@@ -1767,7 +1927,7 @@
   },
   {
    "id": "a-tibialis-posterior-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. tibialis posterior",
@@ -1790,6 +1950,8 @@
     {
      "titel": "Gibt ab",
      "ids": [
+      "a-plantaris-medialis-r",
+      "a-plantaris-lateralis-r",
       "a-fibularis-r"
      ],
      "offen": true
@@ -1805,7 +1967,7 @@
   },
   {
    "id": "a-tibialis-posterior-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. tibialis posterior",
@@ -1828,6 +1990,8 @@
     {
      "titel": "Gibt ab",
      "ids": [
+      "a-plantaris-medialis-l",
+      "a-plantaris-lateralis-l",
       "a-fibularis-l"
      ],
      "offen": true
@@ -1842,8 +2006,142 @@
    "abfragbar": false
   },
   {
+   "id": "a-plantaris-medialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. plantaris medialis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** am medialen Fußrand, zuerst über dem M. abductor hallucis, dann zwischen ihm und dem M. flexor digitorum brevis, zur Großzehe.",
+    "**Versorgt:** die mediale Seite der Großzehe; speist den Arcus plantaris profundus mit."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria plantaris medialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_plantaris_medialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-plantaris-medialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. plantaris medialis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** am medialen Fußrand, zuerst über dem M. abductor hallucis, dann zwischen ihm und dem M. flexor digitorum brevis, zur Großzehe.",
+    "**Versorgt:** die mediale Seite der Großzehe; speist den Arcus plantaris profundus mit."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria plantaris medialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_plantaris_medialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-plantaris-lateralis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. plantaris lateralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** mit dem **N. plantaris lateralis** schräg nach lateral zur Basis des Os metatarsale V, dann als Bogen (**Arcus plantaris profundus**) bis zum Os metatarsale I.",
+    "**Versorgt:** über den Bogen Fußsohle und Zehen.",
+    "**Besonderheit:** größer als die A. plantaris medialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria plantaris lateralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_plantaris_lateralis"
+    },
+    {
+     "titel": "DC: Arcus plantaris profundus",
+     "url": "https://flexikon.doccheck.com/de/Arcus_plantaris_profundus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-plantaris-lateralis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. plantaris lateralis",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** mit dem **N. plantaris lateralis** schräg nach lateral zur Basis des Os metatarsale V, dann als Bogen (**Arcus plantaris profundus**) bis zum Os metatarsale I.",
+    "**Versorgt:** über den Bogen Fußsohle und Zehen.",
+    "**Besonderheit:** größer als die A. plantaris medialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-tibialis-posterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria plantaris lateralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_plantaris_lateralis"
+    },
+    {
+     "titel": "DC: Arcus plantaris profundus",
+     "url": "https://flexikon.doccheck.com/de/Arcus_plantaris_profundus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
    "id": "a-fibularis-r",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. fibularis",
@@ -1873,7 +2171,7 @@
   },
   {
    "id": "a-fibularis-l",
-   "typ": "gefaess",
+   "typ": "arterie",
    "ebene": "gefaesse",
    "art": "arterie",
    "latein": "A. fibularis",
@@ -1903,7 +2201,7 @@
   },
   {
    "id": "v-cava-superior",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. cava superior",
@@ -1935,7 +2233,7 @@
   },
   {
    "id": "v-cava-inferior",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. cava inferior",
@@ -1966,7 +2264,7 @@
   },
   {
    "id": "v-brachiocephalica-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. brachiocephalica",
@@ -2005,7 +2303,7 @@
   },
   {
    "id": "v-brachiocephalica-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. brachiocephalica",
@@ -2044,7 +2342,7 @@
   },
   {
    "id": "v-jugularis-interna-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. jugularis interna",
@@ -2074,7 +2372,7 @@
   },
   {
    "id": "v-jugularis-interna-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. jugularis interna",
@@ -2104,7 +2402,7 @@
   },
   {
    "id": "v-subclavia-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. subclavia",
@@ -2142,7 +2440,7 @@
   },
   {
    "id": "v-subclavia-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. subclavia",
@@ -2180,7 +2478,7 @@
   },
   {
    "id": "v-axillaris-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. axillaris",
@@ -2219,7 +2517,7 @@
   },
   {
    "id": "v-axillaris-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. axillaris",
@@ -2258,7 +2556,7 @@
   },
   {
    "id": "v-cephalica-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. cephalica",
@@ -2290,7 +2588,7 @@
   },
   {
    "id": "v-cephalica-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. cephalica",
@@ -2322,7 +2620,7 @@
   },
   {
    "id": "v-basilica-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. basilica",
@@ -2361,7 +2659,7 @@
   },
   {
    "id": "v-basilica-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. basilica",
@@ -2400,7 +2698,7 @@
   },
   {
    "id": "v-mediana-cubiti-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. mediana cubiti",
@@ -2432,7 +2730,7 @@
   },
   {
    "id": "v-mediana-cubiti-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. mediana cubiti",
@@ -2464,7 +2762,7 @@
   },
   {
    "id": "v-iliaca-communis-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. iliaca communis",
@@ -2502,7 +2800,7 @@
   },
   {
    "id": "v-iliaca-communis-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. iliaca communis",
@@ -2540,7 +2838,7 @@
   },
   {
    "id": "v-iliaca-externa-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. iliaca externa",
@@ -2577,7 +2875,7 @@
   },
   {
    "id": "v-iliaca-externa-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. iliaca externa",
@@ -2614,7 +2912,7 @@
   },
   {
    "id": "v-femoralis-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. femoralis",
@@ -2653,7 +2951,7 @@
   },
   {
    "id": "v-femoralis-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. femoralis",
@@ -2692,7 +2990,7 @@
   },
   {
    "id": "v-poplitea-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. poplitea",
@@ -2715,6 +3013,8 @@
     {
      "titel": "Nimmt auf",
      "ids": [
+      "vv-tibiales-anteriores-r",
+      "vv-tibiales-posteriores-r",
       "v-saphena-parva-r"
      ],
      "offen": true
@@ -2730,7 +3030,7 @@
   },
   {
    "id": "v-poplitea-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. poplitea",
@@ -2753,6 +3053,8 @@
     {
      "titel": "Nimmt auf",
      "ids": [
+      "vv-tibiales-anteriores-l",
+      "vv-tibiales-posteriores-l",
       "v-saphena-parva-l"
      ],
      "offen": true
@@ -2767,8 +3069,148 @@
    "abfragbar": false
   },
   {
+   "id": "vv-tibiales-anteriores-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "Vv. tibiales anteriores",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** begleiten die A. tibialis anterior durch die Membrana interossea cruris; bilden mit den Vv. tibiales posteriores die V. poplitea.",
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    {
+     "titel": "DC: Arteria tibialis anterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "vv-tibiales-anteriores-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "Vv. tibiales anteriores",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** begleiten die A. tibialis anterior durch die Membrana interossea cruris; bilden mit den Vv. tibiales posteriores die V. poplitea.",
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    {
+     "titel": "DC: Arteria tibialis anterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "vv-tibiales-posteriores-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "Vv. tibiales posteriores",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** begleiten die A. tibialis posterior und den N. tibialis in der tiefen Flexorenloge.",
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    {
+     "titel": "DC: Arteria tibialis posterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "vv-tibiales-posteriores-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "Vv. tibiales posteriores",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** begleiten die A. tibialis posterior und den N. tibialis in der tiefen Flexorenloge.",
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-poplitea-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena poplitea",
+     "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    {
+     "titel": "DC: Arteria tibialis posterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
    "id": "v-saphena-magna-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. saphena magna",
@@ -2799,7 +3241,7 @@
   },
   {
    "id": "v-saphena-magna-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. saphena magna",
@@ -2830,7 +3272,7 @@
   },
   {
    "id": "v-saphena-parva-r",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. saphena parva",
@@ -2861,7 +3303,7 @@
   },
   {
    "id": "v-saphena-parva-l",
-   "typ": "gefaess",
+   "typ": "vene",
    "ebene": "gefaesse",
    "art": "vene",
    "latein": "V. saphena parva",

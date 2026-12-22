@@ -1,7 +1,7 @@
-"""Gefäßebene (Prototyp): Inhalte aus content/gefaesse.toml, Kartentexte aus Abschnitt 5c der Zusammenfassung.
+"""Gefäßebene (Prototyp): Inhalte aus content/gefaesse.toml, Kartentexte aus Abschnitt 9 der Zusammenfassung.
 
 Die TOML-Datei nennt nur Namen, Lage im Baum und die Z-Anatomy-Kurven. Was auf der Karte steht, wird aus der Zeile
-`- **<Name>** (Deutsch): **Titel:** Text … [Quelle](Adresse)` in Abschnitt 5c gelesen; ohne Zeile oder ohne Quelle bricht der Bau
+`- **<Name>** (Deutsch): **Titel:** Text … [Quelle](Adresse)` in Abschnitt 9 gelesen; ohne Zeile oder ohne Quelle bricht der Bau
 ab. So kann keine Karte etwas sagen, das die Zusammenfassung nicht belegt.
 """
 
@@ -13,7 +13,7 @@ from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any
 
-ABSCHNITT = "## 5c. Gefäße"
+ABSCHNITT = "## 9. Gefäße"
 ARTEN = ("arterie", "vene")
 RECHTS, LINKS = "rechts", "links"
 KERN_MAX = 3  # wie in app/js/karte.js: mehr Zeilen stehen hinter „mehr“
@@ -33,8 +33,9 @@ class Gefaess:
     eltern_links: str = ""  # nur, wenn links ein anderes Gefäß das Elterngefäß ist (Aortenbogen)
     zanatomy: list[str] = field(default_factory=list)
     zanatomy_links: list[str] = field(default_factory=list)  # nur, wenn links anders heißt als `.r` → `.l`
+    ohne_teile: list[int] = field(default_factory=list)  # Kurventeile, die nicht zu diesem Gefäß gehören
     durch_knochen: bool = False  # zieht wirklich durch Löcher im Knochen: Verlauf aus der Quelle nicht anfassen
-    zeile: str = ""  # Name in Abschnitt 5c, wenn er vom lateinischen Namen abweicht
+    zeile: str = ""  # Name in Abschnitt 9, wenn er vom lateinischen Namen abweicht
     seite: str = ""  # erzeugt
 
 
@@ -69,7 +70,7 @@ def lade_gefaesse(pfad: str | Path) -> list[Gefaess]:
 
 
 def lies_abschnitt(text: str) -> dict[str, dict[str, Any]]:
-    """Name → {"deutsch", "zeilen": [„**Titel:** Text“], "quellen": [{titel, url}]} aus Abschnitt 5c."""
+    """Name → {"deutsch", "zeilen": [„**Titel:** Text“], "quellen": [{titel, url}]} aus Abschnitt 9."""
     if ABSCHNITT not in text:
         raise ValueError(f"Zusammenfassung: Abschnitt „{ABSCHNITT}“ fehlt")
     block = re.split(r"\n## ", text.split(ABSCHNITT, 1)[1], maxsplit=1)[0]
@@ -82,9 +83,9 @@ def lies_abschnitt(text: str) -> dict[str, dict[str, Any]]:
         rest = re.sub(r"[\s,]+$", "", _QUELLE.sub("", rest))
         teile = _TITEL.split(rest)  # ["", Titel, Text, Titel, Text, …]
         if treffer["name"] in eintraege:
-            raise ValueError(f"Abschnitt 5c: „{treffer['name']}“ steht doppelt")
+            raise ValueError(f"Abschnitt 9: „{treffer['name']}“ steht doppelt")
         if teile[0].strip():
-            raise ValueError(f"Abschnitt 5c, {treffer['name']}: Text ohne Titel: {teile[0]}")
+            raise ValueError(f"Abschnitt 9, {treffer['name']}: Text ohne Titel: {teile[0]}")
         eintraege[treffer["name"]] = {
             "deutsch": treffer["deutsch"] or "", "quellen": quellen,
             "zeilen": [f"**{t}:** {x.strip()}" for t, x in zip(teile[1::2], teile[2::2])],
@@ -118,9 +119,9 @@ def pruefe_gefaesse(gefaesse: list[Gefaess], texte: dict[str, dict[str, Any]]) -
             benutzt[name] = g.id
         eintrag = texte.get(g.zeile or g.latein)
         if not eintrag or not eintrag["zeilen"]:
-            fehler.append(f"{g.id}: keine Zeile „{g.zeile or g.latein}“ in Abschnitt 5c")
+            fehler.append(f"{g.id}: keine Zeile „{g.zeile or g.latein}“ in Abschnitt 9")
         elif not eintrag["quellen"]:
-            fehler.append(f"{g.id}: Zeile in Abschnitt 5c ohne Quelle")
+            fehler.append(f"{g.id}: Zeile in Abschnitt 9 ohne Quelle")
     return fehler
 
 
@@ -137,7 +138,7 @@ def gefaess_strukturen(gefaesse: list[Gefaess], texte: dict[str, dict[str, Any]]
         if kinder:
             listen.append({"titel": "Gibt ab" if g.art == "arterie" else "Nimmt auf", "ids": kinder, "offen": True})
         aus.append({
-            "id": g.id, "typ": "gefaess", "ebene": "gefaesse", "art": g.art, "latein": g.latein, "deutsch": t["deutsch"],
+            "id": g.id, "typ": g.art, "ebene": "gefaesse", "art": g.art, "latein": g.latein, "deutsch": t["deutsch"],
             "region": g.region, "seite": g.seite, "kern": t["zeilen"][:KERN_MAX], "mehr": t["zeilen"][KERN_MAX:],
             "listen": listen, "quellen": t["quellen"], "abfragbar": False,
         })
