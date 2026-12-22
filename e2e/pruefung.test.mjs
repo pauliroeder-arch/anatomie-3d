@@ -188,7 +188,7 @@ const lageDerFrage = (seite) =>
     return { y: p.y, px, blatt: document.getElementById("pruefung").getBoundingClientRect().top };
   });
 
-for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 375, 667]]) {
+for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 375, 667], ["Handy quer", 852, 393]]) {
   test(`Der gefragte Knochen bleibt ganz über dem Blatt, auch bei der Rückmeldung (${geraet})`, { timeout: 90_000 }, async (t) => {
     const { seite } = await oeffne(t, { breite, hoehe });
     await seite.locator("#heute-chip").click();
@@ -201,7 +201,8 @@ for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 37
       await seite.waitForTimeout(500);
       const l = await lageDerFrage(seite);
       t.diagnostic(`${phase}: Mitte ${l.y.toFixed(0)}, Radius ${l.px.toFixed(0)}, Blatt ab ${l.blatt.toFixed(0)}`);
-      assert.ok(l.y - l.px >= 40, `${phase}: oben abgeschnitten (${JSON.stringify(l)})`);
+      // Hochformat: oben liegt die Kopfleiste (40 px); Handy quer: über dem freien Kasten steht nichts
+      assert.ok(l.y - l.px >= (hoehe > 500 ? 40 : 0), `${phase}: oben abgeschnitten (${JSON.stringify(l)})`);
       assert.ok(l.y + l.px <= l.blatt + 4, `${phase}: liegt hinter dem Blatt (${JSON.stringify(l)})`);
     };
     await pruefe("Frage");

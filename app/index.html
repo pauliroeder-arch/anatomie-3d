@@ -1174,7 +1174,15 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 @media (min-width: 700px) and (max-width: 899.98px) { .pruefung { width: min(600px, calc(100% - 16px)); } }
 @media (min-width: 900px) and (min-height: 501px) { .pruefung { bottom: calc(var(--rand) + var(--dock-h) + 12px + var(--pruef-tastatur, 0px)); } }
 @media (orientation: landscape) and (max-height: 500px) {
-  .pruefung { top: var(--sicher-oben); bottom: var(--sq-rand); max-height: none; width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
+  /* Flach und unten: so bleibt das Gefragte darüber sichtbar (die Kamera rechnet das Blatt als unten verdeckt) */
+  .pruefung { bottom: calc(var(--sq-rand) + var(--pruef-tastatur, 0px)); max-height: min(58svh, calc(var(--pruef-hoehe, 100svh) - 20px)); width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
+  .pruefung[data-phase="wahl"], .pruefung[data-phase="ende"] { max-height: calc(var(--pruef-hoehe, 100svh) - 20px); }
+  /* Frage: Feld und Knöpfe in einer Reihe */
+  .pruefung[data-phase="gespraech"] .pruefung-inhalt { grid-template-columns: minmax(0, 1fr) auto; }
+  .pruefung[data-phase="gespraech"] .pruefung-inhalt > * { grid-column: 1 / -1; }
+  .pruefung[data-phase="gespraech"] .pruefung-inhalt > .pruef-eingabe { grid-column: 1; }
+  .pruefung[data-phase="gespraech"] .pruef-eingabe + .pruef-knoepfe { grid-column: 2; flex-direction: column; gap: 4px; align-self: start; }
+  .pruef-eingabe + .pruef-knoepfe > button { min-height: 44px; padding: 0 12px; font-size: 14px; }
   .pruef-frage { font-size: 18px; }
 }
 /* Am Handy und am iPad hoch macht die Ebenen-Leiste dem Gespräch Platz; --dock-h: 0 setzt alles darüber an den Rand */
