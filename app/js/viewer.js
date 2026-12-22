@@ -1833,13 +1833,13 @@ const MUSKEL_FASERN = /* glsl */ `
 float muskelFasern(vec2 q, float fein) {
   float breite = fwidth(q.x);
   float s = 0.0;
-  float g1 = 1.0 - smoothstep(0.12, 0.3, breite * 170.0);
-  s += 0.5 * rauschen3(vec3(q.x * 170.0, q.y * 6.0, 1.0)) * g1;
-  float g2 = 1.0 - smoothstep(0.12, 0.3, breite * 480.0);
-  s += 0.6 * (1.0 - 2.0 * abs(rauschen3(vec3(q.x * 480.0, q.y * 15.0, 7.0)))) * g2 - 0.25 * g2;
+  float g1 = 1.0 - smoothstep(0.12, 0.3, breite * 90.0);
+  s += 0.5 * rauschen3(vec3(q.x * 90.0, q.y * 3.0, 1.0)) * g1;
+  float g2 = 1.0 - smoothstep(0.1, 0.25, breite * 220.0);
+  s += 0.6 * (1.0 - 2.0 * abs(rauschen3(vec3(q.x * 220.0, q.y * 8.0, 7.0)))) * g2 - 0.25 * g2;
   if (fein > 0.5) {
-    float g3 = 1.0 - smoothstep(0.12, 0.3, breite * 1000.0);
-    s += 0.35 * (1.0 - 2.0 * abs(rauschen3(vec3(q.x * 1000.0, q.y * 30.0, 13.0)))) * g3 - 0.15 * g3;
+    float g3 = 1.0 - smoothstep(0.08, 0.2, breite * 450.0);
+    s += 0.35 * (1.0 - 2.0 * abs(rauschen3(vec3(q.x * 450.0, q.y * 15.0, 13.0)))) * g3 - 0.15 * g3;
   }
   return clamp(s, -1.0, 1.0);
 }
@@ -1864,7 +1864,7 @@ const RELIEF_STREIF = /* glsl */ `
 const ARTEN = {
   knochen: { struktur: "knochen", bump: 4e-4 },
   glatt: { struktur: "keine" },
-  muskel: { struktur: "faser", bump: 3e-4, fasern: [380, 1100], kontrast: 0.2 },
+  muskel: { struktur: "faser", bump: 2e-4, fasern: [380, 1100], kontrast: 0.2 },
   sehne: { struktur: "faser", umgebung: true, bump: 8e-5, fasern: [500, 1400], kontrast: 0.05, sheen: 0.6, sheenRauheit: 0.35, sheenFarbe: 0xf2eefc },
   // Bänder: straffes kollagenes Gewebe, matt-seidig statt nass (mit Umgebung + Clearcoat wirkten sie überstrahlt)
   band: { struktur: "faser", bump: 6e-5, fasern: [600, 1600], kontrast: 0.06, sheen: 0.35, sheenRauheit: 0.5, sheenFarbe: 0xe8e4da },

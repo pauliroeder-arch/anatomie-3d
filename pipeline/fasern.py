@@ -33,6 +33,8 @@ ENDEN = {
     "gluteus-maximus": (["linea-glutea-posterior", "@mitte"], ["tuberositas-glutea", "trochanter-major"]),
 }
 NEUGEWICHTUNGEN = 8  # Runden der robusten Neugewichtung der Stromfunktion
+V_GLAETTUNG = 4  # Glättungsdurchgänge der Stromfunktion (ohne die Naht); mehr verflacht schmale Muskeln
+NAHT_HART = 0.25  # Abweichung (in Einheiten von u), ab der eine Kante nach der Neugewichtung zur Naht zählt
 NAHT_MASS = 0.02  # Abweichung einer Kante (in Einheiten von u), ab der sie nur noch schwach zählt (Naht)
 GLAETTUNG_RADIUS = 0.03  # m: Radius, über den das Richtungsfeld geglättet wird (Durchgänge je nach Kantenlänge)
 ANKER_RADIUS = 0.03  # m: Enden um Ankerpunkte reichen so weit
@@ -230,8 +232,7 @@ def _stromfunktion(
     grund = np.where(gut, w, 0.0)
     x = _baum(n, a, b, laenge, wunsch, gut)
     frei_start = np.bincount(a, weights=grund, minlength=n) + np.bincount(b, weights=grund, minlength=n) > 0
-    for runde in range(NEUGEWICHTUNGEN):
-        gew = grund / (1.0 + ((x[b] - x[a] - wunsch) / NAHT_MASS) ** 2)
+    def loese(gew: np.ndarray, x: np.ndarray) -> np.ndarray:
         diag = np.bincount(a, weights=gew, minlength=n) + np.bincount(b, weights=gew, minlength=n)
         rhs = -np.bincount(a, weights=gew * wunsch, minlength=n) + np.bincount(b, weights=gew * wunsch, minlength=n)
         frei = frei_start.copy()
@@ -251,20 +252,36 @@ def _stromfunktion(
                 break
             ap = np.where(frei, laplace(p), 0.0)
             alpha = rz / max(float(p @ ap), 1e-30)
-            x += alpha * p
+            x = x + alpha * p
             r -= alpha * ap
             z = d_inv * r
             rz_neu = float(r @ z)
             p = z + (rz_neu / max(rz, 1e-30)) * p
             rz = rz_neu
+        return x
+
+    for _ in range(NEUGEWICHTUNGEN):
+        x = loese(grund / (1.0 + ((x[b] - x[a] - wunsch) / NAHT_MASS) ** 2), x)
+    # Naht scharf: Kanten, die auch nach der Neugewichtung nicht passen, ganz abschalten und noch einmal lösen
+    naht = np.abs(x[b] - x[a] - wunsch) > NAHT_HART
+    grund = np.where(naht, 0.0, grund)
+    x = loese(grund, x)
     if (~frei_start).any() and frei_start.any():  # Punkte ganz innerhalb eines Endes: harmonisch aus der Umgebung füllen
         x = _harmonisch(n, a, b, w, frei_start, x)
-    # Maßstab: Im Mittel (Median über die Kanten ohne Naht) wächst v um einen Meter je Meter quer zur Faser, damit die Streifen
-    # des Shaders überall etwa gleich fein sind; wo sich die Fasern bündeln, rücken sie enger zusammen.
-    glatt = grund / (1.0 + ((x[b] - x[a] - wunsch) / NAHT_MASS) ** 2) > 0.5 * grund
-    glatt &= grund > 0
-    steigung = np.abs(x[b] - x[a])[glatt] / np.maximum(laenge[glatt], 1e-9)
-    return x / max(float(np.median(steigung)) if len(steigung) else 1.0, 1e-9), gefuellt
+    # Treppen vermeiden: v über die Kanten ohne Naht glätten (die Netze sind grob, der Gradient je Dreieck rauscht sonst)
+    nahtfrei = grund > 0
+    gl_w = np.where(nahtfrei, 1.0, 0.0)
+    gl_n = np.maximum(np.bincount(a, weights=gl_w, minlength=n) + np.bincount(b, weights=gl_w, minlength=n), 1.0)
+    mit = (np.bincount(a, weights=gl_w, minlength=n) + np.bincount(b, weights=gl_w, minlength=n)) > 0
+    for _ in range(V_GLAETTUNG):
+        nb = (np.bincount(a, weights=gl_w * x[b], minlength=n) + np.bincount(b, weights=gl_w * x[a], minlength=n)) / gl_n
+        x = np.where(mit, 0.5 * x + 0.5 * nb, x)
+    # Maßstab: Im Mittel (Median über die Flächen mit Gefälle, ohne Naht) wächst v um einen Meter je Meter quer zur Faser, damit die
+    # Streifen des Shaders überall etwa gleich fein sind; wo sich die Fasern bündeln, rücken sie enger zusammen.
+    gx, _ = _gradient(punkte, dreiecke, x)
+    ohne_naht = (grund[rueck].reshape(3, f) > 0).all(axis=0)
+    steigung = np.linalg.norm(gx, axis=1)[(gueltig > 0) & ohne_naht]
+    return x / max(float(np.median(steigung)) if len(steigung) else 1.0, 1e-9) * 1.0, gefuellt
 
 
 def _glatt(richtung: np.ndarray, a: np.ndarray, b: np.ndarray, normalen: np.ndarray, rueckfall: np.ndarray, kante: float) -> np.ndarray:

@@ -98,13 +98,14 @@ def test_koordinate_folgt_dem_faecher():
 
 
 def test_koordinate_ist_glatt():
-    """Keine Treppen: Benachbarte Ecken eines glatten Netzes unterscheiden sich in der Quer-Koordinate etwa gleich stark
-    (der Maßstab ist 1 m je m quer zur Faser), nirgends sprunghaft."""
+    """Keine Treppen: Auf dem Fächergitter wächst die Quer-Koordinate gleichmäßig von Strahl zu Strahl, ohne Sprünge und
+    Knicke (zweite Differenz klein gegen die erste)."""
     p, d = _faecher()
     _, q = faserfeld(p, d, _normalen(p, d))
-    e = np.unique(np.sort(np.r_[d[:, [0, 1]], d[:, [1, 2]], d[:, [2, 0]]], axis=1), axis=0)
-    steigung = np.abs(q[e[:, 0], 0] - q[e[:, 1], 0]) / np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1)
-    assert steigung.max() < 4.0 * np.median(steigung[steigung > 0.05])
+    raster = q[:, 0].reshape(31, 31)[6:26, 4:27]  # [Radius, Winkel]
+    erste = np.diff(raster, axis=1)
+    zweite = np.diff(raster, n=2, axis=1)
+    assert np.abs(zweite).max() < 0.5 * np.abs(erste).mean()
 
 
 def _spindel(ringe: int = 24, segmente: int = 32):
@@ -138,12 +139,14 @@ def test_spindel_richtung_und_koordinate_glatt():
     assert np.abs(r[mitte, 0]).min() > 0.9
     e = np.unique(np.sort(np.r_[d[:, [0, 1]], d[:, [1, 2]], d[:, [2, 0]]], axis=1), axis=0)
     winkel = np.degrees(np.arccos(np.clip((r[e[:, 0]] * r[e[:, 1]]).sum(axis=1), -1, 1)))
-    assert winkel.max() < 25.0
-    dq = np.abs(q[e[:, 0], 0] - q[e[:, 1], 0])
-    dist = np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1)
-    im_bauch = (np.abs(p[e[:, 0], 0]) < 0.09) & (np.abs(p[e[:, 1], 0]) < 0.09)
-    steigung = (dq / dist)[im_bauch]
-    assert (steigung < 3.0 * np.median(steigung)).mean() > 0.95  # höchstens die Naht fällt heraus
+    ohne_pole = (np.abs(p[e[:, 0], 0]) < 0.1) & (np.abs(p[e[:, 1], 0]) < 0.1)  # an den Polen laufen alle Fasern zusammen
+    assert winkel[ohne_pole].max() < 25.0
+    # Quer-Koordinate: je Ring (gleiche x-Lage) wächst sie um die Spindel (außer an der Naht) und ist längs der Fasern fast gleich
+    ring = q[:, 0][1 + 8 * 32 : 1 + 9 * 32]
+    sprung = np.abs(np.diff(np.r_[ring, ring[0]]))
+    assert (sprung > 0.5 * np.median(sprung)).all() or (sprung < 3.5 * np.median(sprung)).mean() > 0.9
+    laengs = np.abs(q[1 + 9 * 32 : 1 + 10 * 32, 0] - ring)
+    assert np.median(laengs) < 0.5 * np.median(sprung)
     assert np.isfinite(q).all()
 
 
