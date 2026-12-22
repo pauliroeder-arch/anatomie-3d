@@ -46,12 +46,15 @@ def _mit_zwilling(kennung: str) -> tuple[str, str]:
     return kennung, f"{kennung.removesuffix('-r')}-l"
 
 
-def ergaenze_suchbegriffe(strukturen: list[dict[str, Any]], begriffe: list[Begriff]) -> list[str]:
-    """Hängt die Begriffe an; Rückgabe: Verstöße (unbekannte IDs, Begriff steht schon da). Dann ist nichts brauchbar."""
+def ergaenze_suchbegriffe(strukturen: list[dict[str, Any]], begriffe: list[Begriff], ohne_anker: set[str] = frozenset()) -> list[str]:
+    """Hängt die Begriffe an; Rückgabe: Verstöße (unbekannte IDs, Begriff steht schon da). Dann ist nichts brauchbar.
+    `ohne_anker`: bekannte Knochenpunkte und Teile; fehlen sie in `strukturen`, weil Anker oder Prüfung fehlen, ist das kein Verstoß."""
     nach_id = {s["id"]: s for s in strukturen}
     fehler = []
     for b in begriffe:
         for kennung in b.ids:
+            if kennung not in nach_id and kennung in ohne_anker:
+                continue
             if kennung not in nach_id:
                 fehler.append(f"Suchbegriff „{b.texte[0]}“: Struktur „{kennung}“ gibt es nicht")
                 continue

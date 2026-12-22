@@ -79,7 +79,7 @@ export const MESSLISTE = [
   ["Hoffa-Fettkörper", ["corpus-adiposum-infrapatellare-r"]], ["Deltaband", ["lig-deltoideum-r"]], ["Pfannenband", ["lig-calcaneonaviculare-plantare-r"]],
   ["Plantarfaszie", ["aponeurosis-plantaris-r"]], ["Syndesmose", ["syndesmosis-tibiofibularis-r"]], ["Leistenband", ["lig-inguinale-r"]],
   ["Bandscheibe", ["disci-intervertebrales"]], ["Zwischenwirbelscheibe", ["disci-intervertebrales"]], ["Symphyse", ["discus-interpubicus"]],
-  ["ISG", ISG], ["Iliosakralgelenk", ISG], ["Karpalband", ["retinaculum-flexorum-manus-r"]], ["Karpaltunnel", ["n-medianus-r", "retinaculum-flexorum-manus-r"]],
+  ["ISG", ISG], ["Iliosakralgelenk", ISG], ["Karpalband", ["retinaculum-flexorum-manus-r"]], ["Karpaltunnel", ["n-medianus-r", "retinaculum-flexorum-manus-r", "vagina-communis-flexorum-r", "vagina-flexoris-pollicis-longi-r"]],
   ["Hüftkopfband", ["lig-capitis-femoris-r"]], ["Schultereckgelenk", ["capsula-acromioclavicularis-r", "lig-acromioclaviculare-r"]],
   ["AC-Gelenk", ["capsula-acromioclavicularis-r", "lig-acromioclaviculare-r"]], ["TFCC", ["discus-articularis-radioulnaris-distalis-r", "lig-radioulnare-palmare-r", "lig-radioulnare-dorsale-r"]],
   ["Ringband", ["lig-anulare-radii-r"]], ["Nackenband", ["lig-nuchae"]], ["Seitenband Knie", ["lig-collaterale-tibiale-r", "lig-collaterale-fibulare-r"]],

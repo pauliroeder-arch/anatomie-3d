@@ -206,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     for eintrag in daten["strukturen"]:  # Quiz: erwartete Muskeln je Knochenpunkt
         if eintrag["typ"] == "punkt" and eintrag["id"] in abfrage:
             eintrag["abfrage"] = abfrage[eintrag["id"]]
-    if fehler := ergaenze_suchbegriffe(daten["strukturen"], suchbegriffe):
+    if fehler := ergaenze_suchbegriffe(daten["strukturen"], suchbegriffe, {e.id for e in (*inhalte.punkte, *inhalte.teile)}):
         for zeile in fehler:
             print(zeile, file=sys.stderr)
         print(f"Abbruch: {len(fehler)} Verstöße in den Suchbegriffen, nichts geschrieben.", file=sys.stderr)

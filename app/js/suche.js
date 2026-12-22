@@ -7,7 +7,8 @@ const TYPRANG = { muskel: 0, nerv: 1, organ: 2, band: 3, knochen: 4, knorpel: 5,
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
 const NERV_VORSATZ = new Set(["n", "nn", "nervus", "nervi"]);
 const NERV_ZUSCHLAG = 25; // mehr als der Abstand zwischen „gleich“ (100) und „beginnt mit“ (80)
-const SPRACHRANG = { latein: 0, begriff: 1, deutsch: 2 };
+// Stichworte (content/suchbegriffe.toml) stehen hinter den Namen: „kreuz“ meint erst das Kreuzband, dann das Kreuzbeinnervengeflecht.
+const SPRACHRANG = { latein: 0, begriff: 1, deutsch: 2, stichwort: 3 };
 const GLEICH = 100;
 const WORTANFANG = 60;
 const ZUSAMMENGESETZT = 50; // unter den Wortanfängen (60), über den Tippfehlern (höchstens 36)
@@ -64,14 +65,17 @@ export function baueIndex(strukturen) {
   for (const struktur of sichtbar) haeufigkeit.set(struktur.latein, (haeufigkeit.get(struktur.latein) ?? 0) + 1);
   const eintraege = sichtbar.map((struktur) => {
     const namen = [];
-    const merke = (text, sprache) => {
-      const norm = schreibweise(ohneVorsatz(normalisiere(text)));
-      if (norm) namen.push({ text: norm, woerter: norm.split(" "), sprache });
+    const merke = (text, sprache, laenge) => {
+      const roh = ohneVorsatz(normalisiere(text));
+      const norm = schreibweise(roh);
+      if (norm) namen.push({ text: norm, woerter: norm.split(" "), roh: roh.split(" "), sprache, laenge: laenge ?? norm.length });
     };
     merke(struktur.latein, "latein");
     merke(struktur.deutsch, "deutsch");
-    for (const begriff of [...(struktur.suchbegriffe ?? []), ...(struktur.stichworte ?? [])]) merke(begriff, "begriff");
-    for (const begriff of ARTNAMEN[struktur.aussehen] ?? []) merke(begriff, "begriff");
+    for (const begriff of struktur.suchbegriffe ?? []) merke(begriff, "begriff");
+    for (const begriff of struktur.stichworte ?? []) merke(begriff, "stichwort");
+    // Bei „Kapsel“ sind alle gleich gut: kurze lateinische Namen (Hüfte, Knie, Schulter) zuerst.
+    for (const begriff of ARTNAMEN[struktur.aussehen] ?? []) merke(begriff, "stichwort", struktur.latein.length);
     // Alle Wörter der Struktur samt Körperregion und Art: für „Schleimbeutel Knie“ und „Schulterkapsel“.
     const umfeld = schreibweise(normalisiere(struktur.region)).split(" ").filter(Boolean);
     const art = struktur.typ === "band" && struktur.aussehen && struktur.aussehen !== "band" ? [] : (ARTWOERTER[struktur.typ] ?? []).map(schreibweise);
@@ -130,6 +134,7 @@ export function suche(index, eingabe, max = 6) {
   if (ohne.replaceAll(" ", "").length < 2) return [];
   const text = schreibweise(ohne);
   const woerter = text.split(" ");
+  const rohWoerter = ohne.split(" ");
   let treffer = [];
   for (const eintrag of index.eintraege) {
     let bester = null;
@@ -137,8 +142,10 @@ export function suche(index, eingabe, max = 6) {
     for (const name of eintrag.namen) {
       const wert = bewerte(name, text, woerter);
       if (wert <= 0) continue;
-      if (name.sprache !== "begriff" && wert >= WORTANFANG) benannt = 0;
-      const kandidat = { wert, sprache: SPRACHRANG[name.sprache], laenge: name.text.length };
+      if ((name.sprache === "latein" || name.sprache === "deutsch") && wert >= WORTANFANG) benannt = 0;
+      // „kap“ meint eher die Kapsel als das Caput: Wer buchstabengleich passt, geht vor k/c- und z/c-Tausch.
+      const getauscht = wert >= WORTANFANG && !rohWoerter.every((wort) => name.roh.some((w) => w.startsWith(wort))) ? 1 : 0;
+      const kandidat = { wert, getauscht, sprache: SPRACHRANG[name.sprache], laenge: name.laenge };
       if (!bester || vergleiche(kandidat, bester) < 0) bester = kandidat;
     }
     if (bester) treffer.push({ ...bester, benannt, eintrag });
@@ -151,7 +158,7 @@ export function suche(index, eingabe, max = 6) {
     const dazu = index.eintraege.filter((eintrag) => !schon.has(eintrag) && woerter.every((wort) => passtZusammen(wort, eintrag.wortschatz)));
     if (dazu.length) {
       const neu = new Set(dazu);
-      treffer = [...treffer.filter((t) => !neu.has(t.eintrag)), ...dazu.map((eintrag) => ({ wert: ZUSAMMENGESETZT, sprache: 0, laenge: eintrag.latein.length, benannt: 1, eintrag }))];
+      treffer = [...treffer.filter((t) => !neu.has(t.eintrag)), ...dazu.map((eintrag) => ({ wert: ZUSAMMENGESETZT, getauscht: 0, sprache: 0, laenge: eintrag.latein.length, benannt: 1, eintrag }))];
       alleBis = ZUSAMMENGESETZT;
     }
   }
@@ -167,7 +174,7 @@ export function suche(index, eingabe, max = 6) {
   }));
 }
 
-/** Höherer Rang zuerst, bei Gleichstand die bessere Sprache. */
+/** Höherer Rang zuerst, bei Gleichstand die genaue Schreibweise, dann die bessere Sprache. */
 function vergleiche(a, b) {
-  return b.wert - a.wert || a.sprache - b.sprache;
+  return b.wert - a.wert || a.getauscht - b.getauscht || a.sprache - b.sprache;
 }

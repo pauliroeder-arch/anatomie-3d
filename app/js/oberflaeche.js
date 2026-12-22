@@ -781,6 +781,7 @@ function baueSuchfeld(dokument, feld, liste) {
     });
     liste.replaceChildren(...knoten);
     liste.hidden = false;
+    liste.scrollTop = 0; // eine neue Eingabe beginnt oben, auch wenn die lange Liste davor gerollt war
     feld.setAttribute("aria-expanded", "true");
     markiere();
   };

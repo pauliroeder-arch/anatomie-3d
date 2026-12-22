@@ -242,6 +242,25 @@ test("Eingedeutschte Schreibweise: k und z wie c", () => {
   assert.equal(erster("Bizeps", index), "x");
 });
 
+test("Buchstabengleich geht vor k/c-Tausch, Namen gehen vor Stichworten", () => {
+  const index = baueIndex([
+    knochen("caput", "Caput"), knochen("kapsel", "Xyz", "Kapsel"),
+    knochen("sacrum", "Os sacrum", "Kreuzbein"), { ...knochen("plexus", "Plexus sacralis"), typ: "nerv", stichworte: ["Kreuzbeinnervengeflecht"] },
+  ]);
+  assert.deepEqual(ids(index, "kap"), ["kapsel", "caput"]);
+  assert.deepEqual(ids(index, "kreuz"), ["sacrum", "plexus"]);
+  assert.equal(erster("Kreuzbeinnervengeflecht", index), "plexus");
+});
+
+test("„Kapsel“ zeigt alle Gelenkkapseln beider Seiten, die großen Gelenke zuerst", () => {
+  for (const q of ["Kapsel", "Kapseln", "Gelenkkapsel"]) {
+    const treffer = ids(ECHT, q);
+    assert.equal(treffer.length, 26, q);
+    assert.ok(treffer.every((id) => id.startsWith("capsula")), q);
+  }
+  assert.deepEqual(ids(ECHT, "Kapsel").slice(0, 8), ["capsula-coxae-r", "capsula-coxae-l", "capsula-genus-r", "capsula-genus-l", "capsula-cubiti-r", "capsula-cubiti-l", "capsula-humeri-r", "capsula-humeri-l"]);
+});
+
 test("Tippfehler: ein ganzer Name geht vor einem Wort in einem längeren Namen", () => {
   const index = baueIndex([
     { id: "band", typ: "band", latein: "Retinaculum", suchbegriffe: ["Halteband der Kniescheibe"] }, knochen("patella-r", "Patella", "Kniescheibe"),

@@ -25,6 +25,10 @@ def test_unbekannte_und_doppelte_werden_gemeldet():
     assert len(fehler) == 2 and "gibt es nicht" in fehler[0] and "steht bei „a“ schon" in fehler[1]
 
 
+def test_bekannter_punkt_ohne_anker_ist_kein_verstoss():
+    assert ergaenze_suchbegriffe([], [Begriff(["acromion"], ["B"], "DC X")], {"acromion"}) == []
+
+
 @pytest.mark.parametrize("text", ['[[begriff]]\nids = ["a"]\ntexte = ["A"]\n', '[[begriff]]\nids = "a"\ntexte = ["A"]\nquelle = "DC A"\n',
                                   '[[begriff]]\nids = ["a"]\ntexte = ["A"]\nquelle = "DC A"\nx = 1\n'])
 def test_unvollstaendige_eintraege_brechen_ab(tmp_path, text):
