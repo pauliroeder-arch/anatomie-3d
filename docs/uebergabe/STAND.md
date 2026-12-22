@@ -16,20 +16,19 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `f03f97c` + `387995e`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `5e60176`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797946376-1076`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `d2a641d`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `5718611`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797946642-c437`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
-## ⏳ Auf dem Branch, noch NICHT live
-- **Neues Layout am Handy** (`9ed4d5e`, `629edb9`): Kartenknöpfe in einer Reihe, Gelenkwahl hinter „Abfragen“, Dock tiefer, Gesten-Hilfe unten. Getestet, wartet auf das Ja zum Live-Stellen.
-- Zwei Browsertests schwanken unter Last, auch auf älteren Ständen: „Speicher hängt“ und „Notbremse: lange Bildzeit“.
-
 ## 🚀 Zuletzt live (22.12.)
+- **Neues Layout am Handy:** Kartenknöpfe in einer Reihe, Gelenkwahl hinter „Abfragen“, Dock tiefer, Gesten-Hilfe unten.
 - **Leerer Balken in der Home-Bildschirm-App:** behoben, am iPhone bestätigt.
 - **Muskelfasern Version 3** (`docs/superpowers/specs/2026-12-22-muskelfasern-v3-design.md`), **Trapezius-Teile** richtig zugeordnet.
 - **Fall-Modus, Haut-Ebene, Tast-Übung** (Branch `claude/gallant-sagan-os2tg2`, hier zusammengeführt).
+
+Zwei Browsertests schwanken unter Last, auch auf älteren Ständen: „Speicher hängt“ und „Notbremse: lange Bildzeit“.
 
 ## ✅ Fertig (nicht neu bauen)
 - [x] **Inhalt** (1156 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 137 Bänder, 114 Gelenkknorpel, 74 Nerven, 55 Organe
