@@ -1,12 +1,13 @@
 // Sperre gegen das Veröffentlichen von Quellen: baut die Web-Ausgabe und prüft, dass nur die gebaute App darin liegt.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { baueWeb, webSeite, ERLAUBTE_ENDUNGEN } from "../scripts/web.mjs";
-import { eigeneAdressen } from "../scripts/einzeldatei.mjs";
+import { baueWeb, webSeite, DIENST, ERLAUBTE_ENDUNGEN } from "../scripts/web.mjs";
+import { baueEinzeldatei, eigeneAdressen } from "../scripts/einzeldatei.mjs";
 
 const GRENZE_DATEI = 15 * 1024 * 1024;
 let ordner;
@@ -20,13 +21,13 @@ before(async () => {
 });
 after(() => rm(ordner, { recursive: true, force: true }));
 
-test("keine Quell-Dateien: kein .md, .pdf, .toml, .py, .json", () => {
-  const verboten = liste.filter((d) => /\.(md|pdf|toml|py|json|mjs|js|map)$/i.test(d));
+test("keine Quell-Dateien: kein .md, .pdf, .toml, .py, .json; einziges Skript ist der Service Worker", () => {
+  const verboten = liste.filter((d) => d !== DIENST && /\.(md|pdf|toml|py|json|mjs|js|map)$/i.test(d));
   assert.deepEqual(verboten, []);
 });
 
 test("nur erlaubte Dateiarten und kein Ordner content, docs, pipeline", () => {
-  assert.deepEqual(liste.filter((d) => !ERLAUBTE_ENDUNGEN.has(extname(d))), []);
+  assert.deepEqual(liste.filter((d) => d !== DIENST && !ERLAUBTE_ENDUNGEN.has(extname(d))), []);
   assert.deepEqual(liste.filter((d) => /(^|\/)(content|docs|pipeline|tests?|test-js|e2e|scripts|daten|build)\//.test(d)), []);
 });
 
@@ -79,9 +80,38 @@ test("Lizenzen nennen Z-Anatomy mit CC BY-SA 4.0, three.js MIT, Literata OFL, Do
   }
 });
 
-test("Seite hat keinen Service Worker", () => {
-  assert.ok(!seite.includes("serviceWorker.register"));
-  assert.ok(!liste.some((d) => /sw\.js|service-?worker/i.test(d)));
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const plan = async (von = ziel) => {
+  const text = await readFile(new URL(DIENST, von), "utf8");
+  return JSON.parse(text.match(/^const PLAN = (\{[\s\S]*?\n\});\n/)[1]);
+};
+
+test("Service Worker: Plan nennt genau diese Seite und jedes Modell mit der Prüfsumme seines Inhalts", async () => {
+  const p = await plan();
+  assert.equal(p.seite, sha256(await readFile(new URL("index.html", ziel))));
+  assert.ok(seite.includes(`const BAU = "${p.bau}"`), "Seite und Service Worker tragen denselben Bau");
+  const modelle = [...p.kern, ...p.modelle];
+  assert.deepEqual(modelle.map((m) => m.split("?")[0]).sort(), liste.filter((d) => d.endsWith(".glb")));
+  for (const adresse of modelle) {
+    const [pfad, summe] = adresse.split("?v=");
+    assert.equal(summe, sha256(await readFile(new URL(pfad, ziel))).slice(0, 16), pfad);
+  }
+  assert.deepEqual(JSON.parse(seite.match(/id="modell-urls">([^<]*)</)[1]), Object.fromEntries(modelle.map((m) => [m.match(/models\/(\w+)/)[1], m])));
+  for (const d of p.klein) assert.ok(liste.includes(d), `${d} fehlt`);
+});
+
+test("Notausgang (--ohne-offline): Seite meldet nichts an, sw.js meldet sich ab und hat keinen fetch", async () => {
+  const aus = pathToFileURL(join(ordner, "aus") + "/");
+  const { seite: ohne } = await baueWeb(aus, { offline: false });
+  assert.ok(!ohne.includes("serviceWorker"));
+  const dienst = await readFile(new URL(DIENST, aus), "utf8");
+  assert.match(dienst, /registration\.unregister\(\)/);
+  assert.doesNotMatch(dienst, /addEventListener\("fetch"/);
+});
+
+test("die Einzeldatei fürs Artifact bekommt weder Service Worker noch Offline-Zeile", async () => {
+  const einzel = await baueEinzeldatei();
+  assert.ok(!/serviceWorker|offline-zeile|sw\.js/.test(einzel));
 });
 
 test("webSeite bricht ab, wenn eine Ersetzung nicht mehr passt", () => {

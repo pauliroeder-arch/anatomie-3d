@@ -1,12 +1,15 @@
 // Baut die Web-Ausgabe für GitHub Pages: dist-web/ mit index.html, models/, Manifest, Symbolen, Lizenzen.
 // Es kommt NUR hinein, was in POSITIVLISTE steht (keine Quell-Inhalte: kein content/, docs/, pipeline/, keine Skripte,
 // PDFs oder Markdown-Dateien). Modelle werden relativ aus models/ geladen, so geht die Seite auch unter /lernatlas/.
-// Aufruf: npm run web
+// Dazu sw.js für die Offline-Nutzung (scripts/web/sw.js, offline.js).
+// Aufruf: npm run web; Notausgang ohne Service Worker: npm run web -- --ohne-offline
+import { createHash } from "node:crypto";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { MODELLE } from "../app/js/modell.js";
+import { liesImportMap } from "./importmap.mjs";
 import { OPTIONALE_MODELLE, baueSeite, eigeneAdressen, gitKurz } from "./einzeldatei.mjs";
 
 const APP = new URL("../app/", import.meta.url);
@@ -15,6 +18,8 @@ export const ZIEL = new URL("../dist-web/", import.meta.url);
 
 /** Dateiendungen, die dist-web/ enthalten darf (alles andere bricht den Bau ab). `.nojekyll` hat keine Endung. */
 export const ERLAUBTE_ENDUNGEN = new Set([".html", ".glb", ".png", ".webmanifest", ".txt", ""]);
+/** Das einzige Skript, das als eigene Datei hinausgeht: ein Service Worker kann nicht in der Seite stehen. */
+export const DIENST = "sw.js";
 export const SYMBOLE = [
   { src: "symbol-192.png", sizes: "192x192", purpose: "any" },
   { src: "symbol-512.png", sizes: "512x512", purpose: "any" },
@@ -58,6 +63,11 @@ const MELDUNGEN_NEU =
 const PROGRAMM_ALT = "Der Code der App steht unter der MIT-Lizenz.</p>";
 const PROGRAMM_NEU = 'Der Code der App steht unter der MIT-Lizenz. Alle Lizenzen und Quellen: <a href="LIZENZEN.txt">LIZENZEN.txt</a>.</p>';
 
+const VERSION_ZEILE = '<p>Version: <code id="version"></code></p>';
+const OFFLINE_ZEILE = '<p id="offline-zeile" class="leise" hidden>Offline verfügbar</p>';
+const MODELL_URLS_LEER = '<script type="application/json" id="modell-urls">{}</script>';
+const sha256 = (inhalt) => createHash("sha256").update(inhalt).digest("hex");
+
 function genau(html, alt, neu, was) {
   const treffer = typeof alt === "string" ? html.split(alt).length - 1 : (html.match(new RegExp(alt.source, "g")) ?? []).length;
   if (treffer !== 1) throw new Error(`app/index.html: ${was} genau einmal erwartet, gefunden ${treffer}`);
@@ -95,18 +105,45 @@ export async function dateien(ordner, vor = "") {
   return liste.sort();
 }
 
-/** Baut die Web-Ausgabe nach `ziel` (Ordner-URL, wird vorher geleert). Gibt { seite, dateien } zurück. */
-export async function baueWeb(ziel = ZIEL) {
+/** Hängt den Offline-Vorrat an die Seite und baut den Service Worker dazu. `modelle`: Name → Adresse mit Prüfsumme.
+ *  `bau` ist die Prüfsumme über alles, was zusammengehört; daran erkennen Seite und Service Worker einander. */
+export function mitOffline(seite, { dienst, skript, modelle }) {
+  const bau = sha256([seite, dienst, skript].join("\n")).slice(0, 16);
+  const fertig = genau(
+    genau(seite, VERSION_ZEILE, `${VERSION_ZEILE}\n  ${OFFLINE_ZEILE}`, "Versions-Zeile"),
+    "</body>",
+    `<script type="module">\nconst BAU = "${bau}";\n${skript}</script>\n</body>`,
+    "</body>",
+  );
+  const schrift = fertig.match(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com\/[^"]+)"/)?.[1].replaceAll("&amp;", "&");
+  if (!schrift) throw new Error("app/index.html: Adresse der Schrift nicht gefunden");
+  const { knochen, ...uebrige } = modelle;
+  const plan = {
+    bau,
+    seite: sha256(fertig),
+    drei: liesImportMap(fertig).integrity,
+    kern: [knochen],
+    modelle: Object.values(uebrige),
+    klein: ["manifest.webmanifest", "symbol-192.png", "apple-touch-icon.png", "LIZENZEN.txt"],
+    schrift,
+  };
+  return { seite: fertig, dienst: `const PLAN = ${JSON.stringify(plan, null, 1)};\n${dienst}` };
+}
+
+/** Baut die Web-Ausgabe nach `ziel` (Ordner-URL, wird vorher geleert). Gibt { seite, dateien } zurück.
+ *  `app`: Ordner der App (die Tests bauen damit eine zweite Fassung).
+ *  `offline: false` ist der Notausgang: Seite ohne Anmeldung, sw.js räumt auf und meldet sich ab. */
+export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
   const [html, daten, touren, engstellen, bewegungen, tasten, faelle, buendel] = await Promise.all([
-    readFile(new URL("index.html", APP), "utf8"),
-    readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
-    readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
-    readFile(new URL("data/engstellen.json", APP), "utf8").then(JSON.parse),
-    readFile(new URL("data/bewegungen.json", APP), "utf8").then(JSON.parse),
-    readFile(new URL("data/tasten.json", APP), "utf8").then(JSON.parse),
-    readFile(new URL("data/faelle.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("index.html", app), "utf8"),
+    readFile(new URL("data/strukturen.json", app), "utf8").then(JSON.parse),
+    readFile(new URL("data/touren.json", app), "utf8").then(JSON.parse),
+    readFile(new URL("data/engstellen.json", app), "utf8").then(JSON.parse),
+    readFile(new URL("data/bewegungen.json", app), "utf8").then(JSON.parse),
+    readFile(new URL("data/tasten.json", app), "utf8").then(JSON.parse),
+    readFile(new URL("data/faelle.json", app), "utf8").then(JSON.parse),
     build({
-      entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
+      entryPoints: [fileURLToPath(new URL("js/main.js", app))],
       bundle: true,
       format: "esm",
       charset: "utf8",
@@ -115,8 +152,23 @@ export async function baueWeb(ziel = ZIEL) {
       logLevel: "silent",
     }),
   ]);
-  // Keine Modell-Adressen: die App fällt dann auf die relativen Pfade models/<name>.glb zurück (siehe main.js: modellQuelle).
-  const seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, modellUrls: {}, version: gitKurz() });
+  // Jede Modell-Adresse trägt die Prüfsumme ihres Inhalts: die Seite nennt genau die Modelle, mit denen sie gebaut ist.
+  const modelle = {};
+  const modellBytes = {};
+  for (const [name, pfad] of Object.entries(MODELLE)) {
+    try {
+      modellBytes[pfad] = await readFile(new URL(pfad, app));
+      modelle[name] = `${pfad}?v=${sha256(modellBytes[pfad]).slice(0, 16)}`;
+    } catch (fehler) {
+      if (fehler.code !== "ENOENT" || !OPTIONALE_MODELLE.has(name)) throw fehler;
+      console.warn(`Hinweis: app/${pfad} fehlt, die Web-Ausgabe lässt die Ebene ${name} ohne Modell.`);
+    }
+  }
+  let seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, modellUrls: {}, version: gitKurz() });
+  seite = genau(seite, MODELL_URLS_LEER, MODELL_URLS_LEER.replace("{}", () => JSON.stringify(modelle)), "Modell-Adressen");
+  const skriptdatei = (name) => readFile(new URL(name, QUELLE), "utf8");
+  let dienst = await skriptdatei("sw-aus.js");
+  if (offline) ({ seite, dienst } = mitOffline(seite, { dienst: await skriptdatei("sw.js"), skript: await skriptdatei("offline.js"), modelle }));
   const eigene = eigeneAdressen(seite);
   if (eigene.some((a) => a.startsWith("/"))) throw new Error(`Web-Ausgabe zeigt auf Adressen ab /: ${eigene.join(", ")}`);
 
@@ -130,26 +182,20 @@ export async function baueWeb(ziel = ZIEL) {
   for (const { src } of SYMBOLE) await copyFile(new URL(src, QUELLE), new URL(src, ziel));
   await copyFile(new URL("apple-touch-icon.png", QUELLE), new URL("apple-touch-icon.png", ziel));
   await copyFile(new URL("LIZENZEN.txt", QUELLE), new URL("LIZENZEN.txt", ziel));
-  for (const [name, pfad] of Object.entries(MODELLE)) {
-    try {
-      await copyFile(new URL(pfad, APP), new URL(pfad, ziel));
-    } catch (fehler) {
-      if (fehler.code !== "ENOENT" || !OPTIONALE_MODELLE.has(name)) throw fehler;
-      console.warn(`Hinweis: app/${pfad} fehlt, die Web-Ausgabe lässt die Ebene ${name} ohne Modell.`);
-    }
-  }
+  for (const [pfad, bytes] of Object.entries(modellBytes)) await schreibe(pfad, bytes);
+  await schreibe(DIENST, dienst);
 
   // Sperre: nur erlaubte Dateiarten, nie Quellordner.
   const liste = await dateien(ziel);
   for (const datei of liste) {
-    if (!ERLAUBTE_ENDUNGEN.has(extname(datei))) throw new Error(`dist-web enthält die nicht erlaubte Datei ${datei}`);
+    if (datei !== DIENST && !ERLAUBTE_ENDUNGEN.has(extname(datei))) throw new Error(`dist-web enthält die nicht erlaubte Datei ${datei}`);
     if (/^(content|docs|pipeline)\//.test(datei)) throw new Error(`dist-web enthält den Quellordner ${datei}`);
   }
   return { seite, dateien: liste };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { dateien: liste } = await baueWeb();
+  const { dateien: liste } = await baueWeb(ZIEL, { offline: !process.argv.includes("--ohne-offline") });
   let bytes = 0;
   for (const d of liste) bytes += (await readFile(new URL(d, ZIEL))).length;
   console.log(`dist-web/ geschrieben: ${liste.length} Dateien, ${(bytes / 2 ** 20).toFixed(1)} MiB`);

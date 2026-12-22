@@ -2,6 +2,7 @@
 // `nurSeite`: wie claude.ai im Abfrage-Modus (Safari auf dem iPhone): Nur die Seite selbst kommt, jede weitere
 // eigene Datei antwortet mit 403.
 // `praefix`: z. B. "/lernatlas/": die Dateien liegen unter diesem Unterordner (GitHub-Pages-Projektseite), außerhalb 404.
+// `eingriff(pfad, antwort)`: darf eine Anfrage selbst beantworten (dann true), z. B. Ausfall oder hängendes Netz nachstellen.
 // `blobs`: Pfad (z. B. "/_blob/<id>") → Datei; diese Pfade antworten auch bei `nurSeite`, wie die Artifact-Assets.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -19,11 +20,12 @@ const ARTEN = {
   ".glb": "model/gltf-binary",
 };
 
-export async function starteServer(wurzel, { nurSeite = false, blobs = {}, praefix = "/" } = {}) {
+export async function starteServer(wurzel, { nurSeite = false, blobs = {}, praefix = "/", eingriff } = {}) {
   const basis = resolve(wurzel);
   const server = createServer(async (anfrage, antwort) => {
     try {
       let pfad = decodeURIComponent(new URL(anfrage.url, "http://lokal").pathname);
+      if (await eingriff?.(pfad, antwort)) return;
       if (Object.hasOwn(blobs, pfad)) {
         const inhalt = await readFile(blobs[pfad]);
         antwort.writeHead(200, { "content-type": "application/octet-stream", "content-length": inhalt.length, "cache-control": "no-store" });
