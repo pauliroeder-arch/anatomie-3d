@@ -76,8 +76,10 @@ export function karteModell(struktur, nachId) {
  *  Mit `merken` ({ an, beiUmschalten() → neuer Stand }) steht neben „Schließen“ der Stern „Merken“.
  *  Mit `fokus` ([{ art, text, beiKlick }], art aus SYMBOLE) stehen im Kopf in einer Reihe „Abfragen“, „Prüfung“, „Isolieren“, „Bewegung“.
  *  Hat ein Eintrag `auswahl` ([{ text, beiKlick }]), klappt der Knopf darunter die Wahl auf (ganzer Knochen oder ein Gelenk).
+ *  Mit `aussprache` (fertiger Knopf) steht der Lautsprecher am Ende des Namens, mit `link` ({ titel, adresse, teile }) unten
+ *  neben „Fehler melden“ „Teilen“ (System) bzw. „Link kopieren“.
  *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
-export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, meldungen, fokus = [] }) {
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, meldungen, fokus = [], aussprache, link }) {
   const dokument = element.ownerDocument;
   const neu = (tag, klasse, text) => {
     const knoten = dokument.createElement(tag);
@@ -138,7 +140,12 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   schliessen.setAttribute("aria-label", "Karte schließen");
   schliessen.append(kreuz(dokument));
   schliessen.addEventListener("click", () => beiSchliessen());
-  kopf.append(titel);
+  if (aussprache) {
+    // Der Lautsprecher fließt hinter dem letzten Wort mit (U+2060: er soll nicht allein in die nächste Zeile rutschen).
+    const zeileOben = neu("div", "karte-titel");
+    zeileOben.append(titel, "\u2060", aussprache);
+    kopf.append(zeileOben);
+  } else kopf.append(titel);
   if (merken) kopf.append(sternKnopf(dokument, merken));
   kopf.append(schliessen);
   if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
@@ -228,24 +235,29 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   feld.rows = 2;
   feld.hidden = true;
   feld.setAttribute("aria-label", "Zeile zum Kopieren");
-  const zeigeFeld = () => {
-    status.textContent = "Kopieren und an die Person schicken, die dir den Link gegeben hat.";
-    feld.value = modell.fehlerZeile;
+  const FEHLER = {
+    wert: modell.fehlerZeile,
+    kopiert: "Kopiert. Schick die Zeile an die Person, die dir den Link gegeben hat.",
+    selbst: "Kopieren und an die Person schicken, die dir den Link gegeben hat.",
+  };
+  const zeigeFeld = ({ wert, selbst }) => {
+    status.textContent = selbst;
+    feld.value = wert;
     feld.hidden = false;
     feld.focus();
     feld.select();
   };
-  const kopiere = () => {
+  const kopiere = (was = FEHLER) => {
     let versuch;
     try {
-      versuch = dokument.defaultView.navigator.clipboard.writeText(modell.fehlerZeile);
+      versuch = dokument.defaultView.navigator.clipboard.writeText(was.wert);
     } catch (fehler) {
       versuch = Promise.reject(fehler);
     }
     Promise.resolve(versuch).then(() => {
       feld.hidden = true;
-      status.textContent = "Kopiert. Schick die Zeile an die Person, die dir den Link gegeben hat.";
-    }, zeigeFeld);
+      status.textContent = was.kopiert;
+    }, () => zeigeFeld(was));
   };
   const form = neu("form", "melde-form");
   form.hidden = true;
@@ -293,7 +305,18 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
       kopiere();
     }
   });
-  fuss.append(melden, status, form, feld);
+  const fussreihe = neu("div", "karte-fuss-reihe");
+  fussreihe.append(melden);
+  if (link) {
+    const teilen = neu("button", "karte-link", link.teile ? "Teilen" : "Link kopieren");
+    teilen.type = "button";
+    teilen.addEventListener("click", async () => {
+      form.hidden = true;
+      if (!(await link.teile?.(link))) kopiere({ wert: link.adresse, kopiert: "Link kopiert. Er öffnet genau diese Struktur.", selbst: "Link zum Kopieren:" });
+    });
+    fussreihe.append(teilen);
+  }
+  fuss.append(fussreihe, status, form, feld);
   element.append(fuss);
 }
 

@@ -57,7 +57,7 @@ export function erstelleWillkommen({ atlas, dokument = document, fenster = windo
       clearTimeout(planer);
       planer = setTimeout(() => {
         const gestenZeigen = !dokument.getElementById("gesten").hidden;
-        if (atlas.quiz?.an() || gestenZeigen) return;
+        if (atlas.quiz?.an() || gestenZeigen || atlas.kamPerLink) return; // per Direktlink: die Karte zuerst, das Willkommen beim nächsten Mal
         zeige();
       }, fenster.__startHaken?.willkommenNach ?? VERZOEGERUNG_MS);
     },

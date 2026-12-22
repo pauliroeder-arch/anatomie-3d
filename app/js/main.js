@@ -23,6 +23,8 @@ import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js"
 import { erstelleTastatur } from "./tastatur.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
+import { ausspracheKnopf, erstelleAussprache } from "./aussprache.js";
+import { direktlink, eigeneSeite, erstelleLinkEingang, teiler } from "./direktlink.js";
 import { erstelleBewegung, ladeBewegungen } from "./bewegungsblatt.js";
 import { PRAEFIX as BEWEGUNG_PRAEFIX, bewegungName, gelenkName } from "./bewegung.js";
 import { erstelleTastModus } from "./tastmodus.js";
@@ -43,6 +45,10 @@ const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
 const willkommen = erstelleWillkommen({ atlas });
 atlas.willkommen = willkommen;
+const linkEingang = erstelleLinkEingang({ fenster: window }); // …/#s=femur-r
+atlas.kamPerLink = linkEingang.wartet(); // dann drängt sich beim ersten Besuch kein Willkommen vor die Karte
+const linkSeite = eigeneSeite(window, { einzeldatei: Object.keys(modellUrls(document) ?? {}).length > 0 });
+const aussprache = erstelleAussprache({ fenster: window });
 verbindeInfo({ meldungen, willkommen, version: VERSION });
 erstelleTastatur({ atlas });
 let gewaehlt = null;
@@ -162,7 +168,10 @@ atlas.springe = (id) => waehleAusKarte(id);
 atlas.karteAn = (an) => {
   if (an) {
     if (gewaehlt) zeigeKarte(atlas.struktur(gewaehlt));
-  } else ui.zeigeKarte(null, {});
+  } else {
+    aussprache.nurNoch(null);
+    ui.zeigeKarte(null, {});
+  }
 };
 
 /** Chip „‹ Name“ für die vorige Struktur; im Quiz und bei leerem Verlauf weg. */
@@ -359,11 +368,18 @@ ui.verbindeSuche({
   waehle: (id) => {
     if (id.startsWith(BEWEGUNG_PRAEFIX)) return bewegung.oeffne(id.slice(BEWEGUNG_PRAEFIX.length));
     if (tourIdAus(id)) return touren.starte(tourIdAus(id));
-    // Ein Treffer außerhalb der gewählten Region holt „Alle“ zurück, sonst bliebe er unsichtbar.
-    if (!inRegion(atlas.struktur(id) ?? {}, region)) atlas.setzeRegion("alle");
-    return atlas.waehle(id);
+    return waehleUeberall(id);
   },
 });
+/** Wählen von außen (Suche, Direktlink): liegt die Struktur außerhalb der gewählten Region, kommt „Alle“ zurück, sonst bliebe sie unsichtbar. */
+function waehleUeberall(id) {
+  if (!inRegion(atlas.struktur(id) ?? {}, region)) atlas.setzeRegion("alle");
+  return atlas.waehle(id);
+}
+/** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz (es wäre womöglich die Lösung). */
+function oeffneLink(id) {
+  if (nachId.has(id) && !atlas.quiz?.an()) waehleUeberall(id);
+}
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeRegionChip({ aus: () => atlas.setzeRegion("alle") });
@@ -446,6 +462,9 @@ const zustand = new Promise((weiter) => {
 
 atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen]).then(([, , daten]) => {
   stelleWiederHer(daten);
+  // Wer während des Ladens schon selbst etwas gewählt hat, behält es.
+  if (gewaehlt) linkEingang.verwirf();
+  linkEingang.oeffne(oeffneLink);
   return atlas;
 });
 window.__atlas = atlas;
@@ -455,6 +474,8 @@ window.__atlas = atlas;
 function zeigeKarte(struktur, zusatz = "") {
   const modell = struktur && atlas.daten ? karteModell(struktur, nachId) : null;
   if (modell && zusatz) modell.hinweis = [modell.hinweis, zusatz].filter(Boolean).join(" ");
+  const frei = modell && !atlas.quiz?.an(); // im Quiz weder Vorlesen noch Link: beides trüge den Namen
+  aussprache.nurNoch(frei ? modell.titel : null);
   ui.zeigeKarte(modell, {
     beiAuswahl: (id) => waehleAusKarte(id),
     beiSchliessen: () => atlas.waehle(null),
@@ -464,6 +485,8 @@ function zeigeKarte(struktur, zusatz = "") {
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
     merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
     fokus: [...fokusKnoepfe(struktur), ...bewegungsKnoepfe(struktur)],
+    aussprache: frei ? ausspracheKnopf(document, aussprache, modell.titel) : undefined,
+    link: frei ? { titel: modell.titel, adresse: direktlink(struktur.id, linkSeite), teile: teiler(window) } : undefined,
   });
   if (modell) engstellen.ergaenzeKarte(struktur); // Nerv: Abschnitt „Engstellen“ mit „Lähmungsbild zeigen“
   if (modell) tasten.ergaenzeKarte(struktur); // tastbar: Abschnitt „Tasten“
