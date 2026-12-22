@@ -1487,8 +1487,10 @@ class Viewer {
       // Knochen: COLOR_0 trägt das gebackene Relief (R = Umgebungsverdeckung, G = Grat, B = Mulde; pipeline/relief.py).
       const relief = gewebe === "knochen" && netz.geometry.hasAttribute("color");
       const art = artVon(gewebe);
+      // Muskeln und Sehnen: COLOR_0 trägt je Ecke Sehnenanteil (R) und Faserrichtung (G, B, A), siehe pipeline/fasern.py
+      const faserfeld = (gewebe === "muskel" || gewebe === "sehne") && netz.geometry.getAttribute("color")?.itemSize === 4;
       const achse = art === "muskel" || art === "nerv" || art === "sehne" ? laengsachse(netz.geometry) : null;
-      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, relief, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
+      netz.material = ebenenMaterial(this.grund, farbe, rauheit, { sehnenanteil, faserfeld, relief, versatz, art, achse, einfach: this.#obergrenze <= OBERGRENZE_NOT, umgebung: this.#umgebung });
       if (netz.material.userData.mitUmgebung) this.#umgebungsMaterialien.add(netz.material);
       Object.assign(netz.userData, { id, knoten: knoten.name, ebene: name, gewebe, deckkraft });
       if (konstruiert) netz.userData.teil = "konstruiert";
@@ -1790,7 +1792,29 @@ void main() {
   });
 }
 
+const RAUSCHEN_KANTE = 32;
+/** Rauschwürfel für die Muskelfasern (32³ Zufallswerte, kachelbar), einmal für alle Materialien; fester Startwert. */
+let rauschWuerfel = null;
+function rauschTextur() {
+  if (rauschWuerfel) return rauschWuerfel;
+  const werte = new Uint8Array(RAUSCHEN_KANTE ** 3);
+  let z = 20260117;
+  for (let i = 0; i < werte.length; i++) {
+    z = (Math.imul(z ^ (z >>> 15), 1 | z) + 0x6d2b79f5) | 0;
+    werte[i] = ((z ^ (z >>> 14)) >>> 0) & 255;
+  }
+  rauschWuerfel = new THREE.Data3DTexture(werte, RAUSCHEN_KANTE, RAUSCHEN_KANTE, RAUSCHEN_KANTE);
+  Object.assign(rauschWuerfel, { format: THREE.RedFormat, type: THREE.UnsignedByteType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+    wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, wrapR: THREE.RepeatWrapping, unpackAlignment: 1, needsUpdate: true });
+  return rauschWuerfel;
+}
 const RAUSCHEN = /* glsl */ `
+#ifndef FASER_SCHRITTE
+#define FASER_SCHRITTE 14
+#endif
+#define FASER_FEIN 0.0007
+#define FASER_PIXEL 5.0
+#define FASER_STUFEN 3.0
 varying vec3 vWelt;
 uniform vec3 uMarkPunkte[${MAX_ANKER}];
 uniform int uMarkAnzahl;
@@ -1808,6 +1832,8 @@ uniform vec3 uSehnenFarbe;
 uniform float uMikro;
 varying vec3 vAchseW;
 varying vec3 vAchseV;
+varying vec3 vFaserR;
+uniform highp sampler3D uRauschen;
 float zufall3(vec3 p) {
   p = fract(p * 0.1031);
   p += dot(p, p.zyx + 31.32);
@@ -1837,6 +1863,30 @@ float faser(vec3 p, vec3 a, float f1, float f2) {
   float grob = rauschen3(q * f1 + a * (t * f1 * 0.035)) * (1.0 - smoothstep(0.35, 1.0, spur * f1));
   float fein = rauschen3(q * f2 + a * (t * f2 * 0.035)) * (1.0 - smoothstep(0.35, 1.0, spur * f2));
   return clamp(0.6 * grob + 0.4 * fein, -1.0, 1.0);
+}
+// Muskelfasern entlang der gebackenen Richtung a (pipeline/fasern.py): Rauschen, das entlang a verwischt wird (LIC). Es
+// braucht keine Faser-Koordinate, darum gibt es keine Nähte und keine Verzerrung, wo Fasern zusammenlaufen. Die Körnung
+// \`zelle\` (Meter) folgt der Bildschirmgröße in Verdopplungen; zwei Stufen werden überblendet, so bleiben die Fasern bei
+// jeder Entfernung sichtbar und flimmern nicht. Zweiter Wert: Körnung in Metern (für die Höhe der Rillen).
+float faserSpur(vec3 p, vec3 a, float zelle) {
+  float s = 0.0;
+  for (int i = 0; i < FASER_SCHRITTE; i++) {
+    float weg = (float(i) + 0.5 - 0.5 * float(FASER_SCHRITTE)) * zelle;
+    s += textureLod(uRauschen, (p + a * weg) / (zelle * ${RAUSCHEN_KANTE}.0), 0.0).r;
+  }
+  return (s / float(FASER_SCHRITTE) - 0.5) * sqrt(float(FASER_SCHRITTE)) * 3.2;
+}
+vec2 muskelFasern(vec3 p, vec3 a) {
+  float spur = max(length(dFdx(p)), length(dFdy(p)));
+  float stufe = clamp(log2(max(spur, 1e-6) * FASER_PIXEL / FASER_FEIN), 0.0, FASER_STUFEN);
+  float k = floor(stufe);
+  float w = smoothstep(0.25, 0.75, stufe - k);
+  float zelle = FASER_FEIN * exp2(k);
+  float s = faserSpur(p, a, zelle);
+  if (w > 0.0) s = mix(s, faserSpur(p, a, zelle * 2.0), w) / sqrt(w * w + (1.0 - w) * (1.0 - w));
+  // aus großer Entfernung (Körnung unter 2 Pixel) ausblenden
+  s *= 1.0 - smoothstep(0.35, 0.7, spur / (zelle * (1.0 + w)));
+  return vec2(clamp(s, -1.0, 1.0), zelle * (1.0 + w));
 }
 // Bump: kippt die Normale n (Ansichtsraum) nach dem Höhenverlauf h (Meter = amp * h) über die Bildschirm-Ableitungen.
 vec3 hoeckerNormal(vec3 n, float h, float amp) {
@@ -1926,11 +1976,11 @@ function laengsachse(geometrie) {
  *  zur Sehnenfarbe und macht die Fläche glatter und perlmuttartiger. Die Punktfarbe selbst färbt nichts. `versatz`: zur
  *  Kamera hin versetzt (polygonOffset), damit ein dünner Belag nicht im Knochen darunter flackert. `achse`: Längsachse
  *  des Netzes. `einfach`: ohne Sheen und Clearcoat (Notbremse). */
-function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, relief = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
+function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, faserfeld = false, relief = false, versatz = false, art = "knochen", achse = null, einfach = false, umgebung = null } = {}) {
   const eigenschaften = ARTEN[art];
   const { struktur: strukturArt, bump = 0, fasern = [0, 0], kontrast = 0, wrap = 0, tint = [1, 1, 1] } = eigenschaften;
   const zusatz = !!(eigenschaften.sheen || eigenschaften.clearcoat);
-  const grundwerte = { color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil || relief };
+  const grundwerte = { color: farbe, roughness: rauheit, metalness: 0, vertexColors: sehnenanteil || relief || faserfeld };
   const material = zusatz ? new THREE.MeshPhysicalMaterial(grundwerte) : new THREE.MeshStandardMaterial(grundwerte);
   if (zusatz && !einfach) {
     if (eigenschaften.sheen) {
@@ -1959,6 +2009,7 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, relief = 
     uGrund: grund,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
     uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
+    uRauschen: { value: faserfeld ? rauschTextur() : null },
     uMikro: { value: einfach ? 0 : 1 }, // Knochen: feine Mikrostruktur (0 bei schwachen Geräten)
   };
   material.userData.uniforms = uniforms;
@@ -1973,12 +2024,17 @@ float ao = 1.0;
 float grat = 0.0;
 float mulde = 0.0;
 ${relief ? RELIEF_FARBE : ""}`,
-    faser: `float laengs = 1.0 - smoothstep(0.35, 0.95, abs(dot(normalize(vNormal), vAchseV)));
+    faser: faserfeld
+      ? `vec2 fasern = muskelFasern(vWelt, normalize(vFaserR));
+float schraeg = smoothstep(0.12, 0.45, abs(dot(normalize(vNormal), normalize(vViewPosition)))); // am Umriss: Rillen aus, sonst Glitzern
+float struktur = fasern.x * (1.0 - 0.7 * sehnenanteil) * schraeg;
+diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`
+      : `float laengs = 1.0 - smoothstep(0.35, 0.95, abs(dot(normalize(vNormal), vAchseV)));
 float struktur = faser(vWelt, normalize(vAchseW), ${fasern[0].toFixed(1)}, ${fasern[1].toFixed(1)}) * laengs * (1.0 - 0.85 * sehnenanteil);
 diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`,
     keine: "float struktur = 0.0;",
   }[strukturArt];
-  const normalteil = bump ? `normal = hoeckerNormal(normal, struktur, ${bump.toExponential(2)});` : "";
+  const normalteil = faserfeld ? "normal = hoeckerNormal(normal, struktur, 0.13 * fasern.y);" : bump ? `normal = hoeckerNormal(normal, struktur, ${bump.toExponential(2)});` : "";
   const randlicht = wrap
     ? `#if NUM_DIR_LIGHTS > 0
 {
@@ -1991,16 +2047,17 @@ diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`,
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWelt;\nvarying vec3 vAchseW;\nvarying vec3 vAchseV;\nuniform vec3 uAchse;")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWelt;\nvarying vec3 vAchseW;\nvarying vec3 vAchseV;\nvarying vec3 vFaserR;\nuniform vec3 uAchse;")
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
 vWelt = (modelMatrix * vec4(transformed, 1.0)).xyz;
+${faserfeld ? "vFaserR = mat3(modelMatrix) * (color.gba * 2.0 - 1.0);" : "vFaserR = vec3(0.0, 1.0, 0.0);"}
 vAchseW = mat3(modelMatrix) * uAchse;
 vAchseV = normalize(mat3(modelViewMatrix) * uAchse);`,
       );
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\n${RAUSCHEN}`)
+      .replace("#include <common>", `#include <common>\n${einfach ? "#define FASER_SCHRITTE 7\n" : ""}${RAUSCHEN}`)
       .replace(
         "#include <color_fragment>",
         `float sehnenanteil = 0.0;
@@ -2043,7 +2100,7 @@ gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
 gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-6-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}`;
+  material.customProgramCacheKey = () => `gewebe-7-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}`;
   return material;
 }
 

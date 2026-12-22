@@ -43,7 +43,7 @@ def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
 
     Teil: (ID, Punkte, Dreiecke[, Sehnenanteil[, Normalen nach Fläche[, Normalen]]]); `None` lässt den Eintrag aus. Der Sehnenanteil (0 bis 1 je Punkt) wird
     die Punktfarbe COLOR_0: grau, Rot = Anteil. Die App liest daraus nur den Anteil und wählt die Farben selbst
-    (`app/js/viewer.js`). Bei Knochen sind es (n, 3) Werte: AO, Grat, Mulde (`pipeline/relief.py`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
+    (`app/js/viewer.js`). Bei Knochen sind es (n, 3) Werte: AO, Grat, Mulde (`pipeline/relief.py`), bei Muskeln (n, 4): Sehnenanteil und Faserrichtung (`pipeline/fasern.py`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
     szene = trimesh.Scene()
     for kennung, punkte, dreiecke, *rest in teile:
         farben = None
@@ -51,7 +51,9 @@ def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
             werte = np.round(np.clip(rest[0], 0, 1) * 255)
             if werte.ndim == 1:  # Sehnenanteil: grau
                 werte = np.c_[werte, werte, werte]
-            farben = np.c_[werte, np.full(len(werte), 255)].astype(np.uint8)  # sonst (n, 3): drei Kanäle, siehe relief.py
+            if werte.shape[1] == 3:  # (n, 3): drei Kanäle, siehe relief.py; (n, 4): auch der vierte ist belegt
+                werte = np.c_[werte, np.full(len(werte), 255)]
+            farben = werte.astype(np.uint8)
         normalen = rest[2] if len(rest) > 2 and rest[2] is not None else punktnormalen(
             punkte, dreiecke, nach_flaeche=rest[1] if len(rest) > 1 else None)
         netz = trimesh.Trimesh(

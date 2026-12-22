@@ -181,20 +181,10 @@ def test_app_modell_hat_je_muskel_einen_benannten_knoten(muskeln, zf):
     assert bein <= namen <= {m.id for m in muskeln}
 
 
-def test_app_modell_traegt_den_sehnenanteil(muskeln):
-    # Jedes Netz mit Muskelbauch hat COLOR_0 (Rot = Sehnenanteil); gltfpack behält es beim Vereinfachen.
-    # Bei reinen Sehnen (überall weiß, wirkt wie keine Farbe) lässt gltfpack es weg: Die färbt die App über
-    # „sehne“ in strukturen.json (Einträge mit `bezug`).
+def test_app_modell_hat_je_netz_punktfarben():
+    # Jedes Netz hat COLOR_0 (Rot = Sehnenanteil, G, B, A = Faserrichtung); gltfpack behält es beim Vereinfachen.
     gltf = _gltf_json(MODELL)
-    knoten = gltf["nodes"]
-    netz_von = {}
-    for n in knoten:
-        if "name" in n:
-            kinder = [knoten[c] for c in n.get("children", [])]
-            (mit_netz,) = [k for k in [n, *kinder] if "mesh" in k]
-            netz_von[n["name"]] = gltf["meshes"][mit_netz["mesh"]]
-    farbig = {kennung: all("COLOR_0" in p["attributes"] for p in netz["primitives"]) for kennung, netz in netz_von.items()}
-    assert {kennung for kennung, ja in farbig.items() if not ja} == {m.id for m in muskeln if m.bezug}
+    assert all("COLOR_0" in p["attributes"] for m in gltf["meshes"] for p in m["primitives"])
 
 
 def test_app_modell_bleibt_im_budget():
@@ -202,3 +192,38 @@ def test_app_modell_bleibt_im_budget():
     gltf = _gltf_json(MODELL)
     dreiecke = sum(gltf["accessors"][p["indices"]]["count"] // 3 for m in gltf["meshes"] for p in m["primitives"])
     assert dreiecke <= 400_000  # Stufe 6b: mit Arm und Rumpf, stärker vereinfacht (-si 0.25)
+
+
+def test_trapezius_teile_liegen_an_ihrem_ursprung(gebaut):
+    # Z-Anatomy hat „Ascending“ und „Descending part“ vertauscht. Pars descendens: Hinterhaupt und HWS (oben), Pars
+    # ascendens: Dornfortsätze Th4–Th12 (unten).
+    for seite in ("-r", "-l"):
+        ab, quer, auf = (gebaut[f"trapezius-{teil}{seite}"][:, 1] for teil in ("descendens", "transversa", "ascendens"))
+        assert ab.max() > 1.5 and ab.min() > quer.min()
+        assert auf.min() < 1.2 and auf.max() < quer.max()
+
+
+def test_fasern_laufen_wie_der_muskel(blend, teile):
+    # Rechte Seite: x < 0. Anatomische Zugrichtungen, vom Ursprung zum Ansatz.
+    from pipeline.build_muskeln import lade_umgebung, mit_fasern
+
+    namen = ("gluteus-maximus-r", "obliquus-externus-abdominis-r", "deltoideus-acromialis-r", "latissimus-dorsi-r", "trapezius-ascendens-r", "gluteus-maximus-l")
+    umgebung = lade_umgebung(blend, WURZEL / "content" / "knochen.toml", WURZEL / "app" / "data" / "strukturen.json")
+    fertig = mit_fasern([(k, *teile[k]) for k in namen], umgebung)
+    mittel = {k: (f[:, 1:] * 2 - 1).mean(axis=0) for k, _, _, f, _ in fertig}
+    assert all(f.shape[1] == 4 and np.allclose(np.linalg.norm(f[:, 1:] * 2 - 1, axis=1), 1, atol=1e-6) for *_, f, _ in fertig)
+    g = mittel["gluteus-maximus-r"]
+    assert g[0] < -0.3 and g[1] < -0.3  # schräg nach lateral und unten
+    assert np.allclose(mittel["gluteus-maximus-l"] * [-1, 1, 1], g, atol=0.05)  # spiegelgleich
+    o = mittel["obliquus-externus-abdominis-r"]
+    assert o[0] > 0.2 and o[1] < -0.2  # zur Mitte und nach unten
+    assert mittel["deltoideus-acromialis-r"][1] < -0.7
+    assert mittel["latissimus-dorsi-r"][1] > 0.3 and mittel["latissimus-dorsi-r"][0] < -0.2  # hinauf zum Oberarm
+    assert mittel["trapezius-ascendens-r"][1] > 0.4  # steigt auf
+
+
+def test_app_modell_traegt_die_faserrichtung():
+    # Vier Farbkanäle je Punkt: Sehnenanteil und Richtung (pipeline/fasern.py)
+    gltf = _gltf_json(MODELL)
+    arten = {gltf["accessors"][p["attributes"]["COLOR_0"]]["type"] for m in gltf["meshes"] for p in m["primitives"]}
+    assert arten == {"VEC4"}

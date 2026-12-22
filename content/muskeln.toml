@@ -345,11 +345,13 @@ zanatomy = ["Iliotibial tract.r"]
 
 # ---- Schultergürtelmuskeln (Abschnitt 3b) ----
 
+# Z-Anatomy hat die Namen des oberen und unteren Trapezius vertauscht: „Ascending part“ liegt am Hinterhaupt und an der
+# Clavicula, „Descending part“ an Th4–Th12 und der Spina scapulae. Hier zählt die Lage (tests/test_muskelmodell.py).
 [[muskel]]
 id = "trapezius-descendens-r"
 latein = "M. trapezius, Pars descendens"
 zeile = "Trapezius: Pars descendens"
-zanatomy = ["Descending part of trapezius muscle.r"]
+zanatomy = ["Ascending part of trapezius muscle.r"]
 
 [[muskel]]
 id = "trapezius-transversa-r"
@@ -361,7 +363,7 @@ zanatomy = ["Transverse part of trapezius muscle.r"]
 id = "trapezius-ascendens-r"
 latein = "M. trapezius, Pars ascendens"
 zeile = "Trapezius: Pars ascendens"
-zanatomy = ["Ascending part of trapezius muscle.r"]
+zanatomy = ["Descending part of trapezius muscle.r"]
 
 [[muskel]]
 id = "rhomboideus-major-r"

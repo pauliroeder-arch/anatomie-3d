@@ -4,7 +4,8 @@
 
 Ein Knoten je Muskel-ID (content/muskeln.toml); mehrere Z-Anatomy-Objekte eines Eintrags werden ein Netz.
 Je Punkt kommt der Sehnenanteil mit (Z-Anatomy-Material „Tendon“, `zanatomy.sehnenanteil`), als Punktfarbe:
-Die App zeigt die Sehnen damit silbrig-weiß, den Muskelbauch rot.
+Die App zeigt die Sehnen damit silbrig-weiß, den Muskelbauch rot. COLOR_0 trägt außerdem die Faserrichtung vom Ursprung
+zum Ansatz (`pipeline/fasern.py`): R = Sehnenanteil, G, B, A = Richtung x, y, z (0 bis 1 für −1 bis 1).
 Nennt ein Eintrag `ueber` (z. B. die Patella beim M. rectus femoris), wird das Netz dort über den Knochen gelegt
 (`geometrie.ueber_legen`): als dünne Platte 1 mm vor seiner Vorderfläche, mit glattem Übergang ins übrige Netz.
 Die Normalen der dabei verschobenen Punkte werden nach Fläche gewichtet (`geometrie.punktnormalen`).
@@ -17,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import sys
 from pathlib import Path
 
@@ -28,9 +30,12 @@ if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket lieg
 
 from pipeline.blendfile import BlendFile  # noqa: E402
 from pipeline.build_knochen import schreibe_glb  # noqa: E402
-from pipeline.geometrie import bereinigen, ueber_legen  # noqa: E402
+from pipeline.fasern import Umgebung, faserrichtung  # noqa: E402
+from pipeline.geometrie import bereinigen, punktnormalen, ueber_legen  # noqa: E402
+from pipeline.inhalte import lade_inhalte  # noqa: E402
 from pipeline.muskeln import Muskel, lade_muskeln  # noqa: E402
 from pipeline.zanatomy import sehnenanteil, weltgeometrie  # noqa: E402
+from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
 
 # Sehne über einen Knochen legen: 1 mm vor seiner Vorderfläche (+z, App-Koordinaten), 2 mm dick; Übergang bis 3 cm
@@ -72,14 +77,49 @@ def baue_muskeln(
     return teile, bericht
 
 
+def lade_umgebung(bf: BlendFile, inhalte: str | Path, strukturen: str | Path) -> Umgebung:
+    """Knochennetze und Ankerpunkte, an denen die Fasern beginnen und enden."""
+    knochen = {}
+    for k in mit_zwillingen(lade_inhalte(inhalte)).knochen:
+        if k.links_gespiegelt and k.seite == "links":  # wie `build_knochen.baue_knochen`
+            p, d = weltgeometrie(bf, k.zanatomy[:-2] + ".r")
+            knochen[k.id] = bereinigen(p * np.array([-1.0, 1.0, 1.0]), np.ascontiguousarray(d[:, ::-1]))
+        else:
+            knochen[k.id] = bereinigen(*weltgeometrie(bf, k.zanatomy))
+    liste = json.loads(Path(strukturen).read_text(encoding="utf-8"))["strukturen"]
+    return Umgebung(knochen, {s["id"]: np.array(s["anker"]) for s in liste if s.get("typ") == "punkt" and s.get("anker")})
+
+
+def _fasern(aufgabe: tuple) -> tuple:
+    kennung, p, d, sehne, flaechig = aufgabe
+    richtung = faserrichtung(kennung, p, d, punktnormalen(p, d, nach_flaeche=flaechig), sehne, _UMGEBUNG)
+    return kennung, p, d, np.c_[sehne, richtung * 0.5 + 0.5], flaechig
+
+
+_UMGEBUNG: Umgebung | None = None  # für die Kindprozesse von `mit_fasern`
+
+
+def mit_fasern(teile: list[tuple], umgebung: Umgebung | None) -> list[tuple]:
+    """Setzt statt des Sehnenanteils die vier Farbkanäle ein: Sehnenanteil und Faserrichtung. Die Muskeln sind voneinander
+    unabhängig und werden auf alle Kerne verteilt; die Reihenfolge bleibt."""
+    global _UMGEBUNG
+    _UMGEBUNG = umgebung
+    with multiprocessing.get_context("fork").Pool() as pool:
+        return pool.map(_fasern, teile, chunksize=1)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Muskeln aus Z-Anatomy als Modell.")
     parser.add_argument("--blend", default=str(WURZEL / "daten" / "Startup.blend"))
     parser.add_argument("--inhalte", default=str(WURZEL / "content" / "muskeln.toml"))
     parser.add_argument("--aus", default=str(WURZEL / "build"))
+    parser.add_argument("--knochen", default=str(WURZEL / "content" / "knochen.toml"), help="Knochen, an denen die Fasern enden")
+    parser.add_argument("--strukturen", default=str(WURZEL / "app" / "data" / "strukturen.json"), help="Ankerpunkte der Knochenpunkte")
     args = parser.parse_args(argv)
 
-    teile, bericht = baue_muskeln(BlendFile(args.blend), lade_muskeln(args.inhalte))
+    bf = BlendFile(args.blend)
+    teile, bericht = baue_muskeln(bf, lade_muskeln(args.inhalte))
+    teile = mit_fasern(teile, lade_umgebung(bf, args.knochen, args.strukturen))
     aus = Path(args.aus)
     schreibe_glb(teile, aus / "muskeln.glb")
     summe = sum(b["dreiecke"] for b in bericht.values())
