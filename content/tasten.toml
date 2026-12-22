@@ -23,7 +23,7 @@ schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
 anleitung = ""
-orientierung = "läuft vorn in die SIAS aus; Tuberculum iliacum etwa 4 cm hinter der SIAS (siehe „Ohne passende ID“)"
+orientierung = "läuft vorn in die SIAS aus; Tuberculum iliacum etwa 4 cm hinter der SIAS"
 klinik = "Wegen des leichten Zugangs Entnahmestelle für Knochenmark."
 quellen = ["content/zusammenfassung.md, Zeile 28, 40", "DC: Crista iliaca (https://flexikon.doccheck.com/de/Crista_iliaca)", "DC: Os ilium (Tastpunkte) (https://flexikon.doccheck.com/de/Os_ilium)"]
 

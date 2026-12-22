@@ -29,7 +29,7 @@ export const BLICK = {
   "tuberositas-ossis-navicularis": { aus: [-0.8, 0.5, 1] },
   "tuberositas-ossis-metatarsi-5": { aus: [-1, 0.5, 0.6] },
   "caput-ossis-metatarsi-3": { aus: [-0.2, -1, 0.35] },
-  "abductor-hallucis-r": { aus: [-1, 0.3, 0.4] },
+  "abductor-hallucis-r": { aus: [-0.6, 0.35, -1] },
   "trapezius-descendens-r": { aus: VON_HINTEN },
   "epicondylus-lateralis-humeri": { aus: [-1, 0.1, -0.5] },
   "sulcus-nervi-ulnaris": { aus: VON_HINTEN },

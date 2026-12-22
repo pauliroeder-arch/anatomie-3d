@@ -153,6 +153,7 @@ RICHTUNG = {
     "angulus-sterni": (0.0, 0.0, 1.0),
     "processus-mastoideus": (-1.0, 0.0, 0.0),
     "trochanter-major": (-1.0, 0.0, 0.0),
+    "sulcus-nervi-ulnaris": (0.7, 0.0, -1.0),
     "vertebra-c6": (0.0, 0.0, -1.0),
     "vertebra-l4": (0.0, 0.0, -1.0),
     "tendo-calcaneus-r": (0.0, 0.0, -1.0),

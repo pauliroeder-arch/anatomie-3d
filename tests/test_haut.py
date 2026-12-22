@@ -28,6 +28,15 @@ def test_netz_regeln():
         netz_punkte(punkte, "quatsch")
 
 
+def test_schnitt_punkte_nur_rechte_seite():
+    from pipeline.haut import schnitt_punkte
+
+    punkte = np.array([[-0.1, 0.1, 0.0], [-0.1, 0.1, 0.05], [0.1, 0.1, 0.09], [-0.1, 0.3, 0.2]])
+    assert schnitt_punkte(punkte, 1, (0.1,), (0, 0, 1))[0].tolist() == [-0.1, 0.1, 0.05]
+    with pytest.raises(ValueError):
+        schnitt_punkte(punkte, 1, (0.2,), (0, 0, 1))
+
+
 def test_ausgelieferte_punkte_passen_zum_inhalt():
     daten = json.loads((WURZEL / "app" / "data" / "tasten.json").read_text(encoding="utf-8"))["tasten"]
     inhalt = tomllib.loads((WURZEL / "content" / "tasten.toml").read_text(encoding="utf-8"))["tasten"]
