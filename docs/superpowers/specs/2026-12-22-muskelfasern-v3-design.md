@@ -16,6 +16,9 @@ verzerrt sich, wo Fasern zusammenlaufen: Ringe, Zickzack. Ursprung und Ansatz ri
 **Messwerte:** Fächer-Prüfkörper höchstens 2° Abweichung; Bildzeit mit allen Muskeln +10 % (Software-Rendering);
 `muskeln.glb` 1,81 → 2,24 MB.
 
+**Durchsichtige Muskeln:** Viele Schichten liegen übereinander und kosteten doppelte Bildzeit (Fokus auf einen Nerv: 550 → 1100 ms).
+Darum dort nur 5 Schritte und unter halber Deckkraft gar keine Zeichnung; Bildzeit wieder wie vorher.
+
 **Fallen:** Negative Kotangens-Gewichte nicht abschneiden (18° Fehler), entartete Dreiecke nicht deckeln, sondern Kantenlängen
 anheben (sonst löst sich das System nicht; der Löser bricht jetzt mit Fehler ab).
 

@@ -1882,24 +1882,29 @@ float faser(vec3 p, vec3 a, float f1, float f2) {
 // braucht keine Faser-Koordinate, darum gibt es keine Nähte und keine Verzerrung, wo Fasern zusammenlaufen. Die Körnung
 // \`zelle\` (Meter) folgt der Bildschirmgröße in Verdopplungen; zwei Stufen werden überblendet, so bleiben die Fasern bei
 // jeder Entfernung sichtbar und flimmern nicht. Zweiter Wert: Körnung in Metern (für die Höhe der Rillen).
-float faserSpur(vec3 p, vec3 a, float zelle) {
+float faserSpur(vec3 p, vec3 a, float zelle, int schritte) {
   float s = 0.0;
-  for (int i = 0; i < FASER_SCHRITTE; i++) {
-    float weg = (float(i) + 0.5 - 0.5 * float(FASER_SCHRITTE)) * zelle;
+  for (int i = 0; i < schritte; i++) {
+    float weg = (float(i) + 0.5 - 0.5 * float(schritte)) * zelle;
     s += textureLod(uRauschen, (p + a * weg) / (zelle * ${RAUSCHEN_KANTE}.0), 0.0).r;
   }
-  return (s / float(FASER_SCHRITTE) - 0.5) * sqrt(float(FASER_SCHRITTE)) * 3.2;
+  return (s / float(schritte) - 0.5) * sqrt(float(schritte)) * 3.2;
 }
 vec2 muskelFasern(vec3 p, vec3 a) {
   float spur = max(length(dFdx(p)), length(dFdy(p)));
+  // Durchsichtige Muskeln liegen in vielen Schichten übereinander: jede kostet voll, zu sehen ist die Zeichnung kaum.
+  // Also gröber abtasten und unter halber Deckkraft (Fokus, Röntgenblick) ganz weglassen.
+  float deckt = smoothstep(0.45, 0.7, opacity);
+  if (deckt == 0.0) return vec2(0.0, FASER_FEIN);
+  int schritte = opacity < 0.999 ? 5 : FASER_SCHRITTE;
   float stufe = clamp(log2(max(spur, 1e-6) * FASER_PIXEL / FASER_FEIN), 0.0, FASER_STUFEN);
   float k = floor(stufe);
   float w = smoothstep(0.25, 0.75, stufe - k);
   float zelle = FASER_FEIN * exp2(k);
-  float s = faserSpur(p, a, zelle);
-  if (w > 0.0) s = mix(s, faserSpur(p, a, zelle * 2.0), w) / sqrt(w * w + (1.0 - w) * (1.0 - w));
+  float s = faserSpur(p, a, zelle, schritte);
+  if (w > 0.0) s = mix(s, faserSpur(p, a, zelle * 2.0, schritte), w) / sqrt(w * w + (1.0 - w) * (1.0 - w));
   // aus großer Entfernung (Körnung unter 2 Pixel) ausblenden
-  s *= 1.0 - smoothstep(0.35, 0.7, spur / (zelle * (1.0 + w)));
+  s *= deckt * (1.0 - smoothstep(0.35, 0.7, spur / (zelle * (1.0 + w))));
   return vec2(clamp(s, -1.0, 1.0), zelle * (1.0 + w));
 }
 // Bump: kippt die Normale n (Ansichtsraum) nach dem Höhenverlauf h (Meter = amp * h) über die Bildschirm-Ableitungen.
@@ -2114,7 +2119,7 @@ gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
 gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-7-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}`;
+  material.customProgramCacheKey = () => `gewebe-8-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}`;
   return material;
 }
 
