@@ -4,7 +4,7 @@
 
 Liest build/knochen.glb und build/anker.json (pipeline/build_knochen.py) und build/baender.glb
 (pipeline/build_baender.py: Menisken und Labrum, damit der Knorpel nicht in sie hineinwächst).
-Danach `npm run modell-knorpel`: gltfpack quantisiert und packt (meshopt) nach app/models/knorpel.glb, ohne zu vereinfachen.
+Danach `npm run modell-knorpel` (pipeline/packe_knorpel.py): große Kappen vereinfachen, packen nach app/models/knorpel.glb.
 
 Je Gelenkflächenpaar (A, B) aus content/knorpel.toml: Kontaktzonen in Ruhe, bei den großen Gelenken über die
 Bewegung von B vereinigt; freie Stellen und `nahe` beschränken sie; je Knochen bekommt jeder Punkt höchstens ein
