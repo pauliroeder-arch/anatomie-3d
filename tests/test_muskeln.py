@@ -68,7 +68,7 @@ def test_karte_mit_zeile_zeigt_u_a_i_fett(karten):
     assert k["kern"] == [
         "**U:** Crista iliaca, Facies glutea hinter Linea glutea posterior, Rückseite Os sacrum und Os coccygis, Fascia thoracolumbalis, Lig. sacrotuberale",
         "**A:** kranial: Tractus iliotibialis; kaudal: Tuberositas glutea",
-        "**I:** N. gluteus inferior",
+        "**I:** N. gluteus inferior (L5–S2)",
         "**Funktion:** Hüfte: Extension (für den aufrechten Gang unerlässlich), Außenrotation; kraniale Fasern unterstützen Abduktion, kaudale Fasern Adduktion (DC, WP). Verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn (DC, WP)",
     ]
     assert k["mehr"] == ["**Gruppe:** Hüft- und Gesäßmuskeln"]

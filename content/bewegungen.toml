@@ -750,6 +750,7 @@ synergisten = []
 antagonisten = [
   "flexor-hallucis-longus-r",
   "flexor-hallucis-brevis-r",
+  "abductor-hallucis-r",
 ]
 hinweis = "Widerspruch aufgelöst, drei Quellen: Skript 45° (laut A4-Abgleich vertauscht), Norkin 70°, QUT 70–90°. Ohne den Skript-Wert wäre das Mittel 75°. Im Unterricht nachfragen."
 quellen = [
@@ -838,6 +839,8 @@ antagonisten = [
   "lumbricales-r",
   "interossei-plantares-r",
   "interossei-dorsales-r",
+  "flexor-digitorum-brevis-r",
+  "quadratus-plantae-r",
 ]
 hinweis = "Skript und Norkin stimmen überein (40°)."
 quellen = [
@@ -953,6 +956,7 @@ agonisten = [
 synergisten = []
 antagonisten = [
   "interossei-plantares-r",
+  "lumbricales-r",
 ]
 hinweis = "Nur Sichtbefund, kein Normwert in den Quellen."
 quellen = [
@@ -1107,6 +1111,8 @@ antagonisten = [
   "teres-minor-r",
   "coracobrachialis-r",
   "subscapularis-r",
+  "triceps-brachii-caput-longum-r",
+  "biceps-brachii-caput-breve-r",
 ]
 hinweis = "Messdefinition: Gesamtbewegung des Arms. Im Schultergelenk allein nur bis 90° (WP, DC); über 90° hilft der Schultergürtel (Elevation bis 150–170°), 180° nur mit Wirbelsäule und Außenrotation. DC-NNM und DC-Schulter sind verschiedene Artikel mit derselben Zahl, beide gezählt. Arbeitsweise: Supraspinatus ist bis etwa 15° wichtigster Agonist, dann übernimmt der Deltoideus; Deltoideus (Pars acromialis) leistet bis etwa 60° die Hauptarbeit"
 quellen = [
@@ -1147,6 +1153,7 @@ synergisten = [
 antagonisten = [
   "deltoideus-acromialis-r",
   "supraspinatus-r",
+  "biceps-brachii-caput-longum-r",
 ]
 hinweis = "Spanne 30–45°. AMBOSS nennt für das Schultergelenk isoliert 20° (nicht gezählt). Arbeitsweise: Latissimus dorsi zieht bei fixiertem Arm den Rumpf heran (Klettern). Pectoralis major ist bei fixierten Armen Atemhilfsmuskel"
 quellen = [
@@ -1223,6 +1230,8 @@ antagonisten = [
   "latissimus-dorsi-r",
   "teres-major-r",
   "deltoideus-clavicularis-r",
+  "coracobrachialis-r",
+  "biceps-brachii-caput-longum-r",
 ]
 hinweis = "Oberarm anliegend. Bei 90° abduziertem Oberarm 70° (WP). Gumpert 90° ist der höchste Wert (Ausreißer nach oben, wegen der Mittelungs-Regel mitgezählt). AMBOSS nennt isoliert 60° (nicht gezählt). Arbeitsweise: Rotatorenmanschette (Supraspinatus, Infraspinatus, Teres minor, Subscapularis) führt und sichert das Gelenk, trägt mehr zur Stabilität bei als die Bänder (DC, WP)"
 quellen = [
@@ -1273,6 +1282,8 @@ synergisten = [
 antagonisten = [
   "trapezius-descendens-r",
   "levator-scapulae-r",
+  "rhomboideus-major-r",
+  "rhomboideus-minor-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Subclavius hält mit dem Pectoralis minor die V. subclavia offen"
 quellen = [
@@ -1501,6 +1512,7 @@ antagonisten = [
   "pronator-teres-r",
   "pronator-quadratus-r",
   "flexor-carpi-radialis-r",
+  "anconeus-r",
 ]
 hinweis = "Dippold (LMU) nennt als akzeptabel Supination bis 85° (nicht gezählt, keine Normwert-Angabe). Arbeitsweise: Supinator supiniert aus Pronation oder Neutral-Null-Stellung."
 quellen = [
@@ -1969,6 +1981,7 @@ synergisten = []
 antagonisten = [
   "abductor-pollicis-brevis-r",
   "abductor-pollicis-longus-r",
+  "extensor-pollicis-brevis-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
@@ -2081,18 +2094,37 @@ werte = [
   { wert = 75, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Hyperextension HWS 75°" },
 ]
 gegenbewegung = []
-gegenbewegung_hinweis = "HWS-Flexion (Muskeln der Kopfgelenke, Sternocleidomastoideus, Skalenen) steht nicht in den Tabellen von Abschnitt 3b."
+gegenbewegung_hinweis = "Gegenbewegung = Flexion der HWS; sie ist nicht als eigene Bewegung angelegt, weil ein Normwert nicht belegt ist. Ihre Muskeln stehen hier als Antagonisten."
 agonisten = [
   "iliocostalis-cervicis-r",
   "longissimus-cervicis-r",
   "longissimus-capitis-r",
   "spinalis-cervicis-r",
+  "splenius-capitis-r",
+  "splenius-cervicis-r",
 ]
-synergisten = []
-antagonisten = []
-hinweis = "Nur zwei Quellen mit großem Abstand (AMBOSS 45°, WikEM 75°). Dünne Datenlage."
+synergisten = [
+  "sternocleidomastoideus-r",
+  "multifidi-r",
+]
+antagonisten = [
+  "longus-colli-r",
+  "longus-capitis-r",
+  "scalenus-anterior-r",
+  "scalenus-medius-r",
+]
+hinweis = "Nur zwei Quellen mit großem Abstand (AMBOSS 45°, WikEM 75°). Dünne Datenlage. Sternocleidomastoideus: Dorsalextension des Kopfes bei beidseitiger Kontraktion (DC), in der unteren HWS wirkt er in Neutral-Null-Stellung beugend (WP). Mm. scaleni anterior (bei fixiertem Thorax) und medius beugen die HWS bei beidseitiger Kontraktion (DC)."
 quellen = [
   "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Musculus_splenius_capitis",
+  "https://flexikon.doccheck.com/de/Musculus_splenius_cervicis",
+  "https://flexikon.doccheck.com/de/Musculus_sternocleidomastoideus",
+  "https://flexikon.doccheck.com/de/Musculi_multifidi",
+  "https://flexikon.doccheck.com/de/Musculus_longus_colli",
+  "https://flexikon.doccheck.com/de/Musculus_longus_capitis",
+  "https://flexikon.doccheck.com/de/Musculus_scalenus_anterior",
+  "https://flexikon.doccheck.com/de/Musculus_scalenus_medius",
+  "https://de.wikipedia.org/wiki/Musculus_sternocleidomastoideus",
   "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur über Websuche belegt, Seite nicht abrufbar)",
   "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
@@ -2147,14 +2179,28 @@ agonisten = [
   "iliocostalis-cervicis-r",
   "longissimus-cervicis-r",
   "longissimus-capitis-r",
+  "splenius-capitis-r",
+  "splenius-cervicis-r",
+  "sternocleidomastoideus-r",
 ]
 synergisten = [
   "levator-scapulae-r",
+  "multifidi-r",
+  "scalenus-anterior-r",
+  "scalenus-medius-r",
+  "scalenus-posterior-r",
 ]
 antagonisten = []
-hinweis = "Je Seite."
+hinweis = "Je Seite. Alle Muskeln neigen zur eigenen Seite. Der Scalenus medius neigt die HWS bei fixiertem Thorax, der Scalenus posterior neigt die HWS nur geringfügig (DC)."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Musculus_splenius_capitis",
+  "https://flexikon.doccheck.com/de/Musculus_splenius_cervicis",
+  "https://flexikon.doccheck.com/de/Musculus_sternocleidomastoideus",
+  "https://flexikon.doccheck.com/de/Musculi_multifidi",
+  "https://flexikon.doccheck.com/de/Musculus_scalenus_anterior",
+  "https://flexikon.doccheck.com/de/Musculus_scalenus_medius",
+  "https://flexikon.doccheck.com/de/Musculus_scalenus_posterior",
   "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur über Websuche belegt, Seite nicht abrufbar)",
   "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
