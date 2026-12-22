@@ -58,7 +58,8 @@ def main():
         if s.get("typ") != "muskel":
             fehl(bid, f"{feld}: „{mid}“ ist kein Muskel (typ {s.get('typ')})")
         if mid.endswith("-l"):
-            fehl(bid, f"{feld}: „{mid}“ ist die linke Seite; es zählt die rechte")
+            if bid != "ws-rotation":  # nur hier arbeiten Muskeln beider Seiten zusammen
+                fehl(bid, f"{feld}: „{mid}“ ist die linke Seite; es zählt die rechte")
         elif mid.endswith("-r") and linke_id(mid) not in strukturen:
             fehl(bid, f"{feld}: linkes Gegenstück „{linke_id(mid)}“ fehlt")
 

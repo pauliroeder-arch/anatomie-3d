@@ -101,6 +101,14 @@ export function rollenVon(b, { beidseitig = /beidseitig/.test(b.bewegung) } = {}
   return karte;
 }
 
+/** Bewegung zu einer Seite, deren Muskeln teils links, teils rechts arbeiten (Rotation des Rumpfes). */
+const gekreuzt = (b) => [...b.agonisten, ...b.synergisten, ...b.antagonisten].some((id) => id.endsWith("-l"));
+/** Rolle eines angetippten Muskels oder null. Die Seite ist egal, außer die Bewegung nennt selbst Muskeln beider Seiten. */
+export function rolleVon(b, id) {
+  const rollen = rollenVon(b);
+  return rollen.get(id) ?? (gekreuzt(b) ? null : rollen.get(id.replace(/-l$/, "-r"))) ?? null;
+}
+
 /** Schlüssel (`typ:latein`) je Rolle: { agonist, synergist, antagonist } als Sets. `schluesselVonId(id)` → Schlüssel oder null. */
 export function schluesselNachRolle(b, schluesselVonId) {
   const aus = { agonist: new Set(), synergist: new Set(), antagonist: new Set() };
@@ -161,8 +169,10 @@ const EBENEN_REGELN = [
   [/^usg-(pronation|eversion)$/, "frontal", "kaudal", "lateral"],
   [/^(zehe1|zehen2-5)-.*extension$/, "sagittal", "ventral", "kranial"],
   [/^(zehe1|zehen2-5)-.*flexion$/, "sagittal", "ventral", "kaudal"],
-  [/^(zehe1|zehen2-5|kleinzehe)-abduktion$/, "transversal", "ventral", "lateral"],
-  [/^(zehe1|zehen2-5)-adduktion$/, "transversal", "ventral", "medial"],
+  [/^zehe1-abduktion$/, "transversal", "ventral", "medial"], // Großzehe: weg von den übrigen Zehen
+  [/^zehe1-adduktion$/, "transversal", "ventral", "lateral"],
+  [/^(zehen2-5|kleinzehe)-abduktion$/, "transversal", "ventral", "lateral"],
+  [/^zehen2-5-adduktion$/, "transversal", "ventral", "medial"],
   [/^schulter-anteversion$/, "sagittal", "kaudal", "ventral"],
   [/^schulter-retroversion$/, "sagittal", "kaudal", "dorsal"],
   [/^schultergurtel-elevation$/, "frontal", "lateral", "kranial"],
@@ -182,7 +192,8 @@ const EBENEN_REGELN = [
   [/^(finger|daumen)-.*extension$/, "sagittal", "kaudal", "dorsal"],
   [/^(finger|daumen)-abduktion$/, "frontal", "kaudal", "lateral"],
   [/^(finger|daumen)-adduktion$/, "frontal", "kaudal", "medial"],
-  [/^(kleinfinger|daumen)-opposition$/, "transversal", "ventral", "medial"],
+  [/^kleinfinger-opposition$/, "transversal", "ventral", "lateral"], // zum Daumen hin
+  [/^daumen-opposition$/, "transversal", "ventral", "medial"],
   [/^ws-flexion$/, "sagittal", "kranial", "ventral"],
   [/^ws-extension/, "sagittal", "kranial", "dorsal"],
   [/^ws-seitneigung/, "frontal", "kranial", "lateral"],
@@ -229,7 +240,8 @@ export const gelenkIdsVon = (b) => GELENK_REGELN.find(([re]) => re.test(b.id))?.
 /** Drehpunkt: { wahrzeichen: ID | null, gelenke: [IDs] }. Hat die Bewegung ein bekanntes Wahrzeichen, sitzt der Winkelmesser dort,
  *  sonst in der Mitte des Gelenks. */
 export function drehpunktVon(b) {
-  const w = b.drehpunkt ? WAHRZEICHEN[normalisiere(b.drehpunkt)] ?? null : null;
+  // Unterarm: beide Radioulnargelenke liegen gleich eng, ihre Mitte wäre der Schaft. Gedreht wird am Radiuskopf.
+  const w = b.drehpunkt ? WAHRZEICHEN[normalisiere(b.drehpunkt)] ?? null : /^unterarm-/.test(b.id) ? "caput-radii" : null;
   return { wahrzeichen: w, gelenke: gelenkIdsVon(b) };
 }
 

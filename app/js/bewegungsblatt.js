@@ -2,7 +2,7 @@
 // bewegung.js, Zeigen in zeigen.js, Winkelmesser in winkelmesser.js. Alles Sichtbare kommt per textContent.
 import {
   PRAEFIX, ROLLEN, bewegungName, bewegungenFuerGelenke, drehpunktVon, ebeneVon, frageText, gegenbewegungVon, gelenkName, gruppeVonRolle,
-  kapitelBewegungen, normalisiereBewegungen, normwertChips, normwertRichtig, rollenVon, schluesselNachRolle, schluesselVon, sucheBewegungen,
+  kapitelBewegungen, normalisiereBewegungen, normwertChips, normwertRichtig, rolleVon, rollenVon, schluesselNachRolle, schluesselVon, sucheBewegungen,
   bewerteMuskeln,
 } from "./bewegung.js";
 import { anzeigeName, erstelleZeigen } from "./zeigen.js";
@@ -232,9 +232,9 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
   }
   /** Bewegungen, an denen ein Muskel beteiligt ist (Agonist oder Synergist); seine ID mit oder ohne Seite. */
   function bewegungenDesMuskels(muskelId) {
-    const rechts = muskelId.replace(/-l$/, "-r");
-    const rollen = new Set(["agonist1", "agonist2", "synergist"]);
-    return alle.filter((b) => rollen.has(rollenVon(b).get(rechts)));
+    const seiten = [muskelId, muskelId.replace(/-l$/, "-r"), muskelId.replace(/-r$/, "-l")];
+    const mit = new Set(["agonist1", "agonist2", "synergist"]);
+    return alle.filter((b) => seiten.some((id) => mit.has(rollenVon(b).get(id))));
   }
 
   // ---------- Ansehen ----------
@@ -293,11 +293,10 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       vorherTipp = atlas.tippZiel();
       hatTipp = true;
     }
-    const rollen = rollenVon(b);
     atlas.setzeTippZiel((id) => {
       const s = strukturInfo()?.nachId.get(id);
       if (!s || s.typ !== "muskel" || !infoZeile) return;
-      const rolle = rollen.get(id) ?? rollen.get(id.replace(/-l$/, "-r"));
+      const rolle = rolleVon(b, id);
       infoZeile.replaceChildren();
       const name = neu("strong", "", s.latein);
       name.lang = "la";

@@ -1660,6 +1660,7 @@ bewegung = "Flexion im Grundgelenk (MCP)"
 normwert_grad = 90
 spanne = [86, 90]
 werte = [
+  { wert = 90, quelle = "https://flexikon.doccheck.com/de/Fingergrundgelenk" },
   { wert = 90, quelle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar) – Fingergrundgelenk 0–90°" },
   { wert = 86, quelle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar) – Zeigefinger MCP im Mittel ca. 86°" },
 ]
@@ -1678,9 +1679,10 @@ antagonisten = [
   "extensor-indicis-r",
   "extensor-digiti-minimi-r",
 ]
-hinweis = "Nur zwei Quellen. Wert gilt für Zeigefinger bis Kleinfinger nur als Richtwert."
+hinweis = "Wert gilt für Zeigefinger bis Kleinfinger nur als Richtwert."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Fingergrundgelenk",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar)",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
@@ -1750,7 +1752,11 @@ quellen = [
 id = "finger-mcp-extension"
 gelenk = "Fingergelenke (Finger II–V)"
 bewegung = "Extension im Grundgelenk (MCP)"
-werte = []
+normwert_grad = 30
+spanne = [30, 30]
+werte = [
+  { wert = 30, quelle = "https://flexikon.doccheck.com/de/Fingergrundgelenk" },
+]
 gegenbewegung = ["finger-mcp-flexion"]
 agonisten = [
   "extensor-digitorum-r",
@@ -1765,9 +1771,10 @@ antagonisten = [
   "interossei-palmares-r",
   "interossei-dorsales-manus-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Nur eine Quelle (DC)."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "https://flexikon.doccheck.com/de/Fingergrundgelenk",
 ]
 
 [[bewegung]]
@@ -2134,7 +2141,7 @@ quellen = [
 [[bewegung]]
 id = "ws-rotation"
 gelenk = "Wirbelsäule (HWS, BWS, LWS)"
-bewegung = "Rotation (einseitig, Rumpf)"
+bewegung = "Rotation nach rechts (Rumpf)"
 normwert_grad = 30
 spanne = [30, 33]
 werte = [
@@ -2144,16 +2151,16 @@ werte = [
 gegenbewegung = []
 gegenbewegung_hinweis = "Gegenbewegung = Rotation in die Gegenrichtung (gleiche Muskeln der Gegenseite)."
 agonisten = [
-  "obliquus-externus-abdominis-r",
+  "obliquus-externus-abdominis-l",
   "obliquus-internus-abdominis-r",
-  "multifidi-r",
+  "multifidi-l",
 ]
 synergisten = [
   "longissimus-capitis-r",
-  "trapezius-descendens-r",
+  "trapezius-descendens-l",
 ]
 antagonisten = []
-hinweis = "Rumpfrotation (BWS+LWS). Die HWS-Rotation liegt deutlich höher: 80° je Seite (AMBOSS, WikEM); sie ist hier nicht in den Mittelwert gemischt. Rotation im Atlantoaxialgelenk allein etwa 30° je Seite (DC-HWS)."
+hinweis = "Rumpfrotation (BWS+LWS) nach rechts: Obliquus externus, Multifidi und Trapezius (Pars descendens) drehen zur Gegenseite, deshalb arbeiten hier die linken; der Obliquus internus dreht zur eigenen Seite (DC). Die HWS-Rotation liegt deutlich höher: 80° je Seite (AMBOSS, WikEM); sie ist hier nicht in den Mittelwert gemischt. Rotation im Atlantoaxialgelenk allein etwa 30° je Seite (DC-HWS)."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
   "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",

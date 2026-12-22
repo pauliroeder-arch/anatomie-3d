@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  bewerteMuskeln, drehpunktVon, ebeneVon, frageText, gelenkIdsVon, kapitelBewegungen, normalisiereBewegungen, normwertChips,
+  bewerteMuskeln, drehpunktVon, ebeneVon, frageText, gelenkIdsVon, kapitelBewegungen, rolleVon, normalisiereBewegungen, normwertChips,
   normwertRichtig, rollenVon, schluesselVon, sucheBewegungen, bewegungenFuerGelenke, idAusSchluessel,
 } from "../app/js/bewegung.js";
 
@@ -14,9 +14,9 @@ const keyVonId = (id) => (nachId.get(id) ? `${nachId.get(id).typ}:${nachId.get(i
 const name = (key) => key.split(":")[1];
 const knie = alle.find((b) => b.id === "knie-flexion");
 
-test("Daten: 66 Bewegungen, 45 mit Normwert, alle mit Agonisten", () => {
+test("Daten: 66 Bewegungen, 46 mit Normwert, alle mit Agonisten", () => {
   assert.equal(alle.length, 66);
-  assert.equal(alle.filter((b) => b.normwert !== null).length, 45);
+  assert.equal(alle.filter((b) => b.normwert !== null).length, 46);
   assert.equal(normalisiereBewegungen(null).length, 0);
   assert.equal(normalisiereBewegungen({ bewegungen: [{ id: 1 }, null] }).length, 0);
 });
@@ -26,7 +26,7 @@ test("Daten: alle Muskel-IDs gibt es, links und rechts", () => {
     for (const id of [...b.agonisten, ...b.synergisten, ...b.antagonisten]) {
       assert.ok(nachId.get(id), `${b.id}: ${id}`);
       assert.equal(nachId.get(id).typ, "muskel");
-      assert.ok(nachId.get(id.replace(/-r$/, "") + "-l"), `${b.id}: links zu ${id}`);
+      assert.ok(nachId.get(id.replace(/-[rl]$/, "") + "-l"), `${b.id}: links zu ${id}`);
     }
   }
 });
@@ -141,4 +141,32 @@ test("Kapitel: je Gelenk eines, alle Bewegungen genau einmal", () => {
   const k = kapitelBewegungen(alle);
   assert.equal(k.reduce((n, x) => n + x.schluessel.length, 0), 66);
   assert.ok(k.find((x) => x.titel === "Bewegungen · Kniegelenk"));
+});
+
+test("Rotation nach rechts: Muskeln, die zur Gegenseite drehen, stehen links", () => {
+  const b = alle.find((x) => x.id === "ws-rotation");
+  const r = rollenVon(b);
+  assert.equal(r.get("obliquus-internus-abdominis-r"), "agonist1");
+  assert.equal(r.get("obliquus-externus-abdominis-l"), "agonist1");
+  assert.equal(r.get("multifidi-l"), "agonist1");
+  assert.equal(r.get("trapezius-descendens-l"), "synergist");
+  for (const id of ["obliquus-externus-abdominis-r", "multifidi-r", "obliquus-internus-abdominis-l"]) assert.equal(r.has(id), false, id);
+  // Die Gegenseite dreht zurück: beim Antippen keine Rolle. Ein rein rechts gelisteter Muskel zählt sonst auf beiden Seiten.
+  assert.equal(rolleVon(b, "obliquus-externus-abdominis-r"), null);
+  assert.equal(rolleVon(b, "obliquus-internus-abdominis-l"), null);
+  assert.equal(rolleVon(knie, knie.agonisten[0].replace(/-r$/, "-l")), "agonist1");
+});
+
+test("Zeigerrichtung: Großzehe spreizt nach medial, Kleinfinger opponiert nach lateral, Zehen II–V wie bisher", () => {
+  const richtung = (id) => ebeneVon({ id }).richtung[0]; // rechts: +1 = medial, −1 = lateral
+  assert.equal(richtung("zehe1-abduktion"), 1);
+  assert.equal(richtung("zehe1-adduktion"), -1);
+  assert.equal(richtung("zehen2-5-abduktion"), -1);
+  assert.equal(richtung("kleinfinger-opposition"), -1);
+  assert.equal(richtung("daumen-opposition"), 1);
+});
+
+test("Unterarm: der Winkelmesser sitzt am Radiuskopf", () => {
+  assert.equal(drehpunktVon(alle.find((b) => b.id === "unterarm-pronation")).wahrzeichen, "caput-radii");
+  assert.ok(nachId.get("caput-radii").anker?.[0]);
 });
