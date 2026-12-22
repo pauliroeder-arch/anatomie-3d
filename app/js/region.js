@@ -27,11 +27,12 @@ export function gruppeVon(struktur) {
   return gruppeVonRegion(struktur?.region);
 }
 
-/** Gehört die Struktur zur gewählten Gruppe? „alle“ und unklare Strukturen: ja. */
+/** Gehört die Struktur zur gewählten Gruppe? „alle“ und unklare Strukturen: ja. Luft- und Speiseröhre haben einen Halsteil
+ *  (`auch_region: "Hals"`): Sie gehören zum Rumpf und zusätzlich zu „Kopf & Hals“, jeweils als Ganzes. */
 export function inRegion(struktur, gewaehlt) {
   if (!gewaehlt || gewaehlt === "alle") return true;
   const gruppe = gruppeVon(struktur);
-  return gruppe === null || gruppe === gewaehlt;
+  return gruppe === null || gruppe === gewaehlt || (Boolean(struktur?.auch_region) && gruppeVonRegion(struktur.auch_region) === gewaehlt);
 }
 
 /** IDs der Strukturen, die bei dieser Region ausgeblendet werden (nur Typen mit eigenem Netz zählen für die Ansicht). */

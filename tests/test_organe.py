@@ -177,3 +177,13 @@ def test_regeln_fuer_organe_ausserhalb_des_skripts(organe, zf):
     assert any("nicht von" in f for f in pruefe_organe([larynx], zf, fremd))
     ohne_quelle = replace(larynx, quelle="")  # dann gilt die Zusammenfassung, und Larynx steht da nicht
     assert any("region nur zusammen mit quelle" in f for f in pruefe_organe([ohne_quelle], zf, quellen))
+
+
+def test_halsteil_von_luft_und_speiseroehre(organe, strukturen, zf):
+    """Regionsfilter „Kopf & Hals“: Rumpforgane mit Pars cervicalis zählen zusätzlich zum Hals (DocCheck: Trachea, Ösophagus)."""
+    from pipeline.organe import pruefe_organe
+
+    assert {i: s["auch_region"] for i, s in strukturen.items() if "auch_region" in s} == {"trachea": "Hals", "oesophagus": "Hals"}
+    assert strukturen["trachea"]["region"] == strukturen["oesophagus"]["region"] == "Brustraum"
+    falsch = replace(next(o for o in organe if o.id == "trachea"), auch_region="Bein")
+    assert any("auch_region" in f for f in pruefe_organe([falsch], zf))

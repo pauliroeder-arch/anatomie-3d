@@ -15,6 +15,8 @@
 # karte           Zeilen der Karte {titel, text}; text steht wörtlich in Abschnitt 7 (Lage, Skeletotopie, Nachbarn, Peritoneum,
 #                 Funktion, Head-Zone).
 # mehr            Zeilen unter „mehr“, ebenso (Längeres und Besonderes: Aufbau, Schmerz, Widerspruch …).
+# auch_region     „Hals“ oder „Kopf“: Das Organ liegt im Rumpf und hat dort einen eigenen Teil (Pars cervicalis); der Regionsfilter
+#                 zeigt es in beiden Gruppen, immer als Ganzes. Beleg im Kommentar beim Eintrag.
 # hinweis         steht unter der Karte (Organe ohne 3D: „Im 3D-Modell nicht enthalten …“).
 # suchbegriffe    zusätzliche Begriffe für die Suche.
 
@@ -95,6 +97,7 @@ id = "trachea"
 latein = "Trachea"
 deutsch = "Luftröhre"
 system = "Brustraum"
+auch_region = "Hals"  # DocCheck Flexikon „Trachea“: Pars cervicalis vom Unterrand der Cartilago cricoidea bis zur Apertura thoracis superior
 zanatomy = ["Trachea"]
 karte = [
   { titel = "Lage", text = "Verbindung von Kehlkopf zu den beiden Hauptbronchien, 10–12 cm lang, mit 15–20 (WP: 16–20) hufeisenförmigen Knorpelspangen (DC/WP)." },
@@ -108,6 +111,7 @@ id = "oesophagus"
 latein = "Oesophagus"
 deutsch = "Speiseröhre"
 system = "Brustraum"
+auch_region = "Hals"  # DocCheck Flexikon „Ösophagus“: „eine Pars cervicalis (HWK 6 bis BWK 1)“
 zanatomy = ["Oesophagus"]
 kurve = true
 suchbegriffe = ["Ösophagus"]
