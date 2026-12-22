@@ -15,8 +15,9 @@ const LERNSTAND = "atlas.lernstand.v1";
 let ordner;
 let server;
 let browser;
-/** Was der Server gerade tut. `netz`: "da", "tot" (Verbindung bricht ab) oder "haengt" (nur die Seite antwortet nie). */
-const lage = { fassung: "a", netz: "da", dienstVorsatz: "", anfragen: [] };
+/** Was der Server gerade tut. `netz`: "da", "tot" (Verbindung bricht ab) oder "haengt" (nur die Seite antwortet nie).
+ *  `halb`: diese Datei kommt nur zur Hälfte, mit sauberem Ende (kein Netzfehler, nur die Prüfsumme verrät es). */
+const lage = { fassung: "a", netz: "da", dienstVorsatz: "", halb: null, anfragen: [] };
 
 before(async () => {
   ordner = await mkdtemp(join(tmpdir(), "offline-e2e-"));
@@ -36,7 +37,8 @@ before(async () => {
       lage.anfragen.push(datei);
       if (lage.netz === "tot") return antwort.destroy(), true;
       if (lage.netz === "haengt" && datei === "index.html") return true;
-      const inhalt = await readFile(join(ordner, lage.fassung, datei)).catch(() => null);
+      let inhalt = await readFile(join(ordner, lage.fassung, datei)).catch(() => null);
+      if (inhalt && datei === lage.halb) inhalt = inhalt.subarray(0, inhalt.length >> 1);
       const art = { html: "text/html; charset=utf-8", js: "text/javascript", glb: "model/gltf-binary" }[datei.split(".").pop()];
       antwort.writeHead(inhalt ? 200 : 404, { "content-type": art ?? "application/octet-stream", "cache-control": "no-store", ...(inhalt && datei !== "sw.js" && { "content-length": inhalt.length }) });
       if (inhalt && datei === "sw.js") antwort.write(lage.dienstVorsatz);
@@ -52,7 +54,7 @@ after(async () => {
   await server?.stop();
   await rm(ordner, { recursive: true, force: true });
 });
-beforeEach(() => Object.assign(lage, { fassung: "a", netz: "da", dienstVorsatz: "", anfragen: [] }));
+beforeEach(() => Object.assign(lage, { fassung: "a", netz: "da", dienstVorsatz: "", halb: null, anfragen: [] }));
 
 const bereit = (seite) => seite.evaluate(() => window.__atlas.bereit.then(() => true));
 async function oeffne(t, vorher) {
@@ -152,6 +154,52 @@ test("alte Seite offen, Server hat schon B: nie fremde Modelle, und B übernimmt
   // Alle Tabs von A zu: B übernimmt.
   await seite.close();
   await vorratFertig(zweite);
+});
+
+test("halber Download: wird nie gespeichert, keine Zeile; der nächste Start holt nur das Fehlende nach", { timeout: 180_000 }, async (t) => {
+  lage.halb = "models/muskeln.glb";
+  const { seite } = await oeffne(t);
+  await warteAuf(seite, async () => (await caches.keys()).length > 0, "Vorrat begonnen");
+  for (const ende = Date.now() + 60_000; Date.now() < ende && lage.anfragen.filter((d) => d === lage.halb).length < 2; ) await seite.waitForTimeout(200);
+  await seite.waitForTimeout(1500);
+  const modelle = async () => (await speicher(seite))["lernatlas:/lernatlas/:inhalt"].filter((u) => u.includes(".glb")).join();
+  assert.match(await modelle(), /baender/);
+  assert.doesNotMatch(await modelle(), /muskeln/);
+  assert.equal(await seite.locator("#offline-zeile").getAttribute("hidden"), "");
+  assert.equal(await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true)), false, "halbes Modell angezeigt");
+  Object.assign(lage, { halb: null, anfragen: [] });
+  await seite.reload();
+  await bereit(seite);
+  await vorratFertig(seite);
+  assert.equal(await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true)), true);
+  assert.ok(!lage.anfragen.includes("models/baender.glb") && !lage.anfragen.includes("models/knochen.glb"), "Vorhandenes neu geladen");
+});
+
+test("Update kommt nur halb an: online die neue Seite, ohne Netz weiter die vollständige alte, danach heilt es", { timeout: 180_000 }, async (t) => {
+  const { seite, kontext } = await oeffne(t);
+  await vorratFertig(seite);
+  // B veröffentlicht, aber die Seite kommt beim Einrichten verstümmelt an: B darf A nicht ablösen.
+  lage.fassung = "b";
+  lage.dienstVorsatz = 'const echt = self.fetch; self.fetch = async (a, o) => (a === self.registration.scope ? new Response("<html>") : echt(a, o));\n';
+  await seite.reload();
+  assert.equal(await seite.title(), "Fassung B");
+  await bereit(seite);
+  await warteAuf(seite, async () => Boolean((await navigator.serviceWorker.getRegistration())?.installing), "Einrichten begonnen");
+  await warteAuf(seite, async () => !(await navigator.serviceWorker.getRegistration()).installing, "Einrichten gescheitert");
+  assert.equal(await seite.locator("#offline-zeile").getAttribute("hidden"), "", "Zeile, obwohl B nicht gespeichert ist");
+  lage.netz = "tot";
+  await seite.reload();
+  assert.notEqual(await seite.title(), "Fassung B");
+  await bereit(seite);
+  assert.deepEqual(await schalteAlle(seite), [true, true, true, true]);
+  Object.assign(lage, { netz: "da", dienstVorsatz: "" });
+  await seite.reload();
+  assert.equal(await seite.title(), "Fassung B");
+  await bereit(seite);
+  await vorratFertig(seite);
+  await netzWeg(kontext);
+  await seite.reload();
+  assert.equal(await seite.title(), "Fassung B");
 });
 
 test("hängendes Netz: nach kurzer Frist kommt die gespeicherte Seite", { timeout: 120_000 }, async (t) => {

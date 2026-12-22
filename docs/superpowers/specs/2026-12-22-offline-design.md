@@ -23,4 +23,4 @@ Stand 22.12.2026. Gilt nur für GitHub Pages (`npm run web`). Die Artifact-Einze
 
 **Verworfen:** Speicher zuerst (zeigt nach Updates die alte Seite); alles beim Einrichten laden (ein Fehler verwirft 10 MB, jedes Update lädt alles neu); `navigator.storage.persist()` (kann in Firefox eine Abfrage zeigen).
 
-**Tests:** `e2e/offline.test.mjs` (Ausfall, A auf B, zwei Tabs, hängendes Netz, Speicher voll und gesperrt, Datensparmodus, Notausgang), `test-js/web.test.mjs` (Plan und Prüfsummen).
+**Tests:** `e2e/offline.test.mjs` (Ausfall, A auf B, zwei Tabs, hängendes Netz, halber Download, halb angekommenes Update, Speicher voll und gesperrt, Datensparmodus, Notausgang), `test-js/web.test.mjs` (Plan und Prüfsummen).
