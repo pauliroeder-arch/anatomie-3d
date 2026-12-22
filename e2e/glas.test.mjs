@@ -101,7 +101,6 @@ for (const [breite, hoehe] of [[393, 852], [375, 667]]) {
     const { kontext, seite } = await oeffneApp(browser, server.url, { breite, hoehe, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
     t.after(() => kontext.close());
     await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-    await seite.evaluate(() => window.__atlas.waehle("femur-r", {}));
     await seite.locator("#gesten.da").waitFor({ timeout: 15_000 });
     const worte = await seite.$$eval("#gesten [data-geste]", (els) =>
       els.map((e) => {
@@ -121,5 +120,10 @@ for (const [breite, hoehe] of [[393, 852], [375, 667]]) {
         const ueberlappt = a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
         assert.ok(!ueberlappt, `„${a.text}“ überlappt „${b.text}“`);
       }
+    // Die Hilfe liegt unten über dem Dock; eine offene Karte braucht den Platz und hat Vorrang.
+    const lage = await seite.evaluate(() => [document.getElementById("gesten"), document.querySelector(".dock-leiste")].map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; }));
+    assert.ok(lage[0][0] > hoehe / 2 && lage[0][1] <= lage[1][0], `Hilfe unten, über dem Dock: ${JSON.stringify(lage)}`);
+    await seite.evaluate(() => window.__atlas.waehle("femur-r", {}));
+    await seite.locator("#gesten").waitFor({ state: "hidden" });
   });
 }
