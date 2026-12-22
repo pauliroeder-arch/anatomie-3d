@@ -687,7 +687,10 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 .quiz-fuss .quiz-knoepfe button:last-child:not(:only-child) { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
 /* Bildschirmtastatur offen (visualViewport, siehe oberflaeche.js): Blatt sitzt direkt über der Tastatur, das Dock macht Platz */
 body.tastatur .ebenen, body.tastatur .zurueck, body.tastatur .gesten { visibility: hidden; }
-body.tastatur .kopf { translate: 0 var(--vv-oben, 0px); grid-template-rows: 0 auto; row-gap: 0; }
+body.tastatur .kopf { translate: 0 var(--vv-oben, 0px); }
+body.tastatur .kopf:not(:has(#suche:focus)) { grid-template-rows: 0 auto; row-gap: 0; } /* wer sucht, behält die Kopfzeile mit dem Suchfeld */
+/* Trefferliste der Suche: ganz über der Tastatur, sonst wären die letzten Treffer auch durch Rollen nicht zu sehen */
+body.tastatur .vorschlaege { max-height: max(72px, calc(var(--vv-h, 100svh) - var(--sicher-oben) - 70px)); }
 /* Beim Tippen braucht die freie Leiste (nur Stand und Start) den Platz nicht */
 body.tastatur .quizleiste:not(:has(#quiz-ende:not([hidden]))) { display: none; }
 body.tastatur .karte { bottom: calc(var(--kb, 0px) + 8px); }
@@ -900,7 +903,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); bottom: calc(var(--sq-rand) + var(--kb, 0px)); }
   body.tastatur .karte, body.tastatur .karte[data-quiz="frage"] { bottom: auto; max-height: none; }
   /* Tastatur im Querformat: nur Frage und Antwort; Schalter, Infoknopf, freie Leiste und Frage-Kopf machen Platz */
-  body.tastatur .kopf, body.tastatur .karte[data-quiz="frage"] .karte-kopf { display: none; }
+  body.tastatur .kopf:not(:has(#suche:focus)), body.tastatur .karte[data-quiz="frage"] .karte-kopf { display: none; }
   body.tastatur .karte[data-quiz="frage"] .quiz-frage { margin-top: 0; gap: 8px; }
   .griff { display: none; }
   .karte h2 { font-size: 24px; }

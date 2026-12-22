@@ -1,0 +1,71 @@
+"""Gebräuchliche Bezeichnungen für die Suche: content/suchbegriffe.toml → app/data/strukturen.json.
+
+Je Eintrag Begriffe und die Strukturen, die sie meinen. Sie stehen im eigenen Feld `stichworte`, das nur die Suche liest:
+Das Quiz wertet Antworten nach `suchbegriffe` und soll davon unberührt bleiben. Der linke Zwilling (-r → -l, Punkte:
+Endung -l) bekommt die Begriffe mit.
+"""
+
+from __future__ import annotations
+
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+
+@dataclass(frozen=True)
+class Begriff:
+    ids: list[str] = field(default_factory=list)
+    texte: list[str] = field(default_factory=list)
+    quelle: str = ""
+
+
+_TYPEN = {"ids": list, "texte": list, "quelle": str}
+
+
+def lade_suchbegriffe(pfad: str | Path) -> list[Begriff]:
+    roh = tomllib.loads(Path(pfad).read_text(encoding="utf-8"))
+    if unbekannt := set(roh) - {"begriff"}:
+        raise ValueError(f"suchbegriffe.toml: unbekannter Abschnitt „{sorted(unbekannt)[0]}“")
+    begriffe = []
+    for eintrag in roh.get("begriff", []):
+        name = eintrag.get("texte") or eintrag.get("ids") or "?"
+        for feld, wert in eintrag.items():
+            if feld not in _TYPEN:
+                raise ValueError(f"suchbegriffe.toml, {name}: unbekanntes Feld „{feld}“")
+            if not isinstance(wert, _TYPEN[feld]):
+                raise ValueError(f"suchbegriffe.toml, {name}: „{feld}“ hat den falschen Typ")
+        for feld in ("ids", "texte", "quelle"):
+            if not eintrag.get(feld):
+                raise ValueError(f"suchbegriffe.toml, {name}: „{feld}“ fehlt")
+        begriffe.append(Begriff(**eintrag))
+    return begriffe
+
+
+def _mit_zwilling(kennung: str) -> tuple[str, str]:
+    return kennung, f"{kennung.removesuffix('-r')}-l"
+
+
+def ergaenze_suchbegriffe(strukturen: list[dict[str, Any]], begriffe: list[Begriff], ohne_anker: set[str] = frozenset()) -> list[str]:
+    """Hängt die Begriffe an; Rückgabe: Verstöße (unbekannte IDs, Begriff steht schon da). Dann ist nichts brauchbar.
+    `ohne_anker`: bekannte Knochenpunkte und Teile; fehlen sie in `strukturen`, weil Anker oder Prüfung fehlen, ist das kein Verstoß."""
+    nach_id = {s["id"]: s for s in strukturen}
+    fehler = []
+    for b in begriffe:
+        for kennung in b.ids:
+            if kennung not in nach_id and kennung in ohne_anker:
+                continue
+            if kennung not in nach_id:
+                fehler.append(f"Suchbegriff „{b.texte[0]}“: Struktur „{kennung}“ gibt es nicht")
+                continue
+            for ziel in _mit_zwilling(kennung):
+                if ziel not in nach_id:
+                    continue  # unpaarig
+                struktur = nach_id[ziel]
+                for text in b.texte:
+                    vorhanden = [struktur["latein"], struktur.get("deutsch", ""), *struktur["suchbegriffe"], *struktur.get("stichworte", [])]
+                    if text in vorhanden:
+                        fehler.append(f"Suchbegriff „{text}“ steht bei „{ziel}“ schon")
+                    else:
+                        struktur.setdefault("stichworte", []).append(text)
+    return fehler

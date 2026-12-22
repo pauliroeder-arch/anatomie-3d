@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { damerau, baueIndex, suche } from "../app/js/suche.js";
+import { MESSLISTE, fehlschlaege } from "./suche-messliste.mjs";
 
 const A = [[0, 0, 0]];
 const punkt = (id, latein, deutsch = "", suchbegriffe = [], anker = A) => ({ id, typ: "punkt", latein, deutsch, suchbegriffe, anker });
@@ -193,4 +194,83 @@ test("echte Daten: „Epicondylus medialis“ zeigt Femur und Humerus, „… hu
   const humeri = suche(ECHT, "Epicondylus medialis humeri", 6);
   assert.equal(humeri[0].id, "epicondylus-medialis-humeri");
   assert.ok(humeri.every((t) => t.latein === "Epicondylus medialis humeri"), "Femur-Punkt darf bei „humeri“ nicht erscheinen");
+});
+
+// Gebräuchliche deutsche Begriffe: zusammengesetzte Wörter, Art und Körperregion, eingedeutschte Schreibweise
+const huelle = (id, aussehen, region, latein, deutsch = "", suchbegriffe = []) => ({ id, typ: "band", ebene: "baender", aussehen, region, latein, deutsch, suchbegriffe });
+const HUELLEN = baueIndex([
+  huelle("capsula-humeri-r", "kapsel", "Schulter", "Capsula articularis (Art. humeri)", "Kapsel des Schultergelenks"),
+  huelle("capsula-genus-r", "kapsel", "Knie", "Capsula articularis (Art. genus)", "Kapsel des Kniegelenks"),
+  huelle("bursa-anserina-r", "schleimbeutel", "Knie", "Bursa anserina"),
+  huelle("bursa-subacromialis-r", "schleimbeutel", "Schulter", "Bursa subacromialis"),
+  huelle("vagina-r", "sehnenscheide", "Hand", "Vaginae synoviales digitorum manus"),
+  huelle("lig-cruciatum-anterius-r", "band", "Knie", "Lig. cruciatum anterius", "vorderes Kreuzband"),
+  knochen("patella-r", "Patella", "Kniescheibe"),
+]);
+const ids = (index, eingabe) => suche(index, eingabe).map((t) => t.id);
+
+test("Zusammengesetzte Wörter: „Schulterkapsel“ findet die „Kapsel des Schultergelenks“, auch in anderer Reihenfolge", () => {
+  for (const q of ["Schulterkapsel", "Kapsel Schulter", "Schulter Kapsel", "Schultergelenkskapsel", "Schultergelenkkapsel"]) {
+    assert.deepEqual(ids(HUELLEN, q), ["capsula-humeri-r"], q);
+  }
+  assert.deepEqual(ids(HUELLEN, "Kreuzbänder"), ["lig-cruciatum-anterius-r"]);
+});
+
+test("Art und Region: „Schleimbeutel Knie“ findet die Bursa ohne deutschen Namen", () => {
+  for (const q of ["Schleimbeutel Knie", "Knie Schleimbeutel", "Knieschleimbeutel"]) assert.deepEqual(ids(HUELLEN, q), ["bursa-anserina-r"], q);
+  assert.deepEqual(ids(HUELLEN, "Schleimbeutel").sort(), ["bursa-anserina-r", "bursa-subacromialis-r"]);
+  assert.deepEqual(ids(HUELLEN, "Kapseln").sort(), ["capsula-genus-r", "capsula-humeri-r"]);
+  assert.deepEqual(ids(HUELLEN, "Sehnenscheide Hand"), ["vagina-r"]);
+});
+
+test("Zusammensetzungen gelten nur, wenn kein Name selbst passt", () => {
+  assert.deepEqual(ids(HUELLEN, "Kniescheibe"), ["patella-r"]);
+});
+
+test("Mehrdeutige Begriffe zeigen alle Strukturen, auch mehr als sechs; Wortanfänge bleiben bei sechs", () => {
+  const viele = baueIndex(Array.from({ length: 9 }, (_, n) => huelle(`b${n}`, "schleimbeutel", "Knie", `Bursa ${"abcdefghi"[n]}`)));
+  assert.equal(suche(viele, "Schleimbeutel").length, 9);
+  assert.equal(suche(viele, "Schleimbeutel Knie").length, 9);
+  assert.equal(suche(viele, "Schleimb").length, 6);
+  assert.equal(suche(viele, "Schleimbeutel", 3).length, 9);
+});
+
+test("Eingedeutschte Schreibweise: k und z wie c", () => {
+  const index = baueIndex([punkt("acromion", "Acromion"), punkt("coracoideus", "Proc. coracoideus"), punkt("x", "Biceps")]);
+  assert.equal(erster("Akromion", index), "acromion");
+  assert.equal(erster("korakoid", index), "coracoideus");
+  assert.equal(erster("Bizeps", index), "x");
+});
+
+test("Buchstabengleich geht vor k/c-Tausch, Namen gehen vor Stichworten", () => {
+  const index = baueIndex([
+    knochen("caput", "Caput"), knochen("kapsel", "Xyz", "Kapsel"),
+    knochen("sacrum", "Os sacrum", "Kreuzbein"), { ...knochen("plexus", "Plexus sacralis"), typ: "nerv", stichworte: ["Kreuzbeinnervengeflecht"] },
+  ]);
+  assert.deepEqual(ids(index, "kap"), ["kapsel", "caput"]);
+  assert.deepEqual(ids(index, "kreuz"), ["sacrum", "plexus"]);
+  assert.equal(erster("Kreuzbeinnervengeflecht", index), "plexus");
+});
+
+test("„Kapsel“ zeigt alle Gelenkkapseln beider Seiten, die großen Gelenke zuerst", () => {
+  for (const q of ["Kapsel", "Kapseln", "Gelenkkapsel"]) {
+    const treffer = ids(ECHT, q);
+    assert.equal(treffer.length, 26, q);
+    assert.ok(treffer.every((id) => id.startsWith("capsula")), q);
+  }
+  assert.deepEqual(ids(ECHT, "Kapsel").slice(0, 8), ["capsula-coxae-r", "capsula-coxae-l", "capsula-genus-r", "capsula-genus-l", "capsula-cubiti-r", "capsula-cubiti-l", "capsula-humeri-r", "capsula-humeri-l"]);
+});
+
+test("Tippfehler: ein ganzer Name geht vor einem Wort in einem längeren Namen", () => {
+  const index = baueIndex([
+    { id: "band", typ: "band", latein: "Retinaculum", suchbegriffe: ["Halteband der Kniescheibe"] }, knochen("patella-r", "Patella", "Kniescheibe"),
+  ]);
+  assert.equal(erster("Kniescheibr", index), "patella-r");
+});
+
+test("Messliste: jede übliche Eingabe findet die richtigen Strukturen", () => {
+  const bekannt = new Set(ECHT.eintraege.map((e) => e.id));
+  assert.deepEqual(MESSLISTE.flatMap(([, soll]) => soll).filter((id) => !bekannt.has(id)), [], "unbekannte IDs in der Messliste");
+  assert.ok(MESSLISTE.length >= 200);
+  assert.deepEqual(fehlschlaege((eingabe) => suche(ECHT, eingabe)), []);
 });
