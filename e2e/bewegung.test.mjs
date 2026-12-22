@@ -40,7 +40,7 @@ for (const [name, b, h] of GERAETE) {
   test(`${name}: Hüftgelenk-Karte → Bewegungen → Flexion mit Winkelmesser, Normwert, Spanne und Rollen`, { timeout: 120_000 }, async (t) => {
     const { seite, konsolenfehler } = await oeffne(t, b, h);
     await seite.evaluate(() => window.__atlas.waehle("os-coxae-r"));
-    await seite.locator("#karte .fokus-knopf", { hasText: "Bewegungen" }).click();
+    await seite.locator("#karte .fokus-knopf", { hasText: "Bewegung" }).click();
     await karte(seite).waitFor();
     const zeilen = karte(seite).locator(".bw-liste button");
     assert.ok((await zeilen.count()) >= 6, "mindestens die sechs Hüftbewegungen");

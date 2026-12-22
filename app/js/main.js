@@ -470,19 +470,24 @@ function bewegungsKnoepfe(struktur) {
     treffer = bewegung.bewegungenDesMuskels(struktur.id);
     unter = struktur.latein;
   }
-  return treffer.length ? [{ text: "Bewegungen", beiKlick: () => bewegung.zeigeListe(treffer, "Bewegungen", unter) }] : [];
+  return treffer.length ? [{ art: "bewegung", text: "Bewegung", beiKlick: () => bewegung.zeigeListe(treffer, "Bewegungen", unter) }] : [];
 }
 
-/** Knöpfe „Darüber abfragen“ (Lernmodus Fokus): ein Knochen fragt über sich und je Gelenk, ein Gelenkknorpel über sein Gelenk.
+/** Knöpfe „Abfragen“ (Lernmodus Fokus) und „Prüfung“: ein Knochen fragt über sich oder eines seiner Gelenke, ein Gelenkknorpel über sein Gelenk.
  *  Im Quiz gibt es keine Infokarte, also auch keine Knöpfe. */
 function fokusKnoepfe(struktur) {
   const fokus = atlas.quiz?.fokusDaten;
   if (!struktur || !fokus || atlas.quiz.an()) return [];
-  const gelenk = (g) => ({ text: `${g.deutsch || g.latein} abfragen`, beiKlick: () => atlas.starteFokus(g.id) });
+  const ziele = (liste) => liste.map((g) => ({ text: g.deutsch || g.latein, beiKlick: () => atlas.starteFokus(g.id) }));
+  const abfragen = (wahl) => ({ art: "abfragen", text: "Abfragen", ...(wahl.length > 1 ? { auswahl: wahl } : { beiKlick: wahl[0].beiKlick }) });
   if (struktur.typ === "knochen" && fokus.pool(struktur.id)?.schluessel.length) {
-    return [{ text: "Darüber abfragen", beiKlick: () => atlas.starteFokus(struktur.id) }, { text: "Mündlich prüfen", beiKlick: () => atlas.pruefung?.oeffne({ fokus: struktur.id }) }, ...fokus.gelenkeDes(struktur.id).map(gelenk)];
+    const wahl = [{ text: struktur.latein, beiKlick: () => atlas.starteFokus(struktur.id) }, ...ziele(fokus.gelenkeDes(struktur.id))];
+    return [abfragen(wahl), { art: "pruefung", text: "Prüfung", beiKlick: () => atlas.pruefung?.oeffne({ fokus: struktur.id }) }];
   }
-  if (struktur.typ === "knorpel") return fokus.gelenkeDesKnorpels(struktur).map(gelenk);
+  if (struktur.typ === "knorpel") {
+    const wahl = ziele(fokus.gelenkeDesKnorpels(struktur));
+    return wahl.length ? [abfragen(wahl)] : [];
+  }
   return [];
 }
 

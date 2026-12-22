@@ -3,6 +3,13 @@ import { fettTeile } from "./text.js";
 import { MAX_TEXT as MELDE_MAX } from "./meldungen.js";
 
 const KERN_MAX = 3;
+/** Linien-Symbole der Kartenknöpfe (16er-Raster): Fragezeichen, Mikrofon, Rahmen, Drehpfeil um ein Gelenk. */
+const SYMBOLE = {
+  abfragen: "M8 14.2a6.2 6.2 0 1 0 0-12.4 6.2 6.2 0 0 0 0 12.4zM6.2 6.3a1.9 1.9 0 1 1 2.6 1.7c-.6.3-.8.6-.8 1.2M8 11.4v.1",
+  pruefung: "M8 1.8a2 2 0 0 1 2 2v3.4a2 2 0 0 1-4 0V3.8a2 2 0 0 1 2-2zM3.6 7.2a4.4 4.4 0 0 0 8.8 0M8 11.6v2.6M5.8 14.2h4.4",
+  isolieren: "M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M6 6h4v4H6z",
+  bewegung: "M2.2 11a6 6 0 0 1 11.2-2.6M13.8 4.6v3.9H9.9M8 11.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z",
+};
 const KNOCHEN_ZEILE = /^\*\*Knochen:\*\*/;
 const FUNKTION_ZEILE = /^\*\*Funktion:\*\*/;
 const NICHT_IM_SKRIPT = "nicht im Skript";
@@ -61,7 +68,8 @@ export function karteModell(struktur, nachId) {
 
 /** Zeichnet die Karte in `element` (modell null → verbergen). beiAuswahl(id) für Listeneinträge, beiSchliessen().
  *  Mit `merken` ({ an, beiUmschalten() → neuer Stand }) steht neben „Schließen“ der Stern „Merken“.
- *  Mit `fokus` ([{ text, beiKlick }]) stehen unter dem Kern die Knöpfe „Darüber abfragen“ (Lernmodus Fokus).
+ *  Mit `fokus` ([{ art, text, beiKlick }], art aus SYMBOLE) stehen im Kopf in einer Reihe „Abfragen“, „Prüfung“, „Isolieren“, „Bewegung“.
+ *  Hat ein Eintrag `auswahl` ([{ text, beiKlick }]), klappt der Knopf darunter die Wahl auf (ganzer Knochen oder ein Gelenk).
  *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
 export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, meldungen, fokus = [] }) {
   const dokument = element.ownerDocument;
@@ -129,19 +137,44 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   kopf.append(schliessen);
   if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
   if (beiIsolieren || fokus.length) {
-    // Aktionen gleichrangig nebeneinander: Isolieren und (bei Knochen, Gelenken, Knorpel) „Darüber abfragen“.
+    // Eine Reihe, feste Folge: die Anatomie darunter bleibt ohne Scrollen sichtbar.
     const aktionen = neu("div", "karte-aktionen");
+    const wahlen = [];
+    const fokusKnopf = ({ art, text, beiKlick, auswahl }) => {
+      const knopf = aktionsKnopf(neu, `fokus-knopf art-${art}`, SYMBOLE[art], text);
+      if (!auswahl) {
+        knopf.addEventListener("click", () => beiKlick());
+        return knopf;
+      }
+      const wahl = neu("div", "karte-auswahl");
+      wahl.id = `karte-auswahl-${art}`;
+      wahl.hidden = true;
+      wahl.setAttribute("role", "group");
+      wahl.setAttribute("aria-label", text);
+      for (const ziel of auswahl) {
+        const teil = neu("button", "auswahl-knopf", ziel.text);
+        teil.type = "button";
+        teil.addEventListener("click", () => ziel.beiKlick());
+        wahl.append(teil);
+      }
+      knopf.setAttribute("aria-expanded", "false");
+      knopf.setAttribute("aria-controls", wahl.id);
+      knopf.addEventListener("click", () => {
+        wahl.hidden = !wahl.hidden;
+        knopf.setAttribute("aria-expanded", String(!wahl.hidden));
+      });
+      wahlen.push(wahl);
+      return knopf;
+    };
+    const bewegung = fokus.filter((f) => f.art === "bewegung");
+    aktionen.append(...fokus.filter((f) => f.art !== "bewegung").map(fokusKnopf));
     if (beiIsolieren) {
-      const isolieren = aktionsKnopf(neu, "isolieren-knopf", "M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M6 6h4v4H6z", isoliert ? "Alles zeigen" : "Isolieren");
+      const isolieren = aktionsKnopf(neu, "isolieren-knopf", SYMBOLE.isolieren, isoliert ? "Alles zeigen" : "Isolieren");
       isolieren.addEventListener("click", () => beiIsolieren());
       aktionen.append(isolieren);
     }
-    for (const { text, beiKlick } of fokus) {
-      const knopf = aktionsKnopf(neu, "fokus-knopf", "M8 14.2a6.2 6.2 0 1 0 0-12.4 6.2 6.2 0 0 0 0 12.4zM6.2 6.3a1.9 1.9 0 1 1 2.6 1.7c-.6.3-.8.6-.8 1.2M8 11.4v.1", text);
-      knopf.addEventListener("click", () => beiKlick());
-      aktionen.append(knopf);
-    }
-    kopf.append(aktionen);
+    aktionen.append(...bewegung.map(fokusKnopf));
+    kopf.append(aktionen, ...wahlen);
   }
   element.append(kopf);
 
