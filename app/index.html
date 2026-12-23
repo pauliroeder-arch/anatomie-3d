@@ -679,6 +679,11 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
   .antwort-frage .quiz-schritte { gap: 3px; }
   .antwort-frage .quiz-schritt { min-width: 0; padding: 0 1px; font-size: 11px; letter-spacing: -.01em; }
 }
+/* iPhone SE quer: eine zweite Reihe schöbe „Weiter“ aus der Karte */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
+  .antwort-frage .quiz-schritte { gap: 2px; }
+  .antwort-frage .quiz-schritt { padding: 0; font-size: 10px; }
+}
 .art-knopf[aria-checked="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
 body.tastatur :is(.art-oeffner, .art-wahl) { display: none; }
 body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-right: 0; min-height: 0; }
