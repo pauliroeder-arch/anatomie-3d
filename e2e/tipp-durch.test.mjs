@@ -1,5 +1,6 @@
 // Ein Finger-Tipp ins Modell gehört nur dem Modell: Was er unter dem Finger öffnet (Griff, Schließen, Knöpfe der Karte),
-// bekommt nicht auch noch das nachgereichte click-Ereignis desselben Tipps ab. Ein echter zweiter Tipp zählt sofort.
+// bekommt nicht auch noch das nachgereichte click-Ereignis desselben Tipps ab. Ein späterer zweiter Tipp
+// zählt; ein schneller (unter 300 ms) ist ein Doppeltipp und nimmt die Struktur weg, auch wenn er auf der Karte aufsetzt.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -19,51 +20,43 @@ after(async () => {
 
 const FINGER = { isMobile: true, hasTouch: true, reducedMotion: "reduce" };
 
-/** Ganz nah an das untere Ende des Oberschenkelknochens; `rechts` schiebt ihn im Bild nach rechts (Meter). */
-const fliege = (seite, rechts) =>
-  seite.evaluate((rechts) => {
+const ID = "femur-r";
+
+/** Fährt so nah an den Oberschenkelknochen, dass er unter der Fensterposition `ort` liegt (Blick von vorn). */
+const legeUnter = (seite, ort) =>
+  seite.evaluate(({ ort, ID }) => {
     const v = window.__atlas.viewer;
-    const femur = v.objekte.get("femur-r");
+    const femur = v.objekte.get(ID);
     femur.geometry.computeBoundingBox();
     const box = femur.geometry.boundingBox.clone().applyMatrix4(femur.matrixWorld);
-    v.fliegeZuAus({ mitte: [(box.min.x + box.max.x) / 2 - rechts, box.min.y + 0.03, (box.min.z + box.max.z) / 2], radius: 0.02 }, [0, 0, 1]);
-  }, rechts);
+    const mitte = [(box.min.x + box.max.x) / 2, (box.min.y + box.max.y) / 2, (box.min.z + box.max.z) / 2];
+    for (let rechts = -0.12; rechts <= 0.12; rechts += 0.01) {
+      v.fliegeZuAus({ mitte: [mitte[0] + rechts, mitte[1], mitte[2]], radius: 0.05 }, [0, 0, 1]);
+      if (v.strahl(ort.x, ort.y)[0]?.id === ID) return true;
+    }
+    return false;
+  }, { ort, ID });
 
 async function oeffne(t, kontext) {
   const g = await oeffneApp(browser, server.url, { breite: 393, hoehe: 852, kontext });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await fliege(g.seite, 0);
-  await g.seite.waitForTimeout(500);
   return g;
 }
 
-/** Stelle, an der nach einem Tipp genau dort `wahl` (in der Karte) liegt: öffnet die Karte einmal zum Messen und schließt sie. */
+/** Stelle, an der bei offener Karte `wahl` liegt; die Karte ist danach wieder zu und unter der Stelle liegt der Knochen. */
 async function stelleUnter(seite, wahl) {
-  let ort = { x: 196, y: 480 };
-  let id = null;
-  const unter = () => seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id ?? null, ort);
-  let rechts = 0;
-  for (let i = 0; i < 5; i += 1) {
-    let neu = await unter();
-    while (!neu && rechts < 0.1) { // nichts unter der Stelle: den Knochen dorthin schieben
-      await fliege(seite, (rechts += 0.01));
-      await seite.waitForTimeout(300);
-      neu = await unter();
-    }
-    assert.ok(neu, `Struktur unter ${JSON.stringify(ort)}, zuletzt ${id}`);
-    if (neu === id) return { ...ort, id };
-    id = neu;
-    await seite.evaluate((i) => window.__atlas.waehle(i, { fliegen: false }), id);
-    await seite.locator("#karte").waitFor({ state: "visible" });
-    await seite.waitForTimeout(500);
-    const b = await seite.locator(`#karte ${wahl}`).first().boundingBox();
-    ort = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
-    await seite.evaluate(() => window.__atlas.waehle(null));
-    await seite.locator("#karte").waitFor({ state: "hidden" });
-    await seite.waitForTimeout(500);
-  }
-  assert.fail(`keine feste Stelle unter ${wahl}`);
+  await seite.evaluate((id) => window.__atlas.waehle(id, { fliegen: false }), ID);
+  await seite.locator("#karte").waitFor({ state: "visible" });
+  await seite.waitForTimeout(500);
+  const b = await seite.locator(`#karte ${wahl}`).first().boundingBox();
+  const ort = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  await seite.locator("#karte").waitFor({ state: "hidden" });
+  await seite.waitForTimeout(500);
+  assert.equal(await legeUnter(seite, ort), true, `der Knochen liegt unter ${wahl}`);
+  await seite.waitForTimeout(300);
+  return ort;
 }
 
 /** Zeichnet auf, welches Element welches Ereignis bekommt. */
@@ -90,11 +83,7 @@ for (const wahl of [".griff", ".schliessen"]) {
     const karte = seite.locator("#karte");
     assert.equal(await karte.isVisible(), true, "Karte bleibt offen");
     assert.equal(await karte.evaluate((k) => k.classList.contains("voll")), false, "Karte bleibt halb");
-    // Neu öffnen und sofort (ohne Pause) ein echter zweiter Tipp auf das Element
-    await seite.evaluate(() => window.__atlas.waehle(null));
-    await karte.waitFor({ state: "hidden" });
-    await seite.waitForTimeout(500);
-    await seite.touchscreen.tap(ort.x, ort.y);
+    // Ein echter zweiter Tipp (kein Doppeltipp mehr: über 300 ms später) bedient das Element
     await seite.touchscreen.tap(ort.x, ort.y);
     if (wahl === ".griff") await seite.waitForFunction(() => document.getElementById("karte").classList.contains("voll"), null, { timeout: 5000 });
     else await karte.waitFor({ state: "hidden", timeout: 5000 });
@@ -127,4 +116,60 @@ test("Handy: Ein Tipp ins Modell nimmt einem Textfeld weiter den Fokus (Bildschi
   await seite.touchscreen.tap(196, 300);
   await seite.waitForTimeout(400);
   assert.notEqual(await seite.evaluate(() => document.activeElement.id), "probe-feld");
+});
+
+/** Zwei Finger-Tipps mit `abstand` ms dazwischen. Direkt über CDP, ohne auf Bilder zu warten: So liegen die Zeitstempel richtig. */
+async function zweiTipps(seite, ort, abstand) {
+  const cdp = await seite.context().newCDPSession(seite);
+  const zeit = Date.now() / 1000;
+  const punkt = [{ x: Math.round(ort.x), y: Math.round(ort.y) }];
+  const sende = (type, touchPoints, ms) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints, timestamp: zeit + ms / 1000 });
+  await Promise.all([sende("touchStart", punkt, 0), sende("touchEnd", [], 40), sende("touchStart", punkt, 40 + abstand), sende("touchEnd", [], 80 + abstand)]);
+}
+
+for (const [name, breite, hoehe, wahl] of [["hoch", 393, 852, ".griff"], ["hoch", 393, 852, ".schliessen"], ["hoch", 393, 660, ".isolieren-knopf"], ["quer", 844, 390, ".isolieren-knopf"]]) {
+  for (const abstand of [150, 250]) {
+    test(`Handy ${name}: Doppeltipp (${abstand} ms) nimmt weg, auch wenn dort jetzt ${wahl} liegt`, { timeout: 120_000 }, async (t) => {
+      const g = await oeffneApp(browser, server.url, { breite, hoehe, kontext: FINGER });
+      t.after(() => g.kontext.close());
+      const { seite, konsolenfehler } = g;
+      await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+      const ort = await stelleUnter(seite, wahl);
+      await zeichneAuf(seite);
+      await zweiTipps(seite, ort, abstand);
+      await seite.waitForFunction((id) => window.__atlas.weggenommen().includes(id), ID, { timeout: 5000 });
+      await seite.waitForTimeout(400);
+      t.diagnostic((await folge(seite)).join(" → "));
+      assert.deepEqual(await seite.evaluate(() => window.__atlas.weggenommen()), [ID]);
+      assert.equal(await seite.locator("#karte").isHidden(), true, "Karte zu");
+      assert.equal(await seite.evaluate(() => window.__atlas.isoliert()), null, "der Knopf unter dem Finger hat nichts ausgelöst");
+      await seite.locator("#weg-zurueck").tap();
+      await seite.waitForFunction(() => window.__atlas.weggenommen().length === 0);
+      assert.deepEqual(konsolenfehler, []);
+    });
+  }
+}
+
+test("Handy: Mit zwei Fingern zoomen und mit einem drehen geht weiter, beides wählt nichts", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, FINGER);
+  const cdp = await seite.context().newCDPSession(seite);
+  const sende = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const stand = () => seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const p = v.kamera.position.clone().sub(v.steuerung.target);
+    return { abstand: p.length(), winkel: Math.atan2(p.x, p.z) };
+  });
+  const a = await stand();
+  await sende("touchStart", [{ x: 150, y: 300, id: 1 }, { x: 240, y: 300, id: 2 }]);
+  for (let i = 1; i <= 6; i++) await sende("touchMove", [{ x: 150 - i * 10, y: 300, id: 1 }, { x: 240 + i * 10, y: 300, id: 2 }]);
+  await sende("touchEnd", []);
+  await seite.waitForTimeout(400);
+  const b = await stand();
+  assert.ok(b.abstand < a.abstand * 0.9, `näher: ${a.abstand} → ${b.abstand}`);
+  await sende("touchStart", [{ x: 150, y: 300, id: 1 }]);
+  for (let i = 1; i <= 6; i++) await sende("touchMove", [{ x: 150 + i * 15, y: 300, id: 1 }]);
+  await sende("touchEnd", []);
+  await seite.waitForTimeout(400);
+  assert.ok(Math.abs((await stand()).winkel - b.winkel) > 0.1, "gedreht");
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null);
 });
