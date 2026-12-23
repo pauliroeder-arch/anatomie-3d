@@ -985,7 +985,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:has(#tour:not([hidden])) .zurueck { bottom: calc(var(--sq-rand) + var(--tour-h) + 8px); }
   body:has(#tour:not([hidden])) .gesten { visibility: hidden; }
   .suche { position: static; }
-  .vorschlaege { left: 0; right: 0; width: auto; top: calc(var(--kopf-h) + 4px); max-height: calc(100svh - var(--sicher-oben) - 70px); }
+  .vorschlaege { left: auto; right: 0; width: max(100%, 26rem); top: calc(var(--kopf-h) + 4px); max-height: calc(100svh - var(--sicher-oben) - 70px); }
 }
 
 /* ===== P2 Heute (Lernzentrale): Chip unter der Suche, Glasblatt, Ringe ===== */
