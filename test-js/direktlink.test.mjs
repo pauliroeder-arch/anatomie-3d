@@ -50,6 +50,7 @@ function mitVerlauf(adresse, state = null) {
     f.history.state = null;
     hoerer.hashchange();
   };
+  f.sende = (art) => hoerer[art]?.();
   return f;
 }
 
@@ -83,6 +84,25 @@ test("Link-Eingang: neuer Link im offenen Fenster öffnet; fremde Hashes bleiben
   f.wechsle("#anderes");
   assert.deepEqual(offen, ["tibia-r"]);
   assert.equal(f.location.hash, "#anderes");
+});
+
+test("Link-Eingang: Ein verworfener oder erledigter Link kommt beim Neuladen nicht wieder, auch wenn etwas darüber lag", () => {
+  for (const ende of ["verwirf", "oeffne"]) {
+    const f = mitVerlauf("https://x.example/#s=femur-r");
+    const e = erstelleLinkEingang({ fenster: f });
+    const unten = f.history.state;
+    f.history.state = { lernatlasTiefe: 1 }; // während des Ladens ging eine Karte oder „Heute“ auf
+    e[ende](() => {});
+    assert.deepEqual(f.history.state, { lernatlasTiefe: 1 });
+    f.history.state = unten; // Zurück
+    f.sende("popstate");
+    assert.equal(erstelleLinkEingang({ fenster: f }).wartet(), false, ende);
+  }
+  // Ein noch wartender Link bleibt gemerkt.
+  const f = mitVerlauf("https://x.example/#s=femur-r");
+  erstelleLinkEingang({ fenster: f });
+  f.sende("popstate");
+  assert.equal(erstelleLinkEingang({ fenster: f }).wartet(), true);
 });
 
 test("Link-Eingang: ohne nutzbaren Verlauf geht es trotzdem", () => {
