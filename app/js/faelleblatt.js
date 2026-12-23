@@ -479,6 +479,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     lauf = null;
     atlas.rueckweg?.loese("faelle");
     blatt.classList.remove("da", "weg", "sucht");
+    blatt.inert = true; // die Kamera rechnet gleich ohne das Blatt
     clearTimeout(schliessTimer);
     schliessTimer = setTimeout(() => {
       blatt.hidden = true;

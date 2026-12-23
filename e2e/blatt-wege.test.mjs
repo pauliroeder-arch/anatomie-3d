@@ -187,3 +187,21 @@ test("Während der Prüfung gedreht: danach liegt das Gewählte im freien Teil, 
   assert.ok(bild[1] > 60 && bild[1] < oben - 20, `Patella bei y ${bild[1]}, Karte ab ${oben}`);
   assert.deepEqual(konsolenfehler, []);
 });
+
+test("Nach einem Fall am Handy sitzt das ganze Modell wieder wie vorher, nicht nach oben gerückt wegen des verschwundenen Blatts", { timeout: 90_000 }, async (t) => {
+  const { seite } = await mitKarte(t, "femur-r", ...HANDY);
+  await seite.evaluate(() => { window.__atlas.waehle(null); window.__atlas.viewer.setzeAnsichtZurueck(); });
+  const lage = () => seite.evaluate(() => {
+    const p = window.__atlas.bildschirmPosition("femur-r");
+    return [p.x, p.y];
+  });
+  const vorher = await lage();
+  await seite.evaluate(() => window.__atlas.faelle.oeffne({ direkt: true }));
+  await seite.locator("#faelle[data-phase=frage]").waitFor();
+  await seite.waitForTimeout(300);
+  await seite.evaluate(() => window.__atlas.faelle.schliesse());
+  await seite.locator("#faelle").waitFor({ state: "hidden" });
+  await seite.waitForTimeout(600);
+  const nachher = await lage();
+  assert.ok(Math.hypot(nachher[0] - vorher[0], nachher[1] - vorher[1]) < 5, `vorher ${vorher}, nachher ${nachher}`);
+});
