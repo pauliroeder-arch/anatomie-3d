@@ -45,6 +45,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
   function oeffne(name, von = null, { folge = false } = {}) {
     if (!(name in namen)) return;
     an.karteZu?.(); // nie zwei Blätter übereinander
+    an.heuteZu?.();
     folgt = folge;
     durchsichtKnopf.setAttribute("aria-expanded", String(folge));
     offen = name;

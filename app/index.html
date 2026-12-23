@@ -404,7 +404,8 @@ body:has(:is(#karte, #heute, #pruefung, #faelle, #tour, #ebenen-blatt, #quizleis
   justify-self: end; width: min(20rem, 100%); margin-bottom: 20px; padding: 12px 16px 6px; border-radius: var(--rund);
   order: -1; animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus); transform-origin: bottom right;
 }
-.ebenen-blatt { width: min(22rem, 100%); padding-bottom: 12px; }
+/* Hoch: höchstens bis unter die Knöpfe oben, der Rest rollt */
+.ebenen-blatt { width: min(22rem, 100%); padding-bottom: 12px; max-height: calc(100svh - var(--sicher-oben) - var(--kopf-h) - var(--sicher-unten) - var(--dock-h) - 40px); overflow-y: auto; overscroll-behavior: contain; }
 /* Das Blatt liegt über dem Knopf „Ansicht zurücksetzen“ (Handy hoch): solange es offen ist, tritt der Knopf zurück */
 body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .ebenen-blatt .regler-titel { margin-bottom: 2px; }
@@ -505,6 +506,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .auswahl-knopf { min-height: 44px; margin: 0; padding: 0 12px; border-radius: 99px; color: var(--eis); }
 .aktion-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
 .aktion-knopf svg { flex: none; }
+#fokus-suche { display: block; box-sizing: border-box; width: 100%; height: 48px; margin: 10px 0 0; padding: 0 16px; border-radius: 999px; -webkit-appearance: none; appearance: none; }
 .fokus-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: min(50svh, 26rem); overflow-y: auto; }
 .fokus-eintrag { width: 100%; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; text-align: left; align-items: center; padding: 8px 14px; }
 .fokus-eintrag strong { font: italic 600 15px/1.2 var(--schrift); color: var(--eis); }
@@ -651,8 +653,8 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .antwort-frage .quiz-schritt[data-richtig="true"]:not([aria-current="step"])::before { content: "✓ "; color: var(--richtig); }
 .antwort-frage .quiz-schritt[data-richtig="false"]:not([aria-current="step"])::before { content: "✗ "; color: var(--falsch); }
 .antwort-frage .quiz-knoepfe button { padding: 0 12px; font-size: 14px; }
-.antwort-frage .quiz-schritte { gap: 4px; }
-.antwort-frage .quiz-schritt { flex: 1 1 auto; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 3px; font-size: 12.5px; line-height: 1.1; white-space: nowrap; }
+.antwort-frage .quiz-schritte { gap: 4px; flex-wrap: wrap; } /* schmale Spalte (Handy quer): zweite Reihe statt Übereinander */
+.antwort-frage .quiz-schritt { flex: 1 0 auto; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 3px; font-size: 12.5px; line-height: 1.1; white-space: nowrap; }
 .antwort-zeigen-knoepfe button:first-child:not(.haupt) { color: var(--text); background: var(--glas-hell); border-color: var(--haar); }
 /* „Tippe auf die Muskeln“: Fertig, Liste und „Weiß ich nicht“ bleiben auch auf 375 px in einer Reihe */
 .antwort-zeigen-knoepfe:has(.haupt) { flex-wrap: nowrap; gap: 6px; }
@@ -672,6 +674,11 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .art-wahl { flex: 0 0 calc(100% + 82px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 8px; padding: 3px; border-radius: 14px; background: var(--glas-hell); border: 1px solid var(--haar); }
 .art-knopf { min-height: 44px; padding: 0 4px; font-size: 13.5px; color: var(--leise); background: transparent; border-color: transparent; border-radius: 11px; white-space: nowrap; }
 .antwort-frage .quiz-schritt::after { inset: -5px -2px; }
+/* Schmale Spalte: enger gesetzt, damit alle fünf Schritte in einer Reihe bleiben und die Knöpfe darunter zu sehen sind */
+@media (max-width: 374.98px), (orientation: landscape) and (max-height: 500px) {
+  .antwort-frage .quiz-schritte { gap: 3px; }
+  .antwort-frage .quiz-schritt { min-width: 0; padding: 0 1px; font-size: 11px; letter-spacing: -.01em; }
+}
 .art-knopf[aria-checked="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
 body.tastatur :is(.art-oeffner, .art-wahl) { display: none; }
 body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-right: 0; min-height: 0; }

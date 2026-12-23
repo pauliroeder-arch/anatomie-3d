@@ -66,8 +66,9 @@ export function wegpunktSymbol(dokument) {
   return symbol;
 }
 
-/** Tour-Steuerung. `dokument` hat die Leiste (#tour …); `atlas` bringt waehle, zeigeEbene, ebenenAn und quiz. */
-export function erstelleTouren({ atlas, dokument, touren = [] }) {
+/** Tour-Steuerung. `dokument` hat die Leiste (#tour …); `atlas` bringt waehle, zeigeEbene, ebenenAn und quiz;
+ *  `waehle` ersetzt atlas.waehle (die App hebt dabei eine Region auf, die den Schritt verdecken würde). */
+export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wahl) => atlas.waehle(id, wahl) }) {
   const element = (id) => dokument.getElementById(id);
   const leiste = element("tour");
   const knopfZurueck = element("tour-zurueck");
@@ -122,7 +123,7 @@ export function erstelleTouren({ atlas, dokument, touren = [] }) {
     }
     // Der Satz steht schon auf der Karte, wenn er in ihren Kernzeilen vorkommt: dann nicht noch einmal als Hinweis.
     const karte = (atlas.struktur(id)?.kern ?? []).join("\n").replaceAll("**", "");
-    atlas.waehle(id, { zusatz: text && !karte.includes(text) ? text : "" });
+    waehle(id, { zusatz: text && !karte.includes(text) ? text : "" });
     // „Karte halb offen“: eine voll aufgezogene Karte (Handy) fährt auf die halbe Stufe zurück.
     element("karte")?.classList.remove("voll");
   }
