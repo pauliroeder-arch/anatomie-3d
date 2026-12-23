@@ -15,7 +15,7 @@ from collections.abc import Callable
 
 import numpy as np
 
-from pipeline.gefaesslage import Linie, _rechts, _weiter, neuer_weg, verschiebe
+from pipeline.gefaesslage import SCHRITT, Linie, _rechts, _weiter, glatt, neuer_weg, verschiebe
 
 RADIUS = 1.0  # wie der Fasciculus posterior in Z-Anatomy
 
@@ -25,7 +25,7 @@ RADIUS = 1.0  # wie der Fasciculus posterior in Z-Anatomy
 # Arterie. Ihr oberes Stück ist jetzt der Fasciculus lateralis: bis Höhe 1390 (hinter dem M. pectoralis minor) unverändert,
 # dann bis zum Ende bei 1377 bis 4 mm nach lateral und 7 mm nach vorn neben die Arterie statt schräg hinter sie.
 # Spalten: Höhe, nach lateral, nach vorn.
-FASCICULUS_LATERALIS = [(1400, 0, 0), (1390, 0.3, 0.3), (1386, 1.2, 2.2), (1382, 2.6, 4.8), (1377, 4, 7)]
+FASCICULUS_LATERALIS = [(1400, 0, 0), (1390, 0.3, 0.3), (1386, 1.2, 2.2), (1382, 2.6, 4.8), (1377, 4, 7), (1370, 4, 7)]
 LATERALIS_ENDE = 1377
 
 # Fasciculus medialis. Quelle: „verläuft medial der Arteria axillaris“, aus ihm „entspringt der Nervus ulnaris, sowie
@@ -38,8 +38,8 @@ MEDIALIS_ENDE = 1362
 # Gemessen: Er beginnt in Z-Anatomy am Ende der Divisiones anteriores, 24 mm vom Ende des Fasciculus posterior entfernt.
 # Neu: von diesem Ende (-122, 1379, -26), wo auch der N. radialis beginnt, 24 mm fast gerade auf die Kurve der Quelle, die
 # er bei Höhe 1360 erreicht; ab da unverändert zum Collum chirurgicum.
-AXILLARIS = [(-127.6, 1374.6, -24.9), (-134, 1369.6, -24.2), (-139.6, 1365.1, -24)]
-AXILLARIS_AB = 1360.6
+AXILLARIS = [(-127.6, 1375, -23.8), (-133.6, 1370.4, -22.8), (-139.2, 1366, -22.7)]
+AXILLARIS_AB = 1362
 
 # Divisio posterior des Truncus inferior. Gemessen: Sie endet in Z-Anatomy bei (-110, 1400, -14) am Fasciculus lateralis.
 # Quelle siehe oben: alle drei Divisiones posteriores bilden den Fasciculus posterior. Neu: dieselbe Kurve, vom Truncus an
@@ -52,12 +52,11 @@ AXILLARIS_AB = 1360.6
 # Den M. coracobrachialis durchbohrt in Z-Anatomy der „N. medianus“ (Höhe 1366 bis 1345). Dieses Stück gehört jetzt zum
 # N. musculocutaneus; davor schließt es 13 mm an den Fasciculus lateralis an, danach läuft er hinter dem M. biceps, vor
 # M. latissimus dorsi, Humerus und M. brachialis, und ist ab 1238 wieder auf seiner Kurve in Z-Anatomy.
-MUSCULOCUTANEUS_OBEN = [(-137.6, 1372.2, -12)]
 MUSCULOCUTANEUS_MEDIANUS = (1367.5, 1359)  # Höhen, zwischen denen die Medianuskurve der Quelle unverändert gilt
 MUSCULOCUTANEUS_UNTEN = [
     (-155.5, 1352, -11.8), (-161, 1344, -14.7), (-166, 1337, -17.3), (-170, 1328, -18.9), (-172.3, 1319, -18.8),
-    (-175.5, 1311, -19.6), (-180, 1303, -21.5), (-183, 1291, -23.2), (-185.8, 1280, -24), (-188.7, 1270, -24.6),
-    (-192.6, 1261.5, -22), (-197.5, 1254, -19.2), (-202.3, 1246.5, -18.8),
+    (-173.7, 1310, -19), (-174.4, 1302, -19.2), (-176.2, 1295, -19.6), (-179.8, 1288, -21.3), (-183.8, 1280, -23.4),
+    (-188, 1271.5, -24.7), (-191.7, 1263.5, -23.6), (-195.6, 1256.5, -19.7), (-200.8, 1249, -19.7),
 ]
 MUSCULOCUTANEUS_AB = 1238
 
@@ -72,12 +71,13 @@ MUSCULOCUTANEUS_AB = 1238
 WURZEL_LATERAL = [(-136.4, 1371.5, -9.7), (-140, 1364.5, -8), (-143.7, 1356.5, -7.6), (-147, 1348.5, -7.6)]
 GABEL = (-149.3, 1341, -7.9)
 STAMM = [
-    (-151, 1334, -9), (-153, 1326, -10.6), (-154.8, 1318, -12), (-157.4, 1309, -13), (-160.8, 1301, -13.7),
-    (-164.6, 1293.5, -15.4), (-168.2, 1286, -18.2), (-170.8, 1279, -20.2), (-173.2, 1272, -22.7), (-174.6, 1265, -26),
-    (-175.6, 1257, -28.3), (-177.3, 1248, -29.2), (-179.4, 1238, -29.2), (-181.6, 1229, -28.4),
+    (-151, 1334, -8.8), (-152.7, 1326, -10.4), (-154.8, 1318, -12), (-157.4, 1309, -13), (-160.8, 1301, -13.7),
+    (-164.2, 1293.5, -15.2), (-167.2, 1287, -17.8), (-170.6, 1281, -19.2), (-173.2, 1276, -20.8), (-174.6, 1269, -23.7),
+    (-175.4, 1262, -26.6), (-176.3, 1254, -28.6), (-177.7, 1246, -29.2), (-179.4, 1237, -29), (-181, 1228, -28.5),
+    (-182.2, 1219, -27.7),
 ]
 WURZEL_MEDIAL = [(-133.7, 1358.8, -7.6), (-137.6, 1354, -6.4), (-142, 1349, -6.4), (-146, 1345, -7)]
-MEDIANUS_AB = 1219
+MEDIANUS_AB = 1211
 
 
 def _teile_bei(linie: Linie, hoehe: float) -> tuple[Linie, Linie]:
@@ -127,7 +127,7 @@ def fuehre_plexus(name: str, hole: Callable[[str], list[Linie]]) -> list[Linie]:
         oben, unten = MUSCULOCUTANEUS_MEDIANUS
         quelle = mm(teil("Median nerve", 1)[0])
         quelle = quelle[(quelle[:, 1] < oben) & (quelle[:, 1] > unten)]
-        weg = [start, *MUSCULOCUTANEUS_OBEN, *quelle, *MUSCULOCUTANEUS_UNTEN]
+        weg = [start, *quelle, *MUSCULOCUTANEUS_UNTEN]
         return [_weiter(weg, _teile_bei(eigene[0], MUSCULOCUTANEUS_AB)[1], RADIUS, seite)]
     medial = mm(_teile_bei(teil("Ulnar nerve", 1), MEDIALIS_ENDE)[0][0][-1])
     return [
@@ -138,4 +138,6 @@ def fuehre_plexus(name: str, hole: Callable[[str], list[Linie]]) -> list[Linie]:
 
 
 def _fasciculus_lateralis(axillaris: Linie, seite: str) -> Linie:
-    return _teile_bei(verschiebe(axillaris, FASCICULUS_LATERALIS, seite), LATERALIS_ENDE)[0]
+    punkte, radien = axillaris
+    dicht = glatt(np.c_[punkte, radien][[0, *range(3, len(punkte))]], SCHRITT)  # ohne den Haken gleich hinter dem Anfang
+    return _teile_bei(verschiebe((dicht[:, :3], dicht[:, 3]), FASCICULUS_LATERALIS, seite), LATERALIS_ENDE)[0]
