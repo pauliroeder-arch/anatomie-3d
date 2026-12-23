@@ -653,6 +653,9 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .antwort-frage .quiz-schritte { gap: 4px; }
 .antwort-frage .quiz-schritt { flex: 1 1 auto; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 3px; font-size: 12.5px; line-height: 1.1; white-space: nowrap; }
 .antwort-zeigen-knoepfe button:first-child:not(.haupt) { color: var(--text); background: var(--glas-hell); border-color: var(--haar); }
+/* „Tippe auf die Muskeln“: Fertig, Liste und „Weiß ich nicht“ bleiben auch auf 375 px in einer Reihe */
+.antwort-zeigen-knoepfe:has(.haupt) { flex-wrap: nowrap; gap: 6px; }
+.antwort-frage .antwort-zeigen-knoepfe:has(.haupt) button { flex: 0 1 auto; min-width: 44px; padding: 0 9px; font-size: 13px; line-height: 1.15; white-space: normal; }
 .antwort-liste { display: grid; gap: 6px; }
 .antwort-liste input { width: 100%; height: 44px; padding: 0 14px; border-radius: 14px; }
 .antwort-treffer { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -1033,9 +1036,14 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-ziele span { color: var(--leise); font-size: 13px; margin-right: 4px; white-space: nowrap; }
 .heute-ziele button { min-width: 44px; padding: 0 12px; font-size: 14px; color: var(--leise); background: transparent; }
 .heute-ziele button[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
-.heute-serie { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; border-radius: 16px; background: var(--glas-hell); font-size: 15px; }
-.heute-serie svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--nerv); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.heute-serie small { display: block; color: var(--leise); font-size: 12.5px; }
+.heute-serie { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; line-height: 20px; }
+.heute-serie > span { display: flex; flex-wrap: wrap; column-gap: 8px; height: 20px; overflow: hidden; } /* eine Zeile: der Zusatz bricht um und fällt weg, wenn er nicht passt */
+.heute-serie svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--nerv); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.heute-serie small { color: var(--leise); font-size: 12.5px; }
+.heute-arten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.heute-zeile.heute-art { min-height: 56px; padding: 8px 9px; }
+.heute-zeile.heute-art strong { font-size: 14.5px; }
+@media (max-width: 359.98px) { .heute-serie > span { height: auto; } }
 .heute-faellig { display: grid; gap: 8px; }
 .heute-faellig p { margin: 0; color: var(--leise); font-size: 14px; }
 .heute-haupt { width: 100%; min-height: 52px; font-size: 16px; color: var(--eis-tief); background: var(--eis); border-color: transparent; }
@@ -1108,6 +1116,11 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
   .heute-oben .ring { --ring: 64px; }
 }
 /* ===== Ende P2 Heute ===== */
+/* Quiz „Tippe auf …“: Knöpfe zum Heranfahren am rechten Rand des freien Teils (app/js/ueberblick.js setzt die Höhe) */
+.koerperwahl { position: absolute; z-index: 4; right: calc(var(--frei-rechts, 0px) + 10px); display: grid; gap: 2px; padding: 3px; border-radius: 18px; }
+.koerperwahl button { min-width: 58px; min-height: 44px; padding: 0 8px; font-size: 14px; color: var(--text); background: transparent; border-color: transparent; border-radius: 15px; }
+.koerperwahl button[aria-pressed="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
+body.tastatur .koerperwahl { display: none; }
 /* ---------- Bewegung ---------- */
 /* Räumliches kommt als Feder aus der Ausgangslage (zwei Stützpunkte, die Kurve macht das Nachschwingen); Deckkraft separat, ohne Feder. */
 @keyframes licht { from { opacity: 0; } }
@@ -1639,6 +1652,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
     <li><strong>Gemerkt</strong> und <strong>Hinweise</strong> (z. B. „Willkommen gesehen“): nur lokal in deinem Browser.</li>
     <li><strong>Meldungen</strong> und Rückmeldungen: anonym (Struktur, Text, Zeit, Version), ohne Name und Konto; für andere Nutzer der App lesbar, ohne Namen.</li>
   </ul>
+  <button type="button" id="sicherung-oeffnen" class="leise-knopf">Lernstand sichern oder laden</button>
   <h3>Rückmeldung zur App</h3>
   <div id="rueckmeldung" class="rueckmeldung" hidden>
     <div class="rueck-daumen" role="group" aria-label="Hat dir das geholfen?">
@@ -1670,6 +1684,8 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
     </button>
   </div>
   <h3>Lernstand</h3>
+  <div id="sicherung"></div>
+  <h3>Von vorn beginnen</h3>
   <p>Löscht, was als geschafft gilt, samt Wiederholungsplan. Das Modell und die Inhalte bleiben unverändert.</p>
   <button type="button" id="zuruecksetzen-start" class="gefahr-knopf">Fortschritt zurücksetzen …</button>
   <div id="zuruecksetzen-frage" class="gefahr-frage" role="group" aria-labelledby="zuruecksetzen-folge" hidden>

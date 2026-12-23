@@ -226,6 +226,39 @@ def test_ausgeliefertes_modell(knorpel):
         pytest.skip(f"{MODELL} fehlt: npm run modell-knorpel")
     namen = {k["name"] for k in _gltf_json(MODELL)["nodes"] if "name" in k}
     assert namen == set(knorpel)
-    # Budget 3 MiB statt 1,5 MiB (Plan): Die Kappen auf dem Femur übernehmen dessen Netz (Kanten 1,3 mm), eine
-    # gröbere Knorpelfläche spart dort nichts; die Einzeldatei bleibt mit gut 9 MiB weit unter 16 MiB.
-    assert MODELL.stat().st_size <= 3 * 1024 * 1024
+    assert MODELL.stat().st_size <= 0.7 * 1024 * 1024
+
+
+def _ausgeliefert(tmp_path):
+    """Das gepackte Modell in Metern: trimesh liest meshopt nicht, gltfpack entpackt es."""
+    import subprocess
+
+    import trimesh
+
+    offen = tmp_path / "offen.glb"
+    subprocess.run([WURZEL / "node_modules" / ".bin" / "gltfpack", "-i", MODELL, "-o", offen, "-kn", "-km", "-noq"], check=True)
+    szene, aus = trimesh.load(offen, process=False), {}
+    eltern = szene.graph.transforms.parents
+    for name in szene.graph.nodes_geometry:
+        lage, geometrie = szene.graph[name]
+        while not name.startswith("knorpel-"):
+            name = eltern[name]
+        g = szene.geometry[geometrie]
+        aus[name] = (trimesh.transform_points(g.vertices, lage), np.asarray(g.faces))
+    return aus
+
+
+def test_vereinfacht_ohne_zu_versinken(knorpel, tmp_path):
+    """Etwa halb so viele Dreiecke; die Fläche bleibt, wo sie war (sonst verschwände der dünne Knorpel im Knochen)."""
+    from pipeline.packe_knorpel import KLEIN
+
+    klein = _ausgeliefert(tmp_path)
+    assert set(klein) == set(knorpel)
+    assert 0.45 <= sum(len(d) for _, d in klein.values()) / sum(len(d) for _, d in knorpel.values()) <= 0.55
+    for kennung, (p, d) in knorpel.items():
+        q, e = klein[kennung]
+        if len(d) <= KLEIN:
+            assert len(e) == len(d), f"{kennung}: kleine Kappen bleiben unverändert"
+        assert np.abs(np.r_[q.min(0) - p.min(0), q.max(0) - p.max(0)]).max() <= 0.2 * MM, kennung
+        # Schon das Runden der Punkte (gut 0,04 mm) ändert bei den dünnsten, nicht vereinfachten Kappen gut 5 %.
+        assert abs(signiertes_volumen(q, e) / signiertes_volumen(p, d) - 1) <= 0.08, kennung

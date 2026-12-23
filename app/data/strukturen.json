@@ -32420,9 +32420,9 @@
    "region": "Fuß",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen",
-    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand",
-    "**Funktion:** Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe"
+    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)",
+    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe",
+    "**Funktion:** Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)"
    ],
    "mehr": [
     "**Im Skript:** Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)",
@@ -32464,9 +32464,9 @@
    "region": "Fuß",
    "seite": "links",
    "kern": [
-    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen",
-    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand",
-    "**Funktion:** Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe"
+    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)",
+    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe",
+    "**Funktion:** Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)"
    ],
    "mehr": [
     "**Im Skript:** Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)",
@@ -36875,9 +36875,17 @@
    ],
    "mehr": [
     "**Klinik:** Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom",
+    "**Ursprung von:** M. abductor hallucis",
     "**Gruppe:** Sprunggelenke"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "abductor-hallucis-r"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -36905,9 +36913,17 @@
    ],
    "mehr": [
     "**Klinik:** Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom",
+    "**Ursprung von:** M. abductor hallucis",
     "**Gruppe:** Sprunggelenke"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "abductor-hallucis-l"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -37169,7 +37185,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Ligg. intertransversaria",
-   "deutsch": "",
+   "deutsch": "Zwischenquerfortsatzbänder",
    "region": "Wirbelsäule",
    "seite": "rechts",
    "kern": [
@@ -37191,7 +37207,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Ligg. intertransversaria",
-   "deutsch": "",
+   "deutsch": "Zwischenquerfortsatzbänder",
    "region": "Wirbelsäule",
    "seite": "links",
    "kern": [
@@ -44168,7 +44184,7 @@
    "seite": "rechts",
    "kern": [
     "**Segmente:** Th12–L4",
-    "**Verlauf:** liegt im M. psoas major"
+    "**Verlauf:** liegt dorsal des M. psoas major (DC) bzw. zwischen dessen oberflächlichem und tiefem Teil (WP)"
    ],
    "mehr": [
     "Versorgt vor allem Hüftbeuger, Kniestrecker und Adduktoren."
@@ -44253,7 +44269,7 @@
    "seite": "links",
    "kern": [
     "**Segmente:** Th12–L4",
-    "**Verlauf:** liegt im M. psoas major"
+    "**Verlauf:** liegt dorsal des M. psoas major (DC) bzw. zwischen dessen oberflächlichem und tiefem Teil (WP)"
    ],
    "mehr": [
     "Versorgt vor allem Hüftbeuger, Kniestrecker und Adduktoren."
@@ -44338,7 +44354,7 @@
    "seite": "rechts",
    "kern": [
     "**Segmente:** L2–L4, manche Quellen L1–L4",
-    "**Verlauf:** durch die **Lacuna musculorum**",
+    "**Verlauf:** gibt vor dem Durchtritt Äste zu Iliopsoas und Pectineus ab (DC), dann durch die **Lacuna musculorum**",
     "**Haut:** Haut vorne am Oberschenkel"
    ],
    "mehr": [
@@ -44403,7 +44419,7 @@
    "seite": "links",
    "kern": [
     "**Segmente:** L2–L4, manche Quellen L1–L4",
-    "**Verlauf:** durch die **Lacuna musculorum**",
+    "**Verlauf:** gibt vor dem Durchtritt Äste zu Iliopsoas und Pectineus ab (DC), dann durch die **Lacuna musculorum**",
     "**Haut:** Haut vorne am Oberschenkel"
    ],
    "mehr": [
@@ -49075,7 +49091,7 @@
    "region": "Oberbauch",
    "system": "Oberbauch",
    "karte": [
-    "**Lage:** erster Dünndarmabschnitt, etwa 30 cm lang, C-förmig um den Pankreaskopf (DC/WP), in vier Teilen (Pars superior, descendens, horizontalis, ascendens) (DC).",
+    "**Lage:** erster Dünndarmabschnitt, etwa 30 cm lang (DC/WP; an anderer Stelle nennt DC rund 24 cm), C-förmig um den Pankreaskopf (DC/WP), in vier Teilen (Pars superior, descendens, horizontalis, ascendens) (DC).",
     "**Skeletotopie:** in Höhe der Konkavität des C liegt der 2. Lendenwirbelkörper (WP); sonst keine Angabe.",
     "**Nachbarn:** umschließt den Pankreaskopf; Pars superior über das Lig. hepatoduodenale mit der Leber verbunden (WP); Pars descendens: Einmündung von Ductus choledochus und Ductus pancreaticus an der Papilla duodeni major (DC); Pars horizontalis läuft vor V. cava inferior und Aorta nach links und unterkreuzt A. und V. mesenterica superior (DC).",
     "**Peritoneum:** größtenteils sekundär retroperitoneal; die Pars superior (ca. 5 cm) liegt intraperitoneal (DC/WP); ab der Flexura duodenojejunalis wieder intraperitoneal (DC).",
@@ -49083,7 +49099,7 @@
     "**Head-Zone:** WP: Th6–10, rechts; DC: keine Angabe."
    ],
    "kern": [
-    "**Lage:** erster Dünndarmabschnitt, etwa 30 cm lang, C-förmig um den Pankreaskopf (DC/WP), in vier Teilen (Pars superior, descendens, horizontalis, ascendens) (DC).",
+    "**Lage:** erster Dünndarmabschnitt, etwa 30 cm lang (DC/WP; an anderer Stelle nennt DC rund 24 cm), C-förmig um den Pankreaskopf (DC/WP), in vier Teilen (Pars superior, descendens, horizontalis, ascendens) (DC).",
     "**Skeletotopie:** in Höhe der Konkavität des C liegt der 2. Lendenwirbelkörper (WP); sonst keine Angabe.",
     "**Nachbarn:** umschließt den Pankreaskopf; Pars superior über das Lig. hepatoduodenale mit der Leber verbunden (WP); Pars descendens: Einmündung von Ductus choledochus und Ductus pancreaticus an der Papilla duodeni major (DC); Pars horizontalis läuft vor V. cava inferior und Aorta nach links und unterkreuzt A. und V. mesenterica superior (DC).",
     "**Peritoneum:** größtenteils sekundär retroperitoneal; die Pars superior (ca. 5 cm) liegt intraperitoneal (DC/WP); ab der Flexura duodenojejunalis wieder intraperitoneal (DC).",

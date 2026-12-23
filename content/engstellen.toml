@@ -190,7 +190,7 @@ ort = ["p:spina-iliaca-anterior-superior", "p:tuberculum-pubicum"]
 genau = false
 
 [[engstelle.satz]]
-text = "durch die **Lacuna musculorum** → Iliopsoas, Pectineus, Sartorius, Quadriceps femoris"
+text = "gibt vor dem Durchtritt Äste zu Iliopsoas und Pectineus ab (DC), dann durch die **Lacuna musculorum** → Sartorius, Quadriceps femoris"
 quelle = "Abschnitt 5, N. femoralis"
 
 [[engstelle.satz]]

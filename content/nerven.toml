@@ -21,7 +21,7 @@ latein = "Plexus lumbalis"
 plexus = "Plexus lumbalis"
 karte = [
   { titel = "Segmente", text = "Th12–L4" },
-  { titel = "Verlauf", text = "liegt im M. psoas major" },
+  { titel = "Verlauf", text = "liegt dorsal des M. psoas major (DC) bzw. zwischen dessen oberflächlichem und tiefem Teil (WP)" },
 ]
 mehr = [
   { titel = "", text = "Versorgt vor allem Hüftbeuger, Kniestrecker und Adduktoren." },
@@ -35,7 +35,7 @@ eltern = "plexus-lumbalis-r"
 zanatomy = ["Femoral nerve.r", "Anterior cutaneous branches of femoral nerve.r"]
 karte = [
   { titel = "Segmente", text = "L2–L4, manche Quellen L1–L4" },
-  { titel = "Verlauf", text = "durch die **Lacuna musculorum**" },
+  { titel = "Verlauf", text = "gibt vor dem Durchtritt Äste zu Iliopsoas und Pectineus ab (DC), dann durch die **Lacuna musculorum**" },
   { titel = "Haut", text = "Haut vorne am Oberschenkel" },
 ]
 
