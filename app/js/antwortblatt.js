@@ -470,6 +470,9 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
       }, "antwort-liste-zu");
       const kopfzeile = neu("div", "antwort-suchzeile");
       kopfzeile.append(feld, zu);
+      // Der Fokus bleibt beim Tippen auf einen Treffer im Suchfeld: sonst klappt die Tastatur schon beim Aufsetzen des
+      // Fingers zu, das Blatt verschiebt sich, und der Tipp geht daneben.
+      ul.addEventListener("mousedown", (e) => e.preventDefault());
       liste.replaceChildren(kopfzeile, ul);
       zeichne();
       raste();

@@ -332,8 +332,8 @@ body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"]
 @media (max-width: 360px), (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
   body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste { position: relative; }
   body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { position: absolute; left: 14px; bottom: 5px; width: 72px; height: 4px; }
-  .karte[data-quiz="frage"] .antwort-zeigen-knoepfe:not(:has(.haupt)) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .karte[data-quiz="frage"] .antwort-zeigen-knoepfe:not(:has(.haupt)) button { padding: 0 6px; font-size: 14px; white-space: normal; line-height: 1.15; }
+  .karte[data-quiz="frage"]:not([data-liste]) .antwort-zeigen-knoepfe:not(:has(.haupt)) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .karte[data-quiz="frage"]:not([data-liste]) .antwort-zeigen-knoepfe:not(:has(.haupt)) button { padding: 0 6px; font-size: 14px; white-space: normal; line-height: 1.15; }
 }
 
 /* Hinweis als schwebende Zeile unter der Suche */
