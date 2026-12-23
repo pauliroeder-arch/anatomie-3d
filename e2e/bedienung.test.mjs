@@ -105,3 +105,23 @@ for (const geraet of ["quer", "hoch", "ipadq"]) {
     assert.ok(frei, "Knopf teilweise verdeckt");
   });
 }
+
+for (const geraet of ["se", "hoch", "quer", "ipadq"]) {
+  test(`Engstellen (${geraet}): Namen ganz im freien Teil, nicht unter dem runden Knopf`, { timeout: 90_000 }, async (t) => {
+    const seite = await oeffne(t, geraet);
+    for (const nerv of ["n-ulnaris-r", "n-radialis-r"]) {
+      await seite.evaluate((id) => window.__atlas.waehle(id), nerv);
+      await seite.locator(".engstelle-name").nth(1).waitFor();
+      await seite.waitForTimeout(900);
+      const knopf = await kasten(seite.locator("#ansicht-zurueck"));
+      const karte = await kasten(seite.locator("#karte"));
+      for (const name of await seite.locator(".engstelle-name").all()) {
+        const k = await kasten(name);
+        const text = `${await name.innerText()} ${JSON.stringify({ k, knopf })}`;
+        assert.ok(k.l >= 0 && k.r <= GERAETE[geraet][0], `ragt aus dem Bild: ${text}`);
+        assert.ok(!schneidet(k, knopf), `unter dem Knopf: ${text}`);
+        assert.ok(!schneidet(k, karte), `unter der Karte: ${text}`);
+      }
+    }
+  });
+}
