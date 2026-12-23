@@ -19,18 +19,21 @@ after(async () => {
 
 const FINGER = { isMobile: true, hasTouch: true, reducedMotion: "reduce" };
 
-async function oeffne(t, kontext) {
-  const g = await oeffneApp(browser, server.url, { breite: 393, hoehe: 852, kontext });
-  t.after(() => g.kontext.close());
-  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  // Ganz nah an das untere Ende des Oberschenkelknochens: Er füllt das Bild bis an die Ränder.
-  await g.seite.evaluate(() => {
+/** Ganz nah an das untere Ende des Oberschenkelknochens; `rechts` schiebt ihn im Bild nach rechts (Meter). */
+const fliege = (seite, rechts) =>
+  seite.evaluate((rechts) => {
     const v = window.__atlas.viewer;
     const femur = v.objekte.get("femur-r");
     femur.geometry.computeBoundingBox();
     const box = femur.geometry.boundingBox.clone().applyMatrix4(femur.matrixWorld);
-    v.fliegeZuAus({ mitte: [(box.min.x + box.max.x) / 2, box.min.y + 0.03, (box.min.z + box.max.z) / 2], radius: 0.02 }, [0, 0, 1]);
-  });
+    v.fliegeZuAus({ mitte: [(box.min.x + box.max.x) / 2 - rechts, box.min.y + 0.03, (box.min.z + box.max.z) / 2], radius: 0.02 }, [0, 0, 1]);
+  }, rechts);
+
+async function oeffne(t, kontext) {
+  const g = await oeffneApp(browser, server.url, { breite: 393, hoehe: 852, kontext });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await fliege(g.seite, 0);
   await g.seite.waitForTimeout(500);
   return g;
 }
@@ -39,8 +42,15 @@ async function oeffne(t, kontext) {
 async function stelleUnter(seite, wahl) {
   let ort = { x: 196, y: 480 };
   let id = null;
+  const unter = () => seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id ?? null, ort);
+  let rechts = 0;
   for (let i = 0; i < 5; i += 1) {
-    const neu = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id ?? null, ort);
+    let neu = await unter();
+    while (!neu && rechts < 0.1) { // nichts unter der Stelle: den Knochen dorthin schieben
+      await fliege(seite, (rechts += 0.01));
+      await seite.waitForTimeout(300);
+      neu = await unter();
+    }
     assert.ok(neu, `Struktur unter ${JSON.stringify(ort)}, zuletzt ${id}`);
     if (neu === id) return { ...ort, id };
     id = neu;
