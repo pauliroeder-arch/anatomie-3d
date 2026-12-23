@@ -85,3 +85,23 @@ for (const geraet of ["quer", "se"]) {
     }
   });
 }
+
+for (const geraet of ["quer", "hoch", "ipadq"]) {
+  test(`Karte offen (${geraet}): die Gesten-Hilfe liegt nicht auf dem Gewählten, „Ansicht zurücksetzen“ ist ganz antippbar`, { timeout: 90_000 }, async (t) => {
+    const seite = await oeffne(t, geraet);
+    await seite.evaluate(() => window.__atlas.waehle("n-ulnaris-r"));
+    await seite.evaluate(() => {
+      Object.assign(window.__atlas.orientierung.zeiten, { erst: 50, wieder: 50, sichtbar: 20000 });
+      window.__atlas.orientierung.plane();
+    });
+    await seite.locator("#gesten.da").waitFor({ state: "attached" });
+    await seite.waitForTimeout(300);
+    assert.equal(await seite.locator("#gesten").isVisible(), false, "Hilfe liegt über der Ansicht");
+    assert.equal(await seite.locator("#ansicht-zurueck").isVisible(), true);
+    const frei = await seite.locator("#ansicht-zurueck").evaluate((e) => {
+      const r = e.getBoundingClientRect();
+      return [[2, 22], [42, 22], [22, 2], [22, 42], [22, 22]].every(([x, y]) => e.contains(document.elementFromPoint(r.left + x, r.top + y)));
+    });
+    assert.ok(frei, "Knopf teilweise verdeckt");
+  });
+}
