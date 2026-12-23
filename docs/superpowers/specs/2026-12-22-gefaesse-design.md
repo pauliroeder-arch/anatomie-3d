@@ -13,7 +13,7 @@ Die großen Arterien und Venen, die man am Bewegungsapparat braucht: Pulse taste
 - **Schalter** „Gefäße“ im Blatt „Durchsicht“, unter „Kapseln und Sehnenscheiden“, beim Start aus. Die Leiste unten bleibt bei sechs Einträgen.
 - **Laden:** Texte und Suchdaten sind gleich da, das Modell lädt beim ersten Einschalten oder beim ersten gewählten Gefäß.
 - **Suche:** lateinisch, deutsch und mit belegten Bezeichnungen (`app/js/gefaessbegriffe.js`), gekennzeichnet als Arterie oder Vene. Ein Treffer schaltet die Ebene ein, zeigt die Karte und fliegt hin.
-- **Mit Muskeln** scheinen die Gefäße leicht durch. Der Regionsfilter gilt auch für sie. Im Quiz, beim Isolieren, in Fällen, mündlicher Prüfung, Tast-Übung und Bewegungen sind sie weg und danach wieder wie vorher. Ein Doppeltipp nimmt Gefäße nicht einzeln weg, auch nicht, was dahinter liegt.
+- **Mit Muskeln** scheinen die Gefäße leicht durch. Der Regionsfilter gilt auch für sie. Im Quiz, beim Isolieren, in Fällen, mündlicher Prüfung, Tast-Übung, Bewegungen und Physiologie-Lektion sind sie weg und danach wieder wie vorher. Ein gezielt gewähltes Gefäß schließt Bewegungen und die Prüfungsauswahl; im Quiz und mitten in der Prüfung findet auch die Suche keine Gefäße. Ein Doppeltipp nimmt Gefäße nicht einzeln weg, auch nicht, was dahinter liegt.
 
 ## Bau
 `content/gefaesse.toml` (Namen, Baum, Z-Anatomy-Kurven) und Abschnitt 9 → `pipeline/build_gefaesse.py` → `build/gefaesse.glb` und `app/data/gefaesse.json` → `npm run modell-gefaesse`. Prüfbilder: `node scripts/bilder-gefaesse.mjs`.
