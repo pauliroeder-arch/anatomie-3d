@@ -356,7 +356,7 @@ class Viewer {
 
     this.groesse();
     this.startansicht();
-    new ResizeObserver(() => this.groesse()).observe(container);
+    new ResizeObserver(() => this.groesse() && this.#nachDrehen()).observe(container);
     // Karte auf oder zu: Handy quer ändert dabei den freien Rand rechts (Bühne selbst behält ihre Größe).
     const karteEl = document.getElementById("karte");
     const blattEl = document.getElementById("ebenen-blatt");
@@ -388,7 +388,7 @@ class Viewer {
     this.zeichneBald();
   }
 
-  /** Zeichenfläche und Bildwinkel an die Größe des Containers anpassen (nur wenn sie sich geändert hat). */
+  /** Zeichenfläche und Bildwinkel an die Größe des Containers anpassen (nur wenn sie sich geändert hat). true: neue Breite. */
   groesse() {
     const breite = this.container.clientWidth;
     const hoehe = this.container.clientHeight;
@@ -396,12 +396,22 @@ class Viewer {
     const pixel = this.renderer.getPixelRatio();
     const flaeche = this.renderer.domElement;
     if (flaeche.width === Math.floor(breite * pixel) && flaeche.height === Math.floor(hoehe * pixel) && this.kamera.aspect === breite / hoehe) return;
+    const neueBreite = flaeche.width !== Math.floor(breite * pixel);
     this.renderer.setSize(breite, hoehe, false);
     this.kamera.aspect = breite / hoehe;
     this.kamera.updateProjectionMatrix();
     this.markerMaterial.uniforms.uGroesse.value = MARKER_PX * this.renderer.getPixelRatio();
+    if (this.#frei) this.#frei = this.#freiBereich(); // Karte oder Blatt deckt jetzt anderes ab
     this.#wendeFreiAn();
     this.zeichneBald();
+    return neueBreite;
+  }
+
+  /** Gerät gedreht: Der Blick bleibt, wie er war; nur wenn das Gewählte jetzt unter der Karte läge, rückt es ins Freie. */
+  #nachDrehen() {
+    if (!this.#auswahl || this.#flug || this.#pruefRahmen) return;
+    const rahmen = this.#rahmenVon(this.#auswahl);
+    if (rahmen) this.rueckeInsFreie(rahmen.mitte);
   }
 
   /** Ränder der Bühne in px, die Dock oder Kartenspalte verdecken (Handy quer: links das Dock, rechts die Karte). */
