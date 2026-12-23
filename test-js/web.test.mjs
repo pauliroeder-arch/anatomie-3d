@@ -80,6 +80,14 @@ test("Lizenzen nennen Z-Anatomy mit CC BY-SA 4.0, three.js MIT, Literata OFL, Do
   }
 });
 
+test("Gefäße: Modell liegt bei, Daten stehen in der Seite, die Namensnennung (Lizenzen und Info) nennt sie", async () => {
+  assert.ok(liste.includes("models/gefaesse.glb"));
+  assert.match(seite, /<script type="application\/json" id="daten-gefaesse">/);
+  const lizenzen = await readFile(new URL("LIZENZEN.txt", ziel), "utf8");
+  assert.match(lizenzen.slice(lizenzen.indexOf("3D-MODELLE"), lizenzen.indexOf("PROGRAMM")), /Gefäße/);
+  assert.match(seite, /<p>Die Knochen,[^<]*Gefäße[^<]*stammen aus <a href="https:\/\/github\.com\/Z-Anatomy/);
+});
+
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const plan = async (von = ziel) => {
   const text = await readFile(new URL(DIENST, von), "utf8");

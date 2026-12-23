@@ -16,6 +16,7 @@ const ISG = ["ligg-sacroiliaca-anteriora-r", "ligg-sacroiliaca-interossea-r", "l
 const BRUSTBEIN = ["manubrium-sterni", "corpus-sterni", "processus-xiphoideus"];
 const ERECTOR = ["iliocostalis-lumborum-r", "iliocostalis-thoracis-r", "iliocostalis-cervicis-r",
   "longissimus-thoracis-r", "longissimus-cervicis-r", "longissimus-capitis-r", "spinalis-thoracis-r", "spinalis-cervicis-r"];
+const LWS = ["vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"];
 const PRAEPATELLAR = ["bursa-subcutanea-praepatellaris-r", "bursa-subfascialis-praepatellaris-r", "bursa-subtendinea-praepatellaris-r"];
 const KNIE_BURSEN = [...PRAEPATELLAR, "bursa-infrapatellaris-profunda-r", "bursa-subcutanea-infrapatellaris-r", "bursa-anserina-r", "bursa-m-semimembranosi-r"];
 const HUEFT_BURSEN = ["bursa-iliopectinea-r", "bursa-trochanterica-glutei-maximi-r", "bursa-subcutanea-trochanterica-r"];
@@ -106,15 +107,33 @@ export const MESSLISTE = [
   ["Niere", ["ren-r"]], ["Magen", ["gaster"]], ["Lunge", ["pulmo-dexter", "pulmo-sinister"]], ["Herz", ["cor"]], ["Rückenmark", ["medulla-spinalis"]],
   // Vertippt
   ["Kniescheibr", ["patella-r"]], ["Achilessehne", ["tendo-calcaneus-r"]], ["Inenmeniskus", ["meniscus-medialis-r"]],
+  // Vertippt in zusammengesetzten Wörtern
+  ["Schulterkapsl", ["capsula-humeri-r"]], ["Schultrkapsel", ["capsula-humeri-r"]], ["Schulterkaspel", ["capsula-humeri-r"]], ["Kniekapsl", ["capsula-genus-r"]],
+  ["Hüftkapsell", ["capsula-coxae-r"]], ["Ellenbogenkapsl", ["capsula-cubiti-r"]], ["Schultergelenkkaspel", ["capsula-humeri-r"]],
+  ["Knieschleimbeutl", KNIE_BURSEN], ["Schulterschleimbeutl", SCHULTER_BURSEN], ["Hüftschleimbeutle", HUEFT_BURSEN], ["Schulterkapsl links", ["capsula-humeri-l"]],
+  // Alltag und Beschwerden
+  ["Tennisarm", ["extensor-carpi-radialis-brevis-r", "epicondylus-lateralis-humeri"]], ["Tennisellenbogen", ["extensor-carpi-radialis-brevis-r", "epicondylus-lateralis-humeri"]],
+  ["Golferarm", ["epicondylus-medialis-humeri"]], ["Hexenschuss", LWS], ["Hexenschuß", LWS], ["Fersensporn", ["calcaneus-r", "aponeurosis-plantaris-r"]],
+  ["Hammerzehe", ["capsulae-interphalangeales-pedis-r"]], ["Sixpack", ["rectus-abdominis-r"]], ["Waschbrettbauch", ["rectus-abdominis-r"]],
+  ["Karpaltunnelsyndrom", ["n-medianus-r"]], ["Schleudertrauma", ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7"]],
+  ["Adamsapfel", ["larynx"]], ["Leistenbruch", ["lig-inguinale-r"]], ["Kreuzbandriss", KREUZBAENDER], ["Meniskusriss", MENISKEN], ["Tenisarm", ["extensor-carpi-radialis-brevis-r"]],
+  ["Bandscheibenvorfall", ["disci-intervertebrales"]], ["Achillessehnenriss", ["tendo-calcaneus-r"]], ["Läuferknie", ["tractus-iliotibialis-r"]], ["Schienbeinkante", ["margo-anterior-tibiae"]],
+  // Mit Seite
+  ["Femur links", ["femur-l"]], ["Femur l", ["femur-l"]], ["linkes Schulterblatt", ["scapula-l"]], ["Kniescheibe rechts", ["patella-r"]], ["Patella l", ["patella-l"]], ["Lunge links", ["pulmo-sinister"]],
 ];
 
-/** Noch offen: Abkürzungen ohne Beleg in DocCheck oder Wikipedia und Tippfehler in Wörtern, die nur zusammengesetzt passen. */
+/** Dafür gibt es keine Struktur: Tippfehler-Toleranz darf hier nichts dazuerfinden. */
+export const OHNE_TREFFER = ["Handtasche", "Handtuch", "Handschuh", "Kniestrumpf", "Kniebeuge", "Fußball", "Fußballer", "Fußboden", "Schultertasche", "Schulterpolster",
+  "Kopfkissen", "Kopfsalat", "Halskette", "Halskrause", "Zehenspitze", "Fingerring", "Beckenboden", "Beckenrand", "Bauchtanz",
+  "Rippenshirt", "Bandwurm", "Bandnudel", "Muskelkater", "Nervensäge", "Herzkasper", "Mausarm", "Kaffeetasse", "Regenschirm", "qwertzuiop"];
+
+/** Noch offen: Abkürzungen ohne Beleg in DocCheck oder Wikipedia. */
 export const OFFEN = [
   ["TFL", ["tensor-fasciae-latae-r"]], ["IT-Band", ["tractus-iliotibialis-r"]], ["LFTA", ["lig-talofibulare-anterius-r"]],
-  ["Schulterkapsl", ["capsula-humeri-r"]],
 ];
 
-/** Eingaben, die nicht stimmen: [Eingabe, Fund, was fehlt]. `finde(text)` liefert die Treffer. */
+/** Eingaben, die nicht stimmen: [Eingabe, Fund, was fehlt]. `finde(text)` liefert die Zeilen der Vorschlagsliste. Eine
+ *  Zeile zählt mit der Seite, die sie vorgibt: ohne Angabe rechts, bei „Femur links“ links. */
 export function fehlschlaege(finde, liste = MESSLISTE) {
   return liste.flatMap(([eingabe, soll]) => {
     const ids = finde(eingabe).map((t) => t.id);

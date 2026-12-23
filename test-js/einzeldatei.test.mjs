@@ -52,6 +52,9 @@ test("sha256-Prüfung: passende Datei ok, geänderte oder fehlende Eintragung br
   await assert.rejects(pruefeModellAssets(assets, basis), /knochen\.glb geändert – neu als Asset hochladen und scripts\/modell-assets\.json aktualisieren/);
   await writeFile(join(ordner, MODELLE.knochen), "knochen");
   await assert.rejects(pruefeModellAssets({ ...assets, nerven: undefined }, basis), /nerven\.glb: kein Eintrag/);
+  // Mehreres auf einmal: jede Datei wird genannt, nicht nur die erste.
+  await writeFile(join(ordner, MODELLE.baender), "geändert");
+  await assert.rejects(pruefeModellAssets({ ...assets, gefaesse: undefined }, basis), (fehler) => /baender\.glb geändert/.test(fehler.message) && /gefaesse\.glb: kein Eintrag/.test(fehler.message));
 });
 
 test("ohne Modul-Skript in index.html: Abbruch", () => {
@@ -77,7 +80,7 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
 test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle als Assets, keine Blobs, klein", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
-  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven", "organe", "haut"]);
+  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven", "organe", "haut", "gefaesse"]);
   const assets = JSON.parse(await readFile(new URL("../scripts/modell-assets.json", import.meta.url), "utf8"));
   const urls = JSON.parse(inhalt(seite, "modell-urls"));
   for (const name of Object.keys(MODELLE)) assert.equal(urls[name], assets[name].url, name);
@@ -94,6 +97,15 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle al
   assert.deepEqual(JSON.parse(inhalt(seite, "daten-faelle")), faelle, "Fälle eingebettet");
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
   assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
+});
+
+test("Seitengröße und Gefäßdaten, auch solange ein Modell noch nicht hochgeladen ist", async () => {
+  const modellUrls = Object.fromEntries(Object.keys(MODELLE).map((name) => [name, `/_blob/${"0".repeat(32)}`]));
+  const seite = await baueEinzeldatei({ modellUrls });
+  const gefaesse = JSON.parse(await readFile(new URL("../app/data/gefaesse.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-gefaesse")), gefaesse, "Gefäße eingebettet");
+  assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
+  assert.ok(Buffer.byteLength(seite) < 2 * 2 ** 20, `${Buffer.byteLength(seite)} Bytes: Ziel unter 2 MB`);
 });
 
 test("Bewegungen: nur mit Daten eingebettet, und `<` im Text bleibt geschützt", () => {

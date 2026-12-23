@@ -6,7 +6,7 @@ Prüft: Pflichtfelder, Wertebereiche (Schwierigkeit 1–3, Art), IDs existieren
 (rechte Seite bzw. ohne Endung; linkes Gegenstück ``…-l`` bei ``…-r`` muss
 existieren), Region passt zur Struktur, Pulsstellen nennen eine Arterie aus
 app/data/gefaesse.json (Region „Pulse“, ID „puls-…“), keine Dubletten, Quellen nur aus
-content/zusammenfassung.md oder Links auf flexikon.doccheck.com / de.wikipedia.org.
+„Zusammenfassung, Abschnitt …“ oder Links auf flexikon.doccheck.com / de.wikipedia.org.
 Exitcode 0 = in Ordnung, 1 = Fehler.
 """
 import collections
@@ -25,11 +25,11 @@ PFLICHT = ("id", "name", "region", "art", "schwierigkeit", "schwierigkeit_belegt
 ARTEN = ("Knochenpunkt", "Knochenrand", "Knochenfläche", "Sehne", "Muskelbauch",
          "Band", "Gelenkspalt", "Puls", "Nerv", "Knorpel")
 HOSTS = ("https://flexikon.doccheck.com/", "https://de.wikipedia.org/")
-SKRIPT = "content/zusammenfassung.md"
+ZUSAMMENFASSUNG = "Zusammenfassung, Abschnitt "
 
 
 def quelle_ok(q):
-    if q.startswith(SKRIPT):
+    if q.startswith(ZUSAMMENFASSUNG):
         return True
     urls = re.findall(r"https?://\S+?(?=[)\s]|$)", q)
     return bool(urls) and all(u.startswith(HOSTS) for u in urls)

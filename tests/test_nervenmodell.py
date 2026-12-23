@@ -100,3 +100,33 @@ def test_im_knochen_liste():
     bericht = json.loads(BERICHT.read_text(encoding="utf-8"))
     assert isinstance(bericht["im_knochen"], list)
     assert all(f["tiefe_mm"] > 1 for f in bericht["im_knochen"])
+
+
+def test_lagekorrektur_laesst_aeste_am_stamm_und_ist_seitengleich(blend):
+    from pipeline.build_nerven import nervenlinien
+    from pipeline.nervenlage import TEILE
+
+    for basis, (nummer, tabelle) in TEILE.items():
+        alt = nervengeometrie(blend, f"{basis}.r")
+        neu, links = nervenlinien(blend, f"{basis}.r"), nervenlinien(blend, f"{basis}.l")
+        assert len(neu) == len(alt)
+        assert np.allclose(neu[nummer][0][-1], alt[nummer][0][-1])  # das untere Ende bleibt
+        assert np.allclose(neu[nummer][0] * [-1, 1, 1], links[nummer][0], atol=5e-4)
+        assert all(np.array_equal(a[0], n[0]) for i, (a, n) in enumerate(zip(alt, neu)) if i != nummer)
+        t = np.diff(neu[nummer][0], axis=0)
+        t /= np.linalg.norm(t, axis=1, keepdims=True)
+        gebiet = np.abs(neu[nummer][0][1:-1, 1] * 1000 - (tabelle[0][0] + tabelle[-1][0]) / 2) < (tabelle[0][0] - tabelle[-1][0]) / 2
+        assert (t[1:] * t[:-1]).sum(axis=1)[gebiet].min() > np.cos(np.radians(16)), f"{basis}: Knick"
+    stamm = nervenlinien(blend, "Femoral nerve.r")[0][0]
+    for basis in list(TEILE)[1:]:
+        anfang = nervenlinien(blend, f"{basis}.r")[0][0][0]
+        assert np.linalg.norm(stamm - anfang, axis=1).min() < 0.0005, basis
+
+
+def test_lagekorrektur_meldet_anderen_verlauf():
+    from pipeline.nervenlage import korrigiere_nerv
+
+    linie = np.c_[np.zeros(5), np.linspace(0.8, 0.7, 5), np.zeros(5)], np.full(5, 0.001)
+    assert korrigiere_nerv("Sciatic nerve.r", [linie])[0] is linie
+    with pytest.raises(ValueError, match="Femoral nerve.r: Kurventeil 0 liegt anders"):
+        korrigiere_nerv("Femoral nerve.r", [linie])
