@@ -28,6 +28,7 @@ const SEHNE_RAUHEIT = 0.4; // Sehnen glänzen etwas mehr als der Muskelbauch
 const ROENTGEN = 0.2; // Deckkraft der Strukturen, die die gewählte verdecken (Röntgenblick)
 const GELENK_RADIUS = 0.06; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
+const GEIST_GROB = 0.16; // Deckkraft, unter der blasse Netze in Bewegung nur einfach beleuchtet werden
 const GEIST_WINZIG = 8; // CSS-Pixel: Geister mit kleinerem Radius fehlen, solange sich die Kamera bewegt
 // Aussehen je Gewebe: Farbe, Rauheit, eigene Deckkraft (Schleimbeutel scheinen durch), Versatz zur Kamera (dünner
 // Gelenkknorpel auf dem Knochen zeichnet vor ihm).
@@ -670,6 +671,7 @@ class Viewer {
    *  gewählt, gefragt oder nicht blass ist, wird immer gezeichnet. `visible` gilt nur für diesen Aufruf: Tipps,
    *  Isolierung und Wegnehmen merken nichts davon. */
   #male(grob) {
+    BEWEGT.value = grob ? 1 : 0;
     const aus = grob ? this.#entbehrlich() : [];
     for (const objekt of aus) objekt.visible = false;
     try {
@@ -1930,6 +1932,7 @@ uniform vec3 uRolleFarbe;
 uniform vec3 uGrund;
 uniform vec3 uSehnenFarbe;
 uniform float uMikro;
+uniform float uBewegt;
 varying vec3 vAchseW;
 varying vec3 vAchseV;
 varying vec3 vFaserR;
@@ -2017,6 +2020,33 @@ mulde = vColor.b;
 diffuseColor.rgb *= mix(0.4, 1.0, smoothstep(0.7, 1.0, ao));
 diffuseColor.rgb *= 1.0 + 0.6 * (grat - 0.12) - 0.7 * mulde;
 diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 0.93, 0.74), clamp(mulde * 1.5, 0.0, 1.0) * 0.45);`;
+/** 1, solange sich die Kamera bewegt (setzt #male); ein Wert für alle Materialien. */
+const BEWEGT = { value: 0 };
+// Geister in Bewegung: Von ihrer Farbe kommen keine 7 % ins Bild (15 % Deckkraft, davon gut die Hälfte Hintergrund), sie
+// liegen aber in bis zu 13 Schichten übereinander. Darum hier nur Grundfarbe mal Licht, ohne Zeichnung, Glanz und Schimmer.
+const GEIST_KURZ = /* glsl */ `
+if (uBewegt > 0.5 && uBlass > 0.99 && uGlimm + uWarn + uRolleSt == 0.0 && opacity < ${GEIST_GROB}) {
+  vec3 n = normalize(vNormal);
+#ifdef DOUBLE_SIDED
+  n *= gl_FrontFacing ? 1.0 : -1.0;
+#elif defined(FLIP_SIDED)
+  n = -n;
+#endif
+  vec3 licht = vec3(0.0);
+#if NUM_HEMI_LIGHTS > 0
+  licht += getHemisphereLightIrradiance(hemisphereLights[0], n);
+#endif
+#if NUM_DIR_LIGHTS > 0
+  for (int i = 0; i < NUM_DIR_LIGHTS; i++) licht += directionalLights[i].color * max(dot(n, directionalLights[i].direction), 0.0);
+#endif
+  gl_FragColor = vec4((diffuseColor.rgb + 0.016) * licht * RECIPROCAL_PI, opacity); // 0.016: mittlerer Glanz, so bleibt das Bild im Mittel gleich hell
+#ifdef TONE_MAPPING
+  gl_FragColor.rgb = toneMapping(gl_FragColor.rgb);
+#endif
+  gl_FragColor = linearToOutputTexel(gl_FragColor);
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, uGrund, uBlass * ${BLAESSE.toFixed(2)});
+  return;
+}`;
 // Muskeln: Die Punktfarbe (Rot) ist der Sehnenanteil und mischt die Sehnenfarbe ein.
 const SEHNEN_FARBE = /* glsl */ `
 #ifdef USE_COLOR
@@ -2113,6 +2143,7 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, faserfeld
     uRolleFarbe: { value: new THREE.Color("#3fb4ff") },
     uWarnFarbe: { value: new THREE.Color(WARN) },
     uGrund: grund,
+    uBewegt: BEWEGT,
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
     uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
     uRauschen: { value: faserfeld ? rauschTextur() : null },
@@ -2168,6 +2199,7 @@ vAchseV = normalize(mat3(modelViewMatrix) * uAchse);`,
         "#include <color_fragment>",
         `float sehnenanteil = 0.0;
 ${sehnenanteil ? SEHNEN_FARBE : ""}
+${GEIST_KURZ}
 ${farbteil}
 float abstand = 1e6;
 for (int i = 0; i < ${MAX_ANKER}; i++) {
@@ -2206,7 +2238,7 @@ gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
 gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-9-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}`;
+  material.customProgramCacheKey = () => `gewebe-10-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}`;
   return material;
 }
 

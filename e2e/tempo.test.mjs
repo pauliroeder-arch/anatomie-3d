@@ -231,3 +231,67 @@ test("In Bewegung fehlen winzige Geister, die Auswahl nie; in Ruhe ist wieder al
   assert.deepEqual(verborgen, []);
   assert.deepEqual(konsolenfehler, []);
 });
+
+test("In Bewegung sieht das Bild aus wie voll gezeichnet: kein Bildpunkt weicht sichtbar ab", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 390, hoehe: 844, kontext: { reducedMotion: "reduce" } });
+  await seite.evaluate(async () => {
+    const a = window.__atlas;
+    for (const ebene of ["muskeln", "baender", "nerven"]) await a.zeigeEbene(ebene, true);
+    a.waehle("rectus-femoris-r", { fliegen: false, karte: false });
+    a.viewer.setzeAnsichtZurueck();
+  });
+  await pause(seite, 900);
+  const wert = await seite.evaluate(
+    () =>
+      new Promise((fertig) => {
+        const v = window.__atlas.viewer;
+        const r = v.renderer;
+        const gl = r.getContext();
+        const original = r.render;
+        const bewegt = v.objekte.get("rectus-femoris-r").material.userData.uniforms.uBewegt;
+        const teile = [...v.objekte.values()].flatMap((n) => [n, n.userData.durchschein].filter(Boolean));
+        const sichtbar = new Set(teile.filter((o) => o.visible));
+        const lies = () => {
+          const p = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+          gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, p);
+          return p;
+        };
+        const ruhe = bewegt.value;
+        let nr = 0;
+        r.render = function (...a) {
+          original.apply(r, a);
+          if (++nr !== 3) return;
+          const inBewegung = bewegt.value;
+          const sparsam = lies();
+          const weg = [...sichtbar].filter((o) => !o.visible);
+          for (const o of weg) o.visible = true;
+          bewegt.value = 0;
+          original.apply(r, a);
+          const voll = lies();
+          for (const o of weg) o.visible = false;
+          bewegt.value = inBewegung;
+          let groesste = 0;
+          let summe = 0;
+          let anders = 0;
+          for (let i = 0; i < voll.length; i++) {
+            const d = sparsam[i] - voll[i];
+            if (!d) continue;
+            anders += 1;
+            summe += d;
+            groesste = Math.max(groesste, Math.abs(d));
+          }
+          v.steuerung.autoRotate = false;
+          r.render = original;
+          fertig({ ruhe, inBewegung, weg: weg.length, groesste, mittel: summe / anders });
+        };
+        v.steuerung.autoRotate = true;
+        v.steuerung.autoRotateSpeed = 20;
+        v.zeichneBald();
+      }),
+  );
+  assert.equal(wert.ruhe, 0, "in Ruhe volle Beleuchtung");
+  assert.equal(wert.inBewegung, 1, "in Bewegung einfache Beleuchtung der Geister");
+  assert.ok(wert.weg > 100, `ausgelassen: ${wert.weg}`);
+  assert.ok(wert.groesste <= 24, `größte Abweichung ${wert.groesste} von 255`);
+  assert.ok(Math.abs(wert.mittel) < 1, `mittlere Helligkeit verschiebt sich um ${wert.mittel} von 255`);
+});
