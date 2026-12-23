@@ -1,8 +1,11 @@
 // Haut in 3D (P11): halbdurchsichtige Körperoberfläche über allem, Marker an den tastbaren Stellen und die Punkte der
 // Tast-Übung. Die Haut steht bewusst nicht in den `ebenen` des Viewers: Tipps gehen durch sie hindurch auf das, was
 // darunter liegt; nur die Tast-Übung fragt sie ausdrücklich (`trefferBei`).
+import { istPuls } from "./tasten.js";
 
 const HAUTTON = 0xd6ad93; // warm und neutral
+const RING = [0.561, 0.816, 0.961]; // Marker: Eisblau
+const RING_PULS = [1, 0.541, 0.525]; // Pulsstellen: das Rot der Arterien-Karten
 export const STANDARD_DECKKRAFT = 0.35;
 export const MIN_DECKKRAFT = 0.1;
 export const MAX_DECKKRAFT = 0.7;
@@ -60,7 +63,7 @@ void main() {
     t.haut.map((p, i) => {
       const haut = new THREE.Vector3(...p);
       const aussen = haut.clone().sub(new THREE.Vector3(...(t.anker[i] ?? p)));
-      return { id: t.id, haut, aussen: aussen.lengthSq() > 1e-10 ? aussen.normalize() : null };
+      return { id: t.id, puls: istPuls(t), haut, aussen: aussen.lengthSq() > 1e-10 ? aussen.normalize() : null };
     }),
   );
   // Ein Marker je Eintrag und Seite (nicht je Punkt eines Randes): der mittlere seiner Punkte.
@@ -73,6 +76,7 @@ void main() {
   const zeigt = new Array(marker.length).fill(false);
   const ringe = punktwolke(THREE, marker.map((m) => m.haut), RING_SHADER, MARKER_PX, () => pruefeSeiten());
   ringe.geometry.setAttribute("an", new THREE.BufferAttribute(new Float32Array(marker.length), 1));
+  ringe.geometry.setAttribute("farbe", new THREE.Float32BufferAttribute(marker.flatMap((m) => (m.puls ? RING_PULS : RING)), 3));
   ringe.visible = false;
   const blick = new THREE.Vector3();
   // Marker auf der abgewandten Seite bleiben weg (sonst leuchtete alles durch den ganzen Körper).
@@ -178,9 +182,12 @@ function punktwolke(THREE, orte, fragment, px, vorZeichnen) {
     vertexShader: /* glsl */ `
 uniform float uPx;
 attribute float an;
+attribute vec3 farbe;
 varying float vAn;
+varying vec3 vFarbe;
 void main() {
   vAn = an;
+  vFarbe = farbe;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   gl_PointSize = uPx;
 }`,
@@ -199,6 +206,7 @@ void main() {
 
 const RING_SHADER = /* glsl */ `
 varying float vAn;
+varying vec3 vFarbe;
 void main() {
   if (vAn < 0.5) discard;
   float r = length(gl_PointCoord - 0.5) * 2.0;
@@ -206,7 +214,7 @@ void main() {
   float saum = smoothstep(0.26, 0.4, r) * (1.0 - smoothstep(0.88, 1.0, r));
   float deckung = max(ring, saum * 0.55);
   if (deckung <= 0.02) discard;
-  vec3 farbe = mix(vec3(0.075, 0.102, 0.129), vec3(0.561, 0.816, 0.961), ring);
+  vec3 farbe = mix(vec3(0.075, 0.102, 0.129), vFarbe, ring);
   gl_FragColor = vec4(farbe, deckung * 0.95);
 }`;
 const TIPP_SHADER = /* glsl */ `

@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { blickFuer } from "../app/js/tastmodus.js";
 
 const lies = async (name) => JSON.parse(await readFile(new URL(`../app/data/${name}.json`, import.meta.url), "utf8"));
 const modelle = {};
@@ -113,10 +114,25 @@ test("Zehn Pulsstellen mit eigener Art; jede nennt eine Arterie der Gefäßebene
 
 // Höchstabstand Haut–Gefäßmitte in mm: die gemessene Tiefe im Modell mit etwas Luft
 const TIEFE = {
-  "puls-a-carotis-communis": 40, "puls-a-brachialis-oberarm": 12, "puls-a-brachialis-ellenbeuge": 13, "puls-a-radialis": 15,
+  "puls-a-carotis-communis": 40, "puls-a-brachialis-oberarm": 15, "puls-a-brachialis-ellenbeuge": 13, "puls-a-radialis": 15,
   "puls-a-radialis-tabatiere": 12, "puls-a-ulnaris": 9, "puls-a-femoralis": 24, "puls-a-poplitea": 44,
   "puls-a-tibialis-posterior": 25, "puls-a-dorsalis-pedis": 13,
 };
+
+test("Blick der Übung: Die rechte Pulsstelle ist frei zu sehen, nichts vom Körper liegt davor", () => {
+  const netz = dreiecke("haut", "");
+  const q = new THREE.Vector3();
+  for (const id of Object.keys(ARTERIEN)) {
+    const { haut } = punkt(id, "r");
+    const { rahmen, aus } = blickFuer(tasten.find((t) => t.id === id));
+    // Kamera wie viewer.fliegeZuAus: vom Rahmen aus in Blickrichtung, bei 30° Bildwinkel knapp der vierfache Radius
+    const kamera = new THREE.Vector3(...aus).normalize().multiplyScalar(rahmen.radius * 3900).add(new THREE.Vector3(...rahmen.mitte).multiplyScalar(1000));
+    const strahl = new THREE.Ray(kamera, haut.clone().sub(kamera).normalize());
+    let erster = Infinity;
+    for (const [a, b, c] of netz) if (strahl.intersectTriangle(a, b, c, false, q)) erster = Math.min(erster, q.distanceTo(kamera));
+    assert.ok(erster > haut.distanceTo(kamera) - 6, `${id}: ${(haut.distanceTo(kamera) - erster).toFixed(0)} mm davor verdeckt`);
+  }
+});
 
 for (const s of ["r", "l"]) {
   test(`Jeder Pulspunkt liegt auf der Haut, sein Anker in der Mitte der Arterie, kein Knochen dazwischen (${s})`, () => {
@@ -158,7 +174,7 @@ for (const s of ["r", "l"]) {
     zwischen(oben.haut.z, trizeps.max.z, (bizeps.min.z + bizeps.max.z) / 2, "Sulcus bicipitalis medialis");
     assert.ok(oben.haut.x > bizeps.max.x, "auf der ulnaren Seite des Bizeps");
     const humerus = umfang("knochen", "humerus", s);
-    zwischen(oben.haut.y, humerus.min.y + 80, humerus.max.y - 80, "mittlerer Oberarm");
+    zwischen(oben.haut.y, humerus.min.y + 60, humerus.max.y - 80, "mittlerer Oberarm");
     const unten = punkt("puls-a-brachialis-ellenbeuge", s);
     const innen = anker("epicondylus-medialis-humeri");
     const aussen = anker("epicondylus-lateralis-humeri");

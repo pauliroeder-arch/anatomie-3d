@@ -148,7 +148,7 @@ STRECKEN = {
 PULSE = {
     # halbe Länge des M. sternocleidomastoideus (1382 bis 1575), neben dem Schildknorpel (1461 bis 1499), unter der Gabel (1486)
     "puls-a-carotis-communis": ("a-carotis-communis-r", 1, 1.480),
-    "puls-a-brachialis-oberarm": ("a-brachialis-r", 1, 1.240),  # zwischen Bizeps und Trizeps, Mitte des Oberarms
+    "puls-a-brachialis-oberarm": ("a-brachialis-r", 1, 1.170),  # am Bizepsrand; weiter oben liegt der Arm im Modell am Rumpf an
     "puls-a-brachialis-ellenbeuge": ("a-brachialis-r", 1, 1.115),  # über der Teilung (1090), auf Höhe der Epikondylen
     "puls-a-radialis": ("a-radialis-r", 1, 0.884),  # 2 bis 3 cm über dem Handgelenk (Proc. styloideus radii 856)
     "puls-a-radialis-tabatiere": ("a-radialis-r", 1, 0.850),  # zwischen den Sehnen von Extensor pollicis longus und brevis
@@ -180,6 +180,7 @@ RICHTUNG = {
     "patella-r": (0.0, 0.0, 1.0),
     "caput-ossis-metatarsi-3": (0.0, -1.0, 0.0),
     "puls-a-carotis-communis": (0.15, 0.0, 1.0),  # Haut vor dem Vorderrand des M. sternocleidomastoideus, nicht seitlich auf Muskel und Vene
+    "puls-a-brachialis-oberarm": (1.0, 0.0, 0.5),  # Innenseite, eine Spur nach vorn: von vorn zu sehen
     "puls-a-femoralis": (0.0, -0.35, 1.0),  # der nächste Hautpunkt läge über der Vene
     "puls-a-poplitea": (0.0, 0.0, -1.0),
 }
