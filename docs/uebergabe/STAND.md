@@ -1,13 +1,13 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 22.12.2026 (Muskelfasern v3 live).
+Stand: 24.12.2026, 0:40 Uhr (Korrekturen und Bedienung live).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
 
 ## So arbeitest du mit mir
 - Deutsch, kurz, das Wichtige **fett**, ADHS-freundlich. Vor einem Themenwechsel fragen, ob das letzte Thema fertig ist.
-- **Technik entscheidest du selbst.** Denkfragen an mich nur zur Anatomie.
+- **Technik entscheidest du selbst.** Keine Lern- oder Denkfragen im Chat, auch nicht zur Anatomie (siehe `CLAUDE.md`).
 - Bei jeder Änderung, die live geht: kurz sagen, **was neu ist und was ich testen soll**.
 - **Guthaben sparen:** ein Thema pro Chat, keine parallelen Unter-Chats, ohne dass ich es sage. Keine Wecker setzen.
 
@@ -16,13 +16,22 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `d2a641d`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `6be3138`, aus `43bb978`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797956144-2bf4`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `a9627df`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `532c6ba`, aus `a9627df`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798068697-0641`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
-## 🚀 Zuletzt live (23.12.)
+## 🌙 Gerade in Arbeit (Nachtschicht 24.12.)
+- **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): „Heute“ mit Hauptknopf (`helfer/heute2`), kürzere Muskelfragen (`helfer/fragen`), Muskelkarte und Tipp-Durchschlag am Handy (`helfer/karte`, enthält `helfer/tipp`). Danach prüfen, zusammenführen, voll testen, **eigenes Ja zum Live-Stellen einholen**.
+- Danach `helfer/plexus` (Nerven am richtigen Faszikel) und `helfer/tempo2` (flüssiger); Sicherung in `docs/uebergabe/pausiert/`.
+- Abgleich mit dem ZNS-Chat erledigt: dort läuft nichts, sein Code ist ganz enthalten. Offen: Wo liegt das **Physiologie-Skript**? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
+- Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
+
+## 🚀 Zuletzt live (24.12., 0:35 Uhr)
+Quiz-Leiste ohne Überlappung · Auflösung mit festen Knöpfen · „So geht’s“ im „i“ · „Durchsicht“ schließt „Heute“ und passt auf kleine Handys · Touren heben die gewählte Region auf · Frage-Schritte in einer Reihe · Suchfeld in „Fokus wählen“ im App-Stil. Geprüft: 546 Grundtests, 504 Browsertests in 40 Gruppen, Offline 11, Einzeldatei/Web 13.
+
+### Davor (23.12.)
 **Paket `32a0758`** (Webseite `lernatlas` `c39bddd`, Artifact-Version `1798062428-ff6c`):
 - **Gefäße** als eigener Schalter unter „Durchsicht“, mit Karten, Suche und Direktlinks; **zehn Pulsstellen** in der Tast-Übung; 23 weitere Tastpunkte.
 - **Nerven** N. femoralis, saphenus, ulnaris, medianus, tibialis, ischiadicus in richtiger Lage zu den Gefäßen.
