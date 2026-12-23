@@ -265,7 +265,15 @@ test("Suche bei ausgeschalteter Ebene: Treffer schaltet ein, zeigt die Karte und
   await oeffneSuche(s);
   await s.locator("#suche").fill("A. femoralis");
   const erster = s.locator("#vorschlaege [role=option]").first();
-  assert.match(await erster.innerText(), /A\. femoralis[\s\S]*Arterie · rechts/);
+  assert.match(await erster.innerText(), /A\. femoralis\s+Arterie\s+rechts/); // die Seite nur für Vorlesehilfen, sichtbar sind R und L
+  const zeile = s.locator("#vorschlaege li").first();
+  assert.deepEqual(await zeile.locator("[data-seite]").allInnerTexts(), ["R", "L"]);
+  await zeile.locator('[data-seite="links"]').tap();
+  assert.equal(await auswahl(s), "a-femoralis-l");
+  await s.evaluate(() => { window.__atlas.waehle(null); window.__atlas.gefaesse.setze(false); });
+  await wirdZuSehen(false, s);
+  await oeffneSuche(s);
+  await s.locator("#suche").fill("A. femoralis");
   assert.equal(await erster.locator("svg.ebene").getAttribute("data-ebene"), "arterie");
   await erster.tap();
   assert.equal(await s.locator("#karte h2").textContent(), "A. femoralis", "die Karte wartet nicht auf das Modell");
