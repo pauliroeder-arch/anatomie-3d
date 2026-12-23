@@ -196,6 +196,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
   kopf.append(titel, neu("p", "untertitel", ART_NAME[frage.art] ?? ""));
   const gesamt = neu("p", "quiz-gesamt", GESAMT[frageRichtig(wertungen)]);
   gesamt.setAttribute("role", "status");
+  kopf.append(gesamt);
 
   const bloecke = frage.felder.map((feld) => {
     const wertung = wertungen.find((w) => w.feld === feld.name) ?? { antwort: "", richtig: null, hinweis: "" };
@@ -241,7 +242,8 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     k.disabled = Boolean(gesperrt);
     unten.append(k);
   }
-  // Bewertung und Knöpfe bilden den Fuß, der beim Scrollen am Boden des Blatts bleibt (über dem Dock)
+  const rolle = neu("div", "quiz-rolle"); // nur die Ergebnisse scrollen, Kopf und Fuß stehen fest
+  rolle.append(...bloecke, karte);
   const fuss = neu("div", "quiz-fuss");
   fuss.append(...(noten ? [noten] : []), unten);
   if (aufgleiten) [gesamt, ...bloecke, fuss].filter(Boolean).forEach((knoten, i) => {
@@ -251,7 +253,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
   element.dataset.quiz = "wertung";
   delete element.dataset.art;
   delete element.dataset.mehrfach;
-  element.replaceChildren(kopf, gesamt, ...bloecke, karte, fuss);
+  element.replaceChildren(kopf, rolle, fuss);
   element.hidden = false;
   titel.focus({ preventScroll: true });
 }
