@@ -20,17 +20,17 @@ genau = true
 
 [[engstelle.satz]]
 text = "**windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)"
-quelle = "Abschnitt 5, N. fibularis communis"
+quelle = "Zusammenfassung, Abschnitt 5, N. fibularis communis"
 
 [[engstelle.satz]]
 text = "Druck am Fibulaköpfchen (Beine überschlagen, Gips, Lagerung), auch Fibulafraktur oder Knieluxation → Fußheberschwäche/Steppergang, Spitzklumpfuß"
-quelle = "Abschnitt 8c (DC N. fibularis communis)"
+quelle = "Zusammenfassung, Abschnitt 8c (DocCheck: N. fibularis communis)"
 
 [engstelle.bild]
 art = "bild"
 titel = "Fallfuß / Steppergang"
 zeichen = "Hängender Fuß, Aufsetzen mit der Fußspitze, Hüfte und Knie werden stärker gebeugt (Steppergang)"
-quelle = "Abschnitt 8a (DC Steppergang, DC Peroneusparese)"
+quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Steppergang, DocCheck: Peroneusparese)"
 ausfall = ["tibialis-anterior", "extensor-digitorum-longus", "extensor-hallucis-longus", "fibularis-longus", "fibularis-brevis"]
 schwach = []
 
@@ -43,17 +43,17 @@ genau = true
 
 [[engstelle.satz]]
 text = "läuft im **Sulcus nervi ulnaris** zwischen Epicondylus medialis und Olecranon (**hinter dem Epicondylus medialis**, hier als Strang tastbar; Stoß löst Schmerz und stromschlagähnliches Gefühl aus, „Musikantenknochen“)"
-quelle = "Abschnitt 5b, N. ulnaris"
+quelle = "Zusammenfassung, Abschnitt 5b, N. ulnaris"
 
 [[engstelle.satz]]
 text = "**Ulnarisrinnensyndrom** (Sulcus nervi ulnaris, DC, WP)"
-quelle = "Abschnitt 5b, N. ulnaris (Engstellen)"
+quelle = "Zusammenfassung, Abschnitt 5b, N. ulnaris (Engstellen)"
 
 [engstelle.bild]
 art = "bild"
 titel = "Krallenhand"
 zeichen = "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben"
-quelle = "Abschnitt 8a (DC Krallenhand, DC Ulnarisparese)"
+quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Krallenhand, DocCheck: Ulnarisparese)"
 # am Ellenbogen = proximale Lähmung: zusätzlich Flexor carpi ulnaris und Flexor digitorum profundus
 ausfall = ["interossei-dorsales-manus", "interossei-palmares", "lumbricales-manus", "adductor-pollicis", "abductor-digiti-minimi-manus", "flexor-digiti-minimi-brevis-manus", "opponens-digiti-minimi-manus", "flexor-carpi-ulnaris", "flexor-digitorum-profundus"]
 schwach = []
@@ -68,18 +68,18 @@ genau = false
 
 [[engstelle.satz]]
 text = "in den **Canalis/Sulcus nervi radialis** um die Rückseite des Humerus; WP: in der Mitte des Oberarms zwischen Caput laterale und mediale des Triceps, **direkt dem Knochen aufliegend**"
-quelle = "Abschnitt 5b, N. radialis"
+quelle = "Zusammenfassung, Abschnitt 5b, N. radialis"
 
 [[engstelle.satz]]
 text = "mittlere Radialislähmung „Parkbanklähmung“ im Sulcus radialis"
-quelle = "Abschnitt 8a (DC Fallhand)"
+quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Fallhand)"
 
 [engstelle.bild]
 art = "bild"
 titel = "Fallhand"
 zeichen = "Hand hängt schlaff herab, Dorsalextension im Handgelenk nicht oder kaum möglich"
-quelle = "Abschnitt 8a (DC Fallhand, DC Radialisparese)"
-hinweis = "Je weiter distal die Läsion, desto weniger fallen aus; die Ellenbogenstreckung (Triceps) fällt nur bei proximaler Schädigung aus (DC)."
+quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Fallhand, DocCheck: Radialisparese)"
+hinweis = "Je weiter distal die Läsion, desto weniger fallen aus; die Ellenbogenstreckung (Triceps) fällt nur bei proximaler Schädigung aus (DocCheck)."
 ausfall = ["anconeus", "brachioradialis", "extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "extensor-indicis", "abductor-pollicis-longus", "supinator", "extensor-digitorum", "extensor-pollicis-longus", "extensor-pollicis-brevis", "extensor-carpi-ulnaris", "extensor-digiti-minimi"]
 schwach = ["triceps-brachii-caput-longum", "triceps-brachii-caput-laterale", "triceps-brachii-caput-mediale"]
 
@@ -93,18 +93,18 @@ genau = false
 
 [[engstelle.satz]]
 text = "**R. profundus** (motorisch): **durchbohrt den M. supinator** (Supinatorloge), windet sich um den Radius in die Extensorenloge"
-quelle = "Abschnitt 5b, N. radialis"
+quelle = "Zusammenfassung, Abschnitt 5b, N. radialis"
 
 [[engstelle.satz]]
 text = "**Untere Radialislähmung** durch Kompression in der **Supinatorloge** (Supinatortunnel-Syndrom, DC)"
-quelle = "Abschnitt 5b, N. radialis (Ausfall)"
+quelle = "Zusammenfassung, Abschnitt 5b, N. radialis (Ausfall)"
 
 [engstelle.bild]
 art = "bild"
 titel = "Supinatortunnel-Syndrom"
 zeichen = "Lähmung der langen Finger- und Daumenstrecker, vor allem 3. und 4. Finger, Supinator fakultativ; Extensor carpi radialis und Haut bleiben verschont"
-quelle = "Abschnitt 8c, N. radialis (DC Supinatorsyndrom)"
-hinweis = "Welche Daumenstrecker genau, nennt DC nicht; gezeigt wird der Extensor pollicis longus."
+quelle = "Zusammenfassung, Abschnitt 8c, N. radialis (DocCheck: Supinatorsyndrom)"
+hinweis = "Welche Daumenstrecker genau, nennt DocCheck nicht; gezeigt wird der Extensor pollicis longus."
 ausfall = ["extensor-digitorum", "extensor-pollicis-longus"]
 schwach = ["supinator"]
 
@@ -118,18 +118,18 @@ genau = false
 
 [[engstelle.satz]]
 text = "Druckerhöhung im Karpaltunnel komprimiert den N. medianus; **nächtliche** Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur"
-quelle = "Abschnitt 8b (DC Karpaltunnelsyndrom)"
+quelle = "Zusammenfassung, Abschnitt 8b (DocCheck: Karpaltunnelsyndrom)"
 
 [[engstelle.satz]]
 text = "**unter dem Retinaculum flexorum durch den Canalis carpi (Karpaltunnel)** in die Hohlhand"
-quelle = "Abschnitt 5b, N. medianus"
+quelle = "Zusammenfassung, Abschnitt 5b, N. medianus"
 
 [engstelle.bild]
 art = "bild"
 titel = "Thenaratrophie (Karpaltunnelsyndrom)"
 zeichen = "bei längerem Bestehen Atrophie der Thenarmuskulatur"
-quelle = "Abschnitt 8b, 8a (Medianus-Thenar: Abductor pollicis brevis, Opponens pollicis)"
-hinweis = "Die Fingerbeuger sind nicht betroffen, ihre Fasern gehen vor dem Karpaltunnel ab (DC)."
+quelle = "Zusammenfassung, Abschnitt 8b, 8a (Medianus-Thenar: Abductor pollicis brevis, Opponens pollicis)"
+hinweis = "Die Fingerbeuger sind nicht betroffen, ihre Fasern gehen vor dem Karpaltunnel ab (DocCheck)."
 ausfall = ["abductor-pollicis-brevis", "opponens-pollicis"]
 schwach = []
 
@@ -143,17 +143,17 @@ genau = false
 
 [[engstelle.satz]]
 text = "durch die **Guyon-Loge (Canalis ulnaris)** über dem Retinaculum flexorum, ulnar begrenzt vom Os pisiforme, radial vom Hamulus ossis hamati, palmar vom Lig. palmare carpi und M. palmaris brevis"
-quelle = "Abschnitt 5b, N. ulnaris"
+quelle = "Zusammenfassung, Abschnitt 5b, N. ulnaris"
 
 [[engstelle.satz]]
 text = "**Loge-de-Guyon-Syndrom** (DC, WP)"
-quelle = "Abschnitt 5b, N. ulnaris (Engstellen)"
+quelle = "Zusammenfassung, Abschnitt 5b, N. ulnaris (Engstellen)"
 
 [engstelle.bild]
 art = "bild"
 titel = "Krallenhand"
 zeichen = "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben"
-quelle = "Abschnitt 8a (DC Krallenhand: Handgelenk, Loge-de-Guyon-Syndrom)"
+quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Krallenhand: Handgelenk, Loge-de-Guyon-Syndrom)"
 hinweis = "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle)."
 ausfall = ["interossei-dorsales-manus", "interossei-palmares", "lumbricales-manus", "adductor-pollicis", "abductor-digiti-minimi-manus", "flexor-digiti-minimi-brevis-manus", "opponens-digiti-minimi-manus"]
 schwach = []
@@ -168,16 +168,16 @@ genau = true
 
 [[engstelle.satz]]
 text = "Durch das **Foramen infrapiriforme**, unter dem Gluteus maximus nach unten"
-quelle = "Abschnitt 5, N. ischiadicus"
+quelle = "Zusammenfassung, Abschnitt 5, N. ischiadicus"
 
 [[engstelle.satz]]
 text = "**Piriformis-Syndrom** = Irritation des N. ischiadicus durch den Muskel (DC)"
-quelle = "Abschnitt 8c, Piriformis"
+quelle = "Zusammenfassung, Abschnitt 8c, Piriformis"
 
 [engstelle.bild]
 art = "gebiet"
 titel = "Ausfall N. ischiadicus"
-hinweis = "DC nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet."
+hinweis = "DocCheck nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet."
 ausfall = ["@gebiet"]
 schwach = []
 
@@ -191,17 +191,17 @@ genau = false
 
 [[engstelle.satz]]
 text = "gibt vor dem Durchtritt Äste zu Iliopsoas und Pectineus ab (DC), dann durch die **Lacuna musculorum** → Sartorius, Quadriceps femoris"
-quelle = "Abschnitt 5, N. femoralis"
+quelle = "Zusammenfassung, Abschnitt 5, N. femoralis"
 
 [[engstelle.satz]]
 text = "unter dem Leistenband, lateral (Grenze: Arcus iliopectineus)"
-quelle = "Abschnitt 5, Durchtrittsstellen"
+quelle = "Zusammenfassung, Abschnitt 5, Durchtrittsstellen"
 
 [engstelle.bild]
 art = "bild"
 titel = "Lähmung N. femoralis"
 zeichen = "Knie lässt sich nicht strecken, das Bein knickt beim Auftreten ein"
-quelle = "Abschnitt 8a (DC N. femoralis, DC Femoralisparese)"
+quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: N. femoralis, DocCheck: Femoralisparese)"
 hinweis = "Hoher Schaden im Becken (vor der Lacuna): zusätzlich Iliopsoas und Pectineus."
 ausfall = ["rectus-femoris", "vastus-medialis", "vastus-lateralis", "vastus-intermedius", "sartorius"]
 schwach = []
@@ -216,17 +216,17 @@ genau = false
 
 [[engstelle.satz]]
 text = "Tarsaltunnelsyndrom (Kompression im Canalis malleolaris: Fußsohlenschmerz, Sensibilitätsstörung, selten Parese der kurzen Fußmuskeln)"
-quelle = "Abschnitt 8c (DC N. tibialis)"
+quelle = "Zusammenfassung, Abschnitt 8c (DocCheck: N. tibialis)"
 
 [[engstelle.satz]]
 text = "Hinter dem Malleolus medialis durch den **Tarsaltunnel**"
-quelle = "Abschnitt 5, N. tibialis"
+quelle = "Zusammenfassung, Abschnitt 5, N. tibialis"
 
 [engstelle.bild]
 art = "bild"
 titel = "Tarsaltunnelsyndrom"
-quelle = "Abschnitt 8c, 8a (alle kurzen Fußsohlenmuskeln über die Nn. plantares)"
-hinweis = "Selten: Parese der kurzen Fußmuskeln (DC)."
+quelle = "Zusammenfassung, Abschnitt 8c, 8a (alle kurzen Fußsohlenmuskeln über die Nn. plantares)"
+hinweis = "Selten: Parese der kurzen Fußmuskeln (DocCheck)."
 ausfall = ["abductor-hallucis", "flexor-hallucis-brevis", "flexor-digitorum-brevis", "lumbricales", "adductor-hallucis", "quadratus-plantae", "interossei-plantares", "interossei-dorsales", "abductor-digiti-minimi", "flexor-digiti-minimi-brevis", "opponens-digiti-minimi"]
 schwach = []
 
@@ -240,17 +240,17 @@ genau = false
 
 [[engstelle.satz]]
 text = "Die Wurzeln ziehen durch die **hintere Skalenuslücke** (Spalt zwischen M. scalenus anterior und medius)"
-quelle = "Abschnitt 5b, Plexus brachialis"
+quelle = "Zusammenfassung, Abschnitt 5b, Plexus brachialis"
 
 [[engstelle.satz]]
 text = "**Engstelle:** die hintere Skalenuslücke (**Skalenussyndrom**; WP: ulnare Seite von Unterarm und Hand schmerzhaft, bei hängendem Arm schlimmer, Zyanose und Ödem, Adson-Test positiv)"
-quelle = "Abschnitt 5b, Plexus brachialis (Ausfall)"
+quelle = "Zusammenfassung, Abschnitt 5b, Plexus brachialis (Ausfall)"
 
 [engstelle.bild]
 art = "bild"
 titel = "Untere Plexuslähmung (Klumpke)"
 zeichen = "Schlaffe Lähmung der kleinen Handmuskeln, Atrophie von Hypothenar und Zwischenknochenräumen, bei ausgeprägter Parese **Krallenhand**"
-quelle = "Abschnitt 8a (DC Klumpke-Lähmung; Ursache u. a. Skalenus-Syndrom)"
+quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Klumpke-Lähmung; Ursache u. a. Skalenus-Syndrom)"
 hinweis = "Zweitrangig (blasser): Flexor digitorum profundus, Flexor carpi ulnaris, Flexor pollicis longus."
 ausfall = ["interossei-palmares", "interossei-dorsales-manus", "abductor-pollicis-brevis", "flexor-pollicis-brevis", "opponens-pollicis", "adductor-pollicis", "abductor-digiti-minimi-manus"]
 schwach = ["flexor-digitorum-profundus", "flexor-carpi-ulnaris", "flexor-pollicis-longus"]
@@ -265,11 +265,11 @@ genau = true
 
 [[engstelle.satz]]
 text = "tritt durch die **laterale Achsellücke** (DC: seitlich vom Humerus und langen Trizepskopf eingefasst, der Nerv überquert den Teres major; WP: zwischen Humerus und langem Trizepskopf, oberhalb des Teres major) unter den Deltoideus"
-quelle = "Abschnitt 5b, N. axillaris"
+quelle = "Zusammenfassung, Abschnitt 5b, N. axillaris"
 
 [[engstelle.satz]]
 text = "Das Collum chirurgicum bricht besonders häufig, der Nerv ist bei Oberarmbrüchen gefährdet (Bruchstücke, Kallus), bei Schulterluxation kann er überdehnt werden."
-quelle = "Abschnitt 5b, N. axillaris (WP)"
+quelle = "Zusammenfassung, Abschnitt 5b, N. axillaris (Wikipedia)"
 
 [engstelle.bild]
 art = "gebiet"
@@ -288,15 +288,15 @@ genau = false
 
 [[engstelle.satz]]
 text = "**unter dem Lig. transversum scapulae superius durch die Incisura scapulae** (die A. suprascapularis zieht darüber)"
-quelle = "Abschnitt 5b, N. suprascapularis"
+quelle = "Zusammenfassung, Abschnitt 5b, N. suprascapularis"
 
 [[engstelle.satz]]
 text = "Ausfall bzw. Engstelle: **Incisura-scapulae-Syndrom** (DC, WP); WP: Ausfall der Rotatorenmanschette, erhöhte Luxationsgefahr des Humeruskopfes."
-quelle = "Abschnitt 5b, N. suprascapularis"
+quelle = "Zusammenfassung, Abschnitt 5b, N. suprascapularis"
 
 [engstelle.bild]
 art = "gebiet"
 titel = "Ausfall N. suprascapularis"
-hinweis = "Je nach Ort der Schädigung fallen Supraspinatus und/oder Infraspinatus aus (WP)."
+hinweis = "Je nach Ort der Schädigung fallen Supraspinatus und/oder Infraspinatus aus (Wikipedia)."
 ausfall = ["supraspinatus", "infraspinatus"]
 schwach = []

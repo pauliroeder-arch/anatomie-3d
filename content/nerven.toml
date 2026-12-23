@@ -89,7 +89,7 @@ latein = "Plexus sacralis"
 plexus = "Plexus sacralis"
 zanatomy = ["Nerve to piriformis muscle.r", "Nerve to quadratus femoris muscle.r"]
 karte = [
-  { titel = "Segmente", text = "Skript: L5–S3, viele Lehrbücher: L4–S4" },
+  { titel = "Segmente", text = "L5–S3, dazu Anteile von L4 und S4 (DC)" },
   { titel = "Verlauf", text = "liegt an der hinteren Beckenwand vor dem M. piriformis" },
 ]
 mehr = [

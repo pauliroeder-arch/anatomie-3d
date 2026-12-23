@@ -42,7 +42,8 @@ async function mitKarte(t, id, breite, hoehe) {
 }
 const stand = (seite) => seite.evaluate(() => {
   const id = window.__atlas.auswahl();
-  const p = id && window.__atlas.bildschirmPosition(id);
+  const { viewer, gefaesse } = window.__atlas;
+  const p = id && viewer.bildschirmPosition(gefaesse.struktur(id) ? gefaesse.netz().rahmen(id).mitte : id);
   return {
     auswahl: id,
     karte: document.getElementById("karte").hidden ? null : document.querySelector("#karte h2").textContent,
@@ -204,4 +205,46 @@ test("Nach einem Fall am Handy sitzt das ganze Modell wieder wie vorher, nicht n
   await seite.waitForTimeout(600);
   const nachher = await lage();
   assert.ok(Math.hypot(nachher[0] - vorher[0], nachher[1] - vorher[1]) < 5, `vorher ${vorher}, nachher ${nachher}`);
+});
+
+/** Gefäßkarte offen, Gefäß geladen und angeflogen. */
+async function mitGefaess(t, breite, hoehe) {
+  const g = await mitKarte(t, "a-femoralis-r", breite, hoehe);
+  await g.seite.waitForFunction(() => window.__atlas.gefaesse.netz());
+  await g.seite.waitForTimeout(500);
+  return g;
+}
+
+test("Auch eine Gefäßkarte weicht jeder Übung und kommt mit ihrem Blick zurück", { timeout: 120_000 }, async (t) => {
+  for (const groesse of [HANDY, GROSS]) {
+    const { seite, konsolenfehler } = await mitGefaess(t, ...groesse);
+    const vorher = await stand(seite);
+    assert.deepEqual([vorher.auswahl, vorher.karte], ["a-femoralis-r", "A. femoralis"]);
+    const uebungen = {
+      Prüfung: [() => window.__atlas.pruefung.oeffne(), () => window.__atlas.pruefung.schliesse()],
+      Fälle: [() => void window.__atlas.faelle.oeffne(), () => window.__atlas.faelle.schliesse()],
+      Tasten: [() => window.__atlas.tasten.starte(), () => window.__atlas.tasten.beende()],
+      Bewegungen: [() => void window.__atlas.bewegung.uebeAlles(), () => window.__atlas.bewegung.schliesse()],
+    };
+    for (const [name, [auf, zu]] of Object.entries(uebungen)) {
+      await seite.evaluate(auf);
+      await seite.waitForTimeout(300);
+      assert.equal(await seite.evaluate(() => window.__atlas.gefaesse.auswahl()), null, `${name}: das Gefäß weicht`);
+      assert.notEqual(await seite.evaluate(() => (document.getElementById("karte").hidden ? null : document.querySelector("#karte h2").textContent)), "A. femoralis", name);
+      await seite.evaluate(zu);
+      await seite.waitForTimeout(500);
+      await ruhig(seite);
+      assert.deepEqual(await stand(seite), vorher, `nach ${name} (${groesse})`);
+    }
+    assert.deepEqual(konsolenfehler, []);
+  }
+});
+
+test("Gedreht mit offener Gefäßkarte: das Gefäß liegt nicht unter der Karte", { timeout: 90_000 }, async (t) => {
+  const { seite } = await mitGefaess(t, ...HANDY_QUER);
+  await seite.setViewportSize({ width: 390, height: 844 });
+  await seite.waitForTimeout(800);
+  const { bild } = await stand(seite);
+  const oben = await seite.evaluate(() => document.getElementById("karte").getBoundingClientRect().top);
+  assert.ok(bild[1] > 60 && bild[1] < oben - 20, `A. femoralis bei y ${bild[1]}, Karte ab ${oben}`);
 });

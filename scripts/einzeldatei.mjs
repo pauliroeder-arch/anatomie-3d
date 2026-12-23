@@ -24,7 +24,7 @@ export const OPTIONALE_MODELLE = new Set(["organe"]);
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
  *  etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, physiologie, modellUrls, version }) {
+export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, physiologie, modellUrls, version }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
   if (version !== undefined && !/^[\w.-]{1,40}$/.test(version)) throw new Error(`Versionsstand ${JSON.stringify(version)} ungültig`);
   if (version !== undefined && html.split(VERSION_META).length !== 2) throw new Error(`app/index.html: ${VERSION_META} genau einmal erwartet`);
@@ -49,6 +49,7 @@ export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, t
         (bewegungen ? `<script type="application/json" id="daten-bewegungen">${JSON.stringify(bewegungen).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (tasten ? `<script type="application/json" id="daten-tasten">${JSON.stringify(tasten).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (faelle ? `<script type="application/json" id="daten-faelle">${JSON.stringify(faelle).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (gefaesse ? `<script type="application/json" id="daten-gefaesse">${JSON.stringify(gefaesse).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (physiologie ? `<script type="application/json" id="daten-physiologie">${JSON.stringify(physiologie).replaceAll("<", "\\u003c")}</script>\n` : "") +
         `<script type="application/json" id="modell-urls">${JSON.stringify(modellUrls)}</script>\n` +
         "</body>",
@@ -72,9 +73,10 @@ export function eigeneAdressen(html) {
 }
 
 /** Liest scripts/modell-assets.json und prüft die sha256 jeder app/models/*.glb dagegen. Gibt Name → URL zurück.
- *  Ein Modell, das geändert, aber nicht neu hochgeladen wurde, bricht den Bau ab. */
+ *  Ein Modell, das geändert, aber nicht neu hochgeladen wurde, bricht den Bau ab; die Meldung nennt alle auf einmal. */
 export async function pruefeModellAssets(assets, ordner = APP) {
   const urls = {};
+  const offen = [];
   for (const [name, pfad] of Object.entries(MODELLE)) {
     const datei = pfad.split("/").pop();
     const bytes = await readFile(new URL(pfad, ordner)).catch((fehler) => {
@@ -84,12 +86,11 @@ export async function pruefeModellAssets(assets, ordner = APP) {
     });
     if (!bytes) continue;
     const eintrag = assets[name];
-    if (!eintrag?.url || !eintrag.sha256) throw new Error(`${datei}: kein Eintrag in scripts/modell-assets.json – als Asset hochladen und eintragen`);
-    if (createHash("sha256").update(bytes).digest("hex") !== eintrag.sha256) {
-      throw new Error(`${datei} geändert – neu als Asset hochladen und scripts/modell-assets.json aktualisieren`);
-    }
-    urls[name] = eintrag.url;
+    if (!eintrag?.url || !eintrag.sha256) offen.push(`${datei}: kein Eintrag in scripts/modell-assets.json – als Asset hochladen und eintragen`);
+    else if (createHash("sha256").update(bytes).digest("hex") !== eintrag.sha256) offen.push(`${datei} geändert – neu als Asset hochladen und scripts/modell-assets.json aktualisieren`);
+    else urls[name] = eintrag.url;
   }
+  if (offen.length) throw new Error(offen.join("\n"));
   return urls;
 }
 
@@ -103,9 +104,10 @@ export function gitKurz() {
   }
 }
 
-/** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map). */
-export async function baueEinzeldatei() {
-  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, physiologie, assets, buendel] = await Promise.all([
+/** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map).
+ *  `modellUrls`: Platzhalter statt der geprüften Assets, nur zum Messen der Seite (Tests), solange ein Modell nicht hochgeladen ist. */
+export async function baueEinzeldatei({ modellUrls } = {}) {
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, physiologie, assets, buendel] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
@@ -113,6 +115,7 @@ export async function baueEinzeldatei() {
     readFile(new URL("data/bewegungen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/tasten.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/faelle.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/gefaesse.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/physiologie.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("modell-assets.json", import.meta.url), "utf8").then(JSON.parse),
     build({
@@ -120,13 +123,14 @@ export async function baueEinzeldatei() {
       bundle: true,
       format: "esm",
       charset: "utf8",
+      minifyWhitespace: true, // nur Einrückung und Umbrüche; Namen bleiben lesbar
       external: ["three", "three/addons/*"],
       write: false,
       logLevel: "silent",
     }),
   ]);
-  const modellUrls = await pruefeModellAssets(assets);
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, physiologie, modellUrls, version: gitKurz() });
+  modellUrls ??= await pruefeModellAssets(assets);
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, physiologie, modellUrls, version: gitKurz() });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;

@@ -86,7 +86,7 @@ test("Lähmungsbild: nur für Nerven mit Engstellen in den Daten", async () => {
 
 test("Quellen: Links bleiben Links, die Zusammenfassung wird benannt", () => {
   assert.deepEqual(quellenTeile(["zusammenfassung 8a Fallhand", "https://flexikon.doccheck.com/de/Fallhand", "https://de.wikipedia.org/wiki/Trendelenburg-Zeichen", "javascript:alert(1)"]), [
-    { titel: "Zusammenfassung 8a Fallhand", url: null },
+    { titel: "Zusammenfassung, Abschnitt 8a: Fallhand", url: null },
     { titel: "DocCheck: Fallhand", url: "https://flexikon.doccheck.com/de/Fallhand" },
     { titel: "Wikipedia: Trendelenburg-Zeichen", url: "https://de.wikipedia.org/wiki/Trendelenburg-Zeichen" },
     { titel: "javascript:alert(1)", url: null },

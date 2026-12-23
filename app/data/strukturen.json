@@ -3506,6 +3506,10 @@
    "im_skript": false,
    "stichworte": [
     "LWK 1"
+   ],
+   "alltag": [
+    "Hexenschuss",
+    "Lumbago"
    ]
   },
   {
@@ -3545,6 +3549,10 @@
    "im_skript": false,
    "stichworte": [
     "LWK 2"
+   ],
+   "alltag": [
+    "Hexenschuss",
+    "Lumbago"
    ]
   },
   {
@@ -3584,6 +3592,10 @@
    "im_skript": false,
    "stichworte": [
     "LWK 3"
+   ],
+   "alltag": [
+    "Hexenschuss",
+    "Lumbago"
    ]
   },
   {
@@ -3623,6 +3635,10 @@
    "im_skript": false,
    "stichworte": [
     "LWK 4"
+   ],
+   "alltag": [
+    "Hexenschuss",
+    "Lumbago"
    ]
   },
   {
@@ -3660,6 +3676,10 @@
    "im_skript": false,
    "stichworte": [
     "LWK 5"
+   ],
+   "alltag": [
+    "Hexenschuss",
+    "Lumbago"
    ]
   },
   {
@@ -4092,6 +4112,9 @@
    "im_skript": true,
    "stichworte": [
     "Os calcis"
+   ],
+   "alltag": [
+    "Fersensporn"
    ]
   },
   {
@@ -4132,6 +4155,9 @@
    "im_skript": true,
    "stichworte": [
     "Os calcis"
+   ],
+   "alltag": [
+    "Fersensporn"
    ]
   },
   {
@@ -7389,6 +7415,9 @@
    "im_skript": true,
    "stichworte": [
     "HWK 1"
+   ],
+   "alltag": [
+    "Schleudertrauma"
    ]
   },
   {
@@ -7429,6 +7458,9 @@
    "im_skript": true,
    "stichworte": [
     "HWK 2"
+   ],
+   "alltag": [
+    "Schleudertrauma"
    ]
   },
   {
@@ -7460,6 +7492,9 @@
    "im_skript": true,
    "stichworte": [
     "HWK 3"
+   ],
+   "alltag": [
+    "Schleudertrauma"
    ]
   },
   {
@@ -7491,6 +7526,9 @@
    "im_skript": true,
    "stichworte": [
     "HWK 4"
+   ],
+   "alltag": [
+    "Schleudertrauma"
    ]
   },
   {
@@ -7522,6 +7560,9 @@
    "im_skript": true,
    "stichworte": [
     "HWK 5"
+   ],
+   "alltag": [
+    "Schleudertrauma"
    ]
   },
   {
@@ -7553,6 +7594,9 @@
    "im_skript": true,
    "stichworte": [
     "HWK 6"
+   ],
+   "alltag": [
+    "Schleudertrauma"
    ]
   },
   {
@@ -7590,6 +7634,9 @@
    "im_skript": true,
    "stichworte": [
     "HWK 7"
+   ],
+   "alltag": [
+    "Schleudertrauma"
    ]
   },
   {
@@ -14040,7 +14087,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schienbeinkante"
+   ]
   },
   {
    "id": "margo-anterior-tibiae-l",
@@ -14072,7 +14122,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Schienbeinkante"
+   ]
   },
   {
    "id": "malleolus-medialis",
@@ -18057,7 +18110,11 @@
      "flexor-carpi-ulnaris-r",
      "flexor-digitorum-superficialis-r"
     ]
-   }
+   },
+   "alltag": [
+    "Golferarm",
+    "Golferellenbogen"
+   ]
   },
   {
    "id": "epicondylus-medialis-humeri-l",
@@ -18100,7 +18157,11 @@
      "flexor-carpi-ulnaris-l",
      "flexor-digitorum-superficialis-l"
     ]
-   }
+   },
+   "alltag": [
+    "Golferarm",
+    "Golferellenbogen"
+   ]
   },
   {
    "id": "epicondylus-lateralis-humeri",
@@ -18143,7 +18204,11 @@
      "extensor-carpi-ulnaris-r",
      "supinator-r"
     ]
-   }
+   },
+   "alltag": [
+    "Tennisarm",
+    "Tennisellenbogen"
+   ]
   },
   {
    "id": "epicondylus-lateralis-humeri-l",
@@ -18186,7 +18251,11 @@
      "extensor-carpi-ulnaris-l",
      "supinator-l"
     ]
-   }
+   },
+   "alltag": [
+    "Tennisarm",
+    "Tennisellenbogen"
+   ]
   },
   {
    "id": "sulcus-nervi-ulnaris",
@@ -18219,7 +18288,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "stichworte": [
+   "alltag": [
     "Musikantenknochen",
     "Musikknochen"
    ]
@@ -18255,7 +18324,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "stichworte": [
+   "alltag": [
     "Musikantenknochen",
     "Musikknochen"
    ]
@@ -23822,7 +23891,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "sehne"
+   "aussehen": "sehne",
+   "alltag": [
+    "Achillessehnenriss"
+   ]
   },
   {
    "id": "tendo-calcaneus-l",
@@ -23855,7 +23927,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "sehne"
+   "aussehen": "sehne",
+   "alltag": [
+    "Achillessehnenriss"
+   ]
   },
   {
    "id": "tractus-iliotibialis-r",
@@ -23890,6 +23965,9 @@
    "aussehen": "sehne",
    "stichworte": [
     "iliotibiales Band"
+   ],
+   "alltag": [
+    "Läuferknie"
    ]
   },
   {
@@ -23925,6 +24003,9 @@
    "aussehen": "sehne",
    "stichworte": [
     "iliotibiales Band"
+   ],
+   "alltag": [
+    "Läuferknie"
    ]
   },
   {
@@ -26578,7 +26659,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "alltag": [
+    "Tennisarm",
+    "Tennisellenbogen"
+   ]
   },
   {
    "id": "extensor-carpi-radialis-brevis-l",
@@ -26611,7 +26696,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "alltag": [
+    "Tennisarm",
+    "Tennisellenbogen"
+   ]
   },
   {
    "id": "extensor-digitorum-r",
@@ -27836,7 +27925,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "alltag": [
+    "Sixpack",
+    "Waschbrettbauch"
+   ]
   },
   {
    "id": "rectus-abdominis-l",
@@ -27869,7 +27962,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "alltag": [
+    "Sixpack",
+    "Waschbrettbauch"
+   ]
   },
   {
    "id": "obliquus-externus-abdominis-r",
@@ -31226,6 +31323,10 @@
    "aussehen": "band",
    "stichworte": [
     "LCA"
+   ],
+   "alltag": [
+    "Kreuzbandriss",
+    "Kreuzbandruptur"
    ]
   },
   {
@@ -31260,6 +31361,10 @@
    "aussehen": "band",
    "stichworte": [
     "LCA"
+   ],
+   "alltag": [
+    "Kreuzbandriss",
+    "Kreuzbandruptur"
    ]
   },
   {
@@ -31294,6 +31399,10 @@
    "aussehen": "band",
    "stichworte": [
     "LCP"
+   ],
+   "alltag": [
+    "Kreuzbandriss",
+    "Kreuzbandruptur"
    ]
   },
   {
@@ -31328,6 +31437,10 @@
    "aussehen": "band",
    "stichworte": [
     "LCP"
+   ],
+   "alltag": [
+    "Kreuzbandriss",
+    "Kreuzbandruptur"
    ]
   },
   {
@@ -31519,6 +31632,9 @@
    "aussehen": "faserknorpel",
    "stichworte": [
     "Menisken"
+   ],
+   "alltag": [
+    "Meniskusriss"
    ]
   },
   {
@@ -31552,6 +31668,9 @@
    "aussehen": "faserknorpel",
    "stichworte": [
     "Menisken"
+   ],
+   "alltag": [
+    "Meniskusriss"
    ]
   },
   {
@@ -31584,6 +31703,9 @@
    "aussehen": "faserknorpel",
    "stichworte": [
     "Menisken"
+   ],
+   "alltag": [
+    "Meniskusriss"
    ]
   },
   {
@@ -31616,6 +31738,9 @@
    "aussehen": "faserknorpel",
    "stichworte": [
     "Menisken"
+   ],
+   "alltag": [
+    "Meniskusriss"
    ]
   },
   {
@@ -32325,6 +32450,9 @@
    "stichworte": [
     "Plantarfaszie",
     "Fußsohlensehnenplatte"
+   ],
+   "alltag": [
+    "Fersensporn"
    ]
   },
   {
@@ -32366,6 +32494,9 @@
    "stichworte": [
     "Plantarfaszie",
     "Fußsohlensehnenplatte"
+   ],
+   "alltag": [
+    "Fersensporn"
    ]
   },
   {
@@ -33537,9 +33668,11 @@
    ],
    "im_skript": true,
    "aussehen": "band",
-   "stichworte": [
+   "alltag": [
     "Karpaltunnel",
-    "Canalis carpi",
+    "Canalis carpi"
+   ],
+   "stichworte": [
     "Halteband"
    ]
   },
@@ -33584,9 +33717,11 @@
    ],
    "im_skript": true,
    "aussehen": "band",
-   "stichworte": [
+   "alltag": [
     "Karpaltunnel",
-    "Canalis carpi",
+    "Canalis carpi"
+   ],
+   "stichworte": [
     "Halteband"
    ]
   },
@@ -33962,7 +34097,10 @@
     "Nucleus pulposus"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "alltag": [
+    "Bandscheibenvorfall"
+   ]
   },
   {
    "id": "lig-capitis-costae-radiatum-r",
@@ -35482,7 +35620,10 @@
     "Gelenkkapsel"
    ],
    "im_skript": false,
-   "aussehen": "kapsel"
+   "aussehen": "kapsel",
+   "alltag": [
+    "Hammerzehe"
+   ]
   },
   {
    "id": "capsulae-interphalangeales-pedis-l",
@@ -35506,7 +35647,10 @@
     "Gelenkkapsel"
    ],
    "im_skript": false,
-   "aussehen": "kapsel"
+   "aussehen": "kapsel",
+   "alltag": [
+    "Hammerzehe"
+   ]
   },
   {
    "id": "capsula-humeri-r",
@@ -36096,7 +36240,10 @@
     "Poupart-Band"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Leistenbruch"
+   ]
   },
   {
    "id": "lig-inguinale-l",
@@ -36134,7 +36281,10 @@
     "Poupart-Band"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Leistenbruch"
+   ]
   },
   {
    "id": "lig-transversum-acetabuli-r",
@@ -44553,7 +44703,7 @@
    "region": "Plexus sacralis",
    "seite": "rechts",
    "kern": [
-    "**Segmente:** Skript: L5–S3, viele Lehrbücher: L4–S4",
+    "**Segmente:** L5–S3, dazu Anteile von L4 und S4 (DC)",
     "**Verlauf:** liegt an der hinteren Beckenwand vor dem M. piriformis"
    ],
    "mehr": [
@@ -44696,7 +44846,7 @@
    "region": "Plexus sacralis",
    "seite": "links",
    "kern": [
-    "**Segmente:** Skript: L5–S3, viele Lehrbücher: L4–S4",
+    "**Segmente:** L5–S3, dazu Anteile von L4 und S4 (DC)",
     "**Verlauf:** liegt an der hinteren Beckenwand vor dem M. piriformis"
    ],
    "mehr": [
@@ -47615,9 +47765,12 @@
    ],
    "gebiet_schwach": [],
    "konstruiert": false,
-   "stichworte": [
+   "alltag": [
     "Karpaltunnel",
     "Canalis carpi",
+    "Karpaltunnelsyndrom"
+   ],
+   "stichworte": [
     "Mediannerv",
     "Mittelarmnerv",
     "mittlerer Armnerv"
@@ -47692,9 +47845,12 @@
    ],
    "gebiet_schwach": [],
    "konstruiert": false,
-   "stichworte": [
+   "alltag": [
     "Karpaltunnel",
     "Canalis carpi",
+    "Karpaltunnelsyndrom"
+   ],
+   "stichworte": [
     "Mediannerv",
     "Mittelarmnerv",
     "mittlerer Armnerv"
@@ -47765,9 +47921,11 @@
    ],
    "gebiet_schwach": [],
    "konstruiert": false,
-   "stichworte": [
+   "alltag": [
     "Musikantenknochen",
-    "Musikknochen",
+    "Musikknochen"
+   ],
+   "stichworte": [
     "Ellennerv"
    ]
   },
@@ -47836,9 +47994,11 @@
    ],
    "gebiet_schwach": [],
    "konstruiert": false,
-   "stichworte": [
+   "alltag": [
     "Musikantenknochen",
-    "Musikknochen",
+    "Musikknochen"
+   ],
+   "stichworte": [
     "Ellennerv"
    ]
   },
@@ -49601,7 +49761,10 @@
     "Kehldeckel",
     "Epiglottis"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "alltag": [
+    "Adamsapfel"
+   ]
   },
   {
    "id": "glandula-thyroidea",

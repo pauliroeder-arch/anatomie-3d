@@ -363,20 +363,21 @@ test("sehr lange Antwort: richtige Teile werden trotzdem gefunden, der Aufwand w
   const r = b("brachialis-r", "A", antwort(12));
   assert.equal(r.sicher, true);
   // Keine feste Millisekunden-Grenze (die kippt auf einem ausgelasteten Rechner), sondern ein Verhältnis: dreimal so viel
-  // Text darf höchstens ungefähr dreimal so viel kosten (Grenze ×6; ein quadratisches Wachstum gäbe ×9). Das Minimum
-  // aus mehreren Läufen schluckt Störungen durch andere Prozesse; beide Messungen leiden gleich unter der Last.
-  const dauer = (k) => {
-    const text = antwort(k);
-    let kleinste = Infinity;
-    for (let i = 0; i < 15; i++) {
-      const start = performance.now();
-      b("brachialis-r", "A", text);
-      kleinste = Math.min(kleinste, performance.now() - start);
-    }
-    return kleinste;
+  // Text darf höchstens ungefähr dreimal so viel kosten (Grenze ×6; ein quadratisches Wachstum gäbe ×9). Gemessen wird die
+  // Rechenzeit dieses Prozesses, nicht die Uhr: Wartet er auf andere, zählt das nicht mit. Kurz und lang wechseln sich ab,
+  // damit beide dieselbe Last sehen; das jeweilige Minimum schluckt den Rest.
+  const rechenzeit = (text) => {
+    const start = process.cpuUsage();
+    b("brachialis-r", "A", text);
+    const { user, system } = process.cpuUsage(start);
+    return (user + system) / 1000;
   };
-  const klein = dauer(4);
-  const gross = dauer(12);
+  const [kurz, lang] = [antwort(4), antwort(12)];
+  let [klein, gross] = [Infinity, Infinity];
+  for (let i = 0; i < 15; i++) {
+    klein = Math.min(klein, rechenzeit(kurz));
+    gross = Math.min(gross, rechenzeit(lang));
+  }
   assert.ok(gross < Math.max(klein, 0.05) * 6, `4× Text: ${klein.toFixed(2)} ms, 12× Text: ${gross.toFixed(2)} ms`);
 });
 
