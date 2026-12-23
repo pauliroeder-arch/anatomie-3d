@@ -162,7 +162,7 @@ export function serie(heute, tag) {
 export function serienText({ tage, status }) {
   if (status === "laeuft") return tage === 1 ? "1 Tag in Folge" : `${tage} Tage in Folge`;
   if (status === "neu") return "Neue Serie – du schaffst das";
-  return "Erreiche dein Tagesziel und starte eine Serie";
+  return "Tagesziel schaffen, Serie starten";
 }
 
 /** Satz zum Tagesziel. */

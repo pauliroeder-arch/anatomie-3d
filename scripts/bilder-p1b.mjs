@@ -85,7 +85,7 @@ for (const [name, breite, hoehe] of GERAETE) {
     await seite.touchscreen.tap(treffer.x, treffer.y);
     await bild(4, "zeigen-treffer");
   } else {
-    await seite.getByRole("button", { name: "Ziel zeigen" }).click();
+    await seite.getByRole("button", { name: "Weiß ich nicht" }).click();
     await bild(4, "zeigen-ziel-gezeigt");
   }
 

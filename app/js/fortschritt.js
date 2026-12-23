@@ -74,6 +74,9 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
   let bekannt = ""; // zuletzt gelesener/geschriebener Stand: nur echte Änderungen schreiben
   let schreibt = false;
   let nochmal = false;
+  let laufend = null; // das laufende Schreiben
+  let ersatz = false; // ein bewusst ersetzter Stand: das nächste Schreiben überschreibt, statt zu vereinigen
+  let ersetzungen = 0; // zählt setzeStand: ein Lesen von davor gilt danach nicht mehr
 
   // Lokaler Speicher (localStorage, try/catch): Rückfall ohne Datenbank und Zwischenspeicher; die Datenbank wird wie
   // bisher damit vereinigt. Ist er gesperrt oder voll, gilt der Stand für diese Sitzung.
@@ -111,13 +114,16 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
   }
   /** Das Feld `heute` fürs Speichern; ohne Inhalt (alle Vorgaben) fehlt es, damit alte Formate gleich bleiben. */
   const heuteFeld = () => (heuteKanon(heuteDaten) === heuteKanon(heuteLeer()) ? {} : { heute: heuteDaten });
+  /** true, wenn der Stand jetzt im Browser-Speicher steht. */
   function sichereLokal() {
     try {
       const roh = JSON.stringify({ version: 1, ...(lokalId ? { von: lokalId } : {}), geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...(grab.size ? { grab: [...grab] } : {}), ...heuteFeld() });
-      if (roh.length > LOKAL_MAX) return;
-      holeSpeicher()?.setItem(lokalSchluessel(), roh);
+      const ziel = holeSpeicher();
+      if (!ziel || roh.length > LOKAL_MAX) return false;
+      ziel.setItem(lokalSchluessel(), roh);
+      return true;
     } catch {
-      /* gesperrt oder voll: der Stand gilt dann nur für diese Sitzung */
+      return false; // gesperrt oder voll: der Stand gilt dann nur für diese Sitzung
     }
   }
   /** Die Person ist bekannt: Stand aus dem allgemeinen Schlüssel nur behalten, wenn er von ihr stammt; dazu ihr eigener Stand. */
@@ -194,17 +200,24 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     if (status !== "gespeichert" || !dokument) return;
     if (schreibt) {
       nochmal = true; // der laufende set ist schon unterwegs; der nächste nimmt die Änderung mit
-      return;
+      return laufend;
     }
+    laufend = schreibeJetzt();
+    return laufend;
+  }
+
+  async function schreibeJetzt() {
     schreibt = true;
     try {
       do {
         nochmal = false;
-        if (stand() === bekannt && !grab.size) continue;
+        if (stand() === bekannt && !grab.size && !ersatz) continue;
         // Vor jedem set neu lesen: Was ein anderes Gerät merkte, geht nicht verloren.
         const frisch = await lies();
         const mitgenommen = new Set(grab);
-        if (frisch && vereinige(frisch)) melden();
+        const ueberschreiben = ersatz;
+        ersatz = false;
+        if (frisch && !ueberschreiben && vereinige(frisch)) melden();
         const jetzt = stand();
         const entfernt = frisch ? standVon(frisch.geschafft, frisch.karten, frisch.heute) : bekannt;
         if (jetzt !== entfernt) await dokument.set({ version: 1, geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...heuteFeld() });
@@ -222,8 +235,9 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
   /** Stand neu laden und vereinigen (Fenster wieder sichtbar); während eines Schreibens übernimmt das der set. */
   async function aktualisiere() {
     if (status !== "gespeichert" || !dokument || schreibt) return;
+    const vorher = ersetzungen;
     const frisch = await lies();
-    if (!frisch || schreibt) return;
+    if (!frisch || schreibt || vorher !== ersetzungen) return;
     if (vereinige(frisch)) {
       bekannt = standVon(frisch.geschafft, frisch.karten, frisch.heute);
       melden();
@@ -284,6 +298,18 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     );
   }
 
+  /** Der ganze Lernstand als Kopie: { geschafft, karten, heute }. */
+  const auszug = () => ({ geschafft: [...geschafft], karten: structuredClone(Object.fromEntries(karten)), heute: structuredClone(heuteDaten) });
+  /** Vergleichsform ohne „zuletzt angesehen“ (das ist kein Lernfortschritt). */
+  const lernKanon = () => standVon(geschafft, Object.fromEntries(karten), { ...heuteDaten, zuletzt: null });
+  function belege(neu) {
+    geschafft.clear();
+    neu.geschafft.forEach((s) => geschafft.add(s));
+    karten.clear();
+    for (const [s, k] of Object.entries(neu.karten)) karten.set(s, { ...k });
+    heuteDaten = { ...structuredClone(neu.heute), zuletzt: heuteDaten.zuletzt };
+  }
+
   /** Neuen Heute-Stand übernehmen (nur bei echter Änderung), speichern und melden. */
   function aendereHeute(neu, { schreiben = true } = {}) {
     if (heuteKanon(neu) === heuteKanon(heuteDaten)) return;
@@ -334,6 +360,49 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
       }
       melden();
       schreibe();
+    },
+    auszug,
+    /** Setzt den ganzen Lernstand auf `neu` (geprüft, siehe sicherung.js); „zuletzt angesehen“ bleibt. Mit `ersetzen`
+     *  überschreibt er auch die Datenbank, sonst wird er dort wie immer vereinigt. Ergebnis: { ok: false, grund: "zu-gross" }
+     *  (nichts geändert) oder { ok: true, lokal (im Browser gespeichert), geschrieben (Promise: nichts blieb ungeschrieben),
+     *  gilt() (Rückgängig noch möglich: seither wurde nicht weitergelernt), zurueck() (macht es einmal rückgängig) }. */
+    setzeStand(neu, { ersetzen = false } = {}) {
+      const vorher = auszug();
+      const vorherGrab = [...grab];
+      if (JSON.stringify({ ...neu, grab: vorherGrab }).length + 2 * MAX_ID > LOKAL_MAX) return { ok: false, grund: "zu-gross" }; // Reserve für Person und Version
+      const uebernimm = (stand, ueberschreiben) => {
+        ersetzungen++;
+        if (ueberschreiben) ersatz = status === "gespeichert" && Boolean(dokument);
+        belege(stand);
+        for (const s of [...stand.geschafft, ...Object.keys(stand.karten)]) {
+          grab.delete(s);
+          ausAllgemein.geschafft.delete(s); // bewusst geladen: gehört jetzt der Person, die lädt
+          ausAllgemein.karten.delete(s);
+        }
+        ausAllgemein.heute = false;
+      };
+      uebernimm(neu, ersetzen);
+      const lokal = sichereLokal();
+      const danach = lernKanon();
+      melden();
+      const geschrieben = schreibe().then(() => status === "gespeichert" || !dokument);
+      let verbraucht = false;
+      const gilt = () => !verbraucht && lernKanon() === danach;
+      return {
+        ok: true,
+        lokal,
+        geschrieben,
+        gilt,
+        zurueck() {
+          if (!gilt()) return false;
+          verbraucht = true;
+          uebernimm(vorher, true);
+          vorherGrab.forEach((s) => grab.add(s));
+          melden();
+          schreibe();
+          return true;
+        },
+      };
     },
     /** Die Karte im Wiederholungsplan ({ fach, faellig }) oder null, wenn noch nie bewertet. */
     karte: (schluessel) => {

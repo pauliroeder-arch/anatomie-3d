@@ -1,0 +1,188 @@
+# Physiologie-Lektionen (Entwurf, erscheinen nur mit `?physio` in der Adresse).
+# Gebaut nach app/data/physiologie.json: .venv/bin/python -I scripts/baue_physiologie.py
+# Prüfung der Daten: test-js/physiologie.test.mjs (Quelle je Schritt, höchstens zwei Sätze, jede ID mit Form im Modell).
+#
+# Felder je [[lektion.schritt]]:
+#   station   0 = noch keine, 1–5 = Station im Reflexbogen, 6 = alle fünf
+#   zeigen    Knoten im 3D-Modell; GROSSBUCHSTABEN = Gruppe aus [lektion.gruppen]
+#   hervor    davon eisblau hervorgehoben; ring = kleine Struktur mit Ring (optional)
+#   rahmen, richtung, rand   Kamera: viewer.fliegeZuAus(rahmenVonObjekten(rahmen), richtung, { rand })
+#   schema    Zeichnung im Blatt: knie | spindel | bogen | querschnitt (app/js/physiologie-schema.js)
+#   bewegung  was sich darin bewegt (zustand() in derselben Datei)
+#   namen     Beschriftungen der Zeichnung: Ort in der Zeichnung = Text
+#   bild      Beschreibung der Zeichnung für Vorlesehilfen
+#   dauer     Länge der Bewegung in ms
+#   quellen   [Lexikon, Seite, Abschnitt]; DocCheck = flexikon.doccheck.com, Wikipedia = de.wikipedia.org
+#
+# Mit dem Physiologie-Skript noch abzugleichen (nicht von hier aus ändern): Segmente und Hauptsegment (DocCheck L3 sowie
+# L2 und L4, Wikipedia L2–L4), Wortwahl (Rezeptor/Sensor, Synapse/Umschaltung, Motoneuron/Vorderhornzelle).
+
+[[lektion]]
+id = "patellarsehnenreflex"
+titel = "Patellarsehnenreflex"
+kurz = "Vom Schlag auf die Sehne bis zur Kniestreckung, in 8 Schritten"
+
+[lektion.gruppen]
+QUADRICEPS = ["rectus-femoris-r", "vastus-medialis-r", "vastus-lateralis-r", "vastus-intermedius-r"]
+BEIN = ["os-coxae-r", "femur-r", "patella-r", "tibia-r", "fibula-r"]
+LWS = ["vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5", "os-sacrum"]
+MARK = ["medulla-spinalis", "conus-medullaris", "cauda-equina"]
+NERV = ["n-femoralis-r", "n-femoralis-r__konstruiert"]
+BICEPS = ["biceps-femoris-caput-longum-r", "biceps-femoris-caput-breve-r"]
+
+[[lektion.station]]
+name = "Rezeptor"
+unter = "Muskelspindel im Quadriceps"
+
+[[lektion.station]]
+name = "Afferenz"
+unter = "Ia-Faser, Hinterwurzel"
+
+[[lektion.station]]
+name = "Synapse"
+unter = "Rückenmark, L2–L4"
+
+[[lektion.station]]
+name = "Efferenz"
+unter = "Vorderwurzel, N. femoralis"
+
+[[lektion.station]]
+name = "Effektor"
+unter = "M. quadriceps femoris"
+
+[[lektion.schritt]]
+titel = "Der Reiz"
+text = "Ein Schlag auf die **Patellarsehne** unterhalb der Kniescheibe löst den Reflex aus. Am besten klappt das im Sitzen, wenn der Unterschenkel frei schwingen kann."
+station = 0
+zeigen = ["BEIN", "lig-patellae-r", "QUADRICEPS"]
+hervor = ["lig-patellae-r"]
+ring = "lig-patellae-r"
+rahmen = ["patella-r", "lig-patellae-r"]
+richtung = [-0.85, 0.1, 0.6]
+rand = 2.4
+schema = "knie"
+bewegung = "reiz"
+namen = { patella = "Patella", sehne = "Patellarsehne" }
+bild = "Schema: Der Reflexhammer trifft die Patellarsehne unterhalb der Kniescheibe."
+dauer = 2600
+quellen = [["DocCheck", "Patellarsehnenreflex", "Definition, Durchführung"], ["Wikipedia", "Patellarsehnenreflex", "Auslösung"]]
+
+[[lektion.schritt]]
+titel = "Der Muskel wird gedehnt"
+text = "Der Schlag dehnt kurz den **M. quadriceps femoris**. Die **Muskelspindeln** darin registrieren die Dehnung."
+station = 1
+zeigen = ["BEIN", "lig-patellae-r", "QUADRICEPS"]
+hervor = ["QUADRICEPS"]
+rahmen = ["QUADRICEPS"]
+richtung = [-0.75, 0.1, 0.65]
+rand = 1.1
+schema = "spindel"
+bewegung = "dehnung"
+namen = { spindel = "Muskelspindel", ia = "Ia-Faser" }
+bild = "Schema: Muskelfasern und Muskelspindel werden länger, von der Mitte der Spindel läuft ein Signal in die Ia-Faser."
+dauer = 3400
+quellen = [["Wikipedia", "Muskelspindel", "Einleitung, Dehnungsreflex"], ["Wikipedia", "Patellarsehnenreflex", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Zum Rückenmark"
+text = "Schnelle **Ia-Fasern** leiten das Signal zum Rückenmark. Es tritt über die **Hinterwurzel** ein."
+station = 2
+zeigen = ["BEIN", "LWS", "NERV", "QUADRICEPS", "radices-posteriores-r", "ganglia-spinalia-r", "MARK"]
+hervor = ["NERV", "radices-posteriores-r", "ganglia-spinalia-r"]
+rahmen = ["n-femoralis-r"]
+richtung = [-0.8, 0.05, 0.6]
+rand = 1.1
+schema = "bogen"
+bewegung = "hinauf"
+namen = { quadriceps = "Quadriceps", nerv = "N. femoralis", hinterwurzel = "Hinterwurzel", mark = "Rückenmark" }
+bild = "Schema: Das Signal läuft vom Quadriceps über den N. femoralis und die Hinterwurzel ins Rückenmark."
+dauer = 4200
+quellen = [["DocCheck", "Eigenreflex", "Physiologie"], ["DocCheck", "Patellarsehnenreflex", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Eine einzige Synapse"
+text = "In den Segmenten **L2–L4** springt das Signal direkt auf Motoneurone über. Weil nur **eine Synapse** dazwischenliegt, heißt der Reflex monosynaptisch."
+station = 3
+zeigen = ["radices-posteriores-r", "ganglia-spinalia-r", "radices-anteriores-r", "MARK", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+hervor = ["radices-posteriores-r", "ganglia-spinalia-r"]
+rahmen = ["conus-medullaris", "vertebra-l2"]
+richtung = [-0.75, 0.1, -0.65]
+rand = 1.5
+schema = "querschnitt"
+bewegung = "synapse"
+namen = { hinterwurzel = "Hinterwurzel", ganglion = "Spinalganglion", vorderwurzel = "Vorderwurzel", motoneuron = "Motoneuron", hinten = "hinten", vorn = "vorn" }
+bild = "Schema, Querschnitt durch das Rückenmark: Die Ia-Faser endet an einem Motoneuron im Vorderhorn, dort leuchtet die Synapse auf."
+dauer = 3000
+quellen = [["DocCheck", "Patellarsehnenreflex", "Definition"], ["Wikipedia", "Patellarsehnenreflex", "Einleitung, Physiologie"], ["DocCheck", "Alpha-Motoneuron", "Anatomie"], ["DocCheck", "Spinalganglion", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Zurück zum Muskel"
+text = "Über die **Vorderwurzel** verlässt das Signal das Rückenmark. Es läuft durch den Plexus lumbalis und den **N. femoralis** zum Quadriceps."
+station = 4
+zeigen = ["BEIN", "LWS", "NERV", "QUADRICEPS", "radices-anteriores-r", "MARK"]
+hervor = ["NERV", "radices-anteriores-r"]
+rahmen = ["n-femoralis-r"]
+richtung = [-0.8, 0.05, 0.6]
+rand = 1.1
+schema = "bogen"
+bewegung = "hinab"
+namen = { quadriceps = "Quadriceps", nerv = "N. femoralis", vorderwurzel = "Vorderwurzel", mark = "Rückenmark" }
+bild = "Schema: Das Signal läuft vom Rückenmark über die Vorderwurzel und den N. femoralis zurück zum Quadriceps."
+dauer = 4200
+quellen = [["DocCheck", "Eigenreflex", "Physiologie"], ["Wikipedia", "Patellarsehnenreflex", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Das Knie streckt sich"
+text = "Der **Quadriceps** zieht sich zusammen und streckt kurz das Kniegelenk. Reiz und Antwort liegen im selben Muskel, darum ist es ein **Eigenreflex**."
+station = 5
+zeigen = ["BEIN", "lig-patellae-r", "QUADRICEPS"]
+hervor = ["QUADRICEPS"]
+rahmen = ["patella-r", "QUADRICEPS"]
+richtung = [-1, 0.05, 0.1]
+rand = 1.1
+schema = "knie"
+bewegung = "streckung"
+namen = { quadriceps = "Quadriceps" }
+bild = "Schema: Der Quadriceps wird kürzer und dicker, der Unterschenkel schwingt nach vorn. Die Ausgangslage bleibt gestrichelt stehen."
+dauer = 3400
+quellen = [["Wikipedia", "Patellarsehnenreflex", "Auslösung"], ["DocCheck", "Eigenreflex", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Der Gegenspieler schweigt"
+text = "Ein Ast der Ia-Faser erregt ein **hemmendes Interneuron**. Es verhindert, dass sich der Beuger **M. biceps femoris** gleichzeitig zusammenzieht."
+station = 5
+zeigen = ["BEIN", "lig-patellae-r", "QUADRICEPS", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["QUADRICEPS", "BICEPS"]
+richtung = [-1, 0.05, -0.1]
+rand = 1.05
+schema = "bogen"
+bewegung = "hemmung"
+namen = { quadriceps = "Quadriceps", biceps = "Biceps femoris", interneuron = "Interneuron", mark = "Rückenmark" }
+bild = "Schema: Ein Ast der Ia-Faser erregt im Rückenmark ein Interneuron, dieses hemmt das Motoneuron des Biceps femoris. Der Muskel bleibt schlaff."
+dauer = 4200
+quellen = [["DocCheck", "Reziproke Hemmung", "Physiologie"], ["Wikipedia", "Patellarsehnenreflex", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Was der Reflex verrät"
+text = "**Fehlt er**, kommen ein Bandscheibenvorfall bei L3 oder eine Nervenverletzung infrage. Ist er **gesteigert**, gilt das als Pyramidenbahnzeichen."
+station = 6
+zeigen = ["BEIN", "LWS", "NERV", "QUADRICEPS", "lig-patellae-r", "radices-posteriores-r", "radices-anteriores-r", "MARK"]
+hervor = ["NERV"]
+rahmen = ["n-femoralis-r", "tibia-r"]
+richtung = [-0.8, 0.05, 0.6]
+rand = 1.1
+schema = "bogen"
+bewegung = "ganz"
+namen = { quadriceps = "Quadriceps", nerv = "N. femoralis", mark = "Rückenmark" }
+bild = "Schema: der ganze Reflexbogen am Stück, vom Muskel zum Rückenmark und zurück."
+dauer = 5200
+quellen = [["DocCheck", "Patellarsehnenreflex", "Interpretation"]]
+
+[lektion.uebung]
+titel = "Bring den Reflexbogen in Ordnung"
+auftrag = "Tippe die Stationen der Reihe nach an."
+folge = ["Muskelspindel", "Hinterwurzel", "Motoneuron", "N. femoralis zum Muskel", "Quadriceps zieht sich zusammen"]
+lage = [1, 0, 4, 2, 3]
+falsch = "Davor kommt noch eine andere Station."
+fertig = "Der Reflexbogen steht."
