@@ -31,7 +31,7 @@ import { erstelleBewegung, ladeBewegungen } from "./bewegungsblatt.js";
 import { PRAEFIX as BEWEGUNG_PRAEFIX, bewegungName, gelenkName } from "./bewegung.js";
 import { erstelleTastModus } from "./tastmodus.js";
 import { ladeTasten } from "./tasten.js";
-import { GEFAESS_DATEN, GEFAESS_MODELL, erstelleGefaesse } from "./gefaesse.js";
+import { erstelleGefaesse, inGruppe, ladeGefaesse } from "./gefaesse.js";
 
 // Zurück-Geste: schließt zuerst die oberste offene Ebene (Karte, Blatt, Dialog), erst ganz unten verlässt sie die App.
 const rueckweg = erstelleRueckwegStapel({ fenster: window });
@@ -80,7 +80,8 @@ atlas.struktur = (id) =>
   atlas.daten?.strukturen.find((struktur) => struktur.id === id) ??
   (atlas.viewer?.objekte.has(id) ? { id, typ: "knochen", latein: id, deutsch: "" } : null);
 
-atlas.auswahl = () => gewaehlt;
+/** ID der gewählten Struktur oder des gewählten Gefäßes, sonst null. */
+atlas.auswahl = () => atlas.gefaesse?.auswahl() ?? gewaehlt;
 
 /** Stand der Ebenen-Schalter (Kopie). */
 atlas.ebenenAn = () => ({ ...anzeige });
@@ -96,10 +97,11 @@ atlas.tippZiel = () => tippZiel;
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
  *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. `ohneGebiet: true` hebt bei einem
  *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). `umfeld` (m): so viel Umkreis bleibt beim
- *  Flug mindestens im Bild. */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [], umfeld = 0 } = {}) => {
+ *  Flug mindestens im Bild. Gefäße (siehe gefaesse.js) nur mit `fliegen` und `punkt`. */
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [], umfeld = 0, punkt = null } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
-  if (id && !struktur) return false;
+  if (id && !struktur) return atlas.gefaesse.waehle(id, { fliegen, punkt }); // ein Gefäß; false, wenn es auch das nicht gibt
+  atlas.gefaesse.loese();
   if (!ausKarte) verlauf.leere();
   // Eine weggenommene Struktur, die man gezielt wählt (Suche, Liste), kommt dabei zurück.
   if (struktur && atlas.viewer?.istWeg(struktur.id)) atlas.viewer.holeZurueck(struktur.id);
@@ -143,13 +145,18 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
 
 // Nach atlas.waehle: der Tast-Modus beendet sich, wenn etwas anderes gewählt wird.
 const tasten = erstelleTastModus({ atlas, ui, fortschritt, ladeModell: () => ladeBytes("haut") }); // Haut und Tast-Übung (P11)
-// Gefäße (Prototyp): eigene Dateien, Schalter nur mit `?gefaesse` in der Adresse
-const holeGefaesse = async (adresse, art) => {
-  const antwort = await fetch(adresse);
-  if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
-  return antwort[art]();
-};
 atlas.tasten = tasten;
+
+// Gefäße: weg, solange eine Übung läuft oder etwas isoliert ist. Sie gehören zu nichts davon und werden nie abgefragt.
+const ohneGefaesse = () => Boolean(atlas.quiz?.an() || atlas.pruefung?.laeuft()); // dort gibt es sie auch in der Suche nicht
+const huellenGruende = new Set(); // siehe atlas.huellenRuhen
+const gefaesse = erstelleGefaesse({
+  atlas, ui, meldungen, ladeModell: () => ladeBytes("gefaesse"), springe: (id) => waehleAusKarte(id), knoepfe: (id, titel) => namensKnoepfe(id, titel),
+  gesperrt: () => ohneGefaesse(),
+  ruht: () =>
+    isolierung.an || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.physiologie?.offen()),
+});
+atlas.gefaesse = gefaesse;
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
 function zielpunkt(struktur) {
@@ -161,9 +168,13 @@ function zielpunkt(struktur) {
   return atlas.viewer?.rahmenVonObjekten(sichtbarVon(struktur))?.mitte ?? null;
 }
 
+/** Struktur oder Gefäß zu einer ID. */
+const irgendeine = (id) => atlas.struktur(id) ?? gefaesse.struktur(id);
+
 /** Sprung aus einer Karte (Listeneintrag, Nerv-Link, Gebiet): die bisherige Auswahl kommt in den Verlauf. */
 function waehleAusKarte(id) {
-  if (gewaehlt && gewaehlt !== id && atlas.struktur(id) && !atlas.quiz?.an()) verlauf.schiebe(gewaehlt);
+  const bisher = atlas.auswahl();
+  if (bisher && bisher !== id && irgendeine(id) && !atlas.quiz?.an()) verlauf.schiebe(bisher);
   ausKarte = true;
   try {
     return atlas.waehle(id);
@@ -187,7 +198,7 @@ atlas.karteAn = (an) => {
 
 /** Chip „‹ Name“ für die vorige Struktur; im Quiz und bei leerem Verlauf weg. */
 function zeigeZurueck() {
-  const vorige = !atlas.quiz?.an() && verlauf.letzte() ? atlas.struktur(verlauf.letzte()) : null;
+  const vorige = !atlas.quiz?.an() && verlauf.letzte() ? irgendeine(verlauf.letzte()) : null;
   ui.zeigeZurueck(vorige?.latein ?? null);
 }
 
@@ -294,7 +305,6 @@ atlas.zeigeHuellen = async (an) => {
   return ok;
 };
 /** Während Quiz und „Zeigen“ treten eingeschaltete Hüllen zurück (`grund` je Übung); danach sind sie wieder da. */
-const huellenGruende = new Set();
 atlas.huellenRuhen = (grund, an) => {
   if (an) huellenGruende.add(grund);
   else huellenGruende.delete(grund);
@@ -307,6 +317,7 @@ document.getElementById("huellen-chip")?.addEventListener("click", () => atlas.z
 atlas.nurEbene = async (name) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
   const ok = await atlas.zeigeEbene(name, true);
+  gefaesse.setze(false);
   for (const andere of Object.keys(anzeige)) if (andere !== name) await atlas.zeigeEbene(andere, false);
   // Eine Auswahl auf einer jetzt ausgeblendeten Ebene wird aufgehoben (Marker und Namensschild verschwinden mit).
   const auswahl = gewaehlt ? atlas.struktur(gewaehlt) : null;
@@ -338,6 +349,7 @@ atlas.setzeRegion = (gruppe) => {
       if (rahmen) atlas.viewer.fliegeZu(rahmen, { rand: 1.08 });
     }
   }
+  gefaesse.region(region);
   ui.zeigeRegion(region === "alle" ? null : GRUPPEN[region]);
   atlas.quiz?.aktualisiere();
   ui.aktualisiereEbenenBlatt();
@@ -376,10 +388,18 @@ function bewegungTreffer(text) {
     .map((b) => ({ id: `${BEWEGUNG_PRAEFIX}${b.id}`, latein: `${bewegungName(b)} · ${gelenkName(b)}`, deutsch: "Bewegung", typ: "bewegung", gruppe: "Bewegungen" }));
 }
 
+const passtZurRegion = (id) => (gefaesse.struktur(id) ? inGruppe(gefaesse.struktur(id), region) : inRegion(atlas.struktur(id) ?? {}, region));
+
+/** Strukturen und Gefäße zusammen durchsuchen; im Quiz und mitten in der mündlichen Prüfung ohne Gefäße. */
+function findeAlles(text) {
+  const eintraege = ohneGefaesse() ? suchindex.eintraege : [...suchindex.eintraege, ...gefaesse.index().eintraege];
+  return suche({ eintraege }, text);
+}
+
 /** Treffer der Suche: Treffer innerhalb der Region zuerst, die außerhalb markiert (ausgegraut mit Hinweis). */
 function regionTreffer(treffer) {
   if (region === "alle") return treffer;
-  const markiert = treffer.map((t) => ({ ...t, ausserhalb: !inRegion(atlas.struktur(t.id) ?? {}, region) }));
+  const markiert = treffer.map((t) => ({ ...t, ausserhalb: !passtZurRegion(t.id) }));
   return [...markiert.filter((t) => !t.ausserhalb), ...markiert.filter((t) => t.ausserhalb)];
 }
 
@@ -388,7 +408,7 @@ ui.verbindeSuche({
     text.trim() === ""
       ? [...gemerkteTreffer(), ...(atlas.quiz?.an() ? [] : tourTreffer(touren.liste()))]
       : suchindex
-        ? [...regionTreffer(suche(suchindex, text)), ...bewegungTreffer(text)]
+        ? [...regionTreffer(findeAlles(text)), ...bewegungTreffer(text)]
         : [],
   waehle: (id) => {
     if (id.startsWith(BEWEGUNG_PRAEFIX)) return bewegung.oeffne(id.slice(BEWEGUNG_PRAEFIX.length));
@@ -398,18 +418,13 @@ ui.verbindeSuche({
 });
 /** Wählen von außen (Suche, Direktlink): liegt die Struktur außerhalb der gewählten Region, kommt „Alle“ zurück, sonst bliebe sie unsichtbar. */
 function waehleUeberall(id) {
-  if (!inRegion(atlas.struktur(id) ?? {}, region)) atlas.setzeRegion("alle");
+  if (!passtZurRegion(id)) atlas.setzeRegion("alle");
   return atlas.waehle(id);
 }
 /** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz (es wäre womöglich die Lösung). */
 function oeffneLink(id) {
-  if (nachId.has(id) && !atlas.quiz?.an()) waehleUeberall(id);
+  if ((nachId.has(id) || gefaesse.struktur(id)) && !atlas.quiz?.an()) waehleUeberall(id);
 }
-// Erst hier: Die Gefäße hängen sich an die fertigen atlas.waehle und atlas.setzeRegion.
-const gefaesse = erstelleGefaesse({
-  atlas, ui, meldungen, ladeModell: () => holeGefaesse(GEFAESS_MODELL, "arrayBuffer"), ladeDaten: () => holeGefaesse(GEFAESS_DATEN, "json"),
-});
-atlas.gefaesse = gefaesse;
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeRegionChip({ aus: () => atlas.setzeRegion("alle") });
@@ -438,9 +453,11 @@ let quizDoppeltipp = null;
 atlas.setzeDoppeltippZiel = (rueckruf) => {
   quizDoppeltipp = rueckruf;
 };
+let gefaessGetippt = false; // der letzte Tipp ins Modell traf ein Gefäß
 function nimmWeg(id) {
   if (atlas.physiologie?.offen()) return false; // die Lektion bestimmt, was zu sehen ist
   if (tasten.aktiv()) return false; // in der Tast-Übung wird nichts weggenommen
+  if (gefaessGetippt) return false; // der Doppeltipp galt einem Gefäß, nicht dem, was dahinter liegt; Gefäße selbst gehen nur alle zusammen aus
   if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
   if (!atlas.viewer?.nimmWeg(id)) return false;
   // Die Karte schließt, wenn sie zur Struktur gehört: sie selbst oder ein Knochenpunkt auf ihr.
@@ -470,7 +487,7 @@ ui.verbindeEbenenBlatt({
 
 // Neue Version im offenen Fenster: Auswahl und Kamera gehen als Zustand mit und kommen beim Neustart zurück.
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ auswahl: atlas.quiz?.an() ? null : gewaehlt, kamera: atlas.viewer?.kameraZustand() ?? null }));
+hot?.snapshot?.(() => ({ auswahl: atlas.quiz?.an() ? null : atlas.auswahl(), kamera: atlas.viewer?.kameraZustand() ?? null }));
 const tourenGeladen = ladeTouren(document).then(
   (liste) => touren.setzeTouren(liste),
   (fehler) => console.error("Touren nicht geladen:", fehler), // ohne Touren bleibt der Rest bedienbar
@@ -490,6 +507,10 @@ const tastenGeladen = ladeTasten(document).then(
   (liste) => tasten.setzeListe(liste),
   (fehler) => console.error("Tastpunkte nicht geladen:", fehler), // ohne sie bleibt der Rest bedienbar
 );
+const gefaesseGeladen = ladeGefaesse(document).then(
+  (liste) => gefaesse.setzeListe(liste), // nur Texte und Suche; das Modell lädt erst bei Bedarf
+  (fehler) => console.error("Gefäße nicht geladen:", fehler), // ohne sie bleibt der Rest bedienbar
+);
 const bewegungenGeladen = ladeBewegungen(document).then(
   (liste) => bewegung.setzeListe(liste),
   (fehler) => console.error("Bewegungen nicht geladen:", fehler), // ohne Bewegungen bleibt der Rest bedienbar
@@ -499,14 +520,20 @@ const zustand = new Promise((weiter) => {
   else weiter(hot?.data ?? {});
 });
 
-atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen]).then(([, , daten]) => {
+atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen, gefaesseGeladen]).then(([, , daten]) => {
   stelleWiederHer(daten);
   // Wer während des Ladens schon selbst etwas gewählt hat, behält es.
-  if (gewaehlt) linkEingang.verwirf();
+  if (atlas.auswahl()) linkEingang.verwirf();
   linkEingang.oeffne(oeffneLink);
   return atlas;
 });
 window.__atlas = atlas;
+
+/** Lautsprecher und Direktlink einer Karte; eine Ansage zu einem anderen Namen endet. */
+function namensKnoepfe(id, titel) {
+  aussprache.nurNoch(titel);
+  return { aussprache: ausspracheKnopf(document, aussprache, titel), link: { titel, adresse: direktlink(id, linkSeite), teile: teiler(window) } };
+}
 
 /** Karte zur Struktur; ohne geladene Inhalte keine Karte (der Hinweis in der Spalte sagt warum). Den Knopf
  *  „Isolieren“ gibt es nur mit 3D-Ansicht. */
@@ -514,7 +541,7 @@ function zeigeKarte(struktur, zusatz = "") {
   const modell = struktur && atlas.daten ? karteModell(struktur, nachId) : null;
   if (modell && zusatz) modell.hinweis = [modell.hinweis, zusatz].filter(Boolean).join(" ");
   const frei = modell && !atlas.quiz?.an(); // im Quiz weder Vorlesen noch Link: beides trüge den Namen
-  aussprache.nurNoch(frei ? modell.titel : null);
+  if (!frei) aussprache.nurNoch(null);
   ui.zeigeKarte(modell, {
     beiAuswahl: (id) => waehleAusKarte(id),
     beiSchliessen: () => atlas.waehle(null),
@@ -524,8 +551,7 @@ function zeigeKarte(struktur, zusatz = "") {
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
     merken: struktur && !atlas.quiz?.an() ? { an: merken.gemerkt(struktur.id), beiUmschalten: () => merken.umschalten(struktur.id) } : undefined,
     fokus: [...fokusKnoepfe(struktur), ...bewegungsKnoepfe(struktur)],
-    aussprache: frei ? ausspracheKnopf(document, aussprache, modell.titel) : undefined,
-    link: frei ? { titel: modell.titel, adresse: direktlink(struktur.id, linkSeite), teile: teiler(window) } : undefined,
+    ...(frei ? namensKnoepfe(struktur.id, modell.titel) : {}),
   });
   if (modell) engstellen.ergaenzeKarte(struktur); // Nerv: Abschnitt „Engstellen“ mit „Lähmungsbild zeigen“
   if (modell) tasten.ergaenzeKarte(struktur); // tastbar: Abschnitt „Tasten“
@@ -838,7 +864,14 @@ async function ladeAnsicht() {
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiDoppeltipp(nimmWeg);
     atlas.viewer.beiWeggenommen((ids) => ui.zeigeWeg(ids.length));
-    atlas.viewer.beiTipp((id, ort) => (tippZiel ? tippZiel(id, ort) : tasten.tippeMarker(ort) || gefaesse.tippe(ort) || atlas.waehle(id, { fliegen: false })));
+    atlas.viewer.beiTipp((id, ort) => {
+      gefaessGetippt = false;
+      if (tippZiel) return tippZiel(id, ort);
+      if (tasten.tippeMarker(ort)) return;
+      gefaessGetippt = gefaesse.tippe(ort);
+      if (!gefaessGetippt) atlas.waehle(id, { fliegen: false });
+    });
+    atlas.viewer.fremderTipp = () => gefaessGetippt;
     atlas.viewer.beiKontext((zustand) => {
       if (zustand === "verloren") ui.zeigeHinweis(KONTEXT_HINWEIS);
       else if (zustand === "zurueck") ui.verbirgHinweis(KONTEXT_HINWEIS);

@@ -3,10 +3,13 @@ import { normalisiere } from "./text.js";
 
 // „M.“, „Mm.“ vor Muskeln, „Lig.“, „Ligg.“ vor Bändern, „N.“, „Nn.“ vor Nerven fallen weg, wenn danach noch etwas kommt.
 const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligamentum", "ligamenta", "n", "nn", "nervus", "nervi"]);
-const TYPRANG = { muskel: 0, nerv: 1, organ: 2, band: 3, knochen: 4, knorpel: 5, teil: 6, punkt: 7 };
+// „A.“, „V.“ vor Gefäßen zählen nur in der Suche: Das Quiz nutzt `ohneVorsatz` und darf „A. femoralis“ nicht für den
+// N. femoralis gelten lassen.
+const GEFAESS_VORSATZ = { a: "arterie", aa: "arterie", arteria: "arterie", arteriae: "arterie", v: "vene", vv: "vene", vena: "vene", venae: "vene" };
+const TYPRANG = { muskel: 0, nerv: 1, organ: 2, band: 3, knochen: 4, knorpel: 5, teil: 6, punkt: 7, arterie: 8, vene: 9 };
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
 const NERV_VORSATZ = new Set(["n", "nn", "nervus", "nervi"]);
-const NERV_ZUSCHLAG = 25; // mehr als der Abstand zwischen „gleich“ (100) und „beginnt mit“ (80)
+const VORSATZ_ZUSCHLAG = 25; // mehr als der Abstand zwischen „gleich“ (100) und „beginnt mit“ (80)
 // Stichworte (content/suchbegriffe.toml) stehen hinter den Namen: „kreuz“ meint erst das Kreuzband, dann das Kreuzbeinnervengeflecht.
 const SPRACHRANG = { latein: 0, begriff: 1, deutsch: 2, stichwort: 3 };
 const GLEICH = 100;
@@ -22,6 +25,8 @@ const ARTNAMEN = {
 };
 const ARTWOERTER = {
   knochen: ["knochen"], muskel: ["muskel", "muskeln"], nerv: ["nerv", "nerven"], band: ["band", "baender", "ligament"], organ: ["organ", "organe"],
+  arterie: ["arterie", "arterien", "arteria", "schlagader", "schlagadern", "pulsader", "pulsadern"], // WP Arterie: „auch Schlagader oder Pulsader genannt“
+  vene: ["vene", "venen", "vena"],
 };
 const TEIL_MINDESTENS = 4; // kürzester Teil eines zusammengesetzten Worts („Knie“, „Hand“, „Band“)
 
@@ -57,6 +62,14 @@ export function ohneVorsatz(text) {
   return woerter.length > 1 && VORSATZ.has(woerter[0]) ? woerter.slice(1).join(" ") : text;
 }
 
+/** Wie `ohneVorsatz`, dazu die Vorsätze der Gefäße. `typ`: nach dieser Art ist damit gefragt („N.“ → nerv, „A.“ → arterie). */
+function zerlege(text) {
+  const [erstes, ...rest] = text.split(" ");
+  const typ = NERV_VORSATZ.has(erstes) ? "nerv" : Object.hasOwn(GEFAESS_VORSATZ, erstes) ? GEFAESS_VORSATZ[erstes] : null;
+  if (!rest.length || !(typ || VORSATZ.has(erstes))) return { ohne: text, typ: null };
+  return { ohne: rest.join(" "), typ };
+}
+
 /** Index über alle Strukturen; Teile und Punkte nur mit Ankern (ohne Anker erscheinen sie nirgends).
  *  Die Seite („rechts“, „links“) kommt nur mit, wenn der lateinische Name unter den sichtbaren mehrfach vorkommt. */
 export function baueIndex(strukturen) {
@@ -66,7 +79,7 @@ export function baueIndex(strukturen) {
   const eintraege = sichtbar.map((struktur) => {
     const namen = [];
     const merke = (text, sprache, laenge) => {
-      const roh = ohneVorsatz(normalisiere(text));
+      const roh = zerlege(normalisiere(text)).ohne;
       const norm = schreibweise(roh);
       if (norm) namen.push({ text: norm, woerter: norm.split(" "), roh: roh.split(" "), sprache, laenge: laenge ?? norm.length });
     };
@@ -127,10 +140,8 @@ function bewerte(name, eingabe, woerter) {
  *  („Rotatorenmanschette“, „Schleimbeutel Knie“), kommen alle gleich guten, höchstens `HOECHSTENS`.
  *  ebene steht nur da, wenn die Struktur eine hat (für das Ebenen-Symbol im Vorschlag). */
 export function suche(index, eingabe, max = 6) {
-  const roh = normalisiere(eingabe);
-  const ohne = ohneVorsatz(roh);
-  // Mit Vorsatz „N.“, „Nn.“, „Nervus“, „Nervi“ steht ein Nerv vor Treffern anderer Typen.
-  const nervGesucht = ohne !== roh && NERV_VORSATZ.has(roh.split(" ")[0]);
+  // Mit Vorsatz „N.“, „Nervus“ steht ein Nerv vor Treffern anderer Typen, mit „A.“ eine Arterie, mit „V.“ eine Vene.
+  const { ohne, typ: gesucht } = zerlege(normalisiere(eingabe));
   if (ohne.replaceAll(" ", "").length < 2) return [];
   const text = schreibweise(ohne);
   const woerter = text.split(" ");
@@ -165,8 +176,8 @@ export function suche(index, eingabe, max = 6) {
   const alle = treffer.filter((t) => t.wert >= alleBis).length;
   for (const t of treffer) {
     t.typ = TYPRANG[t.eintrag.typ] ?? 9;
-    // „N. plantaris“ meint den Nerv, auch wenn „M. plantaris“ genauer trifft: Nerven bekommen einen Zuschlag.
-    if (nervGesucht && t.eintrag.typ === "nerv") t.wert += NERV_ZUSCHLAG;
+    // „N. plantaris“ meint den Nerv, auch wenn „M. plantaris“ genauer trifft: Die gesuchte Art bekommt einen Zuschlag.
+    if (gesucht && t.eintrag.typ === gesucht) t.wert += VORSATZ_ZUSCHLAG;
   }
   treffer.sort((a, b) => vergleiche(a, b) || a.typ - b.typ || a.benannt - b.benannt || a.laenge - b.laenge || a.eintrag.latein.localeCompare(b.eintrag.latein, "de"));
   return treffer.slice(0, Math.max(max, Math.min(alle, HOECHSTENS))).map(({ eintrag: { id, latein, deutsch, typ, ebene, seite } }) => ({

@@ -849,6 +849,8 @@ function baueSuchfeld(dokument, feld, liste) {
   };
 }
 
+const GEFAESSART = { arterie: "Arterie", vene: "Vene" };
+
 /** Ein Vorschlag: Ebenen-Symbol, Latein fett, darunter Deutsch klein (bei gleichen Namen mit Seite). */
 function vorschlag(dokument, eintrag, i) {
   const option = dokument.createElement("li");
@@ -859,8 +861,9 @@ function vorschlag(dokument, eintrag, i) {
   const latein = dokument.createElement("strong");
   latein.lang = eintrag.tour ? "de" : "la";
   latein.textContent = eintrag.latein;
-  option.append(eintrag.tour ? wegpunktSymbol(dokument) : ebenenSymbol(dokument, eintrag.ebene), latein);
-  const unten = [eintrag.deutsch, eintrag.seite].filter(Boolean).join(", ");
+  const gefaess = GEFAESSART[eintrag.typ]; // Gefäße: die Art steht als Wort dabei, nicht nur als Farbe
+  option.append(eintrag.tour ? wegpunktSymbol(dokument) : ebenenSymbol(dokument, gefaess ? eintrag.typ : eintrag.ebene), latein);
+  const unten = [gefaess, [eintrag.deutsch, eintrag.seite].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
   if (unten) {
     const deutsch = dokument.createElement("span");
     deutsch.textContent = unten;
@@ -878,7 +881,7 @@ function vorschlag(dokument, eintrag, i) {
 }
 
 /** Symbol der Ebene: Knochen als Schaft mit Gelenkköpfen, Bänder als zwei parallele schräge Striche, Nerven als sich verzweigende Linie, Muskel als
- *  Bauch mit zwei Sehnen, Organe als gefüllte Bohne. Ohne bekannte Ebene bleibt das Symbol leer, die Spalte bleibt trotzdem stehen. */
+ *  Bauch mit zwei Sehnen, Organe als gefüllte Bohne, Gefäße („arterie“, „vene“) als Tropfen. Ohne bekannte Ebene bleibt das Symbol leer, die Spalte bleibt trotzdem stehen. */
 export function ebenenSymbol(dokument, ebene) {
   const SVG = "http://www.w3.org/2000/svg";
   const symbol = dokument.createElementNS(SVG, "svg");
@@ -911,6 +914,8 @@ export function ebenenSymbol(dokument, ebene) {
   } else if (ebene === "organe") {
     // ein Organ als gefüllte Bohne mit Einkerbung
     form("path", { d: "M8 2.8C11.6 2.4 13.8 5 13.2 8.4C12.6 11.8 9.6 13.6 6.8 12.8C4 12 2.4 9 3.6 6.2C4.4 4.4 5.8 3.2 8 2.8Z", fill: "currentColor" });
+  } else if (GEFAESSART[ebene]) {
+    form("path", { d: "M8 1.8C8 1.8 3.6 6.9 3.6 9.8a4.4 4.4 0 0 0 8.8 0C12.4 6.9 8 1.8 8 1.8Z", fill: "currentColor" });
   }
   return symbol;
 }

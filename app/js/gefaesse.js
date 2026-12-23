@@ -1,20 +1,32 @@
-// Gefäßebene (Prototyp, Punkt 7 in docs/uebergabe/STAND.md): große Arterien und Venen über dem übrigen Modell.
-// Der Schalter „Gefäße“ steht im Ebenen-Blatt, ist aus und erscheint nur mit `?gefaesse` in der Adresse, bis über die
-// Ebene entschieden ist. Die Inhalte liegen in einer eigenen Datei (data/gefaesse.json): Quiz, Suche und Fortschritt
-// kennen sie nicht. Die Gefäße stehen nicht in den `ebenen` des Viewers; alle zusammen sind ein Netz (ein
-// Zeichenaufruf, mit Muskeln ein zweiter für das Durchscheinen).
+// Gefäßebene: große Arterien und Venen über dem übrigen Modell. Der Schalter „Gefäße“ steht im Ebenen-Blatt und ist beim
+// Start aus. Die Texte liegen in einer eigenen Datei (data/gefaesse.json) und sind gleich da, damit Suche und Karten gehen;
+// das 3D-Modell lädt erst beim ersten Einschalten oder beim ersten gewählten Gefäß. Quiz und Fortschritt kennen Gefäße
+// nicht. Sie stehen nicht in den `ebenen` des Viewers; alle zusammen sind ein Netz (ein Zeichenaufruf, mit Muskeln ein
+// zweiter für das Durchscheinen).
+import { GEFAESS_BEGRIFFE } from "./gefaessbegriffe.js";
 import { karteModell } from "./karte.js";
+import { baueIndex } from "./suche.js";
 
-export const GEFAESS_MODELL = "models/gefaesse.glb";
-export const GEFAESS_DATEN = "data/gefaesse.json";
 export const FARBEN = { arterie: 0xd8323a, vene: 0x3f74c8 };
 const GRUPPE = { Rumpf: "rumpf", Hals: "kopf", Arm: "obere", "Becken und Bein": "untere" }; // Region → Gruppe des Filters
 const HINTER_MUSKEL = 0.02; // m: wie bei den Nerven, so weit hinter einem Muskel gewinnt ein Gefäß den Tipp
 const TOLERANZ = 0.002; // m: Gefäß direkt am Knochen
 const DURCHSCHEIN = 0.4; // Deckkraft über den Muskeln
+const LADEHINWEIS = "Gefäße werden geladen …";
+const LADEHINWEIS_MS = 250; // erst nach so langem Laden: sonst blitzte der Hinweis nur auf
 
-/** Prototyp freigeschaltet? Nur mit `?gefaesse` in der Adresse. */
-export const freigeschaltet = (adresse) => new URLSearchParams(adresse ?? "").has("gefaesse");
+/** Inhalte der Gefäße: eingebettet (Einzeldatei, Web-Ausgabe) oder als Datei (Entwicklungsfassung). */
+export async function ladeGefaesse(dokument, holen = (adresse) => fetch(adresse)) {
+  const eingebettet = dokument.getElementById("daten-gefaesse");
+  if (eingebettet) return JSON.parse(eingebettet.textContent).strukturen;
+  const antwort = await holen("data/gefaesse.json");
+  if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
+  return (await antwort.json()).strukturen;
+}
+
+/** Dieselben Gefäße mit ihren gebräuchlichen Bezeichnungen für die Suche; beide Seiten bekommen dieselben. */
+export const mitStichworten = (strukturen) =>
+  strukturen.map((s) => ({ ...s, stichworte: GEFAESS_BEGRIFFE[s.id.replace(/-[rl]$/, "")] ?? [] }));
 
 /** Gehört das Gefäß zur gewählten Region („alle“, „obere“, „untere“, „rumpf“, „kopf“)? */
 export const inGruppe = (gefaess, gruppe) => !gruppe || gruppe === "alle" || GRUPPE[gefaess.region] === gruppe;
@@ -35,10 +47,12 @@ export function gefaessKarte(gefaess, nachId) {
 const STIL = `
 .karte:is([data-typ="arterie"], [data-typ="vene"]) { --ton: #ff8a86; }
 .karte[data-typ="vene"] { --ton: #8fb6f5; }
-.eintrag[data-typ="arterie"]::before { background: #ff8a86; }
-.eintrag[data-typ="vene"]::before { background: #8fb6f5; }
-.blatt-gefaesse { margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
-.blatt-gefaesse label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.eintrag[data-typ="arterie"]::before, .vorschlaege .ebene[data-ebene="arterie"] { color: #ff8a86; }
+.eintrag[data-typ="vene"]::before, .vorschlaege .ebene[data-ebene="vene"] { color: #8fb6f5; }
+.eintrag:is([data-typ="arterie"], [data-typ="vene"])::before { background: currentColor; }
+.blatt-gefaesse { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
+.blatt-gefaesse label { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.blatt-gefaesse output { color: var(--leise); font-size: 14px; }
 .gefaess-quellen { margin-top: 10px; font-size: 13.5px; color: var(--leise); }
 .gefaess-quellen summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; color: var(--eis); list-style: none; }
 .gefaess-quellen summary::-webkit-details-marker { display: none; }
@@ -46,29 +60,17 @@ const STIL = `
 .gefaess-quellen[open] summary::after { transform: rotate(225deg) translateY(-2px); }
 .gefaess-quellen a { color: var(--eis); overflow-wrap: anywhere; }`;
 
-/** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → ArrayBuffer, `ladeDaten()` → { strukturen }. */
-export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ladeDaten, dokument = document, fenster = window }) {
+/** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → ArrayBuffer. `ruht()`: eine Übung läuft oder etwas ist
+ *  isoliert, dann sind die Gefäße nicht zu sehen und nicht antippbar. `gesperrt()`: Quiz oder mündliche Prüfung, dann
+ *  lassen sie sich auch nicht wählen. `springe(id)`: Wahl aus einer Karte (mit Rückweg),
+ *  `knoepfe(id, titel)` → { aussprache, link } für die Karte. */
+export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gesperrt, springe, knoepfe, dokument = document }) {
   const nachId = new Map();
+  let index = { eintraege: [] };
   let netz = null; // 3D, siehe erstelleNetz
   let ladung = null;
   let an = false;
   let auswahl = null;
-  const frei = freigeschaltet(fenster.location?.search);
-  const aus = { an: () => an, frei, setze, waehle, tippe, auswahl: () => auswahl, netz: () => netz, nachId };
-  if (!frei) return aus;
-
-  const waehleRoh = atlas.waehle;
-  atlas.waehle = (id, optionen) => {
-    markiere(null);
-    return waehleRoh(id, optionen);
-  };
-  const regionRoh = atlas.setzeRegion;
-  atlas.setzeRegion = (gruppe) => {
-    const ergebnis = regionRoh(gruppe);
-    netz?.zeigeNur((g) => inGruppe(g, atlas.region()));
-    if (auswahl && !inGruppe(nachId.get(auswahl), atlas.region())) atlas.waehle(null);
-    return ergebnis;
-  };
 
   const stil = dokument.createElement("style");
   stil.textContent = STIL;
@@ -78,21 +80,34 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ladeDaten, 
   const beschriftung = dokument.createElement("label");
   const schalter = Object.assign(dokument.createElement("input"), { type: "checkbox", id: "gefaesse-an" });
   schalter.setAttribute("role", "switch");
-  beschriftung.append(schalter, " Gefäße (Entwurf)");
-  zeile.append(beschriftung);
+  beschriftung.append(schalter, " Gefäße");
+  const stand = dokument.createElement("output");
+  stand.htmlFor = "gefaesse-an";
+  zeile.append(beschriftung, stand);
   dokument.querySelector(".blatt-huellen")?.after(zeile);
   schalter.addEventListener("change", () => setze(schalter.checked));
 
-  // Im Quiz und bei „Isolieren“ sind die Gefäße weg: Sie werden nicht abgefragt und gehören zu nichts Isoliertem.
-  const zuSehen = () => an && !atlas.quiz?.an() && !atlas.isoliert?.();
+  const zuSehen = () => an && !ruht();
 
-  async function laden() {
+  /** Beim Laden ist der Schalter gesperrt und sagt es; dauert es länger, auch ein Hinweis (das Blatt ist oft zu). */
+  function zeigeLaden(laedt) {
+    schalter.disabled = laedt;
+    zeile.setAttribute("aria-busy", String(laedt));
+    stand.textContent = laedt ? "lädt …" : "";
+  }
+
+  function laden() {
     ladung ??= (async () => {
-      const [puffer, daten] = await Promise.all([ladeModell(), ladeDaten()]);
-      for (const s of daten.strukturen) nachId.set(s.id, s);
-      netz = await erstelleNetz(atlas.viewer, puffer, nachId, zuSehen);
-      netz.zeigeNur((g) => inGruppe(g, atlas.region()));
-      return netz;
+      zeigeLaden(true);
+      const hinweis = setTimeout(() => ui.zeigeHinweis(LADEHINWEIS), LADEHINWEIS_MS);
+      try {
+        netz = await erstelleNetz(atlas.viewer, await ladeModell(), nachId, zuSehen);
+        netz.zeigeNur((g) => inGruppe(g, atlas.region()));
+      } finally {
+        clearTimeout(hinweis);
+        ui.verbirgHinweis(LADEHINWEIS);
+        zeigeLaden(false);
+      }
     })().catch((fehler) => {
       ladung = null;
       throw fehler;
@@ -100,16 +115,17 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ladeDaten, 
     return ladung;
   }
 
-  /** Gefäße an oder aus; false, wenn sie nicht geladen werden können. */
+  /** Gefäße an oder aus; false, wenn sie nicht gezeigt werden können (keine 3D-Ansicht, Laden gescheitert). */
   async function setze(neu) {
     an = Boolean(neu) && Boolean(atlas.viewer);
     schalter.checked = an;
     if (!an && auswahl) atlas.waehle(null);
     if (an && !netz) {
       try {
+        if (!nachId.size) throw new Error("Inhalte fehlen");
         await laden();
       } catch (fehler) {
-        console.error("Gefäße nicht geladen:", fehler);
+        if (an) console.error("Gefäße nicht geladen:", fehler);
         an = false;
         schalter.checked = false;
         ui.zeigeHinweis("Die Gefäße konnten nicht geladen werden.");
@@ -117,7 +133,7 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ladeDaten, 
       }
     }
     atlas.viewer?.zeichneBald();
-    return true;
+    return an === Boolean(neu);
   }
 
   function markiere(id) {
@@ -125,20 +141,31 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ladeDaten, 
     netz?.markiere(id);
   }
 
-  /** Gefäß wählen: hervorheben, Karte zeigen; aus der Karte heraus fliegt die Kamera hin. */
-  function waehle(id, { fliegen = false } = {}) {
+  /** Gefäß wählen (über atlas.waehle): Karte gleich, die Ebene geht an, dann hervorheben und hinfliegen. Bei
+   *  `fliegen: false` (Antippen) bleibt die Kamera; `punkt` rückt nur ins Freie, falls ihn die Karte verdeckt. Nicht, solange `gesperrt()`. */
+  function waehle(id, { fliegen = true, punkt = null } = {}) {
     const gefaess = nachId.get(id);
-    if (!gefaess || !zuSehen()) return false;
-    waehleRoh(null);
+    if (!gefaess || gesperrt()) return false;
+    // Bewegungen und Prüfungsauswahl weichen: Solange sie offen sind, wäre das Gefäß nicht zu sehen (Fälle und Tast-Übung weichen selbst).
+    atlas.bewegung?.schliesse();
+    atlas.pruefung?.schliesse({ fokus: false });
+    if (atlas.isoliert?.()) atlas.allesZeigen();
+    if (!inGruppe(gefaess, atlas.region())) atlas.setzeRegion("alle");
+    atlas.waehle(null, { karte: false }); // die bisherige Auswahl im Modell; die Karte wechselt gleich darunter
     markiere(id);
-    ui.zeigeKarte(gefaessKarte(gefaess, nachId), {
-      beiAuswahl: (ziel) => waehle(ziel, { fliegen: true }),
-      beiSchliessen: () => atlas.waehle(null),
-      meldungen,
-    });
+    const modell = gefaessKarte(gefaess, nachId);
+    ui.zeigeKarte(modell, { beiAuswahl: springe, beiSchliessen: () => atlas.waehle(null), meldungen, ...knoepfe(id, modell.titel) });
     ergaenzeQuellen(gefaess);
-    if (fliegen) atlas.viewer.fliegeZu(netz.rahmen(id));
+    if (atlas.viewer) zeigeImModell(id, fliegen, punkt);
     return true;
+  }
+
+  async function zeigeImModell(id, fliegen, punkt) {
+    if (!(an && netz) && !(await setze(true))) return;
+    if (auswahl !== id) return; // inzwischen etwas anderes gewählt
+    netz.markiere(id);
+    if (fliegen) atlas.viewer.fliegeZu(netz.rahmen(id));
+    else if (punkt) atlas.viewer.rueckeInsFreie(punkt);
   }
 
   function ergaenzeQuellen(gefaess) {
@@ -161,10 +188,31 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ladeDaten, 
     if (!treffer) return false;
     const erster = atlas.viewer.strahl(ort.x, ort.y)[0];
     const anderer = erster && { abstand: erster.abstand, muskel: atlas.struktur(erster.id)?.typ === "muskel" };
-    return gewinnt(treffer.abstand, anderer) ? waehle(treffer.id) : false;
+    return gewinnt(treffer.abstand, anderer) ? atlas.waehle(treffer.id, { fliegen: false, punkt: treffer.punkt }) : false;
   }
 
-  return aus;
+  return {
+    setzeListe(strukturen) {
+      for (const s of strukturen) nachId.set(s.id, s);
+      index = baueIndex(mitStichworten(strukturen));
+    },
+    /** Einträge für die Suche (siehe suche.js). */
+    index: () => index,
+    struktur: (id) => nachId.get(id) ?? null,
+    an: () => an,
+    netz: () => netz,
+    auswahl: () => auswahl,
+    setze,
+    waehle,
+    tippe,
+    /** Auswahl aufheben, ohne die Karte anzurühren (atlas.waehle wählt gerade etwas anderes). */
+    loese: () => auswahl && markiere(null),
+    /** Der Regionsfilter hat gewechselt: andere Gefäße verschwinden, ein gewähltes von dort wird abgewählt. */
+    region(gruppe) {
+      netz?.zeigeNur((g) => inGruppe(g, gruppe));
+      if (auswahl && !inGruppe(nachId.get(auswahl), gruppe)) atlas.waehle(null);
+    },
+  };
 }
 
 /** Alle Gefäße als ein Netz. `sichtbar()` entscheidet vor jedem Bild. */
@@ -250,14 +298,14 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar) {
       const kugel = kaesten[ids.indexOf(id)].getBoundingSphere(new THREE.Sphere());
       return { mitte: kugel.center, radius: Math.max(kugel.radius, 0.05) };
     },
-    /** Vorderstes Gefäß unter einer Fensterposition: { id, abstand }, sonst null. */
+    /** Vorderstes Gefäß unter einer Fensterposition: { id, abstand, punkt }, sonst null. */
     trefferBei(x, y) {
       const rahmen = viewer.renderer.domElement.getBoundingClientRect();
       const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
       viewer.kamera.updateMatrixWorld();
       strahl.setFromCamera(ndc, viewer.kamera);
       const t = strahl.intersectObject(netz, false)[0];
-      return t ? { id: ids[nummern[t.face.a]], abstand: t.distance } : null;
+      return t ? { id: ids[nummern[t.face.a]], abstand: t.distance, punkt: t.point } : null;
     },
   };
 }

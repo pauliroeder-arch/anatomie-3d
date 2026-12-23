@@ -488,7 +488,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   const merkeStruktur = atlas.waehle;
   atlas.waehle = (id, optionen) => {
     const ok = merkeStruktur(id, optionen);
-    if (ok && id && !atlas.quiz?.an() && !atlas.touren?.stand()) {
+    if (ok && id && atlas.struktur(id) && !atlas.quiz?.an() && !atlas.touren?.stand()) { // Gefäße nicht: Sie werden nie abgefragt
       const z = fortschritt.heute().zuletzt;
       if (!(z?.art === "struktur" && z.id === id)) fortschritt.merkeZuletzt("struktur", id);
     }
