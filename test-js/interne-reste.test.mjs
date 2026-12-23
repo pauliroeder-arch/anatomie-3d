@@ -54,6 +54,10 @@ async function sichtbar() {
     nimm(`tasten ${t.id}`, t.name, t.region, t.art, t.ausgangsstellung, t.anleitung, t.orientierung, t.klinik, t.quellen.map(ohneAdresse));
   }
   for (const t of (await lies("touren")).touren) nimm(`touren ${t.id}`, t.titel, t.name, t.kurz, t.schritte.map((s) => s.text));
+  for (const l of (await lies("physiologie")).lektionen) {
+    nimm(`physiologie ${l.id}`, l.titel, l.kurz, l.stationen.map((s) => [s.name, s.unter]));
+    for (const s of l.schritte) nimm(`physiologie ${l.id}, ${s.titel}`, s.titel, s.text, s.bild, Object.values(s.namen ?? {}), s.quellen.map((q) => Object.values(q).join(" ").replace(/https?:\/\/\S+/g, "")));
+  }
   return texte;
 }
 
