@@ -437,7 +437,8 @@ class Viewer {
   #pruefungOben() {
     const p = document.getElementById("pruefung");
     if (!p || p.hidden || !p.offsetHeight) return null;
-    if (p.getBoundingClientRect().left > this.container.getBoundingClientRect().left + this.container.clientWidth * 0.3) return -1; // nicht offsetLeft: am Handy hoch ist das Blatt mit translate mittig gesetzt
+    // Neben dem Modell steht es nur im Streifen, den die Bühne rechts selbst frei lässt (breite Fenster: mittig, trotzdem darüber).
+    if (p.getBoundingClientRect().left >= this.container.getBoundingClientRect().right - this.#seitenRand().rechts - 1) return -1; // nicht offsetLeft: am Handy hoch ist das Blatt mit translate mittig gesetzt
     const bezug = p.offsetParent?.getBoundingClientRect().top ?? 0;
     return bezug + p.offsetTop - this.container.getBoundingClientRect().top;
   }
