@@ -1,0 +1,555 @@
+// Physiologie-Lektionen (Entwurf): kurze Schrittfolge am 3D-Modell, dazu ein 2D-Schema und am Schluss eine Übung ohne
+// Wertung. Erscheint nur mit `?physio` in der Adresse; main.js lädt dieses Modul sonst gar nicht. Die Texte stehen in
+// content/physiologie.toml (gebaut nach data/physiologie.json), die Zeichnung in physiologie-schema.js.
+import { VORLAUF_MS, erstelleSchema } from "./physiologie-schema.js";
+
+const LESEZEIT_MS = 5200; // Selbstlauf: Pause nach der Bewegung
+const LESEZEIT_STILL_MS = 8000; // ohne Bewegung steht das Bild sofort, dafür länger
+const SVG = "http://www.w3.org/2000/svg";
+const PFADE = {
+  zu: "M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5",
+  zurueck: "M12.5 4L6.5 10L12.5 16",
+  nochmal: "M15.8 8A6.2 6.2 0 1 0 16.2 11.5M16.2 4V8H12.2",
+  los: "M6.5 4.2V15.8L15.5 10Z",
+  halt: "M7 4.500V15.500M13 4.500V15.500",
+};
+
+/** Lektionen freigeschaltet? Nur mit `?physio` in der Adresse. */
+export const freigeschaltet = (adresse) => new URLSearchParams(adresse ?? "").has("physio");
+
+/** Inhalt von physiologie.json → brauchbare Lektionen (Schritte, Stationen und Übung vorhanden). */
+export function normalisiere(roh) {
+  return (Array.isArray(roh?.lektionen) ? roh.lektionen : []).filter(
+    (l) => l?.id && l.titel && l.schritte?.length && l.stationen?.length && l.uebung?.folge?.length === l.uebung?.lage?.length,
+  );
+}
+
+/** Lektionen aus der gebauten Seite (<script id="daten-physiologie">) oder aus data/physiologie.json. */
+export async function ladeLektionen(dokument, holen = (adresse) => fetch(adresse)) {
+  const eingebettet = dokument.getElementById("daten-physiologie");
+  if (eingebettet) return normalisiere(JSON.parse(eingebettet.textContent));
+  const antwort = await holen("data/physiologie.json");
+  if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
+  return normalisiere(await antwort.json());
+}
+
+/** „a **b** c“ → [["a ", false], ["b", true], [" c", false]] */
+export const fettTeile = (text) => text.split("**").map((t, i) => [t, i % 2 === 1]).filter(([t]) => t);
+
+/** Ort in der Lektion: 0…n-1 Schritte, n = Übung. „Weiter“ nach der Übung beginnt von vorn. */
+export const nachher = (ort, n) => (ort >= n ? 0 : ort + 1);
+export const davor = (ort) => Math.max(0, ort - 1);
+
+/** Übung: Wahl `k` bei `stand` schon gefundenen Stationen. */
+export function werteWahl(k, stand, n) {
+  if (k !== stand) return { richtig: false, stand, fertig: false };
+  return { richtig: true, stand: stand + 1, fertig: stand + 1 === n };
+}
+
+/** Ebenen, die ein Schritt braucht (`ebeneVon(id)` aus den Strukturen; `…__konstruiert` gehört zum Nerv). */
+export const ebenenFuer = (schritt, ebeneVon) => [...new Set(schritt.zeigen.map((id) => ebeneVon(id.replace("__konstruiert", ""))).filter(Boolean))];
+
+const STIL = `
+.physio {
+  position: fixed; z-index: 11; left: 8px; right: 8px; bottom: var(--sicher-unten); display: flex; flex-direction: column; padding: 0 14px 10px;
+  border-radius: 24px; overflow: hidden; background: var(--glas-dicht-flaeche); outline: none; animation: licht 220ms var(--aus);
+}
+.physio[hidden] { display: none; }
+.physio-kopf { flex: none; display: flex; align-items: center; gap: 8px; min-height: 46px; }
+.physio-kopf h2 { flex: 1 1 auto; min-width: 0; margin: 0; font: italic 600 clamp(17px, 5.2vw, 21px)/1.15 var(--schrift); outline: none; text-wrap: balance; }
+.physio-zahl { flex: none; font-size: 13px; font-weight: 600; color: var(--leise); font-variant-numeric: tabular-nums; }
+.physio-kopf .schliessen { flex: none; margin: 0 -8px 0 0; }
+.physio-rumpf { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; overflow-y: auto; overscroll-behavior: contain; }
+.physio-bild { position: relative; height: clamp(118px, 21svh, 240px); border-radius: 14px; overflow: hidden; background: rgb(12 17 22 / .42); }
+.ps { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.physio-bogen { list-style: none; margin: 6px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.physio-bogen li { position: relative; padding-top: 15px; text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--leise); }
+.physio-bogen li::before { content: ""; position: absolute; left: 50%; top: 3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #64717c; z-index: 1; transition: background-color 200ms, transform 300ms var(--feder); }
+.physio-bogen li + li::after { content: ""; position: absolute; right: 50%; top: 6px; width: 100%; height: 2px; background: #64717c; }
+.physio-bogen li:is(.war, .ist)::before, .physio-bogen li:is(.war, .ist)::after { background: var(--ton, var(--eis)); }
+.physio-bogen li:is(.war, .ist) { color: var(--text); }
+.physio-bogen li.ist { font-weight: 700; }
+.physio-bogen li.ist::before { transform: scale(1.6); }
+.physio-bogen li:nth-child(n+4) { --ton: var(--nerv); }
+.physio-bogen small { display: none; }
+.physio-satz { margin: 0; font-size: 15.5px; line-height: 1.4; }
+.physio-satz strong { font-weight: 700; }
+.physio-text { min-height: var(--ps-text, 0); }
+.physio-quelle-knopf { display: inline; position: relative; min-height: 0; padding: 0; margin-left: 6px; font: 500 13px/1.4 var(--ui); color: var(--eis); background: none; border: 0; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; vertical-align: baseline; }
+.physio-quelle-knopf::before { content: ""; position: absolute; inset: -14px -10px; }
+.physio-quellen { margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--leise); }
+.physio-quellen a { display: inline-flex; align-items: center; min-height: 44px; color: var(--eis); margin-right: 6px; }
+.physio-hinweis { margin: 0; font-size: 13px; line-height: 1.4; color: var(--leise); }
+.physio-lade { position: absolute; left: 8px; bottom: 6px; margin: 0; font-size: 12px; color: var(--leise); }
+.physio-fuss { flex: none; display: flex; gap: 8px; padding-top: 8px; }
+.physio-fuss button { min-height: 44px; }
+.physio-rund { flex: none; width: 44px; padding: 0; display: grid; place-items: center; }
+.physio-rund:disabled { opacity: .4; cursor: default; }
+.physio-rund[aria-pressed="true"] { background: var(--eis-grund); color: var(--eis); }
+.physio-weiter { flex: 1 1 auto; color: var(--eis-tief); background: var(--eis); border-color: transparent; font-size: 16px; }
+.physio-weiter:hover { background: #a9dcf8; }
+.physio-ende { flex: none; }
+.physio :is(button, a, h2):focus-visible { outline: 2px solid var(--eis); outline-offset: 2px; }
+.physio-wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.physio-wahl button { min-height: 48px; padding: 4px 8px; white-space: normal; font-size: 14.5px; line-height: 1.2; border-radius: 16px; }
+.physio-wahl button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.physio-wahl button.ja { background: rgb(127 209 154 / .2); border-color: var(--richtig); opacity: 1; color: var(--text); }
+.physio-wahl button.nein { border-color: var(--falsch); animation: physio-nein 300ms; }
+.physio-meldung { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--leise); }
+@keyframes physio-nein { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+.physio[data-phase="uebung"] :is(.physio-bild, .physio-text) { display: none; }
+.physio[data-phase="schritt"] .physio-uebung { display: none; }
+
+.ps text { font: 600 calc(12px / var(--ps-s, 1)) var(--ui); fill: var(--text); paint-order: stroke; stroke: rgb(12 17 22 / .9); stroke-width: calc(3px / var(--ps-s, 1)); stroke-linejoin: round; }
+.ps text.ps-klein { font-size: calc(11.5px / var(--ps-s, 1)); font-weight: 500; fill: #cbd4db; }
+.ps-linie { fill: none; stroke: rgb(222 234 245 / .75); stroke-width: calc(1px / var(--ps-s, 1)); }
+.ps-haut { fill: rgb(222 234 245 / .07); stroke: rgb(222 234 245 / .28); stroke-width: 1.5; }
+.ps-knochen { fill: var(--knochen); stroke: #8f8267; stroke-width: 1; }
+.ps-muskel { fill: var(--muskel); stroke: #7c312a; stroke-width: 1; }
+.ps-muskel.ps-hell { fill: #ec8076; }
+.ps-muskel.ps-schlaff { fill: #8d5a56; stroke: #f0ece4; stroke-dasharray: 4 4; stroke-width: 1.8; }
+.ps-faser { fill: none; stroke: #7c312a; stroke-opacity: .5; }
+.ps-sehne { fill: none; stroke: var(--band); stroke-width: 8; stroke-linecap: round; }
+.ps-nerv { fill: none; stroke: #c9ab54; stroke-width: 10; stroke-linecap: round; }
+.ps-spur { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.ps-auf { stroke: #1d8fd6; } .ps-ab { stroke: #ffe89a; } .ps-hemm { stroke: #fff; stroke-width: 3; }
+
+/* Während der Lektion gehört der Platz dem Modell: Kopf, Dock und Hilfen sind weg */
+body.physio-an :is(.kopf, .spalte, .ebenen, .chips, .zurueck, .zurueck-chip, .weg-chip, .gesten, .hinweis) { visibility: hidden !important; }
+body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
+
+/* iPad hoch: Schema links, Text rechts */
+@media (min-width: 700px) and (max-width: 899.98px) and (min-height: 501px) {
+  .physio { left: 16px; right: 16px; padding: 4px 20px 16px; border-radius: 28px; }
+  .physio-kopf h2 { font-size: 25px; } .physio-zahl { font-size: 15px; }
+  .physio[data-phase="schritt"] .physio-rumpf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 22px; }
+  .physio-bild { grid-row: 1 / span 2; height: 250px; }
+  .physio-bogen { margin: 6px 0 16px; } .physio-bogen li { font-size: 13px; }
+  .physio-satz { font-size: 18px; }
+  .physio-fuss { padding-top: 14px; } .physio-weiter { max-width: 24rem; margin-left: auto; }
+}
+/* iPad quer: Spalte rechts wie die Infokarte, Reflexbogen senkrecht mit der Struktur daneben */
+@media (min-width: 900px) and (min-height: 501px) {
+  .physio { left: auto; right: var(--rand); top: var(--rand); bottom: var(--rand); width: var(--panel); padding: 8px 20px 18px; border-radius: 28px; }
+  .physio-kopf h2 { font-size: 25px; } .physio-zahl { font-size: 14px; }
+  .physio-rumpf { margin-top: 6px; }
+  .physio-bild { height: clamp(170px, 30svh, 270px); }
+  .physio-text { order: 2; margin-top: 14px; } .physio-satz { font-size: 17px; line-height: 1.45; }
+  .physio-bogen { order: 3; grid-template-columns: minmax(0, 1fr); margin: 14px 0 0; padding-top: 16px; border-top: 1px solid var(--haar); }
+  .physio-uebung { order: 2; }
+  .physio-bogen li { text-align: left; padding: 0 0 0 30px; min-height: 48px; font-size: 15px; }
+  .physio-bogen li::before { left: 10px; top: 5px; width: 10px; height: 10px; }
+  .physio-bogen li + li::after { right: auto; left: 10px; top: -43px; width: 2px; height: 48px; }
+  .physio-bogen small { display: block; font-size: 13px; font-weight: 400; color: var(--leise); }
+  .physio-fuss { padding-top: 14px; }
+}
+/* Handy quer: Blatt links, Modell rechts daneben (wie das Fall-Blatt) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .physio { position: absolute; left: var(--sq-links); right: auto; top: var(--sicher-oben); bottom: var(--sq-rand); width: 54vw; padding: 0 14px 8px; }
+  .physio-kopf { min-height: 44px; } .physio-kopf h2 { font-size: 18px; }
+  .physio-rumpf { grid-template-rows: minmax(70px, 1fr) auto auto; align-content: stretch; }
+  .physio[data-phase="uebung"] .physio-rumpf { grid-template-rows: auto; align-content: start; }
+  .physio-bild { height: auto; }
+  .physio-satz { font-size: 15px; line-height: 1.35; }
+  body.physio-an .buehne { --frei-links: 0px; --frei-rechts: var(--sq-rechts); }
+}
+@media (orientation: landscape) and (max-height: 340px) { .physio-bogen li { font-size: 0; padding-top: 14px; } .physio-bogen { margin: 2px 0; } .physio-satz { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .physio, .physio *, .physio *::before { transition: none !important; animation: none !important; } }`;
+
+/** `atlas` wie in main.js. Das Blatt entsteht erst beim ersten Öffnen. */
+export function erstellePhysiologie({ atlas, dokument = document, fenster = window }) {
+  const still = () => Boolean(fenster.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  let lektionen = [];
+  let lektion = null; // offene Lektion
+  let ort = 0; // Schritt, lektion.schritte.length = Übung
+  let stand = 0; // Übung: so viele Stationen sitzen
+  let nr = 0; // verwirft veraltete asynchrone Schritte und Bewegungen
+  let selbst = false;
+  let warte = null;
+  let vorher = null; // Ansicht vor der Lektion
+  let blatt = null;
+  let e = null; // Elemente des Blatts
+  let schema = null;
+
+  // ---------- Gerüst ----------
+  const bau = (tag, klasse, text) => {
+    const k = dokument.createElement(tag);
+    if (klasse) k.className = klasse;
+    if (text !== undefined) k.textContent = text;
+    return k;
+  };
+  function symbol(pfad, seite = 20, voll = false) {
+    const s = dokument.createElementNS(SVG, "svg");
+    for (const [n, w] of [["viewBox", `0 0 ${seite} ${seite}`], ["width", seite === 16 ? 16 : 20], ["height", seite === 16 ? 16 : 20], ["aria-hidden", "true"], ["focusable", "false"]]) s.setAttribute(n, w);
+    const p = dokument.createElementNS(SVG, "path");
+    for (const [n, w] of [["d", pfad], ["fill", voll ? "currentColor" : "none"], ["stroke", "currentColor"], ["stroke-width", voll ? 0 : 2], ["stroke-linecap", "round"], ["stroke-linejoin", "round"]]) p.setAttribute(n, w);
+    s.append(p);
+    return s;
+  }
+  function knopf(klasse, inhalt, name, aktion) {
+    const b = bau("button", klasse);
+    b.type = "button";
+    b.append(inhalt);
+    if (name) b.setAttribute("aria-label", name);
+    b.addEventListener("click", aktion);
+    return b;
+  }
+
+  function baueBlatt() {
+    const stil = bau("style");
+    stil.textContent = STIL;
+    dokument.head.append(stil);
+    blatt = bau("section", "physio glas");
+    blatt.id = "physiologie";
+    blatt.setAttribute("role", "dialog");
+    blatt.setAttribute("aria-modal", "false");
+    blatt.hidden = true;
+    e = {
+      titel: bau("h2"), zahl: bau("span", "physio-zahl"), rumpf: bau("div", "physio-rumpf"), bild: bau("div", "physio-bild"), lade: bau("p", "physio-lade"),
+      bogen: bau("ol", "physio-bogen"), text: bau("div", "physio-text"), uebung: bau("div", "physio-uebung"), wahl: bau("div", "physio-wahl"), meldung: bau("p", "physio-meldung"),
+      zurueck: knopf("physio-rund", symbol(PFADE.zurueck), "Zurück", () => gehe(davor(ort))),
+      nochmal: knopf("physio-rund", symbol(PFADE.nochmal), "Schritt noch einmal zeigen", () => gehe(ort)),
+      spielen: knopf("physio-rund", symbol(PFADE.los, 20, true), "Von selbst weiterlaufen", () => (setzeSelbst(!selbst), selbst && gehe(ort))),
+      ende: knopf("physio-ende", "Beenden", "", () => schliesse()),
+      weiter: knopf("physio-weiter", "Weiter", "", () => gehe(nachher(ort, lektion.schritte.length))),
+    };
+    e.titel.id = "physio-titel";
+    e.titel.tabIndex = -1;
+    e.weiter.id = "physio-weiter";
+    e.text.setAttribute("aria-live", "polite");
+    e.meldung.setAttribute("role", "status");
+    e.lade.setAttribute("role", "status");
+    e.bogen.setAttribute("aria-label", "Reflexbogen");
+    const zu = knopf("schliessen", symbol(PFADE.zu, 16), "Lektion schließen", () => schliesse());
+    zu.id = "physio-zu";
+    const kopf = bau("div", "physio-kopf");
+    kopf.append(e.titel, e.zahl, zu);
+    e.uebung.append(e.auftrag = bau("p", "physio-satz"), e.wahl, e.meldung);
+    e.bild.append(e.lade);
+    e.rumpf.append(e.bild, e.bogen, e.text, e.uebung);
+    const fuss = bau("div", "physio-fuss");
+    fuss.append(e.zurueck, e.nochmal, e.spielen, e.ende, e.weiter);
+    blatt.append(kopf, e.rumpf, fuss);
+    dokument.body.append(blatt);
+    schema = erstelleSchema(e.bild, { dokument });
+    // Drehen des Geräts, geänderte Schrift: Schema und Kamera neu einpassen.
+    let zeit = null;
+    const neu = () => {
+      if (!lektion) return;
+      messeText();
+      schema.passeAn();
+      clearTimeout(zeit);
+      zeit = setTimeout(() => lektion && stelleKamera(), 180);
+    };
+    fenster.addEventListener("resize", neu);
+    if (fenster.ResizeObserver) new fenster.ResizeObserver(() => lektion && schema.passeAn()).observe(e.bild);
+  }
+
+  // ---------- Text ----------
+  function satz(schritt) {
+    const p = bau("p", "physio-satz");
+    for (const [text, fett] of fettTeile(schritt.text)) p.append(fett ? bau("strong", "", text) : text);
+    const q = knopf("physio-quelle-knopf", "Quellen", "", () => zeigeQuellen(schritt));
+    q.setAttribute("aria-label", "Quellen zu diesem Schritt");
+    p.append(" ", q);
+    return p;
+  }
+  function zeigeQuellen(schritt) {
+    setzeSelbst(false);
+    const liste = bau("ul", "physio-quellen");
+    for (const { titel, abschnitt, url } of schritt.quellen) {
+      const li = bau("li");
+      const a = bau("a", "", titel);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      li.append(a, `(${abschnitt})`);
+      liste.append(li);
+    }
+    const zurueck = knopf("physio-quelle-knopf", "Zum Text", "", () => {
+      zeigeText(schritt);
+      e.text.querySelector("button")?.focus({ preventScroll: true });
+    });
+    const fuss = bau("p", "physio-hinweis", "Zeichnung: Schema, nicht maßstäblich.");
+    fuss.append(" ", zurueck);
+    e.text.replaceChildren(fuss, liste);
+    zurueck.focus({ preventScroll: true });
+  }
+  const quellenOffen = () => Boolean(e?.text.querySelector(".physio-quellen"));
+  const zeigeText = (schritt) => e.text.replaceChildren(satz(schritt));
+
+  /** Alle Schritte bekommen die Höhe des längsten Texts: Zeichnung und Knöpfe bleiben beim Weitertippen stehen. */
+  function messeText() {
+    if (!blatt || blatt.hidden || blatt.dataset.phase !== "schritt" || !lektion) return;
+    const probe = bau("div", "physio-text");
+    probe.style.cssText = "visibility:hidden;min-height:0;position:absolute";
+    probe.style.width = `${e.text.clientWidth}px`;
+    probe.setAttribute("aria-hidden", "true");
+    e.text.after(probe);
+    let hoch = 0;
+    for (const s of lektion.schritte) {
+      probe.replaceChildren(satz(s));
+      hoch = Math.max(hoch, probe.offsetHeight);
+    }
+    probe.remove();
+    blatt.style.setProperty("--ps-text", `${hoch}px`);
+  }
+
+  function stationen(station) {
+    [...e.bogen.children].forEach((li, k) => {
+      li.classList.toggle("war", k + 1 < station);
+      li.classList.toggle("ist", k + 1 === station);
+      if (k + 1 === station) li.setAttribute("aria-current", "step");
+      else li.removeAttribute("aria-current");
+    });
+  }
+
+  // ---------- 3D ----------
+  const ebeneVon = (id) => atlas.struktur(id)?.ebene ?? null;
+  const aktuell = () => lektion?.schritte[Math.min(ort, lektion.schritte.length - 1)] ?? null;
+
+  function stelleKamera() {
+    const s = aktuell();
+    const rahmen = s && atlas.viewer?.rahmenVonObjekten(s.rahmen);
+    if (rahmen) atlas.viewer.fliegeZuAus(rahmen, s.richtung, { rand: s.rand });
+  }
+
+  /** Nötige Ebenen an, nur die Strukturen des Schritts zeigen und hervorheben, Kamera hin. */
+  async function zeige3D(schritt) {
+    const mein = nr;
+    const v = atlas.viewer;
+    if (!v) return void (e.lade.textContent = "Das 3D-Modell ist nicht verfügbar.");
+    const stelle = () => {
+      v.isoliere(schritt.zeigen);
+      v.zeigeMarkierung({ eis: schritt.hervor });
+      stelleKamera();
+      atlas.fokusRing(schritt.ring ? atlas.struktur(schritt.ring) : null);
+    };
+    e.lade.textContent = "";
+    stelle();
+    const fehlt = ebenenFuer(schritt, ebeneVon).filter((name) => !atlas.ebenenAn()[name] || !v.ebenen.has(name));
+    if (!fehlt.length) return;
+    e.lade.textContent = "3D-Modell lädt …";
+    let ok = true;
+    for (const name of fehlt) {
+      ok = (await atlas.zeigeEbene(name, true)) && ok;
+      if (mein !== nr) return;
+    }
+    e.lade.textContent = ok ? "" : "Ein Teil des 3D-Modells konnte nicht geladen werden.";
+    stelle();
+  }
+
+  // ---------- Ablauf ----------
+  function spiele(schritt) {
+    const mein = nr;
+    const fertig = () => {
+      if (!selbst || mein !== nr) return;
+      warte = setTimeout(() => (ort < lektion.schritte.length - 1 ? gehe(ort + 1) : setzeSelbst(false)), still() ? LESEZEIT_STILL_MS : LESEZEIT_MS);
+    };
+    if (still()) {
+      schema.fahre(1);
+      schema.male(1);
+      return fertig();
+    }
+    schema.fahre(0);
+    schema.male(0);
+    const t0 = fenster.performance.now();
+    fenster.requestAnimationFrame(function bild(jetzt) {
+      if (mein !== nr) return;
+      schema.fahre((jetzt - t0) / VORLAUF_MS);
+      const t = (jetzt - t0 - VORLAUF_MS) / schritt.dauer;
+      if (t >= 0) schema.male(Math.min(1, t));
+      if (t < 1) fenster.requestAnimationFrame(bild);
+      else fertig();
+    });
+  }
+
+  function gehe(neu) {
+    if (!lektion) return;
+    clearTimeout(warte);
+    nr += 1;
+    ort = neu;
+    const n = lektion.schritte.length;
+    if (ort === n) return zeigeUebung();
+    const schritt = lektion.schritte[ort];
+    blatt.dataset.phase = "schritt";
+    blatt.dataset.schritt = String(ort + 1);
+    e.titel.textContent = schritt.titel;
+    e.zahl.textContent = `${ort + 1} von ${n}`;
+    e.zahl.setAttribute("aria-label", `Schritt ${ort + 1} von ${n}`);
+    if (ort === 0 && dokument.activeElement === e.zurueck) e.weiter.focus({ preventScroll: true });
+    e.zurueck.disabled = ort === 0;
+    e.nochmal.hidden = e.spielen.hidden = false;
+    e.ende.hidden = true;
+    e.weiter.textContent = ort === n - 1 ? "Jetzt üben" : "Weiter";
+    stationen(schritt.station);
+    zeigeText(schritt);
+    e.rumpf.scrollTop = 0;
+    schema.zeige(schritt);
+    messeText();
+    schema.passeAn();
+    spiele(schritt);
+    zeige3D(schritt);
+  }
+
+  function setzeSelbst(an) {
+    selbst = an;
+    clearTimeout(warte);
+    e.spielen.setAttribute("aria-pressed", String(an));
+    e.spielen.setAttribute("aria-label", an ? "Selbstlauf anhalten" : "Von selbst weiterlaufen");
+    e.spielen.replaceChildren(an ? symbol(PFADE.halt) : symbol(PFADE.los, 20, true));
+  }
+
+  function zeigeUebung() {
+    setzeSelbst(false);
+    stand = 0;
+    const { titel, auftrag, folge, lage, falsch, fertig } = lektion.uebung;
+    blatt.dataset.phase = "uebung";
+    blatt.dataset.schritt = "uebung";
+    e.titel.textContent = titel;
+    e.zahl.textContent = "Üben";
+    e.zahl.removeAttribute("aria-label");
+    e.auftrag.textContent = auftrag;
+    e.meldung.textContent = "";
+    if ([e.nochmal, e.spielen].includes(dokument.activeElement)) e.weiter.focus({ preventScroll: true });
+    e.zurueck.disabled = false;
+    e.nochmal.hidden = e.spielen.hidden = true;
+    e.ende.hidden = false;
+    e.weiter.textContent = "Von vorn";
+    stationen(0);
+    e.rumpf.scrollTop = 0;
+    e.wahl.replaceChildren(
+      ...lage.map((k) => {
+        const b = knopf("", folge[k], "", () => {
+          if (b.getAttribute("aria-disabled") === "true") return;
+          const erg = werteWahl(k, stand, folge.length);
+          stand = erg.stand;
+          if (erg.richtig) {
+            b.classList.add("ja");
+            b.setAttribute("aria-disabled", "true"); // nicht `disabled`: der Fokus bliebe sonst nirgends
+            b.setAttribute("aria-label", `${folge[k]}, Station ${stand}`);
+            stationen(stand);
+            e.meldung.textContent = erg.fertig ? fertig : `${stand} von ${folge.length}`;
+          } else {
+            b.classList.remove("nein");
+            void b.offsetWidth;
+            b.classList.add("nein");
+            setTimeout(() => b.classList.remove("nein"), 700);
+            e.meldung.textContent = falsch;
+          }
+        });
+        return b;
+      }),
+    );
+    stelleKamera(); // das Blatt ist jetzt anders hoch
+  }
+
+  // ---------- Öffnen und Schließen ----------
+  function oeffne(id = lektionen[0]?.id) {
+    const neu = lektionen.find((l) => l.id === id);
+    if (!neu || !atlas.viewer) return false;
+    if (lektion) schliesse({ fokus: false });
+    if (!blatt) baueBlatt();
+    atlas.heute?.schliesse?.({ fokus: false });
+    atlas.pruefung?.schliesse?.({ fokus: false });
+    atlas.faelle?.schliesse?.({ fokus: false });
+    atlas.bewegung?.schliesse?.();
+    atlas.touren?.beende?.();
+    atlas.tasten?.beende?.();
+    atlas.engstellen?.beende?.();
+    const schalter = dokument.getElementById("quiz-an");
+    if (schalter?.checked) {
+      schalter.checked = false;
+      schalter.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    vorher = {
+      ebenen: { ...atlas.ebenenAn() }, region: atlas.region(), auswahl: atlas.auswahl(), kamera: atlas.viewer.kameraZustand(),
+      weg: [...atlas.weggenommen()], tippZiel: atlas.tippZiel(),
+    };
+    atlas.waehle(null);
+    atlas.viewer.holeAlleZurueck();
+    if (vorher.region !== "alle") atlas.setzeRegion("alle");
+    atlas.setzeTippZiel(() => {}); // Drehen und Zoomen bleiben frei, Tippen wählt nichts
+    lektion = neu;
+    blatt.setAttribute("aria-label", `Lektion ${neu.titel}`);
+    e.bogen.replaceChildren(
+      ...neu.stationen.map(({ name, unter }) => {
+        const li = bau("li", "", name);
+        li.append(bau("small", "", unter));
+        return li;
+      }),
+    );
+    setzeSelbst(false);
+    dokument.body.classList.add("physio-an");
+    blatt.hidden = false;
+    atlas.rueckweg?.halte("physiologie", () => schliesse());
+    gehe(0);
+    e.titel.focus({ preventScroll: true });
+    return true;
+  }
+
+  function schliesse({ fokus = true } = {}) {
+    if (!lektion) return;
+    nr += 1;
+    setzeSelbst(false);
+    lektion = null;
+    atlas.rueckweg?.loese("physiologie");
+    blatt.hidden = true;
+    dokument.body.classList.remove("physio-an");
+    const alt = vorher;
+    vorher = null;
+    const v = atlas.viewer;
+    v.zeigeMarkierung({});
+    atlas.setzeTippZiel(alt.tippZiel);
+    if (alt.region !== "alle") atlas.setzeRegion(alt.region);
+    atlas.waehle(alt.auswahl, { fliegen: false });
+    for (const [ebene, an] of Object.entries(alt.ebenen)) if (atlas.ebenenAn()[ebene] !== an) atlas.zeigeEbene(ebene, an);
+    atlas.fokusAus(); // Isolierung von vorher (oder keine), Ring weg
+    for (const id of alt.weg) v.nimmWeg(id);
+    v.setzeKameraZustand(alt.kamera);
+    if (fokus) dokument.getElementById("heute-chip")?.focus?.({ preventScroll: true });
+  }
+
+  // ---------- Tastatur ----------
+  // Vor den anderen Tastenkürzeln (Capture): Ebenen, Suche und „Ansicht zurücksetzen“ passen nicht in die Lektion.
+  dokument.addEventListener("keydown", (t) => {
+    if (!lektion || dokument.querySelector("dialog[open]")) return;
+    if (t.key === "Escape") {
+      t.preventDefault();
+      t.stopPropagation();
+      if (quellenOffen()) {
+        zeigeText(aktuell());
+        e.text.querySelector("button")?.focus({ preventScroll: true });
+      } else schliesse();
+      return;
+    }
+    if ((t.metaKey || t.ctrlKey) && t.key.toLowerCase() === "k") return t.preventDefault();
+    if (t.altKey || t.ctrlKey || t.metaKey || t.shiftKey) return;
+    if (["1", "2", "3", "4", "5", "r", "R", "/"].includes(t.key)) return t.preventDefault();
+    const n = lektion.schritte.length;
+    if (t.key === "ArrowRight" && ort < n) gehe(ort + 1);
+    else if (t.key === "ArrowLeft" && ort > 0) gehe(ort - 1);
+    else return;
+    t.preventDefault();
+  }, true);
+  // Selbstlauf nicht im Hintergrund
+  dokument.addEventListener("visibilitychange", () => dokument.hidden && lektion && selbst && setzeSelbst(false));
+  // Wählt etwas anderes eine Struktur (Direktlink) oder startet das Quiz, weicht die Lektion.
+  dokument.getElementById("quiz-an")?.addEventListener("change", (q) => q.target.checked && schliesse({ fokus: false }));
+  const waehleAlt = atlas.waehle;
+  atlas.waehle = (id, optionen) => {
+    if (id && lektion) schliesse({ fokus: false });
+    return waehleAlt(id, optionen);
+  };
+
+  return {
+    lade: async () => (lektionen = await ladeLektionen(dokument)),
+    liste: () => lektionen,
+    oeffne,
+    schliesse,
+    gehe,
+    offen: () => Boolean(lektion),
+    /** Für Tests und Prüfbilder: Ort in der Lektion, null ohne Lektion. */
+    stand: () => (lektion ? { id: lektion.id, ort, stationen: stand, selbst } : null),
+  };
+}

@@ -427,6 +427,7 @@ atlas.setzeDoppeltippZiel = (rueckruf) => {
   quizDoppeltipp = rueckruf;
 };
 function nimmWeg(id) {
+  if (atlas.physiologie?.offen()) return false; // die Lektion bestimmt, was zu sehen ist
   if (tasten.aktiv()) return false; // in der Tast-Übung wird nichts weggenommen
   if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
   if (!atlas.viewer?.nimmWeg(id)) return false;
@@ -706,6 +707,16 @@ async function ladeInhalte() {
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
     atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
     await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar
+    // Physiologie-Lektion (Entwurf): nur mit `?physio` in der Adresse, sonst wird nichts davon geladen
+    if (new URLSearchParams(location.search).has("physio")) {
+      await import("./physiologie.js")
+        .then(async ({ erstellePhysiologie }) => {
+          const physiologie = erstellePhysiologie({ atlas });
+          await physiologie.lade();
+          atlas.physiologie = physiologie;
+        })
+        .catch((fehler) => console.error("Physiologie nicht geladen:", fehler));
+    }
     atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
     ui.verbindeQuiz({
       schalter: (an) => {
