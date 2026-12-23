@@ -3,7 +3,7 @@ import { DATEIEN_DER_EBENE, MODELLE } from "./modell.js";
 import { eingebetteteDaten, eingebettetesModell, modellUrls } from "./eingebettet.js";
 import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { normalisiereOrgane, organGewebe } from "./organe.js";
-import { baueIndex, suche } from "./suche.js";
+import { baueIndex, sucheZeilen, verbinde } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
@@ -58,6 +58,7 @@ erstelleTastatur({ atlas });
 let gewaehlt = null;
 let isolierung = AUS;
 let suchindex = null;
+let gemeinsam = null; // suchindex und Gefäße zusammen, siehe findeAlles
 let tippZiel = null;
 let nachId = new Map();
 // Rückweg nach Sprüngen aus einer Karte: nur ein Sprung aus der Karte hängt die Auswahl an, jede andere Wahl leert ihn.
@@ -392,8 +393,11 @@ const passtZurRegion = (id) => (gefaesse.struktur(id) ? inGruppe(gefaesse.strukt
 
 /** Strukturen und Gefäße zusammen durchsuchen; im Quiz und mitten in der mündlichen Prüfung ohne Gefäße. */
 function findeAlles(text) {
-  const eintraege = ohneGefaesse() ? suchindex.eintraege : [...suchindex.eintraege, ...gefaesse.index().eintraege];
-  return suche({ eintraege }, text);
+  if (ohneGefaesse()) return sucheZeilen(suchindex, text);
+  if (gemeinsam?.von !== suchindex || gemeinsam.mit !== gefaesse.index()) {
+    gemeinsam = { von: suchindex, mit: gefaesse.index(), index: verbinde(suchindex, gefaesse.index()) };
+  }
+  return sucheZeilen(gemeinsam.index, text);
 }
 
 /** Treffer der Suche: Treffer innerhalb der Region zuerst, die außerhalb markiert (ausgegraut mit Hinweis). */

@@ -727,33 +727,41 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
 
 const LEER_TEXT = "Keine Struktur gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.";
 
-/** Suchfeld als Combobox: Vorschläge beim Tippen, Pfeiltasten, Enter wählt, Escape schließt. */
+/** Suchfeld als Combobox: Vorschläge beim Tippen, Pfeiltasten auf und ab von Zeile zu Zeile, Enter wählt, Escape schließt.
+ *  Paarige Strukturen stehen in einer Zeile: Enter oder ein Tipp nimmt die Vorgabe (rechts, bei „Femur links“ links), die
+ *  Knöpfe R und L bzw. die Pfeile nach links und rechts die gewünschte Seite. */
 function baueSuchfeld(dokument, feld, liste) {
   let finde = () => [];
   let beiWahl = () => {};
   let treffer = [];
   let aktiv = -1;
+  let aktivSeite = null; // „rechts“/„links“, wenn in der aktiven Zeile ein Seitenknopf markiert ist
   let nachWahl = () => {};
 
   const schliesse = () => {
     treffer = [];
     aktiv = -1;
+    aktivSeite = null;
     liste.hidden = true;
     liste.replaceChildren();
     feld.setAttribute("aria-expanded", "false");
     feld.removeAttribute("aria-activedescendant");
   };
-  const optionen = () => liste.querySelectorAll("[role=option]");
   const markiere = () => {
-    const alle = [...optionen()];
-    alle.forEach((option, i) => option.setAttribute("aria-selected", String(i === aktiv)));
-    if (aktiv < 0) return feld.removeAttribute("aria-activedescendant");
-    feld.setAttribute("aria-activedescendant", alle[aktiv].id);
-    alle[aktiv].scrollIntoView({ block: "nearest" });
+    const kennung = aktiv < 0 ? "" : `vorschlag-${aktiv}${aktivSeite ? `-${aktivSeite}` : ""}`;
+    let markiert = null;
+    for (const option of liste.querySelectorAll("[role=option]")) {
+      option.setAttribute("aria-selected", String(option.id === kennung));
+      if (option.id === kennung) markiert = option;
+    }
+    if (!markiert) return feld.removeAttribute("aria-activedescendant");
+    feld.setAttribute("aria-activedescendant", kennung);
+    markiert.closest("li").scrollIntoView({ block: "nearest" });
   };
   const aktualisiere = () => {
     treffer = finde(feld.value);
     aktiv = -1;
+    aktivSeite = null;
     if (!treffer.length) {
       schliesse();
       // Ab zwei Zeichen ohne Treffer sagt die Liste, was zu tun ist, statt leer zu bleiben.
@@ -785,7 +793,7 @@ function baueSuchfeld(dokument, feld, liste) {
     feld.setAttribute("aria-expanded", "true");
     markiere();
   };
-  const waehle = (i) => {
+  const waehle = (i, seite) => {
     const eintrag = treffer[i];
     if (!eintrag) return;
     feld.value = eintrag.tour ? "" : eintrag.latein; // eine Tour ist keine Struktur: das Feld bleibt leer
@@ -793,7 +801,7 @@ function baueSuchfeld(dokument, feld, liste) {
     // Auf Touch-Geräten die Tastatur schließen, damit Modell und Karte zu sehen sind.
     if (dokument.defaultView.matchMedia("(pointer: coarse)").matches) feld.blur();
     nachWahl(); // vor der Wahl: die Suche gibt ihren Verlaufseintrag ab, bevor die Karte einen neuen braucht
-    beiWahl(eintrag.id);
+    beiWahl(eintrag.seiten?.[seite] ?? eintrag.id);
   };
 
   // Escape leert ein Suchfeld von selbst (type=search) und löst dabei „input“ aus: das soll die Liste der leeren Suche
@@ -813,11 +821,16 @@ function baueSuchfeld(dokument, feld, liste) {
       ereignis.preventDefault();
       const schritt = ereignis.key === "ArrowDown" ? 1 : -1;
       aktiv = aktiv < 0 && schritt < 0 ? treffer.length - 1 : (aktiv + schritt + treffer.length) % treffer.length;
+      aktivSeite = null;
+      markiere();
+    } else if ((ereignis.key === "ArrowLeft" || ereignis.key === "ArrowRight") && treffer[aktiv]?.seiten && !ereignis.shiftKey && !ereignis.altKey && !ereignis.ctrlKey && !ereignis.metaKey) {
+      ereignis.preventDefault(); // nur in einer markierten Zeile; sonst bewegen die Pfeile die Schreibmarke
+      aktivSeite = ereignis.key === "ArrowRight" ? "links" : "rechts"; // so stehen die Knöpfe: R, dann L
       markiere();
     } else if (ereignis.key === "Enter") {
       if (liste.hidden || !treffer.length) return;
       ereignis.preventDefault();
-      waehle(Math.max(aktiv, 0));
+      waehle(Math.max(aktiv, 0), aktivSeite);
     } else if (ereignis.key === "Escape" && !liste.hidden) {
       ereignis.preventDefault();
       schliesse();
@@ -827,8 +840,8 @@ function baueSuchfeld(dokument, feld, liste) {
   // Ein Klick in die Liste nimmt dem Feld nicht den Fokus; der Klick wählt.
   liste.addEventListener("mousedown", (ereignis) => ereignis.preventDefault());
   liste.addEventListener("click", (ereignis) => {
-    const option = ereignis.target.closest("[role=option]");
-    if (option) waehle(Number(option.dataset.index));
+    const zeile = ereignis.target.closest("[data-index]");
+    if (zeile) waehle(Number(zeile.dataset.index), ereignis.target.closest("[data-seite]")?.dataset.seite);
   });
 
   return {
@@ -851,33 +864,58 @@ function baueSuchfeld(dokument, feld, liste) {
 
 const GEFAESSART = { arterie: "Arterie", vene: "Vene" };
 
-/** Ein Vorschlag: Ebenen-Symbol, Latein fett, darunter Deutsch klein (bei gleichen Namen mit Seite). */
+/** Ein Vorschlag: Ebenen-Symbol, Latein fett, darunter Deutsch klein. Paarige Strukturen sind eine Gruppe aus drei Optionen:
+ *  dem Namen (wählt die Vorgabe) und den Knöpfen R und L. In einer Listbox sind nur Optionen erlaubt, keine <button>. */
 function vorschlag(dokument, eintrag, i) {
-  const option = dokument.createElement("li");
-  option.id = `vorschlag-${i}`;
-  option.dataset.index = String(i);
-  option.setAttribute("role", "option");
-  option.setAttribute("aria-selected", "false");
+  const { seiten } = eintrag;
+  const macheOption = (tag, kennung, klasse) => {
+    const knoten = dokument.createElement(tag);
+    knoten.id = kennung;
+    knoten.className = klasse;
+    knoten.setAttribute("role", "option");
+    knoten.setAttribute("aria-selected", "false");
+    if (eintrag.ausserhalb) knoten.classList.add("ausserhalb");
+    return knoten;
+  };
+  const option = macheOption(seiten ? "div" : "li", `vorschlag-${i}`, "haupt");
   const latein = dokument.createElement("strong");
   latein.lang = eintrag.tour ? "de" : "la";
   latein.textContent = eintrag.latein;
   const gefaess = GEFAESSART[eintrag.typ]; // Gefäße: die Art steht als Wort dabei, nicht nur als Farbe
   option.append(eintrag.tour ? wegpunktSymbol(dokument) : ebenenSymbol(dokument, gefaess ? eintrag.typ : eintrag.ebene), latein);
-  const unten = [gefaess, [eintrag.deutsch, eintrag.seite].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
-  if (unten) {
-    const deutsch = dokument.createElement("span");
-    deutsch.textContent = unten;
-    option.append(deutsch);
-  }
+  const zeile = (text, klasse = "") => {
+    const knoten = dokument.createElement("span");
+    knoten.className = klasse;
+    knoten.textContent = text;
+    option.append(knoten);
+  };
+  // Mit Knöpfen steht die Seite nicht im Text; der Bildschirmleser hört, welche ein Tipp auf den Namen nimmt.
+  const unten = [gefaess, [eintrag.deutsch, !seiten && eintrag.seite].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+  if (unten) zeile(unten);
+  if (seiten) zeile(eintrag.seite, "nur-vorlesen");
+  // Führt ein Alltagsbegriff her („Tennisarm“), steht er dabei: Die Struktur heißt nicht so.
+  if (eintrag.wegen) zeile(`Passt zu „${eintrag.wegen}“`, "grund");
   // Treffer außerhalb der gewählten Region: ausgegraut, ein Tipp wechselt zu „Alle“.
-  if (eintrag.ausserhalb) {
-    option.classList.add("ausserhalb");
-    const hinweis = dokument.createElement("span");
-    hinweis.className = "region-hinweis";
-    hinweis.textContent = "andere Region – tippen wechselt zu Alle";
-    option.append(hinweis);
+  if (eintrag.ausserhalb) zeile("andere Region – tippen wechselt zu Alle", "region-hinweis");
+  if (!seiten) {
+    option.dataset.index = String(i);
+    return option;
   }
-  return option;
+  const gruppe = dokument.createElement("li");
+  gruppe.className = eintrag.ausserhalb ? "paar ausserhalb" : "paar";
+  gruppe.dataset.index = String(i);
+  gruppe.setAttribute("role", "group");
+  gruppe.setAttribute("aria-label", eintrag.latein);
+  gruppe.append(option);
+  for (const [seite, zeichen] of [["rechts", "R"], ["links", "L"]]) {
+    const knopf = macheOption("div", `vorschlag-${i}-${seite}`, seite === eintrag.seite ? "seite vorgabe" : "seite");
+    knopf.dataset.seite = seite;
+    knopf.setAttribute("aria-label", seite);
+    knopf.title = seite;
+    knopf.textContent = zeichen;
+    gruppe.append(knopf);
+  }
+  return gruppe;
 }
 
 /** Symbol der Ebene: Knochen als Schaft mit Gelenkköpfen, Bänder als zwei parallele schräge Striche, Nerven als sich verzweigende Linie, Muskel als

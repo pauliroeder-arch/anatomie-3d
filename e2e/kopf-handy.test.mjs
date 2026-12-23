@@ -60,7 +60,7 @@ for (const [name, g] of Object.entries(GERAETE)) {
     const feld = await kasten(seite, "#suche");
     assert.ok(feld.w >= g.breite - 24, `Feld nur ${feld.w} px breit`);
     await seite.locator("#suche").fill("Femur");
-    await seite.locator("#vorschlaege li[role=option]").first().waitFor();
+    await seite.locator("#vorschlaege [role=option]").first().waitFor();
     await seite.screenshot({ path: `${BILDER}${name}-offen.png` });
     // Escape zu
     await seite.keyboard.press("Escape");
@@ -84,7 +84,7 @@ for (const [name, g] of Object.entries(GERAETE)) {
     assert.equal(await seite.evaluate(() => document.body.classList.contains("suche-offen") && document.activeElement.id), "suche");
     // Wahl eines Vorschlags klappt zu und wählt
     await seite.locator("#suche").fill("Femur");
-    await seite.locator("#vorschlaege li[role=option]").first().waitFor();
+    await seite.locator("#vorschlaege [role=option]").first().waitFor();
     await seite.locator("#suche").press("Enter");
     assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), "femur-r");
     assert.equal(await seite.evaluate(() => document.body.classList.contains("suche-offen")), false);

@@ -5,7 +5,7 @@ import { readFile, stat } from "node:fs/promises";
 import * as modul from "../app/js/gefaesse.js";
 import { gefaessKarte, gewinnt, inGruppe, ladeGefaesse, mitStichworten } from "../app/js/gefaesse.js";
 import { sprechtext } from "../app/js/aussprache.js";
-import { baueIndex, suche } from "../app/js/suche.js";
+import { baueIndex, suche, sucheZeilen, verbinde } from "../app/js/suche.js";
 import { MESSLISTE, fehlschlaege } from "./suche-messliste.mjs";
 import { MODELLE } from "../app/js/modell.js";
 
@@ -72,8 +72,8 @@ test("Daten: eingebettet aus der Seite, sonst als Datei; ein Fehler kommt durch"
 
 // ---------- Suche ----------
 const atlas = (await lies("../app/data/strukturen.json")).strukturen;
-const eintraege = [...baueIndex(atlas).eintraege, ...baueIndex(mitStichworten(strukturen)).eintraege];
-const finde = (text) => suche({ eintraege }, text);
+const beide = verbinde(baueIndex(atlas), baueIndex(mitStichworten(strukturen)));
+const finde = (text) => suche(beide, text);
 const ersteLat = (text) => finde(text)[0]?.latein;
 
 test("Suche: Gefäße nach lateinischem und deutschem Namen, mit Art und Seite", () => {
@@ -119,4 +119,15 @@ test("Aussprache: Arteria, Vena und Venae werden ausgesprochen", () => {
   assert.equal(sprechtext("A. femoralis"), "Arteria femoralis");
   assert.equal(sprechtext("V. cava superior"), "Vena cava superior");
   assert.equal(sprechtext("Vv. tibiales anteriores"), "Venae tibiales anteriores");
+});
+
+test("Suchliste: ein Gefäß ist eine Zeile mit beiden Seiten, unpaarige haben keine Seitenknöpfe", () => {
+  const zeilen = sucheZeilen(beide, "A. femoralis");
+  assert.deepEqual(zeilen[0].seiten, { rechts: "a-femoralis-r", links: "a-femoralis-l" });
+  assert.equal(new Set(zeilen.map((z) => z.latein)).size, zeilen.length);
+  assert.equal(sucheZeilen(beide, "A. femoralis links")[0].id, "a-femoralis-l");
+  assert.equal(sucheZeilen(beide, "Aorta")[0].seiten, undefined);
+  // Zusammengesetzte Eingaben schauen im gemeinsamen Wortschatz nach, die beiden einzelnen Verzeichnisse bleiben, wie sie sind.
+  assert.ok(sucheZeilen(beide, "Schulterkapsel").length > 0);
+  assert.equal(suche(baueIndexAtlas, "A. femoralis").some((t) => t.id.startsWith("a-")), false);
 });

@@ -66,7 +66,7 @@ const STIL = `
  *  `knoepfe(id, titel)` → { aussprache, link } für die Karte. */
 export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gesperrt, springe, knoepfe, dokument = document }) {
   const nachId = new Map();
-  let index = { eintraege: [] };
+  let index = baueIndex([]);
   let netz = null; // 3D, siehe erstelleNetz
   let ladung = null;
   let an = false;
@@ -196,7 +196,7 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
       for (const s of strukturen) nachId.set(s.id, s);
       index = baueIndex(mitStichworten(strukturen));
     },
-    /** Einträge für die Suche (siehe suche.js). */
+    /** Verzeichnis für die Suche (siehe suche.js). */
     index: () => index,
     struktur: (id) => nachId.get(id) ?? null,
     an: () => an,
