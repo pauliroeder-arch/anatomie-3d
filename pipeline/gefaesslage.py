@@ -72,13 +72,13 @@ TERES_UNTERRAND = 1294
 # radialis im Sulcus radialis … teilt sich etwa auf der Hälfte der Humeruslänge“ (DocCheck, Arteria profunda brachii);
 # „Mit der Arteria collateralis radialis verläuft er gemeinsam im Sulcus bicipitalis lateralis“ (DocCheck, Nervus
 # radialis). Gemessen: Abgang erst bei 1254, Teilung bei 1193, die Mitte des Humerus liegt bei 1246; Abstand zum Nerv 21
-# bis 25 mm. Neu: Abgang bei 1286, 3 mm medial neben dem Nerv, Teilung bei 1241; unten weiter wie in der Quelle.
-PROFUNDA_STAMM = [(-165, 1286, -22), (-176, 1277, -34), (-187, 1267, -43), (-196, 1256, -46.5), (-202, 1241, -48)]
+# bis 25 mm. Neu: Abgang bei 1286, 3 bis 5 mm medial neben dem Nerv, Teilung bei 1241; unten weiter wie in der Quelle.
+PROFUNDA_STAMM = [(-165, 1286, -22), (-176, 1277, -34), (-187, 1267, -43), (-196, 1256, -46.5), (-201.5, 1241, -49)]
 PROFUNDA_RADIALIS = [
-    (-202, 1241, -48), (-206.5, 1230, -48.5), (-212, 1216, -48), (-220, 1201.5, -45), (-228, 1187.5, -41),
+    (-201.5, 1241, -49), (-206, 1230, -50.5), (-211, 1216, -51), (-219, 1201.5, -47.5), (-228, 1187.5, -41),
     (-234, 1172, -36.5), (-238.5, 1153, -29), (-240.5, 1138, -25), (-243.5, 1125, -24.5),
 ]
-PROFUNDA_MEDIA = [(-202, 1241, -48), (-204, 1220, -51), (-208, 1195, -52), (-213, 1174, -52)]
+PROFUNDA_MEDIA = [(-201.5, 1241, -49), (-203.5, 1220, -52), (-208, 1195, -52.5), (-213, 1174, -52)]
 
 # Arcus plantaris profundus. Quelle: „zur Basis des Os metatarsale V. Danach schwenkt sie in den Zwischenraum zwischen der
 # Basis der ersten und zweiten Metatarsalknochens, wo sie sich mit dem Ramus plantaris profundus der Arteria dorsalis
