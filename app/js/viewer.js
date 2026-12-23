@@ -1912,8 +1912,9 @@ float rauschen3(vec3 p) {
 // Feine Knochenstruktur in Weltkoordinaten (Meter); verblasst, sobald ein Muster kleiner als ein Pixel wird.
 float knochenStruktur(vec3 p) {
   float spur = length(fwidth(p));
-  float grob = rauschen3(p * 180.0) * (1.0 - smoothstep(0.35, 1.0, spur * 180.0));
-  float fein = rauschen3(p * 700.0) * (1.0 - smoothstep(0.35, 1.0, spur * 700.0));
+  // Ist eine Lage ganz verblasst (spur zu groß), wird ihr Rauschen gar nicht erst gerechnet; das Bild bleibt gleich.
+  float grob = spur * 180.0 < 1.0 ? rauschen3(p * 180.0) * (1.0 - smoothstep(0.35, 1.0, spur * 180.0)) : 0.0;
+  float fein = spur * 700.0 < 1.0 ? rauschen3(p * 700.0) * (1.0 - smoothstep(0.35, 1.0, spur * 700.0)) : 0.0;
   return clamp(0.65 * grob + 0.35 * fein, -1.0, 1.0);
 }
 // Fasern: Rauschen, das entlang der Achse a (Welt, normiert) etwa 30-mal länger gezogen ist als quer dazu; f1 und f2
@@ -1922,8 +1923,8 @@ float faser(vec3 p, vec3 a, float f1, float f2) {
   float t = dot(p, a);
   vec3 q = p - a * t;
   float spur = length(fwidth(q));
-  float grob = rauschen3(q * f1 + a * (t * f1 * 0.035)) * (1.0 - smoothstep(0.35, 1.0, spur * f1));
-  float fein = rauschen3(q * f2 + a * (t * f2 * 0.035)) * (1.0 - smoothstep(0.35, 1.0, spur * f2));
+  float grob = spur * f1 < 1.0 ? rauschen3(q * f1 + a * (t * f1 * 0.035)) * (1.0 - smoothstep(0.35, 1.0, spur * f1)) : 0.0;
+  float fein = spur * f2 < 1.0 ? rauschen3(q * f2 + a * (t * f2 * 0.035)) * (1.0 - smoothstep(0.35, 1.0, spur * f2)) : 0.0;
   return clamp(0.6 * grob + 0.4 * fein, -1.0, 1.0);
 }
 // Muskelfasern entlang der gebackenen Richtung a (pipeline/fasern.py): Rauschen, das entlang a verwischt wird (LIC). Es
@@ -2167,7 +2168,7 @@ gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
 gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-8-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}`;
+  material.customProgramCacheKey = () => `gewebe-9-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}`;
   return material;
 }
 
