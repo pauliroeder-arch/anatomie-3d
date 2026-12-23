@@ -16,7 +16,7 @@ after(async () => {
   await server?.stop();
 });
 
-const GERAETE = { se: [375, 667], hoch: [393, 852], quer: [852, 393], "se-quer": [667, 375], ipadq: [1180, 820] };
+const GERAETE = { schmal: [320, 568], se: [375, 667], hoch: [393, 852], quer: [852, 393], "se-quer": [667, 375], ipadq: [1180, 820] };
 async function oeffne(t, geraet, optionen = {}) {
   const [breite, hoehe] = Array.isArray(geraet) ? geraet : GERAETE[geraet];
   const g = await oeffneApp(browser, server.url, { breite, hoehe, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" }, ...optionen });
@@ -33,7 +33,7 @@ async function muskelFrage(seite) {
   await seite.evaluate(() => window.__atlas.quiz.tipp("gluteus-medius-r"));
 }
 
-for (const geraet of ["quer", "se-quer", "se", "ipadq"]) {
+for (const geraet of ["quer", "se-quer", "schmal", "se", "ipadq"]) {
   test(`Quiz-Auflösung (${geraet}): Ergebnisse scrollen über der Fußzeile, nicht dahinter; die Lösung steht frei`, { timeout: 90_000 }, async (t) => {
     const seite = await oeffne(t, geraet);
     await muskelFrage(seite);
@@ -68,7 +68,7 @@ test("Karteikarte aufgedeckt: Noten unter dem Text; auf dem iPad quer nutzt sie 
   }
 });
 
-for (const geraet of ["quer", "se"]) {
+for (const geraet of ["quer", "se-quer", "se"]) {
   test(`Auswahl von Prüfung und Fällen (${geraet}): jede Wahl und der Startknopf ganz zu sehen`, { timeout: 90_000 }, async (t) => {
     const seite = await oeffne(t, geraet);
     for (const [blatt, inhalt, wahl, start] of [["pruefung", ".pruefung-inhalt", ".pruef-wahl", "#pruefung-start"], ["faelle", ".faelle-inhalt", ".faelle-wahl", "#faelle-start"]]) {

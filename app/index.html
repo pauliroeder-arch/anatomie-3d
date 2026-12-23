@@ -813,8 +813,8 @@ kbd {
 .geste-weg > span { max-width: 7.5em; text-align: center; white-space: normal; line-height: 1.2; }
 /* Vorschlagsliste offen: die Gesten-Hilfe tritt zurück, statt halb durchsichtig darunter zu liegen */
 body:has(#vorschlaege:not([hidden])) .gesten { visibility: hidden; opacity: 0; }
-/* Karte offen: Das Gewählte hat Vorrang, die Hilfe wartet */
-body:has(#karte:not([hidden])) .gesten { visibility: hidden; }
+/* Karte oder Blatt offen: Das Gewählte hat Vorrang, die Hilfe wartet */
+body:has(:is(#karte, #heute, #pruefung):not([hidden])) .gesten { visibility: hidden; }
 .zurueck {
   position: absolute; z-index: 9; right: 12px; bottom: calc(var(--sicher-unten) + var(--dock-h) + 14px);
   width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; color: var(--text);
@@ -955,7 +955,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
   body:has(#quizleiste:not([hidden])) .chips { top: 10px; }
   .gesten { top: auto; bottom: 10px; left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); max-width: calc(100% - var(--kasten-l) - var(--kasten-r) - 12px); }
-  body:has(#gesten:not([hidden])):not(:has(#karte:not([hidden]))) .zurueck { visibility: hidden; } /* läge auf der Hilfe */
+  body:has(#gesten:not([hidden])):not(:has(:is(#karte, #heute, #pruefung):not([hidden]))) .zurueck { visibility: hidden; } /* läge auf der Hilfe */
   body:has(#quizleiste:not([hidden])) .buehne { --frei-rechts: var(--kasten-r); }
   .zurueck { right: calc(var(--kasten-r) + 10px); bottom: 10px; }
 }
@@ -1437,6 +1437,15 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
   .suche-zu { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--leise); }
   .heute-chip { grid-area: heute; justify-self: start; min-width: 0; }
   .vorschlaege { top: calc(100% + 6px); }
+}
+/* Sehr schmale Blätter (320 px hoch, iPhone SE quer): enger gesetzt, damit keine Wahl und keine Note abgeschnitten ist */
+@media (max-width: 359.98px), (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
+  .karte[data-quiz="wertung"] .untertitel, .pruef-einleitung, .faelle[data-phase="wahl"] .faelle-inhalt > .faelle-leise:first-child { display: none; }
+  .karte[data-quiz="wertung"] { padding-bottom: 10px; }
+  .quiz-bewertung-knoepfe button { padding: 0 4px; font-size: 12.5px; }
+  .quiz-bewertung-knoepfe button::before { display: none; }
+  .faelle-gruppe[data-feld="schwierigkeit"] .faelle-reihe { gap: 4px; }
+  .faelle-gruppe[data-feld="schwierigkeit"] .faelle-wahl { padding: 0 3px; font-size: 12.5px; }
 }
 </style>
 <!-- importmap:anfang -->
