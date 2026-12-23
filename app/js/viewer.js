@@ -1698,8 +1698,10 @@ class Viewer {
       if (rf) material.userData.uniforms.uRolleFarbe.value.set(rf.farbe);
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : roe ? ROENTGEN : 1) * deckkraft * fade;
-      if (material.transparent !== material.opacity < 1) {
+      // Die Abkürzung für Geister (GEIST_KURZ) steht nur in ihrem Programm: alle anderen Netze zahlen dafür nichts.
+      if (material.transparent !== material.opacity < 1 || Boolean(material.userData.kurz) !== geist) {
         material.transparent = material.opacity < 1;
+        material.userData.kurz = geist;
         material.needsUpdate = true;
       }
       material.depthWrite = !geist && !roe && deckkraft >= 1 && fade >= 1;
@@ -2242,7 +2244,7 @@ vAchseV = normalize(mat3(modelViewMatrix) * uAchse);`,
         "#include <color_fragment>",
         `float sehnenanteil = 0.0;
 ${sehnenanteil ? SEHNEN_FARBE : ""}
-${GEIST_KURZ}
+${material.userData.kurz ? GEIST_KURZ : ""}
 ${farbteil}
 float abstand = 1e6;
 for (int i = 0; i < ${MAX_ANKER}; i++) {
@@ -2281,7 +2283,7 @@ gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
 gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-9-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}`;
+  material.customProgramCacheKey = () => `gewebe-9-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}${material.userData.kurz ? "g" : ""}`;
   return material;
 }
 
