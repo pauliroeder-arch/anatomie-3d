@@ -291,6 +291,7 @@ atlas.isoliereEbene = async (name) => {
 
 /** Gelenkkapseln und Sehnenscheiden zeigen (beim Start aus, sie umhüllen alles darin); „an“ schaltet die Bänder mit ein. */
 let huellenAn = false;
+atlas.huellenAn = () => huellenAn;
 atlas.zeigeHuellen = async (an) => {
   const setze = (wert) => {
     huellenAn = wert;

@@ -101,6 +101,40 @@ test("Im Quiz und beim Zeigen treten eingeschaltete Hüllen zurück und kommen d
   assert.equal(await zuSehen("capsula-genus-r"), true);
 });
 
+test("Nach Fall, Prüfung, Tasten und Quiz stehen die Kapseln wieder wie vorher (an wie aus)", { timeout: 120_000 }, async () => {
+  const stand = () => seite.evaluate(() => [window.__atlas.ebenenAn().baender, document.getElementById("huellen-an").checked]);
+  const uebungen = {
+    Fall: [async () => {
+      await seite.evaluate(() => window.__atlas.faelle.oeffne({ direkt: true }));
+      await seite.locator("#faelle[data-phase=frage]").waitFor();
+      // viele Fälle schalten die Bänder selbst aus; hier unabhängig vom gezogenen Fall
+      await seite.evaluate(() => window.__atlas.zeigeEbene("baender", false));
+    }, () => seite.evaluate(() => window.__atlas.faelle.schliesse())],
+    Prüfung: [async () => {
+      await seite.evaluate(() => window.__atlas.pruefung.oeffne({ fokus: "femur-r" }));
+      await seite.locator("#pruefung-start").click();
+      await seite.locator("#pruefung-frage").waitFor();
+      await seite.evaluate(() => window.__atlas.zeigeEbene("baender", false));
+    }, () => seite.evaluate(() => window.__atlas.pruefung.schliesse())],
+    Tasten: [async () => {
+      await seite.evaluate(() => window.__atlas.tasten.starte());
+      await seite.waitForFunction(() => !document.getElementById("karte").hidden);
+    }, () => seite.evaluate(() => window.__atlas.tasten.beende())],
+    Quiz: [() => seite.evaluate(() => window.__atlas.quiz.setzeAn(true)), () => seite.evaluate(() => window.__atlas.quiz.setzeAn(false))],
+  };
+  for (const an of [true, false]) {
+    await seite.evaluate((an) => window.__atlas.zeigeHuellen(an), an);
+    for (const [name, [auf, zu]] of Object.entries(uebungen)) {
+      await auf();
+      await zu();
+      await seite.waitForFunction(() => window.__atlas.ebenenAn().baender);
+      assert.deepEqual(await stand(), [true, an], `nach ${name}`);
+      assert.equal(await zuSehen("capsula-genus-r"), an, `nach ${name}`);
+    }
+  }
+  await seite.evaluate(() => window.__atlas.zeigeHuellen(true));
+});
+
 test("Bänder aus: auch der Schalter der Hüllen steht auf aus", async () => {
   await seite.evaluate(() => window.__atlas.zeigeEbene("baender", false));
   assert.equal(await seite.evaluate(() => document.getElementById("huellen-an").checked), false);

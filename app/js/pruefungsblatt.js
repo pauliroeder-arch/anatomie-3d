@@ -268,7 +268,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     }
     atlas.waehle?.(null, { karte: false });
     atlas.viewer?.setzeMarkStil?.("eis");
-    ebenenVorher ??= { ...(atlas.ebenenAn?.() ?? {}) };
+    ebenenVorher ??= { ebenen: { ...(atlas.ebenenAn?.() ?? {}) }, huellen: atlas.huellenAn?.() };
     lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, engstellen }), dauer: wahl.dauer, takt: null, aktuell: null, rueck: null, mic: null };
     lauf.aktuell = lauf.p.aktuell();
     sperreTipps();
@@ -567,7 +567,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     ebenenVorher = null;
     if (!vorher) return;
     const jetzt = atlas.ebenenAn?.() ?? {};
-    for (const [ebene, an] of Object.entries(vorher)) if (jetzt[ebene] !== an) atlas.zeigeEbene?.(ebene, an);
+    for (const [ebene, an] of Object.entries(vorher.ebenen)) if (jetzt[ebene] !== an) atlas.zeigeEbene?.(ebene, an);
+    if (vorher.huellen && !atlas.huellenAn()) atlas.zeigeHuellen(true); // gingen mit den Bändern aus
   }
 
   // ---------- Ende ----------

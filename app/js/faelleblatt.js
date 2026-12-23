@@ -456,7 +456,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     if (!offen) {
       clearTimeout(schliessTimer);
       offen = true;
-      vorher = { ebenen: { ...atlas.ebenenAn() }, region: atlas.region() };
+      vorher = { ebenen: { ...atlas.ebenenAn() }, huellen: atlas.huellenAn?.(), region: atlas.region() };
       atlas.karteWeicht?.();
       if (vorher.region !== "alle") atlas.setzeRegion("alle");
       blatt.hidden = false;
@@ -488,6 +488,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     vorher = null;
     if (alt) {
       for (const [ebene, an] of Object.entries(alt.ebenen)) if (atlas.ebenenAn()[ebene] !== an) atlas.zeigeEbene(ebene, an);
+      if (alt.huellen && !atlas.huellenAn()) atlas.zeigeHuellen(true); // gingen mit den Bändern aus
       if (alt.region !== "alle") atlas.setzeRegion(alt.region);
     }
     if (!atlas.karteKehrtZurueck?.(zurueck)) atlas.viewer?.setzeAnsichtZurueck?.();
