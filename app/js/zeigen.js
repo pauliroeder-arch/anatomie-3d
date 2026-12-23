@@ -6,13 +6,14 @@
 //                     beiTreffer, beiFehl, beiAuswahl, beiFertig });
 //   zeigen.tippe(id) / zeigen.tippeSchluessel(key)   // vom Antippen und vom Ersatzweg „Aus Liste wählen“
 //   zeigen.fertig()      // nur Modus „alle“: Wertung
-//   zeigen.zielZeigen()  // Hilfe nach 3 Fehltipps: Kamera fährt hin, Frage gilt als falsch
+//   zeigen.zielZeigen()  // „Weiß ich nicht“: Kamera fährt hin, Frage gilt als falsch
 //   zeigen.abbrechen()
 //
 // Schlüssel (`typ:latein`) fassen links und rechts zusammen: die Seite ist egal. Die Kamera verrät nichts.
 import { schluessel } from "./pruefen.js";
 
-export const MAX_FEHL = 3; // nach so vielen Fehltipps erscheint „Ziel zeigen“
+export const MAX_FEHL = 3; // nach so vielen Fehltipps gibt es einen Hinweis
+export const UMFELD = 0.09; // m: so viel Umkreis bleibt um das gezeigte Ziel im Bild, damit man auch beim Tränenbein sieht, wo man ist
 export const SCHILD_MS = 1500; // so lange steht der Name der falsch getroffenen Struktur
 export const DOPPEL_MS = 300; // so lange wartet ein Fehltipp: kommt ein Doppeltipp, nimmt er die Struktur weg, statt zu werten (wie im Viewer)
 
@@ -180,7 +181,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], doppelMs = DO
       const ids = [...l.ziele].flatMap((k) => idsVon(k) ?? []);
       const erste = ids[0];
       setzeMarkierung(ids);
-      if (erste && l.modus === "eine") atlas.waehle?.(erste, { fliegen: true, karte: false, schild: true, glimm: true });
+      if (erste && l.modus === "eine") atlas.waehle?.(erste, { fliegen: true, karte: false, schild: true, glimm: true, umfeld: UMFELD });
       else if (ids.length) {
         const rahmen = viewer()?.rahmenVonObjekten?.(ids);
         if (rahmen) viewer().fliegeZu(rahmen);

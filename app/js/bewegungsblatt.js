@@ -456,7 +456,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
         listeKnopf.setAttribute("aria-expanded", String(!liste.hidden));
       });
       listeKnopf.setAttribute("aria-expanded", "false");
-      aktionen.append(fertigKnopf, listeKnopf, knopf("Ich weiß es nicht", () => wertung(true)));
+      aktionen.append(fertigKnopf, listeKnopf, knopf("Weiß ich nicht", () => wertung(true)));
       karte.append(aktionen);
       // Ersatzweg: Liste mit den Muskeln der Bewegung und ein paar anderen (sonst verriete die Liste die Antwort)
       const liste = neu("ul", "bw-auswahl");
