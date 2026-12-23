@@ -125,3 +125,21 @@ for (const geraet of ["se", "hoch", "quer", "ipadq"]) {
     }
   });
 }
+
+test("Info: oben „So geht’s“ mit den Gesten, darunter Quellen und Lizenzen eingeklappt und vollständig", { timeout: 90_000 }, async (t) => {
+  const seite = await oeffne(t, "hoch");
+  await seite.locator("#quellen-knopf").tap();
+  const dialog = seite.locator("#quellen");
+  await dialog.waitFor({ state: "visible" });
+  assert.equal(await dialog.locator("h2").innerText(), "So geht’s");
+  const zu = await dialog.innerText();
+  for (const wort of ["Drehen", "Zoomen", "Wegnehmen", "Kapseln und Sehnenscheiden", "Z-Anatomy, CC BY-SA 4.0"]) assert.ok(zu.includes(wort), `„${wort}“ fehlt`);
+  assert.doesNotMatch(zu, /BodyParts3D/);
+  const klappe = dialog.locator("#info-quellen summary");
+  const k = await kasten(klappe);
+  assert.ok(k.h >= 44 && k.u <= 852, `Quellen ohne Rollen erreichbar: ${JSON.stringify(k)}`);
+  await klappe.tap();
+  const auf = await dialog.locator("#info-quellen").innerText();
+  for (const wort of ["BodyParts3D, © The Database Center for Life Science", "CC BY-SA 2.1 JP", "three.js", "Literata"]) assert.ok(auf.includes(wort), `„${wort}“ fehlt`);
+  assert.ok((await dialog.locator("#quellen-liste li").count()) > 5);
+});

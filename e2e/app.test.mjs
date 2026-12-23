@@ -1009,9 +1009,10 @@ test("Blatt: Wisch mit dem Finger (Touch) öffnet voll und schließt aus halb", 
 test("Quellen: Dialog mit Z-Anatomy, BodyParts3D, CC BY-SA und den Quellen der Inhalte", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await bereit(seite);
-  await seite.getByRole("button", { name: "Quellen" }).click();
-  const dialog = seite.getByRole("dialog", { name: "Quellen & Lizenzen" });
+  await seite.getByRole("button", { name: "Info" }).click();
+  const dialog = seite.getByRole("dialog", { name: "So geht’s" });
   await dialog.waitFor({ state: "visible", timeout: 2000 });
+  await dialog.locator("summary", { hasText: "Quellen und Lizenzen" }).click();
   const text = await dialog.innerText();
   for (const teil of ["Z-Anatomy", "BodyParts3D", "CC BY-SA 4.0", "CC BY-SA 2.1 JP", "three.js", "MIT", "DocCheck Flexikon: Hüftgelenk"]) {
     assert.ok(text.includes(teil), `„${teil}“ fehlt`);

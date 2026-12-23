@@ -764,6 +764,17 @@ kbd {
   display: inline-block; min-width: 1.6em; padding: 1px 6px; text-align: center; border-radius: 6px; font: 600 12.5px/1.5 var(--ui);
   color: var(--text); background: var(--glas-hell-2); border: 1px solid var(--haar-2); box-shadow: inset 0 -1px 0 var(--haar);
 }
+.info-klapp { margin-top: 14px; border-top: 1px solid var(--haar); }
+.info-klapp + h3 { margin-top: 0; padding-top: 16px; border-top: 1px solid var(--haar); }
+.info-klapp + .info-klapp { margin-top: 0; }
+.info-klapp summary { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 2px 10px; min-height: 52px; padding: 6px 28px 6px 0; position: relative; cursor: pointer; list-style: none; }
+.info-klapp summary::-webkit-details-marker { display: none; }
+.info-klapp summary h3 { margin: 0; color: var(--eis); font-size: 15px; }
+.info-klapp summary span { color: var(--leise); font: 400 13px/1.3 var(--ui); }
+.info-klapp summary::after { content: ""; position: absolute; right: 6px; top: calc(50% - 7px); width: 8px; height: 8px; border-right: 1.75px solid var(--eis); border-bottom: 1.75px solid var(--eis); transform: rotate(45deg); }
+.info-klapp[open] summary::after { transform: translateY(4px) rotate(225deg); }
+.info-klapp[open] { padding-bottom: 14px; }
+.info-klapp[open] > summary + h3 { margin-top: 6px; }
 .gespeichert { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
 .rueckmeldung { display: grid; gap: 8px; }
 .rueck-daumen { display: flex; gap: 8px; }
@@ -1446,7 +1457,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
       <h1>Lernatlas <span>Bewegungsapparat</span></h1>
       <button type="button" id="suche-knopf" class="suche-knopf rund-knopf glas" aria-label="Suche" aria-expanded="false" aria-controls="suchform"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg></button>
       <label class="quiz-schalter"><span>Quiz</span><input type="checkbox" role="switch" id="quiz-an" disabled></label>
-      <button type="button" id="quellen-knopf" class="rund-knopf glas" title="Quellen und Lizenzen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".4" fill="currentColor"/></svg><span class="nur-vorlesen">Quellen</span></button>
+      <button type="button" id="quellen-knopf" class="rund-knopf glas" title="Hilfe, Quellen und Lizenzen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".4" fill="currentColor"/></svg><span class="nur-vorlesen">Info</span></button>
     </div>
     <form id="suchform" class="suche" role="search">
       <label for="suche" class="nur-vorlesen">Struktur suchen</label>
@@ -1634,7 +1645,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 </dialog>
 <dialog id="quellen" class="quellen" aria-labelledby="quellen-titel">
   <div class="quellen-kopf">
-    <h2 id="quellen-titel">Quellen &amp; Lizenzen</h2>
+    <h2 id="quellen-titel">So geht’s</h2>
     <button type="button" id="einstellungen-knopf" class="schliessen" aria-label="Einstellungen">
       <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><circle cx="10" cy="10" r="5.4"/><path d="M10 2.4v2M10 15.6v2M2.4 10h2M15.6 10h2M4.6 4.6 6 6M14 14l1.4 1.4M15.4 4.6 14 6M6 14l-1.4 1.4"/></svg>
     </button>
@@ -1642,25 +1653,36 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
   </div>
+  <ul class="gesten-liste">
+    <li><strong>Drehen:</strong> einen Finger ziehen (Maus: ziehen).</li>
+    <li><strong>Zoomen:</strong> zwei Finger spreizen (Mausrad).</li>
+    <li><strong>Verschieben:</strong> zwei Finger zusammen bewegen (rechte Maustaste).</li>
+    <li><strong>Karte öffnen:</strong> eine Struktur antippen.</li>
+    <li><strong>Wegnehmen:</strong> doppelt auf eine Struktur tippen. „Zurück“ oder „Alle zeigen“ holt sie wieder.</li>
+    <li><strong>Ganze Ansicht:</strong> doppelt neben das Modell tippen.</li>
+    <li><strong>Mehr zu einer Ebene:</strong> in der Leiste lange auf Knochen, Bänder, Nerven, Muskeln oder Organe drücken. Dort stehen Durchsicht, „Isolieren“, Region und einzelne Schalter, z. B. für Kapseln und Sehnenscheiden.</li>
+  </ul>
+  <details class="info-klapp" id="info-quellen"><summary><h3>Quellen und Lizenzen</h3><span>3D-Modell: Z-Anatomy, CC BY-SA 4.0</span></summary>
   <h3>3D-Modell</h3>
   <p>Die Knochen, Bänder, Muskeln, Nerven, Organe sowie Arm und Rumpf stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
   <p>Die Modelldateien dieser App sind daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und beiden Beinen; Knochen geglättet, Bänder mit den Modifiern von Z-Anatomy geformt, Muskeln ungeglättet; leicht vereinfacht, Zahlenformate verkleinert) und stehen ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
   <p>Sehnen sind silbrig-weiß, Muskelbäuche rot. Welche Flächen eines Muskels Sehne sind, ist nicht von Hand gesetzt, sondern nach den Materialien von Z-Anatomy (Material „Tendon“).</p>
   <p>Die Sehne des M. rectus femoris ist über die Patella gelegt, wie es die Zusammenfassung beschreibt (Patella „eingelagert in Quadricepssehne“). Z-Anatomy führt sie durch und hinter die Patella; dafür ist das Netz dort nur nach vorn verschoben.</p>
   <p>Der Gelenkknorpel ist erzeugt und vereinfacht dargestellt: Z-Anatomy hat für das Bein keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells und aus durchgespielten Bewegungen berechnet.</p>
-  <h3>Tastenkürzel</h3>
+  <h3>Programm</h3>
+  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Modelle: Z-Anatomy (CC BY-SA 4.0). Der Code der App steht unter der MIT-Lizenz.</p>
+  <h3>Inhalte</h3>
+  <p>Die Karten zeigen Stichpunkte aus der eigenen Zusammenfassung der Unterrichtsskripte, keine Skripttexte im Wortlaut und keine Abbildungen. Deutsche Namen stehen nur mit Quelle da.</p>
+  <ul id="quellen-liste" class="quellen-liste"></ul>
+  </details>
+  <details class="info-klapp"><summary><h3>Tastenkürzel</h3></summary>
   <ul class="tasten">
     <li><kbd>/</kbd> oder <kbd>Strg</kbd> + <kbd>K</kbd> (Mac: <kbd>⌘</kbd> + <kbd>K</kbd>): Suche</li>
     <li><kbd>R</kbd>: Ansicht zurücksetzen</li>
     <li><kbd>1</kbd> Knochen · <kbd>2</kbd> Bänder · <kbd>3</kbd> Nerven · <kbd>4</kbd> Muskeln · <kbd>5</kbd> Organe: Ebene an oder aus</li>
     <li><kbd>Esc</kbd>: Vorschläge, Karte oder Isolierung schließen</li>
   </ul>
-  <h3>Gesten</h3>
-  <ul class="gesten-liste">
-    <li><strong>Drehen:</strong> ein Finger ziehen, Maus ziehen. Gedreht wird um den Punkt, der in der Bildmitte liegt.</li>
-    <li><strong>Zoomen:</strong> zwei Finger spreizen oder Mausrad, auf die Stelle unter den Fingern bzw. dem Zeiger.</li>
-    <li><strong>Verschieben:</strong> zwei Finger zusammen bewegen, rechte Maustaste oder <kbd>Shift</kbd> + Ziehen.</li>
-  </ul>
+  </details>
   <h3>Was gespeichert wird</h3>
   <ul class="gespeichert">
     <li><strong>Lernstand</strong> (was du geschafft hast, Wiederholungsplan): pro Person in der Datenbank des Artifacts, nur für dich lesbar; zusätzlich in diesem Browser auf diesem Gerät, ohne Datenbank nur dort.</li>
@@ -1685,11 +1707,6 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
   </details>
   <p>Version: <code id="version"></code></p>
   <button type="button" id="willkommen-nochmal" class="leise-knopf">Willkommen noch einmal ansehen</button>
-  <h3>Programm</h3>
-  <p>3D-Ansicht mit <a href="https://threejs.org/">three.js</a> (MIT-Lizenz). Schrift Literata über Google Fonts (SIL Open Font License). Modelle: Z-Anatomy (CC BY-SA 4.0). Der Code der App steht unter der MIT-Lizenz.</p>
-  <h3>Inhalte</h3>
-  <p>Die Karten zeigen Stichpunkte aus der eigenen Zusammenfassung der Unterrichtsskripte, keine Skripttexte im Wortlaut und keine Abbildungen. Deutsche Namen stehen nur mit Quelle da.</p>
-  <ul id="quellen-liste" class="quellen-liste"></ul>
 </dialog>
 <dialog id="einstellungen" class="quellen einstellungen" aria-labelledby="einstellungen-titel">
   <div class="quellen-kopf">
