@@ -202,12 +202,50 @@ test("Quiz, Tast-Übung, Fälle, mündliche Prüfung und Bewegungen: Gefäße we
     await seite.evaluate(zu);
     await wirdZuSehen(true).catch(() => assert.fail(`${name}: Gefäße kommen nicht wieder`));
   }
+  // Ein Gefäß wählen, während Bewegungen oder die Prüfungsauswahl offen sind: Das Blatt weicht, sonst wäre es nicht zu sehen.
+  for (const name of ["bewegung", "pruefung"]) {
+    await seite.evaluate(uebungen[name][0]);
+    await wirdZuSehen(false);
+    assert.equal(await seite.evaluate(() => window.__atlas.waehle("a-brachialis-r")), true, name);
+    assert.equal(await seite.evaluate((n) => window.__atlas[n].offen(), name), false, `${name} weicht`);
+    await wirdZuSehen(true);
+    assert.equal(await auswahl(), "a-brachialis-r");
+    await seite.evaluate(() => window.__atlas.waehle(null));
+  }
+  // Mitten in der Prüfung gibt es keine Gefäße, wie im Quiz; das Gespräch geht weiter.
+  await seite.evaluate(uebungen.pruefung[0]);
+  await seite.locator("#pruefung-start").click();
+  await seite.waitForFunction(() => window.__atlas.pruefung.laeuft());
+  assert.equal(await suchtGefaesse(), false);
+  assert.equal(await seite.evaluate(() => window.__atlas.waehle("aorta")), false);
+  assert.equal(await seite.evaluate(() => window.__atlas.pruefung.laeuft()), true);
+  await seite.evaluate(uebungen.pruefung[1]);
+  await wirdZuSehen(true);
+
   await schalte(false);
   await wirdZuSehen(false);
   await seite.evaluate(uebungen.tasten[0]);
   await seite.evaluate(uebungen.tasten[1]);
   assert.equal(await seite.locator("#gefaesse-an").isChecked(), false, "ausgeschaltet bleibt ausgeschaltet");
   assert.deepEqual(geraet.konsolenfehler, []);
+});
+
+test("Physiologie-Lektion (?physio): Gefäße weg, danach wieder da; ein gewähltes kommt mit Karte zurück", { timeout: 120_000 }, async (t) => {
+  const { seite: s, konsolenfehler } = await neu(t);
+  await s.addInitScript(() => location.search || history.replaceState(null, "", "?physio"));
+  await s.reload();
+  await s.waitForFunction(() => window.__atlas?.physiologie?.liste().length);
+  await s.evaluate(() => window.__atlas.bereit.then(() => true));
+  await s.evaluate(() => window.__atlas.waehle("aorta"));
+  await wirdZuSehen(true, s);
+  await s.evaluate(() => window.__atlas.physiologie.oeffne(window.__atlas.physiologie.liste()[0].id));
+  await wirdZuSehen(false, s);
+  assert.equal(await s.evaluate(() => window.__atlas.auswahl()), null);
+  await s.evaluate(() => window.__atlas.physiologie.schliesse());
+  await wirdZuSehen(true, s);
+  assert.equal(await s.evaluate(() => window.__atlas.auswahl()), "aorta");
+  assert.equal(await s.locator("#karte .karte-kopf h2").textContent(), "Aorta");
+  assert.deepEqual(konsolenfehler, []);
 });
 
 async function neu(t, hash = "", optionen = {}) {

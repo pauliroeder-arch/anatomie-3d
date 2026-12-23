@@ -116,4 +116,5 @@ test("Heute-Blatt: „Tasten üben“ startet eine Runde", { timeout: 120_000 },
   await seite.locator("#heute .tast-zeile").click();
   await seite.locator('#karte[data-tast="frage"]').waitFor({ timeout: 60_000 });
   assert.match(await seite.locator("#karte .tast-runde").innerText(), /Frage 1 von 5/);
+  await seite.locator("#karte").getByRole("button", { name: "Weiß ich nicht", exact: true }).waitFor();
 });

@@ -84,7 +84,7 @@ export function baueArtWahl(neu, { art, beiWahl, offen = false }) {
 
 /** Schritte: je Schritt eine Chip-Reihe oder eine Zeigen-Aufgabe, oben Schritt-Tabs (bei mehr als einem Schritt).
  *  `schritte` aus schritte.js; `starteZeigen(schritt, api)` startet die Zeigen-Aufgabe und gibt `{ tippeSchluessel, fertig,
- *  zielZeigen, abbrechen }` zurück, `api` = { fehltipp(name, hilfe), treffer(), auswahl(anzahl), fertig(ergebnis) };
+ *  zielZeigen, abbrechen }` zurück, `api` = { fehltipp(name), treffer(), auswahl(anzahl), fertig(ergebnis) };
  *  `beiSchritt(i, ergebnisse)` meldet jeden neuen Schritt; `beiFertig(ergebnisse)` den Abschluss. `ergebnis` je Schritt:
  *  { richtig, antwort, hinweis }. */
 export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZeigen, beiSchritt, beiAntwort, beiFertig, nameBekannt = () => true, name = "" }) {
@@ -333,11 +333,10 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     const fertigKnopf = knopf(neu, "Fertig", () => steuer?.fertig(), "haupt");
     fertigKnopf.hidden = !alle;
     fertigKnopf.disabled = true;
-    const zielKnopf = knopf(neu, "Ziel zeigen", () => steuer?.zielZeigen());
-    zielKnopf.hidden = true;
+    const weissNicht = knopf(neu, "Weiß ich nicht", () => steuer?.zielZeigen()); // zeigt das Ziel, gilt als nicht gewusst
     const listeKnopf = knopf(neu, "Aus Liste wählen", () => oeffneListe());
     listeKnopf.setAttribute("aria-expanded", "false");
-    knoepfe.append(...(alle ? [fertigKnopf] : []), listeKnopf, zielKnopf);
+    knoepfe.append(...(alle ? [fertigKnopf] : []), listeKnopf, weissNicht);
     const liste = neu("div", "antwort-liste");
     liste.hidden = true;
     koerper.append(knoepfe, liste);
@@ -354,10 +353,9 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
         standardText = TIEFEN_HINWEIS;
         if (meldung.textContent === war) setzeMeldung(standardText);
       },
-      fehltipp(name, hilfe) {
+      fehltipp(name) {
         const text = `Das war: ${name}`;
         setzeMeldung(text, "nein");
-        zielKnopf.hidden = !hilfe;
         // Das Schild steht 1,5 s, danach wieder die Aufgabe (der Screenreader hat es da schon gesagt)
         clearTimeout(schildTimer);
         schildTimer = setTimeout(() => {
@@ -372,7 +370,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
       fertig(erg) {
         clearTimeout(schildTimer);
         const richtig = Boolean(erg.richtig);
-        let antwort = erg.hilfe ? "Ziel gezeigt" : erg.versuche > 1 || erg.fehl ? `Getroffen nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : "Getroffen";
+        let antwort = erg.hilfe ? "Weiß ich nicht" : erg.versuche > 1 || erg.fehl ? `Getroffen nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : "Getroffen";
         let hinweis = "";
         if (alle) {
           antwort = `${erg.treffer.length} von ${erg.treffer.length + erg.fehlend.length} markiert`;
@@ -380,13 +378,13 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
           if (erg.ueberzaehlig.length) hinweis += `${hinweis ? "; " : ""}gehört nicht hierher: ${erg.ueberzaehlig.map(kurz).join(", ")}`;
         }
         liste.hidden = true;
-        zielKnopf.hidden = true;
+        weissNicht.hidden = true;
         listeKnopf.hidden = true;
         fertigKnopf.hidden = true;
         schliesse(i, { richtig, antwort, hinweis, fehl: erg.fehl ?? 0 });
         setzeMeldung(
-          richtig ? `✓ Richtig${erg.fehl ? ` – nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}` : `✗ Nicht ganz${hinweis ? `: ${hinweis}` : ""}`,
-          richtig ? "ja" : "nein",
+          richtig ? `✓ Richtig${erg.fehl ? ` – nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}` : erg.hilfe && !alle ? "Hier liegt es." : `✗ Nicht ganz${hinweis ? `: ${hinweis}` : ""}`,
+          richtig ? "ja" : erg.hilfe && !alle ? "info" : "nein",
         );
         zeigeWeiter(ergebnisse.every(Boolean) ? "Auflösung" : "Weiter");
         if (richtig && !alle) weiterTimer = setTimeout(naechster, WEITER_MS);

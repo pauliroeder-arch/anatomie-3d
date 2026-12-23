@@ -17,7 +17,7 @@ test("Keine Freischaltung mehr: weder ?gefaesse noch „(Entwurf)“", async () 
   assert.equal(modul.freigeschaltet, undefined);
   for (const datei of ["gefaesse.js", "main.js"]) {
     const code = await readFile(new URL(`../app/js/${datei}`, import.meta.url), "utf8");
-    assert.doesNotMatch(code, /\?gefaesse|\(Entwurf\)|Prototyp/, datei);
+    assert.doesNotMatch(code, /\?gefaesse|Gefäße?[^\n]*(Entwurf|Prototyp)/, datei); // „(Entwurf)“ trägt noch die Physiologie-Lektion
   }
 });
 

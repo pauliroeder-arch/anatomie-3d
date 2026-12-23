@@ -61,9 +61,10 @@ const STIL = `
 .gefaess-quellen a { color: var(--eis); overflow-wrap: anywhere; }`;
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → ArrayBuffer. `ruht()`: eine Übung läuft oder etwas ist
- *  isoliert, dann sind die Gefäße nicht zu sehen und nicht antippbar. `springe(id)`: Wahl aus einer Karte (mit Rückweg),
+ *  isoliert, dann sind die Gefäße nicht zu sehen und nicht antippbar. `gesperrt()`: Quiz oder mündliche Prüfung, dann
+ *  lassen sie sich auch nicht wählen. `springe(id)`: Wahl aus einer Karte (mit Rückweg),
  *  `knoepfe(id, titel)` → { aussprache, link } für die Karte. */
-export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, springe, knoepfe, dokument = document }) {
+export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gesperrt, springe, knoepfe, dokument = document }) {
   const nachId = new Map();
   let index = { eintraege: [] };
   let netz = null; // 3D, siehe erstelleNetz
@@ -141,10 +142,13 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, sprin
   }
 
   /** Gefäß wählen (über atlas.waehle): Karte gleich, die Ebene geht an, dann hervorheben und hinfliegen. Bei
-   *  `fliegen: false` (Antippen) bleibt die Kamera; `punkt` rückt nur ins Freie, falls ihn die Karte verdeckt. Nicht im Quiz. */
+   *  `fliegen: false` (Antippen) bleibt die Kamera; `punkt` rückt nur ins Freie, falls ihn die Karte verdeckt. Nicht, solange `gesperrt()`. */
   function waehle(id, { fliegen = true, punkt = null } = {}) {
     const gefaess = nachId.get(id);
-    if (!gefaess || atlas.quiz?.an()) return false;
+    if (!gefaess || gesperrt()) return false;
+    // Bewegungen und Prüfungsauswahl weichen: Solange sie offen sind, wäre das Gefäß nicht zu sehen (Fälle und Tast-Übung weichen selbst).
+    atlas.bewegung?.schliesse();
+    atlas.pruefung?.schliesse({ fokus: false });
     if (atlas.isoliert?.()) atlas.allesZeigen();
     if (!inGruppe(gefaess, atlas.region())) atlas.setzeRegion("alle");
     atlas.waehle(null, { karte: false }); // die bisherige Auswahl im Modell; die Karte wechselt gleich darunter
