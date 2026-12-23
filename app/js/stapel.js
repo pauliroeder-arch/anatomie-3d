@@ -1,4 +1,4 @@
-// Stapel: eine Abfrage-Runde zu 10 Fragen, falsche kommen wieder. Rein, ohne DOM; nichts wird verändert.
+// Stapel: eine Abfrage-Runde zu 10 Fragen, falsche kommen genau einmal wieder. Rein, ohne DOM; nichts wird verändert.
 
 /** Neue, gemischte Liste (Fisher-Yates); `zufall` wie `Math.random`. */
 export function mische(liste, zufall) {
@@ -27,7 +27,8 @@ export function aktuelle(stapel) {
   return stapel.reihe[stapel.pos] ?? null;
 }
 
-/** Stapel nach einer Antwort auf die aktuelle Frage (neues Objekt). Am Ende der Reihe kommen die falschen in einen neuen Durchgang. */
+/** Stapel nach einer Antwort auf die aktuelle Frage (neues Objekt). Am Ende des ersten Durchgangs kommen die falschen
+ *  einmal wieder; was auch dann falsch ist, bleibt in `falsch` stehen und der Stapel ist zu Ende. */
 export function beantworte(stapel, richtig, zufall) {
   const id = aktuelle(stapel);
   if (id === null) return stapel;
@@ -36,7 +37,7 @@ export function beantworte(stapel, richtig, zufall) {
   let reihe = stapel.reihe;
   let pos = stapel.pos + 1;
   let durchgang = stapel.durchgang;
-  if (pos >= reihe.length && falsch.length) {
+  if (pos >= reihe.length && falsch.length && erster) {
     reihe = mische(falsch, zufall);
     falsch = [];
     pos = 0;
@@ -52,14 +53,28 @@ export function beantworte(stapel, richtig, zufall) {
   };
 }
 
-/** Jede Frage war einmal richtig. */
+/** Zu Ende: alles gefragt, Falsches ein zweites Mal. */
 export function fertig(stapel) {
   return aktuelle(stapel) === null;
 }
 
-/** Fortschrittstext: „Frage 4 von 10“, „Wiederholung: noch 2“ oder „Stapel geschafft“. */
+/** Am Ende noch falsch (auch in der Wiederholung); vorher leer. */
+export function offene(stapel) {
+  return fertig(stapel) ? [...stapel.falsch] : [];
+}
+
+/** Fortschritt der Runde, 0…1: jede Antwort bringt ihn voran und nie zurück. Eine richtige Antwort zählt ganz, eine
+ *  falsche halb; die andere Hälfte kommt mit ihrer Wiederholung. */
+export function anteil(stapel) {
+  if (!stapel.anzahl || fertig(stapel)) return 1;
+  const erster = stapel.durchgang === 1;
+  const halbe = erster ? 2 * stapel.pos - stapel.falsch.length : 2 * stapel.anzahl - (stapel.reihe.length - stapel.pos);
+  return halbe / (2 * stapel.anzahl);
+}
+
+/** Fortschrittstext: „Frage 4 von 10“, „Wiederholung · noch 2“ oder „Stapel geschafft“. */
 export function standText(stapel) {
   if (fertig(stapel)) return "Stapel geschafft";
-  if (stapel.durchgang > 1) return `Wiederholung: noch ${stapel.reihe.length - stapel.pos}`;
+  if (stapel.durchgang > 1) return `Wiederholung · noch ${stapel.reihe.length - stapel.pos}`;
   return `Frage ${stapel.pos + 1} von ${stapel.anzahl}`;
 }
