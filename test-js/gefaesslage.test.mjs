@@ -1,5 +1,6 @@
 // Gefäßebene: Lage der korrigierten Gefäße zu ihren Nachbarn, gemessen an den ausgelieferten Modellen.
-// Belege und Messwerte vor der Korrektur stehen in pipeline/gefaesslage.py, für die Nerven in pipeline/nervenlage.py.
+// Belege und Messwerte vor der Korrektur stehen in pipeline/gefaesslage.py, für die Nerven in pipeline/nervenlage.py,
+// für den Plexus brachialis in pipeline/plexuslage.py.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -79,6 +80,32 @@ function luft(nerv, gefaess, hoehe) {
   assert.ok(n.length && g.length, `${nerv} und ${gefaess} auf Höhe ${hoehe}`);
   const ineinander = n.some((p) => steckt(p, dreiecke("gefaesse", gefaess))) || g.some((p) => steckt(p, dreiecke("nerven", nerv)));
   return ineinander ? 0 : abstand(n, g);
+}
+
+/** Umrisspunkte einzeln je Ast: Was höchstens `weit` mm auseinanderliegt, gehört zusammen. */
+function aeste(punkte, weit = 1.5) {
+  const offen = [...punkte], gruppen = [];
+  while (offen.length) {
+    const gruppe = [offen.pop()];
+    for (let k = 0; k < gruppe.length; k += 1)
+      for (let i = offen.length - 1; i >= 0; i -= 1) if (offen[i].distanceTo(gruppe[k]) <= weit) gruppe.push(...offen.splice(i, 1));
+    gruppen.push(gruppe);
+  }
+  return gruppen;
+}
+const hoechster = (punkte) => punkte.reduce((a, b) => (b.y > a.y ? b : a));
+const tiefIm = (punkte, netz) => Math.max(0, ...punkte.filter((p) => steckt(p, netz)).map((p) => zurFlaeche(p, netz)));
+
+/** Fasciculi des Plexus brachialis auf dieser Höhe (unterhalb der Divisiones), dazu die Mitte der A. axillaris. */
+function fasciculi(s, hoehe) {
+  const gefaess = schnitt("gefaesse", `a-axillaris-${s}`, hoehe), [ax, az] = [mitteX(gefaess), mitteZ(gefaess)];
+  const ringe = aeste(schnitt("nerven", `plexus-brachialis-${s}`, hoehe)).map((r) => ({ punkte: r, x: mitteX(r), z: mitteZ(r) }));
+  return {
+    ax, az, gefaess, ringe,
+    lateral: ringe.find((r) => r.x < ax - 3 && r.z > az - 12),
+    medial: ringe.find((r) => r.x > ax + 3 && Math.abs(r.z - az) < 5),
+    posterior: ringe.find((r) => r.z < az - 12),
+  };
 }
 
 for (const s of ["r", "l"]) {
@@ -166,16 +193,20 @@ for (const s of ["r", "l"]) {
       assert.equal(ecken("nerven", `${id}-${s}`).filter((p) => p.y > 580 && p.y < 870 && steckt(p, femur)).length, 0, id);
   });
 
-  test(`N. ulnaris: medial neben A. axillaris und A. brachialis bis zur Oberarmmitte, danach hinter ihr (${s})`, () => {
+  test(`N. ulnaris und davor der Fasciculus medialis: medial neben A. axillaris und A. brachialis bis zur Oberarmmitte, danach hinter ihr (${s})`, () => {
     const arterie = (hoehe) => `${hoehe > 1294 ? "a-axillaris" : "a-brachialis"}-${s}`;
+    const anfang = hoechster(ecken("nerven", `n-ulnaris-${s}`)).y; // darüber heißt er Fasciculus medialis
     for (let hoehe = 1386; hoehe >= 1216; hoehe -= 5) {
-      const nerv = schnitt("nerven", `n-ulnaris-${s}`, hoehe), gefaess = schnitt("gefaesse", arterie(hoehe), hoehe);
+      const gefaess = schnitt("gefaesse", arterie(hoehe), hoehe);
+      const nerv = hoehe < anfang - 2 ? schnitt("nerven", `n-ulnaris-${s}`, hoehe) : fasciculi(s, hoehe).medial?.punkte;
+      assert.ok(nerv?.length, `Höhe ${hoehe}: nichts medial der Arterie`);
       const lage = `Höhe ${hoehe}: N ${mitteX(nerv)}, A ${mitteX(gefaess)}`;
       assert.ok(mitteX(nerv) > mitteX(gefaess) + 1, lage);
-      const a = luft(`n-ulnaris-${s}`, arterie(hoehe), hoehe);
+      const frei = (id) => (nerv.some((p) => steckt(p, dreiecke("gefaesse", id))) ? 0 : abstand(nerv, schnitt("gefaesse", id, hoehe)));
+      const a = frei(arterie(hoehe));
       assert.ok(a > 0.2 && a < 8, `${lage}, Luft ${a}`);
       const vene = `${hoehe > 1294 ? "v-axillaris" : "v-basilica"}-${s}`;
-      if (schnitt("gefaesse", vene, hoehe).length) assert.ok(luft(`n-ulnaris-${s}`, vene, hoehe) > 0.2, `${lage}, ${vene}`);
+      if (schnitt("gefaesse", vene, hoehe).length) assert.ok(frei(vene) > 0.2, `${lage}, ${vene}`);
     }
     for (let hoehe = 1206; hoehe >= 1136; hoehe -= 10)
       assert.ok(mitteZ(schnitt("nerven", `n-ulnaris-${s}`, hoehe)) < mitteZ(schnitt("gefaesse", arterie(hoehe), hoehe)) - 8, `Höhe ${hoehe}`);
@@ -201,6 +232,82 @@ for (const s of ["r", "l"]) {
         const a = luft(`n-medianus-${s}`, `${id}-${s}`, hoehe);
         assert.ok(a > 0.2, `Höhe ${hoehe}: ${a} mm neben ${id}`);
       }
+  });
+
+  test(`Plexus brachialis: Fasciculi lateral, medial und hinter der A. axillaris (${s})`, () => {
+    for (const hoehe of [1384, 1381]) {
+      const f = fasciculi(s, hoehe);
+      const lage = `Höhe ${hoehe}: A ${f.ax}/${f.az}, Fasciculi ${f.ringe.map((r) => `${r.x.toFixed(1)}/${r.z.toFixed(1)}`)}`;
+      assert.equal(f.ringe.length, 3, lage);
+      assert.ok(f.lateral && f.medial && f.posterior, lage);
+      for (const r of f.ringe) assert.ok(abstand(r.punkte, f.gefaess) > 0.2, lage);
+    }
+  });
+
+  test(`Nerven des Arms hängen am richtigen Fasciculus (${s})`, () => {
+    const plexus = ecken("nerven", `plexus-brachialis-${s}`);
+    const anfang = Object.fromEntries(["musculocutaneus", "medianus", "ulnaris", "axillaris", "radialis"].map((n) => [n, hoechster(ecken("nerven", `n-${n}-${s}`))]));
+    for (const [n, p] of Object.entries(anfang)) assert.ok(abstand([p], plexus) < 1.5, `N. ${n}: ${abstand([p], plexus)} mm neben dem Plexus`);
+    const arterie = (p) => {
+      const g = schnitt("gefaesse", `a-axillaris-${s}`, p.y);
+      return [mitteX(g), mitteZ(g)];
+    };
+    for (const n of ["musculocutaneus", "medianus"]) { // Fasciculus lateralis
+      const [ax, az] = arterie(anfang[n]);
+      assert.ok(anfang[n].x < ax - 3 && anfang[n].z > az - 8, `N. ${n} lateral der Arterie: ${anfang[n].x}/${anfang[n].z}, A ${ax}/${az}`);
+    }
+    for (const n of ["axillaris", "radialis"]) { // Fasciculus posterior
+      const [, az] = arterie(anfang[n]);
+      assert.ok(anfang[n].z < az - 12, `N. ${n} hinter der Arterie: ${anfang[n].z}, A ${az}`);
+    }
+    assert.ok(anfang.ulnaris.x > arterie(anfang.ulnaris)[0] + 3, "N. ulnaris medial der Arterie");
+  });
+
+  test(`Medianusgabel: Wurzeln aus Fasciculus lateralis und medialis umschlingen die A. axillaris (${s})`, () => {
+    const wurzel = hoechster(ecken("nerven", `n-ulnaris-${s}`)); // hier gibt der Fasciculus medialis die mediale Wurzel ab
+    const luecke = abstand([wurzel], ecken("nerven", `n-medianus-${s}`));
+    assert.ok(luecke < 1.5, `mediale Wurzel ${luecke} mm neben dem Fasciculus medialis`);
+    let gabel = 0;
+    for (let hoehe = 1374; hoehe >= 1296; hoehe -= 3) {
+      const ringe = aeste(schnitt("nerven", `n-medianus-${s}`, hoehe)), arterie = schnitt("gefaesse", `a-axillaris-${s}`, hoehe);
+      if (ringe.length === 2) gabel += 1;
+      assert.ok(ringe.length <= 2 && ringe.some((r) => mitteX(r) < mitteX(arterie) - 1), `Höhe ${hoehe}: ${ringe.map(mitteX)}, A ${mitteX(arterie)}`);
+      for (const g of ["a-axillaris", "v-axillaris", "a-circumflexa-humeri-posterior"]) {
+        if (!schnitt("gefaesse", `${g}-${s}`, hoehe).length) continue;
+        const a = luft(`n-medianus-${s}`, `${g}-${s}`, hoehe);
+        assert.ok(a > 0.2, `Höhe ${hoehe}: ${a} mm neben ${g}`);
+      }
+    }
+    assert.ok(gabel >= 3, `zwei Wurzeln nur auf ${gabel} Höhen`);
+    assert.equal(aeste(schnitt("nerven", `n-medianus-${s}`, 1326)).length, 1, "bei 1326 vereinigt");
+  });
+
+  test(`N. medianus zieht lateral neben der A. axillaris und A. brachialis abwärts, nicht durch Muskeln (${s})`, () => {
+    for (let hoehe = 1336; hoehe >= 1226; hoehe -= 5) {
+      const gefaess = `${hoehe > 1294 ? "a-axillaris" : "a-brachialis"}-${s}`;
+      const x = mitteX(schnitt("nerven", `n-medianus-${s}`, hoehe)) - mitteX(schnitt("gefaesse", gefaess, hoehe));
+      const a = luft(`n-medianus-${s}`, gefaess, hoehe);
+      assert.ok(x < -1 && a > 0.2 && a < 5, `Höhe ${hoehe}: ${x} mm von der Mitte der Arterie, Luft ${a}`);
+    }
+    const nerv = ecken("nerven", `n-medianus-${s}`).filter((p) => p.y > 1240);
+    for (const id of ["coracobrachialis", "biceps-brachii-caput-breve", "pectoralis-major", "latissimus-dorsi"]) {
+      const tief = tiefIm(nerv, dreiecke("muskeln", `${id}-${s}`));
+      assert.ok(tief < 1, `${id}: ${tief} mm tief`); // anliegen darf er
+    }
+  });
+
+  test(`N. musculocutaneus durchbohrt den M. coracobrachialis und zieht zwischen M. biceps und M. brachialis nach lateral (${s})`, () => {
+    const nerv = ecken("nerven", `n-musculocutaneus-${s}`), muskel = dreiecke("muskeln", `coracobrachialis-${s}`);
+    const drin = nerv.filter((p) => steckt(p, muskel));
+    assert.ok(tiefIm(nerv, muskel) > 3, "steckt nirgends tief im M. coracobrachialis");
+    const seite = (hoehe) => mitteX(schnitt("nerven", `n-musculocutaneus-${s}`, hoehe)) - mitteX(schnitt("muskeln", `coracobrachialis-${s}`, hoehe));
+    const [ein, aus] = [seite(Math.max(...drin.map((p) => p.y)) - 1), seite(Math.min(...drin.map((p) => p.y)) + 1)];
+    assert.ok(ein > 0 && aus < 0, `tritt medial ein (${ein}) und lateral aus (${aus})`);
+    for (const id of ["biceps-brachii-caput-breve", "biceps-brachii-caput-longum", "pectoralis-major", "brachialis"]) {
+      const tief = tiefIm(nerv.filter((p) => p.y > 1200), dreiecke("muskeln", `${id}-${s}`));
+      assert.ok(tief < 1, `${id}: ${tief} mm tief`);
+    }
+    assert.equal(nerv.filter((p) => steckt(p, dreiecke("knochen", `humerus-${s}`))).length, 0, "im Humerus");
   });
 
   test(`Kniekehle: von oberflächlich nach tief N. tibialis, V. poplitea, A. poplitea, ohne Durchdringung (${s})`, () => {
