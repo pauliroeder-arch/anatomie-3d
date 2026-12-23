@@ -24,6 +24,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 ## 🌙 Gerade in Arbeit (Nachtschicht 24.12.)
 - **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): „Heute“ mit Hauptknopf (`helfer/heute2`), kürzere Muskelfragen (`helfer/fragen`), Muskelkarte und Tipp-Durchschlag am Handy (`helfer/karte`, enthält `helfer/tipp`). Danach prüfen, zusammenführen, voll testen, **eigenes Ja zum Live-Stellen einholen**.
+- **Bänder und Kapsel** (Wunsch 24.12., `helfer/kapsel`): welche Bänder sind mit der Gelenkkapsel verwachsen, welche liegen innen, welche außen; Farbe, Kartenzeile „Kapsel“, Verweise. Knieaußenband ist laut DocCheck **nicht** verwachsen.
 - Danach `helfer/plexus` (Nerven am richtigen Faszikel) und `helfer/tempo2` (flüssiger); Sicherung in `docs/uebergabe/pausiert/`.
 - Abgleich mit dem ZNS-Chat erledigt: dort läuft nichts, sein Code ist ganz enthalten. Offen: Wo liegt das **Physiologie-Skript**? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 - Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
