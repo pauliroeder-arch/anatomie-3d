@@ -424,11 +424,19 @@ ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });
 ui.verbindeRegionChip({ aus: () => atlas.setzeRegion("alle") });
 ui.verbindeWeg({
   zurueck: () => {
-    const ids = atlas.viewer?.weggenommen() ?? [];
-    if (ids.length) atlas.viewer.holeZurueck(ids.at(-1));
+    const id = atlas.weggenommen().at(-1);
+    if (!id) return;
+    if (nurGewaehltZuSehen(id)) atlas.waehle(id, { fliegen: false }); // holt sie dabei zurück
+    else atlas.viewer.holeZurueck(id);
   },
-  alle: () => atlas.viewer?.holeAlleZurueck(),
+  alle: () => {
+    const huelle = gewaehlt ? null : atlas.weggenommen().findLast(nurGewaehltZuSehen);
+    atlas.viewer?.holeAlleZurueck();
+    if (huelle) atlas.waehle(huelle, { fliegen: false });
+  },
 });
+/** Eine Hülle bei ausgeschaltetem Schalter: zurückgeholt wäre sie ohne Auswahl weiter unsichtbar. */
+const nurGewaehltZuSehen = (id) => !huellenAn && Boolean(atlas.viewer?.istHuelle(id));
 
 /** IDs der weggenommenen Strukturen (Doppeltipp), zuletzt weggenommene zuletzt. */
 atlas.weggenommen = () => atlas.viewer?.weggenommen() ?? [];

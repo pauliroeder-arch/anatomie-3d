@@ -48,10 +48,10 @@ antagonisten = [
   "quadratus-femoris-r",
 ]
 rang = { "1" = ["psoas-major-r", "iliacus-r"], "2" = ["rectus-femoris-r"] }
-hinweis = "Mittel 125° liegt zwischen NNM-Standard (120°) und Skript (130°). Literaturbereich laut A4-Abgleich: 120–140°. Physiopedia nennt mit 100° den niedrigsten Wert. Arbeitsweise: Iliopsoas = stärkster Hüftbeuger; beidseitig: Aufrichten des Rumpfes aus der Rückenlage (Iliacus). Rectus femoris: mehr Kraft in der Hüfte bei gebeugtem Knie. Sartorius: Schneidersitz"
+hinweis = "Mittel 125° liegt zwischen NNM-Standard (120°) und Zusammenfassung (130°). Literaturbereich laut A4-Abgleich: 120–140°. Physiopedia nennt mit 100° den niedrigsten Wert. Arbeitsweise: Iliopsoas = stärkster Hüftbeuger; beidseitig: Aufrichten des Rumpfes aus der Rückenlage (Iliacus). Rectus femoris: mehr Kraft in der Hüfte bei gebeugtem Knie. Sartorius: Schneidersitz"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -104,10 +104,10 @@ antagonisten = [
   "gracilis-r",
 ]
 rang = { "1" = ["gluteus-maximus-r"], "2" = ["biceps-femoris-caput-longum-r", "semitendinosus-r", "semimembranosus-r"] }
-hinweis = "Streuung 10–30°: DGUV-nahe Quellen (WP-NNM, DC-NNM, Skript) 10°, Lehrbuch-/Wiki-Angaben 20–30°. A4-Abgleich: 10–20°. Arbeitsweise: Gluteus maximus: für den aufrechten Gang unerlässlich; verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn. Ausfall: Probleme beim Aufstehen und Treppensteigen (DC)"
+hinweis = "Streuung 10–30°: DGUV-nahe Quellen (WP-NNM, DC-NNM, Zusammenfassung) 10°, Lehrbuch-/Wiki-Angaben 20–30°. A4-Abgleich: 10–20°. Arbeitsweise: Gluteus maximus: für den aufrechten Gang unerlässlich; verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn. Ausfall: Probleme beim Aufstehen und Treppensteigen (DC). Gemellus inferior und Quadratus femoris stehen hier nur als Teil der pelvitrochantären Muskeln aus Abschnitt 4; DC und WP nennen für beide keine Extension"
 quellen = [
   "Muskeln: A4; A3 (DC, WP); Klinik DC (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -155,10 +155,10 @@ antagonisten = [
 ]
 teilweise_gegenlaeufig = ["gluteus-maximus-r"]
 rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
-hinweis = "Zählung: WP-NNM und DC-NNM nennen 45°, Skript und WP-Hüfte 50°. Arbeitsweise: Gluteus medius = wichtigster Abduktor: verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Gluteus minimus stabilisiert mit dem Gluteus medius beim Gehen das Becken"
+hinweis = "Zählung: WP-NNM und DC-NNM nennen 45°, Zusammenfassung und WP-Hüfte 50°. Arbeitsweise: Gluteus medius = wichtigster Abduktor: verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Gluteus minimus stabilisiert mit dem Gluteus medius beim Gehen das Becken"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -207,7 +207,7 @@ rang = { "1" = ["adductor-magnus-r"], "2" = ["adductor-longus-r"] }
 hinweis = "Arbeitsweise: Pectineus stabilisiert das Becken in Frontal- und Sagittalebene (DC)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -258,7 +258,7 @@ rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae
 hinweis = "Wikipedia (Hüftgelenk) nennt 40° sowohl bei gestrecktem als auch bei 90° gebeugtem Hüftgelenk. Arbeitsweise: Piriformis wird ab etwa 80° Hüftflexion Innenrotator (DC)"
 quellen = [
   "Muskeln: A4; A3 (DC) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -306,10 +306,10 @@ antagonisten = [
 ]
 teilweise_gegenlaeufig = ["adductor-magnus-r", "gluteus-medius-r", "gluteus-minimus-r"]
 rang = { "1" = ["gluteus-maximus-r"], "2" = ["piriformis-r", "obturatorius-internus-r", "gemellus-superior-r", "gemellus-inferior-r", "quadratus-femoris-r"] }
-hinweis = "Wikipedia (Hüftgelenk): bei 90° gebeugter Hüfte 50°, bei gestreckter nur 30°. Hier zählt der Wert der gebeugten Hüfte (passt zur Skript-Ausgangsstellung). Mit 30° gerechnet: Mittel 45°. Arbeitsweise: Quadratus femoris = nach dem Gluteus maximus zweitstärkster Außenrotator (WP)"
+hinweis = "Wikipedia (Hüftgelenk): bei 90° gebeugter Hüfte 50°, bei gestreckter nur 30°. Hier zählt der Wert der gebeugten Hüfte (passt zur Ausgangsstellung in Abschnitt 4). Mit 30° gerechnet: Mittel 45°. Arbeitsweise: Quadratus femoris = nach dem Gluteus maximus zweitstärkster Außenrotator (WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -350,11 +350,10 @@ antagonisten = [
   "vastus-lateralis-r",
   "vastus-intermedius-r",
 ]
-hinweis = "Widerspruch aufgelöst: NNM-Skript 150°, Anatomie-Skript 130°. A4 nennt Synergisten nicht getrennt; Plantaris (schwache Knieflexion, A3) bleibt draußen. WP „bis etwa 160°“ ist eine Obergrenze (passiv nahe). Arbeitsweise: Popliteus beugt das bereits gebeugte Knie und hebt die Schlussrotation auf; Sartorius: Schneidersitz (Hüfte + Knie beugen)"
+hinweis = "Widerspruch aufgelöst: Abschnitt 4 der Zusammenfassung nennt 150° und 130°. A4 nennt Synergisten nicht getrennt; Plantaris (schwache Knieflexion, A3) bleibt draußen. WP „bis etwa 160°“ ist eine Obergrenze (passiv nahe). Arbeitsweise: Popliteus beugt das bereits gebeugte Knie und hebt die Schlussrotation auf; Sartorius: Schneidersitz (Hüfte + Knie beugen)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)",
-  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Kniegelenk",
   "https://flexikon.doccheck.com/de/Knee_joint",
@@ -397,11 +396,10 @@ antagonisten = [
   "gastrocnemius-r",
   "popliteus-r",
 ]
-hinweis = "Widerspruch aufgelöst: NNM-Skript 0–5°, Anatomie-Skript 5–10°. Überstreckung (passiv) bis 5–10° laut DC-Knie nicht mitgezählt, dort nur die aktive Streckung bis 0°. Arbeitsweise: Vastus medialis (distaler Anteil) zentriert die Patella gegen den Seitwärtszug. Rectus femoris: zweigelenkig, wirkt auch als Hüftbeuger. Ischiokrurale helfen bei fixiertem Unterschenkel mit (Lombardsches Paradoxon, WP)"
+hinweis = "Widerspruch aufgelöst: Abschnitt 4 der Zusammenfassung nennt 0–5° und 5–10°. Überstreckung (passiv) bis 5–10° laut DC-Knie nicht mitgezählt, dort nur die aktive Streckung bis 0°. Arbeitsweise: Vastus medialis (distaler Anteil) zentriert die Patella gegen den Seitwärtszug. Rectus femoris: zweigelenkig, wirkt auch als Hüftbeuger. Ischiokrurale helfen bei fixiertem Unterschenkel mit (Lombardsches Paradoxon, WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP); Hinweis in Abschnitt 3 (WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)",
-  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Kniegelenk",
   "https://flexikon.doccheck.com/de/Knee_joint",
@@ -441,7 +439,7 @@ antagonisten = [
 hinweis = "Rotation nur im gebeugten Knie (Kollateralbänder entspannt). Wikipedia nennt außerdem „in Beugehaltung 20–45° nach innen rotierbar“ (anderer Messansatz, nicht mitgezählt)."
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/Kniegelenk",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Knee_joint",
@@ -479,7 +477,7 @@ antagonisten = [
 hinweis = "Wikipedia nennt außerdem „in Beugehaltung 10–20° nach außen“ (anderer Messansatz, nicht mitgezählt). Arbeitsweise: Biceps femoris Caput longum = als einziger Muskel Außenrotation im gebeugten Knie (DC, WP). Rotation geht nur gebeugt, weil die Kollateralbänder dann entspannt sind (A4)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/Kniegelenk",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Knee_joint",
@@ -523,7 +521,7 @@ rang = { "1" = ["tibialis-anterior-r"] }
 hinweis = "Streuung 20–30°. Gumpert (20°) ist der niedrigste Wert. Arbeitsweise: Tibialis anterior stabilisiert beim Gehen das Sprunggelenk und bildet mit dem Fibularis longus den „Steigbügel“ (DC, WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
   "https://flexikon.doccheck.com/de/Articulatio_talocruralis",
@@ -569,7 +567,7 @@ rang = { "1" = ["gastrocnemius-r", "soleus-r"] }
 hinweis = "Streuung 40–50°. Arbeitsweise: Soleus hält den Unterschenkel im OSG nach vorn aufrecht und sichert den Stand (DC). Flexor hallucis longus: wichtig für das Abrollen im Standbein (DC, WP). Flexor digitorum longus: wichtig in der Abstoßphase (DC)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
   "https://flexikon.doccheck.com/de/Articulatio_talocruralis",
@@ -580,7 +578,7 @@ quellen = [
 [[bewegung]]
 id = "usg-supination"
 gelenk = "Unteres Sprunggelenk (USG) und Fuß"
-bewegung = "Supination (Begriff NNM-Skript, ganzer Fuß)"
+bewegung = "Supination (ganzer Fuß)"
 ausgangsstellung = "Fuß steht am Bankende auf"
 drehpunkt = "5. Strahl"
 normwert_grad = 45
@@ -588,6 +586,7 @@ spanne = [25, 60]
 werte = [
   { wert = 25, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – Supination 20–30°" },
   { wert = 60, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – ganzer Fuß Supination 60° (A4-Abgleich nennt dieselbe Zahl: 60°, zählt einmal)" },
+  { wert = 50, quelle = "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk – Supination 50° (gesamter Fuß, OSG fixiert)" },
 ]
 gegenbewegung = ["usg-pronation"]
 agonisten = [
@@ -607,17 +606,17 @@ antagonisten = [
   "fibularis-tertius-r",
 ]
 rang = { "1" = ["gastrocnemius-r", "soleus-r"], "2" = ["tibialis-posterior-r"] }
-hinweis = "Begriffsgruppe Pronation/Supination (NNM-Skript USG-Teil, Anatomie-Skript ganzer Fuß). Nur zwei Skript-Werte, daher dünne Datenlage. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
+hinweis = "Begriffsgruppe Pronation/Supination (ganzer Fuß). Drei Werte, zwei davon aus Abschnitt 4 der Zusammenfassung, einer aus DC. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)",
-  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk",
 ]
 
 [[bewegung]]
 id = "usg-inversion"
 gelenk = "Unteres Sprunggelenk (USG) und Fuß"
-bewegung = "Inversion (Begriff Anatomie-Skript, USG allein)"
+bewegung = "Inversion (USG allein)"
 ausgangsstellung = "Fuß steht am Bankende auf"
 drehpunkt = "5. Strahl"
 normwert_grad = 30
@@ -626,6 +625,7 @@ werte = [
   { wert = 20, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – USG allein Inversion 20°" },
   { wert = 35, quelle = "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk – Inversion 35°" },
   { wert = 35, quelle = "https://flexikon.doccheck.com/de/Articulatio_subtalaris – Inversion „bis etwa 35°“" },
+  { wert = 20, quelle = "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk – Eversion/Inversion 10-0-20" },
 ]
 gegenbewegung = ["usg-eversion"]
 agonisten = [
@@ -645,18 +645,19 @@ antagonisten = [
   "fibularis-tertius-r",
 ]
 rang = { "1" = ["gastrocnemius-r", "soleus-r"], "2" = ["tibialis-posterior-r"] }
-hinweis = "Begriffsgruppe Eversion/Inversion (USG allein, Anatomie-Skript und Lehrbuch). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC nennen dieselben Zahlen (20/35), vermutlich gleiche Primärquelle; hier trotzdem beide gezählt (verschiedene Artikel). Muskeln wie Supination. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
+hinweis = "Begriffsgruppe Eversion/Inversion (USG allein). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC (Subtalargelenk) nennen dieselben Zahlen (20/35), vermutlich gleiche Primärquelle; hier trotzdem beide gezählt (verschiedene Artikel). Muskeln wie Supination. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
   "https://flexikon.doccheck.com/de/Articulatio_subtalaris",
+  "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk",
 ]
 
 [[bewegung]]
 id = "usg-pronation"
 gelenk = "Unteres Sprunggelenk (USG) und Fuß"
-bewegung = "Pronation (Begriff NNM-Skript, ganzer Fuß)"
+bewegung = "Pronation (ganzer Fuß)"
 ausgangsstellung = "Fuß steht am Bankende auf"
 drehpunkt = "1. Strahl"
 normwert_grad = 25
@@ -664,6 +665,7 @@ spanne = [15, 30]
 werte = [
   { wert = 15, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – Pronation 10–20°" },
   { wert = 30, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – ganzer Fuß Pronation 30° (A4-Abgleich nennt dieselbe Zahl: 30°, zählt einmal)" },
+  { wert = 25, quelle = "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk – Pronation 25° (gesamter Fuß, OSG fixiert)" },
 ]
 gegenbewegung = ["usg-supination"]
 agonisten = [
@@ -683,17 +685,17 @@ antagonisten = [
   "flexor-hallucis-longus-r",
 ]
 rang = { "1" = ["fibularis-longus-r"] }
-hinweis = "Begriffsgruppe Pronation/Supination (NNM-Skript USG-Teil, Anatomie-Skript ganzer Fuß). Nur zwei Skript-Werte, daher dünne Datenlage. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
+hinweis = "Begriffsgruppe Pronation/Supination (ganzer Fuß). Drei Werte, zwei davon aus Abschnitt 4 der Zusammenfassung, einer aus DC. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4)",
-  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk",
 ]
 
 [[bewegung]]
 id = "usg-eversion"
 gelenk = "Unteres Sprunggelenk (USG) und Fuß"
-bewegung = "Eversion (Begriff Anatomie-Skript, USG allein)"
+bewegung = "Eversion (USG allein)"
 ausgangsstellung = "Fuß steht am Bankende auf"
 drehpunkt = "1. Strahl"
 normwert_grad = 15
@@ -702,6 +704,7 @@ werte = [
   { wert = 10, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – USG allein Eversion 10°" },
   { wert = 20, quelle = "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk – Eversion 20°" },
   { wert = 20, quelle = "https://flexikon.doccheck.com/de/Articulatio_subtalaris – Eversion „bis etwa 20°“" },
+  { wert = 10, quelle = "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk – Eversion/Inversion 10-0-20" },
 ]
 gegenbewegung = ["usg-inversion"]
 agonisten = [
@@ -721,12 +724,13 @@ antagonisten = [
   "flexor-hallucis-longus-r",
 ]
 rang = { "1" = ["fibularis-longus-r"] }
-hinweis = "Begriffsgruppe Eversion/Inversion (USG allein). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC nennen dieselben Zahlen, vermutlich gleiche Primärquelle; hier beide gezählt. Muskeln wie Pronation. Arbeitsweise: Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
+hinweis = "Begriffsgruppe Eversion/Inversion (USG allein). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC (Subtalargelenk) nennen dieselben Zahlen, vermutlich gleiche Primärquelle; hier beide gezählt. Muskeln wie Pronation. Arbeitsweise: Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
   "https://flexikon.doccheck.com/de/Articulatio_subtalaris",
+  "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk",
 ]
 
 [[bewegung]]
@@ -752,10 +756,10 @@ antagonisten = [
   "flexor-hallucis-brevis-r",
   "abductor-hallucis-r",
 ]
-hinweis = "Widerspruch aufgelöst, drei Quellen: Skript 45° (laut A4-Abgleich vertauscht), Norkin 70°, QUT 70–90°. Ohne den Skript-Wert wäre das Mittel 75°. Im Unterricht nachfragen."
+hinweis = "Widerspruch aufgelöst, drei Quellen: Zusammenfassung 45° (laut A4-Abgleich vertauscht), Norkin 70°, QUT 70–90°. Ohne den Wert aus Abschnitt 4 wäre das Mittel 75°. Im Unterricht nachfragen."
 quellen = [
   "Muskeln: A4; A3 (DC) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
   "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
@@ -784,10 +788,10 @@ antagonisten = [
   "extensor-hallucis-longus-r",
   "extensor-hallucis-brevis-r",
 ]
-hinweis = "Widerspruch aufgelöst, drei Quellen: Skript 70° (laut A4-Abgleich vertauscht), Norkin 45°, QUT ca. 45°. Ohne den Skript-Wert wäre das Mittel 45°. Im Unterricht nachfragen. Arbeitsweise: Flexor hallucis brevis hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP). Flexor hallucis longus: Abrollen im Standbein (DC, WP)"
+hinweis = "Widerspruch aufgelöst, drei Quellen: Zusammenfassung 70° (laut A4-Abgleich vertauscht), Norkin 45°, QUT ca. 45°. Ohne den Wert aus Abschnitt 4 wäre das Mittel 45°. Im Unterricht nachfragen. Arbeitsweise: Flexor hallucis brevis hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP). Flexor hallucis longus: Abrollen im Standbein (DC, WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
   "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
@@ -810,10 +814,10 @@ agonisten = [
 ]
 synergisten = []
 antagonisten = []
-hinweis = "Nur Skript 80° und Norkin 90°. Der A4-Abgleich nennt „0/0/90 (mehrere Quellen)“."
+hinweis = "Nur Zusammenfassung 80° und Norkin 90°. Der A4-Abgleich nennt „0/0/90 (mehrere Quellen)“."
 quellen = [
   "Muskeln: A4 (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
 
@@ -842,10 +846,10 @@ antagonisten = [
   "flexor-digitorum-brevis-r",
   "quadratus-plantae-r",
 ]
-hinweis = "Skript und Norkin stimmen überein (40°)."
+hinweis = "Zusammenfassung und Norkin stimmen überein (40°)."
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
 
@@ -875,10 +879,10 @@ antagonisten = [
   "extensor-digitorum-longus-r",
   "extensor-digitorum-brevis-r",
 ]
-hinweis = "Widerspruch aufgelöst, zwei Quellen: Skript 80°, Norkin 40°. Der A4-Abgleich nennt „40/0/40 (mehrere Quellen)“. Ohne Skript-Wert wäre das Mittel 40°. Im Unterricht nachfragen."
+hinweis = "Widerspruch aufgelöst, zwei Quellen: Zusammenfassung 80°, Norkin 40°. Der A4-Abgleich nennt „40/0/40 (mehrere Quellen)“. Ohne den Wert aus Abschnitt 4 wäre das Mittel 40°. Im Unterricht nachfragen."
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
 
@@ -904,8 +908,8 @@ antagonisten = []
 hinweis = "OrthopaedicsOne-Wert kommt nur über den A4-Abgleich (passiv gemessen)."
 quellen = [
   "Muskeln: A4 (siehe docs/inhalte/bewegungen.md)",
-  "Skript A4 (content/zusammenfassung.md, Abschnitt 4)",
-  "https://www.orthopaedicsone.com/orthopaedicsone-articles-lesser-toe-joints-passive-range-of-motion/ (passiv gemessen; nur über den Abgleich in Skript-Abschnitt 4 belegt, Seite nicht abrufbar)",
+  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "https://www.orthopaedicsone.com/orthopaedicsone-articles-lesser-toe-joints-passive-range-of-motion/ (passiv gemessen; nur über den Abgleich in Abschnitt 4 der Zusammenfassung belegt, Seite nicht abrufbar)",
 ]
 
 [[bewegung]]
@@ -1261,7 +1265,7 @@ antagonisten = [
   "pectoralis-minor-r",
   "subclavius-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Trapezius (Pars descendens): Lastentragen (zieht Scapula nach kranial-medial)"
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Trapezius (Pars descendens): Lastentragen (zieht Scapula nach kranial-medial)"
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1285,7 +1289,7 @@ antagonisten = [
   "rhomboideus-major-r",
   "rhomboideus-minor-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Subclavius hält mit dem Pectoralis minor die V. subclavia offen"
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Subclavius hält mit dem Pectoralis minor die V. subclavia offen"
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1306,7 +1310,7 @@ antagonisten = [
   "rhomboideus-major-r",
   "rhomboideus-minor-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Serratus anterior fixiert die Scapula am Thorax; Pectoralis minor ist bei fixierten Armen Atemhilfsmuskel"
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Serratus anterior fixiert die Scapula am Thorax; Pectoralis minor ist bei fixierten Armen Atemhilfsmuskel"
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1327,7 +1331,7 @@ antagonisten = [
   "serratus-anterior-r",
   "pectoralis-minor-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Rhomboideus major/minor fixieren die Scapula am Rumpf"
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Rhomboideus major/minor fixieren die Scapula am Rumpf"
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1348,7 +1352,7 @@ synergisten = []
 antagonisten = [
   "levator-scapulae-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Armerhebung über die Horizontale: Trapezius (Pars ascendens) und Serratus anterior drehen die Scapula mit"
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Armerhebung über die Horizontale: Trapezius (Pars ascendens) und Serratus anterior drehen die Scapula mit"
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1827,7 +1831,7 @@ antagonisten = [
   "flexor-digitorum-superficialis-r",
   "flexor-digitorum-profundus-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1847,7 +1851,7 @@ synergisten = [
 antagonisten = [
   "interossei-palmares-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1866,7 +1870,7 @@ antagonisten = [
   "interossei-dorsales-manus-r",
   "abductor-digiti-minimi-manus-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1885,7 +1889,7 @@ synergisten = []
 antagonisten = [
   "extensor-digiti-minimi-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1902,7 +1906,7 @@ agonisten = [
 ]
 synergisten = []
 antagonisten = []
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1922,7 +1926,7 @@ antagonisten = [
   "extensor-pollicis-longus-r",
   "extensor-pollicis-brevis-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Flexor pollicis longus unterstützt die Beugung im Handgelenk"
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Flexor pollicis longus unterstützt die Beugung im Handgelenk"
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1942,7 +1946,7 @@ antagonisten = [
   "flexor-pollicis-longus-r",
   "flexor-pollicis-brevis-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1963,7 +1967,7 @@ synergisten = [
 antagonisten = [
   "adductor-pollicis-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -1983,7 +1987,7 @@ antagonisten = [
   "abductor-pollicis-longus-r",
   "extensor-pollicis-brevis-r",
 ]
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
 ]
@@ -2004,7 +2008,7 @@ synergisten = [
   "adductor-pollicis-r",
 ]
 antagonisten = []
-hinweis = "Kein Normwert belegbar: weder Skript noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
 quellen = [
   "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
 ]

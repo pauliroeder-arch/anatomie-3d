@@ -8,7 +8,7 @@ Die großen Arterien und Venen, die man am Bewegungsapparat braucht: Pulse taste
 ## Was die Ebene zeigt
 - **49 Gefäße** (32 Arterien, 17 Venen), mit linker Seite **94 Röhren**: Aorta und Halsgefäße, Arm bis zu den Hohlhandbögen, Bein bis zur Fußsohle, große Venen und die Hautvenen.
 - **Modell** `app/models/gefaesse.glb`: 0,28 MB, 59 032 Dreiecke. Arterien rot, Venen blau.
-- **Karte je Gefäß:** Verlauf, Versorgung, Puls oder Nachbarn, „Kommt aus“ und „Gibt ab“ (Venen: „Mündet in“ und „Nimmt auf“), Quellen mit Link.
+- **Karte je Gefäß:** Verlauf, Versorgung, Puls oder Nachbarn, „Kommt aus“ und „Gibt ab“, bei einem Namenswechsel „Geht über in“, bei Endästen „Teilt sich in“ (Venen: „Mündet in“ und „Nimmt auf“), Quellen mit Link.
 - **Texte:** Abschnitt 9 der Zusammenfassung. Der Bau bricht ab, wenn einem Gefäß Text oder Quelle fehlt.
 - **Schalter** „Gefäße“ im Blatt „Durchsicht“, unter „Kapseln und Sehnenscheiden“, beim Start aus. Die Leiste unten bleibt bei sechs Einträgen.
 - **Laden:** Texte und Suchdaten sind gleich da, das Modell lädt beim ersten Einschalten oder beim ersten gewählten Gefäß.

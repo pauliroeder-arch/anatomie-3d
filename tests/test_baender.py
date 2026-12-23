@@ -185,7 +185,7 @@ def test_muskeln_nur_am_richtigen_band(karten):
     """Unterarm- und Unterschenkelmembran nicht verwechseln; „zwischen Lig. … und …“ ist nur eine Lage."""
     bein = karten["membrana-interossea-cruris-r"]["listen"][0]["ids"]
     assert bein == ["tibialis-anterior-r", "extensor-hallucis-longus-r", "extensor-digitorum-longus-r",
-                    "tibialis-posterior-r", "flexor-hallucis-longus-r"]
+                    "fibularis-tertius-r", "tibialis-posterior-r", "flexor-hallucis-longus-r"]
     assert "flexor-pollicis-longus-r" in karten["membrana-interossea-antebrachii-r"]["listen"][0]["ids"]
     assert karten["lig-costoclaviculare-r"]["listen"] == []
 
