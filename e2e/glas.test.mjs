@@ -127,3 +127,30 @@ for (const [breite, hoehe] of [[393, 852], [375, 667]]) {
     await seite.locator("#gesten").waitFor({ state: "hidden" });
   });
 }
+
+/** Alle Stellen (Element oder Pseudoelement), an denen gerade ein Glasfilter läuft. */
+const filterStellen = (seite) =>
+  seite.evaluate(() =>
+    [...document.querySelectorAll("*")].flatMap((el) =>
+      [null, "::before", "::after", "::backdrop"]
+        .filter((teil) => !["none", ""].includes(getComputedStyle(el, teil).backdropFilter))
+        .map((teil) => `${el.id || el.className || el.tagName}${teil ?? ""}`),
+    ),
+  );
+
+for (const [name, wert] of [["prefers-reduced-transparency", "reduce"], ["prefers-contrast", "more"]]) {
+  for (const [geraet, breite, hoehe] of [["Handy", 390, 844], ["iPad quer", 1180, 820]]) {
+    test(`Dichte Flächen (${name}: ${wert}), ${geraet}: kein Glasfilter läuft mit, die Karte bleibt dicht und lesbar`, async (t) => {
+      const { kontext, seite } = await oeffneApp(browser, server.url, { breite, hoehe });
+      t.after(() => kontext.close());
+      await seite.evaluate(() => window.__atlas.bereit);
+      await OEFFNEN["#karte"](seite);
+      assert.ok((await filterStellen(seite)).length > 3, "ohne die Einstellung läuft der Filter");
+      const geraetekanal = await kontext.newCDPSession(seite);
+      await geraetekanal.send("Emulation.setEmulatedMedia", { features: [{ name, value: wert }] });
+      assert.deepEqual(await filterStellen(seite), []);
+      const farbe = await glasFarbe(seite, "#karte", "rgb(236 228 206)");
+      assert.ok(kontrast([203, 212, 219], farbe) > 7, `Nebentext vor hellem Knochen: ${farbe}`);
+    });
+  }
+}
