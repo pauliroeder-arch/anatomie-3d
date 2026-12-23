@@ -117,9 +117,15 @@ test("Doppeltipp auf ein Gefäß nimmt nichts weg, auch nicht den Knochen dahint
   assert.equal(await auswahl(), "aorta");
   await seite.evaluate(() => { window.__atlas.waehle(null); window.__atlas.viewer.setzeAnsichtZurueck(); });
   await seite.waitForTimeout(400);
-  const schaedel = await seite.evaluate(() => window.__atlas.bildschirmPosition("femur-r"));
-  await seite.touchscreen.tap(schaedel.x, schaedel.y);
-  await seite.touchscreen.tap(schaedel.x, schaedel.y);
+  const knochen = await seite.evaluate(() => {
+    const { viewer, gefaesse, bildschirmPosition } = window.__atlas;
+    const m = bildschirmPosition("femur-r");
+    for (let dx = -12; dx <= 12; dx += 1) if (!gefaesse.netz().trefferBei(m.x + dx, m.y) && viewer.strahl(m.x + dx, m.y)[0]?.id === "femur-r") return { x: m.x + dx, y: m.y };
+    return null;
+  });
+  assert.ok(knochen, "der Femur liegt neben den Gefäßen frei");
+  await seite.touchscreen.tap(knochen.x, knochen.y);
+  await seite.touchscreen.tap(knochen.x, knochen.y);
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
   await seite.evaluate(() => { window.__atlas.viewer.holeAlleZurueck(); window.__atlas.waehle(null); });
 });

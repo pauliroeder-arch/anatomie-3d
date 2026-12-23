@@ -99,6 +99,7 @@ test("nach dem ersten Besuch läuft alles ohne Netz: Start, alle Ebenen, Lernsta
   await bereit(seite);
   assert.ok((await bildAuswerten(seite)).anteil > 0.02, "kein Bild ohne Netz");
   assert.deepEqual(await schalteAlle(seite), [true, true, true, true]);
+  assert.equal(await seite.evaluate(() => window.__atlas.gefaesse.setze(true)), true, "Gefäße ohne Netz");
   assert.deepEqual(lage.anfragen.filter((d) => d.endsWith(".glb")), [], "Modelle kommen aus dem Speicher");
   assert.equal(await seite.evaluate((k) => localStorage.getItem(k), LERNSTAND), '{"probe":1}');
   await vorratFertig(seite);
