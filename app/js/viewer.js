@@ -358,7 +358,7 @@ class Viewer {
 
     this.groesse();
     this.startansicht();
-    new ResizeObserver(() => this.groesse()).observe(container);
+    new ResizeObserver(() => this.groesse() && this.#nachDrehen()).observe(container);
     // Karte auf oder zu: Handy quer ändert dabei den freien Rand rechts (Bühne selbst behält ihre Größe).
     const karteEl = document.getElementById("karte");
     const blattEl = document.getElementById("ebenen-blatt");
@@ -390,7 +390,7 @@ class Viewer {
     this.zeichneBald();
   }
 
-  /** Zeichenfläche und Bildwinkel an die Größe des Containers anpassen (nur wenn sie sich geändert hat). */
+  /** Zeichenfläche und Bildwinkel an die Größe des Containers anpassen (nur wenn sie sich geändert hat). true: neue Breite. */
   groesse() {
     const breite = this.container.clientWidth;
     const hoehe = this.container.clientHeight;
@@ -398,12 +398,22 @@ class Viewer {
     const pixel = this.renderer.getPixelRatio();
     const flaeche = this.renderer.domElement;
     if (flaeche.width === Math.floor(breite * pixel) && flaeche.height === Math.floor(hoehe * pixel) && this.kamera.aspect === breite / hoehe) return;
+    const neueBreite = flaeche.width !== Math.floor(breite * pixel);
     this.renderer.setSize(breite, hoehe, false);
     this.kamera.aspect = breite / hoehe;
     this.kamera.updateProjectionMatrix();
     this.markerMaterial.uniforms.uGroesse.value = MARKER_PX * this.renderer.getPixelRatio();
+    if (this.#frei) this.#frei = this.#freiBereich(); // Karte oder Blatt deckt jetzt anderes ab
     this.#wendeFreiAn();
     this.zeichneBald();
+    return neueBreite;
+  }
+
+  /** Gerät gedreht: Der Blick bleibt, wie er war; nur wenn das Gewählte jetzt unter der Karte läge, rückt es ins Freie. */
+  #nachDrehen() {
+    if (!this.#auswahl || this.#flug || this.#pruefungOben() !== null) return; // das Prüfungsblatt führt selbst nach (#folgePruefung)
+    const rahmen = this.#rahmenVon(this.#auswahl);
+    if (rahmen) this.rueckeInsFreie(rahmen.mitte);
   }
 
   /** Ränder der Bühne in px, die Dock oder Kartenspalte verdecken (Handy quer: links das Dock, rechts die Karte). */
@@ -427,7 +437,7 @@ class Viewer {
   #blatt() {
     for (const id of ["ebenen-blatt", "faelle", "physiologie"]) {
       const blatt = document.getElementById(id);
-      if (!blatt || blatt.hidden || !blatt.offsetHeight || blatt.classList.contains("weg")) continue;
+      if (!blatt || blatt.hidden || !blatt.offsetHeight || blatt.inert) continue; // inert: gleitet gerade hinaus oder weicht dem Modell
       // iPad quer: Das Fall-Blatt liegt in der Spalte neben der Bühne und deckt nichts ab.
       if (blatt.getBoundingClientRect().left < this.container.getBoundingClientRect().right - 1) return blatt;
     }
@@ -439,7 +449,8 @@ class Viewer {
   #pruefungOben() {
     const p = document.getElementById("pruefung");
     if (!p || p.hidden || !p.offsetHeight) return null;
-    if (p.getBoundingClientRect().left > this.container.getBoundingClientRect().left + this.container.clientWidth * 0.3) return -1; // nicht offsetLeft: am Handy hoch ist das Blatt mit translate mittig gesetzt
+    // Neben dem Modell steht es nur im Streifen, den die Bühne rechts selbst frei lässt (breite Fenster: mittig, trotzdem darüber).
+    if (p.getBoundingClientRect().left >= this.container.getBoundingClientRect().right - this.#seitenRand().rechts - 1) return -1; // nicht offsetLeft: am Handy hoch ist das Blatt mit translate mittig gesetzt
     const bezug = p.offsetParent?.getBoundingClientRect().top ?? 0;
     return bezug + p.offsetTop - this.container.getBoundingClientRect().top;
   }

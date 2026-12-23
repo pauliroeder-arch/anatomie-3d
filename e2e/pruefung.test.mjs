@@ -216,6 +216,37 @@ for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 37
   });
 }
 
+/** Liegt die gefragte Struktur ganz im freien Teil: über dem Blatt, oder links davon, wenn es daneben steht? */
+async function pruefeFrei(seite, was, { tippt = false } = {}) {
+  await seite.waitForTimeout(500);
+  const l = await lageDerFrage(seite);
+  const breite = await seite.evaluate(() => innerWidth);
+  if (l.hoehe <= 500 && !tippt) assert.ok(l.x + l.px <= l.blattLinks + 4 && l.x - l.px >= l.dock - 4 && l.y + l.px <= l.hoehe, `${was}: verdeckt (${JSON.stringify(l)})`);
+  else assert.ok(l.y - l.px >= -4 && l.y + l.px <= l.blatt + 4 && l.x > 0 && l.x < breite, `${was}: liegt hinter dem Blatt (${JSON.stringify(l)})`);
+}
+
+for (const [geraet, breite, hoehe, tastaturPx] of [
+  ["Fenster 1280", 1280, 800], ["Fenster 1728", 1728, 1050], ["Fenster 1920", 1920, 1080], ["Fenster 2560", 2560, 1300],
+  ["iPad hoch", 820, 1180, 400], ["iPad quer", 1180, 820, 420], ["Handy hoch", 393, 852, 336], ["Handy quer", 852, 393, 200],
+]) {
+  test(`Der gefragte Knochen bleibt frei: ${geraet}${tastaturPx ? ", mit Tastatur und nach dem Drehen" : ""}`, { timeout: 90_000 }, async (t) => {
+    const { seite } = await oeffne(t, { breite, hoehe });
+    await seite.evaluate(() => window.__atlas.pruefung.oeffne({ fokus: "os-coxae-r" }));
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage").waitFor();
+    await pruefeFrei(seite, "Frage");
+    if (!tastaturPx) return;
+    await tastatur(seite, tastaturPx);
+    await pruefeFrei(seite, "Tastatur offen", { tippt: true });
+    await tastatur(seite, 0);
+    await pruefeFrei(seite, "Tastatur zu");
+    await seite.setViewportSize({ width: hoehe, height: breite });
+    await pruefeFrei(seite, "gedreht");
+    await seite.setViewportSize({ width: breite, height: hoehe });
+    await pruefeFrei(seite, "zurückgedreht");
+  });
+}
+
 const HANDYS = [["iPhone 15", 393, 852], ["iPhone SE", 375, 667]];
 const hoeheVon = (seite, sel) => seite.locator(sel).evaluate((e) => e.getBoundingClientRect().height);
 

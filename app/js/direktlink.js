@@ -47,12 +47,17 @@ export function erstelleLinkEingang({ fenster = window } = {}) {
     if (!id || !oeffner) return;
     const ziel = id;
     id = null;
+    raeumeAuf();
+    oeffner(ziel);
+  }
+
+  /** Merker aus dem gerade aktuellen Eintrag nehmen, wenn sein Link erledigt ist. */
+  function raeumeAuf() {
     try {
-      if (fenster.history.state?.[MERKER]) ordne(null);
+      if (!id && fenster.history.state?.[MERKER]) ordne(null);
     } catch {
       /* egal */
     }
-    oeffner(ziel);
   }
 
   lies();
@@ -60,6 +65,8 @@ export function erstelleLinkEingang({ fenster = window } = {}) {
     const gemerkt = fenster.history?.state?.[MERKER];
     if (typeof gemerkt === "string" && ID.test(gemerkt)) id = gemerkt;
   }
+  // Lag inzwischen eine Karte oder ein Blatt darüber (eigener Eintrag), steckt der Merker eins tiefer: beim Zurückkommen weg damit.
+  fenster.addEventListener("popstate", raeumeAuf);
   fenster.addEventListener("hashchange", () => {
     lies();
     nimm();
@@ -71,6 +78,7 @@ export function erstelleLinkEingang({ fenster = window } = {}) {
     /** Der wartende Link gilt nicht mehr. */
     verwirf() {
       id = null;
+      raeumeAuf();
     },
     /** Ab jetzt können Links geöffnet werden: `rueckruf(id)` für den wartenden und jeden weiteren. */
     oeffne(rueckruf) {
