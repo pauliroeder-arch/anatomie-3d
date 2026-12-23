@@ -1,7 +1,11 @@
 # Bewegungsdaten (Neutral-Null-Methode) für den Bewegungs-Modus. Stand 18.12.2026.
 # Erzeugt aus docs/inhalte/bewegungen.md (Muskeln) und je Bewegung gesammelten Normwerten.
 # Normwert = arithmetisches Mittel aller Werte, gerundet auf 5° (kaufmännisch). Prüfung: scripts/pruefe_bewegungen.py
-# Quellen mit „nur über Websuche belegt“: Zahl stammt aus einem Such-Auszug, die Seite war nicht abrufbar.
+# „nur über Websuche belegt“ (bei den Werten) = „nur Suchauszug gelesen“ (in `quellen`): Zahl stammt aus einem Such-Auszug, die Seite war nicht abrufbar.
+# quellen = genau so in der App sichtbar, deshalb ohne interne Kürzel und Dateipfade (test-js/interne-reste.test.mjs).
+#   „M. …: Link Link“ = Seiten zu den Hauptmuskeln (Agonisten); am 23.12.2026 geprüft: jede nennt diese Bewegung für den Muskel.
+#   Seiten, die sie nicht nennen, fehlen (z. B. DocCheck Flexor hallucis longus bei der Großzehen-Flexion).
+# herkunft_muskeln = nur hier, nicht in der App: woher die Muskeln stammen. Kürzel (A3, A3b, A4, DC, WP): docs/inhalte/bewegungen.md, „Lesehilfe“.
 
 [[bewegung]]
 id = "huefte-flexion"
@@ -49,14 +53,18 @@ antagonisten = [
 ]
 rang = { "1" = ["psoas-major-r", "iliacus-r"], "2" = ["rectus-femoris-r"] }
 hinweis = "Mittel 125° liegt zwischen NNM-Standard (120°) und Zusammenfassung (130°). Literaturbereich laut A4-Abgleich: 120–140°. Physiopedia nennt mit 100° den niedrigsten Wert. Arbeitsweise: Iliopsoas = stärkster Hüftbeuger; beidseitig: Aufrichten des Rumpfes aus der Rückenlage (Iliacus). Rectus femoris: mehr Kraft in der Hüfte bei gebeugtem Knie. Sartorius: Schneidersitz"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. psoas major: https://flexikon.doccheck.com/de/Musculus_psoas_major https://de.wikipedia.org/wiki/Musculus_psoas_major",
+  "M. iliacus: https://flexikon.doccheck.com/de/Musculus_iliacus https://de.wikipedia.org/wiki/Musculus_iliacus",
+  "M. rectus femoris: https://flexikon.doccheck.com/de/Musculus_rectus_femoris https://de.wikipedia.org/wiki/Musculus_rectus_femoris",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -105,14 +113,19 @@ antagonisten = [
 ]
 rang = { "1" = ["gluteus-maximus-r"], "2" = ["biceps-femoris-caput-longum-r", "semitendinosus-r", "semimembranosus-r"] }
 hinweis = "Streuung 10–30°: DGUV-nahe Quellen (WP-NNM, DC-NNM, Zusammenfassung) 10°, Lehrbuch-/Wiki-Angaben 20–30°. A4-Abgleich: 10–20°. Arbeitsweise: Gluteus maximus: für den aufrechten Gang unerlässlich; verhindert bei fixiertem Bein das Abkippen des Beckens nach vorn. Ausfall: Probleme beim Aufstehen und Treppensteigen (DC). Gemellus inferior und Quadratus femoris stehen hier nur als Teil der pelvitrochantären Muskeln aus Abschnitt 4; DC und WP nennen für beide keine Extension"
+herkunft_muskeln = "A4; A3 (DC, WP); Klinik DC"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP); Klinik DC (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. gluteus maximus: https://flexikon.doccheck.com/de/Musculus_gluteus_maximus https://de.wikipedia.org/wiki/Musculus_gluteus_maximus",
+  "M. biceps femoris: https://flexikon.doccheck.com/de/Musculus_biceps_femoris https://de.wikipedia.org/wiki/Musculus_biceps_femoris",
+  "M. semitendinosus: https://flexikon.doccheck.com/de/Musculus_semitendinosus https://de.wikipedia.org/wiki/Musculus_semitendinosus",
+  "M. semimembranosus: https://flexikon.doccheck.com/de/Musculus_semimembranosus https://de.wikipedia.org/wiki/Musculus_semimembranosus",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -156,9 +169,13 @@ antagonisten = [
 teilweise_gegenlaeufig = ["gluteus-maximus-r"]
 rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
 hinweis = "Zählung: WP-NNM und DC-NNM nennen 45°, Zusammenfassung und WP-Hüfte 50°. Arbeitsweise: Gluteus medius = wichtigster Abduktor: verhindert beim Einbeinstand das Absinken des Beckens zur Spielbeinseite. Gluteus minimus stabilisiert mit dem Gluteus medius beim Gehen das Becken"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. gluteus medius: https://flexikon.doccheck.com/de/Musculus_gluteus_medius https://de.wikipedia.org/wiki/Musculus_gluteus_medius",
+  "M. gluteus minimus: https://flexikon.doccheck.com/de/Musculus_gluteus_minimus https://de.wikipedia.org/wiki/Musculus_gluteus_minimus",
+  "M. tensor fasciae latae: https://flexikon.doccheck.com/de/Musculus_tensor_fasciae_latae https://de.wikipedia.org/wiki/Musculus_tensor_fasciae_latae",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -205,9 +222,12 @@ antagonisten = [
 teilweise_gegenlaeufig = ["gluteus-maximus-r"]
 rang = { "1" = ["adductor-magnus-r"], "2" = ["adductor-longus-r"] }
 hinweis = "Arbeitsweise: Pectineus stabilisiert das Becken in Frontal- und Sagittalebene (DC)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. adductor magnus: https://flexikon.doccheck.com/de/Musculus_adductor_magnus https://de.wikipedia.org/wiki/Musculus_adductor_magnus",
+  "M. adductor longus: https://flexikon.doccheck.com/de/Musculus_adductor_longus https://de.wikipedia.org/wiki/Musculus_adductor_longus",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -256,9 +276,13 @@ antagonisten = [
 teilweise_gegenlaeufig = ["adductor-magnus-r", "gluteus-medius-r", "gluteus-minimus-r"]
 rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
 hinweis = "Wikipedia (Hüftgelenk) nennt 40° sowohl bei gestrecktem als auch bei 90° gebeugtem Hüftgelenk. Arbeitsweise: Piriformis wird ab etwa 80° Hüftflexion Innenrotator (DC)"
+herkunft_muskeln = "A4; A3 (DC)"
 quellen = [
-  "Muskeln: A4; A3 (DC) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. gluteus medius: https://flexikon.doccheck.com/de/Musculus_gluteus_medius https://de.wikipedia.org/wiki/Musculus_gluteus_medius",
+  "M. gluteus minimus: https://flexikon.doccheck.com/de/Musculus_gluteus_minimus https://de.wikipedia.org/wiki/Musculus_gluteus_minimus",
+  "M. tensor fasciae latae: https://flexikon.doccheck.com/de/Musculus_tensor_fasciae_latae https://de.wikipedia.org/wiki/Musculus_tensor_fasciae_latae",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -307,9 +331,16 @@ antagonisten = [
 teilweise_gegenlaeufig = ["adductor-magnus-r", "gluteus-medius-r", "gluteus-minimus-r"]
 rang = { "1" = ["gluteus-maximus-r"], "2" = ["piriformis-r", "obturatorius-internus-r", "gemellus-superior-r", "gemellus-inferior-r", "quadratus-femoris-r"] }
 hinweis = "Wikipedia (Hüftgelenk): bei 90° gebeugter Hüfte 50°, bei gestreckter nur 30°. Hier zählt der Wert der gebeugten Hüfte (passt zur Ausgangsstellung in Abschnitt 4). Mit 30° gerechnet: Mittel 45°. Arbeitsweise: Quadratus femoris = nach dem Gluteus maximus zweitstärkster Außenrotator (WP)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. gluteus maximus: https://flexikon.doccheck.com/de/Musculus_gluteus_maximus https://de.wikipedia.org/wiki/Musculus_gluteus_maximus",
+  "M. piriformis: https://flexikon.doccheck.com/de/Musculus_piriformis https://de.wikipedia.org/wiki/Musculus_piriformis",
+  "M. obturatorius internus: https://flexikon.doccheck.com/de/Musculus_obturatorius_internus https://de.wikipedia.org/wiki/Musculus_obturatorius_internus",
+  "M. gemellus superior: https://flexikon.doccheck.com/de/Musculus_gemellus_superior https://de.wikipedia.org/wiki/Musculus_gemellus_superior",
+  "M. gemellus inferior: https://flexikon.doccheck.com/de/Musculus_gemellus_inferior https://de.wikipedia.org/wiki/Musculus_gemellus_inferior",
+  "M. quadratus femoris: https://flexikon.doccheck.com/de/Musculus_quadratus_femoris https://de.wikipedia.org/wiki/Musculus_quadratus_femoris",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
@@ -351,14 +382,22 @@ antagonisten = [
   "vastus-intermedius-r",
 ]
 hinweis = "Widerspruch aufgelöst: Abschnitt 4 der Zusammenfassung nennt 150° und 130°. A4 nennt Synergisten nicht getrennt; Plantaris (schwache Knieflexion, A3) bleibt draußen. WP „bis etwa 160°“ ist eine Obergrenze (passiv nahe). Arbeitsweise: Popliteus beugt das bereits gebeugte Knie und hebt die Schlussrotation auf; Sartorius: Schneidersitz (Hüfte + Knie beugen)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. biceps femoris: https://flexikon.doccheck.com/de/Musculus_biceps_femoris https://de.wikipedia.org/wiki/Musculus_biceps_femoris",
+  "M. semimembranosus: https://flexikon.doccheck.com/de/Musculus_semimembranosus https://de.wikipedia.org/wiki/Musculus_semimembranosus",
+  "M. semitendinosus: https://flexikon.doccheck.com/de/Musculus_semitendinosus https://de.wikipedia.org/wiki/Musculus_semitendinosus",
+  "M. sartorius: https://flexikon.doccheck.com/de/Musculus_sartorius https://de.wikipedia.org/wiki/Musculus_sartorius",
+  "M. gracilis: https://flexikon.doccheck.com/de/Musculus_gracilis https://de.wikipedia.org/wiki/Musculus_gracilis",
+  "M. gastrocnemius: https://flexikon.doccheck.com/de/Musculus_gastrocnemius https://de.wikipedia.org/wiki/Musculus_gastrocnemius",
+  "M. popliteus: https://flexikon.doccheck.com/de/Musculus_popliteus https://de.wikipedia.org/wiki/Musculus_popliteus",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Kniegelenk",
   "https://flexikon.doccheck.com/de/Knee_joint",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -397,14 +436,19 @@ antagonisten = [
   "popliteus-r",
 ]
 hinweis = "Widerspruch aufgelöst: Abschnitt 4 der Zusammenfassung nennt 0–5° und 5–10°. Überstreckung (passiv) bis 5–10° laut DC-Knie nicht mitgezählt, dort nur die aktive Streckung bis 0°. Arbeitsweise: Vastus medialis (distaler Anteil) zentriert die Patella gegen den Seitwärtszug. Rectus femoris: zweigelenkig, wirkt auch als Hüftbeuger. Ischiokrurale helfen bei fixiertem Unterschenkel mit (Lombardsches Paradoxon, WP)"
+herkunft_muskeln = "A4; A3 (DC, WP); Hinweis in Abschnitt 3 (WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP); Hinweis in Abschnitt 3 (WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. rectus femoris: https://flexikon.doccheck.com/de/Musculus_rectus_femoris https://de.wikipedia.org/wiki/Musculus_rectus_femoris",
+  "M. vastus medialis: https://flexikon.doccheck.com/de/Musculus_vastus_medialis https://de.wikipedia.org/wiki/Musculus_vastus_medialis",
+  "M. vastus lateralis: https://flexikon.doccheck.com/de/Musculus_vastus_lateralis https://de.wikipedia.org/wiki/Musculus_vastus_lateralis",
+  "M. vastus intermedius: https://flexikon.doccheck.com/de/Musculus_vastus_intermedius https://de.wikipedia.org/wiki/Musculus_vastus_intermedius",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Kniegelenk",
   "https://flexikon.doccheck.com/de/Knee_joint",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -437,9 +481,12 @@ antagonisten = [
   "vastus-lateralis-r",
 ]
 hinweis = "Rotation nur im gebeugten Knie (Kollateralbänder entspannt). Wikipedia nennt außerdem „in Beugehaltung 20–45° nach innen rotierbar“ (anderer Messansatz, nicht mitgezählt)."
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. semimembranosus: https://flexikon.doccheck.com/de/Musculus_semimembranosus https://de.wikipedia.org/wiki/Musculus_semimembranosus",
+  "M. semitendinosus: https://flexikon.doccheck.com/de/Musculus_semitendinosus https://de.wikipedia.org/wiki/Musculus_semitendinosus",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/Kniegelenk",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Knee_joint",
@@ -475,9 +522,11 @@ antagonisten = [
   "popliteus-r",
 ]
 hinweis = "Wikipedia nennt außerdem „in Beugehaltung 10–20° nach außen“ (anderer Messansatz, nicht mitgezählt). Arbeitsweise: Biceps femoris Caput longum = als einziger Muskel Außenrotation im gebeugten Knie (DC, WP). Rotation geht nur gebeugt, weil die Kollateralbänder dann entspannt sind (A4)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. biceps femoris: https://flexikon.doccheck.com/de/Musculus_biceps_femoris https://de.wikipedia.org/wiki/Musculus_biceps_femoris",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/Kniegelenk",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Knee_joint",
@@ -519,14 +568,16 @@ antagonisten = [
 ]
 rang = { "1" = ["tibialis-anterior-r"] }
 hinweis = "Streuung 20–30°. Gumpert (20°) ist der niedrigste Wert. Arbeitsweise: Tibialis anterior stabilisiert beim Gehen das Sprunggelenk und bildet mit dem Fibularis longus den „Steigbügel“ (DC, WP)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. tibialis anterior: https://flexikon.doccheck.com/de/Musculus_tibialis_anterior https://de.wikipedia.org/wiki/Musculus_tibialis_anterior",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
   "https://flexikon.doccheck.com/de/Articulatio_talocruralis",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -565,14 +616,17 @@ antagonisten = [
 ]
 rang = { "1" = ["gastrocnemius-r", "soleus-r"] }
 hinweis = "Streuung 40–50°. Arbeitsweise: Soleus hält den Unterschenkel im OSG nach vorn aufrecht und sichert den Stand (DC). Flexor hallucis longus: wichtig für das Abrollen im Standbein (DC, WP). Flexor digitorum longus: wichtig in der Abstoßphase (DC)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. gastrocnemius: https://flexikon.doccheck.com/de/Musculus_gastrocnemius https://de.wikipedia.org/wiki/Musculus_gastrocnemius",
+  "M. soleus: https://flexikon.doccheck.com/de/Musculus_soleus https://de.wikipedia.org/wiki/Musculus_soleus",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
   "https://flexikon.doccheck.com/de/Articulatio_talocruralis",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -607,9 +661,13 @@ antagonisten = [
 ]
 rang = { "1" = ["gastrocnemius-r", "soleus-r"], "2" = ["tibialis-posterior-r"] }
 hinweis = "Begriffsgruppe Pronation/Supination (ganzer Fuß). Drei Werte, zwei davon aus Abschnitt 4 der Zusammenfassung, einer aus DC. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. gastrocnemius: https://flexikon.doccheck.com/de/Musculus_gastrocnemius https://de.wikipedia.org/wiki/Musculus_gastrocnemius",
+  "M. soleus: https://flexikon.doccheck.com/de/Musculus_soleus https://de.wikipedia.org/wiki/Musculus_soleus",
+  "M. tibialis posterior: https://flexikon.doccheck.com/de/Musculus_tibialis_posterior https://de.wikipedia.org/wiki/Musculus_tibialis_posterior",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk",
 ]
 
@@ -646,9 +704,13 @@ antagonisten = [
 ]
 rang = { "1" = ["gastrocnemius-r", "soleus-r"], "2" = ["tibialis-posterior-r"] }
 hinweis = "Begriffsgruppe Eversion/Inversion (USG allein). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC (Subtalargelenk) nennen dieselben Zahlen (20/35), vermutlich gleiche Primärquelle; hier trotzdem beide gezählt (verschiedene Artikel). Muskeln wie Supination. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. gastrocnemius: https://flexikon.doccheck.com/de/Musculus_gastrocnemius https://de.wikipedia.org/wiki/Musculus_gastrocnemius",
+  "M. soleus: https://flexikon.doccheck.com/de/Musculus_soleus https://de.wikipedia.org/wiki/Musculus_soleus",
+  "M. tibialis posterior: https://flexikon.doccheck.com/de/Musculus_tibialis_posterior https://de.wikipedia.org/wiki/Musculus_tibialis_posterior",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
   "https://flexikon.doccheck.com/de/Articulatio_subtalaris",
   "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk",
@@ -686,9 +748,11 @@ antagonisten = [
 ]
 rang = { "1" = ["fibularis-longus-r"] }
 hinweis = "Begriffsgruppe Pronation/Supination (ganzer Fuß). Drei Werte, zwei davon aus Abschnitt 4 der Zusammenfassung, einer aus DC. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. fibularis longus: https://flexikon.doccheck.com/de/Musculus_fibularis_longus https://de.wikipedia.org/wiki/Musculus_fibularis_longus",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk",
 ]
 
@@ -725,9 +789,11 @@ antagonisten = [
 ]
 rang = { "1" = ["fibularis-longus-r"] }
 hinweis = "Begriffsgruppe Eversion/Inversion (USG allein). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC (Subtalargelenk) nennen dieselben Zahlen, vermutlich gleiche Primärquelle; hier beide gezählt. Muskeln wie Pronation. Arbeitsweise: Fibularis longus verspannt das Quergewölbe, Gegenspieler des Tibialis anterior („Steigbügel“) (DC, WP)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. fibularis longus: https://flexikon.doccheck.com/de/Musculus_fibularis_longus https://de.wikipedia.org/wiki/Musculus_fibularis_longus",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk",
   "https://flexikon.doccheck.com/de/Articulatio_subtalaris",
   "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk",
@@ -756,10 +822,13 @@ antagonisten = [
   "abductor-hallucis-r",
 ]
 hinweis = "Nur Literaturwerte (Entscheidung vom 23.12.2026): Norkin 70°, QUT 70–90°. Der Wert aus Abschnitt 4 der Zusammenfassung (45°) ist laut Abgleich mit der Flexion vertauscht und zählt nicht mit. Im Unterricht nachfragen."
+herkunft_muskeln = "A4; A3 (DC)"
 quellen = [
-  "Muskeln: A4; A3 (DC) (siehe docs/inhalte/bewegungen.md)",
-  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. extensor hallucis longus: https://flexikon.doccheck.com/de/Musculus_extensor_hallucis_longus https://de.wikipedia.org/wiki/Musculus_extensor_hallucis_longus",
+  "M. extensor hallucis brevis: https://flexikon.doccheck.com/de/Musculus_extensor_hallucis_brevis",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur Suchauszug gelesen)",
+  "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -786,10 +855,13 @@ antagonisten = [
   "extensor-hallucis-brevis-r",
 ]
 hinweis = "Nur Literaturwerte (Entscheidung vom 23.12.2026): Norkin 45°, QUT ca. 45°. Der Wert aus Abschnitt 4 der Zusammenfassung (70°) ist laut Abgleich mit der Extension vertauscht und zählt nicht mit. Im Unterricht nachfragen. Arbeitsweise: Flexor hallucis brevis hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP). Flexor hallucis longus: Abrollen im Standbein (DC, WP)"
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. flexor hallucis longus: https://de.wikipedia.org/wiki/Musculus_flexor_hallucis_longus",
+  "M. flexor hallucis brevis: https://flexikon.doccheck.com/de/Musculus_flexor_hallucis_brevis https://de.wikipedia.org/wiki/Musculus_flexor_hallucis_brevis",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur Suchauszug gelesen)",
+  "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -811,10 +883,12 @@ agonisten = [
 synergisten = []
 antagonisten = []
 hinweis = "Nur Zusammenfassung 80° und Norkin 90°. Der A4-Abgleich nennt „0/0/90 (mehrere Quellen)“."
+herkunft_muskeln = "A4"
 quellen = [
-  "Muskeln: A4 (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
-  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "M. flexor hallucis longus: https://de.wikipedia.org/wiki/Musculus_flexor_hallucis_longus",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -843,10 +917,13 @@ antagonisten = [
   "quadratus-plantae-r",
 ]
 hinweis = "Zusammenfassung und Norkin stimmen überein (40°)."
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
-  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. extensor digitorum longus: https://flexikon.doccheck.com/de/Musculus_extensor_digitorum_longus https://de.wikipedia.org/wiki/Musculus_extensor_digitorum_longus",
+  "M. extensor digitorum brevis: https://flexikon.doccheck.com/de/Musculus_extensor_digitorum_brevis https://de.wikipedia.org/wiki/Musculus_extensor_digitorum_brevis",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -876,10 +953,15 @@ antagonisten = [
   "extensor-digitorum-brevis-r",
 ]
 hinweis = "Widerspruch aufgelöst, zwei Quellen: Zusammenfassung 80°, Norkin 40°. Der A4-Abgleich nennt „40/0/40 (mehrere Quellen)“. Ohne den Wert aus Abschnitt 4 wäre das Mittel 40°. Im Unterricht nachfragen."
+herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
-  "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
-  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. flexor digitorum longus: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_longus https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_longus",
+  "Mm. lumbricales: https://flexikon.doccheck.com/de/Musculi_lumbricales_pedis https://de.wikipedia.org/wiki/Musculi_lumbricales_pedis",
+  "Mm. interossei plantares: https://flexikon.doccheck.com/de/Musculi_interossei_plantares",
+  "Mm. interossei dorsales: https://flexikon.doccheck.com/de/Musculi_interossei_dorsales_pedis",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -902,10 +984,13 @@ agonisten = [
 synergisten = []
 antagonisten = []
 hinweis = "OrthopaedicsOne-Wert kommt nur über den A4-Abgleich (passiv gemessen)."
+herkunft_muskeln = "A4"
 quellen = [
-  "Muskeln: A4 (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
-  "https://www.orthopaedicsone.com/orthopaedicsone-articles-lesser-toe-joints-passive-range-of-motion/ (passiv gemessen; nur über den Abgleich in Abschnitt 4 der Zusammenfassung belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "M. flexor digitorum longus: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_longus https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_longus",
+  "M. flexor digitorum brevis: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_brevis https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_brevis",
+  "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
+  "https://www.orthopaedicsone.com/orthopaedicsone-articles-lesser-toe-joints-passive-range-of-motion/ (passiv gemessen; Seite nicht gelesen, Wert aus Zusammenfassung, Abschnitt 4)",
 ]
 
 [[bewegung]]
@@ -922,8 +1007,10 @@ antagonisten = [
   "adductor-hallucis-r",
 ]
 hinweis = "Nur Sichtbefund, kein Normwert in den Quellen. Arbeitsweise: Abductor hallucis verspannt das Längsgewölbe (DC, WP)"
+herkunft_muskeln = "A3 (DC, WP)"
 quellen = [
-  "Muskeln: A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. abductor hallucis: https://flexikon.doccheck.com/de/Musculus_abductor_hallucis https://de.wikipedia.org/wiki/Musculus_abductor_hallucis",
 ]
 
 [[bewegung]]
@@ -940,8 +1027,10 @@ antagonisten = [
   "abductor-hallucis-r",
 ]
 hinweis = "Nur Sichtbefund, kein Normwert in den Quellen. Arbeitsweise: Adductor hallucis unterstützt die Querverspannung des Fußgewölbes (DC, WP)"
+herkunft_muskeln = "A3 (DC, WP)"
 quellen = [
-  "Muskeln: A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. adductor hallucis: https://flexikon.doccheck.com/de/Musculus_adductor_hallucis https://de.wikipedia.org/wiki/Musculus_adductor_hallucis",
 ]
 
 [[bewegung]]
@@ -959,8 +1048,10 @@ antagonisten = [
   "lumbricales-r",
 ]
 hinweis = "Nur Sichtbefund, kein Normwert in den Quellen."
+herkunft_muskeln = "A3 (DC)"
 quellen = [
-  "Muskeln: A3 (DC) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3 (Funktion der Beinmuskeln)",
+  "Mm. interossei dorsales: https://flexikon.doccheck.com/de/Musculi_interossei_dorsales_pedis",
 ]
 
 [[bewegung]]
@@ -979,8 +1070,10 @@ antagonisten = [
   "interossei-dorsales-r",
 ]
 hinweis = "Nur Sichtbefund, kein Normwert in den Quellen."
+herkunft_muskeln = "A3 (DC)"
 quellen = [
-  "Muskeln: A3 (DC) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3 (Funktion der Beinmuskeln)",
+  "Mm. interossei plantares: https://flexikon.doccheck.com/de/Musculi_interossei_plantares",
 ]
 
 [[bewegung]]
@@ -996,8 +1089,10 @@ agonisten = [
 synergisten = []
 antagonisten = []
 hinweis = "Nur Sichtbefund, kein Normwert in den Quellen. Arbeitsweise: Verspannt das Längsgewölbe (DC)"
+herkunft_muskeln = "A3 (DC)"
 quellen = [
-  "Muskeln: A3 (DC) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3 (Funktion der Beinmuskeln)",
+  "M. abductor digiti minimi: https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi_pedis",
 ]
 
 [[bewegung]]
@@ -1032,13 +1127,16 @@ antagonisten = [
   "triceps-brachii-caput-longum-r",
 ]
 hinweis = "Messdefinition: Gesamtbewegung des Arms (NNM, Schultergelenk + Schultergürtel + Wirbelsäule). Das Schultergelenk allein erreicht nur etwa 90° (WP, DC); mit 90° gerechnet wäre das Ergebnis eine andere Größe und nicht vergleichbar. Hier nicht gemittelt. Arbeitsweise: Armerhebung über die Horizontale braucht zusätzlich den Schultergürtel (Serratus anterior: Anteversion und Elevation des Arms; siehe Schultergürtel)"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. deltoideus: https://flexikon.doccheck.com/de/Musculus_deltoideus https://de.wikipedia.org/wiki/Musculus_deltoideus",
+  "M. pectoralis major: https://flexikon.doccheck.com/de/Musculus_pectoralis_major https://de.wikipedia.org/wiki/Musculus_pectoralis_major",
   "https://flexikon.doccheck.com/de/Schultergelenk",
   "https://de.wikipedia.org/wiki/Schultergelenk",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1072,12 +1170,16 @@ antagonisten = [
   "biceps-brachii-caput-breve-r",
 ]
 hinweis = "Spanne 40–50°. AMBOSS nennt für das Schultergelenk isoliert 30° (nicht gezählt, andere Messdefinition). Arbeitsweise: Teres major: Schürzengriff"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. deltoideus: https://flexikon.doccheck.com/de/Musculus_deltoideus https://de.wikipedia.org/wiki/Musculus_deltoideus",
+  "M. teres major: https://flexikon.doccheck.com/de/Musculus_teres_major https://de.wikipedia.org/wiki/Musculus_teres_major",
+  "M. teres minor: https://flexikon.doccheck.com/de/Musculus_teres_minor https://de.wikipedia.org/wiki/Musculus_teres_minor",
   "https://flexikon.doccheck.com/de/Schultergelenk",
   "https://de.wikipedia.org/wiki/Schultergelenk",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1115,13 +1217,16 @@ antagonisten = [
   "biceps-brachii-caput-breve-r",
 ]
 hinweis = "Messdefinition: Gesamtbewegung des Arms. Im Schultergelenk allein nur bis 90° (WP, DC); über 90° hilft der Schultergürtel (Elevation bis 150–170°), 180° nur mit Wirbelsäule und Außenrotation. DC-NNM und DC-Schulter sind verschiedene Artikel mit derselben Zahl, beide gezählt. Arbeitsweise: Supraspinatus ist bis etwa 15° wichtigster Agonist, dann übernimmt der Deltoideus; Deltoideus (Pars acromialis) leistet bis etwa 60° die Hauptarbeit"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. deltoideus: https://flexikon.doccheck.com/de/Musculus_deltoideus https://de.wikipedia.org/wiki/Musculus_deltoideus",
+  "M. supraspinatus: https://flexikon.doccheck.com/de/Musculus_supraspinatus https://de.wikipedia.org/wiki/Musculus_supraspinatus",
   "https://flexikon.doccheck.com/de/Schultergelenk",
   "https://de.wikipedia.org/wiki/Schultergelenk",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1156,12 +1261,16 @@ antagonisten = [
   "biceps-brachii-caput-longum-r",
 ]
 hinweis = "Spanne 30–45°. AMBOSS nennt für das Schultergelenk isoliert 20° (nicht gezählt). Arbeitsweise: Latissimus dorsi zieht bei fixiertem Arm den Rumpf heran (Klettern). Pectoralis major ist bei fixierten Armen Atemhilfsmuskel"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. pectoralis major: https://flexikon.doccheck.com/de/Musculus_pectoralis_major https://de.wikipedia.org/wiki/Musculus_pectoralis_major",
+  "M. latissimus dorsi: https://flexikon.doccheck.com/de/Musculus_latissimus_dorsi https://de.wikipedia.org/wiki/Musculus_latissimus_dorsi",
+  "M. teres major: https://flexikon.doccheck.com/de/Musculus_teres_major https://de.wikipedia.org/wiki/Musculus_teres_major",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Schultergelenk",
   "https://de.wikipedia.org/wiki/Schultergelenk",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1195,12 +1304,17 @@ antagonisten = [
   "deltoideus-spinalis-r",
 ]
 hinweis = "Oberarm am Körper anliegend. Bei 90° abduziertem Oberarm 70° (WP). AMBOSS nennt isoliert 70° (nicht gezählt). Arbeitsweise: Subscapularis spannt die Kapsel"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. subscapularis: https://flexikon.doccheck.com/de/Musculus_subscapularis https://de.wikipedia.org/wiki/Musculus_subscapularis",
+  "M. pectoralis major: https://flexikon.doccheck.com/de/Musculus_pectoralis_major https://de.wikipedia.org/wiki/Musculus_pectoralis_major",
+  "M. latissimus dorsi: https://flexikon.doccheck.com/de/Musculus_latissimus_dorsi https://de.wikipedia.org/wiki/Musculus_latissimus_dorsi",
+  "M. teres major: https://flexikon.doccheck.com/de/Musculus_teres_major https://de.wikipedia.org/wiki/Musculus_teres_major",
   "https://flexikon.doccheck.com/de/Schultergelenk",
   "https://de.wikipedia.org/wiki/Schultergelenk",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1234,12 +1348,15 @@ antagonisten = [
   "biceps-brachii-caput-longum-r",
 ]
 hinweis = "Oberarm anliegend. Bei 90° abduziertem Oberarm 70° (WP). Gumpert 90° ist der höchste Wert (Ausreißer nach oben, wegen der Mittelungs-Regel mitgezählt). AMBOSS nennt isoliert 60° (nicht gezählt). Arbeitsweise: Rotatorenmanschette (Supraspinatus, Infraspinatus, Teres minor, Subscapularis) führt und sichert das Gelenk, trägt mehr zur Stabilität bei als die Bänder (DC, WP)"
+herkunft_muskeln = "A3b (DC/WP); [DC Schultergelenk](https://flexikon.doccheck.com/de/Schultergelenk), [WP Schultergelenk](https://de.wikipedia.org/wiki/Schultergelenk)"
 quellen = [
-  "Muskeln: A3b (DC/WP); [DC Schultergelenk](https://flexikon.doccheck.com/de/Schultergelenk), [WP Schultergelenk](https://de.wikipedia.org/wiki/Schultergelenk) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. infraspinatus: https://flexikon.doccheck.com/de/Musculus_infraspinatus https://de.wikipedia.org/wiki/Musculus_infraspinatus",
+  "M. teres minor: https://flexikon.doccheck.com/de/Musculus_teres_minor https://de.wikipedia.org/wiki/Musculus_teres_minor",
   "https://flexikon.doccheck.com/de/Schultergelenk",
   "https://de.wikipedia.org/wiki/Schultergelenk",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1262,8 +1379,11 @@ antagonisten = [
   "subclavius-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Trapezius (Pars descendens): Lastentragen (zieht Scapula nach kranial-medial)"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. trapezius: https://flexikon.doccheck.com/de/Musculus_trapezius https://de.wikipedia.org/wiki/Musculus_trapezius",
+  "M. levator scapulae: https://flexikon.doccheck.com/de/Musculus_levator_scapulae https://de.wikipedia.org/wiki/Musculus_levator_scapulae",
 ]
 
 [[bewegung]]
@@ -1286,8 +1406,11 @@ antagonisten = [
   "rhomboideus-minor-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Subclavius hält mit dem Pectoralis minor die V. subclavia offen"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. trapezius: https://de.wikipedia.org/wiki/Musculus_trapezius",
+  "M. pectoralis minor: https://flexikon.doccheck.com/de/Musculus_pectoralis_minor https://de.wikipedia.org/wiki/Musculus_pectoralis_minor",
 ]
 
 [[bewegung]]
@@ -1307,8 +1430,11 @@ antagonisten = [
   "rhomboideus-minor-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Serratus anterior fixiert die Scapula am Thorax; Pectoralis minor ist bei fixierten Armen Atemhilfsmuskel"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. serratus anterior: https://flexikon.doccheck.com/de/Musculus_serratus_anterior https://de.wikipedia.org/wiki/Musculus_serratus_anterior",
+  "M. pectoralis minor: https://flexikon.doccheck.com/de/Musculus_pectoralis_minor https://de.wikipedia.org/wiki/Musculus_pectoralis_minor",
 ]
 
 [[bewegung]]
@@ -1328,8 +1454,12 @@ antagonisten = [
   "pectoralis-minor-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Rhomboideus major/minor fixieren die Scapula am Rumpf"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. trapezius: https://flexikon.doccheck.com/de/Musculus_trapezius https://de.wikipedia.org/wiki/Musculus_trapezius",
+  "M. rhomboideus major: https://flexikon.doccheck.com/de/Musculus_rhomboideus_major https://de.wikipedia.org/wiki/Musculus_rhomboideus_major",
+  "M. rhomboideus minor: https://flexikon.doccheck.com/de/Musculus_rhomboideus_minor https://de.wikipedia.org/wiki/Musculus_rhomboideus_minor",
 ]
 
 [[bewegung]]
@@ -1349,8 +1479,11 @@ antagonisten = [
   "levator-scapulae-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Armerhebung über die Horizontale: Trapezius (Pars ascendens) und Serratus anterior drehen die Scapula mit"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. serratus anterior: https://flexikon.doccheck.com/de/Musculus_serratus_anterior https://de.wikipedia.org/wiki/Musculus_serratus_anterior",
+  "M. trapezius: https://flexikon.doccheck.com/de/Musculus_trapezius https://de.wikipedia.org/wiki/Musculus_trapezius",
 ]
 
 [[bewegung]]
@@ -1388,15 +1521,18 @@ antagonisten = [
   "anconeus-r",
 ]
 hinweis = "Mittel 145° (Spanne 140–150°). Neutralstellung laut WP: gestreckter Ellenbogen, Unterarm in Mittelstellung. Arbeitsweise: Aktive Ellenbogenbewegung kommt hauptsächlich von der Oberarmmuskulatur (WP)"
+herkunft_muskeln = "A3b (DC/WP); [WP Ellenbogengelenk](https://de.wikipedia.org/wiki/Ellenbogengelenk)"
 quellen = [
-  "Muskeln: A3b (DC/WP); [WP Ellenbogengelenk](https://de.wikipedia.org/wiki/Ellenbogengelenk) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. brachialis: https://flexikon.doccheck.com/de/Musculus_brachialis https://de.wikipedia.org/wiki/Musculus_brachialis",
+  "M. biceps brachii: https://flexikon.doccheck.com/de/Musculus_biceps_brachii https://de.wikipedia.org/wiki/Musculus_biceps_brachii",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Ellenbogengelenk",
   "https://flexikon.doccheck.com/de/Ellenbogengelenk",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1432,13 +1568,15 @@ antagonisten = [
   "extensor-carpi-radialis-brevis-r",
 ]
 hinweis = "Überstreckung; bei Kindern und Frauen ca. 10° (WP). Physiopedia nennt 0°. Arbeitsweise: Triceps brachii (Caput laterale) fixiert das Gelenk bei Feinbewegungen der Hand"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. triceps brachii: https://flexikon.doccheck.com/de/Musculus_triceps_brachii https://de.wikipedia.org/wiki/Musculus_triceps_brachii",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://de.wikipedia.org/wiki/Ellenbogengelenk",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1473,14 +1611,17 @@ antagonisten = [
   "abductor-pollicis-longus-r",
 ]
 hinweis = "Pro-/Supination im proximalen und distalen Radioulnargelenk (DC, WP). Dippold (LMU) nennt als akzeptabel Pronation bis 75° (nicht gezählt, keine Normwert-Angabe). Arbeitsweise: Pronator quadratus stabilisiert das distale Radioulnargelenk"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. pronator teres: https://flexikon.doccheck.com/de/Musculus_pronator_teres https://de.wikipedia.org/wiki/Musculus_pronator_teres",
+  "M. pronator quadratus: https://flexikon.doccheck.com/de/Musculus_pronator_quadratus https://de.wikipedia.org/wiki/Musculus_pronator_quadratus",
   "https://flexikon.doccheck.com/de/Ellenbogengelenk",
   "https://de.wikipedia.org/wiki/Ellenbogengelenk",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1515,14 +1656,17 @@ antagonisten = [
   "anconeus-r",
 ]
 hinweis = "Dippold (LMU) nennt als akzeptabel Supination bis 85° (nicht gezählt, keine Normwert-Angabe). Arbeitsweise: Supinator supiniert aus Pronation oder Neutral-Null-Stellung."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. biceps brachii: https://flexikon.doccheck.com/de/Musculus_biceps_brachii https://de.wikipedia.org/wiki/Musculus_biceps_brachii",
+  "M. supinator: https://flexikon.doccheck.com/de/Musculus_supinator https://de.wikipedia.org/wiki/Musculus_supinator",
   "https://flexikon.doccheck.com/de/Ellenbogengelenk",
   "https://de.wikipedia.org/wiki/Ellenbogengelenk",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1556,13 +1700,17 @@ antagonisten = [
   "extensor-digitorum-r",
 ]
 hinweis = "Spanne 55–80°; WP (80°) ist der höchste Wert. Arbeitsweise: Palmaris longus spannt die Palmaraponeurose und fehlt in etwa 20 % (DC) bzw. 9–13 % (WP) der Fälle"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. flexor carpi radialis: https://flexikon.doccheck.com/de/Musculus_flexor_carpi_radialis https://de.wikipedia.org/wiki/Musculus_flexor_carpi_radialis",
+  "M. flexor carpi ulnaris: https://flexikon.doccheck.com/de/Musculus_flexor_carpi_ulnaris https://de.wikipedia.org/wiki/Musculus_flexor_carpi_ulnaris",
+  "M. palmaris longus: https://flexikon.doccheck.com/de/Musculus_palmaris_longus https://de.wikipedia.org/wiki/Musculus_palmaris_longus",
   "https://de.wikipedia.org/wiki/Handgelenk",
   "https://flexikon.doccheck.com/de/Handgelenk",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1596,13 +1744,17 @@ antagonisten = [
   "flexor-pollicis-longus-r",
 ]
 hinweis = "Spanne 40–70°; Gumpert (40°) der niedrigste, WP (70°) der höchste Wert."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. extensor carpi radialis longus: https://flexikon.doccheck.com/de/Musculus_extensor_carpi_radialis_longus https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_longus",
+  "M. extensor carpi radialis brevis: https://flexikon.doccheck.com/de/Musculus_extensor_carpi_radialis_brevis https://de.wikipedia.org/wiki/Musculus_extensor_carpi_radialis_brevis",
+  "M. extensor carpi ulnaris: https://flexikon.doccheck.com/de/Musculus_extensor_carpi_ulnaris https://de.wikipedia.org/wiki/Musculus_extensor_carpi_ulnaris",
   "https://de.wikipedia.org/wiki/Handgelenk",
   "https://flexikon.doccheck.com/de/Handgelenk",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1633,12 +1785,15 @@ antagonisten = [
   "extensor-digiti-minimi-r",
 ]
 hinweis = "Spanne 20–25°."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. flexor carpi radialis: https://flexikon.doccheck.com/de/Musculus_flexor_carpi_radialis https://de.wikipedia.org/wiki/Musculus_flexor_carpi_radialis",
+  "M. abductor pollicis longus: https://flexikon.doccheck.com/de/Musculus_abductor_pollicis_longus",
   "https://de.wikipedia.org/wiki/Handgelenk",
   "https://flexikon.doccheck.com/de/Handgelenk",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1670,13 +1825,16 @@ antagonisten = [
   "extensor-carpi-radialis-brevis-r",
 ]
 hinweis = "Spanne 20–40°."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. flexor carpi ulnaris: https://flexikon.doccheck.com/de/Musculus_flexor_carpi_ulnaris https://de.wikipedia.org/wiki/Musculus_flexor_carpi_ulnaris",
+  "M. extensor carpi ulnaris: https://flexikon.doccheck.com/de/Musculus_extensor_carpi_ulnaris https://de.wikipedia.org/wiki/Musculus_extensor_carpi_ulnaris",
   "https://de.wikipedia.org/wiki/Handgelenk",
   "https://flexikon.doccheck.com/de/Handgelenk",
-  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1706,11 +1864,15 @@ antagonisten = [
   "extensor-digiti-minimi-r",
 ]
 hinweis = "Wert gilt für Zeigefinger bis Kleinfinger nur als Richtwert."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "Mm. lumbricales: https://flexikon.doccheck.com/de/Musculi_lumbricales_manus https://de.wikipedia.org/wiki/Musculi_lumbricales_(Hand)",
+  "Mm. interossei palmares: https://flexikon.doccheck.com/de/Musculi_interossei_palmares https://de.wikipedia.org/wiki/Musculi_interossei_(Hand)",
+  "Mm. interossei dorsales: https://flexikon.doccheck.com/de/Musculi_interossei_dorsales https://de.wikipedia.org/wiki/Musculi_interossei_(Hand)",
   "https://flexikon.doccheck.com/de/Fingergrundgelenk",
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur Suchauszug gelesen)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1739,11 +1901,14 @@ antagonisten = [
   "extensor-digiti-minimi-r",
 ]
 hinweis = "Drei Quellen; PMC9218764 und WP-Finger gleiche Zahl, evtl. gleiche Primärquelle."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. flexor digitorum superficialis: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_superficialis https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_superficialis",
+  "M. flexor digitorum profundus: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_profundus https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_profundus",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur Suchauszug gelesen)",
   "https://de.wikipedia.org/wiki/Fingergelenk",
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1771,11 +1936,13 @@ antagonisten = [
   "extensor-digiti-minimi-r",
 ]
 hinweis = "Spanne 70–82°: Tabellen/WP 70°, Messstudie Zeigefinger ca. 82°. Arbeitsweise: Flexor digitorum profundus = Ursprung der Mm. lumbricales"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. flexor digitorum profundus: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_profundus https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_profundus",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764/table/T1 (nur Suchauszug gelesen)",
   "https://de.wikipedia.org/wiki/Fingergelenk",
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331 (Messstudie, Mittelwert Zeigefinger) (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -1802,8 +1969,12 @@ antagonisten = [
   "interossei-dorsales-manus-r",
 ]
 hinweis = "Nur eine Quelle (DC)."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. extensor digitorum: https://flexikon.doccheck.com/de/Musculus_extensor_digitorum https://de.wikipedia.org/wiki/Musculus_extensor_digitorum",
+  "M. extensor indicis: https://flexikon.doccheck.com/de/Musculus_extensor_indicis https://de.wikipedia.org/wiki/Musculus_extensor_indicis",
+  "M. extensor digiti minimi: https://flexikon.doccheck.com/de/Musculus_extensor_digiti_minimi https://de.wikipedia.org/wiki/Musculus_extensor_digiti_minimi",
   "https://flexikon.doccheck.com/de/Fingergrundgelenk",
 ]
 
@@ -1828,8 +1999,13 @@ antagonisten = [
   "flexor-digitorum-profundus-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. extensor digitorum: https://flexikon.doccheck.com/de/Musculus_extensor_digitorum https://de.wikipedia.org/wiki/Musculus_extensor_digitorum",
+  "Mm. lumbricales: https://flexikon.doccheck.com/de/Musculi_lumbricales_manus https://de.wikipedia.org/wiki/Musculi_lumbricales_(Hand)",
+  "Mm. interossei palmares: https://flexikon.doccheck.com/de/Musculi_interossei_palmares https://de.wikipedia.org/wiki/Musculi_interossei_(Hand)",
+  "Mm. interossei dorsales: https://de.wikipedia.org/wiki/Musculi_interossei_(Hand)",
 ]
 
 [[bewegung]]
@@ -1848,8 +2024,10 @@ antagonisten = [
   "interossei-palmares-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (WP)"
 quellen = [
-  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "Mm. interossei dorsales: https://flexikon.doccheck.com/de/Musculi_interossei_dorsales https://de.wikipedia.org/wiki/Musculi_interossei_(Hand)",
 ]
 
 [[bewegung]]
@@ -1867,8 +2045,10 @@ antagonisten = [
   "abductor-digiti-minimi-manus-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (WP)"
 quellen = [
-  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "Mm. interossei palmares: https://flexikon.doccheck.com/de/Musculi_interossei_palmares https://de.wikipedia.org/wiki/Musculi_interossei_(Hand)",
 ]
 
 [[bewegung]]
@@ -1886,8 +2066,10 @@ antagonisten = [
   "extensor-digiti-minimi-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. flexor digiti minimi brevis: https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis https://de.wikipedia.org/wiki/Musculus_flexor_digiti_minimi_brevis_(Hand)",
 ]
 
 [[bewegung]]
@@ -1903,8 +2085,10 @@ agonisten = [
 synergisten = []
 antagonisten = []
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (WP)"
 quellen = [
-  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. opponens digiti minimi: https://flexikon.doccheck.com/de/Musculus_opponens_digiti_minimi https://de.wikipedia.org/wiki/Musculus_opponens_digiti_minimi_(Hand)",
 ]
 
 [[bewegung]]
@@ -1923,8 +2107,11 @@ antagonisten = [
   "extensor-pollicis-brevis-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert. Arbeitsweise: Flexor pollicis longus unterstützt die Beugung im Handgelenk"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. flexor pollicis longus: https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_longus https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_longus",
+  "M. flexor pollicis brevis: https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_brevis https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_brevis",
 ]
 
 [[bewegung]]
@@ -1943,8 +2130,11 @@ antagonisten = [
   "flexor-pollicis-brevis-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (WP)"
 quellen = [
-  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. extensor pollicis longus: https://flexikon.doccheck.com/de/Musculus_extensor_pollicis_longus https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_longus",
+  "M. extensor pollicis brevis: https://flexikon.doccheck.com/de/Musculus_extensor_pollicis_brevis https://de.wikipedia.org/wiki/Musculus_extensor_pollicis_brevis",
 ]
 
 [[bewegung]]
@@ -1964,8 +2154,11 @@ antagonisten = [
   "adductor-pollicis-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. abductor pollicis brevis: https://flexikon.doccheck.com/de/Musculus_abductor_pollicis_brevis https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_brevis",
+  "M. abductor pollicis longus: https://flexikon.doccheck.com/de/Musculus_abductor_pollicis_longus https://de.wikipedia.org/wiki/Musculus_abductor_pollicis_longus",
 ]
 
 [[bewegung]]
@@ -1984,8 +2177,10 @@ antagonisten = [
   "extensor-pollicis-brevis-r",
 ]
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (WP)"
 quellen = [
-  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. adductor pollicis: https://flexikon.doccheck.com/de/Musculus_adductor_pollicis https://de.wikipedia.org/wiki/Musculus_adductor_pollicis",
 ]
 
 [[bewegung]]
@@ -2005,8 +2200,10 @@ synergisten = [
 ]
 antagonisten = []
 hinweis = "Kein Normwert belegbar: weder Zusammenfassung noch abrufbare Quelle noch Suchtreffer nennen einen Wert."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. opponens pollicis: https://flexikon.doccheck.com/de/Musculus_opponens_pollicis https://de.wikipedia.org/wiki/Musculus_opponens_pollicis",
 ]
 
 [[bewegung]]
@@ -2039,10 +2236,12 @@ antagonisten = [
   "quadratus-lumborum-r",
 ]
 hinweis = "Gemischte Messregion: Thorakolumbal (WikEM) bzw. nur LWS (Physiopedia-LWS) bzw. nur BWS (DC-BWS). Richtwert für die Rumpfbeugung, kein segmentgenauer Wert. HWS-Flexion fehlt. Arbeitsweise: M. rectus abdominis: Bauchpresse, hebt das Becken, Atemhilfsmuskel (forcierte Exspiration). Iliacus beidseitig: Aufrichten des Rumpfes aus der Rückenlage"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. rectus abdominis: https://flexikon.doccheck.com/de/Musculus_rectus_abdominis https://de.wikipedia.org/wiki/Musculus_rectus_abdominis",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur Suchauszug gelesen)",
   "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
 ]
 
@@ -2076,10 +2275,14 @@ antagonisten = [
   "iliacus-r",
 ]
 hinweis = "Gemischte Messregion (Thorakolumbal, LWS, BWS). Richtwert. Arbeitsweise: Mm. multifidi stabilisieren die Wirbelsäule segmental. M. quadratus lumborum fixiert die 12. Rippe"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. iliocostalis: https://flexikon.doccheck.com/de/Musculus_iliocostalis https://de.wikipedia.org/wiki/Musculus_iliocostalis",
+  "M. longissimus: https://flexikon.doccheck.com/de/Musculus_longissimus https://de.wikipedia.org/wiki/Musculus_longissimus",
+  "M. spinalis: https://flexikon.doccheck.com/de/Musculus_spinalis",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur Suchauszug gelesen)",
   "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
 ]
 
@@ -2114,10 +2317,14 @@ antagonisten = [
   "scalenus-medius-r",
 ]
 hinweis = "Nur zwei Quellen mit großem Abstand (AMBOSS 45°, WikEM 75°). Dünne Datenlage. Sternocleidomastoideus: Dorsalextension des Kopfes bei beidseitiger Kontraktion (DC), in der unteren HWS wirkt er in Neutral-Null-Stellung beugend (WP). Mm. scaleni anterior (bei fixiertem Thorax) und medius beugen die HWS bei beidseitiger Kontraktion (DC)."
+herkunft_muskeln = "A3b (WP)"
 quellen = [
-  "Muskeln: A3b (WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://flexikon.doccheck.com/de/Musculus_splenius_capitis",
-  "https://flexikon.doccheck.com/de/Musculus_splenius_cervicis",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. iliocostalis: https://flexikon.doccheck.com/de/Musculus_iliocostalis https://de.wikipedia.org/wiki/Musculus_iliocostalis",
+  "M. longissimus: https://flexikon.doccheck.com/de/Musculus_longissimus https://de.wikipedia.org/wiki/Musculus_longissimus",
+  "M. spinalis: https://flexikon.doccheck.com/de/Musculus_spinalis",
+  "M. splenius capitis: https://flexikon.doccheck.com/de/Musculus_splenius_capitis https://de.wikipedia.org/wiki/Musculus_splenius_capitis",
+  "M. splenius cervicis: https://flexikon.doccheck.com/de/Musculus_splenius_cervicis https://de.wikipedia.org/wiki/Musculus_splenius_cervicis",
   "https://flexikon.doccheck.com/de/Musculus_sternocleidomastoideus",
   "https://flexikon.doccheck.com/de/Musculi_multifidi",
   "https://flexikon.doccheck.com/de/Musculus_longus_colli",
@@ -2125,8 +2332,8 @@ quellen = [
   "https://flexikon.doccheck.com/de/Musculus_scalenus_anterior",
   "https://flexikon.doccheck.com/de/Musculus_scalenus_medius",
   "https://de.wikipedia.org/wiki/Musculus_sternocleidomastoideus",
-  "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -2156,10 +2363,14 @@ synergisten = [
 ]
 antagonisten = []
 hinweis = "Gemischte Messregion (Thorakolumbal, LWS, BWS). Richtwert je Seite. Arbeitsweise: M. quadratus lumborum hebt bei fixiertem Thorax den Beckenrand und zieht die 12. Rippe nach unten"
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. iliocostalis: https://flexikon.doccheck.com/de/Musculus_iliocostalis https://de.wikipedia.org/wiki/Musculus_iliocostalis",
+  "M. longissimus: https://flexikon.doccheck.com/de/Musculus_longissimus https://de.wikipedia.org/wiki/Musculus_longissimus",
+  "M. quadratus lumborum: https://flexikon.doccheck.com/de/Musculus_quadratus_lumborum https://de.wikipedia.org/wiki/Musculus_quadratus_lumborum",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur Suchauszug gelesen)",
   "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
 ]
 
@@ -2192,17 +2403,20 @@ synergisten = [
 ]
 antagonisten = []
 hinweis = "Je Seite. Alle Muskeln neigen zur eigenen Seite. Der Scalenus medius neigt die HWS bei fixiertem Thorax, der Scalenus posterior neigt die HWS nur geringfügig (DC)."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://flexikon.doccheck.com/de/Musculus_splenius_capitis",
-  "https://flexikon.doccheck.com/de/Musculus_splenius_cervicis",
-  "https://flexikon.doccheck.com/de/Musculus_sternocleidomastoideus",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. iliocostalis: https://flexikon.doccheck.com/de/Musculus_iliocostalis https://de.wikipedia.org/wiki/Musculus_iliocostalis",
+  "M. longissimus: https://flexikon.doccheck.com/de/Musculus_longissimus https://de.wikipedia.org/wiki/Musculus_longissimus",
+  "M. splenius capitis: https://flexikon.doccheck.com/de/Musculus_splenius_capitis https://de.wikipedia.org/wiki/Musculus_splenius_capitis",
+  "M. splenius cervicis: https://flexikon.doccheck.com/de/Musculus_splenius_cervicis https://de.wikipedia.org/wiki/Musculus_splenius_cervicis",
+  "M. sternocleidomastoideus: https://flexikon.doccheck.com/de/Musculus_sternocleidomastoideus https://de.wikipedia.org/wiki/Musculus_sternocleidomastoideus",
   "https://flexikon.doccheck.com/de/Musculi_multifidi",
   "https://flexikon.doccheck.com/de/Musculus_scalenus_anterior",
   "https://flexikon.doccheck.com/de/Musculus_scalenus_medius",
   "https://flexikon.doccheck.com/de/Musculus_scalenus_posterior",
-  "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur über Websuche belegt, Seite nicht abrufbar)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur Suchauszug gelesen)",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
 ]
 
 [[bewegung]]
@@ -2225,9 +2439,13 @@ agonisten = [
 synergisten = []
 antagonisten = []
 hinweis = "Rumpfrotation (BWS+LWS) nach rechts: Obliquus externus und Multifidi drehen zur Gegenseite, deshalb arbeiten hier die linken; der Obliquus internus dreht zur eigenen Seite (DC). Die HWS-Rotation liegt deutlich höher: 80° je Seite (AMBOSS, WikEM); sie ist hier nicht in den Mittelwert gemischt. Rotation im Atlantoaxialgelenk allein etwa 30° je Seite (DC-HWS)."
+herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
-  "Muskeln: A3b (DC/WP) (siehe docs/inhalte/bewegungen.md)",
-  "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)",
+  "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
+  "M. obliquus externus abdominis: https://flexikon.doccheck.com/de/Musculus_obliquus_externus_abdominis https://de.wikipedia.org/wiki/Musculus_obliquus_externus_abdominis",
+  "M. obliquus internus abdominis: https://flexikon.doccheck.com/de/Musculus_obliquus_internus_abdominis",
+  "Mm. multifidi: https://flexikon.doccheck.com/de/Musculi_multifidi",
+  "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
   "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
 ]
 

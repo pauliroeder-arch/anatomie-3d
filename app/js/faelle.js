@@ -81,6 +81,6 @@ export function quellenTeile(quellen) {
       }
       return { titel: `${m[1].startsWith("de.") ? "Wikipedia" : "DocCheck"}: ${name.replaceAll("_", " ")}`, url: q };
     }
-    return { titel: q.replace(/^zusammenfassung\b/, "Zusammenfassung"), url: null };
+    return { titel: q.replace(/^zusammenfassung\s+(\d+\w?)\s+/, "Zusammenfassung, Abschnitt $1: "), url: null };
   });
 }

@@ -10,6 +10,7 @@ import { schluessel as strukturSchluessel } from "./pruefen.js";
 import { STIL as WINKEL_STIL, erstelleWinkelmesser } from "./winkelmesser.js";
 import { NOTEN, tagVon, vorgabe } from "./leitner.js";
 import { faelligVon } from "./heute.js";
+import { quellenAngabe } from "./text.js";
 
 export const RUNDE = 10; // so viele Bewegungen je Runde
 
@@ -339,14 +340,17 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     const ul = neu("ul");
     for (const q of b.quellen) {
       const li = neu("li");
-      const m = /^(https?:\/\/\S+)(.*)$/.exec(q);
-      if (m) {
-        const a = neu("a", "", m[1].replace(/^https?:\/\//, ""));
-        a.href = m[1];
+      for (const { text, url } of quellenAngabe(q)) {
+        if (!url) {
+          li.append(dokument.createTextNode(text));
+          continue;
+        }
+        const a = neu("a", "", text);
+        a.href = url;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        li.append(a, dokument.createTextNode(m[2]));
-      } else li.textContent = q;
+        li.append(a);
+      }
       ul.append(li);
     }
     d.append(ul);

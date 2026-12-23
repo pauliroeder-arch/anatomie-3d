@@ -148,7 +148,7 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ladeDaten, 
     block.append(Object.assign(dokument.createElement("summary"), { textContent: "Quellen" }));
     for (const { titel, url } of gefaess.quellen) {
       const p = dokument.createElement("p");
-      p.append(Object.assign(dokument.createElement("a"), { textContent: titel, href: url, target: "_blank", rel: "noreferrer" }));
+      p.append(Object.assign(dokument.createElement("a"), { textContent: titel.replace(/^DC: /, "DocCheck: ").replace(/^WP: /, "Wikipedia: "), href: url, target: "_blank", rel: "noreferrer" }));
       block.append(p);
     }
     karte?.insertBefore(block, karte.querySelector(".karte-fuss"));
