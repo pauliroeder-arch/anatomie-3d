@@ -365,3 +365,171 @@ for (const [name, breite, hoehe] of [["iPhone 15 hoch", 393, 852], ["Handy 390×
     sauber(g);
   });
 }
+
+// ---------- Der Hauptknopf in seinen vier Zuständen: immer wirklich gedrückt ----------
+const reihenfolge = (seite) => seite.locator("#heute-inhalt").evaluate((inhalt) =>
+  [...inhalt.children].map((k) => k.dataset.block));
+
+test("Hauptknopf, Fälliges da: oben nach der Zielzeile, gefüllt, startet sofort die erste Frage", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]), heute: { ziel: 10, zielZ: 1, log: {}, zuletzt: { art: "struktur", id: KNOCHEN[3].id, z: 1 } } } });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  assert.deepEqual((await reihenfolge(seite)).slice(0, 6), ["oben", "haupt", "weiter", "arten", "serie", "kapitel"]);
+  const knopf = seite.locator("#heute-inhalt .heute-haupt");
+  assert.equal(await knopf.innerText(), "Wiederholen · 1 fällig");
+  assert.match(await seite.locator(".heute-zeile.weiter").innerText(), /^Weiter, wo du warst:/);
+  assert.match(await seite.locator(".heute-faellig p").innerText(), /Je 10 Fragen, zuerst die Fälligen\./);
+  await knopf.click();
+  await seite.locator("#heute").waitFor({ state: "hidden" });
+  await warteFrage(seite);
+  assert.match(await stand(seite), /^Frage 1 von 1 /);
+  sauber(g);
+});
+
+test("Hauptknopf, nichts fällig, aber Neues: „Neue Fragen üben“ startet sofort die erste Frage", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [KEY(KNOCHEN[0])], karten: karten([[KNOCHEN[0], 2, HEUTE + 3]]) } });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  const knopf = seite.locator("#heute-inhalt .heute-haupt");
+  assert.equal(await knopf.innerText(), "Neue Fragen üben");
+  await knopf.click();
+  await seite.locator("#heute").waitFor({ state: "hidden" });
+  await warteFrage(seite);
+  assert.match(await stand(seite), new RegExp(`^Frage 1 von ${KEYS.length - 1} `));
+  sauber(g);
+});
+
+test("Hauptknopf, ganz neu ohne Daten: „Abfrage starten“ startet sofort die erste Frage", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { speicher: false });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  const knopf = seite.locator("#heute-inhalt .heute-haupt");
+  assert.equal(await knopf.innerText(), "Abfrage starten");
+  assert.equal(await seite.locator(".heute-zeile.weiter").count(), 0);
+  await knopf.click();
+  await seite.locator("#heute").waitFor({ state: "hidden" });
+  await warteFrage(seite);
+  assert.match(await stand(seite), new RegExp(`^Frage 1 von ${KEYS.length} `));
+  sauber(g);
+});
+
+const ZIEL_ERREICHT = { ziel: 10, zielZ: 1, log: { [HEUTE]: { a: 10, z: 10 } } };
+
+test("Hauptknopf, Tagesziel erreicht: „Fertig für heute“ schließt „Heute“, ohne etwas zu starten", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]), heute: ZIEL_ERREICHT } });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  assert.match(await seite.locator(".heute-ziel-text").innerText(), /Tagesziel geschafft/);
+  const knopf = seite.locator("#heute-inhalt .heute-haupt");
+  assert.equal(await knopf.innerText(), "Fertig für heute");
+  assert.equal(await seite.locator("#heute-noch").innerText(), "Noch 1 Frage");
+  assert.equal(await seite.getByText("Je 10 Fragen").count(), 0);
+  await knopf.click();
+  await seite.locator("#heute").waitFor({ state: "hidden" });
+  assert.equal(await seite.locator("#quiz-an").isChecked(), false);
+  sauber(g);
+});
+
+test("Tagesziel erreicht: „Noch n Fragen“ startet genau so viele", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE + 3]]), heute: ZIEL_ERREICHT } });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  assert.equal(await seite.locator("#heute-noch").innerText(), `Noch ${KEYS.length - 1} Fragen`);
+  await seite.locator("#heute-noch").click();
+  await seite.locator("#heute").waitFor({ state: "hidden" });
+  await warteFrage(seite);
+  assert.match(await stand(seite), new RegExp(`^Frage 1 von ${KEYS.length - 1} `));
+  sauber(g);
+});
+
+test("Alles gelernt und nichts fällig: „Fertig für heute“ statt einer leeren Runde", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: KEYS, karten: {} } });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  assert.equal(await seite.locator("#heute-inhalt .heute-haupt").innerText(), "Fertig für heute");
+  assert.equal(await seite.locator("#heute-noch").count(), 0);
+  await seite.locator("#heute-inhalt .heute-haupt").click();
+  await seite.locator("#heute").waitFor({ state: "hidden" });
+  sauber(g);
+});
+
+test("Region eingeengt: eine fällige Runde außerhalb hebt die Region auf, das Gefragte ist sichtbar", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]) } });
+  const { seite } = g;
+  const fremd = await seite.evaluate((id) => {
+    const a = window.__atlas;
+    return ["obere", "untere", "rumpf", "kopf"].find((r) => (a.setzeRegion(r), !a.regionErlaubt(a.struktur(id))));
+  }, KNOCHEN[0].id);
+  assert.ok(fremd, "eine Region ohne diesen Knochen");
+  await oeffneBlatt(seite);
+  await seite.locator("#heute-wiederholen").click();
+  await warteFrage(seite);
+  assert.equal(await seite.evaluate(() => window.__atlas.region()), "alle");
+  sauber(g);
+});
+
+test("Fälle stehen nur als Kachel da; die Fallauswahl zeigt je Region den Lernstand. Tasten und Bewegungen behalten ihre Kapitel", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.faelle?.liste().length && window.__atlas.bewegung?.liste().length);
+  const rumpf = await seite.evaluate(() => window.__atlas.faelle.liste().filter((f) => f.region === "Rumpf").map((f) => `fall:${f.id}`));
+  await oeffneBlatt(seite);
+  assert.equal(await seite.locator('#heute .heute-gruppe[data-ebene="faelle"]').count(), 0);
+  assert.equal(await seite.locator("#heute [data-faelle-kapitel]").count(), 0);
+  for (const ebene of ["tasten", "bewegung"]) assert.equal(await seite.locator(`#heute .heute-gruppe[data-ebene="${ebene}"]`).count(), 1, ebene);
+  await seite.locator("#heute .faelle-zeile").click();
+  await seite.locator('#faelle [data-region="Rumpf"]').click();
+  assert.match(await seite.locator('#faelle [role="status"]').innerText(), new RegExp(`^${rumpf.length} Fälle · 0 sicher`));
+  sauber(g);
+});
+
+test("iPad quer: „Heute“ sitzt im Seitenfeld, das Modell bleibt frei; Schließen bringt das Seitenfeld zurück; eine Auswahl schließt es", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { breite: 1180, hoehe: 820 });
+  const { seite } = g;
+  const spalte = () => seite.evaluate(() => getComputedStyle(document.getElementById("spalte")).visibility);
+  await oeffneBlatt(seite);
+  const mass = await seite.evaluate(() => {
+    const k = (id) => document.getElementById(id).getBoundingClientRect();
+    return { l: k("heute").left, r: k("heute").right, t: k("heute").top, b: k("heute").bottom, buehne: k("buehne").right };
+  });
+  assert.ok(mass.l >= mass.buehne - 1, `neben dem Modell: ${JSON.stringify(mass)}`);
+  assert.ok(mass.r <= 1180 - 15 && mass.t <= 17 && mass.b >= 820 - 17, JSON.stringify(mass));
+  assert.equal(await spalte(), "hidden");
+  await seite.locator("#heute-zu").click();
+  await seite.locator("#heute").waitFor({ state: "hidden" });
+  assert.equal(await spalte(), "visible");
+  assert.equal(await seite.evaluate(() => document.activeElement.id), "heute-chip");
+  await oeffneBlatt(seite);
+  await seite.evaluate((id) => window.__atlas.waehle(id), KNOCHEN[0].id);
+  await seite.locator("#heute").waitFor({ state: "hidden" });
+  assert.equal(await seite.locator("#karte").isVisible(), true);
+  sauber(g);
+});
+
+test("Pille: neben der Zahl steht „fällig“, solange Platz ist", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, { breite: 393, hoehe: 852, dokument: { version: 1, geschafft: [], karten: karten(KNOCHEN.map((s) => [s, 2, HEUTE])) } });
+  assert.equal((await g.seite.locator("#heute-chip").innerText()).trim().replace(/\s+/g, " "), `${KEYS.length} fällig`);
+  sauber(g);
+});
+
+test("Handy hoch und quer: Hauptknopf und alle vier Kacheln ohne Rollen; nichts abgeschnitten oder übereinander, Tippflächen ≥ 44 px", { timeout: 200_000 }, async (t) => {
+  for (const [breite, hoehe] of [[393, 852], [375, 667], [320, 568], [844, 390], [667, 375]]) {
+    const g = await oeffne(t, { breite, hoehe, dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]), heute: { ziel: 10, zielZ: 1, log: {}, zuletzt: { art: "struktur", id: KNOCHEN[3].id, z: 1 } } } });
+    await g.seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.faelle?.liste().length && window.__atlas.bewegung?.liste().length);
+    await oeffneBlatt(g.seite);
+    const mass = await g.seite.evaluate(() => {
+      const inhalt = document.getElementById("heute-inhalt");
+      const rand = inhalt.getBoundingClientRect();
+      const knoepfe = [...inhalt.querySelectorAll(".heute-haupt, .heute-zeile.weiter, .heute-art")].map((b) => ({ n: b.dataset.fokus, r: b.getBoundingClientRect(), quer: b.scrollWidth > b.clientWidth + 1 }));
+      return {
+        anzahl: knoepfe.length,
+        fehlt: knoepfe.filter((k) => k.r.bottom > rand.bottom + 1 || k.r.top < rand.top - 1).map((k) => k.n),
+        klein: knoepfe.filter((k) => k.r.height < 43.5 || k.r.width < 43.5 || k.quer).map((k) => k.n),
+        uebereinander: knoepfe.filter((a, i) => knoepfe.slice(i + 1).some((b) => a.r.left < b.r.right - 0.5 && b.r.left < a.r.right - 0.5 && a.r.top < b.r.bottom - 0.5 && b.r.top < a.r.bottom - 0.5)).map((k) => k.n),
+        oben: innerWidth > innerHeight ? 0 : document.getElementById("heute").getBoundingClientRect().top - document.getElementById("heute-chip").getBoundingClientRect().bottom,
+      };
+    });
+    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 6, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
+    sauber(g);
+  }
+});
