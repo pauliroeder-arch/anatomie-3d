@@ -1,8 +1,10 @@
 // Physiologie-Lektionen (Entwurf): kurze Schrittfolge am 3D-Modell, dazu ein 2D-Schema und am Schluss eine Übung ohne
 // Wertung. Erscheint nur mit `?physio` in der Adresse; main.js lädt dieses Modul sonst gar nicht. Die Texte stehen in
 // content/physiologie.toml (gebaut nach data/physiologie.json), die Zeichnung in physiologie-schema.js.
-import { VORLAUF_MS, erstelleSchema } from "./physiologie-schema.js";
+import { VORLAUF_MS, erstelleSchema, zustand } from "./physiologie-schema.js";
+import { erstelleSignal } from "./physiologie-signal.js";
 
+const AM_MODELL = new Set(["hinauf", "synapse", "hinab", "ganz"]); // Bewegungen, deren Signal auch am 3D-Nerv läuft
 const LESEZEIT_MS = 5200; // Selbstlauf: Pause nach der Bewegung
 const LESEZEIT_STILL_MS = 8000; // ohne Bewegung steht das Bild sofort, dafür länger
 const SVG = "http://www.w3.org/2000/svg";
@@ -56,7 +58,8 @@ const STIL = `
 }
 .physio[hidden] { display: none; }
 .physio-kopf { flex: none; display: flex; align-items: center; gap: 8px; min-height: 46px; }
-.physio-kopf h2 { flex: 1 1 auto; min-width: 0; margin: 0; font: italic 600 clamp(17px, 5.2vw, 21px)/1.15 var(--schrift); outline: none; text-wrap: balance; }
+.physio-kopf h2 { flex: 1 1 auto; min-width: 0; margin: 0; font: italic 600 clamp(17px, 5.2vw, 21px)/1.1 var(--schrift); text-wrap: balance; hyphens: manual; -webkit-hyphens: manual; }
+.physio .physio-kopf h2:focus-visible { outline: none; } /* bekommt den Fokus nur zum Vorlesen */
 .physio-zahl { flex: none; font-size: 13px; font-weight: 600; color: var(--leise); font-variant-numeric: tabular-nums; }
 .physio-kopf .schliessen { flex: none; margin: 0 -8px 0 0; }
 .physio-rumpf { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; overflow-y: auto; overscroll-behavior: contain; }
@@ -76,7 +79,7 @@ const STIL = `
 .physio-satz strong { font-weight: 700; }
 .physio-text { min-height: var(--ps-text, 0); }
 .physio-quelle-knopf { display: inline; position: relative; min-height: 0; padding: 0; margin-left: 6px; font: 500 13px/1.4 var(--ui); color: var(--eis); background: none; border: 0; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; vertical-align: baseline; }
-.physio-quelle-knopf::before { content: ""; position: absolute; inset: -14px -10px; }
+.physio-quelle-knopf::before { content: ""; position: absolute; inset: -26px -12px 0; } /* nach oben: unten säße sie im Fuß und machte den Text scrollbar */
 .physio-quellen { margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--leise); }
 .physio-quellen a { display: inline-flex; align-items: center; min-height: 44px; color: var(--eis); margin-right: 6px; }
 .physio-hinweis { margin: 0; font-size: 13px; line-height: 1.4; color: var(--leise); }
@@ -116,6 +119,7 @@ const STIL = `
 
 /* Während der Lektion gehört der Platz dem Modell: Kopf, Dock und Hilfen sind weg */
 body.physio-an :is(.kopf, .spalte, .ebenen, .chips, .zurueck, .zurueck-chip, .weg-chip, .gesten, .hinweis) { visibility: hidden !important; }
+.ansicht .physio-signal { position: absolute; inset: 0; pointer-events: none; }
 body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
 
 /* iPad hoch: Schema links, Text rechts */
@@ -131,7 +135,7 @@ body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
 /* iPad quer: Spalte rechts wie die Infokarte, Reflexbogen senkrecht mit der Struktur daneben */
 @media (min-width: 900px) and (min-height: 501px) {
   .physio { left: auto; right: var(--rand); top: var(--rand); bottom: var(--rand); width: var(--panel); padding: 8px 20px 18px; border-radius: 28px; }
-  .physio-kopf h2 { font-size: 25px; } .physio-zahl { font-size: 14px; }
+  .physio-kopf { min-height: 52px; } .physio-kopf h2 { font-size: 22px; } .physio-zahl { font-size: 14px; }
   .physio-rumpf { margin-top: 6px; }
   .physio-bild { height: clamp(170px, 30svh, 270px); }
   .physio-text { order: 2; margin-top: 14px; } .physio-satz { font-size: 17px; line-height: 1.45; }
@@ -149,6 +153,7 @@ body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
   .physio-kopf { min-height: 44px; } .physio-kopf h2 { font-size: 18px; }
   .physio-rumpf { grid-template-rows: minmax(70px, 1fr) auto auto; align-content: stretch; }
   .physio[data-phase="uebung"] .physio-rumpf { grid-template-rows: auto; align-content: start; }
+  .physio-wahl { gap: 6px; margin-top: 6px; } .physio-wahl button { min-height: 44px; } .physio-meldung { margin-top: 4px; }
   .physio-bild { height: auto; }
   .physio-satz { font-size: 15px; line-height: 1.35; }
   body.physio-an .buehne { --frei-links: 0px; --frei-rechts: var(--sq-rechts); }
@@ -170,6 +175,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
   let blatt = null;
   let e = null; // Elemente des Blatts
   let schema = null;
+  let signal = null; // Leuchten am 3D-Nerv, sobald die Nerven geladen sind
 
   // ---------- Gerüst ----------
   const bau = (tag, klasse, text) => {
@@ -337,9 +343,22 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     }
     e.lade.textContent = ok ? "" : "Ein Teil des 3D-Modells konnte nicht geladen werden.";
     stelle();
+    male(zeit); // jetzt mit Nerv
   }
 
   // ---------- Ablauf ----------
+  let zeit = 0; // Stand der Bewegung im Schritt, 0…1
+  /** Zeichnung und Signal am Modell zur Zeit t. */
+  function male(t) {
+    zeit = t;
+    const s = aktuell();
+    schema.male(t);
+    if (!signal && atlas.viewer?.objekte.has("n-femoralis-r")) signal = erstelleSignal({ viewer: atlas.viewer, dokument, fenster });
+    if (ort >= lektion.schritte.length || !AM_MODELL.has(s.bewegung)) return void signal?.male(null);
+    const z = zustand(s.bewegung, t);
+    signal?.male(s.zeigen.includes("n-femoralis-r") ? z : { ...z, auf: 0, ab: 0 }); // ohne Nerv im Bild nur der Punkt am Rückenmark
+  }
+
   function spiele(schritt) {
     const mein = nr;
     const fertig = () => {
@@ -348,17 +367,17 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     };
     if (still()) {
       schema.fahre(1);
-      schema.male(1);
+      male(1);
       return fertig();
     }
     schema.fahre(0);
-    schema.male(0);
+    male(0);
     const t0 = fenster.performance.now();
     fenster.requestAnimationFrame(function bild(jetzt) {
       if (mein !== nr) return;
       schema.fahre((jetzt - t0) / VORLAUF_MS);
       const t = (jetzt - t0 - VORLAUF_MS) / schritt.dauer;
-      if (t >= 0) schema.male(Math.min(1, t));
+      if (t >= 0) male(Math.min(1, t));
       if (t < 1) fenster.requestAnimationFrame(bild);
       else fertig();
     });
@@ -416,6 +435,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     e.nochmal.hidden = e.spielen.hidden = true;
     e.ende.hidden = false;
     e.weiter.textContent = "Von vorn";
+    signal?.male(null);
     stationen(0);
     e.rumpf.scrollTop = 0;
     e.wahl.replaceChildren(
@@ -465,6 +485,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     vorher = {
       ebenen: { ...atlas.ebenenAn() }, region: atlas.region(), auswahl: atlas.auswahl(), kamera: atlas.viewer.kameraZustand(),
       weg: [...atlas.weggenommen()], tippZiel: atlas.tippZiel(),
+      ueberKarte: Boolean(atlas.viewer.kamera.view?.enabled && atlas.viewer.kamera.view.offsetY), // Bild war für die Karte nach oben gerückt
     };
     atlas.waehle(null);
     atlas.viewer.holeAlleZurueck();
@@ -493,6 +514,8 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     nr += 1;
     setzeSelbst(false);
     lektion = null;
+    signal?.beende();
+    signal = null;
     atlas.rueckweg?.loese("physiologie");
     blatt.hidden = true;
     dokument.body.classList.remove("physio-an");
@@ -506,7 +529,8 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     for (const [ebene, an] of Object.entries(alt.ebenen)) if (atlas.ebenenAn()[ebene] !== an) atlas.zeigeEbene(ebene, an);
     atlas.fokusAus(); // Isolierung von vorher (oder keine), Ring weg
     for (const id of alt.weg) v.nimmWeg(id);
-    v.setzeKameraZustand(alt.kamera);
+    if (alt.ueberKarte && alt.auswahl) v.fliegeZu({ mitte: alt.kamera.ziel, radius: 0.1 }); // rückt das Bild wieder über die Karte …
+    v.setzeKameraZustand(alt.kamera); // … und beendet den Flug sofort am alten Platz
     if (fokus) dokument.getElementById("heute-chip")?.focus?.({ preventScroll: true });
   }
 

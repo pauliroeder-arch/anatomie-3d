@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { davor, ebenenFuer, fettTeile, freigeschaltet, ladeLektionen, nachher, normalisiere, werteWahl } from "../app/js/physiologie.js";
 import { BESCHRIFTBAR, BEWEGUNGSNAMEN, zustand } from "../app/js/physiologie-schema.js";
+import { leuchtet } from "../app/js/physiologie-signal.js";
 import { DATEIEN_DER_EBENE, MODELLE } from "../app/js/modell.js";
 
 const WURZEL = new URL("..", import.meta.url);
@@ -125,4 +126,11 @@ test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);
+});
+
+test("Signal am Nerv: hinauf von unten, hinab von oben, die Front nur unterwegs", () => {
+  assert.deepEqual(leuchtet(0.1, 0), [false, false]);
+  assert.deepEqual([leuchtet(0.1, 0.5), leuchtet(0.48, 0.5), leuchtet(0.9, 0.5)], [[true, false], [true, true], [false, false]]);
+  assert.deepEqual([leuchtet(0.1, 0.5, true), leuchtet(0.9, 0.5, true)], [[false, false], [true, false]]);
+  assert.deepEqual(leuchtet(1, 1), [true, false]);
 });

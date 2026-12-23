@@ -46,7 +46,7 @@ const ORTE = {
   spindel: { spindel: [296, 124, "start", false, [340, 128, 352, 142]], ia: [398, 214, "start", false, [394, 209, 372, 209]] },
   bogen: {
     quadriceps: [186, 82, "middle"], nerv: [222, 172, "middle", false, [248, 158, 268, 142]], hinterwurzel: [332, 80, "middle"], vorderwurzel: [330, 228, "middle"],
-    mark: [500, 72, "middle"], biceps: [186, 240, "middle"], interneuron: [470, 242, "middle", false, [462, 228, 438, 160]],
+    mark: [500, 72, "middle"], biceps: [130, 240, "start"], interneuron: [470, 242, "middle", false, [462, 228, 438, 160]],
   },
   querschnitt: {
     hinterwurzel: [340, 78, "end", false, [344, 76, 374, 92]], ganglion: [314, 108, "end", true, [317, 105, 328, 105]],
