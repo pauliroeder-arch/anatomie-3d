@@ -34,7 +34,7 @@ def verschweisst(netz: trimesh.Trimesh) -> np.ndarray:
     return gleich.ravel()[netz.faces]
 
 
-def packe(quelle: Path, ziel: Path, arten: dict[str, str]) -> None:
+def packe(quelle: Path, ziel: Path, arten: dict[str, str], verhaeltnis=verhaeltnis) -> None:
     szene = trimesh.load(quelle, process=False)
     gruppen: dict[float, trimesh.Scene] = {}
     for name in szene.graph.nodes_geometry:

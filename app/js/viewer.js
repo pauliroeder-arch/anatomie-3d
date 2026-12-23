@@ -845,7 +845,7 @@ class Viewer {
 
   /** Startet das Ausblenden (rein = false) oder Einblenden eines Netzes; ohne Bewegung (reduzierte Bewegung, `sofort`) gleich fertig. */
   #blende(netz, rein, { sofort = false } = {}) {
-    const sichtbar = !this.#isoliert || this.#isoliert.includes(netz.userData.knoten);
+    const sichtbar = (!this.#isoliert || this.#isoliert.includes(netz.userData.knoten)) && !this.#verborgen(netz.userData.id);
     if (rein && !sichtbar) return this.#beendeBlende(netz, false);
     if (sofort || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return this.#beendeBlende(netz, rein);
     const lauf = this.#wegAnim.get(netz);

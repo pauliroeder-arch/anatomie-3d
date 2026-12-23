@@ -34,6 +34,36 @@ test("Eine gewählte Kapsel ist zu sehen, nur sie, und verschwindet danach wiede
   assert.equal(await zuSehen("capsula-genus-r"), false);
 });
 
+test("Weggenommene Kapsel bei ausgeschaltetem Schalter: „Zurück“ zeigt sie wieder (gewählt), „Alle“ nur ohne andere Auswahl", async () => {
+  const nimmWeg = (id) => seite.evaluate((id) => {
+    const a = window.__atlas;
+    a.waehle(id, { fliegen: false });
+    a.viewer.nimmWeg(id); // wie der Doppeltipp: weg, und ihre Karte schließt
+    a.waehle(null);
+  }, id);
+  const tippe = async (knopf) => {
+    await seite.locator(knopf).click();
+    await seite.waitForFunction(() => window.__atlas.weggenommen().length === 0);
+  };
+  await nimmWeg("capsula-genus-r");
+  assert.equal(await zuSehen("capsula-genus-r"), false);
+  await tippe("#weg-zurueck");
+  assert.equal(await zuSehen("capsula-genus-r"), true, "„Zurück“ muss zeigen, was es zurückholt");
+  await nimmWeg("capsula-genus-r");
+  await tippe("#weg-alle");
+  assert.equal(await zuSehen("capsula-genus-r"), true);
+  // Ist inzwischen etwas anderes gewählt, behält „Alle“ diese Auswahl; die Kapsel folgt wieder dem Schalter.
+  await nimmWeg("capsula-genus-r");
+  await seite.evaluate(() => {
+    window.__atlas.waehle("lig-cruciatum-anterius-r", { fliegen: false, karte: false });
+  });
+  await tippe("#weg-alle");
+  assert.equal(await zuSehen("capsula-genus-r"), false);
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl?.() ?? null), "lig-cruciatum-anterius-r");
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  assert.equal(await zuSehen("capsula-genus-r"), false);
+});
+
 test("Der Schalter zeigt alle Hüllen und nimmt sie wieder weg; die isolierte Bandebene folgt ihm", async () => {
   const schalte = (an) => seite.evaluate((an) => { const s = document.getElementById("huellen-an"); if (s.checked !== an) s.click(); }, an);
   await schalte(true);
