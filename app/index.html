@@ -1228,7 +1228,7 @@ body.tastatur .koerperwahl { display: none; }
   body:has(#karte:not([hidden])) #isoliert span { display: none; }
 }
 /* Quer und im Panel ist Platz: Antworten stehen ganz da statt mit „…“ */
-@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) { .chip-text { -webkit-line-clamp: 3; line-clamp: 3; } }
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) { .antwort-chip:not(:disabled, [data-voll], :focus-visible) .chip-text { -webkit-line-clamp: 3; line-clamp: 3; } } /* nach der Antwort zwei Zeilen: Rückmeldung und „Weiter“ brauchen den Platz */
 /* iPhone SE quer: die Spalte ist zu schmal für eine Reihe */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) { .quiz-fuss { display: grid; gap: 4px; } }
 /* Kurze Bildschirme (iPhone SE): Willkommen-Startpunkte kompakter, damit alle drei ohne Scrollen sichtbar sind */
@@ -1450,7 +1450,8 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 @media (max-width: 359.98px), (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
   .karte[data-quiz="wertung"] .untertitel, .pruef-einleitung, .faelle[data-phase="wahl"] .faelle-inhalt > .faelle-leise:first-child { display: none; }
   .karte[data-quiz="wertung"] { padding-bottom: 10px; }
-  .quiz-bewertung-knoepfe button { padding: 0 4px; font-size: 12.5px; }
+  .quiz-bewertung-knoepfe { gap: 0; padding: 3px; }
+  .quiz-bewertung-knoepfe button { min-width: 44px; padding: 0 4px; font-size: 12.5px; }
   .quiz-bewertung-knoepfe button::before { display: none; }
   .faelle-gruppe[data-feld="schwierigkeit"] .faelle-reihe { gap: 4px; }
   .faelle-gruppe[data-feld="schwierigkeit"] .faelle-wahl { padding: 0 3px; font-size: 12.5px; }
@@ -1688,7 +1689,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
     <li><strong>Karte öffnen:</strong> eine Struktur antippen.</li>
     <li><strong>Wegnehmen:</strong> doppelt auf eine Struktur tippen. „Zurück“ oder „Alle zeigen“ holt sie wieder.</li>
     <li><strong>Ganze Ansicht:</strong> doppelt neben das Modell tippen.</li>
-    <li><strong>Mehr zu einer Ebene:</strong> in der Leiste lange auf Knochen, Bänder, Nerven, Muskeln oder Organe drücken. Dort stehen Durchsicht, „Isolieren“, Region und einzelne Schalter, z. B. für Kapseln und Sehnenscheiden.</li>
+    <li><strong>Mehr zu einer Ebene:</strong> in der Leiste lange auf Knochen, Bänder, Nerven, Muskeln oder Organe drücken. Dort stehen Durchsicht, „Isolieren“, Region und einzelne Schalter, z. B. für Gefäße oder für Kapseln und Sehnenscheiden.</li>
   </ul>
   <details class="info-klapp" id="info-quellen"><summary><h3>Quellen und Lizenzen</h3><span>3D-Modell: Z-Anatomy, CC BY-SA 4.0</span></summary>
   <h3>3D-Modell</h3>
