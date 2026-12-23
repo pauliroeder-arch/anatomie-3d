@@ -3,6 +3,10 @@
 # id        endet auf „-r“, wenn es das Gefäß auf beiden Seiten gibt
 # eltern    Arterie: woraus sie entspringt; Vene: wohin sie mündet. Links gilt eine eigene Regel für A. carotis
 #           communis und A. subclavia (Aortenbogen): eltern_links.
+# uebergang wie es am Elterngefäß hängt: „fortsetzung“ (gleiches Gefäß, neuer Name) oder „teilung“ (Endast); ohne Angabe
+#           ein Seitenast bzw. ein Zufluss (links auch bei eigenem eltern_links). Die Karte sagt dann „Geht über in“ oder „Teilt sich in“ statt „Gibt ab“.
+# verbindung  weitere Gefäße, mit denen es zusammenhängt (rechte IDs); steht auf beiden Karten als „Verbindung mit“.
+#           Nennt sie auch das Elterngefäß, entfällt dort „Mündet in“ (V. mediana cubiti verbindet nur).
 # ohne_teile  Kurventeile, die ein anderes Gefäß sind (V. mediana cubiti: Teil 1 ist die V. mediana antebrachii)
 # durch_knochen  zieht durch Löcher im Knochen (Schädelbasis, Halswirbel): bleibt genau wie in der Quelle; alle anderen
 #           schiebt der Bau an die Knochenoberfläche, wo die Quelle sie ein Stück durch den Knochen führt.
@@ -30,6 +34,7 @@ art = "arterie"
 region = "Hals"
 eltern = "truncus-brachiocephalicus"
 eltern_links = "aorta"
+uebergang = "teilung"
 zanatomy = ["Right common carotid artery"]
 
 [[gefaess]]
@@ -38,6 +43,7 @@ latein = "A. carotis externa"
 art = "arterie"
 region = "Hals"
 eltern = "a-carotis-communis-r"
+uebergang = "teilung"
 zanatomy = ["External carotid artery.r"]
 
 [[gefaess]]
@@ -46,6 +52,7 @@ latein = "A. carotis interna"
 art = "arterie"
 region = "Hals"
 eltern = "a-carotis-communis-r"
+uebergang = "teilung"
 zanatomy = ["Internal carotid artery.r"]
 durch_knochen = true
 
@@ -56,6 +63,7 @@ art = "arterie"
 region = "Arm"
 eltern = "truncus-brachiocephalicus"
 eltern_links = "aorta"
+uebergang = "teilung"
 zanatomy = ["Right subclavian artery"]
 
 [[gefaess]]
@@ -73,6 +81,7 @@ latein = "A. axillaris"
 art = "arterie"
 region = "Arm"
 eltern = "a-subclavia-r"
+uebergang = "fortsetzung"
 zanatomy = ["Axillary artery.r"]
 
 [[gefaess]]
@@ -89,6 +98,7 @@ latein = "A. brachialis"
 art = "arterie"
 region = "Arm"
 eltern = "a-axillaris-r"
+uebergang = "fortsetzung"
 zanatomy = ["Brachial artery.r"]
 
 [[gefaess]]
@@ -105,6 +115,7 @@ latein = "A. radialis"
 art = "arterie"
 region = "Arm"
 eltern = "a-brachialis-r"
+uebergang = "teilung"
 zanatomy = ["Radial artery.r"]
 
 [[gefaess]]
@@ -113,6 +124,7 @@ latein = "A. ulnaris"
 art = "arterie"
 region = "Arm"
 eltern = "a-brachialis-r"
+uebergang = "teilung"
 zanatomy = ["Ulnar artery.r"]
 
 [[gefaess]]
@@ -121,6 +133,8 @@ latein = "Arcus palmaris superficialis"
 art = "arterie"
 region = "Arm"
 eltern = "a-ulnaris-r"
+uebergang = "fortsetzung"
+verbindung = ["a-radialis-r"]
 zanatomy = ["Superficial palmar arch.r"]
 
 [[gefaess]]
@@ -129,6 +143,8 @@ latein = "Arcus palmaris profundus"
 art = "arterie"
 region = "Arm"
 eltern = "a-radialis-r"
+uebergang = "fortsetzung"
+verbindung = ["a-ulnaris-r"]
 zanatomy = ["Deep palmar arch.r"]
 
 [[gefaess]]
@@ -137,6 +153,7 @@ latein = "A. iliaca communis"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "aorta"
+uebergang = "teilung"
 zanatomy = ["Common iliac artery.r"]
 
 [[gefaess]]
@@ -145,6 +162,7 @@ latein = "A. iliaca interna"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-iliaca-communis-r"
+uebergang = "teilung"
 zanatomy = ["Internal iliac artery.r", "Anterior division of internal iliac artery.r", "Posterior division of internal iliac artery.r"]
 
 [[gefaess]]
@@ -153,6 +171,7 @@ latein = "A. iliaca externa"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-iliaca-communis-r"
+uebergang = "teilung"
 zanatomy = ["External iliac artery.r"]
 
 [[gefaess]]
@@ -185,6 +204,7 @@ latein = "A. femoralis"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-iliaca-externa-r"
+uebergang = "fortsetzung"
 zanatomy = ["Femoral artery.r"]
 
 [[gefaess]]
@@ -218,6 +238,7 @@ latein = "A. poplitea"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-femoralis-r"
+uebergang = "fortsetzung"
 zanatomy = ["Popliteal artery.r"]
 
 [[gefaess]]
@@ -226,6 +247,7 @@ latein = "A. tibialis anterior"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-poplitea-r"
+uebergang = "teilung"
 zanatomy = ["Anterior tibial artery.r"]
 
 [[gefaess]]
@@ -234,6 +256,7 @@ latein = "A. dorsalis pedis"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-tibialis-anterior-r"
+uebergang = "fortsetzung"
 zanatomy = ["Dorsalis pedis artery.r"]
 
 [[gefaess]]
@@ -242,6 +265,7 @@ latein = "A. tibialis posterior"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-poplitea-r"
+uebergang = "teilung"
 zanatomy = ["Posterior tibial artery.r"]
 
 [[gefaess]]
@@ -250,6 +274,7 @@ latein = "A. plantaris medialis"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-tibialis-posterior-r"
+uebergang = "teilung"
 zanatomy = ["Medial plantar artery.r"]
 
 [[gefaess]]
@@ -258,6 +283,8 @@ latein = "A. plantaris lateralis"
 art = "arterie"
 region = "Becken und Bein"
 eltern = "a-tibialis-posterior-r"
+uebergang = "teilung"
+verbindung = ["a-dorsalis-pedis-r"]
 zanatomy = ["Lateral plantar artery.r", "Plantar arch.r"]
 
 [[gefaess]]
@@ -313,6 +340,7 @@ latein = "V. axillaris"
 art = "vene"
 region = "Arm"
 eltern = "v-subclavia-r"
+uebergang = "fortsetzung"
 zanatomy = ["Axillary vein.r"]
 
 [[gefaess]]
@@ -337,6 +365,7 @@ latein = "V. mediana cubiti"
 art = "vene"
 region = "Arm"
 eltern = "v-basilica-r"
+verbindung = ["v-cephalica-r", "v-basilica-r"]
 zanatomy = ["Median cubital vein.r"]
 ohne_teile = [1]
 
@@ -362,6 +391,7 @@ latein = "V. femoralis"
 art = "vene"
 region = "Becken und Bein"
 eltern = "v-iliaca-externa-r"
+uebergang = "fortsetzung"
 zanatomy = ["Femoral vein.r"]
 
 [[gefaess]]
@@ -370,6 +400,7 @@ latein = "V. poplitea"
 art = "vene"
 region = "Becken und Bein"
 eltern = "v-femoralis-r"
+uebergang = "fortsetzung"
 zanatomy = ["Popliteal vein.r"]
 
 [[gefaess]]

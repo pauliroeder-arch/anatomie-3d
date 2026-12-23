@@ -15,6 +15,7 @@ from typing import Any
 
 ABSCHNITT = "## 9. Gefäße"
 ARTEN = ("arterie", "vene")
+UEBERGAENGE = ("", "fortsetzung", "teilung")
 RECHTS, LINKS = "rechts", "links"
 KERN_MAX = 3  # wie in app/js/karte.js: mehr Zeilen stehen hinter „mehr“
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -33,6 +34,8 @@ class Gefaess:
     eltern_links: str = ""  # nur, wenn links ein anderes Gefäß das Elterngefäß ist (Aortenbogen)
     zanatomy: list[str] = field(default_factory=list)
     zanatomy_links: list[str] = field(default_factory=list)  # nur, wenn links anders heißt als `.r` → `.l`
+    uebergang: str = ""  # „fortsetzung“ oder „teilung“ (Endast); leer: Seitenast oder Zufluss
+    verbindung: list[str] = field(default_factory=list)  # hängt außerdem mit diesen Gefäßen zusammen
     ohne_teile: list[int] = field(default_factory=list)  # Kurventeile, die nicht zu diesem Gefäß gehören
     durch_knochen: bool = False  # zieht wirklich durch Löcher im Knochen: Verlauf aus der Quelle nicht anfassen
     zeile: str = ""  # Name in Abschnitt 9, wenn er vom lateinischen Namen abweicht
@@ -45,6 +48,10 @@ def _links(name: str) -> str:
     if name.startswith("Right "):
         return "Left " + name[6:]
     raise ValueError(f"gefaesse.toml: „{name}“ hat kein linkes Gegenstück, bitte zanatomy_links angeben")
+
+
+def _id_links(kennung: str) -> str:
+    return kennung[:-2] + "-l" if kennung.endswith("-r") else kennung
 
 
 def lade_gefaesse(pfad: str | Path) -> list[Gefaess]:
@@ -63,7 +70,8 @@ def lade_gefaesse(pfad: str | Path) -> list[Gefaess]:
         alle.append(replace(g, seite=RECHTS, eltern_links="", zanatomy_links=[]))
         alle.append(replace(
             g, id=g.id[:-2] + "-l", seite=LINKS, zanatomy_links=[], eltern_links="",
-            eltern=g.eltern_links or (g.eltern[:-2] + "-l" if g.eltern.endswith("-r") else g.eltern),
+            eltern=g.eltern_links or _id_links(g.eltern), verbindung=[_id_links(v) for v in g.verbindung],
+            uebergang="" if g.eltern_links else g.uebergang,  # links sind es Seitenäste des Aortenbogens
             zanatomy=g.zanatomy_links or [_links(n) for n in g.zanatomy],
         ))
     return alle
@@ -113,6 +121,11 @@ def pruefe_gefaesse(gefaesse: list[Gefaess], texte: dict[str, dict[str, Any]]) -
             fehler.append(f"{g.id}: Elterngefäß „{g.eltern}“ gibt es nicht")
         elif g.eltern and art[g.eltern] != g.art:
             fehler.append(f"{g.id}: Elterngefäß „{g.eltern}“ hat eine andere Art")
+        if g.uebergang not in UEBERGAENGE:
+            fehler.append(f"{g.id}: Übergang „{g.uebergang}“ unbekannt")
+        for v in g.verbindung:
+            if art.get(v) != g.art:
+                fehler.append(f"{g.id}: Verbindung „{v}“ gibt es nicht oder sie hat eine andere Art")
         for name in g.zanatomy:
             if name in benutzt:
                 fehler.append(f"{g.id}: „{name}“ gehört schon zu {benutzt[name]}")
@@ -125,21 +138,29 @@ def pruefe_gefaesse(gefaesse: list[Gefaess], texte: dict[str, dict[str, Any]]) -
     return fehler
 
 
+def _listen(g: Gefaess, gefaesse: list[Gefaess]) -> list[dict[str, Any]]:
+    """Verweise der Karte. Eine Arterie, die nur den Namen wechselt oder sich in ihre Endäste teilt, „gibt“ nichts „ab“."""
+    kinder = [k for k in gefaesse if k.eltern == g.id and g.id not in k.verbindung]
+    verbunden = [k.id for k in gefaesse if k.id in g.verbindung or g.id in k.verbindung]
+    eltern = [g.eltern] if g.eltern and g.eltern not in g.verbindung else []
+    if g.art == "arterie":
+        reihe = [("Kommt aus", eltern)]
+        reihe += [(titel, [k.id for k in kinder if k.uebergang == u])
+                  for titel, u in (("Gibt ab", ""), ("Geht über in", "fortsetzung"), ("Teilt sich in", "teilung"))]
+    else:
+        reihe = [("Geht über in" if g.uebergang == "fortsetzung" else "Mündet in", eltern), ("Nimmt auf", [k.id for k in kinder])]
+    return [{"titel": titel, "ids": ids, "offen": True} for titel, ids in [*reihe, ("Verbindung mit", verbunden)] if ids]
+
+
 def gefaess_strukturen(gefaesse: list[Gefaess], texte: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     """Einträge für app/data/gefaesse.json, im Format der übrigen Strukturen. Eigene Datei: Quiz, Suche und
     Statistik lesen strukturen.json und kennen die Gefäße deshalb nicht."""
     aus = []
     for g in gefaesse:
         t = texte[g.zeile or g.latein]
-        kinder = [k.id for k in gefaesse if k.eltern == g.id]
-        listen = []
-        if g.eltern:
-            listen.append({"titel": "Kommt aus" if g.art == "arterie" else "Mündet in", "ids": [g.eltern], "offen": True})
-        if kinder:
-            listen.append({"titel": "Gibt ab" if g.art == "arterie" else "Nimmt auf", "ids": kinder, "offen": True})
         aus.append({
             "id": g.id, "typ": g.art, "ebene": "gefaesse", "art": g.art, "latein": g.latein, "deutsch": t["deutsch"],
             "region": g.region, "seite": g.seite, "kern": t["zeilen"][:KERN_MAX], "mehr": t["zeilen"][KERN_MAX:],
-            "listen": listen, "quellen": t["quellen"], "abfragbar": False,
+            "listen": _listen(g, gefaesse), "quellen": t["quellen"], "abfragbar": False,
         })
     return aus

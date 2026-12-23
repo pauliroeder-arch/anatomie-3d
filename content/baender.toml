@@ -492,9 +492,9 @@ zanatomy = ["Plantar aponeurosis.r"]
 deutsch = "Plantaraponeurose"
 deutsch_quelle = "zusammenfassung"
 karte = [
-  { titel = "Verlauf", text = "zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen" },
-  { titel = "Funktion", text = "Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand" },
-  { titel = "Funktion", text = "Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe" },
+  { titel = "Verlauf", text = "zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)" },
+  { titel = "Funktion", text = "Sie hat den längsten Hebelarm und stützt das Längsgewölbe" },
+  { titel = "Funktion", text = "Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)" },
   { titel = "Im Skript", text = "Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)" },
 ]
 
@@ -1678,6 +1678,7 @@ karte = [
   { titel = "Inhalt", text = "Darunter ziehen M. tibialis posterior, M. flexor digitorum longus, Arteria und Vena tibialis posterior, N. tibialis und M. flexor hallucis longus" },
   { titel = "Klinik", text = "Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom" },
 ]
+bezug = ["Retinaculum mm. flexorum"]
 suchbegriffe = ["Tarsaltunnel", "Lig. laciniatum", "Halteband"]
 
 # ================================================================ Schulter, Ellenbogen und Wirbelsäule, weitere Bänder
@@ -1746,6 +1747,8 @@ id = "ligg-intertransversaria-r"
 latein = "Ligg. intertransversaria"
 gruppe = "Wirbelsäule"
 zanatomy = ["Intertransverse ligaments.r"]
+deutsch = "Zwischenquerfortsatzbänder"
+deutsch_quelle = "zusammenfassung"
 skript = false
 karte = [
   { titel = "Verlauf", text = "zwischen den Querfortsätzen benachbarter Wirbel" },

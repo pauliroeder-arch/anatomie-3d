@@ -197,7 +197,6 @@ loesung = ["tibialis-anterior-r", "extensor-digitorum-longus-r", "extensor-hallu
 modus = "alle"
 erklaerung = "Beim Fallfuß fallen Tibialis anterior, Extensor digitorum longus und Extensor hallucis longus aus (alle vom N. fibularis profundus). Geprüft werden Fußheberkraft gegen Widerstand sowie Zehenspitzen- und Fersengang."
 quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "https://flexikon.doccheck.com/de/Steppergang", "https://flexikon.doccheck.com/de/Peroneusparese"]
-hinweis = "Die Quelle nennt Fersengang als Prüfung beim Fallfuß; dass Fersengang-Unfähigkeit genau die Fußheber betrifft, ist eine Schlussfolgerung aus dieser Zeile."
 
 [[fall]]
 id = "ue-03-spitzklumpfuss"

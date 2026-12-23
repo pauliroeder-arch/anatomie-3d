@@ -9,7 +9,9 @@ import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
+import { erstelleSicherung } from "./sicherungsblatt.js";
 import { erstelleHeute } from "./heuteblatt.js";
+import { erstelleUeberblick } from "./ueberblick.js";
 import { erstellePruefungsblatt } from "./pruefungsblatt.js";
 import { erstelleFaelleblatt } from "./faelleblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
@@ -51,6 +53,7 @@ atlas.kamPerLink = linkEingang.wartet(); // dann drängt sich beim ersten Besuch
 const linkSeite = eigeneSeite(window, { einzeldatei: Object.keys(modellUrls(document) ?? {}).length > 0 });
 const aussprache = erstelleAussprache({ fenster: window });
 verbindeInfo({ meldungen, willkommen, version: VERSION });
+erstelleSicherung({ fortschritt, claude: window.claude }); // Lernstand als Datei sichern und laden
 erstelleTastatur({ atlas });
 let gewaehlt = null;
 let isolierung = AUS;
@@ -92,8 +95,9 @@ atlas.tippZiel = () => tippZiel;
 /** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen).
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
  *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. `ohneGebiet: true` hebt bei einem
- *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [] } = {}) => {
+ *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). `umfeld` (m): so viel Umkreis bleibt beim
+ *  Flug mindestens im Bild. */
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [], umfeld = 0 } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   if (!ausKarte) verlauf.leere();
@@ -113,7 +117,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const kartePasst = karte && (!struktur || quiz || !atlas.quiz?.an());
   if (kartePasst) zeigeKarte(struktur, zusatz);
   const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
-  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm, mit });
+  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm, mit, umfeld });
   atlas.viewer?.zeigeMarker(marker(struktur));
   // Antippen: kein Zoom. Verschwände die Struktur unter der aufgehenden Karte, rückt die Kamera sie ins Freie.
   if (!fliegen && struktur && kartePasst) {
@@ -129,7 +133,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const geladen = struktur?.typ === "nerv" ? atlas.viewer?.ebenen.has(ebene) : atlas.viewer?.objekte.has(struktur?.id);
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
-      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm, mit });
+      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm, mit, umfeld });
     });
   }
   // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.
@@ -455,6 +459,7 @@ atlas.setzeDoppeltippZiel = (rueckruf) => {
   quizDoppeltipp = rueckruf;
 };
 function nimmWeg(id) {
+  if (atlas.physiologie?.offen()) return false; // die Lektion bestimmt, was zu sehen ist
   if (tasten.aktiv()) return false; // in der Tast-Übung wird nichts weggenommen
   if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
   if (!atlas.viewer?.nimmWeg(id)) return false;
@@ -620,6 +625,14 @@ atlas.fokusRahmen = () => {
   if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
 };
 
+// Quiz „Tippe auf …“: ganze Figur im Bild und Knöpfe zum Heranfahren; im Fokus (Pool eines Knochens oder Gelenks) ist der
+// Ausschnitt schon nah: dort bleibt der ganze Bereich im Bild, ohne Knöpfe. null: Aufgabe vorbei.
+const ueberblick = erstelleUeberblick({ atlas });
+atlas.quizUeberblick = (an) => {
+  ueberblick.aus();
+  if (an) fokusKugel ? atlas.fokusRahmen() : ueberblick.zeige();
+};
+
 /** Auflösung im Quiz: Knochen neu im freien Teil über dem Blatt einpassen, alles andere nur hineinschieben, wenn es verdeckt ist. */
 atlas.quizRahme = (struktur) => {
   const v = atlas.viewer;
@@ -734,6 +747,16 @@ async function ladeInhalte() {
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
     atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
     await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar
+    // Physiologie-Lektion (Entwurf): nur mit `?physio` in der Adresse, sonst wird nichts davon geladen
+    if (new URLSearchParams(location.search).has("physio")) {
+      await import("./physiologie.js")
+        .then(async ({ erstellePhysiologie }) => {
+          const physiologie = erstellePhysiologie({ atlas });
+          await physiologie.lade();
+          atlas.physiologie = physiologie;
+        })
+        .catch((fehler) => console.error("Physiologie nicht geladen:", fehler));
+    }
     atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
     ui.verbindeQuiz({
       schalter: (an) => {

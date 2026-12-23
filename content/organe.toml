@@ -231,7 +231,7 @@ deutsch = "Zwölffingerdarm"
 system = "Oberbauch"
 zanatomy = ["Duodenum"]
 karte = [
-  { titel = "Lage", text = "erster Dünndarmabschnitt, etwa 30 cm lang, C-förmig um den Pankreaskopf (DC/WP), in vier Teilen (Pars superior, descendens, horizontalis, ascendens) (DC)." },
+  { titel = "Lage", text = "erster Dünndarmabschnitt, etwa 30 cm lang (DC/WP; an anderer Stelle nennt DC rund 24 cm), C-förmig um den Pankreaskopf (DC/WP), in vier Teilen (Pars superior, descendens, horizontalis, ascendens) (DC)." },
   { titel = "Skeletotopie", text = "in Höhe der Konkavität des C liegt der 2. Lendenwirbelkörper (WP); sonst keine Angabe." },
   { titel = "Nachbarn", text = "umschließt den Pankreaskopf; Pars superior über das Lig. hepatoduodenale mit der Leber verbunden (WP); Pars descendens: Einmündung von Ductus choledochus und Ductus pancreaticus an der Papilla duodeni major (DC); Pars horizontalis läuft vor V. cava inferior und Aorta nach links und unterkreuzt A. und V. mesenterica superior (DC)." },
   { titel = "Peritoneum", text = "größtenteils sekundär retroperitoneal; die Pars superior (ca. 5 cm) liegt intraperitoneal (DC/WP); ab der Flexura duodenojejunalis wieder intraperitoneal (DC)." },

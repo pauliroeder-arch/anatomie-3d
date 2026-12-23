@@ -170,3 +170,7 @@ test("Unterarm: der Winkelmesser sitzt am Radiuskopf", () => {
   assert.equal(drehpunktVon(alle.find((b) => b.id === "unterarm-pronation")).wahrzeichen, "caput-radii");
   assert.ok(nachId.get("caput-radii").anker?.[0]);
 });
+
+test("Daten: kein Verweis auf das Schulskript (Quellen, Hinweise, Namen)", () => {
+  for (const b of alle) assert.ok(!/skript/i.test(JSON.stringify(b)), b.id);
+});
