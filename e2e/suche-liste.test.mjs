@@ -177,6 +177,22 @@ test("Tastatur und Bildschirmleser: Pfeile wechseln Zeile und Seite, die Listbox
   assert.equal(await seite.getByRole("option", { name: "links", exact: true }).first().getAttribute("id"), "vorschlag-0-links");
   assert.equal(await seite.getByRole("option", { name: "rechts", exact: true }).first().getAttribute("id"), "vorschlag-0-rechts");
   assert.equal(await seite.locator("#vorschlaege :is(button, a, input, [tabindex])").count(), 0);
+  // Rollen im Baum, den Vorlesehilfen bekommen: listbox → option oder group → option, in einer Option nichts Bedienbares.
+  const rollen = await seite.locator("#vorschlaege").evaluate((liste) => ({
+    liste: liste.getAttribute("role"),
+    kinder: [...new Set([...liste.children].map((e) => e.getAttribute("role")))].sort(),
+    inGruppen: [...new Set([...liste.querySelectorAll("[role=group] > *")].map((e) => e.getAttribute("role")))],
+    inOptionen: liste.querySelectorAll("[role=option] :is([role], button, a, input, [tabindex])").length,
+  }));
+  assert.deepEqual(rollen, { liste: "listbox", kinder: ["group"], inGruppen: ["option"], inOptionen: 0 });
+  const cdp = await kontext.newCDPSession(seite);
+  const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+  const nachId = new Map(nodes.map((k) => [k.nodeId, k]));
+  const kinder = (k) => (k.childIds ?? []).map((id) => nachId.get(id)).filter(Boolean).flatMap((x) => (x.ignored ? kinder(x) : [x]));
+  const box = nodes.find((k) => k.role?.value === "listbox" && k.name?.value === "Vorschläge");
+  const gruppe = kinder(box)[0];
+  assert.deepEqual([gruppe.role.value, gruppe.name.value], ["group", "Femur"]);
+  assert.deepEqual(kinder(gruppe).map((k) => [k.role.value, k.name.value.replace(/\s+/g, " ").trim()]), [["option", "Femur Oberschenkelknochen rechts"], ["option", "rechts"], ["option", "links"]]);
   // Mitte ohne Knöpfe; Alltagsbegriff steht dabei.
   await feld.fill("Adamsapfel");
   await seite.waitForFunction(() => document.querySelector("#vorschlaege strong")?.textContent === "Larynx");
