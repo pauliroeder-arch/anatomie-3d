@@ -146,3 +146,35 @@ test("Kontext kommt nicht zurück: Fehlerzustand mit „Neu laden“", async (t)
   await seite.locator("#fehler").waitFor({ state: "visible", timeout: 3000 });
   assert.equal(await seite.locator("#neu-laden").isVisible(), true);
 });
+
+/** Zeichnet die Szene einmal und gibt die gezeichneten Netze (Name der Struktur, `kopie`: durchscheinende Nervenkopie) zurück. */
+const gezeichnet = (seite) =>
+  seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const aus = [];
+    for (const netz of v.objekte.values()) {
+      netz.onBeforeRender = () => aus.push({ id: netz.userData.id, kopie: false });
+      if (netz.userData.durchschein) netz.userData.durchschein.onBeforeRender = () => aus.push({ id: netz.userData.id, kopie: true });
+    }
+    v.zeichne();
+    for (const netz of v.objekte.values()) {
+      netz.onBeforeRender = () => {};
+      if (netz.userData.durchschein) netz.userData.durchschein.onBeforeRender = () => {};
+    }
+    return aus;
+  });
+
+test("Durchscheinende Nervenkopien: gezeichnet wird nur, was im Bild liegt", async (t) => {
+  const { seite } = await oeffne(t, { breite: 390, hoehe: 844, kontext: { reducedMotion: "reduce" } });
+  await seite.evaluate(async () => {
+    const a = window.__atlas;
+    for (const ebene of ["muskeln", "nerven"]) await a.zeigeEbene(ebene, true);
+    a.viewer.fliegeZu(a.viewer.rahmenVonObjekten(["patella-r"]));
+  });
+  await pause(seite, 500);
+  const netze = await gezeichnet(seite);
+  const nerven = new Set(netze.filter((n) => !n.kopie).map((n) => n.id));
+  const kopien = netze.filter((n) => n.kopie).map((n) => n.id);
+  assert.ok(kopien.includes("n-tibialis-r"), "am Knie scheint der N. tibialis durch");
+  assert.deepEqual(kopien.filter((id) => !nerven.has(id)), [], "Kopie ohne ihren Nerv gezeichnet: er liegt außerhalb des Bildes");
+});

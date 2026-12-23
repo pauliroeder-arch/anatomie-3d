@@ -1573,7 +1573,6 @@ class Viewer {
     const kopie = new THREE.Mesh(netz.geometry, material);
     kopie.renderOrder = 2;
     kopie.visible = false;
-    kopie.frustumCulled = false;
     netz.add(kopie);
     return kopie;
   }
