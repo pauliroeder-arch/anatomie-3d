@@ -91,10 +91,12 @@ TIBIALIS = [
 # ischiadicum weiter nach unten ab und wird dabei vom Nervus ischiadicus und vom Nervus cutaneus femoris posterior
 # begleitet“ (DocCheck, Arteria glutea inferior). Gemessen: von 888 bis 860 läuft sie im Nerv (bis 4,7 mm). Eine Seite
 # nennt die Quelle nicht; die Lage von Z-Anatomy bleibt deshalb: oben medial, unten vor dem Nerv. Neu weicht der Nerv nur
-# so weit nach lateral und hinten aus, dass sie sich nicht mehr berühren. Oberhalb von 900 laufen die Wurzeln wie bisher.
+# so weit nach lateral und hinten aus, dass sie sich nicht mehr berühren, und kehrt bis 828 ohne Bogen zurück. Oberhalb
+# von 900 laufen die Wurzeln wie bisher.
 ISCHIADICUS = [
-    (900, 0, 0), (895, 0.5, 0), (890, 1.9, -0.5), (885, 3.7, -1.9), (880, 4.8, -3.1), (875, 4.5, -2.7),
-    (870, 3.4, -2.9), (865, 1.7, -2.6), (860, 0.5, -1.8), (855, 0, -0.8), (850, 0, -0.6), (845, 0, -0.4), (838, 0, 0),
+    (900, 0, 0), (895, 0.8, 0), (890, 2.3, -0.5), (885, 3.9, -1.7), (880, 4.8, -2.9), (875, 4.8, -2.9),
+    (870, 4.6, -2.7), (865, 4.3, -2.4), (860, 3.8, -1.9), (855, 3.2, -1.4), (850, 2.5, -0.9), (840, 1.1, -0.3),
+    (828, 0, 0),
 ]
 
 # Objekt in Z-Anatomy (ohne Seite) → Nummer des Kurventeils: Tabelle
