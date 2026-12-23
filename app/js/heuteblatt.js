@@ -214,6 +214,10 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     const bewegungen = atlas.bewegung?.liste?.() ?? [];
     if (bewegungen.length) kachel("Bewegungen", "Welche Muskeln?", "bewegung", "bewegung-zeile", () => (schliesse({ fokus: false }), atlas.bewegung.uebeAlles()), "bewegung");
     const teile = [oben, ...(arten.childElementCount ? [arten] : []), sr, faellig];
+    // Physiologie-Lektionen (Entwurf, nur mit `?physio`)
+    for (const l of atlas.physiologie?.liste() ?? []) {
+      teile.push(abschnitt("Physiologie", zeile({ titel: bau("strong", "", `Physiologie: ${l.titel}`), sub: l.kurz, klasse: "physio-zeile", name: `physio-${l.id}`, aktion: () => atlas.physiologie.oeffne(l.id) })));
+    }
     const weiter = weiterZeile(d.heute.zuletzt);
     if (weiter) teile.push(abschnitt("Weiter, wo du warst", weiter));
     // Schwächen nur aus echten Antworten

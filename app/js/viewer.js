@@ -423,9 +423,9 @@ class Viewer {
     return this.#seitenRand();
   }
 
-  /** Das Ebenen-Blatt oder das Fall-Blatt, wenn eines offen ist. */
+  /** Das Ebenen-Blatt, das Fall-Blatt oder die Physiologie-Lektion, wenn eines offen ist. */
   #blatt() {
-    for (const id of ["ebenen-blatt", "faelle"]) {
+    for (const id of ["ebenen-blatt", "faelle", "physiologie"]) {
       const blatt = document.getElementById(id);
       if (!blatt || blatt.hidden || !blatt.offsetHeight || blatt.classList.contains("weg")) continue;
       // iPad quer: Das Fall-Blatt liegt in der Spalte neben der Bühne und deckt nichts ab.
