@@ -172,6 +172,26 @@ export function zielText({ antworten, ziel, erreicht }) {
   return rest === 1 ? "Noch 1 Antwort bis zum Ziel" : `Noch ${rest} Antworten bis zum Ziel`;
 }
 
+// ---------- Nächster Schritt ----------
+
+export const RUNDE = 10; // Fragen je Runde (wie der Stapel der Abfrage)
+
+/** Was „Heute“ als Nächstes anbietet. `faellig` = Zahl der fälligen, `neu` = Zahl der neuen Strukturen, aus denen die
+ *  Runde käme. `art` ist „faellig“, „neu“ oder „fertig“ (Blatt schließen); `noch` ist das leise Angebot nach dem
+ *  erreichten Tagesziel. Zahlen sind die der Fragen, die dann wirklich kommen. */
+export function naechsterSchritt({ faellig, neu, hatDaten, erreicht }) {
+  const art = faellig > 0 ? "faellig" : neu > 0 ? "neu" : null;
+  const fertig = { art: "fertig", text: "Fertig für heute", hinweis: "", noch: null };
+  if (erreicht) {
+    const n = Math.min(RUNDE, art === "faellig" ? faellig : neu);
+    return art ? { ...fertig, noch: { art, text: n === 1 ? "Noch 1 Frage" : `Noch ${n} Fragen` } } : fertig;
+  }
+  if (!art) return { ...fertig, hinweis: "Alles gelernt, heute ist nichts fällig." };
+  const text = art === "neu" ? (hatDaten ? "Neue Fragen üben" : "Abfrage starten")
+    : faellig > RUNDE ? `Wiederholen · ${RUNDE} von ${faellig}` : `Wiederholen · ${faellig} fällig`;
+  return { art, text, hinweis: `Je ${RUNDE} Fragen, zuerst die Fälligen.`, noch: null };
+}
+
 // ---------- Kapitel ----------
 
 const EBENEN_ORDNUNG = ["knochen", "baender", "nerven", "muskeln"];
