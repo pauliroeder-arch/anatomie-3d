@@ -216,10 +216,23 @@ test("hängendes Netz: nach kurzer Frist kommt die gespeicherte Seite", { timeou
 
 test("Speicher voll schon beim Einrichten: App läuft online weiter, kein Service Worker, keine Zeile, keine Fehler", { timeout: 120_000 }, async (t) => {
   lage.dienstVorsatz = 'Cache.prototype.put = async () => { throw new DOMException("voll", "QuotaExceededError"); };\n';
-  const { seite, konsolenfehler } = await oeffne(t);
-  await seite.evaluate(() => (window.__angemeldet = false));
-  await warteAuf(seite, async () => (window.__angemeldet ||= Boolean((await navigator.serviceWorker.getRegistration())?.installing)), "Einrichten begonnen");
-  await warteAuf(seite, abgemeldet, "Einrichten gescheitert");
+  // Das Einrichten scheitert in Millisekunden: Zustände mitschreiben statt im Abstand nachsehen.
+  const { seite, konsolenfehler } = await oeffne(t, (s) =>
+    s.addInitScript(() => {
+      window.__zustaende = [];
+      const melde = ServiceWorkerContainer.prototype.register;
+      ServiceWorkerContainer.prototype.register = async function (...werte) {
+        const anmeldung = await melde.apply(this, werte);
+        const dienst = anmeldung.installing ?? anmeldung.waiting ?? anmeldung.active;
+        window.__zustaende.push(dienst?.state ?? "redundant");
+        dienst?.addEventListener("statechange", () => window.__zustaende.push(dienst.state));
+        return anmeldung;
+      };
+    }),
+  );
+  await warteAuf(seite, () => window.__zustaende.includes("redundant"), "Einrichten gescheitert");
+  assert.deepEqual(await seite.evaluate(() => window.__zustaende.filter((z) => z !== "installing")), ["redundant"], "nie eingerichtet");
+  await warteAuf(seite, abgemeldet, "wieder abgemeldet");
   await seite.reload();
   await bereit(seite);
   assert.deepEqual(await schalteAlle(seite), [true, true, true, true]);
