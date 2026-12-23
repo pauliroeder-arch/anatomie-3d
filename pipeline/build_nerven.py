@@ -9,7 +9,7 @@ bekommen hier keinen Knoten. Der Bericht listet Abschnitte, deren Mittellinie me
 liegt (`build/knochen.glb`); sie werden auf den Prüfbildern entschieden.
 Dazu kommen die Knoten des Nervensystems aus `content/organe.toml` (`ebene = "nerven"`, `pipeline/zns.py`).
 Danach `npm run modell-nerven`: gltfpack quantisiert und packt (meshopt) nach app/models/nerven.glb.
-Belegte Korrekturen am Verlauf (N. femoralis und N. saphenus am Oberschenkel) stehen in `nervenlage.py`.
+Belegte Korrekturen am Verlauf (Nn. femoralis, saphenus, ulnaris, medianus, tibialis, ischiadicus) stehen in `nervenlage.py`.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
 

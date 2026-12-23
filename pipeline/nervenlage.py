@@ -2,7 +2,8 @@
 
 Wie `gefaesslage.py`: jede Korrektur steht hier mit Messung und Beleg. Koordinaten in Millimetern für die rechte Seite
 (x negativ = rechts, y = Höhe, z = vorn); links gilt dasselbe gespiegelt, die Quelle ist hier auf 0,1 mm spiegelgleich.
-Alle vier Kurven treffen sich bei Höhe 862 und haben dort dieselbe Verschiebung; so bleiben die Äste ohne Lücke am Stamm.
+Wo Kurven zusammentreffen, haben sie dieselbe Verschiebung (N. femoralis und seine Äste bei Höhe 862, die beiden
+Kurventeile des N. ischiadicus überall); so bleiben die Äste ohne Lücke am Stamm.
 """
 
 from __future__ import annotations
@@ -50,12 +51,62 @@ MEDIALAST = [
     (862, 2, -1), (856, 1.5, 3.5), (850, 0.5, 7), (845, 0, 8), (840, 0, 6.5), (830, 0, 3.5), (820, 0, 1), (810, 0, 0),
 ]
 
-# Objekt in Z-Anatomy (ohne Seite) → (Nummer des Kurventeils, Tabelle)
+# N. ulnaris am Oberarm. Quelle: „An seinem Ursprung liegt er medial der Arteria axillaris und begleitet die aus ihr
+# hervorgehende Arteria brachialis im Sulcus bicipitalis medialis bis etwa zur Mitte des Oberarms. Dort durchstößt er das
+# Septum intermusculare brachii mediale, überquert den mittleren Kopf des Musculus triceps brachii und läuft zum Sulcus
+# nervi ulnaris“ (DocCheck, Nervus ulnaris); „Auf halber Oberarmlänge“ (Wikipedia, Oberarm). Gemessen in Z-Anatomy: Bei
+# 1360 kreuzt er vor der Arterie nach lateral, liegt von 1355 bis 1225 lateral (bis 16 mm bei 1310) und steckt dabei in
+# M. coracobrachialis und M. biceps brachii. Neu: 2 bis 6 mm medial der Arterie, hinter der Vene und vor dem
+# M. latissimus dorsi; ab der Mitte des Humerus (1246) weicht er nach hinten auf den M. triceps brachii aus und liegt ab
+# 1190 wie in der Quelle. Der Sulcus n. ulnaris (um 1095) bleibt unberührt.
+ULNARIS = [
+    (1385, 0, 0), (1370, -0.5, 0), (1360, -6, -3.5), (1350, -10, -6), (1340, -13.5, -6), (1330, -17.5, -5.5),
+    (1320, -20, -5.5), (1310, -21, -5.5), (1300, -20.5, -5), (1290, -18.5, -3), (1280, -16.5, -0.5), (1270, -15, 2.5),
+    (1265, -14, 3.2), (1260, -12.9, 2.2), (1255, -13, 0), (1248, -12.5, -2.5), (1240, -10.5, -3.5), (1230, -7, -3.5),
+    (1220, -4.5, -3), (1210, -1.5, -1.5), (1200, 0, -0.5), (1190, 0, 0),
+]
+
+# N. medianus am Oberarm. Quelle: „laufen lateral der Arteria brachialis nach distal. Etwa auf der Höhe der
+# Insertionsstelle des Musculus coracobrachialis über- oder unterkreuzt er die Arteria brachalis im Sulcus bicipitalis
+# medialis und liegt dann medial des Gefäßes“ (DocCheck, Nervus medianus); „zieht er an der Armarterie … nach hinten;
+# dabei windet er sich um die Arterie herum“ (Wikipedia, Oberarm). Gemessen: Die Reihenfolge stimmt, beim Kreuzen (1205
+# bis 1185) geht er aber mitten durch die Arterie, bis 2,6 mm. Vor der Arterie liegt der M. biceps brachii an, dahinter
+# ist Platz: Neu unterkreuzt er sie zwischen A. brachialis und V. basilica.
+MEDIANUS = [
+    (1230, 0, 0), (1220, 0, -1), (1210, -1, -3), (1200, -2, -3.9), (1195, -2.6, -3), (1190, -2.6, -2.2),
+    (1180, -0.9, -0.4), (1170, 0, 0),
+]
+
+# N. tibialis in der Kniekehle. Quelle: „angeordnet von der Oberfläche in die Tiefe“ Nervus tibialis, Nervus fibularis
+# communis, Vena poplitea, Arteria poplitea (DocCheck, Fossa poplitea); er zieht zwischen die beiden Köpfe des
+# M. gastrocnemius (Wikipedia, Kniekehle). Gemessen: von 450 bis 430 lateral der Vene am M. plantaris, bei 430 schon
+# etwas vor ihr, bei 420 mitten in ihr (3,6 mm). Neu: hinter der Vene in der Rinne zwischen M. plantaris und den Köpfen
+# des M. gastrocnemius.
+TIBIALIS = [
+    (490, 0, 0), (480, 0, 0), (470, 0, 0), (460, 0, -1), (450, -1, -3), (440, -1.3, -5.8), (435, -2, -7),
+    (430, -2.4, -7.8), (425, -3.2, -7.2), (420, -3.6, -6.2), (410, -2.5, -2.5), (400, -0.5, -1), (390, 0, 0),
+]
+
+# N. ischiadicus im Gesäß. Quelle: Die A. glutea inferior „steigt zwischen dem Trochanter major des Femur und dem Tuber
+# ischiadicum weiter nach unten ab und wird dabei vom Nervus ischiadicus und vom Nervus cutaneus femoris posterior
+# begleitet“ (DocCheck, Arteria glutea inferior). Gemessen: von 888 bis 860 läuft sie im Nerv (bis 4,7 mm). Eine Seite
+# nennt die Quelle nicht; die Lage von Z-Anatomy bleibt deshalb: oben medial, unten vor dem Nerv. Neu weicht der Nerv nur
+# so weit nach lateral und hinten aus, dass sie sich nicht mehr berühren. Oberhalb von 900 laufen die Wurzeln wie bisher.
+ISCHIADICUS = [
+    (900, 0, 0), (895, 0.5, 0), (890, 1.9, -0.5), (885, 3.7, -1.9), (880, 4.8, -3.1), (875, 4.5, -2.7),
+    (870, 3.4, -2.9), (865, 1.7, -2.6), (860, 0.5, -1.8), (855, 0, -0.8), (850, 0, -0.6), (845, 0, -0.4), (838, 0, 0),
+]
+
+# Objekt in Z-Anatomy (ohne Seite) → Nummer des Kurventeils: Tabelle
 TEILE = {
-    "Femoral nerve": (0, STAMM),
-    "Anterior cutaneous branches of femoral nerve": (0, HAUTAST),
-    "Saphenous nerve": (0, SAPHENUS),
-    "Medial crural cutaneous branches of saphenous nerve": (0, MEDIALAST),
+    "Femoral nerve": {0: STAMM},
+    "Anterior cutaneous branches of femoral nerve": {0: HAUTAST},
+    "Saphenous nerve": {0: SAPHENUS},
+    "Medial crural cutaneous branches of saphenous nerve": {0: MEDIALAST},
+    "Ulnar nerve": {1: ULNARIS},
+    "Median nerve": {1: MEDIANUS},
+    "Tibial nerve": {0: TIBIALIS},
+    "Sciatic nerve": {0: ISCHIADICUS, 2: ISCHIADICUS},
 }
 
 
@@ -73,10 +124,16 @@ def korrigiere_nerv(name: str, linien: list[Linie]) -> list[Linie]:
     basis, _, seite = name.rpartition(".")
     if basis not in TEILE:
         return linien
-    nummer, tabelle = TEILE[basis]
-    hoehen = linien[nummer][0][:, 1] * 1000
-    if not (hoehen.max() > 861 and hoehen.min() < tabelle[-1][0]):
-        raise ValueError(f"{name}: Kurventeil {nummer} liegt anders als erwartet, bitte nervenlage.py prüfen")
     aus = list(linien)
-    aus[nummer] = verschiebe(_verdichtet(linien[nummer], tabelle[0][0] / 1000, tabelle[-1][0] / 1000), tabelle, seite)
+    teile = TEILE[basis]
+    for nummer, tabelle in teile.items():
+        punkte = linien[nummer][0] if nummer < len(linien) else np.zeros((1, 3))
+        ganz = punkte[:, 1].max() * 1000 > tabelle[0][0] - 1 and punkte[:, 1].min() * 1000 < tabelle[-1][0]
+        # Eine Kurve darf in der Tabelle enden, wenn sie dort in einen Teil mit derselben Tabelle mündet (sonst Lücke).
+        partner = [linien[n][0] for n, t in teile.items() if n != nummer and t is tabelle and n < len(linien)]
+        muendet = any(np.linalg.norm(p - punkte[-1], axis=1).min() < 0.0005 for p in partner)
+        if not (ganz or muendet):
+            raise ValueError(f"{name}: Kurventeil {nummer} liegt anders als erwartet, bitte nervenlage.py prüfen")
+        dicht = _verdichtet(linien[nummer], tabelle[0][0] / 1000, tabelle[-1][0] / 1000)
+        aus[nummer] = verschiebe(dicht, tabelle, seite)
     return aus
