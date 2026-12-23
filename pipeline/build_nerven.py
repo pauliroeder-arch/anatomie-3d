@@ -9,6 +9,7 @@ bekommen hier keinen Knoten. Der Bericht listet Abschnitte, deren Mittellinie me
 liegt (`build/knochen.glb`); sie werden auf den Prüfbildern entschieden.
 Dazu kommen die Knoten des Nervensystems aus `content/organe.toml` (`ebene = "nerven"`, `pipeline/zns.py`).
 Danach `npm run modell-nerven`: gltfpack quantisiert und packt (meshopt) nach app/models/nerven.glb.
+Belegte Korrekturen am Verlauf (N. femoralis und N. saphenus am Oberschenkel) stehen in `nervenlage.py`.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
 
@@ -36,6 +37,7 @@ from pipeline.nervenaeste import (  # noqa: E402
     infrapiriform,
     muskelaeste,
 )
+from pipeline.nervenlage import korrigiere_nerv  # noqa: E402
 from pipeline.zanatomy import APP_AUS_BLENDER  # noqa: E402
 
 RINGE = 8  # Punkte je Querschnitt
@@ -112,6 +114,11 @@ def nervengeometrie(bf: BlendFile, name: str, aufloesung: int = AUFLOESUNG) -> l
     return aus
 
 
+def nervenlinien(bf: BlendFile, name: str) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Wie `nervengeometrie`, mit den belegten Korrekturen aus `nervenlage.py`."""
+    return korrigiere_nerv(name, nervengeometrie(bf, name))
+
+
 def im_knochen(mittellinie: np.ndarray, knochen: dict[str, trimesh.Trimesh], grenze: float = IM_KNOCHEN) -> list[dict]:
     """Punkte der Mittellinie, die mehr als `grenze` in einem Knochen liegen (Strahlparität, Tiefe = Abstand zum
     nächsten Knochenpunkt), je Knochen der tiefste."""
@@ -153,7 +160,7 @@ def baue_nerven(bf: BlendFile, nerven: list, knochen: dict[str, trimesh.Trimesh]
             continue
         punkte, dreiecke, versatz, laenge, anzahl = [], [], 0, 0.0, 0
         for name in nerv.zanatomy:
-            for linie, radien in nervengeometrie(bf, name):
+            for linie, radien in nervenlinien(bf, name):
                 if len(np.unique(linie.round(7), axis=0)) < 2:  # Teil aus einem einzigen Punkt: keine Röhre
                     continue
                 p, d = roehre(linie, np.maximum(radien, MINDESTRADIUS))
@@ -188,7 +195,7 @@ def konstrukte(bf: BlendFile, nerven: list, muskeln: list, muskelnetze: dict, kn
 
     linien = {}
     for nerv in nerven:
-        stuecke = [linie for name in nerv.zanatomy for linie, _ in nervengeometrie(bf, name)]
+        stuecke = [linie for name in nerv.zanatomy for linie, _ in nervenlinien(bf, name)]
         if stuecke:
             linien[nerv.id] = np.vstack(stuecke)
     geometrie: dict[str, list[tuple[np.ndarray, np.ndarray]]] = {}
