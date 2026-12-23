@@ -178,3 +178,56 @@ test("Durchscheinende Nervenkopien: gezeichnet wird nur, was im Bild liegt", asy
   assert.ok(kopien.includes("n-tibialis-r"), "am Knie scheint der N. tibialis durch");
   assert.deepEqual(kopien.filter((id) => !nerven.has(id)), [], "Kopie ohne ihren Nerv gezeichnet: er liegt außerhalb des Bildes");
 });
+
+/** Muskeln und Bänder an, ein Muskel gewählt; dann langsam kreisen und je Bild festhalten, was gezeichnet wurde. */
+async function kreiseMitAuswahl(seite, id) {
+  await seite.evaluate(async (id) => {
+    const a = window.__atlas;
+    for (const ebene of ["muskeln", "baender"]) await a.zeigeEbene(ebene, true);
+    a.waehle(id, { fliegen: false, karte: false });
+    a.viewer.setzeAnsichtZurueck();
+  }, id);
+  await pause(seite, 900); // Röntgenblick und scharfes Bild sind durch
+  return seite.evaluate(
+    (id) =>
+      new Promise((fertig) => {
+        const v = window.__atlas.viewer;
+        const r = v.renderer;
+        const original = r.render;
+        const pixelRuhe = r.getPixelRatio();
+        const bilder = [];
+        let gewaehlt = false;
+        const netz = v.objekte.get(id);
+        netz.onBeforeRender = () => (gewaehlt = true);
+        r.render = function (...a) {
+          gewaehlt = false;
+          original.apply(r, a);
+          const bild = { bewegt: r.getPixelRatio() < pixelRuhe, gewaehlt, aufrufe: r.info.render.calls, dreiecke: r.info.render.triangles };
+          bilder.push(bild);
+          if (bilder.length === 5) v.steuerung.autoRotate = false;
+          if (bilder.length > 5 && !bild.bewegt) {
+            r.render = original;
+            netz.onBeforeRender = () => {};
+            // Zwischen den Bildern ist nichts verborgen: antippbar bleibt alles.
+            setTimeout(() => fertig({ bilder, verborgen: [...v.objekte.values()].filter((n) => !n.visible && !v.istHuelle(n.userData.id)).map((n) => n.userData.id) }), 0);
+          }
+        };
+        v.steuerung.autoRotate = true;
+        v.steuerung.autoRotateSpeed = 20;
+        v.zeichneBald();
+      }),
+    id,
+  );
+}
+
+test("In Bewegung fehlen winzige Geister, die Auswahl nie; in Ruhe ist wieder alles da", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { breite: 390, hoehe: 844, kontext: { reducedMotion: "reduce" } });
+  const { bilder, verborgen } = await kreiseMitAuswahl(seite, "rectus-femoris-r");
+  const bewegt = bilder.filter((b) => b.bewegt);
+  const ruhe = bilder.at(-1);
+  assert.ok(bewegt.length >= 5, `Bilder in Bewegung: ${bewegt.length}`);
+  assert.ok(bilder.every((b) => b.gewaehlt), "die gewählte Struktur ist in jedem Bild");
+  for (const b of bewegt) assert.ok(b.aufrufe < ruhe.aufrufe * 0.8, `Zeichenaufrufe in Bewegung ${b.aufrufe}, in Ruhe ${ruhe.aufrufe}`);
+  assert.deepEqual(verborgen, []);
+  assert.deepEqual(konsolenfehler, []);
+});

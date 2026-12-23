@@ -28,6 +28,7 @@ const SEHNE_RAUHEIT = 0.4; // Sehnen glänzen etwas mehr als der Muskelbauch
 const ROENTGEN = 0.2; // Deckkraft der Strukturen, die die gewählte verdecken (Röntgenblick)
 const GELENK_RADIUS = 0.06; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
+const GEIST_WINZIG = 8; // CSS-Pixel: Geister mit kleinerem Radius fehlen, solange sich die Kamera bewegt
 // Aussehen je Gewebe: Farbe, Rauheit, eigene Deckkraft (Schleimbeutel scheinen durch), Versatz zur Kamera (dünner
 // Gelenkknorpel auf dem Knochen zeichnet vor ihm).
 const AUSSEHEN = {
@@ -215,6 +216,7 @@ class Viewer {
   #umgebungsMaterialien = new Set();
   #ausSchleife = false;
   #letztePosition = new THREE.Vector3();
+  #grob = false; // Kamera in Bewegung (bis das Bild wieder scharf gezeichnet wird): Geister sparsamer zeichnen
   /** Testhaken: feste Bildzeit in ms statt der gemessenen (simuliert ein langsames oder schnelles Gerät). */
   bildzeitHaken = null;
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
@@ -657,10 +659,43 @@ class Viewer {
   zeichne() {
     this.#fuehreGrenzeNach();
     if (!this.#flug) this.steuerung.update();
-    this.renderer.render(this.szene, this.kamera);
+    this.#male(false);
     this.#setzeSchild();
     this.#beiBild?.();
     for (const f of this.#beiBilder) f();
+  }
+
+  /** Ein Bild. `grob` (Kamera in Bewegung): Geister, die auf dem Bildschirm winzig sind, und die durchscheinenden Kopien
+   *  blasser Nerven (5 % Deckkraft) fehlen; zu sehen ist das kaum, es spart aber Hunderte Zeichenaufrufe. Alles, was
+   *  gewählt, gefragt oder nicht blass ist, wird immer gezeichnet. `visible` gilt nur für diesen Aufruf: Tipps,
+   *  Isolierung und Wegnehmen merken nichts davon. */
+  #male(grob) {
+    const aus = grob ? this.#entbehrlich() : [];
+    for (const objekt of aus) objekt.visible = false;
+    try {
+      this.renderer.render(this.szene, this.kamera);
+    } finally {
+      for (const objekt of aus) objekt.visible = true;
+    }
+  }
+
+  /** Geister, die in Bewegung nicht gezeichnet werden (siehe #male). */
+  #entbehrlich() {
+    const aus = [];
+    if (!this.#eigen && !this.#rollen && !this.#laehmung) return aus;
+    const ort = this.kamera.position;
+    const masstab = (this.kamera.projectionMatrix.elements[5] * this.container.clientHeight) / 2; // CSS-Pixel je Meter in 1 m Abstand
+    const kugel = new THREE.Sphere();
+    for (const netz of this.objekte.values()) {
+      const { id, blass, durchschein } = netz.userData;
+      if (!blass || !netz.visible || this.#eis.has(id) || this.#warm.has(id) || this.#wegAnim.has(netz)) continue;
+      const { boundingSphere } = netz.geometry;
+      if (!boundingSphere) continue;
+      kugel.copy(boundingSphere).applyMatrix4(netz.matrixWorld);
+      if (kugel.radius * masstab < GEIST_WINZIG * kugel.center.distanceTo(ort)) aus.push(netz);
+      else if (durchschein?.visible) aus.push(durchschein);
+    }
+    return aus;
   }
 
   /** Rückruf bei Kontextverlust: `rueckruf("verloren" | "zurueck" | "fehler")`; „fehler“, wenn er nicht wiederkommt. */
@@ -702,8 +737,10 @@ class Viewer {
    *  Misst nebenbei die Bildzeit; ein Mittel über 40 ms (30 Bilder) löst die Notbremse aus. */
   #bewegt(jetzt, ausSchleife) {
     this.#setzePixel(this.#pixelBewegung());
+    this.#grob = true; // wie das Pixelverhältnis bis zur Ruhe, nicht je Bild: sonst flackert langsames Drehen
     clearTimeout(this.#ruheTimer);
     this.#ruheTimer = setTimeout(() => {
+      this.#grob = false;
       this.#setzePixel(this.#pixelRuhe());
       this.zeichneBald();
     }, RUHE_MS);
@@ -764,7 +801,7 @@ class Viewer {
       if (!weiter && this.#drehpunktOffen && !this.#flug && this.steuerung.state === -1) this.richteDrehpunktAus();
       if (weiter && (this.#flug || this.#kameraBewegt())) this.#bewegt(jetzt, ausSchleife);
       const blendet = this.#wegSchritt(jetzt);
-      this.renderer.render(this.szene, this.kamera);
+      this.#male(this.#grob);
       this.#setzeSchild();
       this.#beiBild?.();
     for (const f of this.#beiBilder) f();
@@ -1620,6 +1657,7 @@ class Viewer {
         material.needsUpdate = true;
       }
       material.depthWrite = !geist && !roe && deckkraft >= 1 && fade >= 1;
+      netz.userData.blass = geist;
       netz.userData.geist = geist || roe; // durchsichtig: Tipps gehen hindurch
       const schein = netz.userData.durchschein?.material;
       if (schein) {
