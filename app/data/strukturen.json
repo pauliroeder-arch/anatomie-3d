@@ -32295,9 +32295,9 @@
    "region": "Fuß",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen",
-    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand",
-    "**Funktion:** Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe"
+    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)",
+    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe",
+    "**Funktion:** Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)"
    ],
    "mehr": [
     "**Im Skript:** Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)",
@@ -32336,9 +32336,9 @@
    "region": "Fuß",
    "seite": "links",
    "kern": [
-    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen",
-    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand",
-    "**Funktion:** Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe"
+    "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)",
+    "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe",
+    "**Funktion:** Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)"
    ],
    "mehr": [
     "**Im Skript:** Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)",
@@ -36725,9 +36725,17 @@
    ],
    "mehr": [
     "**Klinik:** Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom",
+    "**Ursprung von:** M. abductor hallucis",
     "**Gruppe:** Sprunggelenke"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "abductor-hallucis-r"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -36755,9 +36763,17 @@
    ],
    "mehr": [
     "**Klinik:** Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom",
+    "**Ursprung von:** M. abductor hallucis",
     "**Gruppe:** Sprunggelenke"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "abductor-hallucis-l"
+     ]
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -37019,7 +37035,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Ligg. intertransversaria",
-   "deutsch": "",
+   "deutsch": "Zwischenquerfortsatzbänder",
    "region": "Wirbelsäule",
    "seite": "rechts",
    "kern": [
@@ -37041,7 +37057,7 @@
    "typ": "band",
    "ebene": "baender",
    "latein": "Ligg. intertransversaria",
-   "deutsch": "",
+   "deutsch": "Zwischenquerfortsatzbänder",
    "region": "Wirbelsäule",
    "seite": "links",
    "kern": [

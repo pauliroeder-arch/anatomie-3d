@@ -106,7 +106,7 @@ Die untere Extremität besteht aus dem **Beckengürtel** und der **freien untere
     - **Fußwurzelbogen** (aktiv): Sehnen von Fibularis longus + Tibialis posterior (Skript S. 79)
   - Verspannung passiv durch Bänder, aktiv durch kurze Fußmuskeln und Sehnen der langen Unterschenkelmuskeln
     - **Passiv durch Bänder**: Bänder ermüden nicht und halten viel aus, heilen aber schlecht. Drei Etagen von oben nach unten: **Pfannenband** (Lig. calcaneonaviculare plantare, vom Sustentaculum tali zum Os naviculare), dann **Lig. plantare longum** (Calcaneus → Os cuboideum + Basen der Ossa metatarsi II–V), dann **Plantaraponeurose** (Skript S. 76)
-    - **Plantaraponeurose**: zieht V-förmig vom Tuber calcanei zu den Metatarsalköpfchen. Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand). Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand. Ihre Querfasern (Fasciculi transversi) stützen das Quergewölbe (Skript S. 77)
+    - **Plantaraponeurose**: zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC). Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand). Sie hat den längsten Hebelarm und stützt das Längsgewölbe vor allem im Stand. Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC) (Skript S. 77)
     - **Aktiv, Längsgewölbe**: lange Muskeln Fibularis longus + Tibialis posterior (beide auch fürs Quergewölbe), Flexor hallucis longus, Flexor digitorum longus. Kurze Muskeln Flexor hallucis brevis, Abductor hallucis, Adductor hallucis (nur Caput obliquum), Quadratus plantae, Abductor digiti minimi, Flexor digitorum brevis (Skript S. 78)
 
 **Etagen der Fußgewölbe-Verspannung** (Skript S. 81, von oben nach unten)
@@ -865,7 +865,7 @@ Quellen: [DC: Ligamentum meniscotibiale anterius](https://flexikon.doccheck.com/
 - **Lig. interclaviculare**: **Verlauf:** bogenförmig zwischen den inneren Enden beider Schlüsselbeine, setzt auch am Manubrium sterni an. **Funktion:** stabilisiert beide Sternoklavikulargelenke.
 - **Lig. quadratum**: **Verlauf:** vom unteren Rand der Incisura radialis ulnae zum Collum radii. **Funktion:** fixiert den Radius an der Ulna und verhindert eine übertriebene Supination.
 - **Membrana interossea antebrachii**: **Verlauf:** von der Kante des Radius schräg nach innen unten zur Kante der Ulna. **Funktion:** verbindet und stabilisiert beide Unterarmknochen und dient Unterarmmuskeln als Ursprung. **Öffnung:** Unten treten Gefäße und Nervus interosseus anterior durch eine Lücke.
-- **Ligg. intertransversaria**: **Verlauf:** zwischen den Querfortsätzen benachbarter Wirbel.
+- **Ligg. intertransversaria** (Zwischenquerfortsatzbänder): **Verlauf:** zwischen den Querfortsätzen benachbarter Wirbel.
 
 Quellen: [DC: Ligamentum transversum scapulae superius](https://flexikon.doccheck.com/de/Ligamentum_transversum_scapulae_superius), [DC: Ligamentum transversum scapulae inferius](https://flexikon.doccheck.com/de/Ligamentum_transversum_scapulae_inferius), [DC: Ligamentum interclaviculare](https://flexikon.doccheck.com/de/Ligamentum_interclaviculare), [DC: Ligamentum quadratum](https://flexikon.doccheck.com/de/Ligamentum_quadratum), [DC: Membrana interossea antebrachii](https://flexikon.doccheck.com/de/Membrana_interossea_antebrachii), [DC: Ligamenta intertransversaria](https://flexikon.doccheck.com/de/Ligamenta_intertransversaria)
 
@@ -1475,7 +1475,7 @@ Normwerte sind **Richtwerte mit Spannbreite**. Jede Quelle misst etwas anders, z
 | Knie Ext/Flex | NNM 0–5/0/150, Anatomie 5–10/0/130 | aktiv 0–10/0/120–150, passiv 15/0/160 | ✅ beide Skript-Werte im Bereich |
 | Knie AR/IR (Knie 90° gebeugt) | 30–40/0/10 | 30–40/0/10 | ✅ |
 | OSG Dorsalextension/Plantarflexion | 30/0/50 | 20–30/0/40–50 | ✅ |
-| USG und Fuß Pro/Sup | NNM 10–20/0/20–30; Anatomie: USG 10/0/20, ganzer Fuß 30/0/60 | USG allein 20/0/35; ganzer Fuß 30/0/60 | ⚠️ streut stark: Wird nur das USG oder der ganze Fuß gemessen? |
+| USG und Fuß Pro/Sup | NNM 10–20/0/20–30; Anatomie: USG 10/0/20, ganzer Fuß 30/0/60 | USG allein 20/0/35 (DC nennt auch 10/0/20); ganzer Fuß 30/0/60 (DC: 25/0/50) | ⚠️ streut stark: Wird nur das USG oder der ganze Fuß gemessen? |
 | Großzehe MTP Ext/Flex | **45/0/70** | **50–70/0/40–45** | ❌ im Skript vertauscht |
 | Großzehe IP Ext/Flex | 0/0/80 | 0/0/90 (mehrere Quellen) | ✅ nah dran |
 | Zehen II–V MTP Ext/Flex | 40/0/80 | 40/0/40 (mehrere Quellen) | ⚠️ Flexion im Skript doppelt so groß |
