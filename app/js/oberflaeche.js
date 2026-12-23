@@ -148,7 +148,7 @@ function bindeBlatt(blatt, schliessen) {
   };
 
   const imGriff = (ziel, y) => ziel?.closest?.(".griff") || y - blatt.getBoundingClientRect().top <= GRIFF_ZONE;
-  const darfZiehen = (dy) => anlauf.griff || (dy > 0 && blatt.scrollTop <= 0);
+  const darfZiehen = (dy) => anlauf.griff || (dy > 0 && blatt.scrollTop <= 0 && !(blatt.querySelector(".quiz-rolle, .karteikarte-hinten")?.scrollTop > 0));
   const pruefeZug = (y) => {
     // Nach dem Antippen: wird daraus ein Zug? Einmal abgelehnt, bleibt es ein Scrollen bis zum Loslassen.
     const dy = y - anlauf.y;

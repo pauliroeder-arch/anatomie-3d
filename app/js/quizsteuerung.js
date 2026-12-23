@@ -114,7 +114,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
           text: "Karte zeigen",
           aktion: ({ karte } = {}) => {
             if (fertigMit) {
-              if (karte) karte.open = true;
+              if (karte) {
+                karte.open = true;
+                karte.scrollIntoView?.({ block: "start" });
+              }
               return;
             }
             atlas.waehle(struktur.id, { fliegen: false, quiz: true });
