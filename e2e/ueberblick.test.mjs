@@ -26,9 +26,9 @@ const GERAETE = {
 };
 const TEILE = ["Kopf", "Arm", "Rumpf", "Bein"];
 
-async function oeffne(t, geraet) {
+async function oeffne(t, geraet, { reducedMotion = "reduce" } = {}) {
   const [breite, hoehe] = GERAETE[geraet];
-  const g = await oeffneApp(browser, server.url, { breite, hoehe, antwortart: null, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
+  const g = await oeffneApp(browser, server.url, { breite, hoehe, antwortart: null, kontext: { isMobile: true, hasTouch: true, reducedMotion } });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
   await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
@@ -133,6 +133,46 @@ test("Knöpfe und Kamera verraten das Ziel nicht: gleiche Ansicht bei jeder Frag
   assert.equal(a.html, b.html);
   assert.equal(a.html, c.html);
   for (const x of [b, c]) for (const feld of ["position", "ziel"]) x.kamera[feld].forEach((w, i) => assert.ok(Math.abs(w - a.kamera[feld][i]) < 0.02, `${feld}: ${x.kamera[feld]} ≠ ${a.kamera[feld]}`));
+  sauber(g);
+});
+
+test("Mit Bewegung: aus gedrehter Ansicht fliegt die neue Frage nach vorne; selbst gedreht bleibt der Blick beim Heranfahren", { timeout: 150_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { reducedMotion: "no-preference" });
+  const { seite } = g;
+  const richtung = async () => {
+    const { position: p, ziel: z } = await kamera(seite);
+    const d = p.map((w, i) => w - z[i]);
+    return d.map((w) => w / Math.hypot(...d));
+  };
+  const winkel = (a, b) => (Math.acos(Math.min(1, a.reduce((s, w, i) => s + w * b[i], 0))) * 180) / Math.PI;
+  const ruht = () => seite.waitForFunction(() => {
+    const jetzt = JSON.stringify(window.__atlas.viewer.kameraZustand());
+    const gleich = window.__lage === jetzt;
+    window.__lage = jetzt;
+    return gleich;
+  }, null, { polling: 400 });
+  await ruht();
+  const vorn = await richtung();
+  const drehe = async () => {
+    const [x, y] = [120, 400];
+    await seite.mouse.move(x, y);
+    await seite.mouse.down();
+    await seite.mouse.move(x + 90, y, { steps: 5 });
+    await seite.mouse.up();
+    await ruht();
+  };
+  await drehe();
+  assert.ok(winkel(await richtung(), vorn) > 20, "gedreht");
+  await starteRunde(seite, "femur-r");
+  await ruht();
+  assert.ok(winkel(await richtung(), vorn) < 2, `neue Frage von vorne: ${winkel(await richtung(), vorn)}°`);
+  assert.deepEqual(await verdeckte(seite), {});
+  await drehe();
+  const gedreht = await richtung();
+  assert.ok(winkel(gedreht, vorn) > 20, "gedreht");
+  await teil(seite, "Bein").tap();
+  await ruht();
+  assert.ok(winkel(await richtung(), gedreht) < 2, "Blick bleibt");
   sauber(g);
 });
 

@@ -34,6 +34,7 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
   let leiste = null; // die Knöpfe, solange „Tippe auf …“ läuft
   let gewaehlt = null; // Körperteil, an den die Person herangefahren ist
   let beruehrt = false; // selbst gedreht oder gezoomt: das Bild bleibt dann stehen
+  let blick = VORN; // Blickrichtung des Flugs; null: die, aus der die Person gerade schaut
   let breite = 0;
   let abbruch = null;
   const el = (id) => dokument.getElementById(id);
@@ -63,13 +64,13 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
     return f;
   }
 
-  function fahre(richtung) {
+  function fahre() {
     const alle = knochen();
     const teil = TEILE.find((t) => t.id === gewaehlt);
     const ids = teil ? knochenVon(teil, alle) : alle.map((s) => s.id);
     const f = frei();
     if (leiste) leiste.style.top = `${f.oben + RAND}px`;
-    atlas.viewer.passeEin(ids, { frei: f, spalte: leiste ? leiste.offsetWidth + RAND : 0, rand: RAND, richtung });
+    atlas.viewer.passeEin(ids, { frei: f, spalte: leiste ? leiste.offsetWidth + RAND : 0, rand: RAND, richtung: blick });
   }
 
   function waehle(id) {
@@ -117,13 +118,14 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
       el("buehne").append(leiste);
     }
     waehle(null);
+    blick = VORN;
     breite = fenster.innerWidth;
     abbruch = new AbortController();
     const { signal } = abbruch;
     atlas.viewer.steuerung.addEventListener("start", merkeBeruehrt);
     signal.addEventListener("abort", () => atlas.viewer.steuerung.removeEventListener("start", merkeBeruehrt));
     // Fadenkreuz: ganze Figur im freien Teil, kein Körperteil mehr gewählt
-    el("ansicht-zurueck")?.addEventListener("click", () => (waehle(null), fahre(VORN)), { signal });
+    el("ansicht-zurueck")?.addEventListener("click", () => ((blick = VORN), waehle(null), fahre()), { signal });
     // Blatt höher (Hinweis) oder Gerät gedreht: neu einpassen, aber nie gegen die Hand der Person
     const folge = new fenster.ResizeObserver(() => {
       if (beruehrt && breite === fenster.innerWidth) return;
@@ -133,9 +135,12 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
     folge.observe(el("karte"));
     folge.observe(el("ansicht"));
     signal.addEventListener("abort", () => folge.disconnect());
-    fahre(VORN);
+    fahre();
   }
-  const merkeBeruehrt = () => (beruehrt = true);
+  const merkeBeruehrt = () => {
+    beruehrt = true;
+    blick = null;
+  };
 
   return { zeige, aus, aktiv: () => abbruch !== null };
 }
