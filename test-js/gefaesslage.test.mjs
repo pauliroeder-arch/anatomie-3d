@@ -159,6 +159,12 @@ for (const s of ["r", "l"]) {
     const oben = Math.max(...iliaca.map((p) => p.y));
     assert.ok(oben < unten + 10, `V. iliaca communis bis ${oben}, V. cava inferior ab ${unten}`);
     assert.ok(iliaca.some((p) => abstand([p], cava.flat()) < 1), "ohne Lücke");
+    // „von Höhe des Iliosakralgelenkes aufwärts in Richtung der Körpermitte“ (Wikipedia, Vena iliaca communis)
+    const becken = ecken("knochen", `os-coxae-${s}`);
+    const gelenk = ecken("knochen", "os-sacrum").map(spiegel).filter((p) => p.x < 0 && abstand([p], becken) < 3).map((p) => p.y);
+    const anfang = iliaca.reduce((a, b) => (b.y < a.y ? b : a));
+    assert.ok(anfang.y > Math.min(...gelenk) && anfang.y < Math.max(...gelenk), `Anfang ${anfang.y}, Gelenk bis ${Math.max(...gelenk)}`);
+    assert.ok(abstand(iliaca, ecken("gefaesse", `v-iliaca-externa-${s}`)) < 1, "ohne Lücke zur V. iliaca externa");
     const naht = cava.flat().filter((p) => p.y < unten + 4).map(spiegel);
     assert.ok(naht.every((p) => p.x < 0), "rechts der Mittellinie");
     const davor = ecken("gefaesse", "a-iliaca-communis-r").filter((p) => Math.abs(p.x - mitteX(naht)) < 5 && Math.abs(p.y - unten) < 8);

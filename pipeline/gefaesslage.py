@@ -94,12 +94,14 @@ TIEFER_AST = [(-82.2, 51, 39.5), (-83, 46, 38), (-85, 41.5, 35)]  # davor ein Pu
 
 # Vereinigung der Vv. iliacae communes. Quelle: „i.d.R. auf Höhe des 5. Lendenwirbelkörpers. Die Vereinigungsstelle liegt auf
 # der rechten Seite der Wirbelsäule und hinter der rechten Arteria iliaca communis“ (DocCheck, Vena cava inferior; Höhe
-# ebenso DocCheck, Vena iliaca communis). Gemessen: In Z-Anatomy laufen beide Venen bis Höhe 1031 (Oberrand L4)
-# ineinander; der Körper von L5 reicht von 958 bis 999. Neu: Vereinigung bei 994. Die rechte Vene behält Verlauf und Dicke
-# der Quelle, ihr Stück darüber heißt jetzt V. cava inferior; nur die linke zieht flacher vor L5 dorthin.
-# Echte Koordinaten (nicht gespiegelt): die Hohlvene gibt es nur einmal. Der erste Punkt liegt auf der V. iliaca externa.
-VEREINIGUNG = 994
-ILIACA_LINKS = [(20.2, 975.5, 9.9), (18, 980.7, 12.1), (12.5, 985, 16.6), (4, 987, 19.3), (-4.5, 988, 20), (-11, 990, 19)]
+# ebenso DocCheck, Vena iliaca communis). Anfang: „von Höhe des Iliosakralgelenkes aufwärts in Richtung der Körpermitte“
+# (Wikipedia, Vena iliaca communis). Gemessen: In Z-Anatomy laufen beide Venen bis Höhe 1031 (Oberrand L4) ineinander,
+# der Körper von L5 reicht von 958 bis 999; aus V. iliaca externa und interna entstehen sie erst bei 981 vor L5, das
+# Iliosakralgelenk reicht aber nur bis 967. Ab 960 berühren sich externa und interna. Neu: Vereinigung bei 994, Anfang bei
+# 960. Rechts bleibt der Verlauf der Quelle, nur die Namensgrenzen rücken; links zieht die Vene ab 960 schräger dorthin.
+# Echte Koordinaten (nicht gespiegelt), denn die Hohlvene gibt es nur einmal.
+VEREINIGUNG, ILIACA_ANFANG = 994, 960
+ILIACA_LINKS = [(21.5, 968.5, 8.7), (13.5, 976.5, 14.3), (4, 983.3, 19), (-5.5, 988.8, 20)]
 
 
 def _teile(linien: dict, kennung: str, zahl: int) -> list[Linie]:
@@ -147,21 +149,34 @@ def korrigiere(linien: dict[str, list[Linie]]) -> dict[str, list[Linie]]:
             fuss = _teile(linien, ruecken, 1)[0]
             start = fuss[0][_bei(fuss, 0.039, 2)] * _rechts(seite) * 1000
             aus[ruecken] = [fuss, neuer_weg([start, *TIEFER_AST], (1.1, 1.0), seite)]
-    if {"v-cava-inferior", "v-iliaca-communis-r", "v-iliaca-communis-l"} <= linien.keys():
+    if {"v-cava-inferior", *(f"v-iliaca-{n}-{s}" for n in ("externa", "communis") for s in "rl")} <= linien.keys():
         _vereinige_iliacae(aus)
     return aus
 
 
+def _teile_bei(linie: Linie, hoehe: float) -> tuple[Linie, Linie]:
+    """Trennt eine aufsteigende Linie genau auf dieser Höhe (mm); der Schnittpunkt gehört zu beiden Stücken."""
+    punkte, radien = linie
+    k = int(np.flatnonzero(punkte[:, 1] < hoehe / 1000)[-1]) + 1
+    t = (hoehe / 1000 - punkte[k - 1, 1]) / (punkte[k, 1] - punkte[k - 1, 1])
+    ort, dicke = punkte[k - 1] + t * (punkte[k] - punkte[k - 1]), radien[k - 1] + t * (radien[k] - radien[k - 1])
+    return (np.vstack([punkte[:k], ort]), np.r_[radien[:k], dicke]), (np.vstack([ort, punkte[k:]]), np.r_[dicke, radien[k:]])
+
+
+def _verbinde(a: Linie, b: Linie) -> Linie:
+    return np.vstack([a[0], b[0][1:]]), np.r_[a[1], b[1][1:]]
+
+
 def _vereinige_iliacae(aus: dict[str, list[Linie]]) -> None:
-    """Legt den Anfang der V. cava inferior auf die Höhe `VEREINIGUNG`, alle drei Gefäße dort mit gleicher Dicke."""
-    punkte, radien = _teile(aus, "v-iliaca-communis-r", 1)[0]
+    """V. iliaca communis von `ILIACA_ANFANG` bis `VEREINIGUNG`, ab dort V. cava inferior; Dicke an jeder Naht gleich."""
     brust, bauch = _teile(aus, "v-cava-inferior", 2)
-    hoehe = VEREINIGUNG / 1000
-    k = int(np.searchsorted(punkte[:, 1], hoehe))
-    ort = np.array([np.interp(hoehe, punkte[:, 1], punkte[:, i]) for i in range(3)])
-    dicke = float(np.interp(hoehe, punkte[:, 1], radien))
-    aus["v-iliaca-communis-r"] = [(np.vstack([punkte[:k], ort]), np.r_[radien[:k], dicke])]
-    aus["v-cava-inferior"] = [brust, (np.vstack([ort, punkte[k:], bauch[0][1:]]), np.r_[dicke, radien[k:], bauch[1][1:]])]
-    links = glatt(np.vstack([np.array(ILIACA_LINKS) / 1000, ort]), SCHRITT)
-    links = links[int(np.linalg.norm(links - np.array(ILIACA_LINKS[1]) / 1000, axis=1).argmin()):]
-    aus["v-iliaca-communis-l"] = [(links, np.linspace(_teile(aus, "v-iliaca-communis-l", 1)[0][1][-1], dicke, len(links)))]
+    rechts, oben = _teile_bei(_teile(aus, "v-iliaca-communis-r", 1)[0], VEREINIGUNG)
+    aus["v-cava-inferior"] = [brust, _verbinde(oben, bauch)]
+    externa, anfang = _teile_bei(_teile(aus, "v-iliaca-externa-r", 1)[0], ILIACA_ANFANG)
+    aus["v-iliaca-externa-r"], aus["v-iliaca-communis-r"] = [externa], [_verbinde(anfang, rechts)]
+    externa, _ = _teile_bei(_teile(aus, "v-iliaca-externa-l", 1)[0], ILIACA_ANFANG)
+    vorlauf = externa[0][int(np.abs(externa[0][:, 1] - (ILIACA_ANFANG - 8) / 1000).argmin())]  # gibt die Richtung vor
+    weg = glatt(np.vstack([vorlauf, externa[0][-1], np.array(ILIACA_LINKS) / 1000, oben[0][0]]), SCHRITT)
+    weg = weg[int(np.linalg.norm(weg - externa[0][-1], axis=1).argmin()):]
+    aus["v-iliaca-externa-l"] = [externa]
+    aus["v-iliaca-communis-l"] = [(weg, np.linspace(externa[1][-1], oben[1][0], len(weg)))]

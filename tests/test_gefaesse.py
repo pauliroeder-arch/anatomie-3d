@@ -9,7 +9,7 @@ import pytest
 from pipeline.build_gefaesse import ausduennen, deckel_trennen, neben_knochen, ringe
 from pipeline.build_nerven import roehre
 from pipeline.gefaesse import gefaess_strukturen, lade_gefaesse, lies_abschnitt, pruefe_gefaesse
-from pipeline.gefaesslage import TERES_UNTERRAND, VEREINIGUNG, glatt, korrigiere, verschiebe
+from pipeline.gefaesslage import ILIACA_ANFANG, TERES_UNTERRAND, VEREINIGUNG, glatt, korrigiere, verschiebe
 from pipeline.geometrie import punktnormalen
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -119,25 +119,41 @@ def test_namensgrenze_am_teres_major_laesst_den_verlauf_gleich():
     assert np.allclose(np.vstack([achsel, arm[1:]]), np.vstack([oben[0], unten[0][1:]]))
 
 
-def test_untere_hohlvene_beginnt_an_der_vereinigung_ohne_luecke_und_ohne_dickensprung():
-    def strecke(von, bis, r0, r1, n=30):
-        return np.linspace(von, bis, n), np.linspace(r0, r1, n)
+def test_untere_hohlvene_beginnt_an_der_vereinigung_ohne_luecke_dickensprung_und_knick():
+    def strecke(punkte, r0, r1, n=60):
+        punkte = np.array(punkte, dtype=float) / 1000
+        s = np.linspace(0, len(punkte) - 1, n)
+        return np.c_[tuple(np.interp(s, range(len(punkte)), punkte[:, i]) for i in range(3))], np.linspace(r0, r1, n) / 1000
 
-    treffpunkt = (-0.0086, 1.0312, 0.0251)
-    rechts = strecke((-0.018, 0.9807, 0.0121), treffpunkt, 0.0065, 0.0085)
-    links = strecke(treffpunkt, (0.018, 0.9807, 0.0121), 0.0085, 0.0065)
-    brust, bauch = strecke((-0.0095, 1.172, 0.0145), (-0.0146, 1.263, 0.0218), 0.009, 0.012), strecke(treffpunkt, (-0.0095, 1.172, 0.0145), 0.0085, 0.009)
-    alt = {"v-iliaca-communis-r": [rechts], "v-iliaca-communis-l": [links], "v-cava-inferior": [brust, bauch]}
+    # Stützpunkte aus Z-Anatomy
+    treff, oben = (-8.6, 1031.2, 25.1), (-9.5, 1172.1, 14.5)
+    externa = [(-43.5, 883.4, 40.3), (-40.7, 922.3, 10.3), (-31.3, 951, 4.7), (-27.3, 960.2, 5.8), (-23.4, 968.5, 7.6), (-18, 980.7, 12.1)]
+    alt = {
+        "v-iliaca-externa-r": [strecke(externa, 5, 6.5)],
+        "v-iliaca-externa-l": [strecke([(-x, y, z) for x, y, z in externa], 5, 6.5)],
+        "v-iliaca-communis-r": [strecke([externa[-1], (-12.4, 1006.3, 19.9), treff], 6.5, 8.5)],
+        "v-iliaca-communis-l": [strecke([treff, (2.3, 1008.8, 24.5), (18, 980.7, 12.1)], 8.5, 6.5)],
+        "v-cava-inferior": [strecke([oben, (-14.6, 1262.7, 21.8)], 9, 12), strecke([treff, oben], 8.5, 9)],
+    }
     neu = korrigiere(alt)
-    (cava, rc), (re, rr), (li, rl) = neu["v-cava-inferior"][1], neu["v-iliaca-communis-r"][0], neu["v-iliaca-communis-l"][0]
+    brust, (cava, rc) = neu["v-cava-inferior"]
     assert cava[0, 1] == pytest.approx(VEREINIGUNG / 1000)
-    assert np.allclose(re[-1], cava[0]) and np.allclose(li[-1], cava[0])
-    assert rr[-1] == pytest.approx(rc[0]) and rl[-1] == pytest.approx(rc[0])
-    for r in (rc, rr, rl):
-        assert np.abs(np.diff(r)).max() < 0.0003
-    assert np.allclose(li[0], links[0][-1]) and rl[0] == pytest.approx(0.0065), "Anschluss an die V. iliaca externa"
     assert np.allclose(cava[-1], brust[0][0])
-    assert np.allclose(np.vstack([re[:-1], cava[1:]])[:30], rechts[0]), "rechts bleibt der Verlauf der Quelle"
+    for s in "rl":
+        (aussen, ra), (innen, ri) = neu[f"v-iliaca-externa-{s}"][0], neu[f"v-iliaca-communis-{s}"][0]
+        assert innen[0, 1] == pytest.approx(ILIACA_ANFANG / 1000)
+        assert np.allclose(aussen[-1], innen[0]) and np.allclose(innen[-1], cava[0])
+        assert ra[-1] == pytest.approx(ri[0]) and ri[-1] == pytest.approx(rc[0])
+        assert max(np.abs(np.diff(r)).max() for r in (ra, ri, rc)) < 0.0003
+        weg = np.vstack([aussen, innen[1:]])
+        lauf = np.r_[0, np.cumsum(np.linalg.norm(np.diff(weg, axis=0), axis=1))]
+        fein = np.arange(lauf[-1] - 0.085, lauf[-1], 0.01)
+        zug = np.diff(np.c_[tuple(np.interp(fein, lauf, weg[:, i]) for i in range(3))], axis=0)
+        zug /= np.linalg.norm(zug, axis=1, keepdims=True)
+        assert np.degrees(np.arccos((zug[1:] * zug[:-1]).sum(axis=1))).max() < 25, "kein Knick auf 1 cm"
+    rechts = np.vstack([neu["v-iliaca-communis-r"][0][0][:-1], cava[1:]])
+    quelle = np.vstack([alt[k][0][0] for k in ("v-iliaca-externa-r", "v-iliaca-communis-r")] + [alt["v-cava-inferior"][1][0]])
+    assert max(np.linalg.norm(quelle - q, axis=1).min() for q in rechts[1:]) < 1e-9, "rechts bleibt der Verlauf der Quelle"
     assert alt["v-cava-inferior"][1][0][0, 1] == pytest.approx(1.0312), "Eingabe unverändert"
 
 
