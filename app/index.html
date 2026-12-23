@@ -645,6 +645,9 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .antwort-frage .quiz-schritte { gap: 4px; }
 .antwort-frage .quiz-schritt { flex: 1 1 auto; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 3px; font-size: 12.5px; line-height: 1.1; white-space: nowrap; }
 .antwort-zeigen-knoepfe button:first-child:not(.haupt) { color: var(--text); background: var(--glas-hell); border-color: var(--haar); }
+/* „Tippe auf die Muskeln“: Fertig, Liste und „Weiß ich nicht“ bleiben auch auf 375 px in einer Reihe */
+.antwort-zeigen-knoepfe:has(.haupt) { flex-wrap: nowrap; gap: 6px; }
+.antwort-frage .antwort-zeigen-knoepfe:has(.haupt) button { flex: 0 1 auto; min-width: 44px; padding: 0 9px; font-size: 13px; line-height: 1.15; white-space: normal; }
 .antwort-liste { display: grid; gap: 6px; }
 .antwort-liste input { width: 100%; height: 44px; padding: 0 14px; border-radius: 14px; }
 .antwort-treffer { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }

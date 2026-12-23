@@ -147,7 +147,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
         beiSchritt: (i, ergebnisse) => {
           atlas.quizUeberblick?.(false);
           if (schritte[i].typ === "zeigen") {
-            if (gezeigt) {
+            if (gezeigt || blattDa) { // auch das eben gezeigte Ziel loslassen: sein Gebiet verriete den nächsten Schritt
               gezeigt = false;
               atlas.waehle(null, { karte: false });
               atlas.quizZeige?.(null);

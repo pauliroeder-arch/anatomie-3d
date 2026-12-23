@@ -231,6 +231,33 @@ test("Zeigen: „Weiß ich nicht“ von Anfang an, zeigt das Ziel frei über dem
   }
 });
 
+test("Nerv: nach „Weiß ich nicht“ verrät der Muskel-Schritt nichts; „Fertig“, Liste und „Weiß ich nicht“ stehen in einer Reihe", { timeout: 150_000 }, async (t) => {
+  for (const geraet of ["iPhone SE hoch", "iPhone 15 quer"]) {
+    const g = await oeffne(t, geraet);
+    const { seite } = g;
+    const id = await seite.evaluate(() => window.__atlas.daten.strukturen.find((s) => s.typ === "nerv" && /femoralis/i.test(s.latein)).id);
+    await starteRunde(seite, id);
+    const weissNicht = seite.locator("#karte").getByRole("button", { name: "Weiß ich nicht", exact: true });
+    await weissNicht.tap();
+    await seite.locator("#karte .antwort-weiter").tap();
+    await seite.locator("#karte h2", { hasText: "Tippe auf die Muskeln" }).waitFor();
+    assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null, "der Nerv (und sein Gebiet) darf nicht mehr gewählt sein");
+    assert.equal(await gruppe(seite).count(), 1);
+    const reihe = () => seite.evaluate(() => {
+      const karte = document.getElementById("karte").getBoundingClientRect();
+      return [...document.querySelectorAll("#karte .antwort-zeigen-knoepfe button")].filter((b) => b.offsetParent).map((b) => {
+        const r = b.getBoundingClientRect();
+        return { text: b.textContent, oben: Math.round(r.top), drin: r.bottom <= karte.bottom && r.right <= karte.right, gross: r.width >= 44 && r.height >= 44, passt: b.scrollWidth <= b.clientWidth + 1 };
+      });
+    });
+    await seite.evaluate(() => { document.querySelector("#karte .antwort-zeigen-knoepfe .haupt").textContent = "Fertig (12)"; });
+    const m = await reihe();
+    assert.equal(m.length, 3);
+    assert.ok(new Set(m.map((k) => k.oben)).size === 1 && m.every((k) => k.drin && k.gross && k.passt), `${geraet}: ${JSON.stringify(m)}`);
+    sauber(g);
+  }
+});
+
 for (const geraet of Object.keys(GERAETE)) {
   test(`Heute: vier Übungsarten ohne Scrollen sichtbar, Serie in einer Zeile (${geraet})`, { timeout: 120_000 }, async (t) => {
     const g = await oeffne(t, geraet);
