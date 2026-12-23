@@ -15,7 +15,8 @@ from collections.abc import Callable
 
 import numpy as np
 
-from pipeline.gefaesslage import SCHRITT, Linie, _rechts, _weiter, glatt, neuer_weg, verschiebe
+from pipeline.gefaesslage import Linie, _rechts, glatt, verschiebe
+from pipeline.nervenlage import SCHRITT
 
 RADIUS = 1.0  # wie der Fasciculus posterior in Z-Anatomy
 
@@ -92,6 +93,17 @@ def _teile_bei(linie: Linie, hoehe: float) -> tuple[Linie, Linie]:
     return (np.vstack([punkte[:k], ort]), np.r_[radien[:k], dicke]), (np.vstack([ort, punkte[k:]]), np.r_[dicke, radien[k:]])
 
 
+def _fuehre(weg: list, seite: str, rest: Linie | None = None) -> Linie:
+    """Neue Strecke durch die Punkte (mm, rechts), mit `rest` ohne Knick in den Rest der Kurve aus der Quelle."""
+    if rest is None:
+        punkte = glatt(np.asarray(weg) / 1000, SCHRITT) * _rechts(seite)
+        return punkte, np.full(len(punkte), RADIUS / 1000)
+    alt = rest[0][:2] * _rechts(seite) * 1000
+    punkte = glatt(np.array([*weg, *alt]) / 1000, SCHRITT) * _rechts(seite)
+    radien = np.linspace(RADIUS / 1000, rest[1][1], len(punkte))
+    return np.vstack([punkte, rest[0][2:]]), np.r_[radien, rest[1][2:]]
+
+
 def _ziehe_ende(linie: Linie, ziel: np.ndarray) -> Linie:
     """Verschiebt das Ende auf `ziel`; der Anfang bleibt, dazwischen nimmt die Verschiebung weich zu."""
     punkte, radien = linie
@@ -119,7 +131,7 @@ def fuehre_plexus(name: str, hole: Callable[[str], list[Linie]]) -> list[Linie]:
         return [eigene[0], _teile_bei(eigene[1], MEDIALIS_ENDE)[1]]
     if basis == "Axillary nerve":
         start = mm(teil(posterior)[0][-1])
-        return [_weiter([start, *AXILLARIS], _teile_bei(eigene[0], AXILLARIS_AB)[1], RADIUS, seite)]
+        return [_fuehre([start, *AXILLARIS], seite, _teile_bei(eigene[0], AXILLARIS_AB)[1])]
     if basis not in ("Musculocutaneous nerve", "Median nerve"):
         return eigene
     start = mm(_fasciculus_lateralis(teil("Axillary nerve"), seite)[0][-1])
@@ -128,12 +140,12 @@ def fuehre_plexus(name: str, hole: Callable[[str], list[Linie]]) -> list[Linie]:
         quelle = mm(teil("Median nerve", 1)[0])
         quelle = quelle[(quelle[:, 1] < oben) & (quelle[:, 1] > unten)]
         weg = [start, *quelle, *MUSCULOCUTANEUS_UNTEN]
-        return [_weiter(weg, _teile_bei(eigene[0], MUSCULOCUTANEUS_AB)[1], RADIUS, seite)]
+        return [_fuehre(weg, seite, _teile_bei(eigene[0], MUSCULOCUTANEUS_AB)[1])]
     medial = mm(_teile_bei(teil("Ulnar nerve", 1), MEDIALIS_ENDE)[0][0][-1])
     return [
         eigene[0],
-        _weiter([start, *WURZEL_LATERAL, GABEL, *STAMM], _teile_bei(eigene[1], MEDIANUS_AB)[1], RADIUS, seite),
-        neuer_weg([medial, *WURZEL_MEDIAL, GABEL], (RADIUS, RADIUS), seite),
+        _fuehre([start, *WURZEL_LATERAL, GABEL, *STAMM], seite, _teile_bei(eigene[1], MEDIANUS_AB)[1]),
+        _fuehre([medial, *WURZEL_MEDIAL, GABEL], seite),
     ]
 
 
