@@ -189,15 +189,19 @@ atlas.karteAn = (an) => {
  *  `karteKehrtZurueck()` holt beim Schließen des Blatts Karte und Blick wieder; mit `false` (es kommt schon etwas anderes) nicht. */
 let gewichen = null;
 atlas.karteWeicht = () => {
-  if (gewaehlt && !document.getElementById("karte").hidden && !atlas.quiz?.an()) gewichen = { id: gewaehlt, kamera: atlas.viewer?.kameraZustand() };
+  if (gewaehlt && !document.getElementById("karte").hidden && !atlas.quiz?.an()) {
+    const ausschnitt = atlas.viewer?.kamera.view;
+    gewichen = { id: gewaehlt, breite: innerWidth, kamera: atlas.viewer?.kameraZustand(), ueberKarte: Boolean(ausschnitt?.enabled && ausschnitt.offsetY) };
+  }
   atlas.waehle(null);
 };
 atlas.karteKehrtZurueck = (wieder = true) => {
   const alt = gewichen;
   gewichen = null;
   if (!wieder || !alt || gewaehlt || document.getElementById("quiz-an").checked) return false;
-  atlas.waehle(alt.id, { fliegen: false });
-  atlas.viewer?.setzeKameraZustand(alt.kamera);
+  const gedreht = alt.breite !== innerWidth; // inzwischen passt der alte Blick nicht mehr: neu hinfliegen
+  atlas.waehle(alt.id, { fliegen: gedreht || alt.ueberKarte }); // der Flug rückt das Bild über die Karte …
+  if (!gedreht) atlas.viewer?.setzeKameraZustand(alt.kamera); // … und endet sofort am alten Platz
   return true;
 };
 

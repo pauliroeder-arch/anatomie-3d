@@ -411,7 +411,7 @@ class Viewer {
 
   /** Gerät gedreht: Der Blick bleibt, wie er war; nur wenn das Gewählte jetzt unter der Karte läge, rückt es ins Freie. */
   #nachDrehen() {
-    if (!this.#auswahl || this.#flug || this.#pruefRahmen) return;
+    if (!this.#auswahl || this.#flug || this.#pruefungOben() !== null) return; // das Prüfungsblatt führt selbst nach (#folgePruefung)
     const rahmen = this.#rahmenVon(this.#auswahl);
     if (rahmen) this.rueckeInsFreie(rahmen.mitte);
   }

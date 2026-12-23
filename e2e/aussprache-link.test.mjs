@@ -180,9 +180,10 @@ test("Direktlink mitten in der mündlichen Prüfung: die Frage bleibt frei; in d
   await seite.evaluate(() => window.__atlas.pruefung.oeffne({ fokus: "femur-r" }));
   await seite.locator("#pruefung-start").click();
   await seite.locator("#pruefung-frage").waitFor();
+  const gefragt = await auswahl(seite); // je nach Frage zeigt die Prüfung selbst etwas
   await link("tibia-r");
   await seite.waitForTimeout(300);
-  assert.equal(await auswahl(seite), null);
+  assert.equal(await auswahl(seite), gefragt);
   assert.equal(await seite.locator("#karte").isVisible(), false);
   assert.ok(await seite.locator("#pruefung-frage").isVisible());
   await seite.locator("#pruefung-beenden").click();

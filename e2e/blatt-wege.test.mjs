@@ -40,11 +40,16 @@ async function mitKarte(t, id, breite, hoehe) {
   g.seite.setDefaultTimeout(5000);
   return g;
 }
-const stand = (seite) => seite.evaluate(() => ({
-  auswahl: window.__atlas.auswahl(),
-  karte: document.getElementById("karte").hidden ? null : document.querySelector("#karte h2").textContent,
-  kamera: window.__atlas.viewer.kameraZustand().position.map((x) => x.toFixed(3)).join(),
-}));
+const stand = (seite) => seite.evaluate(() => {
+  const id = window.__atlas.auswahl();
+  const p = id && window.__atlas.bildschirmPosition(id);
+  return {
+    auswahl: id,
+    karte: document.getElementById("karte").hidden ? null : document.querySelector("#karte h2").textContent,
+    kamera: window.__atlas.viewer.kameraZustand().position.map((x) => x.toFixed(3)).join(),
+    bild: p && [Math.round(p.x), Math.round(p.y)], // die Kamera allein sagt nicht, ob das Bild über die Karte gerückt ist
+  };
+});
 const ruhig = (seite) => seite.waitForFunction(() => window.__atlas.rueckweg.ruhig());
 const HANDY = [390, 844];
 const HANDY_QUER = [844, 390];
@@ -164,5 +169,21 @@ test("In der Prüfung öffnet ein Tipp ins Modell keine Karte; die Suche beendet
   assert.equal((await stand(seite)).karte, "Tibia");
   // Danach wählt ein Tipp ins Modell wieder.
   assert.equal(await seite.evaluate(() => window.__atlas.tippZiel()), null);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Während der Prüfung gedreht: danach liegt das Gewählte im freien Teil, nicht unter der Karte", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await mitKarte(t, "patella-r", ...HANDY_QUER);
+  await seite.locator("#karte button", { hasText: "Prüfung" }).click();
+  await seite.locator("#pruefung-start").waitFor();
+  await seite.setViewportSize({ width: 390, height: 844 });
+  await seite.waitForTimeout(500);
+  await seite.locator("#pruefung-zu").click();
+  await seite.locator("#karte").waitFor({ state: "visible" });
+  await seite.waitForTimeout(500);
+  const { bild, karte } = await stand(seite);
+  assert.equal(karte, "Patella");
+  const oben = await seite.evaluate(() => document.getElementById("karte").getBoundingClientRect().top);
+  assert.ok(bild[1] > 60 && bild[1] < oben - 20, `Patella bei y ${bild[1]}, Karte ab ${oben}`);
   assert.deepEqual(konsolenfehler, []);
 });
