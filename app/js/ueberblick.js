@@ -51,15 +51,21 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
       oben: parseFloat(stil.getPropertyValue("--frei-oben")) || 0,
       unten: 0,
     };
-    const sichtbar = (e) => e && !e.hidden && fenster.getComputedStyle(e).visibility !== "hidden" && e.getBoundingClientRect().height > 0;
-    const ueber = (r) => r.right > buehne.left + f.links && r.left < buehne.right - f.rechts;
+    // Lage im Layout, nicht im Bild: Karte und Leiste gleiten beim Erscheinen noch herein (Verschiebung zählt hier nicht)
+    const lage = (e) => {
+      if (!e || e.hidden || !e.offsetHeight || fenster.getComputedStyle(e).visibility === "hidden") return null;
+      let [oben, links] = [0, 0];
+      for (let k = e; k; k = k.offsetParent) [oben, links] = [oben + k.offsetTop, links + k.offsetLeft];
+      const ueber = links + e.offsetWidth > buehne.left + f.links && links < buehne.right - f.rechts;
+      return ueber ? { oben, unten: oben + e.offsetHeight } : null;
+    };
     for (const e of [el("quizleiste"), ...dokument.querySelectorAll(".titelzeile")]) {
-      const r = sichtbar(e) && e.getBoundingClientRect();
-      if (r && ueber(r)) f.oben = Math.max(f.oben, r.bottom - buehne.top);
+      const r = lage(e);
+      if (r) f.oben = Math.max(f.oben, r.unten - buehne.top);
     }
     for (const e of [el("karte"), ...dokument.querySelectorAll(".dock-leiste")]) {
-      const r = sichtbar(e) && e.getBoundingClientRect();
-      if (r && ueber(r) && r.top > buehne.top + buehne.height * 0.3) f.unten = Math.max(f.unten, buehne.bottom - r.top);
+      const r = lage(e);
+      if (r && r.oben > buehne.top + buehne.height * 0.3) f.unten = Math.max(f.unten, buehne.bottom - r.oben);
     }
     return f;
   }
