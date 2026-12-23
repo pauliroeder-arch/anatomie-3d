@@ -414,9 +414,9 @@ function waehleUeberall(id) {
   if (!inRegion(atlas.struktur(id) ?? {}, region)) atlas.setzeRegion("alle");
   return atlas.waehle(id);
 }
-/** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz (es wäre womöglich die Lösung). */
+/** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz und in der Prüfung (es wäre womöglich die Lösung). */
 function oeffneLink(id) {
-  if (nachId.has(id) && !atlas.quiz?.an()) waehleUeberall(id);
+  if (nachId.has(id) && !atlas.quiz?.an() && !atlas.pruefung?.laeuft()) waehleUeberall(id);
 }
 // Erst hier: Die Gefäße hängen sich an die fertigen atlas.waehle und atlas.setzeRegion.
 const gefaesse = erstelleGefaesse({

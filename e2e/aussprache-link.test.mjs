@@ -166,6 +166,25 @@ test("Direktlink: beim ersten Besuch schiebt sich kein Willkommen vor die Karte"
   await seite.locator("#willkommen[open]").waitFor({ state: "visible" });
 });
 
+test("Direktlink mitten in der mündlichen Prüfung: die Frage bleibt frei; in der Übersicht danach öffnet er", { timeout: 120_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const link = (id) => seite.evaluate((id) => void (location.hash = `#s=${id}`), id);
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne({ fokus: "femur-r" }));
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  await link("tibia-r");
+  await seite.waitForTimeout(300);
+  assert.equal(await auswahl(seite), null);
+  assert.equal(await seite.locator("#karte").isVisible(), false);
+  assert.ok(await seite.locator("#pruefung-frage").isVisible());
+  await seite.locator("#pruefung-beenden").click();
+  await link("patella-r");
+  await seite.locator("#karte").waitFor({ state: "visible" });
+  assert.equal(await titel(seite), "Patella");
+  assert.equal(await seite.locator("#pruefung").isVisible(), false);
+  assert.deepEqual(konsolenfehler, []);
+});
+
 test("Link kopieren, Teilen über das System und Ausweichen, wenn beides gesperrt ist", { timeout: 120_000 }, async (t) => {
   const kopierer = (s) =>
     s.addInitScript(() => {

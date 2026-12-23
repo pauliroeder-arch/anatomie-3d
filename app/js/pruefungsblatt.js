@@ -731,5 +731,5 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     return waehleAlt?.(id, optionen);
   };
 
-  return { oeffne, schliesse, offen: () => offen, laeuft: () => Boolean(lauf), pruefeFaehigkeiten, zeigen, aktuell: () => lauf?.aktuell ?? null };
+  return { oeffne, schliesse, offen: () => offen, laeuft: () => Boolean(lauf) && blatt.dataset.phase !== "ende", pruefeFaehigkeiten, zeigen, aktuell: () => lauf?.aktuell ?? null };
 }
