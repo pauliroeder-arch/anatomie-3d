@@ -8,6 +8,8 @@
 # texte      die Begriffe, wie man sie tippt. k/c, z/c, Umlaute und Bindestriche gleicht die Suche selbst aus.
 # quelle     wo die Begriffe stehen: „DC <Seite>“ = flexikon.doccheck.com, „WP <Seite>“ = de.wikipedia.org,
 #            „ZF“ = content/zusammenfassung.md.
+# kein_name  true, wenn der Begriff die Struktur nicht benennt, sondern eine Beschwerde, Verletzung oder Stelle, die zu ihr
+#            führt („Tennisarm“). Er kommt ins Feld `alltag`; die Vorschlagsliste schreibt dazu, warum der Treffer kommt.
 
 # ================================================================ Muskeln: Bein
 
@@ -319,6 +321,7 @@ quelle = "DC Tuberculum pubicum"
 ids = ["sulcus-nervi-ulnaris", "n-ulnaris-r"]
 texte = ["Musikantenknochen", "Musikknochen"]
 quelle = "DC Sulcus nervi ulnaris, WP Nervus ulnaris"
+kein_name = true
 
 # Wirbelkörper: HWK, BWK, LWK mit Nummer (DC Halswirbel, BWK, LWK)
 
@@ -503,6 +506,7 @@ quelle = "WP Triangulärer fibrokartilaginärer Komplex"
 ids = ["retinaculum-flexorum-manus-r", "n-medianus-r"]
 texte = ["Karpaltunnel", "Canalis carpi"]
 quelle = "DC Karpaltunnel"
+kein_name = true
 
 [[begriff]]
 ids = ["lig-bifurcatum-r"]
@@ -630,3 +634,100 @@ quelle = "DC Plexus lumbalis"
 ids = ["plexus-sacralis-r"]
 texte = ["Sakralplexus", "Kreuzbeinnervengeflecht"]
 quelle = "DC Plexus sacralis"
+
+# ================================================================ Alltag und Beschwerden: führen zur Struktur, sind nicht ihr Name
+
+[[begriff]]
+ids = ["extensor-carpi-radialis-brevis-r", "epicondylus-lateralis-humeri"]
+texte = ["Tennisarm", "Tennisellenbogen"]
+quelle = "DC Epicondylitis humeri radialis"
+kein_name = true
+
+[[begriff]]
+ids = ["epicondylus-medialis-humeri"]
+texte = ["Golferarm", "Golferellenbogen"]
+quelle = "DC Epicondylitis humeri ulnaris"
+kein_name = true
+
+[[begriff]]
+ids = ["n-medianus-r"]
+texte = ["Karpaltunnelsyndrom"]
+quelle = "ZF, DC Karpaltunnelsyndrom"
+kein_name = true
+
+[[begriff]]
+ids = ["vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+texte = ["Hexenschuss", "Lumbago"]
+quelle = "DC Lumbago, WP Hexenschuss (Schmerz im Bereich der Lendenwirbel)"
+kein_name = true
+
+[[begriff]]
+ids = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7"]
+texte = ["Schleudertrauma"]
+quelle = "DC Schleudertrauma (Weichteilverletzung im Bereich der Halswirbelsäule)"
+kein_name = true
+
+[[begriff]]
+ids = ["calcaneus-r", "aponeurosis-plantaris-r"]
+texte = ["Fersensporn"]
+quelle = "DC Fersenbein, WP Plantaraponeurose"
+kein_name = true
+
+[[begriff]]
+ids = ["capsulae-interphalangeales-pedis-r"]
+texte = ["Hammerzehe"]
+quelle = "WP Hammerzehe (Beugekontraktur im Zehenmittelgelenk)"
+kein_name = true
+
+[[begriff]]
+ids = ["rectus-abdominis-r"]
+texte = ["Sixpack", "Waschbrettbauch"]
+quelle = "DC Musculus rectus abdominis"
+kein_name = true
+
+[[begriff]]
+ids = ["larynx"]
+texte = ["Adamsapfel"]
+quelle = "DC Cartilago thyroidea, WP Kehlkopf"
+kein_name = true
+
+[[begriff]]
+ids = ["lig-inguinale-r"]
+texte = ["Leistenbruch"]
+quelle = "DC Leistenhernie (Durchtritt durch den Leistenkanal oberhalb des Leistenbandes)"
+kein_name = true
+
+[[begriff]]
+ids = ["lig-cruciatum-anterius-r", "lig-cruciatum-posterius-r"]
+texte = ["Kreuzbandriss", "Kreuzbandruptur"]
+quelle = "ZF, DC Kreuzbandruptur"
+kein_name = true
+
+[[begriff]]
+ids = ["meniscus-medialis-r", "meniscus-lateralis-r"]
+texte = ["Meniskusriss"]
+quelle = "DC Meniskusläsion"
+kein_name = true
+
+[[begriff]]
+ids = ["disci-intervertebrales"]
+texte = ["Bandscheibenvorfall"]
+quelle = "DC Bandscheibenvorfall"
+kein_name = true
+
+[[begriff]]
+ids = ["tendo-calcaneus-r"]
+texte = ["Achillessehnenriss"]
+quelle = "DC Achillessehnenruptur"
+kein_name = true
+
+[[begriff]]
+ids = ["tractus-iliotibialis-r"]
+texte = ["Läuferknie"]
+quelle = "WP Läuferknie"
+kein_name = true
+
+[[begriff]]
+ids = ["margo-anterior-tibiae"]
+texte = ["Schienbeinkante"]
+quelle = "DC Margo anterior tibiae"

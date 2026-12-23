@@ -20,6 +20,13 @@ def test_rechts_und_links_bekommen_den_begriff_nur_fuer_die_suche():
     assert all(s["suchbegriffe"] == [] for s in strukturen)  # danach wertet das Quiz
 
 
+def test_alltagsbegriffe_stehen_getrennt_von_den_namen():
+    strukturen = [struktur("patella-r"), struktur("patella-l")]
+    assert ergaenze_suchbegriffe(strukturen, [Begriff(["patella-r"], ["Sturz"], "DC X", kein_name=True)]) == []
+    assert all(s["alltag"] == ["Sturz"] and "stichworte" not in s and s["suchbegriffe"] == [] for s in strukturen)
+    assert "schon" in ergaenze_suchbegriffe(strukturen, [Begriff(["patella-r"], ["Sturz"], "DC X")])[0]
+
+
 def test_unbekannte_und_doppelte_werden_gemeldet():
     fehler = ergaenze_suchbegriffe([struktur("a", latein="Acromion")], [Begriff(["b"], ["B"], "DC X"), Begriff(["a"], ["Acromion"], "DC X")])
     assert len(fehler) == 2 and "gibt es nicht" in fehler[0] and "steht bei „a“ schon" in fehler[1]
@@ -30,7 +37,8 @@ def test_bekannter_punkt_ohne_anker_ist_kein_verstoss():
 
 
 @pytest.mark.parametrize("text", ['[[begriff]]\nids = ["a"]\ntexte = ["A"]\n', '[[begriff]]\nids = "a"\ntexte = ["A"]\nquelle = "DC A"\n',
-                                  '[[begriff]]\nids = ["a"]\ntexte = ["A"]\nquelle = "DC A"\nx = 1\n'])
+                                  '[[begriff]]\nids = ["a"]\ntexte = ["A"]\nquelle = "DC A"\nx = 1\n',
+                                  '[[begriff]]\nids = ["a"]\ntexte = ["A"]\nquelle = "DC A"\nkein_name = "ja"\n'])
 def test_unvollstaendige_eintraege_brechen_ab(tmp_path, text):
     datei = tmp_path / "s.toml"
     datei.write_text(text, encoding="utf-8")
