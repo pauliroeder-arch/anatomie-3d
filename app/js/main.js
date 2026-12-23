@@ -5,7 +5,7 @@ import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, sucheZeilen, verbinde } from "./suche.js";
 import { karteModell } from "./karte.js";
-import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
+import { AUS, EIGENES_NETZ, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
@@ -137,6 +137,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
       if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm, mit, umfeld });
+      if (gewaehlt === struktur.id && !ausblendbar(struktur)) document.querySelector("#karte .ausblenden-knopf")?.remove(); // hat doch kein Netz
     });
   }
   // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.
@@ -488,10 +489,27 @@ function nimmWeg(id) {
   if (tasten.aktiv()) return false; // in der Tast-Übung wird nichts weggenommen
   if (gefaessGetippt) return false; // der Doppeltipp galt einem Gefäß, nicht dem, was dahinter liegt; Gefäße selbst gehen nur alle zusammen aus
   if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
+  return blendeAus(id);
+}
+/** Nimmt eine Struktur weg (Doppeltipp, „Ausblenden“ in der Karte); der Chip „N ausgeblendet“ führt zurück. */
+function blendeAus(id) {
   if (!atlas.viewer?.nimmWeg(id)) return false;
   // Die Karte schließt, wenn sie zur Struktur gehört: sie selbst oder ein Knochenpunkt auf ihr.
   if (gewaehlt && (gewaehlt === id || atlas.struktur(gewaehlt)?.knochen?.includes(id))) atlas.waehle(null);
+  // Isoliert und nichts mehr übrig: Die Isolierung endet, sonst bliebe das Bild leer.
+  const bleibt = (knoten) => {
+    const netz = atlas.viewer.objekte.get(knoten);
+    return netz && anzeige[netz.userData.ebene] && !atlas.viewer.istWeg(netz.userData.id);
+  };
+  if (isolierung.an && !isolierung.ids.some(bleibt)) atlas.allesZeigen();
   return true;
+}
+/** Ob die Karte „Ausblenden“ anbietet: nur, was ein eigenes Netz hat (oder noch lädt); nicht im Quiz, in der mündlichen
+ *  Prüfung und in der Physiologie-Lektion. */
+function ausblendbar(struktur) {
+  if (!atlas.viewer || !EIGENES_NETZ.has(struktur?.typ) || atlas.quiz?.an() || atlas.pruefung?.laeuft() || atlas.physiologie?.offen()) return false;
+  if (struktur.ebene && struktur.ebene !== "knochen" && !atlas.viewer.ebenen.has(struktur.ebene)) return true; // lädt noch
+  return [...atlas.viewer.objekte.values()].some((netz) => netz.userData.id === struktur.id);
 }
 ui.verbindeEbenen({
   ebene: (name, an) => atlas.zeigeEbene(name, an),
@@ -576,6 +594,11 @@ function zeigeKarte(struktur, zusatz = "") {
     beiAuswahl: (id) => waehleAusKarte(id),
     beiSchliessen: () => atlas.waehle(null),
     beiIsolieren: atlas.viewer ? () => (isolierung.an ? atlas.allesZeigen() : atlas.isoliere()) : undefined,
+    beiAusblenden: ausblendbar(struktur)
+      ? (perTastatur) => {
+          if (blendeAus(struktur.id) && perTastatur) document.getElementById("weg-zurueck").focus();
+        }
+      : undefined,
     isoliert: isolierung.an,
     meldungen,
     // Im Quiz gibt es keinen Stern (die Karte käme sonst mit Namen und Merkliste ins Spiel).
@@ -893,6 +916,7 @@ async function ladeAnsicht() {
     atlas.viewer.nervVorrang = () => !atlas.quiz?.an() && !atlas.nervVorrangAus; // Fälle ohne gesuchten Nerv: er gewinnt nicht
     // Der Tipp auf den konstruierten Teil eines Nervs (`<id>__konstruiert`) liefert dieselbe ID wie der Nerv (userData.id).
     atlas.viewer.beiDoppeltipp(nimmWeg);
+    atlas.viewer.verdeckt = (element) => !atlas.quiz?.an() && Boolean(element.closest?.("#karte"));
     atlas.viewer.beiWeggenommen((ids) => ui.zeigeWeg(ids.length));
     atlas.viewer.beiTipp((id, ort) => {
       gefaessGetippt = false;
