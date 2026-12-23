@@ -3,7 +3,7 @@ import { DATEIEN_DER_EBENE, MODELLE } from "./modell.js";
 import { eingebetteteDaten, eingebettetesModell, modellUrls } from "./eingebettet.js";
 import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { normalisiereOrgane, organGewebe } from "./organe.js";
-import { baueIndex, suche } from "./suche.js";
+import { baueIndex, sucheZeilen } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
@@ -384,7 +384,7 @@ ui.verbindeSuche({
     text.trim() === ""
       ? [...gemerkteTreffer(), ...(atlas.quiz?.an() ? [] : tourTreffer(touren.liste()))]
       : suchindex
-        ? [...regionTreffer(suche(suchindex, text)), ...bewegungTreffer(text)]
+        ? [...regionTreffer(sucheZeilen(suchindex, text)), ...bewegungTreffer(text)]
         : [],
   waehle: (id) => {
     if (id.startsWith(BEWEGUNG_PRAEFIX)) return bewegung.oeffne(id.slice(BEWEGUNG_PRAEFIX.length));
