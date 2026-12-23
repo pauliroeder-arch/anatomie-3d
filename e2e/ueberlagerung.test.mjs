@@ -99,8 +99,7 @@ test("Schritte einer Muskelfrage (Name bis Funktion) überlappen nie, auch im Qu
     });
     assert.deepEqual(funde, [], `${width}×${height}`);
     const reihen = await seite.evaluate(() => new Set([...document.querySelectorAll(".quiz-schritt")].map((e) => Math.round(e.getBoundingClientRect().top))).size);
-    // iPhone SE quer: die Spalte ist schmaler als die fünf Wörter, dort ist eine zweite Reihe erlaubt.
-    if (width !== 667) assert.equal(reihen, 1, `${width}×${height}: alle Schritte in einer Reihe`);
+    assert.equal(reihen, 1, `${width}×${height}: alle Schritte in einer Reihe`);
   }
 });
 
