@@ -9,6 +9,7 @@ import { AUS, sichtbarVon, nachAuswahl } from "./isolieren.js";
 import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
+import { erstelleSicherung } from "./sicherungsblatt.js";
 import { erstelleHeute } from "./heuteblatt.js";
 import { erstellePruefungsblatt } from "./pruefungsblatt.js";
 import { erstelleFaelleblatt } from "./faelleblatt.js";
@@ -51,6 +52,7 @@ atlas.kamPerLink = linkEingang.wartet(); // dann drängt sich beim ersten Besuch
 const linkSeite = eigeneSeite(window, { einzeldatei: Object.keys(modellUrls(document) ?? {}).length > 0 });
 const aussprache = erstelleAussprache({ fenster: window });
 verbindeInfo({ meldungen, willkommen, version: VERSION });
+erstelleSicherung({ fortschritt, claude: window.claude }); // Lernstand als Datei sichern und laden
 erstelleTastatur({ atlas });
 let gewaehlt = null;
 let isolierung = AUS;

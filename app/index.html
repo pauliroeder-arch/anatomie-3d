@@ -1631,6 +1631,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
     <li><strong>Gemerkt</strong> und <strong>Hinweise</strong> (z. B. „Willkommen gesehen“): nur lokal in deinem Browser.</li>
     <li><strong>Meldungen</strong> und Rückmeldungen: anonym (Struktur, Text, Zeit, Version), ohne Name und Konto; für andere Nutzer der App lesbar, ohne Namen.</li>
   </ul>
+  <button type="button" id="sicherung-oeffnen" class="leise-knopf">Lernstand sichern oder laden</button>
   <h3>Rückmeldung zur App</h3>
   <div id="rueckmeldung" class="rueckmeldung" hidden>
     <div class="rueck-daumen" role="group" aria-label="Hat dir das geholfen?">
@@ -1662,6 +1663,8 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
     </button>
   </div>
   <h3>Lernstand</h3>
+  <div id="sicherung"></div>
+  <h3>Von vorn beginnen</h3>
   <p>Löscht, was als geschafft gilt, samt Wiederholungsplan. Das Modell und die Inhalte bleiben unverändert.</p>
   <button type="button" id="zuruecksetzen-start" class="gefahr-knopf">Fortschritt zurücksetzen …</button>
   <div id="zuruecksetzen-frage" class="gefahr-frage" role="group" aria-labelledby="zuruecksetzen-folge" hidden>
