@@ -30,3 +30,41 @@ export function fettTeile(text) {
   if (rest < quelle.length) teile.push({ text: quelle.slice(rest), fett: false });
   return teile;
 }
+
+const SEITEN = [
+  [/^https:\/\/flexikon\.doccheck\.com\//, "DocCheck"],
+  [/^https:\/\/de\.wikipedia\.org\//, "Wikipedia"],
+  [/^https:\/\/www\.amboss\.com\//, "AMBOSS"],
+  [/^https:\/\/www\.physio-pedia\.com\//, "Physiopedia"],
+  [/^https:\/\/www\.dr-gumpert\.de\//, "Dr. Gumpert"],
+  [/^https:\/\/wikem\.org\//, "WikEM"],
+  [/^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\//, "PubMed Central"],
+];
+/** Letzter Teil der Adresse als Titel: „…/H%C3%BCftgelenk“ → „Hüftgelenk“. */
+function seitenTitel(url) {
+  const teil = url.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
+  try {
+    return decodeURIComponent(teil).replaceAll("_", " ");
+  } catch {
+    return teil.replaceAll("_", " ");
+  }
+}
+
+/** Quellenangabe für die Anzeige → [{text, url}], `url` null = nur Text. Eine Adresse am Anfang heißt „Wikipedia:
+ *  Hüftgelenk“ (andere Seiten: Name oder Rechner), Adressen nach einem Namen („M. iliacus: … …“) nur „DocCheck · Wikipedia“. */
+export function quellenAngabe(quelle) {
+  const text = String(quelle ?? "");
+  const teile = [];
+  let rest = 0;
+  for (const m of text.matchAll(/https:\/\/\S+/g)) {
+    const [url] = m;
+    const zwischen = text.slice(rest, m.index);
+    if (zwischen) teile.push({ text: rest && !zwischen.trim() ? " · " : zwischen, url: null });
+    const seite = SEITEN.find(([muster]) => muster.test(url))?.[1] ?? new URL(url).hostname.replace(/^www\./, "");
+    const mitTitel = m.index === 0 && (seite === "DocCheck" || seite === "Wikipedia");
+    teile.push({ text: mitTitel ? `${seite}: ${seitenTitel(url)}` : seite, url });
+    rest = m.index + url.length;
+  }
+  if (rest < text.length) teile.push({ text: text.slice(rest), url: null });
+  return teile;
+}

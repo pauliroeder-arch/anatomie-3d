@@ -43,7 +43,7 @@ loesung = ["n-medianus-r"]
 modus = "eine"
 erklaerung = "Schwurhand beim Faustschluss entsteht bei proximaler Schädigung des Nerven am Ellenbogen: Flexor pollicis longus und der radiale Anteil des Flexor digitorum profundus fallen aus, dazu Pronationsschwäche und Thenaratrophie. Ring- und Kleinfinger sind nicht betroffen."
 quellen = ["zusammenfassung 8a Schwurhand", "https://flexikon.doccheck.com/de/Schwurhand", "https://flexikon.doccheck.com/de/Medianusparese"]
-hinweis = "Die Schwurhand gilt nur für die proximale Läsion; bei distaler Läsion fällt nur die Thenarmuskulatur aus (DC Medianusparese)."
+hinweis = "Die Schwurhand gilt nur für die proximale Läsion; bei distaler Läsion fällt nur die Thenarmuskulatur aus (DocCheck: Medianusparese)."
 
 [[fall]]
 id = "oe-03-krallenhand"
@@ -81,7 +81,7 @@ loesung = ["n-medianus-r", "retinaculum-flexorum-manus-r"]
 modus = "alle"
 erklaerung = "Karpaltunnelsyndrom: Der Nerv wird unter dem Retinaculum flexorum (Lig. carpi transversum) komprimiert. Die Fingerbeuger sind nicht betroffen, weil ihre Äste vor dem Tunnel abgehen; das Flaschenzeichen prüft den Abductor pollicis brevis."
 quellen = ["zusammenfassung 8b Karpaltunnelsyndrom", "zusammenfassung 2c Hand (Retinaculum flexorum)", "https://flexikon.doccheck.com/de/Karpaltunnelsyndrom", "https://flexikon.doccheck.com/de/Medianusparese"]
-hinweis = "„Karpalband = Retinaculum flexorum (Hand)“ ist die App-Bezeichnung; DC nennt als Engstelle das Ligamentum carpi transversum."
+hinweis = "„Karpalband = Retinaculum flexorum (Hand)“ ist die App-Bezeichnung; DocCheck nennt als Engstelle das Ligamentum carpi transversum."
 
 [[fall]]
 id = "oe-06-fallfinger"
@@ -107,7 +107,7 @@ loesung = ["serratus-anterior-r", "n-thoracicus-longus-r"]
 modus = "alle"
 erklaerung = "Scapula alata durch Ausfall des Serratus anterior bei Druckschädigung des N. thoracicus longus (häufigste Ursache). Seltener entsteht sie durch Ausfall des Trapezius (N. accessorius) oder der Rhomboidei und des Levator scapulae (N. dorsalis scapulae)."
 quellen = ["zusammenfassung 8a Scapula alata", "zusammenfassung 5b N. thoracicus longus", "https://flexikon.doccheck.com/de/Scapula_alata", "https://flexikon.doccheck.com/de/Nervus_thoracicus_longus"]
-hinweis = "Richtung des Abstehens: DC N. thoracicus longus nennt „medial“, DC Scapula alata „flügelartig“; beides meint den medialen Rand."
+hinweis = "Richtung des Abstehens: DocCheck nennt beim N. thoracicus longus „medial“, bei der Scapula alata „flügelartig“; beides meint den medialen Rand."
 
 [[fall]]
 id = "oe-08-schlaffer-arm-neugeborenes"
@@ -120,7 +120,7 @@ loesung = ["plexus-brachialis-r"]
 modus = "eine"
 erklaerung = "Obere Plexuslähmung (Erb-Duchenne) mit Schaden der oberen Anteile, Segmente C5–C6: Deltoideus, Biceps brachii, Teres minor u. a. fallen aus, der Handgreifreflex bleibt erhalten, weil die Handmuskeln (C8/Th1) intakt sind. Bizepssehnenreflex und Radius-Periost-Reflex fallen aus."
 quellen = ["zusammenfassung 8a Obere Plexuslähmung (Erb-Duchenne)", "https://flexikon.doccheck.com/de/Erb-L%C3%A4hmung", "https://flexikon.doccheck.com/de/Plexus_brachialis"]
-hinweis = "Segmente: DC C5–C6, WP laut Zusammenfassung 5b C4–C6. Die Aussage, die Handmuskeln seien deshalb intakt, ist eine Ableitung aus „Handgreifreflex erhalten“ (DC), nicht wörtlich zitiert."
+hinweis = "Segmente: C5–C6 (DocCheck) oder C4–C6 (Wikipedia, laut Zusammenfassung, Abschnitt 5b). Die Aussage, die Handmuskeln seien deshalb intakt, ist eine Ableitung aus „Handgreifreflex erhalten“ (DocCheck), nicht wörtlich zitiert."
 
 [[fall]]
 id = "oe-09-handmuskeln-gelaehmt"
@@ -133,7 +133,7 @@ loesung = ["plexus-brachialis-r"]
 modus = "eine"
 erklaerung = "Untere Plexuslähmung (Klumpke), Segmente C8 und Th1: Lähmung der kleinen Handmuskeln mit Atrophie und Krallenhand. Das Horner-Syndrom entsteht bei Mitbeteiligung des Halssympathikus; Ursachen sind u. a. Hyperabduktion, Geburtstrauma, Pancoast-Tumor, Skalenus-Syndrom."
 quellen = ["zusammenfassung 8a Untere Plexuslähmung (Klumpke)", "https://flexikon.doccheck.com/de/Klumpke-L%C3%A4hmung", "https://flexikon.doccheck.com/de/Plexus_brachialis"]
-hinweis = "Segmente: DC Klumpke-Lähmung C8–Th1, DC Plexus brachialis C7–Th1 (WP laut 5b C7–Th1). Abgrenzung zur Ulnarislähmung: Horner und Ausdehnung der Sensibilität."
+hinweis = "Segmente: C8–Th1 (DocCheck: Klumpke-Lähmung) oder C7–Th1 (DocCheck: Plexus brachialis; Wikipedia, laut Zusammenfassung, Abschnitt 5b). Abgrenzung zur Ulnarislähmung: Horner und Ausdehnung der Sensibilität."
 
 [[fall]]
 id = "oe-10-schulter-abduktion"
@@ -184,7 +184,7 @@ loesung = ["n-fibularis-communis-r"]
 modus = "eine"
 erklaerung = "Fallfuß/Steppergang: Der Nerv windet sich um das Collum fibulae und ist dort druckgefährdet (Gips, Überschlagen der Beine, Lagerung). Sensibilitätsstörung am lateralen Unterschenkel und Fußrücken, Druckschmerz und Tinel-Zeichen am Fibulaköpfchen."
 quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "zusammenfassung 5 Nerven (N. fibularis communis)", "https://flexikon.doccheck.com/de/Steppergang", "https://flexikon.doccheck.com/de/Peroneusparese", "https://flexikon.doccheck.com/de/Nervus_fibularis_communis"]
-hinweis = "Fallfuß kann auch bei L5-Syndrom, Ischiadicus-Schaden oder Polyneuropathie vorkommen (DC)."
+hinweis = "Fallfuß kann auch bei L5-Syndrom, Ischiadicus-Schaden oder Polyneuropathie vorkommen (DocCheck)."
 
 [[fall]]
 id = "ue-02-fersengang-unmoeglich"
@@ -209,7 +209,7 @@ loesung = ["n-fibularis-communis-r", "fibularis-longus-r", "fibularis-brevis-r"]
 modus = "alle"
 erklaerung = "Fällt der ganze N. fibularis communis aus, entfallen zusätzlich zu den Fußhebern (N. fibularis profundus) auch Fibularis longus und brevis (Pronatoren/Plantarflexoren). Es entsteht ein Spitzklumpfuß; Ursachen u. a. Fibulafraktur oder Knieluxation."
 quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "zusammenfassung 8c N. fibularis communis", "https://flexikon.doccheck.com/de/Nervus_fibularis_communis"]
-hinweis = "Die Funktionsrichtung der Fibularis-Muskeln (Pronation, Plantarflexion) steht in Abschnitt 3 der Zusammenfassung, nicht in der Klinikzeile."
+hinweis = "Die Funktionsrichtung der Fibularis-Muskeln (Pronation, Plantarflexion) steht in Abschnitt 3 der Zusammenfassung."
 
 [[fall]]
 id = "ue-04-trendelenburg"
@@ -222,7 +222,7 @@ loesung = ["n-gluteus-superior-r"]
 modus = "eine"
 erklaerung = "Trendelenburg-Zeichen: Beim Stand auf dem erkrankten Bein sinkt das Becken zur gesunden Seite. Der Nerv versorgt Gluteus medius, Gluteus minimus und Tensor fasciae latae (Injektionslähmung); er zieht durch das Foramen suprapiriforme."
 quellen = ["zusammenfassung 8a Trendelenburg-Zeichen", "zusammenfassung 5 Nerven (N. gluteus superior)", "https://flexikon.doccheck.com/de/Trendelenburg-Zeichen", "https://flexikon.doccheck.com/de/Nervus_gluteus_superior"]
-hinweis = "Weitere Ursachen laut DC: L5-Wurzel (dann auch Fuß- und Großzehenheberschwäche), Hüftluxation, geschädigtes Hüftgelenk."
+hinweis = "Weitere Ursachen laut DocCheck: L5-Wurzel (dann auch Fuß- und Großzehenheberschwäche), Hüftluxation, geschädigtes Hüftgelenk."
 
 [[fall]]
 id = "ue-05-duchenne-hinken"
@@ -233,7 +233,7 @@ frage = "Welche beiden Muskeln sind zu schwach? Zeige beide."
 fall = "Ein Mann mit Hüftdysplasie geht beidseits watschelnd. Im Gang sackt das Becken zur Spielbeinseite ab, während sich der Rumpf kompensatorisch zum Standbein neigt."
 loesung = ["gluteus-medius-r", "gluteus-minimus-r"]
 modus = "alle"
-erklaerung = "Duchenne-Hinken: schwache Abduktoren (Gluteus medius und minimus), der Rumpf neigt sich zum Standbein; beidseitiger Ausfall gibt den Watschelgang. Ursachen laut DC u. a. Coxa valga/vara, Hüftdysplasie, Hüftluxation, Schaden des N. gluteus superior."
+erklaerung = "Duchenne-Hinken: schwache Abduktoren (Gluteus medius und minimus), der Rumpf neigt sich zum Standbein; beidseitiger Ausfall gibt den Watschelgang. Ursachen laut DocCheck u. a. Coxa valga/vara, Hüftdysplasie, Hüftluxation, Schaden des N. gluteus superior."
 quellen = ["zusammenfassung 8a Duchenne-Hinken", "zusammenfassung 8c Gluteus medius", "https://flexikon.doccheck.com/de/Duchenne-Hinken", "https://flexikon.doccheck.com/de/Musculus_gluteus_medius"]
 
 [[fall]]
@@ -271,7 +271,7 @@ loesung = ["n-tibialis-r"]
 modus = "eine"
 erklaerung = "Bei Schädigung in der Kniekehle fallen Triceps surae, tiefe Flexoren und alle kurzen Fußsohlenmuskeln aus (die Äste zu den ischiokruralen Muskeln gehen schon am Oberschenkel ab); Zehenstand/Zehengang sind unmöglich, der Fuß steht als Hackenfuß."
 quellen = ["zusammenfassung 8a Lähmung N. tibialis", "https://flexikon.doccheck.com/de/Nervus_tibialis"]
-hinweis = "Die Ursache „Verletzung in der Kniekehle“ im Falltext ist aus dem Verlauf (Fossa poplitea, Abschnitt 5) abgeleitet; die Quelle nennt für die Lähmung keine bestimmte Ursache."
+hinweis = "Die Ursache „Verletzung in der Kniekehle“ im Falltext ist aus dem Verlauf (Fossa poplitea, Zusammenfassung, Abschnitt 5) abgeleitet; die Quelle nennt für die Lähmung keine bestimmte Ursache."
 
 [[fall]]
 id = "ue-09-peitschenknall"
@@ -296,7 +296,7 @@ loesung = ["n-tibialis-r"]
 modus = "eine"
 erklaerung = "Hinteres Tarsaltunnelsyndrom: Der Nerv wird im Tarsaltunnel (Canalis malleolaris) unter dem Retinaculum mm. flexorum komprimiert. Folgen: Schmerzen und Sensibilitätsstörungen an medialem Fußrand und Fußsohle, bei ausgeprägtem Befund Parese der kurzen Fußmuskeln (gestörte Zehenspreizung, Krallenfuß)."
 quellen = ["zusammenfassung 5 Durchtrittsstellen (Tarsaltunnel)", "zusammenfassung 8c N. tibialis", "https://flexikon.doccheck.com/de/Tarsaltunnelsyndrom", "https://flexikon.doccheck.com/de/Nervus_tibialis"]
-hinweis = "Der Tarsaltunnel selbst (Retinaculum mm. flexorum pedis) ist im Modell keine eigene Struktur; als Lösung gilt der Nerv. Das vordere Tarsaltunnelsyndrom betrifft dagegen den N. fibularis profundus (DC)."
+hinweis = "Der Tarsaltunnel selbst (Retinaculum mm. flexorum pedis) ist im Modell keine eigene Struktur; als Lösung gilt der Nerv. Das vordere Tarsaltunnelsyndrom betrifft dagegen den N. fibularis profundus (DocCheck)."
 
 [[fall]]
 id = "ue-11-meralgia"
@@ -309,7 +309,7 @@ loesung = ["n-cutaneus-femoris-lateralis-r"]
 modus = "eine"
 erklaerung = "Meralgia paraesthetica: Kompression des N. cutaneus femoris lateralis (L2–L3) unter dem Leistenband bzw. beim Durchtritt zwischen den Fasern der schrägen Bauchmuskeln. Der Nerv ist rein sensibel und versorgt die Haut an der Außenseite des Oberschenkels; deshalb gibt es keine Lähmung."
 quellen = ["zusammenfassung 5 Nerven (N. cutaneus femoris lateralis)", "https://flexikon.doccheck.com/de/Meralgia_paraesthetica"]
-hinweis = "Die Klinik (Meralgia paraesthetica) steht nicht in Abschnitt 8 der Zusammenfassung, sondern wurde ergänzend aus DC/WP gelesen; „keine Lähmung“ folgt aus „rein sensibel“."
+hinweis = "Die Klinik (Meralgia paraesthetica) steht nicht in Abschnitt 8 der Zusammenfassung, sondern wurde ergänzend bei DocCheck und Wikipedia gelesen; „keine Lähmung“ folgt aus „rein sensibel“."
 
 [[fall]]
 id = "ue-12-lachman"
@@ -359,7 +359,7 @@ loesung = ["lig-talofibulare-anterius-r"]
 modus = "eine"
 erklaerung = "Die Außenbandruptur ist die häufigste Bandverletzung; zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten. Zum Ausschluss einer Fraktur wird geröntgt."
 quellen = ["zusammenfassung 8b Außenbandruptur OSG", "https://flexikon.doccheck.com/de/Au%C3%9Fenbandruptur"]
-hinweis = "DC nennt die drei Außenbänder im Text beim „unteren“ Sprunggelenk, die Untersuchung aber am „oberen“ Sprunggelenk."
+hinweis = "DocCheck nennt die drei Außenbänder im Text beim „unteren“ Sprunggelenk, die Untersuchung aber am „oberen“ Sprunggelenk."
 
 [[fall]]
 id = "ue-16-bein-verkuerzt-aussen"
@@ -384,7 +384,7 @@ loesung = ["piriformis-r", "n-ischiadicus-r"]
 modus = "alle"
 erklaerung = "Piriformis-Syndrom: Irritation des N. ischiadicus durch den Piriformis; eine tennisballgroße Schwellung im Gesäß kann auf eine Piriformis-Kontraktur hinweisen. Der Nerv zieht durch das Foramen infrapiriforme unter dem Gluteus maximus nach unten."
 quellen = ["zusammenfassung 8c Piriformis, N. ischiadicus", "https://flexikon.doccheck.com/de/Musculus_piriformis", "https://flexikon.doccheck.com/de/Nervus_ischiadicus"]
-hinweis = "Die tennisballgroße Schwellung nennt DC im Artikel Gluteus maximus als möglichen Hinweis."
+hinweis = "Die tennisballgroße Schwellung nennt DocCheck im Artikel Gluteus maximus als möglichen Hinweis."
 
 [[fall]]
 id = "ue-18-leistenschmerz-adduktion"
@@ -437,7 +437,7 @@ loesung = ["psoas-major-r", "iliacus-r"]
 modus = "alle"
 erklaerung = "Psoas-Zeichen: Schmerz im rechten Unterbauch beim Beugen des Oberschenkels weist auf eine Appendizitis hin. Der Iliopsoas besteht aus Psoas major und Iliacus; weitere Klinik: Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz), Bursitis."
 quellen = ["zusammenfassung 8c Iliopsoas", "https://flexikon.doccheck.com/de/Musculus_iliopsoas", "https://de.wikipedia.org/wiki/Musculus_iliopsoas", "https://flexikon.doccheck.com/de/Psoaszeichen"]
-hinweis = "DC nennt beim Psoas-Zeichen nur den Psoas major, WP den ganzen Iliopsoas. Die Zuordnung zur Appendizitis ist nicht Teil der Lösung."
+hinweis = "DocCheck nennt beim Psoas-Zeichen nur den Psoas major, Wikipedia den ganzen Iliopsoas. Die Zuordnung zur Appendizitis ist nicht Teil der Lösung."
 
 [[fall]]
 id = "rumpf-04-schulter-haengt"

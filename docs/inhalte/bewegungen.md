@@ -11,6 +11,8 @@ Stand 18.12.2026. Datengrundlage für die Quizfragen „Welche Muskeln arbeiten 
 - **A3b** = Spalte „Funktion“ in Abschnitt 3b (Arm und Rumpf), dort selbst mit DC/WP belegt (Abschnitt 3b nennt keine Skript-Tabelle; Abschnitt 4 deckt nur das Bein ab).
 - **DC** = [DocCheck Flexikon](https://flexikon.doccheck.com/de/), **WP** = [deutsche Wikipedia](https://de.wikipedia.org/), jeweils mit Link in der Zeile oder unter der Tabelle.
 
+Diese Kürzel sind nur für die Pflege. In `content/bewegungen.toml` stehen sie unter `herkunft_muskeln`; die App zeigt nur `quellen` (Klartext und Links).
+
 **Einteilung der Spalten** (damit die App sie einheitlich liest):
 
 - **Agonisten** = bei A4 die mit „1.“ und „2.“ nummerierten Muskeln. Nennt A4 keine Nummern (Knie, Zehen), gelten alle genannten Hauptmuskeln als Agonisten (Hinweis darunter). Bei Arm und Rumpf gelten Muskeln als Agonisten, deren Funktion in A3b als Hauptfunktion (z. B. „stärkster“, „wichtigster“, „Hauptarbeit“) oder als erste Aufgabe genannt ist.

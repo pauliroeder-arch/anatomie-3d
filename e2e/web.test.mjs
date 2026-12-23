@@ -52,6 +52,13 @@ test("Web-Ausgabe unter /lernatlas/: Modelle relativ geladen, Bild steht, Suche 
   assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.has("gluteus-maximus-r")), true);
   assert.ok(eigene.includes("/lernatlas/models/knochen.glb"), "Knochenmodell kommt relativ aus models/");
   assert.ok(eigene.includes("/lernatlas/models/muskeln.glb"), "Muskelmodell kommt relativ aus models/");
+  assert.ok(!eigene.some((p) => p.endsWith("gefaesse.glb")), "Gefäße laden erst bei Bedarf");
+  await seite.locator("#suche").fill("Halsschlagader");
+  await seite.locator("#suche").press("Enter");
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), "a-carotis-communis-r");
+  await seite.waitForFunction(() => window.__atlas.gefaesse.netz());
+  assert.ok(eigene.includes("/lernatlas/models/gefaesse.glb"), "Gefäßmodell kommt relativ aus models/");
+  assert.ok(!eigene.some((p) => p.endsWith(".json")), "alle Texte stehen in der Seite");
   assert.ok(eigene.every((p) => p.startsWith("/lernatlas/")), `Anfrage außerhalb des Unterordners: ${eigene.filter((p) => !p.startsWith("/lernatlas/"))}`);
   assert.deepEqual(konsolenfehler, []);
   assert.deepEqual(fremde, []);

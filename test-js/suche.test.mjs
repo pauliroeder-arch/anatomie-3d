@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { damerau, baueIndex, suche } from "../app/js/suche.js";
-import { MESSLISTE, fehlschlaege } from "./suche-messliste.mjs";
+import { damerau, baueIndex, suche, sucheZeilen } from "../app/js/suche.js";
+import { MESSLISTE, OHNE_TREFFER, fehlschlaege } from "./suche-messliste.mjs";
 
 const A = [[0, 0, 0]];
 const punkt = (id, latein, deutsch = "", suchbegriffe = [], anker = A) => ({ id, typ: "punkt", latein, deutsch, suchbegriffe, anker });
@@ -272,5 +272,66 @@ test("Messliste: jede übliche Eingabe findet die richtigen Strukturen", () => {
   const bekannt = new Set(ECHT.eintraege.map((e) => e.id));
   assert.deepEqual(MESSLISTE.flatMap(([, soll]) => soll).filter((id) => !bekannt.has(id)), [], "unbekannte IDs in der Messliste");
   assert.ok(MESSLISTE.length >= 200);
-  assert.deepEqual(fehlschlaege((eingabe) => suche(ECHT, eingabe)), []);
+  assert.deepEqual(fehlschlaege((eingabe) => sucheZeilen(ECHT, eingabe)), []);
+});
+
+// ---------- Eine Zeile je Struktur, Seite als Knopf ----------
+const paar = (id, latein, deutsch = "") => [{ ...knochen(`${id}-r`, latein, deutsch), seite: "rechts" }, { ...knochen(`${id}-l`, latein, deutsch), seite: "links" }];
+
+test("Zeilen: rechts und links stehen in einer Zeile, ohne Angabe gilt rechts; Mitte hat keine Seiten", () => {
+  const index = baueIndex([...paar("femur", "Femur", "Oberschenkelknochen"), knochen("os-sacrum", "Os sacrum", "Kreuzbein")]);
+  const zeile = { id: "femur-r", latein: "Femur", deutsch: "Oberschenkelknochen", typ: "knochen", seite: "rechts", seiten: { rechts: "femur-r", links: "femur-l" } };
+  assert.deepEqual(sucheZeilen(index, "femur"), [zeile]);
+  assert.deepEqual(sucheZeilen(index, "sacrum"), [{ id: "os-sacrum", latein: "Os sacrum", deutsch: "Kreuzbein", typ: "knochen" }]);
+  for (const q of ["femur links", "Femur l", "femur li", "femur, link", "linker Femur", "links Femur", "Oberschenkelknochen links"]) {
+    assert.deepEqual(sucheZeilen(index, q), [{ ...zeile, id: "femur-l", seite: "links" }], q);
+  }
+  for (const q of ["femur rechts", "femur r", "rechter femur"]) assert.deepEqual(sucheZeilen(index, q), [zeile], q);
+  assert.equal(sucheZeilen(index, "sacrum links")[0].seite, undefined);
+  assert.deepEqual(sucheZeilen(index, "links"), []);
+});
+
+test("Zeilen: ein „l“ am Ende bleibt der Anfang eines Worts, wenn es dazu passt", () => {
+  assert.equal(sucheZeilen(ECHT, "epicondylus l")[0].id, "epicondylus-lateralis");
+  assert.equal(sucheZeilen(ECHT, "epicondylus l")[0].seite, "rechts");
+  assert.equal(sucheZeilen(ECHT, "linke Lunge")[0].id, "pulmo-sinister");
+});
+
+test("Zeilen: gleiche Reihenfolge wie die einzelnen Treffer, bis zu sechs Zeilen", () => {
+  for (const [eingabe] of MESSLISTE.filter(([q]) => !/link|rechts| l$/.test(q))) {
+    const zeilen = sucheZeilen(ECHT, eingabe);
+    const einzeln = suche(ECHT, eingabe, 400);
+    const reihe = [];
+    for (const { id } of einzeln) if (!zeilen.slice(0, reihe.length).some((z) => Object.values(z.seiten ?? {}).includes(id))) reihe.push(id);
+    assert.deepEqual(zeilen.map((z) => z.id), reihe.slice(0, zeilen.length), eingabe);
+  }
+  assert.equal(sucheZeilen(ECHT, "os").length, 6);
+  assert.equal(sucheZeilen(ECHT, "Kapsel").length, 13);
+});
+
+// ---------- Alltag und Beschwerden ----------
+test("Alltagsbegriffe sagen, warum der Treffer kommt; der eigene Name braucht das nicht", () => {
+  const treffer = sucheZeilen(ECHT, "Tennisarm");
+  assert.deepEqual(treffer.map((t) => t.wegen), ["Tennisarm", "Tennisarm"]);
+  assert.equal(sucheZeilen(ECHT, "tennis")[0].wegen, "Tennisarm");
+  assert.equal(sucheZeilen(ECHT, "Tenisarm")[0].wegen, "Tennisarm");
+  assert.ok(sucheZeilen(ECHT, "Karpaltunnel").slice(0, 4).every((t) => t.wegen === "Karpaltunnel"));
+  assert.equal(sucheZeilen(ECHT, "Karpaltunnel")[0].id, "n-medianus-r");
+  for (const q of ["Kreuzband", "Achillessehne", "Femur", "Kniestrecker"]) assert.ok(sucheZeilen(ECHT, q).every((t) => !("wegen" in t)), q);
+});
+
+test("Alltagsbegriffe gehen nicht vor Namen: Anfänge stehen hinter allen Namen, die passen", () => {
+  const index = baueIndex([
+    { ...knochen("band", "Ligamentum", "vorderes Kreuzband"), alltag: ["Kreuzbandriss"] }, { ...knochen("x", "Abc"), alltag: ["Kreuzweh"] }, knochen("bein", "Os sacrum", "Kreuzbein"),
+  ]);
+  assert.deepEqual(ids(index, "kreuz"), ["bein", "band", "x"]);
+  assert.equal(suche(index, "Kreuzband")[0].wegen, undefined);
+  assert.equal(suche(index, "Kreuzbandriss")[0].wegen, "Kreuzbandriss");
+});
+
+test("Tippfehler in zusammengesetzten Wörtern: nur ein Teil darf abweichen, nichts wird dazuerfunden", () => {
+  assert.deepEqual(ids(HUELLEN, "Schulterkapsl"), ["capsula-humeri-r"]);
+  assert.deepEqual(ids(HUELLEN, "Schleimbeutl Knie"), ["bursa-anserina-r"]);
+  assert.deepEqual(ids(HUELLEN, "Schultrkapsl"), []);
+  for (const q of OHNE_TREFFER) assert.deepEqual(ids(ECHT, q), [], q);
 });
