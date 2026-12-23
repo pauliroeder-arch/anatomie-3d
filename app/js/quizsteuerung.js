@@ -1,9 +1,9 @@
 // Quiz-Steuerung: verbindet Atlas, Oberfläche und Quiz-Logik: freies Üben und die Abfrage-Runde zu 10.
 import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
-import { vorgabe } from "./leitner.js";
-import { kapitelId } from "./heute.js";
-import { aktuelle, beantworte, fertig, neuerStapelGeordnet, standText } from "./stapel.js";
+import { tagVon, vorgabe } from "./leitner.js";
+import { kapitelId, tagesStand } from "./heute.js";
+import { aktuelle, anteil, beantworte, fertig, neuerStapelGeordnet, offene, standText } from "./stapel.js";
 import { FOKUS_PRAEFIX, erstelleFokus, fokusFrage } from "./fokus.js";
 import { normalisiere } from "./text.js";
 import { erstelleAntwortarten } from "./antwortarten.js";
@@ -12,6 +12,7 @@ const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
 const NUR_LOKAL = "Fortschritt bleibt in diesem Browser auf diesem Gerät.";
 const START_ZEIT = 8000; // so lange wartet „Abfrage starten“ auf den gespeicherten Fortschritt
 const START_ABBRUCH = "Der Speicher antwortet nicht. Die Abfrage wurde abgebrochen – versuche es gleich noch einmal.";
+const RUNDE = 10; // so viele Fragen hat eine Runde höchstens
 const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte, `fortschritt` =
@@ -39,6 +40,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   let stapel = null;
   // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
   let lauf = 0;
+  // Welche Seite (links oder rechts) in der Runde gefragt wurde: Schlüssel → { id, text }, für die Namen am Ende.
+  let gefragt = new Map();
+  // Am Stapelende eine Karte geöffnet: hierhin geht es nach dem Schließen zurück.
+  let zurueckZumEnde = null;
   // Einmalige Meldung in der Hinweiszeile der Leiste; verschwindet mit dem nächsten Start oder Quiz aus.
   let meldung = "";
 
@@ -60,13 +65,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   function zeigeStand() {
     if (!an) return;
     const gesamt = gesamtText();
-    let text;
-    if (gesamt === null) text = "Schalte eine Ebene ein.";
-    else if (stapel) text = fokus ? `Fokus: ${fokus.titel} · ${standText(stapel)} · ${gesamt}` : `${standText(stapel)} · ${gesamt}`;
-    else if (runde) text = fokus ? `Fokus: ${fokus.titel} · Alles geschafft · ${gesamt}` : `Alles geschafft · ${gesamt}`;
-    else text = `Tippe eine Struktur an. · ${gesamt}`;
+    const text = gesamt === null ? "Schalte eine Ebene ein." : stapel ? standText(stapel) : runde ? "Alles geschafft" : "Tippe eine Struktur an.";
     const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel)).length;
-    ui.zeigeQuizStand({ text, runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
+    ui.zeigeQuizStand({ bereich: fokus && gesamt !== null ? `Fokus: ${fokus.titel}` : "", text, zahl: gesamt ?? "", ...(runde ? { anteil: stapel ? anteil(stapel) : 1 } : {}), runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {
@@ -120,6 +121,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
               }
               return;
             }
+            ui.quizKarte.verberge(); // die Infokarte bekommt ein leeres Blatt ohne Quiz-Maße
             atlas.waehle(struktur.id, { fliegen: false, quiz: true });
           },
         },
@@ -163,7 +165,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
         // In der Runde schließt Escape nichts.
         ...(fertigMit ? {} : { beiSchliessen: () => tipp(null) }),
       });
-      if (aufgleiten && !fokus) atlas.quizRahme?.(struktur); // das Blatt der Auflösung ist höher: das Gefragte darüber zeigen
+      if (aufgleiten) atlas.quizRahme?.(struktur); // das Blatt der Auflösung ist höher: das Gefragte darüber zeigen (auch im Fokus)
     };
     zeichne();
   }
@@ -218,6 +220,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     lauf += 1;
     runden = null;
     rundenEnde = null;
+    zurueckZumEnde = null;
+    gefragt = new Map();
     if (fokus) {
       fokus = null;
       atlas.fokusAus?.();
@@ -230,12 +234,15 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     atlas.waehle(null, { karte: false });
   }
 
-  /** Stapelende (oder „alles geschafft“, wenn es nichts Offenes gab). */
+  /** Stapelende (oder „alles geschafft“, wenn es nichts Offenes gab): Bilanz, was noch nicht saß, und der nächste Schritt. */
   function zeigeEnde(alles) {
     lauf += 1;
     aktuell = null;
+    zurueckZumEnde = null;
     atlas.waehle(null, { karte: false });
     const keys = bereichSchluessel();
+    const fehler = stapel ? offene(stapel) : [];
+    const zuEnde = rundenEnde;
     ui.quizKarte.zeigeStapelEnde(
       {
         ersterVersuchRichtig: stapel?.ersterVersuchRichtig ?? 0,
@@ -243,11 +250,20 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
         geschafft: fortschritt.anzahlVon(keys),
         gesamt: keys.length,
         allesGeschafft: alles,
+        fehler: fehler.map((key) => ({ key, text: gefragt.get(key)?.text ?? key })),
+        weitere: Math.min(RUNDE, offenIn(keys, fehler).length),
+        zielErreicht: tagesStand(fortschritt.heute(), tagVon(fortschritt.jetzt())).erreicht,
         fokus: fokus?.titel ?? "",
-        beendenText: rundenEnde?.text ?? "",
+        beendenText: zuEnde?.text ?? "",
       },
       {
-        beiNaechste: () => starteRunde({ behalte: true }),
+        beiNaechste: () => starteRunde({ behalte: true, ohne: fehler }),
+        beiFehler: () => starteRunde({ behalte: true, nur: fehler }),
+        beiStruktur: (key) => zeigeKarteVomEnde(key, alles),
+        beiFertig: () => {
+          beendeRunde({ zurueck: false });
+          ui.quizAus?.();
+        },
         beiBeenden: () => beendeRunde(),
         beiVonVorn: async () => {
           await fortschritt.bereit;
@@ -257,6 +273,21 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       },
     );
     zeigeStand();
+  }
+
+  /** Fällige und neue Schlüssel, ohne die aus `ohne`. */
+  const offenIn = (keys, ohne = []) => {
+    const weg = new Set(ohne);
+    return [...fortschritt.faellige(keys), ...fortschritt.neue(keys)].filter((key) => !weg.has(key));
+  };
+
+  /** Ein Name aus „Das saß noch nicht“: seine Karte öffnen; Schließen führt zurück zum Stapelende. */
+  function zeigeKarteVomEnde(key, alles) {
+    const id = gefragt.get(key)?.id;
+    if (!id) return;
+    ui.quizKarte.verberge();
+    atlas.waehle(id, { quiz: true });
+    zurueckZumEnde = () => zeigeEnde(alles);
   }
 
   /** Aktuelle Frage des Stapels stellen. Ist ihre Ebene aus, wird sie erst eingeschaltet. */
@@ -287,13 +318,14 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     }
     fragenDaten ??= frage(struktur, kontext.nachId);
     aktuell = struktur.id;
+    gefragt.set(key, { id: struktur.id, text: fragenDaten.ueberschrift ?? struktur.latein });
     // Im Fokus fliegt die Kamera nicht zur Struktur, sondern bleibt auf dem Fokus-Bereich; die Struktur leuchtet.
     const zeigeStruktur = () => atlas.waehle(struktur.id, { fliegen: !fokus, karte: false, schild: false, ohneGebiet: true, glimm: Boolean(fokus) });
     const nachBlatt = () => {
       // Knochenfragen: der Knochen isoliert, im freien Bereich über dem Blatt gerahmt (nach dem Blatt steht dieser fest)
       const isoliert = atlas.quizZeige?.(struktur);
       if (!fokus) return isoliert;
-      if (!isoliert) atlas.fokusRahmen?.();
+      if (!isoliert) atlas.fokusRahmen?.(struktur);
       atlas.fokusRing?.(struktur);
       return true;
     };
@@ -326,7 +358,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   }
 
   /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. Mit `{ schluessel: [...] }` nur aus diesen
-   *  (Kapitel-Quiz, „Wiederholen“); `{ behalte: true }` führt eine solche Runde fort („Nächste 10“). */
+   *  (Kapitel-Quiz, „Wiederholen“); `{ behalte: true }` führt eine solche Runde fort: „Weiter üben“ ohne die Schlüssel in
+   *  `ohne`, „Noch mal die Fehler“ nur mit denen in `nur`. */
   async function starteRunde(optionen = {}) {
     if (!an || startet) return;
     if (!optionen.behalte) runden = Array.isArray(optionen.schluessel) ? new Set(optionen.schluessel) : null;
@@ -353,8 +386,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     }
     const schluesselListe = bereichSchluessel();
     if (!schluesselListe.length) return zeigeStand();
-    const faellig = fortschritt.faellige(schluesselListe);
-    const neue = fortschritt.neue(schluesselListe);
+    const weg = new Set(optionen.ohne ?? []);
+    const faellig = optionen.nur ?? fortschritt.faellige(schluesselListe).filter((key) => !weg.has(key));
+    const neue = optionen.nur ? [] : fortschritt.neue(schluesselListe).filter((key) => !weg.has(key));
     lauf += 1;
     meldung = "";
     if (fokus) {
@@ -370,13 +404,15 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       if (!an || nr !== lauf) return;
     }
     runde = true;
+    gefragt = new Map();
+    zurueckZumEnde = null;
     ui.quizKarte.verberge();
     atlas.setzeTippZiel(() => {}); // Tipps wählen in der Runde nichts
     if (!faellig.length && !neue.length) {
       stapel = null;
       return zeigeEnde(true);
     }
-    stapel = neuerStapelGeordnet(faellig, neue, zufall);
+    stapel = neuerStapelGeordnet(faellig, neue, zufall, RUNDE);
     return stelleFrage();
   }
 
@@ -415,10 +451,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     });
   }
 
-  /** Runde beenden: zurück ins freie Üben; Geschafftes bleibt. */
-  function beendeRunde() {
+  /** Runde beenden: zurück ins freie Üben (oder dorthin, wo sie begann); Geschafftes bleibt. */
+  function beendeRunde({ zurueck = true } = {}) {
     if (!runde) return;
-    const danach = rundenEnde?.beiEnde;
+    const danach = zurueck ? rundenEnde?.beiEnde : null;
     runden = null;
     raeume();
     if (an) atlas.setzeTippZiel((id) => tipp(id));
@@ -481,7 +517,13 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     /** Antwortart des Geräts („zeigen“, „chips“, „karte“, „frei“); gilt ab der nächsten Frage. */
     antwortart: () => arten.art(),
     setzeAntwortart: (art) => arten.setzeArt(art),
-    beendeRunde,
+    beendeRunde: () => beendeRunde(),
+    /** Die am Stapelende geöffnete Karte wird geschlossen: das Ende steht wieder da. false, wenn es keine war. */
+    karteZu() {
+      const zeige = zurueckZumEnde;
+      zeige?.();
+      return Boolean(zeige);
+    },
     setzeZurueck,
     stelleWiederHer,
     /** Zahl der abfragbaren Strukturen (alle Ebenen): so viele löscht „Fortschritt zurücksetzen“. */

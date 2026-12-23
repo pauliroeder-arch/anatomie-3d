@@ -512,30 +512,38 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
       element("quizleiste").hidden = !an;
       suchfeld.leere();
     },
+    /** Quiz über den Schalter ausschalten: derselbe Weg wie von Hand. */
+    quizAus() {
+      const schalter = element("quiz-an");
+      if (!schalter.checked) return;
+      schalter.checked = false;
+      schalter.dispatchEvent(new dokument.defaultView.Event("change", { bubbles: true }));
+    },
     /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)
      *  und der Hinweis (leer = verborgen); `faellig` > 0 zeigt die Pille „Heute fällig: N“; `laedt` zeigt am Startknopf den Ladering. Alles nur per textContent. */
-    zeigeQuizStand({ text, runde = false, hinweis = "", faellig = 0, laedt = false, fokus = false }) {
-      // Eine Aussage je Zeile: Anweisung, darunter der Stand mit Balken; der Text bleibt als Ganzes lesbar.
+    zeigeQuizStand({ text, zahl = "", bereich = "", anteil, runde = false, hinweis = "", faellig = 0, laedt = false, fokus = false }) {
+      // Eine Aussage je Zeile: Fokus (`bereich`), Anweisung oder Stand der Runde (`text`), darunter `zahl`; der Text bleibt
+      // als Ganzes lesbar („Fokus: Femur · Frage 1 von 10 · 0 von 68 geschafft“).
       const stand = element("quiz-stand");
-      const [anweisung, ...rest] = text.split(" · ");
-      const zahl = rest.join(" · ");
-      const anweisungsTeil = dokument.createElement("span");
-      anweisungsTeil.className = "quiz-anweisung";
-      anweisungsTeil.textContent = anweisung;
-      stand.replaceChildren(anweisungsTeil);
-      if (zahl) {
-        const trenner = dokument.createElement("span");
-        trenner.className = "nur-vorlesen";
-        trenner.textContent = " · ";
-        const zahlTeil = dokument.createElement("span");
-        zahlTeil.className = "quiz-zahl";
-        zahlTeil.textContent = zahl;
-        stand.append(trenner, zahlTeil);
-      }
+      const teile = [["quiz-bereich", bereich], ["quiz-anweisung", text], ["quiz-zahl", zahl]].filter(([, t]) => t);
+      stand.replaceChildren(
+        ...teile.flatMap(([klasse, inhalt], i) => {
+          const teil = dokument.createElement("span");
+          teil.className = klasse;
+          teil.textContent = inhalt;
+          if (!i) return [teil];
+          const trenner = dokument.createElement("span");
+          trenner.className = "nur-vorlesen";
+          trenner.textContent = " · ";
+          return [trenner, teil];
+        }),
+      );
+      // Balken: in der Runde `anteil` (0…1, läuft nie zurück), sonst „x von y geschafft“ aus `zahl`
       const [, geschafft, gesamt] = zahl.match(/(\d+) von (\d+)/) ?? [];
+      const voll = anteil ?? (gesamt ? Number(geschafft) / Number(gesamt) : null);
       const balken = element("quiz-balken");
-      balken.hidden = !gesamt;
-      if (gesamt) balken.style.setProperty("--anteil", String(Math.min(1, Number(geschafft) / Number(gesamt))));
+      balken.hidden = voll === null;
+      if (voll !== null) balken.style.setProperty("--anteil", String(Math.min(1, voll)));
       const pille = element("quiz-faellig");
       pille.hidden = !(faellig > 0);
       pille.textContent = `Heute fällig: ${faellig}`;

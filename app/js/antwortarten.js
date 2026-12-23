@@ -161,7 +161,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
           const richtig = ergebnisse.every((e) => e.richtig);
           const fehl = ergebnisse.some((e) => (e.fehl ?? 0) > 0);
           beiErgebnis({
-            wertungen: schritte.map((s, i) => ({ feld: s.name, antwort: ergebnisse[i].antwort, richtig: ergebnisse[i].richtig, hinweis: ergebnisse[i].hinweis ?? "" })),
+            wertungen: schritte.map((s, i) => ({ feld: s.name, antwort: ergebnisse[i].antwort, richtig: ergebnisse[i].richtig, hinweis: ergebnisse[i].hinweis ?? "", eingegeben: ergebnisse[i].eingegeben !== false })),
             fragenDaten: { ...fragenDaten, felder: schritte.map((s) => ({ name: s.name, titel: s.titel, loesung: s.loesung, pruefung: "auto" })) },
             // Richtig erst nach Fehltipps: eher „Schwer“ als „Gut“
             note: richtig && fehl ? "schwer" : null,
@@ -177,7 +177,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
       zeigeStruktur();
       const inhalt = karteninhalt(struktur, atlas.daten?.quellen ?? {});
       ui.quizKarte.zeigeEigene((element) => {
-        blatt = zeigeKarteikarte(element, { inhalt, artWahl: { ...artWahl, art: "karte" }, beiNote: (note) => beiErgebnis({ nurNote: note }) });
+        blatt = zeigeKarteikarte(element, { inhalt, artWahl: { ...artWahl, art: "karte" }, beiNote: (note) => beiErgebnis({ nurNote: note }), beiAufdecken: () => nachAntwort() });
       }, beiSchliessen);
       nachBlatt();
     }
