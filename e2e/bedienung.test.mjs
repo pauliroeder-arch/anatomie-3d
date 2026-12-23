@@ -143,3 +143,27 @@ test("Info: oben „So geht’s“ mit den Gesten, darunter Quellen und Lizenzen
   for (const wort of ["BodyParts3D, © The Database Center for Life Science", "CC BY-SA 2.1 JP", "three.js", "Literata"]) assert.ok(auf.includes(wort), `„${wort}“ fehlt`);
   assert.ok((await dialog.locator("#quellen-liste li").count()) > 5);
 });
+
+for (const breite of [320, 375]) {
+  test(`Kopfzeile bei ${breite} px: „Heute“ ragt nicht in den Quiz-Knopf, auch nicht mit Serie`, { timeout: 90_000 }, async (t) => {
+    const seite = await oeffne(t, [breite, 568]);
+    const pruefe = async (wann) => {
+      await seite.waitForTimeout(200);
+      const chip = await seite.locator("#heute-chip").evaluate((e) => ({ innen: e.scrollWidth, aussen: e.clientWidth, b: e.offsetWidth, h: e.offsetHeight }));
+      assert.ok(chip.innen <= chip.aussen + 1, `${wann}: Inhalt ${chip.innen} px in ${chip.aussen} px`);
+      assert.ok(chip.b >= 44 && chip.h >= 44, `${wann}: Tippfläche ${chip.b}×${chip.h}`);
+      const kaesten = [];
+      for (const s of ["#suche-knopf", "#heute-chip", ".quiz-schalter", "#quellen-knopf"]) kaesten.push(await kasten(seite.locator(s)));
+      kaesten.forEach((a, i) => kaesten.slice(i + 1).forEach((b) => assert.ok(!schneidet(a, b), `${wann}: Kopfzeile übereinander`)));
+    };
+    await pruefe("neu");
+    await seite.evaluate(() => {
+      const serie = document.createElement("span");
+      serie.className = "heute-chip-serie";
+      serie.textContent = "12 Tage";
+      document.getElementById("heute-chip").append(serie);
+      window.dispatchEvent(new Event("resize"));
+    });
+    await pruefe("mit Serie");
+  });
+}
