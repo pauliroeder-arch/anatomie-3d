@@ -152,3 +152,73 @@ for (const s of ["r", "l"]) {
       assert.equal(ecken("nerven", `${id}-${s}`).filter((p) => p.y > 580 && p.y < 870 && steckt(p, femur)).length, 0, id);
   });
 }
+
+/** Wie viele getrennte Ringe hat das Gefäß auf dieser Höhe? Umrisspunkte, die höchstens `weit` mm auseinanderliegen, gehören zusammen. */
+function ringe(id, hoehe, weit) {
+  const offen = schnitt("gefaesse", id, hoehe);
+  let zahl = 0;
+  while (offen.length) {
+    zahl += 1;
+    const rand = [offen.pop()];
+    while (rand.length) {
+      const p = rand.pop();
+      for (let i = offen.length - 1; i >= 0; i -= 1) if (p.distanceTo(offen[i]) <= weit) rand.push(...offen.splice(i, 1));
+    }
+  }
+  return zahl;
+}
+
+for (const s of ["r", "l"]) {
+  test(`V. saphena magna: ein einziger lückenloser Stamm vom Fußrand bis zur V. femoralis (${s})`, () => {
+    const id = `v-saphena-magna-${s}`;
+    const alle = ecken("gefaesse", id);
+    const oben = alle.reduce((a, b) => (b.y > a.y ? b : a));
+    assert.ok(oben.y > 850 && abstand([oben], ecken("gefaesse", `v-femoralis-${s}`)) < 5, `Mündung bei ${oben.y}`);
+    for (let hoehe = 71; hoehe <= 841; hoehe += 5) assert.equal(ringe(id, hoehe, 4), 1, `Höhe ${hoehe}`);
+    // vor dem Malleolus medialis, am Knie auf der medialen Seite
+    const mitteZ = (punkte) => punkte.reduce((summe, p) => summe + p.z, 0) / punkte.length;
+    const tibia = schnitt("knochen", `tibia-${s}`, 91);
+    assert.ok(mitteZ(schnitt("gefaesse", id, 91)) > mitteZ(tibia), "vor dem Malleolus medialis");
+    assert.ok(mitteX(schnitt("gefaesse", id, 471)) > mitteX(schnitt("knochen", `femur-${s}`, 471)) + 25, "medial am Knie");
+  });
+
+  test(`V. iliaca communis endet auf Höhe von L5 in der V. cava inferior, darüber liegt nur die Hohlvene (${s})`, () => {
+    // Quelle: „i.d.R. auf Höhe des 5. Lendenwirbelkörpers … auf der rechten Seite der Wirbelsäule und hinter der rechten
+    // Arteria iliaca communis“ (DocCheck, Vena cava inferior)
+    const spiegel = (p) => new THREE.Vector3(s === "l" ? -p.x : p.x, p.y, p.z); // die Hohlvene ist nicht gespiegelt
+    const cava = dreiecke("gefaesse", "v-cava-inferior").map((d) => d.map(spiegel));
+    const unten = Math.min(...cava.flat().map((p) => p.y));
+    const koerper = ecken("knochen", "vertebra-l5").filter((p) => Math.abs(p.x) < 20 && p.z > -25).map((p) => p.y);
+    assert.ok(unten > Math.min(...koerper) && unten < Math.max(...koerper), `Vereinigung bei ${unten}, L5 bis ${Math.max(...koerper)}`);
+    const iliaca = ecken("gefaesse", `v-iliaca-communis-${s}`);
+    // 10 mm: Die Wand der schräg ankommenden Röhre (Radius 7) liegt über ihrer Mittellinie
+    const oben = Math.max(...iliaca.map((p) => p.y));
+    assert.ok(oben < unten + 10, `V. iliaca communis bis ${oben}, V. cava inferior ab ${unten}`);
+    assert.ok(iliaca.some((p) => abstand([p], cava.flat()) < 1), "ohne Lücke");
+    // „von Höhe des Iliosakralgelenkes aufwärts in Richtung der Körpermitte“ (Wikipedia, Vena iliaca communis)
+    const becken = ecken("knochen", `os-coxae-${s}`);
+    const gelenk = ecken("knochen", "os-sacrum").map(spiegel).filter((p) => p.x < 0 && abstand([p], becken) < 3).map((p) => p.y);
+    const anfang = iliaca.reduce((a, b) => (b.y < a.y ? b : a));
+    assert.ok(anfang.y > Math.min(...gelenk) && anfang.y < Math.max(...gelenk), `Anfang ${anfang.y}, Gelenk bis ${Math.max(...gelenk)}`);
+    assert.ok(abstand(iliaca, ecken("gefaesse", `v-iliaca-externa-${s}`)) < 1, "ohne Lücke zur V. iliaca externa");
+    const naht = cava.flat().filter((p) => p.y < unten + 4).map(spiegel);
+    assert.ok(naht.every((p) => p.x < 0), "rechts der Mittellinie");
+    const davor = ecken("gefaesse", "a-iliaca-communis-r").filter((p) => Math.abs(p.x - mitteX(naht)) < 5 && Math.abs(p.y - unten) < 8);
+    assert.ok(davor.length && Math.max(...davor.map((p) => p.z)) > Math.max(...naht.map((p) => p.z)), "hinter der rechten Arterie");
+  });
+
+  test(`A. plantaris medialis zieht am Os metatarsale I entlang bis an die Großzehe (${s})`, () => {
+    // Quelle: „An der Basis des Os metatarsale I angelangt … folgt diesem Knochen weiter zur Großzehe“ (DocCheck, Arteria plantaris medialis)
+    const arterie = ecken("gefaesse", `a-plantaris-medialis-${s}`);
+    const zehe = Math.min(...ecken("knochen", `phalanx-proximalis-1-${s}`).map((p) => p.z));
+    const vorn = Math.max(...arterie.map((p) => p.z));
+    assert.ok(zehe - vorn < 10, `endet ${zehe - vorn} mm vor der Großzehe`);
+    const knochen = dreiecke("knochen", `os-metatarsi-1-${s}`);
+    const flaechen = knochen.map((d) => new THREE.Triangle(...d));
+    const fuss = new THREE.Vector3();
+    for (const p of arterie.filter((q) => q.z > 30)) {
+      const a = Math.min(...flaechen.map((f) => f.closestPointToPoint(p, fuss).distanceTo(p)));
+      assert.ok(a < 8 && !(steckt(p, knochen) && a > 1), `z ${p.z}: ${a} mm neben dem Knochen`);
+    }
+  });
+}
