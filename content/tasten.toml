@@ -681,3 +681,147 @@ anleitung = ""
 orientierung = "vor allem an der Oberkante von außen zu sehen und zu tasten; am Ende der Einkerbung (Incisura thyroidea superior) springt die Prominentia laryngea vor"
 klinik = "Vor einer Koniotomie werden Schild- und Ringknorpel bei leicht überstrecktem Kopf ertastet."
 quellen = ["Wikipedia: Kehlkopf (https://de.wikipedia.org/wiki/Kehlkopf)", "DocCheck: Cartilago thyroidea (https://flexikon.doccheck.com/de/Cartilago_thyroidea)", "DocCheck: Koniotomie (https://flexikon.doccheck.com/de/Koniotomie)"]
+
+# ---------------------------------------------------------------- Pulsstellen (art = "Puls")
+# `gefaess`: ID der rechten Arterie in app/data/gefaesse.json; links gilt dieselbe Stelle gespiegelt. Die Lage im Modell
+# steht in pipeline/haut.py (PULSE). Hinter jeder Textzeile steht ihre Quelle.
+
+[[tasten]]
+id = "puls-a-carotis-communis"
+name = "Puls der A. carotis communis (Carotispuls)"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-carotis-communis-r"
+schwierigkeit = 1
+schwierigkeit_belegt = true  # „gute Tastbarkeit“ (DC: Carotispuls)
+ausgangsstellung = "Hals gestreckt"  # DC: Carotispuls
+anleitung = "Lateral des Schildknorpels tasten, nur mit leichtem Druck."  # DC: Carotispuls; WP: Puls („nur mit leichtem Druck“)
+orientierung = "im Trigonum caroticum, am Vorderrand des M. sternocleidomastoideus auf der Hälfte seiner Länge"  # DC: Carotispuls; WP: M. sternocleidomastoideus
+klinik = "Vorsicht: Kräftiger Druck auf die Gabel der Halsschlagader (meist etwa auf Höhe des oberen Schildknorpelrandes) kann den Karotissinusreflex auslösen. Herzfrequenz und Blutdruck sinken, bei längerer Dauer ist ein Herzstillstand möglich. Im Notfall sind Carotispuls und Femoralispuls am verlässlichsten tastbar."  # WP: Sinus caroticus; WP: A. carotis communis (Höhe der Gabel); WP: Puls (Notfall)
+quellen = ["DocCheck: Carotispuls (https://flexikon.doccheck.com/de/Carotispuls)", "Wikipedia: Musculus sternocleidomastoideus (https://de.wikipedia.org/wiki/Musculus_sternocleidomastoideus)", "Wikipedia: Sinus caroticus (https://de.wikipedia.org/wiki/Sinus_caroticus)", "Wikipedia: Arteria carotis communis (https://de.wikipedia.org/wiki/Arteria_carotis_communis)", "Wikipedia: Puls (https://de.wikipedia.org/wiki/Puls)"]
+
+[[tasten]]
+id = "puls-a-brachialis-oberarm"
+name = "Puls der A. brachialis am Oberarm"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-brachialis-r"
+schwierigkeit = 1
+schwierigkeit_belegt = true  # „lässt sich gut … tasten“ (DC: Arteria brachialis)
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Innenseite des Oberarms, am ulnaren Rand des M. biceps brachii im Sulcus bicipitalis medialis"  # DC: Arteria brachialis; WP: Puls (Innenseite des Oberarms)
+klinik = ""
+quellen = ["DocCheck: Arteria brachialis (https://flexikon.doccheck.com/de/Arteria_brachialis)", "Wikipedia: Puls (https://de.wikipedia.org/wiki/Puls)"]
+
+[[tasten]]
+id = "puls-a-brachialis-ellenbeuge"
+name = "Puls der A. brachialis in der Ellenbeuge"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-brachialis-r"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "Die Arterie tritt zwischen M. brachialis und der Aponeurose des M. biceps brachii in die Ellenbeuge ein und teilt sich danach in A. radialis und A. ulnaris."  # DC: Arteria brachialis
+klinik = ""
+quellen = ["DocCheck: Puls (https://flexikon.doccheck.com/de/Puls)", "DocCheck: Arteria brachialis (https://flexikon.doccheck.com/de/Arteria_brachialis)"]
+
+[[tasten]]
+id = "puls-a-radialis"
+name = "Puls der A. radialis am Handgelenk (Radialispuls)"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-radialis-r"
+schwierigkeit = 1
+schwierigkeit_belegt = true  # „leicht tasten“ (WP: Puls)
+ausgangsstellung = ""
+anleitung = "2 bis 3 cm proximal des Handgelenks gegen den Radius drücken. Zeige- und Mittelfinger nehmen, nicht den Daumen: Dessen eigener Puls kann das Ergebnis verfälschen."  # DC: Radialispuls; DC: Puls (Finger)
+orientierung = "auf der Daumenseite"  # DC: Radialispuls; WP: Puls
+klinik = "Am häufigsten genutzte Arterie zum Tasten des Pulses."  # DC: Arteria radialis
+quellen = ["DocCheck: Radialispuls (https://flexikon.doccheck.com/de/Radialispuls)", "DocCheck: Arteria radialis (https://flexikon.doccheck.com/de/Arteria_radialis)", "DocCheck: Puls (https://flexikon.doccheck.com/de/Puls)", "Wikipedia: Puls (https://de.wikipedia.org/wiki/Puls)"]
+
+[[tasten]]
+id = "puls-a-radialis-tabatiere"
+name = "Puls der A. radialis in der Tabatière"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-radialis-r"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "in der Grube zwischen den Sehnen von M. extensor pollicis longus und M. extensor pollicis brevis (Foveola radialis)"  # WP: Arteria radialis
+klinik = "Der Puls ist hier tastbar; laut Wikipedia wird die Stelle beim Menschen aber nicht zum Pulstasten verwendet."  # DC: Tabatière; WP: Arteria radialis
+quellen = ["DocCheck: Tabatière (https://flexikon.doccheck.com/de/Tabati%C3%A8re)", "DocCheck: Puls (https://flexikon.doccheck.com/de/Puls)", "Wikipedia: Arteria radialis (https://de.wikipedia.org/wiki/Arteria_radialis)"]
+
+[[tasten]]
+id = "puls-a-ulnaris"
+name = "Puls der A. ulnaris am Handgelenk"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-ulnaris-r"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "auf der Kleinfingerseite; die Arterie läuft am lateralen Rand des M. flexor carpi ulnaris zur Handwurzel"  # WP: Puls; DC: Arteria ulnaris
+klinik = "Beim Allen-Test werden A. radialis und A. ulnaris abwechselnd abgedrückt; er prüft, ob die eine das Gebiet der anderen mitversorgt."  # DC: Arteria ulnaris
+quellen = ["Wikipedia: Puls (https://de.wikipedia.org/wiki/Puls)", "DocCheck: Puls (https://flexikon.doccheck.com/de/Puls)", "DocCheck: Arteria ulnaris (https://flexikon.doccheck.com/de/Arteria_ulnaris)"]
+
+[[tasten]]
+id = "puls-a-femoralis"
+name = "Puls der A. femoralis (Femoralispuls)"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-femoralis-r"
+schwierigkeit = 1
+schwierigkeit_belegt = true  # „gut tastbar“ (DC: Arteria femoralis)
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "in der Leiste im Trigonum femorale; am Leistenband etwa in der Mitte zwischen Spina iliaca anterior superior und Symphyse. Medial neben der Arterie liegt die V. femoralis, lateral der N. femoralis."  # DC: Femoralispuls; DC: Arteria femoralis
+klinik = "Im Notfall sind Femoralispuls und Carotispuls am verlässlichsten tastbar."  # WP: Puls
+quellen = ["DocCheck: Arteria femoralis (https://flexikon.doccheck.com/de/Arteria_femoralis)", "DocCheck: Femoralispuls (https://flexikon.doccheck.com/de/Femoralispuls)", "Wikipedia: Puls (https://de.wikipedia.org/wiki/Puls)"]
+
+[[tasten]]
+id = "puls-a-poplitea"
+name = "Puls der A. poplitea (Poplitealpuls)"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-poplitea-r"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = "Knie etwa 45° gebeugt"  # DC: Arteria poplitea
+anleitung = "Im unteren Abschnitt der Kniekehle gegen die Tibia drücken."  # DC: Arteria poplitea
+orientierung = ""
+klinik = "Bei Adipositas oder stark entwickelter Beinmuskulatur in der Regel nur schwer tastbar."  # DC: Arteria poplitea
+quellen = ["DocCheck: Arteria poplitea (https://flexikon.doccheck.com/de/Arteria_poplitea)"]
+
+[[tasten]]
+id = "puls-a-tibialis-posterior"
+name = "Puls der A. tibialis posterior (Fußpuls)"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-tibialis-posterior-r"
+schwierigkeit = 2
+schwierigkeit_belegt = false
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "hinter dem Innenknöchel, in der Mitte zwischen Malleolus medialis und Achillessehne"  # DC: Fußpuls
+klinik = "Bei Durchblutungsstörungen des Fußes ist der Fußpuls abgeschwächt oder gar nicht tastbar."  # DC: Fußpuls
+quellen = ["DocCheck: Fußpuls (https://flexikon.doccheck.com/de/Fu%C3%9Fpuls)", "DocCheck: Arteria tibialis posterior (https://flexikon.doccheck.com/de/Arteria_tibialis_posterior)"]
+
+[[tasten]]
+id = "puls-a-dorsalis-pedis"
+name = "Puls der A. dorsalis pedis (Fußpuls)"
+region = "Pulse"
+art = "Puls"
+gefaess = "a-dorsalis-pedis-r"
+schwierigkeit = 1
+schwierigkeit_belegt = true  # „in der Regel … gut tastbar“ (DC: Arteria dorsalis pedis)
+ausgangsstellung = ""
+anleitung = ""
+orientierung = "auf dem Fußrücken, lateral der Sehne des M. extensor hallucis longus; knöcherner Anhalt ist die Vorwölbung des Os naviculare"  # DC: Fußpuls
+klinik = "Bei Durchblutungsstörungen des Fußes ist der Fußpuls abgeschwächt oder gar nicht tastbar."  # DC: Fußpuls
+quellen = ["DocCheck: Fußpuls (https://flexikon.doccheck.com/de/Fu%C3%9Fpuls)", "DocCheck: Arteria dorsalis pedis (https://flexikon.doccheck.com/de/Arteria_dorsalis_pedis)"]

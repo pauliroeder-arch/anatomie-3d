@@ -4,7 +4,8 @@ Aufruf: .venv/bin/python -I scripts/pruefe_tasten.py   (nur Standardbibliothek)
 
 Prüft: Pflichtfelder, Wertebereiche (Schwierigkeit 1–3, Art), IDs existieren
 (rechte Seite bzw. ohne Endung; linkes Gegenstück ``…-l`` bei ``…-r`` muss
-existieren), Region passt zur Struktur, keine Dubletten, Quellen nur aus
+existieren), Region passt zur Struktur, Pulsstellen nennen eine Arterie aus
+app/data/gefaesse.json (Region „Pulse“, ID „puls-…“), keine Dubletten, Quellen nur aus
 „Zusammenfassung, Abschnitt …“ oder Links auf flexikon.doccheck.com / de.wikipedia.org.
 Exitcode 0 = in Ordnung, 1 = Fehler.
 """
@@ -17,6 +18,7 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 STRUKTUREN = WURZEL / "app" / "data" / "strukturen.json"
+GEFAESSE = WURZEL / "app" / "data" / "gefaesse.json"
 TASTEN = WURZEL / "content" / "tasten.toml"
 PFLICHT = ("id", "name", "region", "art", "schwierigkeit", "schwierigkeit_belegt",
            "ausgangsstellung", "anleitung", "orientierung", "klinik", "quellen")
@@ -35,6 +37,7 @@ def quelle_ok(q):
 
 def main():
     st = {s["id"]: s for s in json.loads(STRUKTUREN.read_text("utf-8"))["strukturen"]}
+    arterien = {s["id"] for s in json.loads(GEFAESSE.read_text("utf-8"))["strukturen"] if s["art"] == "arterie"}
     eintraege = tomllib.loads(TASTEN.read_text("utf-8")).get("tasten", [])
     fehler, ids = [], set()
     je_region, je_art, je_stufe = (collections.Counter() for _ in range(3))
@@ -46,13 +49,21 @@ def main():
         if i in ids:
             fehler.append(f"{i}: doppelt")
         ids.add(i)
-        if i not in st:
+        if e.get("art") == "Puls":
+            gefaess = e.get("gefaess", "")
+            if gefaess not in arterien or gefaess[:-2] + "-l" not in arterien:
+                fehler.append(f"{i}: Gefäß {gefaess!r} ist keine Arterie mit rechter und linker Seite")
+            if not i.startswith("puls-") or i in st or e.get("region") != "Pulse":
+                fehler.append(f"{i}: Pulsstellen heißen „puls-…“ und gehören zur Region „Pulse“")
+        elif i not in st:
             fehler.append(f"{i}: ID nicht in strukturen.json")
         else:
             if i.endswith("-r") and i[:-2] + "-l" not in st:
                 fehler.append(f"{i}: linkes Gegenstück fehlt")
             if e.get("region") != st[i].get("region"):
                 fehler.append(f"{i}: Region {e.get('region')!r} ≠ {st[i].get('region')!r}")
+        if e.get("gefaess") and e.get("art") != "Puls":
+            fehler.append(f"{i}: nur Pulsstellen nennen ein Gefäß")
         if e.get("art") not in ARTEN:
             fehler.append(f"{i}: Art {e.get('art')!r} unbekannt")
         if e.get("schwierigkeit") not in (1, 2, 3):

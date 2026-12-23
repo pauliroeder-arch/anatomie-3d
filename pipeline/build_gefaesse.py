@@ -165,8 +165,8 @@ def _luft(linien: list, eltern: list) -> float:
     return beste
 
 
-def baue_gefaesse(bf: BlendFile, gefaesse: list[Gefaess], knochen: dict | None = None) -> tuple[list, dict]:
-    """(ID, Punkte, Dreiecke) je Gefäß und ein Bericht je ID."""
+def gefaess_linien(bf: BlendFile, gefaesse: list[Gefaess], knochen: dict | None = None, nur: set[str] | None = None) -> tuple[dict, dict]:
+    """Je ID die Mittellinien [(Punkte, Radien)] in Endlage und die größte Verschiebung aus dem Knochen in mm; `nur`: allein diese IDs."""
     linien, verschoben = {}, {}
     flaechen = {k: (np.asarray(n.vertices), punktnormalen(np.asarray(n.vertices), np.asarray(n.faces)), np.asarray(n.faces))
                 for k, n in (knochen or {}).items()}
@@ -177,12 +177,20 @@ def baue_gefaesse(bf: BlendFile, gefaesse: list[Gefaess], knochen: dict | None =
         ]
         if not linien[g.id]:
             raise ValueError(f"{g.id}: aus {g.zanatomy} entsteht keine Röhre")
-    linien = korrigiere(linien)
+    linien = korrigiere(linien)  # braucht alle Gefäße: Strecken wechseln von einem zum anderen
     for g in gefaesse:
-        if knochen and not g.durch_knochen:
+        if nur is not None and g.id not in nur:
+            del linien[g.id]
+        elif knochen and not g.durch_knochen:
             neu = [(neben_knochen(l, r, flaechen), r, l) for l, r in linien[g.id]]
             linien[g.id] = [(n, r if n is l else np.interp(_laufweg(n) / _laufweg(n)[-1], _laufweg(l) / _laufweg(l)[-1], r)) for n, r, l in neu]
             verschoben[g.id] = round(max(float(_abstand(n, l).max()) for n, _, l in neu) * 1000, 1)
+    return linien, verschoben
+
+
+def baue_gefaesse(bf: BlendFile, gefaesse: list[Gefaess], knochen: dict | None = None) -> tuple[list, dict]:
+    """(ID, Punkte, Dreiecke) je Gefäß und ein Bericht je ID."""
+    linien, verschoben = gefaess_linien(bf, gefaesse, knochen)
     teile, bericht = [], {}
     for g in gefaesse:
         punkte, dreiecke, versatz, funde = [], [], 0, []

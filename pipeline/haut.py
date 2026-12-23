@@ -6,7 +6,8 @@ verschweißt, Löcher (Augen, Mund, Nägel) geschlossen und geglättet, das Gesi
 
 Tastpunkte: je Eintrag aus content/tasten.toml Punkte auf dem Knochen (rechts, links gespiegelt) und ihre Projektion
 auf die Haut. Grundlage sind die Anker aus strukturen.json; Ränder und Flächen bekommen mehrere Punkte, Netze ohne
-Anker (Rippenspitzen, Meniskus …) eine Regel auf ihrem Z-Anatomy-Netz.
+Anker (Rippenspitzen, Meniskus …) eine Regel auf ihrem Z-Anatomy-Netz. Pulsstellen liegen auf der Mittellinie ihrer
+Arterie an der belegten Stelle (PULSE).
 """
 
 from __future__ import annotations
@@ -142,6 +143,21 @@ STRECKEN = {
     "crista-iliaca": ("os-coxae-r", "Hip bone.r", ["spina-iliaca-anterior-superior", None, "spina-iliaca-posterior-superior"]),
     "spina-scapulae": ("scapula-r", "Scapula.r", [None, "acromion"]),
 }
+# Pulsstellen: (Gefäß, Achse, Wert in m): dort schneidet die Mittellinie der Arterie die Ebene. Belege stehen in
+# content/tasten.toml, die Lage zu den Nachbarn prüft test-js/pulslage.test.mjs an den ausgelieferten Modellen.
+PULSE = {
+    # halbe Länge des M. sternocleidomastoideus (1382 bis 1575), neben dem Schildknorpel (1461 bis 1499), unter der Gabel (1486)
+    "puls-a-carotis-communis": ("a-carotis-communis-r", 1, 1.480),
+    "puls-a-brachialis-oberarm": ("a-brachialis-r", 1, 1.170),  # am Bizepsrand; weiter oben liegt der Arm im Modell am Rumpf an
+    "puls-a-brachialis-ellenbeuge": ("a-brachialis-r", 1, 1.115),  # über der Teilung (1090), auf Höhe der Epikondylen
+    "puls-a-radialis": ("a-radialis-r", 1, 0.884),  # 2 bis 3 cm über dem Handgelenk (Proc. styloideus radii 856)
+    "puls-a-radialis-tabatiere": ("a-radialis-r", 1, 0.850),  # zwischen den Sehnen von Extensor pollicis longus und brevis
+    "puls-a-ulnaris": ("a-ulnaris-r", 1, 0.880),  # neben der Sehne des M. flexor carpi ulnaris (Proc. styloideus ulnae 856)
+    "puls-a-femoralis": ("a-femoralis-r", 1, 0.853),  # dicht unter dem Leistenband (dort 867)
+    "puls-a-poplitea": ("a-poplitea-r", 1, 0.412),  # unter dem Gelenkspalt (424), hinter dem Tibiakopf
+    "puls-a-tibialis-posterior": ("a-tibialis-posterior-r", 1, 0.085),  # Höhe des Malleolus medialis
+    "puls-a-dorsalis-pedis": ("a-dorsalis-pedis-r", 2, 0.010),  # am Vorderrand des Os naviculare
+}
 # Richtung nach außen, wenn die nächste Hautstelle anatomisch falsch läge (z. B. tief im Becken)
 RICHTUNG = {
     "spina-ischiadica": (0.0, 0.0, -1.0),
@@ -163,6 +179,10 @@ RICHTUNG = {
     "larynx": (0.0, 0.0, 1.0),
     "patella-r": (0.0, 0.0, 1.0),
     "caput-ossis-metatarsi-3": (0.0, -1.0, 0.0),
+    "puls-a-carotis-communis": (0.15, 0.0, 1.0),  # Haut vor dem Vorderrand des M. sternocleidomastoideus, nicht seitlich auf Muskel und Vene
+    "puls-a-brachialis-oberarm": (1.0, 0.0, 0.5),  # Innenseite, eine Spur nach vorn: von vorn zu sehen
+    "puls-a-femoralis": (0.0, -0.35, 1.0),  # der nächste Hautpunkt läge über der Vene
+    "puls-a-poplitea": (0.0, 0.0, -1.0),
 }
 
 
@@ -231,6 +251,19 @@ def haut_projektion(anker: np.ndarray, punkte: np.ndarray, dreiecke: np.ndarray,
     return naechster_oberflaechenpunkt(punkte, dreiecke, anker)[0]
 
 
+def puls_punkt(linien: list[tuple[np.ndarray, np.ndarray]], achse: int, wert: float) -> np.ndarray:
+    """Schnitt der Mittellinie(n) eines Gefäßes mit der Ebene `achse` = `wert`; gibt es mehrere, der im dicksten Teil."""
+    funde = []
+    for punkte, radien in linien:
+        v = punkte[:, achse] - wert
+        for i in np.flatnonzero((v[:-1] <= 0) != (v[1:] <= 0)):
+            t = v[i] / (v[i] - v[i + 1])
+            funde.append((float(radien[i]), punkte[i] + t * (punkte[i + 1] - punkte[i])))
+    if not funde:
+        raise ValueError(f"Puls: das Gefäß schneidet {wert} (Achse {achse}) nicht")
+    return max(funde, key=lambda f: f[0])[1]
+
+
 def knochen_punkte(bf, kennung: str, anker: dict[str, list], netze: dict) -> list[np.ndarray]:
     """Punkte am Knochen (rechts, App-Koordinaten) eines Eintrags."""
     def netz(name):
@@ -267,14 +300,20 @@ def knochen_punkte(bf, kennung: str, anker: dict[str, list], netze: dict) -> lis
     return eigen
 
 
-def tast_daten(bf, eintraege: list[dict], anker: dict[str, list], haut: tuple[np.ndarray, np.ndarray]) -> list[dict]:
-    """Die App-Liste: Texte aus tasten.toml, `anker` (Knochen) und `haut` (Projektion) für beide Seiten."""
+def tast_daten(bf, eintraege: list[dict], anker: dict[str, list], haut: tuple[np.ndarray, np.ndarray],
+               gefaesse: dict[str, list] | None = None) -> list[dict]:
+    """Die App-Liste: Texte aus tasten.toml, `anker` (Knochen, bei Pulsstellen die Mitte der Arterie) und `haut`
+    (Projektion) für beide Seiten. `gefaesse`: Mittellinien je Gefäß für die Pulsstellen."""
     netze: dict = {}
     hp, hd = haut
     aus = []
     for e in eintraege:
         kennung = e["id"]
-        knochen = knochen_punkte(bf, kennung, anker, netze)
+        if kennung in PULSE:
+            gefaess, achse, wert = PULSE[kennung]
+            knochen = [puls_punkt((gefaesse or {})[gefaess], achse, wert)]
+        else:
+            knochen = knochen_punkte(bf, kennung, anker, netze)
         stellen = [haut_projektion(a, hp, hd, RICHTUNG.get(kennung)) for a in knochen]
         mitte = all(abs(a[0]) < 0.004 for a in knochen)  # liegt auf der Mittellinie: nur eine Seite
         seiten = [1.0] if mitte else [1.0, -1.0]
@@ -285,5 +324,6 @@ def tast_daten(bf, eintraege: list[dict], anker: dict[str, list], haut: tuple[np
             "ausgangsstellung": e.get("ausgangsstellung", ""), "orientierung": e.get("orientierung", ""),
             "klinik": e.get("klinik", ""), "quellen": e.get("quellen", []),
             "anker": rund(knochen), "haut": rund(stellen),
+            **({"gefaess": e["gefaess"]} if e.get("gefaess") else {}),
         })
     return aus
