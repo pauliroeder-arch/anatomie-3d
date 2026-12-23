@@ -738,10 +738,9 @@ id = "zehe1-mtp-extension"
 gelenk = "Zehengelenke"
 bewegung = "Großzehe, Grundgelenk (MTP I): Extension"
 ausgangsstellung = "Zehe in 0°"
-normwert_grad = 65
-spanne = [45, 80]
+normwert_grad = 75
+spanne = [70, 80]
 werte = [
-  { wert = 45, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4) – Skript-Wert, laut A4-Abgleich vermutlich vertauscht" },
   { wert = 70, quelle = "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar) – MTP-Extension 70°" },
   { wert = 80, quelle = "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar) – typisch 70–90°" },
 ]
@@ -756,10 +755,9 @@ antagonisten = [
   "flexor-hallucis-brevis-r",
   "abductor-hallucis-r",
 ]
-hinweis = "Widerspruch aufgelöst, drei Quellen: Zusammenfassung 45° (laut A4-Abgleich vertauscht), Norkin 70°, QUT 70–90°. Ohne den Wert aus Abschnitt 4 wäre das Mittel 75°. Im Unterricht nachfragen."
+hinweis = "Nur Literaturwerte (Entscheidung vom 23.12.2026): Norkin 70°, QUT 70–90°. Der Wert aus Abschnitt 4 der Zusammenfassung (45°) ist laut Abgleich mit der Flexion vertauscht und zählt nicht mit. Im Unterricht nachfragen."
 quellen = [
   "Muskeln: A4; A3 (DC) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
   "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
@@ -769,10 +767,9 @@ id = "zehe1-mtp-flexion"
 gelenk = "Zehengelenke"
 bewegung = "Großzehe, Grundgelenk (MTP I): Flexion"
 ausgangsstellung = "Zehe in 0°"
-normwert_grad = 55
-spanne = [45, 70]
+normwert_grad = 45
+spanne = [45, 45]
 werte = [
-  { wert = 70, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4) – Skript-Wert, laut A4-Abgleich vermutlich vertauscht" },
   { wert = 45, quelle = "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar) – MTP-Flexion 45°" },
   { wert = 45, quelle = "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar) – Plantarflexion ca. 45°" },
 ]
@@ -788,10 +785,9 @@ antagonisten = [
   "extensor-hallucis-longus-r",
   "extensor-hallucis-brevis-r",
 ]
-hinweis = "Widerspruch aufgelöst, drei Quellen: Zusammenfassung 70° (laut A4-Abgleich vertauscht), Norkin 45°, QUT ca. 45°. Ohne den Wert aus Abschnitt 4 wäre das Mittel 45°. Im Unterricht nachfragen. Arbeitsweise: Flexor hallucis brevis hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP). Flexor hallucis longus: Abrollen im Standbein (DC, WP)"
+hinweis = "Nur Literaturwerte (Entscheidung vom 23.12.2026): Norkin 45°, QUT ca. 45°. Der Wert aus Abschnitt 4 der Zusammenfassung (70°) ist laut Abgleich mit der Extension vertauscht und zählt nicht mit. Im Unterricht nachfragen. Arbeitsweise: Flexor hallucis brevis hilft beim Abstoßen des Fußes beim Gehen, Laufen, Springen (DC, WP). Flexor hallucis longus: Abrollen im Standbein (DC, WP)"
 quellen = [
   "Muskeln: A4; A3 (DC, WP) (siehe docs/inhalte/bewegungen.md)",
-  "Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar)",
   "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar)",
 ]
