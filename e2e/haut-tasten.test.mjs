@@ -161,6 +161,9 @@ test("Marker einer Pulsstelle: eigene Karte mit Quellen und Übung, auch ohne Ge
   await tippeMarker("malleolus-medialis");
   await seite.locator("#karte .tast-karte-abschnitt").waitFor({ state: "attached" });
   assert.match(await seite.locator("#karte h2").first().innerText(), /Malleolus medialis/i);
+  // Die Karte des Innenknöchels kann auf dem Handy bis oben reichen und die Marker verdecken: erst schließen, wie es die Person tut.
+  await seite.goBack();
+  await seite.locator("#karte").waitFor({ state: "hidden" });
   await tippeMarker("puls-a-tibialis-posterior");
   await seite.locator("#karte .tast-aktionen button", { hasText: "Puls tasten üben" }).click();
   await seite.locator('#karte[data-tast="frage"]').waitFor();
