@@ -95,8 +95,9 @@ atlas.tippZiel = () => tippZiel;
 /** Wählt eine Struktur (null hebt die Auswahl auf). Die Kamera fliegt hin, außer bei `fliegen: false` (Antippen).
  *  `karte: false` lässt die Spalte unberührt, `schild: false` zeigt kein Namensschild (für das Quiz);
  *  `zusatz` steht als Hinweis in der Karte. `quiz: true` erlaubt dem Quiz die Karte. `ohneGebiet: true` hebt bei einem
- *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). */
-atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [] } = {}) => {
+ *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). `umfeld` (m): so viel Umkreis bleibt beim
+ *  Flug mindestens im Bild. */
+atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [], umfeld = 0 } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return false;
   if (!ausKarte) verlauf.leere();
@@ -116,7 +117,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const kartePasst = karte && (!struktur || quiz || !atlas.quiz?.an());
   if (kartePasst) zeigeKarte(struktur, zusatz);
   const ansicht = ohneGebiet && struktur?.typ === "nerv" ? { ...struktur, gebiet: [], gebiet_schwach: [] } : struktur;
-  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm, mit });
+  atlas.viewer?.waehle(ansicht, { fliegen, schild, glimm, mit, umfeld });
   atlas.viewer?.zeigeMarker(marker(struktur));
   // Antippen: kein Zoom. Verschwände die Struktur unter der aufgehenden Karte, rückt die Kamera sie ins Freie.
   if (!fliegen && struktur && kartePasst) {
@@ -132,7 +133,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const geladen = struktur?.typ === "nerv" ? atlas.viewer?.ebenen.has(ebene) : atlas.viewer?.objekte.has(struktur?.id);
   if (atlas.viewer && ebene && ebene !== "knochen" && (!anzeige[ebene] || !geladen)) {
     atlas.zeigeEbene(ebene, true).then((an) => {
-      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm, mit });
+      if (an && gewaehlt === struktur.id) atlas.viewer.waehle(ansicht, { fliegen, schild, glimm, mit, umfeld });
     });
   }
   // Ein Nerv zeigt sein Versorgungsgebiet: Die Muskelebene geht an. Im Quiz nicht, sonst änderte sich der Vorrat.

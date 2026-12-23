@@ -3,7 +3,7 @@
 import { baueSchritte, ARTEN, VORGABE_ART } from "./schritte.js";
 import { karteninhalt } from "./karteikarte.js";
 import { baueArtWahl, zeigeKarteikarte, zeigeSchritte } from "./antwortblatt.js";
-import { erstelleZeigen } from "./zeigen.js";
+import { erstelleZeigen, UMFELD } from "./zeigen.js";
 import { schluessel } from "./pruefen.js";
 import { ART_NAME } from "./quiz.js";
 
@@ -131,7 +131,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
               // (die Seite, die auch die Auflösung zeigt)
               const ids = [...schritt.ziele].flatMap((k) => idsVon(k) ?? []);
               const id = ids.includes(struktur.id) ? struktur.id : ids[0];
-              if (id) atlas.waehle(id, { fliegen: true, karte: false, schild: true, glimm: true });
+              if (id) atlas.waehle(id, { fliegen: true, karte: false, schild: true, glimm: true, umfeld: UMFELD });
             },
           });
           // Liegt das Ziel aus keiner Richtung frei, steht ein ruhiger Hinweis darunter (nennt das Ziel nicht).

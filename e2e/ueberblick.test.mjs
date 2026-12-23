@@ -221,6 +221,9 @@ test("Zeigen: „Weiß ich nicht“ von Anfang an, zeigt das Ziel frei über dem
     await knopf.tap();
     await seite.locator("#karte .antwort-meldung", { hasText: "Hier liegt es." }).waitFor();
     assert.deepEqual(await verdeckte(seite, `^${id}$`), {}, `${geraet}: Ziel verdeckt`);
+    // Auch bei einem winzigen Knochen (Tränenbein) bleibt genug Umgebung im Bild, um zu sehen, wo man ist
+    const hoehe = await seite.evaluate(() => { const v = window.__atlas.viewer; return 2 * v.kamera.position.distanceTo(v.steuerung.target) * Math.tan((v.kamera.fov * Math.PI) / 360); });
+    assert.ok(hoehe >= 0.18, `${geraet}: nur ${(hoehe * 100).toFixed(1)} cm im Bild`);
     await seite.locator("#karte .antwort-weiter").tap();
     for (let i = 0; i < 6 && !(await seite.locator("#karte .quiz-gesamt").count()); i++) {
       if (await seite.locator("#karte .antwort-chip:enabled").count()) await seite.locator("#karte .antwort-chip").first().tap();

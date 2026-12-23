@@ -915,7 +915,7 @@ class Viewer {
    *  und die Muskeln seines Gebiets normal (über Äste halb blass), alles andere blass. Teil oder
    *  Punkt → sein Knochen normal, Markierung in Karmin um die Anker, Namensschild am ersten Anker (mit `schild: false`
    *  geleert und verborgen). null hebt alles auf. */
-  waehle(struktur, { fliegen = false, schild = true, glimm = false, mit = [] } = {}) {
+  waehle(struktur, { fliegen = false, schild = true, glimm = false, mit = [], umfeld = 0 } = {}) {
     this.#glimm = Boolean(glimm);
     this.#mit = struktur ? mit : []; // weitere Netze der Auswahl (Fall-Lösung aus mehreren Strukturen)
     const selbst = struktur && EIGENES_NETZ.has(struktur.typ);
@@ -943,7 +943,7 @@ class Viewer {
       this.#wendeFreiAn();
     }
     const rahmen = fliegen && struktur ? this.#rahmenVon(struktur) : null;
-    if (rahmen) this.fliegeZu(rahmen, rahmen.klein ? { richtung: this.#freiesteRichtung(struktur, rahmen) } : {});
+    if (rahmen) this.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, umfeld) }, rahmen.klein ? { richtung: this.#freiesteRichtung(struktur, rahmen) } : {});
     this.#fuehreRoentgenAus();
     this.zeichneBald();
   }
