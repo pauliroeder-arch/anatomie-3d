@@ -5,7 +5,8 @@
 Ein Knoten je Gefäß (content/gefaesse.toml), Knotenname = ID. Röhren wie bei den Nerven, aber mit mehr Punkten je
 Querschnitt bei dicken Gefäßen und mit ausgedünnter Mittellinie (Abweichung höchstens `TOLERANZ`). Der Bericht nennt
 für jedes Gefäß den Abstand zum Elterngefäß (Lücke im Baum) und Stellen im Knochen.
-Belegte Korrekturen am Verlauf (V. jugularis interna, A. axillaris, A. profunda brachii, Fußsohlenbogen) stehen in
+Belegte Korrekturen am Verlauf (V. jugularis interna, A. axillaris, A. profunda brachii, Fußsohlenbogen, Vereinigung der
+Vv. iliacae communes) stehen in
 `gefaesslage.py`. Danach `npm run modell-gefaesse`: gltfpack packt nach app/models/gefaesse.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """

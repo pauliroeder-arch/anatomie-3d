@@ -9,7 +9,7 @@ import pytest
 from pipeline.build_gefaesse import ausduennen, deckel_trennen, neben_knochen, ringe
 from pipeline.build_nerven import roehre
 from pipeline.gefaesse import gefaess_strukturen, lade_gefaesse, lies_abschnitt, pruefe_gefaesse
-from pipeline.gefaesslage import TERES_UNTERRAND, glatt, korrigiere, verschiebe
+from pipeline.gefaesslage import TERES_UNTERRAND, VEREINIGUNG, glatt, korrigiere, verschiebe
 from pipeline.geometrie import punktnormalen
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -117,6 +117,28 @@ def test_namensgrenze_am_teres_major_laesst_den_verlauf_gleich():
     assert achsel[-1, 1] == pytest.approx(TERES_UNTERRAND / 1000, abs=0.003)
     assert np.allclose(achsel[-1], arm[0])
     assert np.allclose(np.vstack([achsel, arm[1:]]), np.vstack([oben[0], unten[0][1:]]))
+
+
+def test_untere_hohlvene_beginnt_an_der_vereinigung_ohne_luecke_und_ohne_dickensprung():
+    def strecke(von, bis, r0, r1, n=30):
+        return np.linspace(von, bis, n), np.linspace(r0, r1, n)
+
+    treffpunkt = (-0.0086, 1.0312, 0.0251)
+    rechts = strecke((-0.018, 0.9807, 0.0121), treffpunkt, 0.0065, 0.0085)
+    links = strecke(treffpunkt, (0.018, 0.9807, 0.0121), 0.0085, 0.0065)
+    brust, bauch = strecke((-0.0095, 1.172, 0.0145), (-0.0146, 1.263, 0.0218), 0.009, 0.012), strecke(treffpunkt, (-0.0095, 1.172, 0.0145), 0.0085, 0.009)
+    alt = {"v-iliaca-communis-r": [rechts], "v-iliaca-communis-l": [links], "v-cava-inferior": [brust, bauch]}
+    neu = korrigiere(alt)
+    (cava, rc), (re, rr), (li, rl) = neu["v-cava-inferior"][1], neu["v-iliaca-communis-r"][0], neu["v-iliaca-communis-l"][0]
+    assert cava[0, 1] == pytest.approx(VEREINIGUNG / 1000)
+    assert np.allclose(re[-1], cava[0]) and np.allclose(li[-1], cava[0])
+    assert rr[-1] == pytest.approx(rc[0]) and rl[-1] == pytest.approx(rc[0])
+    for r in (rc, rr, rl):
+        assert np.abs(np.diff(r)).max() < 0.0003
+    assert np.allclose(li[0], links[0][-1]) and rl[0] == pytest.approx(0.0065), "Anschluss an die V. iliaca externa"
+    assert np.allclose(cava[-1], brust[0][0])
+    assert np.allclose(np.vstack([re[:-1], cava[1:]])[:30], rechts[0]), "rechts bleibt der Verlauf der Quelle"
+    assert alt["v-cava-inferior"][1][0][0, 1] == pytest.approx(1.0312), "Eingabe unverändert"
 
 
 def test_korrektur_meldet_andere_kurventeile():
