@@ -9,6 +9,7 @@ import pytest
 from pipeline.build_gefaesse import ausduennen, deckel_trennen, neben_knochen, ringe
 from pipeline.build_nerven import roehre
 from pipeline.gefaesse import gefaess_strukturen, lade_gefaesse, lies_abschnitt, pruefe_gefaesse
+from pipeline.gefaesslage import TERES_UNTERRAND, glatt, korrigiere, verschiebe
 from pipeline.geometrie import punktnormalen
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -62,6 +63,66 @@ def test_pruefung_meldet_fehlende_quelle_falsche_eltern_und_doppelte_kurven(gefa
     assert any("andere Art" in f for f in pruefe_gefaesse(falsch, texte))
     doppelt = [replace(g, zanatomy=["Femoral artery.r"]) if g.id == "a-poplitea-r" else g for g in gefaesse]
     assert any("gehört schon zu" in f for f in pruefe_gefaesse(doppelt, texte))
+
+
+def test_karte_unterscheidet_ast_fortsetzung_teilung_und_verbindung(gefaesse, texte):
+    listen = {s["id"]: {l["titel"]: l["ids"] for l in s["listen"]} for s in gefaess_strukturen(gefaesse, texte)}
+    assert listen["a-iliaca-externa-r"] == {"Kommt aus": ["a-iliaca-communis-r"], "Geht über in": ["a-femoralis-r"]}
+    assert listen["a-femoralis-l"]["Gibt ab"] == ["a-profunda-femoris-l"]
+    assert listen["a-femoralis-l"]["Geht über in"] == ["a-poplitea-l"]
+    assert "Gibt ab" not in listen["a-carotis-communis-r"] and len(listen["a-carotis-communis-r"]["Teilt sich in"]) == 2
+    assert listen["truncus-brachiocephalicus"]["Teilt sich in"] == ["a-carotis-communis-r", "a-subclavia-r"]
+    assert listen["aorta"]["Gibt ab"] == ["truncus-brachiocephalicus", "a-carotis-communis-l", "a-subclavia-l"]
+    assert listen["v-poplitea-r"]["Geht über in"] == ["v-femoralis-r"]
+    assert listen["v-mediana-cubiti-l"] == {"Verbindung mit": ["v-cephalica-l", "v-basilica-l"]}
+    assert "v-mediana-cubiti-l" not in listen["v-basilica-l"].get("Nimmt auf", [])
+    assert listen["a-dorsalis-pedis-r"]["Verbindung mit"] == ["a-plantaris-lateralis-r"]
+
+
+def test_pruefung_meldet_falschen_uebergang_und_fremde_verbindung(gefaesse, texte):
+    from dataclasses import replace
+
+    falsch = [replace(g, uebergang="ast", verbindung=["v-femoralis-r"]) if g.id == "a-poplitea-r" else g for g in gefaesse]
+    fehler = pruefe_gefaesse(falsch, texte)
+    assert any("Übergang „ast“" in f for f in fehler) and any("Verbindung „v-femoralis-r“" in f for f in fehler)
+
+
+def test_glatte_kurve_geht_durch_alle_stuetzpunkte_ohne_knick():
+    stuetzen = np.array([[0, 0, 0], [10, 0, 0], [15, 8, 0], [15, 20, 3]], dtype=float)
+    kurve = glatt(stuetzen, 0.5)
+    for s in stuetzen:
+        assert np.linalg.norm(kurve - s, axis=1).min() < 1e-9
+    schritt = np.diff(kurve, axis=0)
+    schritt /= np.linalg.norm(schritt, axis=1, keepdims=True)
+    assert (schritt[1:] * schritt[:-1]).sum(axis=1).min() > np.cos(np.radians(15))
+
+
+def test_verschiebung_nach_hoehe_ist_seitengleich_und_ausserhalb_null():
+    y = np.linspace(1.40, 1.60, 81)
+    rechts = np.c_[np.full(81, -0.03), y, np.zeros(81)], np.full(81, 0.004)
+    links = rechts[0] * [-1, 1, 1], rechts[1]
+    tabelle = [(1450, 0, 0), (1500, 10, -5), (1550, 0, 0)]
+    r, l = verschiebe(rechts, tabelle, "r")[0], verschiebe(links, tabelle, "l")[0]
+    assert np.allclose(r * [-1, 1, 1], l)
+    assert r[40] == pytest.approx([-0.04, 1.5, -0.005])
+    aussen = (y < 1.45) | (y > 1.55)
+    assert np.allclose(r[aussen], rechts[0][aussen])
+
+
+def test_namensgrenze_am_teres_major_laesst_den_verlauf_gleich():
+    oben = np.c_[np.linspace(-0.08, -0.135, 5), np.linspace(1.41, 1.365, 5), np.zeros(5)], np.full(5, 0.0025)
+    unten = np.c_[np.linspace(-0.135, -0.225, 56), np.linspace(1.365, 1.09, 56), np.zeros(56)], np.linspace(0.0025, 0.002, 56)
+    aus = korrigiere({"a-axillaris-r": [oben], "a-brachialis-r": [unten]})
+    achsel, arm = aus["a-axillaris-r"][0][0], aus["a-brachialis-r"][0][0]
+    assert achsel[-1, 1] == pytest.approx(TERES_UNTERRAND / 1000, abs=0.003)
+    assert np.allclose(achsel[-1], arm[0])
+    assert np.allclose(np.vstack([achsel, arm[1:]]), np.vstack([oben[0], unten[0][1:]]))
+
+
+def test_korrektur_meldet_andere_kurventeile():
+    linie = np.zeros((3, 3)), np.ones(3)
+    with pytest.raises(ValueError, match="a-profunda-brachii-r: 1 Kurventeile statt 3"):
+        korrigiere({"a-profunda-brachii-r": [linie]})
 
 
 def test_datendatei_ist_auf_dem_stand_der_inhalte(gefaesse, texte):
