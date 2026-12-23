@@ -181,6 +181,22 @@ atlas.karteAn = (an) => {
   }
 };
 
+/** Ein Blatt (Prüfung, Fälle, Tasten, Bewegung) löst die offene Infokarte ab: Sie weicht samt Auswahl und Aussprache.
+ *  `karteKehrtZurueck()` holt beim Schließen des Blatts Karte und Blick wieder; mit `false` (es kommt schon etwas anderes) nicht. */
+let gewichen = null;
+atlas.karteWeicht = () => {
+  if (gewaehlt && !document.getElementById("karte").hidden && !atlas.quiz?.an()) gewichen = { id: gewaehlt, kamera: atlas.viewer?.kameraZustand() };
+  atlas.waehle(null);
+};
+atlas.karteKehrtZurueck = (wieder = true) => {
+  const alt = gewichen;
+  gewichen = null;
+  if (!wieder || !alt || gewaehlt || document.getElementById("quiz-an").checked) return false;
+  atlas.waehle(alt.id, { fliegen: false });
+  atlas.viewer?.setzeKameraZustand(alt.kamera);
+  return true;
+};
+
 /** Chip „‹ Name“ für die vorige Struktur; im Quiz und bei leerem Verlauf weg. */
 function zeigeZurueck() {
   const vorige = !atlas.quiz?.an() && verlauf.letzte() ? atlas.struktur(verlauf.letzte()) : null;

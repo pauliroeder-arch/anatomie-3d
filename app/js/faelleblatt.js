@@ -457,6 +457,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       clearTimeout(schliessTimer);
       offen = true;
       vorher = { ebenen: { ...atlas.ebenenAn() }, region: atlas.region() };
+      atlas.karteWeicht?.();
       if (vorher.region !== "alle") atlas.setzeRegion("alle");
       blatt.hidden = false;
       blatt.inert = false;
@@ -471,7 +472,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     return true;
   }
 
-  function schliesse({ fokus = true } = {}) {
+  function schliesse({ fokus = true, zurueck = true } = {}) {
     if (!offen) return;
     offen = false;
     beendeFrage();
@@ -489,7 +490,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       for (const [ebene, an] of Object.entries(alt.ebenen)) if (atlas.ebenenAn()[ebene] !== an) atlas.zeigeEbene(ebene, an);
       if (alt.region !== "alle") atlas.setzeRegion(alt.region);
     }
-    atlas.viewer?.setzeAnsichtZurueck?.();
+    if (!atlas.karteKehrtZurueck?.(zurueck)) atlas.viewer?.setzeAnsichtZurueck?.();
     if (fokus) dokument.getElementById("heute-chip")?.focus?.({ preventScroll: true });
   }
 
@@ -503,7 +504,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
   // Wird anderswo eine Struktur gewählt (Suche, Liste), weicht das Blatt. Die Karte kommt, während es offen ist, nicht.
   const waehleAlt = atlas.waehle;
   atlas.waehle = (id, optionen) => {
-    if (id && offen && optionen?.karte !== false) schliesse({ fokus: false });
+    if (id && offen && optionen?.karte !== false) schliesse({ fokus: false, zurueck: false });
     return waehleAlt(id, optionen);
   };
   const karteAnAlt = atlas.karteAn;

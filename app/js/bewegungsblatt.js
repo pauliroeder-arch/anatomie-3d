@@ -161,13 +161,14 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       hatTipp = false;
     }
   }
-  function beende() {
+  function beende({ zurueck = true } = {}) {
     if (!offen) return;
     offen = false;
     stoppe3d();
     runde = null;
     aktuell = null;
     ui.bewegungKarte.verberge();
+    atlas.karteKehrtZurueck?.(zurueck);
   }
   function bereit() {
     if (!atlas.daten || !atlas.viewer || atlas.quiz?.an()) return false;
@@ -178,7 +179,11 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
   /** Karte mit eigenem Inhalt zeigen; `baue(karte)` füllt sie. Auswahl und Infokarte der Struktur weichen. */
   function zeigeKarte(baue) {
     const erstes = !offen;
-    if (erstes) atlas.waehle(null, { karte: false });
+    if (erstes) {
+      atlas.pruefung?.schliesse({ fokus: false });
+      atlas.faelle?.schliesse({ fokus: false });
+      atlas.karteWeicht();
+    }
     offen = true;
     ui.bewegungKarte.zeige(baue, () => beende());
     const k = dokument.getElementById("karte");
@@ -674,7 +679,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
   // Wird eine Struktur gewählt (Suche, Liste), weicht das Blatt.
   const waehleAlt = atlas.waehle;
   atlas.waehle = (id, optionen) => {
-    if (id && offen) beende();
+    if (id && offen) beende({ zurueck: false });
     return waehleAlt(id, optionen);
   };
   // Quiz an: das Blatt weicht

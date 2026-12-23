@@ -358,7 +358,8 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
       : waehleRunde(aus ?? liste, { karte: fortschritt.karte, hat: fortschritt.hat, tag: tagVon(fortschritt.jetzt()), zufall });
     if (!fragen.length) return false;
     const vorherTipp = runde ? runde.vorherTipp : (atlas.tippZiel?.() ?? null);
-    waehleRoh(null); // eine offene Infokarte weicht
+    if (atlas.karteWeicht) atlas.karteWeicht();
+    else waehleRoh(null);
     runde = { fragen, i: 0, richtig: 0, hautVorher: vorher, ebenenVorher, vorherTipp };
     frage = null;
     markerAktualisieren();
@@ -366,7 +367,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     return true;
   }
 
-  function beende() {
+  function beende({ zurueck = true } = {}) {
     if (!runde) return;
     const { hautVorher, ebenenVorher, vorherTipp } = runde;
     runde = null;
@@ -379,11 +380,12 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     ui.tastKarte.verberge();
     for (const [ebene, an] of Object.entries(ebenenVorher)) if (!an && atlas.ebenenAn()[ebene]) atlas.zeigeEbene(ebene, false);
     setzeHaut(hautVorher);
+    atlas.karteKehrtZurueck?.(zurueck);
   }
 
   // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.
   atlas.waehle = (id, optionen = {}) => {
-    if (runde && id && optionen.karte !== false) beende();
+    if (runde && id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
 

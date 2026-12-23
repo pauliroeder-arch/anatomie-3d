@@ -238,6 +238,20 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     return label;
   }
 
+  // ---------- Tipps ins Modell ----------
+  // Im Gespräch wählt ein Tipp nichts: Die Karte verriete die Antwort. „Zeigen“ setzt sein eigenes Ziel und stellt dieses hier wieder her.
+  let tippVorher; // undefined: nicht gesperrt
+  function sperreTipps() {
+    if (tippVorher !== undefined) return;
+    tippVorher = atlas.tippZiel?.() ?? null;
+    atlas.setzeTippZiel?.(() => {});
+  }
+  function gibTippsFrei() {
+    if (tippVorher === undefined) return;
+    atlas.setzeTippZiel?.(tippVorher);
+    tippVorher = undefined;
+  }
+
   // ---------- Start ----------
   async function starte(meldung) {
     kontext ??= baueBewertungskontext(strukturen);
@@ -257,6 +271,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     ebenenVorher ??= { ...(atlas.ebenenAn?.() ?? {}) };
     lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, engstellen }), dauer: wahl.dauer, takt: null, aktuell: null, rueck: null, mic: null };
     lauf.aktuell = lauf.p.aktuell();
+    sperreTipps();
     lauf.takt = fenster.setInterval(zeitBand, 1000);
     zeichneGespraech();
   }
@@ -558,6 +573,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   // ---------- Ende ----------
   function zeichneEnde() {
     zeigen.abbrechen();
+    gibTippsFrei();
     stoppeSprache();
     fenster.clearInterval(lauf.takt);
     atlas.viewer?.setzeMarkStil?.("karmin");
@@ -609,6 +625,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       lauf = null;
     }
     zeigen.abbrechen();
+    gibTippsFrei();
     stoppeSprache();
     atlas.viewer?.setzeMarkStil?.("karmin");
     atlas.quizZeige?.(null);
@@ -635,6 +652,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     }
     atlas.touren?.beende?.();
     atlas.tasten?.beende();
+    if (!offen) {
+      atlas.faelle?.schliesse({ fokus: false });
+      atlas.bewegung?.schliesse();
+      atlas.karteWeicht?.(); // sie läge am Handy über dem Blatt und verriete sonst den Namen
+    }
     if (optionen.fokus) wahl = { ...wahl, thema: "fokus", fokus: optionen.fokus };
     clearTimeout(schliessTimer);
     pruefeFaehigkeiten();
@@ -649,7 +671,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     blatt.focus({ preventScroll: true });
     passeTastaturAn();
   }
-  function schliesse({ fokus = true } = {}) {
+  function schliesse({ fokus = true, zurueck = true } = {}) {
     if (!offen) return;
     if (lauf && blatt.dataset.phase !== "ende") {
       // Schließen mitten im Gespräch beendet es (Zeigen aufräumen)
@@ -658,11 +680,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       lauf = null;
     } else if (lauf) lauf = null;
     zeigen.abbrechen();
+    gibTippsFrei();
     stoppeSprache();
     atlas.viewer?.setzeMarkStil?.("karmin");
     atlas.quizZeige?.(null);
     stelleEbenenWiederHer();
     offen = false;
+    atlas.karteKehrtZurueck?.(zurueck);
     passeTastaturAn();
     blatt.classList.remove("da");
     clearTimeout(schliessTimer);
@@ -698,6 +722,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   el("quiz-an")?.addEventListener("change", () => {
     if (el("quiz-an").checked) schliesse({ fokus: false });
   });
+
+  // Wird anderswo eine Struktur gewählt (Suche), weicht das Blatt: Ihre Karte läge sonst über der Frage.
+  const waehleAlt = atlas.waehle;
+  atlas.waehle = (id, optionen) => {
+    if (id && offen && optionen?.karte !== false) schliesse({ fokus: false, zurueck: false });
+    return waehleAlt?.(id, optionen);
+  };
 
   return { oeffne, schliesse, offen: () => offen, laeuft: () => Boolean(lauf), pruefeFaehigkeiten, zeigen, aktuell: () => lauf?.aktuell ?? null };
 }

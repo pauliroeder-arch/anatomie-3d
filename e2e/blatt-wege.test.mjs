@@ -1,0 +1,147 @@
+// Von der offenen Infokarte in ein Blatt (Prüfung, Fälle, Tasten, Bewegung, Quiz) und zurück: Die Karte weicht, das Blatt ist
+// ganz bedienbar, und nach dem Schließen sind Karte und Blick wieder da.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp } from "./hilfen.mjs";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+/** App mit nachgebauter deutscher Stimme (`window.__gesprochen`) und der offenen Karte zu `id`. */
+async function mitKarte(t, id, breite, hoehe) {
+  const g = await oeffneApp(browser, server.url, {
+    breite, hoehe, kontext: { hasTouch: true, reducedMotion: "reduce" },
+    vorher: (s) => s.addInitScript(() => {
+      localStorage.setItem("atlas.willkommen.gesehen", "1");
+      window.__quizZufall = () => 0.99;
+      window.__gesprochen = [];
+      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+      const synthese = Object.assign(new EventTarget(), {
+        getVoices: () => [{ lang: "de-DE", name: "Anna", localService: true }],
+        speak: (u) => window.__gesprochen.push(u.text),
+        cancel: () => window.__gesprochen.push("STOPP"),
+      });
+      Object.defineProperty(window, "speechSynthesis", { value: synthese, configurable: true });
+    }),
+  });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate((i) => window.__atlas.bereit.then(() => void window.__atlas.waehle(i)), id);
+  await g.seite.locator("#karte .aussprache-knopf").waitFor({ state: "visible" });
+  g.seite.setDefaultTimeout(5000);
+  return g;
+}
+const stand = (seite) => seite.evaluate(() => ({
+  auswahl: window.__atlas.auswahl(),
+  karte: document.getElementById("karte").hidden ? null : document.querySelector("#karte h2").textContent,
+  kamera: window.__atlas.viewer.kameraZustand().position.map((x) => x.toFixed(3)).join(),
+}));
+const ruhig = (seite) => seite.waitForFunction(() => window.__atlas.rueckweg.ruhig());
+const HANDY = [390, 844];
+const HANDY_QUER = [844, 390];
+const GROSS = [1280, 800];
+
+for (const [breite, hoehe] of [HANDY, HANDY_QUER, GROSS]) {
+  test(`„Prüfung“ in der Karte (${breite} × ${hoehe}): Start ist tippbar, danach sind Karte und Blick wieder da`, { timeout: 90_000 }, async (t) => {
+    const { seite, konsolenfehler } = await mitKarte(t, "femur-r", breite, hoehe);
+    const vorher = await stand(seite);
+    await seite.locator("#karte .aussprache-knopf").click();
+    await seite.locator("#karte button", { hasText: "Prüfung" }).click();
+    await seite.locator("#karte").waitFor({ state: "hidden" });
+    assert.equal(await seite.evaluate(() => window.__gesprochen[1]), "STOPP", "die Aussprache endet mit der Karte");
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage").waitFor();
+    await seite.locator("#pruefung-beenden").click();
+    await seite.locator("#pruefung-fertig").click();
+    await seite.locator("#pruefung").waitFor({ state: "hidden" });
+    await ruhig(seite);
+    assert.deepEqual(await stand(seite), vorher);
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
+
+test("„Heute“ → „Fälle üben“ mit offener Karte: Karte und Aussprache enden, nach dem Fall ist beides wie vorher", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...GROSS);
+  const vorher = await stand(seite);
+  await seite.locator("#karte .aussprache-knopf").click();
+  await seite.locator("#heute-chip").click();
+  await seite.locator("#heute .faelle-zeile").first().click();
+  await seite.locator("#faelle.da").waitFor();
+  assert.equal(await seite.locator("#karte").isVisible(), false);
+  assert.deepEqual(await seite.evaluate(() => window.__gesprochen), ["Femur", "STOPP"]);
+  await seite.locator("#faelle-start").click();
+  await seite.locator("#faelle[data-phase=frage]").waitFor();
+  await seite.keyboard.press("Escape");
+  await seite.locator("#faelle").waitFor({ state: "hidden" });
+  await ruhig(seite);
+  assert.deepEqual(await stand(seite), vorher);
+  assert.deepEqual(await seite.evaluate(() => window.__atlas.rueckweg.offene()), ["karte"]);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+for (const [name, id, knopf, schliessen] of [
+  ["Bewegung", "femur-r", "Bewegung", "#karte .schliessen"],
+  ["Tasten üben", "patella-r", "Tasten üben", "#karte .schliessen"],
+]) {
+  test(`„${name}“ in der Karte am Handy: die Übung ersetzt die Karte, danach ist sie wieder da`, { timeout: 90_000 }, async (t) => {
+    const { seite, konsolenfehler } = await mitKarte(t, id, ...HANDY);
+    const vorher = await stand(seite);
+    await seite.locator("#karte .aussprache-knopf").click();
+    await seite.locator("#karte button", { hasText: knopf }).first().click();
+    await seite.waitForFunction((h) => document.querySelector("#karte h2")?.textContent !== h, vorher.karte);
+    assert.equal(await seite.evaluate(() => window.__gesprochen.at(-1)), "STOPP");
+    await seite.locator(schliessen).click();
+    await seite.waitForFunction((h) => document.querySelector("#karte h2")?.textContent === h, vorher.karte);
+    await ruhig(seite);
+    assert.deepEqual(await stand(seite), vorher);
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
+
+test("Quiz mit offener Karte: sie weicht und verrät nichts; aus der Prüfung heraus ebenso", { timeout: 90_000 }, async (t) => {
+  const { seite } = await mitKarte(t, "femur-r", ...GROSS);
+  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  assert.deepEqual([(await stand(seite)).auswahl, (await stand(seite)).karte], [null, null]);
+  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => void window.__atlas.waehle("femur-r"));
+  await seite.locator("#karte button", { hasText: "Prüfung" }).click();
+  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  assert.deepEqual([(await stand(seite)).auswahl, (await stand(seite)).karte], [null, null], "die Karte kommt nicht ins Quiz zurück");
+  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  assert.equal((await stand(seite)).karte, null);
+});
+
+test("In der Prüfung öffnet ein Tipp ins Modell keine Karte; die Suche beendet sie und zeigt nur das Gesuchte", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...HANDY);
+  await seite.locator("#karte button", { hasText: "Prüfung" }).click();
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  const ort = await seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    for (let y = 100; y < 560; y += 12) for (let x = 40; x < 350; x += 12) if (v.strahl(x, y).length) return { x, y };
+    return null;
+  });
+  assert.ok(ort, "der gefragte Knochen ist zu sehen");
+  await seite.touchscreen.tap(ort.x, ort.y);
+  await seite.waitForTimeout(500);
+  assert.equal(await seite.locator("#karte").isVisible(), false);
+  assert.ok(await seite.locator("#pruefung-frage").isVisible(), "das Gespräch läuft weiter");
+  await seite.locator("#suche-knopf").click();
+  await seite.locator("#suche").fill("Tibia");
+  await seite.locator("#vorschlaege [role=option]").first().click();
+  await seite.locator("#karte").waitFor({ state: "visible" });
+  await seite.locator("#pruefung").waitFor({ state: "hidden" });
+  assert.equal((await stand(seite)).karte, "Tibia");
+  // Danach wählt ein Tipp ins Modell wieder.
+  assert.equal(await seite.evaluate(() => window.__atlas.tippZiel()), null);
+  assert.deepEqual(konsolenfehler, []);
+});
