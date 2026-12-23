@@ -67,3 +67,21 @@ test("Karteikarte aufgedeckt: Noten unter dem Text; auf dem iPad quer nutzt sie 
     if (geraet === "ipadq") assert.equal(await seite.locator(".karteikarte-hinten").evaluate((e) => e.scrollHeight > e.clientHeight + 1), false, "rollt trotz leerer Spalte");
   }
 });
+
+for (const geraet of ["quer", "se"]) {
+  test(`Auswahl von Prüfung und Fällen (${geraet}): jede Wahl und der Startknopf ganz zu sehen`, { timeout: 90_000 }, async (t) => {
+    const seite = await oeffne(t, geraet);
+    for (const [blatt, inhalt, wahl, start] of [["pruefung", ".pruefung-inhalt", ".pruef-wahl", "#pruefung-start"], ["faelle", ".faelle-inhalt", ".faelle-wahl", "#faelle-start"]]) {
+      await seite.evaluate((b) => window.__atlas[b].oeffne(), blatt);
+      await seite.locator(`#${blatt}.da`).waitFor();
+      await seite.waitForTimeout(300);
+      const rahmen = await kasten(seite.locator(inhalt));
+      const knopf = await kasten(seite.locator(start));
+      assert.ok(knopf.h >= 44 && knopf.u <= (await kasten(seite.locator(`#${blatt}`))).u, `${blatt}: Startknopf abgeschnitten`);
+      for (const w of await seite.locator(wahl).all()) {
+        const k = await kasten(w);
+        assert.ok(k.h >= 44 && k.o >= rahmen.o - 0.5 && k.u <= rahmen.u + 0.5 && k.r <= rahmen.r + 0.5, `${blatt}: „${await w.innerText()}“ abgeschnitten ${JSON.stringify({ k, rahmen })}`);
+      }
+    }
+  });
+}

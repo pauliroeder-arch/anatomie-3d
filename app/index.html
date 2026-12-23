@@ -565,7 +565,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
   .karte[data-quiz="wertung"] { padding: 14px 16px 18px; border-radius: 22px; }
   .karte[data-quiz="wertung"] .karte-kopf { display: flex; align-items: baseline; gap: 10px; }
   .karte[data-quiz="wertung"] h2 { font-size: 20px; }
-  .quiz-rolle { margin-top: 6px; }
+  .karte[data-quiz="wertung"] .quiz-rolle { margin-top: 6px; }
   .karte[data-quiz="wertung"] .untertitel { margin: 0; }
   .karte[data-quiz="wertung"] .quiz-gesamt { margin: 0 0 0 auto; font-size: 15px; }
   .karte[data-quiz="wertung"] .quiz-ergebnis { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: baseline; margin-top: 0; padding-top: 8px; }
@@ -1297,6 +1297,10 @@ body.tastatur .koerperwahl { display: none; }
   .pruefung[data-phase="gespraech"][data-tastatur="auf"] .pruef-eingabe + .pruef-knoepfe { grid-column: 2; flex-direction: column; gap: 4px; align-self: start; }
   .pruefung[data-tastatur="auf"] .pruef-eingabe + .pruef-knoepfe > button { min-height: 44px; padding: 0 12px; font-size: 14px; }
   .pruef-frage { font-size: 18px; }
+  /* Auswahl: Themen und Dauer je in einer Reihe, dann steht alles ohne Rollen über „Prüfung starten“ */
+  .pruefung[data-phase="wahl"] .pruefung-inhalt { gap: 10px; }
+  .pruefung[data-phase="wahl"] .pruef-reihe { gap: 6px; }
+  .pruefung[data-phase="wahl"] .pruef-wahl { flex: 1 0 auto; padding: 0 10px; font-size: 13.5px; }
 }
 /* Am Handy und am iPad hoch macht die Ebenen-Leiste dem Gespräch Platz; --dock-h: 0 setzt alles darüber an den Rand */
 @media (orientation: portrait) and (max-width: 899.98px) {
