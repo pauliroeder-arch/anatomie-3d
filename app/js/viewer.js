@@ -231,6 +231,7 @@ class Viewer {
   #pruefRahmen = null; // letzter Flug während der Prüfung: [rahmen, optionen]
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
+  #fokusBeimTipp = null; // Element mit dem Fokus, als der letzte Tipp erkannt wurde
   #beiKamera = null;
   #letzterTipp = null; // {x, y, zeit, id, netz} des letzten Tipps (id null: leere Fläche; netz: Struktur darunter)
   #beiDoppeltipp = null;
@@ -348,6 +349,7 @@ class Viewer {
     flaeche.addEventListener("pointermove", this.#zeigerBewegt);
     flaeche.addEventListener("pointerup", this.#zeigerHoch);
     flaeche.addEventListener("pointercancel", this.#zeigerWeg);
+    flaeche.addEventListener("touchend", this.#fingerHoch, { passive: false });
 
     this.setzeHintergrund();
     new MutationObserver(() => this.setzeHintergrund()).observe(document.documentElement, {
@@ -1714,6 +1716,7 @@ class Viewer {
     if (!zeiger || zeiger.mehrere) return;
     const weg = Math.max(zeiger.weg, Math.hypot(ereignis.clientX - zeiger.x, ereignis.clientY - zeiger.y));
     if (weg >= TIPP_WEG || ereignis.timeStamp - zeiger.zeit >= TIPP_ZEIT) return;
+    this.#fokusBeimTipp = document.activeElement;
     const marker = this.#markerBei(ereignis.clientX, ereignis.clientY);
     const netz = this.strahl(ereignis.clientX, ereignis.clientY)[0]?.id ?? null; // die Struktur unter dem Finger (auch unter einem Marker)
     const id = marker ?? netz;
@@ -1735,6 +1738,17 @@ class Viewer {
     }
     this.#letzterTipp = { x: ereignis.clientX, y: ereignis.clientY, zeit: ereignis.timeStamp, id, netz };
     this.#beiTipp?.(id, { x: ereignis.clientX, y: ereignis.clientY }); // Ort: für Haut und Marker (Tasten)
+  };
+
+  // Der Tipp ist mit pointerup erledigt. Beim Finger reicht der Browser danach mousedown und click nach und sucht ihr Ziel
+  // neu: Es wäre das, was der Tipp gerade unter dem Finger geöffnet hat (Griff oder Knöpfe der Karte). preventDefault am
+  // touchend lässt beide gar nicht erst entstehen; der nächste Tipp ist davon unberührt. Das mousedown nahm auch dem
+  // Textfeld den Fokus (Bildschirmtastatur zu), das geschieht deshalb hier.
+  #fingerHoch = (ereignis) => {
+    if (ereignis.cancelable) ereignis.preventDefault();
+    const fokus = this.#fokusBeimTipp;
+    this.#fokusBeimTipp = null;
+    if (fokus && fokus === document.activeElement) fokus.blur();
   };
 
   #zeigerWeg = (ereignis) => this.#zeiger.delete(ereignis.pointerId);

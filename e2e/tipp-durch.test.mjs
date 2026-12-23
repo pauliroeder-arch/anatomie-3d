@@ -23,8 +23,14 @@ async function oeffne(t, kontext) {
   const g = await oeffneApp(browser, server.url, { breite: 393, hoehe: 852, kontext });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  // Nah am Oberschenkel: Unter der ganzen unteren Bildhälfte liegt ein Knochen oder Muskel.
-  await g.seite.evaluate(() => window.__atlas.viewer.fliegeZuAus({ mitte: [-0.1, 0.65, 0], radius: 0.07 }, [0, 0, 1]));
+  // Ganz nah an das untere Ende des Oberschenkelknochens: Er füllt das Bild bis an die Ränder.
+  await g.seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const femur = v.objekte.get("femur-r");
+    femur.geometry.computeBoundingBox();
+    const box = femur.geometry.boundingBox.clone().applyMatrix4(femur.matrixWorld);
+    v.fliegeZuAus({ mitte: [(box.min.x + box.max.x) / 2, box.min.y + 0.03, (box.min.z + box.max.z) / 2], radius: 0.02 }, [0, 0, 1]);
+  });
   await g.seite.waitForTimeout(500);
   return g;
 }
@@ -35,7 +41,7 @@ async function stelleUnter(seite, wahl) {
   let id = null;
   for (let i = 0; i < 5; i += 1) {
     const neu = await seite.evaluate(({ x, y }) => window.__atlas.viewer.strahl(x, y)[0]?.id ?? null, ort);
-    assert.ok(neu, `Struktur unter ${JSON.stringify(ort)}`);
+    assert.ok(neu, `Struktur unter ${JSON.stringify(ort)}, zuletzt ${id}`);
     if (neu === id) return { ...ort, id };
     id = neu;
     await seite.evaluate((i) => window.__atlas.waehle(i, { fliegen: false }), id);
