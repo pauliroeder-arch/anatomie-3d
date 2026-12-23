@@ -487,7 +487,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte-aktionen { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 14px; }
 .karte-aktionen .aktion-knopf {
   display: grid; grid-template-rows: auto minmax(0, auto); justify-items: center; align-content: center; gap: 5px; min-width: 0; min-height: 58px; padding: 8px 2px;
-  border-radius: 16px; font-size: 12.5px; line-height: 1.15; text-align: center;
+  border-radius: 16px; font-size: 12.5px; line-height: 1.15; text-align: center; white-space: normal;
 }
 .karte-aktionen .aktion-knopf svg { width: 20px; height: 20px; }
 .karte-aktionen .art-abfragen, .karte-aktionen .art-abfragen:hover { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
@@ -1214,6 +1214,13 @@ body.tastatur .koerperwahl { display: none; }
   .quiz-schalter > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .karte h2 { font-size: 20px; }
 }
+/* Handy mit offener Karte: der Chip schrumpft auf seinen Knopf, damit er nicht auf dem isolierten Knochen liegt */
+@media (max-width: 699.98px), (orientation: landscape) and (max-height: 500px) {
+  body:has(#karte:not([hidden])) #isoliert { padding: 0; }
+  body:has(#karte:not([hidden])) #isoliert span { display: none; }
+}
+/* Quer und im Panel ist Platz: Antworten stehen ganz da statt mit „…“ */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) { .chip-text { -webkit-line-clamp: 3; line-clamp: 3; } }
 /* iPhone SE quer: die Spalte ist zu schmal für eine Reihe */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) { .quiz-fuss { display: grid; gap: 4px; } }
 /* Kurze Bildschirme (iPhone SE): Willkommen-Startpunkte kompakter, damit alle drei ohne Scrollen sichtbar sind */
@@ -1335,7 +1342,7 @@ body:has(#pruefung[data-tastatur="auf"]:not([hidden])) .kopf { visibility: hidde
 .faelle {
   position: fixed; z-index: 9; left: 50%; translate: -50% 0; width: min(32rem, calc(100% - 16px)); display: flex; flex-direction: column;
   bottom: calc(var(--sicher-unten) + var(--dock-h) + 8px); max-height: 56svh; padding: 0 16px 12px; border-radius: 26px; overflow: hidden;
-  background: var(--glas-dicht-flaeche); opacity: 0; transform: translateY(28px); outline: none;
+  background: var(--glas-flaeche); opacity: 0; transform: translateY(28px); outline: none;
   transition: transform var(--d-feder) var(--feder-ruhig), opacity 180ms var(--aus), visibility 0s;
 }
 .faelle.da { opacity: 1; transform: none; }
@@ -1392,6 +1399,8 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 .heute-gruppe[data-ebene="faelle"] { --ton: var(--eis); }
 @media (min-width: 900px) and (min-height: 501px) {
   .faelle { z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: var(--rand); width: var(--panel); max-height: none; padding-top: 8px; border-radius: 28px; } /* über der Spalte: Dock und Modell bleiben frei */
+  body:has(#faelle:not([hidden]):not(.weg)) .spalte { visibility: hidden; } /* sonst schiene ihr Inhalt durch das Glas */
+  body:has(#faelle:not([hidden]):not(.weg)) .kopf h1 { visibility: visible; }
   .faelle[data-phase], .faelle[data-phase="frage"].sucht { max-height: none; }
   .faelle-klein { display: none; }
 }
