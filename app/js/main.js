@@ -197,6 +197,27 @@ atlas.karteAn = (an) => {
   }
 };
 
+/** Ein Blatt (Prüfung, Fälle, Tasten, Bewegung) löst die offene Infokarte ab: Sie weicht samt Auswahl und Aussprache.
+ *  `karteKehrtZurueck()` holt beim Schließen des Blatts Karte und Blick wieder; mit `false` (es kommt schon etwas anderes) nicht. */
+let gewichen = null;
+atlas.karteWeicht = () => {
+  const id = atlas.auswahl(); // Struktur oder Gefäß
+  if (id && !document.getElementById("karte").hidden && !atlas.quiz?.an()) {
+    const ausschnitt = atlas.viewer?.kamera.view;
+    gewichen = { id, breite: innerWidth, kamera: atlas.viewer?.kameraZustand(), ueberKarte: Boolean(ausschnitt?.enabled && ausschnitt.offsetY) };
+  }
+  atlas.waehle(null);
+};
+atlas.karteKehrtZurueck = (wieder = true) => {
+  const alt = gewichen;
+  gewichen = null;
+  if (!wieder || !alt || atlas.auswahl() || document.getElementById("quiz-an").checked) return false;
+  const gedreht = alt.breite !== innerWidth; // inzwischen passt der alte Blick nicht mehr: neu hinfliegen
+  atlas.waehle(alt.id, { fliegen: gedreht || alt.ueberKarte }); // der Flug rückt das Bild über die Karte …
+  if (!gedreht) atlas.viewer?.setzeKameraZustand(alt.kamera); // … und endet sofort am alten Platz
+  return true;
+};
+
 /** Chip „‹ Name“ für die vorige Struktur; im Quiz und bei leerem Verlauf weg. */
 function zeigeZurueck() {
   const vorige = !atlas.quiz?.an() && verlauf.letzte() ? irgendeine(verlauf.letzte()) : null;
@@ -291,6 +312,7 @@ atlas.isoliereEbene = async (name) => {
 
 /** Gelenkkapseln und Sehnenscheiden zeigen (beim Start aus, sie umhüllen alles darin); „an“ schaltet die Bänder mit ein. */
 let huellenAn = false;
+atlas.huellenAn = () => huellenAn;
 atlas.zeigeHuellen = async (an) => {
   const setze = (wert) => {
     huellenAn = wert;
@@ -425,9 +447,12 @@ function waehleUeberall(id) {
   if (!passtZurRegion(id)) atlas.setzeRegion("alle");
   return atlas.waehle(id);
 }
-/** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz (es wäre womöglich die Lösung). */
+/** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz und in der Prüfung (es wäre womöglich die Lösung). */
 function oeffneLink(id) {
-  if ((nachId.has(id) || gefaesse.struktur(id)) && !atlas.quiz?.an()) waehleUeberall(id);
+  if (!nachId.has(id) && !gefaesse.struktur(id)) {
+    if (atlas.kamPerLink) willkommen.planeErsten(); // keine Karte, die Vorrang hätte
+    atlas.kamPerLink = false;
+  } else if (!atlas.quiz?.an() && !atlas.pruefung?.laeuft()) waehleUeberall(id);
 }
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
 ui.verbindeIsolieren({ allesZeigen: () => atlas.allesZeigen() });

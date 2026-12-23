@@ -168,6 +168,15 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
     else if (punkt) atlas.viewer.rueckeInsFreie(punkt);
   }
 
+  // Gerät gedreht: wie bei den Strukturen des Viewers bleibt der Blick, nur ein jetzt verdecktes Gefäß rückt ins Freie.
+  const fenster = dokument.defaultView;
+  let breite = fenster?.innerWidth;
+  fenster?.addEventListener("resize", () => {
+    if (fenster.innerWidth === breite) return;
+    breite = fenster.innerWidth;
+    if (auswahl && netz && zuSehen()) atlas.viewer.rueckeInsFreie(netz.rahmen(auswahl).mitte);
+  });
+
   function ergaenzeQuellen(gefaess) {
     const karte = dokument.getElementById("karte");
     const block = dokument.createElement("details");

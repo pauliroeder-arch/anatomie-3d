@@ -62,12 +62,31 @@ Quellen: `content/zusammenfassung.md`, DocCheck Flexikon (DC), de.wikipedia (WP)
 \* Stufe vorläufig (`schwierigkeit_belegt = false`): die Quelle sagt nur „tastbar“ ohne Abstufung.
 Stufe 3 nur bei der Spina ischiadica („nur bei sehr mageren Menschen tastbar“, WP).
 
-**Ausgangsstellung:** nur bei der Patella genannt (DC: Tanzende Patella), sonst leer. **Anleitungen** (Bewegung/Orientierung) gibt es nur, wo die Quelle sie nennt: Tuberositas tibiae, Pisiforme (Pro-/Supination), Caput/Collum fibulae, Meniskus, Spina scapulae, Incisura jugularis, Vertebra prominens, Tuberculum scaphoidei.
+## Pulsstellen (10)
+Region und Kapitel „Pulse“, `art = "Puls"`, `gefaess` nennt die Arterie. Der Punkt sitzt auf der Haut über der Gefäßmitte (`PULSE` in `pipeline/haut.py`); `test-js/pulslage.test.mjs` prüft ihn an Knochen, Muskeln, Venen und Haut. „Tiefe“ = Haut bis Gefäßmitte im Modell, kein Maß am Menschen: die Hauthülle ist grob.
+
+| Pulsstelle (ID) | Wo im Modell | Tiefe | Stufe | Quellen |
+|---|---|---|---|---|
+| A. carotis communis (`puls-a-carotis-communis`) | Vorderrand des M. sternocleidomastoideus auf halber Länge, neben dem Schildknorpel, 6 mm unter der Gabel | 38 mm | 1 | DC: Carotispuls; WP: M. sternocleidomastoideus, Sinus caroticus, A. carotis communis, Puls |
+| A. brachialis, Oberarm (`puls-a-brachialis-oberarm`) | Sulcus bicipitalis medialis, 5,5 cm über der Ellenbeuge | 14 mm | 1 | DC: A. brachialis; WP: Puls |
+| A. brachialis, Ellenbeuge (`puls-a-brachialis-ellenbeuge`) | zwischen den Epikondylen, vor der Teilung | 10 mm | 2* | DC: Puls, A. brachialis |
+| A. radialis, Handgelenk (`puls-a-radialis`) | 2,8 cm über dem Proc. styloideus radii, vor dem Radius | 13 mm | 1 | DC: Radialispuls, A. radialis, Puls; WP: Puls |
+| A. radialis, Tabatière (`puls-a-radialis-tabatiere`) | zwischen den Sehnen von M. extensor pollicis longus und brevis | 10 mm | 2* | DC: Tabatière, Puls; WP: A. radialis |
+| A. ulnaris (`puls-a-ulnaris`) | 2,4 cm über dem Proc. styloideus ulnae, lateral der Sehne des M. flexor carpi ulnaris | 7 mm | 2* | WP: Puls; DC: Puls, A. ulnaris |
+| A. femoralis (`puls-a-femoralis`) | 1 bis 2 cm unter dem Leistenband, lateral der V. femoralis | 18 mm | 1 | DC: A. femoralis, Femoralispuls; WP: Puls |
+| A. poplitea (`puls-a-poplitea`) | 1 cm unter dem Gelenkspalt hinter dem Tibiakopf (Modell mit gestrecktem Knie) | 44 mm | 2* | DC: A. poplitea |
+| A. tibialis posterior (`puls-a-tibialis-posterior`) | Mitte zwischen Malleolus medialis und Achillessehne | 22 mm | 2* | DC: Fußpuls, A. tibialis posterior |
+| A. dorsalis pedis (`puls-a-dorsalis-pedis`) | lateral der Sehne des M. extensor hallucis longus, am Vorderrand des Os naviculare | 11 mm | 1 | DC: Fußpuls, A. dorsalis pedis |
+
+**Grenzen in der Übung:** unter 1 cm „Sehr gut“, unter 2 cm „Gut“. Liegt der Tipp näher an einem Nachbarn (Malleolus medialis und A. tibialis posterior: 2,4 cm), zählt er nicht.
+
+**Lücken:** A. subclavia („Schlüsselbein“) und Aorta abdominalis (nur „Rumpf“) ohne genaue Stelle. A. temporalis superficialis und A. facialis: belegt, aber kein Gefäß im Modell. A. axillaris: belegt (DC), noch nicht angelegt. „Carotispuls nie auf beiden Seiten zugleich drücken“ steht auf keiner der gelesenen Seiten (DC: Carotispuls, Pulsstatus, Puls, Karotisdruckversuch, Karotissinussyndrom, Reanimation; WP: Puls, Sinus caroticus, Karotissinusreflex); auf der Karte steht der belegte Hinweis zum Karotissinusreflex.
+
+**Ausgangsstellung:** nur bei der Patella (DC: Tanzende Patella), beim Carotispuls und beim Poplitealpuls genannt, sonst leer. **Anleitungen** (Bewegung/Orientierung) gibt es nur, wo die Quelle sie nennt: Tuberositas tibiae, Pisiforme (Pro-/Supination), Caput/Collum fibulae, Meniskus, Spina scapulae, Incisura jugularis, Vertebra prominens, Tuberculum scaphoidei.
 
 ## Ohne passende ID (Vorschlag)
 - **Tuberculum iliacum** (WP: Crista iliaca): Höcker am Labium externum, ca. **4 cm hinter der SIAS** an der Vereinigung von Linea glutea anterior und Crista iliaca „gut tastbar“. Fehlt in `strukturen.json`; als Punkt am Os ilium sinnvoll.
 - **Lacertus fibrosus** (WP: M. biceps brachii): am besten tastbar bei ca. 60° Flexion und Supination, vom Sulcus bicipitalis medialis nach distal tastend. Keine ID.
-- **A. radialis, Puls in der Tabatière** (DC: Tabatière: „Puls palpabel“). Gefäße sind nicht im Modell.
 - **Lendenraute** (DC: Os ilium: SIPS als seitlicher Eckpunkt): keine Struktur im Modell.
 - **Sternoklavikulargelenk** (WP: „sicht- und tastbar“): im Modell nur Bänder/Discus (`lig-sternoclaviculare-*`, `discus-articularis-sternoclavicularis-r`).
 
@@ -89,5 +108,5 @@ Stufe 3 nur bei der Spina ischiadica („nur bei sehr mageren Menschen tastbar�
 - Ohne Quelle nicht ergänzt: Standard-Palpationshinweise aus dem Lehrbuch (z. B. Angulus inferior scapulae).
 
 ## Prüfprotokoll
-- `scripts/pruefe_tasten.py`: 51 Einträge, 0 Fehler (Pflichtfelder, IDs, Regionen, Dubletten, Quellen nur aus dem Skript und den beiden erlaubten Hosts).
+- `scripts/pruefe_tasten.py`: 61 Einträge, 0 Fehler (Pflichtfelder, IDs, Regionen, Dubletten, Quellen nur aus dem Skript und den beiden erlaubten Hosts).
 - Abruf: 63 DC- und 63 WP-Seiten einmal gelesen (Scratchpad). WP-Seiten für Symphyse, Os naviculare, Os sacrum, Clavicula, Rippen, Vertebra prominens waren nur Kurz-/Weiterleitungsseiten.

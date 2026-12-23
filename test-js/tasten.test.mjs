@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
-  RUNDE, abstandCm, bewerte, cmText, eintragFuer, kapitelTasten, naechstesZiel, normalisiereTasten, schluesselVon,
+  RUNDE, abstandCm, beurteile, bewerte, cmText, eintraegeFuer, istPuls, kapitelTasten, naechstesZiel, normalisiereTasten, schluesselVon,
   strukturDerSeite, waehleRunde,
 } from "../app/js/tasten.js";
 import { BLICK, GEGEND, blickFuer } from "../app/js/tastmodus.js";
@@ -21,6 +21,8 @@ test("Abstand in cm zum nächsten Ziel; rechts und links gelten gleich", () => {
 test("Bewertung: unter 2 cm sehr gut, unter 4 cm gut, sonst nochmal", () => {
   assert.deepEqual([0, 1.99, 2, 3.99, 4, 30].map((cm) => bewerte(cm).id), ["sehrgut", "sehrgut", "gut", "gut", "nochmal", "nochmal"]);
   assert.deepEqual([1.9, 3, 5].map((cm) => bewerte(cm).richtig), [true, true, false]);
+  // Pulsstellen: halbe Grenzen
+  assert.deepEqual([0.9, 1.1, 1.9, 2.1].map((cm) => bewerte(cm, true).id), ["sehrgut", "gut", "gut", "nochmal"]);
   assert.equal(cmText(3.14), "3,1");
   assert.equal(cmText(12.6), "13");
 });
@@ -36,19 +38,45 @@ test("Seitenregel: die Struktur der getippten Seite (rechts ist x < 0)", () => {
   assert.equal(strukturDerSeite("angulus-sterni", 0.1, gibt(["angulus-sterni"])), "angulus-sterni");
 });
 
-test("Daten: 51 Einträge mit Hautpunkten, je Region ein Kapitel, Karte findet beide Seiten", async () => {
+test("Daten: 61 Einträge, davon 10 Pulsstellen, mit Hautpunkten, je Region ein Kapitel, Karte findet beide Seiten", async () => {
   const roh = JSON.parse(await readFile(new URL("../app/data/tasten.json", import.meta.url), "utf8"));
   const liste = normalisiereTasten(roh);
-  assert.equal(liste.length, 51);
+  assert.equal(liste.length, 61);
   const kapitel = kapitelTasten(liste);
-  assert.equal(kapitel.reduce((n, k) => n + k.schluessel.length, 0), 51);
+  assert.equal(kapitel.reduce((n, k) => n + k.schluessel.length, 0), 61);
   assert.ok(kapitel.every((k) => k.titel.startsWith("Tasten · ")));
-  assert.equal(eintragFuer(liste, "clavicula-l").id, "clavicula-r");
+  const pulse = kapitel.find((k) => k.id === "tasten|Pulse");
+  assert.deepEqual(pulse.schluessel, liste.filter(istPuls).map((t) => schluesselVon(t.id)));
+  assert.equal(pulse.schluessel.length, 10);
+  const ids = (id) => eintraegeFuer(liste, id).map((t) => t.id);
+  assert.deepEqual(ids("clavicula-l"), ["clavicula-r"]);
+  assert.deepEqual(ids("a-radialis-l"), ["puls-a-radialis", "puls-a-radialis-tabatiere"], "Gefäß → seine Pulsstellen");
   for (const id of ["malleolus-medialis", "malleolus-lateralis"]) {
-    assert.equal(eintragFuer(liste, `${id}-l`).id, id);
+    assert.deepEqual(ids(`${id}-l`), [id]);
     assert.ok(liste.find((t) => t.id === id).haut.every(([, y]) => y > 0.04 && y < 0.12), `${id} liegt auf Knöchelhöhe`);
   }
-  assert.equal(eintragFuer(liste, "musculus-unbekannt-r"), null);
+  assert.deepEqual(ids("musculus-unbekannt-r"), []);
+});
+
+test("Pulsstelle und Nachbar sind in der Übung eindeutig: wer genau den einen trifft, hat den anderen nicht getroffen", async () => {
+  const liste = normalisiereTasten(JSON.parse(await readFile(new URL("../app/data/tasten.json", import.meta.url), "utf8")));
+  const e = (id) => liste.find((t) => t.id === id);
+  for (const t of liste) for (const h of t.haut) assert.equal(beurteile(h, t, liste).id, "sehrgut", t.id);
+  const paare = [
+    ["puls-a-tibialis-posterior", "malleolus-medialis"], ["puls-a-tibialis-posterior", "tendo-calcaneus-r"],
+    ["puls-a-tibialis-posterior", "tibialis-posterior-r"], ["puls-a-carotis-communis", "larynx"],
+    ["puls-a-carotis-communis", "corpus-ossis-hyoidei"], ["puls-a-radialis", "tuberculum-ossis-scaphoidei"],
+    ["puls-a-radialis", "puls-a-radialis-tabatiere"], ["puls-a-ulnaris", "os-pisiforme-r"], ["puls-a-radialis", "puls-a-ulnaris"],
+    ["puls-a-dorsalis-pedis", "tuberositas-ossis-navicularis"],
+  ];
+  for (const [a, b] of [...paare, ...paare.map(([x, y]) => [y, x])]) {
+    const urteil = beurteile(e(a).haut[0], e(b), liste); // gefragt ist b, getippt wird genau auf a
+    assert.equal(urteil.richtig, false, `${a} statt ${b}`);
+    if (urteil.cm < 4) assert.equal(urteil.statt.id, a);
+  }
+  // Ohne Pulsstelle in der Nähe bleibt alles wie bisher: 3 cm neben dem Trochanter major ist „Gut“.
+  const [x, y, z] = e("trochanter-major").haut[0];
+  assert.equal(beurteile([x, y - 0.03, z], e("trochanter-major"), liste).id, "gut");
 });
 
 test("Runde: Fällige zuerst, dann Neue (leicht zuerst); höchstens fünf", () => {

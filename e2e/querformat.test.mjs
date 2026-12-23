@@ -205,3 +205,76 @@ for (const [breite, hoehe] of [[932, 430], [852, 393], [667, 375]]) {
     assert.deepEqual(konsolenfehler, []);
   });
 }
+
+/** Lage einer Struktur und ob sie im freien Teil liegt (nicht unter Karte, Blatt oder außerhalb), dazu die Kamera. */
+const lage = (seite, id) =>
+  seite.evaluate((id) => {
+    const v = window.__atlas.viewer;
+    const p = window.__atlas.bildschirmPosition(id);
+    const oben = document.elementFromPoint(p.x, p.y);
+    const d = v.kamera.position.clone().sub(v.steuerung.target);
+    const rund = (x) => Number(x.toFixed(4));
+    return { x: Math.round(p.x), y: Math.round(p.y), frei: Boolean(oben?.closest("#buehne")), abstand: rund(d.length()), richtung: d.normalize().toArray().map(rund), ziel: v.steuerung.target.toArray().map(rund) };
+  }, id);
+
+for (const [von, nach] of [[[390, 844], [844, 390]], [[844, 390], [390, 844]], [[820, 1180], [1180, 820]], [[1180, 820], [820, 1180]]]) {
+  test(`Gedreht mit offener Karte (${von.join(" × ")} → ${nach.join(" × ")}): das Gewählte bleibt frei, Blickrichtung und Zoom bleiben`, { timeout: 90_000 }, async (t) => {
+    const { seite, konsolenfehler } = await oeffne(t, { breite: von[0], hoehe: von[1] });
+    await seite.evaluate(() => window.__atlas.waehle("patella-r", { fliegen: true }));
+    await seite.waitForTimeout(1200);
+    // selbst gedreht und etwas herausgezoomt
+    await seite.evaluate(() => {
+      const v = window.__atlas.viewer;
+      const s = v.kameraZustand();
+      const d = s.position.map((p, i) => p - s.ziel[i]);
+      const [c, w] = [Math.cos(0.4), Math.sin(0.4)];
+      v.setzeKameraZustand({ ...s, position: [d[0] * c - d[2] * w, d[1], d[0] * w + d[2] * c].map((x, i) => s.ziel[i] + x * 1.3) });
+    });
+    const vorher = await lage(seite, "patella-r");
+    assert.ok(vorher.frei, JSON.stringify(vorher));
+    const drehe = async ([width, height]) => {
+      await seite.setViewportSize({ width, height });
+      await seite.waitForTimeout(1200);
+      const l = await lage(seite, "patella-r");
+      t.diagnostic(`${width} × ${height}: ${JSON.stringify(l)}`);
+      assert.ok(l.frei && l.x > 0 && l.x < width && l.y > 0 && l.y < height, JSON.stringify(l));
+      assert.deepEqual([l.abstand, l.richtung], [vorher.abstand, vorher.richtung]);
+    };
+    await drehe(nach);
+    await drehe(von);
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
+
+test("Nur die Höhe geändert (Adressleiste): was von Hand unter die Karte geschoben wurde, bleibt dort", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 390, hoehe: 844 });
+  const kamera = () => seite.evaluate(() => JSON.stringify(window.__atlas.viewer.kameraZustand()));
+  await seite.evaluate(() => window.__atlas.waehle("patella-r", { fliegen: true }));
+  await seite.waitForTimeout(1200);
+  await seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const s = v.kameraZustand();
+    v.setzeKameraZustand({ ...s, ziel: [s.ziel[0], s.ziel[1] + 0.2, s.ziel[2]], position: [s.position[0], s.position[1] + 0.2, s.position[2]] });
+  });
+  const geschoben = await kamera();
+  await seite.setViewportSize({ width: 390, height: 780 });
+  await seite.waitForTimeout(700);
+  assert.equal(await kamera(), geschoben);
+});
+
+test("Gedreht mitten im Fall: das Modell sitzt danach in der Mitte des freien Teils", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 390, hoehe: 844 });
+  await seite.evaluate(() => window.__atlas.faelle.oeffne({ direkt: true }));
+  await seite.locator("#faelle[data-phase=frage]").waitFor();
+  await seite.waitForTimeout(1000);
+  await seite.setViewportSize({ width: 844, height: 390 });
+  await seite.waitForTimeout(1000);
+  const gedreht = await seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const { links, rechts } = v.verdeckteRaender;
+    const ist = v.bildschirmPosition(v.steuerung.target);
+    return { ist: [ist.x, ist.y], soll: [(links + innerWidth - rechts) / 2, innerHeight / 2] };
+  });
+  t.diagnostic(JSON.stringify(gedreht));
+  assert.ok(Math.abs(gedreht.ist[0] - gedreht.soll[0]) < 30 && Math.abs(gedreht.ist[1] - gedreht.soll[1]) < 60, JSON.stringify(gedreht));
+});

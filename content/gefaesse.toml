@@ -7,7 +7,8 @@
 #           ein Seitenast bzw. ein Zufluss (links auch bei eigenem eltern_links). Die Karte sagt dann „Geht über in“ oder „Teilt sich in“ statt „Gibt ab“.
 # verbindung  weitere Gefäße, mit denen es zusammenhängt (rechte IDs); steht auf beiden Karten als „Verbindung mit“.
 #           Nennt sie auch das Elterngefäß, entfällt dort „Mündet in“ (V. mediana cubiti verbindet nur).
-# ohne_teile  Kurventeile, die ein anderes Gefäß sind (V. mediana cubiti: Teil 1 ist die V. mediana antebrachii)
+# ohne_teile  Kurventeile, die ein anderes Gefäß sind (V. mediana cubiti: Teil 1 ist die V. mediana antebrachii; V. saphena
+#           magna: Teil 1 ist ein namenloser Zufluss an der Wade, der blind endet)
 # durch_knochen  zieht durch Löcher im Knochen (Schädelbasis, Halswirbel): bleibt genau wie in der Quelle; alle anderen
 #           schiebt der Bau an die Knochenoberfläche, wo die Quelle sie ein Stück durch den Knochen führt.
 # zanatomy  Kurven in Z-Anatomy, rechts; zanatomy_links nur, wenn der linke Name nicht aus dem rechten folgt.
@@ -275,7 +276,7 @@ art = "arterie"
 region = "Becken und Bein"
 eltern = "a-tibialis-posterior-r"
 uebergang = "teilung"
-zanatomy = ["Medial plantar artery.r"]
+zanatomy = ["Medial plantar artery.r", "Superficial branch of medial plantar artery.r"]
 
 [[gefaess]]
 id = "a-plantaris-lateralis-r"
@@ -426,6 +427,7 @@ art = "vene"
 region = "Becken und Bein"
 eltern = "v-femoralis-r"
 zanatomy = ["Great saphenous vein.r"]
+ohne_teile = [1]
 
 [[gefaess]]
 id = "v-saphena-parva-r"

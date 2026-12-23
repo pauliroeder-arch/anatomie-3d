@@ -4,7 +4,7 @@
 import { NOTEN, tagVon, vorgabe } from "./leitner.js";
 import { MAX_DECKKRAFT, MIN_DECKKRAFT, STANDARD_DECKKRAFT, erstelleHaut } from "./haut.js";
 import {
-  abstandCm, bewerte, cmText, eintragFuer, kapitelTasten, naechstesZiel, schluesselVon, strukturDerSeite, waehleRunde,
+  beurteile, bewerte, cmText, eintraegeFuer, istPuls, kapitelTasten, naechstesZiel, schluesselVon, strukturDerSeite, waehleRunde,
 } from "./tasten.js";
 
 const DURCHBLICK = 0.1; // Deckkraft in der Auflösung: der Knochen darunter ist kurz zu sehen
@@ -17,6 +17,7 @@ export const GEGEND = {
   Wirbelsäule: [[0, 1.4, 0], 0.22], Kopf: [[0, 1.55, 0], 0.18], Hals: [[0, 1.47, 0], 0.15],
   Fuß: [[0, 0.06, 0], 0.18], "Kurze Fußmuskeln": [[0, 0.06, 0], 0.18],
   Schultergürtelmuskeln: [[0, 1.4, 0], 0.27], "Unterarmmuskeln (Flexoren)": [[-0.24, 0.98, 0], 0.24],
+  Pulse: [[0, 0.9, 0], 0.9], // über den ganzen Körper verteilt: jede Pulsstelle hat unten ihren eigenen Ausschnitt
 };
 const VON_VORN = [-0.3, 0.08, 1];
 const VON_HINTEN = [0.25, 0.1, -1];
@@ -37,6 +38,17 @@ export const BLICK = {
   mandibula: { aus: [-1, 0.05, 0.35] },
   "corpus-ossis-hyoidei": { aus: [-0.3, -0.3, 1], gegend: GEGEND.Hals },
   larynx: { aus: [-0.3, -0.1, 1] },
+  // Pulsstellen: Blick auf die rechte Seite
+  "puls-a-carotis-communis": { aus: [-0.5, 0, 1], gegend: GEGEND.Hals },
+  "puls-a-brachialis-oberarm": { aus: [0.3, 0.05, 1], gegend: [[-0.2, 1.2, 0], 0.2] },
+  "puls-a-brachialis-ellenbeuge": { aus: [-0.1, 0.05, 1], gegend: [[-0.23, 1.07, 0], 0.18] },
+  "puls-a-radialis": { gegend: GEGEND.Hand },
+  "puls-a-radialis-tabatiere": { aus: [-0.5, 0.1, -1], gegend: GEGEND.Hand },
+  "puls-a-ulnaris": { gegend: GEGEND.Hand },
+  "puls-a-femoralis": { aus: [0.3, 0.05, 1], gegend: GEGEND.Becken },
+  "puls-a-poplitea": { aus: VON_HINTEN, gegend: GEGEND.Knie },
+  "puls-a-tibialis-posterior": { aus: [0.8, 0.3, -1], gegend: GEGEND.Fuß },
+  "puls-a-dorsalis-pedis": { aus: [-0.3, 0.9, 1], gegend: GEGEND.Fuß },
 };
 /** Blick auf die Gegend eines Eintrags: `rahmen` (Mitte, Radius) und `aus` (Richtung zur Kamera). */
 export function blickFuer({ id, region }) {
@@ -46,7 +58,8 @@ export function blickFuer({ id, region }) {
 
 const STIL = `
 .karte[data-tast] { max-height: min(42svh, 26rem); padding: 14px 16px; border-radius: 24px; --ton: var(--eis); hyphens: manual; }
-.karte[data-tast="ergebnis"] { max-height: min(50svh, 30rem); }
+.tast-ergebnis .tast-statt { flex-basis: 100%; color: var(--text); }
+.karte:is([data-tast="ergebnis"], [data-tast="puls"]) { max-height: min(50svh, 30rem); }
 .karte[data-tast]::before { display: none; }
 .karte[data-tast] .karte-kopf { grid-template-columns: minmax(0, 1fr) auto; }
 .karte[data-tast] h2 { font-size: 21px; line-height: 1.2; }
@@ -207,16 +220,29 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     return block;
   }
 
-  /** Karte einer tastbaren Struktur: Abschnitt „Tasten“ mit „Tasten üben“ (nicht im Quiz). */
-  function ergaenzeKarte(struktur) {
-    const eintrag = struktur && !atlas.quiz?.an() ? eintragFuer(liste, struktur.id) : null;
-    const karte = dokument.getElementById("karte");
-    if (!eintrag || !karte || karte.querySelector(".tast-karte-abschnitt")) return;
-    const block = neu("section", "tast-karte-abschnitt");
+  const uebeKnopf = (eintrag) => {
     const aktionen = neu("div", "tast-aktionen");
-    aktionen.append(knopf("Tasten üben", () => starte({ ids: [eintrag.id] }), "tast-haupt"));
-    block.append(neu("h3", "tast-titel", "Tasten"), texte(eintrag), aktionen);
-    karte.insertBefore(block, karte.querySelector(".karte-fuss"));
+    aktionen.append(knopf(istPuls(eintrag) ? "Puls tasten üben" : "Tasten üben", () => starte({ ids: [eintrag.id] }), "tast-haupt"));
+    return aktionen;
+  };
+
+  /** Karte einer tastbaren Struktur oder eines Gefäßes mit Pulsstellen: Abschnitt „Tasten“ mit „Tasten üben“ (nicht im Quiz). */
+  function ergaenzeKarte(struktur) {
+    const eintraege = struktur && !atlas.quiz?.an() ? eintraegeFuer(liste, struktur.id) : [];
+    const karte = dokument.getElementById("karte");
+    if (!eintraege.length || !karte || karte.querySelector(".tast-karte-abschnitt")) return;
+    for (const eintrag of eintraege) {
+      const block = neu("section", "tast-karte-abschnitt");
+      block.append(neu("h3", "tast-titel", istPuls(eintrag) ? eintrag.name : "Tasten"), texte(eintrag), uebeKnopf(eintrag));
+      karte.insertBefore(block, karte.querySelector(".karte-fuss"));
+    }
+  }
+
+  /** Eigene Karte einer Pulsstelle (Tipp auf ihren Marker): Sie braucht die Gefäßebene nicht. */
+  function zeigePuls(eintrag) {
+    atlas.waehle(null);
+    zeigeKarte("puls", [kopf(eintrag.name, "Karte schließen"), texte(eintrag), uebeKnopf(eintrag)], () => ui.tastKarte.verberge());
+    return true;
   }
 
   /** Tipp außerhalb der Übung: trifft er einen Marker, öffnet die Karte der Struktur dieser Seite. */
@@ -224,27 +250,29 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     if (!hautAn || runde || !ort) return false;
     const m = haut?.markerBei(ort.x, ort.y);
     if (!m) return false;
+    const eintrag = liste.find((t) => t.id === m.id);
+    if (istPuls(eintrag)) return zeigePuls(eintrag);
     const id = strukturDerSeite(m.id, m.x, (k) => Boolean(atlas.struktur(k)));
     return atlas.waehle(id, { fliegen: false });
   }
 
   // ---------- Übung ----------
-  const kopf = (titel) => {
+  const kopf = (titel, schliessen = "Tast-Übung beenden") => {
     const h = neu("header", "karte-kopf");
     const t = neu("h2", "", titel);
     t.tabIndex = -1;
     const x = neu("button", "schliessen", "✕");
     x.type = "button";
-    x.setAttribute("aria-label", "Tast-Übung beenden");
-    x.addEventListener("click", () => beende());
+    x.setAttribute("aria-label", schliessen);
+    x.addEventListener("click", () => (runde ? beende() : ui.tastKarte.verberge()));
     h.append(t, x);
     return h;
   };
-  function zeigeKarte(art, kinder) {
+  function zeigeKarte(art, kinder, beiSchliessen = () => beende()) {
     ui.tastKarte.zeige((karte) => {
       karte.replaceChildren(...kinder);
       karte.dataset.tast = art;
-    }, () => beende());
+    }, beiSchliessen);
     const k = dokument.getElementById("karte");
     k.scrollTop = 0;
     k.querySelector("h2")?.focus({ preventScroll: true });
@@ -289,8 +317,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     const { eintrag } = frage;
     atlas.setzeTippZiel(() => {});
     const ziele = eintrag.haut;
-    const cm = tipp ? abstandCm(tipp, ziele) : null;
-    const urteil = tipp ? bewerte(cm) : { id: "nochmal", text: "Hier liegt es", richtig: false };
+    const urteil = tipp ? beurteile(tipp, eintrag, liste) : { ...bewerte(Infinity), text: "Hier liegt es" };
     const erste = !frage.gewertet;
     if (erste) {
       frage.gewertet = true;
@@ -304,7 +331,8 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     // Die Auflösung zeigt die Seite, auf die getippt wurde (ohne Tipp die rechte).
     const ziel = tipp ? naechstesZiel(tipp, ziele) : ziele[0];
     haut.zeigeAufloesung(tipp, ziel);
-    const id = strukturDerSeite(eintrag.id, ziel[0], (k) => Boolean(atlas.struktur(k)));
+    // Eine Pulsstelle hebt nichts hervor: Ihr Gefäß gehört zur Gefäßebene, und die muss nicht geladen sein.
+    const id = istPuls(eintrag) ? null : strukturDerSeite(eintrag.id, ziel[0], (k) => Boolean(atlas.struktur(k)));
     waehleRoh(id, { karte: false, fliegen: false, schild: false, glimm: true });
     atlas.viewer.zeigeMarker([]); // nur der gesuchte Punkt, keine weiteren Knochenpunkte
     haut.deckkraft(DURCHBLICK);
@@ -314,7 +342,8 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     const ergebnis = neu("p", "tast-ergebnis");
     ergebnis.dataset.richtig = urteil.richtig ? "ja" : "nein";
     ergebnis.setAttribute("role", "status");
-    ergebnis.append(neu("strong", "", urteil.text), neu("span", "", tipp ? `${cmText(cm)} cm daneben` : eintrag.name));
+    ergebnis.append(neu("strong", "", urteil.text), neu("span", "", tipp ? `${cmText(urteil.cm)} cm daneben` : eintrag.name));
+    if (urteil.statt) ergebnis.append(neu("span", "tast-statt", `Näher an: ${urteil.statt.name}`));
     const aktionen = neu("div", "tast-aktionen");
     const weiter = runde.i + 1 < runde.fragen.length;
     aktionen.append(
@@ -358,7 +387,8 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
       : waehleRunde(aus ?? liste, { karte: fortschritt.karte, hat: fortschritt.hat, tag: tagVon(fortschritt.jetzt()), zufall });
     if (!fragen.length) return false;
     const vorherTipp = runde ? runde.vorherTipp : (atlas.tippZiel?.() ?? null);
-    waehleRoh(null); // eine offene Infokarte weicht
+    if (atlas.karteWeicht) atlas.karteWeicht();
+    else waehleRoh(null);
     runde = { fragen, i: 0, richtig: 0, hautVorher: vorher, ebenenVorher, vorherTipp };
     frage = null;
     markerAktualisieren();
@@ -366,7 +396,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     return true;
   }
 
-  function beende() {
+  function beende({ zurueck = true } = {}) {
     if (!runde) return;
     const { hautVorher, ebenenVorher, vorherTipp } = runde;
     runde = null;
@@ -379,11 +409,12 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     ui.tastKarte.verberge();
     for (const [ebene, an] of Object.entries(ebenenVorher)) if (!an && atlas.ebenenAn()[ebene]) atlas.zeigeEbene(ebene, false);
     setzeHaut(hautVorher);
+    atlas.karteKehrtZurueck?.(zurueck);
   }
 
   // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.
   atlas.waehle = (id, optionen = {}) => {
-    if (runde && id && optionen.karte !== false) beende();
+    if (runde && id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
 

@@ -4,6 +4,12 @@ import { faelligVon } from "./heute.js";
 export const SEHR_GUT_CM = 2;
 export const GUT_CM = 4;
 export const RUNDE = 5;
+// Pulsstellen: Der Finger muss auf der Arterie liegen, und wenige Zentimeter weiter ist schon der nächste Tastpunkt.
+export const PULS_SEHR_GUT_CM = 1;
+export const PULS_GUT_CM = 2;
+
+/** Pulsstelle (art „Puls“): Sie gehört zu einem Gefäß (`gefaess`), nicht zu einer Struktur des Atlas. */
+export const istPuls = (eintrag) => eintrag?.art === "Puls";
 
 export const schluesselVon = (id) => `tasten:${id}`;
 /** Gemeinsamer Stamm von rechts und links: „meniscus-medialis-r“, „acromion-l“ und „acromion“ ohne Seite. */
@@ -27,11 +33,32 @@ export function naechstesZiel(tipp, ziele) {
   return beste?.ziel ?? null;
 }
 
-/** „sehrgut“ (unter 2 cm), „gut“ (unter 4 cm), sonst „nochmal“. */
-export function bewerte(cm) {
-  if (cm < SEHR_GUT_CM) return { id: "sehrgut", text: "Sehr gut", richtig: true };
-  if (cm < GUT_CM) return { id: "gut", text: "Gut", richtig: true };
+/** „sehrgut“ (unter 2 cm), „gut“ (unter 4 cm), sonst „nochmal“; für Pulsstellen gilt jeweils die Hälfte. */
+export function bewerte(cm, puls = false) {
+  if (cm < (puls ? PULS_SEHR_GUT_CM : SEHR_GUT_CM)) return { id: "sehrgut", text: "Sehr gut", richtig: true };
+  if (cm < (puls ? PULS_GUT_CM : GUT_CM)) return { id: "gut", text: "Gut", richtig: true };
   return { id: "nochmal", text: "Noch nicht", richtig: false };
+}
+
+/** Verwechslung mit dem Nachbarn: der andere Tastpunkt, der dem Tipp näher liegt als der gesuchte (Malleolus medialis
+ *  und A. tibialis posterior), sonst null. Nur, wenn einer der beiden eine Pulsstelle ist. */
+export function verwechselt(tipp, eintrag, tasten) {
+  let grenze = abstandCm(tipp, eintrag.haut);
+  let anderer = null;
+  for (const t of tasten) {
+    if (t.id === eintrag.id || (!istPuls(t) && !istPuls(eintrag))) continue;
+    const cm = abstandCm(tipp, t.haut);
+    if (cm < grenze) [grenze, anderer] = [cm, t];
+  }
+  return anderer;
+}
+
+/** Urteil zu einem Tipp: „Sehr gut“ bleibt, „Gut“ nur, wenn kein Nachbar gemeint sein kann. `statt`: dieser Nachbar. */
+export function beurteile(tipp, eintrag, tasten) {
+  const cm = abstandCm(tipp, eintrag.haut);
+  const urteil = bewerte(cm, istPuls(eintrag));
+  const statt = urteil.id === "sehrgut" ? null : verwechselt(tipp, eintrag, tasten);
+  return { cm, statt, ...(statt ? bewerte(Infinity) : urteil) };
 }
 
 export const cmText = (cm) => (cm < 10 ? cm.toFixed(1).replace(".", ",") : String(Math.round(cm)));
@@ -44,10 +71,10 @@ export function strukturDerSeite(id, x, gibt) {
   return kandidaten.find(gibt) ?? id;
 }
 
-/** Der Tasteintrag zu einer Struktur (egal welche Seite); null, wenn sie nicht tastbar ist. */
-export function eintragFuer(tasten, strukturId) {
-  const s = stamm(strukturId);
-  return tasten.find((t) => stamm(t.id) === s) ?? null;
+/** Alle Tasteinträge zu einer Struktur oder einem Gefäß (die A. radialis hat zwei Pulsstellen). */
+export function eintraegeFuer(tasten, id) {
+  const s = stamm(id);
+  return tasten.filter((t) => stamm(t.gefaess ?? t.id) === s);
 }
 
 /** Kapitel „Tasten · <Region>“ in Datenreihenfolge: [{ id, titel, region, schluessel }]. */
