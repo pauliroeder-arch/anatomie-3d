@@ -88,6 +88,27 @@ test("„Heute“ → „Fälle üben“ mit offener Karte: Karte und Aussprache
   assert.deepEqual(konsolenfehler, []);
 });
 
+for (const [kachel, zeile, zu] of [
+  ["Mündliche Prüfung", ".pruefung-zeile", "pruefung-zu"],
+  ["Tasten", ".tast-zeile", null],
+  ["Bewegungen", ".bewegung-zeile", null],
+]) {
+  test(`„Heute“ → „${kachel}“ mit offener Karte: die Übung löst sie ab, danach sind Karte und Blick wieder da`, { timeout: 90_000 }, async (t) => {
+    const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...GROSS);
+    const vorher = await stand(seite);
+    await seite.locator("#karte .aussprache-knopf").click();
+    await seite.locator("#heute-chip").click();
+    await seite.locator(`#heute ${zeile}`).click();
+    await seite.waitForFunction(() => document.getElementById("karte").hidden || document.querySelector("#karte h2").textContent !== "Femur");
+    assert.deepEqual(await seite.evaluate(() => [window.__gesprochen[1], window.__atlas.auswahl()]), ["STOPP", null]);
+    await seite.locator(zu ? `#${zu}` : "#karte .schliessen").click();
+    await seite.waitForFunction(() => !document.getElementById("karte").hidden && document.querySelector("#karte h2").textContent === "Femur");
+    await ruhig(seite);
+    assert.deepEqual(await stand(seite), vorher);
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
+
 for (const [name, id, knopf, schliessen] of [
   ["Bewegung", "femur-r", "Bewegung", "#karte .schliessen"],
   ["Tasten üben", "patella-r", "Tasten üben", "#karte .schliessen"],
