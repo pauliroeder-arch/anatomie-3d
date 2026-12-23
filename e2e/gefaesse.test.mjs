@@ -106,27 +106,34 @@ test("Ein Tipp auf die Aorta öffnet ihre Karte mit Quellen; ein Knochen löst s
 });
 
 test("Doppeltipp auf ein Gefäß nimmt nichts weg, auch nicht den Knochen dahinter; einer auf den Knochen schon", async () => {
-  await seite.evaluate(() => window.__atlas.viewer.setzeAnsichtZurueck());
-  await seite.waitForTimeout(300);
+  // Beide Tipps in einem Zug (`dblclick`): Zwei einzelne lägen ohne Grafikkarte weiter als 300 ms auseinander (siehe feinschliff.test.mjs).
+  const ruhig = async () => {
+    await seite.evaluate(() => { window.__atlas.waehle(null); window.__atlas.viewer.setzeAnsichtZurueck(); window.__blick = null; });
+    await seite.waitForFunction(() => {
+      const k = window.__atlas.viewer.kamera.position.toArray().join();
+      window.__blick = window.__blick?.k === k ? { k, n: window.__blick.n + 1 } : { k, n: 0 };
+      return window.__blick.n >= 8;
+    }, null, { polling: "raf" });
+  };
+  await ruhig();
   const ort = await punktAuf("aorta");
-  assert.ok(ort?.dahinter);
-  await seite.touchscreen.tap(ort.x, ort.y);
-  await seite.touchscreen.tap(ort.x, ort.y);
-  await seite.waitForTimeout(400);
+  assert.ok(ort?.dahinter, "hinter der Aorta liegt ein Knochen");
+  await seite.mouse.dblclick(ort.x, ort.y);
+  await seite.waitForFunction(() => window.__atlas.auswahl() === "aorta");
   assert.deepEqual(await seite.evaluate(() => window.__atlas.weggenommen()), []);
-  assert.equal(await auswahl(), "aorta");
-  await seite.evaluate(() => { window.__atlas.waehle(null); window.__atlas.viewer.setzeAnsichtZurueck(); });
-  await seite.waitForTimeout(400);
-  const knochen = await seite.evaluate(() => {
-    const { viewer, gefaesse, bildschirmPosition } = window.__atlas;
-    const m = bildschirmPosition("femur-r");
-    for (let dx = -12; dx <= 12; dx += 1) if (!gefaesse.netz().trefferBei(m.x + dx, m.y) && viewer.strahl(m.x + dx, m.y)[0]?.id === "femur-r") return { x: m.x + dx, y: m.y };
+  await ruhig();
+  const knochen = await seite.evaluate((id) => {
+    const { viewer, gefaesse } = window.__atlas;
+    const r = viewer.renderer.domElement.getBoundingClientRect();
+    for (let y = r.top + 80; y < r.top + r.height / 2; y += 3)
+      for (let x = r.left + r.width * 0.2; x < r.left + r.width * 0.8; x += 2)
+        if (viewer.strahl(x, y)[0]?.id === id && !gefaesse.netz().trefferBei(x, y) && document.elementFromPoint(x, y)?.closest("#ansicht")) return { x, y };
     return null;
-  });
-  assert.ok(knochen, "der Femur liegt neben den Gefäßen frei");
-  await seite.touchscreen.tap(knochen.x, knochen.y);
-  await seite.touchscreen.tap(knochen.x, knochen.y);
+  }, ort.dahinter);
+  assert.ok(knochen, `${ort.dahinter} liegt neben den Gefäßen frei`);
+  await seite.mouse.dblclick(knochen.x, knochen.y);
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
+  assert.deepEqual(await seite.evaluate(() => window.__atlas.weggenommen()), [ort.dahinter]);
   await seite.evaluate(() => { window.__atlas.viewer.holeAlleZurueck(); window.__atlas.waehle(null); });
 });
 
@@ -204,8 +211,12 @@ test("Quiz, Tast-Übung, Fälle, mündliche Prüfung und Bewegungen: Gefäße we
 });
 
 async function neu(t, hash = "", optionen = {}) {
-  const g = await oeffneApp(browser, server.url + hash, { ...HANDY, breite: 375, hoehe: 667, ...optionen });
+  const g = await oeffneApp(browser, server.url, { ...HANDY, breite: 375, hoehe: 667, ...optionen });
   t.after(() => g.kontext.close());
+  if (hash) {
+    await g.seite.goto("about:blank");
+    await g.seite.goto(server.url + hash);
+  }
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
   return g;
 }
