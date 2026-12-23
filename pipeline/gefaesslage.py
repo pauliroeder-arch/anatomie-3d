@@ -99,7 +99,7 @@ TIEFER_AST = [(-82.2, 51, 39.5), (-83, 46, 38), (-85, 41.5, 35)]  # davor ein Pu
 # der Quelle, ihr Stück darüber heißt jetzt V. cava inferior; nur die linke zieht flacher vor L5 dorthin.
 # Echte Koordinaten (nicht gespiegelt): die Hohlvene gibt es nur einmal. Der erste Punkt liegt auf der V. iliaca externa.
 VEREINIGUNG = 994
-ILIACA_LINKS = [(20.2, 975.5, 9.9), (18, 980.7, 12.1), (13.5, 985.5, 16.3), (6, 988.8, 19.3), (-3, 990.8, 20), (-9.5, 992.2, 18.8)]
+ILIACA_LINKS = [(20.2, 975.5, 9.9), (18, 980.7, 12.1), (12.5, 985, 16.6), (4, 987, 19.3), (-4.5, 988, 20), (-11, 990, 19)]
 
 
 def _teile(linien: dict, kennung: str, zahl: int) -> list[Linie]:
