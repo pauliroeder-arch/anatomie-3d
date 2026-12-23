@@ -416,7 +416,10 @@ function waehleUeberall(id) {
 }
 /** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz und in der Prüfung (es wäre womöglich die Lösung). */
 function oeffneLink(id) {
-  if (nachId.has(id) && !atlas.quiz?.an() && !atlas.pruefung?.laeuft()) waehleUeberall(id);
+  if (!nachId.has(id)) {
+    if (atlas.kamPerLink) willkommen.planeErsten(); // keine Karte, die Vorrang hätte
+    atlas.kamPerLink = false;
+  } else if (!atlas.quiz?.an() && !atlas.pruefung?.laeuft()) waehleUeberall(id);
 }
 // Erst hier: Die Gefäße hängen sich an die fertigen atlas.waehle und atlas.setzeRegion.
 const gefaesse = erstelleGefaesse({

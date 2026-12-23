@@ -166,6 +166,14 @@ test("Direktlink: beim ersten Besuch schiebt sich kein Willkommen vor die Karte"
   await seite.locator("#willkommen[open]").waitFor({ state: "visible" });
 });
 
+test("Direktlink ins Leere: beim ersten Besuch kommt das Willkommen trotzdem", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, "#s=gibtsnicht", { willkommen: { willkommenNach: 50 }, vorher: (s) => s.addInitScript(() => {
+    localStorage.clear();
+    localStorage.setItem("atlas.gesten.gesehen", "1");
+  }) });
+  await seite.locator("#willkommen[open]").waitFor({ state: "visible", timeout: 5000 });
+});
+
 test("Direktlink mitten in der mündlichen Prüfung: die Frage bleibt frei; in der Übersicht danach öffnet er", { timeout: 120_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   const link = (id) => seite.evaluate((id) => void (location.hash = `#s=${id}`), id);
