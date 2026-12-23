@@ -1669,7 +1669,7 @@ class Viewer {
       davor &&
       ereignis.timeStamp - davor.zeit < DOPPEL_ZEIT &&
       Math.hypot(ereignis.clientX - davor.x, ereignis.clientY - davor.y) < DOPPEL_WEG;
-    if (doppelt && id === null && davor.id === null) {
+    if (doppelt && id === null && davor.id === null && !this.fremderTipp?.()) { // fremderTipp: der erste traf ein Gefäß
       this.#letzterTipp = null;
       this.setzeAnsichtZurueck();
       return;

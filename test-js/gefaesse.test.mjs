@@ -1,20 +1,24 @@
-// Gefäßebene (Prototyp): Regeln ohne Browser und die Datendatei.
+// Gefäßebene: Regeln ohne Browser, Suche und die Datendatei.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
-import { freigeschaltet, gefaessKarte, gewinnt, inGruppe } from "../app/js/gefaesse.js";
+import * as modul from "../app/js/gefaesse.js";
+import { gefaessKarte, gewinnt, inGruppe, ladeGefaesse, mitStichworten } from "../app/js/gefaesse.js";
+import { sprechtext } from "../app/js/aussprache.js";
+import { baueIndex, suche } from "../app/js/suche.js";
+import { MESSLISTE, fehlschlaege } from "./suche-messliste.mjs";
 import { MODELLE } from "../app/js/modell.js";
 
 const lies = async (pfad) => JSON.parse(await readFile(new URL(pfad, import.meta.url), "utf8"));
 const { strukturen } = await lies("../app/data/gefaesse.json");
 const nachId = new Map(strukturen.map((s) => [s.id, s]));
 
-test("Die Ebene erscheint nur mit ?gefaesse in der Adresse", () => {
-  assert.equal(freigeschaltet(""), false);
-  assert.equal(freigeschaltet(undefined), false);
-  assert.equal(freigeschaltet("?x=gefaesse"), false);
-  assert.equal(freigeschaltet("?gefaesse"), true);
-  assert.equal(freigeschaltet("?a=1&gefaesse=1"), true);
+test("Keine Freischaltung mehr: weder ?gefaesse noch „(Entwurf)“", async () => {
+  assert.equal(modul.freigeschaltet, undefined);
+  for (const datei of ["gefaesse.js", "main.js"]) {
+    const code = await readFile(new URL(`../app/js/${datei}`, import.meta.url), "utf8");
+    assert.doesNotMatch(code, /\?gefaesse|\(Entwurf\)|Prototyp/, datei);
+  }
 });
 
 test("Regionsfilter: Hals gehört zu Kopf und Hals, die Aorta zum Rumpf", () => {
@@ -53,7 +57,66 @@ test("Die Karte nennt die Art als Wort und verweist auf Ursprung und Äste", () 
   assert.match(JSON.stringify(karte), /a-iliaca-externa-r/);
 });
 
-test("Das Modell bleibt klein und gehört noch nicht zur ausgelieferten App", async () => {
+test("Das Modell bleibt klein und steht in der Modell-Liste, die Einzeldatei und Web-Ausgabe lesen", async () => {
   assert.ok((await stat(new URL("../app/models/gefaesse.glb", import.meta.url))).size < 1_000_000);
-  assert.ok(!JSON.stringify(MODELLE).includes("gefaesse"));
+  assert.equal(MODELLE.gefaesse, "models/gefaesse.glb");
+});
+
+test("Daten: eingebettet aus der Seite, sonst als Datei; ein Fehler kommt durch", async () => {
+  const seite = (text) => ({ getElementById: (id) => (id === "daten-gefaesse" && text ? { textContent: text } : null) });
+  const nie = () => assert.fail("holt trotz eingebetteter Daten");
+  assert.deepEqual((await ladeGefaesse(seite('{"strukturen":[{"id":"aorta"}]}'), nie)).map((s) => s.id), ["aorta"]);
+  assert.equal((await ladeGefaesse(seite(null), async () => ({ ok: true, json: async () => ({ strukturen }) }))).length, strukturen.length);
+  await assert.rejects(ladeGefaesse(seite(null), async () => ({ ok: false, status: 404 })), /404/);
+});
+
+// ---------- Suche ----------
+const atlas = (await lies("../app/data/strukturen.json")).strukturen;
+const eintraege = [...baueIndex(atlas).eintraege, ...baueIndex(mitStichworten(strukturen)).eintraege];
+const finde = (text) => suche({ eintraege }, text);
+const ersteLat = (text) => finde(text)[0]?.latein;
+
+test("Suche: Gefäße nach lateinischem und deutschem Namen, mit Art und Seite", () => {
+  const femoralis = finde("A. femoralis");
+  assert.deepEqual(femoralis.slice(0, 2).map((t) => [t.latein, t.typ, t.seite]), [["A. femoralis", "arterie", "rechts"], ["A. femoralis", "arterie", "links"]]);
+  assert.equal(femoralis[0].ebene, "gefaesse");
+  assert.deepEqual(finde("Aorta").map((t) => t.id).slice(0, 1), ["aorta"]);
+  for (const [eingabe, soll] of [
+    ["V. femoralis", "V. femoralis"], ["Arteria femoralis", "A. femoralis"], ["Vena saphena magna", "V. saphena magna"], ["Hauptschlagader", "Aorta"],
+    ["Halsschlagader", "A. carotis communis"], ["Karotis", "A. carotis communis"], ["Oberarmarterie", "A. brachialis"], ["Speichenarterie", "A. radialis"],
+    ["A. radialis", "A. radialis"], ["Hohlvene", "V. cava superior"], ["Vv. tibiales anteriores", "Vv. tibiales anteriores"], ["Oberschenkelschlagader", "A. femoralis"],
+    ["Kniekehlenvene", "V. poplitea"], ["Rosenader", "V. saphena magna"], ["Arteria peronaea", "A. fibularis"], ["truncus brachio", "Truncus brachiocephalicus"],
+    ["Halsschlagadr", "A. carotis communis"],
+  ]) assert.equal(ersteLat(eingabe), soll, eingabe);
+});
+
+test("Suche: „Schlagader“ und „Pulsader“ (Wikipedia: Arterie) meinen Arterien, „Vene“ die Venen", () => {
+  for (const wort of ["Pulsader", "Schlagader", "Arterie"]) {
+    const treffer = finde(wort);
+    assert.ok(treffer.length > 6, wort);
+    assert.ok(treffer.every((t) => t.typ === "arterie"), wort);
+  }
+  assert.ok(finde("Vene").every((t) => t.typ === "vene"));
+});
+
+test("Suche: Gefäße verdrängen nichts – die Messliste und die Nerven stehen wie vorher", () => {
+  assert.deepEqual(fehlschlaege(finde, MESSLISTE), fehlschlaege((text) => suche(baueIndexAtlas, text), MESSLISTE));
+  for (const n of ["N. femoralis", "N. radialis", "femoralis", "radialis", "obturatorius", "axillaris"]) assert.equal(finde(n)[0].typ, "nerv", n);
+  // Jeder Name des Atlas findet dasselbe zuerst wie ohne Gefäße.
+  for (const name of new Set(atlas.flatMap((s) => [s.latein, s.deutsch]).filter(Boolean))) {
+    assert.equal(finde(name)[0]?.id, suche(baueIndexAtlas, name)[0]?.id, name);
+  }
+});
+const baueIndexAtlas = baueIndex(atlas);
+
+test("Das Quiz nimmt „A.“ und „V.“ nicht als Vorsatz: A. femoralis ist keine Antwort auf N. femoralis", async () => {
+  const { ohneVorsatz } = await import("../app/js/suche.js");
+  assert.equal(ohneVorsatz("a femoralis"), "a femoralis");
+  assert.equal(ohneVorsatz("n femoralis"), "femoralis");
+});
+
+test("Aussprache: Arteria, Vena und Venae werden ausgesprochen", () => {
+  assert.equal(sprechtext("A. femoralis"), "Arteria femoralis");
+  assert.equal(sprechtext("V. cava superior"), "Vena cava superior");
+  assert.equal(sprechtext("Vv. tibiales anteriores"), "Venae tibiales anteriores");
 });
