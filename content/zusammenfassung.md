@@ -1508,7 +1508,7 @@ Das Skript „Leitungsbahnen & Topographie der unteren Extremität“ liegt nich
   - Endast **N. saphenus**: rein sensibel. Zieht durch den **Adduktorenkanal** und verlässt ihn durch die Membrana vastoadductoria, nicht durch den Hiatus adductorius → Haut an der Innenseite von Knie, Unterschenkel und Fuß (DC).
 - **N. obturatorius (L2–L4)**: durch den **Canalis obturatorius** → Adduktoren, Obturatorius externus. Kleines Hautfeld an der Innenseite des Oberschenkels.
 
-**Plexus sacralis (Skript: L5–S3, viele Lehrbücher: L4–S4)**: liegt an der hinteren Beckenwand vor dem M. piriformis. Der **Truncus lumbosacralis** (L4, L5) verbindet ihn mit dem Plexus lumbalis. Deshalb zählen viele Bücher L4 mit.
+**Plexus sacralis (L5–S3, dazu Anteile von L4 und S4 (DC))**: liegt an der hinteren Beckenwand vor dem M. piriformis. Der **Truncus lumbosacralis** (L4, L5) verbindet ihn mit dem Plexus lumbalis. Deshalb zählen viele Bücher L4 mit.
 
 - **N. gluteus superior (L4–S1)**: durch das **Foramen suprapiriforme** → Gluteus medius, Gluteus minimus, Tensor fasciae latae.
 - **N. gluteus inferior (L5–S2)**: durch das **Foramen infrapiriforme** → Gluteus maximus.

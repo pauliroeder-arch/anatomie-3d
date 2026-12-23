@@ -1,4 +1,4 @@
-// Prüfbilder der Gefäßebene (Prototyp): ganzer Körper, Leiste, Knie, Fuß, Schulter, Ellenbogen, Hals, Karte, Schalter.
+// Prüfbilder der Gefäßebene: ganzer Körper, Leiste, Knie, Fuß, Schulter, Ellenbogen, Hals, Karte, Schalter.
 // Aufruf: node scripts/bilder-gefaesse.mjs [zielordner]   → docs/pruefung/gefaesse/
 import { mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -31,7 +31,6 @@ const BILDER = [
 ];
 try {
   const { seite, konsolenfehler } = await oeffneApp(browser, server.url, { breite: 760, hoehe: 760, kontext: { reducedMotion: "reduce" } });
-  await seite.goto(`${server.url}?gefaesse`); // Freischalter des Prototyps
   await seite.evaluate(() => window.__atlas.bereit);
   if (!(await seite.evaluate(() => window.__atlas.gefaesse.setze(true)))) throw new Error("Gefäße nicht geladen");
   const ruhe = await seite.addStyleTag({ content: "body * { visibility: hidden !important } #ansicht, #ansicht canvas { visibility: visible !important }" }); // Modell ohne Bedienung

@@ -350,7 +350,7 @@ test("Tipp auf das linke Femur wählt femur-l", { timeout: 90_000 }, async (t) =
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Suche Femur zeigt rechts und links", { timeout: 90_000 }, async (t) => {
+test("Suche Femur zeigt eine Zeile mit den Knöpfen rechts und links", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await bereit(seite);
   await seite.locator("#suche").fill("femur");
@@ -359,7 +359,10 @@ test("Suche Femur zeigt rechts und links", { timeout: 90_000 }, async (t) => {
   const texte = await optionen.evaluateAll((alle) =>
     alle.map((o) => [o.querySelector("strong[lang=la]")?.textContent, o.querySelector("span")?.textContent]),
   );
-  assert.deepEqual(texte.slice(0, 2), [["Femur", "Oberschenkelknochen, rechts"], ["Femur", "Oberschenkelknochen, links"]]);
+  assert.deepEqual(texte[0], ["Femur", "Oberschenkelknochen"]);
+  const seiten = seite.locator("#vorschlaege li").first().locator(".seite");
+  assert.deepEqual(await seiten.evaluateAll((alle) => alle.map((o) => [o.textContent, o.getAttribute("aria-label")])), [["R", "rechts"], ["L", "links"]]);
+  assert.equal(await seite.locator("#vorschlaege .haupt strong", { hasText: /^Femur$/ }).count(), 1);
 });
 
 test("Ziehen wählt nicht", { timeout: 90_000 }, async (t) => {
@@ -600,7 +603,7 @@ test("Suchfeld: Combobox mit Pfeiltasten, Enter und Escape", { timeout: 90_000 }
   assert.equal(await liste.isVisible(), false, "ein Zeichen zeigt keine Liste");
   assert.equal(await feld.getAttribute("aria-expanded"), "false");
   await feld.fill("os c");
-  const optionen = liste.locator("[role=option]");
+  const optionen = liste.locator(".haupt"); // je Zeile eine, ohne die Seitenknöpfe
   await optionen.first().waitFor({ state: "visible", timeout: 2000 });
   assert.equal(await feld.getAttribute("aria-expanded"), "true");
   assert.equal(await optionen.count(), 6);
@@ -621,7 +624,7 @@ test("Suchfeld: Combobox mit Pfeiltasten, Enter und Escape", { timeout: 90_000 }
   assert.equal(await feld.getAttribute("aria-expanded"), "false");
 });
 
-test("Vorschlag: Latein fett, Deutsch klein, Seite bei gleichen Namen; Klick wählt", { timeout: 90_000 }, async (t) => {
+test("Vorschlag: Latein fett, Deutsch klein, Seite als Knopf; Klick auf die Zeile wählt rechts", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await bereit(seite);
   const feld = seite.locator("#suche");
@@ -631,7 +634,7 @@ test("Vorschlag: Latein fett, Deutsch klein, Seite bei gleichen Namen; Klick wä
   const texte = await optionen.evaluateAll((alle) =>
     alle.map((o) => [o.querySelector("strong[lang=la]")?.textContent, o.querySelector("span")?.textContent]),
   );
-  assert.deepEqual(texte.slice(0, 2).sort(), [["Os coxae", "Hüftbein, links"], ["Os coxae", "Hüftbein, rechts"]]);
+  assert.deepEqual(texte[0], ["Os coxae", "Hüftbein"]);
   assert.equal(await optionen.first().locator("svg").count(), 1, "Ebenen-Symbol fehlt");
   await feld.fill("kahnbein");
   await optionen.first().click();

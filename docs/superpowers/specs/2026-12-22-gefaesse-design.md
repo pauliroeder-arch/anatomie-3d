@@ -1,17 +1,19 @@
-# Entwurf: Gefäßebene (Prototyp)
+# Entwurf: Gefäßebene
 
-**Stand:** 22.12.2026 · **Status:** Prototyp zum Ansehen, nicht live, noch nicht freigegeben (Punkt 7 in `docs/uebergabe/STAND.md`).
+**Stand:** 23.12.2026 · **Status:** eingebaut, noch nicht live (Punkt 7 in `docs/uebergabe/STAND.md`).
 
 ## Wofür
 Die großen Arterien und Venen, die man am Bewegungsapparat braucht: Pulse tasten, Engstellen verstehen, Nachbarn der Nerven sehen. Kein vollständiger Gefäßatlas.
 
-## Was der Prototyp zeigt
+## Was die Ebene zeigt
 - **49 Gefäße** (32 Arterien, 17 Venen), mit linker Seite **94 Röhren**: Aorta und Halsgefäße, Arm bis zu den Hohlhandbögen, Bein bis zur Fußsohle, große Venen und die Hautvenen.
 - **Modell** `app/models/gefaesse.glb`: 0,28 MB, 59 032 Dreiecke. Arterien rot, Venen blau.
 - **Karte je Gefäß:** Verlauf, Versorgung, Puls oder Nachbarn, „Kommt aus“ und „Gibt ab“, bei einem Namenswechsel „Geht über in“, bei Endästen „Teilt sich in“ (Venen: „Mündet in“ und „Nimmt auf“), Quellen mit Link.
 - **Texte:** Abschnitt 9 der Zusammenfassung. Der Bau bricht ab, wenn einem Gefäß Text oder Quelle fehlt.
-- **Schalter** „Gefäße (Entwurf)“ im Blatt „Durchsicht“, unter „Kapseln und Sehnenscheiden“. Er ist aus und erscheint nur mit `?gefaesse` in der Adresse. Die Leiste unten bleibt bei sechs Einträgen.
-- **Mit Muskeln** scheinen die Gefäße leicht durch. Der Regionsfilter gilt auch für sie. Im Quiz und beim Isolieren sind sie weg.
+- **Schalter** „Gefäße“ im Blatt „Durchsicht“, unter „Kapseln und Sehnenscheiden“, beim Start aus. Die Leiste unten bleibt bei sechs Einträgen.
+- **Laden:** Texte und Suchdaten sind gleich da, das Modell lädt beim ersten Einschalten oder beim ersten gewählten Gefäß.
+- **Suche:** lateinisch, deutsch und mit belegten Bezeichnungen (`app/js/gefaessbegriffe.js`), gekennzeichnet als Arterie oder Vene. Ein Treffer schaltet die Ebene ein, zeigt die Karte und fliegt hin.
+- **Mit Muskeln** scheinen die Gefäße leicht durch. Der Regionsfilter gilt auch für sie. Im Quiz, beim Isolieren, in Fällen, mündlicher Prüfung, Tast-Übung, Bewegungen und Physiologie-Lektion sind sie weg und danach wieder wie vorher. Ein gezielt gewähltes Gefäß schließt Bewegungen und die Prüfungsauswahl; im Quiz und mitten in der Prüfung findet auch die Suche keine Gefäße. Ein Doppeltipp nimmt Gefäße nicht einzeln weg, auch nicht, was dahinter liegt.
 
 ## Bau
 `content/gefaesse.toml` (Namen, Baum, Z-Anatomy-Kurven) und Abschnitt 9 → `pipeline/build_gefaesse.py` → `build/gefaesse.glb` und `app/data/gefaesse.json` → `npm run modell-gefaesse`. Prüfbilder: `node scripts/bilder-gefaesse.mjs`.
@@ -25,16 +27,13 @@ Die Quelle führt manche Gefäße durch Knochen. Der Bau schiebt sie weich an di
 - **A. obturatoria** kommt im Modell aus der A. glutea inferior, die Karte nennt die A. iliaca interna.
 - **Fehlen in der Quelle:** A. interossea anterior, A. thyroidea superior, A. lingualis.
 
-## Offene Gestaltungsfragen
-1. **Platz:** Schalter im Blatt „Durchsicht“ lassen (Vorschlag) oder die Taste „Nerven“ zu „Leitungsbahnen“ machen, mit Nerven und Gefäßen darunter?
-2. **Umfang:** Reichen diese 49, oder kommen Finger-, Zehen- und Organgefäße dazu? Vorschlag: erst so lassen.
-3. **Farben:** Das Rot der Arterien liegt nah am Rot der Muskeln. So lassen oder heller und mit Rand?
-4. **Pulse:** Tastpunkte der Pulse mit der Tast-Übung verbinden? Vorschlag: ja, als nächster Schritt.
-5. **Suche:** Sollen Gefäße in der Suche stehen, auch wenn die Ebene aus ist? Vorschlag: ja, ein Treffer schaltet sie ein.
-6. **Quiz:** Zurzeit nie. Später freiwillig oder dabei bleiben?
+## Entschieden am 23.12.
+Der Schalter bleibt im Blatt „Durchsicht“. Gefäße werden nie abgefragt. Die Suche findet sie auch bei ausgeschalteter Ebene.
+
+## Später möglich
+- Mehr Gefäße (Finger, Zehen, Organe), Arterienrot heller.
+- Tastpunkte der Pulse mit der Tast-Übung verbinden.
 
 ## Bis zum Live-Stellen
-1. Entscheidungen oben, dann `?gefaesse` und „(Entwurf)“ entfernen.
-2. Modell und Daten in die Auslieferung aufnehmen: `MODELLE` bzw. optionale Modelle in `app/js/modell.js`, `scripts/modell-assets.json`, `scripts/web.mjs`, `scripts/einzeldatei.mjs`; Seitengröße gegen `GROESSEN_GRENZE` prüfen; `test-js/einzeldatei.test.mjs` und `test-js/gefaesse.test.mjs` anpassen.
-3. Bildrate auf einem echten iPhone messen (bisher nur im Testbrowser gesehen).
-4. Texte fachlich gegenlesen.
+1. `gefaesse.glb` als Asset hochladen und in `scripts/modell-assets.json` eintragen.
+2. Bildrate auf einem echten iPhone messen (bisher nur im Testbrowser gesehen).
