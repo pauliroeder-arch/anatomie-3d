@@ -12,7 +12,8 @@ const STIL = `
 .sicherung-knoepfe button { flex: 1 1 auto; min-height: 44px; }
 .sicherung-status { padding: 8px 12px; border-radius: 14px; background: var(--glas-hell); font: 400 15px/1.45 var(--ui); overflow-wrap: anywhere; }
 .sicherung-status[data-art="fehler"] { color: var(--falsch); }
-.sicherung-kasten { display: grid; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--glas-hell); border: 1px solid var(--haar); font: 400 15px/1.45 var(--ui); }
+.sicherung-kasten { display: grid; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--glas-hell); border: 1px solid var(--haar); font: 400 15px/1.45 var(--ui); scroll-margin: 16px; }
+.sicherung-kasten:has(.gefahr-frage) { padding: 0; border: 0; background: none; }
 .sicherung-kasten table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .sicherung-kasten :is(th, td) { padding: 6px 0 6px 10px; text-align: right; font-weight: 400; border-top: 1px solid var(--haar); }
 .sicherung-kasten thead :is(th, td) { border-top: 0; padding-top: 0; color: var(--leise); font-weight: 600; }
@@ -88,7 +89,7 @@ export function erstelleSicherung({ fortschritt, claude, dokument = document, fe
   const status = neu("p", "sicherung-status");
   status.id = "sicherung-status";
   status.setAttribute("role", "status");
-  const rueck = knopf("sicherung-zurueck", "", "Rückgängig", macheRueckgaengig);
+  const rueck = knopf("sicherung-zurueck", "", "Letztes Laden rückgängig machen", macheRueckgaengig);
   const kasten = neu("div", "sicherung-kasten");
   kasten.id = "sicherung-vergleich";
   kasten.tabIndex = -1;
@@ -104,14 +105,14 @@ export function erstelleSicherung({ fortschritt, claude, dokument = document, fe
   feld.setAttribute("aria-label", "Gesicherter Lernstand als Text");
   const innen = neu("div");
   innen.append(
-    neu("p", "leise", "Klappt es mit der Datei nicht: Text kopieren und z. B. in einer Notiz aufheben. Zum Laden hier wieder einfügen."),
+    neu("p", "leise", "Klappt es mit der Datei nicht: Text kopieren und z.\u00a0B. in einer Notiz aufheben. Zum Laden hier wieder einfügen."),
     knopf("sicherung-kopieren", "", "Text kopieren", kopiere),
     feld,
     knopf("sicherung-text-laden", "", "Text laden", () => pruefe(feld.value)),
   );
   textTeil.append(neu("summary", "", "Ohne Datei: als Text"), innen);
   ort.append(
-    neu("p", "", "Hebe deinen Lernstand als Datei auf, z. B. vor einem Gerätewechsel. Er bleibt bei dir und wird nirgends hingeschickt."),
+    neu("p", "", "Hebe deinen Lernstand als Datei auf, z.\u00a0B. vor einem Gerätewechsel. Er bleibt bei dir und wird nirgends hingeschickt."),
     reihe(sichern, laden), datei, status, rueck, kasten, textTeil,
   );
   for (const e of [status, rueck, kasten]) e.hidden = true;
@@ -191,7 +192,7 @@ export function erstelleSicherung({ fortschritt, claude, dokument = document, fe
       versuch = Promise.reject(fehler);
     }
     Promise.resolve(versuch).then(
-      () => melde("Text kopiert. Füge ihn z. B. in eine Notiz ein."),
+      () => melde("Text kopiert. Füge ihn z.\u00a0B. in eine Notiz ein."),
       () => {
         feld.value = text;
         feld.focus();
