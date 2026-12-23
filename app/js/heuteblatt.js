@@ -171,7 +171,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     // Serie
     const sr = bau("p", "heute-serie");
     const st = bau("span");
-    st.append(serienText(d.serie), bau("small", "", "Ein Ruhetag pro Woche ist frei."));
+    st.append(bau("span", "", serienText(d.serie)), " ", bau("small", "", "Ein Ruhetag pro Woche ist frei.")); // eine Zeile: der Zusatz nur, wenn er passt
     const fl = svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
     fl.append(svg("path", { d: FLAMME }));
     sr.append(fl, st);
@@ -193,20 +193,27 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       b.addEventListener("click", () => startRunde({}, "alle"));
       faellig.append(bau("p", "", d.hatDaten ? "Nichts fällig – gut gemacht." : "Noch nichts gelernt – such dir ein Kapitel aus oder starte eine Abfrage."), b);
     }
-    const teile = [oben, sr, faellig];
-    if (atlas.pruefung) {
-      teile.push(abschnitt("Prüfung", zeile({ titel: bau("strong", "", "Mündliche Prüfung üben"), sub: "Zeigen, aufsagen, erklären – wie vor dem Prüfer", klasse: "pruefung-zeile", name: "pruefung", aktion: () => (schliesse({ fokus: false }), atlas.pruefung.oeffne()) })));
-    }
-    if (atlas.tasten?.liste().length) {
-      teile.push(abschnitt("Tasten", zeile({ titel: bau("strong", "", "Tasten üben"), sub: "Wo liegt es? Auf die Haut tippen – 5 Fragen", ebene: "tasten", klasse: "tast-zeile", name: "tasten", aktion: () => (schliesse({ fokus: false }), atlas.tasten.starte()) })));
-    }
+    // Übungsarten: 2×2-Kacheln direkt unter dem Tagesziel, auch am kleinen Handy ohne Scrollen zu sehen
+    const arten = bau("div", "heute-arten");
+    arten.setAttribute("role", "group");
+    arten.setAttribute("aria-label", "Übungsarten");
+    const kachel = (titel, sub, name, klasse, aktion, ebene) => {
+      const k = zeile({ titel: bau("strong", "", titel), sub, ebene, klasse: `heute-art ${klasse}`, name, aktion });
+      k.setAttribute("aria-label", `${titel} üben, ${sub}`);
+      arten.append(k);
+    };
+    if (atlas.pruefung) kachel("Mündliche Prüfung", "Zeigen, erklären", "pruefung", "pruefung-zeile", () => (schliesse({ fokus: false }), atlas.pruefung.oeffne()));
+    if (atlas.tasten?.liste().length) kachel("Tasten", "Auf der Haut", "tasten", "tast-zeile", () => (schliesse({ fokus: false }), atlas.tasten.starte()), "tasten");
     const faelle = atlas.faelle?.liste() ?? [];
     if (faelle.length) {
       const offen = faelle.filter((f) => (fortschritt.karte(fallSchluessel(f.id))?.faellig ?? Infinity) <= d.jetzt).length;
       const neue = faelle.filter((f) => !fortschritt.karte(fallSchluessel(f.id))).length;
-      const sub = offen ? `${offen} fällig · ${neue} neu` : `${neue} neu · Befund lesen, Struktur zeigen`;
-      teile.push(abschnitt("Fälle", zeile({ titel: bau("strong", "", "Fälle üben"), sub, klasse: "faelle-zeile", name: "faelle", aktion: () => atlas.faelle.oeffne() })));
+      const sub = offen ? `${offen} fällig · ${neue} neu` : neue ? `${neue} neu` : "Befund lesen und zeigen";
+      kachel("Fälle", sub, "faelle", "faelle-zeile", () => atlas.faelle.oeffne(), "faelle");
     }
+    const bewegungen = atlas.bewegung?.liste?.() ?? [];
+    if (bewegungen.length) kachel("Bewegungen", "Welche Muskeln?", "bewegung", "bewegung-zeile", () => (schliesse({ fokus: false }), atlas.bewegung.uebeAlles()), "bewegung");
+    const teile = [oben, ...(arten.childElementCount ? [arten] : []), sr, faellig];
     const weiter = weiterZeile(d.heute.zuletzt);
     if (weiter) teile.push(abschnitt("Weiter, wo du warst", weiter));
     // Schwächen nur aus echten Antworten

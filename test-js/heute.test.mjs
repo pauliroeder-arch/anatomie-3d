@@ -97,7 +97,7 @@ test("Serie: längere Pause beendet die Serie freundlich („Neue Serie“)", ()
   assert.equal(s.tage, 0);
   assert.equal(s.status, "neu");
   assert.equal(serienText(s), "Neue Serie – du schaffst das");
-  assert.equal(serienText({ tage: 0, status: "keine" }), "Erreiche dein Tagesziel und starte eine Serie");
+  assert.equal(serienText({ tage: 0, status: "keine" }), "Tagesziel schaffen, Serie starten");
 });
 
 test("Serie: Tage unter dem damaligen Ziel zählen nicht; Ziel des Tages gilt", () => {

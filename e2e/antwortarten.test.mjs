@@ -161,15 +161,15 @@ async function pruefeLayout(seite, geraet) {
 }
 
 for (const geraet of Object.keys(GERAETE)) {
-  test(`Zeigen: Aufgabe, Fehltipp mit Namen, drei Fehltipps → Ziel zeigen, Treffer, Chips-Schritte (${geraet})`, { timeout: 120_000 }, async (t) => {
+  test(`Zeigen: Aufgabe, Fehltipp mit Namen, „Weiß ich nicht“ immer da, Treffer nach drei Fehltipps, Chips-Schritte (${geraet})`, { timeout: 120_000 }, async (t) => {
     const g = await oeffne(t, geraet);
     const { seite } = g;
     await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-    const kameraVorher = await seite.evaluate(() => window.__atlas.viewer.kamera.position.toArray());
     await starteRunde(seite);
     const struktur = await aktuelleStruktur(seite);
-    // Kamera verrät nichts: sie steht noch genau da, wo sie war; die Struktur ist nicht hervorgehoben
-    assert.deepEqual(await seite.evaluate(() => window.__atlas.viewer.kamera.position.toArray()), kameraVorher);
+    // Kamera verrät nichts: sie zeigt die ganze Figur, bei jeder Frage dieselbe (e2e/ueberblick.test.mjs); die Struktur ist nicht hervorgehoben
+    const kopfUndFuss = await seite.evaluate(() => ["os-frontale", "calcaneus-r", "calcaneus-l"].map((id) => window.__atlas.viewer.bildschirmPosition(id).sichtbar));
+    assert.deepEqual(kopfUndFuss, [true, true, true]);
     assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null);
     assert.match(await blatt(seite).locator("h2").textContent(), /^Tippe auf: /);
     assert.equal(await blatt(seite).locator(".art-knopf[aria-checked=true]").textContent(), "Zeigen");
@@ -186,13 +186,13 @@ for (const geraet of Object.keys(GERAETE)) {
     assert.ok((await meldung(seite).textContent()).includes(fehlName), `${await meldung(seite).textContent()} ≠ ${fehlName}`);
     await seite.clock.fastForward(1600); // das Schild ist nach 1,5 s weg
     assert.match(await meldung(seite).textContent(), /^(Tippe im Modell darauf\.|Liegt in der Tiefe)/); // Schild weg, Anweisung wieder da
-    // „Ziel zeigen“ erst nach drei Fehltipps
-    assert.equal(await blatt(seite).getByRole("button", { name: "Ziel zeigen" }).isVisible(), false);
+    // „Weiß ich nicht“ gibt es von Anfang an, nicht erst nach drei Fehltipps
+    assert.equal(await blatt(seite).getByRole("button", { name: "Weiß ich nicht" }).isVisible(), true);
     await tippe(seite, falsch);
     await seite.clock.fastForward(350);
     await tippe(seite, falsch);
     await seite.clock.fastForward(350);
-    await blatt(seite).getByRole("button", { name: "Ziel zeigen" }).waitFor();
+    assert.equal(await blatt(seite).getByRole("button", { name: "Weiß ich nicht" }).isVisible(), true);
     // Treffer auf dem Ziel (Seite egal)
     const ziel = await stelleAuf(seite, struktur.id);
     assert.ok(ziel, `${struktur.id} nicht antippbar`);

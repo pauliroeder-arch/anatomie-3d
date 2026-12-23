@@ -11,6 +11,7 @@ import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleSicherung } from "./sicherungsblatt.js";
 import { erstelleHeute } from "./heuteblatt.js";
+import { erstelleUeberblick } from "./ueberblick.js";
 import { erstellePruefungsblatt } from "./pruefungsblatt.js";
 import { erstelleFaelleblatt } from "./faelleblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
@@ -600,6 +601,14 @@ const FOKUS_MIN_RADIUS = 0.18; // m: so viel Umgebung bleibt mindestens im Bild 
 atlas.fokusRahmen = () => {
   const rahmen = fokusKugel && atlas.viewer?.rahmenVonObjekten(fokusKugel);
   if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
+};
+
+// Quiz „Tippe auf …“: ganze Figur im Bild und Knöpfe zum Heranfahren; im Fokus (Pool eines Knochens oder Gelenks) ist der
+// Ausschnitt schon nah: dort bleibt der ganze Bereich im Bild, ohne Knöpfe. null: Aufgabe vorbei.
+const ueberblick = erstelleUeberblick({ atlas });
+atlas.quizUeberblick = (an) => {
+  ueberblick.aus();
+  if (an) fokusKugel ? atlas.fokusRahmen() : ueberblick.zeige();
 };
 
 /** Auflösung im Quiz: Knochen neu im freien Teil über dem Blatt einpassen, alles andere nur hineinschieben, wenn es verdeckt ist. */
