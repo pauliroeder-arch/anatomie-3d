@@ -287,14 +287,15 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 /* Freies Üben: Stand (zwei Zeilen) und „Abfrage starten“ in einer Reihe, darunter Balken und Pille „Heute fällig“ */
 .quiz-stand { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: grid; gap: 1px; }
 #quiz-start, #quiz-ende { grid-column: 2; grid-row: 1; }
-.quizleiste:has(#quiz-start:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto auto; }
-.quizleiste:has(#quiz-start:not([hidden])) #quiz-start { grid-column: 3; }
-/* Freies Üben: Stand über die ganze Breite, darunter Balken (und „Heute fällig“), dann die Knöpfe in eigener Zeile – nie übereinander */
+/* Freies Üben: Stand über die ganze Breite (rechts daneben „Heute fällig“), darunter Balken, dann die Knöpfe in eigener Zeile – nie übereinander */
 .quizleiste:has(#quiz-start:not([hidden])) .quiz-stand { grid-column: 1 / -1; grid-row: 1; }
+.quizleiste:has(#quiz-start:not([hidden])):has(.quiz-faellig:not([hidden])) .quiz-stand { grid-column: 1; }
+.quizleiste:has(#quiz-start:not([hidden])) .quiz-zahl { white-space: normal; }
 .quizleiste:has(#quiz-start:not([hidden])) .quiz-balken { grid-row: 2; }
-.quizleiste:has(#quiz-start:not([hidden])) .quiz-faellig { grid-column: 1; grid-row: 3; justify-self: start; }
+.quizleiste:has(#quiz-start:not([hidden])) .quiz-faellig { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; }
 .quizleiste:has(#quiz-start:not([hidden])) #quiz-start { grid-row: 3; }
-.quizleiste:has(#quiz-start:not([hidden])) .quiz-fokus { grid-column: 2; grid-row: 3; }
+.quizleiste:has(#quiz-start:not([hidden])) .quiz-fokus { grid-column: 1; grid-row: 3; justify-self: end; }
+@media (max-width: 360px) { .quizleiste:has(#quiz-start:not([hidden])) :is(#quiz-start, .quiz-fokus) { padding: 0 9px; } }
 .quizleiste:has(#quiz-start:not([hidden])) .quiz-hinweis { grid-row: 4; }
 /* Ladezustand von „Abfrage starten“: Ring vor dem Text */
 #quiz-start.laedt { display: inline-flex; align-items: center; gap: 8px; opacity: .85; cursor: progress; }
