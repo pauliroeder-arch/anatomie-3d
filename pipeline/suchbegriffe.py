@@ -2,7 +2,8 @@
 
 Je Eintrag Begriffe und die Strukturen, die sie meinen. Sie stehen im eigenen Feld `stichworte`, das nur die Suche liest:
 Das Quiz wertet Antworten nach `suchbegriffe` und soll davon unberührt bleiben. Der linke Zwilling (-r → -l, Punkte:
-Endung -l) bekommt die Begriffe mit.
+Endung -l) bekommt die Begriffe mit. Mit `kein_name = true` („Tennisarm“) kommen sie ins Feld `alltag`: Der Begriff führt zur
+Struktur, ist aber nicht ihr Name, und die Vorschlagsliste schreibt ihn deshalb dazu.
 """
 
 from __future__ import annotations
@@ -18,9 +19,10 @@ class Begriff:
     ids: list[str] = field(default_factory=list)
     texte: list[str] = field(default_factory=list)
     quelle: str = ""
+    kein_name: bool = False
 
 
-_TYPEN = {"ids": list, "texte": list, "quelle": str}
+_TYPEN = {"ids": list, "texte": list, "quelle": str, "kein_name": bool}
 
 
 def lade_suchbegriffe(pfad: str | Path) -> list[Begriff]:
@@ -63,9 +65,9 @@ def ergaenze_suchbegriffe(strukturen: list[dict[str, Any]], begriffe: list[Begri
                     continue  # unpaarig
                 struktur = nach_id[ziel]
                 for text in b.texte:
-                    vorhanden = [struktur["latein"], struktur.get("deutsch", ""), *struktur["suchbegriffe"], *struktur.get("stichworte", [])]
+                    vorhanden = [struktur["latein"], struktur.get("deutsch", ""), *struktur["suchbegriffe"], *struktur.get("stichworte", []), *struktur.get("alltag", [])]
                     if text in vorhanden:
                         fehler.append(f"Suchbegriff „{text}“ steht bei „{ziel}“ schon")
                     else:
-                        struktur.setdefault("stichworte", []).append(text)
+                        struktur.setdefault("alltag" if b.kein_name else "stichworte", []).append(text)
     return fehler

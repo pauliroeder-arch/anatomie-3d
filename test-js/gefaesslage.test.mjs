@@ -1,5 +1,5 @@
 // Gefäßebene: Lage der korrigierten Gefäße zu ihren Nachbarn, gemessen an den ausgelieferten Modellen.
-// Belege und Messwerte vor der Korrektur stehen in pipeline/gefaesslage.py.
+// Belege und Messwerte vor der Korrektur stehen in pipeline/gefaesslage.py, für die Nerven in pipeline/nervenlage.py.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -52,6 +52,8 @@ function schnitt(modell, id, hoehe) {
 }
 const abstand = (a, b) => Math.min(...a.map((p) => Math.min(...b.map((q) => p.distanceTo(q)))));
 const mitteX = (punkte) => (Math.min(...punkte.map((p) => p.x)) + Math.max(...punkte.map((p) => p.x))) / 2;
+
+const mitteZ = (punkte) => (Math.min(...punkte.map((p) => p.z)) + Math.max(...punkte.map((p) => p.z))) / 2;
 
 /** Steckt der Punkt im Netz? Zählt Durchstöße eines Strahls nach +z. */
 function steckt(p, netz) {
@@ -114,6 +116,40 @@ for (const s of ["r", "l"]) {
       for (const id of ["a-plantaris-lateralis", "a-dorsalis-pedis"])
         assert.equal(ecken("gefaesse", `${id}-${s}`).filter((p) => steckt(p, knochen) && abstand([p], knochen.flat()) > 1).length, 0, `${id} in ${n}`);
     }
+  });
+
+  test(`Trigonum femorale: von lateral nach medial N., A., V. femoralis (${s})`, () => {
+    for (let hoehe = 855; hoehe >= 755; hoehe -= 10) {
+      const [nerv, arterie, vene] = [["nerven", "n"], ["gefaesse", "a"], ["gefaesse", "v"]].map(([m, k]) => schnitt(m, `${k}-femoralis-${s}`, hoehe));
+      const lage = `Höhe ${hoehe}: N ${mitteX(nerv)}, A ${mitteX(arterie)}, V ${mitteX(vene)}`;
+      assert.ok(nerv.length && Math.max(...nerv.map((p) => p.x)) < mitteX(arterie) - 2, lage); // Stamm und Hautast
+      assert.ok(Math.min(...nerv.map((p) => p.x)) < mitteX(arterie) - 9, lage); // Stamm
+      assert.ok(mitteX(arterie) < mitteX(vene) - 3, lage);
+      for (const gefaess of [arterie, vene]) assert.ok(abstand(nerv, gefaess) > 1, `${lage}, Abstand ${abstand(nerv, gefaess)}`);
+    }
+  });
+
+  test(`N. saphenus: im Adduktorenkanal lateral der Arterie, vor dem Hiatus adductorius nach medial (${s})`, () => {
+    for (let hoehe = 755; hoehe >= 645; hoehe -= 10) {
+      const nerv = schnitt("nerven", `n-saphenus-${s}`, hoehe), arterie = schnitt("gefaesse", `a-femoralis-${s}`, hoehe);
+      assert.ok(mitteX(nerv) < mitteX(arterie) - 5, `Höhe ${hoehe}: N ${mitteX(nerv)}, A ${mitteX(arterie)}`);
+    }
+    const unten = [schnitt("nerven", `n-saphenus-${s}`, 585), schnitt("gefaesse", `a-femoralis-${s}`, 585)];
+    assert.ok(mitteX(unten[0]) > mitteX(unten[1]) + 5 && mitteZ(unten[0]) > mitteZ(unten[1]), "bei 585 medial und vor der Arterie");
+    for (let hoehe = 851; hoehe >= 581; hoehe -= 5)
+      for (const k of ["a", "v"]) {
+        const a = abstand(schnitt("nerven", `n-saphenus-${s}`, hoehe), schnitt("gefaesse", `${k}-femoralis-${s}`, hoehe));
+        assert.ok(a > 0.1, `Höhe ${hoehe}: ${a} mm neben ${k}-femoralis`);
+      }
+  });
+
+  test(`N. femoralis: Äste hängen am Stamm, nichts steckt im Femur (${s})`, () => {
+    const stamm = ecken("nerven", `n-femoralis-${s}`);
+    const oben = ecken("nerven", `n-saphenus-${s}`).reduce((a, b) => (b.y > a.y ? b : a));
+    assert.ok(abstand([oben], stamm) < 2, `Lücke ${abstand([oben], stamm)}`);
+    const femur = dreiecke("knochen", `femur-${s}`);
+    for (const id of ["n-femoralis", "n-saphenus"])
+      assert.equal(ecken("nerven", `${id}-${s}`).filter((p) => p.y > 580 && p.y < 870 && steckt(p, femur)).length, 0, id);
   });
 }
 

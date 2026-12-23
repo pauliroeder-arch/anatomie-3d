@@ -248,7 +248,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
   background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
-.vorschlaege li {
+.vorschlaege :is(li, .haupt) {
   display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; align-items: center; align-content: center;
   min-height: 52px; padding: 6px 12px; border-radius: 14px; cursor: pointer;
   transition: background-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
@@ -256,7 +256,15 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .vorschlaege li.gruppe { display: block; min-height: 0; padding: 8px 12px 4px; color: var(--leise); font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; cursor: default; }
 .vorschlaege li.gruppe:hover { background: none; }
 .vorschlaege li:hover, .vorschlaege li[aria-selected="true"] { background: var(--glas-hell-2); }
-.vorschlaege li[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--eis), var(--eis-leuchten); }
+.vorschlaege .haupt[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--eis), var(--eis-leuchten); }
+/* Paarige Struktur: Name und Knöpfe R, L in einer Zeile */
+.vorschlaege li.paar { grid-template-columns: minmax(0, 1fr) 44px 44px; column-gap: 4px; padding: 0 4px 0 0; }
+.vorschlaege .seite { display: grid; place-items: center; height: 44px; border: 1px solid var(--haar); border-radius: 12px; color: var(--leise); font: 600 15px/1 var(--ui); }
+.vorschlaege .seite.vorgabe { color: var(--text); background: var(--glas-hell-2); }
+.vorschlaege .seite:is(:hover, [aria-selected="true"]) { color: var(--eis); border-color: var(--eis); }
+.vorschlaege .seite[aria-selected="true"] { box-shadow: 0 0 0 1px var(--eis), var(--eis-leuchten); }
+.vorschlaege li.paar:has([aria-selected="true"]) { background: var(--glas-hell-2); }
+.vorschlaege .grund { color: var(--eis); }
 .vorschlaege li.ausserhalb { opacity: .55; }
 .vorschlaege li.ausserhalb .region-hinweis { color: var(--eis); }
 .vorschlaege li.leer { display: block; min-height: 0; padding: 12px 14px; color: var(--leise); font-size: 14px; line-height: 1.4; cursor: default; }
@@ -980,7 +988,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:has(#tour:not([hidden])) .zurueck { bottom: calc(var(--sq-rand) + var(--tour-h) + 8px); }
   body:has(#tour:not([hidden])) .gesten { visibility: hidden; }
   .suche { position: static; }
-  .vorschlaege { left: 0; right: 0; width: auto; top: calc(var(--kopf-h) + 4px); max-height: calc(100svh - var(--sicher-oben) - 70px); }
+  .vorschlaege { left: auto; right: 0; width: max(100%, 26rem); top: calc(var(--kopf-h) + 4px); max-height: calc(100svh - var(--sicher-oben) - 70px); }
 }
 
 /* ===== P2 Heute (Lernzentrale): Chip unter der Suche, Glasblatt, Ringe ===== */
@@ -1620,8 +1628,8 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
     </button>
   </div>
   <h3>3D-Modell</h3>
-  <p>Die Knochen, Bänder, Muskeln, Nerven, Organe sowie Arm und Rumpf stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
-  <p>Die Modelldateien dieser App sind daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und beiden Beinen; Knochen geglättet, Bänder mit den Modifiern von Z-Anatomy geformt, Muskeln ungeglättet; leicht vereinfacht, Zahlenformate verkleinert) und stehen ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
+  <p>Die Knochen, Bänder, Muskeln, Nerven, Gefäße, Organe sowie Arm und Rumpf stammen aus <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Z-Anatomy baut auf BodyParts3D auf: BodyParts3D, © The Database Center for Life Science, Lizenz <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.de">CC BY-SA 2.1 JP</a>.</p>
+  <p>Die Modelldateien dieser App sind daraus abgeleitet (Auswahl von Becken, Th12 bis L5 und beiden Beinen; Knochen geglättet, Bänder mit den Modifiern von Z-Anatomy geformt, Muskeln ungeglättet, Gefäße aus den Linien als Röhren gebaut und aus dem Knochen an die Oberfläche geschoben; leicht vereinfacht, Zahlenformate verkleinert) und stehen ebenfalls unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>.</p>
   <p>Sehnen sind silbrig-weiß, Muskelbäuche rot. Welche Flächen eines Muskels Sehne sind, ist nicht von Hand gesetzt, sondern nach den Materialien von Z-Anatomy (Material „Tendon“).</p>
   <p>Die Sehne des M. rectus femoris ist über die Patella gelegt, wie es die Zusammenfassung beschreibt (Patella „eingelagert in Quadricepssehne“). Z-Anatomy führt sie durch und hinter die Patella; dafür ist das Netz dort nur nach vorn verschoben.</p>
   <p>Der Gelenkknorpel ist erzeugt und vereinfacht dargestellt: Z-Anatomy hat für das Bein keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells und aus durchgespielten Bewegungen berechnet.</p>
