@@ -24,7 +24,7 @@ export const OPTIONALE_MODELLE = new Set(["organe"]);
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
  *  etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, modellUrls, version }) {
+export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, physiologie, modellUrls, version }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
   if (version !== undefined && !/^[\w.-]{1,40}$/.test(version)) throw new Error(`Versionsstand ${JSON.stringify(version)} ungültig`);
   if (version !== undefined && html.split(VERSION_META).length !== 2) throw new Error(`app/index.html: ${VERSION_META} genau einmal erwartet`);
@@ -49,6 +49,7 @@ export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, t
         (bewegungen ? `<script type="application/json" id="daten-bewegungen">${JSON.stringify(bewegungen).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (tasten ? `<script type="application/json" id="daten-tasten">${JSON.stringify(tasten).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (faelle ? `<script type="application/json" id="daten-faelle">${JSON.stringify(faelle).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (physiologie ? `<script type="application/json" id="daten-physiologie">${JSON.stringify(physiologie).replaceAll("<", "\\u003c")}</script>\n` : "") +
         `<script type="application/json" id="modell-urls">${JSON.stringify(modellUrls)}</script>\n` +
         "</body>",
     )
@@ -104,7 +105,7 @@ export function gitKurz() {
 
 /** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map). */
 export async function baueEinzeldatei() {
-  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, assets, buendel] = await Promise.all([
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, physiologie, assets, buendel] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
@@ -112,6 +113,7 @@ export async function baueEinzeldatei() {
     readFile(new URL("data/bewegungen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/tasten.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/faelle.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/physiologie.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("modell-assets.json", import.meta.url), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
@@ -124,7 +126,7 @@ export async function baueEinzeldatei() {
     }),
   ]);
   const modellUrls = await pruefeModellAssets(assets);
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, modellUrls, version: gitKurz() });
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, physiologie, modellUrls, version: gitKurz() });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;

@@ -5,7 +5,8 @@
 Ein Knoten je Gefäß (content/gefaesse.toml), Knotenname = ID. Röhren wie bei den Nerven, aber mit mehr Punkten je
 Querschnitt bei dicken Gefäßen und mit ausgedünnter Mittellinie (Abweichung höchstens `TOLERANZ`). Der Bericht nennt
 für jedes Gefäß den Abstand zum Elterngefäß (Lücke im Baum) und Stellen im Knochen.
-Danach `npm run modell-gefaesse`: gltfpack packt nach app/models/gefaesse.glb.
+Belegte Korrekturen am Verlauf (V. jugularis interna, A. axillaris, A. profunda brachii, Fußsohlenbogen) stehen in
+`gefaesslage.py`. Danach `npm run modell-gefaesse`: gltfpack packt nach app/models/gefaesse.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
 
@@ -26,6 +27,7 @@ from pipeline.blendfile import BlendFile  # noqa: E402
 from pipeline.build_knochen import schreibe_glb  # noqa: E402
 from pipeline.build_nerven import im_knochen, lade_knochennetze, nervengeometrie, roehre  # noqa: E402
 from pipeline.gefaesse import Gefaess, gefaess_strukturen, lade_gefaesse, lies_abschnitt, pruefe_gefaesse  # noqa: E402
+from pipeline.gefaesslage import korrigiere  # noqa: E402
 from pipeline.geometrie import punktnormalen  # noqa: E402
 from pipeline.knorpelform import innen  # noqa: E402
 
@@ -175,6 +177,8 @@ def baue_gefaesse(bf: BlendFile, gefaesse: list[Gefaess], knochen: dict | None =
         ]
         if not linien[g.id]:
             raise ValueError(f"{g.id}: aus {g.zanatomy} entsteht keine Röhre")
+    linien = korrigiere(linien)
+    for g in gefaesse:
         if knochen and not g.durch_knochen:
             neu = [(neben_knochen(l, r, flaechen), r, l) for l, r in linien[g.id]]
             linien[g.id] = [(n, r if n is l else np.interp(_laufweg(n) / _laufweg(n)[-1], _laufweg(l) / _laufweg(l)[-1], r)) for n, r, l in neu]

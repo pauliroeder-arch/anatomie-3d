@@ -21,7 +21,13 @@
      "ids": [
       "truncus-brachiocephalicus",
       "a-carotis-communis-l",
-      "a-subclavia-l",
+      "a-subclavia-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
       "a-iliaca-communis-r",
       "a-iliaca-communis-l"
      ],
@@ -59,7 +65,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Teilt sich in",
      "ids": [
       "a-carotis-communis-r",
       "a-subclavia-r"
@@ -87,7 +93,7 @@
    "kern": [
     "**Verlauf:** unter dem M. sternocleidomastoideus, lateral der Trachea nach oben; rechts aus dem Truncus brachiocephalicus, links direkt aus dem Aortenbogen.",
     "**Teilung:** im **Trigonum caroticum** in A. carotis interna und externa, meist auf Höhe des 4. Halswirbels.",
-    "**Puls:** am Hals tastbar (Carotispuls)."
+    "**Puls:** bei gestrecktem Hals lateral des Schildknorpels im Trigonum caroticum."
    ],
    "mehr": [
     "**Nachbarn:** liegt mit V. jugularis interna (lateral) und N. vagus (dazwischen) in der Vagina carotica.",
@@ -102,7 +108,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Teilt sich in",
      "ids": [
       "a-carotis-externa-r",
       "a-carotis-interna-r"
@@ -114,6 +120,10 @@
     {
      "titel": "DC: Arteria carotis communis",
      "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
+    },
+    {
+     "titel": "DC: Carotispuls",
+     "url": "https://flexikon.doccheck.com/de/Carotispuls"
     }
    ],
    "abfragbar": false
@@ -130,7 +140,7 @@
    "kern": [
     "**Verlauf:** unter dem M. sternocleidomastoideus, lateral der Trachea nach oben; rechts aus dem Truncus brachiocephalicus, links direkt aus dem Aortenbogen.",
     "**Teilung:** im **Trigonum caroticum** in A. carotis interna und externa, meist auf Höhe des 4. Halswirbels.",
-    "**Puls:** am Hals tastbar (Carotispuls)."
+    "**Puls:** bei gestrecktem Hals lateral des Schildknorpels im Trigonum caroticum."
    ],
    "mehr": [
     "**Nachbarn:** liegt mit V. jugularis interna (lateral) und N. vagus (dazwischen) in der Vagina carotica.",
@@ -145,7 +155,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Teilt sich in",
      "ids": [
       "a-carotis-externa-l",
       "a-carotis-interna-l"
@@ -157,6 +167,10 @@
     {
      "titel": "DC: Arteria carotis communis",
      "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
+    },
+    {
+     "titel": "DC: Carotispuls",
+     "url": "https://flexikon.doccheck.com/de/Carotispuls"
     }
    ],
    "abfragbar": false
@@ -297,9 +311,11 @@
    "kern": [
     "**Verlauf:** durch die **Skalenuslücke** zwischen M. scalenus anterior und medius; ab dem lateralen Rand der 1. Rippe heißt sie A. axillaris.",
     "**Herkunft:** rechts aus dem Truncus brachiocephalicus, links aus dem Aortenbogen.",
+    "**Puls:** am Schlüsselbein."
+   ],
+   "mehr": [
     "**Versorgt:** Kopf, Hals, Arm und Schulter."
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Kommt aus",
@@ -311,7 +327,13 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-vertebralis-r",
+      "a-vertebralis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Geht über in",
+     "ids": [
       "a-axillaris-r"
      ],
      "offen": true
@@ -321,6 +343,10 @@
     {
      "titel": "DC: Arteria subclavia",
      "url": "https://flexikon.doccheck.com/de/Arteria_subclavia"
+    },
+    {
+     "titel": "WP: Puls",
+     "url": "https://de.wikipedia.org/wiki/Puls"
     }
    ],
    "abfragbar": false
@@ -337,9 +363,11 @@
    "kern": [
     "**Verlauf:** durch die **Skalenuslücke** zwischen M. scalenus anterior und medius; ab dem lateralen Rand der 1. Rippe heißt sie A. axillaris.",
     "**Herkunft:** rechts aus dem Truncus brachiocephalicus, links aus dem Aortenbogen.",
+    "**Puls:** am Schlüsselbein."
+   ],
+   "mehr": [
     "**Versorgt:** Kopf, Hals, Arm und Schulter."
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Kommt aus",
@@ -351,7 +379,13 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-vertebralis-l",
+      "a-vertebralis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Geht über in",
+     "ids": [
       "a-axillaris-l"
      ],
      "offen": true
@@ -361,6 +395,10 @@
     {
      "titel": "DC: Arteria subclavia",
      "url": "https://flexikon.doccheck.com/de/Arteria_subclavia"
+    },
+    {
+     "titel": "WP: Puls",
+     "url": "https://de.wikipedia.org/wiki/Puls"
     }
    ],
    "abfragbar": false
@@ -453,7 +491,13 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-circumflexa-humeri-posterior-r",
+      "a-circumflexa-humeri-posterior-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Geht über in",
+     "ids": [
       "a-brachialis-r"
      ],
      "offen": true
@@ -493,7 +537,13 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-circumflexa-humeri-posterior-l",
+      "a-circumflexa-humeri-posterior-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Geht über in",
+     "ids": [
       "a-brachialis-l"
      ],
      "offen": true
@@ -580,7 +630,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** im **Sulcus bicipitalis medialis** zur Ellenbeuge; dort teilt sie sich in A. radialis und A. ulnaris.",
-    "**Puls:** am ulnaren Rand des Bizeps im Sulcus bicipitalis medialis."
+    "**Puls:** am ulnaren Rand des Bizeps im Sulcus bicipitalis medialis oder in der Ellenbeuge."
    ],
    "mehr": [],
    "listen": [
@@ -594,7 +644,13 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-profunda-brachii-r",
+      "a-profunda-brachii-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
       "a-radialis-r",
       "a-ulnaris-r"
      ],
@@ -605,6 +661,10 @@
     {
      "titel": "DC: Arteria brachialis",
      "url": "https://flexikon.doccheck.com/de/Arteria_brachialis"
+    },
+    {
+     "titel": "DC: Puls",
+     "url": "https://flexikon.doccheck.com/de/Puls"
     }
    ],
    "abfragbar": false
@@ -620,7 +680,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** im **Sulcus bicipitalis medialis** zur Ellenbeuge; dort teilt sie sich in A. radialis und A. ulnaris.",
-    "**Puls:** am ulnaren Rand des Bizeps im Sulcus bicipitalis medialis."
+    "**Puls:** am ulnaren Rand des Bizeps im Sulcus bicipitalis medialis oder in der Ellenbeuge."
    ],
    "mehr": [],
    "listen": [
@@ -634,7 +694,13 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-profunda-brachii-l",
+      "a-profunda-brachii-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
       "a-radialis-l",
       "a-ulnaris-l"
      ],
@@ -645,6 +711,10 @@
     {
      "titel": "DC: Arteria brachialis",
      "url": "https://flexikon.doccheck.com/de/Arteria_brachialis"
+    },
+    {
+     "titel": "DC: Puls",
+     "url": "https://flexikon.doccheck.com/de/Puls"
     }
    ],
    "abfragbar": false
@@ -724,7 +794,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** von der Ellenbeuge am Radius entlang, dem M. brachioradialis folgend; am Handgelenk nach dorsal und zwischen Os metacarpale I und II in die Hohlhand.",
-    "**Puls:** proximal des Handgelenks gegen den Knochen gedrückt; die am häufigsten genutzte Arterie zum Pulstasten."
+    "**Puls:** daumenseitig, 2 bis 3 cm proximal des Handgelenks, gegen den Radius gedrückt; die am häufigsten genutzte Arterie zum Pulstasten."
    ],
    "mehr": [],
    "listen": [
@@ -736,9 +806,16 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Geht über in",
      "ids": [
       "arcus-palmaris-profundus-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "arcus-palmaris-superficialis-r"
      ],
      "offen": true
     }
@@ -747,6 +824,10 @@
     {
      "titel": "DC: Arteria radialis",
      "url": "https://flexikon.doccheck.com/de/Arteria_radialis"
+    },
+    {
+     "titel": "DC: Radialispuls",
+     "url": "https://flexikon.doccheck.com/de/Radialispuls"
     }
    ],
    "abfragbar": false
@@ -762,7 +843,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** von der Ellenbeuge am Radius entlang, dem M. brachioradialis folgend; am Handgelenk nach dorsal und zwischen Os metacarpale I und II in die Hohlhand.",
-    "**Puls:** proximal des Handgelenks gegen den Knochen gedrückt; die am häufigsten genutzte Arterie zum Pulstasten."
+    "**Puls:** daumenseitig, 2 bis 3 cm proximal des Handgelenks, gegen den Radius gedrückt; die am häufigsten genutzte Arterie zum Pulstasten."
    ],
    "mehr": [],
    "listen": [
@@ -774,9 +855,16 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Geht über in",
      "ids": [
       "arcus-palmaris-profundus-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "arcus-palmaris-superficialis-l"
      ],
      "offen": true
     }
@@ -785,6 +873,10 @@
     {
      "titel": "DC: Arteria radialis",
      "url": "https://flexikon.doccheck.com/de/Arteria_radialis"
+    },
+    {
+     "titel": "DC: Radialispuls",
+     "url": "https://flexikon.doccheck.com/de/Radialispuls"
     }
    ],
    "abfragbar": false
@@ -800,6 +892,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** unter M. pronator teres und M. flexor digitorum superficialis nach ulnar, dann am M. flexor carpi ulnaris zur Handwurzel und mit dem **N. ulnaris** durch die **Guyon-Loge**.",
+    "**Puls:** am Handgelenk auf der Kleinfingerseite.",
     "**Versorgt:** bildet den oberflächlichen Hohlhandbogen, von dem die Fingerarterien abgehen."
    ],
    "mehr": [],
@@ -812,9 +905,16 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Geht über in",
      "ids": [
       "arcus-palmaris-superficialis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "arcus-palmaris-profundus-r"
      ],
      "offen": true
     }
@@ -823,6 +923,10 @@
     {
      "titel": "DC: Arteria ulnaris",
      "url": "https://flexikon.doccheck.com/de/Arteria_ulnaris"
+    },
+    {
+     "titel": "WP: Puls",
+     "url": "https://de.wikipedia.org/wiki/Puls"
     }
    ],
    "abfragbar": false
@@ -838,6 +942,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** unter M. pronator teres und M. flexor digitorum superficialis nach ulnar, dann am M. flexor carpi ulnaris zur Handwurzel und mit dem **N. ulnaris** durch die **Guyon-Loge**.",
+    "**Puls:** am Handgelenk auf der Kleinfingerseite.",
     "**Versorgt:** bildet den oberflächlichen Hohlhandbogen, von dem die Fingerarterien abgehen."
    ],
    "mehr": [],
@@ -850,9 +955,16 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Geht über in",
      "ids": [
       "arcus-palmaris-superficialis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "arcus-palmaris-profundus-l"
      ],
      "offen": true
     }
@@ -861,6 +973,10 @@
     {
      "titel": "DC: Arteria ulnaris",
      "url": "https://flexikon.doccheck.com/de/Arteria_ulnaris"
+    },
+    {
+     "titel": "WP: Puls",
+     "url": "https://de.wikipedia.org/wiki/Puls"
     }
    ],
    "abfragbar": false
@@ -875,7 +991,7 @@
    "region": "Arm",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** Gefäßbogen direkt unter der Palmaraponeurose, über den Beugesehnen; der Scheitel liegt etwa über der Mitte der Basis des Os metacarpale III.",
+    "**Verlauf:** Gefäßbogen direkt unter der Palmaraponeurose, über den Beugesehnen.",
     "**Bildung:** Ende der A. ulnaris mit einem Ast der A. radialis.",
     "**Versorgt:** die Finger, über 3 bis 4 gemeinsame Fingerarterien."
    ],
@@ -887,6 +1003,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-ulnaris-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-radialis-r"
      ],
      "offen": true
     }
@@ -909,7 +1032,7 @@
    "region": "Arm",
    "seite": "links",
    "kern": [
-    "**Verlauf:** Gefäßbogen direkt unter der Palmaraponeurose, über den Beugesehnen; der Scheitel liegt etwa über der Mitte der Basis des Os metacarpale III.",
+    "**Verlauf:** Gefäßbogen direkt unter der Palmaraponeurose, über den Beugesehnen.",
     "**Bildung:** Ende der A. ulnaris mit einem Ast der A. radialis.",
     "**Versorgt:** die Finger, über 3 bis 4 gemeinsame Fingerarterien."
    ],
@@ -921,6 +1044,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-ulnaris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-radialis-l"
      ],
      "offen": true
     }
@@ -954,6 +1084,13 @@
       "a-radialis-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-ulnaris-r"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
@@ -983,6 +1120,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-radialis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-ulnaris-l"
      ],
      "offen": true
     }
@@ -1018,7 +1162,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Teilt sich in",
      "ids": [
       "a-iliaca-interna-r",
       "a-iliaca-externa-r"
@@ -1057,7 +1201,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Teilt sich in",
      "ids": [
       "a-iliaca-interna-l",
       "a-iliaca-externa-l"
@@ -1175,7 +1319,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Geht über in",
      "ids": [
       "a-femoralis-r"
      ],
@@ -1212,7 +1356,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Geht über in",
      "ids": [
       "a-femoralis-l"
      ],
@@ -1362,7 +1506,8 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** an der Seitenwand des Beckens nach vorn und durch den **Canalis obturatorius**.",
-    "**Versorgt:** Adduktoren, proximales Femur und Fossa acetabuli."
+    "**Versorgt:** Adduktoren, proximales Femur und Fossa acetabuli.",
+    "**Im Modell:** zweigt aus der A. glutea inferior ab; die Äste der A. iliaca interna sind sehr variabel."
    ],
    "mehr": [],
    "listen": [
@@ -1378,6 +1523,10 @@
     {
      "titel": "DC: Arteria obturatoria",
      "url": "https://flexikon.doccheck.com/de/Arteria_obturatoria"
+    },
+    {
+     "titel": "DC: Arteria iliaca interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_interna"
     }
    ],
    "abfragbar": false
@@ -1393,7 +1542,8 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** an der Seitenwand des Beckens nach vorn und durch den **Canalis obturatorius**.",
-    "**Versorgt:** Adduktoren, proximales Femur und Fossa acetabuli."
+    "**Versorgt:** Adduktoren, proximales Femur und Fossa acetabuli.",
+    "**Im Modell:** zweigt aus der A. glutea inferior ab; die Äste der A. iliaca interna sind sehr variabel."
    ],
    "mehr": [],
    "listen": [
@@ -1409,6 +1559,10 @@
     {
      "titel": "DC: Arteria obturatoria",
      "url": "https://flexikon.doccheck.com/de/Arteria_obturatoria"
+    },
+    {
+     "titel": "DC: Arteria iliaca interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_interna"
     }
    ],
    "abfragbar": false
@@ -1425,7 +1579,7 @@
    "kern": [
     "**Verlauf:** hinter dem Leistenband durch die **Lacuna vasorum** ins Trigonum femorale, durch den **Adduktorenkanal** und den Hiatus adductorius in die Kniekehle; ab dort A. poplitea.",
     "**Puls:** im Trigonum femorale gut tastbar.",
-    "**Nachbarn:** von lateral nach medial: N. femoralis, A. femoralis, V. femoralis."
+    "**Nachbarn:** am Leistenband von lateral nach medial: N. femoralis, A. femoralis, V. femoralis."
    ],
    "mehr": [
     "**Versorgt:** Hauptgefäß des Beins."
@@ -1441,7 +1595,13 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-profunda-femoris-r",
+      "a-profunda-femoris-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Geht über in",
+     "ids": [
       "a-poplitea-r"
      ],
      "offen": true
@@ -1467,7 +1627,7 @@
    "kern": [
     "**Verlauf:** hinter dem Leistenband durch die **Lacuna vasorum** ins Trigonum femorale, durch den **Adduktorenkanal** und den Hiatus adductorius in die Kniekehle; ab dort A. poplitea.",
     "**Puls:** im Trigonum femorale gut tastbar.",
-    "**Nachbarn:** von lateral nach medial: N. femoralis, A. femoralis, V. femoralis."
+    "**Nachbarn:** am Leistenband von lateral nach medial: N. femoralis, A. femoralis, V. femoralis."
    ],
    "mehr": [
     "**Versorgt:** Hauptgefäß des Beins."
@@ -1483,7 +1643,13 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-profunda-femoris-l",
+      "a-profunda-femoris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Geht über in",
+     "ids": [
       "a-poplitea-l"
      ],
      "offen": true
@@ -1508,7 +1674,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** 3 bis 6 cm unter dem Leistenband aus der A. femoralis, nahe am Femur zwischen M. pectineus und M. adductor longus nach unten.",
-    "**Äste:** A. circumflexa femoris medialis und lateralis."
+    "**Äste:** A. circumflexa femoris medialis und lateralis; meist drei Aa. perforantes, die den Ansatz der Adduktoren nach dorsal durchbohren."
    ],
    "mehr": [],
    "listen": [
@@ -1547,7 +1713,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** 3 bis 6 cm unter dem Leistenband aus der A. femoralis, nahe am Femur zwischen M. pectineus und M. adductor longus nach unten.",
-    "**Äste:** A. circumflexa femoris medialis und lateralis."
+    "**Äste:** A. circumflexa femoris medialis und lateralis; meist drei Aa. perforantes, die den Ansatz der Adduktoren nach dorsal durchbohren."
    ],
    "mehr": [],
    "listen": [
@@ -1586,7 +1752,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** um die mediale Seite des Femurs, zuerst zwischen M. pectineus und M. iliopsoas.",
-    "**Versorgt:** Weichteile und Knochen am Schenkelhals, hauptsächlich den **Femurkopf**.",
+    "**Versorgt:** Weichteile und Knochen am Schenkelhals; wichtigstes Gefäß für den **Femurkopf**.",
     "**Klinik:** Reißt sie bei einer verschobenen Schenkelhalsfraktur, droht eine Femurkopfnekrose."
    ],
    "mehr": [],
@@ -1622,7 +1788,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** um die mediale Seite des Femurs, zuerst zwischen M. pectineus und M. iliopsoas.",
-    "**Versorgt:** Weichteile und Knochen am Schenkelhals, hauptsächlich den **Femurkopf**.",
+    "**Versorgt:** Weichteile und Knochen am Schenkelhals; wichtigstes Gefäß für den **Femurkopf**.",
     "**Klinik:** Reißt sie bei einer verschobenen Schenkelhalsfraktur, droht eine Femurkopfnekrose."
    ],
    "mehr": [],
@@ -1719,7 +1885,7 @@
    "region": "Becken und Bein",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** vom Hiatus adductorius durch die Kniekehle bis zum Unterrand des **M. popliteus**.",
+    "**Verlauf:** vom Hiatus adductorius durch die Kniekehle bis zum Unterrand des **M. popliteus**; dort teilt sie sich in A. tibialis anterior und Truncus tibiofibularis (Stamm von A. tibialis posterior und A. fibularis).",
     "**Puls:** in der unteren Kniekehle bei etwa 45° gebeugtem Knie, gegen die Tibia gedrückt.",
     "**Versorgt:** Knie, Unterschenkelmuskeln und Teile der Oberschenkelmuskeln."
    ],
@@ -1733,7 +1899,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Teilt sich in",
      "ids": [
       "a-tibialis-anterior-r",
       "a-tibialis-posterior-r"
@@ -1759,7 +1925,7 @@
    "region": "Becken und Bein",
    "seite": "links",
    "kern": [
-    "**Verlauf:** vom Hiatus adductorius durch die Kniekehle bis zum Unterrand des **M. popliteus**.",
+    "**Verlauf:** vom Hiatus adductorius durch die Kniekehle bis zum Unterrand des **M. popliteus**; dort teilt sie sich in A. tibialis anterior und Truncus tibiofibularis (Stamm von A. tibialis posterior und A. fibularis).",
     "**Puls:** in der unteren Kniekehle bei etwa 45° gebeugtem Knie, gegen die Tibia gedrückt.",
     "**Versorgt:** Knie, Unterschenkelmuskeln und Teile der Oberschenkelmuskeln."
    ],
@@ -1773,7 +1939,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Teilt sich in",
      "ids": [
       "a-tibialis-anterior-l",
       "a-tibialis-posterior-l"
@@ -1811,7 +1977,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Geht über in",
      "ids": [
       "a-dorsalis-pedis-r"
      ],
@@ -1848,7 +2014,7 @@
      "offen": true
     },
     {
-     "titel": "Gibt ab",
+     "titel": "Geht über in",
      "ids": [
       "a-dorsalis-pedis-l"
      ],
@@ -1874,7 +2040,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** lateral der Sehne des M. extensor hallucis longus über den Fußrücken.",
-    "**Puls:** auf dem Fußrücken tastbar, wichtig bei der Prüfung der Durchblutung des Beins."
+    "**Puls:** auf dem Fußrücken lateral der Sehne des M. extensor hallucis longus; Anhalt ist die Vorwölbung des Os naviculare. Wichtig bei der Prüfung der Durchblutung des Beins."
    ],
    "mehr": [],
    "listen": [
@@ -1884,12 +2050,23 @@
       "a-tibialis-anterior-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-plantaris-lateralis-r"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
     {
      "titel": "DC: Arteria dorsalis pedis",
      "url": "https://flexikon.doccheck.com/de/Arteria_dorsalis_pedis"
+    },
+    {
+     "titel": "DC: Fußpuls",
+     "url": "https://flexikon.doccheck.com/de/Fu%C3%9Fpuls"
     }
    ],
    "abfragbar": false
@@ -1905,7 +2082,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** lateral der Sehne des M. extensor hallucis longus über den Fußrücken.",
-    "**Puls:** auf dem Fußrücken tastbar, wichtig bei der Prüfung der Durchblutung des Beins."
+    "**Puls:** auf dem Fußrücken lateral der Sehne des M. extensor hallucis longus; Anhalt ist die Vorwölbung des Os naviculare. Wichtig bei der Prüfung der Durchblutung des Beins."
    ],
    "mehr": [],
    "listen": [
@@ -1915,12 +2092,23 @@
       "a-tibialis-anterior-l"
      ],
      "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-plantaris-lateralis-l"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
     {
      "titel": "DC: Arteria dorsalis pedis",
      "url": "https://flexikon.doccheck.com/de/Arteria_dorsalis_pedis"
+    },
+    {
+     "titel": "DC: Fußpuls",
+     "url": "https://flexikon.doccheck.com/de/Fu%C3%9Fpuls"
     }
    ],
    "abfragbar": false
@@ -1936,7 +2124,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** mit dem **N. tibialis** unter dem Sehnenbogen des M. soleus in die tiefe Flexorenloge, dann durch den **Tarsaltunnel** zur Fußsohle.",
-    "**Puls:** hinter dem Malleolus medialis."
+    "**Puls:** hinter dem Innenknöchel, in der Mitte zwischen Malleolus medialis und Achillessehne."
    ],
    "mehr": [],
    "listen": [
@@ -1950,9 +2138,15 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-plantaris-medialis-r",
-      "a-plantaris-lateralis-r",
       "a-fibularis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-plantaris-medialis-r",
+      "a-plantaris-lateralis-r"
      ],
      "offen": true
     }
@@ -1961,6 +2155,10 @@
     {
      "titel": "DC: Arteria tibialis posterior",
      "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    },
+    {
+     "titel": "DC: Fußpuls",
+     "url": "https://flexikon.doccheck.com/de/Fu%C3%9Fpuls"
     }
    ],
    "abfragbar": false
@@ -1976,7 +2174,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** mit dem **N. tibialis** unter dem Sehnenbogen des M. soleus in die tiefe Flexorenloge, dann durch den **Tarsaltunnel** zur Fußsohle.",
-    "**Puls:** hinter dem Malleolus medialis."
+    "**Puls:** hinter dem Innenknöchel, in der Mitte zwischen Malleolus medialis und Achillessehne."
    ],
    "mehr": [],
    "listen": [
@@ -1990,9 +2188,15 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-plantaris-medialis-l",
-      "a-plantaris-lateralis-l",
       "a-fibularis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-plantaris-medialis-l",
+      "a-plantaris-lateralis-l"
      ],
      "offen": true
     }
@@ -2001,6 +2205,10 @@
     {
      "titel": "DC: Arteria tibialis posterior",
      "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    },
+    {
+     "titel": "DC: Fußpuls",
+     "url": "https://flexikon.doccheck.com/de/Fu%C3%9Fpuls"
     }
    ],
    "abfragbar": false
@@ -2015,8 +2223,9 @@
    "region": "Becken und Bein",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** am medialen Fußrand, zuerst über dem M. abductor hallucis, dann zwischen ihm und dem M. flexor digitorum brevis, zur Großzehe.",
-    "**Versorgt:** die mediale Seite der Großzehe; speist den Arcus plantaris profundus mit."
+    "**Verlauf:** am medialen Fußrand, zuerst oberhalb (kranial) des M. abductor hallucis, dann zwischen ihm und dem M. flexor digitorum brevis, zur Großzehe.",
+    "**Versorgt:** die mediale Seite der Großzehe; speist den Arcus plantaris profundus mit.",
+    "**Im Modell:** verkürzt, endet am Os cuneiforme mediale und ohne Verbindung zum Bogen."
    ],
    "mehr": [],
    "listen": [
@@ -2046,8 +2255,9 @@
    "region": "Becken und Bein",
    "seite": "links",
    "kern": [
-    "**Verlauf:** am medialen Fußrand, zuerst über dem M. abductor hallucis, dann zwischen ihm und dem M. flexor digitorum brevis, zur Großzehe.",
-    "**Versorgt:** die mediale Seite der Großzehe; speist den Arcus plantaris profundus mit."
+    "**Verlauf:** am medialen Fußrand, zuerst oberhalb (kranial) des M. abductor hallucis, dann zwischen ihm und dem M. flexor digitorum brevis, zur Großzehe.",
+    "**Versorgt:** die mediale Seite der Großzehe; speist den Arcus plantaris profundus mit.",
+    "**Im Modell:** verkürzt, endet am Os cuneiforme mediale und ohne Verbindung zum Bogen."
    ],
    "mehr": [],
    "listen": [
@@ -2077,7 +2287,7 @@
    "region": "Becken und Bein",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** mit dem **N. plantaris lateralis** schräg nach lateral zur Basis des Os metatarsale V, dann als Bogen (**Arcus plantaris profundus**) bis zum Os metatarsale I.",
+    "**Verlauf:** mit dem **N. plantaris lateralis** schräg nach lateral zur Basis des Os metatarsale V, dann als Bogen (**Arcus plantaris profundus**) bis zwischen die Basen von Os metatarsale I und II, wo ein tiefer Ast der A. dorsalis pedis dazukommt.",
     "**Versorgt:** über den Bogen Fußsohle und Zehen.",
     "**Besonderheit:** größer als die A. plantaris medialis."
    ],
@@ -2087,6 +2297,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-tibialis-posterior-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-dorsalis-pedis-r"
      ],
      "offen": true
     }
@@ -2113,7 +2330,7 @@
    "region": "Becken und Bein",
    "seite": "links",
    "kern": [
-    "**Verlauf:** mit dem **N. plantaris lateralis** schräg nach lateral zur Basis des Os metatarsale V, dann als Bogen (**Arcus plantaris profundus**) bis zum Os metatarsale I.",
+    "**Verlauf:** mit dem **N. plantaris lateralis** schräg nach lateral zur Basis des Os metatarsale V, dann als Bogen (**Arcus plantaris profundus**) bis zwischen die Basen von Os metatarsale I und II, wo ein tiefer Ast der A. dorsalis pedis dazukommt.",
     "**Versorgt:** über den Bogen Fußsohle und Zehen.",
     "**Besonderheit:** größer als die A. plantaris medialis."
    ],
@@ -2123,6 +2340,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-tibialis-posterior-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-dorsalis-pedis-l"
      ],
      "offen": true
     }
@@ -2350,7 +2574,8 @@
    "region": "Hals",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** vom **Foramen jugulare** mit A. carotis interna und N. vagus, bedeckt vom M. sternocleidomastoideus, zum **Venenwinkel** hinter dem Sternoklavikulargelenk."
+    "**Verlauf:** vom **Foramen jugulare** mit A. carotis interna und N. vagus, bedeckt vom M. sternocleidomastoideus, zum **Venenwinkel** hinter dem Sternoklavikulargelenk.",
+    "**Nachbarn:** liegt lateral der A. carotis communis, der N. vagus dazwischen."
    ],
    "mehr": [],
    "listen": [
@@ -2366,6 +2591,10 @@
     {
      "titel": "DC: Vena jugularis interna",
      "url": "https://flexikon.doccheck.com/de/Vena_jugularis_interna"
+    },
+    {
+     "titel": "DC: Arteria carotis communis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
     }
    ],
    "abfragbar": false
@@ -2380,7 +2609,8 @@
    "region": "Hals",
    "seite": "links",
    "kern": [
-    "**Verlauf:** vom **Foramen jugulare** mit A. carotis interna und N. vagus, bedeckt vom M. sternocleidomastoideus, zum **Venenwinkel** hinter dem Sternoklavikulargelenk."
+    "**Verlauf:** vom **Foramen jugulare** mit A. carotis interna und N. vagus, bedeckt vom M. sternocleidomastoideus, zum **Venenwinkel** hinter dem Sternoklavikulargelenk.",
+    "**Nachbarn:** liegt lateral der A. carotis communis, der N. vagus dazwischen."
    ],
    "mehr": [],
    "listen": [
@@ -2396,6 +2626,10 @@
     {
      "titel": "DC: Vena jugularis interna",
      "url": "https://flexikon.doccheck.com/de/Vena_jugularis_interna"
+    },
+    {
+     "titel": "DC: Arteria carotis communis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
     }
    ],
    "abfragbar": false
@@ -2492,7 +2726,7 @@
    "mehr": [],
    "listen": [
     {
-     "titel": "Mündet in",
+     "titel": "Geht über in",
      "ids": [
       "v-subclavia-r"
      ],
@@ -2531,7 +2765,7 @@
    "mehr": [],
    "listen": [
     {
-     "titel": "Mündet in",
+     "titel": "Geht über in",
      "ids": [
       "v-subclavia-l"
      ],
@@ -2576,6 +2810,13 @@
       "v-axillaris-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "v-mediana-cubiti-r"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
@@ -2606,6 +2847,13 @@
      "titel": "Mündet in",
      "ids": [
       "v-axillaris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "v-mediana-cubiti-l"
      ],
      "offen": true
     }
@@ -2642,7 +2890,7 @@
      "offen": true
     },
     {
-     "titel": "Nimmt auf",
+     "titel": "Verbindung mit",
      "ids": [
       "v-mediana-cubiti-r"
      ],
@@ -2681,7 +2929,7 @@
      "offen": true
     },
     {
-     "titel": "Nimmt auf",
+     "titel": "Verbindung mit",
      "ids": [
       "v-mediana-cubiti-l"
      ],
@@ -2713,8 +2961,9 @@
    "mehr": [],
    "listen": [
     {
-     "titel": "Mündet in",
+     "titel": "Verbindung mit",
      "ids": [
+      "v-cephalica-r",
       "v-basilica-r"
      ],
      "offen": true
@@ -2745,8 +2994,9 @@
    "mehr": [],
    "listen": [
     {
-     "titel": "Mündet in",
+     "titel": "Verbindung mit",
      "ids": [
+      "v-cephalica-l",
       "v-basilica-l"
      ],
      "offen": true
@@ -2926,7 +3176,7 @@
    "mehr": [],
    "listen": [
     {
-     "titel": "Mündet in",
+     "titel": "Geht über in",
      "ids": [
       "v-iliaca-externa-r"
      ],
@@ -2965,7 +3215,7 @@
    "mehr": [],
    "listen": [
     {
-     "titel": "Mündet in",
+     "titel": "Geht über in",
      "ids": [
       "v-iliaca-externa-l"
      ],
@@ -3004,7 +3254,7 @@
    "mehr": [],
    "listen": [
     {
-     "titel": "Mündet in",
+     "titel": "Geht über in",
      "ids": [
       "v-femoralis-r"
      ],
@@ -3044,7 +3294,7 @@
    "mehr": [],
    "listen": [
     {
-     "titel": "Mündet in",
+     "titel": "Geht über in",
      "ids": [
       "v-femoralis-l"
      ],
@@ -3149,7 +3399,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** begleiten die A. tibialis posterior und den N. tibialis in der tiefen Flexorenloge.",
-    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang, der in die Vv. tibiales anteriores mündet."
    ],
    "mehr": [],
    "listen": [
@@ -3184,7 +3434,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** begleiten die A. tibialis posterior und den N. tibialis in der tiefen Flexorenloge.",
-    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang."
+    "**Lage:** tief, unter der Faszie; am Unterschenkel paarig, im Modell als ein Strang, der in die Vv. tibiales anteriores mündet."
    ],
    "mehr": [],
    "listen": [
@@ -3280,7 +3530,7 @@
    "region": "Becken und Bein",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** vom lateralen Fußrand am Malleolus lateralis vorbei auf die Rückseite des Unterschenkels, mit dem N. suralis; zwischen den Köpfen des M. gastrocnemius in die V. poplitea.",
+    "**Verlauf:** vom lateralen Fußrand unter und hinter dem Malleolus lateralis auf die Rückseite des Unterschenkels, mit dem N. suralis; zwischen den Köpfen des M. gastrocnemius in die V. poplitea.",
     "**Lage:** oberflächlich; durch Perforansvenen mit den tiefen Venen verbunden."
    ],
    "mehr": [],
@@ -3297,6 +3547,10 @@
     {
      "titel": "DC: Vena saphena parva",
      "url": "https://flexikon.doccheck.com/de/Vena_saphena_parva"
+    },
+    {
+     "titel": "WP: Unterschenkel",
+     "url": "https://de.wikipedia.org/wiki/Unterschenkel"
     }
    ],
    "abfragbar": false
@@ -3311,7 +3565,7 @@
    "region": "Becken und Bein",
    "seite": "links",
    "kern": [
-    "**Verlauf:** vom lateralen Fußrand am Malleolus lateralis vorbei auf die Rückseite des Unterschenkels, mit dem N. suralis; zwischen den Köpfen des M. gastrocnemius in die V. poplitea.",
+    "**Verlauf:** vom lateralen Fußrand unter und hinter dem Malleolus lateralis auf die Rückseite des Unterschenkels, mit dem N. suralis; zwischen den Köpfen des M. gastrocnemius in die V. poplitea.",
     "**Lage:** oberflächlich; durch Perforansvenen mit den tiefen Venen verbunden."
    ],
    "mehr": [],
@@ -3328,6 +3582,10 @@
     {
      "titel": "DC: Vena saphena parva",
      "url": "https://flexikon.doccheck.com/de/Vena_saphena_parva"
+    },
+    {
+     "titel": "WP: Unterschenkel",
+     "url": "https://de.wikipedia.org/wiki/Unterschenkel"
     }
    ],
    "abfragbar": false

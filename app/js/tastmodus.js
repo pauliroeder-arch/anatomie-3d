@@ -272,7 +272,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     hinweis.id = "tast-hinweis";
     hinweis.setAttribute("role", "status");
     const aktionen = neu("div", "tast-aktionen");
-    aktionen.append(knopf("Ich weiß es nicht", () => loese(null)));
+    aktionen.append(knopf("Weiß ich nicht", () => loese(null)));
     kinder.push(hinweis, aktionen);
     zeigeKarte("frage", kinder);
     blickAuf(eintrag);
@@ -284,7 +284,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     });
   }
 
-  /** Antwort werten (nur die erste zählt für den Lernstand) und auflösen. `tipp` null: „Ich weiß es nicht“. */
+  /** Antwort werten (nur die erste zählt für den Lernstand) und auflösen. `tipp` null: „Weiß ich nicht“. */
   function loese(tipp) {
     const { eintrag } = frage;
     atlas.setzeTippZiel(() => {});
