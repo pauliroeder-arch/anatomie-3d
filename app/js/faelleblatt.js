@@ -225,8 +225,10 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     // Bühne herrichten: nur die nötigen Ebenen, ganzes Modell (die Kamera verrät nichts).
     atlas.allesZeigen?.();
     atlas.viewer?.holeAlleZurueck?.();
-    for (const [ebene, an] of Object.entries(ebenenFuer(f, nachId))) if (atlas.ebenenAn()[ebene] !== an) await atlas.zeigeEbene(ebene, an);
-    if (mein !== nr) return;
+    for (const [ebene, an] of Object.entries(ebenenFuer(f, nachId))) {
+      if (atlas.ebenenAn()[ebene] !== an) await atlas.zeigeEbene(ebene, an);
+      if (mein !== nr) return; // beim Laden geschlossen: Die Ebenen stehen schon wieder wie vorher
+    }
     atlas.nervVorrangAus = !f.loesung.some((id) => nachId.get(id)?.typ === "nerv");
     atlas.viewer?.setzeAnsichtZurueck?.();
     if (punktZiele(f)) atlas.viewer?.zeigeMarker?.(punktMarker(f));
@@ -452,7 +454,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     atlas.bewegung?.schliesse?.();
     atlas.touren?.beende?.();
     atlas.tasten?.beende();
-    atlas.ansaetze?.beende({ karteZeigen: false }); // stellt seine Ebenen zurück, bevor wir sie uns merken
+    atlas.ansaetze?.beende(); // stellt seine Ebenen zurück, bevor wir sie uns merken; die Karte weicht gleich darunter
     atlas.ansatzuebung?.beende();
     atlas.werbinich?.beende();
     const schalter = dokument.getElementById("quiz-an");

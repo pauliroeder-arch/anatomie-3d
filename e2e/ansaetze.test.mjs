@@ -196,3 +196,32 @@ test("Tour und „Alles zeigen“ beenden die Ansicht sauber", { timeout: 90_000
   await seite.evaluate(() => window.__atlas.allesZeigen());
   assert.equal(await leiste(seite).count(), 0);
 });
+
+test("Eingeschaltete Haut ruht, solange die Ansicht läuft, samt ihren Markern; der Schalter behält seinen Stand", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const haut = () => seite.evaluate(() => {
+    const { tasten } = window.__atlas;
+    return { an: tasten.hautAn(), schalter: document.getElementById("haut-an").checked, sichtbar: Boolean(tasten.haut()?.sichtbar()) };
+  });
+  const an = { an: true, schalter: true, sichtbar: true };
+  const ruht = { an: true, schalter: true, sichtbar: false };
+  await seite.evaluate(() => window.__atlas.tasten.setzeHaut(true));
+  assert.deepEqual(await haut(), an);
+  await amKnochen(seite, "iliacus-r");
+  assert.deepEqual(await haut(), ruht);
+  assert.equal(await seite.evaluate(() => window.__atlas.tasten.haut().markerSichtbar().length), 0);
+  await leiste(seite).getByRole("button", { name: "Fertig" }).click();
+  assert.deepEqual(await haut(), an);
+  // Erst während der Ansicht eingeschaltet: Sie erscheint danach; ausgeschaltet bleibt sie weg
+  await seite.evaluate(() => window.__atlas.tasten.setzeHaut(false));
+  await amKnochen(seite, "iliacus-r");
+  await seite.evaluate(() => window.__atlas.tasten.setzeHaut(true));
+  assert.deepEqual(await haut(), ruht);
+  await leiste(seite).getByRole("button", { name: "Fertig" }).click();
+  assert.deepEqual(await haut(), an);
+  await amKnochen(seite, "iliacus-r");
+  await seite.evaluate(() => window.__atlas.tasten.setzeHaut(false));
+  await leiste(seite).getByRole("button", { name: "Fertig" }).click();
+  assert.deepEqual(await haut(), { an: false, schalter: false, sichtbar: false });
+  assert.deepEqual(konsolenfehler, []);
+});

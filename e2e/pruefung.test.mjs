@@ -574,6 +574,41 @@ test("Am Knochen: Tipp auf die Fläche zählt, danach ist das ganze Modell wiede
   sauber(g);
 });
 
+test("Am Knochen: Eingeschaltete Haut ruht nur bei dieser Frage, danach und nach dem Schließen ist sie wieder da", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0.3 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.tasten.setzeHaut(true));
+  const haut = () => seite.evaluate(() => [window.__atlas.tasten.hautAn(), window.__atlas.tasten.haut().sichtbar()]);
+  const art = () => seite.evaluate(() => window.__atlas.pruefung.aktuell()?.schritt.art ?? null);
+  const bisKnochen = async () => {
+    await startePruefung(seite, { dauer: 10 });
+    for (let i = 0; i < 30 && (await art()) !== "knochen"; i++) {
+      const erzaehlt = (await art()) === "erzaehlen";
+      await seite.locator("#pruefung-weiss-nicht").click();
+      if (!erzaehlt) await seite.locator("#pruefung-weiter").click();
+    }
+    assert.equal(await art(), "knochen");
+    await seite.waitForTimeout(300);
+  };
+  await bisKnochen();
+  assert.deepEqual(await haut(), [true, false], "Frage");
+  await seite.locator("#pruefung-weiss-nicht").click();
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.deepEqual(await haut(), [true, false], "Auflösung");
+  await seite.locator("#pruefung-weiter").click();
+  await seite.waitForFunction(() => window.__atlas.pruefung.aktuell()?.schritt.art !== "knochen");
+  assert.deepEqual(await haut(), [true, true], "nächste Frage");
+  await seite.locator("#pruefung-beenden").click();
+  await seite.locator("#pruefung-fertig").click();
+  await seite.locator("#pruefung").waitFor({ state: "hidden" });
+  await bisKnochen();
+  assert.deepEqual(await haut(), [true, false], "zweites Gespräch");
+  await seite.keyboard.press("Escape");
+  await seite.waitForFunction(() => !window.__atlas.pruefung.offen());
+  assert.deepEqual(await haut(), [true, true], "geschlossen");
+  sauber(g);
+});
+
 test("Häufigste Lücke: Satz und Knopf in der Übersicht, dann fünf Minuten nur diese eine Frage; der Wiederholungsplan bleibt", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { zufall: 0.3 });
   const { seite } = g;

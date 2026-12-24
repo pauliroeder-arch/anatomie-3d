@@ -115,6 +115,39 @@ for (const [kachel, zeile, zu] of [
   });
 }
 
+for (const [breite, hoehe] of [HANDY, GROSS]) {
+  test(`Von „Am Knochen“ aus in Prüfung, Fälle, Tasten und Bewegungen (${breite} × ${hoehe}): danach ist die Muskelkarte wieder da`, { timeout: 110_000 }, async (t) => {
+    const { seite, konsolenfehler } = await mitKarte(t, "iliacus-r", breite, hoehe);
+    for (const [name, zeile, blatt] of [
+      ["Prüfung", ".pruefung-zeile", "pruefung"],
+      ["Fälle", ".faelle-zeile", "faelle"],
+      ["Tasten", ".tast-zeile", null],
+      ["Bewegungen", ".bewegung-zeile", null],
+    ]) {
+      await seite.locator("#karte .art-ansaetze").click();
+      await seite.waitForFunction(() => document.querySelector(".ansatz-leiste .stand")?.textContent === "");
+      const blick = (await stand(seite)).kamera;
+      await seite.locator("#heute-chip").click();
+      await seite.locator(`#heute ${zeile}`).first().click();
+      if (blatt) await seite.locator(`#${blatt}.da`).waitFor();
+      else await seite.waitForFunction(() => !document.getElementById("karte").hidden);
+      assert.equal(await seite.locator(".ansatz-leiste").count(), 0, name);
+      if (name === "Fälle") {
+        await seite.locator("#faelle-start").click();
+        await seite.waitForFunction(() => window.__atlas.faelle.zeigen.aktiv());
+      }
+      assert.notEqual((await stand(seite)).karte, "M. iliacus", `${name}: die Karte weicht`);
+      await seite.locator(blatt ? `#${blatt}-zu` : "#karte .schliessen").click();
+      await ruhig(seite);
+      const danach = await stand(seite);
+      assert.deepEqual([danach.auswahl, danach.karte, danach.kamera], ["iliacus-r", "M. iliacus", blick], `nach ${name}`);
+      assert.deepEqual(await seite.evaluate(() => window.__atlas.rueckweg.offene()), ["karte"], name);
+      await seite.waitForFunction(() => window.__atlas.viewer.szene.getObjectByName("ansaetze").children.length === 0);
+    }
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
+
 for (const [name, id, knopf, schliessen] of [
   ["Bewegung", "femur-r", "Bewegung", "#karte .schliessen"],
   ["Tasten üben", "patella-r", "Tasten üben", "#karte .schliessen"],
