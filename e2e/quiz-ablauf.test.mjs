@@ -101,6 +101,7 @@ test("Durchgehend „Weiß ich nicht“: jede Frage kommt genau einmal wieder, d
   assert.equal(await seite.locator("#quiz-stand .quiz-anweisung").innerText(), "Stapel geschafft");
   assert.equal(await karte(seite).locator("h2").innerText(), "Stapel geschafft");
   await karte(seite).getByText("Beim ersten Versuch richtig: 0 von 3").waitFor();
+  assert.match(await karte(seite).locator(".quiz-stand-gesamt").innerText(), /^Insgesamt: 0 von \d+ geschafft$/);
   await karte(seite).getByText("Das saß noch nicht:").waitFor();
   assert.deepEqual((await karte(seite).locator(".quiz-fehler button").allInnerTexts()).sort(), ["Femur", "Fibula", "Tibia"]);
   assert.equal(await knopf(seite, "Noch mal die 3 Fehler").count(), 1);

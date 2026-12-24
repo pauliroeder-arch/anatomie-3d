@@ -289,7 +289,7 @@ export function zeigeStapelEnde(
     }
     zeilen.push(ueberschrift, liste);
   }
-  zeilen.push(neu("p", "quiz-stand-gesamt", `${fokus ? `${fokus}: ` : ""}${geschafft} von ${gesamt} geschafft`));
+  zeilen.push(neu("p", "quiz-stand-gesamt", `${fokus || "Insgesamt"}: ${geschafft} von ${gesamt} geschafft`));
   const rolle = neu("div", "quiz-rolle");
   rolle.append(...zeilen);
 
