@@ -31,11 +31,9 @@ Ein Paket nach dem anderen, als Nächstes der **Lernweg**. Die angehaltenen Pake
 - Lücken zur Kapsel bleiben (sie stammen aus der Vorlage, keine Formen erfinden) (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm).
 
 **Angehalten, in dieser Reihenfolge weiter**
-1. **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`), alle drei gebaut:
-   - `helfer/heute2` d5b830a: npm 549 und e2e `heute` 29 grün; `ueberblick faelle ueberlagerung kopf-handy blatt-wege` am letzten Stand wiederholen. Frage: Sollen „Tasten“ und „Bewegungen“ eine Regionenwahl an der Kachel bekommen, damit ihre Kapitel entfallen?
-   - `helfer/fragen` 960d2aa: `quiz-mobil` 29 grün; übrige Quiz-Dateien und npm am letzten Stand wiederholen.
-   - `helfer/karte` b72bb0f (enthält `helfer/tipp`): acht Testdateien am letzten Stand grün; `quiz-mobil` und npm wiederholen, Code noch nicht gegengelesen, Knochenkarte im Bild ansehen. Der dort rote Test in `quiz-mobil` („Mehr“, iPhone SE quer) ist auf dem Entwicklungs-Branch schon behoben.
-   - Danach zusammenführen, voller Testlauf, Bilder zeigen, eigenes Ja.
+1. **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): `helfer/heute2`, `helfer/fragen`, `helfer/karte` zusammengeführt und geprüft (24.12.: npm 559/559, e2e 600/600 in 47 Dateien). **Wartet auf das Ja zum Live-Stellen.**
+   - Offene Gestaltungsfrage: Sollen „Tasten“ und „Bewegungen“ eine Regionenwahl an der Kachel bekommen, damit ihre Kapitel entfallen? Bis dahin stehen sie als Kachel und als Kapitel da.
+   - Einzeldatei und Webseite tragen die Gestaltung jetzt ohne Kommentare und Einrückung (30 KB kleiner, Ziel unter 2 MB wieder eingehalten).
 2. **Plexus brachialis** (`helfer/plexus` 470cd3b): Modell gebaut, Python 156 grün. Offen: 11,2-mm-Verbindungsstück am N. axillaris (Höhe 1369), S-Bogen am N. musculocutaneus (1280–1240), veraltete Kommentare, e2e `engstellen zns bewegung touren ueberblick`.
 3. **Vollständigkeit V1 Muskeln** (`helfer/muskeln2` 2c27f57; Bauplan `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`): A Nacken/Rücken, B Brustkorb/Bauch, C Beckenboden gebaut; D (Flügel- und mimische Muskeln) fehlt. Zu klären: Seite über 2 MB (Testziel), überholter Suchtest „Beckenboden“, `muskeln.glb` als Asset, Dreiecksgrenze 475 000. Danach V2 bis V7.
 4. **Flüssigere App** (`helfer/tempo2` 5ded729).
