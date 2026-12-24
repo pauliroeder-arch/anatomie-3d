@@ -12,6 +12,8 @@
 # hinweis         Hinweis unter der Karte (Einträge ohne zanatomy: „Im 3D-Modell nicht enthalten …“).
 # konstruiert     Verlauf nicht aus dem Modell, sondern konstruiert (Karte mit Hinweis).
 # skript          false = nicht im Skript (Hirnnerven, N. pudendus …); nur dort zählen auch Muskeln außerhalb des Skripts zum Gebiet.
+# fein            true = Fasern dünner als sonst zeichnen (Fila olfactoria liegen 2 mm auseinander).
+# deutsch         zweiter Name unter dem Titel („Hirnnerv IX“), steht in der Zusammenfassung.
 # suchbegriffe    zusätzliche Begriffe für die Suche (Latein ohne „N.“ und „Nervus …“ entstehen von selbst).
 
 # ================================================================ Plexus lumbalis
@@ -538,6 +540,7 @@ mehr = [
 [[nerv]]
 id = "n-accessorius-r"
 latein = "N. accessorius"
+deutsch = "Hirnnerv XI"
 plexus = "Rumpf"
 zanatomy = ["Accessory nerve (XI).r"]
 karte = [
@@ -636,6 +639,7 @@ mehr = [
 [[nerv]]
 id = "n-trigeminus-r"
 latein = "N. trigeminus"
+deutsch = "Hirnnerv V"
 plexus = "Hirnnerven"
 zanatomy = [
   "Trigeminal nerve (V).r",
@@ -645,7 +649,7 @@ karte = [
   { titel = "Teilung", text = "teilt sich am **Ganglion trigeminale** in drei Endäste: N. ophthalmicus (V1), N. maxillaris (V2) und N. mandibularis (V3)" },
   { titel = "Fasern", text = "V1 und V2 sind rein sensibel, nur V3 führt auch motorische Fasern (DC)" },
 ]
-suchbegriffe = ["Hirnnerv V", "Drillingsnerv"]
+suchbegriffe = ["Drillingsnerv"]
 
 [[nerv]]
 id = "n-ophthalmicus-r"
@@ -714,6 +718,7 @@ suchbegriffe = ["V3", "N. alveolaris inferior", "N. lingualis", "N. mentalis"]
 [[nerv]]
 id = "n-facialis-r"
 latein = "N. facialis"
+deutsch = "Hirnnerv VII"
 plexus = "Hirnnerven"
 zanatomy = [
   "Facial nerve (VII).r",
@@ -728,11 +733,12 @@ mehr = [
   { titel = "", text = "Dazu Geschmack der vorderen zwei Drittel der Zunge über die **Chorda tympani**." },
   { titel = "Schädigung", text = "Facialisparese" },
 ]
-suchbegriffe = ["Hirnnerv VII", "Gesichtsnerv", "Fazialis"]
+suchbegriffe = ["Gesichtsnerv", "Fazialis"]
 
 [[nerv]]
 id = "n-hypoglossus-r"
 latein = "N. hypoglossus"
+deutsch = "Hirnnerv XII"
 plexus = "Hirnnerven"
 zanatomy = [
   "Hypoglossal nerve (XII).r",
@@ -745,7 +751,7 @@ karte = [
 mehr = [
   { titel = "Ausfall", text = "Einseitige Lähmung: Beim Herausstrecken weicht die Zunge zur gelähmten Seite ab." },
 ]
-suchbegriffe = ["Hirnnerv XII", "Zungennerv"]
+suchbegriffe = ["Zungennerv"]
 
 [[nerv]]
 id = "n-pudendus-r"
@@ -805,3 +811,199 @@ karte = [
 mehr = [
   { titel = "", text = "rein sensibel, aus dem Fasciculus medialis" },
 ]
+
+[[nerv]]
+id = "n-olfactorius-r"
+latein = "N. olfactorius"
+deutsch = "Hirnnerv I"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Olfactory nerve (I).r",
+]
+skript = false
+fein = true
+karte = [
+  { titel = "Verlauf", text = "von der Riechschleimhaut durch die **Lamina cribrosa** des Siebbeins zum Bulbus olfactorius (DC)" },
+  { titel = "Funktion", text = "Riechnerv, rein sensorisch" },
+]
+mehr = [
+  { titel = "", text = "Kürzester Hirnnerv; streng genommen ein vorgelagerter Hirnteil." },
+  { titel = "Schädigung", text = "Geruchssinn vermindert (Hyposmie) oder aufgehoben (Anosmie), etwa durch Abriss bei einem Schädelbasisbruch." },
+]
+suchbegriffe = ["Riechnerv", "Fila olfactoria", "Bulbus olfactorius"]
+
+[[nerv]]
+id = "n-opticus-r"
+latein = "N. opticus"
+deutsch = "Hirnnerv II"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Optic nerve (II).r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "durch die Orbita und den **Canalis opticus** des Keilbeins zum **Chiasma opticum**; dort kreuzen die nasalen Fasern (DC)" },
+  { titel = "Funktion", text = "Sehnerv, mittlerer Abschnitt der Sehbahn" },
+]
+mehr = [
+  { titel = "Schädigung", text = "Vollständige Zerstörung: Das betroffene Auge ist blind. Schädigung in der Mitte der Kreuzung: heteronyme Hemianopsie." },
+]
+suchbegriffe = ["Sehnerv", "Chiasma opticum"]
+
+[[nerv]]
+id = "n-oculomotorius-r"
+latein = "N. oculomotorius"
+deutsch = "Hirnnerv III"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Oculomotor nerve (III).r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "zieht in der Lateralwand des Sinus cavernosus nach vorn und durch die **Fissura orbitalis superior** in die Orbita (DC)" },
+  { titel = "Motorisch", text = "M. levator palpebrae superioris, Mm. recti superior, medialis und inferior, M. obliquus inferior" },
+  { titel = "Parasympathisch", text = "M. ciliaris und M. sphincter pupillae" },
+]
+mehr = [
+  { titel = "Ausfall", text = "Das Auge steht nach außen und unten, das Oberlid hängt (**Ptosis**), die Pupille ist weit (**Mydriasis**)." },
+]
+suchbegriffe = ["Augenmuskelnerv", "Okulomotorius"]
+
+[[nerv]]
+id = "n-trochlearis-r"
+latein = "N. trochlearis"
+deutsch = "Hirnnerv IV"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Trochlear nerve (IV).r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Entspringt als einziger Hirnnerv auf der **Dorsalseite** des Hirnstamms, zieht um die Crura cerebri nach vorn, dann in der Lateralwand des Sinus cavernosus und durch die **Fissura orbitalis superior** in die Orbita (DC)" },
+  { titel = "Motorisch", text = "M. obliquus superior" },
+]
+mehr = [
+  { titel = "", text = "Schwächster Hirnnerv mit dem längsten intrakraniellen Verlauf." },
+  { titel = "Ausfall", text = "schräg stehende Doppelbilder, vor allem beim Blick nach nasal und unten; der Kopf wird zur Gegenseite geneigt" },
+]
+suchbegriffe = ["Augenmuskelnerv"]
+
+[[nerv]]
+id = "n-abducens-r"
+latein = "N. abducens"
+deutsch = "Hirnnerv VI"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Abducens nerve (VI).r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Tritt zwischen Brücke und Medulla oblongata aus, durchbricht am Clivus die Dura mater, verläuft im Sinus cavernosus und zieht durch die **Fissura orbitalis superior** in die Orbita (DC)" },
+  { titel = "Motorisch", text = "M. rectus lateralis" },
+]
+mehr = [
+  { titel = "Ausfall", text = "Das Auge schielt nach innen, Doppelbilder vor allem beim Blick nach lateral." },
+  { titel = "", text = "Wird wegen seines langen Verlaufs an der Schädelbasis bei Schädelbasisbrüchen häufig geschädigt." },
+]
+suchbegriffe = ["Augenmuskelnerv", "Abduzens"]
+
+[[nerv]]
+id = "n-vestibulocochlearis-r"
+latein = "N. vestibulocochlearis"
+deutsch = "Hirnnerv VIII"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Vestibulocochlear nerve (VIII).r",
+  "Vestibular nerve.r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Beide ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)" },
+  { titel = "Anteile", text = "Radix cochlearis (Hören) und Radix vestibularis (Gleichgewicht)" },
+]
+mehr = [
+  { titel = "Ausfall", text = "Taubheit und Gleichgewichtsstörungen" },
+]
+suchbegriffe = ["Hörnerv", "Gleichgewichtsnerv"]
+
+[[nerv]]
+id = "n-glossopharyngeus-r"
+latein = "N. glossopharyngeus"
+deutsch = "Hirnnerv IX"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Glossopharyngeal nerve (IX).r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Zieht durch das **Foramen jugulare**, dann an der Rückseite des M. stylopharyngeus abwärts und zwischen M. stylopharyngeus und M. styloglossus zum hinteren Teil der Zunge (DC)" },
+  { titel = "Motorisch", text = "M. stylopharyngeus und, über den Plexus pharyngeus mit dem N. vagus, die Schlundmuskulatur" },
+  { titel = "Sensibel", text = "Rachen, Gaumenmandel, Mittelohr; Gefühl und Geschmack im hinteren Drittel der Zunge" },
+]
+mehr = [
+  { titel = "", text = "Der R. sinus carotici versorgt Sinus caroticus und Glomus caroticum." },
+  { titel = "Parasympathisch", text = "Ohrspeicheldrüse" },
+  { titel = "Ausfall", text = "Der Würgereflex fehlt, der Geschmack im hinteren Zungendrittel ist aufgehoben und das Gaumensegel weicht zur gesunden Seite ab." },
+]
+suchbegriffe = ["Zungen-Rachen-Nerv"]
+
+[[nerv]]
+id = "n-vagus-r"
+latein = "N. vagus"
+deutsch = "Hirnnerv X"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Vagus nerve (X).r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Zieht durch das **Foramen jugulare** und in der **Vagina carotica** am Hals abwärts in die Brusthöhle (DC)" },
+  { titel = "Parasympathisch", text = "Herz, Lunge, Speiseröhre, Magen, Leber, Pankreas, Nieren und Darm bis zum Cannon-Böhm-Punkt" },
+  { titel = "Motorisch", text = "Rachenmuskulatur und alle Kehlkopfmuskeln" },
+]
+mehr = [
+  { titel = "", text = "Rechte und linke Fasern bilden an der Speiseröhre den Plexus oesophageus; daraus gehen Truncus vagalis anterior und posterior hervor und ziehen durch den **Hiatus oesophageus** in den Bauch." },
+  { titel = "", text = "Der **N. laryngeus recurrens** schlingt sich links um den Aortenbogen, rechts um die A. subclavia, und läuft zwischen Luft- und Speiseröhre zum Kehlkopf zurück." },
+  { titel = "Schädigung", text = "Gaumensegellähmung; bei Lähmung des N. laryngeus recurrens Heiserkeit, beidseits Atemnot" },
+]
+hinweis = "In der Modellquelle gehören die Äste am Magen alle zum rechten N. vagus. Der N. laryngeus recurrens ist dort nicht enthalten."
+suchbegriffe = ["Vagus", "N. laryngeus recurrens", "Parasympathikus"]
+
+[[nerv]]
+id = "n-cutaneus-antebrachii-lateralis-r"
+latein = "N. cutaneus antebrachii lateralis"
+plexus = "Plexus brachialis"
+eltern = "n-musculocutaneus-r"
+zanatomy = [
+  "Lateral antebrachial cutaneous nerve.r",
+]
+skript = false
+karte = [
+  { titel = "Segmente", text = "C5–C7" },
+  { titel = "Verlauf", text = "Durchstößt knapp oberhalb des Ellenbogens **lateral der Bizepssehne** die Faszie, kreuzt die V. cephalica und teilt sich in einen vorderen und einen hinteren Ast (DC)" },
+  { titel = "Haut", text = "radiale Seite des Unterarms, vorn bis zum Daumenballen, hinten etwa bis zum Handgelenk" },
+]
+mehr = [
+  { titel = "", text = "rein sensibel, Endast des N. musculocutaneus" },
+]
+
+[[nerv]]
+id = "truncus-sympathicus-r"
+latein = "Truncus sympathicus"
+plexus = "Rumpf"
+zanatomy = [
+  "Sympathetic trunk.r",
+  "Sympathetic nerves.r",
+]
+skript = false
+karte = [
+  { titel = "Lage", text = "am Hals hinter der Vagina carotica, in der Brust etwa auf den **Rippenköpfen**, an der Lende medial des Ursprungs des M. psoas major, im Becken medial der Foramina sacralia" },
+  { titel = "Aufbau", text = "eine Kette von 22–23 Ganglien neben der Wirbelsäule von der Schädelbasis bis zum Steißbein (DC)" },
+  { titel = "Fasern", text = "Die Fasern kommen aus den Seitenhörnern von C7–L2." },
+]
+mehr = [
+  { titel = "", text = "Über die Rr. communicantes ist er mit den Spinalnerven verbunden." },
+  { titel = "", text = "Das unterste Halsganglion ist mit dem ersten Brustganglion zum **Ganglion stellatum** verschmolzen." },
+]
+hinweis = "Das Modell zeigt den Strang vom Hals bis zum Übergang zur Lendenwirbelsäule, ohne die Ganglien; der untere Teil ist in der Modellquelle nicht enthalten."
+suchbegriffe = ["Grenzstrang", "Sympathikus", "Ganglion stellatum"]

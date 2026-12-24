@@ -53921,6 +53921,12 @@
       "brachialis-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-cutaneus-antebrachii-lateralis-r"
+     ]
     }
    ],
    "hinweis": "",
@@ -53972,6 +53978,12 @@
       "brachialis-l"
      ],
      "offen": true
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-cutaneus-antebrachii-lateralis-l"
+     ]
     }
    ],
    "hinweis": "",
@@ -54561,7 +54573,7 @@
    "typ": "nerv",
    "ebene": "nerven",
    "latein": "N. accessorius",
-   "deutsch": "",
+   "deutsch": "Hirnnerv XI",
    "region": "Rumpf",
    "seite": "rechts",
    "kern": [
@@ -54610,7 +54622,7 @@
    "typ": "nerv",
    "ebene": "nerven",
    "latein": "N. accessorius",
-   "deutsch": "",
+   "deutsch": "Hirnnerv XI",
    "region": "Rumpf",
    "seite": "links",
    "kern": [
@@ -55139,7 +55151,7 @@
    "typ": "nerv",
    "ebene": "nerven",
    "latein": "N. trigeminus",
-   "deutsch": "",
+   "deutsch": "Hirnnerv V",
    "region": "Hirnnerven",
    "seite": "rechts",
    "kern": [
@@ -55175,7 +55187,6 @@
    "suchbegriffe": [
     "trigeminus",
     "Nervus trigeminus",
-    "Hirnnerv V",
     "Drillingsnerv"
    ],
    "im_skript": false,
@@ -55195,7 +55206,7 @@
    "typ": "nerv",
    "ebene": "nerven",
    "latein": "N. trigeminus",
-   "deutsch": "",
+   "deutsch": "Hirnnerv V",
    "region": "Hirnnerven",
    "seite": "links",
    "kern": [
@@ -55231,7 +55242,6 @@
    "suchbegriffe": [
     "trigeminus",
     "Nervus trigeminus",
-    "Hirnnerv V",
     "Drillingsnerv"
    ],
    "im_skript": false,
@@ -55487,7 +55497,7 @@
    "typ": "nerv",
    "ebene": "nerven",
    "latein": "N. facialis",
-   "deutsch": "",
+   "deutsch": "Hirnnerv VII",
    "region": "Hirnnerven",
    "seite": "rechts",
    "kern": [
@@ -55535,7 +55545,6 @@
    "suchbegriffe": [
     "facialis",
     "Nervus facialis",
-    "Hirnnerv VII",
     "Gesichtsnerv",
     "Fazialis"
    ],
@@ -55571,7 +55580,7 @@
    "typ": "nerv",
    "ebene": "nerven",
    "latein": "N. facialis",
-   "deutsch": "",
+   "deutsch": "Hirnnerv VII",
    "region": "Hirnnerven",
    "seite": "links",
    "kern": [
@@ -55619,7 +55628,6 @@
    "suchbegriffe": [
     "facialis",
     "Nervus facialis",
-    "Hirnnerv VII",
     "Gesichtsnerv",
     "Fazialis"
    ],
@@ -55655,7 +55663,7 @@
    "typ": "nerv",
    "ebene": "nerven",
    "latein": "N. hypoglossus",
-   "deutsch": "",
+   "deutsch": "Hirnnerv XII",
    "region": "Hirnnerven",
    "seite": "rechts",
    "kern": [
@@ -55673,7 +55681,6 @@
    "suchbegriffe": [
     "hypoglossus",
     "Nervus hypoglossus",
-    "Hirnnerv XII",
     "Zungennerv"
    ],
    "im_skript": false,
@@ -55686,7 +55693,7 @@
    "typ": "nerv",
    "ebene": "nerven",
    "latein": "N. hypoglossus",
-   "deutsch": "",
+   "deutsch": "Hirnnerv XII",
    "region": "Hirnnerven",
    "seite": "links",
    "kern": [
@@ -55704,7 +55711,6 @@
    "suchbegriffe": [
     "hypoglossus",
     "Nervus hypoglossus",
-    "Hirnnerv XII",
     "Zungennerv"
    ],
    "im_skript": false,
@@ -55922,6 +55928,646 @@
    "suchbegriffe": [
     "cutaneus antebrachii medialis",
     "Nervus cutaneus antebrachii medialis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-olfactorius-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. olfactorius",
+   "deutsch": "Hirnnerv I",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Riechschleimhaut durch die **Lamina cribrosa** des Siebbeins zum Bulbus olfactorius (DC)",
+    "**Funktion:** Riechnerv, rein sensorisch"
+   ],
+   "mehr": [
+    "Kürzester Hirnnerv; streng genommen ein vorgelagerter Hirnteil.",
+    "**Schädigung:** Geruchssinn vermindert (Hyposmie) oder aufgehoben (Anosmie), etwa durch Abriss bei einem Schädelbasisbruch."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "olfactorius",
+    "Nervus olfactorius",
+    "Riechnerv",
+    "Fila olfactoria",
+    "Bulbus olfactorius"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-olfactorius-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. olfactorius",
+   "deutsch": "Hirnnerv I",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Riechschleimhaut durch die **Lamina cribrosa** des Siebbeins zum Bulbus olfactorius (DC)",
+    "**Funktion:** Riechnerv, rein sensorisch"
+   ],
+   "mehr": [
+    "Kürzester Hirnnerv; streng genommen ein vorgelagerter Hirnteil.",
+    "**Schädigung:** Geruchssinn vermindert (Hyposmie) oder aufgehoben (Anosmie), etwa durch Abriss bei einem Schädelbasisbruch."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "olfactorius",
+    "Nervus olfactorius",
+    "Riechnerv",
+    "Fila olfactoria",
+    "Bulbus olfactorius"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-opticus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. opticus",
+   "deutsch": "Hirnnerv II",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch die Orbita und den **Canalis opticus** des Keilbeins zum **Chiasma opticum**; dort kreuzen die nasalen Fasern (DC)",
+    "**Funktion:** Sehnerv, mittlerer Abschnitt der Sehbahn"
+   ],
+   "mehr": [
+    "**Schädigung:** Vollständige Zerstörung: Das betroffene Auge ist blind. Schädigung in der Mitte der Kreuzung: heteronyme Hemianopsie."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "opticus",
+    "Nervus opticus",
+    "Sehnerv",
+    "Chiasma opticum"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-opticus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. opticus",
+   "deutsch": "Hirnnerv II",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch die Orbita und den **Canalis opticus** des Keilbeins zum **Chiasma opticum**; dort kreuzen die nasalen Fasern (DC)",
+    "**Funktion:** Sehnerv, mittlerer Abschnitt der Sehbahn"
+   ],
+   "mehr": [
+    "**Schädigung:** Vollständige Zerstörung: Das betroffene Auge ist blind. Schädigung in der Mitte der Kreuzung: heteronyme Hemianopsie."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "opticus",
+    "Nervus opticus",
+    "Sehnerv",
+    "Chiasma opticum"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-oculomotorius-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. oculomotorius",
+   "deutsch": "Hirnnerv III",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** zieht in der Lateralwand des Sinus cavernosus nach vorn und durch die **Fissura orbitalis superior** in die Orbita (DC)",
+    "**Motorisch:** M. levator palpebrae superioris, Mm. recti superior, medialis und inferior, M. obliquus inferior",
+    "**Parasympathisch:** M. ciliaris und M. sphincter pupillae"
+   ],
+   "mehr": [
+    "**Ausfall:** Das Auge steht nach außen und unten, das Oberlid hängt (**Ptosis**), die Pupille ist weit (**Mydriasis**)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "oculomotorius",
+    "Nervus oculomotorius",
+    "Augenmuskelnerv",
+    "Okulomotorius"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-oculomotorius-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. oculomotorius",
+   "deutsch": "Hirnnerv III",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** zieht in der Lateralwand des Sinus cavernosus nach vorn und durch die **Fissura orbitalis superior** in die Orbita (DC)",
+    "**Motorisch:** M. levator palpebrae superioris, Mm. recti superior, medialis und inferior, M. obliquus inferior",
+    "**Parasympathisch:** M. ciliaris und M. sphincter pupillae"
+   ],
+   "mehr": [
+    "**Ausfall:** Das Auge steht nach außen und unten, das Oberlid hängt (**Ptosis**), die Pupille ist weit (**Mydriasis**)."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "oculomotorius",
+    "Nervus oculomotorius",
+    "Augenmuskelnerv",
+    "Okulomotorius"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-trochlearis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. trochlearis",
+   "deutsch": "Hirnnerv IV",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Entspringt als einziger Hirnnerv auf der **Dorsalseite** des Hirnstamms, zieht um die Crura cerebri nach vorn, dann in der Lateralwand des Sinus cavernosus und durch die **Fissura orbitalis superior** in die Orbita (DC)",
+    "**Motorisch:** M. obliquus superior"
+   ],
+   "mehr": [
+    "Schwächster Hirnnerv mit dem längsten intrakraniellen Verlauf.",
+    "**Ausfall:** schräg stehende Doppelbilder, vor allem beim Blick nach nasal und unten; der Kopf wird zur Gegenseite geneigt"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "trochlearis",
+    "Nervus trochlearis",
+    "Augenmuskelnerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-trochlearis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. trochlearis",
+   "deutsch": "Hirnnerv IV",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Entspringt als einziger Hirnnerv auf der **Dorsalseite** des Hirnstamms, zieht um die Crura cerebri nach vorn, dann in der Lateralwand des Sinus cavernosus und durch die **Fissura orbitalis superior** in die Orbita (DC)",
+    "**Motorisch:** M. obliquus superior"
+   ],
+   "mehr": [
+    "Schwächster Hirnnerv mit dem längsten intrakraniellen Verlauf.",
+    "**Ausfall:** schräg stehende Doppelbilder, vor allem beim Blick nach nasal und unten; der Kopf wird zur Gegenseite geneigt"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "trochlearis",
+    "Nervus trochlearis",
+    "Augenmuskelnerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-abducens-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. abducens",
+   "deutsch": "Hirnnerv VI",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Tritt zwischen Brücke und Medulla oblongata aus, durchbricht am Clivus die Dura mater, verläuft im Sinus cavernosus und zieht durch die **Fissura orbitalis superior** in die Orbita (DC)",
+    "**Motorisch:** M. rectus lateralis"
+   ],
+   "mehr": [
+    "**Ausfall:** Das Auge schielt nach innen, Doppelbilder vor allem beim Blick nach lateral.",
+    "Wird wegen seines langen Verlaufs an der Schädelbasis bei Schädelbasisbrüchen häufig geschädigt."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "abducens",
+    "Nervus abducens",
+    "Augenmuskelnerv",
+    "Abduzens"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-abducens-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. abducens",
+   "deutsch": "Hirnnerv VI",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Tritt zwischen Brücke und Medulla oblongata aus, durchbricht am Clivus die Dura mater, verläuft im Sinus cavernosus und zieht durch die **Fissura orbitalis superior** in die Orbita (DC)",
+    "**Motorisch:** M. rectus lateralis"
+   ],
+   "mehr": [
+    "**Ausfall:** Das Auge schielt nach innen, Doppelbilder vor allem beim Blick nach lateral.",
+    "Wird wegen seines langen Verlaufs an der Schädelbasis bei Schädelbasisbrüchen häufig geschädigt."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "abducens",
+    "Nervus abducens",
+    "Augenmuskelnerv",
+    "Abduzens"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-vestibulocochlearis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. vestibulocochlearis",
+   "deutsch": "Hirnnerv VIII",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Beide ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)",
+    "**Anteile:** Radix cochlearis (Hören) und Radix vestibularis (Gleichgewicht)"
+   ],
+   "mehr": [
+    "**Ausfall:** Taubheit und Gleichgewichtsstörungen"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "vestibulocochlearis",
+    "Nervus vestibulocochlearis",
+    "Hörnerv",
+    "Gleichgewichtsnerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-vestibulocochlearis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. vestibulocochlearis",
+   "deutsch": "Hirnnerv VIII",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Beide ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)",
+    "**Anteile:** Radix cochlearis (Hören) und Radix vestibularis (Gleichgewicht)"
+   ],
+   "mehr": [
+    "**Ausfall:** Taubheit und Gleichgewichtsstörungen"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "vestibulocochlearis",
+    "Nervus vestibulocochlearis",
+    "Hörnerv",
+    "Gleichgewichtsnerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-glossopharyngeus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. glossopharyngeus",
+   "deutsch": "Hirnnerv IX",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Zieht durch das **Foramen jugulare**, dann an der Rückseite des M. stylopharyngeus abwärts und zwischen M. stylopharyngeus und M. styloglossus zum hinteren Teil der Zunge (DC)",
+    "**Motorisch:** M. stylopharyngeus und, über den Plexus pharyngeus mit dem N. vagus, die Schlundmuskulatur",
+    "**Sensibel:** Rachen, Gaumenmandel, Mittelohr; Gefühl und Geschmack im hinteren Drittel der Zunge"
+   ],
+   "mehr": [
+    "Der R. sinus carotici versorgt Sinus caroticus und Glomus caroticum.",
+    "**Parasympathisch:** Ohrspeicheldrüse",
+    "**Ausfall:** Der Würgereflex fehlt, der Geschmack im hinteren Zungendrittel ist aufgehoben und das Gaumensegel weicht zur gesunden Seite ab."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "glossopharyngeus",
+    "Nervus glossopharyngeus",
+    "Zungen-Rachen-Nerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-glossopharyngeus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. glossopharyngeus",
+   "deutsch": "Hirnnerv IX",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Zieht durch das **Foramen jugulare**, dann an der Rückseite des M. stylopharyngeus abwärts und zwischen M. stylopharyngeus und M. styloglossus zum hinteren Teil der Zunge (DC)",
+    "**Motorisch:** M. stylopharyngeus und, über den Plexus pharyngeus mit dem N. vagus, die Schlundmuskulatur",
+    "**Sensibel:** Rachen, Gaumenmandel, Mittelohr; Gefühl und Geschmack im hinteren Drittel der Zunge"
+   ],
+   "mehr": [
+    "Der R. sinus carotici versorgt Sinus caroticus und Glomus caroticum.",
+    "**Parasympathisch:** Ohrspeicheldrüse",
+    "**Ausfall:** Der Würgereflex fehlt, der Geschmack im hinteren Zungendrittel ist aufgehoben und das Gaumensegel weicht zur gesunden Seite ab."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "glossopharyngeus",
+    "Nervus glossopharyngeus",
+    "Zungen-Rachen-Nerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-vagus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. vagus",
+   "deutsch": "Hirnnerv X",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Zieht durch das **Foramen jugulare** und in der **Vagina carotica** am Hals abwärts in die Brusthöhle (DC)",
+    "**Parasympathisch:** Herz, Lunge, Speiseröhre, Magen, Leber, Pankreas, Nieren und Darm bis zum Cannon-Böhm-Punkt",
+    "**Motorisch:** Rachenmuskulatur und alle Kehlkopfmuskeln"
+   ],
+   "mehr": [
+    "Rechte und linke Fasern bilden an der Speiseröhre den Plexus oesophageus; daraus gehen Truncus vagalis anterior und posterior hervor und ziehen durch den **Hiatus oesophageus** in den Bauch.",
+    "Der **N. laryngeus recurrens** schlingt sich links um den Aortenbogen, rechts um die A. subclavia, und läuft zwischen Luft- und Speiseröhre zum Kehlkopf zurück.",
+    "**Schädigung:** Gaumensegellähmung; bei Lähmung des N. laryngeus recurrens Heiserkeit, beidseits Atemnot"
+   ],
+   "listen": [],
+   "hinweis": "In der Modellquelle gehören die Äste am Magen alle zum rechten N. vagus. Der N. laryngeus recurrens ist dort nicht enthalten.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "vagus",
+    "Nervus vagus",
+    "Vagus",
+    "N. laryngeus recurrens",
+    "Parasympathikus"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-vagus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. vagus",
+   "deutsch": "Hirnnerv X",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Zieht durch das **Foramen jugulare** und in der **Vagina carotica** am Hals abwärts in die Brusthöhle (DC)",
+    "**Parasympathisch:** Herz, Lunge, Speiseröhre, Magen, Leber, Pankreas, Nieren und Darm bis zum Cannon-Böhm-Punkt",
+    "**Motorisch:** Rachenmuskulatur und alle Kehlkopfmuskeln"
+   ],
+   "mehr": [
+    "Rechte und linke Fasern bilden an der Speiseröhre den Plexus oesophageus; daraus gehen Truncus vagalis anterior und posterior hervor und ziehen durch den **Hiatus oesophageus** in den Bauch.",
+    "Der **N. laryngeus recurrens** schlingt sich links um den Aortenbogen, rechts um die A. subclavia, und läuft zwischen Luft- und Speiseröhre zum Kehlkopf zurück.",
+    "**Schädigung:** Gaumensegellähmung; bei Lähmung des N. laryngeus recurrens Heiserkeit, beidseits Atemnot"
+   ],
+   "listen": [],
+   "hinweis": "In der Modellquelle gehören die Äste am Magen alle zum rechten N. vagus. Der N. laryngeus recurrens ist dort nicht enthalten.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "vagus",
+    "Nervus vagus",
+    "Vagus",
+    "N. laryngeus recurrens",
+    "Parasympathikus"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-antebrachii-lateralis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus antebrachii lateralis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C5–C7",
+    "**Verlauf:** Durchstößt knapp oberhalb des Ellenbogens **lateral der Bizepssehne** die Faszie, kreuzt die V. cephalica und teilt sich in einen vorderen und einen hinteren Ast (DC)",
+    "**Haut:** radiale Seite des Unterarms, vorn bis zum Daumenballen, hinten etwa bis zum Handgelenk"
+   ],
+   "mehr": [
+    "rein sensibel, Endast des N. musculocutaneus"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus antebrachii lateralis",
+    "Nervus cutaneus antebrachii lateralis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-antebrachii-lateralis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus antebrachii lateralis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C5–C7",
+    "**Verlauf:** Durchstößt knapp oberhalb des Ellenbogens **lateral der Bizepssehne** die Faszie, kreuzt die V. cephalica und teilt sich in einen vorderen und einen hinteren Ast (DC)",
+    "**Haut:** radiale Seite des Unterarms, vorn bis zum Daumenballen, hinten etwa bis zum Handgelenk"
+   ],
+   "mehr": [
+    "rein sensibel, Endast des N. musculocutaneus"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus antebrachii lateralis",
+    "Nervus cutaneus antebrachii lateralis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "truncus-sympathicus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Truncus sympathicus",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** am Hals hinter der Vagina carotica, in der Brust etwa auf den **Rippenköpfen**, an der Lende medial des Ursprungs des M. psoas major, im Becken medial der Foramina sacralia",
+    "**Aufbau:** eine Kette von 22–23 Ganglien neben der Wirbelsäule von der Schädelbasis bis zum Steißbein (DC)",
+    "**Fasern:** Die Fasern kommen aus den Seitenhörnern von C7–L2."
+   ],
+   "mehr": [
+    "Über die Rr. communicantes ist er mit den Spinalnerven verbunden.",
+    "Das unterste Halsganglion ist mit dem ersten Brustganglion zum **Ganglion stellatum** verschmolzen."
+   ],
+   "listen": [],
+   "hinweis": "Das Modell zeigt den Strang vom Hals bis zum Übergang zur Lendenwirbelsäule, ohne die Ganglien; der untere Teil ist in der Modellquelle nicht enthalten.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Grenzstrang",
+    "Sympathikus",
+    "Ganglion stellatum"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "truncus-sympathicus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "Truncus sympathicus",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Lage:** am Hals hinter der Vagina carotica, in der Brust etwa auf den **Rippenköpfen**, an der Lende medial des Ursprungs des M. psoas major, im Becken medial der Foramina sacralia",
+    "**Aufbau:** eine Kette von 22–23 Ganglien neben der Wirbelsäule von der Schädelbasis bis zum Steißbein (DC)",
+    "**Fasern:** Die Fasern kommen aus den Seitenhörnern von C7–L2."
+   ],
+   "mehr": [
+    "Über die Rr. communicantes ist er mit den Spinalnerven verbunden.",
+    "Das unterste Halsganglion ist mit dem ersten Brustganglion zum **Ganglion stellatum** verschmolzen."
+   ],
+   "listen": [],
+   "hinweis": "Das Modell zeigt den Strang vom Hals bis zum Übergang zur Lendenwirbelsäule, ohne die Ganglien; der untere Teil ist in der Modellquelle nicht enthalten.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Grenzstrang",
+    "Sympathikus",
+    "Ganglion stellatum"
    ],
    "im_skript": false,
    "gebiet": [],

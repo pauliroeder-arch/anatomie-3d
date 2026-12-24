@@ -215,7 +215,7 @@ test("Nerv antippen: Frage nach Name und Muskeln, kein Leck, der Stand zählt Ne
   const ohne = await gesamt();
   await ebene("nerven", true);
   await seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-femoralis-r"));
-  assert.equal(await gesamt(), ohne + 46, "Nerven zählen jetzt im Stand mit");
+  assert.equal(await gesamt(), ohne + 56, "Nerven zählen jetzt im Stand mit");
   await ebene("muskeln", true);
   await tippe(seite, "n-femoralis-r");
   await seite.locator("#karte input").first().waitFor({ state: "visible" });

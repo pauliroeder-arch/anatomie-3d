@@ -49,10 +49,10 @@ def _liste(karte, titel):
 
 
 def test_zwillinge(nerven):
-    assert len(nerven) == 92
+    assert len(nerven) == 112
     rechts = [n for n in nerven if not n.zwilling_von]
     links = [n for n in nerven if n.zwilling_von]
-    assert len(rechts) == len(links) == 46
+    assert len(rechts) == len(links) == 56
     for n in links:
         assert n.id.endswith("-l") and n.seite == "links"
         assert n.zwilling_von.endswith("-r")
@@ -292,7 +292,7 @@ def test_arm_und_rumpf_nerven(nerven):
             assert n.plexus == plexus and bool(n.zanatomy) == roehre, n.id
             assert n.hinweis == ("" if roehre else OHNE_ROEHRE_HINWEIS), n.id
             assert n.karte, n.id
-    assert sum(1 for n in nerven if not n.zwilling_von and n.zanatomy) == 15 + 17 + 9  # 9 außerhalb des Skripts (V3)
+    assert sum(1 for n in nerven if not n.zwilling_von and n.zanatomy) == 15 + 17 + 9 + 10  # 19 außerhalb des Skripts (V3)
     assert nach_id["n-axillaris-l"].eltern == "plexus-brachialis-l"
     assert nach_id["n-phrenicus-l"].eltern == ""
     assert "Axillary nerve.l" in nach_id["n-axillaris-l"].zanatomy
@@ -371,7 +371,7 @@ def test_nerven_ausserhalb_des_skripts(gebiete, nerven):
     from pipeline.nerven import innervation
 
     neu = {n.id for n in nerven if not n.skript}
-    assert len(neu) == 18
+    assert len(neu) == 38
     anzahl = {"n-facialis": 21, "n-mandibularis": 6, "n-pudendus": 3, "n-hypoglossus": 0, "n-trigeminus": 0}
     for nerv, zahl in anzahl.items():
         for seite in ("r", "l"):

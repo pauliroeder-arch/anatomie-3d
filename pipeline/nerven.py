@@ -69,7 +69,9 @@ class Nerv:
     mehr: list[dict[str, str]] = field(default_factory=list)
     konstruiert: bool = False
     hinweis: str = ""
+    deutsch: str = ""  # „Hirnnerv IX“
     skript: bool = True  # false: nicht im Skript
+    fein: bool = False  # true: dünnere Mindestdicke in build_nerven.py
     suchbegriffe: list[str] = field(default_factory=list)
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
@@ -134,6 +136,8 @@ def pruefe_nerven(nerven: list[Nerv], zf: Zusammenfassung) -> list[str]:
             fehler.append(f"{n.id}: unbekannter Elternnerv „{n.eltern}“")
         if n.latein and not zf.enthaelt_wort(n.latein):
             fehler.append(f"{n.id}: lateinischer Name „{n.latein}“ steht nicht in der Zusammenfassung")
+        if n.deutsch and not zf.enthaelt(f"{n.latein} ({n.deutsch})"):
+            fehler.append(f"{n.id}: „{n.latein} ({n.deutsch})“ steht nicht in der Zusammenfassung")
         if not n.karte and not n.konstruiert:
             fehler.append(f"{n.id}: keine Kartenzeilen")
         for zeile in [*n.karte, *n.mehr]:
@@ -270,7 +274,7 @@ def nerv_strukturen(nerven: list[Nerv], zf: Zusammenfassung, muskeln: list[Muske
             listen.append({"titel": "Äste", "ids": [k.id for k in kinder[n.id]]})
         strukturen.append({
             "id": n.id, "typ": "nerv", "ebene": "nerven",
-            "latein": n.latein, "deutsch": "", "region": n.plexus,
+            "latein": n.latein, "deutsch": n.deutsch, "region": n.plexus,
             "seite": n.seite,
             "kern": [_zeile(z) for z in n.karte], "mehr": [_zeile(z) for z in n.mehr],
             "listen": listen,

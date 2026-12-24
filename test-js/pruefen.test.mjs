@@ -149,3 +149,12 @@ test("Gebiet des N. facialis: „mimische Muskeln“ zählt für die ganze Grupp
   assert.equal(pruefeGebiet("Kaumuskeln", erwartet("n-mandibularis-r"), namen).richtig, true);
   assert.equal(pruefeGebiet("Kaumuskeln", erwartet("n-facialis-r"), namen).richtig, false);
 });
+
+test("Alle zwölf Hirnnerven: Nummer auf der Karte, und die Nachbarnummer zählt nicht als Tippfehler", () => {
+  const nummern = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+  const hirnnerven = strukturen.filter((s) => s.typ === "nerv" && s.seite === "rechts" && s.deutsch.startsWith("Hirnnerv "));
+  assert.deepEqual(hirnnerven.map((s) => s.deutsch.slice(9)).sort(), [...nummern].sort());
+  for (const s of hirnnerven) {
+    for (const n of nummern) assert.equal(pruefeName(`Hirnnerv ${n}`, schluessel(s), namen), s.deutsch === `Hirnnerv ${n}`, `${s.latein}: ${n}`);
+  }
+});

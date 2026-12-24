@@ -9,7 +9,7 @@ bekommen hier keinen Knoten. Der Bericht listet Abschnitte, deren Mittellinie me
 liegt (`build/knochen.glb`); sie werden auf den Prüfbildern entschieden.
 Dazu kommen die Knoten des Nervensystems aus `content/organe.toml` (`ebene = "nerven"`, `pipeline/zns.py`).
 Danach `npm run modell-nerven`: gltfpack quantisiert und packt (meshopt) nach app/models/nerven.glb.
-Belegte Korrekturen am Verlauf (Nn. femoralis, saphenus, ulnaris, medianus, tibialis, ischiadicus) stehen in `nervenlage.py`,
+Belegte Korrekturen am Verlauf (Nn. femoralis, saphenus, ulnaris, medianus, tibialis, ischiadicus, vagus) stehen in `nervenlage.py`,
 Fasciculi, Medianusgabel und Ursprung der Armnerven in `plexuslage.py`.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
@@ -46,6 +46,8 @@ RINGE = 8  # Punkte je Querschnitt
 AUFLOESUNG = 6  # Schritte je Bezier-Abschnitt
 IM_KNOCHEN = 0.001  # 1 mm
 MINDESTRADIUS = 0.001  # 1 mm: dünnere Hautäste wären auf dem Handy kaum zu sehen (Prüfbilder 4a)
+MINDESTRADIUS_FEIN = 0.0004  # `fein` in nerven.toml: die Fila olfactoria liegen nur 2 mm auseinander
+ABWEICHUNG = 0.00005  # 0,05 mm: Stützpunkte, die Mittellinie und Dicke weniger ändern, tragen nichts zum Bild bei
 
 
 def _rahmen(punkte: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -97,6 +99,27 @@ def roehre(punkte: np.ndarray, radien: np.ndarray, ringe: int = RINGE) -> tuple[
     if np.einsum("ij,ij->i", e[:, 0], np.cross(e[:, 1], e[:, 2])).sum() < 0:
         d = d[:, ::-1]
     return alle, d
+
+
+def ausduennen(punkte: np.ndarray, radien: np.ndarray, abweichung: float = ABWEICHUNG) -> np.ndarray:
+    """Maske der Stützpunkte, die bleiben (Douglas-Peucker über Mittellinie und Radius); Anfang und Ende immer."""
+    q = np.column_stack([punkte, radien])
+    bleibt = np.zeros(len(q), dtype=bool)
+    bleibt[[0, -1]] = True
+    offen = [(0, len(q) - 1)]
+    while offen:
+        a, b = offen.pop()
+        if b - a < 2:
+            continue
+        strecke, innen_ = q[b] - q[a], q[a + 1:b] - q[a]
+        laenge = float(strecke[:3] @ strecke[:3])
+        anteil = np.clip(innen_[:, :3] @ strecke[:3] / laenge, 0, 1) if laenge > 0 else np.zeros(len(innen_))
+        fehler = np.linalg.norm(innen_ - anteil[:, None] * strecke, axis=1)
+        k = int(np.argmax(fehler))
+        if fehler[k] > abweichung:
+            bleibt[a + 1 + k] = True
+            offen += [(a, a + 1 + k), (a + 1 + k, b)]
+    return bleibt
 
 
 def nervengeometrie(bf: BlendFile, name: str, aufloesung: int = AUFLOESUNG) -> list[tuple[np.ndarray, np.ndarray]]:
@@ -165,7 +188,9 @@ def baue_nerven(bf: BlendFile, nerven: list, knochen: dict[str, trimesh.Trimesh]
             for linie, radien in nervenlinien(bf, name):
                 if len(np.unique(linie.round(7), axis=0)) < 2:  # Teil aus einem einzigen Punkt: keine Röhre
                     continue
-                p, d = roehre(linie, np.maximum(radien, MINDESTRADIUS))
+                radien = np.maximum(radien, MINDESTRADIUS_FEIN if nerv.fein else MINDESTRADIUS)
+                bleibt = ausduennen(linie, radien)
+                p, d = roehre(linie[bleibt], radien[bleibt])
                 punkte.append(p)
                 dreiecke.append(d + versatz)
                 versatz += len(p)

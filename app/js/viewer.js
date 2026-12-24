@@ -28,6 +28,7 @@ const MUSKEL = 0x9e3b35;
 const SEHNE = 0xd9d5ca; // silbrig-weiß
 const SEHNE_RAUHEIT = 0.4; // Sehnen glänzen etwas mehr als der Muskelbauch
 const ROENTGEN = 0.2; // Deckkraft der Strukturen, die die gewählte verdecken (Röntgenblick)
+const KOPF_RADIUS = 0.07; // m: kurze Hirnnerven mit so viel Schädel drumherum, sonst ist nicht zu erkennen, wo man ist
 const GELENK_RADIUS = 0.06; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
 const GEIST_GROB = 0.16; // Deckkraft, unter der blasse Netze in Bewegung nur einfach beleuchtet werden
@@ -1923,7 +1924,7 @@ class Viewer {
       if (box.isEmpty()) nehme([...(struktur.gebiet ?? []), ...(struktur.gebiet_schwach ?? [])]);
       if (box.isEmpty()) return null;
       const kugel = box.getBoundingSphere(new THREE.Sphere());
-      return { mitte: kugel.center, radius: kugel.radius };
+      return { mitte: kugel.center, radius: struktur.region === "Hirnnerven" ? Math.max(kugel.radius, KOPF_RADIUS) : kugel.radius };
     }
     if (EIGENES_NETZ.has(struktur.typ)) {
       const netz = this.objekte.get(struktur.id);

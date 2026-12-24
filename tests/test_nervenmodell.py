@@ -3,7 +3,7 @@ from pathlib import Path
 import trimesh
 import pytest
 
-from pipeline.build_nerven import nervengeometrie, roehre
+from pipeline.build_nerven import ausduennen, nervengeometrie, nervenlinien, roehre
 from pipeline.geometrie import signiertes_volumen
 
 
@@ -22,6 +22,42 @@ def test_roehre_radius():
     p, _ = roehre(linie, np.array([0.004, 0.004]))
     abstand = np.linalg.norm(p[:-2, :2], axis=1)
     assert np.allclose(abstand, 0.004)
+
+
+def test_ausduennen_behaelt_verlauf_und_dicke():
+    """Weggelassene Punkte liegen höchstens 0,05 mm neben der neuen Linie, auch in der Dicke."""
+    s = np.linspace(0, 3, 400)
+    linie = np.c_[0.03 * np.cos(s), 0.02 * s, 0.03 * np.sin(s)]
+    radien = 0.001 + 0.002 * np.sin(s) ** 2
+    bleibt = ausduennen(linie, radien)
+    assert bleibt[0] and bleibt[-1] and bleibt.sum() < 60
+    voll, k = np.c_[linie, radien], np.flatnonzero(bleibt)
+    for a, b in zip(k, k[1:]):
+        richtung = voll[b, :3] - voll[a, :3]
+        t = np.clip((voll[a:b + 1, :3] - voll[a, :3]) @ richtung / (richtung @ richtung), 0, 1)
+        assert np.linalg.norm(voll[a:b + 1] - voll[a] - t[:, None] * (voll[b] - voll[a]), axis=1).max() <= 5.1e-5
+    gerade = np.c_[np.zeros(50), np.linspace(0, 1, 50), np.zeros(50)]
+    assert ausduennen(gerade, np.full(50, 0.001)).sum() == 2
+
+
+def test_vagus(blend):
+    """Der Stamm liegt an der Speiseröhre und nicht im Wirbelkörper; die Äste am Magen gehören in der Quelle zum rechten."""
+    speiseroehre, dicke = nervengeometrie(blend, "Oesophagus")[0]
+    for seite, vorzeichen in (("r", -1), ("l", 1)):
+        name = f"Vagus nerve (X).{seite}"
+        alt, neu = nervengeometrie(blend, name)[2][0], nervenlinien(blend, name)[2][0]
+        assert np.allclose(neu[0], alt[0])
+        am_hals = neu[(neu[:, 1] > 1.36) & (neu[:, 1] < 1.5)]
+        assert (am_hals[:, 0] * vorzeichen > 0).all()
+        brust = neu[(neu[:, 1] < 1.348) & (neu[:, 1] > 1.265)]
+        achse = np.array([[np.interp(-h, -speiseroehre[:, 1], speiseroehre[:, i]) for i in (0, 2)] for h in brust[:, 1]])
+        wand = np.linalg.norm(brust[:, [0, 2]] - achse, axis=1) - np.interp(-brust[:, 1], -speiseroehre[:, 1], dicke)
+        assert len(brust) >= 2 and wand.min() > 0 and wand.max() < 0.005, (seite, wand)
+        if BAU.with_name("knochen.glb").exists():
+            from pipeline.build_nerven import im_knochen, lade_knochennetze
+
+            wirbel = {k: v for k, v in lade_knochennetze(BAU.with_name("knochen.glb")).items() if k.startswith("vertebra-th")}
+            assert im_knochen(neu, wirbel) == []
 
 
 def test_ischiadicus_dicke(blend):
@@ -66,7 +102,7 @@ def test_ausgeliefertes_modell():
 
     assert GLB.stat().st_size <= 1.25 * 1024 * 1024  # Bein, Arm und Rumpf (Stufe 6d) und das Nervensystem (Gehirn auf 15 %, Rückenmark, Wurzeln)
     namen = {n["name"] for n in _gltf_json(GLB)["nodes"] if "name" in n and not n["name"].endswith("__konstruiert")}
-    assert len(_erwartet()) == 82
+    assert len(_erwartet()) == 102
     if namen < _erwartet():
         pytest.skip("app/models/nerven.glb ist noch nicht mit den Nerven von Arm und Rumpf gebaut (Stufe 6d)")
     assert namen - _erwartet() == _zns_ids()  # dazu die Knoten des Nervensystems (content/organe.toml, ebene „nerven“)
@@ -76,7 +112,7 @@ def test_ausgeliefertes_modell():
 def test_links_ist_spiegelbild():
     k = _knoten()
     for kennung in _erwartet():
-        if not kennung.endswith("-r"):
+        if not kennung.endswith("-r") or kennung == "n-vagus-r":  # Vagus: siehe test_vagus
             continue
         r, l = k[kennung], k[kennung[:-2] + "-l"]
         g = r * [-1, 1, 1]

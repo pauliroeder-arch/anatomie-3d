@@ -112,6 +112,33 @@ TEILE = {
 }
 
 
+# N. vagus im hinteren Mediastinum. Quelle: „Im Bereich des hinteren Mediastinums lagern sich der rechte und der linke
+# Vagusnerv dem Ösophagus an“; der Truncus vagalis posterior liegt „hinter dem Ösophagus“ (DocCheck, Nervus vagus).
+# Gemessen: Von 1350 bis 1280 läuft der rechte Nerv im Wirbelkörper von Th5 bis Th7, bis 10 mm hinter dessen
+# Vorderfläche; der linke endet bei 1347 ebenfalls darin. Die Speiseröhre liegt dort dem Wirbel an, dahinter ist kein
+# Platz. Neu: seitlich an ihr entlang, der rechte kreuzt erst um 1270 hinter ihr, wo der Spalt offen ist, und liegt ab
+# 1249 wie in der Quelle. Der linke endet an der Wand der Speiseröhre (Plexus oesophageus).
+# Je Seite: Höhe, ab der die Quelle verlassen wird, Höhe, ab der sie wieder gilt (None: Ende), Stützpunkte in mm.
+VAGUS = {
+    "r": (1353, 1249, [(-9.8, 1346, -31), (-9.4, 1330, -32), (-9, 1310, -31), (-8, 1295, -29.5), (-4.5, 1280, -28.5),
+                       (2, 1270, -26.9), (10, 1262, -23.5), (18.5, 1254.5, -17.5)]),
+    "l": (1353, None, [(10.6, 1346, -30), (9.4, 1336, -31.5)]),
+}
+VAGUS_TEIL = 2  # Kurventeil des Stamms auf beiden Seiten
+
+
+def _vagus(linie: Linie, seite: str) -> Linie:
+    oben, unten, weg = VAGUS[seite]
+    hoehe = linie[0][:, 1] * 1000
+    a = int(np.flatnonzero(hoehe < oben)[0])
+    b = len(hoehe) if unten is None else int(np.flatnonzero(hoehe < unten)[0])
+    radius = float(linie[1][a])
+    ersatz = np.c_[np.array(weg) / 1000, np.full(len(weg), radius)]
+    ecken = np.vstack([np.c_[linie][a - 1:a], ersatz, np.c_[linie][b:b + 1]])
+    neu = np.vstack([np.c_[linie][:a - 1], glatt(ecken, SCHRITT), np.c_[linie][b + 1:]])
+    return neu[:, :3], neu[:, 3]
+
+
 def _verdichtet(linie: Linie, oben: float, unten: float) -> Linie:
     """Weiche Kurve durch die Punkte der Quelle, zwischen den Höhen `unten` und `oben` (m) mit Abstand `SCHRITT`."""
     werte = np.c_[linie]
@@ -124,6 +151,8 @@ def _verdichtet(linie: Linie, oben: float, unten: float) -> Linie:
 def korrigiere_nerv(name: str, linien: list[Linie]) -> list[Linie]:
     """Kurventeile eines Z-Anatomy-Objekts mit belegter Lage; ohne Eintrag unverändert."""
     basis, _, seite = name.rpartition(".")
+    if basis == "Vagus nerve (X)":
+        return [_vagus(teil, seite) if i == VAGUS_TEIL else teil for i, teil in enumerate(linien)]
     if basis not in TEILE:
         return linien
     aus = list(linien)
