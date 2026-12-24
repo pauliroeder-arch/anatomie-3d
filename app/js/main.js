@@ -26,6 +26,7 @@ import { erstelleVergleich } from "./vergleichblatt.js";
 import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js";
 import { erstelleTastatur } from "./tastatur.js";
 import { erstelleAnsaetze } from "./ansaetze.js";
+import { erstelleAnsatzUebung } from "./ansatzuebung.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 import { ausspracheKnopf, erstelleAussprache } from "./aussprache.js";
@@ -161,13 +162,15 @@ const gefaesse = erstelleGefaesse({
   atlas, ui, meldungen, ladeModell: () => ladeBytes("gefaesse"), springe: (id) => waehleAusKarte(id), knoepfe: (id, titel) => namensKnoepfe(id, titel),
   gesperrt: () => ohneGefaesse(),
   ruht: () =>
-    isolierung.an || ansaetze.offen() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
+    isolierung.an || ansaetze.offen() || ansatzuebung.aktiv() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
 });
 atlas.gefaesse = gefaesse;
 
 // Ursprung und Ansatz am Knochen (Knopf der Muskelkarte)
 const ansaetze = erstelleAnsaetze({ atlas, dokument: document, ladeModell: () => ladeBytes("ansaetze"), isoliereZurueck: () => isoliereWieVorher() });
 atlas.ansaetze = ansaetze;
+const ansatzuebung = erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell: () => ansaetze.lade(), isoliereZurueck: () => isoliereWieVorher() });
+atlas.ansatzuebung = ansatzuebung;
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
 function zielpunkt(struktur) {
@@ -500,7 +503,7 @@ atlas.setzeDoppeltippZiel = (rueckruf) => {
 let gefaessGetippt = false; // der letzte Tipp ins Modell traf ein Gefäß
 function nimmWeg(id) {
   if (atlas.physiologie?.offen()) return false; // die Lektion bestimmt, was zu sehen ist
-  if (tasten.aktiv()) return false; // in der Tast-Übung wird nichts weggenommen
+  if (tasten.aktiv() || ansatzuebung.aktiv()) return false; // in diesen Übungen wird nichts weggenommen
   if (gefaessGetippt) return false; // der Doppeltipp galt einem Gefäß, nicht dem, was dahinter liegt; Gefäße selbst gehen nur alle zusammen aus
   if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
   return blendeAus(id);

@@ -1,0 +1,284 @@
+// Übung „Am Knochen zeigen“: „Wo entspringt …?“, „Wo setzt … an?“ – Tipp auf den Knochen, Auflösung mit der Fläche.
+// Gefragt wird nur, was in `ANSATZFRAGEN` steht (content/ansatzflaechen.toml, `fragen`): Dort zeigt die Fläche alle Knochen
+// der Kartenzeile. Karte und Aussehen wie in der Tast-Übung (tastmodus.js).
+import { ANSATZFRAGEN } from "./ansatzknochen.js";
+import { besterBlick, flaechenVon, kartenText } from "./ansaetze.js";
+import { NOTEN, tagVon, vorgabe } from "./leitner.js";
+import { faelligVon } from "./heute.js";
+
+export const RUNDE = 5;
+export const GENAU_CM = 0.5; // so nah an der Fläche gilt als getroffen
+export const NAH_CM = 1.5; // auf dem richtigen Knochen auch noch richtig
+const FINGER_PX = 8; // ein Finger trifft kleine Flächen am Knochenrand nicht genauer
+const NAME = { u: "Ursprung", a: "Ansatz" };
+
+// Blick auf die Gegend, ohne die Stelle zu verraten: Mitte und Radius je Region (Meter, App-Koordinaten).
+const GEGEND = {
+  "Hüft- und Gesäßmuskeln": [[-0.06, 0.88, 0], 0.27], Adduktoren: [[-0.08, 0.72, 0], 0.36], Kniegelenkmuskeln: [[-0.09, 0.7, 0], 0.38],
+  "Sprunggelenkmuskeln (Unterschenkel)": [[-0.09, 0.25, 0.03], 0.3], "Kurze Fußmuskeln": [[-0.09, 0.05, 0.05], 0.16],
+  Schultergürtelmuskeln: [[-0.05, 1.38, 0], 0.27], Schultergelenkmuskeln: [[-0.13, 1.33, 0], 0.24], Oberarmmuskeln: [[-0.18, 1.22, 0], 0.26],
+  "Unterarmmuskeln (Flexoren)": [[-0.24, 0.94, 0], 0.27], "Unterarmmuskeln (Extensoren)": [[-0.24, 0.94, 0], 0.27], Handmuskeln: [[-0.27, 0.82, 0], 0.14],
+  Bauchmuskeln: [[0, 1.12, 0], 0.27], Hals: [[0, 1.48, 0], 0.18], Kopf: [[0, 1.55, 0], 0.15], "Mimische Muskeln": [[0, 1.54, 0.02], 0.13],
+  "Rückenmuskeln (weitere)": [[0, 1.5, 0], 0.16],
+};
+export const gegendVon = (region) => GEGEND[region] ?? [[0, 0.9, 0], 0.9];
+
+export const schluesselVon = ({ name, art }) => `ansatz:${art}:${name}`;
+
+/** Alle Fragen in Datenreihenfolge: [{ name, art, struktur }]. Gefragt wird ohne Seite; die Struktur ist die rechte. */
+export function fragenAus(strukturen, fragen = ANSATZFRAGEN) {
+  const nachId = new Map(strukturen.map((s) => [s.id, s]));
+  return Object.entries(fragen).flatMap(([name, arten]) => {
+    const struktur = nachId.get(`${name}-r`) ?? nachId.get(name);
+    return struktur ? [...arten].filter((art) => kartenText(struktur, art)).map((art) => ({ name, art, struktur })) : [];
+  });
+}
+
+/** Kapitel je Region: [{ id, region, titel, schluessel }]. */
+export function kapitelAnsaetze(fragen) {
+  const kapitel = new Map();
+  for (const f of fragen) {
+    const { region } = f.struktur;
+    const id = `ansaetze|${region}`;
+    if (!kapitel.has(id)) kapitel.set(id, { id, region, titel: `Ursprung und Ansatz · ${region}`, schluessel: [] });
+    kapitel.get(id).schluessel.push(schluesselVon(f));
+  }
+  return [...kapitel.values()];
+}
+
+/** Eine Runde: erst Fällige, dann Neue (Skript zuerst), dann der Rest; innerhalb einer Stufe gemischt. */
+export function waehleRunde(fragen, { karte, tag, zufall = Math.random, anzahl = RUNDE }) {
+  const faellig = new Set(faelligVon(fragen.map(schluesselVon), karte, tag));
+  const rang = (f) => (faellig.has(schluesselVon(f)) ? 0 : karte(schluesselVon(f)) ? 3 : f.struktur.im_skript === false ? 2 : 1);
+  return fragen
+    .map((f) => ({ f, r: rang(f), z: zufall() }))
+    .sort((a, b) => a.r - b.r || a.z - b.z)
+    .slice(0, anzahl)
+    .map(({ f }) => f);
+}
+
+/** Urteil. `cm`: Abstand zur gefragten Fläche, `andere`: Abstand zur anderen Fläche desselben Muskels (Infinity ohne),
+ *  `richtigerKnochen`: Der getippte Knochen trägt die gefragte Fläche. `vertauscht`: gemeint war wohl die andere. */
+export function beurteile({ cm, andere = Infinity, richtigerKnochen }) {
+  if (cm <= GENAU_CM) return { text: "Sehr gut", richtig: true, vertauscht: false };
+  const vertauscht = andere <= NAH_CM && andere < cm;
+  if (cm <= NAH_CM && richtigerKnochen && !vertauscht) return { text: "Gut", richtig: true, vertauscht: false };
+  return { text: "Noch nicht", richtig: false, vertauscht };
+}
+
+/** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → Modell aus ansaetze.js, `isoliereZurueck()`. */
+export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoliereZurueck, dokument = document, fenster = window, zufall = Math.random }) {
+  let modell = null;
+  let runde = null; // { fragen, i, richtig, vorherTipp, knochenVorher, hautVorher }
+  let frage = null; // { eintrag, gewertet, ausgang }
+  let zaehler = 0;
+  let alle = null;
+  const waehleRoh = atlas.waehle;
+  const liste = () => (atlas.daten ? (alle ??= fragenAus(atlas.daten.strukturen)) : []);
+
+  function neu(tag, klasse, text) {
+    const k = dokument.createElement(tag);
+    if (klasse) k.className = klasse;
+    if (text !== undefined) k.textContent = text;
+    return k;
+  }
+  function knopf(text, aktion, klasse = "") {
+    const k = neu("button", klasse, text);
+    k.type = "button";
+    k.addEventListener("click", aktion);
+    return k;
+  }
+  function aktionen(...knoepfe) {
+    const a = neu("div", "tast-aktionen");
+    a.append(...knoepfe);
+    return a;
+  }
+  function kopf(titel, latein = false) {
+    const h = neu("header", "karte-kopf");
+    const t = neu("h2", "", titel);
+    if (latein) t.lang = "la";
+    t.tabIndex = -1;
+    const x = knopf("✕", () => beende(), "schliessen");
+    x.setAttribute("aria-label", "Übung beenden");
+    h.append(t, x);
+    return h;
+  }
+  function zeigeKarte(art, kinder) {
+    ui.tastKarte.zeige((karte) => {
+      karte.replaceChildren(...kinder);
+      karte.dataset.tast = art;
+    }, () => beende());
+    const k = dokument.getElementById("karte");
+    k.scrollTop = 0;
+    k.querySelector("h2")?.focus({ preventScroll: true });
+  }
+  const alleKnochen = () => [...atlas.viewer.objekte].filter(([, netz]) => netz.userData.ebene === "knochen").map(([id]) => id);
+
+  function stelleFrage() {
+    const eintrag = runde.fragen[runde.i];
+    const { struktur, art, name } = eintrag;
+    frage = { eintrag, gewertet: frage?.eintrag === eintrag && frage.gewertet, ausgang: fortschritt.karte(schluesselVon(eintrag)) };
+    modell.verberge();
+    atlas.viewer.zeigeAnsaetze(alleKnochen(), null);
+    const kinder = [];
+    if (runde.fragen.length > 1) kinder.push(neu("p", "tast-runde", `Frage ${runde.i + 1} von ${runde.fragen.length}`));
+    const text = neu("p", "tast-frage");
+    const muskel = neu("strong", "", struktur.latein);
+    muskel.lang = "la";
+    text.append(...(art === "u" ? ["Wo entspringt: ", muskel, "?"] : ["Wo setzt an: ", muskel, "?"]));
+    const hinweis = neu("p", "tast-leise");
+    hinweis.setAttribute("role", "status");
+    kinder.push(
+      kopf(`${NAME[art]} zeigen`), text, neu("p", "tast-leise", "Tippe dort auf den Knochen. Drehen und zoomen darfst du."),
+      hinweis, aktionen(knopf("Weiß ich nicht", () => loese(null))),
+    );
+    zeigeKarte("frage", kinder);
+    const [mitte, radius] = gegendVon(struktur.region);
+    const vorn = modell.vorn(name, art);
+    atlas.viewer.fliegeZuAus({ mitte, radius }, struktur.region === "Kurze Fußmuskeln" ? [-0.4, 0.7, 1] : [vorn ? -0.35 : 0.3, 0.08, vorn ? 1 : -1]);
+    atlas.setzeTippZiel((_, ort) => {
+      const treffer = ort && triff(ort, name, art);
+      if (treffer) loese(treffer);
+      else hinweis.textContent = "Daneben – tippe auf einen Knochen.";
+    });
+  }
+
+  /** Getroffener Knochenpunkt. Am Rand eines Knochens rutscht der Strahl leicht nach hinten durch: Liegt die gefragte
+   *  Fläche sichtbar unter dem Finger, zählt sie. */
+  function triff({ x, y }, name, art) {
+    const strahl = (dx, dy) => atlas.viewer.strahl(x + dx, y + dy)[0];
+    const genau = (t) => t && modell.abstand(name, art, t.punkt).cm <= GENAU_CM;
+    const mitte = strahl(0, 0);
+    if (genau(mitte)) return mitte;
+    for (let i = 0; i < 8; i += 1) {
+      const t = strahl(FINGER_PX * Math.cos((i * Math.PI) / 4), FINGER_PX * Math.sin((i * Math.PI) / 4));
+      if (genau(t)) return t;
+    }
+    return mitte;
+  }
+
+  /** Antwort werten (nur die erste zählt für den Lernstand) und auflösen. `tipp` null: „Weiß ich nicht“. */
+  function loese(tipp) {
+    const { struktur, art, name } = frage.eintrag;
+    atlas.setzeTippZiel(() => {});
+    const gefragt = tipp ? modell.abstand(name, art, tipp.punkt) : { cm: Infinity, seite: "r" };
+    const andere = tipp ? modell.abstand(name, art === "u" ? "a" : "u", tipp.punkt).cm : Infinity;
+    // Paare gelten beidseits: gewertet und gezeigt wird die Seite, auf die getippt wurde.
+    const f = flaechenVon(`${name}-${gefragt.seite}`);
+    const urteil = beurteile({ cm: gefragt.cm, andere, richtigerKnochen: Boolean(tipp && f[art].includes(tipp.id)) });
+    if (!frage.gewertet) {
+      frage.gewertet = true;
+      const key = schluesselVon(frage.eintrag);
+      fortschritt.meldeAntwort?.({ kapitel: `ansaetze|${struktur.region}`, richtig: urteil.richtig });
+      fortschritt.bewerte(key, vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
+      if (urteil.richtig) {
+        fortschritt.merke(key);
+        runde.richtig += 1;
+      }
+    }
+    const rahmen = modell.zeige({ ...f, arten: [art], tipp: tipp?.punkt ?? null });
+    atlas.viewer.zeigeAnsaetze(f[art], null);
+
+    const ergebnis = neu("p", "tast-ergebnis");
+    ergebnis.dataset.richtig = urteil.richtig ? "ja" : "nein";
+    ergebnis.setAttribute("role", "status");
+    ergebnis.append(neu("strong", "", tipp ? urteil.text : "Hier liegt es"));
+    const getippt = tipp && atlas.struktur(tipp.id)?.latein;
+    if (urteil.vertauscht) ergebnis.append(neu("span", "tast-statt", `Dort liegt der ${art === "u" ? "Ansatz" : "Ursprung"}.`));
+    else if (getippt && !urteil.richtig) ergebnis.append(neu("span", "tast-statt", `Getippt: ${getippt}`));
+    const texte = neu("div", "tast-texte");
+    texte.append(neu("h3", "", NAME[art]), neu("p", "", kartenText(struktur, art)));
+    const weiter = runde.i + 1 < runde.fragen.length;
+    zeigeKarte("ergebnis", [
+      kopf(struktur.latein, true), ergebnis,
+      aktionen(knopf("Nochmal", () => stelleFrage()), knopf(weiter ? "Weiter" : "Fertig", () => (weiter ? ((runde.i += 1), stelleFrage()) : abschluss()), "tast-haupt")),
+      texte,
+    ]);
+    const blick = besterBlick(rahmen.proben, (p, r) => atlas.viewer.verdecktVon(p, r, f[art]), atlas.viewer.blickrichtung());
+    atlas.viewer.fliegeZuAus({ mitte: rahmen.mitte, radius: Math.max(gegendVon(struktur.region)[1] * 0.5, rahmen.radius * 1.5) }, blick);
+  }
+
+  function abschluss() {
+    const { richtig, fragen, aus } = runde;
+    if (fragen.length === 1) return beende();
+    modell.verberge();
+    atlas.viewer.zeigeAnsaetze(alleKnochen(), null);
+    zeigeKarte("ergebnis", [
+      kopf("Runde geschafft"), neu("p", "tast-frage", `${richtig} von ${fragen.length} getroffen`),
+      aktionen(knopf("Noch eine Runde", () => starte({ aus }), "tast-haupt"), knopf("Schließen", () => beende())),
+    ]);
+  }
+
+  /** Übung starten: `muskel` (dessen Fragen, ohne Seite) oder eine Runde aus `aus` (Standard: alle). */
+  async function starte({ muskel = null, aus = null } = {}) {
+    if (!atlas.viewer || !liste().length) return false;
+    const mein = ++zaehler;
+    try {
+      modell = await ladeModell();
+    } catch (fehler) {
+      console.error("Ansatzflächen nicht geladen:", fehler);
+      ui.zeigeHinweis("Die Übung konnte nicht geladen werden.");
+      return false;
+    }
+    if (mein !== zaehler) return false;
+    const vorrat = muskel ? liste().filter((f) => f.name === muskel) : (aus ?? liste());
+    const fragen = muskel ? vorrat : waehleRunde(vorrat, { karte: fortschritt.karte, tag: tagVon(fortschritt.jetzt()), zufall });
+    if (!fragen.length) return false;
+    beende({ zurueck: false });
+    if (atlas.quiz?.an()) {
+      const q = dokument.getElementById("quiz-an");
+      q.checked = false;
+      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
+    }
+    atlas.tasten?.beende();
+    atlas.touren?.beende();
+    atlas.faelle?.schliesse({ fokus: false });
+    atlas.pruefung?.schliesse?.({ fokus: false });
+    atlas.vergleich?.schliesse({ fokus: false });
+    atlas.bewegung?.schliesse?.();
+    if (atlas.region() !== "alle") atlas.setzeRegion("alle");
+    atlas.allesZeigen();
+    atlas.karteWeicht();
+    runde = { fragen, i: 0, richtig: 0, aus, vorherTipp: atlas.tippZiel(), knochenVorher: atlas.ebenenAn().knochen, hautVorher: Boolean(atlas.tasten?.hautAn()) };
+    frage = null;
+    if (runde.hautVorher) atlas.tasten.setzeHaut(false);
+    if (!runde.knochenVorher) await atlas.zeigeEbene("knochen", true);
+    if (!runde) return false; // inzwischen beendet
+    stelleFrage();
+    return true;
+  }
+
+  function beende({ zurueck = true } = {}) {
+    if (!runde) return;
+    zaehler += 1;
+    const { vorherTipp, knochenVorher, hautVorher } = runde;
+    runde = null;
+    frage = null;
+    atlas.setzeTippZiel(vorherTipp);
+    modell.verberge();
+    atlas.viewer.zeigeAnsaetze(null);
+    isoliereZurueck();
+    ui.tastKarte.verberge();
+    if (!knochenVorher) atlas.zeigeEbene("knochen", false);
+    if (hautVorher) atlas.tasten.setzeHaut(true);
+    atlas.karteKehrtZurueck(zurueck);
+  }
+
+  // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.
+  atlas.waehle = (id, optionen = {}) => {
+    if (runde && id && optionen.karte !== false) beende({ zurueck: false });
+    return waehleRoh(id, optionen);
+  };
+  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));
+
+  return {
+    liste,
+    kapitel: () => kapitelAnsaetze(liste()),
+    hat: (id) => Boolean(ANSATZFRAGEN[id.replace(/-[rl]$/, "")]),
+    starte,
+    uebeKapitel: (id) => starte({ aus: liste().filter((f) => `ansaetze|${f.struktur.region}` === id) }),
+    beende,
+    aktiv: () => runde !== null,
+    frage: () => frage?.eintrag ?? null,
+  };
+}

@@ -84,7 +84,7 @@ const STIL = `
 .tast-haupt:hover { background: #a9dcf8; }
 .tast-karte-abschnitt { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--haar); }
 .tast-karte-abschnitt h3.tast-titel { margin: 0; font: 600 15px/1.3 var(--ui); color: var(--eis); }
-.heute-zeile[data-ebene="tasten"], .heute-gruppe[data-ebene="tasten"] { --ton: var(--eis); }
+.heute-zeile:is([data-ebene="tasten"], [data-ebene="ansaetze"]), .heute-gruppe:is([data-ebene="tasten"], [data-ebene="ansaetze"]) { --ton: var(--eis); }
 .blatt-huellen { margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
 .blatt-haut { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
 :is(.blatt-haut, .blatt-huellen) label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
@@ -373,6 +373,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
       q.checked = false;
       q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
     }
+    atlas.ansatzuebung?.beende();
     atlas.touren?.beende();
     atlas.faelle?.schliesse({ fokus: false });
     atlas.pruefung?.schliesse?.({ fokus: false });

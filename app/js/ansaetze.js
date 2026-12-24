@@ -36,6 +36,7 @@ const STIL = `
 .ansatz-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ansatz-leiste h2 { margin: 0; font: italic 600 17px/1.25 var(--schrift, Georgia, serif); color: var(--eis, #8fd0f5); }
 .ansatz-leiste button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 600; }
+.ansatz-leiste > button { width: 100%; margin-top: 10px; }
 .ansatz-leiste dl { margin: 6px 0 0; display: grid; gap: 6px; }
 .ansatz-leiste dl > div { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 9px; }
 .ansatz-leiste dl > div::before { content: ""; width: 14px; height: 14px; margin-top: 2px; border-radius: 4px; background: var(--flaeche); }
@@ -51,6 +52,11 @@ const STIL = `
 /** `atlas` braucht: viewer, auswahl(), karteAn(an), zeigeEbene(name, an), ebenenAn(), rueckweg. `ladeModell()` gibt die
  *  Bytes des Modells, `isoliereZurueck()` stellt die Isolierung des Nutzers wieder her. */
 export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck }) {
+  /** Modell in der Szene, einmal geladen; nach einem Fehler beim nächsten Mal neu. */
+  const lade = () => (netze ??= ladeModell().then((puffer) => erstelleNetze(atlas.viewer, puffer)).catch((fehler) => {
+    netze = null;
+    throw fehler;
+  }));
   let netze = null; // Versprechen auf das geladene Modell; nach einem Fehler wieder null
   let modus = null; // { id, leiste, ausloeser, knochenVorher }
   let zaehler = 0; // verwirft überholte Starts
@@ -89,6 +95,12 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
     const stand = neu("p", "stand", "Flächen werden geladen …");
     stand.setAttribute("role", "status");
     leiste.append(kopf, liste, stand);
+    if (atlas.ansatzuebung?.hat(struktur.id)) {
+      const zeigen = neu("button", "leise-knopf", "Selbst zeigen");
+      zeigen.type = "button";
+      zeigen.addEventListener("click", () => (beende(), atlas.ansatzuebung.starte({ muskel: ohneSeite(struktur.id) })));
+      leiste.append(zeigen);
+    }
     dokument.body.append(leiste);
     return { leiste, stand, fertig };
   }
@@ -104,8 +116,7 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
     atlas.rueckweg?.halte("ansaetze", () => beende());
     if (tastatur) fertig.focus({ preventScroll: true });
     try {
-      netze ??= ladeModell().then((puffer) => erstelleNetze(atlas.viewer, puffer));
-      const modell = await netze;
+      const modell = await lade();
       if (mein !== zaehler) return false; // inzwischen beendet
       if (!modus.knochenVorher) await atlas.zeigeEbene("knochen", true);
       if (mein !== zaehler) return false;
@@ -115,7 +126,6 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
       stand.textContent = "";
       return true;
     } catch (fehler) {
-      netze = null;
       console.error("Ansatzflächen nicht geladen:", fehler);
       if (mein === zaehler) stand.textContent = "Die Flächen konnten nicht geladen werden. Bitte später noch einmal versuchen.";
       return false;
@@ -144,6 +154,7 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
     starte,
     beende,
     offen: () => Boolean(modus),
+    lade,
   };
 }
 
@@ -186,17 +197,20 @@ void main() { gl_FragColor = vec4(uFarbe * (0.5 + 0.5 * vLicht), 1.0); }`,
       }),
     ]),
   );
+  const tippKugel = new THREE.Mesh(new THREE.SphereGeometry(0.003, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd76a, depthTest: false, transparent: true, toneMapped: false }));
+  tippKugel.renderOrder = 20;
   const gruppe = new THREE.Group();
   gruppe.name = "ansaetze";
   viewer.szene.add(gruppe);
 
   return {
-    zeige({ name, seiten }) {
+    /** `arten`: nur Ursprung oder nur Ansatz; `tipp` [x, y, z]: Kugel an der getippten Stelle. */
+    zeige({ name, seiten, arten = ["u", "a"], tipp = null }) {
       gruppe.clear();
       const kasten = new THREE.Box3();
       const proben = []; // je Fläche: [{ punkt, normale }]
       for (const seite of seiten) {
-        for (const art of ["u", "a"]) {
+        for (const art of arten) {
           const quelle = quellen.get(`${name}__${art}`);
           if (!quelle) continue;
           const netz = new THREE.Mesh(quelle.geometry, material[art]);
@@ -210,10 +224,42 @@ void main() { gl_FragColor = vec4(uFarbe * (0.5 + 0.5 * vLicht), 1.0); }`,
           proben.push(probenVon(THREE, netz));
         }
       }
+      if (tipp) {
+        tippKugel.position.set(...tipp);
+        gruppe.add(tippKugel);
+      }
       gruppe.visible = true;
       viewer.zeichneBald();
       const kugel = kasten.getBoundingSphere(new THREE.Sphere());
       return { mitte: kugel.center, radius: Math.max(kugel.radius, 0.04), proben };
+    },
+    /** Abstand eines Weltpunkts zur Fläche: { cm, seite }, die nähere Körperseite zählt; ohne Fläche Infinity. */
+    abstand(name, art, punkt) {
+      const quelle = quellen.get(`${name}__${art}`);
+      if (!quelle) return { cm: Infinity, seite: "r" };
+      const { position } = quelle.geometry.attributes;
+      const ecken = Array.from({ length: position.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(quelle.matrixWorld));
+      const index = quelle.geometry.index.array;
+      const dreieck = new THREE.Triangle();
+      const naechster = new THREE.Vector3();
+      const bis = (p) => {
+        let beste = Infinity;
+        for (let i = 0; i < index.length; i += 3) {
+          dreieck.set(ecken[index[i]], ecken[index[i + 1]], ecken[index[i + 2]]).closestPointToPoint(p, naechster);
+          beste = Math.min(beste, naechster.distanceTo(p));
+        }
+        return beste * 100;
+      };
+      const r = bis(new THREE.Vector3(...punkt));
+      const l = bis(new THREE.Vector3(-punkt[0], punkt[1], punkt[2]));
+      return r <= l ? { cm: r, seite: "r" } : { cm: l, seite: "l" };
+    },
+    /** Zeigt die Fläche eher nach vorn? */
+    vorn(name, art) {
+      const { normal } = quellen.get(`${name}__${art}`).geometry.attributes;
+      let summe = 0;
+      for (let i = 0; i < normal.count; i += 1) summe += normal.getZ(i);
+      return summe >= 0;
     },
     verberge() {
       gruppe.clear();

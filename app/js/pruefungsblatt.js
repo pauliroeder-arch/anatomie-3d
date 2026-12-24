@@ -788,6 +788,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     }
     atlas.touren?.beende?.();
     atlas.tasten?.beende();
+    atlas.ansatzuebung?.beende();
     if (!offen) {
       atlas.faelle?.schliesse({ fokus: false });
       atlas.vergleich?.schliesse({ fokus: false });

@@ -16,9 +16,15 @@ BLEND = WURZEL / "daten" / "Startup.blend"
 KNOCHEN = WURZEL / "build" / "knochen.glb"
 
 
-def _knochen() -> dict:
+def _liste(name: str) -> dict:
+    """Eine der beiden Listen aus app/js/ansatzknochen.js."""
     text = (WURZEL / "app" / "js" / "ansatzknochen.js").read_text(encoding="utf-8")
-    return json.loads(re.sub(r",\s*\}$", "}", text[text.index("{") :].strip().rstrip(";")))
+    block = re.search(rf"export const {name} = (\{{.*?\n\}});", text, re.S)[1]
+    return json.loads(re.sub(r",\s*\}$", "}", block))
+
+
+def _knochen() -> dict:
+    return _liste("ANSATZKNOCHEN")
 
 
 def test_jeder_eintrag_gehoert_zu_einem_muskel():
@@ -37,6 +43,10 @@ def test_die_liste_der_app_passt_zur_zuordnung():
         assert set(eintrag) == {k for k, liste in (("u", a.ursprung), ("a", a.ansatz)) if liste}, a.id
         for liste in eintrag.values():
             assert liste and set(liste) <= bekannt, a.id
+
+
+def test_fragen_der_uebung_stehen_in_der_app():
+    assert _liste("ANSATZFRAGEN") == {a.id.removesuffix("-r"): a.fragen for a in LISTE if a.fragen}
 
 
 @pytest.mark.parametrize(
@@ -64,7 +74,7 @@ def test_serratus_ohne_linke_rippe():
 
 def test_eintraege_werden_geprueft(tmp_path):
     datei = tmp_path / "a.toml"
-    for text in ('[[muskel]]\nid = "x-l"\nursprung = ["A.or"]\n', '[[muskel]]\nid = "x-r"\n', '[[muskel]]\nid = "x-r"\nursprung = ["A.or"]\nansatz = ["A.or"]\n'):
+    for text in ('[[muskel]]\nid = "x-l"\nursprung = ["A.or"]\n', '[[muskel]]\nid = "x-r"\n', '[[muskel]]\nid = "x-r"\nursprung = ["A.or"]\nansatz = ["A.or"]\n', '[[muskel]]\nid = "x-r"\nursprung = ["A.or"]\nfragen = "ua"\n'):
         datei.write_text(text, encoding="utf-8")
         with pytest.raises(ValueError):
             lade_ansaetze(datei)

@@ -377,29 +377,30 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppe.append(kopf, liste);
       gruppen.append(gruppe);
     }
-    // Tasten (P11): ein Kopf wie die Ebenen, je Region ein Kapitel „Tasten · Region“
-    const tastKapitel = atlas.tasten?.kapitel() ?? [];
-    if (tastKapitel.length) {
+    // Tasten (P11) und Ursprung/Ansatz: ein Kopf wie die Ebenen, je Region ein Kapitel
+    for (const [ebene, titel, uebung] of [["tasten", "Tasten", atlas.tasten], ["ansaetze", "Ursprung und Ansatz", atlas.ansatzuebung]]) {
+      const tastKapitel = uebung?.kapitel() ?? [];
+      if (!tastKapitel.length) continue;
       const stande = tastKapitel.map((k) => ({ k, ...kapitelStand(k, kontext) }));
       const gruppe = bau("details", "heute-gruppe");
-      gruppe.dataset.ebene = "tasten";
-      gruppe.open = gruppenWahl.get("tasten") ?? false;
+      gruppe.dataset.ebene = ebene;
+      gruppe.open = gruppenWahl.get(ebene) ?? false;
       const kopf = bau("summary", "heute-gruppe-kopf");
-      kopf.dataset.fokus = "gruppe-tasten";
+      kopf.dataset.fokus = `gruppe-${ebene}`;
       const sicher = stande.reduce((n, z) => n + z.sicher, 0);
       const gesamt = stande.reduce((n, z) => n + z.gesamt, 0);
       const t = bau("span", "heute-gruppe-text");
-      t.append(bau("strong", "", "Tasten"), bau("span", "heute-sub", `${sicher} von ${gesamt} sicher`));
+      t.append(bau("strong", "", titel), bau("span", "heute-sub", `${sicher} von ${gesamt} sicher`));
       const r = ring({ anteil: gesamt ? sicher / gesamt : 0, beschriftung: "", klasse: "klein-nicht" });
       r.removeAttribute("role");
       r.setAttribute("aria-hidden", "true");
       r.removeAttribute("aria-label");
       kopf.append(r, t);
-      kopf.addEventListener("click", () => gruppenWahl.set("tasten", !gruppe.open));
+      kopf.addEventListener("click", () => gruppenWahl.set(ebene, !gruppe.open));
       const liste = bau("div", "heute-liste");
       for (const z of stande) {
         const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
-        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.region), ebene: "tasten", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `tasten-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), atlas.tasten.uebeKapitel(z.k.id)) });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.region), ebene, sub: `${z.sicher} von ${z.gesamt} sicher`, name: `${ebene}-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), uebung.uebeKapitel(z.k.id)) });
         b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
         b.dataset.tastKapitel = z.k.id;
         liste.append(b);

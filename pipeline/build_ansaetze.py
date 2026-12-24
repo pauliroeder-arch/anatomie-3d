@@ -39,6 +39,7 @@ class Ansatz:
     id: str  # Muskel-ID (rechts oder ohne Seite)
     ursprung: list[str] = field(default_factory=list)
     ansatz: list[str] = field(default_factory=list)
+    fragen: str = ""  # „u“, „a“, „ua“: Seiten, nach denen die Übung fragt
 
 
 def lade_ansaetze(pfad: str | Path) -> list[Ansatz]:
@@ -51,6 +52,8 @@ def lade_ansaetze(pfad: str | Path) -> list[Ansatz]:
             raise ValueError(f"{a.id}: nur rechts, mit mindestens einer Fläche")
         if beide := set(a.ursprung) & set(a.ansatz):
             raise ValueError(f"{a.id}: zugleich Ursprung und Ansatz: {sorted(beide)}")
+        if a.fragen not in ("", "u", "a", "ua") or ("u" in a.fragen and not a.ursprung) or ("a" in a.fragen and not a.ansatz):
+            raise ValueError(f"{a.id}: fragen = {a.fragen!r} passt nicht zu den Flächen")
     return liste
 
 
@@ -187,9 +190,9 @@ def baue_ansaetze(bf: BlendFile, liste: list[Ansatz], netze: dict) -> tuple[list
     return teile, bericht
 
 
-def schreibe_knochen(bericht: dict, pfad: str | Path) -> None:
+def schreibe_knochen(bericht: dict, pfad: str | Path, ansaetze: list[Ansatz]) -> None:
     """app/js/ansatzknochen.js: je Muskel die Knochen seiner Flächen (ab 5 % der Punkte), damit die Karte den Knopf ohne
-    das Modell zeigen kann."""
+    das Modell zeigen kann; dazu, wonach die Übung fragt."""
     zeilen: dict[str, dict[str, list[str]]] = {}
     for kennung, stuecke in bericht.items():
         name, art = kennung.rsplit("__", 1)
@@ -199,10 +202,13 @@ def schreibe_knochen(bericht: dict, pfad: str | Path) -> None:
             knochen.update(dict.fromkeys(k for k, n in s["knochen"].items() if n >= 0.05 * summe))
         zeilen.setdefault(name, {})[art] = list(knochen)
     text = ",\n".join(f"  {json.dumps(n)}: {json.dumps(w, ensure_ascii=False)}" for n, w in zeilen.items())
+    fragen = "\n".join(f'  {json.dumps(a.id.removesuffix("-r"))}: {json.dumps(a.fragen)},' for a in ansaetze if a.fragen)
     Path(pfad).write_text(
         "// Erzeugt von pipeline/build_ansaetze.py, nicht von Hand ändern: Muskel (ohne Seite) → Knochen mit Ursprungs- (u) und\n"
         "// Ansatzfläche (a), rechte Seite.\n"
-        f"export const ANSATZKNOCHEN = {{\n{text},\n}};\n",
+        f"export const ANSATZKNOCHEN = {{\n{text},\n}};\n\n"
+        "// Wonach die Übung „Am Knochen zeigen“ fragt (Ursprung, Ansatz oder beides)\n"
+        f"export const ANSATZFRAGEN = {{\n{fragen}\n}};\n",
         encoding="utf-8",
     )
 
@@ -215,11 +221,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--aus", default=str(WURZEL / "build"))
     parser.add_argument("--js", default=str(WURZEL / "app" / "js" / "ansatzknochen.js"))
     args = parser.parse_args(argv)
-    teile, bericht = baue_ansaetze(BlendFile(args.blend), lade_ansaetze(args.inhalte), lade_knochennetze(args.knochen))
+    teile, bericht = baue_ansaetze(BlendFile(args.blend), ansaetze := lade_ansaetze(args.inhalte), lade_knochennetze(args.knochen))
     aus = Path(args.aus)
     schreibe_glb(teile, aus / "ansaetze.glb")
     (aus / "ansaetze_bericht.json").write_text(json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    schreibe_knochen(bericht, args.js)
+    schreibe_knochen(bericht, args.js, ansaetze)
     print(f"{aus / 'ansaetze.glb'}: {len(teile)} Flächen, {sum(len(t[2]) for t in teile)} Dreiecke")
     return 0
 

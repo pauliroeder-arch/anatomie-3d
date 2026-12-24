@@ -25,5 +25,13 @@ interossea, Membrana obturatoria), bleibt dort.
 - Ende: Knopf „Fertig“ in der Legende, Karte schließen, andere Auswahl, Quiz oder Prüfung.
 - Im Quiz, in der mündlichen Prüfung, der Tast-Übung und der Physiologie-Lektion gibt es den Knopf nicht.
 
-## Später
-Übung „Tippe auf den Ansatz“ (eigenes Paket).
+## Übung „Am Knochen zeigen“
+- `app/js/ansatzuebung.js`: „Wo entspringt …?“, „Wo setzt … an?“ – Tipp auf den Knochen, dann Fläche, Tippstelle und Kartentext.
+- Start: „Selbst zeigen“ in der Legende (nur dieser Muskel) oder „Heute“ → Kapitel → „Ursprung und Ansatz“ (5 Fragen je Runde).
+  Keine fünfte Kachel: Die vier passen auf kleinen Handys gerade ohne Rollen.
+- **Gefragt wird nur, was vollständig ist** (`fragen` in `content/ansatzflaechen.toml`): Fehlt in der Vorlage ein Knochen, den die
+  Karte nennt, gälte ein richtiger Tipp sonst als falsch.
+- Richtig: höchstens 0,5 cm neben der Fläche („Sehr gut“) oder 1,5 cm auf dem richtigen Knochen („Gut“). Beide Körperseiten
+  gelten gleich. Ursprung und Ansatz vertauscht wird eigens gesagt. Ein Finger darf 8 px danebenliegen.
+- Der Ausschnitt zeigt die ganze Region von vorn oder hinten, nie die Stelle selbst.
+- Lernstand: `ansatz:u:<muskel>` und `ansatz:a:<muskel>`.
