@@ -23,7 +23,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-Ein Paket nach dem anderen, als Nächstes der **Plexus brachialis**. Die angehaltenen Pakete liegen gesichert in `docs/uebergabe/pausiert/`. **Von den angehaltenen Paketen ist nichts live**, jedes Paket braucht ein eigenes Ja.
+Ein Paket nach dem anderen, als Nächstes **V2 Skelett und Gelenke**. Punkt 2 bis 4 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein eigenes Ja.
 
 **Fertig und live (24.12., 16 Uhr)**
 - **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
@@ -34,9 +34,10 @@ Ein Paket nach dem anderen, als Nächstes der **Plexus brachialis**. Die angehal
 1. **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): `helfer/heute2`, `helfer/fragen`, `helfer/karte` zusammengeführt und geprüft (24.12.: npm 559/559, e2e 600/600 in 47 Dateien). **Live seit 24.12., 17 Uhr.**
    - Offene Gestaltungsfrage: Sollen „Tasten“ und „Bewegungen“ eine Regionenwahl an der Kachel bekommen, damit ihre Kapitel entfallen? Bis dahin stehen sie als Kachel und als Kapitel da.
    - Einzeldatei und Webseite tragen die Gestaltung jetzt ohne Kommentare und Einrückung (30 KB kleiner, Ziel unter 2 MB wieder eingehalten).
-2. **Plexus brachialis** (`helfer/plexus` 470cd3b): Modell gebaut, Python 156 grün. Offen: 11,2-mm-Verbindungsstück am N. axillaris (Höhe 1369), S-Bogen am N. musculocutaneus (1280–1240), veraltete Kommentare, e2e `engstellen zns bewegung touren ueberblick`.
-3. **Vollständigkeit V1 Muskeln** (`helfer/muskeln2` 2c27f57; Bauplan `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`): A Nacken/Rücken, B Brustkorb/Bauch, C Beckenboden gebaut; D (Flügel- und mimische Muskeln) fehlt. Zu klären: Seite über 2 MB (Testziel), überholter Suchtest „Beckenboden“, `muskeln.glb` als Asset, Dreiecksgrenze 475 000. Danach V2 bis V7.
-4. **Flüssigere App** (`helfer/tempo2` 5ded729).
+2. **Plexus brachialis**: zusammengeführt und fertig gebaut (24.12.). N. musculocutaneus ohne S-Bogen; das 11-mm-Stück am N. axillaris ist unauffällig und bleibt. **Nicht live, wartet auf mein Ja.**
+   - Dazu ein Fehler, der auch live ist: Der **Röntgenblick** sprang beim Drehen hin und her und hing von der vorigen Auswahl ab. Behoben (`874a433`), zwei neue Tests, noch nicht live.
+3. **Vollständigkeit V1 Muskeln**: A bis D zusammengeführt (24.12.), 43 neue Einträge je Seite. Texte in Abschnitt 3c, jede Zeile mit Quelle. **Nicht live, wartet auf mein Ja.** Offen: M. depressor septi nasi stützt sich nur auf DocCheck.
+4. **Flüssigere App** (tempo2): zusammengeführt (24.12.). Dazu stehen linke Strukturen in der fertigen Seite nur noch mit ihren Abweichungen (`app/js/zwillinge.js`): Seite 1,77 statt 2,07 MB. **Nicht live, wartet auf mein Ja.**
 
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
