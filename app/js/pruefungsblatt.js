@@ -6,6 +6,7 @@ import { baueBewertungskontext } from "./bewertung.js";
 import { ladeEngstellen } from "./engstellen.js";
 import { imStoff, kapitelAus, kapitelId, terminVon } from "./heute.js";
 import { tagVon } from "./leitner.js";
+import { haeufigsteLuecke, leseLuecken, mitGespraech, zaehleLuecken } from "./luecken.js";
 import { schluessel } from "./pruefen.js";
 import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
@@ -15,6 +16,7 @@ import { erstelleZeigen } from "./zeigen.js";
 const SVG = "http://www.w3.org/2000/svg";
 const ZU_MS = 340;
 const SPRECHER_KEY = "lernatlas:pruefer-spricht";
+const LUECKEN_KEY = "lernatlas:pruefung-luecken";
 const IOS_HINWEIS_KEY = "lernatlas:diktat-hinweis";
 /** „Zu zweit“: Knöpfe der prüfenden Person. */
 const URTEIL_TEXT = { sass: "Saß", luecke: "Lücke", fehlt: "Fehlt" };
@@ -358,7 +360,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const k = fortschritt.karte(key);
     return Boolean(k) && (k.fach === 1 || k.faellig <= tagVon(fortschritt.jetzt()));
   }
-  async function starte(meldung) {
+  /** `nurFeld`: fünf Minuten nur diese eine Frage („Deine häufigste Lücke“), beim selben Thema. */
+  async function starte(meldung, { nurFeld = null } = {}) {
+    const dauer = nurFeld ? 5 : wahl.dauer;
+    const zuZweit = !nurFeld && wahl.zuZweit;
     kontext ??= baueBewertungskontext(strukturen);
     engstellen ??= await ladeEngstellen(dokument).catch(() => []);
     const fokusDaten = atlas.quiz?.fokusDaten;
@@ -366,16 +371,18 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (wahl.thema === "fokus" && wahl.fokus) liste = (fokusDaten?.pool(wahl.fokus)?.schluessel ?? []).filter((k) => !k.startsWith("fokus:"));
     else if (wahl.thema === "kapitel") liste = kapitel.find((k) => k.id === wahl.kapitel)?.schluessel ?? [];
     const partnerVon = (s) => (fokusDaten?.pool(s.id)?.gruppen.partner ?? []).map((id) => nachId.get(id)).filter(Boolean);
-    const probe = wahl.dauer === GENERALPROBE;
+    const probe = dauer === GENERALPROBE;
     const termin = probe && wahl.thema === "querbeet" ? terminVon(fortschritt.heute(), tagVon(fortschritt.jetzt())) : null;
     if (termin) liste = strukturen.filter((s) => imStoff(termin, s, gruppeVon(s))).map(schluessel);
     const zuerst = probe ? [...idsVonKey.keys()].filter((k) => wackelt(k)) : [];
-    const gruppen = gruppenFuer(liste).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
+    const gruppen = (nurFeld ? [] : gruppenFuer(liste)).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
     // „Zeigen Sie mir den Ansatz am Knochen“: nur allein und nur, wenn die Flächen da sind
-    zeiger ??= wahl.zuZweit || !atlas.viewer ? null : ((await atlas.ansatzuebung?.ladeZeiger?.().catch(() => null)) ?? null);
-    const knochenArten = !wahl.zuZweit && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
+    zeiger ??= zuZweit || nurFeld || !atlas.viewer ? null : ((await atlas.ansatzuebung?.ladeZeiger?.().catch(() => null)) ?? null);
+    const knochenArten = !zuZweit && !nurFeld && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
     if (!offen) return; // beim Laden geschlossen
-    const plan = planeGespraech({ strukturen, schluesselListe: liste, zuerst, gruppen, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !wahl.zuZweit, knochenArten });
+    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, knochenArten, nurFeld });
+    let plan = plane(liste);
+    if (!plan.length && nurFeld) plan = plane(null); // im Thema gibt es dazu nichts: querbeet
     if (!plan.length) {
       meldung.textContent = "Dazu gibt es noch kein Gespräch – wähle ein anderes Thema.";
       return;
@@ -384,7 +391,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.viewer?.setzeMarkStil?.("eis");
     ebenenVorher ??= { ebenen: { ...(atlas.ebenenAn?.() ?? {}) }, huellen: atlas.huellenAn?.() };
     atlas.huellenRuhen?.("pruefung", true); // Kapseln und ihre Bandfarbe verrieten die Lösung
-    lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, nachhaken: !wahl.zuZweit, mitZugabe: !wahl.zuZweit }), dauer: wahl.dauer, zuZweit: wahl.zuZweit, zaehlt: !wahl.zuZweit || wahl.zaehlt, takt: null, aktuell: null, rueck: null, mic: null };
+    lauf = { p: erstellePruefung({ plan, dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, nachhaken: !zuZweit, mitZugabe: !zuZweit }), dauer, zuZweit, nurFeld, zaehlt: !zuZweit || wahl.zaehlt, takt: null, aktuell: null, rueck: null, mic: null };
     lauf.aktuell = lauf.p.aktuell();
     sperreTipps();
     lauf.takt = fenster.setInterval(zeitBand, 1000);
@@ -827,9 +834,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const teile = [];
     if (!lauf.gemeldet) {
       lauf.gemeldet = true;
+      if (!lauf.zuZweit && !lauf.nurFeld) schreib(LUECKEN_KEY, JSON.stringify(mitGespraech(leseLuecken(lies(LUECKEN_KEY)), zaehleLuecken(lauf.p.protokoll()))));
       for (const z of lauf.zaehlt ? u.zeilen : []) {
         const gruppe = z.struktur.typ === "gruppe"; // zählt für das Tagesziel, hat aber keine eigene Karteikarte
-        if (!gruppe) fortschritt.bewerte(z.key, NOTE[z.status]);
+        if (!gruppe && !lauf.nurFeld) fortschritt.bewerte(z.key, NOTE[z.status]); // eine einzelne Frage sagt nichts über die ganze Karte
         fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: "muskel", region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
       }
     }
@@ -846,6 +854,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       ul.append(li);
     }
     teile.push(ul);
+    const luecke = lauf.zuZweit ? null : haeufigsteLuecke(leseLuecken(lies(LUECKEN_KEY)));
+    if (luecke) {
+      const meldung = bau("p", "pruef-hinweis", luecke.satz);
+      const kasten = bau("div", "pruef-knoepfe");
+      kasten.append(knopf(`5 Minuten nur ${luecke.name}`, "pruef-leise", () => starte(meldung, { nurFeld: luecke.feld }), { id: "pruefung-luecke" }));
+      teile.push(meldung, kasten);
+    }
     raeumeKopfAuf();
     const reihe = bau("div", "pruef-knoepfe");
     if (u.wiederholen.length) {

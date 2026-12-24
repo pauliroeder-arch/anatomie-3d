@@ -507,3 +507,14 @@ test("Am Knochen: nach U, A, I „Zeigen Sie mir den Ansatz am Knochen“, nur w
   assert.equal(g.aktuell().schritt.frage, "Zeigen Sie mir den Ansatz des M.\u00a0psoas major am Knochen.", "der Name steht nur einmal");
   assert.match(g.weissNicht().felder[0].zeilen[0].text, /^Hier liegt es: Trochanter minor/);
 });
+
+test("Nur ein Feld: jeder Muskel mit Namen und dieser einen Frage, anderes kommt nicht vor", () => {
+  const strukturen = ["psoas-major-r", "sartorius-r", "femur-r", "n-femoralis-r"].map((id) => s(id)).filter(Boolean);
+  const plan = planeGespraech({ strukturen, dauer: 5, kontext, zufall: () => 0.3, nurFeld: "I" });
+  assert.equal(plan.length, 2);
+  for (const p of plan) {
+    assert.deepEqual(ids(p.schritte), ["zeigen", "uai"]);
+    assert.deepEqual(p.schritte[1].felder, ["I"]);
+    assert.equal(p.schritte[1].frage, "Nennen Sie die Innervation.");
+  }
+});

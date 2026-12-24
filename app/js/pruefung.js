@@ -255,11 +255,19 @@ export function loesung(struktur, schritt) {
   });
 }
 
+/** Von den Schritten eines Muskels nur der Name und die Frage nach `feld`. */
+function nurDieses([name, ...rest], feld) {
+  const s = rest.find((x) => ["uai", "frei"].includes(x.art) && x.felder.includes(feld));
+  if (!s) return [];
+  return [name, s.art === "uai" ? { ...s, felder: [feld], frage: uaiFrage([feld]) } : s];
+}
+
 /** Die Gespräche für ein Thema und eine Dauer. `schluesselListe`: Kandidaten (Struktur-Schlüssel); leer = alle abfragbaren.
  *  Strukturen ohne mehr als einen Schritt zählen nur, wenn nichts Besseres da ist (Knochen ohne Gelenkpartner).
  *  `gruppen`: Gespräche aus `gruppenGespraech`; das erste kommt als zweites dran, das nächste in der Mitte.
- *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null }) {
+ *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt.
+ *  `nurFeld` („I“ …): nur Muskeln, je mit dem Namen und dieser einen Frage. */
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, nurFeld = null }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -271,7 +279,8 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
   const kandidaten = [];
   for (const [key, s] of vertreter) {
     if (erlaubt && !erlaubt.has(key)) continue;
-    const schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, erzaehlen, knochenArten, zufall });
+    let schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, erzaehlen, knochenArten, zufall });
+    if (nurFeld) schritte = s.typ === "muskel" ? nurDieses(schritte, nurFeld) : [];
     if (schritte.length < 2) continue; // nur Name: kein Gespräch
     kandidaten.push({ key, struktur: s, schritte });
   }

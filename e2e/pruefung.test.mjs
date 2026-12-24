@@ -573,3 +573,36 @@ test("Am Knochen: Tipp auf die Fläche zählt, danach ist das ganze Modell wiede
   assert.equal(await seite.locator("#karte").isVisible(), false);
   sauber(g);
 });
+
+test("Häufigste Lücke: Satz und Knopf in der Übersicht, dann fünf Minuten nur diese eine Frage; der Wiederholungsplan bleibt", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0.3 });
+  const { seite } = g;
+  await seite.evaluate(() => localStorage.setItem("lernatlas:pruefung-luecken", JSON.stringify([{ I: [3, 4] }, { I: [3, 4], U: [1, 4] }])));
+  await startePruefung(seite, { dauer: 5 });
+  const eine = async () => {
+    const vorher = await seite.locator("#pruefung-frage").innerText();
+    const erzaehlt = (await seite.evaluate(() => window.__atlas.pruefung.aktuell().schritt.art)) === "erzaehlen";
+    await seite.locator("#pruefung-weiss-nicht").click();
+    if (!erzaehlt) await seite.locator("#pruefung-weiter").click();
+    return vorher;
+  };
+  for (let i = 0; i < 3; i++) await eine();
+  await seite.locator("#pruefung").getByRole("button", { name: "Beenden" }).click();
+  await seite.getByText("In deinen letzten 3 Gesprächen fehlte am öftesten die Innervation.").waitFor();
+  const karten = () => seite.evaluate(() => localStorage.getItem("atlas.lernstand.v1"));
+  if (process.env.BILD) await seite.screenshot({ path: process.env.BILD });
+  await seite.getByRole("button", { name: "5 Minuten nur Innervation" }).click();
+  await seite.locator("#pruefung-frage").waitFor();
+  const fragen = [];
+  for (let i = 0; i < 4; i++) fragen.push(await eine());
+  assert.match(fragen[0], /^Zeigen Sie mir/);
+  assert.equal(fragen[1], "Nennen Sie die Innervation.");
+  assert.equal(fragen[3], "Nennen Sie die Innervation.");
+  const planVon = (roh) => JSON.stringify(JSON.parse(roh ?? "{}").karten ?? null);
+  const vorher = planVon(await karten());
+  await seite.locator("#pruefung").getByRole("button", { name: "Beenden" }).click();
+  await seite.locator("#pruefung-fertig").waitFor();
+  assert.equal(planVon(await karten()), vorher, "eine einzelne Frage bewertet nicht die ganze Karte");
+  assert.equal(await seite.evaluate(() => JSON.parse(localStorage.getItem("lernatlas:pruefung-luecken")).length), 3, "die kurze Runde zählt nicht als Gespräch");
+  sauber(g);
+});
