@@ -97,6 +97,34 @@ test("Einstieg über „Heute“, Fall richtig lösen: Erklärung, Quellen, Lös
   sauber(g);
 });
 
+test("Geschlossen, während die Ebenen noch laden: Danach sind genau die Ebenen von vorher an", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  let weiter;
+  const warte = new Promise((los) => (weiter = los));
+  await seite.route("**/nerven.glb*", async (weg) => (await warte, weg.continue()));
+  await seite.evaluate(async () => {
+    await window.__atlas.zeigeEbene("muskeln", true);
+    await window.__atlas.zeigeEbene("knochen", false);
+  });
+  const vorher = await ebenen(seite);
+  assert.deepEqual([vorher.muskeln, vorher.knochen, vorher.nerven], [true, false, false]);
+  const angefragt = seite.waitForRequest("**/nerven.glb*");
+  await seite.evaluate(() => window.__atlas.faelle.oeffne({ region: "obere Extremität" }));
+  await seite.locator('[data-schwierigkeit="1"]').click();
+  await seite.locator("#faelle-start").click(); // „Hängende Hand“ braucht die Nerven
+  await angefragt;
+  await seite.locator("#faelle-zu").click();
+  assert.deepEqual(await ebenen(seite), vorher, "gleich nach dem Schließen");
+  weiter();
+  await seite.waitForFunction(() => window.__atlas.viewer.ebenen.has("nerven"));
+  await seite.waitForTimeout(300);
+  assert.deepEqual(await ebenen(seite), vorher, "nach dem Laden");
+  const sichtbar = await seite.evaluate(() => [...window.__atlas.viewer.ebenen].filter(([, gruppe]) => gruppe.visible).map(([name]) => name));
+  assert.deepEqual(sichtbar, ["muskeln"], "am Modell");
+  sauber(g);
+});
+
 test("Falsch: „Das war: …“, nach drei Fehltipps „Ziel zeigen“, Karte zurück auf Fach 1", { timeout: 180_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
