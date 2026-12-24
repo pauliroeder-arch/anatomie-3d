@@ -45,7 +45,7 @@ Punkt 2 bis 10 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein e
 7. **Prüfungstermin mit Tagesportion** in „Heute“ (Entwurf `docs/superpowers/specs/2026-12-24-pruefungstermin-design.md`). **Nicht live.**
 8. **Gemerktes abfragen**: eigene Zeile in „Heute“. **Nicht live.**
 9. **Antwort-Chips quer am Handy** passen jetzt ohne Rollen. Der Fehler ist auch live. **Nicht live.**
-10. **Generalprobe (30 min) und „Zu zweit üben“** in der mündlichen Prüfung (Entwurf `docs/superpowers/specs/2026-12-24-generalprobe-zu-zweit-design.md`). **Nicht live.**
+10. **Generalprobe (30 min), „Zu zweit üben“ und Muskelgruppen aufzählen** in der mündlichen Prüfung (Entwurf `docs/superpowers/specs/2026-12-24-generalprobe-zu-zweit-design.md`). **Nicht live.**
 
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).

@@ -1,12 +1,13 @@
 // Blatt „Mündliche Prüfung üben“: Thema und Dauer wählen, Gespräch führen, Übersicht. Die Logik steht in pruefung.js;
 // hier nur Darstellung und Verdrahtung (Zeigen aus zeigen.js, Leitner/Heute über fortschritt). Texte nur per textContent.
 // Claude-Fähigkeiten (tts, dictation, sample) nur, wo `window.claude.use` sie liefert; nie Pflicht.
+import { baueMuskelnamen, erkenneMuskeln, muskelgruppen } from "./aufzaehlen.js";
 import { baueBewertungskontext } from "./bewertung.js";
 import { ladeEngstellen } from "./engstellen.js";
 import { imStoff, kapitelAus, kapitelId, terminVon } from "./heute.js";
 import { tagVon } from "./leitner.js";
 import { schluessel } from "./pruefen.js";
-import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, loesung, planeGespraech } from "./pruefung.js";
+import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
 import { gruppeVon } from "./region.js";
 import { erstelleZeigen } from "./zeigen.js";
@@ -285,6 +286,37 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     tippVorher = undefined;
   }
 
+  // ---------- Muskelgruppen aufzählen ----------
+  let alleGruppen = null;
+  let muskelnamen = null;
+  /** Gruppen für dieses Gespräch: im Kapitel eine, querbeet eine ab 10 und zwei ab 30 Minuten; nie außerhalb des Stoffs. */
+  function gruppenFuer(liste) {
+    const zahl = wahl.thema === "kapitel" ? 1 : wahl.thema === "querbeet" ? (wahl.dauer >= GENERALPROBE ? 2 : wahl.dauer >= 10 ? 1 : 0) : 0;
+    if (!zahl) return [];
+    alleGruppen ??= muskelgruppen(strukturen);
+    muskelnamen ??= baueMuskelnamen(strukturen);
+    const erlaubt = liste?.length ? new Set(liste) : null;
+    const offene = alleGruppen.filter((g) => !erlaubt || g.schluessel.every((k) => erlaubt.has(k)));
+    const aus = [];
+    while (aus.length < zahl && offene.length) aus.push(...offene.splice(Math.floor(zufall() * offene.length), 1));
+    return aus;
+  }
+  const idsVonStaemmen = (gruppe, namen) => gruppe.muskeln.filter((m) => namen.includes(m.name)).flatMap((m) => m.ids);
+  /** Genanntes leuchtet am Modell auf; nach der Antwort zeigt eine zweite Farbe, was gefehlt hat. */
+  function zeigeGenannte(schritt, { genannt, fehlt }, aufgeloest = false) {
+    const rollen = new Map(idsVonStaemmen(schritt.gruppe, genannt).map((id) => [id, "agonist1"]));
+    if (aufgeloest) for (const id of idsVonStaemmen(schritt.gruppe, fehlt)) rollen.set(id, "antagonist");
+    atlas.viewer?.zeigeRollen?.(rollen);
+  }
+  async function zeigeGruppe(a) {
+    const { gruppe } = a.schritt;
+    atlas.waehle?.(null, { karte: false });
+    await atlas.zeigeEbene?.("muskeln", true);
+    if (lauf?.aktuell !== a) return; // inzwischen weitergetippt
+    const rahmen = atlas.viewer?.rahmenVonObjekten?.(idsVonStaemmen(gruppe, gruppe.muskeln.map((m) => m.name)));
+    if (rahmen) atlas.viewer.fliegeZu(rahmen);
+  }
+
   // ---------- Start ----------
   /** Schwach (unterstes Fach) oder heute fällig. */
   function wackelt(key) {
@@ -303,7 +335,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const termin = probe && wahl.thema === "querbeet" ? terminVon(fortschritt.heute(), tagVon(fortschritt.jetzt())) : null;
     if (termin) liste = strukturen.filter((s) => imStoff(termin, s, gruppeVon(s))).map(schluessel);
     const zuerst = probe ? [...idsVonKey.keys()].filter((k) => wackelt(k)) : [];
-    const plan = planeGespraech({ strukturen, schluesselListe: liste, zuerst, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon });
+    const gruppen = gruppenFuer(liste).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
+    const plan = planeGespraech({ strukturen, schluesselListe: liste, zuerst, gruppen, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon });
     if (!plan.length) {
       meldung.textContent = "Dazu gibt es noch kein Gespräch – wähle ein anderes Thema.";
       return;
@@ -338,6 +371,18 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function wachse(feld) {
     feld.style.height = "";
     if (feld.scrollHeight) feld.style.height = `${feld.scrollHeight + 2}px`;
+  }
+
+  /** Text geändert (getippt oder diktiert): Feld wächst mit; beim Aufzählen zählt und leuchtet Erkanntes sofort. */
+  function geaendert(feld) {
+    wachse(feld);
+    const s = lauf?.aktuell?.schritt;
+    if (s?.art !== "gruppe") return;
+    const r = s.erkenne(feld.value);
+    zeigeGenannte(s, r);
+    const text = `${r.genannt.length} von ${s.gruppe.muskeln.length} genannt`;
+    const stand = el("pruefung-genannt");
+    if (stand && stand.textContent !== text) stand.textContent = text;
   }
 
   function kopfZeile(a) {
@@ -380,7 +425,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (lauf.rueck) blatt.append(fussZeile(lauf.rueck, a));
     el("pruefung-titel").textContent = "Mündliche Prüfung";
     zeitBand();
+    const gruppe = a.schritt.art === "gruppe";
+    if (!gruppe) atlas.viewer?.zeigeRollen?.(null);
+    else if (lauf.rueck) zeigeGenannte(a.schritt, a.schritt.erkenne(lauf.rueck.antwort), true);
     if (!lauf.rueck) {
+      if (gruppe) zeigeGruppe(a);
       if (a.schritt.art === "erkennen") zeigeStruktur(s);
       else if (a.schritt.art === "zeigen") atlas.waehle?.(null, { karte: false });
       else if (a.schritt.art === "frei" && s.typ === "punkt") zeigeStruktur(s);
@@ -471,7 +520,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     feld.setAttribute("autocomplete", "off");
     feld.setAttribute("spellcheck", "false");
     feld.placeholder = a.schritt.art === "uai" ? "z. B. Ursprung …, Ansatz …" : "Deine Antwort";
-    feld.addEventListener("input", () => wachse(feld));
+    feld.addEventListener("input", () => geaendert(feld));
     feld.addEventListener("focus", () => fenster.setTimeout(() => feld.scrollIntoView?.({ block: "nearest" }), 250));
     feld.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
@@ -483,6 +532,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     zeile.append(feld);
     if (faehig.dictation) zeile.append(mikrofon(feld));
     teile.push(zeile);
+    if (a.schritt.art === "gruppe") {
+      const stand = bau("p", "pruef-hinweis pruef-genannt", `0 von ${a.schritt.gruppe.muskeln.length} genannt`);
+      stand.id = "pruefung-genannt";
+      stand.setAttribute("role", "status");
+      teile.push(stand);
+    }
     const h = diktierHinweis();
     if (h) teile.push(h);
     const reihe = bau("div", "pruef-knoepfe");
@@ -527,7 +582,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     d.onState?.(({ state }) => stand(state === "listening" || state === "starting"));
     const setze = (wert) => {
       feld.value = wert;
-      wachse(feld);
+      geaendert(feld);
     };
     d.onPartial?.(({ text }) => setze(`${basis}${text}`));
     d.onFinal?.(({ text }) => {
@@ -655,6 +710,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     stoppeSprache();
     fenster.clearInterval(lauf.takt);
     atlas.viewer?.setzeMarkStil?.("karmin");
+    atlas.viewer?.zeigeRollen?.(null);
     atlas.quizZeige?.(null);
     atlas.waehle?.(null, { karte: false });
     stelleEbenenWiederHer();
@@ -664,8 +720,9 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (!lauf.gemeldet) {
       lauf.gemeldet = true;
       for (const z of lauf.zaehlt ? u.zeilen : []) {
-        fortschritt.bewerte(z.key, NOTE[z.status]);
-        fortschritt.meldeAntwort({ kapitel: kapitelId(z.struktur), richtig: z.status === "sicher" });
+        const gruppe = z.struktur.typ === "gruppe"; // zählt für das Tagesziel, hat aber keine eigene Karteikarte
+        if (!gruppe) fortschritt.bewerte(z.key, NOTE[z.status]);
+        fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: "muskel", region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
       }
     }
     teile.push(bau("p", "pruef-prozent", lauf.zuZweit ? `${u.fragen.sass} von ${u.fragen.gesamt} Fragen saßen` : `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
@@ -706,6 +763,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     gibTippsFrei();
     stoppeSprache();
     atlas.viewer?.setzeMarkStil?.("karmin");
+    atlas.viewer?.zeigeRollen?.(null);
     atlas.quizZeige?.(null);
     schliesse({ fokus: false });
   }
@@ -761,6 +819,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     gibTippsFrei();
     stoppeSprache();
     atlas.viewer?.setzeMarkStil?.("karmin");
+    atlas.viewer?.zeigeRollen?.(null);
     atlas.quizZeige?.(null);
     stelleEbenenWiederHer();
     offen = false;

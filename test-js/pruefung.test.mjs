@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { baueBewertungskontext } from "../app/js/bewertung.js";
 import { schluessel } from "../app/js/pruefen.js";
-import { teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE } from "../app/js/pruefung.js";
+import { teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE, gruppenGespraech } from "../app/js/pruefung.js";
+import { baueMuskelnamen, erkenneMuskeln, muskelgruppen } from "../app/js/aufzaehlen.js";
 
 const daten = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
 const engstellen = JSON.parse(readFileSync(new URL("../app/data/engstellen.json", import.meta.url), "utf8")).engstellen;
@@ -308,4 +309,31 @@ test("Zu zweit: jede Frage aus dem ganzen Vorrat hat eine Lösung", () => {
     if (x.seite === "links") continue;
     for (const schritt of schritteFuer(x, { ...opt(), partnerVon: () => partner })) assert.ok(loesung(x, schritt).some((l) => l.text.length > 1), `${x.id}: ${schritt.id}`);
   }
+});
+
+test("Aufzählen: Gruppe als zweites Gespräch im Zeitbudget; vollständig ist sicher, Lücke und Fremdes nicht; nie unter „wiederholen“", () => {
+  const namen = baueMuskelnamen(strukturen);
+  const gruppe = muskelgruppen(strukturen).find((g) => g.titel === "Adduktoren");
+  const g = gruppenGespraech(gruppe, (text) => erkenneMuskeln(text, gruppe, namen));
+  const plan = planeGespraech({ strukturen, schluesselListe: gruppe.schluessel, gruppen: [g], dauer: 10, zufall: nieZeigen, kontext, engstellen });
+  assert.equal(plan[1].key, "gruppe:Adduktoren");
+  assert.equal(plan.filter((p) => p.struktur.typ === "gruppe").length, 1);
+  assert.ok(plan.reduce((n, p) => n + dauerVon(p.schritte), 0) <= 600);
+  const frage = (antwort) => {
+    const p = erstellePruefung({ plan: [g], dauer: 5, uhr: () => 0, kontext, quellen: daten.quellen });
+    const r = p.antworte(antwort);
+    p.weiter();
+    return { r, u: p.uebersicht() };
+  };
+  const ganz = frage("Adductor longus, brevis, magnus, Pectineus, Gracilis, Obturatorius externus");
+  assert.equal(ganz.r.sicher, true);
+  assert.equal(ganz.u.zeilen[0].status, "sicher");
+  const halb = frage("Gracilis, Pectineus, Sartorius");
+  assert.equal(halb.r.sicher, false);
+  assert.deepEqual(halb.r.felder[0].zeilen.map((z) => z.art), ["getroffen", "luecke", "ueberzaehlig"]);
+  assert.match(halb.r.felder[0].zeilen[2].text, /M\.\ssartorius: gehört zu „Kniegelenkmuskeln“/);
+  assert.equal(halb.u.zeilen[0].status, "luecke");
+  assert.deepEqual(halb.u.wiederholen, []);
+  assert.equal(frage("").u.zeilen[0].status, "nicht");
+  assert.match(loesung(g.struktur, g.schritte[0])[0].text, /M\. gracilis/);
 });

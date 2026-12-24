@@ -19,5 +19,13 @@ Idee 5 aus `docs/recherche/2026-12-22-wettbewerb.md`. Beides steckt im Blatt „
 - Ende: „6 von 9 Fragen saßen“ statt Kernbegriffen, denn die App hat keine Antwort gelesen.
 - Diktat, Textfeld und „Ausführliche Rückmeldung“ entfallen.
 
+## Muskelgruppen aufzählen (Idee 8)
+- Eine Frage „Zählen Sie auf: Adduktoren.“ im Gespräch: im Kapitel eine, querbeet eine ab 10 und zwei ab 30 Minuten.
+- Gruppen sind die Muskelgruppen des Skripts ab drei Muskeln; Teile („Pars spinalis“) zählen als ein Muskel.
+- Beim Tippen oder Diktieren zählt „3 von 6 genannt“ mit, und die genannten Muskeln leuchten blau auf. Kurzformen
+  („Adductor longus, brevis“), Deutsch und Tippfehler zählen, ebenso Text ohne Kommas.
+- Danach: Fehlendes orange am Modell und als Zeile, Fremdes mit „gehört zu …“.
+- Zählt für das Tagesziel, bekommt aber keine Karteikarte.
+
 ## Nicht dabei
 Keine Note, keine Punkte, keine Verbindung zweier Geräte.

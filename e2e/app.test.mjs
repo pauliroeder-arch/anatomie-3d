@@ -1225,7 +1225,7 @@ test("Isoliert: Alles zeigen, Esc und Ebenen", { timeout: 90_000 }, async (t) =>
   await feld.press("Escape");
   assert.equal(await isoliert(seite), null);
   const knochenZahl = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen.filter(
-    (s) => s.typ === "knochen",
+    (s) => s.typ === "knochen" || (s.typ === "band" && s.ebene === "knochen"), // dazu die Rippenknorpel
   ).length;
   assert.equal((await sichtbareNetze(seite)).length, knochenZahl);
   assert.equal(await seite.locator("#isoliert").isVisible(), false);

@@ -108,6 +108,8 @@ Zu **Anki**: In einer Umfrage im ersten Studienjahr kamen **75 % nie oder selten
 - **Warum:** [B] Medizinstudierende schätzten ihre praktische Anatomieprüfung schlecht ein ([Studie](https://eprints.whiterose.ac.uk/127819)); Schwächere überschätzen sich eher ([Studie](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10607382/)). Dass die Abfrage selbst Noten verbessert, ist **nicht belegt**, daher Platz 10.
 - **Bei uns:** nur in der Prüfung und abschaltbar. „Sicher, aber falsch“ kommt früher wieder. Geraten und richtig zählt nicht als „Gut“.
 
+**Stand 24.12.:** gebaut sind 1, 5, 6, 8 und 9. Offen sind 2, 3 (Ringe würden schrumpfen: Entscheidung offen), 4, 7 und 10.
+
 **Vorschlag zur Reihenfolge beim Bauen [E]:** 6 → 3 → 9 → 2 → 1. Idee 2 ändert das Speicherformat, darum vor 1 und erst nach der Sicherung (6).
 **Schon geplant, durch die Recherche bestätigt:** Offline (P7), Aussprache (P3), Links für Lehrkräfte (P8).
 

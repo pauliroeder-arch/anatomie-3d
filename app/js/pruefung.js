@@ -13,10 +13,10 @@ export const GENERALPROBE = 30;
 export const URTEILE = { sass: 2, luecke: 1, fehlt: 0 };
 export const STANDARD_DAUER = 10;
 /** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
-export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40 };
+export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60 };
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung" };
 
 const MARKEN = /(?:\b(Ursprung|Urspr(?:ü|ue)nge|entspringt|Ansatz|Ans(?:ä|ae)tze|setzt\s+an|inseriert|Innervation|innerviert)\b|(?:^|[\s,;.])([UAI])\s*:)\s*:?/gi;
 const MARKE_FELD = (m) => {
@@ -136,6 +136,26 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
 /** Wie viele Sekunden das Gespräch zu einer Struktur etwa dauert. */
 export const dauerVon = (schritte) => schritte.reduce((n, s) => n + (SEKUNDEN[s.art === "frei" ? (s.nachfrage ? "nachfrage" : "funktion") : s.art] ?? 30), 0);
 
+/** Gespräch zu einer Muskelgruppe (aufzaehlen.js): eine einzige Frage. `erkenne(text)` liefert genannt, fehlt und fremd. */
+export function gruppenGespraech(gruppe, erkenne) {
+  return {
+    key: gruppe.id,
+    struktur: { id: gruppe.id, typ: "gruppe", latein: gruppe.titel, region: gruppe.region, kern: [], mehr: [], quellen: ["zusammenfassung"] },
+    schritte: [{ id: "gruppe", art: "gruppe", feld: "gruppe", gruppe, erkenne, frage: `Zählen Sie auf: ${gruppe.titel}.` }],
+  };
+}
+
+/** Bewertung einer Aufzählung: sicher ist sie nur vollständig und ohne Fremdes. */
+function bewerteGruppe({ genannt, fehlt, fremd }) {
+  const begriffe = (namen) => namen.map((begriff) => ({ begriff, pflicht: true }));
+  return {
+    getroffen: begriffe(genannt), fehlt: begriffe(fehlt), teilweise: [], verwechselt: [], unerkannt: [],
+    ueberzaehlig: fremd.map((f) => ({ begriff: f.name, hinweis: f.gehoertZu ? `gehört zu „${f.gehoertZu}“` : "gehört nicht dazu" })),
+    sicher: !fehlt.length && !fremd.length,
+    anteil: genannt.length / Math.max(1, genannt.length + fehlt.length),
+  };
+}
+
 // ---------------------------------------------------------------- Auswahl
 
 const mische = (liste, zufall) => {
@@ -164,6 +184,7 @@ export function loesung(struktur, schritt) {
     const alle = schritt.mindestens < schritt.erwartet.length;
     return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }];
   }
+  if (schritt.art === "gruppe") return [{ titel: `${schritt.gruppe.muskeln.length} Muskeln`, text: schritt.gruppe.muskeln.map((m) => m.name).join(", ") }];
   const roh = kernWerte(struktur.kern);
   return schritt.felder.flatMap((feld) => {
     if (["U", "A", "I"].includes(feld)) return roh[feld] ? [{ titel: FELD_TITEL[feld], text: roh[feld].replace(/\*\*/g, "") }] : [];
@@ -173,8 +194,9 @@ export function loesung(struktur, schritt) {
 
 /** Die Gespräche für ein Thema und eine Dauer. `schluesselListe`: Kandidaten (Struktur-Schlüssel); leer = alle abfragbaren.
  *  Strukturen ohne mehr als einen Schritt zählen nur, wenn nichts Besseres da ist (Knochen ohne Gelenkpartner).
+ *  `gruppen`: Gespräche aus `gruppenGespraech`; das erste kommt als zweites dran, das nächste in der Mitte.
  *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon }) {
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -190,7 +212,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, dauer = ST
     if (schritte.length < 2) continue; // nur Name: kein Gespräch
     kandidaten.push({ key, struktur: s, schritte });
   }
-  const budget = dauer * 60;
+  const budget = dauer * 60 - (kandidaten.length ? gruppen.length * SEKUNDEN.gruppe : 0);
   const plan = [];
   let summe = 0;
   for (const k of bevorzuge(mische(kandidaten, zufall), new Set(zuerst))) {
@@ -200,6 +222,8 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, dauer = ST
     summe += d;
     if (summe >= budget) break;
   }
+  const mitte = Math.ceil(plan.length / 2);
+  gruppen.forEach((g, n) => plan.splice(n === 0 ? 1 : mitte + n, 0, g));
   return plan;
 }
 
@@ -217,6 +241,13 @@ export function kartenzeilen(struktur, feld, quellen = {}) {
 /** Eine Bewertung → ruhige Zeilen: `{ art: "getroffen" | "luecke" | "teilweise" | "verwechslung" | "ueberzaehlig", text }`. */
 export function zeilenAus(r, feld) {
   const z = [];
+  if (feld === "gruppe") {
+    const namen = (liste) => liste.map((x) => x.begriff.replace(/^(Mm?\.) /, "$1\u00a0")).join(", "); // „M.“ steht nie allein am Zeilenende
+    if (r.getroffen.length) z.push({ art: "getroffen", text: namen(r.getroffen) });
+    if (r.fehlt.length) z.push({ art: "luecke", text: `${r.fehlt.length === 1 ? "Fehlt" : "Fehlen"}: ${namen(r.fehlt)}` });
+    for (const u of r.ueberzaehlig) z.push({ art: "ueberzaehlig", text: `${namen([u])}: ${u.hinweis}` });
+    return z;
+  }
   for (const g of r.getroffen.filter((x) => x.pflicht !== false)) z.push({ art: "getroffen", text: g.begriff });
   for (const f of r.fehlt) {
     const teil = r.teilweise.find((t) => t.begriff === f.begriff);
@@ -318,6 +349,8 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     if (s.art === "liste") {
       const r = bewerteListe({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens });
       ergebnisse.push({ feld: s.feld, r });
+    } else if (s.art === "gruppe") {
+      ergebnisse.push({ feld: s.feld, r: bewerteGruppe(s.erkenne(t)) });
     } else if (s.art === "uai") {
       const alle = bewerteUAI({ antwort: t, struktur, kontext, felder: s.felder });
       for (const f of s.felder) ergebnisse.push({ feld: f, r: alle[f] });
@@ -424,7 +457,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       zeilen.push({ key: p.key, struktur: p.struktur, status, anteil, treffer: t, gesamt: g, luecken: felder.filter((f) => !f.sicher).map((f) => f.titel) });
     }
     const rang = { nicht: 0, luecke: 1, sicher: 2 };
-    const wiederholen = zeilen.filter((z) => z.status !== "sicher").sort((a, b) => rang[a.status] - rang[b.status] || a.anteil - b.anteil).slice(0, 3);
+    const wiederholen = zeilen.filter((z) => z.status !== "sicher" && z.struktur.typ !== "gruppe").sort((a, b) => rang[a.status] - rang[b.status] || a.anteil - b.anteil).slice(0, 3);
     const eintraege = protokoll.flatMap((p) => p.eintraege);
     const fragen = { sass: eintraege.filter((e) => e.felder.every((f) => f.sicher)).length, gesamt: eintraege.length };
     return { zeilen, wiederholen, fragen, getroffenProzent: gesamt ? Math.round((treffer / gesamt) * 100) : 0, besprochen: zeilen.length };

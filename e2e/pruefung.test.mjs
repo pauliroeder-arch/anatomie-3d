@@ -425,3 +425,40 @@ test("Zu zweit: Mit „Zählt für meinen Lernstand“ landet das Urteil im eige
   await seite.waitForFunction(() => Object.values(JSON.parse(localStorage.getItem("atlas.lernstand.v1") ?? "{}").karten ?? {}).some((k) => k.fach === 1));
   sauber(g);
 });
+
+test("Aufzählen: Genanntes leuchtet beim Tippen auf, danach steht da, was fehlt und was nicht dazugehört", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await seite.evaluate(() => {
+    const v = window.__atlas.viewer, alt = v.zeigeRollen.bind(v);
+    v.zeigeRollen = (r) => { window.__rollen = r ? [...r] : []; alt(r); };
+    window.__atlas.pruefung.oeffne();
+  });
+  await seite.locator("[data-thema=kapitel]").click();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Adduktoren" });
+  await seite.locator('[data-dauer="5"]').click();
+  await seite.locator("#pruefung-start").click();
+  for (let i = 0; i < 12 && !/^Zählen Sie auf/.test(await seite.locator("#pruefung-frage").innerText()); i++) {
+    await seite.locator("#pruefung-weiss-nicht").click();
+    await seite.locator("#pruefung-weiter").click();
+  }
+  assert.equal(await seite.locator("#pruefung-frage").innerText(), "Zählen Sie auf: Adduktoren.");
+  assert.equal(await seite.locator("#pruefung-genannt").innerText(), "0 von 6 genannt");
+  await seite.locator("#pruefung-antwort").fill("Adductor longus, brevis, Gracilis, Sartorius");
+  assert.equal(await seite.locator("#pruefung-genannt").innerText(), "3 von 6 genannt");
+  assert.deepEqual((await seite.evaluate(() => window.__rollen)).map(([id, r]) => `${id} ${r}`).sort(), ["adductor-brevis-r agonist1", "adductor-longus-r agonist1", "gracilis-r agonist1"]);
+  await seite.locator("#pruefung-antworten").click();
+  const text = await seite.locator("#pruefung-rueck").innerText();
+  assert.match(text, /Fehlen: M\.\sobturatorius externus, M\.\spectineus, M\.\sadductor magnus/);
+  assert.match(text, /M\.\ssartorius: gehört zu „Kniegelenkmuskeln“/);
+  const rollen = new Map(await seite.evaluate(() => window.__rollen));
+  assert.equal(rollen.get("pectineus-r"), "antagonist");
+  await seite.locator("#pruefung-weiter").click();
+  assert.deepEqual(await seite.evaluate(() => window.__rollen), [], "die Farben enden mit der Frage");
+  if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
+  assert.match(await seite.locator(".pruef-uebersicht").innerText(), /Adduktoren/);
+  assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), false, "Ebenen wie vorher");
+  await seite.waitForFunction(() => localStorage.getItem("atlas.lernstand.v1"));
+  assert.equal(await seite.evaluate(() => localStorage.getItem("atlas.lernstand.v1").includes("gruppe:")), false);
+  sauber(g);
+});

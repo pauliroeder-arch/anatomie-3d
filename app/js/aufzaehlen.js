@@ -1,0 +1,106 @@
+// „Zählen Sie auf: Adduktoren.“ Muskelgruppen aus dem Skript frei aufzählen (Idee 8 der Recherche). Rein, ohne DOM.
+// Erkannt wird Wort für Wort, damit auch Diktiertes ohne Kommas zählt, dazu Kurzformen wie „Adductor longus, brevis, magnus“.
+import { normalisiere } from "./text.js";
+import { damerau } from "./suche.js";
+import { grenze, schluessel } from "./pruefen.js";
+
+export const MINDEST_MUSKELN = 3; // kleinere Gruppen lohnen keine Aufzählung
+const UEBERFLUESSIG = new Set(["m", "mm", "musculus", "musculi", "muskel", "und", "dann", "noch", "der", "die", "das", "aeh", "auch", "sowie"]);
+/** Ortsangaben am Namensende, die in ihrer Gruppe niemand mitsagen muss („Obliquus externus“, „Biceps“). */
+const ORT = new Set(["abdominis", "femoris", "brachii", "manus", "lumborum", "dorsi", "latae"]);
+
+/** Vergleichswörter; „Bizeps“ = „Biceps“. */
+const woerterAus = (text) => normalisiere(text).split(" ").filter((w) => w && !UEBERFLUESSIG.has(w)).map((w) => w.replace(/[kz]/g, "c"));
+/** „M. deltoideus, Pars spinalis“ → „M. deltoideus“: Aufgezählt wird der Muskel, nicht seine Teile. */
+export const stammname = (latein) => latein.split(",")[0].trim();
+const gruppeVonMuskel = (s) => (s.mehr ?? []).map((z) => /^\*\*Gruppe:\*\*\s*(.+)$/.exec(z)?.[1]?.trim()).find(Boolean) ?? null;
+
+/** Muskelgruppen aus dem Skript mit mindestens drei Muskeln, in Datenreihenfolge:
+ *  [{ id, titel, region, muskeln: [{ name, ids }], schluessel }] (`ids`: rechte oder unpaare Teile). */
+export function muskelgruppen(strukturen) {
+  const gruppen = new Map();
+  for (const s of strukturen) {
+    const titel = s.typ === "muskel" && s.im_skript !== false && s.seite !== "links" ? gruppeVonMuskel(s) : null;
+    if (!titel) continue;
+    if (!gruppen.has(titel)) gruppen.set(titel, { id: `gruppe:${titel}`, titel, region: s.region, muskeln: new Map(), schluessel: [] });
+    const g = gruppen.get(titel), name = stammname(s.latein);
+    if (!g.muskeln.has(name)) g.muskeln.set(name, { name, ids: [] });
+    g.muskeln.get(name).ids.push(s.id);
+    g.schluessel.push(schluessel(s));
+  }
+  return [...gruppen.values()].map((g) => ({ ...g, muskeln: [...g.muskeln.values()] })).filter((g) => g.muskeln.length >= MINDEST_MUSKELN);
+}
+
+/** Alle Muskelnamen mit den Stämmen, die sie meinen: Latein, Deutsch und Gruppennamen („Quadriceps“ meint vier). */
+export function baueMuskelnamen(strukturen) {
+  const namen = new Map(); // Vergleichsform → Set der Stämme
+  const heimat = new Map(); // Stamm → Gruppe, für „gehört zu …“
+  const merke = (text, stamm) => {
+    const form = woerterAus(text).join(" ");
+    if (form.length < 4) return;
+    if (!namen.has(form)) namen.set(form, new Set());
+    namen.get(form).add(stamm);
+  };
+  for (const s of strukturen) {
+    if (s.typ !== "muskel" || s.seite === "links") continue;
+    const stamm = stammname(s.latein);
+    merke(stamm, stamm);
+    if (s.latein === stamm && s.deutsch) merke(s.deutsch, stamm);
+    for (const b of s.suchbegriffe ?? []) merke(b, stamm);
+    if (!heimat.has(stamm)) heimat.set(stamm, gruppeVonMuskel(s) ?? s.region ?? "");
+  }
+  return { namen: [...namen].map(([form, staemme]) => ({ form, laenge: form.split(" ").length, staemme: [...staemme] })), heimat };
+}
+
+/** Namen, die nur innerhalb dieser Gruppe eindeutig sind: ohne Ortsangabe am Ende. */
+function kurznamen(gruppe) {
+  const zahl = new Map();
+  for (const { name } of gruppe.muskeln) {
+    const w = woerterAus(name);
+    if (w.length < 2 || !ORT.has(w.at(-1))) continue;
+    const form = w.slice(0, -1).join(" ");
+    zahl.set(form, [...(zahl.get(form) ?? []), name]);
+  }
+  return [...zahl].filter(([, s]) => s.length === 1).map(([form, staemme]) => ({ form, laenge: form.split(" ").length, staemme }));
+}
+
+/** Was wurde genannt? `{ genannt, fehlt, fremd: [{ name, gehoertZu }] }`, Namen als Stämme, in der Reihenfolge des Nennens. */
+export function erkenneMuskeln(text, gruppe, muskelnamen) {
+  const erwartet = new Set(gruppe.muskeln.map((m) => m.name));
+  const namen = [...kurznamen(gruppe), ...muskelnamen.namen];
+  const w = woerterAus(text);
+  const alle = new Set();
+  /** Bester Name, der bei diesen Wörtern beginnt: viele Wörter und wenig Tippfehler; bei Gleichstand der aus der Gruppe. */
+  const beste = (ab) => {
+    let bester = null;
+    for (const n of namen) {
+      if (n.laenge > ab.length) continue;
+      const g = grenze(n.form.length);
+      const d = damerau(ab.slice(0, n.laenge).join(" "), n.form, g);
+      if (d > g) continue;
+      const wert = d - 2 * n.laenge - (n.staemme.every((s) => erwartet.has(s)) ? 0.5 : 0);
+      if (!bester || wert < bester.wert) bester = { ...n, wert };
+    }
+    return bester;
+  };
+  let vorher = null; // Wörter des zuletzt erkannten Namens, für „… longus, brevis“
+  for (let i = 0; i < w.length; ) {
+    const kurz = vorher?.length > 1 ? beste([...vorher.slice(0, -1), w[i]]) : null;
+    const treffer = beste(w.slice(i));
+    if (treffer) {
+      treffer.staemme.forEach((s) => alle.add(s));
+      vorher = treffer.form.split(" ");
+      i += treffer.laenge;
+    } else if (kurz && kurz.laenge === vorher.length) {
+      kurz.staemme.forEach((s) => alle.add(s));
+      vorher = kurz.form.split(" ");
+      i += 1;
+    } else i += 1;
+  }
+  const genannt = [...alle].filter((s) => erwartet.has(s));
+  return {
+    genannt,
+    fehlt: gruppe.muskeln.map((m) => m.name).filter((s) => !alle.has(s)),
+    fremd: [...alle].filter((s) => !erwartet.has(s)).map((name) => ({ name, gehoertZu: muskelnamen.heimat.get(name) ?? "" })),
+  };
+}
