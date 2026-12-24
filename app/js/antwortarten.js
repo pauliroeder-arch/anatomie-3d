@@ -6,6 +6,7 @@ import { baueArtWahl, zeigeKarteikarte, zeigeSchritte } from "./antwortblatt.js"
 import { erstelleZeigen, UMFELD } from "./zeigen.js";
 import { schluessel } from "./pruefen.js";
 import { ART_NAME } from "./quiz.js";
+import { FALSCHER_NAME, FEHLTIPP } from "./verwechslungen.js";
 
 const TIEF_ANTEIL = 0.08; // so wenige Sichtlinien dürfen das Ziel treffen, damit es als „in der Tiefe“ gilt
 const SPEICHER_KEY = "lernatlas:antwortart";
@@ -121,7 +122,10 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             modus: schritt.modus,
             ebenen: schritt.ebenen,
             mindestens: schritt.mindestens,
-            beiFehl: ({ name, hilfe }) => api.fehltipp(name, hilfe),
+            beiFehl: ({ key: getippt, name, hilfe }) => {
+              if (schritt.name === "name" && getippt.split(":")[0] === struktur.typ) atlas.verwechslungen?.merke(schluessel(struktur), getippt, FEHLTIPP);
+              api.fehltipp(name, hilfe);
+            },
             beiAuswahl: ({ anzahl }) => api.auswahl(anzahl),
             beiFertig: (erg) => {
               atlas.quizUeberblick?.(false);
@@ -160,6 +164,11 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
           zeigen.abbrechen();
           const richtig = ergebnisse.every((e) => e.richtig);
           const fehl = ergebnisse.some((e) => (e.fehl ?? 0) > 0);
+          if (nameIndex >= 0) {
+            const e = ergebnisse[nameIndex];
+            if (e.richtig && !e.fehl) atlas.verwechslungen?.gewusst(schluessel(struktur));
+            else if (!e.richtig) atlas.verwechslungen?.merke(schluessel(struktur), schritte[nameIndex].chips?.find((c) => !c.richtig && c.text === e.antwort)?.key, FALSCHER_NAME);
+          }
           beiErgebnis({
             wertungen: schritte.map((s, i) => ({ feld: s.name, antwort: ergebnisse[i].antwort, richtig: ergebnisse[i].richtig, hinweis: ergebnisse[i].hinweis ?? "", eingegeben: ergebnisse[i].eingegeben !== false })),
             fragenDaten: { ...fragenDaten, felder: schritte.map((s) => ({ name: s.name, titel: s.titel, loesung: s.loesung, pruefung: "auto" })) },

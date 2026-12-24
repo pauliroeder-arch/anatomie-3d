@@ -21,6 +21,8 @@ import { verbindeInfo } from "./info.js";
 import { erstelleStart } from "./start.js";
 import { erstelleVerlauf } from "./verlauf.js";
 import { erstelleMerken } from "./merken.js";
+import { erstelleVerwechslungen } from "./verwechslungen.js";
+import { erstelleVergleich } from "./vergleichblatt.js";
 import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js";
 import { erstelleTastatur } from "./tastatur.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
@@ -157,7 +159,7 @@ const gefaesse = erstelleGefaesse({
   atlas, ui, meldungen, ladeModell: () => ladeBytes("gefaesse"), springe: (id) => waehleAusKarte(id), knoepfe: (id, titel) => namensKnoepfe(id, titel),
   gesperrt: () => ohneGefaesse(),
   ruht: () =>
-    isolierung.an || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.physiologie?.offen()),
+    isolierung.an || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
 });
 atlas.gefaesse = gefaesse;
 
@@ -406,6 +408,7 @@ function gemerkteTreffer() {
 }
 
 /** Gemerkte Strukturen (für die Runde „Gemerktes abfragen“ in „Heute“), neu Gemerktes zuerst. */
+atlas.verwechslungen = erstelleVerwechslungen(); // im Quiz vertauschte Paare
 atlas.gemerkte = () => merken.liste().map((id) => atlas.struktur(id)).filter(Boolean);
 
 /** Bewegungen als Treffer der Suche („Knieflexion“); im Quiz nicht (sie verrieten Muskeln und Namen). */
@@ -816,6 +819,7 @@ async function ladeInhalte() {
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
+    atlas.vergleich = erstelleVergleich({ atlas, strukturen: atlas.daten.strukturen }); // Verwechslungs-Trainer
     atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
     await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar
     // Physiologie-Lektion (Entwurf): nur mit `?physio` in der Adresse, sonst wird nichts davon geladen

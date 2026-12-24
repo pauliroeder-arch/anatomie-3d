@@ -287,6 +287,22 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       }
       teile.push(block("schwach", abschnitt("Hier lohnt sich Üben", liste)));
     }
+    // Im Quiz Vertauschtes: erst vergleichen, dann beide abfragen. Nur, was auch abgefragt werden kann.
+    const abfragbar = new Set(alleSchluessel);
+    const vertauscht = (atlas.verwechslungen?.liste() ?? []).filter((v) => atlas.vergleich && v.paar.every((k) => abfragbar.has(k))).slice(0, 3);
+    if (vertauscht.length) {
+      const liste = bau("div", "heute-liste");
+      for (const { paar, anzahl } of vertauscht) {
+        const titel = bau("span", "");
+        const namen = paar.map((k) => k.slice(k.indexOf(":") + 1));
+        titel.append(bau("em", "", namen[0]), dokument.createTextNode(" oder "), bau("em", "", namen[1]));
+        liste.append(zeile({ titel, sub: anzahl === 1 ? "einmal verwechselt" : `${anzahl}-mal verwechselt`, klasse: "gemerkt", name: `paar-${paar.join("|")}`, aktion: () => {
+          schliesse({ fokus: false });
+          atlas.vergleich.oeffne(paar, { beiAbfragen: () => startRunde({ schluessel: paar, nur: paar }, null) });
+        } }));
+      }
+      teile.push(block("vertauscht", abschnitt("Leicht verwechselt", liste)));
+    }
     // Mit dem Stern Gemerktes: eigene Liste, eigene Runde
     const gemerkt = vorrat(atlas.gemerkte?.() ?? [], ALLE_EBENEN).map((e) => e.schluessel);
     if (gemerkt.length) {

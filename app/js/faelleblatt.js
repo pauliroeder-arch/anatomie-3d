@@ -448,6 +448,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     if (!faelle.length) return false;
     atlas.heute?.schliesse?.({ fokus: false });
     atlas.pruefung?.schliesse?.({ fokus: false });
+    atlas.vergleich?.schliesse({ fokus: false });
     atlas.bewegung?.schliesse?.();
     atlas.touren?.beende?.();
     atlas.tasten?.beende();

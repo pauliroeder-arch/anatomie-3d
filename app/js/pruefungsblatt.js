@@ -790,6 +790,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.tasten?.beende();
     if (!offen) {
       atlas.faelle?.schliesse({ fokus: false });
+      atlas.vergleich?.schliesse({ fokus: false });
       atlas.bewegung?.schliesse();
       atlas.karteWeicht?.(); // sie läge am Handy über dem Blatt und verriete sonst den Namen
     }

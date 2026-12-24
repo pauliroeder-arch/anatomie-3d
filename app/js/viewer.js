@@ -86,6 +86,7 @@ const ROLLEN_LOOK = {
   synergist: { farbe: "#a9d8f2", st: 0.34, muster: 0 },
   antagonist: { farbe: "#d99a5b", st: 0.6, muster: 1 },
 };
+const PRUEFBLAETTER = ["pruefung", "vergleich"]; // Blätter in der Form der mündlichen Prüfung: das Modell bleibt darüber frei
 const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
 const MARK_EIS = 0x8fd0f5; // Quiz: Eis-Blau statt Karmin (Rot wirkt dort wie ein Fehler)
@@ -386,8 +387,7 @@ class Viewer {
     }
     if (karteEl) new MutationObserver(() => this.aktualisiereRand()).observe(karteEl, { attributes: true, attributeFilter: ["hidden"] });
     // Prüfungsblatt auf, zu, höher (Rückmeldung) oder über der Tastatur: das Gefragte bleibt ganz im freien Teil darüber.
-    const pruefung = document.getElementById("pruefung");
-    if (pruefung) {
+    for (const pruefung of PRUEFBLAETTER.map((id) => document.getElementById(id)).filter(Boolean)) {
       const folge = () => this.#folgePruefung();
       new ResizeObserver(folge).observe(pruefung);
       new MutationObserver(folge).observe(pruefung, { attributes: true, attributeFilter: ["hidden", "style"] });
@@ -459,11 +459,11 @@ class Viewer {
     return null;
   }
 
-  /** Oberkante des offenen Prüfungsblatts in px unter der Oberkante der Bühne (ohne Einblend-Bewegung), sonst null;
+  /** Oberkante des offenen Prüfungs- oder Vergleichsblatts in px unter der Oberkante der Bühne (ohne Einblend-Bewegung), sonst null;
    *  -1, wenn es neben dem Modell steht (Handy quer: Spalte rechts, die Bühne kennt sie über --frei-rechts). */
   #pruefungOben() {
-    const p = document.getElementById("pruefung");
-    if (!p || p.hidden || !p.offsetHeight) return null;
+    const p = PRUEFBLAETTER.map((id) => document.getElementById(id)).find((e) => e && !e.hidden && e.offsetHeight);
+    if (!p) return null;
     // Neben dem Modell steht es nur im Streifen, den die Bühne rechts selbst frei lässt (breite Fenster: mittig, trotzdem darüber).
     if (p.getBoundingClientRect().left >= this.container.getBoundingClientRect().right - this.#seitenRand().rechts - 1) return -1; // nicht offsetLeft: am Handy hoch ist das Blatt mit translate mittig gesetzt
     const bezug = p.offsetParent?.getBoundingClientRect().top ?? 0;
