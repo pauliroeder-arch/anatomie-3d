@@ -50,7 +50,7 @@ test("Start aus der Knochenkarte: nur Pool, Leiste zeigt den Fokus, Beenden räu
   await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
   const knopf = seite.locator("#karte .fokus-knopf", { hasText: "Abfragen" });
   await knopf.waitFor();
-  assert.deepEqual(await seite.locator("#karte .karte-aktionen button").allInnerTexts(), ["Abfragen", "Prüfung", "Isolieren", "Bewegung"]);
+  assert.deepEqual(await seite.locator("#karte .karte-aktionen button").allInnerTexts(), ["Abfragen", "Prüfung", "Isolieren", "Bewegung", "Ausblenden"]);
   const wahl = seite.locator("#karte .karte-auswahl button");
   assert.equal(await wahl.first().isVisible(), false, "Auswahl erst auf Tipp");
   await knopf.click();
@@ -173,7 +173,7 @@ test("Fokus-Fragen: „Welcher Muskel entspringt an …?“ und „Mit welchen K
 });
 
 for (const [name, breite, hoehe] of [["iPhone SE 1", 320, 568], ["iPhone SE", 375, 667], ["iPhone 15", 393, 852], ["iPhone 15 quer", 852, 393], ["iPad hoch", 820, 1180], ["iPad quer", 1180, 820]]) {
-  test(`${name}: Kartenknöpfe stehen in einer Reihe, nichts läuft über, die Auswahl passt in die Karte`, { timeout: 90_000 }, async (t) => {
+  test(`${name}: Kartenknöpfe stehen in einer Reihe (schmal und quer: fünf Knöpfe in zwei flachen Reihen), nichts läuft über, die Auswahl passt in die Karte`, { timeout: 90_000 }, async (t) => {
     const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
     await seite.evaluate(() => window.__atlas.waehle("femur-r", { fliegen: false }));
     await seite.locator("#karte .fokus-knopf.art-abfragen").tap();
@@ -188,7 +188,7 @@ for (const [name, breite, hoehe] of [["iPhone SE 1", 320, 568], ["iPhone SE", 37
         auswahl: [...document.querySelectorAll("#karte .karte-auswahl button")].map((k) => r(k)).every((k) => k.height >= 44 && k.left >= karte.left && k.right <= karte.right),
       };
     });
-    assert.deepEqual({ ...lage, hoehe: lage.hoehe >= 44 }, { zeilen: 1, ueberlauf: [], hoehe: true, auswahl: true });
+    assert.deepEqual({ ...lage, hoehe: lage.hoehe >= 44 }, { zeilen: breite < 390 || hoehe <= 500 ? 2 : 1, ueberlauf: [], hoehe: true, auswahl: true });
     assert.deepEqual(konsolenfehler, []);
   });
 }

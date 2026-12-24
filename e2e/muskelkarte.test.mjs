@@ -66,7 +66,7 @@ for (const [breite, hoehe] of [[393, 852], [320, 568], [375, 667], [844, 390], [
           return {
             gerollt: karte.scrollTop,
             quer: karte.scrollWidth - karte.clientWidth,
-            anzahl: knoepfe.length,
+            namen: knoepfe.map((e) => e.innerText.replace(/\s+/g, " ")).filter((n) => n !== "Bewegung"), // „Bewegung“ nur, wo es eine gibt
             reihen: new Set(knoepfe.map((e) => Math.round(r(e).top))).size,
             klein: knoepfe.filter((e) => r(e).height < 44 || r(e).width < 44).map((e) => e.innerText),
             draussen: knoepfe.filter((e) => r(e).bottom > k.bottom + 0.5 || r(e).top < k.top || r(e).left < k.left || r(e).right > k.right).map((e) => e.innerText),
@@ -76,7 +76,7 @@ for (const [breite, hoehe] of [[393, 852], [320, 568], [375, 667], [844, 390], [
             frei: p.sichtbar && document.elementFromPoint(p.x, p.y)?.tagName === "CANVAS",
           };
         }, id);
-        assert.deepEqual(lage, { gerollt: 0, quer: 0, anzahl: 3, reihen: 1, klein: [], draussen: [], verdeckt: [], ueber: [], frei: true }, `${id}${isoliert ? " isoliert" : ""}`);
+        assert.deepEqual(lage, { gerollt: 0, quer: 0, namen: [isoliert ? "Alles zeigen" : "Isolieren", "Ausblenden"], reihen: 1, klein: [], draussen: [], verdeckt: [], ueber: [], frei: true }, `${id}${isoliert ? " isoliert" : ""}`);
       }
       await seite.evaluate(() => window.__atlas.allesZeigen());
     }
@@ -186,23 +186,53 @@ test("Quiz: keine Karte mit „Ausblenden“", { timeout: 120_000 }, async (t) =
 
 test("Langer Text: Die Knöpfe kleben beim Ziehen am sichtbaren Rand und stehen voll geöffnet unter der Innervation", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, 393, 852);
-  await waehle(seite, "longus-colli-r");
+  await waehle(seite, "scalenus-posterior-r");
   await seite.locator("#karte .karte-aktionen.klebt").waitFor();
+  // Abstand der Knöpfe zum sichtbaren unteren Rand (beim Ziehen schneidet clip-path das Blatt dort ab)
   const lage = () => seite.evaluate(() => {
-    const k = document.getElementById("karte").getBoundingClientRect();
-    return document.querySelector("#karte .karte-aktionen button").getBoundingClientRect().bottom - k.top;
+    const karte = document.getElementById("karte");
+    const klemm = parseFloat(karte.style.clipPath.match(/inset\(0px 0px ([\d.]+)px/)?.[1] ?? 0);
+    return karte.getBoundingClientRect().bottom - klemm - document.querySelector("#karte .karte-aktionen button").getBoundingClientRect().bottom;
   });
   const ruhig = await lage();
   const g = await seite.locator("#karte .griff").boundingBox();
   const cdp = await seite.context().newCDPSession(seite);
   const sende = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: y === null ? [] : [{ x: 196, y }] });
   await sende("touchStart", g.y + 20);
-  for (const d of [4, 10, 16]) await sende("touchMove", g.y + 20 - d);
+  for (const d of [4, 10, 30]) await sende("touchMove", g.y + 20 - d);
+  await seite.waitForFunction(() => document.getElementById("karte").classList.contains("zieht"));
   const gezogen = await lage();
-  assert.ok(Math.abs(gezogen - ruhig - 16) <= 3, `${ruhig} → ${gezogen}`);
+  assert.ok(Math.abs(gezogen - ruhig) <= 2, `${ruhig} → ${gezogen}`);
   await sende("touchMove", g.y - 250);
   await sende("touchEnd", null);
   await seite.waitForFunction(() => document.getElementById("karte").classList.contains("voll") && !document.getElementById("karte").classList.contains("zieht"));
   const unter = await seite.evaluate(() => document.querySelector("#karte .karte-aktionen button").getBoundingClientRect().top - document.querySelectorAll("#karte .kern li")[2].getBoundingClientRect().bottom);
   assert.ok(unter >= 0, `Abstand ${unter}`);
+});
+
+test("Ohne die drei Zeilen U, A, I (Achillessehne, Tractus iliotibialis …): Karte vollständig, Knöpfe da, kein Fehler", { timeout: 120_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const ids = await seite.evaluate(() => window.__atlas.daten.strukturen.filter((s) => s.typ === "muskel" && (s.kern ?? []).length < 3).map((s) => s.id));
+  assert.ok(ids.length > 0);
+  for (const id of ids) {
+    await waehle(seite, id);
+    const stand = await seite.evaluate((id) => {
+      const karte = document.getElementById("karte");
+      const glatt = (x) => x.replaceAll("**", "").replace(/\s+/g, " ").trim();
+      const kern = karte.querySelector(".kern");
+      const reihe = karte.querySelector(".karte-aktionen");
+      return {
+        zeilen: [...karte.querySelectorAll(".kern li")].map((li) => glatt(li.innerText)),
+        soll: window.__atlas.struktur(id).kern.filter((z) => z !== "nicht im Skript").map(glatt),
+        leer: [...karte.querySelectorAll("ul")].filter((u) => !u.children.length).length,
+        darunter: !kern || reihe.getBoundingClientRect().top >= kern.getBoundingClientRect().bottom,
+        namen: [...reihe.children].map((k) => k.innerText),
+      };
+    }, id);
+    assert.deepEqual(stand.zeilen, stand.soll, id);
+    assert.equal(stand.leer, 0, id);
+    assert.equal(stand.darunter, true, id);
+    assert.deepEqual([stand.namen[0], stand.namen.at(-1)], ["Isolieren", "Ausblenden"], id);
+  }
+  assert.deepEqual(konsolenfehler, []);
 });
