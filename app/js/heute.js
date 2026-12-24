@@ -269,6 +269,11 @@ export function wackligste(schluesselListe, karte, n = RUNDE) {
     .map(({ key }) => key);
 }
 
+/** Runde aus einer eigenen Liste: höchstens `n`, was am längsten nicht dran war (oder noch nie) zuerst. So kommt bei
+ *  langen Listen mit jeder Runde anderes dran, auch wenn nichts fällig ist. */
+export const amLaengstenHer = (schluesselListe, karte, n = RUNDE) =>
+  [...schluesselListe].sort((a, b) => (karte(a)?.z ?? 0) - (karte(b)?.z ?? 0)).slice(0, n);
+
 // ---------- Kapitel ----------
 
 const EBENEN_ORDNUNG = ["knochen", "baender", "nerven", "muskeln"];

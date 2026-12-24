@@ -6,7 +6,7 @@ import { tagVon } from "./leitner.js";
 import { gruppeVon } from "./region.js";
 import { erstelleTerminblatt } from "./terminblatt.js";
 import {
-  RUNDE, ZIELE, faelligVon, imStoff, kapitelAus, kapitelSortiert, kapitelStand, naechsterSchritt, portion, schwaechen, serie, serienText, tagesStand,
+  RUNDE, ZIELE, amLaengstenHer, faelligVon, imStoff, kapitelAus, kapitelSortiert, kapitelStand, naechsterSchritt, portion, schwaechen, serie, serienText, tagesStand,
   terminVon, wackligste, zielText,
 } from "./heute.js";
 
@@ -168,7 +168,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       return weiterKnopf(bau("strong", "", tour.titel), "Tour fortsetzen", () => (schliesse(), atlas.touren.starte(tour.id)));
     }
     if (zuletzt.art === "quiz") {
-      if (zuletzt.id === "faellig") return null; // das ist der Hauptknopf
+      if (zuletzt.id === "faellig" || zuletzt.id === "gemerkt") return null; // Hauptknopf und „Gemerktes abfragen“ stehen schon da
       const k = kapitel.find((x) => x.id === zuletzt.id);
       return weiterKnopf(bau("strong", "", k ? k.region : "Abfrage"), "Letzte Quiz-Runde", () => startRunde(k ? { schluessel: k.schluessel } : {}, k ? k.id : "alle"));
     }
@@ -286,6 +286,15 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
         );
       }
       teile.push(block("schwach", abschnitt("Hier lohnt sich Üben", liste)));
+    }
+    // Mit dem Stern Gemerktes: eigene Liste, eigene Runde
+    const gemerkt = vorrat(atlas.gemerkte?.() ?? [], ALLE_EBENEN).map((e) => e.schluessel);
+    if (gemerkt.length) {
+      const sub = gemerkt.length === 1 ? "1 Struktur auf deiner Liste" : `${gemerkt.length} Strukturen auf deiner Liste`;
+      teile.push(block("gemerkt", zeile({ titel: bau("strong", "", "Gemerktes abfragen"), sub, klasse: "gemerkt", name: "gemerkt", aktion: () => {
+        const keys = amLaengstenHer(gemerkt, kontext.karte);
+        startRunde({ schluessel: keys, nur: keys }, "gemerkt");
+      } })));
     }
     teile.push(serienBlock);
     // Kapitel, nach Ebene gegliedert (Hick/Miller): vier einklappbare Köpfe statt einer Liste mit 42 Zeilen. Offen ist zunächst nur

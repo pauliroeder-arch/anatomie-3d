@@ -551,3 +551,26 @@ test("Kleine Handys mit erreichtem Tagesziel und „Weiter“-Zeile: alle vier K
     sauber(g);
   }
 });
+
+test("Gemerktes abfragen: Zeile nur mit gemerkten Strukturen, die Runde fragt genau diese, auch wenn nichts fällig ist", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { dokument: { version: 1, geschafft: [KEY(KNOCHEN[1])], karten: karten([[KNOCHEN[1], 4, HEUTE + 6]]) } });
+  const { seite } = g;
+  await oeffneBlatt(seite);
+  assert.equal(await seite.locator(".heute-zeile.gemerkt").count(), 0);
+  await seite.locator("#heute-zu").click();
+  for (const i of [1, 4]) {
+    await seite.evaluate((id) => window.__atlas.waehle(id), KNOCHEN[i].id);
+    await seite.getByRole("button", { name: "Merken", exact: true }).click();
+  }
+  await seite.evaluate(() => window.__atlas.waehle(null));
+  await oeffneBlatt(seite);
+  assert.match(await seite.locator(".heute-zeile.gemerkt").innerText(), /Gemerktes abfragen\s+2 Strukturen auf deiner Liste/);
+  await seite.locator(".heute-zeile.gemerkt").click();
+  await warteFrage(seite);
+  assert.match(await stand(seite), /Frage 1 von 2/);
+  const ids = [await antworte(seite)];
+  await warteFrage(seite);
+  ids.push(await antworte(seite));
+  assert.deepEqual(ids.map((id) => KEY(NACH_ID.get(id))).sort(), [KNOCHEN[1], KNOCHEN[4]].map(KEY).sort());
+  sauber(g);
+});

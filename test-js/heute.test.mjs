@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { vorrat } from "../app/js/quiz.js";
 import {
-  FEHLER_TAGE, MIN_FEHLER, ZAEHLER_TAGE, naechsterSchritt, faelligVon, heuteKanon, heuteLeer, kapitelAus, kapitelId, kapitelSortiert, kapitelStand,
+  amLaengstenHer,  FEHLER_TAGE, MIN_FEHLER, ZAEHLER_TAGE, naechsterSchritt, faelligVon, heuteKanon, heuteLeer, kapitelAus, kapitelId, kapitelSortiert, kapitelStand,
   merkeZuletzt, meldeAntwort, normalisiereHeute, schwaechen, serie, serienText, setzeZiel, tagesStand, vereinigeHeute, wochentag, zielText,
 } from "../app/js/heute.js";
 import { tagVon } from "../app/js/leitner.js";
@@ -265,4 +265,12 @@ test("Nächster Schritt: Tagesziel erreicht → fertig, darunter „Noch n Frage
 
 test("Nächster Schritt: alles gelernt und nichts fällig → ehrlich „Fertig für heute“", () => {
   assert.deepEqual(naechsterSchritt({ faellig: 0, neu: 0, hatDaten: true, erreicht: false }), { art: "fertig", text: "Fertig für heute", hinweis: "Alles gelernt, heute ist nichts fällig.", noch: null });
+});
+
+test("Runde aus der Merkliste: nie Gefragtes und am längsten Zurückliegendes zuerst, höchstens zehn; die Liste bleibt unverändert", () => {
+  const z = { a: 30, b: 10, c: 20 };
+  const liste = ["a", "b", "neu", "c"];
+  assert.deepEqual(amLaengstenHer(liste, (k) => (z[k] ? { z: z[k] } : null), 3), ["neu", "b", "c"]);
+  assert.deepEqual(liste, ["a", "b", "neu", "c"]);
+  assert.equal(amLaengstenHer(Array.from({ length: 14 }, (_, i) => `k${i}`), () => null).length, 10);
 });

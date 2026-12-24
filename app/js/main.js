@@ -405,6 +405,9 @@ function gemerkteTreffer() {
     .map(({ id, latein, deutsch = "", typ, ebene, seite }) => ({ id, latein, deutsch, typ, ...(ebene && { ebene }), ...(seite && { seite }), gruppe: "Gemerkt" }));
 }
 
+/** Gemerkte Strukturen (für die Runde „Gemerktes abfragen“ in „Heute“), neu Gemerktes zuerst. */
+atlas.gemerkte = () => merken.liste().map((id) => atlas.struktur(id)).filter(Boolean);
+
 /** Bewegungen als Treffer der Suche („Knieflexion“); im Quiz nicht (sie verrieten Muskeln und Namen). */
 function bewegungTreffer(text) {
   if (atlas.quiz?.an()) return [];

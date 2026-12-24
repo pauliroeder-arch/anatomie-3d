@@ -744,7 +744,9 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 .karte[data-art="karte"] { overscroll-behavior: contain; touch-action: pan-y; }
 @media (orientation: landscape) and (max-height: 500px) {
   .antwort-chip { min-height: 44px; padding: 5px 9px; }
-  .antwort-chips, .antwort-koerper, .antwort-frage { gap: 5px; }
+  .antwort-chips, .antwort-koerper { gap: 5px; }
+  .antwort-chip { line-height: 1.2; }
+  .karte[data-quiz="frage"] .quiz-frage.antwort-frage { margin-top: 4px; gap: 5px; } /* zwei Reihen langer Namen passen ohne Rollen (e2e/antwortarten.test.mjs) */
   .antwort-meldung { font-size: 13px; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) { .antwort-chip, .antwort-chip[data-zustand="falsch"] { transition: none; animation: none; } .antwort-chip:not(:disabled):active { transform: none; } }
@@ -1219,7 +1221,8 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-zeile[data-ebene="nerven"] { --ton: var(--nerv); }
 .heute-zeile[data-ebene="muskeln"] { --ton: var(--muskel); }
 .heute-zeile .heute-sub::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--ton, var(--leise)); vertical-align: 1px; }
-.heute-zeile.weiter .heute-sub::before { display: none; }
+.heute-zeile:is(.weiter, .gemerkt) .heute-sub::before { display: none; }
+.heute-zeile.gemerkt { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
 .heute-gruppen { display: grid; gap: 8px; }
 .heute-gruppe { display: grid; gap: 6px; }
 .heute-gruppe-kopf {
