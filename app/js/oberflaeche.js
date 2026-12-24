@@ -69,10 +69,12 @@ function bindeBlatt(blatt, schliessen) {
     blatt.style.transform = `translateY(${y}px)`;
     const klemm = Math.min(Math.max(y, 0), D);
     blatt.style.clipPath = klemm > 0 ? `inset(0 0 ${klemm}px 0 round 26px)` : "";
+    blatt.style.setProperty("--zug-unten", `${klemm}px`); // so viel ist unten abgeschnitten: die klebende Knopfreihe bleibt am sichtbaren Rand
   };
   const aufraeumen = () => {
     blatt.style.transform = "";
     blatt.style.clipPath = "";
+    blatt.style.removeProperty("--zug-unten");
     blatt.classList.remove("zieht");
     beschrifte();
   };

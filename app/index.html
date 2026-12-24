@@ -518,6 +518,31 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte-aktionen .art-abfragen, .karte-aktionen .art-abfragen:hover { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
 .karte-auswahl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; animation: licht 180ms var(--aus); }
 .karte-auswahl[hidden] { display: none; }
+/* Muskelkarte: Ursprung, Ansatz, Innervation, darunter die Knöpfe. Ist der Text länger als das Blatt, kleben sie unten, mit dichtem Grund */
+.karte:has(> .fest) { scroll-padding-bottom: 80px; }
+@media (orientation: portrait) and (max-width: 899.98px) { .karte:has(> .fest):not(.voll) { max-height: min(50svh, 30rem); } } /* etwas höher als die übrigen: Innervation und Knöpfe sollen beide passen */
+.karte > .fest {
+  position: sticky; bottom: calc(var(--zug-unten, 0px) - var(--karte-fussrand, 18px)); z-index: 1; margin: 2px calc(var(--karte-rand, 20px) * -1) 0; padding: 12px var(--karte-rand, 20px) 14px;
+}
+.karte > .fest.klebt { background: linear-gradient(rgb(46 51 61 / 0), rgb(46 51 61) 12px); }
+.karte > .fest .aktion-knopf { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2px 5px; min-height: 48px; padding: 4px 2px; hyphens: none; }
+.karte > .fest .aktion-knopf svg { width: 18px; height: 18px; }
+.karte > .fest ~ .karte-auswahl { margin: 0 0 8px; }
+@media (max-width: 389.98px), (orientation: landscape) and (max-height: 500px) { .karte > .fest .aktion-knopf { flex-direction: column; flex-wrap: nowrap; } }
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) { .karte > .fest .aktion-knopf { font-size: 11px; padding-inline: 0; } }
+/* Fünf Knöpfe (Knochen): kleinere Schrift, damit jedes Wort in eine Zeile passt; ist es dafür zu schmal, zwei flache Reihen */
+.karte-aktionen[data-anzahl="5"] { gap: 4px; }
+.karte-aktionen[data-anzahl="5"] .aktion-knopf { padding-inline: 0; font-size: 11.5px; hyphens: none; }
+@media (max-width: 430px), (min-width: 900px) { .karte-aktionen[data-anzahl="5"] .aktion-knopf { font-size: 11px; letter-spacing: -.04em; } }
+@media (max-width: 389.98px), (orientation: landscape) and (max-height: 500px) {
+  .karte-aktionen[data-anzahl="5"] { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .karte-aktionen[data-anzahl="5"] .aktion-knopf { grid-column: span 2; min-height: 47px; padding-block: 3px; gap: 1px; font-size: 11.5px; letter-spacing: 0; }
+  .karte-aktionen[data-anzahl="5"] .aktion-knopf:nth-child(n + 4) { grid-column: span 3; }
+  .karte-aktionen[data-anzahl="5"] .aktion-knopf svg { width: 18px; height: 18px; }
+}
+.aktionen-ende { display: block; height: 1px; margin-top: -1px; }
+.karte:has(> .fest) > .karte-kopf + .kern { margin-top: 10px; gap: 6px; font-size: 16px; line-height: 1.4; }
+.karte > .aktionen-ende ~ .kern { margin-top: 4px; }
 .auswahl-knopf { min-height: 44px; margin: 0; padding: 0 12px; border-radius: 99px; color: var(--eis); }
 .aktion-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
 .aktion-knopf svg { flex: none; }
@@ -527,7 +552,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .fokus-eintrag strong { font: italic 600 15px/1.2 var(--schrift); color: var(--eis); }
 .fokus-eintrag .art { color: var(--leise); font: 400 12px/1.2 var(--ui); }
 .fokus-eintrag .stand { grid-column: 2; grid-row: 1 / span 2; color: var(--leise); font: 600 13px/1 var(--ui); font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; }
-.isolieren-knopf, .fokus-knopf { min-height: 44px; color: var(--eis); }
+.isolieren-knopf, .ausblenden-knopf, .fokus-knopf { min-height: 44px; color: var(--eis); }
 .kern { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font: 400 17px/1.5 var(--schrift); }
 .kern li > strong:first-child { font: 600 13px/1 var(--ui); color: var(--leise); margin-right: .35em; }
 /* Einbuchstabige Marken („U:“, „A:“, „I:“) hängen in fester Spalte, der Text steht bündig */
@@ -950,7 +975,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .quizleiste { background: var(--glas-hell); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .hinweis { position: static; transform: none; width: auto; max-width: none; margin: 12px 14px 0; box-shadow: none; background: var(--glas-hell); }
   .karte {
-    position: static; flex: 1 1 auto; min-height: 0; max-height: none; margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 0 0 28px 28px;
+    position: static; flex: 1 1 auto; min-height: 0; max-height: none; margin: 0; --karte-rand: 24px; --karte-fussrand: 24px; padding: 22px 24px 24px; border: 0; border-radius: 0 0 28px 28px;
     background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
     animation: ort-einblenden var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
   }
@@ -988,7 +1013,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   #quellen-knopf { width: 44px; height: 44px; }
   .hinweis { position: static; transform: none; width: auto; max-width: none; margin: 0; flex: none; animation-name: ort-einblenden, licht; }
   .karte {
-    position: static; flex: 0 1 auto; width: auto; translate: none; min-height: 0; max-height: none; margin: 0; padding: 14px 18px 12px; border-radius: 22px;
+    position: static; flex: 0 1 auto; width: auto; translate: none; min-height: 0; max-height: none; margin: 0; --karte-rand: 18px; --karte-fussrand: 12px; padding: 14px 18px 12px; border-radius: 22px;
     animation: ort-einblenden var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
   }
   .karte.voll { max-height: none; }

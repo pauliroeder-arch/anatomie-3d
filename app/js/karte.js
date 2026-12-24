@@ -3,12 +3,13 @@ import { fettTeile } from "./text.js";
 import { MAX_TEXT as MELDE_MAX } from "./meldungen.js";
 
 const KERN_MAX = 3;
-/** Linien-Symbole der Kartenknöpfe (16er-Raster): Fragezeichen, Mikrofon, Rahmen, Drehpfeil um ein Gelenk. */
+/** Linien-Symbole der Kartenknöpfe (16er-Raster): Fragezeichen, Mikrofon, Rahmen, Drehpfeil um ein Gelenk, durchgestrichenes Auge. */
 const SYMBOLE = {
   abfragen: "M8 14.2a6.2 6.2 0 1 0 0-12.4 6.2 6.2 0 0 0 0 12.4zM6.2 6.3a1.9 1.9 0 1 1 2.6 1.7c-.6.3-.8.6-.8 1.2M8 11.4v.1",
   pruefung: "M8 1.8a2 2 0 0 1 2 2v3.4a2 2 0 0 1-4 0V3.8a2 2 0 0 1 2-2zM3.6 7.2a4.4 4.4 0 0 0 8.8 0M8 11.6v2.6M5.8 14.2h4.4",
   isolieren: "M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M6 6h4v4H6z",
   bewegung: "M2.2 11a6 6 0 0 1 11.2-2.6M13.8 4.6v3.9H9.9M8 11.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z",
+  ausblenden: "M2.5 2.5l11 11M6.4 4.2A6.4 6.4 0 0 1 8 4c3.5 0 5.6 2.8 6.2 4a8 8 0 0 1-1.8 2.3M9.4 9.5a2 2 0 0 1-2.8-2.9M4.3 5.3A8.3 8.3 0 0 0 1.8 8c.6 1.2 2.7 4 6.2 4a6.3 6.3 0 0 0 2.5-.5",
 };
 const KNOCHEN_ZEILE = /^\*\*Knochen:\*\*/;
 const FUNKTION_ZEILE = /^\*\*Funktion:\*\*/;
@@ -78,8 +79,11 @@ export function karteModell(struktur, nachId) {
  *  Hat ein Eintrag `auswahl` ([{ text, beiKlick }]), klappt der Knopf darunter die Wahl auf (ganzer Knochen oder ein Gelenk).
  *  Mit `aussprache` (fertiger Knopf) steht der Lautsprecher am Ende des Namens, mit `link` ({ titel, adresse, teile }) unten
  *  neben „Fehler melden“ „Teilen“ (System) bzw. „Link kopieren“.
- *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er). */
-export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, isoliert = false, merken, meldungen, fokus = [], aussprache, link }) {
+ *  Mit beiIsolieren() steht im Kopf der Knopf „Isolieren“, bei `isoliert` „Alles zeigen“ (ohne 3D-Ansicht fehlt er).
+ *  Mit beiAusblenden(perTastatur) steht am Ende der Reihe „Ausblenden“.
+ *  Muskelkarte: erst Ursprung, Ansatz, Innervation, darunter die Knöpfe (sie kleben unten, solange der Text länger ist als
+ *  das Blatt), dann Funktion, Nerv und der Rest. Alle anderen Karten haben die Knöpfe im Kopf. */
+export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsolieren, beiAusblenden, isoliert = false, merken, meldungen, fokus = [], aussprache, link }) {
   const dokument = element.ownerDocument;
   const neu = (tag, klasse, text) => {
     const knoten = dokument.createElement(tag);
@@ -149,7 +153,8 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   if (merken) kopf.append(sternKnopf(dokument, merken));
   kopf.append(schliessen);
   if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
-  if (beiIsolieren || fokus.length) {
+  const knopfreihe = [];
+  if (beiIsolieren || beiAusblenden || fokus.length) {
     // Eine Reihe, feste Folge: die Anatomie darunter bleibt ohne Scrollen sichtbar.
     const aktionen = neu("div", "karte-aktionen");
     const wahlen = [];
@@ -187,14 +192,31 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
       aktionen.append(isolieren);
     }
     aktionen.append(...bewegung.map(fokusKnopf));
-    kopf.append(aktionen, ...wahlen);
+    if (beiAusblenden) {
+      const ausblenden = aktionsKnopf(neu, "ausblenden-knopf", SYMBOLE.ausblenden, "Ausblenden");
+      ausblenden.addEventListener("click", (klick) => beiAusblenden(klick.detail === 0));
+      aktionen.append(ausblenden);
+    }
+    aktionen.dataset.anzahl = String(aktionen.children.length);
+    knopfreihe.push(aktionen, ...wahlen);
   }
-  element.append(kopf);
-
-  if (modell.kern.length) {
+  const kernListe = (zeilen) => {
     const kern = neu("ul", "kern");
-    kern.append(...modell.kern.map((teile) => zeile(teile)));
-    element.append(kern);
+    kern.append(...zeilen.map((teile) => zeile(teile)));
+    return kern;
+  };
+  if (modell.typ === "muskel" && modell.kern.length) {
+    element.append(kopf, kernListe(modell.kern.slice(0, KERN_MAX)));
+    if (knopfreihe.length) {
+      knopfreihe[0].classList.add("fest");
+      element.append(...knopfreihe);
+      merkeKleben(element, knopfreihe[0]);
+    }
+    if (modell.kern.length > KERN_MAX) element.append(kernListe(modell.kern.slice(KERN_MAX)));
+  } else {
+    kopf.append(...knopfreihe);
+    element.append(kopf);
+    if (modell.kern.length) element.append(kernListe(modell.kern));
   }
   if (modell.hinweis) element.append(neu("p", "karte-hinweis", modell.hinweis));
   for (const offen of modell.listen.filter((l) => l.offen)) element.append(liste(offen));
@@ -318,6 +340,20 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   }
   fuss.append(fussreihe, status, form, feld);
   element.append(fuss);
+}
+
+/** Klasse `klebt` an der Knopfreihe, solange sie am unteren Rand klebt und Text unter ihr liegt (dann hat sie einen Grund). */
+function merkeKleben(element, reihe) {
+  const { IntersectionObserver } = element.ownerDocument.defaultView;
+  if (!IntersectionObserver) return;
+  const marke = element.ownerDocument.createElement("i"); // steht dort, wo die Reihe ohne Kleben endet
+  marke.className = "aktionen-ende";
+  marke.setAttribute("aria-hidden", "true");
+  reihe.after(marke);
+  new IntersectionObserver(
+    ([e]) => reihe.classList.toggle("klebt", !e.isIntersecting && e.boundingClientRect.top >= e.rootBounds.bottom - 1),
+    { root: element },
+  ).observe(marke);
 }
 
 /** Knopf mit Linien-Symbol (16×16, Pfad `d`) und Text in einem Span `.knopf-text`. */

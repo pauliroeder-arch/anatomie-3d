@@ -121,7 +121,7 @@ test("3: Listen-Chips tragen einen 8-px-Punkt in der Gewebefarbe ihres Typs", { 
 test("5: einbuchstabige Kernzeilen-Marken hängen in fester Spalte, längere Marken bleiben", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await seite.evaluate(() => window.__atlas.waehle("gluteus-maximus-r", { fliegen: false }));
-  await seite.locator("#karte .kern").waitFor({ state: "visible" });
+  await seite.locator("#karte .kern").first().waitFor({ state: "visible" });
   const zeilen = await seite.evaluate(() =>
     [...document.querySelectorAll("#karte .kern li")].map((li) => {
       const marke = li.querySelector("strong");
