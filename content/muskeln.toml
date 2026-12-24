@@ -1341,3 +1341,47 @@ region = "Rumpf"
 zusatz = "M. pyramidalis"
 zanatomy = ["Pyramidalis muscle.r"]
 knochen = ["os-coxae-r"]
+
+# Beckenboden
+
+[[muskel]]
+id = "pubococcygeus-r"
+latein = "M. pubococcygeus"
+region = "Beckenboden"
+zusatz = "M. pubococcygeus"
+zanatomy = ["Pubococcygeus muscle.r"]
+knochen = ["os-coxae-r", "os-sacrum", "os-coccygis"]
+
+[[muskel]]
+id = "puboanalis-r"
+latein = "M. puboanalis"
+region = "Beckenboden"
+zusatz = "M. puboanalis"
+zanatomy = ["Pubo-analis muscle.r"]
+knochen = ["os-coxae-r"]
+
+[[muskel]]
+id = "iliococcygeus-r"
+latein = "M. iliococcygeus"
+region = "Beckenboden"
+zusatz = "M. iliococcygeus"
+zanatomy = ["Iliococcygeus muscle.r"]
+knochen = ["os-coxae-r", "os-coccygis"]
+
+[[muskel]]
+id = "coccygeus-r"
+latein = "M. coccygeus"
+deutsch = "Steißbeinmuskel"
+region = "Beckenboden"
+zusatz = "M. coccygeus"
+zanatomy = ["Coccygeus muscle.r"]
+knochen = ["os-coxae-r", "os-sacrum", "os-coccygis"]
+
+[[muskel]]
+id = "sphincter-ani-externus-r"
+latein = "M. sphincter ani externus"
+deutsch = "äußerer Afterschließmuskel"
+region = "Beckenboden"
+zusatz = "M. sphincter ani externus"
+zanatomy = ["External anal sphincter.r"]
+knochen = []

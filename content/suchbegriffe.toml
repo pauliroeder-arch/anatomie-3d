@@ -772,3 +772,28 @@ quelle = "WP Musculi intercostales"
 ids = ["transversus-thoracis-r"]
 texte = ["Musculus triangularis sterni"]
 quelle = "DC Musculus transversus thoracis"
+
+[[begriff]]
+ids = ["pubococcygeus-r", "iliococcygeus-r", "puboanalis-r"]
+texte = ["Musculus levator ani", "Levator ani", "Afterheber", "Afterhebermuskel"]
+quelle = "DC Musculus levator ani, WP Musculus levator ani"
+
+[[begriff]]
+ids = ["pubococcygeus-r", "iliococcygeus-r", "puboanalis-r", "coccygeus-r"]
+texte = ["Beckenboden", "Beckenbodenmuskulatur", "Diaphragma pelvis"]
+quelle = "DC Musculus levator ani, DC Musculus coccygeus"
+
+[[begriff]]
+ids = ["puboanalis-r"]
+texte = ["Pars analis musculi pubococcygei"]
+quelle = "DC Musculus puboanalis"
+
+[[begriff]]
+ids = ["coccygeus-r"]
+texte = ["Musculus ischiococcygeus"]
+quelle = "DC Musculus coccygeus"
+
+[[begriff]]
+ids = ["sphincter-ani-externus-r"]
+texte = ["Schließmuskel", "Beckenboden"]
+quelle = "WP Musculus sphincter ani externus"

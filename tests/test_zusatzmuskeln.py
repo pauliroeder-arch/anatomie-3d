@@ -16,6 +16,7 @@ GRUPPEN = {
         "semispinalis-thoracis-r", "semispinalis-cervicis-r", "spinalis-capitis-r", "rotatores-r", "interspinales-r",
         "intertransversarii-r", "levatores-costarum-r", "serratus-posterior-superior-r", "serratus-posterior-inferior-r"]),
     "Brust- und Bauchwand (weitere)": ("Rumpf", ["intercostales-intimi-r", "transversus-thoracis-r", "pyramidalis-r"]),
+    "Beckenboden": ("Beckenboden", ["pubococcygeus-r", "puboanalis-r", "iliococcygeus-r", "coccygeus-r", "sphincter-ani-externus-r"]),
 }
 
 

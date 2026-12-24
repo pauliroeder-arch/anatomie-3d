@@ -74,3 +74,8 @@ test("Luft- und Speiseröhre: Halsteil zählt zu „Kopf & Hals“, im Rumpf ble
   // sonst gehört nichts zu zwei Gruppen
   assert.deepEqual(strukturen.filter((s) => s.auch_region).map((s) => s.id).sort(), ["oesophagus", "trachea"]);
 });
+
+test("Muskeln außerhalb des Skripts: Beckenboden gehört zum Rumpf, mimische Muskeln zu „Kopf & Hals“", () => {
+  assert.equal(gruppeVon({ typ: "muskel", region: "Beckenboden" }), "rumpf");
+  assert.equal(gruppeVon({ typ: "muskel", region: "Mimische Muskeln" }), "kopf");
+});

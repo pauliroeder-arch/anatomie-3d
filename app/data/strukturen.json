@@ -648,6 +648,38 @@
   "wikipedia-musculus-pyramidalis": {
    "titel": "Wikipedia: Musculus pyramidalis",
    "url": "https://de.wikipedia.org/wiki/Musculus_pyramidalis"
+  },
+  "doccheck-musculus-pubococcygeus": {
+   "titel": "DocCheck Flexikon: Musculus pubococcygeus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_pubococcygeus"
+  },
+  "doccheck-musculus-puboanalis": {
+   "titel": "DocCheck Flexikon: Musculus puboanalis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_puboanalis"
+  },
+  "doccheck-musculus-iliococcygeus": {
+   "titel": "DocCheck Flexikon: Musculus iliococcygeus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_iliococcygeus"
+  },
+  "doccheck-musculus-levator-ani": {
+   "titel": "DocCheck Flexikon: Musculus levator ani",
+   "url": "https://flexikon.doccheck.com/de/Musculus_levator_ani"
+  },
+  "doccheck-musculus-coccygeus": {
+   "titel": "DocCheck Flexikon: Musculus coccygeus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_coccygeus"
+  },
+  "wikipedia-musculus-coccygeus": {
+   "titel": "Wikipedia: Musculus coccygeus",
+   "url": "https://de.wikipedia.org/wiki/Musculus_coccygeus"
+  },
+  "doccheck-musculus-sphincter-ani-externus": {
+   "titel": "DocCheck Flexikon: Musculus sphincter ani externus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_sphincter_ani_externus"
+  },
+  "wikipedia-musculus-sphincter-ani-externus": {
+   "titel": "Wikipedia: Musculus sphincter ani externus",
+   "url": "https://de.wikipedia.org/wiki/Musculus_sphincter_ani_externus"
   }
  },
  "gelenke": [
@@ -31954,6 +31986,420 @@
    ],
    "suchbegriffe": [],
    "im_skript": false
+  },
+  {
+   "id": "pubococcygeus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pubococcygeus",
+   "deutsch": "",
+   "region": "Beckenboden",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Hinterfläche des Corpus ossis pubis, vorderer Teil der Fascia obturatoria",
+    "**A:** Os coccygis und Os sacrum; die Fasern ziehen seitlich am Analkanal vorbei",
+    "**I:** Plexus sacralis, S3–S5",
+    "**Funktion:** Teil des M. levator ani: drückt die Harnröhre zusammen und sichert so die Harnkontinenz, unterstützt die Defäkation"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-pubococcygeus"
+   ],
+   "knochen": [
+    "os-coxae-r",
+    "os-sacrum",
+    "os-coccygis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator ani",
+    "Levator ani",
+    "Afterheber",
+    "Afterhebermuskel",
+    "Beckenboden",
+    "Beckenbodenmuskulatur",
+    "Diaphragma pelvis"
+   ]
+  },
+  {
+   "id": "pubococcygeus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pubococcygeus",
+   "deutsch": "",
+   "region": "Beckenboden",
+   "seite": "links",
+   "kern": [
+    "**U:** Hinterfläche des Corpus ossis pubis, vorderer Teil der Fascia obturatoria",
+    "**A:** Os coccygis und Os sacrum; die Fasern ziehen seitlich am Analkanal vorbei",
+    "**I:** Plexus sacralis, S3–S5",
+    "**Funktion:** Teil des M. levator ani: drückt die Harnröhre zusammen und sichert so die Harnkontinenz, unterstützt die Defäkation"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-pubococcygeus"
+   ],
+   "knochen": [
+    "os-coxae-l",
+    "os-sacrum",
+    "os-coccygis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator ani",
+    "Levator ani",
+    "Afterheber",
+    "Afterhebermuskel",
+    "Beckenboden",
+    "Beckenbodenmuskulatur",
+    "Diaphragma pelvis"
+   ]
+  },
+  {
+   "id": "puboanalis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. puboanalis",
+   "deutsch": "",
+   "region": "Beckenboden",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Innenfläche des Corpus ossis pubis, seitlich der Symphyse, dazu angrenzende Fascia obturatoria",
+    "**A:** Seitenwand des Analkanals; einzelne Fasern bis zum Corpus perineale",
+    "**I:** Plexus sacralis, vor allem S3–S4; dazu Äste des N. pudendus",
+    "**Funktion:** Faseranteil des M. pubococcygeus: hebt den Analkanal, trägt zur Stuhlkontinenz bei; erschlafft bei der Defäkation"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-puboanalis"
+   ],
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator ani",
+    "Levator ani",
+    "Afterheber",
+    "Afterhebermuskel",
+    "Beckenboden",
+    "Beckenbodenmuskulatur",
+    "Diaphragma pelvis",
+    "Pars analis musculi pubococcygei"
+   ]
+  },
+  {
+   "id": "puboanalis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. puboanalis",
+   "deutsch": "",
+   "region": "Beckenboden",
+   "seite": "links",
+   "kern": [
+    "**U:** Innenfläche des Corpus ossis pubis, seitlich der Symphyse, dazu angrenzende Fascia obturatoria",
+    "**A:** Seitenwand des Analkanals; einzelne Fasern bis zum Corpus perineale",
+    "**I:** Plexus sacralis, vor allem S3–S4; dazu Äste des N. pudendus",
+    "**Funktion:** Faseranteil des M. pubococcygeus: hebt den Analkanal, trägt zur Stuhlkontinenz bei; erschlafft bei der Defäkation"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-puboanalis"
+   ],
+   "knochen": [
+    "os-coxae-l"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator ani",
+    "Levator ani",
+    "Afterheber",
+    "Afterhebermuskel",
+    "Beckenboden",
+    "Beckenbodenmuskulatur",
+    "Diaphragma pelvis",
+    "Pars analis musculi pubococcygei"
+   ]
+  },
+  {
+   "id": "iliococcygeus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliococcygeus",
+   "deutsch": "",
+   "region": "Beckenboden",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Innenseite des Os ischii, Arcus tendineus musculi levatoris ani (Sehnenbogen der Faszie des M. obturatorius internus)",
+    "**A:** Lig. anococcygeum nahe dem Os coccygis",
+    "**I:** N. pudendus, S2–S4",
+    "**Funktion:** seitlicher Teil des M. levator ani: verschließt das Becken nach unten, hebt und schließt den Anus, sichert die Stuhlkontinenz. Dünn, kann fehlen oder durch Bindegewebe ersetzt sein"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-iliococcygeus",
+    "doccheck-musculus-levator-ani"
+   ],
+   "knochen": [
+    "os-coxae-r",
+    "os-coccygis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator ani",
+    "Levator ani",
+    "Afterheber",
+    "Afterhebermuskel",
+    "Beckenboden",
+    "Beckenbodenmuskulatur",
+    "Diaphragma pelvis"
+   ]
+  },
+  {
+   "id": "iliococcygeus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. iliococcygeus",
+   "deutsch": "",
+   "region": "Beckenboden",
+   "seite": "links",
+   "kern": [
+    "**U:** Innenseite des Os ischii, Arcus tendineus musculi levatoris ani (Sehnenbogen der Faszie des M. obturatorius internus)",
+    "**A:** Lig. anococcygeum nahe dem Os coccygis",
+    "**I:** N. pudendus, S2–S4",
+    "**Funktion:** seitlicher Teil des M. levator ani: verschließt das Becken nach unten, hebt und schließt den Anus, sichert die Stuhlkontinenz. Dünn, kann fehlen oder durch Bindegewebe ersetzt sein"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-iliococcygeus",
+    "doccheck-musculus-levator-ani"
+   ],
+   "knochen": [
+    "os-coxae-l",
+    "os-coccygis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator ani",
+    "Levator ani",
+    "Afterheber",
+    "Afterhebermuskel",
+    "Beckenboden",
+    "Beckenbodenmuskulatur",
+    "Diaphragma pelvis"
+   ]
+  },
+  {
+   "id": "coccygeus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. coccygeus",
+   "deutsch": "Steißbeinmuskel",
+   "region": "Beckenboden",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Spina ischiadica; DC dazu: Lig. sacrospinale",
+    "**A:** Seitenrand des Os sacrum (DC) und Os coccygis",
+    "**I:** Plexus sacralis, S3–S4 (DC); N. coccygeus, S5–Co2 (WP)",
+    "**Funktion:** verstärkt den Beckenboden hinter dem M. levator ani, fixiert das Os coccygis (WP). Nicht bei jedem vorhanden (WP)"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-coccygeus",
+    "wikipedia-musculus-coccygeus"
+   ],
+   "knochen": [
+    "os-coxae-r",
+    "os-sacrum",
+    "os-coccygis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Beckenboden",
+    "Beckenbodenmuskulatur",
+    "Diaphragma pelvis",
+    "Musculus ischiococcygeus"
+   ]
+  },
+  {
+   "id": "coccygeus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. coccygeus",
+   "deutsch": "Steißbeinmuskel",
+   "region": "Beckenboden",
+   "seite": "links",
+   "kern": [
+    "**U:** Spina ischiadica; DC dazu: Lig. sacrospinale",
+    "**A:** Seitenrand des Os sacrum (DC) und Os coccygis",
+    "**I:** Plexus sacralis, S3–S4 (DC); N. coccygeus, S5–Co2 (WP)",
+    "**Funktion:** verstärkt den Beckenboden hinter dem M. levator ani, fixiert das Os coccygis (WP). Nicht bei jedem vorhanden (WP)"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "plexus-sacralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-coccygeus",
+    "wikipedia-musculus-coccygeus"
+   ],
+   "knochen": [
+    "os-coxae-l",
+    "os-sacrum",
+    "os-coccygis"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Beckenboden",
+    "Beckenbodenmuskulatur",
+    "Diaphragma pelvis",
+    "Musculus ischiococcygeus"
+   ]
+  },
+  {
+   "id": "sphincter-ani-externus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sphincter ani externus",
+   "deutsch": "äußerer Afterschließmuskel",
+   "region": "Beckenboden",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Pars superficialis: Lig. anococcygeum. Pars profunda: Centrum tendineum perinei. Pars subcutanea: Haut hinter dem Anus",
+    "**A:** Pars superficialis: Centrum tendineum perinei. Pars profunda: nach einer Schlinge um den Anus zurück zum Centrum tendineum perinei. Pars subcutanea: Haut vor dem Anus",
+    "**I:** N. pudendus, S2–S4",
+    "**Funktion:** verschließt den Anus durch Dauertonus und willkürlich; erschlafft bei der Defäkation"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-sphincter-ani-externus",
+    "wikipedia-musculus-sphincter-ani-externus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Schließmuskel",
+    "Beckenboden"
+   ]
+  },
+  {
+   "id": "sphincter-ani-externus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. sphincter ani externus",
+   "deutsch": "äußerer Afterschließmuskel",
+   "region": "Beckenboden",
+   "seite": "links",
+   "kern": [
+    "**U:** Pars superficialis: Lig. anococcygeum. Pars profunda: Centrum tendineum perinei. Pars subcutanea: Haut hinter dem Anus",
+    "**A:** Pars superficialis: Centrum tendineum perinei. Pars profunda: nach einer Schlinge um den Anus zurück zum Centrum tendineum perinei. Pars subcutanea: Haut vor dem Anus",
+    "**I:** N. pudendus, S2–S4",
+    "**Funktion:** verschließt den Anus durch Dauertonus und willkürlich; erschlafft bei der Defäkation"
+   ],
+   "mehr": [
+    "**Gruppe:** Beckenboden"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-sphincter-ani-externus",
+    "wikipedia-musculus-sphincter-ani-externus"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Schließmuskel",
+    "Beckenboden"
+   ]
   },
   {
    "id": "ligg-sacroiliaca-anteriora-r",

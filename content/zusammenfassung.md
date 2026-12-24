@@ -2182,6 +2182,16 @@ Muskeln, die im 3D-Modell stehen, aber nicht im Skript. In eigenen Worten und nu
 | M. transversus thoracis | Hinterfläche von Sternum und Proc. xiphoideus, Knorpel der 4.–7. Rippe (DC); Knorpel der (6.) 7. Rippe (WP) | Knorpel der 2.–6. Rippe, Unterrand und Hinterfläche | Nn. intercostales Th2–Th6 | zieht die Rippenknorpel nach unten, unterstützt die Exspiration, verspannt die vordere Brustwand | [DC](https://flexikon.doccheck.com/de/Musculus_transversus_thoracis), [WP](https://de.wikipedia.org/wiki/Musculus_transversus_thoracis) |
 | M. pyramidalis | R. superior ossis pubis nahe der Symphyse | unterer Teil der Linea alba | Rr. anteriores Th12 und/oder L1 (DC); N. subcostalis, Th12 (WP) | spannt die Linea alba. Liegt in der Rektusscheide; fehlt bei etwa 16–25 % (DC) bzw. 10–25 % (WP) der Menschen | [DC](https://flexikon.doccheck.com/de/Musculus_pyramidalis), [WP](https://de.wikipedia.org/wiki/Musculus_pyramidalis) |
 
+### Beckenboden
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| M. pubococcygeus | Hinterfläche des Corpus ossis pubis, vorderer Teil der Fascia obturatoria | Os coccygis und Os sacrum; die Fasern ziehen seitlich am Analkanal vorbei | Plexus sacralis, S3–S5 | Teil des M. levator ani: drückt die Harnröhre zusammen und sichert so die Harnkontinenz, unterstützt die Defäkation | [DC](https://flexikon.doccheck.com/de/Musculus_pubococcygeus) |
+| M. puboanalis | Innenfläche des Corpus ossis pubis, seitlich der Symphyse, dazu angrenzende Fascia obturatoria | Seitenwand des Analkanals; einzelne Fasern bis zum Corpus perineale | Plexus sacralis, vor allem S3–S4; dazu Äste des N. pudendus | Faseranteil des M. pubococcygeus: hebt den Analkanal, trägt zur Stuhlkontinenz bei; erschlafft bei der Defäkation | [DC](https://flexikon.doccheck.com/de/Musculus_puboanalis) |
+| M. iliococcygeus | Innenseite des Os ischii, Arcus tendineus musculi levatoris ani (Sehnenbogen der Faszie des M. obturatorius internus) | Lig. anococcygeum nahe dem Os coccygis | N. pudendus, S2–S4 | seitlicher Teil des M. levator ani: verschließt das Becken nach unten, hebt und schließt den Anus, sichert die Stuhlkontinenz. Dünn, kann fehlen oder durch Bindegewebe ersetzt sein | [DC](https://flexikon.doccheck.com/de/Musculus_iliococcygeus), [DC](https://flexikon.doccheck.com/de/Musculus_levator_ani) |
+| M. coccygeus | Spina ischiadica; DC dazu: Lig. sacrospinale | Seitenrand des Os sacrum (DC) und Os coccygis | Plexus sacralis, S3–S4 (DC); N. coccygeus, S5–Co2 (WP) | verstärkt den Beckenboden hinter dem M. levator ani, fixiert das Os coccygis (WP). Nicht bei jedem vorhanden (WP) | [DC](https://flexikon.doccheck.com/de/Musculus_coccygeus), [WP](https://de.wikipedia.org/wiki/Musculus_coccygeus) |
+| M. sphincter ani externus | Pars superficialis: Lig. anococcygeum. Pars profunda: Centrum tendineum perinei. Pars subcutanea: Haut hinter dem Anus | Pars superficialis: Centrum tendineum perinei. Pars profunda: nach einer Schlinge um den Anus zurück zum Centrum tendineum perinei. Pars subcutanea: Haut vor dem Anus | N. pudendus, S2–S4 | verschließt den Anus durch Dauertonus und willkürlich; erschlafft bei der Defäkation | [DC](https://flexikon.doccheck.com/de/Musculus_sphincter_ani_externus), [WP](https://de.wikipedia.org/wiki/Musculus_sphincter_ani_externus) |
+
 ### Deutsche Namen der weiteren Muskeln
 
 | Latein | Deutsch | Quelle |
@@ -2202,3 +2212,5 @@ Muskeln, die im 3D-Modell stehen, aber nicht im Skript. In eigenen Worten und nu
 | M. serratus posterior inferior | hinterer unterer Sägemuskel | [WP](https://de.wikipedia.org/wiki/Musculus_serratus_posterior_inferior) |
 | M. transversus thoracis | querer Brustmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_transversus_thoracis) |
 | M. pyramidalis | Pyramidenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_pyramidalis), [WP](https://de.wikipedia.org/wiki/Musculus_pyramidalis) |
+| M. coccygeus | Steißbeinmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_coccygeus), [WP](https://de.wikipedia.org/wiki/Musculus_coccygeus) |
+| M. sphincter ani externus | äußerer Afterschließmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_sphincter_ani_externus), [WP](https://de.wikipedia.org/wiki/Musculus_sphincter_ani_externus) |
