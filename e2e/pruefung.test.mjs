@@ -99,7 +99,7 @@ test("Ablauf ohne window.claude: Fragen, freie Antworten, Rückmeldung, Ende-Üb
 });
 
 test("Zeigen-Schritt: Tippen auf das Ziel zählt, „Weiß ich nicht“ zeigt das Ziel", { timeout: 120_000 }, async (t) => {
-  const g = await oeffne(t, { zufall: 0 });
+  const g = await oeffne(t, { zufall: 0.6 }); // zeigen (unter 0,7), aber nicht erzählen (ab 0,5)
   const { seite } = g;
   await startePruefung(seite, { dauer: 10 });
   assert.match(await seite.locator("#pruefung-frage").innerText(), /Zeigen Sie mir/);
@@ -171,7 +171,7 @@ test("Mitnehmen: U, A, I auf „Was ist das?“ genannt – keine Verwechslung, 
   assert.ok((await seite.locator("#pruefung-rueck .pruef-vorab .pruef-zeile").count()) >= 1);
   await seite.locator("#pruefung-weiter").click();
   await seite.locator("#pruefung-vorab").waitFor();
-  assert.doesNotMatch(await seite.locator("#pruefung-frage").innerText(), /Nennen Sie Ursprung/);
+  assert.doesNotMatch(await seite.locator("#pruefung-frage").innerText(), /Nennen Sie (den )?Ursprung/);
   sauber(g);
 });
 
@@ -448,6 +448,10 @@ test("Aufzählen: Genanntes leuchtet beim Tippen auf, danach steht da, was fehlt
   assert.equal(await seite.locator("#pruefung-genannt").innerText(), "3 von 6 genannt");
   assert.deepEqual((await seite.evaluate(() => window.__rollen)).map(([id, r]) => `${id} ${r}`).sort(), ["adductor-brevis-r agonist1", "adductor-longus-r agonist1", "gracilis-r agonist1"]);
   await seite.locator("#pruefung-antworten").click();
+  await seite.waitForFunction(() => document.getElementById("pruefung-frage")?.textContent === "Es fehlen noch drei. Welche?");
+  await seite.waitForFunction(() => document.getElementById("pruefung-genannt")?.textContent === "3 von 6 genannt"); // Genanntes bleibt stehen
+  assert.equal(await seite.locator("#pruefung-rueck").count(), 0, "erst die Rückfrage, dann die Lösung");
+  await seite.locator("#pruefung-weiss-nicht").click();
   const text = await seite.locator("#pruefung-rueck").innerText();
   assert.match(text, /Fehlen: M\.\sobturatorius externus, M\.\spectineus, M\.\sadductor magnus/);
   assert.match(text, /M\.\ssartorius: gehört zu „Kniegelenkmuskeln“/);
@@ -460,5 +464,49 @@ test("Aufzählen: Genanntes leuchtet beim Tippen auf, danach steht da, was fehlt
   assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), false, "Ebenen wie vorher");
   await seite.waitForFunction(() => localStorage.getItem("atlas.lernstand.v1"));
   assert.equal(await seite.evaluate(() => localStorage.getItem("atlas.lernstand.v1").includes("gruppe:")), false);
+  sauber(g);
+});
+
+test("Gespräch: Erzählen lässt Marken angehen, halbe Antwort bringt eine Rückfrage, am Ende kommt Verpatztes noch einmal", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0.3 }); // zeigen, dann erzählen
+  const { seite } = g;
+  await startePruefung(seite);
+  const art = () => seite.evaluate(() => window.__atlas.pruefung.aktuell()?.schritt.art ?? null);
+  const zeile = (f) => seite.evaluate((f) => (window.__atlas.pruefung.aktuell().struktur.kern.find((z) => z.startsWith(`**${f}:**`)) ?? "").replace(/^\*\*[^*]+\*\*\s*/, "").replaceAll("**", ""), f);
+  /** „Weiß ich nicht“ bis zur Auflösung, dann weiter; nach der Erzählfrage kommt gleich die nächste Frage. */
+  const ueberspringe = async () => {
+    const erzaehlt = (await art()) === "erzaehlen";
+    await seite.locator("#pruefung-weiss-nicht").click();
+    if (!erzaehlt) await seite.locator("#pruefung-weiter").click();
+  };
+  for (let i = 0; i < 12 && (await art()) !== "erzaehlen"; i++) await ueberspringe();
+  assert.equal(await art(), "erzaehlen");
+  assert.match(await seite.locator("#pruefung-frage").innerText(), /^(Erzählen Sie mir etwas über d|Was wissen Sie hierüber: )/);
+  assert.equal(await seite.locator('#pruefung-marken li[data-stand="offen"]').count(), await seite.locator("#pruefung-marken li").count());
+  await seite.locator("#pruefung-antwort").fill(`Innervation ${await zeile("I")}`);
+  await seite.locator('#pruefung-marken li[data-feld="I"][data-stand="sicher"]').waitFor();
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-vorab").waitFor();
+  assert.match(await seite.locator("#pruefung-vorab").innerText(), /Innervation hast du schon genannt/);
+  assert.equal(await seite.locator("#pruefung-frage").innerText(), "Nennen Sie Ursprung und Ansatz.");
+
+  await seite.locator("#pruefung-antwort").fill(`Ursprung ${await zeile("U")}`);
+  await seite.locator("#pruefung-antworten").click();
+  await seite.waitForFunction(() => /Und der Ansatz\?|Was fehlt noch/.test(document.getElementById("pruefung-frage")?.textContent));
+  assert.equal(await seite.locator("#pruefung-rueck").count(), 0, "noch nicht aufgelöst");
+  await seite.locator("#pruefung-antwort").fill(await zeile("A"));
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.match(await seite.locator("#pruefung-rueck").innerText(), /Ansatz · mit Nachhaken/i);
+  await seite.locator("#pruefung-weiter").click();
+
+  for (let i = 0; i < 60 && !(await seite.evaluate(() => window.__atlas.pruefung.aktuell()?.zugabe)); i++) await ueberspringe();
+  assert.equal(await seite.locator("#pruefung-zugabe").innerText(), "Drei Dinge noch einmal, dann sind wir fertig.");
+  assert.match(await seite.locator(".pruef-stand").innerText(), /Noch einmal 1 von 3/);
+  await seite.locator("#pruefung-weiss-nicht").click();
+  await seite.locator("#pruefung-weiter").click();
+  await seite.locator("#pruefung-ueberspringen").click();
+  await seite.locator(".pruef-zugabe").waitFor();
+  assert.equal(await seite.locator(".pruef-zugabe").innerText(), "Noch einmal versucht: 0 von 1 saß jetzt.");
   sauber(g);
 });
