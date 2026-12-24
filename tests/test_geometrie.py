@@ -348,10 +348,10 @@ def test_geometrie_helfer():
     assert signiertes_volumen(WUERFEL, d[:, ::-1]) == pytest.approx(-1.0)
     p, d = _rohr()
     p2, d2 = unterhalb(p, d, 2.5)
-    assert len(p2) == 36 and len(d2) == 48 and (p2[:, 1] < 2.5).all()
+    assert p2[:, 1].max() == pytest.approx(2.5)  # glatt durch die Dreiecke geschnitten, nicht um sie herum
     assert d2.max() < len(p2)
     p3, d3 = loecher_schliessen(p2, d2)
     assert _randkanten(d3) == 0
-    assert signiertes_volumen(p3, d3) == pytest.approx(6.0)  # Zwölfeck (Fläche 3) mal Höhe 2
+    assert signiertes_volumen(p3, d3) == pytest.approx(7.5)  # Zwölfeck (Fläche 3) mal Höhe 2,5
     w = faecher(WUERFEL_FLAECHEN, WUERFEL)
     assert signiertes_volumen(einruecken(WUERFEL, w, 0.1), w) < 1.0

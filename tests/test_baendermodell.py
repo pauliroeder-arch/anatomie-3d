@@ -102,9 +102,24 @@ def test_lig_patellae(blend, teile):
     p, d = teile["lig-patellae-r"]
     spitze = bereinigen(*weltgeometrie(blend, "Patella.r"))[0][:, 1].min()
     rectus = bereinigen(*weltgeometrie(blend, "Rectus femoris muscle.r"))[0][:, 1].min()
-    assert p[:, 1].max() <= spitze + 0.001
+    assert 0.006 <= p[:, 1].max() - spitze <= 0.009  # setzt vorne am unteren Pol an, reicht nicht über die Patella
     assert abs(p[:, 1].min() - rectus) <= 0.002
     assert _randkanten(d) == 0
+
+
+def test_lig_patellae_setzt_glatt_am_unteren_pol_an(teile, blend):
+    """Früher endete es ausgefranst unter der Patella: Nur ganze Dreiecke waren stehen geblieben."""
+    from pipeline.geometrie import bereinigen, strahltreffer
+    from pipeline.zanatomy import weltgeometrie
+
+    for seite in "rl":
+        p, d = teile[f"lig-patellae-{seite}"]
+        oben = p[p[:, 1] > p[:, 1].max() - 0.001]
+        assert np.ptp(oben[:, 0]) > 0.02, seite  # die Oberkante ist überall gleich hoch, über 2 cm breit
+        knochen = bereinigen(*weltgeometrie(blend, f"Patella.{seite}"))[0]
+        pol = knochen[knochen[:, 1] < knochen[:, 1].min() + 0.006]
+        bedeckt = np.mean([(t > 0).any() for t in strahltreffer(pol, [0.0, 0.0, 1.0], p, d)])
+        assert bedeckt > 0.95, (seite, bedeckt)  # vor dem unteren Pol liegt das Band
 
 
 def test_lig_patellae_liegt_im_verschobenen_rectus_femoris(teile, blend, muskeln):

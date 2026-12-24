@@ -6,8 +6,8 @@ Ein Knoten je Band-ID (content/baender.toml), beide Seiten (die linken aus den Z
 mehrere Z-Anatomy-Objekte eines Eintrags werden ein Netz. Die Bänder stehen in Startup.blend als grobe
 Grundformen; ihre Form entsteht wie in Blender aus dem Modifier-Stapel (`modifier.modellgeometrie`).
 Danach werden sie bereinigt, Löcher geschlossen und nach außen ausgerichtet.
-`unterhalb` (Lig. patellae): nur der Teil des Netzes unter dem tiefsten Punkt des genannten Knochens, Löcher
-geschlossen, 0,5 mm eingerückt. Liegt das Netz eines Muskels mit `ueber` zugrunde (M. rectus femoris), wird es
+`unterhalb` (Lig. patellae): nur der Teil des Netzes bis 8 mm über dem tiefsten Punkt des genannten Knochens, glatt
+abgeschnitten, Löcher geschlossen, 0,5 mm eingerückt. Liegt das Netz eines Muskels mit `ueber` zugrunde (M. rectus femoris), wird es
 vorher wie in build_muskeln.py über den Knochen gelegt; so liegt das Band im Muskel, wie die App ihn zeigt.
 Danach `npm run modell-baender`: gltfpack quantisiert, vereinfacht und packt (meshopt) nach app/models/baender.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
@@ -34,6 +34,7 @@ from pipeline.geometrie import (  # noqa: E402
     bereinigen,
     einruecken,
     loecher_schliessen,
+    schneide,
     signiertes_volumen,
     ueber_legen,
     unterhalb,
@@ -43,6 +44,7 @@ from pipeline.muskeln import Muskel, lade_muskeln  # noqa: E402
 from pipeline.zanatomy import weltgeometrie  # noqa: E402
 
 EINRUECKEN = 0.0005  # Lig. patellae: 0,5 mm in den M. rectus femoris hinein
+ANSATZ = 0.008  # Lig. patellae: so weit reicht es vorne über den unteren Patellapol, damit es an ihm ansetzt
 
 
 def _geschlossen_nach_aussen(p: np.ndarray, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -69,25 +71,7 @@ def _ohne(bf: BlendFile, b: Band, p: np.ndarray, d: np.ndarray) -> tuple[np.ndar
         return np.array([np.sqrt(((wolke - q) ** 2).sum(axis=1).min()) for q in p])
 
     wert = abstand(b.ohne_an) - abstand(mittelhand)  # > 0: bleibt
-    punkte, neu, schnitt = list(p), [], {}
-
-    def grenze(i: int, j: int) -> int:
-        k = (min(i, j), max(i, j))
-        if k not in schnitt:
-            t = wert[i] / (wert[i] - wert[j])
-            punkte.append(p[i] + t * (p[j] - p[i]))
-            schnitt[k] = len(punkte) - 1
-        return schnitt[k]
-
-    for dreieck in d.tolist():
-        ring = []
-        for i, j in zip(dreieck, dreieck[1:] + dreieck[:1]):
-            if wert[i] > 0:
-                ring.append(i)
-            if (wert[i] > 0) != (wert[j] > 0):
-                ring.append(grenze(i, j))
-        neu += [[ring[0], ring[k], ring[k + 1]] for k in range(1, len(ring) - 1)]
-    return np.array(punkte), np.array(neu, dtype=np.int32)
+    return schneide(p, d, wert)
 
 
 def _teilnetz(bf: BlendFile, b: Band, name: str, muskeln: list[Muskel]) -> tuple[np.ndarray, np.ndarray]:
@@ -103,7 +87,7 @@ def _teilnetz(bf: BlendFile, b: Band, name: str, muskeln: list[Muskel]) -> tuple
         if name in m.zanatomy:
             for knochen in m.ueber:
                 p = ueber_legen(p, d, *bereinigen(*weltgeometrie(bf, knochen)), **UEBER)
-    grenze = bereinigen(*weltgeometrie(bf, b.unterhalb))[0][:, 1].min()
+    grenze = bereinigen(*weltgeometrie(bf, b.unterhalb))[0][:, 1].min() + ANSATZ
     p, d = _geschlossen_nach_aussen(*unterhalb(p, d, grenze))
     return einruecken(p, d, EINRUECKEN), d
 

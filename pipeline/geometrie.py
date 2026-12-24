@@ -89,13 +89,35 @@ def signiertes_volumen(punkte: np.ndarray, dreiecke: np.ndarray) -> float:
     return float(np.einsum("ij,ij->i", e[:, 0], np.cross(e[:, 1], e[:, 2])).sum() / 6.0)
 
 
+def schneide(punkte: np.ndarray, dreiecke: np.ndarray, wert: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Nur der Teil mit `wert` > 0 (eine Zahl je Punkt), ohne lose Punkte. Der Schnitt läuft glatt durch die
+    Dreiecke, nicht um sie herum."""
+    neue_punkte, neu, schnitt = list(punkte), [], {}
+
+    def grenze(i: int, j: int) -> int:
+        k = (min(i, j), max(i, j))
+        if k not in schnitt:
+            t = wert[i] / (wert[i] - wert[j])
+            neue_punkte.append(punkte[i] + t * (punkte[j] - punkte[i]))
+            schnitt[k] = len(neue_punkte) - 1
+        return schnitt[k]
+
+    for dreieck in dreiecke.tolist():
+        ring = []
+        for i, j in zip(dreieck, dreieck[1:] + dreieck[:1]):
+            if wert[i] > 0:
+                ring.append(i)
+            if (wert[i] > 0) != (wert[j] > 0):
+                ring.append(grenze(i, j))
+        neu += [[ring[0], ring[k], ring[k + 1]] for k in range(1, len(ring) - 1)]
+    d = np.array(neu, dtype=np.int64).reshape(-1, 3)
+    benutzt, d = np.unique(d, return_inverse=True)
+    return np.array(neue_punkte)[benutzt], d.reshape(-1, 3).astype(np.int32)
+
+
 def unterhalb(punkte: np.ndarray, dreiecke: np.ndarray, y: float) -> tuple[np.ndarray, np.ndarray]:
-    """Nur die Dreiecke, deren Ecken alle unter `y` liegen, ohne lose Punkte."""
-    d = dreiecke[(punkte[dreiecke][:, :, 1] < y).all(axis=1)]
-    benutzt = np.unique(d)
-    neu = np.full(len(punkte), -1, dtype=np.int64)
-    neu[benutzt] = np.arange(len(benutzt))
-    return punkte[benutzt], neu[d].astype(np.int32).reshape(-1, 3)
+    """Nur der Teil unter der Höhe `y`, glatt abgeschnitten."""
+    return schneide(punkte, dreiecke, y - punkte[:, 1])
 
 
 def loecher_schliessen(punkte: np.ndarray, dreiecke: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
