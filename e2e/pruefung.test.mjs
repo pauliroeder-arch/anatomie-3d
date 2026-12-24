@@ -606,3 +606,40 @@ test("Häufigste Lücke: Satz und Knopf in der Übersicht, dann fünf Minuten nu
   assert.equal(await seite.evaluate(() => JSON.parse(localStorage.getItem("lernatlas:pruefung-luecken")).length), 3, "die kurze Runde zählt nicht als Gespräch");
   sauber(g);
 });
+
+test("Ganzes Gelenk: Kniegelenk eröffnet das Gespräch, steht frei im Bild, Genanntes leuchtet; danach ist das ganze Modell wieder da", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0.3 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator("[data-thema=fokus]").click();
+  await seite.locator("#pruefung-fokus").selectOption("kniegelenk");
+  await seite.locator('[data-dauer="5"]').click();
+  await seite.locator("#pruefung-start").click();
+  const frage = seite.locator("#pruefung-frage");
+  await seite.locator("#pruefung-frage", { hasText: "Welche Knochen bilden das Kniegelenk?" }).waitFor();
+  const sichtbar = () => seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id));
+  await seite.waitForFunction(() => { const o = window.__atlas.viewer.objekte; return o.get("lig-patellae-r")?.visible && !o.get("humerus-r").visible; });
+  assert.ok(!(await sichtbar()).includes("femur-l"), "nur das eine Knie");
+  if (process.env.BILD) { await seite.waitForTimeout(900); await seite.screenshot({ path: `${process.env.BILD}1.png` }); }
+  await seite.locator("#pruefung-antwort").fill("Femur, Schienbein, Patella");
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-weiter").click();
+  assert.equal(await frage.innerText(), "Welche Bänder hat das Kniegelenk? Nennen Sie drei.");
+  await seite.locator("#pruefung-antwort").fill("Kreuzbänder");
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-frage", { hasText: "Richtig. Nennen Sie noch ein weiteres." }).waitFor();
+  await seite.locator("#pruefung-antwort").fill("Innenband");
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-rueck", { hasText: "Außerdem:" }).waitFor();
+  const staerke = (id) => seite.evaluate((i) => window.__atlas.viewer.objekte.get(i).material.userData.uniforms.uRolleSt.value, id);
+  assert.ok((await staerke("lig-cruciatum-anterius-r")) > 0);
+  if (process.env.BILD) { await seite.waitForTimeout(900); await seite.screenshot({ path: `${process.env.BILD}2.png` }); }
+  await seite.locator("#pruefung-weiter").click();
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("humerus-r").visible);
+  assert.match(await frage.innerText(), /im Kniegelenk\?$/, "dann eine Bewegung dieses Gelenks");
+  assert.equal(await staerke("lig-cruciatum-anterius-r"), 0);
+  await seite.locator("#pruefung").getByRole("button", { name: "Beenden" }).click();
+  await seite.locator("#pruefung-fertig").waitFor();
+  assert.match(await seite.locator(".pruef-uebersicht").innerText(), /Art\. genus/);
+  sauber(g);
+});

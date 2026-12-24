@@ -54,7 +54,7 @@ export function bewegungsgruppen(bewegungen, strukturen) {
     const staemme = (ids) => ids.map((id) => nachId.get(id)).filter(Boolean).map((s) => stammname(s.latein));
     const mit = new Set(staemme(b.synergisten).filter((n) => !muskeln.has(n)));
     const gegen = new Set(staemme(b.antagonisten).filter((n) => !muskeln.has(n) && !mit.has(n)));
-    aus.push({ id: `gruppe:${b.id}`, titel: `${bewegungName(b)} ${ortVon(b)}`, frage: frageText(b), region: haupt[0].region, muskeln: [...muskeln.values()], mit, gegen, schluessel: haupt.map((s) => schluessel(s)) });
+    aus.push({ id: `gruppe:${b.id}`, titel: `${bewegungName(b)} ${ortVon(b)}`, frage: frageText(b), gelenk: b.gelenk, region: haupt[0].region, muskeln: [...muskeln.values()], mit, gegen, schluessel: haupt.map((s) => schluessel(s)) });
   }
   return aus;
 }
