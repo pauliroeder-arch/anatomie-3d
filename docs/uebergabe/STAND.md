@@ -63,6 +63,11 @@ Geprüft am 25.12. (Stand `02d655b`): npm 645/645, Python 589/589 (vor den letzt
 - **Kleine Hilfen** (24.12., aus der Recherche): „Wenig Zeit? 3 Fragen“ in „Heute“, solange an dem Tag noch nichts beantwortet ist; nach dem Prüfungsgespräch „In deinen letzten n Gesprächen fehlte am öftesten …“ mit fünf Minuten nur dazu (`app/js/luecken.js`, nur auf dem Gerät gespeichert, ändert den Wiederholungsplan nicht).
 - **V4 Faszien und Septen** (24.12., Entwurf `docs/superpowers/specs/2026-12-24-faszien-design.md`): Schalter „Faszien“ unter „Durchsicht“ (aus), 16 Faszien je Seite mit Karten und Suche, nicht im Quiz. Zuordnung `content/faszien.toml`, Texte Abschnitt 10 der Zusammenfassung, Bau `pipeline/build_faszien.py`, dann `npm run modell-faszien`. Das Modell ist als Asset hochgeladen; die Kartentexte sind belegt und am 24.12. gegen DocCheck und Wikipedia gegengelesen.
 
+### Danach gebaut (nicht im Freigabe-Stand)
+- **Ganze Gelenke im Prüfungsgespräch** (25.12., `app/js/gelenkfragen.js`): „Welche Knochen bilden …? Welche Bänder hat …?“, dann eine Bewegung des Gelenks, falls es eine Gruppe dazu gibt. Hüfte, Knie, Schulter, Ellenbogen, AC- und SC-Gelenk; Start über Thema „Knochen oder Gelenk“, querbeet ab 10 Minuten jedes zweite Mal. Offen: Sprunggelenke (Bänder in `BAND_REGELN` nicht je Gelenk getrennt), Gelenkform (für Hüfte und Knie fehlt eine Quelle im Text).
+- **Faszien-Texte gegengelesen** (25.12.): Durch das Septum intermusculare brachii laterale zieht die A. collateralis radialis (Endast der A. profunda brachii), nicht die A. profunda brachii selbst; dazu fünf Ergänzungen.
+- Offen aus dem Gegenlesen: M. biceps femoris, Caput breve steht mit „mittleres Drittel“ der Linea aspera auf der Karte (aus der Skript-Zusammenfassung), DocCheck nennt das distale Drittel. Dort und beim M. vastus lateralis fehlt das Septum intermusculare femoris laterale als Ursprung.
+
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
 
