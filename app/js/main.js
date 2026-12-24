@@ -229,6 +229,7 @@ atlas.karteAn = (an) => {
  *  `karteKehrtZurueck()` holt beim Schließen des Blatts Karte und Blick wieder; mit `false` (es kommt schon etwas anderes) nicht. */
 let gewichen = null;
 atlas.karteWeicht = () => {
+  ansaetze.beende(); // „Am Knochen“ hat die Karte nur ausgeblendet: Erst mit ihr zusammen weicht sie richtig
   const id = atlas.auswahl(); // Struktur oder Gefäß
   if (id && !document.getElementById("karte").hidden && !atlas.quiz?.an()) {
     const ausschnitt = atlas.viewer?.kamera.view;
