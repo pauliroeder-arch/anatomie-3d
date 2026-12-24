@@ -333,21 +333,18 @@ for (const [breite, hoehe] of [[393, 659], [320, 568], [844, 390], [667, 375], [
     for (const art of ["liste", "zeigen", "chips", "karte", "frei"]) {
       await seite.evaluate((a) => window.__atlas.quiz.setzeAntwortart(a), art === "liste" ? "zeigen" : art);
       await seite.evaluate(() => window.__atlas.starteFokus("syndesmosis-tibiofibularis"));
-      for (let i = 0; i < 12; i++) {
-        await seite.locator('#karte[data-quiz="frage"], #karte[data-quiz="ende"]').first().waitFor();
-        if ((await seite.evaluate(() => window.__atlas.struktur(window.__atlas.quiz.aktuelleId())?.latein)) === "Syndesmosis tibiofibularis" || (await karte(seite).getAttribute("data-quiz")) === "ende") break;
-        // andere Fragen des Fokus überspringen: Tipp für Tipp, bis das Band an der Reihe ist
-        await seite.evaluate(async () => {
-          const { quiz, struktur } = window.__atlas;
-          for (let n = 0; n < 12; n++) {
-            if (struktur(quiz.aktuelleId())?.latein === "Syndesmosis tibiofibularis" || document.getElementById("karte").dataset.quiz === "ende") return;
-            const k = [...document.querySelectorAll("#karte button")].filter((e) => e.getClientRects().length);
-            const b = (r) => k.find((e) => r.test(e.textContent.trim()));
-            (document.querySelector("#karte [data-note=nochmal]:not([aria-pressed])") ?? b(/^(Weiter|Auflösung)$/) ?? b(/^(Aufdecken|Nicht gewusst|Weiß ich nicht)$/) ?? document.querySelector("#karte .antwort-chip:not(:disabled)"))?.click();
-            await new Promise((r) => setTimeout(r, 60));
-          }
-        });
-      }
+      // andere Fragen des Fokus überspringen: Tipp für Tipp, bis das Band an der Reihe ist
+      await seite.evaluate(async () => {
+        const { quiz, struktur } = window.__atlas;
+        for (let n = 0; n < 400; n++) {
+          if (struktur(quiz.aktuelleId())?.latein === "Syndesmosis tibiofibularis" || document.getElementById("karte").dataset.quiz === "ende") return;
+          const k = [...document.querySelectorAll("#karte button")].filter((e) => e.getClientRects().length);
+          const b = (r) => k.find((e) => r.test(e.textContent.trim()));
+          (document.querySelector("#karte [data-note=nochmal]:not([aria-pressed])") ?? b(/^(Weiter|Auflösung)$/) ?? b(/^(Aufdecken|Nicht gewusst|Weiß ich nicht)$/) ?? document.querySelector("#karte .antwort-chip:not(:disabled)"))?.click();
+          await new Promise((r) => setTimeout(r, 60));
+        }
+      });
+      await seite.locator('#karte[data-quiz="frage"]').waitFor();
       const id = await seite.evaluate(() => window.__atlas.quiz.aktuelleId());
       assert.equal(nachId.get(id)?.latein, "Syndesmosis tibiofibularis", `${art}: Frage kam nicht`);
       const pruefe = async (wann) => {
@@ -404,11 +401,19 @@ test("Kleine Strukturen an Fuß, Hand und Sprunggelenk liegen in der Auflösung 
   for (const id of klein) {
     await seite.evaluate(() => { window.__atlas.quiz.tipp(null); window.__atlas.viewer.setzeAnsichtZurueck(); });
     await seite.evaluate((id) => window.__atlas.quiz.tipp(id), id);
-    for (let i = 0; i < 8 && !(await seite.locator('#karte[data-quiz="wertung"]').count()); i++) {
+    for (let i = 0; i < 30 && !(await seite.locator('#karte[data-quiz="wertung"]').count()); i++) {
       const w = karte(seite).locator(".antwort-weiter");
       if (await w.count()) { await w.click(); continue; }
       if (await karte(seite).getByRole("button", { name: "Aufdecken" }).count()) { await knopf(seite, "Aufdecken").click(); await knopf(seite, "Nicht gewusst").click(); continue; }
-      await karte(seite).locator(".antwort-chip:not(:disabled)").first().click();
+      const pruefen = knopf(seite, "Prüfen"); // Mehrfachauswahl: so viele wählen, bis „Prüfen“ frei wird
+      if (await pruefen.count()) {
+        const chips = karte(seite).locator('.antwort-chip[aria-pressed="false"]');
+        while (await pruefen.isDisabled()) await chips.first().click();
+        await pruefen.click();
+        continue;
+      }
+      if (await karte(seite).locator(".antwort-chip:not(:disabled)").count()) await karte(seite).locator(".antwort-chip:not(:disabled)").first().click();
+      else await seite.waitForTimeout(100); // richtig geraten: gleich geht es von selbst weiter
     }
     await wertung(seite);
     const l = await lage(seite, id);

@@ -328,10 +328,13 @@ body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"]
 body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { flex: 0 0 clamp(36px, 14vw, 72px); }
 body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste #quiz-ende { flex: none; padding: 0 12px; }
 @media (orientation: landscape) and (max-height: 500px) { body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { flex-basis: 28px; } }
-/* Schmale Leiste (iPhone SE, 320 px): der Balken wandert unter den Text, „Wiederholung · noch 3“ passt in zwei Zeilen */
-@media (max-width: 360px), (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
+/* Handy: der Balken wandert unter den Text, „Wiederholung · noch 3“ steht in einer Zeile */
+@media (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
   body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste { position: relative; }
   body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { position: absolute; left: 14px; bottom: 5px; width: 72px; height: 4px; }
+}
+@media (max-width: 360px), (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
+  body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-anweisung { font-size: 14px; }
   .karte[data-quiz="frage"]:not([data-liste]) .antwort-zeigen-knoepfe:not(:has(.haupt)) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .karte[data-quiz="frage"]:not([data-liste]) .antwort-zeigen-knoepfe:not(:has(.haupt)) button { padding: 0 6px; font-size: 14px; white-space: normal; line-height: 1.15; }
 }

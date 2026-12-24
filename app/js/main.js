@@ -675,7 +675,7 @@ atlas.quizUeberblick = (an) => {
 
 /** Quizblatt ist gewachsen (Rückmeldung, Auflösung): Knochen neu im freien Teil über dem Blatt einpassen; alles andere nur,
  *  wenn es nicht schon ganz und groß genug darin liegt. So bleibt auch ein kleines Band an Fuß oder Hand zu sehen. */
-const QUIZ_UMFELD = 0.09; // m: so viel Umkreis bleibt um kleine Strukturen, damit man sieht, wo man ist
+const QUIZ_UMFELD = [0.04, 0.09]; // m: so viel Umkreis (6 × ihr Radius, in diesen Grenzen) bleibt um kleine Strukturen, damit man sieht, wo man ist
 atlas.quizRahme = (struktur) => {
   const v = atlas.viewer;
   if (!v) return;
@@ -684,7 +684,7 @@ atlas.quizRahme = (struktur) => {
   if (!rahmen) return;
   const knochen = ["knochen", "teil"].includes(struktur.typ);
   if (knochen) v.fliegeZu(rahmen);
-  else if (!v.liegtFrei(rahmen, punkt ? { mindest: 0 } : {})) v.fliegeZu({ ...rahmen, radius: Math.max(rahmen.radius, QUIZ_UMFELD) });
+  else if (!v.liegtFrei(rahmen, punkt ? { mindest: 0 } : {})) v.fliegeZu({ ...rahmen, radius: Math.max(rahmen.radius, punkt ? QUIZ_UMFELD[1] : Math.min(Math.max(rahmen.radius * 6, QUIZ_UMFELD[0]), QUIZ_UMFELD[1])) });
 };
 
 // Quiz: Knochenfragen zeigen den Knochen isoliert (bei einem Punkt der zugehörige Knochen, der Punkt optimal im Blick).
