@@ -53,6 +53,7 @@ Voller Testlauf auf diesem Stand: npm 597/597, Python 552/552, e2e 631 in 50 Dat
 11. **Verwechslungs-Trainer**: im Quiz vertauschte Paare stehen in „Heute“ und lassen sich nebeneinander vergleichen (Entwurf `docs/superpowers/specs/2026-12-24-verwechslungs-trainer-design.md`).
 
 ### Fertig im Branch, noch nicht live (wartet auf ein Ja)
+**Freigabe-Stand: Commit `52b1db0`.** Die Frage ans Live-Stellen (Chat und Widget, 25.12.) gilt genau dafür; bei einem Ja aus diesem Commit bauen (`git archive`/Worktree), nicht aus der Spitze des Branches.
 Geprüft am 25.12. (Stand `02d655b`): npm 645/645, Python 589/589 (vor den letzten, reinen JS-Ergänzungen), e2e 673 in 54 Dateien grün (fünf Tests in `ueberblick` kannten den neuen Knopf „3 Fragen“ in der Reihenfolge noch nicht; Erwartung ergänzt, Datei wiederholt).
 - **V3 Nerven, Teil 2** (24.12.): alle zwölf Hirnnerven, Truncus sympathicus, N. cutaneus antebrachii lateralis; der N. vagus läuft an der Speiseröhre statt durch die Wirbelkörper. In der Vorlage fehlen N. laryngeus recurrens und der untere Grenzstrang.
 - **Ursprung und Ansatz am Knochen** (24.12., Entwurf `docs/superpowers/specs/2026-12-24-ansatzflaechen-design.md`): Knopf „Am Knochen“ auf 144 Muskelkarten (je Seite), Ursprung rot, Ansatz blau. Zuordnung `content/ansatzflaechen.toml`, Bau `pipeline/build_ansaetze.py` (nach den Knochen), dann `npm run modell-ansaetze`. Das Modell liegt schon als Asset im Artifact.
