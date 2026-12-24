@@ -48,6 +48,7 @@ test("Quellen nennen die Modelle aus Z-Anatomy", async () => {
   assert.match(lizenz, /M\. rectus femoris[^\n]*über die Patella gelegt/);
   assert.match(lizenz, /das Bandmodell `app\/models\/baender\.glb`/);
   assert.match(lizenz, /\*\*Bänder:\*\*[^\n]*Modifier[^\n]*Lig\. patellae[^\n]*M\. rectus femoris[^\n]*Verhältnis 0,5/);
+  assert.match(lizenz, /Ansatzflächen `app\/models\/ansaetze\.glb`/);
   assert.match(lizenz, /das Gefäßmodell `app\/models\/gefaesse\.glb`/);
   assert.match(lizenz, /\*\*Gefäße:\*\*[^\n]*Z-Anatomy[^\n]*Röhren[^\n]*CC BY-SA 4\.0/);
   assert.match(lizenz, /das Knorpelmodell `app\/models\/knorpel\.glb`/);

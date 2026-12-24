@@ -270,6 +270,7 @@ class Viewer {
   #laehmung = null; // {ausfall: Set, schwach: Set}: Lähmungsbild, ausfallende Muskeln in Warnfarbe; null: aus
   #beiBild = null;
   #beiBilder = []; // weitere Rückrufe nach jedem Bild (Winkelmesser u. a.)
+  #ansatz = null; // Knochen mit Ursprungs- oder Ansatzfläche (zeigeAnsaetze)
   #rollen = null; // Bewegungs-Modus: Map ID → Rolle (agonist1 | agonist2 | synergist | antagonist); null: aus
 
   constructor(container, renderer, modell) {
@@ -441,7 +442,18 @@ class Viewer {
     if (blatt && getComputedStyle(blatt).position === "absolute") {
       links = Math.max(links, blatt.getBoundingClientRect().right - this.container.getBoundingClientRect().left + 8);
     }
-    return { links, rechts: parseFloat(css.paddingRight) || 0 };
+    let rechts = parseFloat(css.paddingRight) || 0;
+    const legende = this.#legende();
+    if (legende?.daneben) rechts = Math.max(rechts, this.container.getBoundingClientRect().right - legende.rahmen.left + 8);
+    return { links, rechts };
+  }
+
+  /** Legende „Am Knochen“ über der Bühne; am quer gehaltenen Handy steht sie rechts daneben. */
+  #legende() {
+    const rahmen = document.querySelector(".ansatz-leiste")?.getBoundingClientRect();
+    if (!rahmen) return null;
+    const flaeche = this.container.getBoundingClientRect();
+    return { rahmen, daneben: rahmen.left > flaeche.left + flaeche.width / 2, unten: rahmen.bottom - flaeche.top + 8 };
   }
 
   /** Breite links und rechts, die Dock, Spalte oder Blatt von der Bühne verdecken (px). */
@@ -503,7 +515,9 @@ class Viewer {
     }
     // Handy hoch: Das Ebenen-Blatt liegt über dem Dock und deckt unten einen Teil der Bühne ab.
     const blatt = this.#blatt();
-    let obenFrei = oben;
+    const legende = this.#legende();
+    let obenFrei = legende && !legende.daneben ? Math.max(oben, legende.unten) : oben;
+    verdeckt ||= Boolean(legende);
     if (blatt) {
       const flaeche = this.container.getBoundingClientRect();
       if (getComputedStyle(blatt).position !== "absolute") unten = Math.max(unten, flaeche.bottom - blatt.getBoundingClientRect().top + 8);
@@ -1064,7 +1078,7 @@ class Viewer {
     this.#roentgenTimer = null;
     const struktur = this.#auswahl;
     let neu = new Set();
-    if (struktur) {
+    if (struktur && !this.#ansatz) {
       this.kamera.updateMatrixWorld();
       let { anteil, netze } = this.#verdeckung(struktur, this.kamera.position);
       // Mehrere gesuchte Strukturen: jede darf frei zu sehen sein, keine verdeckt die andere durchsichtig.
@@ -1225,6 +1239,30 @@ class Viewer {
   zeigeRollen(rollen) {
     this.#rollen = rollen && rollen.size ? new Map(rollen) : null;
     this.#materialien();
+  }
+
+  /** Ursprung und Ansatz am Knochen: diese Knochen stehen normal da, das übrige Skelett und der Muskel sind durchsichtig,
+   *  alles andere ist weg. null beendet es; die Isolierung stellt danach der Aufrufer wieder her. */
+  zeigeAnsaetze(knochen, muskel) {
+    this.#ansatz = knochen ? new Set(knochen) : null;
+    if (knochen) this.isoliere([...this.objekte].filter(([id, netz]) => netz.userData.ebene === "knochen" || id === muskel).map(([id]) => id));
+    this.#fuehreRoentgenAus();
+    this.#materialien();
+  }
+
+  /** Liegt einer dieser Knochen vor dem Punkt, wenn man aus `richtung` (vom Punkt zur Kamera) daraufschaut? */
+  verdecktVon(punkt, richtung, ids) {
+    const r = new THREE.Vector3(...richtung);
+    const strahl = new THREE.Raycaster(new THREE.Vector3(...punkt).addScaledVector(r, 0.002), r, 0, 1);
+    return ids.some((id) => {
+      const netz = this.objekte.get(id);
+      return Boolean(netz && strahl.intersectObject(netz, false).length);
+    });
+  }
+
+  /** Von der Mitte zur Kamera, als [x, y, z]. */
+  blickrichtung() {
+    return this.kamera.position.clone().sub(this.steuerung.target).normalize().toArray();
   }
 
   /** Berührpunkt zweier Knochengruppen (Gelenkmitte): Mittelpunkt der Stellen, an denen sie sich am nächsten kommen.
@@ -1735,10 +1773,12 @@ class Viewer {
       const { id, ebene, deckkraft = 1 } = netz.userData;
       const l = this.#laehmung;
       const rolle = this.#rollen?.get(id);
-      const eigen = this.#rollen
+      const eigen = this.#ansatz
+        ? this.#ansatz.has(id)
+        : this.#rollen
         ? ebene === "knochen" || Boolean(rolle)
         : l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id) || kapsel.mit.has(id);
-      const geist = ebene !== "knochen" && !eigen;
+      const geist = (ebene !== "knochen" || Boolean(this.#ansatz)) && !eigen;
       const roe = !geist && this.#roentgen.has(id);
       const material = netz.material;
       const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;

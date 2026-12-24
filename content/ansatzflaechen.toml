@@ -1,0 +1,676 @@
+# Ursprungs- und Ansatzflächen am Knochen: Muskel → Flächen aus Z-Anatomy (Entwurf: docs/superpowers/specs/2026-12-24-ansatzflaechen-design.md).
+#
+# In der Vorlage heißt `.or`, `.o1r` … Ursprung und `.er`, `.e1r` … Ansatz. Das stimmt nicht immer: Maßgeblich sind hier die
+# Zeilen U und A der Muskelkarte (content/zusammenfassung.md). Wo die Vorlage umgekehrt beschriftet (z. B. Trapezius, Serratus
+# anterior, Scaleni), steht die Fläche hier auf der Seite, die zum Kartentext passt.
+# „Name @ knochen-id“: nur der Teil der Fläche, der an diesem Knochen liegt.
+# Die Flächen gelten für die rechte Seite; die linke spiegelt die App. Liegt eine Fläche in der Vorlage links, spiegelt sie der Bau.
+#
+# Weggelassen, weil Knochen oder Lage dem Kartentext widersprechen:
+# - Extensor hallucis longus.er: Grundphalanx, laut Karte Endphalanx
+# - Extensor digitorum.er, .e1r, .e2r, .e3r: Grundphalangen, laut Karte Mittel- und Endphalangen
+# - Extensor carpi ulnaris.er: Os triquetrum, laut Karte Os metacarpale V
+# - Flexor pollicis longus.or: Ulna, laut Karte Radius
+# - Lateral head of flexor hallucis brevis.o1r: Os metatarsi I
+# - Deep head of flexor pollicis brevis.o1r: Os metacarpi I
+# - External abdominal oblique muscle.o5r: liegt bis 8 cm neben dem Knochen
+# - Rectus abdominis muscle.er: Streifen entlang der Linea alba, fast ganz ohne Knochen
+# - Thyrohyoid muscle.er: Halswirbel, laut Karte Schildknorpel
+# - Lateral pterygoid muscle.or, .o1r: Maxilla und Os palatinum, laut Karte Os sphenoidale
+# - Longissimus thoracis muscle.er: Proc. spinosus LWK 3, laut Karte Procc. transversi
+# - Nasalis muscle.or: Os nasale, dort ist laut Karte kein Ursprung
+# - Procerus muscle.or: Os frontale, dort setzt er laut Karte nur an der Haut an
+# - Trochanteric insertion.er: ohne Muskelnamen, nicht eindeutig
+
+[[muskel]]
+id = "psoas-major-r"
+ansatz = ["Iliopsoas muscle.er"]
+
+[[muskel]]
+id = "iliacus-r"
+ursprung = ["Iliacus muscle.or"]
+ansatz = ["Iliopsoas muscle.er"]
+
+[[muskel]]
+id = "gluteus-maximus-r"
+ursprung = ["Gluteus maximus muscle.or"]
+ansatz = ["Gluteus maximus muscle.er"]
+
+[[muskel]]
+id = "gluteus-medius-r"
+ursprung = ["Gluteus medius muscle.or"]
+ansatz = ["Gluteus medius muscle.er"]
+
+[[muskel]]
+id = "gluteus-minimus-r"
+ursprung = ["Gluteus minimus muscle.or"]
+
+[[muskel]]
+id = "tensor-fasciae-latae-r"
+ursprung = ["Tensor fasciae latae.or"]
+
+[[muskel]]
+id = "piriformis-r"
+ursprung = ["Piriformis muscle.or"]
+
+[[muskel]]
+id = "obturatorius-internus-r"
+ursprung = ["Obturator internus.or"]
+
+[[muskel]]
+id = "gemellus-superior-r"
+ursprung = ["Superior gemellus muscle.or"]
+
+[[muskel]]
+id = "gemellus-inferior-r"
+ursprung = ["Inferior gemellus muscle.or"]
+
+[[muskel]]
+id = "quadratus-femoris-r"
+ursprung = ["Quadratus femoris muscle.or"]
+ansatz = ["Quadratus femoris muscle.er"]
+
+[[muskel]]
+id = "obturatorius-externus-r"
+ursprung = ["Obturator externus.or"]
+
+[[muskel]]
+id = "pectineus-r"
+ursprung = ["Pectineus muscle.or"]
+
+[[muskel]]
+id = "adductor-longus-r"
+ursprung = ["Adductor longus.or"]
+ansatz = ["Adductor longus.er"]
+
+[[muskel]]
+id = "adductor-magnus-r"
+ursprung = ["Adductor magnus.or"]
+ansatz = ["Adductor magnus.er"]
+
+[[muskel]]
+id = "gracilis-r"
+ursprung = ["Gracilis muscle.or"]
+ansatz = ["Gracilis muscle.er"]
+
+[[muskel]]
+id = "sartorius-r"
+ursprung = ["Sartorius muscle.or"]
+ansatz = ["Sartorius muscle.er"]
+
+[[muskel]]
+id = "rectus-femoris-r"
+ursprung = ["Rectus femoris muscle.or"]
+ansatz = ["Patellar ligament.er"]
+
+[[muskel]]
+id = "vastus-medialis-r"
+ursprung = ["Vastus medialis muscle.or"]
+ansatz = ["Patellar ligament.er"]
+
+[[muskel]]
+id = "vastus-lateralis-r"
+ursprung = ["Vastus lateralis muscle.or"]
+ansatz = ["Patellar ligament.er"]
+
+[[muskel]]
+id = "vastus-intermedius-r"
+ursprung = ["Vastus intermedius muscle.or"]
+ansatz = ["Patellar ligament.er"]
+
+[[muskel]]
+id = "biceps-femoris-caput-longum-r"
+ursprung = ["Long head of biceps femoris.or"]
+ansatz = ["Biceps femoris muscle.er"]
+
+[[muskel]]
+id = "biceps-femoris-caput-breve-r"
+ansatz = ["Biceps femoris muscle.er"]
+
+[[muskel]]
+id = "semitendinosus-r"
+ursprung = ["Semitendinosus muscle.or"]
+ansatz = ["Semitendinosus muscle.er"]
+
+[[muskel]]
+id = "semimembranosus-r"
+ursprung = ["Semimembranosus muscle.or"]
+ansatz = ["Semimembranosus muscle.er"]
+
+[[muskel]]
+id = "popliteus-r"
+ursprung = ["Popliteus muscle.or"]
+ansatz = ["Popliteus muscle.er"]
+
+[[muskel]]
+id = "tibialis-anterior-r"
+ursprung = ["Tibialis anterior muscle.or"]
+ansatz = ["Tibialis anterior muscle.e1r", "Tibialis anterior muscle.er"]
+
+[[muskel]]
+id = "extensor-hallucis-longus-r"
+ursprung = ["Extensor hallucis longus.or"]
+
+[[muskel]]
+id = "extensor-digitorum-longus-r"
+ursprung = ["Extensor digitorum longus.o1r", "Extensor digitorum longus.or"]
+ansatz = ["Extensor digitorum longus.e1r", "Extensor digitorum longus.e2r", "Extensor digitorum longus.e3r", "Extensor digitorum longus.e4r", "Extensor digitorum longus.er"]
+
+[[muskel]]
+id = "fibularis-tertius-r"
+ursprung = ["Fibularis tertius muscle.or"]
+ansatz = ["Fibularis tertius muscle.er"]
+
+[[muskel]]
+id = "fibularis-longus-r"
+ursprung = ["Fibularis longus muscle.or"]
+
+[[muskel]]
+id = "fibularis-brevis-r"
+ursprung = ["Fibularis brevis muscle.or"]
+ansatz = ["Fibularis brevis muscle.er"]
+
+[[muskel]]
+id = "gastrocnemius-r"
+ursprung = ["Lateral head of gastrocnemius.or", "Medial head of gastrocnemius.or"]
+ansatz = ["Triceps surae muscle.er"]
+
+[[muskel]]
+id = "soleus-r"
+ursprung = ["Soleus muscle.o1r", "Soleus muscle.or"]
+ansatz = ["Triceps surae muscle.er"]
+
+[[muskel]]
+id = "plantaris-r"
+ursprung = ["Plantaris muscle.or"]
+
+[[muskel]]
+id = "tibialis-posterior-r"
+ursprung = ["Tibialis posterior muscle.or"]
+
+[[muskel]]
+id = "flexor-digitorum-longus-r"
+ursprung = ["Flexor digitorum longus.or"]
+ansatz = ["Flexor digitorum longus.e1r", "Flexor digitorum longus.e2r", "Flexor digitorum longus.e3r", "Flexor digitorum longus.er"]
+
+[[muskel]]
+id = "flexor-hallucis-longus-r"
+ursprung = ["Flexor hallucis longus.or"]
+ansatz = ["Flexor hallucis longus.er"]
+
+[[muskel]]
+id = "extensor-digitorum-brevis-r"
+ansatz = ["Extensor digitorum brevis.e1r", "Extensor digitorum brevis.e2r", "Extensor digitorum brevis.er"]
+
+[[muskel]]
+id = "extensor-hallucis-brevis-r"
+ursprung = ["Extensor hallucis brevis.or"]
+
+[[muskel]]
+id = "abductor-hallucis-r"
+ursprung = ["Abductor hallucis.or"]
+ansatz = ["Abductor hallucis.er"]
+
+[[muskel]]
+id = "flexor-hallucis-brevis-r"
+ursprung = ["Lateral head of flexor hallucis brevis.or"]
+ansatz = ["Lateral head of flexor hallucis brevis.er", "Medial head of flexor hallucis brevis.er"]
+
+[[muskel]]
+id = "adductor-hallucis-r"
+ursprung = ["Oblique head of adductor hallucis.or", "Oblique head of adductor hallucis.o1r", "Transverse head of adductor hallucis.e3r", "Transverse head of adductor hallucis.e2r", "Transverse head of adductor hallucis.e1r"]
+ansatz = ["Oblique head of adductor hallucis.er", "Transverse head of adductor hallucis.or"]
+
+[[muskel]]
+id = "flexor-digitorum-brevis-r"
+ursprung = ["Flexor digitorum brevis.or"]
+ansatz = ["Flexor digitorum brevis.e1r", "Flexor digitorum brevis.e2r", "Flexor digitorum brevis.er"]
+
+[[muskel]]
+id = "abductor-digiti-minimi-r"
+ansatz = ["Abductor digiti minimi of foot.er"]
+
+[[muskel]]
+id = "flexor-digiti-minimi-brevis-r"
+ansatz = ["Flexor digiti minimi of foot.er"]
+
+[[muskel]]
+id = "opponens-digiti-minimi-r"
+ansatz = ["(Opponens digiti minimi muscle of foot).or"]
+
+[[muskel]]
+id = "trapezius-descendens-r"
+ursprung = ["Ascending part of trapezius muscle.er"]
+ansatz = ["Ascending part of trapezius muscle.or"]
+
+[[muskel]]
+id = "trapezius-transversa-r"
+ansatz = ["Transverse part of trapezius muscle.or"]
+
+[[muskel]]
+id = "trapezius-ascendens-r"
+ansatz = ["Descending part of trapezius muscle.or"]
+
+[[muskel]]
+id = "rhomboideus-major-r"
+ansatz = ["Rhomboid major muscle.er"]
+
+[[muskel]]
+id = "rhomboideus-minor-r"
+ansatz = ["Rhomboid minor muscle.er"]
+
+[[muskel]]
+id = "levator-scapulae-r"
+ursprung = ["Levator scapulae.o1r", "Levator scapulae.o2r", "Levator scapulae.o3r", "Levator scapulae.or"]
+ansatz = ["Levator scapulae.er"]
+
+[[muskel]]
+id = "serratus-anterior-r"
+ursprung = ["Serratus anterior muscle.er", "Serratus anterior muscle.e2r", "Serratus anterior muscle.e3r", "Serratus anterior muscle.e4r", "Serratus anterior muscle.e5r", "Serratus anterior muscle.e6r", "Serratus anterior muscle.e7r"]
+ansatz = ["Serratus anterior muscle.or"]
+
+[[muskel]]
+id = "pectoralis-minor-r"
+ursprung = ["Pectoralis minor muscle.e1r", "Pectoralis minor muscle.e2r", "Pectoralis minor muscle.er"]
+ansatz = ["Pectoralis minor muscle.or"]
+
+[[muskel]]
+id = "subclavius-r"
+ansatz = ["Subclavius muscle.or"]
+
+[[muskel]]
+id = "deltoideus-clavicularis-r"
+ursprung = ["Clavicular part of deltoid muscle.or"]
+ansatz = ["Deltoid muscle.er"]
+
+[[muskel]]
+id = "deltoideus-acromialis-r"
+ursprung = ["Acromial part of deltoid muscle.or"]
+ansatz = ["Deltoid muscle.er"]
+
+[[muskel]]
+id = "deltoideus-spinalis-r"
+ursprung = ["Scapular spinal part of deltoid muscle.or"]
+ansatz = ["Deltoid muscle.er"]
+
+[[muskel]]
+id = "supraspinatus-r"
+ursprung = ["Supraspinatus muscle.or"]
+ansatz = ["Supraspinatus muscle.er"]
+
+[[muskel]]
+id = "infraspinatus-r"
+ursprung = ["Infraspinatus muscle.or"]
+ansatz = ["Infraspinatus muscle.er"]
+
+[[muskel]]
+id = "teres-minor-r"
+ursprung = ["Teres minor muscle.or"]
+ansatz = ["Teres minor muscle.er"]
+
+[[muskel]]
+id = "subscapularis-r"
+ursprung = ["Subscapularis muscle.or"]
+ansatz = ["Subscapularis muscle.er"]
+
+[[muskel]]
+id = "teres-major-r"
+ursprung = ["Teres major muscle.or"]
+
+[[muskel]]
+id = "latissimus-dorsi-r"
+ursprung = ["Latissimus dorsi muscle.or", "Latissimus dorsi muscle.er"]
+
+[[muskel]]
+id = "pectoralis-major-r"
+ursprung = ["(Abdominal part of pectoralis major muscle).or", "Sternocostal head of pectoralis major muscle.e1r", "Sternocostal head of pectoralis major muscle.e2r", "Sternocostal head of pectoralis major muscle.er", "Pectoralis major muscle.or"]
+ansatz = ["Pectoralis major muscle.er"]
+
+[[muskel]]
+id = "coracobrachialis-r"
+ursprung = ["Coracobrachialis muscle.or"]
+
+[[muskel]]
+id = "biceps-brachii-caput-longum-r"
+ursprung = ["Long head of biceps brachii.or"]
+ansatz = ["Biceps brachii muscle.er"]
+
+[[muskel]]
+id = "biceps-brachii-caput-breve-r"
+ansatz = ["Biceps brachii muscle.er"]
+
+[[muskel]]
+id = "brachialis-r"
+ursprung = ["Brachialis muscle.or"]
+ansatz = ["Brachialis muscle.er"]
+
+[[muskel]]
+id = "triceps-brachii-caput-longum-r"
+ursprung = ["Long head of triceps brachii.or"]
+ansatz = ["Triceps brachii muscle.er"]
+
+[[muskel]]
+id = "triceps-brachii-caput-laterale-r"
+ursprung = ["Lateral head of triceps brachii.or"]
+ansatz = ["Triceps brachii muscle.er"]
+
+[[muskel]]
+id = "triceps-brachii-caput-mediale-r"
+ursprung = ["Medial head of triceps brachii.or"]
+ansatz = ["Triceps brachii muscle.er"]
+
+[[muskel]]
+id = "anconeus-r"
+ursprung = ["Anconeus muscle.or"]
+ansatz = ["Anconeus muscle.er"]
+
+[[muskel]]
+id = "pronator-teres-r"
+ursprung = ["Pronator teres.or"]
+ansatz = ["Pronator teres.er"]
+
+[[muskel]]
+id = "flexor-carpi-radialis-r"
+ursprung = ["Common flexor tendon.or"]
+
+[[muskel]]
+id = "palmaris-longus-r"
+ursprung = ["Common flexor tendon.or"]
+
+[[muskel]]
+id = "flexor-carpi-ulnaris-r"
+ursprung = ["Common flexor tendon.or", "Ulnar head of flexor carpi ulnaris.or @ ulna-r"]
+ansatz = ["Flexor carpi ulnaris.er"]
+
+[[muskel]]
+id = "flexor-digitorum-superficialis-r"
+ursprung = ["Common flexor tendon.or", "Flexor digitorum superficialis.or"]
+ansatz = ["Flexor digitorum superficialis.e3r", "Flexor digitorum superficialis.e2r", "Flexor digitorum superficialis.e1r", "Flexor digitorum superficialis.er"]
+
+[[muskel]]
+id = "flexor-digitorum-profundus-r"
+ansatz = ["Flexor digitorum profundus.e1r", "Flexor digitorum profundus.e2r", "Flexor digitorum profundus.e3r", "Flexor digitorum profundus.er"]
+
+[[muskel]]
+id = "flexor-pollicis-longus-r"
+ursprung = ["Flexor pollicis longus.o1r"]
+ansatz = ["Flexor pollicis longus.er"]
+
+[[muskel]]
+id = "brachioradialis-r"
+ursprung = ["Brachioradialis muscle.or"]
+ansatz = ["Brachioradialis muscle.er"]
+
+[[muskel]]
+id = "extensor-carpi-radialis-longus-r"
+ursprung = ["Extensor carpi radialis longus.or"]
+ansatz = ["Extensor carpi radialis longus.er"]
+
+[[muskel]]
+id = "extensor-carpi-radialis-brevis-r"
+ursprung = ["Common extensor tendon.or"]
+ansatz = ["Extensor carpi radialis brevis.er"]
+
+[[muskel]]
+id = "extensor-digitorum-r"
+ursprung = ["Common extensor tendon.or"]
+ansatz = ["Extensor digitorum.e4r", "Extensor digitorum.e5r", "Extensor digitorum.e6r", "Extensor digitorum.e7r"]
+
+[[muskel]]
+id = "extensor-digiti-minimi-r"
+ursprung = ["Common extensor tendon.or"]
+
+[[muskel]]
+id = "extensor-carpi-ulnaris-r"
+ursprung = ["Common extensor tendon.or", "Extensor carpi ulnaris.or"]
+
+[[muskel]]
+id = "supinator-r"
+ursprung = ["Supinator.or"]
+ansatz = ["Supinator.er"]
+
+[[muskel]]
+id = "abductor-pollicis-longus-r"
+ursprung = ["Abductor pollicis longus.or"]
+ansatz = ["Abductor pollicis longus.er"]
+
+[[muskel]]
+id = "extensor-pollicis-brevis-r"
+ursprung = ["Extensor pollicis brevis.or"]
+ansatz = ["Extensor pollicis brevis.er"]
+
+[[muskel]]
+id = "extensor-pollicis-longus-r"
+ursprung = ["Extensor pollicis longus.or"]
+ansatz = ["Extensor pollicis longus.er"]
+
+[[muskel]]
+id = "extensor-indicis-r"
+ursprung = ["Extensor indicis.or"]
+ansatz = ["Extensor indicis.er"]
+
+[[muskel]]
+id = "flexor-pollicis-brevis-r"
+ursprung = ["Deep head of flexor pollicis brevis.or"]
+
+[[muskel]]
+id = "adductor-pollicis-r"
+ursprung = ["Adductor pollicis.er"]
+ansatz = ["Adductor pollicis.e1r"]
+
+[[muskel]]
+id = "abductor-digiti-minimi-manus-r"
+ursprung = ["Abductor digiti minimi of hand.or"]
+ansatz = ["Abductor digiti minimi of hand.er"]
+
+[[muskel]]
+id = "flexor-digiti-minimi-brevis-manus-r"
+ursprung = ["Flexor digiti minimi of hand.or"]
+ansatz = ["Flexor digiti minimi of hand.er"]
+
+[[muskel]]
+id = "opponens-digiti-minimi-manus-r"
+ursprung = ["Opponens digiti minimi muscle of hand.or"]
+
+[[muskel]]
+id = "interossei-dorsales-manus-r"
+ursprung = ["Dorsal interossei muscles of hand.o1r", "Dorsal interossei muscles of hand.o2r", "Dorsal interossei muscles of hand.o3r", "Dorsal interossei muscles of hand.o4r", "Dorsal interossei muscles of hand.or"]
+
+[[muskel]]
+id = "rectus-abdominis-r"
+ursprung = ["Rectus abdominis muscle.or"]
+
+[[muskel]]
+id = "obliquus-externus-abdominis-r"
+ursprung = ["External abdominal oblique muscle.or", "External abdominal oblique muscle.o1r", "External abdominal oblique muscle.o2r", "External abdominal oblique muscle.o3r"]
+ansatz = ["External abdominal oblique muscle.o4r"]
+
+[[muskel]]
+id = "obliquus-internus-abdominis-r"
+ursprung = ["Internal abdominal oblique muscle.o3r"]
+ansatz = ["Internal abdominal oblique muscle.o1r", "Internal abdominal oblique muscle.o2r", "Internal abdominal oblique muscle.o4r", "Internal abdominal oblique muscle.or"]
+
+[[muskel]]
+id = "transversus-abdominis-r"
+ursprung = ["Transversus abdominis muscle.or"]
+
+[[muskel]]
+id = "iliocostalis-lumborum-r"
+ursprung = ["Erector spinae.or"]
+
+[[muskel]]
+id = "iliocostalis-cervicis-r"
+ansatz = ["Iliocostalis colli muscle.er"]
+
+[[muskel]]
+id = "longissimus-thoracis-r"
+ansatz = ["Longissimus thoracis muscle.e1r", "Longissimus thoracis muscle.e2r", "Longissimus thoracis muscle.e3r", "Longissimus thoracis muscle.e4r", "Longissimus thoracis muscle.e5r", "Longissimus thoracis muscle.e6r", "Longissimus thoracis muscle.e7r", "Longissimus thoracis muscle.e8r", "Longissimus thoracis muscle.e9r"]
+
+[[muskel]]
+id = "diaphragma"
+ursprung = ["Diaphragm.o1r", "Diaphragm.o2r", "Diaphragm.o3r", "Diaphragm.o4r", "Diaphragm.o5r", "Diaphragm.or"]
+
+[[muskel]]
+id = "sternocleidomastoideus-r"
+ursprung = ["Sternocleidomastoid muscle.o1r", "Sternocleidomastoid muscle.or"]
+ansatz = ["Sternocleidomastoid muscle.er"]
+
+[[muskel]]
+id = "scalenus-anterior-r"
+ursprung = ["Scalenus anterior muscle.e1r", "Scalenus anterior muscle.e2r", "Scalenus anterior muscle.er"]
+ansatz = ["Scalenus anterior muscle.or"]
+
+[[muskel]]
+id = "scalenus-medius-r"
+ursprung = ["Scalenus medius muscle.e1r", "Scalenus medius muscle.er"]
+ansatz = ["Scalenus medius muscle.or"]
+
+[[muskel]]
+id = "scalenus-posterior-r"
+ursprung = ["Scalenus posterior muscle.er"]
+
+[[muskel]]
+id = "digastricus-r"
+ursprung = ["Anterior belly of digastric muscle.er"]
+
+[[muskel]]
+id = "mylohyoideus-r"
+ursprung = ["Mylohyoid muscle.or"]
+
+[[muskel]]
+id = "geniohyoideus-r"
+ursprung = ["Geniohyoid muscle.or"]
+ansatz = ["Geniohyoid muscle.er"]
+
+[[muskel]]
+id = "sternohyoideus-r"
+ursprung = ["Sternohyoid muscle.or"]
+ansatz = ["Sternohyoid muscle.er"]
+
+[[muskel]]
+id = "omohyoideus-r"
+ursprung = ["Omohyoid muscle.or"]
+ansatz = ["Omohyoid muscle.er"]
+
+[[muskel]]
+id = "thyrohyoideus-r"
+ansatz = ["Thyrohyoid muscle.or"]
+
+[[muskel]]
+id = "longus-capitis-r"
+ansatz = ["Longus capitis muscle.or"]
+
+[[muskel]]
+id = "splenius-cervicis-r"
+ansatz = ["Splenius colli muscle.e1r", "Splenius colli muscle.er"]
+
+[[muskel]]
+id = "masseter-r"
+ursprung = ["Masseter.or", "Masseter.o1r"]
+ansatz = ["Masseter.er"]
+
+[[muskel]]
+id = "temporalis-r"
+ursprung = ["Temporalis muscle.o1r", "Temporalis muscle.o2r", "Temporalis muscle.o3r", "Temporalis muscle.o4r"]
+ansatz = ["Temporalis muscle.er"]
+
+[[muskel]]
+id = "rectus-capitis-posterior-major-r"
+ursprung = ["Rectus posterior major capitis muscle.er"]
+ansatz = ["Rectus posterior major capitis muscle.or"]
+
+[[muskel]]
+id = "rectus-capitis-posterior-minor-r"
+ursprung = ["Rectus posterior minor capitis muscle.er"]
+ansatz = ["Rectus posterior minor capitis muscle.or"]
+
+[[muskel]]
+id = "obliquus-capitis-superior-r"
+ansatz = ["Obliquus superior capitis muscle.or"]
+
+[[muskel]]
+id = "obliquus-capitis-inferior-r"
+ursprung = ["Obliquus inferior capitis muscle.er"]
+ansatz = ["Obliquus inferior capitis muscle.or"]
+
+[[muskel]]
+id = "rectus-capitis-anterior-r"
+ursprung = ["Rectus anterior capitis muscle.er"]
+ansatz = ["Rectus anterior capitis muscle.or"]
+
+[[muskel]]
+id = "rectus-capitis-lateralis-r"
+ansatz = ["Rectus lateralis capitis muscle.or"]
+
+[[muskel]]
+id = "spinalis-capitis-r"
+ansatz = ["Spinalis capitis muscle.er"]
+
+[[muskel]]
+id = "levatores-costarum-r"
+ansatz = ["Levatores longi costarum.e1r", "Levatores longi costarum.e2r", "Levatores longi costarum.e3r", "Levatores longi costarum.e4r", "Levatores longi costarum.e5r", "Levatores longi costarum.e6r", "Levatores longi costarum.e7r", "Levatores longi costarum.e8r", "Levatores longi costarum.e9r", "Levatores longi costarum.er"]
+
+[[muskel]]
+id = "transversus-thoracis-r"
+ursprung = ["Transversus thoracis muscle.o1r", "Transversus thoracis muscle.or"]
+
+[[muskel]]
+id = "iliococcygeus-r"
+ursprung = ["Levator ani.or"]
+
+[[muskel]]
+id = "pterygoideus-medialis-r"
+ursprung = ["Medial pterygoid muscle.or"]
+ansatz = ["Medial pterygoid muscle.er"]
+
+[[muskel]]
+id = "occipitofrontalis-r"
+ursprung = ["Frontalis muscle.or", "Occipitalis muscle.or"]
+
+[[muskel]]
+id = "orbicularis-oculi-r"
+ursprung = ["Orbital part of orbicularis oculi.or"]
+
+[[muskel]]
+id = "depressor-septi-nasi-r"
+ursprung = ["Depressor septi nasi.or"]
+
+[[muskel]]
+id = "levator-labii-superioris-alaeque-nasi-r"
+ursprung = ["Levator nasolabialis.or"]
+
+[[muskel]]
+id = "levator-labii-superioris-r"
+ursprung = ["Levator labii superioris.or"]
+
+[[muskel]]
+id = "zygomaticus-minor-r"
+ursprung = ["Zygomaticus minor muscle.or"]
+
+[[muskel]]
+id = "zygomaticus-major-r"
+ursprung = ["Zygomaticus major muscle.or"]
+
+[[muskel]]
+id = "levator-anguli-oris-r"
+ursprung = ["Levator anguli oris.or"]
+
+[[muskel]]
+id = "buccinator-r"
+ursprung = ["Bucinator.o1r", "Bucinator.or"]
+
+[[muskel]]
+id = "orbicularis-oris-r"
+ursprung = ["Orbicularis oris muscle.or"]
+
+[[muskel]]
+id = "depressor-anguli-oris-r"
+ursprung = ["Depressor anguli oris.or"]
+
+[[muskel]]
+id = "depressor-labii-inferioris-r"
+ursprung = ["Depressor labii inferioris.or"]
+
+[[muskel]]
+id = "mentalis-r"
+ursprung = ["Mentalis muscle.or"]

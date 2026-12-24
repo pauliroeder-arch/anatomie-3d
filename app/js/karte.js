@@ -9,6 +9,7 @@ const SYMBOLE = {
   pruefung: "M8 1.8a2 2 0 0 1 2 2v3.4a2 2 0 0 1-4 0V3.8a2 2 0 0 1 2-2zM3.6 7.2a4.4 4.4 0 0 0 8.8 0M8 11.6v2.6M5.8 14.2h4.4",
   isolieren: "M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M6 6h4v4H6z",
   bewegung: "M2.2 11a6 6 0 0 1 11.2-2.6M13.8 4.6v3.9H9.9M8 11.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z",
+  ansaetze: "M4.6 1.9a1.9 1.9 0 0 1 1.700 2.700l5 5a1.900 1.900 0 1 1-1.700 1.700l-5-5a1.900 1.900 0 1 1-1.700-1.700 1.900 1.900 0 0 1 1.700-2.700z",
   ausblenden: "M2.5 2.5l11 11M6.4 4.2A6.4 6.4 0 0 1 8 4c3.5 0 5.6 2.8 6.2 4a8 8 0 0 1-1.8 2.3M9.4 9.5a2 2 0 0 1-2.8-2.9M4.3 5.3A8.3 8.3 0 0 0 1.8 8c.6 1.2 2.7 4 6.2 4a6.3 6.3 0 0 0 2.5-.5",
 };
 const KNOCHEN_ZEILE = /^\*\*Knochen:\*\*/;
@@ -162,7 +163,7 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     const fokusKnopf = ({ art, text, beiKlick, auswahl }) => {
       const knopf = aktionsKnopf(neu, `fokus-knopf art-${art}`, SYMBOLE[art], text);
       if (!auswahl) {
-        knopf.addEventListener("click", () => beiKlick());
+        knopf.addEventListener("click", (klick) => beiKlick(klick.detail === 0));
         return knopf;
       }
       const wahl = neu("div", "karte-auswahl");

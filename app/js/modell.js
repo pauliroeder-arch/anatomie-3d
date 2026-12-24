@@ -8,6 +8,7 @@ export const MODELLE = {
   nerven: "models/nerven.glb",
   organe: "models/organe.glb",
   haut: "models/haut.glb", // Körperoberfläche (P11), keine Ebene im Dock: Schalter im Ebenen-Blatt
+  ansaetze: "models/ansaetze.glb", // Ursprungs- und Ansatzflächen am Knochen (app/js/ansaetze.js)
   gefaesse: "models/gefaesse.glb", // Arterien und Venen, ebenso (app/js/gefaesse.js)
 };
 // Dateien einer Ebene; ohne Eintrag die Datei mit dem Namen der Ebene. Der Gelenkknorpel liegt in eigener Datei

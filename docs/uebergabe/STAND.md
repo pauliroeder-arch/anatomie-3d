@@ -50,6 +50,10 @@ Voller Testlauf auf diesem Stand: npm 597/597, Python 552/552, e2e 631 in 50 Dat
 10. **Generalprobe (30 min), „Zu zweit üben“ und Muskelgruppen aufzählen** in der mündlichen Prüfung (Entwurf `docs/superpowers/specs/2026-12-24-generalprobe-zu-zweit-design.md`).
 11. **Verwechslungs-Trainer**: im Quiz vertauschte Paare stehen in „Heute“ und lassen sich nebeneinander vergleichen (Entwurf `docs/superpowers/specs/2026-12-24-verwechslungs-trainer-design.md`).
 
+### Fertig im Branch, noch nicht live (wartet auf ein Ja)
+- **V3 Nerven, Teil 2** (24.12.): alle zwölf Hirnnerven, Truncus sympathicus, N. cutaneus antebrachii lateralis; der N. vagus läuft an der Speiseröhre statt durch die Wirbelkörper. In der Vorlage fehlen N. laryngeus recurrens und der untere Grenzstrang.
+- **Ursprung und Ansatz am Knochen** (24.12., Entwurf `docs/superpowers/specs/2026-12-24-ansatzflaechen-design.md`): Knopf „Am Knochen“ auf 144 Muskelkarten (je Seite), Ursprung rot, Ansatz blau. Zuordnung `content/ansatzflaechen.toml`, Bau `pipeline/build_ansaetze.py` (nach den Knochen), dann `npm run modell-ansaetze`. Das Modell liegt schon als Asset im Artifact. Danach möglich: Übung „Tippe auf den Ansatz“.
+
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
 
@@ -92,7 +96,7 @@ Quiz-Leiste ohne Überlappung · Auflösung mit festen Knöpfen · „So geht’
 Zwei Browsertests schwankten unter Last („Speicher hängt“ und „Notbremse: lange Bildzeit“); beide sind seit dem 24.12. stabilisiert.
 
 ## ✅ Fertig (nicht neu bauen)
-- [x] **Inhalt** (1502 Einträge, beide Seiten gezählt; Stand im Branch, live sind es weniger): 204 Knochen, 275 Knochenpunkte, 377 Muskeln/Sehnen, 379 Bänder, Kapseln, Schleimbeutel und Sehnenscheiden, 114 Gelenkknorpel, 92 Nerven, 55 Organe
+- [x] **Inhalt** (1522 Einträge, beide Seiten gezählt; Stand im Branch, live sind es weniger): 204 Knochen, 275 Knochenpunkte, 377 Muskeln/Sehnen, 379 Bänder, Kapseln, Schleimbeutel und Sehnenscheiden, 114 Gelenkknorpel, 112 Nerven, 55 Organe
 - [x] **Schädel, Hals, Organe in Kopf und Hals**
 - [x] **ZNS:** Gehirn, Rückenmark und passende Tour
 - [x] **Ansehen:** 5 Ebenen mit Durchsicht, Regions-Filter, Isolieren, Röntgenblick, Suche, 8 Lern-Touren, Engstellen der Nerven, Knochen-Relief, Drehpunkt folgt dem Zoom

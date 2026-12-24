@@ -25,6 +25,7 @@ import { erstelleVerwechslungen } from "./verwechslungen.js";
 import { erstelleVergleich } from "./vergleichblatt.js";
 import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js";
 import { erstelleTastatur } from "./tastatur.js";
+import { erstelleAnsaetze } from "./ansaetze.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 import { ausspracheKnopf, erstelleAussprache } from "./aussprache.js";
@@ -106,6 +107,7 @@ atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", 
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) return atlas.gefaesse.waehle(id, { fliegen, punkt }); // ein Gefäß; false, wenn es auch das nicht gibt
   atlas.gefaesse.loese();
+  ansaetze.beende({ karteZeigen: false });
   if (!ausKarte) verlauf.leere();
   // Eine weggenommene Struktur, die man gezielt wählt (Suche, Liste), kommt dabei zurück.
   if (struktur && atlas.viewer?.istWeg(struktur.id)) atlas.viewer.holeZurueck(struktur.id);
@@ -159,9 +161,13 @@ const gefaesse = erstelleGefaesse({
   atlas, ui, meldungen, ladeModell: () => ladeBytes("gefaesse"), springe: (id) => waehleAusKarte(id), knoepfe: (id, titel) => namensKnoepfe(id, titel),
   gesperrt: () => ohneGefaesse(),
   ruht: () =>
-    isolierung.an || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
+    isolierung.an || ansaetze.offen() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
 });
 atlas.gefaesse = gefaesse;
+
+// Ursprung und Ansatz am Knochen (Knopf der Muskelkarte)
+const ansaetze = erstelleAnsaetze({ atlas, dokument: document, ladeModell: () => ladeBytes("ansaetze"), isoliereZurueck: () => isoliereWieVorher() });
+atlas.ansaetze = ansaetze;
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
 function zielpunkt(struktur) {
@@ -646,6 +652,8 @@ function fokusKnoepfe(struktur) {
     const wahl = [{ text: struktur.latein, beiKlick: () => atlas.starteFokus(struktur.id) }, ...ziele(fokus.gelenkeDes(struktur.id))];
     return [abfragen(wahl), { art: "pruefung", text: "Prüfung", beiKlick: () => atlas.pruefung?.oeffne({ fokus: struktur.id }) }];
   }
+  if (struktur.typ === "muskel" && atlas.viewer && ansaetze.hat(struktur.id) && !atlas.pruefung?.laeuft() && !atlas.physiologie?.offen())
+    return [{ art: "ansaetze", text: "Am Knochen", beiKlick: (tastatur) => ansaetze.starte(struktur, { tastatur }) }];
   if (struktur.typ === "knorpel") {
     const wahl = ziele(fokus.gelenkeDesKnorpels(struktur));
     return wahl.length ? [abfragen(wahl)] : [];
@@ -837,6 +845,7 @@ async function ladeInhalte() {
       schalter: (an) => {
         if (an) {
           verlauf.leere();
+          ansaetze.beende({ karteZeigen: false });
           engstellen.zeige(null); // im Quiz keine Engstellen-Marker (sie verrieten den Nerv)
           touren.beende(); // das Quiz und eine Tour (sie nennt die Namen) schließen sich aus
           atlas.viewer?.holeAlleZurueck(); // im Quiz bleibt nichts weggenommen
