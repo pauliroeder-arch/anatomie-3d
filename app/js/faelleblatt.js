@@ -453,6 +453,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     atlas.touren?.beende?.();
     atlas.tasten?.beende();
     atlas.ansatzuebung?.beende();
+    atlas.werbinich?.beende();
     const schalter = dokument.getElementById("quiz-an");
     if (schalter?.checked) {
       schalter.checked = false;

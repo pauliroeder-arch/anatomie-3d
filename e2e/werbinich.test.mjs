@@ -1,0 +1,256 @@
+// Spiel „Wer bin ich?“: Hinweise, Tippen im Modell, Auflösung, Übersicht, Einstiege, gegenseitiges Beenden, Aufräumen, Maße.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp } from "./hilfen.mjs";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+async function oeffne(t, { breite = 390, hoehe = 844, ...rest } = {}) {
+  const g = await oeffneApp(browser, server.url, { breite, hoehe, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" }, ...rest });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  return g;
+}
+const karte = (seite) => seite.locator("#karte");
+const knopf = (seite, name) => karte(seite).getByRole("button", { name, exact: true });
+const starte = async (seite, optionen = {}) => {
+  assert.equal(await seite.evaluate((o) => window.__atlas.werbinich.starte(o), optionen), true);
+  await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
+};
+const aktiv = (seite) => seite.evaluate(() => window.__atlas.werbinich.aktiv());
+const meldung = (seite, muster) => seite.waitForFunction((m) => new RegExp(m).test(document.querySelector(".wbi-meldung")?.textContent ?? ""), muster);
+/** Tipp auf eine Struktur wie aus dem Modell (für Muskeln, die von vorn verdeckt sind). */
+const tippe = (seite, id) => seite.evaluate((i) => void window.__atlas.tippZiel()(i), id);
+/** Stelle auf dem Bildschirm, an der `id` vorn liegt. */
+const tippstelle = (seite, ids) =>
+  seite.evaluate((gesucht) => {
+    for (let y = 4; y < innerHeight; y += 3)
+      for (let x = 4; x < innerWidth; x += 3)
+        if (document.elementFromPoint(x, y)?.tagName === "CANVAS" && gesucht.includes(window.__atlas.viewer.strahl(x, y)[0]?.id)) return { x, y };
+    return null;
+  }, ids);
+const lernstand = (seite) => seite.evaluate(() => JSON.parse(localStorage.getItem("atlas.lernstand.v1")));
+const hinweise = (seite) => seite.locator("#karte .wbi-frage dd").allInnerTexts();
+
+test("Runde: Hinweise einzeln, falscher Tipp nennt nur den Namen, „Passt auch“, Treffer, „Weiß ich nicht“, Übersicht, Lernstand", { timeout: 170_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await starte(seite, { aus: ["muskel:M. vastus medialis", "muskel:M. rhomboideus major"] });
+  const reihe = await seite.evaluate(() => window.__atlas.werbinich.aktuell().von);
+  assert.equal(reihe, 2);
+  const gesehen = new Set();
+  for (let i = 0; i < 2; i += 1) {
+    await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
+    const latein = await seite.evaluate(() => window.__atlas.werbinich.aktuell().struktur.latein);
+    gesehen.add(latein);
+    assert.equal(await seite.locator("#karte h2").innerText(), "Wer bin ich?");
+    assert.ok(!(await seite.locator("body").innerText()).includes(latein), "Der Name steht nirgends");
+    assert.equal((await hinweise(seite)).length, 1);
+    if (latein === "M. rhomboideus major") {
+      await tippe(seite, "rhomboideus-minor-l");
+      await meldung(seite, "Passt auch, noch ein Hinweis\\.");
+      assert.equal((await hinweise(seite)).length, 2, "der nächste Hinweis kommt geschenkt");
+      await tippe(seite, "deltoideus-spinalis-r");
+      await meldung(seite, "^Das ist: M\\. deltoideus");
+      assert.equal((await hinweise(seite)).length, 2);
+      await knopf(seite, "Weiß ich nicht").click();
+      await seite.locator('#karte[data-tast="wbi-loesung"]').waitFor();
+      assert.match(await karte(seite).innerText(), /M\. rhomboideus major[\s\S]*Hier ist er/);
+    } else {
+      const femur = await tippstelle(seite, ["femur-r", "femur-l"]);
+      if (femur) {
+        await seite.touchscreen.tap(femur.x, femur.y);
+        await meldung(seite, "Femur.*Gesucht ist ein Muskel");
+      }
+      const da = await tippstelle(seite, ["vastus-medialis-r", "vastus-medialis-l"]);
+      assert.ok(da, "von vorn zu sehen");
+      await seite.touchscreen.tap(da.x, da.y);
+      await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
+      assert.match(await karte(seite).innerText(), /M\. vastus medialis[\s\S]*Genau[\s\S]*mit einem Hinweis/);
+    }
+    await karte(seite).locator(".tast-haupt").click();
+  }
+  assert.equal(gesehen.size, 2);
+  await seite.locator('#karte[data-tast="wbi-ende"]').waitFor();
+  const ende = await karte(seite).innerText();
+  assert.match(ende, /Runde geschafft[\s\S]*\n5 Punkte\n/);
+  assert.match(ende, /M\. vastus medialis\s+mit 1 Hinweis\b/);
+  assert.match(ende, /M\. rhomboideus major\s+aufgelöst/);
+  const { karten, heute } = await lernstand(seite);
+  assert.deepEqual([karten["muskel:M. vastus medialis"].fach > 1, karten["muskel:M. rhomboideus major"].fach], [true, 1]);
+  assert.deepEqual(Object.values(heute.log).map((x) => x.a), [2], "beide zählen für das Tagesziel");
+  await knopf(seite, "Noch eine Runde").click();
+  await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
+  await knopf(seite, "Spiel beenden").click();
+  assert.equal(await aktiv(seite), false);
+  assert.equal(await karte(seite).isVisible(), false);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Alle Hinweise nacheinander, dann ist der Knopf aus; jeder Muskel des Vorrats liegt im Modell", { timeout: 110_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await starte(seite, { aus: ["muskel:M. sartorius"] });
+  const titel = () => seite.locator("#karte .wbi-frage dt").allInnerTexts();
+  for (let n = 1; n < 5; n += 1) await knopf(seite, "Nächster Hinweis").click();
+  assert.deepEqual((await titel()).map((x) => x.toLowerCase()), ["funktion", "innervation", "ansatz", "ursprung", "region"]);
+  assert.equal(await knopf(seite, "Nächster Hinweis").isDisabled(), true);
+  assert.equal(await seite.locator(".wbi-punkte").getAttribute("aria-label"), "noch 1 Punkt möglich");
+  assert.equal(await seite.evaluate(() => document.activeElement.tagName), "H2", "der Fokus geht nicht verloren");
+  // Der neueste Hinweis ist ganz im Kasten zu sehen
+  const sicht = await seite.evaluate(() => {
+    const r = document.querySelector(".wbi-rolle").getBoundingClientRect();
+    const d = document.querySelector(".wbi-rolle dd:last-child").getBoundingClientRect();
+    return d.top >= r.top - 1 && d.bottom <= r.bottom + 1;
+  });
+  assert.equal(sicht, true);
+  const fehlen = await seite.evaluate(() => window.__atlas.werbinich.vorrat().filter((e) => !window.__atlas.viewer.objekte.has(e.struktur.id)).map((e) => e.struktur.id));
+  assert.deepEqual(fehlen, []);
+});
+
+test("Beim Raten verrät nichts die Lösung; danach ist alles wie vorher", { timeout: 170_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.evaluate(async () => {
+    const a = window.__atlas;
+    await a.zeigeEbene("baender", true);
+    await a.zeigeEbene("muskeln", true);
+    a.zeigeHuellen(true);
+    await a.tasten.setzeHaut(true);
+    a.viewer.nimmWeg("sartorius-r");
+  });
+  const zustand = () => seite.evaluate(() => {
+    const a = window.__atlas;
+    const k = a.viewer.kameraZustand();
+    return JSON.parse(JSON.stringify({ e: a.ebenenAn(), h: a.huellenAn(), haut: a.tasten.hautAn(), weg: a.weggenommen(), r: a.region(), tipp: a.tippZiel() === null, k }, (_, w) => (typeof w === "number" ? Math.round(w * 1000) / 1000 : w)));
+  });
+  const vorher = await zustand();
+  await starte(seite, { aus: ["muskel:M. sartorius"] });
+  const waehrend = await seite.evaluate(() => {
+    const a = window.__atlas;
+    const sichtbar = [...a.viewer.objekte.values()].filter((n) => n.visible && a.viewer.ebenen.get(n.userData.ebene).visible).map((n) => n.userData.ebene);
+    return { ebenen: [...new Set(sichtbar)].sort(), haut: a.tasten.hautAn(), weg: a.weggenommen(), schild: [...document.querySelectorAll("[class*=schild]")].filter((x) => x.offsetParent && /sartorius/i.test(x.textContent)).length };
+  });
+  assert.deepEqual(waehrend, { ebenen: ["knochen", "muskeln"], haut: false, weg: [], schild: 0 });
+  await seite.keyboard.press("Escape");
+  await seite.waitForFunction(() => !window.__atlas.werbinich.aktiv());
+  await seite.waitForFunction(() => window.__atlas.ebenenAn().baender && window.__atlas.huellenAn());
+  assert.deepEqual(await zustand(), vorher);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Heute: „Wer bin ich?“ in der Kapitelliste, keine neue Kachel; je Region ohne den Region-Hinweis", { timeout: 110_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.locator("#heute-chip").click();
+  const gruppe = seite.locator('.heute-gruppe[data-ebene="werbinich"]');
+  assert.match(await gruppe.locator("summary").innerText(), /Wer bin ich\?\s+0 von 1\d\d sicher/);
+  await gruppe.locator("summary").click();
+  assert.match(await gruppe.locator("button").first().innerText(), /Alle Regionen/);
+  await gruppe.locator("button", { hasText: "Kniegelenkmuskeln" }).click();
+  await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
+  assert.equal(await seite.locator("#heute").isVisible(), false);
+  const a = await seite.evaluate(() => window.__atlas.werbinich.aktuell());
+  assert.deepEqual([a.von, a.struktur.region], [5, "Kniegelenkmuskeln"]);
+  while (await knopf(seite, "Nächster Hinweis").isEnabled()) await knopf(seite, "Nächster Hinweis").click();
+  assert.ok(!(await seite.locator("#karte .wbi-frage dt").allInnerTexts()).some((x) => /region/i.test(x)));
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Nach einer geschafften Quizrunde: leiser Knopf startet das Spiel, das Quiz ist aus", { timeout: 170_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["knochen:Femur"] }));
+  for (let i = 0; i < 2; i += 1) {
+    await seite.locator('#karte[data-quiz="frage"]').waitFor();
+    await knopf(seite, "Weiß ich nicht").click();
+    await knopf(seite, "Weiter").click();
+  }
+  await seite.locator('#karte[data-quiz="ende"]').waitFor();
+  const spiel = knopf(seite, "Kurzes Spiel: Wer bin ich?");
+  await spiel.scrollIntoViewIfNeeded();
+  assert.ok((await spiel.boundingBox()).height >= 44);
+  assert.equal(await spiel.evaluate((k) => k.classList.contains("haupt")), false, "leise, nicht der Hauptknopf");
+  await spiel.click();
+  await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
+  assert.deepEqual(await seite.evaluate(() => [window.__atlas.quiz.an(), window.__atlas.werbinich.aktiv(), window.__atlas.werbinich.aktuell().von]), [false, true, 5]);
+  assert.equal(await seite.locator("#heute").isVisible(), false);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Anderes beendet das Spiel, und das Spiel beendet anderes", { timeout: 170_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { vorher: (s) => s.addInitScript(() => location.search || history.replaceState(null, "", "?physio")) });
+  const wege = {
+    Quiz: ["document.getElementById('quiz-an').click()", "a.quiz.an()"],
+    Tasten: ["a.tasten.starte()", "a.tasten.aktiv()"],
+    "Am Knochen zeigen": ["a.ansatzuebung.starte({})", "a.ansatzuebung.aktiv()"],
+    Prüfung: ["a.pruefung.oeffne()", "a.pruefung.offen()"],
+    Fälle: ["a.faelle.oeffne()", "a.faelle.offen()"],
+    Vergleich: ["a.vergleich.oeffne(['punkt:Tuberculum majus', 'punkt:Tuberculum minus'])", "a.vergleich.offen()"],
+    Bewegung: ["a.bewegung.uebeAlles()", "a.bewegung.offen()"],
+    Physiologie: ["a.physiologie.oeffne()", "a.physiologie.offen()"],
+  };
+  for (const [name, [los, an]] of Object.entries(wege)) {
+    await starte(seite);
+    await seite.evaluate(`(async () => { const a = window.__atlas; await ${los}; })()`);
+    assert.equal(await aktiv(seite), false, `${name} beendet das Spiel`);
+    assert.equal(await seite.evaluate(`(() => { const a = window.__atlas; return Boolean(${an}); })()`), true, `${name} läuft`);
+    assert.equal(await seite.locator('#karte[data-tast^="wbi"]').count(), 0, name);
+    await starte(seite);
+    assert.equal(await seite.evaluate(`(() => { const a = window.__atlas; return Boolean(${an}); })()`), false, `das Spiel beendet ${name}`);
+  }
+  await seite.evaluate(() => window.__atlas.waehle("femur-r"));
+  assert.equal(await aktiv(seite), false, "Suche");
+  assert.equal(await seite.locator("#karte h2").innerText(), "Femur");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+for (const [breite, hoehe] of [[320, 568], [390, 844], [844, 390], [667, 375], [820, 1180], [1180, 820]]) {
+  test(`Maße ${breite} × ${hoehe}: Karte, Knöpfe und Modell passen`, { timeout: 110_000 }, async (t) => {
+    const { seite } = await oeffne(t, { breite, hoehe });
+    const pruefe = async (was) => {
+      const m = await seite.evaluate(() => {
+        const k = document.getElementById("karte");
+        const r = k.getBoundingClientRect();
+        const knoepfe = [...k.querySelectorAll("button")].filter((b) => b.offsetParent).map((b) => {
+          const q = b.getBoundingClientRect();
+          return { text: b.textContent, w: q.width, h: q.height, drin: q.top >= r.top - 1 && q.bottom <= r.bottom + 1 && q.left >= r.left - 1 && q.right <= r.right + 1, frei: document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2) === b };
+        });
+        const rolle = k.querySelector(".wbi-rolle");
+        return { oben: r.top, unten: r.bottom, hoehe: r.height, quer: document.documentElement.scrollWidth - innerWidth, ueber: k.scrollWidth - k.clientWidth, hochUeber: k.scrollHeight - k.clientHeight, knoepfe, rolle: rolle.clientHeight, inhalt: rolle.scrollHeight };
+      });
+      assert.ok(m.oben >= 0 && m.unten <= hoehe + 1, `${was}: ${JSON.stringify(m)}`);
+      assert.ok(m.quer <= 0 && m.ueber <= 0 && m.hochUeber <= 1, `${was}: ${JSON.stringify(m)}`);
+      assert.ok(m.rolle >= Math.min(44, m.inhalt), `${was}: Platz für die Hinweise ${JSON.stringify(m)}`);
+      if (breite < 700 && hoehe > breite) assert.ok(m.hoehe <= hoehe * 0.55, `${was}: Das Modell bleibt zu sehen ${JSON.stringify(m)}`);
+      for (const b of m.knoepfe) assert.ok(b.w >= 44 && b.h >= 44 && b.drin && b.frei, `${was}: ${JSON.stringify(b)}`);
+    };
+    await starte(seite, { aus: ["muskel:M. extensor carpi radialis longus"] });
+    await pruefe("ein Hinweis");
+    while (await knopf(seite, "Nächster Hinweis").isEnabled()) await knopf(seite, "Nächster Hinweis").click();
+    await pruefe("alle Hinweise");
+    // Die Figur und die Knöpfe „Näher heran“ bleiben über der Karte
+    const frei = await seite.evaluate(() => {
+      const w = document.querySelector(".koerperwahl").getBoundingClientRect();
+      const k = document.getElementById("karte").getBoundingClientRect();
+      const z = document.getElementById("ansicht-zurueck").getBoundingClientRect();
+      const trifft = (a, b) => a.width > 0 && b.width > 0 && a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2;
+      return { karte: trifft(w, k), zurueck: trifft(w, z) };
+    });
+    assert.deepEqual(frei, { karte: false, zurueck: false });
+    assert.ok(await tippstelle(seite, ["calcaneus-r", "calcaneus-l", "talus-r", "talus-l", "tibialis-anterior-r", "tibialis-anterior-l"]), "die Füße sind zu sehen");
+    await knopf(seite, "Weiß ich nicht").click();
+    await seite.locator('#karte[data-tast="wbi-loesung"]').waitFor();
+    await pruefe("Auflösung");
+    await karte(seite).locator(".tast-haupt").click();
+    await seite.locator('#karte[data-tast="wbi-ende"]').waitFor();
+    await pruefe("Ende");
+  });
+}

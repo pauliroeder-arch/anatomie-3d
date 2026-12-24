@@ -27,6 +27,7 @@ import { erstelleTouren, ladeTouren, tourIdAus, tourTreffer } from "./touren.js"
 import { erstelleTastatur } from "./tastatur.js";
 import { erstelleAnsaetze } from "./ansaetze.js";
 import { erstelleAnsatzUebung } from "./ansatzuebung.js";
+import { erstelleWerBinIch } from "./werbinichblatt.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 import { ausspracheKnopf, erstelleAussprache } from "./aussprache.js";
@@ -162,7 +163,7 @@ const gefaesse = erstelleGefaesse({
   atlas, ui, meldungen, ladeModell: () => ladeBytes("gefaesse"), springe: (id) => waehleAusKarte(id), knoepfe: (id, titel) => namensKnoepfe(id, titel),
   gesperrt: () => ohneGefaesse(),
   ruht: () =>
-    isolierung.an || ansaetze.offen() || ansatzuebung.aktiv() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
+    isolierung.an || ansaetze.offen() || ansatzuebung.aktiv() || werbinich.aktiv() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
 });
 atlas.gefaesse = gefaesse;
 
@@ -171,6 +172,8 @@ const ansaetze = erstelleAnsaetze({ atlas, dokument: document, ladeModell: () =>
 atlas.ansaetze = ansaetze;
 const ansatzuebung = erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell: () => ansaetze.lade(), isoliereZurueck: () => isoliereWieVorher() });
 atlas.ansatzuebung = ansatzuebung;
+const werbinich = erstelleWerBinIch({ atlas, ui, fortschritt }); // Spiel „Wer bin ich?“
+atlas.werbinich = werbinich;
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
 function zielpunkt(struktur) {
@@ -505,7 +508,7 @@ function nimmWeg(id) {
   if (atlas.physiologie?.offen()) return false; // die Lektion bestimmt, was zu sehen ist
   if (tasten.aktiv() || ansatzuebung.aktiv()) return false; // in diesen Übungen wird nichts weggenommen
   if (gefaessGetippt) return false; // der Doppeltipp galt einem Gefäß, nicht dem, was dahinter liegt; Gefäße selbst gehen nur alle zusammen aus
-  if (atlas.quiz?.an()) return quizDoppeltipp?.(id) ?? false;
+  if (atlas.quiz?.an() || werbinich.aktiv()) return quizDoppeltipp?.(id) ?? false;
   return blendeAus(id);
 }
 /** Nimmt eine Struktur weg (Doppeltipp, „Ausblenden“ in der Karte); der Chip „N ausgeblendet“ führt zurück. */
@@ -830,6 +833,8 @@ async function ladeInhalte() {
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
+    const oeffnePruefung = atlas.pruefung.oeffne;
+    atlas.pruefung.oeffne = (optionen) => (werbinich.beende(), oeffnePruefung(optionen)); // Spiel und Prüfung schließen sich aus
     atlas.vergleich = erstelleVergleich({ atlas, strukturen: atlas.daten.strukturen }); // Verwechslungs-Trainer
     atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
     await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar

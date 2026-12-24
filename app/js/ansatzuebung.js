@@ -231,6 +231,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
       q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
     }
     atlas.tasten?.beende();
+    atlas.werbinich?.beende();
     atlas.touren?.beende();
     atlas.faelle?.schliesse({ fokus: false });
     atlas.pruefung?.schliesse?.({ fokus: false });
