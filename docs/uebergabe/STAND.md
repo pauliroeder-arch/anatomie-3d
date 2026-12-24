@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 24.12.2026, nachmittags (Pause beendet, Bänder und Kapsel live).
+Stand: 24.12.2026, abends (Bänder und Kapsel sowie Lernweg live).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -16,14 +16,14 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `b63eebf`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `c74dd1d`, aus `b63eebf`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798124151-24bc`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `678e39f`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `f2da982`, aus `678e39f`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798127624-000a`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-Ein Paket nach dem anderen, als Nächstes der **Lernweg**. Die angehaltenen Pakete liegen gesichert in `docs/uebergabe/pausiert/`. **Von den angehaltenen Paketen ist nichts live**, jedes Paket braucht ein eigenes Ja.
+Ein Paket nach dem anderen, als Nächstes der **Plexus brachialis**. Die angehaltenen Pakete liegen gesichert in `docs/uebergabe/pausiert/`. **Von den angehaltenen Paketen ist nichts live**, jedes Paket braucht ein eigenes Ja.
 
 **Fertig und live (24.12., 16 Uhr)**
 - **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
@@ -31,7 +31,7 @@ Ein Paket nach dem anderen, als Nächstes der **Lernweg**. Die angehaltenen Pake
 - Lücken zur Kapsel bleiben (sie stammen aus der Vorlage, keine Formen erfinden) (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm).
 
 **Angehalten, in dieser Reihenfolge weiter**
-1. **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): `helfer/heute2`, `helfer/fragen`, `helfer/karte` zusammengeführt und geprüft (24.12.: npm 559/559, e2e 600/600 in 47 Dateien). **Wartet auf das Ja zum Live-Stellen.**
+1. **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): `helfer/heute2`, `helfer/fragen`, `helfer/karte` zusammengeführt und geprüft (24.12.: npm 559/559, e2e 600/600 in 47 Dateien). **Live seit 24.12., 17 Uhr.**
    - Offene Gestaltungsfrage: Sollen „Tasten“ und „Bewegungen“ eine Regionenwahl an der Kachel bekommen, damit ihre Kapitel entfallen? Bis dahin stehen sie als Kachel und als Kapitel da.
    - Einzeldatei und Webseite tragen die Gestaltung jetzt ohne Kommentare und Einrückung (30 KB kleiner, Ziel unter 2 MB wieder eingehalten).
 2. **Plexus brachialis** (`helfer/plexus` 470cd3b): Modell gebaut, Python 156 grün. Offen: 11,2-mm-Verbindungsstück am N. axillaris (Höhe 1369), S-Bogen am N. musculocutaneus (1280–1240), veraltete Kommentare, e2e `engstellen zns bewegung touren ueberblick`.
