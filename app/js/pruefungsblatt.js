@@ -920,7 +920,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   // Wird anderswo eine Struktur gewählt (Suche), weicht das Blatt: Ihre Karte läge sonst über der Frage.
   const waehleAlt = atlas.waehle;
   atlas.waehle = (id, optionen) => {
-    const gesperrt = lauf && blatt.dataset.phase !== "ende" && atlas.gefaesse?.struktur(id); // Gefäße gibt es im Gespräch nicht
+    const gesperrt = lauf && blatt.dataset.phase !== "ende" && (atlas.gefaesse?.struktur(id) || atlas.faszien?.struktur(id)); // Gefäße und Faszien gibt es im Gespräch nicht
     if (id && offen && !gesperrt && optionen?.karte !== false) schliesse({ fokus: false, zurueck: false });
     return waehleAlt?.(id, optionen);
   };

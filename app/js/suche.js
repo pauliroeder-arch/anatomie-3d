@@ -6,7 +6,7 @@ const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligam
 // „A.“, „V.“ vor Gefäßen zählen nur in der Suche: Das Quiz nutzt `ohneVorsatz` und darf „A. femoralis“ nicht für den
 // N. femoralis gelten lassen.
 const GEFAESS_VORSATZ = { a: "arterie", aa: "arterie", arteria: "arterie", arteriae: "arterie", v: "vene", vv: "vene", vena: "vene", venae: "vene" };
-const TYPRANG = { muskel: 0, nerv: 1, organ: 2, band: 3, knochen: 4, knorpel: 5, teil: 6, punkt: 7, arterie: 8, vene: 9 };
+const TYPRANG = { muskel: 0, nerv: 1, organ: 2, band: 3, knochen: 4, knorpel: 5, teil: 6, punkt: 7, arterie: 8, vene: 9, faszie: 10 };
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
 const NERV_VORSATZ = new Set(["n", "nn", "nervus", "nervi"]);
 const VORSATZ_ZUSCHLAG = 25; // mehr als der Abstand zwischen „gleich“ (100) und „beginnt mit“ (80)
@@ -30,6 +30,7 @@ const ARTWOERTER = {
   knochen: ["knochen"], muskel: ["muskel", "muskeln"], nerv: ["nerv", "nerven"], band: ["band", "baender", "ligament"], organ: ["organ", "organe"],
   arterie: ["arterie", "arterien", "arteria", "schlagader", "schlagadern", "pulsader", "pulsadern"], // WP Arterie: „auch Schlagader oder Pulsader genannt“
   vene: ["vene", "venen", "vena"],
+  faszie: ["faszie", "faszien", "fascia"],
 };
 const TEIL_MINDESTENS = 4; // kürzester Teil eines zusammengesetzten Worts („Knie“, „Hand“, „Band“)
 const VERTIPPT_MINDESTENS = 5; // kürzere Teile müssen ganz stimmen

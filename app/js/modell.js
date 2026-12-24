@@ -10,6 +10,7 @@ export const MODELLE = {
   haut: "models/haut.glb", // Körperoberfläche (P11), keine Ebene im Dock: Schalter im Ebenen-Blatt
   ansaetze: "models/ansaetze.glb", // Ursprungs- und Ansatzflächen am Knochen (app/js/ansaetze.js)
   gefaesse: "models/gefaesse.glb", // Arterien und Venen, ebenso (app/js/gefaesse.js)
+  faszien: "models/faszien.glb", // Faszien und Septen, nur rechts (app/js/faszien.js)
 };
 // Dateien einer Ebene; ohne Eintrag die Datei mit dem Namen der Ebene. Der Gelenkknorpel liegt in eigener Datei
 // (ungleich vereinfacht, siehe package.json), gehört aber zur Ebene Bänder.

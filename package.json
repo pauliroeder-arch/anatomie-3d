@@ -14,6 +14,7 @@
     "modell-haut": "gltfpack -i build/haut.glb -o app/models/haut.glb -kn -km -si 0.6 -cc",
     "modell-gefaesse": "gltfpack -i build/gefaesse.glb -o app/models/gefaesse.glb -kn -km -cc",
     "modell-ansaetze": "gltfpack -i build/ansaetze.glb -o app/models/ansaetze.glb -kn -km -si 0.4 -cc",
+    "modell-faszien": "gltfpack -i build/faszien.glb -o app/models/faszien.glb -kn -km -cc",
     "importmap": "node scripts/importmap.mjs",
     "einzeldatei": "node scripts/einzeldatei.mjs",
     "web": "node scripts/web.mjs",

@@ -10,6 +10,7 @@ Die 3D-Daten dieser App stehen unter **[CC BY-SA 4.0](https://creativecommons.or
 - das Organmodell `app/models/organe.glb`,
 - das Gefäßmodell `app/models/gefaesse.glb`,
 - die Ursprungs- und Ansatzflächen `app/models/ansaetze.glb`,
+- das Faszienmodell `app/models/faszien.glb`,
 - Arm und Rumpf (Knochen, Muskeln und Bänder in den Modellen oben, soweit enthalten),
 - die Lage der Anker in `app/data/strukturen.json` (Feld `anker`).
 
@@ -30,6 +31,7 @@ Die 3D-Daten dieser App stehen unter **[CC BY-SA 4.0](https://creativecommons.or
 - **Arm, Rumpf, Nerven, Organe:** ebenfalls aus Z-Anatomy ausgewählt und wie oben bereinigt, mit gltfpack gepackt (Nerven und Organe mit eigenem Vereinfachungsverhältnis, siehe `package.json`). Nerven sind teils aus Z-Anatomy-Linien als Röhren konstruiert (`pipeline/`), Organe vereinfacht dargestellt. Die Lizenz ist dieselbe: CC BY-SA 4.0.
 - **Ursprungs- und Ansatzflächen:** aus Z-Anatomy, rechte Seite; den Muskeln neu zugeordnet (`content/ansatzflaechen.toml`), feiner unterteilt, auf die geglätteten Knochen gelegt, 0,4 mm abgehoben und vereinfacht (Verhältnis 0,4). Die App spiegelt sie nach links.
 - **Gefäße:** Auswahl großer Arterien und Venen aus Z-Anatomy, aus den Kurven als Röhren gebaut. Wo ein Gefäß durch einen Knochen lief, ist es weich an dessen Oberfläche geschoben; ausgenommen sind Gefäße, die wirklich durch Knochenöffnungen ziehen (`pipeline/build_gefaesse.py`). Mit gltfpack gepackt. Die Lizenz ist dieselbe: CC BY-SA 4.0.
+- **Faszien:** Auswahl von Hüllen und Septen aus Z-Anatomy, rechte Seite, bereinigt, nicht geglättet und nicht vereinfacht (`pipeline/build_faszien.py`). Mit gltfpack gepackt. Die App spiegelt sie nach links. Die Lizenz ist dieselbe: CC BY-SA 4.0.
 - **Anker:** Die Lage der Knochenpunkte stammt von den Enden der Z-Anatomy-Beschriftungslinien oder aus Regeln am Knochen. Die Anker der linken Seite sind die gespiegelten rechten. Alle Anker sind auf die geglättete Oberfläche eingerastet und auf Prüfbildern kontrolliert (`docs/pruefung/stufe-1.md`).
 
 ## Nicht unter dieser Lizenz

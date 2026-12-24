@@ -35,5 +35,9 @@
   "ansaetze": {
     "url": "/_blob/a398337bd3db0d9982005d5828324a44",
     "sha256": "b5cbce673179bd501cb7ba363507095641b00c64d8878884bccd9b37c82a5c56"
+  },
+  "faszien": {
+    "url": "/_blob/42415501597fd2de4e581e9fa303f63f",
+    "sha256": "919eed1973bd59adefdc0dd2d3031cf1dee39f27663852ddd72853da08b76964"
   }
 }
