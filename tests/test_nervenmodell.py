@@ -103,12 +103,12 @@ def test_im_knochen_liste():
 
 
 def test_lagekorrektur_ist_seitengleich_ohne_knick_und_laesst_den_rest_wie_in_der_quelle(blend):
-    from pipeline.build_nerven import nervenlinien
-    from pipeline.nervenlage import TEILE
+    from pipeline.nervenlage import TEILE, korrigiere_nerv
 
+    lage = lambda name: korrigiere_nerv(name, nervengeometrie(blend, name))  # noqa: E731  (ohne plexuslage.py)
     for basis, teile in TEILE.items():
         alt = nervengeometrie(blend, f"{basis}.r")
-        neu, links = nervenlinien(blend, f"{basis}.r"), nervenlinien(blend, f"{basis}.l")
+        neu, links = lage(f"{basis}.r"), lage(f"{basis}.l")
         assert len(neu) == len(alt)
         assert all(np.array_equal(a[0], n[0]) for i, (a, n) in enumerate(zip(alt, neu)) if i not in teile)
         for nummer, tabelle in teile.items():
@@ -131,7 +131,23 @@ ANSCHLUESSE = [
     ("Anterior cutaneous branches of femoral nerve", 0, 0, "Femoral nerve", 0),
     ("Saphenous nerve", 0, 0, "Femoral nerve", 0),
     ("Medial crural cutaneous branches of saphenous nerve", 0, 0, "Femoral nerve", 0),
-    ("Ulnar nerve", 1, 0, "Anterior division of inferior trunk of brachial plexus", 0),
+    # Plexus brachialis: Teil 1 der Divisiones anteriores ist der Fasciculus lateralis (Truncus medius) bzw. medialis (inferior)
+    ("Anterior division of middle trunk of brachial plexus", 1, 0, "Anterior division of superior trunk of brachial plexus", 0),
+    ("Anterior division of middle trunk of brachial plexus", 1, 0, "Anterior division of middle trunk of brachial plexus", 0),
+    ("Anterior division of inferior trunk of brachial plexus", 1, 0, "Anterior division of inferior trunk of brachial plexus", 0),
+    ("Posterior division of superior trunk of brachial plexus", 0, -1, "Posterior cord of brachial plexus", 0),
+    ("Posterior division of middle trunk of brachial plexus", 0, -1, "Posterior cord of brachial plexus", 0),
+    ("Posterior division of inferior trunk of brachial plexus", 0, -1, "Posterior cord of brachial plexus", 0),
+    ("Posterior division of inferior trunk of brachial plexus", 0, 0, "Inferior trunk of brachial plexus", 0),
+    ("Ulnar nerve", 1, 0, "Anterior division of inferior trunk of brachial plexus", 1),
+    ("Median nerve", 1, 0, "Anterior division of middle trunk of brachial plexus", 1),
+    ("Median nerve", 2, 0, "Anterior division of inferior trunk of brachial plexus", 1),
+    ("Median nerve", 2, -1, "Median nerve", 1),
+    ("Musculocutaneous nerve", 0, 0, "Anterior division of middle trunk of brachial plexus", 1),
+    ("Axillary nerve", 0, 0, "Posterior cord of brachial plexus", 0),
+    ("Radial nerve", 0, 0, "Posterior cord of brachial plexus", 0),
+    ("Lateral pectoral nerve", 0, 0, "Anterior division of middle trunk of brachial plexus", 1),
+    ("Muscular branches of axillary nerve", 0, 0, "Axillary nerve", 0),
     ("Tibial nerve", 0, 0, "Sciatic nerve", 0),
     ("Common fibular nerve", 0, 0, "Sciatic nerve", 0),
     ("Sciatic nerve", 1, -1, "Sciatic nerve", 0),
@@ -162,3 +178,46 @@ def test_lagekorrektur_meldet_anderen_verlauf():
     frei = np.c_[np.full(5, 0.05), np.linspace(0.93, 0.88, 5), np.zeros(5)], np.full(5, 0.001)
     with pytest.raises(ValueError, match="Kurventeil 2 liegt anders"):  # mündet nicht in den Stamm
         korrigiere_nerv("Sciatic nerve.r", [oben, linie, frei])
+
+
+# Objekt, Kurventeil und Höhe (mm), unter der die Kurve der Quelle (mit nervenlage.py) unverändert weiterläuft
+PLEXUS_REST = [
+    ("Median nerve", 1, 1211), ("Musculocutaneous nerve", 0, 1238), ("Axillary nerve", 0, 1361.5), ("Ulnar nerve", 1, 1363.5),
+]
+
+
+def test_plexus_ist_seitengleich_ohne_knick_und_laeuft_auf_der_kurve_der_quelle_weiter(blend):
+    from pipeline.build_nerven import nervenlinien
+    from pipeline.nervenlage import korrigiere_nerv
+
+    for objekt, nummer, unten in PLEXUS_REST:
+        name = f"{objekt}.r"
+        quelle = korrigiere_nerv(name, nervengeometrie(blend, name))[nummer][0]
+        neu = nervenlinien(blend, name)[nummer][0]
+        rest = quelle[np.flatnonzero(quelle[:, 1] * 1000 < unten)[0] + 1:]
+        assert np.allclose(neu[-len(rest):], rest), f"{objekt}: unter {unten} wie in der Quelle"
+    for objekt, nummern in {
+        "Median nerve": (1, 2), "Musculocutaneous nerve": (0,), "Axillary nerve": (0,), "Ulnar nerve": (1,),
+        "Anterior division of middle trunk of brachial plexus": (1,),
+        "Anterior division of inferior trunk of brachial plexus": (1,),
+        "Posterior division of inferior trunk of brachial plexus": (0,),
+    }.items():
+        rechts, links = nervenlinien(blend, f"{objekt}.r"), nervenlinien(blend, f"{objekt}.l")
+        for nummer in nummern:
+            linie, radien = rechts[nummer]
+            assert len(linie) == len(radien)
+            assert np.allclose(linie * [-1, 1, 1], links[nummer][0], atol=5e-4), objekt
+            weg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(linie, axis=0), axis=1))]
+            gleich = np.c_[tuple(np.interp(np.arange(0, weg[-1], 0.004), weg, linie[:, i]) for i in range(3))]  # alle 4 mm
+            t = np.diff(gleich[gleich[:, 1] > 1.2], axis=0)
+            t /= np.linalg.norm(t, axis=1, keepdims=True)
+            assert (t[1:] * t[:-1]).sum(axis=1).min() > np.cos(np.radians(25)), f"{objekt} {nummer}: Knick"
+
+
+def test_plexus_meldet_anderen_verlauf():
+    from pipeline.plexuslage import fuehre_plexus
+
+    kurz = np.c_[np.zeros(5), np.linspace(1.4, 1.39, 5), np.zeros(5)], np.full(5, 0.001)
+    assert fuehre_plexus("Radial nerve.r", lambda n: [kurz])[0] is kurz
+    with pytest.raises(ValueError, match="plexuslage.py"):
+        fuehre_plexus("Ulnar nerve.r", lambda n: [kurz, kurz])

@@ -9,7 +9,8 @@ bekommen hier keinen Knoten. Der Bericht listet Abschnitte, deren Mittellinie me
 liegt (`build/knochen.glb`); sie werden auf den Prüfbildern entschieden.
 Dazu kommen die Knoten des Nervensystems aus `content/organe.toml` (`ebene = "nerven"`, `pipeline/zns.py`).
 Danach `npm run modell-nerven`: gltfpack quantisiert und packt (meshopt) nach app/models/nerven.glb.
-Belegte Korrekturen am Verlauf (Nn. femoralis, saphenus, ulnaris, medianus, tibialis, ischiadicus) stehen in `nervenlage.py`.
+Belegte Korrekturen am Verlauf (Nn. femoralis, saphenus, ulnaris, medianus, tibialis, ischiadicus) stehen in `nervenlage.py`,
+Fasciculi, Medianusgabel und Ursprung der Armnerven in `plexuslage.py`.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
 
@@ -38,6 +39,7 @@ from pipeline.nervenaeste import (  # noqa: E402
     muskelaeste,
 )
 from pipeline.nervenlage import korrigiere_nerv  # noqa: E402
+from pipeline.plexuslage import fuehre_plexus  # noqa: E402
 from pipeline.zanatomy import APP_AUS_BLENDER  # noqa: E402
 
 RINGE = 8  # Punkte je Querschnitt
@@ -115,8 +117,8 @@ def nervengeometrie(bf: BlendFile, name: str, aufloesung: int = AUFLOESUNG) -> l
 
 
 def nervenlinien(bf: BlendFile, name: str) -> list[tuple[np.ndarray, np.ndarray]]:
-    """Wie `nervengeometrie`, mit den belegten Korrekturen aus `nervenlage.py`."""
-    return korrigiere_nerv(name, nervengeometrie(bf, name))
+    """Wie `nervengeometrie`, mit den belegten Korrekturen aus `nervenlage.py` und `plexuslage.py`."""
+    return fuehre_plexus(name, lambda n: korrigiere_nerv(n, nervengeometrie(bf, n)))
 
 
 def im_knochen(mittellinie: np.ndarray, knochen: dict[str, trimesh.Trimesh], grenze: float = IM_KNOCHEN) -> list[dict]:
