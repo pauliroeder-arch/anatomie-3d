@@ -129,6 +129,7 @@ export function erstelleTerminblatt({ dokument, fortschritt, heuteTag, umfang })
       skript.checked = termin?.skript ?? true;
     }
     if (knoten.open) zeigeEntwurf();
+    else sichern.disabled = true; // „toggle“ kommt erst kurz nach dem Aufklappen; bis dahin ist nichts geprüft
   }
   knoten.addEventListener("toggle", () => {
     if (!knoten.open) return;
