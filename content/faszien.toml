@@ -1,0 +1,139 @@
+# Faszien und Septen, je Eintrag die rechte Seite; den linken Zwilling erzeugt pipeline/faszien.py, sein Netz spiegelt die
+# App. Die Kartentexte stehen in content/zusammenfassung.md, Abschnitt 10, nicht hier.
+# art          „huelle“ (umgibt Muskeln) oder „septum“ (trennt sie): nur für den Farbton
+# zanatomy     Netz in Z-Anatomy, rechts
+# weiter       geht unten in diese Faszie über; steht auf beiden Karten („Geht über in“, „Kommt von“)
+# septen       Septen, die von dieser Hülle in die Tiefe ziehen; steht auf beiden Karten („Septen“, „Gehört zu“)
+# blaetter     weitere Blätter derselben Faszie; steht auf allen Karten („Weitere Blätter“)
+# stichworte   andere Namen, nur für die Suche; jeder steht in der genannten Quelle (DC = DocCheck, WP = Wikipedia)
+
+[[faszie]]
+id = "fascia-lata-r"
+latein = "Fascia lata"
+art = "huelle"
+region = "Becken und Bein"
+zanatomy = "Fascia lata.r"
+weiter = ["fascia-poplitea-r", "fascia-cruris-r"]
+septen = ["septum-intermusculare-femoris-laterale-r", "septum-intermusculare-femoris-mediale-r"]
+stichworte = ["Oberschenkelbinde"] # DC Fascia lata
+
+[[faszie]]
+id = "fascia-poplitea-r"
+latein = "Fascia poplitea"
+art = "huelle"
+region = "Becken und Bein"
+zanatomy = "Popliteal fascia.r"
+weiter = ["fascia-cruris-r"]
+
+[[faszie]]
+id = "fascia-cruris-r"
+latein = "Fascia cruris"
+art = "huelle"
+region = "Becken und Bein"
+zanatomy = "Crural fascia.r"
+septen = ["septum-intermusculare-cruris-anterius-r", "septum-intermusculare-cruris-posterius-r"]
+blaetter = ["fascia-cruris-tiefes-blatt-r"]
+
+[[faszie]]
+id = "fascia-cruris-tiefes-blatt-r"
+latein = "Fascia cruris (tiefes Blatt)"
+art = "septum"
+region = "Becken und Bein"
+zanatomy = "Transverse intermuscular septum of leg.r"
+stichworte = ["Flexorenloge"] # DC Compartimentum cruris posterius
+
+[[faszie]]
+id = "septum-intermusculare-femoris-laterale-r"
+latein = "Septum intermusculare femoris laterale"
+art = "septum"
+region = "Becken und Bein"
+zanatomy = "Lateral femoral intermuscular septum.r"
+stichworte = ["Muskelseptum", "Septen"] # DC Septum intermusculare
+
+[[faszie]]
+id = "septum-intermusculare-femoris-mediale-r"
+latein = "Septum intermusculare femoris mediale"
+art = "septum"
+region = "Becken und Bein"
+zanatomy = "Medial femoral intermuscular septum.r"
+stichworte = ["Muskelseptum", "Septen"] # DC Septum intermusculare
+
+[[faszie]]
+id = "septum-intermusculare-cruris-anterius-r"
+latein = "Septum intermusculare cruris anterius"
+art = "septum"
+region = "Becken und Bein"
+zanatomy = "Anterior intermuscular septum of leg.r"
+stichworte = ["Muskelseptum", "Septen"] # DC Septum intermusculare
+
+[[faszie]]
+id = "septum-intermusculare-cruris-posterius-r"
+latein = "Septum intermusculare cruris posterius"
+art = "septum"
+region = "Becken und Bein"
+zanatomy = "Posterior intermuscular septum of leg.r"
+stichworte = ["Muskelseptum", "Septen"] # DC Septum intermusculare
+
+[[faszie]]
+id = "fascia-brachii-r"
+latein = "Fascia brachii"
+art = "huelle"
+region = "Arm"
+zanatomy = "Brachial fascia.r"
+weiter = ["fascia-antebrachii-r"]
+septen = ["septum-intermusculare-brachii-mediale-r", "septum-intermusculare-brachii-laterale-r"]
+stichworte = ["Fascia brachialis", "Aponeurosis brachialis"] # DC Fascia brachii
+
+[[faszie]]
+id = "fascia-antebrachii-r"
+latein = "Fascia antebrachii"
+art = "huelle"
+region = "Arm"
+zanatomy = "Antebrachial fascia.r"
+
+[[faszie]]
+id = "septum-intermusculare-brachii-mediale-r"
+latein = "Septum intermusculare brachii mediale"
+art = "septum"
+region = "Arm"
+zanatomy = "Medial intermuscular septum of arm.r"
+stichworte = ["Muskelseptum", "Septen"] # DC Septum intermusculare
+
+[[faszie]]
+id = "septum-intermusculare-brachii-laterale-r"
+latein = "Septum intermusculare brachii laterale"
+art = "septum"
+region = "Arm"
+zanatomy = "Lateral intermuscular septum of arm.r"
+stichworte = ["Muskelseptum", "Septen"] # DC Septum intermusculare
+
+[[faszie]]
+id = "fascia-thoracolumbalis-posterior-r"
+latein = "Fascia thoracolumbalis, Lamina posterior"
+art = "huelle"
+region = "Rumpf"
+zanatomy = "Posterior layer of thoracolumbar fascia.r"
+blaetter = ["fascia-thoracolumbalis-media-r", "fascia-thoracolumbalis-anterior-r"]
+stichworte = ["Lamina superficialis"] # DC und WP Fascia thoracolumbalis
+
+[[faszie]]
+id = "fascia-thoracolumbalis-media-r"
+latein = "Fascia thoracolumbalis, Lamina media"
+art = "septum"
+region = "Rumpf"
+zanatomy = "Middle layer of thoracolumbar fascia.r"
+
+[[faszie]]
+id = "fascia-thoracolumbalis-anterior-r"
+latein = "Fascia thoracolumbalis, Lamina anterior"
+art = "septum"
+region = "Rumpf"
+zanatomy = "Anterior layer of thoracolumbar fascia.r"
+
+[[faszie]]
+id = "fascia-cervicalis-superficialis-r"
+latein = "Fascia cervicalis superficialis"
+art = "huelle"
+region = "Hals"
+zanatomy = "Superficial investing cervical fascia.r"
+stichworte = ["Halsfaszie", "Fascia colli", "Fascia nuchae", "Lamina superficialis fasciae cervicalis"] # DC Halsfaszie, WP Halsfaszie

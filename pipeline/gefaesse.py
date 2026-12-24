@@ -77,11 +77,12 @@ def lade_gefaesse(pfad: str | Path) -> list[Gefaess]:
     return alle
 
 
-def lies_abschnitt(text: str) -> dict[str, dict[str, Any]]:
-    """Name → {"deutsch", "zeilen": [„**Titel:** Text“], "quellen": [{titel, url}]} aus Abschnitt 9."""
-    if ABSCHNITT not in text:
-        raise ValueError(f"Zusammenfassung: Abschnitt „{ABSCHNITT}“ fehlt")
-    block = re.split(r"\n## ", text.split(ABSCHNITT, 1)[1], maxsplit=1)[0]
+def lies_abschnitt(text: str, abschnitt: str = ABSCHNITT) -> dict[str, dict[str, Any]]:
+    """Name → {"deutsch", "zeilen": [„**Titel:** Text“], "quellen": [{titel, url}]} aus einem Abschnitt (Vorgabe: 9)."""
+    if abschnitt not in text:
+        raise ValueError(f"Zusammenfassung: Abschnitt „{abschnitt}“ fehlt")
+    nummer = abschnitt.removeprefix("## ").split(".")[0]
+    block = re.split(r"\n## ", text.split(abschnitt, 1)[1], maxsplit=1)[0]
     eintraege: dict[str, dict[str, Any]] = {}
     for zeile in block.splitlines():
         if not (treffer := _ZEILE.match(zeile.strip())):
@@ -91,9 +92,9 @@ def lies_abschnitt(text: str) -> dict[str, dict[str, Any]]:
         rest = re.sub(r"[\s,]+$", "", _QUELLE.sub("", rest))
         teile = _TITEL.split(rest)  # ["", Titel, Text, Titel, Text, …]
         if treffer["name"] in eintraege:
-            raise ValueError(f"Abschnitt 9: „{treffer['name']}“ steht doppelt")
+            raise ValueError(f"Abschnitt {nummer}: „{treffer['name']}“ steht doppelt")
         if teile[0].strip():
-            raise ValueError(f"Abschnitt 9, {treffer['name']}: Text ohne Titel: {teile[0]}")
+            raise ValueError(f"Abschnitt {nummer}, {treffer['name']}: Text ohne Titel: {teile[0]}")
         eintraege[treffer["name"]] = {
             "deutsch": treffer["deutsch"] or "", "quellen": quellen,
             "zeilen": [f"**{t}:** {x.strip()}" for t, x in zip(teile[1::2], teile[2::2])],

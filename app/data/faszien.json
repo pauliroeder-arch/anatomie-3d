@@ -1,0 +1,1298 @@
+{
+ "strukturen": [
+  {
+   "id": "fascia-lata-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia lata",
+   "deutsch": "Oberschenkelfaszie",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** breite, tiefe Faszie, umhüllt die Muskeln des Oberschenkels; außen durch den **Tractus iliotibialis** verstärkt.",
+    "**Befestigung:** oben an Os sacrum, Os coccygis, Crista iliaca, Lig. inguinale, den Schambeinästen, Tuber ischiadicum und Lig. sacrotuberale; unten an Condylus lateralis femoris, Patella und Caput fibulae.",
+    "**Funktion:** hält die Muskeln zusammen; der M. tensor fasciae latae stellt über den Tractus iliotibialis ihre Spannung ein."
+   ],
+   "mehr": [
+    "**Klinik:** Unter dem Leistenband liegt in ihr eine Öffnung, der **Hiatus saphenus**; dort kann eine Hernia femoralis äußerlich sichtbar werden."
+   ],
+   "listen": [
+    {
+     "titel": "Geht über in",
+     "ids": [
+      "fascia-poplitea-r",
+      "fascia-cruris-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Septen",
+     "ids": [
+      "septum-intermusculare-femoris-laterale-r",
+      "septum-intermusculare-femoris-mediale-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia lata",
+     "url": "https://flexikon.doccheck.com/de/Fascia_lata"
+    },
+    {
+     "titel": "WP: Fascia lata",
+     "url": "https://de.wikipedia.org/wiki/Fascia_lata"
+    }
+   ],
+   "stichworte": [
+    "Oberschenkelbinde"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-lata-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia lata",
+   "deutsch": "Oberschenkelfaszie",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** breite, tiefe Faszie, umhüllt die Muskeln des Oberschenkels; außen durch den **Tractus iliotibialis** verstärkt.",
+    "**Befestigung:** oben an Os sacrum, Os coccygis, Crista iliaca, Lig. inguinale, den Schambeinästen, Tuber ischiadicum und Lig. sacrotuberale; unten an Condylus lateralis femoris, Patella und Caput fibulae.",
+    "**Funktion:** hält die Muskeln zusammen; der M. tensor fasciae latae stellt über den Tractus iliotibialis ihre Spannung ein."
+   ],
+   "mehr": [
+    "**Klinik:** Unter dem Leistenband liegt in ihr eine Öffnung, der **Hiatus saphenus**; dort kann eine Hernia femoralis äußerlich sichtbar werden."
+   ],
+   "listen": [
+    {
+     "titel": "Geht über in",
+     "ids": [
+      "fascia-poplitea-l",
+      "fascia-cruris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Septen",
+     "ids": [
+      "septum-intermusculare-femoris-laterale-l",
+      "septum-intermusculare-femoris-mediale-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia lata",
+     "url": "https://flexikon.doccheck.com/de/Fascia_lata"
+    },
+    {
+     "titel": "WP: Fascia lata",
+     "url": "https://de.wikipedia.org/wiki/Fascia_lata"
+    }
+   ],
+   "stichworte": [
+    "Oberschenkelbinde"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-poplitea-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia poplitea",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** derbe Faszie, bedeckt die Kniekehle (Fossa poplitea).",
+    "**Verlauf:** geht oben in die Fascia lata über, unten in die Fascia cruris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fortsetzung von",
+     "ids": [
+      "fascia-lata-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Geht über in",
+     "ids": [
+      "fascia-cruris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia poplitea",
+     "url": "https://flexikon.doccheck.com/de/Fascia_poplitea"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-poplitea-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia poplitea",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** derbe Faszie, bedeckt die Kniekehle (Fossa poplitea).",
+    "**Verlauf:** geht oben in die Fascia lata über, unten in die Fascia cruris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fortsetzung von",
+     "ids": [
+      "fascia-lata-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Geht über in",
+     "ids": [
+      "fascia-cruris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia poplitea",
+     "url": "https://flexikon.doccheck.com/de/Fascia_poplitea"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-cruris-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia cruris",
+   "deutsch": "Unterschenkelfaszie, oberflächliches Blatt",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** derbe Hülle um die Muskeln des Unterschenkels; grenzt sie gegen das Unterhautgewebe ab.",
+    "**Verlauf:** setzt sich oben in die Fascia lata fort, unten in die Fascia dorsalis pedis; über zwei Septen mit Vorder- und Hinterrand der **Fibula** verbunden.",
+    "**Klinik:** Steigt der Druck in einer Muskelloge, entsteht ein **Kompartmentsyndrom**, akut ein chirurgischer Notfall. Am häufigsten betroffen sind Unterschenkel (vor allem die Extensorenloge) und Unterarm."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fortsetzung von",
+     "ids": [
+      "fascia-lata-r",
+      "fascia-poplitea-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Septen",
+     "ids": [
+      "septum-intermusculare-cruris-anterius-r",
+      "septum-intermusculare-cruris-posterius-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Weiteres Blatt",
+     "ids": [
+      "fascia-cruris-tiefes-blatt-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia cruris",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cruris"
+    },
+    {
+     "titel": "DC: Kompartmentsyndrom",
+     "url": "https://flexikon.doccheck.com/de/Kompartmentsyndrom"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-cruris-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia cruris",
+   "deutsch": "Unterschenkelfaszie, oberflächliches Blatt",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** derbe Hülle um die Muskeln des Unterschenkels; grenzt sie gegen das Unterhautgewebe ab.",
+    "**Verlauf:** setzt sich oben in die Fascia lata fort, unten in die Fascia dorsalis pedis; über zwei Septen mit Vorder- und Hinterrand der **Fibula** verbunden.",
+    "**Klinik:** Steigt der Druck in einer Muskelloge, entsteht ein **Kompartmentsyndrom**, akut ein chirurgischer Notfall. Am häufigsten betroffen sind Unterschenkel (vor allem die Extensorenloge) und Unterarm."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fortsetzung von",
+     "ids": [
+      "fascia-lata-l",
+      "fascia-poplitea-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Septen",
+     "ids": [
+      "septum-intermusculare-cruris-anterius-l",
+      "septum-intermusculare-cruris-posterius-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Weiteres Blatt",
+     "ids": [
+      "fascia-cruris-tiefes-blatt-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia cruris",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cruris"
+    },
+    {
+     "titel": "DC: Kompartmentsyndrom",
+     "url": "https://flexikon.doccheck.com/de/Kompartmentsyndrom"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-cruris-tiefes-blatt-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Fascia cruris (tiefes Blatt)",
+   "deutsch": "Unterschenkelfaszie, tiefes Blatt",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** trennt an der Wade die oberflächliche von der tiefen Flexorenloge.",
+    "**Oberflächliche Loge:** M. gastrocnemius, M. soleus, M. plantaris.",
+    "**Tiefe Loge:** M. tibialis posterior, M. flexor hallucis longus, M. flexor digitorum longus; dazu A. tibialis posterior, A. fibularis und N. tibialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Weiteres Blatt",
+     "ids": [
+      "fascia-cruris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia cruris",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cruris"
+    },
+    {
+     "titel": "DC: Compartimentum cruris posterius",
+     "url": "https://flexikon.doccheck.com/de/Compartimentum_cruris_posterius"
+    }
+   ],
+   "stichworte": [
+    "Flexorenloge"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-cruris-tiefes-blatt-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Fascia cruris (tiefes Blatt)",
+   "deutsch": "Unterschenkelfaszie, tiefes Blatt",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** trennt an der Wade die oberflächliche von der tiefen Flexorenloge.",
+    "**Oberflächliche Loge:** M. gastrocnemius, M. soleus, M. plantaris.",
+    "**Tiefe Loge:** M. tibialis posterior, M. flexor hallucis longus, M. flexor digitorum longus; dazu A. tibialis posterior, A. fibularis und N. tibialis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Weiteres Blatt",
+     "ids": [
+      "fascia-cruris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia cruris",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cruris"
+    },
+    {
+     "titel": "DC: Compartimentum cruris posterius",
+     "url": "https://flexikon.doccheck.com/de/Compartimentum_cruris_posterius"
+    }
+   ],
+   "stichworte": [
+    "Flexorenloge"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-femoris-laterale-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare femoris laterale",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** seitlich am Oberschenkel, zieht von der Fascia lata in die Tiefe zum Femur.",
+    "**Trennt:** die Extensorenloge von der Flexorenloge.",
+    "**Ursprung für:** M. biceps femoris (Caput breve), M. vastus lateralis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-lata-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare femoris laterale",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_femoris_laterale"
+    },
+    {
+     "titel": "WP: Fascia lata",
+     "url": "https://de.wikipedia.org/wiki/Fascia_lata"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-femoris-laterale-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare femoris laterale",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** seitlich am Oberschenkel, zieht von der Fascia lata in die Tiefe zum Femur.",
+    "**Trennt:** die Extensorenloge von der Flexorenloge.",
+    "**Ursprung für:** M. biceps femoris (Caput breve), M. vastus lateralis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-lata-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare femoris laterale",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_femoris_laterale"
+    },
+    {
+     "titel": "WP: Fascia lata",
+     "url": "https://de.wikipedia.org/wiki/Fascia_lata"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-femoris-mediale-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare femoris mediale",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** innen am Oberschenkel, zieht von der Fascia lata zum Labium mediale der **Linea aspera**.",
+    "**Trennt:** die Extensorenloge von der Adduktorenloge."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-lata-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare femoris mediale",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_femoris_mediale"
+    },
+    {
+     "titel": "WP: Fascia lata",
+     "url": "https://de.wikipedia.org/wiki/Fascia_lata"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-femoris-mediale-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare femoris mediale",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** innen am Oberschenkel, zieht von der Fascia lata zum Labium mediale der **Linea aspera**.",
+    "**Trennt:** die Extensorenloge von der Adduktorenloge."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-lata-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare femoris mediale",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_femoris_mediale"
+    },
+    {
+     "titel": "WP: Fascia lata",
+     "url": "https://de.wikipedia.org/wiki/Fascia_lata"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-cruris-anterius-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare cruris anterius",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen Fascia cruris und Vorderrand der Fibula.",
+    "**Trennt:** die Extensorenloge von der Fibularisloge; dient Muskeln beider Logen als Ursprung.",
+    "**Durchtritt:** im oberen Teil der **N. fibularis profundus**."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-cruris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare cruris",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_cruris"
+    },
+    {
+     "titel": "DC: Fascia cruris",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cruris"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-cruris-anterius-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare cruris anterius",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen Fascia cruris und Vorderrand der Fibula.",
+    "**Trennt:** die Extensorenloge von der Fibularisloge; dient Muskeln beider Logen als Ursprung.",
+    "**Durchtritt:** im oberen Teil der **N. fibularis profundus**."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-cruris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare cruris",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_cruris"
+    },
+    {
+     "titel": "DC: Fascia cruris",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cruris"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-cruris-posterius-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare cruris posterius",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen Fascia cruris und Hinterrand der Fibula.",
+    "**Trennt:** die Fibularisloge von der Flexorenloge.",
+    "**Verbindung:** mit dem tiefen Blatt der Fascia cruris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-cruris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare cruris",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_cruris"
+    },
+    {
+     "titel": "DC: Fascia cruris",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cruris"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-cruris-posterius-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare cruris posterius",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen Fascia cruris und Hinterrand der Fibula.",
+    "**Trennt:** die Fibularisloge von der Flexorenloge.",
+    "**Verbindung:** mit dem tiefen Blatt der Fascia cruris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-cruris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare cruris",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_cruris"
+    },
+    {
+     "titel": "DC: Fascia cruris",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cruris"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-brachii-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia brachii",
+   "deutsch": "Oberarmfaszie",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** derbe Hülle um die Muskeln des Oberarms; über dem M. triceps brachii dicker als über dem M. biceps brachii.",
+    "**Verlauf:** setzt die Faszien von Deltamuskel, Brustmuskel und Achsel fort und geht in die Fascia antebrachii über.",
+    "**Befestigung:** oben mit Acromion, Clavicula und Spina scapulae verbunden, unten an den **Epikondylen des Humerus**."
+   ],
+   "mehr": [
+    "**Funktion:** formt mit ihren Septen die Muskellogen des Oberarms."
+   ],
+   "listen": [
+    {
+     "titel": "Geht über in",
+     "ids": [
+      "fascia-antebrachii-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Septen",
+     "ids": [
+      "septum-intermusculare-brachii-mediale-r",
+      "septum-intermusculare-brachii-laterale-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia brachii",
+     "url": "https://flexikon.doccheck.com/de/Fascia_brachii"
+    },
+    {
+     "titel": "WP: Fascia brachii",
+     "url": "https://de.wikipedia.org/wiki/Fascia_brachii"
+    }
+   ],
+   "stichworte": [
+    "Fascia brachialis",
+    "Aponeurosis brachialis"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-brachii-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia brachii",
+   "deutsch": "Oberarmfaszie",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Lage:** derbe Hülle um die Muskeln des Oberarms; über dem M. triceps brachii dicker als über dem M. biceps brachii.",
+    "**Verlauf:** setzt die Faszien von Deltamuskel, Brustmuskel und Achsel fort und geht in die Fascia antebrachii über.",
+    "**Befestigung:** oben mit Acromion, Clavicula und Spina scapulae verbunden, unten an den **Epikondylen des Humerus**."
+   ],
+   "mehr": [
+    "**Funktion:** formt mit ihren Septen die Muskellogen des Oberarms."
+   ],
+   "listen": [
+    {
+     "titel": "Geht über in",
+     "ids": [
+      "fascia-antebrachii-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Septen",
+     "ids": [
+      "septum-intermusculare-brachii-mediale-l",
+      "septum-intermusculare-brachii-laterale-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia brachii",
+     "url": "https://flexikon.doccheck.com/de/Fascia_brachii"
+    },
+    {
+     "titel": "WP: Fascia brachii",
+     "url": "https://de.wikipedia.org/wiki/Fascia_brachii"
+    }
+   ],
+   "stichworte": [
+    "Fascia brachialis",
+    "Aponeurosis brachialis"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-antebrachii-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia antebrachii",
+   "deutsch": "Unterarmfaszie",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** derbe Hülle um die Muskeln des Unterarms; hinten und zur Hand hin dicker.",
+    "**Verlauf:** Fortsetzung der Fascia brachii; an **Olecranon** und hinterem Rand der Ulna befestigt.",
+    "**Funktion:** Ursprung zahlreicher Unterarmmuskeln; formt ihre Muskellogen."
+   ],
+   "mehr": [
+    "**Besonderheit:** Am Handgelenk ist sie zu Retinaculum flexorum und Retinaculum extensorum verstärkt; in der Ellenbeuge verbindet eine Öffnung die tiefen mit den oberflächlichen Armvenen."
+   ],
+   "listen": [
+    {
+     "titel": "Fortsetzung von",
+     "ids": [
+      "fascia-brachii-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia antebrachii",
+     "url": "https://flexikon.doccheck.com/de/Fascia_antebrachii"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-antebrachii-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia antebrachii",
+   "deutsch": "Unterarmfaszie",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Lage:** derbe Hülle um die Muskeln des Unterarms; hinten und zur Hand hin dicker.",
+    "**Verlauf:** Fortsetzung der Fascia brachii; an **Olecranon** und hinterem Rand der Ulna befestigt.",
+    "**Funktion:** Ursprung zahlreicher Unterarmmuskeln; formt ihre Muskellogen."
+   ],
+   "mehr": [
+    "**Besonderheit:** Am Handgelenk ist sie zu Retinaculum flexorum und Retinaculum extensorum verstärkt; in der Ellenbeuge verbindet eine Öffnung die tiefen mit den oberflächlichen Armvenen."
+   ],
+   "listen": [
+    {
+     "titel": "Fortsetzung von",
+     "ids": [
+      "fascia-brachii-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia antebrachii",
+     "url": "https://flexikon.doccheck.com/de/Fascia_antebrachii"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-brachii-mediale-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare brachii mediale",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** innen am Oberarm, vom Margo medialis humeri (Crista tuberculi minoris bis Epicondylus medialis) zur Fascia brachii; dicker als das laterale.",
+    "**Ursprung für:** M. triceps brachii, M. brachialis.",
+    "**Durchtritt:** **N. ulnaris** und A. collateralis ulnaris superior."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-brachii-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare brachii mediale",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_brachii_mediale"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-brachii-mediale-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare brachii mediale",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Lage:** innen am Oberarm, vom Margo medialis humeri (Crista tuberculi minoris bis Epicondylus medialis) zur Fascia brachii; dicker als das laterale.",
+    "**Ursprung für:** M. triceps brachii, M. brachialis.",
+    "**Durchtritt:** **N. ulnaris** und A. collateralis ulnaris superior."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-brachii-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare brachii mediale",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_brachii_mediale"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-brachii-laterale-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare brachii laterale",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** außen am Oberarm, vom lateralen Rand des Humerus (Crista tuberculi majoris bis Epicondylus lateralis) zur Fascia brachii.",
+    "**Ursprung für:** M. triceps brachii, M. brachialis, M. brachioradialis, M. extensor carpi radialis longus.",
+    "**Durchtritt:** **N. radialis** und A. profunda brachii."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-brachii-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare brachii laterale",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_brachii_laterale"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "septum-intermusculare-brachii-laterale-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Septum intermusculare brachii laterale",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Lage:** außen am Oberarm, vom lateralen Rand des Humerus (Crista tuberculi majoris bis Epicondylus lateralis) zur Fascia brachii.",
+    "**Ursprung für:** M. triceps brachii, M. brachialis, M. brachioradialis, M. extensor carpi radialis longus.",
+    "**Durchtritt:** **N. radialis** und A. profunda brachii."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Gehört zu",
+     "ids": [
+      "fascia-brachii-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Septum intermusculare brachii laterale",
+     "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_brachii_laterale"
+    }
+   ],
+   "stichworte": [
+    "Muskelseptum",
+    "Septen"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-thoracolumbalis-posterior-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia thoracolumbalis, Lamina posterior",
+   "deutsch": "hinteres Blatt",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** bedeckt den **M. erector spinae** von hinten; an den Dornfortsätzen von Brust-, Lenden- und Sakralwirbeln befestigt.",
+    "**Ursprung für:** M. latissimus dorsi, M. serratus posterior inferior, M. gluteus maximus.",
+    "**Funktion:** stabilisiert die Lendenwirbelsäule und überträgt Kräfte zwischen Rumpf, Becken und Extremitäten."
+   ],
+   "mehr": [
+    "**Klinik:** reich an Mechano- und Nozizeptoren, damit eine mögliche Quelle von Rückenschmerzen.",
+    "**Im Modell:** nur der Lendenteil."
+   ],
+   "listen": [
+    {
+     "titel": "Weitere Blätter",
+     "ids": [
+      "fascia-thoracolumbalis-media-r",
+      "fascia-thoracolumbalis-anterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia thoracolumbalis",
+     "url": "https://flexikon.doccheck.com/de/Fascia_thoracolumbalis"
+    },
+    {
+     "titel": "WP: Fascia thoracolumbalis",
+     "url": "https://de.wikipedia.org/wiki/Fascia_thoracolumbalis"
+    }
+   ],
+   "stichworte": [
+    "Lamina superficialis"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-thoracolumbalis-posterior-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia thoracolumbalis, Lamina posterior",
+   "deutsch": "hinteres Blatt",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Lage:** bedeckt den **M. erector spinae** von hinten; an den Dornfortsätzen von Brust-, Lenden- und Sakralwirbeln befestigt.",
+    "**Ursprung für:** M. latissimus dorsi, M. serratus posterior inferior, M. gluteus maximus.",
+    "**Funktion:** stabilisiert die Lendenwirbelsäule und überträgt Kräfte zwischen Rumpf, Becken und Extremitäten."
+   ],
+   "mehr": [
+    "**Klinik:** reich an Mechano- und Nozizeptoren, damit eine mögliche Quelle von Rückenschmerzen.",
+    "**Im Modell:** nur der Lendenteil."
+   ],
+   "listen": [
+    {
+     "titel": "Weitere Blätter",
+     "ids": [
+      "fascia-thoracolumbalis-media-l",
+      "fascia-thoracolumbalis-anterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia thoracolumbalis",
+     "url": "https://flexikon.doccheck.com/de/Fascia_thoracolumbalis"
+    },
+    {
+     "titel": "WP: Fascia thoracolumbalis",
+     "url": "https://de.wikipedia.org/wiki/Fascia_thoracolumbalis"
+    }
+   ],
+   "stichworte": [
+    "Lamina superficialis"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-thoracolumbalis-media-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Fascia thoracolumbalis, Lamina media",
+   "deutsch": "mittleres Blatt",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** entspringt an den Procc. costales der Lendenwirbel.",
+    "**Trennt:** den M. erector spinae vom **M. quadratus lumborum**.",
+    "**Einteilung:** Drei Blätter beschreibt die neuere Literatur; vereinfacht unterscheidet man nur ein oberflächliches und ein tiefes Blatt."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Weitere Blätter",
+     "ids": [
+      "fascia-thoracolumbalis-posterior-r",
+      "fascia-thoracolumbalis-anterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia thoracolumbalis",
+     "url": "https://flexikon.doccheck.com/de/Fascia_thoracolumbalis"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-thoracolumbalis-media-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Fascia thoracolumbalis, Lamina media",
+   "deutsch": "mittleres Blatt",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Lage:** entspringt an den Procc. costales der Lendenwirbel.",
+    "**Trennt:** den M. erector spinae vom **M. quadratus lumborum**.",
+    "**Einteilung:** Drei Blätter beschreibt die neuere Literatur; vereinfacht unterscheidet man nur ein oberflächliches und ein tiefes Blatt."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Weitere Blätter",
+     "ids": [
+      "fascia-thoracolumbalis-posterior-l",
+      "fascia-thoracolumbalis-anterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia thoracolumbalis",
+     "url": "https://flexikon.doccheck.com/de/Fascia_thoracolumbalis"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-thoracolumbalis-anterior-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Fascia thoracolumbalis, Lamina anterior",
+   "deutsch": "vorderes Blatt",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** bedeckt die Vorderfläche des **M. quadratus lumborum**.",
+    "**Befestigung:** an den Procc. costales der Lendenwirbel und an der 12. Rippe."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Weitere Blätter",
+     "ids": [
+      "fascia-thoracolumbalis-posterior-r",
+      "fascia-thoracolumbalis-media-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia thoracolumbalis",
+     "url": "https://flexikon.doccheck.com/de/Fascia_thoracolumbalis"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-thoracolumbalis-anterior-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "septum",
+   "latein": "Fascia thoracolumbalis, Lamina anterior",
+   "deutsch": "vorderes Blatt",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Lage:** bedeckt die Vorderfläche des **M. quadratus lumborum**.",
+    "**Befestigung:** an den Procc. costales der Lendenwirbel und an der 12. Rippe."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Weitere Blätter",
+     "ids": [
+      "fascia-thoracolumbalis-posterior-l",
+      "fascia-thoracolumbalis-media-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Fascia thoracolumbalis",
+     "url": "https://flexikon.doccheck.com/de/Fascia_thoracolumbalis"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-cervicalis-superficialis-r",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia cervicalis superficialis",
+   "deutsch": "oberflächliche Halsfaszie",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** rund um den Hals, zwischen Unterhaut und Muskeln, unter dem Platysma; umhüllt den **M. sternocleidomastoideus**.",
+    "**Befestigung:** oben an Protuberantia occipitalis externa, Linea nuchae superior und Mandibula, unten an Scapula, Clavicula und Manubrium sterni, vorn am Os hyoideum.",
+    "**Verlauf:** läuft unten in die Fascia pectoralis aus; im Nacken heißt sie Fascia nuchae."
+   ],
+   "mehr": [
+    "**Einteilung:** oberflächliches der drei Blätter der Halsfaszie. Die Lamina praetrachealis und die Lamina praevertebralis fehlen im Modell."
+   ],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Halsfaszie",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cervicalis"
+    },
+    {
+     "titel": "DC: Fascia cervicalis superficialis",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cervicalis_superficialis"
+    },
+    {
+     "titel": "WP: Halsfaszie",
+     "url": "https://de.wikipedia.org/wiki/Halsfaszie"
+    }
+   ],
+   "stichworte": [
+    "Halsfaszie",
+    "Fascia colli",
+    "Fascia nuchae",
+    "Lamina superficialis fasciae cervicalis"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "fascia-cervicalis-superficialis-l",
+   "typ": "faszie",
+   "ebene": "faszien",
+   "art": "huelle",
+   "latein": "Fascia cervicalis superficialis",
+   "deutsch": "oberflächliche Halsfaszie",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Lage:** rund um den Hals, zwischen Unterhaut und Muskeln, unter dem Platysma; umhüllt den **M. sternocleidomastoideus**.",
+    "**Befestigung:** oben an Protuberantia occipitalis externa, Linea nuchae superior und Mandibula, unten an Scapula, Clavicula und Manubrium sterni, vorn am Os hyoideum.",
+    "**Verlauf:** läuft unten in die Fascia pectoralis aus; im Nacken heißt sie Fascia nuchae."
+   ],
+   "mehr": [
+    "**Einteilung:** oberflächliches der drei Blätter der Halsfaszie. Die Lamina praetrachealis und die Lamina praevertebralis fehlen im Modell."
+   ],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Halsfaszie",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cervicalis"
+    },
+    {
+     "titel": "DC: Fascia cervicalis superficialis",
+     "url": "https://flexikon.doccheck.com/de/Fascia_cervicalis_superficialis"
+    },
+    {
+     "titel": "WP: Halsfaszie",
+     "url": "https://de.wikipedia.org/wiki/Halsfaszie"
+    }
+   ],
+   "stichworte": [
+    "Halsfaszie",
+    "Fascia colli",
+    "Fascia nuchae",
+    "Lamina superficialis fasciae cervicalis"
+   ],
+   "abfragbar": false
+  }
+ ]
+}
