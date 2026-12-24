@@ -4,6 +4,7 @@
 ohne `**`) und die Z-Anatomy-Objekte, aus denen sein 3D-Knoten entsteht. Ursprung, Ansatz, Innervation und
 Funktion stehen nicht in der Datei: Die Karte liest sie aus der Tabelle. Sehnen und Faszien ohne eigene Zeile
 nennen statt `zeile` einen Begriff (`bezug`): Ihre Karte zeigt die Muskeln, deren Ansatz ihn nennt.
+Muskeln, die nicht im Skript stehen, nennen eine Zeile aus Abschnitt 3c (`zusatz`): Karte und Quellen kommen von dort.
 `hinweis` steht unter den Kernzeilen der Karte, z. B. wenn das Modell nur einen Teil zeigt.
 Die linken Zwillinge entstehen hier, wie bei den Knochen (Modell spiegelgleich, Inhalte gleich).
 """
@@ -13,7 +14,7 @@ from __future__ import annotations
 import functools
 import re
 import tomllib
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any
@@ -42,12 +43,15 @@ OBERE_GRUPPEN = (
     "Atemmuskeln",
 )
 GRUPPEN = BEIN_GRUPPEN + OBERE_GRUPPEN
+ZUSATZ = "3c. Weitere Muskeln (nicht im Skript)"  # Tabellen mit eigener Quelle je Zeile; zählen nicht zu `muskelzeilen`
 _SPALTEN = {"Ursprung": "U", "Ansatz": "A", "Innervation": "I", "Funktion": "F"}
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _ID_MITTIG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _PRAEFIX = re.compile(r"^(?:mm?\.|musculi|musculus)\s+", re.IGNORECASE)
 _NICHT_WORT = re.compile(r"[^\w]+")
 _SEITENENDUNG = {"rechts": ("-r",), "links": ("-l",), "": ("",)}
+_LINK = re.compile(r"\[[^\]]*\]\((https?://[^\s)]+)\)")
+_QUELLE = {"flexikon.doccheck.com": ("doccheck", "DocCheck Flexikon"), "de.wikipedia.org": ("wikipedia", "Wikipedia")}
 _SEITENZUSATZ = re.compile(r"\s+(?:manus|pedis)$")
 # Zusammenfassung, Abschnitt 6: „Mit * markierte Begriffe stehen nicht im Skript-Text und sind als Standardbegriffe ergänzt.“
 STERN_HINWEIS = "* = steht nicht im Skript-Text, als Standardbegriff ergänzt."
@@ -60,6 +64,7 @@ class Muskel:
     zanatomy: list[str] = field(default_factory=list)
     zeile: str = ""
     bezug: str = ""
+    zusatz: str = ""  # Zeile in Abschnitt 3c (nicht im Skript): Karte und Quellen kommen aus ihr, `region` steht hier
     region: str = ""
     deutsch: str = ""
     deutsch_quelle: str = ""
@@ -85,6 +90,7 @@ class Muskel:
 class Zeile:
     zellen: dict[str, str]  # "U", "A", "I" und, wo die Tabelle sie hat, "F"
     gruppe: str  # Überschrift, bei den Fußmuskeln mit Loge
+    quellen: tuple[str, ...] = ()  # nur Abschnitt 3c: Adressen aus der Spalte „Quelle“
 
 
 _ERZEUGT = {"seite", "zwilling_von"}
@@ -152,6 +158,35 @@ def muskelzeilen(zf: Zusammenfassung, gruppen: tuple[str, ...] = GRUPPEN) -> dic
     return dict(_tabellenzeilen(zf, gruppen))
 
 
+@functools.lru_cache(maxsize=None)
+def zusatzzeilen(zf: Zusammenfassung) -> dict[str, Zeile]:
+    """Erste Zelle → Zeile aus Abschnitt 3c (Muskeln, die nicht im Skript stehen). Leer ohne den Abschnitt."""
+    zeilen: dict[str, Zeile] = {}
+    for gruppe, tabelle in zf.tabellen_je_ueberschrift(ZUSATZ):
+        spalten = {k.split(" ")[0]: i for i, k in enumerate(tabelle.kopf)}
+        if not {"Ursprung", "Ansatz", "Quelle"} <= set(spalten):
+            continue
+        for zelle in tabelle.zeilen:
+            werte = {kurz: zelle[spalten[name]] for name, kurz in _SPALTEN.items() if name in spalten}
+            zeilen[zelle[0]] = Zeile(werte, gruppe, tuple(_LINK.findall(zelle[spalten["Quelle"]])))
+    return zeilen
+
+
+def _quelle(url: str) -> tuple[str, dict[str, str]]:
+    """Schlüssel und Eintrag für `quellen` in strukturen.json, aus der Adresse einer Seite von Flexikon oder Wikipedia."""
+    teile = urlparse(url)
+    if teile.hostname not in _QUELLE:
+        raise ValueError(f"Abschnitt 3c: Quelle „{url}“ nicht von {' oder '.join(QUELLEN_HOSTS)}")
+    kurz, name = _QUELLE[teile.hostname]
+    seite = unquote(teile.path.rsplit("/", 1)[-1])
+    return f"{kurz}-{_NICHT_WORT.sub(' ', seite.lower()).strip().replace(' ', '-').replace('_', '-')}", {"titel": f"{name}: {seite.replace('_', ' ')}", "url": url}
+
+
+def zusatzquellen(zf: Zusammenfassung) -> dict[str, dict[str, str]]:
+    """Quellen aller Zeilen von Abschnitt 3c für `quellen` in strukturen.json."""
+    return dict(_quelle(url) for zeile in zusatzzeilen(zf).values() for url in zeile.quellen)
+
+
 def _kern(text: str) -> str:
     return _NICHT_WORT.sub(" ", _PRAEFIX.sub("", normal(text)).lower()).strip()
 
@@ -194,6 +229,8 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung, quellen: dict[str
     zeilen = muskelzeilen(zf)
     gesehen: dict[str, str] = {}
     zeile_von: dict[str, str] = {}
+    weitere = zusatzzeilen(zf)
+    zusatz_von: dict[str, str] = {}
     for m in muskeln:
         if m.zwilling_von:
             continue
@@ -224,6 +261,16 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung, quellen: dict[str
                 fehler.append(f"{m.id}: kein Ansatz nennt „{m.bezug}“")
         if not m.zeile and not m.region:
             fehler.append(f"{m.id}: Pflichtfeld „region“ fehlt (ohne Zeile gibt es keine Gruppe)")
+        if m.zusatz:
+            if m.zeile or m.bezug or m.quelle:
+                fehler.append(f"{m.id}: zusatz nur ohne Zeile, Bezug und Quelle")
+            if m.zusatz not in weitere:
+                fehler.append(f"{m.id}: Zeile „{m.zusatz}“ fehlt in Abschnitt 3c der Zusammenfassung")
+            elif not latein_passt(m.latein, m.zusatz):
+                fehler.append(f"{m.id}: Latein „{m.latein}“ passt nicht zur Zeile „{m.zusatz}“")
+            if m.zusatz in zusatz_von:
+                fehler.append(f"{m.id}: Zeile „{m.zusatz}“ hat schon {zusatz_von[m.zusatz]}")
+            zusatz_von[m.zusatz] = m.id
         if m.quelle:
             _pruefe_ausserhalb(m, quellen or {}, fehler)
         elif any((m.karte_ursprung, m.karte_ansatz, m.karte_innervation, m.karte_funktion)):
@@ -238,6 +285,10 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung, quellen: dict[str
     fehlen = sorted(set(zeilen) - set(zeile_von))
     if fehlen and zeile_von:
         fehler.append("Muskelzeilen ohne Muskel: " + ", ".join(fehlen))
+    if zusatz_von and (offen := sorted(set(weitere) - set(zusatz_von))) and zeile_von:
+        fehler.append("Zeilen in Abschnitt 3c ohne Muskel: " + ", ".join(offen))
+    fehler += [f"Abschnitt 3c, „{name}“: Ursprung, Ansatz oder Quelle fehlt" for name, z in weitere.items()
+               if not (z.zellen.get("U") and z.zellen.get("A") and z.quellen)]
     return fehler
 
 
@@ -254,9 +305,9 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
 
     Die Liste „Nerv“ nennt nur Nerven aus `nerven_ids` (Nerv-IDs mit Seite); ohne Angabe alle erkannten.
     So bleibt sie leer, solange der Nerv-Eintrag noch fehlt (Arm- und Rumpfnerven kommen erst in 6d)."""
-    from pipeline.nerven import muskel_nerven  # erst hier: pipeline.nerven liest selbst die Muskeltabellen
+    from pipeline.nerven import muskel_nerven, zellennerven  # erst hier: pipeline.nerven liest selbst die Muskeltabellen
 
-    zeilen = muskelzeilen(zf)
+    zeilen, weitere = muskelzeilen(zf), zusatzzeilen(zf)
     strukturen = []
     for m in muskeln:
         listen: list[dict[str, Any]] = []
@@ -270,6 +321,11 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
             mehr, region = [f"**Gruppe:** {m.region}"], m.region
             nerven = [n + suffix for n in m.nerven for suffix in _SEITENENDUNG[m.seite]]
             nerven = [n for n in nerven if nerven_ids is None or n in nerven_ids]
+            listen = [{"titel": "Nerv", "ids": nerven, "offen": True}] if nerven else []
+        elif m.zusatz in weitere:  # Abschnitt 3c: Karte aus der Zeile, Nerv wie bei den Skriptmuskeln aus Zelle I erkannt
+            kern, mehr = _zeilenkarte(weitere[m.zusatz])
+            region = m.region
+            nerven = [n for n in zellennerven(m, weitere[m.zusatz].zellen.get("I", "")) if nerven_ids is None or n in nerven_ids]
             listen = [{"titel": "Nerv", "ids": nerven, "offen": True}] if nerven else []
         elif m.zeile in zeilen:
             kern, mehr = _zeilenkarte(zeilen[m.zeile])
@@ -290,9 +346,9 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
             "latein": m.latein, "deutsch": m.deutsch, "region": region,
             **({"seite": m.seite} if m.seite else {}),
             "kern": kern, "mehr": mehr, "listen": listen, "hinweis": hinweis,
-            "quellen": [m.quelle] if m.quelle else list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),
+            "quellen": [m.quelle] if m.quelle else [_quelle(u)[0] for u in weitere[m.zusatz].quellen] if m.zusatz in weitere else list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),
             **({"knochen": list(m.knochen)} if m.knochen else {}),
-            "suchbegriffe": suchbegriffe, "im_skript": not m.quelle and kern != [NICHT_IM_SKRIPT],
+            "suchbegriffe": suchbegriffe, "im_skript": not (m.quelle or m.zusatz) and kern != [NICHT_IM_SKRIPT],
             **({"aussehen": "sehne"} if m.bezug else {}),  # Sehnen und Faszien: silbrig-weiß statt rot
         })
     return strukturen

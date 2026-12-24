@@ -138,6 +138,16 @@ ENDEN: dict[str, tuple[list[str], list[str]]] = {
     "mylohyoideus": (["mandibula"], ["os-hyoideum", "@mitte"]),
     "masseter": (["os-zygomaticum", "os-temporale"], ["mandibula"]),
     "temporalis": (["os-parietale", "os-temporale", "os-frontale", "os-sphenoidale"], ["mandibula"]),
+    "rectus-capitis-posterior-major": (["vertebra-c2"], ["os-occipitale"]),
+    "rectus-capitis-posterior-minor": (["vertebra-c1"], ["os-occipitale"]),
+    "obliquus-capitis-superior": (["vertebra-c1"], ["os-occipitale"]),
+    "obliquus-capitis-inferior": (["vertebra-c2"], ["vertebra-c1"]),
+    "rectus-capitis-anterior": (["vertebra-c1"], ["os-occipitale"]),
+    "rectus-capitis-lateralis": (["vertebra-c1"], ["os-occipitale"]),
+    "spinalis-capitis": (["@unten"], ["os-occipitale"]),
+    "levatores-costarum": (_WIRBEL, ["costa-*"]),
+    "serratus-posterior-superior": (["@mitte"], ["costa-*"]),
+    "serratus-posterior-inferior": (["@mitte"], ["costa-*"]),
 }
 # Zwischenrippenmuskeln: Die Strömung liefe den kürzesten Weg, senkrecht von Rippe zu Rippe. Sie ziehen aber schräg:
 # außen nach vorn unten, innen gekreuzt dazu nach hinten unten.

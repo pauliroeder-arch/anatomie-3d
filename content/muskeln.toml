@@ -5,6 +5,8 @@
 # zanatomy: Z-Anatomy-Objekte (rechte Seite, Endung .r). Mehrere werden ein Knoten: Teile, die die
 #           Zusammenfassung in einer Zeile führt (Köpfe des Gastrocnemius, Adductor minimus, Sehne des EDL).
 # bezug:    für Sehnen und Faszien ohne eigene Zeile: Begriff, den die Ansatz-Zellen der Muskeln nennen.
+# zusatz:   statt `zeile` für Muskeln außerhalb des Skripts: erste Zelle einer Zeile in Abschnitt 3c. Karte und Quellen
+#           kommen aus dieser Zeile, `region` steht hier.
 # latein:   Terminologia Anatomica; muss zur Zeile passen (pipeline/muskeln.py: latein_passt).
 # hinweis:  optional, steht auf der Karte unter den Kernzeilen (z. B. wenn das Modell nur einen Teil zeigt).
 # ueber:    optional, Z-Anatomy-Knochen (.r), über die die Sehne gelegt wird, wo Z-Anatomy sie hindurch- oder
@@ -1173,3 +1175,141 @@ karte_ansatz = "Die weitläufigen Muskelfasern des Musculus temporalis bündeln 
 karte_innervation = "Die Innervation des Musculus temporalis erfolgt durch die Nervi temporales profundi, welche aus dem Nervus mandibularis (V3) hervorgehen."
 karte_funktion = "Der Musculus temporalis ist zusammen mit dem Musculus masseter und dem Musculus pterygoideus medialis für das Schließen des Kiefers verantwortlich (Adduktion). … Der Musculus temporalis ist dabei einzeln betrachtet der stärkste Schließmuskel des Kiefers."
 knochen = ["os-temporale-r", "os-frontale", "os-parietale-r", "os-zygomaticum-r", "os-sphenoidale", "mandibula"]
+
+# --- Außerhalb des Skripts, Texte in Abschnitt 3c der Zusammenfassung ---
+# Eigene Region statt „tiefe Schicht“: „Heute“ bildet daraus Kapitel, die des Skripts sollen bleiben, wie sie sind.
+# Kurze Nackenmuskeln und tiefe Rückenmuskeln
+
+[[muskel]]
+id = "rectus-capitis-posterior-major-r"
+latein = "M. rectus capitis posterior major"
+deutsch = "größerer hinterer gerader Kopfmuskel"
+region = "Hals"
+zusatz = "M. rectus capitis posterior major"
+zanatomy = ["Rectus posterior major capitis muscle.r"]
+knochen = ["vertebra-c2", "os-occipitale"]
+
+[[muskel]]
+id = "rectus-capitis-posterior-minor-r"
+latein = "M. rectus capitis posterior minor"
+deutsch = "kleinerer hinterer gerader Kopfmuskel"
+region = "Hals"
+zusatz = "M. rectus capitis posterior minor"
+zanatomy = ["Rectus posterior minor capitis muscle.r"]
+knochen = ["vertebra-c1", "os-occipitale"]
+
+[[muskel]]
+id = "obliquus-capitis-superior-r"
+latein = "M. obliquus capitis superior"
+deutsch = "oberer schräger Kopfmuskel"
+region = "Hals"
+zusatz = "M. obliquus capitis superior"
+zanatomy = ["Obliquus superior capitis muscle.r"]
+knochen = ["vertebra-c1", "os-occipitale"]
+
+[[muskel]]
+id = "obliquus-capitis-inferior-r"
+latein = "M. obliquus capitis inferior"
+deutsch = "unterer schräger Kopfmuskel"
+region = "Hals"
+zusatz = "M. obliquus capitis inferior"
+zanatomy = ["Obliquus inferior capitis muscle.r"]
+knochen = ["vertebra-c2", "vertebra-c1"]
+
+[[muskel]]
+id = "rectus-capitis-anterior-r"
+latein = "M. rectus capitis anterior"
+deutsch = "vorderer gerader Kopfmuskel"
+region = "Hals"
+zusatz = "M. rectus capitis anterior"
+zanatomy = ["Rectus anterior capitis muscle.r"]
+knochen = ["vertebra-c1", "os-occipitale"]
+
+[[muskel]]
+id = "rectus-capitis-lateralis-r"
+latein = "M. rectus capitis lateralis"
+deutsch = "seitlicher gerader Kopfmuskel"
+region = "Hals"
+zusatz = "M. rectus capitis lateralis"
+zanatomy = ["Rectus lateralis capitis muscle.r"]
+knochen = ["vertebra-c1", "os-occipitale"]
+
+[[muskel]]
+id = "semispinalis-thoracis-r"
+latein = "M. semispinalis thoracis"
+deutsch = "Halbdornmuskel der Brust"
+region = "Rückenmuskeln (weitere)"
+zusatz = "M. semispinalis thoracis"
+zanatomy = ["Semispinalis thoracis muscle.r"]
+knochen = ["vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3", "vertebra-th4", "vertebra-th7", "vertebra-th8", "vertebra-th9", "vertebra-th10", "vertebra-th11", "vertebra-th12"]
+
+[[muskel]]
+id = "semispinalis-cervicis-r"
+latein = "M. semispinalis cervicis"
+deutsch = "Halbdornmuskel des Halses"
+region = "Rückenmuskeln (weitere)"
+zusatz = "M. semispinalis cervicis"
+zanatomy = ["Semispinalis colli muscle.r"]
+knochen = ["vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-th2", "vertebra-th3", "vertebra-th4", "vertebra-th5", "vertebra-th6", "vertebra-th7"]
+
+[[muskel]]
+id = "spinalis-capitis-r"
+latein = "M. spinalis capitis"
+region = "Rückenmuskeln (weitere)"
+zusatz = "M. spinalis capitis"
+zanatomy = ["Spinalis capitis muscle.r"]
+knochen = ["os-occipitale", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2"]
+
+[[muskel]]
+id = "rotatores-r"
+latein = "Mm. rotatores"
+deutsch = "Drehmuskeln"
+region = "Rückenmuskeln (weitere)"
+zusatz = "Mm. rotatores"
+zanatomy = ["Rotatores.r"]
+
+[[muskel]]
+id = "interspinales-r"
+latein = "Mm. interspinales"
+deutsch = "Zwischendornfortsatzmuskeln"
+region = "Rückenmuskeln (weitere)"
+zusatz = "Mm. interspinales"
+zanatomy = ["Interspinales colli muscles.r", "Interspinales thoracis muscles.r", "Interspinales lumborum muscles.r"]
+knochen = ["vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5", "os-sacrum"]
+
+[[muskel]]
+id = "intertransversarii-r"
+latein = "Mm. intertransversarii"
+deutsch = "Zwischenquerfortsatzmuskeln"
+region = "Rückenmuskeln (weitere)"
+zusatz = "Mm. intertransversarii"
+zanatomy = ["Dorsal parts of lateral intertransversarii lumborum muscles.r", "Ventral parts of lateral intertransversarii lumborum muscles.r"]
+knochen = ["vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+hinweis = "Das Modell zeigt nur die Mm. intertransversarii laterales lumborum."
+
+[[muskel]]
+id = "levatores-costarum-r"
+latein = "Mm. levatores costarum"
+deutsch = "Rippenhebemuskeln"
+region = "Rückenmuskeln (weitere)"
+zusatz = "Mm. levatores costarum"
+zanatomy = ["Levatores breves costarum.r", "Levatores longi costarum.r"]
+knochen = ["vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3", "vertebra-th4", "vertebra-th5", "vertebra-th6", "vertebra-th7", "vertebra-th8", "vertebra-th9", "vertebra-th10", "vertebra-th11", "costa-1-r", "costa-2-r", "costa-3-r", "costa-4-r", "costa-5-r", "costa-6-r", "costa-7-r", "costa-8-r", "costa-9-r", "costa-10-r", "costa-11-r", "costa-12-r"]
+
+[[muskel]]
+id = "serratus-posterior-superior-r"
+latein = "M. serratus posterior superior"
+deutsch = "hinterer oberer Sägemuskel"
+region = "Rückenmuskeln (weitere)"
+zusatz = "M. serratus posterior superior"
+zanatomy = ["Serratus posterior superior muscle.r"]
+knochen = ["vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "costa-2-r", "costa-3-r", "costa-4-r", "costa-5-r"]
+
+[[muskel]]
+id = "serratus-posterior-inferior-r"
+latein = "M. serratus posterior inferior"
+deutsch = "hinterer unterer Sägemuskel"
+region = "Rückenmuskeln (weitere)"
+zusatz = "M. serratus posterior inferior"
+zanatomy = ["Serratus posterior inferior muscle.r"]
+knochen = ["vertebra-th11", "vertebra-th12", "vertebra-l1", "vertebra-l2", "costa-9-r", "costa-10-r", "costa-11-r", "costa-12-r"]

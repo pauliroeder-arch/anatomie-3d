@@ -121,7 +121,7 @@ def test_sehnen_im_modell(teile):
     assert anteil["tendo-calcaneus-r"] == anteil["tractus-iliotibialis-r"] == 1
     assert 0.2 < anteil["rectus-femoris-r"] < 0.6 and 0.2 < anteil["semitendinosus-r"] < 0.8
     assert anteil["gluteus-maximus-r"] == 0
-    assert sum(0 < a < 1 for a in anteil.values()) == 181  # Bein 37 je Seite, dazu Arm und Rumpf (Stufe 6b); P5: Hals- und Kaumuskeln mit Sehnenanteil
+    assert sum(0 < a < 1 for a in anteil.values()) == 187  # Bein 37 je Seite, dazu Arm und Rumpf (Stufe 6b); P5: Hals- und Kaumuskeln mit Sehnenanteil; Abschnitt 3c: Mm. serrati posteriores, M. spinalis capitis
 
 
 def test_jeder_linke_muskel_ist_das_spiegelbild_des_rechten(gebaut, muskeln):
@@ -191,7 +191,7 @@ def test_app_modell_bleibt_im_budget():
     assert MODELL.stat().st_size <= 3_000_000
     gltf = _gltf_json(MODELL)
     dreiecke = sum(gltf["accessors"][p["indices"]]["count"] // 3 for m in gltf["meshes"] for p in m["primitives"])
-    assert dreiecke <= 400_000  # Stufe 6b: mit Arm und Rumpf, stärker vereinfacht (-si 0.25)
+    assert dreiecke <= 475_000  # Stufe 6b: mit Arm und Rumpf, stärker vereinfacht (-si 0.25); Abschnitt 3c: höchstens ein Viertel mehr (vorher 379 760)
 
 
 def test_trapezius_teile_liegen_an_ihrem_ursprung(gebaut):

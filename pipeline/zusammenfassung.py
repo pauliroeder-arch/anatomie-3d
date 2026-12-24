@@ -84,6 +84,25 @@ class Zusammenfassung:
                 block = []
         return tabellen
 
+    def tabellen_je_ueberschrift(self, ueberschrift: str) -> list[tuple[str, Tabelle]]:
+        """Tabellen unter der Überschrift, jede mit der Überschrift direkt über ihr; leer, wenn es sie nicht gibt."""
+        try:
+            abschnitt = self._abschnitt(ueberschrift)
+        except KeyError:
+            return []
+        tabellen: list[tuple[str, Tabelle]] = []
+        aktuell, block = normal(ueberschrift), []
+        for zeile in [*abschnitt, ""]:
+            if zeile.lstrip().startswith("|"):
+                block.append(zeile)
+                continue
+            if block:
+                tabellen.append((aktuell, _tabelle(block)))
+                block = []
+            if treffer := _UEBERSCHRIFT.match(zeile):
+                aktuell = normal(treffer.group(2))
+        return tabellen
+
     def _abschnitt(self, ueberschrift: str) -> list[str]:
         ziel = normal(ueberschrift)
         ebene: int | None = None
