@@ -22,7 +22,7 @@ if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket lieg
     sys.path.insert(0, str(WURZEL))
 
 from pipeline.abfrage import punkt_abfrage  # noqa: E402
-from pipeline.baender import Band, band_strukturen, lade_baender, pruefe_baender  # noqa: E402
+from pipeline.baender import Band, band_strukturen, lade_baender, pruefe_baender, pruefe_kapseln  # noqa: E402
 from pipeline.inhalte import (  # noqa: E402
     Inhalte,
     baue_strukturen,
@@ -163,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     (bericht / "bezuege.txt").write_text(bezuege_bericht(inhalte, zf), encoding="utf-8")
     (bericht / "namen.txt").write_text(namen_bericht(inhalte, zf, baender, knorpel), encoding="utf-8")
 
-    fehler = pruefe(inhalte, zf) + pruefe_muskeln(muskeln, zf, inhalte.quellen) + pruefe_baender(baender, zf) + pruefe_nerven(nerven, zf) + pruefe_organe(organe, zf, organ_quellen)
+    fehler = pruefe(inhalte, zf) + pruefe_muskeln(muskeln, zf, inhalte.quellen) + pruefe_baender(baender, zf) + pruefe_kapseln(baender) + pruefe_nerven(nerven, zf) + pruefe_organe(organe, zf, organ_quellen)
     fehler += pruefe_knorpel(knorpel, zf, {k.id for k in inhalte.knochen}, {p.id for p in inhalte.punkte},
                              {b.id for b in baender})
     fehler += [f"{p.id}: unbekannte Quelle „{p.quelle}“" for p in knorpel[:1] if p.quelle not in inhalte.quellen]
