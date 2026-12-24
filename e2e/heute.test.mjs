@@ -534,14 +534,20 @@ test("Handy hoch und quer: Hauptknopf und alle vier Kacheln ohne Rollen; nichts 
   }
 });
 
-test("Kleinstes Handy mit erreichtem Tagesziel und „Weiter“-Zeile: alle vier Kacheln bleiben ohne Rollen da", { timeout: 120_000 }, async (t) => {
-  const g = await oeffne(t, { breite: 320, hoehe: 568, dokument: { version: 1, geschafft: [], karten: {}, heute: { ...ZIEL_ERREICHT, zuletzt: { art: "quiz", id: "alle", z: 1 } } } });
-  await g.seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.faelle?.liste().length && window.__atlas.bewegung?.liste().length);
-  await oeffneBlatt(g.seite);
-  const fehlt = await g.seite.evaluate(() => {
-    const rand = document.getElementById("heute-inhalt").getBoundingClientRect();
-    return [...document.querySelectorAll("#heute-inhalt .heute-art")].filter((k) => k.getBoundingClientRect().bottom > rand.bottom + 1 || k.getBoundingClientRect().height < 43.5).map((k) => k.dataset.fokus);
-  });
-  assert.deepEqual(fehlt, []);
-  sauber(g);
+test("Kleine Handys mit erreichtem Tagesziel und „Weiter“-Zeile: alle vier Kacheln bleiben ohne Rollen da", { timeout: 200_000 }, async (t) => {
+  for (const [breite, hoehe] of [[320, 568], [375, 667], [844, 390], [667, 375]]) {
+    const g = await oeffne(t, { breite, hoehe, dokument: { version: 1, geschafft: [], karten: {}, heute: { ...ZIEL_ERREICHT, zuletzt: { art: "quiz", id: "alle", z: 1 } } } });
+    await g.seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.faelle?.liste().length && window.__atlas.bewegung?.liste().length);
+    await oeffneBlatt(g.seite);
+    const mass = await g.seite.evaluate(() => {
+      const rand = document.getElementById("heute-inhalt").getBoundingClientRect();
+      const knoepfe = [...document.querySelectorAll("#heute-inhalt :is(.heute-faellig button, .heute-art)")];
+      return {
+        fehlt: knoepfe.filter((k) => k.getBoundingClientRect().bottom > rand.bottom + 1).map((k) => k.dataset.fokus),
+        klein: knoepfe.filter((k) => k.getBoundingClientRect().height < 43.5 || k.getBoundingClientRect().width < 43.5 || k.scrollWidth > k.clientWidth + 1).map((k) => k.dataset.fokus),
+      };
+    });
+    assert.deepEqual(mass, { fehlt: [], klein: [] }, `${breite}×${hoehe}`);
+    sauber(g);
+  }
 });

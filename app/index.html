@@ -1135,8 +1135,8 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 @media (orientation: portrait) and (max-width: 699.98px) {
   .heute { max-height: min(calc(100svh - var(--sicher-unten) - var(--dock-h) - 8px - var(--sicher-oben) - 56px), max(60svh, 29rem)); }
 }
-/* Sehr kleines Handy hoch (320×568) und Handy quer: enger, sonst lägen die Kacheln unter dem Rand */
-@media (orientation: portrait) and (max-height: 600px), (orientation: landscape) and (max-height: 500px) {
+/* Kleine Handys hoch (320×568, 375×667) und Handy quer: enger, sonst lägen die Kacheln unter dem Rand */
+@media (orientation: portrait) and (max-width: 699.98px) and (max-height: 700px), (orientation: landscape) and (max-height: 500px) {
   .heute { padding: 0 12px 8px; }
   .heute-oben { gap: 10px; }
   .heute-oben .ring { --ring: 40px; --ring-schrift: 14px; }
@@ -1185,7 +1185,9 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 /* Handy quer: das Blatt füllt den freien Kasten zwischen Dock und Kartenspalte */
 @media (orientation: landscape) and (max-height: 500px) {
   .heute { top: var(--sicher-oben); bottom: var(--sq-rand); max-height: none; width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
-  .heute-faellig p { display: none; } /* flach: die Kacheln sollen ohne Rollen da sein */
+  .heute-faellig { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } /* flach: „Fertig“ und „Noch n Fragen“ nebeneinander */
+  .heute-faellig button { padding-inline: 8px; white-space: normal; line-height: 1.2; }
+  .heute-faellig p { display: none; } /* die Kacheln sollen ohne Rollen da sein */
 }
 /* ===== Ende P2 Heute ===== */
 /* Quiz „Tippe auf …“: Knöpfe zum Heranfahren am rechten Rand des freien Teils (app/js/ueberblick.js setzt die Höhe) */
