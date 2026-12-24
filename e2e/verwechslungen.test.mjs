@@ -84,6 +84,20 @@ test("„Beide abfragen“ startet eine Runde mit genau diesen zwei; beide auf A
   assert.equal(await seite.evaluate(() => window.__atlas.verwechslungen.liste().length), 0);
 });
 
+test("Zwei Knochenpunkte: der Name zeigt den Punkt am Modell und ist als gewählt markiert", { timeout: 60_000 }, async (t) => {
+  const seite = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.vergleich.oeffne(["punkt:Tuberculum majus", "punkt:Tuberculum minus"]));
+  const namen = seite.locator("#vergleich button.vergleich-name");
+  await seite.waitForFunction(() => window.__atlas.auswahl()?.startsWith("tuberculum-majus"));
+  assert.deepEqual(await namen.evaluateAll((k) => k.map((x) => x.getAttribute("aria-pressed"))), ["true", "false"]);
+  await namen.nth(1).click();
+  assert.match(await seite.evaluate(() => window.__atlas.auswahl()), /^tuberculum-minus/);
+  assert.deepEqual(await namen.evaluateAll((k) => k.map((x) => x.getAttribute("aria-pressed"))), ["false", "true"]);
+  assert.match(await seite.locator("#vergleich").innerText(), /Ansatz von/i);
+  await seite.locator("#vergleich-zu").click();
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null);
+});
+
 test("Suche während des Vergleichs: das Blatt weicht der Karte", { timeout: 60_000 }, async (t) => {
   const seite = await oeffne(t, { paare: { [PAAR]: { n: 1, w: 2, z: 1, g: [] } } });
   await seite.evaluate((p) => window.__atlas.vergleich.oeffne(p.split("|")), PAAR);

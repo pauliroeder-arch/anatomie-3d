@@ -65,6 +65,7 @@ export function erstelleVerwechslungen({ speicher, jetzt = Date.now } = {}) {
 }
 
 const TITEL = { U: "Ursprung", A: "Ansatz", I: "Innervation" };
+const TITEL_PUNKT = { U: "Ursprung von", A: "Ansatz von" };
 const REIHE = ["U", "A", "I", "Funktion"];
 
 /** Kartenzeilen zweier Strukturen nebeneinander: `[{ titel, a, b, gleich }]`, Unterschiede zuerst. Nur Zeilen mit
@@ -84,7 +85,7 @@ export function vergleiche(a, b) {
   const titel = [...new Set([...REIHE.filter((t) => x.has(t) || y.has(t)), ...x.keys(), ...y.keys()])];
   const zeilen = titel.map((t) => {
     const p = x.get(t) ?? null, q = y.get(t) ?? null;
-    return { titel: TITEL[t] ?? t, a: p, b: q, gleich: p !== null && q !== null && normalisiere(p) === normalisiere(q) };
+    return { titel: (a.typ === "punkt" ? TITEL_PUNKT[t] : null) ?? TITEL[t] ?? t, a: p, b: q, gleich: p !== null && q !== null && normalisiere(p) === normalisiere(q) };
   });
   return [...zeilen.filter((z) => !z.gleich), ...zeilen.filter((z) => z.gleich)];
 }

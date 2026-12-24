@@ -40,7 +40,10 @@ export function erstelleVergleich({ atlas, strukturen, dokument = document, fens
     const rahmen = atlas.viewer.rahmenVonObjekten(paar.map((s) => s.id));
     if (rahmen) atlas.viewer.fliegeZu(rahmen);
   }
-  const waehle = (s) => atlas.waehle(s.id, { karte: false, schild: true });
+  function waehle(s) {
+    atlas.waehle(s.id, { karte: false, schild: true });
+    for (const k of blatt.querySelectorAll("button.vergleich-name")) k.setAttribute("aria-pressed", String(k.dataset.id === s.id));
+  }
 
   function zeichne(paar, beiAbfragen) {
     const punkte = !paar.every((s) => EIGENES_NETZ.has(s.typ));
@@ -49,6 +52,7 @@ export function erstelleVergleich({ atlas, strukturen, dokument = document, fens
       const kopf = bau(punkte ? "button" : "div", `vergleich-name ${punkte ? "" : i ? "zwei" : "eins"}`.trim());
       if (punkte) {
         kopf.type = "button";
+        kopf.dataset.id = s.id;
         kopf.addEventListener("click", () => waehle(s));
       }
       kopf.append(bau("em", "", s.latein));
