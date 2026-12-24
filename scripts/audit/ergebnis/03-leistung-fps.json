@@ -1,0 +1,37 @@
+{
+ "laden": {},
+ "bild": {},
+ "tippen": {},
+ "fps": {
+  "Karte öffnen/schließen CPU×1": {
+   "bilder": 2,
+   "fps_schlechtestes_300ms": 1,
+   "laengstes_ms": 983
+  },
+  "Ebenen-Blatt öffnen/schließen CPU×1": {
+   "bilder": 58,
+   "fps_schlechtestes_300ms": 1.8,
+   "laengstes_ms": 550
+  },
+  "Heute-Blatt CPU×1": {
+   "bilder": 222,
+   "fps_schlechtestes_300ms": 60,
+   "laengstes_ms": 17
+  },
+  "Karte öffnen/schließen CPU×4": {
+   "bilder": 14,
+   "fps_schlechtestes_300ms": 1.4,
+   "laengstes_ms": 717
+  },
+  "Ebenen-Blatt öffnen/schließen CPU×4": {
+   "bilder": 236,
+   "fps_schlechtestes_300ms": 1.4,
+   "laengstes_ms": 733
+  },
+  "Heute-Blatt CPU×4": {
+   "bilder": 328,
+   "fps_schlechtestes_300ms": 20,
+   "laengstes_ms": 83
+  }
+ }
+}

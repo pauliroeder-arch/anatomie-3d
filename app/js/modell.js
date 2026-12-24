@@ -1,3 +1,15 @@
-// Die Modelle der Entwicklungsfassung (app/ mit mehreren Dateien), je Ebene eins. Die veröffentlichte
-// Einzeldatei (npm run einzeldatei) bettet genau diese Dateien gepackt ein, siehe app/js/eingebettet.js.
-export const MODELLE = { knochen: "models/knochen.glb", muskeln: "models/muskeln.glb" };
+// Die Modelle der Entwicklungsfassung (app/ mit mehreren Dateien). Die veröffentlichte Einzeldatei lädt sie als
+// Artifact-Assets, deren Adressen scripts/modell-assets.json nennt (siehe app/js/eingebettet.js).
+export const MODELLE = {
+  knochen: "models/knochen.glb",
+  baender: "models/baender.glb",
+  knorpel: "models/knorpel.glb",
+  muskeln: "models/muskeln.glb",
+  nerven: "models/nerven.glb",
+  organe: "models/organe.glb",
+  haut: "models/haut.glb", // Körperoberfläche (P11), keine Ebene im Dock: Schalter im Ebenen-Blatt
+  gefaesse: "models/gefaesse.glb", // Arterien und Venen, ebenso (app/js/gefaesse.js)
+};
+// Dateien einer Ebene; ohne Eintrag die Datei mit dem Namen der Ebene. Der Gelenkknorpel liegt in eigener Datei
+// (ungleich vereinfacht, siehe package.json), gehört aber zur Ebene Bänder.
+export const DATEIEN_DER_EBENE = { baender: ["baender", "knorpel"] };

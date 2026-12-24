@@ -1,16 +1,16 @@
-# Stufe 5a: Bandebene (Bänder, Menisken, Schleimbeutel) Implementation Plan
+# Stufe 5a: Bandebene (Bänder, Menisken, Schleimbeutel, Gelenkknorpel) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Die Bandebene beider Beine: die Bänder, Menisken, Membranen und Schleimbeutel aus Ebene 2 der Zusammenfassung, einschaltbar, antippbar, mit Karte aus der Zusammenfassung und in der Suche, als Einzeldatei.
+**Goal:** Die Bandebene beider Beine: die Bänder, Menisken, Membranen und Schleimbeutel aus Ebene 2 der Zusammenfassung und erzeugter hyaliner Gelenkknorpel, einschaltbar, antippbar, mit Karte aus der Zusammenfassung und in der Suche, als Einzeldatei.
 
 **Architecture:** Wie die Muskeln: Inhalte von Hand in `content/baender.toml`, Formen aus Z-Anatomy (`… .r` und `… .l`), Einträge in `strukturen.json` und ein eigenes `baender.glb`, gzip-eingebettet und erst beim Einschalten entpackt. Neu: Die Bänder stehen in Startup.blend als grobe Grundformen (oft 4 bis 40 Punkte); sichtbar werden sie in Blender erst durch ihre Modifier (Skin, Subdivision Surface, Solidify). Die Pipeline liest diese Modifier und baut sie nach, statt eigene Werte zu erfinden.
 
 **Tech Stack:** Python (numpy, pytest), gltfpack, Node (node:test, esbuild), three.js 0.187.0, Playwright.
 
-**Nicht in 5a (folgt in 5b):** Verlauf und Funktion der übrigen Bänder mit Quelle (zuerst ins Dokument), Gelenkkapseln, erzeugter Gelenkknorpel, Bandscheiben, Bänder und Schleimbeutel außerhalb der Zusammenfassung (kleine Fußwurzelbänder, Lig. transversum acetabuli, Discus interpubicus u. a.), Retinacula am Sprunggelenk (3b, Faszien-Schalter). **Fehlen in Z-Anatomy:** Lig. meniscofemorale posterius und der vordere tibiotalare Anteil des Lig. deltoideum; die Karten sagen es.
+**Nicht in 5a (folgt in 5b):** Verlauf und Funktion der übrigen Bänder mit Quelle (zuerst ins Dokument), Gelenkkapseln (vom Nutzer abgewählt), Bandscheiben, Bänder und Schleimbeutel außerhalb der Zusammenfassung (kleine Fußwurzelbänder, Lig. transversum acetabuli, Discus interpubicus u. a.), Retinacula am Sprunggelenk (3b, Faszien-Schalter). **Fehlen in Z-Anatomy:** Lig. meniscofemorale posterius und der vordere tibiotalare Anteil des Lig. deltoideum; die Karten sagen es.
 
-**Spec:** `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md` (Bauplan; Abschnitte 8 Ebene 2, 9 Infokarten, 15 Oberfläche, 18 Stufe 5) und Bauplan-Doc rev 17 (Schwerpunkt Latein).
+**Spec:** `docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md` (Bauplan; Abschnitte 8 Ebene 2, 9 Infokarten, 15 Oberfläche, 18 Stufe 5) und Bauplan-Doc rev 17 (Schwerpunkt Latein); für den Knorpel (Tasks 4b–4d) `docs/superpowers/specs/2026-12-11-gelenkknorpel-design.md`.
 
 ## Global Constraints
 
@@ -21,6 +21,7 @@
 - Ebenen außer Knochen sind beim Start aus und werden erst beim Einschalten entpackt. Reihenfolge von innen nach außen: Knochen, Bänder, Muskeln.
 - Jede Ebene auf beide Beine: linke Zwillinge aus den Z-Anatomy-Objekten `.l`.
 - Startup.blend nur als Daten lesen, Skripte mit `python -I`; nichts aus der Datei ausführen.
+- Gelenkknorpel: Dicke höchstens 45 % des örtlichen Spalts, Obergrenze 2 mm (Patella 3 mm), Rand läuft über 2 mm aus, Innenfläche 0,2 mm im Knochen; Fovea capitis frei; Karte „vereinfacht dargestellt“; Farbe Startwert `0xc9dcef`, Rauheit 0,25, deutlich anders als faserknorpel `0xd2e0ea`. Keine Gelenkkapseln.
 
 ## Review Focus
 
@@ -29,6 +30,10 @@
 3. Durchscheinende Schleimbeutel: Erwartet: Knochenpunkte dahinter bleiben sicht- und antippbar, ein Tipp auf den Schleimbeutel selbst wählt ihn.
 4. Suche mit „Lig.“, „Ligg.“, „Ligamentum“: Erwartet: der Vorsatz stört nicht, „talofibulare anterius“ findet das Band zuerst; Suchen nach Muskeln mit „M.“ bleiben gleich.
 5. Band aus der Suche, solange die Ebene aus ist: Erwartet: Die Ebene geht an, der Schalter steht an, die Kamera fliegt hin (wie bei Muskeln).
+6. Dünner Knorpelbelag am Fuß, Kamera weit weg: Erwartet: kein Flackern mit dem Knochen, der Knorpel zeichnet vor ihm (Tiefenversatz). Test in Task 5.
+7. Regler „Durchsichtigkeit: Bänder“: Erwartet: wirkt auch auf den Knorpel. Test in Task 5.
+8. Suche „Knorpel“, „Gelenkknorpel“, „Femur“: Erwartet: Knorpel werden gefunden; bei „Femur“ bleibt der Knochen der erste Treffer. Test in Task 5.
+9. Linkes Bein: Erwartet: der Knorpel sitzt auf dem eigenen linken Knochen (Innenfläche im Knochen, Außenfläche in keinem Nachbarn). Test in Task 4d.
 
 ---
 
@@ -178,12 +183,149 @@ Prüfung: ID `…-r`, Pflichtfelder `latein`, `gruppe`, `zanatomy`; Namen enden 
 - [ ] Run → FAIL; umsetzen; `.venv/bin/python -I pipeline/build_baender.py` und `npm run modell-baender`; Tests grün.
 - [ ] Commit `feat: Bandmodell aus Z-Anatomy, Modifier nachgebaut`.
 
-### Task 5: Bandebene in Ansicht, Oberfläche, Suche und Karte
+### Task 4b: Knorpel-Inhalte
 
-**Files:** Modify `app/js/modell.js`, `app/js/main.js`, `app/js/oberflaeche.js`, `app/js/viewer.js`, `app/js/suche.js`, `app/js/isolieren.js`, `app/index.html`, `pipeline/muskeln.py`; Tests `test-js/suche.test.mjs`, `test-js/oberflaeche.test.mjs`, `test-js/isolieren.test.mjs`, `tests/test_muskeln.py`, `e2e/app.test.mjs`
+**Files:** Create `content/knorpel.toml`, `pipeline/knorpel.py`, `tests/test_knorpel.py`; Modify `pipeline/build_inhalte.py`; Claude-Doc Tab 1 (Namenstabelle) und danach Export nach `content/zusammenfassung.md`
 
 **Interfaces:**
-- Consumes: Task 3 (`typ "band"`, `ebene "baender"`, `aussehen`), Task 4 (`app/models/baender.glb`).
+- Consumes: `inhalte.lade_inhalte` (`Gelenk`, `Knochen`, `Punkt`), `zwillinge.links_id`, `Zusammenfassung.enthaelt`, Task 3 (`lade_baender`: IDs für `nachbarn`).
+- Produces: `Knorpelpaar(id, knochen: tuple[str, str], gelenke: list[str], fangweite_mm: float, obergrenze_mm: float, bewegung: dict = {}, frei: list[str] = [], nahe: str = "", nachbarn: list[str] = [], karte: list[dict[str, str]] = [], seite="", zwilling_von="")`; `lade_knorpel(pfad, gelenke: list[Gelenk]) -> list[Knorpelpaar]` (rechts, dahinter der linke Zwilling); `pruefe_knorpel(paare, zf, knochen_ids, punkt_ids, band_ids) -> list[str]`; `knorpel_strukturen(paare, inhalte, zf) -> list[dict]`.
+- Eintrag in `strukturen.json`: `{id, typ: "knorpel", ebene: "baender", latein, deutsch: "Gelenkknorpel", region: <deutsch des ersten Gelenks>, seite, gelenke: [Gelenk-IDs], kern, mehr, listen: [{titel: "Knochen", ids: [A, B]}], hinweis, quellen, suchbegriffe: ["Knorpel", "Gelenkknorpel", "Cartilago articularis"], im_skript: true, aussehen: "knorpel"}`.
+
+**Entscheidung (Abweichung von der Spec „eine Struktur je Gelenk“):** eine Struktur **je Gelenkflächenpaar**. Grund: Talus–Calcaneus gehört zu USG hinten und vorne, Talus–Os naviculare zu USG vorne und zur Chopart-Linie; ein Netz kann nur eine ID haben. Die Karte nennt dafür alle Gelenke des Paars, und `gelenke` trägt die IDs für die spätere Gelenkansicht.
+
+Paare: aus jedem Gelenk außer `ohne` das Kreuzprodukt `seiten[0] × seiten[1]` in der Reihenfolge der Gelenke; ein Paar aus mehreren Gelenken entsteht einmal und nennt alle. Ergebnis **29 Paare je Seite**. ID `knorpel-<A ohne „-r“>-<B ohne „-r“>-r`, z. B. `knorpel-os-coxae-femur-r`; links über `links_id` (Knochen, `nachbarn`), Punkt-IDs in `frei`, `nahe`, `achse` + „-l“.
+
+`content/knorpel.toml` (Werte so übernehmen):
+
+```toml
+latein = "Cartilago articularis"
+ohne = ["syndesmosis-tibiofibularis", "isg", "symphyse", "art-sacrococcygea", "zwischenwirbel-*"]
+hinweis = "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt."
+[vorgabe]
+fangweite_mm = 3.0
+obergrenze_mm = 2.0
+
+[[paar]]
+knochen = ["os-coxae-r", "femur-r"]
+fangweite_mm = 4.5
+bewegung = { art = "kugel" }
+frei = ["fovea-capitis"]
+nachbarn = ["labrum-acetabuli-r"]
+karte = [{ titel = "Gelenkfläche", text = "Caput femoris bis auf Fovea capitis" }, { titel = "Gelenkfläche", text = "Facies lunata (knorpelig)" }]
+
+[[paar]]
+knochen = ["femur-r", "tibia-r"]
+fangweite_mm = 6.0
+bewegung = { art = "beugen", achse = ["epicondylus-medialis", "epicondylus-lateralis"], winkel = [0, 120, 10] }
+nachbarn = ["meniscus-medialis-r", "meniscus-lateralis-r"]
+
+[[paar]]
+knochen = ["femur-r", "patella-r"]
+fangweite_mm = 6.0
+obergrenze_mm = 3.0
+bewegung = { art = "gleiten", weg_mm = 60, schritt_mm = 5, nach = [0.0, 0.0, -1.0] }
+karte = [{ titel = "Gelenkfläche", text = "Facies articularis patellae" }]
+
+[[paar]]
+knochen = ["tibia-r", "fibula-r"]
+nahe = "caput-fibulae"
+
+[[paar]]
+knochen = ["tibia-r", "talus-r"]
+fangweite_mm = 4.0
+bewegung = { art = "beugen", achse = ["malleolus-medialis", "malleolus-lateralis"], winkel = [-25, 25, 5] }
+karte = [{ titel = "Gelenkfläche", text = "Trochlea tali" }]
+
+[[paar]]
+knochen = ["fibula-r", "talus-r"]
+fangweite_mm = 4.0
+bewegung = { art = "beugen", achse = ["malleolus-medialis", "malleolus-lateralis"], winkel = [-25, 25, 5] }
+```
+
+Karte: `latein` = `Cartilago articularis (<Latein A> – <Latein B>)`. Zeilen in dieser Reihenfolge, die ersten 3 sind Kern, der Rest `mehr`: `**Gewebe:** hyaliner Gelenkknorpel`; `**Gelenk:** <Latein> (<Deutsch>)` je Gelenk, mit „; “ verbunden (ohne Latein nur Deutsch); dann die `karte`-Zeilen `**<titel>:** <text>`. Quellen: die der Gelenke und die des lateinischen Namens.
+
+Prüfung: `latein` steht in der Namenstabelle; jeder `karte`-Text `zf.enthaelt`; „hyaliner Gelenkknorpel“ `zf.enthaelt`; jedes `[[paar]]` trifft ein erzeugtes Paar; Knochen, Punkt-IDs (`frei`, `nahe`, `achse`) und `nachbarn` (Band-IDs) existieren; `bewegung.art` ∈ `kugel`, `beugen`, `gleiten`.
+
+- [ ] **Latein zuerst ins Dokument:** DocCheck „Gelenkknorpel“ lesen (sonst de.wikipedia „Gelenkknorpel“); nennt die Seite „Cartilago articularis“, in Tab 1 eine Zeile der Namenstabelle `| Cartilago articularis | Gelenkknorpel | [DocCheck: Gelenkknorpel](…) |` und die Quelle `doccheck-gelenkknorpel`; exportieren, Kopfzeile wie bisher. Nennt keine Quelle den Namen: anhalten und den Nutzer fragen.
+- [ ] **Tests zuerst** (`tests/test_knorpel.py`):
+  - `test_paare_aus_den_gelenken`: 29 rechte Paare; das erste `knorpel-os-coxae-femur-r`; Talus–Calcaneus `gelenke == ["usg-hinten", "usg-vorne"]`; Talus–Os naviculare `["usg-vorne", "chopart-talonavicularis"]`; Tibia–Fibula nur `["art-tibiofibularis"]`; kein Paar mit Os sacrum oder Wirbel.
+  - `test_linke_zwillinge`: 58 Paare; `knorpel-femur-tibia-l` hat Knochen `("femur-l", "tibia-l")`, `nachbarn` mit „-l“, `bewegung.achse == ["epicondylus-medialis-l", "epicondylus-lateralis-l"]`, `zwilling_von == "knorpel-femur-tibia-r"`.
+  - `test_vorgaben`: `knorpel-calcaneus-os-cuboideum-r` → fangweite 3,0, obergrenze 2,0, keine Bewegung; Patella-Paar obergrenze 3,0.
+  - `test_pruefung`: echte Datei → `[]`; erfundener Kartentext, unbekannter Knochen, unbekannte Punkt-ID, unbekannte Band-ID, `art = "drehen"` → je eine Meldung mit der Paar-ID.
+  - `test_karte_hueftknorpel`: `latein == "Cartilago articularis (Os coxae – Femur)"`, `kern == ["**Gewebe:** hyaliner Gelenkknorpel", "**Gelenk:** Art. coxae (Hüftgelenk)", "**Gelenkfläche:** Caput femoris bis auf Fovea capitis"]`, `mehr == ["**Gelenkfläche:** Facies lunata (knorpelig)"]`, Liste Knochen `["os-coxae-r", "femur-r"]`, `hinweis` beginnt mit „Vereinfacht dargestellt“, `aussehen == "knorpel"`.
+  - `test_karte_mehrere_gelenke`: Talus–Os naviculare → Gelenkzeile nennt „Art. talocalcaneonavicularis (Unteres Sprunggelenk, vorderer Teil); Art. talonavicularis (Chopart-Gelenklinie)“.
+  - `test_karte_ohne_latein`: Os metatarsi I – Phalanx proximalis I → `**Gelenk:** Großzehengrundgelenk`.
+- [ ] Run `.venv/bin/pytest -o addopts="" -q tests/test_knorpel.py` → FAIL; umsetzen.
+- [ ] `build_inhalte.py --knorpel content/knorpel.toml` (Vorgabe dieser Pfad): prüft, hängt die 58 Einträge an, zählt sie; `namen.txt` listet „Cartilago articularis ← Namenstabelle“. Lauf schreibt `app/data/strukturen.json`.
+- [ ] Alle Python-Tests grün. Commit `feat: Knorpel-Inhalte je Gelenkflächenpaar`.
+
+### Task 4c: Knorpelform
+
+**Files:** Create `pipeline/knorpelform.py`, `tests/test_knorpelform.py`
+
+**Interfaces:**
+- Consumes: `geometrie.strahltreffer`, `geometrie.punktnormalen`, `geometrie.kanten`, `geometrie.signiertes_volumen`.
+- Produces (alle Längen in Metern; `Netz = tuple[np.ndarray, np.ndarray]` = Punkte n×3, Dreiecke m×3, in `knorpelform.py` definiert):
+  - `spalt(punkte, normalen, nachbarn: list[tuple[np.ndarray, np.ndarray]], weite: float) -> np.ndarray`: je Punkt Abstand entlang der Normalen bis zum ersten Treffer in einem Nachbarnetz; `inf` ohne Treffer bis `weite`. Dreiecke der Nachbarn vorher auf die Box der Punkte + 1 cm beschränken.
+  - `kontaktzone(punkte, normalen, partner, fangweite) -> np.ndarray[bool]` = `spalt(…, [partner], fangweite) <= fangweite`.
+  - `nachruecken(bewegt, fest, richtung, ziel: float) -> np.ndarray` (Verschiebungsvektor): `bewegt` entlang `richtung` so weit, dass der kleinste Punktabstand zu `fest` gleich `ziel` ist (Bisektion auf 0,01 mm, Suche ±3 cm).
+  - `drehung(achse_punkt, achse_richtung, winkel_grad) -> np.ndarray` (4 × 4), `anwenden(matrix, punkte)`.
+  - `kugel_anpassen(punkte) -> tuple[np.ndarray, float]` (kleinste Quadrate).
+  - `durchspielen(a: Netz, b: Netz, bewegungen: list[np.ndarray], fangweite: float, ruhespalt: float, nachruecken_richtung: Callable[[np.ndarray], np.ndarray] | None) -> tuple[np.ndarray, np.ndarray]` (Masken von a und b; die Richtung wird aus den bewegten Punkten von b berechnet): je Bewegung `b` umsetzen, bei gegebener Richtung nachrücken, Kontaktzonen beider Seiten vereinigen (die von `b` in Ruhelage zurückgerechnet).
+  - `zuordnen(zonen: list[tuple[np.ndarray, np.ndarray]]) -> list[np.ndarray]`: je Punkt höchstens eine Zone (`(maske, spalt)`), die mit dem kleinsten Spalt.
+  - `glatte_flaeche(punkte, dreiecke, maske, kante=0.0012, schritte=6) -> tuple[np.ndarray, np.ndarray, np.ndarray]`: Teilnetz aus Maske + 2 Ringen herauslösen; Dreiecke viergeteilt, bis die mittlere Kante ≤ `kante`; Zugehörigkeit 1/0 linear übertragen, `schritte` Jacobi-Schritte geglättet; an der 0,5-Linie geschnitten (Dreiecke mit Punkten beider Seiten werden an den Kanten geteilt). Rückgabe: Punkte, Dreiecke, Randabstand je Punkt (Kantengraph-Abstand zum Schnittrand).
+  - `schale(punkte, dreiecke, dicke: np.ndarray, auslauf=0.002, innen=0.0002) -> tuple[np.ndarray, np.ndarray]`: Dicke × glatter Anstieg `smoothstep(randabstand / auslauf)`; außen `p + n·dicke`, innen `p − n·innen` mit umgekehrtem Umlauf, am Rand mit einem Streifen verbunden; geschlossen, nach außen.
+  - `dicke(spalt, obergrenze) -> np.ndarray` = `min(obergrenze, 0,45 · spalt)` (bei `inf` die Obergrenze).
+
+- [ ] **Tests zuerst** (synthetisch, `trimesh.creation.icosphere`):
+  - `test_spalt_und_kontaktzone`: zwei Kugeln r = 10 mm, 3 mm Abstand auf x: Spalt am nächsten Punkt 3,0 ± 0,1 mm; Zone bei Fangweite 4 mm nur auf der zugewandten Hälfte und nicht leer; abgewandte Seite `inf`.
+  - `test_nachruecken`: Kugel 10 mm entfernt, Ziel 2 mm, Richtung zur anderen → Abstand danach 2,00 ± 0,02 mm.
+  - `test_drehung`: 90° um z durch (1, 0, 0) bildet (2, 0, 0) auf (1, 1, 0) ab.
+  - `test_kugel_anpassen`: Punkte einer Kugel (Mitte (1, 2, 3), r = 0,024) mit Rauschen 0,05 mm → Mitte und Radius auf 0,1 mm.
+  - `test_durchspielen_vergroessert`: Kugel A und kleine Platte B davor, B dreht ±60° um A's Mitte → Zone von A mindestens doppelt so groß wie in Ruhe und enthält die Ruhezone.
+  - `test_zuordnen`: zwei Zonen überlappen → kein Punkt in beiden, Überlapp geht an den kleineren Spalt.
+  - `test_glatte_flaeche`: Kugel-Netz, Maske z > 0,3 r: Rand ist eine geschlossene Schleife, jeder Randpunkt mit |z − 0,3 r| < 0,05 r, keine Kante länger als 1,5 · `kante`.
+  - `test_schale`: Kappe aus `test_glatte_flaeche`, Dicke 1 mm: jede Kante in genau 2 Dreiecken, `signiertes_volumen > 0`, Mitte außen bei r + 1 mm (± 0,05), Rand außen bei r (± 0,05), innen bei r − 0,2 mm.
+  - `test_dicke`: Spalt 1 mm → 0,45 mm; Spalt 10 mm, Obergrenze 2 mm → 2 mm; `inf` → Obergrenze.
+- [ ] Run `.venv/bin/pytest -o addopts="" -q tests/test_knorpelform.py` → FAIL; umsetzen; grün.
+- [ ] Commit `feat: Knorpelform (Kontaktzone, Bewegung, glatter Rand, Schale)`.
+
+### Task 4d: Knorpelmodell
+
+**Files:** Create `pipeline/build_knorpel.py`, `tests/test_knorpelmodell.py`; Modify `package.json` (Skript `modell-knorpel`: `gltfpack -i build/knorpel.glb -o app/models/knorpel.glb -kn -km`, **ohne** `-si`)
+
+**Interfaces:**
+- Consumes: Task 4b (`lade_knorpel`), Task 4c (alle Funktionen), `build/knochen.glb` und `build/anker.json` (aus `build_knochen.py`), `build/baender.glb` (Task 4: Menisken, Labrum), `build_knochen.schreibe_glb`.
+- Produces: `baue_knorpel(knochen: dict[str, Netz], anker: dict, baender: dict[str, Netz], paare) -> tuple[list[tuple[str, np.ndarray, np.ndarray]], dict]`; `build/knorpel.glb`, `build/knorpel_bericht.json` (`{summe_dreiecke, paare: {id: {punkte, dreiecke, flaeche_mm2: [A, B], dicke_mm: {min, median, max}}}}`); `app/models/knorpel.glb`.
+
+**Entscheidungen:** (1) Eigene Datei statt in `baender.glb`: `-si 0.5` würde die dünnen Schalen am Fuß zusammenfallen lassen. (2) **Beide Seiten auf ihren eigenen Knochen gebaut**, nicht gespiegelt: Die linken Knochen sind die Z-Anatomy-Objekte `.l`, schon 0,1 mm Versatz zeigte sich bei dünnem Belag. Dafür wird links gespiegelt gerechnet: linke Knochen und Anker an x = 0 spiegeln, wie rechts bauen, Ergebnis zurückspiegeln (Umlauf drehen).
+
+Ablauf je Paar (A, B): Ruhe-Spalt und Kontaktzonen mit `fangweite`; `nahe`: nur Zusammenhangskomponenten mit einem Punkt ≤ 20 mm vom Anker; Bewegung: `kugel` = B dreht um die an Bs Kontaktzone angepasste Kugel (um x −10…120°, um z −20…45° je 10° als Gitter, um y ±40° je 10°), ohne Nachrücken; `beugen` = B dreht um die Achse durch die zwei Anker, Nachrücken entlang Bs Hauptachse (erste Hauptkomponente) zu A hin auf den Ruhe-Mindestabstand; `gleiten` = B um `schritt_mm` bis `weg_mm` nach −y, Nachrücken entlang `nach`. Dann `frei`: Punkte ≤ 6 mm um den Anker heraus; je Knochen `zuordnen` über alle seine Paare; Dicke aus `spalt` gegen alle Partnerknochen des Knochens und die `nachbarn`, Weite `obergrenze / 0,45`; `glatte_flaeche`, `schale`; beide Seiten eines Paars ein Knoten.
+
+- [ ] **Tests zuerst** (brauchen `build/`; ohne Dateien `skip`):
+  - `test_knoten`: `build/knorpel.glb` hat genau die 58 IDs der `typ "knorpel"`-Einträge in `strukturen.json`.
+  - `test_kein_knorpel_im_nachbarn`: kein Außenpunkt liegt in einem Partnerknochen, Meniskus oder im Labrum (Strahlparität, schräge Richtung), beide Seiten.
+  - `test_innen_im_eigenen_knochen`: Innenpunkte liegen im eigenen Knochen, beide Seiten (Review Focus 9).
+  - `test_dicke_hoechstens_45_prozent`: je Außenpunkt Abstand zum eigenen Knochen ≤ 0,45 · Spalt + 0,02 mm und ≤ Obergrenze + 0,02 mm.
+  - `test_fovea_frei`: kein Knorpelpunkt ≤ 4 mm um `fovea-capitis` und `fovea-capitis-l`.
+  - `test_fossa_acetabuli_frei`: ebenso um `fossa-acetabuli` (Abstand 4 mm).
+  - `test_grosse_flaechen_bedeckt` je Seite: Knorpel ≤ 3 mm um `caput-femoris`, `facies-lunata`, `facies-patellaris`, `facies-articularis-patellae`, `trochlea-tali`; hintere Kondylen (Femurpunkte unter der Epikondylenhöhe, z mehr als 10 mm hinter dem Mittel der Epikondylen, Normale nach hinten) zu mindestens 60 % bedeckt; Patella-Punkte mit Normale nach hinten (z-Anteil < −0,5) oberhalb des unteren Viertels zu mindestens 70 % bedeckt.
+  - `test_tibiofibular_nur_oben`: `knorpel-tibia-fibula-r` liegt ganz in der oberen Hälfte der Tibia.
+  - `test_flaechen_nach_aussen`: `signiertes_volumen > 0` je Knoten.
+  - `test_links_spiegelbild`: Min, Max, Mittel je Achse gespiegelt auf 1 mm.
+  - `test_ausgeliefertes_modell`: `app/models/knorpel.glb` hat die 58 Knotennamen und höchstens 1,5 MiB.
+- [ ] Run → FAIL; umsetzen; `.venv/bin/python -I pipeline/build_knochen.py …`, `build_baender.py`, `build_knorpel.py`, `npm run modell-knorpel`; Tests grün. Schwellen nur nach Prüfbild ändern, mit Ruling.
+- [ ] Prüfbilder der vier großen Flächen (Hüftkopf ohne Becken, Knie vorn und hinten, Patella von hinten, Trochlea tali) und eines Fußgelenks an den Nutzer schicken.
+- [ ] Commit `feat: Gelenkknorpel erzeugt (Kontaktzone, Bewegung, Spalt)`.
+
+### Task 5: Bandebene in Ansicht, Oberfläche, Suche und Karte
+
+**Files:** Modify `app/js/modell.js` (auch Knorpel), `app/js/main.js`, `app/js/oberflaeche.js`, `app/js/viewer.js`, `app/js/suche.js`, `app/js/isolieren.js`, `app/index.html`, `pipeline/muskeln.py`; Tests `test-js/suche.test.mjs`, `test-js/oberflaeche.test.mjs`, `test-js/isolieren.test.mjs`, `tests/test_muskeln.py`, `e2e/app.test.mjs`
+
+**Interfaces:**
+- Consumes: Task 3 (`typ "band"`, `ebene "baender"`, `aussehen`), Task 4 (`app/models/baender.glb`), Task 4b (`typ "knorpel"`), Task 4d (`app/models/knorpel.glb`).
+- Knorpel: `MODELLE.knorpel = "models/knorpel.glb"` und exportiertes `DATEIEN_DER_EBENE = { baender: ["baender", "knorpel"] }` (sonst je Ebene ihr eigener Name); `main.ladeEbene` lädt alle Dateien der Ebene (eingebettet oder als Datei); `viewer.ladeEbene(name, puffer: ArrayBuffer | ArrayBuffer[], …)`; `EIGENES_NETZ` zusätzlich `"knorpel"`; `TYPRANG = { muskel: 0, band: 1, knochen: 2, knorpel: 3, teil: 4, punkt: 5 }`; Aussehen `knorpel` `0xc9dcef`, Rauheit 0,25, `polygonOffset` mit Faktor −1 und Einheiten −4.
 - Produces: `MODELLE.baender = "models/baender.glb"`; `EBENEN = ["knochen", "baender", "muskeln"]` und exportiertes `EBENEN_NAMEN` (`baender: "Bänder"`); Schalter `#ebene-baender` zwischen Knochen und Muskeln; `ebenenSymbol` für `baender` (zwei parallele schräge Striche); `EIGENES_NETZ = new Set(["knochen", "muskel", "band"])` in `isolieren.js`, vom Viewer und von `sichtbarVon` benutzt; `viewer.ladeEbene(name, puffer, { aussehen = {} })` mit `aussehen`: ID → `"sehne" | "band" | "faserknorpel" | "fett" | "schleimbeutel"`, Vorgabe je Ebene (knochen → Knochenfarbe, muskeln → Muskelrot, baender → band); Muskeln liefern statt `sehne: true` jetzt `aussehen: "sehne"`.
 - Aussehen: band `0xe6e3dc`, Rauheit 0,3; faserknorpel `0xd2e0ea`, 0,45; fett `0xe5c46a`, 0,6; schleimbeutel `0xbcd6ea`, 0,3, Deckkraft 0,45; sehne wie bisher. `netz.userData.deckkraft` (Vorgabe 1) multipliziert die Deckkraft aus Durchsicht und Fokus; `depthWrite` nur bei voller Deckkraft und ohne Geist; Netze mit Deckkraft < 1 verdecken in `#markerFrei` nichts (wie Geister), bleiben aber antippbar.
 - main.js: `anzeige = { knochen: true, baender: false, muskeln: false }`, `durchsicht` ebenso; `aeussereEbene()` = muskeln, sonst baender, sonst knochen; Fehlerhinweis `Die ${EBENEN_NAMEN[name]} konnten nicht geladen werden.`
@@ -198,6 +340,10 @@ Prüfung: ID `…-r`, Pflichtfelder `latein`, `gruppe`, `zanatomy`; Namen enden 
   - e2e `Bänder: einschalten, antippen, Karte`: Ebene an; Tipp auf das Lig. collaterale fibulare rechts (Knochen aus, damit es frei liegt) → Auswahl, Kartentitel „Lig. collaterale fibulare“, Kernzeile „Gruppe: Knie“.
   - e2e `Bänder und Muskeln: außen gewinnt der Muskel` (Review Focus 1): beide Ebenen an, Knochen aus; Strahl auf die Mitte des Lig. patellae von vorne → erster Treffer `rectus-femoris-r`; Muskeln aus → `lig-patellae-r`.
   - e2e `Schleimbeutel durchscheinend` (Review Focus 3): Deckkraft des Recessus suprapatellaris < 0,5; ein Probe-Punkt direkt hinter ihm (Helfer `probePunkt` wie in 3a) bleibt antippbar; ein Tipp neben den Punkt auf den Schleimbeutel wählt `recessus-suprapatellaris-r`.
+  - Einheit Suche: „Gelenkknorpel“ → erster Treffer ein Knorpel; „Femur“ → erster Treffer der Knochen (Review Focus 8). Einheit Isolieren: `sichtbarVon({ id: "knorpel-femur-tibia-r", typ: "knorpel" })` → `["knorpel-femur-tibia-r"]`.
+  - e2e `Knorpel: Suche, Karte, isoliert antippen`: Suche „Cartilago articularis (Os coxae – Femur)“ → Bänder an, Kernzeile „Gelenkfläche: Caput femoris bis auf Fovea capitis“, Hinweis mit „Vereinfacht dargestellt“; Isolieren; Tipp auf die Bildschirmmitte des Knorpels wählt `knorpel-os-coxae-femur-r`.
+  - e2e `Knorpel zeichnet vor dem Knochen` (Review Focus 6): Material von `knorpel-calcaneus-os-cuboideum-r` hat `polygonOffset === true` und `polygonOffsetFactor < 0`.
+  - e2e `Durchsicht Bänder wirkt auf Knorpel` (Review Focus 7): `setzeDurchsicht(0.5, "baender")` → Deckkraft des Hüftknorpels < 1.
   - e2e `Band aus der Suche bei ausgeschalteter Ebene` (Review Focus 5): Suche „Lig. cruciatum anterius“, Vorschlag wählen → Schalter Bänder an, Auswahl gesetzt, Netz geladen, Kamera bewegt.
 - [ ] Run `npm test` und `npm run e2e` → FAIL; umsetzen; `build_inhalte` neu laufen lassen (aussehen); alle drei Suiten grün.
 - [ ] Commit `feat: Bandebene in Ansicht, Suche und Karte`.
@@ -206,8 +352,8 @@ Prüfung: ID `…-r`, Pflichtfelder `latein`, `gruppe`, `zanatomy`; Namen enden 
 
 **Files:** Rename `pipeline/pruefbilder-muskeln.mjs` → `pipeline/pruefbilder-ebene.mjs` (Umgebung `EBENE=muskeln|baender`, Vorgabe muskeln; bei Bändern stehen die ersten zwei Kernzeilen über den Bildern); Create `docs/pruefung/stufe-5a.md`, `docs/pruefung/stufe-5a-entscheidungen.md`; Modify `README.md`, `LICENSE-DATEN.md`, `app/index.html` (Quellen-Dialog), `test-js/texte.test.mjs`, `docs/pruefung/stufe-3a.md` (Skriptname); Bauplan-Doc (Baustand)
 
-- [ ] **Prüfbilder** beider Seiten (`EBENE=baender node pipeline/pruefbilder-ebene.mjs build/pruefbilder-baender`, dazu `SEITE=links`). Je Band prüfen: Lage plausibel, glatt (kein flaches Papier), nicht von innen gezeichnet, Lig. patellae zwischen Patellaspitze und Tuberositas tibiae. Befunde beheben (mit Test) oder als Entscheidung festhalten. Protokoll `docs/pruefung/stufe-5a.md`.
-- [ ] **Texte, Tests zuerst** (`texte.test.mjs`): Quellen-Dialog „Die Knochen, Bänder und Muskeln stammen aus …“ und kein „geglättet“ mehr für alles (Knochen geglättet, Bänder mit den Z-Anatomy-Modifiern, Muskeln ungeglättet); `LICENSE-DATEN.md` nennt `app/models/baender.glb` und hat einen Punkt `**Bänder:**` (Modifier nachgebaut, Lig. patellae aus dem M. rectus femoris, gltfpack-Verhältnis). → FAIL; Texte ändern; grün.
-- [ ] README: Bandebene, Befehle (`build_baender.py`, `npm run modell-baender`, Prüfbilder).
+- [ ] **Prüfbilder** beider Seiten (`EBENE=baender node pipeline/pruefbilder-ebene.mjs build/pruefbilder-baender`, dazu `SEITE=links`; `EBENE=knorpel` zeigt jedes Paar mit seinen beiden Knochen bei Durchsicht 0,5). Je Band prüfen: Lage plausibel, glatt (kein flaches Papier), nicht von innen gezeichnet, Lig. patellae zwischen Patellaspitze und Tuberositas tibiae. Befunde beheben (mit Test) oder als Entscheidung festhalten. Protokoll `docs/pruefung/stufe-5a.md`.
+- [ ] **Texte, Tests zuerst** (`texte.test.mjs`): Quellen-Dialog „Die Knochen, Bänder und Muskeln stammen aus …“ und kein „geglättet“ mehr für alles (Knochen geglättet, Bänder mit den Z-Anatomy-Modifiern, Muskeln ungeglättet); `LICENSE-DATEN.md` nennt `app/models/baender.glb` und hat einen Punkt `**Bänder:**` (Modifier nachgebaut, Lig. patellae aus dem M. rectus femoris, gltfpack-Verhältnis); dazu `app/models/knorpel.glb` und einen Punkt `**Gelenkknorpel:**` (erzeugt, nicht aus Z-Anatomy; Spalt, Bewegung, vereinfacht); Quellen-Dialog: „Der Gelenkknorpel ist erzeugt und vereinfacht dargestellt“. → FAIL; Texte ändern; grün.
+- [ ] README: Bandebene und Knorpel, Befehle (`build_baender.py`, `npm run modell-baender`, `build_knorpel.py`, `npm run modell-knorpel`, Prüfbilder).
 - [ ] `npm run einzeldatei`: höchstens 16 MiB, Adressen unverändert; alle Suiten grün. Commit `docs: Prüfprotokoll Stufe 5a, Texte und README`.
 - [ ] Artefakt neu veröffentlichen (`dist/index.html` als `index.html`), pushen, im Bauplan-Doc den Baustand ergänzen, Entscheidungen nach `docs/pruefung/stufe-5a-entscheidungen.md`. Commit `docs: Entscheidungen von Stufe 5a zum Nachlesen`.

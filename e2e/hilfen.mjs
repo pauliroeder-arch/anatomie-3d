@@ -9,12 +9,26 @@ const DREI = new URL("../node_modules/three/", import.meta.url);
 const DREI_VERSION = JSON.parse(await readFile(new URL("package.json", DREI), "utf8")).version;
 const CDN = `https://cdn.jsdelivr.net/npm/three@${DREI_VERSION}/`;
 
-/** Öffnet die App. three.js kommt aus node_modules statt von jsDelivr, Google Fonts liefert leeres CSS,
+/** Öffnet die App (`antwortart`: gemerkte Antwortart des Quiz, Vorgabe „frei“). three.js kommt aus node_modules statt von jsDelivr, Google Fonts liefert leeres CSS,
  *  jede andere fremde Adresse wird abgebrochen und in `fremde` gemerkt. `vorher(seite)` läuft vor dem Laden;
- *  `kontext` geht an browser.newContext (z. B. hasTouch, reducedMotion). */
-export async function oeffneApp(browser, url, { breite = 1280, hoehe = 800, skala = 1, vorher, kontext: extra = {} } = {}) {
+ *  `start` schaltet den Auftritt beim Öffnen ein; `kontext` geht an browser.newContext (z. B. hasTouch, reducedMotion). */
+export async function oeffneApp(browser, url, { breite = 1280, hoehe = 800, skala = 1, vorher, start = false, willkommen = false, antwortart = "frei", kontext: extra = {} } = {}) {
   const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: skala, ...extra });
   const seite = await kontext.newPage();
+  // Ohne `start` läuft der Auftritt beim Öffnen (Zeichnung, Heranfahren) nicht: die Tests brauchen das stehende Bild.
+  // `start: true` oder `{ min: ms }` schaltet ihn ein (e2e/start.test.mjs).
+  await seite.addInitScript((haken) => (window.__startHaken = haken), {
+    ...(start ? (start === true ? {} : start) : { ohneBewegung: true }),
+    ...(willkommen ? (willkommen === true ? {} : willkommen) : { ohneWillkommen: true }),
+  });
+  // Die Quiz-Tests von vor P1b erwarten das Textfeld: Vorgabe hier „frei“ (Freitext); `antwortart: null` lässt die Vorgabe der App.
+  if (antwortart) {
+    await seite.addInitScript((art) => {
+      try {
+        if (localStorage.getItem("lernatlas:antwortart") === null) localStorage.setItem("lernatlas:antwortart", art);
+      } catch {}
+    }, antwortart);
+  }
   const konsolenfehler = [];
   const fremde = [];
   seite.on("console", (meldung) => meldung.type() === "error" && konsolenfehler.push(meldung.text()));
@@ -94,4 +108,10 @@ export function pixelBei(seite, x, y) {
     },
     [x, y],
   );
+}
+
+/** Handy hoch: die Suche steht als Lupe da; ein Tipp klappt das Feld auf. Sonst (Desktop, iPad, quer) bleibt alles, wie es ist. */
+export async function oeffneSuche(seite) {
+  const lupe = seite.locator("#suche-knopf");
+  if (await lupe.isVisible()) await lupe.click();
 }

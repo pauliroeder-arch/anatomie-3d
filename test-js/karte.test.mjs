@@ -56,7 +56,7 @@ test("Karte eines Punkts: Titel Latein, Deutsch darunter, höchstens 3 Kernzeile
   assert.deepEqual(karte.kern[0], [{ text: "U:", fett: true }, { text: " Quadriceps: Vastus lateralis", fett: false }]);
   assert.ok(!karte.kern.flat().some((teil) => teil.text.includes("Knochen")), "Knochen-Zeile ist ein Link, keine Kernzeile");
   assert.deepEqual(karte.listen[0], {
-    titel: "Knochen", offen: true, eintraege: [{ id: "femur-r", text: "Femur", deutsch: "Oberschenkelknochen" }],
+    titel: "Knochen", offen: true, eintraege: [{ id: "femur-r", text: "Femur", deutsch: "Oberschenkelknochen", typ: "knochen" }],
   });
   assert.equal(karte.hinweis, "");
   assert.equal(karte.fehlerZeile, "Fehler bei trochanter-major: ");
@@ -89,8 +89,8 @@ test("Liste „Knochenpunkte“ enthält nur IDs, die in nachId vorkommen, Latei
     {
       titel: "Knochenpunkte", offen: false,
       eintraege: [
-        { id: "trochanter-major", text: "Trochanter major", deutsch: "Großer Rollhügel" },
-        { id: "linea-aspera", text: "Linea aspera", deutsch: "" },
+        { id: "trochanter-major", text: "Trochanter major", deutsch: "Großer Rollhügel", typ: "punkt" },
+        { id: "linea-aspera", text: "Linea aspera", deutsch: "", typ: "punkt" },
       ],
     },
   ]);
@@ -118,12 +118,12 @@ test("Listeneinträge mit Seite bei gleichem Namen", () => {
   const wirbel = { ...L3, listen: [{ titel: "Knochenpunkte", ids: [r.id, l.id] }] };
   const nachId = new Map([wirbel, r, l].map((struktur) => [struktur.id, struktur]));
   assert.deepEqual(karteModell(wirbel, nachId).listen[0].eintraege, [
-    { id: r.id, text: r.latein, deutsch: "rechts" },
-    { id: l.id, text: l.latein, deutsch: "links" },
+    { id: r.id, text: r.latein, deutsch: "rechts", typ: r.typ },
+    { id: l.id, text: l.latein, deutsch: "links", typ: l.typ },
   ]);
   assert.equal(karteModell(l, nachId).untertitel, "links");
   // Ein Name nur einmal in der Liste: ohne Seite.
-  assert.deepEqual(karteModell(l, nachId).listen[0].eintraege, [{ id: "vertebra-l3", text: "Vertebra lumbalis III", deutsch: "3. Lendenwirbel" }]);
+  assert.deepEqual(karteModell(l, nachId).listen[0].eintraege, [{ id: "vertebra-l3", text: "Vertebra lumbalis III", deutsch: "3. Lendenwirbel", typ: "knochen" }]);
 });
 
 // Muskeln mit den echten Daten aus der Pipeline: die Karte liest die Zeilen der Zusammenfassung.
@@ -136,18 +136,27 @@ test("Karte eines Muskels: U, A, I fett als Kernzeilen, Gruppe unter „mehr“"
   assert.equal(karte.titel, "M. gluteus maximus");
   assert.equal(karte.untertitel, "rechts");
   assert.deepEqual(karte.kern.map((zeile) => zeile[0]), [
-    { text: "U:", fett: true }, { text: "A:", fett: true }, { text: "I:", fett: true },
+    { text: "U:", fett: true }, { text: "A:", fett: true }, { text: "I:", fett: true }, { text: "Funktion:", fett: true },
   ]);
-  assert.deepEqual(karte.kern[2], [{ text: "I:", fett: true }, { text: " N. gluteus inferior", fett: false }]);
-  assert.deepEqual(karte.mehr, [[{ text: "Gruppe:", fett: true }, { text: " Hüft- und Gesäßmuskeln", fett: false }]]);
+  assert.deepEqual(karte.kern[2], [{ text: "I:", fett: true }, { text: " N. gluteus inferior (L5–S2)", fett: false }]);
+  assert.ok(karte.mehr.some((zeile) => zeile[0].text === "Gruppe:" && zeile[1].text === " Hüft- und Gesäßmuskeln"), "Gruppe unter „mehr“");
   assert.equal(karte.hinweis, "");
 });
 
-test("Karte eines Fußmuskels: Funktion unter „mehr“", () => {
-  const karte = karteModell(ECHT.get("flexor-hallucis-brevis-r"), ECHT);
-  assert.equal(karte.kern.length, 3);
-  assert.deepEqual(karte.mehr[0][0], { text: "Funktion:", fett: true });
-  assert.deepEqual(karte.mehr[1], [{ text: "Gruppe:", fett: true }, { text: " Kurze Fußmuskeln, Großzehenloge", fett: false }]);
+test("Karte: Funktion ist die 4. Kernzeile und zählt nicht zu den 3 Kernzeilen; weitere Zeilen unter „mehr“", () => {
+  const muskel = {
+    id: "testmuskel-r", typ: "muskel", ebene: "muskeln", latein: "M. testus", deutsch: "", seite: "rechts",
+    kern: ["**U:** eins", "**A:** zwei", "**I:** drei", "**Funktion:** vier"],
+    mehr: ["**Klinik:** fünf", "**Gruppe:** sechs"], listen: [], hinweis: "", quellen: [], suchbegriffe: [], im_skript: true,
+  };
+  const karte = karteModell(muskel, new Map([[muskel.id, muskel]]));
+  assert.deepEqual(karte.kern.map((zeile) => zeile[0].text), ["U:", "A:", "I:", "Funktion:"]);
+  assert.deepEqual(karte.mehr.map((zeile) => zeile[0].text), ["Klinik:", "Gruppe:"]);
+  // Kommt die Funktion vor den anderen Zeilen, bleibt die Reihenfolge U, A, I, Funktion.
+  const vorn = { ...muskel, kern: ["**Funktion:** vier", "**U:** eins", "**A:** zwei", "**I:** drei", "**X:** x"] };
+  const k2 = karteModell(vorn, new Map([[vorn.id, vorn]]));
+  assert.deepEqual(k2.kern.map((zeile) => zeile[0].text), ["U:", "A:", "I:", "Funktion:"]);
+  assert.equal(k2.mehr[0][0].text, "X:");
 });
 
 test("Karte eines Muskels ohne Zeile in der Zusammenfassung: nur „nicht im Skript“", () => {
@@ -167,6 +176,35 @@ test("Karte der Achillessehne links: „Ansatz von“, Liste mit den Muskeln der
   assert.deepEqual(karte.kern[0][0], { text: "Ansatz von:", fett: true });
   assert.deepEqual(karte.listen, [{
     titel: "Muskeln", offen: false,
-    eintraege: [{ id: "gastrocnemius-l", text: "M. gastrocnemius", deutsch: "" }, { id: "soleus-l", text: "M. soleus", deutsch: "" }],
+    eintraege: [{ id: "gastrocnemius-l", text: "M. gastrocnemius", deutsch: "", typ: "muskel" }, { id: "soleus-l", text: "M. soleus", deutsch: "", typ: "muskel" }],
   }]);
+});
+
+test("Karte: Liste mit offen: true ist offen, ohne offen bleibt sie zu", () => {
+  const nerv = { id: "n-femoralis-r", typ: "nerv", latein: "N. femoralis", deutsch: "", kern: [], mehr: [], hinweis: "", im_skript: true };
+  const nachId = new Map([[nerv.id, nerv], ...NACH_ID]);
+  const muskel = {
+    id: "pectineus-r", typ: "muskel", latein: "Pectineus", deutsch: "", kern: [], mehr: [], hinweis: "", im_skript: true,
+    listen: [
+      { titel: "Nerv", ids: ["n-femoralis-r"], offen: true },
+      { titel: "Muskeln", ids: ["n-femoralis-r"] },
+    ],
+  };
+  const karte = karteModell(muskel, nachId);
+  assert.deepEqual(karte.listen.map((l) => [l.titel, l.offen]), [["Nerv", true], ["Muskeln", false]]);
+});
+
+test("karteModell: Einträge der Nervenebene nennen ZNS oder PNS (Feld teil), andere haben keins", () => {
+  const rueckenmark = { id: "medulla-spinalis", typ: "organ", ebene: "nerven", teil: "ZNS", latein: "Medulla spinalis", deutsch: "Rückenmark", kern: ["**Lage:** im Spinalkanal"] };
+  const herz = { id: "cor", typ: "organ", ebene: "organe", latein: "Cor", deutsch: "Herz", kern: [] };
+  assert.equal(karteModell(rueckenmark, new Map()).teil, "ZNS");
+  assert.equal("teil" in karteModell(herz, new Map()), false);
+});
+
+test("Karte nennt Gelenkkapsel, Schleimbeutel und Menisken beim Namen statt „Band“", () => {
+  const art = (aussehen) => karteModell({ ...TROCHANTER, typ: "band", aussehen }, NACH_ID).artwort;
+  assert.equal(art("kapsel"), "Gelenkkapsel");
+  assert.equal(art("schleimbeutel"), "Schleimbeutel");
+  assert.equal(art("faserknorpel"), "Faserknorpel");
+  assert.equal(art("band"), undefined);
 });

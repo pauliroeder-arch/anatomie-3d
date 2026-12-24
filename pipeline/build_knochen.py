@@ -2,7 +2,7 @@
 
     .venv/bin/python -I pipeline/build_knochen.py --blend daten/Startup.blend --inhalte content/knochen.toml --aus build/
 
-Danach `npm run modell`: gltfpack quantisiert (ohne Kompression) und vereinfacht leicht nach app/models/knochen.glb.
+Danach `npm run modell`: gltfpack quantisiert, vereinfacht leicht und packt mit meshopt nach app/models/knochen.glb.
 Die linken Knochen, Teile und Punkte sind Zwillinge der rechten (pipeline/zwillinge.py); ihre Anker sind die
 gespiegelten Anker der rechten.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
@@ -33,16 +33,32 @@ from pipeline.geometrie import (  # noqa: E402
     stufen_fuer,
 )
 from pipeline.inhalte import Punkt, Teil, lade_inhalte  # noqa: E402
+from pipeline.relief import relief  # noqa: E402
 from pipeline.zanatomy import merkmal_anker, weltgeometrie  # noqa: E402
 from pipeline.zwillinge import mit_zwillingen  # noqa: E402
 
 
-def schreibe_glb(teile: list[tuple[str, np.ndarray, np.ndarray]], pfad: str | Path) -> None:
-    """Ein Knoten je Knochen, Knotenname = ID, glatte Normalen je Punkt."""
+def schreibe_glb(teile: list[tuple], pfad: str | Path) -> None:
+    """Ein Knoten je Teil (Knochen oder Muskel), Knotenname = ID, glatte Normalen je Punkt.
+
+    Teil: (ID, Punkte, Dreiecke[, Sehnenanteil[, Normalen nach Fläche[, Normalen]]]); `None` lässt den Eintrag aus. Der Sehnenanteil (0 bis 1 je Punkt) wird
+    die Punktfarbe COLOR_0: grau, Rot = Anteil. Die App liest daraus nur den Anteil und wählt die Farben selbst
+    (`app/js/viewer.js`). Bei Knochen sind es (n, 3) Werte: AO, Grat, Mulde (`pipeline/relief.py`), bei Muskeln (n, 4): Sehnenanteil und Faserrichtung (`pipeline/fasern.py`). Der fünfte Eintrag (ja/nein je Punkt) geht an `punktnormalen(nach_flaeche=…)`."""
     szene = trimesh.Scene()
-    for kennung, punkte, dreiecke in teile:
+    for kennung, punkte, dreiecke, *rest in teile:
+        farben = None
+        if rest and rest[0] is not None:
+            werte = np.round(np.clip(rest[0], 0, 1) * 255)
+            if werte.ndim == 1:  # Sehnenanteil: grau
+                werte = np.c_[werte, werte, werte]
+            if werte.shape[1] == 3:  # (n, 3): drei Kanäle, siehe relief.py; (n, 4): auch der vierte ist belegt
+                werte = np.c_[werte, np.full(len(werte), 255)]
+            farben = werte.astype(np.uint8)
+        normalen = rest[2] if len(rest) > 2 and rest[2] is not None else punktnormalen(
+            punkte, dreiecke, nach_flaeche=rest[1] if len(rest) > 1 else None)
         netz = trimesh.Trimesh(
-            vertices=punkte, faces=dreiecke, vertex_normals=punktnormalen(punkte, dreiecke), process=False
+            vertices=punkte, faces=dreiecke, vertex_normals=normalen,
+            vertex_colors=farben, process=False,
         )
         szene.add_geometry(netz, node_name=kennung, geom_name=kennung)
     pfad = Path(pfad)
@@ -50,17 +66,40 @@ def schreibe_glb(teile: list[tuple[str, np.ndarray, np.ndarray]], pfad: str | Pa
     pfad.write_bytes(trimesh.exchange.gltf.export_glb(szene, include_normals=True))
 
 
-def baue_knochen(bf: BlendFile, knochen: list[tuple[str, str]]) -> tuple[list, dict]:
-    """(ID, Z-Anatomy-Name) → geglättete Teile und Bericht je Knochen."""
+NADEL_LAENGE = 0.04  # m
+NADEL_FORM = 0.02  # 2·Fläche / längste Kante²: fast eine Linie
+
+
+def ohne_nadeln(punkte: np.ndarray, dreiecke: np.ndarray, max_kante: float = np.inf) -> tuple[np.ndarray, np.ndarray]:
+    """Ohne Nadel-Dreiecke: länger als 4 cm und fast eine Linie. Das Glätten erzeugt sie bei wenigen Knochen
+    (z. B. Th8, Humerus) an unsauberen Stellen; in der App wären sie feine Striche durchs Bild."""
+    e = punkte[dreiecke]
+    kanten = np.linalg.norm(e - np.roll(e, 1, axis=1), axis=2)
+    laengste = kanten.max(axis=1)
+    flaeche = 0.5 * np.linalg.norm(np.cross(e[:, 1] - e[:, 0], e[:, 2] - e[:, 0]), axis=1)
+    nadel = ((laengste > NADEL_LAENGE) & (2 * flaeche < NADEL_FORM * laengste**2)) | (laengste > max_kante)
+    return punkte, dreiecke[~nadel]
+
+
+def baue_knochen(bf: BlendFile, knochen: list[tuple]) -> tuple[list, dict]:
+    """(ID, Z-Anatomy-Name[, gespiegelt]) → geglättete Teile und Bericht je Knochen. Mit `gespiegelt` (linker Zwilling,
+    dessen Z-Anatomy-Objekt kein genaues Spiegelbild ist) kommt die Geometrie vom rechten Objekt, an x = 0 gespiegelt."""
     teile, bericht = [], {}
-    for kennung, objektname in knochen:
-        p, d = bereinigen(*weltgeometrie(bf, objektname))
+    for kennung, objektname, *rest in knochen:
+        if rest and rest[0]:
+            p, d = weltgeometrie(bf, objektname[:-2] + ".r")
+            p, d = p * np.array([-1.0, 1.0, 1.0]), np.ascontiguousarray(d[:, ::-1])
+        else:
+            p, d = weltgeometrie(bf, objektname)
+        p, d = bereinigen(p, d)
         vorher = mittlere_kante(p, d) * 1000
         stufen = stufen_fuer(vorher)
-        pg, dg = glaetten(p, d, stufen)
+        groesse = float(np.linalg.norm(p.max(0) - p.min(0)))  # längste Kante nie über 60 % der Knochengröße
+        pg, dg = bereinigen(*ohne_nadeln(*glaetten(p, d, stufen), max_kante=0.6 * groesse))
         teile.append((kennung, pg, dg))
         bericht[kennung] = {
             "zanatomy": objektname,
+            **({"gespiegelt_von": objektname[:-2] + ".r"} if rest and rest[0] else {}),
             "punkte": int(len(pg)),
             "dreiecke": int(len(dg)),
             "kante_vorher_mm": round(vorher, 3),
@@ -89,6 +128,8 @@ def baue_anker(
                     if q is None:
                         fehler.append(f"{e.id}: Merkmal „{a['merkmal']}“ fehlt in Z-Anatomy")
                         continue
+                    if a.get("gespiegelt"):  # beschriftet auf der linken Seite eines einzelnen Knochens: Original rechts
+                        q = q * np.array([-1.0, 1.0, 1.0])
                 else:
                     nahe = None
                     if "nahe" in a:
@@ -158,7 +199,7 @@ def main(argv: list[str] | None = None) -> int:
 
     bf = BlendFile(args.blend)
     inhalte = mit_zwillingen(lade_inhalte(args.inhalte))
-    teile, bericht = baue_knochen(bf, [(k.id, k.zanatomy) for k in inhalte.knochen])
+    teile, bericht = baue_knochen(bf, [(k.id, k.zanatomy, k.links_gespiegelt and k.seite == "links") for k in inhalte.knochen])
     flaechen = {kennung: (p, d) for kennung, p, d in teile}
     eintraege = [*inhalte.teile, *inhalte.punkte]
     originale, fehler = baue_anker(bf, [e for e in eintraege if not e.zwilling_von], flaechen)
@@ -172,7 +213,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     aus = Path(args.aus)
-    schreibe_glb(teile, aus / "knochen.glb")
+    # Relief (AO, Grat, Mulde) je Ecke auf dem vollen Netz; gltfpack behält die Werte der übrigen Punkte
+    schreibe_glb([(k, p, d, relief(p, d, punktnormalen(p, d))) for k, p, d in teile], aus / "knochen.glb")
     summe = sum(b["dreiecke"] for b in bericht.values())
     (aus / "knochen_bericht.json").write_text(
         json.dumps({"summe_dreiecke": summe, "knochen": bericht}, ensure_ascii=False, indent=1) + "\n",

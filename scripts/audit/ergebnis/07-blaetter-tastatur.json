@@ -1,0 +1,46 @@
+{
+ "ebenenblatt": {
+  "offen": true,
+  "fokusNachOeffnen": "#blatt-durchsicht Durchsichtigkeit d [ebenen-blatt]",
+  "tabFolge": [
+   "#blatt-nur Nur diese Ebene [ebenen-blatt]",
+   "#blatt-isolieren Isolieren [ebenen-blatt]",
+   "button. Alle [ebenen-blatt]",
+   "button. Obere Extremität [ebenen-blatt]",
+   "button. Untere Extremität [ebenen-blatt]",
+   "button. Rumpf [ebenen-blatt]",
+   "button. Kopf & Hals [ebenen-blatt]"
+  ],
+  "nachEscape": {
+   "zu": true
+  },
+  "fokusDanach": "#ebenen-knopf Durchsicht"
+ },
+ "heute": {
+  "offen": true,
+  "fokusNachOeffnen": "#heute Heute\n      \n    \n [heute]",
+  "tabFolge": [
+   "#heute-griff Heute schließen [heute]",
+   "#heute-zu Schließen [heute]",
+   "button. 5 [heute]",
+   "button. 10 [heute]",
+   "button. 20 [heute]",
+   "#heute-neu Abfrage starten [heute]",
+   "button.heute-zeile Knochen · Becken:  [heute]"
+  ],
+  "nachEscape": {
+   "zu": true
+  },
+  "fokusDanach": "#heute-chip Heute · Los geht’s"
+ },
+ "blattKnoepfe": [
+  "button[] Nur diese Ebene pressed=null checked=null",
+  "button[] Isolieren pressed=false checked=null",
+  "div[radiogroup] Region\n        Alle\n pressed=null checked=null",
+  "button[radio] Alle pressed=null checked=true",
+  "button[radio] Obere Extremität pressed=null checked=false",
+  "button[radio] Untere Extremität pressed=null checked=false",
+  "button[radio] Rumpf pressed=null checked=false",
+  "button[radio] Kopf & Hals pressed=null checked=false"
+ ]
+}

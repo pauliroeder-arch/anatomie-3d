@@ -1,0 +1,492 @@
+// Quiz-Steuerung: verbindet Atlas, Oberfläche und Quiz-Logik: freies Üben und die Abfrage-Runde zu 10.
+import { EBENE_DER_ART, abfragbar, bauePruefkontext, frage, frageRichtig, vorrat, werte } from "./quiz.js";
+import { schluessel } from "./pruefen.js";
+import { vorgabe } from "./leitner.js";
+import { kapitelId } from "./heute.js";
+import { aktuelle, beantworte, fertig, neuerStapelGeordnet, standText } from "./stapel.js";
+import { FOKUS_PRAEFIX, erstelleFokus, fokusFrage } from "./fokus.js";
+import { normalisiere } from "./text.js";
+import { erstelleAntwortarten } from "./antwortarten.js";
+
+const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
+const NUR_LOKAL = "Fortschritt bleibt in diesem Browser auf diesem Gerät.";
+const START_ZEIT = 8000; // so lange wartet „Abfrage starten“ auf den gespeicherten Fortschritt
+const START_ABBRUCH = "Der Speicher antwortet nicht. Die Abfrage wurde abgebrochen – versuche es gleich noch einmal.";
+const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
+
+/** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte, `fortschritt` =
+ *  erstelleFortschritt(). `zufall` mischt die Stapel und wählt links oder rechts. */
+export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt, zufall = Math.random, startZeit = START_ZEIT }) {
+  const kontext = bauePruefkontext(strukturen);
+  const fokusDaten = erstelleFokus({ strukturen, gelenke });
+  let fokus = null; // Pool des Fokus, solange eine Fokus-Runde läuft
+  // Schlüssel → IDs (links und rechts) und alle Schlüssel aller abfragbaren Strukturen, unabhängig von den Ebenen.
+  const alle = vorrat(strukturen, ALLE_EBENEN);
+  const idsVon = new Map(alle.map((eintrag) => [eintrag.schluessel, eintrag.ids]));
+  const alleSchluessel = alle.map((eintrag) => eintrag.schluessel);
+  // Antwortarten (Zeigen, Chips, Karteikarte, Freitext): welche gilt, bestimmt die Person im Blatt.
+  const arten = erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon: (key) => idsVon.get(key) ?? [], zufall });
+  let an = false;
+  let aktuell = null;
+  // Schlüssel der Struktur, deren Frage im freien Üben gerade offen ist (noch nicht aufgelöst).
+  let offenFrei = null;
+  let runde = false;
+  let startet = false; // Start wartet auf den Fortschritt
+  // Runde nur für diese Schlüssel (Kapitel oder „fällig“, von der Lernzentrale „Heute“); null = alle offenen der eingeschalteten Ebenen.
+  let runden = null;
+  // Von der Lernzentrale „Heute“: Beschriftung des Knopfs am Ende und Rückruf, wenn die Runde endet (Stapelende oder Abbrechen).
+  let rundenEnde = null;
+  let stapel = null;
+  // Zählt jede neue Frage (und jedes Ende): ein verspäteter Rückruf einer alten Frage tut nichts.
+  let lauf = 0;
+  // Einmalige Meldung in der Hinweiszeile der Leiste; verschwindet mit dem nächsten Start oder Quiz aus.
+  let meldung = "";
+
+  // Der Regions-Filter der Ansicht gilt auch für den Vorrat der Abfrage.
+  const imVorrat = () => strukturen.filter((s) => atlas.regionErlaubt?.(s) ?? true);
+  /** Schlüssel des Bereichs, in dem gerade gelernt wird: der Fokus-Pool oder der Vorrat der eingeschalteten Ebenen. */
+  // Runde für ein Kapitel oder „fällig“ (Lernzentrale „Heute“): nur diese Schlüssel, ohne Fokus-Ansicht im 3D-Modell.
+  const bereichSchluessel = () =>
+    fokus ? fokus.schluessel : runden ? alleSchluessel.filter((k) => runden.has(k)) : vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel);
+
+  const gesamtText = () => {
+    if (fokus) return `${fortschritt.anzahlVon(fokus.schluessel)} von ${fokus.schluessel.length} geschafft`;
+    const eintraege = vorrat(imVorrat(), atlas.ebenenAn());
+    if (!eintraege.length) return null;
+    return `${fortschritt.anzahlVon(eintraege.map((e) => e.schluessel))} von ${eintraege.length} geschafft`;
+  };
+
+  /** Quiz-Leiste neu zeigen: Stand, Knöpfe und Hinweis. */
+  function zeigeStand() {
+    if (!an) return;
+    const gesamt = gesamtText();
+    let text;
+    if (gesamt === null) text = "Schalte eine Ebene ein.";
+    else if (stapel) text = fokus ? `Fokus: ${fokus.titel} · ${standText(stapel)} · ${gesamt}` : `${standText(stapel)} · ${gesamt}`;
+    else if (runde) text = fokus ? `Fokus: ${fokus.titel} · Alles geschafft · ${gesamt}` : `Alles geschafft · ${gesamt}`;
+    else text = `Tippe eine Struktur an. · ${gesamt}`;
+    const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel)).length;
+    ui.zeigeQuizStand({ text, runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
+  }
+  // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
+  fortschritt.beiAenderung(() => {
+    try {
+      zeigeStand();
+    } catch (fehler) {
+      console.error("Quiz-Stand nicht gezeigt:", fehler);
+    }
+  });
+
+  /** Ohne Quiz-Frage: Auswahl weg, Karte zu. */
+  function zu() {
+    arten.abbrechen();
+    atlas.quizZeige?.(null);
+    aktuell = null;
+    offenFrei = null;
+    ui.quizKarte.verberge();
+    atlas.waehle(null, { karte: false });
+  }
+
+  /** Wertung zeigen. `fertigMit(richtig, note)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“
+   *  wählt; „Nochmal“ zählt wie falsch. Die Selbstbewertung ist vorbelegt (falsch → Nochmal, richtig → Gut), bis die
+   *  Person selbst wählt. */
+  function loeseAuf(struktur, fragenDaten, antworten, fertigMit, vor = {}) {
+    // `vor` (Zeigen, Chips): fertige Wertungen und eine eigene Vorgabe-Note, statt aus Texteingaben zu werten
+    if (vor.fragenDaten) fragenDaten = vor.fragenDaten;
+    let wertungen = vor.wertungen ?? werte(fragenDaten, antworten, struktur, kontext);
+    let gewaehlt = null;
+    const aktuelleNote = () => gewaehlt ?? (frageRichtig(wertungen) === true ? vor.note : null) ?? vorgabe(frageRichtig(wertungen));
+    // Stand der Karte vor dieser Frage: mehrfaches Umwählen rückt das Fach nur einmal vor.
+    const key = fragenDaten.schluessel ?? schluessel(struktur);
+    const ausgang = fortschritt.karte(key);
+    const nr = lauf;
+    // Freies Üben: die Antwort zählt beim Auflösen (offen = keine Wertung; nur ein klares „falsch“ ist ein Fehler).
+    if (!fertigMit) fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: frageRichtig(wertungen) === false ? false : true });
+    atlas.quizZeige?.(null); // nach der Antwort ist die Isolierung wieder aufgehoben
+    // Jetzt darf das Namensschild erscheinen.
+    atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true, glimm: Boolean(fokus) });
+    let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
+    const zeichne = () => {
+      const richtig = frageRichtig(wertungen);
+      // In der Runde klappt „Karte zeigen“ die Karte in der Wertung auf (die Infokarte wäre eine Sackgasse).
+      const knoepfe = [
+        {
+          text: "Karte zeigen",
+          aktion: ({ karte } = {}) => {
+            if (fertigMit) {
+              if (karte) {
+                karte.open = true;
+                karte.scrollIntoView?.({ block: "start" });
+              }
+              return;
+            }
+            atlas.waehle(struktur.id, { fliegen: false, quiz: true });
+          },
+        },
+      ];
+      if (fertigMit) {
+        knoepfe.push({
+          text: "Weiter",
+          gesperrt: richtig === null,
+          aktion: () => {
+            // Ein zweiter Klick auf dieselbe Frage tut nichts.
+            if (nr !== lauf) return;
+            const note = aktuelleNote();
+            fortschritt.bewerte(key, note, { ausgang });
+            const geschafft = frageRichtig(wertungen) === true && note !== "nochmal";
+            fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: geschafft });
+            fertigMit(geschafft);
+          },
+        });
+      }
+      const aufgleiten = erstes;
+      erstes = false;
+      ui.quizKarte.zeigeWertung(fragenDaten, wertungen, {
+        aufgleiten,
+        beiWertung(feld, wert) {
+          if (nr !== lauf) return;
+          wertungen = wertungen.map((w) => (w.feld === feld ? { ...w, richtig: wert } : w));
+          zeichne();
+        },
+        bewertung: {
+          note: aktuelleNote(),
+          beiNote(note) {
+            if (nr !== lauf) return;
+            gewaehlt = note;
+            // Freies Üben: die ausdrückliche Wahl zählt sofort (in der Runde erst bei „Weiter“).
+            if (!fertigMit) fortschritt.bewerte(key, note, { ausgang });
+            zeichne();
+          },
+        },
+        karteZeilen: [...(struktur.kern ?? []), ...(struktur.mehr ?? [])],
+        knoepfe,
+        // In der Runde schließt Escape nichts.
+        ...(fertigMit ? {} : { beiSchliessen: () => tipp(null) }),
+      });
+      if (aufgleiten && !fokus) atlas.quizRahme?.(struktur); // das Blatt der Auflösung ist höher: das Gefragte darüber zeigen
+    };
+    zeichne();
+  }
+
+  function tipp(id) {
+    if (!an || runde) return;
+    if (!id) return zu();
+    const struktur = kontext.nachId.get(id);
+    if (!struktur) {
+      aktuell = null;
+      offenFrei = null;
+      return atlas.waehle(id, { fliegen: false, quiz: true });
+    }
+    if (!abfragbar(struktur)) {
+      aktuell = null;
+      offenFrei = null;
+      const zusatz = struktur.typ === "organ" ? "Organe werden nicht abgefragt." : "Knorpel wird nicht abgefragt.";
+      return atlas.waehle(id, { fliegen: false, zusatz, quiz: true });
+    }
+    // Dieselbe Struktur noch einmal angetippt, solange ihre Frage offen ist: nichts tun (die Eingaben bleiben).
+    if (offenFrei === schluessel(struktur)) return;
+    const fragenDaten = frage(struktur, kontext.nachId);
+    aktuell = struktur.id;
+    offenFrei = schluessel(struktur);
+    arten.stelle({
+      struktur,
+      fragenDaten,
+      runde: false,
+      zeigeStruktur: () => atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false, ohneGebiet: true }),
+      nachBlatt: () => atlas.quizZeige?.(struktur),
+      // Rückmeldung (und „Mehr“) macht das Blatt höher: Knochen neu einpassen, alles andere darüber schieben, wenn es verdeckt ist
+      nachAntwort: () => atlas.quizZeige?.(struktur) || atlas.quizRahme?.(struktur),
+      beiErgebnis: (ergebnis) => {
+        offenFrei = null;
+        if (ergebnis.nurNote) {
+          // Karteikarte im freien Üben: die Note zählt sofort, dann ist die Karte zu
+          const key = fragenDaten.schluessel ?? schluessel(struktur);
+          fortschritt.bewerte(key, ergebnis.nurNote, { ausgang: fortschritt.karte(key) });
+          fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: ergebnis.nurNote !== "nochmal" });
+          return tipp(null);
+        }
+        loeseAuf(struktur, fragenDaten, ergebnis.antworten, undefined, ergebnis);
+      },
+      beiSchliessen: () => tipp(null),
+    });
+  }
+
+  /** Stapel (Zustand und Karte) und Auswahl weg; im freien Üben wählen Tipps wieder. */
+  function raeume() {
+    arten.abbrechen();
+    atlas.quizZeige?.(null);
+    lauf += 1;
+    runden = null;
+    rundenEnde = null;
+    if (fokus) {
+      fokus = null;
+      atlas.fokusAus?.();
+    }
+    runde = false;
+    stapel = null;
+    aktuell = null;
+    offenFrei = null;
+    ui.quizKarte.verberge();
+    atlas.waehle(null, { karte: false });
+  }
+
+  /** Stapelende (oder „alles geschafft“, wenn es nichts Offenes gab). */
+  function zeigeEnde(alles) {
+    lauf += 1;
+    aktuell = null;
+    atlas.waehle(null, { karte: false });
+    const keys = bereichSchluessel();
+    ui.quizKarte.zeigeStapelEnde(
+      {
+        ersterVersuchRichtig: stapel?.ersterVersuchRichtig ?? 0,
+        anzahl: stapel?.anzahl ?? 0,
+        geschafft: fortschritt.anzahlVon(keys),
+        gesamt: keys.length,
+        allesGeschafft: alles,
+        fokus: fokus?.titel ?? "",
+        beendenText: rundenEnde?.text ?? "",
+      },
+      {
+        beiNaechste: () => starteRunde({ behalte: true }),
+        beiBeenden: () => beendeRunde(),
+        beiVonVorn: async () => {
+          await fortschritt.bereit;
+          fortschritt.vergiss(keys);
+          return starteRunde({ behalte: true });
+        },
+      },
+    );
+    zeigeStand();
+  }
+
+  /** Aktuelle Frage des Stapels stellen. Ist ihre Ebene aus, wird sie erst eingeschaltet. */
+  async function stelleFrage() {
+    const nr = ++lauf;
+    const key = aktuelle(stapel);
+    if (key === null) return zeigeEnde(false);
+    let struktur;
+    let fragenDaten;
+    if (key.startsWith(FOKUS_PRAEFIX)) {
+      ({ struktur, daten: fragenDaten } = fokusFrage(fokus, key, kontext.nachId));
+    } else {
+      // Im Fokus wird die Seite des Fokus gefragt (beide Körperseiten zählen als eine Struktur).
+      const alleIds = idsVon.get(key);
+      const ids = fokus ? alleIds.filter((id) => fokus.ids.has(id)) : alleIds;
+      struktur = kontext.nachId.get((ids.length ? ids : alleIds)[Math.floor(zufall() * (ids.length || alleIds.length))]);
+    }
+    const ebene = EBENE_DER_ART[struktur.typ];
+    if (!atlas.ebenenAn()[ebene]) {
+      const ok = await atlas.zeigeEbene(ebene, true);
+      if (nr !== lauf) return;
+      if (!ok) {
+        // Der Vorrat stammt aus geladenen Ebenen: scheitert das Einschalten, ist etwas grundsätzlich kaputt.
+        beendeRunde();
+        meldung = "Die Runde wurde beendet, weil eine Ebene nicht geladen werden konnte.";
+        return zeigeStand();
+      }
+    }
+    fragenDaten ??= frage(struktur, kontext.nachId);
+    aktuell = struktur.id;
+    // Im Fokus fliegt die Kamera nicht zur Struktur, sondern bleibt auf dem Fokus-Bereich; die Struktur leuchtet.
+    const zeigeStruktur = () => atlas.waehle(struktur.id, { fliegen: !fokus, karte: false, schild: false, ohneGebiet: true, glimm: Boolean(fokus) });
+    const nachBlatt = () => {
+      // Knochenfragen: der Knochen isoliert, im freien Bereich über dem Blatt gerahmt (nach dem Blatt steht dieser fest)
+      const isoliert = atlas.quizZeige?.(struktur);
+      if (!fokus) return isoliert;
+      if (!isoliert) atlas.fokusRahmen?.();
+      atlas.fokusRing?.(struktur);
+      return true;
+    };
+    arten.stelle({
+      struktur,
+      fragenDaten,
+      runde: true,
+      key,
+      nurFrei: key.startsWith(FOKUS_PRAEFIX), // die Zusatzfragen des Fokus (Listen) bleiben Freitext
+      zeigeStruktur,
+      nachBlatt,
+      nachAntwort: () => nachBlatt() || atlas.quizRahme?.(struktur),
+      beiErgebnis: (ergebnis) => {
+        const weiter = (richtig) => {
+          if (richtig) fortschritt.merke(key);
+          lauf += 1;
+          stapel = beantworte(stapel, richtig, zufall);
+          return fertig(stapel) ? zeigeEnde(false) : stelleFrage();
+        };
+        if (ergebnis.nurNote) {
+          // Karteikarte: die Note ist die Wertung („Nochmal“ zählt wie falsch)
+          fortschritt.bewerte(key, ergebnis.nurNote, { ausgang: fortschritt.karte(key) });
+          fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: ergebnis.nurNote !== "nochmal" });
+          return weiter(ergebnis.nurNote !== "nochmal");
+        }
+        loeseAuf(struktur, fragenDaten, ergebnis.antworten, weiter, ergebnis);
+      },
+    });
+    zeigeStand();
+  }
+
+  /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. Mit `{ schluessel: [...] }` nur aus diesen
+   *  (Kapitel-Quiz, „Wiederholen“); `{ behalte: true }` führt eine solche Runde fort („Nächste 10“). */
+  async function starteRunde(optionen = {}) {
+    if (!an || startet) return;
+    if (!optionen.behalte) runden = Array.isArray(optionen.schluessel) ? new Set(optionen.schluessel) : null;
+    // Erst den gespeicherten Fortschritt abwarten: sonst würde Geschafftes noch einmal gefragt. Der Knopf zeigt sofort
+    // einen Ladezustand; nach `startZeit` ms ohne Antwort bricht der Start mit einem Hinweis ab.
+    startet = true;
+    meldung = "";
+    zeigeStand();
+    let uhr;
+    let rechtzeitig;
+    try {
+      rechtzeitig = await Promise.race([
+        fortschritt.bereit.then(() => true),
+        new Promise((fertig) => (uhr = setTimeout(() => fertig(false), startZeit))),
+      ]);
+    } finally {
+      clearTimeout(uhr);
+      startet = false;
+    }
+    if (!an) return;
+    if (!rechtzeitig) {
+      meldung = START_ABBRUCH;
+      return zeigeStand();
+    }
+    const schluesselListe = bereichSchluessel();
+    if (!schluesselListe.length) return zeigeStand();
+    const faellig = fortschritt.faellige(schluesselListe);
+    const neue = fortschritt.neue(schluesselListe);
+    lauf += 1;
+    meldung = "";
+    if (fokus) {
+      // Ebenen laden und die Ansicht auf den Fokus stellen, bevor die erste Frage kommt (der Knopf zeigt den Ladering).
+      const nr = lauf;
+      startet = true;
+      zeigeStand();
+      try {
+        await atlas.fokusAn?.(fokus);
+      } finally {
+        startet = false;
+      }
+      if (!an || nr !== lauf) return;
+    }
+    runde = true;
+    ui.quizKarte.verberge();
+    atlas.setzeTippZiel(() => {}); // Tipps wählen in der Runde nichts
+    if (!faellig.length && !neue.length) {
+      stapel = null;
+      return zeigeEnde(true);
+    }
+    stapel = neuerStapelGeordnet(faellig, neue, zufall);
+    return stelleFrage();
+  }
+
+  /** Runde zu einem Knochen oder Gelenk: nur Fragen aus dem Pool des Fokus. false, wenn es dazu nichts zu fragen gibt. */
+  async function starteFokus(id) {
+    if (!an || startet) return false;
+    const pool = fokusDaten.pool(id);
+    if (!pool || !pool.schluessel.length) return false;
+    if (runde) raeume();
+    fokus = pool;
+    await starteRunde();
+    if (!runde && fokus === pool) {
+      fokus = null; // der Start kam nicht zustande (Speicher antwortet nicht): nichts bleibt im Fokus hängen
+      atlas.fokusAus?.();
+    }
+    return runde;
+  }
+
+  /** Treffer für „Fokus wählen“: Knochen und Gelenke, die zum Text passen (ohne Text die ersten), mit ihrem Stand. */
+  function fokusTreffer(text = "", max = 30) {
+    const suche = normalisiere(text);
+    const treffer = fokusDaten
+      .liste()
+      .map((e) => {
+        const namen = e.suchen.filter(Boolean).map(normalisiere);
+        const rang = !suche ? 2 : namen.some((n) => n.startsWith(suche)) ? 0 : namen.some((n) => n.includes(suche)) ? 1 : 3;
+        return { e, rang };
+      })
+      .filter(({ rang }) => rang < 3)
+      .sort((a, b) => a.rang - b.rang || (a.e.art === b.e.art ? 0 : a.e.art === "gelenk" ? -1 : 1))
+      .slice(0, max);
+    return treffer.map(({ e }) => {
+      const pool = fokusDaten.pool(e.id);
+      const gesamt = pool?.schluessel.length ?? 0;
+      return { id: e.id, art: e.art, latein: e.latein, deutsch: e.deutsch, geschafft: pool ? fortschritt.anzahlVon(pool.schluessel) : 0, gesamt };
+    });
+  }
+
+  /** Runde beenden: zurück ins freie Üben; Geschafftes bleibt. */
+  function beendeRunde() {
+    if (!runde) return;
+    const danach = rundenEnde?.beiEnde;
+    runden = null;
+    raeume();
+    if (an) atlas.setzeTippZiel((id) => tipp(id));
+    zeigeStand();
+    danach?.();
+  }
+
+  /** Alles Geschaffte vergessen (alle abfragbaren Strukturen aller Ebenen). Eine laufende Runde endet. Gibt die
+   *  Momentaufnahme vor dem Löschen zurück (für `stelleWiederHer`). */
+  async function setzeZurueck() {
+    await fortschritt.bereit;
+    const vorher = fortschritt.momentaufnahme();
+    beendeRunde();
+    fortschritt.vergiss(alleSchluessel);
+    // auch die zusätzlichen Fokus-Fragen („Welcher Muskel entspringt an …?“)
+    fortschritt.vergiss(fokusDaten.liste().flatMap((e) => [...(fokusDaten.pool(e.id)?.extra.keys() ?? [])]));
+    zeigeStand();
+    return vorher;
+  }
+
+  /** Das Zurücksetzen rückgängig machen. */
+  function stelleWiederHer(momentaufnahme) {
+    fortschritt.stelleWiederHer(momentaufnahme);
+    zeigeStand();
+  }
+
+  function setzeAn(neu) {
+    neu = Boolean(neu);
+    if (neu === an) return;
+    atlas.huellenRuhen?.("quiz", neu);
+    if (neu) {
+      an = true;
+      ui.setzeQuiz(true);
+      aktuell = null;
+      ui.quizKarte.verberge();
+      atlas.waehle(null);
+      atlas.setzeTippZiel((id) => tipp(id));
+      zeigeStand();
+    } else {
+      raeume();
+      meldung = "";
+      an = false;
+      atlas.setzeTippZiel(null);
+      ui.setzeQuiz(false);
+    }
+  }
+
+  return {
+    an: () => an,
+    setzeAn,
+    tipp,
+    aktuelleId: () => aktuell,
+    starteRunde,
+    /** Für „Heute“: Knopftext am Stapelende und Rückruf nach dem Ende der Runde ({ text, beiEnde }). */
+    setzeRundenEnde: (ende) => (rundenEnde = ende),
+    starteFokus,
+    fokusTreffer,
+    fokusDaten,
+    fokusId: () => fokus?.id ?? null,
+    /** Antwortart des Geräts („zeigen“, „chips“, „karte“, „frei“); gilt ab der nächsten Frage. */
+    antwortart: () => arten.art(),
+    setzeAntwortart: (art) => arten.setzeArt(art),
+    beendeRunde,
+    setzeZurueck,
+    stelleWiederHer,
+    /** Zahl der abfragbaren Strukturen (alle Ebenen): so viele löscht „Fortschritt zurücksetzen“. */
+    anzahl: () => alleSchluessel.length,
+    /** Stand der Leiste neu zeigen (nach einem Ebenenwechsel). */
+    aktualisiere: zeigeStand,
+  };
+}

@@ -1,4 +1,5 @@
 import json
+import re
 import struct
 from pathlib import Path
 
@@ -17,10 +18,12 @@ from pipeline.geometrie import (
     naechster_oberflaechenpunkt,
     punktnormalen,
     signiertes_volumen,
+    strahltreffer,
     stufen_fuer,
+    ueber_legen,
     unterhalb,
 )
-from pipeline.inhalte import Punkt
+from pipeline.inhalte import Punkt, lade_inhalte
 from pipeline.zanatomy import faecher, weltgeometrie
 from pipeline.zwillinge import mit_zwillingen
 
@@ -70,6 +73,13 @@ def test_bereinigen():
     assert np.array_equal(pb, TETRA_P) and np.array_equal(db, TETRA_D)
 
 
+def test_bereinigen_nimmt_werte_je_punkt_mit():
+    # z. B. den Sehnenanteil: Er bleibt bei seinem Punkt, lose Punkte fallen mit ihm weg
+    werte = np.array([7.0, 0.0, 0.25, 0.5, 1.0])
+    pb, db, wb = bereinigen(np.vstack([[[9, 9, 9]], TETRA_P]), TETRA_D + 1, werte)
+    assert np.array_equal(pb, TETRA_P) and np.array_equal(db, TETRA_D) and np.array_equal(wb, werte[1:])
+
+
 def test_bereinigen_flosse():
     # Kreuzbein: an drei Kanten mit schon zwei Flächen hängt ein hauchdünnes drittes Dreieck (≤ 0,06 mm²).
     # Die Loop-Unterteilung braucht höchstens zwei Flächen je Kante: dort fällt die kleinste weg, egal wo sie steht.
@@ -97,6 +107,35 @@ def test_punktnormalen():
     assert np.allclose(punktnormalen(TETRA_P, TETRA_D)[0], -np.ones(3) / 3**0.5)  # Ecke im Ursprung zeigt nach außen
 
 
+def _faecher_mit_splitter():
+    """Fächer aus sechs Dreiecken um den Ursprung (nach +z) und ein Splitter am Ursprung: fast 180° Winkel dort,
+    kaum Fläche, steht senkrecht (nach −y), wie ein flachgedrücktes Stufendreieck nach dem Verschieben."""
+    ring = [(np.cos(w), np.sin(w), 0.0) for w in np.arange(6) * np.pi / 3]
+    p = np.array([(0.0, 0.0, 0.0), *ring, (0.5, 0.0, 0.01), (-0.5, 0.0, 0.01)])
+    d = np.array([(0, 1 + i, 1 + (i + 1) % 6) for i in range(6)] + [(0, 7, 8)])
+    return p, d
+
+
+def test_punktnormalen_nach_flaeche():
+    # Nach Winkel gewichtet zieht der Splitter die Normale am Ursprung schräg (dunkler Fleck beim Schattieren);
+    # nach Fläche gewichtet zählt er kaum. Nur die genannten Punkte werden nach Fläche gewichtet.
+    p, d = _faecher_mit_splitter()
+    winkel = punktnormalen(p, d)
+    flaeche = punktnormalen(p, d, nach_flaeche=np.arange(len(p)) == 0)
+    assert winkel[0, 2] < 0.95
+    assert np.allclose(flaeche[0], [0.0, 0.0, 1.0], atol=0.01)
+    assert np.array_equal(flaeche[1:], winkel[1:])
+
+
+def test_glb_normalen_nach_flaeche(tmp_path):
+    # Ein fünfter Eintrag je Teil: Punkte, deren Normale nach Fläche statt nach Winkel gewichtet wird
+    p, d = _faecher_mit_splitter()
+    maske = np.arange(len(p)) == 0
+    schreibe_glb([("a", p, d, np.zeros(len(p)), maske)], tmp_path / "t.glb")
+    normalen = trimesh.load(tmp_path / "t.glb", process=False).geometry["a"].vertex_normals
+    assert np.allclose(normalen, punktnormalen(p, d, nach_flaeche=maske), atol=1e-6)
+
+
 def test_glb_leise(tmp_path, caplog):
     # Ohne scipy fiel trimesh für die Normalen auf eine langsame Schleife zurück und meldete je Knochen
     # einen Traceback (Bau: 58 s); schreibe_glb gibt die Normalen selbst mit.
@@ -112,12 +151,67 @@ def test_glb_knoten(tmp_path):
     assert all("NORMAL" in prim["attributes"] for m in gltf["meshes"] for prim in m["primitives"])
 
 
+def test_glb_sehnenanteil_als_punktfarbe(tmp_path):
+    # Ein vierter Eintrag je Teil (Sehnenanteil 0 bis 1 je Punkt) wird COLOR_0: grau, Rot = Anteil
+    anteil = np.array([0.0, 0.25, 0.5, 1.0])
+    schreibe_glb([("a", TETRA_P, TETRA_D, anteil), ("b", TETRA_P + 2, TETRA_D)], tmp_path / "t.glb")
+    gltf = _gltf_json(tmp_path / "t.glb")
+    farbig = {m["name"]: "COLOR_0" in m["primitives"][0]["attributes"] for m in gltf["meshes"]}
+    assert farbig == {"a": True, "b": False}
+    farben = trimesh.load(tmp_path / "t.glb").geometry["a"].visual.vertex_colors
+    assert np.array_equal(farben[:, 0], np.round(anteil * 255)) and (farben[:, 0] == farben[:, 1]).all()
+
+
+def _wuerfel_netz():
+    """Würfel −0,5…0,5 in jeder Achse, Flächen nach außen."""
+    w = trimesh.creation.box(extents=[1.0, 1.0, 1.0])
+    return np.asarray(w.vertices, dtype=np.float64), np.asarray(w.faces, dtype=np.int32)
+
+
+def _stange():
+    """Geschlossene, fein unterteilte Stange x −0,3…0,3, y −3…3, z −0,2…0,2: läuft mitten durch den Würfel."""
+    s = trimesh.creation.box(extents=[0.6, 6.0, 0.4])
+    for _ in range(5):
+        s = s.subdivide()
+    return np.asarray(s.vertices, dtype=np.float64), np.asarray(s.faces, dtype=np.int32)
+
+
+def test_strahltreffer():
+    wp, wd = _wuerfel_netz()
+    # Gerade in z durch den Würfel: Treffer bei z = −0,5 und +0,5, als Abstand vom Ursprung in Richtung (beide Seiten)
+    t = strahltreffer(np.array([[0.1, 0.2, 0.0], [2.0, 0.0, 0.0]]), np.array([0.0, 0.0, 1.0]), wp, wd)
+    assert np.allclose(sorted(t[0]), [-0.5, 0.5]) and len(t[1]) == 0
+
+
+def test_ueber_legen_spannt_die_stange_ueber_den_wuerfel():
+    wp, wd = _wuerfel_netz()
+    p, d = _stange()
+    neu = ueber_legen(p, d, wp, wd, nach=(0.0, 0.0, 1.0), abstand=0.05, dicke=0.1, weite=1.0)
+    assert np.array_equal(neu[:, :2], p[:, :2])  # nur in Blickrichtung verschoben
+    ueber = (np.abs(p[:, 0]) < 0.5) & (np.abs(p[:, 1]) < 0.5)  # in Blickrichtung über dem Würfel
+    assert (neu[ueber, 2] >= 0.55 - 1e-9).all()  # davor, mit Abstand
+    assert (neu[ueber, 2] <= 0.65 + 1e-9).all()  # als dünne Platte (Abstand + Dicke)
+    fern = np.abs(p[:, 1]) > 2.5
+    assert np.array_equal(neu[fern], p[fern])  # weit weg bleibt alles
+    # Übergang als Rampe: zwischen Würfel und fernem Teil liegt die Vorderseite der Stange dazwischen
+    vorne = p[:, 2] > 0.19
+    rampe = vorne & (np.abs(p[:, 1]) > 0.8) & (np.abs(p[:, 1]) < 1.0)
+    assert (neu[rampe, 2] > 0.2).all() and (neu[rampe, 2] < 0.65).all()
+    # ohne Knick und Kerbe: Die Mittellinie der Vorderseite fällt von der Platte stetig zum fernen Teil ab
+    mitte = vorne & (np.abs(p[:, 0]) < 1e-9) & (p[:, 1] >= 0)
+    hoehe = neu[mitte][np.argsort(p[mitte, 1]), 2]
+    assert (np.diff(hoehe) <= 1e-9).all()
+    assert np.diff(hoehe).min() > -0.1  # keine Stufe: je Schritt (0,19) höchstens 0,1 tiefer, über die ganze Weite verteilt
+    # Volumen bleibt positiv (keine Fläche umgeklappt)
+    assert signiertes_volumen(neu, d) > 0
+
+
 def test_budget():
     # Plan: höchstens 350 000 Dreiecke und 8 MB für das ausgelieferte Modell
     assert MODELL.stat().st_size <= 8_000_000
     gltf = _gltf_json(MODELL)
     dreiecke = sum(gltf["accessors"][p["indices"]]["count"] // 3 for m in gltf["meshes"] for p in m["primitives"])
-    assert dreiecke <= 350_000
+    assert dreiecke <= 860_000  # Stufe 6a: Arm, Hand, Wirbelsäule, Brustkorb (800 000); P5: Schädel und Zungenbein (+ rund 30 000)
     bericht = WURZEL / "build" / "knochen_bericht.json"
     if bericht.exists():  # nach einem Bau (build/ ist nicht eingecheckt): Modell und Bericht passen zusammen.
         # gltfpack vereinfacht leicht (-si 0.94), damit beide Beine ins Budget passen.
@@ -130,7 +224,14 @@ def test_modell_knoten(inhalte_roh):
     # hängt als unbenannter Kindknoten (mit der Rückrechnung in Meter) darunter.
     knoten = _gltf_json(MODELL)["nodes"]
     benannt = {n["name"]: n for n in knoten if "name" in n}
-    assert set(benannt) == {k.id for k in mit_zwillingen(inhalte_roh).knochen}
+    erwartet = {k.id: k for k in mit_zwillingen(inhalte_roh).knochen}
+    # Stufe 6a: die neuen Knochen von Arm und Rumpf kommen erst mit dem Bau (Task 4) ins Modell; bis dahin darf das
+    # Modell sie nicht haben, danach muss es alle haben.
+    neu = {i for i, k in erwartet.items()
+           if k.region in ("Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb")
+           or re.match(r"vertebra-(c\d|th([1-9]|1[01])$)", i)}
+    assert set(benannt) <= set(erwartet) and set(erwartet) - neu <= set(benannt)
+    assert not (set(benannt) & neu) or set(benannt) == set(erwartet)
     assert all(("mesh" in n) + sum("mesh" in knoten[c] for c in n.get("children", [])) == 1 for n in benannt.values())
 
 
@@ -212,7 +313,9 @@ def test_linke_knochen_wie_rechte():
         pytest.skip("build/knochen_bericht.json fehlt: erst pipeline/build_knochen.py laufen lassen")
     knochen = json.loads(pfad.read_text(encoding="utf-8"))["knochen"]
     rechte = [k for k in knochen if k.endswith("-r")]
-    assert len(rechte) == 32 and len(knochen) == 72
+    inhalte = lade_inhalte(WURZEL / "content" / "knochen.toml")
+    assert len(rechte) == sum(k.id.endswith("-r") for k in inhalte.knochen)
+    assert len(knochen) == len(mit_zwillingen(inhalte).knochen)
     for k in rechte:
         links = knochen[k[:-2] + "-l"]
         assert links["dreiecke"] == knochen[k]["dreiecke"] and links["zanatomy"].endswith(".l"), k
@@ -245,10 +348,10 @@ def test_geometrie_helfer():
     assert signiertes_volumen(WUERFEL, d[:, ::-1]) == pytest.approx(-1.0)
     p, d = _rohr()
     p2, d2 = unterhalb(p, d, 2.5)
-    assert len(p2) == 36 and len(d2) == 48 and (p2[:, 1] < 2.5).all()
+    assert p2[:, 1].max() == pytest.approx(2.5)  # glatt durch die Dreiecke geschnitten, nicht um sie herum
     assert d2.max() < len(p2)
     p3, d3 = loecher_schliessen(p2, d2)
     assert _randkanten(d3) == 0
-    assert signiertes_volumen(p3, d3) == pytest.approx(6.0)  # Zwölfeck (Fläche 3) mal Höhe 2
+    assert signiertes_volumen(p3, d3) == pytest.approx(7.5)  # Zwölfeck (Fläche 3) mal Höhe 2,5
     w = faecher(WUERFEL_FLAECHEN, WUERFEL)
     assert signiertes_volumen(einruecken(WUERFEL, w, 0.1), w) < 1.0

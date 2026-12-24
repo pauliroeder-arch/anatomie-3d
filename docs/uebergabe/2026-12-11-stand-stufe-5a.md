@@ -364,3 +364,76 @@ Frühere Stufen (Details in den Dokumenten unter `docs/pruefung/` und im Git-Ver
      Faszien-Schalter mit den Retinacula am Sprunggelenk, Mm. lumbricales (Modell zeigt nur einen von vier);
    - **5b:** Verlauf und Funktion der übrigen Bänder mit Quelle (erst ins Dokument), Gelenkkapseln,
      Knorpel, Bandscheiben, weitere Bänder.
+
+## 10. Nachtrag (11.12.2026): Sehnen in der Muskelebene
+
+Auf Wunsch der Nutzerin bzw. des Nutzers nach dieser Übergabe ergänzt, außerhalb der Stufe-5a-Tasks, auf
+Branch `claude/gallant-sagan-os2tg2` (von `b98a9ea` abgezweigt) und veröffentlicht: Artefakt-Version
+`1796981658-3d5e` (Stand 3a mit Sehnen). Die Tabelle in Abschnitt 2 nennt noch die Version davor.
+
+- **Fakt:** Z-Anatomy färbt die Sehnen der Muskeln über ein eigenes Material je Fläche (`MATendon`, Name
+  „Tendon“) neben dem Muskelmaterial (z. B. „Biarticular“, „Flexion“). Keine Objekt-Materialien
+  (`Object.matbits`) bei den Muskeln. 37 Muskeln je Seite haben Sehne und Bauch; ohne Sehnenflächen u. a.
+  M. gluteus maximus, M. gluteus minimus, M. piriformis, M. quadratus femoris und die meisten kurzen Fußmuskeln.
+- **Code:**
+  - `BlendFile.flaechenmaterial(objekt)`: Materialname je Polygon (ohne „MA“).
+  - `zanatomy.sehnenanteil(bf, name)`: je Punkt der Anteil angrenzender Flächen mit „Tendon“ (0 bis 1).
+  - `geometrie.bereinigen(punkte, dreiecke, *je_punkt)`: nimmt weitere Werte je Punkt mit.
+  - `build_muskeln.baue_muskeln` liefert `(ID, Punkte, Dreiecke, Sehnenanteil)`; `schreibe_glb` schreibt
+    einen vierten Eintrag als COLOR_0 (grau, Rot = Anteil). gltfpack behält COLOR_0, nur bei reinen Sehnen
+    (überall weiß) nicht; die färbt die App wie bisher über `sehne`.
+  - `viewer.js`: `ebenenMaterial(grund, farbe, rauheit, { sehnenanteil })` mischt die Grundfarbe nach
+    `vColor.r` zur Sehnenfarbe und die Rauheit zu 0,4. Das `#include <color_fragment>` wird dabei ganz ersetzt
+    (die Punktfarbe färbt nie direkt). Reine Sehnen haben jetzt ebenfalls Rauheit 0,4 statt 0,55.
+- **Für Stufe 5a wichtig:** Die Quadrizeps-Netze unter der Patella sind Sehnenflächen und erscheinen jetzt
+  schon silbrig-weiß. Das geplante Lig. patellae (Task 4, aus dem Rectus femoris geschnitten) liegt genau dort.
+- **Größen:** `app/models/muskeln.glb` 2 812 440 B (vorher 2 481 300), `dist/index.html` 6 301 551 B.
+- **Tests:** pytest 156 (+8), `npm test` 55, `npm run e2e` 53 (+1: „Muskeln: Sehnen silbrig-weiß, Muskelbauch rot“).
+
+## 11. Nachtrag (11.12.2026): Sehne des M. rectus femoris über der Patella
+
+Rückmeldung der Nutzerin bzw. des Nutzers: Der Rectus femoris lief unter der Patella; sein sehniger Anteil
+gehört über die Patella gespannt. Gleicher Branch wie Abschnitt 10; veröffentlicht als Artefakt-Version
+`1796983898-6f9e`.
+
+- **Befund (Sonde):** Z-Anatomy führt die Sehne durch und hinter die Patella. In Patellahöhe liegen von
+  495 Punkten des Rectus femoris 245 in der Patella, 111 dahinter, 119 daneben, 20 davor. Zusammenfassung,
+  Abschnitt 2: Patella „eingelagert in Quadricepssehne“.
+- **Code:**
+  - `muskeln.toml`: neues Feld `ueber` (Z-Anatomy-Knochen mit `.r`, links gespiegelt); bisher nur
+    `rectus-femoris-r` mit `["Patella.r"]`. `pruefe_muskeln` verlangt `.r`.
+  - `geometrie.ueber_legen(punkte, dreiecke, hindernis_p, hindernis_d, nach, abstand, dicke, weite, radius)`:
+    verschiebt nur entlang `nach` (+z), nie zurück. (1) Auflage: jeder Punkt mit dem Knochen auf seiner
+    Geraden kommt `abstand` + λ·`dicke` vor dessen Vorderfläche (λ = Lage in der Sehnenschicht, 0 hinten,
+    1 vorn, `lage_im_netz`). (2) Übergang: Verschiebung der übrigen Punkte bis `weite` daneben harmonisch
+    (Jacobi). (3) Mulden der Vorderfläche durch morphologisches Schließen mit einem Paraboloid vom
+    Halbmesser `radius` überbrückt; Punkte mit Normale nach vorn kommen genau auf die geschlossene Fläche.
+    Werte in `build_muskeln.UEBER`: 1 mm, 2 mm, 3 cm, 10 cm.
+  - `geometrie.strahltreffer` (Möller-Trumbore, blockweise), `geometrie.lage_im_netz`.
+  - `punktnormalen(…, nach_flaeche=…)`: diese Punkte nach Fläche statt nach Winkel gewichtet.
+    `baue_muskeln` liefert dafür einen fünften Eintrag je Teil (verschobene Punkte); `schreibe_glb` reicht
+    ihn durch. Grund: Flachgedrückte Stufendreiecke haben fast 180° an einer Ecke und machten nach Winkel
+    dunkle Flecken auf der Platte. Für alle Muskeln nach Fläche wären die Faserrillen der übrigen Sehnen
+    flauer geworden (verglichen auf Prüfbildern), deshalb nur dort.
+- **Fehlversuche (nicht wiederholen):**
+  - „Zelt“ (Boden fällt mit fester Steigung vom Knochen ab): Stufe am Patellarand.
+  - Nur harmonischer Übergang: V-Kerbe über der Patellabasis (bis 4,8 mm), weil die Sehne dort in
+    Z-Anatomy abtaucht und die Basis nach hinten gewölbt ist.
+  - Hebung nach der Normalen statt nach der Lage in der Schicht: Zacken, weil die Sehnenoberfläche
+    Längsrillen hat.
+  - Vorderschicht „nur nach vorn glätten“: neue Dellen auf der Platte.
+- **Rest:** Am Patellaoberrand bleibt eine feine Haarlinie. Dort hat schon das Z-Anatomy-Netz eine Stufe
+  (fast senkrechte Flächen, wo die Sehne in die Basis taucht); nur in z verschoben bleibt deren Lage in der
+  Draufsicht. Ganz weg nur mit Neuvernetzen. Sichtbare, nach hinten gekehrte Fläche im verschobenen Bereich:
+  5,5 mm² (vorher im selben Bereich 6,1 mm²).
+- **Für Stufe 5a wichtig:**
+  - Task 4 (Lig. patellae aus dem Rectus femoris unter der Patellaspitze schneiden) muss aus dem
+    **verschobenen** Netz schneiden (nach `ueber_legen`), sonst passt es nicht mehr: bis 3 cm unter der
+    Patella ist die Sehne jetzt nach vorn gehoben.
+  - Die drei Vasti laufen in Z-Anatomy ebenfalls hinter der Patella (in Patellahöhe dahinter: intermedius
+    194, medialis 115, lateralis 93 Punkte). Noch nicht geändert; mit `ueber` möglich, erst nachfragen.
+- **Tests:** pytest 163 (+7, u. a. `test_rectus_femoris_sehne_liegt_ueber_der_patella`: jeder Punkt vor der
+  Patella mit 1 mm Abstand, keine Kerbe über 2 mm zwischen ihrem vordersten Punkt und 3 cm darüber),
+  `npm test` 55 (Texttest: Seite und LICENSE-DATEN nennen die Änderung), `npm run e2e` 54 (+1: „Muskeln: Die
+  Sehne des M. rectus femoris liegt über der Patella“, gegen das alte Modell rot).
+- **Größen:** `app/models/muskeln.glb` 2 812 452 B, `dist/index.html` 6 302 014 B.

@@ -10,6 +10,7 @@ from __future__ import annotations
 import functools
 import re
 import tomllib
+from urllib.parse import urlparse
 from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any, Callable
@@ -19,8 +20,15 @@ from pipeline.zusammenfassung import Zusammenfassung, normal
 ABSCHNITT_MUSKELN = "3. Muskulatur: Ursprung und Ansatz"
 ABSCHNITT_FEMUR = "Femur: Knochenpunkte und was dort ansetzt"
 ABSCHNITT_NAMEN = "Namen und Gelenkpartner (für die 3D-App ergänzt)"
+ABSCHNITT_NAMEN_OBEN = "Deutsche Namen obere Extremität und Rumpf"
 
-REGIONEN = {"Becken", "Wirbelsäule", "Femur", "Knie", "Unterschenkel", "Fuß"}
+REGIONEN = {
+    "Becken", "Wirbelsäule", "Femur", "Knie", "Unterschenkel", "Fuß",
+    "Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb", "Kopf", "Hals",
+}
+# Strukturen außerhalb des Skripts (Schädel, Hals): Name und Beschreibung brauchen eine Quelle je Karte, und die
+# kommt nur von diesen Seiten. Die Regeln für Strukturen aus dem Skript bleiben unverändert.
+QUELLEN_HOSTS = ("flexikon.doccheck.com", "de.wikipedia.org")
 RADIUS_MM = {"punkt": 10, "linie": 20, "flaeche": 25}  # Vorgabe je Form
 RADIUS_TEIL_MM = 45
 STATUS = {"ungeprüft", "geprüft"}
@@ -52,6 +60,11 @@ class Knochen:
     merke: list[str] = field(default_factory=list)
     teile: list[str] = field(default_factory=list)
     im_skript: bool = False
+    quelle: str = ""  # nur außerhalb des Skripts: Quelle von Name und Beschreibung (Schlüssel in [quellen])
+    beschreibung: str = ""  # Kurzbeschreibung der Karte, nur mit quelle
+    # true: Z-Anatomys linkes Objekt ist kein genaues Spiegelbild des rechten (Os parietale: bis 4 mm Unterschied);
+    # der linke Zwilling entsteht dann aus dem gespiegelten rechten Objekt, damit das Modell spiegelgleich bleibt.
+    links_gespiegelt: bool = False
     aliase: list[str] = field(default_factory=list)
     seite: str = ""  # erzeugt (pipeline/zwillinge.py): „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
@@ -96,6 +109,8 @@ class Punkt:
     beleg: str = ""
     status_links: str = ""  # Status des linken Zwillings
     mittig: bool = False  # auf der Mittellinie: kein Zwilling
+    quelle: str = ""  # nur außerhalb des Skripts: Quelle von Name und Beschreibung (Schlüssel in [quellen])
+    beschreibung: str = ""  # Kurzbeschreibung der Karte, nur mit quelle
     seite: str = ""
     zwilling_von: str = ""
 
@@ -192,17 +207,33 @@ def grundname(name: str) -> str:
 
 
 def _varianten(zelle: str) -> set[str]:
-    """„Grundphalanx (Grundglied)“ gilt als ganze Zelle, als „Grundphalanx“ und als „Grundglied“."""
+    """„Grundphalanx (Grundglied)“ gilt als ganze Zelle, als „Grundphalanx“ und als „Grundglied“.
+
+    Eine Aufzählung mit Komma („Fingergrundglied, Fingermittelglied“) gilt auch gliedweise.
+    """
     treffer = _KLAMMER.fullmatch(zelle)
-    return {zelle, *(treffer.groups() if treffer else ())}
+    ganz = {zelle, *(treffer.groups() if treffer else ())}
+    return ganz | {teil for v in ganz for teil in v.split(", ") if teil}
+
+
+def _grundformen(name: str) -> list[str]:
+    """Namen, unter denen die Namenstabelle einen Eintrag führen kann: „Os metacarpi II“ → „Os metacarpi“,
+    „Ossa metacarpi“ (Einzahl des Mehrzahl-Eintrags); „Phalanx proximalis manus I“ → „Phalanx proximalis“."""
+    grund = grundname(name)
+    ohne_seite = re.sub(r"\s+manus$", "", grund)
+    mehrzahl = re.sub(r"^Os\s", "Ossa ", ohne_seite)
+    return list(dict.fromkeys([grund, ohne_seite, mehrzahl]))
 
 
 @functools.lru_cache(maxsize=None)
 def _namenstabelle(zf: Zusammenfassung) -> tuple[frozenset[str], frozenset[str]]:
-    """Lateinische und deutsche Namen der Namenstabelle (Abschnitt 2)."""
-    (tabelle,) = [t for t in zf.tabellen(ABSCHNITT_NAMEN) if t.kopf[:2] == ["Latein", "Deutsch"]]
-    latein = frozenset(v for z in tabelle.zeilen for v in _varianten(z[0]))
-    deutsch = frozenset(v for z in tabelle.zeilen for v in _varianten(z[1]))
+    """Lateinische und deutsche Namen der Namenstabellen (Abschnitt 2 und Abschnitt 2b)."""
+    tabellen = [
+        t for ueberschrift in (ABSCHNITT_NAMEN, ABSCHNITT_NAMEN_OBEN)
+        for t in zf.tabellen(ueberschrift) if t.kopf[:2] == ["Latein", "Deutsch"]
+    ]
+    latein = frozenset(v for t in tabellen for z in t.zeilen for v in _varianten(z[0]))
+    deutsch = frozenset(v for t in tabellen for z in t.zeilen for v in _varianten(z[1]))
     return latein, deutsch
 
 
@@ -215,9 +246,12 @@ def _femurzeilen(zf: Zusammenfassung) -> dict[str, str]:
 
 @functools.lru_cache(maxsize=None)
 def _muskelzeilen(zf: Zusammenfassung) -> tuple[tuple[str, str, str], ...]:
-    """(Muskel, U-Zelle, A-Zelle) aus allen Tabellen von Abschnitt 3 mit Ursprung und Ansatz."""
+    """(Muskel, U-Zelle, A-Zelle) aus allen Tabellen von Abschnitt 3 und den Gruppen von 3b mit Ursprung und Ansatz."""
+    from pipeline.muskeln import OBERE_GRUPPEN  # erst hier: pipeline.muskeln importiert dieses Modul
+
     zeilen: list[tuple[str, str, str]] = []
-    for tabelle in zf.tabellen(ABSCHNITT_MUSKELN):
+    tabellen = [*zf.tabellen(ABSCHNITT_MUSKELN), *(t for gruppe in OBERE_GRUPPEN for t in zf.tabellen(gruppe))]
+    for tabelle in tabellen:
         spalte = {kopf.split(" ")[0]: i for i, kopf in enumerate(tabelle.kopf)}
         if "Ursprung" not in spalte or "Ansatz" not in spalte:
             continue
@@ -257,8 +291,9 @@ def latein_beleg(eintrag: Knochen | Teil | Punkt, zf: Zusammenfassung) -> str:
     """Wo der lateinische Name belegt ist; leer, wenn nirgends."""
     if zf.enthaelt_wort(eintrag.latein):
         return "Zusammenfassung"
-    if grundname(eintrag.latein) in _namenstabelle(zf)[0]:
-        return f"Namenstabelle: {grundname(eintrag.latein)}"
+    for grund in _grundformen(eintrag.latein):
+        if grund in _namenstabelle(zf)[0]:
+            return f"Namenstabelle: {grund}"
     beleg = getattr(eintrag, "beleg", "")
     if beleg and zf.enthaelt(beleg):
         return f"Beleg: {normal(beleg)}"
@@ -355,8 +390,12 @@ def _pruefe_anker(e: Teil | Punkt, eigene_knochen: list[str], melde: Callable[[s
             if set(a) != {"spiegel"} or not e.zwilling_von or a["spiegel"] != e.zwilling_von:
                 melde(f"{e.id}: Spiegel-Anker gibt es nur am linken Zwilling, auf sein Original: {a}")
         elif "merkmal" in a:
-            if set(a) != {"merkmal"} or not isinstance(a["merkmal"], str) or not a["merkmal"].strip():
+            # gespiegelt = true: Z-Anatomy beschriftet das Merkmal auf der linken Seite eines einzelnen (unpaarigen)
+            # Knochens; das Original steht rechts, also wird die Lage an x = 0 gespiegelt.
+            if (set(a) - {"gespiegelt"}) != {"merkmal"} or not isinstance(a["merkmal"], str) or not a["merkmal"].strip():
                 melde(f"{e.id}: Merkmal-Anker braucht genau einen Merkmalnamen: {a}")
+            elif "gespiegelt" in a and a["gespiegelt"] is not True:
+                melde(f"{e.id}: gespiegelt darf nur true sein: {a}")
         elif a.get("regel") == "extrem":
             rest = set(a) - {"regel", "knochen", "richtung", "box", "nahe", "nahe_mm"}
             if rest:
@@ -388,6 +427,25 @@ def _pruefe_anker(e: Teil | Punkt, eigene_knochen: list[str], melde: Callable[[s
                     melde(f"{e.id}: nahe_mm muss eine positive Zahl sein")
         else:
             melde(f"{e.id}: unbekannte Ankerart: {a}")
+
+
+def _pruefe_ausserhalb(e: Knochen | Punkt, quellen: dict, melde: Callable[[str], None]) -> None:
+    """Eintrag außerhalb des Skripts: ohne Quelle keine Beschreibung; mit Quelle muss sie zu einer erlaubten Seite
+    zeigen und die Beschreibung da sein. Name und Beschreibung stammen dann beide aus dieser Quelle."""
+    if not e.quelle:
+        if e.beschreibung:
+            melde(f"{e.id}: Beschreibung ohne Quelle")
+        return
+    if isinstance(e, Knochen) and e.im_skript:
+        melde(f"{e.id}: quelle nur für Einträge außerhalb des Skripts (im_skript = false)")
+    if e.quelle not in quellen:
+        melde(f"{e.id}: unbekannte Quelle „{e.quelle}“")
+    elif urlparse(str(quellen[e.quelle].get("url", ""))).hostname not in QUELLEN_HOSTS:
+        melde(f"{e.id}: Quelle „{e.quelle}“ nicht von {' oder '.join(QUELLEN_HOSTS)}")
+    if not e.beschreibung.strip():
+        melde(f"{e.id}: Beschreibung fehlt (Quelle {e.quelle})")
+    if not e.latein:
+        melde(f"{e.id}: lateinischer Name fehlt")
 
 
 def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
@@ -428,7 +486,9 @@ def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
         if k.merke and not k.im_skript:
             melde(f"{k.id}: merke-Zeilen, aber im_skript = false")
         if not k.zwilling_von:
-            _pruefe_namen(k, zf, quellen, melde)
+            _pruefe_ausserhalb(k, quellen, melde)
+            if not k.quelle:
+                _pruefe_namen(k, zf, quellen, melde)
             _pruefe_merke(k, zf, melde)
         for t in k.teile:
             if t not in teile:
@@ -462,7 +522,9 @@ def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
         _pruefe_status_und_radius(p, melde)
         _pruefe_status_links(p, melde)
         if not p.zwilling_von:
-            _pruefe_namen(p, zf, quellen, melde)
+            _pruefe_ausserhalb(p, quellen, melde)
+            if not p.quelle:
+                _pruefe_namen(p, zf, quellen, melde)
         _pruefe_anker(p, p.knochen, melde)
         if p.femur_tabelle and normal(p.femur_tabelle) not in femur:
             melde(f"{p.id}: femur_tabelle „{p.femur_tabelle}“ ohne passende Zeile der Femur-Tabelle")
@@ -555,6 +617,11 @@ def _seite(e: Knochen | Teil | Punkt) -> dict[str, str]:
     return {"seite": e.seite} if e.seite else {}
 
 
+
+def _ohne_minus_null(anker: list[list[float]]) -> list[list[float]]:
+    """-0.0 wird 0.0 (mittige Punkte): JSON kennt -0, die eingebettete Seite schreibt 0."""
+    return [[x + 0.0 for x in punkt] for punkt in anker]
+
 def baue_strukturen(
     inhalte: Inhalte, zf: Zusammenfassung, anker: dict[str, list[list[float]]], alle: bool = False
 ) -> dict[str, Any]:
@@ -571,7 +638,10 @@ def baue_strukturen(
 
     for k in inhalte.knochen:
         gelenkzeile, gelenkquellen = _gelenkzeile(k, inhalte.gelenke, knochen)
-        if k.im_skript:
+        if k.quelle:  # außerhalb des Skripts, Beschreibung aus der eigenen Quelle
+            kern = [f"**Beschreibung:** {k.beschreibung}"]
+            mehr = [gelenkzeile] if gelenkzeile else []
+        elif k.im_skript:
             kern = [*([gelenkzeile] if gelenkzeile else []), *k.merke[:2]]
             mehr = k.merke[2:]
         else:
@@ -588,7 +658,7 @@ def baue_strukturen(
             "id": k.id, "typ": "knochen", "ebene": "knochen",
             "latein": k.latein, "deutsch": k.deutsch, "region": k.region, **_seite(k),
             "kern": kern, "mehr": mehr, "listen": listen, "hinweis": "",
-            "quellen": _ohne_doppelte(["zusammenfassung", k.deutsch_quelle, *gelenkquellen]),
+            "quellen": _ohne_doppelte([k.quelle] if k.quelle else ["zusammenfassung", k.deutsch_quelle, *gelenkquellen]),
             "suchbegriffe": list(k.aliase), "im_skript": k.im_skript,
         })
 
@@ -598,7 +668,7 @@ def baue_strukturen(
         strukturen.append({
             "id": t.id, "typ": "teil", "ebene": "knochen",
             "latein": t.latein, "deutsch": t.deutsch, "region": k.region, **_seite(t),
-            "knochen": [k.id], "anker": anker[t.id],
+            "knochen": [k.id], "anker": _ohne_minus_null(anker[t.id]),
             "radius": (t.radius_mm if t.radius_mm is not None else RADIUS_TEIL_MM) / 1000,
             "kern": [*t.merke, f"**Knochen:** {k.latein}"], "mehr": [],
             "listen": [{"titel": "Knochenpunkte", "ids": ids}] if ids else [],
@@ -608,19 +678,19 @@ def baue_strukturen(
         })
 
     for p in punkte:
-        kern = _bezugszeilen(p, zf)
+        kern = [f"**Beschreibung:** {p.beschreibung}", *_bezugszeilen(p, zf)] if p.quelle else _bezugszeilen(p, zf)
         if p.tastbar:
             kern.append("**Tastbar:** ja")
         kern.append("**Knochen:** " + ", ".join(knochen[i].latein for i in p.knochen))
         strukturen.append({
             "id": p.id, "typ": "punkt", "ebene": "knochen",
             "latein": p.latein, "deutsch": p.deutsch, "region": knochen[p.knochen[0]].region, **_seite(p),
-            "knochen": list(p.knochen), "form": p.form, "anker": anker[p.id],
+            "knochen": list(p.knochen), "form": p.form, "anker": _ohne_minus_null(anker[p.id]),
             "radius": (p.radius_mm if p.radius_mm is not None else RADIUS_MM[p.form]) / 1000,
             "kern": kern, "mehr": [], "listen": [],
             "hinweis": HINWEIS_AUSDEHNUNG if p.form in ("linie", "flaeche") else "",
-            "quellen": _ohne_doppelte(["zusammenfassung", p.deutsch_quelle]),
-            "suchbegriffe": list(p.aliase), "im_skript": True,
+            "quellen": [p.quelle] if p.quelle else _ohne_doppelte(["zusammenfassung", p.deutsch_quelle]),
+            "suchbegriffe": list(p.aliase), "im_skript": not p.quelle,
         })
 
     return {
