@@ -4,11 +4,12 @@
 import { baueMuskelnamen, bewegungsgruppen, erkenneMuskeln, muskelgruppen } from "./aufzaehlen.js";
 import { baueBewertungskontext } from "./bewertung.js";
 import { ladeEngstellen } from "./engstellen.js";
+import { gehoertZumGelenk, gelenkGespraech, GELENKE } from "./gelenkfragen.js";
 import { imStoff, kapitelAus, kapitelId, terminVon } from "./heute.js";
 import { tagVon } from "./leitner.js";
 import { haeufigsteLuecke, leseLuecken, mitGespraech, zaehleLuecken } from "./luecken.js";
 import { schluessel } from "./pruefen.js";
-import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, loesung, planeGespraech } from "./pruefung.js";
+import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
 import { gruppeVon } from "./region.js";
 import { erstelleZeigen } from "./zeigen.js";
@@ -30,6 +31,7 @@ const SYMBOL = {
   vorab: "M4.5 12.5 9.5 17.5 19.5 6.5",
   verwechslung: "M7 8h11l-3-3M17 16H6l3 3",
   ueberzaehlig: "M12 6v7M12 17v.5",
+  weitere: "M12 6v12M6 12h12",
   teilweise: "M4 13c2.5-4 4.500-4 6.500 0s4 4 6.500 0",
 };
 
@@ -325,17 +327,53 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   // ---------- Muskelgruppen aufzählen ----------
   let alleGruppen = null;
   let muskelnamen = null;
-  /** Gruppen für dieses Gespräch: im Kapitel eine, querbeet eine ab 10 und zwei ab 30 Minuten; nie außerhalb des Stoffs. */
-  function gruppenFuer(liste) {
-    const zahl = wahl.thema === "kapitel" ? 1 : wahl.thema === "querbeet" ? (wahl.dauer >= GENERALPROBE ? 2 : wahl.dauer >= 10 ? 1 : 0) : 0;
+  /** Gruppen für dieses Gespräch: im Kapitel eine, querbeet eine ab 10 und zwei ab 30 Minuten; nie außerhalb des Stoffs.
+   *  Beim Thema Gelenk nur dessen Bewegungen. */
+  function gruppenFuer(liste, gelenk) {
+    const zahl = gelenk && wahl.thema === "fokus" ? (wahl.dauer >= 10 ? 2 : 1) : wahl.thema === "kapitel" ? 1 : wahl.thema === "querbeet" ? (wahl.dauer >= GENERALPROBE ? 2 : wahl.dauer >= 10 ? 1 : 0) : 0;
     if (!zahl) return [];
     alleGruppen ??= [...bewegungsgruppen(atlas.bewegung?.liste?.() ?? [], strukturen), ...muskelgruppen(strukturen)];
     muskelnamen ??= baueMuskelnamen(strukturen);
     const erlaubt = liste?.length ? new Set(liste) : null;
-    const offene = alleGruppen.filter((g) => !erlaubt || g.schluessel.every((k) => erlaubt.has(k)));
+    const offene = alleGruppen.filter((g) => gelenk && wahl.thema === "fokus" ? gehoertZumGelenk(g, gelenk) : !erlaubt || g.schluessel.every((k) => erlaubt.has(k)));
     const aus = [];
     while (aus.length < zahl && offene.length) aus.push(...offene.splice(Math.floor(zufall() * offene.length), 1));
     return aus;
+  }
+  // ---------- Ganzes Gelenk ----------
+  /** Gelenk, mit dem das Gespräch beginnt: das gewählte, querbeet ab 10 Minuten bei jedem zweiten Mal irgendeines, in der Generalprobe immer. */
+  function gelenkFuer(liste) {
+    const pool = (id) => atlas.quiz?.fokusDaten?.pool(id);
+    const alle = (atlas.daten?.gelenke ?? []).filter((g) => GELENKE.includes(g.id)).map((g) => ({ gelenk: g, gespraech: gelenkGespraech(g, pool(g.id), nachId) })).filter((x) => x.gespraech);
+    if (wahl.thema === "fokus") return alle.find((x) => x.gelenk.id === wahl.fokus) ?? null;
+    if (wahl.thema !== "querbeet" || wahl.dauer < 10 || (wahl.dauer < GENERALPROBE && zufall() >= 0.5)) return null;
+    const erlaubt = liste?.length ? new Set(liste) : null;
+    const offen = alle.filter((x) => !erlaubt || x.gespraech.schluessel.every((k) => erlaubt.has(k)));
+    return offen[Math.floor(zufall() * offen.length)] ?? null;
+  }
+  let imGelenk = false;
+  /** Knochen und Bänder des Gelenks stehen frei im Bild; nach der Antwort leuchtet Genanntes, das Übrige in der zweiten Farbe. */
+  async function zeigeGelenk(a) {
+    const { sicht, erwartet } = a.schritt;
+    if (lauf.rueck) {
+      const r = lauf.rueck.felder[0].bewertung;
+      const genannt = new Set((r ? r.getroffen.map((g) => g.begriff) : lauf.rueck.felder[0].sicher ? erwartet.map((e) => e.name) : [])); // zu zweit gibt es nur ein Urteil
+      atlas.viewer?.zeigeRollen?.(new Map(erwartet.flatMap((e) => e.ids.map((id) => [id, genannt.has(e.name) ? "agonist1" : "antagonist"]))));
+      return;
+    }
+    atlas.waehle?.(null, { karte: false });
+    await Promise.all([atlas.zeigeEbene?.("knochen", true), atlas.zeigeEbene?.("baender", true)]);
+    if (lauf?.aktuell !== a || lauf.rueck) return; // inzwischen weitergetippt
+    imGelenk = true;
+    atlas.viewer?.isoliere?.(sicht);
+    const rahmen = atlas.viewer?.rahmenVonObjekten?.(baenderIn(sicht));
+    if (rahmen) atlas.viewer.fliegeZu(rahmen);
+  }
+  const baenderIn = (ids) => ids.filter((id) => nachId.get(id)?.typ === "band"); // sie liegen am Gelenk, die Knochen reichen weit weg
+  function verlasseGelenk() {
+    if (!imGelenk) return;
+    imGelenk = false;
+    atlas.isoliereWieVorher?.();
   }
   const genanntText = (gruppe, { genannt, mit }) => `${genannt.length} von ${gruppe.muskeln.length} ${gruppe.mit ? "Hauptmuskeln" : "genannt"}${mit?.length ? ` · ${mit.length} Mitspieler` : ""}`;
   const idsVonStaemmen = (gruppe, namen) => gruppe.muskeln.filter((m) => namen.includes(m.name)).flatMap((m) => m.ids);
@@ -375,12 +413,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const termin = probe && wahl.thema === "querbeet" ? terminVon(fortschritt.heute(), tagVon(fortschritt.jetzt())) : null;
     if (termin) liste = strukturen.filter((s) => imStoff(termin, s, gruppeVon(s))).map(schluessel);
     const zuerst = probe ? [...idsVonKey.keys()].filter((k) => wackelt(k)) : [];
-    const gruppen = (nurFeld ? [] : gruppenFuer(liste)).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
+    const gelenk = nurFeld ? null : gelenkFuer(liste);
+    const gruppen = (nurFeld ? [] : gruppenFuer(liste, gelenk?.gelenk)).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
     // „Zeigen Sie mir den Ansatz am Knochen“: nur allein und nur, wenn die Flächen da sind
     zeiger ??= zuZweit || nurFeld || !atlas.viewer ? null : ((await atlas.ansatzuebung?.ladeZeiger?.().catch(() => null)) ?? null);
     const knochenArten = !zuZweit && !nurFeld && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
     if (!offen) return; // beim Laden geschlossen
-    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, knochenArten, nurFeld });
+    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, knochenArten, nurFeld, gelenk: gelenk?.gespraech });
     let plan = plane(liste);
     if (!plan.length && nurFeld) plan = plane(null); // im Thema gibt es dazu nichts: querbeet
     if (!plan.length) {
@@ -508,8 +547,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     zeitBand();
     const gruppe = a.schritt.art === "gruppe";
     if (a.schritt.art !== "knochen") verlasseKnochen();
-    if (!gruppe) atlas.viewer?.zeigeRollen?.(null);
+    if (!a.schritt.sicht) verlasseGelenk();
+    if (!gruppe || (!lauf.rueck && !a.nachgehakt)) atlas.viewer?.zeigeRollen?.(null); // beim Nachhaken bleibt Genanntes an
     else if (lauf.rueck) zeigeGenannte(a.schritt, a.schritt.erkenne(lauf.rueck.antwort), true);
+    if (a.schritt.sicht) zeigeGelenk(a);
     if (!lauf.rueck) {
       if (gruppe) zeigeGruppe(a);
       if (a.schritt.art === "erkennen") zeigeStruktur(s);
@@ -820,6 +861,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   // ---------- Ende ----------
   function zeichneEnde() {
     verlasseKnochen();
+    verlasseGelenk();
     zeigen.abbrechen();
     gibTippsFrei();
     stoppeSprache();
@@ -836,9 +878,9 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       lauf.gemeldet = true;
       if (!lauf.zuZweit && !lauf.nurFeld) schreib(LUECKEN_KEY, JSON.stringify(mitGespraech(leseLuecken(lies(LUECKEN_KEY)), zaehleLuecken(lauf.p.protokoll()))));
       for (const z of lauf.zaehlt ? u.zeilen : []) {
-        const gruppe = z.struktur.typ === "gruppe"; // zählt für das Tagesziel, hat aber keine eigene Karteikarte
+        const gruppe = !hatKarte(z.struktur); // zählt für das Tagesziel, hat aber keine eigene Karteikarte
         if (!gruppe && !lauf.nurFeld) fortschritt.bewerte(z.key, NOTE[z.status]); // eine einzelne Frage sagt nichts über die ganze Karte
-        fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: "muskel", region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
+        fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: z.struktur.typ === "gelenk" ? "band" : "muskel", region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
       }
     }
     teile.push(bau("p", "pruef-prozent", lauf.zuZweit ? `${u.fragen.sass} von ${u.fragen.gesamt} Fragen saßen` : `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
@@ -942,6 +984,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       lauf = null;
     } else if (lauf) lauf = null;
     verlasseKnochen();
+    verlasseGelenk();
     zeigen.abbrechen();
     gibTippsFrei();
     stoppeSprache();

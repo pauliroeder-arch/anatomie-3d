@@ -762,6 +762,7 @@ atlas.quizRahme = (struktur) => {
 // kommen wieder, sobald `atlas.quizZeige(null)` oder eine Frage zu etwas anderem sie aufhebt (im Fokus: zurück auf den Pool).
 let quizIsoliert = false;
 const isoliereWieVorher = () => atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null, { ganzeEbene: Boolean(isolierung.ebene) });
+atlas.isoliereWieVorher = isoliereWieVorher; // für die Gelenkfragen der mündlichen Prüfung
 atlas.quizZeige = (struktur) => {
   const knochenArt = struktur && ["knochen", "teil", "punkt"].includes(struktur.typ);
   const ids = knochenArt ? sichtbarVon(struktur).filter((id) => atlas.viewer?.objekte.has(id)) : [];
