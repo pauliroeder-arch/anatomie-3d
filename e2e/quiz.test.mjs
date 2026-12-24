@@ -803,3 +803,36 @@ test("Erneuter Tipp bei offener Frage löscht die Eingaben nicht", { timeout: 90
   assert.equal(await seite.locator("#quiz-feld-name").inputValue(), "fem");
   sauber(geoeffnet);
 });
+
+test("Quiz-Leiste: „Heute fällig“, „Fokus wählen“ und „Abfrage starten“ überlappen nie, auch mit breiter Schrift", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.locator("#quiz-start").waitFor({ state: "visible" });
+  for (const [width, height] of [[1280, 800], [820, 1180], [393, 852], [320, 568], [844, 390]]) {
+    await seite.setViewportSize({ width, height });
+    // Windows und Android setzen breitere Schriften als iPhone und Testrechner: mit Laufweite nachgestellt.
+    for (const laufweite of ["0px", "0.6px"]) {
+      for (const zahl of [4, 264]) {
+        const fehler = await seite.evaluate(([laufweite, zahl]) => {
+          const leiste = document.getElementById("quizleiste");
+          leiste.style.animation = "none";
+          for (const teil of leiste.querySelectorAll("*")) teil.style.letterSpacing = laufweite;
+          const pille = document.getElementById("quiz-faellig");
+          pille.hidden = false;
+          pille.textContent = `Heute fällig: ${zahl}`;
+          const teile = [...leiste.children].filter((e) => e.getClientRects().length && getComputedStyle(e).display !== "none");
+          const kasten = new Map(teile.map((e) => [e.id, e.getBoundingClientRect()]));
+          const aussen = leiste.getBoundingClientRect();
+          const funde = [];
+          for (const [a, r] of kasten) {
+            if (r.left < aussen.left - 0.5 || r.right > aussen.right + 0.5) funde.push(`${a} ragt hinaus`);
+            for (const [b, q] of kasten) if (a < b && Math.min(r.right, q.right) - Math.max(r.left, q.left) > 0.5 && Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 0.5) funde.push(`${a} über ${b}`);
+          }
+          for (const e of teile) if (e.scrollWidth > e.clientWidth + 1) funde.push(`${e.id} abgeschnitten`);
+          return funde;
+        }, [laufweite, zahl]);
+        assert.deepEqual(fehler, [], `${width}×${height}, Laufweite ${laufweite}, ${zahl} fällig`);
+      }
+    }
+  }
+});

@@ -5,6 +5,7 @@ import { fettTeile } from "./text.js";
 
 const NAME_ABSTAND = 22; // px: vom Mittelpunkt der Marke bis zum Namen, samt Luft zum Rand
 const NAME_MINDEST = 72; // schmaler wird ein Name nicht, dann ragt er lieber über den Rand
+const NAME_HALB = 32; // halbe Höhe eines dreizeiligen Namens
 const PRUEF_MS = 200; // so oft wird geprüft, ob ein Marker hinter einem Knochen liegt (Strahlenprüfung ist teuer)
 const FLUG_RADIUS = 0.1; // m: Kamera rahmt beim Antippen in der Liste so viel um die Engstelle
 const ORT_UNGEFAEHR = "Lage ungefähr (Mitte zwischen Knochenpunkten, die Quelle nennt keinen eigenen).";
@@ -105,6 +106,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
   let modus = null; // Lähmungsbild: {e, leiste}
   let verbunden = null; // Viewer, an dem der Bildrückruf hängt
   let geprueft = 0;
+  let knopfOrt = null; // runder Knopf „Ansicht zurücksetzen“: Namen enden davor
   let rand = { links: 0, rechts: 0 }; // von Dock, Spalte oder Blatt verdeckt
   let zaehler = 0; // verwirft veraltete asynchrone Starts des Lähmungsbilds
 
@@ -209,7 +211,11 @@ export function erstelleEngstellen({ atlas, dokument }) {
     const pruefen = erzwingen || jetzt - geprueft > PRUEF_MS;
     if (pruefen) geprueft = jetzt;
     const rahmen = viewer.container.getBoundingClientRect();
-    if (pruefen) rand = viewer.verdeckteRaender ?? rand;
+    if (pruefen) {
+      rand = viewer.verdeckteRaender ?? rand;
+      const knopf = dokument.getElementById("ansicht-zurueck");
+      knopfOrt = knopf?.offsetWidth ? knopf.getBoundingClientRect() : null;
+    }
     for (const m of marker) {
       m.punkt ??= ort(m.e);
       if (!m.punkt) {
@@ -224,7 +230,8 @@ export function erstelleEngstellen({ atlas, dokument }) {
       m.knopf.style.transform = `translate(${x.toFixed(1)}px, ${(p.y - rahmen.top).toFixed(1)}px)`;
       // Der Name steht auf der Seite mit mehr freiem Platz und bricht um, statt am Rand oder unter einem Blatt zu verschwinden.
       m.breite ||= m.name.offsetWidth;
-      const platzRechts = rahmen.width - rand.rechts - x - NAME_ABSTAND;
+      const amKnopf = knopfOrt && x + rahmen.left < knopfOrt.left && p.y > knopfOrt.top - NAME_HALB && p.y < knopfOrt.bottom + NAME_HALB;
+      const platzRechts = (amKnopf ? knopfOrt.left - rahmen.left : rahmen.width - rand.rechts) - x - NAME_ABSTAND;
       const platzLinks = x - rand.links - NAME_ABSTAND;
       const links = platzRechts < m.breite && platzLinks > platzRechts;
       m.knopf.classList.toggle("links", links);

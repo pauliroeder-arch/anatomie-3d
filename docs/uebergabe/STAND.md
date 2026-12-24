@@ -1,13 +1,13 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 22.12.2026 (Muskelfasern v3 live).
+Stand: 24.12.2026, 0:40 Uhr (Korrekturen und Bedienung live).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
 
 ## So arbeitest du mit mir
 - Deutsch, kurz, das Wichtige **fett**, ADHS-freundlich. Vor einem Themenwechsel fragen, ob das letzte Thema fertig ist.
-- **Technik entscheidest du selbst.** Denkfragen an mich nur zur Anatomie.
+- **Technik entscheidest du selbst.** Keine Lern- oder Denkfragen im Chat, auch nicht zur Anatomie (siehe `CLAUDE.md`).
 - Bei jeder Änderung, die live geht: kurz sagen, **was neu ist und was ich testen soll**.
 - **Guthaben sparen:** ein Thema pro Chat, keine parallelen Unter-Chats, ohne dass ich es sage. Keine Wecker setzen.
 
@@ -16,13 +16,36 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `d2a641d`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `6be3138`, aus `43bb978`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1797956144-2bf4`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `a9627df`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `532c6ba`, aus `a9627df`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798068697-0641`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
-## 🚀 Zuletzt live (22.12.)
+## 🌙 Gerade in Arbeit (Nachtschicht 24.12.)
+- **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): „Heute“ mit Hauptknopf (`helfer/heute2`), kürzere Muskelfragen (`helfer/fragen`), Muskelkarte und Tipp-Durchschlag am Handy (`helfer/karte`, enthält `helfer/tipp`). Danach prüfen, zusammenführen, voll testen, **eigenes Ja zum Live-Stellen einholen**.
+- **Bänder und Kapsel** (Wunsch 24.12., `helfer/kapsel`): welche Bänder sind mit der Gelenkkapsel verwachsen, welche liegen innen, welche außen; Farbe, Kartenzeile „Kapsel“, Verweise. Knieaußenband ist laut DocCheck **nicht** verwachsen.
+- **Anatomische Vollständigkeit** (Wunsch 24.12.): Bauplan `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`, Pakete V1–V7. V1 (Muskeln) läuft in `helfer/muskeln2`; V2 erst nach `helfer/kapsel`, V3 erst nach `helfer/plexus`.
+- Danach `helfer/plexus` (Nerven am richtigen Faszikel) und `helfer/tempo2` (flüssiger); Sicherung in `docs/uebergabe/pausiert/`.
+- Abgleich mit dem ZNS-Chat erledigt: dort läuft nichts, sein Code ist ganz enthalten. Offen: Wo liegt das **Physiologie-Skript**? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
+- Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
+
+## 🚀 Zuletzt live (24.12., 0:35 Uhr)
+Quiz-Leiste ohne Überlappung · Auflösung mit festen Knöpfen · „So geht’s“ im „i“ · „Durchsicht“ schließt „Heute“ und passt auf kleine Handys · Touren heben die gewählte Region auf · Frage-Schritte in einer Reihe · Suchfeld in „Fokus wählen“ im App-Stil. Geprüft: 546 Grundtests, 504 Browsertests in 40 Gruppen, Offline 11, Einzeldatei/Web 13.
+
+### Davor (23.12.)
+**Paket `32a0758`** (Webseite `lernatlas` `c39bddd`, Artifact-Version `1798062428-ff6c`):
+- **Gefäße** als eigener Schalter unter „Durchsicht“, mit Karten, Suche und Direktlinks; **zehn Pulsstellen** in der Tast-Übung; 23 weitere Tastpunkte.
+- **Nerven** N. femoralis, saphenus, ulnaris, medianus, tibialis, ischiadicus in richtiger Lage zu den Gefäßen.
+- **Suche** mit R/L je Struktur, Alltagsbegriffen und Tippfehlern; **Aussprache** und **Direktlinks**.
+- **Lernstand sichern und laden**, **Offline-Nutzung** der Webseite (Notausgang: `docs/web-veroeffentlichen.md`).
+- **Kapseln violett**, 23 weitere Gelenkhilfen, Schilddrüse und Filter „Kopf & Hals“ berichtigt, viele Karten gegen DocCheck und Wikipedia geprüft.
+- **Physiologie-Lektion** Patellarsehnenreflex nur hinter `?physio` (Entscheidung offen).
+- **Tests:** npm 546/546, pytest 485 grün und 6 übersprungen, e2e 503/503 (Offline-Test „Speicher voll schon beim Einrichten“ war ein Messfehler des Tests, behoben und nachgelaufen).
+
+**Fertig, aber noch nicht zusammengeführt (braucht eigenes Ja zum Live-Stellen):** `helfer/bedienung3`. **Unterbrochen:** `helfer/tempo2`, `helfer/tipp` (Tipp zieht die Karte sofort ganz auf), `helfer/plexus` (Plexus brachialis).
+
+### Davor (22.12.)
 - **Neues Layout am Handy:** Kartenknöpfe in einer Reihe, Gelenkwahl hinter „Abfragen“, Dock tiefer, Gesten-Hilfe unten.
 - **Leerer Balken in der Home-Bildschirm-App:** behoben, am iPhone bestätigt.
 - **Muskelfasern Version 3** (`docs/superpowers/specs/2026-12-22-muskelfasern-v3-design.md`), **Trapezius-Teile** richtig zugeordnet.
@@ -39,7 +62,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - Kapseln und Sehnenscheiden sind durchscheinend und beim Start aus; Schalter „Kapseln und Sehnenscheiden“ im Ebenen-Blatt. Gewählt oder isoliert sind sie immer zu sehen.
 - Alles aus 2e (`skript = false`) wird nicht abgefragt.
 - Fehler in den Quelldaten umgangen: Lig. laterale des Kiefergelenks (rechts/links vertauscht), Y-förmiges Retinaculum extensorum inferius (heißt dort „Superior fibular retinaculum“).
-- Ergänzung (noch nicht live): 23 weitere Karten je Seite (Abschnitt 2f am Dateiende der Zusammenfassung): Bänder von Hand- und Fußwurzel, Lig. transversum humeri, Bursa ischiadica m. glutei maximi, Bursae gluteofemorales und andere.
+- Ergänzung (live 23.12.): 23 weitere Karten je Seite (Abschnitt 2f am Dateiende der Zusammenfassung): Bänder von Hand- und Fußwurzel, Lig. transversum humeri, Bursa ischiadica m. glutei maximi, Bursae gluteofemorales und andere.
 - **Keine passende Form in Z-Anatomy:** Retinacula der Fibularismuskeln, Kapsel des oberen Sprunggelenks, Bursa olecrani, Bursa subtendinea m. subscapularis, Lig. meniscofemorale posterius; Bursa des Teres major (liegt dort fälschlich im Humerus).
 - **Form vorhanden, aber kein Beleg in DocCheck oder Wikipedia:** Schleimbeutel an beiden Knöcheln, Ferse (Haut), Acromion (Haut), Sartorius, Trapezius, Iliacus, Ursprung des Biceps femoris.
 - **Bei jeder Änderung vor dem Live-Stellen:** neues `baender.glb` ins Artifact laden und `scripts/modell-assets.json` anpassen (solange ist ein Test in `npm test` rot).
@@ -90,14 +113,19 @@ Letzter Gesamttest am 22.12.: npm **379/379**, e2e **358/361**. Rot, aber schon 
 2. [ ] **Physiologie (P14):** Lektionen direkt am 3D-Modell, keine Videos. Reihenfolge: Muskel & Nerv, Herz-Kreislauf, Atmung. Zuerst mein Physiologie-Skript sichten, ich muss es noch bereitstellen.
 3. [ ] **Haut-Ebene und Tast-Übung** (P11, braucht C)
 4. [ ] **Leistung:** 951 Zeichenaufrufe senken, vorher am echten iPhone messen
-5. [ ] **Offline-Nutzung** der Webseite (P7)
-6. [ ] **Aussprache** und **Links für Lehrkräfte** (P3, P8)
-7. [ ] **Gefäße**
+5. [x] **Offline-Nutzung** der Webseite (P7), live 23.12.
+6. [x] **Aussprache** und **Direktlinks** (P3, P8), live 23.12.
+7. [x] **Gefäße**, live 23.12.
 8. [ ] **Später:** Klassenzimmer-Modus (P12), weitere Berufe und Englisch (P13)
+9. [ ] **Weibliches Modell zum Umschalten** (Wunsch vom 23.12.): in der App zwischen männlich und weiblich wechseln.
+   - **Ausgangslage:** Z-Anatomy ist ein männlicher Körper. In `daten/Startup.blend` gibt es Prostata, Hoden und Penis, aber kein Objekt für Uterus, Ovar oder Vagina (Suche in den Objektnamen am 23.12.).
+   - **Zuerst:** 3D-Quelle für das weibliche Becken und die Organe suchen, mit freier Lizenz, die zu CC BY-SA 4.0 passt. Keine Formen erfinden und das männliche Becken nicht einfach verziehen.
+   - **Danach entscheiden:** Umfang (nur Becken und Organe, oder ganzer Körper mit Haut), Platz des Schalters, Verhalten in Quiz und Karten.
+   - **Inhalte:** Unterschiede (z. B. Beckenform, Discus interpubicus) nur mit Beleg in `content/zusammenfassung.md`.
 
 **Kleine Punkte:**
-- [ ] Schilddrüse sitzt im Ausgangsmodell etwa 2 cm zu hoch
-- [ ] Filter „Kopf & Hals“ blendet Luft- und Speiseröhre aus
+- [x] Schilddrüse sitzt im Ausgangsmodell etwa 2 cm zu hoch
+- [x] Filter „Kopf & Hals“ blendet Luft- und Speiseröhre aus
 - [ ] Bewegungsrichtungen im Bewegungs-Modus stichprobenartig prüfen (ich)
 
 ## So bleibt die Liste aktuell

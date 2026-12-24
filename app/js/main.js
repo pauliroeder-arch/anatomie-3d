@@ -64,7 +64,7 @@ let nachId = new Map();
 // Rückweg nach Sprüngen aus einer Karte: nur ein Sprung aus der Karte hängt die Auswahl an, jede andere Wahl leert ihn.
 const merken = erstelleMerken();
 const verlauf = erstelleVerlauf();
-const touren = erstelleTouren({ atlas, dokument: document });
+const touren = erstelleTouren({ atlas, dokument: document, waehle: (id, wahl) => waehleUeberall(id, wahl) });
 atlas.touren = touren;
 const engstellen = erstelleEngstellen({ atlas, dokument: document });
 atlas.engstellen = engstellen;
@@ -442,10 +442,10 @@ ui.verbindeSuche({
     return waehleUeberall(id);
   },
 });
-/** Wählen von außen (Suche, Direktlink): liegt die Struktur außerhalb der gewählten Region, kommt „Alle“ zurück, sonst bliebe sie unsichtbar. */
-function waehleUeberall(id) {
+/** Wählen von außen (Suche, Direktlink, Tour): liegt die Struktur außerhalb der gewählten Region, kommt „Alle“ zurück, sonst bliebe sie unsichtbar. */
+function waehleUeberall(id, wahl) {
   if (!passtZurRegion(id)) atlas.setzeRegion("alle");
-  return atlas.waehle(id);
+  return atlas.waehle(id, wahl);
 }
 /** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz und in der Prüfung (es wäre womöglich die Lösung). */
 function oeffneLink(id) {
@@ -506,6 +506,7 @@ ui.verbindeEbenenBlatt({
   },
   allesZeigen: () => atlas.allesZeigen(),
   region: (gruppe) => atlas.setzeRegion(gruppe),
+  heuteZu: () => atlas.heute?.offen() && atlas.heute.schliesse(),
   regionStand: () => region,
   regionen: () => new Set((atlas.daten?.strukturen ?? []).map((s) => gruppeVon(s)).filter(Boolean)),
   // „Durchsicht“ öffnet das Blatt für die äußerste eingeschaltete Ebene: mit Muskeln den Muskeln, sonst den Nerven, den

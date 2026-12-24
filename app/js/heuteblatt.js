@@ -526,13 +526,15 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     const imChips = Boolean(!imKopf && phoneHoch?.matches && chips);
     const ziel = imKopf ? kopfZeile : imChips ? chips : kopfOrt;
     if (chip.parentElement !== ziel) ziel.append(chip);
-    chip.classList.remove("kompakt");
+    chip.classList.remove("kompakt", "ohne-serie", "nur-ring");
     let zeilen = 1;
     const andere = ["isoliert", "region-chip"].some((id) => sichtbar(el(id)));
     if (imKopf && sichtbar(chip)) {
       // Kopfzeile: erst voller Text, passt er nicht in die Spalte neben Lupe und Quiz, Ring + Zahl.
       const text = chip.querySelector(".heute-chip-text");
       if (text && text.scrollWidth > text.clientWidth + 1) chip.classList.add("kompakt");
+      // Schmale Bildschirme: erst fällt die Serie weg, dann das Wort; Vorlesehilfen lesen weiter alles (aria-label).
+      for (const stufe of ["ohne-serie", "nur-ring"]) if (chip.scrollWidth > chip.clientWidth + 1) chip.classList.add(stufe);
     } else if (imChips && sichtbar(chip)) {
       const umbricht = () => {
         const alle = [...chips.children].filter(sichtbar);
