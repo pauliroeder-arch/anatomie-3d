@@ -24,7 +24,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 ## 🌙 Gerade in Arbeit (Nachtschicht 24.12.)
 - **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): „Heute“ mit Hauptknopf (`helfer/heute2`), kürzere Muskelfragen (`helfer/fragen`), Muskelkarte und Tipp-Durchschlag am Handy (`helfer/karte`, enthält `helfer/tipp`). Danach prüfen, zusammenführen, voll testen, **eigenes Ja zum Live-Stellen einholen**.
-- **Bänder und Kapsel** (Wunsch 24.12., `helfer/kapsel`): welche Bänder sind mit der Gelenkkapsel verwachsen, welche liegen innen, welche außen; Farbe, Kartenzeile „Kapsel“, Verweise. Knieaußenband ist laut DocCheck **nicht** verwachsen.
+- **Bänder und Kapsel** (Wunsch 24.12.): **fertig und zusammengeführt, noch nicht live.** Je Seite 43 Strukturen mit der Kapsel verwachsen oder sie verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Strittig und deshalb ohne Farbe: Lig. calcaneofibulare, Plantaraponeurose. Lig. patellae setzt jetzt glatt am unteren Patellapol an. Weitere Lücken zur Kapsel aus der Vorlage (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm): Entscheidung offen.
 - **Anatomische Vollständigkeit** (Wunsch 24.12.): Bauplan `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`, Pakete V1–V7. V1 (Muskeln) läuft in `helfer/muskeln2`; V2 erst nach `helfer/kapsel`, V3 erst nach `helfer/plexus`.
 - Danach `helfer/plexus` (Nerven am richtigen Faszikel) und `helfer/tempo2` (flüssiger); Sicherung in `docs/uebergabe/pausiert/`.
 - Abgleich mit dem ZNS-Chat erledigt: dort läuft nichts, sein Code ist ganz enthalten. Offen: Wo liegt das **Physiologie-Skript**? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
@@ -43,7 +43,7 @@ Quiz-Leiste ohne Überlappung · Auflösung mit festen Knöpfen · „So geht’
 - **Physiologie-Lektion** Patellarsehnenreflex nur hinter `?physio` (Entscheidung offen).
 - **Tests:** npm 546/546, pytest 485 grün und 6 übersprungen, e2e 503/503 (Offline-Test „Speicher voll schon beim Einrichten“ war ein Messfehler des Tests, behoben und nachgelaufen).
 
-**Fertig, aber noch nicht zusammengeführt (braucht eigenes Ja zum Live-Stellen):** `helfer/bedienung3`. **Unterbrochen:** `helfer/tempo2`, `helfer/tipp` (Tipp zieht die Karte sofort ganz auf), `helfer/plexus` (Plexus brachialis).
+**Unterbrochen:** `helfer/tempo2` (flüssiger), wird nach dem Lernweg fortgesetzt.
 
 ### Davor (22.12.)
 - **Neues Layout am Handy:** Kartenknöpfe in einer Reihe, Gelenkwahl hinter „Abfragen“, Dock tiefer, Gesten-Hilfe unten.
