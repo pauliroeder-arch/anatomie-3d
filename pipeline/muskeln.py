@@ -299,6 +299,17 @@ def _zeilenkarte(zeile: Zeile) -> tuple[list[str], list[str]]:
     return kern, [f"**Gruppe:** {zeile.gruppe}"]
 
 
+_KAUMUSKELN = ("masseter", "temporalis", "pterygoideus-medialis", "pterygoideus-lateralis")
+
+
+def _gruppenbegriffe(m: Muskel) -> list[str]:
+    """Gruppenname wie „Quadriceps“: Im Quiz zählt er für alle Muskeln der Gruppe, etwa beim Gebiet des N. facialis.
+    Darum hier und nicht in content/suchbegriffe.toml, das nur die Suche liest."""
+    if m.region == "Mimische Muskeln":
+        return ["mimische Muskeln", "mimische Muskulatur"]
+    return ["Kaumuskeln", "Kaumuskulatur"] if m.id[:-2] in _KAUMUSKELN else []
+
+
 def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
                       nerven_ids: set[str] | None = None) -> list[dict[str, Any]]:
     """Einträge für `strukturen.json`, in der Reihenfolge der Datei.
@@ -348,7 +359,7 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
             "kern": kern, "mehr": mehr, "listen": listen, "hinweis": hinweis,
             "quellen": [m.quelle] if m.quelle else [_quelle(u)[0] for u in weitere[m.zusatz].quellen] if m.zusatz in weitere else list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),
             **({"knochen": list(m.knochen)} if m.knochen else {}),
-            "suchbegriffe": suchbegriffe, "im_skript": not (m.quelle or m.zusatz) and kern != [NICHT_IM_SKRIPT],
+            "suchbegriffe": suchbegriffe + _gruppenbegriffe(m), "im_skript": not (m.quelle or m.zusatz) and kern != [NICHT_IM_SKRIPT],
             **({"aussehen": "sehne"} if m.bezug else {}),  # Sehnen und Faszien: silbrig-weiß statt rot
         })
     return strukturen

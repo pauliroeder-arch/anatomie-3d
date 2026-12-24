@@ -49,10 +49,10 @@ def _liste(karte, titel):
 
 
 def test_zwillinge(nerven):
-    assert len(nerven) == 74
+    assert len(nerven) == 92
     rechts = [n for n in nerven if not n.zwilling_von]
     links = [n for n in nerven if n.zwilling_von]
-    assert len(rechts) == len(links) == 37
+    assert len(rechts) == len(links) == 46
     for n in links:
         assert n.id.endswith("-l") and n.seite == "links"
         assert n.zwilling_von.endswith("-r")
@@ -292,7 +292,7 @@ def test_arm_und_rumpf_nerven(nerven):
             assert n.plexus == plexus and bool(n.zanatomy) == roehre, n.id
             assert n.hinweis == ("" if roehre else OHNE_ROEHRE_HINWEIS), n.id
             assert n.karte, n.id
-    assert sum(1 for n in nerven if not n.zwilling_von and n.zanatomy) == 15 + 17
+    assert sum(1 for n in nerven if not n.zwilling_von and n.zanatomy) == 15 + 17 + 9  # 9 außerhalb des Skripts (V3)
     assert nach_id["n-axillaris-l"].eltern == "plexus-brachialis-l"
     assert nach_id["n-phrenicus-l"].eltern == ""
     assert "Axillary nerve.l" in nach_id["n-axillaris-l"].zanatomy
@@ -364,3 +364,18 @@ def test_karten_ohne_roehre(karten):
     assert k["hinweis"] == "" and k["region"] == "Plexus brachialis"
     assert any(z.startswith("**Ausfall:** **obere Radialislähmung**") for z in k["kern"])
     assert "Nervus radialis" in k["suchbegriffe"]
+
+
+def test_nerven_ausserhalb_des_skripts(gebiete, nerven):
+    """V3: Nur diese Nerven zählen auch Muskeln, die nicht im Skript stehen; die anderen Gebiete bleiben unverändert."""
+    from pipeline.nerven import innervation
+
+    neu = {n.id for n in nerven if not n.skript}
+    assert len(neu) == 18
+    anzahl = {"n-facialis": 21, "n-mandibularis": 6, "n-pudendus": 3, "n-hypoglossus": 0, "n-trigeminus": 0}
+    for nerv, zahl in anzahl.items():
+        for seite in ("r", "l"):
+            assert len(gebiete[f"{nerv}-{seite}"]["direkt"]) == zahl, (nerv, seite)
+            assert all(i.endswith(f"-{seite}") or i == "sphincter-ani-externus" for i in gebiete[f"{nerv}-{seite}"]["direkt"])
+    assert innervation("Nervi temporales profundi aus dem Nervus mandibularis (V3)") == (["n-mandibularis"], [])
+    assert innervation("N. facialis: R. marginalis mandibularis") == (["n-facialis"], [])

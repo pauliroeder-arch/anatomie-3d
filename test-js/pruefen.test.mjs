@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { baueNamen, pruefeName, pruefeInnervation, pruefeMuskeln, genannteNerven, grenze, namensform, schluessel } from "../app/js/pruefen.js";
+import { baueNamen, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet, genannteNerven, grenze, namensform, schluessel } from "../app/js/pruefen.js";
+import { kernWerte } from "../app/js/quiz.js";
 
 const strukturen = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen;
 const namen = baueNamen(strukturen);
@@ -124,4 +125,27 @@ test("genannteNerven: Arm- und Rumpfnerven", () => {
   assert.equal(pruefeInnervation("N. ulnaris", "N. medianus (C6–C7)"), false);
   assert.equal(pruefeInnervation("N. thoracodorsalis", "N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6)"), true);
   assert.equal(pruefeInnervation("N. axillaris", "N. axillaris (C5–C6)"), true);
+});
+
+test("Innervation von Gesicht und Kiefer: jeder Muskel nennt seinen Nerv, auch kurz oder genauer", () => {
+  const zelle = (id) => kernWerte(strukturen.find((s) => s.id === id).kern).I;
+  for (const [id, richtig, falsch] of [
+    ["temporalis-r", ["N. mandibularis", "V3", "N. trigeminus, V3"], ["N. femoralis", "N. facialis"]],
+    ["masseter-r", ["N. mandibularis", "N. massetericus"], ["N. facialis", "N. femoralis"]],
+    ["pterygoideus-lateralis-r", ["N. mandibularis (V3)", "N. pterygoideus lateralis"], ["N. facialis"]],
+    ["digastricus-r", ["N. facialis und N. mandibularis", "N. mylohyoideus, N. facialis"], ["N. facialis", "V3"]],
+    ["depressor-anguli-oris-r", ["N. facialis", "N. VII", "Fazialis"], ["N. mandibularis"]],
+    ["sphincter-ani-externus-r", ["N. pudendus"], ["N. obturatorius"]],
+  ]) {
+    for (const antwort of richtig) assert.equal(pruefeInnervation(antwort, zelle(id)), true, `${id}: ${antwort}`);
+    for (const antwort of falsch) assert.equal(pruefeInnervation(antwort, zelle(id)), false, `${id}: ${antwort}`);
+  }
+});
+
+test("Gebiet des N. facialis: „mimische Muskeln“ zählt für die ganze Gruppe", () => {
+  const nachId = new Map(strukturen.map((s) => [s.id, s]));
+  const erwartet = (id) => nachId.get(id).gebiet.map((m) => schluessel(nachId.get(m)));
+  assert.equal(pruefeGebiet("mimische Muskeln", erwartet("n-facialis-r"), namen).richtig, true);
+  assert.equal(pruefeGebiet("Kaumuskeln", erwartet("n-mandibularis-r"), namen).richtig, true);
+  assert.equal(pruefeGebiet("Kaumuskeln", erwartet("n-facialis-r"), namen).richtig, false);
 });

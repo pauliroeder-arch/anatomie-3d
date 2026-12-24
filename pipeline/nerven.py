@@ -15,12 +15,12 @@ from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any
 
-from pipeline.muskeln import Muskel, muskelzeilen
+from pipeline.muskeln import Muskel, muskelzeilen, zusatzzeilen
 from pipeline.zusammenfassung import Zusammenfassung
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
 WURZEL = Path(__file__).resolve().parents[1]
-PLEXUS = ("Plexus lumbalis", "Plexus sacralis", "Plexus brachialis", "Plexus cervicalis", "Rumpf")
+PLEXUS = ("Plexus lumbalis", "Plexus sacralis", "Plexus brachialis", "Plexus cervicalis", "Rumpf", "Hirnnerven")
 # Schlüssel wie `NERVEN` in app/js/pruefen.js; Werte: Nerv-ID ohne Seite
 NERV_DES_SCHLUESSELS = {
     "femoralis": "n-femoralis", "obturatorius": "n-obturatorius",
@@ -37,6 +37,8 @@ NERV_DES_SCHLUESSELS = {
     "pectorales": "n-pectorales", "subclavius": "n-subclavius", "accessorius": "n-accessorius",
     "phrenicus": "n-phrenicus", "intercostales": "n-intercostales", "iliohypogastricus": "n-iliohypogastricus",
     "ilioinguinalis": "n-ilioinguinalis", "genitofemoralis": "n-genitofemoralis", "rr dorsales": "rr-dorsales",
+    # Nicht im Skript (Abschnitt 5b, Hirnnerven und N. pudendus)
+    "facialis": "n-facialis", "mandibularis": "n-mandibularis", "pudendus": "n-pudendus",
 }
 # Nur wenn die Zelle sonst keinen Nerv nennt („Rr. anteriores der Spinalnerven Th12–L3“); wie `NERVEN_NOTFALL`
 # in app/js/pruefen.js
@@ -46,9 +48,14 @@ KONSTRUIERT_HINWEIS = ("Verlauf konstruiert nach der Beschreibung (Foramen infra
                        "M. gluteus maximus); in der Modellquelle nicht enthalten.")
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _ERZEUGT = {"seite", "zwilling_von"}
-_NERV_WOERTER = {"n", "nn", "nerv", "nervus", "nervi"}
-_ALS_FIBULARIS = {"peroneus", "peronaeus"}
-_ALS_DORSALES = {"posteriores"}  # „Rr. posteriores“ = „Rr. dorsales“
+# „temporalis“ ist nur zwei Buchstaben von „femoralis“ entfernt, meint aber nie diesen Nerv
+_NERV_WOERTER = {"n", "nn", "nerv", "nervus", "nervi", "temporalis", "temporales"}
+# wie `GLEICHBEDEUTEND` in app/js/pruefen.js
+_GLEICHBEDEUTEND = {
+    "peroneus": "fibularis", "peronaeus": "fibularis", "posteriores": "dorsales", "pl": "plexus",
+    "v3": "mandibularis", "massetericus": "mandibularis", "mylohyoideus": "mandibularis",
+    "pterygoideus": "mandibularis", "vii": "facialis",
+}
 
 
 @dataclass
@@ -62,6 +69,7 @@ class Nerv:
     mehr: list[dict[str, str]] = field(default_factory=list)
     konstruiert: bool = False
     hinweis: str = ""
+    skript: bool = True  # false: nicht im Skript
     suchbegriffe: list[str] = field(default_factory=list)
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
@@ -141,9 +149,9 @@ def _woerter(text: str) -> list[str]:
         text = text.replace(alt, neu)
     text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.category(c).startswith("M"))
     woerter = re.sub(r"[^a-z0-9]+", " ", text).split()
-    woerter = ["fibularis" if w in _ALS_FIBULARIS else "dorsales" if w in _ALS_DORSALES else "plexus" if w == "pl" else w
-               for w in woerter]
-    return [w for w in woerter if w not in _NERV_WOERTER]
+    woerter = [_GLEICHBEDEUTEND.get(w, w) for w in woerter]
+    # Der „R. marginalis mandibularis“ gehört zum N. facialis, nicht zum N. mandibularis
+    return [w for i, w in enumerate(woerter) if w not in _NERV_WOERTER and not (w.startswith("mandibular") and i and woerter[i - 1] == "marginalis")]
 
 
 def innervation(text: str) -> tuple[list[str], list[str]]:
@@ -174,10 +182,16 @@ def _suffixe(muskel: Muskel) -> tuple[str, ...]:
 def versorgung(nerven: list[Nerv], muskeln: list[Muskel], zf: Zusammenfassung | None = None) -> dict[str, dict[str, list[str]]]:
     """Je Nerv-ID (beide Seiten) `{"direkt": [...], "oder": [...]}` mit den Muskel-IDs derselben Seite,
     in der Reihenfolge der Muskeln. Ohne `zf` liest die Funktion content/zusammenfassung.md."""
-    zeilen = muskelzeilen(zf or Zusammenfassung(WURZEL / "content" / "zusammenfassung.md"))
+    zf = zf or Zusammenfassung(WURZEL / "content" / "zusammenfassung.md")
+    zeilen, weitere = muskelzeilen(zf), zusatzzeilen(zf)
+    ausserhalb = {n.id for n in nerven if not n.skript}
     ergebnis: dict[str, dict[str, list[str]]] = {n.id: {"direkt": [], "oder": []} for n in nerven}
     for m in muskeln:
-        if m.zeile not in zeilen:
+        if m.zeile not in zeilen:  # nicht im Skript: zählt nur bei Nerven, die selbst nicht im Skript stehen
+            ids = m.nerven if m.quelle else sum(innervation(weitere[m.zusatz].zellen.get("I", "")), []) if m.zusatz in weitere else []
+            for ziel in (nerv_id + suffix for nerv_id in ids for suffix in _suffixe(m)):
+                if ziel in ausserhalb and m.id not in ergebnis[ziel]["direkt"]:
+                    ergebnis[ziel]["direkt"].append(m.id)
             continue
         direkt, oder = innervation(zeilen[m.zeile].zellen["I"])
         for art, ids in (("direkt", direkt), ("oder", oder)):
@@ -262,7 +276,7 @@ def nerv_strukturen(nerven: list[Nerv], zf: Zusammenfassung, muskeln: list[Muske
             "listen": listen,
             "hinweis": n.hinweis or (KONSTRUIERT_HINWEIS if n.konstruiert else ""),
             "quellen": ["zusammenfassung"],
-            "suchbegriffe": _suchbegriffe(n), "im_skript": True,
+            "suchbegriffe": _suchbegriffe(n), "im_skript": n.skript,
             "gebiet": list(direkt), "gebiet_schwach": schwach,
             "konstruiert": n.konstruiert,
         })

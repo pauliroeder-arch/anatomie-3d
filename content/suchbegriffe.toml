@@ -810,7 +810,7 @@ quelle = "DC Musculus pterygoideus lateralis, WP Musculus pterygoideus lateralis
 
 [[begriff]]
 ids = ["pterygoideus-medialis-r", "pterygoideus-lateralis-r"]
-texte = ["Flügelmuskeln", "Kaumuskeln", "Kaumuskulatur"]
+texte = ["Flügelmuskeln"]
 quelle = "WP Musculus pterygoideus medialis, DC Musculus pterygoideus medialis"
 
 [[begriff]]
@@ -875,5 +875,5 @@ quelle = "DC Musculus temporoparietalis"
 
 [[begriff]]
 ids = ["occipitofrontalis-r", "temporoparietalis-r", "corrugator-supercilii-r", "procerus-r", "orbicularis-oculi-r", "nasalis-r", "depressor-septi-nasi-r", "levator-labii-superioris-alaeque-nasi-r", "levator-labii-superioris-r", "zygomaticus-minor-r", "zygomaticus-major-r", "levator-anguli-oris-r", "risorius-r", "buccinator-r", "orbicularis-oris-r", "depressor-anguli-oris-r", "depressor-labii-inferioris-r", "mentalis-r"]
-texte = ["mimische Muskulatur", "Gesichtsmuskeln"]
+texte = ["Gesichtsmuskeln"]
 quelle = "DC Musculus orbicularis oris"

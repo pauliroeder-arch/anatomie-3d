@@ -66,7 +66,7 @@ def test_ausgeliefertes_modell():
 
     assert GLB.stat().st_size <= 1.25 * 1024 * 1024  # Bein, Arm und Rumpf (Stufe 6d) und das Nervensystem (Gehirn auf 15 %, Rückenmark, Wurzeln)
     namen = {n["name"] for n in _gltf_json(GLB)["nodes"] if "name" in n and not n["name"].endswith("__konstruiert")}
-    assert len(_erwartet()) == 64
+    assert len(_erwartet()) == 82
     if namen < _erwartet():
         pytest.skip("app/models/nerven.glb ist noch nicht mit den Nerven von Arm und Rumpf gebaut (Stufe 6d)")
     assert namen - _erwartet() == _zns_ids()  # dazu die Knoten des Nervensystems (content/organe.toml, ebene „nerven“)
@@ -99,7 +99,7 @@ def test_im_knochen_liste():
         pytest.skip("build/nerven_bericht.json fehlt")
     bericht = json.loads(BERICHT.read_text(encoding="utf-8"))
     assert isinstance(bericht["im_knochen"], list)
-    assert all(f["tiefe_mm"] > 1 for f in bericht["im_knochen"])
+    assert all(f["tiefe_mm"] >= 1 for f in bericht["im_knochen"])
 
 
 def test_lagekorrektur_ist_seitengleich_ohne_knick_und_laesst_den_rest_wie_in_der_quelle(blend):

@@ -10,10 +10,18 @@ export const NERVEN = [
   "axillaris", "musculocutaneus", "radialis", "medianus", "ulnaris", "suprascapularis", "subscapulares",
   "thoracodorsalis", "thoracicus longus", "dorsalis scapulae", "pectorales", "subclavius", "accessorius",
   "phrenicus", "intercostales", "iliohypogastricus", "ilioinguinalis", "genitofemoralis", "rr dorsales",
+  // Nicht im Skript (Hirnnerven und N. pudendus)
+  "facialis", "mandibularis", "pudendus",
 ];
 /** Nur wenn der Text sonst keinen Nerv nennt („Rr. anteriores der Spinalnerven Th12–L3“); wie `NERV_NOTFALL` in pipeline/nerven.py. */
 export const NERVEN_NOTFALL = ["spinalnerven"];
-const NERV_WOERTER = new Set(["n", "nn", "nerv", "nervus", "nervi"]);
+// „temporalis“ ist nur zwei Buchstaben von „femoralis“ entfernt, meint aber nie diesen Nerv
+const NERV_WOERTER = new Set(["n", "nn", "nerv", "nervus", "nervi", "temporalis", "temporales"]);
+/** Andere Wörter für einen Nerv der Liste: V3, VII und die Muskeläste des N. mandibularis (wer sie nennt, ist genauer). */
+const GLEICHBEDEUTEND = {
+  peroneus: "fibularis", peronaeus: "fibularis", posteriores: "dorsales", pl: "plexus",
+  v3: "mandibularis", massetericus: "mandibularis", mylohyoideus: "mandibularis", pterygoideus: "mandibularis", vii: "facialis",
+};
 const SEITEN = new Set(["rechts", "links"]);
 
 /** Eine Struktur gilt links und rechts als eine: `typ:latein`. */
@@ -89,8 +97,9 @@ export function pruefeName(antwort, key, namen) {
 export function genannteNerven(text) {
   const woerter = normalisiere(text)
     .split(" ")
-    .map((wort) => (wort === "peroneus" || wort === "peronaeus" ? "fibularis" : wort === "posteriores" ? "dorsales" : wort === "pl" ? "plexus" : wort))
-    .filter((wort) => wort && !NERV_WOERTER.has(wort));
+    .map((wort) => (Object.hasOwn(GLEICHBEDEUTEND, wort) ? GLEICHBEDEUTEND[wort] : wort))
+    // Der „R. marginalis mandibularis“ gehört zum N. facialis, nicht zum N. mandibularis
+    .filter((wort, i, alle) => wort && !NERV_WOERTER.has(wort) && !(wort.startsWith("mandibular") && alle[i - 1] === "marginalis"));
   const nennt = (nerv) => {
     const k = nerv.split(" ").length;
     for (let i = 0; i + k <= woerter.length; i++) {

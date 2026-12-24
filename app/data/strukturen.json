@@ -29682,7 +29682,15 @@
    "mehr": [
     "**Gruppe:** Hals"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-platysma"
@@ -29710,7 +29718,15 @@
    "mehr": [
     "**Gruppe:** Hals"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-platysma"
@@ -29738,7 +29754,16 @@
    "mehr": [
     "**Gruppe:** Hals"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-r",
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-digastricus"
@@ -29768,7 +29793,16 @@
    "mehr": [
     "**Gruppe:** Hals"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-l",
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-digastricus"
@@ -29798,7 +29832,15 @@
    "mehr": [
     "**Gruppe:** Hals"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-stylohyoideus"
@@ -29827,7 +29869,15 @@
    "mehr": [
     "**Gruppe:** Hals"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-stylohyoideus"
@@ -29856,7 +29906,15 @@
    "mehr": [
     "**Gruppe:** Hals"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-mylohyoideus"
@@ -29885,7 +29943,15 @@
    "mehr": [
     "**Gruppe:** Hals"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-mylohyoideus"
@@ -30482,7 +30548,15 @@
    "mehr": [
     "**Gruppe:** Kopf"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-masseter"
@@ -30491,7 +30565,10 @@
     "os-zygomaticum-r",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Kaumuskeln",
+    "Kaumuskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Kaumuskel"
@@ -30514,7 +30591,15 @@
    "mehr": [
     "**Gruppe:** Kopf"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-masseter"
@@ -30523,7 +30608,10 @@
     "os-zygomaticum-l",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Kaumuskeln",
+    "Kaumuskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Kaumuskel"
@@ -30546,7 +30634,15 @@
    "mehr": [
     "**Gruppe:** Kopf"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-temporalis"
@@ -30559,7 +30655,10 @@
     "os-sphenoidale",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Kaumuskeln",
+    "Kaumuskulatur"
+   ],
    "im_skript": false
   },
   {
@@ -30579,7 +30678,15 @@
    "mehr": [
     "**Gruppe:** Kopf"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-temporalis"
@@ -30592,7 +30699,10 @@
     "os-sphenoidale",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Kaumuskeln",
+    "Kaumuskulatur"
+   ],
    "im_skript": false
   },
   {
@@ -32258,7 +32368,8 @@
     {
      "titel": "Nerv",
      "ids": [
-      "plexus-sacralis-r"
+      "plexus-sacralis-r",
+      "n-pudendus-r"
      ],
      "offen": true
     }
@@ -32304,7 +32415,8 @@
     {
      "titel": "Nerv",
      "ids": [
-      "plexus-sacralis-l"
+      "plexus-sacralis-l",
+      "n-pudendus-l"
      ],
      "offen": true
     }
@@ -32346,7 +32458,15 @@
    "mehr": [
     "**Gruppe:** Beckenboden"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-pudendus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-iliococcygeus",
@@ -32385,7 +32505,15 @@
    "mehr": [
     "**Gruppe:** Beckenboden"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-pudendus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-iliococcygeus",
@@ -32514,7 +32642,15 @@
    "mehr": [
     "**Gruppe:** Beckenboden"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-pudendus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-sphincter-ani-externus",
@@ -32544,7 +32680,15 @@
    "mehr": [
     "**Gruppe:** Beckenboden"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-pudendus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-sphincter-ani-externus",
@@ -32574,7 +32718,15 @@
    "mehr": [
     "**Gruppe:** Kaumuskeln (weitere)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-pterygoideus-medialis",
@@ -32585,13 +32737,14 @@
     "maxilla-r",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Kaumuskeln",
+    "Kaumuskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus pterygoideus internus",
-    "Flügelmuskeln",
-    "Kaumuskeln",
-    "Kaumuskulatur"
+    "Flügelmuskeln"
    ]
   },
   {
@@ -32611,7 +32764,15 @@
    "mehr": [
     "**Gruppe:** Kaumuskeln (weitere)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-pterygoideus-medialis",
@@ -32622,13 +32783,14 @@
     "maxilla-l",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Kaumuskeln",
+    "Kaumuskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus pterygoideus internus",
-    "Flügelmuskeln",
-    "Kaumuskeln",
-    "Kaumuskulatur"
+    "Flügelmuskeln"
    ]
   },
   {
@@ -32648,7 +32810,15 @@
    "mehr": [
     "**Gruppe:** Kaumuskeln (weitere)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-pterygoideus-lateralis",
@@ -32658,14 +32828,15 @@
     "os-sphenoidale",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Kaumuskeln",
+    "Kaumuskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus pterygoideus externus",
     "seitlicher Flügelmuskel",
-    "Flügelmuskeln",
-    "Kaumuskeln",
-    "Kaumuskulatur"
+    "Flügelmuskeln"
    ]
   },
   {
@@ -32685,7 +32856,15 @@
    "mehr": [
     "**Gruppe:** Kaumuskeln (weitere)"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-mandibularis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-pterygoideus-lateralis",
@@ -32695,14 +32874,15 @@
     "os-sphenoidale",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "Kaumuskeln",
+    "Kaumuskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus pterygoideus externus",
     "seitlicher Flügelmuskel",
-    "Flügelmuskeln",
-    "Kaumuskeln",
-    "Kaumuskulatur"
+    "Flügelmuskeln"
    ]
   },
   {
@@ -32722,7 +32902,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "Das Modell zeigt die Galea aponeurotica als helle Sehnenplatte mit.",
    "quellen": [
     "doccheck-musculus-occipitofrontalis",
@@ -32733,7 +32921,10 @@
     "os-occipitale",
     "os-temporale-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus frontalis",
@@ -32742,7 +32933,6 @@
     "Galea aponeurotica",
     "Kopfschwarte",
     "Stirnrunzeln",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -32763,7 +32953,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "Das Modell zeigt die Galea aponeurotica als helle Sehnenplatte mit.",
    "quellen": [
     "doccheck-musculus-occipitofrontalis",
@@ -32774,7 +32972,10 @@
     "os-occipitale",
     "os-temporale-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus frontalis",
@@ -32783,7 +32984,6 @@
     "Galea aponeurotica",
     "Kopfschwarte",
     "Stirnrunzeln",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -32804,7 +33004,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-temporoparietalis",
@@ -32814,11 +33022,13 @@
     "os-temporale-r",
     "os-parietale-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus auricularis superior",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -32839,7 +33049,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-temporoparietalis",
@@ -32849,11 +33067,13 @@
     "os-temporale-l",
     "os-parietale-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus auricularis superior",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -32874,7 +33094,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-corrugator-supercilii",
@@ -32883,13 +33111,15 @@
    "knochen": [
     "os-frontale"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Zornesfalte",
     "Korrugator",
     "Zusammenzieher der Augenbraue",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -32910,7 +33140,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-corrugator-supercilii",
@@ -32919,13 +33157,15 @@
    "knochen": [
     "os-frontale"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Zornesfalte",
     "Korrugator",
     "Zusammenzieher der Augenbraue",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -32946,7 +33186,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-procerus",
@@ -32955,12 +33203,14 @@
    "knochen": [
     "os-nasale-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus pyramidalis nasi",
     "Musculus depressor glabellae",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -32981,7 +33231,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-procerus",
@@ -32990,12 +33248,14 @@
    "knochen": [
     "os-nasale-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus pyramidalis nasi",
     "Musculus depressor glabellae",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33016,7 +33276,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "Das Modell zeigt Pars orbitalis und Pars palpebralis, nicht die Pars lacrimalis.",
    "quellen": [
     "doccheck-musculus-orbicularis-oculi",
@@ -33026,12 +33294,14 @@
     "os-frontale",
     "maxilla-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Ringmuskel des Auges",
     "Lidschluss",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33052,7 +33322,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "Das Modell zeigt Pars orbitalis und Pars palpebralis, nicht die Pars lacrimalis.",
    "quellen": [
     "doccheck-musculus-orbicularis-oculi",
@@ -33062,12 +33340,14 @@
     "os-frontale",
     "maxilla-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Ringmuskel des Auges",
     "Lidschluss",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33088,7 +33368,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-nasalis",
@@ -33097,10 +33385,12 @@
    "knochen": [
     "maxilla-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33121,7 +33411,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-nasalis",
@@ -33130,10 +33428,12 @@
    "knochen": [
     "maxilla-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33154,7 +33454,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-depressor-septi-nasi"
@@ -33162,10 +33470,12 @@
    "knochen": [
     "maxilla-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33186,7 +33496,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-depressor-septi-nasi"
@@ -33194,10 +33512,12 @@
    "knochen": [
     "maxilla-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33218,7 +33538,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-levator-labii-superioris-alaeque-nasi",
@@ -33227,10 +33555,12 @@
    "knochen": [
     "maxilla-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33251,7 +33581,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-levator-labii-superioris-alaeque-nasi",
@@ -33260,10 +33598,12 @@
    "knochen": [
     "maxilla-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33284,7 +33624,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-levator-labii-superioris",
@@ -33293,10 +33641,12 @@
    "knochen": [
     "maxilla-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33317,7 +33667,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-levator-labii-superioris",
@@ -33326,10 +33684,12 @@
    "knochen": [
     "maxilla-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33350,7 +33710,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-zygomaticus-minor",
@@ -33359,11 +33727,13 @@
    "knochen": [
     "os-zygomaticum-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Jochbeinmuskel",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33384,7 +33754,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-zygomaticus-minor",
@@ -33393,11 +33771,13 @@
    "knochen": [
     "os-zygomaticum-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Jochbeinmuskel",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33418,7 +33798,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-zygomaticus-major",
@@ -33427,11 +33815,13 @@
    "knochen": [
     "os-zygomaticum-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Jochbeinmuskel",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33452,7 +33842,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-zygomaticus-major",
@@ -33461,11 +33859,13 @@
    "knochen": [
     "os-zygomaticum-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Jochbeinmuskel",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33486,7 +33886,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-levator-anguli-oris",
@@ -33495,11 +33903,13 @@
    "knochen": [
     "maxilla-r"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus caninus",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33520,7 +33930,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-levator-anguli-oris",
@@ -33529,11 +33947,13 @@
    "knochen": [
     "maxilla-l"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus caninus",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33554,16 +33974,26 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-risorius",
     "wikipedia-musculus-risorius"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33584,16 +34014,26 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-risorius",
     "wikipedia-musculus-risorius"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33614,7 +34054,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-buccinator",
@@ -33624,14 +34072,16 @@
     "maxilla-r",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Backenmuskel",
     "Trompetermuskel",
     "Musculus buccinatorius",
     "Bucinator",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33652,7 +34102,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-buccinator",
@@ -33662,14 +34120,16 @@
     "maxilla-l",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Backenmuskel",
     "Trompetermuskel",
     "Musculus buccinatorius",
     "Bucinator",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33690,7 +34150,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-orbicularis-oris",
@@ -33700,11 +34168,13 @@
     "maxilla-r",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Ringmuskel des Mundes",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33725,7 +34195,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-orbicularis-oris",
@@ -33735,11 +34213,13 @@
     "maxilla-l",
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Ringmuskel des Mundes",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33760,7 +34240,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-depressor-anguli-oris",
@@ -33769,11 +34257,13 @@
    "knochen": [
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus triangularis",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33794,7 +34284,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-depressor-anguli-oris",
@@ -33803,11 +34301,13 @@
    "knochen": [
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus triangularis",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33828,7 +34328,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-depressor-labii-inferioris",
@@ -33837,11 +34345,13 @@
    "knochen": [
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus quadratus menti",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33862,7 +34372,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-depressor-labii-inferioris",
@@ -33871,11 +34389,13 @@
    "knochen": [
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Musculus quadratus menti",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33896,7 +34416,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-mentalis",
@@ -33905,11 +34433,13 @@
    "knochen": [
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Schmollmuskel",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -33930,7 +34460,15 @@
    "mehr": [
     "**Gruppe:** Mimische Muskeln"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-facialis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "doccheck-musculus-mentalis",
@@ -33939,11 +34477,13 @@
    "knochen": [
     "mandibula"
    ],
-   "suchbegriffe": [],
+   "suchbegriffe": [
+    "mimische Muskeln",
+    "mimische Muskulatur"
+   ],
    "im_skript": false,
    "stichworte": [
     "Schmollmuskel",
-    "mimische Muskulatur",
     "Gesichtsmuskeln"
    ]
   },
@@ -50664,12 +51204,21 @@
      ]
     },
     {
+     "titel": "Über N. pudendus",
+     "ids": [
+      "puboanalis-r",
+      "iliococcygeus-r",
+      "sphincter-ani-externus-r"
+     ]
+    },
+    {
      "titel": "Äste",
      "ids": [
       "n-gluteus-superior-r",
       "n-gluteus-inferior-r",
       "n-cutaneus-femoris-posterior-r",
-      "n-ischiadicus-r"
+      "n-ischiadicus-r",
+      "n-pudendus-r"
      ]
     }
    ],
@@ -50721,7 +51270,10 @@
     "extensor-digitorum-longus-r",
     "fibularis-tertius-r",
     "extensor-digitorum-brevis-r",
-    "extensor-hallucis-brevis-r"
+    "extensor-hallucis-brevis-r",
+    "puboanalis-r",
+    "iliococcygeus-r",
+    "sphincter-ani-externus-r"
    ],
    "konstruiert": false,
    "stichworte": [
@@ -50807,12 +51359,21 @@
      ]
     },
     {
+     "titel": "Über N. pudendus",
+     "ids": [
+      "puboanalis-l",
+      "iliococcygeus-l",
+      "sphincter-ani-externus-l"
+     ]
+    },
+    {
      "titel": "Äste",
      "ids": [
       "n-gluteus-superior-l",
       "n-gluteus-inferior-l",
       "n-cutaneus-femoris-posterior-l",
-      "n-ischiadicus-l"
+      "n-ischiadicus-l",
+      "n-pudendus-l"
      ]
     }
    ],
@@ -50864,7 +51425,10 @@
     "extensor-digitorum-longus-l",
     "fibularis-tertius-l",
     "extensor-digitorum-brevis-l",
-    "extensor-hallucis-brevis-l"
+    "extensor-hallucis-brevis-l",
+    "puboanalis-l",
+    "iliococcygeus-l",
+    "sphincter-ani-externus-l"
    ],
    "konstruiert": false,
    "stichworte": [
@@ -52302,7 +52866,9 @@
       "n-musculocutaneus-r",
       "n-radialis-r",
       "n-medianus-r",
-      "n-ulnaris-r"
+      "n-ulnaris-r",
+      "n-cutaneus-brachii-medialis-r",
+      "n-cutaneus-antebrachii-medialis-r"
      ]
     }
    ],
@@ -52526,7 +53092,9 @@
       "n-musculocutaneus-l",
       "n-radialis-l",
       "n-medianus-l",
-      "n-ulnaris-l"
+      "n-ulnaris-l",
+      "n-cutaneus-brachii-medialis-l",
+      "n-cutaneus-antebrachii-medialis-l"
      ]
     }
    ],
@@ -54563,6 +55131,800 @@
     "spinalis-cervicis-l",
     "multifidi-l"
    ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-trigeminus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. trigeminus",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Teilung:** teilt sich am **Ganglion trigeminale** in drei Endäste: N. ophthalmicus (V1), N. maxillaris (V2) und N. mandibularis (V3)",
+    "**Fasern:** V1 und V2 sind rein sensibel, nur V3 führt auch motorische Fasern (DC)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Über N. mandibularis",
+     "ids": [
+      "digastricus-r",
+      "mylohyoideus-r",
+      "masseter-r",
+      "temporalis-r",
+      "pterygoideus-medialis-r",
+      "pterygoideus-lateralis-r"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-ophthalmicus-r",
+      "n-maxillaris-r",
+      "n-mandibularis-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "trigeminus",
+    "Nervus trigeminus",
+    "Hirnnerv V",
+    "Drillingsnerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [
+    "digastricus-r",
+    "mylohyoideus-r",
+    "masseter-r",
+    "temporalis-r",
+    "pterygoideus-medialis-r",
+    "pterygoideus-lateralis-r"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-trigeminus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. trigeminus",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Teilung:** teilt sich am **Ganglion trigeminale** in drei Endäste: N. ophthalmicus (V1), N. maxillaris (V2) und N. mandibularis (V3)",
+    "**Fasern:** V1 und V2 sind rein sensibel, nur V3 führt auch motorische Fasern (DC)"
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Über N. mandibularis",
+     "ids": [
+      "digastricus-l",
+      "mylohyoideus-l",
+      "masseter-l",
+      "temporalis-l",
+      "pterygoideus-medialis-l",
+      "pterygoideus-lateralis-l"
+     ]
+    },
+    {
+     "titel": "Äste",
+     "ids": [
+      "n-ophthalmicus-l",
+      "n-maxillaris-l",
+      "n-mandibularis-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "trigeminus",
+    "Nervus trigeminus",
+    "Hirnnerv V",
+    "Drillingsnerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [
+    "digastricus-l",
+    "mylohyoideus-l",
+    "masseter-l",
+    "temporalis-l",
+    "pterygoideus-medialis-l",
+    "pterygoideus-lateralis-l"
+   ],
+   "konstruiert": false
+  },
+  {
+   "id": "n-ophthalmicus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. ophthalmicus",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch die **Fissura orbitalis superior** in die Orbita (DC)",
+    "**Haut:** Stirn, Oberlid und Nasenrücken bis zur Nasenspitze"
+   ],
+   "mehr": [
+    "**Äste:** N. frontalis, N. lacrimalis, N. nasociliaris",
+    "Der N. supraorbitalis tritt durch das **Foramen supraorbitale** aus.",
+    "Er ist der zuführende Schenkel des **Kornealreflexes**, der abführende ist der N. facialis."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "ophthalmicus",
+    "Nervus ophthalmicus",
+    "V1"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-ophthalmicus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. ophthalmicus",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch die **Fissura orbitalis superior** in die Orbita (DC)",
+    "**Haut:** Stirn, Oberlid und Nasenrücken bis zur Nasenspitze"
+   ],
+   "mehr": [
+    "**Äste:** N. frontalis, N. lacrimalis, N. nasociliaris",
+    "Der N. supraorbitalis tritt durch das **Foramen supraorbitale** aus.",
+    "Er ist der zuführende Schenkel des **Kornealreflexes**, der abführende ist der N. facialis."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "ophthalmicus",
+    "Nervus ophthalmicus",
+    "V1"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-maxillaris-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. maxillaris",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Verlässt die Schädelhöhle durch das **Foramen rotundum** und teilt sich in der Fossa pterygopalatina in seine Endäste (DC)",
+    "**Haut:** Unterlid, Oberlippe, Jochbein und vordere Schläfe; dazu die Oberkieferzähne"
+   ],
+   "mehr": [
+    "Der N. infraorbitalis setzt den Stamm fort und tritt durch das **Foramen infraorbitale** aus."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "maxillaris",
+    "Nervus maxillaris",
+    "V2",
+    "N. infraorbitalis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-maxillaris-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. maxillaris",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Verlässt die Schädelhöhle durch das **Foramen rotundum** und teilt sich in der Fossa pterygopalatina in seine Endäste (DC)",
+    "**Haut:** Unterlid, Oberlippe, Jochbein und vordere Schläfe; dazu die Oberkieferzähne"
+   ],
+   "mehr": [
+    "Der N. infraorbitalis setzt den Stamm fort und tritt durch das **Foramen infraorbitale** aus."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "maxillaris",
+    "Nervus maxillaris",
+    "V2",
+    "N. infraorbitalis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-mandibularis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. mandibularis",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Verlässt die Schädelhöhle durch das **Foramen ovale** und teilt sich in der Fossa infratemporalis in seine Endäste (DC)",
+    "**Motorisch:** Kaumuskeln, M. mylohyoideus und Venter anterior des M. digastricus",
+    "**Haut:** Schläfe, Haut vor der Ohrmuschel, Kinn und Unterlippe"
+   ],
+   "mehr": [
+    "Der N. alveolaris inferior zieht durch den **Canalis mandibulae**, sein Endast ist der N. mentalis.",
+    "**Ausfall:** Fallen die Äste zur Kaumuskulatur aus, weicht der Unterkiefer beim Öffnen des Mundes zur geschädigten Seite ab."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "digastricus-r",
+      "mylohyoideus-r",
+      "masseter-r",
+      "temporalis-r",
+      "pterygoideus-medialis-r",
+      "pterygoideus-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "mandibularis",
+    "Nervus mandibularis",
+    "V3",
+    "N. alveolaris inferior",
+    "N. lingualis",
+    "N. mentalis"
+   ],
+   "im_skript": false,
+   "gebiet": [
+    "digastricus-r",
+    "mylohyoideus-r",
+    "masseter-r",
+    "temporalis-r",
+    "pterygoideus-medialis-r",
+    "pterygoideus-lateralis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-mandibularis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. mandibularis",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Verlässt die Schädelhöhle durch das **Foramen ovale** und teilt sich in der Fossa infratemporalis in seine Endäste (DC)",
+    "**Motorisch:** Kaumuskeln, M. mylohyoideus und Venter anterior des M. digastricus",
+    "**Haut:** Schläfe, Haut vor der Ohrmuschel, Kinn und Unterlippe"
+   ],
+   "mehr": [
+    "Der N. alveolaris inferior zieht durch den **Canalis mandibulae**, sein Endast ist der N. mentalis.",
+    "**Ausfall:** Fallen die Äste zur Kaumuskulatur aus, weicht der Unterkiefer beim Öffnen des Mundes zur geschädigten Seite ab."
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "digastricus-l",
+      "mylohyoideus-l",
+      "masseter-l",
+      "temporalis-l",
+      "pterygoideus-medialis-l",
+      "pterygoideus-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "mandibularis",
+    "Nervus mandibularis",
+    "V3",
+    "N. alveolaris inferior",
+    "N. lingualis",
+    "N. mentalis"
+   ],
+   "im_skript": false,
+   "gebiet": [
+    "digastricus-l",
+    "mylohyoideus-l",
+    "masseter-l",
+    "temporalis-l",
+    "pterygoideus-medialis-l",
+    "pterygoideus-lateralis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-facialis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. facialis",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** tritt durch das **Foramen stylomastoideum** aus und verzweigt sich in der **Ohrspeicheldrüse** zum Plexus parotideus (DC)",
+    "**Motorisch:** mimische Muskeln, Platysma, M. stylohyoideus, Venter posterior des M. digastricus und M. stapedius",
+    "**Äste im Gesicht:** Rr. temporales, Rr. zygomatici, Rr. buccales, R. marginalis mandibulae, R. colli"
+   ],
+   "mehr": [
+    "Dazu Geschmack der vorderen zwei Drittel der Zunge über die **Chorda tympani**.",
+    "**Schädigung:** Facialisparese"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "platysma-r",
+      "digastricus-r",
+      "stylohyoideus-r",
+      "occipitofrontalis-r",
+      "temporoparietalis-r",
+      "corrugator-supercilii-r",
+      "procerus-r",
+      "orbicularis-oculi-r",
+      "nasalis-r",
+      "depressor-septi-nasi-r",
+      "levator-labii-superioris-alaeque-nasi-r",
+      "levator-labii-superioris-r",
+      "zygomaticus-minor-r",
+      "zygomaticus-major-r",
+      "levator-anguli-oris-r",
+      "risorius-r",
+      "buccinator-r",
+      "orbicularis-oris-r",
+      "depressor-anguli-oris-r",
+      "depressor-labii-inferioris-r",
+      "mentalis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "facialis",
+    "Nervus facialis",
+    "Hirnnerv VII",
+    "Gesichtsnerv",
+    "Fazialis"
+   ],
+   "im_skript": false,
+   "gebiet": [
+    "platysma-r",
+    "digastricus-r",
+    "stylohyoideus-r",
+    "occipitofrontalis-r",
+    "temporoparietalis-r",
+    "corrugator-supercilii-r",
+    "procerus-r",
+    "orbicularis-oculi-r",
+    "nasalis-r",
+    "depressor-septi-nasi-r",
+    "levator-labii-superioris-alaeque-nasi-r",
+    "levator-labii-superioris-r",
+    "zygomaticus-minor-r",
+    "zygomaticus-major-r",
+    "levator-anguli-oris-r",
+    "risorius-r",
+    "buccinator-r",
+    "orbicularis-oris-r",
+    "depressor-anguli-oris-r",
+    "depressor-labii-inferioris-r",
+    "mentalis-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-facialis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. facialis",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** tritt durch das **Foramen stylomastoideum** aus und verzweigt sich in der **Ohrspeicheldrüse** zum Plexus parotideus (DC)",
+    "**Motorisch:** mimische Muskeln, Platysma, M. stylohyoideus, Venter posterior des M. digastricus und M. stapedius",
+    "**Äste im Gesicht:** Rr. temporales, Rr. zygomatici, Rr. buccales, R. marginalis mandibulae, R. colli"
+   ],
+   "mehr": [
+    "Dazu Geschmack der vorderen zwei Drittel der Zunge über die **Chorda tympani**.",
+    "**Schädigung:** Facialisparese"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "platysma-l",
+      "digastricus-l",
+      "stylohyoideus-l",
+      "occipitofrontalis-l",
+      "temporoparietalis-l",
+      "corrugator-supercilii-l",
+      "procerus-l",
+      "orbicularis-oculi-l",
+      "nasalis-l",
+      "depressor-septi-nasi-l",
+      "levator-labii-superioris-alaeque-nasi-l",
+      "levator-labii-superioris-l",
+      "zygomaticus-minor-l",
+      "zygomaticus-major-l",
+      "levator-anguli-oris-l",
+      "risorius-l",
+      "buccinator-l",
+      "orbicularis-oris-l",
+      "depressor-anguli-oris-l",
+      "depressor-labii-inferioris-l",
+      "mentalis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "facialis",
+    "Nervus facialis",
+    "Hirnnerv VII",
+    "Gesichtsnerv",
+    "Fazialis"
+   ],
+   "im_skript": false,
+   "gebiet": [
+    "platysma-l",
+    "digastricus-l",
+    "stylohyoideus-l",
+    "occipitofrontalis-l",
+    "temporoparietalis-l",
+    "corrugator-supercilii-l",
+    "procerus-l",
+    "orbicularis-oculi-l",
+    "nasalis-l",
+    "depressor-septi-nasi-l",
+    "levator-labii-superioris-alaeque-nasi-l",
+    "levator-labii-superioris-l",
+    "zygomaticus-minor-l",
+    "zygomaticus-major-l",
+    "levator-anguli-oris-l",
+    "risorius-l",
+    "buccinator-l",
+    "orbicularis-oris-l",
+    "depressor-anguli-oris-l",
+    "depressor-labii-inferioris-l",
+    "mentalis-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-hypoglossus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. hypoglossus",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** Verlässt die Schädelhöhle durch den **Canalis nervi hypoglossi**",
+    "**Motorisch:** Versorgt die innere und äußere Zungenmuskulatur, außer dem M. palatoglossus"
+   ],
+   "mehr": [
+    "**Ausfall:** Einseitige Lähmung: Beim Herausstrecken weicht die Zunge zur gelähmten Seite ab."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "hypoglossus",
+    "Nervus hypoglossus",
+    "Hirnnerv XII",
+    "Zungennerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-hypoglossus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. hypoglossus",
+   "deutsch": "",
+   "region": "Hirnnerven",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** Verlässt die Schädelhöhle durch den **Canalis nervi hypoglossi**",
+    "**Motorisch:** Versorgt die innere und äußere Zungenmuskulatur, außer dem M. palatoglossus"
+   ],
+   "mehr": [
+    "**Ausfall:** Einseitige Lähmung: Beim Herausstrecken weicht die Zunge zur gelähmten Seite ab."
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "hypoglossus",
+    "Nervus hypoglossus",
+    "Hirnnerv XII",
+    "Zungennerv"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-pudendus-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. pudendus",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** S2–S4",
+    "**Verlauf:** Verlässt das Becken durch das **Foramen infrapiriforme**, windet sich um die Spina ischiadica bzw. das Lig. sacrospinale und zieht durch das **Foramen ischiadicum minus** in den Canalis pudendalis (**Alcock-Kanal**)",
+    "**Motorisch:** äußerer Afterschließmuskel und Dammmuskeln",
+    "**Haut:** Damm, Umgebung des Anus und äußeres Genitale"
+   ],
+   "mehr": [
+    "**Schädigung:** Stuhl- oder Harninkontinenz möglich",
+    "**Pudendusneuralgie:** Schmerzen, die im Sitzen stärker werden"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "puboanalis-r",
+      "iliococcygeus-r",
+      "sphincter-ani-externus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "pudendus",
+    "Nervus pudendus",
+    "Alcock-Kanal",
+    "Schamnerv"
+   ],
+   "im_skript": false,
+   "gebiet": [
+    "puboanalis-r",
+    "iliococcygeus-r",
+    "sphincter-ani-externus-r"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-pudendus-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. pudendus",
+   "deutsch": "",
+   "region": "Plexus sacralis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** S2–S4",
+    "**Verlauf:** Verlässt das Becken durch das **Foramen infrapiriforme**, windet sich um die Spina ischiadica bzw. das Lig. sacrospinale und zieht durch das **Foramen ischiadicum minus** in den Canalis pudendalis (**Alcock-Kanal**)",
+    "**Motorisch:** äußerer Afterschließmuskel und Dammmuskeln",
+    "**Haut:** Damm, Umgebung des Anus und äußeres Genitale"
+   ],
+   "mehr": [
+    "**Schädigung:** Stuhl- oder Harninkontinenz möglich",
+    "**Pudendusneuralgie:** Schmerzen, die im Sitzen stärker werden"
+   ],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "puboanalis-l",
+      "iliococcygeus-l",
+      "sphincter-ani-externus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "pudendus",
+    "Nervus pudendus",
+    "Alcock-Kanal",
+    "Schamnerv"
+   ],
+   "im_skript": false,
+   "gebiet": [
+    "puboanalis-l",
+    "iliococcygeus-l",
+    "sphincter-ani-externus-l"
+   ],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-brachii-medialis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus brachii medialis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C8–Th1, ggf. Th2",
+    "**Verlauf:** begleitet die A. brachialis bis etwa zur Mitte des Oberarms und durchstößt dort die Faszie (DC)",
+    "**Haut:** unteres Drittel des Oberarms innen und hinten, bis zum Ellenbogen"
+   ],
+   "mehr": [
+    "rein sensibel, aus dem Fasciculus medialis"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus brachii medialis",
+    "Nervus cutaneus brachii medialis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-brachii-medialis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus brachii medialis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C8–Th1, ggf. Th2",
+    "**Verlauf:** begleitet die A. brachialis bis etwa zur Mitte des Oberarms und durchstößt dort die Faszie (DC)",
+    "**Haut:** unteres Drittel des Oberarms innen und hinten, bis zum Ellenbogen"
+   ],
+   "mehr": [
+    "rein sensibel, aus dem Fasciculus medialis"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus brachii medialis",
+    "Nervus cutaneus brachii medialis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-antebrachii-medialis-r",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus antebrachii medialis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "rechts",
+   "kern": [
+    "**Segmente:** C8–Th1",
+    "**Verlauf:** tritt mit der **V. basilica** durch die Faszie des Arms und teilt sich in einen vorderen und einen hinteren Ast (DC)",
+    "**Haut:** ulnare Seite des Unterarms vorn und hinten, dazu ein kleines Feld über dem M. biceps brachii"
+   ],
+   "mehr": [
+    "rein sensibel, aus dem Fasciculus medialis"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus antebrachii medialis",
+    "Nervus cutaneus antebrachii medialis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
+   "gebiet_schwach": [],
+   "konstruiert": false
+  },
+  {
+   "id": "n-cutaneus-antebrachii-medialis-l",
+   "typ": "nerv",
+   "ebene": "nerven",
+   "latein": "N. cutaneus antebrachii medialis",
+   "deutsch": "",
+   "region": "Plexus brachialis",
+   "seite": "links",
+   "kern": [
+    "**Segmente:** C8–Th1",
+    "**Verlauf:** tritt mit der **V. basilica** durch die Faszie des Arms und teilt sich in einen vorderen und einen hinteren Ast (DC)",
+    "**Haut:** ulnare Seite des Unterarms vorn und hinten, dazu ein kleines Feld über dem M. biceps brachii"
+   ],
+   "mehr": [
+    "rein sensibel, aus dem Fasciculus medialis"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "cutaneus antebrachii medialis",
+    "Nervus cutaneus antebrachii medialis"
+   ],
+   "im_skript": false,
+   "gebiet": [],
    "gebiet_schwach": [],
    "konstruiert": false
   },

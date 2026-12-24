@@ -4,13 +4,14 @@
 # Die versorgten Muskeln stehen nicht hier: Sie kommen aus Spalte I der Muskeltabellen (Abschnitt 3).
 #
 # Felder (Plan docs/superpowers/plans/2026-12-12-stufe-4a-nerven.md, Task 2):
-# id, latein, plexus  Pflicht. Plexus ∈ Plexus lumbalis, Plexus sacralis, Plexus brachialis, Plexus cervicalis, Rumpf. ID endet auf „-r“.
+# id, latein, plexus  Pflicht. Plexus ∈ Plexus lumbalis, Plexus sacralis, Plexus brachialis, Plexus cervicalis, Rumpf, Hirnnerven. ID endet auf „-r“.
 # eltern          ID des Elternnervs (rechts): daraus entstehen „Äste“ und das Gebiet über die Äste.
 # zanatomy        Z-Anatomy-Objekte (.r), aus denen die Röhre entsteht; ohne Endung .r auf beiden Seiten gleich.
 # karte           Zeilen der Kernkarte {titel, text}; text steht wörtlich in der Zusammenfassung.
 # mehr            Zeilen unter „mehr“, ebenso; ohne titel steht nur der Text.
 # hinweis         Hinweis unter der Karte (Einträge ohne zanatomy: „Im 3D-Modell nicht enthalten …“).
 # konstruiert     Verlauf nicht aus dem Modell, sondern konstruiert (Karte mit Hinweis).
+# skript          false = nicht im Skript (Hirnnerven, N. pudendus …); nur dort zählen auch Muskeln außerhalb des Skripts zum Gebiet.
 # suchbegriffe    zusätzliche Begriffe für die Suche (Latein ohne „N.“ und „Nervus …“ entstehen von selbst).
 
 # ================================================================ Plexus lumbalis
@@ -628,4 +629,179 @@ karte = [
 mehr = [
   { titel = "", text = "in 3b: Mm. iliocostales, longissimus (laterale Äste bzw. segmental), M. spinalis, Mm. multifidi (mediale Äste)" },
   { titel = "Beispiele", text = "Der R. dorsalis von C1 heißt N. suboccipitalis, der stärkste Ast des R. dorsalis von C2 N. occipitalis major." },
+]
+
+# ================================================================ Hirnnerven, N. pudendus, Hautnerven des Arms (nicht im Skript)
+
+[[nerv]]
+id = "n-trigeminus-r"
+latein = "N. trigeminus"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Trigeminal nerve (V).r",
+]
+skript = false
+karte = [
+  { titel = "Teilung", text = "teilt sich am **Ganglion trigeminale** in drei Endäste: N. ophthalmicus (V1), N. maxillaris (V2) und N. mandibularis (V3)" },
+  { titel = "Fasern", text = "V1 und V2 sind rein sensibel, nur V3 führt auch motorische Fasern (DC)" },
+]
+suchbegriffe = ["Hirnnerv V", "Drillingsnerv"]
+
+[[nerv]]
+id = "n-ophthalmicus-r"
+latein = "N. ophthalmicus"
+plexus = "Hirnnerven"
+eltern = "n-trigeminus-r"
+zanatomy = [
+  "Ophthalmic nerve.r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "durch die **Fissura orbitalis superior** in die Orbita (DC)" },
+  { titel = "Haut", text = "Stirn, Oberlid und Nasenrücken bis zur Nasenspitze" },
+]
+mehr = [
+  { titel = "Äste", text = "N. frontalis, N. lacrimalis, N. nasociliaris" },
+  { titel = "", text = "Der N. supraorbitalis tritt durch das **Foramen supraorbitale** aus." },
+  { titel = "", text = "Er ist der zuführende Schenkel des **Kornealreflexes**, der abführende ist der N. facialis." },
+]
+suchbegriffe = ["V1"]
+
+[[nerv]]
+id = "n-maxillaris-r"
+latein = "N. maxillaris"
+plexus = "Hirnnerven"
+eltern = "n-trigeminus-r"
+zanatomy = [
+  "Maxillary nerve.r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Verlässt die Schädelhöhle durch das **Foramen rotundum** und teilt sich in der Fossa pterygopalatina in seine Endäste (DC)" },
+  { titel = "Haut", text = "Unterlid, Oberlippe, Jochbein und vordere Schläfe; dazu die Oberkieferzähne" },
+]
+mehr = [
+  { titel = "", text = "Der N. infraorbitalis setzt den Stamm fort und tritt durch das **Foramen infraorbitale** aus." },
+]
+suchbegriffe = ["V2", "N. infraorbitalis"]
+
+[[nerv]]
+id = "n-mandibularis-r"
+latein = "N. mandibularis"
+plexus = "Hirnnerven"
+eltern = "n-trigeminus-r"
+zanatomy = [
+  "Anterior division of mandibular nerve.r",
+  "Posterior division of mandibular nerve.r",
+  "Buccal nerve.r",
+  "Inferior alveolar nerve.r",
+  "Mental nerve.r",
+  "Lingual nerve.r",
+  "Nerve to mylohyoid muscle.r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Verlässt die Schädelhöhle durch das **Foramen ovale** und teilt sich in der Fossa infratemporalis in seine Endäste (DC)" },
+  { titel = "Motorisch", text = "Kaumuskeln, M. mylohyoideus und Venter anterior des M. digastricus" },
+  { titel = "Haut", text = "Schläfe, Haut vor der Ohrmuschel, Kinn und Unterlippe" },
+]
+mehr = [
+  { titel = "", text = "Der N. alveolaris inferior zieht durch den **Canalis mandibulae**, sein Endast ist der N. mentalis." },
+  { titel = "Ausfall", text = "Fallen die Äste zur Kaumuskulatur aus, weicht der Unterkiefer beim Öffnen des Mundes zur geschädigten Seite ab." },
+]
+suchbegriffe = ["V3", "N. alveolaris inferior", "N. lingualis", "N. mentalis"]
+
+[[nerv]]
+id = "n-facialis-r"
+latein = "N. facialis"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Facial nerve (VII).r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "tritt durch das **Foramen stylomastoideum** aus und verzweigt sich in der **Ohrspeicheldrüse** zum Plexus parotideus (DC)" },
+  { titel = "Motorisch", text = "mimische Muskeln, Platysma, M. stylohyoideus, Venter posterior des M. digastricus und M. stapedius" },
+  { titel = "Äste im Gesicht", text = "Rr. temporales, Rr. zygomatici, Rr. buccales, R. marginalis mandibulae, R. colli" },
+]
+mehr = [
+  { titel = "", text = "Dazu Geschmack der vorderen zwei Drittel der Zunge über die **Chorda tympani**." },
+  { titel = "Schädigung", text = "Facialisparese" },
+]
+suchbegriffe = ["Hirnnerv VII", "Gesichtsnerv", "Fazialis"]
+
+[[nerv]]
+id = "n-hypoglossus-r"
+latein = "N. hypoglossus"
+plexus = "Hirnnerven"
+zanatomy = [
+  "Hypoglossal nerve (XII).r",
+]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Verlässt die Schädelhöhle durch den **Canalis nervi hypoglossi**" },
+  { titel = "Motorisch", text = "Versorgt die innere und äußere Zungenmuskulatur, außer dem M. palatoglossus" },
+]
+mehr = [
+  { titel = "Ausfall", text = "Einseitige Lähmung: Beim Herausstrecken weicht die Zunge zur gelähmten Seite ab." },
+]
+suchbegriffe = ["Hirnnerv XII", "Zungennerv"]
+
+[[nerv]]
+id = "n-pudendus-r"
+latein = "N. pudendus"
+plexus = "Plexus sacralis"
+eltern = "plexus-sacralis-r"
+zanatomy = [
+  "Pudendal nerve.r",
+]
+skript = false
+karte = [
+  { titel = "Segmente", text = "S2–S4" },
+  { titel = "Verlauf", text = "Verlässt das Becken durch das **Foramen infrapiriforme**, windet sich um die Spina ischiadica bzw. das Lig. sacrospinale und zieht durch das **Foramen ischiadicum minus** in den Canalis pudendalis (**Alcock-Kanal**)" },
+  { titel = "Motorisch", text = "äußerer Afterschließmuskel und Dammmuskeln" },
+  { titel = "Haut", text = "Damm, Umgebung des Anus und äußeres Genitale" },
+]
+mehr = [
+  { titel = "Schädigung", text = "Stuhl- oder Harninkontinenz möglich" },
+  { titel = "Pudendusneuralgie", text = "Schmerzen, die im Sitzen stärker werden" },
+]
+suchbegriffe = ["Alcock-Kanal", "Schamnerv"]
+
+[[nerv]]
+id = "n-cutaneus-brachii-medialis-r"
+latein = "N. cutaneus brachii medialis"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = [
+  "Medial brachial cutaneous nerve.r",
+]
+skript = false
+karte = [
+  { titel = "Segmente", text = "C8–Th1, ggf. Th2" },
+  { titel = "Verlauf", text = "begleitet die A. brachialis bis etwa zur Mitte des Oberarms und durchstößt dort die Faszie (DC)" },
+  { titel = "Haut", text = "unteres Drittel des Oberarms innen und hinten, bis zum Ellenbogen" },
+]
+mehr = [
+  { titel = "", text = "rein sensibel, aus dem Fasciculus medialis" },
+]
+
+[[nerv]]
+id = "n-cutaneus-antebrachii-medialis-r"
+latein = "N. cutaneus antebrachii medialis"
+plexus = "Plexus brachialis"
+eltern = "plexus-brachialis-r"
+zanatomy = [
+  "Medial antebrachial cutaneous nerve.r",
+  "Anterior branch of medial antebrachial cutaneous nerve.r",
+  "Posterior branch of medial antebrachial cutaneous nerve.r",
+]
+skript = false
+karte = [
+  { titel = "Segmente", text = "C8–Th1" },
+  { titel = "Verlauf", text = "tritt mit der **V. basilica** durch die Faszie des Arms und teilt sich in einen vorderen und einen hinteren Ast (DC)" },
+  { titel = "Haut", text = "ulnare Seite des Unterarms vorn und hinten, dazu ein kleines Feld über dem M. biceps brachii" },
+]
+mehr = [
+  { titel = "", text = "rein sensibel, aus dem Fasciculus medialis" },
 ]

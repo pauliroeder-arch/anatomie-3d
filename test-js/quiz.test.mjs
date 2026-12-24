@@ -32,9 +32,9 @@ test("kernWerte: eine Zeile mit mehreren Werten", () => {
   assert.deepEqual(kernWerte(["**Gruppe:** ISG"]), {});
 });
 
-test("frage: Innervation der Hals- und Kaumuskeln (Hirnnerven) bewertet die Person selbst, SCM mit N. accessorius automatisch", () => {
+test("frage: Innervation der Hals- und Kaumuskeln (Hirnnerven) wird automatisch geprüft, wie beim SCM", () => {
   assert.deepEqual(feldnamen("masseter-r"), ["name", "U", "A", "I"]);
-  assert.deepEqual(pruefungen("masseter-r"), ["auto", "selbst", "selbst", "selbst"]);
+  assert.deepEqual(pruefungen("masseter-r"), ["auto", "selbst", "selbst", "auto"]);
   assert.deepEqual(pruefungen("sternocleidomastoideus-r"), ["auto", "selbst", "selbst", "auto"]);
 });
 
@@ -96,9 +96,9 @@ test("werte: Selbstprüfung ohne Antwort ist falsch", () => {
 
 test("vorrat: Nerven werden abgefragt, wenn ihre Ebene an ist", () => {
   assert.equal(abfragbar({ typ: "nerv" }), true);
-  assert.equal(vorrat(strukturen, { knochen: false, baender: false, muskeln: false, nerven: true }).length, 37);
+  assert.equal(vorrat(strukturen, { knochen: false, baender: false, muskeln: false, nerven: true }).length, 46);
   const an = { knochen: true, baender: true, muskeln: true };
-  assert.equal(vorrat(strukturen, { ...an, nerven: true }).length, vorrat(strukturen, { ...an, nerven: false }).length + 37);
+  assert.equal(vorrat(strukturen, { ...an, nerven: true }).length, vorrat(strukturen, { ...an, nerven: false }).length + 46);
 });
 
 test("frage: Nerv fragt Name und, wenn er ein Gebiet hat, die Muskeln", () => {
