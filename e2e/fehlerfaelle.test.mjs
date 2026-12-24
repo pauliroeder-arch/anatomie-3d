@@ -26,12 +26,19 @@ const bereit = (seite) => seite.evaluate(() => window.__atlas.bereit.then(() => 
 
 test("Speicher hängt: Hinweis „Lernstand wird geladen …“, danach geht das Quiz mit dem lokalen Stand", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, {
-    vorher: (s) => s.addInitScript(() => (window.claude = { use: () => new Promise(() => {}) })),
+    // Mitschreiben ab dem ersten Moment: Lädt das Modell langsam, ist der Hinweis vorbei, bevor die App bereit ist.
+    vorher: (s) => s.addInitScript(() => {
+      window.claude = { use: () => new Promise(() => {}) };
+      window.__gezeigt = [];
+      new MutationObserver(() => {
+        const h = document.getElementById("hinweis");
+        if (h && !h.hidden && window.__gezeigt.at(-1) !== h.textContent) window.__gezeigt.push(h.textContent);
+      }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    }),
   });
   await bereit(seite);
-  const hinweis = seite.locator("#hinweis");
-  await hinweis.filter({ hasText: "Lernstand wird geladen" }).waitFor({ state: "visible", timeout: 8000 });
-  await hinweis.waitFor({ state: "hidden", timeout: 8000 }); // nach dem Zeitlimit gilt der lokale Stand
+  await seite.waitForFunction(() => window.__gezeigt.some((x) => x.includes("Lernstand wird geladen")), null, { timeout: 8000 });
+  await seite.locator("#hinweis").waitFor({ state: "hidden", timeout: 8000 }); // nach dem Zeitlimit gilt der lokale Stand
   await seite.locator("label.quiz-schalter").tap();
   await seite.locator("#quiz-start").tap();
   await seite.locator(".quiz-feld input, .quiz-frage").first().waitFor({ state: "visible", timeout: 8000 });
