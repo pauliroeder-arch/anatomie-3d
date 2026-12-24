@@ -12,7 +12,7 @@
 
 ## So wurde geprüft
 
-- **Werkzeug:** `pipeline/pruefbilder-muskeln.mjs` öffnet die App und schaltet die Muskeln ein. Dann wählt es jeden Muskel wie beim Antippen. Andere Muskeln und die Knochen der anderen Seite sind ausgeblendet, die Knochen dieser Seite stehen blass zur Orientierung.
+- **Werkzeug:** `pipeline/pruefbilder-ebene.mjs` öffnet die App und schaltet die Muskeln ein. Dann wählt es jeden Muskel wie beim Antippen. Andere Muskeln und die Knochen der anderen Seite sind ausgeblendet, die Knochen dieser Seite stehen blass zur Orientierung.
 - **Zwei Ansichten je Muskel:**
   - Das Werkzeug zählt aus sechs Richtungen (vorne, hinten, lateral, medial, unten, oben), wie viel vom Muskel sichtbar ist.
   - Ansicht 1 ist die Richtung, in der am meisten zu sehen ist.
@@ -25,8 +25,8 @@
 - **Neu erzeugen:**
 
   ```
-  node pipeline/pruefbilder-muskeln.mjs build/pruefbilder-muskeln
-  SEITE=links node pipeline/pruefbilder-muskeln.mjs build/pruefbilder-muskeln-links
+  node pipeline/pruefbilder-ebene.mjs build/pruefbilder-muskeln
+  SEITE=links node pipeline/pruefbilder-ebene.mjs build/pruefbilder-muskeln-links
   .venv/bin/pytest tests/test_muskelmodell.py
   ```
 

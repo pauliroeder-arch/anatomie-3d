@@ -29,7 +29,8 @@ def test_links_id():
 
 def test_knochen_zwillinge(inhalte_roh):
     z = mit_zwillingen(inhalte_roh)
-    assert len(z.knochen) == 72 and len({k.zanatomy for k in z.knochen}) == 72
+    erwartet = sum(2 if k.id.endswith("-r") else 1 for k in inhalte_roh.knochen)
+    assert len(z.knochen) == erwartet and len({k.zanatomy for k in z.knochen}) == erwartet
     k = _nach_id(z.knochen)
     links, rechts = k["femur-l"], k["femur-r"]
     assert links.zanatomy == "Femur.l" and links.seite == "links" and links.zwilling_von == "femur-r"
@@ -40,7 +41,7 @@ def test_knochen_zwillinge(inhalte_roh):
     for liste in (z.knochen, z.teile, z.punkte, z.gelenke):
         _folgen_dem_original(liste)
     # Die Eingabe bleibt unverändert.
-    assert len(inhalte_roh.knochen) == 40 and not any(x.seite for x in inhalte_roh.knochen)
+    assert not any(x.seite for x in inhalte_roh.knochen)
 
 
 def test_knochen_ohne_rechten_zanatomy_namen(inhalte_roh):
@@ -53,7 +54,8 @@ def test_knochen_ohne_rechten_zanatomy_namen(inhalte_roh):
 def test_teil_und_punkt_zwillinge(inhalte_roh):
     z = mit_zwillingen(inhalte_roh)
     k, t, p = _nach_id(z.knochen), _nach_id(z.teile), _nach_id(z.punkte)
-    assert len(z.teile) == 2 * len(inhalte_roh.teile) and len(z.punkte) == 2 * len(inhalte_roh.punkte)
+    assert len(z.teile) == 2 * len(inhalte_roh.teile)
+    assert len(z.punkte) == len(inhalte_roh.punkte) + sum(not x.mittig for x in inhalte_roh.punkte)
     assert k["os-coxae-l"].teile == ["os-ilium-l", "os-ischii-l", "os-pubis-l"]
     assert k["os-coxae-r"].teile == ["os-ilium", "os-ischii", "os-pubis"]
     ilium = t["os-ilium-l"]
@@ -74,7 +76,9 @@ def test_teil_und_punkt_zwillinge(inhalte_roh):
 def test_gelenk_zwillinge(inhalte_roh):
     z = mit_zwillingen(inhalte_roh)
     g = _nach_id(z.gelenke)
-    assert sum(bool(x.zwilling_von) for x in z.gelenke) == 27
+    rechts_gelenke = [x for x in inhalte_roh.gelenke
+                      if any(k.endswith("-r") for s in x.seiten for k in s) and not any(k.endswith("-l") for s in x.seiten for k in s)]
+    assert sum(bool(x.zwilling_von) for x in z.gelenke) == len(rechts_gelenke) >= 27
     links, rechts = g["hueftgelenk-l"], g["hueftgelenk"]
     assert links.seiten == [["os-coxae-l"], ["femur-l"]] and links.zwilling_von == "hueftgelenk"
     assert (links.latein, links.deutsch, links.quellen) == (rechts.latein, rechts.deutsch, rechts.quellen)
@@ -88,7 +92,7 @@ def test_mittig_ohne_zwilling(inhalte_roh):
     z = mit_zwillingen(replace(inhalte_roh, punkte=[*inhalte_roh.punkte, promontorium]))
     p = _nach_id(z.punkte)
     assert "promontorium-l" not in p and p["promontorium"].seite == ""
-    assert len(z.punkte) == 2 * len(inhalte_roh.punkte) + 1
+    assert len(z.punkte) == len(inhalte_roh.punkte) + sum(not x.mittig for x in inhalte_roh.punkte) + 1
 
 
 @pytest.mark.parametrize("art, feld", [

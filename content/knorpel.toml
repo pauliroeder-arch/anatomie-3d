@@ -1,0 +1,88 @@
+# Hyaliner Gelenkknorpel der Bandebene (Spec docs/superpowers/specs/2026-12-11-gelenkknorpel-design.md).
+# Je Gelenkflächenpaar eine Struktur: Die Paare entstehen aus den Gelenken in content/knochen.toml
+# (seiten[0] × seiten[1]), außer den Gelenken unter `ohne`. Ein [[paar]] ändert nur die Vorgaben eines
+# erzeugten Paars; Paare der rechten Seite, die linken Zwillinge entstehen in pipeline/knorpel.py.
+latein = "Cartilago articularis"
+quelle = "doccheck-gelenkknorpel"
+# Gelenke ohne Gelenkknorpel: Syndesmose, Symphysen, Wirbelsäule, Atlasgelenke und die Rippengelenke (Stufe 6c
+# schaltet nur die Gelenke von Arm und Hand frei).
+ohne = [
+  "syndesmosis-tibiofibularis", "isg", "symphyse", "art-sacrococcygea", "zwischenwirbel-*",
+  "art-atlantoaxialis", "rippenwirbelgelenk-*", "sternokostalgelenk-*",
+]
+# Paare aus seiten[0] × seiten[1], die keine Gelenkfläche teilen (Handwurzel: Triquetrum liegt am Discus, nicht am Radius).
+ohne_paare = [
+  ["radius-r", "os-triquetrum-r"], ["os-scaphoideum-r", "os-hamatum-r"], ["os-lunatum-r", "os-trapezium-r"],
+  ["os-lunatum-r", "os-trapezoideum-r"], ["os-triquetrum-r", "os-trapezium-r"], ["os-triquetrum-r", "os-trapezoideum-r"],
+  ["os-triquetrum-r", "os-capitatum-r"],
+]
+hinweis = "Vereinfacht dargestellt: Z-Anatomy hat keinen Gelenkknorpel. Fläche und Dicke sind aus dem Gelenkspalt des Modells erzeugt."
+
+[vorgabe]
+fangweite_mm = 3.0
+obergrenze_mm = 2.0
+
+[[paar]]
+knochen = ["os-coxae-r", "femur-r"]
+fangweite_mm = 4.5
+bewegung = { art = "kugel" }
+frei = ["fovea-capitis", "fossa-acetabuli"]
+nachbarn = ["labrum-acetabuli-r"]
+karte = [{ titel = "Gelenkfläche", text = "Caput femoris bis auf Fovea capitis" }, { titel = "Gelenkfläche", text = "Facies lunata (knorpelig)" }]
+
+[[paar]]
+knochen = ["femur-r", "tibia-r"]
+fangweite_mm = 6.0
+bewegung = { art = "beugen", achse = ["epicondylus-medialis", "epicondylus-lateralis"], winkel = [0, 120, 10] }
+nachbarn = ["meniscus-medialis-r", "meniscus-lateralis-r"]
+
+[[paar]]
+knochen = ["femur-r", "patella-r"]
+fangweite_mm = 6.0
+obergrenze_mm = 3.0
+bewegung = { art = "gleiten", weg_mm = 60, schritt_mm = 5, nach = [0.0, 0.0, -1.0] }
+# Beim Gleiten berührt immer derselbe Streifen der Patella das Femur (sie kippt in Wirklichkeit mit der Beugung):
+# die Rückfläche über die Formregel des Entwurfs, „nach hinten zeigende Punkte oberhalb der Spitze“.
+formregel = { knochen = "patella-r", richtung = [0.0, 0.0, -1.0], ueber_spitze = 0.25 }
+karte = [{ titel = "Gelenkfläche", text = "Facies articularis patellae" }]
+
+[[paar]]
+knochen = ["tibia-r", "fibula-r"]
+nahe = "caput-fibulae"
+
+[[paar]]
+knochen = ["tibia-r", "talus-r"]
+fangweite_mm = 4.0
+bewegung = { art = "beugen", achse = ["malleolus-medialis", "malleolus-lateralis"], winkel = [-25, 25, 5] }
+karte = [{ titel = "Gelenkfläche", text = "Trochlea tali" }]
+
+[[paar]]
+knochen = ["fibula-r", "talus-r"]
+fangweite_mm = 4.0
+bewegung = { art = "beugen", achse = ["malleolus-medialis", "malleolus-lateralis"], winkel = [-25, 25, 5] }
+
+# ---------------------------------------------------------------- Arm und Hand (Stufe 6c)
+# Fangweiten stehen auf der Vorgabe; die leitende Sitzung stellt sie beim Bauen ein.
+
+[[paar]]
+knochen = ["scapula-r", "humerus-r"]
+bewegung = { art = "kugel" }
+nachbarn = ["labrum-glenoidale-r"]
+karte = [{ titel = "Gelenkfläche", text = "Caput humeri und Cavitas glenoidalis der Scapula" }]
+
+[[paar]]
+knochen = ["clavicula-r", "scapula-r"]
+nachbarn = ["discus-acromioclavicularis-r"]
+
+[[paar]]
+knochen = ["manubrium-sterni", "clavicula-r"]
+nachbarn = ["discus-articularis-sternoclavicularis-r"]
+gewebe = "Faserknorpel" # DC: Articulatio sternoclavicularis – beide Gelenkflächen
+
+[[paar]]
+knochen = ["humerus-r", "radius-r"]
+fangweite_mm = 6.0
+
+[[paar]]
+knochen = ["radius-r", "os-lunatum-r"]
+fangweite_mm = 5.0

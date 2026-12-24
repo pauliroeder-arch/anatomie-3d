@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "touren": [
+    {
+      "id": "hueftgelenk",
+      "titel": "Hüftgelenk: Knochen, Bänder, Muskeln",
+      "kurz": "Pfanne, Kopf, Bänder und die Muskeln rund ums Hüftgelenk.",
+      "schritte": [
+        { "id": "os-coxae-r", "ebenen": ["knochen"], "text": "aus 3 Knochen, Wachstumsfugen schließen zwischen 14. und 16. Lebensjahr" },
+        { "id": "acetabulum", "ebenen": ["knochen"] },
+        { "id": "femur-r", "ebenen": ["knochen"], "text": "CCD-Winkel (Hals zu Schaft): Erwachsene ca. 125° (Coxa norma)" },
+        { "id": "labrum-acetabuli-r", "ebenen": ["knochen", "baender"], "text": "Im Skript: Labrum acetabuli = knorpeliger Pfannenrand" },
+        { "id": "lig-iliofemorale-r", "ebenen": ["knochen", "baender"], "text": "Im Skript: stärkstes Band des Körpers" },
+        { "id": "lig-pubofemorale-r", "ebenen": ["knochen", "baender"] },
+        { "id": "lig-ischiofemorale-r", "ebenen": ["knochen", "baender"] },
+        { "id": "lig-capitis-femoris-r", "ebenen": ["knochen", "baender"], "text": "ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs" },
+        { "id": "psoas-major-r", "ebenen": ["knochen", "muskeln"] },
+        { "id": "gluteus-medius-r", "ebenen": ["knochen", "muskeln"], "text": "A: Spitze Trochanter major" },
+        { "id": "adductor-longus-r", "ebenen": ["knochen", "muskeln"] }
+      ]
+    },
+    {
+      "id": "n-ischiadicus",
+      "titel": "N. ischiadicus vom Becken bis zum Fuß",
+      "kurz": "Vom Plexus sacralis durch das Gesäß bis in die Fußsohle.",
+      "schritte": [
+        { "id": "os-sacrum", "ebenen": ["knochen"] },
+        { "id": "plexus-sacralis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "liegt an der hinteren Beckenwand vor dem M. piriformis" },
+        { "id": "n-ischiadicus-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "Durch das Foramen infrapiriforme, unter dem Gluteus maximus nach unten" },
+        { "id": "n-tibialis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "mittig durch die Fossa poplitea" },
+        { "id": "n-fibularis-communis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "windet sich um das Collum fibulae (dort tastbar und druckgefährdet)" },
+        { "id": "n-fibularis-profundus-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "Haut zwischen 1. und 2. Zehe" },
+        { "id": "n-suralis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "Haut am lateralen Fußrand" },
+        { "id": "n-plantaris-medialis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "kurze Fußsohlenmuskeln" }
+      ]
+    },
+    {
+      "id": "pes-anserinus",
+      "titel": "Pes anserinus",
+      "kurz": "Sartorius, Gracilis, Semitendinosus: drei Sehnen, drei Nerven.",
+      "schritte": [
+        { "id": "tibia-r", "ebenen": ["knochen"] },
+        { "id": "sartorius-r", "ebenen": ["knochen", "muskeln"], "text": "Pes anserinus superficialis, obere Sehne" },
+        { "id": "gracilis-r", "ebenen": ["knochen", "muskeln"], "text": "Pes anserinus superficialis, mittlere Sehne (Condylus medialis tibiae)" },
+        { "id": "semitendinosus-r", "ebenen": ["knochen", "muskeln"], "text": "Pes anserinus superficialis, untere Sehne" },
+        { "id": "n-femoralis-r", "ebenen": ["knochen", "nerven", "muskeln"] },
+        { "id": "n-obturatorius-r", "ebenen": ["knochen", "nerven", "muskeln"] },
+        { "id": "n-tibialis-r", "ebenen": ["knochen", "nerven", "muskeln"] }
+      ]
+    },
+    {
+      "id": "rotatorenmanschette",
+      "titel": "Rotatorenmanschette",
+      "kurz": "Supraspinatus, Infraspinatus, Teres minor, Subscapularis und ihre Nerven.",
+      "schritte": [
+        { "id": "scapula-r", "ebenen": ["knochen"] },
+        { "id": "humerus-r", "ebenen": ["knochen"] },
+        { "id": "supraspinatus-r", "ebenen": ["knochen", "muskeln"], "text": "Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel" },
+        { "id": "infraspinatus-r", "ebenen": ["knochen", "muskeln"], "text": "stärkster Außenrotator" },
+        { "id": "teres-minor-r", "ebenen": ["knochen", "muskeln"], "text": "Außenrotation, Retroversion, Adduktion" },
+        { "id": "subscapularis-r", "ebenen": ["knochen", "muskeln"], "text": "wichtigster Innenrotator" },
+        { "id": "n-suprascapularis-r", "ebenen": ["knochen", "nerven", "muskeln"] },
+        { "id": "n-axillaris-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "C5–C6" }
+      ]
+    },
+    {
+      "id": "plexus-brachialis",
+      "titel": "Plexus brachialis und Armnerven",
+      "kurz": "Vom Plexus zu den fünf großen Nerven des Arms.",
+      "schritte": [
+        { "id": "plexus-brachialis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "C5–Th1" },
+        { "id": "n-musculocutaneus-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "durchbohrt den M. coracobrachialis" },
+        { "id": "n-axillaris-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "C5–C6" },
+        { "id": "n-radialis-r", "ebenen": ["knochen", "nerven", "muskeln"] },
+        { "id": "n-medianus-r", "ebenen": ["knochen", "nerven", "muskeln"] },
+        { "id": "n-ulnaris-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "C8–Th1" }
+      ]
+    },
+    {
+      "id": "organe-oberbauch",
+      "titel": "Organe im Oberbauch",
+      "kurz": "Leber, Gallenblase, Magen, Bauchspeicheldrüse, Zwölffingerdarm, Milz.",
+      "schritte": [
+        { "id": "hepar", "ebenen": ["knochen", "organe"], "text": "im rechten Oberbauch direkt unter dem Zwerchfell" },
+        { "id": "vesica-biliaris", "ebenen": ["knochen", "organe"], "text": "an der Unterseite der Leber in der Fossa vesicae felleae" },
+        { "id": "gaster", "ebenen": ["knochen", "organe"], "text": "linker oberer Quadrant des Abdomens, kurz unterhalb des Zwerchfells" },
+        { "id": "pancreas", "ebenen": ["knochen", "organe"], "text": "quer im Oberbauch hinter dem Magen" },
+        { "id": "duodenum", "ebenen": ["knochen", "organe"], "text": "C-förmig um den Pankreaskopf" },
+        { "id": "splen", "ebenen": ["knochen", "organe"], "text": "linker Oberbauch (Regio hypochondriaca sinistra) in der Milznische" }
+      ]
+    },
+    {
+      "id": "kopf-hals",
+      "titel": "Kopf und Hals: Schädel, Zungenbein, Halsmuskeln",
+      "kurz": "Schädelknochen, Zungenbein und die wichtigsten Hals- und Kaumuskeln (außerhalb des Skripts, Quelle auf jeder Karte).",
+      "schritte": [
+        { "id": "os-frontale", "ebenen": ["knochen"], "text": "Er gehört zum Neurocranium." },
+        { "id": "mandibula", "ebenen": ["knochen"], "text": "ist der größte und stärkste Knochen des Gesichtsschädels" },
+        { "id": "os-hyoideum", "ebenen": ["knochen"], "text": "besitzt keine Gelenkverbindung zu anderen Knochen" },
+        { "id": "processus-mastoideus", "ebenen": ["knochen"], "text": "stärker ausgeprägt ist als bei Frauen" },
+        { "id": "sternocleidomastoideus-r", "ebenen": ["knochen", "muskeln"], "text": "Bei beidseitiger Kontraktion führt der Muskel eine Dorsalextension des Kopfes aus." },
+        { "id": "scalenus-anterior-r", "ebenen": ["knochen", "muskeln"], "text": "wirkt so als Atemhilfsmuskel" },
+        { "id": "temporalis-r", "ebenen": ["knochen", "muskeln"], "text": "der stärkste Schließmuskel des Kiefers" },
+        { "id": "masseter-r", "ebenen": ["knochen", "muskeln"], "text": "der mächtigste Kaumuskel" }
+      ]
+    },
+    {
+      "id": "zns",
+      "titel": "ZNS – vom Gehirn zum Nerv",
+      "kurz": "Gehirn, Rückenmark, Cauda equina, Wurzeln und Plexus bis in den Arm – ohne Knochen sichtbar.",
+      "schritte": [
+        { "id": "cerebrum", "ebenen": ["nerven"], "text": "bildet mit ungefähr 80% den größten Teil des menschlichen Gehirns" },
+        { "id": "medulla-spinalis", "ebenen": ["nerven"], "text": "Es ist eine Verbindungsstruktur zwischen den Nerven der Körperperipherie und dem Gehirn." },
+        { "id": "conus-medullaris", "ebenen": ["nerven"], "text": "endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris)" },
+        { "id": "cauda-equina", "ebenen": ["nerven"], "text": "Ansammlung intradural verlaufender Spinalnervenwurzeln am Ende des Rückenmarks" },
+        { "id": "radices-posteriores-r", "ebenen": ["nerven"], "text": "In die Radix posterior ist jeweils ein Spinalganglion eingeschaltet." },
+        { "id": "plexus-brachialis-r", "ebenen": ["nerven", "muskeln"], "text": "Geflecht aus den ventralen Ästen der Spinalnerven" },
+        { "id": "n-medianus-r", "ebenen": ["nerven", "muskeln"], "text": "Weiter zwischen Flexor digitorum superficialis und profundus zum Handgelenk" }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,3 @@
-# Ledger der Stufe 5a (Kopie)
-
-Kopie von `.superpowers/sdd/2026-12-10-stufe-5a-baender/progress.md` (der Ordner ist git-ignoriert). Wer mit `superpowers:executing-plans` weitermacht, kopiert diese Datei ab der Zeile `# SDD ledger` zurück an diesen Ort; Tasks mit einer Zeile `Task N: complete` sind fertig.
-
----
-
 # SDD ledger — plan: /home/user/anatomie-3d/docs/superpowers/plans/2026-12-10-stufe-5a-baender.md
 
 Spec: docs/superpowers/specs/2026-12-07-3d-lernatlas-design.md (gelesen beim Planen)
@@ -27,3 +21,58 @@ Task 2: Ruling: Creases überstehen Solidify (auf beide Schalen kopiert; crease_
 Task 2: Ruling: „Use Limit Surface“ (Flag UseRecursiveSubdivision nicht gesetzt, in Blender also wohl an) wird nicht nachgebaut; die Punkte bleiben die Kontrollpunkte der letzten Stufe — Unterschied ≲ 3 % der Grundform (hier ≤ ~0,5 mm), in der App unsichtbar, spart eine Grenzflächen-Auswertung mit halbscharfen Kanten — Kosten falls falsch: Bänder um Bruchteile eines Millimeters voller als in Blender.
 Task 2: Befund für Task 4: Trockenlauf aller 50 Kandidaten beider Seiten in 2,2 s ohne Fehler, fast alle geschlossen mit Volumen > 0; offen bzw. nicht-mannigfaltig: Posterior sacro-iliac ligament (rand 3, nm 91, Vol < 0), Ligament of head of femur (rand 196, nm 28), Anterior cruciate ligament (rand 96, ohne Modifier). Task 4 muss bereinigen und Löcher schließen.
 Task 2: complete (commits b09ba1b..773c3b4, tests: .venv/bin/pytest -o addopts= -q → 150 passed in 28.89s)
+
+## Nachtrag 11.12.2026 (nach Übergabe)
+- Zwischen Task 2 und 3 außerhalb des Plans: Sehnen silbrig-weiß (43fcff9), M. rectus femoris über die Patella gelegt (e1d425f, ueber_legen). Folge für Task 4: Lig. patellae aus dem **verschobenen** RF-Netz schneiden (build_muskeln-Pipeline, nicht roh aus Z-Anatomy).
+- Plan erweitert um Gelenkknorpel (Tasks 4b–4d, 90f957b), Spec docs/superpowers/specs/2026-12-11-gelenkknorpel-design.md (Nutzer: „Ja passt, fang an“).
+## Pre-flight Nachtrag (Knorpel)
+- T3→T4b: Band-IDs (labrum-acetabuli-r, meniscus-medialis-r, meniscus-lateralis-r) → knorpel.toml nachbarn; Namen aus Inhaltstabelle des Plans; passt.
+- T4→T4d: build/baender.glb Knoten je Band-ID → Spaltmessung gegen Menisken/Labrum; passt.
+- T4b→T4d: lade_knorpel (58 Paare, Anker-IDs links +„-l“) → baue_knorpel; anker.json-Schlüssel der linken Punkte sind id+„-l“ (zwillinge._punkt); passt.
+- T4c→T4d: Netz, spalt, kontaktzone, nachruecken, drehung, anwenden, kugel_anpassen, durchspielen, zuordnen, glatte_flaeche, schale, dicke → baue_knorpel; passt.
+- T4b→T5: typ "knorpel", aussehen "knorpel" → TYPRANG/EIGENES_NETZ/Aussehen; passt.
+- T4d→T5: app/models/knorpel.glb (58 Knoten) → MODELLE.knorpel, DATEIEN_DER_EBENE.baender; passt.
+- T4b/T4d: build_knochen muss vor build_knorpel laufen (build/knochen.glb, build/anker.json fehlen derzeit in build/); in T4d erledigt.
+Task 3: Ruling: Testfall „erfundenes Latein“ leert auch `beleg` — beim Lig. collaterale fibulare trägt der Beleg sonst jedes Latein (Regel des Plans: Beleg wörtlich genügt) — Kosten falls falsch: keine, die Regel bleibt wie im Plan.
+Task 3: Ruling: Zusätzlich die Namenstabellen-Zeile „Cartilago articularis | Gelenkknorpel | DocCheck“ schon in Task 3 (ein Export für 3 und 4b); DocCheck lieferte diesmal 200, alle drei Seiten gelesen (Synonyme stehen dort) — Kosten falls falsch: keine.
+Task 3: Befund: build_knochen: größter Spiegelabstand der Anker 0,02 mm — die linken Knochen sind praktisch spiegelgleich (wichtig für Task 4d).
+Task 3: complete (commits 90f957b..59f8468, tests: .venv/bin/pytest -o addopts= -q → 181 passed in 35.78s)
+Task 4: Ruling: Lig. patellae aus dem **verschobenen** RF-Netz (ueber_legen wie build_muskeln, `baue_baender(bf, baender, muskeln)`); Test test_lig_patellae_liegt_im_verschobenen_rectus_femoris (98 % der Punkte im RF; aus dem rohen Netz nur 43 % → würde fehlschlagen) — Kosten falls falsch: keine; ohne das läge das Band halb vor dem Muskel.
+Task 4: Ruling: Spiegeltest „auf 1 mm“ gilt, wo Z-Anatomy selbst spiegelgleich ist; Lig. sacrotuberale (3,9 mm), Lig. sacrospinale (4,7 mm) und Hoffa-Fettkörper (1,6 mm) weichen schon roh (.r gegen .l) ab, dort darf der Bau höchstens 0,5 mm dazutun — Kosten falls falsch: links/rechts sichtbar um wenige mm verschieden, wie in Z-Anatomy.
+Task 4: Ruling: „Aponeurosis plantaris liegt am tiefsten“ = tiefster Punkt (min y), nicht Mittelwert — Ligg. plantaria der Zehen haben den tieferen Mittelwert (12,1 gegen 14,9 mm), die Aponeurose den tiefsten Punkt (6,2 gegen 8,6 mm) — Kosten falls falsch: keine.
+Task 4: Befund: strahltreffer schneidet eine Gerade (negative t = dahinter); Paritätstests zählen nur t > 0. Ausgeliefert: gltfpack legt benannte Elternknoten mit unbenannten Netz-Kindern an (Namen über „name“ lesen).
+Task 4: complete (commits 59f8468..54cb7d5, tests: .venv/bin/pytest -o addopts= -q → 188 passed in 45.26s)
+Task 4b: Ruling: „Latein zuerst ins Dokument“ war schon in Task 3 erledigt (Namenstabelle-Zeile Cartilago articularis, Export Rev. 32) — hier nichts mehr am Dokument — Kosten falls falsch: keine, der Name ist belegt.
+Task 4b: Ruling: Knorpelpaar trägt zusätzlich latein, quelle, hinweis aus dem Kopf von knorpel.toml (pruefe_knorpel und knorpel_strukturen bekommen nur die Paare); knorpel.toml hat dafür eine Zeile quelle = "doccheck-gelenkknorpel" mehr als im Plan — Kosten falls falsch: Feld umbenennen, eine Zeile.
+Task 4b: Ruling: Ein [[paar]] ohne passendes Gelenk bricht schon beim Laden ab (ValueError mit beiden Knochen-IDs), statt in pruefe_knorpel gemeldet zu werden — Kosten falls falsch: keine, der Build bricht so oder so ab.
+Task 4b: Befund: namen.txt nennt für Cartilago articularis „← Zusammenfassung“, nicht „← Namenstabelle“: latein_beleg findet das ganze Wort zuerst im Text (die Namenstabelle ist Teil der Zusammenfassung) — dieselbe Funktion wie für alle anderen Namen.
+Task 4b: complete (commits 54cb7d5..fa7f2d5, tests: .venv/bin/pytest -o addopts= -q → 202 passed in 45.06s)
+Task 4c: Ruling: spalt() gibt 0 für Punkte, die schon im Nachbarn liegen (nächster Schnitt dahinter ist ein Eintritt laut Flächennormale) — sonst liefe der Strahl durch den Nachbarn hindurch, und gerade die engste Stelle fiele aus der Kontaktzone (Kugelgelenk mit nicht ganz runder Pfanne). Zusatztest test_spalt_null_im_nachbarn — Kosten falls falsch: Nachbarnetze müssen nach außen zeigen; build_baender/build_knochen sorgen dafür.
+Task 4c: Ruling: schale() legt die Punkte als [außen n, innen n] ab (im Plan offen); Tests messen den Abstand zum eigenen Flächenpunkt statt zum Kugelradius, weil die Viertelung Mittelpunkte auf der Sehne setzt (0,05 mm unter der Kugel bei 3 mm Kanten) — Kosten falls falsch: keine, nur Testform.
+Task 4c: Ruling: zuordnen() hält einen Punkt mit Spalt inf in seiner Zone (nur in Bewegung berührt) vor „nicht in der Zone“; Testfall ergänzt — Kosten falls falsch: hintere Kondylen verlören ihren Knorpel.
+Task 4c: complete (commits fa7f2d5..df43778, tests: .venv/bin/pytest -o addopts= -q → 212 passed in 45.24s)
+Task 4d: Ruling: Kantenlänge der Knorpelfläche 1,6 mm statt 1,2 mm — bei 1,2 mm läge knorpel.glb über dem Budget von 1,5 MiB (≈ 24 Byte je Punkt, Schale = 2 × Fläche) — Kosten falls falsch: etwas gröbere Ränder an kleinen Zehenflächen.
+Task 4d: Ruling: Schubrichtung beim Nachrücken = mittlere Normale der Ruhezone von B, mit Kabsch in jede Stellung gedreht (statt Hauptachse) — die Hauptachse kippt bei flachen Zonen um 90° — Kosten falls falsch: Zonen in Bewegung zu klein.
+Task 4d: Ruling: Beugen dreht so, dass der Schwerpunkt von B nach hinten (−z) wandert; Kugel: Flexion um (−1,0,0), Abduktion um (0,0,−1) — Plan nennt nur Achse und Winkel — Kosten falls falsch: hintere Kondylen ohne Knorpel (Test test_grosse_flaechen_bedeckt fängt das).
+Task 4d: Ruling: In der Bewegung nur Ausschnitte rechnen (Kugel: Radius + 2 cm, Beugen: Abstand zur Achse, Gleiten: Box um A) — volle Femurnetze kosteten Minuten je Stellung — Kosten falls falsch: keine, außerhalb liegt nichts in Reichweite.
+Task 4d: Ruling: glatte_flaeche normiert jede Insel (f > 0,02) auf ihr Maximum, bevor bei 0,5 geschnitten wird — sonst glättete das Mitteln winzige Zonen (Zehen: 14 + 11 Punkte) unter 0,5 weg und der Build brach ab; Test test_kleine_flaeche_bleibt — Kosten falls falsch: Zehenkappen etwas größer als die rohe Zone.
+Task 4d: Ruling: Dicke in der Kappenphase gegen alle Partnerknochen des Knochens plus die nachbarn des Paares, Weite = obergrenze / 0,45; Dicke erst Minimum-, dann Mittelwertfilter — so bleibt die 45-%-Grenze auch am Rand eines anderen Gelenks — Kosten falls falsch: dünnerer Knorpel an Rändern.
+Task 4d: Ruling: Bericht knorpel_bericht.json nennt je Paar zusätzlich knochen und kappen (Punkt- und Dreieckszahlen je Kappe) — die Modelltests teilen damit das Netz in Kappen — Kosten falls falsch: keine.
+Task 4d: Ruling: knorpelform.innen() (Strahl-Parität mit 2D-Gitter) für die Tests „kein Knorpel im Nachbarn“ und „innen im eigenen Knochen“ — Kosten falls falsch: keine, eigener Test test_innen.
+Task 5: Ruling: Der Titel „Durchsichtigkeit: Bänder“ wird im e2e geprüft, nicht als Einheitstest — zeigeDurchsicht braucht das DOM — Kosten falls falsch: keine.
+Task 5: Ruling: depthWrite hängt an der eigenen Deckkraft des Netzes (Schleimbeutel 0,45), nicht am Regler — sonst verdeckte ein Schleimbeutel Knochenpunkte im Tiefenpuffer — Kosten falls falsch: keine.
+Task 5: Ruling: Schleimbeutel-Test blendet das Femur aus und setzt den Probepunkt 8 mm hinter die Vorderfläche des Recessus — der Recessus liegt nur 1,7 mm vor dem Femur, unter der Marker-Toleranz von 6 mm, sonst prüfte der Test nichts — Kosten falls falsch: keine.
+Task 4d: Befund (erster voller Bau): Patella-Rückfläche nur zu 40 % bedeckt — reines Gleiten nach unten bringt immer denselben Streifen (≈ 30 Punkte) an das Femur, ab 30 mm reißt der Kontakt ab; die Patella kippt in Wirklichkeit mit der Beugung.
+Task 4d: Ruling: Patella-Rückfläche über die Formregel des Entwurfs („nach hinten zeigende Punkte oberhalb der Spitze“): neues Feld formregel = { knochen, richtung, ueber_spitze = 0,25 } in knorpel.toml, knorpelform.formflaeche, Prüfung in pruefe_knorpel — der Entwurf nennt die Formregel als Weg für genau diese Fläche — Kosten falls falsch: die Knorpelgrenze an der Patella ist eine Höhenlinie statt der echten Kontur.
+Task 4d: Befund: An fast jedem Gelenk überlappen die Z-Anatomy-Knochen (Talus–Calcaneus, Tibia–Fibula, Mittelfuß–Zehen …), Labrum und Menisken stecken teils im Knochen; dort lag der Knorpel (Dicke 0) im Partner. 
+Task 4d: Ruling: knorpelform.belegt: Zonenpunkte mit Spalt ≤ 0,5 mm (oder schon im Partner, Labrum, Meniskus) plus ein Ring Nachbarpunkte bekommen keinen Knorpel — von außen unsichtbar (im Partner verborgen), Entwurf: kein Knorpel, der in den Partner ragt — Kosten falls falsch: in der Isolierung schmale knorpelfreie Streifen, z. B. am Hüftkopf unter dem Labrum.
+Task 4d: Ruling: Fossa acetabuli frei wie die Fovea (frei += fossa-acetabuli) — der Z-Anatomy-Anker liegt in der tieferen Fossa (Spalt 6,5 mm gegen ≈ 4 mm an der Facies lunata) und bekam Knorpel; Zusammenfassung: nur „Facies lunata (knorpelig)“ — Kosten falls falsch: keine, der Rest der Fossa ist ohnehin frei (Prüfbild).
+Task 4d: Ruling: Budget app/models/knorpel.glb 3 MiB statt 1,5 MiB — gemessen 2,6 MB (213 000 Dreiecke); die Kappen auf dem Femur übernehmen dessen Netz (1,3 mm Kanten), KANTE greift dort nicht; gltfpack-Vereinfachung könnte die dünne Außenschale unter die Knochenoberfläche drücken; Einzeldatei damit 9,3 MiB (Grenze 16 MiB), Knorpel gzip 1,5 MB — Kosten falls falsch: gut 1 MB mehr Seitengröße.
+Task 6: Ruling: pruefbilder-ebene.mjs findet bei EBENE=knorpel die beiden Knochen aus der Knorpel-ID (Trennstelle, an der beide Hälften Knochen-IDs sind), nicht aus dem Bericht — der Bericht nennt nur Knochen mit Kappe — Kosten falls falsch: keine.
+Task 4d: Befund: Die Zonenregel „Spalt ≤ 0,5 mm plus Ring frei“ ließ am Gelenk Os cuboideum – Os metatarsi IV nichts übrig (Bau brach ab); an den Zehen liegen fast alle Zonenpunkte so dicht.
+Task 4d: Ruling (ersetzt belegt): knorpelform.ausserhalb entfernt erst nach dem Glätten die Flächenpunkte, die wirklich im Partner, Labrum oder Meniskus stecken (Spalt 0), mit ihren Dreiecken; die Dicke bleibt ≤ 45 % des Spalts, also liegt die Außenseite davor — Kosten falls falsch: an sehr dichten Zehengelenken nur ein hauchdünner Belag.
+Task 5: Ruling (ersetzt die 8-mm-Regel): Schleimbeutel-Test setzt den Probepunkt auf das Femur hinter dem Recessus (realistisch) und prüft zusätzlich depthWrite == false — Gegenprobe: mit Femur gewählt ist der Schleimbeutel ohnehin „Geist“, die Deckkraft-Bedingung in #sichtbareNetze änderte am Tippen nichts; depthWrite = !geist fiel dagegen auf (Test rot).
+- Task 4d ruling: Kugelgelenk nur an der Kopfkugel, ganze Zone (Pfanne 6 mm KUGEL_RAND, Kopf 3 mm KOPF_RAND; vorher 20 mm nur Bewegung) — Prüfbild zeigte Knorpelring am Schenkelhals und Fleck über dem Pfannenrand (bis 20 mm außerhalb der Kopfkugel, Impingement bei Flexion+Abduktion). Test test_hueftknorpel_an_der_kopfkugel (≤ 8 mm). Bekannte Grenze: Trochlea- und Kondylenknorpel nicht durchgehend; Tibiaplateau unter den Menisken ausgespart (Z-Anatomy-Überlappung).
+Task 4d: complete (commits df43778..6fb0e30, tests: .venv/bin/pytest -o addopts= -q → 236 passed in 92.00s (0:01:31))
+Task 5: complete (commits 6fb0e30..38612e5, tests: npm test → # duration_ms 778.361058)
+Task 6: complete (commits 38612e5..72b3070, tests: npm test → # duration_ms 788.429299)

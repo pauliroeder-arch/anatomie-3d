@@ -1,0 +1,905 @@
+# Inhalte der Organebene (Stufe 7, Task 3a): die Organe des Rumpfes aus Abschnitt 7 „Organe des Rumpfes“ der Zusammenfassung.
+# pipeline/organe.py lädt die Datei; pipeline/build_inhalte.py prüft jede Angabe gegen content/zusammenfassung.md und
+# bricht bei jedem Verstoß ab. Die Kartentexte stehen wörtlich in Abschnitt 7 (DocCheck Flexikon / Wikipedia).
+# „keine Angabe in den Quellen“ steht nicht auf der Karte: Die Zeile fehlt dann.
+#
+# Felder (Plan docs/superpowers/plans/2026-12-14-stufe-7-organe.md, Schnittstelle):
+# id, latein, system  Pflicht. System ∈ Brustraum, Oberbauch, Darm, Harnorgane, Becken. ID klein geschrieben, ohne Seitenendung
+#                 (unpaarig); bei paarig = true auf „-r“ endend (z. B. ren-r). Den linken Zwilling erzeugt pipeline/organe.py (.r → .l).
+# paarig          true: rechtes Organ mit Z-Anatomy-Namen auf „.r“; der linke Zwilling entsteht (Seite „rechts“/„links“).
+# deutsch         deutscher Name, steht wörtlich in Abschnitt 7.
+# zanatomy        Z-Anatomy-Objekte, aus denen der 3D-Knoten entsteht (Herz: vier Kammern, Lungen: ihre Lappen).
+#                 Ohne zanatomy: Organ ohne 3D-Modell (dann Pflicht: hinweis).
+# kurve           true: die Z-Anatomy-Objekte sind Kurven und werden wie bei den Nerven zu Röhren (Oesophagus, Jejunum, Ureter).
+# durchsichtig    true: die App zeigt die Struktur durchsichtig (nur die Pleura).
+# karte           Zeilen der Karte {titel, text}; text steht wörtlich in Abschnitt 7 (Lage, Skeletotopie, Nachbarn, Peritoneum,
+#                 Funktion, Head-Zone).
+# mehr            Zeilen unter „mehr“, ebenso (Längeres und Besonderes: Aufbau, Schmerz, Widerspruch …).
+# verschiebung_mm [x, y, z] in mm (y nach oben, z nach vorn): starre Lagekorrektur, wenn die Modellquelle das Organ an falscher
+#                 Stelle hat. Messung und Beleg im Kommentar beim Eintrag, hinweis ist Pflicht.
+# auch_region     „Hals“ oder „Kopf“: Das Organ liegt im Rumpf und hat dort einen eigenen Teil (Pars cervicalis); der Regionsfilter
+#                 zeigt es in beiden Gruppen, immer als Ganzes. Beleg im Kommentar beim Eintrag.
+# hinweis         steht unter der Karte (Organe ohne 3D: „Im 3D-Modell nicht enthalten …“).
+# suchbegriffe    zusätzliche Begriffe für die Suche.
+
+
+# ================================================================ Brustraum
+
+[[organ]]
+id = "cor"
+latein = "Cor"
+deutsch = "Herz"
+system = "Brustraum"
+zanatomy = ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"]
+karte = [
+  { titel = "Lage", text = "im mittleren Mediastinum, fast vollständig vom Herzbeutel (Perikard) umgeben (DC); „leicht nach links versetzt hinter dem Brustbein“ (WP)." },
+  { titel = "Skeletotopie", text = "Kontur projiziert sich auf die 2. bis 5. Rippe (DC; WP: „in Höhe der zweiten bis fünften Rippe“); Herzbasis reicht oben etwa 2 cm über den rechten Sternalrand hinaus; Herzspitze reicht bis fast an die linke Medioklavikularlinie, Höhe 5. ICR (DC)." },
+  { titel = "Nachbarn", text = "seitlich die rechte und linke Lunge, getrennt durch Pleura; unten dem Zwerchfell aufsitzend, das mit dem Herzbeutel verwachsen ist; ventral Sternum und dahinter der Thymus; dorsal der Ösophagus, der linke Vorhof liegt ihm direkt an (DC/WP); über dem linken Vorhof teilt sich die Trachea in die Hauptbronchien (WP)." },
+  { titel = "Funktion", text = "Druck- und Saugpumpe des Blutkreislaufs, pumpt etwa 5 bis 6 Liter Blut pro Minute (DC)." },
+  { titel = "Head-Zone", text = "DC: Th3–Th4, linksthorakal; WP: C3–4, Th1–5, vorwiegend links, auch rechter Arm; Angina pectoris strahlt in den linken Arm aus (WP)." },
+]
+
+[[organ]]
+id = "pulmo-dexter"
+latein = "Pulmo dexter"
+deutsch = "rechte Lunge"
+system = "Brustraum"
+zanatomy = ["Superior lobe of right lung", "Middle lobe of right lung", "Inferior lobe of right lung"]
+suchbegriffe = ["Lunge", "Lungenflügel"]
+karte = [
+  { titel = "Lage", text = "rechte Seite der Brusthöhle, durch das Mediastinum von der linken getrennt (DC/WP)." },
+  { titel = "Skeletotopie", text = "Lungenspitze überragt das Schlüsselbein um etwa 1–2 cm; die Lungenränder liegen in Atemruhestellung vorn in Höhe der 6. Rippe, seitlich in Höhe der 8. Rippe, hinten in Höhe der 10. Rippe (WP)." },
+  { titel = "Nachbarn", text = "unten dem Zwerchfell aufliegend (WP); medial das Mediastinum (DC)." },
+  { titel = "Funktion", text = "Atmung, Gasaustausch zwischen Luft und Blut (DC/WP)." },
+  { titel = "Head-Zone", text = "WP: Lungen C3–4, ipsilateral; DC: keine Angabe." },
+]
+mehr = [
+  { titel = "Aufbau", text = "drei Lappen (Lobus superior, medius, inferior), 10 Segmente (DC/WP)." },
+]
+
+[[organ]]
+id = "pulmo-sinister"
+latein = "Pulmo sinister"
+deutsch = "linke Lunge"
+system = "Brustraum"
+zanatomy = ["Superior lobe of left lung", "Inferior lobe of left lung"]
+suchbegriffe = ["Lunge", "Lungenflügel"]
+karte = [
+  { titel = "Lage", text = "linke Seite der Brusthöhle, durch das Mediastinum von der rechten getrennt (DC/WP)." },
+  { titel = "Skeletotopie", text = "wie rechts: Spitze 1–2 cm über dem Schlüsselbein, Ränder vorn 6. Rippe, seitlich 8. Rippe, hinten 10. Rippe (WP)." },
+  { titel = "Nachbarn", text = "unten das Zwerchfell; **das Herz liegt ihr zum größten Teil auf** – deshalb ist die linke Lunge allgemein kleiner (WP)." },
+  { titel = "Funktion", text = "Atmung, Gasaustausch (DC/WP)." },
+  { titel = "Head-Zone", text = "WP: Lungen C3–4, ipsilateral; DC: keine Angabe." },
+]
+mehr = [
+  { titel = "Aufbau", text = "zwei Lappen (Oberlappen, Unterlappen), 9 Segmente, da das 7. Segment fehlt (DC/WP)." },
+]
+
+[[organ]]
+id = "pleura"
+latein = "Pleura"
+deutsch = "Brustfell"
+system = "Brustraum"
+zanatomy = ["Pleura"]
+durchsichtig = true
+suchbegriffe = ["Rippenfell", "Lungenfell", "Pleura parietalis", "Pleura visceralis"]
+karte = [
+  { titel = "Lage", text = "seröse Haut des Brustraums aus zwei Blättern: Pleura visceralis (Lungenfell) überzieht die Lunge, Pleura parietalis (Rippenfell) kleidet Thoraxwand und Zwerchfell-Oberseite aus; dazwischen der Pleuraspalt (Cavitas pleuralis) mit wenigen ml seröser Flüssigkeit (DC). Teile der Pleura parietalis: Pars costalis, diaphragmatica, mediastinalis (DC/WP)." },
+  { titel = "Skeletotopie", text = "die Pleurakuppel (Cupula pleurae) ragt kranial über die 1. Rippe hinaus (DC); Reserveräume (Recessus), u. a. Recessus costodiaphragmaticus (DC/WP). Sonst keine Rippenhöhen in den Quellen." },
+  { titel = "Nachbarn", text = "Lunge, Thoraxwand, Zwerchfell, Mediastinum (DC)." },
+  { titel = "Funktion", text = "Verschiebespalt zwischen Brustwand und Lunge; durch Unterdruck im Pleuraspalt folgt die Lunge den Bewegungen von Brustwand und Zwerchfell (DC)." },
+  { titel = "Head-Zone", text = "WP: Th2–12, jeweilige Körperhälfte (ipsilateral); DC: keine Angabe." },
+]
+mehr = [
+  { titel = "Schmerz", text = "vermutlich nur die Pleura parietalis ist sensibel innerviert, Pleura diaphragmatica und mediastinalis über den N. phrenicus, Pleura costalis über die Interkostalnerven (DC)." },
+]
+
+[[organ]]
+id = "trachea"
+latein = "Trachea"
+deutsch = "Luftröhre"
+system = "Brustraum"
+auch_region = "Hals"  # DocCheck Flexikon „Trachea“: Pars cervicalis vom Unterrand der Cartilago cricoidea bis zur Apertura thoracis superior
+zanatomy = ["Trachea"]
+karte = [
+  { titel = "Lage", text = "Verbindung von Kehlkopf zu den beiden Hauptbronchien, 10–12 cm lang, mit 15–20 (WP: 16–20) hufeisenförmigen Knorpelspangen (DC/WP)." },
+  { titel = "Skeletotopie", text = "beginnt am Unterrand des Ringknorpels; Pars cervicalis endet an der oberen Thoraxöffnung, die hinten der 1. Brustwirbel begrenzt (DC); **Bifurcatio tracheae: Höhe des 4. Brustwirbelkörpers (DC), WP: 4. bis 5. Brustwirbel**." },
+  { titel = "Nachbarn", text = "dorsal der Ösophagus (Sulcus oesophageotrachealis mit N. laryngeus recurrens); ventral im mittleren Drittel des Halsteils die Schilddrüse; dorsolateral A. carotis communis, V. jugularis und N. vagus (DC)." },
+  { titel = "Funktion", text = "leitet die Luft; die Knorpelspangen verhindern das Kollabieren (DC/WP); Flimmerepithel befördert Schleim und Staub nach oben (WP)." },
+]
+
+[[organ]]
+id = "oesophagus"
+latein = "Oesophagus"
+deutsch = "Speiseröhre"
+system = "Brustraum"
+auch_region = "Hals"  # DocCheck Flexikon „Ösophagus“: „eine Pars cervicalis (HWK 6 bis BWK 1)“
+zanatomy = ["Oesophagus"]
+kurve = true
+suchbegriffe = ["Ösophagus"]
+karte = [
+  { titel = "Lage", text = "schlauchförmiges Hohlorgan zwischen Pharynx und Magen, im oberen und hinteren Mediastinum zwischen Trachea und Aorta, etwa 25–28 cm lang (DC; WP: etwa 25 cm); durchtritt das Zwerchfell im Hiatus oesophageus." },
+  { titel = "Skeletotopie", text = "in der Projektion auf die Wirbelsäule etwa C6 bis Th10 (DC); beginnt in Höhe des 6. Halswirbelkörpers, mündet in Höhe des 10. Brustwirbelkörpers in den Magen (WP); Zwerchfelldurchtritt etwa 4 cm von der Brustwirbelsäule entfernt (DC)." },
+  { titel = "Nachbarn", text = "ventral die Trachea (bis zur Bifurkation); im Brustraum hinter dem Herzen, vom linken Vorhof durch den Herzbeutel getrennt (WP); DC: liegt dem linken Vorhof über eine kurze Strecke an; vor der Einmündung in den Magen kreuzt er die Aorta von rechts nach links (WP)." },
+  { titel = "Funktion", text = "gerichteter Transport der Nahrung in den Magen durch Peristaltik (DC)." },
+  { titel = "Head-Zone", text = "DC: Th4–Th5, retrosternal; WP: Th1–8, beidseits." },
+]
+
+[[organ]]
+id = "thymus"
+latein = "Thymus"
+deutsch = "Bries"
+system = "Brustraum"
+zanatomy = ["Right lobe of thymus", "Left lobe of thymus"]
+karte = [
+  { titel = "Lage", text = "oberes vorderes Mediastinum, zweilappig (DC); bei Säugetieren kranial des Herzens im Mittelfell hinter dem Brustbein (WP)." },
+  { titel = "Skeletotopie", text = "reicht vom Oberrand des Sternums bis zum Knorpel der 4. Rippe (DC)." },
+  { titel = "Nachbarn", text = "liegt vor der Aorta, der V. cava superior, den Vv. brachiocephalicae und dem Herzbeutel (DC); zwischen Brustbein und Herz (WP)." },
+  { titel = "Funktion", text = "primäres lymphatisches Organ; Proliferation und Reifung der T-Lymphozyten (DC/WP); beim Erwachsenen verfettet er (Thymusinvolution) und ist makroskopisch meist nicht mehr klar abgegrenzt (DC)." },
+]
+
+
+# ================================================================ Oberbauch
+
+[[organ]]
+id = "hepar"
+latein = "Hepar"
+deutsch = "Leber"
+system = "Oberbauch"
+zanatomy = ["Liver"]
+karte = [
+  { titel = "Lage", text = "im rechten Oberbauch direkt unter dem Zwerchfell; der linke Lappen reicht bis in den linken Oberbauch (DC/WP). Vier Lappen: Lobus dexter, sinister, quadratus, caudatus (DC)." },
+  { titel = "Nachbarn", text = "der rechte Lappen liegt unter dem Zwerchfell und ist teilweise mit ihm verwachsen (DC); Facies visceralis mit Vertiefungen für Nachbarorgane, darunter die Gallenblase in der Fossa vesicae felleae (DC); über das kleine Netz (Omentum minus) mit Magen und Duodenum verbunden (WP)." },
+  { titel = "Peritoneum", text = "intraperitoneal (WP „Peritoneum“, Tabelle); Bauchfellduplikaturen als Bänder (u. a. Lig. coronarium, Lig. falciforme); die Area nuda hat direkten Kontakt zum Zwerchfell ohne Bauchfell (WP)." },
+  { titel = "Funktion", text = "größtes Stoffwechselorgan und größte Verdauungsdrüse; Nährstoffverwertung, Entgiftung, Bildung von Plasmaproteinen und Galle, Speicherung von Vitaminen (DC/WP)." },
+  { titel = "Head-Zone", text = "DC: Th8–Th11, rechter Oberbauch, rechte Schulter („Leber, Gallenblase“); WP: Th(5)6–9(10), rechts („Leber und Gallenwege“)." },
+]
+
+[[organ]]
+id = "vesica-biliaris"
+latein = "Vesica biliaris"
+deutsch = "Gallenblase"
+system = "Oberbauch"
+zanatomy = ["Gallbladder"]
+suchbegriffe = ["Vesica fellea"]
+karte = [
+  { titel = "Lage", text = "birnenförmig, an der Unterseite der Leber in der Fossa vesicae felleae (DC); WP: zwischen Lobus quadratus und Lobus dexter." },
+  { titel = "Skeletotopie", text = "keine Höhe in den Quellen; bei Entzündung/Vergrößerung unter dem rechten Rippenbogen tastbar, unterhalb des Leberrandes, medial der Klavikularlinie (DC/WP, Murphy-Zeichen)." },
+  { titel = "Nachbarn", text = "Leber (feste Bindegewebszüge, Glisson-Kapsel); Ductus cysticus und Ductus choledochus zum Duodenum (WP)." },
+  { titel = "Peritoneum", text = "Bauchfell überzieht die Gallenblase außer an der Leberanlagefläche (DC: die dem Darm zugewandte Seite; WP: alles außer den Stellen, die der Leber anliegen)." },
+  { titel = "Funktion", text = "speichert und dickt die Galle ein (DC/WP)." },
+  { titel = "Head-Zone", text = "DC: Th8–Th11, rechter Oberbauch und rechte Schulter („Leber, Gallenblase“); WP: Th(5)6–9(10), rechts;" },
+]
+mehr = [
+  { titel = "Schulterschmerz", text = "das Bauchfell der Gallenblase wird vom rechten N. phrenicus (C3–C5) versorgt, C3/C4 innervieren auch Teile der rechten Schulter (WP „Gallenblase“; WP „Dermatom“: Schulterschmerzen bei Gallenblasenbeschwerden)." },
+]
+
+[[organ]]
+id = "gaster"
+latein = "Gaster"
+deutsch = "Magen"
+system = "Oberbauch"
+zanatomy = ["Stomach"]
+suchbegriffe = ["Ventriculus"]
+karte = [
+  { titel = "Lage", text = "linker oberer Quadrant des Abdomens, kurz unterhalb des Zwerchfells (DC); Fundus links unterhalb des Zwerchfells (WP)." },
+  { titel = "Skeletotopie", text = "Kardia in Höhe des 10.–12. Brustwirbels, Pylorus in Höhe des 1. und 2. Lendenwirbels (DC); Form und Lage hängen von Füllung und Körperstellung ab (WP)." },
+  { titel = "Nachbarn", text = "vorn teilweise vom linken Leberlappen überlagert; zwischen Leberrand und linkem Rippenbogen liegt er der Bauchwand direkt an (Magenfeld); die Hinterwand grenzt an die Bursa omentalis und gleitet auf Pankreas und Mesocolon transversum (DC); Lig. gastrosplenicum zur Milz (DC)." },
+  { titel = "Peritoneum", text = "intraperitoneal, mit Omentum majus und minus (DC)." },
+  { titel = "Funktion", text = "Zwischenspeicherung, Durchmischung und Verdauung des Nahrungsbreis (DC); Vorverdauung der Proteine durch Pepsin und Salzsäure (WP)." },
+  { titel = "Head-Zone", text = "DC: Th8, epigastrisch; WP: Th(5)6–9, links." },
+]
+
+[[organ]]
+id = "splen"
+latein = "Splen"
+deutsch = "Milz"
+system = "Oberbauch"
+zanatomy = ["Spleen"]
+suchbegriffe = ["Lien"]
+karte = [
+  { titel = "Lage", text = "linker Oberbauch (Regio hypochondriaca sinistra) in der Milznische, mit der Basis der linken Zwerchfellkuppel anliegend (DC); WP: unterhalb des Zwerchfells, hinter dem Magen." },
+  { titel = "Skeletotopie", text = "projiziert sich auf die 9. bis 11. Rippe (DC, Merkspruch ebenda: Lage zwischen 9. und 11. Rippe)." },
+  { titel = "Nachbarn", text = "hinter dem Magen, oberhalb der linken Niere, am Schwanz der Bauchspeicheldrüse und an der linken Kolonflexur (Flexura coli sinistra) (WP); Bänder: Lig. gastrosplenicum zum Magen, Lig. splenorenale zur linken Niere, Lig. colicosplenicum (WP)." },
+  { titel = "Peritoneum", text = "intraperitoneal (DC/WP)." },
+  { titel = "Funktion", text = "zentrales Abwehrorgan des lymphatischen Systems; weiße Pulpa: Immunabwehr, rote Pulpa: Abbau überalterter Erythrozyten (DC)." },
+  { titel = "Head-Zone", text = "WP: Th6–10, links; DC: keine Angabe." },
+]
+
+[[organ]]
+id = "pancreas"
+latein = "Pancreas"
+deutsch = "Bauchspeicheldrüse"
+system = "Oberbauch"
+zanatomy = ["Pancreas"]
+karte = [
+  { titel = "Lage", text = "quer im Oberbauch hinter dem Magen, zwischen Magen und den großen Bauchgefäßen (Aorta, V. cava inferior) (DC/WP); 14–18 cm lang, Kopf – Körper – Schwanz (DC)." },
+  { titel = "Skeletotopie", text = "Höhe des 2. Lendenwirbels; Körper etwa LWK 1–2; Kopf rechts der Wirbelsäule im Duodenalbogen (DC)." },
+  { titel = "Nachbarn", text = "Duodenum umfasst den Kopf; der Processus uncinatus umgreift die A. mesenterica superior; der Schwanz reicht bis zur Milz; die Vorderfläche bildet die Hinterwand der Bursa omentalis (DC); zwischen Magen, Duodenum, Milz, Leber (WP)." },
+  { titel = "Peritoneum", text = "(sekundär) retroperitoneal (DC/WP „Bauchspeicheldrüse“); der Schwanz hat intraperitoneale Anteile im Lig. splenorenale (DC)." },
+  { titel = "Funktion", text = "exokrin: Verdauungsenzyme in das Duodenum; endokrin: Hormone (WP)." },
+  { titel = "Head-Zone", text = "WP: Th6–9, vorwiegend links; DC: keine Angabe." },
+]
+mehr = [
+  { titel = "Widerspruch", text = "WP „Peritoneum“ führt das Pankreas in der Tabelle sowohl intraperitoneal (nur Schwanz) als auch retroperitoneal (außer Schwanz) auf." },
+]
+
+[[organ]]
+id = "duodenum"
+latein = "Duodenum"
+deutsch = "Zwölffingerdarm"
+system = "Oberbauch"
+zanatomy = ["Duodenum"]
+karte = [
+  { titel = "Lage", text = "erster Dünndarmabschnitt, etwa 30 cm lang (DC/WP; an anderer Stelle nennt DC rund 24 cm), C-förmig um den Pankreaskopf (DC/WP), in vier Teilen (Pars superior, descendens, horizontalis, ascendens) (DC)." },
+  { titel = "Skeletotopie", text = "in Höhe der Konkavität des C liegt der 2. Lendenwirbelkörper (WP); sonst keine Angabe." },
+  { titel = "Nachbarn", text = "umschließt den Pankreaskopf; Pars superior über das Lig. hepatoduodenale mit der Leber verbunden (WP); Pars descendens: Einmündung von Ductus choledochus und Ductus pancreaticus an der Papilla duodeni major (DC); Pars horizontalis läuft vor V. cava inferior und Aorta nach links und unterkreuzt A. und V. mesenterica superior (DC)." },
+  { titel = "Peritoneum", text = "größtenteils sekundär retroperitoneal; die Pars superior (ca. 5 cm) liegt intraperitoneal (DC/WP); ab der Flexura duodenojejunalis wieder intraperitoneal (DC)." },
+  { titel = "Funktion", text = "Neutralisierung des sauren Mageninhalts durch bicarbonatreiches Sekret; Beimischung der Verdauungsenzyme aus Pankreas und Duodenaldrüsen (DC)." },
+  { titel = "Head-Zone", text = "WP: Th6–10, rechts; DC: keine Angabe." },
+]
+
+
+# ================================================================ Darm
+
+[[organ]]
+id = "intestinum-tenue"
+latein = "Intestinum tenue"
+deutsch = "Dünndarm"
+system = "Darm"
+zanatomy = ["Jejunum"]
+kurve = true
+suchbegriffe = ["Jejunum", "Ileum", "Leerdarm", "Krummdarm"]
+karte = [
+  { titel = "Lage", text = "Schlingen im zentralen Teil der Bauchhöhle; an drei Seiten vom Colon eingerahmt, nach unten reicht ein Teil bis unter die Apertura pelvis superior (DC). Jejunum = Leerdarm, Ileum = Krummdarm (DC/WP); die Grenze zwischen beiden ist nicht scharf (DC/WP). Länge: Dünndarm gesamt 5–6 m (DC); WP: Jejunum und Ileum zusammen 3–5 m, Jejunum bis 2 m, Ileum bis 3 m." },
+  { titel = "Skeletotopie", text = "Beginn des Jejunums an der Flexura duodenojejunalis in Höhe des 2. Lendenwirbelkörpers (WP); sonst keine Angabe." },
+  { titel = "Nachbarn", text = "vom Dickdarm rahmenartig umgeben (DC/WP); beginnt an der Flexura duodenojejunalis, am Ende des Duodenums (DC)." },
+  { titel = "Peritoneum", text = "Jejunum und Ileum liegen auf ganzer Länge intraperitoneal (WP), mit Mesenterium (Mesojejunum, Radix mesenterii) an der hinteren Bauchwand aufgehängt (DC/WP)." },
+  { titel = "Funktion", text = "Verdauung und Resorption der Nahrungsbestandteile und des Wassers; Weitertransport durch Peristaltik (DC)." },
+  { titel = "Head-Zone", text = "DC: Dünndarm Th10, paraumbilikal; WP: Jejunum Th8–11, links; Ileum Th9–11, beidseits." },
+]
+
+[[organ]]
+id = "colon-ascendens"
+latein = "Colon ascendens"
+deutsch = "aufsteigender Dickdarm"
+system = "Darm"
+zanatomy = ["Ascending colon"]
+suchbegriffe = ["Colon", "Dickdarm"]
+karte = [
+  { titel = "Lage", text = "vom Caecum nahezu vertikal nach oben bis zur Flexura coli dextra (DC)." },
+  { titel = "Nachbarn", text = "Unterfläche des rechten Leberlappens, rechts von der Gallenblase mit Eindellung (Impressio colica) (DC)." },
+  { titel = "Peritoneum", text = "sekundär retroperitoneal (DC)." },
+  { titel = "Funktion", text = "Resorption von Wasser und Elektrolyten, damit Eindickung des Darminhalts (DC; WP Dickdarm: Wasserentzug, Speicherung des Stuhls)." },
+  { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
+]
+mehr = [
+  { titel = "Colon gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+]
+
+[[organ]]
+id = "colon-transversum"
+latein = "Colon transversum"
+deutsch = "Querkolon"
+system = "Darm"
+zanatomy = ["Transverse colon"]
+suchbegriffe = ["Colon", "Dickdarm"]
+karte = [
+  { titel = "Lage", text = "zwischen Flexura coli dextra und sinistra, im Oberbauch von rechts nach links-kranial (DC)." },
+  { titel = "Nachbarn", text = "berührt die Gallenblase; die Flexura coli sinistra steht höher als die rechte, ist über das Lig. phrenicocolicum am Zwerchfell fixiert und bildet den Boden der Milznische (DC)." },
+  { titel = "Peritoneum", text = "intraperitoneal, beweglich am Mesocolon transversum aufgehängt (DC)." },
+  { titel = "Funktion", text = "Resorption von Wasser und Elektrolyten, damit Eindickung des Darminhalts (DC; WP Dickdarm: Wasserentzug, Speicherung des Stuhls)." },
+  { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
+]
+mehr = [
+  { titel = "Colon gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+]
+
+[[organ]]
+id = "colon-descendens"
+latein = "Colon descendens"
+deutsch = "absteigender Dickdarm"
+system = "Darm"
+zanatomy = ["Descending colon"]
+suchbegriffe = ["Colon", "Dickdarm"]
+karte = [
+  { titel = "Lage", text = "von der linken Regio hypochondriaca durch die Regio lumbalis nach kaudal; passiert den lateralen Rand der linken Niere, schwenkt am unteren Nierenpol zum lateralen Rand des M. psoas major und folgt ihm bis zur Crista iliaca, wo er in das Colon sigmoideum übergeht (DC)." },
+  { titel = "Skeletotopie", text = "Übergang an der Crista iliaca (s. o.), sonst keine Angabe." },
+  { titel = "Nachbarn", text = "Rückfläche über Bindegewebe mit Niere, Aponeurosen von M. quadratus lumborum und M. transversus abdominis verbunden (DC)." },
+  { titel = "Peritoneum", text = "sekundär retroperitoneal (DC)." },
+  { titel = "Funktion", text = "Resorption von Wasser und Elektrolyten, damit Eindickung des Darminhalts (DC; WP Dickdarm: Wasserentzug, Speicherung des Stuhls)." },
+  { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
+]
+mehr = [
+  { titel = "Colon gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+]
+
+[[organ]]
+id = "colon-sigmoideum"
+latein = "Colon sigmoideum"
+deutsch = "S-förmiger Dickdarm"
+system = "Darm"
+zanatomy = ["Sigmoid colon"]
+suchbegriffe = ["Colon", "Dickdarm"]
+karte = [
+  { titel = "Lage", text = "beginnt am Übergang vom Colon descendens etwa an der oberen Apertur des kleinen Beckens, verläuft ventral des Os sacrum zur rechten Beckenseite, dann zurück zur Medianlinie und endet kaudal im Rektum; S-Schleife von ca. 40 cm (DC)." },
+  { titel = "Nachbarn", text = "Dorsal liegen die Aa. iliacae externae und der linke Anteil des Plexus sacralis; ventral trennen Dünndarmschlingen das Sigmoid von der Harnblase (Mann) bzw. vom Uterus (Frau) (DC)." },
+  { titel = "Peritoneum", text = "vollständig intraperitoneal, am Mesocolon sigmoideum an der hinteren Bauchwand angeheftet, sehr beweglich, an den Übergängen zum Rektum und Colon descendens fixiert (DC)." },
+  { titel = "Funktion", text = "weiterer Wasserentzug und Retention des Stuhls (DC)." },
+  { titel = "Head-Zone", text = "DC: Dickdarm Th11–L1, Unterbauch; WP: proximales Colon Th9–10, L1, rechts; distales Colon Th9–L4, links." },
+]
+mehr = [
+  { titel = "Colon gesamt", text = "zieht rahmenförmig vom rechten unteren Quadranten um das Dünndarmkonvolut; vier Teile; im Mittel 155 cm (Frauen) bzw. 166 cm (Männer) lang, Durchmesser 5–7 cm (DC)." },
+]
+
+[[organ]]
+id = "caecum"
+latein = "Caecum"
+deutsch = "Blinddarm"
+system = "Darm"
+hinweis = "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle)."
+suchbegriffe = ["Zäkum"]
+karte = [
+  { titel = "Lage", text = "im rechten Unterbauch; sackförmiger, blind endender Anfangsteil des Dickdarms (DC/WP: Colon ascendens), weitester Abschnitt des Dickdarms, Durchmesser etwa 7 cm; WP: im rechten Mittelbauch, 6–8 cm lang (DC/WP unterscheiden sich in der Höhenangabe)." },
+  { titel = "Skeletotopie", text = "keine Angabe; sein kaudales Ende liegt etwa in Höhe des McBurney-Punktes (DC)." },
+  { titel = "Nachbarn", text = "Einmündung des terminalen Ileums (Ileozäkalklappe), Appendix vermiformis (DC/WP); geht ohne Grenze in das Colon ascendens über (DC)." },
+  { titel = "Peritoneum", text = "in der Regel intraperitoneal; variabel: Caecum fixum (sekundär retroperitoneal) oder Caecum liberum (Mesocaecum, intraperitoneal) (DC)." },
+  { titel = "Funktion", text = "Reservoir für die bakterielle Besiedelung des Dickdarms, lymphatisches Gewebe im Immunsystem des Darms (DC)." },
+  { titel = "Head-Zone", text = "WP: Blinddarm und proximales Colon Th9–10, L1, rechts; DC: keine Angabe." },
+]
+
+[[organ]]
+id = "appendix-vermiformis"
+latein = "Appendix vermiformis"
+deutsch = "Wurmfortsatz"
+system = "Darm"
+zanatomy = ["Vermiform appendix"]
+karte = [
+  { titel = "Lage", text = "wurmartige, etwa 10 cm lange Ausstülpung des Caecums (Länge 2–20 cm), im rechten unteren Quadranten in der Fossa iliaca; Basis etwa 2 cm unter der Ileozäkalklappe (DC); WP: im rechten Unterbauch." },
+  { titel = "Nachbarn", text = "am häufigsten retrozäkal (DC)." },
+  { titel = "Peritoneum", text = "meist intraperitoneal, mit eigenem Mesenteriolum (Mesoappendix) (DC/WP); in retrozäkaler Lage auch retroperitoneal (DC)." },
+  { titel = "Funktion", text = "lymphatisches Organ (GALT) mit immunregulatorischer Funktion, wahrscheinlich Mikrobiom-Reservoir für die Neubesiedelung des Colons nach Durchfall (DC/WP)." },
+  { titel = "Head-Zone", text = "keine eigene Angabe (WP-Tabelle nennt nur „Blinddarm, proximales Colon“, siehe Caecum)." },
+]
+mehr = [
+  { titel = "Schmerz", text = "bei Appendizitis oft Druckschmerz oder Abwehrspannung am McBurney-Punkt (WP)." },
+]
+
+[[organ]]
+id = "rectum"
+latein = "Rectum"
+deutsch = "Mastdarm"
+system = "Darm"
+hinweis = "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle)."
+suchbegriffe = ["Rektum"]
+karte = [
+  { titel = "Lage", text = "im kleinen Becken, zwischen Harnblase (beim Mann zusätzlich Prostata, bei der Frau Gebärmutter und Vagina) und Kreuzbein (WP); 12–15 cm lang (DC), WP 15–18 cm, davon die untersten 4 cm schon dem Anus zugerechnet." },
+  { titel = "Skeletotopie", text = "beginnt auf Höhe des Os sacrum; zwei Krümmungen: Flexura sacralis (dorsal) und Flexura perinealis (ventral) (DC)." },
+  { titel = "Nachbarn", text = "siehe Lage (WP)." },
+  { titel = "Peritoneum", text = "größtenteils retroperitoneal bzw. extraperitoneal (Rectum fixum), nur ein kleiner kranialer Abschnitt manchmal intraperitoneal (Rectum mobile) (DC); WP „Dickdarm“: das obere Rektum retroperitoneal, das Endstück extraperitoneal; DC „Peritoneum“: das Rektum liegt im Subperitonealraum." },
+  { titel = "Funktion", text = "Speicherung des Stuhls und willentliche, zeitlich steuerbare Defäkation zusammen mit dem Kontinenzorgan (DC); Zwischenspeicherung des Kots, Entleerung über den After (WP)." },
+  { titel = "Head-Zone", text = "WP: Th9–L4, links; DC: keine Angabe." },
+]
+
+
+# ================================================================ Harnorgane
+
+[[organ]]
+id = "ren-r"
+latein = "Ren"
+deutsch = "Niere"
+system = "Harnorgane"
+paarig = true
+zanatomy = ["Kidney.r"]
+karte = [
+  { titel = "Lage", text = "paariges bohnenförmiges Organ, beiderseits der Wirbelsäule unterhalb des Zwerchfells in der Fossa lumbalis (WP) im Retroperitonealraum, in einer Nische aus M. quadratus lumborum und M. psoas major (DC); 10–12 cm lang, 5–6 cm breit (DC)." },
+  { titel = "Skeletotopie", text = "Höhe des 12. Brustwirbels bis 3. Lendenwirbels (DC/WP); **die rechte Niere steht wegen des großen rechten Leberlappens etwa eine halbe Wirbelhöhe tiefer** (WP; DC: „etwas tiefer“); untere Pole beim Mann rechts 3 cm, links 4 cm vom Beckenkamm entfernt (WP); die Lage ist atemabhängig, Niere bewegt sich bei Einatmung wie das Zwerchfell nach kaudal (WP)." },
+  { titel = "Nachbarn", text = "links überlagert von Magen, Milz, Milzgefäßen, Pankreasschwanz und Colon transversum; rechts vor allem von Leber, auch von Colon und Duodenum (WP); auf beiden Nieren sitzt die Nebenniere (WP); von Fettkapsel (Capsula adiposa) und Nierenfaszie (Fascia renalis) umgeben (DC/WP)." },
+  { titel = "Peritoneum", text = "primär retroperitoneal (DC/WP)." },
+  { titel = "Funktion", text = "Harnbildung (Filtration, Reabsorption, Konzentration), Regulation von Wasser- und Elektrolythaushalt (DC/WP); bildet Hormone wie Erythropoetin und Renin (WP)." },
+  { titel = "Head-Zone", text = "DC: Niere (zusammen mit Hoden) Th10–L1, Leiste; WP: Niere und Harnleiter Th9–L1(2), ipsilateral; DC: bei vergrößerter Niere strahlt Schmerz nach ventral in die Leistenregion aus." },
+]
+
+[[organ]]
+id = "glandula-suprarenalis-r"
+latein = "Glandula suprarenalis"
+deutsch = "Nebenniere"
+system = "Harnorgane"
+paarig = true
+zanatomy = ["Suprarenal gland.r"]
+karte = [
+  { titel = "Lage", text = "im Retroperitonealraum oberhalb des jeweiligen Nierenpols, zusammen mit der Niere in der Fascia renalis (DC); „häubchenartig“ auf der Niere (WP); rechts dreieckig, links halbmond- bzw. sichelförmig; etwa 5 cm lang, 3 cm breit (DC)." },
+  { titel = "Nachbarn", text = "rechte Nebenniere: Zwerchfell, rechter Leberlappen, V. cava inferior, rechte Niere; linke Nebenniere: linke Niere, Bursa omentalis, Magen (WP)." },
+  { titel = "Peritoneum", text = "retroperitoneal (DC; WP „Peritoneum“, Tabelle)." },
+  { titel = "Funktion", text = "zwei endokrine Drüsen in einem Organ: die Rinde bildet Steroidhormone (Mineralokortikoide, Glukokortikoide, Geschlechtshormone), das Mark setzt Adrenalin und Noradrenalin frei (DC)." },
+]
+
+[[organ]]
+id = "ureter-r"
+latein = "Ureter"
+deutsch = "Harnleiter"
+system = "Harnorgane"
+paarig = true
+zanatomy = ["Ureter.r"]
+kurve = true
+karte = [
+  { titel = "Lage", text = "25–30 cm lange Röhre, Durchmesser 4–7 mm; vom Nierenbecken über das Hilum zur Harnblase; drei Abschnitte: Pars abdominalis (Niere bis Linea terminalis), Pars pelvica (Linea terminalis bis Blase), Pars intramuralis (schräg durch die Blasenwand) (DC)." },
+  { titel = "Skeletotopie", text = "läuft im Retroperitonealraum am medialen Rand des M. psoas major nach kaudal (DC); keine Wirbelhöhe in den Quellen." },
+  { titel = "Nachbarn", text = "überkreuzt den N. genitofemoralis, unterkreuzt A./V. testicularis bzw. ovarica, überkreuzt A./V. iliaca communis; beim Mann unterkreuzt er den Ductus deferens, bei der Frau die A. uterina im Lig. latum (DC); rechts nahe Duodenum, Ileum, Colon ascendens, Caecum und Appendix, links nahe Pankreas, Jejunum, Colon descendens und sigmoideum (WP). **Engstellen** (Harnsteine): Abgang aus dem Nierenbecken, Überkreuzung der Iliakalgefäße am Beckeneingang, intramurale Strecke in der Blasenwand = engste Stelle (WP)." },
+  { titel = "Peritoneum", text = "retroperitoneal (DC/WP)." },
+  { titel = "Funktion", text = "leitet den Urin von der Niere zur Harnblase ab (WP); der intramurale Abschnitt wird an der Mündung aktiv durch Muskulatur verschlossen (DC)." },
+  { titel = "Head-Zone", text = "WP: Niere und Harnleiter Th9–L1(2), ipsilateral; DC: keine eigene Angabe." },
+]
+
+[[organ]]
+id = "vesica-urinaria"
+latein = "Vesica urinaria"
+deutsch = "Harnblase"
+system = "Harnorgane"
+zanatomy = ["Urinary bladder"]
+karte = [
+  { titel = "Lage", text = "dehnbares Hohlorgan im kleinen Becken auf dem Beckenboden, direkt hinter der Schambeinfuge (WP); nach oben bis zur Oberkante des Beckens, bei starker Füllung bis zum Bauchnabel (WP)." },
+  { titel = "Skeletotopie", text = "hinter der Symphyse; keine Wirbel- oder Rippenhöhe." },
+  { titel = "Nachbarn", text = "ventral die Symphyse, kaudal Faszien des M. levator ani (DC); hinter der Blase beim Mann der Mastdarm, bei der Frau die Vagina (Frau etwas tiefer) (WP); beim Mann besteht eine topographische Beziehung zur Prostata (DC); die Ureteren münden an der Rückseite (DC/WP)." },
+  { titel = "Peritoneum", text = "Peritonealüberzug nur an der kranialen und dorsokranialen Seite (Apex vesicae, Teil des Corpus) (DC); sonst im Subperitonealraum (DC „Peritoneum“)." },
+  { titel = "Funktion", text = "Speicherung des Urins bis zur willkürlichen Entleerung (DC/WP); starker Harndrang bei Männern ab 350–750 ml, bei Frauen ab 250–550 ml, Fassungsvermögen 900–1500 ml (WP)." },
+  { titel = "Head-Zone", text = "DC: Th11–L1, suprapubisch; WP: keine eigene Angabe in der Tabelle." },
+]
+
+
+# ================================================================ Becken
+
+[[organ]]
+id = "prostata"
+latein = "Prostata"
+deutsch = "Vorsteherdrüse"
+system = "Becken"
+zanatomy = ["Prostate"]
+karte = [
+  { titel = "Lage", text = "unpaare exokrine Drüse unterhalb der Harnblase, umschließt die männliche Harnröhre (DC/WP); kastaniengroß (3 cm lang, 4 cm breit, 2 cm dick), etwa 20 g (DC); die Basis ist mit dem Harnblasenboden verwachsen, die Spitze zeigt nach kaudal zum Diaphragma urogenitale (DC)." },
+  { titel = "Skeletotopie", text = "keine Wirbel- oder Rippenhöhe in den Quellen; ventral über das Lig. puboprostaticum mit der Symphyse verbunden (DC/WP)." },
+  { titel = "Nachbarn", text = "ventral die Schambeinfuge, dorsal der Mastdarm (Rektumampulle, durch die Fascia rectoprostatica getrennt), kranial der Harnblasenhals bzw. -boden; kaudal das Diaphragma urogenitale (DC/WP); die Glandula vesiculosa liegt kranial von ihr (DC „Glandula vesiculosa“: kaudal der Bläschendrüse liegt die Prostata)." },
+  { titel = "Peritoneum", text = "subperitoneal (DC/WP)." },
+  { titel = "Funktion", text = "akzessorische Geschlechtsdrüse; produziert das Prostatasekret, etwa 30 % des Ejakulats (DC/WP); WP: außerdem Muskelkomplex zur „Kanalumschaltung“ zwischen Blasenleerung und Ejakulation." },
+]
+
+[[organ]]
+id = "glandula-vesiculosa-r"
+latein = "Glandula vesiculosa"
+deutsch = "Bläschendrüse"
+system = "Becken"
+paarig = true
+zanatomy = ["Seminal gland.r"]
+suchbegriffe = ["Vesicula seminalis", "Samenblase"]
+karte = [
+  { titel = "Lage", text = "paarige, etwa 5 cm lange, längsovale Drüse hinter dem Fundus vesicae der Harnblase, im Beckenbereich nahe der Prostata (DC/WP); dorsal kann sie bis zur Excavatio rectovesicalis reichen (DC)." },
+  { titel = "Nachbarn", text = "ventral Harnblase, dorsal Rektum, kaudal Prostata, medial Samenleiterampulle (DC)." },
+  { titel = "Peritoneum", text = "die nach kranial-dorsal zeigende Kuppe ist oft noch vom Peritoneum bedeckt, die größten Drüsenanteile haben keinen Bauchfellbezug (DC)." },
+  { titel = "Funktion", text = "bildet ein alkalisches, fruktosereiches Sekret, etwa 70 % des Ejakulats, Energielieferant der Spermien (DC/WP); der Ausführungsgang vereint sich mit dem Samenleiter zum Ductus ejaculatorius, der in die Harnröhre mündet (DC)." },
+]
+
+
+# ================================================================ Kopf und Hals (P5b, außerhalb des Skripts)
+# Diese Organe stehen nicht in der Zusammenfassung (Abschnitt 7 behandelt den Rumpf). Sie tragen `quelle` (Schlüssel in
+# [quellen] unten, nur DocCheck Flexikon oder de.wikipedia.org) und `region` = „Kopf“ oder „Hals“; die Karte zeigt „nicht im
+# Skript“. Kartentexte sind wörtliche Ausschnitte der Quellseite (Abruf 19.12.2026); mehrere Ausschnitte einer Zeile
+# stehen mit „ … “ verbunden. Nichts ist ergänzt, übersetzt oder umformuliert. Protokoll: docs/inhalte/p5b-organe-kopf.md.
+# Die Trachea (Halsabschnitt) und der Oesophagus (Halsteil) stehen oben bei den Organen des Brustraums und reichen im
+# 3D-Modell schon bis zum Ringknorpel bzw. zum Rachen.
+
+[[organ]]
+id = "larynx"
+latein = "Larynx"
+deutsch = "Kehlkopf"
+system = "Kehlkopf"
+region = "Hals"
+quelle = "doccheck-larynx"
+zanatomy = ["Thyroid cartilage", "Cricoid cartilage", "Epiglottis"]
+hinweis = "Im 3D-Modell: Schildknorpel, Ringknorpel und Kehldeckel; Stellknorpel, Muskeln und Bänder des Kehlkopfs fehlen."
+suchbegriffe = ["Kehlkopf", "Schildknorpel", "Ringknorpel", "Kehldeckel", "Epiglottis"]
+karte = [
+  { titel = "Lage", text = "Der Larynx ist ein aus Knorpelteilen, Muskeln und Faserzügen aufgebauter Verschlussapparat, der die Luftröhre (Trachea) von der Speiseröhre (Ösophagus) trennt. … Dieses Knorpelgerüst ist kranial am Os hyoideum (Zungenbein) aufgehängt." },
+  { titel = "Aufbau", text = "Die Form des Larynx wird durch ein Knorpelgerüst vorgegeben, das sich aus 4 Elementen zusammensetzt: … Cartilago cricoidea (Krikoid oder Ringknorpel) … Cartilago thyroidea (Schildknorpel) … Cartilago epiglottica (Kehldeckelknorpel) … Cartilagines arytaenoideae (Stellknorpel oder Aryknorpel)" },
+  { titel = "Funktion", text = "Schutzfunktion für die Atemwege … Stimmbildung (Phonation) … Während des Schluckakts werden die Stimmritze und der Kehldeckel (Epiglottis) verschlossen. Dadurch wird verhindert, dass Speisebrei aus der Mundhöhle bzw. dem Rachenraum in die unteren Atemwege gelangt." },
+  { titel = "Klinik", text = "Die pathologischen Veränderungen im Bereich des Larynx sind die Domäne der HNO-Heilkunde. … Laryngitis (Entzündung des Kehlkopfes) … Larynxkarzinom (Kehlkopfkrebs) … Die Methode der Wahl zur Untersuchung des Kehlkopfs ist die Laryngoskopie." },
+]
+
+[[organ]]
+id = "glandula-thyroidea"
+latein = "Glandula thyroidea"
+deutsch = "Schilddrüse"
+system = "Schilddrüse"
+region = "Hals"
+quelle = "doccheck-schilddruese"
+zanatomy = ["Thyroid gland"]
+# Lage: Der Isthmus gehört vor die 2.–4. Knorpelspange der Trachea (DocCheck und Wikipedia „Schilddrüse“), die Drüse etwa auf C6–C7
+# (DocCheck). In Z-Anatomy liegt er 1455–1467 mm über dem Boden (Mitte 1461) vor dem Ringknorpel (Unterrand 1457); die 2.–4. Spange
+# liegen bei 1433–1450 mm (Mitte 1442). Also 19 mm nach unten; 3 mm nach hinten, weil die Trachea schräg nach hinten zieht
+# (Abstand zur Trachea danach etwa 0,5 mm ohne Durchdringung, vorher 1,2 mm). Der Lobus pyramidalis reicht so vor Ring- und Schildknorpel.
+verschiebung_mm = [0, -19, -3]
+hinweis = "Im 3D-Modell um rund 2 cm nach unten gerückt, damit der Isthmus vor der 2.–4. Knorpelspange liegt (in der Modellquelle liegt er vor dem Ringknorpel); die Nebenschilddrüsen fehlen."
+suchbegriffe = ["Schilddrüse", "Thyreoidea"]
+karte = [
+  { titel = "Lage", text = "Die Schilddrüse liegt beim Erwachsenen unter der Lamina praetrachealis, ungefähr auf Höhe von C6 bis C7. Sie befindet sich ventral vor der Trachea. Ihr Isthmus liegt auf Höhe des 2.–4. Trachealknorpels." },
+  { titel = "Nachbarn", text = "Dorsomedial der Schilddrüse liegt der Nervus laryngeus recurrens, lateral davon die Vagina carotica (Verletzungsgefahr bei Strumaoperationen). Ventrolateral wird die Schilddrüse vom Musculus sternohyoideus und Musculus sternothyroideus bedeckt, ganz lateral verläuft der Musculus sternocleidomastoideus." },
+  { titel = "Aufbau", text = "Anatomisch setzt sich die Schilddrüse aus zwei Lappen zusammen, die über eine schmale Gewebebrücke (Isthmus glandulae thyroideae) in Verbindung stehen. … Jeder Schilddrüsenlappen hat etwa die Dimension einer größeren Olive. … Zwischen den beiden Kapseln befinden sich auf der Dorsalseite die Nebenschilddrüsen." },
+  { titel = "Funktion", text = "Die Schilddrüse ist die größte reine Hormondrüse des menschlichen Körpers. Sie hat eine fundamentale Bedeutung für Entwicklung und Stoffwechsel, da sie mehrere Schilddrüsenhormone, u.a. Trijodthyronin (T3), Thyroxin (T4) und Calcitonin produziert." },
+  { titel = "Klinik", text = "Unterfunktion der Schilddrüse (Hypothyreose) … Überfunktion der Schilddrüse (Hyperthyreose) … Struma (vergrößerte Schilddrüse, \"Kropf\")" },
+]
+
+[[organ]]
+id = "pharynx"
+latein = "Pharynx"
+deutsch = "Rachen"
+system = "Rachen"
+region = "Hals"
+quelle = "doccheck-pharynx"
+zanatomy = ["Nasopharynx", "Oropharynx", "Laryngopharynx"]
+suchbegriffe = ["Schlund", "Rachenraum"]
+karte = [
+  { titel = "Lage", text = "Als Pharynx bezeichnet man den dorsal von Mund- und Nasenhöhle gelegenen gemeinsamen Atem- und Speiseweg, der sich von der Schädelbasis bis zu Ösophagus und Trachea erstreckt. Er ist ein fibromuskulärer Schlauch von 12-15 cm Länge. … Der Pharynx beginnt kaudal des Os sphenoidale der Schädelbasis und zieht sich schlauchförmig hinter der Nasen- und der Mundhöhle etwa bis zur Höhe des Ringknorpels." },
+  { titel = "Aufbau", text = "Epipharynx: oberer Abschnitt bis etwa auf Höhe des Velum palatinum … Mesopharynx: mittlerer Abschnitt bis etwa zur Spitze der Epiglottis … Hypopharynx: unterer Abschnitt hinter dem Larynx bis etwa zum Ringknorpel … Die Seitenwände und die Rückwand des Pharynx werden von einer Schicht aus Schlundbogenmuskulatur gebildet, vor allem aus den Musculi constrictores pharyngis superior, medius und inferior." },
+  { titel = "Funktion", text = "Der Pharynx ist die Verbindung zwischen Nasenhöhle und Trachea sowie zwischen Mundhöhle und Ösophagus. In seinem Bereich überkreuzen sich der Atem- und der Speiseweg." },
+  { titel = "Klinik", text = "Neben den vergleichsweise harmlosen und häufigen Erkrankungen wie Pharyngitis und Angina tonsillaris stellen besonders obstruierende Erkrankungen wie die Diphtherie eine Bedrohung dar, da sie zur Erstickung führen können." },
+]
+
+[[organ]]
+id = "cerebrum"
+latein = "Cerebrum"
+deutsch = "Großhirn"
+system = "Gehirn"
+region = "Kopf"
+ebene = "nerven"
+teil = "ZNS"
+quelle = "doccheck-grosshirn"
+beidseits = true
+zanatomy = [
+  "Superior frontal gyrus.r", "Middle frontal gyrus.r", "Opercular part of inferior frontal gyrus.r",
+  "Triangular part of inferior frontal gyrus.r", "Orbital part of  inferior frontal gyrus.r", "Orbital gyri.r",
+  "Straight gyrus (Gyrus rectus).r", "Transverse frontopolar gyrus and sulcus*.r", "Precentral gyrus.r",
+  "Paracentral gyrus and sulcus*.r", "Postcentral gyrus.r", "Superior parietal lobule.r", "Supramarginal gyrus.r",
+  "Angular gyrus.r", "Precuneus.r", "Cuneus.r", "Lingual gyrus.r", "Superior occipital gyri.r",
+  "Lateral occipital gyrus (Middle occipital gyrus*).r", "Inferior occipital gyrus and sulcus*.r", "Occipital pole.r",
+  "Superior temporal gyrus (Lateral part).r", "Transverse temporal gyri.r", "Middle temporal gyrus.r",
+  "Inferior temporal gyrus.r", "Lateral occipitotemporal gyrus.r", "Medial occipitotemporal gyrus (Parahippocampal*).r",
+  "Temporal pole.r", "Temporal plane.r", "Insula (Subcentral gyrus and ant. and post. sulci*).r",
+  "Cingulate gyrus (Posteroventral part*).r", "Cingulate gyrus and sulcus (Middle anterior part).r",
+  "Cingulate gyrus and sulcus (Middle posterior part).r", "Cingulate gyrus and sulcus (Posterior dorsal part).r",
+]
+hinweis = "Im 3D-Modell stark vereinfacht: nur die Rindenwindungen, ohne Mark, Kerngebiete und Ventrikel."
+suchbegriffe = ["Gehirn", "Endhirn", "Telencephalon", "Großhirnrinde"]
+karte = [
+  { titel = "Lage", text = "Das Großhirn liegt kranial dem Schädeldach an und kaudal der vorderen und mittleren Schädelgrube auf. Durch den Interhemisphärenspalt (Fissura longitudinalis cerebri) ist es in zwei Halbkugeln (Hemisphären) getrennt." },
+  { titel = "Aufbau", text = "Anhand der Windungen und Furchungen lässt sich das Großhirn in einzelne Lobi cerebri gliedern: … Frontallappen (Lobus frontalis) … Parietallappen (Lobus parietalis) … Temporallappen (Lobus temporalis) … Okzipitallappen (Lobus occipitalis) … Insula (Lobus insularis) … Limbischer Lappen (Lobus limbicus)" },
+  { titel = "Furchen", text = "Von den daraus entstehenden Furchen (Sulci) und Windungen (Gyri) sind von außen gesehen der Sulcus centralis, der den Frontal- vom Parietallappen trennt, und der Sulcus lateralis, der den Frontal- und den Parietallappen vom Temporallappen trennt, besonders prominent." },
+  { titel = "Funktion", text = "Das Groß- oder Endhirn bildet mit ungefähr 80% den größten Teil des menschlichen Gehirns und den differenziertesten des Zentralnervensystems. Es ist verantwortlich für viele Denk- und Handlungsprozesse, die den Menschen von anderen Lebewesen unterscheiden." },
+]
+
+[[organ]]
+id = "cerebellum"
+latein = "Cerebellum"
+deutsch = "Kleinhirn"
+system = "Gehirn"
+region = "Kopf"
+ebene = "nerven"
+teil = "ZNS"
+quelle = "doccheck-kleinhirn"
+beidseits = true
+zanatomy = [
+  "Anterior quadrangular lobule.r", "Posterior quadrangular lobule.r", "Superior semilunar lobule.r",
+  "Inferior semilunar lobule.r", "Biventral lobule.r", "Gracile lobule.r", "Tonsil of cerebellum.r", "Flocculus.r",
+  "Wing of central lobule.r",
+  "Central lobule", "Culmen", "Declive", "Folium of vermis", "Tuber of vermis", "Pyramis of vermis", "Uvula of vermis",
+  "Nodule of vermis", "Lingula of cerebellum",
+]
+hinweis = "Im 3D-Modell stark vereinfacht: nur die Läppchen der Rinde (Hemisphären und Vermis)."
+suchbegriffe = ["Cerebellum", "Kleinhirnwurm", "Vermis"]
+karte = [
+  { titel = "Lage", text = "Das Kleinhirn liegt in der hinteren Schädelgrube und wird durch das Tentorium cerebelli vom Großhirn getrennt. … Es grenzt an die Medulla oblongata und den Pons und bildet das Dach des 4. Ventrikels." },
+  { titel = "Aufbau", text = "Das Kleinhirn ist über die drei Kleinhirnstiele mit dem Hirnstamm verbunden. … Die zwei Kleinhirnhemisphären werden durch zwei Furchen in drei Hauptlappen geteilt: Lobus anterior cerebelli Lobus posterior cerebelli Lobus flocculonodularis" },
+  { titel = "Funktion", text = "Das Kleinhirn bzw. Cerebellum ist ein Teil des Metencephalon und dient als Kontrollinstanz für die Koordination und Feinabstimmung von Bewegungsabläufen." },
+  { titel = "Klinik", text = "Die zwischen Kleinhirn und Medulla oblongata gelegene Cisterna cerebellomedullaris ist klinisch von großer Bedeutung, da hier bei der Subokzipitalpunktion Liquor zu Diagnosezwecken entnommen wird." },
+]
+
+[[organ]]
+id = "truncus-encephali"
+latein = "Truncus encephali"
+deutsch = "Hirnstamm"
+system = "Gehirn"
+region = "Kopf"
+ebene = "nerven"
+teil = "ZNS"
+quelle = "doccheck-hirnstamm"
+beidseits = true
+zanatomy = ["Midbrain.r", "Pons.r", "Medulla oblongata.r"]
+suchbegriffe = ["Truncus cerebri", "Mittelhirn", "Pons", "Brücke", "Medulla oblongata", "verlängertes Mark"]
+karte = [
+  { titel = "Lage", text = "Als Hirnstamm werden alle unterhalb des Diencephalons liegenden Hirnabschnitte – mit Ausnahme des Cerebellum (Kleinhirn) – bezeichnet. Dazu gehören: … Mesencephalon (Mittelhirn) und … Rhombencephalon (Rautenhirn) mit Pons (Brücke) und Myelencephalon (spätere Medulla oblongata)." },
+  { titel = "Aufbau", text = "Im Hirnstamm verlaufen vor allem die Bahnen der protopathischen und epikritischen Sensibilität, die Kleinhirnseitenstrangbahnen sowie die Bahnen des pyramidalen und extrapyramidalen Systems. … In Pons und Medulla oblongata liegen die restlichen Hirnnervenkerne V bis XII." },
+  { titel = "Funktion", text = "Weiterhin dienen die zum Hirnstamm zugehörigen Gehirnteile der Regulation, Koordination und Modulation essenzieller Lebensfunktionen, z.B. Steuerung der Herzfrequenz und der Atmung. Zudem ist er notwendig für die sogenannten Hirnstammreflexe (Lidschluss-, Hustenreflex)" },
+]
+
+[[organ]]
+id = "bulbus-oculi-r"
+latein = "Bulbus oculi"
+deutsch = "Augapfel"
+system = "Auge"
+region = "Kopf"
+quelle = "doccheck-bulbus-oculi"
+paarig = true
+zanatomy = ["Sclera.r", "Cornea.r"]
+hinweis = "Im 3D-Modell: Lederhaut (Sklera) und Hornhaut (Cornea); Iris, Linse, Glaskörper und Netzhaut fehlen."
+suchbegriffe = ["Auge", "Sklera", "Lederhaut", "Hornhaut", "Cornea"]
+karte = [
+  { titel = "Lage", text = "Der Bulbus oculi ist ein kugelförmiges, in der Orbita liegendes Organ. Er ist Teil des Sehorgans (Organon visus). Bei einem Erwachsenen beträgt der mittlere Durchmesser etwa 2,5 cm." },
+  { titel = "Aufbau", text = "Äußere Augenhaut (Tunica fibrosa bulbi, Tunica externa bulbi) … Sklera (Lederhaut) … Cornea (Hornhaut) … Mittlere Augenhaut oder Uvea (Tunica vasculosa bulbi, Tunica media bulbi) … Innere Augenhaut oder Retina (Tunica interna bulbi)" },
+  { titel = "Inhalt", text = "Der Bulbus oculi enthält unter anderem die für das Sehen mit dem Auge notwendigen optischen (Iris und Linse) und nervösen (Retina) Strukturen." },
+]
+
+[[organ]]
+id = "lingua"
+latein = "Lingua"
+deutsch = "Zunge"
+system = "Zunge"
+region = "Kopf"
+quelle = "doccheck-zunge"
+zanatomy = ["Tongue"]
+suchbegriffe = ["Glossa"]
+karte = [
+  { titel = "Lage", text = "Die Zunge ist ein längliches, von spezialisierter Schleimhaut überzogenes Muskelorgan, das zum oberen Verdauungstrakt zählt. Sie liegt auf dem Boden der Mundhöhle und füllt diese bei geschlossenen Kiefern fast ganz aus. … Die Zungenwurzel ist am Zungenbein (Os hyoideum) befestigt" },
+  { titel = "Aufbau", text = "Die Zunge wird makroskopisch in folgende Abschnitte eingeteilt: … Zungenwurzel (Radix linguae) … Zungenkörper (Corpus linguae) … Zungenspitze (Apex linguae)" },
+  { titel = "Funktion", text = "Nahrungstransport: Die Zunge verteilt die Nahrung zwischen den Zahnreihen und leitet den Nahrungsbrei in den Rachen weiter. … Geschmackswahrnehmung: Die Geschmacksknospen liefern dem Gehirn Informationen über die Qualität der Nahrung. … Sprechfunktion: Artikulation von Zungenlauten beim Sprechen." },
+  { titel = "Klinik", text = "Die Überprüfung der Zunge ist ein wichtiger Teil der körperlichen Untersuchung, die erste Hinweise auf den Gesundheitszustand des Patienten geben kann. … Himbeerzunge -> fieberhafte Infekte (z.B. Scharlach)" },
+]
+
+[[organ]]
+id = "glandula-parotidea-r"
+latein = "Glandula parotidea"
+deutsch = "Ohrspeicheldrüse"
+system = "Speicheldrüsen"
+region = "Kopf"
+quelle = "doccheck-ohrspeicheldruese"
+paarig = true
+zanatomy = ["Parotid gland.r"]
+suchbegriffe = ["Parotis", "Speicheldrüse"]
+karte = [
+  { titel = "Lage", text = "Die Ohrspeicheldrüse befindet sich zum überwiegenden Teil in der Fossa retromandibularis." },
+  { titel = "Aufbau", text = "Die paarigen Ohrspeicheldrüsen sind die größten Speicheldrüsen des menschlichen Körpers. … Ihr Ausführungsgang, der Ductus parotideus oder Stenon-Gang, verläuft über dem Musculus masseter, durchbricht den Musculus buccinator und mündet gegenüber dem zweiten oberen Molaren in der Papilla ductus parotidei in das Vestibulum oris der Mundhöhle." },
+  { titel = "Klinik", text = "Die häufigste Erkrankung der Ohrspeicheldrüse ist die durch Paramyxoviren ausgelöste Parotitis epidemica (Mumps), die hauptsächlich als Kinderkrankheit auftritt. … Die operative Entfernung von Parotistumoren ist schwierig, da es leicht zu einer Schädigung des Plexus parotideus kommen kann, die zu einer peripheren Fazialislähmung führt." },
+]
+
+[[organ]]
+id = "glandula-submandibularis-r"
+latein = "Glandula submandibularis"
+deutsch = "Unterkieferspeicheldrüse"
+system = "Speicheldrüsen"
+region = "Kopf"
+quelle = "doccheck-submandibularis"
+paarig = true
+zanatomy = ["Submandibular gland.r"]
+suchbegriffe = ["Speicheldrüse", "Unterkieferdrüse"]
+karte = [
+  { titel = "Lage", text = "Die Glandula submandibularis liegt in dem Trigonum submandibulare, in der Nische zwischen dem Unterkiefer (Mandibula) und dem Venter anterior und Venter posterior des Musculus digastricus." },
+  { titel = "Aufbau", text = "Die Glandula submandibularis ist eine gemischte seromuköse Speicheldrüse mit tubuloazinöser Architektur." },
+  { titel = "Funktion", text = "Die Glandula submandibularis gehört zu den großen Speicheldrüsen des Kopfes. Sie ist für ca. 70 % der Speichelproduktion verantwortlich." },
+  { titel = "Klinik", text = "Die Glandula submandibularis ist am häufigsten von Speichelsteinen (Sialolithiasis) befallen." },
+]
+
+[[organ]]
+id = "glandula-sublingualis-r"
+latein = "Glandula sublingualis"
+deutsch = "Unterzungenspeicheldrüse"
+system = "Speicheldrüsen"
+region = "Kopf"
+quelle = "doccheck-sublingualis"
+paarig = true
+zanatomy = ["Sublingual gland.r"]
+suchbegriffe = ["Speicheldrüse"]
+karte = [
+  { titel = "Lage", text = "Die Glandula sublingualis befindet sich - tief in die Mundschleimhaut eingebettet - unterhalb der Zunge im Spatium sublinguale." },
+  { titel = "Aufbau", text = "Die Glandula sublingualis ist eine unterhalb der Zunge befindliche Speicheldrüse. Sie ist die kleinste der drei großen Speicheldrüsen. … Die Unterzungenspeicheldrüse ist eine gemischte, jedoch überwiegend muköse Drüse, daher wird sie auch als mukoseröse Drüse bezeichnet." },
+]
+
+
+# ---- Quellen der Organe außerhalb des Skripts (nur diese beiden Hosts sind erlaubt, pipeline/inhalte.py: QUELLEN_HOSTS)
+
+# ================================================================ Nervensystem (Nervenebene): Rückenmark, Wurzeln, Cauda equina
+# `ebene = "nerven"`: der Knoten steht in nerven.glb (pipeline/zns.py). `teil`: ZNS oder PNS. Karten aus DocCheck Flexikon und
+# deutscher Wikipedia (Abruf 19.12.2026); eine Zeile mit `zf = "ja"` steht wörtlich in der Zusammenfassung (Abschnitt 5).
+
+[[organ]]
+id = "medulla-spinalis"
+latein = "Medulla spinalis"
+deutsch = "Rückenmark"
+system = "Rückenmark"
+region = "Wirbelsäule"
+ebene = "nerven"
+teil = "ZNS"
+bau = "rueckenmark"
+quelle = "doccheck-rueckenmark"
+hinweis = "Im 3D-Modell folgt das Mark der Achse aus Z-Anatomy (Medulla oblongata bis Conusspitze); die Dicke mit den beiden Verdickungen ist nachempfunden, ohne graue und weiße Substanz."
+suchbegriffe = ["Rückenmark", "Medulla spinalis", "Myelon", "Spinalmark", "Intumescentia cervicalis", "Intumescentia lumbosacralis", "Halsmark", "Lendenmark", "ZNS"]
+karte = [
+  { titel = "Lage", text = "Das Rückenmark (Medulla spinalis) ist ein Teil des zentralen Nervensystems (ZNS), das innerhalb der Wirbelsäule im Spinalkanal verläuft. Es ist eine Verbindungsstruktur zwischen den Nerven der Körperperipherie und dem Gehirn." },
+  { titel = "Segmente", text = "Zervikalmark (Pars cervicalis medullae spinalis): Segmente C1 bis C8 … Thorakalmark (Pars thoracalis medullae spinalis): Segmente Th1 bis Th12 … Lumbalmark (Pars lumbalis medullae spinalis): Segmente L1 bis L5 … Sakralmark (Pars sacralis medullae spinalis): Segmente S1 bis S5" },
+  { titel = "Verdickungen", text = "Im Bereich des Zervikalmarks und des Lumbalmarks weist das Rückenmark eine makroskopisch sichtbare Dickenzunahme auf, die durch die in diesen Bereichen erhöhte Nervenzelldichte bedingt ist. Die beiden Abschnitte bezeichnet man als Intumescentia cervicalis und Intumescentia lumbosacralis. Sie sind auf die hier entspringenden Extremitätennerven zurückzuführen." },
+  { titel = "Ende", text = "endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts.", zf = "ja" },
+]
+mehr = [
+  { titel = "Wurzeln", text = "Zwischen dem Hinter- und Seitenstrang treten im Sulcus lateralis posterior die Radices posteriores (Hinterwurzeln) der Spinalnerven aus dem Rückenmark aus. Die Radices anteriores (Vorderwurzeln) verlassen das Rückenmark zwischen dem Seiten- und dem Vorderstrang im Sulcus lateralis anterior." },
+  { titel = "Topografie", text = "Die Lage der Rückenmarkssegmente stimmt topografisch nicht mit den Wirbelkörpern überein. Während des Wachstums des Menschen wächst die Wirbelsäule schneller als das Rückenmark, so dass das Rückenmark auf Höhe des 1. oder 2. Lendenwirbels im so genannten Conus medullaris endet." },
+  { titel = "Pyramidenbahn", text = "Pyramidenkreuzung: etwa 70–90 % der Fasern kreuzen und ziehen im Tractus corticospinalis lateralis abwärts.", zf = "ja" },
+  { titel = "Klinik", text = "Rückenmarksverletzungen können durch Druck (Tumor), Durchtrennung (Querschnittslähmung), Entzündungen (Myelitis), Durchblutungsstörungen, Einblutungen (Hämatomyelie) oder degenerative Prozesse ausgelöst werden." },
+]
+
+[[organ]]
+id = "conus-medullaris"
+latein = "Conus medullaris"
+deutsch = "Markkegel"
+system = "Rückenmark"
+region = "Wirbelsäule"
+ebene = "nerven"
+teil = "ZNS"
+bau = "conus"
+quelle = "doccheck-conus-medullaris,wikipedia-rueckenmark"
+hinweis = "Im 3D-Modell endet die Achse aus Z-Anatomy in Höhe des 2. Lendenwirbels; der Kegel ist nachempfunden."
+suchbegriffe = ["Conus", "Markkegel", "Rückenmarksende", "Konus-Syndrom"]
+karte = [
+  { titel = "Lage", text = "Als Conus medullaris bezeichnet man das konisch zulaufende, kaudale Ende des Rückenmarks." },
+  { titel = "Höhe", text = "Der Conus medullaris befindet sich beim Erwachsenen meist in Höhe des 1. oder 2. Lendenwirbels. Normvarianten können vom 12. Brustwirbel bis zum 3 Lendenwirbel reichen." },
+  { titel = "Ende", text = "endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts.", zf = "ja" },
+  { titel = "Filum terminale", text = "Die von hier weiter nach kaudal ziehenden Spinalnervenwurzeln nennt man Cauda equina, die Verlängerung der Pia mater spinalis heißt Filum terminale." },
+]
+mehr = [
+  { titel = "Aszensus", text = "Da die Wirbelsäule schneller wächst als das Rückenmark, verlagert sich der Conus medullaris im Laufe des Längenwachstums immer mehr nach kranial. Bei der Geburt liegt der Conus medullaris etwa noch auf der Höhe des 3. Lendenwirbels." },
+  { titel = "Häufigkeit", text = "beim ausgewachsenen Menschen endet das Rückenmark in 95 % der Fälle auf Höhe von L2 oder höher." },
+  { titel = "Endfaden", text = "Dessen Spitze setzt das etwa 1 mm dicke Filum terminale (Endfaden) fort" },
+  { titel = "Klinik", text = "Ein Querschnittsyndrom auf der Höhe des Conus medullaris bezeichnet man als Konus-Syndrom. Es ist durch die Schädigung der Rückenmarkssegmente S2-S5 gekennzeichnet" },
+]
+
+[[organ]]
+id = "cauda-equina"
+latein = "Cauda equina"
+deutsch = "Pferdeschweif"
+system = "Spinalnerven"
+region = "Wirbelsäule"
+ebene = "nerven"
+teil = "PNS"
+bau = "cauda"
+quelle = "doccheck-cauda-equina,doccheck-rueckenmark"
+hinweis = "Im 3D-Modell: die Wurzelfasern unterhalb des Conus (aus Z-Anatomy, gespiegelt) mit dem mittigen Faden, dem Filum terminale."
+suchbegriffe = ["Cauda", "Pferdeschweif", "Cauda-equina-Syndrom", "Filum terminale", "Lumbalpunktion"]
+karte = [
+  { titel = "Lage", text = "Die Cauda equina ist eine Ansammlung intradural verlaufender Spinalnervenwurzeln am Ende des Rückenmarks." },
+  { titel = "Entstehung", text = "Die Cauda equina entsteht durch das ungleiche Längenwachstum von Rückenmark und Wirbelsäule. Das Rückenmark reicht nur bis in Höhe des 1. oder 2. Lendenwirbels. Die Spinalnervenwurzeln der unteren Rückenmarkssegmente verlaufen dadurch wie ein \"Pferdeschweif\" vom unteren Ende des Rückenmarks zu den Foramina intervertebralia, wo sie aus der Wirbelsäule austreten." },
+  { titel = "Ende", text = "endet beim Erwachsenen meist auf Höhe L1/L2 (Conus medullaris). Darunter ziehen die Wurzeln als Cauda equina im Wirbelkanal abwärts.", zf = "ja" },
+  { titel = "Klinik", text = "Die neurologischen Ausfallsstörungen, die bei einer massiven Quetschung der Cauda equina auftreten, bezeichnet man als Cauda-Equina-Syndrom." },
+]
+mehr = [
+  { titel = "Lumbalpunktion", text = "Dieser Umstand erlaubt eine Lumbalpunktion, bei der Liquor zu diagnostischen Zwecken aus dem Rückenmarkskanal entnommen wird, ohne bleibende Schäden hervorzurufen." },
+]
+
+[[organ]]
+id = "radices-anteriores-r"
+latein = "Radices anteriores"
+deutsch = "Vorderwurzeln"
+system = "Spinalnerven"
+region = "Wirbelsäule"
+ebene = "nerven"
+teil = "PNS"
+paarig = true
+kurve = true
+quelle = "doccheck-spinalnerv,doccheck-rueckenmark"
+zanatomy = ["Anterior root of spinal nerve.r"]
+hinweis = "Im 3D-Modell: die Wurzeln der Segmente C2 bis L2 aus Z-Anatomy; die tieferen Wurzeln laufen in der Cauda equina."
+suchbegriffe = ["Vorderwurzel", "Radix anterior", "Wurzel", "motorische Wurzel", "Spinalnervenwurzel"]
+karte = [
+  { titel = "Aufbau", text = "Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern)." },
+  { titel = "Austritt", text = "Die Radices anteriores (Vorderwurzeln) verlassen das Rückenmark zwischen dem Seiten- und dem Vorderstrang im Sulcus lateralis anterior." },
+  { titel = "Weg zum Muskel", text = "Vorderwurzel → Spinalnerv → Plexus → Nerv → motorische Endplatte → Muskel.", zf = "ja" },
+]
+
+[[organ]]
+id = "radices-posteriores-r"
+latein = "Radices posteriores"
+deutsch = "Hinterwurzeln"
+system = "Spinalnerven"
+region = "Wirbelsäule"
+ebene = "nerven"
+teil = "PNS"
+paarig = true
+kurve = true
+quelle = "doccheck-spinalnerv,doccheck-rueckenmark"
+zanatomy = ["Posterior root of spinal nerve.r"]
+hinweis = "Im 3D-Modell: die Wurzeln der Segmente C2 bis L2 aus Z-Anatomy; die tieferen Wurzeln laufen in der Cauda equina."
+suchbegriffe = ["Hinterwurzel", "Radix posterior", "Wurzel", "sensible Wurzel", "Spinalnervenwurzel"]
+karte = [
+  { titel = "Aufbau", text = "Die Spinalnerven bilden sich im Wirbelkanal aus den Fila radicularia der vorderen (Radix anterior) und hinteren Nervenwurzeln (Radix posterior), die das Rückenmark verlassen (efferente Fasern) bzw. in das Rückenmark einstrahlen (afferente Fasern). In die Radix posterior ist jeweils ein Spinalganglion eingeschaltet." },
+  { titel = "Eintritt", text = "Zwischen dem Hinter- und Seitenstrang treten im Sulcus lateralis posterior die Radices posteriores (Hinterwurzeln) der Spinalnerven aus dem Rückenmark aus." },
+  { titel = "Weg der Sensibilität", text = "Weg: Rezeptor → peripherer Nerv (Afferenz) → Hinterwurzel → Hinterstrangbahn oder Tractus spinothalamicus, je nach Qualität des Reizes → Thalamus („Tor zum Bewusstsein“) → sensorischer Kortex.", zf = "ja" },
+]
+
+[[organ]]
+id = "ganglia-spinalia-r"
+latein = "Ganglion spinale"
+deutsch = "Spinalganglion"
+system = "Spinalnerven"
+region = "Wirbelsäule"
+ebene = "nerven"
+teil = "PNS"
+paarig = true
+quelle = "doccheck-spinalganglion"
+zanatomy = ["Spinal ganglion.r"]
+suchbegriffe = ["Spinalganglien", "Dorsalganglion", "Hinterwurzelganglion", "Ganglion sensorium nervi spinalis"]
+karte = [
+  { titel = "Lage", text = "Ein Spinalganglion ist eine Ansammlung von Nervenzellkörpern (Ganglion), die man an der dorsalen Wurzel (Radix posterior) jedes Spinalnerven antrifft. … Die Spinalganglien befinden sich im bzw. an den Foramina intervertebralia der Wirbelsäule zwischen zwei benachbarten Wirbeln. Sie sind etwa 4 bis 7 mm groß und haben eine spindelförmige Gestalt." },
+  { titel = "Erstes Neuron", text = "Der Zellkörper des 1. Neurons liegt im Spinalganglion.", zf = "ja" },
+]
+
+[quellen.doccheck-larynx]
+titel = "DocCheck Flexikon: Larynx"
+url = "https://flexikon.doccheck.com/de/Larynx"
+
+[quellen.doccheck-schilddruese]
+titel = "DocCheck Flexikon: Schilddrüse"
+url = "https://flexikon.doccheck.com/de/Schilddr%C3%BCse"
+
+[quellen.doccheck-pharynx]
+titel = "DocCheck Flexikon: Pharynx"
+url = "https://flexikon.doccheck.com/de/Pharynx"
+
+[quellen.doccheck-grosshirn]
+titel = "DocCheck Flexikon: Großhirn"
+url = "https://flexikon.doccheck.com/de/Gro%C3%9Fhirn"
+
+[quellen.doccheck-kleinhirn]
+titel = "DocCheck Flexikon: Kleinhirn"
+url = "https://flexikon.doccheck.com/de/Kleinhirn"
+
+[quellen.doccheck-hirnstamm]
+titel = "DocCheck Flexikon: Hirnstamm"
+url = "https://flexikon.doccheck.com/de/Hirnstamm"
+
+[quellen.doccheck-bulbus-oculi]
+titel = "DocCheck Flexikon: Bulbus oculi"
+url = "https://flexikon.doccheck.com/de/Bulbus_oculi"
+
+[quellen.doccheck-zunge]
+titel = "DocCheck Flexikon: Zunge"
+url = "https://flexikon.doccheck.com/de/Zunge"
+
+[quellen.doccheck-ohrspeicheldruese]
+titel = "DocCheck Flexikon: Ohrspeicheldrüse"
+url = "https://flexikon.doccheck.com/de/Glandula_parotidea"
+
+[quellen.doccheck-submandibularis]
+titel = "DocCheck Flexikon: Glandula submandibularis"
+url = "https://flexikon.doccheck.com/de/Glandula_submandibularis"
+
+[quellen.doccheck-sublingualis]
+titel = "DocCheck Flexikon: Glandula sublingualis"
+url = "https://flexikon.doccheck.com/de/Glandula_sublingualis"
+
+[quellen.doccheck-rueckenmark]
+titel = "DocCheck Flexikon: Rückenmark"
+url = "https://flexikon.doccheck.com/de/R%C3%BCckenmark"
+
+[quellen.doccheck-conus-medullaris]
+titel = "DocCheck Flexikon: Conus medullaris"
+url = "https://flexikon.doccheck.com/de/Conus_medullaris"
+
+[quellen.doccheck-cauda-equina]
+titel = "DocCheck Flexikon: Cauda equina"
+url = "https://flexikon.doccheck.com/de/Cauda_equina"
+
+[quellen.doccheck-spinalnerv]
+titel = "DocCheck Flexikon: Spinalnerv"
+url = "https://flexikon.doccheck.com/de/Spinalnerv"
+
+[quellen.doccheck-spinalganglion]
+titel = "DocCheck Flexikon: Spinalganglion"
+url = "https://flexikon.doccheck.com/de/Spinalganglion"
+
+[quellen.wikipedia-rueckenmark]
+titel = "Wikipedia: Rückenmark"
+url = "https://de.wikipedia.org/wiki/R%C3%BCckenmark"

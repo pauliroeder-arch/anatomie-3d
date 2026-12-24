@@ -219,6 +219,28 @@ def _geschlossen(dreiecke: np.ndarray) -> bool:
     return bool((zahl == 2).all())
 
 
+def spiegeln(
+    punkte: np.ndarray, polygone: list[list[int]], achse: int, toleranz: float, verschmelzen: bool = True
+) -> tuple[np.ndarray, list[list[int]], np.ndarray]:
+    """Mirror-Modifier an einer lokalen Achse (0 = X): die gespiegelte Hälfte kommt dazu, jeder Punkt nahe der
+    Ebene (Abstand ≤ Toleranz) wird mit seinem Spiegelbild verschmolzen und auf die Ebene gelegt (Clipping).
+    Liefert Punkte, Polygone und je neuem Punkt den Index seines Ursprungs (für Kantenschärfen)."""
+    p = np.asarray(punkte, dtype=np.float64).copy()
+    n = len(p)
+    auf = np.abs(p[:, achse]) <= toleranz if verschmelzen else np.zeros(n, dtype=bool)
+    p[auf, achse] = 0.0
+    neu = np.arange(n, dtype=np.int64) + n
+    gespiegelt = p.copy()
+    gespiegelt[:, achse] = -gespiegelt[:, achse]
+    neu[auf] = np.nonzero(auf)[0]
+    behalten = np.nonzero(~auf)[0]
+    neu[behalten] = n + np.arange(len(behalten))  # fortlaufend nummeriert, ohne Lücken
+    alle = np.concatenate([p, gespiegelt[behalten]])
+    ursprung = np.concatenate([np.arange(n), behalten])
+    umgekehrt = [[int(neu[i]) for i in reversed(q)] for q in polygone]
+    return alle, [list(q) for q in polygone] + umgekehrt, ursprung
+
+
 def _schaerfe(bf, objekt) -> dict[tuple[int, int], float]:
     """Edge Creases als OpenSubdiv-Schärfe (Blender: crease_to_sharpness = 10 · Crease²)."""
     return {
@@ -251,6 +273,17 @@ def modellgeometrie(bf, objektname: str) -> tuple[np.ndarray, np.ndarray]:
             falten = schaerfe if mod.werte.get("falten") else None
             punkte, polygone = catmull_clark(punkte, polygone, int(mod.werte["stufen"]), falten)
             schaerfe = {}
+        elif mod.typ == "mirror" and mod.werte["achsen"] == 1 and not mod.werte["spiegelobjekt"]:
+            n = len(punkte)
+            punkte, polygone, ursprung = spiegeln(
+                punkte, polygone, 0, mod.werte["toleranz"], not mod.werte["ohne_verschmelzen"]
+            )
+            neu_von = {int(u): i for i, u in enumerate(ursprung) if i >= n}  # Index im Spiegelbild je Ursprung
+            auf = {i for i in range(n) if i not in neu_von}
+            schaerfe = {**schaerfe, **{
+                _schluessel(neu_von.get(x, x), neu_von.get(y, y)): w
+                for (x, y), w in schaerfe.items() if x not in auf or y not in auf
+            }}
         elif mod.typ == "solidify" and mod.werte["modus"] == 0:
             n = len(punkte)
             punkte, polygone = verdicken(

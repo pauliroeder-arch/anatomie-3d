@@ -1,14 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { randomBytes } from "node:crypto";
-import { gunzipSync } from "node:zlib";
-import { baueSeite, eigeneAdressen, baueEinzeldatei, MODUL_SKRIPT, GRENZE } from "../scripts/einzeldatei.mjs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { baueSeite, eigeneAdressen, baueEinzeldatei, pruefeModellAssets, MODUL_SKRIPT, GRENZE, GROESSEN_GRENZE } from "../scripts/einzeldatei.mjs";
 import { MODELLE } from "../app/js/modell.js";
 
 const HTML = `<!doctype html><html><head>${MODUL_SKRIPT}</head><body><p>x</p></body></html>`;
 const CODE = "console.log(\"a $& $1 $' b\");\n";
-const TEILE = { html: HTML, code: CODE, daten: { a: "</script> <!-- ü" }, modelle: { knochen: Uint8Array.from([0, 1, 254, 255]), muskeln: Uint8Array.from([7, 8, 9]) } };
+const TEILE = { html: HTML, code: CODE, daten: { a: "</script> <!-- ü" }, modellUrls: { knochen: "/_blob/aaa", muskeln: "/_blob/bbb" } };
 
 /** Inhalt des <script> mit dieser ID (eingebettete Teile enthalten nie ein „<“). */
 const inhalt = (html, id) => html.match(new RegExp(`<script[^>]* id="${id}">([^<]*)</script>`))[1];
@@ -25,19 +27,34 @@ test("Inhalte kommen unverändert zurück, jedes < maskiert", () => {
   assert.deepEqual(JSON.parse(json), TEILE.daten);
 });
 
-/** Eingebettetes Modell, entpackt. */
-const modell = (seite, name) => gunzipSync(Buffer.from(inhalt(seite, `modell-${name}`), "base64"));
-
-test("jedes Modell kommt gepackt hinein und entpackt Byte für Byte zurück, nach dem Inhalt der Seite", () => {
+test("Modell-Adressen stehen als kleines JSON nach dem sichtbaren Inhalt, keine Blobs", () => {
   const seite = baueSeite(TEILE);
-  for (const [name, bytes] of Object.entries(TEILE.modelle)) {
-    assert.deepEqual(new Uint8Array(modell(seite, name)), bytes, name);
-    assert.ok(seite.indexOf("<p>x</p>") < seite.indexOf(`id="modell-${name}"`), "Modell erst nach dem sichtbaren Inhalt");
-  }
+  assert.deepEqual(JSON.parse(inhalt(seite, "modell-urls")), TEILE.modellUrls);
+  assert.ok(seite.indexOf("<p>x</p>") < seite.indexOf('id="modell-urls"'));
+  assert.ok(!seite.includes("application/octet-stream"));
 });
 
-test("Modellname, der keine schlichte ID ergibt: Abbruch", () => {
-  assert.throws(() => baueSeite({ ...TEILE, modelle: { 'a" b': Uint8Array.from([1]) } }), /Modellname/);
+test("Modellname oder Adresse, die nicht sicher in die Seite passt: Abbruch", () => {
+  assert.throws(() => baueSeite({ ...TEILE, modellUrls: { 'a" b': "/_blob/x" } }), /Modellname/);
+  assert.throws(() => baueSeite({ ...TEILE, modellUrls: { a: "/_blob/x</script>" } }), /Adresse/);
+});
+
+test("sha256-Prüfung: passende Datei ok, geänderte oder fehlende Eintragung bricht mit klarer Meldung ab", async (t) => {
+  const ordner = await mkdtemp(join(tmpdir(), "assets-"));
+  t.after(() => rm(ordner, { recursive: true, force: true }));
+  await mkdir(join(ordner, "models"));
+  for (const name of Object.keys(MODELLE)) await writeFile(join(ordner, MODELLE[name]), name);
+  const basis = new URL(`file://${ordner}/`);
+  const sha = (text) => createHash("sha256").update(text).digest("hex");
+  const assets = Object.fromEntries(Object.keys(MODELLE).map((n) => [n, { url: `/_blob/${n}`, sha256: sha(n) }]));
+  assert.equal((await pruefeModellAssets(assets, basis)).knochen, "/_blob/knochen");
+  await writeFile(join(ordner, MODELLE.knochen), "geändert");
+  await assert.rejects(pruefeModellAssets(assets, basis), /knochen\.glb geändert – neu als Asset hochladen und scripts\/modell-assets\.json aktualisieren/);
+  await writeFile(join(ordner, MODELLE.knochen), "knochen");
+  await assert.rejects(pruefeModellAssets({ ...assets, nerven: undefined }, basis), /nerven\.glb: kein Eintrag/);
+  // Mehreres auf einmal: jede Datei wird genannt, nicht nur die erste.
+  await writeFile(join(ordner, MODELLE.baender), "geändert");
+  await assert.rejects(pruefeModellAssets({ ...assets, gefaesse: undefined }, basis), (fehler) => /baender\.glb geändert/.test(fehler.message) && /gefaesse\.glb: kein Eintrag/.test(fehler.message));
 });
 
 test("ohne Modul-Skript in index.html: Abbruch", () => {
@@ -50,7 +67,7 @@ test("</script oder <!-- im Bündel: Abbruch", () => {
 });
 
 test("Seite über 16 MiB: Abbruch", () => {
-  assert.throws(() => baueSeite({ ...TEILE, modelle: { knochen: randomBytes(GRENZE) } }), /16 MiB/);
+  assert.throws(() => baueSeite({ ...TEILE, code: "a".repeat(GRENZE) }), /16 MiB/);
 });
 
 test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten", () => {
@@ -60,24 +77,62 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
   assert.deepEqual(eigeneAdressen(probe), ["js/main.js", "bild.png", "muster.svg", "/wurzel"]);
 });
 
-test("echte Einzeldatei: keine eigenen Adressen, Inhalte und beide Modelle wie im Repo, unter 16 MiB", async () => {
+test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle als Assets, keine Blobs, klein", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
-  assert.deepEqual(Object.keys(MODELLE), ["knochen", "muskeln"]);
-  for (const [name, pfad] of Object.entries(MODELLE)) {
-    const glb = await readFile(new URL(`../app/${pfad}`, import.meta.url));
-    assert.ok(modell(seite, name).equals(glb), `Modell ${name} weicht von app/${pfad} ab`);
-    assert.ok(Buffer.from(inhalt(seite, `modell-${name}`), "base64").length < 0.8 * glb.length, `${name} nicht gepackt`);
-  }
+  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven", "organe", "haut", "gefaesse"]);
+  const assets = JSON.parse(await readFile(new URL("../scripts/modell-assets.json", import.meta.url), "utf8"));
+  const urls = JSON.parse(inhalt(seite, "modell-urls"));
+  for (const name of Object.keys(MODELLE)) assert.equal(urls[name], assets[name].url, name);
+  assert.ok(!seite.includes("application/octet-stream"), "Modell-Blob in der Seite");
+  assert.ok(!/[A-Za-z0-9+/=]{300,}/.test(seite), "langer undurchschaubarer Textblock (Base64?) in der Seite");
+  assert.ok(Buffer.byteLength(seite) < 2 * 2 ** 20, `${Buffer.byteLength(seite)} Bytes: Ziel unter 2 MB`);
   const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), daten);
+  const touren = JSON.parse(await readFile(new URL("../app/data/touren.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), touren, "Touren eingebettet");
+  const bewegungen = JSON.parse(await readFile(new URL("../app/data/bewegungen.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-bewegungen")), bewegungen, "Bewegungen eingebettet");
+  const faelle = JSON.parse(await readFile(new URL("../app/data/faelle.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-faelle")), faelle, "Fälle eingebettet");
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
+  assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
 });
 
-test("</body> im Code: Code bleibt unverändert, Inhalte und Modell landen am Ende der Seite", () => {
+test("Seitengröße und Gefäßdaten, auch solange ein Modell noch nicht hochgeladen ist", async () => {
+  const modellUrls = Object.fromEntries(Object.keys(MODELLE).map((name) => [name, `/_blob/${"0".repeat(32)}`]));
+  const seite = await baueEinzeldatei({ modellUrls });
+  const gefaesse = JSON.parse(await readFile(new URL("../app/data/gefaesse.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-gefaesse")), gefaesse, "Gefäße eingebettet");
+  assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
+  assert.ok(Buffer.byteLength(seite) < 2 * 2 ** 20, `${Buffer.byteLength(seite)} Bytes: Ziel unter 2 MB`);
+});
+
+test("Bewegungen: nur mit Daten eingebettet, und `<` im Text bleibt geschützt", () => {
+  assert.ok(!baueSeite(TEILE).includes('id="daten-bewegungen"'));
+  const seite = baueSeite({ ...TEILE, bewegungen: { bewegungen: [{ id: "</script>" }] } });
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-bewegungen")), { bewegungen: [{ id: "</script>" }] });
+});
+
+test("Touren: nur mit Daten eingebettet, und `<` im Text bleibt geschützt", () => {
+  assert.ok(!baueSeite(TEILE).includes('id="daten-touren"'));
+  const seite = baueSeite({ ...TEILE, touren: { touren: [{ titel: "</script>" }] } });
+  assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), { touren: [{ titel: "</script>" }] });
+});
+
+test("</body> im Code: Code bleibt unverändert, Inhalte und Modell-Adressen landen am Ende der Seite", () => {
   const code = 'const vorlage = "</body>";\n';
   const seite = baueSeite({ ...TEILE, code });
   assert.ok(seite.includes(`<script type="module">\n${code}</script>`), "Code verändert");
-  assert.ok(seite.indexOf('id="modell-knochen"') > seite.indexOf("<p>x</p>"), "Modell nicht am Ende");
+  assert.ok(seite.indexOf('id="modell-urls"') > seite.indexOf("<p>x</p>"), "Modell nicht am Ende");
   assert.deepEqual(JSON.parse(inhalt(seite, "daten")), TEILE.daten);
+});
+
+test("Versionsstand ersetzt die Platzhalter-Meta; ungültige Version bricht ab", () => {
+  const html = `<!doctype html><html><head><meta name="version" content="entwicklung">${MODUL_SKRIPT}</head><body></body></html>`;
+  const seite = baueSeite({ ...TEILE, html, version: "abc1234-geaendert" });
+  assert.ok(seite.includes('<meta name="version" content="abc1234-geaendert">'));
+  assert.ok(!seite.includes("entwicklung"));
+  assert.throws(() => baueSeite({ ...TEILE, html, version: '"><x' }), /ungültig/);
+  assert.throws(() => baueSeite({ ...TEILE, version: "abc1234" }), /genau einmal/);
 });

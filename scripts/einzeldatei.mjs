@@ -1,39 +1,57 @@
-// Baut die Einzeldatei für das Artefakt: dist/index.html mit Code, Inhalten und Modell in der Seite.
+// Baut die Einzeldatei für das Artefakt: dist/index.html mit Code und Inhalten in der Seite; die Modelle liegen als
+// Artifact-Assets (URLs in scripts/modell-assets.json), die Seite trägt nur ihre Adressen.
 // Grund: Im Abfrage-Modus von claude.ai (Safari auf dem iPhone) trägt nur die Seite selbst den Zugangsschlüssel;
 // jede weitere eigene Datei antwortet mit 403. three.js und die Schrift kommen weiter von ihren CDNs.
 // Aufruf: npm run einzeldatei
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 import { MODELLE } from "../app/js/modell.js";
 
 const APP = new URL("../app/", import.meta.url);
+export const VERSION_META = '<meta name="version" content="entwicklung">';
 export const MODUL_SKRIPT = '<script type="module" src="js/main.js"></script>';
 export const GRENZE = 16 * 1024 * 1024; // Bytes: so groß darf eine Artefakt-Seite höchstens sein
+// Bytes: so groß darf die Seite höchstens sein, damit sie in der Claude-App öffnet (Stand 14.12.2026;
+// die frühere Grenze für iOS vor 26.2 entfällt, das Gerät ist aktualisiert).
+export const GROESSEN_GRENZE = 12_000_000;
+// Modelle, die fehlen dürfen (Stufe 7: organe.glb entsteht in einem eigenen Schritt): Die Einzeldatei lässt sie dann
+// weg, die Ebene zeigt in der App ihren Fehlerhinweis. Jedes andere fehlende Modell bricht den Bau ab.
+export const OPTIONALE_MODELLE = new Set(["organe"]);
 
-/** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und Modelle kommen vor </body>,
- *  also nach dem sichtbaren Inhalt. Jedes Modell wird gzip-gepackt (der Browser entpackt es erst, wenn er es
- *  braucht). Bricht ab, wenn etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, modelle }) {
+/** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
+ *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
+ *  etwas davon nicht sicher in die Seite passt. */
+export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, physiologie, modellUrls, version }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
+  if (version !== undefined && !/^[\w.-]{1,40}$/.test(version)) throw new Error(`Versionsstand ${JSON.stringify(version)} ungültig`);
+  if (version !== undefined && html.split(VERSION_META).length !== 2) throw new Error(`app/index.html: ${VERSION_META} genau einmal erwartet`);
   if (html.split("</body>").length !== 2) throw new Error("app/index.html: </body> genau einmal erwartet");
   for (const folge of ["</script", "<!--"]) {
     if (code.toLowerCase().includes(folge)) throw new Error(`Bündel enthält ${folge}: so kann es nicht in die Seite`);
   }
-  const eingebettet = Object.entries(modelle).map(([name, bytes]) => {
+  for (const [name, url] of Object.entries(modellUrls)) {
     if (!/^[a-z]+$/.test(name)) throw new Error(`Modellname ${JSON.stringify(name)}: nur Kleinbuchstaben erlaubt`);
-    const gepackt = gzipSync(bytes, { level: 9 }).toString("base64");
-    return `<script type="application/octet-stream" id="modell-${name}">${gepackt}</script>\n`;
-  });
+    if (typeof url !== "string" || !/^\/[\w./-]+$/.test(url)) throw new Error(`Modell ${name}: Adresse ${JSON.stringify(url)} ungültig`);
+  }
   // Erst </body>, dann der Code: Ein „</body>“ im Code bliebe so unberührt. Ersetzen per Funktion, sonst
   // blieben Folgen wie $& im Code nicht, was sie sind.
   const seite = html
+    .replace(VERSION_META, (alt) => (version === undefined ? alt : `<meta name="version" content="${version}">`))
     .replace(
       "</body>",
       () =>
         `<script type="application/json" id="daten">${JSON.stringify(daten).replaceAll("<", "\\u003c")}</script>\n` +
-        eingebettet.join("") +
+        (touren ? `<script type="application/json" id="daten-touren">${JSON.stringify(touren).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (engstellen ? `<script type="application/json" id="daten-engstellen">${JSON.stringify(engstellen).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (bewegungen ? `<script type="application/json" id="daten-bewegungen">${JSON.stringify(bewegungen).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (tasten ? `<script type="application/json" id="daten-tasten">${JSON.stringify(tasten).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (faelle ? `<script type="application/json" id="daten-faelle">${JSON.stringify(faelle).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (gefaesse ? `<script type="application/json" id="daten-gefaesse">${JSON.stringify(gefaesse).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (physiologie ? `<script type="application/json" id="daten-physiologie">${JSON.stringify(physiologie).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        `<script type="application/json" id="modell-urls">${JSON.stringify(modellUrls)}</script>\n` +
         "</body>",
     )
     .replace(MODUL_SKRIPT, () => `<script type="module">\n${code}</script>`);
@@ -54,25 +72,65 @@ export function eigeneAdressen(html) {
   return adressen;
 }
 
-/** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map). */
-export async function baueEinzeldatei() {
-  const namen = Object.keys(MODELLE);
-  const [html, daten, buendel, ...dateien] = await Promise.all([
+/** Liest scripts/modell-assets.json und prüft die sha256 jeder app/models/*.glb dagegen. Gibt Name → URL zurück.
+ *  Ein Modell, das geändert, aber nicht neu hochgeladen wurde, bricht den Bau ab; die Meldung nennt alle auf einmal. */
+export async function pruefeModellAssets(assets, ordner = APP) {
+  const urls = {};
+  const offen = [];
+  for (const [name, pfad] of Object.entries(MODELLE)) {
+    const datei = pfad.split("/").pop();
+    const bytes = await readFile(new URL(pfad, ordner)).catch((fehler) => {
+      if (fehler.code !== "ENOENT" || !OPTIONALE_MODELLE.has(name)) throw fehler;
+      console.warn(`Hinweis: app/${pfad} fehlt, die Einzeldatei bekommt die Ebene ${name} ohne Modell.`);
+      return null;
+    });
+    if (!bytes) continue;
+    const eintrag = assets[name];
+    if (!eintrag?.url || !eintrag.sha256) offen.push(`${datei}: kein Eintrag in scripts/modell-assets.json – als Asset hochladen und eintragen`);
+    else if (createHash("sha256").update(bytes).digest("hex") !== eintrag.sha256) offen.push(`${datei} geändert – neu als Asset hochladen und scripts/modell-assets.json aktualisieren`);
+    else urls[name] = eintrag.url;
+  }
+  if (offen.length) throw new Error(offen.join("\n"));
+  return urls;
+}
+
+/** Kurz-ID des aktuellen Commits (mit „-geaendert“ bei ungesicherten Änderungen); ohne git „unbekannt“. */
+export function gitKurz() {
+  try {
+    const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return git("rev-parse", "--short", "HEAD") + (git("status", "--porcelain", "--", "app") ? "-geaendert" : "");
+  } catch {
+    return "unbekannt";
+  }
+}
+
+/** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map).
+ *  `modellUrls`: Platzhalter statt der geprüften Assets, nur zum Messen der Seite (Tests), solange ein Modell nicht hochgeladen ist. */
+export async function baueEinzeldatei({ modellUrls } = {}) {
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, physiologie, assets, buendel] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/engstellen.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/bewegungen.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/tasten.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/faelle.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/gefaesse.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/physiologie.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("modell-assets.json", import.meta.url), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
       bundle: true,
       format: "esm",
       charset: "utf8",
+      minifyWhitespace: true, // nur Einrückung und Umbrüche; Namen bleiben lesbar
       external: ["three", "three/addons/*"],
       write: false,
       logLevel: "silent",
     }),
-    ...namen.map((name) => readFile(new URL(MODELLE[name], APP))),
   ]);
-  const modelle = Object.fromEntries(namen.map((name, i) => [name, dateien[i]]));
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, modelle });
+  modellUrls ??= await pruefeModellAssets(assets);
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, physiologie, modellUrls, version: gitKurz() });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;

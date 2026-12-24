@@ -7,6 +7,8 @@
 # bezug:    für Sehnen und Faszien ohne eigene Zeile: Begriff, den die Ansatz-Zellen der Muskeln nennen.
 # latein:   Terminologia Anatomica; muss zur Zeile passen (pipeline/muskeln.py: latein_passt).
 # hinweis:  optional, steht auf der Karte unter den Kernzeilen (z. B. wenn das Modell nur einen Teil zeigt).
+# ueber:    optional, Z-Anatomy-Knochen (.r), über die die Sehne gelegt wird, wo Z-Anatomy sie hindurch- oder
+#           dahinterführt (pipeline/geometrie.py: ueber_legen). Beleg steht beim Eintrag.
 # Deutsche Namen nur mit Quelle (Bauplan 9); bis dahin zeigt die App nur Latein.
 
 [[muskel]]
@@ -122,6 +124,9 @@ id = "rectus-femoris-r"
 latein = "M. rectus femoris"
 zeile = "Quadriceps: Rectus femoris"
 zanatomy = ["Rectus femoris muscle.r"]
+# Z-Anatomy führt die Sehne durch und hinter die Patella (Sonde 11.12.2026: in Patellahöhe 245 von 495 Punkten in
+# der Patella, 111 dahinter, 20 davor). Zusammenfassung, Abschnitt 2: Patella „eingelagert in Quadricepssehne“.
+ueber = ["Patella.r"]
 
 [[muskel]]
 id = "vastus-medialis-r"
@@ -337,3 +342,834 @@ latein = "Tractus iliotibialis"
 bezug = "Tractus iliotibialis"
 region = "Hüft- und Gesäßmuskeln"
 zanatomy = ["Iliotibial tract.r"]
+
+# ---- Schultergürtelmuskeln (Abschnitt 3b) ----
+
+# Z-Anatomy hat die Namen des oberen und unteren Trapezius vertauscht: „Ascending part“ liegt am Hinterhaupt und an der
+# Clavicula, „Descending part“ an Th4–Th12 und der Spina scapulae. Hier zählt die Lage (tests/test_muskelmodell.py).
+[[muskel]]
+id = "trapezius-descendens-r"
+latein = "M. trapezius, Pars descendens"
+zeile = "Trapezius: Pars descendens"
+zanatomy = ["Ascending part of trapezius muscle.r"]
+
+[[muskel]]
+id = "trapezius-transversa-r"
+latein = "M. trapezius, Pars transversa"
+zeile = "Trapezius: Pars transversa"
+zanatomy = ["Transverse part of trapezius muscle.r"]
+
+[[muskel]]
+id = "trapezius-ascendens-r"
+latein = "M. trapezius, Pars ascendens"
+zeile = "Trapezius: Pars ascendens"
+zanatomy = ["Descending part of trapezius muscle.r"]
+
+[[muskel]]
+id = "rhomboideus-major-r"
+latein = "M. rhomboideus major"
+zeile = "Rhomboideus major"
+zanatomy = ["Rhomboid major muscle.r"]
+deutsch = "Großer Rautenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "rhomboideus-minor-r"
+latein = "M. rhomboideus minor"
+zeile = "Rhomboideus minor"
+zanatomy = ["Rhomboid minor muscle.r"]
+deutsch = "Kleiner Rautenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "levator-scapulae-r"
+latein = "M. levator scapulae"
+zeile = "Levator scapulae"
+zanatomy = ["Levator scapulae.r"]
+deutsch = "Schulterblattheber"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "serratus-anterior-r"
+latein = "M. serratus anterior"
+zeile = "Serratus anterior"
+zanatomy = ["Serratus anterior muscle.r"]
+deutsch = "vorderer Sägemuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "pectoralis-minor-r"
+latein = "M. pectoralis minor"
+zeile = "Pectoralis minor"
+zanatomy = ["Pectoralis minor muscle.r"]
+deutsch = "kleinerer Brustmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "subclavius-r"
+latein = "M. subclavius"
+zeile = "Subclavius"
+zanatomy = ["Subclavius muscle.r"]
+deutsch = "Unterschlüsselbeinmuskel"
+deutsch_quelle = "zusammenfassung"
+
+
+# ---- Schultergelenkmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "deltoideus-clavicularis-r"
+latein = "M. deltoideus, Pars clavicularis"
+zeile = "Deltoideus: Pars clavicularis"
+zanatomy = ["Clavicular part of deltoid muscle.r"]
+
+[[muskel]]
+id = "deltoideus-acromialis-r"
+latein = "M. deltoideus, Pars acromialis"
+zeile = "Deltoideus: Pars acromialis"
+zanatomy = ["Acromial part of deltoid muscle.r"]
+
+[[muskel]]
+id = "deltoideus-spinalis-r"
+latein = "M. deltoideus, Pars spinalis"
+zeile = "Deltoideus: Pars spinalis"
+zanatomy = ["Scapular spinal part of deltoid muscle.r"]
+
+[[muskel]]
+id = "supraspinatus-r"
+latein = "M. supraspinatus"
+zeile = "Supraspinatus"
+zanatomy = ["Supraspinatus muscle.r"]
+deutsch = "Obergrätenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "infraspinatus-r"
+latein = "M. infraspinatus"
+zeile = "Infraspinatus"
+zanatomy = ["Infraspinatus muscle.r"]
+deutsch = "Untergrätenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "teres-minor-r"
+latein = "M. teres minor"
+zeile = "Teres minor"
+zanatomy = ["Teres minor muscle.r"]
+deutsch = "kleinerer Rundmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "subscapularis-r"
+latein = "M. subscapularis"
+zeile = "Subscapularis"
+zanatomy = ["Subscapularis muscle.r"]
+deutsch = "Unterschulterblattmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "teres-major-r"
+latein = "M. teres major"
+zeile = "Teres major"
+zanatomy = ["Teres major muscle.r"]
+deutsch = "größerer Rundmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "latissimus-dorsi-r"
+latein = "M. latissimus dorsi"
+zeile = "Latissimus dorsi"
+zanatomy = ["Latissimus dorsi muscle.r"]
+deutsch = "Großer Rückenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "pectoralis-major-r"
+latein = "M. pectoralis major"
+zeile = "Pectoralis major"
+zanatomy = ["Clavicular head of pectoralis major muscle.r", "Sternocostal head of pectoralis major muscle.r", "(Abdominal part of pectoralis major muscle).r"]
+deutsch = "großer Brustmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "coracobrachialis-r"
+latein = "M. coracobrachialis"
+zeile = "Coracobrachialis"
+zanatomy = ["Coracobrachialis muscle.r"]
+deutsch = "Hakenarmmuskel"
+deutsch_quelle = "zusammenfassung"
+
+# ---- Oberarmmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "biceps-brachii-caput-longum-r"
+latein = "M. biceps brachii, Caput longum"
+zeile = "Biceps brachii: Caput longum"
+zanatomy = ["Long head of biceps brachii.r"]
+
+[[muskel]]
+id = "biceps-brachii-caput-breve-r"
+latein = "M. biceps brachii, Caput breve"
+zeile = "Biceps brachii: Caput breve"
+zanatomy = ["Short head of biceps brachii.r"]
+
+[[muskel]]
+id = "brachialis-r"
+latein = "M. brachialis"
+zeile = "Brachialis"
+zanatomy = ["Brachialis muscle.r"]
+deutsch = "Oberarmmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "triceps-brachii-caput-longum-r"
+latein = "M. triceps brachii, Caput longum"
+zeile = "Triceps brachii: Caput longum"
+zanatomy = ["Long head of triceps brachii.r"]
+
+[[muskel]]
+id = "triceps-brachii-caput-laterale-r"
+latein = "M. triceps brachii, Caput laterale"
+zeile = "Triceps brachii: Caput laterale"
+zanatomy = ["Lateral head of triceps brachii.r"]
+
+[[muskel]]
+id = "triceps-brachii-caput-mediale-r"
+latein = "M. triceps brachii, Caput mediale"
+zeile = "Triceps brachii: Caput mediale"
+zanatomy = ["Medial head of triceps brachii.r"]
+
+[[muskel]]
+id = "anconeus-r"
+latein = "M. anconeus"
+zeile = "Anconeus"
+zanatomy = ["Anconeus muscle.r"]
+deutsch = "Ellenbogenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+
+# ---- Unterarmmuskeln (Flexoren) (Abschnitt 3b) ----
+
+[[muskel]]
+id = "pronator-teres-r"
+latein = "M. pronator teres"
+zeile = "Pronator teres"
+zanatomy = ["Superficial head of pronator teres.r", "Deep head of pronator teres.r"]
+deutsch = "runder Einwärtsdreher"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-carpi-radialis-r"
+latein = "M. flexor carpi radialis"
+zeile = "Flexor carpi radialis"
+zanatomy = ["Flexor carpi radialis.r"]
+deutsch = "speichenseitiger Handbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "palmaris-longus-r"
+latein = "M. palmaris longus"
+zeile = "Palmaris longus"
+zanatomy = ["Palmaris longus muscle.r"]
+deutsch = "langer Hohlhandmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-carpi-ulnaris-r"
+latein = "M. flexor carpi ulnaris"
+zeile = "Flexor carpi ulnaris"
+zanatomy = ["Humeral head of flexor carpi ulnaris.r", "Ulnar head of flexor carpi ulnaris.r"]
+deutsch = "ulnarer Handbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-digitorum-superficialis-r"
+latein = "M. flexor digitorum superficialis"
+zeile = "Flexor digitorum superficialis"
+zanatomy = ["Humero-ulnar head of flexor digitorum superficialis.r", "Radial head of flexor digitorum superficialis.r"]
+deutsch = "oberflächlicher Fingerbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-digitorum-profundus-r"
+latein = "M. flexor digitorum profundus"
+zeile = "Flexor digitorum profundus"
+zanatomy = ["Flexor digitorum profundus.r"]
+deutsch = "tiefer Fingerbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-pollicis-longus-r"
+latein = "M. flexor pollicis longus"
+zeile = "Flexor pollicis longus"
+zanatomy = ["Flexor pollicis longus.r"]
+deutsch = "langer Daumenbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "pronator-quadratus-r"
+latein = "M. pronator quadratus"
+zeile = "Pronator quadratus"
+zanatomy = ["Pronator quadratus.r"]
+deutsch = "quadratischer Einwärtswender"
+deutsch_quelle = "zusammenfassung"
+
+# ---- Unterarmmuskeln (Extensoren) (Abschnitt 3b) ----
+
+[[muskel]]
+id = "brachioradialis-r"
+latein = "M. brachioradialis"
+zeile = "Brachioradialis"
+zanatomy = ["Brachioradialis muscle.r"]
+deutsch = "Oberarm-Speichenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-carpi-radialis-longus-r"
+latein = "M. extensor carpi radialis longus"
+zeile = "Extensor carpi radialis longus"
+zanatomy = ["Extensor carpi radialis longus.r"]
+deutsch = "langer speichenseitiger Handstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-carpi-radialis-brevis-r"
+latein = "M. extensor carpi radialis brevis"
+zeile = "Extensor carpi radialis brevis"
+zanatomy = ["Extensor carpi radialis brevis.r"]
+deutsch = "kurzer speichenseitiger Handstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-digitorum-r"
+latein = "M. extensor digitorum"
+zeile = "Extensor digitorum"
+zanatomy = ["Extensor digitorum.r"]
+deutsch = "Fingerstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-digiti-minimi-r"
+latein = "M. extensor digiti minimi"
+zeile = "Extensor digiti minimi"
+zanatomy = ["Extensor digiti minimi.r"]
+deutsch = "Kleinfingerstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-carpi-ulnaris-r"
+latein = "M. extensor carpi ulnaris"
+zeile = "Extensor carpi ulnaris"
+zanatomy = ["Humeral head of extensor carpi ulnaris.r", "Ulnar head of extensor carpi ulnaris.r"]
+deutsch = "ulnarer Handstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "supinator-r"
+latein = "M. supinator"
+zeile = "Supinator"
+zanatomy = ["Supinator.r"]
+deutsch = "Auswärtsdreher"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "abductor-pollicis-longus-r"
+latein = "M. abductor pollicis longus"
+zeile = "Abductor pollicis longus"
+zanatomy = ["Abductor pollicis longus.r"]
+deutsch = "langer Daumenspreizer"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-pollicis-brevis-r"
+latein = "M. extensor pollicis brevis"
+zeile = "Extensor pollicis brevis"
+zanatomy = ["Extensor pollicis brevis.r"]
+deutsch = "kurzer Daumenstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-pollicis-longus-r"
+latein = "M. extensor pollicis longus"
+zeile = "Extensor pollicis longus"
+zanatomy = ["Extensor pollicis longus.r"]
+deutsch = "langer Daumenstrecker"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "extensor-indicis-r"
+latein = "M. extensor indicis"
+zeile = "Extensor indicis"
+zanatomy = ["Extensor indicis.r"]
+deutsch = "Zeigefingerstrecker"
+deutsch_quelle = "zusammenfassung"
+
+
+# ---- Handmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "abductor-pollicis-brevis-r"
+latein = "M. abductor pollicis brevis"
+zeile = "M. abductor pollicis brevis"
+zanatomy = ["Abductor pollicis brevis.r"]
+deutsch = "kurzer Daumenspreizer"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-pollicis-brevis-r"
+latein = "M. flexor pollicis brevis"
+zeile = "M. flexor pollicis brevis"
+zanatomy = ["Superficial head of flexor pollicis brevis.r", "Deep head of flexor pollicis brevis.r"]
+deutsch = "kurzer Daumenbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "opponens-pollicis-r"
+latein = "M. opponens pollicis"
+zeile = "M. opponens pollicis"
+zanatomy = ["Opponens pollicis muscle.r"]
+deutsch = "Gegensteller des Daumens"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "adductor-pollicis-r"
+latein = "M. adductor pollicis"
+zeile = "M. adductor pollicis"
+zanatomy = ["Oblique head of adductor pollicis.r", "Transverse head of adductor pollicis.r"]
+deutsch = "Daumenheranzieher"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "abductor-digiti-minimi-manus-r"
+latein = "M. abductor digiti minimi manus"
+zeile = "M. abductor digiti minimi manus"
+zanatomy = ["Abductor digiti minimi of hand.r"]
+deutsch = "Kleinfingerspreizer"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "flexor-digiti-minimi-brevis-manus-r"
+latein = "M. flexor digiti minimi brevis manus"
+zeile = "M. flexor digiti minimi brevis manus"
+zanatomy = ["Flexor digiti minimi of hand.r"]
+deutsch = "kurzer Kleinfingerbeuger"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "opponens-digiti-minimi-manus-r"
+latein = "M. opponens digiti minimi manus"
+zeile = "M. opponens digiti minimi manus"
+zanatomy = ["Opponens digiti minimi muscle of hand.r"]
+deutsch = "Kleinfingergegensteller"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "lumbricales-manus-r"
+latein = "Mm. lumbricales manus"
+zeile = "Mm. lumbricales manus I–IV"
+zanatomy = ["Lumbrical muscles of hand.r"]
+deutsch = "wurmförmige Handmuskeln"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "interossei-palmares-r"
+latein = "Mm. interossei palmares"
+zeile = "Mm. interossei palmares I–III"
+zanatomy = ["Palmar interossei muscles.r"]
+hinweis = "Das Modell zeigt einen der drei Mm. interossei palmares; Z-Anatomy führt sie als ein Objekt."
+
+[[muskel]]
+id = "interossei-dorsales-manus-r"
+latein = "Mm. interossei dorsales manus"
+zeile = "Mm. interossei dorsales I–IV"
+zanatomy = ["Dorsal interossei muscles of hand.r"]
+
+# ---- Bauchmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "rectus-abdominis-r"
+latein = "M. rectus abdominis"
+zeile = "M. rectus abdominis"
+zanatomy = ["Rectus abdominis muscle.r"]
+deutsch = "gerader Bauchmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "obliquus-externus-abdominis-r"
+latein = "M. obliquus externus abdominis"
+zeile = "M. obliquus externus abdominis"
+zanatomy = ["External abdominal oblique muscle.r"]
+deutsch = "äußerer schräger Bauchmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "obliquus-internus-abdominis-r"
+latein = "M. obliquus internus abdominis"
+zeile = "M. obliquus internus abdominis"
+zanatomy = ["Internal abdominal oblique muscle.r"]
+deutsch = "innerer schräger Bauchmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "transversus-abdominis-r"
+latein = "M. transversus abdominis"
+zeile = "M. transversus abdominis"
+zanatomy = ["Transversus abdominis muscle.r"]
+deutsch = "querverlaufender Bauchmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "quadratus-lumborum-r"
+latein = "M. quadratus lumborum"
+zeile = "M. quadratus lumborum"
+zanatomy = ["Quadratus lumborum muscle.r"]
+deutsch = "quadratischer Lendenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+
+# ---- Rückenmuskeln (autochthon) (Abschnitt 3b) ----
+
+[[muskel]]
+id = "iliocostalis-lumborum-r"
+latein = "M. iliocostalis lumborum"
+zeile = "M. iliocostalis lumborum"
+zanatomy = ["Iliocostalis lumborum muscle.r"]
+
+[[muskel]]
+id = "iliocostalis-thoracis-r"
+latein = "M. iliocostalis thoracis"
+zeile = "M. iliocostalis thoracis"
+zanatomy = ["Iliocostalis thoracis muscle.r"]
+
+[[muskel]]
+id = "iliocostalis-cervicis-r"
+latein = "M. iliocostalis cervicis"
+zeile = "M. iliocostalis cervicis"
+zanatomy = ["Iliocostalis colli muscle.r"]
+zanatomy_links = ["Iliocostalis colli muscle"]  # Z-Anatomy: links ohne „.l“
+
+[[muskel]]
+id = "longissimus-thoracis-r"
+latein = "M. longissimus thoracis"
+zeile = "M. longissimus thoracis"
+zanatomy = ["Longissimus thoracis muscle.r"]
+
+[[muskel]]
+id = "longissimus-cervicis-r"
+latein = "M. longissimus cervicis"
+zeile = "M. longissimus cervicis"
+zanatomy = ["Longissimus colli muscle.r"]
+
+[[muskel]]
+id = "longissimus-capitis-r"
+latein = "M. longissimus capitis"
+zeile = "M. longissimus capitis"
+zanatomy = ["Longissimus capitis muscle.r"]
+
+[[muskel]]
+id = "spinalis-thoracis-r"
+latein = "M. spinalis thoracis"
+zeile = "M. spinalis thoracis"
+zanatomy = ["Spinalis thoracis muscle.r"]
+
+[[muskel]]
+id = "spinalis-cervicis-r"
+latein = "M. spinalis cervicis"
+zeile = "M. spinalis cervicis"
+zanatomy = ["Spinalis colli muscle.r"]
+
+[[muskel]]
+id = "multifidi-r"
+latein = "Mm. multifidi"
+zeile = "Mm. multifidi"
+zanatomy = ["Multifidus colli muscle.r", "Multifidus thoracis muscle.r", "Multifidus lumborum muscle.r"]
+
+# ---- Atemmuskeln (Abschnitt 3b) ----
+
+[[muskel]]
+id = "diaphragma"
+latein = "Diaphragma"
+zeile = "Diaphragma (Zwerchfell)"
+zanatomy = ["Diaphragm"]
+mittig = true
+deutsch = "Zwerchfell"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "intercostales-externi-r"
+latein = "Mm. intercostales externi"
+zeile = "Mm. intercostales externi"
+zanatomy = ["External intercostal muscles.r"]
+deutsch = "äußerer Zwischenrippenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+[[muskel]]
+id = "intercostales-interni-r"
+latein = "Mm. intercostales interni"
+zeile = "Mm. intercostales interni"
+zanatomy = ["Internal intercostal muscles.r"]
+deutsch = "innerer Zwischenrippenmuskel"
+deutsch_quelle = "zusammenfassung"
+
+
+# ================================================================ Hals- und Kaumuskeln (P5)
+# Außerhalb des Skripts: Ursprung, Ansatz, Innervation und Funktion stehen wörtlich im Artikel der Quelle
+# (DocCheck Flexikon; mehrere Ausschnitte sind mit „ … “ verbunden). Siehe docs/inhalte/p5-schaedel.md.
+
+[[muskel]]
+id = "sternocleidomastoideus-r"
+latein = "M. sternocleidomastoideus"
+deutsch = "Kopfnicker"
+deutsch_quelle = "doccheck-sternocleidomastoideus"
+region = "Hals"
+zanatomy = ["Sternocleidomastoid muscle.r"]
+quelle = "doccheck-sternocleidomastoideus"
+karte_ursprung = "Der Ursprung des Caput laterale liegt an der Oberkante und Vorderfläche des medialen Drittels der Clavicula (Schlüsselbein). … Das Caput mediale entspringt an der Vorderfläche des Manubrium sterni des Brustbeins."
+karte_ansatz = "Der Ansatz des Musculus sternocleidomastoideus liegt zum größten Teil an der Lateralseite des Processus mastoideus des Os temporale. Über eine dünne Aponeurose inseriert er weiterhin an der lateralen Hälfte der Linea nuchae superior des Os occipitale."
+karte_innervation = "Die motorische Innervation des Musculus sternocleidomastoideus erfolgt durch den Nervus accessorius und direkte Nervenäste aus dem Plexus cervicalis (Segmente: C1 bis C3/C4)."
+karte_funktion = "Die einseitige Kontraktion des Musculus sternocleidomastoideus bewirkt eine seitliche Neigung des Kopfes in Richtung der Schulter (Lateralflexion) sowie eine leichte Beugung nach hinten. Gleichzeitig findet eine Rotation zur Gegenseite statt. … Bei beidseitiger Kontraktion führt der Muskel eine Dorsalextension des Kopfes aus."
+knochen = ["clavicula-r", "manubrium-sterni", "os-temporale-r", "os-occipitale"]
+nerven = ["n-accessorius"]
+karte_ansatz_punkte = ["processus-mastoideus", "linea-nuchae-superior"]
+
+[[muskel]]
+id = "scalenus-anterior-r"
+latein = "M. scalenus anterior"
+deutsch = "vorderer Treppenmuskel"
+deutsch_quelle = "doccheck-scalenus-anterior"
+region = "Hals"
+zanatomy = ["Scalenus anterior muscle.r"]
+quelle = "doccheck-scalenus-anterior"
+karte_ursprung = "Ursprünge des Musculus scalenus anterior sind die Tubercula anteriora der Processus transversi der Halswirbel 3-6."
+karte_ansatz = "Nach schrägem Verlauf nach kaudal setzt der Musculus scalenus anterior am Tuberculum musculi scaleni anterioris der 1. Rippe an."
+karte_innervation = "Die Innervation des Musculus scalenus anterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C5-7."
+karte_funktion = "Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel. … Ist der Thorax fixiert, bewirkt der Musculus scalenus anterior bei beidseitiger Kontraktion eine Flexion der HWS. … Bei einseitiger Kontraktion wirkt der Muskel bei der Lateralflexion der Halswirbelsäule zur gleichen Seite mit, sowie an der Rotation zur Gegenseite."
+knochen = ["vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "costa-1-r"]
+
+[[muskel]]
+id = "scalenus-medius-r"
+latein = "M. scalenus medius"
+deutsch = "mittlerer Treppenmuskel"
+deutsch_quelle = "doccheck-scalenus-medius"
+region = "Hals"
+zanatomy = ["Scalenus medius muscle.r"]
+quelle = "doccheck-scalenus-medius"
+karte_ursprung = "Ursprünge des Musculus scalenus medius sind die Querfortsätze der Halswirbel 2 oder 3 bis 7."
+karte_ansatz = "Ansatz des Musculus scalenus ist meistens die 1. Rippe, dorsal des Verlaufs der Arteria subclavia, gelegentlich auch die Außenfläche der 2. Rippe."
+karte_innervation = "Die Innervation des Musculus scalenus medius erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C4-7."
+karte_funktion = "Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen). … Bei einseitiger Kontraktion und fixiertem Thorax (Punctum fixum an den Rippen) bewirkt der Musculus scalenus medius eine Lateralflexion des Halses zur gleichen Seite (ipsilateral)."
+knochen = ["vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "costa-1-r", "costa-2-r"]
+
+[[muskel]]
+id = "scalenus-posterior-r"
+latein = "M. scalenus posterior"
+deutsch = "hinterer Treppenmuskel"
+deutsch_quelle = "doccheck-scalenus-posterior"
+region = "Hals"
+zanatomy = ["Scalenus posterior muscle.r"]
+quelle = "doccheck-scalenus-posterior"
+karte_ursprung = "Ursprung des Musculus scalenus posterior sind die Tubercula posteriora der Querfortsätze von Halswirbel 5 und 6."
+karte_ansatz = "Ansatz ist die Außenfläche der 2. Rippe, gelegentlich auch der 3. Rippe."
+karte_innervation = "Die Innervation des Musculus scalenus posterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C7 und C8."
+karte_funktion = "Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel. Bei einseitiger Kontraktion kann der Muskel die Halswirbelsäule geringfügig neigen."
+knochen = ["vertebra-c5", "vertebra-c6", "costa-2-r"]
+
+[[muskel]]
+id = "platysma-r"
+latein = "Platysma"
+region = "Hals"
+zanatomy = ["Platysma.r"]
+quelle = "doccheck-platysma"
+karte_ursprung = "Der Ursprung des Platysmas liegt an der Faszie, welche die oberen Anteile des Musculus pectoralis major und des Musculus deltoideus bedeckt. Darüber hinaus entspringen zahlreiche Fasern aus der Haut von Brust, Hals und Schulter."
+karte_ansatz = "Der Ansatz des Platysmas liegt kaudal der Linea obliqua des Unterkiefers (Mandibula)."
+karte_innervation = "Das Platysma wird vom Ramus colli des Nervus facialis innerviert."
+karte_funktion = "Die Kontraktion des Platysmas führt zu einem Herabziehen des Unterkiefers, der Mundwinkel und der Unterlippe. Bei fixiertem Unterkiefer wird die Halshaut gespannt und verkürzt."
+knochen = ["mandibula"]
+
+[[muskel]]
+id = "digastricus-r"
+latein = "M. digastricus"
+deutsch = "zweibäuchiger Muskel"
+deutsch_quelle = "doccheck-digastricus"
+region = "Hals"
+zanatomy = ["Anterior belly of digastric muscle.r", "Intermediate tendon of digastric muscle.r", "Posterior belly of digastric muscle.r"]
+quelle = "doccheck-digastricus"
+karte_ursprung = "Der Ursprung des kleineren Venter anterior ist die Fossa digastrica des Unterkieferknochens (Mandibula) in der Nähe der Symphyse. … Der Ursprung des größeren Venter posterior ist die Incisura mastoidea des Schläfenbeins (Os temporale)."
+karte_ansatz = "Der gemeinsame Ansatz beider Muskelbäuche ist die angerundete Zwischensehne des Muskels, die den Musculus stylohyoideus perforiert. Sie ist durch ein ringförmiges Band am Zungenbein fixiert."
+karte_innervation = "Die Innervation des Venter anterior erfolgt durch den Nervus mylohyoideus aus dem dritten Trigeminusast (Nervus V3), die Innervation des Venter posterior erfolgt durch den Ramus digastricus des Nervus facialis."
+karte_funktion = "Der Musculus digastricus ist am Schluckvorgang beteiligt, indem er das Zungenbein hebt bzw. fixiert. Ferner wirkt er bei der Kieferöffnung mit."
+knochen = ["mandibula", "os-temporale-r", "os-hyoideum"]
+karte_ursprung_punkte = ["fossa-digastrica"]
+
+[[muskel]]
+id = "stylohyoideus-r"
+latein = "M. stylohyoideus"
+deutsch = "Griffelzungenbeinmuskel"
+deutsch_quelle = "doccheck-stylohyoideus"
+region = "Hals"
+zanatomy = ["Stylohyoid muscle.r"]
+quelle = "doccheck-stylohyoideus"
+karte_ursprung = "Processus styloideus (Griffelfortsatz) des Os temporale"
+karte_ansatz = "am Körper und großen Horn (Cornu majus) des Os hyoideum (Zungenbein)"
+karte_innervation = "Die Innervation des Musculus stylohyoideus erfolgt durch den Nervus facialis, der einen Ramus stylohyoideus zum Muskel entsendet."
+karte_funktion = "Der Musculus stylohyoideus zieht das Os hyoideum nach dorsal-kranial. … Ferner wirkt der Muskel bei der Kieferöffnung mit."
+knochen = ["os-temporale-r", "os-hyoideum"]
+karte_ursprung_punkte = ["processus-styloideus"]
+karte_ansatz_punkte = ["corpus-ossis-hyoidei", "cornu-majus-ossis-hyoidei"]
+
+[[muskel]]
+id = "mylohyoideus-r"
+latein = "M. mylohyoideus"
+deutsch = "Kieferzungenbeinmuskel"
+deutsch_quelle = "doccheck-mylohyoideus"
+region = "Hals"
+zanatomy = ["Mylohyoid muscle.r"]
+quelle = "doccheck-mylohyoideus"
+karte_ursprung = "Ursprung des Musculus mylohyoideus ist die Linea mylohyoidea, die an der Innenseite des Unterkieferknochens (Mandibula) zu finden ist."
+karte_ansatz = "Der Musculus mylohyoideus setzt mit seinen hinteren Fasern am Zungenbeinkörper an."
+karte_innervation = "Die Innervation erfolgt durch den Nervus mylohyoideus, einen Ast aus dem Nervus alveolaris inferior des Nervus mandibularis."
+karte_funktion = "Der Musculus mylohyoideus ist am Schluckvorgang beteiligt, indem er das Zungenbein nach vorne zieht. Ferner wirkt er bei der Kieferöffnung sowie bei der Mahlbewegung mit."
+knochen = ["mandibula", "os-hyoideum"]
+karte_ursprung_punkte = ["linea-mylohyoidea"]
+karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
+
+[[muskel]]
+id = "geniohyoideus-r"
+latein = "M. geniohyoideus"
+deutsch = "Kinnzungenbeinmuskel"
+deutsch_quelle = "doccheck-geniohyoideus"
+region = "Hals"
+zanatomy = ["Geniohyoid muscle.r"]
+quelle = "doccheck-geniohyoideus"
+karte_ursprung = "Ursprung des Musculus geniohyoideus ist die Spina mentalis inferior des Unterkieferknochens (Mandibula)."
+karte_ansatz = "und setzt am Zungenbeinkörper (Os hyoideum) an."
+karte_innervation = "Die Innervation erfolgt durch die Radix superior der Ansa cervicalis profunda (Segmente C1 und C2)."
+karte_funktion = "Der Musculus geniohyoideus ist am Schluckvorgang beteiligt, indem er das Zungenbein fixiert bzw. nach vorne und oben zieht. Dadurch wird der Nahrungsbrei vom Mundraum in den Pharynx befördert. Ferner wirkt der Musculus geniohyoideus bei der Kieferöffnung mit."
+knochen = ["mandibula", "os-hyoideum"]
+karte_ursprung_punkte = ["spina-mentalis-inferior"]
+karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
+
+[[muskel]]
+id = "sternohyoideus-r"
+latein = "M. sternohyoideus"
+region = "Hals"
+zanatomy = ["Sternohyoid muscle.r"]
+quelle = "doccheck-sternohyoideus"
+karte_ursprung = "Der Ursprung des Musculus sternohyoideus liegt am Manubrium sterni des Brustbeins (Sternum) und am medialen Ende des Schlüsselbeins (Clavicula) sowie am Sternoclaviculargelenk."
+karte_ansatz = "Der Ansatz des Musculus sternohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich medial der Insertion des Musculus omohyoideus, dessen Verlauf er im kranialen Teil begleitet."
+karte_innervation = "Die Innervation des Musculus sternohyoideus erfolgt wie bei den anderen infrahyalen Muskeln durch Nervenfasern aus der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird."
+karte_funktion = "Der Musculus sternohyoideus zieht das Zungenbein nach unten und stellt es bei Aktionen der suprahyoidalen Muskulatur fest."
+knochen = ["manubrium-sterni", "clavicula-r", "os-hyoideum"]
+karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
+
+[[muskel]]
+id = "omohyoideus-r"
+latein = "M. omohyoideus"
+region = "Hals"
+zanatomy = ["Omohyoid muscle.r"]
+quelle = "doccheck-omohyoideus"
+karte_ursprung = "Der Ursprung des Musculus omohyoideus liegt am Oberrand (Margo superior) der Scapula, unmittelbar medial der Incisura scapulae."
+karte_ansatz = "Der Ansatz des Musculus omohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich lateral der Insertion des Musculus sternohyoideus."
+karte_innervation = "Die Innervation des Musculus omohyoideus erfolgt durch die Ansa cervicalis profunda aus dem Plexus cervicalis (Segmente: C1-C3)"
+karte_funktion = "Der Musculus omohyoideus zieht das Zungenbein nach unten und hinten und unterstützt den Schluckakt."
+knochen = ["scapula-r", "os-hyoideum"]
+karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
+
+[[muskel]]
+id = "sternothyroideus-r"
+latein = "M. sternothyroideus"
+region = "Hals"
+zanatomy = ["Sternothyroid muscle.r"]
+quelle = "doccheck-sternothyroideus"
+karte_ursprung = "Der Ursprung des Musculus sternothyroideus liegt an der dorsalen Seite des Manubrium sterni des Brustbeins (Sternum) und am Rippenknorpel der ersten Rippe."
+karte_ansatz = "Der Ansatz des Musculus sternothyroideus liegt an der Linea obliqua des Schildknorpels (Cartilago thyroidea)."
+karte_innervation = "Die Innervation des Musculus sternothyroideus erfolgt wie bei den anderen infrahyalen Muskeln durch Nervenfasern aus der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird."
+karte_funktion = "Der Musculus sternothyroideus zieht den Schildknorpel und damit den Kehlkopf nach kaudal."
+knochen = ["manubrium-sterni", "costa-1-r"]
+
+[[muskel]]
+id = "thyrohyoideus-r"
+latein = "M. thyrohyoideus"
+region = "Hals"
+zanatomy = ["Thyrohyoid muscle.r"]
+quelle = "doccheck-thyrohyoideus"
+karte_ursprung = "Der Ursprung des Musculus thyrohyoideus liegt an der Linea obliqua des Schildknorpels (Cartilago thyroidea)."
+karte_ansatz = "Der Ansatz des Musculus thyrohyoideus liegt am unteren Rand der Basis des großen Zungenbeinhorns (Cornua majora des Os hyoideum), gleich lateral und distal der Insertion des Musculus omohyoideus, dessen Verlauf er begleitet."
+karte_innervation = "Die Innervation des Musculus thyrohyoideus erfolgt über den Ramus thyrohyoideus aus der Radix superior der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird."
+karte_funktion = "Der Musculus thyrohyoideus verkürzt den Abstand zwischen Zungenbein und Schildknorpel und sorgt dadurch für einen Verschluss des Kehlkopfes."
+knochen = ["os-hyoideum"]
+karte_ansatz_punkte = ["cornu-majus-ossis-hyoidei"]
+
+[[muskel]]
+id = "longus-colli-r"
+latein = "M. longus colli"
+region = "Hals"
+zanatomy = ["Longus colli muscle.r"]
+quelle = "doccheck-longus-colli"
+karte_ursprung = "Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels. … Die Pars obliqua inferior ist der kleinste Teil des Muskels. Er entspringt an den anterioren Flächen der Wirbelkörper der 1. bis 3. Brustwirbel."
+karte_ansatz = "Pars obliqua superior: Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). Pars recta: Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels. Pars obliqua inferior: Von hier ziehen die Fasern schräg nach lateral und inserieren an den anterioren Tuberkeln der Processus transversi des 5. und 6. Halswirbels."
+karte_innervation = "Die Innervation des Musculus longus colli erfolgt durch die Rami ventrales der Spinalnerven C2-C7 (C1-C8) bzw. über die prävertebralen Äste des Plexus cervicalis."
+karte_funktion = "Der Musculus longus colli bewirkt eine Flexion (Beugung) von Kopf und Hals nach vorne. Bei einseitiger Kontraktion erzeugt er eine Rotation zur gleichen Seite (Pars superior) bzw. zur Gegenseite (Pars inferior)."
+knochen = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3"]
+
+[[muskel]]
+id = "longus-capitis-r"
+latein = "M. longus capitis"
+region = "Hals"
+zanatomy = ["Longus capitis muscle.r"]
+quelle = "doccheck-longus-capitis"
+karte_ursprung = "Der Musculus longus capitis entspringt an den anterioren Tuberkeln der Processus transversi des 3.-6. Halswirbels und zieht dann schräg nach kraniomedial."
+karte_ansatz = "Der Muskel setzt lateral des Tuberculum pharyngeum am Hinterhauptbein (Os occipitale) an."
+karte_innervation = "Die Innervation des Musculus longus capitis erfolgt durch die Rami ventrales der Spinalnerven C1-C3 über die prävertebralen Äste des Plexus cervicalis."
+karte_funktion = "Der Musculus longus capitis bewirkt eine Flexion (Beugung) des Kopfes nach vorne und wirkt als Antagonist der Nackenmuskulatur. Bei einseitiger Kontraktion löst er eine Rotation des Kopfes aus."
+knochen = ["vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "os-occipitale"]
+
+[[muskel]]
+id = "splenius-capitis-r"
+latein = "M. splenius capitis"
+region = "Hals"
+zanatomy = ["Splenius capitis muscle.r"]
+quelle = "doccheck-splenius-capitis"
+karte_ursprung = "Im kopfnahen Bereich entspringt der Musculus splenius capitis von den Processus spinosi des 3. - 7. Halswirbels sowie des 1. - 3. Brustwirbels und vom Ligamentum nuchae."
+karte_ansatz = "Er setzt am Processus mastoideus des Os temporale sowie an den lateralen Anteilen der Linea nuchae superior an."
+karte_innervation = "Die Innervation des Musculus splenius erfolgt durch laterale Äste der Rami posteriores aus den segmentalen Spinalnerven, darunter der Nervus occipitalis major. … An der Innervation sind Spinalnerven der Rückenmarkssegmente C2 bis Th3, nach manchen Autoren auch C1 bis Th6 beteiligt."
+karte_funktion = "Bei einseitiger Kontraktion führt der Musculus splenius zu einer ipsilateralen Seitneigung (Lateralflexion) und Rotation des Kopfes und der Halswirbelsäule. … Bei beidseitiger Kontraktion erfolgt eine Reklination des Kopfes bzw. eine Streckung (Dorsalextension) der Halswirbelsäule."
+knochen = ["vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3", "os-temporale-r", "os-occipitale"]
+karte_ansatz_punkte = ["processus-mastoideus", "linea-nuchae-superior"]
+
+[[muskel]]
+id = "splenius-cervicis-r"
+latein = "M. splenius cervicis"
+region = "Hals"
+zanatomy = ["Splenius colli muscle.r"]
+quelle = "doccheck-splenius-cervicis"
+karte_ursprung = "Processus spinosus des 3. bis 5., nach manchen Autoren auch des 6. Brustwirbels"
+karte_ansatz = "Tubercula posteriora der Querfortsätze (Processus transversus) des 1. - 3. Halswirbels"
+karte_innervation = "Die Innervation des Musculus splenius erfolgt durch laterale Äste der Rami posteriores aus den segmentalen Spinalnerven, darunter der Nervus occipitalis major. … An der Innervation sind Spinalnerven der Rückenmarkssegmente C2 bis Th3, nach manchen Autoren auch C1 bis Th6 beteiligt."
+karte_funktion = "Bei einseitiger Kontraktion führt der Musculus splenius zu einer ipsilateralen Seitneigung (Lateralflexion) und Rotation des Kopfes und der Halswirbelsäule. … Bei beidseitiger Kontraktion erfolgt eine Reklination des Kopfes bzw. eine Streckung (Dorsalextension) der Halswirbelsäule."
+knochen = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-th3", "vertebra-th4", "vertebra-th5"]
+
+[[muskel]]
+id = "masseter-r"
+latein = "M. masseter"
+region = "Kopf"
+zanatomy = ["Superficial part of masseter.r", "Deep part of masseter.r"]
+quelle = "doccheck-masseter"
+karte_ursprung = "Der oberflächliche Anteil des Musculus masseter entspringt mit einer dicken, sehnigen Aponeurose von den vorderen zwei Dritteln des Jochbogens … Der tiefe Anteil entspringt am Unterrand des hinteren Drittels des Jochbogens"
+karte_ansatz = "zur Tuberositas masseterica, seinem Ansatz am Angulus mandibulae … senkrecht nach kaudal zum Ramus mandibulae"
+karte_innervation = "Die Innervation des Musculus masseter erfolgt durch den Nervus massetericus, welcher aus dem Nervus mandibularis, dem 3. Ast des Nervus trigeminus, hervorgeht."
+karte_funktion = "Der Musculus masseter ist für das Schließen des Kiefers (Adduktion) verantwortlich. … Der Musculus masseter ist der mächtigste Kaumuskel und erbringt etwa die Hälfte der Kauleistung."
+knochen = ["os-zygomaticum-r", "mandibula"]
+
+[[muskel]]
+id = "temporalis-r"
+latein = "M. temporalis"
+deutsch = "Schläfenmuskel"
+deutsch_quelle = "doccheck-temporalis"
+region = "Kopf"
+zanatomy = ["Temporalis muscle.r"]
+quelle = "doccheck-temporalis"
+karte_ursprung = "Der Musculus temporalis entspringt großflächig von der Außenseite der Facies temporalis der Schläfenbeinschuppe zwischen Linea temporalis inferior und Crista infratemporalis."
+karte_ansatz = "Die weitläufigen Muskelfasern des Musculus temporalis bündeln sich im Verlauf zu einer kräftigen Sehne, die am Processus coronoideus und der Crista temporalis der Mandibula ansetzt."
+karte_innervation = "Die Innervation des Musculus temporalis erfolgt durch die Nervi temporales profundi, welche aus dem Nervus mandibularis (V3) hervorgehen."
+karte_funktion = "Der Musculus temporalis ist zusammen mit dem Musculus masseter und dem Musculus pterygoideus medialis für das Schließen des Kiefers verantwortlich (Adduktion). … Der Musculus temporalis ist dabei einzeln betrachtet der stärkste Schließmuskel des Kiefers."
+knochen = ["os-temporale-r", "os-frontale", "os-parietale-r", "os-zygomaticum-r", "os-sphenoidale", "mandibula"]

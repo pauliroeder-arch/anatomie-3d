@@ -1,0 +1,483 @@
+{
+ "keinWebGL": {
+  "zustand": {
+   "fehlerSichtbar": true,
+   "fehlerText": "Dieses Gerät kann die 3D-Ansicht nicht anzeigen.",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
+   "posterDa": false,
+   "lage": "Modell wird geladen …",
+   "suche": true,
+   "quizAn": false,
+   "ebenenSichtbar": false
+  },
+  "konsolenfehler": [],
+  "karteNachSuche": {
+   "karteSichtbar": true,
+   "text": "M. psoas major\n\nrechts\n\nU:\nSeitenflächen Wirbelkörper Th12–L4, Procc. costales L"
+  },
+  "layout": {
+   "vw": 393,
+   "vh": 852,
+   "scrollX": false,
+   "klein": [
+    {
+     "el": "button.melden „Fehler melden“",
+     "w": 117,
+     "h": 40
+    }
+   ],
+   "umbruch": [],
+   "ueberRand": []
+  }
+ },
+ "modell-knochen-abgebrochen": {
+  "zustand": {
+   "fehlerSichtbar": true,
+   "fehlerText": "Das Modell konnte nicht geladen werden.",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
+   "posterDa": false,
+   "lage": "Modell wird geladen …",
+   "suche": true,
+   "quizAn": false,
+   "ebenenSichtbar": false
+  },
+  "konsolenfehler": [
+   "Failed to load resource: net::ERR_FAILED",
+   "3D-Ansicht nicht verfügbar: TypeError: Failed to fetch\n    at ladeMitFortschritt (http://127.0.0.1:36073/js/viewer.js:124:25)\n    at erstelleViewer (http://127.0.0.1:36073/js/viewer.js:112:55)\n    at async ladeAnsicht (http://127.0.0.1:36073/js/main.js:614:20)\n    at async Promise.all (index 1)"
+  ],
+  "karteNachSuche": true
+ },
+ "modell-knochen-404": {
+  "zustand": {
+   "fehlerSichtbar": true,
+   "fehlerText": "Das Modell konnte nicht geladen werden.",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
+   "posterDa": false,
+   "lage": "Modell wird geladen …",
+   "suche": true,
+   "quizAn": false,
+   "ebenenSichtbar": false
+  },
+  "konsolenfehler": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "3D-Ansicht nicht verfügbar: Error: models/knochen.glb: HTTP 404\n    at ladeMitFortschritt (http://127.0.0.1:36073/js/viewer.js:125:26)\n    at async erstelleViewer (http://127.0.0.1:36073/js/viewer.js:112:49)\n    at async ladeAnsicht (http://127.0.0.1:36073/js/main.js:614:20)\n    at async Promise.all (index 1)"
+  ],
+  "karteNachSuche": true
+ },
+ "modell-knochen-abgeschnitten": {
+  "zustand": {
+   "fehlerSichtbar": true,
+   "fehlerText": "Das Modell konnte nicht geladen werden.",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
+   "posterDa": false,
+   "lage": "Modell wird geladen … 0,3 von 0,3 MB",
+   "suche": true,
+   "quizAn": false,
+   "ebenenSichtbar": false
+  },
+  "konsolenfehler": [
+   "3D-Ansicht nicht verfügbar: RangeError: Invalid typed array length: 1179271\n    at new Uint8Array (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js:1694:20"
+  ],
+  "karteNachSuche": true
+ },
+ "modell-muskeln-abgebrochen": {
+  "zustand": {
+   "fehlerSichtbar": false,
+   "fehlerText": "Das Modell konnte nicht geladen werden.",
+   "zusatz": "",
+   "posterDa": false,
+   "lage": "Modell wird geladen … 3,0 von 3,0 MB",
+   "suche": true,
+   "quizAn": true,
+   "ebenenSichtbar": true
+  },
+  "konsolenfehler": [],
+  "nachMuskelnAn": {
+   "hinweis": "Die Muskeln konnten nicht geladen werden.",
+   "hinweisSichtbar": true,
+   "schalter": false
+  }
+ },
+ "neuLaden": {
+  "vorher": {
+   "fehlerSichtbar": true,
+   "fehlerText": "Das Modell konnte nicht geladen werden.",
+   "zusatz": "Suche und Karten funktionieren trotzdem.",
+   "posterDa": false,
+   "lage": "Modell wird geladen …",
+   "suche": true,
+   "quizAn": false,
+   "ebenenSichtbar": false
+  },
+  "nachher": {
+   "fehlerSichtbar": false,
+   "fehlerText": "Das Modell konnte nicht geladen werden.",
+   "zusatz": "",
+   "posterDa": false,
+   "lage": "Modell wird geladen … 3,0 von 3,0 MB",
+   "suche": true,
+   "quizAn": true,
+   "ebenenSichtbar": true
+  }
+ },
+ "speicher-localStorage-wirft": {
+  "dauerQuizStart_ms": 1275,
+  "konsolenfehler": [],
+  "hinweis": [
+   "Fortschritt wird nur bis zum Schließen gemerkt."
+  ],
+  "heuteBlatt": false
+ },
+ "speicher-claude-db-haengt": {
+  "dauerQuizStart_ms": 2173,
+  "konsolenfehler": [],
+  "hinweis": [
+   "Fortschritt bleibt in diesem Browser auf diesem Gerät.",
+   "Lernstand wird geladen …"
+  ],
+  "heuteBlatt": false
+ },
+ "speicher-claude-db-wirft": {
+  "dauerQuizStart_ms": 1314,
+  "konsolenfehler": [],
+  "hinweis": [
+   "Fortschritt bleibt in diesem Browser auf diesem Gerät."
+  ],
+  "heuteBlatt": false
+ },
+ "speicher-indexedDB-weg": {
+  "dauerQuizStart_ms": 1310,
+  "konsolenfehler": [],
+  "hinweis": [
+   "Fortschritt bleibt in diesem Browser auf diesem Gerät."
+  ],
+  "heuteBlatt": false
+ },
+ "langeWoerter": {
+  "laengstesWort": [
+   {
+    "id": "ligg-interspinalia",
+    "n": 26,
+    "l": 45
+   },
+   {
+    "id": "subclavius-r",
+    "n": 24,
+    "l": 37
+   },
+   {
+    "id": "subclavius-l",
+    "n": 24,
+    "l": 37
+   },
+   {
+    "id": "subscapularis-r",
+    "n": 24,
+    "l": 40
+   },
+   {
+    "id": "subscapularis-l",
+    "n": 24,
+    "l": 40
+   }
+  ],
+  "laengsteNamen": [
+   {
+    "id": "knorpel-phalanx-proximalis-manus-3-phalanx-media-manus-3-r",
+    "n": 13,
+    "l": 91
+   },
+   {
+    "id": "knorpel-phalanx-proximalis-manus-3-phalanx-media-manus-3-l",
+    "n": 13,
+    "l": 91
+   },
+   {
+    "id": "knorpel-phalanx-proximalis-manus-2-phalanx-media-manus-2-r",
+    "n": 13,
+    "l": 89
+   },
+   {
+    "id": "knorpel-phalanx-proximalis-manus-2-phalanx-media-manus-2-l",
+    "n": 13,
+    "l": 89
+   },
+   {
+    "id": "knorpel-phalanx-proximalis-manus-4-phalanx-media-manus-4-r",
+    "n": 13,
+    "l": 89
+   }
+  ]
+ },
+ "schmal320": {
+  "ligg-interspinalia": {
+   "scrollX": false,
+   "klein": 1,
+   "umbruch": [],
+   "rand": [],
+   "kartenText": "Ligg. interspinalia\n\nZwischendornfortsatzbänder\n\nIsolieren\nF",
+   "kartenBreite": {
+    "kartenScrollW": 302,
+    "clientW": 302
+   }
+  },
+  "subclavius-r": {
+   "scrollX": false,
+   "klein": 1,
+   "umbruch": [],
+   "rand": [
+    {
+     "el": "span „Doppeltippen: wegnehmen“",
+     "l": 264,
+     "r": 346
+    }
+   ],
+   "kartenText": "M. subclavius\n\nUnterschlüsselbeinmuskel, rechts\n\nIsolieren\nU",
+   "kartenBreite": {
+    "kartenScrollW": 302,
+    "clientW": 302
+   }
+  },
+  "subclavius-l": {
+   "scrollX": false,
+   "klein": 1,
+   "umbruch": [],
+   "rand": [
+    {
+     "el": "span „Doppeltippen: wegnehmen“",
+     "l": 264,
+     "r": 347
+    }
+   ],
+   "kartenText": "M. subclavius\n\nUnterschlüsselbeinmuskel, links\n\nIsolieren\nU:",
+   "kartenBreite": {
+    "kartenScrollW": 302,
+    "clientW": 302
+   }
+  },
+  "knorpel-phalanx-proximalis-manus-3-phalanx-media-manus-3-r": {
+   "scrollX": false,
+   "klein": 1,
+   "umbruch": [],
+   "rand": [
+    {
+     "el": "span „Doppeltippen: wegnehmen“",
+     "l": 264,
+     "r": 347
+    }
+   ],
+   "kartenText": "Cartilago articularis (Phalanx proximalis manus III – Phalan",
+   "kartenBreite": {
+    "kartenScrollW": 302,
+    "clientW": 302
+   }
+  },
+  "knorpel-phalanx-proximalis-manus-3-phalanx-media-manus-3-l": {
+   "scrollX": false,
+   "klein": 1,
+   "umbruch": [],
+   "rand": [
+    {
+     "el": "span „Doppeltippen: wegnehmen“",
+     "l": 264,
+     "r": 347
+    }
+   ],
+   "kartenText": "Cartilago articularis (Phalanx proximalis manus III – Phalan",
+   "kartenBreite": {
+    "kartenScrollW": 302,
+    "clientW": 302
+   }
+  },
+  "knorpel-phalanx-proximalis-manus-2-phalanx-media-manus-2-r": {
+   "scrollX": false,
+   "klein": 1,
+   "umbruch": [],
+   "rand": [
+    {
+     "el": "span „Doppeltippen: wegnehmen“",
+     "l": 264,
+     "r": 347
+    }
+   ],
+   "kartenText": "Cartilago articularis (Phalanx proximalis manus II – Phalanx",
+   "kartenBreite": {
+    "kartenScrollW": 302,
+    "clientW": 302
+   }
+  },
+  "quiz": {
+   "scrollX": false,
+   "klein": [],
+   "umbruch": [],
+   "rand": []
+  },
+  "heute": {
+   "scrollX": false,
+   "klein": [
+    {
+     "el": "#heute-griff „Heute schließen“",
+     "w": 266,
+     "h": 30
+    }
+   ],
+   "umbruch": [
+    {
+     "el": "button.heute-zeile „Cartilago articularis (Pha“",
+     "zeilen": 3,
+     "h": 87
+    },
+    {
+     "el": "button.heute-zeile „Muskeln · Sprunggelenkmusk“",
+     "zeilen": 2,
+     "h": 68
+    },
+    {
+     "el": "button.heute-zeile „Muskeln · Unterarmmuskeln “",
+     "zeilen": 2,
+     "h": 68
+    },
+    {
+     "el": "button.heute-zeile „Muskeln · Unterarmmuskeln “",
+     "zeilen": 2,
+     "h": 68
+    },
+    {
+     "el": "button.heute-zeile „Muskeln · Rückenmuskeln (a“",
+     "zeilen": 2,
+     "h": 68
+    }
+   ],
+   "rand": []
+  },
+  "info": {
+   "scrollX": false,
+   "klein": [],
+   "umbruch": [],
+   "rand": []
+  }
+ },
+ "mehrfachQuizStand": {
+  "an": true,
+  "leiste": true
+ },
+ "mehrfachTippen": {
+  "ebene": {
+   "schalter": false,
+   "atlas": false
+  },
+  "offeneDialoge": [],
+  "quizSchalter": false,
+  "quizLeiste": false,
+  "auswahlNachSuche": "tibia-r",
+  "konsolenfehler": []
+ },
+ "drehen": {
+  "karte": {
+   "hochScrollX": false,
+   "querScrollX": false,
+   "querKlein": [
+    "button.melden „Fehler melden“ 117x40"
+   ],
+   "querRand": [],
+   "sichtbar": {
+    "karte": 259,
+    "offen": []
+   },
+   "zurueckScrollX": false
+  },
+  "ebenenblatt": {
+   "hochScrollX": false,
+   "querScrollX": false,
+   "querKlein": [
+    "#blatt-durchsicht „Durchsichtigkeit dieser Eb“ 254x40"
+   ],
+   "querRand": [],
+   "sichtbar": {
+    "karte": false,
+    "offen": []
+   },
+   "zurueckScrollX": false
+  },
+  "heute": {
+   "hochScrollX": false,
+   "querScrollX": false,
+   "querKlein": [
+    "#heute-griff „Heute schließen“ 341x30"
+   ],
+   "querRand": [],
+   "sichtbar": {
+    "karte": false,
+    "offen": []
+   },
+   "zurueckScrollX": false
+  },
+  "info": {
+   "hochScrollX": false,
+   "querScrollX": false,
+   "querKlein": [],
+   "querRand": [],
+   "sichtbar": {
+    "karte": false,
+    "offen": [
+     "quellen"
+    ]
+   },
+   "zurueckScrollX": false
+  },
+  "quiz-frage": {
+   "hochScrollX": false,
+   "querScrollX": false,
+   "querKlein": [],
+   "querRand": [],
+   "sichtbar": {
+    "karte": 168.21875,
+    "offen": []
+   },
+   "zurueckScrollX": false
+  },
+  "tour": {
+   "hochScrollX": false,
+   "querScrollX": false,
+   "querKlein": [
+    "button.melden „Fehler melden“ 117x40"
+   ],
+   "querRand": [],
+   "sichtbar": {
+    "karte": 259,
+    "offen": []
+   },
+   "zurueckScrollX": false
+  }
+ },
+ "web": {
+  "fremde": [],
+  "konsolenfehler": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "zustand": {
+   "fehlerSichtbar": false,
+   "fehlerText": "Das Modell konnte nicht geladen werden.",
+   "zusatz": "",
+   "posterDa": false,
+   "lage": "Modell wird geladen … 3,0 von 3,0 MB",
+   "suche": true,
+   "quizAn": true,
+   "ebenenSichtbar": true
+  },
+  "manifest": {
+   "name": "Lernatlas Bewegungsapparat",
+   "display": "standalone",
+   "icons": 3
+  },
+  "metaThemeColor": "#1b232b",
+  "serviceWorker": 0,
+  "sw_im_code": false,
+  "willkommenText": "\n  \n    Willkommen\n    \n      \n    \n  \n  Lernatlas für die Physiotherapie-Ausbildung: Der Bewegungsapparat in 3D, mit Karten zu Ursprung, Ansatz, Innervation und Funktion.\n  Die Inhalte stammen aus ei",
+  "infoText": {
+   "lernstand": "Lernstand (was du geschafft hast, Wiederholungsplan): nur in diesem Browser auf diesem Gerät. Er wird nirgends hingeschickt und nicht zwischen Geräten abgeglich",
+   "version": "f3e9343-geaendert"
+  },
+  "status404": 404
+ }
+}

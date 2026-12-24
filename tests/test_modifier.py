@@ -141,7 +141,7 @@ class _Stub:
 
 def test_unbekannter_modifier():
     with pytest.raises(ValueError, match="X.r"):
-        modellgeometrie(_Stub([Modifier("typ5", "Decimate", {})]), "X.r")
+        modellgeometrie(_Stub([Modifier("typ6", "Decimate", {})]), "X.r")
 
 
 def test_falten_ueberstehen_das_verdicken():
@@ -196,3 +196,17 @@ def test_ohne_modifier_wie_weltgeometrie(blend):
     p, d = modellgeometrie(blend, "Tibia.r")
     p0, d0 = weltgeometrie(blend, "Tibia.r")
     assert np.array_equal(p, p0) and np.array_equal(d, d0)
+
+
+def test_spiegeln_verschmilzt_die_mittelebene():
+    """Mirror an lokal X: ein Viereck mit Kante auf der Ebene wird zu einem Sechseck-Band, Punkte auf der Ebene
+    bleiben einfach (Verschmelzen mit dem Spiegelbild), die gespiegelte Hälfte hat umgekehrten Umlaufsinn."""
+    from pipeline.modifier import spiegeln
+
+    punkte = np.array([[0.0, 0, 0], [1, 0, 0], [1, 1, 0], [0.0004, 1, 0]])
+    p, q, ursprung = spiegeln(punkte, [[0, 1, 2, 3]], 0, 0.001)
+    assert len(p) == 6  # die zwei Punkte auf der Ebene (x ≤ Toleranz) sind nicht doppelt
+    assert p[3, 0] == 0.0  # eingerastet auf die Ebene
+    assert len(q) == 2 and q[1] == [3, 5, 4, 0]
+    assert sorted(ursprung.tolist()) == [0, 1, 1, 2, 2, 3]
+    assert p[4, 0] == -1.0 and p[5, 0] == -1.0

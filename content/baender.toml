@@ -1,0 +1,2548 @@
+# Inhalte der Bandebene (Stufe 5a): Bänder, Menisken, Membranen und Schleimbeutel aus Ebene 2 der
+# Zusammenfassung, je Eintrag die rechte Seite. Den linken Zwilling erzeugt pipeline/baender.py (.r → .l).
+# pipeline/build_inhalte.py prüft jede Angabe gegen content/zusammenfassung.md und bricht bei jedem Verstoß ab.
+#
+# Felder (Plan docs/superpowers/plans/2026-12-10-stufe-5a-baender.md, Task 3; Stufe 6c ergänzt mittig):
+# latein, gruppe, zanatomy  Pflicht. Gruppe ∈ ISG, Hüfte, Knie, Sprunggelenke, Unterschenkel, Fuß, Becken, Schulter,
+#                 Ellenbogen, Hand, Wirbelsäule, Brustkorb, Kopf (Texte: Abschnitte 2c bis 2f der Zusammenfassung).
+# mittig          true: unpaarig (Wirbelsäule). ID ohne -r/-l, Z-Anatomy-Namen ohne „.r“, kein linker Zwilling, keine Seite.
+# art             band (Vorgabe), faserknorpel, fett, schleimbeutel, kapsel, sehnenscheide: bestimmt das Aussehen in der App.
+#                 kapsel und sehnenscheide sind Hüllen: beim Start aus, eigener Schalter im Blatt der Bandebene.
+# flaeche         true: dünne offene Fläche, von beiden Seiten gezeichnet (Kapseln und Sehnenscheiden automatisch).
+# ohne_an         Knochen: Flächen, die ihnen am nächsten liegen, entfallen (Palmaraponeurose ohne Finger und Daumenballen).
+# skript          false: nicht aus dem Skript, sondern aus Nachschlagewerken (Abschnitte 2e und 2f).
+# unterhalb       Z-Anatomy-Objekt: nur der Teil des (einzigen) zanatomy-Netzes unter seinem tiefsten Punkt.
+# beleg           wörtliche Stelle der Zusammenfassung, wenn das Latein dort nur zusammengefasst steht.
+# deutsch         nur mit deutsch_quelle (Quellen-ID) oder wörtlich in der Zusammenfassung.
+# karte           Zeilen der Karte {titel, text}; text steht wörtlich in der Zusammenfassung.
+# kapsel          Lage zur Gelenkkapsel, nur mit Beleg: verwachsen (Teil der Kapsel oder sie verstärkend), innen (in ihr, aber
+#                 nicht Teil ihrer Wand), aussen. Verlangt eine Kartenzeile „Kapsel“. Fehlt das Feld, sagt keine Quelle etwas.
+# kapseln         IDs der zugehörigen Kapseln (rechts, links wird gespiegelt). Fehlt, wo das Modell keine Kapsel hat.
+# bezug           weitere Begriffe für „Ursprung von“ / „Ansatz von“ (U-/A-Zellen der Muskeltabellen).
+# nicht           Wortlaute dieser Zellen, die ein anderes Band oder nur eine Lage meinen (z. B. „zwischen … und …“).
+# suchbegriffe    zusätzliche Begriffe für die Suche.
+# hinweis         steht unter den Kernzeilen der Karte (was das 3D-Modell zeigt oder nicht zeigt).
+
+# ================================================================ ISG
+
+[[band]]
+id = "ligg-sacroiliaca-anteriora-r"
+latein = "Ligg. sacroiliaca anteriora"
+gruppe = "ISG"
+zanatomy = ["Anterior sacro-iliac ligament.r"]
+suchbegriffe = ["Ligg. sacroiliaca", "Ligg. sacroiliaca ventralia"]
+karte = [
+  { titel = "Verlauf", text = "von der Vorderseite des 1. und 2. Kreuzbeinwirbels zum Os ilium" },
+  { titel = "Lage", text = "begrenzen mit dem ISG das Foramen ischiadicum majus nach oben" },
+]
+
+[[band]]
+id = "ligg-sacroiliaca-interossea-r"
+latein = "Ligg. sacroiliaca interossea"
+gruppe = "ISG"
+zanatomy = ["Interosseous sacro-iliac ligament.r"]
+beleg = "Ligg. sacroiliaca anteriora/interossea/posteriora"
+suchbegriffe = ["Ligg. sacroiliaca"]
+karte = [
+  { titel = "Verlauf", text = "kurze, meist quere Fasern von der Tuberositas iliaca zur Tuberositas ossis sacri" },
+  { titel = "Funktion", text = "halten Sacrum und Ilium zusammen und lassen im ISG nur wenig Bewegung zu" },
+]
+
+[[band]]
+id = "ligg-sacroiliaca-posteriora-r"
+latein = "Ligg. sacroiliaca posteriora"
+gruppe = "ISG"
+zanatomy = ["Posterior sacro-iliac ligament.r"]
+beleg = "Ligg. sacroiliaca anteriora/interossea/posteriora"
+suchbegriffe = ["Ligg. sacroiliaca", "Ligg. sacroiliaca dorsalia"]
+karte = [
+  { titel = "Verlauf", text = "von der Tuberositas iliaca zum Kreuzbein" },
+  { titel = "Funktion", text = "stabilisieren zusammen mit den vorderen und den interossären Bändern das ISG" },
+]
+
+[[band]]
+id = "lig-iliolumbale-r"
+latein = "Lig. iliolumbale"
+gruppe = "ISG"
+zanatomy = ["Iliolumbar ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "von den Processus costales des 4. und 5. Lendenwirbels zur Crista iliaca und zu den Ligg. sacroiliaca anteriora" },
+  { titel = "Funktion", text = "verbessert die Druckübertragung im ISG und verhindert, dass die Beckenschaufeln unter Last auseinanderweichen" },
+  { titel = "Lage", text = "Der M. quadratus lumborum verläuft zwischen seinen beiden Anteilen" },
+]
+
+[[band]]
+id = "lig-sacrotuberale-r"
+latein = "Lig. sacrotuberale"
+gruppe = "ISG"
+zanatomy = ["Sacrotuberous ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "breit von Spina iliaca posterior superior, Seitenrand des Sacrums und Os coccygis zum Innenrand des Tuber ischiadicum" },
+  { titel = "Funktion", text = "verhindert mit dem Lig. sacrospinale, dass das Sacrum nach vorne kippt (Nutation)" },
+  { titel = "Lage", text = "liegt hinter dem Lig. sacrospinale; beide begrenzen das Foramen ischiadicum minus" },
+  { titel = "Verbindung", text = "geht unten in die Ursprungssehne des Caput longum des M. biceps femoris über" },
+]
+suchbegriffe = ["Nutation"]
+
+[[band]]
+id = "lig-sacrospinale-r"
+latein = "Lig. sacrospinale"
+gruppe = "ISG"
+zanatomy = ["Sacrospinous ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "breit vom Seitenrand von Sacrum und Os coccygis zur Spitze der Spina ischiadica" },
+  { titel = "Funktion", text = "verhindert mit dem Lig. sacrotuberale, dass das Promontorium nach vorne kippt" },
+  { titel = "Lage", text = "liegt vor dem Lig. sacrotuberale" },
+]
+suchbegriffe = ["Nutation"]
+
+# ================================================================ Hüfte
+
+[[band]]
+id = "lig-iliofemorale-r"
+latein = "Lig. iliofemorale"
+gruppe = "Hüfte"
+zanatomy = ["Descending part of iliofemoral ligament.r", "Transverse part of iliofemoral ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-coxae-r"]
+karte = [
+  { titel = "Verlauf", text = "Y-förmig von der Spina iliaca anterior inferior zur Linea intertrochanterica" },
+  { titel = "Funktion", text = "hemmt die Extension im Hüftgelenk, verhindert so das Abkippen des Beckens nach hinten; hemmt außerdem die Adduktion" },
+  { titel = "Kapsel", text = "ist Teil der Gelenkkapsel; Fasern strahlen in die Zona orbicularis ein" },
+  { titel = "Im Skript", text = "stärkstes Band des Körpers" },
+  { titel = "Klinik", text = "verhindert, dass der Femurkopf nach vorne austritt" },
+]
+deutsch = "Y-Band"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["Bigelow-Ligament", "Y-Band von Bigelow"]
+
+[[band]]
+id = "lig-pubofemorale-r"
+latein = "Lig. pubofemorale"
+gruppe = "Hüfte"
+zanatomy = ["Pubofemoral ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-coxae-r"]
+karte = [
+  { titel = "Verlauf", text = "vom Ramus superior ossis pubis zur Linea intertrochanterica, unterhalb des Gelenks" },
+  { titel = "Funktion", text = "begrenzt die Abduktion" },
+  { titel = "Kapsel", text = "bildet einen Teil der Kapsel, seine Fasern vermischen sich mit ihren" },
+]
+
+[[band]]
+id = "lig-ischiofemorale-r"
+latein = "Lig. ischiofemorale"
+gruppe = "Hüfte"
+zanatomy = ["Ischiofemoral ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-coxae-r"]
+karte = [
+  { titel = "Verlauf", text = "an der Gelenkrückseite vom Os ischii zur Linea intertrochanterica" },
+  { titel = "Funktion", text = "begrenzt die Innenrotation, hemmt außerdem die extreme Adduktion" },
+  { titel = "Kapsel", text = "strahlt in die ringförmigen Kapselfasern (Zona orbicularis) ein" },
+]
+
+[[band]]
+id = "zona-orbicularis-r"
+latein = "Zona orbicularis"
+gruppe = "Hüfte"
+zanatomy = ["Zona orbicularis.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-coxae-r"]
+karte = [
+  { titel = "Verlauf", text = "umfasst den Schenkelhals wie eine Schlinge" },
+  { titel = "Funktion", text = "sichert den Hüftkopf vor dem Abgleiten aus der Pfanne" },
+  { titel = "Kapsel", text = "besteht aus Fasern der Gelenkkapsel; Fasern der Ligg. iliofemorale, ischiofemorale und pubofemorale strahlen ein" },
+]
+
+[[band]]
+id = "lig-capitis-femoris-r"
+latein = "Lig. capitis femoris"
+gruppe = "Hüfte"
+zanatomy = ["Ligament of head of femur.r"]
+kapsel = "innen"
+kapseln = ["capsula-coxae-r"]
+karte = [
+  { titel = "Verlauf", text = "vom Unterrand der Fossa acetabuli durch die Gelenkhöhle zur Fovea capitis femoris" },
+  { titel = "Kapsel", text = "liegt innerhalb der Gelenkkapsel" },
+  { titel = "Klinik", text = "kann bei Frakturen des Hüftkopfs oder des Schenkelhalses reißen" },
+  { titel = "A. obturatoria", text = "ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs" },
+]
+deutsch = "Hüftkopfband"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["Lig. teres femoris"]
+
+[[band]]
+id = "labrum-acetabuli-r"
+latein = "Labrum acetabuli"
+gruppe = "Hüfte"
+art = "faserknorpel"
+zanatomy = ["Acetabular labrum.r"]
+karte = [
+  { titel = "Aufbau", text = "faserknorpeliger Rand, der den Hüftkopf zusammen mit der Pfanne umgreift" },
+  { titel = "Lage", text = "sitzt am knöchernen Limbus acetabuli und geht vorne unten in das Lig. transversum acetabuli über" },
+  { titel = "Im Skript", text = "Labrum acetabuli = knorpeliger Pfannenrand" },
+]
+suchbegriffe = ["Gelenklippe der Hüfte"]
+
+# ================================================================ Knie
+
+[[band]]
+id = "lig-patellae-r"
+latein = "Lig. patellae"
+gruppe = "Knie"
+zanatomy = ["Rectus femoris muscle.r"]
+unterhalb = "Patella.r"
+hinweis = "Z-Anatomy führt das Lig. patellae als unteres Ende des M. rectus femoris. Hier ist es dort herausgeschnitten, unterhalb der Patellaspitze."
+kapsel = "verwachsen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "vom unteren Pol der Patella zur Tuberositas tibiae, etwa 5 cm lang" },
+  { titel = "Funktion", text = "setzt die Sehne des M. quadriceps femoris fort, in die die Patella als Sesambein eingelassen ist" },
+  { titel = "Kapsel", text = "vorne fest mit der Kapsel verbunden" },
+  { titel = "Lage", text = "Dahinter liegt der Hoffa-Fettkörper" },
+]
+deutsch = "Kniescheibensehne"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["Patellarsehne", "Knieband"]
+
+[[band]]
+id = "retinaculum-patellae-mediale-r"
+latein = "Retinaculum patellae mediale"
+gruppe = "Knie"
+zanatomy = ["Medial patellar retinaculum.r"]
+beleg = "Retinacula patellae"
+suchbegriffe = ["Retinacula patellae", "Halteband der Kniescheibe"]
+kapsel = "verwachsen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "aus der Aponeurose des M. vastus medialis innen an der Patella vorbei zur Tibia, medial der Tuberositas tibiae" },
+  { titel = "Funktion", text = "hält die Patella dagegen, wenn sie nach lateral strebt" },
+  { titel = "Kapsel", text = "gehört zur äußeren Schicht der Kapsel und verstärkt sie vorne" },
+]
+
+[[band]]
+id = "retinaculum-patellae-laterale-r"
+latein = "Retinaculum patellae laterale"
+gruppe = "Knie"
+zanatomy = ["Lateral patellar retinaculum.r"]
+beleg = "Retinacula patellae"
+suchbegriffe = ["Retinacula patellae", "Halteband der Kniescheibe"]
+kapsel = "verwachsen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "aus Fasern von M. vastus lateralis, M. rectus femoris und Tractus iliotibialis außen an der Patella vorbei zur Tibia, lateral der Tuberositas tibiae" },
+  { titel = "Funktion", text = "wirkt an der Extension im Knie mit" },
+  { titel = "Kapsel", text = "gehört zur äußeren Schicht der Kapsel und verstärkt sie vorne mit dem Lig. patellae" },
+]
+
+[[band]]
+id = "lig-collaterale-tibiale-r"
+latein = "Lig. collaterale tibiale"
+gruppe = "Knie"
+zanatomy = ["Superficial part of tibial collateral ligament.r", "Deep part of tibial collateral ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "breit und flach vom Epicondylus medialis femoris zur Tibia unterhalb des Condylus medialis" },
+  { titel = "Funktion", text = "sichert gegen Valgusstress, also gegen das Aufklappen des Gelenks an der Innenseite; bremst mit dem Außenband die Außenrotation" },
+  { titel = "Kapsel", text = "hinten fest mit der Kapsel und dem Innenmeniskus verwachsen; am Meniskus hängen die tiefen Fasern" },
+  { titel = "Klinik", text = "geprüft mit dem Valgusstresstest" },
+]
+deutsch = "Knieinnenband"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["Innenband Knie", "mediales Seitenband", "MCL"]
+
+[[band]]
+id = "lig-collaterale-fibulare-r"
+latein = "Lig. collaterale fibulare"
+gruppe = "Knie"
+zanatomy = ["Fibular collateral ligament.r"]
+beleg = "Lig. collaterale tibiale + fibulare"
+kapsel = "aussen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "rundlich vom Epicondylus lateralis femoris zum Caput fibulae" },
+  { titel = "Funktion", text = "sichert gegen Varusstress, also gegen das Aufklappen des Gelenks an der Außenseite" },
+  { titel = "Kapsel", text = "liegt außerhalb; weder mit der Kapsel noch mit dem Außenmeniskus verwachsen" },
+]
+deutsch = "Knieaußenband"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["Außenband Knie", "laterales Seitenband", "LCL"]
+
+[[band]]
+id = "lig-cruciatum-anterius-r"
+latein = "Lig. cruciatum anterius"
+gruppe = "Knie"
+zanatomy = ["Anterior cruciate ligament.r"]
+kapsel = "innen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "von hinten-oben-außen (Condylus lateralis femoris, Fossa intercondylaris) nach vorne-unten-innen zur Area intercondylaris anterior" },
+  { titel = "Funktion", text = "bremst vor allem die Verschiebung der Tibia nach vorne; begrenzt mit dem hinteren Kreuzband die Innenrotation" },
+  { titel = "Kapsel", text = "innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle" },
+  { titel = "Bündel", text = "Das anteromediale Bündel spannt sich in Flexion, das posterolaterale in Extension und Rotation" },
+]
+deutsch = "vorderes Kreuzband"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["VKB", "ACL", "Kreuzband"]
+
+[[band]]
+id = "lig-cruciatum-posterius-r"
+latein = "Lig. cruciatum posterius"
+gruppe = "Knie"
+zanatomy = ["Posterior cruciate ligament.r"]
+beleg = "Lig. cruciatum anterius + posterius"
+kapsel = "innen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "von vorne-oben-innen (Condylus medialis femoris) nach hinten-unten-außen zur Area intercondylaris posterior" },
+  { titel = "Funktion", text = "verhindert, dass die Tibia gegenüber dem Femur nach hinten gleitet" },
+  { titel = "Kapsel", text = "innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle" },
+  { titel = "Bündel", text = "Das anterolaterale Bündel spannt sich in Flexion, das posteromediale in Extension" },
+  { titel = "Klinik", text = "kräftigstes Band des Kniegelenks; ein Riss zeigt sich in der hinteren Schublade" },
+]
+deutsch = "hinteres Kreuzband"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["HKB", "PCL", "Kreuzband"]
+
+[[band]]
+id = "lig-transversum-genus-r"
+latein = "Lig. transversum genus"
+gruppe = "Knie"
+zanatomy = ["Transverse ligament of knee.r"]
+kapsel = "innen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "verbindet die Vorderhörner von Innen- und Außenmeniskus" },
+  { titel = "Funktion", text = "verhindert bei Extension, dass die Vorderhörner nach vorne rutschen" },
+  { titel = "Kapsel", text = "liegt innerhalb des Gelenks (intraartikulär)" },
+]
+
+[[band]]
+id = "lig-popliteum-obliquum-r"
+latein = "Lig. popliteum obliquum"
+gruppe = "Knie"
+zanatomy = ["Oblique popliteal ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "vom Hinterrand des Tibiakopfs schräg nach oben außen zur Rückfläche des Femurs" },
+  { titel = "Funktion", text = "bildet den Boden der Fossa poplitea" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel hinten und verschmilzt mit ihr" },
+  { titel = "Verbindung", text = "nimmt Fasern aus der Sehne des M. semimembranosus auf" },
+]
+deutsch = "schräges Kniekehlenband"
+deutsch_quelle = "zusammenfassung"
+
+[[band]]
+id = "lig-popliteum-arcuatum-r"
+latein = "Lig. popliteum arcuatum"
+gruppe = "Knie"
+zanatomy = ["Arcuate popliteal ligament.r"]
+beleg = "Lig. popliteum obliquum + arcuatum"
+kapsel = "verwachsen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Verlauf", text = "Y-förmig von der Spitze des Fibulakopfs in die hintere äußere Kapsel und in das Lig. popliteum obliquum" },
+  { titel = "Funktion", text = "stabilisiert das Knie hinten außen und fixiert den M. popliteus an der Kapsel" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel hinten außen und strahlt in sie ein; DC nennt es dennoch extrakapsulär" },
+]
+deutsch = "bogenförmiges Kniekehlenband"
+deutsch_quelle = "zusammenfassung"
+
+[[band]]
+id = "meniscus-medialis-r"
+latein = "Meniscus medialis"
+gruppe = "Knie"
+art = "faserknorpel"
+zanatomy = ["Medial meniscus.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Form", text = "C-förmig" },
+  { titel = "Kapsel", text = "fest mit der Kapsel und dem Innenband verwachsen" },
+  { titel = "Funktion", text = "Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße" },
+  { titel = "Gewebe", text = "Faserknorpel (Menisken, Symphyse)" },
+  { titel = "Belastung", text = "wird bei Außenrotation belastet, bei Innenrotation entlastet" },
+  { titel = "Blutversorgung", text = "Nur der äußere Rand (rote Zone) ist durchblutet, das innere Drittel ist gefäßfrei" },
+]
+deutsch = "Innenmeniskus"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["Meniskus"]
+
+[[band]]
+id = "meniscus-lateralis-r"
+latein = "Meniscus lateralis"
+gruppe = "Knie"
+art = "faserknorpel"
+zanatomy = ["Lateral meniscus.r"]
+beleg = "Meniscus medialis + lateralis"
+kapsel = "verwachsen"
+kapseln = ["capsula-genus-r"]
+karte = [
+  { titel = "Form", text = "fast kreisförmig" },
+  { titel = "Kapsel", text = "nur wenig mit der Kapsel verwachsen und deshalb beweglicher" },
+  { titel = "Funktion", text = "Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße" },
+  { titel = "Gewebe", text = "Faserknorpel (Menisken, Symphyse)" },
+  { titel = "Belastung", text = "wird bei Innenrotation belastet, bei Außenrotation entlastet" },
+]
+hinweis = "Das Lig. meniscofemorale posterius fehlt im 3D-Modell."
+deutsch = "Außenmeniskus"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["Meniskus"]
+
+[[band]]
+id = "corpus-adiposum-infrapatellare-r"
+latein = "Corpus adiposum infrapatellare"
+gruppe = "Knie"
+art = "fett"
+zanatomy = ["Infrapatellar fat pad.r"]
+deutsch = "Hoffa-Fettkörper"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "zwischen Tibiakopf und Patella, direkt hinter dem Lig. patellae" },
+  { titel = "Klinik", text = "Eine Hypertrophie führt zum Hoffa-Kastert-Syndrom" },
+]
+suchbegriffe = ["Hoffa"]
+
+# ================================================================ Unterschenkel
+
+[[band]]
+id = "membrana-interossea-cruris-r"
+latein = "Membrana interossea cruris"
+gruppe = "Unterschenkel"
+zanatomy = ["Interosseous membrane of leg.r"]
+bezug = ["Membrana interossea"]
+nicht = ["Membrana interossea antebrachii"]
+karte = [
+  { titel = "Verlauf", text = "zwischen den Margines interossei von Tibia und Fibula, die meisten Fasern schräg nach unten außen" },
+  { titel = "Funktion", text = "fixiert die Fibula an der Tibia, trennt Flexoren und Extensoren und dient Unterschenkelmuskeln als Ursprung" },
+  { titel = "Im Skript", text = "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis" },
+  { titel = "Öffnung", text = "Oben treten Arteria und Vena tibialis anterior durch eine Lücke" },
+]
+
+[[band]]
+id = "syndesmosis-tibiofibularis-r"
+latein = "Syndesmosis tibiofibularis"
+gruppe = "Unterschenkel"
+zanatomy = ["Anterior tibiofibular ligament.r", "Posterior tibiofibular ligament.r", "Transverse tibiofibular ligament.r"]
+karte = [
+  { titel = "Funktion", text = "stabilisiert die Sprunggelenkgabel" },
+  { titel = "Klinik", text = "kann bei Weber-B- und Weber-C-Frakturen reißen" },
+  { titel = "Verbindet", text = "distale Enden von Tibia und Fibula" },
+  { titel = "Im Skript", text = "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis" },
+]
+hinweis = "Im 3D-Modell: die Bänder vorne und hinten zwischen den distalen Enden von Tibia und Fibula."
+suchbegriffe = ["Syndesmose", "Lig. tibiofibulare anterius", "Lig. tibiofibulare posterius"]
+
+# ================================================================ Sprunggelenke
+
+[[band]]
+id = "lig-talofibulare-anterius-r"
+latein = "Lig. talofibulare anterius"
+gruppe = "Sprunggelenke"
+zanatomy = ["Anterior talofibular ligament.r"]
+kapsel = "verwachsen"
+karte = [
+  { titel = "Verlauf", text = "vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus" },
+  { titel = "Klinik", text = "eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel des oberen Sprunggelenks" },
+]
+suchbegriffe = ["Außenband Sprunggelenk", "Lig. fibulotalare anterius"]
+
+[[band]]
+id = "lig-talofibulare-posterius-r"
+latein = "Lig. talofibulare posterius"
+gruppe = "Sprunggelenke"
+zanatomy = ["Posterior talofibular ligament.r"]
+beleg = "Lig. talofibulare anterius + posterius"
+kapsel = "verwachsen"
+karte = [
+  { titel = "Verlauf", text = "fast waagrecht von der Fossa malleoli lateralis zum Höcker an der Rückseite des Talus" },
+  { titel = "Lage", text = "liegt lateral der Rinne für die Sehne des M. flexor hallucis longus" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel des oberen Sprunggelenks" },
+]
+suchbegriffe = ["Außenband Sprunggelenk"]
+
+[[band]]
+id = "lig-calcaneofibulare-r"
+latein = "Lig. calcaneofibulare"
+gruppe = "Sprunggelenke"
+zanatomy = ["Calcaneofibular ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus" },
+  { titel = "Lage", text = "wird von den Sehnen der Mm. fibulares longus und brevis bedeckt" },
+  { titel = "Kapsel", text = "DC zählt es zu den Bändern, die die Kapseln des oberen und des unteren Sprunggelenks verstärken" },
+]
+suchbegriffe = ["Außenband Sprunggelenk"]
+
+[[band]]
+id = "lig-deltoideum-r"
+latein = "Lig. deltoideum"
+gruppe = "Sprunggelenke"
+zanatomy = ["Tibionavicular ligament.r", "Tibiocalcaneal ligament.r", "Posterior tibiotalar ligament.r"]
+kapsel = "verwachsen"
+karte = [
+  { titel = "Verlauf", text = "fächerförmig vom Malleolus medialis zu Os naviculare, Calcaneus und Talus" },
+  { titel = "Funktion", text = "verhindert das Einknicken des Fußes in den Valgus und hemmt die Eversion" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel des oberen Sprunggelenks, Pars tibiocalcanea und Pars tibionavicularis auch die des unteren" },
+  { titel = "Im Skript", text = "Lig. deltoideum (4 Anteile)" },
+  { titel = "Anteile", text = "Pars tibionavicularis, Pars tibiocalcanea, Pars tibiotalaris anterior und posterior" },
+]
+hinweis = "Das 3D-Modell zeigt drei der vier Anteile; der vordere Anteil zwischen Tibia und Talus fehlt."
+deutsch = "Deltaband"
+deutsch_quelle = "zusammenfassung"
+suchbegriffe = ["Innenband Sprunggelenk"]
+
+[[band]]
+id = "lig-calcaneonaviculare-plantare-r"
+latein = "Lig. calcaneonaviculare plantare"
+gruppe = "Sprunggelenke"
+zanatomy = ["Plantar calcaneonavicular ligament.r"]
+deutsch = "Pfannenband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "bildet mit Calcaneus und Os naviculare die Pfanne für den Taluskopf und sichert den Talus" },
+  { titel = "Verlauf", text = "vom Sustentaculum tali zum Os naviculare" },
+  { titel = "Plattfuß", text = "diffuse Sohlenschmerzen am gedehnten Pfannenband" },
+]
+suchbegriffe = ["Springligament"]
+
+[[band]]
+id = "lig-talocalcaneum-interosseum-r"
+latein = "Lig. talocalcaneum interosseum"
+gruppe = "Sprunggelenke"
+zanatomy = ["Talocalcaneal interosseous ligament.r"]
+kapsel = "verwachsen"
+karte = [
+  { titel = "Verlauf", text = "im Sinus tarsi vom Sulcus tali zum Sulcus calcanei" },
+  { titel = "Funktion", text = "wichtigstes Band zwischen Talus und Calcaneus; stabilisiert das untere Sprunggelenk und trennt dessen beide Kammern" },
+  { titel = "Kapsel", text = "entsteht aus den vereinigten Kapseln der beiden Kammern des unteren Sprunggelenks" },
+]
+
+[[band]]
+id = "lig-bifurcatum-r"
+latein = "Lig. bifurcatum"
+gruppe = "Sprunggelenke"
+zanatomy = ["Calcaneonavicular ligament.r", "Calcaneocuboid ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "vom Calcaneus aufgeteilt zu Os naviculare und Os cuboideum" },
+  { titel = "Funktion", text = "stabilisiert die Verbindung des Calcaneus mit diesen beiden Knochen" },
+]
+suchbegriffe = ["Lig. calcaneonaviculare", "Lig. calcaneocuboideum"]
+
+# ================================================================ Fuß
+
+[[band]]
+id = "lig-plantare-longum-r"
+latein = "Lig. plantare longum"
+gruppe = "Fuß"
+zanatomy = ["Long plantar ligament.r"]
+kapsel = "verwachsen"
+karte = [
+  { titel = "Verlauf", text = "Calcaneus → Os cuboideum + Basen der Ossa metatarsi II–V" },
+  { titel = "Funktion", text = "verspannt das Fußgewölbe der Länge nach" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel des unteren Sprunggelenks" },
+]
+
+[[band]]
+id = "aponeurosis-plantaris-r"
+latein = "Aponeurosis plantaris"
+gruppe = "Fuß"
+zanatomy = ["Plantar aponeurosis.r"]
+deutsch = "Plantaraponeurose"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)" },
+  { titel = "Funktion", text = "Sie hat den längsten Hebelarm und stützt das Längsgewölbe" },
+  { titel = "Kapsel", text = "strahlt vorne in die Kapseln der Zehengrundgelenke ein" },
+  { titel = "Funktion", text = "Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)" },
+  { titel = "Im Skript", text = "Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)" },
+]
+
+[[band]]
+id = "lig-metatarsale-transversum-profundum-r"
+latein = "Lig. metatarsale transversum profundum"
+gruppe = "Fuß"
+zanatomy = ["Deep transverse metatarsal ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "verbindet auf der Plantarseite die Köpfe der Mittelfußknochen" },
+  { titel = "Funktion", text = "verspannt das Fußgewölbe passiv" },
+  { titel = "Quergewölbe", text = "Vorfußbogen (passiv): Lig. metatarsale transversum profundum + Plantaraponeurose" },
+]
+
+[[band]]
+id = "ligg-collateralia-r"
+latein = "Ligg. collateralia"
+gruppe = "Fuß"
+zanatomy = ["Collateral metatarsophalangeal ligaments.r", "Collateral interphalangeal ligaments of foot.r"]
+hinweis = "Im 3D-Modell: die Seitenbänder der Zehengrund- und Zehengelenke."
+
+[[band]]
+id = "ligg-plantaria-r"
+latein = "Ligg. plantaria"
+gruppe = "Fuß"
+zanatomy = ["Plantar metatarsophalangeal ligaments.r", "Plantar interphalangeal ligaments.r"]
+hinweis = "Im 3D-Modell: die plantaren Bänder der Zehengrund- und Zehengelenke."
+
+# ================================================================ Schleimbeutel
+
+[[band]]
+id = "bursa-iliopectinea-r"
+latein = "Bursa iliopectinea"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["(Iliopectineal bursa).r"]
+karte = [
+  { titel = "Lage", text = "zwischen der Sehne des M. iliopsoas und der Eminentia iliopubica, größter Schleimbeutel am Hüftgelenk" },
+  { titel = "Verbindung", text = "kann mit dem Hüftgelenk in Verbindung stehen" },
+  { titel = "Klinik", text = "Bursitis iliopectinea, zum Beispiel durch Überlastung" },
+]
+suchbegriffe = ["Bursitis"]
+
+[[band]]
+id = "recessus-suprapatellaris-r"
+latein = "Recessus suprapatellaris"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Suprapatellar bursa.r"]
+karte = [
+  { titel = "Lage", text = "zwischen dem unteren Femur und der Sehne des M. quadriceps femoris" },
+  { titel = "Funktion", text = "lässt die Quadrizepssehne bei der Beugung fast reibungsfrei über das Femur gleiten" },
+  { titel = "Verbindung", text = "steht mit der Gelenkhöhle des Knies in Verbindung" },
+]
+suchbegriffe = ["Bursa suprapatellaris"]
+
+[[band]]
+id = "bursa-m-semimembranosi-r"
+latein = "Bursa m. semimembranosi"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Semimembranosus bursa.r"]
+karte = [
+  { titel = "Lage", text = "zwischen dem Condylus medialis tibiae und der Ansatzsehne des M. semimembranosus" },
+  { titel = "Verbindung", text = "steht meist mit der Gelenkhöhle des Knies in Verbindung" },
+]
+suchbegriffe = ["Bursa subtendinea musculi semimembranosi"]
+
+# ================================================================ Schulter (Stufe 6c)
+
+[[band]]
+id = "lig-acromioclaviculare-r"
+latein = "Lig. acromioclaviculare"
+gruppe = "Schulter"
+zanatomy = ["Acromioclavicular ligament.r"]
+deutsch = "akromioklavikulärer Bandapparat"
+deutsch_quelle = "zusammenfassung"
+kapsel = "verwachsen"
+kapseln = ["capsula-acromioclavicularis-r"]
+karte = [
+  { titel = "Verlauf", text = "vom Acromion der Scapula zur Clavicula" },
+  { titel = "Funktion", text = "sichert die horizontale Stabilität" },
+  { titel = "Kapsel", text = "das obere Band verstärkt die Kapsel oben, das untere bildet ihren unteren Teil" },
+]
+
+[[band]]
+id = "lig-coracoclaviculare-r"
+latein = "Lig. coracoclaviculare"
+gruppe = "Schulter"
+zanatomy = ["Trapezoid ligament.r", "Conoid ligament.r"]
+deutsch = "korakoklavikuläre Bänder"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "von der Clavicula zum Proc. coracoideus der Scapula" },
+  { titel = "Funktion", text = "bietet die vertikale Stabilität" },
+]
+suchbegriffe = ["Lig. trapezoideum", "Lig. conoideum"]
+hinweis = "Im 3D-Modell: beide Faserzüge zusammen, das Lig. trapezoideum (vorne) und das Lig. conoideum (hinten)."
+
+[[band]]
+id = "lig-coracoacromiale-r"
+latein = "Lig. coracoacromiale"
+gruppe = "Schulter"
+zanatomy = ["Coraco-acromial ligament.r"]
+karte = [
+  { titel = "Verlauf", text = "starkes, dreieckiges Band zwischen Proc. coracoideus und Acromion" },
+]
+
+[[band]]
+id = "lig-coracohumerale-r"
+latein = "Lig. coracohumerale"
+gruppe = "Schulter"
+zanatomy = ["Coracohumeral ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-humeri-r"]
+karte = [
+  { titel = "Verlauf", text = "vom Proc. coracoideus zum Humerus" },
+  { titel = "Kapsel", text = "oben und vorne mit der Kapsel verwachsen" },
+]
+
+[[band]]
+id = "lig-glenohumerale-superius-r"
+latein = "Lig. glenohumerale superius"
+gruppe = "Schulter"
+zanatomy = ["Superior glenohumeral ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-humeri-r"]
+karte = [
+  { titel = "Form", text = "schmal, dünn" },
+  { titel = "Funktion", text = "Stabilisiert zusammen mit dem Lig. coracohumerale den adduzierten/neutral stehenden Arm" },
+  { titel = "Kapsel", text = "zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne" },
+]
+suchbegriffe = ["Ligg. glenohumeralia"]
+
+[[band]]
+id = "lig-glenohumerale-medium-r"
+latein = "Lig. glenohumerale medium"
+gruppe = "Schulter"
+zanatomy = ["Middle glenohumeral ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-humeri-r"]
+karte = [
+  { titel = "Form", text = "meist kräftig, sehr variabel" },
+  { titel = "Funktion", text = "Hält den Humeruskopf gegen Verschiebung nach vorn" },
+  { titel = "Kapsel", text = "zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne" },
+]
+suchbegriffe = ["Ligg. glenohumeralia"]
+
+[[band]]
+id = "lig-glenohumerale-inferius-r"
+latein = "Lig. glenohumerale inferius"
+gruppe = "Schulter"
+zanatomy = ["Inferior glenohumeral ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-humeri-r"]
+karte = [
+  { titel = "Form", text = "stärkstes der drei (höchste Reißfestigkeit)" },
+  { titel = "Funktion", text = "wirkt Verschiebung nach vorn, hinten und unten entgegen" },
+  { titel = "Kapsel", text = "zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne" },
+]
+suchbegriffe = ["Ligg. glenohumeralia"]
+
+[[band]]
+id = "labrum-glenoidale-r"
+latein = "Labrum glenoidale"
+gruppe = "Schulter"
+art = "faserknorpel"
+zanatomy = ["Glenoid labrum.r"]
+deutsch = "Pfannenlippe"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Gestalt", text = "3–4 mm breite, wulstige Umrahmung der Cavitas glenoidalis der Scapula" },
+]
+suchbegriffe = ["Knorpellippe"]
+
+[[band]]
+id = "lig-sternoclaviculare-anterius-r"
+latein = "Lig. sternoclaviculare anterius"
+gruppe = "Schulter"
+zanatomy = ["Anterior sternoclavicular ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-sternoclavicularis-r"]
+karte = [
+  { titel = "Verlauf", text = "schräg nach unten und medial zum Manubrium sterni" },
+  { titel = "Kapsel", text = "verstärkt die vordere Kapsel" },
+]
+
+[[band]]
+id = "lig-sternoclaviculare-posterius-r"
+latein = "Lig. sternoclaviculare posterius"
+gruppe = "Schulter"
+zanatomy = ["Posterior sternoclavicular ligament.r"]
+kapsel = "verwachsen"
+kapseln = ["capsula-sternoclavicularis-r"]
+karte = [
+  { titel = "Verlauf", text = "schräg nach unten und medial zum Manubrium sterni" },
+  { titel = "Kapsel", text = "verstärkt die hintere Kapsel" },
+]
+
+[[band]]
+id = "lig-costoclaviculare-r"
+latein = "Lig. costoclaviculare"
+gruppe = "Schulter"
+zanatomy = ["Costoclavicular ligament.r"]
+karte = [
+  { titel = "Funktion", text = "Wichtigster passiver Stabilisator des SC-Gelenks" },
+]
+nicht = ["zwischen Lig. costoclaviculare und Lig. conoideum"]
+suchbegriffe = ["Lig. rhomboideum", "Halsted-Ligament"]
+
+[[band]]
+id = "discus-articularis-sternoclavicularis-r"
+latein = "Discus articularis (Art. sternoclavicularis)"
+gruppe = "Schulter"
+art = "faserknorpel"
+zanatomy = ["Articular disc of sternoclavicular joint.r"]
+deutsch = "Gelenkscheibe"
+deutsch_quelle = "zusammenfassung"
+kapsel = "innen"
+kapseln = ["capsula-sternoclavicularis-r"]
+karte = [
+  { titel = "Funktion", text = "Teilt den Gelenkspalt in zwei Kammern" },
+  { titel = "Kapsel", text = "liegt in der Gelenkhöhle" },
+]
+suchbegriffe = ["Knorpelscheibe"]
+
+[[band]]
+id = "discus-acromioclavicularis-r"
+latein = "Discus acromioclavicularis"
+gruppe = "Schulter"
+art = "faserknorpel"
+zanatomy = ["Articular disc of acromioclavicular joint.r"]
+deutsch = "Weitbrecht-Knorpel"
+deutsch_quelle = "zusammenfassung"
+kapsel = "innen"
+kapseln = ["capsula-acromioclavicularis-r"]
+karte = [
+  { titel = "Funktion", text = "gleicht die Inkongruenz der Gelenkflächen aus und schützt vor Abrieb" },
+  { titel = "Kapsel", text = "liegt in der Gelenkhöhle" },
+]
+suchbegriffe = ["Gelenkzwischenscheibe"]
+
+
+# ================================================================ Ellenbogen (Stufe 6c)
+
+[[band]]
+id = "lig-collaterale-ulnare-ellenbogen-r"
+latein = "Lig. collaterale ulnare (Ellenbogen)"
+gruppe = "Ellenbogen"
+zanatomy = ["Ulnar collateral ligament.r"]
+deutsch = "Ellen-Seitenband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Wichtigstes Band des Ellenbogens" },
+  { titel = "Funktion", text = "Stabilisiert gegen Valgusstress" },
+]
+hinweis = "Nicht verwechseln mit dem Lig. collaterale ulnare des Handgelenks (Lig. collaterale carpi ulnare)."
+
+[[band]]
+id = "lig-collaterale-radiale-ellenbogen-r"
+latein = "Lig. collaterale radiale (Ellenbogen)"
+gruppe = "Ellenbogen"
+zanatomy = ["Radial collateral ligament.r"]
+deutsch = "Speichen-Seitenband"
+deutsch_quelle = "zusammenfassung"
+kapsel = "verwachsen"
+kapseln = ["capsula-cubiti-r"]
+karte = [
+  { titel = "Funktion", text = "Stabilisiert gegen Varusstress" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel des Ellenbogengelenks" },
+]
+hinweis = "Nicht verwechseln mit dem Lig. collaterale radiale des Handgelenks (Lig. collaterale carpi radiale)."
+bezug = ["Lig. collaterale radiale"]
+
+[[band]]
+id = "lig-anulare-radii-r"
+latein = "Lig. anulare radii"
+gruppe = "Ellenbogen"
+zanatomy = ["Annular ligament of radius.r"]
+deutsch = "Speichenringband"
+deutsch_quelle = "zusammenfassung"
+kapsel = "verwachsen"
+kapseln = ["capsula-cubiti-r"]
+karte = [
+  { titel = "Funktion", text = "Hält den Radiuskopf in Position" },
+  { titel = "Kapsel", text = "Teil der Gelenkkapsel" },
+]
+suchbegriffe = ["Ringband"]
+bezug = ["Lig. anulare"]
+
+
+# ================================================================ Hand (Stufe 6c)
+
+[[band]]
+id = "retinaculum-flexorum-manus-r"
+latein = "Retinaculum flexorum (Hand)"
+gruppe = "Hand"
+zanatomy = ["Flexor retinaculum of wrist.r"]
+deutsch = "Karpalband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Bildet den Karpaltunnel" },
+]
+suchbegriffe = ["Retinaculum flexorum", "Lig. carpi transversum"]
+bezug = ["Retinaculum flexorum"]
+
+[[band]]
+id = "retinaculum-extensorum-manus-r"
+latein = "Retinaculum extensorum (Hand)"
+gruppe = "Hand"
+zanatomy = ["Extensor retinaculum of wrist.r"]
+karte = [
+  { titel = "Funktion", text = "Hält die Strecksehnen beweglich fest und verhindert ihr Abheben" },
+]
+suchbegriffe = ["Retinaculum extensorum"]
+
+[[band]]
+id = "lig-collaterale-carpi-ulnare-r"
+latein = "Lig. collaterale carpi ulnare"
+gruppe = "Hand"
+zanatomy = ["Ulnar collateral ligament of wrist joint.r"]
+deutsch = "seitliches Ellenband"
+deutsch_quelle = "zusammenfassung"
+hinweis = "Nicht verwechseln mit dem Lig. collaterale ulnare des Ellenbogens."
+kapsel = "verwachsen"
+kapseln = ["capsula-radiocarpalis-r"]
+karte = [
+  { titel = "Kapsel", text = "gehört zu den Bändern, die die Kapsel des Handgelenks verstärken" },
+]
+
+[[band]]
+id = "lig-collaterale-carpi-radiale-r"
+latein = "Lig. collaterale carpi radiale"
+gruppe = "Hand"
+zanatomy = ["Radial collateral ligament of wrist joint.r"]
+deutsch = "seitliches Speichenband"
+deutsch_quelle = "zusammenfassung"
+hinweis = "Nicht verwechseln mit dem Lig. collaterale radiale des Ellenbogens."
+kapsel = "verwachsen"
+kapseln = ["capsula-radiocarpalis-r"]
+karte = [
+  { titel = "Kapsel", text = "gehört zu den Bändern, die die Kapsel des Handgelenks verstärken" },
+]
+
+[[band]]
+id = "discus-articularis-radioulnaris-distalis-r"
+latein = "Discus articularis (distales Radioulnargelenk)"
+gruppe = "Hand"
+art = "faserknorpel"
+zanatomy = ["Articular disc of distal radio-ulnar joint.r"]
+deutsch = "Zwischengelenkscheibe"
+deutsch_quelle = "zusammenfassung"
+kapsel = "verwachsen"
+kapseln = ["capsula-radiocarpalis-r"]
+karte = [
+  { titel = "Funktion", text = "verteilt Druck- und Stoßkräfte im Handgelenk" },
+  { titel = "Kapsel", text = "An ihm ist die schlaffe Kapsel des proximalen Handgelenks befestigt" },
+]
+suchbegriffe = ["Discus triangularis", "Discus ulnocarpalis"]
+
+
+# ================================================================ Wirbelsäule (Stufe 6c, unpaarig)
+
+[[band]]
+id = "lig-longitudinale-anterius"
+latein = "Lig. longitudinale anterius"
+gruppe = "Wirbelsäule"
+zanatomy = ["Anterior longitudinal ligament"]
+mittig = true
+deutsch = "vorderes Längsband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "schränkt die Dorsalflexion (Rückneigung) ein" },
+]
+
+[[band]]
+id = "lig-longitudinale-posterius"
+latein = "Lig. longitudinale posterius"
+gruppe = "Wirbelsäule"
+zanatomy = ["Posterior longitudinal ligament"]
+mittig = true
+deutsch = "hinteres Längsband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "schränkt die Ventralflexion (Beugung) ein, verhindert eine Bandscheibenherniation" },
+]
+hinweis = "Im 3D-Modell: liegt im Wirbelkanal hinter den Wirbelkörpern, von den Wirbelbögen verdeckt."
+
+[[band]]
+id = "ligg-flava"
+latein = "Ligg. flava"
+gruppe = "Wirbelsäule"
+zanatomy = ["Ligamenta flava"]
+mittig = true
+deutsch = "gelbe Bänder"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Werden bei Flexion gedehnt und helfen beim Wiederaufrichten" },
+]
+hinweis = "Im 3D-Modell: alle Ligg. flava der Wirbelsäule als eine Struktur; sie liegen zwischen den Wirbelbögen, von außen größtenteils verdeckt."
+
+[[band]]
+id = "lig-supraspinale"
+latein = "Lig. supraspinale"
+gruppe = "Wirbelsäule"
+zanatomy = ["Supraspinous ligament"]
+deutsch = "Überdornfortsatzband"
+deutsch_quelle = "zusammenfassung"
+mittig = true
+karte = [
+  { titel = "Funktion", text = "Verspannt die Wirbelsäule dorsal, hemmt die Rumpfbeugung" },
+]
+
+[[band]]
+id = "ligg-interspinalia"
+latein = "Ligg. interspinalia"
+gruppe = "Wirbelsäule"
+zanatomy = ["Interspinous ligaments"]
+mittig = true
+deutsch = "Zwischendornfortsatzbänder"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Verhindern die Dorsalverschiebung des oberen gegen den unteren Wirbel und begrenzen die Ventralflexion" },
+]
+hinweis = "Im 3D-Modell: alle Ligg. interspinalia der Wirbelsäule als eine Struktur."
+
+[[band]]
+id = "lig-nuchae"
+latein = "Lig. nuchae"
+gruppe = "Wirbelsäule"
+zanatomy = ["Nuchal ligament"]
+mittig = true
+deutsch = "Nackenband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Funktion", text = "Fortsetzung des Lig. supraspinale nach kranial" },
+]
+
+[[band]]
+id = "disci-intervertebrales"
+latein = "Disci intervertebrales"
+gruppe = "Wirbelsäule"
+art = "faserknorpel"
+zanatomy = [
+  "Intervertebral disc C2-C3",
+  "Intervertebral disc C3-C4",
+  "Intervertebral disc C4-C5",
+  "Intervertebral disc C5-C6",
+  "Intervertebral disc C6-C7",
+  "Intervertebral disc C7-T1",
+  "Intervertebral disc T1-T2",
+  "Intervertebral disc T2-T3",
+  "Intervertebral disc T3-T4",
+  "Intervertebral disc T4-T5",
+  "Intervertebral disc T5-T6",
+  "Intervertebral disc T6-T7",
+  "Intervertebral disc T7-T8",
+  "Intervertebral disc T8-T9",
+  "Intervertebral disc T9-T10",
+  "Intervertebral disc T10-T11",
+  "Intervertebral disc T11-T12",
+  "Intervertebral disc T12-L1",
+  "Intervertebral disc L1-L2",
+  "Intervertebral disc L2-L3",
+  "Intervertebral disc L3-L4",
+  "Intervertebral disc L4-L5",
+  "Intervertebral disc L5-S1",
+]
+mittig = true
+deutsch = "Bandscheiben"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "zwischen den Wirbelkörpern (nicht in ihnen)" },
+  { titel = "Zahl", text = "23 Stück, von C2/C3 bis L5/S1" },
+  { titel = "Funktion", text = "Verbinden die Wirbel flexibel, wirken als elastisches Druckpolster" },
+]
+suchbegriffe = ["Zwischenwirbelscheiben", "Bandscheibe", "Anulus fibrosus", "Nucleus pulposus"]
+hinweis = "Im 3D-Modell: alle 23 Bandscheiben (C2/C3 bis L5/S1) als eine Struktur."
+
+
+# ================================================================ Brustkorb (Stufe 6c)
+
+[[band]]
+id = "lig-capitis-costae-radiatum-r"
+latein = "Lig. capitis costae radiatum"
+gruppe = "Brustkorb"
+zanatomy = ["Radiate ligament of head of rib.r"]
+karte = [
+  { titel = "Funktion", text = "Stabilisiert das Rippen-Wirbel-Gelenk" },
+]
+hinweis = "Im 3D-Modell: die Bänder aller Rippenköpfe einer Seite als eine Struktur, zwischen Rippenkopf und Wirbelkörper verdeckt."
+suchbegriffe = ["Strahlenband des Rippenkopfes"]
+
+[[band]]
+id = "lig-costotransversarium-r"
+latein = "Lig. costotransversarium"
+gruppe = "Brustkorb"
+zanatomy = ["Costotransverse ligament.r"]
+karte = [
+  { titel = "Funktion", text = "Stabilisieren die Rippen-Wirbel-Gelenke" },
+]
+hinweis = "Im 3D-Modell: die Bänder aller Rippen einer Seite als eine Struktur, zwischen Rippe und Querfortsatz verdeckt."
+suchbegriffe = ["Ligg. costotransversaria"]
+
+
+# ================================================================ Schleimbeutel an Hüfte und Gesäß
+
+[[band]]
+id = "bursa-trochanterica-glutei-maximi-r"
+latein = "Bursa trochanterica m. glutei maximi"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Trochanteric bursa of gluteus maximus muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen Trochanter major und der Sehne des M. gluteus maximus" },
+]
+suchbegriffe = ["Bursa trochanterica"]
+
+[[band]]
+id = "bursa-trochanterica-glutei-medii-r"
+latein = "Bursa trochanterica m. glutei medii"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Trochanteric bursa of gluteus medius muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen dem oberen Teil des Trochanter major und der Sehne des M. gluteus medius" },
+]
+suchbegriffe = ["Bursa trochanterica"]
+
+[[band]]
+id = "bursa-trochanterica-glutei-minimi-r"
+latein = "Bursa trochanterica m. glutei minimi"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Trochanteric bursa of gluteus minimus muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen Trochanter major und der Sehne des M. gluteus minimus" },
+]
+suchbegriffe = ["Bursa trochanterica"]
+
+[[band]]
+id = "bursa-subcutanea-trochanterica-r"
+latein = "Bursa subcutanea trochanterica"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Subcutaneous trochanteric bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen Trochanter major und Haut" },
+]
+
+[[band]]
+id = "bursa-m-piriformis-r"
+latein = "Bursa m. piriformis"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Bursa of piriformis muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Sehne des M. piriformis und dem Femur am Trochanter major" },
+  { titel = "Funktion", text = "mindert die Reibung der Ansatzsehne am Femur und am M. gemellus superior" },
+]
+
+[[band]]
+id = "bursa-ischiadica-m-obturatorii-interni-r"
+latein = "Bursa ischiadica m. obturatorii interni"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Sciatic bursa of obturator internus.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen dem M. obturatorius internus und der Incisura ischiadica minor" },
+  { titel = "Funktion", text = "mindert die Reibung dort, wo die Sehne scharf umgelenkt wird" },
+]
+
+
+# ================================================================ Schleimbeutel an Knie und Fuß
+
+[[band]]
+id = "bursa-subcutanea-praepatellaris-r"
+latein = "Bursa subcutanea praepatellaris"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Subcutaneous prepatellar bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Vorderfläche der Patella und der Haut" },
+  { titel = "Funktion", text = "polstert das Gewebe über der Kniescheibe und hält es beim Beugen verschieblich" },
+  { titel = "Klinik", text = "Bursitis praepatellaris, oft durch langes Arbeiten im Knien" },
+]
+suchbegriffe = ["Bursa prepatellaris", "Bursitis"]
+
+[[band]]
+id = "bursa-subfascialis-praepatellaris-r"
+latein = "Bursa subfascialis praepatellaris"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Subfacial prepatellar bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "unter der Faszie, die die Kniescheibe vorne überzieht" },
+]
+suchbegriffe = ["Bursa prepatellaris"]
+
+[[band]]
+id = "bursa-subtendinea-praepatellaris-r"
+latein = "Bursa subtendinea praepatellaris"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Subtendinous prepatellar bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "unter den Sehnenfasern, die vorne über die Kniescheibe ziehen" },
+]
+suchbegriffe = ["Bursa prepatellaris"]
+
+[[band]]
+id = "bursa-infrapatellaris-profunda-r"
+latein = "Bursa infrapatellaris profunda"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Deep infrapatellar bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen dem Lig. patellae und dem oberen Ende der Tibia" },
+  { titel = "Funktion", text = "lässt die Patellarsehne beim Beugen fast reibungsfrei über die Tibia gleiten" },
+  { titel = "Klinik", text = "Bursitis infrapatellaris, meist durch langes Arbeiten im Knien" },
+]
+suchbegriffe = ["Bursitis"]
+
+[[band]]
+id = "bursa-subcutanea-infrapatellaris-r"
+latein = "Bursa subcutanea infrapatellaris"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Subcutaneous infrapatellar bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen dem Lig. patellae und der Haut" },
+]
+
+[[band]]
+id = "bursa-subcutanea-tuberositatis-tibiae-r"
+latein = "Bursa subcutanea tuberositatis tibiae"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Subcutaneous bursa of tuberosity of tibia.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "einer der drei Hautschleimbeutel des Knies, direkt unter der Haut" },
+  { titel = "Klinik", text = "wegen der oberflächlichen Lage anfällig für mechanische Reizung und Infektionen" },
+]
+suchbegriffe = ["Bursitis"]
+
+[[band]]
+id = "bursa-anserina-r"
+latein = "Bursa anserina"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Anserine bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen dem Pes anserinus und dem Lig. collaterale tibiale" },
+  { titel = "Funktion", text = "hält die Sehnen von M. sartorius, M. gracilis und M. semitendinosus gegen das Innenband verschieblich" },
+]
+suchbegriffe = ["Pes anserinus"]
+
+[[band]]
+id = "bursa-subtendinea-m-bicipitis-femoris-inferior-r"
+latein = "Bursa subtendinea m. bicipitis femoris inferior"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Inferior subtendinous bursa of biceps femoris muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Sehne des M. biceps femoris und dem Lig. collaterale fibulare" },
+]
+
+[[band]]
+id = "bursa-subtendinea-m-gastrocnemii-medialis-r"
+latein = "Bursa subtendinea m. gastrocnemii medialis"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Medial subtendinous bursa of gastrocnemius muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen dem Condylus medialis femoris und dem Ursprung des medialen Gastrocnemius-Kopfs" },
+]
+
+[[band]]
+id = "bursa-subtendinea-m-gastrocnemii-lateralis-r"
+latein = "Bursa subtendinea m. gastrocnemii lateralis"
+gruppe = "Knie"
+art = "schleimbeutel"
+zanatomy = ["Lateral subtendinous bursa of gastrocnemius muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen dem Condylus lateralis femoris und dem Ursprung des lateralen Gastrocnemius-Kopfs" },
+]
+
+[[band]]
+id = "bursa-tendinis-calcanei-r"
+latein = "Bursa tendinis calcanei"
+gruppe = "Fuß"
+art = "schleimbeutel"
+zanatomy = ["Subtendinous calcaneal bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Achillessehne und dem oberen Teil des Tuber calcanei" },
+  { titel = "Klinik", text = "eine chronische Entzündung schmerzt stark und wird leicht mit einem Fersensporn verwechselt" },
+]
+suchbegriffe = ["Bursa subachillea", "Bursa retrocalcanea"]
+
+[[band]]
+id = "bursa-subtendinea-m-tibialis-anterioris-r"
+latein = "Bursa subtendinea m. tibialis anterioris"
+gruppe = "Fuß"
+art = "schleimbeutel"
+zanatomy = ["Subtendinous bursa of tibialis anterior.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen Sehne und Knochen nahe dem Ansatz des M. tibialis anterior" },
+]
+
+
+# ================================================================ Schleimbeutel an Schulter und Ellenbogen
+
+[[band]]
+id = "bursa-subacromialis-r"
+latein = "Bursa subacromialis"
+gruppe = "Schulter"
+art = "schleimbeutel"
+zanatomy = ["Subacromial bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Sehne des M. supraspinatus und dem Schulterdach aus Acromion und Lig. coracoacromiale" },
+  { titel = "Funktion", text = "lässt Oberarmkopf und Supraspinatus-Sehne unter dem Schulterdach gleiten; bildet mit der Bursa subdeltoidea das subakromiale Nebengelenk" },
+  { titel = "Klinik", text = "Bursitis subacromialis" },
+]
+suchbegriffe = ["Bursitis", "subakromiales Nebengelenk"]
+
+[[band]]
+id = "bursa-subdeltoidea-r"
+latein = "Bursa subdeltoidea"
+gruppe = "Schulter"
+art = "schleimbeutel"
+zanatomy = ["Subdeltoid bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Kapsel des Schultergelenks und dem M. deltoideus, reicht bis unter das Acromion" },
+  { titel = "Verbindung", text = "meist ohne erkennbare Trennung mit der Bursa subacromialis verbunden" },
+]
+suchbegriffe = ["subakromiales Nebengelenk"]
+
+[[band]]
+id = "bursa-m-coracobrachialis-r"
+latein = "Bursa m. coracobrachialis"
+gruppe = "Schulter"
+art = "schleimbeutel"
+zanatomy = ["Coracobrachial bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "direkt unter dem Processus coracoideus, neben der Bursa subtendinea m. subscapularis" },
+]
+suchbegriffe = ["Bursa subcoracoidea"]
+
+[[band]]
+id = "bursa-subtendinea-m-infraspinati-r"
+latein = "Bursa subtendinea m. infraspinati"
+gruppe = "Schulter"
+art = "schleimbeutel"
+zanatomy = ["Subtendinous bursa of infraspinatus muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Ansatzsehne des M. infraspinatus und der Kapsel des Schultergelenks" },
+]
+
+[[band]]
+id = "bursa-bicipitoradialis-r"
+latein = "Bursa bicipitoradialis"
+gruppe = "Ellenbogen"
+art = "schleimbeutel"
+zanatomy = ["Bicipitoradial bursa.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Ansatzsehne des M. biceps brachii und der Tuberositas radii" },
+  { titel = "Funktion", text = "lässt die Bizepssehne bei Pronation und Supination fast reibungsfrei am Radius gleiten" },
+]
+
+[[band]]
+id = "bursa-subtendinea-m-tricipitis-brachii-r"
+latein = "Bursa subtendinea m. tricipitis brachii"
+gruppe = "Ellenbogen"
+art = "schleimbeutel"
+zanatomy = ["Subtendinous bursa of triceps brachii muscle.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Ansatzsehne des M. triceps brachii und der Spitze des Olecranon" },
+  { titel = "Funktion", text = "schützt die Trizepssehne vor Reibung am Olecranon" },
+]
+
+
+# ================================================================ Gelenkkapseln
+
+[[band]]
+id = "capsula-coxae-r"
+latein = "Capsula articularis (Art. coxae)"
+gruppe = "Hüfte"
+art = "kapsel"
+zanatomy = ["Articular capsule of hip joint.r"]
+skript = false
+deutsch = "Kapsel des Hüftgelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Ansatz am Becken", text = "am knöchernen Pfannenrand und am Lig. transversum acetabuli" },
+  { titel = "Ansatz am Femur", text = "vorne an der Linea intertrochanterica, hinten etwa 1,5 cm weiter oben; der untere Teil des Schenkelhalses bleibt dort frei" },
+  { titel = "Entspannt", text = "bei leichter Flexion, Außenrotation und Abduktion, deshalb die Schonhaltung bei Entzündung" },
+  { titel = "Aufbau", text = "außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet" },
+]
+suchbegriffe = ["Hüftgelenkskapsel", "Gelenkkapsel"]
+
+[[band]]
+id = "capsula-genus-r"
+latein = "Capsula articularis (Art. genus)"
+gruppe = "Knie"
+art = "kapsel"
+zanatomy = ["Articular capsule of knee joint.r"]
+skript = false
+deutsch = "Kapsel des Kniegelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Umfang", text = "umschließt das Gelenk zwischen Femur und Tibia und das zwischen Femur und Patella gemeinsam" },
+  { titel = "Verbindung", text = "Die breite Außenseite der Menisken ist mit ihr verwachsen" },
+  { titel = "Aufbau", text = "außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet" },
+]
+suchbegriffe = ["Kniegelenkskapsel", "Gelenkkapsel"]
+
+[[band]]
+id = "capsula-tibiofibularis-r"
+latein = "Capsula articularis (Art. tibiofibularis)"
+gruppe = "Knie"
+art = "kapsel"
+zanatomy = ["Articular capsule of superior tibiofibular joint.r"]
+skript = false
+deutsch = "Kapsel des oberen Tibiofibulargelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Umfang", text = "verbindet die flachen Gelenkflächen von Tibia und Fibulakopf; anhängende Bänder verstärken sie" },
+]
+suchbegriffe = ["Gelenkkapsel"]
+
+[[band]]
+id = "capsulae-metatarsophalangeales-r"
+latein = "Capsulae articulares (Artt. metatarsophalangeales)"
+gruppe = "Fuß"
+art = "kapsel"
+zanatomy = ["Articular capsules of metatarsophalangeal joints.r"]
+skript = false
+deutsch = "Kapseln der Zehengrundgelenke"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verstärkung", text = "je Gelenk zwei Seitenbänder und ein plantares Band, oben die Fasern der Strecksehnen" },
+]
+suchbegriffe = ["Gelenkkapsel"]
+
+[[band]]
+id = "capsulae-interphalangeales-pedis-r"
+latein = "Capsulae articulares (Artt. interphalangeales pedis)"
+gruppe = "Fuß"
+art = "kapsel"
+zanatomy = ["Articular capsules of proximal interphalangeal joints of foot.r", "Articular capsules of distal interphalangeal joints of foot.r", "Articular capsule of interphalangeal joint of great toe.r"]
+skript = false
+deutsch = "Kapseln der Zehengelenke"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verstärkung", text = "seitlich durch Bänder, an den Mittelgelenken oben durch die Dorsalaponeurose" },
+]
+suchbegriffe = ["Gelenkkapsel"]
+
+[[band]]
+id = "capsula-humeri-r"
+latein = "Capsula articularis (Art. humeri)"
+gruppe = "Schulter"
+art = "kapsel"
+zanatomy = ["Articular capsule of glenohumeral joint.r"]
+skript = false
+deutsch = "Kapsel des Schultergelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Form", text = "weit, dünn und schlaff; unten liegt eine Reservefalte, der Recessus axillaris" },
+  { titel = "Klinik", text = "Wird der Arm lange herabhängend ruhiggestellt, schrumpft der Recessus axillaris und die Beweglichkeit nimmt ab" },
+  { titel = "Umfang", text = "schließt die Sehne des Caput longum des M. biceps brachii ein; die beiden Tubercula des Humerus liegen außerhalb" },
+  { titel = "Aufbau", text = "außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet" },
+]
+suchbegriffe = ["Schultergelenkskapsel", "Recessus axillaris", "Gelenkkapsel"]
+
+[[band]]
+id = "capsula-acromioclavicularis-r"
+latein = "Capsula articularis (Art. acromioclavicularis)"
+gruppe = "Schulter"
+art = "kapsel"
+zanatomy = ["Articular capsule of acromioclavicular joint.r"]
+skript = false
+deutsch = "Kapsel des Schultereckgelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verstärkung", text = "durch Bänder, die eine Luxation unter Belastung verhindern" },
+]
+suchbegriffe = ["Gelenkkapsel"]
+
+[[band]]
+id = "capsula-sternoclavicularis-r"
+latein = "Capsula articularis (Art. sternoclavicularis)"
+gruppe = "Schulter"
+art = "kapsel"
+zanatomy = ["Articular capsule of sternoclavicular joint.r"]
+skript = false
+deutsch = "Kapsel des Brustbein-Schlüsselbein-Gelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verstärkung", text = "durch das Lig. sternoclaviculare anterius und posterius" },
+]
+suchbegriffe = ["Gelenkkapsel"]
+
+[[band]]
+id = "capsula-cubiti-r"
+latein = "Capsula articularis (Art. cubiti)"
+gruppe = "Ellenbogen"
+art = "kapsel"
+zanatomy = ["Articular capsule of elbow joint.r"]
+skript = false
+deutsch = "Kapsel des Ellenbogengelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Umfang", text = "umschließt alle drei Teilgelenke gemeinsam" },
+  { titel = "Form", text = "Am Radius bildet sie den weiten Recessus sacciformis" },
+  { titel = "Bewegung", text = "In Streckung legt sich die Rückseite in Falten, in Beugung die Vorderseite; Fasern von M. triceps und M. brachialis spannen sie, damit nichts einklemmt" },
+  { titel = "Aufbau", text = "außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet" },
+]
+suchbegriffe = ["Ellenbogenkapsel", "Recessus sacciformis", "Gelenkkapsel"]
+
+[[band]]
+id = "capsula-radiocarpalis-r"
+latein = "Capsula articularis (Art. radiocarpalis)"
+gruppe = "Hand"
+art = "kapsel"
+zanatomy = ["Articular capsule of radiocarpal joint.r"]
+skript = false
+deutsch = "Kapsel des proximalen Handgelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Form", text = "schlaff, durch viele einstrahlende Bänder verstärkt" },
+]
+suchbegriffe = ["Handgelenkskapsel", "Gelenkkapsel"]
+
+[[band]]
+id = "capsulae-metacarpophalangeales-r"
+latein = "Capsulae articulares (Artt. metacarpophalangeales)"
+gruppe = "Hand"
+art = "kapsel"
+zanatomy = ["Articular capsules of metacarpophalangeal joints.r"]
+skript = false
+deutsch = "Kapseln der Fingergrundgelenke"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verstärkung", text = "seitlich durch je zwei Kollateralbänder, palmar durch das Lig. palmare, dorsal durch Fasern der Strecksehnen" },
+]
+suchbegriffe = ["Gelenkkapsel"]
+
+[[band]]
+id = "capsulae-interphalangeales-manus-r"
+latein = "Capsulae articulares (Artt. interphalangeales manus)"
+gruppe = "Hand"
+art = "kapsel"
+zanatomy = ["Articular capsules of proximal interphalangeal joints.r", "Articular capsules of distal interphalangeal joints.r"]
+skript = false
+deutsch = "Kapseln der Fingergelenke"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verstärkung", text = "durch Kollateralbänder und die palmare Platte" },
+]
+suchbegriffe = ["Gelenkkapsel"]
+
+[[band]]
+id = "capsula-temporomandibularis-r"
+latein = "Capsula articularis (Art. temporomandibularis)"
+gruppe = "Kopf"
+art = "kapsel"
+zanatomy = ["Articular capsule of temporomandibular joint.r"]
+skript = false
+deutsch = "Kapsel des Kiefergelenks"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Form", text = "sehr weit und reich an elastischen Fasern" },
+  { titel = "Verstärkung", text = "an den Seiten durch Bindegewebszüge, mechanisch wichtig ist nur das Lig. laterale" },
+]
+suchbegriffe = ["Kiefergelenkskapsel", "Gelenkkapsel"]
+
+
+# ================================================================ Becken und Hüfte, weitere Bänder
+
+[[band]]
+id = "discus-interpubicus"
+latein = "Discus interpubicus"
+gruppe = "Becken"
+art = "faserknorpel"
+zanatomy = ["Interpubic disc"]
+mittig = true
+skript = false
+deutsch = "Faserknorpelscheibe der Schambeinfuge"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Aufbau", text = "Faserknorpel, der die beiden Schambeine verbindet; bei der Frau breiter als beim Mann" },
+  { titel = "Belastung", text = "Beim Stehen wird der Oberrand zusammengedrückt, der Unterrand auseinandergezogen; beim Gehen wirken Scherkräfte" },
+  { titel = "Klinik", text = "kann sich in der Schwangerschaft schmerzhaft lockern" },
+]
+suchbegriffe = ["Symphyse", "Symphysis pubica"]
+
+[[band]]
+id = "lig-pubicum-superius"
+latein = "Lig. pubicum superius"
+gruppe = "Becken"
+zanatomy = ["Superior pubic ligament"]
+mittig = true
+skript = false
+karte = [
+  { titel = "Verlauf", text = "verbindet oberhalb der Symphyse die oberen Schambeinäste" },
+]
+suchbegriffe = ["Symphyse"]
+
+[[band]]
+id = "lig-pubicum-inferius"
+latein = "Lig. pubicum inferius"
+gruppe = "Becken"
+zanatomy = ["Inferior pubic ligament"]
+mittig = true
+skript = false
+karte = [
+  { titel = "Verlauf", text = "verbindet bogenförmig unterhalb der Symphyse die unteren Schambeinäste" },
+]
+suchbegriffe = ["Lig. arcuatum pubis", "Symphyse"]
+
+[[band]]
+id = "membrana-obturatoria-r"
+latein = "Membrana obturatoria"
+gruppe = "Becken"
+zanatomy = ["Obturator membrane.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "verschließt das Foramen obturatum fast vollständig, die Fasern verlaufen überwiegend quer" },
+  { titel = "Öffnung", text = "Oben bleibt der Canalis obturatorius frei, durch ihn ziehen Gefäße und Nerv zum Oberschenkel" },
+  { titel = "Funktion", text = "Ursprung der Mm. obturatorii externus und internus" },
+]
+suchbegriffe = ["Canalis obturatorius"]
+
+[[band]]
+id = "lig-inguinale-r"
+latein = "Lig. inguinale"
+gruppe = "Becken"
+zanatomy = ["Inguinal ligament.r"]
+skript = false
+deutsch = "Leistenband"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "von der Spina iliaca anterior superior zum Tuberculum pubicum" },
+  { titel = "Aufbau", text = "entsteht aus dem unteren Rand der Aponeurosen der Bauchmuskeln" },
+  { titel = "Lage", text = "Darunter liegen Lacuna vasorum und Lacuna musculorum; es bildet die vordere und untere Wand des Leistenkanals" },
+]
+suchbegriffe = ["Poupart-Band"]
+
+[[band]]
+id = "lig-transversum-acetabuli-r"
+latein = "Lig. transversum acetabuli"
+gruppe = "Hüfte"
+zanatomy = ["Transverse acetabular ligament.r"]
+skript = false
+kapsel = "verwachsen"
+kapseln = ["capsula-coxae-r"]
+karte = [
+  { titel = "Verlauf", text = "überspannt und verschließt die Incisura acetabuli" },
+  { titel = "Funktion", text = "vervollständigt das Labrum acetabuli zum Ring" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel, die auch an ihm entspringt (DC); WP zählt es zu den Bändern innerhalb der Kapsel" },
+]
+
+
+# ================================================================ Knie und Fuß, weitere Bänder und Haltebänder
+
+[[band]]
+id = "ligg-meniscotibialia-r"
+latein = "Ligg. meniscotibialia"
+gruppe = "Knie"
+zanatomy = ["Anterior meniscotibial ligament (Medial meniscus).r", "Posterior meniscotibial ligament (Medial meniscus).r", "Anterior meniscotibial ligament (Lateral meniscus).r", "Posterior meniscotibial ligament (Lateral meniscus).r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Vorder- und vom Hinterhorn der Menisken zur Tibia, vor und hinter der Eminentia intercondylaris" },
+  { titel = "Funktion", text = "befestigen die Menisken an der Tibia; das vordere Band des Innenmeniskus bremst die Verschiebung der Tibia nach vorne" },
+]
+suchbegriffe = ["Meniskus"]
+
+[[band]]
+id = "lig-popliteofibulare-r"
+latein = "Lig. popliteofibulare"
+gruppe = "Knie"
+zanatomy = ["Popliteofibular ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Übergang zwischen Muskel und Sehne des M. popliteus zur Spitze des Fibulakopfs" },
+  { titel = "Funktion", text = "stabilisiert das Knie hinten außen" },
+]
+suchbegriffe = ["PFL"]
+
+[[band]]
+id = "lig-capitis-fibulae-anterius-r"
+latein = "Lig. capitis fibulae anterius"
+gruppe = "Knie"
+zanatomy = ["Anterior ligament of fibular head.r"]
+skript = false
+deutsch = "vorderes Wadenbeinkopfband"
+deutsch_quelle = "zusammenfassung"
+kapsel = "verwachsen"
+kapseln = ["capsula-tibiofibularis-r"]
+karte = [
+  { titel = "Verlauf", text = "von der Vorderseite des Fibulakopfs zur Tibia" },
+  { titel = "Funktion", text = "verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band" },
+  { titel = "Kapsel", text = "verstärkt sie vorne" },
+]
+
+[[band]]
+id = "lig-capitis-fibulae-posterius-r"
+latein = "Lig. capitis fibulae posterius"
+gruppe = "Knie"
+zanatomy = ["Posterior ligament of fibular head.r"]
+skript = false
+deutsch = "hinteres Wadenbeinkopfband"
+deutsch_quelle = "zusammenfassung"
+kapsel = "verwachsen"
+kapseln = ["capsula-tibiofibularis-r"]
+karte = [
+  { titel = "Verlauf", text = "von der Hinterseite des Fibulakopfs zur Tibia" },
+  { titel = "Funktion", text = "verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks" },
+  { titel = "Kapsel", text = "verstärkt sie hinten" },
+]
+
+[[band]]
+id = "lig-talocalcaneum-laterale-r"
+latein = "Lig. talocalcaneum laterale"
+gruppe = "Sprunggelenke"
+zanatomy = ["Lateral talocalcaneal ligament.r"]
+skript = false
+kapsel = "verwachsen"
+karte = [
+  { titel = "Verlauf", text = "unterhalb des Malleolus lateralis von der Außenfläche des Talus zur Außenfläche des Calcaneus, fast parallel zum Lig. calcaneofibulare" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel des unteren Sprunggelenks" },
+]
+
+[[band]]
+id = "lig-talocalcaneum-mediale-r"
+latein = "Lig. talocalcaneum mediale"
+gruppe = "Sprunggelenke"
+zanatomy = ["Medial talocalcaneal ligament.r"]
+skript = false
+kapsel = "verwachsen"
+karte = [
+  { titel = "Verlauf", text = "vom medialen Höcker an der Rückseite des Talus zum hinteren Teil des Sustentaculum tali" },
+  { titel = "Kapsel", text = "verstärkt die Kapsel des unteren Sprunggelenks" },
+]
+
+[[band]]
+id = "lig-talonaviculare-r"
+latein = "Lig. talonaviculare"
+gruppe = "Sprunggelenke"
+zanatomy = ["Talonavicular ligament.r"]
+skript = false
+kapsel = "verwachsen"
+karte = [
+  { titel = "Verlauf", text = "breit und dünn vom Collum tali zur Oberseite des Os naviculare" },
+  { titel = "Funktion", text = "verstärkt die Gelenkkapsel von oben" },
+  { titel = "Kapsel", text = "verstärkt sie von oben" },
+]
+
+[[band]]
+id = "lig-calcaneocuboideum-plantare-r"
+latein = "Lig. calcaneocuboideum plantare"
+gruppe = "Fuß"
+zanatomy = ["Plantar calcaneocuboid ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "plantar vom Tuber calcanei zum Os cuboideum; gilt oft als tiefer Teil des Lig. plantare longum" },
+]
+suchbegriffe = ["Lig. plantare breve"]
+
+[[band]]
+id = "ligg-tarsometatarsalia-r"
+latein = "Ligg. tarsometatarsalia"
+gruppe = "Fuß"
+zanatomy = ["Dorsal tarsometatarsal ligaments.r", "Plantar tarsometatarsal ligaments.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "kurze Züge zwischen den Fußwurzelknochen und den Basen der Mittelfußknochen, dorsal und plantar" },
+  { titel = "Funktion", text = "sichern die Lisfranc-Gelenklinie; die Gelenke sind Amphiarthrosen und kaum beweglich" },
+]
+suchbegriffe = ["Lisfranc"]
+
+[[band]]
+id = "retinaculum-extensorum-superius-pedis-r"
+latein = "Retinaculum musculorum extensorum superius"
+gruppe = "Sprunggelenke"
+zanatomy = ["Superior extensor retinaculum of ankle.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "quer vom unteren Ende der Fibula zum unteren Ende der Tibia" },
+  { titel = "Funktion", text = "hält die Strecksehnen beim Strecken am Unterschenkel und lenkt ihren Zug zum Fuß um" },
+]
+suchbegriffe = ["Lig. transversum cruris", "Halteband"]
+
+[[band]]
+id = "retinaculum-extensorum-inferius-pedis-r"
+latein = "Retinaculum musculorum extensorum inferius"
+gruppe = "Sprunggelenke"
+# In Z-Anatomy trägt die Y-Form vom Calcaneus zum Malleolus medialis den falschen Namen; „Inferior extensor …“ ist dort
+# ein zweiter Zug über den Knöcheln. Für die Retinacula musculorum fibularium gibt es keine passende Form.
+zanatomy = ["Superior fibular retinaculum.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "Y-förmig vom Calcaneus nach medial: ein Schenkel zum Malleolus medialis, einer zum Rand der Plantaraponeurose" },
+  { titel = "Funktion", text = "hält die Strecksehnen beim Strecken am Fußrücken fest" },
+]
+suchbegriffe = ["Lig. cruciforme cruris", "Halteband"]
+
+[[band]]
+id = "retinaculum-flexorum-pedis-r"
+latein = "Retinaculum musculorum flexorum pedis"
+gruppe = "Sprunggelenke"
+zanatomy = ["Flexor retinaculum of ankle.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Malleolus medialis zur medialen Fläche des Calcaneus, bildet das Dach des Tarsaltunnels" },
+  { titel = "Funktion", text = "hält die Sehnen der tiefen Beuger in ihrer Lage" },
+  { titel = "Inhalt", text = "Darunter ziehen M. tibialis posterior, M. flexor digitorum longus, Arteria und Vena tibialis posterior, N. tibialis und M. flexor hallucis longus" },
+  { titel = "Klinik", text = "Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom" },
+]
+bezug = ["Retinaculum mm. flexorum"]
+suchbegriffe = ["Tarsaltunnel", "Lig. laciniatum", "Halteband"]
+
+# ================================================================ Schulter, Ellenbogen und Wirbelsäule, weitere Bänder
+
+[[band]]
+id = "lig-transversum-scapulae-superius-r"
+latein = "Lig. transversum scapulae superius"
+gruppe = "Schulter"
+zanatomy = ["Superior transverse scapular ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "überspannt die Incisura scapulae" },
+  { titel = "Lage", text = "Der N. suprascapularis zieht darunter, die Arteria suprascapularis darüber" },
+  { titel = "Klinik", text = "Verknöchert es, kann es den N. suprascapularis einengen" },
+]
+
+[[band]]
+id = "lig-transversum-scapulae-inferius-r"
+latein = "Lig. transversum scapulae inferius"
+gruppe = "Schulter"
+zanatomy = ["Inferior transverse scapular ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Seitenrand der Spina scapulae zum hinteren Rand der Cavitas glenoidalis, nicht bei jedem Menschen vorhanden" },
+  { titel = "Lage", text = "Darunter ziehen N. und Arteria suprascapularis in die Fossa infraspinata" },
+]
+
+[[band]]
+id = "lig-interclaviculare"
+latein = "Lig. interclaviculare"
+gruppe = "Schulter"
+zanatomy = ["Interclavicular ligament.r", "Interclavicular ligament.l"]
+mittig = true
+skript = false
+karte = [
+  { titel = "Verlauf", text = "bogenförmig zwischen den inneren Enden beider Schlüsselbeine, setzt auch am Manubrium sterni an" },
+  { titel = "Funktion", text = "stabilisiert beide Sternoklavikulargelenke" },
+]
+
+[[band]]
+id = "lig-quadratum-r"
+latein = "Lig. quadratum"
+gruppe = "Ellenbogen"
+zanatomy = ["Quadrate ligament.r"]
+skript = false
+kapsel = "verwachsen"
+kapseln = ["capsula-cubiti-r"]
+karte = [
+  { titel = "Verlauf", text = "vom unteren Rand der Incisura radialis ulnae zum Collum radii" },
+  { titel = "Funktion", text = "fixiert den Radius an der Ulna und verhindert eine übertriebene Supination" },
+  { titel = "Kapsel", text = "verstärkt den unteren Teil der Kapsel des Ellenbogengelenks" },
+]
+
+[[band]]
+id = "membrana-interossea-antebrachii-r"
+latein = "Membrana interossea antebrachii"
+gruppe = "Ellenbogen"
+zanatomy = ["Interosseous membrane of forearm.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "von der Kante des Radius schräg nach innen unten zur Kante der Ulna" },
+  { titel = "Funktion", text = "verbindet und stabilisiert beide Unterarmknochen und dient Unterarmmuskeln als Ursprung" },
+  { titel = "Öffnung", text = "Unten treten Gefäße und Nervus interosseus anterior durch eine Lücke" },
+]
+suchbegriffe = ["Chorda obliqua"]
+
+[[band]]
+id = "ligg-intertransversaria-r"
+latein = "Ligg. intertransversaria"
+gruppe = "Wirbelsäule"
+zanatomy = ["Intertransverse ligaments.r"]
+deutsch = "Zwischenquerfortsatzbänder"
+deutsch_quelle = "zusammenfassung"
+skript = false
+karte = [
+  { titel = "Verlauf", text = "zwischen den Querfortsätzen benachbarter Wirbel" },
+]
+hinweis = "Im 3D-Modell: die Bänder einer Seite als eine Struktur."
+
+
+# ================================================================ Hand
+
+[[band]]
+id = "lig-radiocarpale-dorsale-r"
+latein = "Lig. radiocarpale dorsale"
+gruppe = "Hand"
+zanatomy = ["Dorsal radiocarpal ligament.r"]
+skript = false
+kapsel = "verwachsen"
+kapseln = ["capsula-radiocarpalis-r"]
+karte = [
+  { titel = "Verlauf", text = "dorsal vom Radius schräg nach innen unten zu Os scaphoideum, Os lunatum und Os triquetrum" },
+  { titel = "Vergleich", text = "schwächer als das Lig. radiocarpale palmare" },
+  { titel = "Kapsel", text = "gehört zu den Bändern, die die Kapsel des Handgelenks verstärken" },
+]
+
+[[band]]
+id = "lig-ulnocarpale-palmare-r"
+latein = "Lig. ulnocarpale palmare"
+gruppe = "Hand"
+zanatomy = ["Ulnolunate ligament.r", "Ulnocapitate ligament.r", "Ulnotriquetral ligament.r"]
+skript = false
+kapsel = "verwachsen"
+kapseln = ["capsula-radiocarpalis-r"]
+karte = [
+  { titel = "Verlauf", text = "in drei Zügen von Ulna und Discus zu Os lunatum, Os capitatum und Os triquetrum" },
+  { titel = "Funktion", text = "verstärkt die ulnare Seite des Handgelenks" },
+  { titel = "Kapsel", text = "gehört zu den Bändern, die die Kapsel des Handgelenks verstärken" },
+]
+suchbegriffe = ["Lig. ulnotriquetrum", "Lig. ulnocapitatum"]
+
+[[band]]
+id = "lig-carpi-radiatum-r"
+latein = "Lig. carpi radiatum"
+gruppe = "Hand"
+zanatomy = ["Radiate carpal ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "palmar strahlenförmig vom Os capitatum zu fast allen Handwurzelknochen" },
+]
+
+[[band]]
+id = "lig-pisohamatum-r"
+latein = "Lig. pisohamatum"
+gruppe = "Hand"
+zanatomy = ["Pisohamate ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Os pisiforme zum Hamulus ossis hamati" },
+  { titel = "Lage", text = "begrenzt die Guyon-Loge" },
+]
+suchbegriffe = ["Guyon-Loge"]
+
+[[band]]
+id = "lig-pisometacarpale-r"
+latein = "Lig. pisometacarpale"
+gruppe = "Hand"
+zanatomy = ["Pisometacarpal ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Os pisiforme zur Basis des Os metacarpale V" },
+]
+
+[[band]]
+id = "lig-scapholunatum-r"
+latein = "Lig. scapholunatum"
+gruppe = "Hand"
+zanatomy = ["Scapholunate interosseous ligament.r"]
+skript = false
+deutsch = "SL-Band"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "zwischen Os scaphoideum und Os lunatum" },
+  { titel = "Klinik", text = "Ein Riss kann zur skapholunären Dissoziation führen, der häufigsten Instabilität der Handwurzel" },
+]
+suchbegriffe = ["skapholunäres Band"]
+
+[[band]]
+id = "lig-lunotriquetrum-r"
+latein = "Lig. lunotriquetrum"
+gruppe = "Hand"
+zanatomy = ["Lunotriquetral interosseous ligament.r"]
+skript = false
+deutsch = "LT-Band"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "zwischen Os lunatum und Os triquetrum" },
+]
+
+[[band]]
+id = "lig-radioulnare-palmare-r"
+latein = "Lig. radioulnare palmare"
+gruppe = "Hand"
+zanatomy = ["Palmar radio-ulnar ligament.r"]
+skript = false
+kapsel = "innen"
+karte = [
+  { titel = "Verlauf", text = "palmar vom Radius zur Ulna, Teil des TFCC" },
+  { titel = "Funktion", text = "spannt sich in Supination und stabilisiert sie" },
+  { titel = "Kapsel", text = "verläuft innerhalb der Kapsel des distalen Radioulnargelenks" },
+]
+suchbegriffe = ["TFCC"]
+
+[[band]]
+id = "lig-radioulnare-dorsale-r"
+latein = "Lig. radioulnare dorsale"
+gruppe = "Hand"
+zanatomy = ["Dorsal radio-ulnar ligament.r"]
+skript = false
+kapsel = "innen"
+karte = [
+  { titel = "Verlauf", text = "dorsal vom Radius zur Ulna, Teil des TFCC" },
+  { titel = "Funktion", text = "spannt sich in Pronation und stabilisiert sie" },
+  { titel = "Kapsel", text = "verläuft innerhalb der Kapsel des distalen Radioulnargelenks" },
+]
+suchbegriffe = ["TFCC"]
+
+[[band]]
+id = "ligg-collateralia-manus-r"
+latein = "Ligg. collateralia (Finger)"
+gruppe = "Hand"
+zanatomy = ["Collateral metacarpophalangeal ligaments.r", "Collateral interphalangeal ligaments of hand.r"]
+skript = false
+kapsel = "verwachsen"
+kapseln = ["capsulae-metacarpophalangeales-r", "capsulae-interphalangeales-manus-r"]
+karte = [
+  { titel = "Verlauf", text = "je Gelenk zwei; am Grundgelenk von dorsal am Metacarpalkopf nach palmar zur Grundphalanx" },
+  { titel = "Funktion", text = "spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk weniger gut spreizen" },
+  { titel = "Kapsel", text = "verstärken die Kapsel der Fingergelenke und sind mit dem Lig. palmare verwachsen" },
+]
+suchbegriffe = ["Seitenbänder der Finger"]
+
+[[band]]
+id = "ligg-palmaria-r"
+latein = "Ligg. palmaria"
+gruppe = "Hand"
+zanatomy = ["Palmar interphalangeal ligaments.r"]
+skript = false
+deutsch = "palmare Platte"
+deutsch_quelle = "zusammenfassung"
+kapsel = "verwachsen"
+kapseln = ["capsulae-interphalangeales-manus-r"]
+karte = [
+  { titel = "Kapsel", text = "auf der Palmarseite in die Kapsel der Fingergelenke eingewebt, mit den Seitenbändern verwachsen" },
+  { titel = "Funktion", text = "verhindern die Überstreckung der Finger" },
+]
+hinweis = "Im 3D-Modell: die palmaren Bänder der Fingergelenke, ohne die der Grundgelenke."
+
+[[band]]
+id = "lig-metacarpale-transversum-profundum-r"
+latein = "Lig. metacarpale transversum profundum"
+gruppe = "Hand"
+zanatomy = ["Deep transverse metacarpal ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "verbindet palmar die Köpfe der Mittelhandknochen II bis V" },
+  { titel = "Funktion", text = "verspannt die Mittelhand und erschwert das Spreizen der Finger" },
+]
+
+[[band]]
+id = "lig-metacarpale-transversum-superficiale-r"
+latein = "Lig. metacarpale transversum superficiale"
+gruppe = "Hand"
+zanatomy = ["Superficial transverse metacarpal ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "quer auf Höhe der Basen der Grundphalangen II bis V" },
+  { titel = "Funktion", text = "verhindert ein zu starkes Abspreizen der Finger" },
+]
+suchbegriffe = ["Lig. natatorium"]
+
+[[band]]
+id = "aponeurosis-palmaris-r"
+latein = "Aponeurosis palmaris"
+gruppe = "Hand"
+zanatomy = ["Palmar aponeurosis.r"]
+ohne_an = [
+  "First metacarpal bone.r", "Proximal phalanx of first finger of hand.r", "Proximal phalanx of second finger of hand.r", "Proximal phalanx of third finger of hand.r",
+  "Proximal phalanx of fourth finger of hand.r", "Proximal phalanx of fifth finger of hand.r",
+  "Middle phalanx of second finger of hand.r", "Middle phalanx of third finger of hand.r", "Middle phalanx of fourth finger of hand.r",
+  "Middle phalanx of fifth finger of hand.r", "Distal phalanx of first finger of hand.r", "Distal phalanx of second finger of hand.r",
+  "Distal phalanx of third finger of hand.r", "Distal phalanx of fourth finger of hand.r", "Distal phalanx of fifth finger of hand.r",
+]
+skript = false
+flaeche = true
+deutsch = "Palmaraponeurose"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Verlauf", text = "fächerförmig in der Hohlhand; an der Spitze strahlt die Sehne des M. palmaris longus ein, zu den Fingern ziehen vier Züge" },
+  { titel = "Funktion", text = "spannt die Haut der Hohlhand beim Greifen und schützt Gefäße und Nerven darunter" },
+  { titel = "Klinik", text = "Dupuytren-Kontraktur" },
+]
+suchbegriffe = ["Dupuytren"]
+
+
+# ================================================================ Kiefergelenk und Zungenbein
+
+[[band]]
+id = "discus-temporomandibularis-r"
+latein = "Discus articularis (Art. temporomandibularis)"
+gruppe = "Kopf"
+art = "faserknorpel"
+zanatomy = ["Articular disc of temporomandibular joint.r"]
+skript = false
+deutsch = "Gelenkscheibe des Kiefergelenks"
+deutsch_quelle = "zusammenfassung"
+kapsel = "verwachsen"
+kapseln = ["capsula-temporomandibularis-r"]
+karte = [
+  { titel = "Lage", text = "teilt das Kiefergelenk in eine obere und eine untere Kammer" },
+  { titel = "Funktion", text = "begleitet den Unterkieferkopf bei seinen Verschiebungen; oben wird vor allem geglitten, unten gedreht" },
+  { titel = "Kapsel", text = "ringsum an die Kapsel geheftet, innen und außen mit ihr verwachsen" },
+  { titel = "Verbindung", text = "Fasern des M. pterygoideus lateralis strahlen ein" },
+]
+suchbegriffe = ["Kiefergelenk", "Discus"]
+
+[[band]]
+id = "lig-laterale-temporomandibularis-r"
+latein = "Lig. laterale (Art. temporomandibularis)"
+gruppe = "Kopf"
+zanatomy = ["Lateral temporomandibular ligament.l"]  # in Z-Anatomy liegt .l rechts (bei −x)
+skript = false
+kapsel = "verwachsen"
+kapseln = ["capsula-temporomandibularis-r"]
+karte = [
+  { titel = "Verlauf", text = "vom Arcus zygomaticus zum Processus condylaris" },
+  { titel = "Funktion", text = "verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks" },
+  { titel = "Kapsel", text = "verstärkt sie seitlich" },
+]
+suchbegriffe = ["Kiefergelenk"]
+
+[[band]]
+id = "lig-sphenomandibulare-r"
+latein = "Lig. sphenomandibulare"
+gruppe = "Kopf"
+zanatomy = ["Sphenomandibular ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Os sphenoidale zur Lingula mandibulae an der Innenseite des Unterkiefers" },
+  { titel = "Funktion", text = "stabilisiert das Kiefergelenk" },
+  { titel = "Kapsel", text = "kann oben mit der inneren Kapselwand des Kiefergelenks verschmolzen sein" },
+]
+suchbegriffe = ["Kiefergelenk"]
+
+[[band]]
+id = "lig-stylomandibulare-r"
+latein = "Lig. stylomandibulare"
+gruppe = "Kopf"
+zanatomy = ["Stylomandibular ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Processus styloideus zum hinteren Rand des Angulus mandibulae" },
+  { titel = "Funktion", text = "gehört zu den Sicherungsbändern des Kiefergelenks" },
+]
+suchbegriffe = ["Kiefergelenk"]
+
+[[band]]
+id = "lig-stylohyoideum-r"
+latein = "Lig. stylohyoideum"
+gruppe = "Kopf"
+zanatomy = ["Stylohyoid ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Processus styloideus zum kleinen Horn des Zungenbeins" },
+  { titel = "Klinik", text = "kann im Alter verkalken und Schluckbeschwerden machen (Eagle-Syndrom)" },
+]
+suchbegriffe = ["Eagle-Syndrom"]
+
+
+# ================================================================ Sehnenscheiden
+
+[[band]]
+id = "vagina-intertubercularis-r"
+latein = "Vagina tendinis intertubercularis"
+gruppe = "Schulter"
+art = "sehnenscheide"
+zanatomy = ["Intertubercular tendon sheath.r"]
+skript = false
+deutsch = "Sehnenscheide der langen Bizepssehne"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "umgibt die Sehne des Caput longum des M. biceps brachii im Sulcus intertubercularis" },
+  { titel = "Verbindung", text = "setzt die Kapsel des Schultergelenks fort" },
+]
+
+[[band]]
+id = "vagina-communis-flexorum-r"
+latein = "Vagina communis tendinum musculorum flexorum"
+gruppe = "Hand"
+art = "sehnenscheide"
+zanatomy = ["Common flexor tendon sheath.r"]
+skript = false
+deutsch = "gemeinsame Sehnenscheide der Fingerbeuger"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Inhalt", text = "die Sehnen der Mm. flexores digitorum superficialis und profundus im Karpaltunnel (ulnarer Sack)" },
+  { titel = "Funktion", text = "mindert die Reibung der Sehnen und schützt sie" },
+]
+suchbegriffe = ["Karpaltunnel", "ulnarer Sack"]
+
+[[band]]
+id = "vagina-flexoris-pollicis-longi-r"
+latein = "Vagina tendinis musculi flexoris pollicis longi"
+gruppe = "Hand"
+art = "sehnenscheide"
+zanatomy = ["Tendon sheath of flexor pollicis longus.r"]
+skript = false
+deutsch = "Sehnenscheide des langen Daumenbeugers"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Inhalt", text = "die Sehne des M. flexor pollicis longus bis kurz vor ihren Ansatz am Daumenendglied (radialer Sack)" },
+  { titel = "Funktion", text = "mindert die Reibung der Sehnen und schützt sie" },
+]
+suchbegriffe = ["Karpaltunnel", "radialer Sack"]
+
+[[band]]
+id = "vaginae-digitorum-manus-r"
+latein = "Vaginae synoviales digitorum manus"
+gruppe = "Hand"
+art = "sehnenscheide"
+zanatomy = ["Synovial sheaths of digits of hand.r"]
+skript = false
+deutsch = "Sehnenscheiden der Finger"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "umhüllen die Beugesehnen der Finger" },
+  { titel = "Funktion", text = "mindert die Reibung der Sehnen und schützt sie" },
+]
+
+[[band]]
+id = "vaginae-extensorum-manus-r"
+latein = "Vaginae tendinum musculorum extensorum"
+gruppe = "Hand"
+art = "sehnenscheide"
+zanatomy = ["Tendon sheath - abd. pollicis longus - ext. pollicis brevis.r", "Tendon sheath of extensors carpi radialis.r", "Tendon sheath of extensor pollicis longus.r", "Tendon sheath of extensor digitorum and extensor indicis.r", "Tendon sheath of extensor digiti minimi manus.r", "Tendon sheath of extensor carpi ulnaris.r"]
+skript = false
+deutsch = "Sehnenscheiden der Strecksehnen am Handgelenk"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "in den sechs Strecksehnenfächern unter dem Retinaculum extensorum" },
+  { titel = "Reihenfolge", text = "von radial nach ulnar: 1. Mm. abductor pollicis longus und extensor pollicis brevis, 2. Mm. extensores carpi radiales, 3. M. extensor pollicis longus, 4. Mm. extensor digitorum und extensor indicis, 5. M. extensor digiti minimi, 6. M. extensor carpi ulnaris" },
+  { titel = "Klinik", text = "Tendovaginitis stenosans de Quervain im ersten Fach" },
+]
+suchbegriffe = ["Strecksehnenfächer", "de Quervain"]
+hinweis = "Im 3D-Modell: alle sechs Sehnenfächer als eine Struktur."
+
+[[band]]
+id = "vaginae-extensorum-pedis-r"
+latein = "Vaginae tendinum musculorum extensorum pedis"
+gruppe = "Sprunggelenke"
+art = "sehnenscheide"
+zanatomy = ["Tendon sheath of tibialis anterior.r", "Tendon sheath of extensor hallucis longus.r", "Tendon sheath of extensor digitorum longus.r"]
+skript = false
+deutsch = "Sehnenscheiden der Strecksehnen am Fuß"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "vorne am oberen Sprunggelenk unter den Retinacula der Strecker" },
+  { titel = "Inhalt", text = "die Sehnen von M. tibialis anterior, M. extensor hallucis longus und M. extensor digitorum longus" },
+]
+
+[[band]]
+id = "vaginae-flexorum-pedis-r"
+latein = "Vaginae tendinum musculorum flexorum pedis"
+gruppe = "Sprunggelenke"
+art = "sehnenscheide"
+zanatomy = ["Tendon sheath of tibialis posterior muscle.r", "Tendon sheath of flexor digitorum longus.r", "Tendon sheath of flexor hallucis longus.r"]
+skript = false
+deutsch = "Sehnenscheiden im Tarsaltunnel"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "hinter dem Malleolus medialis unter dem Retinaculum musculorum flexorum pedis" },
+  { titel = "Reihenfolge", text = "von vorne nach hinten: M. tibialis posterior, M. flexor digitorum longus, M. flexor hallucis longus" },
+]
+suchbegriffe = ["Tarsaltunnel"]
+
+[[band]]
+id = "vagina-communis-fibularium-r"
+latein = "Vagina communis tendinum musculorum fibularium"
+gruppe = "Sprunggelenke"
+art = "sehnenscheide"
+zanatomy = ["Common tendon sheath of fibularis muscles.r"]
+skript = false
+deutsch = "gemeinsame Sehnenscheide der Fibularissehnen"
+deutsch_quelle = "zusammenfassung"
+karte = [
+  { titel = "Lage", text = "um den Malleolus lateralis, gehalten von den Retinacula musculorum fibularium" },
+]
+hinweis = "Die beiden Retinacula musculorum fibularium fehlen im 3D-Modell."
+suchbegriffe = ["Peroneussehnen"]
+
+# ================================================================ Ergänzung (Abschnitt 2f der Zusammenfassung)
+
+[[band]]
+id = "bursae-gluteofemorales-r"
+latein = "Bursae gluteofemorales"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Intermuscular gluteal bursae.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "zwischen der Sehne des M. gluteus maximus und der Tuberositas glutea" },
+]
+suchbegriffe = ["Bursae intermusculares musculorum gluteorum"]
+
+[[band]]
+id = "bursa-ischiadica-glutei-maximi-r"
+latein = "Bursa ischiadica m. glutei maximi"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Sciatic bursa of gluteus maximus muscle.r"]
+skript = false
+karte = [
+  { titel = "Funktion", text = "polstert zusammen mit weiteren Schleimbeuteln die Ansatz- und Auflagestellen des M. gluteus maximus" },
+]
+suchbegriffe = ["Schleimbeutel am Sitzbein"]
+
+[[band]]
+id = "bursa-subtendinea-m-obturatorii-interni-r"
+latein = "Bursa subtendinea m. obturatorii interni"
+gruppe = "Hüfte"
+art = "schleimbeutel"
+zanatomy = ["Subtendinous bursa of obturator internus.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "am Ansatz des M. obturatorius internus am Femur, nicht bei jedem Menschen vorhanden" },
+]
+
+[[band]]
+id = "lig-talocalcaneum-anterius-r"
+latein = "Lig. talocalcaneum anterius"
+gruppe = "Sprunggelenke"
+zanatomy = ["Anterior talocalcaneal ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "im Sinus tarsi von der Oberseite des Calcaneus steil nach vorne oben zur Außenseite des Collum tali" },
+  { titel = "Funktion", text = "stabilisiert mit dem Lig. talocalcaneum interosseum das untere Sprunggelenk" },
+  { titel = "Klinik", text = "vor allem bei Inversionsverletzungen gefährdet" },
+]
+suchbegriffe = ["Lig. cervicale"]
+
+[[band]]
+id = "ligg-cuneonavicularia-r"
+latein = "Ligg. cuneonavicularia"
+gruppe = "Fuß"
+zanatomy = ["Dorsal cuneonavicular ligaments.r", "Plantar cuneonavicular ligaments.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Os naviculare zu den drei Ossa cuneiformia, dorsal und plantar" },
+  { titel = "Funktion", text = "stabilisieren die Articulatio cuneonavicularis" },
+]
+
+[[band]]
+id = "lig-cuboideonaviculare-r"
+latein = "Lig. cuboideonaviculare"
+gruppe = "Fuß"
+zanatomy = ["Dorsal cuboideonavicular ligament.r", "Plantar cuboideonavicular ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Os cuboideum zum Os naviculare, je ein Band dorsal und plantar" },
+]
+
+[[band]]
+id = "lig-cuneocuboideum-r"
+latein = "Lig. cuneocuboideum"
+gruppe = "Fuß"
+zanatomy = ["Dorsal cuneocuboid ligament.r", "Plantar cuneocuboid ligament.r", "Cuneocuboid interosseous ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "verbindet das Os cuneiforme laterale mit dem Os cuboideum: dorsal, plantar und dazwischen (interosseum)" },
+  { titel = "Funktion", text = "Der tiefe Anteil stabilisiert die Articulatio cuneocuboidea" },
+]
+
+[[band]]
+id = "ligg-intercuneiformia-r"
+latein = "Ligg. intercuneiformia"
+gruppe = "Fuß"
+zanatomy = ["Dorsal intercuneiform ligaments.r", "Plantar intercuneiform ligaments.r", "Intercuneiform interosseous ligaments.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "kurze Faserzüge zwischen den drei Ossa cuneiformia: dorsal, plantar und dazwischen (interossea)" },
+  { titel = "Funktion", text = "Die tiefen Anteile stützen das Quergewölbe des Fußes mit" },
+]
+
+[[band]]
+id = "ligg-cuneometatarsalia-interossea-r"
+latein = "Ligg. cuneometatarsalia interossea"
+gruppe = "Fuß"
+zanatomy = ["Cuneometatarsal interosseous ligaments.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "zwischen den einander zugewandten Flächen der Ossa cuneiformia und der Basen der Mittelfußknochen" },
+  { titel = "Funktion", text = "stabilisieren die Tarsometatarsalgelenke" },
+]
+suchbegriffe = ["Lisfranc"]
+
+[[band]]
+id = "ligg-metatarsalia-r"
+latein = "Ligg. metatarsalia"
+gruppe = "Fuß"
+zanatomy = ["Dorsal metatarsal ligaments.r", "Plantar metatarsal ligaments.r", "Metatarsal interosseous ligaments.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "quer zwischen den Basen der Mittelfußknochen II bis V: dorsal, plantar und dazwischen (interossea)" },
+  { titel = "Funktion", text = "stabilisieren mit ihren queren Zügen das Quergewölbe des Fußes" },
+]
+hinweis = "Das 3D-Modell zeigt zusätzlich Züge zwischen den Basen I und II."
+
+[[band]]
+id = "lig-metatarsale-transversum-superficiale-r"
+latein = "Lig. metatarsale transversum superficiale"
+gruppe = "Fuß"
+zanatomy = ["Superficial transverse metatarsal ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "quere Faserzüge auf Höhe der Metatarsalköpfchen, die die Plantaraponeurose verspannen" },
+  { titel = "Funktion", text = "stabilisiert das Quergewölbe des Vorfußes" },
+]
+
+[[band]]
+id = "lig-transversum-humeri-r"
+latein = "Lig. transversum humeri"
+gruppe = "Schulter"
+zanatomy = ["Transverse humeral ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "verbindet Tuberculum majus und Tuberculum minus und überbrückt den Sulcus intertubercularis" },
+  { titel = "Funktion", text = "hält die Sehne des Caput longum des M. biceps brachii im Sulcus" },
+  { titel = "Deutung", text = "Manche Autoren sehen darin nur Ausläufer des M. subscapularis oder der Gelenkkapsel" },
+]
+
+[[band]]
+id = "lig-capitis-costae-intraarticulare-r"
+latein = "Lig. capitis costae intraarticulare"
+gruppe = "Brustkorb"
+zanatomy = ["Intra-articular ligament of head of rib.r"]
+skript = false
+kapsel = "innen"
+karte = [
+  { titel = "Verlauf", text = "von der Crista capitis costae am Rippenkopf zur benachbarten Bandscheibe" },
+  { titel = "Funktion", text = "teilt das Rippenkopfgelenk in zwei Kammern" },
+  { titel = "Kapsel", text = "liegt in der Gelenkhöhle" },
+  { titel = "Vorkommen", text = "fehlt an der 1., 11. und 12. Rippe" },
+]
+hinweis = "Im 3D-Modell: die Bänder der Rippen 2 bis 10 einer Seite als eine Struktur, im Gelenk verdeckt."
+
+[[band]]
+id = "lig-pterygospinale-r"
+latein = "Lig. pterygospinale"
+gruppe = "Kopf"
+zanatomy = ["Pterygospinous ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "von der Lamina lateralis des Processus pterygoideus zur Spina ossis sphenoidalis, also innerhalb des Keilbeins" },
+  { titel = "Klinik", text = "Verknöchert es, kann es den N. mandibularis einengen oder reizen" },
+]
+
+[[band]]
+id = "lig-radioscaphocapitatum-r"
+latein = "Lig. radioscaphocapitatum"
+gruppe = "Hand"
+zanatomy = ["Radioscaphocapitate ligament.r"]
+skript = false
+kapsel = "verwachsen"
+kapseln = ["capsula-radiocarpalis-r"]
+karte = [
+  { titel = "Verlauf", text = "palmar vom unteren Ende des Radius über das Os scaphoideum zum Os capitatum" },
+  { titel = "Zuordnung", text = "gehört zum Lig. radiocarpale palmare" },
+  { titel = "Kapsel", text = "gehört zu den Bändern, die die Kapsel des Handgelenks verstärken" },
+]
+suchbegriffe = ["Lig. radiocarpale palmare"]
+
+[[band]]
+id = "lig-ulnocarpale-dorsale-r"
+latein = "Lig. ulnocarpale dorsale"
+gruppe = "Hand"
+zanatomy = ["Dorsal ulnocarpal ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "vom Processus styloideus ulnae zur Rückseite der Handwurzelknochen" },
+]
+
+[[band]]
+id = "ligg-intercarpalia-dorsalia-r"
+latein = "Ligg. intercarpalia dorsalia"
+gruppe = "Hand"
+zanatomy = ["Dorsal intercarpal ligaments.r", "Dorsal scaphotriquetral ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "quer über die Rückseite der Handwurzel, verbinden die Handwurzelknochen untereinander" },
+  { titel = "Zuordnung", text = "Teil der Bandmanschette rund um die Handwurzel" },
+]
+
+[[band]]
+id = "ligg-intercarpalia-palmaria-r"
+latein = "Ligg. intercarpalia palmaria"
+gruppe = "Hand"
+zanatomy = ["Palmar scaphotriquetral ligament.r", "Palmar lunotriquetral ligament.r", "Palmar capitohamate ligament.r", "Palmar trapezoideocapitate ligament.r", "Scaphotrapeziotrapezoidal ligament.r", "Scaphocapitate ligament.r", "Triquetrocapitate ligament.r", "Triquetrohamate ligament.r", "Pisotriquetral ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "kurze Bänder, die auf der Palmarseite die Handwurzelknochen untereinander verbinden" },
+  { titel = "Vergleich", text = "stärker als die Ligg. intercarpalia dorsalia" },
+]
+
+[[band]]
+id = "ligg-intercarpalia-interossea-r"
+latein = "Ligg. intercarpalia interossea"
+gruppe = "Hand"
+zanatomy = ["Trapeziotrapezoidal interosseous ligament.r", "Trapezoideocapitate interosseous ligament.r", "Capitohamate interosseous ligament.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "kurz und tief in den Gelenkspalten zwischen benachbarten Handwurzelknochen" },
+  { titel = "Funktion", text = "verhindern, dass die Gelenkspalten klaffen, lassen aber kleine Verschiebungen zu" },
+]
+hinweis = "Lig. scapholunatum und Lig. lunotriquetrum gehören auch dazu und haben eigene Karten. Im 3D-Modell liegen die drei gezeigten Bänder verdeckt zwischen den Knochen."
+
+[[band]]
+id = "ligg-carpometacarpalia-r"
+latein = "Ligg. carpometacarpalia"
+gruppe = "Hand"
+zanatomy = ["Dorsal carpometacarpal ligaments.r", "Palmar carpometacarpal ligaments.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "kurze, straffe Züge von der distalen Reihe der Handwurzelknochen zu den Basen der Mittelhandknochen II bis V, dorsal und palmar" },
+]
+hinweis = "Das 3D-Modell zeigt zusätzlich Züge zum Mittelhandknochen I."
+
+[[band]]
+id = "ligg-metacarpalia-r"
+latein = "Ligg. metacarpalia"
+gruppe = "Hand"
+zanatomy = ["Dorsal metacarpal ligaments.r", "Palmar metacarpal ligaments.r", "Interosseous metacarpal ligaments.r"]
+skript = false
+karte = [
+  { titel = "Verlauf", text = "kurz und straff zwischen den Basen der Mittelhandknochen II bis V: dorsal, palmar und dazwischen (interossea)" },
+  { titel = "Funktion", text = "schränken die Beweglichkeit zwischen den Mittelhandknochen ein, erlauben aber kleine Verschiebungen" },
+]
+hinweis = "Das 3D-Modell zeigt zusätzlich Züge zwischen den Basen I und II."
+
+[[band]]
+id = "vagina-tendinis-flexoris-carpi-radialis-r"
+latein = "Vagina tendinis musculi flexoris carpi radialis"
+gruppe = "Hand"
+art = "sehnenscheide"
+zanatomy = ["Tendon sheath of flexor carpi radialis.r"]
+skript = false
+karte = [
+  { titel = "Lage", text = "radial neben dem Karpaltunnel, durch Bindegewebe von ihm getrennt" },
+  { titel = "Inhalt", text = "die Sehne des M. flexor carpi radialis" },
+]
+suchbegriffe = ["Sehnenscheide des Flexor carpi radialis"]
+
+[[band]]
+id = "vagina-plantaris-fibularis-longi-r"
+latein = "Vagina plantaris tendinis musculi fibularis longi"
+gruppe = "Fuß"
+art = "sehnenscheide"
+zanatomy = ["Plantar tendon sheath of fibularis longus muscle.r"]
+skript = false
+karte = [
+  { titel = "Inhalt", text = "die Sehne des M. fibularis longus, wo sie am Os cuboideum in die Fußsohle zieht" },
+]
+bezug = ["Sehnenscheide des Fibularis longus"]
+suchbegriffe = ["Peroneussehnen", "Sehnenscheide des Fibularis longus"]

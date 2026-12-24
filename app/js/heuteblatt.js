@@ -1,0 +1,574 @@
+// Lernzentrale „Heute“: Chip unter der Suche (eingeklappt) und Glasblatt (ausgeklappt). Alle Zahlen kommen aus
+// heute.js und dem Fortschritt; hier nur Darstellung und Verdrahtung. Texte nur per textContent.
+import { kapitelFaelle, schluesselVon as fallSchluessel } from "./faelle.js";
+import { vorrat } from "./quiz.js";
+import { tagVon } from "./leitner.js";
+import { ZIELE, faelligVon, kapitelAus, kapitelSortiert, kapitelStand, schwaechen, serie, serienText, tagesStand, zielText } from "./heute.js";
+
+const SVG = "http://www.w3.org/2000/svg";
+const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
+const ZU_MS = 340; // so lange läuft das Schließen, dann `hidden`
+// Flamme als Linienzeichnung im Stil der Dock-Symbole.
+const FLAMME = "M12 2.8c.6 3.3 4.6 5.1 4.6 9.6a4.6 4.6 0 0 1-9.2 0c0-1.9.9-3.1 1.9-4 .2 1.3.9 2.1 1.7 2.3C10.4 8.3 10.6 5.2 12 2.8Z";
+
+export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = document, fenster = window }) {
+  const el = (id) => dokument.getElementById(id);
+  const chip = el("heute-chip");
+  const blatt = el("heute");
+  const inhalt = el("heute-inhalt");
+  const kapitel = kapitelAus(strukturen);
+  const alleSchluessel = vorrat(strukturen, ALLE_EBENEN).map((e) => e.schluessel);
+  const kontext = { hat: (k) => fortschritt.hat(k), karte: (k) => fortschritt.karte(k) };
+  let offen = false;
+  let schliessTimer = null;
+  let vorherErreicht = null; // erst nach dem ersten Zeichnen bekannt: „gerade erreicht“ lässt den Ring aufleuchten
+  let zeichnung = "";
+  const still = () => Boolean(fenster.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+
+  // ---------- kleine Bausteine ----------
+  function bau(tag, klasse, text) {
+    const k = dokument.createElement(tag);
+    if (klasse) k.className = klasse;
+    if (text !== undefined) k.textContent = text;
+    return k;
+  }
+  function svg(tag, attribute) {
+    const k = dokument.createElementNS(SVG, tag);
+    for (const [n, w] of Object.entries(attribute)) k.setAttribute(n, w);
+    return k;
+  }
+  function flamme() {
+    const s = svg("svg", { viewBox: "0 0 24 24", class: "heute-flamme", "aria-hidden": "true", focusable: "false" });
+    s.append(svg("path", { d: FLAMME }));
+    return s;
+  }
+  /** Ring mit Anteil 0…1 und optionaler Zahl in der Mitte; `beschriftung` ist der Text für Vorlesehilfen. */
+  function ring({ anteil, mitte, beschriftung, klasse = "", erreicht = false, sichtbar = true }) {
+    const r = bau("span", `ring ${klasse}`.trim());
+    r.setAttribute("role", "img");
+    r.setAttribute("aria-label", beschriftung);
+    r.dataset.erreicht = erreicht ? "ja" : "nein";
+    const s = svg("svg", { viewBox: "0 0 36 36", "aria-hidden": "true", focusable: "false" });
+    const breite = klasse.includes("klein") ? 5 : 3.4;
+    s.append(
+      svg("circle", { class: "ring-spur", cx: 18, cy: 18, r: 15.2, "stroke-width": breite }),
+      svg("circle", { class: "ring-fuell", cx: 18, cy: 18, r: 15.2, "stroke-width": breite, pathLength: 100 }),
+    );
+    r.append(s);
+    if (mitte !== undefined) {
+      const zahl = bau("span", "ring-zahl", mitte);
+      zahl.setAttribute("aria-hidden", "true");
+      r.append(zahl);
+    }
+    const ziel = Math.min(1, Math.max(0, anteil));
+    // Erst leer zeichnen, im nächsten Bild auf den Stand laufen lassen (Übergang im CSS); ohne Bewegung sofort.
+    r.style.setProperty("--a", still() || !sichtbar ? String(ziel) : "0");
+    if (!(still() || !sichtbar)) fenster.requestAnimationFrame(() => fenster.requestAnimationFrame(() => r.style.setProperty("--a", String(ziel))));
+    return r;
+  }
+
+  // ---------- Daten ----------
+  function lies() {
+    const jetzt = tagVon(fortschritt.jetzt());
+    const heute = fortschritt.heute();
+    const faellig = faelligVon(alleSchluessel, kontext.karte, jetzt);
+    const stand = tagesStand(heute, jetzt);
+    const s = serie(heute, jetzt);
+    const gesamtSicher = kapitel.reduce((n, k) => n + kapitelStand(k, kontext).sicher, 0);
+    const hatDaten = Object.keys(heute.log).length > 0 || gesamtSicher > 0 || alleSchluessel.some((k) => fortschritt.karte(k));
+    return { jetzt, heute, faellig, stand, serie: s, hatDaten };
+  }
+  const kapitelZeilen = () => kapitelSortiert(kapitel, (k) => kapitelStand(k, kontext)).map((k) => ({ k, ...kapitelStand(k, kontext) }));
+
+  // ---------- Chip ----------
+  function zeichneChip(d) {
+    const text = d.faellig.length ? `Heute: ${d.faellig.length} fällig` : d.hatDaten ? "Heute: nichts fällig" : "Heute · Los geht’s";
+    const teile = [text, `Tagesziel ${d.stand.antworten} von ${d.stand.ziel}`];
+    if (d.serie.tage > 0) teile.push(serienText(d.serie));
+    chip.setAttribute("aria-label", teile.join(", "));
+    const r = ring({ anteil: d.stand.anteil, klasse: "klein", beschriftung: teile[1], erreicht: d.stand.erreicht, sichtbar: false });
+    r.removeAttribute("role");
+    r.setAttribute("aria-hidden", "true");
+    r.removeAttribute("aria-label");
+    const kurz = d.faellig.length ? String(d.faellig.length) : d.hatDaten ? "0" : "Heute";
+    const kinder = [r, bau("span", "heute-chip-text", text), bau("span", "heute-chip-kurz", kurz)];
+    if (d.serie.tage > 0) {
+      const sp = bau("span", "heute-chip-serie");
+      sp.append(flamme(), dokument.createTextNode(d.serie.tage === 1 ? "1 Tag" : `${d.serie.tage} Tage`));
+      kinder.push(sp);
+    }
+    chip.replaceChildren(...kinder);
+    chip.hidden = false;
+    return r;
+  }
+
+  // ---------- Blatt ----------
+  function zeile({ ring: r, titel, sub, ebene, klasse = "", aktion, name }) {
+    const b = bau("button", `heute-zeile ${klasse}`.trim());
+    b.type = "button";
+    if (ebene) b.dataset.ebene = ebene;
+    b.dataset.fokus = name;
+    const t = bau("span");
+    t.append(titel, ...(sub ? [bau("span", "heute-sub", sub)] : []));
+    if (r) r.setAttribute("aria-hidden", "true"), r.removeAttribute("role"), r.removeAttribute("aria-label");
+    b.append(...(r ? [r] : []), t);
+    b.addEventListener("click", aktion);
+    return b;
+  }
+  const abschnitt = (titel, ...kinder) => {
+    const a = bau("section", "heute-abschnitt");
+    a.append(bau("h3", "", titel), ...kinder);
+    return a;
+  };
+
+  /** Eine Zeile „Weiter, wo du warst“ aus dem gespeicherten `zuletzt`; null, wenn es nichts (mehr) gibt. */
+  function weiterZeile(zuletzt) {
+    if (!zuletzt) return null;
+    if (zuletzt.art === "tour") {
+      const tour = atlas.touren?.liste().find((t) => t.id === zuletzt.id);
+      if (!tour) return null;
+      return zeile({ titel: bau("strong", "", tour.titel), sub: "Tour fortsetzen", klasse: "weiter", name: "weiter", aktion: () => (schliesse(), atlas.touren.starte(tour.id)) });
+    }
+    if (zuletzt.art === "quiz") {
+      const k = kapitel.find((x) => x.id === zuletzt.id);
+      const titel = k ? k.region : zuletzt.id === "faellig" ? "Fällige Karten" : "Abfrage";
+      const opt = k ? { schluessel: k.schluessel } : zuletzt.id === "faellig" ? null : {};
+      return zeile({
+        titel: bau("strong", "", titel), sub: "Letzte Quiz-Runde", klasse: "weiter", name: "weiter",
+        aktion: () => (opt ? startRunde(opt, k ? k.id : "alle") : startFaellig()),
+      });
+    }
+    const s = atlas.struktur?.(zuletzt.id);
+    if (!s || !strukturen.some((x) => x.id === s.id)) return null;
+    const em = bau("em", "", s.latein);
+    em.lang = "la";
+    return zeile({ titel: em, sub: "Zuletzt angesehen", klasse: "weiter", name: "weiter", aktion: () => (schliesse(), atlas.waehle(s.id)) });
+  }
+
+  function zeichneBlatt(d) {
+    const fokusName = dokument.activeElement?.closest?.("#heute-inhalt") ? dokument.activeElement.dataset.fokus : null;
+    const scroll = inhalt.scrollTop;
+    // Oben: Tagesziel-Ring, Satz, Zielwahl
+    const oben = bau("div", "heute-oben");
+    oben.append(
+      ring({ anteil: d.stand.anteil, mitte: String(d.stand.antworten), beschriftung: `Tagesziel: ${d.stand.antworten} von ${d.stand.ziel}`, erreicht: d.stand.erreicht, klasse: "gross" }),
+      bau("p", "heute-ziel-text", zielText(d.stand)),
+    );
+    const ziele = bau("div", "heute-ziele");
+    ziele.setAttribute("role", "group");
+    ziele.setAttribute("aria-label", "Tagesziel wählen");
+    ziele.append(bau("span", "", "Ziel am Tag"));
+    for (const z of ZIELE) {
+      const b = bau("button", "", String(z));
+      b.type = "button";
+      b.dataset.ziel = String(z);
+      b.dataset.fokus = `ziel-${z}`;
+      b.setAttribute("aria-pressed", String(z === d.heute.ziel));
+      b.addEventListener("click", () => fortschritt.setzeTagesziel(z));
+      ziele.append(b);
+    }
+    oben.append(ziele);
+    // Serie
+    const sr = bau("p", "heute-serie");
+    const st = bau("span");
+    st.append(bau("span", "", serienText(d.serie)), " ", bau("small", "", "Ein Ruhetag pro Woche ist frei.")); // eine Zeile: der Zusatz nur, wenn er passt
+    const fl = svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
+    fl.append(svg("path", { d: FLAMME }));
+    sr.append(fl, st);
+    // Wiederholen
+    const faellig = bau("div", "heute-faellig");
+    if (d.faellig.length) {
+      const n = d.faellig.length;
+      const b = bau("button", "heute-haupt", n > 10 ? `Wiederholen · 10 von ${n}` : `Wiederholen · ${n} fällig`);
+      b.type = "button";
+      b.id = "heute-wiederholen";
+      b.dataset.fokus = "wiederholen";
+      b.addEventListener("click", () => startFaellig());
+      faellig.append(b, bau("p", "", "Je 10 Fragen, zuerst die Fälligen."));
+    } else {
+      const b = bau("button", "heute-leise", d.hatDaten ? "Neue Fragen üben" : "Abfrage starten");
+      b.type = "button";
+      b.id = "heute-neu";
+      b.dataset.fokus = "neu";
+      b.addEventListener("click", () => startRunde({}, "alle"));
+      faellig.append(bau("p", "", d.hatDaten ? "Nichts fällig – gut gemacht." : "Noch nichts gelernt – such dir ein Kapitel aus oder starte eine Abfrage."), b);
+    }
+    // Übungsarten: 2×2-Kacheln direkt unter dem Tagesziel, auch am kleinen Handy ohne Scrollen zu sehen
+    const arten = bau("div", "heute-arten");
+    arten.setAttribute("role", "group");
+    arten.setAttribute("aria-label", "Übungsarten");
+    const kachel = (titel, sub, name, klasse, aktion, ebene) => {
+      const k = zeile({ titel: bau("strong", "", titel), sub, ebene, klasse: `heute-art ${klasse}`, name, aktion });
+      k.setAttribute("aria-label", `${titel} üben, ${sub}`);
+      arten.append(k);
+    };
+    if (atlas.pruefung) kachel("Mündliche Prüfung", "Zeigen, erklären", "pruefung", "pruefung-zeile", () => (schliesse({ fokus: false }), atlas.pruefung.oeffne()));
+    if (atlas.tasten?.liste().length) kachel("Tasten", "Auf der Haut", "tasten", "tast-zeile", () => (schliesse({ fokus: false }), atlas.tasten.starte()), "tasten");
+    const faelle = atlas.faelle?.liste() ?? [];
+    if (faelle.length) {
+      const offen = faelle.filter((f) => (fortschritt.karte(fallSchluessel(f.id))?.faellig ?? Infinity) <= d.jetzt).length;
+      const neue = faelle.filter((f) => !fortschritt.karte(fallSchluessel(f.id))).length;
+      const sub = offen ? `${offen} fällig · ${neue} neu` : neue ? `${neue} neu` : "Befund lesen und zeigen";
+      kachel("Fälle", sub, "faelle", "faelle-zeile", () => atlas.faelle.oeffne(), "faelle");
+    }
+    const bewegungen = atlas.bewegung?.liste?.() ?? [];
+    if (bewegungen.length) kachel("Bewegungen", "Welche Muskeln?", "bewegung", "bewegung-zeile", () => (schliesse({ fokus: false }), atlas.bewegung.uebeAlles()), "bewegung");
+    const teile = [oben, ...(arten.childElementCount ? [arten] : []), sr, faellig];
+    // Physiologie-Lektionen (Entwurf, nur mit `?physio`)
+    for (const l of atlas.physiologie?.liste() ?? []) {
+      teile.push(abschnitt("Physiologie", zeile({ titel: bau("strong", "", `Physiologie: ${l.titel}`), sub: l.kurz, klasse: "physio-zeile", name: `physio-${l.id}`, aktion: () => atlas.physiologie.oeffne(l.id) })));
+    }
+    const weiter = weiterZeile(d.heute.zuletzt);
+    if (weiter) teile.push(abschnitt("Weiter, wo du warst", weiter));
+    // Schwächen nur aus echten Antworten
+    const schwach = schwaechen(d.heute, kapitel, d.jetzt);
+    if (schwach.length) {
+      const liste = bau("div", "heute-liste");
+      for (const { kapitel: k, fehler } of schwach) {
+        const s = kapitelStand(k, kontext);
+        liste.append(
+          zeile({
+            ring: ring({ anteil: s.anteil, beschriftung: "", klasse: "klein-nicht" }), titel: bau("strong", "", k.region), ebene: k.ebene,
+            sub: `${EBENEN_TEXT[k.ebene]} · ${fehler} Fehler in 14 Tagen`, name: `schwach-${k.id}`, aktion: () => startKapitel(k),
+          }),
+        );
+      }
+      teile.push(abschnitt("Hier lohnt sich Üben", liste));
+    }
+    // Kapitel, nach Ebene gegliedert (Hick/Miller): vier einklappbare Köpfe statt einer Liste mit 42 Zeilen. Offen ist zunächst nur
+    // die Ebene mit dem angefangenen Kapitel ganz oben; was die Person von Hand auf- oder zuklappt, bleibt bei jedem Neuzeichnen.
+    const zeilen = kapitelZeilen();
+    const erste = zeilen.find((z) => z.angefangen && z.sicher < z.gesamt)?.k.ebene;
+    const gruppen = bau("div", "heute-gruppen");
+    for (const ebene of EBENEN_REIHE) {
+      const mit = zeilen.filter((z) => z.k.ebene === ebene);
+      if (!mit.length) continue;
+      const summeSicher = mit.reduce((n, z) => n + z.sicher, 0);
+      const summeGesamt = mit.reduce((n, z) => n + z.gesamt, 0);
+      const gruppe = bau("details", "heute-gruppe");
+      gruppe.dataset.ebene = ebene;
+      gruppe.open = gruppenWahl.has(ebene) ? gruppenWahl.get(ebene) : ebene === erste;
+      const kopf = bau("summary", "heute-gruppe-kopf");
+      kopf.dataset.fokus = `gruppe-${ebene}`;
+      const t = bau("span", "heute-gruppe-text");
+      t.append(bau("strong", "", EBENEN_TEXT[ebene]), bau("span", "heute-sub", `${summeSicher} von ${summeGesamt} sicher`));
+      kopf.append(ring({ anteil: summeGesamt ? summeSicher / summeGesamt : 0, beschriftung: "", klasse: "klein-nicht" }), t);
+      kopf.firstChild.removeAttribute("role");
+      kopf.firstChild.setAttribute("aria-hidden", "true");
+      kopf.firstChild.removeAttribute("aria-label");
+      kopf.addEventListener("click", () => gruppenWahl.set(ebene, !gruppe.open)); // nur echte Bedienung zählt, nicht das Vorbelegen
+      const liste = bau("div", "heute-liste");
+      for (const z of mit) {
+        const { k, sicher, gesamt, anteil } = z;
+        const r = ring({ anteil, beschriftung: `${sicher} von ${gesamt} sicher gewusst` });
+        const b = zeile({ ring: r, titel: bau("strong", "", k.region), ebene: k.ebene, sub: `${sicher} von ${gesamt} sicher`, name: `kapitel-${k.id}`, aktion: () => startKapitel(k) });
+        b.setAttribute("aria-label", `${k.titel}: ${sicher} von ${gesamt} sicher gewusst. Quiz starten`);
+        b.dataset.kapitel = k.id;
+        liste.append(b);
+      }
+      gruppe.append(kopf, liste);
+      gruppen.append(gruppe);
+    }
+    // Bewegungen (Bewegungs-Modus): ein einklappbarer Kopf wie die Ebenen, je Gelenk ein Kapitel „Bewegungen · Gelenk“
+    const bewKapitel = atlas.bewegung?.kapitel?.() ?? [];
+    if (bewKapitel.length) {
+      const stande = bewKapitel.map((k) => ({ k, ...kapitelStand(k, kontext) }));
+      const gruppe = bau("details", "heute-gruppe");
+      gruppe.dataset.ebene = "bewegung";
+      gruppe.open = gruppenWahl.has("bewegung") ? gruppenWahl.get("bewegung") : false;
+      const kopf = bau("summary", "heute-gruppe-kopf");
+      kopf.dataset.fokus = "gruppe-bewegung";
+      const sicher = stande.reduce((n, z) => n + z.sicher, 0);
+      const gesamt = stande.reduce((n, z) => n + z.gesamt, 0);
+      const t = bau("span", "heute-gruppe-text");
+      t.append(bau("strong", "", "Bewegungen üben"), bau("span", "heute-sub", `${sicher} von ${gesamt} sicher`));
+      const r = ring({ anteil: gesamt ? sicher / gesamt : 0, beschriftung: "", klasse: "klein-nicht" });
+      r.removeAttribute("role");
+      r.setAttribute("aria-hidden", "true");
+      r.removeAttribute("aria-label");
+      kopf.append(r, t);
+      kopf.addEventListener("click", () => gruppenWahl.set("bewegung", !gruppe.open));
+      const liste = bau("div", "heute-liste");
+      for (const z of stande) {
+        const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.titel), ebene: "bewegung", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `bewegung-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), atlas.bewegung.uebeKapitel(z.k.id)) });
+        b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
+        b.dataset.bewegungKapitel = z.k.id;
+        liste.append(b);
+      }
+      gruppe.append(kopf, liste);
+      gruppen.append(gruppe);
+    }
+    // Tasten (P11): ein Kopf wie die Ebenen, je Region ein Kapitel „Tasten · Region“
+    const tastKapitel = atlas.tasten?.kapitel() ?? [];
+    if (tastKapitel.length) {
+      const stande = tastKapitel.map((k) => ({ k, ...kapitelStand(k, kontext) }));
+      const gruppe = bau("details", "heute-gruppe");
+      gruppe.dataset.ebene = "tasten";
+      gruppe.open = gruppenWahl.get("tasten") ?? false;
+      const kopf = bau("summary", "heute-gruppe-kopf");
+      kopf.dataset.fokus = "gruppe-tasten";
+      const sicher = stande.reduce((n, z) => n + z.sicher, 0);
+      const gesamt = stande.reduce((n, z) => n + z.gesamt, 0);
+      const t = bau("span", "heute-gruppe-text");
+      t.append(bau("strong", "", "Tasten"), bau("span", "heute-sub", `${sicher} von ${gesamt} sicher`));
+      const r = ring({ anteil: gesamt ? sicher / gesamt : 0, beschriftung: "", klasse: "klein-nicht" });
+      r.removeAttribute("role");
+      r.setAttribute("aria-hidden", "true");
+      r.removeAttribute("aria-label");
+      kopf.append(r, t);
+      kopf.addEventListener("click", () => gruppenWahl.set("tasten", !gruppe.open));
+      const liste = bau("div", "heute-liste");
+      for (const z of stande) {
+        const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.region), ebene: "tasten", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `tasten-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), atlas.tasten.uebeKapitel(z.k.id)) });
+        b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
+        b.dataset.tastKapitel = z.k.id;
+        liste.append(b);
+      }
+      gruppe.append(kopf, liste);
+      gruppen.append(gruppe);
+    }
+    // Fälle: je Region ein Kapitel „Fälle · Region“
+    if (faelle.length) {
+      const stande = kapitelFaelle(faelle).map((k) => ({ k, ...kapitelStand(k, kontext) }));
+      const gruppe = bau("details", "heute-gruppe");
+      gruppe.dataset.ebene = "faelle";
+      gruppe.open = gruppenWahl.has("faelle") ? gruppenWahl.get("faelle") : false;
+      const kopf = bau("summary", "heute-gruppe-kopf");
+      kopf.dataset.fokus = "gruppe-faelle";
+      const sicher = stande.reduce((n, z) => n + z.sicher, 0);
+      const t = bau("span", "heute-gruppe-text");
+      t.append(bau("strong", "", "Klinische Fälle"), bau("span", "heute-sub", `${sicher} von ${faelle.length} sicher`));
+      const r = ring({ anteil: sicher / faelle.length, beschriftung: "", klasse: "klein-nicht" });
+      r.removeAttribute("role");
+      r.setAttribute("aria-hidden", "true");
+      r.removeAttribute("aria-label");
+      kopf.append(r, t);
+      kopf.addEventListener("click", () => gruppenWahl.set("faelle", !gruppe.open));
+      const liste = bau("div", "heute-liste");
+      for (const z of stande) {
+        const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.titel), ebene: "faelle", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `faelle-${z.k.id}`, aktion: () => atlas.faelle.oeffne({ region: z.k.region, direkt: true }) });
+        b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
+        b.dataset.faelleKapitel = z.k.region;
+        liste.append(b);
+      }
+      gruppe.append(kopf, liste);
+      gruppen.append(gruppe);
+    }
+    teile.push(abschnitt(`Kapitel (${kapitel.length})`, gruppen));
+    if (fortschritt.status() === "nur-sitzung" && !fortschritt.lokal()) teile.push(bau("p", "heute-hinweis", "Fortschritt wird nur bis zum Schließen gemerkt."));
+    inhalt.replaceChildren(...teile);
+    inhalt.scrollTop = scroll;
+    if (fokusName) inhalt.querySelector(`[data-fokus="${CSS.escape(fokusName)}"]`)?.focus({ preventScroll: true });
+  }
+  const EBENEN_TEXT = { knochen: "Knochen", baender: "Bänder", nerven: "Nerven", muskeln: "Muskeln" };
+  const EBENEN_REIHE = ["knochen", "baender", "nerven", "muskeln"];
+  const gruppenWahl = new Map(); // Ebene → von Hand geöffnet (true) oder geschlossen (false)
+
+  // ---------- Starten ----------
+  /** Quiz einschalten (über den Schalter, so läuft derselbe Weg wie von Hand) und die Runde starten. */
+  async function startRunde(optionen, zuletztId) {
+    const schalter = el("quiz-an");
+    if (schalter.disabled) return; // Inhalte oder 3D-Ansicht fehlen noch
+    schliesse({ fokus: false });
+    if (!schalter.checked) {
+      schalter.checked = true;
+      schalter.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (zuletztId) fortschritt.merkeZuletzt("quiz", zuletztId);
+    // Nach dem Ende (Stapelende oder Abbrechen) zurück zu Heute: Quiz aus, Blatt auf
+    atlas.quiz.setzeRundenEnde?.({
+      text: "Zurück zu Heute",
+      beiEnde: () => {
+        if (el("quiz-an").checked) {
+          el("quiz-an").checked = false;
+          el("quiz-an").dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        oeffne();
+      },
+    });
+    await atlas.quiz.starteRunde(optionen);
+  }
+  const startFaellig = () => startRunde({ schluessel: faelligVon(alleSchluessel, kontext.karte, tagVon(fortschritt.jetzt())) }, "faellig");
+  const startKapitel = (k) => startRunde({ schluessel: k.schluessel }, k.id);
+
+  // ---------- Öffnen und Schließen ----------
+  function zeichne() {
+    const d = lies();
+    const chipRing = zeichneChip(d);
+    if (vorherErreicht === false && d.stand.erreicht && !still()) {
+      chipRing.classList.add("glimmt");
+      blatt.dataset.glimmt = "ja";
+    }
+    vorherErreicht = d.stand.erreicht;
+    if (offen) {
+      zeichneBlatt(d);
+      if (blatt.dataset.glimmt === "ja") inhalt.querySelector(".heute-oben .ring")?.classList.add("glimmt");
+    }
+    blatt.dataset.glimmt = "";
+    zeichnung = JSON.stringify([d.faellig.length, d.stand, d.serie]);
+  }
+
+  function oeffne() {
+    if (offen) return;
+    clearTimeout(schliessTimer);
+    offen = true;
+    chip.setAttribute("aria-expanded", "true");
+    blatt.hidden = false;
+    blatt.style.transform = "";
+    zeichneBlatt(lies());
+    void blatt.offsetWidth; // Ausgangslage festhalten, damit der Übergang läuft
+    blatt.classList.add("da");
+    blatt.focus({ preventScroll: true });
+  }
+  function schliesse({ fokus = true } = {}) {
+    if (!offen) return;
+    offen = false;
+    chip.setAttribute("aria-expanded", "false");
+    blatt.classList.remove("da");
+    blatt.style.transform = "";
+    clearTimeout(schliessTimer);
+    schliessTimer = setTimeout(() => (blatt.hidden = true), still() ? 0 : ZU_MS);
+    if (fokus && blatt.contains(dokument.activeElement)) chip.focus({ preventScroll: true });
+  }
+
+  chip.addEventListener("click", () => (offen ? schliesse() : oeffne()));
+  el("heute-zu").addEventListener("click", () => schliesse());
+  el("heute-griff").addEventListener("click", () => schliesse());
+  dokument.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && offen && !e.defaultPrevented && !dokument.querySelector("dialog[open]")) {
+      e.preventDefault();
+      schliesse();
+    }
+  });
+  // Quiz an (von Hand) oder Tour: das Blatt weicht
+  el("quiz-an").addEventListener("change", () => schliesse({ fokus: false }));
+
+  // Nach unten ziehen schließt: das Blatt folgt dem Finger, loslassen = schließen oder zurückfedern
+  {
+    const griff = el("heute-griff");
+    let zug = null;
+    griff.addEventListener("pointerdown", (e) => {
+      zug = { y0: e.clientY, dy: 0, t: performance.now(), bewegt: false, letzte: { y: e.clientY, t: performance.now() } };
+      griff.setPointerCapture?.(e.pointerId);
+    });
+    griff.addEventListener("pointermove", (e) => {
+      if (!zug) return;
+      zug.dy = Math.max(0, e.clientY - zug.y0);
+      if (zug.dy > 6) zug.bewegt = true;
+      if (!zug.bewegt) return;
+      blatt.classList.add("zieht");
+      blatt.style.transform = `translateY(${zug.dy}px)`;
+      zug.v = (e.clientY - zug.letzte.y) / Math.max(1, performance.now() - zug.letzte.t);
+      zug.letzte = { y: e.clientY, t: performance.now() };
+    });
+    const ende = () => {
+      if (!zug) return;
+      const z = zug;
+      zug = null;
+      blatt.classList.remove("zieht");
+      if (!z.bewegt) return;
+      griff.dataset.gezogen = "ja"; // das folgende click ist kein Tipp
+      setTimeout(() => delete griff.dataset.gezogen, 0);
+      if (z.dy > 90 || (z.v ?? 0) > 0.6) return schliesse();
+      if (still()) return (blatt.style.transform = "");
+      const feder = fenster.getComputedStyle(dokument.documentElement).getPropertyValue("--feder-ruhig").trim() || "ease-out";
+      blatt.animate([{ transform: `translateY(${z.dy}px)` }, { transform: "translateY(0)" }], { duration: 450, easing: feder });
+      blatt.style.transform = "";
+    };
+    griff.addEventListener("pointerup", ende);
+    griff.addEventListener("pointercancel", ende);
+    griff.addEventListener("click", (e) => griff.dataset.gezogen === "ja" && e.stopImmediatePropagation(), true);
+  }
+
+  // ---------- Verdrahten ----------
+  // „zuletzt“ merken: gewählte Struktur (nicht im Quiz, nicht in einer Tour), Tour-Start, Runde ohne Auswahl.
+  const merkeStruktur = atlas.waehle;
+  atlas.waehle = (id, optionen) => {
+    const ok = merkeStruktur(id, optionen);
+    if (ok && id && atlas.struktur(id) && !atlas.quiz?.an() && !atlas.touren?.stand()) { // Gefäße nicht: Sie werden nie abgefragt
+      const z = fortschritt.heute().zuletzt;
+      if (!(z?.art === "struktur" && z.id === id)) fortschritt.merkeZuletzt("struktur", id);
+    }
+    return ok;
+  };
+  if (atlas.touren) {
+    const starteTour = atlas.touren.starte;
+    atlas.touren.starte = (id) => {
+      const ok = starteTour(id);
+      if (ok) {
+        fortschritt.merkeZuletzt("tour", id);
+        schliesse({ fokus: false });
+      }
+      return ok;
+    };
+  }
+  if (atlas.quiz) {
+    const starteQuiz = atlas.quiz.starteRunde;
+    atlas.quiz.starteRunde = (optionen = {}) => {
+      if (!optionen.behalte && !optionen.schluessel) fortschritt.merkeZuletzt("quiz", "alle");
+      return starteQuiz(optionen);
+    };
+  }
+  // Chip-Zeile (Handy hoch/iPad): der Heute-Chip steht (als letzter) mit Isoliert- und Region-Chip in einer gemeinsamen Flex-Zeile (.chips,
+  // Umbruch statt Überlappung; Isoliert und Region bleiben nebeneinander); passt es nicht, wird er kompakt (Ring + Zahl), dann bricht die Zeile um. Auf Desktop und im
+  // Querformat bleibt er unter der Suche im Kopf. Die Chips Zurück und Ausgeblendet (fest positioniert) rücken per --chips-versatz.
+  const chips = dokument.querySelector(".chips");
+  const kopfOrt = chip.parentElement;
+  const phoneHoch = fenster.matchMedia?.("(max-width: 899.98px) and (min-height: 501px)");
+  const handyHoch = fenster.matchMedia?.("(max-width: 699.98px) and (min-height: 501px)"); // Chip steht in der Kopfzeile
+  const kopfZeile = dokument.querySelector(".titelzeile");
+  const sichtbar = (c) => c && !c.hidden && c.offsetParent !== null;
+  function ordneChips() {
+    const imKopf = Boolean(handyHoch?.matches && kopfZeile);
+    const imChips = Boolean(!imKopf && phoneHoch?.matches && chips);
+    const ziel = imKopf ? kopfZeile : imChips ? chips : kopfOrt;
+    if (chip.parentElement !== ziel) ziel.append(chip);
+    chip.classList.remove("kompakt", "ohne-serie", "nur-ring");
+    let zeilen = 1;
+    const andere = ["isoliert", "region-chip"].some((id) => sichtbar(el(id)));
+    if (imKopf && sichtbar(chip)) {
+      // Kopfzeile: erst voller Text, passt er nicht in die Spalte neben Lupe und Quiz, Ring + Zahl.
+      const text = chip.querySelector(".heute-chip-text");
+      if (text && text.scrollWidth > text.clientWidth + 1) chip.classList.add("kompakt");
+      // Schmale Bildschirme: erst fällt die Serie weg, dann das Wort; Vorlesehilfen lesen weiter alles (aria-label).
+      for (const stufe of ["ohne-serie", "nur-ring"]) if (chip.scrollWidth > chip.clientWidth + 1) chip.classList.add(stufe);
+    } else if (imChips && sichtbar(chip)) {
+      const umbricht = () => {
+        const alle = [...chips.children].filter(sichtbar);
+        return alle.some((c) => c.offsetTop > alle[0].offsetTop + 4);
+      };
+      if (umbricht()) {
+        chip.classList.add("kompakt");
+        if (umbricht()) zeilen = 2;
+      }
+    }
+    const versatz = imChips && sichtbar(chip) && (zeilen === 2 || !andere) ? 52 : 0;
+    dokument.body.style.setProperty("--chips-versatz", `${versatz}px`);
+    dokument.body.style.setProperty("--chips-zeile2", zeilen === 2 ? "52px" : "0px");
+  }
+  if (typeof fenster.ResizeObserver === "function") {
+    const beobachter = new fenster.ResizeObserver(ordneChips);
+    [chip, ...["isoliert", "region-chip", "zurueck-chip", "weg-chip"].map(el)].forEach((c) => c && beobachter.observe(c));
+  }
+  new fenster.MutationObserver(ordneChips).observe(dokument.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
+  fenster.addEventListener("resize", ordneChips);
+  phoneHoch?.addEventListener?.("change", ordneChips);
+  handyHoch?.addEventListener?.("change", ordneChips);
+  fortschritt.beiAenderung(() => {
+    try {
+      const d = lies();
+      if (offen || chip.hidden || zeichnung !== JSON.stringify([d.faellig.length, d.stand, d.serie])) zeichne();
+    } catch (fehler) {
+      console.error("Heute nicht gezeichnet:", fehler);
+    }
+  });
+  dokument.addEventListener("visibilitychange", () => dokument.visibilityState === "visible" && zeichne());
+  fortschritt.bereit.then(() => zeichne());
+  ordneChips();
+  zeichne(); // sofort mit dem, was lokal da ist; nach `bereit` noch einmal mit dem gespeicherten Stand
+
+  return { oeffne, schliesse, offen: () => offen, zeichne, startRunde };
+}

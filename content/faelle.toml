@@ -1,0 +1,453 @@
+# Klinische Fallbeispiele für P4 „Fallbeispiele“ (Masterplan docs/masterprompt-premium.md).
+# Lesbare Fassung mit Quellen, Verworfenem und Prüfprotokoll: docs/inhalte/faelle.md
+# Prüfung: .venv/bin/python -I scripts/pruefe_faelle.py
+#
+# Felder je [[fall]]:
+#   id             eindeutig, Muster <region>-<nr>-<stichwort>
+#   titel          kurz, nennt die Lösung nicht
+#   region         obere Extremität | untere Extremität | Rumpf
+#   schwierigkeit  1 = ein Merkmal -> eine Struktur; 2 = Bild muss gedeutet werden;
+#                  3 = Kombination, Abgrenzung oder Engstelle
+#   frage          Aufgabe an die Lernenden
+#   fall           2–3 Sätze Patientensprache/Befund, ohne Lösungsnamen
+#   loesung        Struktur-IDs aus app/data/strukturen.json. Immer die RECHTE Seite
+#                  (…-r bzw. ohne Endung); die App spiegelt auf …-l. Siehe docs/inhalte/faelle.md.
+#   modus          "eine" = Tippen auf irgendeine ID der Liste zählt;
+#                  "alle" = alle IDs der Liste müssen gezeigt werden
+#   erklaerung     2–3 Sätze, eng an der Quelle
+#   quellen        "zusammenfassung <Abschnitt>" und/oder DocCheck-/Wikipedia-Link
+#   hinweis        (optional) Unsicherheit, Variante oder Abweichung der Quellen
+
+# ---------------------------------------------------------------- obere Extremität
+
+[[fall]]
+id = "oe-01-haengende-hand"
+titel = "Hängende Hand nach der Parkbank"
+region = "obere Extremität"
+schwierigkeit = 1
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Ein Mann ist nachts mit dem Oberarm über einer Parkbanklehne eingeschlafen. Seitdem hängt die Hand schlaff herab, das Handgelenk lässt sich nicht mehr anheben und der Faustschluss ist kraftlos."
+loesung = ["n-radialis-r"]
+modus = "eine"
+erklaerung = "Typisches Bild der Fallhand: Der Nerv liegt in der Mitte des Oberarms direkt dem Knochen auf und wird dort gedrückt (mittlere Lähmung, „Parkbanklähmung“). Die Handgelenksstrecker fallen aus; Triceps- und Radiusperiostreflex sind bei der oberen Radialislähmung abgeschwächt."
+quellen = ["zusammenfassung 8a Fallhand", "zusammenfassung 5b N. radialis", "https://flexikon.doccheck.com/de/Fallhand", "https://flexikon.doccheck.com/de/Nervus_radialis"]
+
+[[fall]]
+id = "oe-02-schwurhand"
+titel = "Faust schließt nicht vollständig"
+region = "obere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einer suprakondylären Humerusfraktur kann eine Patientin keine vollständige Faust mehr machen: Daumen, Zeige- und Mittelfinger bleiben gestreckt, Ring- und Kleinfinger beugen normal. Der Daumenballen ist abgemagert, die Unterarmdrehung nach innen ist geschwächt."
+loesung = ["n-medianus-r"]
+modus = "eine"
+erklaerung = "Schwurhand beim Faustschluss entsteht bei proximaler Schädigung des Nerven am Ellenbogen: Flexor pollicis longus und der radiale Anteil des Flexor digitorum profundus fallen aus, dazu Pronationsschwäche und Thenaratrophie. Ring- und Kleinfinger sind nicht betroffen."
+quellen = ["zusammenfassung 8a Schwurhand", "https://flexikon.doccheck.com/de/Schwurhand", "https://flexikon.doccheck.com/de/Medianusparese"]
+hinweis = "Die Schwurhand gilt nur für die proximale Läsion; bei distaler Läsion fällt nur die Thenarmuskulatur aus (DocCheck: Medianusparese)."
+
+[[fall]]
+id = "oe-03-krallenhand"
+titel = "Klauenstellung der Finger"
+region = "obere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einer Fraktur am inneren Knochenvorsprung des Ellenbogens stehen die Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt. Die Finger lassen sich nicht spreizen, der Kleinfinger und die Kleinfingerseite des Ringfingers sind gefühllos; beim Festhalten eines Blatts Papier gibt der Daumen nach (Froment-Zeichen)."
+loesung = ["n-ulnaris-r"]
+modus = "eine"
+erklaerung = "Krallenhand: Interossei, ulnare Lumbricales und Adductor pollicis fallen aus; bei proximaler Läsion zusätzlich Flexor carpi ulnaris und ulnarer Teil des Flexor digitorum profundus. Das Froment-Zeichen prüft die Daumenadduktion."
+quellen = ["zusammenfassung 8a Krallenhand", "https://flexikon.doccheck.com/de/Krallenhand", "https://flexikon.doccheck.com/de/Ulnarisparese"]
+
+[[fall]]
+id = "oe-04-ellenbogen-stromschlag"
+titel = "Stromschlag am Ellenbogen"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Wo liegt die Engstelle? Zeige sie."
+fall = "Eine Patientin stößt sich an der Ellenbogeninnenseite und spürt einen stromschlagartigen Schmerz, der in den Kleinfinger zieht. Seit Wochen kribbelt der Kleinfinger, später magern der Kleinfingerballen und die Räume zwischen den Mittelhandknochen ab."
+loesung = ["sulcus-nervi-ulnaris"]
+modus = "eine"
+erklaerung = "Der Nerv läuft hinter dem Epicondylus medialis in einer Rinne und ist dort tastbar („Musikantenknochen“). Druckschädigung dort heißt Ulnarisrinnensyndrom; ein Stoß löst Schmerz und ein stromschlagähnliches Gefühl aus."
+quellen = ["zusammenfassung 2b Ulna (Sulcus nervi ulnaris)", "zusammenfassung 5b N. ulnaris", "zusammenfassung 8c N. ulnaris", "https://flexikon.doccheck.com/de/Nervus_ulnaris"]
+hinweis = "Beide Engstellen am Nerven (Ellenbogenrinne und Guyon-Loge am Handgelenk) nennt die Quelle; im Modell ist nur die Rinne als eigene Struktur angelegt."
+
+[[fall]]
+id = "oe-05-nachts-kribbeln"
+titel = "Nachts kribbelnde Finger"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welcher Nerv wird wo eingeengt? Zeige Nerv und Engstelle."
+fall = "Eine Büroangestellte wacht nachts mit Schmerzen und Kribbeln in Mittel- und Ringfinger auf; später betrifft es auch Daumen und Zeigefinger. Ausschütteln bessert die Beschwerden, der Daumenballen ist abgemagert und das Flaschenzeichen ist positiv."
+loesung = ["n-medianus-r", "retinaculum-flexorum-manus-r"]
+modus = "alle"
+erklaerung = "Karpaltunnelsyndrom: Der Nerv wird unter dem Retinaculum flexorum (Lig. carpi transversum) komprimiert. Die Fingerbeuger sind nicht betroffen, weil ihre Äste vor dem Tunnel abgehen; das Flaschenzeichen prüft den Abductor pollicis brevis."
+quellen = ["zusammenfassung 8b Karpaltunnelsyndrom", "zusammenfassung 2c Hand (Retinaculum flexorum)", "https://flexikon.doccheck.com/de/Karpaltunnelsyndrom", "https://flexikon.doccheck.com/de/Medianusparese"]
+hinweis = "„Karpalband = Retinaculum flexorum (Hand)“ ist die App-Bezeichnung; DocCheck nennt als Engstelle das Ligamentum carpi transversum."
+
+[[fall]]
+id = "oe-06-fallfinger"
+titel = "Zwei Finger fallen beim Strecken zurück"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welcher Nerv ist betroffen und in welchem Muskel wird er eingeengt? Zeige beides."
+fall = "Nach einer Radiusfraktur kann ein Mann Mittel- und Ringfinger nicht mehr strecken, Zeige- und Kleinfinger strecken normal. Das Handgelenk lässt sich noch anheben, es gibt keine Gefühlsstörung, nur einen dumpfen Druckschmerz am Unterarm nahe dem Ellenbogen."
+loesung = ["n-radialis-r", "supinator-r"]
+modus = "alle"
+erklaerung = "Supinatortunnel-Syndrom (untere Radialislähmung): Der tiefe motorische Ast durchbohrt den Supinator und wird in der Supinatorloge eingeengt (Frohse-Arkade). Sensibilität und Extensor carpi radialis bleiben intakt, es fallen die langen Finger- und Daumenstrecker aus."
+quellen = ["zusammenfassung 5b N. radialis", "https://flexikon.doccheck.com/de/Supinatorsyndrom", "https://flexikon.doccheck.com/de/Nervus_radialis"]
+hinweis = "Der Ast (R. profundus / N. interosseus posterior) hat im Modell keine eigene Struktur; als Lösung gilt der Hauptnerv."
+
+[[fall]]
+id = "oe-07-fluegelschulter"
+titel = "Abstehendes Schulterblatt nach dem Rucksack"
+region = "obere Extremität"
+schwierigkeit = 2
+frage = "Welcher Muskel fällt aus und welcher Nerv versorgt ihn? Zeige beides."
+fall = "Nach einer langen Wanderung mit sehr schwerem Rucksack steht das Schulterblatt flügelartig vom Brustkorb ab, besonders beim Heben des Arms. Über die Waagerechte gelingt das Anheben nicht mehr; beim Drücken gegen eine Wand wird das Abstehen deutlich."
+loesung = ["serratus-anterior-r", "n-thoracicus-longus-r"]
+modus = "alle"
+erklaerung = "Scapula alata durch Ausfall des Serratus anterior bei Druckschädigung des N. thoracicus longus (häufigste Ursache). Seltener entsteht sie durch Ausfall des Trapezius (N. accessorius) oder der Rhomboidei und des Levator scapulae (N. dorsalis scapulae)."
+quellen = ["zusammenfassung 8a Scapula alata", "zusammenfassung 5b N. thoracicus longus", "https://flexikon.doccheck.com/de/Scapula_alata", "https://flexikon.doccheck.com/de/Nervus_thoracicus_longus"]
+hinweis = "Richtung des Abstehens: DocCheck nennt beim N. thoracicus longus „medial“, bei der Scapula alata „flügelartig“; beides meint den medialen Rand."
+
+[[fall]]
+id = "oe-08-schlaffer-arm-neugeborenes"
+titel = "Schlaffer Arm nach der Geburt"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welche große Nervenstruktur ist geschädigt? Zeige sie."
+fall = "Ein Neugeborenes liegt nach schwerer Geburt mit schlaff herabhängendem Arm in Pronation und Adduktion. Der Handgreifreflex ist auslösbar, der Bizepssehnenreflex fehlt, am Oberarm und an der Speichenseite des Unterarms fehlt die Empfindung."
+loesung = ["plexus-brachialis-r"]
+modus = "eine"
+erklaerung = "Obere Plexuslähmung (Erb-Duchenne) mit Schaden der oberen Anteile, Segmente C5–C6: Deltoideus, Biceps brachii, Teres minor u. a. fallen aus, der Handgreifreflex bleibt erhalten, weil die Handmuskeln (C8/Th1) intakt sind. Bizepssehnenreflex und Radius-Periost-Reflex fallen aus."
+quellen = ["zusammenfassung 8a Obere Plexuslähmung (Erb-Duchenne)", "https://flexikon.doccheck.com/de/Erb-L%C3%A4hmung", "https://flexikon.doccheck.com/de/Plexus_brachialis"]
+hinweis = "Segmente: C5–C6 (DocCheck) oder C4–C6 (Wikipedia, laut Zusammenfassung, Abschnitt 5b). Die Aussage, die Handmuskeln seien deshalb intakt, ist eine Ableitung aus „Handgreifreflex erhalten“ (DocCheck), nicht wörtlich zitiert."
+
+[[fall]]
+id = "oe-09-handmuskeln-gelaehmt"
+titel = "Gelähmte kleine Handmuskeln und hängendes Lid"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welche große Nervenstruktur ist geschädigt (nicht nur ein Einzelnerv)? Zeige sie."
+fall = "Ein Mann hat sich bei einem Sturz den Arm nach oben gerissen. Die kleinen Handmuskeln sind schlaff gelähmt, Kleinfingerballen und Zwischenknochenräume magern ab, die Hand steht in Krallenstellung, die Kleinfingerkante von Hand und Unterarm ist gefühllos; zusätzlich hängt das Oberlid und die Pupille ist eng (Horner-Syndrom)."
+loesung = ["plexus-brachialis-r"]
+modus = "eine"
+erklaerung = "Untere Plexuslähmung (Klumpke), Segmente C8 und Th1: Lähmung der kleinen Handmuskeln mit Atrophie und Krallenhand. Das Horner-Syndrom entsteht bei Mitbeteiligung des Halssympathikus; Ursachen sind u. a. Hyperabduktion, Geburtstrauma, Pancoast-Tumor, Skalenus-Syndrom."
+quellen = ["zusammenfassung 8a Untere Plexuslähmung (Klumpke)", "https://flexikon.doccheck.com/de/Klumpke-L%C3%A4hmung", "https://flexikon.doccheck.com/de/Plexus_brachialis"]
+hinweis = "Segmente: C8–Th1 (DocCheck: Klumpke-Lähmung) oder C7–Th1 (DocCheck: Plexus brachialis; Wikipedia, laut Zusammenfassung, Abschnitt 5b). Abgrenzung zur Ulnarislähmung: Horner und Ausdehnung der Sensibilität."
+
+[[fall]]
+id = "oe-10-schulter-abduktion"
+titel = "Schulterschmerz beim Armheben"
+region = "obere Extremität"
+schwierigkeit = 2
+frage = "Welcher Muskel ist am häufigsten betroffen? Zeige ihn."
+fall = "Ein älterer Mann hat seit Monaten Schmerzen in der Schulter, vor allem beim seitlichen Anheben des Arms (Abduktion und Elevation). Er erinnert sich an kein Trauma; der Jobe-Test ist positiv."
+loesung = ["supraspinatus-r"]
+modus = "eine"
+erklaerung = "Rotatorenmanschettenruptur: meist chronisch-degenerativ ohne Trauma, am häufigsten ist die Sehne des Supraspinatus betroffen. Der Jobe-Test prüft den Supraspinatus."
+quellen = ["zusammenfassung 8b Rotatorenmanschettenruptur", "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"]
+
+[[fall]]
+id = "oe-11-hand-nicht-vom-ruecken"
+titel = "Hand lässt sich nicht vom Rücken abheben"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welcher Muskel der Rotatorenmanschette ist betroffen? Zeige ihn."
+fall = "Eine ältere Patientin kann nach einem Sturz die Hand nicht mehr vom Rücken abheben, der Lift-Off-Test ist positiv. Auch der Belly-Press-Test gelingt nur schwach."
+loesung = ["subscapularis-r"]
+modus = "eine"
+erklaerung = "Lift-Off, Innenrotations-Lag-Zeichen und Belly-Press/Napoleon prüfen den Subscapularis, die vierte Sehne der Rotatorenmanschette. Die Ruptur ist meist degenerativ, im Alter oft nach einem Sturz."
+quellen = ["zusammenfassung 8b Rotatorenmanschettenruptur", "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"]
+
+[[fall]]
+id = "oe-12-aussenrotation-lag"
+titel = "Arm bleibt nicht in Außendrehung stehen"
+region = "obere Extremität"
+schwierigkeit = 3
+frage = "Welche beiden Muskeln der Rotatorenmanschette sind betroffen? Zeige beide."
+fall = "Ein älterer Patient hat nach einem Sturz Schulterschmerzen bei Abduktion und Elevation. Das Außenrotations-Lag-Zeichen ist positiv."
+loesung = ["infraspinatus-r", "teres-minor-r"]
+modus = "alle"
+erklaerung = "Das Außenrotations-Lag-Zeichen prüft Infraspinatus und Teres minor; der Innenrotations-Lag prüft dagegen den Subscapularis. Die Ruptur der Rotatorenmanschette verläuft meist chronisch-degenerativ."
+quellen = ["zusammenfassung 8b Rotatorenmanschettenruptur", "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"]
+
+# ---------------------------------------------------------------- untere Extremität
+
+[[fall]]
+id = "ue-01-haengender-fuss"
+titel = "Hängender Fuß nach dem Gips"
+region = "untere Extremität"
+schwierigkeit = 1
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einem zu engen Gips bis unter das Knie kann ein Mann den Fuß nicht mehr heben und setzt beim Gehen mit der Fußspitze auf; Hüfte und Knie werden stark gebeugt (Steppergang). Gefühllos sind die Außenseite des Unterschenkels und der Fußrücken, am Köpfchen des Wadenbeins besteht Druckschmerz."
+loesung = ["n-fibularis-communis-r"]
+modus = "eine"
+erklaerung = "Fallfuß/Steppergang: Der Nerv windet sich um das Collum fibulae und ist dort druckgefährdet (Gips, Überschlagen der Beine, Lagerung). Sensibilitätsstörung am lateralen Unterschenkel und Fußrücken, Druckschmerz und Tinel-Zeichen am Fibulaköpfchen."
+quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "zusammenfassung 5 Nerven (N. fibularis communis)", "https://flexikon.doccheck.com/de/Steppergang", "https://flexikon.doccheck.com/de/Peroneusparese", "https://flexikon.doccheck.com/de/Nervus_fibularis_communis"]
+hinweis = "Fallfuß kann auch bei L5-Syndrom, Ischiadicus-Schaden oder Polyneuropathie vorkommen (DocCheck)."
+
+[[fall]]
+id = "ue-02-fersengang-unmoeglich"
+titel = "Fußspitze hebt sich nicht"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welche drei Muskeln, die den Fuß und die Zehen heben, fallen aus? Zeige alle."
+fall = "Eine Patientin kann nicht auf den Fersen gehen, die Fußspitze bleibt beim Abrollen unten und schleift. Die Fußhebung gegen Widerstand ist stark geschwächt, die Wadenmuskeln arbeiten normal."
+loesung = ["tibialis-anterior-r", "extensor-digitorum-longus-r", "extensor-hallucis-longus-r"]
+modus = "alle"
+erklaerung = "Beim Fallfuß fallen Tibialis anterior, Extensor digitorum longus und Extensor hallucis longus aus (alle vom N. fibularis profundus). Geprüft werden Fußheberkraft gegen Widerstand sowie Zehenspitzen- und Fersengang."
+quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "https://flexikon.doccheck.com/de/Steppergang", "https://flexikon.doccheck.com/de/Peroneusparese"]
+
+[[fall]]
+id = "ue-03-spitzklumpfuss"
+titel = "Fuß steht nach unten und innen"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welcher Nerv ist komplett ausgefallen, und welche zwei Muskeln fallen zusätzlich zu den Fußhebern aus? Zeige alle drei."
+fall = "Nach einer Knieluxation steht der Fuß schlaff in Plantarflexion und Supination, ein Spitzklumpfuß. Er lässt sich weder heben noch nach außen kippen; die Gefühlsstörung betrifft den seitlichen Unterschenkel und den Fußrücken."
+loesung = ["n-fibularis-communis-r", "fibularis-longus-r", "fibularis-brevis-r"]
+modus = "alle"
+erklaerung = "Fällt der ganze N. fibularis communis aus, entfallen zusätzlich zu den Fußhebern (N. fibularis profundus) auch Fibularis longus und brevis (Pronatoren/Plantarflexoren). Es entsteht ein Spitzklumpfuß; Ursachen u. a. Fibulafraktur oder Knieluxation."
+quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "zusammenfassung 8c N. fibularis communis", "https://flexikon.doccheck.com/de/Nervus_fibularis_communis"]
+hinweis = "Die Funktionsrichtung der Fibularis-Muskeln (Pronation, Plantarflexion) steht in Abschnitt 3 der Zusammenfassung."
+
+[[fall]]
+id = "ue-04-trendelenburg"
+titel = "Becken sinkt beim Einbeinstand ab"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist geschädigt? Zeige ihn."
+fall = "Nach einer Spritze, die versehentlich im falschen Teil des Gesäßes gesetzt wurde, sinkt das Becken beim Stand auf dem rechten Bein zur linken Seite ab."
+loesung = ["n-gluteus-superior-r"]
+modus = "eine"
+erklaerung = "Trendelenburg-Zeichen: Beim Stand auf dem erkrankten Bein sinkt das Becken zur gesunden Seite. Der Nerv versorgt Gluteus medius, Gluteus minimus und Tensor fasciae latae (Injektionslähmung); er zieht durch das Foramen suprapiriforme."
+quellen = ["zusammenfassung 8a Trendelenburg-Zeichen", "zusammenfassung 5 Nerven (N. gluteus superior)", "https://flexikon.doccheck.com/de/Trendelenburg-Zeichen", "https://flexikon.doccheck.com/de/Nervus_gluteus_superior"]
+hinweis = "Weitere Ursachen laut DocCheck: L5-Wurzel (dann auch Fuß- und Großzehenheberschwäche), Hüftluxation, geschädigtes Hüftgelenk."
+
+[[fall]]
+id = "ue-05-duchenne-hinken"
+titel = "Watschelgang"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welche beiden Muskeln sind zu schwach? Zeige beide."
+fall = "Ein Mann mit Hüftdysplasie geht beidseits watschelnd. Im Gang sackt das Becken zur Spielbeinseite ab, während sich der Rumpf kompensatorisch zum Standbein neigt."
+loesung = ["gluteus-medius-r", "gluteus-minimus-r"]
+modus = "alle"
+erklaerung = "Duchenne-Hinken: schwache Abduktoren (Gluteus medius und minimus), der Rumpf neigt sich zum Standbein; beidseitiger Ausfall gibt den Watschelgang. Ursachen laut DocCheck u. a. Coxa valga/vara, Hüftdysplasie, Hüftluxation, Schaden des N. gluteus superior."
+quellen = ["zusammenfassung 8a Duchenne-Hinken", "zusammenfassung 8c Gluteus medius", "https://flexikon.doccheck.com/de/Duchenne-Hinken", "https://flexikon.doccheck.com/de/Musculus_gluteus_medius"]
+
+[[fall]]
+id = "ue-06-aufstehen-treppe"
+titel = "Probleme beim Aufstehen und Treppensteigen"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Muskel fällt aus und welcher Nerv versorgt ihn? Zeige beides."
+fall = "Nach einer fehlerhaften intramuskulären Injektion im Gesäß hat eine Patientin einseitig Mühe beim Aufstehen aus dem Sitzen und beim Treppensteigen. Normales Gehen gelingt weitgehend, Kribbeln besteht nicht; Streckung und Außenrotation der Hüfte sind stark geschwächt."
+loesung = ["n-gluteus-inferior-r", "gluteus-maximus-r"]
+modus = "alle"
+erklaerung = "Der Ausfall des Gluteus maximus durch den N. gluteus inferior (Injektion, Kompression) beeinträchtigt Streckung und Außenrotation der Hüfte. Normales Gehen ist weniger betroffen, weil die ischiokruralen Muskeln kompensieren."
+quellen = ["zusammenfassung 8a Ausfall Gluteus maximus", "https://flexikon.doccheck.com/de/Nervus_gluteus_inferior", "https://flexikon.doccheck.com/de/Musculus_gluteus_maximus"]
+
+[[fall]]
+id = "ue-07-knie-knickt-ein"
+titel = "Knie knickt beim Auftreten ein"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einer Operation mit Hämatom in der Leiste kann ein Patient das Knie nicht mehr strecken; das Bein knickt beim Auftreten ein, Treppensteigen ist unmöglich. Der Patellarsehnenreflex fehlt, vorne am Oberschenkel und an der Innenseite des Unterschenkels fehlt die Empfindung."
+loesung = ["n-femoralis-r"]
+modus = "eine"
+erklaerung = "Die Femoralislähmung lähmt den Quadriceps femoris und Sartorius; bei hohem Schaden fallen zusätzlich Iliopsoas und Pectineus aus. Der Patellarsehnenreflex erlischt, der N. saphenus (Innenseite des Unterschenkels) ist sensibel mitbetroffen."
+quellen = ["zusammenfassung 8a Lähmung N. femoralis", "https://flexikon.doccheck.com/de/Nervus_femoralis", "https://flexikon.doccheck.com/de/Femoralisparese"]
+
+[[fall]]
+id = "ue-08-zehengang"
+titel = "Zehengang gelingt nicht"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Nerv ist betroffen? Zeige ihn."
+fall = "Nach einer ausgedehnten Verletzung in der Kniekehle kann eine Patientin weder auf den Zehenspitzen stehen noch gehen. Der Fuß steht proniert und dorsalextendiert (Hackenfuß); Fußsohle und kurze Fußmuskeln sind mitbetroffen."
+loesung = ["n-tibialis-r"]
+modus = "eine"
+erklaerung = "Bei Schädigung in der Kniekehle fallen Triceps surae, tiefe Flexoren und alle kurzen Fußsohlenmuskeln aus (die Äste zu den ischiokruralen Muskeln gehen schon am Oberschenkel ab); Zehenstand/Zehengang sind unmöglich, der Fuß steht als Hackenfuß."
+quellen = ["zusammenfassung 8a Lähmung N. tibialis", "https://flexikon.doccheck.com/de/Nervus_tibialis"]
+hinweis = "Die Ursache „Verletzung in der Kniekehle“ im Falltext ist aus dem Verlauf (Fossa poplitea, Zusammenfassung, Abschnitt 5) abgeleitet; die Quelle nennt für die Lähmung keine bestimmte Ursache."
+
+[[fall]]
+id = "ue-09-peitschenknall"
+titel = "Peitschenknall in der Wade"
+region = "untere Extremität"
+schwierigkeit = 1
+frage = "Welche Struktur ist gerissen? Zeige sie."
+fall = "Ein 40-jähriger Hobbysportler hört beim Sprint am Wochenende einen peitschenknallartigen Knall an der Ferse. Die aktive Plantarflexion ist deutlich eingeschränkt, der Einbeinzehenstand gelingt nicht; der Thompson-Test ist positiv."
+loesung = ["tendo-calcaneus-r"]
+modus = "eine"
+erklaerung = "Achillessehnenruptur: meist Vorschädigung plus akute Überlastung (Männer 30–50), Riss typischerweise 2–6 cm oberhalb des Ansatzes am Tuber calcanei, wo die Durchblutung am schlechtesten ist. Geprüft werden Thompson-Test und Einbeinzehenstand."
+quellen = ["zusammenfassung 8b Achillessehnenruptur", "https://flexikon.doccheck.com/de/Achillessehnenruptur"]
+
+[[fall]]
+id = "ue-10-fusssohle-brennt"
+titel = "Brennende Fußsohle nach Umknicken"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welcher Nerv wird hinter dem Innenknöchel eingeengt? Zeige ihn."
+fall = "Nach einer Sprunggelenksfraktur klagt ein Mann über Schmerzen und Kribbeln an der Fußsohle und am Innenrand des Fußes, nachts und bei Belastung. Die Zehen lassen sich schlecht spreizen; an der Stelle hinter dem Innenknöchel ist das Hoffmann-Tinel-Zeichen positiv."
+loesung = ["n-tibialis-r"]
+modus = "eine"
+erklaerung = "Hinteres Tarsaltunnelsyndrom: Der Nerv wird im Tarsaltunnel (Canalis malleolaris) unter dem Retinaculum mm. flexorum komprimiert. Folgen: Schmerzen und Sensibilitätsstörungen an medialem Fußrand und Fußsohle, bei ausgeprägtem Befund Parese der kurzen Fußmuskeln (gestörte Zehenspreizung, Krallenfuß)."
+quellen = ["zusammenfassung 5 Durchtrittsstellen (Tarsaltunnel)", "zusammenfassung 8c N. tibialis", "https://flexikon.doccheck.com/de/Tarsaltunnelsyndrom", "https://flexikon.doccheck.com/de/Nervus_tibialis"]
+hinweis = "Der Tarsaltunnel selbst (Retinaculum mm. flexorum pedis) ist im Modell keine eigene Struktur; als Lösung gilt der Nerv. Das vordere Tarsaltunnelsyndrom betrifft dagegen den N. fibularis profundus (DocCheck)."
+
+[[fall]]
+id = "ue-11-meralgia"
+titel = "Brennen an der Oberschenkelaußenseite"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welcher rein sensible Nerv ist betroffen? Zeige ihn."
+fall = "Ein Patient hat brennende, stechende Missempfindungen an der Außenseite des Oberschenkels bis oberhalb des Knies, die bei längerem Stehen und Überstrecken des Beins zunehmen und bei Hüftbeugung nachlassen. Zwei Querfinger medial der Spina iliaca anterior superior besteht Druckschmerz; Kraft und Reflexe sind normal."
+loesung = ["n-cutaneus-femoris-lateralis-r"]
+modus = "eine"
+erklaerung = "Meralgia paraesthetica: Kompression des N. cutaneus femoris lateralis (L2–L3) unter dem Leistenband bzw. beim Durchtritt zwischen den Fasern der schrägen Bauchmuskeln. Der Nerv ist rein sensibel und versorgt die Haut an der Außenseite des Oberschenkels; deshalb gibt es keine Lähmung."
+quellen = ["zusammenfassung 5 Nerven (N. cutaneus femoris lateralis)", "https://flexikon.doccheck.com/de/Meralgia_paraesthetica"]
+hinweis = "Die Klinik (Meralgia paraesthetica) steht nicht in Abschnitt 8 der Zusammenfassung, sondern wurde ergänzend bei DocCheck und Wikipedia gelesen; „keine Lähmung“ folgt aus „rein sensibel“."
+
+[[fall]]
+id = "ue-12-lachman"
+titel = "Knie gibt beim Sport nach"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welche Struktur ist verletzt? Zeige sie."
+fall = "Eine Fußballspielerin erleidet beim Drehen im Sprint einen Knieschmerz mit Erguss. Später gibt das Knie immer wieder nach (Giving-way); der Lachman-Test ist positiv."
+loesung = ["lig-cruciatum-anterius-r"]
+modus = "eine"
+erklaerung = "Der Lachman-Test ist der wichtigste Test für das vordere Kreuzband, das Godfrey-Zeichen prüft das hintere. Kreuzbandrisse sind meist Sportverletzungen; häufig sind Kombinationsverletzungen mit Menisken und Seitenbändern, Spätfolge ist die Kniearthrose."
+quellen = ["zusammenfassung 8b Kreuzbandriss", "https://flexikon.doccheck.com/de/Kreuzbandruptur"]
+
+[[fall]]
+id = "ue-13-steinmann"
+titel = "Gelenkspaltschmerz und Blockade im Knie"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welche Struktur ist wahrscheinlich geschädigt? Zeige sie."
+fall = "Ein junger Mann hat sich beim Drehen unter Belastung das Knie verletzt. Er hat Schmerz am Gelenkspalt, spürt ein Schnappen und das Knie lässt sich zeitweise weder beugen noch strecken. Bei Steinmann-I-Test entsteht der Schmerz bei Außenrotation."
+loesung = ["meniscus-medialis-r"]
+modus = "eine"
+erklaerung = "Beim Steinmann-I-Zeichen weist Schmerz bei Außenrotation auf den Innenmeniskus, bei Innenrotation auf den Außenmeniskus. Der mediale Meniskus ist häufiger betroffen, weil er weniger beweglich ist; die Einklemmung führt zur Gelenkblockade."
+quellen = ["zusammenfassung 8b Meniskusläsion", "https://flexikon.doccheck.com/de/Menisksl%C3%A4sion"]
+
+[[fall]]
+id = "ue-14-unhappy-triad"
+titel = "Skiunfall mit Dreifachverletzung"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welche drei Strukturen bilden die „Unhappy Triad“? Zeige alle drei."
+fall = "Ein Skifahrer stürzt mit verdrehtem Knie. Es besteht Erguss, Schmerz an der Innenseite des Kniegelenks und ein Gefühl der Instabilität beim Gehen."
+loesung = ["meniscus-medialis-r", "lig-collaterale-tibiale-r", "lig-cruciatum-anterius-r"]
+modus = "alle"
+erklaerung = "Die „Unhappy Triad“ ist die Kombination aus Innenmeniskus, Innenband (Lig. collaterale tibiale) und vorderem Kreuzband. Häufigste Kombinationsverletzung bei Kreuzbandriss und Meniskusläsion."
+quellen = ["zusammenfassung 8b Meniskusläsion / Kreuzbandriss", "https://flexikon.doccheck.com/de/Menisksl%C3%A4sion"]
+hinweis = "Der Unfallhergang „Skisturz“ ist als Beispiel gewählt; die Quelle nennt nur die Struktur-Kombination."
+
+[[fall]]
+id = "ue-15-umknicken-aussen"
+titel = "Krachen beim Umknicken nach außen"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welches Band reißt zuerst? Zeige es."
+fall = "Ein Mann knickt beim Laufen mit dem Fuß nach außen um (Supination und Adduktion) und hört ein Krachen. Das Sprunggelenk schwillt an, ein Bluterguss entsteht, Auftreten ist kaum möglich; der Talus lässt sich nach vorn verschieben."
+loesung = ["lig-talofibulare-anterius-r"]
+modus = "eine"
+erklaerung = "Die Außenbandruptur ist die häufigste Bandverletzung; zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten. Zum Ausschluss einer Fraktur wird geröntgt."
+quellen = ["zusammenfassung 8b Außenbandruptur OSG", "https://flexikon.doccheck.com/de/Au%C3%9Fenbandruptur"]
+hinweis = "DocCheck nennt die drei Außenbänder im Text beim „unteren“ Sprunggelenk, die Untersuchung aber am „oberen“ Sprunggelenk."
+
+[[fall]]
+id = "ue-16-bein-verkuerzt-aussen"
+titel = "Verkürztes, nach außen gedrehtes Bein nach Sturz"
+region = "untere Extremität"
+schwierigkeit = 1
+frage = "Welcher Knochenabschnitt ist gebrochen? Zeige ihn."
+fall = "Eine 82-jährige Frau mit Osteoporose stürzt in der Wohnung. Das rechte Bein ist verkürzt und nach außen gedreht, Stauchungsschmerz in der Leiste. Im Röntgenbild liegt die Bruchlinie zwischen Hüftkopf und Trochanteren."
+loesung = ["collum-femoris"]
+modus = "eine"
+erklaerung = "Schenkelhalsfraktur: Das Bein steht verkürzt und außenrotiert (Zug der Glutealmuskeln am Trochanter major). Je größer die Dislokation (Garden I–IV, Pauwels I–III), desto höher das Risiko einer Femurkopfnekrose; hohes Thromboserisiko."
+quellen = ["zusammenfassung 8b Schenkelhalsfraktur", "https://flexikon.doccheck.com/de/Schenkelhalsfraktur"]
+
+[[fall]]
+id = "ue-17-gesaessschwellung-ischias"
+titel = "Ischiasschmerz bei Schwellung im Gesäß"
+region = "untere Extremität"
+schwierigkeit = 3
+frage = "Welcher Muskel reizt welchen Nerv? Zeige beide."
+fall = "Eine Frau hat Schmerzen im Gesäß mit Ausstrahlung ins Bein. Im Gesäß tastet man eine tennisballgroße, harte Schwellung; das Lasègue-Zeichen ist positiv."
+loesung = ["piriformis-r", "n-ischiadicus-r"]
+modus = "alle"
+erklaerung = "Piriformis-Syndrom: Irritation des N. ischiadicus durch den Piriformis; eine tennisballgroße Schwellung im Gesäß kann auf eine Piriformis-Kontraktur hinweisen. Der Nerv zieht durch das Foramen infrapiriforme unter dem Gluteus maximus nach unten."
+quellen = ["zusammenfassung 8c Piriformis, N. ischiadicus", "https://flexikon.doccheck.com/de/Musculus_piriformis", "https://flexikon.doccheck.com/de/Nervus_ischiadicus"]
+hinweis = "Die tennisballgroße Schwellung nennt DocCheck im Artikel Gluteus maximus als möglichen Hinweis."
+
+[[fall]]
+id = "ue-18-leistenschmerz-adduktion"
+titel = "Leistenschmerz nach Richtungswechsel"
+region = "untere Extremität"
+schwierigkeit = 2
+frage = "Welcher Muskel ist am ehesten verletzt? Zeige ihn."
+fall = "Ein Fußballer hat nach schnellen Richtungswechseln Leistenschmerz, der sich verstärkt, wenn er das Bein gegen Widerstand nach innen zieht. Am Schambein besteht ein Ansatzschmerz."
+loesung = ["adductor-longus-r"]
+modus = "eine"
+erklaerung = "Der Adductor longus ist vor allem bei schnellen Richtungswechseln verletzungsanfällig (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis); der Adductor brevis ist häufig mitbetroffen; der Leistenschmerz nimmt bei Adduktion gegen Widerstand zu."
+quellen = ["zusammenfassung 8c Adductor longus / brevis", "https://flexikon.doccheck.com/de/Musculus_adductor_longus", "https://flexikon.doccheck.com/de/Musculus_adductor_brevis"]
+
+# ---------------------------------------------------------------- Rumpf
+
+[[fall]]
+id = "rumpf-01-ruecken-bein"
+titel = "Rückenschmerz mit Ausstrahlung ins Bein"
+region = "Rumpf"
+schwierigkeit = 2
+frage = "Dieser Befund tritt zu etwa 90 % in zwei Höhen der Lendenwirbelsäule auf. Zeige die drei beteiligten Knochen."
+fall = "Eine Frau hat Rückenschmerz mit Ausstrahlung ins Bein, dazu eine Gefühlsstörung und eine Schwäche im zugehörigen Versorgungsgebiet des Beins. Das Lasègue-Zeichen ist positiv; Blasen- und Mastdarmfunktion sind ungestört."
+loesung = ["vertebra-l4", "vertebra-l5", "os-sacrum"]
+modus = "alle"
+erklaerung = "Bandscheibenvorfall: Nucleus pulposus komprimiert eine Nervenwurzel (Radikulopathie mit radikulärem Schmerz, Sensibilitätsstörung, Parese). An der LWS liegen 90 % in LWK 4/5 und LWK 5/SWK 1; Lasègue-, Bragard- und Neri-Zeichen sind die Tests."
+quellen = ["zusammenfassung 8b Bandscheibenvorfall", "https://flexikon.doccheck.com/de/Bandscheibenvorfall"]
+hinweis = "Welche Wurzel (L5, S1) welches Dermatom und welchen Kennmuskel betrifft, steht nicht in den Quellen und ist bewusst nicht Teil des Falls. Konus-Kauda-Syndrom (Reithosenanästhesie, Inkontinenz) wird in der Erklärung nicht ausgeführt."
+
+[[fall]]
+id = "rumpf-02-nacken-arm"
+titel = "Nackenschmerz mit Armbeschwerden"
+region = "Rumpf"
+schwierigkeit = 2
+frage = "An der Halswirbelsäule betrifft dieser Befund meist zwei Wirbel. Zeige sie."
+fall = "Ein Mann hat Nackenschmerzen mit Ausstrahlung in den Arm, dazu Sensibilitätsstörung und Parese im Versorgungsgebiet. Eine Nervenwurzel ist gereizt, das Rückenmark ist nicht betroffen."
+loesung = ["vertebra-c6", "vertebra-c7"]
+modus = "alle"
+erklaerung = "Beim Bandscheibenvorfall an der HWS ist meist die Höhe HWK 6/7 betroffen. Viele Vorfälle sind symptomlos; bei Wurzelreizung entsteht eine Radikulopathie, bei Druck auf das Rückenmark kommen weitere Ausfälle hinzu."
+quellen = ["zusammenfassung 8b Bandscheibenvorfall", "https://flexikon.doccheck.com/de/Bandscheibenvorfall"]
+hinweis = "Die Quelle nennt nur die Höhe („meist HWK 6/7“), keine Wurzel-Zuordnung. Der Falltext ist aus dem allgemeinen Radikulopathie-Bild gebaut."
+
+[[fall]]
+id = "rumpf-03-unterbauch-beugen"
+titel = "Schmerz im Unterbauch beim Beinheben"
+region = "Rumpf"
+schwierigkeit = 2
+frage = "Welche beiden Muskeln werden bei diesem Zeichen angespannt? Zeige beide."
+fall = "Ein Jugendlicher hat Bauchschmerzen. Beim Beugen des rechten Oberschenkels (gegen Widerstand) verstärkt sich der Schmerz im rechten Unterbauch; die Ärztin denkt an eine Blinddarmentzündung."
+loesung = ["psoas-major-r", "iliacus-r"]
+modus = "alle"
+erklaerung = "Psoas-Zeichen: Schmerz im rechten Unterbauch beim Beugen des Oberschenkels weist auf eine Appendizitis hin. Der Iliopsoas besteht aus Psoas major und Iliacus; weitere Klinik: Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz), Bursitis."
+quellen = ["zusammenfassung 8c Iliopsoas", "https://flexikon.doccheck.com/de/Musculus_iliopsoas", "https://de.wikipedia.org/wiki/Musculus_iliopsoas", "https://flexikon.doccheck.com/de/Psoaszeichen"]
+hinweis = "DocCheck nennt beim Psoas-Zeichen nur den Psoas major, Wikipedia den ganzen Iliopsoas. Die Zuordnung zur Appendizitis ist nicht Teil der Lösung."
+
+[[fall]]
+id = "rumpf-04-schulter-haengt"
+titel = "Hängende Schulter mit abstehendem Schulterblatt"
+region = "Rumpf"
+schwierigkeit = 3
+frage = "Welcher Nerv ist betroffen und welche drei Anteile des Muskels fallen aus? Zeige alle."
+fall = "Bei einem Patienten hängt die Schulter, das Schulterblatt steht seitlich verschoben und sein innerer Rand steht vom Brustkorb ab. Bei Armhebung wird das deutlicher, das Hochziehen der Schulter gegen Widerstand ist schwach; es besteht keine Rucksack-Anamnese."
+loesung = ["n-accessorius-r", "trapezius-descendens-r", "trapezius-transversa-r", "trapezius-ascendens-r"]
+modus = "alle"
+erklaerung = "Seltenere Ursache der Scapula alata: Ausfall des Trapezius bei Schaden des N. accessorius (Schulterblatt nach lateral, medialer Rand steht ab). Der Ramus externus (C1–C5/6) versorgt den Muskel; häufiger ist die Scapula alata durch den Serratus anterior (N. thoracicus longus)."
+quellen = ["zusammenfassung 8a Scapula alata", "zusammenfassung 5b N. accessorius", "https://flexikon.doccheck.com/de/Scapula_alata"]
+hinweis = "Die Quelle nennt keinen Auslöser, deshalb steht im Falltext keine Ursache. Das Trapezius-Feld ist in der App in drei Teile gegliedert."

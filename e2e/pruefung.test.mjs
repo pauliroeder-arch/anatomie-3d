@@ -1,0 +1,358 @@
+// Mündliche Prüfung üben: Ablauf mit getippten Antworten, Zeigen-Schritt, Rückmeldung, Ende, ohne window.claude und mit
+// nachgebildetem tts/sample. Die Uhr läuft echt, es wird nie gewartet.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp } from "./hilfen.mjs";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+async function oeffne(t, { zufall = 0.99, claude = false, breite = 390, hoehe = 844, kontext = {} } = {}) {
+  const g = await oeffneApp(browser, server.url, {
+    breite, hoehe, kontext: { hasTouch: true, reducedMotion: "reduce", ...kontext },
+    vorher: async (seite) => {
+      await seite.addInitScript(({ zufall, claude }) => {
+        localStorage.setItem("atlas.willkommen.gesehen", "1");
+        window.__quizZufall = () => zufall;
+        window.__aufrufe = { speak: [], sample: [] };
+        if (claude) {
+          window.claude = {
+            use: async (name) => {
+              if (name === "tts") return { speak: async (text) => void window.__aufrufe.speak.push(text), stop: () => {} };
+              if (name === "sample") {
+                const f = async (anfrage) => (window.__aufrufe.sample.push(anfrage), { text: "Dein Ansatz stimmt, der Ursprung fehlt." });
+                return f;
+              }
+              return null;
+            },
+          };
+        }
+      }, { zufall, claude });
+    },
+  });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  return g;
+}
+const sauber = ({ konsolenfehler, fremde }) => {
+  assert.deepEqual(konsolenfehler, []);
+  assert.deepEqual(fremde, []);
+};
+async function startePruefung(seite, { dauer = 5 } = {}) {
+  await seite.locator("#heute-chip").click();
+  await seite.locator("#heute.da").waitFor();
+  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.locator("#pruefung.da").waitFor();
+  await seite.locator("[data-thema=kapitel]").click();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator(`[data-dauer="${dauer}"]`).click();
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+}
+
+test("Ablauf ohne window.claude: Fragen, freie Antworten, Rückmeldung, Ende-Übersicht mit Wiederholen", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  assert.equal(await seite.evaluate(() => "claude" in window), false);
+  await startePruefung(seite);
+  assert.equal(await seite.locator("#pruefung-mic").count(), 0); // kein Diktat ohne Fähigkeit
+  assert.equal(await seite.locator("#pruefung-spricht").count(), 0); // headless: keine deutsche Stimme
+  let fragen = 0;
+  let gesehenLuecke = false;
+  for (let i = 0; i < 40 && (await seite.locator("#pruefung").getAttribute("data-phase")) === "gespraech"; i++) {
+    const frage = await seite.locator("#pruefung-frage").innerText();
+    assert.ok(frage.length > 3);
+    if (/Was ist das\?/.test(frage)) {
+      const ziel = await seite.evaluate(() => window.__atlas.pruefung.aktuell().struktur.latein);
+      await seite.locator("#pruefung-antwort").fill(ziel);
+    } else await seite.locator("#pruefung-antwort").fill("Ursprung Becken, Ansatz Femur");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-rueck").waitFor();
+    const text = await seite.locator("#pruefung-rueck").innerText();
+    assert.ok(text.length > 5);
+    if (/fehlt/.test(text)) gesehenLuecke = true;
+    fragen += 1;
+    await seite.locator("#pruefung-weiter").click();
+  }
+  assert.ok(fragen >= 3, `Fragen: ${fragen}`);
+  assert.ok(gesehenLuecke);
+  assert.equal(await seite.locator("#pruefung").getAttribute("data-phase"), "ende");
+  assert.match(await seite.locator(".pruef-prozent").innerText(), /Kernbegriffe getroffen: \d+\s%/);
+  assert.ok((await seite.locator(".pruef-uzeile").count()) >= 1);
+  assert.equal(await seite.locator("#pruefung").innerText().then((x) => /Note|Punkte/.test(x)), false);
+  assert.ok(await seite.locator("#pruefung-wiederholen").isVisible());
+  await seite.locator("#pruefung-wiederholen").click();
+  await seite.locator("#quiz-an:checked").waitFor({ state: "attached" });
+  assert.equal(await seite.locator("#pruefung").isHidden(), true);
+  sauber(g);
+});
+
+test("Zeigen-Schritt: Tippen auf das Ziel zählt, „Weiß ich nicht“ zeigt das Ziel", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0 });
+  const { seite } = g;
+  await startePruefung(seite, { dauer: 10 });
+  assert.match(await seite.locator("#pruefung-frage").innerText(), /Zeigen Sie mir/);
+  const key = await seite.evaluate(() => window.__atlas.pruefung.aktuell().schritt.ziele[0]);
+  await seite.evaluate((k) => window.__atlas.pruefung.zeigen.tippeSchluessel(k), key);
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.equal(await seite.locator("#pruefung-rueck .pruef-feld").getAttribute("data-sicher"), "ja");
+  await seite.locator("#pruefung-weiter").click();
+  // nächste Frage des Gesprächs ist eine freie Antwort
+  await seite.locator("#pruefung-antwort").waitFor();
+  await seite.locator("#pruefung-weiss-nicht").click();
+  assert.match(await seite.locator("#pruefung-rueck").innerText(), /fehlt/);
+  sauber(g);
+});
+
+test("Zeigen: „Weiß ich nicht“ gilt als nicht gewusst und zeigt das Ziel", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0 });
+  const { seite } = g;
+  await startePruefung(seite);
+  await seite.locator("#pruefung-weiss-nicht").click();
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.equal(await seite.locator("#pruefung-rueck .pruef-feld").getAttribute("data-sicher"), "nein");
+  sauber(g);
+});
+
+test("Mit nachgebildetem tts und sample: Prüfer spricht, ausführliche Rückmeldung schickt nur Frage, Antwort, Kartenzeilen", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { claude: true });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.pruefeFaehigkeiten());
+  await seite.locator("#heute-chip").click();
+  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.locator("#pruefung-spricht").check();
+  await seite.locator("[data-thema=kapitel]").click();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  assert.ok((await seite.evaluate(() => window.__aufrufe.speak)).length >= 1);
+  await seite.locator("#pruefung-antwort").fill("Trochanter minor");
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-sample").click();
+  await seite.locator(".pruef-ki", { hasText: "Dein Ansatz stimmt" }).waitFor();
+  const anfrage = (await seite.evaluate(() => window.__aufrufe.sample))[0];
+  assert.match(anfrage, /Kartenzeilen:/);
+  assert.match(anfrage, /Antwort: Trochanter minor/);
+  assert.match(anfrage, /Ergänze nichts/);
+  assert.doesNotMatch(anfrage, /pauliroeder|@/);
+  sauber(g);
+});
+
+test("Mitnehmen: U, A, I auf „Was ist das?“ genannt – keine Verwechslung, später nicht erneut gefragt", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await seite.locator("#heute-chip").click();
+  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.locator("[data-thema=kapitel]").click();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  // erste Frage ist „Was ist das?“; die Karte des gefragten Muskels liefert die Antwort auf U, A und I
+  const zeilen = await seite.evaluate(() => {
+    const s = window.__atlas.pruefung.aktuell().struktur;
+    const w = (f) => (s.kern.find((z) => z.startsWith(`**${f}:**`)) ?? "").replace(/^\*\*[^*]+\*\*\s*/, "");
+    return `Ursprung ${w("U")}, Ansatz ${w("A")}, Innervation ${w("I")}`;
+  });
+  await seite.locator("#pruefung-antwort").fill(zeilen);
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.equal(await seite.locator("#pruefung-rueck .pruef-zeile.verwechslung").count(), 0);
+  assert.ok((await seite.locator("#pruefung-rueck .pruef-vorab .pruef-zeile").count()) >= 1);
+  await seite.locator("#pruefung-weiter").click();
+  await seite.locator("#pruefung-vorab").waitFor();
+  assert.doesNotMatch(await seite.locator("#pruefung-frage").innerText(), /Nennen Sie Ursprung/);
+  sauber(g);
+});
+
+/** Kugel um die gefragte Struktur auf dem Bildschirm und Oberkante des Blatts (CSS-px). */
+const lageDerFrage = (seite) =>
+  seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const s = window.__atlas.pruefung.aktuell().struktur;
+    const { mitte, radius } = v.rahmenVonObjekten([s.id]);
+    const p = v.bildschirmPosition(mitte);
+    const h = v.container.clientHeight;
+    const tan = Math.tan((v.kamera.fov * Math.PI) / 360);
+    const px = (radius / v.kamera.position.distanceTo(p.punkt ?? v.steuerung.target) / tan) * (h / 2);
+    const b = document.getElementById("pruefung").getBoundingClientRect();
+    return { x: p.x, y: p.y, px, blatt: b.top, blattLinks: b.left, dock: document.querySelector("#ebenen .dock-leiste")?.getBoundingClientRect().right ?? 0, hoehe: innerHeight };
+  });
+
+for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 375, 667], ["Handy quer", 852, 393]]) {
+  test(`Der gefragte Knochen bleibt ganz über dem Blatt, auch bei der Rückmeldung (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const { seite } = await oeffne(t, { breite, hoehe });
+    await seite.locator("#heute-chip").click();
+    await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+    await seite.locator("[data-thema=kapitel]").click();
+    await seite.locator("#pruefung-kapitel").selectOption({ label: "Knochen · Becken" });
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage").waitFor();
+    const pruefe = async (phase) => {
+      await seite.waitForTimeout(500);
+      const l = await lageDerFrage(seite);
+      t.diagnostic(`${phase}: Mitte ${l.y.toFixed(0)}, Radius ${l.px.toFixed(0)}, Blatt ab ${l.blatt.toFixed(0)}`);
+      // Hochformat: oben liegt die Kopfleiste (40 px); Handy quer: über dem freien Kasten steht nichts
+      assert.ok(l.y - l.px >= (hoehe > 500 ? 40 : 0), `${phase}: oben abgeschnitten (${JSON.stringify(l)})`);
+      // Handy quer: Das Blatt steht rechts daneben, das Modell hat die ganze Höhe zwischen Dock und Blatt.
+      if (hoehe <= 500) assert.ok(l.x + l.px <= l.blattLinks + 4 && l.x - l.px >= l.dock - 4 && l.y + l.px <= l.hoehe, `${phase}: verdeckt (${JSON.stringify(l)})`);
+      else assert.ok(l.y + l.px <= l.blatt + 4, `${phase}: liegt hinter dem Blatt (${JSON.stringify(l)})`);
+    };
+    await pruefe("Frage");
+    await seite.locator("#pruefung-antwort").fill("Femur");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-rueck").waitFor();
+    await pruefe("Rückmeldung");
+  });
+}
+
+/** Liegt die gefragte Struktur ganz im freien Teil: über dem Blatt, oder links davon, wenn es daneben steht? */
+async function pruefeFrei(seite, was, { tippt = false } = {}) {
+  await seite.waitForTimeout(500);
+  const l = await lageDerFrage(seite);
+  const breite = await seite.evaluate(() => innerWidth);
+  if (l.hoehe <= 500 && !tippt) assert.ok(l.x + l.px <= l.blattLinks + 4 && l.x - l.px >= l.dock - 4 && l.y + l.px <= l.hoehe, `${was}: verdeckt (${JSON.stringify(l)})`);
+  else assert.ok(l.y - l.px >= -4 && l.y + l.px <= l.blatt + 4 && l.x > 0 && l.x < breite, `${was}: liegt hinter dem Blatt (${JSON.stringify(l)})`);
+}
+
+for (const [geraet, breite, hoehe, tastaturPx] of [
+  ["Fenster 1280", 1280, 800], ["Fenster 1728", 1728, 1050], ["Fenster 1920", 1920, 1080], ["Fenster 2560", 2560, 1300],
+  ["iPad hoch", 820, 1180, 400], ["iPad quer", 1180, 820, 420], ["Handy hoch", 393, 852, 336], ["Handy quer", 852, 393, 200],
+]) {
+  test(`Der gefragte Knochen bleibt frei: ${geraet}${tastaturPx ? ", mit Tastatur und nach dem Drehen" : ""}`, { timeout: 90_000 }, async (t) => {
+    const { seite } = await oeffne(t, { breite, hoehe });
+    await seite.evaluate(() => window.__atlas.pruefung.oeffne({ fokus: "os-coxae-r" }));
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage").waitFor();
+    await pruefeFrei(seite, "Frage");
+    if (!tastaturPx) return;
+    await tastatur(seite, tastaturPx);
+    await pruefeFrei(seite, "Tastatur offen", { tippt: true });
+    await tastatur(seite, 0);
+    await pruefeFrei(seite, "Tastatur zu");
+    await seite.setViewportSize({ width: hoehe, height: breite });
+    await pruefeFrei(seite, "gedreht");
+    await seite.setViewportSize({ width: breite, height: hoehe });
+    await pruefeFrei(seite, "zurückgedreht");
+  });
+}
+
+const HANDYS = [["iPhone 15", 393, 852], ["iPhone SE", 375, 667]];
+const hoeheVon = (seite, sel) => seite.locator(sel).evaluate((e) => e.getBoundingClientRect().height);
+
+for (const [geraet, breite, hoehe] of HANDYS) {
+  test(`Kompaktes Blatt: niedrig, eine Kopfreihe, Textfeld wächst mit (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe });
+    const { seite } = g;
+    await startePruefung(seite);
+    const blatt = await hoeheVon(seite, "#pruefung");
+    assert.ok(blatt <= 230, `Blatt bei der Frage ${blatt.toFixed(0)} px`);
+    // Titel nur noch für Vorlesehilfen, ✕ weg, Zähler, Zeit und „Beenden“ in einer Reihe
+    assert.ok((await hoeheVon(seite, "#pruefung-titel")) <= 1);
+    assert.equal(await seite.locator("#pruefung-zu").isVisible(), false);
+    const mitte = (sel) => seite.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
+    const zeit = await mitte("#pruefung-zeit");
+    assert.ok(Math.abs(zeit - (await mitte("#pruefung-beenden"))) < 6);
+    assert.ok((await mitte("#pruefung-band")) > zeit);
+    const vorher = await hoeheVon(seite, "#pruefung-antwort");
+    assert.ok(vorher <= 52, `Textfeld anfangs ${vorher} px`);
+    await seite.locator("#pruefung-antwort").fill("eins\nzwei\ndrei\nvier\nfünf");
+    const nachher = await hoeheVon(seite, "#pruefung-antwort");
+    assert.ok(nachher > vorher && nachher <= hoehe * 0.3 + 1, `Textfeld nachher ${nachher} px`);
+    // Rückmeldung: ohne eigenes Textfeld, „Weiter“ ganz sichtbar, ohne deckenden Kasten darunter
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-rueck").waitFor();
+    assert.equal(await seite.locator("#pruefung-antwort").count(), 0);
+    const l = await seite.evaluate(() => {
+      const w = document.getElementById("pruefung-weiter");
+      const r = w.getBoundingClientRect();
+      return { oben: r.top, unten: r.bottom, blatt: document.getElementById("pruefung").getBoundingClientRect().bottom, grund: getComputedStyle(w.parentElement).backgroundColor };
+    });
+    assert.ok(l.oben > 0 && l.unten <= Math.min(l.blatt, hoehe), JSON.stringify(l));
+    assert.equal(l.grund, "rgba(0, 0, 0, 0)");
+    // Ende: Titel und ✕ wieder da
+    await seite.locator("#pruefung-beenden").click();
+    assert.ok((await hoeheVon(seite, "#pruefung-titel")) > 10);
+    assert.ok(await seite.locator("#pruefung-zu").isVisible());
+    assert.equal(await seite.locator("#pruefung-weiter").count(), 0);
+    assert.equal(await seite.locator("#pruefung-zeit").count(), 0);
+    sauber(g);
+  });
+}
+
+test("Ebenen-Leiste: am Handy hoch während des Gesprächs aus, danach wieder da, quer am iPad immer da", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { breite: 393, hoehe: 852 });
+  const { seite } = g;
+  const ebenen = seite.locator("#ebenen");
+  assert.ok(await ebenen.isVisible());
+  await startePruefung(seite);
+  assert.equal(await ebenen.isVisible(), false);
+  // ohne Leiste sitzt das Blatt am unteren Rand
+  assert.ok((await seite.locator("#pruefung").evaluate((e) => innerHeight - e.getBoundingClientRect().bottom)) <= 20);
+  // gedreht mitten in der Frage: Leiste wieder da, ohne das Blatt zu überlappen
+  await seite.setViewportSize({ width: 852, height: 393 });
+  assert.ok(await ebenen.isVisible());
+  const ueber = await seite.evaluate(() => {
+    const a = document.querySelector("#ebenen .dock-leiste").getBoundingClientRect();
+    const b = document.getElementById("pruefung").getBoundingClientRect();
+    return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+  });
+  assert.equal(ueber, false);
+  await seite.setViewportSize({ width: 393, height: 852 });
+  assert.equal(await ebenen.isVisible(), false);
+  await seite.locator("#pruefung-beenden").click();
+  assert.ok(await ebenen.isVisible());
+  sauber(g);
+
+  const quer = await oeffne(t, { breite: 1194, hoehe: 834 });
+  await startePruefung(quer.seite);
+  assert.ok(await quer.seite.locator("#ebenen").isVisible());
+  sauber(quer);
+});
+
+/** Bildschirmtastatur nachbilden: der sichtbare Teil der Seite wird um `px` kleiner (0 = zu). */
+const tastatur = (seite, px) =>
+  seite.evaluate((px) => {
+    Object.defineProperty(window.visualViewport, "height", { configurable: true, get: () => window.innerHeight - px });
+    window.visualViewport.dispatchEvent(new Event("resize"));
+  }, px);
+
+for (const [geraet, breite, hoehe, px] of [["iPhone SE", 375, 667, 300], ["iPhone 15", 393, 852, 336]]) {
+  test(`Tastatur offen: Frage, Feld und Knöpfe sichtbar, der Muskel darüber auch (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe });
+    const { seite } = g;
+    await startePruefung(seite);
+    await tastatur(seite, px);
+    for (let frage = 1; frage <= 2; frage++) {
+      await seite.waitForTimeout(500);
+      const k = await seite.evaluate(() => {
+        const r = (id) => document.getElementById(id).getBoundingClientRect();
+        return { blatt: r("pruefung").top, blattUnten: r("pruefung").bottom, inhalt: r("pruefung-inhalt").bottom, frage: r("pruefung-frage").top, knopf: r("pruefung-weiss-nicht").bottom };
+      });
+      assert.ok(k.blattUnten <= hoehe - px, JSON.stringify(k));
+      assert.ok(k.frage >= k.blatt && k.knopf <= k.inhalt + 1, `Knöpfe abgeschnitten: ${JSON.stringify(k)}`);
+      const l = await lageDerFrage(seite);
+      t.diagnostic(`Frage ${frage}: Blatt ab ${k.blatt.toFixed(0)}, Muskel ${(l.y - l.px).toFixed(0)}–${(l.y + l.px).toFixed(0)}`);
+      assert.ok(k.blatt >= 124, JSON.stringify(k));
+      assert.ok(l.y - l.px >= -4 && l.y + l.px <= k.blatt + 4, `Muskel nicht frei: ${JSON.stringify(l)}`);
+      if (process.env.BILD) await seite.screenshot({ path: `${process.env.BILD}/tast-${breite}-${frage}.png` });
+      if (frage === 2) break;
+      await seite.locator("#pruefung-weiss-nicht").click();
+      await seite.locator("#pruefung-weiter").click();
+      await seite.locator("#pruefung-antwort").waitFor();
+    }
+    await tastatur(seite, 0);
+    await seite.locator(".kopf").waitFor({ state: "visible" });
+    sauber(g);
+  });
+}

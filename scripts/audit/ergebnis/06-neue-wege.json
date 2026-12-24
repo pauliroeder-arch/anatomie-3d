@@ -1,0 +1,213 @@
+{
+ "se": {
+  "willkommen": {
+   "offen": true,
+   "h": 567,
+   "vh": 667,
+   "scrollbar": true,
+   "fokus": "willkommen-zu",
+   "knoepfe": [
+    " 44x44 y107",
+    "Los geht’s – tippe e 287x121 y448",
+    "Touren in der SucheG 287x82 y538",
+    "QuizStrukturen am Mo 287x82 y628"
+   ]
+  },
+  "willkommenLayout": {
+   "vw": 375,
+   "vh": 667,
+   "scrollX": false,
+   "klein": [],
+   "umbruch": [
+    {
+     "el": "#willkommen-los „Los geht’s – tippe etwas a“",
+     "zeilen": 3,
+     "h": 121
+    },
+    {
+     "el": "#willkommen-suche „Touren in der SucheGeführt“",
+     "zeilen": 2,
+     "h": 82
+    },
+    {
+     "el": "#willkommen-quiz „QuizStrukturen am Modell w“",
+     "zeilen": 2,
+     "h": 82
+    }
+   ],
+   "ueberRand": []
+  },
+  "nachEscape": {
+   "offen": false,
+   "fokus": "BODY"
+  },
+  "gestenHilfe": false,
+  "regionChip": "Region-Knopf nicht gefunden",
+  "nervKarte": {
+   "marker": [
+    "Foramen infrapiriforme"
+   ],
+   "text": "N. ischiadicus\n\nrechts\n\nIsolieren\nSegmente: L4–S3\nVerlauf: Durch das Foramen infrapiriforme, unter dem Gluteus maximus nach unten\nEngstellen\nForamen infrapirifo"
+  },
+  "markerTipp": "locator.tap: Timeout 3000ms exceeded.",
+  "nachMarker": {
+   "auswahl": "n-ischiadicus-r",
+   "kartenText": "N. ischiadicus\n\nrechts\n\nIsolieren\nSegmente: L4–S3\nVerlauf: Durch das Foramen infrapiriforme, unter d"
+  },
+  "fokus": {
+   "quizLeiste": true,
+   "fokusKnopf": false,
+   "stand": "Fokus: Femur · Frage 1 von 10 · 0 von 65 geschafft",
+   "ring": false
+  },
+  "fokusLayout": {
+   "vw": 375,
+   "vh": 667,
+   "scrollX": false,
+   "klein": [
+    {
+     "el": "button.quiz-schritt „Name“",
+     "w": 58,
+     "h": 36
+    },
+    {
+     "el": "button.quiz-schritt „Ursprung“",
+     "w": 81,
+     "h": 36
+    },
+    {
+     "el": "button.quiz-schritt „Ansatz“",
+     "w": 66,
+     "h": 36
+    },
+    {
+     "el": "button.quiz-schritt „Innervation“",
+     "w": 94,
+     "h": 36
+    }
+   ],
+   "umbruch": [],
+   "ueberRand": []
+  },
+  "konsolenfehler": []
+ },
+ "i15q": {
+  "willkommen": {
+   "offen": true,
+   "h": 334,
+   "vh": 393,
+   "scrollbar": true,
+   "fokus": "willkommen-zu",
+   "knoepfe": [
+    " 44x44 y86",
+    "Los geht’s – tippe e 558x64 y300",
+    "Touren in der SucheG 558x64 y372",
+    "QuizStrukturen am Mo 558x64 y444"
+   ]
+  },
+  "willkommenLayout": {
+   "vw": 852,
+   "vh": 393,
+   "scrollX": false,
+   "klein": [],
+   "umbruch": [],
+   "ueberRand": []
+  },
+  "nachEscape": {
+   "offen": false,
+   "fokus": "BODY"
+  },
+  "gestenHilfe": false,
+  "regionChip": "Region-Knopf nicht gefunden",
+  "nervKarte": {
+   "marker": [
+    "Foramen infrapiriforme"
+   ],
+   "text": "N. ischiadicus\n\nrechts\n\nIsolieren\nSegmente: L4–S3\nVerlauf: Durch das Foramen infrapiriforme, unter dem Gluteus maximus nach unten\nEngstellen\nForamen infrapirifo"
+  },
+  "nachMarker": {
+   "auswahl": "n-ischiadicus-r",
+   "kartenText": "N. ischiadicus\n\nrechts\n\nIsolieren\nSegmente: L4–S3\nVerlauf: Durch das Foramen infrapiriforme, unter d"
+  },
+  "fokus": {
+   "quizLeiste": true,
+   "fokusKnopf": false,
+   "stand": "Fokus: Femur · Frage 1 von 10 · 0 von 65 geschafft",
+   "ring": true
+  },
+  "fokusLayout": {
+   "vw": 852,
+   "vh": 393,
+   "scrollX": false,
+   "klein": [
+    {
+     "el": "button.quiz-schritt „Name“",
+     "w": 58,
+     "h": 36
+    },
+    {
+     "el": "button.quiz-schritt „Ansatz“",
+     "w": 66,
+     "h": 36
+    }
+   ],
+   "umbruch": [],
+   "ueberRand": []
+  },
+  "konsolenfehler": []
+ },
+ "ipadq": {
+  "willkommen": {
+   "offen": true,
+   "h": 439,
+   "vh": 834,
+   "scrollbar": false,
+   "fokus": "willkommen-zu",
+   "knoepfe": [
+    " 44x44 y254",
+    "Los geht’s – tippe e 558x64 y468",
+    "Touren in der SucheG 558x64 y540",
+    "QuizStrukturen am Mo 558x64 y612"
+   ]
+  },
+  "willkommenLayout": {
+   "vw": 1194,
+   "vh": 834,
+   "scrollX": false,
+   "klein": [],
+   "umbruch": [],
+   "ueberRand": []
+  },
+  "nachEscape": {
+   "offen": false,
+   "fokus": "BODY"
+  },
+  "gestenHilfe": false,
+  "regionChip": "Region-Knopf nicht gefunden",
+  "nervKarte": {
+   "marker": [
+    "Foramen infrapiriforme"
+   ],
+   "text": "N. ischiadicus\n\nrechts\n\nIsolieren\nSegmente: L4–S3\nVerlauf: Durch das Foramen infrapiriforme, unter dem Gluteus maximus nach unten\nEngstellen\nForamen infrapirifo"
+  },
+  "nachMarker": {
+   "auswahl": "n-ischiadicus-r",
+   "kartenText": "N. ischiadicus\n\nrechts\n\nIsolieren\nSegmente: L4–S3\nVerlauf: Durch das Foramen infrapiriforme, unter d"
+  },
+  "fokus": {
+   "quizLeiste": true,
+   "fokusKnopf": false,
+   "stand": "Fokus: Femur · Frage 1 von 10 · 0 von 65 geschafft",
+   "ring": true
+  },
+  "fokusLayout": {
+   "vw": 1194,
+   "vh": 834,
+   "scrollX": false,
+   "klein": [],
+   "umbruch": [],
+   "ueberRand": []
+  },
+  "konsolenfehler": []
+ }
+}

@@ -1,0 +1,296 @@
+// Gefäßebene: Lage der korrigierten Gefäße zu ihren Nachbarn, gemessen an den ausgelieferten Modellen.
+// Belege und Messwerte vor der Korrektur stehen in pipeline/gefaesslage.py, für die Nerven in pipeline/nervenlage.py.
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+const modelle = {};
+before(async () => {
+  for (const name of ["gefaesse", "nerven", "muskeln", "knochen"]) {
+    const datei = await readFile(new URL(`../app/models/${name}.glb`, import.meta.url));
+    const puffer = datei.buffer.slice(datei.byteOffset, datei.byteOffset + datei.byteLength);
+    modelle[name] = (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(puffer, "")).scene;
+    modelle[name].updateMatrixWorld(true);
+  }
+});
+
+/** Dreiecke eines Modellteils als [a, b, c] in mm; links gespiegelt, damit überall „mehr“ bei −x lateral heißt. */
+const speicher = new Map();
+function dreiecke(modell, id) {
+  if (speicher.has(id)) return speicher.get(id);
+  const aus = [];
+  const spiegel = id.endsWith("-l") ? -1 : 1;
+  modelle[modell].getObjectByName(id).traverse((netz) => {
+    if (!netz.isMesh) return;
+    const ort = netz.geometry.getAttribute("position");
+    const punkte = Array.from({ length: ort.count }, (_, i) => {
+      const v = new THREE.Vector3().fromBufferAttribute(ort, i).applyMatrix4(netz.matrixWorld).multiplyScalar(1000);
+      v.x *= spiegel;
+      return v;
+    });
+    const index = netz.geometry.index.array;
+    for (let i = 0; i < index.length; i += 3) aus.push([punkte[index[i]], punkte[index[i + 1]], punkte[index[i + 2]]]);
+  });
+  assert.ok(aus.length, `${id} hat ein Netz`);
+  speicher.set(id, aus);
+  return aus;
+}
+const ecken = (modell, id) => dreiecke(modell, id).flat();
+
+/** Umrisspunkte des Schnitts mit der waagerechten Ebene auf dieser Höhe (mm). */
+function schnitt(modell, id, hoehe) {
+  const aus = [];
+  for (const d of dreiecke(modell, id))
+    for (let i = 0; i < 3; i += 1) {
+      const a = d[i], b = d[(i + 1) % 3];
+      if ((a.y - hoehe) * (b.y - hoehe) < 0) aus.push(a.clone().lerp(b, (hoehe - a.y) / (b.y - a.y)));
+    }
+  return aus;
+}
+const abstand = (a, b) => Math.min(...a.map((p) => Math.min(...b.map((q) => p.distanceTo(q)))));
+const mitteX = (punkte) => (Math.min(...punkte.map((p) => p.x)) + Math.max(...punkte.map((p) => p.x))) / 2;
+
+const mitteZ = (punkte) => (Math.min(...punkte.map((p) => p.z)) + Math.max(...punkte.map((p) => p.z))) / 2;
+
+/** Steckt der Punkt im Netz? Zählt Durchstöße eines Strahls nach +z. */
+function steckt(p, netz) {
+  let zahl = 0;
+  for (const [a, b, c] of netz) {
+    const seite = (q, r) => (r.x - q.x) * (p.y - q.y) - (r.y - q.y) * (p.x - q.x);
+    const u = seite(b, c), v = seite(c, a), w = seite(a, b);
+    if (!((u > 0 && v > 0 && w > 0) || (u < 0 && v < 0 && w < 0))) continue;
+    if ((u * a.z + v * b.z + w * c.z) / (u + v + w) > p.z) zahl += 1;
+  }
+  return zahl % 2 === 1;
+}
+
+/** Abstand eines Punkts zur Oberfläche des Netzes in mm (zu den Dreiecken, nicht nur zu den Ecken). */
+const zurFlaeche = (p, netz) => {
+  const q = new THREE.Vector3();
+  return Math.min(...netz.map((d) => new THREE.Triangle(...d).closestPointToPoint(p, q).distanceTo(p)));
+};
+
+/** Luft zwischen Nerv und Gefäß auf dieser Höhe in mm; 0, wenn das eine im anderen steckt. */
+function luft(nerv, gefaess, hoehe) {
+  const [n, g] = [schnitt("nerven", nerv, hoehe), schnitt("gefaesse", gefaess, hoehe)];
+  assert.ok(n.length && g.length, `${nerv} und ${gefaess} auf Höhe ${hoehe}`);
+  const ineinander = n.some((p) => steckt(p, dreiecke("gefaesse", gefaess))) || g.some((p) => steckt(p, dreiecke("nerven", nerv)));
+  return ineinander ? 0 : abstand(n, g);
+}
+
+for (const s of ["r", "l"]) {
+  test(`V. jugularis interna liegt am ganzen Hals lateral der Arterie und berührt sie nicht (${s})`, () => {
+    for (let hoehe = 1441; hoehe <= 1551; hoehe += 10) {
+      const vene = schnitt("gefaesse", `v-jugularis-interna-${s}`, hoehe);
+      const arterie = schnitt("gefaesse", `${hoehe < 1486 ? "a-carotis-communis" : "a-carotis-interna"}-${s}`, hoehe);
+      assert.ok(mitteX(vene) < mitteX(arterie) - 4, `Höhe ${hoehe}: Vene ${mitteX(vene)}, Arterie ${mitteX(arterie)}`);
+      assert.ok(abstand(vene, arterie) > 1.5, `Höhe ${hoehe}: Abstand ${abstand(vene, arterie)}`);
+    }
+  });
+
+  test(`A. axillaris endet am Unterrand des M. teres major, dort beginnt die A. brachialis (${s})`, () => {
+    const achsel = ecken("gefaesse", `a-axillaris-${s}`);
+    const ende = achsel.reduce((a, b) => (b.y < a.y ? b : a));
+    const muskel = ecken("muskeln", `teres-major-${s}`).filter((p) => Math.abs(p.x - ende.x) < 4);
+    const unterrand = Math.min(...muskel.map((p) => p.y));
+    assert.ok(Math.abs(ende.y - unterrand) < 6, `Ende ${ende.y}, Unterrand ${unterrand}`);
+    assert.ok(abstand([ende], ecken("gefaesse", `a-brachialis-${s}`)) < 1);
+  });
+
+  test(`A. profunda brachii: Abgang unter dem M. teres major, dann eng am N. radialis, ohne Knochen (${s})`, () => {
+    const tief = ecken("gefaesse", `a-profunda-brachii-${s}`);
+    const humerus = ecken("knochen", `humerus-${s}`).map((p) => p.y);
+    const abgang = Math.max(...tief.map((p) => p.y));
+    const mitte = (Math.min(...humerus) + Math.max(...humerus)) / 2;
+    assert.ok(abgang < 1294 && abgang > mitte + 30, `Abgang ${abgang}, Mitte des Humerus ${mitte}`);
+    for (let hoehe = 1261; hoehe >= 1141; hoehe -= 10) {
+      const a = abstand(schnitt("gefaesse", `a-profunda-brachii-${s}`, hoehe), schnitt("nerven", `n-radialis-${s}`, hoehe));
+      assert.ok(a < 6, `Höhe ${hoehe}: ${a} mm neben dem Nerv`);
+    }
+    const knochen = dreiecke("knochen", `humerus-${s}`);
+    assert.equal(tief.filter((p) => steckt(p, knochen) && abstand([p], knochen.flat()) > 1).length, 0);
+  });
+
+  test(`Tiefer Fußsohlenbogen: unter den Basen der Mittelfußknochen, verbunden mit der A. dorsalis pedis (${s})`, () => {
+    const bogen = ecken("gefaesse", `a-plantaris-lateralis-${s}`);
+    const basis = (n) => Math.min(...ecken("knochen", `os-metatarsi-${n}-${s}`).map((p) => p.z));
+    const vorn = bogen.reduce((a, b) => (b.z > a.z ? b : a));
+    assert.ok(vorn.z > Math.max(basis(1), basis(2)), `Bogen bis z ${vorn.z}, Basen ${basis(1)} und ${basis(2)}`);
+    // Ende zwischen I und II, nicht am medialen Fußrand
+    const auf = (n) => mitteX(ecken("knochen", `os-metatarsi-${n}-${s}`).filter((p) => Math.abs(p.z - vorn.z) < 5));
+    assert.ok(vorn.x < auf(1) && vorn.x > auf(2), `Ende x ${vorn.x}, Metatarsale I ${auf(1)}, II ${auf(2)}`);
+    assert.ok(Math.max(...bogen.filter((p) => p.z > 0).map((p) => p.x)) < auf(1));
+    const ruecken = ecken("gefaesse", `a-dorsalis-pedis-${s}`);
+    assert.ok(abstand([vorn], ruecken) < 2.5, `Lücke zur A. dorsalis pedis ${abstand([vorn], ruecken)}`);
+    for (const n of [1, 2, 3, 4, 5]) {
+      const knochen = dreiecke("knochen", `os-metatarsi-${n}-${s}`);
+      for (const id of ["a-plantaris-lateralis", "a-dorsalis-pedis"])
+        assert.equal(ecken("gefaesse", `${id}-${s}`).filter((p) => steckt(p, knochen) && abstand([p], knochen.flat()) > 1).length, 0, `${id} in ${n}`);
+    }
+  });
+
+  test(`Trigonum femorale: von lateral nach medial N., A., V. femoralis (${s})`, () => {
+    for (let hoehe = 855; hoehe >= 755; hoehe -= 10) {
+      const [nerv, arterie, vene] = [["nerven", "n"], ["gefaesse", "a"], ["gefaesse", "v"]].map(([m, k]) => schnitt(m, `${k}-femoralis-${s}`, hoehe));
+      const lage = `Höhe ${hoehe}: N ${mitteX(nerv)}, A ${mitteX(arterie)}, V ${mitteX(vene)}`;
+      assert.ok(nerv.length && Math.max(...nerv.map((p) => p.x)) < mitteX(arterie) - 2, lage); // Stamm und Hautast
+      assert.ok(Math.min(...nerv.map((p) => p.x)) < mitteX(arterie) - 9, lage); // Stamm
+      assert.ok(mitteX(arterie) < mitteX(vene) - 3, lage);
+      for (const gefaess of [arterie, vene]) assert.ok(abstand(nerv, gefaess) > 1, `${lage}, Abstand ${abstand(nerv, gefaess)}`);
+    }
+  });
+
+  test(`N. saphenus: im Adduktorenkanal lateral der Arterie, vor dem Hiatus adductorius nach medial (${s})`, () => {
+    for (let hoehe = 755; hoehe >= 645; hoehe -= 10) {
+      const nerv = schnitt("nerven", `n-saphenus-${s}`, hoehe), arterie = schnitt("gefaesse", `a-femoralis-${s}`, hoehe);
+      assert.ok(mitteX(nerv) < mitteX(arterie) - 5, `Höhe ${hoehe}: N ${mitteX(nerv)}, A ${mitteX(arterie)}`);
+    }
+    const unten = [schnitt("nerven", `n-saphenus-${s}`, 585), schnitt("gefaesse", `a-femoralis-${s}`, 585)];
+    assert.ok(mitteX(unten[0]) > mitteX(unten[1]) + 5 && mitteZ(unten[0]) > mitteZ(unten[1]), "bei 585 medial und vor der Arterie");
+    for (let hoehe = 851; hoehe >= 581; hoehe -= 5)
+      for (const k of ["a", "v"]) {
+        const a = abstand(schnitt("nerven", `n-saphenus-${s}`, hoehe), schnitt("gefaesse", `${k}-femoralis-${s}`, hoehe));
+        assert.ok(a > 0.1, `Höhe ${hoehe}: ${a} mm neben ${k}-femoralis`);
+      }
+  });
+
+  test(`N. femoralis: Äste hängen am Stamm, nichts steckt im Femur (${s})`, () => {
+    const stamm = ecken("nerven", `n-femoralis-${s}`);
+    const oben = ecken("nerven", `n-saphenus-${s}`).reduce((a, b) => (b.y > a.y ? b : a));
+    assert.ok(abstand([oben], stamm) < 2, `Lücke ${abstand([oben], stamm)}`);
+    const femur = dreiecke("knochen", `femur-${s}`);
+    for (const id of ["n-femoralis", "n-saphenus"])
+      assert.equal(ecken("nerven", `${id}-${s}`).filter((p) => p.y > 580 && p.y < 870 && steckt(p, femur)).length, 0, id);
+  });
+
+  test(`N. ulnaris: medial neben A. axillaris und A. brachialis bis zur Oberarmmitte, danach hinter ihr (${s})`, () => {
+    const arterie = (hoehe) => `${hoehe > 1294 ? "a-axillaris" : "a-brachialis"}-${s}`;
+    for (let hoehe = 1386; hoehe >= 1216; hoehe -= 5) {
+      const nerv = schnitt("nerven", `n-ulnaris-${s}`, hoehe), gefaess = schnitt("gefaesse", arterie(hoehe), hoehe);
+      const lage = `Höhe ${hoehe}: N ${mitteX(nerv)}, A ${mitteX(gefaess)}`;
+      assert.ok(mitteX(nerv) > mitteX(gefaess) + 1, lage);
+      const a = luft(`n-ulnaris-${s}`, arterie(hoehe), hoehe);
+      assert.ok(a > 0.2 && a < 8, `${lage}, Luft ${a}`);
+      const vene = `${hoehe > 1294 ? "v-axillaris" : "v-basilica"}-${s}`;
+      if (schnitt("gefaesse", vene, hoehe).length) assert.ok(luft(`n-ulnaris-${s}`, vene, hoehe) > 0.2, `${lage}, ${vene}`);
+    }
+    for (let hoehe = 1206; hoehe >= 1136; hoehe -= 10)
+      assert.ok(mitteZ(schnitt("nerven", `n-ulnaris-${s}`, hoehe)) < mitteZ(schnitt("gefaesse", arterie(hoehe), hoehe)) - 8, `Höhe ${hoehe}`);
+  });
+
+  test(`N. ulnaris: hängt am Plexus und läuft nicht durch Muskelbäuche des Oberarms (${s})`, () => {
+    const nerv = ecken("nerven", `n-ulnaris-${s}`).filter((p) => p.y > 1200);
+    const oben = nerv.reduce((a, b) => (b.y > a.y ? b : a));
+    assert.ok(abstand([oben], ecken("nerven", `plexus-brachialis-${s}`)) < 1.5);
+    for (const id of ["coracobrachialis", "biceps-brachii-caput-breve", "triceps-brachii-caput-mediale", "latissimus-dorsi"]) {
+      const muskel = dreiecke("muskeln", `${id}-${s}`);
+      const tief = Math.max(0, ...nerv.filter((p) => steckt(p, muskel)).map((p) => zurFlaeche(p, muskel)));
+      assert.ok(tief < 1, `${id}: ${tief} mm tief`); // anliegen darf er
+    }
+  });
+
+  test(`N. medianus: oben lateral, unten medial der A. brachialis, beim Kreuzen berühren sie sich nicht (${s})`, () => {
+    const x = (hoehe) => mitteX(schnitt("nerven", `n-medianus-${s}`, hoehe)) - mitteX(schnitt("gefaesse", `a-brachialis-${s}`, hoehe));
+    for (const hoehe of [1285, 1255, 1225]) assert.ok(x(hoehe) < -3, `Höhe ${hoehe}: ${x(hoehe)}`);
+    for (const hoehe of [1185, 1165, 1135]) assert.ok(x(hoehe) > 3, `Höhe ${hoehe}: ${x(hoehe)}`);
+    for (let hoehe = 1236; hoehe >= 1161; hoehe -= 5)
+      for (const id of ["a-brachialis", "v-basilica"]) {
+        const a = luft(`n-medianus-${s}`, `${id}-${s}`, hoehe);
+        assert.ok(a > 0.2, `Höhe ${hoehe}: ${a} mm neben ${id}`);
+      }
+  });
+
+  test(`Kniekehle: von oberflächlich nach tief N. tibialis, V. poplitea, A. poplitea, ohne Durchdringung (${s})`, () => {
+    for (let hoehe = 466; hoehe >= 416; hoehe -= 5) {
+      const vene = schnitt("gefaesse", `v-poplitea-${s}`, hoehe), arterie = schnitt("gefaesse", `a-poplitea-${s}`, hoehe);
+      const alle = schnitt("nerven", `n-tibialis-${s}`, hoehe); // dazu der N. cutaneus surae medialis weiter hinten
+      const nah = alle.reduce((a, b) => (abstand([b], vene) < abstand([a], vene) ? b : a));
+      const nerv = alle.filter((p) => p.distanceTo(nah) < 3);
+      const lage = `Höhe ${hoehe}: N ${mitteZ(nerv)}, V ${mitteZ(vene)}, A ${mitteZ(arterie)}`;
+      assert.ok(mitteZ(nerv) < Math.min(mitteZ(vene), mitteZ(arterie)) - 2.5, lage);
+      if (hoehe > 420) assert.ok(mitteZ(vene) < mitteZ(arterie), lage); // darunter zieht die Vene schon nach vorn
+      assert.ok(luft(`n-tibialis-${s}`, `v-poplitea-${s}`, hoehe) > 0.2, lage);
+      assert.ok(luft(`n-tibialis-${s}`, `a-poplitea-${s}`, hoehe) > 0.2, lage);
+    }
+  });
+
+  test(`N. ischiadicus und A. glutea inferior laufen nebeneinander, nicht ineinander (${s})`, () => {
+    for (let hoehe = 896; hoehe >= 836; hoehe -= 4) {
+      const a = luft(`n-ischiadicus-${s}`, `a-glutea-inferior-${s}`, hoehe);
+      assert.ok(a > 0.1, `Höhe ${hoehe}: ${a} mm`);
+    }
+  });
+}
+
+/** Wie viele getrennte Ringe hat das Gefäß auf dieser Höhe? Umrisspunkte, die höchstens `weit` mm auseinanderliegen, gehören zusammen. */
+function ringe(id, hoehe, weit) {
+  const offen = schnitt("gefaesse", id, hoehe);
+  let zahl = 0;
+  while (offen.length) {
+    zahl += 1;
+    const rand = [offen.pop()];
+    while (rand.length) {
+      const p = rand.pop();
+      for (let i = offen.length - 1; i >= 0; i -= 1) if (p.distanceTo(offen[i]) <= weit) rand.push(...offen.splice(i, 1));
+    }
+  }
+  return zahl;
+}
+
+for (const s of ["r", "l"]) {
+  test(`V. saphena magna: ein einziger lückenloser Stamm vom Fußrand bis zur V. femoralis (${s})`, () => {
+    const id = `v-saphena-magna-${s}`;
+    const alle = ecken("gefaesse", id);
+    const oben = alle.reduce((a, b) => (b.y > a.y ? b : a));
+    assert.ok(oben.y > 850 && abstand([oben], ecken("gefaesse", `v-femoralis-${s}`)) < 5, `Mündung bei ${oben.y}`);
+    for (let hoehe = 71; hoehe <= 841; hoehe += 5) assert.equal(ringe(id, hoehe, 4), 1, `Höhe ${hoehe}`);
+    // vor dem Malleolus medialis, am Knie auf der medialen Seite
+    const mitteZ = (punkte) => punkte.reduce((summe, p) => summe + p.z, 0) / punkte.length;
+    const tibia = schnitt("knochen", `tibia-${s}`, 91);
+    assert.ok(mitteZ(schnitt("gefaesse", id, 91)) > mitteZ(tibia), "vor dem Malleolus medialis");
+    assert.ok(mitteX(schnitt("gefaesse", id, 471)) > mitteX(schnitt("knochen", `femur-${s}`, 471)) + 25, "medial am Knie");
+  });
+
+  test(`V. iliaca communis endet auf Höhe von L5 in der V. cava inferior, darüber liegt nur die Hohlvene (${s})`, () => {
+    // Quelle: „i.d.R. auf Höhe des 5. Lendenwirbelkörpers … auf der rechten Seite der Wirbelsäule und hinter der rechten
+    // Arteria iliaca communis“ (DocCheck, Vena cava inferior)
+    const spiegel = (p) => new THREE.Vector3(s === "l" ? -p.x : p.x, p.y, p.z); // die Hohlvene ist nicht gespiegelt
+    const cava = dreiecke("gefaesse", "v-cava-inferior").map((d) => d.map(spiegel));
+    const unten = Math.min(...cava.flat().map((p) => p.y));
+    const koerper = ecken("knochen", "vertebra-l5").filter((p) => Math.abs(p.x) < 20 && p.z > -25).map((p) => p.y);
+    assert.ok(unten > Math.min(...koerper) && unten < Math.max(...koerper), `Vereinigung bei ${unten}, L5 bis ${Math.max(...koerper)}`);
+    const iliaca = ecken("gefaesse", `v-iliaca-communis-${s}`);
+    // 10 mm: Die Wand der schräg ankommenden Röhre (Radius 7) liegt über ihrer Mittellinie
+    const oben = Math.max(...iliaca.map((p) => p.y));
+    assert.ok(oben < unten + 10, `V. iliaca communis bis ${oben}, V. cava inferior ab ${unten}`);
+    assert.ok(iliaca.some((p) => abstand([p], cava.flat()) < 1), "ohne Lücke");
+    // „von Höhe des Iliosakralgelenkes aufwärts in Richtung der Körpermitte“ (Wikipedia, Vena iliaca communis)
+    const becken = ecken("knochen", `os-coxae-${s}`);
+    const gelenk = ecken("knochen", "os-sacrum").map(spiegel).filter((p) => p.x < 0 && abstand([p], becken) < 3).map((p) => p.y);
+    const anfang = iliaca.reduce((a, b) => (b.y < a.y ? b : a));
+    assert.ok(anfang.y > Math.min(...gelenk) && anfang.y < Math.max(...gelenk), `Anfang ${anfang.y}, Gelenk bis ${Math.max(...gelenk)}`);
+    assert.ok(abstand(iliaca, ecken("gefaesse", `v-iliaca-externa-${s}`)) < 1, "ohne Lücke zur V. iliaca externa");
+    const naht = cava.flat().filter((p) => p.y < unten + 4).map(spiegel);
+    assert.ok(naht.every((p) => p.x < 0), "rechts der Mittellinie");
+    const davor = ecken("gefaesse", "a-iliaca-communis-r").filter((p) => Math.abs(p.x - mitteX(naht)) < 5 && Math.abs(p.y - unten) < 8);
+    assert.ok(davor.length && Math.max(...davor.map((p) => p.z)) > Math.max(...naht.map((p) => p.z)), "hinter der rechten Arterie");
+  });
+
+  test(`A. plantaris medialis zieht am Os metatarsale I entlang bis an die Großzehe (${s})`, () => {
+    // Quelle: „An der Basis des Os metatarsale I angelangt … folgt diesem Knochen weiter zur Großzehe“ (DocCheck, Arteria plantaris medialis)
+    const arterie = ecken("gefaesse", `a-plantaris-medialis-${s}`);
+    const zehe = Math.min(...ecken("knochen", `phalanx-proximalis-1-${s}`).map((p) => p.z));
+    const vorn = Math.max(...arterie.map((p) => p.z));
+    assert.ok(zehe - vorn < 10, `endet ${zehe - vorn} mm vor der Großzehe`);
+    const knochen = dreiecke("knochen", `os-metatarsi-1-${s}`);
+    const flaechen = knochen.map((d) => new THREE.Triangle(...d));
+    const fuss = new THREE.Vector3();
+    for (const p of arterie.filter((q) => q.z > 30)) {
+      const a = Math.min(...flaechen.map((f) => f.closestPointToPoint(p, fuss).distanceTo(p)));
+      assert.ok(a < 8 && !(steckt(p, knochen) && a > 1), `z ${p.z}: ${a} mm neben dem Knochen`);
+    }
+  });
+}
