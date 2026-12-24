@@ -111,7 +111,12 @@ body {
   -webkit-backdrop-filter: blur(9px) saturate(1.9) contrast(.62) brightness(.5); backdrop-filter: blur(9px) saturate(1.9) contrast(.62) brightness(.5);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); } }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); } }
+/* „Transparenz reduzieren“, „Kontrast erhöhen“: dichte Flächen ohne Filter, er müsste sonst bei jedem neuen 3D-Bild mitrechnen. Etwas dichter
+   (.98), damit heller Knochen dahinter nicht stärker durchkommt als vorher mit Filter; Fußzeilen decken jetzt ganz statt zu verwischen. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --glas-dicht: rgb(24 31 39 / .98); --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); --fuss-glas: rgb(43 50 60); }
+  *, *::before, *::after, *::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
 button {
   min-height: 44px; padding: 0 1.05rem; font: 600 15px/1 var(--ui); color: var(--text); white-space: nowrap; cursor: pointer;
   background: var(--glas-hell); border: 1px solid var(--haar); border-radius: 999px;
