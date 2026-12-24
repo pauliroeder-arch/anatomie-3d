@@ -10,6 +10,7 @@ export const RUNDE = 5;
 export const GENAU_CM = 0.5; // so nah an der Fläche gilt als getroffen
 export const NAH_CM = 1.5; // auf dem richtigen Knochen auch noch richtig
 const LADE_HINWEIS = 400; // ms, ab dann steht da, dass geladen wird
+const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
 const FINGER_PX = 8; // ein Finger trifft kleine Flächen am Knochenrand nicht genauer
 const NAME = { u: "Ursprung", a: "Ansatz" };
 
@@ -191,14 +192,15 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     h.append(t, x);
     return h;
   }
-  function zeigeKarte(art, kinder) {
+  /** `fokus`: Was in der Karte den Fokus bekommt. */
+  function zeigeKarte(art, kinder, fokus = "h2") {
     ui.tastKarte.zeige((karte) => {
       karte.replaceChildren(...kinder);
       karte.dataset.tast = art;
     }, () => beende());
     const k = dokument.getElementById("karte");
     k.scrollTop = 0;
-    k.querySelector("h2")?.focus({ preventScroll: true });
+    k.querySelector(fokus)?.focus({ preventScroll: true });
   }
 
   function stelleFrage() {
@@ -237,17 +239,20 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     }
     const ergebnis = neu("p", "tast-ergebnis");
     ergebnis.dataset.richtig = urteil.richtig ? "ja" : "nein";
-    ergebnis.setAttribute("role", "status");
     ergebnis.append(neu("strong", "", tipp ? urteil.text : "Hier liegt es"));
     if (statt) ergebnis.append(neu("span", "tast-statt", statt));
     const texte = neu("div", "tast-texte");
     texte.append(neu("h3", "", NAME[art]), neu("p", "", kartenText(struktur, art)));
+    const ansage = neu("p", "nur-vorlesen"); // Urteil und richtige Stelle in einem Satz
+    ansage.setAttribute("role", "status");
+    const satz = [tipp ? (urteil.richtig ? "Richtig" : "Falsch") : "Hier liegt es", statt.replace(/\.$/, ""), `${NAME[art]}: ${kartenText(struktur, art)}`];
+    fenster.setTimeout(() => (ansage.textContent = satz.filter(Boolean).join(". ")), ANSAGE_MS);
     const weiter = runde.i + 1 < runde.fragen.length;
     zeigeKarte("ergebnis", [
-      kopf(struktur.latein, true), ergebnis,
+      kopf(struktur.latein, true), ergebnis, ansage,
       aktionen(knopf("Nochmal", () => stelleFrage()), knopf(weiter ? "Weiter" : "Fertig", () => (weiter ? ((runde.i += 1), stelleFrage()) : abschluss()), "tast-haupt")),
       texte,
-    ]);
+    ], ".tast-haupt");
     fliegHin();
   }
 

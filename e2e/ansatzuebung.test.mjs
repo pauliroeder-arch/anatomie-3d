@@ -239,3 +239,47 @@ test("Eingeschaltete Haut ruht während der Übung, auch wenn der Schalter erst 
   assert.deepEqual(await haut(), [true, true], "danach");
   assert.deepEqual(konsolenfehler, []);
 });
+
+test("Tastatur und Vorlesehilfe: Nach der Auflösung liegt der Fokus auf „Weiter“, Urteil und richtige Stelle werden angesagt", { timeout: 110_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const fokus = () => seite.evaluate(() => document.activeElement?.textContent);
+  /** Was eine Vorlesehilfe hört: Text, der in einen schon stehenden Statusbereich kommt. */
+  await seite.evaluate(() => {
+    window.__angesagt = [];
+    new MutationObserver((liste) => {
+      const neu = new Set(liste.flatMap((m) => [...m.addedNodes]).filter((n) => n.nodeType === 1));
+      for (const m of liste) {
+        const bereich = (m.target.nodeType === 1 ? m.target : m.target.parentElement)?.closest("[role=status], [aria-live=polite]");
+        if (bereich?.closest("#karte") && ![...neu].some((n) => n.contains(bereich))) window.__angesagt.push(bereich.textContent);
+      }
+    }).observe(document.body, { childList: true, characterData: true, subtree: true });
+  });
+  const angesagt = async (muster) => {
+    await seite.waitForFunction(() => window.__angesagt.length, null, { timeout: 3000 });
+    const texte = await seite.evaluate(() => window.__angesagt.splice(0));
+    assert.equal(texte.length, 1, "einmal, nicht doppelt");
+    assert.match(texte[0], muster);
+  };
+  await uebe(seite, { muskel: "gluteus-medius" });
+  await karte(seite).getByRole("button", { name: "Weiß ich nicht" }).focus();
+  await seite.keyboard.press("Enter");
+  await seite.locator("#karte .tast-ergebnis").waitFor();
+  assert.equal(await fokus(), "Weiter");
+  await angesagt(/^Hier liegt es\. Ursprung: .*Facies glutea/);
+  await seite.keyboard.press("Enter");
+  assert.match(await karte(seite).innerText(), /Wo setzt an: M\. gluteus medius\?/);
+  assert.equal(await fokus(), "Ansatz zeigen");
+
+  const falsch = await tippstelle(seite, { name: "gluteus-medius", art: "u" });
+  await seite.touchscreen.tap(falsch.x, falsch.y);
+  await seite.locator('#karte .tast-ergebnis[data-richtig="nein"]').waitFor();
+  assert.equal(await fokus(), "Fertig");
+  await angesagt(/^Falsch\. Dort liegt der Ursprung\. Ansatz: .*Trochanter major/);
+  await karte(seite).getByRole("button", { name: "Nochmal" }).click();
+  const gut = await tippstelle(seite, { name: "gluteus-medius", art: "a" });
+  await seite.touchscreen.tap(gut.x, gut.y);
+  await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
+  assert.equal(await fokus(), "Fertig");
+  await angesagt(/^Richtig\. Ansatz: .*Trochanter major/);
+  assert.deepEqual(konsolenfehler, []);
+});
