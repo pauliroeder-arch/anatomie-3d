@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 24.12.2026, 0:40 Uhr (Korrekturen und Bedienung live).
+Stand: 24.12.2026, 14:30 Uhr (Pause; live ist der Stand von 0:35 Uhr).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -22,13 +22,26 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
-## 🌙 Gerade in Arbeit (Nachtschicht 24.12.)
-- **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): „Heute“ mit Hauptknopf (`helfer/heute2`), kürzere Muskelfragen (`helfer/fragen`), Muskelkarte und Tipp-Durchschlag am Handy (`helfer/karte`, enthält `helfer/tipp`). Danach prüfen, zusammenführen, voll testen, **eigenes Ja zum Live-Stellen einholen**.
-- **Bänder und Kapsel** (Wunsch 24.12.): **fertig und zusammengeführt, noch nicht live.** Je Seite 43 Strukturen mit der Kapsel verwachsen oder sie verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Strittig und deshalb ohne Farbe: Lig. calcaneofibulare, Plantaraponeurose. Lig. patellae setzt jetzt glatt am unteren Patellapol an. Weitere Lücken zur Kapsel aus der Vorlage (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm): Entscheidung offen.
-- **Anatomische Vollständigkeit** (Wunsch 24.12.): Bauplan `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`, Pakete V1–V7. V1 (Muskeln) läuft in `helfer/muskeln2`; V2 erst nach `helfer/kapsel`, V3 erst nach `helfer/plexus`.
-- Danach `helfer/plexus` (Nerven am richtigen Faszikel) und `helfer/tempo2` (flüssiger); Sicherung in `docs/uebergabe/pausiert/`.
-- Abgleich mit dem ZNS-Chat erledigt: dort läuft nichts, sein Code ist ganz enthalten. Offen: Wo liegt das **Physiologie-Skript**? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
-- Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
+## ⏸️ Pause seit 24.12., 14:30 Uhr (Wunsch: anderes Projekt)
+Erst auf Zuruf weitermachen. Alles liegt gesichert in `docs/uebergabe/pausiert/`. **Nichts davon ist live**, jedes Paket braucht ein eigenes Ja.
+
+**Fertig und zusammengeführt**
+- **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
+- Vor dem Live-Stellen: `baender.glb` als Asset hochladen und `scripts/modell-assets.json` anpassen (bis dahin sind 2 npm-Tests und e2e `einzeldatei` rot, nur deswegen), dann voller Testlauf.
+- Offene Gestaltungsfrage: Lücken zur Kapsel aus der Vorlage (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm).
+
+**Angehalten, in dieser Reihenfolge weiter**
+1. **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`), alle drei gebaut:
+   - `helfer/heute2` d5b830a: npm 549 und e2e `heute` 29 grün; `ueberblick faelle ueberlagerung kopf-handy blatt-wege` am letzten Stand wiederholen. Frage: Sollen „Tasten“ und „Bewegungen“ eine Regionenwahl an der Kachel bekommen, damit ihre Kapitel entfallen?
+   - `helfer/fragen` 960d2aa: `quiz-mobil` 29 grün; übrige Quiz-Dateien und npm am letzten Stand wiederholen.
+   - `helfer/karte` b72bb0f (enthält `helfer/tipp`): acht Testdateien am letzten Stand grün; `quiz-mobil` und npm wiederholen, Code noch nicht gegengelesen, Knochenkarte im Bild ansehen. Der dort rote Test in `quiz-mobil` („Mehr“, iPhone SE quer) ist auf dem Entwicklungs-Branch schon behoben.
+   - Danach zusammenführen, voller Testlauf, Bilder zeigen, eigenes Ja.
+2. **Plexus brachialis** (`helfer/plexus` 470cd3b): Modell gebaut, Python 156 grün. Offen: 11,2-mm-Verbindungsstück am N. axillaris (Höhe 1369), S-Bogen am N. musculocutaneus (1280–1240), veraltete Kommentare, e2e `engstellen zns bewegung touren ueberblick`.
+3. **Vollständigkeit V1 Muskeln** (`helfer/muskeln2` 2c27f57; Bauplan `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`): A Nacken/Rücken, B Brustkorb/Bauch, C Beckenboden gebaut; D (Flügel- und mimische Muskeln) fehlt. Zu klären: Seite über 2 MB (Testziel), überholter Suchtest „Beckenboden“, `muskeln.glb` als Asset, Dreiecksgrenze 475 000. Danach V2 bis V7.
+4. **Flüssigere App** (`helfer/tempo2` 5ded729).
+
+**Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
+Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
 
 ## 🚀 Zuletzt live (24.12., 0:35 Uhr)
 Quiz-Leiste ohne Überlappung · Auflösung mit festen Knöpfen · „So geht’s“ im „i“ · „Durchsicht“ schließt „Heute“ und passt auf kleine Handys · Touren heben die gewählte Region auf · Frage-Schritte in einer Reihe · Suchfeld in „Fokus wählen“ im App-Stil. Geprüft: 546 Grundtests, 504 Browsertests in 40 Gruppen, Offline 11, Einzeldatei/Web 13.
@@ -43,7 +56,6 @@ Quiz-Leiste ohne Überlappung · Auflösung mit festen Knöpfen · „So geht’
 - **Physiologie-Lektion** Patellarsehnenreflex nur hinter `?physio` (Entscheidung offen).
 - **Tests:** npm 546/546, pytest 485 grün und 6 übersprungen, e2e 503/503 (Offline-Test „Speicher voll schon beim Einrichten“ war ein Messfehler des Tests, behoben und nachgelaufen).
 
-**Unterbrochen:** `helfer/tempo2` (flüssiger), wird nach dem Lernweg fortgesetzt.
 
 ### Davor (22.12.)
 - **Neues Layout am Handy:** Kartenknöpfe in einer Reihe, Gelenkwahl hinter „Abfragen“, Dock tiefer, Gesten-Hilfe unten.
