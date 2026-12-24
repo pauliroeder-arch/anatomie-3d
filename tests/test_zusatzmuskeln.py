@@ -103,9 +103,13 @@ def test_skriptmuskeln_und_gebiete_der_nerven_bleiben_ohne_zusatz(muskeln, zf):
     from pipeline.nerven import lade_nerven, versorgung
 
     assert not set(zusatzzeilen(zf)) & set(muskelzeilen(zf))
-    gebiet = versorgung(lade_nerven(WURZEL / "content" / "nerven.toml"), muskeln, zf)
+    nerven = lade_nerven(WURZEL / "content" / "nerven.toml")
+    gebiet = versorgung(nerven, muskeln, zf)
     zusatz = {m.id for m in muskeln if m.zusatz}
-    assert zusatz and not [i for g in gebiet.values() for art in g.values() for i in art if i in zusatz]
+    mit_zusatz = {n for n, g in gebiet.items() for art in g.values() for i in art if i in zusatz}
+    # Nur Nerven, die selbst nicht im Skript stehen (Gesicht, N. pudendus), dürfen Muskeln außerhalb des Skripts versorgen.
+    ausserhalb = {n.id for n in nerven if not n.skript}
+    assert zusatz and mit_zusatz and mit_zusatz <= ausserhalb, sorted(mit_zusatz - ausserhalb)
 
 
 @pytest.mark.parametrize(("felder", "meldung"), [
