@@ -26,6 +26,7 @@ const mitSeite = (deutsch, seite) => [deutsch, seite].filter(Boolean).join(", ")
 /** Was über dem Titel steht, wenn eine Struktur der Bandebene kein Band ist. */
 const ART_DES_AUSSEHENS = {
   schleimbeutel: "Schleimbeutel", kapsel: "Gelenkkapsel", sehnenscheide: "Sehnenscheide", faserknorpel: "Faserknorpel", fett: "Fettkörper",
+  rippenknorpel: "Rippenknorpel",
 };
 
 /** Kartenmodell einer Struktur. nachId: Map aller freigegebenen Strukturen (nur sie erscheinen in Listen).

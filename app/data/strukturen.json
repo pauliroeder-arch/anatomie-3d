@@ -44891,6 +44891,680 @@
    "aussehen": "sehnenscheide"
   },
   {
+   "id": "cartilago-costalis-1-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis I",
+   "deutsch": "1. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Ursprung von:** M. subclavius",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "subclavius-r"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 1. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-1-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis I",
+   "deutsch": "1. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Ursprung von:** M. subclavius",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [
+    {
+     "titel": "Muskeln",
+     "ids": [
+      "subclavius-l"
+     ]
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 1. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-2-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis II",
+   "deutsch": "2. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 2. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-2-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis II",
+   "deutsch": "2. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 2. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-3-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis III",
+   "deutsch": "3. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 3. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-3-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis III",
+   "deutsch": "3. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 3. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-4-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis IV",
+   "deutsch": "4. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 4. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-4-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis IV",
+   "deutsch": "4. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 4. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-5-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis V",
+   "deutsch": "5. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 5. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-5-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis V",
+   "deutsch": "5. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk"
+   ],
+   "mehr": [
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 5. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-6-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis VI",
+   "deutsch": "6. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)"
+   ],
+   "mehr": [
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 6. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-6-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis VI",
+   "deutsch": "6. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)"
+   ],
+   "mehr": [
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 6. Rippe"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-7-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis VII",
+   "deutsch": "7. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Rippenbogen:** zieht relativ steil zum Sternum hoch und bildet mit den Knorpeln der 8. bis 10. Rippe den Rippenbogen (Arcus costalis)"
+   ],
+   "mehr": [
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 7. Rippe",
+    "Rippenbogen",
+    "Arcus costalis"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-7-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis VII",
+   "deutsch": "7. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** von der Rippe direkt zum Sternum",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Rippenbogen:** zieht relativ steil zum Sternum hoch und bildet mit den Knorpeln der 8. bis 10. Rippe den Rippenbogen (Arcus costalis)"
+   ],
+   "mehr": [
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)",
+    "**Gelenke:** zur Rippe Articulatio costochondralis, zum Sternum Articulatio sternocostalis; je nach Autor Synchondrose oder echtes Gelenk",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 7. Rippe",
+    "Rippenbogen",
+    "Arcus costalis"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-8-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis VIII",
+   "deutsch": "8. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** legt sich an die nächsthöhere Rippe an und erreicht das Sternum nur indirekt",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Rippenbogen:** bildet mit dem Knorpel der 7. Rippe den Rippenbogen (Arcus costalis), den unteren vorderen Rand des Brustkorbs"
+   ],
+   "mehr": [
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 8. Rippe",
+    "Rippenbogen",
+    "Arcus costalis"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-8-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis VIII",
+   "deutsch": "8. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** legt sich an die nächsthöhere Rippe an und erreicht das Sternum nur indirekt",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Rippenbogen:** bildet mit dem Knorpel der 7. Rippe den Rippenbogen (Arcus costalis), den unteren vorderen Rand des Brustkorbs"
+   ],
+   "mehr": [
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 8. Rippe",
+    "Rippenbogen",
+    "Arcus costalis"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-9-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis IX",
+   "deutsch": "9. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** legt sich an die nächsthöhere Rippe an und erreicht das Sternum nur indirekt",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Rippenbogen:** bildet mit dem Knorpel der 7. Rippe den Rippenbogen (Arcus costalis), den unteren vorderen Rand des Brustkorbs"
+   ],
+   "mehr": [
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 9. Rippe",
+    "Rippenbogen",
+    "Arcus costalis"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-9-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis IX",
+   "deutsch": "9. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** legt sich an die nächsthöhere Rippe an und erreicht das Sternum nur indirekt",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Rippenbogen:** bildet mit dem Knorpel der 7. Rippe den Rippenbogen (Arcus costalis), den unteren vorderen Rand des Brustkorbs"
+   ],
+   "mehr": [
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 9. Rippe",
+    "Rippenbogen",
+    "Arcus costalis"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-10-r",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis X",
+   "deutsch": "10. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** legt sich an die nächsthöhere Rippe an und erreicht das Sternum nur indirekt",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Rippenbogen:** bildet mit dem Knorpel der 7. Rippe den Rippenbogen (Arcus costalis), den unteren vorderen Rand des Brustkorbs"
+   ],
+   "mehr": [
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 10. Rippe",
+    "Rippenbogen",
+    "Arcus costalis"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "cartilago-costalis-10-l",
+   "typ": "band",
+   "ebene": "knochen",
+   "latein": "Cartilago costalis X",
+   "deutsch": "10. Rippenknorpel",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** legt sich an die nächsthöhere Rippe an und erreicht das Sternum nur indirekt",
+    "**Aufbau:** elastischer und druckfester hyaliner Knorpel, verbindet den Rippenkörper mit dem Brustbein und bildet das vordere Ende der Rippe",
+    "**Rippenbogen:** bildet mit dem Knorpel der 7. Rippe den Rippenbogen (Arcus costalis), den unteren vorderen Rand des Brustkorbs"
+   ],
+   "mehr": [
+    "**Verbindung:** Die Knorpel der 6. bis 10. Rippe sind auch untereinander verbunden (Articulationes interchondrales)",
+    "**Gruppe:** Brustkorb"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [
+    "Knorpel der 10. Rippe",
+    "Rippenbogen",
+    "Arcus costalis"
+   ],
+   "im_skript": false,
+   "aussehen": "rippenknorpel"
+  },
+  {
+   "id": "membrana-intercostalis-externa-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Membrana intercostalis externa",
+   "deutsch": "",
+   "region": "Brustkorb",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** dünne Bindegewebsschicht, bedeckt die Interkostalräume außen zwischen der Knochen-Knorpel-Grenze der Rippen und dem Sternum",
+    "**Gruppe:** Brustkorb"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Membranen aller Zwischenrippenräume einer Seite als eine Struktur.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "membrana-intercostalis-externa-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Membrana intercostalis externa",
+   "deutsch": "",
+   "region": "Brustkorb",
+   "seite": "links",
+   "kern": [
+    "**Lage:** dünne Bindegewebsschicht, bedeckt die Interkostalräume außen zwischen der Knochen-Knorpel-Grenze der Rippen und dem Sternum",
+    "**Gruppe:** Brustkorb"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "Im 3D-Modell: die Membranen aller Zwischenrippenräume einer Seite als eine Struktur.",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talocalcaneum-posterius-r",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talocalcaneum posterius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** kurz und flach vom lateralen Tuberculum auf der Rückseite des Talus zur hinteren oberen Innenseite des Calcaneus",
+    "**Funktion:** stabilisiert das untere Sprunggelenk und begrenzt dort die Dorsalextension",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
+   "id": "lig-talocalcaneum-posterius-l",
+   "typ": "band",
+   "ebene": "baender",
+   "latein": "Lig. talocalcaneum posterius",
+   "deutsch": "",
+   "region": "Sprunggelenke",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** kurz und flach vom lateralen Tuberculum auf der Rückseite des Talus zur hinteren oberen Innenseite des Calcaneus",
+    "**Funktion:** stabilisiert das untere Sprunggelenk und begrenzt dort die Dorsalextension",
+    "**Gruppe:** Sprunggelenke"
+   ],
+   "mehr": [],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "zusammenfassung"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "aussehen": "band"
+  },
+  {
    "id": "knorpel-os-coxae-femur-r",
    "typ": "knorpel",
    "ebene": "baender",

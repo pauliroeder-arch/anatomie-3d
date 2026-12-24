@@ -216,6 +216,7 @@ def test_budget():
     if bericht.exists():  # nach einem Bau (build/ ist nicht eingecheckt): Modell und Bericht passen zusammen.
         # gltfpack vereinfacht leicht (-si 0.94), damit beide Beine ins Budget passen.
         summe = json.loads(bericht.read_text(encoding="utf-8"))["summe_dreiecke"]
+        summe += sum(b["dreiecke"] for b in json.loads(bericht.read_text(encoding="utf-8"))["rippenknorpel"].values())
         assert 0.9 * summe <= dreiecke <= summe
 
 
@@ -230,6 +231,10 @@ def test_modell_knoten(inhalte_roh):
     neu = {i for i, k in erwartet.items()
            if k.region in ("Schultergürtel", "Oberarm", "Unterarm", "Hand", "Brustkorb")
            or re.match(r"vertebra-(c\d|th([1-9]|1[01])$)", i)}
+    # Rippenknorpel (content/baender.toml, ebene = „knochen“) stehen im selben Modell, je Seite zehn
+    knorpel = {i for i in benannt if i.startswith("cartilago-costalis-")}
+    assert knorpel == {f"cartilago-costalis-{i}-{s}" for i in range(1, 11) for s in "rl"}
+    benannt = {i: n for i, n in benannt.items() if i not in knorpel}
     assert set(benannt) <= set(erwartet) and set(erwartet) - neu <= set(benannt)
     assert not (set(benannt) & neu) or set(benannt) == set(erwartet)
     assert all(("mesh" in n) + sum("mesh" in knoten[c] for c in n.get("children", [])) == 1 for n in benannt.values())

@@ -3,6 +3,7 @@
     .venv/bin/python -I pipeline/build_knochen.py --blend daten/Startup.blend --inhalte content/knochen.toml --aus build/
 
 Danach `npm run modell`: gltfpack quantisiert, vereinfacht leicht und packt mit meshopt nach app/models/knochen.glb.
+Die Rippenknorpel (content/baender.toml, ebene = "knochen") stehen im selben Modell, ohne Relief.
 Die linken Knochen, Teile und Punkte sind Zwillinge der rechten (pipeline/zwillinge.py); ihre Anker sind die
 gespiegelten Anker der rechten.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
@@ -22,6 +23,7 @@ WURZEL = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket liegt eine Ebene höher
     sys.path.insert(0, str(WURZEL))
 
+from pipeline.baender import lade_baender  # noqa: E402
 from pipeline.blendfile import BlendFile  # noqa: E402
 from pipeline.geometrie import (  # noqa: E402
     bereinigen,
@@ -81,7 +83,7 @@ def ohne_nadeln(punkte: np.ndarray, dreiecke: np.ndarray, max_kante: float = np.
     return punkte, dreiecke[~nadel]
 
 
-def baue_knochen(bf: BlendFile, knochen: list[tuple]) -> tuple[list, dict]:
+def baue_knochen(bf: BlendFile, knochen: list[tuple], fein: float = 3.1) -> tuple[list, dict]:
     """(ID, Z-Anatomy-Name[, gespiegelt]) → geglättete Teile und Bericht je Knochen. Mit `gespiegelt` (linker Zwilling,
     dessen Z-Anatomy-Objekt kein genaues Spiegelbild ist) kommt die Geometrie vom rechten Objekt, an x = 0 gespiegelt."""
     teile, bericht = [], {}
@@ -93,7 +95,7 @@ def baue_knochen(bf: BlendFile, knochen: list[tuple]) -> tuple[list, dict]:
             p, d = weltgeometrie(bf, objektname)
         p, d = bereinigen(p, d)
         vorher = mittlere_kante(p, d) * 1000
-        stufen = stufen_fuer(vorher)
+        stufen = stufen_fuer(vorher, fein)
         groesse = float(np.linalg.norm(p.max(0) - p.min(0)))  # längste Kante nie über 60 % der Knochengröße
         pg, dg = bereinigen(*ohne_nadeln(*glaetten(p, d, stufen), max_kante=0.6 * groesse))
         teile.append((kennung, pg, dg))
@@ -110,6 +112,7 @@ def baue_knochen(bf: BlendFile, knochen: list[tuple]) -> tuple[list, dict]:
 
 
 GRENZE_ROH_MM = 15.0
+KNORPEL_FEIN = 3.5  # mm: Rippenknorpel sind glatte Spangen, der 6. (3,17 mm) braucht keine feineren Dreiecke als seine Nachbarn
 
 
 def baue_anker(
@@ -194,6 +197,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Knochen aus Z-Anatomy als geglättetes Modell.")
     parser.add_argument("--blend", default=str(WURZEL / "daten" / "Startup.blend"))
     parser.add_argument("--inhalte", default=str(WURZEL / "content" / "knochen.toml"))
+    parser.add_argument("--baender", default=str(WURZEL / "content" / "baender.toml"), help="Einträge mit ebene = knochen: Rippenknorpel")
     parser.add_argument("--aus", default=str(WURZEL / "build"))
     args = parser.parse_args(argv)
 
@@ -214,10 +218,11 @@ def main(argv: list[str] | None = None) -> int:
 
     aus = Path(args.aus)
     # Relief (AO, Grat, Mulde) je Ecke auf dem vollen Netz; gltfpack behält die Werte der übrigen Punkte
-    schreibe_glb([(k, p, d, relief(p, d, punktnormalen(p, d))) for k, p, d in teile], aus / "knochen.glb")
+    knorpel, bericht_knorpel = baue_knochen(bf, [(b.id, b.zanatomy[0]) for b in lade_baender(args.baender) if b.ebene == "knochen"], fein=KNORPEL_FEIN)
+    schreibe_glb([(k, p, d, relief(p, d, punktnormalen(p, d))) for k, p, d in teile] + knorpel, aus / "knochen.glb")
     summe = sum(b["dreiecke"] for b in bericht.values())
     (aus / "knochen_bericht.json").write_text(
-        json.dumps({"summe_dreiecke": summe, "knochen": bericht}, ensure_ascii=False, indent=1) + "\n",
+        json.dumps({"summe_dreiecke": summe, "knochen": bericht, "rippenknorpel": bericht_knorpel}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
     (aus / "anker.json").write_text(json.dumps(anker, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -292,3 +292,19 @@ def test_kapselkarte_fuehrt_zu_ihren_baendern(karten):
         "lig-iliofemorale-l", "lig-pubofemorale-l", "lig-ischiofemorale-l", "zona-orbicularis-l", "lig-transversum-acetabuli-l"]
     assert listen["Innerhalb der Kapsel"] == ["lig-capitis-femoris-l"]
     assert karten["capsulae-interphalangeales-pedis-r"]["listen"] == []  # kein Band mit Beleg
+
+
+def test_rippenknorpel_liegen_in_der_knochenebene():
+    from pathlib import Path
+
+    from pipeline.baender import lade_baender
+
+    alle = lade_baender(Path(__file__).resolve().parents[1] / "content" / "baender.toml")
+    knorpel = [b for b in alle if b.ebene == "knochen"]
+    assert [b.id for b in knorpel] == [f"cartilago-costalis-{i}-{s}" for i in range(1, 11) for s in "rl"]
+    assert {b.art for b in knorpel} == {"rippenknorpel"} == {b.art for b in alle if b.art == "rippenknorpel"}
+    for b in knorpel:  # 1 bis 7 erreichen das Sternum selbst, 7 bis 10 bilden den Rippenbogen
+        nr = int(b.id.split("-")[2])
+        titel = {z["titel"]: z["text"] for z in b.karte}
+        assert ("direkt zum Sternum" in titel["Verlauf"]) == (nr <= 7)
+        assert ("Rippenbogen" in titel) == (nr >= 7)

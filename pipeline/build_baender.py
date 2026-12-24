@@ -98,6 +98,8 @@ def baue_baender(
     """(ID, Punkte, Dreiecke) je Band, alle Teile eines Eintrags in einem Netz, und ein Bericht je Band."""
     teile, bericht = [], {}
     for b in baender:
+        if b.ebene:  # Rippenknorpel: stehen in knochen.glb (build_knochen.py)
+            continue
         punkte, dreiecke, versatz = [], [], 0
         for name in b.zanatomy:
             p, d = _teilnetz(bf, b, name, list(muskeln))

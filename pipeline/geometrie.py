@@ -45,10 +45,11 @@ def mittlere_kante(punkte: np.ndarray, dreiecke: np.ndarray) -> float:
     return float(np.linalg.norm(punkte[k[:, 0]] - punkte[k[:, 1]], axis=1).mean())
 
 
-def stufen_fuer(kante_mm: float) -> int:
+def stufen_fuer(kante_mm: float, fein: float = 3.1) -> int:
     """Wie oft unterteilt wird: feine Netze gar nicht, grobe zweimal. Danach sind die Kanten aller Knochen im
-    Mittel höchstens 3,1 mm lang (Hüftbein 6,2 → 3,1); beide Schwellen liegen in Lücken der Kantenlängen."""
-    if kante_mm <= 3.1:
+    Mittel höchstens 3,1 mm lang (Hüftbein 6,2 → 3,1); beide Schwellen liegen in Lücken der Kantenlängen.
+    `fein`: bis zu dieser Kantenlänge wird nicht unterteilt."""
+    if kante_mm <= fein:
         return 0
     if kante_mm <= 6.5:
         return 1

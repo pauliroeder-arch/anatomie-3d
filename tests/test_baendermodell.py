@@ -22,7 +22,7 @@ def _gltf_json(pfad):
 def baender():
     from pipeline.baender import lade_baender
 
-    return lade_baender(WURZEL / "content" / "baender.toml")
+    return [b for b in lade_baender(WURZEL / "content" / "baender.toml") if not b.ebene]  # Rippenknorpel: knochen.glb
 
 
 @pytest.fixture(scope="module")

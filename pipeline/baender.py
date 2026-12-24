@@ -22,7 +22,8 @@ from pipeline.zwillinge import LINKS, RECHTS, links_id
 # Beschriftungen von Ebene 2 in Abschnitt 1 der Zusammenfassung
 GRUPPEN = ("ISG", "Hüfte", "Knie", "Sprunggelenke", "Unterschenkel", "Fuß", "Becken",
            "Schulter", "Ellenbogen", "Hand", "Wirbelsäule", "Brustkorb", "Kopf")
-ARTEN = ("band", "faserknorpel", "fett", "schleimbeutel", "kapsel", "sehnenscheide")
+ARTEN = ("band", "faserknorpel", "fett", "schleimbeutel", "kapsel", "sehnenscheide", "rippenknorpel")
+EBENEN = ("", "knochen")  # leer: Bandebene
 HUELLEN = ("kapsel", "sehnenscheide")  # umschließen Gelenk oder Sehne: beim Start aus, sonst verdecken sie alles darin
 KAPSELLAGEN = ("verwachsen", "innen", "aussen")  # Teil der Kapsel oder sie verstärkend; in ihr, aber nicht Teil ihrer Wand; außerhalb
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
@@ -48,6 +49,7 @@ class Band:
     nicht: list[str] = field(default_factory=list)  # Wortlaute der U-/A-Zellen, die nicht dieses Band als Ursprung/Ansatz meinen
     suchbegriffe: list[str] = field(default_factory=list)
     hinweis: str = ""
+    ebene: str = ""  # „knochen“: der Knoten steht in knochen.glb und ist mit den Knochen zu sehen (Rippenknorpel)
     flaeche: bool = False  # dünne offene Fläche: wird von beiden Seiten gezeichnet, statt geschlossen zu werden
     ohne_an: list[str] = field(default_factory=list)  # Knochen (Z-Anatomy): Flächen, die ihnen am nächsten liegen, entfallen
     skript: bool = True  # false: steht nicht im Skript (Abschnitte 2e und 2f aus Nachschlagewerken); die Karte sagt es
@@ -132,6 +134,8 @@ def pruefe_baender(baender: list[Band], zf: Zusammenfassung) -> list[str]:
             fehler.append(f"{b.id}: unbekannte Gruppe „{b.gruppe}“")
         if b.art not in ARTEN:
             fehler.append(f"{b.id}: unbekannte Art „{b.art}“")
+        if b.ebene not in EBENEN:
+            fehler.append(f"{b.id}: unbekannte ebene „{b.ebene}“")
         for zeile in b.karte:
             if set(zeile) != {"titel", "text"} or not zf.enthaelt(zeile.get("text", "")):
                 fehler.append(f"{b.id}: Karte – Text steht nicht wörtlich in der Zusammenfassung: {zeile.get('text', '')}")
@@ -229,7 +233,7 @@ def band_strukturen(baender: list[Band], zf: Zusammenfassung, muskeln: list[Musk
             karte.append(f"**Etage der Fußgewölbe-Verspannung:** {etage}")
         karte.append(f"**Gruppe:** {b.gruppe}")
         strukturen.append({
-            "id": b.id, "typ": "band", "ebene": "baender",
+            "id": b.id, "typ": "band", "ebene": b.ebene or "baender",
             "latein": b.latein, "deutsch": b.deutsch, "region": b.gruppe,
             **({"seite": b.seite} if b.seite else {}),
             "kern": karte[:3], "mehr": karte[3:],

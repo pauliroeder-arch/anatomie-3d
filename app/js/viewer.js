@@ -46,6 +46,7 @@ const AUSSEHEN = {
   kapsel: { farbe: 0xa98bdc, rauheit: 0.4, deckkraft: 0.55, huelle: true },
   sehnenscheide: { farbe: 0x9fd0d6, rauheit: 0.3, deckkraft: 0.55, huelle: true },
   knorpel: { farbe: 0xc9dcef, rauheit: 0.25, versatz: true },
+  rippenknorpel: { farbe: 0xcddbe6, rauheit: 0.4 },
   nerv: { farbe: 0xe3bd3f, rauheit: 0.45 },
   // Konstruierter Nervenabschnitt (Knoten `<id>__konstruiert`): heller und halb durchscheinend, damit er sich abhebt.
   konstruiert: { farbe: 0xf0db94, rauheit: 0.45, deckkraft: 0.55 },
@@ -73,6 +74,8 @@ const AUSSEHEN = {
 };
 // Aussehen eines Netzes ohne eigenen Eintrag, je Ebene
 const AUSSEHEN_DER_EBENE = { knochen: "knochen", baender: "band", nerven: "nerv", muskeln: "muskel", organe: "organ" };
+// Die Knochen laden vor den Inhalten: Was dort kein Knochen ist, erkennt die Ansicht an der ID.
+const IM_KNOCHENMODELL = [["cartilago-costalis-", "rippenknorpel"]];
 const KONSTRUIERT = "__konstruiert"; // Endung des Knotens mit dem konstruierten Teil eines Nervs
 const DURCHSCHEIN = 0.35; // Deckkraft der Nerven, die über den Muskeln durchscheinen
 const NERV_TIEFE = 0.02; // m: so weit darf ein Nerv hinter dem ersten Treffer liegen und trotzdem den Tipp gewinnen
@@ -1671,7 +1674,7 @@ class Viewer {
         ? "konstruiert"
         : AUSSEHEN[aussehen[id]]
           ? aussehen[id]
-          : (AUSSEHEN_DER_EBENE[name] ?? "knochen");
+          : (IM_KNOCHENMODELL.find(([anfang]) => name === "knochen" && id.startsWith(anfang))?.[1] ?? AUSSEHEN_DER_EBENE[name] ?? "knochen");
       const { farbe, rauheit, deckkraft = 1, versatz = false, huelle = false } = AUSSEHEN[gewebe];
       if (huelle) this.#huellen.add(id);
       // Muskeln: Die Punktfarbe des Modells trägt den Sehnenanteil (Rot, 0 bis 1; Z-Anatomy-Material „Tendon“).
