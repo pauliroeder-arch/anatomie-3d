@@ -1,7 +1,7 @@
 // Merkt, welche Strukturen geschafft sind und in welchem Fach des Wiederholungsplans sie liegen: im privaten
 // Datenbereich der Person (claude.use("db")), sonst nur im Speicher. Gespeicherte Daten sind nie Markup.
 import { MAX_FACH, bewerteKarte, istFaellig, tagVon } from "./leitner.js";
-import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzeZiel, vereinigeHeute } from "./heute.js";
+import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzePruefung, setzeZiel, terminVon, vereinigeHeute, zaehleNeues } from "./heute.js";
 
 export const ZEITLIMIT = 3_000; // so lange wartet die App auf den gespeicherten Stand; danach gilt der lokale (spätere Antwort wird vereinigt)
 export const LANGSAM_NACH = 2_000; // ab hier sagt ein Hinweis „Lernstand wird geladen …“
@@ -310,6 +310,13 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     heuteDaten = { ...structuredClone(neu.heute), zuletzt: heuteDaten.zuletzt };
   }
 
+  /** Zum ersten Mal beantwortet? Zählt für die Tagesportion bis zur Prüfung. Nur Fragen der Abfrage, nicht Fälle, Tasten,
+   *  Bewegungen und Fokus; ohne Termin bleibt der Speicher, wie er war. Gespeichert und gemeldet wird vom Aufrufer. */
+  function zaehleWennNeu(schluessel) {
+    if (karten.has(schluessel) || geschafft.has(schluessel) || !/^(knochen|teil|punkt|band|muskel|nerv):/.test(schluessel)) return;
+    if (terminVon(heuteDaten, tagVon(uhr()))) heuteDaten = zaehleNeues(heuteDaten, uhr());
+  }
+
   /** Neuen Heute-Stand übernehmen (nur bei echter Änderung), speichern und melden. */
   function aendereHeute(neu, { schreiben = true } = {}) {
     if (heuteKanon(neu) === heuteKanon(heuteDaten)) return;
@@ -323,6 +330,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     anzahlVon: (schluessel) => schluessel.filter((s) => geschafft.has(s)).length,
     merke(schluessel) {
       if (!gueltig(schluessel) || geschafft.has(schluessel)) return;
+      zaehleWennNeu(schluessel);
       geschafft.add(schluessel);
       grab.delete(schluessel);
       sichereLokal();
@@ -416,6 +424,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
       const zeit = uhr();
       const von = ausgang === undefined ? karten.get(schluessel) : ausgang;
       const neu = bewerteKarte(von, note, tagVon(zeit));
+      zaehleWennNeu(schluessel);
       karten.set(schluessel, { ...neu, z: zeit });
       grab.delete(schluessel);
       melden();
@@ -432,6 +441,10 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     /** Eine Antwort ins Tageslog: `kapitel` (Kennung) und `richtig` (false zählt als Fehler im Kapitel). */
     meldeAntwort({ kapitel, richtig }) {
       aendereHeute(meldeAntwort(heuteDaten, { ms: uhr(), kapitel, richtig }));
+    },
+    /** Prüfungstermin { tag, stoff, skript } oder null (löschen). */
+    setzePruefung(termin) {
+      aendereHeute(setzePruefung(heuteDaten, termin, uhr()));
     },
     setzeTagesziel(ziel) {
       aendereHeute(setzeZiel(heuteDaten, ziel, uhr()));

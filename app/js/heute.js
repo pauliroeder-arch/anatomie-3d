@@ -1,5 +1,5 @@
 // Lernzentrale „Heute“: reine Logik ohne DOM und ohne Uhr (der Zeitpunkt kommt von außen). Tagesziel, Serie, Kapitel,
-// Schwächen und der Speicherstand `heute` { ziel, zielZ, log, zuletzt }. Tage sind Lerntag-Nummern aus `tagVon`
+// Schwächen und der Speicherstand `heute` { ziel, zielZ, log, zuletzt, pruefung, neu }. Tage sind Lerntag-Nummern aus `tagVon`
 // (Wechsel um 04:00 Uhr). Alles hier ist freundlich gemeint: nichts wird bestraft, Zahlen kommen nur aus echten Antworten.
 import { tagVon } from "./leitner.js";
 import { EBENE_DER_ART, wirdGefragt } from "./quiz.js";
@@ -41,6 +41,9 @@ export function normalisiereHeute(roh) {
       heute.log[String(Number(tag))] = eintrag;
     }
   }
+  const pruefung = normalisierePruefung(roh.pruefung);
+  if (pruefung) heute.pruefung = pruefung;
+  if (ganz(roh.neu?.tag) && ganz(roh.neu.n, 1)) heute.neu = { tag: roh.neu.tag, n: roh.neu.n };
   const z = roh.zuletzt;
   if (z && typeof z === "object" && ARTEN.includes(z.art) && gueltigeId(z.id) && Number.isFinite(z.z)) heute.zuletzt = { art: z.art, id: z.id, z: z.z };
   return heute;
@@ -55,6 +58,8 @@ export function heuteKanon(heute) {
     h.zielZ,
     tage.map((t) => [t, h.log[t].a, h.log[t].z, Object.entries(h.log[t].f ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))]),
     h.zuletzt ? [h.zuletzt.art, h.zuletzt.id, h.zuletzt.z] : null,
+    h.pruefung ? [h.pruefung.tag, [...h.pruefung.stoff].sort(), h.pruefung.skript, h.pruefung.z] : null,
+    h.neu ? [h.neu.tag, h.neu.n] : null,
   ]);
 }
 
@@ -83,6 +88,10 @@ export function vereinigeHeute(a, b) {
   }
   const zuletzt = [a?.zuletzt, b?.zuletzt].filter(Boolean).sort((x, y) => y.z - x.z)[0];
   heute.zuletzt = zuletzt ? { ...zuletzt } : null;
+  const pruefung = [a?.pruefung, b?.pruefung].filter(Boolean).sort((x, y) => y.z - x.z)[0];
+  if (pruefung) heute.pruefung = structuredClone(pruefung);
+  const neu = [a?.neu, b?.neu].filter(Boolean).sort((x, y) => y.tag - x.tag || y.n - x.n)[0];
+  if (neu) heute.neu = { ...neu };
   return heute;
 }
 
@@ -177,19 +186,87 @@ export function zielText({ antworten, ziel, erreicht }) {
 export const RUNDE = 10; // Fragen je Runde (wie der Stapel der Abfrage)
 
 /** Was „Heute“ als Nächstes anbietet. `faellig` = Zahl der fälligen, `neu` = Zahl der neuen Strukturen, aus denen die
- *  Runde käme. `art` ist „faellig“, „neu“ oder „fertig“ (Blatt schließen); `noch` ist das leise Angebot nach dem
+ *  Runde käme, `auffrischen` = Zahl der Karten, die kurz vor der Prüfung noch einmal kommen könnten,
+ *  `mehr` = Neues, das erst an einem anderen Tag dran wäre (Prüfungstermin). `art` ist „faellig“, „neu“, „auffrischen“ oder „fertig“ (Blatt schließen); `noch` ist das leise Angebot nach dem
  *  erreichten Tagesziel. Zahlen sind die der Fragen, die dann wirklich kommen. */
-export function naechsterSchritt({ faellig, neu, hatDaten, erreicht }) {
-  const art = faellig > 0 ? "faellig" : neu > 0 ? "neu" : null;
+export function naechsterSchritt({ faellig, neu, hatDaten, erreicht, auffrischen = 0, mehr = 0 }) {
+  const art = faellig > 0 ? "faellig" : neu > 0 ? "neu" : auffrischen > 0 ? "auffrischen" : null;
+  const anzahl = { faellig, neu, auffrischen }[art];
   const fertig = { art: "fertig", text: "Fertig für heute", hinweis: "", noch: null };
   if (erreicht) {
-    const n = Math.min(RUNDE, art === "faellig" ? faellig : neu);
+    const n = Math.min(RUNDE, anzahl);
     return art ? { ...fertig, noch: { art, text: n === 1 ? "Noch 1 Frage" : `Noch ${n} Fragen` } } : fertig;
   }
+  if (!art && mehr > 0) return { ...fertig, noch: { art: "mehr", text: `${mehrzahl(Math.min(RUNDE, mehr), "neue Frage", "neue Fragen")} vorziehen` } };
   if (!art) return { ...fertig, hinweis: "Alles gelernt, heute ist nichts fällig." };
-  const text = art === "neu" ? (hatDaten ? "Neue Fragen üben" : "Abfrage starten")
+  const text = art === "auffrischen" ? `Auffrischen · ${mehrzahl(Math.min(RUNDE, auffrischen), "Frage", "Fragen")}` : art === "neu" ? (hatDaten ? "Neue Fragen üben" : "Abfrage starten")
     : faellig > RUNDE ? `Wiederholen · ${RUNDE} von ${faellig}` : `Wiederholen · ${faellig} fällig`;
   return { art, text, hinweis: `Je ${RUNDE} Fragen, zuerst die Fälligen.`, noch: null };
+}
+
+// ---------- Prüfungstermin (Entwurf docs/superpowers/specs/2026-12-24-pruefungstermin-design.md) ----------
+
+export const STOFF = ["obere", "untere", "rumpf", "kopf"]; // Gruppen aus region.js; leer = alles
+export const PUFFER_TAGE = 3; // die letzten Tage nur noch wiederholen
+export const VIEL_NEUES = 20; // ab hier sagt die Auswahl ehrlich, dass es viel ist
+const MAX_VORAUS = 1500; // Tage
+
+/** Gespeicherter Termin { tag, stoff, skript, z }; `tag` null heißt: gelöscht. Unbrauchbares: null. */
+export function normalisierePruefung(roh) {
+  if (!roh || typeof roh !== "object" || !Number.isFinite(roh.z) || roh.z <= 0 || !(roh.tag === null || ganz(roh.tag, 1))) return null;
+  const stoff = Array.isArray(roh.stoff) ? STOFF.filter((s) => roh.stoff.includes(s)) : [];
+  return { tag: roh.tag, stoff: stoff.length === STOFF.length ? [] : stoff, skript: roh.skript !== false, z: roh.z };
+}
+
+/** Termin setzen ({ tag, stoff, skript }) oder mit null löschen. Vergangenes und Unbrauchbares ändert nichts. */
+export function setzePruefung(heute, termin, ms) {
+  if (termin && !(ganz(termin.tag) && termin.tag >= tagVon(ms) && termin.tag <= tagVon(ms) + MAX_VORAUS)) return heute;
+  if (!termin && !heute.pruefung) return heute;
+  return { ...structuredClone(heute), pruefung: normalisierePruefung({ stoff: [], ...termin, tag: termin?.tag ?? null, z: ms }) };
+}
+
+/** Der Termin, solange er noch bevorsteht (der Prüfungstag zählt mit); sonst null. */
+export const terminVon = (heute, tag) => (heute.pruefung && heute.pruefung.tag !== null && heute.pruefung.tag >= tag ? heute.pruefung : null);
+
+/** Gehört eine Struktur (mit ihrer Gruppe aus region.js) zum Prüfungsstoff? Ohne Gruppe: ja. */
+export const imStoff = (termin, struktur, gruppe) =>
+  (!termin.skript || struktur.im_skript !== false) && (!termin.stoff.length || gruppe === null || termin.stoff.includes(gruppe));
+
+const neuesVom = (heute, tag) => (heute.neu?.tag === tag ? heute.neu.n : 0);
+
+/** Eine Struktur wurde zum ersten Mal beantwortet: zählt für die Tagesportion. */
+export function zaehleNeues(heute, ms) {
+  const tag = tagVon(ms);
+  return { ...structuredClone(heute), neu: { tag, n: neuesVom(heute, tag) + 1 } };
+}
+
+const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+
+/** Portion für heute. `neu`: noch nie Gefragtes aus dem Stoff, `faellig`: Fälliges daraus. Null ohne Termin.
+ *  { tage, phase: "lernen" | "festigen", neuJeTag, neuHeute, text } */
+export function portion(heute, tag, { neu, faellig }) {
+  const termin = terminVon(heute, tag);
+  if (!termin) return null;
+  const tage = termin.tag - tag;
+  const phase = tage > PUFFER_TAGE ? "lernen" : "festigen";
+  const schon = neuesVom(heute, tag);
+  const neuJeTag = phase === "lernen" ? Math.ceil((neu + schon) / (tage - PUFFER_TAGE)) : 0;
+  const neuHeute = Math.min(neu, Math.max(0, neuJeTag - schon));
+  if (tage === 0) return { tage, phase, neuJeTag, neuHeute, text: "Heute ist deine Prüfung. Viel Erfolg!" };
+  const wann = tage === 1 ? "Morgen ist deine Prüfung" : `Noch ${tage} Tage`;
+  const teile = [faellig ? mehrzahl(faellig, "Wiederholung", "Wiederholungen") : "", neuHeute ? mehrzahl(neuHeute, "neue", "neue") : ""].filter(Boolean);
+  const was = phase === "festigen" ? "jetzt nur noch wiederholen" : teile.length ? `heute ${teile.join(", ")}` : "die Portion für heute ist geschafft";
+  return { tage, phase, neuJeTag, neuHeute, text: `${wann} · ${was}` };
+}
+
+/** Die `n` wackligsten Karten: niedrigstes Fach zuerst, dann die früher fällige. */
+export function wackligste(schluesselListe, karte, n = RUNDE) {
+  return schluesselListe
+    .map((key) => ({ key, k: karte(key) }))
+    .filter(({ k }) => k)
+    .sort((a, b) => a.k.fach - b.k.fach || a.k.faellig - b.k.faellig)
+    .slice(0, n)
+    .map(({ key }) => key);
 }
 
 // ---------- Kapitel ----------

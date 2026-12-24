@@ -3,7 +3,12 @@
 import { schluesselVon as fallSchluessel } from "./faelle.js";
 import { vorrat } from "./quiz.js";
 import { tagVon } from "./leitner.js";
-import { ZIELE, faelligVon, kapitelAus, kapitelSortiert, kapitelStand, naechsterSchritt, schwaechen, serie, serienText, tagesStand, zielText } from "./heute.js";
+import { gruppeVon } from "./region.js";
+import { erstelleTerminblatt } from "./terminblatt.js";
+import {
+  RUNDE, ZIELE, faelligVon, imStoff, kapitelAus, kapitelSortiert, kapitelStand, naechsterSchritt, portion, schwaechen, serie, serienText, tagesStand,
+  terminVon, wackligste, zielText,
+} from "./heute.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
@@ -68,10 +73,35 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   }
 
   // ---------- Daten ----------
+  /** Schlüssel des Prüfungsstoffs; ohne Termin alles. Der letzte Umfang wird behalten (gezeichnet wird nach jeder Antwort). */
+  let stoffMerk = { name: "", keys: alleSchluessel };
+  function stoffVon(termin) {
+    if (!termin) return alleSchluessel;
+    const name = JSON.stringify([termin.stoff, termin.skript]);
+    if (stoffMerk.name !== name) stoffMerk = { name, keys: vorrat(strukturen.filter((s) => imStoff(termin, s, gruppeVon(s))), ALLE_EBENEN).map((e) => e.schluessel) };
+    return stoffMerk.keys;
+  }
+  const heuteTag = () => tagVon(fortschritt.jetzt());
+  const faelligIn = (keys) => faelligVon(keys, kontext.karte, heuteTag());
+  const terminblatt = erstelleTerminblatt({
+    dokument, fortschritt, heuteTag,
+    umfang: (termin) => ({ neu: fortschritt.neue(stoffVon(termin)).length, faellig: faelligIn(stoffVon(termin)).length }),
+  });
+  /** Was der Prüfungstermin für heute vorsieht: Portion, Neues (angefangene Kapitel zuerst) und Auffrischen; ohne Termin null. */
+  function plan() {
+    const termin = terminVon(fortschritt.heute(), heuteTag());
+    if (!termin) return null;
+    const keys = stoffVon(termin);
+    const offen = new Set(fortschritt.neue(keys));
+    const p = portion(fortschritt.heute(), heuteTag(), { neu: offen.size, faellig: faelligIn(keys).length });
+    const neu = kapitelSortiert(kapitel, (k) => kapitelStand(k, kontext)).flatMap((k) => k.schluessel.filter((s) => offen.has(s)));
+    const auffrischen = p.phase === "festigen" ? wackligste(keys.filter((k) => tagVon(fortschritt.karte(k)?.z ?? 0) !== heuteTag()), kontext.karte) : [];
+    return { ...p, neu, auffrischen };
+  }
   function lies() {
     const jetzt = tagVon(fortschritt.jetzt());
     const heute = fortschritt.heute();
-    const faellig = faelligVon(alleSchluessel, kontext.karte, jetzt);
+    const faellig = faelligIn(stoffVon(terminVon(heute, jetzt)));
     const stand = tagesStand(heute, jetzt);
     const s = serie(heute, jetzt);
     const gesamtSicher = kapitel.reduce((n, k) => n + kapitelStand(k, kontext).sicher, 0);
@@ -165,11 +195,17 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       bau("p", "heute-ziel-text", zielText(d.stand)),
     );
     // Hauptknopf: der eine nächste Schritt
-    const neue = neueVon();
-    const schritt = naechsterSchritt({ faellig: d.faellig.length, neu: neue.keys.length, hatDaten: d.hatDaten, erreicht: d.stand.erreicht });
+    const pl = plan();
+    const schritt = naechsterSchritt({
+      faellig: d.faellig.length, neu: pl ? pl.neuHeute : neueVon().keys.length, hatDaten: d.hatDaten, erreicht: d.stand.erreicht,
+      auffrischen: pl?.auffrischen.length, mehr: pl?.phase === "lernen" ? pl.neu.length - pl.neuHeute : 0,
+    });
+    if (pl) schritt.hinweis = pl.text;
     const tue = {
       faellig: () => startFaellig(),
       neu: () => startNeue(),
+      mehr: () => startNeue({ mehr: true }),
+      auffrischen: () => startRunde({ schluessel: pl.auffrischen, nur: pl.auffrischen }, "faellig"),
       fertig: () => schliesse(),
     };
     const knopfMit = (klasse, text, id, fokus, aktion) => {
@@ -181,7 +217,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       return b;
     };
     const haupt = block("haupt", bau("div", "heute-faellig"));
-    const [id, fokus] = { faellig: ["heute-wiederholen", "wiederholen"], neu: ["heute-neu", "neu"], fertig: ["heute-fertig", "fertig"] }[schritt.art];
+    const [id, fokus] = { faellig: ["heute-wiederholen", "wiederholen"], neu: ["heute-neu", "neu"], auffrischen: ["heute-auffrischen", "auffrischen"], fertig: ["heute-fertig", "fertig"] }[schritt.art];
     haupt.append(knopfMit("heute-haupt", schritt.text, id, fokus, tue[schritt.art]));
     if (schritt.hinweis) haupt.append(bau("p", "", schritt.hinweis));
     if (schritt.noch) haupt.append(knopfMit("heute-leise", schritt.noch.text, "heute-noch", "noch", tue[schritt.noch.art]));
@@ -206,7 +242,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       ziele.append(b);
     }
     const serienBlock = block("serie", bau("div", "heute-serienblock"));
-    serienBlock.append(sr, ziele);
+    terminblatt.zeichne();
+    serienBlock.append(sr, ziele, terminblatt.knoten);
     // Übungsarten: 2×2-Kacheln direkt unter dem Tagesziel, auch am kleinen Handy ohne Scrollen zu sehen
     const arten = bau("div", "heute-arten");
     arten.setAttribute("role", "group");
@@ -384,8 +421,10 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     });
     await atlas.quiz.starteRunde(optionen);
   }
-  const startFaellig = () => startRunde({ schluessel: faelligVon(alleSchluessel, kontext.karte, tagVon(fortschritt.jetzt())) }, "faellig");
-  const startNeue = () => {
+  const startFaellig = () => startRunde({ schluessel: lies().faellig }, "faellig");
+  const startNeue = ({ mehr = false } = {}) => {
+    const pl = plan();
+    if (pl) return startRunde({ schluessel: pl.neu.slice(0, mehr ? RUNDE : Math.min(RUNDE, pl.neuHeute)) }, "faellig");
     const neue = neueVon();
     return startRunde(neue.weit ? { schluessel: neue.keys } : {}, "alle");
   };

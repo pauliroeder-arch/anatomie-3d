@@ -40,13 +40,13 @@ export function dateiname(jetzt) {
   return `${KENNUNG}-${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}.json`;
 }
 
-/** Der Lernstand { geschafft, karten, heute } als Text für die Datei. */
+/** Der Lernstand { geschafft, karten, heute } (ohne „zuletzt“) als Text für die Datei. */
 export function baueSicherung({ geschafft, karten, heute }, jetzt) {
   return JSON.stringify({
     app: KENNUNG,
     format: FORMAT,
     gesichert: new Date(jetzt).toISOString(),
-    stand: { geschafft: [...geschafft].sort(), karten, heute: { ziel: heute.ziel, zielZ: heute.zielZ, log: heute.log } },
+    stand: { geschafft: [...geschafft].sort(), karten, heute: { ziel: heute.ziel, zielZ: heute.zielZ, log: heute.log, pruefung: heute.pruefung, neu: heute.neu } }, // ohne Termin fallen beide weg
   });
 }
 
@@ -80,6 +80,8 @@ export function liesSicherung(text, jetzt) {
     heute: normalisiereHeute({
       ziel: s.heute.ziel,
       zielZ: Math.min(s.heute.zielZ, jetzt),
+      ...(istObjekt(s.heute.pruefung) ? { pruefung: { ...s.heute.pruefung, z: Math.min(s.heute.pruefung.z, jetzt) } } : {}),
+      neu: s.heute.neu,
       log: Object.fromEntries(Object.entries(s.heute.log).filter(([tag]) => Number(tag) <= heuteTag + 1)), // +1: Reise über die Datumsgrenze
     }),
   };

@@ -1181,6 +1181,20 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-zeile.heute-art { min-height: 56px; padding: 8px 9px; }
 .heute-zeile.heute-art strong { font-size: 14.5px; }
 @media (max-width: 359.98px) { .heute-serie > span { height: auto; } }
+/* Prüfungstermin: eine Zeile unter dem Tagesziel, aufgeklappt Datum, Stoff und Schalter */
+.heute-termin > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: var(--eis); font-size: 14px; }
+.heute-termin > summary::-webkit-details-marker { display: none; }
+.heute-termin > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 8px; border-right: 1.75px solid; border-bottom: 1.75px solid; transform: rotate(45deg); }
+.heute-termin[open] > summary::after { transform: rotate(225deg); }
+.termin-feld { display: grid; gap: 8px; padding: 10px 14px 14px; border-radius: 18px; background: var(--glas-hell); }
+.termin-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; }
+.termin-zeile input[type="date"] { min-height: 44px; min-width: 9.5rem; padding: 0 12px; font: 400 16px/1.3 var(--ui); color: var(--text); color-scheme: dark; background: var(--glas-hell); border: 1px solid var(--haar); border-radius: 14px; }
+.termin-stoff { display: flex; flex-wrap: wrap; gap: 6px; }
+.termin-stoff button { min-width: 44px; padding: 0 12px; font-size: 14px; color: var(--leise); background: transparent; }
+.termin-stoff button[aria-pressed="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .6); }
+.termin-vorschau { margin: 0; color: var(--leise); font-size: 13px; line-height: 1.4; }
+.termin-sichern { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .6); }
+.termin-sichern:disabled { opacity: .45; }
 .heute-faellig { display: grid; gap: 6px; }
 .heute-faellig p { margin: 0; color: var(--leise); font-size: 14px; }
 .heute-haupt { width: 100%; min-height: 52px; font-size: 16px; color: var(--eis-tief); background: var(--eis); border-color: transparent; }
