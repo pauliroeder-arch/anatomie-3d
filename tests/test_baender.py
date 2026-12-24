@@ -110,7 +110,7 @@ def test_karte_pfannenband(karten):
 def test_karte_lig_patellae_links(karten):
     k = karten["lig-patellae-l"]
     assert "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius" in _zeilen(k)
-    assert k["listen"] == [{"titel": "Muskeln", "ids": [
+    assert k["listen"] == [{"titel": "Zur Kapsel", "ids": ["capsula-genus-l"], "offen": True}, {"titel": "Muskeln", "ids": [
         "rectus-femoris-l", "vastus-medialis-l", "vastus-lateralis-l", "vastus-intermedius-l"]}]
     assert "M. rectus femoris" in k["hinweis"]
 
@@ -197,3 +197,98 @@ def test_ausnahmen_stehen_in_den_muskeltabellen(baender, zf):
     for b in baender:
         for stelle in b.nicht:
             assert any(stelle in t for t in zellen), f"{b.id}: „{stelle}“ kommt in keiner Zelle vor"
+
+
+# ---------------------------------------------------------------- Bänder und Gelenkkapsel
+
+def _nach_id(baender):
+    return {b.id: b for b in baender}
+
+
+def test_kapsel_angaben_sind_in_ordnung(baender):
+    from pipeline.baender import pruefe_kapseln
+
+    assert pruefe_kapseln(baender) == []
+
+
+@pytest.mark.parametrize(
+    ("aenderung", "stichwort"),
+    [
+        ({"kapsel": "dazwischen"}, "„dazwischen“"),
+        ({"kapseln": ["capsula-erfunden-r"]}, "gibt es nicht"),
+        ({"kapseln": ["meniscus-medialis-r"]}, "keine Gelenkkapsel"),
+        ({"kapseln": ["capsula-genus-r", "capsula-genus-r"]}, "doppelt"),
+        ({"kapseln": ["capsula-genus-l"]}, "andere Seite"),
+        ({"kapsel": ""}, "ohne „kapsel“"),
+        ({"karte": []}, "Zeile „Kapsel“"),
+    ],
+)
+def test_falsche_kapsel_angaben_werden_gemeldet(baender, aenderung, stichwort):
+    from pipeline.baender import pruefe_kapseln
+
+    neu = [replace(b, **aenderung) if b.id == "lig-collaterale-tibiale-r" else b for b in baender]
+    fehler = pruefe_kapseln(neu)
+    assert len(fehler) == 1, fehler
+    assert stichwort in fehler[0] and fehler[0].startswith("lig-collaterale-tibiale-r")
+
+
+def test_band_ohne_kapsel_im_modell_ist_erlaubt(baender):
+    """Für Sprunggelenke, Rippen und Co. hat die Vorlage keine Kapsel: Einordnung ja, Verweis nein."""
+    b = _nach_id(baender)["lig-deltoideum-r"]
+    assert b.kapsel == "verwachsen" and b.kapseln == []
+
+
+def test_kapseln_links_gespiegelt(baender):
+    nach_id = _nach_id(baender)
+    assert nach_id["lig-collaterale-tibiale-l"].kapseln == ["capsula-genus-l"]
+    for b in baender:
+        if b.zwilling_von:
+            rechts = nach_id[b.zwilling_von]
+            assert b.kapsel == rechts.kapsel
+            assert b.kapseln == [k.removesuffix("-r") + "-l" for k in rechts.kapseln]
+
+
+def test_einordnung_am_knie(baender, karten):
+    """Belegt bei DocCheck „Kniegelenk“: Innenband verwachsen, Außenband nicht, Kreuzbänder in der Kapsel."""
+    lage = {b.id: b.kapsel for b in baender}
+    assert lage["lig-collaterale-tibiale-r"] == "verwachsen"
+    assert lage["lig-collaterale-fibulare-r"] == "aussen"
+    assert lage["lig-cruciatum-anterius-r"] == lage["lig-cruciatum-posterius-r"] == "innen"
+    assert lage["meniscus-medialis-r"] == lage["meniscus-lateralis-r"] == "verwachsen"
+    k = karten["lig-collaterale-fibulare-l"]
+    assert (k["kapsel"], k["kapseln"]) == ("aussen", ["capsula-genus-l"])
+    assert "**Kapsel:** liegt außerhalb; weder mit der Kapsel noch mit dem Außenmeniskus verwachsen" in k["kern"]
+
+
+def test_ohne_beleg_keine_angabe(karten):
+    for kennung in ("lig-collaterale-ulnare-ellenbogen-r", "labrum-glenoidale-r", "lig-coracoclaviculare-r"):
+        assert "kapsel" not in karten[kennung] and "kapseln" not in karten[kennung]
+
+
+def test_strittiges_wird_nicht_gefaerbt(karten):
+    """Calcaneofibulare: nur in einer Bänderliste bei DC; Plantaraponeurose: strahlt nur vorne ein. Zeile ja, Farbe nein."""
+    for kennung in ("lig-calcaneofibulare-r", "aponeurosis-plantaris-l"):
+        k = karten[kennung]
+        assert "kapsel" not in k and any(z.startswith("**Kapsel:**") for z in k["kern"] + k["mehr"])
+
+
+def test_funktion_bleibt_neben_der_kapselzeile(karten):
+    """Die mündliche Prüfung fragt nach der Funktion; „Kapsel“ ersetzt sie nicht."""
+    for kennung in ("discus-articularis-sternoclavicularis-r", "lig-capitis-fibulae-anterius-r", "lig-capitis-fibulae-posterius-r",
+                    "lig-talonaviculare-r", "lig-laterale-temporomandibularis-r", "lig-capitis-costae-intraarticulare-r"):
+        assert any(z.startswith("**Funktion:**") for z in karten[kennung]["kern"]), kennung
+
+
+def test_kapselzeile_steht_offen_auf_der_karte(baender, karten):
+    """Wer die Karte öffnet, sieht die Kapsel ohne „mehr“."""
+    for b in baender:
+        if b.kapsel:
+            assert sum(z.startswith("**Kapsel:**") for z in karten[b.id]["kern"]) == 1, b.id
+
+
+def test_kapselkarte_fuehrt_zu_ihren_baendern(karten):
+    listen = {l["titel"]: l["ids"] for l in karten["capsula-coxae-l"]["listen"]}
+    assert listen["Verstärkt durch"] == [
+        "lig-iliofemorale-l", "lig-pubofemorale-l", "lig-ischiofemorale-l", "zona-orbicularis-l", "lig-transversum-acetabuli-l"]
+    assert listen["Innerhalb der Kapsel"] == ["lig-capitis-femoris-l"]
+    assert karten["capsulae-interphalangeales-pedis-r"]["listen"] == []  # kein Band mit Beleg
