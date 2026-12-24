@@ -510,3 +510,27 @@ test("Gespräch: Erzählen lässt Marken angehen, halbe Antwort bringt eine Rüc
   assert.equal(await seite.locator(".pruef-zugabe").innerText(), "Noch einmal versucht: 0 von 1 saß jetzt.");
   sauber(g);
 });
+
+test("Bewegung: „Welche Muskeln arbeiten bei …?“ zählt Hauptmuskeln, Mitspieler stehen daneben", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator("[data-thema=querbeet]").click();
+  await seite.locator('[data-dauer="10"]').click();
+  await seite.locator("#pruefung-start").click();
+  const art = () => seite.evaluate(() => window.__atlas.pruefung.aktuell()?.schritt.art ?? null);
+  await seite.locator("#pruefung-frage").waitFor();
+  for (let i = 0; i < 12 && (await art()) !== "gruppe"; i++) {
+    const erzaehlt = (await art()) === "erzaehlen";
+    await seite.locator("#pruefung-weiss-nicht").click();
+    if (!erzaehlt) await seite.locator("#pruefung-weiter").click();
+  }
+  assert.equal(await seite.locator("#pruefung-frage").innerText(), "Welche Muskeln arbeiten bei der Flexion im Hüftgelenk?");
+  assert.equal(await seite.locator("#pruefung-genannt").innerText(), "0 von 3 Hauptmuskeln");
+  await seite.locator("#pruefung-antwort").fill("Iliopsoas, Rectus femoris, Sartorius");
+  assert.equal(await seite.locator("#pruefung-genannt").innerText(), "3 von 3 Hauptmuskeln · 1 Mitspieler");
+  await seite.locator("#pruefung-antworten").click();
+  assert.match(await seite.locator("#pruefung-rueck").innerText(), /Auch richtig: M\.\ssartorius hilft mit/);
+  assert.equal(await seite.locator("#pruefung-rueck .pruef-feld").getAttribute("data-sicher"), "ja");
+  sauber(g);
+});
