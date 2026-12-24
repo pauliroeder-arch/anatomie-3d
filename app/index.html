@@ -1525,6 +1525,8 @@ body.tastatur .koerperwahl { display: none; }
   .pruefung[data-phase="wahl"] :is(h3, .pruef-einleitung, .pruef-hinweis) { display: none; } /* die Knöpfe sprechen für sich */
   .pruefung[data-phase="wahl"] .pruef-reihe { gap: 6px; }
   .pruefung[data-phase="wahl"] .pruef-wahl { flex: 1 0 auto; padding: 0 10px; font-size: 13.5px; }
+  .pruefung[data-phase="wahl"] .pruef-reihe:has([data-dauer]) { flex-wrap: nowrap; gap: 4px; } /* vier Zeiten in einer Reihe, auch am SE */
+  .pruefung[data-phase="wahl"] .pruef-wahl[data-dauer] { flex: 1 1 0; padding: 0 2px; }
 }
 /* Am Handy und am iPad hoch macht die Ebenen-Leiste dem Gespräch Platz; --dock-h: 0 setzt alles darüber an den Rand */
 @media (orientation: portrait) and (max-width: 899.98px) {

@@ -71,7 +71,7 @@ test("Karteikarte aufgedeckt: Noten unter dem Text; auf dem iPad quer nutzt sie 
 for (const geraet of ["quer", "se-quer", "se"]) {
   test(`Auswahl von Prüfung und Fällen (${geraet}): jede Wahl und der Startknopf ganz zu sehen`, { timeout: 90_000 }, async (t) => {
     const seite = await oeffne(t, geraet);
-    for (const [blatt, inhalt, wahl, start] of [["pruefung", ".pruefung-inhalt", ".pruef-wahl", "#pruefung-start"], ["faelle", ".faelle-inhalt", ".faelle-wahl", "#faelle-start"]]) {
+    for (const [blatt, inhalt, wahl, start] of [["pruefung", "#pruefung-inhalt", ".pruef-wahl", "#pruefung-start"], ["faelle", ".faelle-inhalt", ".faelle-wahl", "#faelle-start"]]) {
       await seite.evaluate((b) => window.__atlas[b].oeffne(), blatt);
       await seite.locator(`#${blatt}.da`).waitFor();
       await seite.waitForTimeout(300);
