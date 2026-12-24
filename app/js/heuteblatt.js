@@ -377,8 +377,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppe.append(kopf, liste);
       gruppen.append(gruppe);
     }
-    // Tasten (P11) und Ursprung/Ansatz: ein Kopf wie die Ebenen, je Region ein Kapitel
-    for (const [ebene, titel, uebung] of [["tasten", "Tasten", atlas.tasten], ["ansaetze", "Ursprung und Ansatz", atlas.ansatzuebung]]) {
+    // Tasten (P11), Ursprung/Ansatz und das Spiel „Wer bin ich?“: ein Kopf wie die Ebenen, je Region ein Kapitel
+    for (const [ebene, titel, uebung] of [["tasten", "Tasten", atlas.tasten], ["ansaetze", "Ursprung und Ansatz", atlas.ansatzuebung], ["werbinich", "Wer bin ich?", atlas.werbinich]]) {
       const tastKapitel = uebung?.kapitel() ?? [];
       if (!tastKapitel.length) continue;
       const stande = tastKapitel.map((k) => ({ k, ...kapitelStand(k, kontext) }));
@@ -387,8 +387,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppe.open = gruppenWahl.get(ebene) ?? false;
       const kopf = bau("summary", "heute-gruppe-kopf");
       kopf.dataset.fokus = `gruppe-${ebene}`;
-      const sicher = stande.reduce((n, z) => n + z.sicher, 0);
-      const gesamt = stande.reduce((n, z) => n + z.gesamt, 0);
+      const { sicher, gesamt } = kapitelStand({ schluessel: [...new Set(tastKapitel.flatMap((k) => k.schluessel))] }, kontext); // „Alle Regionen“ zählt nicht doppelt
       const t = bau("span", "heute-gruppe-text");
       t.append(bau("strong", "", titel), bau("span", "heute-sub", `${sicher} von ${gesamt} sicher`));
       const r = ring({ anteil: gesamt ? sicher / gesamt : 0, beschriftung: "", klasse: "klein-nicht" });

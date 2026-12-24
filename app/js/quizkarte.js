@@ -266,11 +266,11 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
 
 /** Ende eines Stapels: Bilanz des ersten Versuchs, was auch in der Wiederholung noch nicht saß (`fehler` = [{ key, text }],
  *  antippbar) und die Wege weiter. Gefüllt ist nur der nächste Schritt: Tagesziel erreicht → „Fertig für heute“, sonst
- *  „Weiter üben (n)“ (n = `weitere`, die echte Anzahl). Ist alles geschafft, gibt es „Von vorn“ mit Rückfrage. */
+ *  „Weiter üben (n)“ (n = `weitere`, die echte Anzahl). `beiSpiel` (falls da) bietet leise das kurze Spiel an. Ist alles geschafft, gibt es „Von vorn“ mit Rückfrage. */
 export function zeigeStapelEnde(
   element,
   { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft, fehler = [], weitere = 0, zielErreicht = false, fokus = "", beendenText = "" },
-  { beiNaechste, beiFehler, beiStruktur, beiFertig, beiBeenden, beiVonVorn },
+  { beiNaechste, beiFehler, beiStruktur, beiFertig, beiBeenden, beiVonVorn, beiSpiel },
 ) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
@@ -290,6 +290,8 @@ export function zeigeStapelEnde(
     zeilen.push(ueberschrift, liste);
   }
   zeilen.push(neu("p", "quiz-stand-gesamt", `${fokus || "Insgesamt"}: ${geschafft} von ${gesamt} geschafft`));
+  if (beiSpiel) zeilen.push(knopf(neu, "Kurzes Spiel: Wer bin ich?", beiSpiel));
+  if (beiSpiel) zeilen.at(-1).className = "leise-knopf quiz-spiel";
   const rolle = neu("div", "quiz-rolle");
   rolle.append(...zeilen);
 

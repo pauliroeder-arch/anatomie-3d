@@ -454,6 +454,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     atlas.tasten?.beende();
     atlas.ansaetze?.beende({ karteZeigen: false }); // stellt seine Ebenen zurück, bevor wir sie uns merken
     atlas.ansatzuebung?.beende();
+    atlas.werbinich?.beende();
     const schalter = dokument.getElementById("quiz-an");
     if (schalter?.checked) {
       schalter.checked = false;

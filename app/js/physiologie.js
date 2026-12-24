@@ -477,6 +477,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     atlas.touren?.beende?.();
     atlas.tasten?.beende?.();
     atlas.ansatzuebung?.beende();
+    atlas.werbinich?.beende();
     atlas.engstellen?.beende?.();
     const schalter = dokument.getElementById("quiz-an");
     if (schalter?.checked) {

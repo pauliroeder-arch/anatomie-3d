@@ -185,6 +185,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       atlas.vergleich?.schliesse({ fokus: false });
       atlas.faelle?.schliesse({ fokus: false });
       atlas.ansatzuebung?.beende({ zurueck: false });
+      atlas.werbinich?.beende({ zurueck: false });
       atlas.karteWeicht();
     }
     offen = true;

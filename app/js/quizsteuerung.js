@@ -265,6 +265,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
           ui.quizAus?.();
         },
         beiBeenden: () => beendeRunde(),
+        beiSpiel: !alles && atlas.werbinich?.vorrat().length ? () => atlas.werbinich.starte() : null,
         beiVonVorn: async () => {
           await fortschritt.bereit;
           fortschritt.vergiss(keys);
