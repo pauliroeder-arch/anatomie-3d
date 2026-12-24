@@ -1,7 +1,7 @@
 // Haut-Ebene und Tast-Übung (P11): Schalter und Regler im Ebenen-Blatt, Marker an den tastbaren Stellen, Abschnitt
 // „Tasten“ in den Karten tastbarer Strukturen und die Übung „Wo tastest du …?“. Logik in tasten.js, 3D in haut.js.
 // Alles Sichtbare kommt per textContent.
-import { NOTEN, tagVon, vorgabe } from "./leitner.js";
+import { NOTEN, tagVon, vorgabe, zaehltFuerPlan } from "./leitner.js";
 import { MAX_DECKKRAFT, MIN_DECKKRAFT, STANDARD_DECKKRAFT, erstelleHaut } from "./haut.js";
 import {
   beurteile, bewerte, cmText, eintraegeFuer, istPuls, kapitelTasten, naechstesZiel, schluesselVon, strukturDerSeite, waehleRunde,
@@ -322,7 +322,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     if (erste) {
       frage.gewertet = true;
       fortschritt.meldeAntwort?.({ kapitel: `tasten|${eintrag.region}`, richtig: urteil.richtig });
-      fortschritt.bewerte(schluesselVon(eintrag.id), vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
+      if (zaehltFuerPlan(frage.ausgang, urteil.richtig, tagVon(fortschritt.jetzt()))) fortschritt.bewerte(schluesselVon(eintrag.id), vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
       if (urteil.richtig) {
         fortschritt.merke(schluesselVon(eintrag.id));
         runde.richtig += 1;

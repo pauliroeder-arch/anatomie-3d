@@ -468,9 +468,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     await fortschritt.bereit;
     const vorher = fortschritt.momentaufnahme();
     beendeRunde();
-    fortschritt.vergiss(alleSchluessel);
-    // auch die zusätzlichen Fokus-Fragen („Welcher Muskel entspringt an …?“)
-    fortschritt.vergiss(fokusDaten.liste().flatMap((e) => [...(fokusDaten.pool(e.id)?.extra.keys() ?? [])]));
+    fortschritt.vergiss([...vorher.geschafft, ...Object.keys(vorher.karten)]); // auch Fokus, Tasten, Fälle, Bewegungen, Ansätze
     zeigeStand();
     return vorher;
   }

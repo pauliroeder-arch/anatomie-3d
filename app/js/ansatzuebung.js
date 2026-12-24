@@ -3,12 +3,13 @@
 // der Kartenzeile. Karte und Aussehen wie in der Tast-Übung (tastmodus.js).
 import { ANSATZFRAGEN } from "./ansatzknochen.js";
 import { besterBlick, flaechenVon, kartenText } from "./ansaetze.js";
-import { NOTEN, tagVon, vorgabe } from "./leitner.js";
+import { NOTEN, tagVon, vorgabe, zaehltFuerPlan } from "./leitner.js";
 import { faelligVon } from "./heute.js";
 
 export const RUNDE = 5;
 export const GENAU_CM = 0.5; // so nah an der Fläche gilt als getroffen
 export const NAH_CM = 1.5; // auf dem richtigen Knochen auch noch richtig
+const LADE_HINWEIS = 400; // ms, ab dann steht da, dass geladen wird
 const FINGER_PX = 8; // ein Finger trifft kleine Flächen am Knochenrand nicht genauer
 const NAME = { u: "Ursprung", a: "Ansatz" };
 
@@ -183,7 +184,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
       frage.gewertet = true;
       const key = schluesselVon(frage.eintrag);
       fortschritt.meldeAntwort?.({ kapitel: `ansaetze|${struktur.region}`, richtig: urteil.richtig });
-      fortschritt.bewerte(key, vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
+      if (zaehltFuerPlan(frage.ausgang, urteil.richtig, tagVon(fortschritt.jetzt()))) fortschritt.bewerte(key, vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
       if (urteil.richtig) {
         fortschritt.merke(key);
         runde.richtig += 1;
@@ -227,12 +228,15 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
   async function starte({ muskel = null, aus = null } = {}) {
     if (!atlas.viewer || !liste().length) return false;
     const mein = ++zaehler;
+    const laedt = setTimeout(() => mein === zaehler && ui.zeigeHinweis("Die Übung wird geladen …"), LADE_HINWEIS);
     try {
       modell = await ladeModell();
     } catch (fehler) {
       console.error("Ansatzflächen nicht geladen:", fehler);
       ui.zeigeHinweis("Die Übung konnte nicht geladen werden.");
       return false;
+    } finally {
+      clearTimeout(laedt);
     }
     if (mein !== zaehler) return false;
     const vorrat = muskel ? liste().filter((f) => f.name === muskel) : (aus ?? liste());
@@ -252,6 +256,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     atlas.bewegung?.schliesse?.();
     if (atlas.region() !== "alle") atlas.setzeRegion("alle");
     atlas.allesZeigen();
+    atlas.viewer.holeAlleZurueck(); // ein weggenommener Knochen ließe sich nicht antippen
     atlas.karteWeicht();
     runde = { fragen, i: 0, richtig: 0, aus, vorherTipp: atlas.tippZiel(), knochenVorher: atlas.ebenenAn().knochen, hautVorher: Boolean(atlas.tasten?.hautAn()) };
     frage = null;
@@ -263,8 +268,8 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
   }
 
   function beende({ zurueck = true } = {}) {
+    zaehler += 1; // auch ein Start, der noch auf das Modell wartet, ist damit verworfen
     if (!runde) return;
-    zaehler += 1;
     const { vorherTipp, knochenVorher, hautVorher } = runde;
     runde = null;
     frage = null;
@@ -280,7 +285,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
 
   // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.
   atlas.waehle = (id, optionen = {}) => {
-    if (runde && id && optionen.karte !== false) beende({ zurueck: false });
+    if (id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
   dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));

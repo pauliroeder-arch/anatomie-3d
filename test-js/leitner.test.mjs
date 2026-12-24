@@ -13,7 +13,7 @@ test("vorgabe: falsch → Nochmal, richtig → Gut, offen → keine", () => {
   assert.equal(vorgabe(null), null);
 });
 
-import { INTERVALLE, bewerteKarte, istFaellig, neuesFach, tagVon } from "../app/js/leitner.js";
+import { INTERVALLE, bewerteKarte, istFaellig, neuesFach, tagVon, zaehltFuerPlan } from "../app/js/leitner.js";
 
 test("Intervalle: Fach 1–5 warten 0/1/3/7/16 Tage", () => {
   assert.deepEqual(INTERVALLE, [0, 1, 3, 7, 16]);
@@ -57,4 +57,12 @@ test("tagVon: gleicher Lerntag, nächster Tag +1; der Tag wechselt um 04:00", ()
   assert.equal(tagVon(frueh), tagVon(abends));
   assert.equal(tagVon(nachts), tagVon(abends), "Nachtlernen zählt zum Vortag");
   assert.equal(tagVon(naechster), tagVon(abends) + 1);
+});
+
+test("Richtiges vor der Fälligkeit rückt nicht weiter, Falsches zählt immer", () => {
+  const karte = { fach: 3, faellig: 10 };
+  assert.equal(zaehltFuerPlan(karte, true, 9), false);
+  assert.equal(zaehltFuerPlan(karte, true, 10), true);
+  assert.equal(zaehltFuerPlan(karte, false, 9), true);
+  assert.equal(zaehltFuerPlan(null, true, 9), true);
 });
