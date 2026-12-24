@@ -30666,9 +30666,10 @@
    "kern": [
     "**Verlauf:** Y-förmig von der Spina iliaca anterior inferior zur Linea intertrochanterica",
     "**Funktion:** hemmt die Extension im Hüftgelenk, verhindert so das Abkippen des Beckens nach hinten; hemmt außerdem die Adduktion",
-    "**Im Skript:** stärkstes Band des Körpers"
+    "**Kapsel:** ist Teil der Gelenkkapsel; Fasern strahlen in die Zona orbicularis ein"
    ],
    "mehr": [
+    "**Im Skript:** stärkstes Band des Körpers",
     "**Klinik:** verhindert, dass der Femurkopf nach vorne austritt",
     "**Gruppe:** Hüfte"
    ],
@@ -30682,7 +30683,11 @@
     "Y-Band von Bigelow"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-r"
+   ]
   },
   {
    "id": "lig-iliofemorale-l",
@@ -30695,9 +30700,10 @@
    "kern": [
     "**Verlauf:** Y-förmig von der Spina iliaca anterior inferior zur Linea intertrochanterica",
     "**Funktion:** hemmt die Extension im Hüftgelenk, verhindert so das Abkippen des Beckens nach hinten; hemmt außerdem die Adduktion",
-    "**Im Skript:** stärkstes Band des Körpers"
+    "**Kapsel:** ist Teil der Gelenkkapsel; Fasern strahlen in die Zona orbicularis ein"
    ],
    "mehr": [
+    "**Im Skript:** stärkstes Band des Körpers",
     "**Klinik:** verhindert, dass der Femurkopf nach vorne austritt",
     "**Gruppe:** Hüfte"
    ],
@@ -30711,7 +30717,11 @@
     "Y-Band von Bigelow"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-l"
+   ]
   },
   {
    "id": "lig-pubofemorale-r",
@@ -30722,11 +30732,13 @@
    "region": "Hüfte",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** vom Ramus superior ossis pubis zur Linea intertrochanterica, unterhalb des Gelenks in die Kapsel eingewebt",
+    "**Verlauf:** vom Ramus superior ossis pubis zur Linea intertrochanterica, unterhalb des Gelenks",
     "**Funktion:** begrenzt die Abduktion",
+    "**Kapsel:** bildet einen Teil der Kapsel, seine Fasern vermischen sich mit ihren"
+   ],
+   "mehr": [
     "**Gruppe:** Hüfte"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -30734,7 +30746,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-r"
+   ]
   },
   {
    "id": "lig-pubofemorale-l",
@@ -30745,11 +30761,13 @@
    "region": "Hüfte",
    "seite": "links",
    "kern": [
-    "**Verlauf:** vom Ramus superior ossis pubis zur Linea intertrochanterica, unterhalb des Gelenks in die Kapsel eingewebt",
+    "**Verlauf:** vom Ramus superior ossis pubis zur Linea intertrochanterica, unterhalb des Gelenks",
     "**Funktion:** begrenzt die Abduktion",
+    "**Kapsel:** bildet einen Teil der Kapsel, seine Fasern vermischen sich mit ihren"
+   ],
+   "mehr": [
     "**Gruppe:** Hüfte"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -30757,7 +30775,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-l"
+   ]
   },
   {
    "id": "lig-ischiofemorale-r",
@@ -30768,11 +30790,13 @@
    "region": "Hüfte",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** an der Gelenkrückseite vom Os ischii zur Linea intertrochanterica; strahlt in die ringförmigen Kapselfasern ein",
+    "**Verlauf:** an der Gelenkrückseite vom Os ischii zur Linea intertrochanterica",
     "**Funktion:** begrenzt die Innenrotation, hemmt außerdem die extreme Adduktion",
+    "**Kapsel:** strahlt in die ringförmigen Kapselfasern (Zona orbicularis) ein"
+   ],
+   "mehr": [
     "**Gruppe:** Hüfte"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -30780,7 +30804,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-r"
+   ]
   },
   {
    "id": "lig-ischiofemorale-l",
@@ -30791,11 +30819,13 @@
    "region": "Hüfte",
    "seite": "links",
    "kern": [
-    "**Verlauf:** an der Gelenkrückseite vom Os ischii zur Linea intertrochanterica; strahlt in die ringförmigen Kapselfasern ein",
+    "**Verlauf:** an der Gelenkrückseite vom Os ischii zur Linea intertrochanterica",
     "**Funktion:** begrenzt die Innenrotation, hemmt außerdem die extreme Adduktion",
+    "**Kapsel:** strahlt in die ringförmigen Kapselfasern (Zona orbicularis) ein"
+   ],
+   "mehr": [
     "**Gruppe:** Hüfte"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -30803,7 +30833,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-l"
+   ]
   },
   {
    "id": "zona-orbicularis-r",
@@ -30814,11 +30848,13 @@
    "region": "Hüfte",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** Fasern der Gelenkkapsel, die den Schenkelhals wie eine Schlinge umfassen",
+    "**Verlauf:** umfasst den Schenkelhals wie eine Schlinge",
     "**Funktion:** sichert den Hüftkopf vor dem Abgleiten aus der Pfanne",
+    "**Kapsel:** besteht aus Fasern der Gelenkkapsel; Fasern der Ligg. iliofemorale, ischiofemorale und pubofemorale strahlen ein"
+   ],
+   "mehr": [
     "**Gruppe:** Hüfte"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -30826,7 +30862,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-r"
+   ]
   },
   {
    "id": "zona-orbicularis-l",
@@ -30837,11 +30877,13 @@
    "region": "Hüfte",
    "seite": "links",
    "kern": [
-    "**Verlauf:** Fasern der Gelenkkapsel, die den Schenkelhals wie eine Schlinge umfassen",
+    "**Verlauf:** umfasst den Schenkelhals wie eine Schlinge",
     "**Funktion:** sichert den Hüftkopf vor dem Abgleiten aus der Pfanne",
+    "**Kapsel:** besteht aus Fasern der Gelenkkapsel; Fasern der Ligg. iliofemorale, ischiofemorale und pubofemorale strahlen ein"
+   ],
+   "mehr": [
     "**Gruppe:** Hüfte"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -30849,7 +30891,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-l"
+   ]
   },
   {
    "id": "lig-capitis-femoris-r",
@@ -30861,10 +30907,11 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** vom Unterrand der Fossa acetabuli durch die Gelenkhöhle zur Fovea capitis femoris",
-    "**Klinik:** kann bei Frakturen des Hüftkopfs oder des Schenkelhalses reißen",
-    "**A. obturatoria:** ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs"
+    "**Kapsel:** liegt innerhalb der Gelenkkapsel",
+    "**Klinik:** kann bei Frakturen des Hüftkopfs oder des Schenkelhalses reißen"
    ],
    "mehr": [
+    "**A. obturatoria:** ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs",
     "**Gruppe:** Hüfte"
    ],
    "listen": [],
@@ -30876,7 +30923,11 @@
     "Lig. teres femoris"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-coxae-r"
+   ]
   },
   {
    "id": "lig-capitis-femoris-l",
@@ -30888,10 +30939,11 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** vom Unterrand der Fossa acetabuli durch die Gelenkhöhle zur Fovea capitis femoris",
-    "**Klinik:** kann bei Frakturen des Hüftkopfs oder des Schenkelhalses reißen",
-    "**A. obturatoria:** ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs"
+    "**Kapsel:** liegt innerhalb der Gelenkkapsel",
+    "**Klinik:** kann bei Frakturen des Hüftkopfs oder des Schenkelhalses reißen"
    ],
    "mehr": [
+    "**A. obturatoria:** ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs",
     "**Gruppe:** Hüfte"
    ],
    "listen": [],
@@ -30903,7 +30955,11 @@
     "Lig. teres femoris"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-coxae-l"
+   ]
   },
   {
    "id": "labrum-acetabuli-r",
@@ -30970,9 +31026,10 @@
    "kern": [
     "**Verlauf:** vom unteren Pol der Patella zur Tuberositas tibiae, etwa 5 cm lang",
     "**Funktion:** setzt die Sehne des M. quadriceps femoris fort, in die die Patella als Sesambein eingelassen ist",
-    "**Lage:** Dahinter liegt der Hoffa-Fettkörper"
+    "**Kapsel:** vorne fest mit der Kapsel verbunden"
    ],
    "mehr": [
+    "**Lage:** Dahinter liegt der Hoffa-Fettkörper",
     "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius",
     "**Gruppe:** Knie"
    ],
@@ -30996,7 +31053,11 @@
     "Knieband"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-r"
+   ]
   },
   {
    "id": "lig-patellae-l",
@@ -31009,9 +31070,10 @@
    "kern": [
     "**Verlauf:** vom unteren Pol der Patella zur Tuberositas tibiae, etwa 5 cm lang",
     "**Funktion:** setzt die Sehne des M. quadriceps femoris fort, in die die Patella als Sesambein eingelassen ist",
-    "**Lage:** Dahinter liegt der Hoffa-Fettkörper"
+    "**Kapsel:** vorne fest mit der Kapsel verbunden"
    ],
    "mehr": [
+    "**Lage:** Dahinter liegt der Hoffa-Fettkörper",
     "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius",
     "**Gruppe:** Knie"
    ],
@@ -31035,7 +31097,11 @@
     "Knieband"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-l"
+   ]
   },
   {
    "id": "retinaculum-patellae-mediale-r",
@@ -31048,9 +31114,11 @@
    "kern": [
     "**Verlauf:** aus der Aponeurose des M. vastus medialis innen an der Patella vorbei zur Tibia, medial der Tuberositas tibiae",
     "**Funktion:** hält die Patella dagegen, wenn sie nach lateral strebt",
+    "**Kapsel:** gehört zur äußeren Schicht der Kapsel und verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -31062,6 +31130,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-r"
+   ],
    "stichworte": [
     "Halteband"
    ]
@@ -31077,9 +31149,11 @@
    "kern": [
     "**Verlauf:** aus der Aponeurose des M. vastus medialis innen an der Patella vorbei zur Tibia, medial der Tuberositas tibiae",
     "**Funktion:** hält die Patella dagegen, wenn sie nach lateral strebt",
+    "**Kapsel:** gehört zur äußeren Schicht der Kapsel und verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -31091,6 +31165,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-l"
+   ],
    "stichworte": [
     "Halteband"
    ]
@@ -31105,10 +31183,12 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** aus Fasern von M. vastus lateralis, M. rectus femoris und Tractus iliotibialis außen an der Patella vorbei zur Tibia, lateral der Tuberositas tibiae",
-    "**Funktion:** verstärkt mit dem Lig. patellae die Kapsel vorne und wirkt an der Extension im Knie mit",
+    "**Funktion:** wirkt an der Extension im Knie mit",
+    "**Kapsel:** gehört zur äußeren Schicht der Kapsel und verstärkt sie vorne mit dem Lig. patellae"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -31120,6 +31200,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-r"
+   ],
    "stichworte": [
     "Halteband"
    ]
@@ -31134,10 +31218,12 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** aus Fasern von M. vastus lateralis, M. rectus femoris und Tractus iliotibialis außen an der Patella vorbei zur Tibia, lateral der Tuberositas tibiae",
-    "**Funktion:** verstärkt mit dem Lig. patellae die Kapsel vorne und wirkt an der Extension im Knie mit",
+    "**Funktion:** wirkt an der Extension im Knie mit",
+    "**Kapsel:** gehört zur äußeren Schicht der Kapsel und verstärkt sie vorne mit dem Lig. patellae"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -31149,6 +31235,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-l"
+   ],
    "stichworte": [
     "Halteband"
    ]
@@ -31164,7 +31254,7 @@
    "kern": [
     "**Verlauf:** breit und flach vom Epicondylus medialis femoris zur Tibia unterhalb des Condylus medialis",
     "**Funktion:** sichert gegen Valgusstress, also gegen das Aufklappen des Gelenks an der Innenseite; bremst mit dem Außenband die Außenrotation",
-    "**Verbindung:** Die tiefen Fasern sind mit dem Innenmeniskus verwachsen"
+    "**Kapsel:** hinten fest mit der Kapsel und dem Innenmeniskus verwachsen; am Meniskus hängen die tiefen Fasern"
    ],
    "mehr": [
     "**Klinik:** geprüft mit dem Valgusstresstest",
@@ -31182,6 +31272,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-r"
+   ],
    "stichworte": [
     "inneres Kollateralband",
     "Innenband",
@@ -31199,7 +31293,7 @@
    "kern": [
     "**Verlauf:** breit und flach vom Epicondylus medialis femoris zur Tibia unterhalb des Condylus medialis",
     "**Funktion:** sichert gegen Valgusstress, also gegen das Aufklappen des Gelenks an der Innenseite; bremst mit dem Außenband die Außenrotation",
-    "**Verbindung:** Die tiefen Fasern sind mit dem Innenmeniskus verwachsen"
+    "**Kapsel:** hinten fest mit der Kapsel und dem Innenmeniskus verwachsen; am Meniskus hängen die tiefen Fasern"
    ],
    "mehr": [
     "**Klinik:** geprüft mit dem Valgusstresstest",
@@ -31217,6 +31311,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-l"
+   ],
    "stichworte": [
     "inneres Kollateralband",
     "Innenband",
@@ -31234,7 +31332,7 @@
    "kern": [
     "**Verlauf:** rundlich vom Epicondylus lateralis femoris zum Caput fibulae",
     "**Funktion:** sichert gegen Varusstress, also gegen das Aufklappen des Gelenks an der Außenseite",
-    "**Verbindung:** ist nicht mit dem Außenmeniskus verwachsen"
+    "**Kapsel:** liegt außerhalb; weder mit der Kapsel noch mit dem Außenmeniskus verwachsen"
    ],
    "mehr": [
     "**Gruppe:** Knie"
@@ -31251,6 +31349,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "aussen",
+   "kapseln": [
+    "capsula-genus-r"
+   ],
    "stichworte": [
     "äußeres Kollateralband",
     "Außenband",
@@ -31268,7 +31370,7 @@
    "kern": [
     "**Verlauf:** rundlich vom Epicondylus lateralis femoris zum Caput fibulae",
     "**Funktion:** sichert gegen Varusstress, also gegen das Aufklappen des Gelenks an der Außenseite",
-    "**Verbindung:** ist nicht mit dem Außenmeniskus verwachsen"
+    "**Kapsel:** liegt außerhalb; weder mit der Kapsel noch mit dem Außenmeniskus verwachsen"
    ],
    "mehr": [
     "**Gruppe:** Knie"
@@ -31285,6 +31387,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "aussen",
+   "kapseln": [
+    "capsula-genus-l"
+   ],
    "stichworte": [
     "äußeres Kollateralband",
     "Außenband",
@@ -31302,10 +31408,10 @@
    "kern": [
     "**Verlauf:** von hinten-oben-außen (Condylus lateralis femoris, Fossa intercondylaris) nach vorne-unten-innen zur Area intercondylaris anterior",
     "**Funktion:** bremst vor allem die Verschiebung der Tibia nach vorne; begrenzt mit dem hinteren Kreuzband die Innenrotation",
-    "**Bündel:** Das anteromediale Bündel spannt sich in Flexion, das posterolaterale in Extension und Rotation"
+    "**Kapsel:** innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle"
    ],
    "mehr": [
-    "**Lage:** innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle",
+    "**Bündel:** Das anteromediale Bündel spannt sich in Flexion, das posterolaterale in Extension und Rotation",
     "**Gruppe:** Knie",
     "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
    ],
@@ -31321,6 +31427,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-genus-r"
+   ],
    "stichworte": [
     "LCA"
    ],
@@ -31340,10 +31450,10 @@
    "kern": [
     "**Verlauf:** von hinten-oben-außen (Condylus lateralis femoris, Fossa intercondylaris) nach vorne-unten-innen zur Area intercondylaris anterior",
     "**Funktion:** bremst vor allem die Verschiebung der Tibia nach vorne; begrenzt mit dem hinteren Kreuzband die Innenrotation",
-    "**Bündel:** Das anteromediale Bündel spannt sich in Flexion, das posterolaterale in Extension und Rotation"
+    "**Kapsel:** innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle"
    ],
    "mehr": [
-    "**Lage:** innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle",
+    "**Bündel:** Das anteromediale Bündel spannt sich in Flexion, das posterolaterale in Extension und Rotation",
     "**Gruppe:** Knie",
     "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
    ],
@@ -31359,6 +31469,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-genus-l"
+   ],
    "stichworte": [
     "LCA"
    ],
@@ -31378,9 +31492,10 @@
    "kern": [
     "**Verlauf:** von vorne-oben-innen (Condylus medialis femoris) nach hinten-unten-außen zur Area intercondylaris posterior",
     "**Funktion:** verhindert, dass die Tibia gegenüber dem Femur nach hinten gleitet",
-    "**Bündel:** Das anterolaterale Bündel spannt sich in Flexion, das posteromediale in Extension"
+    "**Kapsel:** innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle"
    ],
    "mehr": [
+    "**Bündel:** Das anterolaterale Bündel spannt sich in Flexion, das posteromediale in Extension",
     "**Klinik:** kräftigstes Band des Kniegelenks; ein Riss zeigt sich in der hinteren Schublade",
     "**Gruppe:** Knie",
     "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
@@ -31397,6 +31512,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-genus-r"
+   ],
    "stichworte": [
     "LCP"
    ],
@@ -31416,9 +31535,10 @@
    "kern": [
     "**Verlauf:** von vorne-oben-innen (Condylus medialis femoris) nach hinten-unten-außen zur Area intercondylaris posterior",
     "**Funktion:** verhindert, dass die Tibia gegenüber dem Femur nach hinten gleitet",
-    "**Bündel:** Das anterolaterale Bündel spannt sich in Flexion, das posteromediale in Extension"
+    "**Kapsel:** innerhalb der Gelenkkapsel, aber außerhalb der Synovialhöhle"
    ],
    "mehr": [
+    "**Bündel:** Das anterolaterale Bündel spannt sich in Flexion, das posteromediale in Extension",
     "**Klinik:** kräftigstes Band des Kniegelenks; ein Riss zeigt sich in der hinteren Schublade",
     "**Gruppe:** Knie",
     "**Klinik:** Kreuzbandriss: Meist Sportverletzung durch Verschiebung von Tibia und Femur gegeneinander; Schmerz, Erguss, später Instabilität mit „Giving-way“. Häufige Kombinationsverletzung mit Menisken und Seitenbändern, z. B. „Unhappy Triad“; Spätfolge Kniearthrose. Zur Rekonstruktion wird u. a. die Semitendinosus-Sehne genutzt"
@@ -31435,6 +31555,10 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-genus-l"
+   ],
    "stichworte": [
     "LCP"
    ],
@@ -31454,9 +31578,11 @@
    "kern": [
     "**Verlauf:** verbindet die Vorderhörner von Innen- und Außenmeniskus",
     "**Funktion:** verhindert bei Extension, dass die Vorderhörner nach vorne rutschen",
+    "**Kapsel:** liegt innerhalb des Gelenks (intraartikulär)"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -31464,7 +31590,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-genus-r"
+   ]
   },
   {
    "id": "lig-transversum-genus-l",
@@ -31477,9 +31607,11 @@
    "kern": [
     "**Verlauf:** verbindet die Vorderhörner von Innen- und Außenmeniskus",
     "**Funktion:** verhindert bei Extension, dass die Vorderhörner nach vorne rutschen",
+    "**Kapsel:** liegt innerhalb des Gelenks (intraartikulär)"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -31487,7 +31619,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-genus-l"
+   ]
   },
   {
    "id": "lig-popliteum-obliquum-r",
@@ -31499,10 +31635,11 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** vom Hinterrand des Tibiakopfs schräg nach oben außen zur Rückfläche des Femurs",
-    "**Funktion:** verstärkt die Kapsel hinten und bildet den Boden der Fossa poplitea",
-    "**Verbindung:** nimmt Fasern aus der Sehne des M. semimembranosus auf"
+    "**Funktion:** bildet den Boden der Fossa poplitea",
+    "**Kapsel:** verstärkt die Kapsel hinten und verschmilzt mit ihr"
    ],
    "mehr": [
+    "**Verbindung:** nimmt Fasern aus der Sehne des M. semimembranosus auf",
     "**Ansatz von:** M. semimembranosus",
     "**Gruppe:** Knie"
    ],
@@ -31520,7 +31657,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-r"
+   ]
   },
   {
    "id": "lig-popliteum-obliquum-l",
@@ -31532,10 +31673,11 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** vom Hinterrand des Tibiakopfs schräg nach oben außen zur Rückfläche des Femurs",
-    "**Funktion:** verstärkt die Kapsel hinten und bildet den Boden der Fossa poplitea",
-    "**Verbindung:** nimmt Fasern aus der Sehne des M. semimembranosus auf"
+    "**Funktion:** bildet den Boden der Fossa poplitea",
+    "**Kapsel:** verstärkt die Kapsel hinten und verschmilzt mit ihr"
    ],
    "mehr": [
+    "**Verbindung:** nimmt Fasern aus der Sehne des M. semimembranosus auf",
     "**Ansatz von:** M. semimembranosus",
     "**Gruppe:** Knie"
    ],
@@ -31553,7 +31695,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-l"
+   ]
   },
   {
    "id": "lig-popliteum-arcuatum-r",
@@ -31566,9 +31712,11 @@
    "kern": [
     "**Verlauf:** Y-förmig von der Spitze des Fibulakopfs in die hintere äußere Kapsel und in das Lig. popliteum obliquum",
     "**Funktion:** stabilisiert das Knie hinten außen und fixiert den M. popliteus an der Kapsel",
+    "**Kapsel:** verstärkt die Kapsel hinten außen und strahlt in sie ein; DC nennt es dennoch extrakapsulär"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -31576,7 +31724,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-r"
+   ]
   },
   {
    "id": "lig-popliteum-arcuatum-l",
@@ -31589,9 +31741,11 @@
    "kern": [
     "**Verlauf:** Y-förmig von der Spitze des Fibulakopfs in die hintere äußere Kapsel und in das Lig. popliteum obliquum",
     "**Funktion:** stabilisiert das Knie hinten außen und fixiert den M. popliteus an der Kapsel",
+    "**Kapsel:** verstärkt die Kapsel hinten außen und strahlt in sie ein; DC nennt es dennoch extrakapsulär"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -31599,7 +31753,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-l"
+   ]
   },
   {
    "id": "meniscus-medialis-r",
@@ -31610,11 +31768,12 @@
    "region": "Knie",
    "seite": "rechts",
    "kern": [
-    "**Form:** C-förmig, fest mit der Kapsel und dem Innenband verwachsen",
-    "**Funktion:** Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße",
-    "**Gewebe:** Faserknorpel (Menisken, Symphyse)"
+    "**Form:** C-förmig",
+    "**Kapsel:** fest mit der Kapsel und dem Innenband verwachsen",
+    "**Funktion:** Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße"
    ],
    "mehr": [
+    "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
     "**Belastung:** wird bei Außenrotation belastet, bei Innenrotation entlastet",
     "**Blutversorgung:** Nur der äußere Rand (rote Zone) ist durchblutet, das innere Drittel ist gefäßfrei",
     "**Gruppe:** Knie",
@@ -31630,6 +31789,10 @@
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-r"
+   ],
    "stichworte": [
     "Menisken"
    ],
@@ -31646,11 +31809,12 @@
    "region": "Knie",
    "seite": "links",
    "kern": [
-    "**Form:** C-förmig, fest mit der Kapsel und dem Innenband verwachsen",
-    "**Funktion:** Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße",
-    "**Gewebe:** Faserknorpel (Menisken, Symphyse)"
+    "**Form:** C-förmig",
+    "**Kapsel:** fest mit der Kapsel und dem Innenband verwachsen",
+    "**Funktion:** Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße"
    ],
    "mehr": [
+    "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
     "**Belastung:** wird bei Außenrotation belastet, bei Innenrotation entlastet",
     "**Blutversorgung:** Nur der äußere Rand (rote Zone) ist durchblutet, das innere Drittel ist gefäßfrei",
     "**Gruppe:** Knie",
@@ -31666,6 +31830,10 @@
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-l"
+   ],
    "stichworte": [
     "Menisken"
    ],
@@ -31682,11 +31850,12 @@
    "region": "Knie",
    "seite": "rechts",
    "kern": [
-    "**Form:** fast kreisförmig, nur wenig mit der Kapsel verwachsen und deshalb beweglicher",
-    "**Funktion:** Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße",
-    "**Gewebe:** Faserknorpel (Menisken, Symphyse)"
+    "**Form:** fast kreisförmig",
+    "**Kapsel:** nur wenig mit der Kapsel verwachsen und deshalb beweglicher",
+    "**Funktion:** Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße"
    ],
    "mehr": [
+    "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
     "**Belastung:** wird bei Innenrotation belastet, bei Außenrotation entlastet",
     "**Gruppe:** Knie",
     "**Klinik:** Meniskusläsion: Entsteht durch Rotation unter axialer Belastung (jung, traumatisch) oder degenerativ ab etwa 40 Jahren; Schmerz am Gelenkspalt, Schnappen, bei Einklemmung Gelenkblockade (Beugen/Strecken aufgehoben). „Unhappy Triad“ = Innenmeniskus + Innenband + vorderes Kreuzband (DC). Verlust von Meniskusgewebe erhöht das Arthroserisiko"
@@ -31701,6 +31870,10 @@
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-r"
+   ],
    "stichworte": [
     "Menisken"
    ],
@@ -31717,11 +31890,12 @@
    "region": "Knie",
    "seite": "links",
    "kern": [
-    "**Form:** fast kreisförmig, nur wenig mit der Kapsel verwachsen und deshalb beweglicher",
-    "**Funktion:** Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße",
-    "**Gewebe:** Faserknorpel (Menisken, Symphyse)"
+    "**Form:** fast kreisförmig",
+    "**Kapsel:** nur wenig mit der Kapsel verwachsen und deshalb beweglicher",
+    "**Funktion:** Beide Menisken vergrößern die Auflagefläche der Femurkondylen, verteilen den Druck und dämpfen Stöße"
    ],
    "mehr": [
+    "**Gewebe:** Faserknorpel (Menisken, Symphyse)",
     "**Belastung:** wird bei Innenrotation belastet, bei Außenrotation entlastet",
     "**Gruppe:** Knie",
     "**Klinik:** Meniskusläsion: Entsteht durch Rotation unter axialer Belastung (jung, traumatisch) oder degenerativ ab etwa 40 Jahren; Schmerz am Gelenkspalt, Schnappen, bei Einklemmung Gelenkblockade (Beugen/Strecken aufgehoben). „Unhappy Triad“ = Innenmeniskus + Innenband + vorderes Kreuzband (DC). Verlust von Meniskusgewebe erhöht das Arthroserisiko"
@@ -31736,6 +31910,10 @@
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-genus-l"
+   ],
    "stichworte": [
     "Menisken"
    ],
@@ -31942,9 +32120,10 @@
    "kern": [
     "**Verlauf:** vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus",
     "**Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub",
-    "**Gruppe:** Sprunggelenke"
+    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks"
    ],
    "mehr": [
+    "**Gruppe:** Sprunggelenke",
     "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
@@ -31958,6 +32137,8 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [],
    "stichworte": [
     "Außenband",
     "Außenbänder"
@@ -31974,9 +32155,10 @@
    "kern": [
     "**Verlauf:** vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus",
     "**Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub",
-    "**Gruppe:** Sprunggelenke"
+    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks"
    ],
    "mehr": [
+    "**Gruppe:** Sprunggelenke",
     "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
@@ -31990,6 +32172,8 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [],
    "stichworte": [
     "Außenband",
     "Außenbänder"
@@ -32006,9 +32190,10 @@
    "kern": [
     "**Verlauf:** fast waagrecht von der Fossa malleoli lateralis zum Höcker an der Rückseite des Talus",
     "**Lage:** liegt lateral der Rinne für die Sehne des M. flexor hallucis longus",
-    "**Gruppe:** Sprunggelenke"
+    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks"
    ],
    "mehr": [
+    "**Gruppe:** Sprunggelenke",
     "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
@@ -32021,6 +32206,8 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [],
    "stichworte": [
     "Außenband",
     "Außenbänder"
@@ -32037,9 +32224,10 @@
    "kern": [
     "**Verlauf:** fast waagrecht von der Fossa malleoli lateralis zum Höcker an der Rückseite des Talus",
     "**Lage:** liegt lateral der Rinne für die Sehne des M. flexor hallucis longus",
-    "**Gruppe:** Sprunggelenke"
+    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks"
    ],
    "mehr": [
+    "**Gruppe:** Sprunggelenke",
     "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
@@ -32052,6 +32240,8 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [],
    "stichworte": [
     "Außenband",
     "Außenbänder"
@@ -32068,9 +32258,10 @@
    "kern": [
     "**Verlauf:** von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus",
     "**Lage:** wird von den Sehnen der Mm. fibulares longus und brevis bedeckt",
-    "**Gruppe:** Sprunggelenke"
+    "**Kapsel:** verstärkt die Kapseln des oberen und des unteren Sprunggelenks"
    ],
    "mehr": [
+    "**Gruppe:** Sprunggelenke",
     "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
@@ -32083,6 +32274,8 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [],
    "stichworte": [
     "Außenband",
     "Außenbänder"
@@ -32099,9 +32292,10 @@
    "kern": [
     "**Verlauf:** von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus",
     "**Lage:** wird von den Sehnen der Mm. fibulares longus und brevis bedeckt",
-    "**Gruppe:** Sprunggelenke"
+    "**Kapsel:** verstärkt die Kapseln des oberen und des unteren Sprunggelenks"
    ],
    "mehr": [
+    "**Gruppe:** Sprunggelenke",
     "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
    "listen": [],
@@ -32114,6 +32308,8 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [],
    "stichworte": [
     "Außenband",
     "Außenbänder"
@@ -32130,9 +32326,10 @@
    "kern": [
     "**Verlauf:** fächerförmig vom Malleolus medialis zu Os naviculare, Calcaneus und Talus",
     "**Funktion:** verhindert das Einknicken des Fußes in den Valgus und hemmt die Eversion",
-    "**Im Skript:** Lig. deltoideum (4 Anteile)"
+    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks, Pars tibiocalcanea und Pars tibionavicularis auch die des unteren"
    ],
    "mehr": [
+    "**Im Skript:** Lig. deltoideum (4 Anteile)",
     "**Anteile:** Pars tibionavicularis, Pars tibiocalcanea, Pars tibiotalaris anterior und posterior",
     "**Gruppe:** Sprunggelenke"
    ],
@@ -32146,6 +32343,8 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [],
    "stichworte": [
     "Innenband",
     "Innenbänder"
@@ -32162,9 +32361,10 @@
    "kern": [
     "**Verlauf:** fächerförmig vom Malleolus medialis zu Os naviculare, Calcaneus und Talus",
     "**Funktion:** verhindert das Einknicken des Fußes in den Valgus und hemmt die Eversion",
-    "**Im Skript:** Lig. deltoideum (4 Anteile)"
+    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks, Pars tibiocalcanea und Pars tibionavicularis auch die des unteren"
    ],
    "mehr": [
+    "**Im Skript:** Lig. deltoideum (4 Anteile)",
     "**Anteile:** Pars tibionavicularis, Pars tibiocalcanea, Pars tibiotalaris anterior und posterior",
     "**Gruppe:** Sprunggelenke"
    ],
@@ -32178,6 +32378,8 @@
    ],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [],
    "stichworte": [
     "Innenband",
     "Innenbänder"
@@ -32250,9 +32452,11 @@
    "kern": [
     "**Verlauf:** im Sinus tarsi vom Sulcus tali zum Sulcus calcanei",
     "**Funktion:** wichtigstes Band zwischen Talus und Calcaneus; stabilisiert das untere Sprunggelenk und trennt dessen beide Kammern",
+    "**Kapsel:** entsteht aus den vereinigten Kapseln der beiden Kammern des unteren Sprunggelenks"
+   ],
+   "mehr": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -32260,7 +32464,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-talocalcaneum-interosseum-l",
@@ -32273,9 +32479,11 @@
    "kern": [
     "**Verlauf:** im Sinus tarsi vom Sulcus tali zum Sulcus calcanei",
     "**Funktion:** wichtigstes Band zwischen Talus und Calcaneus; stabilisiert das untere Sprunggelenk und trennt dessen beide Kammern",
+    "**Kapsel:** entsteht aus den vereinigten Kapseln der beiden Kammern des unteren Sprunggelenks"
+   ],
+   "mehr": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -32283,7 +32491,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-bifurcatum-r",
@@ -32353,10 +32563,11 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** Calcaneus → Os cuboideum + Basen der Ossa metatarsi II–V",
-    "**Funktion:** verspannt das Fußgewölbe der Länge nach und verstärkt die Kapsel des unteren Sprunggelenks",
-    "**Ursprung von:** M. flexor digiti minimi brevis, M. opponens digiti minimi"
+    "**Funktion:** verspannt das Fußgewölbe der Länge nach",
+    "**Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks"
    ],
    "mehr": [
+    "**Ursprung von:** M. flexor digiti minimi brevis, M. opponens digiti minimi",
     "**Etage der Fußgewölbe-Verspannung:** 3. OG",
     "**Gruppe:** Fuß"
    ],
@@ -32375,7 +32586,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-plantare-longum-l",
@@ -32387,10 +32600,11 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** Calcaneus → Os cuboideum + Basen der Ossa metatarsi II–V",
-    "**Funktion:** verspannt das Fußgewölbe der Länge nach und verstärkt die Kapsel des unteren Sprunggelenks",
-    "**Ursprung von:** M. flexor digiti minimi brevis, M. opponens digiti minimi"
+    "**Funktion:** verspannt das Fußgewölbe der Länge nach",
+    "**Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks"
    ],
    "mehr": [
+    "**Ursprung von:** M. flexor digiti minimi brevis, M. opponens digiti minimi",
     "**Etage der Fußgewölbe-Verspannung:** 3. OG",
     "**Gruppe:** Fuß"
    ],
@@ -32409,7 +32623,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "aponeurosis-plantaris-r",
@@ -32422,9 +32638,10 @@
    "kern": [
     "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)",
     "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe",
-    "**Funktion:** Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)"
+    "**Kapsel:** strahlt vorne in die Kapseln der Zehengrundgelenke ein"
    ],
    "mehr": [
+    "**Funktion:** Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)",
     "**Im Skript:** Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)",
     "**Ursprung von:** M. abductor hallucis, M. flexor digitorum brevis, M. abductor digiti minimi",
     "**Etage der Fußgewölbe-Verspannung:** EG",
@@ -32447,6 +32664,10 @@
    "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsulae-metatarsophalangeales-r"
+   ],
    "stichworte": [
     "Plantarfaszie",
     "Fußsohlensehnenplatte"
@@ -32466,9 +32687,10 @@
    "kern": [
     "**Verlauf:** zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)",
     "**Funktion:** Sie hat den längsten Hebelarm und stützt das Längsgewölbe",
-    "**Funktion:** Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)"
+    "**Kapsel:** strahlt vorne in die Kapseln der Zehengrundgelenke ein"
    ],
    "mehr": [
+    "**Funktion:** Ihre Querfasern (Fasciculi transversi) verbinden auf Höhe der Metatarsalköpfchen die Längszüge (WP); quere Faserzüge stützen dort das Quergewölbe (DC)",
     "**Im Skript:** Sie ist mit der Haut verwachsen, deshalb verschiebt sich die Sohlenhaut nicht (sicherer Stand)",
     "**Ursprung von:** M. abductor hallucis, M. flexor digitorum brevis, M. abductor digiti minimi",
     "**Etage der Fußgewölbe-Verspannung:** EG",
@@ -32491,6 +32713,10 @@
    "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsulae-metatarsophalangeales-l"
+   ],
    "stichworte": [
     "Plantarfaszie",
     "Fußsohlensehnenplatte"
@@ -32820,9 +33046,11 @@
    "kern": [
     "**Verlauf:** vom Acromion der Scapula zur Clavicula",
     "**Funktion:** sichert die horizontale Stabilität",
+    "**Kapsel:** das obere Band verstärkt die Kapsel oben, das untere bildet ihren unteren Teil"
+   ],
+   "mehr": [
     "**Gruppe:** Schulter"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -32831,6 +33059,10 @@
    "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-acromioclavicularis-r"
+   ],
    "stichworte": [
     "Schultereckgelenk",
     "AC-Gelenk",
@@ -32848,9 +33080,11 @@
    "kern": [
     "**Verlauf:** vom Acromion der Scapula zur Clavicula",
     "**Funktion:** sichert die horizontale Stabilität",
+    "**Kapsel:** das obere Band verstärkt die Kapsel oben, das untere bildet ihren unteren Teil"
+   ],
+   "mehr": [
     "**Gruppe:** Schulter"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -32859,6 +33093,10 @@
    "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-acromioclavicularis-l"
+   ],
    "stichworte": [
     "Schultereckgelenk",
     "AC-Gelenk",
@@ -32981,6 +33219,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** vom Proc. coracoideus zum Humerus",
+    "**Kapsel:** oben und vorne mit der Kapsel verwachsen",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -32991,7 +33230,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-humeri-r"
+   ]
   },
   {
    "id": "lig-coracohumerale-l",
@@ -33003,6 +33246,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** vom Proc. coracoideus zum Humerus",
+    "**Kapsel:** oben und vorne mit der Kapsel verwachsen",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33013,7 +33257,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-humeri-l"
+   ]
   },
   {
    "id": "lig-glenohumerale-superius-r",
@@ -33026,9 +33274,11 @@
    "kern": [
     "**Form:** schmal, dünn",
     "**Funktion:** Stabilisiert zusammen mit dem Lig. coracohumerale den adduzierten/neutral stehenden Arm",
+    "**Kapsel:** zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Schulter"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -33038,7 +33288,11 @@
     "Ligg. glenohumeralia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-humeri-r"
+   ]
   },
   {
    "id": "lig-glenohumerale-superius-l",
@@ -33051,9 +33305,11 @@
    "kern": [
     "**Form:** schmal, dünn",
     "**Funktion:** Stabilisiert zusammen mit dem Lig. coracohumerale den adduzierten/neutral stehenden Arm",
+    "**Kapsel:** zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Schulter"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -33063,7 +33319,11 @@
     "Ligg. glenohumeralia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-humeri-l"
+   ]
   },
   {
    "id": "lig-glenohumerale-medium-r",
@@ -33076,9 +33336,11 @@
    "kern": [
     "**Form:** meist kräftig, sehr variabel",
     "**Funktion:** Hält den Humeruskopf gegen Verschiebung nach vorn",
+    "**Kapsel:** zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Schulter"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -33088,7 +33350,11 @@
     "Ligg. glenohumeralia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-humeri-r"
+   ]
   },
   {
    "id": "lig-glenohumerale-medium-l",
@@ -33101,9 +33367,11 @@
    "kern": [
     "**Form:** meist kräftig, sehr variabel",
     "**Funktion:** Hält den Humeruskopf gegen Verschiebung nach vorn",
+    "**Kapsel:** zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Schulter"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -33113,7 +33381,11 @@
     "Ligg. glenohumeralia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-humeri-l"
+   ]
   },
   {
    "id": "lig-glenohumerale-inferius-r",
@@ -33126,9 +33398,11 @@
    "kern": [
     "**Form:** stärkstes der drei (höchste Reißfestigkeit)",
     "**Funktion:** wirkt Verschiebung nach vorn, hinten und unten entgegen",
+    "**Kapsel:** zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Schulter"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -33138,7 +33412,11 @@
     "Ligg. glenohumeralia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-humeri-r"
+   ]
   },
   {
    "id": "lig-glenohumerale-inferius-l",
@@ -33151,9 +33429,11 @@
    "kern": [
     "**Form:** stärkstes der drei (höchste Reißfestigkeit)",
     "**Funktion:** wirkt Verschiebung nach vorn, hinten und unten entgegen",
+    "**Kapsel:** zieht als Teil der Kapsel zum Humerus und verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Schulter"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -33163,7 +33443,11 @@
     "Ligg. glenohumeralia"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-humeri-l"
+   ]
   },
   {
    "id": "labrum-glenoidale-r",
@@ -33223,6 +33507,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** schräg nach unten und medial zum Manubrium sterni",
+    "**Kapsel:** verstärkt die vordere Kapsel",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33233,7 +33518,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-sternoclavicularis-r"
+   ]
   },
   {
    "id": "lig-sternoclaviculare-anterius-l",
@@ -33245,6 +33534,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** schräg nach unten und medial zum Manubrium sterni",
+    "**Kapsel:** verstärkt die vordere Kapsel",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33255,7 +33545,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-sternoclavicularis-l"
+   ]
   },
   {
    "id": "lig-sternoclaviculare-posterius-r",
@@ -33267,6 +33561,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** schräg nach unten und medial zum Manubrium sterni",
+    "**Kapsel:** verstärkt die hintere Kapsel",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33277,7 +33572,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-sternoclavicularis-r"
+   ]
   },
   {
    "id": "lig-sternoclaviculare-posterius-l",
@@ -33289,6 +33588,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** schräg nach unten und medial zum Manubrium sterni",
+    "**Kapsel:** verstärkt die hintere Kapsel",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33299,7 +33599,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-sternoclavicularis-l"
+   ]
   },
   {
    "id": "lig-costoclaviculare-r",
@@ -33360,7 +33664,7 @@
    "region": "Schulter",
    "seite": "rechts",
    "kern": [
-    "**Funktion:** Teilt den Gelenkspalt in zwei Kammern",
+    "**Kapsel:** liegt in der Gelenkhöhle und teilt sie in zwei Kammern",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33373,7 +33677,11 @@
     "Knorpelscheibe"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-sternoclavicularis-r"
+   ]
   },
   {
    "id": "discus-articularis-sternoclavicularis-l",
@@ -33384,7 +33692,7 @@
    "region": "Schulter",
    "seite": "links",
    "kern": [
-    "**Funktion:** Teilt den Gelenkspalt in zwei Kammern",
+    "**Kapsel:** liegt in der Gelenkhöhle und teilt sie in zwei Kammern",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33397,7 +33705,11 @@
     "Knorpelscheibe"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-sternoclavicularis-l"
+   ]
   },
   {
    "id": "discus-acromioclavicularis-r",
@@ -33409,6 +33721,7 @@
    "seite": "rechts",
    "kern": [
     "**Funktion:** gleicht die Inkongruenz der Gelenkflächen aus und schützt vor Abrieb",
+    "**Kapsel:** liegt in der Gelenkhöhle",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33422,6 +33735,10 @@
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-acromioclavicularis-r"
+   ],
    "stichworte": [
     "Schultereckgelenk",
     "AC-Gelenk",
@@ -33438,6 +33755,7 @@
    "seite": "links",
    "kern": [
     "**Funktion:** gleicht die Inkongruenz der Gelenkflächen aus und schützt vor Abrieb",
+    "**Kapsel:** liegt in der Gelenkhöhle",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -33451,6 +33769,10 @@
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
+   "kapsel": "innen",
+   "kapseln": [
+    "capsula-acromioclavicularis-l"
+   ],
    "stichworte": [
     "Schultereckgelenk",
     "AC-Gelenk",
@@ -33513,10 +33835,12 @@
    "seite": "rechts",
    "kern": [
     "**Funktion:** Stabilisiert gegen Varusstress",
-    "**Ursprung von:** M. supinator",
+    "**Kapsel:** verstärkt die Kapsel des Ellenbogengelenks",
+    "**Ursprung von:** M. supinator"
+   ],
+   "mehr": [
     "**Gruppe:** Ellenbogen"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -33531,7 +33855,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-cubiti-r"
+   ]
   },
   {
    "id": "lig-collaterale-radiale-ellenbogen-l",
@@ -33543,10 +33871,12 @@
    "seite": "links",
    "kern": [
     "**Funktion:** Stabilisiert gegen Varusstress",
-    "**Ursprung von:** M. supinator",
+    "**Kapsel:** verstärkt die Kapsel des Ellenbogengelenks",
+    "**Ursprung von:** M. supinator"
+   ],
+   "mehr": [
     "**Gruppe:** Ellenbogen"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -33561,7 +33891,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-cubiti-l"
+   ]
   },
   {
    "id": "lig-anulare-radii-r",
@@ -33573,10 +33907,12 @@
    "seite": "rechts",
    "kern": [
     "**Funktion:** Hält den Radiuskopf in Position",
-    "**Ursprung von:** M. supinator",
+    "**Kapsel:** Teil der Gelenkkapsel",
+    "**Ursprung von:** M. supinator"
+   ],
+   "mehr": [
     "**Gruppe:** Ellenbogen"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -33593,7 +33929,11 @@
     "Ringband"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-cubiti-r"
+   ]
   },
   {
    "id": "lig-anulare-radii-l",
@@ -33605,10 +33945,12 @@
    "seite": "links",
    "kern": [
     "**Funktion:** Hält den Radiuskopf in Position",
-    "**Ursprung von:** M. supinator",
+    "**Kapsel:** Teil der Gelenkkapsel",
+    "**Ursprung von:** M. supinator"
+   ],
+   "mehr": [
     "**Gruppe:** Ellenbogen"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Muskeln",
@@ -33625,7 +33967,11 @@
     "Ringband"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-cubiti-l"
+   ]
   },
   {
    "id": "retinaculum-flexorum-manus-r",
@@ -33788,6 +34134,7 @@
    "region": "Hand",
    "seite": "rechts",
    "kern": [
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -33798,7 +34145,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-r"
+   ]
   },
   {
    "id": "lig-collaterale-carpi-ulnare-l",
@@ -33809,6 +34160,7 @@
    "region": "Hand",
    "seite": "links",
    "kern": [
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -33819,7 +34171,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-l"
+   ]
   },
   {
    "id": "lig-collaterale-carpi-radiale-r",
@@ -33830,6 +34186,7 @@
    "region": "Hand",
    "seite": "rechts",
    "kern": [
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -33840,7 +34197,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-r"
+   ]
   },
   {
    "id": "lig-collaterale-carpi-radiale-l",
@@ -33851,6 +34212,7 @@
    "region": "Hand",
    "seite": "links",
    "kern": [
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -33861,7 +34223,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-l"
+   ]
   },
   {
    "id": "discus-articularis-radioulnaris-distalis-r",
@@ -33873,6 +34239,7 @@
    "seite": "rechts",
    "kern": [
     "**Funktion:** verteilt Druck- und Stoßkräfte im Handgelenk",
+    "**Kapsel:** An ihm ist die schlaffe Kapsel des proximalen Handgelenks befestigt",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -33887,6 +34254,10 @@
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-r"
+   ],
    "stichworte": [
     "TFCC",
     "Discus articularis ulnocarpalis"
@@ -33902,6 +34273,7 @@
    "seite": "links",
    "kern": [
     "**Funktion:** verteilt Druck- und Stoßkräfte im Handgelenk",
+    "**Kapsel:** An ihm ist die schlaffe Kapsel des proximalen Handgelenks befestigt",
     "**Gruppe:** Hand"
    ],
    "mehr": [],
@@ -33916,6 +34288,10 @@
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-l"
+   ],
    "stichworte": [
     "TFCC",
     "Discus articularis ulnocarpalis"
@@ -36297,9 +36673,11 @@
    "kern": [
     "**Verlauf:** überspannt und verschließt die Incisura acetabuli",
     "**Funktion:** vervollständigt das Labrum acetabuli zum Ring",
+    "**Kapsel:** verstärkt die Kapsel, die auch an ihm entspringt (DC); WP zählt es zu den Bändern innerhalb der Kapsel"
+   ],
+   "mehr": [
     "**Gruppe:** Hüfte"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -36307,7 +36685,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-r"
+   ]
   },
   {
    "id": "lig-transversum-acetabuli-l",
@@ -36320,9 +36702,11 @@
    "kern": [
     "**Verlauf:** überspannt und verschließt die Incisura acetabuli",
     "**Funktion:** vervollständigt das Labrum acetabuli zum Ring",
+    "**Kapsel:** verstärkt die Kapsel, die auch an ihm entspringt (DC); WP zählt es zu den Bändern innerhalb der Kapsel"
+   ],
+   "mehr": [
     "**Gruppe:** Hüfte"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -36330,7 +36714,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-coxae-l"
+   ]
   },
   {
    "id": "ligg-meniscotibialia-r",
@@ -36442,7 +36830,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** von der Vorderseite des Fibulakopfs zur Tibia",
-    "**Funktion:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
+    "**Kapsel:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -36453,7 +36841,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-tibiofibularis-r"
+   ]
   },
   {
    "id": "lig-capitis-fibulae-anterius-l",
@@ -36465,7 +36857,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** von der Vorderseite des Fibulakopfs zur Tibia",
-    "**Funktion:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
+    "**Kapsel:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -36476,7 +36868,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-tibiofibularis-l"
+   ]
   },
   {
    "id": "lig-capitis-fibulae-posterius-r",
@@ -36488,7 +36884,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** von der Hinterseite des Fibulakopfs zur Tibia",
-    "**Funktion:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
+    "**Kapsel:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -36499,7 +36895,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-tibiofibularis-r"
+   ]
   },
   {
    "id": "lig-capitis-fibulae-posterius-l",
@@ -36511,7 +36911,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** von der Hinterseite des Fibulakopfs zur Tibia",
-    "**Funktion:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
+    "**Kapsel:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
     "**Gruppe:** Knie"
    ],
    "mehr": [],
@@ -36522,7 +36922,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-tibiofibularis-l"
+   ]
   },
   {
    "id": "lig-talocalcaneum-laterale-r",
@@ -36534,6 +36938,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** unterhalb des Malleolus lateralis von der Außenfläche des Talus zur Außenfläche des Calcaneus, fast parallel zum Lig. calcaneofibulare",
+    "**Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -36544,7 +36949,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-talocalcaneum-laterale-l",
@@ -36556,6 +36963,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** unterhalb des Malleolus lateralis von der Außenfläche des Talus zur Außenfläche des Calcaneus, fast parallel zum Lig. calcaneofibulare",
+    "**Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -36566,7 +36974,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-talocalcaneum-mediale-r",
@@ -36578,6 +36988,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** vom medialen Höcker an der Rückseite des Talus zum hinteren Teil des Sustentaculum tali",
+    "**Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -36588,7 +36999,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-talocalcaneum-mediale-l",
@@ -36600,6 +37013,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** vom medialen Höcker an der Rückseite des Talus zum hinteren Teil des Sustentaculum tali",
+    "**Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -36610,7 +37024,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-talonaviculare-r",
@@ -36622,7 +37038,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** breit und dünn vom Collum tali zur Oberseite des Os naviculare",
-    "**Funktion:** verstärkt die Gelenkkapsel von oben",
+    "**Kapsel:** verstärkt die Gelenkkapsel von oben",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -36633,7 +37049,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-talonaviculare-l",
@@ -36645,7 +37063,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** breit und dünn vom Collum tali zur Oberseite des Os naviculare",
-    "**Funktion:** verstärkt die Gelenkkapsel von oben",
+    "**Kapsel:** verstärkt die Gelenkkapsel von oben",
     "**Gruppe:** Sprunggelenke"
    ],
    "mehr": [],
@@ -36656,7 +37074,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": []
   },
   {
    "id": "lig-calcaneocuboideum-plantare-r",
@@ -37065,9 +37485,11 @@
    "kern": [
     "**Verlauf:** vom unteren Rand der Incisura radialis ulnae zum Collum radii",
     "**Funktion:** fixiert den Radius an der Ulna und verhindert eine übertriebene Supination",
+    "**Kapsel:** verstärkt den unteren Teil der Kapsel des Ellenbogengelenks"
+   ],
+   "mehr": [
     "**Gruppe:** Ellenbogen"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37075,7 +37497,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-cubiti-r"
+   ]
   },
   {
    "id": "lig-quadratum-l",
@@ -37088,9 +37514,11 @@
    "kern": [
     "**Verlauf:** vom unteren Rand der Incisura radialis ulnae zum Collum radii",
     "**Funktion:** fixiert den Radius an der Ulna und verhindert eine übertriebene Supination",
+    "**Kapsel:** verstärkt den unteren Teil der Kapsel des Ellenbogengelenks"
+   ],
+   "mehr": [
     "**Gruppe:** Ellenbogen"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37098,7 +37526,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-cubiti-l"
+   ]
   },
   {
    "id": "membrana-interossea-antebrachii-r",
@@ -37235,9 +37667,11 @@
    "kern": [
     "**Verlauf:** dorsal vom Radius schräg nach innen unten zu Os scaphoideum, Os lunatum und Os triquetrum",
     "**Vergleich:** schwächer als das Lig. radiocarpale palmare",
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37245,7 +37679,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-r"
+   ]
   },
   {
    "id": "lig-radiocarpale-dorsale-l",
@@ -37258,9 +37696,11 @@
    "kern": [
     "**Verlauf:** dorsal vom Radius schräg nach innen unten zu Os scaphoideum, Os lunatum und Os triquetrum",
     "**Vergleich:** schwächer als das Lig. radiocarpale palmare",
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37268,7 +37708,11 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-l"
+   ]
   },
   {
    "id": "lig-ulnocarpale-palmare-r",
@@ -37281,9 +37725,11 @@
    "kern": [
     "**Verlauf:** in drei Zügen von Ulna und Discus zu Os lunatum, Os capitatum und Os triquetrum",
     "**Funktion:** verstärkt die ulnare Seite des Handgelenks",
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37294,7 +37740,11 @@
     "Lig. ulnocapitatum"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-r"
+   ]
   },
   {
    "id": "lig-ulnocarpale-palmare-l",
@@ -37307,9 +37757,11 @@
    "kern": [
     "**Verlauf:** in drei Zügen von Ulna und Discus zu Os lunatum, Os capitatum und Os triquetrum",
     "**Funktion:** verstärkt die ulnare Seite des Handgelenks",
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37320,7 +37772,11 @@
     "Lig. ulnocapitatum"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-l"
+   ]
   },
   {
    "id": "lig-carpi-radiatum-r",
@@ -37565,9 +38021,11 @@
    "kern": [
     "**Verlauf:** palmar vom Radius zur Ulna, Teil des TFCC",
     "**Funktion:** spannt sich in Supination und stabilisiert sie",
+    "**Kapsel:** verläuft innerhalb der Kapsel des distalen Radioulnargelenks"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37577,7 +38035,9 @@
     "TFCC"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": []
   },
   {
    "id": "lig-radioulnare-palmare-l",
@@ -37590,9 +38050,11 @@
    "kern": [
     "**Verlauf:** palmar vom Radius zur Ulna, Teil des TFCC",
     "**Funktion:** spannt sich in Supination und stabilisiert sie",
+    "**Kapsel:** verläuft innerhalb der Kapsel des distalen Radioulnargelenks"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37602,7 +38064,9 @@
     "TFCC"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": []
   },
   {
    "id": "lig-radioulnare-dorsale-r",
@@ -37615,9 +38079,11 @@
    "kern": [
     "**Verlauf:** dorsal vom Radius zur Ulna, Teil des TFCC",
     "**Funktion:** spannt sich in Pronation und stabilisiert sie",
+    "**Kapsel:** verläuft innerhalb der Kapsel des distalen Radioulnargelenks"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37627,7 +38093,9 @@
     "TFCC"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": []
   },
   {
    "id": "lig-radioulnare-dorsale-l",
@@ -37640,9 +38108,11 @@
    "kern": [
     "**Verlauf:** dorsal vom Radius zur Ulna, Teil des TFCC",
     "**Funktion:** spannt sich in Pronation und stabilisiert sie",
+    "**Kapsel:** verläuft innerhalb der Kapsel des distalen Radioulnargelenks"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37652,7 +38122,9 @@
     "TFCC"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": []
   },
   {
    "id": "ligg-collateralia-manus-r",
@@ -37665,9 +38137,11 @@
    "kern": [
     "**Verlauf:** je Gelenk zwei; am Grundgelenk von dorsal am Metacarpalkopf nach palmar zur Grundphalanx",
     "**Funktion:** spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk weniger gut spreizen",
+    "**Kapsel:** verstärken die Kapsel der Fingergelenke und sind mit dem Lig. palmare verwachsen"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37677,7 +38151,12 @@
     "Seitenbänder der Finger"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsulae-metacarpophalangeales-r",
+    "capsulae-interphalangeales-manus-r"
+   ]
   },
   {
    "id": "ligg-collateralia-manus-l",
@@ -37690,9 +38169,11 @@
    "kern": [
     "**Verlauf:** je Gelenk zwei; am Grundgelenk von dorsal am Metacarpalkopf nach palmar zur Grundphalanx",
     "**Funktion:** spannen sich in Beugung, deshalb lassen sich gebeugte Finger im Grundgelenk weniger gut spreizen",
+    "**Kapsel:** verstärken die Kapsel der Fingergelenke und sind mit dem Lig. palmare verwachsen"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37702,7 +38183,12 @@
     "Seitenbänder der Finger"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsulae-metacarpophalangeales-l",
+    "capsulae-interphalangeales-manus-l"
+   ]
   },
   {
    "id": "ligg-palmaria-r",
@@ -37713,7 +38199,7 @@
    "region": "Hand",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** auf der Palmarseite in die Kapsel der Fingergelenke eingewebt, mit den Seitenbändern verwachsen",
+    "**Kapsel:** auf der Palmarseite in die Kapsel der Fingergelenke eingewebt, mit den Seitenbändern verwachsen",
     "**Funktion:** verhindern die Überstreckung der Finger",
     "**Gruppe:** Hand"
    ],
@@ -37725,7 +38211,12 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsulae-metacarpophalangeales-r",
+    "capsulae-interphalangeales-manus-r"
+   ]
   },
   {
    "id": "ligg-palmaria-l",
@@ -37736,7 +38227,7 @@
    "region": "Hand",
    "seite": "links",
    "kern": [
-    "**Verlauf:** auf der Palmarseite in die Kapsel der Fingergelenke eingewebt, mit den Seitenbändern verwachsen",
+    "**Kapsel:** auf der Palmarseite in die Kapsel der Fingergelenke eingewebt, mit den Seitenbändern verwachsen",
     "**Funktion:** verhindern die Überstreckung der Finger",
     "**Gruppe:** Hand"
    ],
@@ -37748,7 +38239,12 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsulae-metacarpophalangeales-l",
+    "capsulae-interphalangeales-manus-l"
+   ]
   },
   {
    "id": "lig-metacarpale-transversum-profundum-r",
@@ -37927,9 +38423,10 @@
    "kern": [
     "**Lage:** teilt das Kiefergelenk in eine obere und eine untere Kammer",
     "**Funktion:** begleitet den Unterkieferkopf bei seinen Verschiebungen; oben wird vor allem geglitten, unten gedreht",
-    "**Verbindung:** Fasern des M. pterygoideus lateralis strahlen ein"
+    "**Kapsel:** ringsum an die Kapsel geheftet, innen und außen mit ihr verwachsen"
    ],
    "mehr": [
+    "**Verbindung:** Fasern des M. pterygoideus lateralis strahlen ein",
     "**Gruppe:** Kopf"
    ],
    "listen": [],
@@ -37942,7 +38439,11 @@
     "Discus"
    ],
    "im_skript": false,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-temporomandibularis-r"
+   ]
   },
   {
    "id": "discus-temporomandibularis-l",
@@ -37955,9 +38456,10 @@
    "kern": [
     "**Lage:** teilt das Kiefergelenk in eine obere und eine untere Kammer",
     "**Funktion:** begleitet den Unterkieferkopf bei seinen Verschiebungen; oben wird vor allem geglitten, unten gedreht",
-    "**Verbindung:** Fasern des M. pterygoideus lateralis strahlen ein"
+    "**Kapsel:** ringsum an die Kapsel geheftet, innen und außen mit ihr verwachsen"
    ],
    "mehr": [
+    "**Verbindung:** Fasern des M. pterygoideus lateralis strahlen ein",
     "**Gruppe:** Kopf"
    ],
    "listen": [],
@@ -37970,7 +38472,11 @@
     "Discus"
    ],
    "im_skript": false,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-temporomandibularis-l"
+   ]
   },
   {
    "id": "lig-laterale-temporomandibularis-r",
@@ -37982,7 +38488,7 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** vom Arcus zygomaticus zum Processus condylaris",
-    "**Funktion:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
+    "**Kapsel:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
     "**Gruppe:** Kopf"
    ],
    "mehr": [],
@@ -37995,7 +38501,11 @@
     "Kiefergelenk"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-temporomandibularis-r"
+   ]
   },
   {
    "id": "lig-laterale-temporomandibularis-l",
@@ -38007,7 +38517,7 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** vom Arcus zygomaticus zum Processus condylaris",
-    "**Funktion:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
+    "**Kapsel:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
     "**Gruppe:** Kopf"
    ],
    "mehr": [],
@@ -38020,7 +38530,11 @@
     "Kiefergelenk"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-temporomandibularis-l"
+   ]
   },
   {
    "id": "lig-sphenomandibulare-r",
@@ -38033,9 +38547,11 @@
    "kern": [
     "**Verlauf:** vom Os sphenoidale zur Lingula mandibulae an der Innenseite des Unterkiefers",
     "**Funktion:** stabilisiert das Kiefergelenk",
+    "**Kapsel:** kann oben mit der inneren Kapselwand des Kiefergelenks verschmolzen sein"
+   ],
+   "mehr": [
     "**Gruppe:** Kopf"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -38058,9 +38574,11 @@
    "kern": [
     "**Verlauf:** vom Os sphenoidale zur Lingula mandibulae an der Innenseite des Unterkiefers",
     "**Funktion:** stabilisiert das Kiefergelenk",
+    "**Kapsel:** kann oben mit der inneren Kapselwand des Kiefergelenks verschmolzen sein"
+   ],
+   "mehr": [
     "**Gruppe:** Kopf"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -39146,8 +39664,8 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** von der Crista capitis costae am Rippenkopf zur benachbarten Bandscheibe",
-    "**Funktion:** teilt das Rippenkopfgelenk in zwei Kammern",
-    "**Vorkommen:** fehlt an der 1., 11. und 12. Rippe"
+    "**Vorkommen:** fehlt an der 1., 11. und 12. Rippe",
+    "**Kapsel:** liegt in der Gelenkhöhle des Rippenkopfgelenks und teilt sie in zwei Kammern"
    ],
    "mehr": [
     "**Gruppe:** Brustkorb"
@@ -39159,7 +39677,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": []
   },
   {
    "id": "lig-capitis-costae-intraarticulare-l",
@@ -39171,8 +39691,8 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** von der Crista capitis costae am Rippenkopf zur benachbarten Bandscheibe",
-    "**Funktion:** teilt das Rippenkopfgelenk in zwei Kammern",
-    "**Vorkommen:** fehlt an der 1., 11. und 12. Rippe"
+    "**Vorkommen:** fehlt an der 1., 11. und 12. Rippe",
+    "**Kapsel:** liegt in der Gelenkhöhle des Rippenkopfgelenks und teilt sie in zwei Kammern"
    ],
    "mehr": [
     "**Gruppe:** Brustkorb"
@@ -39184,7 +39704,9 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "innen",
+   "kapseln": []
   },
   {
    "id": "lig-pterygospinale-r",
@@ -39243,9 +39765,11 @@
    "kern": [
     "**Verlauf:** palmar vom unteren Ende des Radius über das Os scaphoideum zum Os capitatum",
     "**Zuordnung:** gehört zum Lig. radiocarpale palmare",
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -39255,7 +39779,11 @@
     "Lig. radiocarpale palmare"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-r"
+   ]
   },
   {
    "id": "lig-radioscaphocapitatum-l",
@@ -39268,9 +39796,11 @@
    "kern": [
     "**Verlauf:** palmar vom unteren Ende des Radius über das Os scaphoideum zum Os capitatum",
     "**Zuordnung:** gehört zum Lig. radiocarpale palmare",
+    "**Kapsel:** gehört zu den Bändern, die die Kapsel des Handgelenks verstärken"
+   ],
+   "mehr": [
     "**Gruppe:** Hand"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -39280,7 +39810,11 @@
     "Lig. radiocarpale palmare"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "kapsel": "verwachsen",
+   "kapseln": [
+    "capsula-radiocarpalis-l"
+   ]
   },
   {
    "id": "lig-ulnocarpale-dorsale-r",

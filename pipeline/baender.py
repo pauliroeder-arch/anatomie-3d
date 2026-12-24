@@ -24,6 +24,7 @@ GRUPPEN = ("ISG", "Hüfte", "Knie", "Sprunggelenke", "Unterschenkel", "Fuß", "B
            "Schulter", "Ellenbogen", "Hand", "Wirbelsäule", "Brustkorb", "Kopf")
 ARTEN = ("band", "faserknorpel", "fett", "schleimbeutel", "kapsel", "sehnenscheide")
 HUELLEN = ("kapsel", "sehnenscheide")  # umschließen Gelenk oder Sehne: beim Start aus, sonst verdecken sie alles darin
+KAPSELLAGEN = ("verwachsen", "innen", "aussen")  # Teil der Kapsel oder sie verstärkend; in ihr, aber nicht Teil ihrer Wand; außerhalb
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-r$")
 _ID_MITTIG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _ERZEUGT = {"seite", "zwilling_von"}
@@ -51,6 +52,8 @@ class Band:
     ohne_an: list[str] = field(default_factory=list)  # Knochen (Z-Anatomy): Flächen, die ihnen am nächsten liegen, entfallen
     skript: bool = True  # false: steht nicht im Skript (Abschnitte 2e und 2f aus Nachschlagewerken); die Karte sagt es
     mittig: bool = False  # unpaarig (Wirbelsäule): ID ohne Seitenendung, kein linker Zwilling, keine Seite
+    kapsel: str = ""  # Lage zur Gelenkkapsel (KAPSELLAGEN), nur mit Beleg; leer: keine Quelle sagt etwas dazu
+    kapseln: list[str] = field(default_factory=list)  # IDs der zugehörigen Kapseln; leer: das Modell hat dort keine
     seite: str = ""  # erzeugt: „rechts“ oder „links“
     zwilling_von: str = ""  # erzeugt: ID des rechten Originals
 
@@ -84,7 +87,7 @@ def _zwillinge(b: Band) -> list[Band]:
     if b.mittig:
         return [b]
     links = replace(b, id=links_id(b.id), zanatomy=[_links(n) for n in b.zanatomy], ohne_an=[_links(n) for n in b.ohne_an],
-                    unterhalb=_links(b.unterhalb), seite=LINKS, zwilling_von=b.id)
+                    unterhalb=_links(b.unterhalb), kapseln=[links_id(k) if k.endswith("-r") else k for k in b.kapseln], seite=LINKS, zwilling_von=b.id)
     return [replace(b, seite=RECHTS), links]
 
 
@@ -139,6 +142,34 @@ def pruefe_baender(baender: list[Band], zf: Zusammenfassung) -> list[str]:
     return fehler
 
 
+def pruefe_kapseln(baender: list[Band]) -> list[str]:
+    """Lage zur Gelenkkapsel: gültiger Wert, vorhandene Kapsel derselben Seite, Kartenzeile „Kapsel“. Braucht alle Bänder."""
+    fehler: list[str] = []
+    nach_id = {b.id: b for b in baender}
+    for b in baender:
+        if not b.kapsel:
+            if b.kapseln:
+                fehler.append(f"{b.id}: „kapseln“ ohne „kapsel“")
+            continue
+        if b.kapsel not in KAPSELLAGEN:
+            fehler.append(f"{b.id}: unbekannte Lage zur Kapsel „{b.kapsel}“")
+        if b.art in HUELLEN:
+            fehler.append(f"{b.id}: Eine Hülle liegt nicht selbst an einer Kapsel")
+        if len(set(b.kapseln)) != len(b.kapseln):
+            fehler.append(f"{b.id}: Kapsel doppelt")
+        for kennung in dict.fromkeys(b.kapseln):
+            ziel = nach_id.get(kennung)
+            if not ziel:
+                fehler.append(f"{b.id}: Kapsel „{kennung}“ gibt es nicht")
+            elif ziel.art != "kapsel":
+                fehler.append(f"{b.id}: „{kennung}“ ist keine Gelenkkapsel")
+            elif b.seite and ziel.seite and b.seite != ziel.seite:
+                fehler.append(f"{b.id}: Kapsel „{kennung}“ gehört auf die andere Seite")
+        if not any(z.get("titel") == "Kapsel" for z in b.karte):
+            fehler.append(f"{b.id}: Karte ohne Zeile „Kapsel“")
+    return fehler
+
+
 def _begriffe(b: Band) -> list[str]:
     return [t for t in (b.latein, b.deutsch, *b.bezug) if t]
 
@@ -185,5 +216,6 @@ def band_strukturen(baender: list[Band], zf: Zusammenfassung, muskeln: list[Musk
             "hinweis": b.hinweis,
             "quellen": list(dict.fromkeys(q for q in ("zusammenfassung", b.deutsch_quelle) if q)),
             "suchbegriffe": b.suchbegriffe, "im_skript": b.skript, "aussehen": b.art,
+            **({"kapsel": b.kapsel, "kapseln": b.kapseln} if b.kapsel else {}),
         })
     return strukturen
