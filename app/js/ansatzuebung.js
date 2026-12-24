@@ -97,7 +97,10 @@ export function erstelleKnochenZeiger({ atlas, modell, isoliereZurueck }) {
     return mitte;
   }
 
+  const hautRuhen = (an) => atlas.tasten?.hautRuhen("knochenzeiger", an);
+
   function nurKnochen() {
+    hautRuhen(true);
     modell.verberge();
     atlas.viewer.zeigeAnsaetze(alleKnochen(), null);
   }
@@ -121,6 +124,7 @@ export function erstelleKnochenZeiger({ atlas, modell, isoliereZurueck }) {
     loese(eintrag, tipp) {
       const { struktur, art, name } = eintrag;
       atlas.setzeTippZiel(() => {});
+      hautRuhen(true); // „Weiß ich nicht“, noch bevor `frage` lief
       const gefragt = tipp ? modell.abstand(name, art, tipp.punkt) : { cm: Infinity, seite: "r" };
       const andere = tipp ? modell.abstand(name, art === "u" ? "a" : "u", tipp.punkt).cm : Infinity;
       // Paare gelten beidseits: gewertet und gezeigt wird die Seite, auf die getippt wurde.
@@ -144,6 +148,7 @@ export function erstelleKnochenZeiger({ atlas, modell, isoliereZurueck }) {
       modell.verberge();
       atlas.viewer.zeigeAnsaetze(null);
       isoliereZurueck();
+      hautRuhen(false);
     },
   };
 }
@@ -151,7 +156,7 @@ export function erstelleKnochenZeiger({ atlas, modell, isoliereZurueck }) {
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → Modell aus ansaetze.js, `isoliereZurueck()`. */
 export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoliereZurueck, dokument = document, fenster = window, zufall = Math.random }) {
   let zeiger = null;
-  let runde = null; // { fragen, i, richtig, vorherTipp, knochenVorher, hautVorher }
+  let runde = null; // { fragen, i, richtig, vorherTipp, knochenVorher }
   let frage = null; // { eintrag, gewertet, ausgang }
   let zaehler = 0;
   let alle = null;
@@ -291,9 +296,8 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     atlas.allesZeigen();
     atlas.viewer.holeAlleZurueck(); // ein weggenommener Knochen ließe sich nicht antippen
     atlas.karteWeicht();
-    runde = { fragen, i: 0, richtig: 0, aus, vorherTipp: atlas.tippZiel(), knochenVorher: atlas.ebenenAn().knochen, hautVorher: Boolean(atlas.tasten?.hautAn()) };
+    runde = { fragen, i: 0, richtig: 0, aus, vorherTipp: atlas.tippZiel(), knochenVorher: atlas.ebenenAn().knochen };
     frage = null;
-    if (runde.hautVorher) atlas.tasten.setzeHaut(false);
     if (!runde.knochenVorher) await atlas.zeigeEbene("knochen", true);
     if (!runde) return false; // inzwischen beendet
     stelleFrage();
@@ -303,14 +307,13 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
   function beende({ zurueck = true } = {}) {
     zaehler += 1; // auch ein Start, der noch auf das Modell wartet, ist damit verworfen
     if (!runde) return;
-    const { vorherTipp, knochenVorher, hautVorher } = runde;
+    const { vorherTipp, knochenVorher } = runde;
     runde = null;
     frage = null;
     atlas.setzeTippZiel(vorherTipp);
     zeiger.raeumeAuf();
     ui.tastKarte.verberge();
     if (!knochenVorher) atlas.zeigeEbene("knochen", false);
-    if (hautVorher) atlas.tasten.setzeHaut(true);
     atlas.karteKehrtZurueck(zurueck);
   }
 

@@ -54,7 +54,7 @@ body:has(.ansatz-leiste) .gesten { visibility: hidden; } /* die Gesten-Hilfe lä
 @media (max-width: 899.98px), (max-height: 500px) { body:is(.suche-offen, :has(:is(#heute, #ebenen-blatt):not([hidden]))) .ansatz-leiste { visibility: hidden; } }
 `;
 
-/** `atlas` braucht: viewer, auswahl(), karteAn(an), zeigeEbene(name, an), ebenenAn(), rueckweg. `ladeModell()` gibt die
+/** `atlas` braucht: viewer, auswahl(), karteAn(an), zeigeEbene(name, an), ebenenAn(), rueckweg, tasten (Haut). `ladeModell()` gibt die
  *  Bytes des Modells, `isoliereZurueck()` stellt die Isolierung des Nutzers wieder her. */
 export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck }) {
   /** Modell in der Szene, einmal geladen; nach einem Fehler beim nächsten Mal neu. */
@@ -118,6 +118,7 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
     const { leiste, stand, fertig } = legende(struktur, f);
     modus = { id: struktur.id, leiste, ausloeser, knochenVorher: atlas.ebenenAn().knochen };
     atlas.karteAn(false);
+    atlas.tasten?.hautRuhen("ansaetze", true);
     atlas.rueckweg?.halte("ansaetze", () => beende());
     if (tastatur) fertig.focus({ preventScroll: true });
     try {
@@ -148,6 +149,7 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
     modus = null;
     leiste.remove();
     atlas.rueckweg?.loese("ansaetze");
+    atlas.tasten?.hautRuhen("ansaetze", false);
     netze?.then((modell) => !modus && modell.verberge(), () => {});
     atlas.viewer?.zeigeAnsaetze(null);
     atlas.regionAusser([]);

@@ -224,3 +224,18 @@ test("Weggenommene Knochen kommen für Übung und Ansicht zurück; Gleiches noch
   await seite.evaluate(() => window.__atlas.ansaetze.starte(window.__atlas.struktur("gluteus-medius-r")));
   assert.equal(await femurDa(), true);
 });
+
+test("Eingeschaltete Haut ruht während der Übung, auch wenn der Schalter erst dann umgelegt wird, und ist danach wieder da", { timeout: 110_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const haut = () => seite.evaluate(() => [window.__atlas.tasten.hautAn(), Boolean(window.__atlas.tasten.haut()?.sichtbar())]);
+  await seite.evaluate(() => window.__atlas.tasten.setzeHaut(true));
+  await uebe(seite, { muskel: "psoas-major" });
+  assert.equal((await haut())[1], false, "Frage");
+  await seite.evaluate(() => window.__atlas.tasten.setzeHaut(true));
+  assert.deepEqual(await haut(), [true, false], "in der Übung eingeschaltet");
+  await karte(seite).getByRole("button", { name: "Weiß ich nicht" }).click();
+  assert.deepEqual(await haut(), [true, false], "Auflösung");
+  await seite.evaluate(() => window.__atlas.ansatzuebung.beende());
+  assert.deepEqual(await haut(), [true, true], "danach");
+  assert.deepEqual(konsolenfehler, []);
+});

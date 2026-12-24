@@ -100,6 +100,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
   let haut = null;
   let ladung = null;
   let hautAn = false;
+  const ruheGruende = new Set(); // siehe hautRuhen
   let anteil = STANDARD_DECKKRAFT;
   let runde = null; // { fragen, i, richtig, hautVorher, ebenenVorher, vorherTipp }
   let frage = null; // { eintrag, gewertet, ausgang }
@@ -144,6 +145,19 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     return ladung;
   }
 
+  const zeigeHaut = () => {
+    haut?.zeige(hautAn && !ruheGruende.size);
+    markerAktualisieren();
+  };
+
+  /** „Am Knochen“ (Ansicht, Übung, Prüfungsfrage): Eingeschaltete Haut tritt samt Markern zurück, sonst verdeckte sie die
+   *  Flächen. Der Schalter behält seinen Stand (wie atlas.huellenRuhen, `grund` je Ansicht). */
+  function hautRuhen(grund, an) {
+    if (an) ruheGruende.add(grund);
+    else ruheGruende.delete(grund);
+    zeigeHaut();
+  }
+
   /** Haut an oder aus; false, wenn sie nicht geladen werden kann. */
   async function setzeHaut(an) {
     hautAn = Boolean(an);
@@ -159,8 +173,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
         return false;
       }
     }
-    haut?.zeige(hautAn);
-    markerAktualisieren();
+    zeigeHaut();
     return true;
   }
 
@@ -433,6 +446,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     beende,
     aktiv: () => runde !== null,
     setzeHaut,
+    hautRuhen,
     setzeDeckkraft,
     hautAn: () => hautAn,
     haut: () => haut,
