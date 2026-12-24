@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 24.12.2026, abends (Bänder und Kapsel sowie Lernweg live).
+Stand: 24.12.2026, spät abends (Bänder, Kapsel und Lernweg live; zehn weitere Pakete gebaut und geprüft, warten auf mein Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -23,7 +23,8 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-Punkt 2 bis 10 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein eigenes Ja. Sie stecken alle im selben Branch.
+Punkt 2 bis 11 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein eigenes Ja. Sie stecken alle im selben Branch.
+Voller Testlauf auf diesem Stand: npm 597/597, Python 552/552, e2e 631 in 50 Dateien grün (vier rote Tests aus dem Lauf behoben und wiederholt).
 
 **Fertig und live (24.12., 16 Uhr)**
 - **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
