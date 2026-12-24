@@ -2174,6 +2174,14 @@ Muskeln, die im 3D-Modell stehen, aber nicht im Skript. In eigenen Worten und nu
 | M. serratus posterior superior | Procc. spinosi HWK 6 bis BWK 2; WP dazu: Nackenband, Lig. supraspinale | 2. (3.) bis 5. Rippe, lateral vom Angulus costae | Rr. anteriores der Spinalnerven Th2–Th5 (Nn. intercostales) | hebt die Rippen, unterstützt die Inspiration | [DC](https://flexikon.doccheck.com/de/Musculus_serratus_posterior_superior), [WP](https://de.wikipedia.org/wiki/Musculus_serratus_posterior_superior) |
 | M. serratus posterior inferior | Procc. spinosi BWK 11 bis LWK 2 (3), mit der Fascia thoracolumbalis verwachsen | Unterrand der 9.–12. Rippe, etwas lateral vom Angulus costae | Rr. anteriores der Spinalnerven Th11–L2 (DC); Th11–L3 (WP) | zieht die unteren Rippen nach hinten und unten. Wirkung auf die Atmung umstritten: Exspiration (DC) oder Halten der Rippen gegen den Zug des Zwerchfells bei der Inspiration (DC, WP) | [DC](https://flexikon.doccheck.com/de/Musculus_serratus_posterior_inferior), [WP](https://de.wikipedia.org/wiki/Musculus_serratus_posterior_inferior) |
 
+### Brust- und Bauchwand (weitere)
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| Mm. intercostales intimi | Rippenoberrand (WP) | Unterrand der nächsthöheren Rippe (WP); reichen vom Angulus costae bis zur Knorpel-Knochen-Grenze (DC) | Nn. intercostales Th1–Th11 | senken die Rippen, unterstützen die Exspiration; verspannen die Zwischenrippenräume (WP). Tiefste Schicht der Mm. intercostales interni, durch die Leitungsbahnen des Interkostalraums von ihnen getrennt; können fehlen (WP) | [DC](https://flexikon.doccheck.com/de/Musculi_intercostales_intimi), [WP](https://de.wikipedia.org/wiki/Musculi_intercostales) |
+| M. transversus thoracis | Hinterfläche von Sternum und Proc. xiphoideus, Knorpel der 4.–7. Rippe (DC); Knorpel der (6.) 7. Rippe (WP) | Knorpel der 2.–6. Rippe, Unterrand und Hinterfläche | Nn. intercostales Th2–Th6 | zieht die Rippenknorpel nach unten, unterstützt die Exspiration, verspannt die vordere Brustwand | [DC](https://flexikon.doccheck.com/de/Musculus_transversus_thoracis), [WP](https://de.wikipedia.org/wiki/Musculus_transversus_thoracis) |
+| M. pyramidalis | R. superior ossis pubis nahe der Symphyse | unterer Teil der Linea alba | Rr. anteriores Th12 und/oder L1 (DC); N. subcostalis, Th12 (WP) | spannt die Linea alba. Liegt in der Rektusscheide; fehlt bei etwa 16–25 % (DC) bzw. 10–25 % (WP) der Menschen | [DC](https://flexikon.doccheck.com/de/Musculus_pyramidalis), [WP](https://de.wikipedia.org/wiki/Musculus_pyramidalis) |
+
 ### Deutsche Namen der weiteren Muskeln
 
 | Latein | Deutsch | Quelle |
@@ -2192,3 +2200,5 @@ Muskeln, die im 3D-Modell stehen, aber nicht im Skript. In eigenen Worten und nu
 | Mm. levatores costarum | Rippenhebemuskeln | [DC](https://flexikon.doccheck.com/de/Musculi_levatores_costarum) |
 | M. serratus posterior superior | hinterer oberer Sägemuskel | [WP](https://de.wikipedia.org/wiki/Musculus_serratus_posterior_superior) |
 | M. serratus posterior inferior | hinterer unterer Sägemuskel | [WP](https://de.wikipedia.org/wiki/Musculus_serratus_posterior_inferior) |
+| M. transversus thoracis | querer Brustmuskel | [WP](https://de.wikipedia.org/wiki/Musculus_transversus_thoracis) |
+| M. pyramidalis | Pyramidenmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_pyramidalis), [WP](https://de.wikipedia.org/wiki/Musculus_pyramidalis) |

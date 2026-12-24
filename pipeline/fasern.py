@@ -148,10 +148,12 @@ ENDEN: dict[str, tuple[list[str], list[str]]] = {
     "levatores-costarum": (_WIRBEL, ["costa-*"]),
     "serratus-posterior-superior": (["@mitte"], ["costa-*"]),
     "serratus-posterior-inferior": (["@mitte"], ["costa-*"]),
+    "transversus-thoracis": (["@mitte"], ["@aussen"]),
+    "pyramidalis": (["os-coxae"], ["@oben"]),
 }
 # Zwischenrippenmuskeln: Die Strömung liefe den kürzesten Weg, senkrecht von Rippe zu Rippe. Sie ziehen aber schräg:
 # außen nach vorn unten, innen gekreuzt dazu nach hinten unten.
-SCHRAEG = {"intercostales-externi": 1.0, "intercostales-interni": -1.0}
+SCHRAEG = {"intercostales-externi": 1.0, "intercostales-interni": -1.0, "intercostales-intimi": -1.0}
 
 
 def ohne_seite(kennung: str) -> str:

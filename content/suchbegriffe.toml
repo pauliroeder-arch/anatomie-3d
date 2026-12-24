@@ -762,3 +762,13 @@ quelle = "WP Musculus serratus posterior superior"
 ids = ["serratus-posterior-inferior-r"]
 texte = ["hinterer unterer Sägezahnmuskel"]
 quelle = "WP Musculus serratus posterior inferior"
+
+[[begriff]]
+ids = ["intercostales-intimi-r"]
+texte = ["Zwischenrippenmuskeln"]
+quelle = "WP Musculi intercostales"
+
+[[begriff]]
+ids = ["transversus-thoracis-r"]
+texte = ["Musculus triangularis sterni"]
+quelle = "DC Musculus transversus thoracis"

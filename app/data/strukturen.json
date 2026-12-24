@@ -624,6 +624,30 @@
   "wikipedia-musculus-serratus-posterior-inferior": {
    "titel": "Wikipedia: Musculus serratus posterior inferior",
    "url": "https://de.wikipedia.org/wiki/Musculus_serratus_posterior_inferior"
+  },
+  "doccheck-musculi-intercostales-intimi": {
+   "titel": "DocCheck Flexikon: Musculi intercostales intimi",
+   "url": "https://flexikon.doccheck.com/de/Musculi_intercostales_intimi"
+  },
+  "wikipedia-musculi-intercostales": {
+   "titel": "Wikipedia: Musculi intercostales",
+   "url": "https://de.wikipedia.org/wiki/Musculi_intercostales"
+  },
+  "doccheck-musculus-transversus-thoracis": {
+   "titel": "DocCheck Flexikon: Musculus transversus thoracis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_transversus_thoracis"
+  },
+  "wikipedia-musculus-transversus-thoracis": {
+   "titel": "Wikipedia: Musculus transversus thoracis",
+   "url": "https://de.wikipedia.org/wiki/Musculus_transversus_thoracis"
+  },
+  "doccheck-musculus-pyramidalis": {
+   "titel": "DocCheck Flexikon: Musculus pyramidalis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_pyramidalis"
+  },
+  "wikipedia-musculus-pyramidalis": {
+   "titel": "Wikipedia: Musculus pyramidalis",
+   "url": "https://de.wikipedia.org/wiki/Musculus_pyramidalis"
   }
  },
  "gelenke": [
@@ -31676,6 +31700,260 @@
    "stichworte": [
     "hinterer unterer Sägezahnmuskel"
    ]
+  },
+  {
+   "id": "intercostales-intimi-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. intercostales intimi",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Rippenoberrand (WP)",
+    "**A:** Unterrand der nächsthöheren Rippe (WP); reichen vom Angulus costae bis zur Knorpel-Knochen-Grenze (DC)",
+    "**I:** Nn. intercostales Th1–Th11",
+    "**Funktion:** senken die Rippen, unterstützen die Exspiration; verspannen die Zwischenrippenräume (WP). Tiefste Schicht der Mm. intercostales interni, durch die Leitungsbahnen des Interkostalraums von ihnen getrennt; können fehlen (WP)"
+   ],
+   "mehr": [
+    "**Gruppe:** Brust- und Bauchwand (weitere)"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculi-intercostales-intimi",
+    "wikipedia-musculi-intercostales"
+   ],
+   "knochen": [
+    "costa-1-r",
+    "costa-2-r",
+    "costa-3-r",
+    "costa-4-r",
+    "costa-5-r",
+    "costa-6-r",
+    "costa-7-r",
+    "costa-8-r",
+    "costa-9-r",
+    "costa-10-r",
+    "costa-11-r",
+    "costa-12-r"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Zwischenrippenmuskeln"
+   ]
+  },
+  {
+   "id": "intercostales-intimi-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "Mm. intercostales intimi",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**U:** Rippenoberrand (WP)",
+    "**A:** Unterrand der nächsthöheren Rippe (WP); reichen vom Angulus costae bis zur Knorpel-Knochen-Grenze (DC)",
+    "**I:** Nn. intercostales Th1–Th11",
+    "**Funktion:** senken die Rippen, unterstützen die Exspiration; verspannen die Zwischenrippenräume (WP). Tiefste Schicht der Mm. intercostales interni, durch die Leitungsbahnen des Interkostalraums von ihnen getrennt; können fehlen (WP)"
+   ],
+   "mehr": [
+    "**Gruppe:** Brust- und Bauchwand (weitere)"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculi-intercostales-intimi",
+    "wikipedia-musculi-intercostales"
+   ],
+   "knochen": [
+    "costa-1-l",
+    "costa-2-l",
+    "costa-3-l",
+    "costa-4-l",
+    "costa-5-l",
+    "costa-6-l",
+    "costa-7-l",
+    "costa-8-l",
+    "costa-9-l",
+    "costa-10-l",
+    "costa-11-l",
+    "costa-12-l"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Zwischenrippenmuskeln"
+   ]
+  },
+  {
+   "id": "transversus-thoracis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. transversus thoracis",
+   "deutsch": "querer Brustmuskel",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Hinterfläche von Sternum und Proc. xiphoideus, Knorpel der 4.–7. Rippe (DC); Knorpel der (6.) 7. Rippe (WP)",
+    "**A:** Knorpel der 2.–6. Rippe, Unterrand und Hinterfläche",
+    "**I:** Nn. intercostales Th2–Th6",
+    "**Funktion:** zieht die Rippenknorpel nach unten, unterstützt die Exspiration, verspannt die vordere Brustwand"
+   ],
+   "mehr": [
+    "**Gruppe:** Brust- und Bauchwand (weitere)"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-transversus-thoracis",
+    "wikipedia-musculus-transversus-thoracis"
+   ],
+   "knochen": [
+    "corpus-sterni",
+    "processus-xiphoideus",
+    "costa-2-r",
+    "costa-3-r",
+    "costa-4-r",
+    "costa-5-r",
+    "costa-6-r",
+    "costa-7-r"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus triangularis sterni"
+   ]
+  },
+  {
+   "id": "transversus-thoracis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. transversus thoracis",
+   "deutsch": "querer Brustmuskel",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**U:** Hinterfläche von Sternum und Proc. xiphoideus, Knorpel der 4.–7. Rippe (DC); Knorpel der (6.) 7. Rippe (WP)",
+    "**A:** Knorpel der 2.–6. Rippe, Unterrand und Hinterfläche",
+    "**I:** Nn. intercostales Th2–Th6",
+    "**Funktion:** zieht die Rippenknorpel nach unten, unterstützt die Exspiration, verspannt die vordere Brustwand"
+   ],
+   "mehr": [
+    "**Gruppe:** Brust- und Bauchwand (weitere)"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-intercostales-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-transversus-thoracis",
+    "wikipedia-musculus-transversus-thoracis"
+   ],
+   "knochen": [
+    "corpus-sterni",
+    "processus-xiphoideus",
+    "costa-2-l",
+    "costa-3-l",
+    "costa-4-l",
+    "costa-5-l",
+    "costa-6-l",
+    "costa-7-l"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus triangularis sterni"
+   ]
+  },
+  {
+   "id": "pyramidalis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pyramidalis",
+   "deutsch": "Pyramidenmuskel",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**U:** R. superior ossis pubis nahe der Symphyse",
+    "**A:** unterer Teil der Linea alba",
+    "**I:** Rr. anteriores Th12 und/oder L1 (DC); N. subcostalis, Th12 (WP)",
+    "**Funktion:** spannt die Linea alba. Liegt in der Rektusscheide; fehlt bei etwa 16–25 % (DC) bzw. 10–25 % (WP) der Menschen"
+   ],
+   "mehr": [
+    "**Gruppe:** Brust- und Bauchwand (weitere)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-pyramidalis",
+    "wikipedia-musculus-pyramidalis"
+   ],
+   "knochen": [
+    "os-coxae-r"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
+  },
+  {
+   "id": "pyramidalis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. pyramidalis",
+   "deutsch": "Pyramidenmuskel",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**U:** R. superior ossis pubis nahe der Symphyse",
+    "**A:** unterer Teil der Linea alba",
+    "**I:** Rr. anteriores Th12 und/oder L1 (DC); N. subcostalis, Th12 (WP)",
+    "**Funktion:** spannt die Linea alba. Liegt in der Rektusscheide; fehlt bei etwa 16–25 % (DC) bzw. 10–25 % (WP) der Menschen"
+   ],
+   "mehr": [
+    "**Gruppe:** Brust- und Bauchwand (weitere)"
+   ],
+   "listen": [],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-pyramidalis",
+    "wikipedia-musculus-pyramidalis"
+   ],
+   "knochen": [
+    "os-coxae-l"
+   ],
+   "suchbegriffe": [],
+   "im_skript": false
   },
   {
    "id": "ligg-sacroiliaca-anteriora-r",

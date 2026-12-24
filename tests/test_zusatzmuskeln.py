@@ -15,6 +15,7 @@ GRUPPEN = {
     "Rückenmuskeln (tiefe Schicht)": ("Rückenmuskeln (weitere)", [
         "semispinalis-thoracis-r", "semispinalis-cervicis-r", "spinalis-capitis-r", "rotatores-r", "interspinales-r",
         "intertransversarii-r", "levatores-costarum-r", "serratus-posterior-superior-r", "serratus-posterior-inferior-r"]),
+    "Brust- und Bauchwand (weitere)": ("Rumpf", ["intercostales-intimi-r", "transversus-thoracis-r", "pyramidalis-r"]),
 }
 
 
@@ -111,3 +112,10 @@ def test_pruefung_meldet(tmp_path, zf, felder, meldung):
     pfad.write_text('[[muskel]]\nid = "x-r"\nlatein = "M. rectus capitis anterior"\nregion = "Hals"\nzanatomy = ["X.r"]\n' + felder + "\n", encoding="utf-8")
     fehler = pruefe_muskeln(lade_muskeln(pfad), zf)
     assert any(meldung in f for f in fehler), fehler
+
+
+def test_faserrichtung_der_innersten_zwischenrippenmuskeln_wie_interni():
+    """WP: Intimi verlaufen wie die Interni (dorsal unten nach ventral oben), nicht wie die Externi."""
+    from pipeline.fasern import SCHRAEG
+
+    assert SCHRAEG["intercostales-intimi"] == SCHRAEG["intercostales-interni"] == -SCHRAEG["intercostales-externi"]

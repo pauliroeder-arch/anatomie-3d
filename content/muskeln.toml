@@ -1313,3 +1313,31 @@ region = "Rückenmuskeln (weitere)"
 zusatz = "M. serratus posterior inferior"
 zanatomy = ["Serratus posterior inferior muscle.r"]
 knochen = ["vertebra-th11", "vertebra-th12", "vertebra-l1", "vertebra-l2", "costa-9-r", "costa-10-r", "costa-11-r", "costa-12-r"]
+
+# Brust- und Bauchwand
+
+[[muskel]]
+id = "intercostales-intimi-r"
+latein = "Mm. intercostales intimi"
+region = "Rumpf"
+zusatz = "Mm. intercostales intimi"
+zanatomy = ["Innermost intercostal muscles.r"]
+knochen = ["costa-1-r", "costa-2-r", "costa-3-r", "costa-4-r", "costa-5-r", "costa-6-r", "costa-7-r", "costa-8-r", "costa-9-r", "costa-10-r", "costa-11-r", "costa-12-r"]
+
+[[muskel]]
+id = "transversus-thoracis-r"
+latein = "M. transversus thoracis"
+deutsch = "querer Brustmuskel"
+region = "Rumpf"
+zusatz = "M. transversus thoracis"
+zanatomy = ["Transversus thoracis muscle.r"]
+knochen = ["corpus-sterni", "processus-xiphoideus", "costa-2-r", "costa-3-r", "costa-4-r", "costa-5-r", "costa-6-r", "costa-7-r"]
+
+[[muskel]]
+id = "pyramidalis-r"
+latein = "M. pyramidalis"
+deutsch = "Pyramidenmuskel"
+region = "Rumpf"
+zusatz = "M. pyramidalis"
+zanatomy = ["Pyramidalis muscle.r"]
+knochen = ["os-coxae-r"]
