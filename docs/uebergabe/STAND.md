@@ -10,7 +10,7 @@ Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nö
 - **Technik entscheidest du selbst.** Keine Lern- oder Denkfragen im Chat, auch nicht zur Anatomie (siehe `CLAUDE.md`).
 - Bei jeder Änderung, die live geht: kurz sagen, **was neu ist und was ich testen soll**.
 - **Über Weihnachten selbstständiger arbeiten** (Wunsch vom 24.12.): kleine Entscheidungen selbst treffen, Fragen sammeln statt einzeln stellen. Live-Stellen weiter nur nach einem Ja.
-- **Guthaben sparen:** ein Thema pro Chat, keine parallelen Unter-Chats, ohne dass ich es sage. Keine Wecker setzen.
+- **Guthaben sparen:** ein Thema pro Chat, keine parallelen Unter-Chats, ohne dass ich es sage. Keine Wecker setzen. **Ausnahme (Ja vom 24.12.):** über die Feiertage bis 6. Januar 2027 weckt sich der leitende Chat einmal am Tag um 3:23 Uhr und baut ein Paket weiter.
 
 ## Was es ist
 Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iPhone und iPad, später für die ganze Schule. Technik: three.js ohne Framework, Modelle aus Z-Anatomy.
