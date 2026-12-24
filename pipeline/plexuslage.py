@@ -33,7 +33,7 @@ LATERALIS_ENDE = 1377
 # Teile des Nervus medianus, welche die mediale Wurzel der Medianusgabel bilden“ (DocCheck, Fasciculus medialis).
 # Gemessen: Die Kurve des N. ulnaris beginnt an der Divisio anterior des Truncus inferior und liegt 4 bis 5 mm medial der
 # Arterienmitte. Die Lage stimmt; bis zum Abgang der medialen Wurzel heißt dasselbe Stück jetzt Fasciculus medialis.
-MEDIALIS_ENDE = 1362
+MEDIALIS_ENDE = 1363.5
 
 # N. axillaris. Quelle: „der aus dem Fasciculus posterior des Plexus brachialis entspringt“ (DocCheck, Nervus axillaris).
 # Gemessen: Er beginnt in Z-Anatomy am Ende der Divisiones anteriores, 24 mm vom Ende des Fasciculus posterior entfernt.
@@ -73,7 +73,7 @@ WURZEL_LATERAL = [(-136.4, 1371.5, -9.7), (-140, 1364.5, -8), (-143.7, 1356.5, -
 GABEL = (-149.3, 1341, -7.9)
 STAMM = [
     (-151, 1334, -8.8), (-152.7, 1326, -10.4), (-154.8, 1318, -12), (-157.4, 1309, -13), (-160.8, 1301, -13.7),
-    (-164.2, 1293.5, -15.2), (-167.2, 1287, -17.8), (-170.6, 1281, -19.2), (-173.2, 1276, -20.8), (-174.6, 1269, -23.7),
+    (-164.2, 1293.5, -15.2), (-167.5, 1287, -17.7), (-170.7, 1281, -19.3), (-173.2, 1276, -20.8), (-174.6, 1269, -23.7),
     (-175.4, 1262, -26.6), (-176.3, 1254, -28.6), (-177.7, 1246, -29.2), (-179.4, 1237, -29), (-181, 1228, -28.5),
     (-182.2, 1219, -27.7),
 ]

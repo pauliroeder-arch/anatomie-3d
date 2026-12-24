@@ -182,7 +182,7 @@ def test_lagekorrektur_meldet_anderen_verlauf():
 
 # Objekt, Kurventeil und Höhe (mm), unter der die Kurve der Quelle (mit nervenlage.py) unverändert weiterläuft
 PLEXUS_REST = [
-    ("Median nerve", 1, 1211), ("Musculocutaneous nerve", 0, 1238), ("Axillary nerve", 0, 1361.5), ("Ulnar nerve", 1, 1362),
+    ("Median nerve", 1, 1211), ("Musculocutaneous nerve", 0, 1238), ("Axillary nerve", 0, 1361.5), ("Ulnar nerve", 1, 1363.5),
 ]
 
 
