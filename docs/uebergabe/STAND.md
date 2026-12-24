@@ -27,7 +27,7 @@ Ein Paket nach dem anderen, zuerst die Bänder. Die angehaltenen Pakete liegen g
 
 **Fertig und zusammengeführt**
 - **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
-- **Bereit, wartet auf das Ja zum Live-Stellen:** Asset hochgeladen und eingetragen. Voller Testlauf am 24.12.: npm 553/553, e2e 534 in 44 Dateien grün („Speicher hängt“ einmal rot unter Last, dreimal wiederholt grün).
+- **Bereit, wartet auf das Ja zum Live-Stellen:** Asset hochgeladen und eingetragen. Voller Testlauf am 24.12.: npm 553/553, Python 508/508, e2e 534 in 44 Dateien grün („Speicher hängt“ einmal rot unter Last, dreimal wiederholt grün).
 - Lücken zur Kapsel bleiben (sie stammen aus der Vorlage, keine Formen erfinden) (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm).
 
 **Angehalten, in dieser Reihenfolge weiter**
@@ -105,7 +105,7 @@ Letzter Gesamttest am 22.12.: npm **379/379**, e2e **358/361**. Rot, aber schon 
 Muskelfasern (Version 3), leerer Rand in der iPhone-App und Recherche der tastbaren Strukturen sind erledigt und live (22.12.).
 
 ## 📋 Geplant (noch nicht begonnen)
-1. [x] **Fall-Modus**, live 22.12.
+1. [x] **Fall-Modus**, live 22.12. Offen: Ein fachliches Gegenlesen der Fälle ist nirgends vermerkt.
 2. [ ] **Physiologie (P14):** Lektionen direkt am 3D-Modell, keine Videos. Reihenfolge: Muskel & Nerv, Herz-Kreislauf, Atmung. Zuerst mein Physiologie-Skript sichten, ich muss es noch bereitstellen.
 3. [x] **Haut-Ebene und Tast-Übung** (P11), live 22.12.
 4. [ ] **Leistung:** 951 Zeichenaufrufe senken, vorher am echten iPhone messen
