@@ -194,7 +194,12 @@ def muskel_nerven(muskel: Muskel, zf: Zusammenfassung) -> list[str]:
     zeile = muskelzeilen(zf).get(muskel.zeile)
     if zeile is None:
         return []
-    direkt, oder = innervation(zeile.zellen.get("I", ""))
+    return zellennerven(muskel, zeile.zellen.get("I", ""))
+
+
+def zellennerven(muskel: Muskel, zelle: str) -> list[str]:
+    """Nerv-IDs derselben Seite aus einer I-Zelle: direkt, dann „oder“."""
+    direkt, oder = innervation(zelle)
     return [nerv_id + suffix for nerv_id in [*direkt, *oder] for suffix in _suffixe(muskel)]
 
 

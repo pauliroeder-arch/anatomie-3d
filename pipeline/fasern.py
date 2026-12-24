@@ -39,7 +39,7 @@ _ZEHEN = ["phalanx-distalis-[2-5]", "phalanx-media-[2-5]"]
 _QUADRIZEPS = ["patella", "tuberositas-tibiae"]
 _WIRBEL = ["vertebra-*"]
 # Muskel (ohne Seite) → (Ursprung, Ansatz). Namen: Knochen-IDs (Berührung) oder Knochenpunkte (Umkreis), beide ohne Seite,
-# mit Platzhaltern; `@mitte` Körpermitte, `@oben`/`@unten`/`@hinten`/`@aussen` äußerste Punkte des Teils, `@sehne` Sehnenanteil.
+# mit Platzhaltern; `@mitte` Körpermitte, `@oben`/`@unten`/`@vorn`/`@hinten`/`@aussen` äußerste Punkte des Teils, `@sehne` Sehnenanteil.
 ENDEN: dict[str, tuple[list[str], list[str]]] = {
     "psoas-major": (_WIRBEL, ["trochanter-minor"]),
     "iliacus": (["fossa-iliaca", "crista-iliaca", "os-coxae"], ["trochanter-minor"]),
@@ -138,10 +138,27 @@ ENDEN: dict[str, tuple[list[str], list[str]]] = {
     "mylohyoideus": (["mandibula"], ["os-hyoideum", "@mitte"]),
     "masseter": (["os-zygomaticum", "os-temporale"], ["mandibula"]),
     "temporalis": (["os-parietale", "os-temporale", "os-frontale", "os-sphenoidale"], ["mandibula"]),
+    "rectus-capitis-posterior-major": (["vertebra-c2"], ["os-occipitale"]),
+    "rectus-capitis-posterior-minor": (["vertebra-c1"], ["os-occipitale"]),
+    "obliquus-capitis-superior": (["vertebra-c1"], ["os-occipitale"]),
+    "obliquus-capitis-inferior": (["vertebra-c2"], ["vertebra-c1"]),
+    "rectus-capitis-anterior": (["vertebra-c1"], ["os-occipitale"]),
+    "rectus-capitis-lateralis": (["vertebra-c1"], ["os-occipitale"]),
+    "spinalis-capitis": (["@unten"], ["os-occipitale"]),
+    "levatores-costarum": (_WIRBEL, ["costa-*"]),
+    "serratus-posterior-superior": (["@mitte"], ["costa-*"]),
+    "serratus-posterior-inferior": (["@mitte"], ["costa-*"]),
+    "transversus-thoracis": (["@mitte"], ["@aussen"]),
+    "pyramidalis": (["os-coxae"], ["@oben"]),
+    "pubococcygeus": (["@vorn"], ["@hinten"]),
+    "puboanalis": (["@vorn"], ["@hinten"]),
+    "iliococcygeus": (["os-coxae"], ["os-coccygis", "@mitte"]),
+    "coccygeus": (["os-coxae"], ["os-coccygis", "os-sacrum"]),
+    "sphincter-ani-externus": (["@hinten"], ["@vorn"]),
 }
 # Zwischenrippenmuskeln: Die Strömung liefe den kürzesten Weg, senkrecht von Rippe zu Rippe. Sie ziehen aber schräg:
 # außen nach vorn unten, innen gekreuzt dazu nach hinten unten.
-SCHRAEG = {"intercostales-externi": 1.0, "intercostales-interni": -1.0}
+SCHRAEG = {"intercostales-externi": 1.0, "intercostales-interni": -1.0, "intercostales-intimi": -1.0}
 
 
 def ohne_seite(kennung: str) -> str:
@@ -356,6 +373,7 @@ def _enden(name: str, seite: str, p: np.ndarray, sehne: np.ndarray, umgebung: Um
         "@oben": p[:, 1] >= p[:, 1].max() - ENDE * np.ptp(p[:, 1]),
         "@unten": p[:, 1] <= p[:, 1].min() + ENDE * np.ptp(p[:, 1]),
         "@hinten": p[:, 2] <= p[:, 2].min() + ENDE * np.ptp(p[:, 2]),
+        "@vorn": p[:, 2] >= p[:, 2].max() - ENDE * np.ptp(p[:, 2]),
         "@aussen": np.abs(p[:, 0]) >= np.abs(p[:, 0]).max() - ENDE * np.ptp(np.abs(p[:, 0])),
         "@sehne": sehne > 0.5,
     }

@@ -731,3 +731,69 @@ kein_name = true
 ids = ["margo-anterior-tibiae"]
 texte = ["Schienbeinkante"]
 quelle = "DC Margo anterior tibiae"
+
+# --- Muskeln außerhalb des Skripts (Zusammenfassung, Abschnitt 3c) ---
+[[begriff]]
+ids = ["rectus-capitis-posterior-major-r", "rectus-capitis-posterior-minor-r", "obliquus-capitis-superior-r", "obliquus-capitis-inferior-r"]
+texte = ["kurze Nackenmuskeln", "subokzipitale Muskeln"]
+quelle = "WP Musculus obliquus capitis superior, WP Musculus obliquus capitis inferior"
+
+[[begriff]]
+ids = ["semispinalis-thoracis-r", "semispinalis-cervicis-r"]
+texte = ["Halbdornmuskel"]
+quelle = "WP Musculus semispinalis"
+
+[[begriff]]
+ids = ["interspinales-r"]
+texte = ["Zwischendornmuskeln"]
+quelle = "WP Musculi interspinales"
+
+[[begriff]]
+ids = ["levatores-costarum-r"]
+texte = ["Rippenheber"]
+quelle = "WP Musculi levatores costarum"
+
+[[begriff]]
+ids = ["serratus-posterior-superior-r"]
+texte = ["hinterer oberer Sägezahnmuskel"]
+quelle = "WP Musculus serratus posterior superior"
+
+[[begriff]]
+ids = ["serratus-posterior-inferior-r"]
+texte = ["hinterer unterer Sägezahnmuskel"]
+quelle = "WP Musculus serratus posterior inferior"
+
+[[begriff]]
+ids = ["intercostales-intimi-r"]
+texte = ["Zwischenrippenmuskeln"]
+quelle = "WP Musculi intercostales"
+
+[[begriff]]
+ids = ["transversus-thoracis-r"]
+texte = ["Musculus triangularis sterni"]
+quelle = "DC Musculus transversus thoracis"
+
+[[begriff]]
+ids = ["pubococcygeus-r", "iliococcygeus-r", "puboanalis-r"]
+texte = ["Musculus levator ani", "Levator ani", "Afterheber", "Afterhebermuskel"]
+quelle = "DC Musculus levator ani, WP Musculus levator ani"
+
+[[begriff]]
+ids = ["pubococcygeus-r", "iliococcygeus-r", "puboanalis-r", "coccygeus-r"]
+texte = ["Beckenboden", "Beckenbodenmuskulatur", "Diaphragma pelvis"]
+quelle = "DC Musculus levator ani, DC Musculus coccygeus"
+
+[[begriff]]
+ids = ["puboanalis-r"]
+texte = ["Pars analis musculi pubococcygei"]
+quelle = "DC Musculus puboanalis"
+
+[[begriff]]
+ids = ["coccygeus-r"]
+texte = ["Musculus ischiococcygeus"]
+quelle = "DC Musculus coccygeus"
+
+[[begriff]]
+ids = ["sphincter-ani-externus-r"]
+texte = ["Schließmuskel", "Beckenboden"]
+quelle = "WP Musculus sphincter ani externus"

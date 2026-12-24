@@ -45,12 +45,14 @@ def test_keine_muskeltabelle_uebersehen(zf):
     assert alle == set(muskelzeilen(zf))
 
 
-def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln):
+def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln, zf):
+    from pipeline.muskeln import zusatzzeilen
+
     rechts, links = muskeln[0], muskeln[1]
     assert (rechts.id, rechts.seite) == ("psoas-major-r", "rechts")
     assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
     assert links.zanatomy == ["Psoas major.l"]
-    assert len(muskeln) == 2 * (126 + 19) + 1  # Diaphragma unpaarig; P5: 19 Hals- und Kaumuskeln
+    assert len(muskeln) == 2 * (126 + 19 + len(zusatzzeilen(zf))) + 1  # Diaphragma unpaarig; P5: 19 Hals- und Kaumuskeln; dazu Abschnitt 3c
     rectus = {m.id: m for m in muskeln if m.id.startswith("rectus-femoris")}
     assert rectus["rectus-femoris-r"].ueber == ["Patella.r"] and rectus["rectus-femoris-l"].ueber == ["Patella.l"]
 

@@ -35,7 +35,7 @@ from pipeline.inhalte import (  # noqa: E402
 )
 from pipeline.klinik import klinik_zeilen, mit_klinik  # noqa: E402
 from pipeline.knorpel import Knorpelpaar, knorpel_strukturen, lade_knorpel, pruefe_knorpel  # noqa: E402
-from pipeline.muskeln import lade_muskeln, muskel_strukturen, pruefe_muskeln  # noqa: E402
+from pipeline.muskeln import lade_muskeln, muskel_strukturen, pruefe_muskeln, zusatzquellen  # noqa: E402
 from pipeline.nerven import lade_nerven, nerv_strukturen, pruefe_nerven  # noqa: E402
 from pipeline.organe import lade_organ_quellen, lade_organe, organ_strukturen, pruefe_organe  # noqa: E402
 from pipeline.suchbegriffe import ergaenze_suchbegriffe, lade_suchbegriffe  # noqa: E402
@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     fehler = [f"{m.id}: Knochenpunkt „{pid}“ gibt es nicht" for m in muskeln if m.quelle
               for pid in (*m.karte_ursprung_punkte, *m.karte_ansatz_punkte)
               if pid not in punkt_ids and pid.removesuffix("-l") not in punkt_ids]
-    fehler += [f"{m.id}: Knochen „{k}“ gibt es nicht" for m in muskeln if m.quelle
+    fehler += [f"{m.id}: Knochen „{k}“ gibt es nicht" for m in muskeln if m.quelle or m.zusatz
                for k in m.knochen if k not in {x.id for x in inhalte.knochen}]
     if fehler:
         for zeile in fehler:
@@ -195,6 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     daten["strukturen"].extend(nerv_strukturen(nerven, zf, muskeln))
     daten["strukturen"].extend(organ_strukturen(organe))  # ohne Modell-Anker: die Organe stehen im eigenen Modell
     daten["quellen"].update({s: {"titel": q["titel"], "url": q["url"]} for s, q in organ_quellen.items()})
+    daten["quellen"].update(zusatzquellen(zf))  # Muskeln außerhalb des Skripts (Abschnitt 3c)
     klinik = klinik_zeilen(zf, muskeln, daten["strukturen"])  # nach allen anderen: Namen wie in der App
     if klinik.fehler:
         for zeile in klinik.fehler:
