@@ -976,7 +976,7 @@ class Viewer {
     const kandidaten = [...this.objekte.values()].filter(
       (netz) =>
         netz.visible && !eigene.has(netz) && !this.#weg.has(netz.userData.id) && !this.#verborgen(netz.userData.id) &&
-        this.ebenen.get(netz.userData.ebene)?.visible && (!netz.userData.geist || this.#roentgen.has(netz.userData.id)) &&
+        this.ebenen.get(netz.userData.ebene)?.visible && !netz.userData.blassNebenbei &&
         (netz.userData.deckkraft ?? 1) >= 1,
     );
     const netze = new Set();
@@ -1040,7 +1040,7 @@ class Viewer {
         if (rahmen) {
           const kugel = new THREE.Sphere(rahmen.mitte, Math.max(rahmen.radius, GELENK_RADIUS));
           for (const netz of this.objekte.values()) {
-            const frei = netz.visible && !eigene.has(netz) && !mitNetze.includes(netz) && !netz.userData.geist && (netz.userData.deckkraft ?? 1) >= 1 && this.ebenen.get(netz.userData.ebene)?.visible;
+            const frei = netz.visible && !eigene.has(netz) && !mitNetze.includes(netz) && !netz.userData.blassNebenbei && (netz.userData.deckkraft ?? 1) >= 1 && this.ebenen.get(netz.userData.ebene)?.visible;
             if (frei && new THREE.Box3().setFromObject(netz).intersectsSphere(kugel)) netze.add(netz);
           }
         }
@@ -1722,6 +1722,7 @@ class Viewer {
       }
       material.depthWrite = !geist && !roe && deckkraft >= 1 && fade >= 1;
       netz.userData.geist = geist || roe; // durchsichtig: Tipps gehen hindurch
+      netz.userData.blassNebenbei = geist; // blass, weil nicht gewählt; was nur der Röntgenblick durchsichtig macht, prüft er wieder mit
       const schein = netz.userData.durchschein?.material;
       if (schein) {
         schein.userData.uniforms.uBlass.value = blass;

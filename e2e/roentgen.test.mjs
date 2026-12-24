@@ -87,3 +87,34 @@ test("Röntgenblick: vordere Kreuzband gewählt – Patella, Knorpel und Meniske
   assert.ok(r.patella < 0.3, `Patella ${r.patella}`);
   assert.equal(r.band, 1, "Auswahl glimmt");
 });
+
+/** Deckkraft aller sichtbaren Netze: { id: Wert }. */
+const deckkraft = (seite) =>
+  seite.evaluate(() => Object.fromEntries([...window.__atlas.viewer.objekte].filter(([, n]) => n.visible).map(([k, n]) => [k, Math.round(n.material.opacity * 100) / 100])));
+
+test("Röntgenblick: bleibt beim Nachprüfen, wie er ist – kein Hin und Her beim Drehen", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  for (const id of ["n-musculocutaneus-r", "lig-cruciatum-anterius-r"]) {
+    await seite.evaluate((i) => window.__atlas.waehle(i, { fliegen: true, schild: false }), id);
+    await seite.waitForTimeout(700);
+    const erst = await deckkraft(seite);
+    // Dieselbe Auswahl aus derselben Lage prüft neu, wie nach jeder Drehung.
+    for (let mal = 1; mal <= 3; mal++) {
+      await seite.evaluate((i) => window.__atlas.viewer.waehle(window.__atlas.struktur(i), { schild: false }), id);
+      assert.deepEqual(await deckkraft(seite), erst, `${id}: Prüfung ${mal}`);
+    }
+  }
+});
+
+test("Röntgenblick: hängt nicht davon ab, was vorher gewählt war", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  const waehle = (id) => seite.evaluate((i) => window.__atlas.viewer.waehle(i && window.__atlas.struktur(i), { schild: false }), id);
+  await waehle("biceps-femoris-caput-longum-r");
+  const frisch = await deckkraft(seite);
+  await waehle("meniscus-medialis-r");
+  await waehle("biceps-femoris-caput-longum-r");
+  assert.deepEqual(await deckkraft(seite), frisch);
+});
