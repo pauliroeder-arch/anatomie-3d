@@ -918,7 +918,7 @@ zanatomy = [
 ]
 skript = false
 karte = [
-  { titel = "Verlauf", text = "Beide ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)" },
+  { titel = "Verlauf", text = "Beide Anteile ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)" },
   { titel = "Anteile", text = "Radix cochlearis (Hören) und Radix vestibularis (Gleichgewicht)" },
 ]
 mehr = [
@@ -960,6 +960,7 @@ karte = [
   { titel = "Verlauf", text = "Zieht durch das **Foramen jugulare** und in der **Vagina carotica** am Hals abwärts in die Brusthöhle (DC)" },
   { titel = "Parasympathisch", text = "Herz, Lunge, Speiseröhre, Magen, Leber, Pankreas, Nieren und Darm bis zum Cannon-Böhm-Punkt" },
   { titel = "Motorisch", text = "Rachenmuskulatur und alle Kehlkopfmuskeln" },
+  { titel = "Sensibel", text = "hintere Schädelgrube, Teile von Ohrmuschel, äußerem Gehörgang und Trommelfell, unterer Rachen und Kehlkopf; dazu Geschmack an der Epiglottis" },
 ]
 mehr = [
   { titel = "", text = "Rechte und linke Fasern bilden an der Speiseröhre den Plexus oesophageus; daraus gehen Truncus vagalis anterior und posterior hervor und ziehen durch den **Hiatus oesophageus** in den Bauch." },
@@ -999,7 +1000,7 @@ skript = false
 karte = [
   { titel = "Lage", text = "am Hals hinter der Vagina carotica, in der Brust etwa auf den **Rippenköpfen**, an der Lende medial des Ursprungs des M. psoas major, im Becken medial der Foramina sacralia" },
   { titel = "Aufbau", text = "eine Kette von 22–23 Ganglien neben der Wirbelsäule von der Schädelbasis bis zum Steißbein (DC)" },
-  { titel = "Fasern", text = "Die Fasern kommen aus den Seitenhörnern von C7–L2." },
+  { titel = "Fasern", text = "Die Fasern kommen aus den Seitenhörnern von C8–L2 (DC Seitenhorn; DC Truncus sympathicus nennt C7–L2)." },
 ]
 mehr = [
   { titel = "", text = "Über die Rr. communicantes ist er mit den Spinalnerven verbunden." },

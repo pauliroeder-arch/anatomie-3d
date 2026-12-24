@@ -20532,7 +20532,7 @@
    ],
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln",
-    "**Klinik:** Lähmung macht Springen, Aufstehen, Gehen kaum möglich, Außenrotation stark geschwächt; Bursitis der ansatznahen Schleimbeutel („Webersknopf“) (DC)"
+    "**Klinik:** Lähmung macht Springen, Aufstehen, Gehen kaum möglich, Außenrotation stark geschwächt; bei Ausfall des N. gluteus inferior ist normales Gehen weniger betroffen, die ischiokrurale Muskulatur gleicht aus (DC N. gluteus inferior); Bursitis der ansatznahen Schleimbeutel („Webersknopf“) (DC)"
    ],
    "listen": [
     {
@@ -20569,7 +20569,7 @@
    ],
    "mehr": [
     "**Gruppe:** Hüft- und Gesäßmuskeln",
-    "**Klinik:** Lähmung macht Springen, Aufstehen, Gehen kaum möglich, Außenrotation stark geschwächt; Bursitis der ansatznahen Schleimbeutel („Webersknopf“) (DC)"
+    "**Klinik:** Lähmung macht Springen, Aufstehen, Gehen kaum möglich, Außenrotation stark geschwächt; bei Ausfall des N. gluteus inferior ist normales Gehen weniger betroffen, die ischiokrurale Muskulatur gleicht aus (DC N. gluteus inferior); Bursitis der ansatznahen Schleimbeutel („Webersknopf“) (DC)"
    ],
    "listen": [
     {
@@ -56261,7 +56261,7 @@
    "region": "Hirnnerven",
    "seite": "rechts",
    "kern": [
-    "**Verlauf:** Beide ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)",
+    "**Verlauf:** Beide Anteile ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)",
     "**Anteile:** Radix cochlearis (Hören) und Radix vestibularis (Gleichgewicht)"
    ],
    "mehr": [
@@ -56292,7 +56292,7 @@
    "region": "Hirnnerven",
    "seite": "links",
    "kern": [
-    "**Verlauf:** Beide ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)",
+    "**Verlauf:** Beide Anteile ziehen vom Innenohr durch den **Meatus acusticus internus** und treten am Unterrand der Brücke neben dem N. facialis in den Hirnstamm ein (DC)",
     "**Anteile:** Radix cochlearis (Hören) und Radix vestibularis (Gleichgewicht)"
    ],
    "mehr": [
@@ -56391,7 +56391,8 @@
    "kern": [
     "**Verlauf:** Zieht durch das **Foramen jugulare** und in der **Vagina carotica** am Hals abwärts in die Brusthöhle (DC)",
     "**Parasympathisch:** Herz, Lunge, Speiseröhre, Magen, Leber, Pankreas, Nieren und Darm bis zum Cannon-Böhm-Punkt",
-    "**Motorisch:** Rachenmuskulatur und alle Kehlkopfmuskeln"
+    "**Motorisch:** Rachenmuskulatur und alle Kehlkopfmuskeln",
+    "**Sensibel:** hintere Schädelgrube, Teile von Ohrmuschel, äußerem Gehörgang und Trommelfell, unterer Rachen und Kehlkopf; dazu Geschmack an der Epiglottis"
    ],
    "mehr": [
     "Rechte und linke Fasern bilden an der Speiseröhre den Plexus oesophageus; daraus gehen Truncus vagalis anterior und posterior hervor und ziehen durch den **Hiatus oesophageus** in den Bauch.",
@@ -56426,7 +56427,8 @@
    "kern": [
     "**Verlauf:** Zieht durch das **Foramen jugulare** und in der **Vagina carotica** am Hals abwärts in die Brusthöhle (DC)",
     "**Parasympathisch:** Herz, Lunge, Speiseröhre, Magen, Leber, Pankreas, Nieren und Darm bis zum Cannon-Böhm-Punkt",
-    "**Motorisch:** Rachenmuskulatur und alle Kehlkopfmuskeln"
+    "**Motorisch:** Rachenmuskulatur und alle Kehlkopfmuskeln",
+    "**Sensibel:** hintere Schädelgrube, Teile von Ohrmuschel, äußerem Gehörgang und Trommelfell, unterer Rachen und Kehlkopf; dazu Geschmack an der Epiglottis"
    ],
    "mehr": [
     "Rechte und linke Fasern bilden an der Speiseröhre den Plexus oesophageus; daraus gehen Truncus vagalis anterior und posterior hervor und ziehen durch den **Hiatus oesophageus** in den Bauch.",
@@ -56521,7 +56523,7 @@
    "kern": [
     "**Lage:** am Hals hinter der Vagina carotica, in der Brust etwa auf den **Rippenköpfen**, an der Lende medial des Ursprungs des M. psoas major, im Becken medial der Foramina sacralia",
     "**Aufbau:** eine Kette von 22–23 Ganglien neben der Wirbelsäule von der Schädelbasis bis zum Steißbein (DC)",
-    "**Fasern:** Die Fasern kommen aus den Seitenhörnern von C7–L2."
+    "**Fasern:** Die Fasern kommen aus den Seitenhörnern von C8–L2 (DC Seitenhorn; DC Truncus sympathicus nennt C7–L2)."
    ],
    "mehr": [
     "Über die Rr. communicantes ist er mit den Spinalnerven verbunden.",
@@ -56553,7 +56555,7 @@
    "kern": [
     "**Lage:** am Hals hinter der Vagina carotica, in der Brust etwa auf den **Rippenköpfen**, an der Lende medial des Ursprungs des M. psoas major, im Becken medial der Foramina sacralia",
     "**Aufbau:** eine Kette von 22–23 Ganglien neben der Wirbelsäule von der Schädelbasis bis zum Steißbein (DC)",
-    "**Fasern:** Die Fasern kommen aus den Seitenhörnern von C7–L2."
+    "**Fasern:** Die Fasern kommen aus den Seitenhörnern von C8–L2 (DC Seitenhorn; DC Truncus sympathicus nennt C7–L2)."
    ],
    "mehr": [
     "Über die Rr. communicantes ist er mit den Spinalnerven verbunden.",

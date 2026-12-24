@@ -66,6 +66,17 @@ export function beurteile({ cm, andere = Infinity, richtigerKnochen }) {
   return { text: "Noch nicht", richtig: false, vertauscht };
 }
 
+/** Knochenpunkt, den die Karte für diese Frage nennt und den der Tipp trifft, sonst null. Die Flächen der 3D-Vorlage zeigen
+ *  nicht jede genannte Stelle (Olecranon beim Flexor carpi ulnaris); ein Tipp dorthin ist trotzdem richtig. */
+export function kartenStelle(strukturen, { name, art }, tipp) {
+  if (!tipp) return null;
+  const { x = tipp.punkt[0], y = tipp.punkt[1], z = tipp.punkt[2] } = tipp.punkt;
+  const muskel = new Set([name, `${name}-r`, `${name}-l`]);
+  return strukturen.find((s) =>
+    s.typ === "punkt" && s.knochen?.includes(tipp.id) && s.abfrage?.[art.toUpperCase()]?.some((m) => muskel.has(m)) &&
+    s.anker?.some((a) => Math.hypot(a[0] - x, a[1] - y, a[2] - z) <= Math.max(s.radius ?? 0, NAH_CM / 100))) ?? null;
+}
+
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → Modell aus ansaetze.js, `isoliereZurueck()`. */
 export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoliereZurueck, dokument = document, fenster = window, zufall = Math.random }) {
   let modell = null;
@@ -165,7 +176,9 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     const andere = tipp ? modell.abstand(name, art === "u" ? "a" : "u", tipp.punkt).cm : Infinity;
     // Paare gelten beidseits: gewertet und gezeigt wird die Seite, auf die getippt wurde.
     const f = flaechenVon(`${name}-${gefragt.seite}`);
-    const urteil = beurteile({ cm: gefragt.cm, andere, richtigerKnochen: Boolean(tipp && f[art].includes(tipp.id)) });
+    let urteil = beurteile({ cm: gefragt.cm, andere, richtigerKnochen: Boolean(tipp && f[art].includes(tipp.id)) });
+    const stelle = urteil.richtig ? null : kartenStelle(atlas.daten.strukturen, frage.eintrag, tipp);
+    if (stelle) urteil = { text: "Auch richtig", richtig: true, vertauscht: false };
     if (!frage.gewertet) {
       frage.gewertet = true;
       const key = schluesselVon(frage.eintrag);
@@ -184,7 +197,8 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     ergebnis.setAttribute("role", "status");
     ergebnis.append(neu("strong", "", tipp ? urteil.text : "Hier liegt es"));
     const getippt = tipp && atlas.struktur(tipp.id)?.latein;
-    if (urteil.vertauscht) ergebnis.append(neu("span", "tast-statt", `Dort liegt der ${art === "u" ? "Ansatz" : "Ursprung"}.`));
+    if (stelle) ergebnis.append(neu("span", "tast-statt", `${stelle.latein} – in der 3D-Vorlage nicht eingefärbt.`));
+    else if (urteil.vertauscht) ergebnis.append(neu("span", "tast-statt", `Dort liegt der ${art === "u" ? "Ansatz" : "Ursprung"}.`));
     else if (getippt && !urteil.richtig) ergebnis.append(neu("span", "tast-statt", `Getippt: ${getippt}`));
     const texte = neu("div", "tast-texte");
     texte.append(neu("h3", "", NAME[art]), neu("p", "", kartenText(struktur, art)));

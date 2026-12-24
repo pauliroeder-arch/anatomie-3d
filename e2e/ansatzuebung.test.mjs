@@ -109,6 +109,36 @@ test("Heute: Kapitel „Ursprung und Ansatz“ startet eine Runde der Region; Qu
   assert.deepEqual(konsolenfehler, []);
 });
 
+test("Tipp auf eine Stelle, die nur die Karte nennt (Olecranon), gilt als richtig", { timeout: 110_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await uebe(seite, { muskel: "flexor-carpi-ulnaris" });
+  await seite.evaluate(() => {
+    const [x, y, z] = window.__atlas.struktur("olecranon").anker[0];
+    window.__atlas.viewer.fliegeZuAus({ mitte: [x, y, z], radius: 0.1 }, [0, 0.1, -1]);
+  });
+  const stelle = await seite.evaluate(() => {
+    const { viewer } = window.__atlas;
+    const [ax, ay, az] = window.__atlas.struktur("olecranon").anker[0];
+    let beste = { m: Infinity };
+    for (let y = 4; y < innerHeight; y += 4) {
+      for (let x = 6; x < innerWidth - 60; x += 4) {
+        if (document.elementFromPoint(x, y)?.tagName !== "CANVAS") continue;
+        const t = viewer.strahl(x, y)[0];
+        if (t?.id !== "ulna-r") continue;
+        const p = [...t.punkt];
+        const m = Math.hypot(p[0] - ax, p[1] - ay, p[2] - az);
+        if (m < beste.m) beste = { m, x, y };
+      }
+    }
+    return beste;
+  });
+  assert.ok(stelle.m < 0.01, JSON.stringify(stelle));
+  await seite.touchscreen.tap(stelle.x, stelle.y);
+  await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
+  assert.match(await karte(seite).innerText(), /Auch richtig\s+Olecranon – in der 3D-Vorlage nicht eingefärbt\./);
+  assert.deepEqual(konsolenfehler, []);
+});
+
 test("„Weiß ich nicht“ zeigt die Stelle, links und rechts gelten gleich; Escape beendet", { timeout: 110_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await uebe(seite, { muskel: "psoas-major" });

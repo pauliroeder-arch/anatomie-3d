@@ -29,7 +29,7 @@ frage = "Welcher Nerv ist betroffen? Zeige ihn."
 fall = "Ein Mann ist nachts mit dem Oberarm über einer Parkbanklehne eingeschlafen. Seitdem hängt die Hand schlaff herab, das Handgelenk lässt sich nicht mehr anheben und der Faustschluss ist kraftlos."
 loesung = ["n-radialis-r"]
 modus = "eine"
-erklaerung = "Typisches Bild der Fallhand: Der Nerv liegt in der Mitte des Oberarms direkt dem Knochen auf und wird dort gedrückt (mittlere Lähmung, „Parkbanklähmung“). Die Handgelenksstrecker fallen aus; Triceps- und Radiusperiostreflex sind bei der oberen Radialislähmung abgeschwächt."
+erklaerung = "Typisches Bild der Fallhand: Der Nerv liegt in der Mitte des Oberarms direkt dem Knochen auf und wird dort gedrückt (mittlere Lähmung, „Parkbanklähmung“). Die Handgelenksstrecker fallen aus; Der Ellenbogen lässt sich noch strecken, das fällt erst bei proximaler Schädigung aus."
 quellen = ["zusammenfassung 8a Fallhand", "zusammenfassung 5b N. radialis", "https://flexikon.doccheck.com/de/Fallhand", "https://flexikon.doccheck.com/de/Nervus_radialis"]
 
 [[fall]]
@@ -43,7 +43,7 @@ loesung = ["n-medianus-r"]
 modus = "eine"
 erklaerung = "Schwurhand beim Faustschluss entsteht bei proximaler Schädigung des Nerven am Ellenbogen: Flexor pollicis longus und der radiale Anteil des Flexor digitorum profundus fallen aus, dazu Pronationsschwäche und Thenaratrophie. Ring- und Kleinfinger sind nicht betroffen."
 quellen = ["zusammenfassung 8a Schwurhand", "https://flexikon.doccheck.com/de/Schwurhand", "https://flexikon.doccheck.com/de/Medianusparese"]
-hinweis = "Die Schwurhand gilt nur für die proximale Läsion; bei distaler Läsion fällt nur die Thenarmuskulatur aus (DocCheck: Medianusparese)."
+hinweis = "Die Schwurhand gilt nur für die proximale Läsion; bei distaler Läsion fällt vor allem die Thenarmuskulatur aus (DocCheck: Medianusparese)."
 
 [[fall]]
 id = "oe-03-krallenhand"
@@ -51,11 +51,11 @@ titel = "Klauenstellung der Finger"
 region = "obere Extremität"
 schwierigkeit = 2
 frage = "Welcher Nerv ist betroffen? Zeige ihn."
-fall = "Nach einer Fraktur am inneren Knochenvorsprung des Ellenbogens stehen die Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt. Die Finger lassen sich nicht spreizen, der Kleinfinger und die Kleinfingerseite des Ringfingers sind gefühllos; beim Festhalten eines Blatts Papier gibt der Daumen nach (Froment-Zeichen)."
+fall = "Nach einer Fraktur am inneren Knochenvorsprung des Ellenbogens stehen die Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt. Die Finger lassen sich nicht spreizen, der Kleinfinger und die Kleinfingerseite des Ringfingers sind gefühllos; beim Festhalten eines Blatts Papier beugt sich das Daumenendglied (Froment-Zeichen)."
 loesung = ["n-ulnaris-r"]
 modus = "eine"
-erklaerung = "Krallenhand: Interossei, ulnare Lumbricales und Adductor pollicis fallen aus; bei proximaler Läsion zusätzlich Flexor carpi ulnaris und ulnarer Teil des Flexor digitorum profundus. Das Froment-Zeichen prüft die Daumenadduktion."
-quellen = ["zusammenfassung 8a Krallenhand", "https://flexikon.doccheck.com/de/Krallenhand", "https://flexikon.doccheck.com/de/Ulnarisparese"]
+erklaerung = "Krallenhand: Interossei, ulnare Lumbricales und Adductor pollicis fallen aus; bei proximaler Läsion zusätzlich Flexor carpi ulnaris und ulnarer Teil des Flexor digitorum profundus. Beim Froment-Zeichen springt der Flexor pollicis longus für den ausgefallenen Adductor pollicis ein."
+quellen = ["https://flexikon.doccheck.com/de/Froment-Zeichen", "zusammenfassung 8a Krallenhand", "https://flexikon.doccheck.com/de/Krallenhand", "https://flexikon.doccheck.com/de/Ulnarisparese"]
 
 [[fall]]
 id = "oe-04-ellenbogen-stromschlag"
@@ -127,7 +127,7 @@ id = "oe-09-handmuskeln-gelaehmt"
 titel = "Gelähmte kleine Handmuskeln und hängendes Lid"
 region = "obere Extremität"
 schwierigkeit = 3
-frage = "Welche große Nervenstruktur ist geschädigt (nicht nur ein Einzelnerv)? Zeige sie."
+frage = "Welches Nervengeflecht erklärt die Lähmung der Handmuskeln? Zeige es."
 fall = "Ein Mann hat sich bei einem Sturz den Arm nach oben gerissen. Die kleinen Handmuskeln sind schlaff gelähmt, Kleinfingerballen und Zwischenknochenräume magern ab, die Hand steht in Krallenstellung, die Kleinfingerkante von Hand und Unterarm ist gefühllos; zusätzlich hängt das Oberlid und die Pupille ist eng (Horner-Syndrom)."
 loesung = ["plexus-brachialis-r"]
 modus = "eine"
@@ -164,7 +164,7 @@ id = "oe-12-aussenrotation-lag"
 titel = "Arm bleibt nicht in Außendrehung stehen"
 region = "obere Extremität"
 schwierigkeit = 3
-frage = "Welche beiden Muskeln der Rotatorenmanschette sind betroffen? Zeige beide."
+frage = "Welche beiden Muskeln der Rotatorenmanschette prüft dieses Zeichen? Zeige beide."
 fall = "Ein älterer Patient hat nach einem Sturz Schulterschmerzen bei Abduktion und Elevation. Das Außenrotations-Lag-Zeichen ist positiv."
 loesung = ["infraspinatus-r", "teres-minor-r"]
 modus = "alle"
@@ -191,12 +191,13 @@ id = "ue-02-fersengang-unmoeglich"
 titel = "Fußspitze hebt sich nicht"
 region = "untere Extremität"
 schwierigkeit = 2
-frage = "Welche drei Muskeln, die den Fuß und die Zehen heben, fallen aus? Zeige alle."
+frage = "Welche drei langen Muskeln vorn am Unterschenkel, die Fuß und Zehen heben, fallen aus? Zeige alle."
 fall = "Eine Patientin kann nicht auf den Fersen gehen, die Fußspitze bleibt beim Abrollen unten und schleift. Die Fußhebung gegen Widerstand ist stark geschwächt, die Wadenmuskeln arbeiten normal."
 loesung = ["tibialis-anterior-r", "extensor-digitorum-longus-r", "extensor-hallucis-longus-r"]
 modus = "alle"
 erklaerung = "Beim Fallfuß fallen Tibialis anterior, Extensor digitorum longus und Extensor hallucis longus aus (alle vom N. fibularis profundus). Geprüft werden Fußheberkraft gegen Widerstand sowie Zehenspitzen- und Fersengang."
 quellen = ["zusammenfassung 8a Fallfuß / Steppergang", "https://flexikon.doccheck.com/de/Steppergang", "https://flexikon.doccheck.com/de/Peroneusparese"]
+hinweis = "Der Fibularis tertius wird ebenfalls vom N. fibularis profundus versorgt, ist hier aber nicht gefragt."
 
 [[fall]]
 id = "ue-03-spitzklumpfuss"
@@ -296,7 +297,7 @@ loesung = ["n-tibialis-r"]
 modus = "eine"
 erklaerung = "Hinteres Tarsaltunnelsyndrom: Der Nerv wird im Tarsaltunnel (Canalis malleolaris) unter dem Retinaculum mm. flexorum komprimiert. Folgen: Schmerzen und Sensibilitätsstörungen an medialem Fußrand und Fußsohle, bei ausgeprägtem Befund Parese der kurzen Fußmuskeln (gestörte Zehenspreizung, Krallenfuß)."
 quellen = ["zusammenfassung 5 Durchtrittsstellen (Tarsaltunnel)", "zusammenfassung 8c N. tibialis", "https://flexikon.doccheck.com/de/Tarsaltunnelsyndrom", "https://flexikon.doccheck.com/de/Nervus_tibialis"]
-hinweis = "Der Tarsaltunnel selbst (Retinaculum mm. flexorum pedis) ist im Modell keine eigene Struktur; als Lösung gilt der Nerv. Das vordere Tarsaltunnelsyndrom betrifft dagegen den N. fibularis profundus (DocCheck)."
+hinweis = "Eingeengt wird der Nerv unter dem Retinaculum mm. flexorum pedis; gesucht ist hier nur der Nerv. Das vordere Tarsaltunnelsyndrom betrifft dagegen den N. fibularis profundus (DocCheck)."
 
 [[fall]]
 id = "ue-11-meralgia"
@@ -333,7 +334,7 @@ fall = "Ein junger Mann hat sich beim Drehen unter Belastung das Knie verletzt. 
 loesung = ["meniscus-medialis-r"]
 modus = "eine"
 erklaerung = "Beim Steinmann-I-Zeichen weist Schmerz bei Außenrotation auf den Innenmeniskus, bei Innenrotation auf den Außenmeniskus. Der mediale Meniskus ist häufiger betroffen, weil er weniger beweglich ist; die Einklemmung führt zur Gelenkblockade."
-quellen = ["zusammenfassung 8b Meniskusläsion", "https://flexikon.doccheck.com/de/Menisksl%C3%A4sion"]
+quellen = ["zusammenfassung 8b Meniskusläsion", "https://flexikon.doccheck.com/de/Meniskusl%C3%A4sion"]
 
 [[fall]]
 id = "ue-14-unhappy-triad"
@@ -344,9 +345,8 @@ frage = "Welche drei Strukturen bilden die „Unhappy Triad“? Zeige alle drei.
 fall = "Ein Skifahrer stürzt mit verdrehtem Knie. Es besteht Erguss, Schmerz an der Innenseite des Kniegelenks und ein Gefühl der Instabilität beim Gehen."
 loesung = ["meniscus-medialis-r", "lig-collaterale-tibiale-r", "lig-cruciatum-anterius-r"]
 modus = "alle"
-erklaerung = "Die „Unhappy Triad“ ist die Kombination aus Innenmeniskus, Innenband (Lig. collaterale tibiale) und vorderem Kreuzband. Häufigste Kombinationsverletzung bei Kreuzbandriss und Meniskusläsion."
-quellen = ["zusammenfassung 8b Meniskusläsion / Kreuzbandriss", "https://flexikon.doccheck.com/de/Menisksl%C3%A4sion"]
-hinweis = "Der Unfallhergang „Skisturz“ ist als Beispiel gewählt; die Quelle nennt nur die Struktur-Kombination."
+erklaerung = "Die „Unhappy Triad“ ist die Kombination aus Innenmeniskus, Innenband (Lig. collaterale tibiale) und vorderem Kreuzband. Kombinationsverletzungen sind beim Kreuzbandriss häufig; die Unhappy Triad ist ein typisches Beispiel. Ursache ist meist Valgusstress mit forcierter Außenrotation."
+quellen = ["zusammenfassung 8b Meniskusläsion / Kreuzbandriss", "https://flexikon.doccheck.com/de/Meniskusl%C3%A4sion", "https://flexikon.doccheck.com/de/Kreuzbandruptur", "https://flexikon.doccheck.com/de/Unhappy_Triad"]
 
 [[fall]]
 id = "ue-15-umknicken-aussen"
@@ -354,7 +354,7 @@ titel = "Krachen beim Umknicken nach außen"
 region = "untere Extremität"
 schwierigkeit = 2
 frage = "Welches Band reißt zuerst? Zeige es."
-fall = "Ein Mann knickt beim Laufen mit dem Fuß nach außen um (Supination und Adduktion) und hört ein Krachen. Das Sprunggelenk schwillt an, ein Bluterguss entsteht, Auftreten ist kaum möglich; der Talus lässt sich nach vorn verschieben."
+fall = "Ein Mann knickt beim Laufen über den Außenrand des Fußes um (Supination und Adduktion) und hört ein Krachen. Das Sprunggelenk schwillt an, ein Bluterguss entsteht, Auftreten ist kaum möglich; der Talus lässt sich nach vorn verschieben."
 loesung = ["lig-talofibulare-anterius-r"]
 modus = "eine"
 erklaerung = "Die Außenbandruptur ist die häufigste Bandverletzung; zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten. Zum Ausschluss einer Fraktur wird geröntgt."
@@ -392,7 +392,7 @@ titel = "Leistenschmerz nach Richtungswechsel"
 region = "untere Extremität"
 schwierigkeit = 2
 frage = "Welcher Muskel ist am ehesten verletzt? Zeige ihn."
-fall = "Ein Fußballer hat nach schnellen Richtungswechseln Leistenschmerz, der sich verstärkt, wenn er das Bein gegen Widerstand nach innen zieht. Am Schambein besteht ein Ansatzschmerz."
+fall = "Ein Fußballer hat nach schnellen Richtungswechseln Leistenschmerz, der sich verstärkt, wenn er das Bein gegen Widerstand nach innen zieht. Am Schambein schmerzt die Sehne auf Druck."
 loesung = ["adductor-longus-r"]
 modus = "eine"
 erklaerung = "Der Adductor longus ist vor allem bei schnellen Richtungswechseln verletzungsanfällig (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis); der Adductor brevis ist häufig mitbetroffen; der Leistenschmerz nimmt bei Adduktion gegen Widerstand zu."
@@ -431,7 +431,7 @@ id = "rumpf-03-unterbauch-beugen"
 titel = "Schmerz im Unterbauch beim Beinheben"
 region = "Rumpf"
 schwierigkeit = 2
-frage = "Welche beiden Muskeln werden bei diesem Zeichen angespannt? Zeige beide."
+frage = "Welche beiden Muskeln werden beim Psoas-Zeichen angespannt? Zeige beide."
 fall = "Ein Jugendlicher hat Bauchschmerzen. Beim Beugen des rechten Oberschenkels (gegen Widerstand) verstärkt sich der Schmerz im rechten Unterbauch; die Ärztin denkt an eine Blinddarmentzündung."
 loesung = ["psoas-major-r", "iliacus-r"]
 modus = "alle"
@@ -450,4 +450,4 @@ loesung = ["n-accessorius-r", "trapezius-descendens-r", "trapezius-transversa-r"
 modus = "alle"
 erklaerung = "Seltenere Ursache der Scapula alata: Ausfall des Trapezius bei Schaden des N. accessorius (Schulterblatt nach lateral, medialer Rand steht ab). Der Ramus externus (C1–C5/6) versorgt den Muskel; häufiger ist die Scapula alata durch den Serratus anterior (N. thoracicus longus)."
 quellen = ["zusammenfassung 8a Scapula alata", "zusammenfassung 5b N. accessorius", "https://flexikon.doccheck.com/de/Scapula_alata"]
-hinweis = "Die Quelle nennt keinen Auslöser, deshalb steht im Falltext keine Ursache. Das Trapezius-Feld ist in der App in drei Teile gegliedert."
+hinweis = "Eine mögliche Ursache ist die Neck Dissection (DocCheck: Accessoriusparese). Das Trapezius-Feld ist in der App in drei Teile gegliedert."
