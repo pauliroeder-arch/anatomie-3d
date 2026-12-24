@@ -284,9 +284,9 @@ for (const geraet of Object.keys(GERAETE)) {
       return { hoehe: e.getBoundingClientRect().height, zeilen: text.getBoundingClientRect().height / 20, breit: text.scrollWidth - text.parentElement.clientWidth };
     });
     assert.ok(serie.hoehe <= 30 && serie.zeilen < 1.5 && serie.breit <= 0, `Serie ${JSON.stringify(serie)}`);
-    // Reihenfolge für Tastatur und Vorlesehilfe: Tagesziel, Übungsarten, dann der Rest
+    // Reihenfolge für Tastatur und Vorlesehilfe: Hauptknopf, Übungsarten, dann der Rest
     const reihe = await seite.locator("#heute-inhalt button").evaluateAll((k) => k.map((b) => b.dataset.fokus));
-    assert.deepEqual(reihe.slice(3, 7), ["pruefung", "tasten", "faelle", "bewegung"], String(reihe.slice(0, 9)));
+    assert.deepEqual(reihe.slice(0, 5), ["neu", "pruefung", "tasten", "faelle", "bewegung"], String(reihe.slice(0, 9)));
     for (const name of [/^Mündliche Prüfung üben/, /^Tasten üben/, /^Fälle üben/, /^Bewegungen üben/]) assert.equal(await arten.getByRole("button", { name }).count(), 1, String(name));
     sauber(g);
   });

@@ -3,6 +3,7 @@
 import {
   GRUPPE_DER_REGION, REGIONEN, STUFEN, ebenenFuer, engstellenDes, filtere, ladeFaelle, ordneFaelle, quellenTeile, schluesselVon, zieleVon,
 } from "./faelle.js";
+import { sicherGewusst } from "./heute.js";
 import { tagVon } from "./leitner.js";
 import { schluessel } from "./pruefen.js";
 import { abfragbar } from "./quiz.js";
@@ -124,7 +125,10 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     const auswahl = filtere(faelle, wahl);
     const tag = tagVon(fortschritt.jetzt());
     const faellig = auswahl.filter((f) => (fortschritt.karte(schluesselVon(f.id))?.faellig ?? Infinity) <= tag).length;
-    const stand = bau("p", "faelle-leise", `${auswahl.length} ${auswahl.length === 1 ? "Fall" : "Fälle"}${faellig ? ` · ${faellig} fällig` : ""}`);
+    // Lernstand der Auswahl (stand früher je Region unter „Heute“ bei den Kapiteln)
+    const kontext = { hat: (k) => fortschritt.hat(k), karte: (k) => fortschritt.karte(k) };
+    const sicher = auswahl.filter((f) => sicherGewusst(schluesselVon(f.id), kontext)).length;
+    const stand = bau("p", "faelle-leise", `${auswahl.length} ${auswahl.length === 1 ? "Fall" : "Fälle"} · ${sicher} sicher${faellig ? ` · ${faellig} fällig` : ""}`);
     stand.setAttribute("role", "status");
     inhalt.replaceChildren(
       bau("p", "faelle-leise", "Lies den Fall und zeige die betroffene Struktur im 3D-Modell."),

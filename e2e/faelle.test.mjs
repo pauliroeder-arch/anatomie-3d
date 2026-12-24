@@ -179,13 +179,14 @@ test("Lähmungsbild: Blatt weicht, „zurück“ bringt die Lösung wieder; Zur�
   sauber(g);
 });
 
-test("Kapitel „Fälle · Rumpf“ in „Heute“ startet direkt", { timeout: 120_000 }, async (t) => {
+test("Fälle · Rumpf aus „Heute“: Kachel, Region wählen, Los geht’s (kein eigenes Kapitel mehr)", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
   await seite.locator("#heute-chip").click();
   await seite.locator("#heute.da").waitFor();
-  await seite.locator("[data-fokus=gruppe-faelle]").click();
-  await seite.locator('[data-faelle-kapitel="Rumpf"]').click();
+  await seite.locator("#heute .faelle-zeile").click();
+  await seite.locator('#faelle [data-region="Rumpf"]').click();
+  await seite.locator("#faelle-start").click();
   await warteZeigen(seite);
   assert.match(await seite.locator(".faelle-meta").innerText(), /Fall 1 von 4 · Rumpf/);
   sauber(g);

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { vorrat } from "../app/js/quiz.js";
 import {
-  FEHLER_TAGE, MIN_FEHLER, ZAEHLER_TAGE, faelligVon, heuteKanon, heuteLeer, kapitelAus, kapitelId, kapitelSortiert, kapitelStand,
+  FEHLER_TAGE, MIN_FEHLER, ZAEHLER_TAGE, naechsterSchritt, faelligVon, heuteKanon, heuteLeer, kapitelAus, kapitelId, kapitelSortiert, kapitelStand,
   merkeZuletzt, meldeAntwort, normalisiereHeute, schwaechen, serie, serienText, setzeZiel, tagesStand, vereinigeHeute, wochentag, zielText,
 } from "../app/js/heute.js";
 import { tagVon } from "../app/js/leitner.js";
@@ -243,4 +243,26 @@ test("zuletzt: nur gültige Arten und IDs", () => {
   assert.equal(merkeZuletzt(h, { art: "nix", id: "a" }, 1), h);
   assert.equal(merkeZuletzt(h, { art: "tour", id: "" }, 1), h);
   assert.deepEqual(merkeZuletzt(h, { art: "struktur", id: "femur" }, 7).zuletzt, { art: "struktur", id: "femur", z: 7 });
+});
+
+test("Nächster Schritt: Fälliges, nur Neues, ganz neu; die Zahl ist die der Fragen, die wirklich kommen", () => {
+  const offen = { hatDaten: true, erreicht: false };
+  const hinweis = "Je 10 Fragen, zuerst die Fälligen.";
+  assert.deepEqual(naechsterSchritt({ ...offen, faellig: 1, neu: 50 }), { art: "faellig", text: "Wiederholen · 1 fällig", hinweis, noch: null });
+  assert.equal(naechsterSchritt({ ...offen, faellig: 10, neu: 0 }).text, "Wiederholen · 10 fällig");
+  assert.equal(naechsterSchritt({ ...offen, faellig: 25, neu: 0 }).text, "Wiederholen · 10 von 25");
+  assert.deepEqual(naechsterSchritt({ ...offen, faellig: 0, neu: 7 }), { art: "neu", text: "Neue Fragen üben", hinweis, noch: null });
+  assert.deepEqual(naechsterSchritt({ faellig: 0, neu: 7, hatDaten: false, erreicht: false }), { art: "neu", text: "Abfrage starten", hinweis, noch: null });
+});
+
+test("Nächster Schritt: Tagesziel erreicht → fertig, darunter „Noch n Fragen“ mit echter Anzahl", () => {
+  const da = { hatDaten: true, erreicht: true };
+  assert.deepEqual(naechsterSchritt({ ...da, faellig: 25, neu: 3 }), { art: "fertig", text: "Fertig für heute", hinweis: "", noch: { art: "faellig", text: "Noch 10 Fragen" } });
+  assert.deepEqual(naechsterSchritt({ ...da, faellig: 1, neu: 3 }).noch, { art: "faellig", text: "Noch 1 Frage" });
+  assert.deepEqual(naechsterSchritt({ ...da, faellig: 0, neu: 3 }).noch, { art: "neu", text: "Noch 3 Fragen" });
+  assert.equal(naechsterSchritt({ ...da, faellig: 0, neu: 0 }).noch, null);
+});
+
+test("Nächster Schritt: alles gelernt und nichts fällig → ehrlich „Fertig für heute“", () => {
+  assert.deepEqual(naechsterSchritt({ faellig: 0, neu: 0, hatDaten: true, erreicht: false }), { art: "fertig", text: "Fertig für heute", hinweis: "Alles gelernt, heute ist nichts fällig.", noch: null });
 });

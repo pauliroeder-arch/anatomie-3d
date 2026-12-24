@@ -1,9 +1,9 @@
 // Lernzentrale „Heute“: Chip unter der Suche (eingeklappt) und Glasblatt (ausgeklappt). Alle Zahlen kommen aus
 // heute.js und dem Fortschritt; hier nur Darstellung und Verdrahtung. Texte nur per textContent.
-import { kapitelFaelle, schluesselVon as fallSchluessel } from "./faelle.js";
+import { schluesselVon as fallSchluessel } from "./faelle.js";
 import { vorrat } from "./quiz.js";
 import { tagVon } from "./leitner.js";
-import { ZIELE, faelligVon, kapitelAus, kapitelSortiert, kapitelStand, schwaechen, serie, serienText, tagesStand, zielText } from "./heute.js";
+import { ZIELE, faelligVon, kapitelAus, kapitelSortiert, kapitelStand, naechsterSchritt, schwaechen, serie, serienText, tagesStand, zielText } from "./heute.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
@@ -78,6 +78,13 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     const hatDaten = Object.keys(heute.log).length > 0 || gesamtSicher > 0 || alleSchluessel.some((k) => fortschritt.karte(k));
     return { jetzt, heute, faellig, stand, serie: s, hatDaten };
   }
+  /** Neue Strukturen für eine Runde von „Heute“: zuerst aus den eingeschalteten Ebenen und der Region (wie die Abfrage);
+   *  ist dort alles schon dran gewesen, aus allen (`weit`), damit der Knopf nie ins Leere führt. */
+  function neueVon() {
+    const imVorrat = strukturen.filter((x) => atlas.regionErlaubt?.(x) ?? true);
+    const nah = fortschritt.neue(vorrat(imVorrat, atlas.ebenenAn()).map((e) => e.schluessel));
+    return nah.length ? { keys: nah, weit: false } : { keys: fortschritt.neue(alleSchluessel), weit: true };
+  }
   const kapitelZeilen = () => kapitelSortiert(kapitel, (k) => kapitelStand(k, kontext)).map((k) => ({ k, ...kapitelStand(k, kontext) }));
 
   // ---------- Chip ----------
@@ -90,8 +97,9 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     r.removeAttribute("role");
     r.setAttribute("aria-hidden", "true");
     r.removeAttribute("aria-label");
-    const kurz = d.faellig.length ? String(d.faellig.length) : d.hatDaten ? "0" : "Heute";
-    const kinder = [r, bau("span", "heute-chip-text", text), bau("span", "heute-chip-kurz", kurz)];
+    const kurz = bau("span", "heute-chip-kurz", d.faellig.length || d.hatDaten ? String(d.faellig.length) : "Heute");
+    if (d.faellig.length || d.hatDaten) kurz.append(bau("span", "heute-chip-wort", " fällig")); // fällt weg, wenn es eng wird
+    const kinder = [r, bau("span", "heute-chip-text", text), kurz];
     if (d.serie.tage > 0) {
       const sp = bau("span", "heute-chip-serie");
       sp.append(flamme(), dokument.createTextNode(d.serie.tage === 1 ? "1 Tag" : `${d.serie.tage} Tage`));
@@ -127,33 +135,63 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     if (zuletzt.art === "tour") {
       const tour = atlas.touren?.liste().find((t) => t.id === zuletzt.id);
       if (!tour) return null;
-      return zeile({ titel: bau("strong", "", tour.titel), sub: "Tour fortsetzen", klasse: "weiter", name: "weiter", aktion: () => (schliesse(), atlas.touren.starte(tour.id)) });
+      return weiterKnopf(bau("strong", "", tour.titel), "Tour fortsetzen", () => (schliesse(), atlas.touren.starte(tour.id)));
     }
     if (zuletzt.art === "quiz") {
+      if (zuletzt.id === "faellig") return null; // das ist der Hauptknopf
       const k = kapitel.find((x) => x.id === zuletzt.id);
-      const titel = k ? k.region : zuletzt.id === "faellig" ? "Fällige Karten" : "Abfrage";
-      const opt = k ? { schluessel: k.schluessel } : zuletzt.id === "faellig" ? null : {};
-      return zeile({
-        titel: bau("strong", "", titel), sub: "Letzte Quiz-Runde", klasse: "weiter", name: "weiter",
-        aktion: () => (opt ? startRunde(opt, k ? k.id : "alle") : startFaellig()),
-      });
+      return weiterKnopf(bau("strong", "", k ? k.region : "Abfrage"), "Letzte Quiz-Runde", () => startRunde(k ? { schluessel: k.schluessel } : {}, k ? k.id : "alle"));
     }
     const s = atlas.struktur?.(zuletzt.id);
     if (!s || !strukturen.some((x) => x.id === s.id)) return null;
     const em = bau("em", "", s.latein);
     em.lang = "la";
-    return zeile({ titel: em, sub: "Zuletzt angesehen", klasse: "weiter", name: "weiter", aktion: () => (schliesse(), atlas.waehle(s.id)) });
+    return weiterKnopf(em, "Zuletzt angesehen", () => (schliesse(), atlas.waehle(s.id)));
+  }
+  function weiterKnopf(name, sub, aktion) {
+    const titel = bau("span", "heute-weiter-titel", "Weiter, wo du warst: ");
+    titel.append(name);
+    return zeile({ titel, sub, klasse: "weiter", name: "weiter", aktion });
   }
 
   function zeichneBlatt(d) {
     const fokusName = dokument.activeElement?.closest?.("#heute-inhalt") ? dokument.activeElement.dataset.fokus : null;
     const scroll = inhalt.scrollTop;
-    // Oben: Tagesziel-Ring, Satz, Zielwahl
-    const oben = bau("div", "heute-oben");
+    const block = (name, knoten) => ((knoten.dataset.block = name), knoten);
+    // Oben: Tagesziel-Ring und Satz
+    const oben = block("oben", bau("div", "heute-oben"));
     oben.append(
       ring({ anteil: d.stand.anteil, mitte: String(d.stand.antworten), beschriftung: `Tagesziel: ${d.stand.antworten} von ${d.stand.ziel}`, erreicht: d.stand.erreicht, klasse: "gross" }),
       bau("p", "heute-ziel-text", zielText(d.stand)),
     );
+    // Hauptknopf: der eine nächste Schritt
+    const neue = neueVon();
+    const schritt = naechsterSchritt({ faellig: d.faellig.length, neu: neue.keys.length, hatDaten: d.hatDaten, erreicht: d.stand.erreicht });
+    const tue = {
+      faellig: () => startFaellig(),
+      neu: () => startNeue(),
+      fertig: () => schliesse(),
+    };
+    const knopfMit = (klasse, text, id, fokus, aktion) => {
+      const b = bau("button", klasse, text);
+      b.type = "button";
+      b.id = id;
+      b.dataset.fokus = fokus;
+      b.addEventListener("click", aktion);
+      return b;
+    };
+    const haupt = block("haupt", bau("div", "heute-faellig"));
+    const [id, fokus] = { faellig: ["heute-wiederholen", "wiederholen"], neu: ["heute-neu", "neu"], fertig: ["heute-fertig", "fertig"] }[schritt.art];
+    haupt.append(knopfMit("heute-haupt", schritt.text, id, fokus, tue[schritt.art]));
+    if (schritt.hinweis) haupt.append(bau("p", "", schritt.hinweis));
+    if (schritt.noch) haupt.append(knopfMit("heute-leise", schritt.noch.text, "heute-noch", "noch", tue[schritt.noch.art]));
+    // Serie und Ziel am Tag
+    const sr = bau("p", "heute-serie");
+    const st = bau("span");
+    st.append(bau("span", "", serienText(d.serie)), " ", bau("small", "", "Ein Ruhetag pro Woche ist frei.")); // eine Zeile: der Zusatz nur, wenn er passt
+    const fl = svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
+    fl.append(svg("path", { d: FLAMME }));
+    sr.append(fl, st);
     const ziele = bau("div", "heute-ziele");
     ziele.setAttribute("role", "group");
     ziele.setAttribute("aria-label", "Tagesziel wählen");
@@ -167,32 +205,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       b.addEventListener("click", () => fortschritt.setzeTagesziel(z));
       ziele.append(b);
     }
-    oben.append(ziele);
-    // Serie
-    const sr = bau("p", "heute-serie");
-    const st = bau("span");
-    st.append(bau("span", "", serienText(d.serie)), " ", bau("small", "", "Ein Ruhetag pro Woche ist frei.")); // eine Zeile: der Zusatz nur, wenn er passt
-    const fl = svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
-    fl.append(svg("path", { d: FLAMME }));
-    sr.append(fl, st);
-    // Wiederholen
-    const faellig = bau("div", "heute-faellig");
-    if (d.faellig.length) {
-      const n = d.faellig.length;
-      const b = bau("button", "heute-haupt", n > 10 ? `Wiederholen · 10 von ${n}` : `Wiederholen · ${n} fällig`);
-      b.type = "button";
-      b.id = "heute-wiederholen";
-      b.dataset.fokus = "wiederholen";
-      b.addEventListener("click", () => startFaellig());
-      faellig.append(b, bau("p", "", "Je 10 Fragen, zuerst die Fälligen."));
-    } else {
-      const b = bau("button", "heute-leise", d.hatDaten ? "Neue Fragen üben" : "Abfrage starten");
-      b.type = "button";
-      b.id = "heute-neu";
-      b.dataset.fokus = "neu";
-      b.addEventListener("click", () => startRunde({}, "alle"));
-      faellig.append(bau("p", "", d.hatDaten ? "Nichts fällig – gut gemacht." : "Noch nichts gelernt – such dir ein Kapitel aus oder starte eine Abfrage."), b);
-    }
+    const serienBlock = block("serie", bau("div", "heute-serienblock"));
+    serienBlock.append(sr, ziele);
     // Übungsarten: 2×2-Kacheln direkt unter dem Tagesziel, auch am kleinen Handy ohne Scrollen zu sehen
     const arten = bau("div", "heute-arten");
     arten.setAttribute("role", "group");
@@ -213,13 +227,14 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     }
     const bewegungen = atlas.bewegung?.liste?.() ?? [];
     if (bewegungen.length) kachel("Bewegungen", "Welche Muskeln?", "bewegung", "bewegung-zeile", () => (schliesse({ fokus: false }), atlas.bewegung.uebeAlles()), "bewegung");
-    const teile = [oben, ...(arten.childElementCount ? [arten] : []), sr, faellig];
+    const teile = [oben, haupt];
+    const weiter = weiterZeile(d.heute.zuletzt);
+    if (weiter) teile.push(block("weiter", weiter));
+    if (arten.childElementCount) teile.push(block("arten", abschnitt("Oder üben:", arten)));
     // Physiologie-Lektionen (Entwurf, nur mit `?physio`)
     for (const l of atlas.physiologie?.liste() ?? []) {
       teile.push(abschnitt("Physiologie", zeile({ titel: bau("strong", "", `Physiologie: ${l.titel}`), sub: l.kurz, klasse: "physio-zeile", name: `physio-${l.id}`, aktion: () => atlas.physiologie.oeffne(l.id) })));
     }
-    const weiter = weiterZeile(d.heute.zuletzt);
-    if (weiter) teile.push(abschnitt("Weiter, wo du warst", weiter));
     // Schwächen nur aus echten Antworten
     const schwach = schwaechen(d.heute, kapitel, d.jetzt);
     if (schwach.length) {
@@ -233,8 +248,9 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
           }),
         );
       }
-      teile.push(abschnitt("Hier lohnt sich Üben", liste));
+      teile.push(block("schwach", abschnitt("Hier lohnt sich Üben", liste)));
     }
+    teile.push(serienBlock);
     // Kapitel, nach Ebene gegliedert (Hick/Miller): vier einklappbare Köpfe statt einer Liste mit 42 Zeilen. Offen ist zunächst nur
     // die Ebene mit dem angefangenen Kapitel ganz oben; was die Person von Hand auf- oder zuklappt, bleibt bei jedem Neuzeichnen.
     const zeilen = kapitelZeilen();
@@ -329,35 +345,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppe.append(kopf, liste);
       gruppen.append(gruppe);
     }
-    // Fälle: je Region ein Kapitel „Fälle · Region“
-    if (faelle.length) {
-      const stande = kapitelFaelle(faelle).map((k) => ({ k, ...kapitelStand(k, kontext) }));
-      const gruppe = bau("details", "heute-gruppe");
-      gruppe.dataset.ebene = "faelle";
-      gruppe.open = gruppenWahl.has("faelle") ? gruppenWahl.get("faelle") : false;
-      const kopf = bau("summary", "heute-gruppe-kopf");
-      kopf.dataset.fokus = "gruppe-faelle";
-      const sicher = stande.reduce((n, z) => n + z.sicher, 0);
-      const t = bau("span", "heute-gruppe-text");
-      t.append(bau("strong", "", "Klinische Fälle"), bau("span", "heute-sub", `${sicher} von ${faelle.length} sicher`));
-      const r = ring({ anteil: sicher / faelle.length, beschriftung: "", klasse: "klein-nicht" });
-      r.removeAttribute("role");
-      r.setAttribute("aria-hidden", "true");
-      r.removeAttribute("aria-label");
-      kopf.append(r, t);
-      kopf.addEventListener("click", () => gruppenWahl.set("faelle", !gruppe.open));
-      const liste = bau("div", "heute-liste");
-      for (const z of stande) {
-        const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
-        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.titel), ebene: "faelle", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `faelle-${z.k.id}`, aktion: () => atlas.faelle.oeffne({ region: z.k.region, direkt: true }) });
-        b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
-        b.dataset.faelleKapitel = z.k.region;
-        liste.append(b);
-      }
-      gruppe.append(kopf, liste);
-      gruppen.append(gruppe);
-    }
-    teile.push(abschnitt(`Kapitel (${kapitel.length})`, gruppen));
+    teile.push(block("kapitel", abschnitt(`Kapitel (${kapitel.length})`, gruppen))); // Fälle: nur die Kachel, ihre Auswahl hat die Regionen
     if (fortschritt.status() === "nur-sitzung" && !fortschritt.lokal()) teile.push(bau("p", "heute-hinweis", "Fortschritt wird nur bis zum Schließen gemerkt."));
     inhalt.replaceChildren(...teile);
     inhalt.scrollTop = scroll;
@@ -373,6 +361,11 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     const schalter = el("quiz-an");
     if (schalter.disabled) return; // Inhalte oder 3D-Ansicht fehlen noch
     schliesse({ fokus: false });
+    // Liegt etwas von der Runde außerhalb der gewählten Region, hebt sie sich auf: Das Gefragte muss zu sehen sein.
+    if (optionen.schluessel && atlas.regionErlaubt) {
+      const drin = new Set(vorrat(strukturen.filter((x) => atlas.regionErlaubt(x)), ALLE_EBENEN).map((e) => e.schluessel));
+      if (optionen.schluessel.some((k) => !drin.has(k))) atlas.setzeRegion("alle");
+    }
     if (!schalter.checked) {
       schalter.checked = true;
       schalter.dispatchEvent(new Event("change", { bubbles: true }));
@@ -392,6 +385,10 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     await atlas.quiz.starteRunde(optionen);
   }
   const startFaellig = () => startRunde({ schluessel: faelligVon(alleSchluessel, kontext.karte, tagVon(fortschritt.jetzt())) }, "faellig");
+  const startNeue = () => {
+    const neue = neueVon();
+    return startRunde(neue.weit ? { schluessel: neue.keys } : {}, "alle");
+  };
   const startKapitel = (k) => startRunde({ schluessel: k.schluessel }, k.id);
 
   // ---------- Öffnen und Schließen ----------
@@ -486,7 +483,10 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   // ---------- Verdrahten ----------
   // „zuletzt“ merken: gewählte Struktur (nicht im Quiz, nicht in einer Tour), Tour-Start, Runde ohne Auswahl.
   const merkeStruktur = atlas.waehle;
+  // iPad quer liegt „Heute“ im Seitenfeld: Wird dann im Modell etwas gewählt, weicht es, sonst läge die Karte verdeckt darunter.
+  const seitenfeld = fenster.matchMedia?.("(min-width: 900px) and (min-height: 501px)");
   atlas.waehle = (id, optionen) => {
+    if (id && offen && optionen?.karte !== false && seitenfeld?.matches) schliesse({ fokus: false });
     const ok = merkeStruktur(id, optionen);
     if (ok && id && atlas.struktur(id) && !atlas.quiz?.an() && !atlas.touren?.stand()) { // Gefäße nicht: Sie werden nie abgefragt
       const z = fortschritt.heute().zuletzt;
@@ -502,6 +502,14 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
         fortschritt.merkeZuletzt("tour", id);
         schliesse({ fokus: false });
       }
+      return ok;
+    };
+  }
+  if (atlas.zeigeEbene) {
+    const zeigeEbene = atlas.zeigeEbene;
+    atlas.zeigeEbene = async (...angaben) => {
+      const ok = await zeigeEbene(...angaben);
+      if (offen) zeichne(); // „Noch n Fragen“ zählt die eingeschalteten Ebenen
       return ok;
     };
   }
@@ -526,15 +534,15 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     const imChips = Boolean(!imKopf && phoneHoch?.matches && chips);
     const ziel = imKopf ? kopfZeile : imChips ? chips : kopfOrt;
     if (chip.parentElement !== ziel) ziel.append(chip);
-    chip.classList.remove("kompakt", "ohne-serie", "nur-ring");
+    chip.classList.remove("kompakt", "ohne-serie", "ohne-wort", "nur-ring");
     let zeilen = 1;
     const andere = ["isoliert", "region-chip"].some((id) => sichtbar(el(id)));
     if (imKopf && sichtbar(chip)) {
       // Kopfzeile: erst voller Text, passt er nicht in die Spalte neben Lupe und Quiz, Ring + Zahl.
       const text = chip.querySelector(".heute-chip-text");
       if (text && text.scrollWidth > text.clientWidth + 1) chip.classList.add("kompakt");
-      // Schmale Bildschirme: erst fällt die Serie weg, dann das Wort; Vorlesehilfen lesen weiter alles (aria-label).
-      for (const stufe of ["ohne-serie", "nur-ring"]) if (chip.scrollWidth > chip.clientWidth + 1) chip.classList.add(stufe);
+      // Schmale Bildschirme: erst fällt die Serie weg, dann das Wort, dann die Zahl; Vorlesehilfen lesen weiter alles (aria-label).
+      for (const stufe of ["ohne-serie", "ohne-wort", "nur-ring"]) if (chip.scrollWidth > chip.clientWidth + 1) chip.classList.add(stufe);
     } else if (imChips && sichtbar(chip)) {
       const umbricht = () => {
         const alle = [...chips.children].filter(sichtbar);
@@ -542,7 +550,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       };
       if (umbricht()) {
         chip.classList.add("kompakt");
-        if (umbricht()) zeilen = 2;
+        if (umbricht()) chip.classList.add("ohne-wort");
+        if (umbricht()) (zeilen = 2), chip.classList.remove("ohne-wort"); // in der eigenen Zeile ist wieder Platz
       }
     }
     const versatz = imChips && sichtbar(chip) && (zeilen === 2 || !andere) ? 52 : 0;
