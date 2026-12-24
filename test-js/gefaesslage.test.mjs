@@ -39,7 +39,12 @@ function dreiecke(modell, id) {
   speicher.set(id, aus);
   return aus;
 }
-const ecken = (modell, id) => dreiecke(modell, id).flat();
+/** Eckpunkte, jeder einmal (Dreiecke teilen sich ihre Ecken, im Schnitt gehört jede zu sechs). */
+const eckenspeicher = new Map();
+function ecken(modell, id) {
+  if (!eckenspeicher.has(id)) eckenspeicher.set(id, [...new Set(dreiecke(modell, id).flat())]);
+  return eckenspeicher.get(id);
+}
 
 /** Umrisspunkte des Schnitts mit der waagerechten Ebene auf dieser Höhe (mm). */
 function schnitt(modell, id, hoehe) {
@@ -51,15 +56,42 @@ function schnitt(modell, id, hoehe) {
     }
   return aus;
 }
-const abstand = (a, b) => Math.min(...a.map((p) => Math.min(...b.map((q) => p.distanceTo(q)))));
+function abstand(a, b) {
+  let kleinster = Infinity;
+  for (const p of a) for (const q of b) {
+    const dx = p.x - q.x, dy = p.y - q.y, dz = p.z - q.z, d = dx * dx + dy * dy + dz * dz;
+    if (d < kleinster) kleinster = d;
+  }
+  return Math.sqrt(kleinster);
+}
 const mitteX = (punkte) => (Math.min(...punkte.map((p) => p.x)) + Math.max(...punkte.map((p) => p.x))) / 2;
 
 const mitteZ = (punkte) => (Math.min(...punkte.map((p) => p.z)) + Math.max(...punkte.map((p) => p.z))) / 2;
 
+/** Hüllkästen aller Dreiecke eines Netzes am Stück, einmal gerechnet: je sechs Zahlen, min x y z und max x y z. Sie
+ *  sortieren nur aus, was sicher nicht infrage kommt; das Ergebnis bleibt gleich. */
+const kaesten = new WeakMap();
+function kastenliste(netz) {
+  let k = kaesten.get(netz);
+  if (k) return k;
+  k = new Float64Array(netz.length * 6);
+  netz.forEach(([a, b, c], i) => {
+    ["x", "y", "z"].forEach((achse, n) => {
+      k[i * 6 + n] = Math.min(a[achse], b[achse], c[achse]);
+      k[i * 6 + n + 3] = Math.max(a[achse], b[achse], c[achse]);
+    });
+  });
+  kaesten.set(netz, k);
+  return k;
+}
+
 /** Steckt der Punkt im Netz? Zählt Durchstöße eines Strahls nach +z. */
 function steckt(p, netz) {
   let zahl = 0;
-  for (const [a, b, c] of netz) {
+  const k = kastenliste(netz), { x, y, z } = p;
+  for (let i = 0, o = 0; i < netz.length; i += 1, o += 6) {
+    if (x < k[o] || x > k[o + 3] || y < k[o + 1] || y > k[o + 4] || z > k[o + 5]) continue;
+    const [a, b, c] = netz[i];
     const seite = (q, r) => (r.x - q.x) * (p.y - q.y) - (r.y - q.y) * (p.x - q.x);
     const u = seite(b, c), v = seite(c, a), w = seite(a, b);
     if (!((u > 0 && v > 0 && w > 0) || (u < 0 && v < 0 && w < 0))) continue;
@@ -70,8 +102,15 @@ function steckt(p, netz) {
 
 /** Abstand eines Punkts zur Oberfläche des Netzes in mm (zu den Dreiecken, nicht nur zu den Ecken). */
 const zurFlaeche = (p, netz) => {
-  const q = new THREE.Vector3();
-  return Math.min(...netz.map((d) => new THREE.Triangle(...d).closestPointToPoint(p, q).distanceTo(p)));
+  const q = new THREE.Vector3(), flaeche = new THREE.Triangle();
+  let kleinster = Infinity;
+  const k = kastenliste(netz), { x, y, z } = p;
+  for (let i = 0, o = 0; i < netz.length; i += 1, o += 6) {
+    const dx = Math.max(k[o] - x, 0, x - k[o + 3]), dy = Math.max(k[o + 1] - y, 0, y - k[o + 4]), dz = Math.max(k[o + 2] - z, 0, z - k[o + 5]);
+    if (dx * dx + dy * dy + dz * dz >= kleinster * kleinster) continue;
+    kleinster = Math.min(kleinster, flaeche.set(...netz[i]).closestPointToPoint(p, q).distanceTo(p));
+  }
+  return kleinster;
 };
 
 /** Luft zwischen Nerv und Gefäß auf dieser Höhe in mm; 0, wenn das eine im anderen steckt. */
@@ -375,7 +414,8 @@ for (const s of ["r", "l"]) {
     // 10 mm: Die Wand der schräg ankommenden Röhre (Radius 7) liegt über ihrer Mittellinie
     const oben = Math.max(...iliaca.map((p) => p.y));
     assert.ok(oben < unten + 10, `V. iliaca communis bis ${oben}, V. cava inferior ab ${unten}`);
-    assert.ok(iliaca.some((p) => abstand([p], cava.flat()) < 1), "ohne Lücke");
+    const wand = cava.flat();
+    assert.ok(iliaca.some((p) => abstand([p], wand) < 1), "ohne Lücke");
     // „von Höhe des Iliosakralgelenkes aufwärts in Richtung der Körpermitte“ (Wikipedia, Vena iliaca communis)
     const becken = ecken("knochen", `os-coxae-${s}`);
     const gelenk = ecken("knochen", "os-sacrum").map(spiegel).filter((p) => p.x < 0 && abstand([p], becken) < 3).map((p) => p.y);

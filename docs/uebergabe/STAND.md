@@ -23,7 +23,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-Ein Paket nach dem anderen, als Nächstes **V2 Skelett und Gelenke**. Punkt 2 bis 4 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein eigenes Ja.
+Punkt 2 bis 9 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein eigenes Ja. Sie stecken alle im selben Branch.
 
 **Fertig und live (24.12., 16 Uhr)**
 - **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
@@ -38,6 +38,13 @@ Ein Paket nach dem anderen, als Nächstes **V2 Skelett und Gelenke**. Punkt 2 bi
    - Dazu ein Fehler, der auch live ist: Der **Röntgenblick** sprang beim Drehen hin und her und hing von der vorigen Auswahl ab. Behoben (`874a433`), zwei neue Tests, noch nicht live.
 3. **Vollständigkeit V1 Muskeln**: A bis D zusammengeführt (24.12.), 43 neue Einträge je Seite. Texte in Abschnitt 3c, jede Zeile mit Quelle. **Nicht live, wartet auf mein Ja.** Offen: M. depressor septi nasi stützt sich nur auf DocCheck.
 4. **Flüssigere App** (tempo2): zusammengeführt (24.12.). Dazu stehen linke Strukturen in der fertigen Seite nur noch mit ihren Abweichungen (`app/js/zwillinge.js`): Seite 1,77 statt 2,07 MB. **Nicht live, wartet auf mein Ja.**
+
+5. **V2 Skelett und Gelenke** (24.12.): Rippenknorpel 1 bis 10, Membrana intercostalis externa, Lig. talocalcaneum posterius. **Nicht live.**
+6. **V3 Nerven, Teil 1** (24.12.): Trigeminus mit V1 bis V3, Facialis, Hypoglossus, Pudendus, Nn. cutanei brachii und antebrachii mediales. Muskeln außerhalb des Skripts zählen nur bei diesen Nerven zum Gebiet. **Nicht live.** Offen: Glossopharyngeus, Vagus, N. cutaneus antebrachii lateralis, Truncus sympathicus.
+   - Dazu ein Quizfehler, der auch live ist: Beim **M. temporalis** galt der „N. femoralis“ als richtig, beim **M. digastricus** der N. facialis allein. Behoben, noch nicht live.
+7. **Prüfungstermin mit Tagesportion** in „Heute“ (Entwurf `docs/superpowers/specs/2026-12-24-pruefungstermin-design.md`). **Nicht live.**
+8. **Gemerktes abfragen**: eigene Zeile in „Heute“. **Nicht live.**
+9. **Antwort-Chips quer am Handy** passen jetzt ohne Rollen. Der Fehler ist auch live. **Nicht live.**
 
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
@@ -78,10 +85,10 @@ Quiz-Leiste ohne Überlappung · Auflösung mit festen Knöpfen · „So geht’
 - **Form vorhanden, aber kein Beleg in DocCheck oder Wikipedia:** Schleimbeutel an beiden Knöcheln, Ferse (Haut), Acromion (Haut), Sartorius, Trapezius, Iliacus, Ursprung des Biceps femoris.
 - **Bei jeder Änderung vor dem Live-Stellen:** neues `baender.glb` ins Artifact laden und `scripts/modell-assets.json` anpassen (solange ist ein Test in `npm test` rot).
 
-Zwei Browsertests schwanken unter Last, auch auf älteren Ständen: „Speicher hängt“ und „Notbremse: lange Bildzeit“.
+Zwei Browsertests schwankten unter Last („Speicher hängt“ und „Notbremse: lange Bildzeit“); beide sind seit dem 24.12. stabilisiert.
 
 ## ✅ Fertig (nicht neu bauen)
-- [x] **Inhalt** (1374 Einträge, beide Seiten gezählt): 204 Knochen, 275 Knochenpunkte, 291 Muskeln/Sehnen, 355 Bänder, Kapseln, Schleimbeutel und Sehnenscheiden, 114 Gelenkknorpel, 74 Nerven, 55 Organe
+- [x] **Inhalt** (1502 Einträge, beide Seiten gezählt; Stand im Branch, live sind es weniger): 204 Knochen, 275 Knochenpunkte, 377 Muskeln/Sehnen, 379 Bänder, Kapseln, Schleimbeutel und Sehnenscheiden, 114 Gelenkknorpel, 92 Nerven, 55 Organe
 - [x] **Schädel, Hals, Organe in Kopf und Hals**
 - [x] **ZNS:** Gehirn, Rückenmark und passende Tour
 - [x] **Ansehen:** 5 Ebenen mit Durchsicht, Regions-Filter, Isolieren, Röntgenblick, Suche, 8 Lern-Touren, Engstellen der Nerven, Knochen-Relief, Drehpunkt folgt dem Zoom
