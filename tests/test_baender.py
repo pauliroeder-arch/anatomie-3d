@@ -265,6 +265,20 @@ def test_ohne_beleg_keine_angabe(karten):
         assert "kapsel" not in karten[kennung] and "kapseln" not in karten[kennung]
 
 
+def test_strittiges_wird_nicht_gefaerbt(karten):
+    """Calcaneofibulare: nur in einer Bänderliste bei DC; Plantaraponeurose: strahlt nur vorne ein. Zeile ja, Farbe nein."""
+    for kennung in ("lig-calcaneofibulare-r", "aponeurosis-plantaris-l"):
+        k = karten[kennung]
+        assert "kapsel" not in k and any(z.startswith("**Kapsel:**") for z in k["kern"] + k["mehr"])
+
+
+def test_funktion_bleibt_neben_der_kapselzeile(karten):
+    """Die mündliche Prüfung fragt nach der Funktion; „Kapsel“ ersetzt sie nicht."""
+    for kennung in ("discus-articularis-sternoclavicularis-r", "lig-capitis-fibulae-anterius-r", "lig-capitis-fibulae-posterius-r",
+                    "lig-talonaviculare-r", "lig-laterale-temporomandibularis-r", "lig-capitis-costae-intraarticulare-r"):
+        assert any(z.startswith("**Funktion:**") for z in karten[kennung]["kern"]), kennung
+
+
 def test_kapselzeile_steht_offen_auf_der_karte(baender, karten):
     """Wer die Karte öffnet, sieht die Kapsel ohne „mehr“."""
     for b in baender:

@@ -116,7 +116,7 @@ test("Legende nur bei eingeschaltetem Schalter, ganz im Bild und frei: iPhone un
     await hilfe(false);
     await seite.locator("#ebenen-knopf").click();
     await blatt.waitFor({ state: "visible" });
-    assert.equal(await blatt.innerText().then((t) => t.replace(/\s+/g, " ").trim()), "Kapsel verwachsen übrige Bänder");
+    assert.equal(await blatt.innerText().then((t) => t.replace(/\s+/g, " ").trim()), "Kapsel Kapselbänder übrige Bänder");
     assert.equal(await pille.isVisible(), false, "bei offenem Blatt steht sie dort");
     await huellen(false);
     assert.equal(await blatt.isVisible(), false);

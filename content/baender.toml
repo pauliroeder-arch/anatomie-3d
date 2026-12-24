@@ -470,11 +470,10 @@ id = "lig-calcaneofibulare-r"
 latein = "Lig. calcaneofibulare"
 gruppe = "Sprunggelenke"
 zanatomy = ["Calcaneofibular ligament.r"]
-kapsel = "verwachsen"
 karte = [
   { titel = "Verlauf", text = "von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus" },
   { titel = "Lage", text = "wird von den Sehnen der Mm. fibulares longus und brevis bedeckt" },
-  { titel = "Kapsel", text = "verstärkt die Kapseln des oberen und des unteren Sprunggelenks" },
+  { titel = "Kapsel", text = "DC zählt es zu den Bändern, die die Kapseln des oberen und des unteren Sprunggelenks verstärken" },
 ]
 suchbegriffe = ["Außenband Sprunggelenk"]
 
@@ -554,8 +553,6 @@ gruppe = "Fuß"
 zanatomy = ["Plantar aponeurosis.r"]
 deutsch = "Plantaraponeurose"
 deutsch_quelle = "zusammenfassung"
-kapsel = "verwachsen"
-kapseln = ["capsulae-metatarsophalangeales-r"]
 karte = [
   { titel = "Verlauf", text = "zieht V-förmig vom Tuber calcanei zu den Gelenkkapseln der Zehengrundgelenke und den Endsehnen der Zehenbeuger (DC)" },
   { titel = "Funktion", text = "Sie hat den längsten Hebelarm und stützt das Längsgewölbe" },
@@ -782,7 +779,8 @@ deutsch_quelle = "zusammenfassung"
 kapsel = "innen"
 kapseln = ["capsula-sternoclavicularis-r"]
 karte = [
-  { titel = "Kapsel", text = "liegt in der Gelenkhöhle und teilt sie in zwei Kammern" },
+  { titel = "Funktion", text = "Teilt den Gelenkspalt in zwei Kammern" },
+  { titel = "Kapsel", text = "liegt in der Gelenkhöhle" },
 ]
 suchbegriffe = ["Knorpelscheibe"]
 
@@ -1686,7 +1684,8 @@ kapsel = "verwachsen"
 kapseln = ["capsula-tibiofibularis-r"]
 karte = [
   { titel = "Verlauf", text = "von der Vorderseite des Fibulakopfs zur Tibia" },
-  { titel = "Kapsel", text = "verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band" },
+  { titel = "Funktion", text = "verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band" },
+  { titel = "Kapsel", text = "verstärkt sie vorne" },
 ]
 
 [[band]]
@@ -1701,7 +1700,8 @@ kapsel = "verwachsen"
 kapseln = ["capsula-tibiofibularis-r"]
 karte = [
   { titel = "Verlauf", text = "von der Hinterseite des Fibulakopfs zur Tibia" },
-  { titel = "Kapsel", text = "verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks" },
+  { titel = "Funktion", text = "verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks" },
+  { titel = "Kapsel", text = "verstärkt sie hinten" },
 ]
 
 [[band]]
@@ -1737,7 +1737,8 @@ skript = false
 kapsel = "verwachsen"
 karte = [
   { titel = "Verlauf", text = "breit und dünn vom Collum tali zur Oberseite des Os naviculare" },
-  { titel = "Kapsel", text = "verstärkt die Gelenkkapsel von oben" },
+  { titel = "Funktion", text = "verstärkt die Gelenkkapsel von oben" },
+  { titel = "Kapsel", text = "verstärkt sie von oben" },
 ]
 
 [[band]]
@@ -2108,7 +2109,8 @@ kapsel = "verwachsen"
 kapseln = ["capsula-temporomandibularis-r"]
 karte = [
   { titel = "Verlauf", text = "vom Arcus zygomaticus zum Processus condylaris" },
-  { titel = "Kapsel", text = "verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks" },
+  { titel = "Funktion", text = "verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks" },
+  { titel = "Kapsel", text = "verstärkt sie seitlich" },
 ]
 suchbegriffe = ["Kiefergelenk"]
 
@@ -2420,8 +2422,9 @@ skript = false
 kapsel = "innen"
 karte = [
   { titel = "Verlauf", text = "von der Crista capitis costae am Rippenkopf zur benachbarten Bandscheibe" },
+  { titel = "Funktion", text = "teilt das Rippenkopfgelenk in zwei Kammern" },
+  { titel = "Kapsel", text = "liegt in der Gelenkhöhle" },
   { titel = "Vorkommen", text = "fehlt an der 1., 11. und 12. Rippe" },
-  { titel = "Kapsel", text = "liegt in der Gelenkhöhle des Rippenkopfgelenks und teilt sie in zwei Kammern" },
 ]
 hinweis = "Im 3D-Modell: die Bänder der Rippen 2 bis 10 einer Seite als eine Struktur, im Gelenk verdeckt."
 

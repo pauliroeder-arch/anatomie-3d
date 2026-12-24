@@ -47,7 +47,7 @@ export function zeigeLegende(dokument) {
     }
     return legende;
   };
-  const verwachsen = ["verwachsen", hex(KAPSELBAND)];
+  const verwachsen = ["Kapselbänder", hex(KAPSELBAND)]; // mit ihr verwachsen oder sie verstärkend
   const uebrige = ["übrige Bänder", "#d9d5cb"];
   dokument.querySelector(".blatt-huellen")?.append(baue("kapsel-legende", [["Kapsel", "#a98bdc"], verwachsen, uebrige]));
   dokument.getElementById("huellen-chip")?.after(baue("kapsel-legende glas", [verwachsen, uebrige])); // der Ring im Chip steht schon für die Kapsel

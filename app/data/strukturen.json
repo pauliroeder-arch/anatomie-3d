@@ -32526,7 +32526,7 @@
    "kern": [
     "**Verlauf:** von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus",
     "**Lage:** wird von den Sehnen der Mm. fibulares longus und brevis bedeckt",
-    "**Kapsel:** verstärkt die Kapseln des oberen und des unteren Sprunggelenks"
+    "**Kapsel:** DC zählt es zu den Bändern, die die Kapseln des oberen und des unteren Sprunggelenks verstärken"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenke",
@@ -32542,8 +32542,6 @@
    ],
    "im_skript": true,
    "aussehen": "band",
-   "kapsel": "verwachsen",
-   "kapseln": [],
    "stichworte": [
     "Außenband",
     "Außenbänder"
@@ -32560,7 +32558,7 @@
    "kern": [
     "**Verlauf:** von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus",
     "**Lage:** wird von den Sehnen der Mm. fibulares longus und brevis bedeckt",
-    "**Kapsel:** verstärkt die Kapseln des oberen und des unteren Sprunggelenks"
+    "**Kapsel:** DC zählt es zu den Bändern, die die Kapseln des oberen und des unteren Sprunggelenks verstärken"
    ],
    "mehr": [
     "**Gruppe:** Sprunggelenke",
@@ -32576,8 +32574,6 @@
    ],
    "im_skript": true,
    "aussehen": "band",
-   "kapsel": "verwachsen",
-   "kapseln": [],
    "stichworte": [
     "Außenband",
     "Außenbänder"
@@ -32917,13 +32913,6 @@
    ],
    "listen": [
     {
-     "titel": "Zur Kapsel",
-     "ids": [
-      "capsulae-metatarsophalangeales-r"
-     ],
-     "offen": true
-    },
-    {
      "titel": "Muskeln",
      "ids": [
       "abductor-hallucis-r",
@@ -32939,10 +32928,6 @@
    "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
-   "kapsel": "verwachsen",
-   "kapseln": [
-    "capsulae-metatarsophalangeales-r"
-   ],
    "stichworte": [
     "Plantarfaszie",
     "Fußsohlensehnenplatte"
@@ -32973,13 +32958,6 @@
    ],
    "listen": [
     {
-     "titel": "Zur Kapsel",
-     "ids": [
-      "capsulae-metatarsophalangeales-l"
-     ],
-     "offen": true
-    },
-    {
      "titel": "Muskeln",
      "ids": [
       "abductor-hallucis-l",
@@ -32995,10 +32973,6 @@
    "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
-   "kapsel": "verwachsen",
-   "kapseln": [
-    "capsulae-metatarsophalangeales-l"
-   ],
    "stichworte": [
     "Plantarfaszie",
     "Fußsohlensehnenplatte"
@@ -34058,7 +34032,8 @@
    "region": "Schulter",
    "seite": "rechts",
    "kern": [
-    "**Kapsel:** liegt in der Gelenkhöhle und teilt sie in zwei Kammern",
+    "**Funktion:** Teilt den Gelenkspalt in zwei Kammern",
+    "**Kapsel:** liegt in der Gelenkhöhle",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -34094,7 +34069,8 @@
    "region": "Schulter",
    "seite": "links",
    "kern": [
-    "**Kapsel:** liegt in der Gelenkhöhle und teilt sie in zwei Kammern",
+    "**Funktion:** Teilt den Gelenkspalt in zwei Kammern",
+    "**Kapsel:** liegt in der Gelenkhöhle",
     "**Gruppe:** Schulter"
    ],
    "mehr": [],
@@ -36571,15 +36547,7 @@
     "**Gruppe:** Fuß"
    ],
    "mehr": [],
-   "listen": [
-    {
-     "titel": "Verstärkt durch",
-     "ids": [
-      "aponeurosis-plantaris-r"
-     ],
-     "offen": true
-    }
-   ],
+   "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -36603,15 +36571,7 @@
     "**Gruppe:** Fuß"
    ],
    "mehr": [],
-   "listen": [
-    {
-     "titel": "Verstärkt durch",
-     "ids": [
-      "aponeurosis-plantaris-l"
-     ],
-     "offen": true
-    }
-   ],
+   "listen": [],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -37700,10 +37660,12 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** von der Vorderseite des Fibulakopfs zur Tibia",
-    "**Kapsel:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
+    "**Funktion:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
+    "**Kapsel:** verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Zur Kapsel",
@@ -37735,10 +37697,12 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** von der Vorderseite des Fibulakopfs zur Tibia",
-    "**Kapsel:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
+    "**Funktion:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band",
+    "**Kapsel:** verstärkt sie vorne"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Zur Kapsel",
@@ -37770,10 +37734,12 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** von der Hinterseite des Fibulakopfs zur Tibia",
-    "**Kapsel:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
+    "**Funktion:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
+    "**Kapsel:** verstärkt sie hinten"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Zur Kapsel",
@@ -37805,10 +37771,12 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** von der Hinterseite des Fibulakopfs zur Tibia",
-    "**Kapsel:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
+    "**Funktion:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks",
+    "**Kapsel:** verstärkt sie hinten"
+   ],
+   "mehr": [
     "**Gruppe:** Knie"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Zur Kapsel",
@@ -37940,10 +37908,12 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** breit und dünn vom Collum tali zur Oberseite des Os naviculare",
-    "**Kapsel:** verstärkt die Gelenkkapsel von oben",
+    "**Funktion:** verstärkt die Gelenkkapsel von oben",
+    "**Kapsel:** verstärkt sie von oben"
+   ],
+   "mehr": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -37965,10 +37935,12 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** breit und dünn vom Collum tali zur Oberseite des Os naviculare",
-    "**Kapsel:** verstärkt die Gelenkkapsel von oben",
+    "**Funktion:** verstärkt die Gelenkkapsel von oben",
+    "**Kapsel:** verstärkt sie von oben"
+   ],
+   "mehr": [
     "**Gruppe:** Sprunggelenke"
    ],
-   "mehr": [],
    "listen": [],
    "hinweis": "",
    "quellen": [
@@ -39486,10 +39458,12 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** vom Arcus zygomaticus zum Processus condylaris",
-    "**Kapsel:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
+    "**Funktion:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
+    "**Kapsel:** verstärkt sie seitlich"
+   ],
+   "mehr": [
     "**Gruppe:** Kopf"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Zur Kapsel",
@@ -39523,10 +39497,12 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** vom Arcus zygomaticus zum Processus condylaris",
-    "**Kapsel:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
+    "**Funktion:** verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks",
+    "**Kapsel:** verstärkt sie seitlich"
+   ],
+   "mehr": [
     "**Gruppe:** Kopf"
    ],
-   "mehr": [],
    "listen": [
     {
      "titel": "Zur Kapsel",
@@ -40678,10 +40654,11 @@
    "seite": "rechts",
    "kern": [
     "**Verlauf:** von der Crista capitis costae am Rippenkopf zur benachbarten Bandscheibe",
-    "**Vorkommen:** fehlt an der 1., 11. und 12. Rippe",
-    "**Kapsel:** liegt in der Gelenkhöhle des Rippenkopfgelenks und teilt sie in zwei Kammern"
+    "**Funktion:** teilt das Rippenkopfgelenk in zwei Kammern",
+    "**Kapsel:** liegt in der Gelenkhöhle"
    ],
    "mehr": [
+    "**Vorkommen:** fehlt an der 1., 11. und 12. Rippe",
     "**Gruppe:** Brustkorb"
    ],
    "listen": [],
@@ -40705,10 +40682,11 @@
    "seite": "links",
    "kern": [
     "**Verlauf:** von der Crista capitis costae am Rippenkopf zur benachbarten Bandscheibe",
-    "**Vorkommen:** fehlt an der 1., 11. und 12. Rippe",
-    "**Kapsel:** liegt in der Gelenkhöhle des Rippenkopfgelenks und teilt sie in zwei Kammern"
+    "**Funktion:** teilt das Rippenkopfgelenk in zwei Kammern",
+    "**Kapsel:** liegt in der Gelenkhöhle"
    ],
    "mehr": [
+    "**Vorkommen:** fehlt an der 1., 11. und 12. Rippe",
     "**Gruppe:** Brustkorb"
    ],
    "listen": [],
