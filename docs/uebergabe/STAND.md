@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 24.12.2026, 14:30 Uhr (Pause; live ist der Stand von 0:35 Uhr).
+Stand: 24.12.2026, nachmittags (Pause beendet, Bänder geprüft und bereit zum Live-Stellen; live ist der Stand von 0:35 Uhr).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -16,19 +16,19 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/sleepy-sagan-jx6fj9`** (live gebaut aus `a9627df`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `a9627df`) |
 | Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `532c6ba`, aus `a9627df`) |
 | Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798068697-0641`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
-## ⏸️ Pause seit 24.12., 14:30 Uhr (Wunsch: anderes Projekt)
-Erst auf Zuruf weitermachen. Alles liegt gesichert in `docs/uebergabe/pausiert/`. **Nichts davon ist live**, jedes Paket braucht ein eigenes Ja.
+## ▶️ In Arbeit (Pause am 24.12. beendet)
+Ein Paket nach dem anderen, zuerst die Bänder. Die angehaltenen Pakete liegen gesichert in `docs/uebergabe/pausiert/`. **Nichts davon ist live**, jedes Paket braucht ein eigenes Ja.
 
 **Fertig und zusammengeführt**
 - **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
-- Vor dem Live-Stellen: `baender.glb` als Asset hochladen und `scripts/modell-assets.json` anpassen (bis dahin sind 2 npm-Tests und e2e `einzeldatei` rot, nur deswegen), dann voller Testlauf.
-- Offene Gestaltungsfrage: Lücken zur Kapsel aus der Vorlage (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm).
+- **Bereit, wartet auf das Ja zum Live-Stellen:** Asset hochgeladen und eingetragen. Voller Testlauf am 24.12.: npm 553/553, e2e 534 in 44 Dateien grün („Speicher hängt“ einmal rot unter Last, dreimal wiederholt grün).
+- Lücken zur Kapsel bleiben (sie stammen aus der Vorlage, keine Formen erfinden) (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm).
 
 **Angehalten, in dieser Reihenfolge weiter**
 1. **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`), alle drei gebaut:
@@ -102,28 +102,12 @@ Letzter Gesamttest am 22.12.: npm **379/379**, e2e **358/361**. Rot, aber schon 
 - Mündliche Prüfung mit offener Tastatur (hier nur nachgestellt), Lesbarkeit auf Glas, Flüssigkeit beim Drehen und Zoomen.
 - Bekannt: Bei Knochen**punkten** kann der Rand eines großen Knochens abgeschnitten sein. SE und Handy quer: nach „Mehr“ im Quiz liegt „Weiter“ teils erst nach dem Scrollen frei.
 
-### A. Muskelfasern
-- **Ziel:** glatte Fasern in anatomisch richtiger Richtung. Gluteus maximus schräg von medial oben nach lateral unten.
-- **Branch:** `claude/muskelfasern`, Stand `4f036f7` (**Version 2**, alles gepusht, Bilder in `docs/pruefung/muskelfasern/`).
-- **Befund 22.12.:** Gesäß oben besser, aber Holzmaserung an der Brust, Zickzack an Schulter und unterem Gesäß. **Nicht übernommen.** Offene Entscheidung (ich): jetzige Fasern behalten oder Version 3.
-- **Beim Übernehmen:** Branch ändert auch `app/js/viewer.js` (Konflikte möglich); `muskeln.glb` als Artifact-Asset hochladen und `scripts/modell-assets.json` anpassen.
-- **Fertig, wenn:** Vorher-nachher-Bilder klar besser sind und alle Tests grün sind.
-- **Entwurf:** `docs/superpowers/specs/2026-12-19-muskelfasern-design.md` auf demselben Branch.
-
-### B. Leerer Rand unten in der iPhone-App
-- **Stand:** Vierter Versuch ist live (Statusleiste „black“). Ob er hilft, ist **nicht bestätigt**.
-- **Nächster Schritt (ich):** Home-Symbol löschen und neu anlegen, dann Foto von ⓘ → ganz unten → „Anzeige prüfen“ schicken.
-- **Danach (Claude):** bei Erfolg abhaken, sonst mit den Werten aus dem Foto korrigieren. Vorgeschichte: `docs/bestandsaufnahme/2026-12-19-pwa-streifen.md`.
-
-### C. Recherche tastbare Strukturen (P11)
-- **Stand:** gestartet, aber **nichts geschrieben**. Der alte Chat wartet auf mein direktes Ja.
-- **Nächster Schritt (ich):** im neuen Chat erlauben, Seiten von `flexikon.doccheck.com` und `de.wikipedia.org` nur lesend zu laden.
-- **Danach (Claude):** `content/tasten.toml` mit Quelle je Eintrag anlegen, Branch `claude/recherche-tasten`.
+Muskelfasern (Version 3), leerer Rand in der iPhone-App und Recherche der tastbaren Strukturen sind erledigt und live (22.12.).
 
 ## 📋 Geplant (noch nicht begonnen)
-1. [ ] **Fall-Modus:** Bedienung für die 34 Fälle in `content/faelle.toml` bauen, `zeigen.js` wiederverwenden. Fälle vorher fachlich gegenlesen.
+1. [x] **Fall-Modus**, live 22.12.
 2. [ ] **Physiologie (P14):** Lektionen direkt am 3D-Modell, keine Videos. Reihenfolge: Muskel & Nerv, Herz-Kreislauf, Atmung. Zuerst mein Physiologie-Skript sichten, ich muss es noch bereitstellen.
-3. [ ] **Haut-Ebene und Tast-Übung** (P11, braucht C)
+3. [x] **Haut-Ebene und Tast-Übung** (P11), live 22.12.
 4. [ ] **Leistung:** 951 Zeichenaufrufe senken, vorher am echten iPhone messen
 5. [x] **Offline-Nutzung** der Webseite (P7), live 23.12.
 6. [x] **Aussprache** und **Direktlinks** (P3, P8), live 23.12.
