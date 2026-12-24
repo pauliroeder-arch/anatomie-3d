@@ -4,8 +4,11 @@ import { readFileSync } from "node:fs";
 import { baueBewertungskontext } from "../app/js/bewertung.js";
 import { schluessel } from "../app/js/pruefen.js";
 import { teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE, gruppenGespraech, erzaehlFrage } from "../app/js/pruefung.js";
-import { baueMuskelnamen, erkenneMuskeln, muskelgruppen } from "../app/js/aufzaehlen.js";
+import { baueMuskelnamen, bewegungsgruppen, erkenneMuskeln, muskelgruppen } from "../app/js/aufzaehlen.js";
 
+import { normalisiereBewegungen } from "../app/js/bewegung.js";
+
+const bewegungen = normalisiereBewegungen(JSON.parse(readFileSync(new URL("../app/data/bewegungen.json", import.meta.url), "utf8")));
 const daten = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
 const engstellen = JSON.parse(readFileSync(new URL("../app/data/engstellen.json", import.meta.url), "utf8")).engstellen;
 const strukturen = daten.strukturen;
@@ -447,4 +450,32 @@ test("Erzählen: Fragen ohne Artikel, wo er falsch sein könnte; ohne Option ble
   assert.equal(erzaehlFrage({ latein: "Mm. lumbricales" }), "Erzählen Sie mir etwas über die Mm. lumbricales.");
   assert.equal(erzaehlFrage({ latein: "Platysma" }), "Was wissen Sie hierüber: Platysma?");
   assert.ok(!ids(schritteFuer(s("psoas-major-r"), opt(immerZeigen))).includes("erzaehlen"));
+});
+
+// ---------------------------------------------------------------- „Welche Muskeln arbeiten bei …?“
+test("Bewegungsfragen: Hauptmuskeln aufzählen, Mitspieler sind Bonus, Gegenspieler werden berichtigt", () => {
+  const alle = bewegungsgruppen(bewegungen, strukturen);
+  assert.ok(alle.length >= 15, `Fragen: ${alle.length}`);
+  for (const g of alle) assert.match(g.frage, /^Welche Muskeln arbeiten bei der .+ (im|am) .+\?$/);
+  assert.ok(!alle.some((g) => g.muskeln.length < 2), "ein einzelner Muskel lohnt keine Aufzählung");
+  const namen = baueMuskelnamen(strukturen);
+  const mit = (id, text) => {
+    const g = alle.find((x) => x.id === `gruppe:${id}`);
+    return laufe([gruppenGespraech(g, (t) => erkenneMuskeln(t, g, namen))], { nachhaken: false }).antworte(text);
+  };
+  const huefte = mit("huefte-flexion", "Iliopsoas, Rectus femoris, Sartorius");
+  assert.equal(huefte.sicher, true);
+  assert.ok(huefte.felder[0].zeilen.some((z) => /^Auch richtig: M\.\u00a0sartorius hilft mit$/.test(z.text)), JSON.stringify(huefte.felder[0].zeilen));
+  const knie = mit("knie-extension", "Quadriceps, Biceps femoris");
+  assert.equal(knie.sicher, false);
+  assert.equal(knie.felder[0].zeilen.filter((z) => z.art === "luecke").length, 0);
+  assert.ok(knie.felder[0].zeilen.some((z) => /biceps femoris: arbeitet dagegen \(Gegenspieler\)/.test(z.text)));
+});
+
+test("Bewegungsfragen: Teile eines Muskels, die verschieden arbeiten, zählen als Hauptmuskel", () => {
+  for (const g of bewegungsgruppen(bewegungen, strukturen)) {
+    const haupt = g.muskeln.map((m) => m.name);
+    for (const n of haupt) assert.ok(!g.mit.has(n) && !g.gegen.has(n), `${g.titel}: ${n}`);
+    for (const n of g.mit) assert.ok(!g.gegen.has(n), `${g.titel}: ${n}`);
+  }
 });

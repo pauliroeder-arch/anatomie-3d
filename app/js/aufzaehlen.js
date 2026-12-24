@@ -3,6 +3,7 @@
 import { normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
 import { grenze, schluessel } from "./pruefen.js";
+import { bewegungName, frageText, ortVon } from "./bewegung.js";
 
 export const MINDEST_MUSKELN = 3; // kleinere Gruppen lohnen keine Aufzählung
 const UEBERFLUESSIG = new Set(["m", "mm", "musculus", "musculi", "muskel", "und", "dann", "noch", "der", "die", "das", "aeh", "auch", "sowie"]);
@@ -13,6 +14,7 @@ const ORT = new Set(["abdominis", "femoris", "brachii", "manus", "lumborum", "do
 const woerterAus = (text) => normalisiere(text).split(" ").filter((w) => w && !UEBERFLUESSIG.has(w)).map((w) => w.replace(/[kz]/g, "c"));
 /** „M. deltoideus, Pars spinalis“ → „M. deltoideus“: Aufgezählt wird der Muskel, nicht seine Teile. */
 export const stammname = (latein) => latein.split(",")[0].trim();
+const hatOrt = (b) => Boolean(ortVon(b));
 const gruppeVonMuskel = (s) => (s.mehr ?? []).map((z) => /^\*\*Gruppe:\*\*\s*(.+)$/.exec(z)?.[1]?.trim()).find(Boolean) ?? null;
 
 /** Muskelgruppen aus dem Skript mit mindestens drei Muskeln, in Datenreihenfolge:
@@ -29,6 +31,32 @@ export function muskelgruppen(strukturen) {
     g.schluessel.push(schluessel(s));
   }
   return [...gruppen.values()].map((g) => ({ ...g, muskeln: [...g.muskeln.values()] })).filter((g) => g.muskeln.length >= MINDEST_MUSKELN);
+}
+
+/** „Welche Muskeln arbeiten bei der Flexion im Kniegelenk?“ als Gruppe: Aufgezählt werden die Hauptmuskeln, Mitspieler sind
+ *  Bonus, Gegenspieler falsch (wie im Bewegungs-Modus, siehe bewerteMuskeln). Nur Bewegungen mit mindestens zwei Hauptmuskeln
+ *  und einem Gelenk in der Frage; „Flexion im Grundgelenk (MCP)“ allein wäre mehrdeutig. */
+export function bewegungsgruppen(bewegungen, strukturen) {
+  const nachId = new Map(strukturen.map((s) => [s.id, s]));
+  const aus = [];
+  for (const b of bewegungen) {
+    if (!hatOrt(b)) continue;
+    const haupt = b.agonisten.map((id) => nachId.get(id));
+    if (haupt.some((s) => !s || s.im_skript === false)) continue; // nur, was ganz zu sehen und im Stoff ist
+    const muskeln = new Map();
+    for (const s of haupt) {
+      const name = stammname(s.latein);
+      if (!muskeln.has(name)) muskeln.set(name, { name, ids: [] });
+      muskeln.get(name).ids.push(s.id);
+    }
+    if (muskeln.size < 2) continue;
+    // Teile eines Muskels können verschieden arbeiten: Hauptmuskel geht vor Mitspieler vor Gegenspieler.
+    const staemme = (ids) => ids.map((id) => nachId.get(id)).filter(Boolean).map((s) => stammname(s.latein));
+    const mit = new Set(staemme(b.synergisten).filter((n) => !muskeln.has(n)));
+    const gegen = new Set(staemme(b.antagonisten).filter((n) => !muskeln.has(n) && !mit.has(n)));
+    aus.push({ id: `gruppe:${b.id}`, titel: `${bewegungName(b)} ${ortVon(b)}`, frage: frageText(b), region: haupt[0].region, muskeln: [...muskeln.values()], mit, gegen, schluessel: haupt.map((s) => schluessel(s)) });
+  }
+  return aus;
 }
 
 /** Alle Muskelnamen mit den Stämmen, die sie meinen: Latein, Deutsch und Gruppennamen („Quadriceps“ meint vier). */
@@ -100,7 +128,8 @@ export function erkenneMuskeln(text, gruppe, muskelnamen) {
   const genannt = [...alle].filter((s) => erwartet.has(s));
   return {
     genannt,
+    ...(gruppe.mit ? { mit: [...alle].filter((s) => gruppe.mit.has(s)) } : {}),
     fehlt: gruppe.muskeln.map((m) => m.name).filter((s) => !alle.has(s)),
-    fremd: [...alle].filter((s) => !erwartet.has(s)).map((name) => ({ name, gehoertZu: muskelnamen.heimat.get(name) ?? "" })),
+    fremd: [...alle].filter((s) => !erwartet.has(s) && !gruppe.mit?.has(s)).map((name) => ({ name, gehoertZu: muskelnamen.heimat.get(name) ?? "", ...(gruppe.gegen?.has(name) ? { gegen: true } : {}) })),
   };
 }

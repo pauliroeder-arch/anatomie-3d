@@ -67,10 +67,12 @@ export function suchbegriffe(b) {
   const klein = name.charAt(0).toLowerCase() + name.slice(1);
   return [`${name} ${kurz}`, `${kurz} ${name}`, `${kurz}${klein}`, `${name} ${gelenkName(b)}`, b.bewegung];
 }
+/** „im Kniegelenk“; leer, wo der Bewegungsname allein steht (Zehen, Finger, Schultergürtel). */
+export const ortVon = (b) => (b.bewegung.includes(":") ? "" : gelenkEintrag(b)[2] ?? "");
 /** Die Frage im Üben: „Welche Muskeln arbeiten bei der Flexion im Kniegelenk?“ */
 export function frageText(b) {
-  const [, , ort] = gelenkEintrag(b);
-  if (b.bewegung.includes(":") || !ort) return `Welche Muskeln arbeiten bei: ${b.bewegung}?`;
+  const ort = ortVon(b);
+  if (!ort) return `Welche Muskeln arbeiten bei: ${b.bewegung}?`;
   return `Welche Muskeln arbeiten bei der ${bewegungName(b)} ${ort}?`;
 }
 

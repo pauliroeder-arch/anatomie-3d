@@ -190,16 +190,17 @@ export function gruppenGespraech(gruppe, erkenne) {
   return {
     key: gruppe.id,
     struktur: { id: gruppe.id, typ: "gruppe", latein: gruppe.titel, region: gruppe.region, kern: [], mehr: [], quellen: ["zusammenfassung"] },
-    schritte: [{ id: "gruppe", art: "gruppe", feld: "gruppe", gruppe, erkenne, frage: `Zählen Sie auf: ${gruppe.titel}.` }],
+    schritte: [{ id: "gruppe", art: "gruppe", feld: "gruppe", gruppe, erkenne, frage: gruppe.frage ?? `Zählen Sie auf: ${gruppe.titel}.` }],
   };
 }
 
 /** Bewertung einer Aufzählung: sicher ist sie nur vollständig und ohne Fremdes. */
-function bewerteGruppe({ genannt, fehlt, fremd }) {
+function bewerteGruppe({ genannt, fehlt, fremd, mit = [] }, bewegung) {
   const begriffe = (namen) => namen.map((begriff) => ({ begriff, pflicht: true }));
   return {
     getroffen: begriffe(genannt), fehlt: begriffe(fehlt), teilweise: [], verwechselt: [], unerkannt: [],
-    ueberzaehlig: fremd.map((f) => ({ begriff: f.name, hinweis: f.gehoertZu ? `gehört zu „${f.gehoertZu}“` : "gehört nicht dazu" })),
+    ueberzaehlig: fremd.map((f) => ({ begriff: f.name, hinweis: f.gegen ? "arbeitet dagegen (Gegenspieler)" : bewegung ? "arbeitet hier nicht mit" : f.gehoertZu ? `gehört zu „${f.gehoertZu}“` : "gehört nicht dazu" })),
+    mit,
     sicher: !fehlt.length && !fremd.length,
     anteil: genannt.length / Math.max(1, genannt.length + fehlt.length),
   };
@@ -233,7 +234,7 @@ export function loesung(struktur, schritt) {
     const alle = schritt.mindestens < schritt.erwartet.length;
     return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }];
   }
-  if (schritt.art === "gruppe") return [{ titel: `${schritt.gruppe.muskeln.length} Muskeln`, text: schritt.gruppe.muskeln.map((m) => m.name).join(", ") }];
+  if (schritt.art === "gruppe") return [{ titel: `${schritt.gruppe.muskeln.length} ${schritt.gruppe.mit ? "Hauptmuskeln" : "Muskeln"}`, text: schritt.gruppe.muskeln.map((m) => m.name).join(", ") }];
   const roh = kernWerte(struktur.kern);
   return schritt.felder.flatMap((feld) => {
     if (["U", "A", "I"].includes(feld)) return roh[feld] ? [{ titel: FELD_TITEL[feld], text: roh[feld].replace(/\*\*/g, "") }] : [];
@@ -294,6 +295,7 @@ export function zeilenAus(r, feld) {
     const namen = (liste) => liste.map((x) => x.begriff.replace(/^(Mm?\.) /, "$1\u00a0")).join(", "); // „M.“ steht nie allein am Zeilenende
     if (r.getroffen.length) z.push({ art: "getroffen", text: namen(r.getroffen) });
     if (r.fehlt.length) z.push({ art: "luecke", text: `${r.fehlt.length === 1 ? "Fehlt" : "Fehlen"}: ${namen(r.fehlt)}` });
+    if (r.mit?.length) z.push({ art: "getroffen", text: `Auch richtig: ${namen(r.mit.map((begriff) => ({ begriff })))} ${r.mit.length === 1 ? "hilft" : "helfen"} mit` });
     for (const u of r.ueberzaehlig) z.push({ art: "ueberzaehlig", text: `${namen([u])}: ${u.hinweis}` });
     return z;
   }
@@ -438,7 +440,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       const r = bewerteListe({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens });
       ergebnisse.push({ feld: s.feld, r });
     } else if (s.art === "gruppe") {
-      ergebnisse.push({ feld: s.feld, r: bewerteGruppe(s.erkenne(t)) });
+      ergebnisse.push({ feld: s.feld, r: bewerteGruppe(s.erkenne(t), Boolean(s.gruppe.mit)) });
     } else if (s.art === "uai") {
       const alle = bewerteUAI({ antwort: t, struktur, kontext, felder: s.felder });
       for (const f of s.felder) ergebnisse.push({ feld: f, r: alle[f] });

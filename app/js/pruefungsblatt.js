@@ -1,7 +1,7 @@
 // Blatt „Mündliche Prüfung üben“: Thema und Dauer wählen, Gespräch führen, Übersicht. Die Logik steht in pruefung.js;
 // hier nur Darstellung und Verdrahtung (Zeigen aus zeigen.js, Leitner/Heute über fortschritt). Texte nur per textContent.
 // Claude-Fähigkeiten (tts, dictation, sample) nur, wo `window.claude.use` sie liefert; nie Pflicht.
-import { baueMuskelnamen, erkenneMuskeln, muskelgruppen } from "./aufzaehlen.js";
+import { baueMuskelnamen, bewegungsgruppen, erkenneMuskeln, muskelgruppen } from "./aufzaehlen.js";
 import { baueBewertungskontext } from "./bewertung.js";
 import { ladeEngstellen } from "./engstellen.js";
 import { imStoff, kapitelAus, kapitelId, terminVon } from "./heute.js";
@@ -293,7 +293,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function gruppenFuer(liste) {
     const zahl = wahl.thema === "kapitel" ? 1 : wahl.thema === "querbeet" ? (wahl.dauer >= GENERALPROBE ? 2 : wahl.dauer >= 10 ? 1 : 0) : 0;
     if (!zahl) return [];
-    alleGruppen ??= muskelgruppen(strukturen);
+    alleGruppen ??= [...bewegungsgruppen(atlas.bewegung?.liste?.() ?? [], strukturen), ...muskelgruppen(strukturen)];
     muskelnamen ??= baueMuskelnamen(strukturen);
     const erlaubt = liste?.length ? new Set(liste) : null;
     const offene = alleGruppen.filter((g) => !erlaubt || g.schluessel.every((k) => erlaubt.has(k)));
@@ -301,6 +301,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     while (aus.length < zahl && offene.length) aus.push(...offene.splice(Math.floor(zufall() * offene.length), 1));
     return aus;
   }
+  const genanntText = (gruppe, { genannt, mit }) => `${genannt.length} von ${gruppe.muskeln.length} ${gruppe.mit ? "Hauptmuskeln" : "genannt"}${mit?.length ? ` · ${mit.length} Mitspieler` : ""}`;
   const idsVonStaemmen = (gruppe, namen) => gruppe.muskeln.filter((m) => namen.includes(m.name)).flatMap((m) => m.ids);
   /** Genanntes leuchtet am Modell auf; nach der Antwort zeigt eine zweite Farbe, was gefehlt hat. */
   function zeigeGenannte(schritt, { genannt, fehlt }, aufgeloest = false) {
@@ -381,7 +382,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (s?.art !== "gruppe") return;
     const r = s.erkenne(feld.value);
     zeigeGenannte(s, r);
-    const text = `${r.genannt.length} von ${s.gruppe.muskeln.length} genannt`;
+    const text = genanntText(s.gruppe, r);
     const stand = el("pruefung-genannt");
     if (stand && stand.textContent !== text) stand.textContent = text;
   }
@@ -570,7 +571,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (faehig.dictation) zeile.append(mikrofon(feld));
     teile.push(zeile);
     if (a.schritt.art === "gruppe") {
-      const stand = bau("p", "pruef-hinweis pruef-genannt", `0 von ${a.schritt.gruppe.muskeln.length} genannt`);
+      const stand = bau("p", "pruef-hinweis pruef-genannt", genanntText(a.schritt.gruppe, { genannt: [], mit: [] }));
       stand.id = "pruefung-genannt";
       stand.setAttribute("role", "status");
       teile.push(stand);
