@@ -269,6 +269,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.waehle?.(null, { karte: false });
     atlas.viewer?.setzeMarkStil?.("eis");
     ebenenVorher ??= { ebenen: { ...(atlas.ebenenAn?.() ?? {}) }, huellen: atlas.huellenAn?.() };
+    atlas.huellenRuhen?.("pruefung", true); // Kapseln und ihre Bandfarbe verrieten die Lösung
     lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, engstellen }), dauer: wahl.dauer, takt: null, aktuell: null, rueck: null, mic: null };
     lauf.aktuell = lauf.p.aktuell();
     sperreTipps();
@@ -565,6 +566,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function stelleEbenenWiederHer() {
     const vorher = ebenenVorher;
     ebenenVorher = null;
+    atlas.huellenRuhen?.("pruefung", false);
     if (!vorher) return;
     const jetzt = atlas.ebenenAn?.() ?? {};
     for (const [ebene, an] of Object.entries(vorher.ebenen)) if (jetzt[ebene] !== an) atlas.zeigeEbene?.(ebene, an);

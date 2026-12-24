@@ -110,7 +110,7 @@ def test_karte_pfannenband(karten):
 def test_karte_lig_patellae_links(karten):
     k = karten["lig-patellae-l"]
     assert "**Ansatz von:** M. rectus femoris, M. vastus medialis, M. vastus lateralis, M. vastus intermedius" in _zeilen(k)
-    assert k["listen"] == [{"titel": "Muskeln", "ids": [
+    assert k["listen"] == [{"titel": "Zur Kapsel", "ids": ["capsula-genus-l"], "offen": True}, {"titel": "Muskeln", "ids": [
         "rectus-femoris-l", "vastus-medialis-l", "vastus-lateralis-l", "vastus-intermedius-l"]}]
     assert "M. rectus femoris" in k["hinweis"]
 
@@ -270,3 +270,11 @@ def test_kapselzeile_steht_offen_auf_der_karte(baender, karten):
     for b in baender:
         if b.kapsel:
             assert sum(z.startswith("**Kapsel:**") for z in karten[b.id]["kern"]) == 1, b.id
+
+
+def test_kapselkarte_fuehrt_zu_ihren_baendern(karten):
+    listen = {l["titel"]: l["ids"] for l in karten["capsula-coxae-l"]["listen"]}
+    assert listen["Verstärkt durch"] == [
+        "lig-iliofemorale-l", "lig-pubofemorale-l", "lig-ischiofemorale-l", "zona-orbicularis-l", "lig-transversum-acetabuli-l"]
+    assert listen["Innerhalb der Kapsel"] == ["lig-capitis-femoris-l"]
+    assert karten["capsulae-interphalangeales-pedis-r"]["listen"] == []  # kein Band mit Beleg

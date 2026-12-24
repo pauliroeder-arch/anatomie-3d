@@ -1,6 +1,7 @@
 // 3D-Ansicht: Laden mit Fortschritt, Knochenmaterial, Licht, Kamera und Steuerung.
 import { EIGENES_NETZ } from "./isolieren.js";
 import { einpassung } from "./ueberblick.js";
+import { faerbung } from "./kapselband.js";
 
 // three.js kommt erst mit der Ansicht (dynamischer Import). So hängen Suche und Karten nicht daran, auch nicht in der
 // Einzeldatei: Dort zöge esbuild statische Importe an den Anfang des Bündels.
@@ -247,6 +248,7 @@ class Viewer {
   #auswahl = null; // zuletzt gewählte Struktur, auch für später geladene Ebenen
   #eigen = null; // IDs, die im Fokus normal bleiben; null: nichts gewählt
   #regionAus = new Set(); // IDs der Strukturen anderer Regionen (Regions-Filter): nicht zu sehen, nicht antippbar
+  #kapselband = null; // { zuordnung, farbe } der mit einer Gelenkkapsel verwachsenen Bänder (siehe kapselband.js)
   #huellen = new Set(); // IDs der Gelenkkapseln und Sehnenscheiden
   #huellenAn = false; // Schalter „Kapseln und Sehnenscheiden“
   #huellenRuhen = false; // Quiz und „Zeigen“: eingeschaltete Hüllen treten zurück, sonst fangen sie die Tipps ab
@@ -998,7 +1000,8 @@ class Viewer {
     };
     if (EIGENES_NETZ.has(struktur.typ)) {
       const netz = this.objekte.get(struktur.id);
-      return netz?.visible ? { punkte: holeNetz(netz), toleranz: 0.0015, eigene: new Set([netz]) } : { punkte: [], toleranz: 0, eigene: new Set() };
+      const verwachsen = [...this.#kapselFaerbung().mit].map((id) => this.objekte.get(id)).filter(Boolean); // gehören zur gewählten Kapsel
+      return netz?.visible ? { punkte: holeNetz(netz), toleranz: 0.0015, eigene: new Set([netz, ...verwachsen]) } : { punkte: [], toleranz: 0, eigene: new Set() };
     }
     const eigene = new Set((struktur.knochen ?? []).map((id) => this.objekte.get(id)).filter(Boolean));
     return { punkte: (struktur.anker ?? []).slice(0, n).map((p) => new THREE.Vector3(...p)), toleranz: MARKER_TIEFE, eigene };
@@ -1468,6 +1471,16 @@ class Viewer {
     return this.#auswahl?.id !== id && !this.#mit.includes(id) && (this.#ganzeEbene || !this.#isoliert?.includes(id));
   }
 
+  /** Verwachsene Bänder (`zuordnung`: ID → Kapsel-IDs) tragen diese Farbe, solange die Kapseln zu sehen sind. */
+  setzeKapselband(zuordnung, farbe) {
+    this.#kapselband = { zuordnung, farbe };
+    this.#materialien();
+  }
+
+  #kapselFaerbung() {
+    return faerbung(this.#kapselband?.zuordnung ?? new Map(), { an: this.#huellenAn, ruhen: this.#huellenRuhen, gewaehlt: this.#auswahl?.id });
+  }
+
   istHuelle(id) {
     return this.#huellen.has(id);
   }
@@ -1477,7 +1490,7 @@ class Viewer {
     this.#huellenAn = Boolean(an);
     this.#sichtbarkeitNeu();
     this.#markiere();
-    this.zeichneBald();
+    this.#materialien();
   }
 
   /** Hüllen für die Dauer einer Übung zurücktreten lassen; der Schalter behält seinen Stand. */
@@ -1486,7 +1499,7 @@ class Viewer {
     this.#huellenRuhen = Boolean(an);
     this.#sichtbarkeitNeu();
     this.#markiere();
-    this.zeichneBald();
+    this.#materialien();
   }
 
   #sichtbarkeitNeu() {
@@ -1650,13 +1663,14 @@ class Viewer {
    *  übrigen Muskeln, Bänder und Knorpel fast durchsichtig (antippbar, verdecken aber keine Knochenpunkte); Knochen
    *  werden nur blass. */
   #materialien() {
+    const kapsel = this.#kapselFaerbung();
     for (const netz of this.objekte.values()) {
       const { id, ebene, deckkraft = 1 } = netz.userData;
       const l = this.#laehmung;
       const rolle = this.#rollen?.get(id);
       const eigen = this.#rollen
         ? ebene === "knochen" || Boolean(rolle)
-        : l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id);
+        : l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id) || kapsel.mit.has(id);
       const geist = ebene !== "knochen" && !eigen;
       const roe = !geist && this.#roentgen.has(id);
       const material = netz.material;
@@ -1666,6 +1680,12 @@ class Viewer {
       material.userData.uniforms.uGlimm.value = ((this.#glimm || this.#roentgen.size > 0) && this.#auswahl?.id === id) || this.#eis.has(id) ? 1 : 0; // Röntgenblick: die Auswahl leuchtet eisblau
       material.userData.uniforms.uWarn.value = warn;
       const rf = ROLLEN_LOOK[rolle];
+      if (ebene === "baender") {
+        // Verwachsen mit der Kapsel: violett; Auswahl-, Warn- und Rollenfarben gehen vor.
+        netz.userData.grundfarbe ??= material.color.getHex();
+        const violett = kapsel.violett.has(id) && !rf && !warn && !material.userData.uniforms.uGlimm.value;
+        material.color.setHex(violett ? this.#kapselband.farbe : netz.userData.grundfarbe);
+      }
       material.userData.uniforms.uRolleSt.value = rf ? rf.st : 0;
       material.userData.uniforms.uRolleMuster.value = rf?.muster ?? 0;
       if (rf) material.userData.uniforms.uRolleFarbe.value.set(rf.farbe);

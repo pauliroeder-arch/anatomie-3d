@@ -32,6 +32,7 @@ import { PRAEFIX as BEWEGUNG_PRAEFIX, bewegungName, gelenkName } from "./bewegun
 import { erstelleTastModus } from "./tastmodus.js";
 import { ladeTasten } from "./tasten.js";
 import { erstelleGefaesse, inGruppe, ladeGefaesse } from "./gefaesse.js";
+import { KAPSELBAND, verwachsene, zeigeLegende } from "./kapselband.js";
 
 // Zurück-Geste: schließt zuerst die oberste offene Ebene (Karte, Blatt, Dialog), erst ganz unten verlässt sie die App.
 const rueckweg = erstelleRueckwegStapel({ fenster: window });
@@ -327,12 +328,13 @@ atlas.zeigeHuellen = async (an) => {
   if (!ok) setze(false); // Bänder nicht geladen: der Schalter soll nichts versprechen
   return ok;
 };
-/** Während Quiz und „Zeigen“ treten eingeschaltete Hüllen zurück (`grund` je Übung); danach sind sie wieder da. */
+/** Während Quiz, „Zeigen“, Prüfung und Fall treten eingeschaltete Hüllen zurück (`grund` je Übung); danach sind sie wieder da. */
 atlas.huellenRuhen = (grund, an) => {
   if (an) huellenGruende.add(grund);
   else huellenGruende.delete(grund);
   atlas.viewer?.setzeHuellenRuhen(huellenGruende.size > 0);
 };
+zeigeLegende(document);
 document.getElementById("huellen-an")?.addEventListener("change", (e) => atlas.zeigeHuellen(e.target.checked));
 document.getElementById("huellen-chip")?.addEventListener("click", () => atlas.zeigeHuellen(!huellenAn));
 
@@ -826,7 +828,9 @@ async function ladeInhalte() {
 /** Der Schalter „Quiz“ wird erst frei, wenn Inhalte und 3D-Ansicht da sind: sonst öffnete der fertige Viewer
  *  mitten in einer Frage die Karte mit dem Namen. */
 function quizFreigeben() {
-  if (atlas.quiz && atlas.viewer) ui.gibQuizFrei();
+  if (!atlas.quiz || !atlas.viewer) return;
+  atlas.viewer.setzeKapselband(verwachsene(atlas.daten.strukturen), KAPSELBAND);
+  ui.gibQuizFrei();
 }
 
 function aeussereEbene() {

@@ -191,6 +191,27 @@ def _etage(b: Band, zf: Zusammenfassung) -> str:
     return ""
 
 
+# Listen auf der Karte einer Kapsel: Titel, Lage, Gewebe (None: jedes), gleich offen
+_KAPSEL_LISTEN = (
+    ("Verstärkt durch", "verwachsen", "band", True), ("Außerdem verwachsen", "verwachsen", "faserknorpel", True),
+    ("Innerhalb der Kapsel", "innen", None, False), ("Außerhalb der Kapsel", "aussen", None, False),
+)
+
+
+def _kapsel_listen(b: Band, baender: list[Band]) -> list[dict[str, Any]]:
+    """Antippbare Verweise: vom Band zu seiner Kapsel, von der Kapsel zu den Bändern, Menisken und Disci mit belegter Lage."""
+    if b.kapseln:
+        return [{"titel": "Zur Kapsel", "ids": b.kapseln, "offen": True}]
+    if b.art != "kapsel":
+        return []
+    listen = []
+    for titel, lage, art, offen in _KAPSEL_LISTEN:
+        ids = [x.id for x in baender if x.kapsel == lage and b.id in x.kapseln and art in (None, x.art)]
+        if ids:
+            listen.append({"titel": titel, "ids": ids, "offen": offen})
+    return listen
+
+
 def band_strukturen(baender: list[Band], zf: Zusammenfassung, muskeln: list[Muskel]) -> list[dict[str, Any]]:
     """Einträge für `strukturen.json`, in der Reihenfolge der Datei."""
     zeilen = muskelzeilen(zf)
@@ -212,7 +233,7 @@ def band_strukturen(baender: list[Band], zf: Zusammenfassung, muskeln: list[Musk
             "latein": b.latein, "deutsch": b.deutsch, "region": b.gruppe,
             **({"seite": b.seite} if b.seite else {}),
             "kern": karte[:3], "mehr": karte[3:],
-            "listen": [{"titel": "Muskeln", "ids": listen_ids}] if listen_ids else [],
+            "listen": _kapsel_listen(b, baender) + ([{"titel": "Muskeln", "ids": listen_ids}] if listen_ids else []),
             "hinweis": b.hinweis,
             "quellen": list(dict.fromkeys(q for q in ("zusammenfassung", b.deutsch_quelle) if q)),
             "suchbegriffe": b.suchbegriffe, "im_skript": b.skript, "aussehen": b.art,

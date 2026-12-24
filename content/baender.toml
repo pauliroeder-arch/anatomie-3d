@@ -2023,7 +2023,7 @@ skript = false
 deutsch = "palmare Platte"
 deutsch_quelle = "zusammenfassung"
 kapsel = "verwachsen"
-kapseln = ["capsulae-metacarpophalangeales-r", "capsulae-interphalangeales-manus-r"]
+kapseln = ["capsulae-interphalangeales-manus-r"]
 karte = [
   { titel = "Kapsel", text = "auf der Palmarseite in die Kapsel der Fingergelenke eingewebt, mit den Seitenbändern verwachsen" },
   { titel = "Funktion", text = "verhindern die Überstreckung der Finger" },

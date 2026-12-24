@@ -457,6 +457,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       clearTimeout(schliessTimer);
       offen = true;
       vorher = { ebenen: { ...atlas.ebenenAn() }, huellen: atlas.huellenAn?.(), region: atlas.region() };
+      atlas.huellenRuhen?.("faelle", true); // Kapseln und ihre Bandfarbe verrieten die Lösung
       atlas.karteWeicht?.();
       if (vorher.region !== "alle") atlas.setzeRegion("alle");
       blatt.hidden = false;
@@ -487,6 +488,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     }, still() ? 0 : ZU_MS);
     const alt = vorher;
     vorher = null;
+    atlas.huellenRuhen?.("faelle", false);
     if (alt) {
       for (const [ebene, an] of Object.entries(alt.ebenen)) if (atlas.ebenenAn()[ebene] !== an) atlas.zeigeEbene(ebene, an);
       if (alt.huellen && !atlas.huellenAn()) atlas.zeigeHuellen(true); // gingen mit den Bändern aus
