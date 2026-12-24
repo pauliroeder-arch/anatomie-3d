@@ -574,3 +574,15 @@ test("Gemerktes abfragen: Zeile nur mit gemerkten Strukturen, die Runde fragt ge
   assert.deepEqual(ids.map((id) => KEY(NACH_ID.get(id))).sort(), [KNOCHEN[1], KNOCHEN[4]].map(KEY).sort());
   sauber(g);
 });
+
+test("Wenig Zeit? 3 Fragen: kurze Runde, „Weiter üben (3)“ danach; am selben Tag bietet „Heute“ sie nicht mehr an", async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await seite.locator("#heute-chip").click();
+  await seite.locator("#heute-kurz", { hasText: "Wenig Zeit? 3 Fragen" }).click();
+  for (let i = 0; i < 3; i++) await antworte(seite);
+  await seite.getByRole("button", { name: "Weiter üben (3)" }).waitFor();
+  await seite.getByRole("button", { name: "Zurück zu Heute" }).click();
+  await seite.locator("#heute-inhalt .heute-haupt").waitFor();
+  assert.equal(await seite.locator("#heute-kurz").count(), 0);
+});

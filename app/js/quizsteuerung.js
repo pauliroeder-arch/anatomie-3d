@@ -12,7 +12,7 @@ const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
 const NUR_LOKAL = "Fortschritt bleibt in diesem Browser auf diesem Gerät.";
 const START_ZEIT = 8000; // so lange wartet „Abfrage starten“ auf den gespeicherten Fortschritt
 const START_ABBRUCH = "Der Speicher antwortet nicht. Die Abfrage wurde abgebrochen – versuche es gleich noch einmal.";
-const RUNDE = 10; // so viele Fragen hat eine Runde höchstens
+const RUNDE = 10; // so viele Fragen hat eine Runde höchstens; mit `groesse` weniger
 const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `strukturen` = alle Strukturen der Inhalte, `fortschritt` =
@@ -35,6 +35,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   let startet = false; // Start wartet auf den Fortschritt
   // Runde nur für diese Schlüssel (Kapitel oder „fällig“, von der Lernzentrale „Heute“); null = alle offenen der eingeschalteten Ebenen.
   let runden = null;
+  let groesse = RUNDE; // Fragen je Runde, bleibt bei „Weiter üben“
   // Von der Lernzentrale „Heute“: Beschriftung des Knopfs am Ende und Rückruf, wenn die Runde endet (Stapelende oder Abbrechen).
   let rundenEnde = null;
   let stapel = null;
@@ -251,7 +252,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
         gesamt: keys.length,
         allesGeschafft: alles,
         fehler: fehler.map((key) => ({ key, text: gefragt.get(key)?.text ?? key })),
-        weitere: Math.min(RUNDE, offenIn(keys, fehler).length),
+        weitere: Math.min(groesse, offenIn(keys, fehler).length),
         zielErreicht: tagesStand(fortschritt.heute(), tagVon(fortschritt.jetzt())).erreicht,
         fokus: fokus?.titel ?? "",
         beendenText: zuEnde?.text ?? "",
@@ -360,10 +361,13 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
 
   /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. Mit `{ schluessel: [...] }` nur aus diesen
    *  (Kapitel-Quiz, „Wiederholen“); `{ behalte: true }` führt eine solche Runde fort: „Weiter üben“ ohne die Schlüssel in
-   *  `ohne`, „Noch mal die Fehler“ nur mit denen in `nur`. */
+   *  `ohne`, „Noch mal die Fehler“ nur mit denen in `nur`. `groesse`: so viele Fragen je Runde („3 Fragen“). */
   async function starteRunde(optionen = {}) {
     if (!an || startet) return;
-    if (!optionen.behalte) runden = Array.isArray(optionen.schluessel) ? new Set(optionen.schluessel) : null;
+    if (!optionen.behalte) {
+      runden = Array.isArray(optionen.schluessel) ? new Set(optionen.schluessel) : null;
+      groesse = optionen.groesse ?? RUNDE;
+    }
     // Erst den gespeicherten Fortschritt abwarten: sonst würde Geschafftes noch einmal gefragt. Der Knopf zeigt sofort
     // einen Ladezustand; nach `startZeit` ms ohne Antwort bricht der Start mit einem Hinweis ab.
     startet = true;
@@ -413,7 +417,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       stapel = null;
       return zeigeEnde(true);
     }
-    stapel = neuerStapelGeordnet(faellig, neue, zufall, RUNDE);
+    stapel = neuerStapelGeordnet(faellig, neue, zufall, groesse);
     return stelleFrage();
   }
 

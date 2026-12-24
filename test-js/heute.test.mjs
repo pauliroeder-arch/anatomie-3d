@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { vorrat } from "../app/js/quiz.js";
 import {
-  amLaengstenHer,  FEHLER_TAGE, MIN_FEHLER, ZAEHLER_TAGE, naechsterSchritt, faelligVon, heuteKanon, heuteLeer, kapitelAus, kapitelId, kapitelSortiert, kapitelStand,
+  amLaengstenHer,  FEHLER_TAGE, MIN_FEHLER, ZAEHLER_TAGE, kurzerEinstieg, naechsterSchritt, faelligVon, heuteKanon, heuteLeer, kapitelAus, kapitelId, kapitelSortiert, kapitelStand,
   merkeZuletzt, meldeAntwort, normalisiereHeute, schwaechen, serie, serienText, setzeZiel, tagesStand, vereinigeHeute, wochentag, zielText,
 } from "../app/js/heute.js";
 import { tagVon } from "../app/js/leitner.js";
@@ -273,4 +273,12 @@ test("Runde aus der Merkliste: nie Gefragtes und am längsten Zurückliegendes z
   assert.deepEqual(amLaengstenHer(liste, (k) => (z[k] ? { z: z[k] } : null), 3), ["neu", "b", "c"]);
   assert.deepEqual(liste, ["a", "b", "neu", "c"]);
   assert.equal(amLaengstenHer(Array.from({ length: 14 }, (_, i) => `k${i}`), () => null).length, 10);
+});
+
+test("Kurzer Einstieg: nur vor der ersten Antwort des Tages und nur, wenn der Hauptknopf mehr als drei Fragen hätte", () => {
+  assert.equal(kurzerEinstieg({ art: "faellig", antworten: 0, faellig: 12, neu: 0 }), true);
+  assert.equal(kurzerEinstieg({ art: "neu", antworten: 0, faellig: 0, neu: 4 }), true);
+  assert.equal(kurzerEinstieg({ art: "faellig", antworten: 0, faellig: 3, neu: 50 }), false);
+  assert.equal(kurzerEinstieg({ art: "faellig", antworten: 1, faellig: 12, neu: 0 }), false);
+  assert.equal(kurzerEinstieg({ art: "auffrischen", antworten: 0, faellig: 0, neu: 9 }), false);
 });

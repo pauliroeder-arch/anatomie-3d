@@ -6,7 +6,7 @@ import { tagVon } from "./leitner.js";
 import { gruppeVon } from "./region.js";
 import { erstelleTerminblatt } from "./terminblatt.js";
 import {
-  RUNDE, ZIELE, amLaengstenHer, faelligVon, imStoff, kapitelAus, kapitelSortiert, kapitelStand, naechsterSchritt, portion, schwaechen, serie, serienText, tagesStand,
+  KURZ, RUNDE, ZIELE, amLaengstenHer, faelligVon, imStoff, kurzerEinstieg, kapitelAus, kapitelSortiert, kapitelStand, naechsterSchritt, portion, schwaechen, serie, serienText, tagesStand,
   terminVon, wackligste, zielText,
 } from "./heute.js";
 
@@ -196,8 +196,9 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     );
     // Hauptknopf: der eine nächste Schritt
     const pl = plan();
+    const neu = pl ? pl.neuHeute : neueVon().keys.length;
     const schritt = naechsterSchritt({
-      faellig: d.faellig.length, neu: pl ? pl.neuHeute : neueVon().keys.length, hatDaten: d.hatDaten, erreicht: d.stand.erreicht,
+      faellig: d.faellig.length, neu, hatDaten: d.hatDaten, erreicht: d.stand.erreicht,
       auffrischen: pl?.auffrischen.length, mehr: pl?.phase === "lernen" ? pl.neu.length - pl.neuHeute : 0,
     });
     if (pl) schritt.hinweis = pl.text;
@@ -220,6 +221,10 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     const [id, fokus] = { faellig: ["heute-wiederholen", "wiederholen"], neu: ["heute-neu", "neu"], auffrischen: ["heute-auffrischen", "auffrischen"], fertig: ["heute-fertig", "fertig"] }[schritt.art];
     haupt.append(knopfMit("heute-haupt", schritt.text, id, fokus, tue[schritt.art]));
     if (schritt.hinweis) haupt.append(bau("p", "", schritt.hinweis));
+    if (kurzerEinstieg({ art: schritt.art, antworten: d.stand.antworten, faellig: d.faellig.length, neu })) {
+      const kurz = schritt.art === "neu" ? () => startNeue({ groesse: KURZ }) : () => startFaellig({ groesse: KURZ });
+      haupt.append(knopfMit("heute-leise", `Wenig Zeit? ${KURZ} Fragen`, "heute-kurz", "kurz", kurz));
+    }
     if (schritt.noch) haupt.append(knopfMit("heute-leise", schritt.noch.text, "heute-noch", "noch", tue[schritt.noch.art]));
     // Serie und Ziel am Tag
     const sr = bau("p", "heute-serie");
@@ -446,12 +451,12 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     });
     await atlas.quiz.starteRunde(optionen);
   }
-  const startFaellig = () => startRunde({ schluessel: lies().faellig }, "faellig");
-  const startNeue = ({ mehr = false } = {}) => {
+  const startFaellig = ({ groesse = RUNDE } = {}) => startRunde({ schluessel: lies().faellig, groesse }, "faellig");
+  const startNeue = ({ mehr = false, groesse = RUNDE } = {}) => {
     const pl = plan();
-    if (pl) return startRunde({ schluessel: pl.neu.slice(0, mehr ? RUNDE : Math.min(RUNDE, pl.neuHeute)) }, "faellig");
+    if (pl) return startRunde({ schluessel: pl.neu.slice(0, mehr ? RUNDE : Math.min(RUNDE, pl.neuHeute)), groesse }, "faellig");
     const neue = neueVon();
-    return startRunde(neue.weit ? { schluessel: neue.keys } : {}, "alle");
+    return startRunde(neue.weit ? { schluessel: neue.keys, groesse } : { groesse }, "alle");
   };
   const startKapitel = (k) => startRunde({ schluessel: k.schluessel }, k.id);
 

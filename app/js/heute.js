@@ -184,6 +184,10 @@ export function zielText({ antworten, ziel, erreicht }) {
 // ---------- Nächster Schritt ----------
 
 export const RUNDE = 10; // Fragen je Runde (wie der Stapel der Abfrage)
+export const KURZ = 3; // „Wenig Zeit? 3 Fragen“
+
+/** Den kurzen Einstieg gibt es nur, solange heute noch nichts beantwortet ist und der Hauptknopf mehr Fragen hätte. */
+export const kurzerEinstieg = ({ art, antworten, faellig, neu }) => antworten === 0 && ({ faellig, neu }[art] ?? 0) > KURZ;
 
 /** Was „Heute“ als Nächstes anbietet. `faellig` = Zahl der fälligen, `neu` = Zahl der neuen Strukturen, aus denen die
  *  Runde käme, `auffrischen` = Zahl der Karten, die kurz vor der Prüfung noch einmal kommen könnten,
