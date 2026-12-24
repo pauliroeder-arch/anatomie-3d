@@ -228,7 +228,10 @@ test("Nerv antippen: Frage nach Name und Muskeln, kein Leck, der Stand zählt Ne
   await seite.keyboard.press("Enter");
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
   assert.equal(await ergebnis(seite, "M").getAttribute("data-richtig"), "ja");
-  assert.match(await ergebnis(seite, "M").innerText(), /4 von 8 genannt/);
+  assert.match(await ergebnis(seite, "M").innerText(), /✓ richtig · 4 von 8/);
+  // Richtiges bleibt eine Zeile; die ganze Lösung steht da, sobald es als falsch gilt
+  assert.doesNotMatch(await ergebnis(seite, "M").innerText(), /Lösung/);
+  await ergebnis(seite, "M").getByRole("button", { name: "doch falsch" }).click();
   assert.match(await ergebnis(seite, "M").innerText(), /Lösung: .*M\. vastus lateralis/);
   sauber(geoeffnet);
 });
@@ -437,7 +440,7 @@ test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000
     await antworte(seite);
   }
   await warteFrage(seite);
-  assert.equal(await stand(seite), `Wiederholung: noch 1 · 9 von ${N} geschafft`);
+  assert.equal(await stand(seite), `Wiederholung · noch 1 · 9 von ${N} geschafft`);
   // Dieselbe Struktur; links oder rechts wird neu gewürfelt.
   assert.equal(schluessel(NACH_ID.get(await aktuelleId(seite))), schluessel(NACH_ID.get(ersteId)));
   await antworte(seite);
@@ -489,17 +492,18 @@ test("Selbstbewertung: Vorgabe, Wahl, „Nochmal“ lässt eine richtige Frage w
   await seite.getByRole("button", { name: "Nochmal" }).click();
   await weiter(seite);
   await warteFrage(seite);
-  assert.match(await stand(seite), /^Wiederholung: noch 2 /);
+  assert.match(await stand(seite), /^Wiederholung · noch 2 /);
   // falsche kommen wieder (mit der Vorgabe „Nochmal“), die zuletzt richtig + „Gut“ ist dann durch
   await antwortFalsch();
   await weiter(seite);
   await warteFrage(seite);
-  assert.match(await stand(seite), /^Wiederholung: noch 1 /);
+  assert.match(await stand(seite), /^Wiederholung · noch 1 /);
   await seite.locator("#quiz-feld-name").fill(NACH_ID.get(await aktuelleId(seite)).latein);
   await seite.keyboard.press("Enter");
   await seite.getByRole("button", { name: "Weiter" }).click();
-  await warteFrage(seite);
-  assert.match(await stand(seite), /^Wiederholung: noch 1 /);
+  // Falsches kommt nur einmal von selbst wieder: Schluss, und was wieder falsch war, steht in der Bilanz
+  await seite.locator('#karte[data-quiz="ende"]').waitFor();
+  assert.equal(await seite.locator("#karte .quiz-fehler button").count(), 1);
   sauber(geoeffnet);
 });
 
@@ -543,7 +547,7 @@ test("Heute fällig: Pille in der Leiste, Fällige zuerst, danach Neue; Fach und
   sauber(geoeffnet);
 });
 
-test("Nächste 10 nimmt nur Offene", { timeout: 120_000 }, async (t) => {
+test("Weiter üben (10) nimmt nur Offene", { timeout: 120_000 }, async (t) => {
   const geoeffnet = await oeffneRunde(t);
   const { seite } = geoeffnet;
   await startRunde(seite);
@@ -552,7 +556,7 @@ test("Nächste 10 nimmt nur Offene", { timeout: 120_000 }, async (t) => {
     await warteFrage(seite);
     erste.add(schluessel(NACH_ID.get(await antworte(seite))));
   }
-  await seite.getByRole("button", { name: "Nächste 10" }).click();
+  await seite.getByRole("button", { name: "Weiter üben (10)" }).click();
   await warteFrage(seite);
   assert.equal(await stand(seite), `Frage 1 von 10 · 10 von ${N} geschafft`);
   const zweite = new Set();
@@ -681,7 +685,7 @@ test("Alles geschafft: Von vorn fragt nach, dann beginnt eine neue Runde", { tim
   const karte = seite.locator("#karte");
   await karte.getByText("Alles geschafft").first().waitFor();
   assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
-  assert.equal(await karte.getByRole("button", { name: "Nächste 10" }).count(), 0);
+  assert.equal(await karte.getByRole("button", { name: /Weiter üben/ }).count(), 0);
   const vonVorn = karte.getByRole("button", { name: "Von vorn" });
   await vonVorn.click();
   assert.equal(await karte.getByRole("button", { name: "Wirklich zurücksetzen?" }).count(), 1);
@@ -718,7 +722,8 @@ test("Ebene aus während der Runde: nächste Frage schaltet sie ein", { timeout:
   for (let i = 0; i < 12 && !gesehen; i++) {
     await warteFrage(seite);
     const frage = NACH_ID.get(await aktuelleId(seite));
-    if (frage.typ === "muskel" && i > 0) {
+    // Sehnen und Faszien (Tendo calcaneus, Tractus iliotibialis) zählen zur Muskelebene, haben aber keinen Ursprung.
+    if (frage.typ === "muskel" && frage.latein.startsWith("M") && i > 0) {
       // Die Ebene wird asynchron eingeschaltet (kann unter Last dauern): auf den Zustand warten statt ihn einmal zu lesen.
       await seite
         .waitForFunction(() => window.__atlas.ebenenAn().muskeln === true && document.getElementById("ebene-muskeln").checked, null, { timeout: 15_000 })

@@ -9,6 +9,7 @@ import { noteVonTaste, noteVonWischen } from "./karteikarte.js";
 import { SCHILD_MS } from "./zeigen.js";
 
 export const WEITER_MS = 450; // nach einer richtigen Antwort geht es von selbst weiter
+export const SPERRE_MS = 350; // so lange nehmen neue Knöpfe an derselben Stelle nichts an: ein schneller Doppeltipp beantwortet nichts mit
 const LANGER_DRUCK_MS = 450; // so lange liegt der Finger auf einem Chip, bis sein voller Text erscheint
 const TIEFEN_HINWEIS = "Liegt in der Tiefe – Doppeltipp nimmt darüberliegende Muskeln weg.";
 const ALLE_HINWEIS = "Tippe im Modell auf die Muskeln, dann „Fertig“.";
@@ -27,6 +28,15 @@ function knopf(neu, text, aktion, klasse = "") {
   k.type = "button";
   k.addEventListener("click", aktion);
   return k;
+}
+
+/** Knöpfe, die gerade erst unter dem Finger aufgetaucht sind, kurz stilllegen (Doppeltipp). */
+export function sperreKurz(knoten, danach) {
+  knoten.inert = true;
+  setTimeout(() => {
+    knoten.inert = false;
+    if (knoten.isConnected) danach?.();
+  }, SPERRE_MS);
 }
 
 /** Auswahl der Antwortart: ein kleiner Knopf zeigt die aktuelle Art (`art`) und öffnet die vier Arten darunter
@@ -86,7 +96,8 @@ export function baueArtWahl(neu, { art, beiWahl, offen = false }) {
  *  `schritte` aus schritte.js; `starteZeigen(schritt, api)` startet die Zeigen-Aufgabe und gibt `{ tippeSchluessel, fertig,
  *  zielZeigen, abbrechen }` zurück, `api` = { fehltipp(name), treffer(), auswahl(anzahl), fertig(ergebnis) };
  *  `beiSchritt(i, ergebnisse)` meldet jeden neuen Schritt; `beiFertig(ergebnisse)` den Abschluss. `ergebnis` je Schritt:
- *  { richtig, antwort, hinweis }. */
+ *  { richtig, antwort, hinweis, eingegeben }; `eingegeben: false` = nichts gewählt oder getippt, nur „Weiß ich nicht“ oder
+ *  selbst bewertet (dann nennt die Auflösung keine „Deine Antwort“). */
 export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZeigen, beiSchritt, beiAntwort, beiFertig, nameBekannt = () => true, name = "" }) {
   const neu = baue(element.ownerDocument);
   const ergebnisse = schritte.map(() => null);
@@ -138,6 +149,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     weiterTimer = null;
     steuer?.abbrechen();
     steuer = null;
+    delete element.dataset.liste;
   }
 
   function aktualisiereKopf() {
@@ -226,17 +238,24 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     const knoepfe = neu("div", "quiz-knoepfe");
     const aufdecken = knopf(neu, "Aufdecken", () => {
       setzeMeldung(`Lösung: ${s.loesung}`);
-      const gewusst = knopf(neu, "✓ Gewusst", () => bewerte(true), "haupt");
-      const nicht = knopf(neu, "✗ Nicht gewusst", () => bewerte(false));
-      knoepfe.replaceChildren(nicht, gewusst);
-      gewusst.focus({ preventScroll: true });
+      antwortText.dataset.offen = "ja"; // zum Vergleichen gleich der ganze Text, ohne „Mehr“
+      mehr.hidden = true;
+      const gewusst = knopf(neu, "Gewusst", () => bewerte(true));
+      knoepfe.classList.add("antwort-urteil");
+      knoepfe.replaceChildren(knopf(neu, "Nicht gewusst", () => bewerte(false)), gewusst);
+      sperreKurz(knoepfe, () => gewusst.focus({ preventScroll: true }));
+      beiAntwort?.();
     }, "haupt");
     knoepfe.append(aufdecken);
-    koerper.append(knoepfe);
+    koerper.append(antwortText, knoepfe); // erst Anweisung und Lösung, dann das Urteil darunter
+    /** Das Urteil ist schon die Antwort: direkt zum nächsten Teil, ohne Rückmeldung und „Weiter“ (umkehrbar in der Auflösung). */
     function bewerte(richtig) {
       if (ergebnisse[i]) return;
-      schliesse(i, { richtig, antwort: richtig ? "gewusst (selbst bewertet)" : "nicht gewusst (selbst bewertet)", hinweis: "" });
-      zeigeErledigt(i);
+      schliesse(i, { richtig, antwort: richtig ? "gewusst (selbst bewertet)" : "nicht gewusst (selbst bewertet)", hinweis: "", eingegeben: false });
+      naechster();
+      if (beendet) return;
+      titel.focus({ preventScroll: true });
+      sperreKurz(koerper);
     }
   }
 
@@ -335,7 +354,6 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     fertigKnopf.disabled = true;
     const weissNicht = knopf(neu, "Weiß ich nicht", () => steuer?.zielZeigen()); // zeigt das Ziel, gilt als nicht gewusst
     const listeKnopf = knopf(neu, "Aus Liste wählen", () => oeffneListe());
-    listeKnopf.setAttribute("aria-expanded", "false");
     knoepfe.append(...(alle ? [fertigKnopf] : []), listeKnopf, weissNicht);
     const liste = neu("div", "antwort-liste");
     liste.hidden = true;
@@ -377,11 +395,11 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
           if (erg.fehlend.length) hinweis += `fehlt: ${erg.fehlend.map(kurz).join(", ")}`;
           if (erg.ueberzaehlig.length) hinweis += `${hinweis ? "; " : ""}gehört nicht hierher: ${erg.ueberzaehlig.map(kurz).join(", ")}`;
         }
-        liste.hidden = true;
+        schliesseListe();
         weissNicht.hidden = true;
         listeKnopf.hidden = true;
         fertigKnopf.hidden = true;
-        schliesse(i, { richtig, antwort, hinweis, fehl: erg.fehl ?? 0 });
+        schliesse(i, { richtig, antwort, hinweis, fehl: erg.fehl ?? 0, eingegeben: alle ? erg.treffer.length + erg.ueberzaehlig.length > 0 : !erg.hilfe });
         setzeMeldung(
           richtig ? `✓ Richtig${erg.fehl ? ` – nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}` : erg.hilfe && !alle ? "Hier liegt es." : `✗ Nicht ganz${hinweis ? `: ${hinweis}` : ""}`,
           richtig ? "ja" : erg.hilfe && !alle ? "info" : "nein",
@@ -393,10 +411,21 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
     };
     steuer = starteZeigen(s, api);
 
+    let abbruchListe = null;
+    /** Liste zu: Aufgabe und Knöpfe stehen wieder da. */
+    function schliesseListe() {
+      abbruchListe?.abort();
+      abbruchListe = null;
+      liste.hidden = true;
+      liste.replaceChildren();
+      delete element.dataset.liste;
+    }
+    /** Liste auf: Suchfeld und Treffer bekommen das Blatt für sich (Anweisung und Knöpfe machen Platz). */
     function oeffneListe() {
-      liste.hidden = !liste.hidden;
-      listeKnopf.setAttribute("aria-expanded", String(!liste.hidden));
-      if (liste.hidden) return;
+      liste.hidden = false;
+      element.dataset.liste = "ja";
+      abbruchListe = new AbortController();
+      const { signal } = abbruchListe;
       const feld = neu("input");
       feld.type = "search";
       feld.setAttribute("aria-label", "Struktur suchen");
@@ -419,9 +448,34 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
           }),
         );
       };
-      feld.addEventListener("input", zeichne);
+      /** Nur ganze Zeilen: kein Treffer steht halb am Rand, der Rest ist durch Rollen erreichbar. */
+      const raste = () => {
+        ul.style.maxHeight = "";
+        const zeile = ul.firstElementChild?.getBoundingClientRect().height;
+        if (!zeile || ul.scrollHeight <= ul.clientHeight + 1) return;
+        const abstand = parseFloat(element.ownerDocument.defaultView.getComputedStyle(ul).rowGap) || 0;
+        const zeilen = Math.max(1, Math.floor((ul.clientHeight + abstand) / (zeile + abstand)));
+        ul.style.maxHeight = `${zeilen * (zeile + abstand) - abstand}px`;
+      };
+      const fenster = element.ownerDocument.defaultView;
+      // Die Tastatur ändert den Platz (Klasse `tastatur`, siehe oberflaeche.js): im nächsten Bild neu einrasten
+      const spaeter = () => fenster.requestAnimationFrame(() => !signal.aborted && raste());
+      fenster.visualViewport?.addEventListener("resize", spaeter, { signal });
+      fenster.addEventListener("resize", spaeter, { signal });
+      feld.addEventListener("input", () => (zeichne(), raste()));
+      feld.addEventListener("focus", spaeter);
+      const zu = knopf(neu, "Zurück", () => {
+        schliesseListe();
+        listeKnopf.focus({ preventScroll: true });
+      }, "antwort-liste-zu");
+      const kopfzeile = neu("div", "antwort-suchzeile");
+      kopfzeile.append(feld, zu);
+      // Der Fokus bleibt beim Tippen auf einen Treffer im Suchfeld: sonst klappt die Tastatur schon beim Aufsetzen des
+      // Fingers zu, das Blatt verschiebt sich, und der Tipp geht daneben.
+      ul.addEventListener("mousedown", (e) => e.preventDefault());
+      liste.replaceChildren(kopfzeile, ul);
       zeichne();
-      liste.replaceChildren(feld, ul);
+      raste();
       feld.focus({ preventScroll: true });
     }
   }
@@ -440,7 +494,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
 }
 
 /** Karteikarte: Vorderseite mit „Aufdecken“, Rückseite mit Lösung, Quelle und den vier Noten (Tasten 1–4, Wischen). */
-export function zeigeKarteikarte(element, { inhalt, artWahl, beiNote }) {
+export function zeigeKarteikarte(element, { inhalt, artWahl, beiNote, beiAufdecken }) {
   const dokument = element.ownerDocument;
   const neu = baue(dokument);
   const kopf = neu("header", "karte-kopf");
@@ -496,6 +550,8 @@ export function zeigeKarteikarte(element, { inhalt, artWahl, beiNote }) {
     koerper.replaceChildren(hinten, noten);
     titel.focus({ preventScroll: true });
     noten.scrollIntoView?.({ block: "nearest" });
+    sperreKurz(noten); // Doppeltipp auf „Aufdecken“ bewertet nicht gleich mit
+    beiAufdecken?.(); // das Blatt ist jetzt höher: das Gefragte darüber zeigen
   }
 
   // Tasten: Leertaste deckt auf, 1–4 bewerten (in der Aufnahmephase, damit die Ebenen-Kürzel 1–5 nicht auslösen)

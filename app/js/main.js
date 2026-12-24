@@ -576,7 +576,7 @@ function zeigeKarte(struktur, zusatz = "") {
   if (!frei) aussprache.nurNoch(null);
   ui.zeigeKarte(modell, {
     beiAuswahl: (id) => waehleAusKarte(id),
-    beiSchliessen: () => atlas.waehle(null),
+    beiSchliessen: () => atlas.quiz?.karteZu() || atlas.waehle(null), // am Stapelende geöffnet: zurück zum Ende
     beiIsolieren: atlas.viewer ? () => (isolierung.an ? atlas.allesZeigen() : atlas.isoliere()) : undefined,
     isoliert: isolierung.an,
     meldungen,
@@ -657,10 +657,14 @@ let fokusKugel = null;
 let fokusSichtbar = null; // IDs des Fokus-Pools: darauf kehrt die Ansicht nach einer Knochenfrage zurück
 const FOKUS_MIN_RADIUS = 0.18; // m: so viel Umgebung bleibt mindestens im Bild (Nachbarknochen)
 
-/** Kamera auf den ganzen Fokus-Bereich im freien Teil über dem Quizblatt; gleitet weich (Federkurve des Flugs). */
-atlas.fokusRahmen = () => {
+/** Kamera auf den ganzen Fokus-Bereich im freien Teil über dem Quizblatt; gleitet weich (Federkurve des Flugs).
+ *  `struktur` (die gefragte): liegt ihre Mitte außerhalb, wächst der Ausschnitt, bis auch sie darin liegt. */
+atlas.fokusRahmen = (struktur = null) => {
   const rahmen = fokusKugel && atlas.viewer?.rahmenVonObjekten(fokusKugel);
-  if (rahmen) atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS) });
+  if (!rahmen) return;
+  const mitte = struktur && zielpunkt(struktur);
+  const abstand = mitte ? rahmen.mitte.distanceTo(mitte.isVector3 ? mitte : { x: mitte[0], y: mitte[1], z: mitte[2] }) : 0;
+  atlas.viewer.fliegeZu({ mitte: rahmen.mitte, radius: Math.max(rahmen.radius, FOKUS_MIN_RADIUS, abstand * 1.1) });
 };
 
 // Quiz „Tippe auf …“: ganze Figur im Bild und Knöpfe zum Heranfahren; im Fokus (Pool eines Knochens oder Gelenks) ist der
@@ -671,15 +675,18 @@ atlas.quizUeberblick = (an) => {
   if (an) fokusKugel ? atlas.fokusRahmen() : ueberblick.zeige();
 };
 
-/** Auflösung im Quiz: Knochen neu im freien Teil über dem Blatt einpassen, alles andere nur hineinschieben, wenn es verdeckt ist. */
+/** Quizblatt ist gewachsen (Rückmeldung, Auflösung): Knochen neu im freien Teil über dem Blatt einpassen; alles andere nur,
+ *  wenn es nicht schon ganz und groß genug darin liegt. So bleibt auch ein kleines Band an Fuß oder Hand zu sehen. */
+const QUIZ_UMFELD = [0.04, 0.09]; // m: so viel Umkreis (6 × ihr Radius, in diesen Grenzen) bleibt um kleine Strukturen, damit man sieht, wo man ist
 atlas.quizRahme = (struktur) => {
   const v = atlas.viewer;
   if (!v) return;
-  if (struktur.typ === "punkt" && struktur.anker?.length) return void v.rueckeInsFreie(struktur.anker[0]);
-  const rahmen = v.rahmenVonObjekten(sichtbarVon(struktur).filter((id) => v.objekte.has(id)));
+  const punkt = struktur.typ === "punkt" && struktur.anker?.length;
+  const rahmen = punkt ? { mitte: zielpunkt(struktur), radius: 0 } : v.rahmenVonObjekten(sichtbarVon(struktur).filter((id) => v.objekte.has(id)));
   if (!rahmen) return;
-  if (["knochen", "teil"].includes(struktur.typ)) v.fliegeZu(rahmen);
-  else v.rueckeInsFreie(rahmen.mitte);
+  const knochen = ["knochen", "teil"].includes(struktur.typ);
+  if (knochen) v.fliegeZu(rahmen);
+  else if (!v.liegtFrei(rahmen, punkt ? { mindest: 0 } : {})) v.fliegeZu({ ...rahmen, radius: Math.max(rahmen.radius, punkt ? QUIZ_UMFELD[1] : Math.min(Math.max(rahmen.radius * 6, QUIZ_UMFELD[0]), QUIZ_UMFELD[1])) });
 };
 
 // Quiz: Knochenfragen zeigen den Knochen isoliert (bei einem Punkt der zugehörige Knochen, der Punkt optimal im Blick).

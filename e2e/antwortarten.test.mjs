@@ -118,8 +118,7 @@ async function chipsRichtig(seite, struktur, { weiter = true } = {}) {
     // Felder ohne sauberen Kern (Fließtext bei Kopf/Hals) sind Karteikarten-Schritte: aufdecken, „Gewusst“
     if (await seite.locator("#karte .antwort-meldung", { hasText: /Sag dir die Antwort vor/ }).count()) {
       await blatt(seite).getByRole("button", { name: "Aufdecken" }).click();
-      await blatt(seite).getByRole("button", { name: "✓ Gewusst" }).click();
-      if (weiter) await seite.locator("#karte .antwort-weiter").click();
+      await blatt(seite).getByRole("button", { name: "Gewusst", exact: true }).click(); // springt direkt weiter
       continue;
     }
     if (!(await seite.locator("#karte .antwort-chip").count())) return;
@@ -565,8 +564,10 @@ test("Chips: Beinmuskel mit kurzen Kernen (≤ 52 Zeichen); Kopfmuskel mit Flie�
   assert.equal(await blatt(seite).locator(".antwort-chip").count(), 0);
   await blatt(seite).getByRole("button", { name: "Aufdecken" }).click();
   assert.match(await meldung(seite).textContent(), /^Lösung: Der oberflächliche Anteil/);
-  await blatt(seite).getByRole("button", { name: "✓ Gewusst" }).click();
-  assert.match(await meldung(seite).textContent(), /^✓ Richtig/);
+  await blatt(seite).getByRole("button", { name: "Gewusst", exact: true }).click();
+  // Das Urteil ist die Antwort: ohne „Weiter“ beim nächsten offenen Teil
+  await blatt(seite).locator(".quiz-schritt[data-feld=U][data-zustand], .quiz-schritt[data-feld=U]:not([aria-current])").first().waitFor();
+  assert.equal(await blatt(seite).locator(".antwort-weiter").count(), 0);
   sauber(g);
 });
 

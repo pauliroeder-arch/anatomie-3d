@@ -473,7 +473,7 @@ for (const [geraet, id, ebene] of [["iPhone SE hoch", "femur-r", null], ["iPhone
     assert.ok(l.y > 60 && l.y < l.blatt - 20, `verdeckt: ${JSON.stringify(l)}`);
     assert.ok(l.blatt >= GERAETE[geraet].hoehe * 0.38, `Blatt zu hoch: ${JSON.stringify(l)}`);
     assert.equal(l.dock, "hidden");
-    const loesung = await kasten(seite, "#karte .quiz-ergebnis:first-of-type p:nth-of-type(3)");
+    const loesung = await kasten(seite, "#karte .quiz-ergebnis:first-of-type .quiz-loesung");
     const fuss = await kasten(seite, "#karte .quiz-fuss");
     assert.ok(loesung.unten <= fuss.oben + 6, `Lösung unter der Fußzeile: ${loesung.unten} > ${fuss.oben}`);
     await seite.evaluate(() => window.__atlas.quiz.tipp(null));

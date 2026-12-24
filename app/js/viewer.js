@@ -1334,6 +1334,24 @@ class Viewer {
     return true;
   }
 
+  /** Liegt die Kugel {mitte, radius} ruhig und ganz im freien Teil der Bühne und ist sie mindestens `mindest` px groß
+   *  (Radius)? Während eines Kameraflugs nie: wo sie landet, steht noch nicht fest. */
+  liegtFrei({ mitte, radius }, { rand = 12, mindest = 16 } = {}) {
+    if (this.#flug) return false;
+    this.groesse();
+    const punkt = mitte.isVector3 ? mitte.clone() : new THREE.Vector3(...mitte);
+    const p = this.bildschirmPosition(punkt);
+    const flaeche = this.container.getBoundingClientRect();
+    const frei = this.#freiBereich() ?? { oben: 0, unten: 0 };
+    const { links, rechts } = this.#seitenRand();
+    const halb = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * this.kamera.position.distanceTo(punkt);
+    const r = ((radius / halb) * flaeche.height) / 2;
+    const x = p.x - flaeche.left;
+    const y = p.y - flaeche.top;
+    const weit = r + rand;
+    return p.sichtbar && r >= mindest && y - weit >= frei.oben && y + weit <= flaeche.height - frei.unten && x - weit >= links && x + weit <= flaeche.width - rechts;
+  }
+
   /** „Rücke ins Freie“: Liegt der Weltpunkt unter der Karte oder dem Blatt (oder am Rand), wird die Kamera so
    *  verschoben, dass er in der Mitte des freien Bereichs liegt – nur Pan, kein Zoom, keine Drehung, weich (bei
    *  reduzierter Bewegung sofort). Liegt er schon frei, geschieht nichts. true, wenn verschoben wurde. */

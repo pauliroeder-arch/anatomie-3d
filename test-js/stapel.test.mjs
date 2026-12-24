@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mische, neuerStapel, aktuelle, beantworte, fertig, standText } from "../app/js/stapel.js";
+import { mische, neuerStapel, aktuelle, anteil, beantworte, fertig, offene, standText } from "../app/js/stapel.js";
 
 /** Fester Zufall: wiederholbare Folge in [0, 1). */
 function festerZufall() {
@@ -33,40 +33,65 @@ test("neuerStapel: 25 offene → 10 verschiedene, 3 offene → 3", () => {
   assert.equal(neuerStapel(ids(25), festerZufall(), 5).reihe.length, 5);
 });
 
-test("Runde: eine falsche kommt wieder, bis sie richtig ist", () => {
-  const zufall = festerZufall();
-  let s = neuerStapel(ids(25), zufall);
-  const erste = [...s.reihe];
-  assert.equal(standText(s), "Frage 1 von 10");
-  for (let i = 0; i < 10; i++) {
-    assert.equal(aktuelle(s), erste[i]);
-    s = beantworte(s, i !== 3, zufall);
+test("Runde: eine falsche kommt genau einmal wieder", () => {
+  for (const zweites of [true, false]) {
+    const zufall = festerZufall();
+    let s = neuerStapel(ids(25), zufall);
+    const erste = [...s.reihe];
+    assert.equal(standText(s), "Frage 1 von 10");
+    for (let i = 0; i < 10; i++) {
+      assert.equal(aktuelle(s), erste[i]);
+      s = beantworte(s, i !== 3, zufall);
+    }
+    assert.equal(s.durchgang, 2);
+    assert.equal(aktuelle(s), erste[3]);
+    assert.equal(standText(s), "Wiederholung · noch 1");
+    assert.equal(fertig(s), false);
+    assert.deepEqual(offene(s), [], "vor dem Ende gilt noch nichts als offen");
+    s = beantworte(s, zweites, zufall);
+    assert.equal(fertig(s), true, "nach der Wiederholung ist Schluss, auch wenn sie falsch war");
+    assert.equal(aktuelle(s), null);
+    assert.equal(s.ersterVersuchRichtig, 9);
+    assert.deepEqual(offene(s), zweites ? [] : [erste[3]]);
+    assert.equal(standText(s), "Stapel geschafft");
   }
-  assert.equal(s.durchgang, 2);
-  assert.equal(aktuelle(s), erste[3]);
-  assert.equal(standText(s), "Wiederholung: noch 1");
-  assert.equal(fertig(s), false);
-  s = beantworte(s, false, zufall);
-  assert.equal(s.durchgang, 3, "jede zu Ende gegangene Reihe mit Falschen ist ein neuer Durchgang");
-  assert.equal(aktuelle(s), erste[3]);
-  assert.equal(standText(s), "Wiederholung: noch 1");
-  assert.equal(fertig(s), false);
-  s = beantworte(s, true, zufall);
-  assert.equal(fertig(s), true);
-  assert.equal(aktuelle(s), null);
-  assert.equal(s.ersterVersuchRichtig, 9);
-  assert.equal(standText(s), "Stapel geschafft");
 });
 
-test("standText: Frage x von n, Wiederholung: noch k", () => {
+test("Runde: durchgehend falsch endet nach genau zwei Durchgängen, alles bleibt offen", () => {
+  const zufall = festerZufall();
+  let s = neuerStapel(ids(25), zufall);
+  let n = 0;
+  while (!fertig(s) && n < 100) (s = beantworte(s, false, zufall)), n++;
+  assert.equal(n, 20);
+  assert.equal(s.ersterVersuchRichtig, 0);
+  assert.deepEqual([...offene(s)].sort(), [...new Set(offene(s))].sort());
+  assert.equal(offene(s).length, 10);
+});
+
+test("anteil: jede Antwort bringt den Balken voran, nie zurück, am Ende ist er voll", () => {
+  for (const muster of [() => true, () => false, (i) => i % 3 !== 0, (i) => i > 6]) {
+    const zufall = festerZufall();
+    let s = neuerStapel(ids(25), zufall);
+    let vorher = anteil(s);
+    assert.equal(vorher, 0);
+    for (let i = 0; !fertig(s); i++) {
+      s = beantworte(s, muster(i), zufall);
+      assert.ok(anteil(s) > vorher, `Antwort ${i}: ${vorher} → ${anteil(s)}`);
+      vorher = anteil(s);
+    }
+    assert.equal(vorher, 1);
+  }
+});
+
+test("standText: Frage x von n, Wiederholung · noch k", () => {
   const zufall = festerZufall();
   let s = neuerStapel(ids(10), zufall);
   for (let i = 0; i < 3; i++) s = beantworte(s, true, zufall);
   assert.equal(standText(s), "Frage 4 von 10");
   for (let i = 0; i < 7; i++) s = beantworte(s, false, zufall);
-  assert.equal(standText(s), "Wiederholung: noch 7");
+  assert.equal(standText(s), "Wiederholung · noch 7");
   s = beantworte(s, true, zufall);
-  assert.equal(standText(s), "Wiederholung: noch 6");
+  assert.equal(standText(s), "Wiederholung · noch 6");
 });
 
 test("beantworte: alle richtig im ersten Durchgang → fertig, kein zweiter Durchgang", () => {

@@ -2,6 +2,7 @@
 import { ART_NAME, frageRichtig } from "./quiz.js";
 import { fettTeile } from "./text.js";
 import { NOTEN } from "./leitner.js";
+import { sperreKurz } from "./antwortblatt.js";
 
 const WORT = { ja: "✓ richtig", nein: "✗ falsch", offen: "… offen" };
 const GESAMT = { true: "Richtig", false: "Noch nicht ganz", null: "Selbst bewerten" };
@@ -184,10 +185,11 @@ function baueNoten(neu, element, { note, beiNote }) {
   return reihe;
 }
 
-/** Wertung: je Feld Antwort, Lösung, Hinweis und das Urteil als Wort und Symbol; darunter das Gesamtergebnis, die ganze
- *  Karte und die Knöpfe. beiWertung(feldname, richtig) für jede Selbst- und Umkehr-Wertung. `bewertung` =
- *  { note, beiNote(id) }: vier Knöpfe „Nochmal“ bis „Leicht“, der gewählte ist `note` (null = keiner). `aufgleiten`
- *  lässt die Ergebnisse beim ersten Zeigen aufgleiten (nicht beim Neuzeichnen nach einer Wahl). */
+/** Wertung: je Feld eine Zeile aus Name, Urteil in Wort und Symbol und der Umkehr („doch richtig“); die Lösung (und was
+ *  eingegeben wurde) steht nur unter Falschem und Offenem. Darunter die ganze Karte und die Knöpfe. beiWertung(feldname,
+ *  richtig) für jede Selbst- und Umkehr-Wertung. `bewertung` = { note, beiNote(id) }: vier Knöpfe „Nochmal“ bis „Leicht“,
+ *  der gewählte ist `note` (null = keiner). `aufgleiten` lässt die Ergebnisse beim ersten Zeigen aufgleiten (nicht beim
+ *  Neuzeichnen nach einer Wahl). */
 export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeilen = [], knoepfe = [], bewertung = null, aufgleiten = false }) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
@@ -204,14 +206,11 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     const block = neu("section", "quiz-ergebnis");
     block.dataset.feld = feld.name;
     block.dataset.richtig = stand;
-    block.append(
-      neu("h3", "", feld.titel),
-      neu("p", "quiz-wort", WORT[stand]),
-      neu("p", "", `Deine Antwort: ${wertung.antwort.trim() ? wertung.antwort : "—"}`),
-      neu("p", "", `Lösung: ${feld.loesung}`),
-    );
-    if (wertung.hinweis) block.append(neu("p", "quiz-hinweiszeile", wertung.hinweis));
-    const urteile = neu("div", "quiz-knoepfe");
+    // Richtig, aber nicht vollständig (Nerv: 4 von 8 Muskeln): das steht in derselben Zeile
+    const [, genannt, alle] = wertung.hinweis.match(/^(\d+) von (\d+) genannt/) ?? [];
+    const teilweise = wertung.richtig === true && genannt !== alle ? ` · ${genannt} von ${alle}` : "";
+    block.append(neu("h3", "", feld.titel), neu("p", "quiz-wort", WORT[stand] + teilweise));
+    const urteile = neu("div", "quiz-urteile");
     const urteil = (text, richtig) =>
       knopf(neu, text, () => {
         beiWertung(feld.name, richtig);
@@ -221,6 +220,11 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     if (wertung.richtig === null) urteile.append(urteil("✓ richtig", true), urteil("✗ falsch", false));
     else urteile.append(urteil(wertung.richtig ? "doch falsch" : "doch richtig", !wertung.richtig));
     block.append(urteile);
+    if (wertung.richtig !== true) {
+      block.append(neu("p", "quiz-loesung", `Lösung: ${feld.loesung}`));
+      if (wertung.antwort.trim() && wertung.eingegeben !== false) block.append(neu("p", "quiz-antwort", `Deine Antwort: ${wertung.antwort}`));
+      if (wertung.hinweis) block.append(neu("p", "quiz-hinweiszeile", wertung.hinweis));
+    }
     return block;
   });
 
@@ -240,6 +244,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
   for (const { text, aktion, gesperrt } of knoepfe) {
     const k = knopf(neu, text, () => aktion({ karte }));
     k.disabled = Boolean(gesperrt);
+    if (text === "Weiter") k.className = "haupt";
     unten.append(k);
   }
   const rolle = neu("div", "quiz-rolle"); // nur die Ergebnisse scrollen, Kopf und Fuß stehen fest
@@ -255,12 +260,18 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
   delete element.dataset.mehrfach;
   element.replaceChildren(kopf, rolle, fuss);
   element.hidden = false;
+  if (aufgleiten) sperreKurz(fuss); // Doppeltipp auf den letzten Teil springt nicht über die Auflösung hinweg
   titel.focus({ preventScroll: true });
 }
 
-/** Ende eines Stapels: Ergebnis des ersten Versuchs, Gesamtstand und die Wege weiter. Ist alles geschafft, gibt es statt
- *  „Nächste 10“ ein „Von vorn“ mit Rückfrage. */
-export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft, fokus = "", beendenText = "" }, { beiNaechste, beiBeenden, beiVonVorn }) {
+/** Ende eines Stapels: Bilanz des ersten Versuchs, was auch in der Wiederholung noch nicht saß (`fehler` = [{ key, text }],
+ *  antippbar) und die Wege weiter. Gefüllt ist nur der nächste Schritt: Tagesziel erreicht → „Fertig für heute“, sonst
+ *  „Weiter üben (n)“ (n = `weitere`, die echte Anzahl). Ist alles geschafft, gibt es „Von vorn“ mit Rückfrage. */
+export function zeigeStapelEnde(
+  element,
+  { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft, fehler = [], weitere = 0, zielErreicht = false, fokus = "", beendenText = "" },
+  { beiNaechste, beiFehler, beiStruktur, beiFertig, beiBeenden, beiVonVorn },
+) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
   const titel = neu("h2", "", allesGeschafft ? "Alles geschafft" : "Stapel geschafft");
@@ -268,27 +279,53 @@ export function zeigeStapelEnde(element, { ersterVersuchRichtig, anzahl, geschaf
   kopf.append(titel);
   const zeilen = [];
   if (!allesGeschafft) zeilen.push(neu("p", "quiz-gesamt", `Beim ersten Versuch richtig: ${ersterVersuchRichtig} von ${anzahl}`));
+  if (fehler.length) {
+    const ueberschrift = neu("h3", "quiz-fehler-titel", "Das saß noch nicht:");
+    const liste = neu("ul", "quiz-fehler");
+    for (const { key, text } of fehler) {
+      const li = neu("li");
+      li.append(knopf(neu, text, () => beiStruktur(key)));
+      liste.append(li);
+    }
+    zeilen.push(ueberschrift, liste);
+  }
   zeilen.push(neu("p", "quiz-stand-gesamt", `${fokus ? `${fokus}: ` : ""}${geschafft} von ${gesamt} geschafft`));
-  const knoepfe = neu("div", "quiz-knoepfe");
+  const rolle = neu("div", "quiz-rolle");
+  rolle.append(...zeilen);
+
+  const wege = [];
+  if (zielErreicht) wege.push(knopf(neu, "Fertig für heute", beiFertig));
+  if (weitere) wege.push(knopf(neu, `Weiter üben (${weitere})`, beiNaechste));
+  if (fehler.length) wege.push(knopf(neu, fehler.length === 1 ? "Noch mal den 1 Fehler" : `Noch mal die ${fehler.length} Fehler`, beiFehler));
+  if (!zielErreicht) {
+    const beenden = knopf(neu, beendenText || (fokus ? "Fokus beenden" : "Abfrage beenden"), beiBeenden);
+    if (!beendenText) beenden.classList.add("quiz-ende-runde"); // dasselbe wie der Knopf in der Quiz-Leiste
+    wege.push(beenden);
+  }
   if (allesGeschafft) {
     const vonVorn = neu("button", "", "Von vorn");
     vonVorn.type = "button";
     mitRueckfrage(vonVorn, "Wirklich zurücksetzen?", beiVonVorn);
-    knoepfe.append(vonVorn);
-  } else {
-    knoepfe.append(knopf(neu, "Nächste 10", beiNaechste));
+    wege.push(vonVorn);
   }
-  knoepfe.append(knopf(neu, beendenText || (fokus ? "Fokus beenden" : "Abfrage beenden"), beiBeenden));
+  wege[0].classList.add("haupt");
+  const fuss = neu("div", "quiz-fuss");
+  const knoepfe = neu("div", "quiz-knoepfe");
+  knoepfe.append(...wege);
+  fuss.append(knoepfe);
   element.dataset.quiz = "ende";
   delete element.dataset.art;
   delete element.dataset.mehrfach;
-  element.replaceChildren(kopf, ...zeilen, knoepfe);
+  element.classList.remove("voll");
+  element.replaceChildren(kopf, rolle, fuss);
   element.hidden = false;
+  sperreKurz(fuss); // Doppeltipp auf „Weiter“ startet nicht gleich die nächste Runde
   titel.focus({ preventScroll: true });
 }
 
 /** Quiz-Inhalt aus der Karte nehmen und sie verbergen. */
 export function verbergeQuiz(element) {
+  delete element.dataset.liste;
   delete element.dataset.quiz;
   delete element.dataset.art;
   delete element.dataset.mehrfach;
