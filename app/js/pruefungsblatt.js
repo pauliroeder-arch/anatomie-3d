@@ -286,6 +286,40 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     tippVorher = undefined;
   }
 
+  // ---------- Am Knochen zeigen ----------
+  let zeiger = null; // aus ansatzuebung.js, beim ersten Gespräch geladen
+  let amKnochen = false;
+  const eintragZu = (a) => ({ name: a.struktur.id.replace(/-[rl]$/, ""), art: a.schritt.ansatz, struktur: a.struktur });
+  async function starteKnochen(a) {
+    atlas.waehle?.(null, { karte: false });
+    await atlas.zeigeEbene?.("knochen", true);
+    if (lauf?.aktuell !== a || lauf.rueck) return; // inzwischen weitergetippt
+    amKnochen = true;
+    zeiger.frage(eintragZu(a), {
+      beiTipp: (tipp) => loeseKnochen(a, tipp),
+      beiDaneben: () => {
+        const h = el("pruefung-zeige-hinweis");
+        if (h) h.textContent = "Daneben – tippe auf einen Knochen.";
+      },
+    });
+  }
+  function loeseKnochen(a, tipp) {
+    if (lauf?.aktuell !== a || lauf.rueck) return;
+    amKnochen = true;
+    const eintrag = eintragZu(a);
+    const { urteil, statt, fliegHin } = zeiger.loese(eintrag, tipp);
+    lauf.rueck = lauf.p.knochenErgebnis({ richtig: urteil.richtig, urteil: tipp ? urteil.text : "Hier liegt es", statt });
+    zeichneGespraech();
+    fliegHin();
+  }
+  /** Zurück zum ganzen Modell; die Tipps bleiben bis zum Ende des Gesprächs gesperrt. */
+  function verlasseKnochen() {
+    if (!amKnochen) return;
+    amKnochen = false;
+    zeiger.raeumeAuf();
+    atlas.setzeTippZiel?.(() => {});
+  }
+
   // ---------- Muskelgruppen aufzählen ----------
   let alleGruppen = null;
   let muskelnamen = null;
@@ -337,7 +371,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (termin) liste = strukturen.filter((s) => imStoff(termin, s, gruppeVon(s))).map(schluessel);
     const zuerst = probe ? [...idsVonKey.keys()].filter((k) => wackelt(k)) : [];
     const gruppen = gruppenFuer(liste).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
-    const plan = planeGespraech({ strukturen, schluesselListe: liste, zuerst, gruppen, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !wahl.zuZweit });
+    // „Zeigen Sie mir den Ansatz am Knochen“: nur allein und nur, wenn die Flächen da sind
+    zeiger ??= wahl.zuZweit || !atlas.viewer ? null : ((await atlas.ansatzuebung?.ladeZeiger?.().catch(() => null)) ?? null);
+    const knochenArten = !wahl.zuZweit && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
+    if (!offen) return; // beim Laden geschlossen
+    const plan = planeGespraech({ strukturen, schluesselListe: liste, zuerst, gruppen, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !wahl.zuZweit, knochenArten });
     if (!plan.length) {
       meldung.textContent = "Dazu gibt es noch kein Gespräch – wähle ein anderes Thema.";
       return;
@@ -454,6 +492,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     }
     teile.push(frage);
     if (a.schritt.art === "zeigen") teile.push(...zeigenTeile(a));
+    else if (a.schritt.art === "knochen") teile.push(...knochenTeile(a));
     else teile.push(...(lauf.zuZweit ? urteilTeile(a) : antwortTeile(a)));
     if (lauf.rueck) teile.push(rueckmeldung(lauf.rueck, a));
     inhalt.replaceChildren(...teile);
@@ -461,6 +500,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     el("pruefung-titel").textContent = "Mündliche Prüfung";
     zeitBand();
     const gruppe = a.schritt.art === "gruppe";
+    if (a.schritt.art !== "knochen") verlasseKnochen();
     if (!gruppe) atlas.viewer?.zeigeRollen?.(null);
     else if (lauf.rueck) zeigeGenannte(a.schritt, a.schritt.erkenne(lauf.rueck.antwort), true);
     if (!lauf.rueck) {
@@ -470,6 +510,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       else if (a.schritt.art === "frei" && s.typ === "punkt") zeigeStruktur(s);
       if (!lauf.zuZweit) sprich(a.schritt.frage);
       if (a.schritt.art === "zeigen") starteZeigen(a);
+      else if (a.schritt.art === "knochen") starteKnochen(a);
       else el("pruefung-antwort")?.focus({ preventScroll: true });
     }
   }
@@ -491,6 +532,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (a.zugabe) reihe.append(ueberspringen());
     teile.push(hinweis, reihe);
     return teile;
+  }
+
+  function knochenTeile(a) {
+    if (lauf.rueck) return [];
+    const hinweis = bau("p", "pruef-hinweis", "Tippe dort auf den Knochen. Drehen und zoomen darfst du.");
+    hinweis.id = "pruefung-zeige-hinweis";
+    hinweis.setAttribute("role", "status");
+    const reihe = bau("div", "pruef-knoepfe");
+    reihe.append(knopf("Weiß ich nicht", "pruef-leise", () => loeseKnochen(a, null), { id: "pruefung-weiss-nicht" }));
+    if (a.zugabe) reihe.append(ueberspringen());
+    return [hinweis, reihe];
   }
 
   const ueberspringen = () => knopf("Zur Übersicht", "pruef-leise", () => vorzeitig(), { id: "pruefung-ueberspringen" });
@@ -760,6 +812,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
 
   // ---------- Ende ----------
   function zeichneEnde() {
+    verlasseKnochen();
     zeigen.abbrechen();
     gibTippsFrei();
     stoppeSprache();
@@ -873,6 +926,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       lauf.mic?.beenden?.();
       lauf = null;
     } else if (lauf) lauf = null;
+    verlasseKnochen();
     zeigen.abbrechen();
     gibTippsFrei();
     stoppeSprache();

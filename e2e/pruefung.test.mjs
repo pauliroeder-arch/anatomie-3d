@@ -534,3 +534,42 @@ test("Bewegung: „Welche Muskeln arbeiten bei …?“ zählt Hauptmuskeln, Mits
   assert.equal(await seite.locator("#pruefung-rueck .pruef-feld").getAttribute("data-sicher"), "ja");
   sauber(g);
 });
+
+test("Am Knochen: Tipp auf die Fläche zählt, danach ist das ganze Modell wieder da und ein Tipp wählt nichts", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0.3 }); // zeigen, erzählen, am Knochen zeigen
+  const { seite } = g;
+  await startePruefung(seite, { dauer: 10 });
+  const art = () => seite.evaluate(() => window.__atlas.pruefung.aktuell()?.schritt.art ?? null);
+  const ueberspringe = async () => {
+    const erzaehlt = (await art()) === "erzaehlen";
+    await seite.locator("#pruefung-weiss-nicht").click();
+    if (!erzaehlt) await seite.locator("#pruefung-weiter").click();
+  };
+  for (let i = 0; i < 30 && (await art()) !== "knochen"; i++) await ueberspringe();
+  assert.match(await seite.locator("#pruefung-frage").innerText(), /^Zeigen Sie mir den (Ursprung|Ansatz) des M\.\s.+ am Knochen\.$/);
+  // Einen Punkt der Fläche auf den Bildschirm rechnen und dort tippen
+  const ort = await seite.evaluate(async () => {
+    const atlas = window.__atlas, a = atlas.pruefung.aktuell(), modell = await atlas.ansaetze.lade();
+    await new Promise((f) => setTimeout(f, 1500)); // Ebene und Kameraflug
+    const name = a.struktur.id.replace(/-[rl]$/, "");
+    const flaeche = document.getElementById("pruefung").getBoundingClientRect();
+    for (let y = 90; y < flaeche.top - 8; y += 6) {
+      for (let x = 20; x < innerWidth - 20; x += 6) {
+        const tr = atlas.viewer.strahl(x, y)[0];
+        if (tr && modell.abstand(name, a.schritt.ansatz, tr.punkt).cm <= 0.3 && document.elementFromPoint(x, y)?.tagName === "CANVAS") return { x, y };
+      }
+    }
+    return null;
+  });
+  assert.ok(ort, "die gefragte Fläche liegt frei über dem Blatt");
+  await seite.touchscreen.tap(ort.x, ort.y);
+  await seite.locator("#pruefung-rueck").waitFor();
+  assert.match(await seite.locator("#pruefung-rueck").innerText(), /Sehr gut: /);
+  assert.equal(await seite.evaluate(() => window.__atlas.ansaetze.lade().then((m) => m.gruppe.visible)), true, "die Fläche leuchtet");
+  await seite.locator("#pruefung-weiter").click();
+  await seite.waitForFunction(() => window.__atlas.pruefung.aktuell()?.schritt.art !== "knochen");
+  assert.equal(await seite.evaluate(() => window.__atlas.ansaetze.lade().then((m) => m.gruppe.visible)), false);
+  await seite.touchscreen.tap(ort.x, ort.y);
+  assert.equal(await seite.locator("#karte").isVisible(), false);
+  sauber(g);
+});

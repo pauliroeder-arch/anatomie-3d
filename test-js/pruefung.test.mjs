@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { baueBewertungskontext } from "../app/js/bewertung.js";
 import { schluessel } from "../app/js/pruefen.js";
-import { teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE, gruppenGespraech, erzaehlFrage } from "../app/js/pruefung.js";
+import { knochenFrage, teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE, gruppenGespraech, erzaehlFrage } from "../app/js/pruefung.js";
 import { baueMuskelnamen, bewegungsgruppen, erkenneMuskeln, muskelgruppen } from "../app/js/aufzaehlen.js";
 
 import { normalisiereBewegungen } from "../app/js/bewegung.js";
@@ -478,4 +478,32 @@ test("Bewegungsfragen: Teile eines Muskels, die verschieden arbeiten, zählen al
     for (const n of haupt) assert.ok(!g.mit.has(n) && !g.gegen.has(n), `${g.titel}: ${n}`);
     for (const n of g.mit) assert.ok(!g.gegen.has(n), `${g.titel}: ${n}`);
   }
+});
+
+// ---------------------------------------------------------------- Am Knochen zeigen
+test("Am Knochen: nach U, A, I „Zeigen Sie mir den Ansatz am Knochen“, nur wo es Flächen gibt; zählt mit und kommt in die Zugabe", () => {
+  const knochen = { knochenArten: (x) => (x.id.startsWith("psoas-major") ? "a" : "") };
+  const g = laufe([psoasPlan({ ...knochen, zufall: () => 0.3 })]);
+  const schritte = schritteFuer(s("psoas-major-r"), { ...opt(() => 0.3), ...knochen });
+  assert.deepEqual(ids(schritte), ["zeigen", "uai", "knochen", "funktion", "klinik"]);
+  assert.equal(schritte[2].frage, "Zeigen Sie mir den Ansatz des M.\u00a0psoas major am Knochen.");
+  assert.ok(!ids(schritteFuer(s("sartorius-r"), { ...opt(() => 0.3), ...knochen })).includes("knochen"));
+  assert.ok(!ids(schritteFuer(s("psoas-major-r"), { ...opt(() => 0.6), ...knochen })).includes("knochen"));
+  g.zeigenErgebnis({ richtig: true });
+  g.weiter();
+  g.antworte(PSOAS);
+  g.weiter();
+  assert.equal(g.antworte("Trochanter minor"), null, "hier wird getippt, nicht geschrieben");
+  const r = g.knochenErgebnis({ richtig: false, urteil: "Noch nicht", statt: "Getippt: Tibia" });
+  assert.equal(r.sicher, false);
+  assert.match(r.felder[0].zeilen[0].text, /^Noch nicht: Trochanter minor/);
+  assert.equal(r.felder[0].zeilen[1].text, "Getippt: Tibia");
+  assert.equal(knochenFrage({ latein: "Mm. rhomboidei" }, "u"), "Zeigen Sie mir den Ursprung der Mm.\u00a0rhomboidei am Knochen.");
+  assert.equal(knochenFrage({ latein: "Platysma" }, "a"), "Zeigen Sie mir den Ansatz am Knochen: Platysma.");
+  while (!g.aktuell().zugabe) {
+    g.weiter();
+    if (!g.aktuell().zugabe) g.weissNicht();
+  }
+  assert.equal(g.aktuell().schritt.frage, "Zeigen Sie mir den Ansatz des M.\u00a0psoas major am Knochen.", "der Name steht nur einmal");
+  assert.match(g.weissNicht().felder[0].zeilen[0].text, /^Hier liegt es: Trochanter minor/);
 });

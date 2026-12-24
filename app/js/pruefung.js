@@ -13,12 +13,12 @@ export const GENERALPROBE = 30;
 export const URTEILE = { sass: 2, luecke: 1, fehlt: 0 };
 export const STANDARD_DAUER = 10;
 /** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
-export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45 };
+export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25 };
 /** Vor der Übersicht kommen höchstens so viele verpatzte Teilfragen noch einmal. */
 export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen" };
 
 const MARKEN = /(?:\b(Ursprung|Urspr(?:ü|ue)nge|entspringt|Ansatz|Ans(?:ä|ae)tze|setzt\s+an|inseriert|Innervation|innerviert)\b|(?:^|[\s,;.])([UAI])\s*:)\s*:?/gi;
 const MARKE_FELD = (m) => {
@@ -131,6 +131,13 @@ export function erzaehlFrage({ latein }) {
   return `Was wissen Sie hierüber: ${latein}?`;
 }
 
+/** „Zeigen Sie mir den Ansatz des M. psoas major am Knochen.“ Der Name steht dabei, denn der Muskel ist dann nicht zu sehen. */
+export function knochenFrage({ latein }, ansatz) {
+  const was = `Zeigen Sie mir den ${ansatz === "u" ? "Ursprung" : "Ansatz"}`;
+  const wessen = /^M\. /.test(latein) ? "des" : /^Mm\. /.test(latein) ? "der" : null;
+  return wessen ? `${was} ${wessen} ${latein.replace(/^(Mm?\.) /, "$1\u00a0")} am Knochen.` : `${was} am Knochen: ${latein}.`;
+}
+
 // ---------------------------------------------------------------- Gesprächsfolge je Struktur
 
 /** Frage nach Ursprung/Ansatz/Innervation (oder dem, was nach „schon genannt“ noch fehlt). */
@@ -141,8 +148,9 @@ const hatBegriffe = (struktur, feld, kontext) => kernbegriffe(struktur, feld, ko
 
 /** Die Schritte, die ein Prüfer zu dieser Struktur stellen kann. Jeder Schritt: `{ id, art, felder?, frage, … }`.
  *  `art`: zeigen | erkennen | uai | punkt | frei | liste. Nur, wofür Daten da sind. `zufall` entscheidet zwischen
- *  „Zeigen Sie mir …“ und „Was ist das?“. `erzaehlen`: Jeder zweite Muskel beginnt mit einer offenen Frage. `optionen`: nachId, kontext, engstellen (Liste), partnerVon(struktur) → Strukturen. */
-export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partnerVon, erzaehlen = false, zufall = Math.random }) {
+ *  „Zeigen Sie mir …“ und „Was ist das?“. `erzaehlen`: Jeder zweite Muskel beginnt mit einer offenen Frage.
+ *  `knochenArten(struktur)` → „u“, „a“, „ua“ oder leer: bei jedem zweiten danach „Zeigen Sie mir den Ansatz … am Knochen“. `optionen`: nachId, kontext, engstellen (Liste), partnerVon(struktur) → Strukturen. */
+export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, zufall = Math.random }) {
   const schritte = [];
   const nameText = struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein;
   if (struktur.typ !== "punkt" && struktur.typ !== "teil" && istZeigbar(struktur) && zufall() < 0.7) {
@@ -159,6 +167,11 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     }
     if (felder.length) {
       schritte.push({ id: "uai", art: "uai", felder, frage: uaiFrage(felder) });
+    }
+    const arten = knochenArten?.(struktur) ?? "";
+    if (arten && zufall() < 0.5) {
+      const ansatz = arten[Math.floor(zufall() * arten.length)];
+      schritte.push({ id: "knochen", art: "knochen", feld: "knochen", ansatz, frage: knochenFrage(struktur, ansatz) });
     }
     if (funktion) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: "Welche Funktion hat der Muskel?" });
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Und was ist klinisch wichtig, was passiert bei Ausfall oder Überlastung?" });
@@ -246,7 +259,7 @@ export function loesung(struktur, schritt) {
  *  Strukturen ohne mehr als einen Schritt zählen nur, wenn nichts Besseres da ist (Knochen ohne Gelenkpartner).
  *  `gruppen`: Gespräche aus `gruppenGespraech`; das erste kommt als zweites dran, das nächste in der Mitte.
  *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false }) {
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -258,7 +271,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
   const kandidaten = [];
   for (const [key, s] of vertreter) {
     if (erlaubt && !erlaubt.has(key)) continue;
-    const schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, erzaehlen, zufall });
+    const schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, erzaehlen, knochenArten, zufall });
     if (schritte.length < 2) continue; // nur Name: kein Gespräch
     kandidaten.push({ key, struktur: s, schritte });
   }
@@ -297,6 +310,11 @@ export function zeilenAus(r, feld) {
     if (r.fehlt.length) z.push({ art: "luecke", text: `${r.fehlt.length === 1 ? "Fehlt" : "Fehlen"}: ${namen(r.fehlt)}` });
     if (r.mit?.length) z.push({ art: "getroffen", text: `Auch richtig: ${namen(r.mit.map((begriff) => ({ begriff })))} ${r.mit.length === 1 ? "hilft" : "helfen"} mit` });
     for (const u of r.ueberzaehlig) z.push({ art: "ueberzaehlig", text: `${namen([u])}: ${u.hinweis}` });
+    return z;
+  }
+  if (feld === "knochen") {
+    z.push({ art: r.sicher ? "getroffen" : "luecke", text: `${r.urteil}: ${[...r.getroffen, ...r.fehlt][0].begriff}` });
+    if (r.statt) z.push({ art: "ueberzaehlig", text: r.statt });
     return z;
   }
   for (const g of r.getroffen.filter((x) => x.pflicht !== false)) z.push({ art: "getroffen", text: g.begriff });
@@ -429,7 +447,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   /** Antwort auf den aktuellen Schritt (frei/uai/erkennen/liste). Ergebnis: Rückmeldung oder `{ nachhaken: true }`. */
   function antworte(text) {
     const a = aktuell();
-    if (!a || a.schritt.art === "zeigen") return null;
+    if (!a || ["zeigen", "knochen"].includes(a.schritt.art)) return null;
     const { struktur, schritt: s } = a;
     if (s.art === "erzaehlen") return erzaehle(a, String(text ?? ""));
     let ergebnisse = [];
@@ -496,6 +514,16 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     return abschliesse(a, "", [{ feld: "name", r }], { zeigen: true });
   }
 
+  /** Tipp auf den Knochen (ansatzuebung.js): `urteil` („Sehr gut“, „Noch nicht“ …), `statt` = Satz dazu. Genannt wird die Kartenzeile. */
+  function knochenErgebnis({ richtig, urteil, statt = "" }) {
+    const a = aktuell();
+    if (!a || a.schritt.art !== "knochen") return null;
+    const text = kartenzeilen(a.struktur, a.schritt.ansatz.toUpperCase()).zeilen.map((z) => z.replace(/^[UA]:\s*/, "")).join(" ");
+    const da = [{ begriff: text, pflicht: true }];
+    const r = { getroffen: richtig ? da : [], fehlt: richtig ? [] : da, teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [], sicher: richtig, anteil: richtig ? 1 : 0, urteil, statt };
+    return abschliesse(a, "", [{ feld: "knochen", r }]);
+  }
+
   /** „Zu zweit“: Urteil der prüfenden Person (Schlüssel aus `URTEILE`) statt einer gelesenen Antwort. */
   function urteile(urteil) {
     const a = aktuell();
@@ -510,6 +538,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     const a = aktuell();
     if (!a) return null;
     if (a.schritt.art === "zeigen") return zeigenErgebnis({ richtig: false, hilfe: true });
+    if (a.schritt.art === "knochen") return knochenErgebnis({ richtig: false, urteil: "Hier liegt es" });
     return antworte("");
   }
 
@@ -622,7 +651,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   /** Ist die Zugabe bei ihrer letzten Frage? */
   const letzteZugabe = () => Boolean(zugabe) && zugabe.n + 1 >= zugabe.liste.length;
 
-  return { aktuell, antworte, vorschau, letzteZugabe, urteile, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
+  return { aktuell, antworte, vorschau, letzteZugabe, knochenErgebnis, urteile, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
 }
 
 /** Text für die ausführliche Rückmeldung (`sample`): nur Frage, Antwort und Kartenzeilen mit Quellen. */

@@ -78,14 +78,85 @@ export function kartenStelle(strukturen, { name, art }, tipp) {
     s.anker?.some((a) => Math.hypot(a[0] - x, a[1] - y, a[2] - z) <= Math.max(s.radius ?? 0, NAH_CM / 100))) ?? null;
 }
 
+/** Das Zeigen am Knochen selbst, ohne Karte: für die Übung und die mündliche Prüfung. `eintrag` = { name, art, struktur },
+ *  `modell` aus ansaetze.js. Tipps nimmt es über `atlas.setzeTippZiel` an; wer es benutzt, stellt sie danach zurück. */
+export function erstelleKnochenZeiger({ atlas, modell, isoliereZurueck }) {
+  const alleKnochen = () => [...atlas.viewer.objekte].filter(([, netz]) => netz.userData.ebene === "knochen").map(([id]) => id);
+
+  /** Getroffener Knochenpunkt. Am Rand eines Knochens rutscht der Strahl leicht nach hinten durch: Liegt die gefragte
+   *  Fläche sichtbar unter dem Finger, zählt sie. */
+  function triff({ x, y }, { name, art }) {
+    const strahl = (dx, dy) => atlas.viewer.strahl(x + dx, y + dy)[0];
+    const genau = (t) => t && modell.abstand(name, art, t.punkt).cm <= GENAU_CM;
+    const mitte = strahl(0, 0);
+    if (genau(mitte)) return mitte;
+    for (let i = 0; i < 8; i += 1) {
+      const t = strahl(FINGER_PX * Math.cos((i * Math.PI) / 4), FINGER_PX * Math.sin((i * Math.PI) / 4));
+      if (genau(t)) return t;
+    }
+    return mitte;
+  }
+
+  function nurKnochen() {
+    modell.verberge();
+    atlas.viewer.zeigeAnsaetze(alleKnochen(), null);
+  }
+  return {
+    nurKnochen,
+    /** Skelett zeigen, zur Gegend fliegen, auf den Tipp warten: `beiTipp(tipp)`, neben die Knochen `beiDaneben()`. */
+    frage(eintrag, { beiTipp, beiDaneben }) {
+      nurKnochen();
+      const { region } = eintrag.struktur;
+      const [mitte, radius] = gegendVon(region);
+      const vorn = modell.vorn(eintrag.name, eintrag.art);
+      atlas.viewer.fliegeZuAus({ mitte, radius }, region === "Kurze Fußmuskeln" ? [-0.4, 0.7, 1] : [vorn ? -0.35 : 0.3, 0.08, vorn ? 1 : -1]);
+      atlas.setzeTippZiel((_, ort) => {
+        const treffer = ort && triff(ort, eintrag);
+        if (treffer) beiTipp(treffer);
+        else beiDaneben();
+      });
+    },
+    /** Tipp werten und die richtige Fläche zeigen; `tipp` null: „Weiß ich nicht“. → { urteil, statt: Satz dazu oder "", fliegHin }.
+     *  `fliegHin()` erst rufen, wenn die Karte mit dem Ergebnis steht: Sie bestimmt, was vom Modell frei bleibt. */
+    loese(eintrag, tipp) {
+      const { struktur, art, name } = eintrag;
+      atlas.setzeTippZiel(() => {});
+      const gefragt = tipp ? modell.abstand(name, art, tipp.punkt) : { cm: Infinity, seite: "r" };
+      const andere = tipp ? modell.abstand(name, art === "u" ? "a" : "u", tipp.punkt).cm : Infinity;
+      // Paare gelten beidseits: gewertet und gezeigt wird die Seite, auf die getippt wurde.
+      const f = flaechenVon(`${name}-${gefragt.seite}`);
+      let urteil = beurteile({ cm: gefragt.cm, andere, richtigerKnochen: Boolean(tipp && f[art].includes(tipp.id)) });
+      const stelle = urteil.richtig ? null : kartenStelle(atlas.daten.strukturen, eintrag, tipp);
+      if (stelle) urteil = { text: "Auch richtig", richtig: true, vertauscht: false };
+      const rahmen = modell.zeige({ ...f, arten: [art], tipp: tipp?.punkt ?? null });
+      atlas.viewer.zeigeAnsaetze(f[art], null);
+      const fliegHin = () => {
+        const blick = besterBlick(rahmen.proben, (p, r) => atlas.viewer.verdecktVon(p, r, f[art]), atlas.viewer.blickrichtung());
+        atlas.viewer.fliegeZuAus({ mitte: rahmen.mitte, radius: Math.max(gegendVon(struktur.region)[1] * 0.5, rahmen.radius * 1.5) }, blick);
+      };
+      const getippt = tipp && atlas.struktur(tipp.id)?.latein;
+      const statt = stelle ? `${stelle.latein} – in der 3D-Vorlage nicht eingefärbt.`
+        : urteil.vertauscht ? `Dort liegt der ${art === "u" ? "Ansatz" : "Ursprung"}.`
+          : getippt && !urteil.richtig ? `Getippt: ${getippt}` : "";
+      return { urteil, statt, fliegHin };
+    },
+    raeumeAuf() {
+      modell.verberge();
+      atlas.viewer.zeigeAnsaetze(null);
+      isoliereZurueck();
+    },
+  };
+}
+
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → Modell aus ansaetze.js, `isoliereZurueck()`. */
 export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoliereZurueck, dokument = document, fenster = window, zufall = Math.random }) {
-  let modell = null;
+  let zeiger = null;
   let runde = null; // { fragen, i, richtig, vorherTipp, knochenVorher, hautVorher }
   let frage = null; // { eintrag, gewertet, ausgang }
   let zaehler = 0;
   let alle = null;
   const waehleRoh = atlas.waehle;
+  const ladeZeiger = async () => erstelleKnochenZeiger({ atlas, modell: await ladeModell(), isoliereZurueck });
   const liste = () => (atlas.daten ? (alle ??= fragenAus(atlas.daten.strukturen)) : []);
 
   function neu(tag, klasse, text) {
@@ -124,14 +195,11 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     k.scrollTop = 0;
     k.querySelector("h2")?.focus({ preventScroll: true });
   }
-  const alleKnochen = () => [...atlas.viewer.objekte].filter(([, netz]) => netz.userData.ebene === "knochen").map(([id]) => id);
 
   function stelleFrage() {
     const eintrag = runde.fragen[runde.i];
-    const { struktur, art, name } = eintrag;
+    const { struktur, art } = eintrag;
     frage = { eintrag, gewertet: frage?.eintrag === eintrag && frage.gewertet, ausgang: fortschritt.karte(schluesselVon(eintrag)) };
-    modell.verberge();
-    atlas.viewer.zeigeAnsaetze(alleKnochen(), null);
     const kinder = [];
     if (runde.fragen.length > 1) kinder.push(neu("p", "tast-runde", `Frage ${runde.i + 1} von ${runde.fragen.length}`));
     const text = neu("p", "tast-frage");
@@ -145,41 +213,13 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
       hinweis, aktionen(knopf("Weiß ich nicht", () => loese(null))),
     );
     zeigeKarte("frage", kinder);
-    const [mitte, radius] = gegendVon(struktur.region);
-    const vorn = modell.vorn(name, art);
-    atlas.viewer.fliegeZuAus({ mitte, radius }, struktur.region === "Kurze Fußmuskeln" ? [-0.4, 0.7, 1] : [vorn ? -0.35 : 0.3, 0.08, vorn ? 1 : -1]);
-    atlas.setzeTippZiel((_, ort) => {
-      const treffer = ort && triff(ort, name, art);
-      if (treffer) loese(treffer);
-      else hinweis.textContent = "Daneben – tippe auf einen Knochen.";
-    });
-  }
-
-  /** Getroffener Knochenpunkt. Am Rand eines Knochens rutscht der Strahl leicht nach hinten durch: Liegt die gefragte
-   *  Fläche sichtbar unter dem Finger, zählt sie. */
-  function triff({ x, y }, name, art) {
-    const strahl = (dx, dy) => atlas.viewer.strahl(x + dx, y + dy)[0];
-    const genau = (t) => t && modell.abstand(name, art, t.punkt).cm <= GENAU_CM;
-    const mitte = strahl(0, 0);
-    if (genau(mitte)) return mitte;
-    for (let i = 0; i < 8; i += 1) {
-      const t = strahl(FINGER_PX * Math.cos((i * Math.PI) / 4), FINGER_PX * Math.sin((i * Math.PI) / 4));
-      if (genau(t)) return t;
-    }
-    return mitte;
+    zeiger.frage(eintrag, { beiTipp: loese, beiDaneben: () => (hinweis.textContent = "Daneben – tippe auf einen Knochen.") });
   }
 
   /** Antwort werten (nur die erste zählt für den Lernstand) und auflösen. `tipp` null: „Weiß ich nicht“. */
   function loese(tipp) {
-    const { struktur, art, name } = frage.eintrag;
-    atlas.setzeTippZiel(() => {});
-    const gefragt = tipp ? modell.abstand(name, art, tipp.punkt) : { cm: Infinity, seite: "r" };
-    const andere = tipp ? modell.abstand(name, art === "u" ? "a" : "u", tipp.punkt).cm : Infinity;
-    // Paare gelten beidseits: gewertet und gezeigt wird die Seite, auf die getippt wurde.
-    const f = flaechenVon(`${name}-${gefragt.seite}`);
-    let urteil = beurteile({ cm: gefragt.cm, andere, richtigerKnochen: Boolean(tipp && f[art].includes(tipp.id)) });
-    const stelle = urteil.richtig ? null : kartenStelle(atlas.daten.strukturen, frage.eintrag, tipp);
-    if (stelle) urteil = { text: "Auch richtig", richtig: true, vertauscht: false };
+    const { struktur, art } = frage.eintrag;
+    const { urteil, statt, fliegHin } = zeiger.loese(frage.eintrag, tipp);
     if (!frage.gewertet) {
       frage.gewertet = true;
       const key = schluesselVon(frage.eintrag);
@@ -190,17 +230,11 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
         runde.richtig += 1;
       }
     }
-    const rahmen = modell.zeige({ ...f, arten: [art], tipp: tipp?.punkt ?? null });
-    atlas.viewer.zeigeAnsaetze(f[art], null);
-
     const ergebnis = neu("p", "tast-ergebnis");
     ergebnis.dataset.richtig = urteil.richtig ? "ja" : "nein";
     ergebnis.setAttribute("role", "status");
     ergebnis.append(neu("strong", "", tipp ? urteil.text : "Hier liegt es"));
-    const getippt = tipp && atlas.struktur(tipp.id)?.latein;
-    if (stelle) ergebnis.append(neu("span", "tast-statt", `${stelle.latein} – in der 3D-Vorlage nicht eingefärbt.`));
-    else if (urteil.vertauscht) ergebnis.append(neu("span", "tast-statt", `Dort liegt der ${art === "u" ? "Ansatz" : "Ursprung"}.`));
-    else if (getippt && !urteil.richtig) ergebnis.append(neu("span", "tast-statt", `Getippt: ${getippt}`));
+    if (statt) ergebnis.append(neu("span", "tast-statt", statt));
     const texte = neu("div", "tast-texte");
     texte.append(neu("h3", "", NAME[art]), neu("p", "", kartenText(struktur, art)));
     const weiter = runde.i + 1 < runde.fragen.length;
@@ -209,15 +243,13 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
       aktionen(knopf("Nochmal", () => stelleFrage()), knopf(weiter ? "Weiter" : "Fertig", () => (weiter ? ((runde.i += 1), stelleFrage()) : abschluss()), "tast-haupt")),
       texte,
     ]);
-    const blick = besterBlick(rahmen.proben, (p, r) => atlas.viewer.verdecktVon(p, r, f[art]), atlas.viewer.blickrichtung());
-    atlas.viewer.fliegeZuAus({ mitte: rahmen.mitte, radius: Math.max(gegendVon(struktur.region)[1] * 0.5, rahmen.radius * 1.5) }, blick);
+    fliegHin();
   }
 
   function abschluss() {
     const { richtig, fragen, aus } = runde;
     if (fragen.length === 1) return beende();
-    modell.verberge();
-    atlas.viewer.zeigeAnsaetze(alleKnochen(), null);
+    zeiger.nurKnochen();
     zeigeKarte("ergebnis", [
       kopf("Runde geschafft"), neu("p", "tast-frage", `${richtig} von ${fragen.length} getroffen`),
       aktionen(knopf("Noch eine Runde", () => starte({ aus }), "tast-haupt"), knopf("Schließen", () => beende())),
@@ -230,7 +262,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     const mein = ++zaehler;
     const laedt = setTimeout(() => mein === zaehler && ui.zeigeHinweis("Die Übung wird geladen …"), LADE_HINWEIS);
     try {
-      modell = await ladeModell();
+      zeiger = await ladeZeiger();
     } catch (fehler) {
       console.error("Ansatzflächen nicht geladen:", fehler);
       ui.zeigeHinweis("Die Übung konnte nicht geladen werden.");
@@ -275,9 +307,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     runde = null;
     frage = null;
     atlas.setzeTippZiel(vorherTipp);
-    modell.verberge();
-    atlas.viewer.zeigeAnsaetze(null);
-    isoliereZurueck();
+    zeiger.raeumeAuf();
     ui.tastKarte.verberge();
     if (!knochenVorher) atlas.zeigeEbene("knochen", false);
     if (hautVorher) atlas.tasten.setzeHaut(true);
@@ -293,6 +323,9 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
 
   return {
     liste,
+    ladeZeiger,
+    /** Wonach bei diesem Muskel gefragt werden kann: „u“, „a“, „ua“ oder leer. */
+    arten: (id) => liste().filter((f) => f.name === id.replace(/-[rl]$/, "")).map((f) => f.art).join(""),
     kapitel: () => kapitelAnsaetze(liste()),
     hat: (id) => Boolean(ANSATZFRAGEN[id.replace(/-[rl]$/, "")]),
     starte,
