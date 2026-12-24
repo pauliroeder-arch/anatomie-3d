@@ -46,3 +46,9 @@ export function bewerteKarte(karte, note, tag) {
 export function istFaellig(karte, tag) {
   return Boolean(karte) && karte.faellig <= tag;
 }
+
+/** Zählt diese Antwort für den Plan? Richtiges vor der Fälligkeit nicht: Wer dieselbe Übung gleich wiederholt, wüsste es
+ *  sonst nach einer Minute „für 16 Tage“. Falsches zählt immer. */
+export function zaehltFuerPlan(karte, richtig, tag) {
+  return !richtig || !karte || istFaellig(karte, tag);
+}

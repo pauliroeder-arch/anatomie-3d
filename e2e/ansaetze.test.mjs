@@ -154,3 +154,45 @@ test("Handy quer: Die Legende steht rechts neben den Flächen", { timeout: 90_00
   const rand = await seite.evaluate(() => window.__atlas.viewer.verdeckteRaender.rechts);
   assert.ok(rand >= 852 - kasten.x, `${rand}`);
 });
+
+test("Regions-Filter: Auch der Knochen einer anderen Region steht da; danach gilt der Filter wieder", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const becken = () => seite.evaluate(() => window.__atlas.viewer.objekte.get("os-coxae-r").visible);
+  await seite.evaluate(() => window.__atlas.setzeRegion("obere"));
+  assert.equal(await becken(), false);
+  await amKnochen(seite, "latissimus-dorsi-r");
+  assert.equal(await becken(), true);
+  await leiste(seite).getByRole("button", { name: "Fertig" }).click();
+  assert.deepEqual([await becken(), await seite.evaluate(() => window.__atlas.region())], [false, "obere"]);
+});
+
+test("Heute, Ebenen-Blatt und Suche liegen frei: Die Legende tritt zurück und kommt wieder", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await amKnochen(seite, "iliacus-r");
+  await seite.locator("#heute-chip").click();
+  await seite.locator("#heute").waitFor();
+  assert.equal(await leiste(seite).isVisible(), false);
+  await seite.evaluate(() => window.__atlas.heute.schliesse());
+  await leiste(seite).waitFor();
+});
+
+test("Tour und „Alles zeigen“ beenden die Ansicht sauber", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(async () => {
+    await window.__atlas.zeigeEbene("muskeln", true);
+    await window.__atlas.zeigeEbene("knochen", false);
+  });
+  await amKnochen(seite, "iliacus-r");
+  await seite.evaluate(() => window.__atlas.touren.starte(window.__atlas.touren.liste().find((x) => x.schritte[0].ebenen.includes("knochen")).id));
+  await seite.waitForFunction(() => window.__atlas.ebenenAn().knochen);
+  await seite.waitForTimeout(400);
+  assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().knochen), true);
+  assert.equal(await leiste(seite).count(), 0);
+  await seite.evaluate(() => window.__atlas.touren.beende());
+  await waehle(seite, "iliacus-r");
+  await seite.evaluate(() => window.__atlas.isoliere());
+  await seite.locator("#karte .art-ansaetze").click();
+  await leiste(seite).waitFor();
+  await seite.evaluate(() => window.__atlas.allesZeigen());
+  assert.equal(await leiste(seite).count(), 0);
+});

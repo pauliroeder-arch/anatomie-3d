@@ -3,12 +3,13 @@
 // der Kartenzeile. Karte und Aussehen wie in der Tast-Übung (tastmodus.js).
 import { ANSATZFRAGEN } from "./ansatzknochen.js";
 import { besterBlick, flaechenVon, kartenText } from "./ansaetze.js";
-import { NOTEN, tagVon, vorgabe } from "./leitner.js";
+import { NOTEN, tagVon, vorgabe, zaehltFuerPlan } from "./leitner.js";
 import { faelligVon } from "./heute.js";
 
 export const RUNDE = 5;
 export const GENAU_CM = 0.5; // so nah an der Fläche gilt als getroffen
 export const NAH_CM = 1.5; // auf dem richtigen Knochen auch noch richtig
+const LADE_HINWEIS = 400; // ms, ab dann steht da, dass geladen wird
 const FINGER_PX = 8; // ein Finger trifft kleine Flächen am Knochenrand nicht genauer
 const NAME = { u: "Ursprung", a: "Ansatz" };
 
@@ -64,6 +65,17 @@ export function beurteile({ cm, andere = Infinity, richtigerKnochen }) {
   const vertauscht = andere <= NAH_CM && andere < cm;
   if (cm <= NAH_CM && richtigerKnochen && !vertauscht) return { text: "Gut", richtig: true, vertauscht: false };
   return { text: "Noch nicht", richtig: false, vertauscht };
+}
+
+/** Knochenpunkt, den die Karte für diese Frage nennt und den der Tipp trifft, sonst null. Die Flächen der 3D-Vorlage zeigen
+ *  nicht jede genannte Stelle (Olecranon beim Flexor carpi ulnaris); ein Tipp dorthin ist trotzdem richtig. */
+export function kartenStelle(strukturen, { name, art }, tipp) {
+  if (!tipp) return null;
+  const { x = tipp.punkt[0], y = tipp.punkt[1], z = tipp.punkt[2] } = tipp.punkt;
+  const muskel = new Set([name, `${name}-r`, `${name}-l`]);
+  return strukturen.find((s) =>
+    s.typ === "punkt" && s.knochen?.includes(tipp.id) && s.abfrage?.[art.toUpperCase()]?.some((m) => muskel.has(m)) &&
+    s.anker?.some((a) => Math.hypot(a[0] - x, a[1] - y, a[2] - z) <= Math.max(s.radius ?? 0, NAH_CM / 100))) ?? null;
 }
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → Modell aus ansaetze.js, `isoliereZurueck()`. */
@@ -165,12 +177,14 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     const andere = tipp ? modell.abstand(name, art === "u" ? "a" : "u", tipp.punkt).cm : Infinity;
     // Paare gelten beidseits: gewertet und gezeigt wird die Seite, auf die getippt wurde.
     const f = flaechenVon(`${name}-${gefragt.seite}`);
-    const urteil = beurteile({ cm: gefragt.cm, andere, richtigerKnochen: Boolean(tipp && f[art].includes(tipp.id)) });
+    let urteil = beurteile({ cm: gefragt.cm, andere, richtigerKnochen: Boolean(tipp && f[art].includes(tipp.id)) });
+    const stelle = urteil.richtig ? null : kartenStelle(atlas.daten.strukturen, frage.eintrag, tipp);
+    if (stelle) urteil = { text: "Auch richtig", richtig: true, vertauscht: false };
     if (!frage.gewertet) {
       frage.gewertet = true;
       const key = schluesselVon(frage.eintrag);
       fortschritt.meldeAntwort?.({ kapitel: `ansaetze|${struktur.region}`, richtig: urteil.richtig });
-      fortschritt.bewerte(key, vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
+      if (zaehltFuerPlan(frage.ausgang, urteil.richtig, tagVon(fortschritt.jetzt()))) fortschritt.bewerte(key, vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
       if (urteil.richtig) {
         fortschritt.merke(key);
         runde.richtig += 1;
@@ -184,7 +198,8 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     ergebnis.setAttribute("role", "status");
     ergebnis.append(neu("strong", "", tipp ? urteil.text : "Hier liegt es"));
     const getippt = tipp && atlas.struktur(tipp.id)?.latein;
-    if (urteil.vertauscht) ergebnis.append(neu("span", "tast-statt", `Dort liegt der ${art === "u" ? "Ansatz" : "Ursprung"}.`));
+    if (stelle) ergebnis.append(neu("span", "tast-statt", `${stelle.latein} – in der 3D-Vorlage nicht eingefärbt.`));
+    else if (urteil.vertauscht) ergebnis.append(neu("span", "tast-statt", `Dort liegt der ${art === "u" ? "Ansatz" : "Ursprung"}.`));
     else if (getippt && !urteil.richtig) ergebnis.append(neu("span", "tast-statt", `Getippt: ${getippt}`));
     const texte = neu("div", "tast-texte");
     texte.append(neu("h3", "", NAME[art]), neu("p", "", kartenText(struktur, art)));
@@ -213,12 +228,15 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
   async function starte({ muskel = null, aus = null } = {}) {
     if (!atlas.viewer || !liste().length) return false;
     const mein = ++zaehler;
+    const laedt = setTimeout(() => mein === zaehler && ui.zeigeHinweis("Die Übung wird geladen …"), LADE_HINWEIS);
     try {
       modell = await ladeModell();
     } catch (fehler) {
       console.error("Ansatzflächen nicht geladen:", fehler);
       ui.zeigeHinweis("Die Übung konnte nicht geladen werden.");
       return false;
+    } finally {
+      clearTimeout(laedt);
     }
     if (mein !== zaehler) return false;
     const vorrat = muskel ? liste().filter((f) => f.name === muskel) : (aus ?? liste());
@@ -238,6 +256,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     atlas.bewegung?.schliesse?.();
     if (atlas.region() !== "alle") atlas.setzeRegion("alle");
     atlas.allesZeigen();
+    atlas.viewer.holeAlleZurueck(); // ein weggenommener Knochen ließe sich nicht antippen
     atlas.karteWeicht();
     runde = { fragen, i: 0, richtig: 0, aus, vorherTipp: atlas.tippZiel(), knochenVorher: atlas.ebenenAn().knochen, hautVorher: Boolean(atlas.tasten?.hautAn()) };
     frage = null;
@@ -249,8 +268,8 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
   }
 
   function beende({ zurueck = true } = {}) {
+    zaehler += 1; // auch ein Start, der noch auf das Modell wartet, ist damit verworfen
     if (!runde) return;
-    zaehler += 1;
     const { vorherTipp, knochenVorher, hautVorher } = runde;
     runde = null;
     frage = null;
@@ -266,7 +285,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
 
   // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.
   atlas.waehle = (id, optionen = {}) => {
-    if (runde && id && optionen.karte !== false) beende({ zurueck: false });
+    if (id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
   dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));

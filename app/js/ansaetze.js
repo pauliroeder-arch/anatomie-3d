@@ -29,7 +29,7 @@ export function kartenText(struktur, art) {
 
 const STIL = `
 .ansatz-leiste {
-  position: fixed; z-index: 30; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem; margin: 0 auto; padding: 10px 14px 12px;
+  position: fixed; z-index: 7; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem; margin: 0 auto; padding: 10px 14px 12px;
   border-radius: 18px; max-height: 44svh; overflow: auto; overscroll-behavior: contain; color: var(--text, #eee8dc);
   background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid rgb(143 208 245 / .45); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
 }
@@ -46,7 +46,12 @@ const STIL = `
 .ansatz-leiste dd + dd, .ansatz-leiste .stand { color: var(--leise, #9aa4ad); font-size: 12px; }
 .ansatz-leiste .stand { margin: 6px 0 0; }
 .ansatz-leiste .stand:empty { display: none; }
-@media (max-height: 480px) { .ansatz-leiste { top: 10px; left: auto; right: 10px; width: 19rem; max-height: calc(100svh - 20px); } }
+body:has(.ansatz-leiste) .gesten { visibility: hidden; } /* die Gesten-Hilfe läge am Handy auf den Flächen */
+@media (min-width: 900px) and (min-height: 501px) { .ansatz-leiste { right: calc(var(--panel, 20rem) + var(--rand, 12px) + 10px); } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .ansatz-leiste { --oben: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 58px); top: var(--oben); left: auto; right: var(--sq-rechts, 10px); margin: 0; width: var(--sq-spalte, 17rem); max-height: calc(100svh - var(--oben) - 10px); }
+}
+@media (max-width: 899.98px), (max-height: 500px) { body:is(.suche-offen, :has(:is(#heute, #ebenen-blatt):not([hidden]))) .ansatz-leiste { visibility: hidden; } }
 `;
 
 /** `atlas` braucht: viewer, auswahl(), karteAn(an), zeigeEbene(name, an), ebenenAn(), rueckweg. `ladeModell()` gibt die
@@ -120,6 +125,8 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
       if (mein !== zaehler) return false; // inzwischen beendet
       if (!modus.knochenVorher) await atlas.zeigeEbene("knochen", true);
       if (mein !== zaehler) return false;
+      atlas.viewer.holeAlleZurueck(); // sonst schwebten die Flächen eines weggenommenen Knochens frei
+      atlas.regionAusser([...f.u, ...f.a]);
       const rahmen = modell.zeige(f);
       atlas.viewer.zeigeAnsaetze([...f.u, ...f.a], struktur.id);
       atlas.viewer.fliegeZuAus(rahmen, besterBlick(rahmen.proben, (p, r) => atlas.viewer.verdecktVon(p, r, [...f.u, ...f.a]), atlas.viewer.blickrichtung()));
@@ -143,6 +150,7 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
     atlas.rueckweg?.loese("ansaetze");
     netze?.then((modell) => !modus && modell.verberge(), () => {});
     atlas.viewer?.zeigeAnsaetze(null);
+    atlas.regionAusser([]);
     isoliereZurueck();
     if (!knochenVorher) atlas.zeigeEbene("knochen", false);
     if (karteZeigen) atlas.karteAn(true);

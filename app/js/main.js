@@ -171,6 +171,11 @@ const ansaetze = erstelleAnsaetze({ atlas, dokument: document, ladeModell: () =>
 atlas.ansaetze = ansaetze;
 const ansatzuebung = erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell: () => ansaetze.lade(), isoliereZurueck: () => isoliereWieVorher() });
 atlas.ansatzuebung = ansatzuebung;
+/** Isolierung, „Alles zeigen“ und Region ändern, welche Knochen da sind: „Am Knochen“ und die Übung enden vorher. */
+function beendeKnochenAnsicht() {
+  ansaetze.beende();
+  if (ansatzuebung.aktiv()) ansatzuebung.beende();
+}
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
 function zielpunkt(struktur) {
@@ -280,6 +285,7 @@ atlas.zeigeEbene = async (name, an) => {
 /** Nur die Auswahl zeigen (Knochen, Muskel, Band oder Knorpel selbst, bei Teil und Punkt ihre Knochen); die Kamera
  *  fliegt hin. Gibt ein Versprechen: false, wenn das nicht geht. */
 atlas.isoliere = async () => {
+  beendeKnochenAnsicht();
   const struktur = gewaehlt ? atlas.struktur(gewaehlt) : null;
   const ids = sichtbarVon(struktur);
   // Ein Nerv wird mit seinen Muskeln gezeigt: Die Muskelebene geht an und wird abgewartet, bevor gerahmt wird.
@@ -304,6 +310,7 @@ async function zeigeGebiet(struktur) {
 atlas.allesZeigen = () => {
   if (!isolierung.an) return;
   isolierung = AUS;
+  beendeKnochenAnsicht();
   atlas.viewer?.isoliere(null);
   ui.setzeIsoliert(false);
   ui.aktualisiereEbenenBlatt();
@@ -313,6 +320,7 @@ atlas.allesZeigen = () => {
 /** Eine ganze Ebene isolieren (Ebenen-Blatt): nur ihre Objekte sind zu sehen und anzutippen. Die Ebene geht an, falls nötig. */
 atlas.isoliereEbene = async (name) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
+  beendeKnochenAnsicht();
   if (!(await atlas.zeigeEbene(name, true))) return false;
   const ids = [...atlas.viewer.objekte].filter(([id, netz]) => netz.userData.ebene === name).map(([id]) => id);
   if (!ids.length || !atlas.viewer.isoliere(ids, { ganzeEbene: true })) return false;
@@ -370,8 +378,13 @@ atlas.nurEbene = async (name) => {
 let region = "alle";
 atlas.region = () => region;
 atlas.regionErlaubt = (struktur) => inRegion(struktur, region);
+/** Diese Strukturen trotz Regions-Filter zeigen („Am Knochen“: der Latissimus entspringt auch am Becken); [] hebt es auf. */
+atlas.regionAusser = (ids) => {
+  if (region !== "alle") atlas.viewer?.setzeRegion(ausgeblendeteIds(atlas.daten?.strukturen ?? [], region).filter((id) => !ids.includes(id)));
+};
 atlas.setzeRegion = (gruppe) => {
   region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) ? gruppe : "alle";
+  beendeKnochenAnsicht();
   const alle = atlas.daten?.strukturen ?? [];
   atlas.viewer?.setzeRegion(ausgeblendeteIds(alle, region));
   if (gewaehlt && !inRegion(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);

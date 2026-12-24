@@ -9,6 +9,9 @@
 # `fragen`: „u“, „a“ oder „ua“ = danach fragt die Übung „Am Knochen zeigen“. Nur, wenn die Fläche jeden Knochen zeigt, den die
 # Kartenzeile nennt; sonst gälte ein richtiger Tipp als falsch (Gluteus maximus: das Os sacrum fehlt in der Vorlage). Auch
 # weg bleibt, was nur in Weichteilen oder über ein Sesambein ansetzt und was die Karte „meist auch“ woanders nennt.
+# Teilstellen, die neben der Fläche liegen, gelten über die Knochenpunkte der App (`abfrage`) als richtig; fehlt auch dieser
+# Punkt, wird nicht gefragt (Gastrocnemius und Popliteus Ursprung, Vastus medialis Ursprung, Adductor magnus Ansatz).
+# Ebenso weg: Adductor longus Ansatz (Fläche neben der Linea aspera), Extensor hallucis longus Ursprung (Fläche auch auf der Tibia).
 #
 # Weggelassen, weil Knochen oder Lage dem Kartentext widersprechen:
 # - Extensor hallucis longus.er: Grundphalanx, laut Karte Endphalanx
@@ -99,13 +102,13 @@ fragen = "u"
 id = "adductor-longus-r"
 ursprung = ["Adductor longus.or"]
 ansatz = ["Adductor longus.er"]
-fragen = "ua"
+fragen = "u"
 
 [[muskel]]
 id = "adductor-magnus-r"
 ursprung = ["Adductor magnus.or"]
 ansatz = ["Adductor magnus.er"]
-fragen = "ua"
+fragen = "u"
 
 [[muskel]]
 id = "gracilis-r"
@@ -123,25 +126,24 @@ fragen = "ua"
 id = "rectus-femoris-r"
 ursprung = ["Rectus femoris muscle.or"]
 ansatz = ["Patellar ligament.er"]
-fragen = "ua"
+fragen = "u"
 
 [[muskel]]
 id = "vastus-medialis-r"
 ursprung = ["Vastus medialis muscle.or"]
 ansatz = ["Patellar ligament.er"]
-fragen = "ua"
 
 [[muskel]]
 id = "vastus-lateralis-r"
 ursprung = ["Vastus lateralis muscle.or"]
 ansatz = ["Patellar ligament.er"]
-fragen = "ua"
+fragen = "u"
 
 [[muskel]]
 id = "vastus-intermedius-r"
 ursprung = ["Vastus intermedius muscle.or"]
 ansatz = ["Patellar ligament.er"]
-fragen = "ua"
+fragen = "u"
 
 [[muskel]]
 id = "biceps-femoris-caput-longum-r"
@@ -170,7 +172,7 @@ fragen = "ua"
 id = "popliteus-r"
 ursprung = ["Popliteus muscle.or"]
 ansatz = ["Popliteus muscle.er"]
-fragen = "ua"
+fragen = "a"
 
 [[muskel]]
 id = "tibialis-anterior-r"
@@ -181,7 +183,6 @@ fragen = "ua"
 [[muskel]]
 id = "extensor-hallucis-longus-r"
 ursprung = ["Extensor hallucis longus.or"]
-fragen = "u"
 
 [[muskel]]
 id = "extensor-digitorum-longus-r"
@@ -210,7 +211,7 @@ fragen = "ua"
 id = "gastrocnemius-r"
 ursprung = ["Lateral head of gastrocnemius.or", "Medial head of gastrocnemius.or"]
 ansatz = ["Triceps surae muscle.er"]
-fragen = "ua"
+fragen = "a"
 
 [[muskel]]
 id = "soleus-r"

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { GENAU_CM, NAH_CM, beurteile, fragenAus, gegendVon, kapitelAnsaetze, schluesselVon, waehleRunde } from "../app/js/ansatzuebung.js";
+import { GENAU_CM, NAH_CM, beurteile, fragenAus, gegendVon, kapitelAnsaetze, kartenStelle, schluesselVon, waehleRunde } from "../app/js/ansatzuebung.js";
 import { ANSATZFRAGEN, ANSATZKNOCHEN } from "../app/js/ansatzknochen.js";
 import { kartenText } from "../app/js/ansaetze.js";
 
@@ -54,4 +54,23 @@ test("Urteil: auf der Fläche, knapp daneben, falscher Knochen, Ursprung und Ans
   assert.equal(beurteile({ cm: 4, richtigerKnochen: true }).richtig, false);
   assert.deepEqual(beurteile({ cm: 30, andere: 0.2, richtigerKnochen: false }), { text: "Noch nicht", richtig: false, vertauscht: true });
   assert.equal(beurteile({ cm: 1, andere: 0.6, richtigerKnochen: true }).richtig, false);
+});
+
+test("Eine Stelle, die die Karte nennt und die Fläche nicht zeigt, gilt als richtig – beidseits, nur am passenden Knochen", () => {
+  const an = (id) => strukturen.find((s) => s.id === id).anker[0];
+  const fcu = { name: "flexor-carpi-ulnaris", art: "u" };
+  assert.equal(kartenStelle(strukturen, fcu, { id: "ulna-r", punkt: an("olecranon") })?.latein, "Olecranon");
+  assert.equal(kartenStelle(strukturen, fcu, { id: "ulna-l", punkt: an("olecranon-l") })?.latein, "Olecranon");
+  assert.equal(kartenStelle(strukturen, fcu, { id: "humerus-r", punkt: an("olecranon") }), null, "anderer Knochen");
+  assert.equal(kartenStelle(strukturen, { ...fcu, art: "a" }, { id: "ulna-r", punkt: an("olecranon") }), null, "andere Frage");
+  const [x, y, z] = an("olecranon");
+  assert.equal(kartenStelle(strukturen, fcu, { id: "ulna-r", punkt: [x, y - 0.03, z] }), null, "3 cm daneben");
+  assert.equal(kartenStelle(strukturen, fcu, null), null);
+  assert.equal(kartenStelle(strukturen, { name: "sternocleidomastoideus", art: "a" }, { id: "os-occipitale", punkt: an("linea-nuchae-superior") })?.id, "linea-nuchae-superior");
+});
+
+test("Nicht gefragt wird, wo ein richtiger Tipp als falsch gälte", () => {
+  const da = new Set(FRAGEN.map(schluesselVon));
+  for (const m of ["rectus-femoris", "vastus-medialis", "vastus-lateralis", "vastus-intermedius", "adductor-longus", "adductor-magnus"]) assert.ok(!da.has(`ansatz:a:${m}`), m);
+  for (const m of ["vastus-medialis", "gastrocnemius", "popliteus", "extensor-hallucis-longus"]) assert.ok(!da.has(`ansatz:u:${m}`), m);
 });

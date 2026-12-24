@@ -56,7 +56,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 | `ue-15-umknicken-aussen` | Krachen beim Umknicken nach außen | 2 | `lig-talofibulare-anterius-r` | eine |
 | `ue-16-bein-verkuerzt-aussen` | Verkürztes, nach außen gedrehtes Bein nach Sturz | 1 | `collum-femoris` | eine |
 | `ue-17-gesaessschwellung-ischias` | Ischiasschmerz bei Schwellung im Gesäß | 3 | `piriformis-r`, `n-ischiadicus-r` | alle |
-| `ue-18-leistenschmerz-adduktion` | Leistenschmerz nach Richtungswechsel | 2 | `adductor-longus-r`, `adductor-brevis-r` | alle |
+| `ue-18-leistenschmerz-adduktion` | Leistenschmerz nach Richtungswechsel | 2 | `adductor-longus-r` | eine |
 | `rumpf-01-ruecken-bein` | Rückenschmerz mit Ausstrahlung ins Bein | 2 | `vertebra-l4`, `vertebra-l5`, `os-sacrum` | alle |
 | `rumpf-02-nacken-arm` | Nackenschmerz mit Armbeschwerden | 2 | `vertebra-c6`, `vertebra-c7` | alle |
 | `rumpf-03-unterbauch-beugen` | Schmerz im Unterbauch beim Beinheben | 2 | `psoas-major-r`, `iliacus-r` | alle |
@@ -69,7 +69,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Fall:** Ein Mann ist nachts mit dem Oberarm über einer Parkbanklehne eingeschlafen. Seitdem hängt die Hand schlaff herab, das Handgelenk lässt sich nicht mehr anheben und der Faustschluss ist kraftlos.  
 **Frage:** Welcher Nerv ist betroffen? Zeige ihn.  
 **Lösung (eine):** `n-radialis-r`  
-**Erklärung:** Typisches Bild der Fallhand: Der Nerv liegt in der Mitte des Oberarms direkt dem Knochen auf und wird dort gedrückt (mittlere Lähmung, „Parkbanklähmung“). Die Handgelenksstrecker fallen aus, Triceps- und Radiusperiostreflex sind abgeschwächt.  
+**Erklärung:** Typisches Bild der Fallhand: Der Nerv liegt in der Mitte des Oberarms direkt dem Knochen auf und wird dort gedrückt (mittlere Lähmung, „Parkbanklähmung“). Die Handgelenksstrecker fallen aus; Der Ellenbogen lässt sich noch strecken, das fällt erst bei proximaler Schädigung aus.  
 **Quellen:** zusammenfassung 8a Fallhand; zusammenfassung 5b N. radialis; https://flexikon.doccheck.com/de/Fallhand; https://flexikon.doccheck.com/de/Nervus_radialis
 
 ### oe-02-schwurhand – Faust schließt nicht vollständig (Stufe 2, obere Extremität)
@@ -78,16 +78,16 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher Nerv ist betroffen? Zeige ihn.  
 **Lösung (eine):** `n-medianus-r`  
 **Erklärung:** Schwurhand beim Faustschluss entsteht bei proximaler Schädigung des Nerven am Ellenbogen: Flexor pollicis longus und der radiale Anteil des Flexor digitorum profundus fallen aus, dazu Pronationsschwäche und Thenaratrophie. Ring- und Kleinfinger sind nicht betroffen.  
-**Hinweis/Unsicherheit:** Die Schwurhand gilt nur für die proximale Läsion; bei distaler Läsion fällt nur die Thenarmuskulatur aus (DC Medianusparese).  
+**Hinweis/Unsicherheit:** Die Schwurhand gilt nur für die proximale Läsion; bei distaler Läsion fällt vor allem die Thenarmuskulatur aus (DocCheck: Medianusparese).  
 **Quellen:** zusammenfassung 8a Schwurhand; https://flexikon.doccheck.com/de/Schwurhand; https://flexikon.doccheck.com/de/Medianusparese
 
 ### oe-03-krallenhand – Klauenstellung der Finger (Stufe 2, obere Extremität)
 
-**Fall:** Nach einer Fraktur am inneren Knochenvorsprung des Ellenbogens stehen die Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt. Die Finger lassen sich nicht spreizen, der Kleinfinger und die Kleinfingerseite des Ringfingers sind gefühllos; beim Festhalten eines Blatts Papier gibt der Daumen nach (Froment-Zeichen).  
+**Fall:** Nach einer Fraktur am inneren Knochenvorsprung des Ellenbogens stehen die Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt. Die Finger lassen sich nicht spreizen, der Kleinfinger und die Kleinfingerseite des Ringfingers sind gefühllos; beim Festhalten eines Blatts Papier beugt sich das Daumenendglied (Froment-Zeichen).  
 **Frage:** Welcher Nerv ist betroffen? Zeige ihn.  
 **Lösung (eine):** `n-ulnaris-r`  
-**Erklärung:** Krallenhand: Interossei, ulnare Lumbricales und Adductor pollicis fallen aus; bei proximaler Läsion zusätzlich Flexor carpi ulnaris und ulnarer Teil des Flexor digitorum profundus. Das Froment-Zeichen prüft die Daumenadduktion.  
-**Quellen:** zusammenfassung 8a Krallenhand; https://flexikon.doccheck.com/de/Krallenhand; https://flexikon.doccheck.com/de/Ulnarisparese
+**Erklärung:** Krallenhand: Interossei, ulnare Lumbricales und Adductor pollicis fallen aus; bei proximaler Läsion zusätzlich Flexor carpi ulnaris und ulnarer Teil des Flexor digitorum profundus. Beim Froment-Zeichen springt der Flexor pollicis longus für den ausgefallenen Adductor pollicis ein.  
+**Quellen:** https://flexikon.doccheck.com/de/Froment-Zeichen; zusammenfassung 8a Krallenhand; https://flexikon.doccheck.com/de/Krallenhand; https://flexikon.doccheck.com/de/Ulnarisparese
 
 ### oe-04-ellenbogen-stromschlag – Stromschlag am Ellenbogen (Stufe 3, obere Extremität)
 
@@ -104,7 +104,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher Nerv wird wo eingeengt? Zeige Nerv und Engstelle.  
 **Lösung (alle):** `n-medianus-r`, `retinaculum-flexorum-manus-r`  
 **Erklärung:** Karpaltunnelsyndrom: Der Nerv wird unter dem Retinaculum flexorum (Lig. carpi transversum) komprimiert. Die Fingerbeuger sind nicht betroffen, weil ihre Äste vor dem Tunnel abgehen; das Flaschenzeichen prüft den Abductor pollicis brevis.  
-**Hinweis/Unsicherheit:** „Karpalband = Retinaculum flexorum (Hand)“ ist die App-Bezeichnung; DC nennt als Engstelle das Ligamentum carpi transversum.  
+**Hinweis/Unsicherheit:** „Karpalband = Retinaculum flexorum (Hand)“ ist die App-Bezeichnung; DocCheck nennt als Engstelle das Ligamentum carpi transversum.  
 **Quellen:** zusammenfassung 8b Karpaltunnelsyndrom; zusammenfassung 2c Hand (Retinaculum flexorum); https://flexikon.doccheck.com/de/Karpaltunnelsyndrom; https://flexikon.doccheck.com/de/Medianusparese
 
 ### oe-06-fallfinger – Zwei Finger fallen beim Strecken zurück (Stufe 3, obere Extremität)
@@ -122,7 +122,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher Muskel fällt aus und welcher Nerv versorgt ihn? Zeige beides.  
 **Lösung (alle):** `serratus-anterior-r`, `n-thoracicus-longus-r`  
 **Erklärung:** Scapula alata durch Ausfall des Serratus anterior bei Druckschädigung des N. thoracicus longus (häufigste Ursache). Seltener entsteht sie durch Ausfall des Trapezius (N. accessorius) oder der Rhomboidei und des Levator scapulae (N. dorsalis scapulae).  
-**Hinweis/Unsicherheit:** Richtung des Abstehens: DC N. thoracicus longus nennt „medial“, DC Scapula alata „flügelartig“; beides meint den medialen Rand.  
+**Hinweis/Unsicherheit:** Richtung des Abstehens: DocCheck nennt beim N. thoracicus longus „medial“, bei der Scapula alata „flügelartig“; beides meint den medialen Rand.  
 **Quellen:** zusammenfassung 8a Scapula alata; zusammenfassung 5b N. thoracicus longus; https://flexikon.doccheck.com/de/Scapula_alata; https://flexikon.doccheck.com/de/Nervus_thoracicus_longus
 
 ### oe-08-schlaffer-arm-neugeborenes – Schlaffer Arm nach der Geburt (Stufe 3, obere Extremität)
@@ -131,16 +131,16 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welche große Nervenstruktur ist geschädigt? Zeige sie.  
 **Lösung (eine):** `plexus-brachialis-r`  
 **Erklärung:** Obere Plexuslähmung (Erb-Duchenne) mit Schaden der oberen Anteile, Segmente C5–C6: Deltoideus, Biceps brachii, Teres minor u. a. fallen aus, der Handgreifreflex bleibt erhalten, weil die Handmuskeln (C8/Th1) intakt sind. Bizepssehnenreflex und Radius-Periost-Reflex fallen aus.  
-**Hinweis/Unsicherheit:** Segmente: DC C5–C6, WP laut Zusammenfassung 5b C4–C6. Die Aussage, die Handmuskeln seien deshalb intakt, ist eine Ableitung aus „Handgreifreflex erhalten“ (DC), nicht wörtlich zitiert.  
+**Hinweis/Unsicherheit:** Segmente: C5–C6 (DocCheck) oder C4–C6 (Wikipedia, laut Zusammenfassung, Abschnitt 5b). Die Aussage, die Handmuskeln seien deshalb intakt, ist eine Ableitung aus „Handgreifreflex erhalten“ (DocCheck), nicht wörtlich zitiert.  
 **Quellen:** zusammenfassung 8a Obere Plexuslähmung (Erb-Duchenne); https://flexikon.doccheck.com/de/Erb-L%C3%A4hmung; https://flexikon.doccheck.com/de/Plexus_brachialis
 
 ### oe-09-handmuskeln-gelaehmt – Gelähmte kleine Handmuskeln und hängendes Lid (Stufe 3, obere Extremität)
 
 **Fall:** Ein Mann hat sich bei einem Sturz den Arm nach oben gerissen. Die kleinen Handmuskeln sind schlaff gelähmt, Kleinfingerballen und Zwischenknochenräume magern ab, die Hand steht in Krallenstellung, die Kleinfingerkante von Hand und Unterarm ist gefühllos; zusätzlich hängt das Oberlid und die Pupille ist eng (Horner-Syndrom).  
-**Frage:** Welche große Nervenstruktur ist geschädigt (nicht nur ein Einzelnerv)? Zeige sie.  
+**Frage:** Welches Nervengeflecht erklärt die Lähmung der Handmuskeln? Zeige es.  
 **Lösung (eine):** `plexus-brachialis-r`  
 **Erklärung:** Untere Plexuslähmung (Klumpke), Segmente C8 und Th1: Lähmung der kleinen Handmuskeln mit Atrophie und Krallenhand. Das Horner-Syndrom entsteht bei Mitbeteiligung des Halssympathikus; Ursachen sind u. a. Hyperabduktion, Geburtstrauma, Pancoast-Tumor, Skalenus-Syndrom.  
-**Hinweis/Unsicherheit:** Segmente: DC Klumpke-Lähmung C8–Th1, DC Plexus brachialis C7–Th1 (WP laut 5b C7–Th1). Abgrenzung zur Ulnarislähmung: Horner und Ausdehnung der Sensibilität.  
+**Hinweis/Unsicherheit:** Segmente: C8–Th1 (DocCheck: Klumpke-Lähmung) oder C7–Th1 (DocCheck: Plexus brachialis; Wikipedia, laut Zusammenfassung, Abschnitt 5b). Abgrenzung zur Ulnarislähmung: Horner und Ausdehnung der Sensibilität.  
 **Quellen:** zusammenfassung 8a Untere Plexuslähmung (Klumpke); https://flexikon.doccheck.com/de/Klumpke-L%C3%A4hmung; https://flexikon.doccheck.com/de/Plexus_brachialis
 
 ### oe-10-schulter-abduktion – Schulterschmerz beim Armheben (Stufe 2, obere Extremität)
@@ -162,7 +162,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 ### oe-12-aussenrotation-lag – Arm bleibt nicht in Außendrehung stehen (Stufe 3, obere Extremität)
 
 **Fall:** Ein älterer Patient hat nach einem Sturz Schulterschmerzen bei Abduktion und Elevation. Das Außenrotations-Lag-Zeichen ist positiv.  
-**Frage:** Welche beiden Muskeln der Rotatorenmanschette sind betroffen? Zeige beide.  
+**Frage:** Welche beiden Muskeln der Rotatorenmanschette prüft dieses Zeichen? Zeige beide.  
 **Lösung (alle):** `infraspinatus-r`, `teres-minor-r`  
 **Erklärung:** Das Außenrotations-Lag-Zeichen prüft Infraspinatus und Teres minor; der Innenrotations-Lag prüft dagegen den Subscapularis. Die Ruptur der Rotatorenmanschette verläuft meist chronisch-degenerativ.  
 **Quellen:** zusammenfassung 8b Rotatorenmanschettenruptur; https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur
@@ -173,16 +173,16 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher Nerv ist betroffen? Zeige ihn.  
 **Lösung (eine):** `n-fibularis-communis-r`  
 **Erklärung:** Fallfuß/Steppergang: Der Nerv windet sich um das Collum fibulae und ist dort druckgefährdet (Gips, Überschlagen der Beine, Lagerung). Sensibilitätsstörung am lateralen Unterschenkel und Fußrücken, Druckschmerz und Tinel-Zeichen am Fibulaköpfchen.  
-**Hinweis/Unsicherheit:** Fallfuß kann auch bei L5-Syndrom, Ischiadicus-Schaden oder Polyneuropathie vorkommen (DC).  
+**Hinweis/Unsicherheit:** Fallfuß kann auch bei L5-Syndrom, Ischiadicus-Schaden oder Polyneuropathie vorkommen (DocCheck).  
 **Quellen:** zusammenfassung 8a Fallfuß / Steppergang; zusammenfassung 5 Nerven (N. fibularis communis); https://flexikon.doccheck.com/de/Steppergang; https://flexikon.doccheck.com/de/Peroneusparese; https://flexikon.doccheck.com/de/Nervus_fibularis_communis
 
 ### ue-02-fersengang-unmoeglich – Fußspitze hebt sich nicht (Stufe 2, untere Extremität)
 
 **Fall:** Eine Patientin kann nicht auf den Fersen gehen, die Fußspitze bleibt beim Abrollen unten und schleift. Die Fußhebung gegen Widerstand ist stark geschwächt, die Wadenmuskeln arbeiten normal.  
-**Frage:** Welche drei Muskeln, die den Fuß und die Zehen heben, fallen aus? Zeige alle.  
+**Frage:** Welche drei langen Muskeln vorn am Unterschenkel, die Fuß und Zehen heben, fallen aus? Zeige alle.  
 **Lösung (alle):** `tibialis-anterior-r`, `extensor-digitorum-longus-r`, `extensor-hallucis-longus-r`  
 **Erklärung:** Beim Fallfuß fallen Tibialis anterior, Extensor digitorum longus und Extensor hallucis longus aus (alle vom N. fibularis profundus). Geprüft werden Fußheberkraft gegen Widerstand sowie Zehenspitzen- und Fersengang.  
-**Hinweis/Unsicherheit:** Die Quelle nennt Fersengang als Prüfung beim Fallfuß; dass Fersengang-Unfähigkeit genau die Fußheber betrifft, ist eine Schlussfolgerung aus dieser Zeile.  
+**Hinweis/Unsicherheit:** Der Fibularis tertius wird ebenfalls vom N. fibularis profundus versorgt, ist hier aber nicht gefragt.  
 **Quellen:** zusammenfassung 8a Fallfuß / Steppergang; https://flexikon.doccheck.com/de/Steppergang; https://flexikon.doccheck.com/de/Peroneusparese
 
 ### ue-03-spitzklumpfuss – Fuß steht nach unten und innen (Stufe 3, untere Extremität)
@@ -191,7 +191,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher Nerv ist komplett ausgefallen, und welche zwei Muskeln fallen zusätzlich zu den Fußhebern aus? Zeige alle drei.  
 **Lösung (alle):** `n-fibularis-communis-r`, `fibularis-longus-r`, `fibularis-brevis-r`  
 **Erklärung:** Fällt der ganze N. fibularis communis aus, entfallen zusätzlich zu den Fußhebern (N. fibularis profundus) auch Fibularis longus und brevis (Pronatoren/Plantarflexoren). Es entsteht ein Spitzklumpfuß; Ursachen u. a. Fibulafraktur oder Knieluxation.  
-**Hinweis/Unsicherheit:** Die Funktionsrichtung der Fibularis-Muskeln (Pronation, Plantarflexion) steht in Abschnitt 3 der Zusammenfassung, nicht in der Klinikzeile.  
+**Hinweis/Unsicherheit:** Die Funktionsrichtung der Fibularis-Muskeln (Pronation, Plantarflexion) steht in Abschnitt 3 der Zusammenfassung.  
 **Quellen:** zusammenfassung 8a Fallfuß / Steppergang; zusammenfassung 8c N. fibularis communis; https://flexikon.doccheck.com/de/Nervus_fibularis_communis
 
 ### ue-04-trendelenburg – Becken sinkt beim Einbeinstand ab (Stufe 2, untere Extremität)
@@ -200,7 +200,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher Nerv ist geschädigt? Zeige ihn.  
 **Lösung (eine):** `n-gluteus-superior-r`  
 **Erklärung:** Trendelenburg-Zeichen: Beim Stand auf dem erkrankten Bein sinkt das Becken zur gesunden Seite. Der Nerv versorgt Gluteus medius, Gluteus minimus und Tensor fasciae latae (Injektionslähmung); er zieht durch das Foramen suprapiriforme.  
-**Hinweis/Unsicherheit:** Weitere Ursachen laut DC: L5-Wurzel (dann auch Fuß- und Großzehenheberschwäche), Hüftluxation, geschädigtes Hüftgelenk.  
+**Hinweis/Unsicherheit:** Weitere Ursachen laut DocCheck: L5-Wurzel (dann auch Fuß- und Großzehenheberschwäche), Hüftluxation, geschädigtes Hüftgelenk.  
 **Quellen:** zusammenfassung 8a Trendelenburg-Zeichen; zusammenfassung 5 Nerven (N. gluteus superior); https://flexikon.doccheck.com/de/Trendelenburg-Zeichen; https://flexikon.doccheck.com/de/Nervus_gluteus_superior
 
 ### ue-05-duchenne-hinken – Watschelgang (Stufe 3, untere Extremität)
@@ -208,7 +208,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Fall:** Ein Mann mit Hüftdysplasie geht beidseits watschelnd. Im Gang sackt das Becken zur Spielbeinseite ab, während sich der Rumpf kompensatorisch zum Standbein neigt.  
 **Frage:** Welche beiden Muskeln sind zu schwach? Zeige beide.  
 **Lösung (alle):** `gluteus-medius-r`, `gluteus-minimus-r`  
-**Erklärung:** Duchenne-Hinken: schwache Abduktoren (Gluteus medius und minimus), der Rumpf neigt sich zum Standbein; beidseitiger Ausfall gibt den Watschelgang. Ursachen laut DC u. a. Coxa valga/vara, Hüftdysplasie, Hüftluxation, Schaden des N. gluteus superior.  
+**Erklärung:** Duchenne-Hinken: schwache Abduktoren (Gluteus medius und minimus), der Rumpf neigt sich zum Standbein; beidseitiger Ausfall gibt den Watschelgang. Ursachen laut DocCheck u. a. Coxa valga/vara, Hüftdysplasie, Hüftluxation, Schaden des N. gluteus superior.  
 **Quellen:** zusammenfassung 8a Duchenne-Hinken; zusammenfassung 8c Gluteus medius; https://flexikon.doccheck.com/de/Duchenne-Hinken; https://flexikon.doccheck.com/de/Musculus_gluteus_medius
 
 ### ue-06-aufstehen-treppe – Probleme beim Aufstehen und Treppensteigen (Stufe 2, untere Extremität)
@@ -232,8 +232,8 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Fall:** Nach einer ausgedehnten Verletzung in der Kniekehle kann eine Patientin weder auf den Zehenspitzen stehen noch gehen. Der Fuß steht proniert und dorsalextendiert (Hackenfuß); Fußsohle und kurze Fußmuskeln sind mitbetroffen.  
 **Frage:** Welcher Nerv ist betroffen? Zeige ihn.  
 **Lösung (eine):** `n-tibialis-r`  
-**Erklärung:** Bei Ausfall des ganzen Nerven fallen Triceps surae, tiefe Flexoren, ischiokrurale Muskeln und alle kurzen Fußsohlenmuskeln aus; Zehenstand/Zehengang sind unmöglich, der Fuß steht als Hackenfuß.  
-**Hinweis/Unsicherheit:** Die Ursache „Verletzung in der Kniekehle“ im Falltext ist aus dem Verlauf (Fossa poplitea, Abschnitt 5) abgeleitet; die Quelle nennt für die Lähmung keine bestimmte Ursache.  
+**Erklärung:** Bei Schädigung in der Kniekehle fallen Triceps surae, tiefe Flexoren und alle kurzen Fußsohlenmuskeln aus (die Äste zu den ischiokruralen Muskeln gehen schon am Oberschenkel ab); Zehenstand/Zehengang sind unmöglich, der Fuß steht als Hackenfuß.  
+**Hinweis/Unsicherheit:** Die Ursache „Verletzung in der Kniekehle“ im Falltext ist aus dem Verlauf (Fossa poplitea, Zusammenfassung, Abschnitt 5) abgeleitet; die Quelle nennt für die Lähmung keine bestimmte Ursache.  
 **Quellen:** zusammenfassung 8a Lähmung N. tibialis; https://flexikon.doccheck.com/de/Nervus_tibialis
 
 ### ue-09-peitschenknall – Peitschenknall in der Wade (Stufe 1, untere Extremität)
@@ -250,7 +250,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher Nerv wird hinter dem Innenknöchel eingeengt? Zeige ihn.  
 **Lösung (eine):** `n-tibialis-r`  
 **Erklärung:** Hinteres Tarsaltunnelsyndrom: Der Nerv wird im Tarsaltunnel (Canalis malleolaris) unter dem Retinaculum mm. flexorum komprimiert. Folgen: Schmerzen und Sensibilitätsstörungen an medialem Fußrand und Fußsohle, bei ausgeprägtem Befund Parese der kurzen Fußmuskeln (gestörte Zehenspreizung, Krallenfuß).  
-**Hinweis/Unsicherheit:** Der Tarsaltunnel selbst (Retinaculum mm. flexorum pedis) ist im Modell keine eigene Struktur; als Lösung gilt der Nerv. Das vordere Tarsaltunnelsyndrom betrifft dagegen den N. fibularis profundus (DC).  
+**Hinweis/Unsicherheit:** Eingeengt wird der Nerv unter dem Retinaculum mm. flexorum pedis; gesucht ist hier nur der Nerv. Das vordere Tarsaltunnelsyndrom betrifft dagegen den N. fibularis profundus (DocCheck).  
 **Quellen:** zusammenfassung 5 Durchtrittsstellen (Tarsaltunnel); zusammenfassung 8c N. tibialis; https://flexikon.doccheck.com/de/Tarsaltunnelsyndrom; https://flexikon.doccheck.com/de/Nervus_tibialis
 
 ### ue-11-meralgia – Brennen an der Oberschenkelaußenseite (Stufe 3, untere Extremität)
@@ -259,7 +259,7 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher rein sensible Nerv ist betroffen? Zeige ihn.  
 **Lösung (eine):** `n-cutaneus-femoris-lateralis-r`  
 **Erklärung:** Meralgia paraesthetica: Kompression des N. cutaneus femoris lateralis (L2–L3) unter dem Leistenband bzw. beim Durchtritt zwischen den Fasern der schrägen Bauchmuskeln. Der Nerv ist rein sensibel und versorgt die Haut an der Außenseite des Oberschenkels; deshalb gibt es keine Lähmung.  
-**Hinweis/Unsicherheit:** Die Klinik (Meralgia paraesthetica) steht nicht in Abschnitt 8 der Zusammenfassung, sondern wurde ergänzend aus DC/WP gelesen; „keine Lähmung“ folgt aus „rein sensibel“.  
+**Hinweis/Unsicherheit:** Die Klinik (Meralgia paraesthetica) steht nicht in Abschnitt 8 der Zusammenfassung, sondern wurde ergänzend bei DocCheck und Wikipedia gelesen; „keine Lähmung“ folgt aus „rein sensibel“.  
 **Quellen:** zusammenfassung 5 Nerven (N. cutaneus femoris lateralis); https://flexikon.doccheck.com/de/Meralgia_paraesthetica
 
 ### ue-12-lachman – Knie gibt beim Sport nach (Stufe 2, untere Extremität)
@@ -276,29 +276,28 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welche Struktur ist wahrscheinlich geschädigt? Zeige sie.  
 **Lösung (eine):** `meniscus-medialis-r`  
 **Erklärung:** Beim Steinmann-I-Zeichen weist Schmerz bei Außenrotation auf den Innenmeniskus, bei Innenrotation auf den Außenmeniskus. Der mediale Meniskus ist häufiger betroffen, weil er weniger beweglich ist; die Einklemmung führt zur Gelenkblockade.  
-**Quellen:** zusammenfassung 8b Meniskusläsion; https://flexikon.doccheck.com/de/Menisksl%C3%A4sion
+**Quellen:** zusammenfassung 8b Meniskusläsion; https://flexikon.doccheck.com/de/Meniskusl%C3%A4sion
 
 ### ue-14-unhappy-triad – Skiunfall mit Dreifachverletzung (Stufe 3, untere Extremität)
 
 **Fall:** Ein Skifahrer stürzt mit verdrehtem Knie. Es besteht Erguss, Schmerz an der Innenseite des Kniegelenks und ein Gefühl der Instabilität beim Gehen.  
 **Frage:** Welche drei Strukturen bilden die „Unhappy Triad“? Zeige alle drei.  
 **Lösung (alle):** `meniscus-medialis-r`, `lig-collaterale-tibiale-r`, `lig-cruciatum-anterius-r`  
-**Erklärung:** Die „Unhappy Triad“ ist die Kombination aus Innenmeniskus, Innenband (Lig. collaterale tibiale) und vorderem Kreuzband. Häufigste Kombinationsverletzung bei Kreuzbandriss und Meniskusläsion.  
-**Hinweis/Unsicherheit:** Der Unfallhergang „Skisturz“ ist als Beispiel gewählt; die Quelle nennt nur die Struktur-Kombination.  
-**Quellen:** zusammenfassung 8b Meniskusläsion / Kreuzbandriss; https://flexikon.doccheck.com/de/Menisksl%C3%A4sion
+**Erklärung:** Die „Unhappy Triad“ ist die Kombination aus Innenmeniskus, Innenband (Lig. collaterale tibiale) und vorderem Kreuzband. Kombinationsverletzungen sind beim Kreuzbandriss häufig; die Unhappy Triad ist ein typisches Beispiel. Ursache ist meist Valgusstress mit forcierter Außenrotation.  
+**Quellen:** zusammenfassung 8b Meniskusläsion / Kreuzbandriss; https://flexikon.doccheck.com/de/Meniskusl%C3%A4sion; https://flexikon.doccheck.com/de/Kreuzbandruptur; https://flexikon.doccheck.com/de/Unhappy_Triad
 
 ### ue-15-umknicken-aussen – Krachen beim Umknicken nach außen (Stufe 2, untere Extremität)
 
-**Fall:** Ein Mann knickt beim Laufen mit dem Fuß nach außen um (Supination und Adduktion) und hört ein Krachen. Das Sprunggelenk schwillt an, ein Bluterguss entsteht, Auftreten ist kaum möglich; der Talus lässt sich nach vorn verschieben.  
+**Fall:** Ein Mann knickt beim Laufen über den Außenrand des Fußes um (Supination und Adduktion) und hört ein Krachen. Das Sprunggelenk schwillt an, ein Bluterguss entsteht, Auftreten ist kaum möglich; der Talus lässt sich nach vorn verschieben.  
 **Frage:** Welches Band reißt zuerst? Zeige es.  
 **Lösung (eine):** `lig-talofibulare-anterius-r`  
-**Erklärung:** Die Außenbandruptur ist die häufigste Bandverletzung; zuerst reißt das Lig. talofibulare anterius, bei schwerem Trauma auch Lig. calcaneofibulare und Lig. talofibulare posterius. Zum Ausschluss einer Fraktur wird geröntgt.  
-**Hinweis/Unsicherheit:** DC nennt die drei Außenbänder im Text beim „unteren“ Sprunggelenk, die Untersuchung aber am „oberen“ Sprunggelenk.  
+**Erklärung:** Die Außenbandruptur ist die häufigste Bandverletzung; zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten. Zum Ausschluss einer Fraktur wird geröntgt.  
+**Hinweis/Unsicherheit:** DocCheck nennt die drei Außenbänder im Text beim „unteren“ Sprunggelenk, die Untersuchung aber am „oberen“ Sprunggelenk.  
 **Quellen:** zusammenfassung 8b Außenbandruptur OSG; https://flexikon.doccheck.com/de/Au%C3%9Fenbandruptur
 
 ### ue-16-bein-verkuerzt-aussen – Verkürztes, nach außen gedrehtes Bein nach Sturz (Stufe 1, untere Extremität)
 
-**Fall:** Eine 82-jährige Frau mit Osteoporose stürzt in der Wohnung. Das rechte Bein ist verkürzt und nach außen gedreht, Stauchungsschmerz in der Leiste.  
+**Fall:** Eine 82-jährige Frau mit Osteoporose stürzt in der Wohnung. Das rechte Bein ist verkürzt und nach außen gedreht, Stauchungsschmerz in der Leiste. Im Röntgenbild liegt die Bruchlinie zwischen Hüftkopf und Trochanteren.  
 **Frage:** Welcher Knochenabschnitt ist gebrochen? Zeige ihn.  
 **Lösung (eine):** `collum-femoris`  
 **Erklärung:** Schenkelhalsfraktur: Das Bein steht verkürzt und außenrotiert (Zug der Glutealmuskeln am Trochanter major). Je größer die Dislokation (Garden I–IV, Pauwels I–III), desto höher das Risiko einer Femurkopfnekrose; hohes Thromboserisiko.  
@@ -310,15 +309,15 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 **Frage:** Welcher Muskel reizt welchen Nerv? Zeige beide.  
 **Lösung (alle):** `piriformis-r`, `n-ischiadicus-r`  
 **Erklärung:** Piriformis-Syndrom: Irritation des N. ischiadicus durch den Piriformis; eine tennisballgroße Schwellung im Gesäß kann auf eine Piriformis-Kontraktur hinweisen. Der Nerv zieht durch das Foramen infrapiriforme unter dem Gluteus maximus nach unten.  
-**Hinweis/Unsicherheit:** Die tennisballgroße Schwellung nennt DC im Artikel Gluteus maximus als möglichen Hinweis.  
+**Hinweis/Unsicherheit:** Die tennisballgroße Schwellung nennt DocCheck im Artikel Gluteus maximus als möglichen Hinweis.  
 **Quellen:** zusammenfassung 8c Piriformis, N. ischiadicus; https://flexikon.doccheck.com/de/Musculus_piriformis; https://flexikon.doccheck.com/de/Nervus_ischiadicus
 
 ### ue-18-leistenschmerz-adduktion – Leistenschmerz nach Richtungswechsel (Stufe 2, untere Extremität)
 
-**Fall:** Ein Fußballer hat nach schnellen Richtungswechseln Leistenschmerz, der sich verstärkt, wenn er das Bein gegen Widerstand nach innen zieht. Am Schambein besteht ein Ansatzschmerz.  
-**Frage:** Welche beiden Muskeln sind verletzungsanfällig? Zeige beide.  
-**Lösung (alle):** `adductor-longus-r`, `adductor-brevis-r`  
-**Erklärung:** Adductor longus und Adductor brevis sind bei schnellen Richtungswechseln verletzungsanfällig (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis); der Leistenschmerz nimmt bei Adduktion gegen Widerstand zu.  
+**Fall:** Ein Fußballer hat nach schnellen Richtungswechseln Leistenschmerz, der sich verstärkt, wenn er das Bein gegen Widerstand nach innen zieht. Am Schambein schmerzt die Sehne auf Druck.  
+**Frage:** Welcher Muskel ist am ehesten verletzt? Zeige ihn.  
+**Lösung (eine):** `adductor-longus-r`  
+**Erklärung:** Der Adductor longus ist vor allem bei schnellen Richtungswechseln verletzungsanfällig (Zerrung, Muskelfaserriss, Insertionstendopathie am Os pubis); der Adductor brevis ist häufig mitbetroffen; der Leistenschmerz nimmt bei Adduktion gegen Widerstand zu.  
 **Quellen:** zusammenfassung 8c Adductor longus / brevis; https://flexikon.doccheck.com/de/Musculus_adductor_longus; https://flexikon.doccheck.com/de/Musculus_adductor_brevis
 
 ### rumpf-01-ruecken-bein – Rückenschmerz mit Ausstrahlung ins Bein (Stufe 2, Rumpf)
@@ -342,19 +341,19 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 ### rumpf-03-unterbauch-beugen – Schmerz im Unterbauch beim Beinheben (Stufe 2, Rumpf)
 
 **Fall:** Ein Jugendlicher hat Bauchschmerzen. Beim Beugen des rechten Oberschenkels (gegen Widerstand) verstärkt sich der Schmerz im rechten Unterbauch; die Ärztin denkt an eine Blinddarmentzündung.  
-**Frage:** Welche beiden Muskeln werden bei diesem Zeichen gedehnt bzw. gereizt? Zeige beide.  
+**Frage:** Welche beiden Muskeln werden beim Psoas-Zeichen angespannt? Zeige beide.  
 **Lösung (alle):** `psoas-major-r`, `iliacus-r`  
 **Erklärung:** Psoas-Zeichen: Schmerz im rechten Unterbauch beim Beugen des Oberschenkels weist auf eine Appendizitis hin. Der Iliopsoas besteht aus Psoas major und Iliacus; weitere Klinik: Psoas-Abszess, Iliopsoas-Syndrom (Leistenschmerz), Bursitis.  
-**Hinweis/Unsicherheit:** Das Psoas-Zeichen nennt nur WP (nicht DC). Die Zuordnung zur Appendizitis ist eine klinische Hilfsaussage; sie ist nicht Teil der Lösung.  
-**Quellen:** zusammenfassung 8c Iliopsoas; https://flexikon.doccheck.com/de/Musculus_iliopsoas; https://de.wikipedia.org/wiki/Musculus_iliopsoas
+**Hinweis/Unsicherheit:** DocCheck nennt beim Psoas-Zeichen nur den Psoas major, Wikipedia den ganzen Iliopsoas. Die Zuordnung zur Appendizitis ist nicht Teil der Lösung.  
+**Quellen:** zusammenfassung 8c Iliopsoas; https://flexikon.doccheck.com/de/Musculus_iliopsoas; https://de.wikipedia.org/wiki/Musculus_iliopsoas; https://flexikon.doccheck.com/de/Psoaszeichen
 
 ### rumpf-04-schulter-haengt – Hängende Schulter mit abstehendem Schulterblatt (Stufe 3, Rumpf)
 
-**Fall:** Bei einem Patienten hängt die Schulter, das Schulterblatt steht seitlich verschoben und sein innerer Rand steht vom Brustkorb ab. Bei Armhebung wird das deutlicher; es besteht keine Rucksack-Anamnese.  
+**Fall:** Bei einem Patienten hängt die Schulter, das Schulterblatt steht seitlich verschoben und sein innerer Rand steht vom Brustkorb ab. Bei Armhebung wird das deutlicher, das Hochziehen der Schulter gegen Widerstand ist schwach; es besteht keine Rucksack-Anamnese.  
 **Frage:** Welcher Nerv ist betroffen und welche drei Anteile des Muskels fallen aus? Zeige alle.  
 **Lösung (alle):** `n-accessorius-r`, `trapezius-descendens-r`, `trapezius-transversa-r`, `trapezius-ascendens-r`  
 **Erklärung:** Seltenere Ursache der Scapula alata: Ausfall des Trapezius bei Schaden des N. accessorius (Schulterblatt nach lateral, medialer Rand steht ab). Der Ramus externus (C1–C5/6) versorgt den Muskel; häufiger ist die Scapula alata durch den Serratus anterior (N. thoracicus longus).  
-**Hinweis/Unsicherheit:** Die Quelle nennt keinen Auslöser, deshalb steht im Falltext keine Ursache. Das Trapezius-Feld ist in der App in drei Teile gegliedert.  
+**Hinweis/Unsicherheit:** Eine mögliche Ursache ist die Neck Dissection (DocCheck: Accessoriusparese). Das Trapezius-Feld ist in der App in drei Teile gegliedert.  
 **Quellen:** zusammenfassung 8a Scapula alata; zusammenfassung 5b N. accessorius; https://flexikon.doccheck.com/de/Scapula_alata
 
 ## Verworfen (mit Grund)
@@ -382,7 +381,6 @@ Stand 18.12.2026. Maschinenlesbar: `content/faelle.toml` (34 Fälle). Prüfung: 
 - **Außenband OSG:** DC spricht im Text vom „unteren“, bei der Untersuchung vom „oberen“ Sprunggelenk.
 - **Fersengang ↔ Fußheber:** Schlussfolgerung (siehe oben).
 - **`ue-08`:** Ursache im Falltext aus dem Nervenverlauf abgeleitet; die Quelle nennt keine.
-- **`rumpf-03`:** Psoas-Zeichen nur in WP.
 
 ## Prüfprotokoll
 

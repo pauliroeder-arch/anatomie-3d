@@ -109,6 +109,36 @@ test("Heute: Kapitel „Ursprung und Ansatz“ startet eine Runde der Region; Qu
   assert.deepEqual(konsolenfehler, []);
 });
 
+test("Tipp auf eine Stelle, die nur die Karte nennt (Olecranon), gilt als richtig", { timeout: 110_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await uebe(seite, { muskel: "flexor-carpi-ulnaris" });
+  await seite.evaluate(() => {
+    const [x, y, z] = window.__atlas.struktur("olecranon").anker[0];
+    window.__atlas.viewer.fliegeZuAus({ mitte: [x, y, z], radius: 0.1 }, [0, 0.1, -1]);
+  });
+  const stelle = await seite.evaluate(() => {
+    const { viewer } = window.__atlas;
+    const [ax, ay, az] = window.__atlas.struktur("olecranon").anker[0];
+    let beste = { m: Infinity };
+    for (let y = 4; y < innerHeight; y += 4) {
+      for (let x = 6; x < innerWidth - 60; x += 4) {
+        if (document.elementFromPoint(x, y)?.tagName !== "CANVAS") continue;
+        const t = viewer.strahl(x, y)[0];
+        if (t?.id !== "ulna-r") continue;
+        const p = [...t.punkt];
+        const m = Math.hypot(p[0] - ax, p[1] - ay, p[2] - az);
+        if (m < beste.m) beste = { m, x, y };
+      }
+    }
+    return beste;
+  });
+  assert.ok(stelle.m < 0.01, JSON.stringify(stelle));
+  await seite.touchscreen.tap(stelle.x, stelle.y);
+  await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
+  assert.match(await karte(seite).innerText(), /Auch richtig\s+Olecranon – in der 3D-Vorlage nicht eingefärbt\./);
+  assert.deepEqual(konsolenfehler, []);
+});
+
 test("„Weiß ich nicht“ zeigt die Stelle, links und rechts gelten gleich; Escape beendet", { timeout: 110_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await uebe(seite, { muskel: "psoas-major" });
@@ -156,4 +186,41 @@ test("Handy quer und kleines Handy: Karte und Modell passen nebeneinander, die F
     await seite.touchscreen.tap(stelle.x - 6, stelle.y);
     await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
   }
+});
+
+test("Eine Übung, deren Modell noch lädt, reißt eine inzwischen geöffnete Prüfung oder Auswahl nicht weg", { timeout: 110_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  let frei;
+  const warten = new Promise((r) => (frei = r));
+  await seite.route(/ansaetze\.glb/, async (route) => (await warten, route.continue()));
+  await seite.evaluate(() => void (window.__start = window.__atlas.ansatzuebung.starte({})));
+  await seite.waitForFunction(() => document.body.innerText.includes("Die Übung wird geladen"));
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.evaluate(() => void (window.__zwei = window.__atlas.ansatzuebung.starte({})));
+  await seite.evaluate(() => window.__atlas.waehle("femur-r"));
+  frei();
+  assert.deepEqual(await seite.evaluate(() => Promise.all([window.__start, window.__zwei])), [false, false]);
+  assert.equal(await seite.evaluate(() => window.__atlas.ansatzuebung.aktiv()), false);
+});
+
+test("Weggenommene Knochen kommen für Übung und Ansicht zurück; Gleiches noch einmal rückt im Plan nicht weiter", { timeout: 110_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const femurDa = () => seite.evaluate(() => !window.__atlas.viewer.istWeg("femur-r") && window.__atlas.viewer.objekte.get("femur-r").visible);
+  const wegnehmen = () => seite.evaluate(() => window.__atlas.viewer.nimmWeg("femur-r"));
+  await wegnehmen();
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.istWeg("femur-r")), true);
+  const fach = [];
+  for (let i = 0; i < 2; i += 1) {
+    await uebe(seite, { muskel: "gluteus-medius" });
+    assert.equal(await femurDa(), true);
+    const ort = await tippstelle(seite, { name: "gluteus-medius", art: "u" });
+    await seite.touchscreen.tap(ort.x, ort.y);
+    await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
+    fach.push(await seite.evaluate(() => JSON.parse(localStorage.getItem("atlas.lernstand.v1")).karten["ansatz:u:gluteus-medius"].fach));
+    await seite.evaluate(() => window.__atlas.ansatzuebung.beende());
+  }
+  assert.deepEqual(fach, [2, 2]);
+  await wegnehmen();
+  await seite.evaluate(() => window.__atlas.ansaetze.starte(window.__atlas.struktur("gluteus-medius-r")));
+  assert.equal(await femurDa(), true);
 });
