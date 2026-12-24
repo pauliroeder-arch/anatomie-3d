@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 24.12.2026, spät abends (Bänder, Kapsel und Lernweg live; zehn weitere Pakete gebaut und geprüft, warten auf mein Ja).
+Stand: 24.12.2026, spät abends (alles Gebaute ist live).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -9,6 +9,7 @@ Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nö
 - Deutsch, kurz, das Wichtige **fett**, ADHS-freundlich. Vor einem Themenwechsel fragen, ob das letzte Thema fertig ist.
 - **Technik entscheidest du selbst.** Keine Lern- oder Denkfragen im Chat, auch nicht zur Anatomie (siehe `CLAUDE.md`).
 - Bei jeder Änderung, die live geht: kurz sagen, **was neu ist und was ich testen soll**.
+- **Über Weihnachten selbstständiger arbeiten** (Wunsch vom 24.12.): kleine Entscheidungen selbst treffen, Fragen sammeln statt einzeln stellen. Live-Stellen weiter nur nach einem Ja.
 - **Guthaben sparen:** ein Thema pro Chat, keine parallelen Unter-Chats, ohne dass ich es sage. Keine Wecker setzen.
 
 ## Was es ist
@@ -16,14 +17,14 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `678e39f`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `f2da982`, aus `678e39f`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798127624-000a`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `b73cb58`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `ae4c2af`, aus `b73cb58`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798141287-ee6f`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-Punkt 2 bis 11 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein eigenes Ja. Sie stecken alle im selben Branch.
+**Punkt 2 bis 11 unten sind live seit 24.12., 19:45 Uhr UTC** (Ja zu allem zusammen). Neues braucht wieder ein eigenes Ja.
 Voller Testlauf auf diesem Stand: npm 597/597, Python 552/552, e2e 631 in 50 Dateien grün (vier rote Tests aus dem Lauf behoben und wiederholt).
 
 **Fertig und live (24.12., 16 Uhr)**
@@ -35,19 +36,19 @@ Voller Testlauf auf diesem Stand: npm 597/597, Python 552/552, e2e 631 in 50 Dat
 1. **Lernweg** (Entwurf `docs/superpowers/specs/2026-12-23-lernweg-design.md`): `helfer/heute2`, `helfer/fragen`, `helfer/karte` zusammengeführt und geprüft (24.12.: npm 559/559, e2e 600/600 in 47 Dateien). **Live seit 24.12., 17 Uhr.**
    - Offene Gestaltungsfrage: Sollen „Tasten“ und „Bewegungen“ eine Regionenwahl an der Kachel bekommen, damit ihre Kapitel entfallen? Bis dahin stehen sie als Kachel und als Kapitel da.
    - Einzeldatei und Webseite tragen die Gestaltung jetzt ohne Kommentare und Einrückung (30 KB kleiner, Ziel unter 2 MB wieder eingehalten).
-2. **Plexus brachialis**: zusammengeführt und fertig gebaut (24.12.). N. musculocutaneus ohne S-Bogen; das 11-mm-Stück am N. axillaris ist unauffällig und bleibt. **Nicht live, wartet auf mein Ja.**
-   - Dazu ein Fehler, der auch live ist: Der **Röntgenblick** sprang beim Drehen hin und her und hing von der vorigen Auswahl ab. Behoben (`874a433`), zwei neue Tests, noch nicht live.
-3. **Vollständigkeit V1 Muskeln**: A bis D zusammengeführt (24.12.), 43 neue Einträge je Seite. Texte in Abschnitt 3c, jede Zeile mit Quelle. **Nicht live, wartet auf mein Ja.** Offen: M. depressor septi nasi stützt sich nur auf DocCheck.
-4. **Flüssigere App** (tempo2): zusammengeführt (24.12.). Dazu stehen linke Strukturen in der fertigen Seite nur noch mit ihren Abweichungen (`app/js/zwillinge.js`): Seite 1,77 statt 2,07 MB. **Nicht live, wartet auf mein Ja.**
+2. **Plexus brachialis**: zusammengeführt und fertig gebaut (24.12.). N. musculocutaneus ohne S-Bogen; das 11-mm-Stück am N. axillaris ist unauffällig und bleibt.
+   - Dazu ein Fehler, der vorher auch live war: Der **Röntgenblick** sprang beim Drehen hin und her und hing von der vorigen Auswahl ab. Behoben (`874a433`), zwei neue Tests.
+3. **Vollständigkeit V1 Muskeln**: A bis D zusammengeführt (24.12.), 43 neue Einträge je Seite. Texte in Abschnitt 3c, jede Zeile mit Quelle. Offen: M. depressor septi nasi stützt sich nur auf DocCheck.
+4. **Flüssigere App** (tempo2): zusammengeführt (24.12.). Dazu stehen linke Strukturen in der fertigen Seite nur noch mit ihren Abweichungen (`app/js/zwillinge.js`): Seite 1,77 statt 2,07 MB.
 
-5. **V2 Skelett und Gelenke** (24.12.): Rippenknorpel 1 bis 10, Membrana intercostalis externa, Lig. talocalcaneum posterius. **Nicht live.**
-6. **V3 Nerven, Teil 1** (24.12.): Trigeminus mit V1 bis V3, Facialis, Hypoglossus, Pudendus, Nn. cutanei brachii und antebrachii mediales. Muskeln außerhalb des Skripts zählen nur bei diesen Nerven zum Gebiet. **Nicht live.** Offen: Glossopharyngeus, Vagus, N. cutaneus antebrachii lateralis, Truncus sympathicus.
-   - Dazu ein Quizfehler, der auch live ist: Beim **M. temporalis** galt der „N. femoralis“ als richtig, beim **M. digastricus** der N. facialis allein. Behoben, noch nicht live.
-7. **Prüfungstermin mit Tagesportion** in „Heute“ (Entwurf `docs/superpowers/specs/2026-12-24-pruefungstermin-design.md`). **Nicht live.**
-8. **Gemerktes abfragen**: eigene Zeile in „Heute“. **Nicht live.**
-9. **Antwort-Chips quer am Handy** passen jetzt ohne Rollen. Der Fehler ist auch live. **Nicht live.**
-10. **Generalprobe (30 min), „Zu zweit üben“ und Muskelgruppen aufzählen** in der mündlichen Prüfung (Entwurf `docs/superpowers/specs/2026-12-24-generalprobe-zu-zweit-design.md`). **Nicht live.**
-11. **Verwechslungs-Trainer**: im Quiz vertauschte Paare stehen in „Heute“ und lassen sich nebeneinander vergleichen (Entwurf `docs/superpowers/specs/2026-12-24-verwechslungs-trainer-design.md`). **Nicht live.**
+5. **V2 Skelett und Gelenke** (24.12.): Rippenknorpel 1 bis 10, Membrana intercostalis externa, Lig. talocalcaneum posterius.
+6. **V3 Nerven, Teil 1** (24.12.): Trigeminus mit V1 bis V3, Facialis, Hypoglossus, Pudendus, Nn. cutanei brachii und antebrachii mediales. Muskeln außerhalb des Skripts zählen nur bei diesen Nerven zum Gebiet. Offen: Glossopharyngeus, Vagus, N. cutaneus antebrachii lateralis, Truncus sympathicus.
+   - Dazu ein Quizfehler, der vorher auch live war: Beim **M. temporalis** galt der „N. femoralis“ als richtig, beim **M. digastricus** der N. facialis allein. Behoben.
+7. **Prüfungstermin mit Tagesportion** in „Heute“ (Entwurf `docs/superpowers/specs/2026-12-24-pruefungstermin-design.md`).
+8. **Gemerktes abfragen**: eigene Zeile in „Heute“.
+9. **Antwort-Chips quer am Handy** passen jetzt ohne Rollen. Der Fehler war auch live.
+10. **Generalprobe (30 min), „Zu zweit üben“ und Muskelgruppen aufzählen** in der mündlichen Prüfung (Entwurf `docs/superpowers/specs/2026-12-24-generalprobe-zu-zweit-design.md`).
+11. **Verwechslungs-Trainer**: im Quiz vertauschte Paare stehen in „Heute“ und lassen sich nebeneinander vergleichen (Entwurf `docs/superpowers/specs/2026-12-24-verwechslungs-trainer-design.md`).
 
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
