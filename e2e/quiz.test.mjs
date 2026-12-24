@@ -722,7 +722,8 @@ test("Ebene aus während der Runde: nächste Frage schaltet sie ein", { timeout:
   for (let i = 0; i < 12 && !gesehen; i++) {
     await warteFrage(seite);
     const frage = NACH_ID.get(await aktuelleId(seite));
-    if (frage.typ === "muskel" && i > 0) {
+    // Sehnen und Faszien (Tendo calcaneus, Tractus iliotibialis) zählen zur Muskelebene, haben aber keinen Ursprung.
+    if (frage.typ === "muskel" && frage.latein.startsWith("M") && i > 0) {
       // Die Ebene wird asynchron eingeschaltet (kann unter Last dauern): auf den Zustand warten statt ihn einmal zu lesen.
       await seite
         .waitForFunction(() => window.__atlas.ebenenAn().muskeln === true && document.getElementById("ebene-muskeln").checked, null, { timeout: 15_000 })

@@ -321,7 +321,7 @@ body:has(#quizleiste #quiz-ende:not([hidden])) .quizleiste .quiz-stand:has(.quiz
 body:has(#quizleiste #quiz-ende:not([hidden])) .quizleiste .quiz-stand:has(.quiz-bereich) .quiz-anweisung { align-self: start; }
 /* Eine Zeile: Stand (kürzt mit …), schmaler Balken, „Abfrage beenden“; die lange Zahl bleibt nur für Vorlesehilfen */
 body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-stand { flex: 1 1 0; min-width: 0; display: flex; }
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-anweisung { min-width: 0; align-self: center; white-space: normal; overflow-wrap: normal; font-size: 15px; line-height: 1.2; } /* bricht um statt abzuschneiden */
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-anweisung { min-width: 0; align-self: center; white-space: normal; overflow-wrap: normal; text-wrap: balance; font-size: 15px; line-height: 1.2; } /* bricht um statt abzuschneiden */
 body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-zahl {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
@@ -582,7 +582,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 /* Quiz im Blatt */
 /* Frage: kompaktes Blatt, höchstens 35 % der Höhe (der Rest bleibt für das Modell); ohne Art-Zeile der Infokarte */
 .karte[data-quiz]::before { display: none; }
-.karte[data-quiz="frage"] { max-height: 35svh; padding: 14px 16px 12px; border-radius: 22px; transition: none; } /* ohne Übergang: die Kamera misst sofort */
+.karte[data-quiz="frage"] { max-height: max(35svh, 228px); padding: 14px 16px 12px; border-radius: 22px; transition: none; } /* ohne Übergang: die Kamera misst sofort */
 .karte[data-quiz="wertung"] { transition: none; }
 @media (max-width: 899px) {
   /* Auflösung am Handy: Kopf in einer Zeile, damit die Lösung ohne Scrollen über der Fußzeile steht */
@@ -995,6 +995,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .quiz-fuss .quiz-bewertung-knoepfe button::before { display: none; }
   .quiz-fuss .quiz-knoepfe { flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; gap: 6px; }
   .quiz-fuss .quiz-knoepfe button { min-width: 44px; padding: 0 10px; font-size: 13px; line-height: 1.15; white-space: normal; }
+  .karte[data-quiz="wertung"] .quiz-fuss .quiz-knoepfe .haupt { padding: 0 8px; white-space: nowrap; }
   .karte[data-quiz="wertung"] .quiz-fuss .quiz-knoepfe button:first-child:not(:last-child) { display: none; } /* in der Runde neben „Weiter“ kein Platz: dasselbe öffnet „Ganze Karte“ */
   /* Offene Frage im Querformat: enge Abstände geben der Frage den Platz */
   .karte[data-quiz="frage"] .quiz-frage { margin-top: 6px; gap: 8px; }

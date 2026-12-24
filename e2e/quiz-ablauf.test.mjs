@@ -433,15 +433,26 @@ for (const [breite, hoehe] of GROESSEN) {
   test(`Auflösung (${breite}×${hoehe}): Titel, erste Lösung und „Weiter“ stehen ganz da, Bewertung in einer Reihe`, { timeout: 90_000 }, async (t) => {
     const g = await oeffne(t, { breite, hoehe });
     const { seite } = g;
+    await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("zeigen"));
     await runde(seite, ["muskel:M. gluteus medius"], ["muskeln"]);
+    // Schon die Frage steht ganz da: beide Hilfen ohne Rollen im Blatt
+    for (const name of ["Aus Liste wählen", "Weiß ich nicht"]) {
+      const [b, k] = [await knopf(seite, name).boundingBox(), await karte(seite).boundingBox()];
+      assert.ok(b.y + b.height <= k.y + k.height && b.x + b.width <= k.x + k.width && b.height >= 44, `${name}: ${JSON.stringify({ b, k })}`);
+    }
+    await seite.locator("#quiz-ende").click();
+    await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("frei"));
+    await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["muskel:M. gluteus medius"] }));
+    await seite.locator("#quiz-feld-name").waitFor();
     await knopf(seite, "Weiß ich nicht").click();
     await wertung(seite);
     const m = await seite.evaluate(() => {
       const k = (e) => { const r = e.getBoundingClientRect(); return { o: r.top, u: r.bottom, l: r.left, r: r.right, b: r.width, h: r.height, eng: e.scrollWidth > e.clientWidth + 1 }; };
       const q = (s) => k(document.querySelector(`#karte ${s}`));
-      return { karte: k(document.getElementById("karte")), titel: q("h2"), rolle: q(".quiz-rolle"), loesung: q(".quiz-loesung"), fuss: q(".quiz-fuss"), weiter: q(".quiz-fuss .haupt"), noten: [...document.querySelectorAll("#karte .quiz-bewertung button")].map(k) };
+      return { karte: k(document.getElementById("karte")), titel: q("h2"), rolle: q(".quiz-rolle"), loesung: q(".quiz-loesung"), fuss: q(".quiz-fuss"), weiter: q(".quiz-fuss .haupt"), noten: [...document.querySelectorAll("#karte .quiz-bewertung button")].map(k), zeilen: (() => { const r = document.createRange(); r.selectNodeContents(document.querySelector("#karte .quiz-fuss .haupt")); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; })() };
     });
     const ort = JSON.stringify(m);
+    assert.equal(m.zeilen, 1, `„Weiter“ bricht um: ${ort}`);
     assert.ok(m.titel.o >= m.karte.o && m.titel.u <= m.rolle.o + 1 && !m.titel.eng, `Titel: ${ort}`);
     assert.ok(m.loesung.o >= m.rolle.o && m.loesung.u <= m.rolle.u + 0.5, `Lösung: ${ort}`);
     assert.ok(m.weiter.u <= m.karte.u && m.weiter.r <= m.karte.r && m.weiter.h >= 44 && m.weiter.b >= 44 && !m.weiter.eng, `Weiter: ${ort}`);
