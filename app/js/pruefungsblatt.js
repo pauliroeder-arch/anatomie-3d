@@ -3,16 +3,20 @@
 // Claude-Fähigkeiten (tts, dictation, sample) nur, wo `window.claude.use` sie liefert; nie Pflicht.
 import { baueBewertungskontext } from "./bewertung.js";
 import { ladeEngstellen } from "./engstellen.js";
-import { kapitelAus, kapitelId } from "./heute.js";
+import { imStoff, kapitelAus, kapitelId, terminVon } from "./heute.js";
+import { tagVon } from "./leitner.js";
 import { schluessel } from "./pruefen.js";
-import { DAUERN, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, planeGespraech } from "./pruefung.js";
+import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
+import { gruppeVon } from "./region.js";
 import { erstelleZeigen } from "./zeigen.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const ZU_MS = 340;
 const SPRECHER_KEY = "lernatlas:pruefer-spricht";
 const IOS_HINWEIS_KEY = "lernatlas:diktat-hinweis";
+/** „Zu zweit“: Knöpfe der prüfenden Person. */
+const URTEIL_TEXT = { sass: "Saß", luecke: "Lücke", fehlt: "Fehlt" };
 const NOTE = { sicher: "gut", luecke: "schwer", nicht: "nochmal" };
 const STATUS_TEXT = { sicher: "sicher", luecke: "lückenhaft", nicht: "nicht gewusst" };
 const SYMBOL = {
@@ -73,7 +77,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   let engstellen = null;
   let lauf = null; // { p, dauer, takt, mic, … }
   let ebenenVorher = null; // Ebenen vor der Prüfung: kommen am Ende zurück
-  let wahl = { thema: "querbeet", fokus: null, kapitel: null, dauer: STANDARD_DAUER };
+  let wahl = { thema: "querbeet", fokus: null, kapitel: null, dauer: STANDARD_DAUER, zuZweit: false, zaehlt: true };
 
   // ---------- Fähigkeiten (alle optional) ----------
   const claudeNutzen = async (name) => {
@@ -151,7 +155,19 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function zeichneWahl() {
     stoppeSprache();
     const teile = [];
-    teile.push(bau("p", "pruef-einleitung", "Wie vor dem Prüfer: Er zeigt oder fragt, du antwortest frei – und er hakt nach."));
+    const wer = bau("div", "pruef-reihe");
+    wer.setAttribute("role", "group");
+    wer.setAttribute("aria-label", "Allein oder zu zweit");
+    for (const [zwei, text] of [[false, "Allein"], [true, "Zu zweit"]]) {
+      wer.append(knopf(text, "pruef-wahl", () => {
+        wahl.zuZweit = zwei;
+        zeichneWahl();
+      }, { "aria-pressed": String(wahl.zuZweit === zwei), "data-zweit": zwei ? "ja" : "nein" }));
+    }
+    teile.push(wer);
+    teile.push(bau("p", "pruef-einleitung", wahl.zuZweit
+      ? "Wer prüft, hält das Gerät und liest vor. Die andere Person antwortet laut."
+      : "Wie vor dem Prüfer: Er zeigt oder fragt, du antwortest frei – und er hakt nach."));
     const thema = bau("div", "pruef-gruppe");
     thema.setAttribute("role", "group");
     thema.setAttribute("aria-label", "Thema");
@@ -206,8 +222,14 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       }, { "aria-pressed": String(wahl.dauer === d), "data-dauer": String(d) }));
     }
     dauer.append(dr);
+    if (wahl.dauer === GENERALPROBE) {
+      const p = bau("p", "pruef-hinweis", "Generalprobe: so lang wie die echte Prüfung. Was wackelt oder fällig ist, kommt öfter dran.");
+      p.id = "pruefung-generalprobe";
+      dauer.append(p);
+    }
     teile.push(dauer);
-    if (sprechenMoeglich()) teile.push(sprecherSchalter());
+    if (wahl.zuZweit) teile.push(zaehltSchalter());
+    else if (sprechenMoeglich()) teile.push(sprecherSchalter());
     const meldung = bau("p", "pruef-meldung");
     meldung.id = "pruefung-meldung";
     meldung.setAttribute("role", "status");
@@ -238,6 +260,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     return label;
   }
 
+  function zaehltSchalter() {
+    const label = bau("label", "pruef-schalter");
+    const cb = bau("input");
+    cb.type = "checkbox";
+    cb.checked = wahl.zaehlt;
+    cb.id = "pruefung-zaehlt";
+    cb.addEventListener("change", () => (wahl.zaehlt = cb.checked));
+    label.append(cb, bau("span", "", "Zählt für meinen Lernstand"));
+    return label;
+  }
+
   // ---------- Tipps ins Modell ----------
   // Im Gespräch wählt ein Tipp nichts: Die Karte verriete die Antwort. „Zeigen“ setzt sein eigenes Ziel und stellt dieses hier wieder her.
   let tippVorher; // undefined: nicht gesperrt
@@ -253,6 +286,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   }
 
   // ---------- Start ----------
+  /** Schwach (unterstes Fach) oder heute fällig. */
+  function wackelt(key) {
+    const k = fortschritt.karte(key);
+    return Boolean(k) && (k.fach === 1 || k.faellig <= tagVon(fortschritt.jetzt()));
+  }
   async function starte(meldung) {
     kontext ??= baueBewertungskontext(strukturen);
     engstellen ??= await ladeEngstellen(dokument).catch(() => []);
@@ -261,7 +299,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (wahl.thema === "fokus" && wahl.fokus) liste = (fokusDaten?.pool(wahl.fokus)?.schluessel ?? []).filter((k) => !k.startsWith("fokus:"));
     else if (wahl.thema === "kapitel") liste = kapitel.find((k) => k.id === wahl.kapitel)?.schluessel ?? [];
     const partnerVon = (s) => (fokusDaten?.pool(s.id)?.gruppen.partner ?? []).map((id) => nachId.get(id)).filter(Boolean);
-    const plan = planeGespraech({ strukturen, schluesselListe: liste, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon });
+    const probe = wahl.dauer === GENERALPROBE;
+    const termin = probe && wahl.thema === "querbeet" ? terminVon(fortschritt.heute(), tagVon(fortschritt.jetzt())) : null;
+    if (termin) liste = strukturen.filter((s) => imStoff(termin, s, gruppeVon(s))).map(schluessel);
+    const zuerst = probe ? [...idsVonKey.keys()].filter((k) => wackelt(k)) : [];
+    const plan = planeGespraech({ strukturen, schluesselListe: liste, zuerst, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon });
     if (!plan.length) {
       meldung.textContent = "Dazu gibt es noch kein Gespräch – wähle ein anderes Thema.";
       return;
@@ -270,7 +312,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.viewer?.setzeMarkStil?.("eis");
     ebenenVorher ??= { ebenen: { ...(atlas.ebenenAn?.() ?? {}) }, huellen: atlas.huellenAn?.() };
     atlas.huellenRuhen?.("pruefung", true); // Kapseln und ihre Bandfarbe verrieten die Lösung
-    lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, engstellen }), dauer: wahl.dauer, takt: null, aktuell: null, rueck: null, mic: null };
+    lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, engstellen }), dauer: wahl.dauer, zuZweit: wahl.zuZweit, zaehlt: !wahl.zuZweit || wahl.zaehlt, takt: null, aktuell: null, rueck: null, mic: null };
     lauf.aktuell = lauf.p.aktuell();
     sperreTipps();
     lauf.takt = fenster.setInterval(zeitBand, 1000);
@@ -332,7 +374,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     }
     teile.push(frage);
     if (a.schritt.art === "zeigen") teile.push(...zeigenTeile(a));
-    else teile.push(...antwortTeile(a));
+    else teile.push(...(lauf.zuZweit ? urteilTeile(a) : antwortTeile(a)));
     if (lauf.rueck) teile.push(rueckmeldung(lauf.rueck, a));
     inhalt.replaceChildren(...teile);
     if (lauf.rueck) blatt.append(fussZeile(lauf.rueck, a));
@@ -342,7 +384,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       if (a.schritt.art === "erkennen") zeigeStruktur(s);
       else if (a.schritt.art === "zeigen") atlas.waehle?.(null, { karte: false });
       else if (a.schritt.art === "frei" && s.typ === "punkt") zeigeStruktur(s);
-      sprich(a.schritt.frage);
+      if (!lauf.zuZweit) sprich(a.schritt.frage);
       if (a.schritt.art === "zeigen") starteZeigen(a);
       else el("pruefung-antwort")?.focus({ preventScroll: true });
     }
@@ -383,6 +425,39 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
         zeichneGespraech();
       },
     });
+  }
+
+  /** „Zu zweit“: Lösung für die prüfende Person und drei Urteile. „Was ist das?“ zeigt sie erst auf Tipp, da schauen beide hin. */
+  function urteilTeile(a) {
+    const box = bau("div", "pruef-loesung");
+    box.id = "pruefung-loesung";
+    for (const { titel, text } of loesung(a.struktur, a.schritt)) {
+      const p = bau("p");
+      if (titel) p.append(bau("strong", "", `${titel}: `));
+      p.append(text);
+      box.append(p);
+    }
+    const teile = [box];
+    if (a.schritt.art === "erkennen") {
+      box.hidden = true;
+      const auf = knopf("Lösung zeigen", "pruef-leise", () => {
+        box.hidden = false;
+        auf.remove();
+      }, { id: "pruefung-aufdecken" });
+      teile.unshift(auf);
+    }
+    const reihe = bau("div", "pruef-knoepfe pruef-fuss pruef-urteile"); // unter dem Scrollbereich: immer ganz zu sehen
+    reihe.setAttribute("role", "group");
+    reihe.setAttribute("aria-label", "Wie war die Antwort?");
+    for (const [urteil, text] of Object.entries(URTEIL_TEXT)) {
+      const b = knopf("", "pruef-urteil", () => {
+        if (lauf?.aktuell === a && lauf.p.urteile(urteil)) naechster();
+      }, { "data-urteil": urteil });
+      b.append(symbol({ sass: "sicher", luecke: "luecke", fehlt: "nicht" }[urteil]), bau("span", "", text));
+      reihe.append(b);
+    }
+    blatt.append(reihe);
+    return teile;
   }
 
   function antwortTeile(a) {
@@ -588,12 +663,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const teile = [];
     if (!lauf.gemeldet) {
       lauf.gemeldet = true;
-      for (const z of u.zeilen) {
+      for (const z of lauf.zaehlt ? u.zeilen : []) {
         fortschritt.bewerte(z.key, NOTE[z.status]);
         fortschritt.meldeAntwort({ kapitel: kapitelId(z.struktur), richtig: z.status === "sicher" });
       }
     }
-    teile.push(bau("p", "pruef-prozent", `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
+    teile.push(bau("p", "pruef-prozent", lauf.zuZweit ? `${u.fragen.sass} von ${u.fragen.gesamt} Fragen saßen` : `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
     teile.push(bau("p", "pruef-sub", u.besprochen ? `${u.besprochen} ${u.besprochen === 1 ? "Struktur" : "Strukturen"} besprochen` : "Noch nichts besprochen."));
     const ul = bau("ul", "pruef-uebersicht");
     for (const z of u.zeilen) {
@@ -608,7 +683,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     raeumeKopfAuf();
     const reihe = bau("div", "pruef-knoepfe");
     if (u.wiederholen.length) {
-      reihe.append(knopf(`Diese ${u.wiederholen.length} wiederholen`, "pruef-haupt", () => {
+      reihe.append(knopf(u.wiederholen.length === 1 ? "Noch einmal üben" : `Diese ${u.wiederholen.length} wiederholen`, "pruef-haupt", () => {
         const keys = u.wiederholen.map((z) => z.key);
         beende();
         atlas.heute?.startRunde?.({ schluessel: keys }, null);

@@ -356,3 +356,72 @@ for (const [geraet, breite, hoehe, px] of [["iPhone SE", 375, 667, 300], ["iPhon
     sauber(g);
   });
 }
+
+for (const [name, breite, hoehe] of [["iPhone hoch", 390, 844], ["iPhone SE", 375, 667], ["iPhone quer", 844, 390], ["iPad quer", 1180, 820]]) {
+  test(`Zu zweit (${name}): Lösung für die prüfende Person, ein Tipp führt weiter, das Ende zählt Fragen`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe });
+    const { seite } = g;
+    await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+    await seite.locator("#pruefung.da").waitFor();
+    await seite.locator("[data-zweit=ja]").click();
+    assert.equal(await seite.locator("#pruefung-spricht").count(), 0);
+    await seite.locator("#pruefung-zaehlt").uncheck();
+    await seite.locator("[data-thema=kapitel]").click();
+    await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+    await seite.locator('[data-dauer="30"]').click();
+    const rollt = await seite.locator("#pruefung-inhalt").evaluate((k) => k.scrollHeight - k.clientHeight);
+    assert.ok(rollt <= 1, `alles ohne Rollen zu sehen, ${rollt} px zu viel`);
+    await seite.locator('[data-dauer="5"]').click();
+    await seite.locator("#pruefung-start").click();
+    const frage = seite.locator("#pruefung-frage");
+    assert.equal(await frage.innerText(), "Was ist das?");
+    assert.equal(await seite.locator("#pruefung-loesung").isVisible(), false, "erst zugedeckt");
+    const latein = await seite.evaluate(() => window.__atlas.pruefung.aktuell().struktur.latein);
+    assert.equal((await seite.locator("#pruefung").innerText()).includes(latein), false);
+    await seite.locator("#pruefung-aufdecken").click();
+    assert.match(await seite.locator("#pruefung-loesung").innerText(), new RegExp(latein.replace(/[.()]/g, "\\$&")));
+    assert.equal(await seite.locator("#pruefung-antwort").count(), 0);
+    const urteile = ["luecke", "sass", "fehlt"];
+    let n = 0;
+    while ((await seite.locator("#pruefung").getAttribute("data-phase")) === "gespraech" && n < 40) {
+      for (const u of ["sass", "luecke", "fehlt"]) {
+        const k = await seite.locator(`[data-urteil=${u}]`).boundingBox();
+        assert.ok(k.height >= 44 && k.y + k.height <= hoehe && k.x >= 0 && k.x + k.width <= breite, `${u} ganz zu sehen: ${JSON.stringify(k)}`);
+      }
+      await seite.locator(`[data-urteil=${urteile[n % 3]}]`).click();
+      n += 1;
+    }
+    assert.equal(await seite.locator(".pruef-prozent").innerText(), `${Math.ceil((n - 1) / 3)} von ${n} Fragen saßen`);
+    const stand = await seite.evaluate(() => JSON.parse(localStorage.getItem("atlas.lernstand.v1") ?? "{}"));
+    assert.deepEqual([Object.keys(stand.karten ?? {}), Object.keys(stand.heute?.log ?? {})], [[], []], "zählt nicht für den eigenen Lernstand");
+    sauber(g);
+  });
+}
+
+test("Generalprobe: 30 Minuten mit Erklärung, Fragen kommen, „Allein“ bleibt wie bisher", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  assert.equal(await seite.locator("#pruefung-generalprobe").count(), 0);
+  await seite.locator('[data-dauer="30"]').click();
+  assert.match(await seite.locator("#pruefung-generalprobe").innerText(), /Generalprobe/);
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-antwort").waitFor();
+  assert.match(await seite.locator("#pruefung-zeit").innerText(), /^(30:00|29:5\d)$/);
+  assert.ok(Number((await seite.locator(".pruef-stand").innerText()).match(/von (\d+)/)[1]) >= 8);
+  sauber(g);
+});
+
+test("Zu zweit: Mit „Zählt für meinen Lernstand“ landet das Urteil im eigenen Lernstand", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator("[data-zweit=ja]").click();
+  assert.equal(await seite.locator("#pruefung-zaehlt").isChecked(), true);
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("[data-urteil=fehlt]").click();
+  await seite.locator("#pruefung-beenden").click();
+  assert.match(await seite.locator(".pruef-prozent").innerText(), /^0 von 1 Fragen saßen$/);
+  await seite.waitForFunction(() => Object.values(JSON.parse(localStorage.getItem("atlas.lernstand.v1") ?? "{}").karten ?? {}).some((k) => k.fach === 1));
+  sauber(g);
+});

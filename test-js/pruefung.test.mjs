@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { baueBewertungskontext } from "../app/js/bewertung.js";
 import { schluessel } from "../app/js/pruefen.js";
-import { teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage } from "../app/js/pruefung.js";
+import { teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE } from "../app/js/pruefung.js";
 
 const daten = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
 const engstellen = JSON.parse(readFileSync(new URL("../app/data/engstellen.json", import.meta.url), "utf8")).engstellen;
@@ -268,4 +268,44 @@ test("Falsch Genanntes wird nicht gutgeschrieben, Unvollständiges auch nicht", 
 test("planeGespraech: nur Strukturen aus dem Skript, keine Kapsel und keine Sehnenscheide", () => {
   const fremd = strukturen.filter((x) => x.typ === "band" && x.im_skript === false).map(schluessel);
   assert.equal(planeGespraech({ strukturen, schluesselListe: fremd, dauer: 15, zufall: () => 0.5, kontext, engstellen }).length, 0);
+});
+
+test("Generalprobe: Schwaches und Fälliges bekommt zwei von drei Plätzen, ohne es bleibt die Auswahl wie bisher", () => {
+  let n = 0;
+  const zufall = () => (n = (n * 16807 + 11) % 2147483647) / 2147483647;
+  const muskeln = strukturen.filter((x) => x.typ === "muskel" && x.im_skript).map(schluessel);
+  const zuerst = [...new Set(muskeln)].slice(0, 12);
+  const plan = planeGespraech({ strukturen, schluesselListe: muskeln, zuerst, dauer: GENERALPROBE, zufall, kontext, engstellen });
+  assert.ok(plan.length >= 9, `${plan.length} Gespräche`);
+  assert.ok(plan.slice(0, 6).filter((p) => zuerst.includes(p.key)).length === 4, plan.map((p) => zuerst.includes(p.key)).join());
+  assert.ok(plan.reduce((s0, p) => s0 + dauerVon(p.schritte), 0) <= GENERALPROBE * 60);
+  const gleich = (extra) => { n = 5; return planeGespraech({ strukturen, dauer: 10, zufall, kontext, engstellen, ...extra }).map((p) => p.key); };
+  assert.deepEqual(gleich({ zuerst: [] }), gleich({}));
+});
+
+test("Zu zweit: Lösung wörtlich aus der Karte, Urteile zählen je Frage, kein Text der App über die Antwort", () => {
+  const psoas = s("psoas-major-r");
+  const schritte = schritteFuer(psoas, opt());
+  const uai = loesung(psoas, schritte.find((x) => x.id === "uai"));
+  assert.deepEqual(uai.map((x) => x.titel), ["Ursprung", "Ansatz", "Innervation"]);
+  assert.ok(psoas.kern.join(" ").replace(/\*\*/g, "").includes(uai[1].text));
+  for (const x of schritte) for (const { text } of loesung(psoas, x)) assert.ok(text && !/\*\*|undefined/.test(text), x.id);
+  const p = erstellePruefung({ plan: [{ key: "a", struktur: psoas, schritte }], dauer: 5, uhr: () => 0, kontext });
+  assert.equal(p.urteile("quatsch"), false);
+  const reihenfolge = ["sass", "luecke", "fehlt", "sass"];
+  let i = 0;
+  while (p.aktuell()) { assert.equal(p.urteile(reihenfolge[i] ?? "sass"), true); i += 1; p.weiter(); }
+  const u = p.uebersicht();
+  assert.equal(u.fragen.gesamt, schritte.length);
+  assert.equal(u.fragen.sass, schritte.length - 2);
+  assert.equal(u.zeilen[0].status, "luecke");
+  assert.ok(u.zeilen[0].luecken.includes("Ursprung, Ansatz, Innervation"));
+});
+
+test("Zu zweit: jede Frage aus dem ganzen Vorrat hat eine Lösung", () => {
+  const partner = [s("femur-r") ?? s("femur"), s("tibia-r")].filter(Boolean);
+  for (const x of strukturen) {
+    if (x.seite === "links") continue;
+    for (const schritt of schritteFuer(x, { ...opt(), partnerVon: () => partner })) assert.ok(loesung(x, schritt).some((l) => l.text.length > 1), `${x.id}: ${schritt.id}`);
+  }
 });

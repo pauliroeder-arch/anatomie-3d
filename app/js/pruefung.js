@@ -6,7 +6,11 @@ import { bewerteAntwort, kernbegriffe, woerter, wortGrenze } from "./bewertung.j
 import { damerau } from "./suche.js";
 import { istZeigbar } from "./schritte.js";
 
-export const DAUERN = [5, 10, 15];
+export const DAUERN = [5, 10, 15, 30];
+/** Generalprobe: so lang, wie die echte Prüfung höchstens dauert. Schwaches und Fälliges kommt bevorzugt dran. */
+export const GENERALPROBE = 30;
+/** „Zu zweit“: Urteil der prüfenden Person → Wert von 2. */
+export const URTEILE = { sass: 2, luecke: 1, fehlt: 0 };
 export const STANDARD_DAUER = 10;
 /** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
 export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40 };
@@ -143,9 +147,34 @@ const mische = (liste, zufall) => {
   return a;
 };
 
+/** Zwei von drei Plätzen für Kandidaten aus `zuerst`, dazwischen die übrigen; die Reihenfolge innerhalb bleibt. */
+function bevorzuge(liste, zuerst) {
+  if (!zuerst.size) return liste;
+  const vorn = liste.filter((k) => zuerst.has(k.key));
+  const rest = liste.filter((k) => !zuerst.has(k.key));
+  const aus = [];
+  while (vorn.length || rest.length) aus.push(...vorn.splice(0, 2), ...rest.splice(0, 1));
+  return aus;
+}
+
+/** Was die prüfende Person zu einem Schritt sieht: `[{ titel, text }]`, wörtlich aus der Karte. */
+export function loesung(struktur, schritt) {
+  if (schritt.art === "erkennen" || schritt.art === "zeigen") return [{ titel: "", text: struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein }];
+  if (schritt.art === "liste") {
+    const alle = schritt.mindestens < schritt.erwartet.length;
+    return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }];
+  }
+  const roh = kernWerte(struktur.kern);
+  return schritt.felder.flatMap((feld) => {
+    if (["U", "A", "I"].includes(feld)) return roh[feld] ? [{ titel: FELD_TITEL[feld], text: roh[feld].replace(/\*\*/g, "") }] : [];
+    return kartenzeilen(struktur, feld).zeilen.map((z) => ({ titel: FELD_TITEL[feld], text: z.replace(/^[^:]+:\s*/, "") }));
+  });
+}
+
 /** Die Gespräche für ein Thema und eine Dauer. `schluesselListe`: Kandidaten (Struktur-Schlüssel); leer = alle abfragbaren.
- *  Strukturen ohne mehr als einen Schritt zählen nur, wenn nichts Besseres da ist (Knochen ohne Gelenkpartner). */
-export function planeGespraech({ strukturen, schluesselListe, dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon }) {
+ *  Strukturen ohne mehr als einen Schritt zählen nur, wenn nichts Besseres da ist (Knochen ohne Gelenkpartner).
+ *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt. */
+export function planeGespraech({ strukturen, schluesselListe, zuerst, dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -164,7 +193,7 @@ export function planeGespraech({ strukturen, schluesselListe, dauer = STANDARD_D
   const budget = dauer * 60;
   const plan = [];
   let summe = 0;
-  for (const k of mische(kandidaten, zufall)) {
+  for (const k of bevorzuge(mische(kandidaten, zufall), new Set(zuerst))) {
     const d = dauerVon(k.schritte);
     if (plan.length && summe + d > budget) continue;
     plan.push(k);
@@ -322,6 +351,15 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     return abschliesse(a, "", [{ feld: "name", r }], { zeigen: true });
   }
 
+  /** „Zu zweit“: Urteil der prüfenden Person (Schlüssel aus `URTEILE`) statt einer gelesenen Antwort. */
+  function urteile(urteil) {
+    const a = aktuell();
+    if (!a || a.schritt.art === "zeigen" || !Object.hasOwn(URTEILE, urteil)) return false;
+    const felder = a.schritt.felder ?? [a.schritt.feld];
+    trage({ schritt: a.schritt.id, urteil, felder: [{ feld: felder[0], titel: felder.map((f) => FELD_TITEL[f]).join(", "), treffer: URTEILE[urteil], gesamt: URTEILE.sass, sicher: urteil === "sass" }] });
+    return true;
+  }
+
   /** „Weiß ich nicht“: alles fehlt, die Karte nennt die Lösung. */
   function weissNicht() {
     const a = aktuell();
@@ -387,10 +425,12 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     }
     const rang = { nicht: 0, luecke: 1, sicher: 2 };
     const wiederholen = zeilen.filter((z) => z.status !== "sicher").sort((a, b) => rang[a.status] - rang[b.status] || a.anteil - b.anteil).slice(0, 3);
-    return { zeilen, wiederholen, getroffenProzent: gesamt ? Math.round((treffer / gesamt) * 100) : 0, besprochen: zeilen.length };
+    const eintraege = protokoll.flatMap((p) => p.eintraege);
+    const fragen = { sass: eintraege.filter((e) => e.felder.every((f) => f.sicher)).length, gesamt: eintraege.length };
+    return { zeilen, wiederholen, fragen, getroffenProzent: gesamt ? Math.round((treffer / gesamt) * 100) : 0, besprochen: zeilen.length };
   }
 
-  return { aktuell, antworte, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
+  return { aktuell, antworte, urteile, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
 }
 
 /** Text für die ausführliche Rückmeldung (`sample`): nur Frage, Antwort und Kartenzeilen mit Quellen. */

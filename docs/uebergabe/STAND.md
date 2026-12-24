@@ -23,7 +23,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-Punkt 2 bis 9 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein eigenes Ja. Sie stecken alle im selben Branch.
+Punkt 2 bis 10 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein eigenes Ja. Sie stecken alle im selben Branch.
 
 **Fertig und live (24.12., 16 Uhr)**
 - **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
@@ -45,6 +45,7 @@ Punkt 2 bis 9 unten sind gebaut, aber **nicht live**; jedes Paket braucht ein ei
 7. **Prüfungstermin mit Tagesportion** in „Heute“ (Entwurf `docs/superpowers/specs/2026-12-24-pruefungstermin-design.md`). **Nicht live.**
 8. **Gemerktes abfragen**: eigene Zeile in „Heute“. **Nicht live.**
 9. **Antwort-Chips quer am Handy** passen jetzt ohne Rollen. Der Fehler ist auch live. **Nicht live.**
+10. **Generalprobe (30 min) und „Zu zweit üben“** in der mündlichen Prüfung (Entwurf `docs/superpowers/specs/2026-12-24-generalprobe-zu-zweit-design.md`). **Nicht live.**
 
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
