@@ -43,7 +43,7 @@ test("Reihenfolge: Name, U, A, I, Knöpfe, Funktion, Nerv, mehr, ganz unten Fehl
       soll: s.kern.map((z) => z.replaceAll("**", "").replace(/\s+/g, " ").trim()),
     };
   });
-  assert.deepEqual(stand.folge.slice(0, 9), ["M. rectus femoris", "U:", "A:", "I:", "Isolieren", "Bewegung", "Ausblenden", "Funktion:", "Nerv"]);
+  assert.deepEqual(stand.folge.slice(0, 10), ["M. rectus femoris", "U:", "A:", "I:", "Am Knochen", "Isolieren", "Bewegung", "Ausblenden", "Funktion:", "Nerv"]);
   assert.deepEqual(stand.folge.slice(-3), ["mehr", "Fehler melden", "Link kopieren"]);
   assert.deepEqual(stand.zeilen, stand.soll);
   assert.deepEqual(konsolenfehler, []);
@@ -66,7 +66,8 @@ for (const [breite, hoehe] of [[393, 852], [320, 568], [375, 667], [844, 390], [
           return {
             gerollt: karte.scrollTop,
             quer: karte.scrollWidth - karte.clientWidth,
-            namen: knoepfe.map((e) => e.innerText.replace(/\s+/g, " ")).filter((n) => n !== "Bewegung"), // „Bewegung“ nur, wo es eine gibt
+            namen: knoepfe.map((e) => e.innerText.replace(/\s+/g, " ")).filter((n) => !["Bewegung", "Am Knochen"].includes(n)), // nur, wo es eine Bewegung oder Flächen gibt
+            anzahl: knoepfe.length,
             reihen: new Set(knoepfe.map((e) => Math.round(r(e).top))).size,
             klein: knoepfe.filter((e) => r(e).height < 44 || r(e).width < 44).map((e) => e.innerText),
             draussen: knoepfe.filter((e) => r(e).bottom > k.bottom + 0.5 || r(e).top < k.top || r(e).left < k.left || r(e).right > k.right).map((e) => e.innerText),
@@ -76,7 +77,10 @@ for (const [breite, hoehe] of [[393, 852], [320, 568], [375, 667], [844, 390], [
             frei: p.sichtbar && document.elementFromPoint(p.x, p.y)?.tagName === "CANVAS",
           };
         }, id);
-        assert.deepEqual(lage, { gerollt: 0, quer: 0, namen: [isoliert ? "Alles zeigen" : "Isolieren", "Ausblenden"], reihen: 1, klein: [], draussen: [], verdeckt: [], ueber: [], frei: true }, `${id}${isoliert ? " isoliert" : ""}`);
+        const { anzahl, ...rest } = lage;
+        // Vier Knöpfe passen auf dem schmalsten quer gehaltenen Handy nur in 2 × 2
+        const reihen = breite === 667 && anzahl === 4 ? 2 : 1;
+        assert.deepEqual(rest, { gerollt: 0, quer: 0, namen: [isoliert ? "Alles zeigen" : "Isolieren", "Ausblenden"], reihen, klein: [], draussen: [], verdeckt: [], ueber: [], frei: true }, `${id}${isoliert ? " isoliert" : ""}`);
       }
       await seite.evaluate(() => window.__atlas.allesZeigen());
     }

@@ -535,6 +535,13 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte > .fest ~ .karte-auswahl { margin: 0 0 8px; }
 @media (max-width: 389.98px), (orientation: landscape) and (max-height: 500px) { .karte > .fest .aktion-knopf { flex-direction: column; flex-wrap: nowrap; } }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) { .karte > .fest .aktion-knopf { font-size: 11px; padding-inline: 0; } }
+/* Vier Knöpfe (Muskel mit „Am Knochen“): kleinere Schrift auf schmalen und quer gehaltenen Handys; ganz schmal quer 2 × 2 */
+@media (orientation: landscape) and (max-height: 500px) { .karte > .fest[data-anzahl="4"] .aktion-knopf { font-size: 11.5px; padding-inline: 0; } }
+@media (max-width: 359.98px) { .karte > .fest[data-anzahl="4"] .aktion-knopf { font-size: 11px; letter-spacing: -.04em; } }
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
+  .karte > .fest[data-anzahl="4"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .karte > .fest[data-anzahl="4"] .aktion-knopf { flex-direction: row; min-height: 44px; padding-block: 2px; }
+}
 /* Fünf Knöpfe (Knochen): kleinere Schrift, damit jedes Wort in eine Zeile passt; ist es dafür zu schmal, zwei flache Reihen */
 .karte-aktionen[data-anzahl="5"] { gap: 4px; }
 .karte-aktionen[data-anzahl="5"] .aktion-knopf { padding-inline: 0; font-size: 11.5px; hyphens: none; }
