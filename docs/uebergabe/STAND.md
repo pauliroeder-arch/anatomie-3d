@@ -10,7 +10,9 @@ Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nö
 - **Technik entscheidest du selbst.** Keine Lern- oder Denkfragen im Chat, auch nicht zur Anatomie (siehe `CLAUDE.md`).
 - Bei jeder Änderung, die live geht: kurz sagen, **was neu ist und was ich testen soll**.
 - **Über Weihnachten selbstständiger arbeiten** (Wunsch vom 24.12.): kleine Entscheidungen selbst treffen, Fragen sammeln statt einzeln stellen. Live-Stellen weiter nur nach einem Ja.
-- **Guthaben sparen:** ein Thema pro Chat, keine parallelen Unter-Chats, ohne dass ich es sage. Keine Wecker setzen. **Ausnahme (Ja vom 24.12.):** über die Feiertage bis 6. Januar 2027 weckt sich der leitende Chat einmal am Tag um 3:23 Uhr und baut ein Paket weiter.
+- **Guthaben sparen:** ein Thema pro Chat, keine parallelen Unter-Chats, ohne dass ich es sage. Keine Wecker setzen. **Ausnahme (Ja vom 24.12.):** über die Feiertage bis 6. Januar 2027 weckt sich der leitende Chat jede Nacht kurz nach 0 Uhr (dann ist das neue Limit da) und baut weiter. Bis zu drei Helfer gleichzeitig sind dabei erlaubt.
+- **Verbesserungen aus der Recherche zu Anatomie-Apps, Quizzen und Spielen** ohne Rückfrage auswählen und bauen (Wunsch vom 24.12.). Live-Stellen braucht weiter ein Ja.
+- **Was mein Ja braucht, kommt oben ins Widget „Mein Parkplatz“** (https://claude.ai/artifact/Bhon7yZe54FZqg4BbR4y4S): in dessen `data.json` ein Eintrag mit `"kind": "ja"` und Link zum Chat, erst wenn die Tests grün sind. Nach der Antwort wieder herausnehmen, andere Einträge nie ändern.
 
 ## Was es ist
 Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iPhone und iPad, später für die ganze Schule. Technik: three.js ohne Framework, Modelle aus Z-Anatomy.
