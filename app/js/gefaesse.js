@@ -12,17 +12,17 @@ const GRUPPE = { Rumpf: "rumpf", Hals: "kopf", Arm: "obere", "Becken und Bein": 
 const HINTER_MUSKEL = 0.02; // m: wie bei den Nerven, so weit hinter einem Muskel gewinnt ein Gefäß den Tipp
 const TOLERANZ = 0.002; // m: Gefäß direkt am Knochen
 const DURCHSCHEIN = 0.4; // Deckkraft über den Muskeln
-const LADEHINWEIS = "Gefäße werden geladen …";
 const LADEHINWEIS_MS = 250; // erst nach so langem Laden: sonst blitzte der Hinweis nur auf
 
-/** Inhalte der Gefäße: eingebettet (Einzeldatei, Web-Ausgabe) oder als Datei (Entwicklungsfassung). */
-export async function ladeGefaesse(dokument, holen = (adresse) => fetch(adresse)) {
-  const eingebettet = dokument.getElementById("daten-gefaesse");
+/** Inhalte einer Zusatzebene („gefaesse“, „faszien“): eingebettet (Einzeldatei, Web-Ausgabe) oder als Datei (Entwicklungsfassung). */
+export async function ladeZusatz(name, dokument, holen = (adresse) => fetch(adresse)) {
+  const eingebettet = dokument.getElementById(`daten-${name}`);
   if (eingebettet) return JSON.parse(eingebettet.textContent).strukturen;
-  const antwort = await holen("data/gefaesse.json");
+  const antwort = await holen(`data/${name}.json`);
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return (await antwort.json()).strukturen;
 }
+export const ladeGefaesse = (dokument, holen) => ladeZusatz("gefaesse", dokument, holen);
 
 /** Dieselben Gefäße mit ihren gebräuchlichen Bezeichnungen für die Suche; beide Seiten bekommen dieselben. */
 export const mitStichworten = (strukturen) =>
@@ -31,10 +31,11 @@ export const mitStichworten = (strukturen) =>
 /** Gehört das Gefäß zur gewählten Region („alle“, „obere“, „untere“, „rumpf“, „kopf“)? */
 export const inGruppe = (gefaess, gruppe) => !gruppe || gruppe === "alle" || GRUPPE[gefaess.region] === gruppe;
 
-/** Gewinnt das Gefäß (Abstand `gefaess`) den Tipp gegen den ersten Treffer des Viewers ({ abstand, muskel }, null: keiner)? */
-export function gewinnt(gefaess, anderer) {
+/** Gewinnt das Gefäß (Abstand `gefaess`) den Tipp gegen den ersten Treffer des Viewers ({ abstand, muskel }, null: keiner)?
+ *  `hinterMuskel`: so weit darf es dabei hinter einem Muskel liegen. */
+export function gewinnt(gefaess, anderer, hinterMuskel = HINTER_MUSKEL) {
   if (!anderer) return true;
-  return gefaess <= anderer.abstand + (anderer.muskel ? HINTER_MUSKEL : TOLERANZ);
+  return gefaess <= anderer.abstand + (anderer.muskel ? hinterMuskel : TOLERANZ);
 }
 
 /** Kartenmodell eines Gefäßes: wie jede andere Karte, dazu Art und Quellen; ohne Abfrage. */
@@ -50,9 +51,9 @@ const STIL = `
 .eintrag[data-typ="arterie"]::before, .vorschlaege .ebene[data-ebene="arterie"] { color: #ff8a86; }
 .eintrag[data-typ="vene"]::before, .vorschlaege .ebene[data-ebene="vene"] { color: #8fb6f5; }
 .eintrag:is([data-typ="arterie"], [data-typ="vene"])::before { background: currentColor; }
-.blatt-gefaesse { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
-.blatt-gefaesse label { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
-.blatt-gefaesse output { color: var(--leise); font-size: 14px; }
+.blatt-zusatz { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
+.blatt-zusatz label { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.blatt-zusatz output { color: var(--leise); font-size: 14px; }
 .gefaess-quellen { margin-top: 10px; font-size: 13.5px; color: var(--leise); }
 .gefaess-quellen summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; color: var(--eis); list-style: none; }
 .gefaess-quellen summary::-webkit-details-marker { display: none; }
@@ -60,11 +61,26 @@ const STIL = `
 .gefaess-quellen[open] summary::after { transform: rotate(225deg) translateY(-2px); }
 .gefaess-quellen a { color: var(--eis); overflow-wrap: anywhere; }`;
 
-/** `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → ArrayBuffer. `ruht()`: eine Übung läuft oder etwas ist
- *  isoliert, dann sind die Gefäße nicht zu sehen und nicht antippbar. `gesperrt()`: Quiz oder mündliche Prüfung, dann
- *  lassen sie sich auch nicht wählen. `springe(id)`: Wahl aus einer Karte (mit Rückweg),
+/** Was die Gefäße von einer anderen Zusatzebene (faszien.js) unterscheidet: `name` für IDs und Dateien, `titel` am Schalter,
+ *  `nach`: Zeile, unter der er steht, `karte(struktur, nachId)`, `verzeichnis(strukturen)` für die Suche, `form` (siehe erstelleNetz). */
+const GEFAESSE = {
+  name: "gefaesse",
+  titel: "Gefäße",
+  nach: ".blatt-huellen",
+  karte: gefaessKarte,
+  verzeichnis: mitStichworten,
+  hinterMuskel: HINTER_MUSKEL,
+  form: { farbe: (g) => FARBEN[g.art], spiegeln: false, baue: baueRoehren },
+};
+export const erstelleGefaesse = (umgebung) => erstelleZusatzebene(GEFAESSE, umgebung);
+
+/** Eine Ebene neben denen des Docks. `atlas` wie in main.js, `ui` = baueOberflaeche, `ladeModell()` → ArrayBuffer. `ruht()`: eine Übung läuft oder etwas ist
+ *  isoliert, dann ist sie nicht zu sehen und nicht antippbar. `gesperrt()`: Quiz oder mündliche Prüfung, dann
+ *  lässt sich auch nichts daraus wählen. `springe(id)`: Wahl aus einer Karte (mit Rückweg),
  *  `knoepfe(id, titel)` → { aussprache, link } für die Karte. */
-export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gesperrt, springe, knoepfe, dokument = document }) {
+export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, ruht, gesperrt, springe, knoepfe, dokument = document }) {
+  const { name, titel } = ebene;
+  const ladehinweis = `${titel} werden geladen …`;
   const nachId = new Map();
   let index = baueIndex([]);
   let netz = null; // 3D, siehe erstelleNetz
@@ -72,19 +88,17 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
   let an = false;
   let auswahl = null;
 
-  const stil = dokument.createElement("style");
-  stil.textContent = STIL;
-  dokument.head.append(stil);
+  if (!dokument.getElementById("zusatz-stil")) dokument.head.append(Object.assign(dokument.createElement("style"), { id: "zusatz-stil", textContent: STIL }));
   const zeile = dokument.createElement("div");
-  zeile.className = "blatt-gefaesse";
+  zeile.className = `blatt-zusatz blatt-${name}`;
   const beschriftung = dokument.createElement("label");
-  const schalter = Object.assign(dokument.createElement("input"), { type: "checkbox", id: "gefaesse-an" });
+  const schalter = Object.assign(dokument.createElement("input"), { type: "checkbox", id: `${name}-an` });
   schalter.setAttribute("role", "switch");
-  beschriftung.append(schalter, " Gefäße");
+  beschriftung.append(schalter, ` ${titel}`);
   const stand = dokument.createElement("output");
-  stand.htmlFor = "gefaesse-an";
+  stand.htmlFor = schalter.id;
   zeile.append(beschriftung, stand);
-  dokument.querySelector(".blatt-huellen")?.after(zeile);
+  dokument.querySelector(ebene.nach)?.after(zeile);
   schalter.addEventListener("change", () => setze(schalter.checked));
 
   const zuSehen = () => an && !ruht();
@@ -99,13 +113,13 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
   function laden() {
     ladung ??= (async () => {
       zeigeLaden(true);
-      const hinweis = setTimeout(() => ui.zeigeHinweis(LADEHINWEIS), LADEHINWEIS_MS);
+      const hinweis = setTimeout(() => ui.zeigeHinweis(ladehinweis), LADEHINWEIS_MS);
       try {
-        netz = await erstelleNetz(atlas.viewer, await ladeModell(), nachId, zuSehen);
+        netz = await erstelleNetz(atlas.viewer, await ladeModell(), nachId, zuSehen, ebene);
         netz.zeigeNur((g) => inGruppe(g, atlas.region()));
       } finally {
         clearTimeout(hinweis);
-        ui.verbirgHinweis(LADEHINWEIS);
+        ui.verbirgHinweis(ladehinweis);
         zeigeLaden(false);
       }
     })().catch((fehler) => {
@@ -115,7 +129,7 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
     return ladung;
   }
 
-  /** Gefäße an oder aus; false, wenn sie nicht gezeigt werden können (keine 3D-Ansicht, Laden gescheitert). */
+  /** Ebene an oder aus; false, wenn sie nicht gezeigt werden kann (keine 3D-Ansicht, Laden gescheitert). */
   async function setze(neu) {
     an = Boolean(neu) && Boolean(atlas.viewer);
     schalter.checked = an;
@@ -125,10 +139,10 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
         if (!nachId.size) throw new Error("Inhalte fehlen");
         await laden();
       } catch (fehler) {
-        if (an) console.error("Gefäße nicht geladen:", fehler);
+        if (an) console.error(`${titel} nicht geladen:`, fehler);
         an = false;
         schalter.checked = false;
-        ui.zeigeHinweis("Die Gefäße konnten nicht geladen werden.");
+        ui.zeigeHinweis(`Die ${titel} konnten nicht geladen werden.`);
         return false;
       }
     }
@@ -141,7 +155,7 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
     netz?.markiere(id);
   }
 
-  /** Gefäß wählen (über atlas.waehle): Karte gleich, die Ebene geht an, dann hervorheben und hinfliegen. Bei
+  /** Gefäß (Faszie) wählen (über atlas.waehle): Karte gleich, die Ebene geht an, dann hervorheben und hinfliegen. Bei
    *  `fliegen: false` (Antippen) bleibt die Kamera; `punkt` rückt nur ins Freie, falls ihn die Karte verdeckt. Nicht, solange `gesperrt()`. */
   function waehle(id, { fliegen = true, punkt = null } = {}) {
     const gefaess = nachId.get(id);
@@ -153,7 +167,7 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
     if (!inGruppe(gefaess, atlas.region())) atlas.setzeRegion("alle");
     atlas.waehle(null, { karte: false }); // die bisherige Auswahl im Modell; die Karte wechselt gleich darunter
     markiere(id);
-    const modell = gefaessKarte(gefaess, nachId);
+    const modell = ebene.karte(gefaess, nachId);
     ui.zeigeKarte(modell, { beiAuswahl: springe, beiSchliessen: () => atlas.waehle(null), meldungen, ...knoepfe(id, modell.titel) });
     ergaenzeQuellen(gefaess);
     if (atlas.viewer) zeigeImModell(id, fliegen, punkt);
@@ -197,13 +211,13 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
     if (!treffer) return false;
     const erster = atlas.viewer.strahl(ort.x, ort.y)[0];
     const anderer = erster && { abstand: erster.abstand, muskel: atlas.struktur(erster.id)?.typ === "muskel" };
-    return gewinnt(treffer.abstand, anderer) ? atlas.waehle(treffer.id, { fliegen: false, punkt: treffer.punkt }) : false;
+    return gewinnt(treffer.abstand, anderer, ebene.hinterMuskel) ? atlas.waehle(treffer.id, { fliegen: false, punkt: treffer.punkt }) : false;
   }
 
   return {
     setzeListe(strukturen) {
       for (const s of strukturen) nachId.set(s.id, s);
-      index = baueIndex(mitStichworten(strukturen));
+      index = baueIndex(ebene.verzeichnis(strukturen));
     },
     /** Verzeichnis für die Suche (siehe suche.js). */
     index: () => index,
@@ -224,8 +238,9 @@ export function erstelleGefaesse({ atlas, ui, meldungen, ladeModell, ruht, gespe
   };
 }
 
-/** Alle Gefäße als ein Netz. `sichtbar()` entscheidet vor jedem Bild. */
-async function erstelleNetz(viewer, puffer, nachId, sichtbar) {
+/** Alle Gefäße als ein Netz. `sichtbar()` entscheidet vor jedem Bild. `form`: { farbe(struktur) → Hex, spiegeln: das Modell hat
+ *  nur die rechte Seite, baue(THREE, geometrie, uWahl, viewer) → { netze (das erste fängt die Tipps), vorBild() } }. */
+async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, form }) {
   const [THREE, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
     import("three"),
     import("three/addons/loaders/GLTFLoader.js"),
@@ -242,29 +257,37 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar) {
   const kaesten = [];
   const v = new THREE.Vector3();
   const farbe = new THREE.Color();
-  for (const knoten of gltf.scene.children) {
-    const gefaess = nachId.get(knoten.name);
-    let quelle = null;
-    knoten.traverse((o) => (quelle ??= o.isMesh ? o : null));
-    if (!gefaess || !quelle) continue;
+  const nimm = (id, quelle, x) => {
+    const struktur = nachId.get(id);
+    if (!struktur) return;
     const { position, normal } = quelle.geometry.attributes;
     const versatz = lagen.length / 3;
     const kasten = new THREE.Box3();
-    farbe.setHex(FARBEN[gefaess.art], THREE.LinearSRGBColorSpace);
+    farbe.setHex(form.farbe(struktur), THREE.LinearSRGBColorSpace);
     for (let i = 0; i < position.count; i += 1) {
       v.fromBufferAttribute(position, i).applyMatrix4(quelle.matrixWorld);
+      v.x *= x;
       kasten.expandByPoint(v);
       lagen.push(v.x, v.y, v.z);
       v.fromBufferAttribute(normal, i).transformDirection(quelle.matrixWorld);
-      normalen.push(v.x, v.y, v.z);
+      normalen.push(v.x * x, v.y, v.z);
       nummern.push(ids.length);
       farben.push(farbe.r, farbe.g, farbe.b);
     }
-    flaechen.push(Array.from(quelle.geometry.index.array, (k) => k + versatz));
+    const ecken = Array.from(quelle.geometry.index.array, (k) => k + versatz);
+    if (x < 0) for (let i = 0; i < ecken.length; i += 3) [ecken[i], ecken[i + 1]] = [ecken[i + 1], ecken[i]]; // gespiegelt: Umlaufsinn umkehren
+    flaechen.push(ecken);
     kaesten.push(kasten);
-    ids.push(knoten.name);
+    ids.push(id);
+  };
+  for (const knoten of gltf.scene.children) {
+    let quelle = null;
+    knoten.traverse((o) => (quelle ??= o.isMesh ? o : null));
+    if (!quelle) continue;
+    nimm(knoten.name, quelle, 1);
+    if (form.spiegeln) nimm(knoten.name.replace(/-r$/, "-l"), quelle, -1);
   }
-  if (!ids.length) throw new Error("Gefäße: kein Netz");
+  if (!ids.length) throw new Error(`${titel}: kein Netz`);
 
   const geometrie = new THREE.BufferGeometry();
   geometrie.setAttribute("position", new THREE.Float32BufferAttribute(lagen, 3));
@@ -272,20 +295,19 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar) {
   geometrie.setAttribute("farbe", new THREE.Float32BufferAttribute(farben, 3));
   geometrie.setAttribute("nr", new THREE.Float32BufferAttribute(nummern, 1));
   const uWahl = { value: -1 };
-  const material = (deckung) =>
-    new THREE.ShaderMaterial({ uniforms: { uWahl, uDeckung: { value: deckung } }, vertexShader: ECKEN, fragmentShader: FLAECHE });
-  const netz = new THREE.Mesh(geometrie, material(1));
-  const durchschein = new THREE.Mesh(geometrie, Object.assign(material(DURCHSCHEIN), { transparent: true, depthTest: false, depthWrite: false }));
-  durchschein.renderOrder = 2;
+  const { netze, vorBild } = form.baue(THREE, geometrie, uWahl, viewer);
+  const [netz] = netze;
   const gruppe = new THREE.Group();
-  gruppe.name = "gefaesse";
-  gruppe.add(netz, durchschein);
+  gruppe.name = name;
+  gruppe.add(...netze);
   for (const o of gruppe.children) o.frustumCulled = false;
   viewer.szene.add(gruppe);
   gruppe.updateMatrixWorld(true);
-  viewer.szene.onBeforeRender = () => {
+  const vorher = viewer.szene.onBeforeRender; // die andere Zusatzebene
+  viewer.szene.onBeforeRender = (...bild) => {
+    vorher?.(...bild);
     gruppe.visible = sichtbar();
-    durchschein.visible = Boolean(viewer.ebenen.get("muskeln")?.visible);
+    vorBild();
   };
 
   const strahl = new THREE.Raycaster();
@@ -319,7 +341,17 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar) {
   };
 }
 
-const ECKEN = /* glsl */ `
+/** Gefäße: deckende Röhren, über den Muskeln ein zweites Mal durchscheinend. */
+function baueRoehren(THREE, geometrie, uWahl, viewer) {
+  const material = (deckung) =>
+    new THREE.ShaderMaterial({ uniforms: { uWahl, uDeckung: { value: deckung } }, vertexShader: ECKEN, fragmentShader: FLAECHE });
+  const netz = new THREE.Mesh(geometrie, material(1));
+  const durchschein = new THREE.Mesh(geometrie, Object.assign(material(DURCHSCHEIN), { transparent: true, depthTest: false, depthWrite: false }));
+  durchschein.renderOrder = 2;
+  return { netze: [netz, durchschein], vorBild: () => (durchschein.visible = Boolean(viewer.ebenen.get("muskeln")?.visible)) };
+}
+
+export const ECKEN = /* glsl */ `
 attribute vec3 farbe;
 attribute float nr;
 uniform float uWahl;
