@@ -124,7 +124,7 @@ export const MESSLISTE = [
 
 /** Dafür gibt es keine Struktur: Tippfehler-Toleranz darf hier nichts dazuerfinden. */
 export const OHNE_TREFFER = ["Handtasche", "Handtuch", "Handschuh", "Kniestrumpf", "Kniebeuge", "Fußball", "Fußballer", "Fußboden", "Schultertasche", "Schulterpolster",
-  "Kopfkissen", "Kopfsalat", "Halskette", "Halskrause", "Zehenspitze", "Fingerring", "Beckenboden", "Beckenrand", "Bauchtanz",
+  "Kopfkissen", "Kopfsalat", "Halskette", "Halskrause", "Zehenspitze", "Fingerring", "Zwerchfellboden", "Beckenrand", "Bauchtanz",
   "Rippenshirt", "Bandwurm", "Bandnudel", "Muskelkater", "Nervensäge", "Herzkasper", "Mausarm", "Kaffeetasse", "Regenschirm", "qwertzuiop"];
 
 /** Noch offen: Abkürzungen ohne Beleg in DocCheck oder Wikipedia. */

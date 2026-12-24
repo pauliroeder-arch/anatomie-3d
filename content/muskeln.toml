@@ -1385,3 +1385,186 @@ region = "Beckenboden"
 zusatz = "M. sphincter ani externus"
 zanatomy = ["External anal sphincter.r"]
 knochen = []
+
+# Kaumuskeln und mimische Muskeln
+
+[[muskel]]
+id = "pterygoideus-medialis-r"
+latein = "M. pterygoideus medialis"
+deutsch = "innerer Flügelmuskel"
+region = "Kopf"
+zusatz = "M. pterygoideus medialis"
+zanatomy = ["Medial pterygoid muscle.r"]
+knochen = ["os-sphenoidale", "maxilla-r", "mandibula"]
+
+[[muskel]]
+id = "pterygoideus-lateralis-r"
+latein = "M. pterygoideus lateralis"
+deutsch = "äußerer Flügelmuskel"
+region = "Kopf"
+zusatz = "M. pterygoideus lateralis"
+zanatomy = ["Superior head of lateral pterygoid muscle.r", "Inferior head of lateral pterygoid muscle.r"]
+knochen = ["os-sphenoidale", "mandibula"]
+
+[[muskel]]
+id = "occipitofrontalis-r"
+latein = "M. occipitofrontalis"
+deutsch = "Hinterkopf-Stirn-Muskel"
+region = "Mimische Muskeln"
+zusatz = "M. occipitofrontalis"
+zanatomy = ["Frontalis muscle.r", "Occipitalis muscle.r", "Epicranial aponeurosis.r"]
+knochen = ["os-frontale", "os-occipitale", "os-temporale-r"]
+hinweis = "Das Modell zeigt die Galea aponeurotica als helle Sehnenplatte mit."
+
+[[muskel]]
+id = "temporoparietalis-r"
+latein = "M. temporoparietalis"
+deutsch = "Schläfen-Scheitelmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. temporoparietalis"
+zanatomy = ["Temporoparietalis muscle.r"]
+knochen = ["os-temporale-r", "os-parietale-r"]
+
+[[muskel]]
+id = "corrugator-supercilii-r"
+latein = "M. corrugator supercilii"
+deutsch = "Augenbrauenrunzler"
+region = "Mimische Muskeln"
+zusatz = "M. corrugator supercilii"
+zanatomy = ["Corrugator supercilii.r"]
+knochen = ["os-frontale"]
+
+[[muskel]]
+id = "procerus-r"
+latein = "M. procerus"
+deutsch = "schlanker Muskel"
+region = "Mimische Muskeln"
+zusatz = "M. procerus"
+zanatomy = ["Procerus muscle.r"]
+knochen = ["os-nasale-r"]
+
+[[muskel]]
+id = "orbicularis-oculi-r"
+latein = "M. orbicularis oculi"
+deutsch = "Augenringmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. orbicularis oculi"
+zanatomy = ["Orbital part of orbicularis oculi.r", "Palpebral part of orbicularis oculi.r"]
+knochen = ["os-frontale", "maxilla-r"]
+hinweis = "Das Modell zeigt Pars orbitalis und Pars palpebralis, nicht die Pars lacrimalis."
+
+[[muskel]]
+id = "nasalis-r"
+latein = "M. nasalis"
+deutsch = "Nasenmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. nasalis"
+zanatomy = ["Nasalis muscle.r"]
+knochen = ["maxilla-r"]
+
+[[muskel]]
+id = "depressor-septi-nasi-r"
+latein = "M. depressor septi nasi"
+region = "Mimische Muskeln"
+zusatz = "M. depressor septi nasi"
+zanatomy = ["Depressor septi nasi.r"]
+knochen = ["maxilla-r"]
+
+[[muskel]]
+id = "levator-labii-superioris-alaeque-nasi-r"
+latein = "M. levator labii superioris alaeque nasi"
+deutsch = "Heber der Oberlippe und des Nasenflügels"
+region = "Mimische Muskeln"
+zusatz = "M. levator labii superioris alaeque nasi"
+zanatomy = ["Levator nasolabialis.r"]
+knochen = ["maxilla-r"]
+
+[[muskel]]
+id = "levator-labii-superioris-r"
+latein = "M. levator labii superioris"
+deutsch = "Oberlippenheber"
+region = "Mimische Muskeln"
+zusatz = "M. levator labii superioris"
+zanatomy = ["Levator labii superioris.r"]
+knochen = ["maxilla-r"]
+
+[[muskel]]
+id = "zygomaticus-minor-r"
+latein = "M. zygomaticus minor"
+deutsch = "kleiner Jochbeinmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. zygomaticus minor"
+zanatomy = ["Zygomaticus minor muscle.r"]
+knochen = ["os-zygomaticum-r"]
+
+[[muskel]]
+id = "zygomaticus-major-r"
+latein = "M. zygomaticus major"
+deutsch = "großer Jochbeinmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. zygomaticus major"
+zanatomy = ["Zygomaticus major muscle.r"]
+knochen = ["os-zygomaticum-r"]
+
+[[muskel]]
+id = "levator-anguli-oris-r"
+latein = "M. levator anguli oris"
+deutsch = "Mundwinkelheber"
+region = "Mimische Muskeln"
+zusatz = "M. levator anguli oris"
+zanatomy = ["Levator anguli oris.r"]
+knochen = ["maxilla-r"]
+
+[[muskel]]
+id = "risorius-r"
+latein = "M. risorius"
+deutsch = "Lachmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. risorius"
+zanatomy = ["Risorius muscle.r"]
+knochen = []
+
+[[muskel]]
+id = "buccinator-r"
+latein = "M. buccinator"
+deutsch = "Wangenmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. buccinator"
+zanatomy = ["Bucinator.r"]
+knochen = ["maxilla-r", "mandibula"]
+
+[[muskel]]
+id = "orbicularis-oris-r"
+latein = "M. orbicularis oris"
+deutsch = "Mundringmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. orbicularis oris"
+zanatomy = ["Orbicularis oris muscle.r"]
+knochen = ["maxilla-r", "mandibula"]
+
+[[muskel]]
+id = "depressor-anguli-oris-r"
+latein = "M. depressor anguli oris"
+deutsch = "Mundwinkelniederzieher"
+region = "Mimische Muskeln"
+zusatz = "M. depressor anguli oris"
+zanatomy = ["Depressor anguli oris.r"]
+knochen = ["mandibula"]
+
+[[muskel]]
+id = "depressor-labii-inferioris-r"
+latein = "M. depressor labii inferioris"
+deutsch = "Niederzieher der Unterlippe"
+region = "Mimische Muskeln"
+zusatz = "M. depressor labii inferioris"
+zanatomy = ["Depressor labii inferioris.r"]
+knochen = ["mandibula"]
+
+[[muskel]]
+id = "mentalis-r"
+latein = "M. mentalis"
+deutsch = "Kinnmuskel"
+region = "Mimische Muskeln"
+zusatz = "M. mentalis"
+zanatomy = ["Mentalis muscle.r"]
+knochen = ["mandibula"]

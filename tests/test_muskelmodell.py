@@ -121,7 +121,7 @@ def test_sehnen_im_modell(teile):
     assert anteil["tendo-calcaneus-r"] == anteil["tractus-iliotibialis-r"] == 1
     assert 0.2 < anteil["rectus-femoris-r"] < 0.6 and 0.2 < anteil["semitendinosus-r"] < 0.8
     assert anteil["gluteus-maximus-r"] == 0
-    assert sum(0 < a < 1 for a in anteil.values()) == 187  # Bein 37 je Seite, dazu Arm und Rumpf (Stufe 6b); P5: Hals- und Kaumuskeln mit Sehnenanteil; Abschnitt 3c: Mm. serrati posteriores, M. spinalis capitis
+    assert sum(0 < a < 1 for a in anteil.values()) == 209  # Bein 37 je Seite, dazu Arm und Rumpf (Stufe 6b); P5: Hals- und Kaumuskeln mit Sehnenanteil; Abschnitt 3c: Mm. serrati posteriores, M. spinalis capitis, 11 mimische Muskeln je Seite
 
 
 def test_jeder_linke_muskel_ist_das_spiegelbild_des_rechten(gebaut, muskeln):

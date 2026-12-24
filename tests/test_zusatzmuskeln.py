@@ -17,6 +17,13 @@ GRUPPEN = {
         "intertransversarii-r", "levatores-costarum-r", "serratus-posterior-superior-r", "serratus-posterior-inferior-r"]),
     "Brust- und Bauchwand (weitere)": ("Rumpf", ["intercostales-intimi-r", "transversus-thoracis-r", "pyramidalis-r"]),
     "Beckenboden": ("Beckenboden", ["pubococcygeus-r", "puboanalis-r", "iliococcygeus-r", "coccygeus-r", "sphincter-ani-externus-r"]),
+    "Kaumuskeln (weitere)": ("Kopf", ["pterygoideus-medialis-r", "pterygoideus-lateralis-r"]),
+    "Mimische Muskeln": ("Mimische Muskeln", [
+        "occipitofrontalis-r", "temporoparietalis-r", "corrugator-supercilii-r", "procerus-r", "orbicularis-oculi-r",
+        "nasalis-r", "depressor-septi-nasi-r", "levator-labii-superioris-alaeque-nasi-r",
+        "levator-labii-superioris-r", "zygomaticus-minor-r", "zygomaticus-major-r", "levator-anguli-oris-r",
+        "risorius-r", "buccinator-r", "orbicularis-oris-r", "depressor-anguli-oris-r",
+        "depressor-labii-inferioris-r", "mentalis-r"]),
 }
 
 

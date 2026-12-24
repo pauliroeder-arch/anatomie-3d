@@ -797,3 +797,83 @@ quelle = "DC Musculus coccygeus"
 ids = ["sphincter-ani-externus-r"]
 texte = ["Schließmuskel", "Beckenboden"]
 quelle = "WP Musculus sphincter ani externus"
+
+[[begriff]]
+ids = ["pterygoideus-medialis-r"]
+texte = ["Musculus pterygoideus internus"]
+quelle = "DC Musculus pterygoideus medialis"
+
+[[begriff]]
+ids = ["pterygoideus-lateralis-r"]
+texte = ["Musculus pterygoideus externus", "seitlicher Flügelmuskel"]
+quelle = "DC Musculus pterygoideus lateralis, WP Musculus pterygoideus lateralis"
+
+[[begriff]]
+ids = ["pterygoideus-medialis-r", "pterygoideus-lateralis-r"]
+texte = ["Flügelmuskeln", "Kaumuskeln", "Kaumuskulatur"]
+quelle = "WP Musculus pterygoideus medialis, DC Musculus pterygoideus medialis"
+
+[[begriff]]
+ids = ["occipitofrontalis-r"]
+texte = ["Musculus frontalis", "Musculus occipitalis", "Stirnmuskel", "Galea aponeurotica", "Kopfschwarte", "Stirnrunzeln"]
+quelle = "DC Musculus occipitofrontalis, WP Musculus corrugator supercilii, WP Musculus temporoparietalis"
+
+[[begriff]]
+ids = ["corrugator-supercilii-r"]
+texte = ["Zornesfalte", "Korrugator", "Zusammenzieher der Augenbraue"]
+quelle = "DC Musculus corrugator supercilii, WP Musculus corrugator supercilii"
+
+[[begriff]]
+ids = ["procerus-r"]
+texte = ["Musculus pyramidalis nasi", "Musculus depressor glabellae"]
+quelle = "DC Musculus procerus, WP Musculus procerus"
+
+[[begriff]]
+ids = ["orbicularis-oculi-r"]
+texte = ["Ringmuskel des Auges", "Lidschluss"]
+quelle = "WP Musculus orbicularis oculi"
+
+[[begriff]]
+ids = ["orbicularis-oris-r"]
+texte = ["Ringmuskel des Mundes"]
+quelle = "WP Musculus orbicularis oris"
+
+[[begriff]]
+ids = ["buccinator-r"]
+texte = ["Backenmuskel", "Trompetermuskel", "Musculus buccinatorius", "Bucinator"]
+quelle = "DC Musculus buccinator, WP Musculus buccinator"
+
+[[begriff]]
+ids = ["zygomaticus-major-r", "zygomaticus-minor-r"]
+texte = ["Jochbeinmuskel"]
+quelle = "WP Musculus zygomaticus major"
+
+[[begriff]]
+ids = ["levator-anguli-oris-r"]
+texte = ["Musculus caninus"]
+quelle = "DC Musculus levator anguli oris"
+
+[[begriff]]
+ids = ["depressor-anguli-oris-r"]
+texte = ["Musculus triangularis"]
+quelle = "DC Musculus depressor anguli oris"
+
+[[begriff]]
+ids = ["depressor-labii-inferioris-r"]
+texte = ["Musculus quadratus menti"]
+quelle = "DC Musculus depressor labii inferioris"
+
+[[begriff]]
+ids = ["mentalis-r"]
+texte = ["Schmollmuskel"]
+quelle = "WP Musculus mentalis"
+
+[[begriff]]
+ids = ["temporoparietalis-r"]
+texte = ["Musculus auricularis superior"]
+quelle = "DC Musculus temporoparietalis"
+
+[[begriff]]
+ids = ["occipitofrontalis-r", "temporoparietalis-r", "corrugator-supercilii-r", "procerus-r", "orbicularis-oculi-r", "nasalis-r", "depressor-septi-nasi-r", "levator-labii-superioris-alaeque-nasi-r", "levator-labii-superioris-r", "zygomaticus-minor-r", "zygomaticus-major-r", "levator-anguli-oris-r", "risorius-r", "buccinator-r", "orbicularis-oris-r", "depressor-anguli-oris-r", "depressor-labii-inferioris-r", "mentalis-r"]
+texte = ["mimische Muskulatur", "Gesichtsmuskeln"]
+quelle = "DC Musculus orbicularis oris"

@@ -335,3 +335,8 @@ test("Tippfehler in zusammengesetzten Wörtern: nur ein Teil darf abweichen, nic
   assert.deepEqual(ids(HUELLEN, "Schultrkapsl"), []);
   for (const q of OHNE_TREFFER) assert.deepEqual(ids(ECHT, q), [], q);
 });
+
+test("Beckenboden findet genau seine fünf Muskeln je Seite", () => {
+  const boden = ["coccygeus", "iliococcygeus", "puboanalis", "pubococcygeus", "sphincter-ani-externus"].flatMap((m) => [`${m}-l`, `${m}-r`]);
+  assert.deepEqual(ids(ECHT, "Beckenboden").sort(), boden);
+});
