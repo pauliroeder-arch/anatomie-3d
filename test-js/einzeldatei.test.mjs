@@ -136,3 +136,10 @@ test("Versionsstand ersetzt die Platzhalter-Meta; ungültige Version bricht ab",
   assert.throws(() => baueSeite({ ...TEILE, html, version: '"><x' }), /ungültig/);
   assert.throws(() => baueSeite({ ...TEILE, version: "abc1234" }), /genau einmal/);
 });
+
+test("Gestaltung kommt ohne Kommentare und Einrückung in die Seite, sonst unverändert", () => {
+  const stil = "/* Glas */\n.a {\n  -webkit-backdrop-filter: blur(4px);\n  backdrop-filter: blur(4px);\n  width: calc(1px + 2px);\n}\n.a::before { content: \"„$&“\"; }\n";
+  const seite = baueSeite({ ...TEILE, html: HTML.replace("</head>", () => `<style>${stil}</style></head>`) });
+  const fertig = seite.match(/<style>([\s\S]*?)<\/style>/)[1];
+  assert.equal(fertig, '.a{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);width:calc(1px + 2px)}.a::before{content:"„$&“"}');
+});

@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { build } from "esbuild";
+import { build, transformSync } from "esbuild";
 import { MODELLE } from "../app/js/modell.js";
 
 const APP = new URL("../app/", import.meta.url);
@@ -20,6 +20,10 @@ export const GROESSEN_GRENZE = 12_000_000;
 // Modelle, die fehlen dürfen (Stufe 7: organe.glb entsteht in einem eigenen Schritt): Die Einzeldatei lässt sie dann
 // weg, die Ebene zeigt in der App ihren Fehlerhinweis. Jedes andere fehlende Modell bricht den Bau ab.
 export const OPTIONALE_MODELLE = new Set(["organe"]);
+
+/** Die Regeln im <style> ohne Kommentare und Einrückung (rund 30 KB weniger). Die Regeln selbst bleiben, wie sie sind. */
+const packeStil = (html) =>
+  html.replace(/(<style>)([\s\S]*?)(<\/style>)/g, (_, auf, stil, zu) => auf + transformSync(stil, { loader: "css", minifyWhitespace: true, charset: "utf8" }).code.trim() + zu);
 
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
@@ -38,7 +42,7 @@ export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, t
   }
   // Erst </body>, dann der Code: Ein „</body>“ im Code bliebe so unberührt. Ersetzen per Funktion, sonst
   // blieben Folgen wie $& im Code nicht, was sie sind.
-  const seite = html
+  const seite = packeStil(html)
     .replace(VERSION_META, (alt) => (version === undefined ? alt : `<meta name="version" content="${version}">`))
     .replace(
       "</body>",
