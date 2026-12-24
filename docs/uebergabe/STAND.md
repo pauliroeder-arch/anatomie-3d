@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 24.12.2026, nachmittags (Pause beendet, Bänder geprüft und bereit zum Live-Stellen; live ist der Stand von 0:35 Uhr).
+Stand: 24.12.2026, nachmittags (Pause beendet, Bänder und Kapsel live).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -16,18 +16,18 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `a9627df`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `532c6ba`, aus `a9627df`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798068697-0641`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `b63eebf`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `c74dd1d`, aus `b63eebf`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798124151-24bc`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-Ein Paket nach dem anderen, zuerst die Bänder. Die angehaltenen Pakete liegen gesichert in `docs/uebergabe/pausiert/`. **Nichts davon ist live**, jedes Paket braucht ein eigenes Ja.
+Ein Paket nach dem anderen, als Nächstes der **Lernweg**. Die angehaltenen Pakete liegen gesichert in `docs/uebergabe/pausiert/`. **Von den angehaltenen Paketen ist nichts live**, jedes Paket braucht ein eigenes Ja.
 
-**Fertig und zusammengeführt**
+**Fertig und live (24.12., 16 Uhr)**
 - **Bänder und Kapsel** (alle Gelenke): je Seite 43 Strukturen verwachsen oder verstärkend (violett, Legende „Kapselbänder“), 9 innerhalb, 1 außerhalb (Knieaußenband, laut DocCheck nicht verwachsen). Ohne Farbe, weil strittig: Lig. calcaneofibulare, Plantaraponeurose. **Lig. patellae** glatt geschnitten, setzt am unteren Patellapol an.
-- **Bereit, wartet auf das Ja zum Live-Stellen:** Asset hochgeladen und eingetragen. Voller Testlauf am 24.12.: npm 553/553, Python 508/508, e2e 534 in 44 Dateien grün („Speicher hängt“ einmal rot unter Last, dreimal wiederholt grün).
+- Voller Testlauf am 24.12.: npm 553/553, Python 508/508, e2e 534 in 44 Dateien grün („Speicher hängt“ einmal rot unter Last, dreimal wiederholt grün).
 - Lücken zur Kapsel bleiben (sie stammen aus der Vorlage, keine Formen erfinden) (Lig. quadratum 7–14 mm, Zona orbicularis bis 8 mm, Retinacula patellae bis 15 mm, Lig. popliteum obliquum 3–5 mm).
 
 **Angehalten, in dieser Reihenfolge weiter**
@@ -43,7 +43,7 @@ Ein Paket nach dem anderen, zuerst die Bänder. Die angehaltenen Pakete liegen g
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
 
-## 🚀 Zuletzt live (24.12., 0:35 Uhr)
+## 🚀 Davor live (24.12., 0:35 Uhr)
 Quiz-Leiste ohne Überlappung · Auflösung mit festen Knöpfen · „So geht’s“ im „i“ · „Durchsicht“ schließt „Heute“ und passt auf kleine Handys · Touren heben die gewählte Region auf · Frage-Schritte in einer Reihe · Suchfeld in „Fokus wählen“ im App-Stil. Geprüft: 546 Grundtests, 504 Browsertests in 40 Gruppen, Offline 11, Einzeldatei/Web 13.
 
 ### Davor (23.12.)
