@@ -13,7 +13,9 @@ export const GENERALPROBE = 30;
 export const URTEILE = { sass: 2, luecke: 1, fehlt: 0 };
 export const STANDARD_DAUER = 10;
 /** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
-export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60 };
+export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45 };
+/** Vor der Übersicht kommen höchstens so viele verpatzte Teilfragen noch einmal. */
+export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
 export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung" };
@@ -87,17 +89,60 @@ export function bewerteListe({ antwort, erwartet, mindestens }) {
   };
 }
 
+// ---------------------------------------------------------------- Nachhaken
+
+const IM_FELD = { U: "beim Ursprung", A: "beim Ansatz", I: "bei der Innervation", funktion: "bei der Funktion", klinik: "bei der Klinik" };
+const UND_DAS = { U: "Und der Ursprung?", A: "Und der Ansatz?", I: "Und die Innervation?", funktion: "Und die Funktion?", klinik: "Und die Klinik?" };
+const ZAHL = ["", "einen", "zwei", "drei", "vier", "fünf", "sechs"];
+const und = (liste) => liste.join(", ").replace(/, ([^,]*)$/, " und $1");
+const etwasDa = (r) => r.getroffen.some((g) => g.pflicht !== false);
+
+/** Zweite Antwort zu derselben Frage: Getroffenes beider Versuche zählt zusammen, vertauscht ist nur, was auch der zweite vertauscht. */
+export function verschmelze(a, b) {
+  const da = new Set([...a.getroffen, ...b.getroffen].map((x) => x.begriff));
+  const getroffen = [...a.getroffen, ...b.getroffen.filter((x) => !a.getroffen.some((y) => y.begriff === x.begriff))];
+  const fehlt = a.sicher || b.sicher ? [] : a.fehlt.filter((x) => !da.has(x.begriff));
+  const teilweise = [...a.teilweise, ...b.teilweise].filter((x) => !da.has(x.begriff));
+  const treffer = getroffen.filter((g) => g.pflicht !== false).length;
+  return { ...b, getroffen, fehlt, teilweise, sicher: a.sicher || b.sicher || (!fehlt.length && !b.verwechselt.length && treffer > 0), anteil: treffer + fehlt.length ? treffer / (treffer + fehlt.length) : 0 };
+}
+
+/** Rückfrage nach einer halben Antwort. Sie nennt nur, was gesagt wurde, nie die Lösung. */
+export function nachhakFrage(schritt, ergebnisse) {
+  if (schritt.art === "gruppe") {
+    const n = ergebnisse[0].r.fehlt.length;
+    return n === 1 ? "Einer fehlt noch. Welcher?" : `Es fehlen noch ${ZAHL[n] ?? n}. Welche?`;
+  }
+  if (schritt.art === "liste") {
+    const n = schritt.mindestens - ergebnisse[0].r.getroffen.length;
+    return `Richtig. Nennen Sie noch ${ZAHL[n] ?? n}${n === 1 ? " weiteren" : " weitere"}.`;
+  }
+  const sicher = ergebnisse.filter((e) => e.r.sicher).map((e) => FELD_TITEL[e.feld]);
+  const rest = ergebnisse.filter((e) => !e.r.sicher);
+  const vorn = sicher.length ? `${und(sicher)} ${sicher.length === 1 ? "stimmt" : "stimmen"}. ` : "Ein Teil stimmt schon. ";
+  if (rest.length === 1 && sicher.length) return vorn + (etwasDa(rest[0].r) ? `Was fehlt noch ${IM_FELD[rest[0].feld]}?` : UND_DAS[rest[0].feld]);
+  return `${vorn}Was fehlt noch ${und(rest.map((e) => IM_FELD[e.feld]))}?`;
+}
+
+/** „Erzählen Sie mir etwas über …“; Namen ohne „M.“ stehen ohne Artikel, der könnte falsch sein. */
+export function erzaehlFrage({ latein }) {
+  if (/^M\. /.test(latein)) return `Erzählen Sie mir etwas über den ${latein}.`;
+  if (/^Mm\. /.test(latein)) return `Erzählen Sie mir etwas über die ${latein}.`;
+  return `Was wissen Sie hierüber: ${latein}?`;
+}
+
 // ---------------------------------------------------------------- Gesprächsfolge je Struktur
 
 /** Frage nach Ursprung/Ansatz/Innervation (oder dem, was nach „schon genannt“ noch fehlt). */
-export const uaiFrage = (felder) => `Nennen Sie ${felder.map((f) => FELD_TITEL[f]).join(", ").replace(/, ([^,]*)$/, " und $1")}.`;
+const MIT_ARTIKEL = { U: "den Ursprung", A: "den Ansatz", I: "die Innervation" };
+export const uaiFrage = (felder) => `Nennen Sie ${felder.length === 1 ? MIT_ARTIKEL[felder[0]] : und(felder.map((f) => FELD_TITEL[f]))}.`;
 
 const hatBegriffe = (struktur, feld, kontext) => kernbegriffe(struktur, feld, kontext).some((b) => b.pflicht);
 
 /** Die Schritte, die ein Prüfer zu dieser Struktur stellen kann. Jeder Schritt: `{ id, art, felder?, frage, … }`.
  *  `art`: zeigen | erkennen | uai | punkt | frei | liste. Nur, wofür Daten da sind. `zufall` entscheidet zwischen
- *  „Zeigen Sie mir …“ und „Was ist das?“. `optionen`: nachId, kontext, engstellen (Liste), partnerVon(struktur) → Strukturen. */
-export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partnerVon, zufall = Math.random }) {
+ *  „Zeigen Sie mir …“ und „Was ist das?“. `erzaehlen`: Jeder zweite Muskel beginnt mit einer offenen Frage. `optionen`: nachId, kontext, engstellen (Liste), partnerVon(struktur) → Strukturen. */
+export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partnerVon, erzaehlen = false, zufall = Math.random }) {
   const schritte = [];
   const nameText = struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein;
   if (struktur.typ !== "punkt" && struktur.typ !== "teil" && istZeigbar(struktur) && zufall() < 0.7) {
@@ -108,10 +153,14 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
   if (struktur.typ === "muskel") {
     const roh = kernWerte(struktur.kern);
     const felder = ["U", "A", "I"].filter((f) => roh[f] && hatBegriffe(struktur, f, kontext));
+    const funktion = hatBegriffe(struktur, "funktion", kontext);
+    if (erzaehlen && felder.length + Number(funktion) >= 3 && zufall() < 0.5) {
+      schritte.push({ id: "erzaehlen", art: "erzaehlen", felder: [...felder, ...(funktion ? ["funktion"] : [])], frage: erzaehlFrage(struktur) });
+    }
     if (felder.length) {
       schritte.push({ id: "uai", art: "uai", felder, frage: uaiFrage(felder) });
     }
-    if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: "Welche Funktion hat der Muskel?" });
+    if (funktion) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: "Welche Funktion hat der Muskel?" });
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Und was ist klinisch wichtig, was passiert bei Ausfall oder Überlastung?" });
   } else if (struktur.typ === "punkt") {
     for (const f of ["U", "A"]) {
@@ -196,7 +245,7 @@ export function loesung(struktur, schritt) {
  *  Strukturen ohne mehr als einen Schritt zählen nur, wenn nichts Besseres da ist (Knochen ohne Gelenkpartner).
  *  `gruppen`: Gespräche aus `gruppenGespraech`; das erste kommt als zweites dran, das nächste in der Mitte.
  *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon }) {
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -208,7 +257,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
   const kandidaten = [];
   for (const [key, s] of vertreter) {
     if (erlaubt && !erlaubt.has(key)) continue;
-    const schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, zufall });
+    const schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, erzaehlen, zufall });
     if (schritte.length < 2) continue; // nur Name: kein Gespräch
     kandidaten.push({ key, struktur: s, schritte });
   }
@@ -266,8 +315,10 @@ export function zaehle(r) {
 
 // ---------------------------------------------------------------- Ablauf
 
-/** Das Gespräch als Zustandsautomat. `uhr` ist eingespeist (ms), `dauer` in Minuten. */
-export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Date.now(), kontext, quellen = {}, engstellen = [] }) {
+/** Das Gespräch als Zustandsautomat. `uhr` ist eingespeist (ms), `dauer` in Minuten.
+ *  `nachhaken`: Nach einer halben Antwort kommt einmal eine Rückfrage statt der Auflösung (`{ nachhaken: true }`).
+ *  `mitZugabe`: Nach der letzten Frage kommt Verpatztes noch einmal, ohne Einfluss auf Wertung und Lernstand. */
+export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Date.now(), kontext, quellen = {}, nachhaken = false, mitZugabe = false }) {
   const start = uhr();
   const ende = start + dauer * 60_000;
   let i = 0; // Struktur
@@ -275,13 +326,23 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   let beendet = plan.length === 0;
   let schritt = null; // der Schritt, wie er gestellt wird (nach „schon genannt“ evtl. verkürzt)
   let vorabHinweise = []; // Felder, die für diesen Schritt schon gutgeschrieben wurden
-  const protokoll = plan.map((p) => ({ key: p.key, struktur: p.struktur, eintraege: [], vorab: {} }));
+  let halb = null; // erste, halbe Antwort: { ergebnisse, antwort, notizen }, solange nachgehakt wird
+  let zugabeStand = null; // { sass, von }
+  let zugabe = null; // { liste: [{ struktur, key, schritt, anteil }], n, sass }
+  const verpatzt = [];
+  const protokoll = plan.map((p) => ({ key: p.key, struktur: p.struktur, eintraege: [], vorab: {}, teil: {} }));
 
   const aktuell = () => {
+    if (zugabe) {
+      const z = zugabe.liste[zugabe.n];
+      return { struktur: z.struktur, key: z.key, schritt: z.schritt, nr: zugabe.n + 1, von: zugabe.liste.length, schrittNr: 1, schritte: 1, vorab: [], teil: [], zugabe: true };
+    }
     if (beendet) return null;
     const p = plan[i];
-    return { struktur: p.struktur, key: p.key, schritt, nr: i + 1, von: plan.length, schrittNr: j + 1, schritte: p.schritte.length, vorab: vorabHinweise };
+    const teil = (schritt.felder ?? []).filter((f) => schritt.art !== "erzaehlen" && protokoll[i].teil[f]).map((f) => ({ titel: FELD_TITEL[f], begriffe: pflichtNamen(protokoll[i].teil[f]) }));
+    return { struktur: p.struktur, key: p.key, schritt, teil, nachgehakt: Boolean(halb), nr: i + 1, von: plan.length, schrittNr: j + 1, schritte: p.schritte.length, vorab: vorabHinweise };
   };
+  const pflichtNamen = (r) => r.getroffen.filter((g) => g.pflicht !== false).map((g) => g.begriff);
   const verbleibendMs = () => Math.max(0, ende - uhr());
   const abgelaufen = () => uhr() >= ende;
 
@@ -339,13 +400,40 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     return aus;
   }
 
-  /** Antwort auf den aktuellen Schritt (frei/uai/erkennen/liste). Ergebnis: Rückmeldung. */
+  /** Offene Erzählung: je Feld „sicher“, „teil“ oder „offen“ (auch schon beim Tippen, für die Marken unter dem Feld). */
+  function leseErzaehlung(struktur, s, t) {
+    const uai = s.felder.filter((f) => ["U", "A", "I"].includes(f));
+    const alle = t.trim() ? bewerteUAI({ antwort: t, struktur, kontext, felder: uai }) : {};
+    return s.felder.map((feld) => {
+      const r = !t.trim() ? null : ohneFeldverwechslung(alle[feld] ?? bewerteAntwort({ antwort: t, feld, struktur, kontext }));
+      return { feld, titel: FELD_TITEL[feld], r, stand: r?.sicher ? "sicher" : r && etwasDa(r) ? "teil" : "offen" };
+    });
+  }
+  function vorschau(text) {
+    const a = aktuell();
+    return a?.schritt.art === "erzaehlen" ? leseErzaehlung(a.struktur, a.schritt, String(text ?? "")).map(({ feld, titel, stand }) => ({ feld, titel, stand })) : [];
+  }
+  /** Was beim Erzählen schon stimmt, wird gutgeschrieben; gefragt wird danach nur noch der Rest. */
+  function erzaehle(a, t) {
+    const gelesen = leseErzaehlung(a.struktur, a.schritt, t);
+    for (const { feld, r, stand } of gelesen) {
+      if (stand === "sicher") protokoll[i].vorab[feld] = r;
+      else if (stand === "teil") protokoll[i].teil[feld] = r;
+    }
+    const felder = gelesen.filter((x) => x.r).map((x) => baueFeld(a.struktur, "erzaehlen", x.feld, x.r));
+    return { schritt: a.schritt, erzaehlt: true, alles: gelesen.every((x) => x.stand === "sicher"), felder, sicher: gelesen.every((x) => x.stand === "sicher"), antwort: t, vorab: [] };
+  }
+
+  /** Antwort auf den aktuellen Schritt (frei/uai/erkennen/liste). Ergebnis: Rückmeldung oder `{ nachhaken: true }`. */
   function antworte(text) {
     const a = aktuell();
     if (!a || a.schritt.art === "zeigen") return null;
     const { struktur, schritt: s } = a;
-    const ergebnisse = [];
-    const t = String(text ?? "");
+    if (s.art === "erzaehlen") return erzaehle(a, String(text ?? ""));
+    let ergebnisse = [];
+    const neu = String(text ?? "");
+    // Listen und Aufzählungen lesen beide Versuche als eine Antwort.
+    const t = halb && ["liste", "gruppe"].includes(s.art) ? `${halb.antwort}, ${neu}` : neu;
     if (s.art === "liste") {
       const r = bewerteListe({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens });
       ergebnisse.push({ feld: s.feld, r });
@@ -361,19 +449,41 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
         ergebnisse.push({ feld: f, r });
       }
     }
+    if (!zugabe) for (const e of ergebnisse) if (protokoll[i].teil[e.feld]) e.r = verschmelze(protokoll[i].teil[e.feld], e.r);
     // Vorab: was zu später gefragten Feldern schon stimmt, wird notiert und (wenn vollständig) gutgeschrieben
-    const notizen = [];
-    if (t.trim() && s.art !== "liste") {
+    const notizen = halb?.notizen ?? [];
+    if (t.trim() && s.art !== "liste" && !zugabe) {
       for (const f of offeneFelder()) {
         if (s.felder?.includes(f)) continue;
         const r = ohneFeldverwechslung(bewerteAntwort({ antwort: t, feld: f, struktur, kontext }));
         const pflicht = r.getroffen.filter((g) => g.pflicht !== false);
         if (!pflicht.length) continue;
-        notizen.push({ feld: f, titel: FELD_TITEL[f], begriffe: pflicht.map((g) => g.begriff), sicher: r.sicher });
+        if (!notizen.some((n) => n.feld === f)) notizen.push({ feld: f, titel: FELD_TITEL[f], begriffe: pflicht.map((g) => g.begriff), sicher: r.sicher });
         if (r.sicher) protokoll[i].vorab[f] = r;
       }
     }
+    if (halb) return abschliesse(a, ["liste", "gruppe"].includes(s.art) ? t : `${halb.antwort} ${neu}`.trim(), zweiterVersuch(ergebnisse, neu), { notizen });
+    const luecke = ergebnisse.some((e) => !e.r.sicher && e.r.fehlt.length);
+    if (nachhaken && !zugabe && t.trim() && luecke && ["uai", "frei", "liste", "gruppe"].includes(s.art) && ergebnisse.some((e) => etwasDa(e.r))) {
+      halb = { ergebnisse, antwort: t, notizen };
+      const rest = ergebnisse.filter((e) => !e.r.sicher).map((e) => e.feld);
+      schritt = { ...s, ...(s.felder ? { felder: rest } : {}), ganz: s, frage: nachhakFrage(s, ergebnisse) };
+      return { nachhaken: true, genannt: ergebnisse.map((e) => ({ feld: e.feld, titel: FELD_TITEL[e.feld], begriffe: pflichtNamen(e.r) })).filter((x) => x.begriffe.length) };
+    }
     return abschliesse(a, t, ergebnisse, { notizen });
+  }
+
+  /** Beide Versuche zusammen. Erst im zweiten Sicheres trägt `nachgehakt`: Es zählt, aber nur als „mit Nachhaken“. */
+  function zweiterVersuch(neue, text) {
+    const nach = new Map(neue.map((e) => [e.feld, e.r]));
+    return halb.ergebnisse.map(({ feld, r }) => {
+      if (r.sicher || !text.trim() || !nach.has(feld)) return { feld, r };
+      const zwei = nach.get(feld);
+      // Wiederholt man, was beim ersten Mal schon stimmte, ist das keine Verwechslung.
+      zwei.verwechselt = zwei.verwechselt.filter((v) => !(v.gehoertZu && !v.gehoertZu.struktur && !nach.has(v.gehoertZu.feld)));
+      const beide = verschmelze(r, zwei);
+      return { feld, r: beide, nachgehakt: beide.sicher };
+    });
   }
 
   /** Ergebnis des Zeigen-Schritts: `{ richtig, hilfe }`. */
@@ -402,23 +512,63 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   }
 
   function abschliesse(a, antwort, ergebnisse, extra = {}) {
-    const felder = ergebnisse.map(({ feld, r }) => {
+    const ganz = a.schritt.ganz ?? a.schritt;
+    halb = null;
+    const felder = ergebnisse.map(({ feld, r, nachgehakt }) => {
       let rr = r;
       if (!rr.getroffen.length && !rr.fehlt.length && a.schritt.art !== "liste") {
         // leere Antwort: alle Pflichtbegriffe fehlen
         rr = bewerteAntwort({ antwort: "", feld, struktur: a.struktur, kontext });
       }
-      return baueFeld(a.struktur, a.schritt.art, feld, rr);
+      return baueFeld(a.struktur, a.schritt.art, feld, rr, nachgehakt ? { nachgehakt } : {});
     });
+    if (zugabe) {
+      if (felder.every((f) => f.sicher)) zugabe.sass += 1;
+      zugabe.gefragt += 1;
+      return { schritt: ganz, felder, sicher: felder.every((f) => f.sicher), antwort, vorab: [], ...extra };
+    }
     // Schon vorab gutgeschriebene Felder dieses Schritts stehen mit in der Wertung
-    for (const f of a.schritt.vorabFelder ?? []) felder.push(baueFeld(a.struktur, a.schritt.art, f, protokoll[i].vorab[f], { vorab: true }));
+    for (const f of ganz.vorabFelder ?? []) felder.push(baueFeld(a.struktur, a.schritt.art, f, protokoll[i].vorab[f], { vorab: true }));
     const eintrag = { schritt: a.schritt.id, antwort, felder, ...extra };
     trage(eintrag);
-    return { schritt: a.schritt, felder, sicher: felder.every((f) => f.sicher), antwort, vorab: a.vorab, ...extra };
+    merkeVerpatztes(a, ganz, felder);
+    return { schritt: ganz, felder, sicher: felder.every((f) => f.sicher), antwort, vorab: a.vorab, ...extra };
+  }
+
+  /** Für die Zugabe: dieselbe Frage, nur nach dem, was fehlte. Der Name steht davor, das Gespräch ist ja längst woanders. */
+  function merkeVerpatztes(a, s, felder) {
+    const offen = felder.filter((f) => !f.sicher);
+    if (!mitZugabe || !offen.length) return;
+    const nur = s.art === "uai" ? { felder: offen.map((f) => f.feld), vorabFelder: [], frage: uaiFrage(offen.map((f) => f.feld)) } : {};
+    const neu = { ...s, ...nur };
+    if (["uai", "frei", "liste"].includes(s.art) && a.struktur.typ !== "punkt") neu.frage = `${a.struktur.latein}: ${neu.frage}`;
+    verpatzt.push({ struktur: a.struktur, key: a.key, schritt: neu, anteil: offen.reduce((n, f) => n + f.anteil, 0) / offen.length });
+  }
+  /** Die schwächsten Teilfragen, wenn möglich zu verschiedenen Strukturen, in der Reihenfolge des Gesprächs. */
+  function waehleZugabe() {
+    const nachLuecke = verpatzt.map((v, n) => ({ v, n })).sort((x, y) => x.v.anteil - y.v.anteil || x.n - y.n);
+    const erste = nachLuecke.filter((x, n) => nachLuecke.findIndex((y) => y.v.key === x.v.key) === n);
+    return [...erste, ...nachLuecke.filter((x) => !erste.includes(x))].slice(0, ZUGABE_MAX).sort((x, y) => x.n - y.n).map((x) => x.v);
+  }
+  function starteZugabe() {
+    const liste = mitZugabe ? waehleZugabe() : [];
+    if (!liste.length) return null;
+    zugabe = { liste, n: 0, sass: 0, gefragt: 0 };
+    return aktuell();
   }
 
   /** Zum nächsten Schritt; null, wenn das Gespräch zu Ende ist (Zeit um, nach der letzten Struktur). */
   function weiter() {
+    halb = null;
+    if (zugabe) {
+      if (zugabe.n + 1 < zugabe.liste.length) {
+        zugabe.n += 1;
+        return aktuell();
+      }
+      zugabeStand = { sass: zugabe.sass, von: zugabe.gefragt };
+      zugabe = null;
+      return null;
+    }
     if (beendet) return null;
     const p = plan[i];
     if (j + 1 < p.schritte.length) {
@@ -426,17 +576,20 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     } else if (i + 1 >= plan.length || abgelaufen()) {
       // Strukturwechsel: ist die Zeit um, endet das Gespräch hier
       beendet = true;
-      return null;
+      return starteZugabe();
     } else {
       i += 1;
       j = 0;
     }
     betritt();
-    return aktuell();
+    return beendet ? starteZugabe() : aktuell();
   }
 
   function beende() {
     beendet = true;
+    if (zugabe?.gefragt) zugabeStand = { sass: zugabe.sass, von: zugabe.gefragt };
+    zugabe = null;
+    halb = null;
   }
 
   /** Übersicht: je besprochener Struktur ✓/~/✗, „Kernbegriffe getroffen: x %“, die drei zum Wiederholen. */
@@ -453,17 +606,21 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       gesamt += g;
       const anteil = g ? t / g : 0;
       const alleSicher = felder.every((f) => f.sicher);
-      const status = alleSicher ? "sicher" : anteil >= LUECKE_AB ? "luecke" : "nicht";
-      zeilen.push({ key: p.key, struktur: p.struktur, status, anteil, treffer: t, gesamt: g, luecken: felder.filter((f) => !f.sicher).map((f) => f.titel) });
+      const nachgehakt = felder.some((f) => f.nachgehakt);
+      const status = alleSicher && !nachgehakt ? "sicher" : anteil >= LUECKE_AB ? "luecke" : "nicht";
+      zeilen.push({ key: p.key, struktur: p.struktur, status, nurNachgehakt: alleSicher && nachgehakt, anteil, treffer: t, gesamt: g, luecken: felder.filter((f) => !f.sicher).map((f) => f.titel) });
     }
     const rang = { nicht: 0, luecke: 1, sicher: 2 };
     const wiederholen = zeilen.filter((z) => z.status !== "sicher" && z.struktur.typ !== "gruppe").sort((a, b) => rang[a.status] - rang[b.status] || a.anteil - b.anteil).slice(0, 3);
     const eintraege = protokoll.flatMap((p) => p.eintraege);
-    const fragen = { sass: eintraege.filter((e) => e.felder.every((f) => f.sicher)).length, gesamt: eintraege.length };
-    return { zeilen, wiederholen, fragen, getroffenProzent: gesamt ? Math.round((treffer / gesamt) * 100) : 0, besprochen: zeilen.length };
+    const fragen = { sass: eintraege.filter((e) => e.felder.every((f) => f.sicher && !f.nachgehakt)).length, gesamt: eintraege.length };
+    return { zeilen, wiederholen, fragen, getroffenProzent: gesamt ? Math.round((treffer / gesamt) * 100) : 0, besprochen: zeilen.length, zugabe: zugabeStand };
   }
 
-  return { aktuell, antworte, urteile, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
+  /** Ist die Zugabe bei ihrer letzten Frage? */
+  const letzteZugabe = () => Boolean(zugabe) && zugabe.n + 1 >= zugabe.liste.length;
+
+  return { aktuell, antworte, vorschau, letzteZugabe, urteile, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
 }
 
 /** Text für die ausführliche Rückmeldung (`sample`): nur Frage, Antwort und Kartenzeilen mit Quellen. */

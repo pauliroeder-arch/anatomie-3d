@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { baueBewertungskontext } from "../app/js/bewertung.js";
 import { schluessel } from "../app/js/pruefen.js";
-import { teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE, gruppenGespraech } from "../app/js/pruefung.js";
+import { teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE, gruppenGespraech, erzaehlFrage } from "../app/js/pruefung.js";
 import { baueMuskelnamen, erkenneMuskeln, muskelgruppen } from "../app/js/aufzaehlen.js";
 
 const daten = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
@@ -336,4 +336,115 @@ test("Aufzählen: Gruppe als zweites Gespräch im Zeitbudget; vollständig ist s
   assert.deepEqual(halb.u.wiederholen, []);
   assert.equal(frage("").u.zeilen[0].status, "nicht");
   assert.match(loesung(g.struktur, g.schritte[0])[0].text, /M\. gracilis/);
+});
+
+// ---------------------------------------------------------------- Nachhaken, Zugabe, Erzählen
+const psoasPlan = (extra = {}) => {
+  const p = s("psoas-major-r");
+  return { key: schluessel(p), struktur: p, schritte: schritteFuer(p, { ...opt(nieZeigen), ...extra }) };
+};
+const laufe = (plan, extra = {}) => erstellePruefung({ plan, dauer: 10, uhr: () => 0, kontext, nachhaken: true, mitZugabe: true, ...extra });
+
+test("Nachhaken: Halbe Antwort löst nicht auf, sondern fragt nach dem Rest; im zweiten Anlauf Richtiges zählt „mit Nachhaken“", () => {
+  const g = laufe([psoasPlan()]);
+  g.antworte("Psoas major");
+  g.weiter();
+  const r = g.antworte("Ansatz Trochanter minor, Innervation N. femoralis aus dem Plexus lumbalis");
+  assert.equal(r.nachhaken, true);
+  const a = g.aktuell();
+  assert.equal(a.schritt.frage, "Ansatz und Innervation stimmen. Und der Ursprung?");
+  assert.deepEqual([a.nachgehakt, a.schritt.felder], [true, ["U"]]);
+  assert.doesNotMatch(JSON.stringify(r), /Wirbel|costales/, "verrät die Lösung nicht");
+  const zwei = g.antworte("Seitenflächen der Wirbelkörper Th12 bis L4 und Procc. costales L1-L5, Ansatz war Trochanter minor");
+  assert.deepEqual(zwei.felder.map((f) => [f.feld, f.sicher, Boolean(f.nachgehakt)]), [["U", true, true], ["A", true, false], ["I", true, false]]);
+  const u = g.uebersicht();
+  assert.deepEqual([u.zeilen[0].status, u.zeilen[0].nurNachgehakt, u.zeilen[0].anteil], ["luecke", true, 1]);
+  assert.deepEqual(u.fragen, { sass: 1, gesamt: 2 });
+});
+
+test("Nachhaken: nur einmal; „Weiß ich nicht“ behält den ersten Teil; bei gar nichts Richtigem wird gleich aufgelöst", () => {
+  const g = laufe([psoasPlan()]);
+  g.antworte("Psoas major");
+  g.weiter();
+  assert.equal(g.antworte("Ansatz Trochanter minor").nachhaken, true);
+  const r = g.weissNicht();
+  assert.equal(r.nachhaken, undefined);
+  assert.deepEqual(r.felder.map((f) => [f.feld, f.sicher]), [["U", false], ["A", true], ["I", false]]);
+  const h = laufe([psoasPlan()]);
+  h.antworte("Psoas major");
+  h.weiter();
+  assert.equal(h.antworte("keine Ahnung").nachhaken, undefined);
+  const ohne = laufe([psoasPlan()], { nachhaken: false });
+  ohne.antworte("Psoas major");
+  ohne.weiter();
+  assert.equal(ohne.antworte("Ansatz Trochanter minor").nachhaken, undefined);
+});
+
+test("Nachhaken beim Aufzählen und bei Listen: beide Versuche zählen als eine Antwort", () => {
+  const namen = baueMuskelnamen(strukturen);
+  const gruppe = muskelgruppen(strukturen).find((x) => /Adduktoren/.test(x.titel));
+  const g = laufe([gruppenGespraech(gruppe, (text) => erkenneMuskeln(text, gruppe, namen))]);
+  const alle = gruppe.muskeln.map((m) => m.name);
+  assert.equal(g.antworte(alle.slice(1).join(", ")).nachhaken, true);
+  assert.equal(g.aktuell().schritt.frage, "Einer fehlt noch. Welcher?");
+  const r = g.antworte(alle[0]);
+  assert.deepEqual([r.sicher, r.felder[0].nachgehakt], [true, true]);
+});
+
+test("Zugabe: höchstens drei verpatzte Teilfragen, nur das Fehlende, ohne Einfluss auf die Wertung", () => {
+  const g = laufe([psoasPlan()]);
+  g.antworte("Psoas major");
+  g.weiter();
+  g.antworte("Ansatz Trochanter minor");
+  g.weissNicht();
+  while (!g.aktuell()?.zugabe) {
+    if (!g.weiter()) break;
+    if (!g.aktuell().zugabe) g.weissNicht();
+  }
+  const a = g.aktuell();
+  assert.deepEqual([a.zugabe, a.nr, a.von], [true, 1, 3]);
+  assert.equal(a.schritt.frage, "M. psoas major: Nennen Sie Ursprung und Innervation.");
+  const vorher = g.uebersicht().zeilen;
+  const r = g.antworte("Ursprung Seitenflächen der Wirbelkörper Th12 bis L4 und Procc. costales L1-L5, Innervation N. femoralis aus dem Plexus lumbalis");
+  assert.deepEqual([r.sicher, r.felder.map((f) => f.feld)], [true, ["U", "I"]]);
+  assert.deepEqual(g.uebersicht().zeilen, vorher);
+  g.weiter();
+  g.antworte("weiß nicht");
+  assert.equal(g.letzteZugabe(), false);
+  g.weiter();
+  assert.equal(g.letzteZugabe(), true);
+  g.weissNicht();
+  assert.equal(g.weiter(), null);
+  assert.deepEqual(g.uebersicht().zugabe, { sass: 1, von: 3 });
+});
+
+test("Zugabe: Lief alles glatt oder endet man vorher, gibt es keine", () => {
+  const g = laufe([psoasPlan()]);
+  g.antworte("Psoas major");
+  g.beende();
+  assert.equal(g.weiter(), null);
+  assert.equal(g.uebersicht().zugabe, null);
+});
+
+test("Erzählen: Marken gehen beim Tippen an, gefragt wird danach nur der Rest, Halbes bleibt stehen", () => {
+  const plan = [psoasPlan({ erzaehlen: true, zufall: (() => { const w = [0.99, 0.1]; return () => w.shift() ?? 0.99; })() })];
+  assert.deepEqual(ids(plan[0].schritte), ["erkennen", "erzaehlen", "uai", "funktion", "klinik"]);
+  assert.equal(plan[0].schritte[1].frage, "Erzählen Sie mir etwas über den M. psoas major.");
+  const g = laufe(plan);
+  g.antworte("Psoas major");
+  g.weiter();
+  const satz = "Der setzt am Trochanter minor an und wird vom N. femoralis aus dem Plexus lumbalis innerviert";
+  assert.deepEqual(g.vorschau("").map((x) => x.stand), ["offen", "offen", "offen", "offen"]);
+  assert.deepEqual(Object.fromEntries(g.vorschau(satz).map((x) => [x.feld, x.stand])), { U: "offen", A: "sicher", I: "sicher", funktion: "offen" });
+  const r = g.antworte(satz);
+  assert.deepEqual([r.erzaehlt, r.alles], [true, false]);
+  const a = g.weiter();
+  assert.deepEqual([a.schritt.id, a.schritt.felder, a.vorab, a.schritt.frage], ["uai", ["U"], ["Ansatz", "Innervation"], "Nennen Sie den Ursprung."]);
+  assert.equal(g.protokoll()[0].eintraege.length, 1, "Die Erzählung selbst wird nicht gewertet");
+});
+
+test("Erzählen: Fragen ohne Artikel, wo er falsch sein könnte; ohne Option bleibt alles wie bisher", () => {
+  assert.equal(erzaehlFrage({ latein: "Mm. lumbricales" }), "Erzählen Sie mir etwas über die Mm. lumbricales.");
+  assert.equal(erzaehlFrage({ latein: "Platysma" }), "Was wissen Sie hierüber: Platysma?");
+  assert.ok(!ids(schritteFuer(s("psoas-major-r"), opt(immerZeigen))).includes("erzaehlen"));
 });

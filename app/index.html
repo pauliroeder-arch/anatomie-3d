@@ -1469,6 +1469,14 @@ body.tastatur .koerperwahl { display: none; }
 .pruef-symbol.getroffen, .pruef-symbol.sicher { color: var(--richtig, #7fd19a); }
 .pruef-symbol.vorab { color: #8fb8a0; }
 .pruef-vorab .pruef-zeile { color: #a9bdb2; font-size: 14px; }
+.pruef-lob { margin: 0; font-weight: 600; }
+.pruef-marken { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pruef-marken li { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .18); font-size: 13px; color: var(--leise); }
+.pruef-marken li::before { content: "○"; font-size: 11px; }
+.pruef-marken li[data-stand="teil"] { color: var(--text); border-color: rgb(255 214 125 / .6); }
+.pruef-marken li[data-stand="teil"]::before { content: "◐"; }
+.pruef-marken li[data-stand="sicher"] { color: #0f1a16; background: #a9dcc0; border-color: transparent; font-weight: 600; }
+.pruef-marken li[data-stand="sicher"]::before { content: "✓"; }
 .pruef-symbol.luecke, .pruef-symbol.teilweise, .pruef-symbol.ueberzaehlig { color: #e8c170; }
 .pruef-symbol.nicht, .pruef-symbol.verwechslung { color: #f0907e; }
 .pruef-karte { font-size: 14px; color: var(--leise); }

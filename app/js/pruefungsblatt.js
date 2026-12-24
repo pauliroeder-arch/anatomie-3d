@@ -336,7 +336,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (termin) liste = strukturen.filter((s) => imStoff(termin, s, gruppeVon(s))).map(schluessel);
     const zuerst = probe ? [...idsVonKey.keys()].filter((k) => wackelt(k)) : [];
     const gruppen = gruppenFuer(liste).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
-    const plan = planeGespraech({ strukturen, schluesselListe: liste, zuerst, gruppen, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon });
+    const plan = planeGespraech({ strukturen, schluesselListe: liste, zuerst, gruppen, dauer: wahl.dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !wahl.zuZweit });
     if (!plan.length) {
       meldung.textContent = "Dazu gibt es noch kein Gespräch – wähle ein anderes Thema.";
       return;
@@ -345,7 +345,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.viewer?.setzeMarkStil?.("eis");
     ebenenVorher ??= { ebenen: { ...(atlas.ebenenAn?.() ?? {}) }, huellen: atlas.huellenAn?.() };
     atlas.huellenRuhen?.("pruefung", true); // Kapseln und ihre Bandfarbe verrieten die Lösung
-    lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, engstellen }), dauer: wahl.dauer, zuZweit: wahl.zuZweit, zaehlt: !wahl.zuZweit || wahl.zaehlt, takt: null, aktuell: null, rueck: null, mic: null };
+    lauf = { p: erstellePruefung({ plan, dauer: wahl.dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, nachhaken: !wahl.zuZweit, mitZugabe: !wahl.zuZweit }), dauer: wahl.dauer, zuZweit: wahl.zuZweit, zaehlt: !wahl.zuZweit || wahl.zaehlt, takt: null, aktuell: null, rueck: null, mic: null };
     lauf.aktuell = lauf.p.aktuell();
     sperreTipps();
     lauf.takt = fenster.setInterval(zeitBand, 1000);
@@ -377,6 +377,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function geaendert(feld) {
     wachse(feld);
     const s = lauf?.aktuell?.schritt;
+    if (s?.art === "erzaehlen") return zeigeMarken(lauf.p.vorschau(feld.value));
     if (s?.art !== "gruppe") return;
     const r = s.erkenne(feld.value);
     zeigeGenannte(s, r);
@@ -385,9 +386,32 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (stand && stand.textContent !== text) stand.textContent = text;
   }
 
+  /** Offene Frage: je Feld eine Marke. Sie geht an, sobald es stimmt; halb heißt, da fehlt noch etwas. */
+  function zeigeMarken(stand) {
+    for (const { feld, stand: neu } of stand) {
+      const m = el("pruefung-marken")?.querySelector(`[data-feld="${feld}"]`);
+      if (!m || m.dataset.stand === neu) continue;
+      m.dataset.stand = neu;
+      m.querySelector(".pruef-markentext").textContent = { offen: "", teil: ", zum Teil", sicher: ", stimmt" }[neu];
+    }
+  }
+  function markenListe() {
+    const ul = bau("ul", "pruef-marken");
+    ul.id = "pruefung-marken";
+    ul.setAttribute("aria-label", "Davon schon genannt");
+    for (const { feld, titel } of lauf.p.vorschau("")) {
+      const li = bau("li", "", titel);
+      li.dataset.feld = feld;
+      li.dataset.stand = "offen";
+      li.append(bau("span", "pruef-markentext nur-vorlesen"));
+      ul.append(li);
+    }
+    return ul;
+  }
+
   function kopfZeile(a) {
     const kopf = bau("div", "pruef-stand");
-    const t = bau("span", "", `Frage ${a.nr} von ${a.von}`);
+    const t = bau("span", "", `${a.zugabe ? "Noch einmal" : "Frage"} ${a.nr} von ${a.von}`);
     const z = bau("span", "pruef-zeit", "");
     z.id = "pruefung-zeit";
     const b = bau("div", "pruef-band");
@@ -411,11 +435,21 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const s = a.struktur;
     const frage = bau("p", "pruef-frage", a.schritt.frage);
     frage.id = "pruefung-frage";
-    if (a.vorab?.length && !lauf.rueck) {
+    const schon = [
+      ...(a.vorab ?? []).map((titel) => ["vorab", `${titel} hast du schon genannt`]),
+      ...(a.teil ?? []).map((x) => ["teilweise", `${x.titel}: ${x.begriffe.join(", ")} stimmt, da fehlt noch etwas`]),
+      ...(a.nachgehakt && a.schritt.art !== "gruppe" ? lauf.genannt : []).map((x) => ["vorab", x.begriffe.join(", ")]),
+    ];
+    if (schon.length && !lauf.rueck) {
       const v = bau("ul", "pruef-zeilen pruef-vorab");
       v.id = "pruefung-vorab";
-      for (const titel of a.vorab) v.append(zeile("vorab", `${titel} hast du schon genannt`));
+      for (const [art, text] of schon) v.append(zeile(art, text));
       teile.push(v);
+    }
+    if (a.zugabe && a.nr === 1 && !lauf.rueck) {
+      const ein = bau("p", "pruef-hinweis", a.von === 1 ? "Eine Sache noch einmal, dann sind wir fertig." : `${{ 2: "Zwei", 3: "Drei" }[a.von]} Dinge noch einmal, dann sind wir fertig.`);
+      ein.id = "pruefung-zugabe";
+      teile.push(ein);
     }
     teile.push(frage);
     if (a.schritt.art === "zeigen") teile.push(...zeigenTeile(a));
@@ -453,9 +487,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     lauf.zielKnopf = knopf("Ziel zeigen", "pruef-leise", () => zeigen.zielZeigen(), { id: "pruefung-ziel" });
     lauf.zielKnopf.hidden = true;
     reihe.append(knopf("Weiß ich nicht", "pruef-leise", () => (zeigen.aktiv() ? zeigen.zielZeigen() : null), { id: "pruefung-weiss-nicht" }), lauf.zielKnopf);
+    if (a.zugabe) reihe.append(ueberspringen());
     teile.push(hinweis, reihe);
     return teile;
   }
+
+  const ueberspringen = () => knopf("Zur Übersicht", "pruef-leise", () => vorzeitig(), { id: "pruefung-ueberspringen" });
 
   function starteZeigen(a) {
     const schritt = a.schritt;
@@ -519,7 +556,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     feld.setAttribute("autocapitalize", "sentences");
     feld.setAttribute("autocomplete", "off");
     feld.setAttribute("spellcheck", "false");
-    feld.placeholder = a.schritt.art === "uai" ? "z. B. Ursprung …, Ansatz …" : "Deine Antwort";
+    feld.placeholder = a.nachgehakt ? "Nur, was noch fehlt" : a.schritt.art === "erzaehlen" ? "Alles, was dir einfällt" : a.schritt.art === "uai" && a.schritt.felder.length > 1 ? "z. B. Ursprung …, Ansatz …" : "Deine Antwort";
     feld.addEventListener("input", () => geaendert(feld));
     feld.addEventListener("focus", () => fenster.setTimeout(() => feld.scrollIntoView?.({ block: "nearest" }), 250));
     feld.addEventListener("keydown", (e) => {
@@ -538,12 +575,18 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       stand.setAttribute("role", "status");
       teile.push(stand);
     }
+    if (a.nachgehakt && a.schritt.art === "gruppe") { // beim Aufzählen bleibt stehen, was schon da ist
+      feld.value = `${lauf.antwort.trim().replace(/,$/, "")}, `;
+      fenster.setTimeout(() => lauf?.aktuell === a && geaendert(feld), 0);
+    }
+    if (a.schritt.art === "erzaehlen") teile.push(markenListe());
     const h = diktierHinweis();
     if (h) teile.push(h);
     const reihe = bau("div", "pruef-knoepfe");
     reihe.append(
       knopf("Antworten", "pruef-haupt", () => gibAb(feld), { id: "pruefung-antworten" }),
-      knopf("Weiß ich nicht", "pruef-leise", () => { lauf.rueck = lauf.p.weissNicht(); zeichneGespraech(); }, { id: "pruefung-weiss-nicht" }),
+      knopf(a.schritt.art === "erzaehlen" ? "Lieber einzeln fragen" : a.nachgehakt ? "Mehr weiß ich nicht" : "Weiß ich nicht", "pruef-leise", () => nimm(lauf.p.weissNicht()), { id: "pruefung-weiss-nicht" }),
+      ...(a.zugabe ? [ueberspringen()] : []),
     );
     teile.push(reihe);
     return teile;
@@ -552,7 +595,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function gibAb(feld) {
     if (!lauf || lauf.rueck) return;
     lauf.mic?.beenden?.();
-    lauf.rueck = lauf.p.antworte(feld.value);
+    lauf.antwort = feld.value;
+    nimm(lauf.p.antworte(feld.value));
+  }
+  /** Ergebnis einer Antwort: Rückfrage, gleich die nächste Frage (nach dem Erzählen) oder die Rückmeldung. */
+  function nimm(r) {
+    if (r?.nachhaken) {
+      stoppeSprache();
+      lauf.genannt = r.genannt;
+      lauf.aktuell = lauf.p.aktuell();
+    } else if (r?.erzaehlt && !r.alles) return naechster();
+    else lauf.rueck = r;
     zeichneGespraech();
   }
 
@@ -606,11 +659,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const box = bau("div", "pruef-rueck");
     box.id = "pruefung-rueck";
     box.setAttribute("role", "status");
+    if (r.erzaehlt) box.append(bau("p", "pruef-lob", "Alles Wichtige war dabei."));
     for (const f of r.felder) {
       const abschnitt = bau("section", "pruef-feld");
       abschnitt.dataset.feld = f.feld;
       abschnitt.dataset.sicher = f.sicher ? "ja" : "nein";
-      abschnitt.append(bau("h3", "", f.vorab ? `${f.titel} · schon genannt` : f.titel));
+      abschnitt.append(bau("h3", "", f.vorab ? `${f.titel} · schon genannt` : f.nachgehakt ? `${f.titel} · mit Nachhaken` : f.titel));
       const ul = bau("ul", "pruef-zeilen");
       if (!f.zeilen.length) ul.append(zeile("luecke", "Dazu gab es keine Antwort."));
       for (const z of f.zeilen) ul.append(zeile(z.art, z.text));
@@ -631,7 +685,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const reihe = bau("div", "pruef-knoepfe pruef-fuss");
     const sample = sampleKnopf(r, a, el("pruefung-rueck"));
     if (sample) reihe.append(sample);
-    const weiter = knopf(lauf.p.abgelaufen() && a.schrittNr === a.schritte ? "Zur Übersicht" : "Weiter", "pruef-haupt", naechster, { id: "pruefung-weiter" });
+    const weiter = knopf(lauf.p.letzteZugabe() ? "Zur Übersicht" : "Weiter", "pruef-haupt", naechster, { id: "pruefung-weiter" });
     reihe.append(weiter);
     fenster.setTimeout(() => weiter.focus({ preventScroll: true }), 0);
     return reihe;
@@ -727,12 +781,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     }
     teile.push(bau("p", "pruef-prozent", lauf.zuZweit ? `${u.fragen.sass} von ${u.fragen.gesamt} Fragen saßen` : `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
     teile.push(bau("p", "pruef-sub", u.besprochen ? `${u.besprochen} ${u.besprochen === 1 ? "Struktur" : "Strukturen"} besprochen` : "Noch nichts besprochen."));
+    if (u.zugabe) teile.push(bau("p", "pruef-sub pruef-zugabe", `Noch einmal versucht: ${u.zugabe.sass} von ${u.zugabe.von} ${u.zugabe.von === 1 ? "saß" : "saßen"} jetzt.`));
     const ul = bau("ul", "pruef-uebersicht");
     for (const z of u.zeilen) {
       const li = bau("li", `pruef-uzeile ${z.status}`);
       li.dataset.status = z.status;
       const text = bau("span", "pruef-uname");
-      text.append(lateinText(z.struktur), bau("small", "", z.status === "sicher" ? STATUS_TEXT.sicher : `${STATUS_TEXT[z.status]}${z.luecken.length ? ` · ${z.luecken.join(", ")}` : ""}`));
+      text.append(lateinText(z.struktur), bau("small", "", z.status === "sicher" ? STATUS_TEXT.sicher : z.nurNachgehakt ? "mit Nachhaken" : `${STATUS_TEXT[z.status]}${z.luecken.length ? ` · ${z.luecken.join(", ")}` : ""}`));
       li.append(symbol(z.status), text, bau("span", "pruef-upro", `${Math.round(z.anteil * 100)} %`));
       ul.append(li);
     }
