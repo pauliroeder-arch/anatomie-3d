@@ -518,10 +518,10 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 /* Fünf Knöpfe (Knochen): kleinere Schrift, damit jedes Wort in eine Zeile passt; ist es dafür zu schmal, zwei flache Reihen */
 .karte-aktionen[data-anzahl="5"] { gap: 4px; }
 .karte-aktionen[data-anzahl="5"] .aktion-knopf { padding-inline: 0; font-size: 11.5px; hyphens: none; }
-@media (max-width: 430px) { .karte-aktionen[data-anzahl="5"] .aktion-knopf { font-size: 11px; letter-spacing: -.04em; } }
+@media (max-width: 430px), (min-width: 900px) { .karte-aktionen[data-anzahl="5"] .aktion-knopf { font-size: 11px; letter-spacing: -.04em; } }
 @media (max-width: 389.98px), (orientation: landscape) and (max-height: 500px) {
   .karte-aktionen[data-anzahl="5"] { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .karte-aktionen[data-anzahl="5"] .aktion-knopf { grid-column: span 2; min-height: 44px; padding-block: 3px; gap: 1px; font-size: 11.5px; letter-spacing: 0; }
+  .karte-aktionen[data-anzahl="5"] .aktion-knopf { grid-column: span 2; min-height: 47px; padding-block: 3px; gap: 1px; font-size: 11.5px; letter-spacing: 0; }
   .karte-aktionen[data-anzahl="5"] .aktion-knopf:nth-child(n + 4) { grid-column: span 3; }
   .karte-aktionen[data-anzahl="5"] .aktion-knopf svg { width: 18px; height: 18px; }
 }
