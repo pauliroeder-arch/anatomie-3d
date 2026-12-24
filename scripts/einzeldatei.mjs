@@ -9,6 +9,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build, transformSync } from "esbuild";
 import { MODELLE } from "../app/js/modell.js";
+import { packeZwillinge } from "../app/js/zwillinge.js";
 
 const APP = new URL("../app/", import.meta.url);
 export const VERSION_META = '<meta name="version" content="entwicklung">';
@@ -47,7 +48,7 @@ export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, t
     .replace(
       "</body>",
       () =>
-        `<script type="application/json" id="daten">${JSON.stringify(daten).replaceAll("<", "\\u003c")}</script>\n` +
+        `<script type="application/json" id="daten">${JSON.stringify(daten?.strukturen ? packeZwillinge(daten) : daten).replaceAll("<", "\\u003c")}</script>\n` +
         (touren ? `<script type="application/json" id="daten-touren">${JSON.stringify(touren).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (engstellen ? `<script type="application/json" id="daten-engstellen">${JSON.stringify(engstellen).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (bewegungen ? `<script type="application/json" id="daten-bewegungen">${JSON.stringify(bewegungen).replaceAll("<", "\\u003c")}</script>\n` : "") +

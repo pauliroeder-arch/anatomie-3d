@@ -1,10 +1,12 @@
+import { entpackeZwillinge } from "./zwillinge.js";
+
 // Eingebettete Teile der Einzeldatei (npm run einzeldatei): Inhalte und Modell stehen dann in der Seite selbst.
 // Grund: Im Abfrage-Modus von claude.ai (Safari auf dem iPhone) scheitert jede weitere eigene Datei mit 403.
 
 /** Inhalte aus <script type="application/json" id="daten">; null, wenn die Seite keine eingebettet hat. */
 export function eingebetteteDaten(dokument) {
   const element = dokument.getElementById("daten");
-  return element ? JSON.parse(element.textContent) : null;
+  return element ? entpackeZwillinge(JSON.parse(element.textContent)) : null;
 }
 
 /** Adressen der Modelle (Artifact-Assets) aus <script type="application/json" id="modell-urls">: Name → URL;

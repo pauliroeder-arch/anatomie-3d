@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
+import { entpackeZwillinge } from "../app/js/zwillinge.js";
 import { baueSeite, eigeneAdressen, baueEinzeldatei, pruefeModellAssets, MODUL_SKRIPT, GRENZE, GROESSEN_GRENZE } from "../scripts/einzeldatei.mjs";
 import { MODELLE } from "../app/js/modell.js";
 
@@ -88,7 +89,7 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle al
   assert.ok(!/[A-Za-z0-9+/=]{300,}/.test(seite), "langer undurchschaubarer Textblock (Base64?) in der Seite");
   assert.ok(Buffer.byteLength(seite) < 2 * 2 ** 20, `${Buffer.byteLength(seite)} Bytes: Ziel unter 2 MB`);
   const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
-  assert.deepEqual(JSON.parse(inhalt(seite, "daten")), daten);
+  assert.deepEqual(entpackeZwillinge(JSON.parse(inhalt(seite, "daten"))), daten);
   const touren = JSON.parse(await readFile(new URL("../app/data/touren.json", import.meta.url), "utf8"));
   assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), touren, "Touren eingebettet");
   const bewegungen = JSON.parse(await readFile(new URL("../app/data/bewegungen.json", import.meta.url), "utf8"));
