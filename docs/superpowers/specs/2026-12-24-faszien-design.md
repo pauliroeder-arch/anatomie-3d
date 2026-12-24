@@ -18,6 +18,7 @@ Septen zwischen den Muskellogen. Er ist beim Start **aus**; Ansichten, Quiz und 
 (acht am Bein, vier am Arm, drei am Rumpf, eine am Hals)
 
 - **Namen geprüft:** Zu jedem Netz wurden die nächsten Muskeln und Knochen bestimmt; alle liegen, wo ihr Name es sagt.
+  Nur „Crural fascia“ reicht über den Fuß bis zu den Zehen; das steht auf der Karte.
   „Transverse intermuscular septum of leg“ liegt zwischen M. soleus und den tiefen Beugern. Genau das ist laut DocCheck
   das tiefe Blatt der Fascia cruris; ein eigenes „Septum transversum“ kennen die Quellen nicht.
 - **Die Fascia poplitea** stand nicht auf der Liste, füllt aber das Loch, das Fascia lata und cruris in der Kniekehle lassen.

@@ -192,7 +192,9 @@
     "**Verlauf:** setzt sich oben in die Fascia lata fort, unten in die Fascia dorsalis pedis; über zwei Septen mit Vorder- und Hinterrand der **Fibula** verbunden.",
     "**Klinik:** Steigt der Druck in einer Muskelloge, entsteht ein **Kompartmentsyndrom**, akut ein chirurgischer Notfall. Am häufigsten betroffen sind Unterschenkel (vor allem die Extensorenloge) und Unterarm."
    ],
-   "mehr": [],
+   "mehr": [
+    "**Im Modell:** reicht weiter über den Fuß bis zu den Zehen."
+   ],
    "listen": [
     {
      "titel": "Fortsetzung von",
@@ -245,7 +247,9 @@
     "**Verlauf:** setzt sich oben in die Fascia lata fort, unten in die Fascia dorsalis pedis; über zwei Septen mit Vorder- und Hinterrand der **Fibula** verbunden.",
     "**Klinik:** Steigt der Druck in einer Muskelloge, entsteht ein **Kompartmentsyndrom**, akut ein chirurgischer Notfall. Am häufigsten betroffen sind Unterschenkel (vor allem die Extensorenloge) und Unterarm."
    ],
-   "mehr": [],
+   "mehr": [
+    "**Im Modell:** reicht weiter über den Fuß bis zu den Zehen."
+   ],
    "listen": [
     {
      "titel": "Fortsetzung von",
@@ -294,7 +298,7 @@
    "region": "Becken und Bein",
    "seite": "rechts",
    "kern": [
-    "**Lage:** trennt an der Wade die oberflächliche von der tiefen Flexorenloge.",
+    "**Lage:** trennt am Unterschenkel die oberflächliche von der tiefen Flexorenloge.",
     "**Oberflächliche Loge:** M. gastrocnemius, M. soleus, M. plantaris.",
     "**Tiefe Loge:** M. tibialis posterior, M. flexor hallucis longus, M. flexor digitorum longus; dazu A. tibialis posterior, A. fibularis und N. tibialis."
    ],
@@ -333,7 +337,7 @@
    "region": "Becken und Bein",
    "seite": "links",
    "kern": [
-    "**Lage:** trennt an der Wade die oberflächliche von der tiefen Flexorenloge.",
+    "**Lage:** trennt am Unterschenkel die oberflächliche von der tiefen Flexorenloge.",
     "**Oberflächliche Loge:** M. gastrocnemius, M. soleus, M. plantaris.",
     "**Tiefe Loge:** M. tibialis posterior, M. flexor hallucis longus, M. flexor digitorum longus; dazu A. tibialis posterior, A. fibularis und N. tibialis."
    ],
@@ -795,7 +799,7 @@
     "**Funktion:** Ursprung zahlreicher Unterarmmuskeln; formt ihre Muskellogen."
    ],
    "mehr": [
-    "**Besonderheit:** Am Handgelenk ist sie zu Retinaculum flexorum und Retinaculum extensorum verstärkt; in der Ellenbeuge verbindet eine Öffnung die tiefen mit den oberflächlichen Armvenen."
+    "**Besonderheit:** Am Handgelenk ist sie zu Retinaculum flexorum und Retinaculum extensorum verstärkt; in der Ellenbeuge hat sie eine Öffnung, durch die tiefe und oberflächliche Armvenen verbunden sind."
    ],
    "listen": [
     {
@@ -810,6 +814,14 @@
     {
      "titel": "DC: Fascia antebrachii",
      "url": "https://flexikon.doccheck.com/de/Fascia_antebrachii"
+    },
+    {
+     "titel": "DC: Retinaculum extensorum",
+     "url": "https://flexikon.doccheck.com/de/Retinaculum_extensorum"
+    },
+    {
+     "titel": "DC: Retinaculum flexorum",
+     "url": "https://flexikon.doccheck.com/de/Retinaculum_musculorum_flexorum_manus"
     }
    ],
    "stichworte": [],
@@ -830,7 +842,7 @@
     "**Funktion:** Ursprung zahlreicher Unterarmmuskeln; formt ihre Muskellogen."
    ],
    "mehr": [
-    "**Besonderheit:** Am Handgelenk ist sie zu Retinaculum flexorum und Retinaculum extensorum verstärkt; in der Ellenbeuge verbindet eine Öffnung die tiefen mit den oberflächlichen Armvenen."
+    "**Besonderheit:** Am Handgelenk ist sie zu Retinaculum flexorum und Retinaculum extensorum verstärkt; in der Ellenbeuge hat sie eine Öffnung, durch die tiefe und oberflächliche Armvenen verbunden sind."
    ],
    "listen": [
     {
@@ -845,6 +857,14 @@
     {
      "titel": "DC: Fascia antebrachii",
      "url": "https://flexikon.doccheck.com/de/Fascia_antebrachii"
+    },
+    {
+     "titel": "DC: Retinaculum extensorum",
+     "url": "https://flexikon.doccheck.com/de/Retinaculum_extensorum"
+    },
+    {
+     "titel": "DC: Retinaculum flexorum",
+     "url": "https://flexikon.doccheck.com/de/Retinaculum_musculorum_flexorum_manus"
     }
    ],
    "stichworte": [],
@@ -862,7 +882,7 @@
    "kern": [
     "**Lage:** innen am Oberarm, vom Margo medialis humeri (Crista tuberculi minoris bis Epicondylus medialis) zur Fascia brachii; dicker als das laterale.",
     "**Ursprung für:** M. triceps brachii, M. brachialis.",
-    "**Durchtritt:** **N. ulnaris** und A. collateralis ulnaris superior."
+    "**Durchtritt:** **N. ulnaris**, A. collateralis ulnaris superior und der hintere Ast der A. collateralis ulnaris inferior."
    ],
    "mehr": [],
    "listen": [
@@ -898,7 +918,7 @@
    "kern": [
     "**Lage:** innen am Oberarm, vom Margo medialis humeri (Crista tuberculi minoris bis Epicondylus medialis) zur Fascia brachii; dicker als das laterale.",
     "**Ursprung für:** M. triceps brachii, M. brachialis.",
-    "**Durchtritt:** **N. ulnaris** und A. collateralis ulnaris superior."
+    "**Durchtritt:** **N. ulnaris**, A. collateralis ulnaris superior und der hintere Ast der A. collateralis ulnaris inferior."
    ],
    "mehr": [],
    "listen": [
@@ -934,7 +954,7 @@
    "kern": [
     "**Lage:** außen am Oberarm, vom lateralen Rand des Humerus (Crista tuberculi majoris bis Epicondylus lateralis) zur Fascia brachii.",
     "**Ursprung für:** M. triceps brachii, M. brachialis, M. brachioradialis, M. extensor carpi radialis longus.",
-    "**Durchtritt:** **N. radialis** und A. profunda brachii."
+    "**Durchtritt:** **N. radialis** und A. collateralis radialis, ein Endast der A. profunda brachii."
    ],
    "mehr": [],
    "listen": [
@@ -950,6 +970,10 @@
     {
      "titel": "DC: Septum intermusculare brachii laterale",
      "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_brachii_laterale"
+    },
+    {
+     "titel": "DC: Arteria collateralis radialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_collateralis_radialis"
     }
    ],
    "stichworte": [
@@ -970,7 +994,7 @@
    "kern": [
     "**Lage:** außen am Oberarm, vom lateralen Rand des Humerus (Crista tuberculi majoris bis Epicondylus lateralis) zur Fascia brachii.",
     "**Ursprung für:** M. triceps brachii, M. brachialis, M. brachioradialis, M. extensor carpi radialis longus.",
-    "**Durchtritt:** **N. radialis** und A. profunda brachii."
+    "**Durchtritt:** **N. radialis** und A. collateralis radialis, ein Endast der A. profunda brachii."
    ],
    "mehr": [],
    "listen": [
@@ -986,6 +1010,10 @@
     {
      "titel": "DC: Septum intermusculare brachii laterale",
      "url": "https://flexikon.doccheck.com/de/Septum_intermusculare_brachii_laterale"
+    },
+    {
+     "titel": "DC: Arteria collateralis radialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_collateralis_radialis"
     }
    ],
    "stichworte": [
@@ -1092,7 +1120,7 @@
    "kern": [
     "**Lage:** entspringt an den Procc. costales der Lendenwirbel.",
     "**Trennt:** den M. erector spinae vom **M. quadratus lumborum**.",
-    "**Einteilung:** Drei Blätter beschreibt die neuere Literatur; vereinfacht unterscheidet man nur ein oberflächliches und ein tiefes Blatt."
+    "**Einteilung:** Drei Blätter beschreibt die neuere Literatur; vereinfacht unterscheidet man nur ein oberflächliches (Lamina superficialis) und ein tiefes Blatt (Lamina profunda)."
    ],
    "mehr": [],
    "listen": [
@@ -1126,7 +1154,7 @@
    "kern": [
     "**Lage:** entspringt an den Procc. costales der Lendenwirbel.",
     "**Trennt:** den M. erector spinae vom **M. quadratus lumborum**.",
-    "**Einteilung:** Drei Blätter beschreibt die neuere Literatur; vereinfacht unterscheidet man nur ein oberflächliches und ein tiefes Blatt."
+    "**Einteilung:** Drei Blätter beschreibt die neuere Literatur; vereinfacht unterscheidet man nur ein oberflächliches (Lamina superficialis) und ein tiefes Blatt (Lamina profunda)."
    ],
    "mehr": [],
    "listen": [
