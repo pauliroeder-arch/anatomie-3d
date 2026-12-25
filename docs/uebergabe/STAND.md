@@ -2,6 +2,11 @@
 
 Stand: 25.12.2026, nachmittags (weibliches Becken live; Neues wartet, siehe „Fertig im Branch“).
 
+## Neue Wünsche vom 25.12. abends (Reihenfolge)
+1. **Schalter Männlich | Weiblich fürs ganze Modell**: Entwurf `docs/superpowers/specs/2026-12-25-koerperform-design.md`, Vorschaubild geschickt. Vorhandenes Modell wird verformt, nur Fehlendes ergänzt. Einbau läuft.
+2. **Lernauswahl, die gespeichert bleibt** (in „Quiz und Üben“, mit Startbildschirm Schritt 2): Themen ankreuzen, z. B. nur Hüfte; am nächsten Tag noch markiert und nur das wird abgefragt, bis die Auswahl geändert wird; Themen leicht abwählen und wieder dazunehmen.
+3. **Körper-Puzzle** in „Quiz und Üben“: Aufbauen (leeres Modell, Genanntes erscheint) und Abbauen (ganzer Körper, Genanntes verschwindet), Umfang nach der Lernauswahl; Grundlage `app/js/aufzaehlen.js`.
+
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
 
