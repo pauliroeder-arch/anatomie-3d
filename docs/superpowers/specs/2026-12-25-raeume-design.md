@@ -1,12 +1,12 @@
 # „Begrenzung und Inhalt?“: Räume im Prüfungsgespräch (Entwurf, 25.12.2026)
 
-**Stand:** Entwurf, noch nicht gebaut. Alle Grenzen und Inhalte am 25.12. auf den DocCheck-Seiten selbst nachgelesen.
+**Stand:** gebaut am 25.12. (`7b40e09`, `app/js/raumfragen.js`) mit **fünf** der sieben Räume. **Karpaltunnel und Skalenuslücke fehlen**, weil das Modell dort nicht stimmt (nachgemessen): Das Retinaculum flexorum reicht zu weit nach oben über den Radius, der Plexus brachialis läuft teils hinter dem M. scalenus medius. Erst das Modell richtigstellen, dann ergänzen. Die Karten Th12 und L1 bis L5 sind noch offen. Alle Grenzen und Inhalte am 25.12. auf den DocCheck-Seiten selbst nachgelesen.
 
 ## Wozu
 In mündlichen Prüfungen wird gern nach Räumen gefragt („Was zieht durch den Karpaltunnel?“). Bisher fragt die App nur Muskeln, Nerven und Gelenke einzeln ab. Ein Raum verbindet sie.
 
 ## Ablauf
-1. **„Wodurch wird die mediale Achsellücke begrenzt?“** Die Umgebung steht im Bild, nichts ist gefärbt. Was genannt wird, leuchtet auf (wie bei „Zählen Sie auf“).
+1. **„Was begrenzt die mediale Achsellücke?“** Die Umgebung steht im Bild, nichts ist gefärbt. Was genannt wird, leuchtet auf (wie bei „Zählen Sie auf“).
 2. **„Was zieht hindurch?“** Die Grenzen bleiben an, der Inhalt kommt in der zweiten Farbe dazu.
 3. Auflösung mit Richtung („kranial: Teres minor“) und Quelle.
 
