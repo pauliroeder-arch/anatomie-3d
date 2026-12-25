@@ -5,6 +5,7 @@ import { baueMikrofon } from "./mikrofon.js";
 import { baueMuskelnamen, bewegungsgruppen, erkenneMuskeln, muskelgruppen } from "./aufzaehlen.js";
 import { baueBewertungskontext } from "./bewertung.js";
 import { ladeEngstellen } from "./engstellen.js";
+import { fallGespraeche, tastGespraeche } from "./fallfragen.js";
 import { gehoertZumGelenk, gelenkGespraech, GELENKE } from "./gelenkfragen.js";
 import { imStoff, kapitelAus, kapitelId, terminVon } from "./heute.js";
 import { tagVon } from "./leitner.js";
@@ -16,6 +17,7 @@ import { schluessel } from "./pruefen.js";
 import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
 import { gruppeVon } from "./region.js";
+import { cmText } from "./tasten.js";
 import { ROLLE, vergleichstabelle } from "./vergleichblatt.js";
 import { erstelleZeigen } from "./zeigen.js";
 
@@ -342,6 +344,48 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.setzeTippZiel?.(() => {});
   }
 
+  // ---------- Auf der Haut tasten ----------
+  let aufHaut = false;
+  async function starteTasten(a) {
+    aufHaut = true;
+    const da = await atlas.tasten.zeiger.frage(a.schritt.eintrag, {
+      beiTipp: (tipp) => loeseTasten(a, tipp),
+      beiDaneben: () => {
+        const h = el("pruefung-zeige-hinweis");
+        if (h) h.textContent = "Daneben – tippe auf die Haut.";
+      },
+    });
+    if (!da && lauf?.aktuell === a && !lauf.rueck) naechster(); // die Haut fehlt: weiter ohne diese Frage
+  }
+  function loeseTasten(a, tipp) {
+    if (lauf?.aktuell !== a || lauf.rueck || !atlas.tasten.haut()) return;
+    const { urteil, fliegHin } = atlas.tasten.zeiger.loese(a.schritt.eintrag, tipp);
+    const wie = tipp && !urteil.statt && urteil.id !== "sehrgut" ? ` (${cmText(urteil.cm)} cm daneben)` : "";
+    lauf.rueck = lauf.p.tastErgebnis({ richtig: urteil.richtig, urteil: `${urteil.text}${wie}`, statt: urteil.statt ? `Näher an: ${urteil.statt.name}` : "" });
+    zeichneGespraech();
+    fliegHin();
+  }
+  /** Haut wie vorher; die Tipps bleiben bis zum Ende des Gesprächs gesperrt. */
+  function verlasseHaut() {
+    if (!aufHaut) return;
+    aufHaut = false;
+    atlas.tasten.zeiger.raeumeAuf();
+    atlas.setzeTippZiel?.(() => {});
+  }
+  // ---------- Fall und Taststelle für dieses Gespräch ----------
+  const einesAus = (liste) => liste[Math.floor(zufall() * liste.length)] ?? null;
+  /** Fall: in 10 Minuten bei jedem zweiten Mal, wenn nichts anderes Besonderes dran ist, ab 15 immer. */
+  function fallFuer(liste, optionen, belegt) {
+    if (wahl.dauer < 10 || wahl.thema === "fokus" || (wahl.dauer < 15 && (belegt || zufall() >= 0.5))) return null;
+    return einesAus(fallGespraeche(atlas.faelle?.liste?.() ?? [], optionen, liste?.length ? new Set(liste) : null));
+  }
+  /** Taststelle: in 10 Minuten bei jedem zweiten Mal, ab 15 immer; nur allein und nur, wenn die Haut geladen ist. */
+  async function tastenFuer(liste) {
+    if (wahl.zuZweit || wahl.dauer < 10 || wahl.thema === "fokus" || !atlas.viewer || (wahl.dauer < 15 && zufall() >= 0.5)) return null;
+    const eines = einesAus(tastGespraeche(atlas.tasten?.liste() ?? [], strukturen, liste?.length ? new Set(liste) : null));
+    return eines && (await atlas.tasten.zeiger.bereit()) ? eines : null;
+  }
+
   // ---------- Muskelgruppen aufzählen ----------
   let alleGruppen = null;
   let muskelnamen = null;
@@ -478,8 +522,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     // „Zeigen Sie mir den Ansatz am Knochen“: nur allein und nur, wenn die Flächen da sind
     zeiger ??= zuZweit || nurFeld || !atlas.viewer ? null : ((await atlas.ansatzuebung?.ladeZeiger?.().catch(() => null)) ?? null);
     const knochenArten = !zuZweit && !nurFeld && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
+    const tasten = nurFeld ? null : await tastenFuer(liste);
     if (!offen) return; // beim Laden geschlossen
-    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, verlauf: true, knochenArten, nurFeld, paar, raum, gelenk: gelenk?.gespraech });
+    const wieGefragt = { kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, verlauf: true, knochenArten };
+    const fall = nurFeld ? null : fallFuer(liste, { ...wieGefragt, nachId, zufall }, Boolean(gelenk || paar || raum));
+    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, ...wieGefragt, nurFeld, paar, raum, fall, tasten, gelenk: gelenk?.gespraech });
     let plan = plane(liste);
     if (!plan.length && nurFeld) plan = plane(null); // im Thema gibt es dazu nichts: querbeet
     if (!plan.length) {
@@ -596,19 +643,27 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       ein.id = "pruefung-zugabe";
       teile.push(ein);
     }
+    if (a.schritt.fall && !lauf.rueck) {
+      const text = bau("p", "pruef-fall", a.schritt.fall);
+      text.id = "pruefung-fall";
+      teile.push(text);
+    }
     teile.push(frage);
     if (a.schritt.art === "zeigen") teile.push(...zeigenTeile(a));
     else if (a.schritt.art === "knochen") teile.push(...knochenTeile(a));
+    else if (a.schritt.art === "tasten") teile.push(...tastTeile(a));
     else if (a.schritt.art === "vergleich") teile.push(...paarTeile(a));
     else if (a.schritt.art === "verlauf" && !lauf.zuZweit) teile.push(...verlaufTeile(a));
     else teile.push(...(lauf.zuZweit ? urteilTeile(a) : antwortTeile(a)));
     if (lauf.rueck) teile.push(rueckmeldung(lauf.rueck, a));
     inhalt.replaceChildren(...teile);
+    inhalt.scrollTop = 0;
     if (lauf.rueck) blatt.append(fussZeile(lauf.rueck, a));
     el("pruefung-titel").textContent = "Mündliche Prüfung";
     zeitBand();
     const gruppe = a.schritt.art === "gruppe";
     if (a.schritt.art !== "knochen") verlasseKnochen();
+    if (a.schritt.art !== "tasten") verlasseHaut();
     if (!a.schritt.sicht) verlasseGelenk();
     if (lauf.allein && lauf.allein !== s) { // der zuletzt gefragte Knochen stand allein da: beim nächsten Thema ist alles wieder da
       lauf.allein = null;
@@ -622,11 +677,15 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       if (gruppe) zeigeGruppe(a);
       if (a.schritt.art === "vergleich") zeigePaar(a);
       if (a.schritt.art === "erkennen") zeigeStruktur(s);
-      else if (a.schritt.art === "zeigen") atlas.waehle?.(null, { karte: false });
+      else if (a.schritt.art === "zeigen") {
+        atlas.waehle?.(null, { karte: false });
+        if (a.schritt.fall) atlas.viewer?.setzeAnsichtZurueck?.(); // ein Fall beginnt am ganzen Körper
+      }
       else if ((a.schritt.art === "frei" && s.typ === "punkt") || a.schritt.art === "verlauf") zeigeStruktur(s);
-      if (!lauf.zuZweit && !aufgedeckt) sprich(a.schritt.frage);
+      if (!lauf.zuZweit && !aufgedeckt) sprich([a.schritt.fall, a.schritt.frage].filter(Boolean).join(" "));
       if (a.schritt.art === "zeigen") starteZeigen(a);
       else if (a.schritt.art === "knochen") starteKnochen(a);
+      else if (a.schritt.art === "tasten") starteTasten(a);
       else el("pruefung-antwort")?.focus({ preventScroll: true });
     }
   }
@@ -637,6 +696,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   }
 
   function zeigenTeile(a) {
+    if (lauf.rueck) return [];
     const teile = [];
     const hinweis = bau("p", "pruef-hinweis", "Tippe im Modell darauf.");
     hinweis.id = "pruefung-zeige-hinweis";
@@ -646,6 +706,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     lauf.zielKnopf.hidden = true;
     reihe.append(knopf("Weiß ich nicht", "pruef-leise", () => (zeigen.aktiv() ? zeigen.zielZeigen() : null), { id: "pruefung-weiss-nicht" }), lauf.zielKnopf);
     if (a.zugabe) reihe.append(ueberspringen());
+    if (a.schritt.fall) { // der Fall füllt am kleinen Handy das Blatt: Die Knöpfe bleiben darunter stehen
+      reihe.classList.add("pruef-fuss");
+      blatt.append(reihe);
+      return [hinweis];
+    }
     teile.push(hinweis, reihe);
     return teile;
   }
@@ -657,6 +722,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     hinweis.setAttribute("role", "status");
     const reihe = bau("div", "pruef-knoepfe");
     reihe.append(knopf("Weiß ich nicht", "pruef-leise", () => loeseKnochen(a, null), { id: "pruefung-weiss-nicht" }));
+    if (a.zugabe) reihe.append(ueberspringen());
+    return [hinweis, reihe];
+  }
+
+  function tastTeile(a) {
+    if (lauf.rueck) return [];
+    const hinweis = bau("p", "pruef-hinweis", "Tippe dort auf die Haut. Drehen und zoomen darfst du.");
+    hinweis.id = "pruefung-zeige-hinweis";
+    hinweis.setAttribute("role", "status");
+    const reihe = bau("div", "pruef-knoepfe");
+    reihe.append(knopf("Weiß ich nicht", "pruef-leise", () => loeseTasten(a, null), { id: "pruefung-weiss-nicht" }));
     if (a.zugabe) reihe.append(ueberspringen());
     return [hinweis, reihe];
   }
@@ -937,6 +1013,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   // ---------- Ende ----------
   function zeichneEnde() {
     verlasseKnochen();
+    verlasseHaut();
     verlasseGelenk();
     zeigen.abbrechen();
     gibTippsFrei();
@@ -954,6 +1031,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       lauf.gemeldet = true;
       if (!lauf.zuZweit && !lauf.nurFeld) schreib(LUECKEN_KEY, JSON.stringify(mitGespraech(leseLuecken(lies(LUECKEN_KEY)), zaehleLuecken(lauf.p.protokoll()))));
       for (const z of lauf.zaehlt ? u.zeilen : []) {
+        if (z.struktur.typ === "tasten") { // dieselbe Karte wie in der Tast-Übung
+          fortschritt.bewerte(z.key, NOTE[z.status]);
+          fortschritt.meldeAntwort({ kapitel: `tasten|${z.struktur.region}`, richtig: z.status === "sicher" });
+          continue;
+        }
         const gruppe = !hatKarte(z.struktur); // zählt für das Tagesziel, hat aber keine eigene Karteikarte
         if (!gruppe && !lauf.nurFeld) fortschritt.bewerte(z.key, NOTE[z.status]); // eine einzelne Frage sagt nichts über die ganze Karte
         fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: z.struktur.typ === "gelenk" ? "band" : (z.struktur.alsTyp ?? "muskel"), region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
@@ -1061,6 +1143,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       lauf = null;
     } else if (lauf) lauf = null;
     verlasseKnochen();
+    verlasseHaut();
     verlasseGelenk();
     zeigen.abbrechen();
     gibTippsFrei();

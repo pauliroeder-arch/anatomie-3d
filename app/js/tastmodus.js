@@ -135,7 +135,8 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
 
   // ---------- Haut ----------
   const still = () => Boolean(fenster.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  const markerAktualisieren = () => haut?.marker(hautAn && !runde && !atlas.quiz?.an());
+  let imGespraech = null; // { haut }: Eine Frage der mündlichen Prüfung läuft auf der Haut (siehe `zeiger`)
+  const markerAktualisieren = () => haut?.marker(hautAn && !runde && !imGespraech && !atlas.quiz?.an());
 
   async function laden() {
     if (haut) return haut;
@@ -334,22 +335,11 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     });
   }
 
-  /** Antwort werten (nur die erste zählt für den Lernstand) und auflösen. `tipp` null: „Weiß ich nicht“. */
-  function loese(tipp) {
-    const { eintrag } = frage;
+  /** Urteil zu einem Tipp (null: „Weiß ich nicht“) und die Auflösung am Körper: Punkt, Linie, kurzer Blick unter die Haut. */
+  function deckeAuf(eintrag, tipp) {
     atlas.setzeTippZiel(() => {});
     const ziele = eintrag.haut;
     const urteil = tipp ? beurteile(tipp, eintrag, liste) : { ...bewerte(Infinity), text: "Hier liegt es" };
-    const erste = !frage.gewertet;
-    if (erste) {
-      frage.gewertet = true;
-      fortschritt.meldeAntwort?.({ kapitel: `tasten|${eintrag.region}`, richtig: urteil.richtig });
-      if (zaehltFuerPlan(frage.ausgang, urteil.richtig, tagVon(fortschritt.jetzt()))) fortschritt.bewerte(schluesselVon(eintrag.id), vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
-      if (urteil.richtig) {
-        fortschritt.merke(schluesselVon(eintrag.id));
-        runde.richtig += 1;
-      }
-    }
     // Die Auflösung zeigt die Seite, auf die getippt wurde (ohne Tipp die rechte).
     const ziel = tipp ? naechstesZiel(tipp, ziele) : ziele[0];
     haut.zeigeAufloesung(tipp, ziel);
@@ -360,6 +350,58 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     haut.deckkraft(DURCHBLICK);
     clearTimeout(durchblickTimer);
     if (!still()) durchblickTimer = setTimeout(() => haut.deckkraft(anteil), DURCHBLICK_MS);
+    return { urteil, ziel };
+  }
+
+  /** Dieselbe Frage im Prüfungsgespräch: Blatt und Wertung gehören dort dem Gespräch, hier nur Haut, Blick und Tipp. */
+  const zeiger = {
+    bereit: () => laden().then(Boolean, () => false),
+    async frage(eintrag, { beiTipp, beiDaneben }) {
+      const mein = (imGespraech ??= { haut: hautAn });
+      if (!(await setzeHaut(true)) || imGespraech !== mein) return false; // inzwischen aufgeräumt
+      clearTimeout(durchblickTimer);
+      haut.deckkraft(anteil);
+      haut.zeigeAufloesung(null, null);
+      waehleRoh(null, { karte: false });
+      blickAuf(eintrag);
+      atlas.setzeTippZiel((id, ort) => {
+        if (!ort) return;
+        const punkt = haut.trefferBei(ort.x, ort.y);
+        if (punkt) beiTipp(punkt);
+        else beiDaneben();
+      });
+      return true;
+    },
+    loese(eintrag, tipp) {
+      const { urteil, ziel } = deckeAuf(eintrag, tipp);
+      return { urteil, fliegHin: () => atlas.viewer.rueckeInsFreie(ziel) };
+    },
+    /** Haut und Auflösung weg, wie vorher. Das Tippziel stellt das Gespräch selbst wieder her. */
+    raeumeAuf() {
+      const vorher = imGespraech;
+      if (!vorher) return;
+      imGespraech = null;
+      clearTimeout(durchblickTimer);
+      haut?.zeigeAufloesung(null, null);
+      haut?.deckkraft(anteil);
+      setzeHaut(vorher.haut);
+    },
+  };
+
+  /** Antwort werten (nur die erste zählt für den Lernstand) und auflösen. `tipp` null: „Weiß ich nicht“. */
+  function loese(tipp) {
+    const { eintrag } = frage;
+    const { urteil, ziel } = deckeAuf(eintrag, tipp);
+    const erste = !frage.gewertet;
+    if (erste) {
+      frage.gewertet = true;
+      fortschritt.meldeAntwort?.({ kapitel: `tasten|${eintrag.region}`, richtig: urteil.richtig });
+      if (zaehltFuerPlan(frage.ausgang, urteil.richtig, tagVon(fortschritt.jetzt()))) fortschritt.bewerte(schluesselVon(eintrag.id), vorgabe(urteil.richtig) ?? NOTEN[0].id, { ausgang: frage.ausgang });
+      if (urteil.richtig) {
+        fortschritt.merke(schluesselVon(eintrag.id));
+        runde.richtig += 1;
+      }
+    }
 
     const ergebnis = neu("p", "tast-ergebnis");
     ergebnis.dataset.richtig = urteil.richtig ? "ja" : "nein";
@@ -469,5 +511,6 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     ergaenzeKarte,
     tippeMarker,
     markerAktualisieren,
+    zeiger,
   };
 }

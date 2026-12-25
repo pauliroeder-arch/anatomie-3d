@@ -15,16 +15,16 @@ export const GENERALPROBE = 30;
 export const URTEILE = { sass: 2, luecke: 1, fehlt: 0 };
 export const STANDARD_DAUER = 10;
 /** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
-export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25, vergleich: 60, verlauf: 60 };
+export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25, tasten: 30, vergleich: 60, verlauf: 60 };
 /** Vor der Übersicht kommen höchstens so viele verpatzte Teilfragen noch einmal. */
 export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment" };
 
 /** Muskelgruppen, Gelenke, Räume und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
-export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar", "raum"].includes(struktur.typ);
+export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar", "raum", "tasten"].includes(struktur.typ);
 
 const MARKEN = /(?:\b(Ursprung|Urspr(?:ü|ue)nge|entspringt|Ansatz|Ans(?:ä|ae)tze|setzt\s+an|inseriert|Innervation|innerviert)\b|(?:^|[\s,;.])([UAI])\s*:)\s*:?/gi;
 const MARKE_FELD = (m) => {
@@ -228,7 +228,7 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     if (eng.length) schritte.push({ id: "engstelle", art: "liste", feld: "engstelle", erwartet: eng.map((e) => ({ name: e.name })), mindestens: 1, nachfrage: true, frage: "Wo ist er besonders gefährdet, durch welche Engstelle läuft er?" });
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Was passiert bei einem Ausfall?" });
   } else if (struktur.typ === "band") {
-    if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: "Welche Funktion hat das Band?" });
+    if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: `Welche Funktion ${/^Ligg\. /.test(struktur.latein) ? "haben die Bänder" : /^Lig\. /.test(struktur.latein) ? "hat das Band" : "hat diese Struktur"}?` });
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Was ist klinisch wichtig?" });
   } else if (struktur.typ === "knochen") {
     const partner = [...new Map((partnerVon?.(struktur) ?? []).map((s) => [schluessel(s), { name: s.latein }])).values()];
@@ -324,8 +324,9 @@ function nurDieses([name, ...rest], feld) {
  *  `gruppen`: Gespräche aus `gruppenGespraech`; das erste kommt als zweites dran, das nächste in der Mitte.
  *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt.
  *  `nurFeld` („I“ …): nur Muskeln, je mit dem Namen und dieser einen Frage. `gelenk`: Gespräch aus gelenkfragen.js, eröffnet.
- *  `paar`: Gespräch aus paarfragen.js, kommt in der Mitte dran. `raum`: Gespräch aus raumfragen.js, kommt bald nach dem Anfang. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, verlauf = false, nurFeld = null, gelenk = null, paar = null, raum = null }) {
+ *  `paar`: Gespräch aus paarfragen.js, kommt in der Mitte dran. `raum`: Gespräch aus raumfragen.js, kommt bald nach dem Anfang.
+ *  `fall` und `tasten`: Gespräche aus fallfragen.js; der Fall eröffnet, wenn es kein Gelenk tut. */
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, verlauf = false, nurFeld = null, gelenk = null, paar = null, raum = null, fall = null, tasten = null }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -347,7 +348,12 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
     if (ohne.length) kandidaten = ohne;
     else paar = null;
   }
-  const budget = dauer * 60 - (kandidaten.length ? gruppen.length * SEKUNDEN.gruppe + [gelenk, paar, raum].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
+  if (fall) { // seine Struktur ist damit schon dran
+    const ohne = kandidaten.filter((k) => k.key !== fall.key);
+    if (ohne.length) kandidaten = ohne;
+    else fall = null;
+  }
+  const budget = dauer * 60 - (kandidaten.length ? gruppen.length * SEKUNDEN.gruppe + [gelenk, paar, raum, fall, tasten].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
   const plan = [];
   let summe = 0;
   for (const k of bevorzuge(mische(kandidaten, zufall), new Set(zuerst))) {
@@ -362,6 +368,8 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
   gruppen.forEach((g, n) => plan.splice(n > 0 ? mitte + n : gelenk ? 0 : 1, 0, g)); // nach einem Gelenk gleich seine Bewegung
   if (gelenk) plan.unshift(gelenk);
   if (raum && plan.length) plan.splice(Math.min(plan.length, 3), 0, raum);
+  if (tasten && plan.length) plan.splice(Math.min(plan.length, fall ? 1 : 2), 0, tasten);
+  if (fall && plan.length) plan.splice(gelenk ? Math.min(plan.length, 2) : 0, 0, fall);
   return plan;
 }
 
@@ -418,9 +426,10 @@ export function zeilenAus(r, feld) {
     for (const f of r.fehlt) z.push({ art: "luecke", text: `${feld === "form" ? "Richtig ist" : "Fehlt:"} ${voll(f)}` });
     return z;
   }
-  if (feld === "knochen") {
+  if (feld === "knochen" || feld === "tasten") {
     z.push({ art: r.sicher ? "getroffen" : "luecke", text: `${r.urteil}: ${[...r.getroffen, ...r.fehlt][0].begriff}` });
     if (r.statt) z.push({ art: "ueberzaehlig", text: r.statt });
+    if (r.notiz) z.push({ art: "weitere", text: r.notiz });
     return z;
   }
   for (const g of r.getroffen.filter((x) => x.pflicht !== false)) z.push({ art: "getroffen", text: g.begriff });
@@ -430,6 +439,7 @@ export function zeilenAus(r, feld) {
   }
   for (const v of r.verwechselt) z.push({ art: "verwechslung", text: v.hinweis ? `Du hast ${v.hinweis.replace(/^(.*?) gehört/, "„$1“ genannt – das gehört")}` : `„${v.begriff}“ gehört woanders hin.` });
   for (const u of r.ueberzaehlig) z.push({ art: "ueberzaehlig", text: u.hinweis ? `${u.begriff}: ${u.hinweis}` : `${u.begriff} passt hier nicht.` });
+  if (r.notiz) z.push({ art: "weitere", text: r.notiz }); // Erklärung des Falls
   return z;
 }
 
@@ -619,7 +629,10 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     const a = aktuell();
     if (!a || a.schritt.art !== "zeigen") return null;
     const r = { feld: "name", getroffen: richtig ? [{ begriff: a.struktur.latein, pflicht: true }] : [], fehlt: richtig ? [] : [{ begriff: a.struktur.latein }], teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [], sicher: richtig && !hilfe, anteil: richtig && !hilfe ? 1 : 0 };
-    return abschliesse(a, "", [{ feld: "name", r }], { zeigen: true });
+    if (a.schritt.notiz) r.notiz = a.schritt.notiz;
+    const fertig = abschliesse(a, "", [{ feld: "name", r }], { zeigen: true });
+    if (a.schritt.quellen) fertig.felder[0].karte = { zeilen: [], quellen: a.schritt.quellen };
+    return fertig;
   }
 
   /** Tipp auf den Knochen (ansatzuebung.js): `urteil` („Sehr gut“, „Noch nicht“ …), `statt` = Satz dazu. Genannt wird die Kartenzeile. */
@@ -627,9 +640,20 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     const a = aktuell();
     if (!a || a.schritt.art !== "knochen") return null;
     const text = kartenzeilen(a.struktur, a.schritt.ansatz.toUpperCase()).zeilen.map((z) => z.replace(/^[UA]:\s*/, "")).join(" ");
-    const da = [{ begriff: text, pflicht: true }];
-    const r = { getroffen: richtig ? da : [], fehlt: richtig ? [] : da, teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [], sicher: richtig, anteil: richtig ? 1 : 0, urteil, statt };
-    return abschliesse(a, "", [{ feld: "knochen", r }]);
+    return abschliesse(a, "", [{ feld: "knochen", r: tippWertung(text, { richtig, urteil, statt }) }]);
+  }
+
+  /** Tipp auf die Haut (tastmodus.js): `statt` = „Näher an: …“. Genannt werden die Stelle und ihr Orientierungssatz. */
+  function tastErgebnis({ richtig, urteil, statt = "" }) {
+    const a = aktuell();
+    if (!a || a.schritt.art !== "tasten") return null;
+    return abschliesse(a, "", [{ feld: "tasten", r: { ...tippWertung(a.struktur.latein, { richtig, urteil, statt }), notiz: a.schritt.notiz } }]);
+  }
+
+  /** Ein Tipp ist ganz richtig oder ganz falsch. */
+  function tippWertung(begriff, { richtig, urteil, statt }) {
+    const da = [{ begriff, pflicht: true }];
+    return { getroffen: richtig ? da : [], fehlt: richtig ? [] : da, teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [], sicher: richtig, anteil: richtig ? 1 : 0, urteil, statt };
   }
 
   /** Urteil (Schlüssel aus `URTEILE`) statt einer gelesenen Antwort: „Zu zweit“ von der prüfenden Person, beim Vergleich zweier Muskeln das eigene. */
@@ -647,6 +671,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     if (!a) return null;
     if (a.schritt.art === "zeigen") return zeigenErgebnis({ richtig: false, hilfe: true });
     if (a.schritt.art === "knochen") return knochenErgebnis({ richtig: false, urteil: "Hier liegt es" });
+    if (a.schritt.art === "tasten") return tastErgebnis({ richtig: false, urteil: "Hier liegt es" });
     return antworte("");
   }
 
@@ -762,7 +787,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   /** Ist die Zugabe bei ihrer letzten Frage? */
   const letzteZugabe = () => Boolean(zugabe) && zugabe.n + 1 >= zugabe.liste.length;
 
-  return { aktuell, antworte, vorschau, letzteZugabe, knochenErgebnis, urteile, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
+  return { aktuell, antworte, vorschau, letzteZugabe, knochenErgebnis, tastErgebnis, urteile, zeigenErgebnis, weissNicht, weiter, beende, uebersicht, verbleibendMs, abgelaufen, protokoll: () => protokoll, beendet: () => beendet, anzahl: plan.length };
 }
 
 /** Text für die ausführliche Rückmeldung (`sample`): nur Frage, Antwort und Kartenzeilen mit Quellen. */
