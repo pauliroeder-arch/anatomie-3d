@@ -10,6 +10,7 @@ import { tagVon } from "./leitner.js";
 import { haeufigsteLuecke, leseLuecken, mitGespraech, zaehleLuecken } from "./luecken.js";
 import { blickFuer, paarGespraech, paarGespraeche } from "./paarfragen.js";
 import { raumGespraeche } from "./raumfragen.js";
+import { wirbelGespraeche } from "./wirbelfragen.js";
 import { schluessel } from "./pruefen.js";
 import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
@@ -383,11 +384,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.regionAusser?.([]);
     atlas.isoliereWieVorher?.();
   }
-  // ---------- Raum: Begrenzung und Inhalt ----------
+  // ---------- Raum: Begrenzung und Inhalt; Wirbel: Abschnitt und Merkmale ----------
   /** Raum für dieses Gespräch: in 10 Minuten bei jedem zweiten Mal, wenn weder Gelenk noch Muskelpaar dran sind, ab 15 immer. */
   function raumFuer(liste, belegt) {
     if (wahl.dauer < 10 || wahl.thema === "fokus" || (wahl.dauer < 15 && (belegt || zufall() >= 0.5))) return null;
-    const alle = raumGespraeche(strukturen, liste?.length ? new Set(liste) : null);
+    const erlaubt = liste?.length ? new Set(liste) : null;
+    const alle = [...raumGespraeche(strukturen, erlaubt), ...wirbelGespraeche(strukturen, erlaubt, zufall)];
     return alle[Math.floor(zufall() * alle.length)] ?? null;
   }
   // ---------- Zwei Muskeln vergleichen ----------
@@ -968,7 +970,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       for (const z of lauf.zaehlt ? u.zeilen : []) {
         const gruppe = !hatKarte(z.struktur); // zählt für das Tagesziel, hat aber keine eigene Karteikarte
         if (!gruppe && !lauf.nurFeld) fortschritt.bewerte(z.key, NOTE[z.status]); // eine einzelne Frage sagt nichts über die ganze Karte
-        fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: z.struktur.typ === "gelenk" ? "band" : "muskel", region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
+        fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: z.struktur.typ === "gelenk" ? "band" : (z.struktur.alsTyp ?? "muskel"), region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
       }
     }
     teile.push(bau("p", "pruef-prozent", lauf.zuZweit ? `${u.fragen.sass} von ${u.fragen.gesamt} Fragen saßen` : `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));

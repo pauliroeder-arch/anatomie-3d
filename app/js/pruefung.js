@@ -6,6 +6,7 @@ import { bewerteAntwort, kernbegriffe, woerter, wortGrenze } from "./bewertung.j
 import { damerau } from "./suche.js";
 import { istZeigbar } from "./schritte.js";
 import { bewerteForm } from "./gelenkform.js";
+import { bewerteAbschnitt, bewerteMerkmale } from "./wirbelfragen.js";
 
 export const DAUERN = [5, 10, 15, 30];
 /** Generalprobe: so lang, wie die echte Prüfung höchstens dauert. Schwaches und Fälliges kommt bevorzugt dran. */
@@ -20,7 +21,7 @@ export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment" };
 
 /** Muskelgruppen, Gelenke, Räume und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
 export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar", "raum"].includes(struktur.typ);
@@ -299,7 +300,7 @@ export function loesung(struktur, schritt) {
     if (["grenzen", "inhalt"].includes(schritt.feld)) return [mitZusatz(schritt.erwartet), schritt.notiz].filter(Boolean).map((text) => ({ titel: "", text }));
     if (schritt.erwartet[0]?.zusatz) return schritt.erwartet.map((e) => ({ titel: e.name, text: e.zusatz }));
     const alle = schritt.mindestens < schritt.erwartet.length;
-    return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }];
+    return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }, ...(schritt.notiz ? [{ titel: "", text: schritt.notiz }] : [])];
   }
   if (schritt.art === "gruppe") return [{ titel: `${schritt.gruppe.muskeln.length} ${schritt.gruppe.mit ? "Hauptmuskeln" : "Muskeln"}`, text: schritt.gruppe.muskeln.map((m) => m.name).join(", ") }];
   if (schritt.art === "vergleich") return schritt.zeilen.map((z) => ({ titel: z.titel, text: (z.gleich ? z.a : `${z.a} – ${z.b}`).replace(/\*\*/g, "") }));
@@ -389,11 +390,20 @@ export function zeilenAus(r, feld) {
     for (const u of r.ueberzaehlig) z.push({ art: "ueberzaehlig", text: `${namen([u])}: ${u.hinweis}` });
     return z;
   }
-  if (feld === "baender") {
+  if (feld === "abschnitt") return [r.sicher ? { art: "getroffen", text: r.getroffen[0].begriff } : { art: "luecke", text: `Richtig ist: ${r.fehlt[0].begriff}` }];
+  if (feld === "merkmale") {
+    for (const g of r.getroffen) z.push({ art: "getroffen", text: g.begriff });
+    for (const f of r.fehlt) z.push({ art: "luecke", text: `Möglich: ${f.begriff}` });
+    for (const w of r.rest ?? []) z.push({ art: "weitere", text: `Außerdem: ${w.begriff}` });
+    if (r.notiz) z.push({ art: "weitere", text: r.notiz });
+    return z;
+  }
+  if (["baender", "segment"].includes(feld)) {
     const namen = (liste) => liste.map((x) => x.begriff.replace(/^(Ligg?\.) /, "$1\u00a0")).join(", ");
     if (r.getroffen.length) z.push({ art: "getroffen", text: namen(r.getroffen) });
     if (r.fehlt.length) z.push({ art: "luecke", text: `${r.getroffen.length ? "Dazu gehören auch" : "Dazu gehören"}: ${namen(r.fehlt)}` });
     if (r.rest?.length) z.push({ art: "weitere", text: `Außerdem: ${namen(r.rest)}` });
+    if (r.notiz) z.push({ art: "weitere", text: r.notiz });
     return z;
   }
   if (feld === "grenzen" || feld === "inhalt") {
@@ -551,8 +561,8 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     // Listen und Aufzählungen lesen beide Versuche als eine Antwort.
     const t = halb && ["liste", "gruppe"].includes(s.art) ? `${halb.antwort}, ${neu}` : neu;
     if (s.art === "liste") {
-      const r = s.formen ? bewerteForm({ antwort: t, erwartet: s.erwartet, formen: s.formen })
-        : bewerteListe({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens, zusammen: s.zusammen });
+      const werte = s.formen ? bewerteForm : ({ abschnitt: bewerteAbschnitt, merkmale: bewerteMerkmale }[s.wertung] ?? bewerteListe);
+      const r = werte({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens, zusammen: s.zusammen, formen: s.formen });
       if (s.notiz) r.notiz = s.notiz;
       ergebnisse.push({ feld: s.feld, r });
     } else if (s.art === "gruppe") {

@@ -965,7 +965,7 @@ test("Verlauf eines Nervs zu zweit: Die prüfende Person sieht ihn sofort", { ti
   sauber(g);
 });
 
-/** Bis „Was begrenzt …?“ durchtippen; welcher Raum, bestimmt `zufall` (Reihenfolge in raumfragen.js). */
+/** Bis zur ersten Frage des Raums oder Wirbels durchtippen; welcher, bestimmt `zufall` (erst raumfragen.js, dann wirbelfragen.js). */
 async function bisRaum(seite, { zuZweit = false } = {}) {
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
   if (zuZweit) await seite.locator("[data-zweit=ja]").click();
@@ -973,16 +973,21 @@ async function bisRaum(seite, { zuZweit = false } = {}) {
   await seite.locator("#pruefung-start").click();
   const frage = seite.locator("#pruefung-frage");
   await frage.waitFor();
-  for (let i = 0; i < 40 && !/^Was begrenzt/.test(await frage.innerText()); i++) {
+  for (let i = 0; i < 40 && !/^(Was begrenzt|Aus welchem Abschnitt)/.test(await frage.innerText()); i++) {
     if (await seite.locator("#pruefung-aufdecken").count()) await seite.locator("#pruefung-aufdecken").click();
     if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
     else {
+      // Nach „Erzählen Sie mir …“ führt „Weiß ich nicht“ gleich zur nächsten, engeren Frage, sonst zu „Weiter“.
+      const vorher = await frage.innerText();
       await seite.locator("#pruefung-weiss-nicht").click();
-      await seite.locator("#pruefung-weiter").click();
+      await seite.waitForFunction((alt) => document.querySelector("#pruefung-weiter") || document.querySelector("#pruefung-frage")?.innerText !== alt, vorher);
+      if (await seite.locator("#pruefung-weiter").count()) await seite.locator("#pruefung-weiter").click();
     }
   }
 }
-const KNIEKEHLE = 0.5; // zufall → dritter von fünf Räumen
+const KNIEKEHLE = 2.5 / 8; // zufall → dritter von fünf Räumen und drei Wirbeln
+const HALSWIRBEL = 5.5 / 8;
+const LENDENWIRBEL = 7.5 / 8;
 const gefaesseZuSehen = (seite) => seite.evaluate(() => {
   const g = window.__atlas.gefaesse, netz = g.netz();
   if (!netz?.gruppe.visible) return [];
@@ -1058,5 +1063,62 @@ test("Raum zu zweit: Die prüfende Person sieht Grenzen mit Richtung und den Hin
   assert.match(await seite.locator("#pruefung-loesung").innerText(), /M\.\sgastrocnemius \(unten, mit beiden Köpfen\)/);
   await seite.locator("[data-urteil=sass]").click();
   assert.match(await seite.locator("#pruefung-loesung").innerText(), /A\.\spoplitea[\s\S]*Von der Oberfläche/);
+  sauber(g);
+});
+
+for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 568], ["iPhone SE quer", 568, 320], ["iPad quer", 1180, 820]]) {
+  test(`Wirbel (${name}): Abschnitt, Merkmale und Bewegungssegment, danach alles wie vorher`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe, zufall: LENDENWIRBEL });
+    const { seite } = g;
+    await merkeRollen(seite);
+    const vorher = await seite.evaluate(() => window.__atlas.ebenenAn());
+    const knochen = () => seite.evaluate(() => [...window.__atlas.viewer.objekte.values()].filter((n) => n.visible && n.userData.ebene === "knochen").map((n) => n.userData.id));
+    const zuvor = (await knochen()).length;
+    await bisRaum(seite);
+    const frage = seite.locator("#pruefung-frage");
+    const inhalt = seite.locator("#pruefung-inhalt");
+    assert.equal(await frage.innerText(), "Aus welchem Abschnitt der Wirbelsäule stammt dieser Wirbel?");
+    await seite.waitForFunction(() => window.__atlas.viewer.blickrichtung()[1] > 0.8); // von oben
+    assert.deepEqual(await knochen(), ["vertebra-l4"], "nur dieser eine Wirbel ist zu sehen");
+    assert.doesNotMatch(await seite.locator("#pruefung").innerText(), /Lenden|lumbal/i);
+    await seite.locator("#pruefung-antwort").fill("Lendenwirbelsäule");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-weiter").waitFor();
+    assert.equal(new Map(await seite.evaluate(() => window.__rollen)).get("vertebra-l4"), "agonist1");
+    await seite.locator("#pruefung-weiter").click();
+    assert.match(await frage.innerText(), /^Woran erkennen Sie das/);
+    await seite.locator("#pruefung-weiss-nicht").click();
+    await seite.locator("#pruefung-weiter").waitFor();
+    assert.match(await inhalt.innerText(), /Möglich: Wirbelkörper besonders groß/);
+    const quer = await inhalt.evaluate((k) => k.scrollWidth - k.clientWidth);
+    assert.ok(quer <= 0, `nichts ragt seitlich heraus (${quer} px)`);
+    const k = await seite.locator("#pruefung-weiter").boundingBox();
+    assert.ok(k.height >= 44 && k.y >= 0 && k.y + k.height <= hoehe && k.x + k.width <= breite, JSON.stringify(k));
+    await seite.locator("#pruefung-weiter").click();
+    assert.match(await frage.innerText(), /Bewegungssegment/);
+    await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("disci-intervertebrales")?.visible);
+    await seite.locator("#pruefung-antwort").fill("zwei Wirbel, Bandscheibe und die Bänder");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-weiter").waitFor();
+    assert.match(await inhalt.innerText(), /Außerdem: Wirbelbogengelenke/);
+    await seite.locator("#pruefung-weiter").click();
+    if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
+    assert.match(await seite.locator("#pruefung").innerText(), /Lendenwirbel/);
+    assert.deepEqual(await seite.evaluate(() => window.__atlas.ebenenAn()), vorher, "Ebenen wie vorher");
+    assert.equal((await knochen()).length, zuvor, "alle Knochen sind wieder da");
+    sauber(g);
+  });
+}
+
+test("Wirbel zu zweit: Die Lösung nennt Abschnitt, Merkmale mit Hinweis zum Modell und Bänder", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: HALSWIRBEL });
+  const { seite } = g;
+  await bisRaum(seite, { zuZweit: true });
+  const loesung = seite.locator("#pruefung-loesung");
+  assert.match(await loesung.innerText(), /Halswirbel/);
+  await seite.locator("[data-urteil=sass]").click();
+  assert.match(await loesung.innerText(), /2 davon genügen[\s\S]*Foramina transversaria[\s\S]*kaum zu sehen/i);
+  await seite.locator("[data-urteil=sass]").click();
+  assert.match(await loesung.innerText(), /3 davon genügen[\s\S]*Lig\.\snuchae/i);
   sauber(g);
 });

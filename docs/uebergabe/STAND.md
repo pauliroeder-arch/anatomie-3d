@@ -41,6 +41,8 @@ TESTSTAND
 
 ### Nächstes Paket (nach `7b40e09`, gehört nicht zur Freigabe-Frage vom 25.12.)
 - **Karten von Th12 und L1 bis L5** hatten nur „nicht im Skript“, jetzt Merkmale nach DocCheck (Zusammenfassung, Abschnitt „Lendenwirbel“).
+- **Prüfungsfrage „Aus welchem Abschnitt der Wirbelsäule stammt dieser Wirbel?“** (Entwurf `docs/superpowers/specs/2026-12-25-wirbelfragen-design.md`, `app/js/wirbelfragen.js`): danach „Woran erkennen Sie das?“ und Bänder bzw. Bewegungssegment. Kommt an der Stelle eines Raums. Gezeigt werden nur C3–C6, Th5–Th7, L3–L4 (an den anderen sieht man die Merkmale im Modell nicht oder sie sind untypisch).
+- **Offen vor der Freigabe:** voller Browser-Testlauf für diesen Stand (npm 691/691, Python 600/600, die neuen und die Raum-Tests sind grün).
 
 ### Live seit 25.12., 14:43 Uhr (Ja „Beides live stellen“, damit verbraucht)
 Aus Commit `503ac8e` (wie `e43bcb5`, dazu nur die Quelle in `LIZENZEN.txt`). Webseite per Prüfsumme und im Handy-Browser geprüft; Artifact aktualisiert, danach nicht geöffnet.
@@ -157,7 +159,7 @@ Muskelfasern (Version 3), leerer Rand in der iPhone-App und Recherche der tastba
 
 ## 📋 Geplant (noch nicht begonnen)
 0. [ ] **Startbildschirm** (Wunsch vom 25.12.): Am Anfang wählt man, was man machen will: **Anatomiemodell**, **Quiz und Üben**, **Erklärungen**. Unter „Erklärungen“ Abläufe wie kleine Videos: Funktionen einzelner Organe, Proteinsynthese und Ähnliches. Inhalte nur aus belegten Quellen oder dem Skript. **Entwurf mit Bild:** `docs/superpowers/specs/2026-12-25-startbildschirm-design.md`, wartet auf die Wahl A oder B; erst danach bauen. Der fertige Reflex (`?physio`) wird der erste Film. Hebt „keine Videos“ in Punkt 2 auf, soweit es animierte Abläufe sind.
-   - **Lücken für die mündliche Prüfung** (`docs/recherche/2026-12-25-luecken-muendliche-pruefung.md`): Nervenverlauf und fünf Räume sind gebaut; offen sind Karpaltunnel und Skalenuslücke (erst Retinaculum flexorum und Plexus brachialis im Modell richtigstellen) und die Wirbelsäule; Karten von Th12 und L1 bis L5 haben jetzt Text (siehe „Nächstes Paket“).
+   - **Lücken für die mündliche Prüfung** (`docs/recherche/2026-12-25-luecken-muendliche-pruefung.md`): Nervenverlauf und fünf Räume sind gebaut; offen sind Karpaltunnel und Skalenuslücke (erst Retinaculum flexorum und Plexus brachialis im Modell richtigstellen) ; Wirbelsäule und die Karten von Th12 und L1 bis L5 sind gebaut (siehe „Nächstes Paket“).
 1. [x] **Fall-Modus**, live 22.12. Offen: Ein fachliches Gegenlesen der Fälle ist nirgends vermerkt.
 2. [ ] **Physiologie (P14):** Lektionen direkt am 3D-Modell, keine Videos. Reihenfolge: Muskel & Nerv, Herz-Kreislauf, Atmung. Zuerst mein Physiologie-Skript sichten, ich muss es noch bereitstellen.
 3. [x] **Haut-Ebene und Tast-Übung** (P11), live 22.12.
