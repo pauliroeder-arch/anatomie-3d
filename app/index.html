@@ -1262,7 +1262,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 @media (min-width: 700px) and (max-width: 899.98px) { .heute { width: min(600px, calc(100% - 16px)); } }
 /* Handys hoch: bis 80 %, damit die drei Übungsgruppen möglichst auf einen Blick da sind; die Knöpfe oben bleiben frei */
 @media (orientation: portrait) and (max-width: 699.98px) {
-  .heute { max-height: min(calc(100svh - var(--sicher-unten) - var(--dock-h) - 8px - var(--sicher-oben) - 56px), max(80svh, 29rem)); }
+  .heute { max-height: min(calc(100svh - var(--sicher-unten) - var(--dock-h) - 8px - var(--sicher-oben) - 56px), max(60svh, min(80svh, 43rem), 29rem)); } /* Handy: alle Gruppen passen hinein; Tablet: höchstens 60 %, das Modell bleibt zu sehen */
 }
 /* Kleine Handys hoch (320×568, 375×667) und Handy quer: enger, sonst lägen die Kacheln unter dem Rand */
 @media (orientation: portrait) and (max-width: 699.98px) and (max-height: 700px), (orientation: landscape) and (max-height: 500px) {

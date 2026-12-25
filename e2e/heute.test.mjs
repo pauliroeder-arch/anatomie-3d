@@ -294,7 +294,8 @@ test("Querformat und Tablet: Blatt ohne waagerechtes Scrollen, Tippflächen ≥ 
       };
     });
     assert.deepEqual({ ...mass, hoehe: undefined }, { scrollbreit: 0, innen: 0, seite: 0, klein: 0, hoehe: undefined, umbruch: [] }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
-    if (breite < hoehe) assert.ok(mass.hoehe <= 0.601, `Blatt höchstens 60 %: ${mass.hoehe}`);
+    const grenze = breite < 700 ? 0.801 : 0.601; // Handy: Platz für Lernauswahl und alle drei Gruppen; Tablet: das Modell bleibt zu sehen
+    if (breite < hoehe) assert.ok(mass.hoehe <= grenze, `${breite}×${hoehe}: Blatt zu hoch: ${mass.hoehe}`);
     sauber(g);
   }
 });
@@ -374,7 +375,7 @@ test("Hauptknopf, Fälliges da: oben nach der Zielzeile, gefüllt, startet sofor
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]), heute: { ziel: 10, zielZ: 1, log: {}, zuletzt: { art: "struktur", id: KNOCHEN[3].id, z: 1 } } } });
   const { seite } = g;
   await oeffneBlatt(seite);
-  assert.deepEqual((await reihenfolge(seite)).slice(0, 6), ["oben", "haupt", "weiter", "arten", "serie", "kapitel"]);
+  assert.deepEqual((await reihenfolge(seite)).slice(0, 6), ["auswahl", "oben", "haupt", "weiter", "pruefung", "zeigen"]);
   const knopf = seite.locator("#heute-inhalt .heute-haupt");
   assert.equal(await knopf.innerText(), "Wiederholen · 1 fällig");
   assert.match(await seite.locator(".heute-zeile.weiter").innerText(), /^Weiter, wo du warst:/);
@@ -529,7 +530,7 @@ test("Handy hoch und quer: Lernauswahl, Hauptknopf und „Für die Prüfung“ o
         oben: innerWidth > innerHeight ? 0 : document.getElementById("heute").getBoundingClientRect().top - document.getElementById("heute-chip").getBoundingClientRect().bottom,
       };
     });
-    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 7, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
+    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 8, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
     sauber(g);
   }
 });
