@@ -79,7 +79,7 @@ export function vergleiche(a, b) {
     const zeilen = new Map();
     for (const z of s.kern ?? []) {
       const m = /^\*\*(.+?):\*\*\s*(.+)$/.exec(z);
-      const [t, text] = m && !zeilen.has(m[1]) ? [m[1], m[2]] : ["Merkmale", zeilen.has("Merkmale") ? `${zeilen.get("Merkmale")} · ${z}` : z];
+      const [t, text] = m && !zeilen.has(m[1]) ? [m[1], m[2]] : ["Merkmale", zeilen.has("Merkmale") ? `${zeilen.get("Merkmale")}; ${z}` : z];
       if (z !== "nicht im Skript") zeilen.set(t, text);
     }
     return zeilen;

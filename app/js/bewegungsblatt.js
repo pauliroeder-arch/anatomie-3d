@@ -47,7 +47,7 @@ const STIL = `
 .bw-aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .bw-aktionen button, .bw-knopf { min-height: 44px; }
 .bw-haupt { color: var(--voll-text); background: var(--voll); border-color: transparent; }
-.bw-haupt:hover { background: #a9dcf8; }
+.bw-haupt:hover { background: var(--voll-2); }
 .bw-haupt:disabled { opacity: .45; cursor: default; }
 .bw-quellen { margin-top: 12px; font-size: 13.5px; color: var(--leise); }
 .bw-quellen summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--text); }

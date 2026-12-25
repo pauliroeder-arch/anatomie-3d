@@ -83,7 +83,7 @@ test("Quellenangabe: Seiten heißen nach Anbieter und Titel, Zusätze bleiben st
   const text = (q) => quellenAngabe(q).map((t) => t.text).join("");
   assert.deepEqual(quellenAngabe("https://de.wikipedia.org/wiki/H%C3%BCftgelenk"), [{ text: "Wikipedia: Hüftgelenk", url: "https://de.wikipedia.org/wiki/H%C3%BCftgelenk" }]);
   assert.equal(text("https://www.amboss.com/de/wissen/x (nur Suchauszug gelesen)"), "AMBOSS (nur Suchauszug gelesen)");
-  assert.equal(text("M. iliacus: https://flexikon.doccheck.com/de/Musculus_iliacus https://de.wikipedia.org/wiki/Musculus_iliacus"), "M. iliacus: DocCheck · Wikipedia");
+  assert.equal(text("M. iliacus: https://flexikon.doccheck.com/de/Musculus_iliacus https://de.wikipedia.org/wiki/Musculus_iliacus"), "M. iliacus: DocCheck, Wikipedia");
   assert.deepEqual(quellenAngabe("Zusammenfassung, Abschnitt 4"), [{ text: "Zusammenfassung, Abschnitt 4", url: null }]);
   assert.equal(quellenAngabe("https://de.wikipedia.org/wiki/100%_x")[0].text, "Wikipedia: 100% x");
   assert.deepEqual(quellenAngabe("javascript:alert(1)"), [{ text: "javascript:alert(1)", url: null }]);

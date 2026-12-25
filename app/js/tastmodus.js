@@ -84,7 +84,7 @@ const STIL = `
 .tast-aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .tast-aktionen button { min-height: 44px; }
 .tast-haupt { color: var(--voll-text); background: var(--voll); border-color: transparent; }
-.tast-haupt:hover { background: #a9dcf8; }
+.tast-haupt:hover { background: var(--voll-2); }
 .tast-haupt:disabled { opacity: .45; background: var(--voll); cursor: default; }
 .tast-karte-abschnitt { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--haar); }
 .tast-karte-abschnitt h3.tast-titel { margin: 0; font: 600 15px/1.3 var(--ui); color: var(--an); }

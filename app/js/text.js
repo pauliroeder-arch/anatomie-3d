@@ -51,7 +51,7 @@ function seitenTitel(url) {
 }
 
 /** Quellenangabe für die Anzeige → [{text, url}], `url` null = nur Text. Eine Adresse am Anfang heißt „Wikipedia:
- *  Hüftgelenk“ (andere Seiten: Name oder Rechner), Adressen nach einem Namen („M. iliacus: … …“) nur „DocCheck · Wikipedia“. */
+ *  Hüftgelenk“ (andere Seiten: Name oder Rechner), Adressen nach einem Namen („M. iliacus: … …“) nur „DocCheck, Wikipedia“. */
 export function quellenAngabe(quelle) {
   const text = String(quelle ?? "");
   const teile = [];
@@ -59,7 +59,7 @@ export function quellenAngabe(quelle) {
   for (const m of text.matchAll(/https:\/\/\S+/g)) {
     const [url] = m;
     const zwischen = text.slice(rest, m.index);
-    if (zwischen) teile.push({ text: rest && !zwischen.trim() ? " · " : zwischen, url: null });
+    if (zwischen) teile.push({ text: rest && !zwischen.trim() ? ", " : zwischen, url: null });
     const seite = SEITEN.find(([muster]) => muster.test(url))?.[1] ?? new URL(url).hostname.replace(/^www\./, "");
     const mitTitel = m.index === 0 && (seite === "DocCheck" || seite === "Wikipedia");
     teile.push({ text: mitTitel ? `${seite}: ${seitenTitel(url)}` : seite, url });
