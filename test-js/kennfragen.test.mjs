@@ -46,8 +46,10 @@ test("Kennmuskel: übliche Antworten zählen, die der Nachbarwurzel nicht", () =
 
 test("Reflex: Kürzel und ganze Namen zählen, der des Nachbarn nicht", () => {
   for (const [id, ja, nein] of [
-    ["C6", ["BSR", "Bizepssehnenreflex", "Bicepssehnenreflex", "Radiusperiostreflex"], ["Trizepssehnenreflex", "TSR", "PSR"]],
-    ["C7", ["TSR", "Trizepssehnenreflex"], ["Bizepssehnenreflex", "BSR", "TPR"]],
+    ["C6", ["BSR", "Bizepssehnenreflex", "Bicepssehnenreflex", "Radiusperiostreflex", "Pronator-teres-Reflex", "PTR"], ["Trizepssehnenreflex", "TSR", "PSR", "Trömner"]],
+    ["C7", ["TSR", "Trizepssehnenreflex", "Trömner-Reflex", "Trömnerreflex", "Pronator teres Reflex"], ["Bizepssehnenreflex", "BSR", "TPR"]],
+    ["C8", ["TSR", "Trömner", "FPLR", "Flexor-pollicis-longus-Reflex"], ["BSR", "Pronator-teres-Reflex"]],
+    ["L2", ["PSR", "Kremasterreflex", "Cremasterreflex"], ["ASR", "BSR"]],
     ["L3", ["PSR", "Patellarsehnenreflex", "Adduktorenreflex"], ["ASR", "Achillessehnenreflex"]],
     ["L5", ["Tibialis-posterior-Reflex", "TPR"], ["PSR", "Patellarsehnenreflex", "TSR"]],
     ["S1", ["ASR", "Achillessehnenreflex"], ["PSR", "BSR", "Patellarsehnenreflex"]],

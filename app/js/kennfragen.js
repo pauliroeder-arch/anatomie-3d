@@ -40,6 +40,16 @@ const REFLEXWORTE = {
   ASR: [[["asr", "achillessehn", "achillesreflex"]], [["triceps", "trizeps"], ["reflex"]]],
 };
 
+// Weitere Kennreflexe aus der DocCheck-Tabelle: Die Übung fragt sie nicht, in der Prüfung sind sie richtig.
+const PTR = { name: "Pronator-teres-Reflex", ids: ["pronator-teres-r"], woerter: [[["ptr"]], [["pronator"], ["teres", "reflex"]]] };
+const TROEMNER = { name: "Trömner-Reflex", ids: [], woerter: [[["troemner", "tromner", "troemmner"]]] };
+const WEITERE = {
+  C6: [PTR],
+  C7: [TROEMNER, PTR],
+  C8: [TROEMNER, { name: "Flexor-pollicis-longus-Reflex", ids: ["flexor-pollicis-longus-r"], woerter: [[["fplr"]], [["flexor"], ["pollicis"]]] }],
+  L2: [{ name: "Kremasterreflex", ids: [], woerter: [[["kremaster", "cremaster"]]] }],
+};
+
 /** Kennmuskeln einer Wurzel, einzeln benannt: zuerst der nach DocCheck, dann die, die nur Wikipedia nennt. */
 function muskelnVon(w, nachId) {
   const dazu = new Map();
@@ -61,7 +71,7 @@ export function kennGespraech(w, strukturen, nachId) {
     struktur: { id: `kenn-${w.id}`, typ: "raum", alsTyp: "muskel", latein: `Nervenwurzel ${w.id}`, deutsch: "", region: nachId.get(w.haupt[0]).region, kern: [], mehr: [], quellen: w.quellen },
     schritte: [
       { ...schritt, id: "kennmuskel", feld: "kennmuskel", erwartet: muskelnVon(w, nachId), notiz: w.hinweis, frage: `Nennen Sie den Kennmuskel für ${w.id}.` },
-      { ...schritt, id: "reflex", feld: "reflex", erwartet: REFLEXE.filter((r) => w.reflexe.includes(r.id)).map((r) => ({ name: r.name, ids: r.ziele, woerter: REFLEXWORTE[r.id] })), frage: `Welchen Reflex prüfen Sie bei Verdacht auf eine Schädigung von ${w.id}?` },
+      { ...schritt, id: "reflex", feld: "reflex", erwartet: [...REFLEXE.filter((r) => w.reflexe.includes(r.id)).map((r) => ({ name: r.name, ids: r.ziele, woerter: REFLEXWORTE[r.id] })), ...(WEITERE[w.id] ?? [])], frage: `Welchen Reflex prüfen Sie bei Verdacht auf eine Schädigung von ${w.id}?` },
     ],
   };
 }
