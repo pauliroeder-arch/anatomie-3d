@@ -19,9 +19,9 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `b73cb58`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `ae4c2af`, aus `b73cb58`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798141287-ee6f`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `c16995b`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `c71cc2b`, aus `c16995b`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798197968-ca03`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
@@ -52,8 +52,8 @@ Voller Testlauf auf diesem Stand: npm 597/597, Python 552/552, e2e 631 in 50 Dat
 10. **Generalprobe (30 min), „Zu zweit üben“ und Muskelgruppen aufzählen** in der mündlichen Prüfung (Entwurf `docs/superpowers/specs/2026-12-24-generalprobe-zu-zweit-design.md`).
 11. **Verwechslungs-Trainer**: im Quiz vertauschte Paare stehen in „Heute“ und lassen sich nebeneinander vergleichen (Entwurf `docs/superpowers/specs/2026-12-24-verwechslungs-trainer-design.md`).
 
-### Fertig im Branch, noch nicht live (wartet auf ein Ja)
-**Freigabe-Stand: Commit `c16995b`** (bis zum Bericht der Nacht 25.12. war es `52b1db0`; ein Ja, das vor diesem Bericht kam, gilt nur für `52b1db0`). Die Frage ans Live-Stellen (Chat und Widget) gilt genau dafür; bei einem Ja aus diesem Commit bauen (`git archive`/Worktree), nicht aus der Spitze des Branches.
+### Live seit 25.12., 12:26 Uhr (Ja am 25.12.)
+Gebaut aus Commit `c16995b`, dieses Ja ist damit verbraucht. Webseite per Prüfsumme und im Handy-Browser geprüft (Gelenk-Gespräch, „Am Knochen“, „Wer bin ich?“, neue Nerven, keine Fehler); Artifact aktualisiert, danach nicht geöffnet.
 Geprüft am 25.12. (Stand `c16995b`): npm 650/650, e2e 681 in 54 Dateien, Python 589/589, alles grün. Auf einem echten iPhone ungetestet.
 - **V3 Nerven, Teil 2** (24.12.): alle zwölf Hirnnerven, Truncus sympathicus, N. cutaneus antebrachii lateralis; der N. vagus läuft an der Speiseröhre statt durch die Wirbelkörper. In der Vorlage fehlen N. laryngeus recurrens und der untere Grenzstrang.
 - **Ursprung und Ansatz am Knochen** (24.12., Entwurf `docs/superpowers/specs/2026-12-24-ansatzflaechen-design.md`): Knopf „Am Knochen“ auf 144 Muskelkarten (je Seite), Ursprung rot, Ansatz blau. Zuordnung `content/ansatzflaechen.toml`, Bau `pipeline/build_ansaetze.py` (nach den Knochen), dann `npm run modell-ansaetze`. Das Modell liegt schon als Asset im Artifact.
@@ -63,10 +63,10 @@ Geprüft am 25.12. (Stand `c16995b`): npm 650/650, e2e 681 in 54 Dateien, Python
 - **Kleine Hilfen** (24.12., aus der Recherche): „Wenig Zeit? 3 Fragen“ in „Heute“, solange an dem Tag noch nichts beantwortet ist; nach dem Prüfungsgespräch „In deinen letzten n Gesprächen fehlte am öftesten …“ mit fünf Minuten nur dazu (`app/js/luecken.js`, nur auf dem Gerät gespeichert, ändert den Wiederholungsplan nicht).
 - **V4 Faszien und Septen** (24.12., Entwurf `docs/superpowers/specs/2026-12-24-faszien-design.md`): Schalter „Faszien“ unter „Durchsicht“ (aus), 16 Faszien je Seite mit Karten und Suche, nicht im Quiz. Zuordnung `content/faszien.toml`, Texte Abschnitt 10 der Zusammenfassung, Bau `pipeline/build_faszien.py`, dann `npm run modell-faszien`. Das Modell ist als Asset hochgeladen; die Kartentexte sind belegt und am 24.12. gegen DocCheck und Wikipedia gegengelesen.
 
-### In der Nacht zum 25.12. dazugekommen (im Freigabe-Stand enthalten)
+### In der Nacht zum 25.12. dazugekommen (auch live)
 - **Ganze Gelenke im Prüfungsgespräch** (25.12., `app/js/gelenkfragen.js`): „Welche Knochen bilden …? Welche Bänder hat …?“, dann eine Bewegung des Gelenks, falls es eine Gruppe dazu gibt. Hüfte, Knie, Schulter, Ellenbogen, AC- und SC-Gelenk; Start über Thema „Knochen oder Gelenk“, querbeet ab 10 Minuten jedes zweite Mal. Offen: Sprunggelenke (Bänder in `BAND_REGELN` nicht je Gelenk getrennt), Gelenkform (für Hüfte und Knie fehlt eine Quelle im Text).
 - **Faszien-Texte gegengelesen** (25.12.): Durch das Septum intermusculare brachii laterale zieht die A. collateralis radialis (Endast der A. profunda brachii), nicht die A. profunda brachii selbst; dazu fünf Ergänzungen.
-- **Kleine Fehler behoben** (25.12.): Fall beim Laden geschlossen (Ebenen wieder wie vorher), Muskelkarte kehrt nach „Am Knochen“ → Prüfung/Fall zurück, Haut ruht in „Am Knochen“ (`tasten.hautRuhen`), Übung „Am Knochen zeigen“ sagt das Ergebnis an und setzt den Fokus auf „Weiter“, „Termin speichern“ bleibt ohne Datum gesperrt (dieser Fehler ist auch live).
+- **Kleine Fehler behoben** (25.12.): Fall beim Laden geschlossen (Ebenen wieder wie vorher), Muskelkarte kehrt nach „Am Knochen“ → Prüfung/Fall zurück, Haut ruht in „Am Knochen“ (`tasten.hautRuhen`), Übung „Am Knochen zeigen“ sagt das Ergebnis an und setzt den Fokus auf „Weiter“, „Termin speichern“ bleibt ohne Datum gesperrt (auch live behoben).
 - Offen, klein: Nach „Fertig“ in „Am Knochen“ kann der Muskel am Handy hinter der zurückgekehrten Karte liegen (M. iliacus); in der Tast-Übung geht der Fokus nach der Auflösung noch auf die Überschrift.
 - Offen aus dem Gegenlesen: M. biceps femoris, Caput breve steht mit „mittleres Drittel“ der Linea aspera auf der Karte (aus der Skript-Zusammenfassung), DocCheck nennt das distale Drittel. Dort und beim M. vastus lateralis fehlt das Septum intermusculare femoris laterale als Ursprung.
 
