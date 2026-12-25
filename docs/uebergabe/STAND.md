@@ -27,6 +27,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
 ### Gebaut am 25.12., noch nicht live (braucht ein eigenes Ja)
+Geprüfter Stand zum Live-Stellen: Commit `e43bcb5`. npm 657/657, Python 599/599, e2e 688 in 55 Dateien grün (vier rote Tests aus dem vollen Lauf behoben, 22 betroffene Dateien danach komplett wiederholt). Auf einem echten iPhone ungetestet. Frage steht im Widget (`ja-lernatlas-2`).
 - **„Wer bin ich?“ mit kleinen Hinweisen** (Wunsch vom 25.12.): erst die Hauptbewegung, dann weitere Hauptbewegungen, dann „hilft mit bei“, danach Innervation, Ansatz, Ursprung, Region, Anfangsbuchstaben. Jeder Muskel hat mindestens vier Hinweise (vorher sechs Muskeln nur zwei).
 - **Weibliches Becken** (Wunsch vom 25.12., Entwurf `docs/superpowers/specs/2026-12-25-weibliches-becken-design.md`): Schalter unter „Durchsicht“ oder Suche („Uterus“); Leiste „Weiblich | Männlich | ✕“ bei gleicher Kamera. Quelle Human Reference Atlas, CC BY 4.0 (`scripts/weiblich_holen.sh`, `pipeline/build_weiblich.py`, `app/js/weiblich.js`). `weiblich.glb` ist schon als Asset im Artifact. Ein ganzer Frauenkörper mit Muskeln fehlt: keine freie Vorlage gefunden.
 
