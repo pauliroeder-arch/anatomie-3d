@@ -26,8 +26,6 @@ async function oeffne(t, { breite = 393, hoehe = 852, link = null, start = true,
   return o;
 }
 const offen = (seite) => seite.evaluate(() => window.__atlas.startseite.offen());
-/** Die Filme laden im Hintergrund, erst dann ist der dritte Knopf da. */
-const mitFilm = (seite) => seite.locator("#startseite-erklaerungen").waitFor({ state: "visible" });
 
 test("Zeile unter „Quiz und Üben“: Einzahl, Mehrzahl, nichts fällig, noch keine Daten", () => {
   assert.equal(uebenZeile(null), "Abfragen, Prüfung, Spiele");
@@ -41,7 +39,6 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
   test(`Startbildschirm ${breite}×${hoehe}: alles ohne Scrollen da, nichts überlappt oder ist abgeschnitten`, { timeout: 100_000 }, async (t) => {
     const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe });
     assert.equal(await offen(seite), true);
-    await mitFilm(seite);
     const teile = await seite.evaluate(() =>
       [...document.querySelectorAll("#startseite-titel, #startseite-info, #startseite-wahl h3, .startseite-knopf, #startseite-neu")].map((e) => {
         const r = e.getBoundingClientRect();
@@ -75,7 +72,6 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
 test("Die drei Wege: Modell, Quiz und Üben, Erklärungen; Haus-Knopf führt zurück", { timeout: 100_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   assert.match(await seite.locator("#startseite-neu").innerText(), /DocCheck, Wikipedia.*ohne Gewähr/);
-  await mitFilm(seite);
   await seite.locator("#startseite-erklaerungen").click();
   await seite.getByRole("dialog", { name: "Erklärungen", exact: true }).waitFor();
   assert.equal(await offen(seite), false);
@@ -91,6 +87,28 @@ test("Die drei Wege: Modell, Quiz und Üben, Erklärungen; Haus-Knopf führt zur
   await seite.locator("#haus-knopf").click();
   await seite.keyboard.press("Escape");
   assert.equal(await offen(seite), false, "Escape führt ins Modell");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Filme noch unterwegs: die Knöpfe stehen schon richtig, ein früher Tipp auf „Erklärungen“ kommt an", { timeout: 60_000 }, async (t) => {
+  let weiter;
+  const halt = new Promise((r) => (weiter = r));
+  const { seite, konsolenfehler } = await oeffne(t, { vorher: (s) => s.route("**/data/physiologie.json", async (r) => (await halt, r.continue())) });
+  const lage = () => seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const p = v.bildschirmPosition(v.box.max.clone());
+    return [...[...document.querySelectorAll(".startseite-knopf")].map((k) => k.getBoundingClientRect().top), p.x, p.y].map(Math.round);
+  });
+  assert.equal(await seite.evaluate(() => Boolean(window.__atlas.physiologie)), false);
+  const vorher = await lage();
+  assert.equal(vorher.length, 5);
+  await seite.locator("#startseite-erklaerungen").click();
+  assert.equal(await seite.locator("#startseite-erklaerungen").getAttribute("aria-busy"), "true");
+  assert.equal(await offen(seite), true);
+  assert.deepEqual(await lage(), vorher);
+  weiter();
+  await seite.getByRole("dialog", { name: "Erklärungen", exact: true }).waitFor();
+  assert.equal(await offen(seite), false);
   assert.deepEqual(konsolenfehler, []);
 });
 

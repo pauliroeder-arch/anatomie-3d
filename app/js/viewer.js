@@ -618,6 +618,9 @@ class Viewer {
     this.#frei = this.#freiBereich();
     this.#wendeFreiAn();
     const start = this.#startpose();
+    // Liegt jetzt ein Blatt über dem Modell, passt es nur aus größerem Abstand ins Freie: Grenze sofort mitnehmen.
+    this.#grenze = Math.max(this.#grenze ?? 0, start.entfernung);
+    this.steuerung.maxDistance = Math.max(this.steuerung.maxDistance, this.#grenze);
     // Restschwung der Steuerung verwerfen, sonst dreht sie gegen den Flug weiter.
     this.steuerung.enableDamping = false;
     this.steuerung.update();

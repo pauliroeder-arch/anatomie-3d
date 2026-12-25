@@ -924,15 +924,18 @@ async function ladeInhalte() {
     atlas.vergleich = erstelleVergleich({ atlas, strukturen: atlas.daten.strukturen }); // Verwechslungs-Trainer
     atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
     await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar
-    // „Erklärungen“: im Hintergrund, der Knopf auf dem Startbildschirm erscheint, sobald sie da sind
-    import("./physiologie.js")
+    // „Erklärungen“: im Hintergrund; wer schneller tippt, wartet am Knopf des Startbildschirms
+    atlas.filme = import("./physiologie.js")
       .then(async ({ erstellePhysiologie }) => {
         const physiologie = erstellePhysiologie({ atlas });
         await physiologie.lade();
         atlas.physiologie = physiologie;
-        startseite.aktualisiere();
       })
-      .catch((fehler) => console.error("Erklärungen nicht geladen:", fehler));
+      .catch((fehler) => {
+        console.error("Erklärungen nicht geladen:", fehler);
+        atlas.filmeFehlen = true;
+        startseite.aktualisiere();
+      });
     atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
     ui.verbindeQuiz({
       schalter: (an) => {

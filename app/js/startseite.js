@@ -45,7 +45,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   function aktualisiere() {
     if (!offen) return;
     el("startseite-ueben-zeile").textContent = uebenZeile(atlas.heute?.stand() ?? null);
-    el("startseite-erklaerungen").hidden = !atlas.physiologie?.liste().length;
+    el("startseite-erklaerungen").hidden = atlas.filmeFehlen === true; // steht von Anfang an da, damit beim Laden nichts verrutscht
   }
 
   function zeige() {
@@ -88,10 +88,11 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   }
 
   /** Bereich öffnen; sind die Inhalte noch unterwegs, wartet der Knopf, statt ins Leere zu führen. */
-  async function gehe(knopf, bereit, los) {
+  async function gehe(knopf, bereit, los, wartet) {
     if (!bereit()) {
       knopf.setAttribute("aria-busy", "true");
       await atlas.bereit;
+      await wartet?.();
       knopf.removeAttribute("aria-busy");
       if (!offen || !bereit()) return;
     }
@@ -102,7 +103,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   haus.addEventListener("click", oeffne);
   el("startseite-modell").addEventListener("click", () => schliesse());
   el("startseite-ueben").addEventListener("click", (e) => gehe(e.currentTarget, () => atlas.heute, () => atlas.heute.oeffne()));
-  el("startseite-erklaerungen").addEventListener("click", (e) => gehe(e.currentTarget, () => atlas.physiologie, () => atlas.physiologie.oeffneListe({ beiSchluss: oeffne })));
+  el("startseite-erklaerungen").addEventListener("click", (e) => gehe(e.currentTarget, () => atlas.physiologie, () => atlas.physiologie.oeffneListe({ beiSchluss: oeffne }), () => atlas.filme));
   el("startseite-info").addEventListener("click", () => el("quellen-knopf").click());
   // Ein Tipp auf das Modell selbst meint das Modell.
   seite.addEventListener("click", (e) => e.target === seite && schliesse());

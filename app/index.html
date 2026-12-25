@@ -1730,7 +1730,7 @@ body.startseite-offen .spalte, body.startseite-offen .spalte *, body.startseite-
 .startseite-knopf.voll svg { stroke: var(--eis-tief); }
 .startseite-knopf.voll i { background: rgb(13 40 56 / .14); }
 .startseite-knopf.voll::after { border-color: var(--eis-tief); }
-.startseite-neu { margin: 2px 6px 0; font-size: 13px; line-height: 1.35; color: var(--leise); text-align: center; }
+.startseite-neu { margin: 0 6px; padding: 2px 0; font-size: 13px; line-height: 1.35; color: var(--leise); text-align: center; background: linear-gradient(90deg, transparent, rgb(17 24 30 / .78) 14% 86%, transparent); } /* Schleier wie an der Überschrift */
 html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility: hidden; }
 @keyframes startseite-ein { from { opacity: 0; translate: 0 22px; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -1755,7 +1755,7 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
   .startseite-knopf { gap: 12px; padding: 6px 15px 6px 12px; } .startseite-knopf strong { font-size: 17px; } .startseite-knopf small { font-size: 14px; margin-top: 2px; }
   .startseite-knopf i { width: 40px; height: 40px; }
 }
-@media (max-height: 340px) { .startseite-knopf { min-height: 58px; } .startseite-wahl { gap: 6px; } .startseite-neu { font-size: 12px; margin-top: 0; } }
+@media (max-height: 340px) { .startseite-knopf { min-height: 58px; } .startseite-wahl { gap: 6px; } .startseite-neu { font-size: 12px; padding: 0; } }
 /* iPad quer und Desktop: Knöpfe rechts, wo sonst die Spalte steht; das Bild reicht bis an den Rand */
 @media (min-width: 900px) and (min-height: 501px) {
   body.startseite-offen .buehne { right: 0; --frei-rechts: calc(var(--panel) + var(--rand)); padding-right: var(--frei-rechts); }
@@ -1992,7 +1992,7 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
     <h3>Was möchtest du machen?</h3>
     <button type="button" id="startseite-modell" class="startseite-knopf glas"><i aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="6" r="3.600"/><path d="M16 10v10M16 13l-7 5M16 13l7 5M16 20l-5 8M16 20l5 8"/></svg></i><span><strong>Anatomiemodell</strong><small>Drehen und nachschlagen</small></span></button>
     <button type="button" id="startseite-ueben" class="startseite-knopf glas voll"><i aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 7h20v14H15l-6 5v-5H6z"/><path d="M13 12.400c.3-1.500 1.500-2.300 3-2.300 1.700 0 2.900 1 2.900 2.500 0 2-2.900 2-2.900 3.800M16 18.600v.1"/></svg></i><span><strong>Quiz und Üben</strong><small id="startseite-ueben-zeile"></small></span></button>
-    <button type="button" id="startseite-erklaerungen" class="startseite-knopf glas" hidden><i aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="4"/><path d="M13.500 12.200v7.600l6.300-3.800z"/></svg></i><span><strong>Erklärungen</strong><small>Abläufe als kurze Filme</small></span></button>
+    <button type="button" id="startseite-erklaerungen" class="startseite-knopf glas"><i aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="4"/><path d="M13.500 12.200v7.600l6.300-3.800z"/></svg></i><span><strong>Erklärungen</strong><small>Abläufe als kurze Filme</small></span></button>
     <p id="startseite-neu" class="startseite-neu" hidden>Inhalte mit Quellen (DocCheck, Wikipedia), ohne Gewähr.</p>
   </div>
 </section>

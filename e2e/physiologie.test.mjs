@@ -193,6 +193,16 @@ const GROESSEN = [[320, 568], [375, 667], [667, 375], [393, 852], [852, 393], [8
 test("Übersicht in allen Größen: ganz im Bild, Knöpfe groß genug, kein Text abgeschnitten", { timeout: 100_000 }, async (t) => {
   const { seite } = await oeffne(t, { breite: 320, hoehe: 568 });
   await seite.evaluate(() => window.__atlas.physiologie.oeffneListe());
+  const ganzesModell = () => seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const mitte = v.box.min.clone().add(v.box.max).multiplyScalar(0.5);
+    const y = (h) => v.bildschirmPosition(mitte.clone().setY(h)).y;
+    const b = document.getElementById("physiologie").getBoundingClientRect();
+    return { oben: y(v.box.max.y), unten: y(v.box.min.y), blatt: b.top };
+  });
+  await seite.waitForTimeout(300);
+  const m = await ganzesModell();
+  assert.ok(m.oben >= 0 && m.unten <= m.blatt, `das Modell steht ganz über dem Blatt: ${JSON.stringify(m)}`);
   for (const [width, height] of GROESSEN) {
     await seite.setViewportSize({ width, height });
     await seite.waitForTimeout(350);

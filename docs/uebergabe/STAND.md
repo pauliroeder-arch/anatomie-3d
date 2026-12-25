@@ -1,11 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 25.12.2026, nachmittags (weibliches Becken live; Neues wartet, siehe „Fertig im Branch“).
-
-## Neue Wünsche vom 25.12. abends (Reihenfolge)
-1. **Schalter Männlich | Weiblich fürs ganze Modell**: Entwurf `docs/superpowers/specs/2026-12-25-koerperform-design.md`, Vorschaubild geschickt. Vorhandenes Modell wird verformt, nur Fehlendes ergänzt. Einbau läuft.
-2. **Lernauswahl, die gespeichert bleibt** (in „Quiz und Üben“, mit Startbildschirm Schritt 2): Themen ankreuzen, z. B. nur Hüfte; am nächsten Tag noch markiert und nur das wird abgefragt, bis die Auswahl geändert wird; Themen leicht abwählen und wieder dazunehmen.
-3. **Körper-Puzzle** in „Quiz und Üben“: Aufbauen (leeres Modell, Genanntes erscheint) und Abbauen (ganzer Körper, Genanntes verschwindet), Umfang nach der Lernauswahl; Grundlage `app/js/aufzaehlen.js`.
+Stand: 25.12.2026, abends (live ist `7b40e09`; das nächste Paket ist gebaut und wartet auf ein Ja, siehe „Nächstes Paket“).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -44,13 +39,17 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - **Kleinstes iPhone:** Fragen und Auswahl der mündlichen Prüfung waren rechts abgeschnitten, das ✕ zusammengedrückt.
 - Fund für später: iPad quer und Desktop: Prüfungs- und Vergleichsblatt liegen über dem Modell, die Spalte rechts daneben ist leer. Idee: ab 900 px Breite das Blatt in die Spalte setzen.
 
-### Nächstes Paket (nach `7b40e09`, gehört nicht zur Freigabe-Frage vom 25.12.)
-- **Karten von Th12 und L1 bis L5** hatten nur „nicht im Skript“, jetzt Merkmale nach DocCheck (Zusammenfassung, Abschnitt „Lendenwirbel“).
-- **Prüfungsfrage „Aus welchem Abschnitt der Wirbelsäule stammt dieser Wirbel?“** (Entwurf `docs/superpowers/specs/2026-12-25-wirbelfragen-design.md`, `app/js/wirbelfragen.js`): danach „Woran erkennen Sie das?“ und Bänder bzw. Bewegungssegment. Kommt an der Stelle eines Raums. Gezeigt werden nur C3–C6, Th5–Th7, L3–L4 (an den anderen sieht man die Merkmale im Modell nicht oder sie sind untypisch).
-- **Helleres Liquid Glass** (Wunsch vom 25.12.): Werte in `app/index.html` (`--glas`, Filter an zwei Stellen, Schriftfarben angehoben, `--eis` für Schrift, `--eis-voll` für Flächen). `e2e/glas.test.mjs` prüft die Lesbarkeit auch vor hellem Knochen.
-- **Startbildschirm A** (Wunsch vom 25.12., Entwurf und Bauplan `2026-12-25-startbildschirm`, `app/js/startseite.js`, `e2e/startseite.test.mjs`): **Schritt 1 gebaut** (drei Glasknöpfe, Haus-Knopf, das automatische Willkommen entfällt, „Heute“ heißt „Quiz und Üben“). Offen: Schritt 2 (Inhalt von „Quiz und Üben“ in Gruppen), Schritt 3 („Erklärungen“ mit dem Patellarsehnenreflex; bis dahin bleibt der Knopf verborgen).
-- **Wunsch vom 25.12.:** Gefäße, Faszien, Haut und weibliches Becken sollen nicht unter „Durchsicht“ liegen. Prototyp gezeigt (Gefäße bei „Nerven“, Faszien und Haut bei „Muskeln“, weibliches Becken bei „Organe“), Entwurf `docs/superpowers/specs/2026-12-25-ebenen-zubehoer-design.md`. **Fest eingebaut erst nach Zustimmung.**
-- **Offen vor der Freigabe:** voller Browser-Testlauf für diesen Stand (npm 691/691, Python 600/600; Startseite, Willkommen, Direktlink, Kopfleiste, Glas, Wirbel und Räume sind einzeln grün). Bilder vom Glas und vom Startbildschirm zeigen.
+### Nächstes Paket (gebaut bis `2b47178`, noch nicht live)
+- **Startbildschirm A in Liquid Glass** (Entwurf und Bauplan `2026-12-25-startbildschirm`, `app/js/startseite.js`): drei Glasknöpfe (Anatomiemodell, Quiz und Üben, Erklärungen), Haus-Knopf, „Heute“ heißt „Quiz und Üben“ und ist in Gruppen sortiert.
+- **Erklärungen** (`app/js/physiologie.js`, `content/physiologie.toml`, danach `scripts/baue_physiologie.py`): Übersicht nach Gruppen, Filme laufen von selbst (bei „Bewegung reduzieren“ von Hand), am Ende eine Übung ohne Wertung. Zwei Filme: Patellarsehnenreflex und „Wie sich ein Muskel verkürzt“. `?physio` gibt es nicht mehr. Neuer Film: Zeichnungen in einer eigenen Datei `app/js/physiologie-<thema>.js` (Aufbau wie `physiologie-muskel.js`), in `physiologie-schema.js` unter `WERKE` eintragen. Nächste Themen: Wie das Herz pumpt, Wie du atmest, Proteinsynthese.
+- **Schalter Männlich | Weiblich für das ganze Modell** (Entwurf `2026-12-25-koerperform-design.md`, `app/js/weiblich.js`, `koerperform.js`, `viewer.setzeForm`): dasselbe Modell, an weibliche Maße angepasst; ergänzt sind nur Brust und innere Geschlechtsorgane. Der Schalter „Weibliches Becken“ entfällt. Zum Schambeinwinkel keine Zahl nennen, die Quellen widersprechen sich.
+- **Lernauswahl** „Ich lerne“ (Entwurf `2026-12-25-lernauswahl-puzzle-design.md`, `app/js/lernauswahl.js`): bleibt gespeichert und gilt für Quiz und Übungen, bis sie geändert wird.
+- **Körper-Puzzle** (derselbe Entwurf, `app/js/puzzle.js`, `puzzleblatt.js`, `mikrofon.js`): Aufbauen oder Abbauen durch Nennen, tippen oder sprechen. Zählt nur fürs Tagesziel. Die Gerätesicherung enthält den Spielstand (`atlas-puzzle`) nicht.
+- **Gefäße, Faszien und Haut als Glasknöpfe über dem Dock** (Entwurf `2026-12-25-ebenen-zubehoer-design.md`, `app/js/zubehoer.js`): Gefäße bei „Nerven“, Faszien und Haut bei „Muskeln“, Kapseln bei „Bänder“. „Durchsicht“ enthält nur noch Durchsicht und Region.
+- **Helleres Liquid Glass:** Werte in `app/index.html` (`--glas`, Filter an zwei Stellen, Schriftfarben angehoben). `e2e/glas.test.mjs` prüft die Lesbarkeit auch vor hellem Knochen.
+- **Karten von Th12 und L1 bis L5** mit Merkmalen nach DocCheck; **Prüfungsfrage „Aus welchem Abschnitt der Wirbelsäule stammt dieser Wirbel?“** (Entwurf `2026-12-25-wirbelfragen-design.md`, `app/js/wirbelfragen.js`), gezeigt werden nur C3–C6, Th5–Th7, L3–L4.
+- **Seite 170 KB kleiner:** Einzeldatei und Webseite bekommen kurze interne Namen (`minify` in `scripts/einzeldatei.mjs` und `web.mjs`), jetzt 1,94 MB, Ziel unter 2 MB.
+- **Geprüft:** npm 724/724; voller Browser- und Modelltestlauf: TESTSTAND
 
 ### Live seit 25.12., 14:43 Uhr (Ja „Beides live stellen“, damit verbraucht)
 Aus Commit `503ac8e` (wie `e43bcb5`, dazu nur die Quelle in `LIZENZEN.txt`). Webseite per Prüfsumme und im Handy-Browser geprüft; Artifact aktualisiert, danach nicht geöffnet.
@@ -101,7 +100,7 @@ Geprüft am 25.12. (Stand `c16995b`): npm 650/650, e2e 681 in 54 Dateien, Python
 - **Kleine Fehler behoben** (25.12.): Fall beim Laden geschlossen (Ebenen wieder wie vorher), Muskelkarte kehrt nach „Am Knochen“ → Prüfung/Fall zurück, Haut ruht in „Am Knochen“ (`tasten.hautRuhen`), Übung „Am Knochen zeigen“ sagt das Ergebnis an und setzt den Fokus auf „Weiter“, „Termin speichern“ bleibt ohne Datum gesperrt (auch live behoben).
 - Aus dem Gegenlesen, geklärt am 25.12.: Beim M. biceps femoris, Caput breve bleibt die Karte beim „mittleren Drittel“ der Linea aspera aus der Skript-Zusammenfassung; DocCheck nennt das distale Drittel. Das und das Septum intermusculare femoris laterale (auch beim M. vastus lateralis) stehen jetzt als „Abweichung“ unter der Tabelle der Kniegelenkmuskeln, weil die Ursprungszeile im Quiz abgefragt wird.
 
-**Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
+**Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?
 Normwerte: Mittelwert gilt weiter; **Ausnahme Großzehengrundgelenk** mit Literaturwerten 75°/45° (Wunsch vom 23.12.).
 
 ## 🚀 Davor live (24.12., 0:35 Uhr)
