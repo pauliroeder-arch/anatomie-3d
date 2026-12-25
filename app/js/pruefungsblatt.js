@@ -351,7 +351,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (wahl.thema !== "querbeet" || wahl.dauer < 10 || (wahl.dauer < GENERALPROBE && zufall() >= 0.5)) return null;
     const erlaubt = liste?.length ? new Set(liste) : null;
     const offen = alle.filter((x) => !erlaubt || x.gespraech.schluessel.every((k) => erlaubt.has(k)));
-    return offen[Math.floor(zufall() * offen.length)] ?? null;
+    const einmal = offen.filter((x, i) => offen.findIndex((y) => y.gespraech.key === x.gespraech.key) === i); // das untere Sprunggelenk hat zwei Teile
+    return einmal[Math.floor(zufall() * einmal.length)] ?? null;
   }
   let imGelenk = false;
   /** Knochen und Bänder des Gelenks stehen frei im Bild; nach der Antwort leuchtet Genanntes, das Übrige in der zweiten Farbe. */
@@ -368,7 +369,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (lauf?.aktuell !== a || lauf.rueck) return; // inzwischen weitergetippt
     imGelenk = true;
     atlas.viewer?.isoliere?.(sicht);
-    const rahmen = atlas.viewer?.rahmenVonObjekten?.(baenderIn(sicht));
+    const rahmen = atlas.viewer?.rahmenVonObjekten?.(a.schritt.rahmen ?? baenderIn(sicht));
     if (rahmen) atlas.viewer.fliegeZu(rahmen);
   }
   const baenderIn = (ids) => ids.filter((id) => nachId.get(id)?.typ === "band"); // sie liegen am Gelenk, die Knochen reichen weit weg

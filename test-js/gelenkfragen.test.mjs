@@ -30,7 +30,7 @@ test("Jedes Gelenk der Liste hat Knochen und mindestens zwei Bänder; jede ID is
     }
     assert.ok(!hatKarte(g.struktur));
   }
-  assert.equal(gespraech("osg"), null);
+  assert.equal(gespraech("chopart-talonavicularis"), null);
   assert.equal(gelenkGespraech(undefined, null, nachId), null);
 });
 
@@ -81,4 +81,58 @@ test("Gespräch: das Gelenk eröffnet, die Rückfrage passt, Verpatztes trägt d
   p.weiter();
   assert.equal(p.aktuell().schritt.frage, "Welche Bänder hat das Kniegelenk? Nennen Sie drei.");
   assert.equal(p.uebersicht().wiederholen.length, 0, "ein Gelenk hat keine Karteikarte");
+});
+
+test("Sprunggelenke, Handgelenk, ISG: jedes nur mit seinen Knochen und Bändern; die Bänder enden nicht im Leeren", () => {
+  const osg = gespraech("osg").schritte;
+  assert.equal(osg[0].frage, "Welche Knochen bilden das obere Sprunggelenk?");
+  assert.deepEqual(namen(osg[0]).sort(), ["Fibula", "Talus", "Tibia"]);
+  assert.deepEqual([...osg[0].sicht].sort(), ["fibula-r", "talus-r", "tibia-r"]);
+  assert.ok(osg[1].sicht.includes("calcaneus-r"), "das Fersenbein erst bei den Bändern: Es gehört nicht zum Gelenk");
+  assert.deepEqual(namen(osg[1]).sort(), ["Lig. calcaneofibulare", "Lig. deltoideum", "Lig. talofibulare anterius", "Lig. talofibulare posterius", "Syndesmosis tibiofibularis"]);
+  const usg = gespraech("usg-vorne");
+  assert.deepEqual(gespraech("usg-hinten"), { ...usg, struktur: { ...usg.struktur, quellen: gespraech("usg-hinten").struktur.quellen } }, "beide Teile fragen nach dem ganzen Gelenk");
+  assert.deepEqual(namen(usg.schritte[0]).sort(), ["Calcaneus", "Os naviculare", "Talus"]);
+  assert.ok(!namen(usg.schritte[1]).includes("Lig. talofibulare anterius"));
+  assert.deepEqual(namen(gespraech("art-radiocarpalis").schritte[0]).sort(), ["Os lunatum", "Os scaphoideum", "Os triquetrum", "Radius"]);
+  assert.deepEqual(namen(gespraech("isg").schritte[0]).sort(), ["Os coxae", "Os sacrum"]);
+  assert.deepEqual(namen(gespraech("isg").schritte[1]).sort(), ["Lig. iliolumbale", "Lig. sacrospinale", "Lig. sacrotuberale", "Ligg. sacroiliaca"]);
+  // Partner aus den Gelenkdaten: Die eigene Liste des unteren Sprunggelenks ist genau die beider Teile
+  const beide = new Set(gelenke.filter((g) => ["usg-hinten", "usg-vorne"].includes(g.id)).flatMap((g) => g.seiten.flat()));
+  assert.deepEqual(new Set(usg.schritte[0].erwartet.flatMap((e) => e.ids)), beide);
+});
+
+test("Sprunggelenke, Handgelenk, ISG: übliche Antworten zählen, Falsches und Vermischtes nicht", () => {
+  const schritte = (id) => gespraech(id).schritte;
+  assert.ok(antwort(schritte("osg")[0], "Schienbein, Wadenbein und Sprungbein").sicher);
+  assert.ok(!antwort(schritte("osg")[0], "Tibia, Fibula und Calcaneus").sicher);
+  assert.ok(antwort(schritte("usg-hinten")[0], "Sprungbein, Fersenbein, Kahnbein").sicher);
+  assert.ok(antwort(schritte("isg")[0], "Kreuzbein und Darmbein").sicher);
+  assert.ok(antwort(schritte("isg")[0], "Os sacrum und Os ilium").sicher);
+  assert.ok(antwort(schritte("art-radiocarpalis")[0], "Radius, Scaphoideum, Lunatum, Triquetrum").sicher);
+  assert.ok(antwort(schritte("art-radiocarpalis")[0], "Speiche, Kahnbein, Mondbein und Dreiecksbein").sicher);
+  assert.ok(!antwort(schritte("art-radiocarpalis")[0], "Ulna, Kahnbein, Mondbein und Dreiecksbein").sicher);
+  assert.deepEqual(genannt(antwort(schritte("osg")[1], "Innenband und Syndesmose")).sort(), ["Lig. deltoideum", "Syndesmosis tibiofibularis"]);
+  assert.deepEqual(genannt(antwort(schritte("osg")[1], "Lig. talofibulare anterius und posterius")).sort(), ["Lig. talofibulare anterius", "Lig. talofibulare posterius"], "das zweite Mal ohne Hauptwort");
+  assert.deepEqual(genannt(antwort(schritte("osg")[1], "Lig. tibiofibulare anterius, Lig. talofibulare posterius")).sort(), ["Lig. talofibulare posterius", "Syndesmosis tibiofibularis"]);
+  assert.deepEqual(genannt(antwort(schritte("osg")[1], "die Außenbänder")), [], "drei Namen sind gefragt, nicht der Sammelname");
+  assert.deepEqual(genannt(antwort(schritte("isg")[1], "Ligg. sacroiliaca anteriora, interossea und posteriora")), ["Ligg. sacroiliaca"], "zählen als eines");
+  const hand = schritte("art-radiocarpalis")[1];
+  assert.deepEqual(genannt(antwort(hand, "Lig. radiocarpale dorsale und Lig. ulnocarpale palmare")).sort(), ["Lig. radiocarpale dorsale", "Lig. ulnocarpale palmare"], "nicht auch das radiocarpale palmare");
+  assert.deepEqual(genannt(antwort(hand, "Lig. radiocarpale palmare und dorsale, Lig. collaterale carpi ulnare")).sort(), ["Lig. collaterale carpi ulnare", "Lig. radiocarpale dorsale", "Lig. radiocarpale palmare"]);
+});
+
+test("Jeder richtige Name allein trifft genau sein Band bzw. seinen Knochen, in jedem Gelenk", () => {
+  for (const id of GELENKE) for (const s of gespraech(id).schritte) for (const e of s.erwartet) {
+    for (const wort of [e.name, ...e.auch]) assert.deepEqual(genannt(antwort(s, wort)), [e.name], `${id}: ${wort}`);
+  }
+});
+
+test("Bewegungen der Sprunggelenke und des Handgelenks", () => {
+  const gruppen = bewegungsgruppen(bewegungen, strukturen);
+  const von = (id) => gruppen.filter((g) => gehoertZumGelenk(g, gelenke.find((x) => x.id === id))).map((g) => g.titel);
+  assert.ok(von("osg").length >= 1 && von("osg").every((x) => !von("usg-vorne").includes(x)), von("osg").join());
+  assert.deepEqual(von("usg-hinten"), von("usg-vorne"));
+  assert.ok(von("art-radiocarpalis").length >= 1);
+  assert.deepEqual(von("isg"), []);
 });

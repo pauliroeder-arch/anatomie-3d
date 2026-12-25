@@ -1,15 +1,51 @@
 // Mündliche Prüfung über ein ganzes Gelenk: „Welche Knochen bilden das Kniegelenk? Welche Bänder hat es?“ Rein, ohne DOM.
-// Knochen und Bänder kommen aus dem Pool des Gelenks (fokus.js). Nur Gelenke, deren Bänder dort eindeutig zugeordnet sind:
+// Knochen und Bänder kommen aus dem Pool des Gelenks (fokus.js), wenn sie dort eindeutig zugeordnet sind, sonst aus EIGENE:
 // Bei den Sprunggelenken teilen sich drei Gelenke eine Region, dort würde Falsches als richtig gelten.
 import { schluessel } from "./pruefen.js";
 
-export const GELENKE = ["hueftgelenk", "kniegelenk", "art-humeri", "art-cubiti", "art-acromioclavicularis", "art-sternoclavicularis"];
+/** Bänder nach DocCheck (Articulatio talocruralis, Unteres Sprunggelenk, Handgelenk, Iliosakralgelenk) und den Zeilen „Kapsel“ und
+ *  „Funktion“ ihrer Karten. `dazu`: Knochen, an denen die Bänder enden, ohne zum Gelenk zu gehören; sie und die Bänder stehen erst
+ *  bei der Bänderfrage im Bild, sonst hingen Bänder in der Luft.
+ *  `gruppe`: mehrere Einträge des Modells, die in der Prüfung als eines gelten. */
+const USG = {
+  id: "usg", latein: "Articulatio talotarsalis", deutsch: "Unteres Sprunggelenk", das: "untere Sprunggelenk", bewegung: "(USG)",
+  knochen: ["talus-r", "calcaneus-r", "os-naviculare-r"],
+  baender: ["lig-talocalcaneum-interosseum-r", "lig-talocalcaneum-mediale-r", "lig-talocalcaneum-laterale-r", "lig-talocalcaneum-posterius-r", "lig-talocalcaneum-anterius-r", "lig-talonaviculare-r", "lig-calcaneonaviculare-plantare-r", "lig-deltoideum-r", "lig-calcaneofibulare-r"],
+  dazu: ["tibia-r", "fibula-r"],
+};
+const EIGENE = {
+  osg: {
+    das: "obere Sprunggelenk", bewegung: "(OSG)",
+    baender: ["lig-deltoideum-r", "lig-talofibulare-anterius-r", "lig-talofibulare-posterius-r", "lig-calcaneofibulare-r", "syndesmosis-tibiofibularis-r"],
+    dazu: ["calcaneus-r", "os-naviculare-r"],
+  },
+  "usg-hinten": USG,
+  "usg-vorne": USG,
+  "art-radiocarpalis": {
+    das: "proximale Handgelenk", bewegung: "(Articulationes radiocarpalis",
+    baender: ["lig-collaterale-carpi-radiale-r", "lig-collaterale-carpi-ulnare-r", "lig-radioscaphocapitatum-r", "lig-radiocarpale-dorsale-r", "lig-ulnocarpale-palmare-r"],
+    dazu: ["ulna-r", "os-pisiforme-r", "os-capitatum-r"],
+  },
+  isg: {
+    deutsch: "Iliosakralgelenk", das: "Iliosakralgelenk",
+    baender: ["ligg-sacroiliaca-anteriora-r", "ligg-sacroiliaca-interossea-r", "ligg-sacroiliaca-posteriora-r", "lig-iliolumbale-r", "lig-sacrotuberale-r", "lig-sacrospinale-r"],
+    dazu: ["vertebra-l4", "vertebra-l5"],
+  },
+};
+export const GELENKE = ["hueftgelenk", "kniegelenk", "art-humeri", "art-cubiti", "art-acromioclavicularis", "art-sternoclavicularis", ...Object.keys(EIGENE)];
 
 /** Übliche kürzere Namen, die auf keiner Karte als Suchwort stehen. */
 const AUCH = {
   "Manubrium sterni": ["Sternum", "Brustbein"],
   "Lig. collaterale tibiale": ["Innenband"],
   "Lig. collaterale fibulare": ["Außenband"],
+  "Lig. deltoideum": ["Innenband"],
+  "Os coxae": ["Os ilium", "Ilium", "Darmbein"], // am ISG; an der Hüfte bilden alle drei Teile die Pfanne
+};
+/** Unter diesem Namen gefragt, die Karte nennt ihn als Zuordnung bzw. Gruppe. */
+const GEFRAGT_ALS = {
+  "Lig. radioscaphocapitatum": "Lig. radiocarpale palmare",
+  "Ligg. sacroiliaca anteriora": "Ligg. sacroiliaca", "Ligg. sacroiliaca interossea": "Ligg. sacroiliaca", "Ligg. sacroiliaca posteriora": "Ligg. sacroiliaca",
 };
 /** Mehrzahl, die mehrere Bänder zugleich nennt; zählt nur genau so geschrieben, sonst gälte „vorderes Kreuzband“ für beide. */
 const MEHRZAHL = {
@@ -23,14 +59,14 @@ const ohneZusatz = (latein) => latein.replace(/\s*\([^)]*\)$/, "");
 function erwartetAus(strukturen) {
   const nachKey = new Map();
   for (const s of strukturen) {
-    const key = schluessel(s);
+    const key = GEFRAGT_ALS[s.latein] ?? schluessel(s);
     if (nachKey.has(key)) nachKey.get(key).ids.push(s.id);
     else nachKey.set(key, { s, ids: [s.id] });
   }
   const alle = [...nachKey.values()];
   const zahl = (wort) => alle.filter(({ s }) => s.suchbegriffe?.includes(wort)).length;
   return alle.map(({ s, ids }) => {
-    const name = ohneZusatz(s.latein);
+    const name = GEFRAGT_ALS[s.latein] ?? ohneZusatz(s.latein);
     return { name, auch: [s.deutsch, ...(s.suchbegriffe ?? []).filter((w) => zahl(w) === 1), ...(AUCH[name] ?? [])].filter(Boolean), mehrzahl: MEHRZAHL[name] ?? [], ids };
   });
 }
@@ -38,23 +74,27 @@ function erwartetAus(strukturen) {
 /** Gespräch zu einem Gelenk; null, wenn Knochen oder Bänder fehlen. `gelenk` aus den Daten, `pool` aus fokus.js. */
 export function gelenkGespraech(gelenk, pool, nachId) {
   if (!GELENKE.includes(gelenk?.id) || !pool) return null;
-  const hole = (ids) => ids.map((id) => nachId.get(id)).filter((s) => s && s.im_skript !== false);
-  const knochen = erwartetAus(hole(pool.gruppen.knochen));
-  const baenderStrukturen = hole(pool.gruppen.baender).filter((s) => /^Ligg?\. /.test(s.latein));
+  const eigen = EIGENE[gelenk.id];
+  const hole = (ids) => ids.map((id) => nachId.get(id)).filter(Boolean);
+  const imSkript = (s) => s.im_skript !== false;
+  const knochenIds = eigen?.knochen ?? pool.gruppen.knochen;
+  const knochen = erwartetAus(hole(knochenIds).filter(imSkript));
+  const baenderStrukturen = eigen ? hole(eigen.baender) : hole(pool.gruppen.baender).filter((s) => imSkript(s) && /^Ligg?\. /.test(s.latein));
   const baender = erwartetAus(baenderStrukturen);
   if (knochen.length < 2 || baender.length < 2) return null;
-  const sicht = [...pool.gruppen.knochen, ...pool.gruppen.baender];
+  const sicht = [...knochenIds, ...(eigen?.baender ?? pool.gruppen.baender)];
   const schritt = { art: "liste", nachfrage: true, benannt: true, sicht };
+  const { id = gelenk.id, latein = gelenk.latein, deutsch = gelenk.deutsch, das = deutsch, dazu = [] } = eigen ?? {};
   return {
-    key: `gelenk:${gelenk.id}`,
-    struktur: { id: gelenk.id, typ: "gelenk", latein: gelenk.latein, deutsch: gelenk.deutsch, region: baenderStrukturen[0].region, kern: [], mehr: [], quellen: gelenk.quellen ?? [] },
-    schluessel: baenderStrukturen.map(schluessel),
+    key: `gelenk:${id}`,
+    struktur: { id, typ: "gelenk", latein, deutsch, region: baenderStrukturen[0].region, kern: [], mehr: [], quellen: gelenk.quellen ?? [] },
+    schluessel: baenderStrukturen.filter(imSkript).map(schluessel),
     schritte: [
-      { ...schritt, id: "bildet", feld: "partner", erwartet: knochen, mindestens: knochen.length, frage: `Welche Knochen bilden das ${gelenk.deutsch}?` },
-      { ...schritt, id: "baender", feld: "baender", erwartet: baender, mindestens: Math.min(3, baender.length), einer: "ein weiteres", frage: `Welche Bänder hat das ${gelenk.deutsch}?${baender.length > 3 ? " Nennen Sie drei." : ""}` },
+      { ...schritt, ...(eigen && { sicht: knochenIds, rahmen: eigen.baender }), id: "bildet", feld: "partner", erwartet: knochen, mindestens: knochen.length, frage: `Welche Knochen bilden das ${das}?` },
+      { ...schritt, sicht: [...sicht, ...dazu], id: "baender", feld: "baender", erwartet: baender, mindestens: Math.min(3, baender.length), einer: "ein weiteres", frage: `Welche Bänder hat das ${das}?${baender.length > 3 ? " Nennen Sie drei." : ""}` },
     ],
   };
 }
 
 /** Gehört eine Bewegungsgruppe (aufzaehlen.js) zu diesem Gelenk? Ihr `gelenk` heißt z. B. „Kniegelenk (Art. genus)“. */
-export const gehoertZumGelenk = (gruppe, gelenk) => Boolean(gruppe.gelenk?.includes(`(${gelenk.latein})`));
+export const gehoertZumGelenk = (gruppe, gelenk) => Boolean(gruppe.gelenk?.includes(EIGENE[gelenk.id]?.bewegung ?? `(${gelenk.latein})`));

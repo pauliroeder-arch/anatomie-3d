@@ -642,6 +642,38 @@ test("Häufigste Lücke: Satz und Knopf in der Übersicht, dann fünf Minuten nu
   sauber(g);
 });
 
+test("Ganzes Gelenk: oberes und unteres Sprunggelenk, Handgelenk, ISG: erst nur die Knochen, dann die Bänder und woran sie enden", { timeout: 170_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0.3 });
+  const { seite } = g;
+  const faelle = [
+    ["osg", "obere Sprunggelenk", ["fibula-r", "talus-r", "tibia-r"], "Tibia, Fibula und Talus", ["lig-deltoideum-r", "calcaneus-r"]],
+    ["usg-hinten", "untere Sprunggelenk", ["calcaneus-r", "os-naviculare-r", "talus-r"], "Talus, Calcaneus und Naviculare", ["lig-talocalcaneum-interosseum-r", "tibia-r"]],
+    ["art-radiocarpalis", "proximale Handgelenk", ["os-lunatum-r", "os-scaphoideum-r", "os-triquetrum-r", "radius-r"], "Radius, Kahnbein, Mondbein, Dreiecksbein", ["lig-radiocarpale-dorsale-r", "ulna-r"]],
+    ["isg", "Iliosakralgelenk", ["os-coxae-l", "os-coxae-r", "os-sacrum"], "Kreuzbein und Darmbein", ["lig-sacrotuberale-r", "vertebra-l5"]],
+  ];
+  const sichtbar = () => seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id).sort());
+  for (const [id, das, knochen, antwort, dann] of faelle) {
+    await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+    await seite.locator("[data-thema=fokus]").click();
+    await seite.locator("#pruefung-fokus").selectOption(id);
+    await seite.locator('[data-dauer="5"]').click();
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage", { hasText: `Welche Knochen bilden das ${das}?` }).waitFor();
+    await seite.waitForFunction((n) => [...window.__atlas.viewer.objekte.values()].filter((x) => x.visible).length === n, knochen.length);
+    assert.deepEqual(await sichtbar(), knochen, `${id}: nur die Knochen, keine Bänder ohne Halt`);
+    await seite.locator("#pruefung-antwort").fill(antwort);
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-weiter").click();
+    await seite.locator("#pruefung-frage", { hasText: `Welche Bänder hat das ${das}? Nennen Sie drei.` }).waitFor();
+    await seite.waitForFunction((n) => [...window.__atlas.viewer.objekte.values()].filter((x) => x.visible).length > n, knochen.length);
+    const da = await sichtbar();
+    for (const x of dann) assert.ok(da.includes(x), `${id}: ${x} ist zu sehen`);
+    await seite.evaluate(() => window.__atlas.pruefung.schliesse());
+  }
+  assert.ok((await sichtbar()).length > 150, "danach ist alles wieder da");
+  assert.deepEqual(g.konsolenfehler, []);
+});
+
 test("Ganzes Gelenk: Kniegelenk eröffnet das Gespräch, steht frei im Bild, Genanntes leuchtet; danach ist das ganze Modell wieder da", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { zufall: 0.3 });
   const { seite } = g;

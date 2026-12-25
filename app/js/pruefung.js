@@ -78,11 +78,25 @@ export function ohneFeldverwechslung(r) {
 /** Wie viele der erwarteten Namen kommen in der Antwort vor (Tippfehler- und Reihenfolge-tolerant)? */
 export function bewerteListe({ antwort, erwartet, mindestens }) {
   const a = woerter(String(antwort ?? ""));
+  const passt = (x, y, grenze) => damerau(x, y) <= grenze(Math.min(x.length, y.length));
+  const koepfe = [...new Set(erwartet.flatMap((e) => [e.name, ...(e.auch ?? []).filter((n) => /^Ligg?\. /.test(n))]).map((n) => woerter(n)).filter((w) => w.length > 1).map((w) => w[0]))];
+  // Die Wörter eines Namens gehören zusammen: Mit jedem Hauptwort beginnt ein neuer Name, sonst enthielte „Lig. radiocarpale dorsale
+  // und Lig. ulnocarpale palmare“ auch das Lig. radiocarpale palmare. Nachgestelltes gilt weiter: „talofibulare anterius und posterius“.
   const kommtVor = (name, grenze) => {
     const w = woerter(name);
-    return w.length > 0 && w.every((x) => a.some((y) => damerau(x, y) <= grenze(Math.min(x.length, y.length))));
+    if (!w.length) return false;
+    const stuecke = [[]];
+    let mitKopf = false;
+    for (const y of a) {
+      const kopf = koepfe.some((k) => passt(k, y, wortGrenze)) && !w.slice(1).some((x) => passt(x, y, grenze)); // „quadratus“ in „pronator quadratus“ ist keines
+      if (kopf && mitKopf) stuecke.push([]);
+      mitKopf ||= kopf;
+      stuecke.at(-1).push(y);
+    }
+    return stuecke.some((s) => w.every((x) => s.some((y) => passt(x, y, grenze))));
   };
-  const hat = (e) => [e.name, ...(e.auch ?? [])].some((n) => kommtVor(n, wortGrenze)) || (e.mehrzahl ?? []).some((n) => kommtVor(n, () => 0));
+  const ohneOs = (n) => (/^Os /.test(n) ? [n, n.slice(3)] : [n]); // „Lunatum“ genügt
+  const hat = (e) => [e.name, ...(e.auch ?? [])].flatMap(ohneOs).some((n) => kommtVor(n, wortGrenze)) || (e.mehrzahl ?? []).some((n) => kommtVor(n, () => 0));
   const getroffen = erwartet.filter(hat).map((e) => ({ begriff: e.name, pflicht: true }));
   const fehlt = erwartet.filter((e) => !hat(e)).map((e) => ({ begriff: e.name }));
   const noetig = Math.max(1, mindestens ?? erwartet.length);
