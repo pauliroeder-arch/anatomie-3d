@@ -1,0 +1,43 @@
+# Startbildschirm mit drei Bereichen (Entwurf, noch nicht freigegeben)
+
+**Wunsch vom 25.12.:** Am Anfang ein Startbildschirm, auf dem man wählt, was man machen will: nur das Anatomiemodell, Quiz, und Erklärungen (Funktionen einzelner Organe, Abläufe, Proteinsynthese und Ähnliches) „wie so ein kleines Video“. Ziel: mehr Struktur.
+
+Bild: `bilder/2026-12-25-startbildschirm.jpg`
+
+## Ziele
+- In einem Blick klar: Was kann ich hier machen? Höchstens drei Wege, ein Tipp bis zum Ziel.
+- Alles Üben an einem Ort und nach Zweck sortiert.
+- Ein Ort für animierte Abläufe, der wachsen kann.
+
+**Nicht:** neue Übungen erfinden, Lernstand ändern, das Modell hinter mehr Tipps verstecken.
+
+## Ausgangslage
+- Die App öffnet direkt das Modell. „Heute“ (Abfrage, Prüfung, Tasten, Fälle, Bewegungen, Kapitel) liegt hinter einem kleinen Knopf, neuere Übungen stehen nur unter den Kapiteln.
+- Eine animierte Lektion ist fertig: **Patellarsehnenreflex**, acht Schritte am Modell mit Zeichnung, bisher nur mit `?physio` erreichbar (`app/js/physiologie.js`, `content/physiologie.toml`).
+
+## Vorschläge für den Start
+| | A: drei große Knöpfe | B: drei Bilder |
+|---|---|---|
+| Man sieht | das echte Modell, darunter drei Knöpfe; „Quiz und Üben“ blau, wenn etwas fällig ist | je Bereich ein Bild |
+| Dafür | ein klarer nächster Schritt, lädt nichts zusätzlich, passt auch aufs kleinste iPhone | anschaulicher |
+| Dagegen | weniger bunt | alle drei gleich laut, braucht mehr Höhe, drei Bilder machen die Seite größer |
+
+**Empfehlung: A.**
+
+## Verhalten (gilt für beide)
+- Erscheint beim Öffnen. Direktlinks und Prüfungs-Links gehen weiter sofort an ihr Ziel.
+- **Haus-Knopf** oben links führt aus jedem Bereich zurück. Im Modell bleibt alles wie heute; „Heute“ wird zu „Quiz und Üben“.
+- **Quiz und Üben:** oben „Weiterlernen“ (das heutige „Abfrage starten“), darunter „Für die Prüfung“, „Am Modell zeigen“, „Spielen“, danach Kapitel, Serie, Tagesziel und Prüfungstermin wie bisher.
+- **Erklärungen:** Liste nach Gruppen (Organe, Abläufe, in der Zelle). Ein Film läuft in kurzen Schritten: anhalten, zurück, noch einmal; am Ende eine kleine Übung. Unfertiges erscheint nicht in der App.
+- Das Willkommen für Neue geht im Startbildschirm auf.
+
+## Erklärungen: Inhalte
+Nur aus belegten Quellen oder dem Skript, jede Zeile mit Quelle, wie bei der ersten Lektion. Vorschlag für die Reihenfolge: Patellarsehnenreflex (fertig) → Wie sich ein Muskel verkürzt → Wie das Herz pumpt → Wie du atmest → Proteinsynthese. Zellthemen haben kein 3D-Modell, dort nur die Zeichnung.
+
+## Bau in Schritten
+1. Startbildschirm und Haus-Knopf, „Quiz und Üben“ neu sortiert.
+2. „Erklärungen“ mit dem Reflex.
+3. Jeder weitere Film einzeln, mit eigenem Inhaltsentwurf.
+
+## Offen
+- A oder B?
