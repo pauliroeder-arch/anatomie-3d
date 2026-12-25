@@ -22,7 +22,7 @@ export function verbindeInfo({ dokument = document, meldungen, willkommen, versi
     }
     const ergebnis = await meldungen.rueckmeldung({ daumen: gewaehlt, text: text.value });
     if (ergebnis === "ok") {
-      status.textContent = "Danke – die Rückmeldung ist angekommen.";
+      status.textContent = "Danke, die Rückmeldung ist angekommen.";
       text.value = "";
       waehle(null);
     } else {

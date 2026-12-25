@@ -153,9 +153,9 @@ test("Tipp auf einen Muskel im Ansehen nennt die Rolle als Text", { timeout: 90_
   await seite.evaluate(() => window.__atlas.bewegung.oeffne("knie-flexion"));
   await karte(seite).waitFor();
   await seite.evaluate(() => window.__atlas.tippZiel()("semitendinosus-r"));
-  assert.match(await karte(seite).locator(".bw-info").innerText(), /semitendinosus · Hauptmuskel/);
+  assert.match(await karte(seite).locator(".bw-info").innerText(), /semitendinosus: Hauptmuskel/);
   await seite.evaluate(() => window.__atlas.tippZiel()("rectus-femoris-r"));
-  assert.match(await karte(seite).locator(".bw-info").innerText(), /rectus femoris · Gegenspieler/);
+  assert.match(await karte(seite).locator(".bw-info").innerText(), /rectus femoris: Gegenspieler/);
 });
 
 test("Zurück-Geste schließt das Blatt, Winkelmesser und Rollen enden", { timeout: 90_000 }, async (t) => {

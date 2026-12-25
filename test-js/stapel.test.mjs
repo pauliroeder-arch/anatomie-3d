@@ -45,7 +45,7 @@ test("Runde: eine falsche kommt genau einmal wieder", () => {
     }
     assert.equal(s.durchgang, 2);
     assert.equal(aktuelle(s), erste[3]);
-    assert.equal(standText(s), "Wiederholung · noch 1");
+    assert.equal(standText(s), "Wiederholung, noch 1");
     assert.equal(fertig(s), false);
     assert.deepEqual(offene(s), [], "vor dem Ende gilt noch nichts als offen");
     s = beantworte(s, zweites, zufall);
@@ -83,15 +83,15 @@ test("anteil: jede Antwort bringt den Balken voran, nie zurück, am Ende ist er 
   }
 });
 
-test("standText: Frage x von n, Wiederholung · noch k", () => {
+test("standText: Frage x von n, Wiederholung, noch k", () => {
   const zufall = festerZufall();
   let s = neuerStapel(ids(10), zufall);
   for (let i = 0; i < 3; i++) s = beantworte(s, true, zufall);
   assert.equal(standText(s), "Frage 4 von 10");
   for (let i = 0; i < 7; i++) s = beantworte(s, false, zufall);
-  assert.equal(standText(s), "Wiederholung · noch 7");
+  assert.equal(standText(s), "Wiederholung, noch 7");
   s = beantworte(s, true, zufall);
-  assert.equal(standText(s), "Wiederholung · noch 6");
+  assert.equal(standText(s), "Wiederholung, noch 6");
 });
 
 test("beantworte: alle richtig im ersten Durchgang → fertig, kein zweiter Durchgang", () => {

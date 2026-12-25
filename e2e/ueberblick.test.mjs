@@ -269,7 +269,7 @@ const GRUPPEN = {
 };
 const SOFORT_DA = { "iPhone 15 quer": 1, "iPhone SE hoch": 2 }; // so viele Gruppen ganz, sonst alle drei
 for (const geraet of Object.keys(GERAETE)) {
-  test(`Quiz und Üben: drei Gruppen, „Für die Prüfung“ ohne Scrollen sichtbar, Serie in einer Zeile (${geraet})`, { timeout: 120_000 }, async (t) => {
+  test(`Quiz und Üben: drei Gruppen, „Für die Prüfung“ ohne Scrollen sichtbar (${geraet})`, { timeout: 120_000 }, async (t) => {
     const g = await oeffne(t, geraet);
     const { seite } = g;
     await seite.waitForFunction(() => { const a = window.__atlas; return a.tasten?.liste().length && a.faelle?.liste().length && a.bewegung?.liste().length && a.ansatzuebung?.liste().length && a.seitenuebung?.kapitel().length && a.werbinich?.vorrat().length && a.puzzle?.bereit(); });
@@ -290,11 +290,7 @@ for (const geraet of Object.keys(GERAETE)) {
       assert.deepEqual([new Set(mass.map((m) => m.x)).size, new Set(mass.map((m) => m.y)).size], [2, namen.length / 2], `zwei Spalten: ${JSON.stringify(mass)}`);
       for (const name of namen) assert.equal(await arten.getByRole("button", { name: `${name} üben` }).count(), 1, name);
     }
-    const serie = await seite.locator("#heute .heute-serie").evaluate((e) => {
-      const text = e.querySelector("span > span");
-      return { hoehe: e.getBoundingClientRect().height, zeilen: text.getBoundingClientRect().height / 20, breit: text.scrollWidth - text.parentElement.clientWidth };
-    });
-    assert.ok(serie.hoehe <= 30 && serie.zeilen < 1.5 && serie.breit <= 0, `Serie ${JSON.stringify(serie)}`);
+    assert.equal(await seite.locator("#heute .heute-serie").isHidden(), true, "ohne Serie keine Zeile dazu");
     // Reihenfolge für Tastatur und Vorlesehilfe: Lernauswahl, Hauptknopf, kurzer Einstieg (nur vor der ersten Antwort des Tages), Übungen, dann der Rest
     const reihe = await seite.locator("#heute-inhalt :is(button, summary)").evaluateAll((k) => k.filter((b) => b.checkVisibility()).map((b) => b.dataset.fokus));
     assert.deepEqual(reihe.slice(0, 11), ["auswahl", "neu", "kurz", "pruefung", "faelle", "ansaetze", "seiten", "tasten", "bewegung", "werbinich", "puzzle"], String(reihe.slice(0, 14)));

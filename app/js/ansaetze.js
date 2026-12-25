@@ -32,10 +32,10 @@ const STIL = `
 .ansatz-leiste {
   position: fixed; z-index: 7; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem; margin: 0 auto; padding: 10px 14px 12px;
   border-radius: 18px; max-height: 44svh; overflow: auto; overscroll-behavior: contain; color: var(--text, #eee8dc);
-  background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid rgb(143 208 245 / .45); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
+  background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid var(--haar); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
 }
 .ansatz-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.ansatz-leiste h2 { margin: 0; font: italic 600 17px/1.25 var(--schrift, Georgia, serif); color: var(--eis, #8fd0f5); }
+.ansatz-leiste h2 { margin: 0; font: 600 17px/1.25 var(--ui); color: var(--an, #fff); }
 .ansatz-leiste button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 600; }
 .ansatz-leiste > button { width: 100%; margin-top: 10px; }
 .ansatz-leiste dl { margin: 6px 0 0; display: grid; gap: 6px; }

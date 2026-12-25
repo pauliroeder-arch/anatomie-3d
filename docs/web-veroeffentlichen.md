@@ -24,7 +24,7 @@
 ## Hinweise
 - Alle Adressen sind **relativ**: die Seite läuft im Unterordner `/lernatlas/` ebenso wie an der Wurzel einer eigenen Domain.
 - `404.html` leitet auf `/lernatlas/` um (bei anderem Repo-Namen die Zeile in `scripts/web.mjs` anpassen).
-- **three.js** und die Schrift **Literata** kommen weiter von jsDelivr bzw. Google Fonts (wie im Artifact); sie mitzuliefern ist Teil von P7. Beide liegen nach dem ersten Besuch im Offline-Speicher. Ist beim ersten Besuch einer der Hosts gesperrt, fällt die Schrift zurück bzw. die 3D-Ansicht zeigt einen Hinweis mit „Neu laden“.
+- **three.js** kommt von jsDelivr (wie im Artifact) und liegt nach dem ersten Besuch im Offline-Speicher. Ist der Host beim ersten Besuch gesperrt, zeigt die 3D-Ansicht einen Hinweis mit „Neu laden“. Als Schrift dient die des Geräts; es wird keine geladen.
 - **Updates** sind mit Netz beim nächsten Öffnen oder Neuladen da (die Seite wird immer beim Server nachgefragt).
 - **Lernstand** liegt nur im lokalen Speicher des jeweiligen Browsers (kein Abgleich zwischen Geräten). „Fehler melden“ kopiert eine Zeile; es wird nichts gesendet.
 - Symbol ändern: `scripts/web-symbole.mjs` anpassen und `node scripts/web-symbole.mjs` ausführen, die PNG in `scripts/web/` mitcommitten.

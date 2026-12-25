@@ -42,7 +42,7 @@ test("Speicher hängt: Hinweis „Lernstand wird geladen …“, danach geht das
   await seite.locator("label.quiz-schalter").tap();
   await seite.locator("#quiz-start").tap();
   await seite.locator(".quiz-feld input, .quiz-frage").first().waitFor({ state: "visible", timeout: 8000 });
-  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt bleibt in diesem Browser auf diesem Gerät.");
+  assert.equal(await seite.locator("#quiz-hinweis").isHidden(), true); // lokal gemerkt: kein Hinweis nötig
   assert.deepEqual(konsolenfehler, []);
 });
 

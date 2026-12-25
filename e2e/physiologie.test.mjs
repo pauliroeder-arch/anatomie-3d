@@ -68,7 +68,6 @@ test("Übersicht: vom Startbildschirm in den Film und Stufe für Stufe zurück, 
   assert.deepEqual(await seite.locator("[data-film]").evaluateAll((k) => k.map((b) => b.dataset.film)), FILME, "alle Filme, in der Reihenfolge der Daten");
   assert.deepEqual(await seite.locator(".physio-liste h3").allTextContents(), [...new Set(lektionen.map((l) => l.gruppe))]);
   assert.deepEqual(await seite.locator(".physio-liste strong").allTextContents(), lektionen.map((l) => l.titel));
-  assert.match(await film.locator("small").textContent(), /^8 Schritte · etwa \d Minuten?$/);
   for (const zurueck of [() => seite.locator("#physio-zu").click(), () => seite.keyboard.press("Escape"), () => seite.goBack()]) {
     await film.click();
     await seite.getByRole("dialog", { name: "Erklärung: Wie sich ein Muskel verkürzt" }).waitFor();

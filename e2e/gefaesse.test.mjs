@@ -62,7 +62,7 @@ test("Ohne Freischaltung: Knopf „Gefäße“ über den Nerven, aus; Schalter i
   await seite.keyboard.press("Escape");
   await oeffneSuche(seite);
   await seite.locator("#suche").fill("Aorta");
-  assert.match(await seite.locator("#vorschlaege [role=option]").first().innerText(), /Aorta[\s\S]*Arterie · Hauptschlagader/);
+  assert.match(await seite.locator("#vorschlaege [role=option]").first().innerText(), /Aorta[\s\S]*Arterie, Hauptschlagader/);
   await seite.locator("#suche").fill("");
   assert.equal(anfragen.filter((p) => p.endsWith("gefaesse.glb")).length, 0, "das Modell lädt erst bei Bedarf");
 });
@@ -307,7 +307,7 @@ test("Suche bei ausgeschalteter Ebene: Treffer schaltet ein, zeigt die Karte und
   await s.evaluate(() => window.__atlas.waehle("aorta"));
   await s.evaluate(() => window.__atlas.waehle(null));
   await s.evaluate(() => window.__atlas.heute.oeffne());
-  await s.waitForFunction(() => /Weiter, wo du warst[\s\S]*Femur/i.test(document.getElementById("heute").textContent));
+  await s.waitForFunction(() => /Weiter mit[\s\S]*Femur/i.test(document.getElementById("heute").textContent));
   assert.deepEqual(konsolenfehler, []);
 });
 

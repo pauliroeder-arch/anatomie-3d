@@ -173,11 +173,10 @@ export function serie(heute, tag) {
   return { tage: n, status: n > 0 ? "laeuft" : frueher ? "neu" : "keine", heuteErreicht };
 }
 
-/** Freundlicher Satz zur Serie. */
+/** Die laufende Serie in Worten; leer, solange keine läuft. */
 export function serienText({ tage, status }) {
   if (status === "laeuft") return tage === 1 ? "1 Tag in Folge" : `${tage} Tage in Folge`;
-  if (status === "neu") return "Neue Serie – du schaffst das";
-  return "Tagesziel schaffen, Serie starten";
+  return "";
 }
 
 /** Satz zum Tagesziel. */
@@ -190,7 +189,7 @@ export function zielText({ antworten, ziel, erreicht }) {
 // ---------- Nächster Schritt ----------
 
 export const RUNDE = 10; // Fragen je Runde (wie der Stapel der Abfrage)
-export const KURZ = 3; // „Wenig Zeit? 3 Fragen“
+export const KURZ = 3; // „Nur 3 Fragen“
 
 /** Den kurzen Einstieg gibt es nur, solange heute noch nichts beantwortet ist und der Hauptknopf mehr Fragen hätte. */
 export const kurzerEinstieg = ({ art, antworten, faellig, neu }) => antworten === 0 && ({ faellig, neu }[art] ?? 0) > KURZ;
@@ -209,9 +208,9 @@ export function naechsterSchritt({ faellig, neu, hatDaten, erreicht, auffrischen
   }
   if (!art && mehr > 0) return { ...fertig, noch: { art: "mehr", text: `${mehrzahl(Math.min(RUNDE, mehr), "neue Frage", "neue Fragen")} vorziehen` } };
   if (!art) return { ...fertig, hinweis: "Alles gelernt, heute ist nichts fällig." };
-  const text = art === "auffrischen" ? `Auffrischen · ${mehrzahl(Math.min(RUNDE, auffrischen), "Frage", "Fragen")}` : art === "neu" ? (hatDaten ? "Neue Fragen üben" : "Abfrage starten")
-    : faellig > RUNDE ? `Wiederholen · ${RUNDE} von ${faellig}` : `Wiederholen · ${faellig} fällig`;
-  return { art, text, hinweis: `Je ${RUNDE} Fragen, zuerst die Fälligen.`, noch: null };
+  const text = art === "auffrischen" ? `${mehrzahl(Math.min(RUNDE, auffrischen), "Frage", "Fragen")} auffrischen` : art === "neu" ? (hatDaten ? "Neue Fragen üben" : "Abfrage starten")
+    : faellig > RUNDE ? `${RUNDE} von ${faellig} Fragen wiederholen` : `${mehrzahl(faellig, "Frage", "Fragen")} wiederholen`;
+  return { art, text, hinweis: "", noch: null };
 }
 
 // ---------- Prüfungstermin (Entwurf docs/superpowers/specs/2026-12-24-pruefungstermin-design.md) ----------
@@ -267,7 +266,7 @@ export function portion(heute, tag, { neu, faellig, neuDa = neu }) {
   const wann = tage === 1 ? "Morgen ist deine Prüfung" : `Noch ${tage} Tage`;
   const teile = [faellig ? mehrzahl(faellig, "Wiederholung", "Wiederholungen") : "", neuHeute ? mehrzahl(neuHeute, "neue", "neue") : ""].filter(Boolean);
   const was = phase === "festigen" ? "jetzt nur noch wiederholen" : teile.length ? `heute ${teile.join(", ")}` : neu && !neuDa ? "in deiner Auswahl ist nichts Neues mehr" : "die Portion für heute ist geschafft";
-  return { tage, phase, neuJeTag, neuHeute, text: `${wann} · ${was}` };
+  return { tage, phase, neuJeTag, neuHeute, text: `${wann}: ${was}` };
 }
 
 /** Die `n` wackligsten Karten: niedrigstes Fach zuerst, dann die früher fällige. */
@@ -305,7 +304,7 @@ export function kapitelAus(strukturen) {
     if (!kapitel.has(id)) {
       const ebene = EBENE_DER_ART[s.typ];
       const region = s.region || "Weitere";
-      kapitel.set(id, { id, ebene, region, titel: `${EBENEN_TITEL[ebene]} · ${region}`, schluessel: [] });
+      kapitel.set(id, { id, ebene, region, titel: `${EBENEN_TITEL[ebene]}: ${region}`, schluessel: [] });
     }
     const liste = kapitel.get(id).schluessel;
     const key = schluessel(s);

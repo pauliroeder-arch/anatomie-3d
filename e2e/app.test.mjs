@@ -772,7 +772,7 @@ test("Fehler melden mit Datenbank: Formular, anonyme Meldung, Danke", { timeout:
   assert.ok(kasten.height >= 44 && kasten.width >= 44, "Tippfläche mindestens 44 px");
   await feld.fill("Ansatz stimmt nicht");
   await senden.click();
-  await seite.getByText("Danke – die Meldung ist angekommen.").waitFor({ timeout: 2000 });
+  await seite.getByText("Danke, die Meldung ist angekommen.").waitFor({ timeout: 2000 });
   const meldungen = await seite.evaluate(() => window.__meldungen);
   assert.equal(meldungen.length, 1);
   assert.equal(meldungen[0].name, "meldungen");

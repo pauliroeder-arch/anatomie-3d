@@ -650,7 +650,7 @@ test("Tiefer Muskel: Hinweis in der Tiefe; Doppeltipp nimmt den davor liegenden 
   await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["muskel:M. vastus intermedius"] }));
   await blatt(seite).locator("h2").filter({ hasText: /vastus intermedius/ }).waitFor();
   await meldung(seite).filter({ hasText: /^Liegt in der Tiefe/ }).waitFor({ timeout: 10_000 });
-  assert.equal(await meldung(seite).textContent(), "Liegt in der Tiefe – Doppeltipp nimmt darüberliegende Muskeln weg.");
+  assert.equal(await meldung(seite).textContent(), "Liegt in der Tiefe. Ein Doppeltipp nimmt darüberliegende Muskeln weg.");
   // Doppeltipp auf einen Muskel davor
   const davor = await stelleAuf(seite, null, { nicht: "vastus-intermedius-r" });
   assert.ok(davor);

@@ -140,7 +140,7 @@ test("Info: oben „So geht’s“ mit den Gesten, darunter Quellen und Lizenzen
   assert.ok(k.h >= 44 && k.u <= 852, `Quellen ohne Rollen erreichbar: ${JSON.stringify(k)}`);
   await klappe.tap();
   const auf = await dialog.locator("#info-quellen").innerText();
-  for (const wort of ["BodyParts3D, © The Database Center for Life Science", "CC BY-SA 2.1 JP", "three.js", "Literata"]) assert.ok(auf.includes(wort), `„${wort}“ fehlt`);
+  for (const wort of ["BodyParts3D, © The Database Center for Life Science", "CC BY-SA 2.1 JP", "three.js"]) assert.ok(auf.includes(wort), `„${wort}“ fehlt`);
   assert.ok((await dialog.locator("#quellen-liste li").count()) > 5);
 });
 

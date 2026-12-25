@@ -12,11 +12,11 @@ const STIL = `
 .karte[data-tast^="wbi"] > * { flex: none; }
 .karte[data-tast^="wbi"] > .wbi-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 8px 0 0; }
 .karte[data-tast^="wbi"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
-.wbi-stand { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 0; color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums slashed-zero; }
+.wbi-stand { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 0; color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums; }
 .wbi-punkte { display: inline-flex; gap: 5px; }
-.wbi-punkte i { width: 8px; height: 8px; border-radius: 50%; background: var(--eis-voll); transition: background 200ms var(--aus); }
+.wbi-punkte i { width: 8px; height: 8px; border-radius: 50%; background: var(--voll); transition: background 200ms var(--aus); }
 .wbi-punkte i.aus { background: var(--haar-2); }
-.wbi-rolle dt { margin: 0 0 1px; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.wbi-rolle dt { margin: 0 0 1px; font: 600 14px/1.25 var(--ui); color: var(--leise); }
 .wbi-rolle dd { white-space: pre-line; margin: 0 0 9px; font-size: 15.5px; line-height: 1.35; overflow-wrap: break-word; }
 .wbi-rolle dd:last-child { margin-bottom: 0; }
 .wbi-hinweis { margin: 0 0 5px; color: var(--leise); }
@@ -25,14 +25,14 @@ const STIL = `
 .wbi-hinweis dd { display: inline; margin: 0; font-size: 13.5px; }
 .wbi-hinweis:last-child { margin: 0; color: var(--text); }
 .wbi-hinweis:not(:first-child):last-child { margin-top: 10px; }
-.wbi-hinweis:last-child dt { display: block; margin: 0 0 2px; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--eis); }
+.wbi-hinweis:last-child dt { display: block; margin: 0 0 2px; font: 600 12px/1.2 var(--ui); color: var(--an); }
 .wbi-hinweis:last-child dt::after { content: none; }
 .wbi-hinweis:last-child dd { display: block; font-size: 18px; line-height: 1.3; font-weight: 600; }
 .wbi-meldung { min-height: 1.3em; margin: 8px 0 0; font-size: 14px; line-height: 1.3; color: var(--leise); }
-.wbi-meldung[data-art="tipp"] { color: var(--eis); }
+.wbi-meldung[data-art="tipp"] { color: var(--an); }
 .wbi-ende { list-style: none; padding: 0; }
 .wbi-ende li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 7px 0; border-top: 1px solid var(--haar); }
-.wbi-ende em { font: italic 600 16px/1.25 var(--schrift); }
+.wbi-ende em { font: 600 16px/1.25 var(--ui); }
 .wbi-ende span { color: var(--leise); font-size: 14px; }
 .karte[data-tast^="wbi"] .tast-aktionen { flex-wrap: nowrap; margin-top: 10px; }
 .karte[data-tast^="wbi"] .tast-aktionen button { flex: 1 1 auto; padding-inline: 12px; }

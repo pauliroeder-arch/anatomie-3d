@@ -17,7 +17,7 @@ export function vorratAus(strukturen) {
 
 /** Kapitel für „Heute“: erst alle zusammen, dann Arm und Bein: [{ id, region, titel, schluessel }]. */
 export function kapitelSeiten(vorrat) {
-  const kapitel = (id, region, liste) => ({ id: `seiten|${id}`, region, titel: `Rechts oder links? · ${region}`, schluessel: liste.map((e) => e.schluessel) });
+  const kapitel = (id, region, liste) => ({ id: `seiten|${id}`, region, titel: `Rechts oder links? ${region}`, schluessel: liste.map((e) => e.schluessel) });
   if (!vorrat.length) return [];
   return [kapitel("alle", "Alle Knochen", vorrat), ...Object.keys(KNOCHEN).map((teil) => kapitel(teil, teil, vorrat.filter((e) => e.teil === teil)))].filter((k) => k.schluessel.length);
 }

@@ -44,7 +44,7 @@ test("Daten: 61 Einträge, davon 10 Pulsstellen, mit Hautpunkten, je Region ein 
   assert.equal(liste.length, 61);
   const kapitel = kapitelTasten(liste);
   assert.equal(kapitel.reduce((n, k) => n + k.schluessel.length, 0), 61);
-  assert.ok(kapitel.every((k) => k.titel.startsWith("Tasten · ")));
+  assert.ok(kapitel.every((k) => k.titel.startsWith("Tasten: ")));
   const pulse = kapitel.find((k) => k.id === "tasten|Pulse");
   assert.deepEqual(pulse.schluessel, liste.filter(istPuls).map((t) => schluesselVon(t.id)));
   assert.equal(pulse.schluessel.length, 10);

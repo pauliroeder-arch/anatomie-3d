@@ -46,6 +46,5 @@ async function offlineVorrat() {
     if (!(await frage(anmeldung.active, { typ: "lade", url }))?.ok) return; // Netz weg oder Speicher voll: nächster Start versucht es wieder
   }
   document.getElementById("offline-zeile").hidden = false;
-  if (!sparen) anmeldung.active.postMessage({ typ: "schrift" });
 }
 offlineVorrat().catch((fehler) => console.info("Offline-Vorrat nicht verfügbar:", fehler));

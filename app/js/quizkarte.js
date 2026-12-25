@@ -208,7 +208,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
     block.dataset.richtig = stand;
     // Richtig, aber nicht vollständig (Nerv: 4 von 8 Muskeln): das steht in derselben Zeile
     const [, genannt, alle] = wertung.hinweis.match(/^(\d+) von (\d+) genannt/) ?? [];
-    const teilweise = wertung.richtig === true && genannt !== alle ? ` · ${genannt} von ${alle}` : "";
+    const teilweise = wertung.richtig === true && genannt !== alle ? `, ${genannt} von ${alle}` : "";
     block.append(neu("h3", "", feld.titel), neu("p", "quiz-wort", WORT[stand] + teilweise));
     const urteile = neu("div", "quiz-urteile");
     const urteil = (text, richtig) =>

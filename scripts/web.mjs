@@ -115,8 +115,6 @@ export function mitOffline(seite, { dienst, skript, modelle }) {
     `<script type="module">\nconst BAU = "${bau}";\n${skript}</script>\n</body>`,
     "</body>",
   );
-  const schrift = fertig.match(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com\/[^"]+)"/)?.[1].replaceAll("&amp;", "&");
-  if (!schrift) throw new Error("app/index.html: Adresse der Schrift nicht gefunden");
   const { knochen, ...uebrige } = modelle;
   const plan = {
     bau,
@@ -125,7 +123,6 @@ export function mitOffline(seite, { dienst, skript, modelle }) {
     kern: [knochen],
     modelle: Object.values(uebrige),
     klein: ["manifest.webmanifest", "symbol-192.png", "apple-touch-icon.png", "LIZENZEN.txt"],
-    schrift,
   };
   return { seite: fertig, dienst: `const PLAN = ${JSON.stringify(plan, null, 1)};\n${dienst}` };
 }

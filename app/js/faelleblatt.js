@@ -111,7 +111,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       g.setAttribute("role", "group");
       g.setAttribute("aria-label", name);
       g.dataset.feld = feld;
-      g.append(bau("h3", "", name));
+      g.append(bau("h3", "nur-vorlesen", name));
       const reihe = bau("div", "faelle-reihe");
       for (const [wert, text] of eintraege) {
         reihe.append(knopf(text, "faelle-wahl", () => {
@@ -129,12 +129,12 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     // Lernstand der Auswahl (stand früher je Region unter „Heute“ bei den Kapiteln)
     const kontext = { hat: (k) => fortschritt.hat(k), karte: (k) => fortschritt.karte(k) };
     const sicher = auswahl.filter((f) => sicherGewusst(schluesselVon(f.id), kontext)).length;
-    const stand = bau("p", "faelle-leise", `${auswahl.length} ${auswahl.length === 1 ? "Fall" : "Fälle"} · ${sicher} sicher${faellig ? ` · ${faellig} fällig` : ""}`);
+    const stand = bau("p", "faelle-leise", `${auswahl.length} ${auswahl.length === 1 ? "Fall" : "Fälle"}, ${sicher} sicher${faellig ? `, ${faellig} fällig` : ""}`);
     stand.setAttribute("role", "status");
     inhalt.replaceChildren(
       bau("p", "faelle-leise", "Lies den Fall und zeige die betroffene Struktur im 3D-Modell."),
       gruppe("Region", [...(meine().length ? [[MEINE, "Meine Auswahl"]] : []), [null, "Alle"], ...REGIONEN.map((r) => [r, r])], "region"),
-      gruppe("Schwierigkeit", [[null, "Alle"], ...STUFEN.map((s) => [s, `${s} · ${STUFEN_NAMEN[s]}`])], "schwierigkeit"),
+      gruppe("Schwierigkeit", [[null, "Alle"], ...STUFEN.map((s) => [s, STUFEN_NAMEN[s]])], "schwierigkeit"),
       stand,
     );
     const start = knopf("Los geht’s", "faelle-haupt", () => starte(auswahl), { id: "faelle-start" });
@@ -193,7 +193,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
   };
 
   function fallKopf(f) {
-    const meta = bau("p", "faelle-meta", `Fall ${lauf.i + 1} von ${lauf.liste.length} · ${f.region} · ${STUFEN_NAMEN[f.schwierigkeit] ?? ""}`);
+    const meta = bau("p", "faelle-meta", `Fall ${lauf.i + 1} von ${lauf.liste.length}: ${f.region}, ${STUFEN_NAMEN[f.schwierigkeit] ?? ""}`);
     const text = bau("p", "faelle-text", f.fall);
     text.id = "faelle-text";
     return [meta, text];
@@ -261,7 +261,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     fenster.setTimeout(() => {
       if (mein !== nr || lauf?.erg || f.modus !== "eine" || punktZiele(f)) return;
       const ids = [...zieleVon(f, nachId)].flatMap((k) => idsVonKey.get(k) ?? []);
-      if (atlas.viewer?.sichtAnteil && atlas.viewer.sichtAnteil(ids) < TIEF_ANTEIL) melde("Liegt in der Tiefe – Doppeltipp nimmt Darüberliegendes weg.");
+      if (atlas.viewer?.sichtAnteil && atlas.viewer.sichtAnteil(ids) < TIEF_ANTEIL) melde("Liegt in der Tiefe. Ein Doppeltipp nimmt Darüberliegendes weg.");
     }, 80);
   }
 
@@ -356,7 +356,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     const box = bau("div", "faelle-ergebnis");
     box.id = "faelle-ergebnis";
     const urteil = bau("p", "faelle-urteil", erg.richtig
-      ? `✓ Richtig${erg.fehl ? ` – nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}`
+      ? `✓ Richtig${erg.fehl ? `, nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}`
       : erg.hilfe ? "Das ist die Lösung" : "✗ Nicht ganz");
     urteil.dataset.richtig = erg.richtig ? "ja" : erg.hilfe ? "gezeigt" : "nein";
     urteil.setAttribute("role", "status");

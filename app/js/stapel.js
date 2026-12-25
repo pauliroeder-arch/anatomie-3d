@@ -75,6 +75,6 @@ export function anteil(stapel) {
 /** Fortschrittstext: „Frage 4 von 10“, „Wiederholung · noch 2“ oder „Stapel geschafft“. */
 export function standText(stapel) {
   if (fertig(stapel)) return "Stapel geschafft";
-  if (stapel.durchgang > 1) return `Wiederholung · noch ${stapel.reihe.length - stapel.pos}`;
+  if (stapel.durchgang > 1) return `Wiederholung, noch ${stapel.reihe.length - stapel.pos}`;
   return `Frage ${stapel.pos + 1} von ${stapel.anzahl}`;
 }

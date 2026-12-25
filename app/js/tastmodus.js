@@ -60,39 +60,39 @@ export function blickFuer({ id, region }) {
 }
 
 const STIL = `
-.karte[data-tast] { max-height: min(42svh, 26rem); padding: 14px 16px; border-radius: 24px; --ton: var(--eis); hyphens: manual; }
+.karte[data-tast] { max-height: min(42svh, 26rem); padding: 14px 16px; border-radius: 24px; --ton: var(--an); hyphens: manual; }
 .tast-ergebnis .tast-statt { flex-basis: 100%; color: var(--text); }
 .karte:is([data-tast="ergebnis"], [data-tast="puls"]) { max-height: min(50svh, 30rem); }
 .karte[data-tast]::before { display: none; }
 .karte[data-tast] .karte-kopf { grid-template-columns: minmax(0, 1fr) auto; }
 .karte[data-tast] h2 { font-size: 21px; line-height: 1.2; }
 .karte[data-tast] h2:focus-visible { outline: none; }
-.tast-runde { color: var(--leise); font-size: 13px; margin: 0 0 2px; font-variant-numeric: tabular-nums slashed-zero; }
+.tast-runde { color: var(--leise); font-size: 13px; margin: 0 0 2px; font-variant-numeric: tabular-nums; }
 .tast-frage { margin: 8px 0 0; font: 600 18px/1.3 var(--ui); }
 .tast-leise { color: var(--leise); font-size: 14px; margin: 4px 0 0; }
 .tast-ergebnis { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; margin: 8px 0 0; }
 .tast-ergebnis strong { font: 700 24px/1.1 var(--ui); }
 .tast-ergebnis[data-richtig="ja"] strong { color: var(--richtig); }
 .tast-ergebnis[data-richtig="nein"] strong { color: var(--falsch); }
-.tast-ergebnis span { color: var(--leise); font-size: 15px; font-variant-numeric: tabular-nums slashed-zero; }
-.tast-texte h3 { margin: 10px 0 2px; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.tast-ergebnis span { color: var(--leise); font-size: 15px; font-variant-numeric: tabular-nums; }
+.tast-texte h3 { margin: 10px 0 2px; font: 600 14px/1.25 var(--ui); color: var(--leise); }
 .tast-texte p { margin: 0; font-size: 15px; }
 .tast-quellen { margin-top: 10px; font-size: 13.5px; color: var(--leise); }
 .tast-quellen summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--text); }
 .tast-quellen ul { margin: 0 0 4px; padding-left: 18px; display: grid; gap: 6px; }
-.tast-quellen a { color: var(--eis); overflow-wrap: anywhere; }
+.tast-quellen a { color: var(--an); overflow-wrap: anywhere; }
 .tast-aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .tast-aktionen button { min-height: 44px; }
-.tast-haupt { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
+.tast-haupt { color: var(--voll-text); background: var(--voll); border-color: transparent; }
 .tast-haupt:hover { background: #a9dcf8; }
-.tast-haupt:disabled { opacity: .45; background: var(--eis-voll); cursor: default; }
+.tast-haupt:disabled { opacity: .45; background: var(--voll); cursor: default; }
 .tast-karte-abschnitt { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--haar); }
-.tast-karte-abschnitt h3.tast-titel { margin: 0; font: 600 15px/1.3 var(--ui); color: var(--eis); }
-:is(.heute-zeile, .heute-gruppe):is([data-ebene="tasten"], [data-ebene="ansaetze"], [data-ebene="werbinich"]) { --ton: var(--eis); }
+.tast-karte-abschnitt h3.tast-titel { margin: 0; font: 600 15px/1.3 var(--ui); color: var(--an); }
+:is(.heute-zeile, .heute-gruppe):is([data-ebene="tasten"], [data-ebene="ansaetze"], [data-ebene="werbinich"]) { --ton: var(--an); }
 .blatt-huellen { margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
 .blatt-haut { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
 :is(.blatt-haut, .blatt-huellen) label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
-.blatt-haut output { color: var(--leise); font-size: 14px; font-variant-numeric: tabular-nums slashed-zero; }
+.blatt-haut output { color: var(--leise); font-size: 14px; font-variant-numeric: tabular-nums; }
 .blatt-haut input[type="range"] { grid-column: 1 / -1; }
 .blatt-haut:has(input[type="checkbox"]:not(:checked)) :is(output, input[type="range"]) { display: none; }
 @media (orientation: landscape) and (max-height: 500px) { .karte[data-tast] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); } }
@@ -331,7 +331,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
       if (!ort || !haut) return;
       const punkt = haut.trefferBei(ort.x, ort.y);
       if (punkt) loese(punkt);
-      else hinweis.textContent = "Daneben – tippe auf die Haut.";
+      else hinweis.textContent = "Daneben. Tippe auf die Haut.";
     });
   }
 

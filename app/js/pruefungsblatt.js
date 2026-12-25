@@ -178,7 +178,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function zeichneWahl() {
     stoppeSprache();
     const teile = [];
-    const wer = bau("div", "pruef-reihe");
+    const wer = bau("div", "schiene");
     wer.setAttribute("role", "group");
     wer.setAttribute("aria-label", "Allein oder zu zweit");
     for (const [zwei, text] of [[false, "Allein"], [true, "Zu zweit"]]) {
@@ -188,15 +188,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       }, { "aria-pressed": String(wahl.zuZweit === zwei), "data-zweit": zwei ? "ja" : "nein" }));
     }
     teile.push(wer);
-    teile.push(bau("p", "pruef-einleitung", wahl.zuZweit
-      ? "Wer prüft, hält das Gerät und liest vor. Die andere Person antwortet laut."
-      : "Wie vor dem Prüfer: Er zeigt oder fragt, du antwortest frei – und er hakt nach."));
+    if (wahl.zuZweit) teile.push(bau("p", "pruef-einleitung", "Wer prüft, hält das Gerät und liest vor. Die andere Person antwortet laut."));
     const thema = bau("div", "pruef-gruppe");
     thema.setAttribute("role", "group");
     thema.setAttribute("aria-label", "Thema");
-    thema.append(bau("h3", "", "Thema"));
-    const reihe = bau("div", "pruef-reihe");
-    if (eigene().aktiv) reihe.style.flexWrap = "wrap"; // vier Tasten: „Querbeet“ soll nicht aus dem Bild rutschen
+    thema.append(bau("h3", "nur-vorlesen", "Thema"));
+    const reihe = bau("div", "schiene");
+    if (eigene().aktiv) reihe.classList.add("umbruch"); // vier Tasten: „Querbeet“ soll nicht aus dem Bild rutschen
     for (const [id, text] of [...(eigene().aktiv ? [["auswahl", "Meine Auswahl"]] : []), ["fokus", "Knochen/Gelenk"], ["kapitel", "Kapitel"], ["querbeet", "Querbeet"]]) {
       const b = knopf(text, "pruef-wahl", () => {
         wahl.thema = id;
@@ -238,8 +236,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const dauer = bau("div", "pruef-gruppe");
     dauer.setAttribute("role", "group");
     dauer.setAttribute("aria-label", "Dauer");
-    dauer.append(bau("h3", "", "Dauer"));
-    const dr = bau("div", "pruef-reihe");
+    dauer.append(bau("h3", "nur-vorlesen", "Dauer"));
+    const dr = bau("div", "schiene");
     for (const d of DAUERN) {
       dr.append(knopf(`${d} min`, "pruef-wahl", () => {
         wahl.dauer = d;
@@ -323,7 +321,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       beiTipp: (tipp) => loeseKnochen(a, tipp),
       beiDaneben: () => {
         const h = el("pruefung-zeige-hinweis");
-        if (h) h.textContent = "Daneben – tippe auf einen Knochen.";
+        if (h) h.textContent = "Daneben. Tippe auf einen Knochen.";
       },
     });
   }
@@ -352,7 +350,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       beiTipp: (tipp) => loeseTasten(a, tipp),
       beiDaneben: () => {
         const h = el("pruefung-zeige-hinweis");
-        if (h) h.textContent = "Daneben – tippe auf die Haut.";
+        if (h) h.textContent = "Daneben. Tippe auf die Haut.";
       },
     });
     if (!da && lauf?.aktuell === a && !lauf.rueck) naechster(); // die Haut fehlt: weiter ohne diese Frage
@@ -476,7 +474,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (blick) atlas.viewer.fliegeZuAus(rahmen, blick);
     else atlas.viewer.fliegeZu(rahmen);
   }
-  const genanntText = (gruppe, { genannt, mit }) => `${genannt.length} von ${gruppe.muskeln.length} ${gruppe.mit ? "Hauptmuskeln" : "genannt"}${mit?.length ? ` · ${mit.length} Mitspieler` : ""}`;
+  const genanntText = (gruppe, { genannt, mit }) => `${genannt.length} von ${gruppe.muskeln.length} ${gruppe.mit ? "Hauptmuskeln" : "genannt"}${mit?.length ? `, dazu ${mit.length} Mitspieler` : ""}`;
   const idsVonStaemmen = (gruppe, namen) => gruppe.muskeln.filter((m) => namen.includes(m.name)).flatMap((m) => m.ids);
   /** Genanntes leuchtet am Modell auf; nach der Antwort zeigt eine zweite Farbe, was gefehlt hat. */
   function zeigeGenannte(schritt, { genannt, fehlt }, aufgeloest = false) {
@@ -530,7 +528,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     let plan = plane(liste);
     if (!plan.length && nurFeld) plan = plane(null); // im Thema gibt es dazu nichts: querbeet
     if (!plan.length) {
-      meldung.textContent = "Dazu gibt es noch kein Gespräch – wähle ein anderes Thema.";
+      meldung.textContent = "Dazu gibt es noch kein Gespräch. Wähle ein anderes Thema.";
       return;
     }
     atlas.waehle?.(null, { karte: false });
@@ -917,7 +915,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       const abschnitt = bau("section", "pruef-feld");
       abschnitt.dataset.feld = f.feld;
       abschnitt.dataset.sicher = f.sicher ? "ja" : "nein";
-      abschnitt.append(bau("h3", "", f.vorab ? `${f.titel} · schon genannt` : f.nachgehakt ? `${f.titel} · mit Nachhaken` : f.titel));
+      abschnitt.append(bau("h3", "", f.vorab ? `${f.titel}, schon genannt` : f.nachgehakt ? `${f.titel}, mit Nachhaken` : f.titel));
       const ul = bau("ul", "pruef-zeilen");
       if (!f.zeilen.length) ul.append(zeile("luecke", "Dazu gab es keine Antwort."));
       for (const z of f.zeilen) ul.append(zeile(z.art, z.text));
@@ -928,7 +926,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (r.notizen?.length) {
       const n = bau("ul", "pruef-zeilen pruef-vorab");
       n.setAttribute("aria-label", "Schon richtig genannt");
-      for (const x of r.notizen.filter((x) => x.sicher || x.begriffe.length)) n.append(zeile("vorab", `Richtig – gehört ${{ Ursprung: "zum Ursprung", Ansatz: "zum Ansatz", Innervation: "zur Innervation", Funktion: "zur Funktion", Klinik: "zur Klinik" }[x.titel] ?? `zu: ${x.titel}`}: ${x.begriffe.join(", ")} (wird gleich gefragt)`));
+      for (const x of r.notizen.filter((x) => x.sicher || x.begriffe.length)) n.append(zeile("vorab", `Richtig, gehört ${{ Ursprung: "zum Ursprung", Ansatz: "zum Ansatz", Innervation: "zur Innervation", Funktion: "zur Funktion", Klinik: "zur Klinik" }[x.titel] ?? `zu: ${x.titel}`}: ${x.begriffe.join(", ")} (wird gleich gefragt)`));
       box.append(n);
     }
     return box;
@@ -983,7 +981,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
           aus.remove();
           b.remove();
         } else {
-          aus.textContent = e?.code === "rate_limited" ? "Gerade zu viele Anfragen – versuch es später noch einmal." : "Das hat gerade nicht geklappt.";
+          aus.textContent = e?.code === "rate_limited" ? "Gerade zu viele Anfragen. Versuch es später noch einmal." : "Das hat gerade nicht geklappt.";
           b.disabled = false; // später erneut anbieten, nie automatisch wiederholen
         }
       }
@@ -1049,7 +1047,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       const li = bau("li", `pruef-uzeile ${z.status}`);
       li.dataset.status = z.status;
       const text = bau("span", "pruef-uname");
-      text.append(lateinText(z.struktur), bau("small", "", z.status === "sicher" ? STATUS_TEXT.sicher : z.nurNachgehakt ? "mit Nachhaken" : `${STATUS_TEXT[z.status]}${z.luecken.length ? ` · ${z.luecken.join(", ")}` : ""}`));
+      text.append(lateinText(z.struktur), bau("small", "", z.status === "sicher" ? STATUS_TEXT.sicher : z.nurNachgehakt ? "mit Nachhaken" : `${STATUS_TEXT[z.status]}${z.luecken.length ? `: ${z.luecken.join(", ")}` : ""}`));
       li.append(symbol(z.status), text, bau("span", "pruef-upro", `${Math.round(z.anteil * 100)} %`));
       ul.append(li);
     }

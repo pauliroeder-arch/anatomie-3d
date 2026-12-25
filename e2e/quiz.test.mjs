@@ -69,7 +69,7 @@ test("Schalter blendet Suche aus und leert sie", { timeout: 90_000 }, async (t) 
   assert.equal(await seite.locator("#quiz-start").isVisible(), true);
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
   assert.equal(await seite.locator("#quizleiste").getByText("Fortschritt zurücksetzen").count(), 0);
-  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt bleibt in diesem Browser auf diesem Gerät.");
+  assert.equal(await seite.locator("#quiz-hinweis").isHidden(), true); // wo der Lernstand liegt, steht im Info-Blatt
   sauber(geoeffnet);
 });
 
@@ -228,7 +228,7 @@ test("Nerv antippen: Frage nach Name und Muskeln, kein Leck, der Stand zählt Ne
   await seite.keyboard.press("Enter");
   assert.equal(await ergebnis(seite, "name").getAttribute("data-richtig"), "ja");
   assert.equal(await ergebnis(seite, "M").getAttribute("data-richtig"), "ja");
-  assert.match(await ergebnis(seite, "M").innerText(), /✓ richtig · 4 von 8/);
+  assert.match(await ergebnis(seite, "M").innerText(), /✓ richtig, 4 von 8/);
   // Richtiges bleibt eine Zeile; die ganze Lösung steht da, sobald es als falsch gilt
   assert.doesNotMatch(await ergebnis(seite, "M").innerText(), /Lösung/);
   await ergebnis(seite, "M").getByRole("button", { name: "doch falsch" }).click();
@@ -440,7 +440,7 @@ test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000
     await antworte(seite);
   }
   await warteFrage(seite);
-  assert.equal(await stand(seite), `Wiederholung · noch 1 · 9 von ${N} geschafft`);
+  assert.equal(await stand(seite), `Wiederholung, noch 1 · 9 von ${N} geschafft`);
   // Dieselbe Struktur; links oder rechts wird neu gewürfelt.
   assert.equal(schluessel(NACH_ID.get(await aktuelleId(seite))), schluessel(NACH_ID.get(ersteId)));
   await antworte(seite);
@@ -492,12 +492,12 @@ test("Selbstbewertung: Vorgabe, Wahl, „Nochmal“ lässt eine richtige Frage w
   await seite.getByRole("button", { name: "Nochmal" }).click();
   await weiter(seite);
   await warteFrage(seite);
-  assert.match(await stand(seite), /^Wiederholung · noch 2 /);
+  assert.match(await stand(seite), /^Wiederholung, noch 2 /);
   // falsche kommen wieder (mit der Vorgabe „Nochmal“), die zuletzt richtig + „Gut“ ist dann durch
   await antwortFalsch();
   await weiter(seite);
   await warteFrage(seite);
-  assert.match(await stand(seite), /^Wiederholung · noch 1 /);
+  assert.match(await stand(seite), /^Wiederholung, noch 1 /);
   await seite.locator("#quiz-feld-name").fill(NACH_ID.get(await aktuelleId(seite)).latein);
   await seite.keyboard.press("Enter");
   await seite.getByRole("button", { name: "Weiter" }).click();
@@ -591,11 +591,11 @@ test("Gespeicherter Stand erscheint", { timeout: 90_000 }, async (t) => {
   sauber(geoeffnet);
 });
 
-test("Ohne Speicher: Hinweis, Runde läuft", { timeout: 90_000 }, async (t) => {
+test("Ohne Speicher: Runde läuft, ohne Dauerhinweis", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffneRunde(t, { speicher: false });
   const { seite } = geoeffnet;
   await startRunde(seite);
-  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt bleibt in diesem Browser auf diesem Gerät.");
+  assert.equal(await seite.locator("#quiz-hinweis").isHidden(), true); // wo der Lernstand liegt, steht im Info-Blatt
   assert.equal(await stand(seite), `Frage 1 von 10 · 0 von ${N} geschafft`);
   await antworte(seite);
   await warteFrage(seite);

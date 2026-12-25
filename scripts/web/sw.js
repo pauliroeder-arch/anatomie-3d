@@ -1,13 +1,12 @@
 // Service Worker der Web-Ausgabe: Seite netzzuerst, Modelle und three.js nach Inhalt versioniert aus dem Speicher.
-// scripts/web.mjs setzt PLAN davor: { bau, seite, drei, kern, modelle, klein, schrift }. Entwurf: docs/superpowers/specs/2026-12-22-offline-design.md
+// scripts/web.mjs setzt PLAN davor: { bau, seite, drei, kern, modelle, klein }. Entwurf: docs/superpowers/specs/2026-12-22-offline-design.md
 // Regel: Jeder Speicherzugriff darf scheitern (voll, gesperrt); dann antwortet das Netz wie ohne Service Worker.
 const BASIS = self.registration.scope;
 // github.io teilt sich die Speicher aller Projektseiten: Namen tragen den Pfad, gelöscht wird nur, was so beginnt.
 const VORSATZ = `lernatlas:${new URL(BASIS).pathname}:`;
 const SEITE = `${VORSATZ}seite:${PLAN.bau}`;
 const INHALT = `${VORSATZ}inhalt`; // Schlüssel ist die Adresse samt Prüfsumme bzw. Versionsnummer: nie zweideutig
-const SCHRIFT = `${VORSATZ}schrift`;
-const SCHRIFT_CSS = new URL(PLAN.schrift).href;
+
 const FRIST = 3000; // ms: so lange darf das Netz für die Seite brauchen, bevor die gespeicherte kommt
 
 const voll = (pfad) => new URL(pfad, BASIS).href;
@@ -71,7 +70,7 @@ async function installiere() {
 self.addEventListener("activate", (ereignis) => ereignis.waitUntil(raeumeAuf().catch(() => {}).then(() => self.clients.claim())));
 async function raeumeAuf() {
   for (const name of await caches.keys()) {
-    if (name.startsWith(VORSATZ) && ![SEITE, INHALT, SCHRIFT].includes(name)) await caches.delete(name);
+    if (name.startsWith(VORSATZ) && ![SEITE, INHALT].includes(name)) await caches.delete(name);
   }
   const inhalt = await caches.open(INHALT);
   for (const anfrage of await inhalt.keys()) if (!EIGENE.has(anfrage.url)) await inhalt.delete(anfrage);
@@ -83,7 +82,6 @@ self.addEventListener("message", (ereignis) => {
   if (typ === "uebernimm") ereignis.waitUntil(uebernimm(bau));
   if (typ === "stand") ereignis.waitUntil(stand(bau).then(antworte));
   if (typ === "lade" && EIGENE.has(url)) ereignis.waitUntil(hole(url).then(() => antworte({ ok: true }), () => antworte({ ok: false })));
-  if (typ === "schrift") ereignis.waitUntil(holeSchrift().catch(() => {}));
 });
 /** Sofort übernehmen nur auf Wunsch der Seite desselben Baus und wenn kein anderer Tab offen ist: ein Tab mit der alten
  *  Seite verlöre sonst seine Modelle. Sonst übernimmt der Browser von selbst, sobald alle Tabs zu sind. */
@@ -109,10 +107,6 @@ self.addEventListener("fetch", (ereignis) => {
     return ereignis.respondWith(modell(anfrage, ereignis));
   } else if (DREI.has(url.href)) {
     return ereignis.respondWith(ausSpeicher(INHALT, url.href).then((da) => da ?? fetch(anfrage)));
-  } else if (url.href === SCHRIFT_CSS) {
-    return ereignis.respondWith(schriftCss(anfrage));
-  } else if (url.origin === "https://fonts.gstatic.com") {
-    return ereignis.respondWith(ausSpeicher(SCHRIFT, url.href).then((da) => da ?? fetch(anfrage)));
   }
   if (KLEIN.includes(url.href)) ereignis.respondWith(fetch(anfrage).catch(async (fehler) => (await ausSpeicher(SEITE, url.href)) ?? Promise.reject(fehler)));
 });
@@ -162,24 +156,4 @@ async function modell(anfrage, ereignis) {
     },
   });
   return new Response(strom, { headers: netz.headers });
-}
-
-/** Die Schrift-CSS hält das erste Bild auf: aus dem Speicher, sonst höchstens FRIST lang warten, dann ohne Schrift. */
-async function schriftCss(anfrage) {
-  const da = await ausSpeicher(SCHRIFT, anfrage.url);
-  if (da) return da;
-  const netz = await Promise.race([fetch(anfrage).catch(() => null), pause(FRIST)]);
-  return netz ?? new Response("", { headers: { "content-type": "text/css" } });
-}
-async function holeSchrift() {
-  if (await ausSpeicher(SCHRIFT, SCHRIFT_CSS)) return;
-  const antwort = await fetch(SCHRIFT_CSS, { mode: "cors", credentials: "omit" });
-  if (!antwort.ok) return;
-  const css = await antwort.clone().text();
-  const speicher = await caches.open(SCHRIFT);
-  // Nur die lateinischen Schnitte (unicode-range ab U+0000); alles andere fällt offline auf die Ersatzschrift zurück.
-  const bloecke = (css.match(/@font-face\s*{[^}]*}/g) ?? []).filter((b) => /unicode-range:\s*U\+0000/i.test(b));
-  const adressen = new Set(bloecke.flatMap((b) => b.match(/https:\/\/fonts\.gstatic\.com\/[^)"']+/g) ?? []));
-  for (const url of adressen) await speicher.add(new Request(url, { mode: "cors", credentials: "omit" }));
-  await speicher.put(SCHRIFT_CSS, antwort);
 }

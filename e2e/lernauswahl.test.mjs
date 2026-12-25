@@ -118,7 +118,7 @@ test("Lernauswahl: Fälliges außerhalb ruht und wird genannt; „Was davon?“ 
   await oeffneBlatt(seite);
   assert.match(await seite.locator(".heute-haupt").textContent(), /3 fällig/);
   await waehleThemen(seite, "huefte", "muskeln");
-  assert.equal(await auswahlZeile(seite), "Hüfte & Becken · nur Muskeln");
+  assert.equal(await auswahlZeile(seite), "Hüfte & Becken: nur Muskeln");
   assert.equal(await seite.locator("#heute-auswahl .heute-sub").textContent(), "3 Fällige außerhalb ruhen");
   await seite.locator("#heute-auswahl > summary").click();
   await seite.locator('[data-fokus="auswahl-muskeln"]').click();
@@ -159,7 +159,7 @@ test("Alle drei Gruppen mit ihren Kacheln auf einen Blick (393×852); ohne Stoff
   await oeffneBlatt(seite);
   const kacheln = await seite.evaluate(() => {
     const unten = document.getElementById("heute-inhalt").getBoundingClientRect().bottom;
-    return [...document.querySelectorAll(".heute-artgruppe")].map((a) => [a.querySelector("h3").textContent, [...a.querySelectorAll(".heute-art")].map((k) => k.dataset.fokus + (k.getBoundingClientRect().bottom > unten + 1 ? " (verdeckt)" : ""))]);
+    return [...document.querySelectorAll(".heute-arten")].map((a) => [a.getAttribute("aria-label"), [...a.querySelectorAll(".heute-art")].map((k) => k.dataset.fokus + (k.getBoundingClientRect().bottom > unten + 1 ? " (verdeckt)" : ""))]);
   });
   assert.deepEqual(kacheln, [["Für die Prüfung", ["pruefung", "faelle"]], ["Am Modell zeigen", ["ansaetze", "seiten", "tasten", "bewegung"]], ["Spielen", ["werbinich", "puzzle"]]]);
   await waehleThemen(seite, "kopf");

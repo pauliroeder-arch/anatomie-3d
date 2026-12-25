@@ -129,7 +129,7 @@ test("Kapitel: alle zusammen und je Region", () => {
   const [alle, ...regionen] = kapitelWerBinIch(VORRAT);
   assert.deepEqual([alle.id, alle.schluessel.length], ["werbinich|alle", VORRAT.length]);
   assert.equal(regionen.reduce((n, k) => n + k.schluessel.length, 0), VORRAT.length);
-  assert.ok(regionen.every((k) => k.titel === `Wer bin ich? · ${k.region}`));
+  assert.ok(regionen.every((k) => k.titel === `Wer bin ich? ${k.region}`));
   assert.deepEqual(kapitelWerBinIch([]), []);
 });
 

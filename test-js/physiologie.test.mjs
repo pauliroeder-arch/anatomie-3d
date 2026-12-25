@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { lunge, rippen, zwerchfell } from "../app/js/physiologie-koerper.js";
 import * as protein from "../app/js/physiologie-protein.js";
-import { davor, ebenenFuer, fettTeile, ladeLektionen, laenge, nachGruppen, nachher, normalisiere, werteWahl } from "../app/js/physiologie.js";
+import { davor, ebenenFuer, fettTeile, ladeLektionen, nachGruppen, nachher, normalisiere, werteWahl } from "../app/js/physiologie.js";
 import { BESCHRIFTBAR, BEWEGUNGSNAMEN, zustand } from "../app/js/physiologie-schema.js";
 import { leuchtet } from "../app/js/physiologie-signal.js";
 import { DATEIEN_DER_EBENE, MODELLE } from "../app/js/modell.js";
@@ -30,10 +30,8 @@ test("main.js lädt die Filme im Hintergrund, der Start wartet nicht darauf", as
   assert.ok(!/await import\("\.\/physiologie\.js"\)/.test(main));
 });
 
-test("Übersicht: Gruppen in der Reihenfolge der Daten, Länge mit der Zeit zum Lesen", () => {
+test("Übersicht: Gruppen in der Reihenfolge der Daten", () => {
   assert.deepEqual(nachGruppen([{ id: "a", gruppe: "X" }, { id: "b", gruppe: "Y" }, { id: "c", gruppe: "X" }]).map(([g, l]) => [g, l.map((x) => x.id)]), [["X", ["a", "c"]], ["Y", ["b"]]]);
-  assert.equal(laenge({ schritte: [{ dauer: 1000 }] }), "1 Schritte · etwa 1 Minute");
-  assert.equal(laenge({ schritte: Array(16).fill({ dauer: 2000 }) }), "16 Schritte · etwa 2 Minuten");
   for (const l of lektionen) assert.ok(l.gruppe && l.ablauf && l.titel, l.id);
 });
 

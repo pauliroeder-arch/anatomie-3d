@@ -65,8 +65,8 @@ test("Termin eintragen: Vorschau rechnet mit, Speichern zeigt die Portion, die R
   const jeTag = Math.ceil(arm / 45);
   assert.match(await seite.locator("#heute-termin .termin-vorschau").innerText(), new RegExp(`^${arm} noch nie gefragt, das sind etwa ${jeTag} neue am Tag\\.$`));
   await seite.locator("[data-fokus=termin-sichern]").click();
-  assert.match(await seite.locator("#heute-termin > summary").innerText(), /^Prüfung am Mo\., 1\. Februar · Arm$/);
-  assert.equal(await seite.locator(".heute-faellig p").innerText(), `Noch 48 Tage · heute ${jeTag} neue`);
+  assert.match(await seite.locator("#heute-termin > summary").innerText(), /^Prüfung am Mo\., 1\. Februar, Arm$/);
+  assert.equal(await seite.locator(".heute-faellig p").innerText(), `Noch 48 Tage: heute ${jeTag} neue`);
   assert.deepEqual(await gespeichert(seite), { tag: HEUTE + 48, stoff: ["obere"], skript: true, z: FEST });
   await seite.reload();
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
@@ -83,7 +83,7 @@ test("Portion geschafft: „Fertig für heute“ mit leisem Angebot zum Vorziehe
   const bein = DATEN.find((s) => s.typ === "muskel" && s.im_skript !== false && gruppeVon(s) === "untere");
   const g = await oeffne(t, { heute: { ...mitTermin(48, { stoff: ["obere"] }), neu: { tag: HEUTE, n: 50 } }, karten: { [schluessel(bein)]: { fach: 1, faellig: HEUTE, z: 1 } } });
   assert.equal(await g.seite.locator("#heute-fertig").innerText(), "Fertig für heute");
-  assert.equal(await g.seite.locator(".heute-faellig p").innerText(), "Noch 48 Tage · die Portion für heute ist geschafft");
+  assert.equal(await g.seite.locator(".heute-faellig p").innerText(), "Noch 48 Tage: die Portion für heute ist geschafft");
   await g.seite.locator("#heute-noch", { hasText: "10 neue Fragen vorziehen" }).click();
   await g.seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.match(await g.seite.locator("#quiz-stand").textContent(), /Frage 1 von 10\b/);
@@ -94,8 +94,8 @@ test("Zwei Tage vorher: nichts Neues, die wackligsten Karten zum Auffrischen; L�
   const drei = vorrat(DATEN.filter((s) => s.typ === "knochen" && s.im_skript !== false), ALLE).slice(0, 3).map((e) => e.schluessel);
   const g = await oeffne(t, { heute: mitTermin(2), karten: Object.fromEntries(drei.map((k) => [k, { fach: 4, faellig: HEUTE + 5, z: 1 }])) });
   const { seite } = g;
-  assert.equal(await seite.locator(".heute-faellig p").innerText(), "Noch 2 Tage · jetzt nur noch wiederholen");
-  assert.equal(await seite.locator("#heute-auffrischen").innerText(), "Auffrischen · 3 Fragen");
+  assert.equal(await seite.locator(".heute-faellig p").innerText(), "Noch 2 Tage: jetzt nur noch wiederholen");
+  assert.equal(await seite.locator("#heute-auffrischen").innerText(), "3 Fragen auffrischen");
   await seite.locator("#heute-termin > summary").click();
   await seite.locator("#heute-termin .heute-leise").click();
   assert.equal(await seite.locator("#heute-termin > summary").innerText(), "Prüfungstermin eintragen");

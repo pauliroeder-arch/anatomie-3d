@@ -478,7 +478,7 @@ function bewegungTreffer(text) {
   return bewegung
     .suche(text)
     .slice(0, 4)
-    .map((b) => ({ id: `${BEWEGUNG_PRAEFIX}${b.id}`, latein: `${bewegungName(b)} · ${gelenkName(b)}`, deutsch: "Bewegung", typ: "bewegung", gruppe: "Bewegungen" }));
+    .map((b) => ({ id: `${BEWEGUNG_PRAEFIX}${b.id}`, latein: `${bewegungName(b)}, ${gelenkName(b)}`, deutsch: "Bewegung", typ: "bewegung", gruppe: "Bewegungen" }));
 }
 
 const passtZurRegion = (id) => (ausZusatz(id) ? inGruppe(ausZusatz(id), region) : inRegion(atlas.struktur(id) ?? {}, region));

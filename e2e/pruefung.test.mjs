@@ -55,7 +55,7 @@ async function startePruefung(seite, { dauer = 5 } = {}) {
   await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
   await seite.locator("#pruefung.da").waitFor();
   await seite.locator("[data-thema=kapitel]").click();
-  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Hüft- und Gesäßmuskeln" });
   await seite.locator(`[data-dauer="${dauer}"]`).click();
   await seite.locator("#pruefung-start").click();
   await seite.locator("#pruefung-frage").waitFor();
@@ -133,7 +133,7 @@ test("Mit nachgebildetem tts und sample: Prüfer spricht, ausführliche Rückmel
   await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
   await seite.locator("#pruefung-spricht").check();
   await seite.locator("[data-thema=kapitel]").click();
-  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Hüft- und Gesäßmuskeln" });
   await seite.locator("#pruefung-start").click();
   await seite.locator("#pruefung-frage").waitFor();
   assert.ok((await seite.evaluate(() => window.__aufrufe.speak)).length >= 1);
@@ -155,7 +155,7 @@ test("Mitnehmen: U, A, I auf „Was ist das?“ genannt – keine Verwechslung, 
   await seite.locator("#heute-chip").click();
   await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
   await seite.locator("[data-thema=kapitel]").click();
-  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Hüft- und Gesäßmuskeln" });
   await seite.locator("#pruefung-start").click();
   await seite.locator("#pruefung-frage").waitFor();
   // erste Frage ist „Was ist das?“; die Karte des gefragten Muskels liefert die Antwort auf U, A und I
@@ -195,7 +195,7 @@ for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 37
     await seite.locator("#heute-chip").click();
     await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
     await seite.locator("[data-thema=kapitel]").click();
-    await seite.locator("#pruefung-kapitel").selectOption({ label: "Knochen · Becken" });
+    await seite.locator("#pruefung-kapitel").selectOption({ label: "Knochen: Becken" });
     await seite.locator("#pruefung-start").click();
     await seite.locator("#pruefung-frage").waitFor();
     const pruefe = async (phase) => {
@@ -368,7 +368,7 @@ for (const [name, breite, hoehe] of [["iPhone hoch", 390, 844], ["iPhone SE", 37
     assert.equal(await seite.locator("#pruefung-spricht").count(), 0);
     await seite.locator("#pruefung-zaehlt").uncheck();
     await seite.locator("[data-thema=kapitel]").click();
-    await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Hüft- und Gesäßmuskeln" });
+    await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Hüft- und Gesäßmuskeln" });
     await seite.locator('[data-dauer="30"]').click();
     const rollt = await seite.locator("#pruefung-inhalt").evaluate((k) => k.scrollHeight - k.clientHeight);
     assert.ok(rollt <= 1, `alles ohne Rollen zu sehen, ${rollt} px zu viel`);
@@ -436,7 +436,7 @@ test("Aufzählen: Genanntes leuchtet beim Tippen auf, danach steht da, was fehlt
     window.__atlas.pruefung.oeffne();
   });
   await seite.locator("[data-thema=kapitel]").click();
-  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Adduktoren" });
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Adduktoren" });
   await seite.locator('[data-dauer="5"]').click();
   await seite.locator("#pruefung-start").click();
   for (let i = 0; i < 12 && !/^Zählen Sie auf/.test(await seite.locator("#pruefung-frage").innerText()); i++) {
@@ -498,7 +498,7 @@ test("Gespräch: Erzählen lässt Marken angehen, halbe Antwort bringt eine Rüc
   await seite.locator("#pruefung-antwort").fill(await zeile("A"));
   await seite.locator("#pruefung-antworten").click();
   await seite.locator("#pruefung-rueck").waitFor();
-  assert.match(await seite.locator("#pruefung-rueck").innerText(), /Ansatz · mit Nachhaken/i);
+  assert.match(await seite.locator("#pruefung-rueck").innerText(), /Ansatz, mit Nachhaken/i);
   await seite.locator("#pruefung-weiter").click();
 
   for (let i = 0; i < 60 && !(await seite.evaluate(() => window.__atlas.pruefung.aktuell()?.zugabe)); i++) await ueberspringe();
@@ -529,7 +529,7 @@ test("Bewegung: „Welche Muskeln arbeiten bei …?“ zählt Hauptmuskeln, Mits
   assert.equal(await seite.locator("#pruefung-frage").innerText(), "Welche Muskeln arbeiten bei der Flexion im Hüftgelenk?");
   assert.equal(await seite.locator("#pruefung-genannt").innerText(), "0 von 3 Hauptmuskeln");
   await seite.locator("#pruefung-antwort").fill("Iliopsoas, Rectus femoris, Sartorius");
-  assert.equal(await seite.locator("#pruefung-genannt").innerText(), "3 von 3 Hauptmuskeln · 1 Mitspieler");
+  assert.equal(await seite.locator("#pruefung-genannt").innerText(), "3 von 3 Hauptmuskeln, dazu 1 Mitspieler");
   await seite.locator("#pruefung-antworten").click();
   assert.match(await seite.locator("#pruefung-rueck").innerText(), /Auch richtig: M\.\ssartorius hilft mit/);
   assert.equal(await seite.locator("#pruefung-rueck .pruef-feld").getAttribute("data-sicher"), "ja");
@@ -791,7 +791,7 @@ for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 56
     assert.deepEqual(await seite.evaluate(() => window.__rollen), [], "die Farben enden mit der Frage");
     if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
     const zeile = seite.locator(".pruef-uzeile", { hasText: "M. semitendinosus" });
-    assert.match(await zeile.innerText(), /lückenhaft · Unterschiede/);
+    assert.match(await zeile.innerText(), /lückenhaft: Unterschiede/);
     await seite.waitForFunction(() => localStorage.getItem("atlas.lernstand.v1"));
     assert.equal(await seite.evaluate(() => localStorage.getItem("atlas.lernstand.v1").includes("paar:")), false, "keine eigene Karteikarte");
     assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), false, "Ebenen wie vorher");
@@ -805,7 +805,7 @@ test("Zwei Muskeln vergleichen: im Kapitel nur Paare daraus, in fünf Minuten ke
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
   await seite.locator("[data-zweit=ja]").click();
   await seite.locator("[data-thema=kapitel]").click();
-  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Schultergelenkmuskeln" });
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Schultergelenkmuskeln" });
   await seite.locator('[data-dauer="15"]').click();
   await seite.locator("#pruefung-start").click();
   await seite.locator("#pruefung-frage").waitFor();
@@ -914,7 +914,7 @@ async function bisVerlauf(seite, { zuZweit = false } = {}) {
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
   if (zuZweit) await seite.locator("[data-zweit=ja]").click();
   await seite.locator("[data-thema=kapitel]").click();
-  const nerven = await seite.locator("#pruefung-kapitel option").evaluateAll((o) => o.map((x) => x.textContent).find((x) => /^Nerven · .*(Arm|brachialis)/.test(x)));
+  const nerven = await seite.locator("#pruefung-kapitel option").evaluateAll((o) => o.map((x) => x.textContent).find((x) => /^Nerven: .*(Arm|brachialis)/.test(x)));
   await seite.locator("#pruefung-kapitel").selectOption({ label: nerven });
   await seite.locator('[data-dauer="10"]').click();
   await seite.locator("#pruefung-start").click();

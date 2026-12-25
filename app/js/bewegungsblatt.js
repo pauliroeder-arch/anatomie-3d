@@ -24,16 +24,16 @@ export async function ladeBewegungen(dokument, holen = (adresse) => fetch(adress
 }
 
 const STIL = `
-.karte[data-bewegung] { max-height: min(42svh, 26rem); padding: 14px 16px 14px; border-radius: 24px; --ton: var(--eis); }
+.karte[data-bewegung] { max-height: min(42svh, 26rem); padding: 14px 16px 14px; border-radius: 24px; --ton: var(--an); }
 .karte[data-bewegung="ergebnis"] { max-height: min(60svh, 31rem); }
 .karte[data-bewegung]::before { display: none; }
 .karte[data-bewegung] { hyphens: manual; }
 .karte[data-bewegung] h2:focus-visible { outline: none; }
 .karte[data-bewegung] .karte-kopf { grid-template-columns: minmax(0, 1fr) auto; }
 .karte[data-bewegung] h2 { font-size: 21px; line-height: 1.2; }
-.heute-zeile[data-ebene="bewegung"], .heute-gruppe[data-ebene="bewegung"] { --ton: var(--eis); }
+.heute-zeile[data-ebene="bewegung"], .heute-gruppe[data-ebene="bewegung"] { --ton: var(--an); }
 .bw-zahl { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; margin: 10px 0 2px; }
-.bw-gross { font: 700 40px/1 var(--ui); letter-spacing: -.02em; color: var(--eis); font-variant-numeric: tabular-nums slashed-zero; }
+.bw-gross { font: 700 40px/1 var(--ui); letter-spacing: -.02em; color: var(--an); font-variant-numeric: tabular-nums; }
 .bw-spanne { color: var(--text); font-size: 15px; font-weight: 600; }
 .bw-leise { color: var(--leise); font-size: 14px; margin: 4px 0 0; }
 .bw-ohne { margin: 10px 0 2px; padding: 8px 12px; border-radius: 14px; background: var(--glas-hell); color: var(--leise); font-size: 14.5px; }
@@ -46,36 +46,36 @@ const STIL = `
 .bw-info strong { font-weight: 600; }
 .bw-aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .bw-aktionen button, .bw-knopf { min-height: 44px; }
-.bw-haupt { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
+.bw-haupt { color: var(--voll-text); background: var(--voll); border-color: transparent; }
 .bw-haupt:hover { background: #a9dcf8; }
 .bw-haupt:disabled { opacity: .45; cursor: default; }
 .bw-quellen { margin-top: 12px; font-size: 13.5px; color: var(--leise); }
 .bw-quellen summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--text); }
 .bw-quellen ul { margin: 0 0 4px; padding-left: 18px; display: grid; gap: 6px; }
-.bw-quellen a { color: var(--eis); overflow-wrap: anywhere; }
+.bw-quellen a { color: var(--an); overflow-wrap: anywhere; }
 .bw-quellen-hinweis { margin: 0 0 6px; }
 .bw-liste { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 .bw-liste button { width: 100%; justify-content: space-between; display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 14px; white-space: normal; }
 .bw-liste .bw-zeile-name { font-weight: 600; min-width: 0; }
-.bw-liste .bw-zeile-wert { color: var(--leise); font-weight: 500; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums slashed-zero; }
-.bw-liste h3 { margin: 10px 0 0; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.bw-liste .bw-zeile-wert { color: var(--leise); font-weight: 500; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bw-liste h3 { margin: 10px 0 0; font: 600 14px/1.25 var(--ui); color: var(--leise); }
 .bw-frage { margin: 4px 0 0; font: 600 18px/1.3 var(--ui); }
-.bw-zaehler { margin: 8px 0 0; color: var(--leise); font-size: 14.5px; font-variant-numeric: tabular-nums slashed-zero; }
+.bw-zaehler { margin: 8px 0 0; color: var(--leise); font-size: 14.5px; font-variant-numeric: tabular-nums; }
 .bw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.bw-chips button[aria-pressed="true"], .bw-chips button[aria-checked="true"] { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
+.bw-chips button[aria-pressed="true"], .bw-chips button[aria-checked="true"] { color: var(--an); background: var(--an-grund); }
 .bw-chips button[data-richtig="ja"] { color: #08210f; background: var(--richtig); border-color: transparent; }
 .bw-chips button[data-richtig="nein"] { color: #2a0b07; background: var(--falsch); border-color: transparent; }
 .bw-auswahl { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; max-height: 10.5rem; overflow-y: auto; overscroll-behavior: contain; }
 .bw-auswahl button { min-height: 44px; font-weight: 500; font-size: 14px; white-space: normal; text-align: left; padding: 6px 12px; line-height: 1.25; }
-.bw-auswahl button[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
+.bw-auswahl button[aria-pressed="true"] { color: var(--an); background: var(--an-grund); }
 .bw-wertung { margin: 6px 0 0; display: grid; gap: 4px; font-size: 15px; }
 .bw-wertung p { margin: 0; }
 .bw-wertung .bw-gut { color: var(--richtig); font-weight: 600; }
 .bw-wertung .bw-schlecht { color: var(--falsch); font-weight: 600; }
 .bw-noten { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .bw-noten button { min-width: 44px; padding: 0 12px; font-size: 14px; }
-.bw-noten button[aria-checked="true"] { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
-.bw-runde { color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums slashed-zero; margin: 0 0 2px; }
+.bw-noten button[aria-checked="true"] { color: var(--an); background: var(--an-grund); }
+.bw-runde { color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums; margin: 0 0 2px; }
 @media (min-width: 900px) and (min-height: 501px) { .karte[data-bewegung], .karte[data-bewegung="ergebnis"] { max-height: none; border-radius: 0 0 28px 28px; } }
 @media (orientation: landscape) and (max-height: 500px) { .karte[data-bewegung] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); } .bw-gross { font-size: 36px; } }
 @media (prefers-reduced-motion: reduce) { .karte[data-bewegung] { animation: none; } }
@@ -312,7 +312,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       infoZeile.replaceChildren();
       const name = neu("strong", "", s.latein);
       name.lang = "la";
-      infoZeile.append(name, dokument.createTextNode(rolle ? ` · ${ROLLEN[rolle].text}${rolle === "agonist1" && b.rang?.["1"] ? " (Rang 1)" : ""}` : " · gehört nicht zu dieser Bewegung"));
+      infoZeile.append(name, dokument.createTextNode(rolle ? `: ${ROLLEN[rolle].text}${rolle === "agonist1" && b.rang?.["1"] ? " (Rang 1)" : ""}` : " gehört nicht zu dieser Bewegung"));
     });
   }
 
@@ -327,13 +327,13 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       const farbe = neu("span", "bw-farbe");
       farbe.dataset.rolle = g;
       farbe.setAttribute("aria-hidden", "true");
-      li.append(farbe, dokument.createTextNode(`${text} · ${n(g)}`));
+      li.append(farbe, dokument.createTextNode(`${text}: ${n(g)}`));
       ul.append(li);
     }
     return ul;
   }
   function zahlBlock(b) {
-    if (b.normwert === null) return neu("p", "bw-ohne", "Kein belegter Normwert – die Muskeln stehen trotzdem fest.");
+    if (b.normwert === null) return neu("p", "bw-ohne", "Kein belegter Normwert. Die Muskeln stehen trotzdem fest.");
     const z = neu("div", "bw-zahl");
     const g = neu("span", "bw-gross", `${b.normwert}°`);
     g.setAttribute("aria-label", `Normwert ${b.normwert} Grad`);
@@ -375,7 +375,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     const gegen = gegenbewegungVon(alle, b);
     zeigeKarte((karte) => {
       const e = ebeneVon(b);
-      karte.replaceChildren(kopf(bewegungName(b), `${gelenkName(b)}${e && b.normwert !== null ? ` · ${e.name}` : ""}`));
+      karte.replaceChildren(kopf(bewegungName(b), `${gelenkName(b)}${e && b.normwert !== null ? `, ${e.name}` : ""}`));
       if (ergebnis) karte.append(ergebnis.oben);
       karte.append(zahlBlock(b));
       if (b.ausgangsstellung && !ergebnis) karte.append(neu("p", "bw-leise", `Ausgangsstellung: ${b.ausgangsstellung}`));
@@ -524,7 +524,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     fortschritt.meldeAntwort?.({ kapitel, richtig });
     let note = vorgabe(richtig);
     const block = neu("div", "bw-wertung");
-    block.append(neu("p", richtig ? "bw-gut" : "bw-schlecht", richtig ? "Richtig – alle Hauptmuskeln gefunden." : aufgegeben ? "Hier die Lösung." : "Noch nicht ganz."));
+    block.append(neu("p", richtig ? "bw-gut" : "bw-schlecht", richtig ? "Richtig, alle Hauptmuskeln gefunden." : aufgegeben ? "Hier die Lösung." : "Noch nicht ganz."));
     if (!aufgegeben) {
       const ago = w.treffer.length + w.fehlend.length;
       block.append(neu("p", "", `Hauptmuskeln: ${w.treffer.length} von ${ago}`));
@@ -643,7 +643,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
         gruppe,
         (o) => {
           const ok = o === gruppe;
-          rueckmeldung.textContent = ok ? "Richtig." : `Nein – ${muskelName(key)} ist ein ${text[gruppe]}.`;
+          rueckmeldung.textContent = ok ? "Richtig." : `Nein, ${muskelName(key)} ist ein ${text[gruppe]}.`;
           fortschritt.meldeAntwort?.({ kapitel: `bewegungen|${gelenkName(b).replace(/ \(.+\)$/, "")}`, richtig: ok });
           viewer()?.zeigeRollen?.(rollenVon(b));
           return ok;
@@ -661,14 +661,14 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     const c = normwertChips(alle, b, zufall);
     stoppe3d();
     zeigeKarte((karte) => {
-      karte.replaceChildren(kopf("Wie weit geht das Gelenk?", `${gelenkName(b)} · ${bewegungName(b)}`));
+      karte.replaceChildren(kopf("Wie weit geht das Gelenk?", `${gelenkName(b)}, ${bewegungName(b)}`));
       const { wrap, rueckmeldung } = antwortChips(
         `Wie groß ist der Normwert der ${bewegungName(b)}?`,
         c.werte,
         b.normwert,
         (w) => {
           const ok = normwertRichtig(b, w);
-          rueckmeldung.textContent = ok ? `Richtig – Normwert ${b.normwert}°.` : `Nein – Normwert ${b.normwert}°, Spanne ${b.spanne?.[0] ?? b.normwert}–${b.spanne?.[1] ?? b.normwert}°.`;
+          rueckmeldung.textContent = ok ? `Richtig. Normwert ${b.normwert}°.` : `Nein. Normwert ${b.normwert}°, Spanne ${b.spanne?.[0] ?? b.normwert}–${b.spanne?.[1] ?? b.normwert}°.`;
           fortschritt.meldeAntwort?.({ kapitel: `bewegungen|${gelenkName(b).replace(/ \(.+\)$/, "")}`, richtig: ok });
           return ok;
         },

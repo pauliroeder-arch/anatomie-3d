@@ -3,11 +3,9 @@
 // Was darunter liegt, bleibt, wie es war: Karte und Blick kehren mit „Anatomiemodell“ wieder. Texte nur per textContent.
 const GESEHEN = "atlas.willkommen.gesehen"; // derselbe Merker wie früher beim Willkommen: Neue lesen einmal, woher die Inhalte sind
 
-/** Zeile unter „Quiz und Üben“. `stand`: { faellig, hatDaten } oder null, solange die Inhalte laden. */
+/** Zahl neben „Quiz und Üben“, nur wenn etwas fällig ist. `stand`: { faellig } oder null, solange die Inhalte laden. */
 export function uebenZeile(stand) {
-  if (!stand || (!stand.faellig && !stand.hatDaten)) return "Abfragen, Prüfung, Spiele";
-  if (!stand.faellig) return "Heute ist nichts fällig";
-  return stand.faellig === 1 ? "1 Frage ist heute fällig" : `${stand.faellig} Fragen sind heute fällig`;
+  return stand?.faellig ? `${stand.faellig} fällig` : "";
 }
 
 export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fenster = window }) {

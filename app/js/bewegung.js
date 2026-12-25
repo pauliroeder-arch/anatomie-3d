@@ -139,7 +139,7 @@ export function bewerteMuskeln(b, gewaehlt, schluesselVonId, name = (key) => key
   const bonus = g.filter((k) => rollen.synergist.has(k));
   const gegen = g.filter((k) => rollen.antagonist.has(k));
   const fremd = g.filter((k) => !rollen.agonist.has(k) && !rollen.synergist.has(k) && !rollen.antagonist.has(k));
-  const erklaerungen = gegen.map((k) => `${name(k)} arbeitet gegen die Bewegung – Gegenspieler.`);
+  const erklaerungen = gegen.map((k) => `${name(k)} ist ein Gegenspieler und arbeitet gegen die Bewegung.`);
   return {
     richtig: fehlend.length === 0 && gegen.length === 0 && fremd.length === 0 && treffer.length > 0,
     treffer,
@@ -301,7 +301,7 @@ export function kapitelBewegungen(alle) {
   const karte = new Map();
   for (const b of alle) {
     const name = gelenkName(b).replace(/ \(.+\)$/, "");
-    if (!karte.has(name)) karte.set(name, { id: `bewegungen|${name}`, ebene: "bewegung", region: name, titel: `Bewegungen · ${name}`, schluessel: [], ids: [] });
+    if (!karte.has(name)) karte.set(name, { id: `bewegungen|${name}`, ebene: "bewegung", region: name, titel: `Bewegungen: ${name}`, schluessel: [], ids: [] });
     const k = karte.get(name);
     k.schluessel.push(schluesselVon(b.id));
     k.ids.push(b.id);

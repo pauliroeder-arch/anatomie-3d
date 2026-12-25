@@ -6,7 +6,6 @@ import { baueMikrofon, holeDiktat } from "./mikrofon.js";
 import { freierTeil } from "./ueberblick.js";
 import { SPIELE, baueTeile, baueVerzeichnis, erstellePuzzle, puzzleSpeicher, standName, tippText, umfang } from "./puzzle.js";
 
-const ERKLAERUNG = { aufbauen: "Das Modell ist leer. Was du nennst, erscheint an seinem Platz.", abbauen: "Alles steht da. Was du nennst, verschwindet." };
 const STANDARD_ARTEN = ["knochen", "muskeln"];
 const MEINE = "meine", GANZ = "ganz";
 const LEUCHTET_MS = 1600; // so lange leuchtet ein neues Teil
@@ -17,13 +16,13 @@ const STIL = `
 .karte[data-tast="puzzle-wahl"] { max-height: min(74svh, 40rem); }
 .karte[data-tast^="puzzle"] > .puzzle-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 8px; display: grid; gap: 12px; align-content: start; }
 .karte[data-tast^="puzzle"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
-.puzzle-stand { grid-column: 1; margin: 2px 0 0; color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums slashed-zero; }
+.puzzle-stand { grid-column: 1; margin: 2px 0 0; color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums; }
 .puzzle-balken { height: 4px; margin: 8px 0 0; border-radius: 2px; background: var(--haar-2); overflow: hidden; }
-.puzzle-balken i { display: block; height: 100%; border-radius: inherit; background: var(--eis-voll); transition: width 300ms var(--aus); }
+.puzzle-balken i { display: block; height: 100%; border-radius: inherit; background: var(--voll); transition: width 300ms var(--aus); }
 .puzzle-meldung { min-height: 2.5em; margin: 8px 0; font-size: 15px; line-height: 1.25; color: var(--leise); overflow-wrap: break-word; }
 .puzzle-meldung[data-art="da"] { color: var(--text); }
-.puzzle-meldung[data-art="tipp"] { color: var(--eis); }
-.puzzle-meldung em { font: italic 600 17px/1.25 var(--schrift); color: var(--text); }
+.puzzle-meldung[data-art="tipp"] { color: var(--an); }
+.puzzle-meldung em { font: 600 17px/1.25 var(--ui); color: var(--text); }
 .puzzle-eingabe { display: flex; gap: 8px; align-items: center; margin: 0; }
 .puzzle-eingabe .quiz-feld { flex: 1 1 auto; min-width: 0; }
 .puzzle-eingabe .quiz-feld input { height: 44px; }
@@ -31,14 +30,11 @@ const STIL = `
 .puzzle-eingabe button[type="submit"] { flex: none; min-height: 44px; }
 .karte[data-tast^="puzzle"] .tast-aktionen { flex-wrap: nowrap; margin-top: 8px; }
 .karte[data-tast^="puzzle"] .tast-aktionen button { flex: 1 1 auto; padding-inline: 12px; }
-.puzzle-arten { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.puzzle-arten button { min-height: 44px; }
-.puzzle-arten button[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
-.puzzle-rolle h3 { margin: 0 0 6px; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.puzzle-rolle h3 { margin: 0 0 6px; font: 600 14px/1.25 var(--ui); color: var(--leise); }
 .puzzle-rolle p { margin: 0; font-size: 14px; line-height: 1.35; color: var(--leise); }
 .puzzle-rolle .termin-stoff button { min-height: 44px; }
 .puzzle-rolle ul { margin: 0; padding: 0; list-style: none; }
-.puzzle-rolle li { padding: 6px 0; border-top: 1px solid var(--haar); font: italic 600 16px/1.25 var(--schrift); }
+.puzzle-rolle li { padding: 6px 0; border-top: 1px solid var(--haar); font: 600 16px/1.25 var(--ui); }
 /* Handy mit offener Tastatur: Der Platz gehört dem Modell. Die Kopfzeile geht, der Titel ist nur noch zu hören, Schließen steht neben Stand und Meldung. */
 @media (max-width: 899.98px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
   body.tastatur:has(.karte[data-tast="puzzle-spiel"]) .kopf { display: none; }
@@ -157,7 +153,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     };
     const abschnitt = (titel, inhalt) => {
       const a = neu("section");
-      a.append(neu("h3", "", titel), inhalt);
+      a.append(neu("h3", "nur-vorlesen", titel), inhalt);
       return a;
     };
     const u = umfangDer(wahl);
@@ -166,8 +162,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     const angefangen = schon > 0 && schon < u.teile.length;
     const rolle = neu("div", "puzzle-rolle");
     rolle.append(
-      tasten([["aufbauen", "Aufbauen"], ["abbauen", "Abbauen"]], (id) => wahl.spiel === id, (id) => setze(id, { spiel: id }), "puzzle-arten"),
-      neu("p", "", ERKLAERUNG[wahl.spiel]),
+      tasten([["aufbauen", "Aufbauen"], ["abbauen", "Abbauen"]], (id) => wahl.spiel === id, (id) => setze(id, { spiel: id }), "schiene"),
       abschnitt("Thema", tasten([...(hatThemen() ? [[MEINE, "Meine Auswahl"]] : []), ...THEMEN.map((t) => [t.id, t.titel]), [GANZ, "Ganzer Körper"]], (id) => wahl.thema === id, (id) => setze(id, { thema: id }))),
       abschnitt("Was gehört dazu?", tasten(ARTEN, (id) => wahl.arten.includes(id), (id) => setze(id, { arten: ARTEN.map(([a]) => a).filter((a) => (a === id) !== wahl.arten.includes(a)) }))),
     );
@@ -229,7 +224,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     const { puzzle, spiel, titel } = lauf;
     const { da, von } = puzzle.stand();
     const verb = spiel === "aufbauen" ? "Einsetzen" : "Wegnehmen";
-    lauf.stand = neu("p", "puzzle-stand", `${da} von ${von} · ${titel}`);
+    lauf.stand = neu("p", "puzzle-stand", `${titel}: ${da} von ${von}`);
     lauf.balken = neu("i");
     lauf.balken.style.width = `${(100 * da) / von}%`;
     const balken = neu("div", "puzzle-balken");
@@ -268,7 +263,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
   }
   function zeichneStand() {
     const { da, von } = lauf.puzzle.stand();
-    lauf.stand.textContent = `${da} von ${von} · ${lauf.titel}`;
+    lauf.stand.textContent = `${lauf.titel}: ${da} von ${von}`;
     lauf.balken.style.width = `${(100 * da) / von}%`;
     const tipp = lauf.puzzle.tipp();
     lauf.tippKnopf.textContent = !tipp ? "Tipp" : tipp.stufe === 1 ? "Anfang zeigen" : "Auflösen";
@@ -316,7 +311,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     sichere();
     const letztes = teile.at(-1);
     const viele = teile.length > 1 ? `${teile.length} auf einmal: ` : "";
-    const satz = [viele, ...teile.slice(0, 2).flatMap((t, i) => [i ? ", " : "", latein(t.name)]), teile.length > 2 ? " …" : "", teile.length === 1 && letztes.deutsch ? ` · ${letztes.deutsch}` : ""];
+    const satz = [viele, ...teile.slice(0, 2).flatMap((t, i) => [i ? ", " : "", latein(t.name)]), teile.length > 2 ? " …" : "", teile.length === 1 && letztes.deutsch ? `, ${letztes.deutsch}` : ""];
     if (lauf.puzzle.fertig()) return zeigeEnde(teile);
     zeichneModell();
     if (lauf.spiel === "aufbauen") {

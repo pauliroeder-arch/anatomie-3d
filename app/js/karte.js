@@ -146,15 +146,17 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   schliessen.setAttribute("aria-label", "Karte schließen");
   schliessen.append(kreuz(dokument));
   schliessen.addEventListener("click", () => beiSchliessen());
-  if (aussprache) {
+  {
     // Der Lautsprecher fließt hinter dem letzten Wort mit (U+2060: er soll nicht allein in die nächste Zeile rutschen).
     const zeileOben = neu("div", "karte-titel");
-    zeileOben.append(titel, "\u2060", aussprache);
+    zeileOben.append(titel, ...(aussprache ? ["\u2060", aussprache] : []));
     kopf.append(zeileOben);
-  } else kopf.append(titel);
+  }
   if (merken) kopf.append(sternKnopf(dokument, merken));
   kopf.append(schliessen);
-  if (modell.untertitel) kopf.append(neu("p", "untertitel", modell.untertitel));
+  const unter = [modell.untertitel, modell.teil].filter(Boolean).join(", "); // bei Nerven dazu: ZNS oder PNS
+  const nurSeite = /^(rechts|links)$/.test(unter); // steht neben dem Namen statt darunter
+  if (unter) (nurSeite ? titel.parentElement : kopf).append(neu("p", nurSeite ? "untertitel neben" : "untertitel", unter));
   const knopfreihe = [];
   if (beiIsolieren || beiAusblenden || fokus.length) {
     // Eine Reihe, feste Folge: die Anatomie darunter bleibt ohne Scrollen sichtbar.
@@ -321,7 +323,7 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     if (ergebnis === "ok") {
       form.hidden = true;
       text.value = "";
-      status.textContent = "Danke – die Meldung ist angekommen.";
+      status.textContent = "Danke, die Meldung ist angekommen.";
     } else if (ergebnis === "leer") {
       status.textContent = "Bitte kurz beschreiben, was falsch ist.";
       text.focus();

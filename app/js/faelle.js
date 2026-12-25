@@ -62,7 +62,7 @@ export function ordneFaelle(faelle, karte, tag) {
 
 /** Kapitel „Fälle · <Region>“ für „Heute“ (Form wie die Kapitel aus heute.js). */
 export function kapitelFaelle(faelle) {
-  return REGIONEN.map((region) => ({ id: `faelle|${region}`, region, titel: `Fälle · ${region}`, schluessel: faelle.filter((f) => f.region === region).map((f) => schluesselVon(f.id)) })).filter((k) => k.schluessel.length);
+  return REGIONEN.map((region) => ({ id: `faelle|${region}`, region, titel: `Fälle: ${region}`, schluessel: faelle.filter((f) => f.region === region).map((f) => schluesselVon(f.id)) })).filter((k) => k.schluessel.length);
 }
 
 /** Engstellen (mit Lähmungsbild) der gesuchten Nerven. */

@@ -71,11 +71,11 @@ test("Reihenfolge: fällige, dann neue (leicht zuerst), dann der Rest", () => {
   assert.deepEqual(ordnung, ["a", "c", "b", "d"]);
 });
 
-test("Leitner-Schlüssel und Kapitel „Fälle · <Region>“", () => {
+test("Leitner-Schlüssel und Kapitel „Fälle: <Region>“", () => {
   assert.equal(PRAEFIX, "fall:");
   assert.equal(schluesselVon("x"), "fall:x");
   const kap = kapitelFaelle(faelle);
-  assert.deepEqual(kap.map((k) => [k.titel, k.schluessel.length]), [["Fälle · obere Extremität", 12], ["Fälle · untere Extremität", 18], ["Fälle · Rumpf", 4]]);
+  assert.deepEqual(kap.map((k) => [k.titel, k.schluessel.length]), [["Fälle: obere Extremität", 12], ["Fälle: untere Extremität", 18], ["Fälle: Rumpf", 4]]);
 });
 
 test("Lähmungsbild: nur für Nerven mit Engstellen in den Daten", async () => {

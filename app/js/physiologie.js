@@ -17,13 +17,6 @@ const PFADE = {
   halt: "M7 4.500V15.500M13 4.500V15.500",
 };
 
-/** „8 Schritte · etwa 1 Minute“: Länge im Selbstlauf, mit der Zeit zum Lesen. */
-export function laenge(lektion) {
-  const ms = lektion.schritte.reduce((summe, s) => summe + VORLAUF_MS + s.dauer + LESEZEIT_MS, 0);
-  const minuten = Math.max(1, Math.round(ms / 60_000));
-  return `${lektion.schritte.length} Schritte · etwa ${minuten} ${minuten === 1 ? "Minute" : "Minuten"}`;
-}
-
 /** Lektionen nach ihrer Gruppe, in der Reihenfolge der Daten: [[Gruppe, Lektionen], …] */
 export function nachGruppen(lektionen) {
   const gruppen = new Map();
@@ -70,7 +63,7 @@ const STIL = `
 }
 .physio[hidden] { display: none; }
 .physio-kopf { flex: none; display: flex; align-items: center; gap: 8px; min-height: 46px; }
-.physio-kopf h2 { flex: 1 1 auto; min-width: 0; margin: 0; font: italic 600 clamp(17px, 5.2vw, 21px)/1.1 var(--schrift); text-wrap: balance; hyphens: manual; -webkit-hyphens: manual; }
+.physio-kopf h2 { flex: 1 1 auto; min-width: 0; margin: 0; font: 600 clamp(17px, 5.2vw, 21px)/1.1 var(--ui); text-wrap: balance; hyphens: manual; -webkit-hyphens: manual; }
 .physio .physio-kopf h2:focus-visible { outline: none; } /* bekommt den Fokus nur zum Vorlesen */
 .physio-zahl { flex: none; font-size: 13px; font-weight: 600; color: var(--leise); font-variant-numeric: tabular-nums; }
 .physio-kopf .schliessen { flex: none; margin: 0 -8px 0 0; }
@@ -81,7 +74,7 @@ const STIL = `
 .physio-bogen li { position: relative; padding-top: 15px; text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--leise); }
 .physio-bogen li::before { content: ""; position: absolute; left: 50%; top: 3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #64717c; z-index: 1; transition: background-color 200ms, transform 300ms var(--feder); }
 .physio-bogen li + li::after { content: ""; position: absolute; right: 50%; top: 6px; width: 100%; height: 2px; background: #64717c; }
-.physio-bogen li:is(.war, .ist)::before, .physio-bogen li:is(.war, .ist)::after { background: var(--ton, var(--eis)); }
+.physio-bogen li:is(.war, .ist)::before, .physio-bogen li:is(.war, .ist)::after { background: var(--ton, var(--an)); }
 .physio-bogen li:is(.war, .ist) { color: var(--text); }
 .physio-bogen li.ist { font-weight: 700; }
 .physio-bogen li.ist::before { transform: scale(1.6); }
@@ -91,21 +84,21 @@ const STIL = `
 .physio-satz { margin: 0; font-size: 15.5px; line-height: 1.4; }
 .physio-satz strong { font-weight: 700; }
 .physio-text { min-height: var(--ps-text, 0); }
-.physio-quelle-knopf { display: inline; position: relative; min-height: 0; padding: 0; margin-left: 6px; font: 500 13px/1.4 var(--ui); color: var(--eis); background: none; border: 0; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; vertical-align: baseline; }
+.physio-quelle-knopf { display: inline; position: relative; min-height: 0; padding: 0; margin-left: 6px; font: 500 13px/1.4 var(--ui); color: var(--an); background: none; border: 0; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; vertical-align: baseline; }
 .physio-quelle-knopf::before { content: ""; position: absolute; inset: -26px -12px 0; } /* nach oben: unten säße sie im Fuß und machte den Text scrollbar */
 .physio-quellen { margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--leise); }
-.physio-quellen a { display: inline-flex; align-items: center; min-height: 44px; color: var(--eis); margin-right: 6px; }
+.physio-quellen a { display: inline-flex; align-items: center; min-height: 44px; color: var(--an); margin-right: 6px; }
 .physio-hinweis { margin: 0; font-size: 13px; line-height: 1.4; color: var(--leise); }
 .physio-lade { position: absolute; left: 8px; bottom: 6px; margin: 0; font-size: 12px; color: var(--leise); }
 .physio-fuss { flex: none; display: flex; gap: 8px; padding-top: 8px; }
 .physio-fuss button { min-height: 44px; }
 .physio-rund { flex: none; width: 44px; padding: 0; display: grid; place-items: center; }
 .physio-rund:disabled { opacity: .4; cursor: default; }
-.physio-rund[aria-pressed="true"] { background: var(--eis-grund); color: var(--eis); }
-.physio-weiter { flex: 1 1 auto; color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; font-size: 16px; }
-.physio-weiter:hover { background: #a9dcf8; }
+.physio-rund[aria-pressed="true"] { background: var(--an-grund); color: var(--an); }
+.physio-weiter { flex: 1 1 auto; color: var(--voll-text); background: var(--voll); border-color: transparent; font-size: 16px; }
+.physio-weiter:hover { background: var(--voll-2); }
 .physio-ende { flex: none; }
-.physio :is(button, a, h2):focus-visible { outline: 2px solid var(--eis); outline-offset: 2px; }
+.physio :is(button, a, h2):focus-visible { outline: 2px solid var(--an); outline-offset: 2px; }
 .physio-wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .physio-wahl button { min-height: 48px; padding: 4px 8px; white-space: normal; font-size: 14.5px; line-height: 1.2; border-radius: 16px; }
 .physio-wahl button:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -115,13 +108,15 @@ const STIL = `
 @keyframes physio-nein { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
 .physio[data-phase="uebung"] :is(.physio-bild, .physio-text) { display: none; }
 .physio[data-phase="schritt"] .physio-uebung { display: none; }
+.physio[data-phase="liste"] { background: var(--glas-flaeche); padding-bottom: 14px; }
+.physio[data-phase="liste"] .physio-kopf { min-height: 58px; }
 .physio[data-phase="liste"] :is(.physio-bild, .physio-bogen, .physio-text, .physio-uebung, .physio-fuss, .physio-zahl), .physio:not([data-phase="liste"]) .physio-liste { display: none; }
 .physio-liste { padding: 0 0 6px; }
-.physio-liste h3 { margin: 8px 0 8px; font: 600 13px/1.3 var(--ui); color: var(--leise); }
-.physio-liste button { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 64px; margin: 0 0 8px; padding: 10px 14px 10px 10px; border-radius: 18px; text-align: left; white-space: normal; }
-.physio-liste i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--eis-tief); background: var(--eis-voll); }
-.physio-liste strong { display: block; font: 600 16.5px/1.25 var(--ui); }
-.physio-liste small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--leise); }
+.physio-liste { display: grid; gap: 1px; border-radius: 20px; }
+.physio-liste button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 56px; margin: 0; padding: 10px 16px; border-radius: 0; text-align: left; white-space: normal; }
+.physio-liste button:active { transform: none; }
+.physio-liste button:first-of-type { border-radius: 20px 20px 0 0; } .physio-liste button:last-of-type { border-radius: 0 0 20px 20px; }
+.physio-liste strong { font: 600 16.5px/1.25 var(--ui); }
 
 .ps text { font: 600 calc(12px / var(--ps-s, 1)) var(--ui); fill: var(--text); paint-order: stroke; stroke: rgb(12 17 22 / .9); stroke-width: calc(3px / var(--ps-s, 1)); stroke-linejoin: round; }
 .ps text.ps-klein { font-size: calc(11.5px / var(--ps-s, 1)); font-weight: 500; fill: #cbd4db; }
@@ -549,15 +544,10 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     e.zu.setAttribute("aria-label", "Erklärungen schließen");
     e.liste.replaceChildren(
       ...nachGruppen(lektionen).flatMap(([gruppe, teile]) => [
-        bau("h3", "", gruppe),
+        bau("h3", "nur-vorlesen", gruppe),
         ...teile.map((l) => {
-          const inhalt = bau("span");
-          inhalt.append(bau("strong", "", l.titel), bau("small", "", laenge(l)));
-          const zeichen = bau("i");
-          zeichen.append(symbol(PFADE.los, 20, true));
-          const b = knopf("", zeichen, "", () => oeffne(l.id));
+          const b = knopf("", bau("strong", "", l.titel), "", () => oeffne(l.id));
           b.dataset.film = l.id;
-          b.append(inhalt);
           return b;
         }),
       ]),

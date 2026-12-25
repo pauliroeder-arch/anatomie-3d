@@ -140,7 +140,7 @@ test("Normwert-Chips: richtiger Wert dabei, andere außerhalb der Spanne; Tolera
 test("Kapitel: je Gelenk eines, alle Bewegungen genau einmal", () => {
   const k = kapitelBewegungen(alle);
   assert.equal(k.reduce((n, x) => n + x.schluessel.length, 0), 66);
-  assert.ok(k.find((x) => x.titel === "Bewegungen · Kniegelenk"));
+  assert.ok(k.find((x) => x.titel === "Bewegungen: Kniegelenk"));
 });
 
 test("Rotation nach rechts: Muskeln, die zur Gegenseite drehen, stehen links", () => {

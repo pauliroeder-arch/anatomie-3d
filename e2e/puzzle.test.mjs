@@ -62,7 +62,7 @@ test("Aufbauen: leeres Modell, „aufs Coxe“ setzt das Hüftbein ein, Tippen g
   await sag(seite, "aufs Coxe");
   assert.deepEqual(await zuSehen(seite), ["Os coxae"]);
   assert.match(await meldung(seite), /Os coxae/);
-  assert.match(await seite.locator(".puzzle-stand").innerText(), /^1 von \d+ · Hüfte & Becken$/);
+  assert.match(await seite.locator(".puzzle-stand").innerText(), /^Hüfte & Becken: 1 von \d+$/);
   await seite.locator("#puzzle-feld").fill("femur"); // ohne Enter
   assert.deepEqual(await zuSehen(seite), ["Femur", "Os coxae"]);
   assert.equal(await seite.locator("#puzzle-feld").inputValue(), "");

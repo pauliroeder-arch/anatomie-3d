@@ -61,13 +61,13 @@ const STIL = `
 .bei-der-frau h3 { margin: 0 0 4px; color: var(--ton); font: 600 14px/1.3 var(--ui); }
 .bei-der-frau ul { margin-bottom: 6px; }
 .bei-der-frau p { margin: 0; font-size: 13px; color: var(--leise); }
-.bei-der-frau a { color: var(--eis); }
+.bei-der-frau a { color: var(--an); }
 .koerper-wahl[hidden] { display: none; }
 .koerper-wahl {
   position: absolute; z-index: 4; right: 10px; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); display: flex; flex-direction: column; gap: 2px; padding: 2px; border-radius: 999px;
 }
 .koerper-wahl button { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; color: var(--leise); background: transparent; border-color: transparent; border-radius: 50%; }
-.koerper-wahl button[aria-checked="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
+.koerper-wahl button[aria-checked="true"] { color: var(--an); background: var(--an-grund); }
 .koerper-wahl[aria-busy="true"] button { opacity: .55; }
 .koerper-wahl svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 899.98px) and (orientation: portrait) { body:has(:is(#isoliert, #region-chip):not([hidden])) .koerper-wahl { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); } } /* unter den Chips „Isoliert“ und „Region“, die bis zum Rand reichen */

@@ -89,7 +89,7 @@ const ringZahl = (seite) => seite.locator("#heute .heute-oben .ring").getAttribu
 
 test("Erstbesuch: Chip „Los geht’s“, aber kein offenes Heute-Blatt", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, { speicher: false });
-  assert.match(await chipLabel(g.seite), /^Üben · Los geht’s/);
+  assert.match(await chipLabel(g.seite), /^Üben, Tagesziel/);
   assert.equal(await g.seite.locator("#heute").isHidden(), true);
   assert.equal(await g.seite.locator("#heute-chip").getAttribute("aria-expanded"), "false");
   sauber(g);
@@ -132,7 +132,7 @@ test("Wiederholen startet die fällige Runde (nur Fällige, auch ohne eingeschal
   const fallig = new Set([KEY(KNOCHEN[0]), KEY(KNOCHEN[1])]);
   assert.match(await chipLabel(seite), /^Üben: 2 fällig/);
   await oeffneBlatt(seite);
-  assert.equal(await seite.locator("#heute-wiederholen").innerText(), "Wiederholen · 2 fällig");
+  assert.equal(await seite.locator("#heute-wiederholen").innerText(), "2 Fragen wiederholen");
   await seite.locator("#heute-wiederholen").click();
   await seite.locator("#heute").waitFor({ state: "hidden" });
   await warteFrage(seite);
@@ -154,7 +154,7 @@ test("Kapitel-Tipp startet das Kapitel-Quiz; „Nächste 10“ bleibt im Kapitel
   await oeffneBlatt(seite);
   await seite.locator('#heute [data-fokus="gruppe-knochen"]').click(); // Kapitel sind nach Ebene gegliedert und zunächst zu
   const zeile = seite.locator(`#heute [data-kapitel="${kapitelId}"]`);
-  assert.match(await zeile.getAttribute("aria-label"), new RegExp(`^Knochen · ${KNOCHEN[0].region}: 0 von ${imKapitel.size} sicher gewusst`));
+  assert.match(await zeile.getAttribute("aria-label"), new RegExp(`^Knochen: ${KNOCHEN[0].region}: 0 von ${imKapitel.size} sicher gewusst`));
   await zeile.click();
   await seite.locator("#heute").waitFor({ state: "hidden" });
   await warteFrage(seite);
@@ -164,11 +164,11 @@ test("Kapitel-Tipp startet das Kapitel-Quiz; „Nächste 10“ bleibt im Kapitel
     assert.ok(imKapitel.has(KEY(NACH_ID.get(await antworte(seite)))), "nur Strukturen des Kapitels");
   }
   await seite.locator("#karte").getByText(`Beim ersten Versuch richtig: ${imKapitel.size} von ${imKapitel.size}`).waitFor();
-  // zurück im Blatt: das Kapitel ist voll, die zuletzt geübte Runde steht unter „Weiter, wo du warst“
+  // zurück im Blatt: das Kapitel ist voll, die zuletzt geübte Runde steht unter „Weiter mit …“
   await seite.locator("#quiz-an").uncheck(); // das Quiz aus: der Chip ist wieder da
   await oeffneBlatt(seite);
   assert.match(await seite.locator(`#heute [data-kapitel="${kapitelId}"]`).innerText(), new RegExp(`${imKapitel.size} von ${imKapitel.size} sicher`));
-  assert.match(await seite.locator(".heute-zeile.weiter").innerText(), new RegExp(`${KNOCHEN[0].region}\\s+Letzte Quiz-Runde`));
+  assert.match(await seite.locator(".heute-zeile.weiter").innerText(), new RegExp(`^Weiter mit ${KNOCHEN[0].region}$`));
   sauber(g);
 });
 
@@ -215,7 +215,7 @@ test("Serie: Lücke bis vorgestern ohne Ruhetag → freundlicher Neustart ohne S
   const { seite } = g;
   assert.equal(await seite.locator(".heute-chip-serie").count(), 0);
   await oeffneBlatt(seite);
-  assert.match(await seite.locator(".heute-serie").innerText(), /Neue Serie – du schaffst das/);
+  assert.equal(await seite.locator(".heute-serie").isHidden(), true); // keine Serie, keine Zeile
   assert.doesNotMatch(await seite.locator("#heute").innerText(), /verloren|versagt|gescheitert/i);
   // 03:30 in der Nacht auf Mittwoch gehört noch zu Dienstag (zählt als gestern/heute des Vortags)
   const nacht = new Date(2026, 11, 16, 3, 30).getTime();
@@ -300,12 +300,12 @@ test("Querformat und Tablet: Blatt ohne waagerechtes Scrollen, Tippflächen ≥ 
   }
 });
 
-test("Viele fällig: Knopf „Wiederholen · 10 von N“; Stapelende bietet „Zurück zu Quiz und Üben“ (Quiz aus, Blatt auf)", { timeout: 120_000 }, async (t) => {
+test("Viele fällig: Knopf „10 von N Fragen wiederholen“; Stapelende bietet „Zurück zu Quiz und Üben“ (Quiz aus, Blatt auf)", { timeout: 120_000 }, async (t) => {
   // N > 10 Fällige geht mit acht Knochen nicht: der Text ist reine Logik, hier mit 8 Fälligen „fällig“, danach das Ende
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten(KNOCHEN.slice(0, 2).map((s) => [s, 2, HEUTE])) } });
   const { seite } = g;
   await oeffneBlatt(seite);
-  assert.equal(await seite.locator("#heute-wiederholen").innerText(), "Wiederholen · 2 fällig");
+  assert.equal(await seite.locator("#heute-wiederholen").innerText(), "2 Fragen wiederholen");
   await seite.locator("#heute-wiederholen").click();
   for (let i = 0; i < 2; i++) {
     await warteFrage(seite);
@@ -375,11 +375,11 @@ test("Hauptknopf, Fälliges da: oben nach der Zielzeile, gefüllt, startet sofor
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]), heute: { ziel: 10, zielZ: 1, log: {}, zuletzt: { art: "struktur", id: KNOCHEN[3].id, z: 1 } } } });
   const { seite } = g;
   await oeffneBlatt(seite);
-  assert.deepEqual((await reihenfolge(seite)).slice(0, 6), ["auswahl", "oben", "haupt", "weiter", "pruefung", "zeigen"]);
+  assert.deepEqual((await reihenfolge(seite)).slice(0, 5), ["auswahl", "oben", "haupt", "weiter", "arten"]);
   const knopf = seite.locator("#heute-inhalt .heute-haupt");
-  assert.equal(await knopf.innerText(), "Wiederholen · 1 fällig");
-  assert.match(await seite.locator(".heute-zeile.weiter").innerText(), /^Weiter, wo du warst:/);
-  assert.match(await seite.locator(".heute-faellig p").innerText(), /Je 10 Fragen, zuerst die Fälligen\./);
+  assert.equal(await knopf.innerText(), "1 Frage wiederholen");
+  assert.match(await seite.locator(".heute-zeile.weiter").innerText(), /^Weiter mit /);
+  assert.equal(await seite.locator(".heute-faellig p").count(), 0); // kein Erklärsatz unter dem Knopf
   await knopf.click();
   await seite.locator("#heute").waitFor({ state: "hidden" });
   await warteFrage(seite);
@@ -480,7 +480,7 @@ test("Fälle stehen nur als Kachel da; die Fallauswahl zeigt je Region den Lerns
   for (const ebene of ["tasten", "bewegung"]) assert.equal(await seite.locator(`#heute .heute-gruppe[data-ebene="${ebene}"]`).count(), 1, ebene);
   await seite.locator("#heute .faelle-zeile").click();
   await seite.locator('#faelle [data-region="Rumpf"]').click();
-  assert.match(await seite.locator('#faelle [role="status"]').innerText(), new RegExp(`^${rumpf.length} Fälle · 0 sicher`));
+  assert.match(await seite.locator('#faelle [role="status"]').innerText(), new RegExp(`^${rumpf.length} Fälle, 0 sicher`));
   sauber(g);
 });
 
@@ -576,11 +576,11 @@ test("Gemerktes abfragen: Zeile nur mit gemerkten Strukturen, die Runde fragt ge
   sauber(g);
 });
 
-test("Wenig Zeit? 3 Fragen: kurze Runde, „Weiter üben (3)“ danach; am selben Tag bietet „Heute“ sie nicht mehr an", async (t) => {
+test("Nur 3 Fragen: kurze Runde, „Weiter üben (3)“ danach; am selben Tag bietet „Heute“ sie nicht mehr an", async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
   await seite.locator("#heute-chip").click();
-  await seite.locator("#heute-kurz", { hasText: "Wenig Zeit? 3 Fragen" }).click();
+  await seite.locator("#heute-kurz", { hasText: "Nur 3 Fragen" }).click();
   for (let i = 0; i < 3; i++) await antworte(seite);
   await seite.getByRole("button", { name: "Weiter üben (3)" }).waitFor();
   await seite.getByRole("button", { name: "Zurück zu Quiz und Üben" }).click();

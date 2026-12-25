@@ -82,7 +82,7 @@ export function kapitelTasten(tasten) {
   const kapitel = new Map();
   for (const t of tasten) {
     const id = `tasten|${t.region}`;
-    if (!kapitel.has(id)) kapitel.set(id, { id, region: t.region, titel: `Tasten · ${t.region}`, schluessel: [] });
+    if (!kapitel.has(id)) kapitel.set(id, { id, region: t.region, titel: `Tasten: ${t.region}`, schluessel: [] });
     kapitel.get(id).schluessel.push(schluesselVon(t.id));
   }
   return [...kapitel.values()];

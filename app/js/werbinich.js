@@ -201,9 +201,9 @@ export function vorratAus(strukturen, rollen = new Map()) {
 
 /** Kapitel für „Heute“: erst alle zusammen, dann je Region: [{ id, region, titel, schluessel }]. */
 export function kapitelWerBinIch(vorrat) {
-  const kapitel = new Map([["", { id: "werbinich|alle", region: "Alle Regionen", titel: "Wer bin ich? · Alle Regionen", schluessel: [] }]]);
+  const kapitel = new Map([["", { id: "werbinich|alle", region: "Alle Regionen", titel: "Wer bin ich? Alle Regionen", schluessel: [] }]]);
   for (const { struktur: { region }, schluessel: key } of vorrat) {
-    if (!kapitel.has(region)) kapitel.set(region, { id: `werbinich|${region}`, region, titel: `Wer bin ich? · ${region}`, schluessel: [] });
+    if (!kapitel.has(region)) kapitel.set(region, { id: `werbinich|${region}`, region, titel: `Wer bin ich? ${region}`, schluessel: [] });
     kapitel.get("").schluessel.push(key);
     kapitel.get(region).schluessel.push(key);
   }

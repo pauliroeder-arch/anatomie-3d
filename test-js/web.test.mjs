@@ -73,9 +73,9 @@ test("Manifest und Symbole: 192, 512, maskable; Apple-Symbol 180 px", async () =
   assert.match(seite, /<link rel="apple-touch-icon" href="apple-touch-icon\.png">/);
 });
 
-test("Lizenzen nennen Z-Anatomy mit CC BY-SA 4.0, three.js MIT, Literata OFL, DocCheck und Wikipedia", async () => {
+test("Lizenzen nennen Z-Anatomy mit CC BY-SA 4.0, three.js MIT, DocCheck und Wikipedia", async () => {
   const text = await readFile(new URL("LIZENZEN.txt", ziel), "utf8");
-  for (const muster of [/Z-Anatomy/, /CC BY-SA 4\.0/, /abgeleitet/, /three\.js[^\n]*MIT/, /Literata[^\n]*\n?[^\n]*Open Font License/, /DocCheck/, /Wikipedia/]) {
+  for (const muster of [/Z-Anatomy/, /CC BY-SA 4\.0/, /abgeleitet/, /three\.js[^\n]*MIT/, /DocCheck/, /Wikipedia/]) {
     assert.match(text, muster);
   }
 });

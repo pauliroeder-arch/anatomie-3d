@@ -11,7 +11,7 @@ import { SCHILD_MS } from "./zeigen.js";
 export const WEITER_MS = 450; // nach einer richtigen Antwort geht es von selbst weiter
 export const SPERRE_MS = 350; // so lange nehmen neue Knöpfe an derselben Stelle nichts an: ein schneller Doppeltipp beantwortet nichts mit
 const LANGER_DRUCK_MS = 450; // so lange liegt der Finger auf einem Chip, bis sein voller Text erscheint
-const TIEFEN_HINWEIS = "Liegt in der Tiefe – Doppeltipp nimmt darüberliegende Muskeln weg.";
+const TIEFEN_HINWEIS = "Liegt in der Tiefe. Ein Doppeltipp nimmt darüberliegende Muskeln weg.";
 const ALLE_HINWEIS = "Tippe im Modell auf die Muskeln, dann „Fertig“.";
 
 function baue(dokument) {
@@ -401,7 +401,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
         fertigKnopf.hidden = true;
         schliesse(i, { richtig, antwort, hinweis, fehl: erg.fehl ?? 0, eingegeben: alle ? erg.treffer.length + erg.ueberzaehlig.length > 0 : !erg.hilfe });
         setzeMeldung(
-          richtig ? `✓ Richtig${erg.fehl ? ` – nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}` : erg.hilfe && !alle ? "Hier liegt es." : `✗ Nicht ganz${hinweis ? `: ${hinweis}` : ""}`,
+          richtig ? `✓ Richtig${erg.fehl ? `, nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}` : erg.hilfe && !alle ? "Hier liegt es." : `✗ Nicht ganz${hinweis ? `: ${hinweis}` : ""}`,
           richtig ? "ja" : erg.hilfe && !alle ? "info" : "nein",
         );
         zeigeWeiter(ergebnisse.every(Boolean) ? "Auflösung" : "Weiter");

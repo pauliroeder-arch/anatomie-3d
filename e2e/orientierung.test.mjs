@@ -52,7 +52,7 @@ test("Gesten-Hilfe: erscheint beim ersten Start nach 3 s, Desktop-Texte, verschw
   assert.equal(await hilfe(seite).isHidden(), true, "auch nach 1 s noch nicht");
   await sichtbar(hilfe(seite));
   const texte = await hilfe(seite).locator(".geste span").allTextContents();
-  assert.deepEqual(texte, ["Ziehen", "Mausrad · Rechtsklick", "Klicken", "Doppelklick: wegnehmen"]);
+  assert.deepEqual(texte, ["Ziehen", "Mausrad, Rechtsklick", "Klicken", "Doppelklick: wegnehmen"]);
   assert.equal(await hilfe(seite).locator(".geste svg").count(), 4, "vier Linienzeichnungen");
   await ziehe(seite);
   await weg(hilfe(seite));
@@ -63,7 +63,7 @@ test("Gesten-Hilfe: Handy-Texte", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, { breite: 390, hoehe: 844, kontext: { isMobile: true, hasTouch: true } });
   await zeiten(seite, { erst: 200 });
   await sichtbar(hilfe(seite));
-  assert.deepEqual(await hilfe(seite).locator(".geste span").allTextContents(), ["Drehen", "Zoomen · Schieben", "Antippen", "Doppeltippen: wegnehmen"]);
+  assert.deepEqual(await hilfe(seite).locator(".geste span").allTextContents(), ["Drehen", "Zoomen, Schieben", "Antippen", "Doppeltippen: wegnehmen"]);
 });
 
 test("Gesten-Hilfe: verschwindet nach der Anzeigezeit, kommt nach Untätigkeit wieder, bis einmal gedreht wurde", { timeout: 90_000 }, async (t) => {

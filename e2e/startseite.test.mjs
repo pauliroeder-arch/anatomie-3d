@@ -27,12 +27,12 @@ async function oeffne(t, { breite = 393, hoehe = 852, link = null, start = true,
 }
 const offen = (seite) => seite.evaluate(() => window.__atlas.startseite.offen());
 
-test("Zeile unter „Quiz und Üben“: Einzahl, Mehrzahl, nichts fällig, noch keine Daten", () => {
-  assert.equal(uebenZeile(null), "Abfragen, Prüfung, Spiele");
-  assert.equal(uebenZeile({ faellig: 0, hatDaten: false }), "Abfragen, Prüfung, Spiele");
-  assert.equal(uebenZeile({ faellig: 0, hatDaten: true }), "Heute ist nichts fällig");
-  assert.equal(uebenZeile({ faellig: 1, hatDaten: true }), "1 Frage ist heute fällig");
-  assert.equal(uebenZeile({ faellig: 8, hatDaten: true }), "8 Fragen sind heute fällig");
+test("Neben „Quiz und Üben“ steht nur eine Zahl, und nur wenn etwas fällig ist", () => {
+  assert.equal(uebenZeile(null), "");
+  assert.equal(uebenZeile({ faellig: 0, hatDaten: false }), "");
+  assert.equal(uebenZeile({ faellig: 0, hatDaten: true }), "");
+  assert.equal(uebenZeile({ faellig: 1, hatDaten: true }), "1 fällig");
+  assert.equal(uebenZeile({ faellig: 8, hatDaten: true }), "8 fällig");
 });
 
 for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [667, 375], [568, 320], [768, 1024], [1280, 800]]) {

@@ -17,9 +17,9 @@ test("Portion: Neues verteilt sich auf die Tage bis drei Tage vor der Prüfung; 
   assert.equal(portion(heuteLeer(), HEUTE, { neu: 100, faellig: 5 }), null);
   const p = portion(mit(41), HEUTE, { neu: 220, faellig: 12 });
   assert.deepEqual([p.tage, p.phase, p.neuJeTag, p.neuHeute], [41, "lernen", 6, 6]);
-  assert.equal(p.text, "Noch 41 Tage · heute 12 Wiederholungen, 6 neue");
-  assert.equal(portion(mit(41), HEUTE, { neu: 220, faellig: 1 }).text, "Noch 41 Tage · heute 1 Wiederholung, 6 neue");
-  assert.equal(portion(mit(41), HEUTE, { neu: 0, faellig: 0 }).text, "Noch 41 Tage · die Portion für heute ist geschafft");
+  assert.equal(p.text, "Noch 41 Tage: heute 12 Wiederholungen, 6 neue");
+  assert.equal(portion(mit(41), HEUTE, { neu: 220, faellig: 1 }).text, "Noch 41 Tage: heute 1 Wiederholung, 6 neue");
+  assert.equal(portion(mit(41), HEUTE, { neu: 0, faellig: 0 }).text, "Noch 41 Tage: die Portion für heute ist geschafft");
 });
 
 test("Portion: heute neu Gelerntes zählt mit, die Zahl wächst dabei nicht nach; morgen zählt neu", () => {
@@ -36,8 +36,8 @@ test("Portion: heute neu Gelerntes zählt mit, die Zahl wächst dabei nicht nach
 test("Portion: letzte drei Tage nur wiederholen, Prüfungstag und danach", () => {
   assert.equal(portion(mit(4), HEUTE, { neu: 9, faellig: 0 }).neuHeute, 9);
   const p = portion(mit(3), HEUTE, { neu: 9, faellig: 2 });
-  assert.deepEqual([p.phase, p.neuHeute, p.text], ["festigen", 0, "Noch 3 Tage · jetzt nur noch wiederholen"]);
-  assert.equal(portion(mit(1), HEUTE, { neu: 9, faellig: 0 }).text, "Morgen ist deine Prüfung · jetzt nur noch wiederholen");
+  assert.deepEqual([p.phase, p.neuHeute, p.text], ["festigen", 0, "Noch 3 Tage: jetzt nur noch wiederholen"]);
+  assert.equal(portion(mit(1), HEUTE, { neu: 9, faellig: 0 }).text, "Morgen ist deine Prüfung: jetzt nur noch wiederholen");
   assert.equal(portion(mit(0), HEUTE, { neu: 9, faellig: 0 }).text, "Heute ist deine Prüfung. Viel Erfolg!");
   assert.equal(portion(mit(1), HEUTE + 2, { neu: 9, faellig: 0 }), null);
   assert.equal(terminVon(mit(1), HEUTE + 2), null);
@@ -45,7 +45,7 @@ test("Portion: letzte drei Tage nur wiederholen, Prüfungstag und danach", () =>
 
 test("Nächster Schritt: ist nichts fällig, frischt er kurz vor der Prüfung die wackligsten Karten auf", () => {
   const s = naechsterSchritt({ faellig: 0, neu: 0, auffrischen: 30, hatDaten: true, erreicht: false });
-  assert.deepEqual([s.art, s.text], ["auffrischen", "Auffrischen · 10 Fragen"]);
+  assert.deepEqual([s.art, s.text], ["auffrischen", "10 Fragen auffrischen"]);
   assert.equal(naechsterSchritt({ faellig: 2, neu: 0, auffrischen: 30, hatDaten: true, erreicht: false }).art, "faellig");
   assert.equal(naechsterSchritt({ faellig: 0, neu: 0, auffrischen: 1, hatDaten: true, erreicht: true }).noch.text, "Noch 1 Frage");
   const k = { a: { fach: 3, faellig: 9 }, b: { fach: 1, faellig: 9 }, c: { fach: 1, faellig: 5 } };

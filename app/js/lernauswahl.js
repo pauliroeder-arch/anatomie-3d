@@ -111,7 +111,7 @@ export function auswahlText(a) {
   const namen = a.themen.map((id) => TITEL.get(id));
   const themen = namen.length > 3 ? `${namen.slice(0, 2).join(", ")} und ${namen.length - 2} weitere` : namen.join(", ");
   const arten = a.arten.length ? `nur ${a.arten.map((id) => ART_TITEL.get(id)).join(", ")}` : "";
-  return [themen, arten].filter(Boolean).join(" · ");
+  return [themen, arten].filter(Boolean).join(": ");
 }
 
 /** Prüfer zu einer Auswahl. `thema(struktur)`: Region passt; `drin(struktur)`: Region und „Was davon?“ passen;

@@ -421,7 +421,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
           name.textContent = e.latein;
           const art = dokument.createElement("span");
           art.className = "art";
-          art.textContent = [e.art === "gelenk" ? "Gelenk" : "Knochen", e.deutsch].filter(Boolean).join(" · ");
+          art.textContent = [e.art === "gelenk" ? "Gelenk" : "Knochen", e.deutsch].filter(Boolean).join(", ");
           const stand = dokument.createElement("span");
           stand.className = "stand";
           stand.textContent = `${e.geschafft} von ${e.gesamt}`;
@@ -903,13 +903,13 @@ function vorschlag(dokument, eintrag, i) {
     option.append(knoten);
   };
   // Mit Knöpfen steht die Seite nicht im Text; der Bildschirmleser hört, welche ein Tipp auf den Namen nimmt.
-  const unten = [art, [eintrag.deutsch, !seiten && eintrag.seite].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+  const unten = [art, [eintrag.deutsch, !seiten && eintrag.seite].filter(Boolean).join(", ")].filter(Boolean).join(", ");
   if (unten) zeile(unten);
   if (seiten) zeile(eintrag.seite, "nur-vorlesen");
   // Führt ein Alltagsbegriff her („Tennisarm“), steht er dabei: Die Struktur heißt nicht so.
   if (eintrag.wegen) zeile(`Passt zu „${eintrag.wegen}“`, "grund");
   // Treffer außerhalb der gewählten Region: ausgegraut, ein Tipp wechselt zu „Alle“.
-  if (eintrag.ausserhalb) zeile("andere Region – tippen wechselt zu Alle", "region-hinweis");
+  if (eintrag.ausserhalb) zeile("andere Region, tippen wechselt zu Alle", "region-hinweis");
   if (!seiten) {
     option.dataset.index = String(i);
     return option;

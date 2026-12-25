@@ -96,7 +96,7 @@ test("Durchgehend „Weiß ich nicht“: jede Frage kommt genau einmal wieder, d
     await knopf(seite, "Weiter").click();
   }
   await seite.locator('#karte[data-quiz="ende"]').waitFor();
-  assert.deepEqual(staende, ["Frage 1 von 3", "Frage 2 von 3", "Frage 3 von 3", "Wiederholung · noch 3", "Wiederholung · noch 2", "Wiederholung · noch 1"]);
+  assert.deepEqual(staende, ["Frage 1 von 3", "Frage 2 von 3", "Frage 3 von 3", "Wiederholung, noch 3", "Wiederholung, noch 2", "Wiederholung, noch 1"]);
   assert.deepEqual([...balken].sort((a, b) => a - b), balken, "der Balken läuft nie zurück");
   assert.equal(await seite.locator("#quiz-stand .quiz-anweisung").innerText(), "Stapel geschafft");
   assert.equal(await karte(seite).locator("h2").innerText(), "Stapel geschafft");
@@ -474,7 +474,7 @@ test("Im Fokus zeigt die Leiste die Frage im Stapel, der Balken läuft auch beim
     balken.push(await seite.locator("#quiz-balken").evaluate((b) => Number(b.style.getPropertyValue("--anteil"))));
     if ((await karte(seite).getAttribute("data-quiz")) === "ende") break;
     const anweisung = seite.locator("#quiz-stand .quiz-anweisung");
-    assert.match(await anweisung.innerText(), /^(Frage \d+ von \d+|Wiederholung · noch \d+)$/);
+    assert.match(await anweisung.innerText(), /^(Frage \d+ von \d+|Wiederholung, noch \d+)$/);
     const l = await anweisung.boundingBox();
     const leiste = await seite.locator("#quizleiste").boundingBox();
     assert.ok(l.height > 10 && l.y >= leiste.y && l.y + l.height <= leiste.y + leiste.height && leiste.height <= 62, JSON.stringify({ l, leiste }));

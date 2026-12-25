@@ -43,7 +43,7 @@ export function kapitelAnsaetze(fragen) {
   for (const f of fragen) {
     const { region } = f.struktur;
     const id = `ansaetze|${region}`;
-    if (!kapitel.has(id)) kapitel.set(id, { id, region, titel: `Ursprung und Ansatz · ${region}`, schluessel: [] });
+    if (!kapitel.has(id)) kapitel.set(id, { id, region, titel: `Ursprung und Ansatz: ${region}`, schluessel: [] });
     kapitel.get(id).schluessel.push(schluesselVon(f));
   }
   return [...kapitel.values()];
@@ -141,7 +141,7 @@ export function erstelleKnochenZeiger({ atlas, modell, isoliereZurueck }) {
         atlas.viewer.fliegeZuAus({ mitte: rahmen.mitte, radius: Math.max(gegendVon(struktur.region)[1] * 0.5, rahmen.radius * 1.5) }, blick);
       };
       const getippt = tipp && atlas.struktur(tipp.id)?.latein;
-      const statt = stelle ? `${stelle.latein} – in der 3D-Vorlage nicht eingefärbt.`
+      const statt = stelle ? `${stelle.latein} ist in der 3D-Vorlage nicht eingefärbt.`
         : urteil.vertauscht ? `Dort liegt der ${art === "u" ? "Ansatz" : "Ursprung"}.`
           : getippt && !urteil.richtig ? `Getippt: ${getippt}` : "";
       return { urteil, statt, fliegHin };
@@ -221,7 +221,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
       hinweis, aktionen(knopf("Weiß ich nicht", () => loese(null))),
     );
     zeigeKarte("frage", kinder);
-    zeiger.frage(eintrag, { beiTipp: loese, beiDaneben: () => (hinweis.textContent = "Daneben – tippe auf einen Knochen.") });
+    zeiger.frage(eintrag, { beiTipp: loese, beiDaneben: () => (hinweis.textContent = "Daneben. Tippe auf einen Knochen.") });
   }
 
   /** Antwort werten (nur die erste zählt für den Lernstand) und auflösen. `tipp` null: „Weiß ich nicht“. */

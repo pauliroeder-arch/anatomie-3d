@@ -45,11 +45,11 @@ const STIL = `
   background: transparent; display: grid; place-items: center; pointer-events: auto; cursor: pointer; color: var(--text); will-change: transform;
 }
 .engstelle-marker::before {
-  content: ""; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--eis, #8fd0f5); background: rgb(13 40 56 / .35);
+  content: ""; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--marke, #8fd0f5); background: rgb(13 40 56 / .35);
   box-shadow: 0 0 0 1.5px rgb(19 26 33 / .9), 0 0 10px rgb(143 208 245 / .8);
 }
 .engstelle-marker::after {
-  content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--eis, #8fd0f5);
+  content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--marke, #8fd0f5);
   animation: engstelle-puls 1.8s ease-out infinite; pointer-events: none;
 }
 @keyframes engstelle-puls { from { transform: scale(1); opacity: .9; } to { transform: scale(2.5); opacity: 0; } }
@@ -57,18 +57,18 @@ const STIL = `
 .engstelle-marker.verdeckt { opacity: .55; }
 .engstelle-name {
   position: absolute; left: 36px; top: 50%; transform: translateY(-50%); width: max-content; box-sizing: border-box; white-space: normal; text-align: left; padding: 2px 9px; border-radius: 12px;
-  font: 600 12px/1.4 var(--ui, system-ui, sans-serif); background: rgb(13 40 56 / .78); border: 1px solid rgb(143 208 245 / .5);
+  font: 600 12px/1.4 var(--ui, system-ui, sans-serif); background: rgb(13 40 56 / .78); border: 1px solid var(--haar);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .engstelle-marker.links .engstelle-name { left: auto; right: 36px; }
 .engstelle-karte, .laehmung-leiste {
   position: fixed; z-index: 30; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem;
   margin: 0 auto; padding: 12px 14px; border-radius: 18px; max-height: 52svh; overflow: auto; padding-bottom: 26px; -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); overscroll-behavior: contain;
-  background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid rgb(143 208 245 / .45); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
+  background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid var(--haar); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
   color: var(--text, #eee8dc);
 }
 .engstelle-karte header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
-.engstelle-karte h2 { margin: 0; font: italic 600 17px/1.25 var(--schrift, Georgia, serif); color: var(--eis, #8fd0f5); }
+.engstelle-karte h2 { margin: 0; font: 600 17px/1.25 var(--ui); color: var(--an, #fff); }
 .engstelle-karte h3 { margin: 12px 0 4px; font: 600 13px/1.2 var(--ui, system-ui, sans-serif); color: var(--leise, #9aa4ad); }
 .engstelle-karte p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
 .engstelle-karte .quelle, .engstelle-karte .ungefaehr, .laehmung-leiste .bild-hinweis { display: block; color: var(--leise, #9aa4ad); font-size: 12px; }
@@ -78,14 +78,14 @@ const STIL = `
 .engstelle-karte .eng-chips li { position: static; margin: 0; }
 .engstelle-karte .eng-chip {
   position: static; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 12px 4px 10px; border-radius: 16px; white-space: normal; text-align: left;
-  font: italic 600 13px/1.2 var(--schrift, Georgia, serif); color: var(--eis, #8fd0f5); background: var(--glas-hell, rgb(236 242 248 / .07)); border: 1px solid var(--haar, rgb(222 234 245 / .1));
+  font: 600 13px/1.2 var(--ui); color: var(--an, #fff); background: var(--glas-hell, rgb(236 242 248 / .07)); border: 1px solid var(--haar, rgb(222 234 245 / .1));
 }
 .engstelle-karte .eng-chip::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muskel, #d0645b); }
 .engstelle-karte .eng-chip[data-schwach] { opacity: .75; }
 .engstelle-karte .zeigen { margin-top: 10px; width: 100%; }
 .laehmung-leiste { max-height: none; overflow: visible; border-color: rgb(255 138 61 / .7); }
 .laehmung-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.laehmung-leiste strong { font: italic 600 20px/1.2 var(--schrift, Georgia, serif); color: #ffa766; }
+.laehmung-leiste strong { font: 600 20px/1.2 var(--ui); color: #ffa766; }
 .laehmung-leiste p { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--leise, #9aa4ad); }
 .laehmung-leiste p + p { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--haar, rgb(222 234 245 / .1)); }
 .laehmung-leiste .zurueck-knopf { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 22px; font-weight: 600; }

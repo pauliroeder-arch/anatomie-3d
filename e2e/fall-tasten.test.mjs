@@ -121,7 +121,7 @@ for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE quer", 56
   test(`Tasten (${name}): Tipp auf die Haut, Urteil und Orientierung, danach ist die Haut wieder aus`, { timeout: 90_000 }, async (t) => {
     const g = await oeffne(t, { breite, hoehe });
     const { seite } = g;
-    await starte(seite, { kapitel: "Knochen · Becken" });
+    await starte(seite, { kapitel: "Knochen: Becken" });
     await bisTasten(seite);
     assert.match(await seite.locator("#pruefung-frage").innerText(), /^Wo tasten Sie: /);
     const key = await seite.evaluate(() => `tasten:${window.__atlas.pruefung.aktuell().schritt.eintrag.id}`);
@@ -145,7 +145,7 @@ for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE quer", 56
 test("Tasten weit daneben: „Noch nicht“, nichts wird schöngeredet; „Weiß ich nicht“ zeigt die Stelle", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
-  await starte(seite, { kapitel: "Knochen · Becken" });
+  await starte(seite, { kapitel: "Knochen: Becken" });
   await bisTasten(seite);
   await tippe(seite, 0.1);
   await seite.locator("#pruefung-weiter").waitFor();
@@ -162,7 +162,7 @@ test("Haut war schon an: Sie bleibt danach an, ihre Marker sind nur während der
   await markerDa();
   const vorher = await haut(seite);
   assert.ok(vorher.an && vorher.marker > 0);
-  await starte(seite, { kapitel: "Knochen · Becken" });
+  await starte(seite, { kapitel: "Knochen: Becken" });
   await bisTasten(seite);
   await seite.waitForFunction(() => window.__atlas.tasten.haut().markerSichtbar().length === 0);
   await seite.locator("#pruefung-weiss-nicht").click();

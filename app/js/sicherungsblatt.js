@@ -19,7 +19,7 @@ const STIL = `
 .sicherung-kasten thead :is(th, td) { border-top: 0; padding-top: 0; color: var(--leise); font-weight: 600; }
 .sicherung-kasten :is(th, td):first-child { padding-left: 0; text-align: left; }
 .sicherung-kasten td { font-weight: 600; }
-.sicherung-text summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--eis); font: 600 15px/1.3 var(--ui); }
+.sicherung-text summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--an); font: 600 15px/1.3 var(--ui); }
 .sicherung-text > div { display: grid; gap: 8px; }
 .sicherung-text textarea { width: 100%; min-height: 88px; padding: 10px 12px; resize: vertical; border-radius: 12px; font: 400 16px/1.35 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }`;
 

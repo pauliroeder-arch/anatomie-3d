@@ -57,11 +57,11 @@ const STIL = `
 .blatt-zusatz label { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
 .blatt-zusatz output { color: var(--leise); font-size: 14px; }
 .gefaess-quellen { margin-top: 10px; font-size: 13.5px; color: var(--leise); }
-.gefaess-quellen summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; color: var(--eis); list-style: none; }
+.gefaess-quellen summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; color: var(--an); list-style: none; }
 .gefaess-quellen summary::-webkit-details-marker { display: none; }
 .gefaess-quellen summary::after { content: ""; width: 8px; height: 8px; margin-right: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-3px); }
 .gefaess-quellen[open] summary::after { transform: rotate(225deg) translateY(-2px); }
-.gefaess-quellen a { color: var(--eis); overflow-wrap: anywhere; }`;
+.gefaess-quellen a { color: var(--an); overflow-wrap: anywhere; }`;
 
 /** Was die Gefäße von einer anderen Zusatzebene (faszien.js) unterscheidet: `name` für IDs und Dateien, `titel` am Schalter,
  *  `nach`: Zeile, unter der er steht, `karte(struktur, nachId)`, `verzeichnis(strukturen)` für die Suche, `form` (siehe erstelleNetz).

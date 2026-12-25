@@ -91,13 +91,13 @@ test("Serie: ein Ruhetag pro Woche (Mo–So) zählt nicht als Abbruch und nicht 
   assert.equal(serie(zwei, T).tage, 2, "Sa ist frei, Fr ist die zweite Lücke derselben Woche: Abbruch, Do zählt nicht mehr");
 });
 
-test("Serie: längere Pause beendet die Serie freundlich („Neue Serie“)", () => {
+test("Serie: längere Pause beendet die Serie still", () => {
   const h = mitTagen(15, [6, 7, 8]);
   const s = serie(h, T);
   assert.equal(s.tage, 0);
   assert.equal(s.status, "neu");
-  assert.equal(serienText(s), "Neue Serie – du schaffst das");
-  assert.equal(serienText({ tage: 0, status: "keine" }), "Tagesziel schaffen, Serie starten");
+  assert.equal(serienText(s), "");
+  assert.equal(serienText({ tage: 0, status: "keine" }), "");
 });
 
 test("Serie: Tage unter dem damaligen Ziel zählen nicht; Ziel des Tages gilt", () => {
@@ -126,7 +126,7 @@ const STRUKTUREN = [
 test("Kapitel: Ebene × Region, Seiten zählen einmal, Knorpel und Organe nicht", () => {
   const kapitel = kapitelAus(STRUKTUREN);
   assert.deepEqual(kapitel.map((k) => [k.id, k.schluessel.length]), [["muskeln|Arm", 2], ["knochen|Fuß", 2], ["muskeln|Weitere", 1]]);
-  assert.equal(kapitel[0].titel, "Muskeln · Arm");
+  assert.equal(kapitel[0].titel, "Muskeln: Arm");
   assert.equal(kapitelId(STRUKTUREN[0]), "muskeln|Arm");
 });
 
@@ -247,10 +247,10 @@ test("zuletzt: nur gültige Arten und IDs", () => {
 
 test("Nächster Schritt: Fälliges, nur Neues, ganz neu; die Zahl ist die der Fragen, die wirklich kommen", () => {
   const offen = { hatDaten: true, erreicht: false };
-  const hinweis = "Je 10 Fragen, zuerst die Fälligen.";
-  assert.deepEqual(naechsterSchritt({ ...offen, faellig: 1, neu: 50 }), { art: "faellig", text: "Wiederholen · 1 fällig", hinweis, noch: null });
-  assert.equal(naechsterSchritt({ ...offen, faellig: 10, neu: 0 }).text, "Wiederholen · 10 fällig");
-  assert.equal(naechsterSchritt({ ...offen, faellig: 25, neu: 0 }).text, "Wiederholen · 10 von 25");
+  const hinweis = "";
+  assert.deepEqual(naechsterSchritt({ ...offen, faellig: 1, neu: 50 }), { art: "faellig", text: "1 Frage wiederholen", hinweis, noch: null });
+  assert.equal(naechsterSchritt({ ...offen, faellig: 10, neu: 0 }).text, "10 Fragen wiederholen");
+  assert.equal(naechsterSchritt({ ...offen, faellig: 25, neu: 0 }).text, "10 von 25 Fragen wiederholen");
   assert.deepEqual(naechsterSchritt({ ...offen, faellig: 0, neu: 7 }), { art: "neu", text: "Neue Fragen üben", hinweis, noch: null });
   assert.deepEqual(naechsterSchritt({ faellig: 0, neu: 7, hatDaten: false, erreicht: false }), { art: "neu", text: "Abfrage starten", hinweis, noch: null });
 });

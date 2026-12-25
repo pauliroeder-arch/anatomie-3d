@@ -79,7 +79,7 @@ test("Rückmeldung im Info-Dialog landet anonym in der Sammlung; ohne Datenbank 
   await mit.seite.locator('[data-daumen="runter"]').click();
   await mit.seite.locator("#rueckmeldung-text").fill("Karte zu lang");
   await mit.seite.locator("#rueckmeldung-senden").click();
-  await mit.seite.getByText("Danke – die Rückmeldung ist angekommen.").waitFor({ timeout: 2000 });
+  await mit.seite.getByText("Danke, die Rückmeldung ist angekommen.").waitFor({ timeout: 2000 });
   const eintraege = await mit.seite.evaluate(() => window.__meldungen);
   assert.equal(eintraege.length, 1);
   assert.equal(eintraege[0].name, "meldungen");

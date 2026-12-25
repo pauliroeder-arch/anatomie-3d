@@ -75,7 +75,7 @@ test("ohne window.claude: sofort lokaler Lernstand, kein Warten, Hinweis „in d
   assert.equal(await seite.evaluate(() => typeof window.claude), "undefined");
   const start = Date.now();
   await seite.locator("#quiz-an").check();
-  assert.equal(await seite.locator("#quiz-hinweis").innerText(), "Fortschritt bleibt in diesem Browser auf diesem Gerät.");
+  assert.equal(await seite.locator("#quiz-hinweis").isHidden(), true); // steht im Info-Blatt, nicht bei jeder Runde
   assert.ok(Date.now() - start < 3000, "wartet auf eine Datenbank, die es nicht gibt");
   // Info-Dialog: Text der Web-Ausgabe, keine Rückmeldung an eine Datenbank, Lizenz-Link.
   await seite.evaluate(() => document.getElementById("quellen").showModal());

@@ -207,7 +207,7 @@ test("Lähmungsbild: Blatt weicht, „zurück“ bringt die Lösung wieder; Zur�
   sauber(g);
 });
 
-test("Fälle · Rumpf aus „Heute“: Kachel, Region wählen, Los geht’s (kein eigenes Kapitel mehr)", { timeout: 120_000 }, async (t) => {
+test("Fälle: Rumpf aus „Heute“: Kachel, Region wählen, Los geht’s (kein eigenes Kapitel mehr)", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
   await seite.locator("#heute-chip").click();
@@ -216,7 +216,7 @@ test("Fälle · Rumpf aus „Heute“: Kachel, Region wählen, Los geht’s (kei
   await seite.locator('#faelle [data-region="Rumpf"]').click();
   await seite.locator("#faelle-start").click();
   await warteZeigen(seite);
-  assert.match(await seite.locator(".faelle-meta").innerText(), /Fall 1 von 4 · Rumpf/);
+  assert.match(await seite.locator(".faelle-meta").innerText(), /Fall 1 von 4: Rumpf/);
   sauber(g);
 });
 

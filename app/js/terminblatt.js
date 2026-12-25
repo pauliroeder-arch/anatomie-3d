@@ -119,7 +119,7 @@ export function erstelleTerminblatt({ dokument, fortschritt, heuteTag, umfang })
   function zeichne() {
     const heute = heuteTag();
     const termin = terminVon(fortschritt.heute(), heute);
-    const umfangText = termin?.stoff.length ? ` · ${termin.stoff.map((s) => STOFF_TEXT[s]).join(", ")}` : "";
+    const umfangText = termin?.stoff.length ? `, ${termin.stoff.map((s) => STOFF_TEXT[s]).join(", ")}` : "";
     kopfText.textContent = termin ? `Prüfung am ${datumText(termin.tag)}${umfangText}` : "Prüfungstermin eintragen";
     loeschen.hidden = !termin;
     datum.min = datumAusTag(heute);

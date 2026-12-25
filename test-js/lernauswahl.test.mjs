@@ -59,6 +59,6 @@ test("Auswahl speichern, lesen, aufheben; die jüngere gewinnt", () => {
 test("Text der Auswahl", () => {
   assert.equal(auswahlText(null), "alles");
   assert.equal(auswahlText({ themen: ["huefte"], arten: [], z: 1 }), "Hüfte & Becken");
-  assert.equal(auswahlText({ themen: ["huefte", "knie", "fuss", "hand"], arten: ["muskeln"], z: 1 }), "Hüfte & Becken, Oberschenkel & Knie und 2 weitere · nur Muskeln");
+  assert.equal(auswahlText({ themen: ["huefte", "knie", "fuss", "hand"], arten: ["muskeln"], z: 1 }), "Hüfte & Becken, Oberschenkel & Knie und 2 weitere: nur Muskeln");
   assert.equal(auswahlText({ themen: [], arten: ["knochen"], z: 1 }), "nur Knochen");
 });

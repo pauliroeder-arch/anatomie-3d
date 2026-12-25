@@ -9,9 +9,8 @@ import { normalisiere } from "./text.js";
 import { erstelleAntwortarten } from "./antwortarten.js";
 
 const NUR_SITZUNG = "Fortschritt wird nur bis zum Schließen gemerkt.";
-const NUR_LOKAL = "Fortschritt bleibt in diesem Browser auf diesem Gerät.";
 const START_ZEIT = 8000; // so lange wartet „Abfrage starten“ auf den gespeicherten Fortschritt
-const START_ABBRUCH = "Der Speicher antwortet nicht. Die Abfrage wurde abgebrochen – versuche es gleich noch einmal.";
+const START_ABBRUCH = "Der Speicher antwortet nicht. Die Abfrage wurde abgebrochen. Versuche es gleich noch einmal.";
 const RUNDE = 10; // so viele Fragen hat eine Runde höchstens; mit `groesse` weniger
 const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
 
@@ -79,7 +78,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const gesamt = gesamtText();
     const text = gesamt === null ? (lernfilter() && Object.values(atlas.ebenenAn()).some(Boolean) ? "Hier ist nichts aus deiner Auswahl. Schalte andere Ebenen ein." : "Schalte eine Ebene ein.") : stapel ? standText(stapel) : runde ? "Alles geschafft" : "Tippe eine Struktur an.";
     const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel)).length;
-    ui.zeigeQuizStand({ bereich: fokus && gesamt !== null ? `Fokus: ${fokus.titel}` : nurAuswahl() ? `Auswahl: ${nurAuswahl().text}` : "", text, zahl: gesamt ?? "", ...(runde ? { anteil: stapel ? anteil(stapel) : 1 } : {}), runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
+    ui.zeigeQuizStand({ bereich: fokus && gesamt !== null ? `Fokus: ${fokus.titel}` : nurAuswahl() ? `Auswahl: ${nurAuswahl().text}` : "", text, zahl: gesamt ?? "", ...(runde ? { anteil: stapel ? anteil(stapel) : 1 } : {}), runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" && !fortschritt.lokal?.() ? NUR_SITZUNG : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {
