@@ -234,7 +234,7 @@ test("Schalter liegt frei und ist groß genug: hochkant, klein, quer und iPad; m
     const g = await oeffneApp(browser, server.url, { ...HANDY, breite, hoehe });
     await g.seite.evaluate(() => window.__atlas.bereit.then(() => window.__atlas.weiblich.setze(true)));
     for (const [wann, tu] of Object.entries({
-      ruhig: () => {},
+      ruhig: () => { document.getElementById("gesten").hidden = true; }, // quer weicht der Schalter der Gesten-Hilfe
       Hinweis: () => { const h = document.getElementById("hinweis"); h.textContent = "Der weibliche Körper konnte nicht geladen werden."; h.hidden = false; },
       Organ: () => window.__atlas.waehle("weiblich-uterus"),
       Knochen: () => window.__atlas.waehle("femur-r"),
