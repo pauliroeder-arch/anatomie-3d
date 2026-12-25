@@ -16,7 +16,9 @@ export function weiblichKarte(teil, nachId) {
   return { ...karteModell(teil, nachId), artwort: teil.art === "knochen" ? "Weibliches Becken" : "Weibliches Organ" };
 }
 
+// Gefäße und Faszien teilen sich eine Zeile: Mit dem neuen Schalter bliebe sonst am Handy zu wenig vom Modell zu sehen.
 const STIL = `
+:is(.blatt-gefaesse, .blatt-faszien) { display: inline-block; width: 50%; vertical-align: top; }
 .karte[data-typ="weiblich"] { --ton: #f0a3ad; }
 .eintrag[data-typ="weiblich"]::before { background: #f0a3ad; }
 .vorschlaege .ebene[data-ebene="weiblich"] { color: #f0a3ad; }
