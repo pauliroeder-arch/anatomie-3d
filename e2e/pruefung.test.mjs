@@ -972,7 +972,7 @@ test("Verlauf eines Nervs zu zweit: Die prüfende Person sieht ihn sofort", { ti
   sauber(g);
 });
 
-/** Bis zur ersten Frage des Raums oder Wirbels durchtippen; welcher, bestimmt `zufall` (erst raumfragen.js, dann wirbelfragen.js). */
+/** Bis zur ersten Frage des Raums oder Wirbels durchtippen; welcher, bestimmt `zufall` (erst raumfragen.js, dann wirbelfragen.js, zuletzt kennfragen.js). */
 async function bisRaum(seite, { zuZweit = false } = {}) {
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
   if (zuZweit) await seite.locator("[data-zweit=ja]").click();
@@ -980,7 +980,7 @@ async function bisRaum(seite, { zuZweit = false } = {}) {
   await seite.locator("#pruefung-start").click();
   const frage = seite.locator("#pruefung-frage");
   await frage.waitFor();
-  for (let i = 0; i < 40 && !/^(Was begrenzt|Aus welchem Abschnitt)/.test(await frage.innerText()); i++) {
+  for (let i = 0; i < 40 && !/^(Was begrenzt|Aus welchem Abschnitt|Nennen Sie den Kennmuskel)/.test(await frage.innerText()); i++) {
     if (await seite.locator("#pruefung-aufdecken").count()) await seite.locator("#pruefung-aufdecken").click();
     if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
     else {
@@ -992,9 +992,10 @@ async function bisRaum(seite, { zuZweit = false } = {}) {
     }
   }
 }
-const KNIEKEHLE = 2.5 / 8; // zufall → dritter von fünf Räumen und drei Wirbeln
-const HALSWIRBEL = 5.5 / 8;
-const LENDENWIRBEL = 7.5 / 8;
+const KNIEKEHLE = 2.5 / 9; // zufall → dritter von fünf Räumen, drei Wirbeln und einem Kennmuskel
+const HALSWIRBEL = 5.5 / 9;
+const LENDENWIRBEL = 7.5 / 9;
+const KENNMUSKEL = 8.5 / 9; // die letzte Wurzel: S1
 const gefaesseZuSehen = (seite) => seite.evaluate(() => {
   const g = window.__atlas.gefaesse, netz = g.netz();
   if (!netz?.gruppe.visible) return [];
@@ -1129,3 +1130,39 @@ test("Wirbel zu zweit: Die Lösung nennt Abschnitt, Merkmale mit Hinweis zum Mod
   assert.match(await loesung.innerText(), /3 davon genügen[\s\S]*Lig\.\snuchae/i);
   sauber(g);
 });
+
+for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE quer", 568, 320]]) {
+  test(`Kennmuskel (${name}): „Nennen Sie den Kennmuskel für S1“, dann der Reflex; der Muskel leuchtet erst nach der Antwort`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe, zufall: KENNMUSKEL });
+    const { seite } = g;
+    await merkeRollen(seite);
+    const vorher = await seite.evaluate(() => window.__atlas.ebenenAn());
+    await bisRaum(seite);
+    const frage = seite.locator("#pruefung-frage");
+    const inhalt = seite.locator("#pruefung-inhalt");
+    assert.equal(await frage.innerText(), "Nennen Sie den Kennmuskel für S1.");
+    await seite.waitForFunction(() => ["gastrocnemius-r", "tibialis-anterior-r", "femur-r"].every((id) => { let n = window.__atlas.viewer.objekte.get(id); for (; n; n = n.parent) if (!n.visible) return false; return true; }));
+    assert.doesNotMatch(await seite.locator("#pruefung").innerText(), /gastrocnemius|soleus|Achilles/i, "nichts verrät ihn");
+    await seite.locator("#pruefung-antwort").fill("Wadenmuskel, also Gastrocnemius");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-weiter").waitFor();
+    assert.match(await inhalt.innerText(), /M\.\sgastrocnemius[\s\S]*Möglich auch: M\.\ssoleus[\s\S]*Wikipedia nennt/);
+    const rollen = new Map(await seite.evaluate(() => window.__rollen));
+    assert.deepEqual([rollen.get("gastrocnemius-r"), rollen.get("soleus-r")], ["agonist1", "antagonist"]);
+    await seite.locator("#pruefung-weiter").click();
+    assert.equal(await frage.innerText(), "Welchen Reflex prüfen Sie bei Verdacht auf eine Schädigung von S1?");
+    await seite.locator("#pruefung-antwort").fill("Patellarsehnenreflex");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-weiter").waitFor();
+    assert.match(await inhalt.innerText(), /Richtig ist: Achillessehnenreflex/);
+    const quer = await inhalt.evaluate((k) => k.scrollWidth - k.clientWidth);
+    assert.ok(quer <= 0, `nichts ragt seitlich heraus (${quer} px)`);
+    const k = await seite.locator("#pruefung-weiter").boundingBox();
+    assert.ok(k.height >= 44 && k.y >= 0 && k.y + k.height <= hoehe && k.x + k.width <= breite, JSON.stringify(k));
+    await seite.locator("#pruefung-weiter").click();
+    if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
+    assert.match(await seite.locator("#pruefung").innerText(), /Nervenwurzel S1/);
+    assert.deepEqual(await seite.evaluate(() => window.__atlas.ebenenAn()), vorher, "Ebenen wie vorher");
+    sauber(g);
+  });
+}
