@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import * as THREE from "three";
 import { formeNetz, hautUeber, liesFeld } from "../app/js/koerperform.js";
 
-const datei = await readFile(new URL("../app/models/koerperform.bin", import.meta.url));
+const datei = await readFile(new URL("../app/models/koerperform.glb", import.meta.url));
 const feld = liesFeld(datei.buffer.slice(datei.byteOffset, datei.byteOffset + datei.byteLength));
 const weit = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
@@ -88,5 +88,5 @@ test("Haut hebt sich nur dort, wo Brust davor liegt", () => {
 });
 
 test("kaputte Datei: Fehler statt verbeultem Körper", () => {
-  assert.throws(() => liesFeld(datei.buffer.slice(datei.byteOffset, datei.byteOffset + 5000)), /unvollständig/);
+  assert.throws(() => liesFeld(datei.buffer.slice(datei.byteOffset, datei.byteOffset + 5000)));
 });

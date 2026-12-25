@@ -1,14 +1,15 @@
-// Verformt das Modell zum weiblichen Körper: ein Verschiebungsfeld (models/koerperform.bin, pipeline/build_koerperform.py) für
+// Verformt das Modell zum weiblichen Körper: ein Verschiebungsfeld (models/koerperform.glb, pipeline/build_koerperform.py) für
 // alles zugleich, damit Knochen, Muskeln, Bänder und Nerven zusammenbleiben. Hier wird nur gerechnet; wer umschaltet und was
 // nur Frau oder Mann hat, steht in weiblich.js. Gespeichert ist die rechte Hälfte (x < 0), die linke ist ihr Spiegelbild.
 
 const HAUT_ABSTAND = 0.004; // Meter: so weit liegt die Haut vor der Brust
 
-/** ArrayBuffer (Länge des Kopfs, Kopf als JSON, int8 je Rasterpunkt) → { punkt, verforme }. */
+/** ArrayBuffer (GLB ohne Netz: Maße in `extras`, im Puffer int8 je Rasterpunkt) → { punkt, verforme }. */
 export function liesFeld(puffer) {
-  const laenge = new DataView(puffer).getUint32(0, true);
-  const { n, ecke, raster, stufe } = JSON.parse(new TextDecoder().decode(new Uint8Array(puffer, 4, laenge)));
-  const roh = new Int8Array(puffer, 4 + laenge);
+  const laenge = new DataView(puffer).getUint32(12, true);
+  const { buffers, extras } = JSON.parse(new TextDecoder().decode(new Uint8Array(puffer, 20, laenge)));
+  const { n, ecke, raster, stufe } = extras;
+  const roh = new Int8Array(puffer, 28 + laenge, buffers[0].byteLength);
   const [nx, ny, nz] = n;
   if (roh.length !== nx * ny * nz * 3) throw new Error("Körperform: Datei unvollständig");
   const schritt = [ny * nz, nz, 1];

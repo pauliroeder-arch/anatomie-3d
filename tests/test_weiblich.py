@@ -31,7 +31,7 @@ def texte():
 def wand():
     if not (WURZEL / "build" / "muskeln.glb").exists():
         pytest.skip("build/muskeln.glb fehlt")
-    return Brustwand(brustwandnetze(WURZEL / "build", WURZEL / "app" / "models" / "koerperform.bin"))
+    return Brustwand(brustwandnetze(WURZEL / "build", WURZEL / "app" / "models" / "koerperform.glb"))
 
 
 @pytest.fixture(scope="module")
@@ -84,7 +84,7 @@ def test_uterus_liegt_ueber_der_blase_im_becken(teile):
 
 def test_organe_liegen_im_verformten_becken(teile, wand):
     """Uterus, Blase, Vagina und Eierstöcke zwischen den weiblich verformten Hüftbeinen."""
-    feld = lies((WURZEL / "app" / "models" / "koerperform.bin").read_bytes())
+    feld = lies((WURZEL / "app" / "models" / "koerperform.glb").read_bytes())
     becken = verschiebe(*feld, lade_netze(WURZEL / "build" / "knochen.glb")["os-coxae-r"][0])
     for name in ("uterus", "vesica-urinaria", "vagina", "ovar-r", "ovar-l"):
         p = teile[f"weiblich-{name}"][0]

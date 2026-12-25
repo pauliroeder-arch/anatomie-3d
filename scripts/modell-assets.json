@@ -41,7 +41,11 @@
     "sha256": "919eed1973bd59adefdc0dd2d3031cf1dee39f27663852ddd72853da08b76964"
   },
   "weiblich": {
-    "url": "/_blob/b79dc31ec655150f8c99f01d125288b2",
-    "sha256": "6dd0a2b9c4b3ddc431c60c6b07207e1603967f1a01eb6862b67ae81ee31cf860"
+    "url": "/_blob/a6c85663a8b5ab76a21b43fa32f035b4",
+    "sha256": "405de05f7d4d89ca92d9766ad4cd48d68d5721d423ed3bcede7f091cd579cfd4"
+  },
+  "koerperform": {
+    "url": "/_blob/c2d87a52bdc7ea0d009cd72f0765d5cc",
+    "sha256": "b2a6b2ad532498d6c076444e22761abd81b2955e0468887228dafdc2053a9325"
   }
 }

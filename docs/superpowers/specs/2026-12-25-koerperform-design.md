@@ -30,7 +30,7 @@ Die Zahlen stammen aus Suchergebnissen und Zusammenfassungen, die Volltexte ware
 **Nicht ins Modell** (kein belastbares Maß oder zu klein): Schädelform, Kehlkopfwinkel (Lehrbuch 90° : 120°, Messungen weichen stark ab), Armwinkel, Hüftkopf (−4 %), steilere Rippen. **Q-Winkel:** bei gleicher Körperhöhe kaum verschieden ([Studie](https://pubmed.ncbi.nlm.nih.gov/16260666/)), also keine Behauptung dazu.
 
 ## Aufbau
-- `pipeline/build_koerperform.py`: Becken einpassen, Stützpunkte auf allen Knochen, daraus das Feld (Raster, rechte Hälfte, links gespiegelt), dazu ein Anteil, der Weichteile zum nächsten Knochen rückt. Ergebnis `app/models/koerperform.bin`.
+- `pipeline/build_koerperform.py`: Becken einpassen, Stützpunkte auf allen Knochen, daraus das Feld (Raster, rechte Hälfte, links gespiegelt), dazu ein Anteil, der Weichteile zum nächsten Knochen rückt. Ergebnis `app/models/koerperform.glb`.
 - `build_weiblich.py`: Organe auf dieselbe Größe und Lage; neu Brustdrüse. Eigene weibliche Beckenknochen entfallen im Modell, ihre Texte erscheinen auf den Karten der Beckenknochen als „Bei der Frau“.
 - App: `app/js/koerperform.js` rechnet Punkte und Normalen einer Ebene um (beim Umschalten, für später geladene Ebenen beim Laden) und einzelne Punkte (Marker, Tastpunkte, Kamerafahrten). Die Prostata ist bei „Weiblich“ aus, Uterus, Ovarien, Tuben, Blase und Brustdrüse sind an; die Brustdrüse nur zusammen mit Muskeln oder Haut.
 - Schalter „Männlich | Weiblich“, gespeichert. Quiz, Prüfung und Fortschritt ändern sich nicht.

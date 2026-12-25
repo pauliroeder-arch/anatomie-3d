@@ -11,7 +11,7 @@ export const MODELLE = {
   ansaetze: "models/ansaetze.glb", // Ursprungs- und Ansatzflächen am Knochen (app/js/ansaetze.js)
   gefaesse: "models/gefaesse.glb", // Arterien und Venen, ebenso (app/js/gefaesse.js)
   weiblich: "models/weiblich.glb", // Beckenorgane und Brustdrüse der Frau (app/js/weiblich.js)
-  koerperform: "models/koerperform.bin", // Verschiebungsfeld für den weiblichen Körper (app/js/koerperform.js)
+  koerperform: "models/koerperform.glb", // Verschiebungsfeld für den weiblichen Körper (app/js/koerperform.js)
   faszien: "models/faszien.glb", // Faszien und Septen, nur rechts (app/js/faszien.js)
 };
 // Dateien einer Ebene; ohne Eintrag die Datei mit dem Namen der Ebene. Der Gelenkknorpel liegt in eigener Datei

@@ -52,6 +52,7 @@ export function koerperSpeicher(speicher) {
   };
 }
 
+const WEICHT = ":is(#heute, #pruefung, #vergleich, #faelle, #tour, #quizleiste, #vorschlaege):not([hidden])"; // solange eins davon offen ist, ist der Schalter weg
 const STIL = `
 .karte[data-typ="weiblich"], .bei-der-frau { --ton: #f0a3ad; }
 .eintrag[data-typ="weiblich"]::before { background: #f0a3ad; }
@@ -69,8 +70,10 @@ const STIL = `
 .koerper-wahl button[aria-checked="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
 .koerper-wahl[aria-busy="true"] button { opacity: .55; }
 .koerper-wahl svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-body.tastatur .koerper-wahl, body:has(:is(#heute, #pruefung, #vergleich, #faelle, #tour, #quizleiste, #vorschlaege):not([hidden])) .koerper-wahl { display: none; }
+body.tastatur .koerper-wahl, body:has(${WEICHT}) .koerper-wahl { display: none; }
+@media (max-width: 899.98px) and (orientation: portrait) { body:not(.tastatur):not(:has(${WEICHT})) .hinweis { left: 10px; right: 66px; width: auto; max-width: none; transform: none; } } /* neben dem Schalter, nicht darauf */
 @media (min-width: 900px) and (min-height: 501px) { .koerper-wahl { right: var(--rand); top: var(--rand); } }
+@media (orientation: portrait) and (max-height: 640px) { body:has(#karte:not([hidden])) .koerper-wahl { display: none; } } /* niedrig: dort liegt die Karte */
 @media (orientation: landscape) and (max-height: 500px) { .koerper-wahl { right: calc(var(--kasten-r) + 10px); top: 10px; } }`;
 
 const ZEICHEN = {

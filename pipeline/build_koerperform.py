@@ -1,4 +1,4 @@
-"""Verschiebungsfeld „weiblich“ für das ganze Modell: app/models/koerperform.bin.
+"""Verschiebungsfeld „weiblich“ für das ganze Modell: app/models/koerperform.glb.
 
     .venv/bin/python -I pipeline/build_koerperform.py
 
@@ -214,17 +214,22 @@ def baue_feld(m: dict[str, Any], knochen: Netze, vorlage: Netze) -> tuple[np.nda
 
 
 def packe(feld: np.ndarray, raster: float) -> bytes:
-    """Länge des Kopfs (uint32), Kopf (JSON), dann int8 je Rasterpunkt x, y, z. `stufe`: Meter je Einheit und Achse."""
+    """GLB ohne Netz: Maße in `extras`, im Puffer int8 je Rasterpunkt x, y, z. `stufe`: Meter je Einheit und Achse."""
     stufen = np.abs(feld).max((0, 1, 2)) / 127
-    kopf = json.dumps({"n": list(feld.shape[:3]), "ecke": ECKE.tolist(), "raster": raster, "stufe": [float(f"{s:.6g}") for s in stufen]}).encode()
+    werte = (feld / stufen).round().astype(np.int8).tobytes()
+    masse = {"n": list(feld.shape[:3]), "ecke": ECKE.tolist(), "raster": raster, "stufe": [float(f"{s:.6g}") for s in stufen]}
+    kopf = json.dumps({"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(werte)}], "extras": masse}).encode()
     kopf += b" " * (-len(kopf) % 4)
-    return struct.pack("<I", len(kopf)) + kopf + (feld / stufen).round().astype(np.int8).tobytes()
+    werte += b"\0" * (-len(werte) % 4)
+    teile = struct.pack("<I4s", len(kopf), b"JSON") + kopf + struct.pack("<I4s", len(werte), b"BIN\0") + werte
+    return struct.pack("<4sII", b"glTF", 2, 12 + len(teile)) + teile
 
 
 def lies(daten: bytes) -> tuple[np.ndarray, float]:
-    n = struct.unpack("<I", daten[:4])[0]
-    kopf = json.loads(daten[4 : 4 + n])
-    werte = np.frombuffer(daten, np.int8, offset=4 + n).reshape(*kopf["n"], 3)
+    n = struct.unpack("<I", daten[12:16])[0]
+    inhalt = json.loads(daten[20 : 20 + n])
+    kopf = inhalt["extras"]
+    werte = np.frombuffer(daten, np.int8, inhalt["buffers"][0]["byteLength"], 28 + n).reshape(*kopf["n"], 3)
     return werte * np.array(kopf["stufe"]), kopf["raster"]
 
 
@@ -250,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verschiebungsfeld „weiblich“ für das ganze Modell.")
     parser.add_argument("--knochen", default=str(WURZEL / "build" / "knochen.glb"))
     parser.add_argument("--vorlagen", default=str(WURZEL / "daten" / "hra"))
-    parser.add_argument("--aus", default=str(WURZEL / "app" / "models" / "koerperform.bin"))
+    parser.add_argument("--aus", default=str(WURZEL / "app" / "models" / "koerperform.glb"))
     args = parser.parse_args(argv)
     masse, weiblich = (tomllib.loads((WURZEL / "content" / name).read_text(encoding="utf-8")) for name in ("koerperform.toml", "weiblich.toml"))
     feld, reste = baue_feld(masse, lade_netze(Path(args.knochen)), beckenvorlage(weiblich, Path(args.vorlagen)))

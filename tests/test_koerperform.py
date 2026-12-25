@@ -1,4 +1,4 @@
-"""Schalter „Männlich | Weiblich“: das Verschiebungsfeld app/models/koerperform.bin und seine Wirkung auf das Modell."""
+"""Schalter „Männlich | Weiblich“: das Verschiebungsfeld app/models/koerperform.glb und seine Wirkung auf das Modell."""
 
 import tomllib
 from pathlib import Path
@@ -24,7 +24,7 @@ def masse():
 
 @pytest.fixture(scope="module")
 def feld():
-    return lies((WURZEL / "app" / "models" / "koerperform.bin").read_bytes())
+    return lies((WURZEL / "app" / "models" / "koerperform.glb").read_bytes())
 
 
 def netze(name):
