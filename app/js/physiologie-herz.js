@@ -1,6 +1,6 @@
 // Zeichnungen zu „Wie das Herz pumpt“: die zwei Kreisläufe und das Herz im Längsschnitt (von vorn, die rechte Herzhälfte
 // steht links). Jede hat das Feld 360 × 190. Schematisch, nicht maßstäblich.
-import { rund, teil, weich } from "./physiologie-rechnen.js";
+import { kreis, pfeil, reihe, rund, strich, teil, weg, weich, zwischen } from "./physiologie-rechnen.js";
 
 const ARM = "#6fa8e8"; // sauerstoffarm
 const REICH = "#e8695e"; // sauerstoffreich
@@ -51,36 +51,6 @@ export const ORTE = {
 export const TEILE = { kreislauf: ["herz"], herz: ["herz"] };
 export const GERUEST = `<g data-teil="herz" data-n="herzbild"></g>`;
 
-const zwischen = (a, b, p) => a + (b - a) * p;
-const strich = (d, farbe, breite, mehr = "") => `<path d="${d}" fill="none" stroke="${farbe}" stroke-width="${breite}" stroke-linecap="round" stroke-linejoin="round" ${mehr}/>`;
-const kreis = (x, y, r, farbe, mehr = "") => `<circle cx="${rund(x)}" cy="${rund(y)}" r="${rund(r)}" fill="${farbe}" ${mehr}/>`;
-
-/** Weg aus Bézierbögen `[x, y, x1, y1, x2, y2, x, y, …]` in gleich lange Stücke geteilt: ort(p) mit p = 0…1. */
-function weg(zahlen, fein = 24) {
-  const punkte = [[zahlen[0], zahlen[1]]];
-  for (let i = 2; i < zahlen.length; i += 6) {
-    const [ax, ay] = punkte.at(-1);
-    const [bx, by, cx, cy, dx, dy] = zahlen.slice(i, i + 6);
-    for (let k = 1; k <= fein; k += 1) {
-      const t = k / fein;
-      const u = 1 - t;
-      punkte.push([u ** 3 * ax + 3 * u * u * t * bx + 3 * u * t * t * cx + t ** 3 * dx, u ** 3 * ay + 3 * u * u * t * by + 3 * u * t * t * cy + t ** 3 * dy]);
-    }
-  }
-  const laenge = [0];
-  for (let i = 1; i < punkte.length; i += 1) laenge.push(laenge[i - 1] + Math.hypot(punkte[i][0] - punkte[i - 1][0], punkte[i][1] - punkte[i - 1][1]));
-  const d = `M${zahlen[0]} ${zahlen[1]}` + Array.from({ length: (zahlen.length - 2) / 6 }, (_, i) => `C${zahlen.slice(2 + i * 6, 8 + i * 6).join(" ")}`).join("");
-  return {
-    d,
-    ort(p) {
-      const ziel = Math.max(0, Math.min(1, p)) * laenge.at(-1);
-      let i = 1;
-      while (i < laenge.length - 1 && laenge[i] < ziel) i += 1;
-      const q = (ziel - laenge[i - 1]) / (laenge[i] - laenge[i - 1] || 1);
-      return [zwischen(punkte[i - 1][0], punkte[i][0], q), zwischen(punkte[i - 1][1], punkte[i][1], q)];
-    },
-  };
-}
 
 // ---------- Zwei Kreisläufe: Lunge oben, Körper unten, das Herz dazwischen ----------
 const RUNDE = weg([
@@ -118,13 +88,7 @@ const EIN_L = [weg([288, 56, 276, 56, 262, 56, 248, 64, 236, 76, 234, 108, 226, 
 const AUS_R = weg([152, 142, 168, 128, 164, 108, 164, 88, 164, 62, 190, 54, 204, 36, 212, 28, 230, 28, 258, 28]);
 const AUS_L = weg([222, 146, 206, 128, 196, 108, 196, 88, 196, 62, 170, 50, 167, 28, 166, 16, 166, 4, 166, -8]);
 
-/** Blutkörperchen in einer Reihe auf dem Weg; vor Beginn und nach Ende sind sie unsichtbar. */
-const strom = (w, stand, farbe, anzahl = 9) => (stand <= 0 || stand >= 1 ? "" : Array.from({ length: anzahl }, (_, i) => {
-  const p = stand * 1.55 - (i * 0.55) / anzahl;
-  if (p <= 0 || p >= 1) return "";
-  const [x, y] = w.ort(p);
-  return kreis(x + (i % 2 ? 2.6 : -2.6), y, 3, ZELLE[farbe], `stroke="#fff" stroke-width=".7" opacity="${rund(Math.min(1, p * 9, (1 - p) * 9))}"`);
-}).join(""));
+const strom = (w, stand, farbe, anzahl) => reihe(w, stand, ZELLE[farbe], anzahl);
 
 /** Segelklappe zwischen x0 und x1: offen hängen die Segel in die Kammer, geschlossen treffen sie sich; Sehnenfäden halten sie. */
 function segel(x0, x1, y, offen, halt) {
@@ -148,13 +112,6 @@ function herz(schritt, { hBild, hVoll, hVorhof, hSegel, hTasche, hSpann, hEin, h
   const klappenAn = hBild >= 0.45;
   const taschenAn = hBild >= 0.75;
   const ring = (x, y, p) => `<circle cx="${x}" cy="${y}" r="${rund(8 + p * 40)}" fill="none" stroke="#fff" stroke-width="2.200" opacity="${rund((1 - p) * 0.75 * 10) / 10}"/>`;
-  const pfeil = (w, a, b) => {
-    const [von, vor, spitze] = [w.ort(a), w.ort(b - 0.03), w.ort(b)];
-    const l = Math.hypot(spitze[0] - vor[0], spitze[1] - vor[1]);
-    const [ux, uy] = [(spitze[0] - vor[0]) / l, (spitze[1] - vor[1]) / l];
-    const mitte = w.ort((a + b) / 2);
-    return strich(`M${von.map(rund).join(" ")}Q${mitte.map(rund).join(" ")} ${spitze.map(rund).join(" ")}M${rund(spitze[0] - ux * 6 - uy * 5)} ${rund(spitze[1] - uy * 6 + ux * 5)}L${spitze.map(rund).join(" ")}L${rund(spitze[0] - ux * 6 + uy * 5)} ${rund(spitze[1] - uy * 6 - ux * 5)}`, "#fff", 2.6);
-  };
   const richtung = (hEin > 0.15 && hSegel > 0.5 ? pfeil(EIN_R[0], 0.5, 0.86) + pfeil(EIN_L[0], 0.5, 0.86) : "") + (hAus > 0.1 && hTasche > 0.5 ? pfeil(AUS_R, 0.76, 0.98) + pfeil(AUS_L, 0.6, 0.88) : "");
   const pfeile = hVoll > 0.9 && hSpann > 0.05 && hAus <= 0 && hTasche < 0.02 && hSegel < 0.05 ? [[134, 128, -10, 5], [152, 116, 9, -7], [212, 112, -9, -7], [236, 124, 11, 5], [222, 146, 0, 10]].map(([x, y, dx, dy]) => {
     const l = Math.hypot(dx, dy);
