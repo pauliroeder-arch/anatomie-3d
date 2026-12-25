@@ -314,14 +314,14 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
         faelle.length && kachel("faelle", "Fälle", fallText(), "faelle-zeile", "faelle", () => atlas.faelle.oeffne()),
       ]),
       gruppe("zeigen", "Am Modell zeigen", [
-        atlas.ansatzuebung?.liste().length && kachel("ansaetze", "Ursprung & Ansatz", "Am Knochen zeigen", "ansatz-zeile", "ansaetze"),
+        atlas.ansatzuebung?.liste().length && kachel("ansaetze", "Ursprung & Ansatz", "Am Knochen", "ansatz-zeile", "ansaetze"),
         atlas.seitenuebung?.kapitel().length && kachel("seiten", "Rechts oder links?", "Welche Seite?", "seiten-zeile", "seiten"),
         atlas.tasten?.liste().length && kachel("tasten", "Tasten", "Auf der Haut", "tast-zeile", "tasten"),
         atlas.bewegung?.liste?.().length && kachel("bewegung", "Bewegungen", "Welche Muskeln?", "bewegung-zeile", "bewegung"),
       ]),
       gruppe("spielen", "Spielen", [
         atlas.werbinich?.vorrat().length && kachel("werbinich", "Wer bin ich?", "Muskel erraten", "werbinich-zeile", "werbinich"),
-        atlas.puzzle?.bereit() && kachel("puzzle", "Körper-Puzzle", "Aufbauen oder abbauen", "puzzle-zeile", "puzzle"),
+        atlas.puzzle?.bereit() && kachel("puzzle", "Körper-Puzzle", "Auf- oder abbauen", "puzzle-zeile", "puzzle"),
       ]),
     ].filter(Boolean));
     // Schwächen nur aus echten Antworten
