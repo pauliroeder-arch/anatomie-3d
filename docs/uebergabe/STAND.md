@@ -19,15 +19,15 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `503ac8e`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `fa2cee5`, aus `503ac8e`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798206214-8774`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `7b40e09`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `4b3fd68`, aus `7b40e09`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798216940-c607`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Fertig im Branch, wartet auf ein Ja (25.12., nachmittags)
-**Commit `7b40e09`** (das und nur das ginge mit dem Ja live). npm 685/685, Python 599/599, e2e 729 in 56 Dateien grün: voller Lauf 728 grün, einer rot wegen einer überholten Testerwartung (`8155578`), mit ihr einzeln wiederholt grün. Auf einem echten iPhone ungetestet.
+### Live seit 25.12., 17:42 Uhr (Ja „Paket live stellen“, damit verbraucht)
+**Aus Commit `7b40e09`.** Webseite per Prüfsumme und im Handy-Browser geprüft („Rechts oder links?“, Prüfungsauswahl, keine Fehler); Artifact aktualisiert, danach nicht geöffnet. npm 685/685, Python 599/599, e2e 729 in 56 Dateien grün: voller Lauf 728 grün, einer rot wegen einer überholten Testerwartung (`8155578`), mit ihr einzeln wiederholt grün. Auf einem echten iPhone ungetestet.
 - **Prüfungsfrage „Worin unterscheiden sich …?“** (Entwurf `docs/superpowers/specs/2026-12-25-worin-unterscheiden-design.md`, `app/js/paarfragen.js`): 32 ähnliche Muskelpaare, ab 10 Minuten bei jedem zweiten Mal, ab 15 immer; eigene Verwechslungen gehen vor. Selbsturteil. Pectoralis major/minor und Subscapularis/Infraspinatus fehlen bewusst (verdecken sich aus jeder Richtung).
 - **Übung „Rechts oder links?“** (Entwurf `docs/superpowers/specs/2026-12-25-rechts-oder-links-design.md`, `app/js/seiten.js`, `seitenblatt.js`, `viewer.js`: `stelleFrei`/`setzeHeim`): zehn Knochen, einzeln und zufällig gedreht; zur Auflösung gleitet der Knochen an seinen Platz. Start über „Heute“ → Kapitel. Eigene Karten `seite:…` im Lernstand.
 - **Ganze Gelenke:** oberes und unteres Sprunggelenk, proximales Handgelenk, Iliosakralgelenk (`EIGENE` in `app/js/gelenkfragen.js`, Bänder nach DocCheck).
@@ -44,6 +44,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - **Prüfungsfrage „Aus welchem Abschnitt der Wirbelsäule stammt dieser Wirbel?“** (Entwurf `docs/superpowers/specs/2026-12-25-wirbelfragen-design.md`, `app/js/wirbelfragen.js`): danach „Woran erkennen Sie das?“ und Bänder bzw. Bewegungssegment. Kommt an der Stelle eines Raums. Gezeigt werden nur C3–C6, Th5–Th7, L3–L4 (an den anderen sieht man die Merkmale im Modell nicht oder sie sind untypisch).
 - **Helleres Liquid Glass** (Wunsch vom 25.12.): Werte in `app/index.html` (`--glas`, Filter an zwei Stellen, Schriftfarben angehoben, `--eis` für Schrift, `--eis-voll` für Flächen). `e2e/glas.test.mjs` prüft die Lesbarkeit auch vor hellem Knochen.
 - **Startbildschirm A** (Wunsch vom 25.12., Entwurf und Bauplan `2026-12-25-startbildschirm`, `app/js/startseite.js`, `e2e/startseite.test.mjs`): **Schritt 1 gebaut** (drei Glasknöpfe, Haus-Knopf, das automatische Willkommen entfällt, „Heute“ heißt „Quiz und Üben“). Offen: Schritt 2 (Inhalt von „Quiz und Üben“ in Gruppen), Schritt 3 („Erklärungen“ mit dem Patellarsehnenreflex; bis dahin bleibt der Knopf verborgen).
+- **Wunsch vom 25.12.:** Gefäße, Faszien, Haut und weibliches Becken sollen nicht unter „Durchsicht“ liegen. Zuerst ein Prototyp mit Bildern (Vorschlag: Gefäße zu „Nerven“, Faszien zu „Muskeln“, weibliches Becken zu „Organe“), fest eingebaut erst nach Zustimmung.
 - **Offen vor der Freigabe:** voller Browser-Testlauf für diesen Stand (npm 691/691, Python 600/600; Startseite, Willkommen, Direktlink, Kopfleiste, Glas, Wirbel und Räume sind einzeln grün). Bilder vom Glas und vom Startbildschirm zeigen.
 
 ### Live seit 25.12., 14:43 Uhr (Ja „Beides live stellen“, damit verbraucht)
