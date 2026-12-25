@@ -220,6 +220,17 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
     element.append(kopf);
     if (modell.kern.length) element.append(kernListe(modell.kern));
   }
+  if (modell.frau) {
+    const block = neu("section", "bei-der-frau");
+    const quellen = neu("p", "", "Quelle: ");
+    modell.frau.quellen.forEach(({ titel, url }, i) => {
+      const link = neu("a", "", titel.replace(/^DC: /, "DocCheck: ").replace(/^WP: /, "Wikipedia: "));
+      Object.assign(link, { href: url, target: "_blank", rel: "noreferrer" });
+      quellen.append(i ? ", " : "", link);
+    });
+    block.append(neu("h3", "", "Bei der Frau"), kernListe(modell.frau.zeilen), quellen);
+    element.append(block);
+  }
   if (modell.hinweis) element.append(neu("p", "karte-hinweis", modell.hinweis));
   for (const offen of modell.listen.filter((l) => l.offen)) element.append(liste(offen));
 

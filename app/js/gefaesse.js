@@ -11,6 +11,7 @@ export const FARBEN = { arterie: 0xd8323a, vene: 0x3f74c8 };
 const GRUPPE = { Rumpf: "rumpf", Hals: "kopf", Arm: "obere", "Becken und Bein": "untere" }; // Region → Gruppe des Filters
 const HINTER_MUSKEL = 0.02; // m: wie bei den Nerven, so weit hinter einem Muskel gewinnt ein Gefäß den Tipp
 const TOLERANZ = 0.002; // m: Gefäß direkt am Knochen
+const DAHINTER = 0.06; // Meter
 const DURCHSCHEIN = 0.4; // Deckkraft über den Muskeln
 const LADEHINWEIS_MS = 250; // erst nach so langem Laden: sonst blitzte der Hinweis nur auf
 
@@ -63,7 +64,7 @@ const STIL = `
 
 /** Was die Gefäße von einer anderen Zusatzebene (faszien.js) unterscheidet: `name` für IDs und Dateien, `titel` am Schalter,
  *  `nach`: Zeile, unter der er steht, `karte(struktur, nachId)`, `verzeichnis(strukturen)` für die Suche, `form` (siehe erstelleNetz).
- *  Nur das weibliche Becken (weiblich.js): `ladetext`, `fehltext`, `zeigt()`, `vorDemZeigen()` und `beiWechsel(an)`, sobald es wirklich an oder aus ist. */
+ *  Nur die weiblichen Organe (weiblich.js): ohne `nach` kein Schalter, `ladetext`, `fehltext`, `regel(struktur)`: gerade zu sehen? */
 const GEFAESSE = {
   name: "gefaesse",
   titel: "Gefäße",
@@ -71,7 +72,7 @@ const GEFAESSE = {
   karte: gefaessKarte,
   verzeichnis: mitStichworten,
   hinterMuskel: HINTER_MUSKEL,
-  form: { farbe: (g) => FARBEN[g.art], spiegeln: false, baue: baueRoehren },
+  form: { farbe: (g) => FARBEN[g.art], baue: baueRoehren },
 };
 export const erstelleGefaesse = (umgebung) => erstelleZusatzebene(GEFAESSE, umgebung);
 
@@ -100,11 +101,11 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
   const stand = dokument.createElement("output");
   stand.htmlFor = schalter.id;
   zeile.append(beschriftung, stand);
-  dokument.querySelector(ebene.nach)?.after(zeile);
+  if (ebene.nach) dokument.querySelector(ebene.nach)?.after(zeile);
   schalter.addEventListener("change", () => setze(schalter.checked));
 
-  const zuSehen = () => Boolean(nur) || (an && !ruht() && (ebene.zeigt?.() ?? true));
-  const filtere = (gruppe = atlas.region()) => netz?.zeigeNur((g) => (nur ? nur.has(g.id) : inGruppe(g, gruppe)));
+  const zuSehen = () => Boolean(nur) || (an && !ruht());
+  const filtere = (gruppe = atlas.region()) => netz?.zeigeNur((g) => (nur ? nur.has(g.id) : inGruppe(g, gruppe) && (ebene.regel?.(g) ?? true)));
 
   /** Beim Laden ist der Schalter gesperrt und sagt es; dauert es länger, auch ein Hinweis (das Blatt ist oft zu). */
   function zeigeLaden(laedt) {
@@ -137,7 +138,6 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
     an = Boolean(neu) && Boolean(atlas.viewer);
     schalter.checked = an;
     if (!an && auswahl) atlas.waehle(null);
-    if (an) ebene.vorDemZeigen?.();
     if (an && !netz) {
       try {
         if (!nachId.size) throw new Error("Inhalte fehlen");
@@ -147,11 +147,9 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
         an = false;
         schalter.checked = false;
         ui.zeigeHinweis(ebene.fehltext ?? `Die ${titel} konnten nicht geladen werden.`);
-        ebene.beiWechsel?.(false);
         return false;
       }
     }
-    ebene.beiWechsel?.(an);
     atlas.viewer?.zeichneBald();
     return an === Boolean(neu);
   }
@@ -250,6 +248,8 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
       atlas.viewer?.zeichneBald();
       return true;
     },
+    /** Neu entscheiden, was zu sehen ist (`regel`). */
+    filtere: () => filtere(),
     /** Auswahl aufheben, ohne die Karte anzurühren (atlas.waehle wählt gerade etwas anderes). */
     loese: () => auswahl && markiere(null),
     /** Der Regionsfilter hat gewechselt: andere Gefäße verschwinden, ein gewähltes von dort wird abgewählt. */
@@ -260,8 +260,8 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
   };
 }
 
-/** Alle Gefäße als ein Netz. `sichtbar()` entscheidet vor jedem Bild. `form`: { farbe(struktur) → Hex, spiegeln: das Modell hat
- *  nur die rechte Seite, gruppe(struktur) → Zahl für das Attribut `gruppe` (optional), baue(THREE, geometrie, uWahl, viewer) → { netze (das erste fängt die Tipps), vorBild() } }. */
+/** Alle Gefäße als ein Netz. `sichtbar()` entscheidet vor jedem Bild. `form`: { farbe(struktur) → Hex, spiegeln(struktur): das
+ *  Modell hat nur die rechte Seite, fest: folgt nicht der Körperform, gruppe(struktur) → Zahl für das Attribut `gruppe` (optional), durchlaessig(struktur): ein Tipp nimmt, was dahinter liegt (optional), baue(THREE, geometrie, uWahl, viewer) → { netze (das erste fängt die Tipps), vorBild() } }. */
 async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, form }) {
   const [THREE, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
     import("three"),
@@ -309,7 +309,7 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
     knoten.traverse((o) => (quelle ??= o.isMesh ? o : null));
     if (!quelle) continue;
     nimm(knoten.name, quelle, 1);
-    if (form.spiegeln) nimm(knoten.name.replace(/-r$/, "-l"), quelle, -1);
+    if (form.spiegeln?.(nachId.get(knoten.name))) nimm(knoten.name.replace(/-r$/, "-l"), quelle, -1);
   }
   if (!ids.length) throw new Error(`${titel}: kein Netz`);
 
@@ -332,13 +332,36 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
   viewer.szene.onBeforeRender = (...bild) => {
     vorher?.(...bild);
     gruppe.visible = sichtbar();
-    vorBild();
+    vorBild?.();
   };
+
+  if (!form.fest) {
+    const { position, normal } = geometrie.attributes;
+    const urform = { position: position.array.slice(), normal: normal.array.slice() };
+    viewer.beiForm((feld) => {
+      position.array.set(urform.position);
+      normal.array.set(urform.normal);
+      feld?.verforme(position.array, normal.array);
+      for (const kasten of kaesten) kasten.makeEmpty();
+      for (let i = 0; i < position.count; i += 1) kaesten[nummern[i]].expandByPoint(v.fromBufferAttribute(position, i));
+      position.needsUpdate = true;
+      normal.needsUpdate = true;
+      geometrie.computeBoundingSphere();
+    });
+  }
 
   const strahl = new THREE.Raycaster();
   return {
     ids,
     gruppe,
+    /** Netz nur zum Rechnen, nicht in der Szene: die Teile, für die `regel(struktur)` gilt, in Weltkoordinaten. */
+    auszug(regel) {
+      const { position } = geometrie.attributes;
+      const ecken = flaechen.flatMap((f, i) => (regel(nachId.get(ids[i])) ? f : []));
+      const eigene = new THREE.BufferGeometry();
+      eigene.setAttribute("position", new THREE.Float32BufferAttribute(ecken.flatMap((k) => [position.getX(k), position.getY(k), position.getZ(k)]), 3));
+      return new THREE.Mesh(eigene, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+    },
     /** Nur Gefäße zeigen, für die `regel(gefaess)` gilt (Regionsfilter); andere sind auch nicht antippbar. */
     zeigeNur(regel) {
       geometrie.setIndex(flaechen.flatMap((f, i) => (regel(nachId.get(ids[i])) ? f : [])));
@@ -365,7 +388,10 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
       const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
       viewer.kamera.updateMatrixWorld();
       strahl.setFromCamera(ndc, viewer.kamera);
-      const t = strahl.intersectObject(netz, false)[0];
+      const alle = strahl.intersectObject(netz, false);
+      const durch = (t) => form.durchlaessig?.(nachId.get(ids[nummern[t.face.a]]));
+      // Durch Durchscheinendes hindurch gewinnt, was gleich dahinter liegt (Drüsenlappen im Brustkörper).
+      const t = (alle[0] && durch(alle[0]) && alle.find((x) => !durch(x) && x.distance - alle[0].distance < DAHINTER)) || alle[0];
       return t ? { id: ids[nummern[t.face.a]], abstand: t.distance, punkt: t.point } : null;
     },
   };

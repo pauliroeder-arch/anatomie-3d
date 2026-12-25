@@ -1,0 +1,22 @@
+# Maße für den Schalter „Männlich | Weiblich“ (app/models/koerperform.bin), Quellen: docs/superpowers/specs/2026-12-25-koerperform-design.md
+# Beide Körper sind gleich groß gezeichnet; Verhältnisse gemessener Werte (Frau : Mann) werden deshalb mit `koerperhoehe` umgerechnet.
+
+koerperhoehe = [162.6, 175.5]      # cm
+hueftabstand = [169.9, 169.3]      # mm, Mitte der einen zur Mitte der anderen Hüftpfanne
+schulterbreite = [36.6, 40.9]      # cm, Akromion zu Akromion
+brustkorb_volumen = 0.90           # bei gleicher Körperhöhe
+muskelmasse_oben = 0.60            # Oberkörper: 40 % weniger
+muskelmasse_unten = 0.67           # Unterkörper: 33 % weniger
+
+# Mitten der Hüftköpfe (Kugel an die Gelenkfläche gelegt), Meter: Modell der App; Vorlage der Frau, um `verschiebung` aus weiblich.toml versetzt
+hueftkopf_mann_r = [-0.0835, 0.8604, -0.005]
+hueftkopf_frau_r = [-0.105, 0.8636, 0.0038]
+hueftkopf_frau_l = [0.1007, 0.8636, 0.0]
+
+# Wie stark die Weichteile zum nächsten Knochen rücken (1 = gar nicht); so gewählt, dass die Muskelmassen oben herauskommen
+rest_arme = 0.785
+rest_beine = 0.845
+rest_rumpf = 0.60
+rest_deckel = 0.045                # Meter: weiter weg vom Knochen wächst die Verschiebung nicht mehr
+
+raster = 0.010                     # Meter

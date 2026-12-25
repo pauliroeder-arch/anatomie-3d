@@ -2,3 +2,5 @@ numpy==2.5.5
 trimesh==5.2.2
 pytest
 embreex==4.4.0.post1
+scipy==1.18.1
+fast-simplification==0.2.0

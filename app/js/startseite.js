@@ -36,7 +36,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   /** Kopf und Rumpf in den Teil, den die Knöpfe frei lassen; die Beine laufen dahinter weiter. */
   function rahme() {
     const viewer = atlas.viewer;
-    if (!viewer || viewer.heim) return; // das weibliche Becken hat seinen eigenen Ausschnitt
+    if (!viewer) return;
     const { min, max } = viewer.box;
     const hoehe = max.y - min.y;
     viewer.fliegeZu({ mitte: [(min.x + max.x) / 2, max.y - hoehe * 0.235, (min.z + max.z) / 2], radius: hoehe * 0.25 }, { rand: 1 });

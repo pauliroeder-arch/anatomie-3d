@@ -2,6 +2,7 @@
 import { EIGENES_NETZ } from "./isolieren.js";
 import { einpassung } from "./ueberblick.js";
 import { faerbung } from "./kapselband.js";
+import { formeNetz } from "./koerperform.js";
 
 // three.js kommt erst mit der Ansicht (dynamischer Import). So hängen Suche und Karten nicht daran, auch nicht in der
 // Einzeldatei: Dort zöge esbuild statische Importe an den Anfang des Bündels.
@@ -265,7 +266,9 @@ class Viewer {
   #huellenAn = false; // Schalter „Kapseln und Sehnenscheiden“
   #huellenRuhen = false; // Quiz und „Zeigen“: eingeschaltete Hüllen treten zurück, sonst fangen sie die Tipps ab
   #ganzeEbene = false; // isoliert ist eine Ebene, nicht einzelne Strukturen: über Hüllen entscheidet dann der Schalter
-  #nur = null; // Set: nur diese Objekte gibt es gerade (weibliches Becken); unabhängig vom Isolieren
+  #ohne = new Set(); // IDs, die es in dieser Körperform nicht gibt (weiblich: Prostata …); unabhängig vom Isolieren
+  #form = null; // Körperform: Feld aus koerperform.js, null: wie geladen (männlich)
+  #beiForm = []; // was außer den Ebenen mitwandert (Gefäße, Faszien, Haut, Ansatzflächen)
   #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
   #durchsicht = new Map(); // Ebene → Anteil 0–0,8
   #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
@@ -608,7 +611,7 @@ class Viewer {
 
   /** Zurück zur Startansicht, mit Kameraflug (ohne Bewegung sofort). Auswahl und Isolierung bleiben. */
   setzeAnsichtZurueck() {
-    if (this.heim) return this.heim(); // weibliches Becken: seine eigene Startansicht
+    if (this.heim) return this.heim(); // „Rechts oder links?“: seine eigene Startansicht
     this.#passend = 0;
     this.groesse();
     this.#frei = this.#freiBereich();
@@ -1650,7 +1653,7 @@ class Viewer {
   /** Nicht zu sehen und nicht antippbar: andere Region, oder eine Hülle bei ausgeschaltetem Schalter, außer sie ist
    *  selbst gewählt oder isoliert. */
   #verborgen(id) {
-    if (this.#regionAus.has(id) || (this.#nur && !this.#nur.has(id))) return true;
+    if (this.#regionAus.has(id) || this.#ohne.has(id)) return true;
     if (!this.#huellen.has(id) || (this.#huellenAn && !this.#huellenRuhen)) return false;
     return this.#auswahl?.id !== id && !this.#mit.includes(id) && (this.#ganzeEbene || !this.#isoliert?.includes(id));
   }
@@ -1693,13 +1696,33 @@ class Viewer {
     }
   }
 
-  /** Nur diese Strukturen gibt es (leer: keine), null: wieder alle. Isolierung, Region und Weggenommenes bleiben gemerkt. */
-  setzeNur(ids) {
-    this.#nur = ids && new Set(ids);
+  /** Körperform wechseln: `feld` (koerperform.js) verschiebt alles, null stellt die geladene Form her. `ohne`: Strukturen, die es
+   *  in dieser Form nicht gibt. Kamera, Isolierung, Region und Weggenommenes bleiben. */
+  setzeForm(feld, { ohne = [] } = {}) {
+    this.setzeHeim();
+    for (const [netz, lauf] of [...this.#wegAnim]) this.#beendeBlende(netz, lauf.rein); // sonst gälte eine Zwischenlage als Platz
+    this.szene.updateMatrixWorld(true);
+    this.#form = feld;
+    this.#ohne = new Set(ohne);
+    for (const netz of this.objekte.values()) this.#forme(netz);
+    for (const melde of this.#beiForm) melde(feld);
+    this.#schwerpunkte.clear();
+    this.box = new THREE.Box3().setFromObject(this.modell);
     this.#sichtbarkeitNeu();
     this.#markiere();
     this.#baueMarker();
     this.zeichneBald();
+  }
+
+  #forme(netz) {
+    formeNetz(THREE, netz, this.#form);
+    netz.geometry.computeBoundingSphere();
+  }
+
+  /** `melde(feld)` gleich und bei jedem Wechsel der Körperform. */
+  beiForm(melde) {
+    this.#beiForm.push(melde);
+    if (this.#form) melde(this.#form);
   }
 
   /** Regions-Filter: Strukturen mit diesen IDs (Struktur-IDs, nicht Knoten) sind nicht zu sehen und nicht antippbar; leer: alle. */
@@ -1753,6 +1776,7 @@ class Viewer {
     this.szene.add(gruppe);
     gruppe.updateMatrixWorld(true);
     for (const netz of this.objekte.values()) {
+      if (netz.userData.ebene === name && this.#form) this.#forme(netz);
       if (netz.userData.ebene === name) netz.visible = (!this.#isoliert || this.#isoliert.includes(netz.userData.knoten)) && !this.#verborgen(netz.userData.id);
     }
     this.#markiere();

@@ -1,4 +1,4 @@
-"""Weibliches Becken: Inhalte aus content/weiblich.toml, Texte aus Abschnitt 11, Form unverändert aus der Vorlage."""
+"""Organe und Brustdrüse des weiblichen Modells: Inhalte aus content/weiblich.toml, Texte aus Abschnitt 11, Lage im verformten Körper."""
 
 import copy
 import json
@@ -7,14 +7,14 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-import trimesh
 
-from pipeline.build_weiblich import ABSCHNITT, baue, lies_vorlage, pruefe, strukturen
+from pipeline.build_koerperform import lade_netze, lies, verschiebe
+from pipeline.build_weiblich import ABSCHNITT, KARTE_AB, KARTE_H, Brustwand, baue, brustwandnetze, pruefe, strukturen
 from pipeline.gefaesse import lies_abschnitt
+from pipeline.hra import lies_vorlage
 
 WURZEL = Path(__file__).resolve().parents[1]
 VORLAGEN = WURZEL / "daten" / "hra"
-KNOCHEN = WURZEL / "build" / "knochen.glb"
 
 
 @pytest.fixture(scope="module")
@@ -28,10 +28,18 @@ def texte():
 
 
 @pytest.fixture(scope="module")
-def teile(inhalt):
+def wand():
+    if not (WURZEL / "build" / "muskeln.glb").exists():
+        pytest.skip("build/muskeln.glb fehlt")
+    return Brustwand(brustwandnetze(WURZEL / "build", WURZEL / "app" / "models" / "koerperform.bin"))
+
+
+@pytest.fixture(scope="module")
+def teile(inhalt, wand):
     if not VORLAGEN.exists():
         pytest.skip("daten/hra fehlt")
-    return {name: (p, d) for name, p, d in baue(inhalt, VORLAGEN)}
+    masse = tomllib.loads((WURZEL / "content" / "koerperform.toml").read_text(encoding="utf-8"))
+    return {name: (p, d) for name, p, d in baue(inhalt, masse, VORLAGEN, wand)}
 
 
 def test_inhalte_sind_vollstaendig_und_belegt(inhalt, texte):
@@ -42,7 +50,7 @@ def test_inhalte_sind_vollstaendig_und_belegt(inhalt, texte):
 
 @pytest.mark.parametrize(("feld", "wert", "meldung"), [
     ("id", "uterus", "ohne „weiblich-“"), ("art", "haut", "Art „haut“ unbekannt"),
-    ("datei", "fremd", "ohne Prüfsumme"), ("latein", "Vagina", "keine Zeile „Vagina“"),
+    ("datei", "fremd", "ohne Prüfsumme"), ("latein", "Labrum", "keine Zeile „Labrum“"),
 ])
 def test_pruefung_meldet_fehler(inhalt, texte, feld, wert, meldung):
     falsch = copy.deepcopy(inhalt)
@@ -63,34 +71,48 @@ def test_falsche_pruefsumme_bricht_ab(tmp_path):
 
 def test_rechts_und_links_wie_im_koerper(teile):
     """In der App liegt rechts bei negativem x."""
-    for name in ("os-coxae", "ovar", "tuba-uterina"):
+    for name in ("ovar", "tuba-uterina"):
         assert teile[f"weiblich-{name}-r"][0][:, 0].mean() < 0 < teile[f"weiblich-{name}-l"][0][:, 0].mean()
 
 
 def test_uterus_liegt_ueber_der_blase_im_becken(teile):
     mitte = {n: (p.min(0) + p.max(0)) / 2 for n, (p, _) in teile.items()}
-    uterus, blase, kreuzbein = (mitte[f"weiblich-{n}"] for n in ("uterus", "vesica-urinaria", "os-sacrum"))
-    assert blase[2] > uterus[2] > kreuzbein[2]  # vorn ist +z
+    uterus, blase = (mitte[f"weiblich-{n}"] for n in ("uterus", "vesica-urinaria"))
+    assert blase[2] > uterus[2]  # vorn ist +z
     assert uterus[1] > blase[1]
 
 
-def _symphyse(rechts, links):
-    """Mitte, Oberrand und Vorderrand der Symphyse."""
-    vorn = lambda p: p[p[:, 2] > p[:, 2].max() - 0.03]  # noqa: E731
-    mitte = (vorn(rechts)[:, 0].max() + vorn(links)[:, 0].min()) / 2
-    alle = np.vstack([rechts, links])
-    nah = vorn(alle[np.abs(alle[:, 0] - mitte) < 0.012])
-    return np.array([mitte, nah[:, 1].max(), nah[:, 2].max()])
+def test_organe_liegen_im_verformten_becken(teile, wand):
+    """Uterus, Blase, Vagina und Eierstöcke zwischen den weiblich verformten Hüftbeinen."""
+    feld = lies((WURZEL / "app" / "models" / "koerperform.bin").read_bytes())
+    becken = verschiebe(*feld, lade_netze(WURZEL / "build" / "knochen.glb")["os-coxae-r"][0])
+    for name in ("uterus", "vesica-urinaria", "vagina", "ovar-r", "ovar-l"):
+        p = teile[f"weiblich-{name}"][0]
+        assert np.abs(p[:, 0]).max() < np.abs(becken[:, 0]).max() * 0.6, name
+        assert becken[:, 1].min() - 0.01 < p[:, 1].min() < p[:, 1].max() < becken[:, 1].max(), name
 
 
-def test_symphyse_liegt_wo_die_maennliche_liegt(teile):
-    if not KNOCHEN.exists():
-        pytest.skip("build/knochen.glb fehlt")
-    szene = trimesh.load(KNOCHEN)
-    punkte = {}
-    for knoten in ("os-coxae-r", "os-coxae-l"):
-        lage, name = szene.graph[knoten]
-        punkte[knoten] = trimesh.transform_points(szene.geometry[name].vertices, lage)
-    mann = _symphyse(punkte["os-coxae-r"], punkte["os-coxae-l"])
-    frau = _symphyse(teile["weiblich-os-coxae-r"][0], teile["weiblich-os-coxae-l"][0])
-    assert np.abs(mann - frau).max() < 0.002
+def test_vagina_liegt_zwischen_blase_und_kreuzbein_unter_der_cervix(teile):
+    mitte = {n: teile[f"weiblich-{n}"][0].mean(0) for n in ("vagina", "vesica-urinaria", "cervix-uteri")}
+    assert mitte["vagina"][2] < mitte["vesica-urinaria"][2]
+    assert mitte["vagina"][1] < mitte["cervix-uteri"][1]
+
+
+def test_brust_liegt_der_brustwand_an(teile, wand):
+    """Höhe 3. bis 7. Rippe, Rückseite an der Wand, nichts tief darin."""
+    mamma = teile["weiblich-mamma-r"][0] * [-1, 1, 1]
+    ij = ((mamma[:, :2] - KARTE_AB) / KARTE_H).round().astype(int)
+    vor_der_wand = mamma[:, 2] - wand.karte[tuple(ij.T)]
+    assert np.nanmean(vor_der_wand < -0.015) < 0.02  # nur seitlich, wo die Wand schräg abfällt
+    assert 0.03 < np.nanpercentile(vor_der_wand, 98) < 0.09
+    papille = teile["weiblich-papilla-mammae-r"][0]
+    assert papille[:, 2].max() > mamma[:, 2].max() - 0.001
+    assert papille[:, 0].max() < 0  # rechts; die App spiegelt sie
+
+
+def test_beckenknochen_sind_nur_vorlage(teile, inhalt, texte):
+    assert not any("os-" in name for name in teile)
+    daten = {s["id"]: s for s in strukturen(inhalt, texte)}
+    assert daten["weiblich-os-sacrum"]["knochen"] == ["os-sacrum"]
+    assert daten["weiblich-mamma-l"]["seite"] == "links"
+    assert daten["weiblich-mamma-r"]["gespiegelt"] and "gespiegelt" not in daten["weiblich-mamma-l"]

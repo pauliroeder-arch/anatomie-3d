@@ -32,7 +32,7 @@ export function erstelleFaszien(umgebung) {
       karte: faszienKarte,
       verzeichnis: (strukturen) => strukturen, // die anderen Namen stehen schon in den Daten
       hinterMuskel: HINTER_MUSKEL,
-      form: { farbe: (f) => FARBEN[f.art], spiegeln: true, baue: baueHuellen },
+      form: { farbe: (f) => FARBEN[f.art], spiegeln: () => true, baue: baueHuellen },
     },
     umgebung,
   );

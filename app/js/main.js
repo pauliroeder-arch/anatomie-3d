@@ -110,14 +110,13 @@ atlas.tippZiel = () => tippZiel;
  *  Nerv sein Versorgungsgebiet nicht mit hervor (Quiz-Frage: es wäre die Antwort). `umfeld` (m): so viel Umkreis bleibt beim
  *  Flug mindestens im Bild. Gefäße und Faszien (siehe gefaesse.js) nur mit `fliegen` und `punkt`. */
 atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [], umfeld = 0, punkt = null } = {}) => {
+  id = atlas.weiblich.fuerKoerper(id);
   const struktur = id ? atlas.struktur(id) : null;
   if (id && !struktur) {
     if (atlas.weiblich.struktur(id)) return atlas.weiblich.waehle(id, { fliegen, punkt });
-    atlas.weiblich.weiche(id);
     return (atlas.faszien.struktur(id) ? atlas.faszien : atlas.gefaesse).waehle(id, { fliegen, punkt }); // false, wenn es auch das nicht gibt
   }
-  atlas.weiblich.loese(); // zuerst: sonst hebt „aus“ gleich noch einmal eine Auswahl auf
-  atlas.weiblich.weiche(id);
+  atlas.weiblich.loese();
   atlas.gefaesse.loese();
   atlas.faszien.loese();
   ansaetze.beende({ karteZeigen: false });
@@ -180,9 +179,14 @@ const gefaesse = erstelleGefaesse({ ...zusatzUmgebung, ladeModell: () => ladeByt
 atlas.gefaesse = gefaesse;
 const faszien = erstelleFaszien({ ...zusatzUmgebung, ladeModell: () => ladeBytes("faszien") });
 atlas.faszien = faszien;
-const weiblich = erstelleWeiblich({ ...zusatzUmgebung, ladeModell: () => ladeBytes("weiblich") });
+const weiblich = erstelleWeiblich({
+  ...zusatzUmgebung,
+  ladeModell: () => ladeBytes("weiblich"),
+  ladeFeld: () => ladeBytes("koerperform"),
+  punkte: () => [atlas.daten?.strukturen ?? [], engstellen.liste(), tasten.liste()],
+  nachWechsel: () => zeigeAuswahlNeu(),
+}); // Schalter „Männlich | Weiblich“
 atlas.weiblich = weiblich;
-for (const id of ["gefaesse-an", "faszien-an", "huellen-an", "huellen-chip"]) document.getElementById(id)?.addEventListener("click", () => weiblich.setze(false)); // dort nicht zu sehen
 /** Gefäß oder Faszie zu einer ID. */
 const ausZusatz = (id) => gefaesse.struktur(id) ?? faszien.struktur(id) ?? weiblich.struktur(id);
 
@@ -305,6 +309,7 @@ atlas.zeigeEbene = async (name, an) => {
   }
   ui.setzeEbene(name, anzeige[name]);
   atlas.viewer.zeigeEbene(name, anzeige[name]);
+  weiblich.filtere(); // seine Organe gehen mit den Organen, die Brust mit den Muskeln
   return true;
 };
 
@@ -376,7 +381,6 @@ atlas.zeigeHuellen = async (an) => {
 };
 /** Während Quiz, „Zeigen“, Prüfung und Fall treten eingeschaltete Hüllen zurück (`grund` je Übung); danach sind sie wieder da. */
 atlas.huellenRuhen = (grund, an) => {
-  if (an) weiblich.setze(false); // eine Übung beginnt: der Körper muss wieder da sein
   if (an) huellenGruende.add(grund);
   else huellenGruende.delete(grund);
   atlas.viewer?.setzeHuellenRuhen(huellenGruende.size > 0);
@@ -388,7 +392,6 @@ document.getElementById("huellen-chip")?.addEventListener("click", () => atlas.z
 /** „Nur diese Ebene“: sie geht an, alle anderen aus. */
 atlas.nurEbene = async (name) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
-  weiblich.setze(false);
   const ok = await atlas.zeigeEbene(name, true);
   gefaesse.setze(false);
   faszien.setze(false);
@@ -414,7 +417,6 @@ atlas.regionAusser = (ids) => {
 atlas.setzeRegion = (gruppe) => {
   beendeKnochenAnsicht(); // zuerst: „Rechts oder links?“ stellt dabei die vorige Region wieder her
   region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) ? gruppe : "alle";
-  if (region !== "alle") weiblich.setze(false);
   const alle = atlas.daten?.strukturen ?? [];
   atlas.viewer?.setzeRegion(ausgeblendeteIds(alle, region));
   if (gewaehlt && !inRegion(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);
@@ -573,7 +575,7 @@ function ausblendbar(struktur) {
   return [...atlas.viewer.objekte.values()].some((netz) => netz.userData.id === struktur.id);
 }
 ui.verbindeEbenen({
-  ebene: (name, an) => (weiblich.setze(false), atlas.zeigeEbene(name, an)),
+  ebene: (name, an) => atlas.zeigeEbene(name, an),
 });
 
 ui.verbindeEbenenBlatt({
@@ -626,7 +628,7 @@ const faszienGeladen = ladeFaszien(document).then(
 );
 const weiblichGeladen = ladeWeiblich(document).then(
   (liste) => weiblich.setzeListe(liste),
-  (fehler) => console.error("Weibliches Becken nicht geladen:", fehler),
+  (fehler) => console.error("Inhalte des weiblichen Körpers nicht geladen:", fehler),
 );
 const bewegungenGeladen = ladeBewegungen(document).then(
   (liste) => bewegung.setzeListe(liste),
@@ -652,6 +654,7 @@ fortschritt.beiAenderung(() => startseite.aktualisiere());
 
 atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen, gefaesseGeladen, faszienGeladen, weiblichGeladen]).then(([, , daten]) => {
   if (daten?.auswahl || daten?.kamera) startseite.schliesse({ karte: false }); // neue Version im offenen Fenster: dort weiter
+  weiblich.stelleWiederHer();
   stelleWiederHer(daten);
   startseite.aktualisiere();
   // Wer während des Ladens schon selbst etwas gewählt hat, behält es.
@@ -672,6 +675,7 @@ function namensKnoepfe(id, titel) {
 function zeigeKarte(struktur, zusatz = "") {
   const modell = struktur && atlas.daten ? karteModell(struktur, nachId) : null;
   if (modell && zusatz) modell.hinweis = [modell.hinweis, zusatz].filter(Boolean).join(" ");
+  if (modell) modell.frau = weiblich.unterschied(struktur.id);
   const frei = modell && !atlas.quiz?.an(); // im Quiz weder Vorlesen noch Link: beides trüge den Namen
   if (!frei) aussprache.nurNoch(null);
   ui.zeigeKarte(modell, {
@@ -866,6 +870,16 @@ function stelleWiederHer(daten) {
   if (typeof daten?.auswahl === "string") atlas.waehle(daten.auswahl, { fliegen: !kamera });
 }
 
+/** Nach dem Wechsel „Männlich | Weiblich“: Marker, Namensschild und Karte der Auswahl an der neuen Stelle, die Kamera bleibt. */
+function zeigeAuswahlNeu() {
+  const struktur = gewaehlt ? atlas.struktur(gewaehlt) : null;
+  atlas.viewer.zeigeMarker(marker(struktur));
+  if (!struktur || atlas.quiz?.an()) return;
+  atlas.viewer.waehle(struktur, { fliegen: false });
+  engstellen.zeige(struktur);
+  if (!document.getElementById("karte").hidden) zeigeKarte(struktur);
+}
+
 /** Marker: bei einer Auswahl die Knochenpunkte ihrer Knochen (ohne die Auswahl selbst), ohne Auswahl die der
  *  isolierten Knochen, sonst keine. */
 function marker(struktur) {
@@ -1022,7 +1036,7 @@ async function ladeAnsicht() {
       zusatzGetippt = false;
       if (tippZiel) return tippZiel(id, ort);
       if (tasten.tippeMarker(ort)) return;
-      zusatzGetippt = weiblich.tippe(ort) || (!weiblich.aktiv() && (gefaesse.tippe(ort) || faszien.tippe(ort)));
+      zusatzGetippt = weiblich.tippe(ort) || gefaesse.tippe(ort) || faszien.tippe(ort);
       if (!zusatzGetippt) atlas.waehle(id, { fliegen: false });
     });
     atlas.viewer.fremderTipp = () => zusatzGetippt;

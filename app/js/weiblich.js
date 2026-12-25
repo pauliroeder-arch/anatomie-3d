@@ -1,165 +1,290 @@
-// Weibliches Becken: Knochen und Beckenorgane aus dem Human Reference Atlas, für sich allein zu sehen. Muskeln und Bänder der App
-// stammen von einem Mann und passen nicht dazu; deshalb blendet diese Ansicht alles andere aus. Eine kleine Leiste wechselt
-// am selben Ort zum männlichen Becken. Laden, Karte und Suche wie bei den Gefäßen (gefaesse.js); Quiz und Fortschritt
-// kennen diese Ansicht nicht. Entwurf: docs/superpowers/specs/2026-12-25-weibliches-becken-design.md
+// Schalter „Männlich | Weiblich“ für das ganze Modell. Es gibt kein zweites Skelett: Dasselbe Modell wird an weibliche Maße
+// angepasst (koerperform.js), dazu kommen Beckenorgane und Brustdrüse aus dem Human Reference Atlas; was nur der Mann hat, geht
+// weg. IDs, Quiz und Fortschritt bleiben dieselben. Entwurf: docs/superpowers/specs/2026-12-25-koerperform-design.md
 import { ECKEN, erstelleZusatzebene, ladeZusatz } from "./gefaesse.js";
 import { karteModell } from "./karte.js";
+import { hautUeber, hautpunkt, liesFeld } from "./koerperform.js";
 
-export const FARBEN = { knochen: 0xe9dfc9, uterus: 0xc9606f, cervix: 0xe08a93, ovar: 0xf0dcb4, tube: 0xe39a8f, blase: 0xd9b45f };
-export const MANN = ["os-coxae-r", "os-coxae-l", "os-sacrum", "os-coccygis"];
-const VORN = [0, 0.12, 1]; // leicht von oben: Schambeinwinkel und Organe zugleich
+export const FARBEN = {
+  uterus: 0xc9606f, cervix: 0xe08a93, ovar: 0xf0dcb4, tube: 0xe39a8f, blase: 0xd9b45f, vagina: 0xd97f86,
+  mamma: 0xe9c79f, druese: 0xe0868f, gang: 0xf3e3cf, papille: 0xb8705f,
+};
+/** Gibt es nur im männlichen Modell. Die Harnblase kommt bei der Frau aus derselben Vorlage wie der Uterus, sonst lägen sie ineinander. */
+export const NUR_MANN = ["prostata", "glandula-vesiculosa-r", "glandula-vesiculosa-l"];
+const BLASE = { mann: "vesica-urinaria", frau: "weiblich-vesica-urinaria" };
+const BRUST = new Set(["mamma", "druese", "gang", "papille"]);
 const DURCHSCHEIN = 0.55; // Organe durch den Knochen hindurch, das gewählte Teil kräftiger
+const FETTGEWEBE = 0.4; // der Brustkörper ist durchscheinend, darin liegen Drüsenlappen und Milchgänge
+const SPEICHER = "atlas-koerper";
+const HINWEIS = "Weiblicher Körper: dasselbe Modell, an gemessene Unterschiede angepasst. Mehr dazu unter Info.";
+const HINWEIS_MS = 6000;
 
 export const ladeWeiblich = (dokument, holen) => ladeZusatz("weiblich", dokument, holen);
 
 export function weiblichKarte(teil, nachId) {
-  return { ...karteModell(teil, nachId), artwort: teil.art === "knochen" ? "Weibliches Becken" : "Weibliches Organ" };
+  return { ...karteModell(teil, nachId), artwort: BRUST.has(teil.art) ? "Weibliche Brust" : "Weibliches Organ" };
 }
 
-// Gefäße und Faszien teilen sich eine Zeile: Mit dem neuen Schalter bliebe sonst am Handy zu wenig vom Modell zu sehen.
-const STIL = `
-:is(.blatt-gefaesse, .blatt-faszien) { display: inline-block; width: 50%; vertical-align: top; }
-.karte[data-typ="weiblich"] { --ton: #f0a3ad; }
-.eintrag[data-typ="weiblich"]::before { background: #f0a3ad; }
-.vorschlaege .ebene[data-ebene="weiblich"] { color: #f0a3ad; }
-.becken-wahl { position: absolute; z-index: 4; top: calc(var(--frei-oben, 0px) + 12px); left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 999px; }
-.becken-wahl button { min-height: 44px; min-width: 44px; padding: 0 14px; font-size: 14px; color: var(--text); background: transparent; border-color: transparent; border-radius: 999px; }
-.becken-wahl button[aria-pressed="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
-body.tastatur .becken-wahl { display: none; }
-body:has(.becken-wahl) .gesten { visibility: hidden; }
-@media (orientation: landscape) and (max-height: 500px) { .becken-wahl { left: calc(var(--frei-links, 0px) + 12px); transform: none; } .becken-wahl button { padding: 0 11px; } }`;
-
-/** `ruht()` wie bei den Gefäßen: Beginnt eine Übung, endet diese Ansicht. */
-export function erstelleWeiblich(umgebung) {
-  const { atlas, ruht } = umgebung;
-  const dokument = umgebung.dokument ?? document;
-  dokument.head.append(Object.assign(dokument.createElement("style"), { textContent: STIL }));
-  let mann = false; // die Leiste steht auf „Männlich“
-  let leiste = null;
-  let vorher = null; // { kamera, haut }
-
-  const ebene = erstelleZusatzebene(
-    {
-      name: "weiblich",
-      titel: "Weibliches Becken",
-      nach: ".blatt-faszien",
-      fehltext: "Das weibliche Becken konnte nicht geladen werden.",
-      ladetext: "Weibliches Becken wird geladen …",
-      karte: weiblichKarte,
-      verzeichnis: (strukturen) => strukturen,
-      hinterMuskel: 0,
-      form: { farbe: (t) => FARBEN[t.art], spiegeln: false, baue: (...args) => ({ ...baueBecken(...args), vorBild: pruefe }), gruppe: (t) => (t.art === "knochen" ? 0 : 1) },
-      zeigt: () => !mann,
-      vorDemZeigen: beginne,
-      beiWechsel: (an) => (an ? zeigeWahl() : beende()),
-    },
-    umgebung,
-  );
-
-  /** Vor jedem Bild: Hat eine Übung begonnen, endet die Ansicht (nach dem Bild, nicht mitten darin). */
-  function pruefe() {
-    if (leiste && ruht()) queueMicrotask(() => leiste && ebene.setze(false));
-  }
-
-  function beginne() {
-    if (vorher) return;
-    if (atlas.isoliert?.()) atlas.allesZeigen();
-    vorher = { kamera: atlas.viewer.kameraZustand(), haut: Boolean(atlas.tasten?.hautAn()) };
-    if (vorher.haut) atlas.tasten.setzeHaut(false);
-  }
-
-  function zeigeWahl() {
-    if (leiste) return;
-    mann = false;
-    atlas.viewer.setzeNur([]);
-    leiste = dokument.createElement("div");
-    leiste.className = "becken-wahl glas";
-    leiste.setAttribute("role", "group");
-    leiste.setAttribute("aria-label", "Becken vergleichen");
-    const knopf = (text, aktion) => {
-      const k = dokument.createElement("button");
-      k.type = "button";
-      k.textContent = text;
-      k.addEventListener("click", aktion);
-      leiste.append(k);
-      return k;
-    };
-    knopf("Weiblich", () => wechsle(false)).setAttribute("aria-pressed", "true");
-    knopf("Männlich", () => wechsle(true)).setAttribute("aria-pressed", "false");
-    knopf("✕", () => {
-      const { kamera } = vorher;
-      ebene.setze(false);
-      atlas.viewer.setzeKameraZustand(kamera);
-    }).setAttribute("aria-label", "Zurück zum ganzen Körper");
-    dokument.getElementById("buehne").append(leiste);
-    atlas.viewer.heim = zeigeGanz;
-    if (!ebene.auswahl()) zeigeGanz();
-  }
-
-  const zeigeGanz = () => atlas.viewer.fliegeZuAus(ebene.netz().rahmenAlle(), VORN, { rand: 0.98 });
-
-  /** Gleiche Kamera, anderes Becken. */
-  function wechsle(zuMann) {
-    if (mann === zuMann) return;
-    if (atlas.auswahl()) atlas.waehle(null);
-    mann = zuMann;
-    [...leiste.children].forEach((k, i) => i < 2 && k.setAttribute("aria-pressed", String((i === 1) === mann)));
-    atlas.viewer.setzeNur(mann ? MANN : []);
-  }
-
-  function beende() {
-    if (!vorher) return;
-    leiste?.remove();
-    leiste = null;
-    mann = false;
-    const { haut } = vorher;
-    vorher = null;
-    atlas.viewer.heim = null;
-    atlas.viewer.setzeNur(null);
-    if (haut && !ruht()) atlas.tasten.setzeHaut(true);
-  }
-
+/** Merkt sich den Körper auf diesem Gerät; ohne Speicher gilt er für die Sitzung. */
+export function koerperSpeicher(speicher) {
+  const lager = () => {
+    try {
+      return speicher ?? globalThis.localStorage ?? null;
+    } catch {
+      return null;
+    }
+  };
   return {
-    ...ebene,
-    aktiv: () => vorher !== null,
-    mann: () => mann,
-    /** Vor jeder anderen Auswahl: Gehört sie nicht hierher, endet die Ansicht. */
-    weiche(id) {
-      if (vorher && id && !(mann && MANN.includes(id))) ebene.setze(false);
+    lies: () => {
+      try {
+        return lager()?.getItem(SPEICHER) === "weiblich";
+      } catch {
+        return false;
+      }
+    },
+    schreibe: (weiblich) => {
+      try {
+        lager()?.setItem(SPEICHER, weiblich ? "weiblich" : "maennlich");
+      } catch {
+        /* dann gilt es nur jetzt */
+      }
     },
   };
 }
 
-/** Knochen und Organe deckend; Organe und das Gewählte noch einmal durchscheinend über dem Knochen. */
-function baueBecken(THREE, geometrie, uWahl) {
-  const material = (deckung, durch) =>
+const STIL = `
+.karte[data-typ="weiblich"], .bei-der-frau { --ton: #f0a3ad; }
+.eintrag[data-typ="weiblich"]::before { background: #f0a3ad; }
+.vorschlaege .ebene[data-ebene="weiblich"] { color: #f0a3ad; }
+.bei-der-frau { margin: 14px 0 4px; padding: 10px 14px 12px; border: 1px solid color-mix(in srgb, var(--ton) 45%, transparent); border-radius: 16px; }
+.bei-der-frau h3 { margin: 0 0 4px; color: var(--ton); font: 600 14px/1.3 var(--ui); }
+.bei-der-frau ul { margin-bottom: 6px; }
+.bei-der-frau p { margin: 0; font-size: 13px; color: var(--leise); }
+.bei-der-frau a { color: var(--eis); }
+.koerper-wahl[hidden] { display: none; }
+.koerper-wahl {
+  position: absolute; z-index: 4; right: 10px; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); display: flex; flex-direction: column; gap: 2px; padding: 2px; border-radius: 999px;
+}
+.koerper-wahl button { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; color: var(--leise); background: transparent; border-color: transparent; border-radius: 50%; }
+.koerper-wahl button[aria-checked="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
+.koerper-wahl[aria-busy="true"] button { opacity: .55; }
+.koerper-wahl svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+body.tastatur .koerper-wahl, body:has(:is(#heute, #pruefung, #vergleich, #faelle, #tour, #quizleiste, #vorschlaege):not([hidden])) .koerper-wahl { display: none; }
+@media (min-width: 900px) and (min-height: 501px) { .koerper-wahl { right: var(--rand); top: var(--rand); } }
+@media (orientation: landscape) and (max-height: 500px) { .koerper-wahl { right: calc(var(--kasten-r) + 10px); top: 10px; } }`;
+
+const ZEICHEN = {
+  maennlich: '<circle cx="10" cy="14" r="5.600"/><path d="M14.200 9.800 20 4M15 4h5v5"/>',
+  weiblich: '<circle cx="12" cy="8.600" r="5.600"/><path d="M12 14.200V21M8.800 17.800h6.400"/>',
+};
+
+/** `ladeModell()` → Organe und Brust (GLB), `ladeFeld()` → Verschiebungsfeld, `punkte()` → Listen von Einträgen mit `anker` und
+ *  `haut` (feste Punkte am Körper, sie wandern mit), `nachWechsel()`: Karte und Marker neu. */
+export function erstelleWeiblich({ ladeFeld, punkte, nachWechsel, speicher = koerperSpeicher(), ...umgebung }) {
+  const { atlas, ui } = umgebung;
+  const dokument = umgebung.dokument ?? document;
+  dokument.head.append(Object.assign(dokument.createElement("style"), { textContent: STIL }));
+  let gewollt = false; // zuletzt verlangt; `an` folgt, sobald alles geladen ist
+  let an = false;
+  let feld = null;
+  let ladung = null;
+  let gezeigt = false; // der Hinweis, was dieser Körper ist: einmal je Sitzung
+  const urform = new WeakMap(); // Eintrag → { anker, haut } wie geladen
+
+  const ebene = erstelleZusatzebene(
+    {
+      name: "weiblich",
+      titel: "Weiblicher Körper",
+      ladetext: "Weiblicher Körper wird geladen …",
+      fehltext: "Der weibliche Körper konnte nicht geladen werden.",
+      karte: weiblichKarte,
+      verzeichnis: (strukturen) => strukturen,
+      hinterMuskel: 0,
+      form: { farbe: (t) => FARBEN[t.art], spiegeln: (t) => t?.gespiegelt, fest: true, gruppe: (t) => (t.art === "mamma" ? 2 : BRUST.has(t.art) ? 0 : 1), durchlaessig: (t) => t.art === "mamma", baue: baueOrgane },
+      regel: (t) => an && (BRUST.has(t.art) ? atlas.ebenenAn().muskeln || Boolean(atlas.tasten?.hautAn()) : atlas.ebenenAn().organe),
+    },
+    umgebung,
+  );
+
+  // ---------- Schalter ----------
+  const wahl = dokument.createElement("div");
+  wahl.className = "koerper-wahl glas";
+  wahl.setAttribute("role", "radiogroup");
+  wahl.setAttribute("aria-label", "Körper");
+  const knoepfe = [["Männlich", "maennlich", false], ["Weiblich", "weiblich", true]].map(([text, zeichen, wert]) => {
+    const k = dokument.createElement("button");
+    k.type = "button";
+    k.setAttribute("role", "radio");
+    k.setAttribute("aria-label", text);
+    k.title = text;
+    k.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ZEICHEN[zeichen]}</svg>`;
+    k.addEventListener("click", () => setze(wert, { gewaehlt: true }));
+    wahl.append(k);
+    return k;
+  });
+  wahl.addEventListener("keydown", (e) => {
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    setze(!gewollt, { gewaehlt: true });
+    knoepfe[gewollt ? 1 : 0].focus();
+  });
+  function zeigeStand(laedt = false) {
+    wahl.setAttribute("aria-busy", String(laedt));
+    knoepfe.forEach((k, i) => {
+      const gilt = (i === 1) === gewollt;
+      k.setAttribute("aria-checked", String(gilt));
+      k.tabIndex = gilt ? 0 : -1;
+    });
+  }
+  zeigeStand();
+  wahl.hidden = true; // bis das Modell da ist
+  dokument.getElementById("buehne")?.append(wahl);
+
+  // ---------- Wechsel ----------
+  /** Feld und Organe zusammen; die Haut braucht die Brust, um sich davor zu heben. */
+  function lade() {
+    ladung ??= (async () => {
+      const [puffer, da] = await Promise.all([ladeFeld(), ebene.setze(true)]);
+      if (!da) throw new Error("Organe fehlen");
+      const THREE = await import("three");
+      const basis = liesFeld(puffer);
+      feld = { ...basis, haut: hautUeber(THREE, [ebene.netz().auszug((t) => t.art === "mamma" || t.art === "papille")], new THREE.Raycaster()) };
+    })().catch((fehler) => {
+      ladung = null;
+      throw fehler;
+    });
+    return ladung;
+  }
+
+  function verschiebePunkte() {
+    for (const eintrag of punkte().flat()) {
+      if (!eintrag.anker?.length && !eintrag.haut?.length) continue;
+      if (!urform.has(eintrag)) urform.set(eintrag, { anker: eintrag.anker, haut: eintrag.haut });
+      const { anker, haut } = urform.get(eintrag);
+      if (anker) eintrag.anker = an ? anker.map((p) => feld.punkt(p)) : anker;
+      if (haut) eintrag.haut = an ? haut.map((p) => hautpunkt(feld, p)) : haut;
+    }
+  }
+
+  /** Körper wechseln. `gewaehlt`: über den Schalter, dann merkt ihn sich die App. → true, wenn er jetzt so steht. */
+  async function setze(neu, { gewaehlt = false } = {}) {
+    neu = Boolean(neu) && Boolean(atlas.viewer);
+    gewollt = neu;
+    zeigeStand(neu && !feld);
+    if (gewaehlt) speicher.schreibe(neu);
+    if (neu && !feld) {
+      try {
+        await lade();
+      } catch (fehler) {
+        console.error("Weiblicher Körper nicht geladen:", fehler);
+        ebene.setze(false);
+        gewollt = an;
+        zeigeStand();
+        ui.zeigeHinweis("Der weibliche Körper konnte nicht geladen werden.");
+        return false;
+      }
+      if (gewollt !== neu) return false; // inzwischen zurückgeschaltet
+    }
+    zeigeStand();
+    if (an === neu) return true;
+    an = neu;
+    verschiebePunkte();
+    atlas.viewer.setzeForm(an ? feld : null, { ohne: an ? [...NUR_MANN, BLASE.mann] : [] });
+    await ebene.setze(an);
+    ebene.filtere();
+    nachWechsel();
+    if (an && gewaehlt && !gezeigt) {
+      gezeigt = true;
+      ui.zeigeHinweis(HINWEIS);
+      setTimeout(() => ui.verbirgHinweis(HINWEIS), HINWEIS_MS);
+    }
+    return true;
+  }
+
+  /** Abschnitt „Bei der Frau“ für die Karte eines Knochens, an dem man den Unterschied sieht (siehe karte.js), sonst null. */
+  function unterschied(id) {
+    const teil = an && teile.find((t) => t.knochen?.includes(id));
+    if (!teil) return null;
+    const { kern, mehr } = karteModell(teil, new Map());
+    return { zeilen: [...kern, ...mehr], quellen: teil.quellen };
+  }
+
+  let teile = [];
+  return {
+    ...ebene,
+    setzeListe(strukturen) {
+      teile = strukturen;
+      ebene.setzeListe(strukturen);
+    },
+    setze,
+    an: () => an,
+    /** Was zuletzt eingestellt war, gilt beim nächsten Öffnen weiter. */
+    stelleWiederHer() {
+      wahl.hidden = !atlas.viewer;
+      return speicher.lies() ? setze(true) : Promise.resolve(false);
+    },
+    unterschied,
+    /** Eine Struktur dieser Ebene wählen: der Körper wird weiblich, die nötige Ebene geht an. */
+    waehle(id, optionen) {
+      const teil = teile.find((t) => t.id === id);
+      if (!teil) return false;
+      const knochen = teil.knochen?.[0];
+      if (!knochen && an) return zeigeTeil(teil, optionen);
+      setze(true).then((da) => da && (knochen ? atlas.waehle(knochen, optionen) : zeigeTeil(teil, optionen)));
+      return true;
+    },
+    /** Vor jeder anderen Auswahl: Gibt es die Struktur nur beim Mann, wechselt der Körper. → ID, die stattdessen gilt. */
+    fuerKoerper(id) {
+      if (!an) return id;
+      if (id === BLASE.mann) return BLASE.frau;
+      if (NUR_MANN.includes(id)) setze(false);
+      return id;
+    },
+  };
+
+  function zeigeTeil(teil, optionen) {
+    const noetig = BRUST.has(teil.art) ? "muskeln" : "organe";
+    if (!atlas.ebenenAn()[noetig]) atlas.zeigeEbene(noetig, true).then(() => ebene.filtere());
+    ebene.filtere();
+    return ebene.waehle(teil.id, optionen);
+  }
+}
+
+/** Alles deckend bis auf den Brustkörper (Gruppe 2, durchscheinend); die Beckenorgane (Gruppe 1) und das Gewählte noch einmal
+ *  durchscheinend über dem Knochen. */
+function baueOrgane(THREE, geometrie, uWahl) {
+  const [FEST, FETT, DURCH] = [0, 1, 2];
+  const material = (teil, deckung) =>
     new THREE.ShaderMaterial({
-      uniforms: { uWahl, uDeckung: { value: deckung }, uDurch: { value: durch ? 1 : 0 } },
+      uniforms: { uWahl, uDeckung: { value: deckung }, uTeil: { value: teil } },
       vertexShader: ECKEN.replace("attribute float nr;", "attribute float nr;\nattribute float gruppe;\nvarying float vGruppe;").replace("vFarbe = farbe;", "vFarbe = farbe;\n  vGruppe = gruppe;"),
       fragmentShader: FLAECHE,
       side: THREE.DoubleSide,
-      ...(durch ? { transparent: true, depthTest: false, depthWrite: false } : {}),
+      ...(teil === FEST ? {} : { transparent: true, depthWrite: false, depthTest: teil !== DURCH }),
     });
-  const netz = new THREE.Mesh(geometrie, material(1, false));
-  const durchschein = new THREE.Mesh(geometrie, material(DURCHSCHEIN, true));
+  const netz = new THREE.Mesh(geometrie, material(FEST, 1));
+  const fett = new THREE.Mesh(geometrie, material(FETT, FETTGEWEBE));
+  const durchschein = new THREE.Mesh(geometrie, material(DURCH, DURCHSCHEIN));
+  fett.renderOrder = 1;
   durchschein.renderOrder = 2;
-  return { netze: [netz, durchschein] };
+  return { netze: [netz, fett, durchschein] };
 }
 
 const FLAECHE = /* glsl */ `
 uniform float uDeckung;
-uniform float uDurch;
+uniform float uTeil;
 varying vec3 vFarbe;
 varying vec3 vNormal;
 varying vec3 vBlick;
 varying float vWahl;
 varying float vGruppe;
 void main() {
-  if (uDurch > 0.5 && (vWahl < -0.5 || (vGruppe < 0.5 && vWahl < 0.5))) discard;
+  bool fett = vGruppe > 1.5;
+  if (uTeil < 0.5 ? fett : uTeil < 1.5 ? !fett : (vWahl < -0.5 || fett || (vGruppe < 0.5 && vWahl < 0.5))) discard;
   vec3 b = normalize(vBlick);
   vec3 n = normalize(vNormal);
   if (dot(n, b) < 0.0) {
-    if (uDurch > 0.5) discard;
+    if (uTeil > 0.5) discard;
     n = -n;
   }
   vec3 l = normalize(vec3(-0.35, 0.55, 0.75));
@@ -168,5 +293,7 @@ void main() {
   vec3 farbe = vFarbe * hell + glanz;
   if (vWahl > 0.5) farbe = mix(farbe, vec3(0.561, 0.816, 0.961), 0.3 + 0.55 * pow(1.0 - max(dot(n, b), 0.0), 1.5)) * 1.08;
   else if (vWahl < -0.5) farbe = mix(farbe, vec3(0.32, 0.36, 0.41), 0.4);
-  gl_FragColor = vec4(farbe, uDurch > 0.5 && vWahl < 0.5 ? uDeckung * 0.6 : uDeckung);
+  float deckung = uTeil > 1.5 && vWahl < 0.5 ? uDeckung * 0.6 : uDeckung;
+  if (uTeil > 0.5 && uTeil < 1.5) deckung = mix(deckung, 0.85, pow(1.0 - max(dot(n, b), 0.0), 2.0)); // zum Rand hin dichter
+  gl_FragColor = vec4(farbe, deckung);
 }`;

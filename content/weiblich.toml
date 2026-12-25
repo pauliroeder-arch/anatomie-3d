@@ -1,7 +1,10 @@
-# Weibliches Becken aus dem Human Reference Atlas (HuBMAP, CC BY 4.0), siehe docs/superpowers/specs/2026-12-25-weibliches-becken-design.md
+# Weibliches Becken, Beckenorgane und Brustdrüse aus dem Human Reference Atlas (HuBMAP, CC BY 4.0), siehe docs/superpowers/specs/2026-12-25-koerperform-design.md
 # Die Kartentexte stehen in content/zusammenfassung.md, Abschnitt 11, nicht hier.
 # verschiebung  Meter; bringt die Symphyse dorthin, wo sie beim männlichen Becken liegt (tests/test_weiblich.py prüft es)
-# art           „knochen“, „uterus“, „cervix“, „ovar“, „tube“ oder „blase“: nur für den Farbton
+# art           nur für den Farbton, siehe ARTEN in pipeline/build_weiblich.py
+# knochen       Beckenknochen: dient als Formvorlage (pipeline/build_koerperform.py), hat kein eigenes Netz; sein Text steht auf den Karten dieser Knochen
+# brust         liegt der Brustwand an; nur die linke Seite der Vorlage, die App spiegelt sie (ID endet auf -r)
+# dreiecke      so viele bleiben beim Bau höchstens übrig
 # datei, netze  Knoten der Vorlage, die zusammen dieses Teil sind; was fehlt (Spongiosa, innerer Muttermund, Trigonum), liegt innen
 # stichworte    andere Namen, nur für die Suche
 
@@ -16,9 +19,11 @@ VH_F_Ovary_R = "99cc2b91602feacaee08ec1771b993fc0f8b0e32a08bdd7fd6b990a6736aa53b
 VH_F_Fallopian_Tube_L = "5025453048a83c26393b866bc69859a255b4c38816f34ed3a196bfe7d4f33dd1"
 VH_F_Fallopian_Tube_R = "17aef41a430e068705dc21ac8ccf746a74f14f47ffc1a31908198b0b026849df"
 VH_F_Urinary_Bladder = "9c5732fc9628cd192bb8c8f2b4bbf22b9822a0dff5378a0d366d2f3cb2205b6a"
+"VH_F_United_v1.10" = "95f0c3d2f918582608692ca1139e8bdb18c147a16470e9ee9af8b276bd77c422"
 
 [[teil]]
 id = "weiblich-os-coxae-r"
+knochen = ["os-coxae-r"]
 latein = "Os coxae (weiblich)"
 art = "knochen"
 seite = "rechts"
@@ -28,6 +33,7 @@ stichworte = ["weibliches Becken", "Becken der Frau", "Arcus pubis", "Schambeinw
 
 [[teil]]
 id = "weiblich-os-coxae-l"
+knochen = ["os-coxae-l"]
 latein = "Os coxae (weiblich)"
 art = "knochen"
 seite = "links"
@@ -37,6 +43,7 @@ stichworte = ["weibliches Becken", "Becken der Frau", "Arcus pubis", "Schambeinw
 
 [[teil]]
 id = "weiblich-os-sacrum"
+knochen = ["os-sacrum"]
 latein = "Os sacrum (weiblich)"
 art = "knochen"
 datei = "VH_F_Pelvis"
@@ -45,6 +52,7 @@ stichworte = ["weibliches Becken"]
 
 [[teil]]
 id = "weiblich-os-coccygis"
+knochen = ["os-coccygis"]
 latein = "Os coccygis (weiblich)"
 art = "knochen"
 datei = "VH_F_Pelvis"
@@ -110,3 +118,52 @@ art = "blase"
 datei = "VH_F_Urinary_Bladder"
 netze = ["VH_F_fundus_of_urinary_bladder_base", "VH_F_fundus_of_urinary_bladder_dome", "VH_F_urinary_bladder_neck_smooth_muscle"]
 stichworte = ["Blase", "Harnblase"]
+
+[[teil]]
+id = "weiblich-vagina"
+latein = "Vagina"
+art = "vagina"
+datei = "VH_F_United_v1.10"
+netze = ["VH_F_vagina", "VH_F_cervicovaginal_junction"]
+dreiecke = 8000
+stichworte = ["Scheide", "Fornix vaginae", "weibliche Geschlechtsorgane"]
+
+[[teil]]
+id = "weiblich-mamma-r"
+latein = "Mamma"
+art = "mamma"
+brust = true
+datei = "VH_F_United_v1.10"
+netze = ["VH_F_fat_L"]
+dreiecke = 12000
+stichworte = ["weibliche Brust", "Brustdrüse", "Ligamenta suspensoria mammae"]
+
+[[teil]]
+id = "weiblich-lobi-mammae-r"
+latein = "Lobi glandulae mammariae"
+art = "druese"
+brust = true
+datei = "VH_F_United_v1.10"
+netze = ["VH_F_mammary_lobes_L"]
+dreiecke = 16000
+stichworte = ["Drüsenlappen", "Lobuli", "Brustdrüse"]
+
+[[teil]]
+id = "weiblich-ductus-lactiferi-r"
+latein = "Ductus lactiferi"
+art = "gang"
+brust = true
+datei = "VH_F_United_v1.10"
+netze = ["VH_F_main_lactiferous_ducts_L", "VH_F_main_lactiferous_sinuses_L"]
+dreiecke = 12000
+stichworte = ["Milchgänge", "Sinus lactiferi"]
+
+[[teil]]
+id = "weiblich-papilla-mammae-r"
+latein = "Papilla mammae"
+art = "papille"
+brust = true
+datei = "VH_F_United_v1.10"
+netze = ["VH_F_nipple_L", "VH_F_areola_L"]
+dreiecke = 6000
+stichworte = ["Mamille", "Brustwarze", "Areola mammae", "Warzenhof"]

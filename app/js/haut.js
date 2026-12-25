@@ -1,6 +1,7 @@
 // Haut in 3D (P11): halbdurchsichtige Körperoberfläche über allem, Marker an den tastbaren Stellen und die Punkte der
 // Tast-Übung. Die Haut steht bewusst nicht in den `ebenen` des Viewers: Tipps gehen durch sie hindurch auf das, was
 // darunter liegt; nur die Tast-Übung fragt sie ausdrücklich (`trefferBei`).
+import { formeNetz, hautpunkt } from "./koerperform.js";
 import { istPuls } from "./tasten.js";
 
 const HAUTTON = 0xd6ad93; // warm und neutral
@@ -90,6 +91,18 @@ void main() {
     an.needsUpdate = true;
   }
   viewer.szene.add(ringe);
+  // Körperform: Haut, Marker und Tastpunkte wandern mit; bei der Frau hebt sich die Haut vor die Brust.
+  for (const m of marker) m.urform = m.haut.clone();
+  viewer.beiForm((feld) => {
+    formeNetz(THREE, netz, feld, { danach: feld?.haut?.netz });
+    const lage = ringe.geometry.getAttribute("position");
+    marker.forEach((m, i) => {
+      if (feld) m.haut.fromArray(hautpunkt(feld, m.urform.toArray()));
+      else m.haut.copy(m.urform);
+      lage.setXYZ(i, m.haut.x, m.haut.y, m.haut.z);
+    });
+    lage.needsUpdate = true;
+  });
 
   // ---------- Punkte der Übung ----------
   const tipp = punktwolke(THREE, [new THREE.Vector3()], TIPP_SHADER, 18);

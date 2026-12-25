@@ -39,7 +39,10 @@
     "Arcus pubis",
     "Schambeinwinkel"
    ],
-   "abfragbar": false
+   "abfragbar": false,
+   "knochen": [
+    "os-coxae-r"
+   ]
   },
   {
    "id": "weiblich-os-coxae-l",
@@ -80,7 +83,10 @@
     "Arcus pubis",
     "Schambeinwinkel"
    ],
-   "abfragbar": false
+   "abfragbar": false,
+   "knochen": [
+    "os-coxae-l"
+   ]
   },
   {
    "id": "weiblich-os-sacrum",
@@ -109,7 +115,10 @@
    "stichworte": [
     "weibliches Becken"
    ],
-   "abfragbar": false
+   "abfragbar": false,
+   "knochen": [
+    "os-sacrum"
+   ]
   },
   {
    "id": "weiblich-os-coccygis",
@@ -133,7 +142,10 @@
    "stichworte": [
     "weibliches Becken"
    ],
-   "abfragbar": false
+   "abfragbar": false,
+   "knochen": [
+    "os-coccygis"
+   ]
   },
   {
    "id": "weiblich-uterus",
@@ -179,9 +191,7 @@
     "**Abschnitte:** Die **Portio vaginalis** ragt in die Vagina hinein, der Teil darüber ist im Parametrium verankert.",
     "**Öffnungen:** äußerer und innerer Muttermund, dazwischen der Zervixkanal."
    ],
-   "mehr": [
-    "**Im Modell:** Die Vagina fehlt in der Vorlage."
-   ],
+   "mehr": [],
    "listen": [],
    "quellen": [
     {
@@ -346,6 +356,272 @@
     "Harnblase"
    ],
    "abfragbar": false
+  },
+  {
+   "id": "weiblich-vagina",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "vagina",
+   "latein": "Vagina",
+   "deutsch": "Scheide",
+   "region": "Becken und Bein",
+   "kern": [
+    "**Form:** etwa 8–12 cm langer Schlauch aus glatter Muskulatur, ungedehnt abgeflacht.",
+    "**Lage:** vorn liegen **Harnblase** und Harnröhre, hinten das **Rektum**; oben umgibt das Scheidengewölbe (**Fornix vaginae**) die Cervix uteri.",
+    "**Arterie:** A. vaginalis aus der A. iliaca interna."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Vagina",
+     "url": "https://flexikon.doccheck.com/de/Vagina"
+    }
+   ],
+   "stichworte": [
+    "Scheide",
+    "Fornix vaginae",
+    "weibliche Geschlechtsorgane"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "weiblich-mamma-r",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "mamma",
+   "latein": "Mamma",
+   "deutsch": "weibliche Brust",
+   "region": "Rumpf",
+   "kern": [
+    "**Lage:** in Höhe der **3.–7. Rippe** in der Subcutis auf der Brustfaszie, von der Parasternallinie bis zur vorderen Axillarlinie; ein Ausläufer zieht nach oben außen in Richtung **Axilla**.",
+    "**Aufbau:** Drüsengewebe, Bindegewebe und Fettgewebe.",
+    "**Halt:** Die **Ligg. suspensoria mammae** befestigen sie an der Brustfaszie."
+   ],
+   "mehr": [
+    "**Innervation:** sensibel aus Ästen der Interkostalnerven.",
+    "**Lymphabfluss:** am stärksten zur Axilla.",
+    "**Im Modell:** Form aus der Vorlage, an die Brustwand angelegt; die rechte Seite ist das Spiegelbild der linken."
+   ],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Mamma",
+     "url": "https://flexikon.doccheck.com/de/Mamma"
+    }
+   ],
+   "stichworte": [
+    "weibliche Brust",
+    "Brustdrüse",
+    "Ligamenta suspensoria mammae"
+   ],
+   "abfragbar": false,
+   "seite": "rechts",
+   "gespiegelt": true
+  },
+  {
+   "id": "weiblich-mamma-l",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "mamma",
+   "latein": "Mamma",
+   "deutsch": "weibliche Brust",
+   "region": "Rumpf",
+   "kern": [
+    "**Lage:** in Höhe der **3.–7. Rippe** in der Subcutis auf der Brustfaszie, von der Parasternallinie bis zur vorderen Axillarlinie; ein Ausläufer zieht nach oben außen in Richtung **Axilla**.",
+    "**Aufbau:** Drüsengewebe, Bindegewebe und Fettgewebe.",
+    "**Halt:** Die **Ligg. suspensoria mammae** befestigen sie an der Brustfaszie."
+   ],
+   "mehr": [
+    "**Innervation:** sensibel aus Ästen der Interkostalnerven.",
+    "**Lymphabfluss:** am stärksten zur Axilla.",
+    "**Im Modell:** Form aus der Vorlage, an die Brustwand angelegt; die rechte Seite ist das Spiegelbild der linken."
+   ],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Mamma",
+     "url": "https://flexikon.doccheck.com/de/Mamma"
+    }
+   ],
+   "stichworte": [
+    "weibliche Brust",
+    "Brustdrüse",
+    "Ligamenta suspensoria mammae"
+   ],
+   "abfragbar": false,
+   "seite": "links"
+  },
+  {
+   "id": "weiblich-lobi-mammae-r",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "druese",
+   "latein": "Lobi glandulae mammariae",
+   "deutsch": "Drüsenlappen der Brust",
+   "region": "Rumpf",
+   "kern": [
+    "**Aufbau:** 15–20 Lappen, jeder aus mehreren Drüsenläppchen (**Lobuli**).",
+    "**Abfluss:** Das Sekret sammeln die Ductus lactiferi.",
+    "**Im Modell:** weniger Lappen als in Wirklichkeit."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Mamma",
+     "url": "https://flexikon.doccheck.com/de/Mamma"
+    }
+   ],
+   "stichworte": [
+    "Drüsenlappen",
+    "Lobuli",
+    "Brustdrüse"
+   ],
+   "abfragbar": false,
+   "seite": "rechts",
+   "gespiegelt": true
+  },
+  {
+   "id": "weiblich-lobi-mammae-l",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "druese",
+   "latein": "Lobi glandulae mammariae",
+   "deutsch": "Drüsenlappen der Brust",
+   "region": "Rumpf",
+   "kern": [
+    "**Aufbau:** 15–20 Lappen, jeder aus mehreren Drüsenläppchen (**Lobuli**).",
+    "**Abfluss:** Das Sekret sammeln die Ductus lactiferi.",
+    "**Im Modell:** weniger Lappen als in Wirklichkeit."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Mamma",
+     "url": "https://flexikon.doccheck.com/de/Mamma"
+    }
+   ],
+   "stichworte": [
+    "Drüsenlappen",
+    "Lobuli",
+    "Brustdrüse"
+   ],
+   "abfragbar": false,
+   "seite": "links"
+  },
+  {
+   "id": "weiblich-ductus-lactiferi-r",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "gang",
+   "latein": "Ductus lactiferi",
+   "deutsch": "Milchgänge",
+   "region": "Rumpf",
+   "kern": [
+    "**Verlauf:** von den Drüsenläppchen zur **Papilla mammae**, dort treten sie an die Oberfläche."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Mamma",
+     "url": "https://flexikon.doccheck.com/de/Mamma"
+    }
+   ],
+   "stichworte": [
+    "Milchgänge",
+    "Sinus lactiferi"
+   ],
+   "abfragbar": false,
+   "seite": "rechts",
+   "gespiegelt": true
+  },
+  {
+   "id": "weiblich-ductus-lactiferi-l",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "gang",
+   "latein": "Ductus lactiferi",
+   "deutsch": "Milchgänge",
+   "region": "Rumpf",
+   "kern": [
+    "**Verlauf:** von den Drüsenläppchen zur **Papilla mammae**, dort treten sie an die Oberfläche."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Mamma",
+     "url": "https://flexikon.doccheck.com/de/Mamma"
+    }
+   ],
+   "stichworte": [
+    "Milchgänge",
+    "Sinus lactiferi"
+   ],
+   "abfragbar": false,
+   "seite": "links"
+  },
+  {
+   "id": "weiblich-papilla-mammae-r",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "papille",
+   "latein": "Papilla mammae",
+   "deutsch": "Brustwarze",
+   "region": "Rumpf",
+   "kern": [
+    "**Lage:** in der Mitte der Brust, umgeben vom meist dunkleren Warzenhof (**Areola mammae**).",
+    "**Aufbau:** Mündung der Ductus lactiferi, dazu Schweiß- und Talgdrüsen, glatte Muskulatur und eine ausgeprägte sensible Innervation."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Mamma",
+     "url": "https://flexikon.doccheck.com/de/Mamma"
+    }
+   ],
+   "stichworte": [
+    "Mamille",
+    "Brustwarze",
+    "Areola mammae",
+    "Warzenhof"
+   ],
+   "abfragbar": false,
+   "seite": "rechts",
+   "gespiegelt": true
+  },
+  {
+   "id": "weiblich-papilla-mammae-l",
+   "typ": "weiblich",
+   "ebene": "weiblich",
+   "art": "papille",
+   "latein": "Papilla mammae",
+   "deutsch": "Brustwarze",
+   "region": "Rumpf",
+   "kern": [
+    "**Lage:** in der Mitte der Brust, umgeben vom meist dunkleren Warzenhof (**Areola mammae**).",
+    "**Aufbau:** Mündung der Ductus lactiferi, dazu Schweiß- und Talgdrüsen, glatte Muskulatur und eine ausgeprägte sensible Innervation."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Mamma",
+     "url": "https://flexikon.doccheck.com/de/Mamma"
+    }
+   ],
+   "stichworte": [
+    "Mamille",
+    "Brustwarze",
+    "Areola mammae",
+    "Warzenhof"
+   ],
+   "abfragbar": false,
+   "seite": "links"
   }
  ]
 }

@@ -179,6 +179,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
       }
     }
     zeigeHaut();
+    atlas.weiblich?.filtere(); // unter der Haut ist die Brustdrüse zu sehen
     return true;
   }
 

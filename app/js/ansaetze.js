@@ -2,6 +2,7 @@
 // des Skeletts und der Muskel sind durchsichtig; der Ursprung ist rot, der Ansatz blau. Die Leiste oben ist die Legende.
 // Zuordnung: content/ansatzflaechen.toml, Modell: pipeline/build_ansaetze.py (nur rechts, links wird gespiegelt).
 import { ANSATZKNOCHEN } from "./ansatzknochen.js";
+import { formeNetz } from "./koerperform.js";
 
 export const FARBEN = { u: 0xf0524f, a: 0x3f9bff };
 const NAME = { u: "Ursprung", a: "Ansatz" };
@@ -189,6 +190,9 @@ async function erstelleNetze(viewer, puffer) {
       if (o.isMesh && !quellen.has(knoten.name)) quellen.set(knoten.name, o);
     });
   }
+  viewer.beiForm((feld) => {
+    for (const quelle of quellen.values()) formeNetz(THREE, quelle, feld);
+  });
   const material = Object.fromEntries(
     Object.entries(FARBEN).map(([art, farbe]) => [
       art,
