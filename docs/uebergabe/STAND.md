@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 24.12.2026, spät abends (Pakete 2 bis 11 live; Neues wartet, siehe „Fertig im Branch“).
+Stand: 25.12.2026, nachmittags (weibliches Becken live; Neues wartet, siehe „Fertig im Branch“).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -19,13 +19,21 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `c16995b`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `c71cc2b`, aus `c16995b`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798197968-ca03`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `503ac8e`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `fa2cee5`, aus `503ac8e`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798206214-8774`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
+### Fertig im Branch, wartet auf ein Ja (25.12., nachmittags)
+TESTSTAND
+- **Prüfungsfrage „Worin unterscheiden sich …?“** (Entwurf `docs/superpowers/specs/2026-12-25-worin-unterscheiden-design.md`, `app/js/paarfragen.js`): 32 ähnliche Muskelpaare, ab 10 Minuten bei jedem zweiten Mal, ab 15 immer; eigene Verwechslungen gehen vor. Selbsturteil. Pectoralis major/minor und Subscapularis/Infraspinatus fehlen bewusst (verdecken sich aus jeder Richtung).
+- **Übung „Rechts oder links?“** (Entwurf `docs/superpowers/specs/2026-12-25-rechts-oder-links-design.md`, `app/js/seiten.js`, `seitenblatt.js`, `viewer.js`: `stelleFrei`/`setzeHeim`): zehn Knochen, einzeln und zufällig gedreht; zur Auflösung gleitet der Knochen an seinen Platz. Start über „Heute“ → Kapitel. Eigene Karten `seite:…` im Lernstand.
+- **Ganze Gelenke:** oberes und unteres Sprunggelenk, proximales Handgelenk, Iliosakralgelenk (`EIGENE` in `app/js/gelenkfragen.js`, Bänder nach DocCheck).
+- **Behoben (stecken noch in der Live-Version):** Nach einer Knochenfrage blieb beim nächsten Thema fast alles ausgeblendet. Bandnamen zählten über Kreuz („radiocarpale dorsale, ulnocarpale palmare“ auch als „radiocarpale palmare“). „Lunatum“ ohne „Os“ zählte nicht. Nach „Fertig“ in „Am Knochen“ lag der Muskel am Handy hinter der Karte. Tast-Übung: Ergebnis wird angesagt, Fokus auf „Weiter“.
+- Idee für später: iPad quer, die Spalte neben dem Prüfungsblatt ist leer.
+
 ### Live seit 25.12., 14:43 Uhr (Ja „Beides live stellen“, damit verbraucht)
 Aus Commit `503ac8e` (wie `e43bcb5`, dazu nur die Quelle in `LIZENZEN.txt`). Webseite per Prüfsumme und im Handy-Browser geprüft; Artifact aktualisiert, danach nicht geöffnet.
 npm 657/657, Python 599/599, e2e 688 in 55 Dateien grün (vier rote Tests aus dem vollen Lauf behoben, 22 betroffene Dateien danach komplett wiederholt). Auf einem echten iPhone ungetestet.
@@ -70,10 +78,9 @@ Geprüft am 25.12. (Stand `c16995b`): npm 650/650, e2e 681 in 54 Dateien, Python
 - **V4 Faszien und Septen** (24.12., Entwurf `docs/superpowers/specs/2026-12-24-faszien-design.md`): Schalter „Faszien“ unter „Durchsicht“ (aus), 16 Faszien je Seite mit Karten und Suche, nicht im Quiz. Zuordnung `content/faszien.toml`, Texte Abschnitt 10 der Zusammenfassung, Bau `pipeline/build_faszien.py`, dann `npm run modell-faszien`. Das Modell ist als Asset hochgeladen; die Kartentexte sind belegt und am 24.12. gegen DocCheck und Wikipedia gegengelesen.
 
 ### In der Nacht zum 25.12. dazugekommen (auch live)
-- **Ganze Gelenke im Prüfungsgespräch** (25.12., `app/js/gelenkfragen.js`): „Welche Knochen bilden …? Welche Bänder hat …?“, dann eine Bewegung des Gelenks, falls es eine Gruppe dazu gibt. Hüfte, Knie, Schulter, Ellenbogen, AC- und SC-Gelenk; Start über Thema „Knochen oder Gelenk“, querbeet ab 10 Minuten jedes zweite Mal. Offen: Sprunggelenke (Bänder in `BAND_REGELN` nicht je Gelenk getrennt), Gelenkform (für Hüfte und Knie fehlt eine Quelle im Text).
+- **Ganze Gelenke im Prüfungsgespräch** (25.12., `app/js/gelenkfragen.js`): „Welche Knochen bilden …? Welche Bänder hat …?“, dann eine Bewegung des Gelenks, falls es eine Gruppe dazu gibt. Hüfte, Knie, Schulter, Ellenbogen, AC- und SC-Gelenk; Start über Thema „Knochen oder Gelenk“, querbeet ab 10 Minuten jedes zweite Mal. Offen: Gelenkform (für Hüfte und Knie fehlt eine Quelle im Text).
 - **Faszien-Texte gegengelesen** (25.12.): Durch das Septum intermusculare brachii laterale zieht die A. collateralis radialis (Endast der A. profunda brachii), nicht die A. profunda brachii selbst; dazu fünf Ergänzungen.
 - **Kleine Fehler behoben** (25.12.): Fall beim Laden geschlossen (Ebenen wieder wie vorher), Muskelkarte kehrt nach „Am Knochen“ → Prüfung/Fall zurück, Haut ruht in „Am Knochen“ (`tasten.hautRuhen`), Übung „Am Knochen zeigen“ sagt das Ergebnis an und setzt den Fokus auf „Weiter“, „Termin speichern“ bleibt ohne Datum gesperrt (auch live behoben).
-- Offen, klein: Nach „Fertig“ in „Am Knochen“ kann der Muskel am Handy hinter der zurückgekehrten Karte liegen (M. iliacus); in der Tast-Übung geht der Fokus nach der Auflösung noch auf die Überschrift.
 - Offen aus dem Gegenlesen: M. biceps femoris, Caput breve steht mit „mittleres Drittel“ der Linea aspera auf der Karte (aus der Skript-Zusammenfassung), DocCheck nennt das distale Drittel. Dort und beim M. vastus lateralis fehlt das Septum intermusculare femoris laterale als Ursprung.
 
 **Weitere offene Fragen:** Wo liegt das **Physiologie-Skript**? Lektion `?physio` ins „Heute“-Blatt? Fall `ue-06` (N. gluteus inferior) im Modell antippbar?

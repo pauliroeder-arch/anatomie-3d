@@ -411,9 +411,9 @@ atlas.regionAusser = (ids) => {
   if (region !== "alle") atlas.viewer?.setzeRegion(ausgeblendeteIds(atlas.daten?.strukturen ?? [], region).filter((id) => !ids.includes(id)));
 };
 atlas.setzeRegion = (gruppe) => {
+  beendeKnochenAnsicht(); // zuerst: „Rechts oder links?“ stellt dabei die vorige Region wieder her
   region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) ? gruppe : "alle";
   if (region !== "alle") weiblich.setze(false);
-  beendeKnochenAnsicht();
   const alle = atlas.daten?.strukturen ?? [];
   atlas.viewer?.setzeRegion(ausgeblendeteIds(alle, region));
   if (gewaehlt && !inRegion(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);

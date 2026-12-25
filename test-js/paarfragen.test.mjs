@@ -79,6 +79,12 @@ test("Plan: höchstens ein Paar, in der Mitte, im Zeitbudget, nie neben der zwei
     assert.ok(plan.reduce((n, x) => n + dauerVon(x.schritte), 0) <= dauer * 60 + 1);
   }
   assert.deepEqual(planeGespraech({ strukturen, schluesselListe: ["gibt-es-nicht"], dauer: 10, zufall: zaehler(), kontext, paar: p }), []);
+  // Der Vergleich nennt alles zu beiden Muskeln: Einzeln werden sie im selben Gespräch nicht gefragt
+  const dritter = schluessel(s("biceps-femoris-caput-longum-r") ?? s("gracilis-r"));
+  const klein = planeGespraech({ strukturen, schluesselListe: [...p.schluessel, dritter], dauer: 30, zufall: zaehler(), kontext, paar: p });
+  assert.deepEqual(klein.map((x) => x.key).sort(), [dritter, p.key].sort());
+  const nurSie = planeGespraech({ strukturen, schluesselListe: p.schluessel, dauer: 30, zufall: zaehler(), kontext, paar: p });
+  assert.deepEqual(nurSie.map((x) => x.key).sort(), [...p.schluessel].sort(), "gibt es nur die beiden, entfällt der Vergleich");
 });
 
 test("Eigenes Urteil: zählt als Frage und in der Übersicht, nicht als gelesener Kernbegriff; keine Karteikarte, keine Lücken-Statistik", () => {

@@ -103,6 +103,7 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     atlas.viewer.zeigeMarkierung();
     atlas.viewer.isoliere([eintrag[seite]]);
     const rahmen = atlas.viewer.stelleFrei(eintrag[seite], { drehung: zufallsLage(zufall), mitte: MITTE });
+    atlas.viewer.heim = rahme; // Fadenkreuz, Doppeltipp ins Leere und Taste R: Der Knochen füllt wieder das Bild
     frage = { eintrag, seite, rahmen, geloest: false, gewertet: nochmal && frage.gewertet, ausgang: fortschritt.karte(eintrag.schluessel) };
     const text = neu("p", "tast-frage");
     text.append(name(eintrag.struktur), neu("span", "", ` · ${eintrag.struktur.deutsch}`));
@@ -120,6 +121,7 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     const f = frage;
     if (!f || f.geloest) return;
     f.geloest = true;
+    atlas.viewer.heim = null;
     const { eintrag, seite } = f;
     const { struktur, schluessel } = eintrag;
     const richtig = antwort === seite;
@@ -170,13 +172,8 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
   }
 
   // ---------- Starten und Beenden ----------
-  /** Eine Runde mit allen Knochen oder denen aus `aus` (Schlüssel). */
-  async function starte({ aus = null } = {}) {
-    if (!atlas.viewer) return false;
-    const auswahl = vorrat().filter((e) => (!aus || aus.includes(e.schluessel)) && atlas.viewer.objekte.has(e.rechts) && atlas.viewer.objekte.has(e.links));
-    const fragen = waehleRunde(auswahl, { karte: fortschritt.karte, tag: tagVon(fortschritt.jetzt()), zuletzt, zufall, anzahl: RUNDE });
-    if (!fragen.length) return false;
-    beende({ zurueck: false });
+  /** Alles andere schließen und das ganze Skelett bereitstellen. → was `beende` wiederherstellt. */
+  function raeumeFrei() {
     if (atlas.quiz?.an()) {
       const q = dokument.getElementById("quiz-an");
       q.checked = false;
@@ -192,18 +189,29 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     atlas.bewegung?.schliesse?.();
     atlas.physiologie?.schliesse?.();
     atlas.engstellen?.beende?.();
-    const mein = ++zaehler;
     const vorher = { knochen: atlas.ebenenAn().knochen, region: atlas.region(), tipp: atlas.tippZiel(), kamera: atlas.viewer.kameraZustand(), breite: fenster.innerWidth };
+    atlas.karteWeicht(); // zuerst: Sie merkt sich den Blick, den der Wechsel der Region verstellt
     if (vorher.region !== "alle") atlas.setzeRegion("alle");
     atlas.allesZeigen();
-    atlas.karteWeicht();
     atlas.viewer.holeAlleZurueck(); // ein weggenommener Knochen bliebe unsichtbar
+    return vorher;
+  }
+
+  /** Eine Runde mit allen Knochen oder denen aus `aus` (Schlüssel). */
+  async function starte({ aus = null } = {}) {
+    if (!atlas.viewer) return false;
+    const auswahl = vorrat().filter((e) => (!aus || aus.includes(e.schluessel)) && atlas.viewer.objekte.has(e.rechts) && atlas.viewer.objekte.has(e.links));
+    const fragen = waehleRunde(auswahl, { karte: fortschritt.karte, tag: tagVon(fortschritt.jetzt()), zuletzt, zufall, anzahl: RUNDE });
+    if (!fragen.length) return false;
+    const mein = ++zaehler;
+    if (runde) atlas.viewer.setzeHeim(); // „Noch eine Runde“: Was vorher war, bleibt für das Ende gemerkt
+    const vorher = runde?.vorher ?? raeumeFrei();
     runde = { fragen, i: 0, richtig: 0, aus, vorher };
     frage = null;
     zuletzt = fragen.map((e) => e.schluessel);
     atlas.setzeTippZiel(() => {}); // Antippen zeigt keinen Namen
     atlas.tasten?.hautRuhen?.("seiten", true);
-    if (!vorher.knochen) await atlas.zeigeEbene("knochen", true);
+    if (!atlas.ebenenAn().knochen) await atlas.zeigeEbene("knochen", true);
     if (mein !== zaehler) return false; // inzwischen beendet
     stelleFrage();
     return true;
@@ -215,6 +223,7 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     const { vorher } = runde;
     runde = null;
     frage = null;
+    if (atlas.viewer.heim === rahme) atlas.viewer.heim = null;
     atlas.viewer.setzeHeim();
     atlas.viewer.zeigeMarkierung();
     waehleRoh(null, { karte: false });
@@ -236,7 +245,6 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     return waehleRoh(id, optionen);
   };
   dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));
-  dokument.getElementById("ansicht-zurueck")?.addEventListener("click", rahme); // Fadenkreuz: der Knochen füllt wieder das Bild
 
   const kapitel = () => kapitelSeiten(vorrat());
   return {

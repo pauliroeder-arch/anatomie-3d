@@ -268,3 +268,67 @@ for (const [geraet, breite, hoehe] of [["iPhone SE", 320, 568], ["iPhone", 390, 
     }
   });
 }
+
+test("„Noch eine Runde“ merkt sich Region, Karte und Blick von vor der ersten Runde", { timeout: 110_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.evaluate(() => { window.__atlas.setzeRegion("untere"); window.__atlas.waehle("femur-r"); });
+  await seite.waitForTimeout(300);
+  const kamera = await seite.evaluate(() => window.__atlas.viewer.kameraZustand());
+  await starte(seite, { aus: ["seite:Femur"] });
+  for (let i = 0; i < 2; i += 1) {
+    await knopf(seite, NAME[(await frage(seite)).seite]).click();
+    await knopf(seite, "Fertig").click();
+    if (i === 0) await knopf(seite, "Noch eine Runde").click();
+  }
+  await knopf(seite, "Schließen").click();
+  assert.equal(await seite.evaluate(() => window.__atlas.region()), "untere");
+  assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), "femur-r");
+  assert.equal(await seite.locator("#karte h2").innerText(), "Femur");
+  const danach = await seite.evaluate(() => window.__atlas.viewer.kameraZustand());
+  for (const k of ["ziel", "position"]) if (kamera[k]) kamera[k].forEach((x, i) => assert.ok(Math.abs(x - danach[k][i]) < 1e-3, `${k} ${kamera[k]} ${danach[k]}`));
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Region während der Übung gewählt: Sie gilt, die Übung endet", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.setzeRegion("obere"));
+  await starte(seite, { aus: ["seite:Femur"] });
+  await seite.evaluate(() => window.__atlas.setzeRegion("untere"));
+  assert.equal(await seite.evaluate(() => window.__atlas.seitenuebung.aktiv()), false);
+  assert.equal(await seite.evaluate(() => window.__atlas.region()), "untere");
+  const da = await zuSehen(seite);
+  assert.ok(da.includes("femur-r") && !da.includes("humerus-r"), "zu sehen ist das Bein, nicht der Arm");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Mit Bewegung: Der eben weggenommene Knochen kommt trotzdem gedreht; Taste R und Doppeltipp ins Leere rahmen ihn", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { still: false });
+  const heim = await seite.evaluate(() => { const n = window.__atlas.viewer.objekte.get("femur-r"); n.updateWorldMatrix(true, false); return n.matrixWorld.elements.slice(); });
+  await seite.evaluate(() => window.__atlas.viewer.nimmWeg("femur-r"));
+  await seite.waitForTimeout(500);
+  for (let i = 0; i < 12; i += 1) { // bis die rechte Seite gefragt ist
+    await starte(seite, { aus: ["seite:Femur"] });
+    if ((await frage(seite)).id === "femur-r") break;
+    await seite.evaluate(() => window.__atlas.seitenuebung.beende());
+    await seite.evaluate(() => window.__atlas.viewer.nimmWeg("femur-r"));
+    await seite.waitForTimeout(500);
+  }
+  assert.equal((await frage(seite)).id, "femur-r");
+  await seite.waitForTimeout(600); // länger als das Einblenden
+  const jetzt = await seite.evaluate(() => { const n = window.__atlas.viewer.objekte.get("femur-r"); n.updateWorldMatrix(true, false); return n.matrixWorld.elements.slice(); });
+  assert.ok(jetzt.some((x, i) => Math.abs(x - heim[i]) > 0.01), "nicht an seinem Platz");
+  const naehe = () => seite.evaluate(() => { const { viewer, seitenuebung } = window.__atlas; const { rahmen } = seitenuebung.frage(); const p = viewer.kamera.position; return Math.hypot(p.x - rahmen.mitte[0], p.y - rahmen.mitte[1], p.z - rahmen.mitte[2]); });
+  await seite.waitForTimeout(900);
+  const nah = await naehe();
+  await seite.evaluate(() => document.activeElement?.blur());
+  await seite.keyboard.press("r");
+  await seite.waitForTimeout(1200);
+  assert.ok(Math.abs((await naehe()) - nah) < 0.05, "Taste R");
+  await seite.touchscreen.tap(30, 330);
+  await seite.touchscreen.tap(30, 330);
+  await seite.waitForTimeout(1400);
+  assert.ok(Math.abs((await naehe()) - nah) < 0.05, "Doppeltipp ins Leere");
+  await seite.evaluate(() => window.__atlas.seitenuebung.beende());
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.heim ?? null), null);
+  assert.deepEqual(konsolenfehler, []);
+});

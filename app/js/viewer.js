@@ -1578,6 +1578,7 @@ class Viewer {
     this.setzeHeim();
     const netz = this.objekte.get(id);
     if (!netz) return null;
+    if (this.#wegAnim.has(netz)) this.#beendeBlende(netz, true); // eben zurückgeholt: Das Einblenden setzte ihn sonst an seinen Platz
     netz.updateWorldMatrix(true, false);
     if (!netz.geometry.boundingSphere) netz.geometry.computeBoundingSphere();
     const kugel = netz.geometry.boundingSphere.clone().applyMatrix4(netz.matrixWorld);

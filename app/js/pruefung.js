@@ -93,6 +93,8 @@ export function bewerteListe({ antwort, erwartet, mindestens }) {
       mitKopf ||= kopf;
       stuecke.at(-1).push(y);
     }
+    // „Biceps und Triceps brachii“: Ein Hauptwort ohne Zusatz teilt sich den des nächsten.
+    for (let i = stuecke.length - 2; i >= 0; i--) if (stuecke[i].length === 1) stuecke[i].push(...stuecke[i + 1].slice(1));
     return stuecke.some((s) => w.every((x) => s.some((y) => passt(x, y, grenze))));
   };
   const ohneOs = (n) => (/^Os /.test(n) ? [n, n.slice(3)] : [n]); // „Lunatum“ genügt
@@ -297,13 +299,18 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
     if (!vertreter.has(key) || (vertreter.get(key).seite !== "rechts" && s.seite === "rechts")) vertreter.set(key, s);
   }
   const erlaubt = schluesselListe?.length ? new Set(schluesselListe) : null;
-  const kandidaten = [];
+  let kandidaten = [];
   for (const [key, s] of vertreter) {
     if (erlaubt && !erlaubt.has(key)) continue;
     let schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, erzaehlen, knochenArten, zufall });
     if (nurFeld) schritte = s.typ === "muskel" ? nurDieses(schritte, nurFeld) : [];
     if (schritte.length < 2) continue; // nur Name: kein Gespräch
     kandidaten.push({ key, struktur: s, schritte });
+  }
+  if (paar) { // sein Vergleich nennt die Antworten zu beiden Muskeln: Einzeln kommen sie dann nicht dran
+    const ohne = kandidaten.filter((k) => !paar.schluessel.includes(k.key));
+    if (ohne.length) kandidaten = ohne;
+    else paar = null;
   }
   const budget = dauer * 60 - (kandidaten.length ? gruppen.length * SEKUNDEN.gruppe + [gelenk, paar].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
   const plan = [];

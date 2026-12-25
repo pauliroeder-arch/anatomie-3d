@@ -68,6 +68,7 @@ test("bewerteListe: Tippfehler, Reihenfolge, Mindestzahl", () => {
   assert.deepEqual(namen("Pronator quadratus und Pronator teres", "M. pronator quadratus", "M. pronator teres", "M. quadratus femoris"), ["M. pronator quadratus", "M. pronator teres"]);
   assert.deepEqual(namen("Flexor carpi radialis, Extensor carpi ulnaris", "M. flexor carpi radialis", "M. flexor carpi ulnaris", "M. extensor carpi radialis longus", "M. extensor carpi ulnaris"), ["M. flexor carpi radialis", "M. extensor carpi ulnaris"], "nicht über Kreuz");
   assert.deepEqual(namen("Adductor longus, brevis und magnus", "M. adductor longus", "M. adductor brevis", "M. adductor magnus"), ["M. adductor longus", "M. adductor brevis", "M. adductor magnus"]);
+  assert.deepEqual(namen("Biceps und Triceps brachii", "M. biceps brachii", "M. triceps brachii", "M. biceps femoris"), ["M. biceps brachii", "M. triceps brachii"], "geteilter Zusatz");
   assert.equal(bewerteListe({ antwort: "", erwartet: [], mindestens: 1 }).anteil, 0);
 });
 
