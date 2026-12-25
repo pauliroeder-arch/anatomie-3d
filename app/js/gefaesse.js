@@ -88,6 +88,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
   let ladung = null;
   let an = false;
   let auswahl = null;
+  let nur = null; // Set: im Prüfungsgespräch nur diese, auch wenn die Ebene sonst ruht oder aus ist
 
   if (!dokument.getElementById("zusatz-stil")) dokument.head.append(Object.assign(dokument.createElement("style"), { id: "zusatz-stil", textContent: STIL }));
   const zeile = dokument.createElement("div");
@@ -102,7 +103,8 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
   dokument.querySelector(ebene.nach)?.after(zeile);
   schalter.addEventListener("change", () => setze(schalter.checked));
 
-  const zuSehen = () => an && !ruht() && (ebene.zeigt?.() ?? true);
+  const zuSehen = () => Boolean(nur) || (an && !ruht() && (ebene.zeigt?.() ?? true));
+  const filtere = (gruppe = atlas.region()) => netz?.zeigeNur((g) => (nur ? nur.has(g.id) : inGruppe(g, gruppe)));
 
   /** Beim Laden ist der Schalter gesperrt und sagt es; dauert es länger, auch ein Hinweis (das Blatt ist oft zu). */
   function zeigeLaden(laedt) {
@@ -117,7 +119,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
       const hinweis = setTimeout(() => ui.zeigeHinweis(ladehinweis), LADEHINWEIS_MS);
       try {
         netz = await erstelleNetz(atlas.viewer, await ladeModell(), nachId, zuSehen, ebene);
-        netz.zeigeNur((g) => inGruppe(g, atlas.region()));
+        filtere();
       } finally {
         clearTimeout(hinweis);
         ui.verbirgHinweis(ladehinweis);
@@ -232,11 +234,27 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
     setze,
     waehle,
     tippe,
+    /** Nur diese Gefäße zeigen (Raumfragen der Prüfung), null: wieder wie der Schalter. false, wenn das Modell nicht lädt. */
+    async nurDiese(ids) {
+      nur = ids?.length ? new Set(ids) : null;
+      if (nur && !netz) {
+        try {
+          await laden();
+        } catch (fehler) {
+          console.error(`${titel} nicht geladen:`, fehler);
+          nur = null;
+          return false;
+        }
+      }
+      filtere(); // `nur` kann beim Laden gewechselt haben
+      atlas.viewer?.zeichneBald();
+      return true;
+    },
     /** Auswahl aufheben, ohne die Karte anzurühren (atlas.waehle wählt gerade etwas anderes). */
     loese: () => auswahl && markiere(null),
     /** Der Regionsfilter hat gewechselt: andere Gefäße verschwinden, ein gewähltes von dort wird abgewählt. */
     region(gruppe) {
-      netz?.zeigeNur((g) => inGruppe(g, gruppe));
+      filtere(gruppe);
       if (auswahl && !inGruppe(nachId.get(auswahl), gruppe)) atlas.waehle(null);
     },
   };

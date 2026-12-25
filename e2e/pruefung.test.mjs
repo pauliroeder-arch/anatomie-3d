@@ -957,3 +957,99 @@ test("Verlauf eines Nervs zu zweit: Die prüfende Person sieht ihn sofort", { ti
   assert.equal(await seite.locator("[data-urteil]").count(), 3);
   sauber(g);
 });
+
+/** Bis „Was begrenzt …?“ durchtippen; welcher Raum, bestimmt `zufall` (Reihenfolge in raumfragen.js). */
+async function bisRaum(seite, { zuZweit = false } = {}) {
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  if (zuZweit) await seite.locator("[data-zweit=ja]").click();
+  await seite.locator('[data-dauer="15"]').click();
+  await seite.locator("#pruefung-start").click();
+  const frage = seite.locator("#pruefung-frage");
+  await frage.waitFor();
+  for (let i = 0; i < 40 && !/^Was begrenzt/.test(await frage.innerText()); i++) {
+    if (await seite.locator("#pruefung-aufdecken").count()) await seite.locator("#pruefung-aufdecken").click();
+    if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
+    else {
+      await seite.locator("#pruefung-weiss-nicht").click();
+      await seite.locator("#pruefung-weiter").click();
+    }
+  }
+}
+const KNIEKEHLE = 0.5; // zufall → dritter von fünf Räumen
+const gefaesseZuSehen = (seite) => seite.evaluate(() => {
+  const g = window.__atlas.gefaesse, netz = g.netz();
+  if (!netz?.gruppe.visible) return [];
+  const geo = netz.gruppe.children[0].geometry, nr = geo.attributes.nr;
+  return [...new Set([...geo.index.array].map((i) => netz.ids[nr.getX(i)]))].sort();
+});
+
+for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 568], ["iPhone SE quer", 568, 320], ["iPad quer", 1180, 820]]) {
+  test(`Raum (${name}): „Was begrenzt die Kniekehle?“, dann der Inhalt mit Gefäßen, danach alles wie vorher`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe, zufall: KNIEKEHLE });
+    const { seite } = g;
+    await merkeRollen(seite);
+    const vorher = await seite.evaluate(() => window.__atlas.ebenenAn());
+    await bisRaum(seite);
+    const frage = seite.locator("#pruefung-frage");
+    assert.equal(await frage.innerText(), "Was begrenzt die Kniekehle?");
+    const da = (ids) => seite.waitForFunction((liste) => liste.every((id) => { let n = window.__atlas.viewer.objekte.get(id); if (!n) return false; for (; n; n = n.parent) if (!n.visible) return false; return true; }), ids);
+    await da(["semitendinosus-r", "gastrocnemius-r", "femur-r"]);
+    assert.deepEqual(await gefaesseZuSehen(seite), [], "der Inhalt ist noch nicht verraten");
+    await seite.waitForFunction(() => window.__atlas.viewer.blickrichtung()[2] < -0.9); // von hinten
+    await seite.locator("#pruefung-antwort").fill("ischiokrurale Muskeln und Gastrocnemius");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-weiter").waitFor();
+    assert.match(await seite.locator("#pruefung-inhalt").innerText(), /semitendinosus \(oben medial\)/);
+    const rollen = new Map(await seite.evaluate(() => window.__rollen));
+    assert.equal(rollen.get("gastrocnemius-r"), "agonist1");
+    await seite.locator("#pruefung-weiter").click();
+    assert.equal(await frage.innerText(), "Was zieht hindurch?");
+    await da(["n-tibialis-r", "n-fibularis-communis-r"]);
+    await seite.waitForFunction(() => window.__atlas.gefaesse.netz()?.gruppe.visible);
+    assert.deepEqual(await gefaesseZuSehen(seite), ["a-poplitea-r", "v-poplitea-r"]);
+    await seite.locator("#pruefung-weiss-nicht").click();
+    await seite.locator("#pruefung-weiter").waitFor();
+    const text = await seite.locator("#pruefung-inhalt").innerText();
+    assert.match(text, /Fehlen: N\.\stibialis, N\.\sfibularis communis, V\.\spoplitea, A\.\spoplitea/);
+    assert.match(text, /Von der Oberfläche in die Tiefe/);
+    const quer = await seite.locator("#pruefung-inhalt").evaluate((k) => k.scrollWidth - k.clientWidth);
+    assert.ok(quer <= 0, `nichts ragt seitlich heraus (${quer} px)`);
+    const k = await seite.locator("#pruefung-weiter").boundingBox();
+    assert.ok(k.height >= 44 && k.y >= 0 && k.y + k.height <= hoehe && k.x + k.width <= breite, JSON.stringify(k));
+    await seite.locator("#pruefung-weiter").click();
+    await seite.waitForFunction(() => !window.__atlas.gefaesse.netz().gruppe.visible);
+    if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
+    assert.match(await seite.locator("#pruefung").innerText(), /Fossa poplitea/);
+    assert.deepEqual(await seite.evaluate(() => window.__atlas.ebenenAn()), vorher, "Ebenen wie vorher");
+    assert.equal(await seite.evaluate(() => window.__atlas.gefaesse.an()), false);
+    sauber(g);
+  });
+}
+
+test("Raum: mitten in der Frage geschlossen, sind Gefäße und Isolierung weg; eingeschaltete Gefäße sind danach wieder alle da", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: KNIEKEHLE });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.gefaesse.setze(true));
+  await seite.waitForFunction(() => window.__atlas.gefaesse.netz()?.gruppe.visible);
+  const alle = (await gefaesseZuSehen(seite)).length;
+  await bisRaum(seite);
+  await seite.locator("#pruefung-weiss-nicht").click();
+  await seite.locator("#pruefung-weiter").click();
+  await seite.waitForFunction(() => window.__atlas.gefaesse.netz().gruppe.visible);
+  assert.equal((await gefaesseZuSehen(seite)).length, 2);
+  await seite.evaluate(() => window.__atlas.pruefung.schliesse());
+  await seite.waitForFunction((n) => { const netz = window.__atlas.gefaesse.netz(); const nr = netz.gruppe.children[0].geometry; return netz.gruppe.visible && new Set([...nr.index.array].map((i) => nr.attributes.nr.getX(i))).size === n; }, alle);
+  const sichtbar = await seite.evaluate(() => [...window.__atlas.viewer.objekte.values()].filter((n) => n.visible && n.userData.ebene === "knochen").length);
+  assert.ok(sichtbar > 100, `nur ${sichtbar} Knochen zu sehen`);
+  sauber(g);
+});
+
+test("Raum zu zweit: Die prüfende Person sieht Grenzen mit Richtung und den Hinweis", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: KNIEKEHLE });
+  const { seite } = g;
+  await bisRaum(seite, { zuZweit: true });
+  assert.match(await seite.locator("#pruefung-loesung").innerText(), /M\.\sgastrocnemius \(unten, mit beiden Köpfen\)/);
+  await seite.locator("[data-urteil=sass]").click();
+  assert.match(await seite.locator("#pruefung-loesung").innerText(), /A\.\spoplitea[\s\S]*Von der Oberfläche/);
+  sauber(g);
+});

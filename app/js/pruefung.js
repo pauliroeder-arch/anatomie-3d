@@ -20,10 +20,10 @@ export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt" };
 
-/** Muskelgruppen, Gelenke und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
-export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar"].includes(struktur.typ);
+/** Muskelgruppen, Gelenke, Räume und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
+export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar", "raum"].includes(struktur.typ);
 
 const MARKEN = /(?:\b(Ursprung|Urspr(?:ü|ue)nge|entspringt|Ansatz|Ans(?:ä|ae)tze|setzt\s+an|inseriert|Innervation|innerviert)\b|(?:^|[\s,;.])([UAI])\s*:)\s*:?/gi;
 const MARKE_FELD = (m) => {
@@ -113,9 +113,12 @@ export function bewerteListe({ antwort, erwartet, mindestens, zusammen = [] }) {
   };
   const ohneOs = (n) => (/^Os /.test(n) ? [n, n.slice(3)] : [n]); // „Lunatum“ genügt
   const hat = (e) => [e.name, ...(e.auch ?? [])].flatMap(ohneOs).some((n) => kommtVor(n, wortGrenze)) || (e.mehrzahl ?? []).some((n) => kommtVor(n, () => 0));
+  // „Arteria und Vena femoralis“ nennt den gleichnamigen Nerv nicht mit
+  const nervGenannt = /(^|[^a-zäöü])(nn?|nerv[a-zäöü]*)([^a-zäöü]|$)/i.test(String(antwort ?? ""));
   const eintrag = (e) => ({ begriff: e.name, ...(e.zusatz && { zusatz: e.zusatz }) });
-  const getroffen = erwartet.filter(hat).map((e) => ({ ...eintrag(e), pflicht: true }));
-  const fehlt = erwartet.filter((e) => !hat(e)).map(eintrag);
+  const da = (e) => hat(e) && (!e.nerv || nervGenannt);
+  const getroffen = erwartet.filter(da).map((e) => ({ ...eintrag(e), pflicht: true }));
+  const fehlt = erwartet.filter((e) => !da(e)).map(eintrag);
   const noetig = Math.max(1, mindestens ?? erwartet.length);
   return {
     getroffen, fehlt: getroffen.length >= noetig ? [] : fehlt, teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [],
@@ -293,6 +296,7 @@ function bevorzuge(liste, zuerst) {
 export function loesung(struktur, schritt) {
   if (schritt.art === "erkennen" || schritt.art === "zeigen") return [{ titel: "", text: struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein }];
   if (schritt.art === "liste") {
+    if (["grenzen", "inhalt"].includes(schritt.feld)) return [mitZusatz(schritt.erwartet), schritt.notiz].filter(Boolean).map((text) => ({ titel: "", text }));
     if (schritt.erwartet[0]?.zusatz) return schritt.erwartet.map((e) => ({ titel: e.name, text: e.zusatz }));
     const alle = schritt.mindestens < schritt.erwartet.length;
     return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }];
@@ -319,8 +323,8 @@ function nurDieses([name, ...rest], feld) {
  *  `gruppen`: Gespräche aus `gruppenGespraech`; das erste kommt als zweites dran, das nächste in der Mitte.
  *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt.
  *  `nurFeld` („I“ …): nur Muskeln, je mit dem Namen und dieser einen Frage. `gelenk`: Gespräch aus gelenkfragen.js, eröffnet.
- *  `paar`: Gespräch aus paarfragen.js, kommt in der Mitte dran. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, verlauf = false, nurFeld = null, gelenk = null, paar = null }) {
+ *  `paar`: Gespräch aus paarfragen.js, kommt in der Mitte dran. `raum`: Gespräch aus raumfragen.js, kommt bald nach dem Anfang. */
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, verlauf = false, nurFeld = null, gelenk = null, paar = null, raum = null }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -342,7 +346,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
     if (ohne.length) kandidaten = ohne;
     else paar = null;
   }
-  const budget = dauer * 60 - (kandidaten.length ? gruppen.length * SEKUNDEN.gruppe + [gelenk, paar].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
+  const budget = dauer * 60 - (kandidaten.length ? gruppen.length * SEKUNDEN.gruppe + [gelenk, paar, raum].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
   const plan = [];
   let summe = 0;
   for (const k of bevorzuge(mische(kandidaten, zufall), new Set(zuerst))) {
@@ -356,6 +360,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
   if (paar && plan.length) plan.splice(gruppen.length > 1 ? Math.ceil(plan.length * 0.75) : mitte, 0, paar); // nicht direkt neben der zweiten Aufzählung
   gruppen.forEach((g, n) => plan.splice(n > 0 ? mitte + n : gelenk ? 0 : 1, 0, g)); // nach einem Gelenk gleich seine Bewegung
   if (gelenk) plan.unshift(gelenk);
+  if (raum && plan.length) plan.splice(Math.min(plan.length, 3), 0, raum);
   return plan;
 }
 
@@ -369,6 +374,9 @@ export function kartenzeilen(struktur, feld, quellen = {}) {
   const q = (struktur.quellen ?? []).map((k) => k.titel ? k : quellen[k]).filter(Boolean).map((x) => ({ titel: x.titel, url: x.url }));
   return { zeilen: treffer.map((z) => z.replace(/\*\*/g, "")), quellen: q };
 }
+
+/** Aufzählung mit Richtung: „M. teres minor (kranial), Humerus (lateral)“; „M.“ steht nie allein am Zeilenende. */
+const mitZusatz = (liste) => liste.map((x) => `${(x.begriff ?? x.name).replace(/^(Mm?|Nn?|Ligg?|A|V)\. /, "$1.\u00a0")}${x.zusatz ? ` (${x.zusatz})` : ""}`).join(", ");
 
 /** Eine Bewertung → ruhige Zeilen: `{ art: "getroffen" | "luecke" | "teilweise" | "verwechslung" | "ueberzaehlig" | "weitere", text }`. */
 export function zeilenAus(r, feld) {
@@ -386,6 +394,12 @@ export function zeilenAus(r, feld) {
     if (r.getroffen.length) z.push({ art: "getroffen", text: namen(r.getroffen) });
     if (r.fehlt.length) z.push({ art: "luecke", text: `${r.getroffen.length ? "Dazu gehören auch" : "Dazu gehören"}: ${namen(r.fehlt)}` });
     if (r.rest?.length) z.push({ art: "weitere", text: `Außerdem: ${namen(r.rest)}` });
+    return z;
+  }
+  if (feld === "grenzen" || feld === "inhalt") {
+    if (r.getroffen.length) z.push({ art: "getroffen", text: mitZusatz(r.getroffen) });
+    if (r.fehlt.length) z.push({ art: "luecke", text: `${r.fehlt.length === 1 ? "Fehlt" : "Fehlen"}: ${mitZusatz(r.fehlt)}` });
+    if (r.notiz) z.push({ art: "weitere", text: r.notiz });
     return z;
   }
   if (feld === "form" || feld === "teile") {
@@ -539,6 +553,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     if (s.art === "liste") {
       const r = s.formen ? bewerteForm({ antwort: t, erwartet: s.erwartet, formen: s.formen })
         : bewerteListe({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens, zusammen: s.zusammen });
+      if (s.notiz) r.notiz = s.notiz;
       ergebnisse.push({ feld: s.feld, r });
     } else if (s.art === "gruppe") {
       ergebnisse.push({ feld: s.feld, r: bewerteGruppe(s.erkenne(t), Boolean(s.gruppe.mit)) });

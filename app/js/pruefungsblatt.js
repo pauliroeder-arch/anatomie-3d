@@ -9,6 +9,7 @@ import { imStoff, kapitelAus, kapitelId, terminVon } from "./heute.js";
 import { tagVon } from "./leitner.js";
 import { haeufigsteLuecke, leseLuecken, mitGespraech, zaehleLuecken } from "./luecken.js";
 import { blickFuer, paarGespraech, paarGespraeche } from "./paarfragen.js";
+import { raumGespraeche } from "./raumfragen.js";
 import { schluessel } from "./pruefen.js";
 import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
@@ -355,9 +356,9 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     return einmal[Math.floor(zufall() * einmal.length)] ?? null;
   }
   let imGelenk = false;
-  /** Knochen und Bänder des Gelenks stehen frei im Bild; nach der Antwort leuchtet Genanntes, das Übrige in der zweiten Farbe. */
+  /** Knochen und Bänder des Gelenks (beim Raum auch Muskeln, Nerven und Gefäße) stehen frei im Bild; nach der Antwort leuchtet Genanntes, das Übrige in der zweiten Farbe. */
   async function zeigeGelenk(a) {
-    const { sicht, erwartet } = a.schritt;
+    const { sicht, erwartet, ebenen = ["knochen", "baender"], gefaesse = [], blick } = a.schritt;
     if (lauf.rueck) {
       const r = lauf.rueck.felder[0].bewertung;
       const genannt = new Set((r ? r.getroffen.map((g) => g.begriff) : lauf.rueck.felder[0].sicher ? erwartet.map((e) => e.name) : [])); // zu zweit gibt es nur ein Urteil
@@ -365,20 +366,29 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       return;
     }
     atlas.waehle?.(null, { karte: false });
-    await Promise.all([atlas.zeigeEbene?.("knochen", true), atlas.zeigeEbene?.("baender", true)]);
-    if (lauf?.aktuell !== a || lauf.rueck) return; // inzwischen weitergetippt
     imGelenk = true;
+    await Promise.all([...ebenen.map((e) => atlas.zeigeEbene?.(e, true)), atlas.gefaesse?.nurDiese(gefaesse)]);
+    if (lauf?.aktuell !== a || lauf.rueck) return; // inzwischen weitergetippt
     atlas.regionAusser?.(sicht); // auch wenn die gewählte Region das Gelenk ausblendet
     atlas.viewer?.isoliere?.(sicht);
     const rahmen = atlas.viewer?.rahmenVonObjekten?.(a.schritt.rahmen ?? baenderIn(sicht));
-    if (rahmen) atlas.viewer.fliegeZu(rahmen);
+    if (rahmen && blick) atlas.viewer.fliegeZuAus(rahmen, blick);
+    else if (rahmen) atlas.viewer.fliegeZu(rahmen);
   }
   const baenderIn = (ids) => ids.filter((id) => nachId.get(id)?.typ === "band"); // sie liegen am Gelenk, die Knochen reichen weit weg
   function verlasseGelenk() {
     if (!imGelenk) return;
     imGelenk = false;
+    atlas.gefaesse?.nurDiese(null);
     atlas.regionAusser?.([]);
     atlas.isoliereWieVorher?.();
+  }
+  // ---------- Raum: Begrenzung und Inhalt ----------
+  /** Raum für dieses Gespräch: in 10 Minuten bei jedem zweiten Mal, wenn weder Gelenk noch Muskelpaar dran sind, ab 15 immer. */
+  function raumFuer(liste, belegt) {
+    if (wahl.dauer < 10 || wahl.thema === "fokus" || (wahl.dauer < 15 && (belegt || zufall() >= 0.5))) return null;
+    const alle = raumGespraeche(strukturen, liste?.length ? new Set(liste) : null);
+    return alle[Math.floor(zufall() * alle.length)] ?? null;
   }
   // ---------- Zwei Muskeln vergleichen ----------
   /** Paar für dieses Gespräch: eigene Verwechslungen gehen vor, sonst eines aus der Liste (ab 10 Minuten bei jedem zweiten Mal,
@@ -447,11 +457,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const gelenk = nurFeld ? null : gelenkFuer(liste);
     const gruppen = (nurFeld ? [] : gruppenFuer(liste, gelenk?.gelenk)).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
     const paar = nurFeld ? null : paarFuer(liste);
+    const raum = nurFeld ? null : raumFuer(liste, Boolean(gelenk || paar));
     // „Zeigen Sie mir den Ansatz am Knochen“: nur allein und nur, wenn die Flächen da sind
     zeiger ??= zuZweit || nurFeld || !atlas.viewer ? null : ((await atlas.ansatzuebung?.ladeZeiger?.().catch(() => null)) ?? null);
     const knochenArten = !zuZweit && !nurFeld && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
     if (!offen) return; // beim Laden geschlossen
-    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, verlauf: true, knochenArten, nurFeld, paar, gelenk: gelenk?.gespraech });
+    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, verlauf: true, knochenArten, nurFeld, paar, raum, gelenk: gelenk?.gespraech });
     let plan = plane(liste);
     if (!plan.length && nurFeld) plan = plane(null); // im Thema gibt es dazu nichts: querbeet
     if (!plan.length) {
