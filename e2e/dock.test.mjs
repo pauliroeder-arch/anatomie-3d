@@ -60,7 +60,7 @@ test("Aktive Ebene liegt höher als inaktive und hat einen Lichtpunkt in der Gew
   assert.ok(baender.y - knochen.y >= 7 && baender.y - knochen.y <= 11, `Knochen (an) ${knochen.y}, Bänder (aus) ${baender.y}`);
   const punkt = await seite.locator('.dock-item[data-ebene="knochen"]').evaluate((e) => { const s = getComputedStyle(e, "::after"); return { opacity: s.opacity, farbe: s.backgroundColor }; });
   assert.equal(punkt.opacity, "1");
-  assert.equal(punkt.farbe, "rgb(228, 214, 184)");
+  assert.equal(punkt.farbe, "rgb(241, 232, 210)");
   assert.equal(await seite.locator('.dock-item[data-ebene="baender"]').evaluate((e) => getComputedStyle(e, "::after").opacity), "0");
   await schalte(seite, "baender", true);
   const danach = await symbol(seite, "baender");

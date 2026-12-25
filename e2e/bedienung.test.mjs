@@ -133,7 +133,7 @@ test("Info: oben „So geht’s“ mit den Gesten, darunter Quellen und Lizenzen
   await dialog.waitFor({ state: "visible" });
   assert.equal(await dialog.locator("h2").innerText(), "So geht’s");
   const zu = await dialog.innerText();
-  for (const wort of ["Drehen", "Zoomen", "Wegnehmen", "Kapseln und Sehnenscheiden", "Z-Anatomy, CC BY-SA 4.0"]) assert.ok(zu.includes(wort), `„${wort}“ fehlt`);
+  for (const wort of ["Drehen", "Zoomen", "Wegnehmen", "Kapseln bei den Bändern, Gefäße bei den Nerven, Faszien und Haut bei den Muskeln", "Männlich oder weiblich", "Z-Anatomy, CC BY-SA 4.0"]) assert.ok(zu.includes(wort), `„${wort}“ fehlt`);
   assert.doesNotMatch(zu, /BodyParts3D/);
   const klappe = dialog.locator("#info-quellen summary");
   const k = await kasten(klappe);

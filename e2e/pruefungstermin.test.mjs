@@ -56,15 +56,15 @@ test("Termin eintragen: Vorschau rechnet mit, Speichern zeigt die Portion, die R
   const g = await oeffne(t);
   const { seite } = g;
   await seite.locator("#heute-termin > summary").click();
-  assert.equal(await seite.locator(".termin-sichern").isDisabled(), true);
+  assert.equal(await seite.locator("[data-fokus=termin-sichern]").isDisabled(), true);
   await seite.locator("#termin-datum").fill("2027-02-01"); // 48 Tage, davon 45 mit Neuem
   const alles = zahl((s) => s.im_skript !== false);
-  assert.match(await seite.locator(".termin-vorschau").innerText(), new RegExp(`^${alles} noch nie gefragt, das sind etwa ${Math.ceil(alles / 45)} neue am Tag\\.$`));
-  await seite.locator(".termin-stoff button", { hasText: "Arm" }).click();
+  assert.match(await seite.locator("#heute-termin .termin-vorschau").innerText(), new RegExp(`^${alles} noch nie gefragt, das sind etwa ${Math.ceil(alles / 45)} neue am Tag\\.$`));
+  await seite.locator("#heute-termin .termin-stoff button", { hasText: "Arm" }).click();
   const arm = zahl((s) => s.im_skript !== false && [null, "obere"].includes(gruppeVon(s)));
   const jeTag = Math.ceil(arm / 45);
-  assert.match(await seite.locator(".termin-vorschau").innerText(), new RegExp(`^${arm} noch nie gefragt, das sind etwa ${jeTag} neue am Tag\\.$`));
-  await seite.locator(".termin-sichern").click();
+  assert.match(await seite.locator("#heute-termin .termin-vorschau").innerText(), new RegExp(`^${arm} noch nie gefragt, das sind etwa ${jeTag} neue am Tag\\.$`));
+  await seite.locator("[data-fokus=termin-sichern]").click();
   assert.match(await seite.locator("#heute-termin > summary").innerText(), /^Prüfung am Mo\., 1\. Februar · Arm$/);
   assert.equal(await seite.locator(".heute-faellig p").innerText(), `Noch 48 Tage · heute ${jeTag} neue`);
   assert.deepEqual(await gespeichert(seite), { tag: HEUTE + 48, stoff: ["obere"], skript: true, z: FEST });
@@ -113,7 +113,7 @@ test("Auffrischen startet eine Runde mit genau diesen Karten", { timeout: 120_00
   sauber(g);
 });
 
-test("Mit Termin bleiben auf kleinen Handys Hauptknopf und Kacheln ohne Rollen da; das Formular ist bedienbar", { timeout: 200_000 }, async (t) => {
+test("Mit Termin bleiben auf kleinen Handys Lernauswahl, Hauptknopf und „Für die Prüfung“ ohne Rollen da; das Formular ist bedienbar", { timeout: 200_000 }, async (t) => {
   for (const [breite, hoehe] of [[320, 568], [375, 667], [844, 390]]) {
     for (const log of [{}, { [HEUTE]: { a: 12, z: 10 } }]) {
       const g = await oeffne(t, { breite, hoehe, heute: { ...mitTermin(41), log } });
@@ -121,7 +121,7 @@ test("Mit Termin bleiben auf kleinen Handys Hauptknopf und Kacheln ohne Rollen d
       await g.seite.evaluate(() => window.__atlas.heute?.zeichne?.());
       const mass = await g.seite.evaluate(() => {
         const rand = document.getElementById("heute-inhalt").getBoundingClientRect();
-        return [...document.querySelectorAll("#heute-inhalt :is(.heute-faellig button, .heute-art)")].filter((k) => k.getBoundingClientRect().bottom > rand.bottom + 1).map((k) => k.dataset.fokus);
+        return [...document.querySelectorAll('#heute-inhalt :is(#heute-auswahl > summary, .heute-faellig button, [data-block="pruefung"] .heute-art)')].filter((k) => k.getBoundingClientRect().bottom > rand.bottom + 1).map((k) => k.dataset.fokus);
       });
       assert.deepEqual(mass, [], `${breite}×${hoehe} ${JSON.stringify(log)}`);
       await g.seite.locator("#heute-termin > summary").click();
