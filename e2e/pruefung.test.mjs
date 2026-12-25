@@ -646,13 +646,13 @@ test("Ganzes Gelenk: oberes und unteres Sprunggelenk, Handgelenk, ISG: erst nur 
   const g = await oeffne(t, { zufall: 0.3 });
   const { seite } = g;
   const faelle = [
-    ["osg", "obere Sprunggelenk", ["fibula-r", "talus-r", "tibia-r"], "Tibia, Fibula und Talus", ["lig-deltoideum-r", "calcaneus-r"]],
+    ["osg", "obere Sprunggelenk", ["fibula-r", "talus-r", "tibia-r"], "Tibia, Fibula und Talus", ["lig-deltoideum-r", "calcaneus-r"], "Scharniergelenk"],
     ["usg-hinten", "untere Sprunggelenk", ["calcaneus-r", "os-naviculare-r", "talus-r"], "Talus, Calcaneus und Naviculare", ["lig-talocalcaneum-interosseum-r", "tibia-r"]],
-    ["art-radiocarpalis", "proximale Handgelenk", ["os-lunatum-r", "os-scaphoideum-r", "os-triquetrum-r", "radius-r"], "Radius, Kahnbein, Mondbein, Dreiecksbein", ["lig-radiocarpale-dorsale-r", "ulna-r"]],
-    ["isg", "Iliosakralgelenk", ["os-coxae-l", "os-coxae-r", "os-sacrum"], "Kreuzbein und Darmbein", ["lig-sacrotuberale-r", "vertebra-l5"]],
+    ["art-radiocarpalis", "proximale Handgelenk", ["os-lunatum-r", "os-scaphoideum-r", "os-triquetrum-r", "radius-r"], "Radius, Kahnbein, Mondbein, Dreiecksbein", ["lig-radiocarpale-dorsale-r", "ulna-r"], "Eigelenk"],
+    ["isg", "Iliosakralgelenk", ["os-coxae-l", "os-coxae-r", "os-sacrum"], "Kreuzbein und Darmbein", ["lig-sacrotuberale-r", "vertebra-l5"], "Amphiarthrose"],
   ];
   const sichtbar = () => seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id).sort());
-  for (const [id, das, knochen, antwort, dann] of faelle) {
+  for (const [id, das, knochen, antwort, dann, form] of faelle) {
     await seite.evaluate(() => window.__atlas.pruefung.oeffne());
     await seite.locator("[data-thema=fokus]").click();
     await seite.locator("#pruefung-fokus").selectOption(id);
@@ -664,6 +664,15 @@ test("Ganzes Gelenk: oberes und unteres Sprunggelenk, Handgelenk, ISG: erst nur 
     await seite.locator("#pruefung-antwort").fill(antwort);
     await seite.locator("#pruefung-antworten").click();
     await seite.locator("#pruefung-weiter").click();
+    if (form) {
+      await seite.locator("#pruefung-frage", { hasText: `Was für ein Gelenk ist das ${das}?` }).waitFor();
+      assert.deepEqual(await sichtbar(), knochen, `${id}: bei der Form noch dasselbe Bild`);
+      await seite.locator("#pruefung-antwort").fill(form);
+      await seite.locator("#pruefung-antworten").click();
+      await seite.locator("#pruefung-rueck", { hasText: form }).waitFor();
+      if (id === "isg") assert.equal(await seite.locator("#pruefung-rueck a").first().getAttribute("href"), "https://flexikon.doccheck.com/de/Iliosakralgelenk");
+      await seite.locator("#pruefung-weiter").click();
+    }
     await seite.locator("#pruefung-frage", { hasText: `Welche Bänder hat das ${das}? Nennen Sie drei.` }).waitFor();
     await seite.waitForFunction((n) => [...window.__atlas.viewer.objekte.values()].filter((x) => x.visible).length > n, knochen.length);
     const da = await sichtbar();
@@ -690,6 +699,13 @@ test("Ganzes Gelenk: Kniegelenk eröffnet das Gespräch, steht frei im Bild, Gen
   if (process.env.BILD) { await seite.waitForTimeout(900); await seite.screenshot({ path: `${process.env.BILD}1.png` }); }
   await seite.locator("#pruefung-antwort").fill("Femur, Schienbein, Patella");
   await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-weiter").click();
+  assert.equal(await frage.innerText(), "Was für ein Gelenk ist das Kniegelenk?");
+  if (process.env.BILD) { await seite.waitForTimeout(900); await seite.screenshot({ path: `${process.env.BILD}form1.png` }); }
+  await seite.locator("#pruefung-antwort").fill("Scharniergelenk");
+  await seite.locator("#pruefung-antworten").click();
+  assert.match(await seite.locator("#pruefung-rueck").innerText(), /Gelenkform[\s\S]*Richtig ist Drehscharniergelenk: Scharnierbewegung/i);
+  if (process.env.BILD) { await seite.waitForTimeout(900); await seite.screenshot({ path: `${process.env.BILD}form2.png` }); }
   await seite.locator("#pruefung-weiter").click();
   assert.equal(await frage.innerText(), "Welche Bänder hat das Kniegelenk? Nennen Sie drei.");
   await seite.locator("#pruefung-antwort").fill("Kreuzbänder");
@@ -842,4 +858,39 @@ test("Nach einer Knochenfrage ist beim nächsten Thema wieder alles zu sehen", {
   }
   assert.ok(nachKnochen >= 1, "der Fall kam vor");
   sauber(g);
+});
+
+test("Ellenbogen: Teilgelenke mit ihrer Form; am kleinsten iPhone hoch und quer ist nichts abgeschnitten", { timeout: 110_000 }, async (t) => {
+  for (const [breite, hoehe] of [[320, 568], [568, 320]]) {
+    const { seite, kontext, konsolenfehler } = await oeffneApp(browser, server.url, { breite, hoehe, kontext: { reducedMotion: "reduce", hasTouch: true, isMobile: true } });
+    t.after(() => kontext.close());
+    await seite.evaluate(() => window.__atlas.bereit.then(() => window.__atlas.pruefung.oeffne()));
+    const passt = async (wo) => {
+      const [weit, da] = await seite.locator("#pruefung-inhalt").evaluate((n) => [n.scrollWidth, n.clientWidth]);
+      assert.ok(weit <= da + 1, `${breite}×${hoehe}, ${wo}: ${weit} von ${da}`);
+    };
+    await passt("Auswahl");
+    const zu = await seite.locator("#pruefung-zu").boundingBox();
+    const blatt = await seite.locator("#pruefung").boundingBox();
+    assert.ok(zu.width >= 43 && zu.x + zu.width <= blatt.x + blatt.width, `Schließen ist rund und ganz da: ${zu.width}`);
+    await seite.locator("[data-thema=fokus]").click();
+    await seite.locator("#pruefung-fokus").selectOption("art-cubiti");
+    await seite.locator('[data-dauer="5"]').click();
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage", { hasText: "Welche Knochen bilden das Ellenbogengelenk?" }).waitFor();
+    await passt("Knochen");
+    await seite.locator("#pruefung-weiss-nicht").click();
+    await seite.locator("#pruefung-weiter").click();
+    await seite.locator("#pruefung-frage", { hasText: "Aus welchen Teilgelenken besteht das Ellenbogengelenk?" }).waitFor();
+    await passt("Teilgelenke");
+    await seite.locator("#pruefung-antwort").fill("Humeroulnargelenk und Humeroradialgelenk");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-frage", { hasText: "Nennen Sie noch ein weiteres." }).waitFor();
+    await seite.locator("#pruefung-weiss-nicht").click();
+    await seite.locator("#pruefung-rueck", { hasText: "radioulnaris proximalis (Zapfengelenk, also ein Drehgelenk)" }).waitFor();
+    await passt("Auflösung");
+    const w = await seite.locator("#pruefung-weiter").boundingBox();
+    assert.ok(w.y + w.height <= hoehe && w.x + w.width <= breite, "„Weiter“ ist ganz zu sehen");
+    assert.deepEqual(konsolenfehler, []);
+  }
 });

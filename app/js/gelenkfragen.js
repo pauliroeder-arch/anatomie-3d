@@ -28,9 +28,34 @@ const EIGENE = {
   },
   isg: {
     deutsch: "Iliosakralgelenk", das: "Iliosakralgelenk",
+    quellen: [{ titel: "DocCheck Flexikon: Iliosakralgelenk", url: "https://flexikon.doccheck.com/de/Iliosakralgelenk" }],
     baender: ["ligg-sacroiliaca-anteriora-r", "ligg-sacroiliaca-interossea-r", "ligg-sacroiliaca-posteriora-r", "lig-iliolumbale-r", "lig-sacrotuberale-r", "lig-sacrospinale-r"],
     dazu: ["vertebra-l4", "vertebra-l5"],
   },
+};
+/** „Was für ein Gelenk ist das?“ nach den DocCheck-Seiten der Gelenke, andere Namen nach denen der Gelenkformen. Der Zusatz steht in der
+ *  Auflösung. Das untere Sprunggelenk fehlt: Seine Seite nennt es einmal Scharnier-, einmal Zapfen-Kugel-Gelenk.
+ *  Der Ellenbogen ist aus drei Gelenken zusammengesetzt; dort wird nach ihnen gefragt. */
+const KUGEL = ["Kugel", "Articulatio sphaeroidea"];
+const FORM = {
+  hueftgelenk: { name: "Kugelgelenk", auch: [...KUGEL, "Nussgelenk", "Enarthrose", "Napfgelenk", "Articulatio cotylica"], zusatz: "genauer ein Nussgelenk (Enarthrose), drei Freiheitsgrade" },
+  kniegelenk: {
+    name: "Drehscharniergelenk", auch: ["Trochoginglymus", "Drehwinkelgelenk", "Drehscharnier", "Dreh Scharnier", "Dreh Scharniergelenk", "Scharnier Drehgelenk", "Scharniergelenk Drehgelenk"],
+    zusatz: "Scharnierbewegung um die Querachse, Drehung um die Längsachse",
+  },
+  "art-humeri": { name: "Kugelgelenk", auch: KUGEL, zusatz: "das beweglichste des Körpers, Bewegung in allen drei Achsen" },
+  "art-acromioclavicularis": { name: "planes Gelenk", auch: ["plan", "plane Diarthrose", "ebenes Gelenk", "Articulatio plana", "Kugelgelenk"], zusatz: "funktionell wirkt es als Kugelgelenk" },
+  "art-sternoclavicularis": { name: "Sattelgelenk", auch: ["Sattel", "Articulatio sellaris", "Kugelgelenk"], zusatz: "manche nennen es auch funktionelles Kugelgelenk" },
+  osg: { name: "Scharniergelenk", auch: ["Scharnier", "Ginglymus", "Articulatio cylindroidea"], zusatz: "eine Achse, sie läuft quer durch die Spitzen beider Knöchel" },
+  "art-radiocarpalis": { name: "Eigelenk", auch: ["Ellipsoidgelenk", "Articulatio ellipsoidea"], zusatz: "zwei Ebenen: Palmarflexion und Dorsalextension, Radial- und Ulnarabduktion" },
+  isg: { name: "Amphiarthrose", auch: ["straffes Gelenk", "straff"], zusatz: "ein straffes Gelenk, durch seine Bänder kaum beweglich" },
+};
+const TEILGELENKE = {
+  "art-cubiti": [
+    { name: "Art. humeroulnaris", auch: ["humeroulnaris", "Humeroulnargelenk"], zusatz: "Scharniergelenk" },
+    { name: "Art. humeroradialis", auch: ["humeroradialis", "Humeroradialgelenk"], zusatz: "von den Flächen her ein Kugelgelenk, aber nur zwei Freiheitsgrade" },
+    { name: "Art. radioulnaris proximalis", auch: ["radioulnaris proximalis", "proximales Radioulnargelenk"], zusatz: "Zapfengelenk, also ein Drehgelenk" },
+  ],
 };
 export const GELENKE = ["hueftgelenk", "kniegelenk", "art-humeri", "art-cubiti", "art-acromioclavicularis", "art-sternoclavicularis", ...Object.keys(EIGENE)];
 
@@ -85,12 +110,18 @@ export function gelenkGespraech(gelenk, pool, nachId) {
   const sicht = [...knochenIds, ...(eigen?.baender ?? pool.gruppen.baender)];
   const schritt = { art: "liste", nachfrage: true, benannt: true, sicht };
   const { id = gelenk.id, latein = gelenk.latein, deutsch = gelenk.deutsch, das = deutsch, dazu = [] } = eigen ?? {};
+  const knochenBild = { ...schritt, ...(eigen && { sicht: knochenIds, rahmen: eigen.baender }) }; // bei der Form steht dasselbe im Bild
+  const form = FORM[id];
+  const teile = TEILGELENKE[id];
+  const ohneIds = (e) => ({ ...e, ids: [] });
   return {
     key: `gelenk:${id}`,
-    struktur: { id, typ: "gelenk", latein, deutsch, region: baenderStrukturen[0].region, kern: [], mehr: [], quellen: gelenk.quellen ?? [] },
+    struktur: { id, typ: "gelenk", latein, deutsch, region: baenderStrukturen[0].region, kern: [], mehr: [], quellen: eigen?.quellen ?? gelenk.quellen ?? [] },
     schluessel: baenderStrukturen.filter(imSkript).map(schluessel),
     schritte: [
-      { ...schritt, ...(eigen && { sicht: knochenIds, rahmen: eigen.baender }), id: "bildet", feld: "partner", erwartet: knochen, mindestens: knochen.length, frage: `Welche Knochen bilden das ${das}?` },
+      { ...knochenBild, id: "bildet", feld: "partner", erwartet: knochen, mindestens: knochen.length, frage: `Welche Knochen bilden das ${das}?` },
+      ...(form ? [{ ...knochenBild, id: "form", feld: "form", erwartet: [ohneIds(form)], mindestens: 1, sekunden: 20, frage: `Was für ein Gelenk ist das ${das}?` }] : []),
+      ...(teile ? [{ ...knochenBild, id: "teile", feld: "teile", erwartet: teile.map(ohneIds), mindestens: teile.length, einer: "ein weiteres", frage: `Aus welchen Teilgelenken besteht das ${das}?` }] : []),
       { ...schritt, sicht: [...sicht, ...dazu], id: "baender", feld: "baender", erwartet: baender, mindestens: Math.min(3, baender.length), einer: "ein weiteres", frage: `Welche Bänder hat das ${das}?${baender.length > 3 ? " Nennen Sie drei." : ""}` },
     ],
   };

@@ -18,7 +18,7 @@ export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion
 export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", vergleich: "Unterschiede" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede" };
 
 /** Muskelgruppen, Gelenke und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
 export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar"].includes(struktur.typ);
@@ -99,8 +99,9 @@ export function bewerteListe({ antwort, erwartet, mindestens }) {
   };
   const ohneOs = (n) => (/^Os /.test(n) ? [n, n.slice(3)] : [n]); // „Lunatum“ genügt
   const hat = (e) => [e.name, ...(e.auch ?? [])].flatMap(ohneOs).some((n) => kommtVor(n, wortGrenze)) || (e.mehrzahl ?? []).some((n) => kommtVor(n, () => 0));
-  const getroffen = erwartet.filter(hat).map((e) => ({ begriff: e.name, pflicht: true }));
-  const fehlt = erwartet.filter((e) => !hat(e)).map((e) => ({ begriff: e.name }));
+  const eintrag = (e) => ({ begriff: e.name, ...(e.zusatz && { zusatz: e.zusatz }) });
+  const getroffen = erwartet.filter(hat).map((e) => ({ ...eintrag(e), pflicht: true }));
+  const fehlt = erwartet.filter((e) => !hat(e)).map(eintrag);
   const noetig = Math.max(1, mindestens ?? erwartet.length);
   return {
     getroffen, fehlt: getroffen.length >= noetig ? [] : fehlt, teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [],
@@ -217,7 +218,7 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
 }
 
 /** Wie viele Sekunden das Gespräch zu einer Struktur etwa dauert. */
-export const dauerVon = (schritte) => schritte.reduce((n, s) => n + (SEKUNDEN[s.art === "frei" ? (s.nachfrage ? "nachfrage" : "funktion") : s.art] ?? 30), 0);
+export const dauerVon = (schritte) => schritte.reduce((n, s) => n + (s.sekunden ?? SEKUNDEN[s.art === "frei" ? (s.nachfrage ? "nachfrage" : "funktion") : s.art] ?? 30), 0);
 
 /** Gespräch zu einer Muskelgruppe (aufzaehlen.js): eine einzige Frage. `erkenne(text)` liefert genannt, fehlt und fremd. */
 export function gruppenGespraech(gruppe, erkenne) {
@@ -265,6 +266,7 @@ function bevorzuge(liste, zuerst) {
 export function loesung(struktur, schritt) {
   if (schritt.art === "erkennen" || schritt.art === "zeigen") return [{ titel: "", text: struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein }];
   if (schritt.art === "liste") {
+    if (schritt.erwartet[0]?.zusatz) return schritt.erwartet.map((e) => ({ titel: e.name, text: e.zusatz }));
     const alle = schritt.mindestens < schritt.erwartet.length;
     return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }];
   }
@@ -336,7 +338,7 @@ export function kartenzeilen(struktur, feld, quellen = {}) {
   const zeilen = [...(struktur.kern ?? []), ...(struktur.mehr ?? [])];
   const titel = { U: "U", A: "A", I: "I", funktion: "Funktion", klinik: "Klinik" }[feld];
   const treffer = feld === "name" ? [] : zeilen.filter((z) => new RegExp(`^\\*\\*${titel}:\\*\\*`).test(z) || (feld === "klinik" && /^\*\*(Ausfall|Lähmungsbild):\*\*/.test(z)));
-  const q = (struktur.quellen ?? []).map((k) => quellen[k]).filter(Boolean).map((x) => ({ titel: x.titel, url: x.url }));
+  const q = (struktur.quellen ?? []).map((k) => k.titel ? k : quellen[k]).filter(Boolean).map((x) => ({ titel: x.titel, url: x.url }));
   return { zeilen: treffer.map((z) => z.replace(/\*\*/g, "")), quellen: q };
 }
 
@@ -356,6 +358,12 @@ export function zeilenAus(r, feld) {
     if (r.getroffen.length) z.push({ art: "getroffen", text: namen(r.getroffen) });
     if (r.fehlt.length) z.push({ art: "luecke", text: `${r.getroffen.length ? "Dazu gehören auch" : "Dazu gehören"}: ${namen(r.fehlt)}` });
     if (r.rest?.length) z.push({ art: "weitere", text: `Außerdem: ${namen(r.rest)}` });
+    return z;
+  }
+  if (feld === "form" || feld === "teile") {
+    const voll = (x) => (feld === "form" ? `${x.begriff}: ${x.zusatz}` : `${x.begriff.replace(/^(Art\.) /, "$1\u00a0")} (${x.zusatz})`);
+    for (const g of r.getroffen) z.push({ art: "getroffen", text: voll(g) });
+    for (const f of r.fehlt) z.push({ art: "luecke", text: `${feld === "form" ? "Richtig ist" : "Fehlt:"} ${voll(f)}` });
     return z;
   }
   if (feld === "knochen") {
