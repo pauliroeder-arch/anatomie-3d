@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 25.12.2026, 23:10 Uhr (live ist `0d85baa`; was danach gebaut wurde, steht unter „Nächstes Paket“ und braucht vor dem Live-Stellen ein neues Ja).
+Stand: 26.12.2026, 0:00 Uhr (live ist `ab02ff2`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -19,14 +19,18 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `0d85baa`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `1ac6dbe`, aus `0d85baa`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798236436-dde9`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `ab02ff2`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `e43a4aa`, aus `ab02ff2`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798239524-fd64`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Nächstes Paket (gebaut bis `ab02ff2`, wartet auf ein Ja)
+### Als Nächstes: weniger KI-Look (Wunsch 25.12., nachts)
+- „Kannst du die Website/App unslopen, es sieht mir noch bisschen zu sehr nach AI aus“ und „Entferne bitte alle unnötigen Untertitel/Überschriften“. Liquid Glass bleibt (früherer Wunsch).
+
+### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
+**Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
 - **Fall und Tasten im Prüfungsgespräch** (Entwurf `2026-12-25-fall-und-tasten-design.md`, `app/js/fallfragen.js`, `526aa8d`): Ein Fall eröffnet, einmal heißt es „Wo tasten Sie …?“.
 - **iPad quer:** Prüfungs- und Vergleichsblatt stehen ab 900 px neben dem Modell (`1a3739b`).
 - **Körper-Puzzle, Faseraufbau** (Wunsch 25.12., Entwurf `2026-12-25-faserbau-design.md`, `app/js/faserbau.js`, `viewer.baueAuf`/`beendeBau`, `b21f90e`): Ein genannter Muskel entsteht beim Aufbauen aus Fasern (echte Faserrichtung aus dem Modell) und fliegt an seinen Platz, gut zwei Sekunden. Nächster Name oder Tipp aufs Modell kürzt ab; bei „Bewegung reduzieren“ und beim Abbauen ohne Animation. Auf einem echten iPhone ungetestet.
