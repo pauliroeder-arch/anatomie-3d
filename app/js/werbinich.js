@@ -214,7 +214,7 @@ export function kapitelWerBinIch(vorrat) {
  *  innerhalb einer Stufe gemischt. */
 export function waehleRunde(vorrat, { karte, tag, zuletzt = [], zufall = Math.random, anzahl = RUNDE }) {
   const faellig = new Set(faelligVon(vorrat.map((e) => e.schluessel), karte, tag));
-  const rang = (e) => (zuletzt.includes(e.schluessel) ? 4 : faellig.has(e.schluessel) ? 0 : karte(e.schluessel) ? 3 : e.struktur.im_skript === false ? 2 : 1);
+  const rang = (e) => (zuletzt.includes(e.schluessel) ? 4 : faellig.has(e.schluessel) ? 0 : karte(e.schluessel) ? 3 : e.struktur?.im_skript === false ? 2 : 1);
   return vorrat
     .map((e) => ({ e, r: rang(e), z: zufall() }))
     .sort((a, b) => a.r - b.r || a.z - b.z)

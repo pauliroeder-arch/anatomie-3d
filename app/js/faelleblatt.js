@@ -466,6 +466,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     atlas.werbinich?.beende();
     atlas.puzzle?.beende();
     atlas.seitenuebung?.beende();
+    atlas.kennmuskeln?.beende();
     const schalter = dokument.getElementById("quiz-an");
     if (schalter?.checked) {
       schalter.checked = false;

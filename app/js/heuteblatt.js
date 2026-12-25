@@ -317,6 +317,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppe("zeigen", "Am Modell zeigen", [
         atlas.ansatzuebung?.liste().length && kachel("ansaetze", "Ursprung & Ansatz", "ansatz-zeile", "ansaetze"),
         atlas.seitenuebung?.kapitel().length && kachel("seiten", "Rechts oder links?", "seiten-zeile", "seiten"),
+        atlas.kennmuskeln?.kapitel().length && kachel("kennmuskeln", "Kennmuskeln", "kenn-zeile", "kennmuskeln"),
         atlas.tasten?.liste().length && kachel("tasten", "Tasten", "tast-zeile", "tasten"),
         atlas.bewegung?.liste?.().length && kachel("bewegung", "Bewegungen", "bewegung-zeile", "bewegung"),
       ]),
@@ -432,7 +433,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppen.append(gruppe);
     }
     // Tasten (P11), Ursprung/Ansatz, das Spiel „Wer bin ich?“ und „Rechts oder links?“: ein Kopf wie die Ebenen, je Region ein Kapitel
-    for (const [ebene, titel, uebung] of [["tasten", "Tasten", atlas.tasten], ["ansaetze", "Ursprung und Ansatz", atlas.ansatzuebung], ["werbinich", "Wer bin ich?", atlas.werbinich], ["seiten", "Rechts oder links?", atlas.seitenuebung]]) {
+    for (const [ebene, titel, uebung] of [["tasten", "Tasten", atlas.tasten], ["ansaetze", "Ursprung und Ansatz", atlas.ansatzuebung], ["werbinich", "Wer bin ich?", atlas.werbinich], ["seiten", "Rechts oder links?", atlas.seitenuebung], ["kennmuskeln", "Kennmuskeln", atlas.kennmuskeln]]) {
       const tastKapitel = kapitelDerUebung(ebene, uebung);
       if (!tastKapitel.length) continue;
       const stande = tastKapitel.map((k) => ({ k, ...kapitelStand(k, kontext) }));
@@ -488,6 +489,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   const UEBUNGEN = {
     ansaetze: { alle: () => atlas.ansatzuebung.liste(), passt: (f) => filter().thema(f.struktur), starte: (aus) => atlas.ansatzuebung.starte({ aus }) },
     seiten: { alle: () => atlas.seitenuebung.vorrat(), passt: (e) => filter().ids([e.rechts]), starte: (aus) => atlas.seitenuebung.starte({ aus: aus && aus.map((e) => e.schluessel) }) },
+    kennmuskeln: { alle: () => atlas.kennmuskeln.vorrat(), passt: (e) => filter().ids(e.ids), starte: (aus) => atlas.kennmuskeln.starte({ aus: aus && aus.map((e) => e.schluessel) }) },
     tasten: { alle: () => atlas.tasten.liste(), passt: (t) => filter().thema(nachId.get(t.id) ?? t), starte: (aus) => atlas.tasten.starte({ aus }) },
     bewegung: { alle: () => atlas.bewegung.liste(), passt: (b) => filter().gelenk(b.gelenk), starte: () => atlas.bewegung.uebeAlles() },
     werbinich: { alle: () => atlas.werbinich.vorrat(), passt: (e) => filter().thema(e.struktur), starte: (aus) => atlas.werbinich.starte({ aus: aus && aus.map((e) => e.schluessel) }) },
