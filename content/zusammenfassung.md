@@ -1021,7 +1021,7 @@ Quellen:
 | Semimembranosus | Tuber ischiadicum | Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum | N. tibialis (L5–S2) | Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4) |
 | Popliteus | Condylus lateralis femoris | Facies posterior tibiae | N. tibialis (L4–L5)\* | Knie: Flexion des bereits gebeugten Knies; hebt die Schlussrotation auf (Tibia nach innen, bei aufgestelltem Bein Femur nach außen) und zieht den Außenmeniskus nach dorsal (DC, WP) |
 
-**Abweichung Biceps femoris:** DC sagt, er ist „der einzige Muskel“, der das gebeugte Knie nach außen rotiert. WP nennt „beide Muskeln“ (Caput longum + breve) als Außenrotatoren, beide gehören zum selben Muskel. Kein echter Widerspruch.
+**Abweichung Biceps femoris:** DC sagt, er ist „der einzige Muskel“, der das gebeugte Knie nach außen rotiert. WP nennt „beide Muskeln“ (Caput longum + breve) als Außenrotatoren, beide gehören zum selben Muskel. Kein echter Widerspruch. **Caput breve, Ursprung:** Die Karte nennt das mittlere Drittel der Linea aspera, DC das **distale Drittel** des Femurs und zusätzlich das Septum intermusculare femoris laterale. **Vastus lateralis, Ursprung:** DC nennt zusätzlich den kranialen Teil der Linea intertrochanterica und für einen kleineren Teil der Fasern das Septum intermusculare femoris laterale.
 **Hinweis Ischiokrurale:** Eine Mitwirkung der drei Ischiokruralen an der Kniestreckung (bei fixiertem Unterschenkel) heißt Lombardsches Paradoxon (WP).
 
 Quellen:
