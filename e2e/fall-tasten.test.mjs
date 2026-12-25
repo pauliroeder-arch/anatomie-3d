@@ -157,7 +157,9 @@ test("Tasten weit daneben: „Noch nicht“, nichts wird schöngeredet; „Weiß
 test("Haut war schon an: Sie bleibt danach an, ihre Marker sind nur während der Frage weg; Schließen mittendrin räumt auf", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
+  const markerDa = () => seite.waitForFunction(() => window.__atlas.tasten.haut()?.markerSichtbar().length > 0); // erst mit dem nächsten Bild
   await seite.evaluate(() => window.__atlas.tasten.setzeHaut(true));
+  await markerDa();
   const vorher = await haut(seite);
   assert.ok(vorher.an && vorher.marker > 0);
   await starte(seite, { kapitel: "Knochen · Becken" });
@@ -168,6 +170,7 @@ test("Haut war schon an: Sie bleibt danach an, ihre Marker sind nur während der
   assert.match(await seite.locator("#pruefung-rueck").innerText(), /Hier liegt es: /);
   await seite.evaluate(() => window.__atlas.pruefung.schliesse());
   await seite.locator("#pruefung").waitFor({ state: "hidden" });
+  await markerDa();
   const nachher = await haut(seite);
   assert.equal(nachher.an, true);
   assert.equal(nachher.deckkraft, vorher.deckkraft, "auch der Blick unter die Haut ist zurück");
