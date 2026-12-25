@@ -368,6 +368,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     await Promise.all([atlas.zeigeEbene?.("knochen", true), atlas.zeigeEbene?.("baender", true)]);
     if (lauf?.aktuell !== a || lauf.rueck) return; // inzwischen weitergetippt
     imGelenk = true;
+    atlas.regionAusser?.(sicht); // auch wenn die gewählte Region das Gelenk ausblendet
     atlas.viewer?.isoliere?.(sicht);
     const rahmen = atlas.viewer?.rahmenVonObjekten?.(a.schritt.rahmen ?? baenderIn(sicht));
     if (rahmen) atlas.viewer.fliegeZu(rahmen);
@@ -376,6 +377,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function verlasseGelenk() {
     if (!imGelenk) return;
     imGelenk = false;
+    atlas.regionAusser?.([]);
     atlas.isoliereWieVorher?.();
   }
   // ---------- Zwei Muskeln vergleichen ----------

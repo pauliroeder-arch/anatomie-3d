@@ -3,6 +3,7 @@
 import { NOTEN, tagVon, vorgabe, zaehltFuerPlan } from "./leitner.js";
 import { RUNDE, kapitelSeiten, vorratAus, zufallsLage, zufallsSeite } from "./seiten.js";
 import { waehleRunde } from "./werbinich.js";
+import { raeumeLage, stelleLageHer } from "./lage.js";
 
 const MITTE = [0, 1, 0]; // in der Mittelebene des Körpers: Auch von weitem verrät der Ort die Seite nicht
 const VORN = [0, 0.08, 1];
@@ -189,10 +190,7 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     atlas.bewegung?.schliesse?.();
     atlas.physiologie?.schliesse?.();
     atlas.engstellen?.beende?.();
-    const vorher = { knochen: atlas.ebenenAn().knochen, region: atlas.region(), tipp: atlas.tippZiel(), kamera: atlas.viewer.kameraZustand(), breite: fenster.innerWidth };
-    atlas.karteWeicht(); // zuerst: Sie merkt sich den Blick, den der Wechsel der Region verstellt
-    if (vorher.region !== "alle") atlas.setzeRegion("alle");
-    atlas.allesZeigen();
+    const vorher = { knochen: atlas.ebenenAn().knochen, lage: raeumeLage(atlas, fenster), tipp: atlas.tippZiel() };
     atlas.viewer.holeAlleZurueck(); // ein weggenommener Knochen bliebe unsichtbar
     return vorher;
   }
@@ -232,11 +230,7 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     atlas.tasten?.hautRuhen?.("seiten", false);
     ui.tastKarte.verberge();
     if (!vorher.knochen) atlas.zeigeEbene("knochen", false);
-    if (!zurueck) return void atlas.karteKehrtZurueck(false);
-    if (vorher.region !== "alle") atlas.setzeRegion(vorher.region);
-    if (vorher.breite === fenster.innerWidth) atlas.viewer.setzeKameraZustand(vorher.kamera);
-    else atlas.viewer.setzeAnsichtZurueck();
-    atlas.karteKehrtZurueck();
+    stelleLageHer(atlas, fenster, vorher.lage, zurueck);
   }
 
   // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.

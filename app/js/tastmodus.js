@@ -3,6 +3,7 @@
 // Alles Sichtbare kommt per textContent.
 import { NOTEN, tagVon, vorgabe, zaehltFuerPlan } from "./leitner.js";
 import { MAX_DECKKRAFT, MIN_DECKKRAFT, STANDARD_DECKKRAFT, erstelleHaut } from "./haut.js";
+import { raeumeLage, stelleLageHer } from "./lage.js";
 import {
   beurteile, bewerte, cmText, eintraegeFuer, istPuls, kapitelTasten, naechstesZiel, schluesselVon, strukturDerSeite, waehleRunde,
 } from "./tasten.js";
@@ -104,7 +105,9 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
   let hautAn = false;
   const ruheGruende = new Set(); // siehe hautRuhen
   let anteil = STANDARD_DECKKRAFT;
-  let runde = null; // { fragen, i, richtig, hautVorher, ebenenVorher, vorherTipp }
+  let runde = null; // { fragen, i, richtig, aus, vorher }
+  let wartet = null; // `vorher`, solange die Haut für eine Runde noch lädt
+  let zaehler = 0;
   let frage = null; // { eintrag, gewertet, ausgang }
   let durchblickTimer = null;
   const waehleRoh = atlas.waehle;
@@ -199,7 +202,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
   regler?.addEventListener("input", () => setzeDeckkraft(Number(regler.value) / 100));
   spiegeleSchalter();
   dokument.getElementById("quiz-an")?.addEventListener("change", (e) => {
-    if (e.target.checked && runde) beende();
+    if (e.target.checked) beende({ zurueck: false });
     queueMicrotask(markerAktualisieren);
   });
 
@@ -380,13 +383,17 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     waehleRoh(null, { karte: false });
     haut.deckkraft(anteil);
     const aktionen = neu("div", "tast-aktionen");
-    aktionen.append(knopf("Noch eine Runde", () => starte(), "tast-haupt"), knopf("Schließen", () => beende()));
+    aktionen.append(knopf("Noch eine Runde", () => starte({ aus: runde.aus }), "tast-haupt"), knopf("Schließen", () => beende()));
     zeigeKarte("ergebnis", [kopf("Runde geschafft"), neu("p", "tast-frage", `${richtig} von ${fragen.length} getroffen`), aktionen]);
   }
 
   /** Übung starten: `ids` (bestimmte Einträge) oder eine Runde aus `aus` (Standard: alle). */
   async function starte({ ids = null, aus = null } = {}) {
     if (!atlas.viewer || !liste.length) return false;
+    const fragen = ids
+      ? liste.filter((t) => ids.includes(t.id))
+      : waehleRunde(aus ?? liste, { karte: fortschritt.karte, hat: fortschritt.hat, tag: tagVon(fortschritt.jetzt()), zufall });
+    if (!fragen.length) return false;
     if (atlas.quiz?.an()) {
       const q = dokument.getElementById("quiz-an");
       q.checked = false;
@@ -400,19 +407,14 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     atlas.pruefung?.schliesse?.({ fokus: false });
     atlas.vergleich?.schliesse({ fokus: false });
     atlas.bewegung?.schliesse?.();
-    if (atlas.region() !== "alle") atlas.setzeRegion("alle");
-    atlas.allesZeigen();
-    const vorher = runde ? runde.hautVorher : hautAn;
-    const ebenenVorher = runde ? runde.ebenenVorher : atlas.ebenenAn();
-    if (!(await setzeHaut(true))) return false;
-    const fragen = ids
-      ? liste.filter((t) => ids.includes(t.id))
-      : waehleRunde(aus ?? liste, { karte: fortschritt.karte, hat: fortschritt.hat, tag: tagVon(fortschritt.jetzt()), zufall });
-    if (!fragen.length) return false;
-    const vorherTipp = runde ? runde.vorherTipp : (atlas.tippZiel?.() ?? null);
-    if (atlas.karteWeicht) atlas.karteWeicht();
-    else waehleRoh(null);
-    runde = { fragen, i: 0, richtig: 0, hautVorher: vorher, ebenenVorher, vorherTipp };
+    const vorher = runde?.vorher ?? wartet ?? { haut: hautAn, ebenen: atlas.ebenenAn(), lage: raeumeLage(atlas, fenster), tipp: atlas.tippZiel?.() ?? null };
+    const mein = ++zaehler;
+    if (!runde) wartet = vorher;
+    const da = await setzeHaut(true);
+    if (mein !== zaehler) return false; // inzwischen beendet oder noch einmal gestartet
+    if (!da) return beende(), false;
+    wartet = null;
+    runde = { fragen, i: 0, richtig: 0, aus, vorher };
     frage = null;
     markerAktualisieren();
     stelleFrage();
@@ -420,24 +422,26 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
   }
 
   function beende({ zurueck = true } = {}) {
-    if (!runde) return;
-    const { hautVorher, ebenenVorher, vorherTipp } = runde;
+    const vorher = runde?.vorher ?? wartet;
+    if (!vorher) return;
+    zaehler += 1; // auch ein Start, der noch auf die Haut wartet, ist damit verworfen
     runde = null;
+    wartet = null;
     frage = null;
     clearTimeout(durchblickTimer);
-    atlas.setzeTippZiel(vorherTipp);
-    haut.zeigeAufloesung(null, null);
-    haut.deckkraft(anteil);
+    atlas.setzeTippZiel(vorher.tipp);
+    haut?.zeigeAufloesung(null, null);
+    haut?.deckkraft(anteil);
     waehleRoh(null, { karte: false });
     ui.tastKarte.verberge();
-    for (const [ebene, an] of Object.entries(ebenenVorher)) if (!an && atlas.ebenenAn()[ebene]) atlas.zeigeEbene(ebene, false);
-    setzeHaut(hautVorher);
-    atlas.karteKehrtZurueck?.(zurueck);
+    for (const [ebene, an] of Object.entries(vorher.ebenen)) if (!an && atlas.ebenenAn()[ebene]) atlas.zeigeEbene(ebene, false);
+    setzeHaut(vorher.haut);
+    stelleLageHer(atlas, fenster, vorher.lage, zurueck);
   }
 
   // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.
   atlas.waehle = (id, optionen = {}) => {
-    if (runde && id && optionen.karte !== false) beende({ zurueck: false });
+    if (id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
 

@@ -33,22 +33,21 @@ const EIGENE = {
     dazu: ["vertebra-l4", "vertebra-l5"],
   },
 };
-/** „Was für ein Gelenk ist das?“ nach den DocCheck-Seiten der Gelenke, andere Namen nach denen der Gelenkformen. Der Zusatz steht in der
+/** „Was für ein Gelenk ist das?“ nach den DocCheck-Seiten der Gelenke. `formen`: was zählt (gelenkform.js). Der Zusatz steht in der
  *  Auflösung. Das untere Sprunggelenk fehlt: Seine Seite nennt es einmal Scharnier-, einmal Zapfen-Kugel-Gelenk.
  *  Der Ellenbogen ist aus drei Gelenken zusammengesetzt; dort wird nach ihnen gefragt. */
-const KUGEL = ["Kugel", "Articulatio sphaeroidea"];
 const FORM = {
-  hueftgelenk: { name: "Kugelgelenk", auch: [...KUGEL, "Nussgelenk", "Enarthrose", "Napfgelenk", "Articulatio cotylica"], zusatz: "genauer ein Nussgelenk (Enarthrose), drei Freiheitsgrade" },
-  kniegelenk: {
-    name: "Drehscharniergelenk", auch: ["Trochoginglymus", "Drehwinkelgelenk", "Drehscharnier", "Dreh Scharnier", "Dreh Scharniergelenk", "Scharnier Drehgelenk", "Scharniergelenk Drehgelenk"],
-    zusatz: "Scharnierbewegung um die Querachse, Drehung um die Längsachse",
+  hueftgelenk: {
+    name: "Kugelgelenk", formen: ["kugel", "nuss"], zusatz: "genauer ein Nussgelenk (Enarthrose), drei Freiheitsgrade",
+    quellen: [{ titel: "DocCheck Flexikon: Kugelgelenk", url: "https://flexikon.doccheck.com/de/Kugelgelenk" }],
   },
-  "art-humeri": { name: "Kugelgelenk", auch: KUGEL, zusatz: "das beweglichste des Körpers, Bewegung in allen drei Achsen" },
-  "art-acromioclavicularis": { name: "planes Gelenk", auch: ["plan", "plane Diarthrose", "ebenes Gelenk", "Articulatio plana", "Kugelgelenk"], zusatz: "funktionell wirkt es als Kugelgelenk" },
-  "art-sternoclavicularis": { name: "Sattelgelenk", auch: ["Sattel", "Articulatio sellaris", "Kugelgelenk"], zusatz: "manche nennen es auch funktionelles Kugelgelenk" },
-  osg: { name: "Scharniergelenk", auch: ["Scharnier", "Ginglymus", "Articulatio cylindroidea"], zusatz: "eine Achse, sie läuft quer durch die Spitzen beider Knöchel" },
-  "art-radiocarpalis": { name: "Eigelenk", auch: ["Ellipsoidgelenk", "Articulatio ellipsoidea"], zusatz: "zwei Ebenen: Palmarflexion und Dorsalextension, Radial- und Ulnarabduktion" },
-  isg: { name: "Amphiarthrose", auch: ["straffes Gelenk", "straff"], zusatz: "ein straffes Gelenk, durch seine Bänder kaum beweglich" },
+  kniegelenk: { name: "Drehscharniergelenk", formen: ["drehscharnier"], zusatz: "Scharnierbewegung um die Querachse, Drehung um die Längsachse" },
+  "art-humeri": { name: "Kugelgelenk", formen: ["kugel"], zusatz: "das beweglichste des Körpers, Bewegung in allen drei Achsen" },
+  "art-acromioclavicularis": { name: "planes Gelenk", formen: ["plan", "kugel"], zusatz: "funktionell wirkt es als Kugelgelenk" },
+  "art-sternoclavicularis": { name: "Sattelgelenk", formen: ["sattel", "kugel"], zusatz: "manche nennen es auch funktionelles Kugelgelenk" },
+  osg: { name: "Scharniergelenk", formen: ["scharnier"], zusatz: "eine Achse, sie läuft quer durch die Spitzen beider Knöchel" },
+  "art-radiocarpalis": { name: "Eigelenk", formen: ["ei"], zusatz: "zwei Ebenen: Palmarflexion und Dorsalextension, Radial- und Ulnarabduktion" },
+  isg: { name: "Amphiarthrose", formen: ["straff"], zusatz: "ein straffes Gelenk, durch seine Bänder kaum beweglich" },
 };
 const TEILGELENKE = {
   "art-cubiti": [
@@ -57,6 +56,8 @@ const TEILGELENKE = {
     { name: "Art. radioulnaris proximalis", auch: ["radioulnaris proximalis", "proximales Radioulnargelenk"], zusatz: "Zapfengelenk, also ein Drehgelenk" },
   ],
 };
+/** Diktiert oft getrennt: „Humero-Ulnar-Gelenk“. Erst zusammengesetzt verglichen, sonst gälten die Teile über Kreuz. */
+const ZUSAMMEN = ["humeroulnargelenk", "humeroradialgelenk", "radioulnargelenk", "humeroulnaris", "humeroradialis", "radioulnaris"];
 export const GELENKE = ["hueftgelenk", "kniegelenk", "art-humeri", "art-cubiti", "art-acromioclavicularis", "art-sternoclavicularis", ...Object.keys(EIGENE)];
 
 /** Übliche kürzere Namen, die auf keiner Karte als Suchwort stehen. */
@@ -113,15 +114,15 @@ export function gelenkGespraech(gelenk, pool, nachId) {
   const knochenBild = { ...schritt, ...(eigen && { sicht: knochenIds, rahmen: eigen.baender }) }; // bei der Form steht dasselbe im Bild
   const form = FORM[id];
   const teile = TEILGELENKE[id];
-  const ohneIds = (e) => ({ ...e, ids: [] });
+  const ohneIds = ({ name, auch = [], zusatz }) => ({ name, auch, zusatz, ids: [] });
   return {
     key: `gelenk:${id}`,
-    struktur: { id, typ: "gelenk", latein, deutsch, region: baenderStrukturen[0].region, kern: [], mehr: [], quellen: eigen?.quellen ?? gelenk.quellen ?? [] },
+    struktur: { id, typ: "gelenk", latein, deutsch, region: baenderStrukturen[0].region, kern: [], mehr: [], quellen: [...(eigen?.quellen ?? gelenk.quellen ?? []), ...(form?.quellen ?? [])] },
     schluessel: baenderStrukturen.filter(imSkript).map(schluessel),
     schritte: [
       { ...knochenBild, id: "bildet", feld: "partner", erwartet: knochen, mindestens: knochen.length, frage: `Welche Knochen bilden das ${das}?` },
-      ...(form ? [{ ...knochenBild, id: "form", feld: "form", erwartet: [ohneIds(form)], mindestens: 1, sekunden: 20, frage: `Was für ein Gelenk ist das ${das}?` }] : []),
-      ...(teile ? [{ ...knochenBild, id: "teile", feld: "teile", erwartet: teile.map(ohneIds), mindestens: teile.length, einer: "ein weiteres", frage: `Aus welchen Teilgelenken besteht das ${das}?` }] : []),
+      ...(form ? [{ ...knochenBild, id: "form", feld: "form", erwartet: [ohneIds(form)], formen: form.formen, mindestens: 1, sekunden: 20, frage: `Was für ein Gelenk ist das ${das}?` }] : []),
+      ...(teile ? [{ ...knochenBild, id: "teile", feld: "teile", erwartet: teile.map(ohneIds), zusammen: ZUSAMMEN, mindestens: teile.length, einer: "ein weiteres", frage: `Aus welchen Teilgelenken besteht das ${das}?` }] : []),
       { ...schritt, sicht: [...sicht, ...dazu], id: "baender", feld: "baender", erwartet: baender, mindestens: Math.min(3, baender.length), einer: "ein weiteres", frage: `Welche Bänder hat das ${das}?${baender.length > 3 ? " Nennen Sie drei." : ""}` },
     ],
   };

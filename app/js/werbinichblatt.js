@@ -4,6 +4,7 @@ import { schluessel } from "./pruefen.js";
 import { tagVon } from "./leitner.js";
 import { UMFELD, erstelleZeigen } from "./zeigen.js";
 import { MAX_PUNKTE, erstelleSpiel, kapitelWerBinIch, rollenAus, vorratAus, waehleRunde, zeilenVon } from "./werbinich.js";
+import { raeumeLage, stelleLageHer } from "./lage.js";
 
 const EBENEN = { knochen: true, muskeln: true, baender: false, nerven: false, organe: false }; // nur, was zum Raten gehört
 const STIL = `
@@ -276,7 +277,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
   /** Spiel starten: mit allen Muskeln oder mit denen aus `aus` (Schlüssel); `ohneRegion`: alle aus derselben Region. */
   async function starte({ aus = null, ohneRegion = false } = {}) {
     if (!atlas.viewer || !vorrat().length) return false;
-    beende({ zurueck: false });
+    beende(); // ein laufendes Spiel stellt erst Region und Karte wieder her, das neue merkt sie sich
     if (atlas.quiz?.an()) {
       const q = dokument.getElementById("quiz-an");
       q.checked = false;
@@ -295,12 +296,10 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     const mein = ++zaehler;
     const vorher = {
       ebenen: atlas.ebenenAn(), huellen: atlas.huellenAn(), haut: Boolean(atlas.tasten?.hautAn()), weg: atlas.weggenommen(),
-      region: atlas.region(), tipp: atlas.tippZiel(), kamera: atlas.viewer.kameraZustand(), breite: fenster.innerWidth,
     };
+    vorher.lage = raeumeLage(atlas, fenster);
+    vorher.tipp = atlas.tippZiel();
     lauf = { aus: aus && new Set(aus), ohneRegion, vorher, spiel: null, frage: null, zuletzt: [] };
-    if (vorher.region !== "alle") atlas.setzeRegion("alle");
-    atlas.allesZeigen();
-    atlas.karteWeicht();
     atlas.viewer.holeAlleZurueck();
     atlas.huellenRuhen("werbinich", true); // Kapseln und ihre Bandfarbe gehören nicht zum Rätsel
     atlas.setzeTippZiel(() => {});
@@ -337,10 +336,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     if (vorher.huellen && !atlas.huellenAn()) atlas.zeigeHuellen(true); // gingen mit den Bändern aus
     if (vorher.haut) atlas.tasten.setzeHaut(true);
     for (const id of vorher.weg) atlas.viewer.nimmWeg(id);
-    if (!zurueck) return void atlas.karteKehrtZurueck(false);
-    if (vorher.region !== "alle") atlas.setzeRegion(vorher.region);
-    if (vorher.breite === fenster.innerWidth) atlas.viewer.setzeKameraZustand(vorher.kamera);
-    atlas.karteKehrtZurueck();
+    stelleLageHer(atlas, fenster, vorher.lage, zurueck);
   }
 
   // Wer von außen etwas wählt (Suche, Liste), beendet das Spiel; die Karte gehört dann der Auswahl.

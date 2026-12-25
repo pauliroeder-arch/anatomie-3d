@@ -5,6 +5,7 @@ import { ANSATZFRAGEN } from "./ansatzknochen.js";
 import { besterBlick, flaechenVon, kartenText } from "./ansaetze.js";
 import { NOTEN, tagVon, vorgabe, zaehltFuerPlan } from "./leitner.js";
 import { faelligVon } from "./heute.js";
+import { raeumeLage, stelleLageHer } from "./lage.js";
 
 export const RUNDE = 5;
 export const GENAU_CM = 0.5; // so nah an der Fläche gilt als getroffen
@@ -266,6 +267,26 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     ]);
   }
 
+  /** Alles andere schließen und das ganze Skelett bereitstellen. → was `beende` wiederherstellt. */
+  function raeumeFrei() {
+    if (atlas.quiz?.an()) {
+      const q = dokument.getElementById("quiz-an");
+      q.checked = false;
+      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
+    }
+    atlas.tasten?.beende();
+    atlas.werbinich?.beende();
+    atlas.seitenuebung?.beende();
+    atlas.touren?.beende();
+    atlas.faelle?.schliesse({ fokus: false });
+    atlas.pruefung?.schliesse?.({ fokus: false });
+    atlas.vergleich?.schliesse({ fokus: false });
+    atlas.bewegung?.schliesse?.();
+    const lage = raeumeLage(atlas, fenster);
+    atlas.viewer.holeAlleZurueck(); // ein weggenommener Knochen ließe sich nicht antippen
+    return { lage, tipp: atlas.tippZiel(), knochen: atlas.ebenenAn().knochen };
+  }
+
   /** Übung starten: `muskel` (dessen Fragen, ohne Seite) oder eine Runde aus `aus` (Standard: alle). */
   async function starte({ muskel = null, aus = null } = {}) {
     if (!atlas.viewer || !liste().length) return false;
@@ -284,27 +305,11 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     const vorrat = muskel ? liste().filter((f) => f.name === muskel) : (aus ?? liste());
     const fragen = muskel ? vorrat : waehleRunde(vorrat, { karte: fortschritt.karte, tag: tagVon(fortschritt.jetzt()), zufall });
     if (!fragen.length) return false;
-    beende({ zurueck: false });
-    if (atlas.quiz?.an()) {
-      const q = dokument.getElementById("quiz-an");
-      q.checked = false;
-      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
-    }
-    atlas.tasten?.beende();
-    atlas.werbinich?.beende();
-    atlas.seitenuebung?.beende();
-    atlas.touren?.beende();
-    atlas.faelle?.schliesse({ fokus: false });
-    atlas.pruefung?.schliesse?.({ fokus: false });
-    atlas.vergleich?.schliesse({ fokus: false });
-    atlas.bewegung?.schliesse?.();
-    if (atlas.region() !== "alle") atlas.setzeRegion("alle");
-    atlas.allesZeigen();
-    atlas.viewer.holeAlleZurueck(); // ein weggenommener Knochen ließe sich nicht antippen
-    atlas.karteWeicht();
-    runde = { fragen, i: 0, richtig: 0, aus, vorherTipp: atlas.tippZiel(), knochenVorher: atlas.ebenenAn().knochen };
+    if (runde) zeiger.raeumeAuf(); // „Noch eine Runde“: Was vorher war, bleibt für das Ende gemerkt
+    const vorher = runde?.vorher ?? raeumeFrei();
+    runde = { fragen, i: 0, richtig: 0, aus, vorher };
     frage = null;
-    if (!runde.knochenVorher) await atlas.zeigeEbene("knochen", true);
+    if (!atlas.ebenenAn().knochen) await atlas.zeigeEbene("knochen", true);
     if (!runde) return false; // inzwischen beendet
     stelleFrage();
     return true;
@@ -313,14 +318,14 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
   function beende({ zurueck = true } = {}) {
     zaehler += 1; // auch ein Start, der noch auf das Modell wartet, ist damit verworfen
     if (!runde) return;
-    const { vorherTipp, knochenVorher } = runde;
+    const { vorher } = runde;
     runde = null;
     frage = null;
-    atlas.setzeTippZiel(vorherTipp);
+    atlas.setzeTippZiel(vorher.tipp);
     zeiger.raeumeAuf();
     ui.tastKarte.verberge();
-    if (!knochenVorher) atlas.zeigeEbene("knochen", false);
-    atlas.karteKehrtZurueck(zurueck);
+    if (!vorher.knochen) atlas.zeigeEbene("knochen", false);
+    stelleLageHer(atlas, fenster, vorher.lage, zurueck);
   }
 
   // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.

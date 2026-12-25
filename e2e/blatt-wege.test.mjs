@@ -281,3 +281,108 @@ test("Gedreht mit offener Gefäßkarte: das Gefäß liegt nicht unter der Karte"
   const oben = await seite.evaluate(() => document.getElementById("karte").getBoundingClientRect().top);
   assert.ok(bild[1] > 60 && bild[1] < oben - 20, `A. femoralis bei y ${bild[1]}, Karte ab ${oben}`);
 });
+
+/** Übungen am Modell: [Name, Start mit einem Kapitel, läuft]. */
+const UEBUNGEN = [
+  ["Tasten", () => { const { tasten } = window.__atlas; const l = tasten.liste().filter((x) => x.region === tasten.kapitel()[0].region); return tasten.starte({ aus: l.slice(0, 3) }); }, () => window.__atlas.tasten.aktiv()],
+  ["Ursprung und Ansatz", () => window.__atlas.ansatzuebung.starte({ muskel: "gluteus-medius" }), () => window.__atlas.ansatzuebung.aktiv()],
+  ["Rechts oder links", () => window.__atlas.seitenuebung.starte({ aus: ["seite:Femur"] }), () => window.__atlas.seitenuebung.aktiv()],
+  ["Wer bin ich", () => window.__atlas.werbinich.starte(), () => window.__atlas.werbinich.aktiv()],
+];
+for (const [name, starte, laeuft] of UEBUNGEN) {
+  test(`${name}: Region, Karte und Blick sind danach wie vorher, auch nach einem zweiten Start`, { timeout: 110_000 }, async (t) => {
+    const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...HANDY);
+    await seite.evaluate(() => { window.__atlas.setzeRegion("untere"); window.__atlas.waehle("femur-r"); });
+    await seite.waitForTimeout(400);
+    const vorher = await stand(seite);
+    assert.equal(vorher.karte, "Femur");
+    for (let i = 0; i < 2; i += 1) {
+      await seite.evaluate(starte);
+      assert.ok(await seite.evaluate(laeuft), "läuft");
+      assert.equal(await seite.evaluate(() => window.__atlas.region()), "alle", "in der Übung ist das ganze Modell da");
+    }
+    await seite.locator("#karte .schliessen").click();
+    assert.ok(!(await seite.evaluate(laeuft)));
+    assert.equal(await seite.evaluate(() => window.__atlas.region()), "untere");
+    assert.deepEqual(await stand(seite), vorher);
+    assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("humerus-r").visible), false, "der Arm bleibt aus");
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
+
+test("Region während der Übung gewählt: Sie gilt auch danach", { timeout: 110_000 }, async (t) => {
+  const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...HANDY);
+  for (const [name, starte, laeuft] of UEBUNGEN) {
+    await seite.evaluate(() => window.__atlas.setzeRegion("untere"));
+    await seite.evaluate(starte);
+    await seite.evaluate(() => window.__atlas.setzeRegion("obere"));
+    if (await seite.evaluate(laeuft)) await seite.locator("#karte .schliessen").click();
+    assert.equal(await seite.evaluate(() => window.__atlas.region()), "obere", name);
+    assert.deepEqual(await seite.evaluate(() => ["humerus-r", "femur-r"].map((id) => window.__atlas.viewer.objekte.get(id).visible)), [true, false], name);
+  }
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Tasten, „Noch eine Runde“: bleibt beim gewählten Kapitel", { timeout: 110_000 }, async (t) => {
+  const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...HANDY);
+  const region = await seite.evaluate(() => { const { tasten } = window.__atlas; const k = tasten.kapitel()[0]; tasten.uebeKapitel(k.id); return k.region; });
+  const knopf = (n) => seite.locator("#karte").getByRole("button", { name: n, exact: true });
+  await seite.locator('#karte[data-tast="frage"]').waitFor();
+  for (let i = 0; i < 12 && !(await knopf("Noch eine Runde").count()); i += 1) {
+    await knopf(/^(Weiß ich nicht|Zeig es mir|Auflösen)$/).click();
+    await seite.locator("#karte .tast-haupt").click();
+  }
+  await knopf("Noch eine Runde").click();
+  await seite.locator('#karte[data-tast="frage"]').waitFor();
+  const gefragt = [];
+  for (let i = 0; i < 12 && !(await knopf("Noch eine Runde").count()); i += 1) {
+    gefragt.push(await seite.evaluate(() => window.__atlas.tasten.frage().region));
+    await knopf(/^(Weiß ich nicht|Zeig es mir|Auflösen)$/).click();
+    await seite.locator("#karte .tast-haupt").click();
+  }
+  assert.ok(gefragt.length > 1 && gefragt.every((r) => r === region), `${region}: ${gefragt}`);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Aus der Tast-Übung ins Quiz: die ganze Figur bleibt da, damit nichts Unsichtbares gefragt wird", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...GROSS);
+  await seite.evaluate(() => { window.__atlas.waehle(null); window.__atlas.setzeRegion("obere"); });
+  await seite.evaluate(() => window.__atlas.tasten.starte({ ids: ["trochanter-major"] }));
+  await seite.evaluate(() => { const q = document.getElementById("quiz-an"); q.checked = true; q.dispatchEvent(new Event("change", { bubbles: true })); });
+  assert.deepEqual(await seite.evaluate(() => [window.__atlas.tasten.aktiv(), window.__atlas.region(), window.__atlas.viewer.objekte.get("femur-r").visible]), [false, "alle", true]);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Tast-Übung doppelt gestartet oder von einer anderen abgelöst, während die Haut lädt: Region und Haut sind danach wie vorher", { timeout: 110_000 }, async (t) => {
+  for (const zweite of ["tasten", "seitenuebung"]) {
+    const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...HANDY);
+    await seite.evaluate(() => window.__atlas.setzeRegion("untere"));
+    const [a, b] = await seite.evaluate((z) => {
+      const erste = window.__atlas.tasten.starte({ ids: ["trochanter-major"] });
+      return Promise.all([erste, z === "tasten" ? window.__atlas.tasten.starte({ ids: ["trochanter-major"] }) : window.__atlas[z].starte()]);
+    }, zweite);
+    assert.deepEqual([a, b], [false, true], `${zweite}: nur der zweite Start läuft`);
+    assert.deepEqual(await seite.evaluate(() => [window.__atlas.tasten.aktiv(), window.__atlas.seitenuebung.aktiv()]), [zweite === "tasten", zweite !== "tasten"]);
+    await seite.locator("#karte .schliessen").click();
+    assert.deepEqual(await seite.evaluate(() => [window.__atlas.region(), window.__atlas.tasten.hautAn()]), ["untere", false], zweite);
+    assert.deepEqual(konsolenfehler, []);
+  }
+});
+
+test("Prüfung über ein Gelenk außerhalb der gewählten Region: Es ist zu sehen, danach gilt die Region wieder", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...HANDY);
+  await seite.evaluate(() => { window.__atlas.waehle(null); window.__atlas.setzeRegion("obere"); });
+  const sichtbar = () => seite.evaluate(() => ["femur-r", "tibia-r", "humerus-r"].map((id) => window.__atlas.viewer.objekte.get(id).visible));
+  assert.deepEqual(await sichtbar(), [false, false, true]);
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator("[data-thema=fokus]").click();
+  await seite.locator("#pruefung-fokus").selectOption("kniegelenk");
+  await seite.locator('[data-dauer="5"]').click();
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage", { hasText: "Welche Knochen bilden das Kniegelenk?" }).waitFor();
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("femur-r").visible);
+  assert.deepEqual(await sichtbar(), [true, true, false]);
+  await seite.evaluate(() => window.__atlas.pruefung.schliesse({ fokus: false }));
+  assert.deepEqual([await sichtbar(), await seite.evaluate(() => window.__atlas.region())], [[false, false, true], "obere"]);
+  assert.deepEqual(konsolenfehler, []);
+});

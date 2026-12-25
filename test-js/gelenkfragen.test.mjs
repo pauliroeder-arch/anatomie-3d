@@ -6,7 +6,8 @@ import { bewegungsgruppen } from "../app/js/aufzaehlen.js";
 import { baueBewertungskontext } from "../app/js/bewertung.js";
 import { erstelleFokus } from "../app/js/fokus.js";
 import { GELENKE, gehoertZumGelenk, gelenkGespraech } from "../app/js/gelenkfragen.js";
-import { bewerteListe, erstellePruefung, hatKarte, loesung, nachhakFrage, planeGespraech, zeilenAus } from "../app/js/pruefung.js";
+import { bewerteForm, genannteFormen } from "../app/js/gelenkform.js";
+import { baueSampleAnfrage, bewerteListe, erstellePruefung, hatKarte, loesung, nachhakFrage, planeGespraech, zeilenAus } from "../app/js/pruefung.js";
 
 const lies = async (n) => JSON.parse(await readFile(new URL(`../app/data/${n}`, import.meta.url), "utf8"));
 const { strukturen, gelenke } = await lies("strukturen.json");
@@ -17,7 +18,7 @@ const gespraech = (id) => gelenkGespraech(gelenke.find((g) => g.id === id), foku
 /** Die Schritte nach Namen: { bildet, form | teile, baender }. */
 const teile = (id) => Object.fromEntries(gespraech(id).schritte.map((s) => [s.id, s]));
 const namen = (s) => s.erwartet.map((e) => e.name);
-const antwort = (schritt, text) => bewerteListe({ antwort: text, erwartet: schritt.erwartet, mindestens: schritt.mindestens });
+const antwort = (schritt, text) => (schritt.formen ? bewerteForm({ ...schritt, antwort: text }) : bewerteListe({ ...schritt, antwort: text }));
 const genannt = (r) => r.getroffen.map((g) => g.begriff);
 
 test("Jedes Gelenk der Liste hat Knochen und mindestens zwei Bänder; jede ID ist im Modell bekannt, andere Gelenke gibt es nicht", () => {
@@ -170,4 +171,43 @@ test("Ellenbogen: drei Teilgelenke, jedes mit seiner Form; die Rückfrage passt"
   assert.deepEqual(zeilenAus(zwei, "teile").map((z) => z.text.replaceAll("\u00a0", " ")), ["Art. humeroulnaris (Scharniergelenk)", "Art. humeroradialis (von den Flächen her ein Kugelgelenk, aber nur zwei Freiheitsgrade)", "Fehlt: Art. radioulnaris proximalis (Zapfengelenk, also ein Drehgelenk)"]);
   assert.deepEqual(genannt(antwort(s, "distales Radioulnargelenk")), []);
   assert.deepEqual(loesung({}, s).map((z) => z.titel), ["Art. humeroulnaris", "Art. humeroradialis", "Art. radioulnaris proximalis"]);
+});
+
+test("Gelenkform: getrennt Diktiertes zählt; ähnlich Klingendes, Verneintes und Aufgezähltes nicht", () => {
+  const richtig = {
+    hueftgelenk: ["Enarthrose", "Nuss-Gelenk", "Das Hüftgelenk ist ein Kugelgelenk", "Kugelgelenk, genauer ein Nussgelenk", "kein Sattelgelenk, sondern ein Kugelgelenk", "Sattelgelenk, nein, Kugelgelenk", "Weiß ich nicht, Kugelgelenk?", "Kugelgelnk"],
+    kniegelenk: ["Trocho-Ginglymus", "Dreh-Winkel-Gelenk", "Dreh-Scharnier-Gelenk", "Dreh- und Scharniergelenk", "ein Scharniergelenk und ein Drehgelenk", "Drehscharnirgelenk"],
+    "art-radiocarpalis": ["Ei-Gelenk", "Ellipsoid", "Ellipsoid-Gelenk"],
+    "art-acromioclavicularis": ["Ein planes Gelenk", "ebenes Gelenk"],
+    isg: ["straffes Gelenk", "eine Amphiarthrose"],
+    osg: ["Scharnier-Gelenk", "Ginglymus"],
+  };
+  const falsch = {
+    hueftgelenk: ["Synarthrose", "Diarthrose", "Amphiarthrose", "kein Kugelgelenk", "Kugelgelenk oder Sattelgelenk", "nicht Kugelgelenk", "ein Gelenk", "Hüftgelenk", ""],
+    kniegelenk: ["Scharniergelenk", "Drehgelenk", "Kniegelenk", "Drehscharniergelenk oder Sattelgelenk"],
+    "art-acromioclavicularis": ["kein Plan", "weiß ich nicht, habe keinen Plan"],
+    osg: ["Dreh-Scharnier-Gelenk", "Scharnier- und Drehgelenk", "Drehscharniergelenk"],
+    "art-radiocarpalis": ["Das ist ein Gelenk", "Handgelenk"],
+    isg: ["Synarthrose", "Enarthrose"],
+  };
+  for (const [id, worte] of Object.entries(richtig)) for (const w of worte) assert.ok(antwort(teile(id).form, w).sicher, `${id}: ${w} ${genannteFormen(w)}`);
+  for (const [id, worte] of Object.entries(falsch)) for (const w of worte) assert.ok(!antwort(teile(id).form, w).sicher, `${id}: ${w} ist falsch, gelesen ${genannteFormen(w)}`);
+});
+
+test("Teilgelenke: getrennt Diktiertes zählt, aber nicht über Kreuz", () => {
+  const s = teile("art-cubiti").teile;
+  assert.ok(antwort(s, "Humero-Ulnar-Gelenk, Humero-Radial-Gelenk und proximales Radio-Ulnar-Gelenk").sicher);
+  assert.ok(antwort(s, "humero ulnar gelenk humero radial gelenk proximales radio ulnar gelenk").sicher);
+  assert.deepEqual(genannt(antwort(s, "Humero-Radial-Gelenk und Radio-Ulnar-Gelenk")), ["Art. humeroradialis"], "ohne „proximal“ zählt das dritte nicht");
+  assert.deepEqual(genannt(antwort(s, "humero radialis")), ["Art. humeroradialis"]);
+});
+
+test("KI-Rückmeldung zu Listenfragen bekommt die Lösung aus der Auswertung, nicht „keine“", () => {
+  const g = gespraech("kniegelenk");
+  const p = erstellePruefung({ plan: [g], strukturen, kontext: baueBewertungskontext(strukturen), dauer: 5, jetzt: () => 0, nachhaken: false });
+  p.antworte("Femur, Tibia und Patella");
+  p.weiter();
+  const r = p.antworte("Sattelgelenk");
+  const anfrage = baueSampleAnfrage({ frage: "Was für ein Gelenk?", antwort: r.antwort, felder: r.felder });
+  assert.match(anfrage, /Kartenzeilen:\n- Richtig ist Drehscharniergelenk/);
 });

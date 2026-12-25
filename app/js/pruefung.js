@@ -5,6 +5,7 @@ import { schluessel } from "./pruefen.js";
 import { bewerteAntwort, kernbegriffe, woerter, wortGrenze } from "./bewertung.js";
 import { damerau } from "./suche.js";
 import { istZeigbar } from "./schritte.js";
+import { bewerteForm } from "./gelenkform.js";
 
 export const DAUERN = [5, 10, 15, 30];
 /** Generalprobe: so lang, wie die echte Prüfung höchstens dauert. Schwaches und Fälliges kommt bevorzugt dran. */
@@ -75,9 +76,21 @@ export function ohneFeldverwechslung(r) {
 
 // ---------------------------------------------------------------- Listen (Gelenkpartner, Versorgungsgebiet, Engstellen)
 
+/** Getrennt Geschriebenes zusammensetzen: „humero ulnar gelenk“ → „humeroulnargelenk“, wenn `namen` das Wort kennt. */
+function setzeZusammen(w, namen) {
+  const aus = [];
+  for (let i = 0; i < w.length; ) {
+    let n = Math.min(3, w.length - i);
+    while (n > 1 && !namen.includes(w.slice(i, i + n).join(""))) n--;
+    aus.push(w.slice(i, i + n).join(""));
+    i += n;
+  }
+  return aus;
+}
+
 /** Wie viele der erwarteten Namen kommen in der Antwort vor (Tippfehler- und Reihenfolge-tolerant)? */
-export function bewerteListe({ antwort, erwartet, mindestens }) {
-  const a = woerter(String(antwort ?? ""));
+export function bewerteListe({ antwort, erwartet, mindestens, zusammen = [] }) {
+  const a = setzeZusammen(woerter(String(antwort ?? "")), zusammen);
   const passt = (x, y, grenze) => damerau(x, y) <= grenze(Math.min(x.length, y.length));
   const koepfe = [...new Set(erwartet.flatMap((e) => [e.name, ...(e.auch ?? []).filter((n) => /^Ligg?\. /.test(n))]).map((n) => woerter(n)).filter((w) => w.length > 1).map((w) => w[0]))];
   // Die Wörter eines Namens gehören zusammen: Mit jedem Hauptwort beginnt ein neuer Name, sonst enthielte „Lig. radiocarpale dorsale
@@ -509,7 +522,8 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     // Listen und Aufzählungen lesen beide Versuche als eine Antwort.
     const t = halb && ["liste", "gruppe"].includes(s.art) ? `${halb.antwort}, ${neu}` : neu;
     if (s.art === "liste") {
-      const r = bewerteListe({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens });
+      const r = s.formen ? bewerteForm({ antwort: t, erwartet: s.erwartet, formen: s.formen })
+        : bewerteListe({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens, zusammen: s.zusammen });
       ergebnisse.push({ feld: s.feld, r });
     } else if (s.art === "gruppe") {
       ergebnisse.push({ feld: s.feld, r: bewerteGruppe(s.erkenne(t), Boolean(s.gruppe.mit)) });
@@ -712,7 +726,8 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
 
 /** Text für die ausführliche Rückmeldung (`sample`): nur Frage, Antwort und Kartenzeilen mit Quellen. */
 export function baueSampleAnfrage({ frage, antwort, felder }) {
-  const zeilen = felder.flatMap((f) => f.karte.zeilen.map((z) => `- ${z}`));
+  // Listenfragen haben keine Kartenzeilen; dort steht die Lösung in der Auswertung
+  const zeilen = felder.flatMap((f) => (f.karte.zeilen.length ? f.karte.zeilen : f.zeilen.map((z) => z.text)).map((z) => `- ${z}`));
   const quellen = [...new Set(felder.flatMap((f) => f.karte.quellen.map((q) => q.titel)))].map((q) => `- ${q}`);
   return [
     "Du bist ein freundlicher Prüfer für Physiotherapie-Anatomie. Bewerte die Antwort NUR gegen die Kartenzeilen unten. Nenne in höchstens 3 Sätzen auf Deutsch, was stimmt und welche Punkte der Kartenzeilen fehlen. Ergänze nichts, was nicht in den Kartenzeilen steht, und erfinde nichts.",
