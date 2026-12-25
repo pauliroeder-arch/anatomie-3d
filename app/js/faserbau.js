@@ -1,0 +1,352 @@
+// Körper-Puzzle: Ein Muskel baut sich aus einzelnen Fasern zusammen und fliegt an seinen Platz.
+// Die Fasern folgen der Faserrichtung, die das Modell je Ecke trägt (COLOR_0: Sehnenanteil, Richtung; pipeline/fasern.py), und
+// liegen auf der Oberfläche des Muskels: Es kommt keine Form dazu. Rechnen ohne DOM; THREE kommt als Parameter.
+
+/** Zeitplan in ms. Fasern fliegen heran, der Muskel schließt sich, dann der Flug an seinen Platz. */
+export const PLAN = { fasern: 1150, koerperAb: 900, koerperBis: 1300, duennAb: 1200, duennBis: 1450, flugAb: 1550, ende: 2150 };
+export const HOECHSTENS = 6; // so viele Netze entstehen zugleich aus Fasern
+const FASERN = 105; // zusammen für alle Netze
+const FASERN_MIN = 24;
+const PROBEN = 3600; // Punkte auf der Oberfläche, an denen Faserrichtung und Lage abgelesen werden
+const PUNKTE = 22; // je Faser
+const ECKEN = 5; // Querschnitt einer Faser
+const VERZUG = 0.75; // die letzte Faser startet so viel später als die erste (Anteil ihrer eigenen Dauer)
+
+const klemme = (w, von = 0, bis = 1) => Math.min(bis, Math.max(von, w));
+const weich = (t) => t * t * (3 - 2 * t);
+const anteil = (ms, von, bis) => klemme((ms - von) / (bis - von));
+
+/** Stand nach `ms`: Fasern (0–1), Deckkraft des Muskels, wie weit die Fasern wieder verschwunden sind, Flug (0 vor der Kamera, 1 am Platz). */
+export const bauStand = (ms) => ({
+  fasern: anteil(ms, 0, PLAN.fasern),
+  koerper: weich(anteil(ms, PLAN.koerperAb, PLAN.koerperBis)),
+  duenn: anteil(ms, PLAN.duennAb, PLAN.duennBis),
+  flug: weich(anteil(ms, PLAN.flugAb, PLAN.ende)),
+  fertig: ms >= PLAN.ende,
+});
+
+/** Zufallsfolge mit festem Anfang: Derselbe Muskel baut sich immer gleich auf. */
+export function folge(samen) {
+  let a = 2166136261;
+  for (const c of String(samen)) a = Math.imul(a ^ c.charCodeAt(0), 16777619);
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function flaeche({ ecken, index }) {
+  let summe = 0;
+  for (let i = 0; i < index.length; i += 3) summe += dreieck(ecken, index[i] * 3, index[i + 1] * 3, index[i + 2] * 3);
+  return summe;
+}
+function dreieck(p, a, b, c) {
+  const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2];
+  const vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
+  return Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2;
+}
+
+/** Oberfläche gleichmäßig mit Punkten belegt, in einem Raster zum schnellen Nachschlagen. `lies(x, y, z, n)` mittelt um einen Ort
+ *  über die Punkte derselben Seite (Normale wie `n`): Lage, Normale, Faserrichtung, Sehnenanteil; null neben der Fläche. */
+function oberflaeche({ ecken, normalen, richtungen, sehne, index }, gesamt, zufall) {
+  const abstand = Math.sqrt(gesamt / PROBEN);
+  const weite = abstand * 2.6;
+  const daten = []; // je Probe 10 Zahlen: Ort, Normale, Richtung, Sehne
+  const raster = new Map();
+  const zelle = (w) => Math.floor(w / weite) + 4096;
+  const schluessel = (x, y, z) => (x * 8192 + y) * 8192 + z;
+  for (let i = 0; i < index.length; i += 3) {
+    const [a, b, c] = [index[i], index[i + 1], index[i + 2]];
+    const viele = dreieck(ecken, a * 3, b * 3, c * 3) / (abstand * abstand);
+    const anzahl = Math.floor(viele) + (zufall() < viele % 1 ? 1 : 0);
+    for (let k = 0; k < anzahl; k += 1) {
+      let u = zufall(), v = zufall();
+      if (u + v > 1) [u, v] = [1 - u, 1 - v];
+      const w = 1 - u - v;
+      const misch = (feld, achse) => feld[a * 3 + achse] * w + feld[b * 3 + achse] * u + feld[c * 3 + achse] * v;
+      const nr = daten.length / 10;
+      const ort = [misch(ecken, 0), misch(ecken, 1), misch(ecken, 2)];
+      // Die Richtung hat kein Vorzeichen (Faser = Achse): vor dem Mitteln an der ersten Ecke ausrichten.
+      const r = [richtungen[a * 3] * w, richtungen[a * 3 + 1] * w, richtungen[a * 3 + 2] * w];
+      for (const [e, g] of [[b, u], [c, v]]) {
+        const s = richtungen[e * 3] * richtungen[a * 3] + richtungen[e * 3 + 1] * richtungen[a * 3 + 1] + richtungen[e * 3 + 2] * richtungen[a * 3 + 2] < 0 ? -g : g;
+        for (let j = 0; j < 3; j += 1) r[j] += richtungen[e * 3 + j] * s;
+      }
+      daten.push(...ort, misch(normalen, 0), misch(normalen, 1), misch(normalen, 2), ...r, sehne[a] * w + sehne[b] * u + sehne[c] * v);
+      const s = schluessel(zelle(ort[0]), zelle(ort[1]), zelle(ort[2]));
+      const liste = raster.get(s);
+      if (liste) liste.push(nr);
+      else raster.set(s, [nr]);
+    }
+  }
+  function lies(x, y, z, n, r) {
+    const m = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    let summe = 0;
+    const cx = zelle(x), cy = zelle(y), cz = zelle(z);
+    for (let i = -1; i <= 1; i += 1) for (let j = -1; j <= 1; j += 1) for (let k = -1; k <= 1; k += 1) {
+      for (const nr of raster.get(schluessel(cx + i, cy + j, cz + k)) ?? []) {
+        const o = nr * 10;
+        const g = 1 - ((daten[o] - x) ** 2 + (daten[o + 1] - y) ** 2 + (daten[o + 2] - z) ** 2) / (weite * weite);
+        if (g <= 0 || daten[o + 3] * n[0] + daten[o + 4] * n[1] + daten[o + 5] * n[2] < 0.2) continue;
+        const s = daten[o + 6] * r[0] + daten[o + 7] * r[1] + daten[o + 8] * r[2] < 0 ? -g : g;
+        for (let a = 0; a < 6; a += 1) m[a] += daten[o + a] * g;
+        for (let a = 6; a < 9; a += 1) m[a] += daten[o + a] * s;
+        m[9] += daten[o + 9] * g;
+        summe += g;
+      }
+    }
+    if (!summe) return null;
+    const einheit = (a) => {
+      const l = Math.hypot(m[a], m[a + 1], m[a + 2]) || 1;
+      return [m[a] / l, m[a + 1] / l, m[a + 2] / l];
+    };
+    return { ort: [m[0] / summe, m[1] / summe, m[2] / summe], normale: einheit(3), richtung: einheit(6), sehne: m[9] / summe };
+  }
+  return { daten, anzahl: daten.length / 10, weite, lies };
+}
+
+/** Fasern auf der Oberfläche, je `PUNKTE` Punkte: [{ orte, normalen, sehne }]. `hoechstens` so viele; schmale Muskeln bekommen
+ *  weniger, dafür dickere, sonst wären sie auf dem Handy nur ein Flimmern. */
+export function faserBahnen(netz, { hoechstens = FASERN, zufall = Math.random } = {}) {
+  const gesamt = flaeche(netz);
+  if (!(gesamt > 0)) return { bahnen: [], dicke: 0 };
+  const o = oberflaeche(netz, gesamt, zufall);
+  const schritt = o.weite * 0.6;
+  const start = (nr) => ({ ort: o.daten.slice(nr * 10, nr * 10 + 3), normale: o.daten.slice(nr * 10 + 3, nr * 10 + 6), richtung: o.daten.slice(nr * 10 + 6, nr * 10 + 9) });
+  /** Von einer Probe aus in eine Richtung, immer auf der Fläche, bis sie endet. */
+  function halbeBahn(von, vorzeichen) {
+    const bahn = [];
+    let { ort, normale } = von;
+    let richtung = von.richtung.map((w) => w * vorzeichen);
+    for (let i = 0; i < 260; i += 1) {
+      const weiter = ort.map((w, a) => w + richtung[a] * schritt);
+      const l = o.lies(...weiter, normale, richtung);
+      if (!l) break;
+      const hoch = weiter.reduce((s, w, a) => s + (w - l.ort[a]) * l.normale[a], 0);
+      ort = weiter.map((w, a) => w - l.normale[a] * hoch);
+      if (Math.hypot(...ort.map((w, a) => w - l.ort[a])) > o.weite * 0.38) break; // über den Rand hinaus
+      if (l.richtung.reduce((s, w, a) => s + w * richtung[a], 0) < 0.8) break; // hier knickt der Verlauf
+      ({ normale, richtung } = l);
+      bahn.push({ ort, normale, sehne: l.sehne });
+    }
+    return bahn;
+  }
+  function verfolge(nr) {
+    const von = start(nr);
+    const mitte = o.lies(...von.ort, von.normale, von.richtung);
+    if (!mitte) return null;
+    const s = { ort: von.ort, normale: mitte.normale, richtung: mitte.richtung, sehne: mitte.sehne };
+    const bahn = [...halbeBahn(s, -1).reverse(), s, ...halbeBahn(s, 1)];
+    return bahn.length < 6 ? null : bahn;
+  }
+  const irgendeine = () => Math.min(o.anzahl - 1, Math.floor(zufall() * o.anzahl));
+  const laenge = (b) => (b.length - 1) * schritt;
+  // Mittlere Länge schätzen: Daraus folgt, wie eng die Fasern liegen müssen, um die Fläche zu decken.
+  const muster = Array.from({ length: 8 }, () => verfolge(irgendeine())).filter(Boolean);
+  if (!muster.length) return { bahnen: [], dicke: 0 };
+  const mittlere = muster.reduce((s, b) => s + laenge(b), 0) / muster.length;
+  const anzahl = Math.max(Math.min(FASERN_MIN, hoechstens), Math.round(hoechstens * Math.min(1, gesamt / (0.55 * mittlere * mittlere))));
+  const eng = gesamt / anzahl / mittlere;
+  const belegt = new Set();
+  const feld = (ort) => ort.map((w) => Math.round(w / Math.max(eng, schritt * 0.8))).join();
+  const roh = [];
+  for (let versuch = 0; versuch < anzahl * 14 && roh.length < anzahl; versuch += 1) {
+    const nr = irgendeine();
+    if (belegt.has(feld(o.daten.slice(nr * 10, nr * 10 + 3)))) continue;
+    const bahn = verfolge(nr);
+    if (!bahn) continue;
+    for (const p of bahn) belegt.add(feld(p.ort));
+    roh.push(bahn);
+  }
+  const zusammen = roh.reduce((s, b) => s + laenge(b), 0);
+  return { bahnen: roh.map(gleichmaessig), dicke: zusammen ? Math.min((0.74 * gesamt) / zusammen, eng * 1.1) : 0 };
+}
+
+/** Eine Bahn auf `PUNKTE` Punkte bringen, vorher geglättet: Die Netze sind grob, eine Faser hat keine Knicke. */
+function gleichmaessig(roh) {
+  let bahn = roh;
+  for (let mal = 0; mal < 4; mal += 1) bahn = bahn.map((p, i) => (i === 0 || i === bahn.length - 1 ? p : { ...p, ort: p.ort.map((w, a) => w / 2 + (bahn[i - 1].ort[a] + bahn[i + 1].ort[a]) / 4) }));
+  const orte = new Float32Array(PUNKTE * 3), normalen = new Float32Array(PUNKTE * 3), sehne = new Float32Array(PUNKTE);
+  for (let i = 0; i < PUNKTE; i += 1) {
+    const f = (i / (PUNKTE - 1)) * (bahn.length - 1);
+    const a = bahn[Math.floor(f)], b = bahn[Math.min(bahn.length - 1, Math.floor(f) + 1)], t = f % 1;
+    for (let j = 0; j < 3; j += 1) {
+      orte[i * 3 + j] = a.ort[j] * (1 - t) + b.ort[j] * t;
+      normalen[i * 3 + j] = a.normale[j] * (1 - t) + b.normale[j] * t;
+    }
+    sehne[i] = a.sehne * (1 - t) + b.sehne * t;
+  }
+  return { orte, normalen, sehne };
+}
+
+/** Schläuche um die Bahnen, relativ zu `mitte`. `aMitte` Achse, `aWeg` woher die Faser kommt, `aLauf` Ort auf der Faser und ihr Verzug. */
+export function schlaeuche(bahnen, dicke, { mitte, weit, muskel, sehne, zufall }) {
+  const jeFaser = PUNKTE * ECKEN;
+  const n = bahnen.length * jeFaser;
+  const feld = { position: new Float32Array(n * 3), normal: new Float32Array(n * 3), color: new Float32Array(n * 3), aMitte: new Float32Array(n * 3), aWeg: new Float32Array(n * 3), aLauf: new Float32Array(n * 2) };
+  const index = new Uint32Array(bahnen.length * (PUNKTE - 1) * ECKEN * 6);
+  let v = 0, d = 0;
+  for (const { orte, normalen, sehne: weiss } of bahnen) {
+    const erste = v;
+    const halb = Math.floor(PUNKTE / 2) * 3;
+    const fern = weit * (0.55 + 0.75 * zufall());
+    const weg = [0, 1, 2].map((a) => normalen[halb + a] * fern + (zufall() - 0.5) * weit * 0.7);
+    const verzug = zufall(), hell = 0.86 + 0.28 * zufall();
+    for (let i = 0; i < PUNKTE; i += 1) {
+      const a = Math.max(0, i - 1) * 3, b = Math.min(PUNKTE - 1, i + 1) * 3;
+      const t = einheit([orte[b] - orte[a], orte[b + 1] - orte[a + 1], orte[b + 2] - orte[a + 2]]);
+      const roh = [normalen[i * 3], normalen[i * 3 + 1], normalen[i * 3 + 2]];
+      const s = roh[0] * t[0] + roh[1] * t[1] + roh[2] * t[2];
+      const hoch = einheit(roh.map((w, j) => w - t[j] * s));
+      const quer = [t[1] * hoch[2] - t[2] * hoch[1], t[2] * hoch[0] - t[0] * hoch[2], t[0] * hoch[1] - t[1] * hoch[0]];
+      for (let k = 0; k < ECKEN; k += 1) {
+        const w = (k / ECKEN) * 2 * Math.PI;
+        for (let j = 0; j < 3; j += 1) {
+          const nach = Math.cos(w) * hoch[j] + Math.sin(w) * quer[j];
+          const achse = orte[i * 3 + j] - mitte[j] - hoch[j] * dicke * 0.2;
+          feld.position[v * 3 + j] = achse + nach * dicke;
+          feld.normal[v * 3 + j] = nach;
+          feld.aMitte[v * 3 + j] = achse;
+          feld.aWeg[v * 3 + j] = weg[j];
+          feld.color[v * 3 + j] = (muskel[j] * (1 - weiss[i]) + sehne[j] * weiss[i]) * hell;
+        }
+        feld.aLauf[v * 2] = i / (PUNKTE - 1);
+        feld.aLauf[v * 2 + 1] = verzug;
+        v += 1;
+      }
+    }
+    for (let i = 0; i < PUNKTE - 1; i += 1) for (let k = 0; k < ECKEN; k += 1) {
+      const a = erste + i * ECKEN + k, b = erste + i * ECKEN + ((k + 1) % ECKEN);
+      index.set([a, b, a + ECKEN, b, b + ECKEN, a + ECKEN], d);
+      d += 6;
+    }
+  }
+  return { ...feld, index };
+}
+const einheit = (v) => {
+  const l = Math.hypot(...v) || 1;
+  return v.map((w) => w / l);
+};
+
+/** Lage vor der Kamera: wie weit vor ihr (`tiefe`) und wievielfach vergrößert, damit `halb` (halbe Breite, halbe Höhe in m) den freien
+ *  Teil des Bildes gut füllt. `tan` = Tangens des halben freien Blickwinkels [quer, hoch], `abstand` = Kamera bis Modellmitte. */
+export function lageVorne({ abstand, halb, tan }) {
+  const tiefe = abstand * 0.5;
+  const mass = Math.min((0.78 * tan[0] * tiefe) / Math.max(halb[0], 1e-4), (0.8 * tan[1] * tiefe) / Math.max(halb[1], 1e-4));
+  return { tiefe, mass };
+}
+
+/** Farbe und Zeit der Fasern im Programm des Standardmaterials. */
+function faserMaterial(THREE, vorlage, uniforms) {
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0, envMap: vorlage.envMap ?? null, envMapIntensity: vorlage.envMapIntensity ?? 1 });
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute vec3 aMitte;\nattribute vec3 aWeg;\nattribute vec2 aLauf;\nuniform float uBau;\nuniform float uDuenn;")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+float faser = clamp(uBau * ${(1 + VERZUG).toFixed(2)} - aLauf.y * ${VERZUG.toFixed(2)}, 0.0, 1.0);
+float heran = pow(1.0 - faser, 3.0);
+float spitze = 1.18 * smoothstep(0.0, 0.8, faser);
+float dick = (1.0 - smoothstep(spitze - 0.18, spitze, abs(aLauf.x * 2.0 - 1.0))) * step(0.001, faser) * (1.0 - uDuenn);
+transformed = aMitte + (position - aMitte) * dick + aWeg * heran;`);
+  };
+  material.customProgramCacheKey = () => "faserbau-1";
+  return material;
+}
+
+/** Lage, Normalen, Faserrichtung und Sehnenanteil eines Netzes in Weltkoordinaten. */
+function lesbar(THREE, netz) {
+  const { geometry: g } = netz;
+  const p = g.getAttribute("position"), n = g.getAttribute("normal"), c = g.getAttribute("color");
+  const drehung = new THREE.Matrix3().setFromMatrix4(netz.matrixWorld), normal = new THREE.Matrix3().getNormalMatrix(netz.matrixWorld);
+  const ecken = new Float32Array(p.count * 3), normalen = new Float32Array(p.count * 3), richtungen = new Float32Array(p.count * 3), sehne = new Float32Array(p.count);
+  const v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i += 1) {
+    v.fromBufferAttribute(p, i).applyMatrix4(netz.matrixWorld).toArray(ecken, i * 3);
+    v.fromBufferAttribute(n, i).applyMatrix3(normal).normalize().toArray(normalen, i * 3);
+    v.set(c.getY(i) * 2 - 1, c.getZ(i) * 2 - 1, c.getW(i) * 2 - 1).applyMatrix3(drehung).normalize().toArray(richtungen, i * 3);
+    sehne[i] = c.getX(i);
+  }
+  return { ecken, normalen, richtungen, sehne, index: g.index ? g.index.array : Uint32Array.from({ length: p.count }, (_, i) => i) };
+}
+/** Trägt das Netz eine Faserrichtung (Muskeln)? */
+export const hatFasern = (netz) => netz.userData.gewebe === "muskel" && netz.geometry.getAttribute("color")?.itemSize === 4;
+
+/** Der Aufbau als Bild: Fasern und eine Kopie jedes Netzes, zusammen vor der Kamera. `farben` = { muskel, sehne } (Hex). */
+export function erstelleFaserbau(THREE, netze, farben) {
+  for (const netz of netze) netz.updateWorldMatrix(true, false);
+  const teile = netze.map((netz) => ({ netz, daten: lesbar(THREE, netz) }));
+  for (const t of teile) t.flaeche = flaeche(t.daten);
+  const alles = teile.reduce((s, t) => s + t.flaeche, 0);
+  const box = new THREE.Box3();
+  const punkt = new THREE.Vector3();
+  for (const { daten } of teile) for (let i = 0; i < daten.ecken.length; i += 3) box.expandByPoint(punkt.fromArray(daten.ecken, i));
+  const mitte = box.getCenter(new THREE.Vector3());
+  const mass = box.getSize(new THREE.Vector3()).toArray().sort((a, b) => a - b);
+  const farbe = (hex) => new THREE.Color(hex).toArray();
+  const uniforms = { uBau: { value: 0 }, uDuenn: { value: 0 } };
+  const gruppe = new THREE.Group();
+  gruppe.name = "faserbau";
+  const material = faserMaterial(THREE, netze[0].material, uniforms);
+  let fasern = 0;
+  for (const { netz, daten, flaeche: f } of teile) {
+    const zufall = folge(netz.userData.id);
+    const { bahnen, dicke } = faserBahnen(daten, { hoechstens: Math.max(FASERN_MIN, Math.round((FASERN * f) / alles)), zufall });
+    fasern += bahnen.length;
+    if (!bahnen.length) continue;
+    const s = schlaeuche(bahnen, dicke, { mitte: mitte.toArray(), weit: 0.5 * (mass[0] + mass[1]), muskel: farbe(farben.muskel), sehne: farbe(farben.sehne), zufall });
+    const geometrie = new THREE.BufferGeometry();
+    for (const [name, groesse] of [["position", 3], ["normal", 3], ["color", 3], ["aMitte", 3], ["aWeg", 3], ["aLauf", 2]]) geometrie.setAttribute(name, new THREE.BufferAttribute(s[name], groesse));
+    geometrie.setIndex(new THREE.BufferAttribute(s.index, 1));
+    const bild = new THREE.Mesh(geometrie, material);
+    bild.frustumCulled = false; // die Fasern fliegen von außerhalb ihrer Grenzen heran
+    gruppe.add(bild);
+  }
+  // Kopien der Netze: dieselbe Form und dasselbe Material, nur vor der Kamera. Relativ zur Mitte, damit die Gruppe sie trägt.
+  const zurMitte = new THREE.Matrix4().makeTranslation(-mitte.x, -mitte.y, -mitte.z);
+  const zurueck = new THREE.Matrix4().makeTranslation(mitte.x, mitte.y, mitte.z);
+  const kopien = teile.map(({ netz }) => {
+    const kopie = new THREE.Mesh(netz.geometry, netz.material);
+    kopie.matrixAutoUpdate = false;
+    kopie.matrix.multiplyMatrices(zurMitte, netz.matrixWorld);
+    kopie.visible = false;
+    gruppe.add(kopie);
+    return kopie;
+  });
+  /** Das Fasermuster hängt am Ort im Raum. `uHeim` rechnet ihn zurück: So sitzt es auch im Flug fest auf dem Muskel. */
+  const heim = netze.map((netz) => netz.material.userData.uniforms.uHeim.value);
+  const vorn = new THREE.Vector3(), quer = new THREE.Vector3(), hoch = new THREE.Vector3(), ecke = new THREE.Vector3();
+  return {
+    gruppe,
+    fasern,
+    /** Fasern, Muskel und Lage für den Stand `s` (bauStand). `tan` und `abstand` wie bei lageVorne. */
+    zeige(s, kamera, { tan, abstand }) {
+      uniforms.uBau.value = s.fasern;
+      uniforms.uDuenn.value = s.duenn;
+      for (const kopie of kopien) kopie.visible = s.koerper > 0;
+      kamera.updateMatrixWorld();
+      quer.setFromMatrixColumn(kamera.matrixWorld, 0);
+      hoch.setFromMatrixColumn(kamera.matrixWorld, 1);
+      kamera.getWorldDirection(vorn);
+      const halb = [0, 0];
+      for (let i = 0; i < 8; i += 1) {
+        ecke.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(mitte);
+        halb[0] = Math.max(halb[0], Math.abs(ecke.dot(quer)));
+        halb[1] = Math.max(halb[1], Math.abs(ecke.dot(hoch)));
+      }
+      const lage = lageVorne({ abstand, halb, tan });
+      gruppe.position.copy(kamera.position).addScaledVector(vorn, lage.tiefe).lerp(mitte, s.flug);
+      gruppe.scale.setScalar(lage.mass + (1 - lage.mass) * s.flug);
+      gruppe.updateMatrixWorld(true);
+      for (const m of heim) m.copy(gruppe.matrixWorld).invert().premultiply(zurueck);
+    },
+    weg() {
+      for (const m of heim) m.identity();
+      gruppe.removeFromParent();
+      for (const kind of gruppe.children) if (!kopien.includes(kind)) kind.geometry.dispose();
+      material.dispose();
+    },
+  };
+}

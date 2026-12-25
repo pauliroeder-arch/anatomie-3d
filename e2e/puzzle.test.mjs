@@ -222,6 +222,89 @@ const kasten = (seite) =>
     return punkte.length ? { oben: Math.min(...punkte.map((p) => p[1])), unten: Math.max(...punkte.map((p) => p[1])), links: Math.min(...punkte.map((p) => p[0])), rechts: Math.max(...punkte.map((p) => p[0])) } : null;
   });
 
+// Aufbau aus Fasern: läuft nur mit Bewegung; die übrigen Tests hier haben „Bewegung reduzieren“ an.
+const bewegt = { kontext: { isMobile: true, hasTouch: true, reducedMotion: "no-preference" } };
+const bau = (seite) => seite.evaluate(() => window.__atlas.viewer.bauLaeuft());
+const reste = (seite) => seite.evaluate(() => {
+  const { viewer } = window.__atlas;
+  const netze = [...viewer.objekte.values()];
+  return { gruppe: Boolean(viewer.szene.getObjectByName("faserbau")), blass: netze.filter((n) => (n.userData.fade ?? 1) !== 1).length, verdreht: netze.filter((n) => n.material.userData.uniforms?.uHeim && n.material.userData.uniforms.uHeim.value.elements.some((w, i) => w !== (i % 5 ? 0 : 1))).length };
+});
+const AUFGERAEUMT = { gruppe: false, blass: 0, verdreht: 0 };
+
+test("Aufbauen: Ein Muskel entsteht aus Fasern, sitzt danach am Platz und leuchtet; Knochen sind gleich da", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, bewegt);
+  const { seite } = g;
+  await starte(seite, { spiel: "aufbauen", thema: "huefte", arten: ["knochen", "muskeln"] });
+  await sag(seite, "Femur");
+  assert.equal(await bau(seite), null);
+  await sag(seite, "Gluteus maximus");
+  const laeuft = await bau(seite);
+  assert.deepEqual([laeuft.ids, laeuft.mit], [["gluteus-maximus-r"], ["gluteus-maximus-l"]]);
+  assert.ok(laeuft.fasern > 40, String(laeuft.fasern));
+  assert.deepEqual(await zuSehen(seite), ["Femur"], "der echte Muskel wartet noch");
+  assert.match(await meldung(seite), /gluteus maximus/i);
+  assert.equal(await seite.evaluate(() => document.activeElement?.id), "puzzle-feld");
+  await seite.waitForFunction(() => !window.__atlas.viewer.bauLaeuft(), null, { timeout: 20_000 });
+  assert.deepEqual(await zuSehen(seite), ["Femur", "M. gluteus maximus"]);
+  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("gluteus-maximus-r").material.userData.uniforms.uGlimm.value), 1);
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("gluteus-maximus-l").userData.fade === undefined || window.__atlas.viewer.objekte.get("gluteus-maximus-l").userData.fade === 1);
+  assert.deepEqual(await reste(seite), AUFGERAEUMT);
+  sauber(g);
+});
+
+test("Aufbauen: Der nächste Name, ein Tipp aufs Modell und Schließen kürzen den Faseraufbau ab", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, bewegt);
+  const { seite } = g;
+  // Uhr anhalten: Der Aufbau bleibt stehen, bis etwas ihn beendet.
+  const halte = (an) => seite.evaluate((an) => {
+    window.__uhr ??= performance.now.bind(performance);
+    const fest = window.__uhr();
+    performance.now = an ? () => fest : window.__uhr;
+  }, an);
+  await starte(seite, { spiel: "aufbauen", thema: "huefte", arten: ["knochen", "muskeln"] });
+  await sag(seite, "Femur");
+  await halte(true);
+  await sag(seite, "Gluteus maximus");
+  assert.deepEqual((await bau(seite)).ids, ["gluteus-maximus-r"]);
+  await sag(seite, "Piriformis");
+  assert.deepEqual((await bau(seite)).ids, ["piriformis-r"]);
+  assert.ok((await zuSehen(seite)).includes("M. gluteus maximus"), "der erste sitzt schon");
+  const ort = await seite.locator("#buehne canvas").first().boundingBox();
+  await seite.touchscreen.tap(ort.x + 40, ort.y + ort.height / 3);
+  await seite.waitForFunction(() => !window.__atlas.viewer.bauLaeuft());
+  assert.ok((await zuSehen(seite)).includes("M. piriformis"));
+  await sag(seite, "Gluteus medius");
+  assert.ok(await bau(seite));
+  await seite.evaluate(() => window.__atlas.puzzle.beende());
+  assert.equal(await bau(seite), null);
+  await halte(false);
+  await seite.waitForTimeout(700);
+  assert.deepEqual(await reste(seite), AUFGERAEUMT);
+  sauber(g);
+});
+
+test("Faseraufbau: Weibliche Form mittendrin, letzter Name und Abbauen", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, bewegt);
+  const { seite } = g;
+  await starte(seite, { spiel: "aufbauen", thema: "huefte", arten: ["muskeln"] });
+  await sag(seite, "Gluteus maximus");
+  assert.ok(await bau(seite));
+  await seite.evaluate(() => window.__atlas.weiblich.setze(true));
+  await seite.waitForFunction(() => !window.__atlas.viewer.bauLaeuft(), null, { timeout: 20_000 });
+  assert.ok((await zuSehen(seite)).includes("M. gluteus maximus"));
+  await sag(seite, "Gluteus medius");
+  assert.ok(await bau(seite), "auch in der weiblichen Form");
+  await seite.waitForFunction(() => !window.__atlas.viewer.bauLaeuft(), null, { timeout: 20_000 });
+  await seite.waitForTimeout(500);
+  assert.deepEqual(await reste(seite), AUFGERAEUMT);
+  await seite.evaluate(() => window.__atlas.puzzle.beende());
+  await starte(seite, { spiel: "abbauen", thema: "huefte", arten: ["muskeln"] });
+  await sag(seite, "Gluteus maximus");
+  assert.equal(await bau(seite), null, "Abbauen blendet nur aus");
+  sauber(g);
+});
+
 for (const [geraet, breite, hoehe, px] of [["iPhone SE", 375, 667, 300], ["iPhone 15", 393, 852, 336], ["iPhone quer", 852, 393, 200], ["iPad quer", 1180, 820, 0], ["iPad hoch", 820, 1180, 0]]) {
   test(`Karte und Modell passen nebeneinander: ${geraet}${px ? ", auch mit Tastatur" : ""}`, { timeout: 90_000 }, async (t) => {
     const g = await oeffne(t, { breite, hoehe });

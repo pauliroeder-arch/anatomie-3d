@@ -198,6 +198,17 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     atlas.viewer.zeigeMarkierung({ eis: ids });
     if (dauer) lauf.glimm = fenster.setTimeout(() => lauf && leuchte(tippIds()), dauer);
   }
+  /** Genannte Muskeln entstehen vor dem Modell aus ihren Fasern und fliegen an ihren Platz, die andere Seite blendet dabei ein.
+   *  Alles andere (und bei „Bewegung reduzieren“ auch die Muskeln) ist gleich da. Danach leuchtet es kurz. */
+  function setzeEin(teile) {
+    const mein = lauf;
+    const ids = teile.flatMap((t) => t.ids);
+    const danach = () => lauf === mein && !mein.zuEnde && leuchte(ids, LEUCHTET_MS);
+    const muskeln = teile.filter((t) => t.typ === "muskel").flatMap((t) => t.ids);
+    const eine = muskeln.filter((id) => !id.endsWith("-l"));
+    leuchte([]);
+    if (!atlas.viewer.baueAuf(eine.length ? eine : muskeln, { mit: eine.length ? muskeln.filter((id) => id.endsWith("-l")) : [], fertig: danach })) danach();
+  }
   const tippIds = () => lauf.puzzle.tipp()?.teil.ids ?? lauf.ziel?.ids ?? [];
   /** Das ganze Puzzle so groß wie möglich in den freien Teil neben der Karte; ohne `richtung` bleibt der Blickwinkel. */
   const rahme = (richtung = null) => {
@@ -306,10 +317,10 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     const letztes = teile.at(-1);
     const viele = teile.length > 1 ? `${teile.length} auf einmal: ` : "";
     const satz = [viele, ...teile.slice(0, 2).flatMap((t, i) => [i ? ", " : "", latein(t.name)]), teile.length > 2 ? " …" : "", teile.length === 1 && letztes.deutsch ? ` · ${letztes.deutsch}` : ""];
-    if (lauf.puzzle.fertig()) return zeigeEnde();
+    if (lauf.puzzle.fertig()) return zeigeEnde(teile);
     zeichneModell();
     if (lauf.spiel === "aufbauen") {
-      leuchte(teile.flatMap((t) => t.ids), LEUCHTET_MS);
+      setzeEin(teile);
       zeigeSeite(letztes);
     } else leuchte([]);
     melde(geloest ? ["Das war ", ...satz.slice(1)] : satz.filter(Boolean), "da");
@@ -340,7 +351,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
 
   /** Abbauen: Ein angetipptes Teil leuchtet und ist das nächste für den Tipp. Aufbauen: Was dasteht, sagt seinen Namen. */
   function getippt(id) {
-    if (!lauf || lauf.zuEnde) return;
+    if (atlas.viewer.beendeBau() || !lauf || lauf.zuEnde) return; // ein Tipp kürzt den Aufbau ab
     const teil = grund.vonId.get(id);
     if (!teil) return;
     const gefragt = lauf.umfang.teile.includes(teil), da = lauf.puzzle.genannt().includes(teil.id);
@@ -356,12 +367,13 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
   }
 
   // ---------- Ende ----------
-  function zeigeEnde() {
+  function zeigeEnde(letzte) {
     const { puzzle, umfang: u, spiel } = lauf;
     lauf.zuEnde = true;
     lauf.mic?.beenden();
     leuchte([]);
     zeichneModell();
+    if (spiel === "aufbauen") setzeEin(letzte);
     speicher.merke(lauf.name, { da: [], hilfe: [] }, fortschritt.jetzt()); // beim nächsten Mal von vorn
     const geholfen = new Set(puzzle.mitHilfe());
     const { von } = puzzle.stand();

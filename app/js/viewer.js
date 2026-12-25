@@ -3,6 +3,7 @@ import { EIGENES_NETZ } from "./isolieren.js";
 import { einpassung } from "./ueberblick.js";
 import { faerbung } from "./kapselband.js";
 import { formeNetz } from "./koerperform.js";
+import { bauStand, erstelleFaserbau, hatFasern, HOECHSTENS } from "./faserbau.js";
 
 // three.js kommt erst mit der Ansicht (dynamischer Import). So hängen Suche und Karten nicht daran, auch nicht in der
 // Einzeldatei: Dort zöge esbuild statische Importe an den Anfang des Bündels.
@@ -267,6 +268,7 @@ class Viewer {
   #huellenAn = false; // Schalter „Kapseln und Sehnenscheiden“
   #huellenRuhen = false; // Quiz und „Zeigen“: eingeschaltete Hüllen treten zurück, sonst fangen sie die Tipps ab
   #ganzeEbene = false; // isoliert ist eine Ebene, nicht einzelne Strukturen: über Hüllen entscheidet dann der Schalter
+  #bau = null; // Körper-Puzzle: Muskeln, die gerade aus Fasern entstehen: { bild, ids, mit, beginn, fertig }
   #nur = null; // Körper-Puzzle: nur diese IDs (auch gar keine) sind zu sehen; null: kein Puzzle
   #ohne = new Set(); // IDs, die es in dieser Körperform nicht gibt (weiblich: Prostata …); unabhängig vom Isolieren
   #form = null; // Körperform: Feld aus koerperform.js, null: wie geladen (männlich)
@@ -872,7 +874,7 @@ class Viewer {
       let weiter = this.#flug ? this.#flugSchritt(jetzt) : this.steuerung.update();
       if (!weiter && this.#drehpunktOffen && !this.#flug && this.steuerung.state === -1) this.richteDrehpunktAus();
       if (weiter && (this.#flug || this.#kameraBewegt())) this.#bewegt(jetzt, ausSchleife);
-      const blendet = this.#wegSchritt(jetzt);
+      const blendet = [this.#wegSchritt(jetzt), this.#bauSchritt(jetzt)].some(Boolean);
       this.#male(this.#grob);
       this.#setzeSchild();
       this.#beiBild?.();
@@ -1661,6 +1663,7 @@ class Viewer {
   /** Nicht zu sehen und nicht antippbar: andere Region, oder eine Hülle bei ausgeschaltetem Schalter, außer sie ist
    *  selbst gewählt oder isoliert. */
   #verborgen(id) {
+    if (this.#bau?.ids.has(id) || this.#bau?.mit.has(id)) return true; // steht noch als Kopie vor der Kamera
     if (this.#nur && !this.#nur.has(id)) return true;
     if (this.#regionAus.has(id) || this.#ohne.has(id)) return true;
     if (!this.#huellen.has(id) || (this.#huellenAn && !this.#huellenRuhen)) return false;
@@ -1700,6 +1703,7 @@ class Viewer {
 
   /** Körper-Puzzle: Nur diese IDs sind da und antippbar, auch gar keine; null hebt es auf. `sanft`: Was dazukommt oder geht, blendet. */
   zeigeNur(ids, { sanft = false } = {}) {
+    this.beendeBau();
     const vorher = this.#nur;
     this.#nur = ids ? new Set(ids) : null;
     if (sanft && vorher && this.#nur) {
@@ -1714,6 +1718,77 @@ class Viewer {
     this.schatten.visible = !this.#nur && (this.ebenen.get("knochen")?.visible ?? true); // kein Schatten unter dem leeren Modell
     this.#baueMarker();
     this.zeichneBald();
+  }
+
+  /** Körper-Puzzle: Diese Muskeln entstehen vor der Kamera aus ihren Fasern und fliegen an ihren Platz (faserbau.js). `mit`: Was
+   *  erst beim Flug einblendet (die andere Seite). `fertig` kommt genau einmal, auch wenn der Aufbau abgebrochen wird. false, wenn
+   *  es nichts aufzubauen gibt oder Bewegung reduziert ist; dann bleibt alles, wie es ist. */
+  baueAuf(ids, { mit = [], fertig = null } = {}) {
+    this.beendeBau();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    const netze = ids.flatMap((id) => this.#netzeVon(id)).filter((n) => hatFasern(n) && !this.#verborgen(n.userData.id) && this.ebenen.get(n.userData.ebene)?.visible);
+    const eigene = netze.slice(-HOECHSTENS);
+    if (!eigene.length) return false;
+    for (const netz of [...netze, ...mit.flatMap((id) => this.#netzeVon(id))]) this.#beendeBlende(netz, true); // die Matrix muss die echte sein
+    const bild = erstelleFaserbau(THREE, eigene, { muskel: MUSKEL, sehne: SEHNE });
+    const gebaut = new Set(eigene.map((n) => n.userData.id));
+    this.#bau = { bild, ids: gebaut, mit: new Set([...mit, ...netze.map((n) => n.userData.id)].filter((id) => !gebaut.has(id))), beginn: null, fertig };
+    this.#sichtbarkeitNeu();
+    this.#bauDeckkraft(0);
+    this.szene.add(bild.gruppe);
+    this.zeichneBald();
+    return true;
+  }
+
+  /** Ein Schritt des Aufbaus; true, solange er läuft. */
+  #bauSchritt(jetzt) {
+    const bau = this.#bau;
+    if (!bau) return false;
+    bau.beginn ??= jetzt; // erst ab dem ersten Bild: Das Rechnen davor zählt nicht
+    const s = bauStand(jetzt - bau.beginn);
+    if (s.fertig) {
+      this.beendeBau();
+      return false;
+    }
+    if (s.flug > 0 && bau.mit.size) {
+      const mit = [...bau.mit];
+      bau.mit.clear();
+      for (const id of mit) for (const netz of this.#netzeVon(id)) this.#blende(netz, true);
+    }
+    this.#bauDeckkraft(s.koerper);
+    const proPx = Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) / this.container.clientHeight;
+    const rand = this.#seitenRand();
+    const hoehe = this.container.clientHeight - (this.#frei ? this.#frei.oben + this.#frei.unten : 0);
+    const breite = this.container.clientWidth - rand.links - rand.rechts;
+    bau.bild.zeige(s, this.kamera, { tan: [Math.max(120, breite) * proPx, Math.max(120, hoehe) * proPx], abstand: this.kamera.position.distanceTo(this.steuerung.target) });
+    return true;
+  }
+
+  #bauDeckkraft(wert) {
+    let neu = false;
+    for (const id of this.#bau.ids) for (const netz of this.#netzeVon(id)) {
+      neu ||= netz.userData.fade !== wert;
+      netz.userData.fade = wert;
+    }
+    if (neu) this.#materialien();
+  }
+
+  /** Läuft ein Aufbau, steht der Muskel sofort an seinem Platz. true, wenn einer lief. */
+  beendeBau() {
+    const bau = this.#bau;
+    if (!bau) return false;
+    this.#bauDeckkraft(1);
+    this.#bau = null;
+    bau.bild.weg();
+    this.#sichtbarkeitNeu();
+    this.zeichneBald();
+    bau.fertig?.();
+    return true;
+  }
+
+  /** Was gerade aus Fasern entsteht (für Tests); null, wenn nichts. */
+  bauLaeuft() {
+    return this.#bau ? { ids: [...this.#bau.ids], mit: [...this.#bau.mit], fasern: this.#bau.bild.fasern } : null;
   }
 
   /** Blickrichtung rund um `mitte`, aus der dieses Objekt deutlich besser zu sehen ist als jetzt; null, wenn man es schon sieht oder es überall verdeckt ist. */
@@ -1742,6 +1817,7 @@ class Viewer {
    *  in dieser Form nicht gibt. Kamera, Isolierung, Region und Weggenommenes bleiben. */
   setzeForm(feld, { ohne = [] } = {}) {
     this.setzeHeim();
+    this.beendeBau();
     for (const [netz, lauf] of [...this.#wegAnim]) this.#beendeBlende(netz, lauf.rein); // sonst gälte eine Zwischenlage als Platz
     this.szene.updateMatrixWorld(true);
     this.#form = feld;
@@ -2496,6 +2572,7 @@ function ebenenMaterial(grund, farbe, rauheit, { sehnenanteil = false, faserfeld
     uSehnenFarbe: { value: new THREE.Color(SEHNE) },
     uAchse: { value: achse ? achse.clone() : new THREE.Vector3(0, 1, 0) },
     uRauschen: { value: faserfeld ? rauschTextur() : null },
+    uHeim: { value: new THREE.Matrix4() }, // Kopie vor der Kamera (faserbau.js): zurück an den Platz im Körper
     uMikro: { value: einfach ? 0 : 1 }, // Knochen: feine Mikrostruktur (0 bei schwachen Geräten)
   };
   material.userData.uniforms = uniforms;
@@ -2533,11 +2610,11 @@ diffuseColor.rgb *= 1.0 + ${kontrast.toFixed(3)} * struktur;`,
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWelt;\nvarying vec3 vAchseW;\nvarying vec3 vAchseV;\nvarying vec3 vFaserR;\nuniform vec3 uAchse;")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWelt;\nvarying vec3 vAchseW;\nvarying vec3 vAchseV;\nvarying vec3 vFaserR;\nuniform vec3 uAchse;\nuniform mat4 uHeim;")
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
-vWelt = (modelMatrix * vec4(transformed, 1.0)).xyz;
+vWelt = (uHeim * modelMatrix * vec4(transformed, 1.0)).xyz;
 ${faserfeld ? "vFaserR = mat3(modelMatrix) * (color.gba * 2.0 - 1.0);" : "vFaserR = vec3(0.0, 1.0, 0.0);"}
 vAchseW = mat3(modelMatrix) * uAchse;
 vAchseV = normalize(mat3(modelViewMatrix) * uAchse);`,
@@ -2587,7 +2664,7 @@ gl_FragColor.rgb += uWarnFarbe * 0.22 * uWarn;
 gl_FragColor.rgb += uRolleFarbe * 0.16 * uRolleSt;`,
       );
   };
-  material.customProgramCacheKey = () => `gewebe-9-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}${material.userData.kurz ? "g" : ""}`;
+  material.customProgramCacheKey = () => `gewebe-10-${art}-${einfach ? "e" : "v"}-${sehnenanteil ? "s" : "n"}${relief ? "r" : ""}${faserfeld ? "f" : ""}${material.userData.kurz ? "g" : ""}`;
   return material;
 }
 
