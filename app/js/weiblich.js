@@ -74,7 +74,7 @@ body.tastatur .koerper-wahl, body:has(${WEICHT}) .koerper-wahl { display: none; 
 @media (max-width: 899.98px) and (orientation: portrait) { body:not(.tastatur):not(:has(${WEICHT})) .hinweis { left: 10px; right: 66px; width: auto; max-width: none; transform: none; } } /* neben dem Schalter, nicht darauf */
 @media (min-width: 900px) and (min-height: 501px) { .koerper-wahl { right: var(--rand); top: var(--rand); } }
 @media (orientation: portrait) and (max-height: 640px) { body:has(#karte:not([hidden])) .koerper-wahl { display: none; } } /* niedrig: dort liegt die Karte */
-@media (orientation: landscape) and (max-height: 500px) { .koerper-wahl { right: calc(var(--kasten-r) + 10px); top: 10px; } }`;
+@media (orientation: landscape) and (max-height: 500px) { .koerper-wahl { left: calc(var(--kasten-l) + 10px); right: auto; top: auto; bottom: 10px; } body:has(#gesten:not([hidden])):not(:has(#karte:not([hidden]))) .koerper-wahl { visibility: hidden; } }`;
 
 const ZEICHEN = {
   maennlich: '<circle cx="10" cy="14" r="5.600"/><path d="M14.200 9.800 20 4M15 4h5v5"/>',
