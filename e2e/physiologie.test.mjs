@@ -2,6 +2,7 @@
 // allem wie vorher, Drehen des Geräts, Tastatur, Selbstlauf, „Bewegung reduzieren“.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
@@ -63,8 +64,10 @@ test("Übersicht: vom Startbildschirm in den Film und Stufe für Stufe zurück, 
   await seite.locator("#startseite-erklaerungen").click();
   await inListe("vom Start");
   assert.equal(await start(), false);
-  assert.deepEqual(await seite.locator(".physio-liste h3").allTextContents(), ["Muskeln und Nerven"]);
-  assert.deepEqual(await seite.locator(".physio-liste strong").allTextContents(), ["Patellarsehnenreflex", "Wie sich ein Muskel verkürzt"]);
+  const { lektionen } = JSON.parse(await readFile(new URL("../app/data/physiologie.json", import.meta.url), "utf8"));
+  assert.deepEqual(await seite.locator("[data-film]").evaluateAll((k) => k.map((b) => b.dataset.film)), FILME, "alle Filme, in der Reihenfolge der Daten");
+  assert.deepEqual(await seite.locator(".physio-liste h3").allTextContents(), [...new Set(lektionen.map((l) => l.gruppe))]);
+  assert.deepEqual(await seite.locator(".physio-liste strong").allTextContents(), lektionen.map((l) => l.titel));
   assert.match(await film.locator("small").textContent(), /^8 Schritte · etwa \d Minuten?$/);
   for (const zurueck of [() => seite.locator("#physio-zu").click(), () => seite.keyboard.press("Escape"), () => seite.goBack()]) {
     await film.click();
