@@ -41,6 +41,7 @@ test("Daten: physiologie.json ist aktuell und vollständig", () => {
   assert.deepEqual(lektionen.map((l) => [l.id, l.schritte.length, l.stationen.map((s) => s.name).join()]), [
     ["patellarsehnenreflex", 8, "Rezeptor,Afferenz,Synapse,Efferenz,Effektor"],
     ["muskelkontraktion", 8, "Befehl,Calcium,Greifen,Ziehen,Lösen"],
+    ["herzschlag", 8, "Füllen,Vorhöfe,Druck,Auswurf,Lockern"],
   ]);
 });
 
@@ -83,7 +84,7 @@ test("Jede gezeigte ID hat eine Form im Modell ihrer Ebene", async () => {
       for (const id of [...s.zeigen, ...s.rahmen]) assert.ok(namen.get(nachId.get(id.replace("__konstruiert", "")).ebene).has(id), `${s.titel}: ${id} ohne Form`);
     }
   }
-  assert.deepEqual([...namen.keys()].sort(), ["baender", "knochen", "muskeln", "nerven"]);
+  assert.deepEqual([...namen.keys()].sort(), ["baender", "knochen", "muskeln", "nerven", "organe"]);
 });
 
 test("Ablauf: Weiter bis zur Übung und von vorn, Zurück bleibt am Anfang stehen", () => {
@@ -117,6 +118,21 @@ test("Zeichnung: Standbild am Ende jeder Bewegung zeigt das Ergebnis", () => {
   assert.equal(zustand("gleiten", 1).mGleiten, 1);
 });
 
+test("Zeichnung Herz: Klappen, Füllung und Schritte passen aneinander", () => {
+  const folge = ["fuellen", "vorhoefe", "anspannen", "auswerfen", "entspannen"];
+  folge.forEach((name, i) => {
+    const [ende, anfang] = [zustand(name, 1), zustand(folge[(i + 1) % 5], 0)];
+    for (const k of ["hVoll", "hVorhof", "hTasche"]) assert.ok(Math.abs(ende[k] - anfang[k]) < 0.011, `${name} → nächster Schritt: ${k} springt von ${ende[k]} auf ${anfang[k]}`);
+  });
+  for (let t = 0; t <= 1; t += 0.01) for (const name of [...folge, "herzschlag"]) {
+    const z = zustand(name, t);
+    assert.ok(z.hSegel < 0.01 || z.hTasche < 0.01, `${name} ${t.toFixed(2)}: Segel- und Taschenklappen nie zugleich offen`);
+  }
+  const zu = (z) => z.hSegel === 0 && z.hTasche === 0;
+  assert.ok(zu(zustand("anspannen", 1)) && zu(zustand("entspannen", 1)), "alle vier Klappen zu");
+  assert.deepEqual([zustand("anspannen", 1).hVoll, zustand("anspannen", 0).hVoll], [1, 1], "Anspannung ohne Auswurf");
+});
+
 test("Text: Fett wird in Teile zerlegt", () => {
   assert.deepEqual(fettTeile("a **b** c"), [["a ", false], ["b", true], [" c", false]]);
   assert.deepEqual(fettTeile("**Fehlt er**, x"), [["Fehlt er", true], [", x", false]]);
@@ -124,10 +140,10 @@ test("Text: Fett wird in Teile zerlegt", () => {
 
 test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg", async () => {
   const seite = { getElementById: (id) => (id === "daten-physiologie" ? { textContent: JSON.stringify(roh) } : null) };
-  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 2);
+  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 3);
   let adresse = null;
   const holen = async (a) => ((adresse = a), { ok: true, json: async () => roh });
-  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 2);
+  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 3);
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);

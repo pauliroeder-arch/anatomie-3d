@@ -11,6 +11,7 @@
 #   rahmen, richtung, rand   Kamera: viewer.fliegeZuAus(rahmenVonObjekten(rahmen), richtung, { rand })
 #   schema    Zeichnung im Blatt: knie | spindel | bogen | querschnitt (app/js/physiologie-reflex.js),
 #             arm | aufbau | endplatte | filamente | sarkomer (app/js/physiologie-muskel.js)
+#             kreislauf | herz (app/js/physiologie-herz.js)
 #   bewegung  was sich darin bewegt (BEWEGUNGEN in derselben Datei)
 #   namen     Beschriftungen der Zeichnung: Ort in der Zeichnung = Text
 #   bild      Beschreibung der Zeichnung für Vorlesehilfen
@@ -360,3 +361,170 @@ folge = ["Acetylcholin erregt die Faser", "Calcium macht das Aktin frei", "Myosi
 lage = [2, 0, 4, 1, 3]
 falsch = "Davor kommt noch ein anderer Schritt."
 fertig = "Greifen, Ziehen und Lösen wiederholen sich, solange Calcium und ATP da sind."
+
+[[lektion]]
+id = "herzschlag"
+titel = "Wie das Herz pumpt"
+kurz = "Ein Herzschlag von der Füllung bis zum zweiten Herzton, in 8 Schritten"
+gruppe = "Herz und Kreislauf"
+ablauf = "Ablauf des Herzschlags"
+bild_gross = true
+
+[lektion.gruppen]
+LUNGE = ["pulmo-dexter", "pulmo-sinister"]
+
+[[lektion.station]]
+name = "Füllen"
+unter = "Segelklappen offen"
+
+[[lektion.station]]
+name = "Vorhöfe"
+unter = "drücken Blut nach"
+
+[[lektion.station]]
+name = "Druck"
+unter = "alle Klappen zu"
+
+[[lektion.station]]
+name = "Auswurf"
+unter = "Taschenklappen offen"
+
+[[lektion.station]]
+name = "Lockern"
+unter = "alle Klappen zu"
+
+[[lektion.schritt]]
+titel = "Zwei Kreisläufe"
+text = "Die **rechte** Herzhälfte pumpt sauerstoffarmes Blut in die **Lunge**. Die **linke** pumpt sauerstoffreiches Blut in den **Körper**."
+station = 0
+zeigen = ["cor", "LUNGE"]
+hervor = ["cor"]
+rahmen = ["LUNGE"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.05
+schema = "kreislauf"
+bewegung = "kreislauf"
+namen = { lunge = "Lunge", koerper = "Körper", rechts = "rechtes Herz", links = "linkes Herz" }
+bild = "Schema: Blut fließt vom rechten Herzen in die Lunge und von dort zum linken Herzen. Von da fließt es durch den Körper zurück zum rechten Herzen."
+dauer = 7000
+quellen = [["DocCheck", "Blutkreislauf", "Einteilung"]]
+
+[[lektion.schritt]]
+titel = "Vier Räume, vier Klappen"
+text = "Zwischen Vorhof und Kammer liegt je eine **Segelklappe**, am Ausgang jeder Kammer eine **Taschenklappe**. Der **Druck** öffnet und schließt sie."
+station = 0
+zeigen = ["cor"]
+hervor = []
+rahmen = ["cor"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.15
+schema = "herz"
+bewegung = "klappen"
+namen = { vorhof = "Vorhof", kammer = "Kammer", segelklappe = "Segelklappe", taschenklappe = "Taschenklappe" }
+bild = "Schema: Herz im Längsschnitt von vorn, das rechte Herz steht links. Oben zwei Vorhöfe, unten zwei Kammern; erst erscheinen die Segelklappen, dann die Taschenklappen."
+dauer = 3600
+quellen = [["DocCheck", "Herz", "Anatomie"], ["DocCheck", "Herzklappe", "Einteilung, Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Die Kammern füllen sich"
+text = "In der **Diastole** sind die Kammern entspannt und die Segelklappen offen. Die Kammern **saugen** Blut aus den Vorhöfen an."
+station = 1
+zeigen = ["cor"]
+hervor = []
+rahmen = ["cor"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.15
+schema = "herz"
+bewegung = "fuellen"
+namen = { vorhof = "Vorhof", kammer = "Kammer", segel = "offen" }
+bild = "Schema: Die Segelklappen stehen offen, Blut strömt aus den Vorhöfen in die Kammern. Die Kammern werden größer."
+dauer = 4200
+quellen = [["DocCheck", "Diastole", "Definition, Einteilung"]]
+
+[[lektion.schritt]]
+titel = "Die Vorhöfe drücken nach"
+text = "Kurz vor den Kammern ziehen sich die **Vorhöfe** zusammen. Sie pumpen **zusätzliches Blut** in die Kammern."
+station = 2
+zeigen = ["cor"]
+hervor = []
+rahmen = ["cor"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.15
+schema = "herz"
+bewegung = "vorhoefe"
+namen = { vorhof = "Vorhof", kammer = "Kammer" }
+bild = "Schema: Die Vorhöfe werden kleiner und schieben Blut in die Kammern, die Kammern sind jetzt ganz gefüllt."
+dauer = 3400
+quellen = [["DocCheck", "Vorhofsystole", "Definition, Hintergrund"], ["DocCheck", "Diastole", "Einteilung"]]
+
+[[lektion.schritt]]
+titel = "Alle Klappen zu"
+text = "Die **Systole** beginnt: Die Kammern spannen sich an, alle Klappen sind zu. Der **Druck** steigt, und du hörst den **ersten Herzton**."
+station = 3
+zeigen = ["cor"]
+hervor = []
+rahmen = ["cor"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.15
+schema = "herz"
+bewegung = "anspannen"
+namen = { segel = "zu", tasche = "zu", ton = "erster Herzton" }
+bild = "Schema: Die Segelklappen schließen sich, die Taschenklappen sind noch zu. Pfeile zeigen den Druck in den Kammern, ein Ring den Herzton."
+dauer = 3400
+quellen = [["DocCheck", "Anspannungsphase", "Definition, Ablauf"], ["DocCheck", "Herzton", "Einteilung"]]
+
+[[lektion.schritt]]
+titel = "Das Blut strömt hinaus"
+text = "Der Druck öffnet die **Taschenklappen**. Links strömen etwa **80 ml** Blut in die **Aorta**, rechts strömt es in den **Truncus pulmonalis**."
+station = 4
+zeigen = ["cor"]
+hervor = []
+rahmen = ["cor"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.15
+schema = "herz"
+bewegung = "auswerfen"
+namen = { aorta = "Aorta", truncus = "Truncus pulmonalis", tasche = "offen" }
+bild = "Schema: Die Taschenklappen öffnen sich, die Kammern werden klein. Blut strömt links in die Aorta und rechts in den Truncus pulmonalis."
+dauer = 3800
+quellen = [["DocCheck", "Auswurfphase", "Definition, Ablauf"], ["DocCheck", "Herzklappe", "Einteilung"]]
+
+[[lektion.schritt]]
+titel = "Die Kammern erschlaffen"
+text = "Der Druck fällt, und die **Taschenklappen** schließen sich: Das ist der **zweite Herzton**. Für kurze Zeit sind wieder alle Klappen zu."
+station = 5
+zeigen = ["cor"]
+hervor = []
+rahmen = ["cor"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.15
+schema = "herz"
+bewegung = "entspannen"
+namen = { segel = "zu", tasche = "zu", ton = "zweiter Herzton" }
+bild = "Schema: Die Taschenklappen schließen sich, ein Ring zeigt den Herzton. Auch die Segelklappen sind noch zu."
+dauer = 3400
+quellen = [["DocCheck", "Diastole", "Einteilung"], ["DocCheck", "Herzton", "Einteilung"], ["DocCheck", "Auswurfphase", "Ablauf"]]
+
+[[lektion.schritt]]
+titel = "Schlag für Schlag"
+text = "In Ruhe pumpt das Herz so **4,5 bis 5 Liter** pro Minute. Bei Belastung kann es bis zum **Vierfachen** werden."
+station = 6
+zeigen = ["cor"]
+hervor = []
+rahmen = ["cor"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.15
+schema = "herz"
+bewegung = "herzschlag"
+namen = { diastole = "Diastole", systole = "Systole" }
+bild = "Schema: Ein ganzer Herzschlag am Stück. In der Diastole füllen sich die Kammern, in der Systole spannen sie sich an und werfen das Blut aus."
+dauer = 6500
+quellen = [["DocCheck", "Herzminutenvolumen", "Berechnung"], ["DocCheck", "Herzaktion", "Definition"]]
+
+[lektion.uebung]
+titel = "Bring den Herzschlag in Ordnung"
+auftrag = "Tippe die Schritte der Reihe nach an."
+folge = ["Blut strömt in die Kammern", "Die Vorhöfe pumpen nach", "Die Segelklappen schließen sich", "Die Taschenklappen öffnen sich", "Die Taschenklappen schließen sich"]
+lage = [3, 1, 4, 0, 2]
+falsch = "Davor kommt noch ein anderer Schritt."
+fertig = "Danach füllen sich die Kammern wieder, und der nächste Schlag beginnt."

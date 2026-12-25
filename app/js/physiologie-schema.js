@@ -1,12 +1,13 @@
 // 2D-Zeichnungen der Erklärungen als SVG. Alles ist eine Funktion der Zeit (`zustand`), darum brauchen Zurück, Wiederholen
 // und das Standbild keine Sonderfälle. Je Film ein Werk mit denselben Teilen: RUHE und BEWEGUNGEN (Zustand zur Zeit t),
 // AUSSCHNITT und ORTE (Bildausschnitt, Beschriftungen), GERUEST und TEILE (feste Zeichnung), erstelleMaler.
+import * as herz from "./physiologie-herz.js";
 import * as muskel from "./physiologie-muskel.js";
 import { klemm, rund, weich } from "./physiologie-rechnen.js";
 import * as reflex from "./physiologie-reflex.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const WERKE = [reflex, muskel];
+const WERKE = [reflex, muskel, herz];
 export const VORLAUF_MS = 450; // erst fliegt die Kamera, dann läuft das Signal
 
 const alle = (teil) => Object.assign({}, ...WERKE.map((w) => w[teil]));

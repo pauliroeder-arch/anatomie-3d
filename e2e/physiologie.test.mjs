@@ -49,7 +49,7 @@ const ansicht = (seite) =>
     };
   });
 
-const FILME = ["patellarsehnenreflex", "muskelkontraktion"];
+const FILME = ["patellarsehnenreflex", "muskelkontraktion", "herzschlag"];
 
 test("Übersicht: vom Startbildschirm in den Film und Stufe für Stufe zurück, auch mit Escape und Zurück-Geste", { timeout: 100_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { willkommen: true });
@@ -210,6 +210,7 @@ test("Übersicht in allen Größen: ganz im Bild, Knöpfe groß genug, kein Text
       const b = document.getElementById("physiologie").getBoundingClientRect();
       const f = b.top < 0 || b.left < 0 || b.bottom > innerHeight || b.right > innerWidth ? ["Blatt ragt hinaus"] : [];
       for (const k of document.querySelectorAll(".physio-liste button, #physio-zu")) {
+        k.scrollIntoView({ block: "nearest" }); // auf kleinen Handys scrollt die Liste
         const r = k.getBoundingClientRect();
         if (r.width < 43.5 || r.height < 43.5) f.push(`${k.textContent || k.ariaLabel}: ${r.width}×${r.height}`);
         if (r.left < b.left || r.right > b.right || r.bottom > b.bottom || [...k.querySelectorAll("strong, small")].some((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > r.right - 8)) f.push(`${k.textContent || k.ariaLabel} ragt hinaus`);
@@ -281,6 +282,30 @@ test("Bewegung: das Signal läuft und kommt an; Selbstlauf an und aus; Tippen in
   assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null);
   assert.equal(await seite.evaluate(() => window.__atlas.weggenommen().length), vorher);
   assert.equal((await stand(seite)).ort, 3);
+});
+
+test("Herzschlag am Modell: das Herz wird beim Auswerfen kleiner, die Kamera bleibt, danach steht alles wie vorher", async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await starte(seite, "herzschlag");
+  const lage = () => seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const netz = v.objekte.get("cor");
+    netz.updateWorldMatrix(true, false);
+    const hoehe = v.box.clone().setFromObject(netz);
+    return { matrix: [...netz.matrix.elements], hoehe: hoehe.max.y - hoehe.min.y, mitte: (hoehe.max.y + hoehe.min.y) / 2, abstand: v.kamera.position.distanceTo(v.steuerung.target) };
+  });
+  const ruhe = await lage(); // Schritt 1 endet mit vollen Kammern
+  await gehe(seite, 3);
+  const voll = await lage();
+  await gehe(seite, 5);
+  const leer = await lage();
+  assert.ok(Math.abs(voll.hoehe - ruhe.hoehe) < 1e-6);
+  assert.ok(leer.hoehe < voll.hoehe * 0.94 && leer.hoehe > voll.hoehe * 0.9, `${leer.hoehe} statt ${voll.hoehe}`);
+  assert.ok(Math.abs(leer.mitte - voll.mitte) < 1e-4, "es schlägt um seine Mitte");
+  assert.ok(Math.abs(leer.abstand - voll.abstand) < 0.01 * voll.abstand, "die Kamera zuckt nicht mit");
+  await seite.evaluate(() => window.__atlas.physiologie.schliesse());
+  assert.deepEqual((await lage()).matrix, ruhe.matrix);
+  assert.deepEqual(konsolenfehler, []);
 });
 
 test("Bewegung reduzieren: das Endbild steht sofort", async (t) => {
