@@ -54,6 +54,8 @@ export function gelenkName(b) {
   const zusatz = /^Wirbelsäule \((.+)\)/.exec(b.gelenk);
   return zusatz ? `${name} (${zusatz[1]})` : name;
 }
+/** Kürzel wie auf den Muskelkarten: „Hüfte“, „Knie“, „OSG“. */
+export const gelenkKurz = (b) => gelenkEintrag(b)[3];
 /** Kurzer Bewegungsname ohne Klammerzusatz: „Flexion“. Mit Doppelpunkt (Zehen, Finger) bleibt der volle Name. */
 export function bewegungName(b) {
   return b.bewegung.includes(":") ? b.bewegung : b.bewegung.replace(/\s*\(.*$/, "").replace(/,.*$/, "");

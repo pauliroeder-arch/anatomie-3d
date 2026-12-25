@@ -101,15 +101,22 @@ test("Alle Hinweise nacheinander, dann ist der Knopf aus; jeder Muskel des Vorra
   const { seite } = await oeffne(t);
   await starte(seite, { aus: ["muskel:M. sartorius"] });
   const titel = () => seite.locator("#karte .wbi-frage dt").allInnerTexts();
-  for (let n = 1; n < 5; n += 1) await knopf(seite, "Nächster Hinweis").click();
-  assert.deepEqual((await titel()).map((x) => x.toLowerCase()), ["funktion", "innervation", "ansatz", "ursprung", "region"]);
+  const groesse = () => seite.locator("#karte .wbi-frage dd").evaluateAll((alle) => alle.map((d) => parseFloat(getComputedStyle(d).fontSize)));
+  assert.deepEqual(await hinweise(seite), ["Kniegelenk: Flexion"], "zuerst nur eine Bewegung");
+  for (let n = 1; n < 7; n += 1) {
+    await knopf(seite, "Nächster Hinweis").click();
+    const g = await groesse();
+    assert.equal(g.length, n + 1, "immer nur ein Hinweis mehr");
+    assert.ok(g.slice(0, -1).every((x) => x < g.at(-1)), "nur der neueste ist groß");
+  }
+  assert.deepEqual((await titel()).map((x) => x.toLowerCase()), ["hauptbewegung", "hilft mit bei", "innervation", "ansatz", "ursprung", "region", "anfangsbuchstaben"]);
   assert.equal(await knopf(seite, "Nächster Hinweis").isDisabled(), true);
   assert.equal(await seite.locator(".wbi-punkte").getAttribute("aria-label"), "noch 1 Punkt möglich");
   assert.equal(await seite.evaluate(() => document.activeElement.tagName), "H2", "der Fokus geht nicht verloren");
   // Der neueste Hinweis ist ganz im Kasten zu sehen
   const sicht = await seite.evaluate(() => {
     const r = document.querySelector(".wbi-rolle").getBoundingClientRect();
-    const d = document.querySelector(".wbi-rolle dd:last-child").getBoundingClientRect();
+    const d = document.querySelector(".wbi-hinweis:last-child dd").getBoundingClientRect();
     return d.top >= r.top - 1 && d.bottom <= r.bottom + 1;
   });
   assert.equal(sicht, true);

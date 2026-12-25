@@ -3,7 +3,7 @@
 import { schluessel } from "./pruefen.js";
 import { tagVon } from "./leitner.js";
 import { UMFELD, erstelleZeigen } from "./zeigen.js";
-import { MAX_PUNKTE, erstelleSpiel, kapitelWerBinIch, vorratAus, waehleRunde, zeilenVon } from "./werbinich.js";
+import { MAX_PUNKTE, erstelleSpiel, kapitelWerBinIch, rollenAus, vorratAus, waehleRunde, zeilenVon } from "./werbinich.js";
 
 const EBENEN = { knochen: true, muskeln: true, baender: false, nerven: false, organe: false }; // nur, was zum Raten gehört
 const STIL = `
@@ -16,9 +16,17 @@ const STIL = `
 .wbi-punkte i { width: 8px; height: 8px; border-radius: 50%; background: var(--eis); transition: background 200ms var(--aus); }
 .wbi-punkte i.aus { background: var(--haar-2); }
 .wbi-rolle dt { margin: 0 0 1px; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
-.wbi-rolle dd { margin: 0 0 9px; font-size: 15.5px; line-height: 1.35; overflow-wrap: break-word; }
+.wbi-rolle dd { white-space: pre-line; margin: 0 0 9px; font-size: 15.5px; line-height: 1.35; overflow-wrap: break-word; }
 .wbi-rolle dd:last-child { margin-bottom: 0; }
-.wbi-frage dd:last-of-type { color: var(--text); font-weight: 600; }
+.wbi-hinweis { margin: 0 0 5px; color: var(--leise); }
+.wbi-hinweis dt { display: inline; font: 600 13px/1.35 var(--ui); letter-spacing: 0; text-transform: none; }
+.wbi-hinweis dt::after { content: ": "; }
+.wbi-hinweis dd { display: inline; margin: 0; font-size: 13.5px; }
+.wbi-hinweis:last-child { margin: 0; color: var(--text); }
+.wbi-hinweis:not(:first-child):last-child { margin-top: 10px; }
+.wbi-hinweis:last-child dt { display: block; margin: 0 0 2px; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--eis); }
+.wbi-hinweis:last-child dt::after { content: none; }
+.wbi-hinweis:last-child dd { display: block; font-size: 18px; line-height: 1.3; font-weight: 600; }
 .wbi-meldung { min-height: 1.3em; margin: 8px 0 0; font-size: 14px; line-height: 1.3; color: var(--leise); }
 .wbi-meldung[data-art="tipp"] { color: var(--eis); }
 .wbi-ende { list-style: none; padding: 0; }
@@ -43,16 +51,28 @@ const STIL = `
 }
 @media (prefers-reduced-motion: reduce) { .wbi-punkte i { transition: none; } }`;
 
+const ROLLE = { hilft: " Hilft bei der Hauptbewegung nur mit.", gegen: " Arbeitet gegen die Hauptbewegung." };
 const hinweisZahl = (n) => (n === 1 ? "1 Hinweis" : `${n} Hinweisen`);
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche. */
 export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document, fenster = window, zufall = Math.random }) {
-  let alle = null; // Vorrat, einmal berechnet
+  let alle = null; // Vorrat, neu berechnet, sobald die Bewegungen geladen sind
+  let rollen = null;
+  let gerechnetMit = null;
   let lauf = null; // { aus, ohneRegion, vorher, spiel, frage, zuletzt }
   let zeigen = null;
   let zaehler = 0; // verwirft überholte Starts
   const waehleRoh = atlas.waehle;
-  const vorrat = () => (atlas.daten ? (alle ??= vorratAus(atlas.daten.strukturen)) : []);
+  function vorrat() {
+    if (!atlas.daten) return [];
+    const bewegungen = atlas.bewegung?.liste?.() ?? [];
+    if (gerechnetMit !== bewegungen.length) {
+      gerechnetMit = bewegungen.length;
+      rollen = rollenAus(bewegungen, atlas.daten.strukturen);
+      alle = vorratAus(atlas.daten.strukturen, rollen);
+    }
+    return alle;
+  }
 
   if (!dokument.getElementById("wbi-stil")) {
     const stil = dokument.createElement("style");
@@ -105,6 +125,12 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     r.setAttribute("aria-label", name);
     return r;
   }
+  /** Ein Hinweis: der neueste groß, die davor klein in einer Zeile (nur per CSS). */
+  function hinweisZeile(h) {
+    const d = neu("div", "wbi-hinweis");
+    d.append(...zeile(h));
+    return d;
+  }
   const zeile = ({ titel, text }) => [neu("dt", "", titel), neu("dd", "", text)];
 
   /** „Muskel 2 von 5“ und fünf Lichter: so viele Punkte gibt es jetzt noch (oder gab es). */
@@ -132,7 +158,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     });
     f.hinweise.setAttribute("aria-live", "polite");
     f.meldung.setAttribute("role", "status");
-    f.hinweise.append(...zeile(a.hinweise[0]));
+    f.hinweise.append(hinweisZeile(a.hinweise[0]));
     f.mehr.disabled = !a.mehr;
     zeigeKarte("frage", [kopf("Wer bin ich?", { unter: f.stand }), f.hinweise, f.meldung, aktionen(f.mehr, knopf("Weiß ich nicht", () => (lauf.spiel.weissNicht(), loese())))]);
     atlas.quizUeberblick(true); // immer die ganze Figur: Der Blick verrät nichts
@@ -159,9 +185,9 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
   function zeigeHinweis() {
     const { frage: f, spiel } = lauf;
     const a = spiel.aktuell();
-    const [titel, text] = zeile(a.hinweise.at(-1));
-    f.hinweise.append(titel, text);
-    f.hinweise.scrollTop = titel.offsetTop - f.hinweise.offsetTop;
+    const neuer = hinweisZeile(a.hinweise.at(-1));
+    f.hinweise.append(neuer);
+    f.hinweise.scrollTop = neuer.offsetTop - f.hinweise.offsetTop;
     const s = standJetzt(a);
     f.stand.replaceWith(s);
     f.stand = s;
@@ -184,7 +210,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
       atlas.viewer.zeigeMarkierung(); // keine Warnfarbe: Der Tipp war gut
       zeigeHinweis();
       melde(`${name}: Passt auch, noch ein Hinweis.`, "tipp");
-    } else if (art) melde(art === "anderes" ? `Das ist: ${name}. Gesucht ist ein Muskel.` : `Das ist: ${name}.`, "tipp");
+    } else if (art) melde(art === "anderes" ? `Das ist: ${name}. Gesucht ist ein Muskel.` : `Das ist: ${name}.${ROLLE[lauf.spiel.rolleBei(atlas.struktur(id))] ?? ""}`, "tipp");
   }
 
   // ---------- Auflösung und Ende ----------
@@ -242,7 +268,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     const auswahl = vorrat().filter((e) => atlas.viewer.objekte.has(e.struktur.id) && (!lauf.aus || lauf.aus.has(e.schluessel)));
     const fragen = waehleRunde(auswahl, { karte: fortschritt.karte, tag: tagVon(fortschritt.jetzt()), zuletzt: lauf.zuletzt, zufall });
     if (!fragen.length) return beende(), false;
-    lauf.spiel = erstelleSpiel(fragen, { ohneRegion: lauf.ohneRegion });
+    lauf.spiel = erstelleSpiel(fragen, { ohneRegion: lauf.ohneRegion, rollen });
     stelleFrage();
     return true;
   }

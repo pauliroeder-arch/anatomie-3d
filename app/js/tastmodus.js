@@ -82,6 +82,7 @@ const STIL = `
 .tast-aktionen button { min-height: 44px; }
 .tast-haupt { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
 .tast-haupt:hover { background: #a9dcf8; }
+.tast-haupt:disabled { opacity: .45; background: var(--eis); cursor: default; }
 .tast-karte-abschnitt { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--haar); }
 .tast-karte-abschnitt h3.tast-titel { margin: 0; font: 600 15px/1.3 var(--ui); color: var(--eis); }
 :is(.heute-zeile, .heute-gruppe):is([data-ebene="tasten"], [data-ebene="ansaetze"], [data-ebene="werbinich"]) { --ton: var(--eis); }

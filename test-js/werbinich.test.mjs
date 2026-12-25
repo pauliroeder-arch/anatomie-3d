@@ -2,12 +2,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { erstelleSpiel, hinweiseVon, kapitelWerBinIch, noteFuer, passtAuf, punkteFuer, verraet, vorratAus, waehleRunde, zeilenVon } from "../app/js/werbinich.js";
+import { MIN_HINWEISE, erstelleSpiel, hinweiseVon, kapitelWerBinIch, noteFuer, passtAuf, punkteFuer, rollenAus, verraet, vorratAus, waehleRunde, zeilenVon } from "../app/js/werbinich.js";
+import { normalisiereBewegungen } from "../app/js/bewegung.js";
 import { wirdGefragt } from "../app/js/quiz.js";
 import { istZeigbar } from "../app/js/schritte.js";
 
 const { strukturen } = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
-const VORRAT = vorratAus(strukturen);
+const bewegungen = normalisiereBewegungen(JSON.parse(await readFile(new URL("../app/data/bewegungen.json", import.meta.url), "utf8")));
+const rollen = rollenAus(bewegungen, strukturen);
+const VORRAT = vorratAus(strukturen, rollen);
 const muskel = (id) => strukturen.find((s) => s.id === id);
 const eintrag = (id) => VORRAT.find((e) => e.struktur.id === id);
 const felder = (id) => eintrag(id)?.hinweise.map((h) => h.feld).join(" ");
@@ -19,13 +22,55 @@ test("Vorrat: nur gefragte, zeigbare Muskeln, je Paar einer, fast das ganze Skri
   for (const id of ["tendo-calcaneus-r", "tractus-iliotibialis-r"]) assert.equal(eintrag(id), undefined, "Sehnen sind keine Muskeln");
 });
 
-test("Hinweise stehen wörtlich auf der Karte, in der Reihenfolge Funktion, Innervation, Ansatz, Ursprung, Region", () => {
-  assert.equal(felder("psoas-major-r"), "funktion I A U region");
+const REIHE = ["haupt", "weitere", "hilft", "funktion", "merkmal", "I", "A", "U", "region", "buchstaben"];
+test("Reihenfolge: erst die Hauptbewegung, dann weitere, dann Mithilfe, danach die Karte; nie weniger als vier Hinweise", () => {
+  assert.equal(felder("psoas-major-r"), "haupt hilft I A U region buchstaben");
+  assert.ok(felder("semitendinosus-r").startsWith("haupt weitere "));
+  assert.equal(felder("pectineus-r").split(" ")[0], "hilft", "nur Mithelfer");
   for (const { struktur, hinweise } of VORRAT) {
-    const reihe = hinweise.map((h) => ["funktion", "I", "A", "U", "region"].indexOf(h.feld));
-    assert.deepEqual(reihe, [...reihe].sort(), struktur.id);
-    for (const { feld, text } of hinweise) assert.ok(feld === "region" ? struktur.region === text : struktur.kern.some((z) => z.includes(text)), `${struktur.id}: ${text}`);
+    const reihe = hinweise.map((h) => REIHE.indexOf(h.feld));
+    assert.deepEqual(reihe, [...reihe].sort((a, b) => a - b), struktur.id);
+    assert.ok(hinweise.length >= MIN_HINWEISE, struktur.id);
+    assert.ok(hinweise.every((h) => h.text.length <= 180), `${struktur.id}: kurz genug`);
   }
+});
+
+test("Der erste Hinweis nennt genau eine Bewegung, die Rollen stimmen mit den Bewegungen überein", () => {
+  const text = (id, feld) => eintrag(id).hinweise.find((h) => h.feld === feld)?.text;
+  assert.equal(text("psoas-major-r", "haupt"), "Hüftgelenk: Flexion");
+  assert.equal(text("gluteus-medius-r", "haupt"), "Hüftgelenk: Abduktion", "erster Rang in Datenreihenfolge");
+  assert.equal(text("gluteus-maximus-r", "weitere"), "Hüftgelenk: Außenrotation");
+  assert.equal(text("gluteus-maximus-r", "hilft"), "Hüftgelenk: Abduktion, Adduktion");
+  assert.equal(text("psoas-major-r", "hilft").split("\n").length, 2, "je Gelenk eine Zeile");
+  const nachId = new Map(bewegungen.map((b) => [b.id, b]));
+  for (const { struktur, hinweise } of VORRAT) {
+    for (const h of hinweise.filter((x) => x.ids)) {
+      if (h.feld === "haupt") assert.equal(h.ids.length, 1, struktur.id);
+      for (const id of h.ids) {
+        const dabei = (liste) => liste.some((i) => muskel(i)?.latein === struktur.latein);
+        assert.ok(dabei(h.feld === "hilft" ? nachId.get(id).synergisten : nachId.get(id).agonisten), `${struktur.id}: ${id}`);
+      }
+    }
+  }
+});
+
+test("Kartenhinweise stehen wörtlich auf der Karte, nur gekürzt und ohne Quellenkürzel", () => {
+  const ohneQuelle = (z) => z.replace(/\s*\([^()]*\b(?:DC|WP|Kenhub|Abschnitt)\b[^()]*\)/g, "");
+  for (const { struktur, hinweise } of VORRAT) {
+    for (const { feld, text, ids } of hinweise) {
+      if (ids || feld === "buchstaben") continue;
+      const t = text.replace(/ …$/, "").replace(/^wirkt /, "");
+      assert.ok(feld === "region" ? struktur.region === text : struktur.kern.some((z) => ohneQuelle(z).includes(t)), `${struktur.id}: ${text}`);
+    }
+  }
+});
+
+test("Ohne Bewegung in den Daten: die Funktion Satz für Satz, ohne Quellenstreit", () => {
+  assert.equal(felder("psoas-major-r").includes("funktion"), false);
+  const opponens = eintrag("opponens-digiti-minimi-r").hinweise.filter((h) => h.feld === "funktion");
+  assert.equal(opponens.length, 1);
+  assert.ok(!/DC|Literatur/.test(opponens[0].text));
+  assert.ok(VORRAT.some((e) => e.hinweise.filter((h) => h.feld === "funktion").length > 1));
 });
 
 test("Hinweise, die den eigenen Namen oder die eigene Gruppe nennen, fallen weg", () => {
@@ -34,13 +79,12 @@ test("Hinweise, die den eigenen Namen oder die eigene Gruppe nennen, fallen weg"
   weg("subscapularis-r", "I"); // Nn. subscapulares
   weg("supraspinatus-r", "U"); // Fossa supraspinata
   weg("obturatorius-internus-r", "U"); // Foramen obturatum
-  weg("tensor-fasciae-latae-r", "funktion"); // spannt die Fascia lata
   weg("biceps-brachii-caput-longum-r", "A"); // Aponeurosis musculi bicipitis
   weg("adductor-longus-r", "region"); // Adduktoren
   weg("flexor-digitorum-profundus-r", "region"); // Unterarmmuskeln (Flexoren)
-  weg("deltoideus-acromialis-r", "funktion"); // nennt die Schwesterteile Pars clavicularis und Pars spinalis
-  weg("gastrocnemius-r", "funktion"); // Triceps surae
-  weg("extensor-pollicis-longus-r", "funktion"); // „kräftigster Daumenstrecker“ ist der deutsche Name
+  const schwestern = strukturen.filter((x) => x.latein.startsWith("M. deltoideus,"));
+  assert.ok(verraet(zeilenVon(muskel("deltoideus-acromialis-r")).funktion, muskel("deltoideus-acromialis-r"), schwestern)); // nennt Pars clavicularis und Pars spinalis
+  for (const id of ["tensor-fasciae-latae-r", "gastrocnemius-r", "extensor-pollicis-longus-r"]) assert.ok(verraet(zeilenVon(muskel(id)).funktion, muskel(id)), id); // Fascia lata, Triceps surae, Daumenstrecker
   // … aber nicht mehr als nötig
   assert.ok(!verraet("Supination des Unterarms", muskel("supinator-r")), "die Funktion ist der Hinweis, nicht der Name");
   assert.ok(!verraet("hebt die Scapula nach kraniomedial", muskel("levator-scapulae-r")));
@@ -58,10 +102,11 @@ test("Kein Hinweis im Vorrat enthält den lateinischen Eigennamen", () => {
 });
 
 test("Passt auch: gleiche und enthaltene Kartenzeilen, Segmente, aber nicht zusammengewürfelte Satzteile", () => {
-  const passt = (von, auf, n) => passtAuf(muskel(auf), eintrag(von).hinweise.slice(0, n));
-  assert.ok(passt("rhomboideus-major-r", "rhomboideus-minor-r", 2));
-  assert.ok(!passt("rhomboideus-major-r", "rhomboideus-minor-r", 3), "der Ansatz trennt sie");
-  assert.ok(passt("vastus-intermedius-r", "vastus-medialis-r", 2), "Knie: Extension steht auch dort");
+  const passt = (von, auf, n) => passtAuf(muskel(auf), eintrag(von).hinweise.slice(0, n), rollen);
+  assert.ok(passt("rhomboideus-major-r", "rhomboideus-minor-r", 3));
+  assert.ok(!passt("rhomboideus-major-r", "rhomboideus-minor-r", 4), "der Ansatz trennt sie");
+  assert.ok(passt("vastus-intermedius-r", "vastus-medialis-r", 2), "gleiche Hauptbewegung, gleicher Nerv");
+  assert.ok(!passt("psoas-major-r", "sartorius-r", 1), "wer nur mithilft, passt nicht zur Hauptbewegung");
   assert.ok(passt("vastus-intermedius-r", "rectus-femoris-r", 1));
   assert.ok(!passt("vastus-intermedius-r", "gluteus-maximus-r", 1), "Hüfte: Extension ist nicht Knie: Extension");
   assert.ok(!passt("triceps-brachii-caput-mediale-r", "extensor-carpi-radialis-longus-r", 1), "Extension im Handgelenk, Flexion im Ellenbogen");
@@ -76,7 +121,7 @@ test("Alle Hinweise zusammen passen auf keinen anderen Muskel, auch ohne die Reg
   for (const { struktur, hinweise } of VORRAT) {
     const ohne = hinweise.filter((h) => h.feld !== "region");
     assert.ok(ohne.length && hinweise.length >= 2, struktur.id);
-    assert.deepEqual(alle.filter((s) => s.latein !== struktur.latein && passtAuf(s, ohne)).map((s) => s.id), [], struktur.id);
+    assert.deepEqual(alle.filter((s) => s.latein !== struktur.latein && passtAuf(s, ohne, rollen)).map((s) => s.id), [], struktur.id);
   }
 });
 
@@ -97,27 +142,30 @@ test("Runde: erst Fälliges, dann Neues aus dem Skript, dann Neues darüber hina
   assert.equal(waehleRunde(VORRAT, { karte: () => null, tag: 1 }).length, 5);
 });
 
-test("Punkte und Lernstand: je weniger Hinweise, desto mehr; „gut“ nur auf Anhieb mit höchstens zwei", () => {
+test("Punkte und Lernstand: „gut“ nur auf Anhieb, mit den Bewegungen und höchstens einer weiteren Angabe", () => {
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(punkteFuer), [5, 4, 3, 2, 1, 1]);
-  assert.equal(noteFuer({ gewusst: true, hinweise: 2, fehl: 0 }), "gut");
-  assert.equal(noteFuer({ gewusst: true, hinweise: 3, fehl: 0 }), "schwer");
-  assert.equal(noteFuer({ gewusst: true, hinweise: 1, fehl: 1 }), "schwer");
-  assert.equal(noteFuer({ gewusst: false, hinweise: 1, fehl: 0 }), "nochmal");
+  assert.equal(noteFuer({ gewusst: true, felder: ["haupt", "weitere", "hilft", "I"], fehl: 0 }), "gut");
+  assert.equal(noteFuer({ gewusst: true, felder: ["haupt", "hilft", "I", "A"], fehl: 0 }), "schwer");
+  assert.equal(noteFuer({ gewusst: true, felder: ["funktion", "funktion", "I"], fehl: 0 }), "gut");
+  assert.equal(noteFuer({ gewusst: true, felder: ["haupt"], fehl: 1 }), "schwer");
+  assert.equal(noteFuer({ gewusst: false, felder: ["haupt"], fehl: 0 }), "nochmal");
 });
 
 test("Ablauf: Hinweise, „Passt auch“ schenkt den nächsten, Fehltipps kosten keine Punkte, links zählt wie rechts", () => {
-  const spiel = erstelleSpiel([eintrag("rhomboideus-major-r"), eintrag("sartorius-r")]);
+  const spiel = erstelleSpiel([eintrag("rhomboideus-major-r"), eintrag("sartorius-r")], { rollen });
   assert.deepEqual([spiel.aktuell().nr, spiel.aktuell().von, spiel.aktuell().hinweise.length, spiel.aktuell().moeglich], [1, 2, 1, 5]);
   assert.equal(spiel.tippe(muskel("femur-r")), "anderes");
   assert.equal(spiel.tippe(muskel("rhomboideus-minor-l")), "passt");
   assert.deepEqual([spiel.aktuell().hinweise.length, spiel.aktuell().moeglich], [2, 5], "geschenkt");
   assert.equal(spiel.tippe(muskel("deltoideus-spinalis-r")), "fehl");
+  assert.deepEqual(["pectoralis-minor-r", "deltoideus-spinalis-r"].map((id) => spiel.rolleBei(muskel(id))), ["gegen", null]);
   assert.equal(spiel.hinweis(), true);
   assert.equal(spiel.aktuell().moeglich, 4);
+  assert.equal(spiel.tippe(muskel("rhomboideus-minor-l")), "passt", "auch der Nerv ist gleich");
   assert.equal(spiel.tippe(muskel("rhomboideus-minor-r")), "fehl", "der Ansatz trennt sie");
   assert.equal(spiel.tippe(muskel("rhomboideus-major-l")), "treffer");
   const { ergebnis } = spiel.aktuell();
-  assert.deepEqual([ergebnis.gewusst, ergebnis.hinweise, ergebnis.punkte, ergebnis.note, ergebnis.kapitel], [true, 3, 4, "schwer", "muskeln|Schultergürtelmuskeln"]);
+  assert.deepEqual([ergebnis.gewusst, ergebnis.hinweise, ergebnis.punkte, ergebnis.note, ergebnis.kapitel], [true, 4, 4, "schwer", "muskeln|Schultergürtelmuskeln"]);
   assert.deepEqual([spiel.hinweis(), spiel.tippe(muskel("sartorius-r")), spiel.weissNicht()], [false, null, null], "schon aufgelöst");
   assert.equal(spiel.weiter(), true);
   while (spiel.hinweis());
@@ -128,11 +176,11 @@ test("Ablauf: Hinweise, „Passt auch“ schenkt den nächsten, Fehltipps kosten
   const { punkte, zeilen } = spiel.uebersicht();
   assert.deepEqual([punkte, zeilen.map((z) => z.gewusst)], [4, [true, false]]);
 });
-const zeilenZahl = (id) => hinweiseVon(muskel(id)).length;
+const zeilenZahl = (id) => hinweiseVon(muskel(id), { rollen }).length;
 
 test("Ist die Region schon bekannt (Kapitel), ist sie kein Hinweis mehr", () => {
   const spiel = erstelleSpiel([eintrag("sartorius-r")], { ohneRegion: true });
   while (spiel.hinweis());
-  assert.deepEqual(spiel.aktuell().hinweise.map((h) => h.feld), ["funktion", "I", "A", "U"]);
+  assert.deepEqual(spiel.aktuell().hinweise.map((h) => h.feld), ["haupt", "hilft", "I", "A", "U", "buchstaben"]);
   assert.equal(Object.keys(zeilenVon(muskel("sartorius-r"))).length, 5);
 });
