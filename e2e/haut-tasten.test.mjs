@@ -75,6 +75,8 @@ for (const [name, mass] of Object.entries(GERAETE)) {
     await seite.touchscreen.tap(ort.x, ort.y);
     await seite.locator('#karte[data-tast="ergebnis"]').waitFor();
     assert.match(await seite.locator("#karte .tast-ergebnis").innerText(), /Sehr gut[\s\S]*0,\d cm daneben/);
+    assert.match(await seite.evaluate(() => document.activeElement.textContent), /^(Weiter|Fertig)$/, "mit Enter geht es weiter");
+    await seite.locator("#karte [role=status]", { hasText: /^Sehr gut\. 0,\d cm daneben\.$/ }).waitFor({ state: "attached" });
     await seite.locator("#karte .tast-aktionen button", { hasText: "Nochmal" }).click();
     await seite.locator('#karte[data-tast="frage"]').waitFor();
     await seite.waitForTimeout(400);

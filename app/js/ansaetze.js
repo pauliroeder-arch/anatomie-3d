@@ -84,7 +84,7 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
     titel.lang = "la";
     const fertig = neu("button", "leise-knopf", "Fertig");
     fertig.type = "button";
-    fertig.addEventListener("click", () => beende());
+    fertig.addEventListener("click", () => (beende(), holeInsBild(struktur.id)));
     kopf.append(titel, fertig);
     const liste = neu("dl");
     for (const art of ["u", "a"]) {
@@ -138,6 +138,12 @@ export function erstelleAnsaetze({ atlas, dokument, ladeModell, isoliereZurueck 
       if (mein === zaehler) stand.textContent = "Die Flächen konnten nicht geladen werden. Bitte später noch einmal versuchen.";
       return false;
     }
+  }
+
+  /** Die Karte ist wieder da und kann den Muskel verdecken: Dann rückt er darüber. Steht er schon frei, bleibt der Blick. */
+  function holeInsBild(id) {
+    const rahmen = atlas.auswahl?.() === id && atlas.viewer?.rahmenVonObjekten?.([id]);
+    if (rahmen && !atlas.viewer.liegtFrei(rahmen)) atlas.viewer.fliegeZu(rahmen);
   }
 
   /** Zurück zur normalen Ansicht; die Muskelkarte kommt wieder (außer mit `karteZeigen: false`). */

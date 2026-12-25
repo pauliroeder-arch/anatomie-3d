@@ -9,6 +9,7 @@ import {
 
 const DURCHBLICK = 0.1; // Deckkraft in der Auflösung: der Knochen darunter ist kurz zu sehen
 const DURCHBLICK_MS = 2600;
+const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
 // Blick auf die Gegend, ohne die Stelle zu verraten: Mitte und Radius je Region (Meter, App-Koordinaten).
 export const GEGEND = {
   Becken: [[0, 0.93, 0], 0.24], Femur: [[0, 0.76, 0], 0.27], Knie: [[0, 0.45, 0], 0.2], Unterschenkel: [[0, 0.3, 0], 0.27],
@@ -282,14 +283,15 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     h.append(t, x);
     return h;
   };
-  function zeigeKarte(art, kinder, beiSchliessen = () => beende()) {
+  /** `fokus`: Was in der Karte den Fokus bekommt. */
+  function zeigeKarte(art, kinder, beiSchliessen = () => beende(), fokus = "h2") {
     ui.tastKarte.zeige((karte) => {
       karte.replaceChildren(...kinder);
       karte.dataset.tast = art;
     }, beiSchliessen);
     const k = dokument.getElementById("karte");
     k.scrollTop = 0;
-    k.querySelector("h2")?.focus({ preventScroll: true });
+    k.querySelector(fokus)?.focus({ preventScroll: true });
   }
 
   function blickAuf(eintrag) {
@@ -355,16 +357,19 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
 
     const ergebnis = neu("p", "tast-ergebnis");
     ergebnis.dataset.richtig = urteil.richtig ? "ja" : "nein";
-    ergebnis.setAttribute("role", "status");
     ergebnis.append(neu("strong", "", urteil.text), neu("span", "", tipp ? `${cmText(urteil.cm)} cm daneben` : eintrag.name));
     if (urteil.statt) ergebnis.append(neu("span", "tast-statt", `Näher an: ${urteil.statt.name}`));
+    const ansage = neu("p", "nur-vorlesen"); // der Fokus geht auf „Weiter“, darum eigens angesagt
+    ansage.setAttribute("role", "status");
+    const satz = [...ergebnis.children].map((x) => x.textContent);
+    fenster.setTimeout(() => (ansage.textContent = `${satz.join(". ")}.`), ANSAGE_MS);
     const aktionen = neu("div", "tast-aktionen");
     const weiter = runde.i + 1 < runde.fragen.length;
     aktionen.append(
       knopf("Nochmal", () => stelleFrage()),
       knopf(weiter ? "Weiter" : "Fertig", () => (weiter ? ((runde.i += 1), stelleFrage()) : abschluss()), "tast-haupt"),
     );
-    zeigeKarte("ergebnis", [kopf(eintrag.name), ergebnis, aktionen, texte(eintrag)]);
+    zeigeKarte("ergebnis", [kopf(eintrag.name), ergebnis, ansage, aktionen, texte(eintrag)], undefined, ".tast-haupt");
     atlas.viewer.rueckeInsFreie(ziel);
   }
 

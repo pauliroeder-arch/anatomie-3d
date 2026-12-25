@@ -7,6 +7,7 @@ import { waehleRunde } from "./werbinich.js";
 const MITTE = [0, 1, 0]; // in der Mittelebene des Körpers: Auch von weitem verrät der Ort die Seite nicht
 const VORN = [0, 0.08, 1];
 const HEIM_MS = 900;
+const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
 const UMKREIS = 0.2; // m: so viel Skelett ist nach der Auflösung mindestens um den Knochen zu sehen
 const STIL = `
 :is(.heute-zeile, .heute-gruppe)[data-ebene="seiten"] { --ton: var(--eis); }
@@ -132,12 +133,15 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
       }
     }
     const ergebnis = neu("p", "tast-ergebnis");
-    ergebnis.setAttribute("role", "status");
     if (antwort) ergebnis.dataset.richtig = richtig ? "ja" : "nein";
     ergebnis.append(neu("strong", "", !antwort ? "Hier sitzt er" : richtig ? "Genau" : "Noch nicht"), neu("span", "", `${struktur.latein}, ${seite === "rechts" ? "rechte" : "linke"} Körperseite`));
+    const ansage = neu("p", "nur-vorlesen"); // der Fokus geht auf „Weiter“, darum eigens angesagt
+    ansage.setAttribute("role", "status");
+    const satz = [...ergebnis.children].map((x) => x.textContent).join(". ");
+    fenster.setTimeout(() => (ansage.textContent = `${satz}.`), ANSAGE_MS);
     const weiter = runde.i + 1 < runde.fragen.length;
     zeigeKarte("ergebnis", [
-      kopf("Rechts oder links?", stand()), ergebnis,
+      kopf("Rechts oder links?", stand()), ergebnis, ansage,
       neu("p", "tast-leise", "Von vorn gesehen: Die rechte Körperseite ist links im Bild."),
       reihe("tast-aktionen", knopf("Nochmal", () => stelleFrage()), knopf(weiter ? "Weiter" : "Fertig", () => (weiter ? ((runde.i += 1), stelleFrage()) : abschluss()), "tast-haupt")),
     ], ".tast-haupt");

@@ -70,6 +70,8 @@ test("Tipp auf „Am Knochen“: Flächen der richtigen Seite, Legende mit Karte
   assert.equal(await leiste(seite).count(), 0);
   assert.equal(await seite.locator("#karte h2").innerText(), "M. iliacus");
   await seite.waitForFunction(() => window.__atlas.viewer.szene.getObjectByName("ansaetze").children.length === 0);
+  // Die Karte ist zurück und verdeckt den Muskel nicht
+  await seite.waitForFunction(() => { const v = window.__atlas.viewer; return v.liegtFrei(v.rahmenVonObjekten(["iliacus-l"])); }, null, { timeout: 5000 });
   const danach = await szene(seite);
   assert.ok(danach.andereMuskeln > 100);
   assert.equal(danach.deckkraft["os-coxae-r"], 1);
