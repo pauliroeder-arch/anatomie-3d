@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 25.12.2026, 23:10 Uhr (live ist `0d85baa`; was danach gebaut wurde, steht unter „Danach“ und braucht vor dem Live-Stellen ein neues Ja).
+Stand: 25.12.2026, 23:10 Uhr (live ist `0d85baa`; was danach gebaut wurde, steht unter „Nächstes Paket“ und braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -26,11 +26,11 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Danach (gebaut, noch nicht live)
+### Nächstes Paket (gebaut bis `ab02ff2`, wartet auf ein Ja)
 - **Fall und Tasten im Prüfungsgespräch** (Entwurf `2026-12-25-fall-und-tasten-design.md`, `app/js/fallfragen.js`, `526aa8d`): Ein Fall eröffnet, einmal heißt es „Wo tasten Sie …?“.
 - **iPad quer:** Prüfungs- und Vergleichsblatt stehen ab 900 px neben dem Modell (`1a3739b`).
 - **Körper-Puzzle, Faseraufbau** (Wunsch 25.12., Entwurf `2026-12-25-faserbau-design.md`, `app/js/faserbau.js`, `viewer.baueAuf`/`beendeBau`, `b21f90e`): Ein genannter Muskel entsteht beim Aufbauen aus Fasern (echte Faserrichtung aus dem Modell) und fliegt an seinen Platz, gut zwei Sekunden. Nächster Name oder Tipp aufs Modell kürzt ab; bei „Bewegung reduzieren“ und beim Abbauen ohne Animation. Auf einem echten iPhone ungetestet.
-- **Vor dem Paket:** voller Browserlauf auf dem neuen Stand.
+- **Geprüft:** npm 771/771, Python 612/612, Browser 801/801 in 61 Dateien: voller Lauf auf `43a15b8` 800 grün, einer rot, weil er vor dem nächsten Bild nach den Hautmarkern sah; er wartet jetzt (`ab02ff2`, nur Test und Übergabe geändert) und ist sechsmal grün wiederholt. Seite 2.014.729 Bytes, Modelle unverändert. Auf einem echten iPhone ungetestet.
 
 ### Live seit 25.12., 23:07 Uhr (Ja „Neues Paket live stellen“, damit verbraucht)
 **Aus Commit `0d85baa`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Startbildschirm, Liste der Erklärungen, Weiblich, Puzzle über die Knöpfe, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
