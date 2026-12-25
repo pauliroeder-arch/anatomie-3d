@@ -52,7 +52,6 @@ await mitApp(async ({ browser, server }) => {
   const uniq = new Map(alle.map((x) => [x.el + x.px + x.w, x]));
   const v = [...uniq.values()];
   aus.schrift = { gemessen: v.length, groessenVerteilung: Object.fromEntries([...new Set(v.map((x) => x.px))].sort((a, b) => a - b).map((p) => [p + "px", v.filter((x) => x.px === p).length])), gewichte: [...new Set(v.map((x) => x.w))].sort(), kleinUnter12: v.filter((x) => x.px < 12).map((x) => `${x.el} ${x.px}px/${x.w} „${x.t}“`), kleinUnter14Duenn: v.filter((x) => x.px < 14 && x.w < 500).map((x) => `${x.el} ${x.px}px/${x.w} „${x.t}“`), familien: [...new Set(v.map((x) => x.fam))] };
-  aus.schrift.schriftGeladen = await seite.evaluate(() => document.fonts.check('16px "Literata"'));
   await kontext.close();
 });
 speichere("05-designregeln", aus);
