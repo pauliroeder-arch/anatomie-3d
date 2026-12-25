@@ -167,7 +167,7 @@ test("Kapitel-Tipp startet das Kapitel-Quiz; „Nächste 10“ bleibt im Kapitel
   // zurück im Blatt: das Kapitel ist voll, die zuletzt geübte Runde steht unter „Weiter mit …“
   await seite.locator("#quiz-an").uncheck(); // das Quiz aus: der Chip ist wieder da
   await oeffneBlatt(seite);
-  assert.match(await seite.locator(`#heute [data-kapitel="${kapitelId}"]`).innerText(), new RegExp(`${imKapitel.size} von ${imKapitel.size} sicher`));
+  assert.match(await seite.locator(`#heute [data-kapitel="${kapitelId}"]`).innerText(), new RegExp(`${imKapitel.size} von ${imKapitel.size}\\s+sicher`));
   assert.match(await seite.locator(".heute-zeile.weiter").innerText(), new RegExp(`^Weiter mit ${KNOCHEN[0].region}$`));
   sauber(g);
 });

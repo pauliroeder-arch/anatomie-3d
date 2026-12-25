@@ -1054,7 +1054,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .quiz-ende-runde:not(.haupt) { display: none; } /* „Abfrage beenden“ steht schon in der Leiste darüber */
   .karte[data-quiz="ende"] .quiz-fuss .quiz-knoepfe { flex: 1 1 auto; flex-wrap: wrap; }
   .griff { display: none; }
-  .karte h2 { font-size: 24px; }
+  .karte h2 { font-size: 22px; }
+  .karte[data-quiz="frage"] h2 { font-size: 18px; line-height: 1.2; } /* lange Muskelnamen: höchstens drei Zeilen, sonst rollt das Blatt */
   .ebenen { left: var(--sq-links); right: auto; top: var(--sicher-oben); bottom: var(--sq-rand); width: var(--sq-dock); display: block; }
   .dock-leiste { --dock-rund: 22px; grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: minmax(0, 1fr); width: 100%; height: 100%; padding: 3px 4px; }
   .dock-form { left: 0; top: 0; right: calc(var(--woelb) * -1); bottom: 0; }
