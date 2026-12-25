@@ -322,10 +322,6 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
         atlas.puzzle?.bereit() && kachel("puzzle", "Körper-Puzzle", "Aufbauen oder abbauen", "puzzle-zeile", "puzzle"),
       ]),
     ].filter(Boolean));
-    // Physiologie-Lektionen (Entwurf, nur mit `?physio`)
-    for (const l of atlas.physiologie?.liste() ?? []) {
-      teile.push(abschnitt("Physiologie", zeile({ titel: bau("strong", "", `Physiologie: ${l.titel}`), sub: l.kurz, klasse: "physio-zeile", name: `physio-${l.id}`, aktion: () => atlas.physiologie.oeffne(l.id) })));
-    }
     // Schwächen nur aus echten Antworten
     const schwach = schwaechen(d.heute, meineKapitel(), d.jetzt);
     if (schwach.length) {

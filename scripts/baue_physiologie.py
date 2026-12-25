@@ -1,4 +1,4 @@
-"""Baut app/data/physiologie.json aus content/physiologie.toml (Physiologie-Lektionen, Entwurf hinter `?physio`).
+"""Baut app/data/physiologie.json aus content/physiologie.toml („Erklärungen“ in der App).
 
 Aufruf: .venv/bin/python -I scripts/baue_physiologie.py        (schreibt die Datei)
         .venv/bin/python -I scripts/baue_physiologie.py --pruefe  (Exitcode 1, wenn die Datei veraltet ist)

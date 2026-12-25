@@ -240,10 +240,8 @@ test("Quiz, Tast-Übung, Fälle, mündliche Prüfung und Bewegungen: Gefäße we
   assert.deepEqual(geraet.konsolenfehler, []);
 });
 
-test("Physiologie-Lektion (?physio): Gefäße weg, danach wieder da; ein gewähltes kommt mit Karte zurück", { timeout: 120_000 }, async (t) => {
+test("Erklärungen: Gefäße weg, danach wieder da; ein gewähltes kommt mit Karte zurück", { timeout: 120_000 }, async (t) => {
   const { seite: s, konsolenfehler } = await neu(t);
-  await s.addInitScript(() => location.search || history.replaceState(null, "", "?physio"));
-  await s.reload();
   await s.waitForFunction(() => window.__atlas?.physiologie?.liste().length);
   await s.evaluate(() => window.__atlas.bereit.then(() => true));
   await s.evaluate(() => window.__atlas.waehle("aorta"));

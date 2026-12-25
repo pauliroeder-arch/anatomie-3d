@@ -102,7 +102,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   haus.addEventListener("click", oeffne);
   el("startseite-modell").addEventListener("click", () => schliesse());
   el("startseite-ueben").addEventListener("click", (e) => gehe(e.currentTarget, () => atlas.heute, () => atlas.heute.oeffne()));
-  el("startseite-erklaerungen").addEventListener("click", (e) => gehe(e.currentTarget, () => atlas.physiologie, () => atlas.physiologie.oeffne(atlas.physiologie.liste()[0].id)));
+  el("startseite-erklaerungen").addEventListener("click", (e) => gehe(e.currentTarget, () => atlas.physiologie, () => atlas.physiologie.oeffneListe({ beiSchluss: oeffne })));
   el("startseite-info").addEventListener("click", () => el("quellen-knopf").click());
   // Ein Tipp auf das Modell selbst meint das Modell.
   seite.addEventListener("click", (e) => e.target === seite && schliesse());

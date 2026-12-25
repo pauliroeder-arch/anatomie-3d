@@ -1,14 +1,17 @@
-# Physiologie-Lektionen (Entwurf, erscheinen nur mit `?physio` in der Adresse).
+# „Erklärungen“: kurze Filme in Schritten (Startbildschirm → Erklärungen).
 # Gebaut nach app/data/physiologie.json: .venv/bin/python -I scripts/baue_physiologie.py
 # Prüfung der Daten: test-js/physiologie.test.mjs (Quelle je Schritt, höchstens zwei Sätze, jede ID mit Form im Modell).
 #
+# Felder je [[lektion]]: gruppe = Überschrift in der Übersicht; ablauf = Name der fünf Stationen für Vorlesehilfen;
+#   bild_gross = true, wenn die Zeichnung wichtiger ist als das Modell.
 # Felder je [[lektion.schritt]]:
 #   station   0 = noch keine, 1–5 = Station im Reflexbogen, 6 = alle fünf
 #   zeigen    Knoten im 3D-Modell; GROSSBUCHSTABEN = Gruppe aus [lektion.gruppen]
 #   hervor    davon eisblau hervorgehoben; ring = kleine Struktur mit Ring (optional)
 #   rahmen, richtung, rand   Kamera: viewer.fliegeZuAus(rahmenVonObjekten(rahmen), richtung, { rand })
-#   schema    Zeichnung im Blatt: knie | spindel | bogen | querschnitt (app/js/physiologie-schema.js)
-#   bewegung  was sich darin bewegt (zustand() in derselben Datei)
+#   schema    Zeichnung im Blatt: knie | spindel | bogen | querschnitt (app/js/physiologie-reflex.js),
+#             arm | aufbau | endplatte | filamente | sarkomer (app/js/physiologie-muskel.js)
+#   bewegung  was sich darin bewegt (BEWEGUNGEN in derselben Datei)
 #   namen     Beschriftungen der Zeichnung: Ort in der Zeichnung = Text
 #   bild      Beschreibung der Zeichnung für Vorlesehilfen
 #   dauer     Länge der Bewegung in ms
@@ -21,6 +24,8 @@
 id = "patellarsehnenreflex"
 titel = "Patellarsehnenreflex"
 kurz = "Vom Schlag auf die Sehne bis zur Kniestreckung, in 8 Schritten"
+gruppe = "Muskeln und Nerven"
+ablauf = "Reflexbogen"
 
 [lektion.gruppen]
 QUADRICEPS = ["rectus-femoris-r", "vastus-medialis-r", "vastus-lateralis-r", "vastus-intermedius-r"]
@@ -186,3 +191,172 @@ folge = ["Muskelspindel", "Hinterwurzel", "Motoneuron", "N. femoralis zum Muskel
 lage = [1, 0, 4, 2, 3]
 falsch = "Davor kommt noch eine andere Station."
 fertig = "Der Reflexbogen steht."
+
+[[lektion]]
+id = "muskelkontraktion"
+titel = "Wie sich ein Muskel verkürzt"
+kurz = "Vom Befehl des Nervs bis zum Ziehen am Knochen, in 8 Schritten"
+gruppe = "Muskeln und Nerven"
+ablauf = "Ablauf der Kontraktion"
+bild_gross = true
+
+[lektion.gruppen]
+ARM = ["scapula-r", "humerus-r", "radius-r", "ulna-r"]
+BICEPS = ["biceps-brachii-caput-longum-r", "biceps-brachii-caput-breve-r"]
+NERV = ["n-musculocutaneus-r", "n-musculocutaneus-r__konstruiert"]
+
+[[lektion.station]]
+name = "Befehl"
+unter = "Acetylcholin an der Endplatte"
+
+[[lektion.station]]
+name = "Calcium"
+unter = "macht das Aktin frei"
+
+[[lektion.station]]
+name = "Greifen"
+unter = "Myosin bindet an Aktin"
+
+[[lektion.station]]
+name = "Ziehen"
+unter = "Kraftschlag"
+
+[[lektion.station]]
+name = "Lösen"
+unter = "Neues ATP"
+
+[[lektion.schritt]]
+titel = "Der Muskel wird kürzer"
+text = "Der **M. biceps brachii** beugt den Ellenbogen, indem er sich verkürzt. Was dabei in ihm passiert, siehst du jetzt."
+station = 0
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS", "humerus-r"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 1.1
+schema = "arm"
+bewegung = "beugen"
+namen = { biceps = "M. biceps brachii" }
+bild = "Schema: Der Unterarm beugt sich im Ellenbogen, der Biceps wird dabei kürzer und dicker."
+dauer = 3000
+quellen = [["DocCheck", "Musculus biceps brachii", "Flexion im Ellenbogengelenk"], ["DocCheck", "Muskelkontraktion", "Definition, Einteilung"]]
+
+[[lektion.schritt]]
+titel = "Hinein in den Muskel"
+text = "Ein Muskel besteht aus **Muskelfasern**, jede Faser aus vielen **Myofibrillen**. Deren kleinste Einheit ist das **Sarkomer**, viele liegen hintereinander."
+station = 0
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "aufbau"
+bewegung = "hinein"
+namen = { muskel = "Muskel", faser = "Muskelfaser", fibrille = "Myofibrille", sarkomer = "Sarkomer", aktin = "Aktin", myosin = "Myosin" }
+bild = "Schema: Aus dem Muskel tritt eine Muskelfaser heraus, aus ihr eine gestreifte Myofibrille. Ein Abschnitt davon ist vergrößert: ein Sarkomer mit Aktin- und Myosinfäden."
+dauer = 5200
+quellen = [["DocCheck", "Sarkomer", "Definition, Aufbau"], ["Wikipedia", "Sarkomer", "Einleitung"], ["DocCheck", "Muskelfaser", "Histologie, Aufbau"]]
+
+[[lektion.schritt]]
+titel = "Der Befehl kommt an"
+text = "An der **motorischen Endplatte** setzt der Nerv **Acetylcholin** frei. Der Botenstoff erregt die Muskelfaser."
+station = 1
+zeigen = ["ARM", "BICEPS", "NERV"]
+hervor = ["NERV"]
+rahmen = ["BICEPS"]
+richtung = [-0.35, 0.05, 0.95]
+rand = 0.95
+schema = "endplatte"
+bewegung = "befehl"
+namen = { nerv = "Nervenende", bote = "Acetylcholin", faser = "Muskelfaser" }
+bild = "Schema: Ein Signal erreicht das Nervenende, Bläschen schütten Acetylcholin in den Spalt aus. An der Muskelfaser breitet sich die Erregung nach beiden Seiten aus."
+dauer = 4600
+quellen = [["DocCheck", "Motorische Endplatte", "Definition, Physiologie"], ["DocCheck", "Elektromechanische Kopplung", "Skelettmuskulatur"]]
+
+[[lektion.schritt]]
+titel = "Calcium strömt aus"
+text = "Die Erregung öffnet den Calciumspeicher der Faser, das **sarkoplasmatische Retikulum**. **Calcium** bindet an Troponin und macht so die Bindungsstellen am **Aktin** frei."
+station = 2
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "filamente"
+bewegung = "calcium"
+namen = { calcium = "Calcium", aktin = "Aktin", myosin = "Myosin", stelle = "Bindungsstelle" }
+bild = "Schema: Calcium setzt sich auf das Troponin am Aktinfaden. Ein Schutzfaden rückt zur Seite, die Bindungsstellen werden frei."
+dauer = 4400
+quellen = [["DocCheck", "Elektromechanische Kopplung", "Skelettmuskulatur"], ["DocCheck", "Gleitfilamenttheorie", "Ionenhaushalt"]]
+
+[[lektion.schritt]]
+titel = "Myosin greift zu"
+text = "Jetzt binden die **Köpfchen des Myosins** an das Aktin. Diese Verbindung heißt **Querbrücke**."
+station = 3
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "filamente"
+bewegung = "greifen"
+namen = { aktin = "Aktin", myosin = "Myosin", bruecke = "Querbrücke" }
+bild = "Schema: Drei Myosinköpfchen richten sich auf und binden an die freien Stellen am Aktin."
+dauer = 2800
+quellen = [["DocCheck", "Querbrückenzyklus", "Ablauf"], ["DocCheck", "Gleitfilamenttheorie", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Der Kraftschlag"
+text = "Die Köpfchen **knicken ab** und ziehen das Aktin zur Mitte des Sarkomers. Das bringt etwa **10 Nanometer** pro Zug."
+station = 4
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "filamente"
+bewegung = "kraftschlag"
+namen = { myosin = "Myosin", richtung = "zur Mitte" }
+bild = "Schema: Die Myosinköpfchen kippen zur Seite und schieben den Aktinfaden zur Mitte des Sarkomers."
+dauer = 3000
+quellen = [["DocCheck", "Querbrückenzyklus", "Ablauf"], ["Wikipedia", "Sarkomer", "Muskelkontraktion"]]
+
+[[lektion.schritt]]
+titel = "Loslassen und neu spannen"
+text = "Neues **ATP** löst die Köpfchen vom Aktin, seine Spaltung spannt sie wieder. Ohne ATP bleiben sie fest verbunden: Das ist die **Totenstarre**."
+station = 5
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "filamente"
+bewegung = "loesen"
+namen = { aktin = "Aktin", myosin = "Myosin", atp = "ATP" }
+bild = "Schema: ATP setzt sich auf die Myosinköpfchen. Sie lösen sich vom Aktin und richten sich wieder auf."
+dauer = 4400
+quellen = [["DocCheck", "Querbrückenzyklus", "Ablauf"], ["DocCheck", "Rigor mortis", "Pathophysiologie"]]
+
+[[lektion.schritt]]
+titel = "Viele kleine Züge"
+text = "Aktin und Myosin gleiten ineinander, **ohne selbst kürzer zu werden**. Kürzer wird jedes **Sarkomer** und damit der ganze Muskel."
+station = 6
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS", "humerus-r"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 1.1
+schema = "sarkomer"
+bewegung = "gleiten"
+namen = { z = "Z-Scheibe", aktin = "Aktin", myosin = "Myosin", laenge = "Sarkomer" }
+bild = "Schema: Die Z-Scheiben rücken zur Mitte, Aktin- und Myosinfäden schieben sich ineinander. Die alte Lage der Z-Scheiben bleibt gestrichelt stehen."
+dauer = 3600
+quellen = [["DocCheck", "Gleitfilamenttheorie", "Physiologie"], ["Wikipedia", "Sarkomer", "Muskelkontraktion"]]
+
+[lektion.uebung]
+titel = "Bring den Muskel zum Ziehen"
+auftrag = "Tippe die Schritte der Reihe nach an."
+folge = ["Acetylcholin erregt die Faser", "Calcium macht das Aktin frei", "Myosin bindet an Aktin", "Die Köpfchen knicken ab", "ATP löst die Köpfchen"]
+lage = [2, 0, 4, 1, 3]
+falsch = "Davor kommt noch ein anderer Schritt."
+fertig = "Greifen, Ziehen und Lösen wiederholen sich, solange Calcium und ATP da sind."

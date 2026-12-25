@@ -1,6 +1,6 @@
-// Physiologie-Lektionen (Entwurf): kurze Schrittfolge am 3D-Modell, dazu ein 2D-Schema und am Schluss eine Übung ohne
-// Wertung. Erscheint nur mit `?physio` in der Adresse; main.js lädt dieses Modul sonst gar nicht. Die Texte stehen in
-// content/physiologie.toml (gebaut nach data/physiologie.json), die Zeichnung in physiologie-schema.js.
+// „Erklärungen“: Abläufe als kurze Filme. Jeder läuft von selbst in Schritten am 3D-Modell, dazu eine 2D-Zeichnung und am
+// Schluss eine Übung ohne Wertung. Einstieg ist die Übersicht (Startbildschirm). Die Texte stehen in
+// content/physiologie.toml (gebaut nach data/physiologie.json), die Zeichnungen in physiologie-schema.js.
 import { VORLAUF_MS, erstelleSchema, zustand } from "./physiologie-schema.js";
 import { erstelleSignal } from "./physiologie-signal.js";
 
@@ -16,8 +16,19 @@ const PFADE = {
   halt: "M7 4.500V15.500M13 4.500V15.500",
 };
 
-/** Lektionen freigeschaltet? Nur mit `?physio` in der Adresse. */
-export const freigeschaltet = (adresse) => new URLSearchParams(adresse ?? "").has("physio");
+/** „8 Schritte · etwa 1 Minute“: Länge im Selbstlauf, mit der Zeit zum Lesen. */
+export function laenge(lektion) {
+  const ms = lektion.schritte.reduce((summe, s) => summe + VORLAUF_MS + s.dauer + LESEZEIT_MS, 0);
+  const minuten = Math.max(1, Math.round(ms / 60_000));
+  return `${lektion.schritte.length} Schritte · etwa ${minuten} ${minuten === 1 ? "Minute" : "Minuten"}`;
+}
+
+/** Lektionen nach ihrer Gruppe, in der Reihenfolge der Daten: [[Gruppe, Lektionen], …] */
+export function nachGruppen(lektionen) {
+  const gruppen = new Map();
+  for (const l of lektionen) gruppen.set(l.gruppe, [...(gruppen.get(l.gruppe) ?? []), l]);
+  return [...gruppen];
+}
 
 /** Inhalt von physiologie.json → brauchbare Lektionen (Schritte, Stationen und Übung vorhanden). */
 export function normalisiere(roh) {
@@ -73,7 +84,8 @@ const STIL = `
 .physio-bogen li:is(.war, .ist) { color: var(--text); }
 .physio-bogen li.ist { font-weight: 700; }
 .physio-bogen li.ist::before { transform: scale(1.6); }
-.physio-bogen li:nth-child(n+4) { --ton: var(--nerv); }
+.physio[data-lektion="patellarsehnenreflex"] .physio-bogen li:nth-child(n+4) { --ton: var(--nerv); } /* Efferenz: gelb wie in der Zeichnung */
+.physio[data-gross] .physio-bild { height: clamp(118px, calc(36svh - 75px), 290px); } /* hier erzählt die Zeichnung, nicht das Modell */
 .physio-bogen small { display: none; }
 .physio-satz { margin: 0; font-size: 15.5px; line-height: 1.4; }
 .physio-satz strong { font-weight: 700; }
@@ -102,6 +114,13 @@ const STIL = `
 @keyframes physio-nein { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
 .physio[data-phase="uebung"] :is(.physio-bild, .physio-text) { display: none; }
 .physio[data-phase="schritt"] .physio-uebung { display: none; }
+.physio[data-phase="liste"] :is(.physio-bild, .physio-bogen, .physio-text, .physio-uebung, .physio-fuss, .physio-zahl), .physio:not([data-phase="liste"]) .physio-liste { display: none; }
+.physio-liste { padding: 0 0 6px; }
+.physio-liste h3 { margin: 8px 0 8px; font: 600 13px/1.3 var(--ui); color: var(--leise); }
+.physio-liste button { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 64px; margin: 0 0 8px; padding: 10px 14px 10px 10px; border-radius: 18px; text-align: left; white-space: normal; }
+.physio-liste i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--eis-tief); background: var(--eis-voll); }
+.physio-liste strong { display: block; font: 600 16.5px/1.25 var(--ui); }
+.physio-liste small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--leise); }
 
 .ps text { font: 600 calc(12px / var(--ps-s, 1)) var(--ui); fill: var(--text); paint-order: stroke; stroke: rgb(12 17 22 / .9); stroke-width: calc(3px / var(--ps-s, 1)); stroke-linejoin: round; }
 .ps text.ps-klein { font-size: calc(11.5px / var(--ps-s, 1)); font-weight: 500; fill: #cbd4db; }
@@ -118,7 +137,7 @@ const STIL = `
 .ps-auf { stroke: #1d8fd6; } .ps-ab { stroke: #ffe89a; } .ps-hemm { stroke: #fff; stroke-width: 3; }
 
 /* Während der Lektion gehört der Platz dem Modell: Kopf, Dock und Hilfen sind weg */
-body.physio-an :is(.kopf, .spalte, .ebenen, .chips, .zurueck, .zurueck-chip, .weg-chip, .gesten, .hinweis) { visibility: hidden !important; }
+body.physio-an :is(.kopf, .spalte, .ebenen, .chips, .zurueck, .zurueck-chip, .weg-chip, .gesten, .hinweis, .koerper-wahl, .zubehoer) { visibility: hidden !important; }
 .ansicht .physio-signal { position: absolute; inset: 0; pointer-events: none; }
 body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
 
@@ -127,7 +146,7 @@ body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
   .physio { left: 16px; right: 16px; padding: 4px 20px 16px; border-radius: 28px; }
   .physio-kopf h2 { font-size: 25px; } .physio-zahl { font-size: 15px; }
   .physio[data-phase="schritt"] .physio-rumpf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 22px; }
-  .physio-bild { grid-row: 1 / span 2; height: 250px; }
+  .physio-bild, .physio[data-gross] .physio-bild { grid-row: 1 / span 2; height: 250px; }
   .physio-bogen { margin: 6px 0 16px; } .physio-bogen li { font-size: 13px; }
   .physio-satz { font-size: 18px; }
   .physio-fuss { padding-top: 14px; } .physio-weiter { max-width: 24rem; margin-left: auto; }
@@ -137,7 +156,7 @@ body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
   .physio { left: auto; right: var(--rand); top: var(--rand); bottom: var(--rand); width: var(--panel); padding: 8px 20px 18px; border-radius: 28px; }
   .physio-kopf { min-height: 52px; } .physio-kopf h2 { font-size: 22px; } .physio-zahl { font-size: 14px; }
   .physio-rumpf { margin-top: 6px; }
-  .physio-bild { height: clamp(170px, 30svh, 270px); }
+  .physio-bild, .physio[data-gross] .physio-bild { height: clamp(170px, 30svh, 270px); }
   .physio-text { order: 2; margin-top: 14px; } .physio-satz { font-size: 17px; line-height: 1.45; }
   .physio-bogen { order: 3; grid-template-columns: minmax(0, 1fr); margin: 14px 0 0; padding-top: 16px; border-top: 1px solid var(--haar); }
   .physio-uebung { order: 2; }
@@ -154,7 +173,7 @@ body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
   .physio-rumpf { grid-template-rows: minmax(70px, 1fr) auto auto; align-content: stretch; }
   .physio[data-phase="uebung"] .physio-rumpf { grid-template-rows: auto; align-content: start; }
   .physio-wahl { gap: 6px; margin-top: 6px; } .physio-wahl button { min-height: 44px; } .physio-meldung { margin-top: 4px; }
-  .physio-bild { height: auto; }
+  .physio-bild, .physio[data-gross] .physio-bild { height: auto; }
   .physio-satz { font-size: 15px; line-height: 1.35; }
   body.physio-an .buehne { --frei-links: 0px; --frei-rechts: var(--sq-rechts); }
 }
@@ -165,7 +184,10 @@ body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
 export function erstellePhysiologie({ atlas, dokument = document, fenster = window }) {
   const still = () => Boolean(fenster.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   let lektionen = [];
-  let lektion = null; // offene Lektion
+  let drin = false; // Übersicht oder Film offen
+  let lektion = null; // laufender Film, null in der Übersicht
+  let ausListe = false; // Film aus der Übersicht gewählt: Schließen führt dorthin zurück
+  let danach = null; // nach dem Schließen (zurück zum Startbildschirm)
   let ort = 0; // Schritt, lektion.schritte.length = Übung
   let stand = 0; // Übung: so viele Stationen sitzen
   let nr = 0; // verwirft veraltete asynchrone Schritte und Bewegungen
@@ -212,11 +234,11 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     blatt.hidden = true;
     e = {
       titel: bau("h2"), zahl: bau("span", "physio-zahl"), rumpf: bau("div", "physio-rumpf"), bild: bau("div", "physio-bild"), lade: bau("p", "physio-lade"),
-      bogen: bau("ol", "physio-bogen"), text: bau("div", "physio-text"), uebung: bau("div", "physio-uebung"), wahl: bau("div", "physio-wahl"), meldung: bau("p", "physio-meldung"),
+      liste: bau("div", "physio-liste"), bogen: bau("ol", "physio-bogen"), text: bau("div", "physio-text"), uebung: bau("div", "physio-uebung"), wahl: bau("div", "physio-wahl"), meldung: bau("p", "physio-meldung"),
       zurueck: knopf("physio-rund", symbol(PFADE.zurueck), "Zurück", () => gehe(davor(ort))),
       nochmal: knopf("physio-rund", symbol(PFADE.nochmal), "Schritt noch einmal zeigen", () => gehe(ort)),
       spielen: knopf("physio-rund", symbol(PFADE.los, 20, true), "Von selbst weiterlaufen", () => (setzeSelbst(!selbst), selbst && gehe(ort))),
-      ende: knopf("physio-ende", "Beenden", "", () => schliesse()),
+      ende: knopf("physio-ende", "Beenden", "", () => zurueck()),
       weiter: knopf("physio-weiter", "Weiter", "", () => gehe(nachher(ort, lektion.schritte.length))),
     };
     e.titel.id = "physio-titel";
@@ -225,14 +247,13 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     e.text.setAttribute("aria-live", "polite");
     e.meldung.setAttribute("role", "status");
     e.lade.setAttribute("role", "status");
-    e.bogen.setAttribute("aria-label", "Reflexbogen");
-    const zu = knopf("schliessen", symbol(PFADE.zu, 16), "Lektion schließen", () => schliesse());
+    const zu = e.zu = knopf("schliessen", symbol(PFADE.zu, 16), "", () => zurueck());
     zu.id = "physio-zu";
     const kopf = bau("div", "physio-kopf");
     kopf.append(e.titel, e.zahl, zu);
     e.uebung.append(e.auftrag = bau("p", "physio-satz"), e.wahl, e.meldung);
     e.bild.append(e.lade);
-    e.rumpf.append(e.bild, e.bogen, e.text, e.uebung);
+    e.rumpf.append(e.liste, e.bild, e.bogen, e.text, e.uebung);
     const fuss = bau("div", "physio-fuss");
     fuss.append(e.zurueck, e.nochmal, e.spielen, e.ende, e.weiter);
     blatt.append(kopf, e.rumpf, fuss);
@@ -465,10 +486,9 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
   }
 
   // ---------- Öffnen und Schließen ----------
-  function oeffne(id = lektionen[0]?.id) {
-    const neu = lektionen.find((l) => l.id === id);
-    if (!neu || !atlas.viewer) return false;
-    if (lektion) schliesse({ fokus: false });
+  /** Alles andere weicht, die Ansicht von vorher wird gemerkt. */
+  function betrete() {
+    if (drin) return;
     if (!blatt) baueBlatt();
     atlas.heute?.schliesse?.({ fokus: false });
     atlas.pruefung?.schliesse?.({ fokus: false });
@@ -495,8 +515,67 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     atlas.viewer.holeAlleZurueck();
     if (vorher.region !== "alle") atlas.setzeRegion("alle");
     atlas.setzeTippZiel(() => {}); // Drehen und Zoomen bleiben frei, Tippen wählt nichts
+    drin = true;
+    dokument.body.classList.add("physio-an");
+    blatt.hidden = false;
+    atlas.rueckweg?.halte("physiologie", () => schliesse());
+  }
+
+  /** Übersicht aller Filme. `beiSchluss`: danach, etwa zurück zum Startbildschirm. */
+  function oeffneListe({ beiSchluss = null } = {}) {
+    if (!lektionen.length || !atlas.viewer) return false;
+    betrete();
+    danach = beiSchluss;
+    zeigeListe();
+    e.titel.focus({ preventScroll: true });
+    return true;
+  }
+
+  function zeigeListe(zuletzt = null) {
+    nr += 1;
+    lektion = null;
+    ausListe = false;
+    blatt.dataset.phase = "liste";
+    delete blatt.dataset.schritt;
+    blatt.setAttribute("aria-label", "Erklärungen");
+    e.titel.textContent = "Erklärungen";
+    e.zu.setAttribute("aria-label", "Erklärungen schließen");
+    e.liste.replaceChildren(
+      ...nachGruppen(lektionen).flatMap(([gruppe, teile]) => [
+        bau("h3", "", gruppe),
+        ...teile.map((l) => {
+          const inhalt = bau("span");
+          inhalt.append(bau("strong", "", l.titel), bau("small", "", laenge(l)));
+          const zeichen = bau("i");
+          zeichen.append(symbol(PFADE.los, 20, true));
+          const b = knopf("", zeichen, "", () => oeffne(l.id));
+          b.dataset.film = l.id;
+          b.append(inhalt);
+          return b;
+        }),
+      ]),
+    );
+    e.rumpf.scrollTop = 0;
+    if (atlas.viewer) { // das ganze Modell, wie es vor der Übersicht aussah
+      atlas.viewer.zeigeMarkierung({});
+      atlas.fokusAus();
+      atlas.viewer.setzeAnsichtZurueck();
+    }
+    if (zuletzt) e.liste.querySelector(`[data-film="${zuletzt}"]`)?.focus({ preventScroll: true });
+  }
+
+  /** Film starten; er läuft von selbst weiter. */
+  function oeffne(id = lektionen[0]?.id) {
+    const neu = lektionen.find((l) => l.id === id);
+    if (!neu || !atlas.viewer) return false;
+    ausListe = drin && !lektion;
+    if (!drin) betrete();
     lektion = neu;
-    blatt.setAttribute("aria-label", `Lektion ${neu.titel}`);
+    blatt.dataset.lektion = neu.id;
+    blatt.toggleAttribute("data-gross", Boolean(neu.bild_gross));
+    blatt.setAttribute("aria-label", `Erklärung: ${neu.titel}`);
+    e.zu.setAttribute("aria-label", ausListe ? "Zurück zu den Erklärungen" : "Erklärung schließen");
+    e.bogen.setAttribute("aria-label", neu.ablauf);
     e.bogen.replaceChildren(
       ...neu.stationen.map(({ name, unter }) => {
         const li = bau("li", "", name);
@@ -504,22 +583,35 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
         return li;
       }),
     );
-    setzeSelbst(false);
-    dokument.body.classList.add("physio-an");
-    blatt.hidden = false;
-    atlas.rueckweg?.halte("physiologie", () => schliesse());
+    if (ausListe) atlas.rueckweg?.halte("physiologie-film", () => zurueck());
+    setzeSelbst(!still()); // wer weniger Bewegung will, blättert selbst
     gehe(0);
     e.titel.focus({ preventScroll: true });
     return true;
   }
 
-  function schliesse({ fokus = true } = {}) {
-    if (!lektion) return;
+  /** Eine Stufe zurück: vom Film in die Übersicht, von dort (oder ohne Übersicht) hinaus. */
+  function zurueck() {
+    if (!lektion || !ausListe) return schliesse();
+    const { id } = lektion;
+    beendeFilm();
+    zeigeListe(id);
+  }
+
+  function beendeFilm() {
     nr += 1;
     setzeSelbst(false);
     lektion = null;
     signal?.beende();
     signal = null;
+    atlas.rueckweg?.loese("physiologie-film");
+  }
+
+  /** `fokus: false`: Etwas anderes kommt, dann auch nicht zurück zum Startbildschirm. */
+  function schliesse({ fokus = true } = {}) {
+    if (!drin) return;
+    beendeFilm();
+    drin = false;
     atlas.rueckweg?.loese("physiologie");
     blatt.hidden = true;
     dokument.body.classList.remove("physio-an");
@@ -535,25 +627,30 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     for (const id of alt.weg) v.nimmWeg(id);
     if (alt.ueberKarte && alt.auswahl) v.fliegeZu({ mitte: alt.kamera.ziel, radius: 0.1 }); // rückt das Bild wieder über die Karte …
     v.setzeKameraZustand(alt.kamera); // … und beendet den Flug sofort am alten Platz
-    if (fokus) dokument.getElementById("heute-chip")?.focus?.({ preventScroll: true });
+    const weiter = danach;
+    danach = null;
+    if (!fokus) return;
+    if (weiter) weiter();
+    else dokument.getElementById("haus-knopf")?.focus?.({ preventScroll: true });
   }
 
   // ---------- Tastatur ----------
   // Vor den anderen Tastenkürzeln (Capture): Ebenen, Suche und „Ansicht zurücksetzen“ passen nicht in die Lektion.
   dokument.addEventListener("keydown", (t) => {
-    if (!lektion || dokument.querySelector("dialog[open]")) return;
+    if (!drin || dokument.querySelector("dialog[open]")) return;
     if (t.key === "Escape") {
       t.preventDefault();
       t.stopPropagation();
-      if (quellenOffen()) {
+      if (lektion && quellenOffen()) {
         zeigeText(aktuell());
         e.text.querySelector("button")?.focus({ preventScroll: true });
-      } else schliesse();
+      } else zurueck();
       return;
     }
     if ((t.metaKey || t.ctrlKey) && t.key.toLowerCase() === "k") return t.preventDefault();
     if (t.altKey || t.ctrlKey || t.metaKey || t.shiftKey) return;
     if (["1", "2", "3", "4", "5", "r", "R", "/"].includes(t.key)) return t.preventDefault();
+    if (!lektion) return;
     const n = lektion.schritte.length;
     if (t.key === "ArrowRight" && ort < n) gehe(ort + 1);
     else if (t.key === "ArrowLeft" && ort > 0) gehe(ort - 1);
@@ -566,18 +663,19 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
   dokument.getElementById("quiz-an")?.addEventListener("change", (q) => q.target.checked && schliesse({ fokus: false }));
   const waehleAlt = atlas.waehle;
   atlas.waehle = (id, optionen) => {
-    if (id && lektion) schliesse({ fokus: false });
+    if (id && drin) schliesse({ fokus: false });
     return waehleAlt(id, optionen);
   };
 
   return {
     lade: async () => (lektionen = await ladeLektionen(dokument)),
     liste: () => lektionen,
+    oeffneListe,
     oeffne,
     schliesse,
     gehe,
-    offen: () => Boolean(lektion),
-    /** Für Tests und Prüfbilder: Ort in der Lektion, null ohne Lektion. */
+    offen: () => drin,
+    /** Für Tests und Prüfbilder: Ort im Film, null in der Übersicht und ohne Film. */
     stand: () => (lektion ? { id: lektion.id, ort, stationen: stand, selbst } : null),
   };
 }

@@ -1,10 +1,10 @@
-// Physiologie-Lektionen (Entwurf hinter `?physio`): Datenprüfung (Quelle je Schritt, höchstens zwei Sätze, jede ID mit Form
+// „Erklärungen“: Datenprüfung (Quelle je Schritt, höchstens zwei Sätze, jede ID mit Form
 // im Modell), Ablauf, Übung und die Zeichnung als Funktion der Zeit.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
-import { davor, ebenenFuer, fettTeile, freigeschaltet, ladeLektionen, nachher, normalisiere, werteWahl } from "../app/js/physiologie.js";
+import { davor, ebenenFuer, fettTeile, ladeLektionen, laenge, nachGruppen, nachher, normalisiere, werteWahl } from "../app/js/physiologie.js";
 import { BESCHRIFTBAR, BEWEGUNGSNAMEN, zustand } from "../app/js/physiologie-schema.js";
 import { leuchtet } from "../app/js/physiologie-signal.js";
 import { DATEIEN_DER_EBENE, MODELLE } from "../app/js/modell.js";
@@ -22,24 +22,26 @@ async function knoten(name) {
   return JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString("utf8")).nodes.map((n) => n.name).filter(Boolean);
 }
 
-test("Erscheint nur mit ?physio in der Adresse", () => {
-  for (const nein of ["", undefined, "?x=physio", "?physiologie"]) assert.equal(freigeschaltet(nein), false, String(nein));
-  for (const ja of ["?physio", "?a=1&physio=1"]) assert.equal(freigeschaltet(ja), true, ja);
-});
-
-test("main.js lädt die Lektion nur mit dem Schalter, nie fest eingebunden", async () => {
+test("main.js lädt die Filme im Hintergrund, der Start wartet nicht darauf", async () => {
   const main = await readFile(new URL("app/js/main.js", WURZEL), "utf8");
   assert.ok(!/^import .*physiologie/m.test(main));
-  assert.match(main, /has\("physio"\)\) \{\s*await import\("\.\/physiologie\.js"\)/);
+  assert.ok(!/await import\("\.\/physiologie\.js"\)/.test(main));
+});
+
+test("Übersicht: Gruppen in der Reihenfolge der Daten, Länge mit der Zeit zum Lesen", () => {
+  assert.deepEqual(nachGruppen([{ id: "a", gruppe: "X" }, { id: "b", gruppe: "Y" }, { id: "c", gruppe: "X" }]).map(([g, l]) => [g, l.map((x) => x.id)]), [["X", ["a", "c"]], ["Y", ["b"]]]);
+  assert.equal(laenge({ schritte: [{ dauer: 1000 }] }), "1 Schritte · etwa 1 Minute");
+  assert.equal(laenge({ schritte: Array(16).fill({ dauer: 2000 }) }), "16 Schritte · etwa 2 Minuten");
+  for (const l of lektionen) assert.ok(l.gruppe && l.ablauf && l.titel, l.id);
 });
 
 test("Daten: physiologie.json ist aktuell und vollständig", () => {
   execFileSync(".venv/bin/python", ["-I", "scripts/baue_physiologie.py", "--pruefe"], { cwd: WURZEL });
   assert.equal(lektionen.length, roh.lektionen.length);
-  const [l] = lektionen;
-  assert.equal(l.id, "patellarsehnenreflex");
-  assert.equal(l.schritte.length, 8);
-  assert.deepEqual(l.stationen.map((s) => s.name), ["Rezeptor", "Afferenz", "Synapse", "Efferenz", "Effektor"]);
+  assert.deepEqual(lektionen.map((l) => [l.id, l.schritte.length, l.stationen.map((s) => s.name).join()]), [
+    ["patellarsehnenreflex", 8, "Rezeptor,Afferenz,Synapse,Efferenz,Effektor"],
+    ["muskelkontraktion", 8, "Befehl,Calcium,Greifen,Ziehen,Lösen"],
+  ]);
 });
 
 for (const l of lektionen) {
@@ -110,6 +112,9 @@ test("Zeichnung: Standbild am Ende jeder Bewegung zeigt das Ergebnis", () => {
   assert.equal(zustand("streckung", 1).winkel, 30);
   assert.deepEqual([zustand("hemmung", 1).schlaff, zustand("hemmung", 0).schlaff], [true, false]);
   assert.deepEqual([zustand("ganz", 0).auf, zustand("ganz", 1).kraft], [0, 1]);
+  assert.deepEqual([zustand("calcium", 1).mFrei, zustand("greifen", 0).mFrei], [1, 1], "die Stellen bleiben frei");
+  assert.deepEqual([zustand("kraftschlag", 1).mZug, zustand("loesen", 0).mGriff, zustand("loesen", 1).mGriff, zustand("loesen", 1).mSpann], [1, 1, 0, 1]);
+  assert.equal(zustand("gleiten", 1).mGleiten, 1);
 });
 
 test("Text: Fett wird in Teile zerlegt", () => {
@@ -119,10 +124,10 @@ test("Text: Fett wird in Teile zerlegt", () => {
 
 test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg", async () => {
   const seite = { getElementById: (id) => (id === "daten-physiologie" ? { textContent: JSON.stringify(roh) } : null) };
-  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 1);
+  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 2);
   let adresse = null;
   const holen = async (a) => ((adresse = a), { ok: true, json: async () => roh });
-  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 1);
+  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 2);
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);

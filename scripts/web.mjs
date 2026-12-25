@@ -151,8 +151,7 @@ export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
       bundle: true,
       format: "esm",
       charset: "utf8",
-      minifyWhitespace: true, // Einrückung und Umbrüche; Namen bleiben lesbar
-      minifySyntax: true, // gleichbedeutend, aber kürzer (rund 30 KB)
+      minify: true, // wie in einzeldatei.mjs
       external: ["three", "three/addons/*"],
       write: false,
       logLevel: "silent",

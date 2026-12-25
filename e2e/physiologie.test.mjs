@@ -1,5 +1,5 @@
-// Physiologie-Lektion „Patellarsehnenreflex“ (Entwurf hinter `?physio`): Einstieg, Schritte am Modell, Schema, Übung,
-// Schließen mit allem wie vorher, Drehen des Geräts, Tastatur, „Bewegung reduzieren“.
+// „Erklärungen“: Übersicht vom Startbildschirm aus, jeder Film mit Schritten am Modell, Zeichnung und Übung, Schließen mit
+// allem wie vorher, Drehen des Geräts, Tastatur, Selbstlauf, „Bewegung reduzieren“.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -17,22 +17,18 @@ after(async () => {
   await server?.stop();
 });
 
-async function oeffne(t, { breite = 375, hoehe = 667, still = true, physio = true } = {}) {
-  const anfragen = [];
+async function oeffne(t, { breite = 375, hoehe = 667, still = true, willkommen = false } = {}) {
   const g = await oeffneApp(browser, server.url, {
-    breite, hoehe, kontext: { hasTouch: true, ...(still && { reducedMotion: "reduce" }) },
-    vorher: async (seite) => {
-      seite.on("request", (r) => anfragen.push(r.url()));
-      if (physio) await seite.addInitScript(() => location.search || history.replaceState(null, "", "?physio"));
-    },
+    breite, hoehe, willkommen, kontext: { hasTouch: true, ...(still && { reducedMotion: "reduce" }) },
   });
   t.after(() => g.kontext.close());
-  await g.seite.evaluate(() => window.__atlas.bereit);
-  return { ...g, anfragen };
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await g.seite.waitForFunction(() => window.__atlas.physiologie);
+  return g;
 }
 const geladen = (seite) => seite.waitForFunction(() => document.querySelector(".physio-lade").textContent === "", null, { timeout: 60_000 });
-const starte = async (seite) => {
-  await seite.evaluate(() => window.__atlas.physiologie.oeffne());
+const starte = async (seite, film) => {
+  await seite.evaluate((f) => window.__atlas.physiologie.oeffne(f), film);
   await geladen(seite);
 };
 const gehe = async (seite, ort) => {
@@ -53,60 +49,81 @@ const ansicht = (seite) =>
     };
   });
 
-test("Ohne ?physio: kein Eintrag, nichts wird geladen", async (t) => {
-  const { seite, anfragen } = await oeffne(t, { physio: false });
-  assert.equal(await seite.evaluate(() => window.__atlas.physiologie), undefined);
-  await seite.locator("#heute-chip").click();
-  await seite.locator("#heute-inhalt .heute-zeile").first().waitFor();
-  assert.equal(await seite.locator(".physio-zeile").count(), 0);
-  assert.deepEqual(anfragen.filter((a) => a.includes("physiologie")), []);
-});
+const FILME = ["patellarsehnenreflex", "muskelkontraktion"];
 
-test("Vom Heute-Blatt durch alle Schritte bis zur Übung, ohne Wertung im Lernstand", async (t) => {
-  const { seite, konsolenfehler } = await oeffne(t);
-  const lernstand = () => seite.evaluate(() => JSON.stringify(Object.entries(localStorage).filter(([k]) => !k.includes("willkommen")).sort()));
-  const vorher = await lernstand();
-  await seite.locator("#heute-chip").click();
-  const eintrag = seite.getByRole("button", { name: "Physiologie: Patellarsehnenreflex" });
-  await eintrag.click();
-  const blatt = seite.getByRole("dialog", { name: "Lektion Patellarsehnenreflex" });
-  await blatt.waitFor();
-  await seite.locator("#heute").waitFor({ state: "hidden" });
-  await geladen(seite);
-  assert.equal(await seite.evaluate(() => document.activeElement.id), "physio-titel");
-  const titel = [];
-  const hoehen = new Set();
-  for (let i = 0; i < 8; i++) {
+test("Übersicht: vom Startbildschirm in den Film und Stufe für Stufe zurück, auch mit Escape und Zurück-Geste", { timeout: 100_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { willkommen: true });
+  const start = () => seite.evaluate(() => window.__atlas.startseite.offen());
+  const inListe = async (wo) => {
+    await seite.getByRole("dialog", { name: "Erklärungen", exact: true }).waitFor();
+    assert.equal(await seite.evaluate(() => window.__atlas.physiologie.stand()), null, wo);
+    assert.equal(await seite.locator("#physio-weiter").isVisible(), false, wo);
+  };
+  const film = seite.locator('[data-film="muskelkontraktion"]');
+  await seite.locator("#startseite-erklaerungen").click();
+  await inListe("vom Start");
+  assert.equal(await start(), false);
+  assert.deepEqual(await seite.locator(".physio-liste h3").allTextContents(), ["Muskeln und Nerven"]);
+  assert.deepEqual(await seite.locator(".physio-liste strong").allTextContents(), ["Patellarsehnenreflex", "Wie sich ein Muskel verkürzt"]);
+  assert.match(await film.locator("small").textContent(), /^8 Schritte · etwa \d Minuten?$/);
+  for (const zurueck of [() => seite.locator("#physio-zu").click(), () => seite.keyboard.press("Escape"), () => seite.goBack()]) {
+    await film.click();
+    await seite.getByRole("dialog", { name: "Erklärung: Wie sich ein Muskel verkürzt" }).waitFor();
     await geladen(seite);
-    titel.push(await seite.locator("#physio-titel").textContent());
-    assert.equal(await seite.locator(".physio-zahl").textContent(), `${i + 1} von 8`);
-    hoehen.add(Math.round((await seite.locator("#physio-weiter").boundingBox()).y));
-    const daten = await seite.evaluate((i) => {
-      const a = window.__atlas;
-      const s = a.physiologie.liste()[0].schritte[i];
-      const sicht = [...a.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id).sort();
-      return { sicht, soll: s.zeigen.filter((id) => a.viewer.objekte.has(id)).sort(), alle: s.zeigen.length };
-    }, i);
-    assert.deepEqual(daten.sicht, daten.soll, `Schritt ${i + 1}: nur seine Strukturen`);
-    assert.equal(daten.soll.length, daten.alle, `Schritt ${i + 1}: alles hat eine Form`);
     await seite.locator("#physio-weiter").click();
+    await zurueck();
+    await inListe(String(zurueck));
+    assert.equal(await seite.evaluate(() => document.activeElement.dataset.film), "muskelkontraktion", "der Fokus steht auf dem Film von eben");
   }
-  assert.deepEqual([titel[0], titel[7], new Set(titel).size], ["Der Reiz", "Was der Reflex verrät", 8]);
-  assert.equal(hoehen.size, 1, "„Weiter“ bleibt an derselben Stelle");
-  // Übung
-  assert.equal(await seite.locator("#physio-titel").textContent(), "Bring den Reflexbogen in Ordnung");
-  const meldung = seite.locator(".physio-meldung");
-  await blatt.getByRole("button", { name: "Motoneuron" }).click();
-  assert.equal(await meldung.textContent(), "Davor kommt noch eine andere Station.");
-  for (const name of ["Muskelspindel", "Hinterwurzel", "Motoneuron", "N. femoralis zum Muskel", "Quadriceps zieht sich zusammen"]) await blatt.getByRole("button", { name }).click();
-  assert.equal(await meldung.textContent(), "Der Reflexbogen steht.");
-  await blatt.getByRole("button", { name: "Von vorn" }).click();
-  assert.equal((await stand(seite)).ort, 0);
-  await blatt.getByRole("button", { name: "Lektion schließen" }).click();
-  await blatt.waitFor({ state: "hidden" });
-  assert.equal(await lernstand(), vorher, "keine Wertung");
+  for (const zurueck of [() => seite.goBack(), () => seite.keyboard.press("Escape"), () => seite.locator("#physio-zu").click()]) {
+    await inListe(String(zurueck));
+    await zurueck();
+    await seite.locator("#physiologie").waitFor({ state: "hidden" });
+    await seite.waitForFunction(() => window.__atlas.startseite.offen());
+    await seite.locator("#startseite-erklaerungen").click();
+  }
+  await inListe("zum Schluss");
   assert.deepEqual(konsolenfehler, []);
 });
+
+for (const id of FILME) {
+  test(`Film „${id}“: durch alle Schritte bis zur Übung, ohne Wertung im Lernstand`, { timeout: 100_000 }, async (t) => {
+    const { seite, konsolenfehler } = await oeffne(t);
+    const lernstand = () => seite.evaluate(() => JSON.stringify(Object.entries(localStorage).filter(([k]) => !k.includes("willkommen")).sort()));
+    const vorher = await lernstand();
+    const l = await seite.evaluate((id) => window.__atlas.physiologie.liste().find((x) => x.id === id), id);
+    await starte(seite, id);
+    const blatt = seite.getByRole("dialog", { name: `Erklärung: ${l.titel}` });
+    await blatt.waitFor();
+    assert.equal(await seite.evaluate(() => document.activeElement.id), "physio-titel");
+    assert.deepEqual(await seite.getByRole("list", { name: l.ablauf }).locator("small").allTextContents(), l.stationen.map((s) => s.unter));
+    const hoehen = new Set();
+    for (const [i, s] of l.schritte.entries()) {
+      await geladen(seite);
+      assert.equal(await seite.locator("#physio-titel").textContent(), s.titel);
+      assert.equal(await seite.locator(".physio-zahl").textContent(), `${i + 1} von ${l.schritte.length}`);
+      hoehen.add(Math.round((await seite.locator("#physio-weiter").boundingBox()).y));
+      const sicht = await seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id).sort());
+      assert.deepEqual(sicht, [...s.zeigen].sort(), `Schritt ${i + 1}: nur seine Strukturen, und alle haben eine Form`);
+      await seite.locator("#physio-weiter").click();
+    }
+    assert.equal(hoehen.size, 1, "„Weiter“ bleibt an derselben Stelle");
+    // Übung
+    const { titel, folge, falsch, fertig } = l.uebung;
+    assert.equal(await seite.locator("#physio-titel").textContent(), titel);
+    const meldung = seite.locator(".physio-meldung");
+    await blatt.getByRole("button", { name: folge[2] }).click();
+    assert.equal(await meldung.textContent(), falsch);
+    for (const name of folge) await blatt.getByRole("button", { name }).click();
+    assert.equal(await meldung.textContent(), fertig);
+    await blatt.getByRole("button", { name: "Von vorn" }).click();
+    assert.equal((await stand(seite)).ort, 0);
+    await blatt.getByRole("button", { name: "Erklärung schließen" }).click();
+    await blatt.waitFor({ state: "hidden" });
+    assert.equal(await lernstand(), vorher, "keine Wertung");
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
 
 test("Schließen mitten in der Lektion und Zurück-Geste: Ansicht wie vorher", async (t) => {
   const { seite } = await oeffne(t);
@@ -135,7 +152,7 @@ test("Schließen mitten in der Lektion und Zurück-Geste: Ansicht wie vorher", a
   await seite.locator("#physiologie").waitFor({ state: "hidden" });
   await seite.waitForTimeout(400);
   assert.deepEqual(await ansicht(seite), vorher);
-  assert.match(seite.url(), /\?physio/, "die App bleibt offen");
+  assert.ok(seite.url().startsWith(server.url), "die App bleibt offen");
 });
 
 /** Beschriftungen des Schemas: Überschneidungen, abgeschnittene und zu kleine Schrift. */
@@ -171,10 +188,32 @@ const pruefeLage = (seite) =>
     return fehler;
   });
 
-test("Alle Größen: Beschriftungen frei, Knöpfe erreichbar, Modell neben oder über dem Blatt; Drehen passt neu ein", async (t) => {
+const GROESSEN = [[320, 568], [375, 667], [667, 375], [393, 852], [852, 393], [820, 1180], [1180, 820]];
+
+test("Übersicht in allen Größen: ganz im Bild, Knöpfe groß genug, kein Text abgeschnitten", { timeout: 100_000 }, async (t) => {
   const { seite } = await oeffne(t, { breite: 320, hoehe: 568 });
-  await starte(seite);
-  for (const [width, height] of [[320, 568], [375, 667], [667, 375], [393, 852], [852, 393], [820, 1180], [1180, 820]]) {
+  await seite.evaluate(() => window.__atlas.physiologie.oeffneListe());
+  for (const [width, height] of GROESSEN) {
+    await seite.setViewportSize({ width, height });
+    await seite.waitForTimeout(350);
+    const fehler = await seite.evaluate(() => {
+      const b = document.getElementById("physiologie").getBoundingClientRect();
+      const f = b.top < 0 || b.left < 0 || b.bottom > innerHeight || b.right > innerWidth ? ["Blatt ragt hinaus"] : [];
+      for (const k of document.querySelectorAll(".physio-liste button, #physio-zu")) {
+        const r = k.getBoundingClientRect();
+        if (r.width < 43.5 || r.height < 43.5) f.push(`${k.textContent || k.ariaLabel}: ${r.width}×${r.height}`);
+        if (r.left < b.left || r.right > b.right || r.bottom > b.bottom || [...k.querySelectorAll("strong, small")].some((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > r.right - 8)) f.push(`${k.textContent || k.ariaLabel} ragt hinaus`);
+      }
+      return f;
+    });
+    assert.deepEqual(fehler, [], `${width}×${height}`);
+  }
+});
+
+for (const id of FILME) test(`Alle Größen, „${id}“: Beschriftungen frei, Knöpfe erreichbar, Modell neben oder über dem Blatt; Drehen passt neu ein`, { timeout: 170_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 320, hoehe: 568 });
+  await starte(seite, id);
+  for (const [width, height] of GROESSEN) {
     await seite.setViewportSize({ width, height }); // die Lektion ist dabei offen, wie beim Drehen des Geräts
     await seite.waitForTimeout(350);
     for (let i = 0; i < 9; i++) {
@@ -208,7 +247,7 @@ test("Tastatur: Pfeile, Escape, Quellen; Tasten der App ruhen", async (t) => {
   assert.equal(await blatt.getByRole("link").count(), 0, "Escape schließt zuerst die Quellen");
   assert.equal((await stand(seite)).ort, 1);
   assert.match(await blatt.getByRole("img").getAttribute("aria-label"), /^Schema/);
-  for (const name of ["Zurück", "Schritt noch einmal zeigen", "Von selbst weiterlaufen", "Weiter", "Lektion schließen"]) assert.equal(await blatt.getByRole("button", { name, exact: true }).count(), 1, name);
+  for (const name of ["Zurück", "Schritt noch einmal zeigen", "Von selbst weiterlaufen", "Weiter", "Erklärung schließen"]) assert.equal(await blatt.getByRole("button", { name, exact: true }).count(), 1, name);
   await seite.keyboard.press("Escape");
   assert.equal(await stand(seite), null);
 });
@@ -216,6 +255,8 @@ test("Tastatur: Pfeile, Escape, Quellen; Tasten der App ruhen", async (t) => {
 test("Bewegung: das Signal läuft und kommt an; Selbstlauf an und aus; Tippen ins Modell wählt nichts", async (t) => {
   const { seite } = await oeffne(t, { still: false });
   await starte(seite);
+  assert.equal((await stand(seite)).selbst, true, "der Film läuft von selbst los");
+  await seite.locator("#physiologie").getByRole("button", { name: "Selbstlauf anhalten" }).click();
   await gehe(seite, 3);
   const synapse = () => seite.evaluate(() => Number(document.querySelector('[data-n="synapse"]').getAttribute("r")));
   assert.ok((await synapse()) < 17, "läuft erst los");
@@ -235,6 +276,7 @@ test("Bewegung: das Signal läuft und kommt an; Selbstlauf an und aus; Tippen in
 test("Bewegung reduzieren: das Endbild steht sofort", async (t) => {
   const { seite } = await oeffne(t);
   await starte(seite);
+  assert.equal((await stand(seite)).selbst, false, "kein Selbstlauf");
   const winkel = await seite.evaluate(() => {
     window.__atlas.physiologie.gehe(5);
     return document.querySelector('[data-n="unter"]').getAttribute("transform");

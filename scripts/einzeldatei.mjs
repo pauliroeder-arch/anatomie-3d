@@ -132,8 +132,7 @@ export async function baueEinzeldatei({ modellUrls } = {}) {
       bundle: true,
       format: "esm",
       charset: "utf8",
-      minifyWhitespace: true, // Einrückung und Umbrüche; Namen bleiben lesbar
-      minifySyntax: true, // gleichbedeutend, aber kürzer (rund 30 KB)
+      minify: true, // Leerraum, gleichbedeutend Kürzeres und kurze interne Namen; Eigenschaften und IDs bleiben, wie sie sind
       external: ["three", "three/addons/*"],
       write: false,
       logLevel: "silent",

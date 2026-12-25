@@ -17,22 +17,17 @@ after(async () => {
   await server?.stop();
 });
 
-async function oeffne(t, { breite = 393, hoehe = 852, link = null, start = true, ...rest } = {}) {
+async function oeffne(t, { breite = 393, hoehe = 852, link = null, start = true, vorher, ...rest } = {}) {
   const klein = Math.min(breite, hoehe) < 700;
   const o = await oeffneApp(browser, server.url, { breite, hoehe, willkommen: start, kontext: { hasTouch: true, isMobile: klein, reducedMotion: "reduce" }, ...rest,
-    vorher: link && ((s) => s.addInitScript((h) => location.hash || history.replaceState(null, "", h), link)) });
+    vorher: vorher ?? (link && ((s) => s.addInitScript((h) => location.hash || history.replaceState(null, "", h), link))) });
   t.after(() => o.kontext.close());
   await o.seite.evaluate(() => window.__atlas.bereit.then(() => true));
   return o;
 }
 const offen = (seite) => seite.evaluate(() => window.__atlas.startseite.offen());
-/** Ein Film ist da: ohne `?physio` lädt die App noch keinen. */
-const mitFilm = (seite) =>
-  seite.evaluate(() => {
-    window.__geoeffnet = [];
-    window.__atlas.physiologie ??= { liste: () => [{ id: "reflex" }], offen: () => false, oeffne: (id) => window.__geoeffnet.push(id) };
-    window.__atlas.startseite.aktualisiere();
-  });
+/** Die Filme laden im Hintergrund, erst dann ist der dritte Knopf da. */
+const mitFilm = (seite) => seite.locator("#startseite-erklaerungen").waitFor({ state: "visible" });
 
 test("Zeile unter „Quiz und Üben“: Einzahl, Mehrzahl, nichts fällig, noch keine Daten", () => {
   assert.equal(uebenZeile(null), "Abfragen, Prüfung, Spiele");
@@ -77,15 +72,14 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
   });
 }
 
-test("Die drei Wege: Modell, Quiz und Üben, Erklärungen (nur mit fertigem Film); Haus-Knopf führt zurück", { timeout: 100_000 }, async (t) => {
+test("Die drei Wege: Modell, Quiz und Üben, Erklärungen; Haus-Knopf führt zurück", { timeout: 100_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
-  assert.equal(await seite.locator("#startseite-erklaerungen").isVisible(), false, "ohne Film kein leerer Bereich");
   assert.match(await seite.locator("#startseite-neu").innerText(), /DocCheck, Wikipedia.*ohne Gewähr/);
   await mitFilm(seite);
   await seite.locator("#startseite-erklaerungen").click();
-  assert.deepEqual(await seite.evaluate(() => window.__geoeffnet), ["reflex"]);
+  await seite.getByRole("dialog", { name: "Erklärungen", exact: true }).waitFor();
   assert.equal(await offen(seite), false);
-  await seite.locator("#haus-knopf").click();
+  await seite.locator("#physio-zu").click();
   assert.equal(await offen(seite), true);
   assert.equal(await seite.locator("#startseite-neu").isVisible(), false, "der Hinweis steht nur beim ersten Mal da");
   await seite.locator("#startseite-ueben").click();
@@ -98,6 +92,13 @@ test("Die drei Wege: Modell, Quiz und Üben, Erklärungen (nur mit fertigem Film
   await seite.keyboard.press("Escape");
   assert.equal(await offen(seite), false, "Escape führt ins Modell");
   assert.deepEqual(konsolenfehler, []);
+});
+
+test("Ohne Filme kein leerer Bereich", { timeout: 60_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { vorher: (s) => s.route("**/data/physiologie.json", (r) => r.abort()) });
+  while (!konsolenfehler.some((f) => f.includes("Erklärungen nicht geladen"))) await seite.waitForTimeout(100);
+  assert.equal(await offen(seite), true);
+  assert.equal(await seite.locator("#startseite-erklaerungen").isVisible(), false);
 });
 
 test("Haus und zurück: Karte und Blick sind wieder da; Übungen enden", { timeout: 100_000 }, async (t) => {

@@ -193,7 +193,8 @@ test("Nach einer geschafften Quizrunde: leiser Knopf startet das Spiel, das Quiz
 });
 
 test("Anderes beendet das Spiel, und das Spiel beendet anderes", { timeout: 170_000 }, async (t) => {
-  const { seite, konsolenfehler } = await oeffne(t, { vorher: (s) => s.addInitScript(() => location.search || history.replaceState(null, "", "?physio")) });
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.waitForFunction(() => window.__atlas.physiologie);
   const wege = {
     Quiz: ["document.getElementById('quiz-an').click()", "a.quiz.an()"],
     Tasten: ["a.tasten.starte()", "a.tasten.aktiv()"],
