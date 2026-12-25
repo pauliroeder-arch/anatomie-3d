@@ -70,7 +70,7 @@ export const STIL = `
 .winkel-ebene .w-null { stroke: rgb(236 242 248 / .8); stroke-width: 1.6; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
 .winkel-ebene .w-zeiger { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgb(143 208 245 / .9)); }
 .winkel-ebene .w-nabe { fill: #fff; filter: drop-shadow(0 0 5px rgb(143 208 245 / .9)); }
-.winkel-ebene .w-ende { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 999px; font: 700 15px/1.2 var(--ui); font-variant-numeric: tabular-nums slashed-zero; color: var(--eis-tief, #0d2838); background: var(--eis, #8fd0f5); box-shadow: 0 2px 10px rgb(4 10 16 / .5); white-space: nowrap; }
+.winkel-ebene .w-ende { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 999px; font: 700 15px/1.2 var(--ui); font-variant-numeric: tabular-nums slashed-zero; color: var(--eis-tief, #0d2838); background: var(--eis-voll, #8fd0f5); box-shadow: 0 2px 10px rgb(4 10 16 / .5); white-space: nowrap; }
 .winkel-ebene .w-null-text { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 999px; font: 600 12px/1.3 var(--ui); color: var(--text, #eee8dc); background: rgb(22 29 36 / .7); white-space: nowrap; }
 `;
 

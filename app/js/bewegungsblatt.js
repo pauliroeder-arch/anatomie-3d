@@ -46,7 +46,7 @@ const STIL = `
 .bw-info strong { font-weight: 600; }
 .bw-aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .bw-aktionen button, .bw-knopf { min-height: 44px; }
-.bw-haupt { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.bw-haupt { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
 .bw-haupt:hover { background: #a9dcf8; }
 .bw-haupt:disabled { opacity: .45; cursor: default; }
 .bw-quellen { margin-top: 12px; font-size: 13.5px; color: var(--leise); }
@@ -62,19 +62,19 @@ const STIL = `
 .bw-frage { margin: 4px 0 0; font: 600 18px/1.3 var(--ui); }
 .bw-zaehler { margin: 8px 0 0; color: var(--leise); font-size: 14.5px; font-variant-numeric: tabular-nums slashed-zero; }
 .bw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.bw-chips button[aria-pressed="true"], .bw-chips button[aria-checked="true"] { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.bw-chips button[aria-pressed="true"], .bw-chips button[aria-checked="true"] { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
 .bw-chips button[data-richtig="ja"] { color: #08210f; background: var(--richtig); border-color: transparent; }
 .bw-chips button[data-richtig="nein"] { color: #2a0b07; background: var(--falsch); border-color: transparent; }
 .bw-auswahl { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; max-height: 10.5rem; overflow-y: auto; overscroll-behavior: contain; }
 .bw-auswahl button { min-height: 44px; font-weight: 500; font-size: 14px; white-space: normal; text-align: left; padding: 6px 12px; line-height: 1.25; }
-.bw-auswahl button[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.bw-auswahl button[aria-pressed="true"] { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
 .bw-wertung { margin: 6px 0 0; display: grid; gap: 4px; font-size: 15px; }
 .bw-wertung p { margin: 0; }
 .bw-wertung .bw-gut { color: var(--richtig); font-weight: 600; }
 .bw-wertung .bw-schlecht { color: var(--falsch); font-weight: 600; }
 .bw-noten { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .bw-noten button { min-width: 44px; padding: 0 12px; font-size: 14px; }
-.bw-noten button[aria-checked="true"] { color: var(--eis-tief); background: var(--eis); border-color: transparent; }
+.bw-noten button[aria-checked="true"] { color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; }
 .bw-runde { color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums slashed-zero; margin: 0 0 2px; }
 @media (min-width: 900px) and (min-height: 501px) { .karte[data-bewegung], .karte[data-bewegung="ergebnis"] { max-height: none; border-radius: 0 0 28px 28px; } }
 @media (orientation: landscape) and (max-height: 500px) { .karte[data-bewegung] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); } .bw-gross { font-size: 36px; } }

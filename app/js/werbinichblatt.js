@@ -14,7 +14,7 @@ const STIL = `
 .karte[data-tast^="wbi"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .wbi-stand { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 0; color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums slashed-zero; }
 .wbi-punkte { display: inline-flex; gap: 5px; }
-.wbi-punkte i { width: 8px; height: 8px; border-radius: 50%; background: var(--eis); transition: background 200ms var(--aus); }
+.wbi-punkte i { width: 8px; height: 8px; border-radius: 50%; background: var(--eis-voll); transition: background 200ms var(--aus); }
 .wbi-punkte i.aus { background: var(--haar-2); }
 .wbi-rolle dt { margin: 0 0 1px; font: 600 12px/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
 .wbi-rolle dd { white-space: pre-line; margin: 0 0 9px; font-size: 15.5px; line-height: 1.35; overflow-wrap: break-word; }

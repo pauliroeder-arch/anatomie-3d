@@ -86,11 +86,21 @@ for (const flaeche of Object.keys(OEFFNEN)) {
     await seite.waitForTimeout(700);
     const knochen = await glasFarbe(seite, flaeche, "rgb(228, 214, 184)");
     const leer = await glasFarbe(seite, flaeche, "rgb(27, 35, 43)");
-    const text = [238, 232, 220];
-    const leise = [203, 212, 219];
+    // Die Farben, die auf dieser Fläche wirklich gelten (nicht abgeschrieben), auch die farbige Schrift.
+    const farben = await seite.evaluate((sel) => {
+      const probe = document.createElement("i");
+      document.querySelector(sel).append(probe);
+      const lies = (name) => { probe.style.color = `var(--${name})`; return getComputedStyle(probe).color.match(/\d+/g).slice(0, 3).map(Number); };
+      const alle = Object.fromEntries(["text", "leise", "eis", "richtig", "falsch"].map((n) => [n, lies(n)]));
+      probe.remove();
+      return alle;
+    }, flaeche);
+    const { text, leise } = farben;
     t.diagnostic(`${flaeche}: Glas vor Knochen rgb(${knochen}), vor leerer Bühne rgb(${leer}); Text ${kontrast(text, knochen).toFixed(1)}, leise ${kontrast(leise, knochen).toFixed(1)}`);
     assert.ok(kontrast(text, knochen) >= 4.5, `${flaeche} Text vor Knochen: ${kontrast(text, knochen).toFixed(2)}`);
     assert.ok(kontrast(leise, knochen) >= 3.5, `${flaeche} leiser Text vor Knochen: ${kontrast(leise, knochen).toFixed(2)}`);
+    // Farbige Schrift ist fett oder groß: nicht schlechter als vor dem helleren Glas vom 25.12.
+    for (const [name, mind] of [["eis", 3.4], ["richtig", 3.2], ["falsch", 2.6]]) assert.ok(kontrast(farben[name], knochen) >= mind, `${flaeche} ${name} vor Knochen: ${kontrast(farben[name], knochen).toFixed(2)}`);
     assert.ok(kontrast(knochen, leer) >= 1.8, `${flaeche} Knochen hinter dem Glas hebt sich ab: ${kontrast(knochen, leer).toFixed(2)}`);
   });
 }

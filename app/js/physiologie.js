@@ -89,7 +89,7 @@ const STIL = `
 .physio-rund { flex: none; width: 44px; padding: 0; display: grid; place-items: center; }
 .physio-rund:disabled { opacity: .4; cursor: default; }
 .physio-rund[aria-pressed="true"] { background: var(--eis-grund); color: var(--eis); }
-.physio-weiter { flex: 1 1 auto; color: var(--eis-tief); background: var(--eis); border-color: transparent; font-size: 16px; }
+.physio-weiter { flex: 1 1 auto; color: var(--eis-tief); background: var(--eis-voll); border-color: transparent; font-size: 16px; }
 .physio-weiter:hover { background: #a9dcf8; }
 .physio-ende { flex: none; }
 .physio :is(button, a, h2):focus-visible { outline: 2px solid var(--eis); outline-offset: 2px; }
@@ -108,7 +108,7 @@ const STIL = `
 .ps-linie { fill: none; stroke: rgb(222 234 245 / .75); stroke-width: calc(1px / var(--ps-s, 1)); }
 .ps-haut { fill: rgb(222 234 245 / .07); stroke: rgb(222 234 245 / .28); stroke-width: 1.5; }
 .ps-knochen { fill: var(--knochen); stroke: #8f8267; stroke-width: 1; }
-.ps-muskel { fill: var(--muskel); stroke: #7c312a; stroke-width: 1; }
+.ps-muskel { fill: #d0655b; stroke: #7c312a; stroke-width: 1; }
 .ps-muskel.ps-hell { fill: #ec8076; }
 .ps-muskel.ps-schlaff { fill: #8d5a56; stroke: #f0ece4; stroke-dasharray: 4 4; stroke-width: 1.8; }
 .ps-faser { fill: none; stroke: #7c312a; stroke-opacity: .5; }
