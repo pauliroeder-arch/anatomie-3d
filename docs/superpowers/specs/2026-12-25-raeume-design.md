@@ -1,6 +1,6 @@
 # „Begrenzung und Inhalt?“: Räume im Prüfungsgespräch (Entwurf, 25.12.2026)
 
-**Stand:** gebaut am 25.12. (`7b40e09`, `app/js/raumfragen.js`) mit **fünf** der sieben Räume. **Karpaltunnel und Skalenuslücke fehlen**, weil das Modell dort nicht stimmt (nachgemessen): Das Retinaculum flexorum reicht zu weit nach oben über den Radius, der Plexus brachialis läuft teils hinter dem M. scalenus medius. Erst das Modell richtigstellen, dann ergänzen. Die Karten Th12 und L1 bis L5 sind noch offen. Alle Grenzen und Inhalte am 25.12. auf den DocCheck-Seiten selbst nachgelesen.
+**Stand:** gebaut am 25.12. (`7b40e09`, `app/js/raumfragen.js`) mit **fünf** der sieben Räume. **Karpaltunnel und Skalenuslücke fehlen**, weil das Modell dort nicht stimmt (nachgemessen): Das Retinaculum flexorum reicht zu weit nach oben über den Radius, der Plexus brachialis läuft teils hinter dem M. scalenus medius. Erst das Modell richtigstellen, dann ergänzen. Die Karten Th12 und L1 bis L5 sind gefüllt. Alle Grenzen und Inhalte am 25.12. auf den DocCheck-Seiten selbst nachgelesen.
 
 ## Wozu
 In mündlichen Prüfungen wird gern nach Räumen gefragt („Was zieht durch den Karpaltunnel?“). Bisher fragt die App nur Muskeln, Nerven und Gelenke einzeln ab. Ein Raum verbindet sie.

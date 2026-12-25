@@ -122,7 +122,19 @@ def test_gelenkzeile(inhalte, zf):
     assert "Symphyse (mit Os coxae links)" in s["os-coxae-r"]["kern"][0]
     # Ohne Skript: nur der Hinweis im Kern, die belegten Gelenke unter „mehr“, gleichnamige Gelenke zusammengefasst.
     assert s["os-coccygis"]["kern"] == ["nicht im Skript"]
-    assert s["vertebra-l3"]["mehr"] == ["**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis II, Vertebra lumbalis IV)"]
+    assert s["os-coccygis"]["mehr"] == ["**Gelenke:** Sakrokokzygealgelenk (mit Os sacrum)"]
+    assert s["vertebra-l3"]["kern"][0] == "**Gelenke:** Zwischenwirbelverbindung (mit Vertebra lumbalis II, Vertebra lumbalis IV)"
+
+
+def test_jeder_wirbel_hat_text(inhalte, zf):
+    """Kein Wirbel steht nur mit „nicht im Skript“ da; was nur einzelne haben, steht im Kern."""
+    s = {x["id"]: x for x in baue_strukturen(inhalte, zf, anker={})["strukturen"]}
+    wirbel = [x for x in s.values() if x["id"].startswith("vertebra-")]
+    assert len(wirbel) == 24
+    assert all(len(x["kern"]) > 1 and "nicht im Skript" not in x["kern"] for x in wirbel)
+    assert "**frontal**" in s["vertebra-l5"]["kern"][2]
+    assert "Cauda equina" in s["vertebra-l1"]["kern"][2] and "Cauda equina" in s["vertebra-l2"]["kern"][2]
+    assert "Proc. accessorius" in s["vertebra-th12"]["kern"][2]
 
 
 def test_quellen_der_karte(inhalte, zf):

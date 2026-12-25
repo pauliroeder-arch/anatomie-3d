@@ -420,6 +420,17 @@ Quelle: [DC: Brustwirbelsäule](https://flexikon.doccheck.com/de/Brustwirbels%C3
 - **Th12** hat wie die Lendenwirbel einen Proc. transversus mit Proc. mamillaris und Proc. accessorius.
 - Klinik: Im Bereich der BWS ist die **Skoliose** besonders häufig.
 
+#### Lendenwirbel (L1–L5)
+
+Quelle: [DC: Lendenwirbelsäule](https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule)
+
+- 5 Lendenwirbel, bilden die **Lendenlordose**; Wirbelkörper besonders **groß**, im Grundriss bohnenförmig.
+- **Procc. costales**: lang, gelten als Rippenrudiment. Die eigentlichen Querfortsätze sind die schwachen **Procc. accessorii** dahinter.
+- **Procc. mamillares**: an der Rückseite der oberen Gelenkfortsätze.
+- **Procc. spinosi** gerade nach hinten gerichtet; dazwischen verschließt nur Bindegewebe den Wirbelkanal, deshalb ist er hier gut für eine **Punktion** zugänglich.
+- **Gelenkflächen** hauptsächlich **sagittal**, nur beim 5. Lendenwirbel fast **frontal**.
+- Ab dem 1. oder 2. Lendenwirbel liegt im Wirbelkanal kein Rückenmark mehr, sondern die **Cauda equina**.
+
 ### Brustkorb
 
 #### Sternum (Brustbein)
