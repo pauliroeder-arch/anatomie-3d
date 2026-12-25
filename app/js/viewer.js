@@ -238,6 +238,7 @@ class Viewer {
   #eis = new Set(); // „Zeigen“ (Quiz): getroffene Netze leuchten in Eis-Blau
   #warm = new Set(); // „Zeigen“: Fehltipp, kurz in Warnfarbe
   #pruefOben = null; // Oberkante des Prüfungsblatts beim letzten Nachziehen
+  #pruefUnten = ""; // Rand unten dabei (die Tastatur ändert ihn, auch wenn das Blatt daneben steht)
   #pruefRahmen = null; // letzter Flug während der Prüfung: [rahmen, optionen]
   #frei = null; // {oben, unten} in px: Teil der Bühne, den Karte oder Dock nicht verdecken; null: ganze Bühne
   #beiTipp = null;
@@ -479,11 +480,11 @@ class Viewer {
   }
 
   /** Oberkante des offenen Prüfungs- oder Vergleichsblatts in px unter der Oberkante der Bühne (ohne Einblend-Bewegung), sonst null;
-   *  -1, wenn es neben dem Modell steht (Handy quer: Spalte rechts, die Bühne kennt sie über --frei-rechts). */
+   *  -1, wenn es neben dem Modell steht (Handy quer: Spalte rechts, die Bühne kennt sie über --frei-rechts; ab 900 px: Seitenfeld). */
   #pruefungOben() {
     const p = PRUEFBLAETTER.map((id) => document.getElementById(id)).find((e) => e && !e.hidden && e.offsetHeight);
     if (!p) return null;
-    // Neben dem Modell steht es nur im Streifen, den die Bühne rechts selbst frei lässt (breite Fenster: mittig, trotzdem darüber).
+    // Neben dem Modell steht es nur im Streifen, den die Bühne rechts selbst frei lässt oder ganz daneben (ab 900 px).
     if (p.getBoundingClientRect().left >= this.container.getBoundingClientRect().right - this.#seitenRand().rechts - 1) return -1; // nicht offsetLeft: am Handy hoch ist das Blatt mit translate mittig gesetzt
     const bezug = p.offsetParent?.getBoundingClientRect().top ?? 0;
     return bezug + p.offsetTop - this.container.getBoundingClientRect().top;
@@ -492,8 +493,10 @@ class Viewer {
   /** Das Prüfungsblatt hat Größe oder Lage geändert: Ausschnitt nachziehen und das zuletzt angeflogene Ziel neu einpassen. */
   #folgePruefung() {
     const oben = this.#pruefungOben();
-    if (oben === this.#pruefOben) return;
+    const unten = getComputedStyle(this.container).getPropertyValue("--frei-unten");
+    if (oben === this.#pruefOben && (oben === null || unten === this.#pruefUnten)) return; // ohne Blatt geht der Rand hier niemanden an
     this.#pruefOben = oben;
+    this.#pruefUnten = unten;
     if (oben !== null && this.#pruefRahmen) return this.fliegeZu(...this.#pruefRahmen);
     this.#frei = this.#freiBereich();
     this.aktualisiereRand();
@@ -518,7 +521,7 @@ class Viewer {
     if (pruefOben !== null && pruefOben >= 0) {
       unten = Math.max(unten, this.container.clientHeight - pruefOben + 8);
       verdeckt = true;
-    }
+    } else if (pruefOben !== null && unten > 0) verdeckt = true; // daneben: Das Gefragte passt zwischen oberen Rand und Dock
     // Startbildschirm: frei ist der Teil über den Knöpfen (quer stehen sie daneben, das regelt --frei-rechts).
     const wahl = document.getElementById("startseite-wahl");
     if (wahl?.offsetHeight) {

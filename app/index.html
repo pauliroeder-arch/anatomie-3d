@@ -1534,7 +1534,14 @@ body.tastatur .koerperwahl { display: none; }
 }
 @media (max-width: 499.98px) and (max-height: 720px) { .pruefung[data-phase="wahl"] h3 { display: none; } }
 @media (min-width: 700px) and (max-width: 899.98px) { .pruefung { width: min(600px, calc(100% - 16px)); } }
-@media (min-width: 900px) and (min-height: 501px) { .pruefung { bottom: calc(var(--rand) + var(--dock-h) + 12px + var(--pruef-tastatur, 0px)); } }
+/* iPad quer und Desktop: Prüfung und Vergleich sitzen wie „Quiz und Üben“ im rechten Seitenfeld, Dock und Modell bleiben frei */
+@media (min-width: 900px) and (min-height: 501px) {
+  .pruefung, .pruefung:is([data-phase], [data-tastatur="auf"], .vergleich, :has(.vergleich-zeile)) {
+    position: fixed; z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: calc(var(--rand) + var(--pruef-tastatur, 0px)); width: var(--panel); max-height: none; padding-top: 10px; border-radius: 28px;
+  }
+  body:has(:is(#pruefung, #vergleich):not([hidden])) .spalte { visibility: hidden; } /* sonst schiene ihr Inhalt durch das Glas */
+  body:has(:is(#pruefung, #vergleich):not([hidden])) .kopf h1 { visibility: visible; }
+}
 @media (orientation: landscape) and (max-height: 500px) {
   /* Rechts in der Spalte: links bleibt die ganze Höhe für das Gefragte; Suche und „Heute“ treten so lange zurück */
   .pruefung { left: auto; right: var(--sq-rechts); translate: none; top: var(--sicher-oben); bottom: var(--sq-rand); width: var(--sq-spalte); max-height: none; padding: 0 14px 10px; }

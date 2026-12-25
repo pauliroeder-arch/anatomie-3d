@@ -1169,8 +1169,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     // Tastatur offen: Kopfleiste und „schon genannt“ machen Platz (CSS), das Modell beginnt am oberen Rand des Sichtbaren.
     const auf = offen && verdeckt > 120 && blatt.dataset.phase === "gespraech";
     const buehne = dokument.querySelector(".buehne");
-    if (auf) buehne?.style.setProperty("--frei-oben", `${Math.round(vv.offsetTop) + 12}px`);
-    else buehne?.style.removeProperty("--frei-oben");
+    if (auf) {
+      buehne?.style.setProperty("--frei-oben", `${Math.round(vv.offsetTop) + 12}px`);
+      buehne?.style.setProperty("--frei-unten", `${Math.round(verdeckt) + 12}px`); // zählt, wo das Blatt neben dem Modell steht
+    } else for (const rand of ["--frei-oben", "--frei-unten"]) buehne?.style.removeProperty(rand);
     blatt.dataset.tastatur = auf ? "auf" : "zu";
     blatt.style.setProperty("--pruef-tastatur", `${Math.round(verdeckt)}px`);
     blatt.style.setProperty("--pruef-hoehe", `${Math.round(vv.height)}px`);

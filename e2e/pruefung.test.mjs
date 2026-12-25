@@ -186,7 +186,7 @@ const lageDerFrage = (seite) =>
     const tan = Math.tan((v.kamera.fov * Math.PI) / 360);
     const px = (radius / v.kamera.position.distanceTo(p.punkt ?? v.steuerung.target) / tan) * (h / 2);
     const b = document.getElementById("pruefung").getBoundingClientRect();
-    return { x: p.x, y: p.y, px, blatt: b.top, blattLinks: b.left, dock: document.querySelector("#ebenen .dock-leiste")?.getBoundingClientRect().right ?? 0, hoehe: innerHeight };
+    return { x: p.x, y: p.y, px, blatt: b.top, blattLinks: b.left, dock: document.querySelector("#ebenen .dock-leiste")?.getBoundingClientRect().right ?? 0, dockOben: Math.min(document.querySelector("#ebenen .dock-leiste")?.getBoundingClientRect().top ?? innerHeight, visualViewport.height), hoehe: innerHeight };
   });
 
 for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 375, 667], ["Handy quer", 852, 393]]) {
@@ -222,6 +222,7 @@ async function pruefeFrei(seite, was, { tippt = false } = {}) {
   const l = await lageDerFrage(seite);
   const breite = await seite.evaluate(() => innerWidth);
   if (l.hoehe <= 500 && !tippt) assert.ok(l.x + l.px <= l.blattLinks + 4 && l.x - l.px >= l.dock - 4 && l.y + l.px <= l.hoehe, `${was}: verdeckt (${JSON.stringify(l)})`);
+  else if (breite >= 900) assert.ok(l.x + l.px <= l.blattLinks + 4 && l.x - l.px >= -4 && l.y - l.px >= -4 && l.y + l.px <= l.dockOben + 4, `${was}: verdeckt (${JSON.stringify(l)})`); // Seitenfeld rechts, unten Dock oder Tastatur
   else assert.ok(l.y - l.px >= -4 && l.y + l.px <= l.blatt + 4 && l.x > 0 && l.x < breite, `${was}: liegt hinter dem Blatt (${JSON.stringify(l)})`);
 }
 
