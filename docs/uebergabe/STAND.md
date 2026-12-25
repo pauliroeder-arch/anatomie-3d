@@ -54,6 +54,8 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 ### Danach (gebaut, gehört nicht zum Paket `0d85baa`)
 - **Fall und Tasten im Prüfungsgespräch** (Entwurf `2026-12-25-fall-und-tasten-design.md`, `app/js/fallfragen.js`, `526aa8d`): Ein Fall eröffnet, einmal heißt es „Wo tasten Sie …?“.
 - **iPad quer:** Prüfungs- und Vergleichsblatt stehen ab 900 px neben dem Modell (`1a3739b`).
+- **Körper-Puzzle, Faseraufbau** (Wunsch 25.12., Entwurf `2026-12-25-faserbau-design.md`, `app/js/faserbau.js`, `viewer.baueAuf`/`beendeBau`, `b21f90e`): Ein genannter Muskel entsteht beim Aufbauen aus Fasern (echte Faserrichtung aus dem Modell) und fliegt an seinen Platz, gut zwei Sekunden. Nächster Name oder Tipp aufs Modell kürzt ab; bei „Bewegung reduzieren“ und beim Abbauen ohne Animation. Auf einem echten iPhone ungetestet.
+- **Vor dem Paket:** voller Browserlauf auf dem neuen Stand.
 
 ### Live seit 25.12., 14:43 Uhr (Ja „Beides live stellen“, damit verbraucht)
 Aus Commit `503ac8e` (wie `e43bcb5`, dazu nur die Quelle in `LIZENZEN.txt`). Webseite per Prüfsumme und im Handy-Browser geprüft; Artifact aktualisiert, danach nicht geöffnet.
