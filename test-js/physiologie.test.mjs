@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { lunge, rippen, zwerchfell } from "../app/js/physiologie-koerper.js";
+import * as protein from "../app/js/physiologie-protein.js";
 import { davor, ebenenFuer, fettTeile, ladeLektionen, laenge, nachGruppen, nachher, normalisiere, werteWahl } from "../app/js/physiologie.js";
 import { BESCHRIFTBAR, BEWEGUNGSNAMEN, zustand } from "../app/js/physiologie-schema.js";
 import { leuchtet } from "../app/js/physiologie-signal.js";
@@ -44,6 +45,7 @@ test("Daten: physiologie.json ist aktuell und vollständig", () => {
     ["muskelkontraktion", 8, "Befehl,Calcium,Greifen,Ziehen,Lösen"],
     ["herzschlag", 8, "Füllen,Vorhöfe,Druck,Auswurf,Lockern"],
     ["atmung", 8, "Senken,Heben,Einatmen,Tauschen,Ausatmen"],
+    ["proteine", 8, "Abschrift,Reifen,Start,Kette,Stopp"],
   ]);
 });
 
@@ -120,6 +122,21 @@ test("Zeichnung: Standbild am Ende jeder Bewegung zeigt das Ergebnis", () => {
   assert.equal(zustand("gleiten", 1).mGleiten, 1);
 });
 
+test("Zeichnung Proteine: Die Schritte am Ribosom schließen aneinander an, das Beispiel stimmt mit dem Text überein", () => {
+  const folge = ["starten", "bringen", "wachsen", "stoppen"];
+  folge.slice(1).forEach((name, i) => {
+    const [ende, anfang] = [zustand(folge[i], 1), zustand(name, 0)];
+    for (const k of ["pStart", "pKette", "pEnde"]) assert.ok(Math.abs(ende[k] - anfang[k]) < 1e-9, `${folge[i]} → ${name}: ${k}`);
+  });
+  assert.equal(protein.CODONS[0], "AUG", "Startcodon");
+  assert.deepEqual(protein.CODONS.map((c) => c in protein.SAEURE), [true, true, true, true, true, false], "nur das Stoppcodon hat keine Aminosäure");
+  assert.ok(["UAA", "UAG", "UGA"].includes(protein.CODONS.at(-1)));
+  assert.ok([...protein.FOLGE].map((b) => protein.ABSCHRIFT[b]).join("").startsWith("AUGACGUUU"), "die Abschrift beginnt mit dem Beispiel vom Ribosom");
+  const l = lektionen.find((x) => x.id === "proteine");
+  const namen = Object.assign({}, ...l.schritte.map((s) => s.namen));
+  assert.deepEqual([namen.start, namen.codon, namen.stopp], [protein.CODONS[0], protein.CODONS[1], protein.CODONS.at(-1)], "Beschriftung = gezeichnetes Codon");
+});
+
 test("Zeichnung Herz: Klappen, Füllung und Schritte passen aneinander", () => {
   const folge = ["fuellen", "vorhoefe", "anspannen", "auswerfen", "entspannen"];
   folge.forEach((name, i) => {
@@ -173,10 +190,10 @@ test("Text: Fett wird in Teile zerlegt", () => {
 
 test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg", async () => {
   const seite = { getElementById: (id) => (id === "daten-physiologie" ? { textContent: JSON.stringify(roh) } : null) };
-  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 4);
+  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 5);
   let adresse = null;
   const holen = async (a) => ((adresse = a), { ok: true, json: async () => roh });
-  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 4);
+  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 5);
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);

@@ -11,7 +11,8 @@
 #   rahmen, richtung, rand   Kamera: viewer.fliegeZuAus(rahmenVonObjekten(rahmen), richtung, { rand })
 #   schema    Zeichnung im Blatt: knie | spindel | bogen | querschnitt (app/js/physiologie-reflex.js),
 #             arm | aufbau | endplatte | filamente | sarkomer (app/js/physiologie-muskel.js)
-#             kreislauf | herz (app/js/physiologie-herz.js), brustkorb | alveole (app/js/physiologie-atem.js)
+#             kreislauf | herz (app/js/physiologie-herz.js), brustkorb | alveole (app/js/physiologie-atem.js),
+#             zelle | dna | spleissen | ribosom | faltung (app/js/physiologie-protein.js)
 #   bewegung  was sich darin bewegt (BEWEGUNGEN in derselben Datei)
 #   namen     Beschriftungen der Zeichnung: Ort in der Zeichnung = Text
 #   bild      Beschreibung der Zeichnung für Vorlesehilfen
@@ -697,3 +698,171 @@ folge = ["Die Atemmuskeln spannen sich an", "Der Brustraum wird größer", "In d
 lage = [2, 4, 0, 3, 1]
 falsch = "Davor kommt noch ein anderer Schritt."
 fertig = "Dabei strömt die Luft wieder hinaus, und der nächste Atemzug beginnt."
+
+[[lektion]]
+id = "proteine"
+titel = "Wie eine Zelle Proteine baut"
+kurz = "Von der DNA im Zellkern bis zum fertigen Protein, in 8 Schritten"
+gruppe = "Zelle"
+ablauf = "Ablauf der Proteinsynthese"
+bild_gross = true
+
+[lektion.gruppen]
+ARM = ["scapula-r", "humerus-r", "radius-r", "ulna-r"]
+BICEPS = ["biceps-brachii-caput-longum-r", "biceps-brachii-caput-breve-r"]
+
+[[lektion.station]]
+name = "Abschrift"
+unter = "Aus DNA wird RNA"
+
+[[lektion.station]]
+name = "Reifen"
+unter = "Introns heraus"
+
+[[lektion.station]]
+name = "Start"
+unter = "Ribosom am Codon AUG"
+
+[[lektion.station]]
+name = "Kette"
+unter = "tRNA bringt Aminosäuren"
+
+[[lektion.station]]
+name = "Stopp"
+unter = "Die Kette löst sich"
+
+[[lektion.schritt]]
+titel = "Der Bauplan im Kern"
+text = "Ein Muskel zieht mit **Proteinen** wie Myosin. Ihr Bauplan liegt als **DNA** im Zellkern, gebaut wird draußen an den **Ribosomen**."
+station = 0
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS", "humerus-r"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 1.1
+schema = "zelle"
+bewegung = "baustelle"
+namen = { kern = "Zellkern", dna = "DNA", ribosom = "Ribosom" }
+bild = "Schema: Eine Zelle mit Zellkern. Eine Abschrift der DNA verlässt den Kern und erreicht ein Ribosom, dort entsteht eine Kette."
+dauer = 4400
+quellen = [["DocCheck", "Protein", "Definition, Hintergrund"], ["DocCheck", "Translation", "Biochemie"]]
+
+[[lektion.schritt]]
+titel = "Eine Abschrift entsteht"
+text = "Die **RNA-Polymerase** läuft an der DNA entlang und schreibt einen Abschnitt als **RNA** ab. Dieser Schritt heißt **Transkription**."
+station = 1
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "dna"
+bewegung = "abschreiben"
+namen = { dna = "DNA", polymerase = "RNA-Polymerase", rna = "RNA" }
+bild = "Schema: Die RNA-Polymerase öffnet den Doppelstrang der DNA und wandert nach rechts. Hinter ihr hängt ein immer längerer RNA-Faden heraus, und die DNA schließt sich wieder."
+dauer = 5200
+quellen = [["DocCheck", "Transkription", "Definition, Ablauf"], ["DocCheck", "Proteinbiosynthese", "Transkription"]]
+
+[[lektion.schritt]]
+titel = "Die Abschrift reift"
+text = "Noch im Zellkern bekommt die RNA **Kappe** und **Schwanz** als Schutz. Die **Introns** werden entfernt, übrig bleibt die fertige **mRNA** aus **Exons**."
+station = 2
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "spleissen"
+bewegung = "spleissen"
+namen = { exon = "Exon", intron = "Intron", kappe = "Kappe", schwanz = "Schwanz" }
+bild = "Schema: Die RNA bekommt vorn eine Kappe und hinten einen Schwanz. Zwei graue Abschnitte wölben sich als Schlingen heraus und fallen ab, die drei übrigen rücken zusammen."
+dauer = 5000
+quellen = [["DocCheck", "Proteinbiosynthese", "Posttranskriptionale Modifikation"], ["DocCheck", "Spleißen", "Definition, Hintergrund"]]
+
+[[lektion.schritt]]
+titel = "Das Ribosom startet"
+text = "Im Zytoplasma setzt sich das **Ribosom** an der mRNA zusammen. Der Bau beginnt am **Startcodon AUG**, es steht für die Aminosäure **Methionin**."
+station = 3
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "ribosom"
+bewegung = "starten"
+namen = { mrna = "mRNA", ribosom = "Ribosom", start = "AUG" }
+bild = "Schema: Die kleine Untereinheit des Ribosoms bindet an die mRNA. Am Startcodon AUG setzt sich die erste tRNA mit ihrer Aminosäure, dann kommt die große Untereinheit dazu."
+dauer = 4600
+quellen = [["DocCheck", "Ribosom", "Struktur, Funktion"], ["DocCheck", "Startcodon", "Definition"], ["DocCheck", "Proteinbiosynthese", "Translation: Initiation"]]
+
+[[lektion.schritt]]
+titel = "Die tRNA liefert"
+text = "Je drei Basen der mRNA, ein **Codon**, stehen für eine Aminosäure. Die passende **tRNA** erkennt das Codon und bringt genau diese **Aminosäure** mit."
+station = 4
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "ribosom"
+bewegung = "bringen"
+namen = { codon = "ACG", trna = "tRNA", saeure = "Aminosäure" }
+bild = "Schema: Eine tRNA mit einer Aminosäure kommt von rechts und bindet neben der ersten an das Codon ACG."
+dauer = 3200
+quellen = [["DocCheck", "Genetischer Code", "Definition, Hintergrund"], ["DocCheck", "tRNA", "Funktion"]]
+
+[[lektion.schritt]]
+titel = "Die Kette wächst"
+text = "Das Ribosom hängt die Kette an die neue **Aminosäure** und rückt um **ein Codon** weiter. Dann ist der Platz für die nächste tRNA frei."
+station = 4
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "ribosom"
+bewegung = "wachsen"
+namen = { ribosom = "Ribosom", kette = "Kette" }
+bild = "Schema: Die Kette geht auf die neue tRNA über, die mRNA rückt um drei Basen weiter, die leere tRNA fällt ab. Das wiederholt sich, bis die Kette fünf Glieder hat."
+dauer = 8200
+quellen = [["DocCheck", "Ribosom", "Funktion"], ["DocCheck", "Proteinbiosynthese", "Translation: Elongation"]]
+
+[[lektion.schritt]]
+titel = "Das Stoppzeichen"
+text = "Für ein **Stoppcodon** wie **UAA** gibt es keine passende tRNA. Der Bau endet, und die fertige Kette löst sich vom Ribosom."
+station = 5
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 0.85
+schema = "ribosom"
+bewegung = "stoppen"
+namen = { stopp = "UAA", kette = "Kette" }
+bild = "Schema: Am Stoppcodon UAA bindet statt einer tRNA ein Eiweiß, das den Bau beendet. Die Kette löst sich, die beiden Teile des Ribosoms gehen auseinander."
+dauer = 4000
+quellen = [["DocCheck", "Stopcodon", "Definition, Hintergrund"], ["DocCheck", "Proteinbiosynthese", "Translation: Termination"]]
+
+[[lektion.schritt]]
+titel = "Die Kette faltet sich"
+text = "Die Kette **faltet** sich zu einer festen räumlichen Form. Welche das ist, legt die **Reihenfolge der Aminosäuren** fest."
+station = 6
+zeigen = ["ARM", "BICEPS"]
+hervor = ["BICEPS"]
+rahmen = ["BICEPS", "humerus-r"]
+richtung = [-0.55, 0.05, 0.85]
+rand = 1.1
+schema = "faltung"
+bewegung = "falten"
+namen = { saeuren = "Aminosäuren" }
+bild = "Schema: Eine lange Kette aus Aminosäuren faltet sich zu einem Knäuel mit fester Form."
+dauer = 3800
+quellen = [["DocCheck", "Proteinfaltung", "Definition, Hintergrund"], ["DocCheck", "Protein", "Eigenschaften"]]
+
+[lektion.uebung]
+titel = "Baue ein Protein"
+auftrag = "Tippe die Schritte der Reihe nach an."
+folge = ["Die DNA wird abgeschrieben", "Die Introns fallen heraus", "Das Ribosom startet bei AUG", "tRNA bringt Aminosäuren", "Ein Stoppcodon beendet den Bau"]
+lage = [3, 1, 4, 0, 2]
+falsch = "Davor kommt noch ein anderer Schritt."
+fertig = "Danach faltet sich die Kette zum fertigen Protein."

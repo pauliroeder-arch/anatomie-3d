@@ -50,7 +50,7 @@ const ansicht = (seite) =>
     };
   });
 
-const FILME = ["patellarsehnenreflex", "muskelkontraktion", "herzschlag", "atmung"];
+const FILME = ["patellarsehnenreflex", "muskelkontraktion", "herzschlag", "atmung", "proteine"];
 
 test("Übersicht: vom Startbildschirm in den Film und Stufe für Stufe zurück, auch mit Escape und Zurück-Geste", { timeout: 100_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { willkommen: true });
