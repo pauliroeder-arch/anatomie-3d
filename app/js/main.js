@@ -28,6 +28,7 @@ import { erstelleTastatur } from "./tastatur.js";
 import { erstelleAnsaetze } from "./ansaetze.js";
 import { erstelleAnsatzUebung } from "./ansatzuebung.js";
 import { erstelleWerBinIch } from "./werbinichblatt.js";
+import { erstelleSeitenUebung } from "./seitenblatt.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 import { ausspracheKnopf, erstelleAussprache } from "./aussprache.js";
@@ -172,7 +173,7 @@ const zusatzUmgebung = {
   atlas, ui, meldungen, springe: (id) => waehleAusKarte(id), knoepfe: (id, titel) => namensKnoepfe(id, titel),
   gesperrt: () => ohneZusatz(),
   ruht: () =>
-    isolierung.an || ansaetze.offen() || ansatzuebung.aktiv() || werbinich.aktiv() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
+    isolierung.an || ansaetze.offen() || ansatzuebung.aktiv() || werbinich.aktiv() || seitenuebung.aktiv() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
 };
 const gefaesse = erstelleGefaesse({ ...zusatzUmgebung, ladeModell: () => ladeBytes("gefaesse") });
 atlas.gefaesse = gefaesse;
@@ -193,9 +194,12 @@ atlas.ansatzuebung = ansatzuebung;
 function beendeKnochenAnsicht() {
   ansaetze.beende();
   if (ansatzuebung.aktiv()) ansatzuebung.beende();
+  if (seitenuebung.aktiv()) seitenuebung.beende();
 }
 const werbinich = erstelleWerBinIch({ atlas, ui, fortschritt }); // Spiel „Wer bin ich?“
 atlas.werbinich = werbinich;
+const seitenuebung = erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck: () => isoliereWieVorher(), zufall: window.__quizZufall ?? Math.random }); // „Rechts oder links?“
+atlas.seitenuebung = seitenuebung;
 
 /** Weltpunkt einer Struktur für „Rücke ins Freie“: Mitte der Anker (Teil, Punkt) oder ihres Netzes. */
 function zielpunkt(struktur) {
@@ -541,7 +545,7 @@ atlas.setzeDoppeltippZiel = (rueckruf) => {
 let zusatzGetippt = false; // der letzte Tipp ins Modell traf ein Gefäß oder eine Faszie
 function nimmWeg(id) {
   if (atlas.physiologie?.offen()) return false; // die Lektion bestimmt, was zu sehen ist
-  if (tasten.aktiv() || ansatzuebung.aktiv()) return false; // in diesen Übungen wird nichts weggenommen
+  if (tasten.aktiv() || ansatzuebung.aktiv() || seitenuebung.aktiv()) return false; // in diesen Übungen wird nichts weggenommen
   if (zusatzGetippt) return false; // der Doppeltipp galt nicht dem, was dahinter liegt; Gefäße und Faszien gehen nur alle zusammen aus
   if (atlas.quiz?.an() || werbinich.aktiv()) return quizDoppeltipp?.(id) ?? false;
   return blendeAus(id);
@@ -878,7 +882,7 @@ async function ladeInhalte() {
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
     const oeffnePruefung = atlas.pruefung.oeffne;
-    atlas.pruefung.oeffne = (optionen) => (werbinich.beende(), oeffnePruefung(optionen)); // Spiel und Prüfung schließen sich aus
+    atlas.pruefung.oeffne = (optionen) => (werbinich.beende(), seitenuebung.beende(), oeffnePruefung(optionen)); // Spiel und Prüfung schließen sich aus
     atlas.vergleich = erstelleVergleich({ atlas, strukturen: atlas.daten.strukturen }); // Verwechslungs-Trainer
     atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
     await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar

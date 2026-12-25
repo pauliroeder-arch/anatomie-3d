@@ -255,6 +255,7 @@ class Viewer {
   #mit = [];
   #roentgenTimer = null;
   #schwerpunkte = new Map();
+  #lose = null; // aus dem Skelett gelöster Knochen, siehe stelleFrei
   #schildAnker = null;
   #auswahl = null; // zuletzt gewählte Struktur, auch für später geladene Ebenen
   #eigen = null; // IDs, die im Fokus normal bleiben; null: nichts gewählt
@@ -1569,6 +1570,64 @@ class Viewer {
     this.#baueMarker();
     this.zeichneBald();
     return true;
+  }
+
+  /** Löst einen Knochen aus dem Skelett („Rechts oder links?“): gedreht (`drehung`, Quaternion [x, y, z, w]) um seine Mitte, die
+   *  nach `mitte` rückt. → { mitte, radius, heim: seine Mitte am Platz } für den Kameraflug, ohne Netz null. */
+  stelleFrei(id, { drehung, mitte }) {
+    this.setzeHeim();
+    const netz = this.objekte.get(id);
+    if (!netz) return null;
+    netz.updateWorldMatrix(true, false);
+    if (!netz.geometry.boundingSphere) netz.geometry.computeBoundingSphere();
+    const kugel = netz.geometry.boundingSphere.clone().applyMatrix4(netz.matrixWorld);
+    this.#lose = {
+      netz, platz: netz.matrix.clone(), welt: netz.matrixWorld.clone(), eltern: netz.parent.matrixWorld.clone().invert(),
+      drehung: new THREE.Quaternion(...drehung), von: kugel.center, nach: new THREE.Vector3(...mitte),
+    };
+    netz.matrixAutoUpdate = false;
+    this.#lageLose(1);
+    return { mitte: [...mitte], radius: kugel.radius, heim: kugel.center.toArray() };
+  }
+
+  /** `anteil` 1: lose und gedreht, 0: am Platz im Skelett. */
+  #lageLose(anteil) {
+    const { netz, welt, eltern, drehung, von, nach } = this.#lose;
+    netz.matrix
+      .makeRotationFromQuaternion(new THREE.Quaternion().slerp(drehung, anteil))
+      .setPosition(von.clone().lerp(nach, anteil))
+      .multiply(new THREE.Matrix4().makeTranslation(-von.x, -von.y, -von.z))
+      .multiply(welt)
+      .premultiply(eltern);
+    netz.matrixWorldNeedsUpdate = true;
+    this.zeichneBald();
+  }
+
+  /** Den gelösten Knochen an seinen Platz bringen, mit `dauer` (ms) gleitend. → Versprechen: true, sobald er dort ist; false, wenn
+   *  keiner gelöst war oder inzwischen ein anderer gelöst wurde. */
+  setzeHeim({ dauer = 0 } = {}) {
+    const lose = this.#lose;
+    if (!lose) return Promise.resolve(false);
+    const fertig = () => {
+      this.#lose = null;
+      lose.netz.matrix.copy(lose.platz);
+      lose.netz.matrixAutoUpdate = true;
+      lose.netz.matrixWorldNeedsUpdate = true;
+      this.zeichneBald();
+      return true;
+    };
+    if (!dauer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve(fertig());
+    const beginn = performance.now();
+    return new Promise((da) => {
+      const schritt = () => {
+        if (this.#lose !== lose) return da(false);
+        const t = Math.min(1, (performance.now() - beginn) / dauer);
+        if (t >= 1) return da(fertig());
+        this.#lageLose(1 - t * t * (3 - 2 * t));
+        requestAnimationFrame(schritt);
+      };
+      schritt();
+    });
   }
 
   /** Nicht zu sehen und nicht antippbar: andere Region, oder eine Hülle bei ausgeschaltetem Schalter, außer sie ist

@@ -143,6 +143,7 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
     // Beide stellen beim Ende ihre Ebenen zurück: vor dem ersten Schritt, nicht danach.
     atlas.ansaetze?.beende({ karteZeigen: false });
     atlas.ansatzuebung?.beende({ zurueck: false });
+    atlas.seitenuebung?.beende({ zurueck: false });
     atlas.viewer?.holeAlleZurueck?.(); // eine weggenommene Struktur wäre im Schritt unsichtbar
     lauf = { tour, i: 0 };
     // Der Fokus bliebe sonst im Suchfeld, und die Pfeiltasten gingen ins Feld.

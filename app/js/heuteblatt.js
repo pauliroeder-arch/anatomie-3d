@@ -382,8 +382,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppe.append(kopf, liste);
       gruppen.append(gruppe);
     }
-    // Tasten (P11), Ursprung/Ansatz und das Spiel „Wer bin ich?“: ein Kopf wie die Ebenen, je Region ein Kapitel
-    for (const [ebene, titel, uebung] of [["tasten", "Tasten", atlas.tasten], ["ansaetze", "Ursprung und Ansatz", atlas.ansatzuebung], ["werbinich", "Wer bin ich?", atlas.werbinich]]) {
+    // Tasten (P11), Ursprung/Ansatz, das Spiel „Wer bin ich?“ und „Rechts oder links?“: ein Kopf wie die Ebenen, je Region ein Kapitel
+    for (const [ebene, titel, uebung] of [["tasten", "Tasten", atlas.tasten], ["ansaetze", "Ursprung und Ansatz", atlas.ansatzuebung], ["werbinich", "Wer bin ich?", atlas.werbinich], ["seiten", "Rechts oder links?", atlas.seitenuebung]]) {
       const tastKapitel = uebung?.kapitel() ?? [];
       if (!tastKapitel.length) continue;
       const stande = tastKapitel.map((k) => ({ k, ...kapitelStand(k, kontext) }));

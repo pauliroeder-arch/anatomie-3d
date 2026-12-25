@@ -292,6 +292,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     }
     atlas.tasten?.beende();
     atlas.werbinich?.beende();
+    atlas.seitenuebung?.beende();
     atlas.touren?.beende();
     atlas.faelle?.schliesse({ fokus: false });
     atlas.pruefung?.schliesse?.({ fokus: false });
