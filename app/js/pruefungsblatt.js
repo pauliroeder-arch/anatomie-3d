@@ -194,7 +194,6 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     thema.setAttribute("aria-label", "Thema");
     thema.append(bau("h3", "nur-vorlesen", "Thema"));
     const reihe = bau("div", "schiene");
-    if (eigene().aktiv) reihe.classList.add("umbruch"); // vier Tasten: „Querbeet“ soll nicht aus dem Bild rutschen
     for (const [id, text] of [...(eigene().aktiv ? [["auswahl", "Meine Auswahl"]] : []), ["fokus", "Knochen/Gelenk"], ["kapitel", "Kapitel"], ["querbeet", "Querbeet"]]) {
       const b = knopf(text, "pruef-wahl", () => {
         wahl.thema = id;

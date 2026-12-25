@@ -1169,8 +1169,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-oben .ring { --ring: 56px; --ring-schrift: 18px; }
 .heute-ziel-text { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.3; }
 /* Wahl aus wenigen: eine Schiene, darin die Möglichkeiten; die gewählte ist helleres Glas */
-.schiene { display: flex; border-radius: 22px; background: var(--glas-hell); }
-.schiene.umbruch { flex-wrap: wrap; }
+.schiene { display: flex; flex-wrap: wrap; border-radius: 22px; background: var(--glas-hell); } /* wo es zu eng ist, eine zweite Reihe statt abgeschnitten */
 .schiene > button { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: 0 8px; border: 3px solid transparent; border-radius: 22px; background-clip: padding-box; font-size: 15px; color: var(--leise); background-color: transparent; } /* der Rand gehört zur Tippfläche, die Füllung sitzt 3 px innen */
 .schiene > button[aria-pressed="true"] { color: var(--an); background: var(--an-grund) padding-box; }
 .heute-ziele { display: flex; gap: 6px; align-items: center; }
