@@ -451,7 +451,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     zeiger ??= zuZweit || nurFeld || !atlas.viewer ? null : ((await atlas.ansatzuebung?.ladeZeiger?.().catch(() => null)) ?? null);
     const knochenArten = !zuZweit && !nurFeld && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
     if (!offen) return; // beim Laden geschlossen
-    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, knochenArten, nurFeld, paar, gelenk: gelenk?.gespraech });
+    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, verlauf: true, knochenArten, nurFeld, paar, gelenk: gelenk?.gespraech });
     let plan = plane(liste);
     if (!plan.length && nurFeld) plan = plane(null); // im Thema gibt es dazu nichts: querbeet
     if (!plan.length) {
@@ -572,6 +572,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (a.schritt.art === "zeigen") teile.push(...zeigenTeile(a));
     else if (a.schritt.art === "knochen") teile.push(...knochenTeile(a));
     else if (a.schritt.art === "vergleich") teile.push(...paarTeile(a));
+    else if (a.schritt.art === "verlauf" && !lauf.zuZweit) teile.push(...verlaufTeile(a));
     else teile.push(...(lauf.zuZweit ? urteilTeile(a) : antwortTeile(a)));
     if (lauf.rueck) teile.push(rueckmeldung(lauf.rueck, a));
     inhalt.replaceChildren(...teile);
@@ -594,7 +595,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       if (a.schritt.art === "vergleich") zeigePaar(a);
       if (a.schritt.art === "erkennen") zeigeStruktur(s);
       else if (a.schritt.art === "zeigen") atlas.waehle?.(null, { karte: false });
-      else if (a.schritt.art === "frei" && s.typ === "punkt") zeigeStruktur(s);
+      else if ((a.schritt.art === "frei" && s.typ === "punkt") || a.schritt.art === "verlauf") zeigeStruktur(s);
       if (!lauf.zuZweit && !aufgedeckt) sprich(a.schritt.frage);
       if (a.schritt.art === "zeigen") starteZeigen(a);
       else if (a.schritt.art === "knochen") starteKnochen(a);
@@ -699,18 +700,28 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       blatt.append(urteilReihe(a));
       return [tabelle];
     }
-    const hinweis = bau("p", "pruef-hinweis", `${eigen ? "Im Quiz schon vertauscht. " : ""}Antworte laut oder im Kopf.`);
+    blatt.append(aufdeckFuss(a, "Unterschiede zeigen", "pruefung-vergleich"));
+    return [tabelle, bau("p", "pruef-hinweis", `${eigen ? "Im Quiz schon vertauscht. " : ""}Antworte laut oder im Kopf.`)];
+  }
+  /** Fußzeile einer selbst bewerteten Frage: Der Knopf deckt die Lösung auf, der Fokus geht zu ihr (`ziel`). */
+  function aufdeckFuss(a, text, ziel) {
     const fuss = bau("div", "pruef-knoepfe pruef-fuss");
-    fuss.append(knopf("Unterschiede zeigen", "pruef-haupt", () => {
+    fuss.append(knopf(text, "pruef-haupt", () => {
       if (lauf?.aktuell !== a) return;
       lauf.aufgedeckt = a;
       zeichneGespraech();
-      const neu = el("pruefung-vergleich");
+      const neu = el(ziel);
       neu.tabIndex = -1;
       neu.focus({ preventScroll: true });
     }, { id: "pruefung-aufdecken" }));
-    blatt.append(fuss);
-    return [tabelle, hinweis];
+    return fuss;
+  }
+
+  /** Verlauf eines Nervs frei erzählen: Er leuchtet am Modell, auf Tipp kommen die Stationen von der Karte und das eigene Urteil. */
+  function verlaufTeile(a) {
+    if (lauf.aufgedeckt === a) return [bau("p", "pruef-hinweis", "Das steht auf der Karte:"), ...urteilTeile(a)];
+    blatt.append(aufdeckFuss(a, "Verlauf zeigen", "pruefung-loesung"));
+    return [bau("p", "pruef-hinweis", "Erzähle laut oder im Kopf, Station für Station.")];
   }
 
   function antwortTeile(a) {

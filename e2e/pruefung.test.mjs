@@ -894,3 +894,66 @@ test("Ellenbogen: Teilgelenke mit ihrer Form; am kleinsten iPhone hoch und quer 
     assert.deepEqual(konsolenfehler, []);
   }
 });
+
+/** Prüfung über ein Nervenkapitel starten und bis „Beschreiben Sie seinen Verlauf.“ durchtippen. */
+async function bisVerlauf(seite, { zuZweit = false } = {}) {
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  if (zuZweit) await seite.locator("[data-zweit=ja]").click();
+  await seite.locator("[data-thema=kapitel]").click();
+  const nerven = await seite.locator("#pruefung-kapitel option").evaluateAll((o) => o.map((x) => x.textContent).find((x) => /^Nerven · .*(Arm|brachialis)/.test(x)));
+  await seite.locator("#pruefung-kapitel").selectOption({ label: nerven });
+  await seite.locator('[data-dauer="10"]').click();
+  await seite.locator("#pruefung-start").click();
+  const frage = seite.locator("#pruefung-frage");
+  await frage.waitFor();
+  for (let i = 0; i < 40 && !/seinen Verlauf/.test(await frage.innerText()); i++) {
+    if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
+    else {
+      await seite.locator("#pruefung-weiss-nicht").click();
+      await seite.locator("#pruefung-weiter").click();
+    }
+  }
+  assert.equal(await frage.innerText(), "Beschreiben Sie seinen Verlauf.");
+}
+
+for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 568], ["iPhone SE quer", 568, 320], ["iPad quer", 1180, 820]]) {
+  test(`Verlauf eines Nervs (${name}): erst erzählen, auf Tipp der Wortlaut der Karte, dann das eigene Urteil`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe });
+    const { seite } = g;
+    await bisVerlauf(seite);
+    const nerv = await seite.evaluate(() => { const s = window.__atlas.pruefung.aktuell().struktur; return { id: s.id, typ: s.typ, karte: [...s.kern, ...(s.mehr ?? [])].join(" ").replace(/\*\*/g, "").replace(/\s*\((?:DC|WP)(?:, (?:DC|WP))*\)/g, "").toLowerCase() }; });
+    assert.equal(nerv.typ, "nerv");
+    assert.equal(await seite.locator("#pruefung-loesung").count(), 0, "noch nichts verraten");
+    assert.equal(await seite.locator("#pruefung-antwort").count(), 0);
+    assert.equal(await seite.locator("[data-urteil]").count(), 0);
+    await seite.waitForFunction((id) => window.__atlas.ebenenAn().nerven && window.__atlas.viewer.objekte.get(id)?.visible, nerv.id);
+    const ganzDa = async (wahl) => {
+      const k = await seite.locator(wahl).boundingBox();
+      assert.ok(k && k.height >= 44 && k.x >= 0 && k.x + k.width <= breite && k.y >= 0 && k.y + k.height <= hoehe, `${wahl} ganz zu sehen: ${JSON.stringify(k)}`);
+    };
+    await ganzDa("#pruefung-aufdecken");
+    await seite.locator("#pruefung-aufdecken").click();
+    const stationen = await seite.locator("#pruefung-loesung p").allInnerTexts();
+    assert.ok(stationen.length >= 1);
+    for (const z of stationen) assert.ok(nerv.karte.includes(z.toLowerCase()), z);
+    assert.equal(await seite.evaluate(() => document.activeElement?.id), "pruefung-loesung");
+    for (const u of ["sass", "luecke", "fehlt"]) await ganzDa(`[data-urteil=${u}]`);
+    const quer = await seite.locator("#pruefung-inhalt").evaluate((k) => k.scrollWidth - k.clientWidth);
+    assert.ok(quer <= 0, `nichts ragt seitlich heraus (${quer} px)`);
+    await seite.locator("[data-urteil=luecke]").click();
+    assert.equal(await seite.locator("#pruefung-loesung").count(), 0);
+    if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
+    assert.match(await seite.locator("#pruefung").innerText(), /Verlauf/);
+    sauber(g);
+  });
+}
+
+test("Verlauf eines Nervs zu zweit: Die prüfende Person sieht ihn sofort", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await bisVerlauf(seite, { zuZweit: true });
+  assert.equal(await seite.locator("#pruefung-aufdecken").count(), 0);
+  assert.ok(await seite.locator("#pruefung-loesung").isVisible());
+  assert.equal(await seite.locator("[data-urteil]").count(), 3);
+  sauber(g);
+});

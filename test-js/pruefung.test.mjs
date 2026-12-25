@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { baueBewertungskontext } from "../app/js/bewertung.js";
 import { schluessel } from "../app/js/pruefen.js";
-import { knochenFrage, teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE, gruppenGespraech, erzaehlFrage } from "../app/js/pruefung.js";
+import { knochenFrage, teileUAI, bewerteUAI, bewerteListe, schritteFuer, planeGespraech, erstellePruefung, dauerVon, baueSampleAnfrage, loesung, GENERALPROBE, gruppenGespraech, erzaehlFrage, verlaufVon } from "../app/js/pruefung.js";
 import { baueMuskelnamen, bewegungsgruppen, erkenneMuskeln, muskelgruppen } from "../app/js/aufzaehlen.js";
 
 import { normalisiereBewegungen } from "../app/js/bewegung.js";
@@ -523,4 +523,45 @@ test("Nur ein Feld: jeder Muskel mit Namen und dieser einen Frage, anderes kommt
     assert.deepEqual(p.schritte[1].felder, ["I"]);
     assert.equal(p.schritte[1].frage, "Nennen Sie die Innervation.");
   }
+});
+
+test("Verlauf: nur einzelne Nerven mit mehr als einer Station, Wortlaut der Karte ohne Quellenkürzel", () => {
+  const nerven = strukturen.filter((x) => x.typ === "nerv" && x.seite !== "links");
+  const mit = nerven.filter((x) => verlaufVon(x).length);
+  assert.ok(mit.length >= 18);
+  for (const x of mit) {
+    assert.match(x.latein, /^N\. /);
+    const karte = [...x.kern, ...(x.mehr ?? [])].join(" ").replace(/\*\*/g, "").replace(/\s*\((?:DC|WP)(?:, (?:DC|WP))*\)/g, "").toLowerCase();
+    for (const z of verlaufVon(x)) {
+      assert.ok(karte.includes(z.toLowerCase()), `${x.latein}: ${z}`);
+      assert.doesNotMatch(z, /\*\*|\((?:DC|WP)(?:, (?:DC|WP))*\)/);
+    }
+  }
+  for (const id of ["plexus-brachialis-r", "n-pectorales-r", "n-femoralis-r", "n-ischiadicus-r"]) assert.deepEqual(verlaufVon(s(id)), [], id);
+});
+
+test("Verlauf: kommt gleich nach dem Zeigen, nur wenn das Blatt ihn anbietet; Lösung für die prüfende Person", () => {
+  const nerv = s("n-radialis-r");
+  assert.ok(!schritteFuer(nerv, opt()).some((x) => x.id === "verlauf"));
+  const sch = schritteFuer(nerv, { ...opt(), verlauf: true });
+  assert.equal(sch[1].id, "verlauf");
+  assert.equal(sch[1].frage, "Beschreiben Sie seinen Verlauf.");
+  assert.deepEqual(loesung(nerv, sch[1]).map((l) => l.text), verlaufVon(nerv));
+  assert.ok(!schritteFuer(s("n-femoralis-r"), { ...opt(), verlauf: true }).some((x) => x.id === "verlauf"));
+});
+
+test("Verlauf: selbst bewertet, zählt nicht als gelesener Kernbegriff, steht aber in der Übersicht", () => {
+  const nerv = s("n-radialis-r");
+  const schritte = schritteFuer(nerv, { ...opt(nieZeigen), verlauf: true }).filter((x) => x.id === "verlauf");
+  const p = erstellePruefung({ plan: [{ key: schluessel(nerv), struktur: nerv, schritte }], dauer: 5, uhr: () => 0, kontext, mitZugabe: true });
+  assert.equal(p.aktuell().schritt.id, "verlauf");
+  assert.equal(p.urteile("fehlt"), true);
+  assert.equal(p.weiter(), null, "selbst Bewertetes kommt nicht noch einmal, wie beim Vergleich");
+  const u = p.uebersicht();
+  assert.deepEqual([u.zeilen[0].status, u.zeilen[0].luecken], ["nicht", ["Verlauf"]]);
+  assert.deepEqual([u.getroffenProzent, u.fragen], [0, { sass: 0, gesamt: 1 }]);
+  const q = erstellePruefung({ plan: [{ key: schluessel(nerv), struktur: nerv, schritte }], dauer: 5, uhr: () => 0, kontext });
+  q.urteile("sass");
+  assert.equal(q.uebersicht().getroffenProzent, 0, "ein eigenes Urteil ist kein gelesener Kernbegriff");
+  assert.equal(q.uebersicht().zeilen[0].status, "sicher");
 });

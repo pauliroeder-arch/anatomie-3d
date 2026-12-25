@@ -14,12 +14,13 @@ export const GENERALPROBE = 30;
 export const URTEILE = { sass: 2, luecke: 1, fehlt: 0 };
 export const STANDARD_DAUER = 10;
 /** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
-export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25, vergleich: 60 };
+export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25, vergleich: 60, verlauf: 60 };
 /** Vor der Übersicht kommen höchstens so viele verpatzte Teilfragen noch einmal. */
 export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede" };
+const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf" };
 
 /** Muskelgruppen, Gelenke und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
 export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar"].includes(struktur.typ);
@@ -185,7 +186,7 @@ const hatBegriffe = (struktur, feld, kontext) => kernbegriffe(struktur, feld, ko
  *  `art`: zeigen | erkennen | uai | punkt | frei | liste. Nur, wofür Daten da sind. `zufall` entscheidet zwischen
  *  „Zeigen Sie mir …“ und „Was ist das?“. `erzaehlen`: Jeder zweite Muskel beginnt mit einer offenen Frage.
  *  `knochenArten(struktur)` → „u“, „a“, „ua“ oder leer: bei jedem zweiten danach „Zeigen Sie mir den Ansatz … am Knochen“. `optionen`: nachId, kontext, engstellen (Liste), partnerVon(struktur) → Strukturen. */
-export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, zufall = Math.random }) {
+export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, verlauf = false, zufall = Math.random }) {
   const schritte = [];
   const nameText = struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein;
   if (struktur.typ !== "punkt" && struktur.typ !== "teil" && istZeigbar(struktur) && zufall() < 0.7) {
@@ -215,6 +216,8 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
       if (struktur.abfrage?.[f]?.length) schritte.push({ id: f, art: "frei", felder: [f], frage: f === "U" ? "Welche Muskeln entspringen hier?" : "Welche Muskeln setzen hier an?" });
     }
   } else if (struktur.typ === "nerv") {
+    const weg = verlauf ? verlaufVon(struktur) : [];
+    if (weg.length) schritte.push({ id: "verlauf", art: "verlauf", feld: "verlauf", zeilen: weg, frage: "Beschreiben Sie seinen Verlauf." });
     const gebiet = [...new Map((struktur.gebiet ?? []).map((id) => nachId.get(id)).filter(Boolean).map((m) => [schluessel(m), { name: m.latein }])).values()];
     if (gebiet.length) schritte.push({ id: "gebiet", art: "liste", feld: "gebiet", erwartet: gebiet, mindestens: Math.min(3, Math.ceil(gebiet.length / 2)), frage: "Welche Muskeln versorgt er? Nennen Sie einige." });
     const eng = engstellen.filter((e) => e.nerv === struktur.id && e.name);
@@ -228,6 +231,17 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     if (partner.length) schritte.push({ id: "partner", art: "liste", feld: "partner", erwartet: partner, mindestens: Math.min(partner.length, 2), nachfrage: true, frage: "Mit welchen Knochen bildet er Gelenke?" });
   }
   return schritte;
+}
+
+/** Verlauf eines einzelnen Nervs, wörtlich von der Karte, ohne Quellenkürzel. Leer bei Geflechten und Nervengruppen und wenn die
+ *  Karte nur eine einzelne Stelle nennt: Das wäre kein Verlauf zum Erzählen. */
+export function verlaufVon(struktur) {
+  if (struktur.typ !== "nerv" || !struktur.latein.startsWith("N. ")) return [];
+  const zeilen = [...(struktur.kern ?? []), ...(struktur.mehr ?? [])]
+    .filter((z) => z.startsWith("**Verlauf:**"))
+    .map((z) => z.slice("**Verlauf:**".length).replace(/\*\*/g, "").replace(/\s*\((?:DC|WP)(?:, (?:DC|WP))*\)/g, "").trim())
+    .map((z) => z.charAt(0).toUpperCase() + z.slice(1));
+  return zeilen.join(" ").length >= VERLAUF_AB ? zeilen : [];
 }
 
 /** Wie viele Sekunden das Gespräch zu einer Struktur etwa dauert. */
@@ -285,6 +299,7 @@ export function loesung(struktur, schritt) {
   }
   if (schritt.art === "gruppe") return [{ titel: `${schritt.gruppe.muskeln.length} ${schritt.gruppe.mit ? "Hauptmuskeln" : "Muskeln"}`, text: schritt.gruppe.muskeln.map((m) => m.name).join(", ") }];
   if (schritt.art === "vergleich") return schritt.zeilen.map((z) => ({ titel: z.titel, text: (z.gleich ? z.a : `${z.a} – ${z.b}`).replace(/\*\*/g, "") }));
+  if (schritt.art === "verlauf") return schritt.zeilen.map((text) => ({ titel: "", text }));
   const roh = kernWerte(struktur.kern);
   return schritt.felder.flatMap((feld) => {
     if (["U", "A", "I"].includes(feld)) return roh[feld] ? [{ titel: FELD_TITEL[feld], text: roh[feld].replace(/\*\*/g, "") }] : [];
@@ -305,7 +320,7 @@ function nurDieses([name, ...rest], feld) {
  *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt.
  *  `nurFeld` („I“ …): nur Muskeln, je mit dem Namen und dieser einen Frage. `gelenk`: Gespräch aus gelenkfragen.js, eröffnet.
  *  `paar`: Gespräch aus paarfragen.js, kommt in der Mitte dran. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, nurFeld = null, gelenk = null, paar = null }) {
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, verlauf = false, nurFeld = null, gelenk = null, paar = null }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -317,7 +332,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
   let kandidaten = [];
   for (const [key, s] of vertreter) {
     if (erlaubt && !erlaubt.has(key)) continue;
-    let schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, erzaehlen, knochenArten, zufall });
+    let schritte = schritteFuer(s, { kontext, nachId, engstellen, partnerVon, erzaehlen, knochenArten, verlauf, zufall });
     if (nurFeld) schritte = s.typ === "muskel" ? nurDieses(schritte, nurFeld) : [];
     if (schritte.length < 2) continue; // nur Name: kein Gespräch
     kandidaten.push({ key, struktur: s, schritte });
@@ -514,7 +529,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   /** Antwort auf den aktuellen Schritt (frei/uai/erkennen/liste). Ergebnis: Rückmeldung oder `{ nachhaken: true }`. */
   function antworte(text) {
     const a = aktuell();
-    if (!a || ["zeigen", "knochen", "vergleich"].includes(a.schritt.art)) return null;
+    if (!a || ["zeigen", "knochen", "vergleich", "verlauf"].includes(a.schritt.art)) return null;
     const { struktur, schritt: s } = a;
     if (s.art === "erzaehlen") return erzaehle(a, String(text ?? ""));
     let ergebnisse = [];
@@ -702,8 +717,9 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       const t = felder.reduce((n, f) => n + f.treffer, 0);
       const g = felder.reduce((n, f) => n + f.gesamt, 0);
       if (p.struktur.typ !== "paar") { // selbst bewertet: kein gelesener Kernbegriff
-        treffer += t;
-        gesamt += g;
+        const gelesen = felder.filter((f) => f.feld !== "verlauf");
+        treffer += gelesen.reduce((n, f) => n + f.treffer, 0);
+        gesamt += gelesen.reduce((n, f) => n + f.gesamt, 0);
       }
       const anteil = g ? t / g : 0;
       const alleSicher = felder.every((f) => f.sicher);
