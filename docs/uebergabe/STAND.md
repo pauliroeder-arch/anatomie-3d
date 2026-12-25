@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 25.12.2026, abends (live ist `7b40e09`; das nächste Paket ist gebaut und wartet auf ein Ja, siehe „Nächstes Paket“).
+Stand: 25.12.2026, 23:10 Uhr (live ist `0d85baa`; was danach gebaut wurde, steht unter „Danach“ und braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -19,26 +19,21 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `7b40e09`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `4b3fd68`, aus `7b40e09`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798216940-c607`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `0d85baa`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `1ac6dbe`, aus `0d85baa`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798236436-dde9`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Live seit 25.12., 17:42 Uhr (Ja „Paket live stellen“, damit verbraucht)
-**Aus Commit `7b40e09`.** Webseite per Prüfsumme und im Handy-Browser geprüft („Rechts oder links?“, Prüfungsauswahl, keine Fehler); Artifact aktualisiert, danach nicht geöffnet. npm 685/685, Python 599/599, e2e 729 in 56 Dateien grün: voller Lauf 728 grün, einer rot wegen einer überholten Testerwartung (`8155578`), mit ihr einzeln wiederholt grün. Auf einem echten iPhone ungetestet.
-- **Prüfungsfrage „Worin unterscheiden sich …?“** (Entwurf `docs/superpowers/specs/2026-12-25-worin-unterscheiden-design.md`, `app/js/paarfragen.js`): 32 ähnliche Muskelpaare, ab 10 Minuten bei jedem zweiten Mal, ab 15 immer; eigene Verwechslungen gehen vor. Selbsturteil. Pectoralis major/minor und Subscapularis/Infraspinatus fehlen bewusst (verdecken sich aus jeder Richtung).
-- **Übung „Rechts oder links?“** (Entwurf `docs/superpowers/specs/2026-12-25-rechts-oder-links-design.md`, `app/js/seiten.js`, `seitenblatt.js`, `viewer.js`: `stelleFrei`/`setzeHeim`): zehn Knochen, einzeln und zufällig gedreht; zur Auflösung gleitet der Knochen an seinen Platz. Start über „Heute“ → Kapitel. Eigene Karten `seite:…` im Lernstand.
-- **Ganze Gelenke:** oberes und unteres Sprunggelenk, proximales Handgelenk, Iliosakralgelenk (`EIGENE` in `app/js/gelenkfragen.js`, Bänder nach DocCheck).
-- **Behoben (stecken noch in der Live-Version):** Nach einer Knochenfrage blieb beim nächsten Thema fast alles ausgeblendet. Bandnamen zählten über Kreuz („radiocarpale dorsale, ulnocarpale palmare“ auch als „radiocarpale palmare“). „Lunatum“ ohne „Os“ zählte nicht. Nach „Fertig“ in „Am Knochen“ lag der Muskel am Handy hinter der Karte. Tast-Übung: Ergebnis wird angesagt, Fokus auf „Weiter“.
-- **Prüfungsfrage „Was für ein Gelenk ist das?“** (`FORM`, `TEILGELENKE` in `app/js/gelenkfragen.js`, Wertung in `app/js/gelenkform.js`): acht Gelenke, beim Ellenbogen stattdessen „Aus welchen Teilgelenken besteht …?“. Alles nach DocCheck. Richtig nur, wenn jede genannte Form passt; „kein Kugelgelenk“ und Aufzählen zählen nicht. Unteres Sprunggelenk ohne diese Frage: Die Quelle nennt zwei Formen.
-- **Prüfungsfrage „Beschreiben Sie seinen Verlauf.“** (`verlaufVon` in `app/js/pruefung.js`): 18 einzelne Nerven, kommt nach „Was ist das?“ bzw. „Zeigen Sie mir …“. Der Nerv leuchtet, auf Tipp steht der Wortlaut der Karte da, dann eigenes Urteil. Zählt nicht zu „Kernbegriffe getroffen“. Nerven mit nur einer Station (z. B. N. ischiadicus, N. femoralis), Geflechte und Nerven außerhalb des Skripts bekommen die Frage nicht.
-- **Räume im Prüfungsgespräch** (Entwurf `docs/superpowers/specs/2026-12-25-raeume-design.md`, `app/js/raumfragen.js`): laterale und mediale Achsellücke, Kniekehle, Trigonum femorale, Ellenbeuge. „Was begrenzt …?“, dann „Was zieht hindurch?“ mit Nerven und Gefäßen (`gefaesse.nurDiese`). Ab 15 Minuten immer, bei 10 Minuten jedes zweite Mal, wenn weder Gelenk noch Muskelpaar dran ist. **Karpaltunnel und Skalenuslücke fehlen**, weil dort das Modell nicht stimmt (Retinaculum flexorum reicht zu weit nach oben, Plexus brachialis teils hinter dem M. scalenus medius).
-- **Übungen stellen Region, Karte und Blick wieder her** (`app/js/lage.js`, für Tasten, Ursprung und Ansatz, Rechts oder links, „Wer bin ich?“), auch nach „Noch eine Runde“; die Tast-Übung bleibt dabei beim gewählten Kapitel. Prüfung über ein Gelenk, das die gewählte Region ausblendet, zeigt es trotzdem. KI-Rückmeldung zu Listenfragen bekommt die Lösung mit.
-- **Kleinstes iPhone:** Fragen und Auswahl der mündlichen Prüfung waren rechts abgeschnitten, das ✕ zusammengedrückt.
+### Danach (gebaut, noch nicht live)
+- **Fall und Tasten im Prüfungsgespräch** (Entwurf `2026-12-25-fall-und-tasten-design.md`, `app/js/fallfragen.js`, `526aa8d`): Ein Fall eröffnet, einmal heißt es „Wo tasten Sie …?“.
+- **iPad quer:** Prüfungs- und Vergleichsblatt stehen ab 900 px neben dem Modell (`1a3739b`).
+- **Körper-Puzzle, Faseraufbau** (Wunsch 25.12., Entwurf `2026-12-25-faserbau-design.md`, `app/js/faserbau.js`, `viewer.baueAuf`/`beendeBau`, `b21f90e`): Ein genannter Muskel entsteht beim Aufbauen aus Fasern (echte Faserrichtung aus dem Modell) und fliegt an seinen Platz, gut zwei Sekunden. Nächster Name oder Tipp aufs Modell kürzt ab; bei „Bewegung reduzieren“ und beim Abbauen ohne Animation. Auf einem echten iPhone ungetestet.
+- **Vor dem Paket:** voller Browserlauf auf dem neuen Stand.
 
-### Nächstes Paket (gebaut bis `0d85baa`, noch nicht live)
+### Live seit 25.12., 23:07 Uhr (Ja „Neues Paket live stellen“, damit verbraucht)
+**Aus Commit `0d85baa`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Startbildschirm, Liste der Erklärungen, Weiblich, Puzzle über die Knöpfe, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
 - **Startbildschirm A in Liquid Glass** (Entwurf und Bauplan `2026-12-25-startbildschirm`, `app/js/startseite.js`): drei Glasknöpfe (Anatomiemodell, Quiz und Üben, Erklärungen), Haus-Knopf, „Heute“ heißt „Quiz und Üben“ und ist in Gruppen sortiert.
 - **Erklärungen** (`app/js/physiologie.js`, `content/physiologie.toml`, danach `scripts/baue_physiologie.py`): Übersicht nach Gruppen, Filme laufen von selbst (bei „Bewegung reduzieren“ von Hand), am Ende eine Übung ohne Wertung. Fünf Filme: Patellarsehnenreflex, „Wie sich ein Muskel verkürzt“, „Wie das Herz pumpt“, „Wie du atmest“ (Herz, Brustkorb und Lunge bewegen sich am 3D-Modell mit, `physiologie-koerper.js`) und „Wie eine Zelle Proteine baut“. Alle Texte nach DocCheck und Wikipedia, Quelle je Schritt. `?physio` gibt es nicht mehr. Neuer Film: Zeichnungen in einer eigenen Datei `app/js/physiologie-<thema>.js` (Aufbau wie `physiologie-muskel.js`), in `physiologie-schema.js` unter `WERKE` eintragen. In `test-js/physiologie.test.mjs` und `e2e/physiologie.test.mjs` (`FILME`) eintragen.
 - **Schalter Männlich | Weiblich für das ganze Modell** (Entwurf `2026-12-25-koerperform-design.md`, `app/js/weiblich.js`, `koerperform.js`, `viewer.setzeForm`): dasselbe Modell, an weibliche Maße angepasst; ergänzt sind nur Brust und innere Geschlechtsorgane. Der Schalter „Weibliches Becken“ entfällt. Zum Schambeinwinkel keine Zahl nennen, die Quellen widersprechen sich.
@@ -51,11 +46,17 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 - **Gestenhinweis** gilt erst als gesehen, wenn er zu sehen war, nicht hinter einem Film oder Blatt (`app/js/orientierung.js`).
 - **Geprüft:** npm 755/755, Python 612/612 (auf `960b18b`, danach keine Modelländerung), Browser 787/787. Der volle Browserlauf lief auf `3e7e781`; vier Tests waren rot, weil sie den alten Text, die alte Farbe und die alte Kachelordnung erwarteten. Sie sind angepasst und auf `0d85baa` grün. Seite 1.997.735 Bytes. Auf einem echten iPhone ist nichts davon geprüft.
 
-### Danach (gebaut, gehört nicht zum Paket `0d85baa`)
-- **Fall und Tasten im Prüfungsgespräch** (Entwurf `2026-12-25-fall-und-tasten-design.md`, `app/js/fallfragen.js`, `526aa8d`): Ein Fall eröffnet, einmal heißt es „Wo tasten Sie …?“.
-- **iPad quer:** Prüfungs- und Vergleichsblatt stehen ab 900 px neben dem Modell (`1a3739b`).
-- **Körper-Puzzle, Faseraufbau** (Wunsch 25.12., Entwurf `2026-12-25-faserbau-design.md`, `app/js/faserbau.js`, `viewer.baueAuf`/`beendeBau`, `b21f90e`): Ein genannter Muskel entsteht beim Aufbauen aus Fasern (echte Faserrichtung aus dem Modell) und fliegt an seinen Platz, gut zwei Sekunden. Nächster Name oder Tipp aufs Modell kürzt ab; bei „Bewegung reduzieren“ und beim Abbauen ohne Animation. Auf einem echten iPhone ungetestet.
-- **Vor dem Paket:** voller Browserlauf auf dem neuen Stand.
+### Live seit 25.12., 17:42 Uhr (Ja „Paket live stellen“, damit verbraucht)
+**Aus Commit `7b40e09`.** Webseite per Prüfsumme und im Handy-Browser geprüft („Rechts oder links?“, Prüfungsauswahl, keine Fehler); Artifact aktualisiert, danach nicht geöffnet. npm 685/685, Python 599/599, e2e 729 in 56 Dateien grün: voller Lauf 728 grün, einer rot wegen einer überholten Testerwartung (`8155578`), mit ihr einzeln wiederholt grün. Auf einem echten iPhone ungetestet.
+- **Prüfungsfrage „Worin unterscheiden sich …?“** (Entwurf `docs/superpowers/specs/2026-12-25-worin-unterscheiden-design.md`, `app/js/paarfragen.js`): 32 ähnliche Muskelpaare, ab 10 Minuten bei jedem zweiten Mal, ab 15 immer; eigene Verwechslungen gehen vor. Selbsturteil. Pectoralis major/minor und Subscapularis/Infraspinatus fehlen bewusst (verdecken sich aus jeder Richtung).
+- **Übung „Rechts oder links?“** (Entwurf `docs/superpowers/specs/2026-12-25-rechts-oder-links-design.md`, `app/js/seiten.js`, `seitenblatt.js`, `viewer.js`: `stelleFrei`/`setzeHeim`): zehn Knochen, einzeln und zufällig gedreht; zur Auflösung gleitet der Knochen an seinen Platz. Start über „Heute“ → Kapitel. Eigene Karten `seite:…` im Lernstand.
+- **Ganze Gelenke:** oberes und unteres Sprunggelenk, proximales Handgelenk, Iliosakralgelenk (`EIGENE` in `app/js/gelenkfragen.js`, Bänder nach DocCheck).
+- **Behoben (stecken noch in der Live-Version):** Nach einer Knochenfrage blieb beim nächsten Thema fast alles ausgeblendet. Bandnamen zählten über Kreuz („radiocarpale dorsale, ulnocarpale palmare“ auch als „radiocarpale palmare“). „Lunatum“ ohne „Os“ zählte nicht. Nach „Fertig“ in „Am Knochen“ lag der Muskel am Handy hinter der Karte. Tast-Übung: Ergebnis wird angesagt, Fokus auf „Weiter“.
+- **Prüfungsfrage „Was für ein Gelenk ist das?“** (`FORM`, `TEILGELENKE` in `app/js/gelenkfragen.js`, Wertung in `app/js/gelenkform.js`): acht Gelenke, beim Ellenbogen stattdessen „Aus welchen Teilgelenken besteht …?“. Alles nach DocCheck. Richtig nur, wenn jede genannte Form passt; „kein Kugelgelenk“ und Aufzählen zählen nicht. Unteres Sprunggelenk ohne diese Frage: Die Quelle nennt zwei Formen.
+- **Prüfungsfrage „Beschreiben Sie seinen Verlauf.“** (`verlaufVon` in `app/js/pruefung.js`): 18 einzelne Nerven, kommt nach „Was ist das?“ bzw. „Zeigen Sie mir …“. Der Nerv leuchtet, auf Tipp steht der Wortlaut der Karte da, dann eigenes Urteil. Zählt nicht zu „Kernbegriffe getroffen“. Nerven mit nur einer Station (z. B. N. ischiadicus, N. femoralis), Geflechte und Nerven außerhalb des Skripts bekommen die Frage nicht.
+- **Räume im Prüfungsgespräch** (Entwurf `docs/superpowers/specs/2026-12-25-raeume-design.md`, `app/js/raumfragen.js`): laterale und mediale Achsellücke, Kniekehle, Trigonum femorale, Ellenbeuge. „Was begrenzt …?“, dann „Was zieht hindurch?“ mit Nerven und Gefäßen (`gefaesse.nurDiese`). Ab 15 Minuten immer, bei 10 Minuten jedes zweite Mal, wenn weder Gelenk noch Muskelpaar dran ist. **Karpaltunnel und Skalenuslücke fehlen**, weil dort das Modell nicht stimmt (Retinaculum flexorum reicht zu weit nach oben, Plexus brachialis teils hinter dem M. scalenus medius).
+- **Übungen stellen Region, Karte und Blick wieder her** (`app/js/lage.js`, für Tasten, Ursprung und Ansatz, Rechts oder links, „Wer bin ich?“), auch nach „Noch eine Runde“; die Tast-Übung bleibt dabei beim gewählten Kapitel. Prüfung über ein Gelenk, das die gewählte Region ausblendet, zeigt es trotzdem. KI-Rückmeldung zu Listenfragen bekommt die Lösung mit.
+- **Kleinstes iPhone:** Fragen und Auswahl der mündlichen Prüfung waren rechts abgeschnitten, das ✕ zusammengedrückt.
 
 ### Live seit 25.12., 14:43 Uhr (Ja „Beides live stellen“, damit verbraucht)
 Aus Commit `503ac8e` (wie `e43bcb5`, dazu nur die Quelle in `LIZENZEN.txt`). Webseite per Prüfsumme und im Handy-Browser geprüft; Artifact aktualisiert, danach nicht geöffnet.
