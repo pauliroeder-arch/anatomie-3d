@@ -50,8 +50,8 @@ function dreieck(p, a, b, c) {
 
 /** Oberfläche gleichmäßig mit Punkten belegt, in einem Raster zum schnellen Nachschlagen. `lies(x, y, z, n)` mittelt um einen Ort
  *  über die Punkte derselben Seite (Normale wie `n`): Lage, Normale, Faserrichtung, Sehnenanteil; null neben der Fläche. */
-function oberflaeche({ ecken, normalen, richtungen, sehne, index }, gesamt, zufall) {
-  const abstand = Math.sqrt(gesamt / PROBEN);
+function oberflaeche({ ecken, normalen, richtungen, sehne, index }, gesamt, zufall, proben) {
+  const abstand = Math.sqrt(gesamt / proben);
   const weite = abstand * 2.6;
   const daten = []; // je Probe 10 Zahlen: Ort, Normale, Richtung, Sehne
   const raster = new Map();
@@ -109,10 +109,10 @@ function oberflaeche({ ecken, normalen, richtungen, sehne, index }, gesamt, zufa
 
 /** Fasern auf der Oberfläche, je `PUNKTE` Punkte: [{ orte, normalen, sehne }]. `hoechstens` so viele; schmale Muskeln bekommen
  *  weniger, dafür dickere, sonst wären sie auf dem Handy nur ein Flimmern. */
-export function faserBahnen(netz, { hoechstens = FASERN, zufall = Math.random } = {}) {
+export function faserBahnen(netz, { hoechstens = FASERN, zufall = Math.random, proben = PROBEN } = {}) {
   const gesamt = flaeche(netz);
   if (!(gesamt > 0)) return { bahnen: [], dicke: 0 };
-  const o = oberflaeche(netz, gesamt, zufall);
+  const o = oberflaeche(netz, gesamt, zufall, proben);
   const schritt = o.weite * 0.6;
   const start = (nr) => ({ ort: o.daten.slice(nr * 10, nr * 10 + 3), normale: o.daten.slice(nr * 10 + 3, nr * 10 + 6), richtung: o.daten.slice(nr * 10 + 6, nr * 10 + 9) });
   /** Von einer Probe aus in eine Richtung, immer auf der Fläche, bis sie endet. */
@@ -293,7 +293,7 @@ export function erstelleFaserbau(THREE, netze, farben) {
   let fasern = 0;
   for (const { netz, daten, flaeche: f } of teile) {
     const zufall = folge(netz.userData.id);
-    const { bahnen, dicke } = faserBahnen(daten, { hoechstens: Math.max(FASERN_MIN, Math.round((FASERN * f) / alles)), zufall });
+    const { bahnen, dicke } = faserBahnen(daten, { hoechstens: Math.max(FASERN_MIN, Math.round((FASERN * f) / alles)), zufall, proben: Math.round(PROBEN / Math.sqrt(teile.length)) });
     fasern += bahnen.length;
     if (!bahnen.length) continue;
     const s = schlaeuche(bahnen, dicke, { mitte: mitte.toArray(), weit: 0.5 * (mass[0] + mass[1]), muskel: farbe(farben.muskel), sehne: farbe(farben.sehne), zufall });
