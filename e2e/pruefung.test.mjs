@@ -822,7 +822,7 @@ test("Zwei Muskeln vergleichen: im Kapitel nur Paare daraus, in fünf Minuten ke
   sauber(g);
 });
 
-test("Nach einer Knochenfrage ist beim nächsten Thema wieder alles zu sehen", { timeout: 120_000 }, async (t) => {
+test("Nach einer Knochenfrage und nach einem Raum ist beim nächsten Thema wieder alles zu sehen", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { zufall: 0.99 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
@@ -837,12 +837,18 @@ test("Nach einer Knochenfrage ist beim nächsten Thema wieder alles zu sehen", {
     return { typ: struktur.typ, art: schritt.art, fehlt: gefragt.filter((id) => viewer.objekte.has(id) && !da(id)), sichtbar: [...viewer.objekte.keys()].filter(da).length };
   });
   let nachKnochen = 0;
+  let raumDa = false;
+  let nachRaum = 0;
   let vorher = null;
   for (let i = 0; i < 40 && (await seite.locator("#pruefung").getAttribute("data-phase")) === "gespraech"; i++) {
     if (vorher === "knochen") await seite.waitForFunction(() => window.__atlas.ebenenAn().muskeln || window.__atlas.pruefung.aktuell()?.struktur.typ === "knochen");
     const s = await stand();
     if (vorher === "knochen" && s.typ !== "knochen") nachKnochen += 1;
-    if (s.typ !== "knochen" && s.typ !== "gelenk" && s.art !== "zeigen") {
+    // Gelenke und Räume zeigen mit Absicht nur ihre eigenen Teile; geprüft wird, dass danach alles zurück ist.
+    const alles = !["knochen", "gelenk", "raum"].includes(s.typ) && s.art !== "zeigen";
+    raumDa ||= s.typ === "raum";
+    if (raumDa && alles) nachRaum += 1;
+    if (alles) {
       await seite.waitForFunction(() => window.__atlas.ebenenAn().muskeln);
       const jetzt = await stand();
       assert.deepEqual(jetzt.fehlt, [], `${jetzt.typ}/${jetzt.art}: das Gefragte ist zu sehen`);
@@ -857,6 +863,7 @@ test("Nach einer Knochenfrage ist beim nächsten Thema wieder alles zu sehen", {
     }
   }
   assert.ok(nachKnochen >= 1, "der Fall kam vor");
+  assert.ok(nachRaum >= 1, "auch nach einem Raum geprüft");
   sauber(g);
 });
 
