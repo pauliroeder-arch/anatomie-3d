@@ -894,7 +894,7 @@ function vorschlag(dokument, eintrag, i) {
   const latein = dokument.createElement("strong");
   latein.lang = eintrag.tour ? "de" : "la";
   latein.textContent = eintrag.latein;
-  const art = ZUSATZART[eintrag.typ]; // Gefäße und Faszien: die Art steht als Wort dabei, nicht nur als Farbe
+  const art = /^(Aa?|Vv?)\. |^(Fascia|Septum) /.test(eintrag.latein) ? "" : ZUSATZART[eintrag.typ]; // Gefäße und Faszien: die Art steht als Wort dabei, wenn der Name sie nicht nennt
   option.append(eintrag.tour ? wegpunktSymbol(dokument) : ebenenSymbol(dokument, GEFAESSART[eintrag.typ] ? eintrag.typ : eintrag.ebene), latein);
   const zeile = (text, klasse = "") => {
     const knoten = dokument.createElement("span");

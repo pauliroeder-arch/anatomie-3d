@@ -132,7 +132,6 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     const stand = bau("p", "faelle-leise", `${auswahl.length} ${auswahl.length === 1 ? "Fall" : "Fälle"}, ${sicher} sicher${faellig ? `, ${faellig} fällig` : ""}`);
     stand.setAttribute("role", "status");
     inhalt.replaceChildren(
-      bau("p", "faelle-leise", "Lies den Fall und zeige die betroffene Struktur im 3D-Modell."),
       gruppe("Region", [...(meine().length ? [[MEINE, "Meine Auswahl"]] : []), [null, "Alle"], ...REGIONEN.map((r) => [r, r])], "region"),
       gruppe("Schwierigkeit", [[null, "Alle"], ...STUFEN.map((s) => [s, STUFEN_NAMEN[s]])], "schwierigkeit"),
       stand,

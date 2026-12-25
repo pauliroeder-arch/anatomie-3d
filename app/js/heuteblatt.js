@@ -178,7 +178,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     if (ebene) b.dataset.ebene = ebene;
     b.dataset.fokus = name;
     const t = bau("span");
-    t.append(titel, ...(sub ? [bau("span", "heute-sub", sub)] : []));
+    t.append(titel, ...(sub ? [sub.nodeType ? sub : bau("span", "heute-sub", sub)] : []));
     if (r) r.setAttribute("aria-hidden", "true"), r.removeAttribute("role"), r.removeAttribute("aria-label");
     b.append(...(r ? [r] : []), t);
     b.addEventListener("click", aktion);
@@ -393,7 +393,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       for (const z of mit) {
         const { k, sicher, gesamt, anteil } = z;
         const r = ring({ anteil, beschriftung: `${sicher} von ${gesamt} sicher gewusst` });
-        const b = zeile({ ring: r, titel: bau("strong", "", k.region), ebene: k.ebene, sub: `${sicher} von ${gesamt} sicher`, name: `kapitel-${k.id}`, aktion: () => startKapitel(k) });
+        const b = zeile({ ring: r, titel: bau("strong", "", k.region), ebene: k.ebene, sub: sicherZahl(sicher, gesamt), name: `kapitel-${k.id}`, aktion: () => startKapitel(k) });
         b.setAttribute("aria-label", `${k.titel}: ${sicher} von ${gesamt} sicher gewusst. Quiz starten`);
         b.dataset.kapitel = k.id;
         liste.append(b);
@@ -423,7 +423,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       const liste = bau("div", "heute-liste");
       for (const z of stande) {
         const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
-        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.titel), ebene: "bewegung", sub: `${z.sicher} von ${z.gesamt} sicher`, name: `bewegung-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), atlas.bewegung.uebeKapitel(z.k.id)) });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.titel), ebene: "bewegung", sub: sicherZahl(z.sicher, z.gesamt), name: `bewegung-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), atlas.bewegung.uebeKapitel(z.k.id)) });
         b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
         b.dataset.bewegungKapitel = z.k.id;
         liste.append(b);
@@ -453,7 +453,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       const liste = bau("div", "heute-liste");
       for (const z of stande) {
         const rr = ring({ anteil: z.anteil, beschriftung: `${z.sicher} von ${z.gesamt} sicher gewusst` });
-        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.region), ebene, sub: `${z.sicher} von ${z.gesamt} sicher`, name: `${ebene}-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), uebung.uebeKapitel(z.k.id)) });
+        const b = zeile({ ring: rr, titel: bau("strong", "", z.k.region), ebene, sub: sicherZahl(z.sicher, z.gesamt), name: `${ebene}-${z.k.id}`, aktion: () => (schliesse({ fokus: false }), uebung.uebeKapitel(z.k.id)) });
         b.setAttribute("aria-label", `${z.k.titel}: ${z.sicher} von ${z.gesamt} sicher gewusst. Üben starten`);
         b.dataset.tastKapitel = z.k.id;
         liste.append(b);

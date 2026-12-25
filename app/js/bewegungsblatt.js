@@ -1,7 +1,7 @@
 // Bewegungs-Modus (Oberfläche): „Bewegung zeigen“ (Ansehen) und „Welche Muskeln arbeiten?“ (Üben) in der Karte. Logik in
 // bewegung.js, Zeigen in zeigen.js, Winkelmesser in winkelmesser.js. Alles Sichtbare kommt per textContent.
 import {
-  PRAEFIX, ROLLEN, bewegungName, bewegungenFuerGelenke, drehpunktVon, ebeneVon, frageText, gegenbewegungVon, gelenkName, gruppeVonRolle,
+  PRAEFIX, ROLLEN, bewegungName, bewegungenFuerGelenke, drehpunktVon, ebeneVon, frageText, gegenbewegungVon, gelenkName, gruppeVonRolle, ortVon,
   kapitelBewegungen, normalisiereBewegungen, normwertChips, normwertRichtig, rolleVon, rollenVon, schluesselNachRolle, schluesselVon, sucheBewegungen,
   bewerteMuskeln,
 } from "./bewegung.js";
@@ -453,7 +453,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       zeigeErgebnis(b, w, { aufgegeben, ausgang });
     };
     zeigeKarte((karte) => {
-      karte.replaceChildren(kopf(frageText(b), gelenkName(b)));
+      karte.replaceChildren(kopf(frageText(b), ortVon(b) ? "" : gelenkName(b)));
       if (runde) karte.insertBefore(neu("p", "bw-runde", `Frage ${runde.i + 1} von ${runde.liste.length}`), karte.firstChild);
       karte.append(neu("p", "bw-leise", "Tippe im Modell auf die Muskeln, dann „Fertig“. Nochmal antippen nimmt weg."));
       zaehler = neu("p", "bw-zaehler");
