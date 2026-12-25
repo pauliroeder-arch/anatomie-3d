@@ -99,3 +99,13 @@ test("Sicherung nimmt Termin und Zähler mit", () => {
   assert.deepEqual(gelesen.stand.heute.pruefung, heute.pruefung);
   assert.deepEqual(gelesen.stand.heute.neu, heute.neu);
 });
+
+test("Portion mit Lernauswahl: Das Tempo richtet sich nach dem ganzen Prüfungsstoff, heute kommt nur, was in der Auswahl liegt", () => {
+  const TAG0 = 20000;
+  const h = { ...heuteLeer(), pruefung: { tag: TAG0 + 13, stoff: [], skript: true, z: 1 } }; // 10 Lerntage vor den Puffertagen
+  assert.equal(portion(h, TAG0, { neu: 100, faellig: 0, neuDa: 40 }).neuJeTag, 10);
+  assert.equal(portion(h, TAG0, { neu: 100, faellig: 0, neuDa: 40 }).neuHeute, 10);
+  assert.equal(portion(h, TAG0, { neu: 100, faellig: 0, neuDa: 3 }).neuHeute, 3);
+  assert.match(portion(h, TAG0, { neu: 100, faellig: 0, neuDa: 0 }).text, /in deiner Auswahl ist nichts Neues mehr/);
+  assert.match(portion(h, TAG0, { neu: 0, faellig: 0 }).text, /die Portion für heute ist geschafft/);
+});

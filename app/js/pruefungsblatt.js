@@ -88,6 +88,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   let ebenenVorher = null; // Ebenen vor der Prüfung: kommen am Ende zurück
   let wahl = { thema: "querbeet", fokus: null, kapitel: null, dauer: STANDARD_DAUER, zuZweit: false, zaehlt: true };
 
+  const eigene = () => atlas.lernfilter?.() ?? { aktiv: false };
+  let auswahlZuletzt = null; // Text der Lernauswahl beim letzten Öffnen: Eine neue ist vorgewählt, eine abgewählte bleibt es.
+  function waehleEigene() {
+    const text = eigene().aktiv ? eigene().text : null;
+    if (text && text !== auswahlZuletzt) wahl = { ...wahl, thema: "auswahl" };
+    else if (!text && wahl.thema === "auswahl") wahl = { ...wahl, thema: "querbeet" };
+    auswahlZuletzt = text;
+  }
+  /** Gemischtes Gespräch: über alles oder über die Lernauswahl. */
+  const gemischt = () => wahl.thema === "querbeet" || wahl.thema === "auswahl";
+
   // ---------- Fähigkeiten (alle optional) ----------
   const claudeNutzen = async (name) => {
     try {
@@ -182,7 +193,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     thema.setAttribute("aria-label", "Thema");
     thema.append(bau("h3", "", "Thema"));
     const reihe = bau("div", "pruef-reihe");
-    for (const [id, text] of [["fokus", "Knochen/Gelenk"], ["kapitel", "Kapitel"], ["querbeet", "Querbeet"]]) {
+    if (eigene().aktiv) reihe.style.flexWrap = "wrap"; // vier Tasten: „Querbeet“ soll nicht aus dem Bild rutschen
+    for (const [id, text] of [...(eigene().aktiv ? [["auswahl", "Meine Auswahl"]] : []), ["fokus", "Knochen/Gelenk"], ["kapitel", "Kapitel"], ["querbeet", "Querbeet"]]) {
       const b = knopf(text, "pruef-wahl", () => {
         wahl.thema = id;
         zeichneWahl();
@@ -218,6 +230,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       sel.addEventListener("change", () => (wahl.kapitel = sel.value));
       thema.append(sel);
     }
+    if (wahl.thema === "auswahl") thema.append(bau("p", "pruef-hinweis", `Nur: ${eigene().text}`));
     teile.push(thema);
     const dauer = bau("div", "pruef-gruppe");
     dauer.setAttribute("role", "group");
@@ -334,7 +347,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   /** Gruppen für dieses Gespräch: im Kapitel eine, querbeet eine ab 10 und zwei ab 30 Minuten; nie außerhalb des Stoffs.
    *  Beim Thema Gelenk nur dessen Bewegungen. */
   function gruppenFuer(liste, gelenk) {
-    const zahl = gelenk && wahl.thema === "fokus" ? (wahl.dauer >= 10 ? 2 : 1) : wahl.thema === "kapitel" ? 1 : wahl.thema === "querbeet" ? (wahl.dauer >= GENERALPROBE ? 2 : wahl.dauer >= 10 ? 1 : 0) : 0;
+    const zahl = gelenk && wahl.thema === "fokus" ? (wahl.dauer >= 10 ? 2 : 1) : wahl.thema === "kapitel" ? 1 : gemischt() ? (wahl.dauer >= GENERALPROBE ? 2 : wahl.dauer >= 10 ? 1 : 0) : 0;
     if (!zahl) return [];
     alleGruppen ??= [...bewegungsgruppen(atlas.bewegung?.liste?.() ?? [], strukturen), ...muskelgruppen(strukturen)];
     muskelnamen ??= baueMuskelnamen(strukturen);
@@ -350,7 +363,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const pool = (id) => atlas.quiz?.fokusDaten?.pool(id);
     const alle = (atlas.daten?.gelenke ?? []).filter((g) => GELENKE.includes(g.id)).map((g) => ({ gelenk: g, gespraech: gelenkGespraech(g, pool(g.id), nachId) })).filter((x) => x.gespraech);
     if (wahl.thema === "fokus") return alle.find((x) => x.gelenk.id === wahl.fokus) ?? null;
-    if (wahl.thema !== "querbeet" || wahl.dauer < 10 || (wahl.dauer < GENERALPROBE && zufall() >= 0.5)) return null;
+    if (!gemischt() || wahl.dauer < 10 || (wahl.dauer < GENERALPROBE && zufall() >= 0.5)) return null;
     const erlaubt = liste?.length ? new Set(liste) : null;
     const offen = alle.filter((x) => !erlaubt || x.gespraech.schluessel.every((k) => erlaubt.has(k)));
     const einmal = offen.filter((x, i) => offen.findIndex((y) => y.gespraech.key === x.gespraech.key) === i); // das untere Sprunggelenk hat zwei Teile
@@ -451,6 +464,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     let liste = null;
     if (wahl.thema === "fokus" && wahl.fokus) liste = (fokusDaten?.pool(wahl.fokus)?.schluessel ?? []).filter((k) => !k.startsWith("fokus:"));
     else if (wahl.thema === "kapitel") liste = kapitel.find((k) => k.id === wahl.kapitel)?.schluessel ?? [];
+    else if (wahl.thema === "auswahl" && eigene().aktiv) liste = [...new Set(strukturen.filter(eigene().drin).map(schluessel))];
     const partnerVon = (s) => (fokusDaten?.pool(s.id)?.gruppen.partner ?? []).map((id) => nachId.get(id)).filter(Boolean);
     const probe = dauer === GENERALPROBE;
     const termin = probe && wahl.thema === "querbeet" ? terminVon(fortschritt.heute(), tagVon(fortschritt.jetzt())) : null;
@@ -1051,6 +1065,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       atlas.bewegung?.schliesse();
       atlas.karteWeicht?.(); // sie läge am Handy über dem Blatt und verriete sonst den Namen
     }
+    waehleEigene();
     if (optionen.fokus) wahl = { ...wahl, thema: "fokus", fokus: optionen.fokus };
     clearTimeout(schliessTimer);
     pruefeFaehigkeiten();

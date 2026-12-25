@@ -512,7 +512,7 @@ test("Pille: neben der Zahl steht „fällig“, solange Platz ist", { timeout: 
   sauber(g);
 });
 
-test("Handy hoch und quer: Hauptknopf und alle vier Kacheln ohne Rollen; nichts abgeschnitten oder übereinander, Tippflächen ≥ 44 px", { timeout: 200_000 }, async (t) => {
+test("Handy hoch und quer: Lernauswahl, Hauptknopf und „Für die Prüfung“ ohne Rollen, auf 393×852 alle Gruppen; nichts übereinander, Tippflächen ≥ 44 px", { timeout: 200_000 }, async (t) => {
   for (const [breite, hoehe] of [[393, 852], [375, 667], [320, 568], [844, 390], [667, 375]]) {
     const g = await oeffne(t, { breite, hoehe, dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]), heute: { ziel: 10, zielZ: 1, log: {}, zuletzt: { art: "struktur", id: KNOCHEN[3].id, z: 1 } } } });
     await g.seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.faelle?.liste().length && window.__atlas.bewegung?.liste().length);
@@ -520,28 +520,28 @@ test("Handy hoch und quer: Hauptknopf und alle vier Kacheln ohne Rollen; nichts 
     const mass = await g.seite.evaluate(() => {
       const inhalt = document.getElementById("heute-inhalt");
       const rand = inhalt.getBoundingClientRect();
-      const knoepfe = [...inhalt.querySelectorAll(".heute-haupt, .heute-zeile.weiter, .heute-art")].map((b) => ({ n: b.dataset.fokus, r: b.getBoundingClientRect(), quer: b.scrollWidth > b.clientWidth + 1 }));
+      const knoepfe = [...inhalt.querySelectorAll("#heute-auswahl > summary, .heute-haupt, .heute-zeile.weiter, .heute-art")].map((b) => ({ n: b.dataset.fokus, spaeter: innerHeight < 800 && b.matches('.heute-art:not([data-block="pruefung"] *)'), r: b.getBoundingClientRect(), quer: b.scrollWidth > b.clientWidth + 1 }));
       return {
         anzahl: knoepfe.length,
-        fehlt: knoepfe.filter((k) => k.r.bottom > rand.bottom + 1 || k.r.top < rand.top - 1).map((k) => k.n),
+        fehlt: knoepfe.filter((k) => !k.spaeter).filter((k) => k.r.bottom > rand.bottom + 1 || k.r.top < rand.top - 1).map((k) => k.n),
         klein: knoepfe.filter((k) => k.r.height < 43.5 || k.r.width < 43.5 || k.quer).map((k) => k.n),
         uebereinander: knoepfe.filter((a, i) => knoepfe.slice(i + 1).some((b) => a.r.left < b.r.right - 0.5 && b.r.left < a.r.right - 0.5 && a.r.top < b.r.bottom - 0.5 && b.r.top < a.r.bottom - 0.5)).map((k) => k.n),
         oben: innerWidth > innerHeight ? 0 : document.getElementById("heute").getBoundingClientRect().top - document.getElementById("heute-chip").getBoundingClientRect().bottom,
       };
     });
-    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 6, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
+    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 7, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
     sauber(g);
   }
 });
 
-test("Kleine Handys mit erreichtem Tagesziel und „Weiter“-Zeile: alle vier Kacheln bleiben ohne Rollen da", { timeout: 200_000 }, async (t) => {
+test("Kleine Handys mit erreichtem Tagesziel und „Weiter“-Zeile: Lernauswahl, Knöpfe und „Für die Prüfung“ bleiben ohne Rollen da", { timeout: 200_000 }, async (t) => {
   for (const [breite, hoehe] of [[320, 568], [375, 667], [844, 390], [667, 375]]) {
     const g = await oeffne(t, { breite, hoehe, dokument: { version: 1, geschafft: [], karten: {}, heute: { ...ZIEL_ERREICHT, zuletzt: { art: "quiz", id: "alle", z: 1 } } } });
     await g.seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.faelle?.liste().length && window.__atlas.bewegung?.liste().length);
     await oeffneBlatt(g.seite);
     const mass = await g.seite.evaluate(() => {
       const rand = document.getElementById("heute-inhalt").getBoundingClientRect();
-      const knoepfe = [...document.querySelectorAll("#heute-inhalt :is(.heute-faellig button, .heute-art)")];
+      const knoepfe = [...document.querySelectorAll('#heute-inhalt :is(#heute-auswahl > summary, .heute-faellig button, [data-block="pruefung"] .heute-art)')];
       return {
         fehlt: knoepfe.filter((k) => k.getBoundingClientRect().bottom > rand.bottom + 1).map((k) => k.dataset.fokus),
         klein: knoepfe.filter((k) => k.getBoundingClientRect().height < 43.5 || k.getBoundingClientRect().width < 43.5 || k.scrollWidth > k.clientWidth + 1).map((k) => k.dataset.fokus),

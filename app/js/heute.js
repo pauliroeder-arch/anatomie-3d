@@ -1,9 +1,10 @@
 // Lernzentrale „Heute“: reine Logik ohne DOM und ohne Uhr (der Zeitpunkt kommt von außen). Tagesziel, Serie, Kapitel,
-// Schwächen und der Speicherstand `heute` { ziel, zielZ, log, zuletzt, pruefung, neu }. Tage sind Lerntag-Nummern aus `tagVon`
+// Schwächen und der Speicherstand `heute` { ziel, zielZ, log, zuletzt, pruefung, neu, auswahl }. Tage sind Lerntag-Nummern aus `tagVon`
 // (Wechsel um 04:00 Uhr). Alles hier ist freundlich gemeint: nichts wird bestraft, Zahlen kommen nur aus echten Antworten.
 import { tagVon } from "./leitner.js";
 import { EBENE_DER_ART, wirdGefragt } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
+import { normalisiereAuswahl } from "./lernauswahl.js";
 
 export const ZIELE = [5, 10, 20];
 export const STANDARD_ZIEL = 10;
@@ -43,6 +44,8 @@ export function normalisiereHeute(roh) {
   }
   const pruefung = normalisierePruefung(roh.pruefung);
   if (pruefung) heute.pruefung = pruefung;
+  const auswahl = normalisiereAuswahl(roh.auswahl);
+  if (auswahl) heute.auswahl = auswahl;
   if (ganz(roh.neu?.tag) && ganz(roh.neu.n, 1)) heute.neu = { tag: roh.neu.tag, n: roh.neu.n };
   const z = roh.zuletzt;
   if (z && typeof z === "object" && ARTEN.includes(z.art) && gueltigeId(z.id) && Number.isFinite(z.z)) heute.zuletzt = { art: z.art, id: z.id, z: z.z };
@@ -60,6 +63,7 @@ export function heuteKanon(heute) {
     h.zuletzt ? [h.zuletzt.art, h.zuletzt.id, h.zuletzt.z] : null,
     h.pruefung ? [h.pruefung.tag, [...h.pruefung.stoff].sort(), h.pruefung.skript, h.pruefung.z] : null,
     h.neu ? [h.neu.tag, h.neu.n] : null,
+    ...(h.auswahl ? [[[...h.auswahl.themen].sort(), [...h.auswahl.arten].sort(), h.auswahl.z]] : []),
   ]);
 }
 
@@ -90,6 +94,8 @@ export function vereinigeHeute(a, b) {
   heute.zuletzt = zuletzt ? { ...zuletzt } : null;
   const pruefung = [a?.pruefung, b?.pruefung].filter(Boolean).sort((x, y) => y.z - x.z)[0];
   if (pruefung) heute.pruefung = structuredClone(pruefung);
+  const auswahl = [a?.auswahl, b?.auswahl].filter(Boolean).sort((x, y) => y.z - x.z)[0];
+  if (auswahl) heute.auswahl = structuredClone(auswahl);
   const neu = [a?.neu, b?.neu].filter(Boolean).sort((x, y) => y.tag - x.tag || y.n - x.n)[0];
   if (neu) heute.neu = { ...neu };
   return heute;
@@ -246,20 +252,21 @@ export function zaehleNeues(heute, ms) {
 
 const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
-/** Portion für heute. `neu`: noch nie Gefragtes aus dem Stoff, `faellig`: Fälliges daraus. Null ohne Termin.
+/** Portion für heute. `neu`: noch nie Gefragtes aus dem ganzen Prüfungsstoff (bestimmt das Tempo), `neuDa`: was davon in der
+ *  Lernauswahl liegt (höchstens das kommt heute), `faellig`: Fälliges daraus. Null ohne Termin.
  *  { tage, phase: "lernen" | "festigen", neuJeTag, neuHeute, text } */
-export function portion(heute, tag, { neu, faellig }) {
+export function portion(heute, tag, { neu, faellig, neuDa = neu }) {
   const termin = terminVon(heute, tag);
   if (!termin) return null;
   const tage = termin.tag - tag;
   const phase = tage > PUFFER_TAGE ? "lernen" : "festigen";
   const schon = neuesVom(heute, tag);
   const neuJeTag = phase === "lernen" ? Math.ceil((neu + schon) / (tage - PUFFER_TAGE)) : 0;
-  const neuHeute = Math.min(neu, Math.max(0, neuJeTag - schon));
+  const neuHeute = Math.min(neuDa, Math.max(0, neuJeTag - schon));
   if (tage === 0) return { tage, phase, neuJeTag, neuHeute, text: "Heute ist deine Prüfung. Viel Erfolg!" };
   const wann = tage === 1 ? "Morgen ist deine Prüfung" : `Noch ${tage} Tage`;
   const teile = [faellig ? mehrzahl(faellig, "Wiederholung", "Wiederholungen") : "", neuHeute ? mehrzahl(neuHeute, "neue", "neue") : ""].filter(Boolean);
-  const was = phase === "festigen" ? "jetzt nur noch wiederholen" : teile.length ? `heute ${teile.join(", ")}` : "die Portion für heute ist geschafft";
+  const was = phase === "festigen" ? "jetzt nur noch wiederholen" : teile.length ? `heute ${teile.join(", ")}` : neu && !neuDa ? "in deiner Auswahl ist nichts Neues mehr" : "die Portion für heute ist geschafft";
   return { tage, phase, neuJeTag, neuHeute, text: `${wann} · ${was}` };
 }
 

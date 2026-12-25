@@ -46,7 +46,7 @@ export function baueSicherung({ geschafft, karten, heute }, jetzt) {
     app: KENNUNG,
     format: FORMAT,
     gesichert: new Date(jetzt).toISOString(),
-    stand: { geschafft: [...geschafft].sort(), karten, heute: { ziel: heute.ziel, zielZ: heute.zielZ, log: heute.log, pruefung: heute.pruefung, neu: heute.neu } }, // ohne Termin fallen beide weg
+    stand: { geschafft: [...geschafft].sort(), karten, heute: { ziel: heute.ziel, zielZ: heute.zielZ, log: heute.log, pruefung: heute.pruefung, neu: heute.neu, auswahl: heute.auswahl } }, // ohne Termin und Auswahl fallen sie weg
   });
 }
 
@@ -81,6 +81,7 @@ export function liesSicherung(text, jetzt) {
       ziel: s.heute.ziel,
       zielZ: Math.min(s.heute.zielZ, jetzt),
       ...(istObjekt(s.heute.pruefung) ? { pruefung: { ...s.heute.pruefung, z: Math.min(s.heute.pruefung.z, jetzt) } } : {}),
+      ...(istObjekt(s.heute.auswahl) ? { auswahl: { ...s.heute.auswahl, z: Math.min(s.heute.auswahl.z, jetzt) } } : {}),
       neu: s.heute.neu,
       log: Object.fromEntries(Object.entries(s.heute.log).filter(([tag]) => Number(tag) <= heuteTag + 1)), // +1: Reise über die Datumsgrenze
     }),

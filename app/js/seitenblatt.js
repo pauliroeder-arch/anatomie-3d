@@ -243,6 +243,7 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
   const kapitel = () => kapitelSeiten(vorrat());
   return {
     kapitel,
+    vorrat,
     starte,
     uebeKapitel: (id) => starte({ aus: kapitel().find((k) => k.id === id)?.schluessel ?? null }),
     beende,

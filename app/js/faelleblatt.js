@@ -31,6 +31,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
   let faelle = [];
   let offen = false;
   let schliessTimer = null;
+  const MEINE = "meine"; // Taste „Meine Auswahl“: Themen aus „Ich lerne: …“
   let wahl = { region: null, schwierigkeit: null };
   let lauf = null; // { liste, i, richtig, erg, nr }
   let klein = false; // Falltext eingeklappt (mehr Platz fürs Modell)
@@ -122,7 +123,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       g.append(reihe);
       return g;
     };
-    const auswahl = filtere(faelle, wahl);
+    const auswahl = faelleDerWahl();
     const tag = tagVon(fortschritt.jetzt());
     const faellig = auswahl.filter((f) => (fortschritt.karte(schluesselVon(f.id))?.faellig ?? Infinity) <= tag).length;
     // Lernstand der Auswahl (stand früher je Region unter „Heute“ bei den Kapiteln)
@@ -132,7 +133,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     stand.setAttribute("role", "status");
     inhalt.replaceChildren(
       bau("p", "faelle-leise", "Lies den Fall und zeige die betroffene Struktur im 3D-Modell."),
-      gruppe("Region", [[null, "Alle"], ...REGIONEN.map((r) => [r, r])], "region"),
+      gruppe("Region", [...(meine().length ? [[MEINE, "Meine Auswahl"]] : []), [null, "Alle"], ...REGIONEN.map((r) => [r, r])], "region"),
       gruppe("Schwierigkeit", [[null, "Alle"], ...STUFEN.map((s) => [s, `${s} · ${STUFEN_NAMEN[s]}`])], "schwierigkeit"),
       stand,
     );
@@ -141,6 +142,13 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     fuss.replaceChildren(start);
     inhalt.scrollTop = 0;
   }
+
+  /** Fälle, deren Lösung zur Lernauswahl gehört; ohne Themen in der Auswahl keine (dann gibt es die Taste nicht). */
+  function meine() {
+    const nur = atlas.lernfilter?.();
+    return nur?.nachThema ? faelle.filter((f) => nur.ids(f.loesung)) : [];
+  }
+  const faelleDerWahl = () => (wahl.region === MEINE ? filtere(meine(), { ...wahl, region: null }) : filtere(faelle, wahl));
 
   // ---------- Frage ----------
   function starte(auswahl) {
@@ -464,6 +472,8 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       schalter.dispatchEvent(new Event("change", { bubbles: true }));
     }
     if (region !== undefined) wahl = { region, schwierigkeit: null };
+    else if (!offen && meine().length) wahl = { ...wahl, region: MEINE };
+    else if (wahl.region === MEINE && !meine().length) wahl = { ...wahl, region: null };
     if (!offen) {
       clearTimeout(schliessTimer);
       offen = true;
@@ -478,7 +488,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       blatt.classList.add("da");
       atlas.rueckweg?.halte("faelle", () => schliesse());
     }
-    if (direkt) starte(filtere(faelle, wahl));
+    if (direkt) starte(faelleDerWahl());
     else zeichneWahl();
     blatt.focus({ preventScroll: true });
     return true;

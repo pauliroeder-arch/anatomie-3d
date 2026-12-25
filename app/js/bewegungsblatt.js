@@ -678,9 +678,10 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     });
   }
 
-  /** „Bewegungen üben“ ohne Kapitel: fällige zuerst, dann neue, dann der Rest aller Bewegungen. */
+  /** „Bewegungen üben“ ohne Kapitel: fällige zuerst, dann neue, dann der Rest aller Bewegungen; mit Lernauswahl nur deren Gelenke. */
   function uebeAlles() {
-    const kap = { schluessel: alle.map((b) => schluesselVon(b.id)) };
+    const nur = alle.filter((b) => atlas.lernfilter?.().gelenk(b.gelenk) ?? true);
+    const kap = { schluessel: (nur.length ? nur : alle).map((b) => schluesselVon(b.id)) };
     return starteRunde(bewegungenFuerKapitel(kap));
   }
 

@@ -11,6 +11,7 @@ import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleSicherung } from "./sicherungsblatt.js";
 import { erstelleHeute } from "./heuteblatt.js";
+import { erstelleLernfilter } from "./lernauswahl.js";
 import { erstelleUeberblick } from "./ueberblick.js";
 import { erstellePruefungsblatt } from "./pruefungsblatt.js";
 import { erstelleFaelleblatt } from "./faelleblatt.js";
@@ -910,6 +911,7 @@ async function ladeInhalte() {
     suchindex = baueIndex(atlas.daten.strukturen);
     nachId = new Map(atlas.daten.strukturen.map((struktur) => [struktur.id, struktur]));
     ui.zeigeQuellen(Object.values(atlas.daten.quellen ?? {}));
+    atlas.lernfilter = erstelleLernfilter({ fortschritt, nachId }); // „Ich lerne: Hüfte & Becken“, gilt für Quiz und Übungen
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
     const oeffnePruefung = atlas.pruefung.oeffne;

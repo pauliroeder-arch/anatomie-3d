@@ -1188,14 +1188,29 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-serie svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--nerv); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .heute-serie small { color: var(--leise); font-size: 12.5px; }
 .heute-arten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+[data-block="pruefung"] .heute-arten { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } /* „Mündliche Prüfung“ in einer Zeile */
 .heute-zeile.heute-art { min-height: 56px; padding: 8px 9px; }
 .heute-zeile.heute-art strong { font-size: 14.5px; }
 @media (max-width: 359.98px) { .heute-serie > span { height: auto; } }
 /* Prüfungstermin: eine Zeile unter dem Tagesziel, aufgeklappt Datum, Stoff und Schalter */
-.heute-termin > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: var(--eis); font-size: 14px; }
-.heute-termin > summary::-webkit-details-marker { display: none; }
+.heute-termin > summary, .heute-auswahl > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: var(--eis); font-size: 14px; }
+.heute-termin > summary::-webkit-details-marker, .heute-auswahl > summary::-webkit-details-marker { display: none; }
 .heute-termin > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 8px; border-right: 1.75px solid; border-bottom: 1.75px solid; transform: rotate(45deg); }
 .heute-termin[open] > summary::after { transform: rotate(225deg); }
+/* „Ich lerne: Hüfte & Becken“: gilt für alles darunter, darum ganz oben; mit Auswahl eisblau gefasst */
+.heute-auswahl > summary { box-sizing: border-box; padding: 5px 6px 5px 14px; border: 1px solid var(--haar); border-radius: 22px; background: var(--glas-hell); color: var(--text); }
+.heute-auswahl[data-aktiv="ja"] > summary { border-color: rgb(143 208 245 / .6); background: var(--eis-grund); }
+.heute-auswahl[open] > summary { margin-bottom: 6px; }
+.auswahl-text { min-width: 0; font: 500 14px/1.3 var(--ui); overflow-wrap: anywhere; }
+.auswahl-text strong { font-weight: 600; }
+.auswahl-vor { color: var(--leise); }
+.auswahl-text .heute-sub { display: block; color: var(--leise); font: 400 12px/1.3 var(--ui); }
+.auswahl-text .heute-sub[hidden] { display: none; }
+.auswahl-aendern { flex: none; padding: 7px 12px; border-radius: 99px; color: var(--eis); font: 600 13px/1.2 var(--ui); }
+.heute-auswahl[open] .auswahl-aendern { opacity: .5; }
+.auswahl-fuss { position: sticky; bottom: 0; display: grid; gap: 8px; margin: 0 -14px; padding: 10px 14px; border-top: 1px solid var(--haar); background: rgb(58 72 84); }
+.auswahl-gruppe { display: grid; gap: 6px; }
+.auswahl-gruppe h4 { margin: 0; font: 600 12px/1.2 var(--ui); color: var(--leise); }
 .termin-feld { display: grid; gap: 8px; padding: 10px 14px 14px; border-radius: 18px; background: var(--glas-hell); }
 .termin-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; }
 .termin-zeile input[type="date"] { min-height: 44px; min-width: 9.5rem; padding: 0 12px; font: 400 16px/1.3 var(--ui); color: var(--text); color-scheme: dark; background: var(--glas-hell); border: 1px solid var(--haar); border-radius: 14px; }
@@ -1256,9 +1271,9 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-gruppe[open] > .heute-liste { animation: licht 180ms var(--aus); }
 .heute-hinweis { margin: 0; color: var(--leise); font-size: 12.5px; }
 @media (min-width: 700px) and (max-width: 899.98px) { .heute { width: min(600px, calc(100% - 16px)); } }
-/* Kleine Handys hoch: höher als 60 %, damit Hauptknopf und Kacheln ohne Rollen da sind; die Knöpfe oben bleiben frei */
+/* Handys hoch: bis 80 %, damit die drei Übungsgruppen möglichst auf einen Blick da sind; die Knöpfe oben bleiben frei */
 @media (orientation: portrait) and (max-width: 699.98px) {
-  .heute { max-height: min(calc(100svh - var(--sicher-unten) - var(--dock-h) - 8px - var(--sicher-oben) - 56px), max(60svh, 29rem)); }
+  .heute { max-height: min(calc(100svh - var(--sicher-unten) - var(--dock-h) - 8px - var(--sicher-oben) - 56px), max(80svh, 29rem)); }
 }
 /* Kleine Handys hoch (320×568, 375×667) und Handy quer: enger, sonst lägen die Kacheln unter dem Rand */
 @media (orientation: portrait) and (max-width: 699.98px) and (max-height: 700px), (orientation: landscape) and (max-height: 500px) {
@@ -1274,9 +1289,8 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
   .heute-zeile.heute-art { min-height: 48px; padding: 4px 8px; }
   .heute-zeile.heute-art strong { font-size: 13.5px; }
 }
-/* 320×568 und iPhone SE quer (schmal und flach): „Oder üben“ nur für Vorlesehilfen, Kacheln einzeilig */
+/* 320×568 und iPhone SE quer (schmal und flach): Kacheln einzeilig */
 @media (orientation: portrait) and (max-height: 600px), (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
-  .heute-abschnitt[data-block="arten"] h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .heute-zeile.heute-art { padding-inline: 7px; }
   .heute-zeile.heute-art .heute-sub { font-size: 12px; }
   .heute-zeile.heute-art .heute-sub::before { display: none; } /* Platz für eine Zeile */
@@ -1628,7 +1642,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 .faelle-quellen a { display: inline-flex; align-items: center; min-height: 44px; color: var(--eis); }
 .faelle[data-phase="ergebnis"] > .faelle-inhalt > .faelle-meta ~ * { color: var(--leise); }
 .faelle[data-phase="ergebnis"] .faelle-text { font-size: 15px; }
-.heute-zeile[data-ebene="faelle"] { --ton: var(--eis); }
+.heute-zeile:is([data-ebene="faelle"], [data-ebene="werbinich"], [data-ebene="puzzle"], [data-ebene="seiten"]) { --ton: var(--eis); }
 .heute-gruppe[data-ebene="faelle"] { --ton: var(--eis); }
 @media (min-width: 900px) and (min-height: 501px) {
   .faelle { z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: var(--rand); width: var(--panel); max-height: none; padding-top: 8px; border-radius: 28px; } /* über der Spalte: Dock und Modell bleiben frei */

@@ -49,7 +49,18 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   let meldung = "";
 
   // Der Regions-Filter der Ansicht gilt auch für den Vorrat der Abfrage.
-  const imVorrat = () => strukturen.filter((s) => atlas.regionErlaubt?.(s) ?? true);
+  // Ebenso die Lernauswahl aus „Quiz und Üben“.
+  const lernfilter = () => (atlas.lernfilter?.().aktiv ? atlas.lernfilter() : null);
+  const imVorrat = () => {
+    const nur = lernfilter();
+    return strukturen.filter((s) => (atlas.regionErlaubt?.(s) ?? true) && (!nur || nur.drin(s)));
+  };
+  /** Kommt die laufende Runde ganz aus der Lernauswahl? Gemerktes und Vertauschtes darf darüber hinausgehen. */
+  const nurAuswahl = () => {
+    const nur = fokus ? null : lernfilter();
+    if (!nur || !runden) return nur;
+    return [...runden].every((k) => (idsVon.get(k) ?? []).some((id) => nur.drin(kontext.nachId.get(id)))) ? nur : null;
+  };
   /** Schlüssel des Bereichs, in dem gerade gelernt wird: der Fokus-Pool oder der Vorrat der eingeschalteten Ebenen. */
   // Runde für ein Kapitel oder „fällig“ (Lernzentrale „Heute“): nur diese Schlüssel, ohne Fokus-Ansicht im 3D-Modell.
   const bereichSchluessel = () =>
@@ -66,9 +77,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   function zeigeStand() {
     if (!an) return;
     const gesamt = gesamtText();
-    const text = gesamt === null ? "Schalte eine Ebene ein." : stapel ? standText(stapel) : runde ? "Alles geschafft" : "Tippe eine Struktur an.";
+    const text = gesamt === null ? (lernfilter() && Object.values(atlas.ebenenAn()).some(Boolean) ? "Hier ist nichts aus deiner Auswahl. Schalte andere Ebenen ein." : "Schalte eine Ebene ein.") : stapel ? standText(stapel) : runde ? "Alles geschafft" : "Tippe eine Struktur an.";
     const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel)).length;
-    ui.zeigeQuizStand({ bereich: fokus && gesamt !== null ? `Fokus: ${fokus.titel}` : "", text, zahl: gesamt ?? "", ...(runde ? { anteil: stapel ? anteil(stapel) : 1 } : {}), runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
+    ui.zeigeQuizStand({ bereich: fokus && gesamt !== null ? `Fokus: ${fokus.titel}` : nurAuswahl() ? `Auswahl: ${nurAuswahl().text}` : "", text, zahl: gesamt ?? "", ...(runde ? { anteil: stapel ? anteil(stapel) : 1 } : {}), runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" ? (fortschritt.lokal?.() ? NUR_LOKAL : NUR_SITZUNG) : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {
@@ -266,7 +277,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
           ui.quizAus?.();
         },
         beiBeenden: () => beendeRunde(),
-        beiSpiel: !alles && atlas.werbinich?.vorrat().length ? () => atlas.werbinich.starte() : null,
+        beiSpiel: !alles && atlas.werbinich?.vorrat().length ? () => (atlas.heute?.uebe ? atlas.heute.uebe("werbinich") : atlas.werbinich.starte()) : null,
         beiVonVorn: async () => {
           await fortschritt.bereit;
           fortschritt.vergiss(keys);

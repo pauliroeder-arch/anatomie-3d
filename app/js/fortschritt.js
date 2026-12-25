@@ -2,6 +2,7 @@
 // Datenbereich der Person (claude.use("db")), sonst nur im Speicher. Gespeicherte Daten sind nie Markup.
 import { MAX_FACH, bewerteKarte, istFaellig, tagVon } from "./leitner.js";
 import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzePruefung, setzeZiel, terminVon, vereinigeHeute, zaehleNeues } from "./heute.js";
+import { setzeAuswahl } from "./lernauswahl.js";
 
 export const ZEITLIMIT = 3_000; // so lange wartet die App auf den gespeicherten Stand; danach gilt der lokale (spätere Antwort wird vereinigt)
 export const LANGSAM_NACH = 2_000; // ab hier sagt ein Hinweis „Lernstand wird geladen …“
@@ -445,6 +446,10 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     /** Prüfungstermin { tag, stoff, skript } oder null (löschen). */
     setzePruefung(termin) {
       aendereHeute(setzePruefung(heuteDaten, termin, uhr()));
+    },
+    /** Lernauswahl { themen, arten } oder null (wieder alles). */
+    setzeAuswahl(auswahl) {
+      aendereHeute(setzeAuswahl(heuteDaten, auswahl, uhr()));
     },
     setzeTagesziel(ziel) {
       aendereHeute(setzeZiel(heuteDaten, ziel, uhr()));
