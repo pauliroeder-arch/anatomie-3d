@@ -678,3 +678,41 @@ test("Ganzes Gelenk: Kniegelenk eröffnet das Gespräch, steht frei im Bild, Gen
   assert.match(await seite.locator(".pruef-uebersicht").innerText(), /Art\. genus/);
   sauber(g);
 });
+
+test("Nach einer Knochenfrage ist beim nächsten Thema wieder alles zu sehen", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0.99 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator('[data-dauer="15"]').click();
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  const stand = () => seite.evaluate(() => {
+    const { viewer, pruefung } = window.__atlas;
+    const { struktur, schritt } = pruefung.aktuell();
+    const gefragt = schritt.paar?.map((s) => s.id) ?? schritt.gruppe?.muskeln.flatMap((m) => m.ids) ?? [struktur.id];
+    const da = (id) => { let n = viewer.objekte.get(id); if (!n) return false; for (; n; n = n.parent) if (!n.visible) return false; return true; };
+    return { typ: struktur.typ, art: schritt.art, fehlt: gefragt.filter((id) => viewer.objekte.has(id) && !da(id)), sichtbar: [...viewer.objekte.keys()].filter(da).length };
+  });
+  let nachKnochen = 0;
+  let vorher = null;
+  for (let i = 0; i < 40 && (await seite.locator("#pruefung").getAttribute("data-phase")) === "gespraech"; i++) {
+    if (vorher === "knochen") await seite.waitForFunction(() => window.__atlas.ebenenAn().muskeln || window.__atlas.pruefung.aktuell()?.struktur.typ === "knochen");
+    const s = await stand();
+    if (vorher === "knochen" && s.typ !== "knochen") nachKnochen += 1;
+    if (s.typ !== "knochen" && s.typ !== "gelenk" && s.art !== "zeigen") {
+      await seite.waitForFunction(() => window.__atlas.ebenenAn().muskeln);
+      const jetzt = await stand();
+      assert.deepEqual(jetzt.fehlt, [], `${jetzt.typ}/${jetzt.art}: das Gefragte ist zu sehen`);
+      assert.ok(jetzt.sichtbar > 50, `${jetzt.typ}/${jetzt.art}: nur ${jetzt.sichtbar} Teile zu sehen`);
+    }
+    vorher = s.typ;
+    if (await seite.locator("#pruefung-aufdecken").count()) await seite.locator("#pruefung-aufdecken").click();
+    if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
+    else {
+      await seite.locator("#pruefung-weiss-nicht").click();
+      await seite.locator("#pruefung-weiter").click();
+    }
+  }
+  assert.ok(nachKnochen >= 1, "der Fall kam vor");
+  sauber(g);
+});

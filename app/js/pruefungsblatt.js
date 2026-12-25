@@ -548,6 +548,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const gruppe = a.schritt.art === "gruppe";
     if (a.schritt.art !== "knochen") verlasseKnochen();
     if (!a.schritt.sicht) verlasseGelenk();
+    if (lauf.allein && lauf.allein !== s) { // der zuletzt gefragte Knochen stand allein da: beim nächsten Thema ist alles wieder da
+      lauf.allein = null;
+      atlas.quizZeige?.(null);
+    }
     if (!gruppe || (!lauf.rueck && !a.nachgehakt)) atlas.viewer?.zeigeRollen?.(null); // beim Nachhaken bleibt Genanntes an
     else if (lauf.rueck) zeigeGenannte(a.schritt, a.schritt.erkenne(lauf.rueck.antwort), true);
     if (a.schritt.sicht) zeigeGelenk(a);
@@ -565,7 +569,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
 
   function zeigeStruktur(s) {
     atlas.waehle?.(s.id, { fliegen: true, karte: false, schild: false, ohneGebiet: true });
-    if (["knochen", "teil", "punkt"].includes(s.typ)) atlas.quizZeige?.(s);
+    if (["knochen", "teil", "punkt"].includes(s.typ) && atlas.quizZeige?.(s)) lauf.allein = s;
   }
 
   function zeigenTeile(a) {
