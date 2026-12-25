@@ -264,7 +264,7 @@ test("Nerv: nach „Weiß ich nicht“ verrät der Muskel-Schritt nichts; „Fer
 // Die Übungen stehen in drei Gruppen. „Für die Prüfung“ ist überall ohne Scrollen zu sehen, der Rest, sobald das Gerät hoch genug ist.
 const GRUPPEN = {
   "Für die Prüfung": ["Mündliche Prüfung", "Fälle"],
-  "Am Modell zeigen": ["Ursprung & Ansatz", "Rechts oder links?", "Tasten", "Bewegungen"],
+  "Am Modell zeigen": ["Ursprung & Ansatz", "Rechts oder links?", "Kennmuskeln", "Tasten", "Bewegungen"],
   Spielen: ["Wer bin ich?", "Körper-Puzzle"],
 };
 const SOFORT_DA = { "iPhone 15 quer": 1, "iPhone SE hoch": 2 }; // so viele Gruppen ganz, sonst alle drei
@@ -281,19 +281,21 @@ for (const geraet of Object.keys(GERAETE)) {
         const kasten = document.getElementById("heute-inhalt").getBoundingClientRect();
         return knoepfe.map((k) => {
           const r = k.getBoundingClientRect();
-          return { text: k.querySelector("strong").textContent, x: Math.round(r.left), y: Math.round(r.top), sichtbar: r.top >= kasten.top && r.bottom <= kasten.bottom + 1, gross: r.width >= 44 && r.height >= 44, schmal: k.scrollWidth > k.clientWidth + 1 };
+          return { text: k.querySelector("strong").textContent, x: Math.round(r.left), y: Math.round(r.top), b: Math.round(r.width), sichtbar: r.top >= kasten.top && r.bottom <= kasten.bottom + 1, gross: r.width >= 44 && r.height >= 44, schmal: k.scrollWidth > k.clientWidth + 1 };
         });
       });
       assert.deepEqual(mass.map((m) => m.text), namen);
       assert.ok(mass.every((m) => m.gross && !m.schmal), JSON.stringify(mass));
       if (i < (SOFORT_DA[geraet] ?? 3)) assert.ok(mass.every((m) => m.sichtbar), `${gruppe} ohne Scrollen: ${JSON.stringify(mass)}`);
-      assert.deepEqual([new Set(mass.map((m) => m.x)).size, new Set(mass.map((m) => m.y)).size], [2, namen.length / 2], `zwei Spalten: ${JSON.stringify(mass)}`);
+      assert.deepEqual([new Set(mass.map((m) => m.x)).size, new Set(mass.map((m) => m.y)).size], [2, Math.ceil(namen.length / 2)], `zwei Spalten: ${JSON.stringify(mass)}`);
+      const flaeche = await arten.evaluate((a) => a.getBoundingClientRect().width);
+      if (namen.length % 2) assert.ok(mass.at(-1).b >= flaeche - 4, `die letzte Zeile hat kein leeres Feld: ${JSON.stringify(mass.at(-1))}`);
       for (const name of namen) assert.equal(await arten.getByRole("button", { name: `${name} üben` }).count(), 1, name);
     }
     assert.equal(await seite.locator("#heute .heute-serie").isHidden(), true, "ohne Serie keine Zeile dazu");
     // Reihenfolge für Tastatur und Vorlesehilfe: Lernauswahl, Hauptknopf, kurzer Einstieg (nur vor der ersten Antwort des Tages), Übungen, dann der Rest
     const reihe = await seite.locator("#heute-inhalt :is(button, summary)").evaluateAll((k) => k.filter((b) => b.checkVisibility()).map((b) => b.dataset.fokus));
-    assert.deepEqual(reihe.slice(0, 11), ["auswahl", "neu", "kurz", "pruefung", "faelle", "ansaetze", "seiten", "tasten", "bewegung", "werbinich", "puzzle"], String(reihe.slice(0, 14)));
+    assert.deepEqual(reihe.slice(0, 12), ["auswahl", "neu", "kurz", "pruefung", "faelle", "ansaetze", "seiten", "kennmuskeln", "tasten", "bewegung", "werbinich", "puzzle"], String(reihe.slice(0, 14)));
     sauber(g);
   });
 }

@@ -161,7 +161,7 @@ test("Alle drei Gruppen mit ihren Kacheln auf einen Blick (393×852); ohne Stoff
     const unten = document.getElementById("heute-inhalt").getBoundingClientRect().bottom;
     return [...document.querySelectorAll(".heute-arten")].map((a) => [a.getAttribute("aria-label"), [...a.querySelectorAll(".heute-art")].map((k) => k.dataset.fokus + (k.getBoundingClientRect().bottom > unten + 1 ? " (verdeckt)" : ""))]);
   });
-  assert.deepEqual(kacheln, [["Für die Prüfung", ["pruefung", "faelle"]], ["Am Modell zeigen", ["ansaetze", "seiten", "tasten", "bewegung"]], ["Spielen", ["werbinich", "puzzle"]]]);
+  assert.deepEqual(kacheln, [["Für die Prüfung", ["pruefung", "faelle"]], ["Am Modell zeigen", ["ansaetze", "seiten", "kennmuskeln", "tasten", "bewegung"]], ["Spielen", ["werbinich", "puzzle"]]]);
   await waehleThemen(seite, "kopf");
   const seiten = seite.locator('.heute-art[data-fokus="seiten"]');
   assert.match(await seiten.textContent(), /Nicht in deiner Auswahl/);
