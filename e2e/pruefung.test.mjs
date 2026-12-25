@@ -729,16 +729,20 @@ test("Ganzes Gelenk: Kniegelenk eröffnet das Gespräch, steht frei im Bild, Gen
 });
 
 /** Bis zur Frage „Worin unterscheiden sich …?“ durchtippen. */
+/** Bis zur Vergleichsfrage: alles „saß“; Zeigen am Modell (auch der Fall) mit „Weiß ich nicht“. Gibt zurück, wie oft das war. */
 async function bisVergleich(seite) {
+  let gepasst = 0;
   const frage = seite.locator("#pruefung-frage");
   for (let i = 0; i < 40 && !/^Worin unterscheiden sich/.test(await frage.innerText()); i++) {
     if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
     else {
       await seite.locator("#pruefung-weiss-nicht").click();
       await seite.locator("#pruefung-weiter").click();
+      gepasst += 1;
     }
   }
   assert.match(await frage.innerText(), /^Worin unterscheiden sich/);
+  return gepasst;
 }
 const merkeRollen = (seite) => seite.evaluate(() => {
   const v = window.__atlas.viewer, alt = v.zeigeRollen.bind(v);
@@ -805,13 +809,15 @@ test("Zwei Muskeln vergleichen: im Kapitel nur Paare daraus, in fünf Minuten ke
   await seite.locator('[data-dauer="15"]').click();
   await seite.locator("#pruefung-start").click();
   await seite.locator("#pruefung-frage").waitFor();
-  await bisVergleich(seite);
+  const gepasst = await bisVergleich(seite);
+  assert.equal(gepasst, 1, "nur der Fall wird auch zu zweit am Modell gezeigt");
   assert.match(await seite.locator("#pruefung-frage").innerText(), /(teres|spinatus|subscapularis|latissimus)/);
   assert.equal(await seite.locator("#pruefung-aufdecken").count(), 0);
   assert.ok(await seite.locator("#pruefung .vergleich-zeile").count() >= 3);
   await seite.locator("[data-urteil=sass]").click();
   await seite.locator("#pruefung-beenden").click({ timeout: 2000 }).catch(() => {}); // war es die letzte Frage, ist die Übersicht schon da
-  assert.match(await seite.locator(".pruef-prozent").innerText(), /^(\d+) von \1 Fragen saßen$/);
+  const [, sassen, gestellt] = (await seite.locator(".pruef-prozent").innerText()).match(/^(\d+) von (\d+) Fragen saßen$/).map(Number);
+  assert.equal(gestellt - sassen, gepasst);
   await seite.locator("#pruefung-nochmal").click();
   await seite.locator('[data-dauer="5"]').click();
   await seite.locator("#pruefung-start").click();
