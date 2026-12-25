@@ -17,7 +17,7 @@ after(async () => {
 });
 
 async function oeffne(t, { breite = 393, hoehe = 852, still = true, mobil = true } = {}) {
-  const g = await oeffneApp(browser, server.url, { breite, hoehe, kontext: { isMobile: mobil, hasTouch: true, reducedMotion: still ? "reduce" : "no-preference" } });
+  const g = await oeffneApp(browser, server.url, { breite, hoehe, kontext: { isMobile: mobil, hasTouch: true, reducedMotion: still ? "reduce" : "no-preference" }, vorher: (s) => s.addInitScript(() => { window.__quizZufall = () => window.__wurf ?? Math.random(); }) });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
   return g;
@@ -237,7 +237,8 @@ test("Mit Bewegung: Er gleitet heim; wer gleich weitertippt oder schließt, läs
 for (const [geraet, breite, hoehe] of [["iPhone SE", 320, 568], ["iPhone", 390, 844], ["iPhone SE quer", 568, 320], ["iPhone quer", 844, 390], ["iPad quer", 1180, 820], ["iPad hoch", 820, 1180]]) {
   test(`Platz: ${geraet}: Knöpfe ganz da, der Knochen frei im Bild`, { timeout: 110_000 }, async (t) => {
     const { seite } = await oeffne(t, { breite, hoehe, mobil: breite < 900 });
-    for (const latein of ["Femur", "Clavicula", "Os coxae"]) {
+    for (const latein of ["Femur", "Clavicula", "Os coxae"]) for (const wurf of [0.01, 0.99]) { // beide Körperseiten: „rechte“ ist breiter als „linke“
+      await seite.evaluate((w) => { window.__wurf = w; }, wurf);
       await starte(seite, { aus: [`seite:${latein}`] });
       await seite.locator('#karte[data-tast="seiten-frage"]').waitFor();
       for (const name of ["Links", "Rechts", "Weiß ich nicht"]) {

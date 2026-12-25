@@ -167,7 +167,7 @@ test("Kapitel-Tipp startet das Kapitel-Quiz; „Nächste 10“ bleibt im Kapitel
   // zurück im Blatt: das Kapitel ist voll, die zuletzt geübte Runde steht unter „Weiter mit …“
   await seite.locator("#quiz-an").uncheck(); // das Quiz aus: der Chip ist wieder da
   await oeffneBlatt(seite);
-  assert.match(await seite.locator(`#heute [data-kapitel="${kapitelId}"]`).innerText(), new RegExp(`${imKapitel.size} von ${imKapitel.size} sicher`));
+  assert.match(await seite.locator(`#heute [data-kapitel="${kapitelId}"]`).innerText(), new RegExp(`${imKapitel.size} von ${imKapitel.size}\\s+sicher`));
   assert.match(await seite.locator(".heute-zeile.weiter").innerText(), new RegExp(`^Weiter mit ${KNOCHEN[0].region}$`));
   sauber(g);
 });
@@ -565,7 +565,7 @@ test("Gemerktes abfragen: Zeile nur mit gemerkten Strukturen, die Runde fragt ge
   }
   await seite.evaluate(() => window.__atlas.waehle(null));
   await oeffneBlatt(seite);
-  assert.match(await seite.locator(".heute-zeile.gemerkt").innerText(), /Gemerktes abfragen\s+2 Strukturen auf deiner Liste/);
+  assert.match(await seite.locator(".heute-zeile.gemerkt").innerText(), /^Gemerktes abfragen\s+2 Strukturen$/);
   await seite.locator(".heute-zeile.gemerkt").click();
   await warteFrage(seite);
   assert.match(await stand(seite), /Frage 1 von 2/);

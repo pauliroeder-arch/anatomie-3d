@@ -187,7 +187,7 @@ test("Quiz, Tast-Übung, Fälle, mündliche Prüfung und Bewegungen: Gefäße we
     feld.focus(); feld.value = "A. femoralis"; feld.dispatchEvent(new Event("input", { bubbles: true }));
     const texte = [...document.querySelectorAll("#vorschlaege [role=option]")].map((o) => o.textContent);
     feld.value = ""; feld.dispatchEvent(new Event("input", { bubbles: true })); feld.blur();
-    return texte.some((x) => /Arterie/.test(x));
+    return texte.some((x) => /A\. femoralis/.test(x)); // „A.“ sagt es schon, „Arterie“ steht nicht mehr daneben
   });
   assert.equal(await suchtGefaesse(), true);
   await seite.evaluate(() => window.__atlas.waehle("aorta"));
@@ -273,7 +273,7 @@ test("Suche bei ausgeschalteter Ebene: Treffer schaltet ein, zeigt die Karte und
   await oeffneSuche(s);
   await s.locator("#suche").fill("A. femoralis");
   const erster = s.locator("#vorschlaege [role=option]").first();
-  assert.match(await erster.innerText(), /A\. femoralis\s+Arterie\s+rechts/); // die Seite nur für Vorlesehilfen, sichtbar sind R und L
+  assert.match(await erster.innerText(), /A\. femoralis\s+rechts/); // die Seite nur für Vorlesehilfen, sichtbar sind R und L
   const zeile = s.locator("#vorschlaege li").first();
   assert.deepEqual(await zeile.locator("[data-seite]").allInnerTexts(), ["R", "L"]);
   await zeile.locator('[data-seite="links"]').tap();

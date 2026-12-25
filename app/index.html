@@ -1054,7 +1054,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .quiz-ende-runde:not(.haupt) { display: none; } /* „Abfrage beenden“ steht schon in der Leiste darüber */
   .karte[data-quiz="ende"] .quiz-fuss .quiz-knoepfe { flex: 1 1 auto; flex-wrap: wrap; }
   .griff { display: none; }
-  .karte h2 { font-size: 24px; }
+  .karte h2 { font-size: 22px; }
+  .karte[data-quiz="frage"] h2 { font-size: 18px; line-height: 1.2; } /* lange Muskelnamen: höchstens drei Zeilen, sonst rollt das Blatt */
   .ebenen { left: var(--sq-links); right: auto; top: var(--sicher-oben); bottom: var(--sq-rand); width: var(--sq-dock); display: block; }
   .dock-leiste { --dock-rund: 22px; grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: minmax(0, 1fr); width: 100%; height: 100%; padding: 3px 4px; }
   .dock-form { left: 0; top: 0; right: calc(var(--woelb) * -1); bottom: 0; }
@@ -1324,8 +1325,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 /* Handy quer: das Blatt füllt den freien Kasten zwischen Dock und Kartenspalte */
 @media (orientation: landscape) and (max-height: 500px) {
   .heute { top: var(--sicher-oben); bottom: var(--sq-rand); max-height: none; width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
-  .heute-faellig { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } /* flach: „Fertig“ und „Noch n Fragen“ nebeneinander */
-  .heute-faellig button { padding-inline: 8px; white-space: normal; line-height: 1.2; }
+  .heute-faellig button { flex: 1 1 0; min-width: 0; min-height: 46px; padding-inline: 8px; white-space: normal; line-height: 1.2; } /* flach: beide Knöpfe nebeneinander */
   .heute-faellig p { display: none; } /* die Kacheln sollen ohne Rollen da sein */
 }
 /* ===== Ende P2 Heute ===== */
@@ -1756,7 +1756,7 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
   .startseite-wahl { width: 50%; max-width: none; margin: 0; align-content: center; gap: 8px; }
   .startseite-knopf { min-height: clamp(56px, 20svh, 76px); font-size: 18px; }
 }
-@media (max-width: 359.98px), (max-height: 340px) { .startseite-knopf { padding: 6px 16px; font-size: 18px; } .startseite-knopf small { font-size: 14px; } }
+@media (max-width: 359.98px), (max-height: 340px) { .startseite-knopf { padding: 6px 21px; font-size: 18px; } .startseite-knopf small { font-size: 14px; } }
 @media (max-height: 340px) { .startseite-knopf { min-height: 56px; } .startseite-wahl { gap: 6px; } .startseite-neu { font-size: 12px; padding: 0; } }
 /* iPad quer und Desktop: Knöpfe rechts, wo sonst die Spalte steht; das Bild reicht bis an den Rand */
 @media (min-width: 900px) and (min-height: 501px) {
