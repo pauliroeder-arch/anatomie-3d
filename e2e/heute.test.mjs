@@ -565,7 +565,7 @@ test("Gemerktes abfragen: Zeile nur mit gemerkten Strukturen, die Runde fragt ge
   }
   await seite.evaluate(() => window.__atlas.waehle(null));
   await oeffneBlatt(seite);
-  assert.match(await seite.locator(".heute-zeile.gemerkt").innerText(), /Gemerktes abfragen\s+2 Strukturen auf deiner Liste/);
+  assert.match(await seite.locator(".heute-zeile.gemerkt").innerText(), /^Gemerktes abfragen\s+2 Strukturen$/);
   await seite.locator(".heute-zeile.gemerkt").click();
   await warteFrage(seite);
   assert.match(await stand(seite), /Frage 1 von 2/);

@@ -1325,8 +1325,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 /* Handy quer: das Blatt füllt den freien Kasten zwischen Dock und Kartenspalte */
 @media (orientation: landscape) and (max-height: 500px) {
   .heute { top: var(--sicher-oben); bottom: var(--sq-rand); max-height: none; width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
-  .heute-faellig { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } /* flach: „Fertig“ und „Noch n Fragen“ nebeneinander */
-  .heute-faellig button { padding-inline: 8px; white-space: normal; line-height: 1.2; }
+  .heute-faellig button { flex: 1 1 0; min-width: 0; min-height: 46px; padding-inline: 8px; white-space: normal; line-height: 1.2; } /* flach: beide Knöpfe nebeneinander */
   .heute-faellig p { display: none; } /* die Kacheln sollen ohne Rollen da sein */
 }
 /* ===== Ende P2 Heute ===== */
