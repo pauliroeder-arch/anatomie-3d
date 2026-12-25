@@ -31,6 +31,7 @@ import { erstelleAnsaetze } from "./ansaetze.js";
 import { erstelleAnsatzUebung } from "./ansatzuebung.js";
 import { erstelleWerBinIch } from "./werbinichblatt.js";
 import { erstellePuzzleblatt } from "./puzzleblatt.js";
+import { erstelleZubehoer, meldeZubehoer } from "./zubehoer.js";
 import { erstelleSeitenUebung } from "./seitenblatt.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
@@ -376,7 +377,7 @@ atlas.zeigeHuellen = async (an) => {
     atlas.viewer?.setzeHuellen(wert);
     const schalter = document.getElementById("huellen-an");
     if (schalter) schalter.checked = wert;
-    document.getElementById("huellen-chip")?.setAttribute("aria-pressed", String(wert));
+    meldeZubehoer();
   };
   setze(Boolean(an));
   if (!huellenAn || anzeige.baender) return true;
@@ -390,9 +391,9 @@ atlas.huellenRuhen = (grund, an) => {
   else huellenGruende.delete(grund);
   atlas.viewer?.setzeHuellenRuhen(huellenGruende.size > 0);
 };
+erstelleZubehoer(); // „Kapseln“, „Gefäße“, „Faszien“ und „Haut“ über ihrer Ebene im Dock
 zeigeLegende(document);
 document.getElementById("huellen-an")?.addEventListener("change", (e) => atlas.zeigeHuellen(e.target.checked));
-document.getElementById("huellen-chip")?.addEventListener("click", () => atlas.zeigeHuellen(!huellenAn));
 
 /** „Nur diese Ebene“: sie geht an, alle anderen aus. */
 atlas.nurEbene = async (name) => {

@@ -4,6 +4,7 @@
 import { NOTEN, tagVon, vorgabe, zaehltFuerPlan } from "./leitner.js";
 import { MAX_DECKKRAFT, MIN_DECKKRAFT, STANDARD_DECKKRAFT, erstelleHaut } from "./haut.js";
 import { raeumeLage, stelleLageHer } from "./lage.js";
+import { meldeZubehoer } from "./zubehoer.js";
 import {
   beurteile, bewerte, cmText, eintraegeFuer, istPuls, kapitelTasten, naechstesZiel, schluesselVon, strukturDerSeite, waehleRunde,
 } from "./tasten.js";
@@ -196,6 +197,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
   function spiegeleSchalter() {
     if (!schalter) return;
     schalter.checked = hautAn;
+    meldeZubehoer(dokument);
     regler.value = String(Math.round(anteil * 100));
     wertAnzeige.textContent = `${Math.round(anteil * 100)} %`;
   }

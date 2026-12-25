@@ -6,6 +6,7 @@
 import { GEFAESS_BEGRIFFE } from "./gefaessbegriffe.js";
 import { karteModell } from "./karte.js";
 import { baueIndex } from "./suche.js";
+import { meldeZubehoer } from "./zubehoer.js";
 
 export const FARBEN = { arterie: 0xd8323a, vene: 0x3f74c8 };
 const GRUPPE = { Rumpf: "rumpf", Hals: "kopf", Arm: "obere", "Becken und Bein": "untere" }; // Region → Gruppe des Filters
@@ -112,6 +113,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
     schalter.disabled = laedt;
     zeile.setAttribute("aria-busy", String(laedt));
     stand.textContent = laedt ? "lädt …" : "";
+    meldeZubehoer(dokument);
   }
 
   function laden() {
@@ -137,6 +139,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
   async function setze(neu) {
     an = Boolean(neu) && Boolean(atlas.viewer);
     schalter.checked = an;
+    meldeZubehoer(dokument);
     if (!an && auswahl) atlas.waehle(null);
     if (an && !netz) {
       try {
@@ -146,6 +149,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
         if (an) console.error(`${titel} nicht geladen:`, fehler);
         an = false;
         schalter.checked = false;
+        meldeZubehoer(dokument);
         ui.zeigeHinweis(ebene.fehltext ?? `Die ${titel} konnten nicht geladen werden.`);
         return false;
       }

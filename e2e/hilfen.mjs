@@ -115,3 +115,9 @@ export async function oeffneSuche(seite) {
   const lupe = seite.locator("#suche-knopf");
   if (await lupe.isVisible()) await lupe.click();
 }
+
+/** Blatt einer Ebene öffnen wie mit langem Druck auf ihren Eintrag im Dock (Kontextmenü-Weg, ohne Wartezeit). */
+export async function oeffneEbenenBlatt(seite, name) {
+  await seite.locator(`.dock-item[data-ebene="${name}"]`).dispatchEvent("contextmenu");
+  await seite.locator(`#ebenen-blatt[data-ebene="${name}"]`).waitFor({ state: "visible" });
+}

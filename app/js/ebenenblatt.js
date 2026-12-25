@@ -51,6 +51,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
     offen = name;
     ausloeser = von;
     blatt.dataset.ebene = name;
+    blatt.toggleAttribute("data-folgt", folge); // über „Durchsicht“ ohne das Zubehör der Ebene (zubehoer.js)
     blatt.hidden = false;
     zeige();
     rueckweg?.halte("ebenenblatt", () => schliesse());

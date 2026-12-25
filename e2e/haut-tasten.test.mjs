@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneEbenenBlatt } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -39,7 +39,7 @@ const aufSchirm = (seite, punkt) =>
   }, punkt);
 
 async function schalteHaut(seite) {
-  await seite.locator("#ebenen-knopf").click();
+  await oeffneEbenenBlatt(seite, "muskeln");
   await seite.locator("#haut-an").click();
 }
 

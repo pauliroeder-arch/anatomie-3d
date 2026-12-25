@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, oeffneSuche } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneSuche, oeffneEbenenBlatt } from "./hilfen.mjs";
 
 const HANDY = { breite: 393, hoehe: 852, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } };
 let server, browser, geraet, seite;
@@ -42,12 +42,16 @@ const punktAuf = (id, s = seite) => s.evaluate((id) => {
   return null;
 }, id);
 
-test("Schalter „Faszien“ im Blatt „Durchsicht“, aus; Suchdaten da, Modell nicht geladen", async () => {
-  await seite.locator("#ebenen-knopf").tap();
+test("Knopf „Faszien“ über den Muskeln, aus; Schalter in deren Blatt; Suchdaten da, Modell nicht geladen", async () => {
+  assert.equal(await seite.locator("#faszien-chip").isVisible(), false, "ohne Muskeln kein Knopf");
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  assert.equal(await seite.locator("#faszien-chip").getAttribute("aria-pressed"), "false");
+  assert.equal((await seite.locator("#faszien-chip").innerText()).trim(), "Faszien");
+  await oeffneEbenenBlatt(seite, "muskeln");
   assert.equal(await seite.locator("#faszien-an").isVisible(), true);
   assert.equal(await seite.locator("#faszien-an").isChecked(), false);
   assert.equal((await seite.locator(".blatt-faszien label").innerText()).trim(), "Faszien");
-  await seite.locator("#ebenen-knopf").tap();
+  await seite.keyboard.press("Escape");
   await oeffneSuche(seite);
   await seite.locator("#suche").fill("Oberschenkelfaszie");
   assert.match(await seite.locator("#vorschlaege [role=option]").first().innerText(), /Fascia lata/);
@@ -63,12 +67,11 @@ test("Ladefehler: Schalter wieder aus, Hinweis; der nächste Versuch gelingt", a
   assert.equal(geraet.konsolenfehler.length, 2, "nur der nachgestellte Ausfall: Netz und Meldung der App");
   geraet.konsolenfehler.length = 0;
   ausfall = false;
-  await seite.locator("#ebenen-knopf").tap();
-  await seite.locator("#faszien-an").tap();
+  await seite.locator("#faszien-chip").tap();
   await seite.waitForFunction(() => window.__atlas.faszien.netz());
   await wirdZuSehen(true);
   assert.equal(await seite.locator("#faszien-an").isChecked(), true);
-  await seite.locator("#ebenen-knopf").tap();
+  assert.equal(await seite.locator("#faszien-chip").getAttribute("aria-pressed"), "true");
 });
 
 test("Beide Seiten: ein Tipp auf die Fascia lata öffnet ihre Karte mit Quellen; ihr Septum ist ein Sprung weiter", async () => {
@@ -163,9 +166,7 @@ test("Direktlink auf ein Septum öffnet Karte und Ebene; quer passt das Blatt mi
   await wirdZuSehen(true, s);
   assert.equal(await s.locator("#faszien-an").isChecked(), true);
   await s.evaluate(() => window.__atlas.waehle(null));
-  await s.locator("#ebenen-knopf").tap();
-  await s.locator("#faszien-an").scrollIntoViewIfNeeded();
-  await s.locator("#faszien-an").tap();
+  await s.locator("#faszien-chip").tap(); // auch ohne Muskeln zu sehen: Was an ist, lässt sich ausschalten
   await wirdZuSehen(false, s);
   assert.deepEqual(g.konsolenfehler, []);
 });

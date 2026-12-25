@@ -22,14 +22,13 @@ const STIL = `
 .kapsel-legende span { display: inline-flex; align-items: center; gap: 7px; }
 .kapsel-legende i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--punkt); box-shadow: 0 0 0 1px rgb(255 255 255 / .28); }
 .blatt-huellen:has(#huellen-an:checked) .kapsel-legende { display: flex; flex-wrap: wrap; padding: 0 0 8px; }
-.dock-leiste > .kapsel-legende { position: absolute; z-index: 2; left: calc(25% - 54px); bottom: calc(100% + var(--woelb) + 58px); min-height: 36px; padding: 0 14px; border-radius: 18px; color: var(--text); pointer-events: none; }
-.huellen-chip[aria-pressed="true"] + .kapsel-legende { display: flex; }
-@media (max-width: 699.98px) and (orientation: portrait) { body:has(#gesten.da) .dock-leiste > .kapsel-legende { visibility: hidden; } } /* die Bedienhilfe liegt an derselben Stelle */
-@media (min-width: 700px) { .dock-leiste > .kapsel-legende { left: calc(25% + 64px); bottom: calc(100% + var(--woelb) + 10px); } }
-@media (orientation: landscape) and (max-height: 500px) { .dock-leiste > .kapsel-legende { left: calc(100% + var(--woelb) + 8px); top: calc(25% + 28px); bottom: auto; } }
+.dock-leiste > .kapsel-legende { position: absolute; z-index: 2; left: min(var(--legende-links, 0px), calc(100% - 15.5rem)); bottom: calc(100% + var(--woelb) + 14px + var(--zubehoer-hoch, 44px)); min-height: 36px; padding: 0 14px; border-radius: 18px; color: var(--text); pointer-events: none; }
+.dock-leiste:has([id="huellen-chip"][aria-pressed="true"]:not([hidden])) > .kapsel-legende { display: flex; }
+body:has(#gesten.da) .dock-leiste > .kapsel-legende { visibility: hidden; } /* die Bedienhilfe liegt an derselben Stelle */
+@media (orientation: landscape) and (max-height: 500px) { .dock-leiste > .kapsel-legende { left: var(--legende-links, 0px); top: var(--legende-oben, 0px); bottom: auto; } }
 body:has(:is(#karte, #heute, #pruefung, #faelle, #tour, #ebenen-blatt, #quizleiste):not([hidden])) .dock-leiste > .kapsel-legende, .dock-leiste:not(:has(#ebene-baender:checked:not(:disabled))) > .kapsel-legende, body:has(#quiz-an:checked) .kapsel-legende { display: none; }`;
 
-/** Legende im Ebenen-Blatt unter dem Schalter und als Glas neben dem Chip „Kapseln“. */
+/** Legende im Ebenen-Blatt unter dem Schalter und als Glas bei dem Chip „Kapseln“. */
 export function zeigeLegende(dokument) {
   const stil = dokument.createElement("style");
   stil.textContent = STIL;
@@ -50,5 +49,5 @@ export function zeigeLegende(dokument) {
   const verwachsen = ["Kapselbänder", hex(KAPSELBAND)]; // mit ihr verwachsen oder sie verstärkend
   const uebrige = ["übrige Bänder", "#d9d5cb"];
   dokument.querySelector(".blatt-huellen")?.append(baue("kapsel-legende", [["Kapsel", "#a98bdc"], verwachsen, uebrige]));
-  dokument.getElementById("huellen-chip")?.after(baue("kapsel-legende glas", [verwachsen, uebrige])); // der Ring im Chip steht schon für die Kapsel
+  dokument.getElementById("zubehoer")?.after(baue("kapsel-legende glas", [verwachsen, uebrige])); // der Ring im Chip steht schon für die Kapsel
 }

@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, oeffneSuche } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneSuche, oeffneEbenenBlatt } from "./hilfen.mjs";
 
 const HANDY = { breite: 390, hoehe: 844, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } };
 let server, browser, geraet, seite;
@@ -49,13 +49,17 @@ const punktAuf = (id, s = seite) => s.evaluate((id) => {
   return null;
 }, id);
 
-test("Ohne Freischaltung: Schalter „Gefäße“ im Blatt „Durchsicht“, aus; Suchdaten da, Modell nicht geladen; sechs Einträge in der Leiste", async () => {
+test("Ohne Freischaltung: Knopf „Gefäße“ über den Nerven, aus; Schalter in deren Blatt; Suchdaten da, Modell nicht geladen; sechs Einträge in der Leiste", async () => {
   assert.equal(await seite.locator(".dock-item:visible").count(), 6);
-  await seite.locator("#ebenen-knopf").tap();
+  assert.equal(await seite.locator("#gefaesse-chip").isVisible(), false, "ohne Nerven kein Knopf");
+  await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
+  assert.equal(await seite.locator("#gefaesse-chip").getAttribute("aria-pressed"), "false");
+  assert.equal((await seite.locator("#gefaesse-chip").innerText()).trim(), "Gefäße");
+  await oeffneEbenenBlatt(seite, "nerven");
   assert.equal(await seite.locator("#gefaesse-an").isVisible(), true);
   assert.equal(await seite.locator("#gefaesse-an").isChecked(), false);
   assert.equal((await seite.locator(".blatt-gefaesse label").innerText()).trim(), "Gefäße");
-  await seite.locator("#ebenen-knopf").tap();
+  await seite.keyboard.press("Escape");
   await oeffneSuche(seite);
   await seite.locator("#suche").fill("Aorta");
   assert.match(await seite.locator("#vorschlaege [role=option]").first().innerText(), /Aorta[\s\S]*Arterie · Hauptschlagader/);
@@ -71,9 +75,10 @@ test("Ladefehler: Schalter wieder aus, Hinweis; danach zeigt das Laden sich am S
   assert.equal(await seite.locator("#hinweis").isVisible(), true);
   let freigeben;
   sperre = new Promise((weiter) => (freigeben = weiter));
-  await seite.locator("#ebenen-knopf").tap();
+  await oeffneEbenenBlatt(seite, "nerven");
   await seite.locator("#gefaesse-an").tap();
   await seite.waitForFunction(() => document.getElementById("gefaesse-an").disabled);
+  assert.equal(await seite.locator("#gefaesse-chip").getAttribute("aria-busy"), "true");
   assert.match(await seite.locator(".blatt-gefaesse").innerText(), /lädt/);
   await seite.waitForFunction(() => /Gefäße werden geladen/.test(document.getElementById("hinweis").textContent));
   sperre = null;
@@ -83,7 +88,12 @@ test("Ladefehler: Schalter wieder aus, Hinweis; danach zeigt das Laden sich am S
   assert.equal(await seite.locator("#hinweis").isVisible(), false);
   assert.doesNotMatch(await seite.locator(".blatt-gefaesse").innerText(), /lädt/);
   await wirdZuSehen(true);
-  await seite.locator("#ebenen-knopf").tap();
+  await seite.keyboard.press("Escape");
+  await seite.locator("#gefaesse-chip").tap();
+  await wirdZuSehen(false);
+  await seite.locator("#gefaesse-chip").tap();
+  await wirdZuSehen(true);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", false));
   assert.equal(geraet.konsolenfehler.length, 2, "nur der nachgestellte Ausfall: Netz und Meldung der App");
   geraet.konsolenfehler.length = 0;
 });

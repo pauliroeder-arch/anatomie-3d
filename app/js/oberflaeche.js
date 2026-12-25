@@ -2,6 +2,7 @@
 import { zeigeKarte } from "./karte.js";
 import { erstelleDock } from "./dock.js";
 import { erstelleEbenenBlatt } from "./ebenenblatt.js";
+import { meldeZubehoer } from "./zubehoer.js";
 import { wegpunktSymbol } from "./touren.js";
 import { baueSuchKnopf } from "./suchknopf.js";
 import { baueAnzeigePruefung } from "./anzeige.js";
@@ -702,6 +703,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
       schalter.checked = an;
       schalter.disabled = laedt;
       dock.gleiche();
+      meldeZubehoer(dokument);
     },
     /** Chip „<Region> ✕“ zeigen (Name) oder verbergen (null); ✕ ruft aus(). */
     verbindeRegionChip({ aus }) {

@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneEbenenBlatt } from "./hilfen.mjs";
 import { KAPSELBAND } from "../app/js/kapselband.js";
 
 const BAND = 0xd9d5cb;
@@ -114,13 +114,13 @@ test("Legende nur bei eingeschaltetem Schalter, ganz im Bild und frei: iPhone un
     const ueberdeckt = p.x < g.x + g.width && g.x < p.x + p.width && p.y < g.y + g.height && g.y < p.y + p.height;
     assert.ok(!ueberdeckt || !(await pille.isVisible()), `Bedienhilfe und Legende übereinander: ${maße} ${JSON.stringify(g)}`);
     await hilfe(false);
-    await seite.locator("#ebenen-knopf").click();
+    await oeffneEbenenBlatt(seite, "baender");
     await blatt.waitFor({ state: "visible" });
     assert.equal(await blatt.innerText().then((t) => t.replace(/\s+/g, " ").trim()), "Kapsel Kapselbänder übrige Bänder");
     assert.equal(await pille.isVisible(), false, "bei offenem Blatt steht sie dort");
     await huellen(false);
     assert.equal(await blatt.isVisible(), false);
-    await seite.locator("#ebenen-knopf").click();
+    await seite.keyboard.press("Escape");
     await seite.locator("#ebenen-blatt").waitFor({ state: "hidden" });
   }
   assert.deepEqual(geraet.konsolenfehler, []);
