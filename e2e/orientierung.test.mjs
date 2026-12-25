@@ -154,3 +154,17 @@ test("Doppeltipp: Isolierung bleibt, Tipp auf ein Objekt zählt nicht als leer",
   await seite.mouse.click(r.x + 20, r.y + 20);
   await seite.waitForFunction(() => !window.__atlas.viewer.weichtVonStartAb(), null, { timeout: 4000 });
 });
+
+test("Gesten-Hilfe: hinter einem Film gilt sie nicht als gesehen, danach kommt sie", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const gesehen = () => seite.evaluate(() => localStorage.getItem("atlas.gesten.gesehen"));
+  await seite.waitForFunction(() => window.__atlas.physiologie);
+  await seite.evaluate(() => { localStorage.removeItem("atlas.gesten.gesehen"); return window.__atlas.physiologie.oeffne("patellarsehnenreflex"); });
+  await zeiten(seite, { erst: 100, wieder: 60_000, sichtbar: 300 });
+  await seite.locator("#gesten.da").waitFor({ state: "attached" });
+  assert.deepEqual([await hilfe(seite).isVisible(), await gesehen()], [false, null]);
+  await seite.locator("#physio-zu").click();
+  await sichtbar(hilfe(seite));
+  assert.equal(await gesehen(), "1");
+  assert.deepEqual(konsolenfehler, []);
+});

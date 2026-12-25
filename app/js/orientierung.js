@@ -62,8 +62,10 @@ export function erstelleOrientierung({ atlas, dokument = document, fenster = win
     if (atlas.willkommen?.offen() || atlas.startseite?.offen()) return; // eins nach dem anderen: danach kommt die Hilfe an die Reihe
     beschriftung();
     blende(hilfe, true);
-    gesehen = true;
-    merke(GESEHEN);
+    if (fenster.getComputedStyle(hilfe).visibility !== "hidden") { // hinter einem Film oder Blatt hat sie niemand gesehen
+      gesehen = true;
+      merke(GESEHEN);
+    }
     clearTimeout(verstecker);
     verstecker = setTimeout(() => {
       blende(hilfe, false);
