@@ -135,7 +135,7 @@ test("Tipp auf eine Stelle, die nur die Karte nennt (Olecranon), gilt als richti
   assert.ok(stelle.m < 0.01, JSON.stringify(stelle));
   await seite.touchscreen.tap(stelle.x, stelle.y);
   await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
-  assert.match(await karte(seite).innerText(), /Auch richtig\s+Olecranon – in der 3D-Vorlage nicht eingefärbt\./);
+  assert.match(await karte(seite).innerText(), /Auch richtig\s+Olecranon ist in der 3D-Vorlage nicht eingefärbt\./);
   assert.deepEqual(konsolenfehler, []);
 });
 

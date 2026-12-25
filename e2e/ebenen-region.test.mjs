@@ -169,7 +169,7 @@ test("Suche: Treffer außerhalb der Region sind ausgegraut, ein Tipp wechselt zu
   const femur = await optionen("Femur");
   assert.equal(femur.innen, 0, "Femur ist nicht in der oberen Extremität");
   assert.ok(femur.aussen > 0, "Femur bleibt als ausgegrauter Treffer stehen");
-  assert.match(await seite.locator("#vorschlaege .ausserhalb .region-hinweis").first().textContent(), /andere Region – tippen wechselt zu Alle/);
+  assert.match(await seite.locator("#vorschlaege .ausserhalb .region-hinweis").first().textContent(), /andere Region, tippen wechselt zu Alle/);
   assert.ok((await optionen("Humerus")).innen > 0, "Humerus gehört dazu");
   await optionen("Femur");
   await seite.locator("#vorschlaege .ausserhalb").first().click();

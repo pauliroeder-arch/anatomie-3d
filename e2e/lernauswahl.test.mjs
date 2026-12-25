@@ -116,7 +116,7 @@ test("Lernauswahl: Fälliges außerhalb ruht und wird genannt; „Was davon?“ 
   const g = await oeffne(t, { breite: 393, hoehe: 852, dokument: { version: 1, geschafft: [], karten: karten([[nah, 2, HEUTE], ...FERN.map((s) => [s, 2, HEUTE])]) } });
   const { seite } = g;
   await oeffneBlatt(seite);
-  assert.match(await seite.locator(".heute-haupt").textContent(), /3 fällig/);
+  assert.match(await seite.locator(".heute-haupt").textContent(), /^3 Fragen wiederholen$/);
   await waehleThemen(seite, "huefte", "muskeln");
   assert.equal(await auswahlZeile(seite), "Hüfte & Becken: nur Muskeln");
   assert.equal(await seite.locator("#heute-auswahl .heute-sub").textContent(), "3 Fällige außerhalb ruhen");
@@ -124,7 +124,7 @@ test("Lernauswahl: Fälliges außerhalb ruht und wird genannt; „Was davon?“ 
   await seite.locator('[data-fokus="auswahl-muskeln"]').click();
   await seite.locator('[data-fokus="auswahl-sichern"]').click();
   assert.equal(await seite.locator("#heute-auswahl .heute-sub").textContent(), "2 Fällige außerhalb ruhen");
-  assert.match(await seite.locator(".heute-haupt").textContent(), /1 fällig/);
+  assert.match(await seite.locator(".heute-haupt").textContent(), /^(1|Eine) Frage wiederholen$/);
   await seite.locator("#heute-zu").click();
   await seite.locator(".quiz-schalter").click();
   const zahl = STRUKTUREN.filter((s) => ["knochen", "teil", "punkt"].includes(s.typ) && THEMA(s.id).includes("huefte"));

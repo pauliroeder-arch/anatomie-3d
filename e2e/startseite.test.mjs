@@ -39,13 +39,17 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
   test(`Startbildschirm ${breite}×${hoehe}: alles ohne Scrollen da, nichts überlappt oder ist abgeschnitten`, { timeout: 100_000 }, async (t) => {
     const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe });
     assert.equal(await offen(seite), true);
-    const teile = await seite.evaluate(() =>
+    const messe = () => seite.evaluate(() =>
       [...document.querySelectorAll("#startseite-titel, #startseite-info, #startseite-wahl h3, .startseite-knopf, #startseite-neu")].map((e) => {
         const r = e.getBoundingClientRect();
-        const texte = [...e.querySelectorAll("strong, small")].map((k) => k.getBoundingClientRect());
+        // Name und Zahl; ohne Fälliges ist das Zahlenfeld leer und nicht da
+        const name = document.createRange();
+        name.selectNodeContents(e.firstChild);
+        const texte = e.matches(".startseite-knopf") ? [name, ...[...e.querySelectorAll("small")].filter((k) => k.textContent)].map((k) => k.getBoundingClientRect()) : [];
         return { name: e.id || e.tagName, knopf: e.tagName === "BUTTON", x: r.x, y: r.y, r: r.right, u: r.bottom, w: r.width, h: r.height,
           drin: texte.every((k) => k.top >= r.top + 2 && k.bottom <= r.bottom - 2 && k.right <= r.right - 20) };
       }));
+    const teile = await messe();
     assert.equal(teile.length, 7);
     for (const e of teile) {
       assert.ok(e.w > 0 && e.x >= 0 && e.y >= 0 && e.r <= breite && e.u <= hoehe, `${e.name} ragt hinaus: ${JSON.stringify(e)}`);
@@ -55,6 +59,9 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
     for (const [i, a] of teile.entries()) for (const b of teile.slice(i + 1)) {
       assert.ok(!(a.x < b.r - 0.5 && b.x < a.r - 0.5 && a.y < b.u - 0.5 && b.y < a.u - 0.5), `${a.name} überlappt ${b.name}`);
     }
+    // Mit vielen Fälligen passt die Zahl daneben, ohne dass der Name umbricht
+    await seite.evaluate(() => (document.getElementById("startseite-ueben-zeile").textContent = "128 fällig"));
+    for (const [i, e] of (await messe()).entries()) assert.ok(e.drin && Math.abs(e.h - teile[i].h) < 1 && e.u <= hoehe, `${e.name} mit Zahl: ${JSON.stringify(e)}`);
     assert.equal(await seite.evaluate(() => ["suche", "suche-knopf", "heute-chip", "quiz-an", "ebenen", "haus-knopf"].filter((id) => document.getElementById(id).checkVisibility({ visibilityProperty: true })).join()), "", "vom Modell ist nichts zu sehen");
     // Im Modell: Haus-Knopf groß genug, überlappt nichts in der Kopfzeile
     await seite.locator("#startseite-modell").click();

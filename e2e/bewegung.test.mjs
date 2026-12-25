@@ -125,7 +125,7 @@ test("Üben: ein Gegenspieler ist ein Fehler mit Erklärung; fehlende Hauptmuske
   await klick(seite, "Fertig");
   const text = await karte(seite).innerText();
   assert.match(text, /Noch nicht ganz/);
-  assert.match(text, /rectus femoris arbeitet gegen die Bewegung – Gegenspieler/);
+  assert.match(text, /rectus femoris ist ein Gegenspieler und arbeitet gegen die Bewegung/);
   assert.match(text, /Es fehlen:/);
 });
 
