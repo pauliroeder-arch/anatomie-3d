@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
+import { lunge, rippen, zwerchfell } from "../app/js/physiologie-koerper.js";
 import { davor, ebenenFuer, fettTeile, ladeLektionen, laenge, nachGruppen, nachher, normalisiere, werteWahl } from "../app/js/physiologie.js";
 import { BESCHRIFTBAR, BEWEGUNGSNAMEN, zustand } from "../app/js/physiologie-schema.js";
 import { leuchtet } from "../app/js/physiologie-signal.js";
@@ -42,6 +43,7 @@ test("Daten: physiologie.json ist aktuell und vollständig", () => {
     ["patellarsehnenreflex", 8, "Rezeptor,Afferenz,Synapse,Efferenz,Effektor"],
     ["muskelkontraktion", 8, "Befehl,Calcium,Greifen,Ziehen,Lösen"],
     ["herzschlag", 8, "Füllen,Vorhöfe,Druck,Auswurf,Lockern"],
+    ["atmung", 8, "Senken,Heben,Einatmen,Tauschen,Ausatmen"],
   ]);
 });
 
@@ -62,7 +64,7 @@ for (const l of lektionen) {
       assert.ok(s.richtung.length === 3 && s.rand > 0);
       for (const id of [...s.hervor, ...(s.ring ? [s.ring] : [])]) assert.ok(s.zeigen.includes(id), `${id} hervorgehoben, aber nicht zu sehen`);
       for (const id of s.zeigen) assert.ok(nachId.has(id.replace("__konstruiert", "")), `${id} fehlt in den Inhalten`);
-      for (const id of s.zeigen) assert.ok(!id.includes("-l") || !id.endsWith("-l"), "nur rechte Seite");
+      for (const id of s.zeigen) if (id.endsWith("-l")) assert.ok(s.zeigen.includes(id.replace(/-l$/, "-r")), `${id}: links nur zusammen mit rechts`);
     });
   }
   test(`Daten: Übung „${l.uebung.titel}“`, () => {
@@ -133,6 +135,37 @@ test("Zeichnung Herz: Klappen, Füllung und Schritte passen aneinander", () => {
   assert.deepEqual([zustand("anspannen", 1).hVoll, zustand("anspannen", 0).hVoll], [1, 1], "Anspannung ohne Auswurf");
 });
 
+test("Zeichnung Atmung: Die Schritte schließen aneinander an, Luft strömt nie zugleich ein und aus", () => {
+  const folge = ["zwerchfell", "rippen", "einatmen", "tausch", "ausatmen", "atemzug"];
+  folge.slice(1).forEach((name, i) => {
+    const [ende, anfang] = [zustand(folge[i], 1), zustand(name, 0)];
+    for (const k of ["aZwerch", "aRippe"]) assert.ok(Math.abs(ende[k] - anfang[k]) < 0.011, `${folge[i]} → ${name}: ${k} springt von ${ende[k]} auf ${anfang[k]}`);
+  });
+  for (let t = 0; t <= 1; t += 0.01) for (const name of folge) {
+    const z = zustand(name, t);
+    const [ein, aus] = [z.aEin > 0 && z.aEin < 1, z.aAus > 0 && z.aAus < 1];
+    assert.ok(!(ein && aus), `${name} ${t.toFixed(2)}`);
+    if (name === "atemzug" && (ein || aus)) assert.equal(z.aPhase, ein ? 1 : 0, `${name} ${t.toFixed(2)}: Beschriftung passt zur Luft`);
+  }
+});
+
+test("Brustkorb am Modell: Rippen steigen vorn und bleiben hinten, die Zwerchfellkuppel sinkt, ihr Rand bleibt an den Rippen", () => {
+  const wende = (z9, [x, y, z]) => [0, 4, 8].map((i) => z9[i] * x + z9[i + 1] * y + z9[i + 2] * z + z9[i + 3]);
+  const [ruhe, voll, nurZwerch] = [{ aRippe: 0, aZwerch: 0 }, { aRippe: 1, aZwerch: 1 }, { aRippe: 0, aZwerch: 1 }];
+  const nah = (a, b, m) => a.forEach((w, i) => assert.ok(Math.abs(w - b[i]) < 0.004, `${m}: ${a} statt ${b}`));
+  for (const lage of [rippen, zwerchfell, lunge]) assert.deepEqual(wende(lage(ruhe), [0.1, 1.2, 0.05]).map((w) => w.toFixed(9)), ["0.100000000", "1.200000000", "0.050000000"]);
+  const [brustbein, wirbel, kuppel, rand, spitze] = [[0, 1.3, 0.09], [0.02, 1.25, -0.05], [0.06, 1.26, 0.02], [0.02, 1.17, 0.098], [0.04, 1.43, -0.05]];
+  const steigt = wende(rippen(voll), brustbein);
+  assert.ok(steigt[1] - brustbein[1] > 0.01 && steigt[2] > brustbein[2], "das Brustbein geht nach oben und vorn");
+  nah(wende(rippen(voll), wirbel), wirbel, "an der Wirbelsäule");
+  const sinkt = kuppel[1] - wende(zwerchfell(nurZwerch), kuppel)[1];
+  assert.ok(sinkt > 0.025 && sinkt < 0.04, `Kuppel sinkt ${sinkt} m`);
+  nah(wende(zwerchfell(voll), rand), wende(rippen(voll), rand), "Rand des Zwerchfells vorn");
+  nah(wende(lunge(nurZwerch), spitze), spitze, "Lungenspitze");
+  const unten = [0.06, 1.24, 0.02];
+  assert.ok(Math.abs(unten[1] - wende(lunge(nurZwerch), unten)[1] - sinkt) < 0.01, "die Lunge folgt der Kuppel");
+});
+
 test("Text: Fett wird in Teile zerlegt", () => {
   assert.deepEqual(fettTeile("a **b** c"), [["a ", false], ["b", true], [" c", false]]);
   assert.deepEqual(fettTeile("**Fehlt er**, x"), [["Fehlt er", true], [", x", false]]);
@@ -140,10 +173,10 @@ test("Text: Fett wird in Teile zerlegt", () => {
 
 test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg", async () => {
   const seite = { getElementById: (id) => (id === "daten-physiologie" ? { textContent: JSON.stringify(roh) } : null) };
-  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 3);
+  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 4);
   let adresse = null;
   const holen = async (a) => ((adresse = a), { ok: true, json: async () => roh });
-  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 3);
+  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 4);
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);

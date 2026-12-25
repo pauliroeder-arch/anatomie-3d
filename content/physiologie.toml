@@ -11,7 +11,7 @@
 #   rahmen, richtung, rand   Kamera: viewer.fliegeZuAus(rahmenVonObjekten(rahmen), richtung, { rand })
 #   schema    Zeichnung im Blatt: knie | spindel | bogen | querschnitt (app/js/physiologie-reflex.js),
 #             arm | aufbau | endplatte | filamente | sarkomer (app/js/physiologie-muskel.js)
-#             kreislauf | herz (app/js/physiologie-herz.js)
+#             kreislauf | herz (app/js/physiologie-herz.js), brustkorb | alveole (app/js/physiologie-atem.js)
 #   bewegung  was sich darin bewegt (BEWEGUNGEN in derselben Datei)
 #   namen     Beschriftungen der Zeichnung: Ort in der Zeichnung = Text
 #   bild      Beschreibung der Zeichnung für Vorlesehilfen
@@ -528,3 +528,172 @@ folge = ["Blut strömt in die Kammern", "Die Vorhöfe pumpen nach", "Die Segelkl
 lage = [3, 1, 4, 0, 2]
 falsch = "Davor kommt noch ein anderer Schritt."
 fertig = "Danach füllen sich die Kammern wieder, und der nächste Schlag beginnt."
+
+[[lektion]]
+id = "atmung"
+titel = "Wie du atmest"
+kurz = "Ein Atemzug vom Zwerchfell bis zum Sauerstoff im Blut, in 8 Schritten"
+gruppe = "Atmung"
+ablauf = "Ablauf eines Atemzugs"
+bild_gross = true
+
+[lektion.gruppen]
+LUNGE = ["pulmo-dexter", "pulmo-sinister"]
+AUSSEN = ["intercostales-externi-r", "intercostales-externi-l"]
+RIPPEN = ["costa-1-r", "costa-1-l", "costa-2-r", "costa-2-l", "costa-3-r", "costa-3-l", "costa-4-r", "costa-4-l", "costa-5-r", "costa-5-l", "costa-6-r", "costa-6-l", "costa-7-r", "costa-7-l", "costa-8-r", "costa-8-l", "costa-9-r", "costa-9-l", "costa-10-r", "costa-10-l", "costa-11-r", "costa-11-l", "costa-12-r", "costa-12-l", "cartilago-costalis-1-r", "cartilago-costalis-1-l", "cartilago-costalis-2-r", "cartilago-costalis-2-l", "cartilago-costalis-3-r", "cartilago-costalis-3-l", "cartilago-costalis-4-r", "cartilago-costalis-4-l", "cartilago-costalis-5-r", "cartilago-costalis-5-l", "cartilago-costalis-6-r", "cartilago-costalis-6-l", "cartilago-costalis-7-r", "cartilago-costalis-7-l", "cartilago-costalis-8-r", "cartilago-costalis-8-l", "cartilago-costalis-9-r", "cartilago-costalis-9-l", "cartilago-costalis-10-r", "cartilago-costalis-10-l", "manubrium-sterni", "corpus-sterni", "processus-xiphoideus"]
+
+[[lektion.station]]
+name = "Senken"
+unter = "Zwerchfell"
+
+[[lektion.station]]
+name = "Heben"
+unter = "Rippen"
+
+[[lektion.station]]
+name = "Einatmen"
+unter = "Luft strömt ein"
+
+[[lektion.station]]
+name = "Tauschen"
+unter = "in den Lungenbläschen"
+
+[[lektion.station]]
+name = "Ausatmen"
+unter = "Luft strömt aus"
+
+[[lektion.schritt]]
+titel = "Der Weg der Luft"
+text = "Luft strömt über Nase oder Mund und den Kehlkopf in **Luftröhre** und **Bronchien**. Am Ende liegen die **Lungenbläschen**."
+station = 0
+zeigen = ["LUNGE", "trachea", "larynx"]
+hervor = []
+rahmen = ["LUNGE", "trachea", "larynx"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.05
+schema = "brustkorb"
+bewegung = "luftweg"
+namen = { luftroehre = "Luftröhre", bronchien = "Bronchien", blaeschen = "Lungenbläschen" }
+bild = "Schema: Brustkorb von vorn. Die Luftröhre teilt sich in zwei Hauptbronchien, die sich in der Lunge weiter verzweigen und in Lungenbläschen enden. Luft strömt ein."
+dauer = 4600
+quellen = [["DocCheck", "Atmung", "Anatomie"]]
+
+[[lektion.schritt]]
+titel = "Die Lunge haftet innen"
+text = "Im **Pleuraspalt** zwischen Lunge und Brustwand herrscht **Unterdruck**. Darum folgt die Lunge dem Brustkorb."
+station = 0
+zeigen = ["RIPPEN", "LUNGE"]
+hervor = []
+rahmen = ["RIPPEN"]
+richtung = [0.55, 0.05, 1.0]
+rand = 1.0
+schema = "brustkorb"
+bewegung = "haften"
+namen = { pleura = "Pleuraspalt" }
+bild = "Schema: Der schmale Spalt zwischen Lunge und Brustwand leuchtet auf. Der Brustkorb wird weiter und wieder enger, die Lunge geht mit."
+dauer = 4600
+quellen = [["DocCheck", "Pleurahöhle", "Physiologie"], ["DocCheck", "Brustatmung", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Das Zwerchfell senkt sich"
+text = "Beim Einatmen zieht sich das **Zwerchfell** zusammen und wird **flacher**. Das ist der wichtigste Antrieb beim Einatmen."
+station = 1
+zeigen = ["RIPPEN", "diaphragma"]
+hervor = ["diaphragma"]
+rahmen = ["RIPPEN"]
+richtung = [0.55, 0.05, 1.0]
+rand = 1.0
+schema = "brustkorb"
+bewegung = "zwerchfell"
+namen = { zwerchfell = "Zwerchfell" }
+bild = "Schema: Die Kuppel des Zwerchfells wird flacher und sinkt nach unten, die Lunge wird länger."
+dauer = 3600
+quellen = [["DocCheck", "Zwerchfell", "Funktion"]]
+
+[[lektion.schritt]]
+titel = "Die Rippen heben sich"
+text = "Die **Musculi intercostales externi** heben die Rippen. So wird der Brustkorb **weiter**."
+station = 2
+zeigen = ["RIPPEN", "AUSSEN"]
+hervor = ["AUSSEN"]
+rahmen = ["RIPPEN"]
+richtung = [0.55, 0.05, 1.0]
+rand = 1.0
+schema = "brustkorb"
+bewegung = "rippen"
+namen = { rippen = "Rippen", muskeln = "Muskeln" }
+bild = "Schema: Die Muskeln zwischen den Rippen leuchten auf, die Rippen steigen und die Brustwand rückt nach außen."
+dauer = 3600
+quellen = [["DocCheck", "Interkostalmuskulatur", "Funktion"], ["DocCheck", "Musculi intercostales externi", "Funktion"]]
+
+[[lektion.schritt]]
+titel = "Luft strömt ein"
+text = "In der Lunge entsteht ein **Unterdruck**, und Luft strömt ein. In Ruhe sind es etwa **500 ml** pro Atemzug."
+station = 3
+zeigen = ["RIPPEN", "LUNGE", "trachea", "diaphragma"]
+hervor = []
+rahmen = ["RIPPEN"]
+richtung = [0.55, 0.05, 1.0]
+rand = 1.0
+schema = "brustkorb"
+bewegung = "einatmen"
+namen = { luft = "Luft", sog = "Unterdruck" }
+bild = "Schema: Brustkorb und Lunge werden größer, Luft strömt durch die Luftröhre in die Lunge."
+dauer = 4600
+quellen = [["DocCheck", "Alveolardruck", "Atemmechanik"], ["DocCheck", "Brustatmung", "Physiologie"], ["DocCheck", "Atemzugvolumen", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Sauerstoff ins Blut"
+text = "Durch die dünne Wand der **Lungenbläschen** tritt **Sauerstoff** ins Blut. **Kohlendioxid** geht den umgekehrten Weg."
+station = 4
+zeigen = ["LUNGE", "trachea", "cor"]
+hervor = []
+rahmen = ["LUNGE"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.05
+schema = "alveole"
+bewegung = "tausch"
+namen = { blaeschen = "Lungenbläschen", kapillare = "Kapillare", sauerstoff = "Sauerstoff", kohlendioxid = "Kohlendioxid" }
+bild = "Schema: Ein Lungenbläschen, darunter eine Kapillare. Sauerstoff wandert ins Blut, Kohlendioxid in das Bläschen; das Blut wird sauerstoffreich."
+dauer = 6000
+quellen = [["DocCheck", "Atmung", "Anatomie"], ["DocCheck", "Lungenalveole", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Ausatmen in Ruhe"
+text = "Das Zwerchfell **entspannt** sich, die Lunge zieht sich **elastisch** zusammen. Erst beim kräftigen Ausatmen helfen Muskeln."
+station = 5
+zeigen = ["RIPPEN", "LUNGE", "trachea", "diaphragma"]
+hervor = []
+rahmen = ["RIPPEN"]
+richtung = [0.55, 0.05, 1.0]
+rand = 1.0
+schema = "brustkorb"
+bewegung = "ausatmen"
+namen = { luft = "Luft", zwerchfell = "Zwerchfell" }
+bild = "Schema: Das Zwerchfell steigt wieder zur Kuppel, die Rippen sinken, die Lunge wird kleiner und Luft strömt hinaus."
+dauer = 4200
+quellen = [["DocCheck", "Exspiration", "Physiologie"], ["DocCheck", "Bauchatmung", "Hintergrund"]]
+
+[[lektion.schritt]]
+titel = "Atemzug für Atemzug"
+text = "In Ruhe sind es bei Erwachsenen etwa **12 bis 18 Atemzüge** pro Minute. Bei Belastung kann ein Atemzug auf etwa **3 Liter** wachsen."
+station = 6
+zeigen = ["RIPPEN", "LUNGE", "trachea", "diaphragma"]
+hervor = []
+rahmen = ["RIPPEN"]
+richtung = [0.55, 0.05, 1.0]
+rand = 1.0
+schema = "brustkorb"
+bewegung = "atemzug"
+namen = { einatmen = "Einatmen", ausatmen = "Ausatmen" }
+bild = "Schema: Zwei Atemzüge am Stück. Beim Einatmen sinkt das Zwerchfell und die Rippen heben sich, beim Ausatmen ist es umgekehrt."
+dauer = 8000
+quellen = [["DocCheck", "Atemfrequenz", "Normwerte"], ["DocCheck", "Atemzugvolumen", "Physiologie"]]
+
+[lektion.uebung]
+titel = "Bring den Atemzug in Ordnung"
+auftrag = "Tippe die Schritte der Reihe nach an."
+folge = ["Die Atemmuskeln spannen sich an", "Der Brustraum wird größer", "In der Lunge entsteht ein Unterdruck", "Luft strömt ein", "Das Zwerchfell entspannt sich"]
+lage = [2, 4, 0, 3, 1]
+falsch = "Davor kommt noch ein anderer Schritt."
+fertig = "Dabei strömt die Luft wieder hinaus, und der nächste Atemzug beginnt."

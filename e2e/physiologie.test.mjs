@@ -49,7 +49,7 @@ const ansicht = (seite) =>
     };
   });
 
-const FILME = ["patellarsehnenreflex", "muskelkontraktion", "herzschlag"];
+const FILME = ["patellarsehnenreflex", "muskelkontraktion", "herzschlag", "atmung"];
 
 test("Übersicht: vom Startbildschirm in den Film und Stufe für Stufe zurück, auch mit Escape und Zurück-Geste", { timeout: 100_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { willkommen: true });
@@ -305,6 +305,34 @@ test("Herzschlag am Modell: das Herz wird beim Auswerfen kleiner, die Kamera ble
   assert.ok(Math.abs(leer.abstand - voll.abstand) < 0.01 * voll.abstand, "die Kamera zuckt nicht mit");
   await seite.evaluate(() => window.__atlas.physiologie.schliesse());
   assert.deepEqual((await lage()).matrix, ruhe.matrix);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Atmung am Modell: Zwerchfell sinkt, Rippen steigen, die Kamera bleibt; nach dem Film und beim Filmwechsel steht alles wie vorher", async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await starte(seite, "atmung");
+  const lage = () => seite.evaluate(() => {
+    const v = window.__atlas.viewer;
+    const oben = (id) => { const n = v.objekte.get(id); n.updateWorldMatrix(true, false); return v.box.clone().setFromObject(n, true).max; }; // Punkt für Punkt, nicht nur der Hüllquader
+    const [brustbein, zwerchfell, rippe] = ["corpus-sterni", "diaphragma", "costa-6-r"].map(oben);
+    return { brustbein: brustbein.y, vorn: brustbein.z, kuppel: zwerchfell.y, wirbel: rippe.y, abstand: v.kamera.position.distanceTo(v.steuerung.target),
+      matrizen: ["costa-6-r", "cartilago-costalis-7-l", "corpus-sterni", "diaphragma", "pulmo-dexter", "intercostales-externi-r"].map((id) => [...v.objekte.get(id).matrix.elements]) };
+  });
+  await gehe(seite, 3); // lädt die Muskeln
+  await gehe(seite, 6); // ausgeatmet
+  const ruhe = await lage();
+  await gehe(seite, 2);
+  const tief = await lage();
+  assert.ok(ruhe.kuppel - tief.kuppel > 0.02 && Math.abs(tief.brustbein - ruhe.brustbein) < 1e-6, "erst sinkt nur das Zwerchfell");
+  await gehe(seite, 3);
+  const weit = await lage();
+  assert.ok(weit.brustbein - ruhe.brustbein > 0.01 && weit.vorn > ruhe.vorn, "dann steigen die Rippen");
+  assert.ok(Math.abs(weit.wirbel - ruhe.wirbel) < 0.004, "hinten bleiben sie stehen");
+  assert.ok(Math.abs(weit.abstand - ruhe.abstand) < 0.01 * ruhe.abstand, "die Kamera zuckt nicht mit");
+  await starte(seite, "herzschlag"); // ohne vorher zu schließen
+  assert.deepEqual((await lage()).matrizen, ruhe.matrizen);
+  await seite.evaluate(() => window.__atlas.physiologie.schliesse());
+  assert.deepEqual((await lage()).matrizen, ruhe.matrizen);
   assert.deepEqual(konsolenfehler, []);
 });
 

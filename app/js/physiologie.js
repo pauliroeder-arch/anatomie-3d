@@ -2,7 +2,7 @@
 // Schluss eine Übung ohne Wertung. Einstieg ist die Übersicht (Startbildschirm). Die Texte stehen in
 // content/physiologie.toml (gebaut nach data/physiologie.json), die Zeichnungen in physiologie-schema.js.
 import { VORLAUF_MS, erstelleSchema, zustand } from "./physiologie-schema.js";
-import { erstellePuls } from "./physiologie-puls.js";
+import { erstelleKoerper } from "./physiologie-koerper.js";
 import { erstelleSignal } from "./physiologie-signal.js";
 
 const AM_MODELL = new Set(["hinauf", "synapse", "hinab", "ganz"]); // Bewegungen, deren Signal auch am 3D-Nerv läuft
@@ -201,7 +201,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
   let e = null; // Elemente des Blatts
   let schema = null;
   let signal = null; // Leuchten am 3D-Nerv, sobald die Nerven geladen sind
-  let puls = null; // Herzschlag am 3D-Herzen, sobald die Organe geladen sind
+  let koerper = null; // was sich am 3D-Modell bewegt (Herzschlag, Atmung)
 
   // ---------- Gerüst ----------
   const bau = (tag, klasse, text) => {
@@ -342,7 +342,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
   function stelleKamera() {
     const s = aktuell();
     const miss = () => atlas.viewer?.rahmenVonObjekten(s.rahmen) ?? null;
-    const rahmen = s && (puls ? puls.inRuhe(miss) : miss()); // die Kamera folgt dem Herzschlag nicht
+    const rahmen = s && (koerper ? koerper.inRuhe(miss) : miss()); // die Kamera folgt der Bewegung nicht
     if (rahmen) atlas.viewer.fliegeZuAus(rahmen, s.richtung, { rand: s.rand });
   }
 
@@ -379,10 +379,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     zeit = t;
     const s = aktuell();
     schema.male(t);
-    if (lektion.id === "herzschlag" && ort < lektion.schritte.length) {
-      puls ??= atlas.viewer?.objekte.has("cor") ? erstellePuls({ viewer: atlas.viewer }) : null;
-      puls?.male(zustand(s.bewegung, t).hVoll);
-    }
+    if (ort < lektion.schritte.length) koerper?.male(zustand(s.bewegung, t));
     if (!signal && atlas.viewer?.objekte.has("n-femoralis-r")) signal = erstelleSignal({ viewer: atlas.viewer, dokument, fenster });
     if (ort >= lektion.schritte.length || !AM_MODELL.has(s.bewegung)) return void signal?.male(null);
     const z = zustand(s.bewegung, t);
@@ -466,7 +463,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     e.ende.hidden = false;
     e.weiter.textContent = "Von vorn";
     signal?.male(null);
-    puls?.male(null);
+    koerper?.male(null);
     stationen(0);
     e.rumpf.scrollTop = 0;
     e.wahl.replaceChildren(
@@ -580,7 +577,9 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     if (!neu || !atlas.viewer) return false;
     ausListe = drin && !lektion;
     if (!drin) betrete();
+    koerper?.beende();
     lektion = neu;
+    koerper = erstelleKoerper({ viewer: atlas.viewer, film: neu.id });
     blatt.dataset.lektion = neu.id;
     blatt.toggleAttribute("data-gross", Boolean(neu.bild_gross));
     blatt.setAttribute("aria-label", `Erklärung: ${neu.titel}`);
@@ -613,8 +612,8 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     setzeSelbst(false);
     lektion = null;
     signal?.beende();
-    puls?.beende();
-    signal = puls = null;
+    koerper?.beende();
+    signal = koerper = null;
     atlas.rueckweg?.loese("physiologie-film");
   }
 
