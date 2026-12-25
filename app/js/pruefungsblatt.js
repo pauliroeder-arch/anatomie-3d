@@ -8,10 +8,12 @@ import { gehoertZumGelenk, gelenkGespraech, GELENKE } from "./gelenkfragen.js";
 import { imStoff, kapitelAus, kapitelId, terminVon } from "./heute.js";
 import { tagVon } from "./leitner.js";
 import { haeufigsteLuecke, leseLuecken, mitGespraech, zaehleLuecken } from "./luecken.js";
+import { blickFuer, paarGespraech, paarGespraeche } from "./paarfragen.js";
 import { schluessel } from "./pruefen.js";
 import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
 import { gruppeVon } from "./region.js";
+import { ROLLE, vergleichstabelle } from "./vergleichblatt.js";
 import { erstelleZeigen } from "./zeigen.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -375,6 +377,32 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     imGelenk = false;
     atlas.isoliereWieVorher?.();
   }
+  // ---------- Zwei Muskeln vergleichen ----------
+  /** Paar für dieses Gespräch: eigene Verwechslungen gehen vor, sonst eines aus der Liste (ab 10 Minuten bei jedem zweiten Mal,
+   *  ab 15 immer); nur, wenn beide zum Thema gehören. */
+  function paarFuer(liste) {
+    if (wahl.dauer < 10) return null;
+    const erlaubt = liste?.length ? new Set(liste) : null;
+    const passt = (g) => g && (!erlaubt || g.schluessel.every((k) => erlaubt.has(k)));
+    const rechts = (key) => (idsVonKey.get(key) ?? []).map((id) => nachId.get(id)).find((s) => s.seite !== "links");
+    const eigenes = (atlas.verwechslungen?.liste() ?? []).map(({ paar }) => paarGespraech(...paar.map(rechts), { eigen: true })).find(passt);
+    if (eigenes) return eigenes;
+    if (wahl.dauer < 15 && zufall() >= 0.5) return null;
+    const alle = paarGespraeche(strukturen).filter(passt);
+    return alle[Math.floor(zufall() * alle.length)] ?? null;
+  }
+  async function zeigePaar(a) {
+    const ids = a.schritt.paar.map((s) => s.id);
+    atlas.waehle?.(null, { karte: false });
+    await atlas.zeigeEbene?.("muskeln", true);
+    if (lauf?.aktuell !== a) return; // inzwischen weitergetippt
+    atlas.viewer?.zeigeRollen?.(new Map([[ids[0], ROLLE.a], [ids[1], ROLLE.b]]));
+    const rahmen = atlas.viewer?.rahmenVonObjekten?.(ids);
+    if (!rahmen) return;
+    const blick = lauf.aufgedeckt === a ? null : blickFuer(...a.schritt.paar); // beim Aufdecken nur über das größere Blatt rücken
+    if (blick) atlas.viewer.fliegeZuAus(rahmen, blick);
+    else atlas.viewer.fliegeZu(rahmen);
+  }
   const genanntText = (gruppe, { genannt, mit }) => `${genannt.length} von ${gruppe.muskeln.length} ${gruppe.mit ? "Hauptmuskeln" : "genannt"}${mit?.length ? ` · ${mit.length} Mitspieler` : ""}`;
   const idsVonStaemmen = (gruppe, namen) => gruppe.muskeln.filter((m) => namen.includes(m.name)).flatMap((m) => m.ids);
   /** Genanntes leuchtet am Modell auf; nach der Antwort zeigt eine zweite Farbe, was gefehlt hat. */
@@ -415,11 +443,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const zuerst = probe ? [...idsVonKey.keys()].filter((k) => wackelt(k)) : [];
     const gelenk = nurFeld ? null : gelenkFuer(liste);
     const gruppen = (nurFeld ? [] : gruppenFuer(liste, gelenk?.gelenk)).map((g) => gruppenGespraech(g, (text) => erkenneMuskeln(text, g, muskelnamen)));
+    const paar = nurFeld ? null : paarFuer(liste);
     // „Zeigen Sie mir den Ansatz am Knochen“: nur allein und nur, wenn die Flächen da sind
     zeiger ??= zuZweit || nurFeld || !atlas.viewer ? null : ((await atlas.ansatzuebung?.ladeZeiger?.().catch(() => null)) ?? null);
     const knochenArten = !zuZweit && !nurFeld && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
     if (!offen) return; // beim Laden geschlossen
-    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, knochenArten, nurFeld, gelenk: gelenk?.gespraech });
+    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, knochenArten, nurFeld, paar, gelenk: gelenk?.gespraech });
     let plan = plane(liste);
     if (!plan.length && nurFeld) plan = plane(null); // im Thema gibt es dazu nichts: querbeet
     if (!plan.length) {
@@ -539,6 +568,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     teile.push(frage);
     if (a.schritt.art === "zeigen") teile.push(...zeigenTeile(a));
     else if (a.schritt.art === "knochen") teile.push(...knochenTeile(a));
+    else if (a.schritt.art === "vergleich") teile.push(...paarTeile(a));
     else teile.push(...(lauf.zuZweit ? urteilTeile(a) : antwortTeile(a)));
     if (lauf.rueck) teile.push(rueckmeldung(lauf.rueck, a));
     inhalt.replaceChildren(...teile);
@@ -552,15 +582,17 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       lauf.allein = null;
       atlas.quizZeige?.(null);
     }
-    if (!gruppe || (!lauf.rueck && !a.nachgehakt)) atlas.viewer?.zeigeRollen?.(null); // beim Nachhaken bleibt Genanntes an
-    else if (lauf.rueck) zeigeGenannte(a.schritt, a.schritt.erkenne(lauf.rueck.antwort), true);
+    const aufgedeckt = lauf.aufgedeckt === a; // dieselbe Frage noch einmal gezeichnet: Farben bleiben, vorgelesen ist sie schon
+    if (!aufgedeckt && (!gruppe || (!lauf.rueck && !a.nachgehakt))) atlas.viewer?.zeigeRollen?.(null); // beim Nachhaken bleibt Genanntes an
+    else if (gruppe && lauf.rueck) zeigeGenannte(a.schritt, a.schritt.erkenne(lauf.rueck.antwort), true);
     if (a.schritt.sicht) zeigeGelenk(a);
     if (!lauf.rueck) {
       if (gruppe) zeigeGruppe(a);
+      if (a.schritt.art === "vergleich") zeigePaar(a);
       if (a.schritt.art === "erkennen") zeigeStruktur(s);
       else if (a.schritt.art === "zeigen") atlas.waehle?.(null, { karte: false });
       else if (a.schritt.art === "frei" && s.typ === "punkt") zeigeStruktur(s);
-      if (!lauf.zuZweit) sprich(a.schritt.frage);
+      if (!lauf.zuZweit && !aufgedeckt) sprich(a.schritt.frage);
       if (a.schritt.art === "zeigen") starteZeigen(a);
       else if (a.schritt.art === "knochen") starteKnochen(a);
       else el("pruefung-antwort")?.focus({ preventScroll: true });
@@ -637,9 +669,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       }, { id: "pruefung-aufdecken" });
       teile.unshift(auf);
     }
+    blatt.append(urteilReihe(a));
+    return teile;
+  }
+  function urteilReihe(a) {
     const reihe = bau("div", "pruef-knoepfe pruef-fuss pruef-urteile"); // unter dem Scrollbereich: immer ganz zu sehen
     reihe.setAttribute("role", "group");
-    reihe.setAttribute("aria-label", "Wie war die Antwort?");
+    reihe.setAttribute("aria-label", lauf.zuZweit ? "Wie war die Antwort?" : "Wie war deine Antwort?");
     for (const [urteil, text] of Object.entries(URTEIL_TEXT)) {
       const b = knopf("", "pruef-urteil", () => {
         if (lauf?.aktuell === a && lauf.p.urteile(urteil)) naechster();
@@ -647,8 +683,31 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       b.append(symbol({ sass: "sicher", luecke: "luecke", fehlt: "nicht" }[urteil]), bau("span", "", text));
       reihe.append(b);
     }
-    blatt.append(reihe);
-    return teile;
+    return reihe;
+  }
+
+  /** Zwei Muskeln: erst nur ihre Namen in den Farben am Modell, auf Tipp die Tabelle und das eigene Urteil. Zu zweit liegt sie gleich offen. */
+  function paarTeile(a) {
+    const { paar, zeilen, eigen } = a.schritt;
+    const auf = lauf.zuZweit || lauf.aufgedeckt === a;
+    const tabelle = vergleichstabelle({ dokument, paar, zeilen: auf ? zeilen : [] });
+    tabelle.id = "pruefung-vergleich";
+    if (auf) {
+      blatt.append(urteilReihe(a));
+      return [tabelle];
+    }
+    const hinweis = bau("p", "pruef-hinweis", `${eigen ? "Im Quiz schon vertauscht. " : ""}Antworte laut oder im Kopf.`);
+    const fuss = bau("div", "pruef-knoepfe pruef-fuss");
+    fuss.append(knopf("Unterschiede zeigen", "pruef-haupt", () => {
+      if (lauf?.aktuell !== a) return;
+      lauf.aufgedeckt = a;
+      zeichneGespraech();
+      const neu = el("pruefung-vergleich");
+      neu.tabIndex = -1;
+      neu.focus({ preventScroll: true });
+    }, { id: "pruefung-aufdecken" }));
+    blatt.append(fuss);
+    return [tabelle, hinweis];
   }
 
   function antwortTeile(a) {

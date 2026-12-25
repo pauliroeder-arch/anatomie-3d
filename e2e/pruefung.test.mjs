@@ -679,6 +679,101 @@ test("Ganzes Gelenk: Kniegelenk eröffnet das Gespräch, steht frei im Bild, Gen
   sauber(g);
 });
 
+/** Bis zur Frage „Worin unterscheiden sich …?“ durchtippen. */
+async function bisVergleich(seite) {
+  const frage = seite.locator("#pruefung-frage");
+  for (let i = 0; i < 40 && !/^Worin unterscheiden sich/.test(await frage.innerText()); i++) {
+    if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
+    else {
+      await seite.locator("#pruefung-weiss-nicht").click();
+      await seite.locator("#pruefung-weiter").click();
+    }
+  }
+  assert.match(await frage.innerText(), /^Worin unterscheiden sich/);
+}
+const merkeRollen = (seite) => seite.evaluate(() => {
+  const v = window.__atlas.viewer, alt = v.zeigeRollen.bind(v);
+  v.zeigeRollen = (r) => { window.__rollen = r ? [...r] : []; alt(r); };
+});
+
+for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 568], ["iPhone SE quer", 568, 320], ["iPad quer", 1180, 820]]) {
+  test(`Zwei Muskeln vergleichen (${name}): im Quiz Vertauschtes kommt dran, beide leuchten, Tabelle erst auf Tipp, eigenes Urteil`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe });
+    const { seite } = g;
+    await merkeRollen(seite);
+    await seite.evaluate(() => {
+      const key = (id) => window.__atlas.daten.strukturen.find((s) => s.id === id);
+      const { verwechslungen, pruefung } = window.__atlas;
+      const [a, b] = ["semitendinosus-r", "semimembranosus-r"].map((id) => `${key(id).typ}:${key(id).latein}`);
+      window.__paar = [a, b];
+      verwechslungen.merke(a, b, 2);
+      pruefung.oeffne();
+    });
+    await seite.locator('[data-dauer="10"]').click();
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage").waitFor();
+    await bisVergleich(seite);
+    assert.match(await seite.locator("#pruefung-frage").innerText(), /^Worin unterscheiden sich M\.\ssemi\w+ und M\.\ssemi\w+\?$/);
+    assert.match(await seite.locator("#pruefung .pruef-hinweis").innerText(), /Im Quiz schon vertauscht/);
+    assert.equal(await seite.locator("#pruefung .vergleich-zeile").count(), 0, "noch nichts verraten");
+    assert.equal(await seite.locator("#pruefung-antwort").count(), 0);
+    await seite.waitForFunction(() => window.__rollen?.length === 2);
+    assert.deepEqual((await seite.evaluate(() => window.__rollen)).map(([, r]) => r), ["agonist1", "antagonist"]);
+    assert.ok(await seite.evaluate(() => window.__atlas.viewer.blickrichtung()[2] < -0.5), "die Rückseite des Oberschenkels zeigt sich von hinten");
+    const ganzDa = async (wahl) => {
+      const k = await seite.locator(wahl).boundingBox();
+      assert.ok(k && k.height >= 44 && k.x >= 0 && k.x + k.width <= breite && k.y >= 0 && k.y + k.height <= hoehe, `${wahl} ganz zu sehen: ${JSON.stringify(k)}`);
+    };
+    await ganzDa("#pruefung-aufdecken");
+    await seite.locator("#pruefung-aufdecken").click();
+    const zeilen = seite.locator("#pruefung .vergleich-zeile");
+    assert.match(await zeilen.first().innerText(), /Ansatz[\s\S]*Pes anserinus superficialis/i, "der Unterschied zuerst");
+    assert.equal(await seite.locator("#pruefung .vergleich-zeile.gleich").count(), (await zeilen.count()) - 1);
+    assert.equal((await seite.evaluate(() => window.__rollen)).length, 2, "die Farben bleiben beim Aufdecken");
+    for (const u of ["sass", "luecke", "fehlt"]) await ganzDa(`[data-urteil=${u}]`);
+    const quer = await seite.locator("#pruefung-inhalt").evaluate((k) => k.scrollWidth - k.clientWidth);
+    assert.ok(quer <= 0, `nichts ragt seitlich heraus (${quer} px)`);
+    await seite.locator("[data-urteil=luecke]").click();
+    assert.equal(await seite.locator("#pruefung-vergleich").count(), 0);
+    assert.deepEqual(await seite.evaluate(() => window.__rollen), [], "die Farben enden mit der Frage");
+    if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
+    const zeile = seite.locator(".pruef-uzeile", { hasText: "M. semitendinosus" });
+    assert.match(await zeile.innerText(), /lückenhaft · Unterschiede/);
+    await seite.waitForFunction(() => localStorage.getItem("atlas.lernstand.v1"));
+    assert.equal(await seite.evaluate(() => localStorage.getItem("atlas.lernstand.v1").includes("paar:")), false, "keine eigene Karteikarte");
+    assert.equal(await seite.evaluate(() => window.__atlas.ebenenAn().muskeln), false, "Ebenen wie vorher");
+    sauber(g);
+  });
+}
+
+test("Zwei Muskeln vergleichen: im Kapitel nur Paare daraus, in fünf Minuten keins; zu zweit liegt die Tabelle gleich offen", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t);
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator("[data-zweit=ja]").click();
+  await seite.locator("[data-thema=kapitel]").click();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln · Schultergelenkmuskeln" });
+  await seite.locator('[data-dauer="15"]').click();
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  await bisVergleich(seite);
+  assert.match(await seite.locator("#pruefung-frage").innerText(), /(teres|spinatus|subscapularis|latissimus)/);
+  assert.equal(await seite.locator("#pruefung-aufdecken").count(), 0);
+  assert.ok(await seite.locator("#pruefung .vergleich-zeile").count() >= 3);
+  await seite.locator("[data-urteil=sass]").click();
+  await seite.locator("#pruefung-beenden").click({ timeout: 2000 }).catch(() => {}); // war es die letzte Frage, ist die Übersicht schon da
+  assert.match(await seite.locator(".pruef-prozent").innerText(), /^(\d+) von \1 Fragen saßen$/);
+  await seite.locator("#pruefung-nochmal").click();
+  await seite.locator('[data-dauer="5"]').click();
+  await seite.locator("#pruefung-start").click();
+  let n = 0;
+  while ((await seite.locator("#pruefung").getAttribute("data-phase")) === "gespraech" && n++ < 40) {
+    assert.doesNotMatch(await seite.locator("#pruefung-frage").innerText(), /unterscheiden/);
+    await seite.locator("[data-urteil=sass]").click();
+  }
+  sauber(g);
+});
+
 test("Nach einer Knochenfrage ist beim nächsten Thema wieder alles zu sehen", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { zufall: 0.99 });
   const { seite } = g;

@@ -13,15 +13,15 @@ export const GENERALPROBE = 30;
 export const URTEILE = { sass: 2, luecke: 1, fehlt: 0 };
 export const STANDARD_DAUER = 10;
 /** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
-export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25 };
+export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25, vergleich: 60 };
 /** Vor der Übersicht kommen höchstens so viele verpatzte Teilfragen noch einmal. */
 export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", baender: "Bänder", vergleich: "Unterschiede" };
 
-/** Muskelgruppen und Gelenke haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
-export const hatKarte = (struktur) => !["gruppe", "gelenk"].includes(struktur.typ);
+/** Muskelgruppen, Gelenke und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
+export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar"].includes(struktur.typ);
 
 const MARKEN = /(?:\b(Ursprung|Urspr(?:ü|ue)nge|entspringt|Ansatz|Ans(?:ä|ae)tze|setzt\s+an|inseriert|Innervation|innerviert)\b|(?:^|[\s,;.])([UAI])\s*:)\s*:?/gi;
 const MARKE_FELD = (m) => {
@@ -253,6 +253,7 @@ export function loesung(struktur, schritt) {
     return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }];
   }
   if (schritt.art === "gruppe") return [{ titel: `${schritt.gruppe.muskeln.length} ${schritt.gruppe.mit ? "Hauptmuskeln" : "Muskeln"}`, text: schritt.gruppe.muskeln.map((m) => m.name).join(", ") }];
+  if (schritt.art === "vergleich") return schritt.zeilen.map((z) => ({ titel: z.titel, text: (z.gleich ? z.a : `${z.a} – ${z.b}`).replace(/\*\*/g, "") }));
   const roh = kernWerte(struktur.kern);
   return schritt.felder.flatMap((feld) => {
     if (["U", "A", "I"].includes(feld)) return roh[feld] ? [{ titel: FELD_TITEL[feld], text: roh[feld].replace(/\*\*/g, "") }] : [];
@@ -271,8 +272,9 @@ function nurDieses([name, ...rest], feld) {
  *  Strukturen ohne mehr als einen Schritt zählen nur, wenn nichts Besseres da ist (Knochen ohne Gelenkpartner).
  *  `gruppen`: Gespräche aus `gruppenGespraech`; das erste kommt als zweites dran, das nächste in der Mitte.
  *  `zuerst`: Schlüssel (Schwaches, Fälliges), die zwei von drei Plätzen bekommen, solange es welche gibt.
- *  `nurFeld` („I“ …): nur Muskeln, je mit dem Namen und dieser einen Frage. `gelenk`: Gespräch aus gelenkfragen.js, eröffnet. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, nurFeld = null, gelenk = null }) {
+ *  `nurFeld` („I“ …): nur Muskeln, je mit dem Namen und dieser einen Frage. `gelenk`: Gespräch aus gelenkfragen.js, eröffnet.
+ *  `paar`: Gespräch aus paarfragen.js, kommt in der Mitte dran. */
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, nurFeld = null, gelenk = null, paar = null }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -289,7 +291,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
     if (schritte.length < 2) continue; // nur Name: kein Gespräch
     kandidaten.push({ key, struktur: s, schritte });
   }
-  const budget = dauer * 60 - (kandidaten.length ? gruppen.length * SEKUNDEN.gruppe + (gelenk ? dauerVon(gelenk.schritte) : 0) : 0);
+  const budget = dauer * 60 - (kandidaten.length ? gruppen.length * SEKUNDEN.gruppe + [gelenk, paar].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
   const plan = [];
   let summe = 0;
   for (const k of bevorzuge(mische(kandidaten, zufall), new Set(zuerst))) {
@@ -300,6 +302,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
     if (summe >= budget) break;
   }
   const mitte = Math.ceil(plan.length / 2);
+  if (paar && plan.length) plan.splice(gruppen.length > 1 ? Math.ceil(plan.length * 0.75) : mitte, 0, paar); // nicht direkt neben der zweiten Aufzählung
   gruppen.forEach((g, n) => plan.splice(n > 0 ? mitte + n : gelenk ? 0 : 1, 0, g)); // nach einem Gelenk gleich seine Bewegung
   if (gelenk) plan.unshift(gelenk);
   return plan;
@@ -469,7 +472,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   /** Antwort auf den aktuellen Schritt (frei/uai/erkennen/liste). Ergebnis: Rückmeldung oder `{ nachhaken: true }`. */
   function antworte(text) {
     const a = aktuell();
-    if (!a || ["zeigen", "knochen"].includes(a.schritt.art)) return null;
+    if (!a || ["zeigen", "knochen", "vergleich"].includes(a.schritt.art)) return null;
     const { struktur, schritt: s } = a;
     if (s.art === "erzaehlen") return erzaehle(a, String(text ?? ""));
     let ergebnisse = [];
@@ -546,7 +549,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     return abschliesse(a, "", [{ feld: "knochen", r }]);
   }
 
-  /** „Zu zweit“: Urteil der prüfenden Person (Schlüssel aus `URTEILE`) statt einer gelesenen Antwort. */
+  /** Urteil (Schlüssel aus `URTEILE`) statt einer gelesenen Antwort: „Zu zweit“ von der prüfenden Person, beim Vergleich zweier Muskeln das eigene. */
   function urteile(urteil) {
     const a = aktuell();
     if (!a || a.schritt.art === "zeigen" || !Object.hasOwn(URTEILE, urteil)) return false;
@@ -655,8 +658,10 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       const felder = p.eintraege.flatMap((e) => e.felder);
       const t = felder.reduce((n, f) => n + f.treffer, 0);
       const g = felder.reduce((n, f) => n + f.gesamt, 0);
-      treffer += t;
-      gesamt += g;
+      if (p.struktur.typ !== "paar") { // selbst bewertet: kein gelesener Kernbegriff
+        treffer += t;
+        gesamt += g;
+      }
       const anteil = g ? t / g : 0;
       const alleSicher = felder.every((f) => f.sicher);
       const nachgehakt = felder.some((f) => f.nachgehakt);
