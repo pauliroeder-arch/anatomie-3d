@@ -62,7 +62,8 @@ const STIL = `
 .gefaess-quellen a { color: var(--eis); overflow-wrap: anywhere; }`;
 
 /** Was die Gefäße von einer anderen Zusatzebene (faszien.js) unterscheidet: `name` für IDs und Dateien, `titel` am Schalter,
- *  `nach`: Zeile, unter der er steht, `karte(struktur, nachId)`, `verzeichnis(strukturen)` für die Suche, `form` (siehe erstelleNetz). */
+ *  `nach`: Zeile, unter der er steht, `karte(struktur, nachId)`, `verzeichnis(strukturen)` für die Suche, `form` (siehe erstelleNetz).
+ *  Nur das weibliche Becken (weiblich.js): `ladetext`, `fehltext`, `zeigt()`, `vorDemZeigen()` und `beiWechsel(an)`, sobald es wirklich an oder aus ist. */
 const GEFAESSE = {
   name: "gefaesse",
   titel: "Gefäße",
@@ -80,7 +81,7 @@ export const erstelleGefaesse = (umgebung) => erstelleZusatzebene(GEFAESSE, umge
  *  `knoepfe(id, titel)` → { aussprache, link } für die Karte. */
 export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, ruht, gesperrt, springe, knoepfe, dokument = document }) {
   const { name, titel } = ebene;
-  const ladehinweis = `${titel} werden geladen …`;
+  const ladehinweis = ebene.ladetext ?? `${titel} werden geladen …`;
   const nachId = new Map();
   let index = baueIndex([]);
   let netz = null; // 3D, siehe erstelleNetz
@@ -101,7 +102,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
   dokument.querySelector(ebene.nach)?.after(zeile);
   schalter.addEventListener("change", () => setze(schalter.checked));
 
-  const zuSehen = () => an && !ruht();
+  const zuSehen = () => an && !ruht() && (ebene.zeigt?.() ?? true);
 
   /** Beim Laden ist der Schalter gesperrt und sagt es; dauert es länger, auch ein Hinweis (das Blatt ist oft zu). */
   function zeigeLaden(laedt) {
@@ -134,6 +135,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
     an = Boolean(neu) && Boolean(atlas.viewer);
     schalter.checked = an;
     if (!an && auswahl) atlas.waehle(null);
+    if (an) ebene.vorDemZeigen?.();
     if (an && !netz) {
       try {
         if (!nachId.size) throw new Error("Inhalte fehlen");
@@ -142,10 +144,12 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
         if (an) console.error(`${titel} nicht geladen:`, fehler);
         an = false;
         schalter.checked = false;
-        ui.zeigeHinweis(`Die ${titel} konnten nicht geladen werden.`);
+        ui.zeigeHinweis(ebene.fehltext ?? `Die ${titel} konnten nicht geladen werden.`);
+        ebene.beiWechsel?.(false);
         return false;
       }
     }
+    ebene.beiWechsel?.(an);
     atlas.viewer?.zeichneBald();
     return an === Boolean(neu);
   }
@@ -239,7 +243,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
 }
 
 /** Alle Gefäße als ein Netz. `sichtbar()` entscheidet vor jedem Bild. `form`: { farbe(struktur) → Hex, spiegeln: das Modell hat
- *  nur die rechte Seite, baue(THREE, geometrie, uWahl, viewer) → { netze (das erste fängt die Tipps), vorBild() } }. */
+ *  nur die rechte Seite, gruppe(struktur) → Zahl für das Attribut `gruppe` (optional), baue(THREE, geometrie, uWahl, viewer) → { netze (das erste fängt die Tipps), vorBild() } }. */
 async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, form }) {
   const [THREE, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
     import("three"),
@@ -253,6 +257,7 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
   const normalen = [];
   const nummern = [];
   const farben = [];
+  const gruppen = [];
   const flaechen = []; // je Gefäß seine Eckennummern
   const kaesten = [];
   const v = new THREE.Vector3();
@@ -273,6 +278,7 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
       normalen.push(v.x * x, v.y, v.z);
       nummern.push(ids.length);
       farben.push(farbe.r, farbe.g, farbe.b);
+      if (form.gruppe) gruppen.push(form.gruppe(struktur));
     }
     const ecken = Array.from(quelle.geometry.index.array, (k) => k + versatz);
     if (x < 0) for (let i = 0; i < ecken.length; i += 3) [ecken[i], ecken[i + 1]] = [ecken[i + 1], ecken[i]]; // gespiegelt: Umlaufsinn umkehren
@@ -294,6 +300,7 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
   geometrie.setAttribute("normal", new THREE.Float32BufferAttribute(normalen, 3));
   geometrie.setAttribute("farbe", new THREE.Float32BufferAttribute(farben, 3));
   geometrie.setAttribute("nr", new THREE.Float32BufferAttribute(nummern, 1));
+  if (form.gruppe) geometrie.setAttribute("gruppe", new THREE.Float32BufferAttribute(gruppen, 1));
   const uWahl = { value: -1 };
   const { netze, vorBild } = form.baue(THREE, geometrie, uWahl, viewer);
   const [netz] = netze;
@@ -328,6 +335,11 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
     rahmen(id) {
       const kugel = kaesten[ids.indexOf(id)].getBoundingSphere(new THREE.Sphere());
       return { mitte: kugel.center, radius: Math.max(kugel.radius, 0.05) };
+    },
+    /** Dasselbe für alle zusammen. */
+    rahmenAlle() {
+      const kugel = kaesten.reduce((k, x) => k.union(x), new THREE.Box3()).getBoundingSphere(new THREE.Sphere());
+      return { mitte: kugel.center, radius: kugel.radius };
     },
     /** Vorderstes Gefäß unter einer Fensterposition: { id, abstand, punkt }, sonst null. */
     trefferBei(x, y) {

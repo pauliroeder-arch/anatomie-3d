@@ -37,6 +37,7 @@ import { PRAEFIX as BEWEGUNG_PRAEFIX, bewegungName, gelenkName } from "./bewegun
 import { erstelleTastModus } from "./tastmodus.js";
 import { ladeTasten } from "./tasten.js";
 import { erstelleFaszien, ladeFaszien } from "./faszien.js";
+import { erstelleWeiblich, ladeWeiblich } from "./weiblich.js";
 import { erstelleGefaesse, inGruppe, ladeGefaesse } from "./gefaesse.js";
 import { KAPSELBAND, verwachsene, zeigeLegende } from "./kapselband.js";
 
@@ -89,7 +90,7 @@ atlas.struktur = (id) =>
   (atlas.viewer?.objekte.has(id) ? { id, typ: "knochen", latein: id, deutsch: "" } : null);
 
 /** ID der gewählten Struktur, des gewählten Gefäßes oder der gewählten Faszie, sonst null. */
-atlas.auswahl = () => atlas.gefaesse?.auswahl() ?? atlas.faszien?.auswahl() ?? gewaehlt;
+atlas.auswahl = () => atlas.gefaesse?.auswahl() ?? atlas.faszien?.auswahl() ?? atlas.weiblich?.auswahl() ?? gewaehlt;
 
 /** Stand der Ebenen-Schalter (Kopie). */
 atlas.ebenenAn = () => ({ ...anzeige });
@@ -108,7 +109,13 @@ atlas.tippZiel = () => tippZiel;
  *  Flug mindestens im Bild. Gefäße und Faszien (siehe gefaesse.js) nur mit `fliegen` und `punkt`. */
 atlas.waehle = (id, { fliegen = true, karte = true, schild = true, zusatz = "", quiz = false, ohneGebiet = false, glimm = false, mit = [], umfeld = 0, punkt = null } = {}) => {
   const struktur = id ? atlas.struktur(id) : null;
-  if (id && !struktur) return (atlas.faszien.struktur(id) ? atlas.faszien : atlas.gefaesse).waehle(id, { fliegen, punkt }); // false, wenn es auch das nicht gibt
+  if (id && !struktur) {
+    if (atlas.weiblich.struktur(id)) return atlas.weiblich.waehle(id, { fliegen, punkt });
+    atlas.weiblich.weiche(id);
+    return (atlas.faszien.struktur(id) ? atlas.faszien : atlas.gefaesse).waehle(id, { fliegen, punkt }); // false, wenn es auch das nicht gibt
+  }
+  atlas.weiblich.loese(); // zuerst: sonst hebt „aus“ gleich noch einmal eine Auswahl auf
+  atlas.weiblich.weiche(id);
   atlas.gefaesse.loese();
   atlas.faszien.loese();
   ansaetze.beende({ karteZeigen: false });
@@ -171,8 +178,11 @@ const gefaesse = erstelleGefaesse({ ...zusatzUmgebung, ladeModell: () => ladeByt
 atlas.gefaesse = gefaesse;
 const faszien = erstelleFaszien({ ...zusatzUmgebung, ladeModell: () => ladeBytes("faszien") });
 atlas.faszien = faszien;
+const weiblich = erstelleWeiblich({ ...zusatzUmgebung, ladeModell: () => ladeBytes("weiblich") });
+atlas.weiblich = weiblich;
+for (const id of ["gefaesse-an", "faszien-an", "huellen-an", "huellen-chip"]) document.getElementById(id)?.addEventListener("click", () => weiblich.setze(false)); // dort nicht zu sehen
 /** Gefäß oder Faszie zu einer ID. */
-const ausZusatz = (id) => gefaesse.struktur(id) ?? faszien.struktur(id);
+const ausZusatz = (id) => gefaesse.struktur(id) ?? faszien.struktur(id) ?? weiblich.struktur(id);
 
 // Ursprung und Ansatz am Knochen (Knopf der Muskelkarte)
 const ansaetze = erstelleAnsaetze({ atlas, dokument: document, ladeModell: () => ladeBytes("ansaetze"), isoliereZurueck: () => isoliereWieVorher() });
@@ -361,6 +371,7 @@ atlas.zeigeHuellen = async (an) => {
 };
 /** Während Quiz, „Zeigen“, Prüfung und Fall treten eingeschaltete Hüllen zurück (`grund` je Übung); danach sind sie wieder da. */
 atlas.huellenRuhen = (grund, an) => {
+  if (an) weiblich.setze(false); // eine Übung beginnt: der Körper muss wieder da sein
   if (an) huellenGruende.add(grund);
   else huellenGruende.delete(grund);
   atlas.viewer?.setzeHuellenRuhen(huellenGruende.size > 0);
@@ -372,6 +383,7 @@ document.getElementById("huellen-chip")?.addEventListener("click", () => atlas.z
 /** „Nur diese Ebene“: sie geht an, alle anderen aus. */
 atlas.nurEbene = async (name) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
+  weiblich.setze(false);
   const ok = await atlas.zeigeEbene(name, true);
   gefaesse.setze(false);
   faszien.setze(false);
@@ -396,6 +408,7 @@ atlas.regionAusser = (ids) => {
 };
 atlas.setzeRegion = (gruppe) => {
   region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) ? gruppe : "alle";
+  if (region !== "alle") weiblich.setze(false);
   beendeKnochenAnsicht();
   const alle = atlas.daten?.strukturen ?? [];
   atlas.viewer?.setzeRegion(ausgeblendeteIds(alle, region));
@@ -460,7 +473,7 @@ const passtZurRegion = (id) => (ausZusatz(id) ? inGruppe(ausZusatz(id), region) 
 /** Strukturen, Gefäße und Faszien zusammen durchsuchen; im Quiz und mitten in der mündlichen Prüfung nur Strukturen. */
 function findeAlles(text) {
   if (ohneZusatz()) return sucheZeilen(suchindex, text);
-  const teile = [suchindex, gefaesse.index(), faszien.index()];
+  const teile = [suchindex, gefaesse.index(), faszien.index(), weiblich.index()];
   if (!teile.every((teil, i) => teil === gemeinsam?.teile[i])) gemeinsam = { teile, index: teile.reduce(verbinde) };
   return sucheZeilen(gemeinsam.index, text);
 }
@@ -554,7 +567,7 @@ function ausblendbar(struktur) {
   return [...atlas.viewer.objekte.values()].some((netz) => netz.userData.id === struktur.id);
 }
 ui.verbindeEbenen({
-  ebene: (name, an) => atlas.zeigeEbene(name, an),
+  ebene: (name, an) => (weiblich.setze(false), atlas.zeigeEbene(name, an)),
 });
 
 ui.verbindeEbenenBlatt({
@@ -605,6 +618,10 @@ const faszienGeladen = ladeFaszien(document).then(
   (liste) => faszien.setzeListe(liste),
   (fehler) => console.error("Faszien nicht geladen:", fehler),
 );
+const weiblichGeladen = ladeWeiblich(document).then(
+  (liste) => weiblich.setzeListe(liste),
+  (fehler) => console.error("Weibliches Becken nicht geladen:", fehler),
+);
 const bewegungenGeladen = ladeBewegungen(document).then(
   (liste) => bewegung.setzeListe(liste),
   (fehler) => console.error("Bewegungen nicht geladen:", fehler), // ohne Bewegungen bleibt der Rest bedienbar
@@ -614,7 +631,7 @@ const zustand = new Promise((weiter) => {
   else weiter(hot?.data ?? {});
 });
 
-atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen, gefaesseGeladen, faszienGeladen]).then(([, , daten]) => {
+atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen, gefaesseGeladen, faszienGeladen, weiblichGeladen]).then(([, , daten]) => {
   stelleWiederHer(daten);
   // Wer während des Ladens schon selbst etwas gewählt hat, behält es.
   if (atlas.auswahl()) linkEingang.verwirf();
@@ -984,7 +1001,7 @@ async function ladeAnsicht() {
       zusatzGetippt = false;
       if (tippZiel) return tippZiel(id, ort);
       if (tasten.tippeMarker(ort)) return;
-      zusatzGetippt = gefaesse.tippe(ort) || faszien.tippe(ort);
+      zusatzGetippt = weiblich.tippe(ort) || (!weiblich.aktiv() && (gefaesse.tippe(ort) || faszien.tippe(ort)));
       if (!zusatzGetippt) atlas.waehle(id, { fliegen: false });
     });
     atlas.viewer.fremderTipp = () => zusatzGetippt;

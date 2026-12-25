@@ -873,7 +873,7 @@ function baueSuchfeld(dokument, feld, liste) {
 }
 
 const GEFAESSART = { arterie: "Arterie", vene: "Vene" };
-const ZUSATZART = { ...GEFAESSART, faszie: "Faszie" };
+const ZUSATZART = { ...GEFAESSART, faszie: "Faszie", weiblich: "weiblich" };
 
 /** Ein Vorschlag: Ebenen-Symbol, Latein fett, darunter Deutsch klein. Paarige Strukturen sind eine Gruppe aus drei Optionen:
  *  dem Namen (wählt die Vorgabe) und den Knöpfen R und L. In einer Listbox sind nur Optionen erlaubt, keine <button>. */

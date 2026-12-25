@@ -26,6 +26,10 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
+### Gebaut am 25.12., noch nicht live (braucht ein eigenes Ja)
+- **„Wer bin ich?“ mit kleinen Hinweisen** (Wunsch vom 25.12.): erst die Hauptbewegung, dann weitere Hauptbewegungen, dann „hilft mit bei“, danach Innervation, Ansatz, Ursprung, Region, Anfangsbuchstaben. Jeder Muskel hat mindestens vier Hinweise (vorher sechs Muskeln nur zwei).
+- **Weibliches Becken** (Wunsch vom 25.12., Entwurf `docs/superpowers/specs/2026-12-25-weibliches-becken-design.md`): Schalter unter „Durchsicht“ oder Suche („Uterus“); Leiste „Weiblich | Männlich | ✕“ bei gleicher Kamera. Quelle Human Reference Atlas, CC BY 4.0 (`scripts/weiblich_holen.sh`, `pipeline/build_weiblich.py`, `app/js/weiblich.js`). `weiblich.glb` ist schon als Asset im Artifact. Ein ganzer Frauenkörper mit Muskeln fehlt: keine freie Vorlage gefunden.
+
 **Punkt 2 bis 11 unten sind live seit 24.12., 19:45 Uhr UTC** (Ja zu allem zusammen). Neues braucht wieder ein eigenes Ja.
 Voller Testlauf auf diesem Stand: npm 597/597, Python 552/552, e2e 631 in 50 Dateien grün (vier rote Tests aus dem Lauf behoben und wiederholt).
 
@@ -143,7 +147,7 @@ Muskelfasern (Version 3), leerer Rand in der iPhone-App und Recherche der tastba
 6. [x] **Aussprache** und **Direktlinks** (P3, P8), live 23.12.
 7. [x] **Gefäße**, live 23.12.
 8. [ ] **Später:** Klassenzimmer-Modus (P12), weitere Berufe und Englisch (P13)
-9. [ ] **Weibliches Modell zum Umschalten** (Wunsch vom 23.12.): in der App zwischen männlich und weiblich wechseln.
+9. [x] (gebaut 25.12., als Becken mit Organen; siehe „In Arbeit“) **Weibliches Modell zum Umschalten** (Wunsch vom 23.12.): in der App zwischen männlich und weiblich wechseln.
    - **Ausgangslage:** Z-Anatomy ist ein männlicher Körper. In `daten/Startup.blend` gibt es Prostata, Hoden und Penis, aber kein Objekt für Uterus, Ovar oder Vagina (Suche in den Objektnamen am 23.12.).
    - **Zuerst:** 3D-Quelle für das weibliche Becken und die Organe suchen, mit freier Lizenz, die zu CC BY-SA 4.0 passt. Keine Formen erfinden und das männliche Becken nicht einfach verziehen.
    - **Danach entscheiden:** Umfang (nur Becken und Organe, oder ganzer Körper mit Haut), Platz des Schalters, Verhalten in Quiz und Karten.

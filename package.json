@@ -15,6 +15,7 @@
     "modell-gefaesse": "gltfpack -i build/gefaesse.glb -o app/models/gefaesse.glb -kn -km -cc",
     "modell-ansaetze": "gltfpack -i build/ansaetze.glb -o app/models/ansaetze.glb -kn -km -si 0.4 -cc",
     "modell-faszien": "gltfpack -i build/faszien.glb -o app/models/faszien.glb -kn -km -cc",
+    "modell-weiblich": "gltfpack -i build/weiblich.glb -o app/models/weiblich.glb -kn -km -si 0.5 -cc",
     "importmap": "node scripts/importmap.mjs",
     "einzeldatei": "node scripts/einzeldatei.mjs",
     "web": "node scripts/web.mjs",

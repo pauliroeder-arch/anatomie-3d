@@ -264,6 +264,7 @@ class Viewer {
   #huellenAn = false; // Schalter „Kapseln und Sehnenscheiden“
   #huellenRuhen = false; // Quiz und „Zeigen“: eingeschaltete Hüllen treten zurück, sonst fangen sie die Tipps ab
   #ganzeEbene = false; // isoliert ist eine Ebene, nicht einzelne Strukturen: über Hüllen entscheidet dann der Schalter
+  #nur = null; // Set: nur diese Objekte gibt es gerade (weibliches Becken); unabhängig vom Isolieren
   #isoliert = null; // IDs der isolierten Objekte; null: alles zu sehen
   #durchsicht = new Map(); // Ebene → Anteil 0–0,8
   #schwach = new Set(); // IDs, die nur halb hervorgehoben sind (Gebiet eines Nervs über seine Äste)
@@ -590,6 +591,7 @@ class Viewer {
 
   /** Zurück zur Startansicht, mit Kameraflug (ohne Bewegung sofort). Auswahl und Isolierung bleiben. */
   setzeAnsichtZurueck() {
+    if (this.heim) return this.heim(); // weibliches Becken: seine eigene Startansicht
     this.#passend = 0;
     this.groesse();
     this.#frei = this.#freiBereich();
@@ -1572,7 +1574,7 @@ class Viewer {
   /** Nicht zu sehen und nicht antippbar: andere Region, oder eine Hülle bei ausgeschaltetem Schalter, außer sie ist
    *  selbst gewählt oder isoliert. */
   #verborgen(id) {
-    if (this.#regionAus.has(id)) return true;
+    if (this.#regionAus.has(id) || (this.#nur && !this.#nur.has(id))) return true;
     if (!this.#huellen.has(id) || (this.#huellenAn && !this.#huellenRuhen)) return false;
     return this.#auswahl?.id !== id && !this.#mit.includes(id) && (this.#ganzeEbene || !this.#isoliert?.includes(id));
   }
@@ -1613,6 +1615,15 @@ class Viewer {
       const id = netz.userData.id;
       netz.visible = (!this.#isoliert || this.#isoliert.includes(netz.userData.knoten)) && !this.#weg.has(id) && !this.#verborgen(id);
     }
+  }
+
+  /** Nur diese Strukturen gibt es (leer: keine), null: wieder alle. Isolierung, Region und Weggenommenes bleiben gemerkt. */
+  setzeNur(ids) {
+    this.#nur = ids && new Set(ids);
+    this.#sichtbarkeitNeu();
+    this.#markiere();
+    this.#baueMarker();
+    this.zeichneBald();
   }
 
   /** Regions-Filter: Strukturen mit diesen IDs (Struktur-IDs, nicht Knoten) sind nicht zu sehen und nicht antippbar; leer: alle. */

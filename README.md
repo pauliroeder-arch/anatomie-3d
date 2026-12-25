@@ -70,6 +70,8 @@ npm run modell-muskeln
 npm run modell-baender
 .venv/bin/python -I pipeline/build_knorpel.py
 npm run modell-knorpel
+scripts/weiblich_holen.sh && .venv/bin/python -I pipeline/build_weiblich.py   # weibliches Becken (Human Reference Atlas, CC BY 4.0)
+npm run modell-weiblich
 .venv/bin/python -I pipeline/build_inhalte.py --anker build/anker.json --aus app/data/strukturen.json
 ```
 

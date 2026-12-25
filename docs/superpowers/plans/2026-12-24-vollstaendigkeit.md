@@ -17,7 +17,7 @@ Regeln für alle: Text nur mit Beleg in `content/zusammenfassung.md`; Form nur a
 - [x] **V4 Faszien und Septen** (24.12., gebaut, noch nicht live) als eigener Schalter: Fascia lata, poplitea, cruris (zwei Blätter), brachii, antebrachii, thoracolumbalis (drei Blätter), sechs Septa intermuscularia, Fascia cervicalis superficialis. **Fehlt in der Vorlage:** Lamina praetrachealis und praevertebralis der Halsfaszie, Vagina carotica, Brustteil der Fascia thoracolumbalis. Weitere Faszien der Vorlage stehen im Entwurf.
 - [ ] **V5 Gefäße:** Kopf- und Halsgefäße, thoracica interna, coronariae, Pulmonalgefäße, V. portae, azygos/hemiazygos, V. jugularis externa, Hand- und Fußäste, Lymphknoten.
 - [ ] **V6 Organe und Sinnesorgane:** Kehlkopf und Rachen mit Muskeln, Augenmuskeln, Ohr, Drüsengänge, Nebenschilddrüsen, Netz, Hirnteile.
-- [ ] **V7 Weibliches Modell** (STAND.md, Punkt 9).
+- [x] **V7 Weibliches Modell** (STAND.md, Punkt 9): Becken mit Uterus, Ovarien, Eileitern und Harnblase, Entwurf `docs/superpowers/specs/2026-12-25-weibliches-becken-design.md`. Offen: Rektum, Harnleiter und Beckengefäße liegen in derselben Quelle; Vagina, Beckenboden und Muskeln gibt es dort nicht.
 
 ## Fehlt auch in der 3D-Vorlage
 Ligg. alaria, Lig. transversum atlantis, Membrana tectoria, Ligg. meniscofemoralia; M. palmaris brevis, M. psoas minor, M. articularis genus (nur Ansatzfläche); Ductus thoracicus; Plexus cervicalis als Ganzes, N. occipitalis major; Kapseln der Sprung-, Handwurzel- und Wirbelgelenke; weibliche Organe. **Nicht frei Hand formen.** Zuerst freie Quelle suchen; bis dahin höchstens als Text an der passenden Karte.

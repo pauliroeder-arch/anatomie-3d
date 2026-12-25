@@ -1,0 +1,112 @@
+# Weibliches Becken aus dem Human Reference Atlas (HuBMAP, CC BY 4.0), siehe docs/superpowers/specs/2026-12-25-weibliches-becken-design.md
+# Die Kartentexte stehen in content/zusammenfassung.md, Abschnitt 11, nicht hier.
+# verschiebung  Meter; bringt die Symphyse dorthin, wo sie beim männlichen Becken liegt (tests/test_weiblich.py prüft es)
+# art           „knochen“, „uterus“, „cervix“, „ovar“, „tube“ oder „blase“: nur für den Farbton
+# datei, netze  Knoten der Vorlage, die zusammen dieses Teil sind; was fehlt (Spongiosa, innerer Muttermund, Trigonum), liegt innen
+# stichworte    andere Namen, nur für die Suche
+
+quelle = "https://github.com/hubmapconsortium/ccf-releases/tree/main/v1.3/models"
+verschiebung = [0.0083, 0.8494, 0.0625]
+
+[pruefsummen]
+VH_F_Pelvis = "155603d0c44a8ed1e0ca307f1ec3037941304f29f4187631135a9a150fab048d"
+VH_F_Uterus = "a484956788ecc2ab05ca7720d9b33d265677e238f144cc28481aad2f7a0c9a95"
+VH_F_Ovary_L = "ed91414a667dec5e4e14aeaa2f8641731f06725dbc914bc0da3dd8b5d77f5062"
+VH_F_Ovary_R = "99cc2b91602feacaee08ec1771b993fc0f8b0e32a08bdd7fd6b990a6736aa53b"
+VH_F_Fallopian_Tube_L = "5025453048a83c26393b866bc69859a255b4c38816f34ed3a196bfe7d4f33dd1"
+VH_F_Fallopian_Tube_R = "17aef41a430e068705dc21ac8ccf746a74f14f47ffc1a31908198b0b026849df"
+VH_F_Urinary_Bladder = "9c5732fc9628cd192bb8c8f2b4bbf22b9822a0dff5378a0d366d2f3cb2205b6a"
+
+[[teil]]
+id = "weiblich-os-coxae-r"
+latein = "Os coxae (weiblich)"
+art = "knochen"
+seite = "rechts"
+datei = "VH_F_Pelvis"
+netze = ["VH_F_ilium_compact_bone_R", "VH_F_ischium_compact_bone_R", "VH_F_pubis_compact_bone_R"]
+stichworte = ["weibliches Becken", "Becken der Frau", "Arcus pubis", "Schambeinwinkel"]
+
+[[teil]]
+id = "weiblich-os-coxae-l"
+latein = "Os coxae (weiblich)"
+art = "knochen"
+seite = "links"
+datei = "VH_F_Pelvis"
+netze = ["VH_F_ilium_compact_bone_L", "VH_F_ischium_compact_bone_L", "VH_F_pubis_compact_bone_L"]
+stichworte = ["weibliches Becken", "Becken der Frau", "Arcus pubis", "Schambeinwinkel"]
+
+[[teil]]
+id = "weiblich-os-sacrum"
+latein = "Os sacrum (weiblich)"
+art = "knochen"
+datei = "VH_F_Pelvis"
+netze = ["VH_F_sacrum"]
+stichworte = ["weibliches Becken"]
+
+[[teil]]
+id = "weiblich-os-coccygis"
+latein = "Os coccygis (weiblich)"
+art = "knochen"
+datei = "VH_F_Pelvis"
+netze = ["VH_F_coccyx"]
+stichworte = ["weibliches Becken"]
+
+[[teil]]
+id = "weiblich-uterus"
+latein = "Uterus"
+art = "uterus"
+datei = "VH_F_Uterus"
+netze = ["VH_F_anterior_wall_of_uterus", "VH_F_posterior_wall_of_uterus", "VH_F_fundus_of_uterus", "VH_F_body_of_uterus", "VH_F_cornua", "VH_F_lower_uterine_segment"]
+stichworte = ["Fundus uteri", "Corpus uteri", "weibliche Geschlechtsorgane"]
+
+[[teil]]
+id = "weiblich-cervix-uteri"
+latein = "Cervix uteri"
+art = "cervix"
+datei = "VH_F_Uterus"
+netze = ["VH_F_cervix", "VH_F_external_cervical_os"]
+stichworte = ["Zervix", "Muttermund", "Portio"]
+
+[[teil]]
+id = "weiblich-ovar-r"
+latein = "Ovar"
+art = "ovar"
+seite = "rechts"
+datei = "VH_F_Ovary_R"
+netze = ["VH_F_right_ovary"]
+stichworte = ["Ovarium", "Ovarien"]
+
+[[teil]]
+id = "weiblich-ovar-l"
+latein = "Ovar"
+art = "ovar"
+seite = "links"
+datei = "VH_F_Ovary_L"
+netze = ["VH_F_left_ovary"]
+stichworte = ["Ovarium", "Ovarien"]
+
+[[teil]]
+id = "weiblich-tuba-uterina-r"
+latein = "Tuba uterina"
+art = "tube"
+seite = "rechts"
+datei = "VH_F_Fallopian_Tube_R"
+netze = ["VH_F_uterine_tube_infundibulum_R", "VH_F_fibria_of_uterine_tube_R", "VH_F_ampulla_of_uterine_tube_R", "VH_F_isthmus_of_fallopian_tube_R"]
+stichworte = ["Salpinx", "Tube", "Fimbrien"]
+
+[[teil]]
+id = "weiblich-tuba-uterina-l"
+latein = "Tuba uterina"
+art = "tube"
+seite = "links"
+datei = "VH_F_Fallopian_Tube_L"
+netze = ["VH_F_uterine_tube_infundibulum_L", "VH_F_fibria_of_uterine_tube_L", "VH_F_ampulla_of_uterine_tube_L", "VH_F_isthmus_of_fallopian_tube_L"]
+stichworte = ["Salpinx", "Tube", "Fimbrien"]
+
+[[teil]]
+id = "weiblich-vesica-urinaria"
+latein = "Vesica urinaria (weiblich)"
+art = "blase"
+datei = "VH_F_Urinary_Bladder"
+netze = ["VH_F_fundus_of_urinary_bladder_base", "VH_F_fundus_of_urinary_bladder_dome", "VH_F_urinary_bladder_neck_smooth_muscle"]
+stichworte = ["Blase", "Harnblase"]

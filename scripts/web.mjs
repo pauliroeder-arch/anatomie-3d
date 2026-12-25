@@ -134,7 +134,7 @@ export function mitOffline(seite, { dienst, skript, modelle }) {
  *  `app`: Ordner der App (die Tests bauen damit eine zweite Fassung).
  *  `offline: false` ist der Notausgang: Seite ohne Anmeldung, sw.js räumt auf und meldet sich ab. */
 export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
-  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, physiologie, buendel] = await Promise.all([
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, buendel] = await Promise.all([
     readFile(new URL("index.html", app), "utf8"),
     readFile(new URL("data/strukturen.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", app), "utf8").then(JSON.parse),
@@ -144,6 +144,7 @@ export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
     readFile(new URL("data/faelle.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/gefaesse.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/faszien.json", app), "utf8").then(JSON.parse),
+    readFile(new URL("data/weiblich.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/physiologie.json", app), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", app))],
@@ -168,7 +169,7 @@ export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
       console.warn(`Hinweis: app/${pfad} fehlt, die Web-Ausgabe lässt die Ebene ${name} ohne Modell.`);
     }
   }
-  let seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, physiologie, modellUrls: {}, version: gitKurz() });
+  let seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, modellUrls: {}, version: gitKurz() });
   seite = genau(seite, MODELL_URLS_LEER, MODELL_URLS_LEER.replace("{}", () => JSON.stringify(modelle)), "Modell-Adressen");
   const skriptdatei = (name) => readFile(new URL(name, QUELLE), "utf8");
   let dienst = await skriptdatei("sw-aus.js");

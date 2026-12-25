@@ -39,5 +39,9 @@
   "faszien": {
     "url": "/_blob/42415501597fd2de4e581e9fa303f63f",
     "sha256": "919eed1973bd59adefdc0dd2d3031cf1dee39f27663852ddd72853da08b76964"
+  },
+  "weiblich": {
+    "url": "/_blob/b79dc31ec655150f8c99f01d125288b2",
+    "sha256": "6dd0a2b9c4b3ddc431c60c6b07207e1603967f1a01eb6862b67ae81ee31cf860"
   }
 }
