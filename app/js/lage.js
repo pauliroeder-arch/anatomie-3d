@@ -19,4 +19,5 @@ export function stelleLageHer(atlas, fenster, lage, zurueck = true) {
     else if (lage.region === "alle") atlas.viewer.setzeAnsichtZurueck(); // gedreht: Der alte Blick passt nicht mehr, der der Region schon
   }
   atlas.karteKehrtZurueck?.();
+  atlas.viewer.aktualisiereFrei(); // die Karte der Übung ist weg: Das Bild rückt wieder in die Mitte
 }

@@ -140,7 +140,7 @@ const fokusId = (seite) => seite.evaluate(() => document.activeElement?.id);
 
 test("4: Tastatur – „/“ und Strg+K fokussieren die Suche, „R“ setzt zurück, 1–5 schalten Ebenen", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
-  await seite.locator("#ansicht").click({ position: { x: 30, y: 30 } });
+  await seite.locator("#ansicht").click({ position: { x: 30, y: 160 } }); // ins Leere, unter Haus-Knopf und Titel
   await seite.keyboard.press("/");
   assert.equal(await fokusId(seite), "suche");
   assert.equal(await seite.locator("#suche").inputValue(), "", "der Schrägstrich landet nicht im Feld");

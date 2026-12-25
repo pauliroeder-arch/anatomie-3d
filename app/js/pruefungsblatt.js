@@ -1,6 +1,7 @@
 // Blatt „Mündliche Prüfung üben“: Thema und Dauer wählen, Gespräch führen, Übersicht. Die Logik steht in pruefung.js;
 // hier nur Darstellung und Verdrahtung (Zeigen aus zeigen.js, Leitner/Heute über fortschritt). Texte nur per textContent.
 // Claude-Fähigkeiten (tts, dictation, sample) nur, wo `window.claude.use` sie liefert; nie Pflicht.
+import { baueMikrofon } from "./mikrofon.js";
 import { baueMuskelnamen, bewegungsgruppen, erkenneMuskeln, muskelgruppen } from "./aufzaehlen.js";
 import { baueBewertungskontext } from "./bewertung.js";
 import { ladeEngstellen } from "./engstellen.js";
@@ -826,37 +827,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   }
 
   function mikrofon(feld) {
-    const b = knopf("", "pruef-mic", () => {}, { "aria-label": "Antwort diktieren", "aria-pressed": "false", id: "pruefung-mic" });
-    const s = dokument.createElementNS(SVG, "svg");
-    s.setAttribute("viewBox", "0 0 24 24");
-    s.setAttribute("aria-hidden", "true");
-    const p = dokument.createElementNS(SVG, "path");
-    p.setAttribute("d", "M12 4a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3ZM6 11.500a6 6 0 0 0 12 0M12 17.500V21");
-    s.append(p);
-    b.append(s);
-    let basis = "";
-    const d = faehig.dictation;
-    const stand = (an) => b.setAttribute("aria-pressed", String(an));
-    d.onState?.(({ state }) => stand(state === "listening" || state === "starting"));
-    const setze = (wert) => {
-      feld.value = wert;
-      geaendert(feld);
-    };
-    d.onPartial?.(({ text }) => setze(`${basis}${text}`));
-    d.onFinal?.(({ text }) => {
-      basis = `${basis}${text} `;
-      setze(basis);
-    });
-    lauf.mic = { beenden: () => d.stop?.().catch?.(() => {}) };
-    b.addEventListener("click", () => {
-      if (b.getAttribute("aria-pressed") === "true") return void d.stop().catch(() => {});
-      basis = feld.value ? `${feld.value.trimEnd()} ` : "";
-      stoppeSprache();
-      d.start().catch((e) => {
-        if (e?.code === "not_granted") b.hidden = true; // nein heißt nein: weiter mit Tippen
-      });
-    });
-    return b;
+    lauf.mic = baueMikrofon({ dokument, dictation: faehig.dictation, feld, id: "pruefung-mic", beiText: () => geaendert(feld), vorStart: stoppeSprache });
+    return lauf.mic.knopf;
   }
 
   // ---------- Rückmeldung ----------

@@ -266,6 +266,7 @@ class Viewer {
   #huellenAn = false; // Schalter „Kapseln und Sehnenscheiden“
   #huellenRuhen = false; // Quiz und „Zeigen“: eingeschaltete Hüllen treten zurück, sonst fangen sie die Tipps ab
   #ganzeEbene = false; // isoliert ist eine Ebene, nicht einzelne Strukturen: über Hüllen entscheidet dann der Schalter
+  #nur = null; // Körper-Puzzle: nur diese IDs (auch gar keine) sind zu sehen; null: kein Puzzle
   #ohne = new Set(); // IDs, die es in dieser Körperform nicht gibt (weiblich: Prostata …); unabhängig vom Isolieren
   #form = null; // Körperform: Feld aus koerperform.js, null: wie geladen (männlich)
   #beiForm = []; // was außer den Ebenen mitwandert (Gefäße, Faszien, Haut, Ansatzflächen)
@@ -1208,6 +1209,7 @@ class Viewer {
 
   /** Marker, deren Knochen zu sehen sind (Ebene an, nicht isoliert weg, nicht weggenommen, Region). */
   #markerEignerSichtbar(marker) {
+    if (this.#nur) return false; // im Puzzle zählen nur ganze Teile
     if (!marker.knochen?.length) return true;
     return marker.knochen.some((id) => {
       const netz = this.objekte.get(id);
@@ -1653,6 +1655,7 @@ class Viewer {
   /** Nicht zu sehen und nicht antippbar: andere Region, oder eine Hülle bei ausgeschaltetem Schalter, außer sie ist
    *  selbst gewählt oder isoliert. */
   #verborgen(id) {
+    if (this.#nur && !this.#nur.has(id)) return true;
     if (this.#regionAus.has(id) || this.#ohne.has(id)) return true;
     if (!this.#huellen.has(id) || (this.#huellenAn && !this.#huellenRuhen)) return false;
     return this.#auswahl?.id !== id && !this.#mit.includes(id) && (this.#ganzeEbene || !this.#isoliert?.includes(id));
@@ -1687,6 +1690,39 @@ class Viewer {
     this.#sichtbarkeitNeu();
     this.#markiere();
     this.#materialien();
+  }
+
+  /** Körper-Puzzle: Nur diese IDs sind da und antippbar, auch gar keine; null hebt es auf. `sanft`: Was dazukommt oder geht, blendet. */
+  zeigeNur(ids, { sanft = false } = {}) {
+    const vorher = this.#nur;
+    this.#nur = ids ? new Set(ids) : null;
+    if (sanft && vorher && this.#nur) {
+      for (const netz of this.objekte.values()) {
+        const da = this.#nur.has(netz.userData.id);
+        if (da !== vorher.has(netz.userData.id)) this.#blende(netz, da);
+      }
+    } else {
+      for (const netz of [...this.#wegAnim.keys()]) this.#beendeBlende(netz, true);
+      this.#sichtbarkeitNeu();
+    }
+    this.schatten.visible = !this.#nur && (this.ebenen.get("knochen")?.visible ?? true); // kein Schatten unter dem leeren Modell
+    this.#baueMarker();
+    this.zeichneBald();
+  }
+
+  /** Blickrichtung rund um `mitte`, aus der dieses Objekt deutlich besser zu sehen ist als jetzt; null, wenn man es schon sieht oder es überall verdeckt ist. */
+  bessereSeite(id, mitte) {
+    const struktur = { id, typ: "muskel" };
+    const arm = new THREE.Vector3().subVectors(this.kamera.position, mitte);
+    const jetzt = this.#verdeckung(struktur, this.kamera.position, 12).anteil;
+    if (jetzt < 0.6) return null;
+    let beste = null;
+    for (const grad of [180, 135, -135, 90, -90]) {
+      const richtung = arm.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(grad));
+      const { anteil } = this.#verdeckung(struktur, richtung.clone().add(mitte), 12);
+      if (!beste || anteil < beste.anteil - 0.1) beste = { anteil, richtung };
+    }
+    return beste.anteil < jetzt - 0.3 ? beste.richtung.normalize().toArray() : null;
   }
 
   #sichtbarkeitNeu() {
@@ -1754,7 +1790,7 @@ class Viewer {
     gruppe.visible = Boolean(an);
     if (an) this.#holeEbeneZurueck(name);
     if (name === "knochen" && this.markerPunkte) this.markerPunkte.visible = gruppe.visible;
-    if (name === "knochen") this.schatten.visible = gruppe.visible;
+    if (name === "knochen") this.schatten.visible = gruppe.visible && !this.#nur;
     this.#setzeDurchschein();
     this.#baueMarker();
     this.zeichneBald();

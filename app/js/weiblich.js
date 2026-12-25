@@ -70,6 +70,7 @@ const STIL = `
 .koerper-wahl button[aria-checked="true"] { color: var(--eis); background: var(--eis-grund); border-color: rgb(143 208 245 / .4); }
 .koerper-wahl[aria-busy="true"] button { opacity: .55; }
 .koerper-wahl svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 899.98px) and (orientation: portrait) { body:has(:is(#isoliert, #region-chip):not([hidden])) .koerper-wahl { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); } } /* unter den Chips „Isoliert“ und „Region“, die bis zum Rand reichen */
 body.tastatur .koerper-wahl, body:has(${WEICHT}) .koerper-wahl { display: none; }
 @media (max-width: 899.98px) and (orientation: portrait) { body:not(.tastatur):not(:has(${WEICHT})) .hinweis { left: 10px; right: 66px; width: auto; max-width: none; transform: none; } } /* neben dem Schalter, nicht darauf */
 @media (min-width: 900px) and (min-height: 501px) { .koerper-wahl { right: var(--rand); top: var(--rand); } }

@@ -18,7 +18,7 @@
 5. Laden gescheitert: Der Fehlertext bleibt sichtbar, kein Startbildschirm davor.
 
 ## Schritte
-- [ ] **1. Startbildschirm und Haus-Knopf.** `erstelleStartseite({ atlas, dokument, fenster })` → `{ offen(), oeffne(), schliesse({ fokus }), zeigeErste(), aktualisiere() }`. Ersetzt das automatische Willkommen (`willkommen.planeErsten`); das Willkommen bleibt unter „So geht’s“. Tests: `e2e/startseite.test.mjs`.
-- [ ] **2. „Quiz und Üben“ sortiert.** Titel und Chip umbenannt; Gruppen „Für die Prüfung“ (Mündliche Prüfung, Fälle), „Am Modell zeigen“ (Ursprung und Ansatz, Rechts oder links?, Tasten, Bewegungen), „Spielen“ (Wer bin ich?). Tests: `e2e/heute.test.mjs`.
+- [x] **1. Startbildschirm und Haus-Knopf.** `erstelleStartseite({ atlas, dokument, fenster })` → `{ offen(), oeffne(), schliesse({ fokus }), zeigeErste(), aktualisiere() }`. Ersetzt das automatische Willkommen (`willkommen.planeErsten`); das Willkommen bleibt unter „So geht’s“. Tests: `e2e/startseite.test.mjs`.
+- [x] **2. „Quiz und Üben“ sortiert.** Titel und Chip umbenannt; Gruppen „Für die Prüfung“ (Mündliche Prüfung, Fälle), „Am Modell zeigen“ (Ursprung und Ansatz, Rechts oder links?, Tasten, Bewegungen), „Spielen“ (Wer bin ich?). Tests: `e2e/heute.test.mjs`.
 - [ ] **3. „Erklärungen“ mit dem Patellarsehnenreflex**, ohne `?physio`. Tests: `e2e/physiologie.test.mjs`.
 - [ ] **4. Voller Testlauf, Bilder für die Freigabe.**

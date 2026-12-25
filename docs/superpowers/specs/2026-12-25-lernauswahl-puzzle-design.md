@@ -16,14 +16,14 @@
 - Auswahl einzelner Kapitel (42 Häkchen): zu viel auf einmal.
 
 ## Teil 2: Körper-Puzzle
-- **Zwei Spielarten** als Kacheln unter „Spielen“: „Körper aufbauen“ und „Körper abbauen“.
+- **Eine Kachel „Körper-Puzzle“** unter „Spielen“. Auf ihrer Karte wählt man die Spielart (Aufbauen oder Abbauen), das Thema und was dazugehört. „Meine Auswahl“ ist vorgewählt, sonst die letzte Wahl. (Zuerst waren zwei Kacheln geplant; so bleibt „Quiz und Üben“ kürzer.)
 - **Aufbauen:** Das Modell ist leer. Wer etwas nennt (tippen oder sprechen), sieht es an seinem Platz erscheinen; links und rechts kommen zusammen.
 - **Abbauen:** Alles steht da. Genanntes verschwindet; was darunterliegt, wird sichtbar.
 - **Umfang:** die Lernauswahl. Ohne Auswahl wird vor dem Start ein Thema angeboten, damit niemand mit rund 300 Teilen anfängt; „Ganzer Körper“ bleibt wählbar.
 - **Wozu gezählt wird:** Strukturen mit eigener Form (Knochen, Muskeln, Bänder, Nerven), nicht Knochenpunkte. Gruppennamen zählen für alle ihre Teile („Quadriceps“).
 - **Hilfe ohne Strafe:** „Tipp“ zeigt eine fehlende Stelle als Schatten (Aufbauen) oder lässt sie leuchten (Abbauen), beim zweiten Mal den Anfang des Namens; danach lässt sich die Lösung zeigen.
 - **Der Stand bleibt** je Spielart und Auswahl auf dem Gerät gespeichert, damit ein großer Körper über mehrere Tage wachsen kann.
-- **Lernstand:** Ohne Hilfe Genanntes gilt als gewusst, wenn es fällig oder neu war (Note „Gut“); Tipps und gezeigte Lösungen zählen als „Nochmal“.
+- **Lernstand:** Jedes Teil zählt fürs Tagesziel. Die Karten im Quiz ändern sich nicht, denn das Quiz fragt mehr ab als den Namen (Ursprung, Ansatz, Nerv). Der Stand jedes Puzzles bleibt auf dem Gerät gespeichert.
 
 ## Aufbau von „Quiz und Üben“
 Lernauswahl → Tagesziel und Hauptknopf → Weiter, wo du warst → **Für die Prüfung** (Mündliche Prüfung, Fälle) → **Am Modell zeigen** (Ursprung und Ansatz, Rechts oder links?, Tasten, Bewegungen) → **Spielen** (Wer bin ich?, Körper-Puzzle) → Schwächen, Gemerktes, Serie, Termin → Kapitel.

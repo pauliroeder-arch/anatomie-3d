@@ -29,6 +29,36 @@ export function einpassung(punkte, offen) {
   };
 }
 
+/** Freier Teil der Bühne in px: zwischen Kopfleiste, Karte, Dock und (rechts) den Knöpfen. */
+export function freierTeil(dokument = document, fenster = window) {
+  const el = (id) => dokument.getElementById(id);
+  const buehne = el("ansicht").getBoundingClientRect();
+  const stil = fenster.getComputedStyle(el("buehne"));
+  const f = {
+    links: parseFloat(stil.paddingLeft) || 0,
+    rechts: parseFloat(stil.paddingRight) || 0,
+    oben: parseFloat(stil.getPropertyValue("--frei-oben")) || 0,
+    unten: 0,
+  };
+  // Lage im Layout, nicht im Bild: Karte und Leiste gleiten beim Erscheinen noch herein (Verschiebung zählt hier nicht)
+  const lage = (e) => {
+    if (!e || e.hidden || !e.offsetHeight || fenster.getComputedStyle(e).visibility === "hidden") return null;
+    let [oben, links] = [0, 0];
+    for (let k = e; k; k = k.offsetParent) [oben, links] = [oben + k.offsetTop, links + k.offsetLeft];
+    const ueber = links + e.offsetWidth > buehne.left + f.links && links < buehne.right - f.rechts;
+    return ueber ? { oben, unten: oben + e.offsetHeight } : null;
+  };
+  for (const e of [el("quizleiste"), ...dokument.querySelectorAll(".titelzeile")]) {
+    const r = lage(e);
+    if (r) f.oben = Math.max(f.oben, r.unten - buehne.top);
+  }
+  for (const e of [el("karte"), ...dokument.querySelectorAll(".dock-leiste")]) {
+    const r = lage(e);
+    if (r && r.oben > buehne.top + buehne.height * 0.2) f.unten = Math.max(f.unten, buehne.bottom - r.oben);
+  }
+  return f;
+}
+
 /** `atlas` wie in main.js. `zeige()` beim Stellen der Frage, `aus()` nach der Antwort oder am Ende. */
 export function erstelleUeberblick({ atlas, dokument = document, fenster = window }) {
   let leiste = null; // die Knöpfe, solange „Tippe auf …“ läuft
@@ -41,40 +71,11 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
 
   const knochen = () => (atlas.daten?.strukturen ?? []).filter((s) => s.typ === "knochen" && atlas.viewer.objekte.has(s.id) && (atlas.regionErlaubt?.(s) ?? true));
 
-  /** Freier Teil der Bühne in px: zwischen Kopfleiste, Karte, Dock und (rechts) den Knöpfen. */
-  function frei() {
-    const buehne = el("ansicht").getBoundingClientRect();
-    const stil = fenster.getComputedStyle(el("buehne"));
-    const f = {
-      links: parseFloat(stil.paddingLeft) || 0,
-      rechts: parseFloat(stil.paddingRight) || 0,
-      oben: parseFloat(stil.getPropertyValue("--frei-oben")) || 0,
-      unten: 0,
-    };
-    // Lage im Layout, nicht im Bild: Karte und Leiste gleiten beim Erscheinen noch herein (Verschiebung zählt hier nicht)
-    const lage = (e) => {
-      if (!e || e.hidden || !e.offsetHeight || fenster.getComputedStyle(e).visibility === "hidden") return null;
-      let [oben, links] = [0, 0];
-      for (let k = e; k; k = k.offsetParent) [oben, links] = [oben + k.offsetTop, links + k.offsetLeft];
-      const ueber = links + e.offsetWidth > buehne.left + f.links && links < buehne.right - f.rechts;
-      return ueber ? { oben, unten: oben + e.offsetHeight } : null;
-    };
-    for (const e of [el("quizleiste"), ...dokument.querySelectorAll(".titelzeile")]) {
-      const r = lage(e);
-      if (r) f.oben = Math.max(f.oben, r.unten - buehne.top);
-    }
-    for (const e of [el("karte"), ...dokument.querySelectorAll(".dock-leiste")]) {
-      const r = lage(e);
-      if (r && r.oben > buehne.top + buehne.height * 0.3) f.unten = Math.max(f.unten, buehne.bottom - r.oben);
-    }
-    return f;
-  }
-
   function fahre() {
     const alle = knochen();
     const teil = TEILE.find((t) => t.id === gewaehlt);
     const ids = teil ? knochenVon(teil, alle) : alle.map((s) => s.id);
-    const f = frei();
+    const f = freierTeil(dokument, fenster);
     if (leiste) leiste.style.top = `${f.oben + RAND}px`;
     atlas.viewer.passeEin(ids, { frei: f, spalte: leiste ? leiste.offsetWidth + RAND : 0, rand: RAND, richtung: blick });
   }
