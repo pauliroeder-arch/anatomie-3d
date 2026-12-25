@@ -1,5 +1,6 @@
 // Infokarte: Daten → Kartenmodell (rein) und Kartenmodell → DOM (nur textContent).
 import { fettTeile } from "./text.js";
+import { kennzeileVon } from "./kennmuskeln.js";
 import { MAX_TEXT as MELDE_MAX } from "./meldungen.js";
 
 const KERN_MAX = 3;
@@ -59,6 +60,8 @@ export function karteModell(struktur, nachId) {
     const eintraege = eintraegeMitSeite(liste.ids.filter((id) => id !== struktur.id).map(eintrag).filter(Boolean));
     if (eintraege.length) listen.push({ titel: liste.titel, offen: liste.offen === true, eintraege });
   }
+  const kenn = kennzeileVon(struktur.id);
+  const kennzeilen = kenn ? [...(kenn.wurzeln.length ? [`**Kennmuskel:** ${kenn.wurzeln.join(", ")}`] : []), ...kenn.reflexe.map((r) => `**Reflex:** ${r}`)] : [];
   const hinweise = [struktur.hinweis, struktur.im_skript === false ? NICHT_IM_SKRIPT : ""].filter(Boolean);
   return {
     typ: struktur.typ,
@@ -67,7 +70,7 @@ export function karteModell(struktur, nachId) {
     titel: struktur.latein,
     untertitel: gleichnamige > 1 ? mitSeite(struktur.deutsch, struktur.seite) : struktur.deutsch ?? "",
     kern: [...zeilen.slice(0, KERN_MAX), ...funktion.slice(0, 1)].map(fettTeile),
-    mehr: [...zeilen.slice(KERN_MAX), ...funktion.slice(1), ...(struktur.mehr ?? [])].map(fettTeile),
+    mehr: [...zeilen.slice(KERN_MAX), ...funktion.slice(1), ...(struktur.mehr ?? []), ...kennzeilen].map(fettTeile),
     listen,
     hinweis: hinweise.join(" "),
     id: struktur.id,

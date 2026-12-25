@@ -12,6 +12,7 @@ import { tagVon } from "./leitner.js";
 import { haeufigsteLuecke, leseLuecken, mitGespraech, zaehleLuecken } from "./luecken.js";
 import { blickFuer, paarGespraech, paarGespraeche } from "./paarfragen.js";
 import { raumGespraeche } from "./raumfragen.js";
+import { kennGespraeche } from "./kennfragen.js";
 import { wirbelGespraeche } from "./wirbelfragen.js";
 import { schluessel } from "./pruefen.js";
 import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
@@ -444,7 +445,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function raumFuer(liste, belegt) {
     if (wahl.dauer < 10 || wahl.thema === "fokus" || (wahl.dauer < 15 && (belegt || zufall() >= 0.5))) return null;
     const erlaubt = liste?.length ? new Set(liste) : null;
-    const alle = [...raumGespraeche(strukturen, erlaubt), ...wirbelGespraeche(strukturen, erlaubt, zufall)];
+    const alle = [...raumGespraeche(strukturen, erlaubt), ...wirbelGespraeche(strukturen, erlaubt, zufall), ...kennGespraeche(strukturen, erlaubt, zufall)];
     return alle[Math.floor(zufall() * alle.length)] ?? null;
   }
   // ---------- Zwei Muskeln vergleichen ----------

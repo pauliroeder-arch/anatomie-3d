@@ -21,7 +21,7 @@ export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex" };
 
 /** Muskelgruppen, Gelenke, Räume und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
 export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar", "raum", "tasten"].includes(struktur.typ);
@@ -403,6 +403,13 @@ export function zeilenAus(r, feld) {
     for (const g of r.getroffen) z.push({ art: "getroffen", text: g.begriff });
     for (const f of r.fehlt) z.push({ art: "luecke", text: `Möglich: ${f.begriff}` });
     for (const w of r.rest ?? []) z.push({ art: "weitere", text: `Außerdem: ${w.begriff}` });
+    if (r.notiz) z.push({ art: "weitere", text: r.notiz });
+    return z;
+  }
+  if (["kennmuskel", "reflex"].includes(feld)) {
+    const auch = r.sicher ? r.rest : r.fehlt.slice(1);
+    z.push(r.sicher ? { art: "getroffen", text: r.getroffen.map((g) => g.begriff).join(", ") } : { art: "luecke", text: `Richtig ist: ${r.fehlt[0].begriff}` });
+    if (auch.length) z.push({ art: "weitere", text: `Möglich auch: ${auch.map((x) => x.begriff).join(", ")}` });
     if (r.notiz) z.push({ art: "weitere", text: r.notiz });
     return z;
   }
