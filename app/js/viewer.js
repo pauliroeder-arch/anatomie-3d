@@ -515,6 +515,16 @@ class Viewer {
       unten = Math.max(unten, this.container.clientHeight - pruefOben + 8);
       verdeckt = true;
     }
+    // Startbildschirm: frei ist der Teil über den Knöpfen (quer stehen sie daneben, das regelt --frei-rechts).
+    const wahl = document.getElementById("startseite-wahl");
+    if (wahl?.offsetHeight) {
+      const flaeche = this.container.getBoundingClientRect();
+      const rahmen = wahl.getBoundingClientRect();
+      if (rahmen.left < flaeche.left + flaeche.width / 2) {
+        unten = Math.max(unten, flaeche.bottom - rahmen.top + 8);
+        verdeckt = true;
+      }
+    }
     // Handy hoch: Das Ebenen-Blatt liegt über dem Dock und deckt unten einen Teil der Bühne ab.
     const blatt = this.#blatt();
     const legende = this.#legende();
@@ -551,6 +561,12 @@ class Viewer {
   aktualisiereRand() {
     this.#wendeFreiAn();
     this.zeichneBald();
+  }
+
+  /** Der freie Teil hat sich geändert (Startbildschirm zu), die Kamera bleibt: Ausschnitt neu bestimmen. */
+  aktualisiereFrei() {
+    this.#frei = this.#freiBereich();
+    this.aktualisiereRand();
   }
 
   /** Ganzes Modell, schräg von vorne. */

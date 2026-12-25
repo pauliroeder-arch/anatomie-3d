@@ -119,7 +119,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
 
   // ---------- Chip ----------
   function zeichneChip(d) {
-    const text = d.faellig.length ? `Heute: ${d.faellig.length} fällig` : d.hatDaten ? "Heute: nichts fällig" : "Heute · Los geht’s";
+    const text = d.faellig.length ? `Üben: ${d.faellig.length} fällig` : d.hatDaten ? "Üben: nichts fällig" : "Üben · Los geht’s";
     const teile = [text, `Tagesziel ${d.stand.antworten} von ${d.stand.ziel}`];
     if (d.serie.tage > 0) teile.push(serienText(d.serie));
     chip.setAttribute("aria-label", teile.join(", "));
@@ -127,7 +127,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     r.removeAttribute("role");
     r.setAttribute("aria-hidden", "true");
     r.removeAttribute("aria-label");
-    const kurz = bau("span", "heute-chip-kurz", d.faellig.length || d.hatDaten ? String(d.faellig.length) : "Heute");
+    const kurz = bau("span", "heute-chip-kurz", d.faellig.length || d.hatDaten ? String(d.faellig.length) : "Üben");
     if (d.faellig.length || d.hatDaten) kurz.append(bau("span", "heute-chip-wort", " fällig")); // fällt weg, wenn es eng wird
     const kinder = [r, bau("span", "heute-chip-text", text), kurz];
     if (d.serie.tage > 0) {
@@ -440,7 +440,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     if (zuletztId) fortschritt.merkeZuletzt("quiz", zuletztId);
     // Nach dem Ende (Stapelende oder Abbrechen) zurück zu Heute: Quiz aus, Blatt auf
     atlas.quiz.setzeRundenEnde?.({
-      text: "Zurück zu Heute",
+      text: "Zurück zu Quiz und Üben",
       beiEnde: () => {
         if (el("quiz-an").checked) {
           el("quiz-an").checked = false;
@@ -598,20 +598,25 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   const handyHoch = fenster.matchMedia?.("(max-width: 699.98px) and (min-height: 501px)"); // Chip steht in der Kopfzeile
   const kopfZeile = dokument.querySelector(".titelzeile");
   const sichtbar = (c) => c && !c.hidden && c.offsetParent !== null;
+  /** Reicht der Inhalt in den rechten Innenabstand? `scrollWidth` merkt erst, wenn er ganz hinausragt. */
+  const zuEng = () => {
+    const letztes = [...chip.children].filter((k) => k.offsetWidth).at(-1);
+    return Boolean(letztes) && letztes.getBoundingClientRect().right > chip.getBoundingClientRect().right - Math.min(10, parseFloat(getComputedStyle(chip).paddingRight)) + 1;
+  };
   function ordneChips() {
     const imKopf = Boolean(handyHoch?.matches && kopfZeile);
     const imChips = Boolean(!imKopf && phoneHoch?.matches && chips);
     const ziel = imKopf ? kopfZeile : imChips ? chips : kopfOrt;
     if (chip.parentElement !== ziel) ziel.append(chip);
-    chip.classList.remove("kompakt", "ohne-serie", "ohne-wort", "nur-ring");
+    chip.classList.remove("kompakt", "ohne-serie", "ohne-wort", "ohne-ring", "nur-ring");
     let zeilen = 1;
     const andere = ["isoliert", "region-chip"].some((id) => sichtbar(el(id)));
     if (imKopf && sichtbar(chip)) {
       // Kopfzeile: erst voller Text, passt er nicht in die Spalte neben Lupe und Quiz, Ring + Zahl.
       const text = chip.querySelector(".heute-chip-text");
       if (text && text.scrollWidth > text.clientWidth + 1) chip.classList.add("kompakt");
-      // Schmale Bildschirme: erst fällt die Serie weg, dann das Wort, dann die Zahl; Vorlesehilfen lesen weiter alles (aria-label).
-      for (const stufe of ["ohne-serie", "ohne-wort", "nur-ring"]) if (chip.scrollWidth > chip.clientWidth + 1) chip.classList.add(stufe);
+      // Schmale Bildschirme: erst fällt die Serie weg, dann der Ring, dann „fällig“; „Üben“ ganz ohne Platz: nur der Ring. Vorlesehilfen lesen weiter alles (aria-label).
+      for (const stufe of ["ohne-serie", "ohne-ring", "ohne-wort", "nur-ring"]) if (zuEng()) chip.classList.add(stufe);
     } else if (imChips && sichtbar(chip)) {
       const umbricht = () => {
         const alle = [...chips.children].filter(sichtbar);
@@ -648,5 +653,10 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   ordneChips();
   zeichne(); // sofort mit dem, was lokal da ist; nach `bereit` noch einmal mit dem gespeicherten Stand
 
-  return { oeffne, schliesse, offen: () => offen, zeichne, startRunde };
+  /** Für den Startbildschirm. */
+  const stand = () => {
+    const d = lies();
+    return { faellig: d.faellig.length, hatDaten: d.hatDaten };
+  };
+  return { oeffne, schliesse, offen: () => offen, zeichne, startRunde, stand };
 }

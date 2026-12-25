@@ -23,10 +23,17 @@ async function oeffne(t, optionen) {
   return geoeffnet;
 }
 
-test("Willkommen kommt einmal, vor der Gesten-Hilfe, und ist im Info-Dialog wieder aufrufbar", { timeout: 90_000 }, async (t) => {
-  const { seite, konsolenfehler } = await oeffne(t, { willkommen: { willkommenNach: 50 } });
+test("Willkommen kommt nicht mehr von selbst; aus dem Info-Dialog des Startbildschirms ist es aufrufbar und führt ins Modell", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { willkommen: true });
   const blatt = seite.locator("#willkommen");
-  await blatt.waitFor({ state: "visible", timeout: 8000 });
+  const start = seite.locator("#startseite");
+  assert.equal(await start.isVisible(), true, "der Startbildschirm empfängt");
+  await seite.waitForTimeout(900);
+  assert.equal(await blatt.isVisible(), false);
+  await seite.locator("#startseite-info").click();
+  assert.match(await seite.locator("#version").innerText(), /\S/);
+  await seite.locator("#willkommen-nochmal").click();
+  await blatt.waitFor({ state: "visible" });
   assert.match(await blatt.innerText(), /Physiotherapie-Ausbildung/);
   assert.match(await blatt.innerText(), /Bewegungsapparat in 3D.*Ursprung, Ansatz, Innervation und Funktion/s);
   assert.doesNotMatch(await blatt.innerText(), /Becken|Wirbelsäule/);
@@ -34,26 +41,28 @@ test("Willkommen kommt einmal, vor der Gesten-Hilfe, und ist im Info-Dialog wied
   assert.equal(await seite.locator("#gesten").isHidden(), true, "Gesten-Hilfe wartet");
   await seite.locator("#willkommen-zu").click();
   await blatt.waitFor({ state: "hidden" });
+  assert.equal(await start.isVisible(), true, "✕ führt dahin zurück, wo man war");
+  await seite.locator("#startseite-info").click();
+  await seite.locator("#willkommen-nochmal").click();
+  await seite.locator("#willkommen-los").click();
+  assert.equal(await start.isVisible(), false, "„Los geht’s“ führt ins Modell");
   await seite.reload();
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await seite.waitForTimeout(600);
-  assert.equal(await blatt.isVisible(), false, "nur einmal");
-  await seite.locator("#quellen-knopf").click();
-  assert.match(await seite.locator("#version").innerText(), /\S/);
-  await seite.locator("#willkommen-nochmal").click();
-  await blatt.waitFor({ state: "visible" });
+  assert.equal(await start.isVisible(), true, "der Startbildschirm kommt jedes Mal");
+  assert.equal(await seite.locator("#startseite-neu").isVisible(), false, "der Hinweis nur beim ersten Mal");
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Willkommen: localStorage wirft, App läuft; Quiz an: kein Willkommen", { timeout: 90_000 }, async (t) => {
+test("Ohne Speicher (localStorage wirft) kommt der Startbildschirm trotzdem und lässt sich schließen", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
-    willkommen: { willkommenNach: 400 },
+    willkommen: true,
     vorher: (s) =>
       s.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new DOMException("gesperrt", "SecurityError"); } })),
   });
-  await seite.evaluate(() => window.__atlas.quiz?.setzeAn(true));
-  await seite.waitForTimeout(1200);
-  assert.equal(await seite.locator("#willkommen").isVisible(), false);
+  assert.equal(await seite.locator("#startseite-neu").isVisible(), true);
+  await seite.locator("#startseite-modell").click();
+  assert.equal(await seite.locator("#startseite").isVisible(), false);
+  assert.equal(await seite.locator("#haus-knopf").isVisible(), true);
 });
 
 test("Rückmeldung im Info-Dialog landet anonym in der Sammlung; ohne Datenbank fehlt der Abschnitt", { timeout: 90_000 }, async (t) => {

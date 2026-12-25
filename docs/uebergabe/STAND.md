@@ -27,7 +27,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
 ### Fertig im Branch, wartet auf ein Ja (25.12., nachmittags)
-TESTSTAND
+**Commit `7b40e09`** (das und nur das ginge mit dem Ja live). npm 685/685, Python 599/599, e2e 729 in 56 Dateien grün: voller Lauf 728 grün, einer rot wegen einer überholten Testerwartung (`8155578`), mit ihr einzeln wiederholt grün. Auf einem echten iPhone ungetestet.
 - **Prüfungsfrage „Worin unterscheiden sich …?“** (Entwurf `docs/superpowers/specs/2026-12-25-worin-unterscheiden-design.md`, `app/js/paarfragen.js`): 32 ähnliche Muskelpaare, ab 10 Minuten bei jedem zweiten Mal, ab 15 immer; eigene Verwechslungen gehen vor. Selbsturteil. Pectoralis major/minor und Subscapularis/Infraspinatus fehlen bewusst (verdecken sich aus jeder Richtung).
 - **Übung „Rechts oder links?“** (Entwurf `docs/superpowers/specs/2026-12-25-rechts-oder-links-design.md`, `app/js/seiten.js`, `seitenblatt.js`, `viewer.js`: `stelleFrei`/`setzeHeim`): zehn Knochen, einzeln und zufällig gedreht; zur Auflösung gleitet der Knochen an seinen Platz. Start über „Heute“ → Kapitel. Eigene Karten `seite:…` im Lernstand.
 - **Ganze Gelenke:** oberes und unteres Sprunggelenk, proximales Handgelenk, Iliosakralgelenk (`EIGENE` in `app/js/gelenkfragen.js`, Bänder nach DocCheck).
@@ -37,12 +37,14 @@ TESTSTAND
 - **Räume im Prüfungsgespräch** (Entwurf `docs/superpowers/specs/2026-12-25-raeume-design.md`, `app/js/raumfragen.js`): laterale und mediale Achsellücke, Kniekehle, Trigonum femorale, Ellenbeuge. „Was begrenzt …?“, dann „Was zieht hindurch?“ mit Nerven und Gefäßen (`gefaesse.nurDiese`). Ab 15 Minuten immer, bei 10 Minuten jedes zweite Mal, wenn weder Gelenk noch Muskelpaar dran ist. **Karpaltunnel und Skalenuslücke fehlen**, weil dort das Modell nicht stimmt (Retinaculum flexorum reicht zu weit nach oben, Plexus brachialis teils hinter dem M. scalenus medius).
 - **Übungen stellen Region, Karte und Blick wieder her** (`app/js/lage.js`, für Tasten, Ursprung und Ansatz, Rechts oder links, „Wer bin ich?“), auch nach „Noch eine Runde“; die Tast-Übung bleibt dabei beim gewählten Kapitel. Prüfung über ein Gelenk, das die gewählte Region ausblendet, zeigt es trotzdem. KI-Rückmeldung zu Listenfragen bekommt die Lösung mit.
 - **Kleinstes iPhone:** Fragen und Auswahl der mündlichen Prüfung waren rechts abgeschnitten, das ✕ zusammengedrückt.
-- Idee für später: iPad quer, die Spalte neben dem Prüfungsblatt ist leer.
+- Fund für später: iPad quer und Desktop: Prüfungs- und Vergleichsblatt liegen über dem Modell, die Spalte rechts daneben ist leer. Idee: ab 900 px Breite das Blatt in die Spalte setzen.
 
 ### Nächstes Paket (nach `7b40e09`, gehört nicht zur Freigabe-Frage vom 25.12.)
 - **Karten von Th12 und L1 bis L5** hatten nur „nicht im Skript“, jetzt Merkmale nach DocCheck (Zusammenfassung, Abschnitt „Lendenwirbel“).
 - **Prüfungsfrage „Aus welchem Abschnitt der Wirbelsäule stammt dieser Wirbel?“** (Entwurf `docs/superpowers/specs/2026-12-25-wirbelfragen-design.md`, `app/js/wirbelfragen.js`): danach „Woran erkennen Sie das?“ und Bänder bzw. Bewegungssegment. Kommt an der Stelle eines Raums. Gezeigt werden nur C3–C6, Th5–Th7, L3–L4 (an den anderen sieht man die Merkmale im Modell nicht oder sie sind untypisch).
-- **Offen vor der Freigabe:** voller Browser-Testlauf für diesen Stand (npm 691/691, Python 600/600, die neuen und die Raum-Tests sind grün).
+- **Helleres Liquid Glass** (Wunsch vom 25.12.): Werte in `app/index.html` (`--glas`, Filter an zwei Stellen, Schriftfarben angehoben, `--eis` für Schrift, `--eis-voll` für Flächen). `e2e/glas.test.mjs` prüft die Lesbarkeit auch vor hellem Knochen.
+- **Startbildschirm A** (Wunsch vom 25.12., Entwurf und Bauplan `2026-12-25-startbildschirm`, `app/js/startseite.js`, `e2e/startseite.test.mjs`): **Schritt 1 gebaut** (drei Glasknöpfe, Haus-Knopf, das automatische Willkommen entfällt, „Heute“ heißt „Quiz und Üben“). Offen: Schritt 2 (Inhalt von „Quiz und Üben“ in Gruppen), Schritt 3 („Erklärungen“ mit dem Patellarsehnenreflex; bis dahin bleibt der Knopf verborgen).
+- **Offen vor der Freigabe:** voller Browser-Testlauf für diesen Stand (npm 691/691, Python 600/600; Startseite, Willkommen, Direktlink, Kopfleiste, Glas, Wirbel und Räume sind einzeln grün). Bilder vom Glas und vom Startbildschirm zeigen.
 
 ### Live seit 25.12., 14:43 Uhr (Ja „Beides live stellen“, damit verbraucht)
 Aus Commit `503ac8e` (wie `e43bcb5`, dazu nur die Quelle in `LIZENZEN.txt`). Webseite per Prüfsumme und im Handy-Browser geprüft; Artifact aktualisiert, danach nicht geöffnet.

@@ -89,7 +89,7 @@ const ringZahl = (seite) => seite.locator("#heute .heute-oben .ring").getAttribu
 
 test("Erstbesuch: Chip „Los geht’s“, aber kein offenes Heute-Blatt", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, { speicher: false });
-  assert.match(await chipLabel(g.seite), /^Heute · Los geht’s/);
+  assert.match(await chipLabel(g.seite), /^Üben · Los geht’s/);
   assert.equal(await g.seite.locator("#heute").isHidden(), true);
   assert.equal(await g.seite.locator("#heute-chip").getAttribute("aria-expanded"), "false");
   sauber(g);
@@ -101,7 +101,7 @@ test("Wiederkehrende: Chip zeigt Fälliges und Serie; Blatt öffnet und schließ
     dokument: { version: 1, geschafft: [KEY(KNOCHEN[0])], karten: karten([[KNOCHEN[0], 2, HEUTE], [KNOCHEN[1], 2, HEUTE]]), heute: { ziel: 10, zielZ: 1, log: Object.fromEntries(tage) } },
   });
   const { seite } = g;
-  assert.match(await chipLabel(seite), /^Heute: (\d+) fällig.*3 Tage/);
+  assert.match(await chipLabel(seite), /^Üben: (\d+) fällig.*3 Tage/);
   assert.equal(await seite.locator("#heute").isHidden(), true);
   await oeffneBlatt(seite);
   assert.equal(await seite.locator("#heute-chip").getAttribute("aria-expanded"), "true");
@@ -130,7 +130,7 @@ test("Wiederholen startet die fällige Runde (nur Fällige, auch ohne eingeschal
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE], [KNOCHEN[1], 1, HEUTE - 2], [KNOCHEN[2], 3, HEUTE + 3]]) } });
   const { seite } = g;
   const fallig = new Set([KEY(KNOCHEN[0]), KEY(KNOCHEN[1])]);
-  assert.match(await chipLabel(seite), /^Heute: 2 fällig/);
+  assert.match(await chipLabel(seite), /^Üben: 2 fällig/);
   await oeffneBlatt(seite);
   assert.equal(await seite.locator("#heute-wiederholen").innerText(), "Wiederholen · 2 fällig");
   await seite.locator("#heute-wiederholen").click();
@@ -299,7 +299,7 @@ test("Querformat und Tablet: Blatt ohne waagerechtes Scrollen, Tippflächen ≥ 
   }
 });
 
-test("Viele fällig: Knopf „Wiederholen · 10 von N“; Stapelende bietet „Zurück zu Heute“ (Quiz aus, Blatt auf)", { timeout: 120_000 }, async (t) => {
+test("Viele fällig: Knopf „Wiederholen · 10 von N“; Stapelende bietet „Zurück zu Quiz und Üben“ (Quiz aus, Blatt auf)", { timeout: 120_000 }, async (t) => {
   // N > 10 Fällige geht mit acht Knochen nicht: der Text ist reine Logik, hier mit 8 Fälligen „fällig“, danach das Ende
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten(KNOCHEN.slice(0, 2).map((s) => [s, 2, HEUTE])) } });
   const { seite } = g;
@@ -311,7 +311,7 @@ test("Viele fällig: Knopf „Wiederholen · 10 von N“; Stapelende bietet „Z
     await antworte(seite);
   }
   await seite.locator("#karte").getByText("Beim ersten Versuch richtig: 2 von 2").waitFor();
-  await seite.locator("#karte").getByRole("button", { name: "Zurück zu Heute" }).click();
+  await seite.locator("#karte").getByRole("button", { name: "Zurück zu Quiz und Üben" }).click();
   await seite.locator("#heute.da").waitFor();
   assert.equal(await seite.locator("#quiz-an").isChecked(), false);
   assert.equal(await seite.locator("#heute-chip").isVisible(), true);
@@ -582,7 +582,7 @@ test("Wenig Zeit? 3 Fragen: kurze Runde, „Weiter üben (3)“ danach; am selbe
   await seite.locator("#heute-kurz", { hasText: "Wenig Zeit? 3 Fragen" }).click();
   for (let i = 0; i < 3; i++) await antworte(seite);
   await seite.getByRole("button", { name: "Weiter üben (3)" }).waitFor();
-  await seite.getByRole("button", { name: "Zurück zu Heute" }).click();
+  await seite.getByRole("button", { name: "Zurück zu Quiz und Üben" }).click();
   await seite.locator("#heute-inhalt .heute-haupt").waitFor();
   assert.equal(await seite.locator("#heute-kurz").count(), 0);
 });

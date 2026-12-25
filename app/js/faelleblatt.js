@@ -436,7 +436,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     const reihe = bau("div", "faelle-reihe");
     reihe.append(
       knopf("Neue Auswahl", "faelle-haupt", zeichneWahl, { id: "faelle-neu" }),
-      knopf("Zurück zu Heute", "faelle-leise-knopf", () => {
+      knopf("Zurück zu Quiz und Üben", "faelle-leise-knopf", () => {
         schliesse({ fokus: false });
         atlas.heute?.oeffne();
       }),

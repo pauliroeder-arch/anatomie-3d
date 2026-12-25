@@ -103,7 +103,7 @@ export function erstelleTerminblatt({ dokument, fortschritt, heuteTag, umfang })
     const brauchbar = e.tag !== null && e.tag >= heute;
     sichern.disabled = !brauchbar;
     if (!brauchbar) {
-      vorschau.textContent = datum.value ? "Dieses Datum ist schon vorbei." : "Wähle das Datum, dann teilt „Heute“ den Stoff auf die Tage auf.";
+      vorschau.textContent = datum.value ? "Dieses Datum ist schon vorbei." : "Wähle das Datum, dann teilt die App den Stoff auf die Tage auf.";
       return;
     }
     const { neu, faellig } = umfang(e);

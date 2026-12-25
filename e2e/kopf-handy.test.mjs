@@ -41,7 +41,7 @@ for (const [name, g] of Object.entries(GERAETE)) {
     assert.equal(lupe, g.handy);
     assert.equal(await seite.locator("#suche").isVisible(), !g.handy);
     if (g.handy) {
-      const ids = ["#suche-knopf", "#heute-chip", ".quiz-schalter", "#quellen-knopf"];
+      const ids = ["#haus-knopf", "#suche-knopf", "#heute-chip", ".quiz-schalter", "#quellen-knopf"];
       const k = {};
       for (const id of ids) k[id] = await kasten(seite, id);
       assert.ok(k["#suche-knopf"].w >= 44 && k["#suche-knopf"].h >= 44, "Lupe kleiner als 44 px");

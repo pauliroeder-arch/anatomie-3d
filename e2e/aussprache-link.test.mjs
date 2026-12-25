@@ -155,23 +155,23 @@ test("Direktlink: Unbekanntes und Fehlerhaftes wird still übergangen, nichts da
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Direktlink: beim ersten Besuch schiebt sich kein Willkommen vor die Karte", { timeout: 120_000 }, async (t) => {
-  const { seite } = await oeffne(t, "#s=femur-r", { willkommen: { willkommenNach: 50 }, vorher: (s) => s.addInitScript(() => localStorage.clear()) });
+test("Direktlink: es schiebt sich kein Startbildschirm vor die Karte", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, "#s=femur-r", { willkommen: true, vorher: (s) => s.addInitScript(() => localStorage.clear()) });
   await seite.locator("#karte").waitFor({ state: "visible" });
   await seite.waitForTimeout(400);
-  assert.equal(await seite.evaluate(() => document.getElementById("willkommen").open), false);
+  assert.equal(await seite.locator("#startseite").isVisible(), false);
   // Gegenprobe: ohne Link kommt es.
   await seite.goto("about:blank");
   await seite.goto(server.url);
-  await seite.locator("#willkommen[open]").waitFor({ state: "visible" });
+  await seite.locator("#startseite").waitFor({ state: "visible" });
 });
 
-test("Direktlink ins Leere: beim ersten Besuch kommt das Willkommen trotzdem", { timeout: 120_000 }, async (t) => {
-  const { seite } = await oeffne(t, "#s=gibtsnicht", { willkommen: { willkommenNach: 50 }, vorher: (s) => s.addInitScript(() => {
+test("Direktlink ins Leere: dann kommt der Startbildschirm", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, "#s=gibtsnicht", { willkommen: true, vorher: (s) => s.addInitScript(() => {
     localStorage.clear();
     localStorage.setItem("atlas.gesten.gesehen", "1");
   }) });
-  await seite.locator("#willkommen[open]").waitFor({ state: "visible", timeout: 5000 });
+  await seite.locator("#startseite").waitFor({ state: "visible", timeout: 5000 });
 });
 
 test("Direktlink mitten in der mündlichen Prüfung: die Frage bleibt frei; in der Übersicht danach öffnet er", { timeout: 120_000 }, async (t) => {

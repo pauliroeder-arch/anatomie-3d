@@ -17,6 +17,7 @@ import { erstelleFaelleblatt } from "./faelleblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
 import { erstelleWillkommen } from "./willkommen.js";
+import { erstelleStartseite } from "./startseite.js";
 import { verbindeInfo } from "./info.js";
 import { erstelleStart } from "./start.js";
 import { erstelleVerlauf } from "./verlauf.js";
@@ -510,8 +511,9 @@ function waehleUeberall(id, wahl) {
 /** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz und in der Prüfung (es wäre womöglich die Lösung). */
 function oeffneLink(id) {
   if (!nachId.has(id) && !ausZusatz(id)) {
-    if (atlas.kamPerLink) willkommen.planeErsten(); // keine Karte, die Vorrang hätte
+    const ohneZiel = atlas.kamPerLink;
     atlas.kamPerLink = false;
+    if (ohneZiel) atlas.startseite.zeigeErste(); // der Link führt zu nichts: dann der Startbildschirm
   } else if (!atlas.quiz?.an() && !atlas.pruefung?.laeuft()) waehleUeberall(id);
 }
 ui.verbindeZurueck({ zurueck: () => geheZurueck() });
@@ -635,8 +637,23 @@ const zustand = new Promise((weiter) => {
   else weiter(hot?.data ?? {});
 });
 
+/** Vor dem Startbildschirm: Übungen und Blätter enden wie über ihren eigenen Knopf (beantwortet ist gespeichert). */
+function beendeAlles() {
+  ansaetze.beende();
+  for (const uebung of [tasten, ansatzuebung, werbinich, seitenuebung]) if (uebung.aktiv()) uebung.beende();
+  if (bewegung.offen()) bewegung.schliesse();
+  touren.beende();
+  if (atlas.vergleich?.offen()) atlas.vergleich.schliesse({ fokus: false });
+  for (let i = 0; i < 8 && rueckweg.offene().some((ebene) => ebene !== "karte"); i += 1) rueckweg.schliesseOberste();
+}
+const startseite = erstelleStartseite({ atlas, beendeAlles });
+atlas.startseite = startseite;
+fortschritt.beiAenderung(() => startseite.aktualisiere());
+
 atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen, gefaesseGeladen, faszienGeladen, weiblichGeladen]).then(([, , daten]) => {
+  if (daten?.auswahl || daten?.kamera) startseite.schliesse({ karte: false }); // neue Version im offenen Fenster: dort weiter
   stelleWiederHer(daten);
+  startseite.aktualisiere();
   // Wer während des Ladens schon selbst etwas gewählt hat, behält es.
   if (atlas.auswahl()) linkEingang.verwirf();
   linkEingang.oeffne(oeffneLink);
@@ -1015,10 +1032,10 @@ async function ladeAnsicht() {
       else ui.zeigeFehler(new Error("WebGL-Kontext verloren"));
     });
     ui.modellFertig();
+    atlas.startseite.zeigeErste(); // vor dem Ende der Zeichnung: Suche und Dock blitzen nicht erst auf
     engstellen.aktualisiere(); // ein vor der Ansicht gewählter Nerv bekommt jetzt seine Marker
     start.fertig();
     orientierung.starte();
-    willkommen.planeErsten();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
     quizFreigeben();

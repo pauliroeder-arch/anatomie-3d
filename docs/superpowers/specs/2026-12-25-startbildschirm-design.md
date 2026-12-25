@@ -1,4 +1,4 @@
-# Startbildschirm mit drei Bereichen (Entwurf, noch nicht freigegeben)
+# Startbildschirm mit drei Bereichen (A gewählt am 25.12., im Liquid-Glass-Look)
 
 **Wunsch vom 25.12.:** Am Anfang ein Startbildschirm, auf dem man wählt, was man machen will: nur das Anatomiemodell, Quiz, und Erklärungen (Funktionen einzelner Organe, Abläufe, Proteinsynthese und Ähnliches) „wie so ein kleines Video“. Ziel: mehr Struktur.
 
@@ -22,7 +22,7 @@ Bild: `bilder/2026-12-25-startbildschirm.jpg`
 | Dafür | ein klarer nächster Schritt, lädt nichts zusätzlich, passt auch aufs kleinste iPhone | anschaulicher |
 | Dagegen | weniger bunt | alle drei gleich laut, braucht mehr Höhe, drei Bilder machen die Seite größer |
 
-**Empfehlung: A.**
+**Gewählt: A**, mit demselben Glas wie der Rest der App; das Modell scheint durch. Dazu wird das Glas überall heller und durchsichtiger (Wunsch vom 25.12.).
 
 ## Verhalten (gilt für beide)
 - Erscheint beim Öffnen. Direktlinks und Prüfungs-Links gehen weiter sofort an ihr Ziel.
@@ -40,4 +40,4 @@ Nur aus belegten Quellen oder dem Skript, jede Zeile mit Quelle, wie bei der ers
 3. Jeder weitere Film einzeln, mit eigenem Inhaltsentwurf.
 
 ## Offen
-- A oder B?
+- Nichts. Vor dem Live-Stellen Bilder zeigen.
