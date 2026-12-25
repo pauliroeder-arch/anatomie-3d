@@ -286,6 +286,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       const da = kacheln.filter(Boolean);
       if (!da.length) return null;
       const arten = bau("div", "heute-arten");
+      arten.setAttribute("role", "group");
+      arten.setAttribute("aria-label", titel);
       for (const { name, titel: text, sub, klasse, aktion, ebene } of da) {
         const k = zeile({ titel: bau("strong", "", text), sub, ebene, klasse: `heute-art ${klasse}`, name, aktion });
         k.setAttribute("aria-label", `${text} üben, ${sub}`);

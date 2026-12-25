@@ -1,5 +1,5 @@
 // Quiz „Tippe auf …“: ganze Figur zwischen Kopfleiste und Quizkarte, Knöpfe Kopf/Arm/Rumpf/Bein, „Weiß ich nicht“ von
-// Anfang an; „Heute“: die Übungsarten sind ohne Scrollen zu sehen. iPhone SE bis iPad quer.
+// Anfang an; „Quiz und Üben“: Die Übungen stehen in drei Gruppen, „Für die Prüfung“ ist ohne Scrollen zu sehen. iPhone SE bis iPad quer.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -261,33 +261,43 @@ test("Nerv: nach „Weiß ich nicht“ verrät der Muskel-Schritt nichts; „Fer
   }
 });
 
+// Die Übungen stehen in drei Gruppen. „Für die Prüfung“ ist überall ohne Scrollen zu sehen, der Rest, sobald das Gerät hoch genug ist.
+const GRUPPEN = {
+  "Für die Prüfung": ["Mündliche Prüfung", "Fälle"],
+  "Am Modell zeigen": ["Ursprung & Ansatz", "Rechts oder links?", "Tasten", "Bewegungen"],
+  Spielen: ["Wer bin ich?", "Körper-Puzzle"],
+};
+const SOFORT_DA = { "iPhone 15 quer": 1, "iPhone SE hoch": 2 }; // so viele Gruppen ganz, sonst alle drei
 for (const geraet of Object.keys(GERAETE)) {
-  test(`Heute: vier Übungsarten ohne Scrollen sichtbar, Serie in einer Zeile (${geraet})`, { timeout: 120_000 }, async (t) => {
+  test(`Quiz und Üben: drei Gruppen, „Für die Prüfung“ ohne Scrollen sichtbar, Serie in einer Zeile (${geraet})`, { timeout: 120_000 }, async (t) => {
     const g = await oeffne(t, geraet);
     const { seite } = g;
-    await seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.faelle?.liste().length && window.__atlas.bewegung?.liste().length);
+    await seite.waitForFunction(() => { const a = window.__atlas; return a.tasten?.liste().length && a.faelle?.liste().length && a.bewegung?.liste().length && a.ansatzuebung?.liste().length && a.seitenuebung?.kapitel().length && a.werbinich?.vorrat().length && a.puzzle?.bereit(); });
     await seite.locator("#heute-chip").tap();
     await seite.locator("#heute.da").waitFor();
-    const arten = seite.locator("#heute").getByRole("group", { name: "Übungsarten" });
-    const mass = await arten.getByRole("button").evaluateAll((knoepfe) => {
-      const kasten = document.getElementById("heute-inhalt").getBoundingClientRect();
-      return knoepfe.map((k) => {
-        const r = k.getBoundingClientRect();
-        return { text: k.querySelector("strong").textContent, x: Math.round(r.left), y: Math.round(r.top), sichtbar: r.top >= kasten.top && r.bottom <= kasten.bottom + 1, gross: r.width >= 44 && r.height >= 44, schmal: k.scrollWidth > k.clientWidth + 1 };
+    for (const [i, [gruppe, namen]] of Object.entries(GRUPPEN).entries()) {
+      const arten = seite.locator("#heute").getByRole("group", { name: gruppe, exact: true });
+      const mass = await arten.getByRole("button").evaluateAll((knoepfe) => {
+        const kasten = document.getElementById("heute-inhalt").getBoundingClientRect();
+        return knoepfe.map((k) => {
+          const r = k.getBoundingClientRect();
+          return { text: k.querySelector("strong").textContent, x: Math.round(r.left), y: Math.round(r.top), sichtbar: r.top >= kasten.top && r.bottom <= kasten.bottom + 1, gross: r.width >= 44 && r.height >= 44, schmal: k.scrollWidth > k.clientWidth + 1 };
+        });
       });
-    });
-    assert.deepEqual(mass.map((m) => m.text), ["Mündliche Prüfung", "Tasten", "Fälle", "Bewegungen"]);
-    assert.ok(mass.every((m) => m.sichtbar && m.gross && !m.schmal), JSON.stringify(mass));
-    assert.deepEqual([new Set(mass.map((m) => m.x)).size, new Set(mass.map((m) => m.y)).size], [2, 2], `2×2: ${JSON.stringify(mass)}`);
+      assert.deepEqual(mass.map((m) => m.text), namen);
+      assert.ok(mass.every((m) => m.gross && !m.schmal), JSON.stringify(mass));
+      if (i < (SOFORT_DA[geraet] ?? 3)) assert.ok(mass.every((m) => m.sichtbar), `${gruppe} ohne Scrollen: ${JSON.stringify(mass)}`);
+      assert.deepEqual([new Set(mass.map((m) => m.x)).size, new Set(mass.map((m) => m.y)).size], [2, namen.length / 2], `zwei Spalten: ${JSON.stringify(mass)}`);
+      for (const name of namen) assert.equal(await arten.getByRole("button", { name: `${name} üben` }).count(), 1, name);
+    }
     const serie = await seite.locator("#heute .heute-serie").evaluate((e) => {
       const text = e.querySelector("span > span");
       return { hoehe: e.getBoundingClientRect().height, zeilen: text.getBoundingClientRect().height / 20, breit: text.scrollWidth - text.parentElement.clientWidth };
     });
     assert.ok(serie.hoehe <= 30 && serie.zeilen < 1.5 && serie.breit <= 0, `Serie ${JSON.stringify(serie)}`);
-    // Reihenfolge für Tastatur und Vorlesehilfe: Hauptknopf, kurzer Einstieg (nur vor der ersten Antwort des Tages), Übungsarten, dann der Rest
-    const reihe = await seite.locator("#heute-inhalt button").evaluateAll((k) => k.map((b) => b.dataset.fokus));
-    assert.deepEqual(reihe.slice(0, 6), ["neu", "kurz", "pruefung", "tasten", "faelle", "bewegung"], String(reihe.slice(0, 9)));
-    for (const name of [/^Mündliche Prüfung üben/, /^Tasten üben/, /^Fälle üben/, /^Bewegungen üben/]) assert.equal(await arten.getByRole("button", { name }).count(), 1, String(name));
+    // Reihenfolge für Tastatur und Vorlesehilfe: Lernauswahl, Hauptknopf, kurzer Einstieg (nur vor der ersten Antwort des Tages), Übungen, dann der Rest
+    const reihe = await seite.locator("#heute-inhalt :is(button, summary)").evaluateAll((k) => k.filter((b) => b.checkVisibility()).map((b) => b.dataset.fokus));
+    assert.deepEqual(reihe.slice(0, 11), ["auswahl", "neu", "kurz", "pruefung", "faelle", "ansaetze", "seiten", "tasten", "bewegung", "werbinich", "puzzle"], String(reihe.slice(0, 14)));
     sauber(g);
   });
 }
