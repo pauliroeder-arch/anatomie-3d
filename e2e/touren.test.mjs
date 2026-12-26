@@ -86,7 +86,7 @@ test("Touren: Start aus der Suche, Weiter und Zurück wählen die richtigen Stru
   await startePerSuche(seite, "hueftgelenk");
   await sichtbar(leiste(seite));
   assert.equal(await seite.locator("#suche").inputValue(), "", "Suchfeld bleibt leer");
-  assert.match(await leiste(seite).innerText(), new RegExp(`${x.titel}\\s*·?\\s*1 von ${x.schritte.length}`));
+  assert.match(await leiste(seite).innerText(), new RegExp(`${x.titel}\\s*,?\\s*1 von ${x.schritte.length}`));
   await schrittFertig(seite, x, 0);
   assert.equal((await ebenen(seite)).baender, false);
   assert.equal(await seite.locator("#tour-zurueck").isDisabled(), true, "am Anfang kein Zurück");

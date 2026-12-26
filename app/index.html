@@ -1604,7 +1604,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 .faelle.weg { opacity: 0; transform: translateY(28px); visibility: hidden; transition: none; }
 .faelle[data-phase="frage"] { max-height: 52svh; }
 .faelle[data-phase="ergebnis"] { max-height: 47svh; }
-@media (orientation: portrait) and (max-height: 700px) { .faelle[data-phase="frage"] { max-height: 61svh; } }
+@media (orientation: portrait) and (max-height: 700px) { .faelle[data-phase="frage"] { max-height: 60svh; } }
 .faelle[data-phase="frage"].sucht { max-height: min(70svh, 34rem); }
 .faelle-kopf { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; }
 .faelle-kopf h2 { flex: 1 1 auto; min-width: 0; margin: 0; font: 600 clamp(15px, 4.4vw, 18px)/1.2 var(--ui); text-wrap: balance; }
@@ -1617,6 +1617,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 .faelle-text { margin: 0; font: 400 17px/1.5 var(--ui); }
 .faelle-frage { margin: 0; font: 600 18px/1.35 var(--ui); color: var(--an); }
 .faelle-meldung { margin: 0; font-size: 14px; line-height: 1.35; color: var(--leise); }
+.faelle-meldung:empty { margin-top: -8px; } /* bleibt für Vorleser da, nimmt aber keinen Platz */
 .faelle-meldung[data-art="nein"] { color: #f0907e; font-weight: 600; }
 .faelle-gruppe { display: grid; gap: 8px; }
 .faelle-gruppe h3, .faelle-ergebnis h3 { margin: 0; font: 600 14px/1.25 var(--ui); color: var(--leise); }
