@@ -26,8 +26,14 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Als Nächstes: weniger KI-Look (Wunsch 25.12., nachts)
-- „Kannst du die Website/App unslopen, es sieht mir noch bisschen zu sehr nach AI aus“ und „Entferne bitte alle unnötigen Untertitel/Überschriften“. Liquid Glass bleibt (früherer Wunsch).
+### Fertig, wartet auf ein Ja: Klarer Look, Kennmuskeln, drei Filme (26.12., nachts)
+Wünsche vom 25.12.: „Kannst du die Website/App unslopen, es sieht mir noch bisschen zu sehr nach AI aus“ und „Entferne bitte alle unnötigen Untertitel/Überschriften“. Liquid Glass bleibt (früherer Wunsch).
+- **Klarer Look** (Entwurf `2026-12-26-klarer-look-design.md`): Farbe nur noch am Körper (Blau heißt: am Modell markiert). Je Blatt ein heller voller Knopf (`--voll`), Auswahl ist helleres Glas, zusammengehörige Knöpfe liegen in einer Fläche mit Haarlinien. Schrift des Geräts statt Google-Schriften, keine Versalien, keine Mittelpunkte und Gedankenstriche als Trenner. Unterzeilen nur, wenn sie etwas sagen, das sonst nirgends steht. Startbildschirm: drei Zeilen; „Quiz und Üben“: ein Block.
+- **Kennmuskeln** (Entwurf `2026-12-26-kennmuskeln-design.md`, `app/js/kennmuskeln.js`, `kennmuskelblatt.js`, `kennfragen.js`): Übung in „Quiz und Üben“ (Nervenwurzel, Kennmuskel, Reflex), Zeilen „Kennmuskel“ und „Reflex“ unter „mehr“ auf der Muskelkarte, dazu höchstens eine Frage in der mündlichen Prüfung („Nennen Sie den Kennmuskel für C6.“, danach der Reflex). Nach DocCheck und Wikipedia, Abweichungen stehen als Hinweis dabei. Gewertet wird nach Wortstämmen, weil „Trizepssehnenreflex“ bei zwei erlaubten Tippfehlern sonst als „Bizepssehnenreflex“ gälte.
+- **Namen auf der Karte** trennen an der Wortfuge (`app/js/wortfugen.js`: „sternocleido-mastoideus“), kürzere Wörter bleiben ganz. Der Browser trennte Latein sonst als „scale-nus“ oder ohne Strich.
+- **Drei neue Filme unter „Erklärungen“** (Entwürfe `2026-12-26-film-niere-design.md`, `-film-nerv-`, `-film-verdauung-`): „Wie die Niere filtert“, „Wie ein Nerv Signale leitet“, „Wie du Essen verdaust“, je acht Schritte nach DocCheck mit Quelle, danach eine kurze Übung. Jetzt acht Filme.
+- **Magen ohne Loch:** Z-Anatomy lässt vorn ein rundes Schaufenster von rund 5 cm. `fenster_zu` in `content/organe.toml` schließt es in der Wölbung der Wand (`pipeline/geometrie.py`, `fenster_schliessen`). Sonst ist das Organmodell gleich geblieben; ohne das Feld kommt bitgenau das alte heraus. Das neue Modell liegt schon als Asset beim Artifact, die Seite dort ist unverändert.
+- **Geprüft:** npm 814/814 auf `3a457bf` (Freigabe-Kandidat); voller Browser- und Python-Lauf auf diesem Stand läuft noch, erst danach fragen.
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
