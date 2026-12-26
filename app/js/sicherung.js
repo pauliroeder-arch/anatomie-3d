@@ -3,7 +3,7 @@
 // kein „zuletzt angesehen“, keine Technik-Merker.
 import { heuteKanon, normalisiereHeute, vereinigeHeute, ZAEHLER_TAGE, ZIELE } from "./heute.js";
 import { INTERVALLE, MAX_FACH, tagVon } from "./leitner.js";
-import { fragenVon } from "./eigenefragen.js";
+import { fragenVon, vereinigeFragen } from "./eigenefragen.js";
 
 export const KENNUNG = "lernatlas-lernstand";
 export const FORMAT = 1; // ein anderes Format bekommt eine höhere Zahl; ältere Fassungen der App lehnen es dann ab
@@ -115,7 +115,8 @@ export function vereinigeStand(da, datei) {
 }
 
 /** Was das Laden bewirkt, in Karten: `neu` und `aktualisiert` beim Zusammenführen; `nurHier` und `aelter` gingen beim
- *  Ersetzen verloren bzw. auf einen älteren Stand zurück. `gleich`: beide Stände sind derselbe. */
+ *  Ersetzen verloren bzw. auf einen älteren Stand zurück. `fragenNeu` und `fragenNurHier` (nur wenn es welche gibt): dasselbe für
+ *  eigene Fragen. `gleich`: beide Stände sind derselbe. */
 export function vergleiche(da, datei) {
   const hier = alleKarten(da);
   const dort = alleKarten(datei);
@@ -132,6 +133,13 @@ export function vergleiche(da, datei) {
     if ((b && gewinnt(b, a)) || (dortGeschafft.has(k) && !hierGeschafft.has(k))) v.aktualisiert++;
     if ((a && gewinnt(a, b)) || (hierGeschafft.has(k) && !dortGeschafft.has(k))) v.aelter++;
   }
+  const ids = (heute) => new Set(fragenVon(heute).map((f) => f.id));
+  const [fragenHier, fragenDort] = [ids(da.heute), ids(datei.heute)];
+  const zusammen = ids({ fragen: vereinigeFragen(da.heute.fragen, datei.heute.fragen) });
+  const fragenNeu = [...zusammen].filter((id) => !fragenHier.has(id)).length;
+  const fragenNurHier = [...fragenHier].filter((id) => !fragenDort.has(id)).length;
+  if (fragenNeu) v.fragenNeu = fragenNeu;
+  if (fragenNurHier) v.fragenNurHier = fragenNurHier;
   const ohneZuletzt = (h) => heuteKanon({ ...h, zuletzt: null });
   return { ...v, gleich: Object.values(v).every((n) => n === 0) && ohneZuletzt(da.heute) === ohneZuletzt(datei.heute) };
 }

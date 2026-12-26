@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ANZAHL, MAX_ANTWORT, MAX_FRAGE, MAX_FRAGEN, eigeneGespraeche, fragenVon, loescheFrage, normalisiereFragen, setzeFrage, vereinigeFragen } from "../app/js/eigenefragen.js";
 import { heuteKanon, heuteLeer, normalisiereHeute, vereinigeHeute } from "../app/js/heute.js";
-import { baueSicherung, istLeer, liesSicherung, vereinigeStand } from "../app/js/sicherung.js";
+import { baueSicherung, istLeer, liesSicherung, vereinigeStand, vergleiche } from "../app/js/sicherung.js";
+import { textErsetzen, textZusammen } from "../app/js/sicherungsblatt.js";
 
 const mit = (...fragen) => fragen.reduce((h, [frage, antwort = "", bereich = null], n) => setzeFrage(h, { frage, antwort, bereich }, 1000 + n), heuteLeer());
 
@@ -70,6 +71,21 @@ test("Sicherung: Fragen gehen mit, auch wenn noch nichts gelernt ist", () => {
   assert.equal(liesSicherung(JSON.stringify(zukunft), 20_000).stand.heute.fragen[0].z, 20_000, "falsch gestellte Uhr");
   assert.deepEqual(fragenVon(vereinigeStand({ geschafft: [], karten: {}, heute: heuteLeer() }, zurueck.stand).heute).length, 1);
   assert.ok(istLeer({ geschafft: [], karten: {}, heute: loescheFrage(heute, heute.fragen[0].id, 5000) }), "nur Gelöschtes ist kein Stand");
+});
+
+test("Sicherung laden: Was mit eigenen Fragen geschieht, steht vorher da", () => {
+  const stand = (heute) => ({ geschafft: [], karten: {}, heute });
+  const basis = mit(["Eins"]);
+  const hier = setzeFrage(basis, { frage: "Nur hier" }, 2000);
+  const datei = setzeFrage(basis, { frage: "Aus der Datei" }, 3000);
+  const v = vergleiche(stand(hier), stand(datei));
+  assert.deepEqual([v.fragenNeu, v.fragenNurHier, v.gleich], [1, 1, false]);
+  assert.equal(textZusammen(v), "Beim Zusammenführen: 1 eigene Frage kommt dazu. Nichts geht verloren.");
+  assert.equal(textErsetzen(v), "1 eigene Frage geht verloren.");
+  assert.equal(textErsetzen(vergleiche(stand(hier), stand(heuteLeer()))), "2 eigene Fragen gehen verloren.");
+  const geloescht = loescheFrage(basis, basis.fragen[0].id, 4000);
+  assert.equal(vergleiche(stand(geloescht), stand(basis)).fragenNeu, undefined, "hier später gelöscht: kommt nicht zurück");
+  assert.ok(vergleiche(stand(basis), stand(basis)).gleich);
 });
 
 test("Gespräche: Anzahl nach Dauer, nur passende Bereiche, als eigene Frage erkennbar", () => {

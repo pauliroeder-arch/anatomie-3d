@@ -1,6 +1,7 @@
 // „Lernstand sichern“ und „Lernstand laden“ in den Einstellungen: Datei teilen oder herunterladen, Datei (oder Text)
 // prüfen, vergleichen, zusammenführen oder ersetzen, einmal rückgängig. Nichts verlässt das Gerät, außer die Person teilt
 // die Datei selbst. Inhalte der Datei kommen nie als Markup in die Seite, nur Zahlen und ein Datum per textContent.
+import { fragenVon } from "./eigenefragen.js";
 import { MAX_ZEICHEN, abgelehnt, baueSicherung, dateiname, istLeer, liesSicherung, uebersicht, vereinigeStand, vergleiche } from "./sicherung.js";
 
 const FRISCH_MS = 3000; // so lange wartet der Vergleich auf den neuesten Stand aus der Datenbank
@@ -25,6 +26,7 @@ const STIL = `
 
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const karten = (n) => zahl(n, "Karte", "Karten");
+const fragen = (n) => zahl(n, "eigene Frage", "eigene Fragen");
 const satz = (teile) => (teile.length > 1 ? `${teile.slice(0, -1).join(", ")} und ${teile.at(-1)}` : teile[0]);
 
 /** Satz unter dem Vergleich: was „Zusammenführen“ bewirkt. */
@@ -33,6 +35,7 @@ export function textZusammen(v) {
   const teile = [];
   if (v.neu) teile.push(`${karten(v.neu)} ${v.neu === 1 ? "kommt" : "kommen"} dazu`);
   if (v.aktualisiert) teile.push(`${karten(v.aktualisiert)} ${v.aktualisiert === 1 ? "wird" : "werden"} aktualisiert`);
+  if (v.fragenNeu) teile.push(`${fragen(v.fragenNeu)} ${v.fragenNeu === 1 ? "kommt" : "kommen"} dazu`);
   return teile.length ? `Beim Zusammenführen: ${satz(teile)}. Nichts geht verloren.` : "Deine Karten hier sind schon auf dem neuesten Stand.";
 }
 
@@ -41,6 +44,7 @@ export function textErsetzen(v) {
   const teile = [];
   if (v.nurHier) teile.push(`${karten(v.nurHier)} ${v.nurHier === 1 ? "geht" : "gehen"} verloren`);
   if (v.aelter) teile.push(`${karten(v.aelter)} ${v.aelter === 1 ? "fällt" : "fallen"} auf einen älteren Stand zurück`);
+  if (v.fragenNurHier) teile.push(`${fragen(v.fragenNurHier)} ${v.fragenNurHier === 1 ? "geht" : "gehen"} verloren`);
   return teile.length ? `${satz(teile)}.` : "Dein Stand hier wird durch den aus der Datei ersetzt.";
 }
 
@@ -259,6 +263,8 @@ export function erstelleSicherung({ fortschritt, claude, dokument = document, fe
     };
     kopf.append(zeile("", "Datei", "Hier", "th"));
     koerper.append(zeile("Karten", dort.karten, hier.karten), zeile("davon geschafft", dort.geschafft, hier.geschafft), zeile("Übungstage", dort.tage, hier.tage));
+    const eigene = [geprueft.stand, da].map((stand) => fragenVon(stand.heute).length);
+    if (eigene.some(Boolean)) koerper.append(zeile("Eigene Fragen", ...eigene));
     tabelle.append(kopf, koerper);
     const datum = new Date(geprueft.gesichert).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" });
     const abbrechen = knopf("sicherung-abbrechen", "leise-knopf", v.gleich ? "Schließen" : "Abbrechen", () => {
