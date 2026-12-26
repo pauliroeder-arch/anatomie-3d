@@ -48,7 +48,7 @@ Wünsche vom 25.12.: „Kannst du die Website/App unslopen, es sieht mir noch bi
 - **Karten ohne „Abschnitt 4“-Verweise** (`app/js/text.js`, `ohneVerweis`, `36af47a`): nur in der Anzeige, die Inhalte bleiben gleich.
 - **Eigene Fragen:** Angefangenes bleibt beim Wechsel der App oder des Blatts erhalten (`6c4029b`).
 - **36 neue Gefäße** (Entwurf `2026-12-26-mehr-gefaesse-design.md`, `e5aed06`): Herzkranzgefäße, Aa. intercostales, thoracica interna, epigastricae, Truncus coeliacus und Mesenterialgefäße, Nierengefäße, Pfortader, Azygos, Schulterarterien, A. facialis, A. temporalis superficialis und mehr. Lage nachgemessen und wo nötig korrigiert, auch der N. pudendus (läuft jetzt im Alcock-Kanal). Neue Modelle liegen schon als Assets beim Artifact, die Seite dort ist unverändert.
-- **Geprüft:** npm 872/872, Python nur Gefäße und Nerven 86/86, Browser nur `hoerrunde`, `gefaesse` und „Eigene Fragen“. **Vor der nächsten Freigabe:** voller Browser- und Python-Lauf.
+- **Geprüft:** npm 872/872, Python 617/617 (`e5aed06`), Browser nur `hoerrunde`, `gefaesse` und „Eigene Fragen“. **Vor der nächsten Freigabe:** voller Browserlauf.
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
