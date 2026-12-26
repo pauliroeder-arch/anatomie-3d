@@ -5,7 +5,7 @@ import { damerau } from "./suche.js";
 import { stammname } from "./aufzaehlen.js";
 import { ARTEN, THEMEN, themenVon } from "./lernauswahl.js";
 
-export const SPIELE = { aufbauen: "Körper aufbauen", abbauen: "Körper abbauen" };
+export const SPIELE = { aufbauen: "Körper aufbauen", abbauen: "Körper abbauen", einsetzen: "Knochen einsetzen" }; // „einsetzen“ läuft in wurzelblatt.js
 /** Was es zu nennen gibt: alles mit eigener Form, in der Reihenfolge der Tipps. */
 const TYPEN = { knochen: "knochen", muskel: "muskeln", band: "baender", nerv: "nerven" };
 const RANG = Object.keys(TYPEN);
@@ -351,7 +351,7 @@ export function puzzleSpeicher(speicher) {
       const staende = {};
       for (const [name, s] of Object.entries(roh?.staende ?? {})) if (s && Number.isFinite(s.z)) staende[name] = { da: liste(s.da), hilfe: liste(s.hilfe), z: s.z };
       const w = roh?.wahl;
-      return { staende, wahl: w && SPIELE[w.spiel] ? { spiel: w.spiel, thema: typeof w.thema === "string" ? w.thema : "", arten: liste(w.arten) } : null };
+      return { staende, wahl: w && SPIELE[w.spiel] ? { spiel: w.spiel, ...(w.wurzel === "fuss" && { wurzel: "fuss" }), thema: typeof w.thema === "string" ? w.thema : "", arten: liste(w.arten) } : null };
     } catch {
       return { staende: {}, wahl: null };
     }

@@ -35,6 +35,7 @@ import { erstelleZubehoer, meldeZubehoer } from "./zubehoer.js";
 import { erstelleSeitenUebung } from "./seitenblatt.js";
 import { erstelleKennmuskelUebung } from "./kennmuskelblatt.js";
 import { erstelleKettenUebung } from "./ketteblatt.js";
+import { erstelleWurzelUebung } from "./wurzelblatt.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 import { ausspracheKnopf, erstelleAussprache } from "./aussprache.js";
@@ -178,7 +179,7 @@ const zusatzUmgebung = {
   atlas, ui, meldungen, springe: (id) => waehleAusKarte(id), knoepfe: (id, titel) => namensKnoepfe(id, titel),
   gesperrt: () => ohneZusatz(),
   ruht: () =>
-    isolierung.an || ansaetze.offen() || ansatzuebung.aktiv() || werbinich.aktiv() || seitenuebung.aktiv() || kennmuskeln.aktiv() || kette.aktiv() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
+    isolierung.an || ansaetze.offen() || ansatzuebung.aktiv() || werbinich.aktiv() || seitenuebung.aktiv() || kennmuskeln.aktiv() || kette.aktiv() || wurzel.aktiv() || huellenGruende.size > 0 || atlas.quiz?.an() || tasten.aktiv() || bewegung.offen() || Boolean(atlas.faelle?.offen()) || Boolean(atlas.pruefung?.offen()) || Boolean(atlas.vergleich?.offen()) || Boolean(atlas.physiologie?.offen()),
 };
 const gefaesse = erstelleGefaesse({ ...zusatzUmgebung, ladeModell: () => ladeBytes("gefaesse") });
 atlas.gefaesse = gefaesse;
@@ -206,6 +207,7 @@ function beendeKnochenAnsicht() {
   if (ansatzuebung.aktiv()) ansatzuebung.beende();
   if (seitenuebung.aktiv()) seitenuebung.beende();
   if (kette.aktiv()) kette.beende();
+  if (wurzel.aktiv()) wurzel.beende();
   if (puzzle.aktiv()) puzzle.beende();
 }
 const werbinich = erstelleWerBinIch({ atlas, ui, fortschritt }); // Spiel „Wer bin ich?“
@@ -216,6 +218,8 @@ const kennmuskeln = erstelleKennmuskelUebung({ atlas, ui, fortschritt, zufall: w
 atlas.kennmuskeln = kennmuskeln;
 const kette = erstelleKettenUebung({ atlas, ui, fortschritt, zufall: window.__quizZufall ?? Math.random }); // „Bewegungskette“
 atlas.kette = kette;
+const wurzel = erstelleWurzelUebung({ atlas, ui, fortschritt, isoliereZurueck: () => isoliereWieVorher(), zufall: window.__quizZufall ?? Math.random }); // „Knochen einsetzen“
+atlas.wurzel = wurzel;
 const puzzle = erstellePuzzleblatt({ atlas, ui, fortschritt }); // „Körper-Puzzle“
 atlas.puzzle = puzzle;
 
@@ -562,7 +566,7 @@ atlas.setzeDoppeltippZiel = (rueckruf) => {
 let zusatzGetippt = false; // der letzte Tipp ins Modell traf ein Gefäß oder eine Faszie
 function nimmWeg(id) {
   if (atlas.physiologie?.offen()) return false; // die Lektion bestimmt, was zu sehen ist
-  if (tasten.aktiv() || ansatzuebung.aktiv() || seitenuebung.aktiv() || puzzle.aktiv()) return false; // in diesen Übungen wird nichts weggenommen
+  if (tasten.aktiv() || ansatzuebung.aktiv() || seitenuebung.aktiv() || wurzel.aktiv() || puzzle.aktiv()) return false; // in diesen Übungen wird nichts weggenommen
   if (zusatzGetippt) return false; // der Doppeltipp galt nicht dem, was dahinter liegt; Gefäße und Faszien gehen nur alle zusammen aus
   if (atlas.quiz?.an() || werbinich.aktiv() || kennmuskeln.aktiv() || kette.aktiv()) return quizDoppeltipp?.(id) ?? false;
   return blendeAus(id);
@@ -655,7 +659,7 @@ const zustand = new Promise((weiter) => {
 /** Vor dem Startbildschirm: Übungen und Blätter enden wie über ihren eigenen Knopf (beantwortet ist gespeichert). */
 function beendeAlles() {
   ansaetze.beende();
-  for (const uebung of [tasten, ansatzuebung, werbinich, seitenuebung, kennmuskeln, kette, puzzle]) if (uebung.aktiv()) uebung.beende();
+  for (const uebung of [tasten, ansatzuebung, werbinich, seitenuebung, kennmuskeln, kette, wurzel, puzzle]) if (uebung.aktiv()) uebung.beende();
   if (bewegung.offen()) bewegung.schliesse();
   touren.beende();
   if (atlas.vergleich?.offen()) atlas.vergleich.schliesse({ fokus: false });
@@ -927,7 +931,7 @@ async function ladeInhalte() {
     atlas.quiz = erstelleQuiz({ atlas, ui, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], fortschritt, zufall: window.__quizZufall ?? Math.random }); // __quizZufall: eingespeister Zufall für die E2E-Tests
     atlas.pruefung = erstellePruefungsblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen, gelenke: atlas.daten.gelenke ?? [], zufall: window.__quizZufall ?? Math.random }); // Mündliche Prüfung üben (P9)
     const oeffnePruefung = atlas.pruefung.oeffne;
-    atlas.pruefung.oeffne = (optionen) => (werbinich.beende(), seitenuebung.beende(), kennmuskeln.beende(), kette.beende(), puzzle.beende(), oeffnePruefung(optionen)); // Spiel und Prüfung schließen sich aus
+    atlas.pruefung.oeffne = (optionen) => (werbinich.beende(), seitenuebung.beende(), kennmuskeln.beende(), kette.beende(), wurzel.beende(), puzzle.beende(), oeffnePruefung(optionen)); // Spiel und Prüfung schließen sich aus
     atlas.vergleich = erstelleVergleich({ atlas, strukturen: atlas.daten.strukturen }); // Verwechslungs-Trainer
     atlas.faelle = erstelleFaelleblatt({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Fall-Modus (P4)
     await atlas.faelle.lade().catch((fehler) => console.error("Fälle nicht geladen:", fehler)); // ohne Fälle bleibt der Rest bedienbar

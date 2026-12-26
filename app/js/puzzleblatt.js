@@ -4,6 +4,7 @@ import { muskelgruppen } from "./aufzaehlen.js";
 import { raeumeLage, stelleLageHer } from "./lage.js";
 import { baueMikrofon, holeDiktat } from "./mikrofon.js";
 import { freierTeil } from "./ueberblick.js";
+import { WURZELN } from "./wurzel.js";
 import { SPIELE, baueTeile, baueVerzeichnis, erstellePuzzle, puzzleSpeicher, standName, tippText, umfang } from "./puzzle.js";
 
 const STANDARD_ARTEN = ["knochen", "muskeln"];
@@ -128,6 +129,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     const arten = (hatThemen() || auswahl()) && auswahl().arten.length ? auswahl().arten : zuletzt?.arten.filter((a) => ARTEN.some(([id]) => id === a));
     return {
       spiel: zuletzt?.spiel ?? "aufbauen",
+      wurzel: zuletzt?.wurzel ?? "hand", // für „Einsetzen“
       thema: hatThemen() ? MEINE : bekannt(zuletzt?.thema) ? zuletzt.thema : THEMEN[0].id,
       arten: arten?.length ? [...arten] : [...STANDARD_ARTEN],
     };
@@ -156,13 +158,22 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
       a.append(neu("h3", "nur-vorlesen", titel), inhalt);
       return a;
     };
+    const spiele = tasten([["aufbauen", "Aufbauen"], ["abbauen", "Abbauen"], ["einsetzen", "Einsetzen"]], (id) => wahl.spiel === id, (id) => setze(id, { spiel: id }), "schiene");
+    if (wahl.spiel === "einsetzen") {
+      const rolle = neu("div", "puzzle-rolle");
+      rolle.append(spiele, abschnitt("Thema", tasten(Object.entries(WURZELN).map(([id, w]) => [id, w.titel]), (id) => wahl.wurzel === id, (id) => setze(id, { wurzel: id }))));
+      const status = neu("p", "puzzle-stand", `${WURZELN[wahl.wurzel].knochen.length} Knochen`);
+      status.setAttribute("role", "status");
+      zeigeKarte("wahl", [kopf("Körper-Puzzle", status), rolle, aktionen(knopf("Los geht’s", () => starte(), "tast-haupt"))], fokus ? { fokus } : {});
+      return;
+    }
     const u = umfangDer(wahl);
     const stand = speicher.stand(nameDer(wahl));
     const schon = stand ? u.teile.filter((t) => stand.da.includes(t.id)).length : 0;
     const angefangen = schon > 0 && schon < u.teile.length;
     const rolle = neu("div", "puzzle-rolle");
     rolle.append(
-      tasten([["aufbauen", "Aufbauen"], ["abbauen", "Abbauen"]], (id) => wahl.spiel === id, (id) => setze(id, { spiel: id }), "schiene"),
+      spiele,
       abschnitt("Thema", tasten([...(hatThemen() ? [[MEINE, "Meine Auswahl"]] : []), ...THEMEN.map((t) => [t.id, t.titel]), [GANZ, "Ganzer Körper"]], (id) => wahl.thema === id, (id) => setze(id, { thema: id }))),
       abschnitt("Was gehört dazu?", tasten(ARTEN, (id) => wahl.arten.includes(id), (id) => setze(id, { arten: ARTEN.map(([a]) => a).filter((a) => (a === id) !== wahl.arten.includes(a)) }))),
     );
@@ -404,7 +415,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
       q.checked = false;
       q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
     }
-    for (const uebung of [atlas.tasten, atlas.ansatzuebung, atlas.seitenuebung, atlas.kennmuskeln, atlas.kette, atlas.werbinich, atlas.touren]) uebung?.beende();
+    for (const uebung of [atlas.tasten, atlas.ansatzuebung, atlas.seitenuebung, atlas.kennmuskeln, atlas.kette, atlas.wurzel, atlas.werbinich, atlas.touren]) uebung?.beende();
     for (const blatt of [atlas.faelle, atlas.pruefung, atlas.vergleich]) blatt?.schliesse?.({ fokus: false });
     atlas.bewegung?.schliesse?.();
     atlas.physiologie?.schliesse?.();
@@ -424,6 +435,12 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
   }
 
   async function starte({ vonVorn = false } = {}) {
+    if (wahl.spiel === "einsetzen") {
+      speicher.merkeWahl(wahl);
+      const teil = wahl.wurzel;
+      beende();
+      return atlas.wurzel.starte({ teil });
+    }
     const mein = ++zaehler;
     const u = umfangDer(wahl);
     if (!u.teile.length) return false;

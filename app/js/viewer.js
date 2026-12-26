@@ -33,6 +33,7 @@ const ROENTGEN = 0.2; // Deckkraft der Strukturen, die die gewählte verdecken (
 const KOPF_RADIUS = 0.07; // m: kurze Hirnnerven mit so viel Schädel drumherum, sonst ist nicht zu erkennen, wo man ist
 const GELENK_RADIUS = 0.06; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
+const LUECKE = 0.32; // Deckkraft eines Knochens, dessen Platz gesucht wird („Knochen einsetzen“)
 const GEIST_GROB = 0.16; // Deckkraft, unter der blasse Netze in Bewegung nur einfach beleuchtet werden
 const GEIST_WINZIG = 8; // CSS-Pixel: Geister mit kleinerem Radius fehlen, solange sich die Kamera bewegt
 // Aussehen je Gewebe: Farbe, Rauheit, eigene Deckkraft (Schleimbeutel scheinen durch), Versatz zur Kamera (dünner
@@ -254,6 +255,7 @@ class Viewer {
   #beiWeg = null;
   #zeiger = new Map();
   #strahl = new THREE.Raycaster();
+  #luecken = new Set(); // Knochen, deren Platz gesucht wird: blass, aber antippbar
   #roentgen = new Set(); // IDs der Netze vor der gewählten Struktur, die für die Dauer der Auswahl durchsichtig sind
   #mit = [];
   #roentgenTimer = null;
@@ -1703,6 +1705,12 @@ class Viewer {
     this.#materialien();
   }
 
+  /** „Knochen einsetzen“: Diese Knochen sind blass, aber antippbar; `[]` hebt es auf. */
+  setzeLuecken(ids) {
+    this.#luecken = new Set(ids);
+    this.#materialien();
+  }
+
   /** Körper-Puzzle: Nur diese IDs sind da und antippbar, auch gar keine; null hebt es auf. `sanft`: Was dazukommt oder geht, blendet. */
   zeigeNur(ids, { sanft = false } = {}) {
     this.beendeBau();
@@ -2028,14 +2036,15 @@ class Viewer {
       material.userData.uniforms.uRolleMuster.value = rf?.muster ?? 0;
       if (rf) material.userData.uniforms.uRolleFarbe.value.set(rf.farbe);
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
-      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : roe ? ROENTGEN : 1) * deckkraft * fade;
+      const luecke = this.#luecken.has(id); // blass, aber antippbar
+      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : roe ? ROENTGEN : luecke ? LUECKE : 1) * deckkraft * fade;
       // Die Abkürzung für Geister (GEIST_KURZ) steht nur in ihrem Programm: alle anderen Netze zahlen dafür nichts.
       if (material.transparent !== material.opacity < 1 || Boolean(material.userData.kurz) !== geist) {
         material.transparent = material.opacity < 1;
         material.userData.kurz = geist;
         material.needsUpdate = true;
       }
-      material.depthWrite = !geist && !roe && deckkraft >= 1 && fade >= 1;
+      material.depthWrite = !geist && !roe && !luecke && deckkraft >= 1 && fade >= 1;
       netz.userData.blass = geist; // weil nicht gewählt; was nur der Röntgenblick durchsichtig macht, prüft er wieder mit
       netz.userData.geist = geist || roe; // durchsichtig: Tipps gehen hindurch
       const schein = netz.userData.durchschein?.material;

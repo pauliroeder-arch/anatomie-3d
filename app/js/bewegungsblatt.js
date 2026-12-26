@@ -193,6 +193,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       atlas.seitenuebung?.beende({ zurueck: false });
       atlas.kennmuskeln?.beende({ zurueck: false });
       atlas.kette?.beende({ zurueck: false });
+      atlas.wurzel?.beende({ zurueck: false });
       atlas.karteWeicht();
     }
     offen = true;
