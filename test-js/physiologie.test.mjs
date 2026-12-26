@@ -45,6 +45,7 @@ test("Daten: physiologie.json ist aktuell und vollständig", () => {
     ["nerv", 8, "Ruhe,Schwelle,Zünden,Erholen,Springen"],
     ["herzschlag", 8, "Füllen,Vorhöfe,Druck,Auswurf,Lockern"],
     ["atmung", 8, "Senken,Heben,Einatmen,Tauschen,Ausatmen"],
+    ["verdauung", 8, "Mund,Magen,Duodenum,Dünndarm,Dickdarm"],
     ["niere", 8, "Filtern,Rückholen,Entziehen,Nachregeln,Ableiten"],
     ["proteine", 8, "Abschrift,Reifen,Start,Kette,Stopp"],
   ]);
@@ -211,10 +212,10 @@ test("Text: Fett wird in Teile zerlegt", () => {
 
 test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg", async () => {
   const seite = { getElementById: (id) => (id === "daten-physiologie" ? { textContent: JSON.stringify(roh) } : null) };
-  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 7);
+  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 8);
   let adresse = null;
   const holen = async (a) => ((adresse = a), { ok: true, json: async () => roh });
-  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 7);
+  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 8);
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);

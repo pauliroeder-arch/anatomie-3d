@@ -13,6 +13,7 @@
 #             arm | aufbau | endplatte | filamente | sarkomer (app/js/physiologie-muskel.js)
 #             kreislauf | herz (app/js/physiologie-herz.js), brustkorb | alveole (app/js/physiologie-atem.js),
 #             bahn | membran | faser | vergleich (app/js/physiologie-nerv.js),
+#             mund | rohr | magen | zwoelf | zotte | leberweg | dickdarm (app/js/physiologie-verdauung.js),
 #             niere | koerperchen | nephron (app/js/physiologie-niere.js),
 #             zelle | dna | spleissen | ribosom | faltung (app/js/physiologie-protein.js)
 #   bewegung  was sich darin bewegt (BEWEGUNGEN in derselben Datei)
@@ -869,6 +870,178 @@ folge = ["Die Atemmuskeln spannen sich an", "Der Brustraum wird größer", "In d
 lage = [2, 4, 0, 3, 1]
 falsch = "Davor kommt noch ein anderer Schritt."
 fertig = "Dabei strömt die Luft wieder hinaus, und der nächste Atemzug beginnt."
+
+[[lektion]]
+id = "verdauung"
+titel = "Wie du Essen verdaust"
+kurz = "Vom Mund bis zum Dickdarm, in 8 Schritten"
+gruppe = "Verdauung"
+ablauf = "Weg der Nahrung"
+bild_gross = true
+
+[lektion.gruppen]
+MUND = ["lingua", "glandula-parotidea-r", "glandula-submandibularis-r", "glandula-sublingualis-r"]
+OBEN = ["pharynx", "oesophagus", "gaster"]
+COLON = ["appendix-vermiformis", "colon-ascendens", "colon-transversum", "colon-descendens", "colon-sigmoideum"]
+SCHAEDEL = ["os-frontale", "os-parietale-r", "os-parietale-l", "os-occipitale", "os-temporale-r", "os-temporale-l", "os-sphenoidale", "os-zygomaticum-r", "os-zygomaticum-l", "os-nasale-r", "os-nasale-l", "maxilla-r", "maxilla-l", "mandibula"]
+WS = ["vertebra-th10", "vertebra-th11", "vertebra-th12", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+BECKEN = ["os-coxae-r", "os-coxae-l", "os-sacrum"]
+
+[[lektion.station]]
+name = "Mund"
+unter = "Stärke spalten"
+
+[[lektion.station]]
+name = "Magen"
+unter = "Eiweiß spalten"
+
+[[lektion.station]]
+name = "Duodenum"
+unter = "Galle und Enzyme"
+
+[[lektion.station]]
+name = "Dünndarm"
+unter = "aufnehmen"
+
+[[lektion.station]]
+name = "Dickdarm"
+unter = "eindicken"
+
+[[lektion.schritt]]
+titel = "Es beginnt im Mund"
+text = "Beim Kauen mischt sich das Essen mit **Speichel**. Das Enzym **Amylase** darin zerlegt lange **Stärke** in kürzere Stücke."
+station = 1
+zeigen = ["SCHAEDEL", "MUND"]
+hervor = ["MUND"]
+rahmen = ["SCHAEDEL"]
+richtung = [-0.9, -0.05, 0.6]
+rand = 1.1
+schema = "mund"
+bewegung = "kauen"
+namen = { speichel = "Speichel", amylase = "Amylase", staerke = "Stärke" }
+bild = "Schema: Speicheltropfen fallen auf eine lange Kette aus Stärke. Das Enzym Amylase wandert darüber und schneidet sie in kurze Stücke."
+dauer = 4600
+quellen = [["DocCheck", "Schluckakt", "Phasen"], ["DocCheck", "Speichel", "Zusammensetzung"], ["DocCheck", "Amylase", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Wellen schieben weiter"
+text = "In der **Speiseröhre** zieht sich die Muskelwand wellenförmig zusammen und schiebt den Bissen zum Magen. Das heißt **Peristaltik**."
+station = 1
+zeigen = ["OBEN", "WS"]
+hervor = ["oesophagus"]
+rahmen = ["oesophagus", "gaster"]
+richtung = [0.5, 0.05, 1.0]
+rand = 1.15
+schema = "rohr"
+bewegung = "schlucken"
+namen = { wand = "Muskelwand", bissen = "Bissen", magen = "zum Magen" }
+bild = "Schema: Ein Bissen in der Speiseröhre. Dahinter schnürt sich die Muskelwand ein und schiebt ihn weiter zum Magen."
+dauer = 4200
+quellen = [["DocCheck", "Schluckakt", "Phasen"], ["DocCheck", "Peristaltik", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Sauer gemischt"
+text = "Im **Magen** mischt sich das Essen mit **Magensaft** zu Brei. Seine **Säure** tötet Keime ab und aktiviert **Pepsin**, das Eiweiß spaltet."
+station = 2
+zeigen = ["OBEN", "duodenum", "WS"]
+hervor = ["gaster"]
+rahmen = ["gaster"]
+richtung = [0.12, 0.04, 1.0]
+rand = 1.35
+schema = "magen"
+bewegung = "mischen"
+namen = { saeure = "Säure", brei = "Brei" }
+bild = "Schema: Der Magen im Schnitt. Aus der Wand tritt Säure aus, Wellen laufen über die Wand, und große Stücke werden zu Brei."
+dauer = 5000
+quellen = [["DocCheck", "Chymus", "Definition"], ["DocCheck", "Magensaft", "Belegzellen"], ["DocCheck", "Pepsin", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Nur kleine Portionen"
+text = "Der **Pylorus** am Ausgang öffnet sich nur wenige Millimeter. Feste Speisen bleiben im Schnitt etwa **1 bis 3 Stunden** im Magen."
+station = 2
+zeigen = ["OBEN", "duodenum", "WS"]
+hervor = ["gaster", "duodenum"]
+rahmen = ["gaster", "duodenum"]
+richtung = [0.12, 0.04, 1.0]
+rand = 1.2
+schema = "magen"
+bewegung = "abgeben"
+namen = { pylorus = "Pylorus", darm = "Duodenum" }
+bild = "Schema: Der Schließmuskel am Magenausgang geht dreimal einen Spalt auf. Jedes Mal rutscht eine kleine Portion Brei in den Zwölffingerdarm."
+dauer = 4800
+quellen = [["DocCheck", "Chymus", "Physiologie"], ["DocCheck", "Pylorus", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Galle und Enzyme dazu"
+text = "Im **Duodenum** kommen **Galle** und der Saft des **Pankreas** dazu. Die Säure wird neutralisiert, und Enzyme spalten Eiweiß, Kohlenhydrate und Fett."
+station = 3
+zeigen = ["duodenum", "pancreas", "vesica-biliaris", "WS"]
+hervor = ["duodenum", "pancreas", "vesica-biliaris"]
+rahmen = ["duodenum", "pancreas"]
+richtung = [0.12, 0.04, 1.0]
+rand = 1.25
+schema = "zwoelf"
+bewegung = "zumischen"
+namen = { magen = "vom Magen", galle = "Gallenblase", pankreas = "Pankreas", duodenum = "Duodenum" }
+bild = "Schema: Saurer Brei kommt vom Magen in den Zwölffingerdarm. Aus der Gallenblase und dem Pankreas fließen Säfte dazu, danach ist der Brei nicht mehr sauer."
+dauer = 5200
+quellen = [["DocCheck", "Duodenum", "Abschnitte"], ["DocCheck", "Pankreassaft", "Physiologie, Zusammensetzung"]]
+
+[[lektion.schritt]]
+titel = "Hinein ins Blut"
+text = "Etwa **4 Millionen Zotten** vergrößern die Oberfläche des Dünndarms. Hier gelangen die meisten Nährstoffe ins **Blut**, Fette vor allem in die **Lymphe**."
+station = 4
+zeigen = ["duodenum", "intestinum-tenue", "WS", "BECKEN"]
+hervor = ["intestinum-tenue"]
+rahmen = ["intestinum-tenue"]
+richtung = [0.12, 0.04, 1.0]
+rand = 1.2
+schema = "zotte"
+bewegung = "aufnehmen"
+namen = { zotte = "Zotte", blut = "Blutgefäß", lymphe = "Lymphgefäß" }
+bild = "Schema: Drei Darmzotten mit Blutgefäßen und einem Lymphgefäß in der Mitte. Zucker und Aminosäuren wandern ins Blut, Fette in das Lymphgefäß."
+dauer = 5200
+quellen = [["DocCheck", "Darmzotte", "Histologie, Physiologie"], ["DocCheck", "Resorption", "Einteilung"], ["DocCheck", "Chylomikron", "Entstehung"]]
+
+[[lektion.schritt]]
+titel = "Erst zur Leber"
+text = "Das nährstoffreiche Blut fließt durch die **Pfortader** zuerst in die **Leber**. Sie bereitet Nährstoffe auf und entfernt **Giftstoffe**."
+station = 4
+zeigen = ["intestinum-tenue", "hepar", "WS", "BECKEN"]
+hervor = ["hepar"]
+rahmen = ["hepar", "intestinum-tenue"]
+richtung = [0.12, 0.04, 1.0]
+rand = 1.1
+schema = "leberweg"
+bewegung = "weiterleiten"
+namen = { leber = "Leber", pfortader = "Pfortader", darm = "Dünndarm", kreislauf = "in den Kreislauf" }
+bild = "Schema: Blut mit Nährstoffen und Giftstoffen steigt durch die Pfortader in die Leber. Dort verschwinden die Giftstoffe, Nährstoffe fließen weiter in den Kreislauf."
+dauer = 4800
+quellen = [["DocCheck", "Vena portae hepatis", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Wasser zurück"
+text = "Der **Dickdarm** holt **Wasser** zurück und dickt den Rest ein. Im **Rektum** wird der Stuhl gespeichert, bis er ausgeschieden wird."
+station = 5
+zeigen = ["COLON", "WS", "BECKEN"]
+hervor = ["COLON"]
+rahmen = ["COLON", "BECKEN"]
+richtung = [0.12, 0.04, 1.0]
+rand = 1.15
+schema = "dickdarm"
+bewegung = "eindicken"
+namen = { wasser = "Wasser", anfang = "flüssig", rektum = "Rektum" }
+bild = "Schema: Der Darminhalt wandert durch den Rahmen des Dickdarms. Wasser tritt durch die Wand aus, der Inhalt wird schmaler und dunkler und erreicht das Rektum."
+dauer = 5200
+quellen = [["DocCheck", "Dickdarm", "Funktion"], ["DocCheck", "Rektum", "Funktion"]]
+
+[lektion.uebung]
+titel = "Den Weg nachgehen"
+auftrag = "Tippe die Schritte der Reihe nach an."
+folge = ["Amylase zerlegt Stärke", "Säure aktiviert Pepsin", "Galle und Pankreassaft", "Zotten nehmen Nährstoffe auf", "Der Rest wird eingedickt"]
+lage = [2, 4, 0, 3, 1]
+falsch = "Davor kommt noch ein anderer Schritt."
+fertig = "Was vom Essen übrig ist, wartet im Rektum."
 
 [[lektion]]
 id = "niere"
