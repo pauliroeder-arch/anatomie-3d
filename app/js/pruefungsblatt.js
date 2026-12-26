@@ -696,7 +696,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function zeigenTeile(a) {
     if (lauf.rueck) return [];
     const teile = [];
-    const hinweis = bau("p", "pruef-hinweis", "Tippe im Modell darauf.");
+    const hinweis = bau("p", "pruef-hinweis", ""); // „Zeigen Sie mir …“ steht schon in der Frage, hier steht nur ein Fehltipp
     hinweis.id = "pruefung-zeige-hinweis";
     hinweis.setAttribute("role", "status");
     const reihe = bau("div", "pruef-knoepfe");

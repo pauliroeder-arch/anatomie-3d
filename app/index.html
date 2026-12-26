@@ -26,7 +26,7 @@ if (navigator.standalone === true || matchMedia("(display-mode: standalone)").ma
   color-scheme: dark;
   --vitrine: #1b232b;
   --vitrine-tief: #0c1116;
-  --glas: rgb(222 231 238 / .17); /* Liquid Glass: ohne eigene Farbe; Lesbarkeit sichert der Filter, siehe „Glas“ */
+  --glas: rgb(222 231 238 / .15); /* Liquid Glass: ohne eigene Farbe; Lesbarkeit sichert der Filter, siehe „Glas“ */
   --glas-dicht: rgb(24 31 39 / .94);
   --glas-hell: rgb(244 247 250 / .11);
   --glas-hell-2: rgb(244 247 250 / .19);
@@ -111,7 +111,7 @@ em { font-style: normal; font-weight: 600; } /* lateinische Namen: gerade, etwas
    Die Werte stehen ausgeschrieben: Safari vor 18 nimmt in -webkit-backdrop-filter keine Variablen. */
 .glas, .schild, .suche input, .quiz-schalter, .quizleiste, .dock-glas, .karte, .heute-chip, .heute, .vorschlaege, .hinweis, .quellen, .rueckgaengig {
   --leise: #e6edf2;
-  -webkit-backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.585); backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.585);
+  -webkit-backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55); backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); } }
 /* „Transparenz reduzieren“, „Kontrast erhöhen“: dichte Flächen ohne Filter, er müsste sonst bei jedem neuen 3D-Bild mitrechnen. Etwas dichter
@@ -964,7 +964,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .spalte::before {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glas-flaeche);
     border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
-    -webkit-backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.585); backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.585);
+    -webkit-backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55); backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55);
   }
   body.tastatur .kopf { translate: none; }
   body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); bottom: calc(var(--rand) + var(--kb, 0px)); }
@@ -1452,6 +1452,7 @@ body.tastatur .koerperwahl { display: none; }
 .pruef-stand > span { grid-row: 1; }
 .pruefung-inhalt { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; padding: 2px 2px 4px 0; }
 .pruef-einleitung, .pruef-sub, .pruef-hinweis, .pruef-meldung { margin: 0; color: var(--leise); font-size: 14px; line-height: 1.4; }
+.pruef-hinweis:empty { margin-top: -8px; } /* bleibt für Vorleser da, nimmt aber keinen Platz */
 .pruef-gruppe { display: grid; gap: 8px; }
 .pruef-gruppe h3 { margin: 0; font: 600 14px/1.25 var(--ui); color: var(--leise); }
 .pruef-reihe, .pruef-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
