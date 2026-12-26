@@ -15,7 +15,7 @@ const folge = (start) => { let n = start; return () => (n = (n * 9301 + 49297) %
 const b = (id) => BEWEGUNGEN.find((x) => x.id === id);
 
 test("Vorrat: Hauptmuskeln mit Nervenfrage und geprüftem Ansatz, alle großen Gelenke dabei", () => {
-  assert.ok(VORRAT.length >= 39, String(VORRAT.length));
+  assert.ok(VORRAT.length >= 38, String(VORRAT.length));
   for (const e of VORRAT) for (const s of e.voll) assert.ok(ansatzVon(s) && nervVon(s) && !s.id.endsWith("-l"), `${e.b.id}: ${s.id}`);
   const gelenke = new Set(VORRAT.map((e) => gelenkName(e.b)));
   for (const g of ["Hüftgelenk", "Kniegelenk", "Oberes Sprunggelenk", "Schultergelenk", "Ellenbogengelenk", "Handgelenk"]) assert.ok(gelenke.has(g), g);

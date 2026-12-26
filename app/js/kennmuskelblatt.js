@@ -5,10 +5,9 @@ import { RUNDE, aufloesung, fragenArt, kapitelKennmuskeln, vorratAus } from "./k
 import { schluessel } from "./pruefen.js";
 import { waehleRunde } from "./werbinich.js";
 import { UMFELD, erstelleZeigen } from "./zeigen.js";
-import { raeumeLage, stelleLageHer } from "./lage.js";
+import { erstelleBuehne } from "./uebungsbuehne.js";
 
 const EBENEN = { knochen: true, muskeln: true, baender: false, nerven: false, organe: false }; // nur, was zur Frage gehört
-const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
 const STIL = `
 :is(.heute-zeile, .heute-gruppe)[data-ebene="kennmuskeln"] { --ton: var(--an); }
 .karte[data-tast^="kenn"] { display: flex; flex-direction: column; overflow: hidden; max-height: min(50svh, 27rem); }
@@ -59,43 +58,8 @@ export function erstelleKennmuskelUebung({ atlas, ui, fortschritt, dokument = do
     dokument.head.append(stil);
   }
 
-  // ---------- Bausteine ----------
-  function neu(tag, klasse, text) {
-    const k = dokument.createElement(tag);
-    if (klasse) k.className = klasse;
-    if (text !== undefined) k.textContent = text;
-    return k;
-  }
-  function knopf(text, aktion, klasse = "") {
-    const k = neu("button", klasse, text);
-    k.type = "button";
-    k.addEventListener("click", aktion);
-    return k;
-  }
-  function reihe(klasse, ...knoepfe) {
-    const r = neu("div", klasse);
-    r.append(...knoepfe);
-    return r;
-  }
-  function kopf(titel, unter = "") {
-    const h = neu("header", "karte-kopf");
-    const t = neu("h2", "", titel);
-    t.tabIndex = -1;
-    const x = knopf("✕", () => beende(), "schliessen");
-    x.setAttribute("aria-label", "Übung beenden");
-    h.append(t, x);
-    if (unter) h.append(neu("p", "tast-runde", unter));
-    return h;
-  }
-  function zeigeKarte(art, kinder, fokus = "h2") {
-    ui.tastKarte.zeige((karte) => {
-      karte.replaceChildren(...kinder);
-      karte.dataset.tast = `kenn-${art}`;
-    }, () => beende());
-    const k = dokument.getElementById("karte");
-    k.scrollTop = 0;
-    k.querySelector(fokus)?.focus({ preventScroll: true });
-  }
+  const buehne = erstelleBuehne({ atlas, ui, name: "kennmuskeln", vorsilbe: "kenn", beende: () => beende(), dokument, fenster });
+  const { neu, knopf, reihe, kopf, zeigeKarte } = buehne;
 
   // ---------- Frage ----------
   const stand = () => `Frage ${lauf.i + 1} von ${lauf.fragen.length}`;
@@ -154,9 +118,6 @@ export function erstelleKennmuskelUebung({ atlas, ui, fortschritt, dokument = do
     const ergebnis = neu("p", "tast-ergebnis");
     if (gewusst || gewaehlt) ergebnis.dataset.richtig = gewusst ? "ja" : "nein";
     ergebnis.append(neu("strong", "", urteil), neu("span", "", titel));
-    const ansage = neu("p", "nur-vorlesen"); // der Fokus geht auf „Weiter“, darum eigens angesagt
-    ansage.setAttribute("role", "status");
-    fenster.setTimeout(() => (ansage.textContent = `${urteil}. ${titel}.`), ANSAGE_MS);
     const rolle = neu("div", "kenn-rolle");
     rolle.tabIndex = 0;
     rolle.setAttribute("role", "group");
@@ -176,7 +137,7 @@ export function erstelleKennmuskelUebung({ atlas, ui, fortschritt, dokument = do
     rolle.append(quellen);
     const weiter = lauf.i + 1 < lauf.fragen.length;
     zeigeKarte("ergebnis", [
-      kopf("Kennmuskeln", stand()), ergebnis, ansage, rolle,
+      kopf("Kennmuskeln", stand()), ergebnis, buehne.ansage(`${urteil}. ${titel}.`), rolle,
       reihe("tast-aktionen", knopf(weiter ? "Weiter" : "Fertig", () => (weiter ? ((lauf.i += 1), stelleFrage()) : abschluss()), "tast-haupt")),
     ], ".tast-haupt");
     leuchte(eintrag.ids, id);
@@ -201,27 +162,6 @@ export function erstelleKennmuskelUebung({ atlas, ui, fortschritt, dokument = do
   }
 
   // ---------- Starten und Beenden ----------
-  /** Alles andere schließen. → was `beende` wiederherstellt. */
-  function raeumeFrei() {
-    if (atlas.quiz?.an()) {
-      const q = dokument.getElementById("quiz-an");
-      q.checked = false;
-      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
-    }
-    for (const uebung of [atlas.tasten, atlas.ansatzuebung, atlas.seitenuebung, atlas.werbinich, atlas.puzzle, atlas.touren]) uebung?.beende();
-    for (const blatt of [atlas.faelle, atlas.pruefung, atlas.vergleich]) blatt?.schliesse?.({ fokus: false });
-    atlas.bewegung?.schliesse?.();
-    atlas.physiologie?.schliesse?.();
-    atlas.engstellen?.beende?.(); // Lähmungsbild: seine Farben verrieten Muskeln
-    const vorher = { ebenen: atlas.ebenenAn(), huellen: atlas.huellenAn(), haut: Boolean(atlas.tasten?.hautAn()), weg: atlas.weggenommen() };
-    vorher.lage = raeumeLage(atlas, fenster);
-    vorher.tipp = atlas.tippZiel();
-    atlas.viewer.holeAlleZurueck();
-    atlas.huellenRuhen("kennmuskeln", true);
-    if (vorher.haut) atlas.tasten.setzeHaut(false);
-    return vorher;
-  }
-
   /** Eine Runde mit allen Fragen oder denen aus `aus` (Schlüssel). */
   async function starte({ aus = null } = {}) {
     if (!atlas.viewer) return false;
@@ -229,7 +169,7 @@ export function erstelleKennmuskelUebung({ atlas, ui, fortschritt, dokument = do
     const fragen = waehleRunde(auswahl, { karte: fortschritt.karte, tag: tagVon(fortschritt.jetzt()), zuletzt, zufall, anzahl: RUNDE });
     if (!fragen.length) return false;
     const mein = ++zaehler;
-    const vorher = lauf?.vorher ?? raeumeFrei(); // „Noch eine Runde“: Was vorher war, bleibt für das Ende gemerkt
+    const vorher = lauf?.vorher ?? buehne.raeumeFrei(); // „Noch eine Runde“: Was vorher war, bleibt für das Ende gemerkt
     lauf = { fragen, i: 0, richtig: 0, aus, vorher };
     frage = null;
     zuletzt = fragen.map((e) => e.schluessel);
@@ -237,12 +177,7 @@ export function erstelleKennmuskelUebung({ atlas, ui, fortschritt, dokument = do
     nachId ??= new Map(atlas.daten.strukturen.map((s) => [s.id, s]));
     zeigen ??= erstelleZeigen({ atlas, nachId, idsVon: (key) => atlas.daten.strukturen.filter((s) => schluessel(s) === key).map((s) => s.id) });
     zeigeKarte("laedt", [kopf("Kennmuskeln"), neu("p", "kenn-meldung", "Einen Moment …")]);
-    for (const [ebene, an] of Object.entries(EBENEN)) {
-      if (atlas.ebenenAn()[ebene] === an) continue;
-      const da = await atlas.zeigeEbene(ebene, an);
-      if (mein !== zaehler) return false; // inzwischen beendet
-      if (an && !da) return beende(), false; // nicht geladen: Den Hinweis dazu gibt zeigeEbene
-    }
+    if (!(await buehne.stelleEbenen(EBENEN, () => mein === zaehler))) return false;
     stelleFrage();
     return true;
   }
@@ -255,17 +190,8 @@ export function erstelleKennmuskelUebung({ atlas, ui, fortschritt, dokument = do
     frage = null;
     zeigen.abbrechen();
     atlas.quizUeberblick(false);
-    atlas.setzeTippZiel(vorher.tipp);
-    atlas.viewer.zeigeMarkierung();
     waehleRoh(null, { karte: false });
-    ui.tastKarte.verberge();
-    atlas.huellenRuhen("kennmuskeln", false);
-    atlas.viewer.holeAlleZurueck();
-    for (const [ebene, an] of Object.entries(vorher.ebenen)) if (atlas.ebenenAn()[ebene] !== an) atlas.zeigeEbene(ebene, an);
-    if (vorher.huellen && !atlas.huellenAn()) atlas.zeigeHuellen(true); // gingen mit den Bändern aus
-    if (vorher.haut) atlas.tasten.setzeHaut(true);
-    for (const id of vorher.weg) atlas.viewer.nimmWeg(id);
-    stelleLageHer(atlas, fenster, vorher.lage, zurueck);
+    buehne.stelleHer(vorher, zurueck);
   }
 
   // Wer von außen etwas wählt (Suche, Liste), beendet die Übung; die Karte gehört dann der Auswahl.

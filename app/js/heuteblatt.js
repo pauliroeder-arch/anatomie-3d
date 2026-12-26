@@ -323,6 +323,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       ]),
       gruppe("spielen", "Spielen", [
         atlas.werbinich?.vorrat().length && kachel("werbinich", "Wer bin ich?", "werbinich-zeile", "werbinich"),
+        atlas.kette?.vorrat().length && kachel("kette", "Bewegungskette", "kette-zeile", "kette"),
         atlas.puzzle?.bereit() && kachel("puzzle", "Körper-Puzzle", "puzzle-zeile", "puzzle"),
       ]),
     ].filter(Boolean));
@@ -492,6 +493,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     kennmuskeln: { alle: () => atlas.kennmuskeln.vorrat(), passt: (e) => filter().ids(e.ids), starte: (aus) => atlas.kennmuskeln.starte({ aus: aus && aus.map((e) => e.schluessel) }) },
     tasten: { alle: () => atlas.tasten.liste(), passt: (t) => filter().thema(nachId.get(t.id) ?? t), starte: (aus) => atlas.tasten.starte({ aus }) },
     bewegung: { alle: () => atlas.bewegung.liste(), passt: (b) => filter().gelenk(b.gelenk), starte: () => atlas.bewegung.uebeAlles() },
+    kette: { alle: () => atlas.kette.vorrat(), passt: (e) => filter().gelenk(e.b.gelenk), starte: (aus) => atlas.kette.starte({ aus: aus && aus.map((e) => e.b.id) }) },
     werbinich: { alle: () => atlas.werbinich.vorrat(), passt: (e) => filter().thema(e.struktur), starte: (aus) => atlas.werbinich.starte({ aus: aus && aus.map((e) => e.schluessel) }) },
     faelle: { alle: () => atlas.faelle.liste(), passt: (f) => filter().ids(f.loesung) },
     puzzle: { alle: () => [1], passt: () => true, starte: () => atlas.puzzle.oeffne() },

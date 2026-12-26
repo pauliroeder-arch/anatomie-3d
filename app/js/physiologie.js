@@ -507,6 +507,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     atlas.puzzle?.beende();
     atlas.seitenuebung?.beende();
     atlas.kennmuskeln?.beende();
+    atlas.kette?.beende();
     atlas.engstellen?.beende?.();
     const schalter = dokument.getElementById("quiz-an");
     if (schalter?.checked) {

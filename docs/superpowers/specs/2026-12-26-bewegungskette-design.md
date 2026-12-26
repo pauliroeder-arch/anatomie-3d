@@ -30,7 +30,7 @@ Am Ende der Runde: „7 von 9 Gliedern gewusst“.
 - `app/js/ketteblatt.js`: Ablauf und Karte.
 - `app/js/uebungsbuehne.js`: Karte, Kopfzeile, „alles andere schließen“ und „danach wie vorher“. Bisher stand das in jeder Übung
   einzeln; die Kette und „Kennmuskeln“ teilen es sich.
-- `bewegungsblatt.js`: `zeigeAchse(id, { rollen: false })` zeigt die Bewegung, ohne die Muskeln zu verraten.
+- `bewegungsblatt.js`: `zeigeAchse(id, { leuchten: false })` zeigt die Bewegung, ohne die Muskeln zu verraten.
 
 ## Schritte
 1. Logik mit Tests. 2. Gemeinsame Bühne, „Kennmuskeln“ darauf umgestellt. 3. Ablauf, Verdrahtung, Browsertests. 4. Bilder auf

@@ -189,6 +189,7 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     atlas.ansatzuebung?.beende();
     atlas.werbinich?.beende();
     atlas.kennmuskeln?.beende();
+    atlas.kette?.beende();
     atlas.puzzle?.beende();
     atlas.touren?.beende();
     atlas.faelle?.schliesse({ fokus: false });

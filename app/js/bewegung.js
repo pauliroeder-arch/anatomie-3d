@@ -106,7 +106,7 @@ export function rollenVon(b, { beidseitig = /beidseitig/.test(b.bewegung) } = {}
 }
 
 /** Bewegung zu einer Seite, deren Muskeln teils links, teils rechts arbeiten (Rotation des Rumpfes). */
-const gekreuzt = (b) => [...b.agonisten, ...b.synergisten, ...b.antagonisten].some((id) => id.endsWith("-l"));
+export const gekreuzt = (b) => [...b.agonisten, ...b.synergisten, ...b.antagonisten].some((id) => id.endsWith("-l"));
 /** Rolle eines angetippten Muskels oder null. Die Seite ist egal, außer die Bewegung nennt selbst Muskeln beider Seiten. */
 export function rolleVon(b, id) {
   const rollen = rollenVon(b);

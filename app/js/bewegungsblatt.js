@@ -192,6 +192,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       atlas.puzzle?.beende({ zurueck: false });
       atlas.seitenuebung?.beende({ zurueck: false });
       atlas.kennmuskeln?.beende({ zurueck: false });
+      atlas.kette?.beende({ zurueck: false });
       atlas.karteWeicht();
     }
     offen = true;
@@ -273,8 +274,8 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
   const BLICK_ACHSE = { sagittal: [-1, 0.2, 0.7], frontal: [-0.7, 0.2, 1], transversal: [-0.4, 0.75, 0.9] }; // schräg, sonst wäre die Achse nur ein Punkt
   const blickVon = (b) => (achseVon(b) ? BLICK_ACHSE : BLICK)[ebeneVon(b)?.ebene] ?? [-1, 0.1, 0.3];
 
-  /** Muskeln leuchten nach Rolle, Kamera rahmt das Gelenk quer zur Bewegungsebene, der Winkelmesser läuft zum Normwert. */
-  async function zeige3d(b) {
+  /** Muskeln leuchten nach Rolle (außer `leuchten` ist false), Kamera rahmt das Gelenk quer zur Bewegungsebene, der Winkelmesser läuft zum Normwert. */
+  async function zeige3d(b, { leuchten = true } = {}) {
     const mein = ++lauf;
     wm?.verberge();
     zeigen?.abbrechen();
@@ -282,7 +283,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     if (!atlas.ebenenAn().muskeln) await atlas.zeigeEbene("muskeln", true);
     if (mein !== lauf) return;
     const rollen = rollenVon(b);
-    viewer().zeigeRollen(rollen);
+    if (leuchten) viewer().zeigeRollen(rollen);
     const ids = [...rollen.keys()].filter((id) => viewer().objekte.has(id));
     const rahmen = viewer().rahmenVonObjekten(ids);
     const e = ebeneVon(b);
@@ -305,10 +306,11 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     }
   }
 
-  /** Für die mündliche Prüfung: nach der Antwort dieselbe Ansicht ohne Karte. */
-  function zeigeAchse(id) {
+  /** Dieselbe Ansicht ohne Karte: in der mündlichen Prüfung nach der Antwort, in der „Bewegungskette“ als Frage (dort `leuchten` false:
+   *  Die Farben verrieten die Muskeln). */
+  function zeigeAchse(id, optionen) {
     const b = alle.find((x) => x.id === id);
-    if (b && !offen) zeige3d(b);
+    if (b && !offen) zeige3d(b, optionen);
   }
   function verbergeAchse() {
     if (offen) return;

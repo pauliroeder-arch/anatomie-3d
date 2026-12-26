@@ -108,6 +108,7 @@ export function erstelleVergleich({ atlas, strukturen, dokument = document, fens
     atlas.puzzle?.beende();
     atlas.seitenuebung?.beende();
     atlas.kennmuskeln?.beende();
+    atlas.kette?.beende();
     if (!offen) {
       atlas.faelle?.schliesse({ fokus: false });
       atlas.bewegung?.schliesse();

@@ -1,7 +1,7 @@
 // „Bewegungskette“: Bewegung → Hauptmuskel → Nerv → Ansatz. Reine Logik, ohne DOM; Ablauf in ketteblatt.js.
 // Alles steht so auf den Karten: Rollen aus bewegungen.json, Nerv aus der Zeile „I“, Ansatz aus den geprüften Flächen.
 import { ANSATZFRAGEN } from "./ansatzknochen.js";
-import { bewegungName, gelenkName, ortVon, schluesselNachRolle } from "./bewegung.js";
+import { bewegungName, gekreuzt, gelenkName, ortVon, schluesselNachRolle } from "./bewegung.js";
 import { FLIESSTEXT, kernWert, ueberlappt } from "./chips.js";
 import { genannteNerven, schluessel } from "./pruefen.js";
 import { mische } from "./stapel.js";
@@ -85,6 +85,7 @@ export const rechts = (id, nachId) => nachId.get(id.replace(/-l$/, "-r")) ?? nac
 export function vorratAus(bewegungen, strukturen) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   return bewegungen
+    .filter((b) => !gekreuzt(b)) // dort kommt es auf die Seite an, die Kette fragt ohne Seite
     .map((b) => ({ b, voll: b.agonisten.map((id) => rechts(id, nachId)).filter((s) => s && ansatzVon(s) && nervVon(s)) }))
     .filter((e) => e.voll.length);
 }
