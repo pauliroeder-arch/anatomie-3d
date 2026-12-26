@@ -864,7 +864,7 @@ quellen = [["DocCheck", "Niere", "Harnkonzentration"], ["DocCheck", "Harnleiter"
 [lektion.uebung]
 titel = "Vom Blut zum Harn"
 auftrag = "Tippe die Schritte der Reihe nach an."
-folge = ["Der Blutdruck presst Primärharn ab", "Wasser und Glukose gehen zurück ins Blut", "Die Henle-Schleife entzieht Wasser", "ADH wirkt am Sammelrohr", "Der Harnleiter führt zur Blase"]
+folge = ["Primärharn wird abgepresst", "Glukose geht zurück ins Blut", "Natrium zieht Wasser ins Mark", "ADH wirkt am Sammelrohr", "Harn fließt in die Blase"]
 lage = [2, 4, 0, 3, 1]
 falsch = "Davor kommt noch ein anderer Schritt."
 fertig = "Aus 180 Litern Primärharn sind so etwa 1,5 Liter Harn geworden."
