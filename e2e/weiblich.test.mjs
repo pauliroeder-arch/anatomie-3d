@@ -68,17 +68,43 @@ const ebene = (name, an) => seite.evaluate(([n, a]) => window.__atlas.zeigeEbene
 test("Ladefehler (Körperform oder Organe): Hinweis, der Schalter springt zurück; der nächste Versuch gelingt", async () => {
   assert.ok(!anfragen.some((p) => /weiblich\.glb|koerperform\.glb/.test(p)), "lädt erst bei Bedarf");
   const vorher = await masse();
-  for (const pfad of ["/models/weiblich.glb", "/models/koerperform.glb"]) {
-    ausfall = pfad;
-    await knopf(seite, "Weiblich").tap();
-    await seite.waitForFunction(() => /weibliche Körper konnte nicht geladen werden/.test(document.getElementById("hinweis").innerText));
-    assert.equal(await stellung(), false, pfad);
-    assert.deepEqual(await masse(), vorher, pfad);
-    assert.deepEqual((await zuSehen()).frau, [], pfad);
-    await seite.evaluate(() => (document.getElementById("hinweis").textContent = ""));
+  try {
+    for (const pfad of ["/models/weiblich.glb", "/models/koerperform.glb"]) {
+      ausfall = pfad;
+      await knopf(seite, "Weiblich").tap();
+      await seite.waitForFunction(() => /weibliche Körper konnte nicht geladen werden/.test(document.getElementById("hinweis").innerText));
+      assert.equal(await stellung(), false, pfad);
+      assert.deepEqual(await masse(), vorher, pfad);
+      assert.deepEqual((await zuSehen()).frau, [], pfad);
+      await seite.evaluate(() => (document.getElementById("hinweis").textContent = ""));
+    }
+  } finally {
+    ausfall = ""; // sonst fiele mit diesem Test jeder folgende
   }
   geraet.konsolenfehler.length = 0;
-  ausfall = "";
+});
+
+test("Organe fehlen, die Körperform lädt noch: Der Schalter springt mit dem Hinweis zurück, nicht erst danach", async () => {
+  const frisch = await oeffneApp(browser, server.url, HANDY); // hier ist noch nichts vom weiblichen Körper geladen
+  const s = frisch.seite;
+  await s.evaluate(() => window.__atlas.bereit.then(() => true));
+  let weiter;
+  const spaeter = new Promise((r) => (weiter = r));
+  await s.route("**/models/koerperform.glb", async (route) => {
+    await spaeter;
+    await route.continue();
+  });
+  ausfall = "/models/weiblich.glb";
+  try {
+    await knopf(s, "Weiblich").tap();
+    await s.waitForFunction(() => /weibliche Körper konnte nicht geladen werden/.test(document.getElementById("hinweis").innerText));
+    await s.waitForFunction(() => document.querySelector('.koerper-wahl button[aria-label="Weiblich"]').getAttribute("aria-checked") === "false", null, { timeout: 2000 });
+    assert.equal(await s.locator(".koerper-wahl").getAttribute("aria-busy"), "false");
+  } finally {
+    ausfall = "";
+    weiter();
+    await s.context().close();
+  }
 });
 
 test("♀: gleiche Kamera und Größe, Schultern schmaler, Becken breiter; ♂ stellt das Modell bis auf jede Stelle zurück", async () => {

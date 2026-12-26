@@ -148,8 +148,10 @@ export function erstelleWeiblich({ ladeFeld, punkte, nachWechsel, speicher = koe
   /** Feld und Organe zusammen; die Haut braucht die Brust, um sich davor zu heben. */
   function lade() {
     ladung ??= (async () => {
-      const [puffer, da] = await Promise.all([ladeFeld(), ebene.setze(true)]);
-      if (!da) throw new Error("Organe fehlen");
+      const organe = ebene.setze(true).then((da) => {
+        if (!da) throw new Error("Organe fehlen"); // sofort: Der Hinweis steht schon da, der Schalter wartet nicht auf das Feld
+      });
+      const [puffer] = await Promise.all([ladeFeld(), organe]);
       const THREE = await import("three");
       const basis = liesFeld(puffer);
       feld = { ...basis, haut: hautUeber(THREE, [ebene.netz().auszug((t) => t.art === "mamma" || t.art === "papille")], new THREE.Raycaster()) };
