@@ -173,6 +173,53 @@ test("Ohne Netz für die Ansatzflächen: Die Kette endet mit dem gezeigten Ansat
   assert.match(await karte(seite).innerText(), /1 von 2 Gliedern gewusst/);
 });
 
+test("Andere Übungen, Suche, Prüfung und Quiz beenden die Kette; Haut und Weggenommenes kommen zurück", { timeout: 150_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const beginne = async () => {
+    await starte(seite, ["knie-flexion"]);
+    await schritt(seite, "muskel");
+  };
+  const aktiv = () => seite.evaluate(() => ({ kette: window.__atlas.kette.aktiv(), kenn: window.__atlas.kennmuskeln.aktiv(), karte: document.getElementById("karte").dataset.tast ?? "" }));
+  await beginne();
+  await seite.evaluate(() => window.__atlas.kennmuskeln.starte());
+  await seite.locator('#karte[data-tast="kenn-frage"]').waitFor();
+  assert.deepEqual([(await aktiv()).kette, (await aktiv()).kenn], [false, true]);
+  await beginne();
+  assert.deepEqual([(await aktiv()).kette, (await aktiv()).kenn], [true, false], "und umgekehrt");
+  await seite.evaluate(() => window.__atlas.waehle("femur-r"));
+  assert.deepEqual(await aktiv(), { kette: false, kenn: false, karte: "" }, "die Karte gehört der Suche");
+  assert.match(await karte(seite).innerText(), /Femur/);
+  await beginne();
+  await seite.evaluate(() => window.__atlas.bewegung.oeffne?.("knie-flexion"));
+  assert.equal((await aktiv()).kette, false, "„Bewegungen“");
+  await seite.evaluate(() => window.__atlas.bewegung.schliesse());
+  await beginne();
+  await seite.evaluate(() => {
+    const q = document.getElementById("quiz-an");
+    q.checked = true;
+    q.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  assert.equal((await aktiv()).kette, false, "Quiz");
+  await seite.evaluate(() => {
+    const q = document.getElementById("quiz-an");
+    q.checked = false;
+    q.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await seite.evaluate(async () => {
+    await window.__atlas.zeigeEbene("muskeln", true);
+    window.__atlas.viewer.nimmWeg("sartorius-r");
+    window.__atlas.tasten.setzeHaut(true);
+  });
+  const vorher = await zustand(seite);
+  await beginne();
+  assert.deepEqual(await seite.evaluate(() => [window.__atlas.tasten.hautAn(), window.__atlas.weggenommen()]), [false, []], "ganzes Modell ohne Haut");
+  await karte(seite).locator(".schliessen").click();
+  await seite.waitForFunction(() => window.__atlas.tasten.hautAn());
+  const nachher = await zustand(seite);
+  assert.deepEqual({ ...nachher, kamera: 0 }, { ...vorher, kamera: 0 });
+  assert.deepEqual(konsolenfehler, []);
+});
+
 for (const [name, breite, hoehe] of [["iPhone SE", 375, 667], ["iPhone quer", 844, 390], ["iPad quer", 1180, 820]]) {
   test(`Platz (${name}): Die längsten Antworten sind ganz zu lesen, kein Wort läuft über, vom Modell bleibt etwas frei`, { timeout: 120_000 }, async (t) => {
     const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe });

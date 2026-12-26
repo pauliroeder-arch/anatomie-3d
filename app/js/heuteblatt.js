@@ -320,10 +320,10 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
         atlas.kennmuskeln?.kapitel().length && kachel("kennmuskeln", "Kennmuskeln", "kenn-zeile", "kennmuskeln"),
         atlas.tasten?.liste().length && kachel("tasten", "Tasten", "tast-zeile", "tasten"),
         atlas.bewegung?.liste?.().length && kachel("bewegung", "Bewegungen", "bewegung-zeile", "bewegung"),
+        atlas.kette?.vorrat().length && kachel("kette", "Bewegungskette", "kette-zeile", "kette"),
       ]),
       gruppe("spielen", "Spielen", [
         atlas.werbinich?.vorrat().length && kachel("werbinich", "Wer bin ich?", "werbinich-zeile", "werbinich"),
-        atlas.kette?.vorrat().length && kachel("kette", "Bewegungskette", "kette-zeile", "kette"),
         atlas.puzzle?.bereit() && kachel("puzzle", "Körper-Puzzle", "puzzle-zeile", "puzzle"),
       ]),
     ].filter(Boolean));

@@ -5,7 +5,7 @@ Bewegung, Muskel, Nerv und Ansatz fragt die App bisher einzeln ab. In der mündl
 macht das? Wer innerviert ihn? Wo setzt er an?“ Idee aus `docs/recherche/2026-12-24-apps-quizze-spiele.md`, Spiel 2.
 
 ## Was die Person sieht
-Neue Zeile **„Bewegungskette“** unter „Spielen“ in „Quiz und Üben“. Eine Runde hat drei Ketten, jede Kette bis zu drei Glieder:
+Neue Zeile **„Bewegungskette“** in „Quiz und Üben“, unter „Am Modell zeigen“ neben „Bewegungen“. Eine Runde hat drei Ketten, jede Kette bis zu drei Glieder:
 1. Am Modell läuft die Bewegung (Bogen und Achse, **ohne** eingefärbte Muskeln). „Welcher Hauptmuskel macht das? Tippe ihn an.“
    Ein Mitspieler ist kein Fehler: „hilft mit. Gesucht ist ein Hauptmuskel.“ Ein Gegenspieler wird als solcher benannt.
 2. Der getroffene Muskel leuchtet. „Welcher Nerv versorgt ihn?“ Vier Knöpfe.
