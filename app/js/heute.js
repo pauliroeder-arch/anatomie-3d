@@ -1,10 +1,11 @@
 // Lernzentrale „Heute“: reine Logik ohne DOM und ohne Uhr (der Zeitpunkt kommt von außen). Tagesziel, Serie, Kapitel,
-// Schwächen und der Speicherstand `heute` { ziel, zielZ, log, zuletzt, pruefung, neu, auswahl }. Tage sind Lerntag-Nummern aus `tagVon`
+// Schwächen und der Speicherstand `heute` { ziel, zielZ, log, zuletzt, pruefung, neu, auswahl, fragen }. Tage sind Lerntag-Nummern aus `tagVon`
 // (Wechsel um 04:00 Uhr). Alles hier ist freundlich gemeint: nichts wird bestraft, Zahlen kommen nur aus echten Antworten.
 import { tagVon } from "./leitner.js";
 import { EBENE_DER_ART, wirdGefragt } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
 import { normalisiereAuswahl } from "./lernauswahl.js";
+import { normalisiereFragen, vereinigeFragen } from "./eigenefragen.js";
 
 export const ZIELE = [5, 10, 20];
 export const STANDARD_ZIEL = 10;
@@ -46,6 +47,8 @@ export function normalisiereHeute(roh) {
   if (pruefung) heute.pruefung = pruefung;
   const auswahl = normalisiereAuswahl(roh.auswahl);
   if (auswahl) heute.auswahl = auswahl;
+  const fragen = normalisiereFragen(roh.fragen);
+  if (fragen.length) heute.fragen = fragen;
   if (ganz(roh.neu?.tag) && ganz(roh.neu.n, 1)) heute.neu = { tag: roh.neu.tag, n: roh.neu.n };
   const z = roh.zuletzt;
   if (z && typeof z === "object" && ARTEN.includes(z.art) && gueltigeId(z.id) && Number.isFinite(z.z)) heute.zuletzt = { art: z.art, id: z.id, z: z.z };
@@ -64,6 +67,7 @@ export function heuteKanon(heute) {
     h.pruefung ? [h.pruefung.tag, [...h.pruefung.stoff].sort(), h.pruefung.skript, h.pruefung.z] : null,
     h.neu ? [h.neu.tag, h.neu.n] : null,
     ...(h.auswahl ? [[[...h.auswahl.themen].sort(), [...h.auswahl.arten].sort(), h.auswahl.z]] : []),
+    ...(h.fragen?.length ? [["fragen", h.fragen.map((f) => [f.id, f.weg ? null : [f.frage, f.antwort, f.bereich], f.z])]] : []),
   ]);
 }
 
@@ -96,6 +100,8 @@ export function vereinigeHeute(a, b) {
   if (pruefung) heute.pruefung = structuredClone(pruefung);
   const auswahl = [a?.auswahl, b?.auswahl].filter(Boolean).sort((x, y) => y.z - x.z)[0];
   if (auswahl) heute.auswahl = structuredClone(auswahl);
+  const fragen = vereinigeFragen(a?.fragen, b?.fragen);
+  if (fragen.length) heute.fragen = fragen;
   const neu = [a?.neu, b?.neu].filter(Boolean).sort((x, y) => y.tag - x.tag || y.n - x.n)[0];
   if (neu) heute.neu = { ...neu };
   return heute;

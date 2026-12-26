@@ -499,6 +499,7 @@ class Viewer {
     if (oben === this.#pruefOben && (oben === null || unten === this.#pruefUnten)) return; // ohne Blatt geht der Rand hier niemanden an
     this.#pruefOben = oben;
     this.#pruefUnten = unten;
+    if (oben !== null && this.#pruefRahmen === "heim") return this.setzeAnsichtZurueck();
     if (oben !== null && this.#pruefRahmen) return this.fliegeZu(...this.#pruefRahmen);
     this.#frei = this.#freiBereich();
     this.aktualisiereRand();
@@ -619,6 +620,7 @@ class Viewer {
   setzeAnsichtZurueck() {
     if (this.heim) return this.heim(); // „Rechts oder links?“: seine eigene Startansicht
     this.#passend = 0;
+    this.#pruefRahmen = this.#pruefungOben() === null ? null : "heim"; // ändert das Blatt danach seine Höhe, bleibt es beim ganzen Modell
     this.groesse();
     this.#frei = this.#freiBereich();
     this.#wendeFreiAn();

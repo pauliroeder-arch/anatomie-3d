@@ -3,6 +3,7 @@
 import { MAX_FACH, bewerteKarte, istFaellig, tagVon } from "./leitner.js";
 import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzePruefung, setzeZiel, terminVon, vereinigeHeute, zaehleNeues } from "./heute.js";
 import { setzeAuswahl } from "./lernauswahl.js";
+import { loescheFrage, setzeFrage } from "./eigenefragen.js";
 
 export const ZEITLIMIT = 3_000; // so lange wartet die App auf den gespeicherten Stand; danach gilt der lokale (spätere Antwort wird vereinigt)
 export const LANGSAM_NACH = 2_000; // ab hier sagt ein Hinweis „Lernstand wird geladen …“
@@ -450,6 +451,13 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     /** Lernauswahl { themen, arten } oder null (wieder alles). */
     setzeAuswahl(auswahl) {
       aendereHeute(setzeAuswahl(heuteDaten, auswahl, uhr()));
+    },
+    /** Eigene Prüfungsfrage { id?, frage, antwort, bereich } anlegen oder ändern. */
+    setzeFrage(frage) {
+      aendereHeute(setzeFrage(heuteDaten, frage, uhr()));
+    },
+    loescheFrage(id) {
+      aendereHeute(loescheFrage(heuteDaten, id, uhr()));
     },
     setzeTagesziel(ziel) {
       aendereHeute(setzeZiel(heuteDaten, ziel, uhr()));

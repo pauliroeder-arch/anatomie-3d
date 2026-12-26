@@ -1210,6 +1210,133 @@ test("Grundlagen zu zweit: Die Lösung nennt Teile und Hilfsstrukturen mit Zusat
   sauber(g);
 });
 
+const schreibeFrage = async (seite, frage, antwort = "", bereich = "") => {
+  await seite.locator("#eigene-frage").fill(frage);
+  await seite.locator("#eigene-antwort").fill(antwort);
+  if (bereich) await seite.locator(`#eigene-fragen [data-bereich="${bereich}"]`).click();
+  await seite.locator("#eigene-sichern").click();
+};
+const oeffneFragen = async (seite) => {
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator("#eigene-fragen > summary").click();
+};
+/** Das Gespräch bis zur eigenen Frage durchklicken. */
+async function bisEigene(seite) {
+  await seite.locator("#pruefung-frage").waitFor();
+  for (let i = 0; i < 80; i++) {
+    if (await seite.evaluate(() => window.__atlas.pruefung.aktuell()?.struktur?.typ === "eigen")) return;
+    for (const w of ["[data-urteil=sass]", "#pruefung-aufdecken", "#pruefung-weiter", "#pruefung-weiss-nicht"]) {
+      if (!(await seite.locator(w).count())) continue;
+      await seite.locator(w).first().click();
+      break;
+    }
+  }
+  assert.fail("die eigene Frage kam nicht dran");
+}
+
+test("Fragen aus der Schule: aufschreiben, ändern, löschen und zurückholen; nach dem Neuladen noch da", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, {});
+  const { seite } = g;
+  await oeffneFragen(seite);
+  const kopf = seite.locator("#eigene-fragen > summary");
+  const liste = () => seite.locator(".eigene-liste button").allInnerTexts();
+  assert.ok(await seite.locator("#eigene-sichern").isDisabled(), "ohne Frage gibt es nichts zu speichern");
+  const lang = "Welche Muskeln halten den Humeruskopf <b>in der Pfanne</b>, und wie heißt die ganze Gruppe zusammen?";
+  await schreibeFrage(seite, lang, "Rotatorenmanschette\nM. supraspinatus", "obere");
+  await schreibeFrage(seite, "Wie prüfen Sie das vordere Kreuzband?", "", "untere");
+  assert.equal(await kopf.innerText(), "Fragen aus der Schule (2)");
+  assert.deepEqual((await liste()).sort(), [lang, "Wie prüfen Sie das vordere Kreuzband?"].sort(), "als Text, nie als Markup");
+  assert.equal(await seite.locator("#eigene-frage").inputValue(), "", "bereit für die nächste");
+  const breit = await seite.locator(".eigene-liste button").evaluateAll((alle) => Math.max(...alle.map((b) => b.scrollWidth - b.clientWidth)));
+  assert.ok(breit <= 0, "lange Fragen brechen um");
+
+  await seite.reload();
+  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await oeffneFragen(seite);
+  await seite.locator(".eigene-liste button", { hasText: "Humeruskopf" }).click();
+  assert.equal(await seite.locator("#eigene-antwort").inputValue(), "Rotatorenmanschette\nM. supraspinatus");
+  assert.equal(await seite.locator('#eigene-fragen [aria-pressed="true"]').innerText(), "Arm");
+  await seite.locator("#eigene-frage").fill("Was gehört zur Rotatorenmanschette?");
+  await seite.locator("#eigene-sichern").click();
+  assert.deepEqual((await liste()).sort(), ["Was gehört zur Rotatorenmanschette?", "Wie prüfen Sie das vordere Kreuzband?"]);
+
+  await seite.locator(".eigene-liste button", { hasText: "Kreuzband" }).click();
+  await seite.locator("#eigene-loeschen").click();
+  assert.deepEqual(await liste(), ["Was gehört zur Rotatorenmanschette?"]);
+  assert.match(await seite.locator("#eigene-status").innerText(), /^Gelöscht\./);
+  await seite.locator("#eigene-sichern").click();
+  assert.equal((await liste()).length, 2, "noch einmal speichern holt sie zurück");
+  sauber(g);
+});
+
+test("Fragen aus der Schule im Gespräch: Stichworte erst auf Tipp, eigenes Urteil, ganzes Modell; zählt nicht als Kernbegriff", { timeout: 150_000 }, async (t) => {
+  const g = await oeffne(t, {});
+  const { seite } = g;
+  await oeffneFragen(seite);
+  await schreibeFrage(seite, "Was gehört zur Rotatorenmanschette?", "Vier Muskeln\nM. supraspinatus");
+  await seite.locator('[data-dauer="5"]').click();
+  await seite.locator("#pruefung-start").click();
+  await bisEigene(seite);
+  const inhalt = seite.locator("#pruefung-inhalt");
+  assert.equal(await seite.locator("#pruefung-frage").innerText(), "Was gehört zur Rotatorenmanschette?");
+  assert.match(await inhalt.innerText(), /Deine Frage\./);
+  assert.doesNotMatch(await inhalt.innerText(), /supraspinatus/);
+  await seite.waitForFunction(() => !window.__atlas.viewer.weichtVonStartAb());
+  await seite.locator("#pruefung-aufdecken").click();
+  assert.match(await inhalt.innerText(), /Das hast du dir notiert:\s+Vier Muskeln\s+M\. supraspinatus/);
+  await seite.waitForFunction(() => !window.__atlas.viewer.weichtVonStartAb());
+  await seite.locator("[data-urteil=luecke]").click();
+  if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
+  const zeile = seite.locator(".pruef-uzeile", { hasText: "Rotatorenmanschette" });
+  assert.match(await zeile.innerText(), /lückenhaft\s+50 %/);
+  assert.match(await inhalt.innerText(), /Kernbegriffe getroffen: 0\s%/, "alles andere war „Weiß ich nicht“: das eigene Urteil zählt hier nicht mit");
+  sauber(g);
+});
+
+test("Fragen aus der Schule: nur im passenden Bereich, zu zweit mit Stichworten für die prüfende Person", { timeout: 150_000 }, async (t) => {
+  const g = await oeffne(t, {});
+  const { seite } = g;
+  await oeffneFragen(seite);
+  await schreibeFrage(seite, "Frage zum Bein?", "Beinantwort", "untere");
+  await seite.locator('[data-thema="kapitel"]').click();
+  const plan = async (kapitel) => {
+    await seite.locator("#pruefung-kapitel").selectOption(kapitel);
+    await seite.locator("#pruefung-start").click();
+    await seite.locator("#pruefung-frage").waitFor();
+  };
+  await plan("muskeln|Schultergelenkmuskeln");
+  for (let i = 0; i < 80 && (await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende"; i++) {
+    assert.notEqual(await seite.evaluate(() => window.__atlas.pruefung.aktuell()?.struktur?.typ), "eigen", "Frage zum Bein beim Thema Schulter");
+    for (const w of ["[data-urteil=sass]", "#pruefung-aufdecken", "#pruefung-weiter", "#pruefung-weiss-nicht"]) {
+      if (!(await seite.locator(w).count())) continue;
+      await seite.locator(w).first().click();
+      break;
+    }
+  }
+  await seite.locator("#pruefung-nochmal").click();
+  await seite.locator('[data-zweit="ja"]').click();
+  await plan("muskeln|Kniegelenkmuskeln");
+  await bisEigene(seite);
+  assert.match(await seite.locator("#pruefung-loesung").innerText(), /Beinantwort/);
+  sauber(g);
+});
+
+for (const [geraet, breite, hoehe, px] of [["iPhone SE", 320, 568, 253], ["Handy quer", 844, 390, 200]]) {
+  test(`Fragen aus der Schule mit offener Tastatur: Das Feld ist ganz zu sehen (${geraet})`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe });
+    const { seite } = g;
+    await oeffneFragen(seite);
+    await tastatur(seite, px);
+    const feld = seite.locator("#eigene-antwort");
+    await feld.focus();
+    await feld.evaluate((e) => e.scrollIntoView({ block: "nearest" }));
+    const [f, k] = await seite.evaluate(() => ["#eigene-antwort", "#pruefung-inhalt"].map((q) => document.querySelector(q).getBoundingClientRect().toJSON()));
+    assert.ok(f.top >= k.top - 1 && f.bottom <= k.bottom + 1 && k.bottom <= hoehe - px, JSON.stringify([f, k]));
+    assert.ok(await seite.locator("#pruefung-inhalt").evaluate((e) => e.scrollWidth <= e.clientWidth), "nichts ragt seitlich heraus");
+    sauber(g);
+  });
+}
+
 test("Wirbel zu zweit: Die Lösung nennt Abschnitt, Merkmale mit Hinweis zum Modell und Bänder", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { zufall: HALSWIRBEL });
   const { seite } = g;

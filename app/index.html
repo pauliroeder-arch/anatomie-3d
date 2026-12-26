@@ -1219,6 +1219,18 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .termin-vorschau { margin: 0; color: var(--leise); font-size: 13px; line-height: 1.4; }
 .termin-sichern { color: var(--an); background: var(--an-grund); }
 .termin-sichern:disabled { opacity: .45; }
+.eigene-fragen .termin-feld { grid-template-columns: minmax(0, 1fr); }
+.eigene-fragen .pruef-antwort { width: 100%; }
+.pruefung[data-phase="wahl"][data-tastatur="auf"] .pruef-start { display: none; } /* beim Tippen zählt der Platz */
+.eigene-fragen .termin-vorschau:empty { display: none; }
+.eigene-neben { display: flex; flex-wrap: wrap; gap: 8px; }
+.eigene-neben > button { flex: 1 1 auto; padding-inline: 8px; }
+.eigene-neben[hidden] { display: none; }
+.eigene-liste { margin: 8px 0 0; padding: 0 14px; list-style: none; border-radius: 18px; background: var(--glas-hell); }
+.eigene-liste[hidden] { display: none; }
+.eigene-liste li + li { border-top: 1px solid var(--haar); }
+.eigene-liste button { width: 100%; min-height: 48px; padding: 10px 0; text-align: left; font-size: 15px; font-weight: 400; line-height: 1.35; white-space: normal; color: var(--text); background: none; border: 0; border-radius: 0; overflow-wrap: anywhere; }
+.eigene-liste button[aria-current] { color: var(--an); font-weight: 600; }
 .heute-faellig { display: flex; flex-wrap: wrap; gap: 8px; }
 .heute-faellig p { flex: 1 0 100%; margin: 0; color: var(--leise); font-size: 14px; }
 .heute-haupt { flex: 999 1 auto; min-height: 52px; padding-inline: 14px; font-size: 16px; color: var(--voll-text); background: var(--voll); border-color: transparent; }
@@ -1590,6 +1602,7 @@ body.tastatur .koerperwahl { display: none; }
 body:has(#pruefung[data-tastatur="auf"]:not([hidden])) .kopf { visibility: hidden; }
 .pruefung[data-tastatur="auf"] .pruef-vorab, .pruefung[data-tastatur="auf"] .diktat-hinweis { display: none; }
 .pruefung[data-tastatur="auf"] { bottom: calc(8px + var(--pruef-tastatur, 0px)); max-height: calc(var(--pruef-hoehe, 100svh) - 124px); } /* die Tastatur deckt den sicheren Rand unten schon ab */
+.pruefung[data-phase="wahl"][data-tastatur="auf"] { max-height: calc(var(--pruef-hoehe, 100svh) - 16px); } /* eine Frage aufschreiben: das Modell wird gerade nicht gebraucht */
 .pruefung[data-tastatur="auf"] #pruefung-beenden { margin-block: -7px; }
 .pruefung[data-tastatur="auf"] .pruef-knoepfe > button { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .pruef-band span { transition: none; } .pruef-rueck { animation: none; } }

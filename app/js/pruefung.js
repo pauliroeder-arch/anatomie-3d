@@ -17,7 +17,7 @@ export const GENERALPROBE = 30;
 export const URTEILE = { sass: 2, luecke: 1, fehlt: 0 };
 export const STANDARD_DAUER = 10;
 /** Geschätzte Sekunden je Schritt (für die Zahl der Strukturen im Zeitbudget). */
-export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25, tasten: 30, vergleich: 60, verlauf: 60 };
+export const SEKUNDEN = { zeigen: 25, erkennen: 20, uai: 75, punkt: 40, funktion: 40, nachfrage: 40, liste: 40, gruppe: 60, erzaehlen: 45, knochen: 25, tasten: 30, vergleich: 60, verlauf: 60, eigen: 45 };
 /** Vor der Übersicht kommen höchstens so viele verpatzte Teilfragen noch einmal. */
 export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
@@ -25,13 +25,13 @@ export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
 export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex", achse: "Ebene und Achse",
   aufbau: "Aufbau", hilfen: "Hilfsstrukturen", gelenkart: "Gelenkart", zeichen: "Unterschied", arten: "Unechte Gelenke", knochenform: "Knochenform", abschnitte: "Abschnitte", schichten: "Schichten", schlinge: "Muskelschlinge", ausfall: "Ausfall",
-  muskeln: "Muskeln", insuffizienz: "Insuffizienz", stellung: "Stellung", halten: "Halten", absetzen: "Absetzen", anheben: "Anheben" };
+  muskeln: "Muskeln", insuffizienz: "Insuffizienz", stellung: "Stellung", halten: "Halten", absetzen: "Absetzen", anheben: "Anheben", eigen: "Eigene Frage" };
 /** Felder aus grundfragen.js: Aufzählungen und Entweder-oder. */
 const GRUND_LISTEN = ["aufbau", "hilfen", "arten", "abschnitte", "schichten", "schlinge", "muskeln"];
 const GRUND_WAHL = ["gelenkart", "zeichen", "knochenform", "ausfall", "insuffizienz", "stellung", "halten", "absetzen", "anheben"];
 
-/** Muskelgruppen, Gelenke, Räume und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
-export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar", "raum", "tasten"].includes(struktur.typ);
+/** Muskelgruppen, Gelenke, Räume, Paare und eigene Fragen haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
+export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar", "raum", "tasten", "eigen"].includes(struktur.typ);
 
 const MARKEN = /(?:\b(Ursprung|Urspr(?:ü|ue)nge|entspringt|Ansatz|Ans(?:ä|ae)tze|setzt\s+an|inseriert|Innervation|innerviert)\b|(?:^|[\s,;.])([UAI])\s*:)\s*:?/gi;
 const MARKE_FELD = (m) => {
@@ -315,6 +315,7 @@ export function loesung(struktur, schritt) {
   if (schritt.art === "gruppe") return [{ titel: `${schritt.gruppe.muskeln.length} ${schritt.gruppe.mit ? "Hauptmuskeln" : "Muskeln"}`, text: schritt.gruppe.muskeln.map((m) => m.name).join(", ") }];
   if (schritt.art === "vergleich") return schritt.zeilen.map((z) => ({ titel: z.titel, text: (z.gleich ? z.a : `${z.a} – ${z.b}`).replace(/\*\*/g, "") }));
   if (schritt.art === "verlauf") return schritt.zeilen.map((text) => ({ titel: "", text }));
+  if (schritt.art === "eigen") return (schritt.antwort || "Dazu gibt es noch keine Stichworte.").split("\n").filter(Boolean).map((text) => ({ titel: "", text }));
   const roh = kernWerte(struktur.kern);
   return schritt.felder.flatMap((feld) => {
     if (["U", "A", "I"].includes(feld)) return roh[feld] ? [{ titel: FELD_TITEL[feld], text: roh[feld].replace(/\*\*/g, "") }] : [];
@@ -336,7 +337,7 @@ function nurDieses([name, ...rest], feld) {
  *  `nurFeld` („I“ …): nur Muskeln, je mit dem Namen und dieser einen Frage. `gelenk`: Gespräch aus gelenkfragen.js, eröffnet.
  *  `paar`: Gespräch aus paarfragen.js, kommt in der Mitte dran. `raum`: Gespräch aus raumfragen.js, kommt bald nach dem Anfang.
  *  `fall` und `tasten`: Gespräche aus fallfragen.js; der Fall eröffnet, wenn es kein Gelenk tut. */
-export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, verlauf = false, nurFeld = null, gelenk = null, paar = null, raum = null, fall = null, tasten = null }) {
+export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = [], dauer = STANDARD_DAUER, zufall = Math.random, kontext, engstellen = [], partnerVon, erzaehlen = false, knochenArten = null, verlauf = false, nurFeld = null, gelenk = null, paar = null, raum = null, fall = null, tasten = null, eigene = [] }) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const vertreter = new Map();
   for (const s of strukturen) {
@@ -363,7 +364,7 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
     if (ohne.length) kandidaten = ohne;
     else fall = null;
   }
-  const budget = dauer * 60 - (kandidaten.length ? [...gruppen, gelenk, paar, raum, fall, tasten].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
+  const budget = dauer * 60 - (kandidaten.length ? [...gruppen, ...eigene, gelenk, paar, raum, fall, tasten].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
   const plan = [];
   let summe = 0;
   for (const k of bevorzuge(mische(kandidaten, zufall), new Set(zuerst))) {
@@ -380,6 +381,8 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
   if (raum && plan.length) plan.splice(Math.min(plan.length, 3), 0, raum);
   if (tasten && plan.length) plan.splice(Math.min(plan.length, fall ? 1 : 2), 0, tasten);
   if (fall && plan.length) plan.splice(gelenk ? Math.min(plan.length, 2) : 0, 0, fall);
+  const laenge = plan.length; // eigene Fragen gleichmäßig dazwischen, nie zwischen ein Gelenk und seine Bewegung
+  if (laenge) for (let n = eigene.length; n > 0; n--) plan.splice(Math.max(gelenk ? 2 : 1, Math.round((n * laenge) / (eigene.length + 1))), 0, eigene[n - 1]);
   return plan;
 }
 
@@ -585,7 +588,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   /** Antwort auf den aktuellen Schritt (frei/uai/erkennen/liste). Ergebnis: Rückmeldung oder `{ nachhaken: true }`. */
   function antworte(text) {
     const a = aktuell();
-    if (!a || ["zeigen", "knochen", "vergleich", "verlauf"].includes(a.schritt.art)) return null;
+    if (!a || ["zeigen", "knochen", "vergleich", "verlauf", "eigen"].includes(a.schritt.art)) return null;
     const { struktur, schritt: s } = a;
     if (s.art === "erzaehlen") return erzaehle(a, String(text ?? ""));
     let ergebnisse = [];
@@ -788,7 +791,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       const felder = p.eintraege.flatMap((e) => e.felder);
       const t = felder.reduce((n, f) => n + f.treffer, 0);
       const g = felder.reduce((n, f) => n + f.gesamt, 0);
-      if (p.struktur.typ !== "paar") { // selbst bewertet: kein gelesener Kernbegriff
+      if (!["paar", "eigen"].includes(p.struktur.typ)) { // selbst bewertet: kein gelesener Kernbegriff
         const gelesen = felder.filter((f) => f.feld !== "verlauf");
         treffer += gelesen.reduce((n, f) => n + f.treffer, 0);
         gesamt += gelesen.reduce((n, f) => n + f.gesamt, 0);

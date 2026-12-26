@@ -1,8 +1,9 @@
 // Lernstand als Datei: Format, strenge Prüfung, Vergleich und Zusammenführen. Reine Logik ohne DOM, Speicher und Uhr
-// (der Zeitpunkt kommt von außen). In der Datei stehen nur Karten, Geschafftes, Tagesziel und Übungstage: kein Konto,
+// (der Zeitpunkt kommt von außen). In der Datei stehen nur Karten, Geschafftes, Tagesziel, Übungstage und eigene Fragen: kein Konto,
 // kein „zuletzt angesehen“, keine Technik-Merker.
 import { heuteKanon, normalisiereHeute, vereinigeHeute, ZAEHLER_TAGE, ZIELE } from "./heute.js";
 import { INTERVALLE, MAX_FACH, tagVon } from "./leitner.js";
+import { fragenVon } from "./eigenefragen.js";
 
 export const KENNUNG = "lernatlas-lernstand";
 export const FORMAT = 1; // ein anderes Format bekommt eine höhere Zahl; ältere Fassungen der App lehnen es dann ab
@@ -46,7 +47,7 @@ export function baueSicherung({ geschafft, karten, heute }, jetzt) {
     app: KENNUNG,
     format: FORMAT,
     gesichert: new Date(jetzt).toISOString(),
-    stand: { geschafft: [...geschafft].sort(), karten, heute: { ziel: heute.ziel, zielZ: heute.zielZ, log: heute.log, pruefung: heute.pruefung, neu: heute.neu, auswahl: heute.auswahl } }, // ohne Termin und Auswahl fallen sie weg
+    stand: { geschafft: [...geschafft].sort(), karten, heute: { ziel: heute.ziel, zielZ: heute.zielZ, log: heute.log, pruefung: heute.pruefung, neu: heute.neu, auswahl: heute.auswahl, fragen: heute.fragen } }, // ohne Termin, Auswahl und eigene Fragen fallen sie weg
   });
 }
 
@@ -82,6 +83,7 @@ export function liesSicherung(text, jetzt) {
       zielZ: Math.min(s.heute.zielZ, jetzt),
       ...(istObjekt(s.heute.pruefung) ? { pruefung: { ...s.heute.pruefung, z: Math.min(s.heute.pruefung.z, jetzt) } } : {}),
       ...(istObjekt(s.heute.auswahl) ? { auswahl: { ...s.heute.auswahl, z: Math.min(s.heute.auswahl.z, jetzt) } } : {}),
+      ...(Array.isArray(s.heute.fragen) ? { fragen: s.heute.fragen.map((f) => (istObjekt(f) ? { ...f, z: Math.min(f.z, jetzt) } : f)) } : {}),
       neu: s.heute.neu,
       log: Object.fromEntries(Object.entries(s.heute.log).filter(([tag]) => Number(tag) <= heuteTag + 1)), // +1: Reise über die Datumsgrenze
     }),
@@ -92,8 +94,8 @@ export function liesSicherung(text, jetzt) {
 
 const alleKarten = ({ geschafft, karten }) => new Set([...geschafft, ...Object.keys(karten)]);
 
-/** Nichts gelernt: keine Karte und kein Übungstag. */
-export const istLeer = (stand) => alleKarten(stand).size === 0 && Object.keys(stand.heute.log).length === 0;
+/** Nichts gelernt und nichts aufgeschrieben: keine Karte, kein Übungstag, keine eigene Frage. */
+export const istLeer = (stand) => alleKarten(stand).size === 0 && Object.keys(stand.heute.log).length === 0 && !fragenVon(stand.heute).length;
 
 /** Zahlen für die Anzeige: Karten (bewertet oder geschafft), geschaffte, Übungstage. */
 export function uebersicht(stand) {

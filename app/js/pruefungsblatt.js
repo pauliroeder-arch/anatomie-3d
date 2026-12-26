@@ -16,6 +16,8 @@ import { grundGespraeche } from "./grundfragen.js";
 import { kennGespraeche } from "./kennfragen.js";
 import { wirbelGespraeche } from "./wirbelfragen.js";
 import { schluessel } from "./pruefen.js";
+import { eigeneGespraeche, fragenVon } from "./eigenefragen.js";
+import { erstelleFragenblatt } from "./fragenblatt.js";
 import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
 import { gruppeVon } from "./region.js";
@@ -171,7 +173,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     s.append(p);
     return s;
   }
-  const lateinText = (s) => bau("em", "", s.latein);
+  const lateinText = (s) => bau(s.typ === "eigen" ? "span" : "em", "", s.latein);
+  const fragenblatt = erstelleFragenblatt({ dokument, fortschritt });
 
   // ---------- Wahl ----------
   function fokusListe() {
@@ -252,6 +255,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       dauer.append(p);
     }
     teile.push(dauer);
+    fragenblatt.zeichne();
+    teile.push(fragenblatt.knoten);
     if (wahl.zuZweit) teile.push(zaehltSchalter());
     else if (sprechenMoeglich()) teile.push(sprecherSchalter());
     const meldung = bau("p", "pruef-meldung");
@@ -379,6 +384,9 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     return einesAus(fallGespraeche(atlas.faelle?.liste?.() ?? [], optionen, liste?.length ? new Set(liste) : null));
   }
   /** Taststelle: in 10 Minuten bei jedem zweiten Mal, ab 15 immer; nur allein und nur, wenn die Haut geladen ist. */
+  /** Bereiche (Arm, Bein …), die im Stoff vorkommen; ohne Eingrenzung null. */
+  const bereicheIn = (liste) => (liste?.length ? new Set(liste.flatMap((k) => idsVonKey.get(k) ?? []).map((id) => gruppeVon(nachId.get(id)))) : null);
+
   async function tastenFuer(liste) {
     if (wahl.zuZweit || wahl.dauer < 10 || wahl.thema === "fokus" || !atlas.viewer || (wahl.dauer < 15 && zufall() >= 0.5)) return null;
     const eines = einesAus(tastGespraeche(atlas.tasten?.liste() ?? [], strukturen, liste?.length ? new Set(liste) : null));
@@ -523,9 +531,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const knochenArten = !zuZweit && !nurFeld && zeiger ? (s) => atlas.ansatzuebung.arten(s.id) : null;
     const tasten = nurFeld ? null : await tastenFuer(liste);
     if (!offen) return; // beim Laden geschlossen
+    const schulfragen = nurFeld || wahl.thema === "fokus" ? [] : eigeneGespraeche(fragenVon(fortschritt.heute()), { dauer, bereiche: bereicheIn(liste), zufall });
     const wieGefragt = { kontext, engstellen, partnerVon, erzaehlen: !zuZweit && !nurFeld, verlauf: true, knochenArten };
     const fall = nurFeld ? null : fallFuer(liste, { ...wieGefragt, nachId, zufall }, Boolean(gelenk || paar || raum));
-    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, ...wieGefragt, nurFeld, paar, raum, fall, tasten, gelenk: gelenk?.gespraech });
+    const plane = (schluesselListe) => planeGespraech({ strukturen, schluesselListe, zuerst, gruppen, dauer, zufall, ...wieGefragt, nurFeld, paar, raum, fall, tasten, eigene: schulfragen, gelenk: gelenk?.gespraech });
     let plan = plane(liste);
     if (!plan.length && nurFeld) plan = plane(null); // im Thema gibt es dazu nichts: querbeet
     if (!plan.length) {
@@ -653,6 +662,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     else if (a.schritt.art === "tasten") teile.push(...tastTeile(a));
     else if (a.schritt.art === "vergleich") teile.push(...paarTeile(a));
     else if (a.schritt.art === "verlauf" && !lauf.zuZweit) teile.push(...verlaufTeile(a));
+    else if (a.schritt.art === "eigen" && !lauf.zuZweit) teile.push(...eigeneTeile(a));
     else teile.push(...(lauf.zuZweit ? urteilTeile(a) : antwortTeile(a)));
     if (lauf.rueck) teile.push(rueckmeldung(lauf.rueck, a));
     inhalt.replaceChildren(...teile);
@@ -677,6 +687,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (!lauf.rueck) {
       if (gruppe) zeigeGruppe(a);
       if (a.schritt.art === "vergleich") zeigePaar(a);
+      if (a.schritt.art === "eigen") { // wonach gefragt wird, weiß die App nicht: der ganze Körper
+        atlas.waehle?.(null, { karte: false });
+        atlas.viewer?.setzeAnsichtZurueck?.();
+      }
       if (a.schritt.art === "erkennen") zeigeStruktur(s);
       else if (a.schritt.art === "zeigen") {
         atlas.waehle?.(null, { karte: false });
@@ -827,6 +841,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (lauf.aufgedeckt === a) return [bau("p", "pruef-hinweis", "Das steht auf der Karte:"), ...urteilTeile(a)];
     blatt.append(aufdeckFuss(a, "Verlauf zeigen", "pruefung-loesung"));
     return [bau("p", "pruef-hinweis", "Erzähle laut oder im Kopf, Station für Station.")];
+  }
+
+  /** Eigene Frage aus der Schule: laut antworten, dann die eigenen Stichworte und das eigene Urteil. Ohne Stichworte gleich das Urteil. */
+  function eigeneTeile(a) {
+    if (lauf.aufgedeckt === a) return [bau("p", "pruef-hinweis", "Das hast du dir notiert:"), ...urteilTeile(a)];
+    blatt.append(a.schritt.antwort ? aufdeckFuss(a, "Stichworte zeigen", "pruefung-loesung") : urteilReihe(a));
+    return [bau("p", "pruef-hinweis", `Deine Frage. Antworte laut oder im Kopf${a.schritt.antwort ? "" : ", dann beurteile dich selbst"}.`)];
   }
 
   function antwortTeile(a) {
@@ -1038,6 +1059,10 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
           fortschritt.meldeAntwort({ kapitel: `tasten|${z.struktur.region}`, richtig: z.status === "sicher" });
           continue;
         }
+        if (z.struktur.typ === "eigen") { // zählt für das Tagesziel, gehört aber zu keinem Kapitel
+          fortschritt.meldeAntwort({ kapitel: null, richtig: z.status === "sicher" });
+          continue;
+        }
         const gruppe = !hatKarte(z.struktur); // zählt für das Tagesziel, hat aber keine eigene Karteikarte
         if (!gruppe && !lauf.nurFeld) fortschritt.bewerte(z.key, NOTE[z.status]); // eine einzelne Frage sagt nichts über die ganze Karte
         fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: z.struktur.typ === "gelenk" ? "band" : (z.struktur.alsTyp ?? "muskel"), region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
@@ -1051,7 +1076,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       const li = bau("li", `pruef-uzeile ${z.status}`);
       li.dataset.status = z.status;
       const text = bau("span", "pruef-uname");
-      text.append(lateinText(z.struktur), bau("small", "", z.status === "sicher" ? STATUS_TEXT.sicher : z.nurNachgehakt ? "mit Nachhaken" : `${STATUS_TEXT[z.status]}${z.luecken.length ? `: ${z.luecken.join(", ")}` : ""}`));
+      text.append(lateinText(z.struktur), bau("small", "", z.status === "sicher" ? STATUS_TEXT.sicher : z.nurNachgehakt ? "mit Nachhaken" : `${STATUS_TEXT[z.status]}${z.luecken.length && z.struktur.typ !== "eigen" ? `: ${z.luecken.join(", ")}` : ""}`));
       li.append(symbol(z.status), text, bau("span", "pruef-upro", `${Math.round(z.anteil * 100)} %`));
       ul.append(li);
     }
@@ -1170,7 +1195,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (!vv) return;
     const verdeckt = Math.max(0, fenster.innerHeight - vv.height - vv.offsetTop);
     // Tastatur offen: Kopfleiste und „schon genannt“ machen Platz (CSS), das Modell beginnt am oberen Rand des Sichtbaren.
-    const auf = offen && verdeckt > 120 && blatt.dataset.phase === "gespraech";
+    const auf = offen && verdeckt > 120 && ["gespraech", "wahl"].includes(blatt.dataset.phase); // „wahl“: eine eigene Frage aufschreiben
     const buehne = dokument.querySelector(".buehne");
     if (auf) {
       buehne?.style.setProperty("--frei-oben", `${Math.round(vv.offsetTop) + 12}px`);
