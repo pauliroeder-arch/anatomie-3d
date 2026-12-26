@@ -180,6 +180,7 @@ latein = "Gaster"
 deutsch = "Magen"
 system = "Oberbauch"
 zanatomy = ["Stomach"]
+fenster_zu = true # Z-Anatomy zeigt durch eine runde Öffnung in der Vorderwand ins Innere; hier ist die Wand geschlossen
 suchbegriffe = ["Ventriculus"]
 karte = [
   { titel = "Lage", text = "linker oberer Quadrant des Abdomens, kurz unterhalb des Zwerchfells (DC); Fundus links unterhalb des Zwerchfells (WP)." },

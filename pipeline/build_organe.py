@@ -8,6 +8,7 @@ ihre Lappen). Netze entstehen wie in Blender aus dem Modifier-Stapel (`modifier.
 bereinigt (entartete und doppelte Flächen), nicht geschlossen: die Pleura ist eine dünne Hülle.
 Organe mit `kurve = true` (Oesophagus, Jejunum, Ureter) sind in Z-Anatomy Kurven und werden wie die Nerven zu
 Röhren (`build_nerven.nervengeometrie` + `roehre`). Organe ohne Z-Anatomy-Namen (Caecum, Rectum) haben keinen Knoten.
+Ein Eintrag mit `fenster_zu` (Magen) hat in der Modellquelle ein Schaufenster in der Wand; es wird glatt geschlossen.
 Ein Eintrag mit `verschiebung_mm` (Schilddrüse) wird danach starr verschoben: Die Modellquelle hat ihn an falscher Stelle.
 Der Bericht nennt je Organ die Dreiecke (Pleura ~450 000, Herzkammern je ~90 000 im Original).
 Danach `npm run modell-organe`: gltfpack vereinfacht, quantisiert und packt (meshopt) nach app/models/organe.glb.
@@ -30,7 +31,7 @@ if __package__ in (None, ""):  # Aufruf als Skript mit python -I: das Paket lieg
 from pipeline.blendfile import BlendFile  # noqa: E402
 from pipeline.build_knochen import schreibe_glb  # noqa: E402
 from pipeline.build_nerven import MINDESTRADIUS, nervengeometrie, roehre  # noqa: E402
-from pipeline.geometrie import bereinigen  # noqa: E402
+from pipeline.geometrie import bereinigen, fenster_schliessen  # noqa: E402
 from pipeline.modifier import modellgeometrie  # noqa: E402
 from pipeline.organe import Organ, lade_organe  # noqa: E402
 
@@ -60,6 +61,8 @@ def baue_organe(bf: BlendFile, organe: list[Organ]) -> tuple[list[tuple[str, np.
         stuecke = []
         for name in o.zanatomy:
             stuecke += _roehren(bf, name) if o.kurve else [_netz(bf, name)]
+        if o.fenster_zu:
+            stuecke = [fenster_schliessen(p, d) for p, d in stuecke]
         if not stuecke:
             raise ValueError(f"{o.id}: aus {o.zanatomy} entsteht kein Netz")
         punkte, dreiecke, versatz = [], [], 0
@@ -74,6 +77,7 @@ def baue_organe(bf: BlendFile, organe: list[Organ]) -> tuple[list[tuple[str, np.
         bericht[o.id] = {
             "zanatomy": o.zanatomy, "kurve": o.kurve, "teile": len(stuecke),
             **({"verschiebung_mm": o.verschiebung_mm} if o.verschiebung_mm else {}),
+            **({"fenster_zu": True} if o.fenster_zu else {}),
             "punkte": int(len(alle_p)), "dreiecke": int(len(alle_d)),
         }
     return teile, bericht

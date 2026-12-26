@@ -117,3 +117,19 @@ def test_schilddruese_liegt_vor_der_zweiten_bis_vierten_knorpelspange(blend, tei
     oben, unten = _netz(blend, "Vertebra C6")[0][:, 1].max() * 1000, _netz(blend, "Vertebra C7")[0][:, 1].min() * 1000
     assert ((p[:, 1] < oben) & (p[:, 1] > unten)).mean() > 0.9
     assert bericht["glandula-thyroidea"]["verschiebung_mm"] == [0, -19, -3]
+
+
+def test_magen_hat_kein_schaufenster_mehr(blend, teile):
+    """Z-Anatomy lässt vorn im Magen eine runde Öffnung von rund 5 cm; in der App sah sie aus wie ein Fehler."""
+    from pipeline.build_organe import _netz
+
+    def raender(d):
+        k, n = np.unique(np.sort(np.vstack([d[:, [0, 1]], d[:, [1, 2]], d[:, [2, 0]]]), axis=1), axis=0, return_counts=True)
+        return int((n == 1).sum())
+
+    knoten, bericht = teile
+    p, d = knoten["gaster"]
+    roh_p, roh_d = _netz(blend, "Stomach")
+    assert raender(roh_d) == 280 and raender(d) == 124  # Speiseröhre und Pylorus bleiben offen
+    assert np.ptp(p, axis=0) == pytest.approx(np.ptp(roh_p, axis=0), abs=0.0005), "Größe und Form bleiben"
+    assert bericht["gaster"]["fenster_zu"] is True

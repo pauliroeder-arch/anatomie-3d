@@ -13,6 +13,7 @@ from pipeline.geometrie import (
     einruecken,
     extrem_punkt,
     glaetten,
+    fenster_schliessen,
     loecher_schliessen,
     mittlere_kante,
     naechster_oberflaechenpunkt,
@@ -360,3 +361,24 @@ def test_geometrie_helfer():
     assert signiertes_volumen(p3, d3) == pytest.approx(7.5)  # Zwölfeck (Fläche 3) mal Höhe 2,5
     w = faecher(WUERFEL_FLAECHEN, WUERFEL)
     assert signiertes_volumen(einruecken(WUERFEL, w, 0.1), w) < 1.0
+
+
+def test_fenster_wird_in_der_woelbung_der_wand_geschlossen_kleine_oeffnungen_bleiben():
+    """Kugel, oben ein großes Fenster, unten eine kleine Öffnung mit gleich vielen Randpunkten: Nur das Fenster geht zu, und zwar
+    als Kugelhaube, nicht als flacher Deckel."""
+    m = 96
+    theta = np.linspace(np.pi - 0.1, 0.5, 40)  # von der kleinen Öffnung zum Fenster
+    phi = np.arange(m) * 2 * np.pi / m
+    p = np.array([[np.sin(t) * np.cos(f), np.sin(t) * np.sin(f), np.cos(t)] for t in theta for f in phi])
+    i, j = np.meshgrid(np.arange(len(theta) - 1), np.arange(m), indexing="ij")
+    a, b, a2, b2 = (x.ravel() for x in (i * m + j, i * m + (j + 1) % m, (i + 1) * m + j, (i + 1) * m + (j + 1) % m))
+    d = np.vstack([np.column_stack([a, b, b2]), np.column_stack([a, b2, a2])]).astype(np.int32)
+    q, e = fenster_schliessen(p, d)
+    assert np.array_equal(q[: len(p)], p) and np.array_equal(e[: len(d)], d), "die alte Wand bleibt, wie sie ist"
+    flicken = q[len(p):]
+    assert np.abs(np.linalg.norm(flicken, axis=1) - 1).max() < 0.02  # ein flacher Deckel läge bei 0,88
+    k, anzahl = np.unique(np.sort(np.vstack([e[:, [0, 1]], e[:, [1, 2]], e[:, [2, 0]]]), axis=1), axis=0, return_counts=True)
+    offen = np.unique(k[anzahl == 1])
+    assert len(offen) == m and (q[offen, 2] < 0).all() and anzahl.max() == 2, "nur noch die kleine Öffnung unten"
+    normalen = np.cross(q[e[:, 1]] - q[e[:, 0]], q[e[:, 2]] - q[e[:, 0]])
+    assert (np.einsum("ij,ij->i", normalen, q[e].mean(axis=1)) > 0).all(), "alle Flächen zeigen nach außen"

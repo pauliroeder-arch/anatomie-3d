@@ -155,6 +155,64 @@ def loecher_schliessen(punkte: np.ndarray, dreiecke: np.ndarray) -> tuple[np.nda
     )
 
 
+def fenster_schliessen(punkte: np.ndarray, dreiecke: np.ndarray, ringe: int = 14, umfeld: int = 8) -> tuple[np.ndarray, np.ndarray]:
+    """Den größten Randring glatt schließen: Die Fläche setzt die Wölbung der Wand ringsum fort (dünne Platte), kein flacher Deckel.
+    Für Schaufenster der Modellquelle (Magen: rund 5 cm in der Vorderwand); kleinere Öffnungen (Mündungen) bleiben offen."""
+    gerichtet = np.concatenate([dreiecke[:, [0, 1]], dreiecke[:, [1, 2]], dreiecke[:, [2, 0]]]).tolist()
+    vorhanden = {(a, b) for a, b in gerichtet}
+    weiter = {b: a for a, b in gerichtet if (b, a) not in vorhanden}  # Randkante a → b: das Loch läuft b → a
+    rund: list[list[int]] = []
+    while weiter:
+        ring = [next(iter(weiter))]
+        while (n := weiter.pop(ring[-1], None)) is not None and n != ring[0]:
+            ring.append(n)
+        rund.append(ring)
+    if not rund:
+        raise ValueError("fenster_schliessen: Das Netz hat keinen offenen Rand")
+    rand = np.array(max(rund, key=lambda r: np.linalg.norm(punkte[r] - punkte[np.roll(r, -1)], axis=1).sum()))  # nach Umfang
+    mitte = punkte[rand].mean(axis=0)
+    u, v, normale = np.linalg.svd(punkte[rand] - mitte, full_matrices=False)[2]
+    # Umfeld: Punkte bis `umfeld` Kanten vom Rand, davon höchstens 500 als Stützstellen
+    nah, front = set(rand.tolist()), set(rand.tolist())
+    kante = np.concatenate([dreiecke[:, [0, 1]], dreiecke[:, [1, 2]], dreiecke[:, [2, 0]]])
+    for _ in range(umfeld):
+        treffer = np.isin(kante, list(front)).any(axis=1)
+        front = set(np.unique(kante[treffer]).tolist()) - nah
+        nah |= front
+    aussen = np.array(sorted(nah - set(rand.tolist())))
+    stuetz = np.concatenate([rand, aussen[:: max(1, len(aussen) // 500)]])
+
+    def flach(q: np.ndarray) -> np.ndarray:
+        return np.column_stack([(q - mitte) @ u, (q - mitte) @ v])
+
+    def kern(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+        r2 = ((a[:, None] - b[None]) ** 2).sum(axis=2)
+        return 0.5 * r2 * np.log(np.where(r2 > 0, r2, 1))
+
+    massstab = np.abs(flach(punkte[stuetz])).max()
+    s = flach(punkte[stuetz]) / massstab
+    n = len(s)
+    links = np.zeros((n + 3, n + 3))
+    links[:n, :n] = kern(s, s)
+    links[:n, n:] = np.column_stack([np.ones(n), s])
+    links[n:, :n] = links[:n, n:].T
+    gewicht = np.linalg.lstsq(links, np.concatenate([(punkte[stuetz] - mitte) @ normale, np.zeros(3)]), rcond=None)[0]
+    randflach, zentrum = flach(punkte[rand]), flach(punkte[rand]).mean(axis=0)
+    innen = np.vstack([randflach + (zentrum - randflach) * (k / ringe) for k in range(1, ringe)] + [zentrum[None]])
+    q = innen / massstab
+    hoehe = kern(q, s) @ gewicht[:n] + np.column_stack([np.ones(len(q)), q]) @ gewicht[n:]
+    neu = mitte + innen[:, :1] * u + innen[:, 1:] * v + hoehe[:, None] * normale
+    m, basis = len(rand), len(punkte)
+    zeilen = [rand] + [basis + (k * m) + np.arange(m) for k in range(ringe - 1)]
+    flaechen = []
+    for a, b in zip(zeilen, zeilen[1:]):
+        a2, b2 = np.roll(a, -1), np.roll(b, -1)
+        flaechen += [np.column_stack([a, a2, b]), np.column_stack([a2, b2, b])]
+    letzte = zeilen[-1]
+    flaechen.append(np.column_stack([letzte, np.roll(letzte, -1), np.full(m, basis + len(neu) - 1)]))
+    return np.vstack([punkte, neu]), np.vstack([dreiecke, np.concatenate(flaechen).astype(dreiecke.dtype)])
+
+
 def einruecken(punkte: np.ndarray, dreiecke: np.ndarray, abstand: float) -> np.ndarray:
     """Punkte um `abstand` gegen ihre Normale verschoben (nach innen, wenn die Flächen nach außen zeigen)."""
     return punkte - abstand * punktnormalen(punkte, dreiecke)

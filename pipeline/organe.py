@@ -57,6 +57,7 @@ class Organ:
     zanatomy: list[str] = field(default_factory=list)
     # Lagekorrektur gegenüber der Modellquelle in mm, App-Achsen [x, y nach oben, z nach vorn]; Beleg beim Eintrag, Hinweis Pflicht
     verschiebung_mm: list[float] = field(default_factory=list)
+    fenster_zu: bool = False  # Schaufenster der Modellquelle glatt schließen (Magen: rund 5 cm in der Vorderwand)
     kurve: bool = False  # Z-Anatomy-Objekte sind Kurven → Röhren
     ebene: str = ""  # „nerven“: der Knoten steht im Modell der Nervenebene (Gehirn, Rückenmark, Wurzeln), sonst Organe
     teil: str = ""  # nur Nervenebene: „ZNS“ oder „PNS“ (steht auf der Karte)
