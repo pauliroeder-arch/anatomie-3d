@@ -1,5 +1,6 @@
 // Linke Strukturen sind bis auf Kennung, Seite und Lage Kopien der rechten. In der fertigen Seite steht von ihnen deshalb nur,
-// was abweicht: { id, zw: 1, ab: {Feld: Wert}, ohne: [Felder] }. Das spart rund ein Fünftel der Seite.
+// was abweicht: { id, zw: 1, ab: {Feld: Wert}, ohne: [Felder] }. Das spart rund ein Fünftel der Seite. Werte, die sich danach noch
+// wiederholen (Quellen, Hinweise, Regionen), stehen einmal in `tafel`, an ihrer Stelle steht die Nummer.
 const RECHTS = /-r$/;
 const paarId = (id) => (id.endsWith("-l") ? `${id.slice(0, -2)}-r` : null);
 
@@ -20,6 +21,26 @@ function baue(rechts, { id, ab = {}, ohne = [] }) {
   return aus;
 }
 
+/** Wiederholte Werte in eine Tafel; Felder, in denen selbst Zahlen vorkommen, bleiben ganz. */
+function packeTafel(daten) {
+  const ganze = daten.strukturen.filter((s) => !s.zw);
+  const zahlen = new Set(ganze.flatMap((s) => Object.keys(s).filter((k) => typeof s[k] === "number")));
+  const anzahl = new Map();
+  for (const s of ganze) for (const [k, v] of Object.entries(s)) if (k !== "id" && !zahlen.has(k)) anzahl.set(JSON.stringify(v), (anzahl.get(JSON.stringify(v)) ?? 0) + 1);
+  const texte = [...anzahl].filter(([t, n]) => (n - 1) * t.length > n * 3).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+  if (!texte.length) return daten;
+  const nr = new Map(texte.map((t, i) => [t, i]));
+  const kurz = (s) => (s.zw ? s : Object.fromEntries(Object.entries(s).map(([k, v]) => [k, k === "id" || zahlen.has(k) ? v : nr.get(JSON.stringify(v)) ?? v])));
+  return { ...daten, strukturen: daten.strukturen.map(kurz), tafel: texte.map((t) => JSON.parse(t)), zahlen: [...zahlen] };
+}
+
+const kopie = (v) => (Array.isArray(v) ? v.map(kopie) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, kopie(w)])) : v);
+
+function entpackeTafel({ tafel, zahlen, ...daten }) {
+  const ganz = (s) => (s.zw ? s : Object.fromEntries(Object.entries(s).map(([k, v]) => [k, typeof v === "number" && !zahlen.includes(k) ? kopie(tafel[v]) : v])));
+  return { ...daten, strukturen: daten.strukturen.map(ganz) };
+}
+
 /** Inhalte für die Seite: linke Strukturen auf ihre Abweichungen gekürzt, wo das genau aufgeht und kürzer ist. */
 export function packeZwillinge(daten) {
   const nach = new Map(daten.strukturen.map((s) => [s.id, s]));
@@ -32,11 +53,12 @@ export function packeZwillinge(daten) {
     const text = JSON.stringify(s);
     return JSON.stringify(baue(rechts, kurz)) === text && JSON.stringify(kurz).length < text.length ? kurz : s;
   });
-  return { ...daten, strukturen };
+  return packeTafel({ ...daten, strukturen });
 }
 
 /** Gegenstück zu packeZwillinge; ungekürzte Inhalte bleiben, wie sie sind. */
 export function entpackeZwillinge(daten) {
+  if (daten?.tafel) return entpackeZwillinge(entpackeTafel(daten));
   if (!daten?.strukturen?.some((s) => s.zw)) return daten;
   const nach = new Map(daten.strukturen.map((s) => [s.id, s]));
   return { ...daten, strukturen: daten.strukturen.map((s) => (s.zw ? baue(nach.get(paarId(s.id)), s) : s)) };

@@ -28,6 +28,17 @@ test("Zwillinge: abweichende, fehlende und zusätzliche Felder bleiben erhalten"
   assert.deepEqual(entpackeZwillinge(gepackt), daten);
 });
 
+test("Tafel: Wiederholtes steht einmal da, Zahlen und eigene Kopien bleiben", () => {
+  const quellen = ["zusammenfassung", "eine lange Quelle"];
+  const daten = { version: 1, strukturen: [{ id: "a", quellen, rang: 0 }, { id: "b", quellen, rang: 1 }, { id: "c", quellen: ["andere"], rang: 0 }, { id: "d", quellen, listen: [{ titel: "Teile", ids: ["a"] }] }] };
+  const gepackt = packeZwillinge(daten);
+  assert.deepEqual(gepackt.tafel, [quellen]);
+  assert.deepEqual(gepackt.strukturen.map((s) => s.quellen), [0, 0, ["andere"], 0]);
+  const zurueck = entpackeZwillinge(JSON.parse(JSON.stringify(gepackt)));
+  assert.equal(JSON.stringify(zurueck), JSON.stringify(daten));
+  assert.notEqual(zurueck.strukturen[0].quellen, zurueck.strukturen[1].quellen, "jede Struktur hat ihre eigene Liste");
+});
+
 test("Zwillinge: ungekürzte Inhalte bleiben dasselbe Objekt", () => {
   const daten = { strukturen: [{ id: "a-r" }, { id: "a-l" }] };
   assert.equal(entpackeZwillinge(daten), daten);
