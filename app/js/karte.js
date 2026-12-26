@@ -2,6 +2,7 @@
 import { fettTeile } from "./text.js";
 import { kennzeileVon } from "./kennmuskeln.js";
 import { MAX_TEXT as MELDE_MAX } from "./meldungen.js";
+import { nameMitFugen } from "./wortfugen.js";
 
 const KERN_MAX = 3;
 /** Linien-Symbole der Kartenknöpfe (16er-Raster): Fragezeichen, Mikrofon, Rahmen, Drehpfeil um ein Gelenk, durchgestrichenes Auge. */
@@ -141,7 +142,9 @@ export function zeigeKarte(element, modell, { beiAuswahl, beiSchliessen, beiIsol
   if (!modell) return;
 
   const kopf = neu("header", "karte-kopf");
-  const titel = neu("h2", "", modell.titel);
+  const titel = neu("h2");
+  titel.append(...nameMitFugen(dokument, modell.titel));
+  titel.setAttribute("aria-label", modell.titel);
   titel.lang = "la";
   titel.tabIndex = -1;
   const schliessen = neu("button", "schliessen");

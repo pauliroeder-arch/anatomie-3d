@@ -91,7 +91,7 @@ for (const flaeche of Object.keys(OEFFNEN)) {
       const probe = document.createElement("i");
       document.querySelector(sel).append(probe);
       const lies = (name) => { probe.style.color = `var(--${name})`; return getComputedStyle(probe).color.match(/\d+/g).slice(0, 3).map(Number); };
-      const alle = Object.fromEntries(["text", "leise", "eis", "richtig", "falsch"].map((n) => [n, lies(n)]));
+      const alle = Object.fromEntries(["text", "leise", "an", "richtig", "falsch"].map((n) => [n, lies(n)]));
       probe.remove();
       return alle;
     }, flaeche);
@@ -100,7 +100,7 @@ for (const flaeche of Object.keys(OEFFNEN)) {
     assert.ok(kontrast(text, knochen) >= 4.5, `${flaeche} Text vor Knochen: ${kontrast(text, knochen).toFixed(2)}`);
     assert.ok(kontrast(leise, knochen) >= 3.5, `${flaeche} leiser Text vor Knochen: ${kontrast(leise, knochen).toFixed(2)}`);
     // Farbige Schrift ist fett oder groß: nicht schlechter als vor dem helleren Glas vom 25.12.
-    for (const [name, mind] of [["eis", 3.4], ["richtig", 3.2], ["falsch", 2.6]]) assert.ok(kontrast(farben[name], knochen) >= mind, `${flaeche} ${name} vor Knochen: ${kontrast(farben[name], knochen).toFixed(2)}`);
+    for (const [name, mind] of [["an", 4.5], ["richtig", 3.2], ["falsch", 2.6]]) assert.ok(kontrast(farben[name], knochen) >= mind, `${flaeche} ${name} vor Knochen: ${kontrast(farben[name], knochen).toFixed(2)}`);
     assert.ok(kontrast(knochen, leer) >= 1.8, `${flaeche} Knochen hinter dem Glas hebt sich ab: ${kontrast(knochen, leer).toFixed(2)}`);
   });
 }

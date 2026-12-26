@@ -212,7 +212,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     const alle = f.modus === "alle";
     inhalt.replaceChildren(...fallKopf(f));
     inhalt.scrollTop = 0;
-    const meldung = bau("p", "faelle-meldung", alle ? "Mehrere Strukturen: tippe alle im Modell an, dann „Fertig“." : "Tippe im Modell darauf.");
+    const meldung = bau("p", "faelle-meldung", alle ? "Mehrere Strukturen: tippe alle im Modell an, dann „Fertig“." : ""); // „Zeige ihn.“ steht schon in der Frage
     meldung.id = "faelle-meldung";
     meldung.setAttribute("role", "status");
     const reihe = bau("div", "faelle-reihe");
