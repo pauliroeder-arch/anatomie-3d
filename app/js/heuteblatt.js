@@ -11,6 +11,7 @@ import {
   KURZ, RUNDE, ZIELE, amLaengstenHer, faelligVon, imStoff, kurzerEinstieg, kapitelAus, kapitelSortiert, kapitelStand, naechsterSchritt, portion, schwaechen, serie, serienText, sicherGewusst, tagesStand,
   terminVon, wackligste, zielText,
 } from "./heute.js";
+import { groessteLuecke } from "./teile.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const ALLE_EBENEN = { knochen: true, baender: true, muskeln: true, nerven: true };
@@ -331,8 +332,13 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     if (arten.children.length) teile.push(arten);
     // Schwächen nur aus echten Antworten
     const schwach = schwaechen(d.heute, meineKapitel(), d.jetzt);
-    if (schwach.length) {
+    const luecke = groessteLuecke(gewaehlt(alleSchluessel.filter((k) => k.startsWith("muskel:"))), kontext.karte);
+    if (schwach.length || luecke) {
       const liste = bau("div", "heute-liste");
+      if (luecke) {
+        const keys = amLaengstenHer(luecke.schluessel, kontext.karte);
+        liste.append(zeile({ titel: bau("strong", "", luecke.name), ebene: "muskeln", klasse: "luecke", sub: `Bei ${luecke.schluessel.length} Muskeln offen`, name: "luecke", aktion: () => startRunde({ schluessel: keys, nur: keys, teil: luecke.teil }, null) }));
+      }
       for (const { kapitel: k, fehler } of schwach) {
         const s = kapitelStand(k, kontext);
         liste.append(

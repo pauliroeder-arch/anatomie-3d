@@ -59,9 +59,9 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
   }
 
   /** Eine Frage in der gewählten Antwortart stellen. `opts`:
-   *  struktur, fragenDaten, key, runde, nurFrei (Fokus-Zusatzfragen bleiben Freitext),
+   *  struktur, fragenDaten, ganz (dieselbe Frage mit allen Teilen), key, runde, nurFrei (Fokus-Zusatzfragen bleiben Freitext),
    *  zeigeStruktur() (Auswahl und Kamera auf die Struktur, wie bisher), beiErgebnis(ergebnis), beiSchliessen().
-   *  `ergebnis` = { antworten } (Freitext) | { wertungen, fragenDaten, note } (Zeigen, Chips) | { nurNote } (Karteikarte). */
+   *  `ergebnis` = { antworten, fragenDaten } (Freitext) | { wertungen, fragenDaten, note } (Zeigen, Chips) | { nurNote } (Karteikarte). */
   function stelle(opts, { menueOffen = false } = {}) {
     abbrechen();
     const { struktur, fragenDaten, runde, zeigeStruktur, nachBlatt = () => {}, nachAntwort = nachBlatt, beiErgebnis, beiSchliessen } = opts;
@@ -77,8 +77,9 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
 
     if (wirksam === "frei") {
       zeigeStruktur();
-      ui.quizKarte.zeigeFrage(fragenDaten, {
-        beiAufloesen: (antworten) => beiErgebnis({ antworten }),
+      const daten = fragenDaten.felder.length ? fragenDaten : (opts.ganz ?? fragenDaten); // nur die Funktion offen: der Freitext fragt sie nicht
+      ui.quizKarte.zeigeFrage(daten, {
+        beiAufloesen: (antworten) => beiErgebnis({ antworten, fragenDaten: daten }),
         beiSchliessen,
         artWahl: opts.nurFrei ? null : artKnoten(artWahl),
       });
@@ -114,7 +115,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
         untertitel: ART_NAME[fragenDaten.art] ?? "",
         schritte,
         artWahl,
-        name: nameIndex >= 0 ? kontext.nachId.get(fragenDaten.id)?.latein ?? "" : "",
+        name: nameIndex >= 0 || fragenDaten.teile ? kontext.nachId.get(fragenDaten.id)?.latein ?? "" : "",
         nameBekannt: (ergebnisse) => nameIndex < 0 || Boolean(ergebnisse[nameIndex]),
         starteZeigen: (schritt, api) => {
           const steuer = zeigen.zeigeAuf({

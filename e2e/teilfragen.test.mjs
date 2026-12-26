@@ -1,0 +1,163 @@
+// Teilfragen einzeln merken (Entwurf 2026-12-27-teilfragen-design.md): Falsch war nur ein Teil, dann kommt nur er wieder.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { starteServer } from "./server.mjs";
+import { chromium, oeffneApp } from "./hilfen.mjs";
+import { tagVon } from "../app/js/leitner.js";
+
+let browser;
+let server;
+before(async () => {
+  server = await starteServer(fileURLToPath(new URL("../app/", import.meta.url)));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+const FEST = new Date(2026, 11, 14, 12, 0).getTime();
+const HEUTE = tagVon(FEST);
+const SUPINATOR = "muskel:M. supinator";
+const offenI = { fach: 1, faellig: HEUTE, z: FEST - 86_400_000, offen: ["I"] };
+
+async function oeffne(t, { antwortart = "frei", karten } = {}) {
+  const g = await oeffneApp(browser, server.url, {
+    breite: 393,
+    hoehe: 852,
+    antwortart,
+    kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" },
+    vorher: (s) =>
+      s.addInitScript(({ dokument, jetzt }) => {
+        Date.now = () => jetzt;
+        let stand = dokument;
+        const db = { doc: () => ({ get: async () => ({ exists: stand !== undefined, data: () => stand }), set: async (o) => (stand = window.__stand = structuredClone(o)) }) };
+        window.claude = { use: async (name) => (name === "db" ? db : name === "user" ? { id: async () => "u1" } : null) };
+      }, { dokument: karten && { version: 1, geschafft: [], karten }, jetzt: FEST }),
+  });
+  t.after(() => g.kontext.close());
+  await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  return g;
+}
+async function runde(seite, schluessel) {
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate((k) => window.__atlas.quiz.starteRunde({ schluessel: k }), schluessel);
+  await seite.locator("#karte[data-quiz]").waitFor();
+}
+const karte = (seite) => seite.locator("#karte");
+const knopf = (seite, name) => karte(seite).getByRole("button", { name, exact: true });
+const felder = (seite) => karte(seite).locator(".quiz-feld input").evaluateAll((l) => l.map((e) => e.id.replace("quiz-feld-", "")));
+const gespeichert = (seite, key) => seite.evaluate((k) => window.__atlas.fortschritt?.karte(k) ?? window.__stand?.karten?.[k], key);
+const weiter = async (seite) => {
+  await seite.waitForTimeout(400); // die Sperre gegen Doppeltipps
+  await knopf(seite, "Weiter").click();
+};
+
+test("Freitext: Nur die Innervation war falsch, dann wird nur sie noch einmal gefragt; danach ist nichts mehr offen", { timeout: 60_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await runde(seite, [SUPINATOR]);
+  assert.deepEqual(await felder(seite), ["name", "U", "A", "I"]);
+  await seite.locator("#quiz-feld-name").fill("M. supinator");
+  for (const [feld, text] of [["U", "Ulna"], ["A", "Radius"], ["I", "N. ulnaris"]]) {
+    await karte(seite).locator(`.quiz-schritt[data-feld="${feld}"]`).click();
+    await seite.locator(`#quiz-feld-${feld}`).fill(text);
+  }
+  await knopf(seite, "Auflösen").click();
+  for (const feld of ["U", "A"]) await karte(seite).locator(`[data-feld="${feld}"]`).getByRole("button", { name: "✓ richtig" }).click();
+  assert.equal(await karte(seite).locator('[data-feld="I"]').getAttribute("data-richtig"), "nein");
+  await weiter(seite);
+
+  await seite.locator('#karte[data-quiz="frage"]').waitFor();
+  assert.deepEqual(await felder(seite), ["I"]);
+  assert.equal(await karte(seite).locator("h2").textContent(), "M. supinator");
+  assert.deepEqual((await gespeichert(seite, SUPINATOR)).offen, ["I"]);
+  await seite.locator("#quiz-feld-I").fill("N. radialis");
+  await seite.keyboard.press("Enter");
+  assert.equal(await karte(seite).locator(".quiz-gesamt").textContent(), "Richtig");
+  await weiter(seite);
+
+  await seite.locator('#karte[data-quiz="ende"]').waitFor();
+  const stand = await gespeichert(seite, SUPINATOR);
+  assert.equal("offen" in stand, false);
+  assert.equal(stand.fach, 2);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Zeigen: Ist nur ein Teil offen, steht der Name da und nur er wird gefragt; das Ende nennt ihn", { timeout: 60_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { antwortart: "zeigen", karten: { [SUPINATOR]: offenI } });
+  await runde(seite, [SUPINATOR]);
+  const falsch = async () => {
+    assert.equal(await karte(seite).locator("h2").textContent(), "Innervation?");
+    assert.equal(await karte(seite).locator(".untertitel").textContent(), "M. supinator");
+    assert.equal(await karte(seite).locator(".quiz-schritt").count(), 0);
+    const chips = karte(seite).locator(".antwort-chip");
+    const texte = await chips.allTextContents();
+    await chips.nth(texte.findIndex((x) => !/radialis/.test(x))).click();
+    await karte(seite).locator(".antwort-weiter").click();
+    await seite.locator('#karte[data-quiz="wertung"]').waitFor();
+    assert.deepEqual(await karte(seite).locator(".quiz-ergebnis").evaluateAll((l) => l.map((e) => e.dataset.feld)), ["I"]);
+    await weiter(seite);
+  };
+  await falsch();
+  await karte(seite).locator(".antwort-chip").first().waitFor();
+  await falsch();
+  await seite.locator('#karte[data-quiz="ende"]').waitFor();
+  assert.deepEqual(await karte(seite).locator(".quiz-fehler button").allTextContents(), ["M. supinator: Innervation"]);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Quiz und Üben: „Innervation, bei 3 Muskeln offen“ fragt nur sie, auch wo noch mehr offen ist", { timeout: 60_000 }, async (t) => {
+  const karten = { [SUPINATOR]: { ...offenI, offen: ["U", "I"] }, "muskel:M. sartorius": offenI, "muskel:M. brachialis": offenI };
+  const { seite, konsolenfehler } = await oeffne(t, { antwortart: "chips", karten });
+  await seite.evaluate(() => window.__atlas.heute.oeffne());
+  const zeile = seite.locator("#heute .luecke");
+  assert.match(await zeile.textContent(), /^Innervation\s*Bei 3 Muskeln offen$/);
+  await zeile.scrollIntoViewIfNeeded();
+  await zeile.click();
+  for (let i = 0; i < 3; i++) {
+    await karte(seite).locator(".antwort-chip").first().waitFor();
+    assert.equal(await karte(seite).locator("h2").textContent(), "Innervation?");
+    const name = await karte(seite).locator(".untertitel").textContent();
+    const nerv = { "M. supinator": /radialis.*C5–C6/, "M. sartorius": /femoralis \(L2–L3\)/, "M. brachialis": /musculocutaneus \(C5–C6, ggf/ }[name];
+    const chips = karte(seite).locator(".antwort-chip");
+    await chips.nth((await chips.allTextContents()).findIndex((x) => nerv.test(x))).click();
+    // Bei gekürzten Chips steht erst der ganze Text der Karte da, mit „Auflösung“
+    await karte(seite).locator('.antwort-weiter, .quiz-gesamt').first().waitFor();
+    if (await karte(seite).locator(".antwort-weiter").count()) await karte(seite).locator(".antwort-weiter").click();
+    await seite.locator('#karte[data-quiz="wertung"]').waitFor();
+    await weiter(seite);
+  }
+  await seite.locator('#karte[data-quiz="ende"]').waitFor();
+  assert.deepEqual((await gespeichert(seite, SUPINATOR)).offen, ["U"], "der Ursprung wurde nicht gefragt und bleibt offen");
+  assert.equal((await gespeichert(seite, SUPINATOR)).fach, 1, "solange etwas offen ist, steigt die Karte nicht");
+  assert.equal((await gespeichert(seite, "muskel:M. sartorius")).fach, 2);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Mündliche Prüfung: Was dort fehlte, steht danach als offener Teil an der Karte", { timeout: 60_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne({ fokus: "scapula-r" }));
+  await seite.getByRole("button", { name: "Prüfung starten" }).click();
+  await seite.waitForFunction(() => window.__atlas.pruefung.aktuell());
+  // Alles „Weiß ich nicht“, bis das erste Muskelthema durch ist, dann beenden
+  let muskel = null;
+  for (let i = 0; i < 60; i++) {
+    const a = await seite.evaluate(() => {
+      const x = window.__atlas.pruefung.aktuell();
+      return x && { typ: x.struktur.typ, key: x.key, art: x.schritt.art, zugabe: Boolean(x.zugabe) };
+    });
+    if (!a || a.zugabe || (muskel && a.key !== muskel)) break;
+    if (a.typ === "muskel" && ["uai", "frei"].includes(a.art)) muskel = a.key;
+    await seite.locator("#pruefung-weiss-nicht").click();
+    if (a.art !== "erzaehlen") await seite.locator("#pruefung-weiter").click();
+  }
+  assert.ok(muskel, "ein Muskel kam dran");
+  await seite.locator("#pruefung-beenden").click();
+  await seite.locator(".pruef-uebersicht").waitFor();
+  const { offen, fach } = await gespeichert(seite, muskel);
+  assert.equal(fach, 1);
+  assert.deepEqual(["U", "A", "I"].filter((f) => !offen.includes(f)), []);
+  assert.deepEqual(konsolenfehler, []);
+});

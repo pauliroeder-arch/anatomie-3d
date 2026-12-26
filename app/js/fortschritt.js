@@ -4,6 +4,7 @@ import { MAX_FACH, bewerteKarte, istFaellig, tagVon } from "./leitner.js";
 import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzePruefung, setzeZiel, terminVon, vereinigeHeute, zaehleNeues } from "./heute.js";
 import { setzeAuswahl } from "./lernauswahl.js";
 import { loescheFrage, setzeFrage } from "./eigenefragen.js";
+import { karteRein, leseOffen } from "./teile.js";
 
 export const ZEITLIMIT = 3_000; // so lange wartet die App auf den gespeicherten Stand; danach gilt der lokale (spätere Antwort wird vereinigt)
 export const LANGSAM_NACH = 2_000; // ab hier sagt ein Hinweis „Lernstand wird geladen …“
@@ -19,14 +20,15 @@ export const LOKAL_MAX = 400_000; // Zeichen: größer wird nicht lokal gespeich
 const MAX_EINTRAEGE = 5000;
 const MAX_ID = 200;
 
-/** Aus gespeicherten Daten (Datenbank oder lokal): Strings bis 300 Zeichen und Karten { fach, faellig, z } mit gültigen Zahlen. */
+/** Aus gespeicherten Daten (Datenbank oder lokal): Strings bis 300 Zeichen und Karten { fach, faellig, z } mit gültigen Zahlen,
+ *  dazu die offenen Teilfragen (teile.js). */
 function bereinige(daten) {
   if (!daten || typeof daten !== "object" || Array.isArray(daten)) return { geschafft: [], karten: {}, heute: normalisiereHeute(null) };
   const liste = daten.geschafft;
   const karten = {};
   if (daten.karten && typeof daten.karten === "object") {
     for (const [schluessel, k] of Object.entries(daten.karten).slice(0, MAX_EINTRAEGE)) {
-      if (gueltig(schluessel) && gueltigeKarte(k)) karten[schluessel] = { fach: k.fach, faellig: k.faellig, z: k.z };
+      if (gueltig(schluessel) && gueltigeKarte(k)) karten[schluessel] = karteRein(k);
     }
   }
   // `heute` (Tagesziel, Tageslog, zuletzt) ist neu: fehlt es in alten Daten, gelten die Vorgaben – nichts geht verloren.
@@ -365,7 +367,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
       for (const [s, k] of Object.entries(alte)) {
         if (!gueltig(s) || !gueltigeKarte(k)) continue;
         const eigene = karten.get(s);
-        if (!eigene || eigene.z < k.z) karten.set(s, { fach: k.fach, faellig: k.faellig, z: k.z });
+        if (!eigene || eigene.z < k.z) karten.set(s, karteRein(k));
         grab.delete(s);
       }
       melden();
@@ -414,20 +416,21 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
         },
       };
     },
-    /** Die Karte im Wiederholungsplan ({ fach, faellig }) oder null, wenn noch nie bewertet. */
+    /** Die Karte im Wiederholungsplan ({ fach, faellig, z, offen? }) oder null, wenn noch nie bewertet. */
     karte: (schluessel) => {
       const k = karten.get(schluessel);
-      return k ? { fach: k.fach, faellig: k.faellig, z: k.z } : null;
+      return k ? karteRein(k) : null;
     },
     /** Bewertung merken: Fach nach `bewerteKarte`, ausgehend von `ausgang` (Standard: die jetzige Karte). Wer
-     *  dieselbe Frage mehrfach bewertet, übergibt dieselbe `ausgang` – die Bewertung rückt dann nicht doppelt vor. */
-    bewerte(schluessel, note, { ausgang } = {}) {
+     *  dieselbe Frage mehrfach bewertet, übergibt dieselbe `ausgang` – die Bewertung rückt dann nicht doppelt vor.
+     *  `offen`: die Teile, die nicht saßen; ohne Angabe bleiben die bisherigen stehen. */
+    bewerte(schluessel, note, { ausgang, offen = leseOffen(karten.get(schluessel)?.offen) } = {}) {
       if (!gueltig(schluessel)) return;
       const zeit = uhr();
       const von = ausgang === undefined ? karten.get(schluessel) : ausgang;
       const neu = bewerteKarte(von, note, tagVon(zeit));
       zaehleWennNeu(schluessel);
-      karten.set(schluessel, { ...neu, z: zeit });
+      karten.set(schluessel, karteRein({ ...neu, z: zeit, offen }));
       grab.delete(schluessel);
       melden();
       schreibe();

@@ -63,7 +63,7 @@ Zu **Anki**: In einer Umfrage im ersten Studienjahr kamen **75 % nie oder selten
 - **Warum:** [B] Der beste Wiederholabstand lag bei 20–40 % der Zeit, wenn der Test in einer Woche war, und bei 5–10 %, wenn er in einem Jahr war (Cepeda, oben). Sulco und AMBOSS planen auf die Prüfung hin. [C] Bei uns gibt es 519 abfragbare Strukturen; wer immer „Gut“ antwortet, sieht jede in 60 Tagen 7-mal. Ohne Auswahl ist das viel.
 - **Bei uns:** Zeile im Heute-Blatt: „Noch 41 Tage · heute 12 Wiederholungen, 6 neue“. Verpasste Tage verteilt die App still neu, ohne Vorwurf.
 
-### 2. Ursprung, Ansatz, Innervation und Funktion einzeln merken · Aufwand mittel
+### 2. Ursprung, Ansatz, Innervation und Funktion einzeln merken · gebaut am 27.12.2026 (`docs/superpowers/specs/2026-12-27-teilfragen-design.md`)
 - **Was:** Jeder Teil bekommt seinen eigenen Wiederholstand.
 - **Warum:** [C] Heute macht eine falsche Innervation den ganzen Muskel „nochmal“, und die App weiß später nicht, was gefehlt hat. [B] Karten-Regel „eine Karte, eine Information“ ([Blog, keine Studie](https://abhiyanbeta.beehiiv.com/p/effective-anki-cards-medical-exams)).
 - **Bei uns:** vier kleine Punkte auf der Muskelkarte (U A I F). „Heute“ fragt nur den schwachen Teil. Dazu: „Innervation am Unterarm ist deine größte Lücke.“ Alte Lernstände müssen verlustfrei übernommen werden.

@@ -1,6 +1,7 @@
 // Lernstand als Datei: Format, strenge Prüfung, Vergleich und Zusammenführen. Reine Logik ohne DOM, Speicher und Uhr
 // (der Zeitpunkt kommt von außen). In der Datei stehen nur Karten, Geschafftes, Tagesziel, Übungstage und eigene Fragen: kein Konto,
 // kein „zuletzt angesehen“, keine Technik-Merker.
+import { karteRein } from "./teile.js";
 import { heuteKanon, normalisiereHeute, vereinigeHeute, ZAEHLER_TAGE, ZIELE } from "./heute.js";
 import { INTERVALLE, MAX_FACH, tagVon } from "./leitner.js";
 import { fragenVon, vereinigeFragen } from "./eigenefragen.js";
@@ -77,7 +78,7 @@ export function liesSicherung(text, jetzt) {
   const spaetestens = heuteTag + INTERVALLE.at(-1);
   const stand = {
     geschafft: [...new Set(s.geschafft)],
-    karten: Object.fromEntries(paare.map(([k, { fach, faellig, z }]) => [k, { fach, faellig: Math.min(faellig, spaetestens), z: Math.min(z, jetzt) }])),
+    karten: Object.fromEntries(paare.map(([k, { fach, faellig, z, offen }]) => [k, karteRein({ fach, faellig: Math.min(faellig, spaetestens), z: Math.min(z, jetzt), offen })])),
     heute: normalisiereHeute({
       ziel: s.heute.ziel,
       zielZ: Math.min(s.heute.zielZ, jetzt),

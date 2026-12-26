@@ -22,6 +22,7 @@ import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefu
 import { EBENE_DER_ART } from "./quiz.js";
 import { gruppeVon } from "./region.js";
 import { cmText } from "./tasten.js";
+import { noteMitRest, offenNach, ungefragt } from "./teile.js";
 import { ROLLE, vergleichstabelle } from "./vergleichblatt.js";
 import { erstelleZeigen } from "./zeigen.js";
 
@@ -1035,6 +1036,14 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   }
 
   // ---------- Ende ----------
+  /** Note für ein Thema mit Karte; bei Muskeln dazu, welche Teile fehlten: Das Quiz fragt danach nur sie. */
+  function bewerteThema(z) {
+    if (z.struktur.typ !== "muskel") return fortschritt.bewerte(z.key, NOTE[z.status]);
+    const alt = fortschritt.karte(z.key)?.offen;
+    const wertungen = z.teile.map(({ feld, richtig }) => ({ feld: feld === "funktion" ? "Funktion" : feld, richtig }));
+    fortschritt.bewerte(z.key, noteMitRest(NOTE[z.status], ungefragt(alt, wertungen)), { offen: offenNach(alt, wertungen) });
+  }
+
   function zeichneEnde() {
     verlasseKnochen();
     verlasseHaut();
@@ -1066,7 +1075,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
           continue;
         }
         const gruppe = !hatKarte(z.struktur); // zählt für das Tagesziel, hat aber keine eigene Karteikarte
-        if (!gruppe && !lauf.nurFeld) fortschritt.bewerte(z.key, NOTE[z.status]); // eine einzelne Frage sagt nichts über die ganze Karte
+        if (!gruppe && !lauf.nurFeld) bewerteThema(z); // eine einzelne Frage sagt nichts über die ganze Karte
         fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: z.struktur.typ === "gelenk" ? "band" : (z.struktur.alsTyp ?? "muskel"), region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
       }
     }

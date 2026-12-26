@@ -170,6 +170,11 @@ test("Übersicht: ✓/~/✗, Prozent, höchstens drei Wiederholungen, keine Note
   assert.ok(u.getroffenProzent > 0 && u.getroffenProzent < 100);
   assert.ok(u.wiederholen.length <= 3 && u.wiederholen.every((z) => z.status !== "sicher"));
   assert.equal("note" in u, false);
+  // Welcher Teil saß, geht an das Quiz weiter (offene Teilfragen)
+  const teile = Object.fromEntries(u.zeilen.find((z) => z.struktur.typ === "muskel").teile.map((x) => [x.feld, x.richtig]));
+  assert.equal(teile.name, true);
+  assert.equal(teile.A, true);
+  assert.equal(teile.funktion, false);
   const nerv = u.zeilen.find((z) => z.struktur.typ === "nerv");
   assert.equal(nerv.status, "nicht");
 });
@@ -310,6 +315,7 @@ test("Zu zweit: Lösung wörtlich aus der Karte, Urteile zählen je Frage, kein 
   assert.equal(u.fragen.sass, schritte.length - 2);
   assert.equal(u.zeilen[0].status, "luecke");
   assert.ok(u.zeilen[0].luecken.includes("Ursprung, Ansatz, Innervation"));
+  assert.deepEqual(u.zeilen[0].teile.filter((x) => !x.richtig).map((x) => x.feld).slice(0, 3), ["U", "A", "I"], "ein gemeinsames Urteil gilt für alle drei Teile");
 });
 
 test("Zu zweit: jede Frage aus dem ganzen Vorrat hat eine Lösung", () => {

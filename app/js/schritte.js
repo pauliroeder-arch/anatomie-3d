@@ -5,6 +5,7 @@ import { EBENE_DER_ART, gebietMuskeln } from "./quiz.js";
 import { EIGENES_NETZ } from "./isolieren.js";
 import { schluessel } from "./pruefen.js";
 import { baueChips, kernWert } from "./chips.js";
+import { TEIL_NAME } from "./teile.js";
 
 export const ARTEN = [
   { id: "zeigen", text: "Zeigen", lang: "Im 3D zeigen" },
@@ -14,24 +15,28 @@ export const ARTEN = [
 ];
 export const VORGABE_ART = "zeigen";
 
-const KURZ = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", Funktion: "Funktion", M: "Muskeln" };
-const TITEL = { ...KURZ, M: "Welche Muskeln versorgt er?" };
+const TITEL = { ...TEIL_NAME, M: "Welche Muskeln versorgt er?" };
 
 /** Strukturen, die im 3D ein eigenes Netz haben (Muskel, Knochen, Band, Nerv): nur sie lassen sich anzeigen. */
 export const istZeigbar = (struktur) => ["muskel", "knochen", "band", "nerv"].includes(struktur.typ) && EIGENES_NETZ.has(struktur.typ);
 
 const nameVon = (s) => (s.deutsch ? `${s.latein} (${s.deutsch})` : s.latein);
 
+/** Alle Teile, aus denen die Frage zu dieser Struktur besteht (die Funktion hat in quiz.js kein eigenes Feld). */
+export const teileVon = (struktur, fragenDaten) => [
+  ...fragenDaten.felder.map((f) => f.name),
+  ...(struktur.typ === "muskel" && kernWert(struktur.kern, "Funktion") !== undefined ? ["Funktion"] : []),
+];
+
 /** Schritte zu einer Frage in der Antwortart `art` ("zeigen" oder "chips"). Jeder Schritt:
  *  `{ name, kurz, titel, typ: "chips" | "zeigen", loesung, … }`. */
 export function baueSchritte({ art, struktur, fragenDaten, strukturen, kontext, zufall = Math.random }) {
-  const felder = fragenDaten.felder.map((f) => f.name);
-  if (struktur.typ === "muskel" && kernWert(struktur.kern, "Funktion") !== undefined) felder.push("Funktion");
+  const felder = fragenDaten.teile ?? teileVon(struktur, fragenDaten); // `teile`: nur, was noch nicht saß
   const schritte = [];
   for (const name of felder) {
     const feld = fragenDaten.felder.find((f) => f.name === name);
     const loesung = feld?.loesung ?? kernWert(struktur.kern, name);
-    const kopf = { name, kurz: KURZ[name] ?? name, titel: feld?.titel ?? TITEL[name] ?? name, loesung };
+    const kopf = { name, kurz: TEIL_NAME[name] ?? name, titel: feld?.titel ?? TITEL[name] ?? name, loesung };
     if (art === "zeigen" && name === "name" && istZeigbar(struktur)) {
       schritte.push({
         ...kopf,
