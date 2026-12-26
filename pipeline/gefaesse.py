@@ -38,6 +38,7 @@ class Gefaess:
     verbindung: list[str] = field(default_factory=list)  # hängt außerdem mit diesen Gefäßen zusammen
     ohne_teile: list[int] = field(default_factory=list)  # Kurventeile, die nicht zu diesem Gefäß gehören
     durch_knochen: bool = False  # zieht wirklich durch Löcher im Knochen: Verlauf aus der Quelle nicht anfassen
+    auf_schaedel: bool = False  # liegt außen auf dem Schädel: aus dem Knochen nur nach außen schieben
     zeile: str = ""  # Name in Abschnitt 9, wenn er vom lateinischen Namen abweicht
     seite: str = ""  # erzeugt
 

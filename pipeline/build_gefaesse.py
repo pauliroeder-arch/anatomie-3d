@@ -32,6 +32,7 @@ from pipeline.gefaesslage import korrigiere  # noqa: E402
 from pipeline.geometrie import punktnormalen  # noqa: E402
 from pipeline.knorpelform import innen  # noqa: E402
 
+SCHAEDELMITTE = (0.0, 1.62, -0.01)  # m, Mitte der Schädelhöhle im Modell
 MINDESTRADIUS = 0.001  # wie bei den Nerven: dünner ist am Handy kaum zu sehen
 TOLERANZ = 0.0001  # 0,1 mm: so weit darf die ausgedünnte Mittellinie abweichen
 LUECKE = 0.001  # 1 mm: so viel Luft zum Elterngefäß wird gemeldet
@@ -80,13 +81,14 @@ def ausduennen(linie: np.ndarray, radien: np.ndarray, toleranz: float = TOLERANZ
 
 def neben_knochen(
     linie: np.ndarray, radien: np.ndarray, knochen: dict, durchgaenge: int = 14, weite: float = 0.004,
+    mitte: tuple[float, float, float] | None = None,
 ) -> np.ndarray:
     """Schiebt Punkte, die im Knochen stecken, weich an dessen Oberfläche (Abstand = Radius).
 
     `knochen`: Name → (Ecken, Normalen, Dreiecke). Z-Anatomy führt einzelne Gefäße ein Stück durch den Knochen, an dem sie anliegen (etwa die A. circumflexa humeri
     posterior durch den Humerushals). Verschoben wird entlang der Flächennormale des nächsten Knochenpunkts; die
     Verschiebung ist entlang der Linie geglättet (`weite`). Enden außerhalb des Knochens bleiben stehen, damit der Baum
-    zusammenhält."""
+    zusammenhält. `mitte`: nur Flächen, die von diesem Punkt wegzeigen; so rutscht am dünnen Schädel nichts nach innen."""
     punkte = _fein(linie, 0.002)
     dicke = np.interp(_laufweg(punkte), _laufweg(linie), radien)
     unten, oben = punkte.min(axis=0) - 0.02, punkte.max(axis=0) + 0.02
@@ -96,6 +98,8 @@ def neben_knochen(
         if np.any(ecken.max(axis=0) < unten) or np.any(ecken.min(axis=0) > oben):
             continue
         drin = np.all((ecken > unten) & (ecken < oben), axis=1)
+        if mitte is not None:
+            drin &= (normalen * (ecken - np.asarray(mitte))).sum(axis=1) > 0
         if drin.any():
             nah.append(np.c_[ecken[drin], normalen[drin]])
             netze.append((ecken, flaechen))
@@ -183,7 +187,7 @@ def gefaess_linien(bf: BlendFile, gefaesse: list[Gefaess], knochen: dict | None 
         if nur is not None and g.id not in nur:
             del linien[g.id]
         elif knochen and not g.durch_knochen:
-            neu = [(neben_knochen(l, r, flaechen), r, l) for l, r in linien[g.id]]
+            neu = [(neben_knochen(l, r, flaechen, mitte=SCHAEDELMITTE if g.auf_schaedel else None), r, l) for l, r in linien[g.id]]
             linien[g.id] = [(n, r if n is l else np.interp(_laufweg(n) / _laufweg(n)[-1], _laufweg(l) / _laufweg(l)[-1], r)) for n, r, l in neu]
             verschoben[g.id] = round(max(float(_abstand(n, l).max()) for n, _, l in neu) * 1000, 1)
     return linien, verschoben

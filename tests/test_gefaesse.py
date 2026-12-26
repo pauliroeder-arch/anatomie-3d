@@ -5,11 +5,12 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import trimesh
 
 from pipeline.build_gefaesse import ausduennen, deckel_trennen, neben_knochen, ringe
 from pipeline.build_nerven import roehre
 from pipeline.gefaesse import gefaess_strukturen, lade_gefaesse, lies_abschnitt, pruefe_gefaesse
-from pipeline.gefaesslage import ILIACA_ANFANG, TERES_UNTERRAND, VEREINIGUNG, glatt, korrigiere, verschiebe
+from pipeline.gefaesslage import ILIACA_ANFANG, TERES_UNTERRAND, VEREINIGUNG, glatt, korrigiere, reiche_bis, verschiebe, verschiebe_quer, ziehe_ende
 from pipeline.geometrie import punktnormalen
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -67,12 +68,19 @@ def test_pruefung_meldet_fehlende_quelle_falsche_eltern_und_doppelte_kurven(gefa
 
 def test_karte_unterscheidet_ast_fortsetzung_teilung_und_verbindung(gefaesse, texte):
     listen = {s["id"]: {l["titel"]: l["ids"] for l in s["listen"]} for s in gefaess_strukturen(gefaesse, texte)}
-    assert listen["a-iliaca-externa-r"] == {"Kommt aus": ["a-iliaca-communis-r"], "Geht über in": ["a-femoralis-r"]}
+    assert listen["a-iliaca-externa-r"] == {
+        "Kommt aus": ["a-iliaca-communis-r"], "Gibt ab": ["a-epigastrica-inferior-r"], "Geht über in": ["a-femoralis-r"]}
     assert listen["a-femoralis-l"]["Gibt ab"] == ["a-profunda-femoris-l"]
     assert listen["a-femoralis-l"]["Geht über in"] == ["a-poplitea-l"]
     assert "Gibt ab" not in listen["a-carotis-communis-r"] and len(listen["a-carotis-communis-r"]["Teilt sich in"]) == 2
     assert listen["truncus-brachiocephalicus"]["Teilt sich in"] == ["a-carotis-communis-r", "a-subclavia-r"]
-    assert listen["aorta"]["Gibt ab"] == ["truncus-brachiocephalicus", "a-carotis-communis-l", "a-subclavia-l"]
+    assert listen["aorta"]["Gibt ab"] == [
+        "truncus-brachiocephalicus", "a-carotis-communis-l", "a-subclavia-l", "a-coronaria-dextra", "a-coronaria-sinistra",
+        "aa-intercostales-posteriores-r", "aa-intercostales-posteriores-l", "truncus-coeliacus", "a-mesenterica-superior",
+        "a-renalis-r", "a-renalis-l", "a-mesenterica-inferior"]
+    assert listen["truncus-coeliacus"]["Teilt sich in"] == ["a-gastrica-sinistra", "a-hepatica-communis", "a-splenica"]
+    assert listen["v-portae"] == {"Nimmt auf": ["v-splenica", "v-mesenterica-superior"]}, "mündet in die Leber, nicht in eine Vene"
+    assert listen["a-circumflexa-scapulae-l"]["Verbindung mit"] == ["a-suprascapularis-l"]
     assert listen["v-poplitea-r"]["Geht über in"] == ["v-femoralis-r"]
     assert listen["v-mediana-cubiti-l"] == {"Verbindung mit": ["v-cephalica-l", "v-basilica-l"]}
     assert "v-mediana-cubiti-l" not in listen["v-basilica-l"].get("Nimmt auf", [])
@@ -155,6 +163,41 @@ def test_untere_hohlvene_beginnt_an_der_vereinigung_ohne_luecke_dickensprung_und
     quelle = np.vstack([alt[k][0][0] for k in ("v-iliaca-externa-r", "v-iliaca-communis-r")] + [alt["v-cava-inferior"][1][0]])
     assert max(np.linalg.norm(quelle - q, axis=1).min() for q in rechts[1:]) < 1e-9, "rechts bleibt der Verlauf der Quelle"
     assert alt["v-cava-inferior"][1][0][0, 1] == pytest.approx(1.0312), "Eingabe unverändert"
+
+
+def test_ende_wird_verlaengert_oder_hingezogen_und_der_rest_bleibt():
+    ziel = [(np.array([[0.0, 1.0, 0.0], [0.1, 1.0, 0.0]]), np.full(2, 0.003))]
+    p = np.c_[np.full(41, 0.05), np.linspace(0.9, 0.99, 41), np.zeros(41)]
+    lang, dick = reiche_bis((p, np.full(41, 0.001)), ziel)
+    assert np.allclose(lang[-1], [0.05, 1.0, 0]) and np.allclose(lang[:-1], p) and len(dick) == 42
+    gebogen, _ = ziehe_ende((p, np.full(41, 0.001)), ziel, 0.02)
+    assert np.allclose(gebogen[-1], [0.05, 1.0, 0]) and np.allclose(gebogen[p[:, 1] < 0.969], p[p[:, 1] < 0.969])
+    assert np.allclose(ziehe_ende((p[::-1], np.full(41, 0.001)), ziel, 0.02)[0][::-1], gebogen), "gleich, egal an welchem Ende"
+
+
+def test_quer_verschieben_wirkt_nur_im_bereich():
+    p = np.c_[np.linspace(-0.02, 0.08, 101), np.full(101, 1.15), np.zeros(101)]
+    neu = verschiebe_quer((p, np.ones(101)), [(0, 0), (20, -5), (50, 0)])[0]
+    assert neu[40] == pytest.approx([0.02, 1.145, 0])
+    aussen = (p[:, 0] < 0) | (p[:, 0] > 0.05)
+    assert np.allclose(neu[aussen], p[aussen])
+
+
+def test_am_schaedel_geht_es_nur_nach_aussen():
+    """Dünne Schale: Näher liegt die Innenfläche, trotzdem muss die Arterie nach aussen."""
+    kugel = trimesh.creation.icosphere(subdivisions=4, radius=0.08)
+    innenhaut = trimesh.creation.icosphere(subdivisions=4, radius=0.074)
+    ecken = np.vstack([kugel.vertices, innenhaut.vertices])
+    normalen = np.vstack([kugel.vertex_normals, -innenhaut.vertex_normals])
+    flaechen = np.vstack([kugel.faces, innenhaut.faces[:, ::-1] + len(kugel.vertices)])
+    winkel = np.linspace(-0.5, 0.5, 40)
+    r = 0.0755 + 0.008 * (np.abs(winkel) / 0.5) ** 2  # die Enden liegen draußen, die Mitte steckt 1,5 mm über der Innenfläche
+    linie = np.c_[r * np.sin(winkel), np.zeros(40), r * np.cos(winkel)]
+    netz = {"schale": (ecken, normalen, flaechen)}
+    aussen = neben_knochen(linie, np.full(40, 0.001), netz, mitte=(0, 0, 0))
+    ohne = neben_knochen(linie, np.full(40, 0.001), netz)
+    assert np.linalg.norm(aussen, axis=1).min() > 0.0795
+    assert np.linalg.norm(ohne, axis=1).min() < 0.075, "ohne die Angabe rutscht sie nach innen"
 
 
 def test_korrektur_meldet_andere_kurventeile():

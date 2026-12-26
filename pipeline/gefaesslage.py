@@ -103,6 +103,115 @@ TIEFER_AST = [(-82.2, 51, 39.5), (-83, 46, 38), (-85, 41.5, 35)]  # davor ein Pu
 VEREINIGUNG, ILIACA_ANFANG = 994, 960
 ILIACA_LINKS = [(21.5, 968.5, 8.7), (13.5, 976.5, 14.3), (4, 983.3, 19), (-5.5, 988.8, 20)]
 
+# Rumpfgefäße, die in Z-Anatomy ineinanderstecken (Vene und Arterie decken sich ein Stück weit). Echte Koordinaten in mm.
+# A. mesenterica superior, V. renalis sinistra: Zwischen Arterie und Aorta liegt die linke Nierenvene (DocCheck, Arteria
+# mesenterica superior; Vena renalis). Gemessen: Der Spalt ist auf Höhe 1106 nur 0,4 mm weit, die Vene 7,6 mm dick; sie
+# steckt 4,2 mm in der Aorta und 2,4 mm in der Arterie. Neu: Arterie dort 4 mm weiter vorn, die Vene im Spalt 4,4 mm dick.
+# V. mesenterica superior: „schmiegt sich von rechts an die gleichnamige Arteria“ (DocCheck). Gemessen: Auf Höhe 1110 bis
+# 1125 decken sich beide. Neu: bis 5,5 mm weiter rechts. Spalten: Höhe, nach rechts, nach vorn.
+MESENTERICA_ARTERIE = [(1125, 0, 0), (1115, 0, 3), (1106, 0, 4.2), (1100, 0, 2.2), (1095, 0, 0)]
+MESENTERICA_VENE = [(1147, 0, 0), (1138, 3, 0), (1128, 5, 0), (1118, 5.5, 0), (1108, 4.5, 0), (1098, 2, 0), (1088, 0, 0)]
+RENALIS_LINKS = [  # x, y, z, Radius
+    (-6.4, 1104.7, 29.5, 3.4), (-2, 1105.5, 32.8, 2.4), (3, 1106.2, 34, 2.2), (8, 1106.8, 34, 2.2), (13, 1107.3, 32.4, 2.3),
+    (17.5, 1107.8, 28.8, 2.7),
+]
+# V. splenica: Die Arterie wird „kaudal von der gleichnamigen Vena splenica begleitet“ (DocCheck, Arteria splenica).
+# Gemessen: Von x 8 bis 35 stecken beide bis 3,1 mm ineinander. Neu: die Vene dort bis 5,5 mm tiefer. Spalten: x, nach oben.
+SPLENICA = [(0, 0), (8, -4), (15, -5), (22, -5.5), (30, -4), (40, -1.5), (50, 0)]
+# A. thoracodorsalis: „zieht gemeinsam mit … dem Nervus thoracodorsalis zwischen der seitlichen Brustwand und dem Musculus
+# latissimus dorsi nach kaudal“ (DocCheck). Gemessen: Sie endet auf Höhe 1276, 20 mm vor dem Nerv und 13 mm vor dem Muskel.
+# Neu: ab dort 2 bis 4 mm neben dem seitlichen Ast des Nervs weiter bis Höhe 1230.
+THORACODORSALIS = [(-141.5, 1267, -42), (-141.5, 1258, -47), (-137.5, 1249, -48), (-133, 1239, -50.5), (-129, 1230, -53)]
+
+# A. circumflexa scapulae: durch die mediale Achsellücke, „Lateral: Musculus triceps brachii, Caput longum“ (DocCheck,
+# Achsellücke). Gemessen: Zwischen Höhe 1345 und 1349 steckt die Mittellinie bis 2,1 mm im Caput longum. Neu: unter dem Ansatz des
+# Caput longum medial an ihm vorbei und am Rand der Scapula unter dem M. teres minor wieder hoch auf den Verlauf der Quelle. Der
+# Weg ist der freieste, den eine Suche im 1-mm-Raster zwischen den Muskeln und der Scapula findet.
+CIRCUMFLEXA_SCAPULAE = [
+    (-142.2, 1344.1, -45.2), (-140.4, 1341.4, -49), (-138.2, 1339.2, -52), (-137.1, 1338.1, -55), (-137, 1338.2, -57.9),
+    (-137.3, 1340.1, -59.6), (-137.8, 1343, -58.7), (-138.8, 1346, -57.3), (-139.3, 1349, -56.2), (-138.4, 1352, -55.8),
+    (-138.8, 1355, -55.1), (-139.3, 1357.9, -54),
+]
+
+
+def verschiebe_quer(linie: Linie, tabelle) -> Linie:
+    """Hebt oder senkt Punkte je nach x: Zeilen (x, nach oben) in mm, dazwischen gerade, außerhalb nichts."""
+    t = np.asarray(tabelle, dtype=float) / 1000
+    return linie[0] + np.c_[np.zeros(len(linie[0])), np.interp(linie[0][:, 0], t[:, 0], t[:, 1], left=0, right=0), np.zeros(len(linie[0]))], linie[1]
+
+
+def _naechster(punkt: np.ndarray, ziel: list[Linie]) -> np.ndarray:
+    """Der Punkt auf den Mittellinien von `ziel`, der `punkt` am nächsten liegt."""
+    beste, ort = np.inf, None
+    for q, _ in ziel:
+        s = q[1:] - q[:-1]
+        t = np.clip(((punkt - q[:-1]) * s).sum(axis=1) / np.maximum((s * s).sum(axis=1), 1e-18), 0, 1)
+        fuss = q[:-1] + t[:, None] * s
+        d = np.linalg.norm(fuss - punkt, axis=1)
+        if d.min() < beste:
+            beste, ort = d.min(), fuss[d.argmin()]
+    return ort
+
+
+def reiche_bis(linie: Linie, ziel: list[Linie]) -> Linie:
+    """Verlängert das Ende, das dem Zielgefäß näher liegt, bis auf dessen Mittellinie (kleine Lücken der Quelle)."""
+    p, r = linie
+    orte = [_naechster(p[i], ziel) for i in (0, -1)]
+    vorn = np.linalg.norm(orte[0] - p[0]) <= np.linalg.norm(orte[1] - p[-1])
+    return (np.vstack([orte[0], p]), np.r_[r[0], r]) if vorn else (np.vstack([p, orte[1]]), np.r_[r, r[-1]])
+
+
+def ziehe_ende(linie: Linie, ziel: list[Linie], laenge: float = 0.02) -> Linie:
+    """Biegt das Ende, das dem Zielgefäß näher liegt, auf dessen Mittellinie; nach `laenge` ist die Linie wie vorher."""
+    p, r = linie
+    wege = [_naechster(p[i], ziel) - p[i] for i in (0, -1)]
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    vorn = np.linalg.norm(wege[0]) <= np.linalg.norm(wege[1])
+    t = np.clip(1 - (s if vorn else s[-1] - s) / laenge, 0, 1)
+    return p + (t * t * (3 - 2 * t))[:, None] * wege[0 if vorn else 1], r
+
+
+def _entwirre_rumpf(aus: dict[str, list[Linie]]) -> None:
+    if "a-mesenterica-superior" in aus:
+        haupt, *rest = aus["a-mesenterica-superior"]
+        aus["a-mesenterica-superior"] = [verschiebe(haupt, MESENTERICA_ARTERIE, "r"), *rest]
+    if "v-mesenterica-superior" in aus:
+        aus["v-mesenterica-superior"] = [verschiebe(l, MESENTERICA_VENE, "r") for l in aus["v-mesenterica-superior"]]
+    if "v-renalis-l" in aus:
+        p, r = _teile(aus, "v-renalis-l", 1)[0]
+        a, b = int(np.abs(p[:, 0] + 0.0088).argmin()), int(np.abs(p[:, 0] - 0.0209).argmin())
+        ecken = np.vstack([np.c_[p, r][a - 1:a + 1], np.asarray(RENALIS_LINKS) / 1000, np.c_[p, r][b:b + 2]])
+        neu = np.vstack([np.c_[p, r][:a - 1], glatt(ecken, SCHRITT), np.c_[p, r][b + 2:]])
+        aus["v-renalis-l"] = [(neu[:, :3], neu[:, 3])]
+    if "v-splenica" in aus:
+        haupt, *rest = aus["v-splenica"]
+        aus["v-splenica"] = [verschiebe_quer(haupt, SPLENICA), *rest]
+        if "v-mesenterica-inferior" in aus:
+            aus["v-mesenterica-inferior"] = [ziehe_ende(l, aus["v-splenica"]) for l in aus["v-mesenterica-inferior"]]
+
+
+def _ergaenze_seite(aus: dict[str, list[Linie]], seite: str) -> None:
+    if (k := f"a-thoracodorsalis-{seite}") in aus:
+        p, r = _teile(aus, k, 1)[0]
+        weg, dicke = neuer_weg([*(p[-2:] * _rechts(seite) * 1000), *THORACODORSALIS], (r[-1] * 1000, r[-1] * 1000), seite)
+        aus[k] = [(np.vstack([p[:-2], weg]), np.r_[r[:-2], dicke])]
+    if (k := f"a-circumflexa-scapulae-{seite}") in aus:
+        p, r = _teile(aus, k, 1)[0]
+        q = p * _rechts(seite) * 1000
+        a, b = (int(np.linalg.norm(q - ort, axis=1).argmin()) for ort in ((-141.9, 1346.5, -39.7), (-140, 1360, -52.7)))
+        if not 0 < a < b < len(q) - 1:
+            raise ValueError(f"{k}: Verlauf anders als erwartet, bitte gefaesslage.py prüfen")
+        neu = glatt(np.vstack([q[a - 1:a + 1], CIRCUMFLEXA_SCAPULAE, q[b:b + 2]]), 1.0)
+        neu = np.vstack([q[:a - 1], neu, q[b + 2:]]) / 1000 * _rechts(seite)
+        aus[k] = [(neu, np.full(len(neu), float(np.median(r))))]
+    # Lücken der Quelle: 2,1 mm am Leistenband, 1,7 mm zwischen den beiden Aa. circumflexae humeri.
+    for kind, ziel in (("a-epigastrica-inferior", "a-iliaca-externa"), ("a-circumflexa-humeri-anterior", "a-circumflexa-humeri-posterior")):
+        kind, ziel = f"{kind}-{seite}", f"{ziel}-{seite}"
+        if kind in aus and ziel in aus:
+            nah = min(range(len(aus[kind])), key=lambda i: min(
+                np.linalg.norm(_naechster(aus[kind][i][0][j], aus[ziel]) - aus[kind][i][0][j]) for j in (0, -1)))
+            aus[kind] = [reiche_bis(l, aus[ziel]) if i == nah else l for i, l in enumerate(aus[kind])]
+
 
 def _teile(linien: dict, kennung: str, zahl: int) -> list[Linie]:
     if len(linien[kennung]) != zahl:
@@ -151,6 +260,9 @@ def korrigiere(linien: dict[str, list[Linie]]) -> dict[str, list[Linie]]:
             aus[ruecken] = [fuss, neuer_weg([start, *TIEFER_AST], (1.1, 1.0), seite)]
     if {"v-cava-inferior", *(f"v-iliaca-{n}-{s}" for n in ("externa", "communis") for s in "rl")} <= linien.keys():
         _vereinige_iliacae(aus)
+    _entwirre_rumpf(aus)
+    for seite in ("r", "l"):
+        _ergaenze_seite(aus, seite)
     return aus
 
 

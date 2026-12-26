@@ -10,7 +10,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const modelle = {};
 before(async () => {
-  for (const name of ["gefaesse", "nerven", "muskeln", "knochen"]) {
+  for (const name of ["gefaesse", "nerven", "muskeln", "knochen", "baender"]) {
     const datei = await readFile(new URL(`../app/models/${name}.glb`, import.meta.url));
     const puffer = datei.buffer.slice(datei.byteOffset, datei.byteOffset + datei.byteLength);
     modelle[name] = (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(puffer, "")).scene;
@@ -441,5 +441,116 @@ for (const s of ["r", "l"]) {
       const a = Math.min(...flaechen.map((f) => f.closestPointToPoint(p, fuss).distanceTo(p)));
       assert.ok(a < 8 && !(steckt(p, knochen) && a > 1), `z ${p.z}: ${a} mm neben dem Knochen`);
     }
+  });
+}
+
+/** Mittelpunkt einer Punktmenge. */
+const mitte = (punkte) => punkte.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(punkte.length);
+/** Umrisspunkte des Schnitts mit der Ebene quer zur Blickrichtung von vorn, bei dieser Tiefe z (mm). */
+function querschnitt(modell, id, z) {
+  const aus = [];
+  for (const d of dreiecke(modell, id))
+    for (let i = 0; i < 3; i += 1) {
+      const a = d[i], b = d[(i + 1) % 3];
+      if ((a.z - z) * (b.z - z) < 0) aus.push(a.clone().lerp(b, (z - a.z) / (b.z - a.z)));
+    }
+  return aus;
+}
+/** Ecken von a, die im Netz von b stecken. */
+const verschlungen = (a, b) => ecken("gefaesse", a).filter((p) => steckt(p, dreiecke("gefaesse", b)));
+
+test("Linke V. renalis: zwischen Aorta und A. mesenterica superior, in keiner von beiden", () => {
+  // Quelle: „zieht dabei durch den Gefäßwinkel, den die Aorta abdominalis und die Arteria mesenterica superior bilden“ (DocCheck, Vena renalis)
+  // Nicht dreiecke(): Das würde die linke Seite spiegeln, Aorta und Arterie gibt es aber nur einmal.
+  const vene = ecken("gefaesse", "v-renalis-l").map((p) => new THREE.Vector3(-p.x, p.y, p.z));
+  for (const andere of ["aorta", "a-mesenterica-superior"])
+    assert.equal(vene.filter((p) => steckt(p, dreiecke("gefaesse", andere))).length, 0, `steckt nicht in ${andere}`);
+  const bei = (punkte, x) => punkte.filter((p) => Math.abs(p.x - x) < 2 && Math.abs(p.y - 1106) < 6).map((p) => p.z);
+  const [v, arterie] = [bei(vene, -2), bei(ecken("gefaesse", "a-mesenterica-superior"), -2)];
+  assert.ok(Math.max(...v) < Math.min(...arterie), `Vene bis ${Math.max(...v)}, Arterie ab ${Math.min(...arterie)}`);
+  const vorAorta = vene.filter((p) => p.x > 4 && p.x < 10).map((p) => p.z);
+  const aorta = schnitt("gefaesse", "aorta", 1106).filter((p) => p.x > 4 && p.x < 10).map((p) => p.z);
+  assert.ok(Math.min(...vorAorta) > Math.max(...aorta) - 1, `Vene ab ${Math.min(...vorAorta)}, Aorta bis ${Math.max(...aorta)}`);
+});
+
+test("V. mesenterica superior liegt rechts neben ihrer Arterie", () => {
+  // Quelle: „schmiegt sich von rechts an die gleichnamige Arteria mesenterica superior“ (DocCheck, Vena mesenterica superior)
+  for (const hoehe of [1070, 1080, 1090, 1100, 1110, 1118]) {
+    const vene = mitte(schnitt("gefaesse", "v-mesenterica-superior", hoehe));
+    const arterie = mitte(aeste(schnitt("gefaesse", "a-mesenterica-superior", hoehe)).sort((a, b) => Math.abs(mitte(a).x + 4) - Math.abs(mitte(b).x + 4))[0]);
+    assert.ok(vene.x < arterie.x - 3, `Höhe ${hoehe}: Vene ${vene.x}, Arterie ${arterie.x}`);
+  }
+  assert.equal(verschlungen("v-mesenterica-superior", "a-mesenterica-superior").filter((p) => p.y > 1060).length, 0);
+  // Quelle: „kaudal von der gleichnamigen Vena splenica begleitet“ (DocCheck, Arteria splenica)
+  assert.equal(verschlungen("v-splenica", "a-splenica").filter((p) => p.x > 5 && p.x < 40).length, 0, "Milzvene nicht in der Arterie");
+});
+
+for (const s of ["r", "l"]) {
+  test(`A. suprascapularis über, N. suprascapularis unter dem Lig. transversum scapulae superius (${s})`, () => {
+    // Quelle: „zieht das Gefäß über das Ligamentum transversum scapulae superius, welches die Arterie vom gleichnamigen Nerv trennt“ (DocCheck)
+    const band = mitte(ecken("baender", `lig-transversum-scapulae-superius-${s}`));
+    const hoehe = (modell, id) => {
+      const nah = ecken(modell, id).filter((p) => Math.abs(p.x - band.x) < 3 && Math.abs(p.z - band.z) < 8 && Math.abs(p.y - band.y) < 15);
+      assert.ok(nah.length, `${id} zieht am Band vorbei`);
+      return mitte(nah).y;
+    };
+    const [arterie, nerv] = [hoehe("gefaesse", `a-suprascapularis-${s}`), hoehe("nerven", `n-suprascapularis-${s}`)];
+    assert.ok(arterie > band.y + 1 && nerv < band.y - 1, `Arterie ${arterie}, Band ${band.y}, Nerv ${nerv}`);
+  });
+
+  test(`A. circumflexa scapulae zieht durch die mediale Achsellücke (${s})`, () => {
+    // Quelle: „Kranial und medial: Musculus teres minor. Kaudal: Musculus teres major. Lateral: … Caput longum“ (DocCheck, Achsellücke)
+    const alle = ecken("gefaesse", `a-circumflexa-scapulae-${s}`);
+    for (const z of [-50, -54]) {
+      const ort = mitte(querschnitt("gefaesse", `a-circumflexa-scapulae-${s}`, z).filter((p) => p.y < 1343)); // unter dem Ansatz des Caput longum
+      const muskel = (id) => querschnitt("muskeln", `${id}-${s}`, z);
+      assert.ok(Math.max(...muskel("teres-major").map((p) => p.y)) < ort.y - 5, `z ${z}: M. teres major darunter`);
+      assert.ok(Math.min(...muskel("teres-minor").map((p) => p.y)) > ort.y, `z ${z}: M. teres minor darüber`);
+      const trizeps = muskel("triceps-brachii-caput-longum").filter((p) => Math.abs(p.y - ort.y) < 2);
+      assert.ok(trizeps.length && Math.max(...trizeps.map((p) => p.x)) < ort.x + 1, `z ${z}: Caput longum lateral`);
+    }
+    // Die Lücke ist am Ansatz enger als die Arterie dick (Radius 1 mm): Anliegen ja, hindurchlaufen nein.
+    const fuss = new THREE.Vector3();
+    for (const m of ["teres-major", "teres-minor", "triceps-brachii-caput-longum"]) {
+      const netz = dreiecke("muskeln", `${m}-${s}`), flaechen = netz.map((d) => new THREE.Triangle(...d));
+      const tief = alle.filter((p) => steckt(p, netz)).map((p) => Math.min(...flaechen.map((f) => f.closestPointToPoint(p, fuss).distanceTo(p))));
+      assert.ok(Math.max(0, ...tief) < 1.2, `${m}: ${Math.max(0, ...tief)} mm tief`);
+    }
+  });
+
+  test(`Aa. intercostales posteriores laufen am Unterrand der 3. bis 11. Rippe (${s})`, () => {
+    // Quelle: „verlaufen … im Sulcus costae am Unterrand der 3. bis 11. Rippe“ (DocCheck, Arteriae intercostales posteriores)
+    // Schnitte durch den seitlichen und hinteren Brustkorb: An jeder Rippe liegt eine Arterie an, und zwar an der unteren Hälfte.
+    const seitlich = (modell, id, z) => querschnitt(modell, id, z).filter((p) => p.x < -50); // ohne den Rippenhals
+    for (const z of [-20, -40]) { // weiter hinten streift die Ebene die oberen Rippen nur noch
+      const arterien = seitlich("gefaesse", `aa-intercostales-posteriores-${s}`, z);
+      for (let n = 3; n <= 11; n += 1) {
+        const rippe = seitlich("knochen", `costa-${n}-${s}`, z);
+        assert.ok(rippe.length, `Rippe ${n} bei z ${z}`);
+        const nah = arterien.filter((p) => abstand([p], rippe) < 5 && p.y < mitte(rippe).y);
+        assert.ok(nah.length, `Rippe ${n}, z ${z}: keine Arterie am Unterrand`);
+      }
+    }
+  });
+
+  test(`N. pudendus zieht an der Spina ischiadica vorbei mit der A. pudenda interna durch den Alcock-Kanal (${s})`, () => {
+    // Quelle: „windet sich um die Spina ischiadica … Canalis pudendalis“ (Karte des Nervs); gemeinsam mit der Arterie (DocCheck, Arteria pudenda interna)
+    const spina = ecken("knochen", `os-coxae-${s}`).filter((p) => p.y > 850 && p.y < 900 && p.z < -40).reduce((a, b) => (b.x > a.x ? b : a));
+    assert.ok(abstand([spina], ecken("nerven", `n-pudendus-${s}`)) < 12, "an der Spina ischiadica");
+    for (const hoehe of [855, 845, 835, 826]) {
+      const l = luft(`n-pudendus-${s}`, `a-pudenda-interna-${s}`, hoehe);
+      assert.ok(l > 0 && l < 5, `Höhe ${hoehe}: ${l} mm`);
+      const [nerv, arterie] = [schnitt("nerven", `n-pudendus-${s}`, hoehe), schnitt("gefaesse", `a-pudenda-interna-${s}`, hoehe)];
+      assert.ok(mitteX(nerv) > mitteX(arterie), "der Nerv medial der Arterie");
+    }
+  });
+
+  test(`A. thoracodorsalis begleitet den N. thoracodorsalis zum M. latissimus dorsi (${s})`, () => {
+    // Quelle: „zieht gemeinsam mit … dem Nervus thoracodorsalis zwischen der seitlichen Brustwand und dem Musculus latissimus dorsi“ (DocCheck)
+    const unten = ecken("gefaesse", `a-thoracodorsalis-${s}`).filter((p) => p.y < 1255);
+    assert.ok(unten.length, "reicht bis unter 1255");
+    const nerv = ecken("nerven", `n-thoracodorsalis-${s}`);
+    assert.ok(unten.every((p) => abstand([p], nerv) < 6));
+    assert.ok(abstand(unten, ecken("muskeln", `latissimus-dorsi-${s}`)) < 5);
   });
 }

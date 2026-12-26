@@ -11,6 +11,10 @@
 #           magna: Teil 1 ist ein namenloser Zufluss an der Wade, der blind endet)
 # durch_knochen  zieht durch Löcher im Knochen (Schädelbasis, Halswirbel): bleibt genau wie in der Quelle; alle anderen
 #           schiebt der Bau an die Knochenoberfläche, wo die Quelle sie ein Stück durch den Knochen führt.
+# auf_schaedel  liegt außen auf dem Schädel: Der Bau schiebt das Gefäß aus dem Knochen immer nach außen, nie ins Schädelinnere.
+# Nicht aufgenommen: „Posterior interosseous artery“. Sie liegt in Z-Anatomy über die ganze Länge 7 bis 13 mm vor Radius und
+#           Ulna; die A. interossea posterior läuft aber „auf der Dorsalseite der Membrana interossea“ (DocCheck). Eine A. interossea
+#           anterior fehlt in der Quelle ganz, der 9 mm lange Stamm allein sagt nichts.
 # zanatomy  Kurven in Z-Anatomy, rechts; zanatomy_links nur, wenn der linke Name nicht aus dem rechten folgt.
 
 [[gefaess]]
@@ -436,3 +440,313 @@ art = "vene"
 region = "Becken und Bein"
 eltern = "v-poplitea-r"
 zanatomy = ["Small saphenous vein.r"]
+
+# ---- Herz und Rumpf, Arterien (V5, Dezember 2026) ----
+
+[[gefaess]]
+id = "a-coronaria-dextra"
+latein = "A. coronaria dextra"
+art = "arterie"
+region = "Rumpf"
+eltern = "aorta"
+zanatomy = ["Right coronary artery"]
+
+[[gefaess]]
+id = "a-coronaria-sinistra"
+latein = "A. coronaria sinistra"
+art = "arterie"
+region = "Rumpf"
+eltern = "aorta"
+zanatomy = ["Left coronary artery"]
+
+[[gefaess]]
+id = "ramus-interventricularis-anterior"
+latein = "Ramus interventricularis anterior"
+art = "arterie"
+region = "Rumpf"
+eltern = "a-coronaria-sinistra"
+uebergang = "teilung"
+zanatomy = ["Anterior interventricular artery"]
+
+[[gefaess]]
+id = "ramus-circumflexus"
+latein = "Ramus circumflexus"
+art = "arterie"
+region = "Rumpf"
+eltern = "a-coronaria-sinistra"
+uebergang = "teilung"
+zanatomy = ["Circumflex artery of heart"]
+
+[[gefaess]]
+id = "aa-intercostales-posteriores-r"
+latein = "Aa. intercostales posteriores"
+art = "arterie"
+region = "Rumpf"
+eltern = "aorta"
+zanatomy = ["Posterior intercostal arteries.r"]
+
+[[gefaess]]
+id = "truncus-coeliacus"
+latein = "Truncus coeliacus"
+art = "arterie"
+region = "Rumpf"
+eltern = "aorta"
+zanatomy = ["Coeliac trunk"]
+
+[[gefaess]]
+id = "a-gastrica-sinistra"
+latein = "A. gastrica sinistra"
+art = "arterie"
+region = "Rumpf"
+eltern = "truncus-coeliacus"
+uebergang = "teilung"
+zanatomy = ["Left gastric artery"]
+
+[[gefaess]]
+id = "a-hepatica-communis"
+latein = "A. hepatica communis"
+art = "arterie"
+region = "Rumpf"
+eltern = "truncus-coeliacus"
+uebergang = "teilung"
+zanatomy = ["Common hepatic artery", "Proper hepatic artery"]
+
+[[gefaess]]
+id = "a-splenica"
+latein = "A. splenica"
+art = "arterie"
+region = "Rumpf"
+eltern = "truncus-coeliacus"
+uebergang = "teilung"
+zanatomy = ["Splenic artery"]
+
+[[gefaess]]
+id = "a-mesenterica-superior"
+latein = "A. mesenterica superior"
+art = "arterie"
+region = "Rumpf"
+eltern = "aorta"
+zanatomy = ["Superior mesenteric artery"]
+
+[[gefaess]]
+id = "a-renalis-r"
+latein = "A. renalis"
+art = "arterie"
+region = "Rumpf"
+eltern = "aorta"
+zanatomy = ["Right renal artery", "Anterior branch of renal artery.r", "Posterior branch of renal artery.r"]
+
+[[gefaess]]
+id = "a-mesenterica-inferior"
+latein = "A. mesenterica inferior"
+art = "arterie"
+region = "Rumpf"
+eltern = "aorta"
+zanatomy = ["Inferior mesenteric artery"]
+
+[[gefaess]]
+id = "a-thoracica-interna-r"
+latein = "A. thoracica interna"
+art = "arterie"
+region = "Rumpf"
+eltern = "a-subclavia-r"
+zanatomy = ["Internal thoracic artery.r"]
+
+[[gefaess]]
+id = "a-epigastrica-superior-r"
+latein = "A. epigastrica superior"
+art = "arterie"
+region = "Rumpf"
+eltern = "a-thoracica-interna-r"
+uebergang = "teilung"
+zanatomy = ["Superior epigastric artery.r"]
+
+[[gefaess]]
+id = "a-epigastrica-inferior-r"
+latein = "A. epigastrica inferior"
+art = "arterie"
+region = "Rumpf"
+eltern = "a-iliaca-externa-r"
+verbindung = ["a-epigastrica-superior-r"]
+zanatomy = ["Inferior epigastric artery.r"]
+
+# ---- Kopf, Arterien (V5, Dezember 2026) ----
+
+[[gefaess]]
+id = "a-facialis-r"
+latein = "A. facialis"
+art = "arterie"
+region = "Hals"
+eltern = "a-carotis-externa-r"
+zanatomy = ["Facial artery.r", "Angular artery.r"]
+
+[[gefaess]]
+id = "a-temporalis-superficialis-r"
+latein = "A. temporalis superficialis"
+art = "arterie"
+region = "Hals"
+eltern = "a-carotis-externa-r"
+uebergang = "teilung"
+zanatomy = ["Superficial temporal artery.r"]
+auf_schaedel = true
+
+# ---- Schulter und Arm, Arterien (V5, Dezember 2026) ----
+
+[[gefaess]]
+id = "truncus-thyrocervicalis-r"
+latein = "Truncus thyrocervicalis"
+art = "arterie"
+region = "Arm"
+eltern = "a-subclavia-r"
+zanatomy = ["Thyrocervical trunk.r"]
+
+[[gefaess]]
+id = "a-suprascapularis-r"
+latein = "A. suprascapularis"
+art = "arterie"
+region = "Arm"
+eltern = "truncus-thyrocervicalis-r"
+zanatomy = ["Suprascapular artery.r"]
+
+[[gefaess]]
+id = "a-thoracoacromialis-r"
+latein = "A. thoracoacromialis"
+art = "arterie"
+region = "Arm"
+eltern = "a-axillaris-r"
+zanatomy = ["Thoraco-acromial artery.r", "Pectoral branches of thoraco-acromial artery.r"]
+
+[[gefaess]]
+id = "a-thoracica-lateralis-r"
+latein = "A. thoracica lateralis"
+art = "arterie"
+region = "Arm"
+eltern = "a-axillaris-r"
+zanatomy = ["Lateral thoracic artery.r"]
+
+[[gefaess]]
+id = "a-subscapularis-r"
+latein = "A. subscapularis"
+art = "arterie"
+region = "Arm"
+eltern = "a-axillaris-r"
+zanatomy = ["Subscapular artery.r"]
+
+[[gefaess]]
+id = "a-circumflexa-scapulae-r"
+latein = "A. circumflexa scapulae"
+art = "arterie"
+region = "Arm"
+eltern = "a-subscapularis-r"
+uebergang = "teilung"
+verbindung = ["a-suprascapularis-r"]
+zanatomy = ["Circumflex scapular artery.r"]
+
+[[gefaess]]
+id = "a-thoracodorsalis-r"
+latein = "A. thoracodorsalis"
+art = "arterie"
+region = "Arm"
+eltern = "a-subscapularis-r"
+uebergang = "teilung"
+zanatomy = ["Thoracodorsal artery.r"]
+
+[[gefaess]]
+id = "a-circumflexa-humeri-anterior-r"
+latein = "A. circumflexa humeri anterior"
+art = "arterie"
+region = "Arm"
+eltern = "a-axillaris-r"
+verbindung = ["a-circumflexa-humeri-posterior-r"]
+zanatomy = ["Anterior circumflex humeral artery.r"]
+
+# ---- Becken, Arterie (V5, Dezember 2026) ----
+
+[[gefaess]]
+id = "a-pudenda-interna-r"
+latein = "A. pudenda interna"
+art = "arterie"
+region = "Becken und Bein"
+eltern = "a-iliaca-interna-r"
+zanatomy = ["Internal pudendal artery.r"]
+
+# ---- Weitere Venen (V5, Dezember 2026) ----
+
+[[gefaess]]
+id = "v-azygos"
+latein = "V. azygos"
+art = "vene"
+region = "Rumpf"
+eltern = "v-cava-superior"
+zanatomy = ["Azygos vein"]
+
+[[gefaess]]
+id = "v-hemiazygos"
+latein = "V. hemiazygos"
+art = "vene"
+region = "Rumpf"
+eltern = "v-azygos"
+zanatomy = ["Hemi-azygos vein"]
+
+[[gefaess]]
+id = "v-portae"
+latein = "V. portae"
+art = "vene"
+region = "Rumpf"
+zanatomy = ["Hepatic portal vein"]
+
+[[gefaess]]
+id = "v-splenica"
+latein = "V. splenica"
+art = "vene"
+region = "Rumpf"
+eltern = "v-portae"
+zanatomy = ["Splenic vein"]
+
+[[gefaess]]
+id = "v-mesenterica-superior"
+latein = "V. mesenterica superior"
+art = "vene"
+region = "Rumpf"
+eltern = "v-portae"
+zanatomy = ["Superior mesenteric vein"]
+
+[[gefaess]]
+id = "v-mesenterica-inferior"
+latein = "V. mesenterica inferior"
+art = "vene"
+region = "Rumpf"
+eltern = "v-splenica"
+zanatomy = ["Inferior mesenteric vein"]
+
+[[gefaess]]
+id = "v-renalis-r"
+latein = "V. renalis"
+art = "vene"
+region = "Rumpf"
+eltern = "v-cava-inferior"
+zanatomy = ["Right renal vein"]
+
+[[gefaess]]
+id = "v-jugularis-externa-r"
+latein = "V. jugularis externa"
+art = "vene"
+region = "Hals"
+eltern = "v-subclavia-r"
+zanatomy = ["External jugular vein.r"]
+
+[[gefaess]]
+id = "v-iliaca-interna-r"
+latein = "V. iliaca interna"
+art = "vene"
+region = "Becken und Bein"
+eltern = "v-iliaca-communis-r"
+zanatomy = ["Internal iliac vein.r"]
+
+[[gefaess]]
+id = "v-profunda-femoris-r"
+latein = "V. profunda femoris"
+art = "vene"
+region = "Becken und Bein"
+eltern = "v-femoralis-r"
+zanatomy = ["Deep femoral vein.r"]

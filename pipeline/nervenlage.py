@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from pipeline.gefaesslage import Linie, glatt, verschiebe
+from pipeline.gefaesslage import Linie, _rechts, glatt, verschiebe
 
 SCHRITT = 0.003  # Punktabstand der verschobenen Strecken; die Quelle hat dort nur alle 1 bis 2 cm einen Punkt
 
@@ -139,6 +139,28 @@ def _vagus(linie: Linie, seite: str) -> Linie:
     return neu[:, :3], neu[:, 3]
 
 
+# N. pudendus. Quelle: „windet sich um die Spina ischiadica … und zieht durch das Foramen ischiadicum minus in den Canalis
+# pudendalis“ (Abschnitt „Hirnnerven im Gesicht, N. pudendus …“); dort läuft er mit der A. pudenda interna (DocCheck, Arteria
+# pudenda interna). Gemessen: Auf Höhe der Spina ischiadica (−42, 866, −51) liegt er 21 mm von ihr entfernt, im Kanal 16 bis 24 mm
+# medial der Arterie, frei im Becken. Neu: ab dem gemeinsamen Stamm (Höhe 879) zur Spina, dann 3 bis 4 mm medial der Arterie an
+# der Innenseite des M. obturatorius internus entlang; ab z 12 wieder wie in der Quelle.
+PUDENDUS = [
+    (-33, 870, -61.5), (-38, 860, -58), (-41, 850, -56), (-44, 840, -55), (-44, 831, -51), (-39.5, 822, -42), (-33, 816.5, -32),
+    (-24.5, 816, -16), (-15.5, 817.5, 3),
+]
+
+
+def _pudendus(linie: Linie, seite: str) -> Linie:
+    p = linie[0] * _rechts(seite) * 1000
+    a = int(np.linalg.norm(p - (-25, 879, -67), axis=1).argmin())
+    b = int(np.linalg.norm(p - (-12, 818, 12), axis=1).argmin())
+    if np.linalg.norm(p[a] - (-25, 879, -67)) > 2 or np.linalg.norm(p[b] - (-12, 818, 12)) > 4 or a >= b:
+        raise ValueError("Pudendal nerve: Verlauf anders als erwartet, bitte nervenlage.py prüfen")
+    ecken = np.vstack([p[a - 1:a + 1], np.asarray(PUDENDUS, dtype=float), p[b:b + 1]])
+    neu = np.vstack([p[:a - 1], glatt(ecken, SCHRITT * 1000), p[b + 1:]]) / 1000 * _rechts(seite)
+    return neu, np.full(len(neu), float(np.median(linie[1])))
+
+
 def _verdichtet(linie: Linie, oben: float, unten: float) -> Linie:
     """Weiche Kurve durch die Punkte der Quelle, zwischen den Höhen `unten` und `oben` (m) mit Abstand `SCHRITT`."""
     werte = np.c_[linie]
@@ -153,6 +175,8 @@ def korrigiere_nerv(name: str, linien: list[Linie]) -> list[Linie]:
     basis, _, seite = name.rpartition(".")
     if basis == "Vagus nerve (X)":
         return [_vagus(teil, seite) if i == VAGUS_TEIL else teil for i, teil in enumerate(linien)]
+    if basis == "Pudendal nerve":
+        return [_pudendus(teil, seite) if i == 0 else teil for i, teil in enumerate(linien)]
     if basis not in TEILE:
         return linien
     aus = list(linien)

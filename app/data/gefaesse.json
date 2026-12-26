@@ -21,7 +21,16 @@
      "ids": [
       "truncus-brachiocephalicus",
       "a-carotis-communis-l",
-      "a-subclavia-l"
+      "a-subclavia-l",
+      "a-coronaria-dextra",
+      "a-coronaria-sinistra",
+      "aa-intercostales-posteriores-r",
+      "aa-intercostales-posteriores-l",
+      "truncus-coeliacus",
+      "a-mesenterica-superior",
+      "a-renalis-r",
+      "a-renalis-l",
+      "a-mesenterica-inferior"
      ],
      "offen": true
     },
@@ -196,6 +205,20 @@
       "a-carotis-communis-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-facialis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-temporalis-superficialis-r"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
@@ -225,6 +248,20 @@
      "titel": "Kommt aus",
      "ids": [
       "a-carotis-communis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-facialis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-temporalis-superficialis-l"
      ],
      "offen": true
     }
@@ -327,7 +364,9 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-vertebralis-r"
+      "a-vertebralis-r",
+      "a-thoracica-interna-r",
+      "truncus-thyrocervicalis-r"
      ],
      "offen": true
     },
@@ -379,7 +418,9 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-vertebralis-l"
+      "a-vertebralis-l",
+      "a-thoracica-interna-l",
+      "truncus-thyrocervicalis-l"
      ],
      "offen": true
     },
@@ -491,7 +532,11 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-circumflexa-humeri-posterior-r"
+      "a-circumflexa-humeri-posterior-r",
+      "a-thoracoacromialis-r",
+      "a-thoracica-lateralis-r",
+      "a-subscapularis-r",
+      "a-circumflexa-humeri-anterior-r"
      ],
      "offen": true
     },
@@ -537,7 +582,11 @@
     {
      "titel": "Gibt ab",
      "ids": [
-      "a-circumflexa-humeri-posterior-l"
+      "a-circumflexa-humeri-posterior-l",
+      "a-thoracoacromialis-l",
+      "a-thoracica-lateralis-l",
+      "a-subscapularis-l",
+      "a-circumflexa-humeri-anterior-l"
      ],
      "offen": true
     },
@@ -578,6 +627,13 @@
       "a-axillaris-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-circumflexa-humeri-anterior-r"
+     ],
+     "offen": true
     }
    ],
    "quellen": [
@@ -607,6 +663,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-axillaris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-circumflexa-humeri-anterior-l"
      ],
      "offen": true
     }
@@ -1244,7 +1307,8 @@
      "ids": [
       "a-glutea-superior-r",
       "a-glutea-inferior-r",
-      "a-obturatoria-r"
+      "a-obturatoria-r",
+      "a-pudenda-interna-r"
      ],
      "offen": true
     }
@@ -1284,7 +1348,8 @@
      "ids": [
       "a-glutea-superior-l",
       "a-glutea-inferior-l",
-      "a-obturatoria-l"
+      "a-obturatoria-l",
+      "a-pudenda-interna-l"
      ],
      "offen": true
     }
@@ -1315,6 +1380,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-iliaca-communis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-epigastrica-inferior-r"
      ],
      "offen": true
     },
@@ -1352,6 +1424,13 @@
      "titel": "Kommt aus",
      "ids": [
       "a-iliaca-communis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-epigastrica-inferior-l"
      ],
      "offen": true
     },
@@ -2442,7 +2521,8 @@
      "titel": "Nimmt auf",
      "ids": [
       "v-brachiocephalica-r",
-      "v-brachiocephalica-l"
+      "v-brachiocephalica-l",
+      "v-azygos"
      ],
      "offen": true
     }
@@ -2473,7 +2553,9 @@
      "titel": "Nimmt auf",
      "ids": [
       "v-iliaca-communis-r",
-      "v-iliaca-communis-l"
+      "v-iliaca-communis-l",
+      "v-renalis-r",
+      "v-renalis-l"
      ],
      "offen": true
     }
@@ -2659,7 +2741,8 @@
     {
      "titel": "Nimmt auf",
      "ids": [
-      "v-axillaris-r"
+      "v-axillaris-r",
+      "v-jugularis-externa-r"
      ],
      "offen": true
     }
@@ -2697,7 +2780,8 @@
     {
      "titel": "Nimmt auf",
      "ids": [
-      "v-axillaris-l"
+      "v-axillaris-l",
+      "v-jugularis-externa-l"
      ],
      "offen": true
     }
@@ -3035,7 +3119,8 @@
     {
      "titel": "Nimmt auf",
      "ids": [
-      "v-iliaca-externa-r"
+      "v-iliaca-externa-r",
+      "v-iliaca-interna-r"
      ],
      "offen": true
     }
@@ -3073,7 +3158,8 @@
     {
      "titel": "Nimmt auf",
      "ids": [
-      "v-iliaca-externa-l"
+      "v-iliaca-externa-l",
+      "v-iliaca-interna-l"
      ],
      "offen": true
     }
@@ -3186,7 +3272,8 @@
      "titel": "Nimmt auf",
      "ids": [
       "v-poplitea-r",
-      "v-saphena-magna-r"
+      "v-saphena-magna-r",
+      "v-profunda-femoris-r"
      ],
      "offen": true
     }
@@ -3225,7 +3312,8 @@
      "titel": "Nimmt auf",
      "ids": [
       "v-poplitea-l",
-      "v-saphena-magna-l"
+      "v-saphena-magna-l",
+      "v-profunda-femoris-l"
      ],
      "offen": true
     }
@@ -3586,6 +3674,1950 @@
     {
      "titel": "WP: Unterschenkel",
      "url": "https://de.wikipedia.org/wiki/Unterschenkel"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-coronaria-dextra",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. coronaria dextra",
+   "deutsch": "rechte Herzkranzarterie",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** direkt hinter der Aortenklappe aus der Aorta, dann rechts im **Sulcus coronarius** zur Unterseite des Herzens; ihr Endast ist der Ramus interventricularis posterior.",
+    "**Versorgt:** rechter Vorhof, rechte Kammer, hinterer Teil der Kammerscheidewand; dazu **Sinusknoten** und **AV-Knoten**.",
+    "**Besonderheit:** Ihre Äste sind von Mensch zu Mensch sehr verschieden."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria coronaria dextra",
+     "url": "https://flexikon.doccheck.com/de/Arteria_coronaria_dextra"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-coronaria-sinistra",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. coronaria sinistra",
+   "deutsch": "linke Herzkranzarterie",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** direkt hinter der Aortenklappe aus der Aorta, ein kurzes Stück neben dem linken Herzohr; teilt sich in Ramus interventricularis anterior und Ramus circumflexus.",
+    "**Versorgt:** linker Vorhof, linke Kammer, vordere zwei Drittel der Kammerscheidewand, Teile der Vorderwand der rechten Kammer."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "ramus-interventricularis-anterior",
+      "ramus-circumflexus"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria coronaria sinistra",
+     "url": "https://flexikon.doccheck.com/de/Arteria_coronaria_sinistra"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "ramus-interventricularis-anterior",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Ramus interventricularis anterior",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** im **Sulcus interventricularis anterior** nach unten und um die Herzspitze herum.",
+    "**Versorgt:** Vorderwand der linken Kammer, vordere zwei Drittel der Kammerscheidewand.",
+    "**Klinik:** Ein Verschluss nahe am Abgang führt zu einem großen **Vorderwandinfarkt**."
+   ],
+   "mehr": [
+    "**Kurz:** RIVA oder LAD."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-coronaria-sinistra"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Ramus interventricularis anterior",
+     "url": "https://flexikon.doccheck.com/de/Ramus_interventricularis_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "ramus-circumflexus",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Ramus circumflexus",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** links im **Sulcus coronarius** nach hinten bis zur Unterseite des Herzens.",
+    "**Versorgt:** linker Vorhof und Wand der linken Kammer.",
+    "**Klinik:** Ein Verschluss nahe am Abgang führt meist zu einem **Hinterwandinfarkt**."
+   ],
+   "mehr": [
+    "**Kurz:** RCX oder LCx."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-coronaria-sinistra"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Ramus circumflexus",
+     "url": "https://flexikon.doccheck.com/de/Ramus_circumflexus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "aa-intercostales-posteriores-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Aa. intercostales posteriores",
+   "deutsch": "hintere Zwischenrippenarterien",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** auf jeder Seite 11; im **Sulcus costae** am Unterrand der Rippe nach vorn, zwischen Mm. intercostales interni und externi.",
+    "**Herkunft:** die 3. bis 11. aus der Brustaorta, die 1. und 2. aus der A. intercostalis suprema.",
+    "**Im Modell:** die 3. bis 11."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteriae intercostales posteriores",
+     "url": "https://flexikon.doccheck.com/de/Arteriae_intercostales_posteriores"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "aa-intercostales-posteriores-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Aa. intercostales posteriores",
+   "deutsch": "hintere Zwischenrippenarterien",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** auf jeder Seite 11; im **Sulcus costae** am Unterrand der Rippe nach vorn, zwischen Mm. intercostales interni und externi.",
+    "**Herkunft:** die 3. bis 11. aus der Brustaorta, die 1. und 2. aus der A. intercostalis suprema.",
+    "**Im Modell:** die 3. bis 11."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteriae intercostales posteriores",
+     "url": "https://flexikon.doccheck.com/de/Arteriae_intercostales_posteriores"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "truncus-coeliacus",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Truncus coeliacus",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** etwa auf Höhe des **12. Brustwirbels** aus der Aorta, am Oberrand der Bauchspeicheldrüse; teilt sich nach kurzem Verlauf in drei Arterien.",
+    "**Äste:** A. gastrica sinistra, A. hepatica communis, A. splenica.",
+    "**Versorgt:** Leber mit Gallenblase, Magen, Bauchspeicheldrüse, Duodenum, Milz."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-gastrica-sinistra",
+      "a-hepatica-communis",
+      "a-splenica"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Truncus coeliacus",
+     "url": "https://flexikon.doccheck.com/de/Truncus_coeliacus"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-gastrica-sinistra",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. gastrica sinistra",
+   "deutsch": "linke Magenarterie",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** aus dem Truncus coeliacus zur kleinen Krümmung des Magens.",
+    "**Versorgt:** Magen, dazu mit Ästen die Speiseröhre.",
+    "**Verbindung:** meist mit der A. gastrica dextra."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "truncus-coeliacus"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria gastrica sinistra",
+     "url": "https://flexikon.doccheck.com/de/Arteria_gastrica_sinistra"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-hepatica-communis",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. hepatica communis",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** aus dem Truncus coeliacus nach rechts zum oberen Rand des Duodenums, über die V. portae und im Omentum minus Richtung Leberpforte; dort heißt sie A. hepatica propria.",
+    "**Versorgt:** Leber, unteren Teil des Magens (Pars pylorica), Duodenum, Teile der Bauchspeicheldrüse.",
+    "**Im Modell:** zusammen mit der A. hepatica propria und ihren Ästen in der Leber."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "truncus-coeliacus"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria hepatica communis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_hepatica_communis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-splenica",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. splenica",
+   "deutsch": "Milzarterie",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** am Oberrand der Bauchspeicheldrüse nach links bis zum Milzhilus.",
+    "**Versorgt:** Milz, Magen, Bauchspeicheldrüse, Omentum majus.",
+    "**Besonderheit:** stärkster Ast des Truncus coeliacus."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "truncus-coeliacus"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria splenica",
+     "url": "https://flexikon.doccheck.com/de/Arteria_splenica"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-mesenterica-superior",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. mesenterica superior",
+   "deutsch": "obere Eingeweidearterie",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** etwa auf Höhe des **1. Lendenwirbels** direkt unter dem Truncus coeliacus aus der Aorta, hinter dem Hals der Bauchspeicheldrüse nach vorn unten.",
+    "**Versorgt:** Duodenum, Bauchspeicheldrüse, Jejunum, Ileum, Caecum mit Appendix, Colon ascendens und die ersten zwei Drittel des Colon transversum.",
+    "**Nachbarn:** Zwischen ihr und der Aorta liegen die linke V. renalis und das Duodenum."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria mesenterica superior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_mesenterica_superior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-renalis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. renalis",
+   "deutsch": "Nierenarterie",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** im Bereich des **1. und 2. Lendenwirbels** aus der Aorta zum Nierenhilus; rechts hinter der V. cava inferior, links hinter der Bauchspeicheldrüse.",
+    "**Versorgt:** Niere, über einen Ast auch die Nebenniere.",
+    "**Besonderheit:** Die rechte ist etwas länger als die linke."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria renalis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_renalis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-renalis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. renalis",
+   "deutsch": "Nierenarterie",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** im Bereich des **1. und 2. Lendenwirbels** aus der Aorta zum Nierenhilus; rechts hinter der V. cava inferior, links hinter der Bauchspeicheldrüse.",
+    "**Versorgt:** Niere, über einen Ast auch die Nebenniere.",
+    "**Besonderheit:** Die rechte ist etwas länger als die linke."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria renalis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_renalis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-mesenterica-inferior",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. mesenterica inferior",
+   "deutsch": "untere Eingeweidearterie",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** etwa auf Höhe des **3. bis 4. Lendenwirbels** aus der Vorderseite der Aorta, dann nach links unten.",
+    "**Versorgt:** letztes Drittel des Colon transversum, Colon descendens, Colon sigmoideum, oberen Teil des Rektums.",
+    "**Verbindung:** über die A. colica sinistra mit der A. mesenterica superior."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "aorta"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria mesenterica inferior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_mesenterica_inferior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-thoracica-interna-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. thoracica interna",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** aus der A. subclavia, etwa **1 cm lateral des Brustbeins** in der Brusthöhle nach unten; teilt sich etwa am 6. Zwischenrippenraum in A. musculophrenica und A. epigastrica superior.",
+    "**Versorgt:** Zwischenrippenmuskeln, Zwerchfell und Brustdrüse.",
+    "**Klinik:** wird häufig für einen Bypass am Herzen verwendet."
+   ],
+   "mehr": [
+    "**Verbindung:** Ihre vorderen Zwischenrippenarterien treffen auf die Aa. intercostales posteriores."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subclavia-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-epigastrica-superior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria thoracica interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_thoracica_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-thoracica-interna-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. thoracica interna",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** aus der A. subclavia, etwa **1 cm lateral des Brustbeins** in der Brusthöhle nach unten; teilt sich etwa am 6. Zwischenrippenraum in A. musculophrenica und A. epigastrica superior.",
+    "**Versorgt:** Zwischenrippenmuskeln, Zwerchfell und Brustdrüse.",
+    "**Klinik:** wird häufig für einen Bypass am Herzen verwendet."
+   ],
+   "mehr": [
+    "**Verbindung:** Ihre vorderen Zwischenrippenarterien treffen auf die Aa. intercostales posteriores."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subclavia-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-epigastrica-superior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria thoracica interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_thoracica_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-epigastrica-superior-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. epigastrica superior",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** setzt die A. thoracica interna fort, tritt zwischen den Ansätzen des Zwerchfells an Rippen und Brustbein hindurch in die **Rektusscheide**.",
+    "**Versorgt:** vordere obere Bauchwand mit dem M. rectus abdominis, einen kleinen Teil des Zwerchfells.",
+    "**Verbindung:** in der Nähe des Bauchnabels mit der A. epigastrica inferior."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-thoracica-interna-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-epigastrica-inferior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria epigastrica superior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_epigastrica_superior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-epigastrica-superior-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. epigastrica superior",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** setzt die A. thoracica interna fort, tritt zwischen den Ansätzen des Zwerchfells an Rippen und Brustbein hindurch in die **Rektusscheide**.",
+    "**Versorgt:** vordere obere Bauchwand mit dem M. rectus abdominis, einen kleinen Teil des Zwerchfells.",
+    "**Verbindung:** in der Nähe des Bauchnabels mit der A. epigastrica inferior."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-thoracica-interna-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-epigastrica-inferior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria epigastrica superior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_epigastrica_superior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-epigastrica-inferior-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. epigastrica inferior",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** am Leistenband aus der A. iliaca externa, dann zwischen M. rectus abdominis und Rektusscheide nach oben.",
+    "**Versorgt:** vordere untere Bauchwand.",
+    "**Klinik:** Mit der A. epigastrica superior kann sie einen Umgehungskreislauf bilden, wenn die Bauchaorta langsam enger wird."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-externa-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-epigastrica-superior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria epigastrica inferior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_epigastrica_inferior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-epigastrica-inferior-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. epigastrica inferior",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** am Leistenband aus der A. iliaca externa, dann zwischen M. rectus abdominis und Rektusscheide nach oben.",
+    "**Versorgt:** vordere untere Bauchwand.",
+    "**Klinik:** Mit der A. epigastrica superior kann sie einen Umgehungskreislauf bilden, wenn die Bauchaorta langsam enger wird."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-externa-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-epigastrica-superior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria epigastrica inferior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_epigastrica_inferior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-facialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. facialis",
+   "deutsch": "Gesichtsschlagader",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** aus der A. carotis externa unter M. digastricus und M. stylohyoideus hindurch, am vorderen Rand des **M. masseter** über den Unterkiefer, zum Mundwinkel und neben der Nase zum inneren Augenwinkel.",
+    "**Besonderheit:** stark geschlängelt; ihr Ende heißt A. angularis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-carotis-externa-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria facialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_facialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-facialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. facialis",
+   "deutsch": "Gesichtsschlagader",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** aus der A. carotis externa unter M. digastricus und M. stylohyoideus hindurch, am vorderen Rand des **M. masseter** über den Unterkiefer, zum Mundwinkel und neben der Nase zum inneren Augenwinkel.",
+    "**Besonderheit:** stark geschlängelt; ihr Ende heißt A. angularis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-carotis-externa-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria facialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_facialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-temporalis-superficialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. temporalis superficialis",
+   "deutsch": "oberflächliche Schläfenarterie",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** beginnt hinter dem Collum mandibulae in der Ohrspeicheldrüse und zieht über den Jochbogen zur Schläfe; teilt sich in Ramus frontalis und Ramus parietalis.",
+    "**Puls:** oberhalb des Jochbogens, etwas vor und über dem Tragus.",
+    "**Klinik:** kann bei der Riesenzellarteriitis als verdickter, druckschmerzhafter Strang zu tasten sein."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-carotis-externa-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria temporalis superficialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_temporalis_superficialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-temporalis-superficialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. temporalis superficialis",
+   "deutsch": "oberflächliche Schläfenarterie",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** beginnt hinter dem Collum mandibulae in der Ohrspeicheldrüse und zieht über den Jochbogen zur Schläfe; teilt sich in Ramus frontalis und Ramus parietalis.",
+    "**Puls:** oberhalb des Jochbogens, etwas vor und über dem Tragus.",
+    "**Klinik:** kann bei der Riesenzellarteriitis als verdickter, druckschmerzhafter Strang zu tasten sein."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-carotis-externa-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria temporalis superficialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_temporalis_superficialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "truncus-thyrocervicalis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Truncus thyrocervicalis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** kurzer Stamm aus dem ersten Abschnitt der A. subclavia, dicht am medialen Rand des **M. scalenus anterior**.",
+    "**Äste:** A. thyroidea inferior, A. suprascapularis, A. transversa colli; Abweichungen sind häufig."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subclavia-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-suprascapularis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Truncus thyrocervicalis",
+     "url": "https://flexikon.doccheck.com/de/Truncus_thyrocervicalis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "truncus-thyrocervicalis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "Truncus thyrocervicalis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** kurzer Stamm aus dem ersten Abschnitt der A. subclavia, dicht am medialen Rand des **M. scalenus anterior**.",
+    "**Äste:** A. thyroidea inferior, A. suprascapularis, A. transversa colli; Abweichungen sind häufig."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subclavia-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Gibt ab",
+     "ids": [
+      "a-suprascapularis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Truncus thyrocervicalis",
+     "url": "https://flexikon.doccheck.com/de/Truncus_thyrocervicalis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-suprascapularis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. suprascapularis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** hinter dem Schlüsselbein zum Oberrand der Scapula, **über** das Lig. transversum scapulae superius in die Fossa supraspinata, dann seitlich um die Spina scapulae in die Fossa infraspinata.",
+    "**Versorgt:** M. supraspinatus, M. infraspinatus, Teile von Schultergelenk und Akromioklavikulargelenk.",
+    "**Verbindung:** in der Fossa infraspinata mit der A. circumflexa scapulae (Schulterblattarkade)."
+   ],
+   "mehr": [
+    "**Nachbarn:** Das Band trennt sie vom N. suprascapularis."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "truncus-thyrocervicalis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-circumflexa-scapulae-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria suprascapularis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_suprascapularis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-suprascapularis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. suprascapularis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** hinter dem Schlüsselbein zum Oberrand der Scapula, **über** das Lig. transversum scapulae superius in die Fossa supraspinata, dann seitlich um die Spina scapulae in die Fossa infraspinata.",
+    "**Versorgt:** M. supraspinatus, M. infraspinatus, Teile von Schultergelenk und Akromioklavikulargelenk.",
+    "**Verbindung:** in der Fossa infraspinata mit der A. circumflexa scapulae (Schulterblattarkade)."
+   ],
+   "mehr": [
+    "**Nachbarn:** Das Band trennt sie vom N. suprascapularis."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "truncus-thyrocervicalis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-circumflexa-scapulae-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria suprascapularis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_suprascapularis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-thoracoacromialis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. thoracoacromialis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** kurzer Stamm aus der A. axillaris, verdeckt vom Oberrand des M. pectoralis major.",
+    "**Äste:** Ramus pectoralis, Ramus acromialis, Ramus clavicularis, Ramus deltoideus.",
+    "**Versorgt:** Brust- und Schulterregion."
+   ],
+   "mehr": [
+    "**Im Modell:** der Stamm und der Ramus pectoralis zwischen M. pectoralis major und minor."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria thoracoacromialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_thoracoacromialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-thoracoacromialis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. thoracoacromialis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** kurzer Stamm aus der A. axillaris, verdeckt vom Oberrand des M. pectoralis major.",
+    "**Äste:** Ramus pectoralis, Ramus acromialis, Ramus clavicularis, Ramus deltoideus.",
+    "**Versorgt:** Brust- und Schulterregion."
+   ],
+   "mehr": [
+    "**Im Modell:** der Stamm und der Ramus pectoralis zwischen M. pectoralis major und minor."
+   ],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria thoracoacromialis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_thoracoacromialis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-thoracica-lateralis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. thoracica lateralis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** aus der A. axillaris am Unterrand des **M. pectoralis minor** entlang zur seitlichen Brustwand.",
+    "**Versorgt:** M. pectoralis minor, **M. serratus anterior**, Lymphknoten der Achselhöhle; bei Frauen auch die Brustdrüse."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria thoracica lateralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_thoracica_lateralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-thoracica-lateralis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. thoracica lateralis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** aus der A. axillaris am Unterrand des **M. pectoralis minor** entlang zur seitlichen Brustwand.",
+    "**Versorgt:** M. pectoralis minor, **M. serratus anterior**, Lymphknoten der Achselhöhle; bei Frauen auch die Brustdrüse."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria thoracica lateralis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_thoracica_lateralis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-subscapularis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. subscapularis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** an der Hinterwand der Achselhöhle aus der A. axillaris, am lateralen Rand des M. subscapularis nach unten; teilt sich nach kurzem Verlauf in A. circumflexa scapulae und A. thoracodorsalis.",
+    "**Versorgt:** über ihre Endäste viele Muskeln der Schulter.",
+    "**Besonderheit:** größter Ast der A. axillaris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-circumflexa-scapulae-r",
+      "a-thoracodorsalis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria subscapularis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_subscapularis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-subscapularis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. subscapularis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** an der Hinterwand der Achselhöhle aus der A. axillaris, am lateralen Rand des M. subscapularis nach unten; teilt sich nach kurzem Verlauf in A. circumflexa scapulae und A. thoracodorsalis.",
+    "**Versorgt:** über ihre Endäste viele Muskeln der Schulter.",
+    "**Besonderheit:** größter Ast der A. axillaris."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Teilt sich in",
+     "ids": [
+      "a-circumflexa-scapulae-l",
+      "a-thoracodorsalis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria subscapularis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_subscapularis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-scapulae-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa scapulae",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** am lateralen Rand der Scapula durch die **mediale Achsellücke** zur Fossa infraspinata.",
+    "**Versorgt:** Scapula und Teile der Schultermuskeln, zum Beispiel M. infraspinatus und M. teres minor.",
+    "**Verbindung:** in der Fossa infraspinata mit der A. suprascapularis (Schulterblattarkade)."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subscapularis-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-suprascapularis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa scapulae",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_scapulae"
+    },
+    {
+     "titel": "DC: Achsellücke",
+     "url": "https://flexikon.doccheck.com/de/Mediale_Achsell%C3%BCcke"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-scapulae-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa scapulae",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** am lateralen Rand der Scapula durch die **mediale Achsellücke** zur Fossa infraspinata.",
+    "**Versorgt:** Scapula und Teile der Schultermuskeln, zum Beispiel M. infraspinatus und M. teres minor.",
+    "**Verbindung:** in der Fossa infraspinata mit der A. suprascapularis (Schulterblattarkade)."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subscapularis-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-suprascapularis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa scapulae",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_scapulae"
+    },
+    {
+     "titel": "DC: Achsellücke",
+     "url": "https://flexikon.doccheck.com/de/Mediale_Achsell%C3%BCcke"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-thoracodorsalis-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. thoracodorsalis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** setzt die A. subscapularis fort und zieht mit dem **N. thoracodorsalis** zwischen seitlicher Brustwand und M. latissimus dorsi nach unten.",
+    "**Versorgt:** vor allem den **M. latissimus dorsi**, dazu M. serratus anterior und M. teres major.",
+    "**Klinik:** versorgt den Latissimus-dorsi-Lappen, mit dem man große Gewebedefekte deckt."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subscapularis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria thoracodorsalis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_thoracodorsalis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-thoracodorsalis-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. thoracodorsalis",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** setzt die A. subscapularis fort und zieht mit dem **N. thoracodorsalis** zwischen seitlicher Brustwand und M. latissimus dorsi nach unten.",
+    "**Versorgt:** vor allem den **M. latissimus dorsi**, dazu M. serratus anterior und M. teres major.",
+    "**Klinik:** versorgt den Latissimus-dorsi-Lappen, mit dem man große Gewebedefekte deckt."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-subscapularis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria thoracodorsalis",
+     "url": "https://flexikon.doccheck.com/de/Arteria_thoracodorsalis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-humeri-anterior-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa humeri anterior",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** waagerecht unter M. coracobrachialis und kurzem Bizepskopf um das **Collum chirurgicum** des Humerus.",
+    "**Versorgt:** Humeruskopf und Teile des Schultergelenks.",
+    "**Verbindung:** mit der A. circumflexa humeri posterior, die deutlich größer ist."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-r"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-circumflexa-humeri-posterior-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa humeri anterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_humeri_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-circumflexa-humeri-anterior-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. circumflexa humeri anterior",
+   "deutsch": "",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** waagerecht unter M. coracobrachialis und kurzem Bizepskopf um das **Collum chirurgicum** des Humerus.",
+    "**Versorgt:** Humeruskopf und Teile des Schultergelenks.",
+    "**Verbindung:** mit der A. circumflexa humeri posterior, die deutlich größer ist."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-axillaris-l"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Verbindung mit",
+     "ids": [
+      "a-circumflexa-humeri-posterior-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria circumflexa humeri anterior",
+     "url": "https://flexikon.doccheck.com/de/Arteria_circumflexa_humeri_anterior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-pudenda-interna-r",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. pudenda interna",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** durch das **Foramen infrapiriforme** aus dem Becken, um die Spina ischiadica und durch das **Foramen ischiadicum minus** wieder hinein; dann mit dem **N. pudendus** im Canalis pudendalis (Alcock-Kanal).",
+    "**Äste:** unter anderem A. rectalis inferior und A. perinealis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-interna-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria pudenda interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_pudenda_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "a-pudenda-interna-l",
+   "typ": "arterie",
+   "ebene": "gefaesse",
+   "art": "arterie",
+   "latein": "A. pudenda interna",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** durch das **Foramen infrapiriforme** aus dem Becken, um die Spina ischiadica und durch das **Foramen ischiadicum minus** wieder hinein; dann mit dem **N. pudendus** im Canalis pudendalis (Alcock-Kanal).",
+    "**Äste:** unter anderem A. rectalis inferior und A. perinealis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Kommt aus",
+     "ids": [
+      "a-iliaca-interna-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Arteria pudenda interna",
+     "url": "https://flexikon.doccheck.com/de/Arteria_pudenda_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-azygos",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. azygos",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** rechts an den Brustwirbelkörpern nach oben, auf Höhe des 4. bis 5. Brustwirbels über den rechten Hauptbronchus nach vorn in die V. cava superior.",
+    "**Nimmt auf:** hintere Zwischenrippenvenen und V. hemiazygos.",
+    "**Klinik:** Ist die V. cava inferior verlegt, kann Blut über sie zur V. cava superior fließen."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-cava-superior"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-hemiazygos"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena azygos",
+     "url": "https://flexikon.doccheck.com/de/Vena_azygos"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-hemiazygos",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. hemiazygos",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** links an den Brustwirbelkörpern nach oben, auf Höhe des 7. bis 10. Brustwirbels nach rechts in die V. azygos.",
+    "**Nimmt auf:** hintere Zwischenrippenvenen der linken Seite.",
+    "**Besonderheit:** Der Verlauf ist sehr verschieden."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-azygos"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena hemiazygos",
+     "url": "https://flexikon.doccheck.com/de/Vena_hemiazygos"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-portae",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. portae",
+   "deutsch": "Pfortader",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** entsteht hinter der Bauchspeicheldrüse aus V. mesenterica superior und V. splenica, zieht im **Lig. hepatoduodenale** zur Leberpforte.",
+    "**Führt:** nährstoffreiches Blut aus Magen und Darm in die Leber, bevor es in den großen Kreislauf kommt.",
+    "**Klinik:** Pfortaderthrombose und zu hoher Druck in der Pfortader (portale Hypertension)."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-splenica",
+      "v-mesenterica-superior"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena portae",
+     "url": "https://flexikon.doccheck.com/de/Vena_portae"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-splenica",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. splenica",
+   "deutsch": "Milzvene",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** vom Milzhilus am Oberrand der Bauchspeicheldrüse entlang, dann hinter ihr; bildet mit der V. mesenterica superior die V. portae.",
+    "**Nimmt auf:** Venen aus Milz, Magen und Bauchspeicheldrüse, dazu die V. mesenterica inferior."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-portae"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Nimmt auf",
+     "ids": [
+      "v-mesenterica-inferior"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena splenica",
+     "url": "https://flexikon.doccheck.com/de/Vena_splenica"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-mesenterica-superior",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. mesenterica superior",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** rechts neben der A. mesenterica superior nach oben, hinter dem Hals der Bauchspeicheldrüse bildet sie mit der V. splenica die V. portae.",
+    "**Führt:** nährstoffreiches Blut aus dem Dünndarm, dazu aus Colon ascendens und transversum."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-portae"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena mesenterica superior",
+     "url": "https://flexikon.doccheck.com/de/Vena_mesenterica_superior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-mesenterica-inferior",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. mesenterica inferior",
+   "deutsch": "",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Verlauf:** vom Rektum neben dem Colon descendens nach oben, hinter das Pankreas zur V. splenica; nicht neben der gleichnamigen Arterie.",
+    "**Führt:** Blut aus Colon descendens, Colon sigmoideum und Rektum."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-splenica"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena mesenterica inferior",
+     "url": "https://flexikon.doccheck.com/de/Vena_mesenterica_inferior"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-renalis-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. renalis",
+   "deutsch": "Nierenvene",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** vor der A. renalis zur V. cava inferior; die linke zieht zwischen Aorta und A. mesenterica superior hindurch.",
+    "**Besonderheit:** Die linke ist länger, weil die V. cava inferior rechts der Mitte liegt.",
+    "**Klinik:** Wird die linke dort eingeklemmt, heißt das Nussknacker-Syndrom."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-cava-inferior"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena renalis",
+     "url": "https://flexikon.doccheck.com/de/Vena_renalis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-renalis-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. renalis",
+   "deutsch": "Nierenvene",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** vor der A. renalis zur V. cava inferior; die linke zieht zwischen Aorta und A. mesenterica superior hindurch.",
+    "**Besonderheit:** Die linke ist länger, weil die V. cava inferior rechts der Mitte liegt.",
+    "**Klinik:** Wird die linke dort eingeklemmt, heißt das Nussknacker-Syndrom."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-cava-inferior"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena renalis",
+     "url": "https://flexikon.doccheck.com/de/Vena_renalis"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-jugularis-externa-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. jugularis externa",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** oberflächlich vom Kieferwinkel zwischen Platysma und **M. sternocleidomastoideus** zur Mitte des Schlüsselbeins, mündet in die V. subclavia.",
+    "**Klinik:** Ihre Füllung ist gut zu sehen; gestaut ist sie meist bei einer Schwäche des rechten Herzens."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-subclavia-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena jugularis externa",
+     "url": "https://flexikon.doccheck.com/de/Vena_jugularis_externa"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-jugularis-externa-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. jugularis externa",
+   "deutsch": "",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** oberflächlich vom Kieferwinkel zwischen Platysma und **M. sternocleidomastoideus** zur Mitte des Schlüsselbeins, mündet in die V. subclavia.",
+    "**Klinik:** Ihre Füllung ist gut zu sehen; gestaut ist sie meist bei einer Schwäche des rechten Herzens."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-subclavia-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena jugularis externa",
+     "url": "https://flexikon.doccheck.com/de/Vena_jugularis_externa"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-iliaca-interna-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. iliaca interna",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** beginnt in der Nähe des **Foramen suprapiriforme** und bildet nach kurzem Verlauf mit der V. iliaca externa die V. iliaca communis.",
+    "**Nimmt auf:** Venen aus Gesäß, Beckenwand und Beckenorganen."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-iliaca-communis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena iliaca interna",
+     "url": "https://flexikon.doccheck.com/de/Vena_iliaca_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-iliaca-interna-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. iliaca interna",
+   "deutsch": "",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** beginnt in der Nähe des **Foramen suprapiriforme** und bildet nach kurzem Verlauf mit der V. iliaca externa die V. iliaca communis.",
+    "**Nimmt auf:** Venen aus Gesäß, Beckenwand und Beckenorganen."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-iliaca-communis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena iliaca interna",
+     "url": "https://flexikon.doccheck.com/de/Vena_iliaca_interna"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-profunda-femoris-r",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. profunda femoris",
+   "deutsch": "tiefe Oberschenkelvene",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Verlauf:** begleitet die A. profunda femoris und mündet im **Trigonum femorale** in die V. femoralis.",
+    "**Nimmt auf:** Venen aus dem hinteren Oberschenkel."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-femoralis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena femoralis profunda",
+     "url": "https://flexikon.doccheck.com/de/Vena_profunda_femoris"
+    }
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "v-profunda-femoris-l",
+   "typ": "vene",
+   "ebene": "gefaesse",
+   "art": "vene",
+   "latein": "V. profunda femoris",
+   "deutsch": "tiefe Oberschenkelvene",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Verlauf:** begleitet die A. profunda femoris und mündet im **Trigonum femorale** in die V. femoralis.",
+    "**Nimmt auf:** Venen aus dem hinteren Oberschenkel."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Mündet in",
+     "ids": [
+      "v-femoralis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Vena femoralis profunda",
+     "url": "https://flexikon.doccheck.com/de/Vena_profunda_femoris"
     }
    ],
    "abfragbar": false
