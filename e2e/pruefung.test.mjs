@@ -1051,7 +1051,7 @@ async function bisRaum(seite, { zuZweit = false } = {}) {
   await seite.locator("#pruefung-start").click();
   const frage = seite.locator("#pruefung-frage");
   await frage.waitFor();
-  for (let i = 0; i < 40 && !/^(Was begrenzt|Aus welchem Abschnitt|Nennen Sie den Kennmuskel|Das Knie ist ein echtes|Welche zwei Muskeln bilden)/.test(await frage.innerText()); i++) {
+  for (let i = 0; i < 40 && !/^(Was begrenzt|Was zieht durch|Aus welchem Abschnitt|Nennen Sie den Kennmuskel|Das Knie ist ein echtes|Welche zwei Muskeln bilden)/.test(await frage.innerText()); i++) {
     if (await seite.locator("#pruefung-aufdecken").count()) await seite.locator("#pruefung-aufdecken").click();
     if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
     else {
@@ -1063,12 +1063,14 @@ async function bisRaum(seite, { zuZweit = false } = {}) {
     }
   }
 }
-const KNIEKEHLE = 2.5 / 15; // zufall → dritter von fünf Räumen, drei Wirbeln, sechs Grundlagen und einem Kennmuskel
-const HALSWIRBEL = 5.5 / 15;
-const LENDENWIRBEL = 7.5 / 15;
-const ECHTES_GELENK = 8.5 / 15;
-const SCHLINGEN = 11.5 / 15; // die hintere vertikale
-const KENNMUSKEL = 14.5 / 15; // die letzte Wurzel: S1
+const KNIEKEHLE = 2.5 / 17; // zufall → dritter von sieben Räumen, drei Wirbeln, sechs Grundlagen und einem Kennmuskel
+const KARPALTUNNEL = 5.5 / 17;
+const SKALENUS = 6.5 / 17;
+const HALSWIRBEL = 7.5 / 17;
+const LENDENWIRBEL = 9.5 / 17;
+const ECHTES_GELENK = 10.5 / 17;
+const SCHLINGEN = 13.5 / 17; // die hintere vertikale
+const KENNMUSKEL = 16.5 / 17; // die letzte Wurzel: S1
 const gefaesseZuSehen = (seite) => seite.evaluate(() => {
   const g = window.__atlas.gefaesse, netz = g.netz();
   if (!netz?.gruppe.visible) return [];
@@ -1118,6 +1120,37 @@ for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 56
     sauber(g);
   });
 }
+
+test("Karpaltunnel: nur der Inhalt wird gefragt, ohne das falsch sitzende Band; die Begrenzung steht in der Auflösung", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: KARPALTUNNEL });
+  const { seite } = g;
+  await bisRaum(seite);
+  assert.equal(await seite.locator("#pruefung-frage").innerText(), "Was zieht durch den Karpaltunnel?");
+  const sichtbar = (ids) => seite.evaluate((liste) => liste.filter((id) => { let n = window.__atlas.viewer.objekte.get(id); if (!n) return false; for (; n; n = n.parent) if (!n.visible) return false; return true; }), ids);
+  await seite.waitForFunction(() => window.__atlas.viewer.blickrichtung()[2] > 0.9 && !window.__atlas.viewer.objekte.get("femur-r").visible); // Handfläche, der Rest ist weg
+  assert.deepEqual(await sichtbar(["os-hamatum-r", "retinaculum-flexorum-manus-r", "femur-r"]), ["os-hamatum-r"]);
+  await seite.locator("#pruefung-antwort").fill("Nervus medianus und die langen Fingerbeuger");
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-antwort").fill("Flexor pollicis longus"); // es wird nachgehakt
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-weiter").waitFor();
+  assert.match(await seite.locator("#pruefung-inhalt").innerText(), /flexor pollicis longus[\s\S]*Hinten begrenzt ihn die Handwurzel, vorn das Retinaculum flexorum/);
+  sauber(g);
+});
+
+test("Skalenuslücke: Grenzen am Modell, der Inhalt steht in der Auflösung", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: SKALENUS });
+  const { seite } = g;
+  await merkeRollen(seite);
+  await bisRaum(seite);
+  assert.equal(await seite.locator("#pruefung-frage").innerText(), "Was begrenzt die Skalenuslücke?");
+  await seite.locator("#pruefung-antwort").fill("Scalenus anterior, Scalenus medius, erste Rippe");
+  await seite.locator("#pruefung-antworten").click();
+  await seite.locator("#pruefung-weiter").waitFor();
+  assert.match(await seite.locator("#pruefung-inhalt").innerText(), /Hindurch ziehen der Plexus brachialis und die A\.\ssubclavia/);
+  assert.equal(new Map(await seite.evaluate(() => window.__rollen)).get("scalenus-medius-r"), "agonist1");
+  sauber(g);
+});
 
 test("Raum: mitten in der Frage geschlossen, sind Gefäße und Isolierung weg; eingeschaltete Gefäße sind danach wieder alle da", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { zufall: KNIEKEHLE });

@@ -1,7 +1,7 @@
 // Mündliche Prüfung über einen Raum: „Wodurch wird die Kniekehle begrenzt? Was zieht hindurch?“ Rein, ohne DOM.
 // Grenzen und Inhalt nach DocCheck Flexikon (Seite je Raum). Was im Modell fehlt, wird nicht gefragt, sondern steht im Hinweis.
-// Nur Räume, bei denen das Modell stimmt (nachgemessen am 25.12.2026). Karpaltunnel und Skalenuslücke fehlen deshalb: Das Retinaculum
-// flexorum sitzt in der Vorlage zu weit oben, der Plexus brachialis läuft teils hinter dem M. scalenus medius.
+// Gezeigt wird nur, was im Modell stimmt (nachgemessen am 25.12.2026). Der Karpaltunnel fragt deshalb nur nach dem Inhalt (das Retinaculum
+// flexorum sitzt in der Vorlage zu weit oben), die Skalenuslücke nur nach den Grenzen (der Plexus läuft teils hinter dem Scalenus medius).
 
 import { schluessel } from "./pruefen.js";
 
@@ -67,8 +67,35 @@ export const RAEUME = [
     kulisse: ["humerus-r", "radius-r", "ulna-r", "brachialis-r"], rahmen: ["pronator-teres-r"], blick: [0, 0, 1],
     quellen: seite("Fossa cubitalis", "Fossa_cubitalis"),
   },
+  {
+    id: "karpaltunnel", latein: "Karpaltunnel", den: "den Karpaltunnel", region: "Unterarmmuskeln (Flexoren)",
+    anker: [["N. medianus"], ["M. flexor digitorum superficialis", "M. flexor digitorum profundus"], ["M. flexor pollicis longus"]],
+    grenzen: [],
+    inhalt: [
+      { ids: ["n-medianus-r"], auch: ["Medianusnerv"] },
+      { ids: ["flexor-digitorum-superficialis-r"], auch: ["oberflächlicher Fingerbeuger", "oberflächlichen Fingerbeuger"], fingerbeuger: true },
+      { ids: ["flexor-digitorum-profundus-r"], auch: ["tiefer Fingerbeuger", "tiefen Fingerbeuger"], fingerbeuger: true },
+      { ids: ["flexor-pollicis-longus-r"], auch: ["langer Daumenbeuger", "langen Daumenbeuger"] },
+    ],
+    hinweis: "Hinten begrenzt ihn die Handwurzel, vorn das Retinaculum flexorum. Der M. flexor carpi radialis läuft daneben in einer eigenen Sehnenscheide.",
+    kulisse: ["radius-r", "ulna-r", ...["scaphoideum", "lunatum", "triquetrum", "pisiforme", "trapezium", "trapezoideum", "capitatum", "hamatum"].map((n) => `os-${n}-r`), ...[1, 2, 3, 4, 5].map((n) => `os-metacarpi-${n}-r`)],
+    rahmen: ["os-lunatum-r", "os-pisiforme-r", "os-trapezium-r", "os-metacarpi-3-r"], blick: [0.1, 0, 1],
+    quellen: seite("Karpaltunnel", "Karpaltunnel"),
+  },
+  {
+    id: "skalenusluecke", latein: "Skalenuslücke", den: "die Skalenuslücke", region: "Hals",
+    anker: [["M. scalenus anterior", "M. scalenus medius"]],
+    grenzen: [
+      { ids: ["scalenus-anterior-r"], zusatz: "vorn" }, { ids: ["scalenus-medius-r"], zusatz: "hinten" },
+      { ids: ["costa-1-r"], zusatz: "unten", auch: ["1. Rippe", "erste Rippe", "ersten Rippe"] },
+    ],
+    grenzHinweis: "Hindurch ziehen der Plexus brachialis und die A. subclavia. Die V. subclavia läuft vor dem M. scalenus anterior.",
+    kulisse: ["vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1"], rahmen: ["scalenus-anterior-r", "costa-1-r"], blick: [-0.7, 0.15, 0.75],
+    quellen: seite("Skalenuslücke", "Skalenusl%C3%BCcke"),
+  },
 ];
 
+const FINGERBEUGER = ["lange Fingerbeuger", "langen Fingerbeuger", "Flexores digitorum"];
 const ISCHIO = ["Ischiokrurale", "Ischiocrurale", "Ischiokruralen", "Ischiocruralen", "Hamstrings"];
 
 /** Einträge eines Raums → Erwartetes für `bewerteListe`. Suchwörter der Karte, die hier zwei meinen, zählen nicht. */
@@ -76,7 +103,7 @@ function erwartetAus(eintraege, nachId) {
   const alle = eintraege.map((e) => ({ e, s: nachId.get(e.ids[0]) }));
   const zahl = (wort) => alle.filter(({ s }) => s?.suchbegriffe?.includes(wort)).length;
   return alle.map(({ e, s }) => ({
-    name: e.name ?? s.latein, ids: e.ids, mehrzahl: e.ischio ? ISCHIO : [],
+    name: e.name ?? s.latein, ids: e.ids, mehrzahl: e.ischio ? ISCHIO : e.fingerbeuger ? FINGERBEUGER : [],
     auch: [...(e.name && e.ids.length > 1 ? [] : [s?.deutsch, ...(s?.suchbegriffe ?? []).filter((w) => zahl(w) === 1)]), ...(e.auch ?? [])].filter(Boolean),
     ...(e.zusatz && { zusatz: e.zusatz }), ...(e.nerv && { nerv: true }),
   }));
@@ -94,8 +121,8 @@ export function raumGespraech(raum, nachId) {
     key: `raum:${id}`,
     struktur: { id, typ: "raum", latein, deutsch, region, kern: [], mehr: [], quellen },
     schritte: [
-      { ...schritt, id: "grenzen", feld: "grenzen", benannt: true, sicht, erwartet: erwartetAus(grenzen, nachId), mindestens: grenzen.length, notiz: raum.grenzHinweis, frage: `Was begrenzt ${den}?` },
-      ...(inhalt.length ? [{ ...schritt, id: "inhalt", feld: "inhalt", ebenen: [...schritt.ebenen, "nerven"], sicht: [...sicht, ...ids(inhalt).filter((x) => !gefaesse.includes(x))], gefaesse, erwartet: erwartetAus(inhalt, nachId), mindestens: inhalt.length, notiz: raum.hinweis, frage: "Was zieht hindurch?" }] : []),
+      ...(grenzen.length ? [{ ...schritt, id: "grenzen", feld: "grenzen", benannt: true, sicht, erwartet: erwartetAus(grenzen, nachId), mindestens: grenzen.length, notiz: raum.grenzHinweis, frage: `Was begrenzt ${den}?` }] : []),
+      ...(inhalt.length ? [{ ...schritt, id: "inhalt", feld: "inhalt", ebenen: [...schritt.ebenen, "nerven"], sicht: [...sicht, ...ids(inhalt).filter((x) => !gefaesse.includes(x))], gefaesse, erwartet: erwartetAus(inhalt, nachId), mindestens: inhalt.length, notiz: raum.hinweis, frage: grenzen.length ? "Was zieht hindurch?" : `Was zieht durch ${den}?` }] : []),
     ],
   };
 }

@@ -16,7 +16,7 @@ const pruefe = (id, schritt, antwort) => { const s = g(id).schritte.find((x) => 
 const namen = (r) => r.getroffen.map((x) => x.begriff);
 
 test("Räume: Alles Gefragte gibt es im Modell, jeder hat Quelle, Grenzen und Fragen", () => {
-  assert.equal(RAEUME.length, 5);
+  assert.equal(RAEUME.length, 7);
   const gef = new Map(gefaesse.map((x) => [x.id, x]));
   for (const r of RAEUME) {
     const x = raumGespraech(r, nachId);
@@ -68,9 +68,25 @@ test("Ellenbeuge: übliche Antworten zählen, Falsches nicht", () => {
   assert.deepEqual(namen(pruefe("fossa-cubitalis", "grenzen", "Triceps, Supinator")), []);
 });
 
+test("Karpaltunnel fragt nur nach dem Inhalt, die Skalenuslücke nur nach den Grenzen; der Rest steht in der Auflösung", () => {
+  const kt = g("karpaltunnel");
+  assert.deepEqual(kt.schritte.map((s) => s.frage), ["Was zieht durch den Karpaltunnel?"]);
+  assert.match(loesung(kt.struktur, kt.schritte[0]).map((z) => z.text).join(" "), /N\.\smedianus.*Retinaculum flexorum.*flexor carpi radialis/);
+  assert.ok(!kt.schritte[0].sicht.some((id) => /retinaculum/.test(id)), "das Band säße im Bild falsch");
+  assert.ok(pruefe("karpaltunnel", "inhalt", "Nervus medianus, Flexor digitorum superficialis und profundus, Flexor pollicis longus").sicher);
+  assert.ok(pruefe("karpaltunnel", "inhalt", "Medianus, die langen Fingerbeuger und der lange Daumenbeuger").sicher);
+  assert.deepEqual(namen(pruefe("karpaltunnel", "inhalt", "oberflächlicher Fingerbeuger")), ["M. flexor digitorum superficialis"]);
+  assert.deepEqual(namen(pruefe("karpaltunnel", "inhalt", "Nervus ulnaris, Flexor carpi radialis, Flexor carpi ulnaris")), []);
+  const sl = g("skalenusluecke");
+  assert.deepEqual(sl.schritte.map((s) => s.frage), ["Was begrenzt die Skalenuslücke?"]);
+  assert.ok(pruefe("skalenusluecke", "grenzen", "Scalenus anterior, Scalenus medius und die erste Rippe").sicher);
+  assert.ok(pruefe("skalenusluecke", "grenzen", "vorderer und mittlerer Treppenmuskel, 1. Rippe").sicher);
+  assert.deepEqual(namen(pruefe("skalenusluecke", "grenzen", "Scalenus posterior")), []);
+});
+
 test("Räume: nur, was zum Stoff gehört; im Gespräch bald nach dem Anfang, Hinweis in der Auflösung", () => {
   const keys = (n) => new Set(strukturen.filter((s) => n.includes(s.latein)).map(schluessel));
-  assert.equal(raumGespraeche(strukturen).length, 5);
+  assert.equal(raumGespraeche(strukturen).length, 7);
   assert.deepEqual(raumGespraeche(strukturen, keys(["N. femoralis"])).map((x) => x.struktur.id), ["trigonum-femorale"]);
   assert.deepEqual(raumGespraeche(strukturen, keys(["M. teres major", "M. teres minor"])).map((x) => x.struktur.id), ["achselluecke-lateral", "achselluecke-medial"]);
   assert.deepEqual(raumGespraeche(strukturen, keys(["M. deltoideus"])), []);

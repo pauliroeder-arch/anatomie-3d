@@ -1071,7 +1071,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       }
     }
     teile.push(bau("p", "pruef-prozent", lauf.zuZweit ? `${u.fragen.sass} von ${u.fragen.gesamt} Fragen saßen` : `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
-    teile.push(bau("p", "pruef-sub", u.besprochen ? `${u.besprochen} ${u.besprochen === 1 ? "Struktur" : "Strukturen"} besprochen` : "Noch nichts besprochen."));
+    teile.push(bau("p", "pruef-sub", u.besprochen ? `${u.besprochen} ${u.besprochen === 1 ? "Thema" : "Themen"} besprochen` : "Noch nichts besprochen."));
     if (u.zugabe) teile.push(bau("p", "pruef-sub pruef-zugabe", `Noch einmal versucht: ${u.zugabe.sass} von ${u.zugabe.von} ${u.zugabe.von === 1 ? "saß" : "saßen"} jetzt.`));
     const ul = bau("ul", "pruef-uebersicht");
     for (const z of u.zeilen) {
