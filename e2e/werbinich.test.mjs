@@ -158,7 +158,7 @@ test("Heute: „Wer bin ich?“ in der Kapitelliste, keine neue Kachel; je Regio
   const { seite, konsolenfehler } = await oeffne(t);
   await seite.locator("#heute-chip").click();
   const gruppe = seite.locator('.heute-gruppe[data-ebene="werbinich"]');
-  assert.match(await gruppe.locator("summary").innerText(), /Wer bin ich\?\s+0 von 1\d\d sicher/);
+  assert.match(await gruppe.locator("summary").innerText(), /Wer bin ich\?\s+0 von 1\d\d\s+sicher/);
   await gruppe.locator("summary").click();
   assert.match(await gruppe.locator("button").first().innerText(), /Alle Regionen/);
   await gruppe.locator("button", { hasText: "Kniegelenkmuskeln" }).click();
