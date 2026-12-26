@@ -8,6 +8,7 @@ import { istZeigbar } from "./schritte.js";
 import { ACHSEN_QUELLEN, bewerteEbeneAchse } from "./achsen.js";
 import { bewerteForm } from "./gelenkform.js";
 import { bewerteAbschnitt, bewerteMerkmale } from "./wirbelfragen.js";
+import { bewerteWahl } from "./grundfragen.js";
 
 export const DAUERN = [5, 10, 15, 30];
 /** Generalprobe: so lang, wie die echte Prüfung höchstens dauert. Schwaches und Fälliges kommt bevorzugt dran. */
@@ -22,7 +23,12 @@ export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex", achse: "Ebene und Achse" };
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex", achse: "Ebene und Achse",
+  aufbau: "Aufbau", hilfen: "Hilfsstrukturen", gelenkart: "Gelenkart", zeichen: "Unterschied", arten: "Unechte Gelenke", knochenform: "Knochenform", abschnitte: "Abschnitte", schichten: "Schichten", schlinge: "Muskelschlinge", ausfall: "Ausfall",
+  muskeln: "Muskeln", insuffizienz: "Insuffizienz", stellung: "Stellung", halten: "Halten", absetzen: "Absetzen", anheben: "Anheben" };
+/** Felder aus grundfragen.js: Aufzählungen und Entweder-oder. */
+const GRUND_LISTEN = ["aufbau", "hilfen", "arten", "abschnitte", "schichten", "schlinge", "muskeln"];
+const GRUND_WAHL = ["gelenkart", "zeichen", "knochenform", "ausfall", "insuffizienz", "stellung", "halten", "absetzen", "anheben"];
 
 /** Muskelgruppen, Gelenke, Räume und Paare haben keine eigene Karteikarte: Sie zählen fürs Tagesziel, nicht für den Wiederholungsplan. */
 export const hatKarte = (struktur) => !["gruppe", "gelenk", "paar", "raum", "tasten"].includes(struktur.typ);
@@ -301,10 +307,10 @@ function bevorzuge(liste, zuerst) {
 export function loesung(struktur, schritt) {
   if (schritt.art === "erkennen" || schritt.art === "zeigen") return [{ titel: "", text: struktur.deutsch ? `${struktur.latein} (${struktur.deutsch})` : struktur.latein }];
   if (schritt.art === "liste") {
-    if (["grenzen", "inhalt"].includes(schritt.feld)) return [mitZusatz(schritt.erwartet), schritt.notiz].filter(Boolean).map((text) => ({ titel: "", text }));
-    if (schritt.erwartet[0]?.zusatz) return schritt.erwartet.map((e) => ({ titel: e.name, text: e.zusatz }));
+    if (["grenzen", "inhalt"].includes(schritt.feld) || (GRUND_LISTEN.includes(schritt.feld) && schritt.mindestens === schritt.erwartet.length)) return [mitZusatz(schritt.erwartet), schritt.notiz].filter(Boolean).map((text) => ({ titel: "", text }));
+    if (schritt.erwartet[0]?.zusatz && !GRUND_LISTEN.includes(schritt.feld)) return schritt.erwartet.map((e) => ({ titel: e.name, text: e.zusatz }));
     const alle = schritt.mindestens < schritt.erwartet.length;
-    return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: schritt.erwartet.map((e) => e.name).join(", ") }, ...(schritt.notiz ? [{ titel: "", text: schritt.notiz }] : [])];
+    return [{ titel: alle ? `${schritt.mindestens} davon genügen` : "", text: mitZusatz(schritt.erwartet) }, ...(schritt.notiz ? [{ titel: "", text: schritt.notiz }] : [])];
   }
   if (schritt.art === "gruppe") return [{ titel: `${schritt.gruppe.muskeln.length} ${schritt.gruppe.mit ? "Hauptmuskeln" : "Muskeln"}`, text: schritt.gruppe.muskeln.map((m) => m.name).join(", ") }];
   if (schritt.art === "vergleich") return schritt.zeilen.map((z) => ({ titel: z.titel, text: (z.gleich ? z.a : `${z.a} – ${z.b}`).replace(/\*\*/g, "") }));
@@ -417,8 +423,13 @@ export function zeilenAus(r, feld) {
     if (r.notiz) z.push({ art: "weitere", text: r.notiz });
     return z;
   }
-  if (["baender", "segment"].includes(feld)) {
-    const namen = (liste) => liste.map((x) => x.begriff.replace(/^(Ligg?\.) /, "$1\u00a0")).join(", ");
+  if (GRUND_WAHL.includes(feld)) {
+    z.push(r.sicher ? { art: "getroffen", text: r.getroffen[0].begriff } : { art: "luecke", text: `Richtig ist: ${r.fehlt[0].begriff}` });
+    if (r.notiz) z.push({ art: "weitere", text: r.notiz });
+    return z;
+  }
+  if (["baender", "segment", ...GRUND_LISTEN].includes(feld)) {
+    const namen = mitZusatz;
     if (r.getroffen.length) z.push({ art: "getroffen", text: namen(r.getroffen) });
     if (r.fehlt.length) z.push({ art: "luecke", text: `${r.getroffen.length ? "Dazu gehören auch" : "Dazu gehören"}: ${namen(r.fehlt)}` });
     if (r.rest?.length) z.push({ art: "weitere", text: `Außerdem: ${namen(r.rest)}` });
@@ -582,7 +593,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     // Listen und Aufzählungen lesen beide Versuche als eine Antwort.
     const t = halb && ["liste", "gruppe"].includes(s.art) ? `${halb.antwort}${s.naht ?? ", "}${neu}` : neu;
     if (s.art === "liste") {
-      const werte = s.formen ? bewerteForm : ({ abschnitt: bewerteAbschnitt, merkmale: bewerteMerkmale, achse: bewerteEbeneAchse }[s.wertung] ?? bewerteListe);
+      const werte = s.formen ? bewerteForm : ({ abschnitt: bewerteAbschnitt, merkmale: bewerteMerkmale, achse: bewerteEbeneAchse, wahl: bewerteWahl }[s.wertung] ?? bewerteListe);
       const r = werte({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens, zusammen: s.zusammen, formen: s.formen });
       if (s.notiz) r.notiz = s.notiz;
       ergebnisse.push({ feld: s.feld, r });

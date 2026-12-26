@@ -8,8 +8,8 @@ import { schluessel } from "./pruefen.js";
 // ---------- Freie Antworten lesen ----------
 
 /** Beginnt das Wort mit dem Stamm (bei langen auch mit einem Tippfehler)? */
-const beginnt = (wort, stamm) => wort.startsWith(stamm) || (stamm.length >= 7 && damerau(wort.slice(0, stamm.length), stamm) <= 1);
-const KEIN = /^(kein(e|en|em|er|es)?|nicht|ohne)$/;
+export const beginnt = (wort, stamm) => wort.startsWith(stamm) || (stamm.length >= 7 && damerau(wort.slice(0, stamm.length), stamm) <= 1);
+export const KEIN = /^(kein(e|en|em|er|es)?|nicht|ohne)$/;
 
 const STAEMME = { hals: ["hals", "hws", "hwk", "cervic", "zervik"], brust: ["brust", "bws", "bwk", "thora"], lende: ["lende", "lws", "lwk", "lumba"], kreuz: ["kreuzb", "sakral", "sacral", "sacrum", "steiss"] };
 

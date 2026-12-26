@@ -1010,7 +1010,7 @@ test("Verlauf eines Nervs zu zweit: Die prüfende Person sieht ihn sofort", { ti
   sauber(g);
 });
 
-/** Bis zur ersten Frage des Raums oder Wirbels durchtippen; welcher, bestimmt `zufall` (erst raumfragen.js, dann wirbelfragen.js, zuletzt kennfragen.js). */
+/** Bis zur ersten Frage des Raums oder Wirbels durchtippen; welcher, bestimmt `zufall` (raumfragen.js, wirbelfragen.js, grundfragen.js, zuletzt kennfragen.js). */
 async function bisRaum(seite, { zuZweit = false } = {}) {
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
   if (zuZweit) await seite.locator("[data-zweit=ja]").click();
@@ -1018,7 +1018,7 @@ async function bisRaum(seite, { zuZweit = false } = {}) {
   await seite.locator("#pruefung-start").click();
   const frage = seite.locator("#pruefung-frage");
   await frage.waitFor();
-  for (let i = 0; i < 40 && !/^(Was begrenzt|Aus welchem Abschnitt|Nennen Sie den Kennmuskel)/.test(await frage.innerText()); i++) {
+  for (let i = 0; i < 40 && !/^(Was begrenzt|Aus welchem Abschnitt|Nennen Sie den Kennmuskel|Das Knie ist ein echtes|Welche zwei Muskeln bilden)/.test(await frage.innerText()); i++) {
     if (await seite.locator("#pruefung-aufdecken").count()) await seite.locator("#pruefung-aufdecken").click();
     if (await seite.locator("[data-urteil=sass]").count()) await seite.locator("[data-urteil=sass]").click();
     else {
@@ -1030,10 +1030,12 @@ async function bisRaum(seite, { zuZweit = false } = {}) {
     }
   }
 }
-const KNIEKEHLE = 2.5 / 9; // zufall → dritter von fünf Räumen, drei Wirbeln und einem Kennmuskel
-const HALSWIRBEL = 5.5 / 9;
-const LENDENWIRBEL = 7.5 / 9;
-const KENNMUSKEL = 8.5 / 9; // die letzte Wurzel: S1
+const KNIEKEHLE = 2.5 / 15; // zufall → dritter von fünf Räumen, drei Wirbeln, sechs Grundlagen und einem Kennmuskel
+const HALSWIRBEL = 5.5 / 15;
+const LENDENWIRBEL = 7.5 / 15;
+const ECHTES_GELENK = 8.5 / 15;
+const SCHLINGEN = 11.5 / 15; // die hintere vertikale
+const KENNMUSKEL = 14.5 / 15; // die letzte Wurzel: S1
 const gefaesseZuSehen = (seite) => seite.evaluate(() => {
   const g = window.__atlas.gefaesse, netz = g.netz();
   if (!netz?.gruppe.visible) return [];
@@ -1155,6 +1157,58 @@ for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 56
     sauber(g);
   });
 }
+
+for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 568], ["iPad quer", 1180, 820]]) {
+  test(`Grundlagen (${name}): Muskeln einer Schlinge mit Rückfrage, dann der Ausfall mit dem M. serratus anterior`, { timeout: 120_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe, zufall: SCHLINGEN });
+    const { seite } = g;
+    await merkeRollen(seite);
+    const vorher = await seite.evaluate(() => window.__atlas.ebenenAn());
+    const muskeln = () => seite.evaluate(() => [...window.__atlas.viewer.objekte.values()].filter((n) => n.visible && n.userData.ebene === "muskeln").map((n) => n.userData.id).sort());
+    const rollen = async () => Object.fromEntries((await seite.evaluate(() => window.__rollen)) ?? []);
+    await bisRaum(seite);
+    const frage = seite.locator("#pruefung-frage");
+    assert.equal(await frage.innerText(), "Welche zwei Muskeln bilden die hintere vertikale Schlinge der Scapula?");
+    await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("levator-scapulae-r")?.visible);
+    assert.deepEqual(await muskeln(), ["levator-scapulae-r", "trapezius-ascendens-r"]);
+    await seite.locator("#pruefung-antwort").fill("Levator scapulae");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.waitForFunction(() => /^Richtig\. Nennen Sie noch/.test(document.querySelector("#pruefung-frage").innerText));
+    await seite.locator("#pruefung-antwort").fill("Trapezius, Pars ascendens");
+    await seite.locator("#pruefung-antworten").click();
+    await seite.locator("#pruefung-weiter").waitFor();
+    assert.deepEqual(await rollen(), { "levator-scapulae-r": "agonist1", "trapezius-ascendens-r": "agonist1" });
+    const quer = await seite.locator("#pruefung-inhalt").evaluate((k) => k.scrollWidth - k.clientWidth);
+    assert.ok(quer <= 0, `nichts ragt seitlich heraus (${quer} px)`);
+    await seite.locator("#pruefung-weiter").click();
+    assert.match(await frage.innerText(), /^Der N\. thoracicus longus fällt aus/);
+    await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("serratus-anterior-r")?.visible);
+    assert.deepEqual(await muskeln(), ["serratus-anterior-r"]);
+    await seite.locator("#pruefung-antwort").fill("das Schulterblatt steht ab");
+    await seite.locator("#pruefung-antworten").click();
+    const weiter = seite.locator("#pruefung-weiter");
+    await weiter.waitFor();
+    assert.match(await seite.locator("#pruefung-inhalt").innerText(), /Scapula alata/);
+    const k = await weiter.boundingBox();
+    assert.ok(k.height >= 44 && k.y >= 0 && k.y + k.height <= hoehe && k.x + k.width <= breite, JSON.stringify(k));
+    await weiter.click();
+    if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
+    assert.match(await seite.locator("#pruefung").innerText(), /Muskelschlingen der Scapula/);
+    assert.deepEqual(await seite.evaluate(() => window.__atlas.ebenenAn()), vorher, "Ebenen wie vorher");
+    sauber(g);
+  });
+}
+
+test("Grundlagen zu zweit: Die Lösung nennt Teile und Hilfsstrukturen mit Zusatz und Hinweis", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: ECHTES_GELENK });
+  const { seite } = g;
+  await bisRaum(seite, { zuZweit: true });
+  const loesung = seite.locator("#pruefung-loesung");
+  assert.match(await loesung.innerText(), /3 davon genügen[\s\S]*Gelenkhöhle \(mit Synovia\)/i);
+  await seite.locator("[data-urteil=sass]").click();
+  assert.match(await loesung.innerText(), /3 davon genügen[\s\S]*Menisken[\s\S]*Labrum/i);
+  sauber(g);
+});
 
 test("Wirbel zu zweit: Die Lösung nennt Abschnitt, Merkmale mit Hinweis zum Modell und Bänder", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { zufall: HALSWIRBEL });
