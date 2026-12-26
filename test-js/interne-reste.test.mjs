@@ -14,6 +14,7 @@ const RESTE = [
   [/(?<![\p{L}\d])A[34]b?(?![\p{L}\d])/u, "Quellenkürzel A3/A4"],
   [/\bNNM\b/, "Kürzel NNM"],
   [/\b(?:TODO|FIXME|XXX)\b|\bungeprüft/i, "Arbeitsnotiz"],
+  [/bisherigen Eintrag/, "Arbeitsnotiz"],
   [/Websuche/, "langer Zusatz statt „nur Suchauszug gelesen“"],
   [/Skript[^.;]{0,12}\bS\. ?\d|Skript: ?[CTLS]h?\d/, "Verweis auf das Schulskript"],
 ];

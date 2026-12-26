@@ -15,11 +15,15 @@ export function normalisiere(text) {
     .trim();
 }
 
+/** Verweise auf die Zusammenfassung sagen in der App niemandem etwas: „(Abschnitt 4: 1. Pronator)“ → „(1. Pronator)“,
+ *  „(DC, WP; Abschnitt 4)“ → „(DC, WP)“. Die Aussage dahinter bleibt. */
+const ohneVerweis = (text) => text.replace(/([;,]\s*)?Abschnitt \d\w?(?:(:\s*)|(?=\)))/g, (_, davor, dahinter) => (dahinter ? (davor ?? "") : "")).replace(/\s*\(\)/g, "");
+
 /** „**A:** Gluteus medius“ → [{text: "A:", fett: true}, {text: " Gluteus medius", fett: false}].
  *  Ein Stern-Paar ohne Gegenstück bleibt als Text stehen; leere Teile fallen weg. */
 export function fettTeile(text) {
   const teile = [];
-  const quelle = String(text ?? "");
+  const quelle = ohneVerweis(String(text ?? ""));
   const muster = /\*\*(.+?)\*\*/g;
   let rest = 0;
   for (const treffer of quelle.matchAll(muster)) {

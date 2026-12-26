@@ -44,6 +44,15 @@ test("fettTeile: **…** wird fett, der Rest bleibt normal", () => {
   assert.deepEqual(fettTeile(""), []);
 });
 
+test("fettTeile: Verweise auf Abschnitte der Zusammenfassung fallen weg, die Aussage bleibt", () => {
+  const text = (t) => fettTeile(t).map((x) => x.text).join("");
+  assert.equal(text("Pronation (Eversion) (Abschnitt 4: 1. Pronator). Verspannt"), "Pronation (Eversion) (1. Pronator). Verspannt");
+  assert.equal(text("Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren)"), "Innenrotation (DC, WP; stärkste Innenrotatoren)");
+  assert.equal(text("Innenrotation (DC, WP; Abschnitt 4)"), "Innenrotation (DC, WP)");
+  assert.equal(text("Innenrotation (Abschnitt 4)."), "Innenrotation.");
+  assert.equal(text("Der obere Abschnitt 1 cm davor"), "Der obere Abschnitt 1 cm davor");
+});
+
 test("fehlerZeile: ID und Platz für die Beschreibung", () => {
   assert.equal(fehlerZeile("trochanter-major"), "Fehler bei trochanter-major: ");
 });
