@@ -52,7 +52,7 @@ def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln, zf):
     assert (rechts.id, rechts.seite) == ("psoas-major-r", "rechts")
     assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
     assert links.zanatomy == ["Psoas major.l"]
-    assert len(muskeln) == 2 * (126 + 19 + len(zusatzzeilen(zf))) + 1  # Diaphragma unpaarig; P5: 19 Hals- und Kaumuskeln; dazu Abschnitt 3c
+    assert len(muskeln) == 2 * (126 + 19 + len(zusatzzeilen(zf)) - 1) + 2  # unpaar: Diaphragma und (aus 3c) M. arytenoideus transversus; P5: 19 Hals- und Kaumuskeln
     rectus = {m.id: m for m in muskeln if m.id.startswith("rectus-femoris")}
     assert rectus["rectus-femoris-r"].ueber == ["Patella.r"] and rectus["rectus-femoris-l"].ueber == ["Patella.l"]
 
@@ -161,6 +161,12 @@ def test_pruefung_ist_fuer_die_echte_datei_leer(muskeln, zf):
          "deutscher Name"),
         ('[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle.r"]\nzeile = "Gracilis"\n'
          'ueber = ["Patella"]\n', "„Patella“ endet nicht auf „.r“"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle.r"]\nzeile = "Gracilis"\n'
+         'verschiebung_mm = [0, -4]\nhinweis = "Gerückt."\n', "drei Zahlen"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle.r"]\nzeile = "Gracilis"\n'
+         'verschiebung_mm = [0, -40, 6]\nhinweis = "Gerückt."\n', "bis 10 mm"),
+        ('[[muskel]]\nid = "x-r"\nlatein = "M. gracilis"\nzanatomy = ["Gracilis muscle.r"]\nzeile = "Gracilis"\n'
+         'verschiebung_mm = [0, -4, 6]\n', "braucht einen Hinweis"),
     ],
 )
 def test_pruefung_meldet(tmp_path, zf, eintraege, meldung):
@@ -168,6 +174,13 @@ def test_pruefung_meldet(tmp_path, zf, eintraege, meldung):
 
     fehler = pruefe_muskeln(lade_muskeln(_toml(tmp_path, eintraege)), zf)
     assert any(meldung in f for f in fehler), fehler
+
+
+def test_lagekorrektur_ist_links_gespiegelt(tmp_path):
+    from pipeline.muskeln import lade_muskeln
+
+    rechts, links = lade_muskeln(_toml(tmp_path, '[[muskel]]\nid = "x-r"\nlatein = "M. x"\nzanatomy = ["X.r"]\nverschiebung_mm = [1, -4, 6]\n'))
+    assert rechts.verschiebung_mm == [1, -4, 6] and links.verschiebung_mm == [-1, -4, 6]
 
 
 def test_unbekanntes_feld_bricht_das_laden_ab(tmp_path):

@@ -372,10 +372,14 @@ def test_nerven_ausserhalb_des_skripts(gebiete, nerven):
 
     neu = {n.id for n in nerven if not n.skript}
     assert len(neu) == 38
-    anzahl = {"n-facialis": 21, "n-mandibularis": 6, "n-pudendus": 3, "n-hypoglossus": 0, "n-trigeminus": 0}
+    anzahl = {"n-facialis": 21, "n-mandibularis": 6, "n-pudendus": 3, "n-trigeminus": 0,
+              "n-oculomotorius": 5, "n-trochlearis": 1, "n-abducens": 1, "n-glossopharyngeus": 5, "n-hypoglossus": 2, "n-vagus": 10}
     for nerv, zahl in anzahl.items():
         for seite in ("r", "l"):
             assert len(gebiete[f"{nerv}-{seite}"]["direkt"]) == zahl, (nerv, seite)
-            assert all(i.endswith(f"-{seite}") or i == "sphincter-ani-externus" for i in gebiete[f"{nerv}-{seite}"]["direkt"])
+            assert all(i.endswith(f"-{seite}") or i in ("sphincter-ani-externus", "arytenoideus-transversus") for i in gebiete[f"{nerv}-{seite}"]["direkt"])
     assert innervation("Nervi temporales profundi aus dem Nervus mandibularis (V3)") == (["n-mandibularis"], [])
     assert innervation("N. facialis: R. marginalis mandibularis") == (["n-facialis"], [])
+    # Äste ohne eigenen Eintrag führen zum Stamm, das Geflecht am Rachen zu beiden Nerven
+    assert innervation("N. laryngeus recurrens (X): N. laryngeus inferior") == (["n-vagus"], [])
+    assert innervation("Plexus pharyngeus (IX und X)") == (["n-glossopharyngeus", "n-vagus"], [])

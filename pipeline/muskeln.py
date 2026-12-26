@@ -70,6 +70,7 @@ class Muskel:
     deutsch_quelle: str = ""
     hinweis: str = ""
     ueber: list[str] = field(default_factory=list)  # Z-Anatomy-Knochen (.r), über die die Sehne gelegt wird
+    verschiebung_mm: list[float] = field(default_factory=list)  # [x, y, z] rechts: starre Lagekorrektur, Beleg beim Eintrag
     zanatomy_links: list[str] = field(default_factory=list)  # nur wo Z-Anatomy links anders heißt als „….l“
     mittig: bool = False  # unpaarig (Diaphragma): ID ohne Seitenendung, kein linker Zwilling
     # Muskeln außerhalb des Skripts (Hals, Kopf): Karte aus einer eigenen Quelle statt aus einer Tabellenzeile.
@@ -120,6 +121,7 @@ def _zwillinge(m: Muskel) -> list[Muskel]:
     if m.mittig:
         return [m]
     links = replace(m, id=links_id(m.id), zanatomy=m.zanatomy_links or spiegel(m.zanatomy), ueber=spiegel(m.ueber),
+                    verschiebung_mm=[-m.verschiebung_mm[0], *m.verschiebung_mm[1:]] if m.verschiebung_mm else [],
                     knochen=[links_id(k) for k in m.knochen], karte_ursprung_punkte=[p + "-l" for p in m.karte_ursprung_punkte],
                     karte_ansatz_punkte=[p + "-l" for p in m.karte_ansatz_punkte], seite=LINKS, zwilling_von=m.id)
     return [replace(m, seite=RECHTS), links]
@@ -245,6 +247,11 @@ def pruefe_muskeln(muskeln: list[Muskel], zf: Zusammenfassung, quellen: dict[str
         for name in ("latein", "zanatomy"):
             if not getattr(m, name):
                 fehler.append(f"{m.id}: Pflichtfeld „{name}“ fehlt")
+        if m.verschiebung_mm:
+            if len(m.verschiebung_mm) != 3 or not all(isinstance(v, (int, float)) and abs(v) <= 10 for v in m.verschiebung_mm):
+                fehler.append(f"{m.id}: verschiebung_mm braucht drei Zahlen (x, y, z) bis 10 mm")
+            if not m.hinweis:
+                fehler.append(f"{m.id}: verschiebung_mm braucht einen Hinweis auf der Karte")
         for name in [*m.zanatomy, *m.ueber]:
             if not m.mittig and not name.endswith(".r"):
                 fehler.append(f"{m.id}: Z-Anatomy-Name „{name}“ endet nicht auf „.r“, der linke Zwilling fehlt")
@@ -299,6 +306,7 @@ def _zeilenkarte(zeile: Zeile) -> tuple[list[str], list[str]]:
     return kern, [f"**Gruppe:** {zeile.gruppe}"]
 
 
+_GRUPPENBEGRIFFE = {"Augenmuskeln": ["Augenmuskeln", "äußere Augenmuskeln"], "Kehlkopfmuskeln": ["Kehlkopfmuskeln", "Kehlkopfmuskulatur"]}
 _KAUMUSKELN = ("masseter", "temporalis", "pterygoideus-medialis", "pterygoideus-lateralis")
 
 
@@ -307,6 +315,12 @@ def _gruppenbegriffe(m: Muskel) -> list[str]:
     Darum hier und nicht in content/suchbegriffe.toml, das nur die Suche liest."""
     if m.region == "Mimische Muskeln":
         return ["mimische Muskeln", "mimische Muskulatur"]
+    if m.region in _GRUPPENBEGRIFFE:
+        return _GRUPPENBEGRIFFE[m.region]
+    if m.region == "Zunge und Rachen":
+        if m.id.removesuffix("-r").removesuffix("-l") in ("genioglossus", "hyoglossus"):
+            return ["Zungenmuskeln", "Zungenmuskulatur"]
+        return ["Rachenmuskeln", "Rachenmuskulatur", *(["Schlundschnürer"] if m.id.startswith("constrictor-") else [])]
     return ["Kaumuskeln", "Kaumuskulatur"] if m.id[:-2] in _KAUMUSKELN else []
 
 

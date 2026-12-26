@@ -877,3 +877,56 @@ quelle = "DC Musculus temporoparietalis"
 ids = ["occipitofrontalis-r", "temporoparietalis-r", "corrugator-supercilii-r", "procerus-r", "orbicularis-oculi-r", "nasalis-r", "depressor-septi-nasi-r", "levator-labii-superioris-alaeque-nasi-r", "levator-labii-superioris-r", "zygomaticus-minor-r", "zygomaticus-major-r", "levator-anguli-oris-r", "risorius-r", "buccinator-r", "orbicularis-oris-r", "depressor-anguli-oris-r", "depressor-labii-inferioris-r", "mentalis-r"]
 texte = ["Gesichtsmuskeln"]
 quelle = "DC Musculus orbicularis oris"
+
+# ================================================================ Augen-, Zungen-, Rachen- und Kehlkopfmuskeln
+
+[[begriff]]
+ids = ["levator-palpebrae-superioris-r"]
+texte = ["Musculus levator palpebrae", "oberer Augenlidheber"]
+quelle = "DC Musculus levator palpebrae superioris"
+
+[[begriff]]
+ids = ["genioglossus-r"]
+texte = ["Zungenherausstrecker"]
+quelle = "DC Musculus genioglossus"
+
+[[begriff]]
+ids = ["constrictor-pharyngis-superior-r", "constrictor-pharyngis-medius-r", "constrictor-pharyngis-inferior-r"]
+texte = ["Konstriktoren", "Schlundmuskulatur"]
+quelle = "DC Musculus constrictor pharyngis medius, DC Nervus glossopharyngeus"
+
+[[begriff]]
+ids = ["stylopharyngeus-r", "palatopharyngeus-r"]
+texte = ["Musculus levator pharyngis"]
+quelle = "DC Musculus stylopharyngeus"
+
+[[begriff]]
+ids = ["cricothyroideus-r"]
+texte = ["Antikus", "Anticus"]
+quelle = "DC Musculus cricothyroideus, DC Kehlkopfmuskulatur"
+
+[[begriff]]
+ids = ["cricoarytenoideus-posterior-r"]
+texte = ["Postikus", "Posticus", "Musculus cricoarytaenoideus posterior", "Stimmritzenöffner"]
+quelle = "DC Musculus cricoarytaenoideus posterior, DC Kehlkopfmuskulatur"
+
+[[begriff]]
+ids = ["cricoarytenoideus-posterior-r"]
+texte = ["Postikuslähmung"]
+quelle = "DC Musculus cricoarytaenoideus posterior"
+kein_name = true
+
+[[begriff]]
+ids = ["cricoarytenoideus-lateralis-r"]
+texte = ["Musculus cricoarytaenoideus lateralis"]
+quelle = "DC Musculus cricoarytaenoideus lateralis"
+
+[[begriff]]
+ids = ["thyroarytenoideus-r"]
+texte = ["Musculus thyroarytaenoideus", "Musculus vocalis", "Musculus thyroepiglotticus"]
+quelle = "DC Musculus thyroarytaenoideus"
+
+[[begriff]]
+ids = ["arytenoideus-transversus"]
+texte = ["Musculus arytaenoideus transversus"]
+quelle = "DC Musculus arytaenoideus transversus"

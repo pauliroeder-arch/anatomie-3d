@@ -35,7 +35,7 @@ const REGION = {
   Wirbelsäule: ["ruecken"], "Rückenmuskeln (autochthon)": ["ruecken"], "Rückenmuskeln (weitere)": ["ruecken"],
   Brustkorb: ["brustkorb"], Atemmuskeln: ["brustkorb"], Rumpf: ["brustkorb", "bauch"],
   Bauchmuskeln: ["bauch"], Beckenboden: ["bauch"],
-  Kopf: ["kopf"], "Mimische Muskeln": ["kopf"], Hirnnerven: ["kopf"], Hals: ["hals"],
+  Kopf: ["kopf"], "Mimische Muskeln": ["kopf"], Augenmuskeln: ["kopf"], "Zunge und Rachen": ["kopf", "hals"], Kehlkopfmuskeln: ["hals"], Hirnnerven: ["kopf"], Hals: ["hals"],
 };
 
 /** Knochen und Punkte, bei denen die Region allein zu grob ist (ohne Seitenkürzel). */

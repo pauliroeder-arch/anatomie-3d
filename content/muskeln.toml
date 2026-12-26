@@ -9,6 +9,8 @@
 #           kommen aus dieser Zeile, `region` steht hier.
 # latein:   Terminologia Anatomica; muss zur Zeile passen (pipeline/muskeln.py: latein_passt).
 # hinweis:  optional, steht auf der Karte unter den Kernzeilen (z. B. wenn das Modell nur einen Teil zeigt).
+# verschiebung_mm: optional, [x, y, z] in mm (y nach oben, z nach vorn): starre Lagekorrektur, wenn die Modellquelle den Muskel an
+#           falscher Stelle hat. Nur mit Messung und Beleg beim Eintrag und mit hinweis.
 # ueber:    optional, Z-Anatomy-Knochen (.r), über die die Sehne gelegt wird, wo Z-Anatomy sie hindurch- oder
 #           dahinterführt (pipeline/geometrie.py: ueber_legen). Beleg steht beim Eintrag.
 # Deutsche Namen nur mit Quelle (Bauplan 9); bis dahin zeigt die App nur Latein.
@@ -1574,3 +1576,181 @@ region = "Mimische Muskeln"
 zusatz = "M. mentalis"
 zanatomy = ["Mentalis muscle.r"]
 knochen = ["mandibula"]
+
+# Augen-, Zungen-, Rachen- und Kehlkopfmuskeln (V6, erster Teil)
+
+[[muskel]]
+id = "rectus-superior-r"
+latein = "M. rectus superior"
+region = "Augenmuskeln"
+zusatz = "M. rectus superior"
+zanatomy = ["Superior rectus muscle.r"]
+knochen = ["os-sphenoidale"]
+
+[[muskel]]
+id = "rectus-inferior-r"
+latein = "M. rectus inferior"
+region = "Augenmuskeln"
+zusatz = "M. rectus inferior"
+zanatomy = ["Inferior rectus muscle.r"]
+knochen = ["os-sphenoidale"]
+
+[[muskel]]
+id = "rectus-medialis-r"
+latein = "M. rectus medialis"
+region = "Augenmuskeln"
+zusatz = "M. rectus medialis"
+zanatomy = ["Medial rectus muscle.r"]
+knochen = ["os-sphenoidale"]
+
+[[muskel]]
+id = "rectus-lateralis-r"
+latein = "M. rectus lateralis"
+region = "Augenmuskeln"
+zusatz = "M. rectus lateralis"
+zanatomy = ["Lateral rectus muscle.r"]
+knochen = ["os-sphenoidale"]
+
+[[muskel]]
+id = "obliquus-superior-r"
+latein = "M. obliquus superior"
+region = "Augenmuskeln"
+zusatz = "M. obliquus superior"
+zanatomy = ["Superior oblique muscle.r", "Trochlea of superior oblique muscle.r"]
+knochen = ["os-sphenoidale"]
+
+[[muskel]]
+id = "obliquus-inferior-r"
+latein = "M. obliquus inferior"
+region = "Augenmuskeln"
+zusatz = "M. obliquus inferior"
+zanatomy = ["Inferior oblique muscle.r"]
+knochen = ["maxilla-r"]
+
+[[muskel]]
+id = "levator-palpebrae-superioris-r"
+latein = "M. levator palpebrae superioris"
+deutsch = "Lidheber"
+region = "Augenmuskeln"
+zusatz = "M. levator palpebrae superioris"
+zanatomy = ["Levator palpebrae superioris.r"]
+knochen = ["os-sphenoidale"]
+
+[[muskel]]
+id = "genioglossus-r"
+latein = "M. genioglossus"
+deutsch = "Kinn-Zungen-Muskel"
+region = "Zunge und Rachen"
+zusatz = "M. genioglossus"
+zanatomy = ["Genioglossus muscle.r"]
+knochen = ["mandibula"]
+
+[[muskel]]
+id = "hyoglossus-r"
+latein = "M. hyoglossus"
+region = "Zunge und Rachen"
+zusatz = "M. hyoglossus"
+zanatomy = ["Hyoglossus muscle.r"]
+knochen = ["os-hyoideum"]
+
+[[muskel]]
+id = "constrictor-pharyngis-superior-r"
+latein = "M. constrictor pharyngis superior"
+deutsch = "oberer Schlundschnürer"
+region = "Zunge und Rachen"
+zusatz = "M. constrictor pharyngis superior"
+zanatomy = ["Superior pharyngeal constrictor.r"]
+knochen = ["os-sphenoidale", "mandibula"]
+
+[[muskel]]
+id = "constrictor-pharyngis-medius-r"
+latein = "M. constrictor pharyngis medius"
+deutsch = "mittlerer Schlundschnürer"
+region = "Zunge und Rachen"
+zusatz = "M. constrictor pharyngis medius"
+zanatomy = ["Middle pharyngeal constrictor.r"]
+knochen = ["os-hyoideum"]
+
+[[muskel]]
+id = "constrictor-pharyngis-inferior-r"
+latein = "M. constrictor pharyngis inferior"
+deutsch = "unterer Schlundschnürer"
+region = "Zunge und Rachen"
+zusatz = "M. constrictor pharyngis inferior"
+zanatomy = ["Inferior pharyngeal constrictor.r"]
+knochen = []
+
+[[muskel]]
+id = "stylopharyngeus-r"
+latein = "M. stylopharyngeus"
+region = "Zunge und Rachen"
+zusatz = "M. stylopharyngeus"
+zanatomy = ["Stylopharyngeus muscle.r"]
+knochen = ["os-temporale-r"]
+
+[[muskel]]
+id = "palatopharyngeus-r"
+latein = "M. palatopharyngeus"
+region = "Zunge und Rachen"
+zusatz = "M. palatopharyngeus"
+zanatomy = ["Palatopharyngeus muscle.r"]
+knochen = []
+
+[[muskel]]
+id = "cricothyroideus-r"
+latein = "M. cricothyroideus"
+region = "Kehlkopfmuskeln"
+zusatz = "M. cricothyroideus"
+zanatomy = ["Straight part of cricothyroid muscle.r", "Oblique part of cricothyroid muscle.r"]
+knochen = []
+
+[[muskel]]
+id = "cricoarytenoideus-posterior-r"
+latein = "M. cricoarytenoideus posterior"
+region = "Kehlkopfmuskeln"
+zusatz = "M. cricoarytenoideus posterior"
+zanatomy = ["Posterior crico-arytenoid muscle.r"]
+# Lage: Der Muskel kommt von der Rückfläche der Ringknorpelplatte und setzt am Processus muscularis an (Abschnitt 3c). In Z-Anatomy
+# liegt er 5,6 mm hinter dem Ringknorpel und ragt durch den unteren Schlundschnürer. Dieselbe Verschiebung bringt beide
+# Cricoarytenoidei an ihren Platz: hier Abstand zum Ringknorpel danach 0 mm, oberes Ende 1,3 mm vom Processus muscularis.
+verschiebung_mm = [0, -4, 6]
+hinweis = "Im 3D-Modell um 4 mm nach unten und 6 mm nach vorn gerückt: In der Modellquelle schwebt der Muskel hinter Ring- und Stellknorpel."
+knochen = []
+
+[[muskel]]
+id = "cricoarytenoideus-lateralis-r"
+latein = "M. cricoarytenoideus lateralis"
+region = "Kehlkopfmuskeln"
+zusatz = "M. cricoarytenoideus lateralis"
+zanatomy = ["Lateral crico-arytenoid muscle.r"]
+# Lage: vom Ringknorpelbogen zum Processus muscularis (Abschnitt 3c); wie der Cricoarytenoideus posterior verschoben. Oberes Ende
+# danach 1,6 mm vom Processus muscularis (vorher rund 7 mm).
+verschiebung_mm = [0, -4, 6]
+hinweis = "Im 3D-Modell um 4 mm nach unten und 6 mm nach vorn gerückt: In der Modellquelle schwebt der Muskel hinter Ring- und Stellknorpel."
+knochen = []
+
+[[muskel]]
+id = "thyroarytenoideus-r"
+latein = "M. thyroarytenoideus"
+region = "Kehlkopfmuskeln"
+zusatz = "M. thyroarytenoideus"
+zanatomy = ["External part of thyro-arytenoid muscle.r", "Thyro-epiglottic part of thyro-arytenoid muscle.r"]
+knochen = []
+hinweis = "Das Modell zeigt Pars externa und Pars thyroepiglottica, nicht die Pars interna (M. vocalis)."
+
+[[muskel]]
+id = "arytenoideus-transversus"
+latein = "M. arytenoideus transversus"
+region = "Kehlkopfmuskeln"
+zusatz = "M. arytenoideus transversus"
+zanatomy = ["Transverse arytenoid muscle"]
+mittig = true
+knochen = []
+
+[[muskel]]
+id = "aryepiglotticus-r"
+latein = "M. aryepiglotticus"
+region = "Kehlkopfmuskeln"
+zusatz = "M. aryepiglotticus"
+zanatomy = ["Ary-epiglottic part of oblique arytenoid muscle.r"]
+knochen = []

@@ -121,12 +121,12 @@ def test_sehnen_im_modell(teile):
     assert anteil["tendo-calcaneus-r"] == anteil["tractus-iliotibialis-r"] == 1
     assert 0.2 < anteil["rectus-femoris-r"] < 0.6 and 0.2 < anteil["semitendinosus-r"] < 0.8
     assert anteil["gluteus-maximus-r"] == 0
-    assert sum(0 < a < 1 for a in anteil.values()) == 209  # Bein 37 je Seite, dazu Arm und Rumpf (Stufe 6b); P5: Hals- und Kaumuskeln mit Sehnenanteil; Abschnitt 3c: Mm. serrati posteriores, M. spinalis capitis, 11 mimische Muskeln je Seite
+    assert sum(0 < a < 1 for a in anteil.values()) == 211  # Bein 37 je Seite, dazu Arm und Rumpf (Stufe 6b); P5: Hals- und Kaumuskeln mit Sehnenanteil; Abschnitt 3c: Mm. serrati posteriores, M. spinalis capitis, 11 mimische Muskeln je Seite; V6: M. obliquus superior (Trochlea)
 
 
 def test_jeder_linke_muskel_ist_das_spiegelbild_des_rechten(gebaut, muskeln):
     links = [m for m in muskeln if m.seite == "links"]
-    assert len(links) == len(muskeln) // 2
+    assert len(links) == sum(not m.mittig for m in muskeln) // 2
     for m in links:
         r, l = gebaut[m.zwilling_von], gebaut[m.id]
         assert r[:, 0].mean() < 0 < l[:, 0].mean(), m.id  # rechte Körperseite liegt bei −x
@@ -191,7 +191,7 @@ def test_app_modell_bleibt_im_budget():
     assert MODELL.stat().st_size <= 3_000_000
     gltf = _gltf_json(MODELL)
     dreiecke = sum(gltf["accessors"][p["indices"]]["count"] // 3 for m in gltf["meshes"] for p in m["primitives"])
-    assert dreiecke <= 475_000  # Stufe 6b: mit Arm und Rumpf, stärker vereinfacht (-si 0.25); Abschnitt 3c: höchstens ein Viertel mehr (vorher 379 760)
+    assert dreiecke <= 475_000  # Stufe 6b: mit Arm und Rumpf, stärker vereinfacht (-si 0.25, seit V6 0.243); Abschnitt 3c: höchstens ein Viertel mehr (vorher 379 760)
 
 
 def test_trapezius_teile_liegen_an_ihrem_ursprung(gebaut):
@@ -227,3 +227,50 @@ def test_app_modell_traegt_die_faserrichtung():
     gltf = _gltf_json(MODELL)
     arten = {gltf["accessors"][p["attributes"]["COLOR_0"]]["type"] for m in gltf["meshes"] for p in m["primitives"]}
     assert arten == {"VEC4"}
+
+
+def test_cricoarytenoidei_sitzen_am_knorpel(blend, muskeln, gebaut):
+    """In Z-Anatomy schweben beide hinter dem Kehlkopf. Verschoben liegen sie am Ringknorpel, ihr oberes Ende am Processus muscularis
+    des Stellknorpels (Abschnitt 3c), und der Postikus ragt nicht mehr durch den unteren Schlundschnürer."""
+    from pipeline.geometrie import bereinigen
+    from pipeline.zanatomy import weltgeometrie
+
+    assert {m.id for m in muskeln if m.verschiebung_mm} == {f"cricoarytenoideus-{t}-{s}" for t in ("posterior", "lateralis") for s in "rl"}
+    for seite in "rl":
+        ring = bereinigen(*weltgeometrie(blend, "Cricoid cartilage"))[0] * 1000
+        stell = bereinigen(*weltgeometrie(blend, f"Arytenoid cartilage.{seite}"))[0] * 1000
+        fortsatz = stell[(np.abs(stell[:, 0]) > 6.2) & (stell[:, 2] < 6.5) & (stell[:, 1] < 1476)].mean(axis=0)
+        for teil in ("posterior", "lateralis"):
+            p = gebaut[f"cricoarytenoideus-{teil}-{seite}"] * 1000
+            ende = p[p[:, 1] > np.quantile(p[:, 1], 0.93)].mean(axis=0)
+            assert np.linalg.norm(ende - fortsatz) < 2, (teil, seite)
+            assert min(np.linalg.norm(ring - q, axis=1).min() for q in p[::9]) < 1, (teil, seite)
+        hinten = gebaut[f"cricoarytenoideus-posterior-{seite}"] * 1000
+        schnuerer = gebaut[f"constrictor-pharyngis-inferior-{seite}"] * 1000
+        assert hinten[:, 2].min() > schnuerer[np.abs(schnuerer[:, 1] - hinten[:, 1].mean()) < 5][:, 2].min()
+
+
+def test_augenmuskeln_liegen_richtig_zueinander(gebaut):
+    auge = gebaut["rectus-lateralis-r"][:, 0].min(), gebaut["rectus-medialis-r"][:, 0].max()
+    assert auge[0] < gebaut["rectus-superior-r"][:, 0].mean() < auge[1]
+    assert gebaut["rectus-superior-r"][:, 1].mean() > gebaut["rectus-inferior-r"][:, 1].mean() + 0.01
+    assert gebaut["levator-palpebrae-superioris-r"][:, 1].mean() > gebaut["rectus-superior-r"][:, 1].mean()
+
+
+def test_angehaengte_muskeln_lassen_die_alten_unveraendert(tmp_path):
+    """`build_muskeln.py --dazu` hängt neue Netze an ein vorhandenes GLB an."""
+    from pipeline.build_knochen import schreibe_glb
+    from pipeline.build_muskeln import haenge_an
+
+    trimesh = pytest.importorskip("trimesh")
+    d = np.array([[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]])
+    teil = lambda name, v: (name, np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], dtype=float) + v, d, np.full((4, 4), 0.5), np.zeros(4, bool))  # noqa: E731
+    pfade = [tmp_path / n for n in ("a.glb", "b.glb", "c.glb")]
+    schreibe_glb([teil("a", 0), teil("b", 2)], pfade[0])
+    schreibe_glb([teil("c", 5)], pfade[1])
+    pfade[2].write_bytes(haenge_an(pfade[0].read_bytes(), pfade[1].read_bytes()))
+    alt, neu, alle = (trimesh.load(p) for p in pfade)
+    assert set(alle.geometry) == {"a", "b", "c"}
+    for quelle, name in ((alt, "a"), (alt, "b"), (neu, "c")):
+        assert np.array_equal(alle.geometry[name].vertices, quelle.geometry[name].vertices)
+        assert np.array_equal(alle.geometry[name].faces, quelle.geometry[name].faces)

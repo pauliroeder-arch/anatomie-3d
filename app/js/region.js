@@ -7,7 +7,7 @@ export const GRUPPEN = { alle: "Alle", obere: "Obere Extremität", untere: "Unte
 // dort die Muskeln); Wirbelsäule, Brustkorb, Bauch und Organe sind Rumpf.
 const OBERE = /^(Hand|Handmuskeln|Oberarm|Oberarmmuskeln|Unterarm.*|Ellenbogen.*|Schulter.*|Akromioklavikulargelenk|Sternoklavikulargelenk|Daumensattelgelenk|Finger.*|Mittelgelenk .+|distales Handgelenk|proximales Handgelenk|proximales Radioulnargelenk|Plexus brachialis)$/;
 const UNTERE = /^(Fuß|Kurze Fußmuskeln|Femur|Hüfte|Hüftgelenk|Hüft- und Gesäßmuskeln|Becken|ISG|Adduktoren|Knie.*|Unterschenkel|Sprunggelenk.*|Oberes Sprunggelenk|Unteres Sprunggelenk.*|Chopart-Gelenklinie|Lisfranc-Gelenklinie|Tibiofibulargelenk|Zehen.*|Großzehen.*|Plexus lumbalis|Plexus sacralis)$/;
-const KOPF = /^(Kopf|Hals|Mimische Muskeln|Hirnnerven)$/;
+const KOPF = /^(Kopf|Hals|Mimische Muskeln|Augenmuskeln|Zunge und Rachen|Kehlkopfmuskeln|Hirnnerven)$/;
 const RUMPF = /^(Rumpf|Brustkorb|Brustraum|Wirbelsäule|Bauchmuskeln|Atemmuskeln|Beckenboden|Rückenmuskeln.*|Oberbauch|Darm|Harnorgane|Plexus cervicalis)$/;
 
 /** Gruppe zum Wert des Felds `region`: „obere“, „untere“, „rumpf“, „kopf“; null, wenn unklar (die Struktur bleibt dann sichtbar). */

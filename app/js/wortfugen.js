@@ -1,6 +1,6 @@
 // Lange lateinische Namen an ihren Wortfugen trennen („sterno-cleido-mastoideus“). Der Browser trennt Latein sonst gar nicht
 // oder mitten im Wortteil („scale-nus“, „sternocleidoma|stoideus“).
-const VORN = /^\(?(?:acromio|bicipito|brachio|calcaneo|carpo|cleido|coraco|costo|cuboideo|cuneo|gastro|genio|genito|gleno|glosso|gluteo|ilio|infra|inter|intra|ischio|luno|menisco|meta|musculo|occipito|oculo|piso|popliteo|prae|pterygo|pubo|radio|sacro|scapho|semi|spheno|sterno|stylo|sub|supra|talo|tarso|temporo|thoraco|thyro|tibio|vestibulo)/i;
+const VORN = /^\(?(?:acromio|ary(?=epi)|bicipito|brachio|calcaneo|carpo|cleido|coraco|costo|crico|cuboideo|cuneo|gastro|genio|genito|gleno|glosso|gluteo|ilio|infra|inter|intra|ischio|luno|menisco|meta|musculo|occipito|oculo|palato|piso|popliteo|prae|pterygo|pubo|radio|sacro|scapho|semi|spheno|sterno|stylo|sub|supra|talo|tarso|temporo|thoraco|thyro(?!ide)|tibio|vestibulo)/i;
 
 /** "sternocleidomastoideus" → ["sterno", "cleido", "mastoideus"]; der letzte Teil hat mindestens fünf Buchstaben. */
 export function wortfugen(wort) {

@@ -2317,6 +2317,47 @@ Muskeln, die im 3D-Modell stehen, aber nicht im Skript. In eigenen Worten und nu
 | M. depressor labii inferioris | Unterrand der Mandibula, zwischen Symphyse und Foramen mentale | Haut der Unterlippe, M. orbicularis oris | N. facialis: R. marginalis mandibularis | zieht die Unterlippe nach unten | [DC](https://flexikon.doccheck.com/de/Musculus_depressor_labii_inferioris), [WP](https://de.wikipedia.org/wiki/Musculus_depressor_labii_inferioris) |
 | M. mentalis | Mandibula, Alveolarwand am 2. Schneidezahn | Haut des Kinns | N. facialis: R. marginalis mandibularis | hebt und runzelt die Kinnhaut, schiebt die Unterlippe vor | [DC](https://flexikon.doccheck.com/de/Musculus_mentalis), [WP](https://de.wikipedia.org/wiki/Musculus_mentalis) |
 
+### Augenmuskeln
+
+Die sechs Muskeln, die den Augapfel drehen, und der Lidheber.
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| M. rectus superior | Anulus tendineus communis (Sehnenring hinten in der Augenhöhle) | oben an der Sklera des Bulbus oculi, vor dem Äquator | N. oculomotorius (III): R. superior | hebt den Blick; dazu Adduktion und Innenrotation (obere Bulbushälfte nach innen) | [DC](https://flexikon.doccheck.com/de/Musculus_rectus_superior) |
+| M. rectus inferior | Anulus tendineus communis | Unterseite des Bulbus oculi, vor dem Äquator | N. oculomotorius (III): R. inferior | senkt den Blick; dazu Adduktion und Außenrotation (obere Bulbushälfte nach außen) | [DC](https://flexikon.doccheck.com/de/Musculus_rectus_inferior) |
+| M. rectus medialis | Anulus tendineus communis | mediale Seite des Bulbus oculi, vor dem Äquator | N. oculomotorius (III): R. inferior | dreht das Auge zur Nase (Adduktion) | [DC](https://flexikon.doccheck.com/de/Musculus_rectus_medialis) |
+| M. rectus lateralis | Anulus tendineus communis | laterale Seite des Bulbus oculi, vor dem Äquator | N. abducens (VI) | dreht das Auge nach außen (Abduktion) | [DC](https://flexikon.doccheck.com/de/Musculus_rectus_lateralis) |
+| M. obliquus superior | Corpus des Os sphenoidale, Periorbita und Durascheide des N. opticus | oben außen am Bulbus oculi, hinter dem Äquator; die Sehne läuft vorher durch die Trochlea am Rand der Augenhöhle | N. trochlearis (IV) | senkt den Blick; dazu Innenrotation (obere Bulbushälfte nach innen) und Hilfe bei der Abduktion. Geprüft wird er beim Blick nach unten und innen | [DC](https://flexikon.doccheck.com/de/Musculus_obliquus_superior) |
+| M. obliquus inferior | Crista lacrimalis anterior der Maxilla, nahe am Boden der Augenhöhle | unten außen am Bulbus oculi, hinter dem Äquator | N. oculomotorius (III): R. inferior | hebt den Blick; dazu Außenrotation (obere Bulbushälfte nach außen) und Hilfe bei der Abduktion. Geprüft wird er beim Blick nach oben und innen | [DC](https://flexikon.doccheck.com/de/Musculus_obliquus_inferior) |
+| M. levator palpebrae superioris | Anulus tendineus communis, nahe der Ala minor des Os sphenoidale | Oberlid: Tarsus superior, Septum orbitale und obere Umschlagfalte der Bindehaut | N. oculomotorius (III): R. superior | hebt das Oberlid; fällt er aus, hängt das Lid herab (Ptosis) | [DC](https://flexikon.doccheck.com/de/Musculus_levator_palpebrae_superioris) |
+
+### Zungen- und Rachenmuskeln
+
+Zwei äußere Zungenmuskeln, die drei Schlundschnürer und zwei Schlundheber.
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| M. genioglossus | Spina mentalis der Mandibula | Zungenkörper und Aponeurosis linguae, einzelne Fasern bis zum Os hyoideum und zur Epiglottis | N. hypoglossus (XII) | zieht die Zunge nach vorn und unten (Herausstrecken). Erschlafft er bei Bewusstlosen, kann die Zunge zurückfallen und den Atemweg verlegen | [DC](https://flexikon.doccheck.com/de/Musculus_genioglossus) |
+| M. hyoglossus | Corpus und Cornu majus des Os hyoideum | seitlich im Zungenkörper, Aponeurosis linguae | N. hypoglossus (XII) | zieht die Zunge nach unten und hinten | [DC](https://flexikon.doccheck.com/de/Musculus_hyoglossus) |
+| M. constrictor pharyngis superior | Hamulus pterygoideus des Os sphenoidale, Raphe pterygomandibularis, Linea mylohyoidea der Mandibula, Zungenkörper | Raphe pharyngis (Naht hinten in der Mitte) | Plexus pharyngeus (IX und X) | verengt den Nasenrachen gegen das Gaumensegel, damit keine Nahrung in die Nasenhöhle gelangt; die Verdickung der Rachenwand heißt Passavant-Ringwulst | [DC](https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_superior) |
+| M. constrictor pharyngis medius | Cornu minus und Cornu majus des Os hyoideum | Raphe pharyngis | Plexus pharyngeus (IX und X) | verengt den Mundrachen und schiebt den Bissen beim Schlucken Richtung Speiseröhre | [DC](https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_medius) |
+| M. constrictor pharyngis inferior | Linea obliqua der Cartilago thyroidea, Seitenrand der Cartilago cricoidea | Raphe pharyngis | Plexus pharyngeus (IX und X) | verengt den Kehlkopfrachen und schiebt den Bissen in die Speiseröhre | [DC](https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_inferior) |
+| M. stylopharyngeus | mediale Seite des Proc. styloideus des Os temporale | Wand des Pharynx unter der Schleimhaut, einzelne Fasern am Hinterrand der Cartilago thyroidea | N. glossopharyngeus (IX) | hebt und erweitert den Rachen beim Schlucken | [DC](https://flexikon.doccheck.com/de/Musculus_stylopharyngeus) |
+| M. palatopharyngeus | Gaumenaponeurose des weichen Gaumens | Hinterrand der Cartilago thyroidea und Seitenwand des Pharynx | Plexus pharyngeus (IX und X) | hilft beim Schlucken; bildet den hinteren Gaumenbogen | [DC](https://flexikon.doccheck.com/de/Musculus_palatopharyngeus) |
+
+### Kehlkopfmuskeln
+
+Sie stellen und spannen die Stimmlippen.
+
+| Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| M. cricothyroideus | Cartilago cricoidea | Vorderrand der Cartilago thyroidea | N. laryngeus superior (X): R. externus | spannt die Stimmbänder, indem er Ring- und Schildknorpel gegeneinander kippt; der Ton wird höher | [DC](https://flexikon.doccheck.com/de/Musculus_cricothyroideus) |
+| M. cricoarytenoideus posterior | Rückfläche der Lamina cartilaginis cricoideae | Proc. muscularis der Cartilago arytenoidea | N. laryngeus recurrens (X): N. laryngeus inferior | öffnet die Stimmritze, als einziger Kehlkopfmuskel. Fällt er auf beiden Seiten aus, droht Atemnot | [DC](https://flexikon.doccheck.com/de/Musculus_cricoarytenoideus_posterior) |
+| M. cricoarytenoideus lateralis | Arcus cartilaginis cricoideae | Proc. muscularis der Cartilago arytenoidea | N. laryngeus recurrens (X): N. laryngeus inferior | nähert die Procc. vocales einander an und verengt so die Stimmritze | [DC](https://flexikon.doccheck.com/de/Musculus_cricoarytenoideus_lateralis) |
+| M. thyroarytenoideus | Innenfläche der Cartilago thyroidea | Pars externa: Proc. muscularis und Außenfläche der Cartilago arytenoidea. Pars interna (M. vocalis): Proc. vocalis. Pars thyroepiglottica: Seite der Epiglottis | N. laryngeus recurrens (X): N. laryngeus inferior | Pars externa: verengt die Stimmritze. Pars interna: schließt sie ganz und stimmt die Spannung der Stimmlippen fein ab | [DC](https://flexikon.doccheck.com/de/Musculus_thyroarytenoideus) |
+| M. arytenoideus transversus | Rückfläche der einen Cartilago arytenoidea | dieselbe Fläche der Gegenseite | N. laryngeus recurrens (X): N. laryngeus inferior | verengt den hinteren Teil der Stimmritze (Pars intercartilaginea) und hilft so, sie ganz zu schließen | [DC](https://flexikon.doccheck.com/de/Musculus_arytenoideus_transversus) |
+| M. aryepiglotticus | Spitze der Cartilago arytenoidea, als Fortsetzung des M. arytenoideus obliquus | Plica aryepiglottica am Seitenrand der Epiglottis | N. laryngeus recurrens (X): N. laryngeus inferior | verengt den Kehlkopfeingang beim Schlucken | [DC](https://flexikon.doccheck.com/de/Musculus_aryepiglotticus) |
+
 ### Deutsche Namen der weiteren Muskeln
 
 | Latein | Deutsch | Quelle |
@@ -2358,6 +2399,11 @@ Muskeln, die im 3D-Modell stehen, aber nicht im Skript. In eigenen Worten und nu
 | M. depressor anguli oris | Mundwinkelniederzieher | [WP](https://de.wikipedia.org/wiki/Musculus_depressor_anguli_oris) |
 | M. depressor labii inferioris | Niederzieher der Unterlippe | [WP](https://de.wikipedia.org/wiki/Musculus_depressor_labii_inferioris) |
 | M. mentalis | Kinnmuskel | [DC](https://flexikon.doccheck.com/de/Musculus_mentalis), [WP](https://de.wikipedia.org/wiki/Musculus_mentalis) |
+| M. levator palpebrae superioris | Lidheber | [DC](https://flexikon.doccheck.com/de/Musculus_levator_palpebrae_superioris) |
+| M. genioglossus | Kinn-Zungen-Muskel | [DC](https://flexikon.doccheck.com/de/Musculus_genioglossus) |
+| M. constrictor pharyngis superior | oberer Schlundschnürer | [DC](https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_superior) |
+| M. constrictor pharyngis medius | mittlerer Schlundschnürer | [DC](https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_medius) |
+| M. constrictor pharyngis inferior | unterer Schlundschnürer | [DC](https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_inferior) |
 
 ## 10. Faszien und Septen
 

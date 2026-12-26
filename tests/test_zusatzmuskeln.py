@@ -24,6 +24,15 @@ GRUPPEN = {
         "levator-labii-superioris-r", "zygomaticus-minor-r", "zygomaticus-major-r", "levator-anguli-oris-r",
         "risorius-r", "buccinator-r", "orbicularis-oris-r", "depressor-anguli-oris-r",
         "depressor-labii-inferioris-r", "mentalis-r"]),
+    "Augenmuskeln": ("Augenmuskeln", [
+        "rectus-superior-r", "rectus-inferior-r", "rectus-medialis-r", "rectus-lateralis-r", "obliquus-superior-r",
+        "obliquus-inferior-r", "levator-palpebrae-superioris-r"]),
+    "Zungen- und Rachenmuskeln": ("Zunge und Rachen", [
+        "genioglossus-r", "hyoglossus-r", "constrictor-pharyngis-superior-r", "constrictor-pharyngis-medius-r",
+        "constrictor-pharyngis-inferior-r", "stylopharyngeus-r", "palatopharyngeus-r"]),
+    "Kehlkopfmuskeln": ("Kehlkopfmuskeln", [
+        "cricothyroideus-r", "cricoarytenoideus-posterior-r", "cricoarytenoideus-lateralis-r", "thyroarytenoideus-r",
+        "arytenoideus-transversus", "aryepiglotticus-r"]),
 }
 
 
@@ -95,6 +104,19 @@ def test_eigene_kapitel_nicht_mit_dem_skript_gemischt(karten):
 def test_nerv_der_zusatzmuskeln_wird_verlinkt(karten):
     assert karten["semispinalis-thoracis-l"]["listen"] == [{"titel": "Nerv", "ids": ["rr-dorsales-l"], "offen": True}]
     assert karten["serratus-posterior-superior-r"]["listen"] == [{"titel": "Nerv", "ids": ["n-intercostales-r"], "offen": True}]
+
+
+def test_nerven_der_augen_zungen_rachen_und_kehlkopfmuskeln(karten):
+    def nerven(kennung):
+        return karten[kennung]["listen"][0]["ids"]
+
+    assert nerven("rectus-superior-r") == nerven("levator-palpebrae-superioris-r") == ["n-oculomotorius-r"]
+    assert (nerven("obliquus-superior-l"), nerven("rectus-lateralis-l")) == (["n-trochlearis-l"], ["n-abducens-l"])
+    assert nerven("genioglossus-r") == ["n-hypoglossus-r"]
+    assert nerven("stylopharyngeus-r") == ["n-glossopharyngeus-r"]
+    assert nerven("constrictor-pharyngis-inferior-r") == ["n-glossopharyngeus-r", "n-vagus-r"]  # Plexus pharyngeus
+    assert nerven("cricothyroideus-r") == nerven("cricoarytenoideus-posterior-r") == ["n-vagus-r"]
+    assert nerven("arytenoideus-transversus") == ["n-vagus-r", "n-vagus-l"]  # unpaar
 
 
 def test_skriptmuskeln_und_gebiete_der_nerven_bleiben_ohne_zusatz(muskeln, zf):

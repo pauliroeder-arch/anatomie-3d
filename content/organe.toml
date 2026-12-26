@@ -495,9 +495,9 @@ deutsch = "Kehlkopf"
 system = "Kehlkopf"
 region = "Hals"
 quelle = "doccheck-larynx"
-zanatomy = ["Thyroid cartilage", "Cricoid cartilage", "Epiglottis"]
-hinweis = "Im 3D-Modell: Schildknorpel, Ringknorpel und Kehldeckel; Stellknorpel, Muskeln und Bänder des Kehlkopfs fehlen."
-suchbegriffe = ["Kehlkopf", "Schildknorpel", "Ringknorpel", "Kehldeckel", "Epiglottis"]
+zanatomy = ["Thyroid cartilage", "Cricoid cartilage", "Epiglottis", "Arytenoid cartilage.r", "Arytenoid cartilage.l"]
+hinweis = "Im 3D-Modell: Schildknorpel, Ringknorpel, Stellknorpel und Kehldeckel; die Muskeln stehen auf der Muskelebene, die Bänder des Kehlkopfs fehlen."
+suchbegriffe = ["Kehlkopf", "Schildknorpel", "Ringknorpel", "Stellknorpel", "Aryknorpel", "Kehldeckel", "Epiglottis"]
 karte = [
   { titel = "Lage", text = "Der Larynx ist ein aus Knorpelteilen, Muskeln und Faserzügen aufgebauter Verschlussapparat, der die Luftröhre (Trachea) von der Speiseröhre (Ösophagus) trennt. … Dieses Knorpelgerüst ist kranial am Os hyoideum (Zungenbein) aufgehängt." },
   { titel = "Aufbau", text = "Die Form des Larynx wird durch ein Knorpelgerüst vorgegeben, das sich aus 4 Elementen zusammensetzt: … Cartilago cricoidea (Krikoid oder Ringknorpel) … Cartilago thyroidea (Schildknorpel) … Cartilago epiglottica (Kehldeckelknorpel) … Cartilagines arytaenoideae (Stellknorpel oder Aryknorpel)" },

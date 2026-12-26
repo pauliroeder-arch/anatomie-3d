@@ -11,8 +11,11 @@ export const NERVEN = [
   "thoracodorsalis", "thoracicus longus", "dorsalis scapulae", "pectorales", "subclavius", "accessorius",
   "phrenicus", "intercostales", "iliohypogastricus", "ilioinguinalis", "genitofemoralis", "rr dorsales",
   // Nicht im Skript (Hirnnerven und N. pudendus)
-  "facialis", "mandibularis", "pudendus",
+  "facialis", "mandibularis", "pudendus", "oculomotorius", "trochlearis", "abducens", "glossopharyngeus", "vagus", "hypoglossus",
+  "laryngeus superior", "laryngeus recurrens", "plexus pharyngeus",
 ];
+/** Statt des Asts oder Geflechts gilt auch der Hirnnerv, aus dem es kommt. */
+const AUCH_STAMM = { "laryngeus superior": ["vagus"], "laryngeus recurrens": ["vagus"], "plexus pharyngeus": ["vagus", "glossopharyngeus"] };
 /** Nur wenn der Text sonst keinen Nerv nennt („Rr. anteriores der Spinalnerven Th12–L3“); wie `NERV_NOTFALL` in pipeline/nerven.py. */
 export const NERVEN_NOTFALL = ["spinalnerven"];
 // „temporalis“ ist nur zwei Buchstaben von „femoralis“ entfernt, meint aber nie diesen Nerv
@@ -96,6 +99,8 @@ export function pruefeName(antwort, key, namen) {
 /** Nerven, die der Text nennt, in der Reihenfolge von `NERVEN`. */
 export function genannteNerven(text) {
   const woerter = normalisiere(text)
+    // Der N. laryngeus inferior ist das Ende des N. laryngeus recurrens; „Rekurrens“ sagt man auch allein
+    .replace(/\b(?:laryngeus )?re[ck]urrens\b(?: laryngeus inferior\b)?|\blaryngeus inferior\b/g, "laryngeus recurrens")
     .split(" ")
     .map((wort) => (Object.hasOwn(GLEICHBEDEUTEND, wort) ? GLEICHBEDEUTEND[wort] : wort))
     // Der „R. marginalis mandibularis“ gehört zum N. facialis, nicht zum N. mandibularis
@@ -116,8 +121,9 @@ export function pruefeInnervation(antwort, loesung) {
   const genannt = genannteNerven(antwort);
   if (!genannt.length) return false;
   const erwartet = genannteNerven(loesung);
-  const gruppen = /\boder\b/i.test(loesung) ? [erwartet] : erwartet.map((nerv) => [nerv]);
-  const erlaubt = new Set(erwartet);
+  const mitStamm = (nerv) => [nerv, ...(AUCH_STAMM[nerv] ?? [])];
+  const gruppen = /\boder\b/i.test(loesung) ? [erwartet.flatMap(mitStamm)] : erwartet.map(mitStamm);
+  const erlaubt = new Set(gruppen.flat());
   return gruppen.every((gruppe) => gruppe.some((nerv) => genannt.includes(nerv))) && genannt.every((nerv) => erlaubt.has(nerv));
 }
 

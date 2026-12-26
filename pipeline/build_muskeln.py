@@ -10,6 +10,8 @@ Nennt ein Eintrag `ueber` (z. B. die Patella beim M. rectus femoris), wird das N
 (`geometrie.ueber_legen`): als dünne Platte 1 mm vor seiner Vorderfläche, mit glattem Übergang ins übrige Netz.
 Die Normalen der dabei verschobenen Punkte werden nach Fläche gewichtet (`geometrie.punktnormalen`).
 Anders als die Knochen ungeglättet: Die Muskelnetze sind fein genug, und das Budget der Seite ist knapp.
+Kommen nur neue Muskeln dazu, spart `--dazu` viel Zeit: Gerechnet wird nur, was in `build/muskeln.glb` fehlt, und dort angehängt.
+Jeder Muskel ist für sich gebaut, das Ergebnis ist dasselbe. Nach Änderungen an vorhandenen Muskeln ohne `--dazu` bauen.
 Danach `npm run modell-muskeln`: gltfpack quantisiert, vereinfacht und packt (meshopt) nach app/models/muskeln.glb.
 Startup.blend wird nur als Daten gelesen; nichts aus der Datei wird ausgeführt.
 """
@@ -19,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import multiprocessing
+import struct
 import sys
 from pathlib import Path
 
@@ -66,6 +69,8 @@ def baue_muskeln(
             flaechig.append((p != roh).any(axis=1))
             versatz += len(p)
         alle_punkte, alle_dreiecke, sehne = np.concatenate(punkte), np.concatenate(dreiecke), np.concatenate(sehnen)
+        if m.verschiebung_mm:  # Lagekorrektur: starr, Form und Größe bleiben
+            alle_punkte = alle_punkte + np.array(m.verschiebung_mm, dtype=alle_punkte.dtype) / 1000
         teile.append((m.id, alle_punkte, alle_dreiecke, sehne, np.concatenate(flaechig)))
         bericht[m.id] = {
             "zanatomy": m.zanatomy,
@@ -73,6 +78,7 @@ def baue_muskeln(
             "dreiecke": int(len(alle_dreiecke)),
             "sehnenanteil": round(float(sehne.mean()), 3),
             **({"ueber": ueber} if ueber else {}),
+            **({"verschiebung_mm": m.verschiebung_mm} if m.verschiebung_mm else {}),
         }
     return teile, bericht
 
@@ -108,8 +114,39 @@ def mit_fasern(teile: list[tuple], umgebung: Umgebung | None) -> list[tuple]:
         return pool.map(_fasern, teile, chunksize=1)
 
 
+def _lies_glb(daten: bytes) -> tuple[dict, bytes]:
+    laenge = struct.unpack_from("<I", daten, 12)[0]
+    return json.loads(daten[20 : 20 + laenge]), daten[20 + laenge + 8 :]
+
+
+def haenge_an(alt: bytes, neu: bytes) -> bytes:
+    """Ein GLB mit den Netzen beider Dateien. Beide stammen aus `schreibe_glb`: ein Wurzelknoten, je Muskel ein Knoten und ein Netz,
+    ein gemeinsames Material."""
+    a, bin_a = _lies_glb(alt)
+    b, bin_b = _lies_glb(neu)
+    bin_a += bytes(-len(bin_a) % 4)
+    ab = {k: len(a[k]) for k in ("bufferViews", "accessors", "meshes", "nodes")}
+    a["bufferViews"] += [{**v, "byteOffset": v.get("byteOffset", 0) + len(bin_a)} for v in b["bufferViews"]]
+    a["accessors"] += [{**x, "bufferView": x["bufferView"] + ab["bufferViews"]} for x in b["accessors"]]
+    for netz in b["meshes"]:
+        teile = [{**p, "attributes": {k: v + ab["accessors"] for k, v in p["attributes"].items()}, "indices": p["indices"] + ab["accessors"]}
+                 for p in netz["primitives"]]
+        a["meshes"].append({**netz, "primitives": teile})
+    a["nodes"] += [{**n, **({"mesh": n["mesh"] + ab["meshes"]} if "mesh" in n else {}),
+                    **({"children": [k + ab["nodes"] for k in n["children"]]} if "children" in n else {})} for n in b["nodes"]]
+    a["scenes"][0]["nodes"] += [n + ab["nodes"] for n in b["scenes"][0]["nodes"]]
+    puffer = bin_a + bin_b
+    a["buffers"] = [{"byteLength": len(puffer)}]
+    text = json.dumps(a, ensure_ascii=False).encode()
+    text += b" " * (-len(text) % 4)
+    puffer += bytes(-len(puffer) % 4)
+    return (struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(puffer)) + struct.pack("<I4s", len(text), b"JSON") + text
+            + struct.pack("<I4s", len(puffer), b"BIN\0") + puffer)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Muskeln aus Z-Anatomy als Modell.")
+    parser.add_argument("--dazu", action="store_true", help="nur bauen, was in muskeln.glb fehlt, und anhängen")
     parser.add_argument("--blend", default=str(WURZEL / "daten" / "Startup.blend"))
     parser.add_argument("--inhalte", default=str(WURZEL / "content" / "muskeln.toml"))
     parser.add_argument("--aus", default=str(WURZEL / "build"))
@@ -117,17 +154,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--strukturen", default=str(WURZEL / "app" / "data" / "strukturen.json"), help="Ankerpunkte der Knochenpunkte")
     args = parser.parse_args(argv)
 
-    bf = BlendFile(args.blend)
-    teile, bericht = baue_muskeln(bf, lade_muskeln(args.inhalte))
+    bf, aus = BlendFile(args.blend), Path(args.aus)
+    muskeln, ziel, alt = lade_muskeln(args.inhalte), aus / "muskeln.glb", {}
+    if args.dazu:
+        alt = json.loads((aus / "muskeln_bericht.json").read_text(encoding="utf-8"))["muskeln"]
+        muskeln = [m for m in muskeln if m.id not in alt]
+    teile, bericht = baue_muskeln(bf, muskeln)
     teile = mit_fasern(teile, lade_umgebung(bf, args.knochen, args.strukturen))
-    aus = Path(args.aus)
-    schreibe_glb(teile, aus / "muskeln.glb")
+    vorher = ziel.read_bytes() if args.dazu else b""
+    schreibe_glb(teile, ziel)
+    if args.dazu:
+        ziel.write_bytes(haenge_an(vorher, ziel.read_bytes()))
+    bericht = {**alt, **bericht}
     summe = sum(b["dreiecke"] for b in bericht.values())
     (aus / "muskeln_bericht.json").write_text(
         json.dumps({"summe_dreiecke": summe, "muskeln": bericht}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
-    print(f"{aus / 'muskeln.glb'}: {len(teile)} Muskeln und Sehnen, {summe} Dreiecke")
+    print(f"{ziel}: {len(bericht)} Muskeln und Sehnen, davon {len(teile)} neu gerechnet, {summe} Dreiecke")
     return 0
 
 

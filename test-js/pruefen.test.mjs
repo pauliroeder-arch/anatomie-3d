@@ -142,6 +142,32 @@ test("Innervation von Gesicht und Kiefer: jeder Muskel nennt seinen Nerv, auch k
   }
 });
 
+test("Innervation von Auge, Zunge, Rachen und Kehlkopf: Ast, Geflecht oder Hirnnerv", () => {
+  const zelle = (id) => kernWerte(strukturen.find((s) => s.id === id).kern).I;
+  for (const [id, richtig, falsch] of [
+    ["rectus-superior-r", ["N. oculomotorius", "Oculomotorius, R. superior"], ["N. abducens", "N. trochlearis"]],
+    ["obliquus-superior-r", ["N. trochlearis", "Trochlearis"], ["N. oculomotorius"]],
+    ["rectus-lateralis-r", ["N. abducens"], ["N. trochlearis"]],
+    ["genioglossus-r", ["N. hypoglossus"], ["N. glossopharyngeus"]],
+    ["stylopharyngeus-r", ["N. glossopharyngeus"], ["N. vagus", "Plexus pharyngeus"]],
+    ["constrictor-pharyngis-superior-r", ["Plexus pharyngeus", "N. vagus und N. glossopharyngeus", "N. vagus"], ["N. hypoglossus"]],
+    ["constrictor-pharyngis-inferior-r", ["Plexus pharyngeus"], ["N. laryngeus recurrens"]],
+    ["cricothyroideus-r", ["N. laryngeus superior", "R. externus des N. laryngeus superior aus dem N. vagus"], ["N. laryngeus recurrens", "Rekurrens", "N. laryngeus inferior"]],
+    ["cricoarytenoideus-posterior-r", ["N. laryngeus recurrens", "Rekurrens", "N. laryngeus inferior", "Recurrens aus dem N. vagus"], ["N. laryngeus superior", "N. hypoglossus"]],
+  ]) {
+    for (const antwort of richtig) assert.equal(pruefeInnervation(antwort, zelle(id)), true, `${id}: ${antwort}`);
+    for (const antwort of falsch) assert.equal(pruefeInnervation(antwort, zelle(id)), false, `${id}: ${antwort}`);
+  }
+});
+
+test("Gebiet der Augen-, Zungen- und Kehlkopfnerven: Gruppennamen zählen", () => {
+  const nachId = new Map(strukturen.map((s) => [s.id, s]));
+  const erwartet = (id) => nachId.get(id).gebiet.map((m) => schluessel(nachId.get(m)));
+  assert.equal(pruefeGebiet("Kehlkopfmuskeln, Schlundschnürer", erwartet("n-vagus-r"), namen).richtig, true);
+  assert.equal(pruefeGebiet("Zungenmuskeln", erwartet("n-hypoglossus-r"), namen).richtig, true);
+  assert.equal(pruefeGebiet("Zungenmuskeln", erwartet("n-vagus-r"), namen).richtig, false);
+});
+
 test("Gebiet des N. facialis: „mimische Muskeln“ zählt für die ganze Gruppe", () => {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const erwartet = (id) => nachId.get(id).gebiet.map((m) => schluessel(nachId.get(m)));

@@ -39,6 +39,11 @@ NERV_DES_SCHLUESSELS = {
     "ilioinguinalis": "n-ilioinguinalis", "genitofemoralis": "n-genitofemoralis", "rr dorsales": "rr-dorsales",
     # Nicht im Skript (Abschnitt 5b, Hirnnerven und N. pudendus)
     "facialis": "n-facialis", "mandibularis": "n-mandibularis", "pudendus": "n-pudendus",
+    "oculomotorius": "n-oculomotorius", "trochlearis": "n-trochlearis", "abducens": "n-abducens",
+    "glossopharyngeus": "n-glossopharyngeus", "vagus": "n-vagus", "hypoglossus": "n-hypoglossus",
+    # Äste des N. vagus ohne eigenen Eintrag; das Geflecht am Rachen kommt aus IX und X
+    "laryngeus superior": "n-vagus", "laryngeus recurrens": "n-vagus",
+    "plexus pharyngeus": ("n-glossopharyngeus", "n-vagus"),
 }
 # Nur wenn die Zelle sonst keinen Nerv nennt („Rr. anteriores der Spinalnerven Th12–L3“); wie `NERVEN_NOTFALL`
 # in app/js/pruefen.js
@@ -162,15 +167,15 @@ def innervation(text: str) -> tuple[list[str], list[str]]:
     """Nerv-IDs (ohne Seite) einer I-Zelle in der Reihenfolge des Textes: (direkt, „oder“).
     Erkennt wie `genannteNerven` in app/js/pruefen.js; ein Text mit „oder“ nennt alle Nerven unter „oder“."""
     woerter = _woerter(text)
-    def suche(schluessel_ids: dict[str, str]) -> list[str]:
+    def suche(schluessel_ids: dict[str, str | tuple[str, ...]]) -> list[str]:
         gefunden: list[tuple[int, str]] = []
-        for schluessel, nerv_id in schluessel_ids.items():
+        for schluessel, ziel in schluessel_ids.items():
             teile = schluessel.split(" ")
             for i in range(len(woerter) - len(teile) + 1):
                 if woerter[i:i + len(teile)] == teile:
-                    gefunden.append((i, nerv_id))
+                    gefunden += [(i, nerv_id) for nerv_id in ((ziel,) if isinstance(ziel, str) else ziel)]
                     break
-        return [nerv_id for _, nerv_id in sorted(gefunden)]
+        return list(dict.fromkeys(nerv_id for _, nerv_id in sorted(gefunden)))
 
     ids = suche(NERV_DES_SCHLUESSELS) or suche(NERV_NOTFALL)
     return ([], ids) if "oder" in woerter else (ids, [])

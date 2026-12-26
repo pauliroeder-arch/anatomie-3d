@@ -836,6 +836,86 @@
   "wikipedia-musculus-mentalis": {
    "titel": "Wikipedia: Musculus mentalis",
    "url": "https://de.wikipedia.org/wiki/Musculus_mentalis"
+  },
+  "doccheck-musculus-rectus-superior": {
+   "titel": "DocCheck Flexikon: Musculus rectus superior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_rectus_superior"
+  },
+  "doccheck-musculus-rectus-inferior": {
+   "titel": "DocCheck Flexikon: Musculus rectus inferior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_rectus_inferior"
+  },
+  "doccheck-musculus-rectus-medialis": {
+   "titel": "DocCheck Flexikon: Musculus rectus medialis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_rectus_medialis"
+  },
+  "doccheck-musculus-rectus-lateralis": {
+   "titel": "DocCheck Flexikon: Musculus rectus lateralis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_rectus_lateralis"
+  },
+  "doccheck-musculus-obliquus-superior": {
+   "titel": "DocCheck Flexikon: Musculus obliquus superior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_obliquus_superior"
+  },
+  "doccheck-musculus-obliquus-inferior": {
+   "titel": "DocCheck Flexikon: Musculus obliquus inferior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_obliquus_inferior"
+  },
+  "doccheck-musculus-levator-palpebrae-superioris": {
+   "titel": "DocCheck Flexikon: Musculus levator palpebrae superioris",
+   "url": "https://flexikon.doccheck.com/de/Musculus_levator_palpebrae_superioris"
+  },
+  "doccheck-musculus-genioglossus": {
+   "titel": "DocCheck Flexikon: Musculus genioglossus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_genioglossus"
+  },
+  "doccheck-musculus-hyoglossus": {
+   "titel": "DocCheck Flexikon: Musculus hyoglossus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_hyoglossus"
+  },
+  "doccheck-musculus-constrictor-pharyngis-superior": {
+   "titel": "DocCheck Flexikon: Musculus constrictor pharyngis superior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_superior"
+  },
+  "doccheck-musculus-constrictor-pharyngis-medius": {
+   "titel": "DocCheck Flexikon: Musculus constrictor pharyngis medius",
+   "url": "https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_medius"
+  },
+  "doccheck-musculus-constrictor-pharyngis-inferior": {
+   "titel": "DocCheck Flexikon: Musculus constrictor pharyngis inferior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_constrictor_pharyngis_inferior"
+  },
+  "doccheck-musculus-stylopharyngeus": {
+   "titel": "DocCheck Flexikon: Musculus stylopharyngeus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_stylopharyngeus"
+  },
+  "doccheck-musculus-palatopharyngeus": {
+   "titel": "DocCheck Flexikon: Musculus palatopharyngeus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_palatopharyngeus"
+  },
+  "doccheck-musculus-cricothyroideus": {
+   "titel": "DocCheck Flexikon: Musculus cricothyroideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_cricothyroideus"
+  },
+  "doccheck-musculus-cricoarytenoideus-posterior": {
+   "titel": "DocCheck Flexikon: Musculus cricoarytenoideus posterior",
+   "url": "https://flexikon.doccheck.com/de/Musculus_cricoarytenoideus_posterior"
+  },
+  "doccheck-musculus-cricoarytenoideus-lateralis": {
+   "titel": "DocCheck Flexikon: Musculus cricoarytenoideus lateralis",
+   "url": "https://flexikon.doccheck.com/de/Musculus_cricoarytenoideus_lateralis"
+  },
+  "doccheck-musculus-thyroarytenoideus": {
+   "titel": "DocCheck Flexikon: Musculus thyroarytenoideus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_thyroarytenoideus"
+  },
+  "doccheck-musculus-arytenoideus-transversus": {
+   "titel": "DocCheck Flexikon: Musculus arytenoideus transversus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_arytenoideus_transversus"
+  },
+  "doccheck-musculus-aryepiglotticus": {
+   "titel": "DocCheck Flexikon: Musculus aryepiglotticus",
+   "url": "https://flexikon.doccheck.com/de/Musculus_aryepiglotticus"
   }
  },
  "gelenke": [
@@ -34517,6 +34597,1593 @@
    ]
   },
   {
+   "id": "rectus-superior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus superior",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Anulus tendineus communis (Sehnenring hinten in der Augenhöhle)",
+    "**A:** oben an der Sklera des Bulbus oculi, vor dem Äquator",
+    "**I:** N. oculomotorius (III): R. superior",
+    "**Funktion:** hebt den Blick; dazu Adduktion und Innenrotation (obere Bulbushälfte nach innen)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-rectus-superior"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "rectus-superior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus superior",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Anulus tendineus communis (Sehnenring hinten in der Augenhöhle)",
+    "**A:** oben an der Sklera des Bulbus oculi, vor dem Äquator",
+    "**I:** N. oculomotorius (III): R. superior",
+    "**Funktion:** hebt den Blick; dazu Adduktion und Innenrotation (obere Bulbushälfte nach innen)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-rectus-superior"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "rectus-inferior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus inferior",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Anulus tendineus communis",
+    "**A:** Unterseite des Bulbus oculi, vor dem Äquator",
+    "**I:** N. oculomotorius (III): R. inferior",
+    "**Funktion:** senkt den Blick; dazu Adduktion und Außenrotation (obere Bulbushälfte nach außen)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-rectus-inferior"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "rectus-inferior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus inferior",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Anulus tendineus communis",
+    "**A:** Unterseite des Bulbus oculi, vor dem Äquator",
+    "**I:** N. oculomotorius (III): R. inferior",
+    "**Funktion:** senkt den Blick; dazu Adduktion und Außenrotation (obere Bulbushälfte nach außen)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-rectus-inferior"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "rectus-medialis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus medialis",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Anulus tendineus communis",
+    "**A:** mediale Seite des Bulbus oculi, vor dem Äquator",
+    "**I:** N. oculomotorius (III): R. inferior",
+    "**Funktion:** dreht das Auge zur Nase (Adduktion)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-rectus-medialis"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "rectus-medialis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus medialis",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Anulus tendineus communis",
+    "**A:** mediale Seite des Bulbus oculi, vor dem Äquator",
+    "**I:** N. oculomotorius (III): R. inferior",
+    "**Funktion:** dreht das Auge zur Nase (Adduktion)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-rectus-medialis"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "rectus-lateralis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus lateralis",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Anulus tendineus communis",
+    "**A:** laterale Seite des Bulbus oculi, vor dem Äquator",
+    "**I:** N. abducens (VI)",
+    "**Funktion:** dreht das Auge nach außen (Abduktion)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-abducens-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-rectus-lateralis"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "rectus-lateralis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. rectus lateralis",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Anulus tendineus communis",
+    "**A:** laterale Seite des Bulbus oculi, vor dem Äquator",
+    "**I:** N. abducens (VI)",
+    "**Funktion:** dreht das Auge nach außen (Abduktion)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-abducens-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-rectus-lateralis"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "obliquus-superior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obliquus superior",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Corpus des Os sphenoidale, Periorbita und Durascheide des N. opticus",
+    "**A:** oben außen am Bulbus oculi, hinter dem Äquator; die Sehne läuft vorher durch die Trochlea am Rand der Augenhöhle",
+    "**I:** N. trochlearis (IV)",
+    "**Funktion:** senkt den Blick; dazu Innenrotation (obere Bulbushälfte nach innen) und Hilfe bei der Abduktion. Geprüft wird er beim Blick nach unten und innen"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-trochlearis-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-obliquus-superior"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "obliquus-superior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obliquus superior",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Corpus des Os sphenoidale, Periorbita und Durascheide des N. opticus",
+    "**A:** oben außen am Bulbus oculi, hinter dem Äquator; die Sehne läuft vorher durch die Trochlea am Rand der Augenhöhle",
+    "**I:** N. trochlearis (IV)",
+    "**Funktion:** senkt den Blick; dazu Innenrotation (obere Bulbushälfte nach innen) und Hilfe bei der Abduktion. Geprüft wird er beim Blick nach unten und innen"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-trochlearis-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-obliquus-superior"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "obliquus-inferior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obliquus inferior",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Crista lacrimalis anterior der Maxilla, nahe am Boden der Augenhöhle",
+    "**A:** unten außen am Bulbus oculi, hinter dem Äquator",
+    "**I:** N. oculomotorius (III): R. inferior",
+    "**Funktion:** hebt den Blick; dazu Außenrotation (obere Bulbushälfte nach außen) und Hilfe bei der Abduktion. Geprüft wird er beim Blick nach oben und innen"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-obliquus-inferior"
+   ],
+   "knochen": [
+    "maxilla-r"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "obliquus-inferior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. obliquus inferior",
+   "deutsch": "",
+   "region": "Augenmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Crista lacrimalis anterior der Maxilla, nahe am Boden der Augenhöhle",
+    "**A:** unten außen am Bulbus oculi, hinter dem Äquator",
+    "**I:** N. oculomotorius (III): R. inferior",
+    "**Funktion:** hebt den Blick; dazu Außenrotation (obere Bulbushälfte nach außen) und Hilfe bei der Abduktion. Geprüft wird er beim Blick nach oben und innen"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-obliquus-inferior"
+   ],
+   "knochen": [
+    "maxilla-l"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "levator-palpebrae-superioris-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. levator palpebrae superioris",
+   "deutsch": "Lidheber",
+   "region": "Augenmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Anulus tendineus communis, nahe der Ala minor des Os sphenoidale",
+    "**A:** Oberlid: Tarsus superior, Septum orbitale und obere Umschlagfalte der Bindehaut",
+    "**I:** N. oculomotorius (III): R. superior",
+    "**Funktion:** hebt das Oberlid; fällt er aus, hängt das Lid herab (Ptosis)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-levator-palpebrae-superioris"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator palpebrae",
+    "oberer Augenlidheber"
+   ]
+  },
+  {
+   "id": "levator-palpebrae-superioris-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. levator palpebrae superioris",
+   "deutsch": "Lidheber",
+   "region": "Augenmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Anulus tendineus communis, nahe der Ala minor des Os sphenoidale",
+    "**A:** Oberlid: Tarsus superior, Septum orbitale und obere Umschlagfalte der Bindehaut",
+    "**I:** N. oculomotorius (III): R. superior",
+    "**Funktion:** hebt das Oberlid; fällt er aus, hängt das Lid herab (Ptosis)"
+   ],
+   "mehr": [
+    "**Gruppe:** Augenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-oculomotorius-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-levator-palpebrae-superioris"
+   ],
+   "knochen": [
+    "os-sphenoidale"
+   ],
+   "suchbegriffe": [
+    "Augenmuskeln",
+    "äußere Augenmuskeln"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator palpebrae",
+    "oberer Augenlidheber"
+   ]
+  },
+  {
+   "id": "genioglossus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. genioglossus",
+   "deutsch": "Kinn-Zungen-Muskel",
+   "region": "Zunge und Rachen",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Spina mentalis der Mandibula",
+    "**A:** Zungenkörper und Aponeurosis linguae, einzelne Fasern bis zum Os hyoideum und zur Epiglottis",
+    "**I:** N. hypoglossus (XII)",
+    "**Funktion:** zieht die Zunge nach vorn und unten (Herausstrecken). Erschlafft er bei Bewusstlosen, kann die Zunge zurückfallen und den Atemweg verlegen"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-hypoglossus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-genioglossus"
+   ],
+   "knochen": [
+    "mandibula"
+   ],
+   "suchbegriffe": [
+    "Zungenmuskeln",
+    "Zungenmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Zungenherausstrecker"
+   ]
+  },
+  {
+   "id": "genioglossus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. genioglossus",
+   "deutsch": "Kinn-Zungen-Muskel",
+   "region": "Zunge und Rachen",
+   "seite": "links",
+   "kern": [
+    "**U:** Spina mentalis der Mandibula",
+    "**A:** Zungenkörper und Aponeurosis linguae, einzelne Fasern bis zum Os hyoideum und zur Epiglottis",
+    "**I:** N. hypoglossus (XII)",
+    "**Funktion:** zieht die Zunge nach vorn und unten (Herausstrecken). Erschlafft er bei Bewusstlosen, kann die Zunge zurückfallen und den Atemweg verlegen"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-hypoglossus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-genioglossus"
+   ],
+   "knochen": [
+    "mandibula"
+   ],
+   "suchbegriffe": [
+    "Zungenmuskeln",
+    "Zungenmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Zungenherausstrecker"
+   ]
+  },
+  {
+   "id": "hyoglossus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. hyoglossus",
+   "deutsch": "",
+   "region": "Zunge und Rachen",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Corpus und Cornu majus des Os hyoideum",
+    "**A:** seitlich im Zungenkörper, Aponeurosis linguae",
+    "**I:** N. hypoglossus (XII)",
+    "**Funktion:** zieht die Zunge nach unten und hinten"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-hypoglossus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-hyoglossus"
+   ],
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [
+    "Zungenmuskeln",
+    "Zungenmuskulatur"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "hyoglossus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. hyoglossus",
+   "deutsch": "",
+   "region": "Zunge und Rachen",
+   "seite": "links",
+   "kern": [
+    "**U:** Corpus und Cornu majus des Os hyoideum",
+    "**A:** seitlich im Zungenkörper, Aponeurosis linguae",
+    "**I:** N. hypoglossus (XII)",
+    "**Funktion:** zieht die Zunge nach unten und hinten"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-hypoglossus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-hyoglossus"
+   ],
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [
+    "Zungenmuskeln",
+    "Zungenmuskulatur"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "constrictor-pharyngis-superior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. constrictor pharyngis superior",
+   "deutsch": "oberer Schlundschnürer",
+   "region": "Zunge und Rachen",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Hamulus pterygoideus des Os sphenoidale, Raphe pterygomandibularis, Linea mylohyoidea der Mandibula, Zungenkörper",
+    "**A:** Raphe pharyngis (Naht hinten in der Mitte)",
+    "**I:** Plexus pharyngeus (IX und X)",
+    "**Funktion:** verengt den Nasenrachen gegen das Gaumensegel, damit keine Nahrung in die Nasenhöhle gelangt; die Verdickung der Rachenwand heißt Passavant-Ringwulst"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-r",
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-constrictor-pharyngis-superior"
+   ],
+   "knochen": [
+    "os-sphenoidale",
+    "mandibula"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur",
+    "Schlundschnürer"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Konstriktoren",
+    "Schlundmuskulatur"
+   ]
+  },
+  {
+   "id": "constrictor-pharyngis-superior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. constrictor pharyngis superior",
+   "deutsch": "oberer Schlundschnürer",
+   "region": "Zunge und Rachen",
+   "seite": "links",
+   "kern": [
+    "**U:** Hamulus pterygoideus des Os sphenoidale, Raphe pterygomandibularis, Linea mylohyoidea der Mandibula, Zungenkörper",
+    "**A:** Raphe pharyngis (Naht hinten in der Mitte)",
+    "**I:** Plexus pharyngeus (IX und X)",
+    "**Funktion:** verengt den Nasenrachen gegen das Gaumensegel, damit keine Nahrung in die Nasenhöhle gelangt; die Verdickung der Rachenwand heißt Passavant-Ringwulst"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-l",
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-constrictor-pharyngis-superior"
+   ],
+   "knochen": [
+    "os-sphenoidale",
+    "mandibula"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur",
+    "Schlundschnürer"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Konstriktoren",
+    "Schlundmuskulatur"
+   ]
+  },
+  {
+   "id": "constrictor-pharyngis-medius-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. constrictor pharyngis medius",
+   "deutsch": "mittlerer Schlundschnürer",
+   "region": "Zunge und Rachen",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Cornu minus und Cornu majus des Os hyoideum",
+    "**A:** Raphe pharyngis",
+    "**I:** Plexus pharyngeus (IX und X)",
+    "**Funktion:** verengt den Mundrachen und schiebt den Bissen beim Schlucken Richtung Speiseröhre"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-r",
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-constrictor-pharyngis-medius"
+   ],
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur",
+    "Schlundschnürer"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Konstriktoren",
+    "Schlundmuskulatur"
+   ]
+  },
+  {
+   "id": "constrictor-pharyngis-medius-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. constrictor pharyngis medius",
+   "deutsch": "mittlerer Schlundschnürer",
+   "region": "Zunge und Rachen",
+   "seite": "links",
+   "kern": [
+    "**U:** Cornu minus und Cornu majus des Os hyoideum",
+    "**A:** Raphe pharyngis",
+    "**I:** Plexus pharyngeus (IX und X)",
+    "**Funktion:** verengt den Mundrachen und schiebt den Bissen beim Schlucken Richtung Speiseröhre"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-l",
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-constrictor-pharyngis-medius"
+   ],
+   "knochen": [
+    "os-hyoideum"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur",
+    "Schlundschnürer"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Konstriktoren",
+    "Schlundmuskulatur"
+   ]
+  },
+  {
+   "id": "constrictor-pharyngis-inferior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. constrictor pharyngis inferior",
+   "deutsch": "unterer Schlundschnürer",
+   "region": "Zunge und Rachen",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Linea obliqua der Cartilago thyroidea, Seitenrand der Cartilago cricoidea",
+    "**A:** Raphe pharyngis",
+    "**I:** Plexus pharyngeus (IX und X)",
+    "**Funktion:** verengt den Kehlkopfrachen und schiebt den Bissen in die Speiseröhre"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-r",
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-constrictor-pharyngis-inferior"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur",
+    "Schlundschnürer"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Konstriktoren",
+    "Schlundmuskulatur"
+   ]
+  },
+  {
+   "id": "constrictor-pharyngis-inferior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. constrictor pharyngis inferior",
+   "deutsch": "unterer Schlundschnürer",
+   "region": "Zunge und Rachen",
+   "seite": "links",
+   "kern": [
+    "**U:** Linea obliqua der Cartilago thyroidea, Seitenrand der Cartilago cricoidea",
+    "**A:** Raphe pharyngis",
+    "**I:** Plexus pharyngeus (IX und X)",
+    "**Funktion:** verengt den Kehlkopfrachen und schiebt den Bissen in die Speiseröhre"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-l",
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-constrictor-pharyngis-inferior"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur",
+    "Schlundschnürer"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Konstriktoren",
+    "Schlundmuskulatur"
+   ]
+  },
+  {
+   "id": "stylopharyngeus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. stylopharyngeus",
+   "deutsch": "",
+   "region": "Zunge und Rachen",
+   "seite": "rechts",
+   "kern": [
+    "**U:** mediale Seite des Proc. styloideus des Os temporale",
+    "**A:** Wand des Pharynx unter der Schleimhaut, einzelne Fasern am Hinterrand der Cartilago thyroidea",
+    "**I:** N. glossopharyngeus (IX)",
+    "**Funktion:** hebt und erweitert den Rachen beim Schlucken"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-stylopharyngeus"
+   ],
+   "knochen": [
+    "os-temporale-r"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator pharyngis"
+   ]
+  },
+  {
+   "id": "stylopharyngeus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. stylopharyngeus",
+   "deutsch": "",
+   "region": "Zunge und Rachen",
+   "seite": "links",
+   "kern": [
+    "**U:** mediale Seite des Proc. styloideus des Os temporale",
+    "**A:** Wand des Pharynx unter der Schleimhaut, einzelne Fasern am Hinterrand der Cartilago thyroidea",
+    "**I:** N. glossopharyngeus (IX)",
+    "**Funktion:** hebt und erweitert den Rachen beim Schlucken"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-stylopharyngeus"
+   ],
+   "knochen": [
+    "os-temporale-l"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator pharyngis"
+   ]
+  },
+  {
+   "id": "palatopharyngeus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. palatopharyngeus",
+   "deutsch": "",
+   "region": "Zunge und Rachen",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Gaumenaponeurose des weichen Gaumens",
+    "**A:** Hinterrand der Cartilago thyroidea und Seitenwand des Pharynx",
+    "**I:** Plexus pharyngeus (IX und X)",
+    "**Funktion:** hilft beim Schlucken; bildet den hinteren Gaumenbogen"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-r",
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-palatopharyngeus"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator pharyngis"
+   ]
+  },
+  {
+   "id": "palatopharyngeus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. palatopharyngeus",
+   "deutsch": "",
+   "region": "Zunge und Rachen",
+   "seite": "links",
+   "kern": [
+    "**U:** Gaumenaponeurose des weichen Gaumens",
+    "**A:** Hinterrand der Cartilago thyroidea und Seitenwand des Pharynx",
+    "**I:** Plexus pharyngeus (IX und X)",
+    "**Funktion:** hilft beim Schlucken; bildet den hinteren Gaumenbogen"
+   ],
+   "mehr": [
+    "**Gruppe:** Zungen- und Rachenmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-glossopharyngeus-l",
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-palatopharyngeus"
+   ],
+   "suchbegriffe": [
+    "Rachenmuskeln",
+    "Rachenmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus levator pharyngis"
+   ]
+  },
+  {
+   "id": "cricothyroideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. cricothyroideus",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Cartilago cricoidea",
+    "**A:** Vorderrand der Cartilago thyroidea",
+    "**I:** N. laryngeus superior (X): R. externus",
+    "**Funktion:** spannt die Stimmbänder, indem er Ring- und Schildknorpel gegeneinander kippt; der Ton wird höher"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-cricothyroideus"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Antikus",
+    "Anticus"
+   ]
+  },
+  {
+   "id": "cricothyroideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. cricothyroideus",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Cartilago cricoidea",
+    "**A:** Vorderrand der Cartilago thyroidea",
+    "**I:** N. laryngeus superior (X): R. externus",
+    "**Funktion:** spannt die Stimmbänder, indem er Ring- und Schildknorpel gegeneinander kippt; der Ton wird höher"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-cricothyroideus"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Antikus",
+    "Anticus"
+   ]
+  },
+  {
+   "id": "cricoarytenoideus-posterior-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. cricoarytenoideus posterior",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Rückfläche der Lamina cartilaginis cricoideae",
+    "**A:** Proc. muscularis der Cartilago arytenoidea",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** öffnet die Stimmritze, als einziger Kehlkopfmuskel. Fällt er auf beiden Seiten aus, droht Atemnot"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell um 4 mm nach unten und 6 mm nach vorn gerückt: In der Modellquelle schwebt der Muskel hinter Ring- und Stellknorpel.",
+   "quellen": [
+    "doccheck-musculus-cricoarytenoideus-posterior"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Postikus",
+    "Posticus",
+    "Musculus cricoarytaenoideus posterior",
+    "Stimmritzenöffner"
+   ],
+   "alltag": [
+    "Postikuslähmung"
+   ]
+  },
+  {
+   "id": "cricoarytenoideus-posterior-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. cricoarytenoideus posterior",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Rückfläche der Lamina cartilaginis cricoideae",
+    "**A:** Proc. muscularis der Cartilago arytenoidea",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** öffnet die Stimmritze, als einziger Kehlkopfmuskel. Fällt er auf beiden Seiten aus, droht Atemnot"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell um 4 mm nach unten und 6 mm nach vorn gerückt: In der Modellquelle schwebt der Muskel hinter Ring- und Stellknorpel.",
+   "quellen": [
+    "doccheck-musculus-cricoarytenoideus-posterior"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Postikus",
+    "Posticus",
+    "Musculus cricoarytaenoideus posterior",
+    "Stimmritzenöffner"
+   ],
+   "alltag": [
+    "Postikuslähmung"
+   ]
+  },
+  {
+   "id": "cricoarytenoideus-lateralis-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. cricoarytenoideus lateralis",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Arcus cartilaginis cricoideae",
+    "**A:** Proc. muscularis der Cartilago arytenoidea",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** nähert die Procc. vocales einander an und verengt so die Stimmritze"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell um 4 mm nach unten und 6 mm nach vorn gerückt: In der Modellquelle schwebt der Muskel hinter Ring- und Stellknorpel.",
+   "quellen": [
+    "doccheck-musculus-cricoarytenoideus-lateralis"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus cricoarytaenoideus lateralis"
+   ]
+  },
+  {
+   "id": "cricoarytenoideus-lateralis-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. cricoarytenoideus lateralis",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Arcus cartilaginis cricoideae",
+    "**A:** Proc. muscularis der Cartilago arytenoidea",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** nähert die Procc. vocales einander an und verengt so die Stimmritze"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Im 3D-Modell um 4 mm nach unten und 6 mm nach vorn gerückt: In der Modellquelle schwebt der Muskel hinter Ring- und Stellknorpel.",
+   "quellen": [
+    "doccheck-musculus-cricoarytenoideus-lateralis"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus cricoarytaenoideus lateralis"
+   ]
+  },
+  {
+   "id": "thyroarytenoideus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. thyroarytenoideus",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Innenfläche der Cartilago thyroidea",
+    "**A:** Pars externa: Proc. muscularis und Außenfläche der Cartilago arytenoidea. Pars interna (M. vocalis): Proc. vocalis. Pars thyroepiglottica: Seite der Epiglottis",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** Pars externa: verengt die Stimmritze. Pars interna: schließt sie ganz und stimmt die Spannung der Stimmlippen fein ab"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Das Modell zeigt Pars externa und Pars thyroepiglottica, nicht die Pars interna (M. vocalis).",
+   "quellen": [
+    "doccheck-musculus-thyroarytenoideus"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus thyroarytaenoideus",
+    "Musculus vocalis",
+    "Musculus thyroepiglotticus"
+   ]
+  },
+  {
+   "id": "thyroarytenoideus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. thyroarytenoideus",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Innenfläche der Cartilago thyroidea",
+    "**A:** Pars externa: Proc. muscularis und Außenfläche der Cartilago arytenoidea. Pars interna (M. vocalis): Proc. vocalis. Pars thyroepiglottica: Seite der Epiglottis",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** Pars externa: verengt die Stimmritze. Pars interna: schließt sie ganz und stimmt die Spannung der Stimmlippen fein ab"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "Das Modell zeigt Pars externa und Pars thyroepiglottica, nicht die Pars interna (M. vocalis).",
+   "quellen": [
+    "doccheck-musculus-thyroarytenoideus"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus thyroarytaenoideus",
+    "Musculus vocalis",
+    "Musculus thyroepiglotticus"
+   ]
+  },
+  {
+   "id": "arytenoideus-transversus",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. arytenoideus transversus",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "kern": [
+    "**U:** Rückfläche der einen Cartilago arytenoidea",
+    "**A:** dieselbe Fläche der Gegenseite",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** verengt den hinteren Teil der Stimmritze (Pars intercartilaginea) und hilft so, sie ganz zu schließen"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-r",
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-arytenoideus-transversus"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false,
+   "stichworte": [
+    "Musculus arytaenoideus transversus"
+   ]
+  },
+  {
+   "id": "aryepiglotticus-r",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. aryepiglotticus",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "rechts",
+   "kern": [
+    "**U:** Spitze der Cartilago arytenoidea, als Fortsetzung des M. arytenoideus obliquus",
+    "**A:** Plica aryepiglottica am Seitenrand der Epiglottis",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** verengt den Kehlkopfeingang beim Schlucken"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-r"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-aryepiglotticus"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false
+  },
+  {
+   "id": "aryepiglotticus-l",
+   "typ": "muskel",
+   "ebene": "muskeln",
+   "latein": "M. aryepiglotticus",
+   "deutsch": "",
+   "region": "Kehlkopfmuskeln",
+   "seite": "links",
+   "kern": [
+    "**U:** Spitze der Cartilago arytenoidea, als Fortsetzung des M. arytenoideus obliquus",
+    "**A:** Plica aryepiglottica am Seitenrand der Epiglottis",
+    "**I:** N. laryngeus recurrens (X): N. laryngeus inferior",
+    "**Funktion:** verengt den Kehlkopfeingang beim Schlucken"
+   ],
+   "mehr": [
+    "**Gruppe:** Kehlkopfmuskeln"
+   ],
+   "listen": [
+    {
+     "titel": "Nerv",
+     "ids": [
+      "n-vagus-l"
+     ],
+     "offen": true
+    }
+   ],
+   "hinweis": "",
+   "quellen": [
+    "doccheck-musculus-aryepiglotticus"
+   ],
+   "suchbegriffe": [
+    "Kehlkopfmuskeln",
+    "Kehlkopfmuskulatur"
+   ],
+   "im_skript": false
+  },
+  {
    "id": "ligg-sacroiliaca-anteriora-r",
    "typ": "band",
    "ebene": "baender",
@@ -55702,7 +57369,16 @@
    "mehr": [
     "**Ausfall:** Einseitige Lähmung: Beim Herausstrecken weicht die Zunge zur gelähmten Seite ab."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "genioglossus-r",
+      "hyoglossus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -55713,7 +57389,10 @@
     "Zungennerv"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "genioglossus-r",
+    "hyoglossus-r"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -55732,7 +57411,16 @@
    "mehr": [
     "**Ausfall:** Einseitige Lähmung: Beim Herausstrecken weicht die Zunge zur gelähmten Seite ab."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "genioglossus-l",
+      "hyoglossus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -55743,7 +57431,10 @@
     "Zungennerv"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "genioglossus-l",
+    "hyoglossus-l"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56107,7 +57798,19 @@
    "mehr": [
     "**Ausfall:** Das Auge steht nach außen und unten, das Oberlid hängt (**Ptosis**), die Pupille ist weit (**Mydriasis**)."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "rectus-superior-r",
+      "rectus-inferior-r",
+      "rectus-medialis-r",
+      "obliquus-inferior-r",
+      "levator-palpebrae-superioris-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -56119,7 +57822,13 @@
     "Okulomotorius"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "rectus-superior-r",
+    "rectus-inferior-r",
+    "rectus-medialis-r",
+    "obliquus-inferior-r",
+    "levator-palpebrae-superioris-r"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56139,7 +57848,19 @@
    "mehr": [
     "**Ausfall:** Das Auge steht nach außen und unten, das Oberlid hängt (**Ptosis**), die Pupille ist weit (**Mydriasis**)."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "rectus-superior-l",
+      "rectus-inferior-l",
+      "rectus-medialis-l",
+      "obliquus-inferior-l",
+      "levator-palpebrae-superioris-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -56151,7 +57872,13 @@
     "Okulomotorius"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "rectus-superior-l",
+    "rectus-inferior-l",
+    "rectus-medialis-l",
+    "obliquus-inferior-l",
+    "levator-palpebrae-superioris-l"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56171,7 +57898,15 @@
     "Schwächster Hirnnerv mit dem längsten intrakraniellen Verlauf.",
     "**Ausfall:** schräg stehende Doppelbilder, vor allem beim Blick nach nasal und unten; der Kopf wird zur Gegenseite geneigt"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obliquus-superior-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -56182,7 +57917,9 @@
     "Augenmuskelnerv"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "obliquus-superior-r"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56202,7 +57939,15 @@
     "Schwächster Hirnnerv mit dem längsten intrakraniellen Verlauf.",
     "**Ausfall:** schräg stehende Doppelbilder, vor allem beim Blick nach nasal und unten; der Kopf wird zur Gegenseite geneigt"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "obliquus-superior-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -56213,7 +57958,9 @@
     "Augenmuskelnerv"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "obliquus-superior-l"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56233,7 +57980,15 @@
     "**Ausfall:** Das Auge schielt nach innen, Doppelbilder vor allem beim Blick nach lateral.",
     "Wird wegen seines langen Verlaufs an der Schädelbasis bei Schädelbasisbrüchen häufig geschädigt."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "rectus-lateralis-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -56245,7 +58000,9 @@
     "Abduzens"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "rectus-lateralis-r"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56265,7 +58022,15 @@
     "**Ausfall:** Das Auge schielt nach innen, Doppelbilder vor allem beim Blick nach lateral.",
     "Wird wegen seines langen Verlaufs an der Schädelbasis bei Schädelbasisbrüchen häufig geschädigt."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "rectus-lateralis-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -56277,7 +58042,9 @@
     "Abduzens"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "rectus-lateralis-l"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56361,7 +58128,19 @@
     "**Parasympathisch:** Ohrspeicheldrüse",
     "**Ausfall:** Der Würgereflex fehlt, der Geschmack im hinteren Zungendrittel ist aufgehoben und das Gaumensegel weicht zur gesunden Seite ab."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "constrictor-pharyngis-superior-r",
+      "constrictor-pharyngis-medius-r",
+      "constrictor-pharyngis-inferior-r",
+      "stylopharyngeus-r",
+      "palatopharyngeus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -56372,7 +58151,13 @@
     "Zungen-Rachen-Nerv"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "constrictor-pharyngis-superior-r",
+    "constrictor-pharyngis-medius-r",
+    "constrictor-pharyngis-inferior-r",
+    "stylopharyngeus-r",
+    "palatopharyngeus-r"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56394,7 +58179,19 @@
     "**Parasympathisch:** Ohrspeicheldrüse",
     "**Ausfall:** Der Würgereflex fehlt, der Geschmack im hinteren Zungendrittel ist aufgehoben und das Gaumensegel weicht zur gesunden Seite ab."
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "constrictor-pharyngis-superior-l",
+      "constrictor-pharyngis-medius-l",
+      "constrictor-pharyngis-inferior-l",
+      "stylopharyngeus-l",
+      "palatopharyngeus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "",
    "quellen": [
     "zusammenfassung"
@@ -56405,7 +58202,13 @@
     "Zungen-Rachen-Nerv"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "constrictor-pharyngis-superior-l",
+    "constrictor-pharyngis-medius-l",
+    "constrictor-pharyngis-inferior-l",
+    "stylopharyngeus-l",
+    "palatopharyngeus-l"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56428,7 +58231,24 @@
     "Der **N. laryngeus recurrens** schlingt sich links um den Aortenbogen, rechts um die A. subclavia, und läuft zwischen Luft- und Speiseröhre zum Kehlkopf zurück.",
     "**Schädigung:** Gaumensegellähmung; bei Lähmung des N. laryngeus recurrens Heiserkeit, beidseits Atemnot"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "constrictor-pharyngis-superior-r",
+      "constrictor-pharyngis-medius-r",
+      "constrictor-pharyngis-inferior-r",
+      "palatopharyngeus-r",
+      "cricothyroideus-r",
+      "cricoarytenoideus-posterior-r",
+      "cricoarytenoideus-lateralis-r",
+      "thyroarytenoideus-r",
+      "arytenoideus-transversus",
+      "aryepiglotticus-r"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "In der Modellquelle gehören die Äste am Magen alle zum rechten N. vagus. Der N. laryngeus recurrens ist dort nicht enthalten.",
    "quellen": [
     "zusammenfassung"
@@ -56441,7 +58261,18 @@
     "Parasympathikus"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "constrictor-pharyngis-superior-r",
+    "constrictor-pharyngis-medius-r",
+    "constrictor-pharyngis-inferior-r",
+    "palatopharyngeus-r",
+    "cricothyroideus-r",
+    "cricoarytenoideus-posterior-r",
+    "cricoarytenoideus-lateralis-r",
+    "thyroarytenoideus-r",
+    "arytenoideus-transversus",
+    "aryepiglotticus-r"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -56464,7 +58295,24 @@
     "Der **N. laryngeus recurrens** schlingt sich links um den Aortenbogen, rechts um die A. subclavia, und läuft zwischen Luft- und Speiseröhre zum Kehlkopf zurück.",
     "**Schädigung:** Gaumensegellähmung; bei Lähmung des N. laryngeus recurrens Heiserkeit, beidseits Atemnot"
    ],
-   "listen": [],
+   "listen": [
+    {
+     "titel": "Versorgt direkt",
+     "ids": [
+      "constrictor-pharyngis-superior-l",
+      "constrictor-pharyngis-medius-l",
+      "constrictor-pharyngis-inferior-l",
+      "palatopharyngeus-l",
+      "cricothyroideus-l",
+      "cricoarytenoideus-posterior-l",
+      "cricoarytenoideus-lateralis-l",
+      "thyroarytenoideus-l",
+      "arytenoideus-transversus",
+      "aryepiglotticus-l"
+     ],
+     "offen": true
+    }
+   ],
    "hinweis": "In der Modellquelle gehören die Äste am Magen alle zum rechten N. vagus. Der N. laryngeus recurrens ist dort nicht enthalten.",
    "quellen": [
     "zusammenfassung"
@@ -56477,7 +58325,18 @@
     "Parasympathikus"
    ],
    "im_skript": false,
-   "gebiet": [],
+   "gebiet": [
+    "constrictor-pharyngis-superior-l",
+    "constrictor-pharyngis-medius-l",
+    "constrictor-pharyngis-inferior-l",
+    "palatopharyngeus-l",
+    "cricothyroideus-l",
+    "cricoarytenoideus-posterior-l",
+    "cricoarytenoideus-lateralis-l",
+    "thyroarytenoideus-l",
+    "arytenoideus-transversus",
+    "aryepiglotticus-l"
+   ],
    "gebiet_schwach": [],
    "konstruiert": false
   },
@@ -57681,7 +59540,7 @@
    ],
    "mehr": [],
    "listen": [],
-   "hinweis": "Im 3D-Modell: Schildknorpel, Ringknorpel und Kehldeckel; Stellknorpel, Muskeln und Bänder des Kehlkopfs fehlen.",
+   "hinweis": "Im 3D-Modell: Schildknorpel, Ringknorpel, Stellknorpel und Kehldeckel; die Muskeln stehen auf der Muskelebene, die Bänder des Kehlkopfs fehlen.",
    "quellen": [
     "doccheck-larynx"
    ],
@@ -57689,6 +59548,8 @@
     "Kehlkopf",
     "Schildknorpel",
     "Ringknorpel",
+    "Stellknorpel",
+    "Aryknorpel",
     "Kehldeckel",
     "Epiglottis"
    ],
