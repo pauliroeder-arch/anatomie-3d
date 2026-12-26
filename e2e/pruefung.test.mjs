@@ -1335,6 +1335,30 @@ test("Eigene Fragen: aufschreiben, ändern, löschen und zurückholen; nach dem 
   sauber(g);
 });
 
+test("Eigene Fragen: Wer beim Schreiben eine andere antippt, verliert nichts", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, {});
+  const { seite } = g;
+  await oeffneFragen(seite);
+  const zeile = (text) => seite.locator(".eigene-liste button", { hasText: text });
+  const wert = (id) => seite.locator(id).inputValue();
+  await schreibeFrage(seite, "Was ist der Kreuzbandriss?", "Knie");
+  await seite.locator("#eigene-frage").fill("Was zieht durch den Karpaltunnel?");
+  await zeile("Kreuzband").click(); // die neue Frage war noch nicht gespeichert
+  assert.equal(await wert("#eigene-frage"), "Was ist der Kreuzbandriss?");
+  assert.equal(await seite.locator("#eigene-status").innerText(), "Deine andere Frage ist gespeichert.");
+  assert.equal(await zeile("Karpaltunnel").count(), 1);
+
+  await seite.locator("#eigene-antwort").fill("Knie, vorderes und hinteres");
+  await zeile("Kreuzband").click(); // schon offen: Die Änderung bleibt stehen
+  assert.equal(await wert("#eigene-antwort"), "Knie, vorderes und hinteres");
+  await seite.locator("#eigene-neu").click();
+  assert.equal(await wert("#eigene-frage"), "", "Platz für eine neue");
+  await zeile("Kreuzband").click();
+  assert.equal(await wert("#eigene-antwort"), "Knie, vorderes und hinteres", "auch die Änderung ist gespeichert");
+  assert.equal(await seite.locator(".eigene-liste button").count(), 2, "nichts doppelt");
+  sauber(g);
+});
+
 test("Eigene Fragen im Gespräch: Stichworte erst auf Tipp, eigenes Urteil, ganzes Modell; zählt nicht als Kernbegriff", { timeout: 150_000 }, async (t) => {
   const g = await oeffne(t, {});
   const { seite } = g;

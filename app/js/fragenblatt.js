@@ -23,6 +23,7 @@ export function erstelleFragenblatt({ dokument, fortschritt }) {
     Object.assign(f, { id, rows: zeilen, maxLength: laenge, placeholder: name });
     f.setAttribute("aria-label", name);
     f.addEventListener("input", () => {
+      geaendert = true;
       melde("");
       zeigeTasten();
     });
@@ -42,6 +43,7 @@ export function erstelleFragenblatt({ dokument, fortschritt }) {
   const bereichTasten = Object.entries(STOFF_TEXT).map(([id, text]) => {
     const b = taste("", text, () => {
       bereich = bereich === id ? null : id;
+      geaendert = true;
       zeigeTasten();
     });
     b.dataset.bereich = id;
@@ -54,6 +56,7 @@ export function erstelleFragenblatt({ dokument, fortschritt }) {
   const sichern = taste("termin-sichern", "Frage speichern", speichere, "eigene-sichern");
   const loeschen = taste("heute-leise", "Frage löschen", loesche, "eigene-loeschen");
   const neu = taste("heute-leise", "Neue Frage", () => {
+    if (!sichereAngefangenes()) return;
     leere();
     melde("");
     frage.focus();
@@ -68,35 +71,50 @@ export function erstelleFragenblatt({ dokument, fortschritt }) {
 
   let offen = null; // Kennung der Frage, die gerade geändert wird
   let bereich = null;
+  let geaendert = false; // steht etwas in den Feldern, das noch nicht gespeichert ist?
   const melde = (text) => (status.textContent = text);
   function leere() {
     offen = null;
     bereich = null;
     frage.value = "";
     antwort.value = "";
+    geaendert = false;
     zeichne();
+  }
+  /** Vor dem Wechsel zu einer anderen Frage: Angefangenes speichern. → false, wenn die Liste voll ist (dann bleibt es stehen). */
+  function sichereAngefangenes() {
+    return !geaendert || !frage.value.trim() || speichere();
   }
   function speichere() {
     const vorher = fragenVon(fortschritt.heute()).length;
-    if (offen === null && vorher >= MAX_FRAGEN) return melde(`Mehr als ${MAX_FRAGEN} Fragen passen nicht. Lösche erst eine alte.`);
+    if (offen === null && vorher >= MAX_FRAGEN) {
+      melde(`Mehr als ${MAX_FRAGEN} Fragen passen nicht. Lösche erst eine alte.`);
+      return false;
+    }
     fortschritt.setzeFrage({ id: offen ?? undefined, frage: frage.value, antwort: antwort.value, bereich });
     leere();
     melde("Gespeichert. Sie kommt in deinen nächsten Gesprächen dran.");
+    return true;
   }
   /** Der Text bleibt im Feld stehen: Noch einmal speichern holt eine versehentlich gelöschte Frage zurück. */
   function loesche() {
     fortschritt.loescheFrage(offen);
     offen = null;
+    geaendert = false;
     zeichne();
     melde("Gelöscht. Mit „Frage speichern“ holst du sie zurück.");
     sichern.focus({ preventScroll: true });
   }
   function oeffne(f) {
+    if (f.id === offen && geaendert) return frage.focus({ preventScroll: true }); // sie ist schon offen, die Änderung bleibt stehen
+    const angefangen = geaendert && Boolean(frage.value.trim());
+    if (!sichereAngefangenes()) return;
+    geaendert = false;
     offen = f.id;
     bereich = f.bereich;
     frage.value = f.frage;
     antwort.value = f.antwort;
-    melde("");
+    melde(angefangen ? "Deine andere Frage ist gespeichert." : "");
     zeichne();
     frage.focus({ preventScroll: true });
     feld.scrollIntoView?.({ block: "nearest" });

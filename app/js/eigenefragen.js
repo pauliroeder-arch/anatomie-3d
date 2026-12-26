@@ -42,6 +42,9 @@ export const fragenVon = (heute) => (heute?.fragen ?? []).filter((f) => !f.weg).
 
 const mitFragen = (heute, fragen) => ({ ...structuredClone(heute), fragen: normalisiereFragen(fragen) });
 
+/** Jünger als die alte Fassung, auch wenn die auf einem Gerät mit vorgehender Uhr entstand: Sonst käme sie beim Abgleich zurück. */
+const nach = (alt, id, ms) => Math.max(ms, (alt.find((f) => f.id === id)?.z ?? 0) + 1);
+
 /** Frage anlegen (ohne `id`) oder ändern. Leere Fragen und neue bei voller Liste ändern nichts (dasselbe Objekt zurück). */
 export function setzeFrage(heute, { id, frage, antwort = "", bereich = null }, ms) {
   const alt = heute.fragen ?? [];
@@ -49,13 +52,13 @@ export function setzeFrage(heute, { id, frage, antwort = "", bereich = null }, m
   if (!alsFrage(frage) || (!da && fragenVon(heute).length >= MAX_FRAGEN)) return heute;
   let neu = id;
   if (!da) for (let n = 0; !neu || alt.some((f) => f.id === neu); n++) neu = `${Math.round(ms).toString(36)}-${n}`;
-  return mitFragen(heute, [...alt.filter((f) => f.id !== neu), { id: neu, frage, antwort, bereich, z: ms }]);
+  return mitFragen(heute, [...alt.filter((f) => f.id !== neu), { id: neu, frage, antwort, bereich, z: nach(alt, neu, ms) }]);
 }
 
 export function loescheFrage(heute, id, ms) {
   const alt = heute.fragen ?? [];
   if (!alt.some((f) => f.id === id && !f.weg)) return heute;
-  return mitFragen(heute, [...alt.filter((f) => f.id !== id), { id, weg: true, z: ms }]);
+  return mitFragen(heute, [...alt.filter((f) => f.id !== id), { id, weg: true, z: nach(alt, id, ms) }]);
 }
 
 /** Gespräche für den Plan aus pruefung.js. `bereiche`: Menge der Bereiche im Stoff (null: alles); ohne Bereich passt eine Frage immer. */

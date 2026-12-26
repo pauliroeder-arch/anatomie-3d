@@ -19,6 +19,14 @@ test("Speichern: neue Frage, ändern, löschen; das alte Objekt bleibt, wie es w
   assert.deepEqual(fragenVon(loescheFrage(b, f.id, 3000)), []);
 });
 
+test("Ändern und Löschen gelten auch, wenn die alte Fassung von einem Gerät mit vorgehender Uhr stammt", () => {
+  const dort = setzeFrage(heuteLeer(), { frage: "Alt" }, 9_000);
+  const [{ id }] = fragenVon(dort);
+  const neu = setzeFrage(dort, { id, frage: "Neu" }, 5_000);
+  assert.deepEqual(vereinigeFragen(neu.fragen, dort.fragen).map((f) => f.frage), ["Neu"]);
+  assert.deepEqual(fragenVon({ fragen: vereinigeFragen(loescheFrage(neu, id, 5_001).fragen, neu.fragen) }), []);
+});
+
 test("Leere Frage und zu viele Fragen ändern nichts; zu Langes wird gekürzt", () => {
   const h = heuteLeer();
   assert.equal(setzeFrage(h, { frage: "   " }, 1), h);
