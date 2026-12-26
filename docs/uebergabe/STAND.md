@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 26.12.2026, 4:45 Uhr (live ist `ab02ff2`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 26.12.2026, 5:45 Uhr (live ist `ab02ff2`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -41,7 +41,14 @@ Wünsche vom 25.12.: „Kannst du die Website/App unslopen, es sieht mir noch bi
 - **Karpaltunnel und Skalenuslücke im Prüfungsgespräch** (`app/js/raumfragen.js`, `89c8a4c`): gefragt und gezeigt wird nur, was im Modell stimmt. Karpaltunnel: nur der Inhalt, das Retinaculum flexorum ist ausgeblendet (sitzt in der Vorlage zu weit oben) und steht in der Auflösung. Skalenuslücke: nur die Grenzen, der Plexus steht in der Auflösung.
 - **Knochen einsetzen** (Entwurf `2026-12-26-knochen-einsetzen-design.md`, `app/js/wurzel.js`, `wurzelblatt.js`, `d728b0a`): drittes Spiel im Körper-Puzzle. Hand- oder Fußwurzel ist blass, man tippt den Platz des gefragten Knochens an; Hinweise zur Richtung, Verpatztes kommt einmal wieder, bei der Hand am Ende die Merksprüche der Karten.
 - **Quiz, Nervenfrage** (`app/js/nervname.js`, `kernwert.js`, `5cc59b2`): zwölf Muskeln mehr mit Antwortknöpfen (161 statt 149), keine abgeschnittene Antwort „N. medianus bzw“ mehr, Stamm oder Ast des gefragten Nervs ist nie die falsche Antwort.
-- **Geprüft:** Kandidat ist `d728b0a`, npm 853/853, Python 614/614 (auf `89c8a4c`, seither unverändert); der volle Browserlauf (64 Dateien) läuft, erst danach fragen. Rückfall: `5ba10ea` (ohne Bewegungskette, neue Räume, Nervenfrage und Einsetzen), dort waren 30 von 62 Dateien durch und grün, dann abgebrochen. Vorher rot und behoben: Startblatt der Prüfung auf kleinen iPhones zu hoch (2, `5ba10ea`), `weiblich.test.mjs` nach einem Ladefehler (11, `47fb10f`).
+- **Geprüft:** Kandidat ist **`d728b0a`** (genau dieser Stand geht live, nicht der Branch). npm 853/853, Python 614/614 (auf `89c8a4c`, seither unverändert), voller Browserlauf 64 Dateien, 849 Tests: 848 grün, einer rot („Tiefer Muskel: … Doppeltipp“ in `antwortarten`, Zeitüberschreitung bei ausgelastetem Rechner); derselbe Test einzeln viermal grün und die ganze Datei auf freiem Rechner 36/36. Probebau: 22 Dateien, Seite 1.980.804 Bytes, alle Modelle passen zu ihren Prüfsummen. Rückfall: `5ba10ea`. Vorher rot und behoben: Startblatt der Prüfung auf kleinen iPhones zu hoch (2, `5ba10ea`), `weiblich.test.mjs` nach einem Ladefehler (11, `47fb10f`). Auf einem echten iPhone ungetestet.
+
+### Nächstes Paket (im Branch, nicht in `d728b0a`)
+- **Hör-Runde** (`app/js/hoerrunde.js`, `hoerblatt.js`, `2573855`): Fragen und Antworten nur zum Hören, mit Denkpause. Dazu behoben: `viewer.setzeKameraZustand` landete nach einem abgebrochenen Flug 1 cm daneben.
+- **Karten ohne „Abschnitt 4“-Verweise** (`app/js/text.js`, `ohneVerweis`, `36af47a`): nur in der Anzeige, die Inhalte bleiben gleich.
+- **Eigene Fragen:** Angefangenes bleibt beim Wechsel der App oder des Blatts erhalten (`6c4029b`).
+- **36 neue Gefäße** (Entwurf `2026-12-26-mehr-gefaesse-design.md`, `e5aed06`): Herzkranzgefäße, Aa. intercostales, thoracica interna, epigastricae, Truncus coeliacus und Mesenterialgefäße, Nierengefäße, Pfortader, Azygos, Schulterarterien, A. facialis, A. temporalis superficialis und mehr. Lage nachgemessen und wo nötig korrigiert, auch der N. pudendus (läuft jetzt im Alcock-Kanal). Neue Modelle liegen schon als Assets beim Artifact, die Seite dort ist unverändert.
+- **Geprüft:** npm 872/872, Python nur Gefäße und Nerven 86/86, Browser nur `hoerrunde`, `gefaesse` und „Eigene Fragen“. **Vor der nächsten Freigabe:** voller Browser- und Python-Lauf.
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
@@ -190,8 +197,8 @@ Letzter Gesamttest am 22.12.: npm **379/379**, e2e **358/361**. Rot, aber schon 
 Muskelfasern (Version 3), leerer Rand in der iPhone-App und Recherche der tastbaren Strukturen sind erledigt und live (22.12.).
 
 ## 📋 Geplant (noch nicht begonnen)
-0. [ ] **Startbildschirm** (Wunsch vom 25.12.): Am Anfang wählt man, was man machen will: **Anatomiemodell**, **Quiz und Üben**, **Erklärungen**. Unter „Erklärungen“ Abläufe wie kleine Videos: Funktionen einzelner Organe, Proteinsynthese und Ähnliches. Inhalte nur aus belegten Quellen oder dem Skript. **Entwurf mit Bild:** `docs/superpowers/specs/2026-12-25-startbildschirm-design.md`, wartet auf die Wahl A oder B; erst danach bauen. Der fertige Reflex (`?physio`) wird der erste Film. Hebt „keine Videos“ in Punkt 2 auf, soweit es animierte Abläufe sind.
-   - **Lücken für die mündliche Prüfung** (`docs/recherche/2026-12-25-luecken-muendliche-pruefung.md`): Nervenverlauf und fünf Räume sind gebaut; offen sind Karpaltunnel und Skalenuslücke (erst Retinaculum flexorum und Plexus brachialis im Modell richtigstellen) ; Wirbelsäule und die Karten von Th12 und L1 bis L5 sind gebaut (siehe „Nächstes Paket“).
+0. [x] **Startbildschirm** und „Erklärungen“ (Wunsch vom 25.12.), live 25.12.
+   - **Lücken für die mündliche Prüfung** (`docs/recherche/2026-12-25-luecken-muendliche-pruefung.md`): Nervenverlauf, sieben Räume (auch Karpaltunnel und Skalenuslücke), Wirbelsäule und die Karten von Th12 und L1 bis L5 sind gebaut (siehe „Nächstes Paket“).
 1. [x] **Fall-Modus**, live 22.12. Offen: Ein fachliches Gegenlesen der Fälle ist nirgends vermerkt.
 2. [ ] **Physiologie (P14):** Lektionen direkt am 3D-Modell, keine Videos. Reihenfolge: Muskel & Nerv, Herz-Kreislauf, Atmung. Zuerst mein Physiologie-Skript sichten, ich muss es noch bereitstellen.
 3. [x] **Haut-Ebene und Tast-Übung** (P11), live 22.12.
