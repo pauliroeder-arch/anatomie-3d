@@ -57,12 +57,29 @@ for (const [name, b, h] of GERAETE) {
     assert.equal(await seite.locator(".winkel-ebene .w-ende").innerText(), "125°");
     const rahmen = await seite.locator(".winkel-ebene .w-ende").boundingBox();
     assert.ok(rahmen && rahmen.x >= 0 && rahmen.y >= 0, "Beschriftung im Fenster");
+    // Ebene und Achse als Satz; die Achse steht als Linie am Gelenk, ihr Name frei im Bild
+    assert.match(text, /In der Sagittalebene um die Transversalachse/);
+    await seite.locator(".winkel-ebene[data-da]").waitFor({ state: "attached" });
+    assert.equal(await seite.locator(".w-achse-name").innerText(), "Transversalachse");
+    const [name, zahl] = [await seite.locator(".w-achse-name").boundingBox(), await seite.locator(".w-ende").boundingBox()];
+    assert.ok(name.x >= 0 && name.x + name.width <= b, `Name im Bild: ${JSON.stringify(name)}`);
+    assert.ok(name.x + name.width <= zahl.x || zahl.x + zahl.width <= name.x || name.y + name.height <= zahl.y || zahl.y + zahl.height <= name.y, "Name und Winkel überdecken sich nicht");
     // Quellen antippbar
     await karte(seite).locator(".bw-quellen summary").click();
     assert.ok((await karte(seite).locator(".bw-quellen a[href^='https://']").count()) >= 3);
     assert.deepEqual(konsolenfehler, []);
   });
 }
+
+test("Schräge Achse im unteren Sprunggelenk: keine Linie, kein Satz; die Ebene steht in der Unterzeile", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.bewegung.oeffne("usg-supination"));
+  await karte(seite).waitFor();
+  await seite.locator(".winkel-ebene").waitFor({ state: "attached" });
+  assert.equal(await seite.locator(".w-achse, .bw-achse").count(), 0);
+  assert.match(await karte(seite).locator(".untertitel").innerText(), /Frontalebene/);
+  assert.deepEqual(konsolenfehler, []);
+});
 
 test("Suche „Knieflexion“ öffnet die Bewegung mit 140° und Spanne 130–160°", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);

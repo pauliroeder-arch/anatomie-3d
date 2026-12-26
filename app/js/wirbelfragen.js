@@ -25,7 +25,8 @@ export function genannteAbschnitte(antwort) {
   return [...da];
 }
 
-const ergebnis = (getroffen, fehlt, noetig) => {
+/** Ergebnis wie bei `bewerteListe`: `noetig` = so viele genügen. */
+export const ergebnis = (getroffen, fehlt, noetig) => {
   const sicher = getroffen.length >= noetig;
   return {
     getroffen: getroffen.map((e) => ({ begriff: e.name, pflicht: true })), fehlt: sicher ? [] : fehlt.map((e) => ({ begriff: e.name })),

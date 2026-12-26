@@ -57,6 +57,15 @@ export function abbildung(o, u, v) {
 /** Bildschirmpunkt eines Punkts (x, y) der Einheitsebene. */
 export const aufBildschirm = (m, p) => ({ x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f });
 
+/** Die beiden Enden der Achse auf dem Bildschirm und das Ende für ihren Namen: das weiter von `meide` entfernte. `bisher` (0/1) bleibt,
+ *  solange das andere nicht deutlich besser liegt, sonst spränge der Name beim Drehen. null, wenn man genau an ihr entlang schaut. */
+export function achsEnde(enden, meide, bisher = null) {
+  if (Math.hypot(enden[0].x - enden[1].x, enden[0].y - enden[1].y) < 36) return null;
+  const frei = enden.map((p) => Math.min(...meide.map((m) => Math.hypot(p.x - m.x, p.y - m.y))));
+  const besser = frei[0] >= frei[1] ? 0 : 1;
+  return bisher === null || frei[besser] > frei[bisher] * 1.35 ? besser : bisher;
+}
+
 // ---------- Overlay (DOM) ----------
 const SVG = "http://www.w3.org/2000/svg";
 export const STIL = `
@@ -70,12 +79,15 @@ export const STIL = `
 .winkel-ebene .w-null { stroke: rgb(236 242 248 / .8); stroke-width: 1.6; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
 .winkel-ebene .w-zeiger { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgb(143 208 245 / .9)); }
 .winkel-ebene .w-nabe { fill: #fff; filter: drop-shadow(0 0 5px rgb(143 208 245 / .9)); }
+.winkel-ebene .w-achse { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 16 5 1 5; filter: drop-shadow(0 0 3px rgb(8 14 18 / .8)); }
+.winkel-ebene .w-achse-name { position: absolute; transform: translate(-50%, -50%); padding: 2px 9px; border-radius: 999px; font: 600 13px/1.3 var(--ui); white-space: nowrap; color: var(--text, #eee8dc); background: rgb(22 30 36 / .82); }
 .winkel-ebene .w-ende { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 999px; font: 700 15px/1.2 var(--ui); font-variant-numeric: tabular-nums; color: var(--voll-text, #0d2838); background: var(--voll, #8fd0f5); box-shadow: 0 2px 10px rgb(4 10 16 / .5); white-space: nowrap; }
 .winkel-ebene .w-null-text { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 999px; font: 600 12px/1.3 var(--ui); color: var(--text, #eee8dc); background: rgb(22 29 36 / .7); white-space: nowrap; }
 `;
 
 /** Winkelmesser-Overlay im Container des Viewers. `viewer` braucht `container`, `bildschirmPosition(p)` und `beiBildZusatz(f)`.
- *  `zeige({ mitte: [x,y,z], ebene: {nullrichtung, richtung}, radius (m), grad, spanne, beschriftung })`. */
+ *  `zeige({ mitte: [x,y,z], ebene: {nullrichtung, richtung}, radius (m), grad, spanne, beschriftung, achse: { name, normale } })`;
+ *  ohne `grad` nur die Achse. */
 export function erstelleWinkelmesser({ viewer, dokument = document, still = () => false }) {
   let wurzel = null;
   let ab = null;
@@ -92,10 +104,15 @@ export function erstelleWinkelmesser({ viewer, dokument = document, still = () =
   const html = (klasse, text) => Object.assign(dokument.createElement("span"), { className: klasse, textContent: text });
   const plus = (p, r, w) => [p[0] + w[0] * r, p[1] + w[1] * r, p[2] + w[2] * r];
 
-  function baue(geo, beschriftung) {
+  function baue(geo, beschriftung, achse) {
     wurzel = Object.assign(dokument.createElement("div"), { className: "winkel-ebene" });
-    wurzel.dataset.winkel = String(geo.grad);
+    if (geo) wurzel.dataset.winkel = String(geo.grad);
     const svg = el("svg", "", { "aria-hidden": "true", focusable: "false" });
+    const achsLinie = achse ? el("line", "w-achse") : null;
+    const achsName = achse ? html("w-achse-name", achse.name) : null;
+    if (achse) (svg.append(achsLinie), wurzel.append(svg, achsName));
+    viewer.container.append(wurzel);
+    if (!geo) return { achsLinie, achsName };
     const g = el("g");
     const sektor = el("path", "w-fuell", { d: `M0 0L${geo.nullEnde.x} ${geo.nullEnde.y}${geo.bogen.replace(/^M[^A]*/, "")}Z` });
     const spur = el("path", "w-spur", { d: geo.bogen });
@@ -110,17 +127,17 @@ export function erstelleWinkelmesser({ viewer, dokument = document, still = () =
     const ende = html("w-ende", beschriftung);
     const nullText = html("w-null-text", "0°");
     wurzel.append(svg, ende, nullText);
-    viewer.container.append(wurzel);
-    return { g, bogen, zeiger, ende, nullText };
+    return { g, bogen, zeiger, ende, nullText, achsLinie, achsName };
   }
 
-  function zeige({ mitte, ebene, radius, grad, spanne = null, beschriftung = `${grad}°` }) {
+  function zeige({ mitte, ebene, radius, grad = null, spanne = null, beschriftung = `${grad}°`, achse = null }) {
     verberge();
-    const geo = winkelmesserGeometrie({ grad, spanne });
-    teile = baue(geo, beschriftung);
-    ziel = { mitte, ebene, radius, grad, geo };
+    const geo = grad === null ? null : winkelmesserGeometrie({ grad, spanne });
+    teile = baue(geo, beschriftung, achse);
+    ziel = { mitte, ebene, radius, grad, geo, achse, ende: null };
     ab = viewer.beiBildZusatz(aktualisiere);
     aktualisiere();
+    if (!geo) return void (wurzel.dataset.da = "ja");
     // Zeiger und Bogen laufen von 0° zum Wert (Feder mit kleinem Überschwinger); ohne Bewegung sofort
     setzeFortschritt(still() ? 1 : 0);
     if (!still()) animiere();
@@ -157,13 +174,18 @@ export function erstelleWinkelmesser({ viewer, dokument = document, still = () =
 
   function aktualisiere() {
     if (!wurzel || !ziel) return;
-    const { mitte, ebene, radius, grad } = ziel;
+    const { mitte, ebene, radius, grad, achse } = ziel;
     const rahmen = viewer.container.getBoundingClientRect();
     const bild = (p) => {
       const s = viewer.bildschirmPosition(p);
       return { x: s.x - rahmen.left, y: s.y - rahmen.top, sichtbar: s.sichtbar };
     };
     const o = bild(mitte);
+    if (!ziel.geo) {
+      setzeAchse(bild, [o]);
+      wurzel.style.visibility = o.sichtbar ? "visible" : "hidden";
+      return;
+    }
     const m = abbildung(o, bild(plus(mitte, radius, ebene.nullrichtung)), bild(plus(mitte, radius, ebene.richtung)));
     if (![m.a, m.b, m.c, m.d, m.e, m.f].every(Number.isFinite)) return;
     teile.g.setAttribute("transform", m.text);
@@ -173,7 +195,28 @@ export function erstelleWinkelmesser({ viewer, dokument = document, still = () =
     const n = aufBildschirm(m, punktAuf(0, R + 16));
     teile.nullText.style.left = `${n.x}px`;
     teile.nullText.style.top = `${n.y}px`;
+    if (achse) setzeAchse(bild, [ende, n]);
     wurzel.style.visibility = o.sichtbar || m.massstab > 0 ? "visible" : "hidden";
+  }
+
+  /** Achse als Linie durch den Drehpunkt; ihr Name steht am freieren Ende. */
+  function setzeAchse(bild, meide) {
+    const { mitte, radius, achse } = ziel;
+    const enden = [-1, 1].map((r) => bild(plus(mitte, r * radius, achse.normale)));
+    if (!enden.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))) return;
+    for (const [n, p] of [["1", enden[0]], ["2", enden[1]]]) (teile.achsLinie.setAttribute(`x${n}`, rund(p.x)), teile.achsLinie.setAttribute(`y${n}`, rund(p.y)));
+    ziel.ende = achsEnde(enden, meide, ziel.ende);
+    teile.achsName.hidden = ziel.ende === null;
+    if (ziel.ende === null) return;
+    // Der Name sitzt über das Ende hinaus, in Richtung der Linie, ohne sie zu verdecken, und bleibt im Bild
+    const p = enden[ziel.ende];
+    const q = enden[1 - ziel.ende];
+    const l = Math.hypot(p.x - q.x, p.y - q.y);
+    const [dx, dy] = [(p.x - q.x) / l, (p.y - q.y) / l];
+    const { offsetWidth: b, offsetHeight: h } = teile.achsName;
+    const weg = Math.min((b / 2 + 6) / Math.max(Math.abs(dx), 0.001), (h / 2 + 6) / Math.max(Math.abs(dy), 0.001));
+    teile.achsName.style.left = `${Math.min(viewer.container.clientWidth - b / 2 - 8, Math.max(b / 2 + 8, p.x + dx * weg))}px`;
+    teile.achsName.style.top = `${p.y + dy * weg}px`;
   }
 
   function verberge() {

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { R, abbildung, aufBildschirm, bogenPfad, punktAuf, teilstriche, winkelmesserGeometrie } from "../app/js/winkelmesser.js";
+import { R, abbildung, achsEnde, aufBildschirm, bogenPfad, punktAuf, teilstriche, winkelmesserGeometrie } from "../app/js/winkelmesser.js";
 
 test("Punkte auf dem Bogen: 0° ist (R,0), 90° ist (0,R)", () => {
   assert.deepEqual(punktAuf(0), { x: R, y: 0 });
@@ -39,4 +39,13 @@ test("Abbildung: Einheitsebene → Bildschirm (Drehung, Maßstab)", () => {
   const ende90 = aufBildschirm(m, punktAuf(90));
   assert.ok(Math.abs(ende90.x - 50) < 1e-6 && Math.abs(ende90.y - 100) < 1e-6);
   assert.match(m.text, /^matrix\(/);
+});
+
+test("Achse: Name am freieren Ende, springt nicht bei kleinen Drehungen, fehlt beim Blick genau entlang", () => {
+  const enden = [{ x: 0, y: 0 }, { x: 200, y: 0 }];
+  assert.equal(achsEnde(enden, [{ x: 180, y: 40 }]), 0);
+  assert.equal(achsEnde(enden, [{ x: 20, y: 40 }]), 1);
+  assert.equal(achsEnde(enden, [{ x: 110, y: 0 }], 1), 1, "kaum besser: bleibt");
+  assert.equal(achsEnde(enden, [{ x: 190, y: 0 }], 1), 0, "deutlich besser: wechselt");
+  assert.equal(achsEnde([{ x: 100, y: 100 }, { x: 110, y: 104 }], [{ x: 0, y: 0 }]), null);
 });

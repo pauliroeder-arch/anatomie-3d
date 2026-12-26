@@ -536,6 +536,44 @@ test("Bewegung: „Welche Muskeln arbeiten bei …?“ zählt Hauptmuskeln, Mits
   sauber(g);
 });
 
+test("Bewegung: danach Ebene und Achse, mit Rückfrage; die Achse steht erst nach der Antwort am Gelenk", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { zufall: 0 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator("[data-thema=querbeet]").click();
+  await seite.locator('[data-dauer="10"]').click();
+  await seite.locator("#pruefung-start").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  const art = () => seite.evaluate(() => window.__atlas.pruefung.aktuell()?.schritt.art ?? null);
+  for (let i = 0; i < 12 && (await art()) !== "gruppe"; i++) {
+    const erzaehlt = (await art()) === "erzaehlen";
+    await seite.locator("#pruefung-weiss-nicht").click();
+    if (!erzaehlt) await seite.locator("#pruefung-weiter").click();
+  }
+  await seite.locator("#pruefung-weiss-nicht").click();
+  await seite.locator("#pruefung-weiter").click();
+  assert.equal(await seite.locator("#pruefung-frage").innerText(), "In welcher Ebene läuft die Flexion im Hüftgelenk ab, und um welche Achse?");
+  assert.equal(await seite.locator(".w-achse").count(), 0, "die Achse verriete die Antwort");
+  await seite.locator("#pruefung-antwort").fill("in der sagittalen Ebene um die sagittale Achse");
+  await seite.locator("#pruefung-antworten").click();
+  assert.equal(await seite.locator("#pruefung-frage").innerText(), "Richtig. Und um welche Achse?");
+  assert.equal(await seite.locator(".w-achse").count(), 0);
+  await seite.locator("#pruefung-antwort").fill("Querachse");
+  await seite.locator("#pruefung-antworten").click();
+  assert.equal(await seite.locator("#pruefung-rueck .pruef-feld").getAttribute("data-sicher"), "ja");
+  assert.match(await seite.locator("#pruefung-rueck").innerText(), /Sagittalebene\s+Transversalachse/);
+  await seite.locator(".w-achse-name", { hasText: "Transversalachse" }).waitFor();
+  // Der Name liegt frei über dem Blatt, auch wenn die Kamera angekommen ist
+  await seite.waitForTimeout(1500);
+  const name = await seite.locator(".w-achse-name").boundingBox();
+  const blatt = await seite.locator("#pruefung").boundingBox();
+  assert.ok(name.x >= 0 && name.y >= 0 && (name.y + name.height <= blatt.y || name.x + name.width <= blatt.x), `Name ${JSON.stringify(name)}, Blatt ${JSON.stringify(blatt)}`);
+  await seite.locator("#pruefung-weiter").click();
+  await seite.locator("#pruefung-frage").waitFor();
+  assert.equal(await seite.locator(".winkel-ebene").count(), 0, "bei der nächsten Frage ist sie weg");
+  sauber(g);
+});
+
 test("Am Knochen: Tipp auf die Fläche zählt, danach ist das ganze Modell wieder da und ein Tipp wählt nichts", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { zufall: 0.3 }); // zeigen, erzählen, am Knochen zeigen
   const { seite } = g;

@@ -1,5 +1,6 @@
 // „Zählen Sie auf: Adduktoren.“ Muskelgruppen aus dem Skript frei aufzählen (Idee 8 der Recherche). Rein, ohne DOM.
 // Erkannt wird Wort für Wort, damit auch Diktiertes ohne Kommas zählt, dazu Kurzformen wie „Adductor longus, brevis, magnus“.
+import { achsSchritt } from "./achsen.js";
 import { normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
 import { grenze, schluessel } from "./pruefen.js";
@@ -54,7 +55,7 @@ export function bewegungsgruppen(bewegungen, strukturen) {
     const staemme = (ids) => ids.map((id) => nachId.get(id)).filter(Boolean).map((s) => stammname(s.latein));
     const mit = new Set(staemme(b.synergisten).filter((n) => !muskeln.has(n)));
     const gegen = new Set(staemme(b.antagonisten).filter((n) => !muskeln.has(n) && !mit.has(n)));
-    aus.push({ id: `gruppe:${b.id}`, titel: `${bewegungName(b)} ${ortVon(b)}`, frage: frageText(b), gelenk: b.gelenk, region: haupt[0].region, muskeln: [...muskeln.values()], mit, gegen, schluessel: haupt.map((s) => schluessel(s)) });
+    aus.push({ id: `gruppe:${b.id}`, titel: `${bewegungName(b)} ${ortVon(b)}`, frage: frageText(b), gelenk: b.gelenk, region: haupt[0].region, muskeln: [...muskeln.values()], mit, gegen, schluessel: haupt.map((s) => schluessel(s)), danach: achsSchritt(b) });
   }
   return aus;
 }

@@ -671,6 +671,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (!aufgedeckt && (!gruppe || (!lauf.rueck && !a.nachgehakt))) atlas.viewer?.zeigeRollen?.(null); // beim Nachhaken bleibt Genanntes an
     else if (gruppe && lauf.rueck) zeigeGenannte(a.schritt, a.schritt.erkenne(lauf.rueck.antwort), true);
     if (a.schritt.sicht) zeigeGelenk(a);
+    if (a.schritt.bewegung && lauf.rueck) atlas.bewegung?.zeigeAchse?.(a.schritt.bewegung);
+    else atlas.bewegung?.verbergeAchse?.();
     if (!lauf.rueck) {
       if (gruppe) zeigeGruppe(a);
       if (a.schritt.art === "vergleich") zeigePaar(a);
@@ -1013,6 +1015,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     verlasseKnochen();
     verlasseHaut();
     verlasseGelenk();
+    atlas.bewegung?.verbergeAchse?.();
     zeigen.abbrechen();
     gibTippsFrei();
     stoppeSprache();
@@ -1143,6 +1146,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     verlasseKnochen();
     verlasseHaut();
     verlasseGelenk();
+    atlas.bewegung?.verbergeAchse?.();
     zeigen.abbrechen();
     gibTippsFrei();
     stoppeSprache();

@@ -400,6 +400,24 @@ test("Nachhaken beim Aufzählen und bei Listen: beide Versuche zählen als eine 
   assert.deepEqual([r.sicher, r.felder[0].nachgehakt], [true, true]);
 });
 
+test("Nach der Bewegung kommen Ebene und Achse; die Rückfrage nennt, was fehlt; Quelle ist die Achsen-Seite", () => {
+  const namen = baueMuskelnamen(strukturen);
+  const bewegungen = normalisiereBewegungen(JSON.parse(readFileSync(new URL("../app/data/bewegungen.json", import.meta.url))));
+  const gruppen = bewegungsgruppen(bewegungen, strukturen);
+  const gespraech = (id) => { const gruppe = gruppen.find((x) => x.id === `gruppe:${id}`); return gruppenGespraech(gruppe, (text) => erkenneMuskeln(text, gruppe, namen)); };
+  assert.deepEqual(gespraech("knie-flexion").schritte.map((x) => x.id), ["gruppe", "achse"]);
+  assert.deepEqual(gespraech("usg-supination").schritte.map((x) => x.id), ["gruppe"], "schräge Achse: keine Frage");
+  const g = laufe([gespraech("huefte-abduktion")]);
+  g.weissNicht();
+  g.weiter();
+  assert.equal(g.antworte("Sagittalebene, Sagittalachse").nachhaken, true);
+  assert.equal(g.aktuell().schritt.frage, "Richtig. Und in welcher Ebene?");
+  const r = g.antworte("Frontalebene");
+  assert.deepEqual([r.sicher, r.felder[0].nachgehakt], [true, true]);
+  assert.match(r.felder[0].karte.quellen[0].titel, /Körperachse/);
+  assert.equal(loesung(g.aktuell().struktur, gespraech("knie-flexion").schritte[1])[0].text, "Sagittalebene, Transversalachse");
+});
+
 test("Zugabe: höchstens drei verpatzte Teilfragen, nur das Fehlende, ohne Einfluss auf die Wertung", () => {
   const g = laufe([psoasPlan()]);
   g.antworte("Psoas major");

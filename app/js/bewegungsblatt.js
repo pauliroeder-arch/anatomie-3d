@@ -5,6 +5,7 @@ import {
   kapitelBewegungen, normalisiereBewegungen, normwertChips, normwertRichtig, rolleVon, rollenVon, schluesselNachRolle, schluesselVon, sucheBewegungen,
   bewerteMuskeln,
 } from "./bewegung.js";
+import { achseVon } from "./achsen.js";
 import { anzeigeName, erstelleZeigen } from "./zeigen.js";
 import { schluessel as strukturSchluessel } from "./pruefen.js";
 import { STIL as WINKEL_STIL, erstelleWinkelmesser } from "./winkelmesser.js";
@@ -35,11 +36,13 @@ const STIL = `
 .bw-zahl { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; margin: 10px 0 2px; }
 .bw-gross { font: 700 40px/1 var(--ui); letter-spacing: -.02em; color: var(--an); font-variant-numeric: tabular-nums; }
 .bw-spanne { color: var(--text); font-size: 15px; font-weight: 600; }
+.bw-achse { margin: 6px 0 0; font-size: 15px; }
+.bw-achse strong { font-weight: 600; }
 .bw-leise { color: var(--leise); font-size: 14px; margin: 4px 0 0; }
 .bw-ohne { margin: 10px 0 2px; padding: 8px 12px; border-radius: 14px; background: var(--glas-hell); color: var(--leise); font-size: 14.5px; }
-.bw-legende { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
-.bw-legende li { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 11px 0 8px; border-radius: 999px; background: var(--glas-hell); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
-.bw-farbe { flex: none; width: 16px; height: 16px; border-radius: 5px; background: #3fb4ff; }
+.bw-legende { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+.bw-legende li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.5; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bw-farbe { flex: none; width: 12px; height: 12px; border-radius: 4px; background: #3fb4ff; }
 .bw-farbe[data-rolle="synergist"] { background: #a9d8f2; opacity: .75; }
 .bw-farbe[data-rolle="antagonist"] { background: repeating-linear-gradient(135deg, #d99a5b 0 3px, rgb(217 154 91 / .25) 3px 6px); }
 .bw-info { min-height: 1.4em; margin: 10px 0 0; font-size: 14.5px; color: var(--text); }
@@ -267,9 +270,11 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     return null;
   }
   const BLICK = { sagittal: [-1, 0.08, 0], frontal: [0, 0.1, 1], transversal: [0, 1, 0.22] };
+  const BLICK_ACHSE = { sagittal: [-1, 0.2, 0.7], frontal: [-0.7, 0.2, 1], transversal: [-0.4, 0.75, 0.9] }; // schräg, sonst wäre die Achse nur ein Punkt
+  const blickVon = (b) => (achseVon(b) ? BLICK_ACHSE : BLICK)[ebeneVon(b)?.ebene] ?? [-1, 0.1, 0.3];
 
   /** Muskeln leuchten nach Rolle, Kamera rahmt das Gelenk quer zur Bewegungsebene, der Winkelmesser läuft zum Normwert. */
-  async function zeige3d(b, { winkel = true } = {}) {
+  async function zeige3d(b) {
     const mein = ++lauf;
     wm?.verberge();
     zeigen?.abbrechen();
@@ -282,7 +287,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     const rahmen = viewer().rahmenVonObjekten(ids);
     const e = ebeneVon(b);
     const pivot = e ? pivotVon(b) : null;
-    const hatWinkel = winkel && b.normwert !== null && e && pivot;
+    const achse = pivot ? achseVon(b) : null;
     if (rahmen) {
       const radiusM = Math.min(0.28, Math.max(0.05, rahmen.radius * 0.75));
       let mitte = rahmen.mitte;
@@ -292,12 +297,23 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
         mitte = rahmen.mitte.clone().add(p).multiplyScalar(0.5);
         radius = Math.max(rahmen.radius, mitte.distanceTo(p) + radiusM * 1.15);
       }
-      viewer().fliegeZuAus({ mitte, radius }, BLICK[e?.ebene] ?? [-1, 0.1, 0.3], { rand: 1.12 });
-      if (hatWinkel) {
+      viewer().fliegeZuAus({ mitte, radius }, blickVon(b), { rand: 1.12 });
+      if (pivot && (b.normwert !== null || achse)) {
         wm ??= erstelleWinkelmesser({ viewer: viewer(), dokument, still });
-        wm.zeige({ mitte: pivot, ebene: e, radius: radiusM, grad: b.normwert, spanne: b.spanne, beschriftung: `${b.normwert}°` });
+        wm.zeige({ mitte: pivot, ebene: e, radius: radiusM, grad: b.normwert, spanne: b.spanne, beschriftung: `${b.normwert}°`, achse });
       }
     }
+  }
+
+  /** Für die mündliche Prüfung: nach der Antwort dieselbe Ansicht ohne Karte. */
+  function zeigeAchse(id) {
+    const b = alle.find((x) => x.id === id);
+    if (b && !offen) zeige3d(b);
+  }
+  function verbergeAchse() {
+    if (offen) return;
+    lauf += 1;
+    wm?.verberge();
   }
 
   /** Antippen eines Muskels im Ansehen: sagt seine Rolle (Text, nicht nur Farbe). */
@@ -343,6 +359,12 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     else z.append(neu("span", "bw-spanne", "Normwert (Mittel)"));
     return z;
   }
+  /** „In der Sagittalebene um die Transversalachse“ */
+  function achsSatz(e, achse) {
+    const p = neu("p", "bw-achse");
+    p.append("In der ", neu("strong", "", e.name), " um die ", neu("strong", "", achse.name));
+    return p;
+  }
   function quellenBlock(b) {
     if (!b.quellen.length) return null;
     const d = neu("details", "bw-quellen");
@@ -376,9 +398,11 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     const gegen = gegenbewegungVon(alle, b);
     zeigeKarte((karte) => {
       const e = ebeneVon(b);
-      karte.replaceChildren(kopf(bewegungName(b), `${gelenkName(b)}${e && b.normwert !== null ? `, ${e.name}` : ""}`));
+      const achse = achseVon(b);
+      karte.replaceChildren(kopf(bewegungName(b), `${gelenkName(b)}${e && !achse && b.normwert !== null ? `, ${e.name}` : ""}`));
       if (ergebnis) karte.append(ergebnis.oben);
       karte.append(zahlBlock(b));
+      if (achse) karte.append(achsSatz(e, achse));
       if (b.ausgangsstellung && !ergebnis) karte.append(neu("p", "bw-leise", `Ausgangsstellung: ${b.ausgangsstellung}`));
       if (!ergebnis) karte.append(legende(b));
       infoZeile = neu("p", "bw-info", "Tippe einen Muskel an: seine Rolle steht hier.");
@@ -505,7 +529,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       if (mein !== lauf) return;
       const ids = [...rollenVon(b).keys()].filter((id) => viewer()?.objekte.has(id));
       const rahmen = viewer()?.rahmenVonObjekten(ids);
-      if (rahmen) viewer().fliegeZuAus(rahmen, BLICK[ebeneVon(b)?.ebene] ?? [-1, 0.1, 0.3], { rand: 1.12 });
+      if (rahmen) viewer().fliegeZuAus(rahmen, blickVon(b), { rand: 1.12 });
     })();
     return true;
   }
@@ -704,6 +728,8 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     kapitel: () => kapitelBewegungen(alle),
     oeffne,
     oeffneGelenke,
+    zeigeAchse,
+    verbergeAchse,
     fuerGelenke: (ids) => bewegungenFuerGelenke(alle, ids),
     zeigeListe,
     bewegungenDesMuskels,
