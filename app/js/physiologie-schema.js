@@ -4,13 +4,14 @@
 import * as atem from "./physiologie-atem.js";
 import * as herz from "./physiologie-herz.js";
 import * as muskel from "./physiologie-muskel.js";
+import * as nerv from "./physiologie-nerv.js";
 import * as niere from "./physiologie-niere.js";
 import { klemm, rund, weich } from "./physiologie-rechnen.js";
 import * as protein from "./physiologie-protein.js";
 import * as reflex from "./physiologie-reflex.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const WERKE = [reflex, muskel, herz, atem, niere, protein];
+const WERKE = [reflex, muskel, nerv, herz, atem, niere, protein];
 export const VORLAUF_MS = 450; // erst fliegt die Kamera, dann läuft das Signal
 
 const alle = (teil) => Object.assign({}, ...WERKE.map((w) => w[teil]));

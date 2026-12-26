@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { lunge, rippen, zwerchfell } from "../app/js/physiologie-koerper.js";
+import * as nerv from "../app/js/physiologie-nerv.js";
 import * as protein from "../app/js/physiologie-protein.js";
 import { davor, ebenenFuer, fettTeile, ladeLektionen, nachGruppen, nachher, normalisiere, werteWahl } from "../app/js/physiologie.js";
 import { BESCHRIFTBAR, BEWEGUNGSNAMEN, zustand } from "../app/js/physiologie-schema.js";
@@ -41,6 +42,7 @@ test("Daten: physiologie.json ist aktuell und vollständig", () => {
   assert.deepEqual(lektionen.map((l) => [l.id, l.schritte.length, l.stationen.map((s) => s.name).join()]), [
     ["patellarsehnenreflex", 8, "Rezeptor,Afferenz,Synapse,Efferenz,Effektor"],
     ["muskelkontraktion", 8, "Befehl,Calcium,Greifen,Ziehen,Lösen"],
+    ["nerv", 8, "Ruhe,Schwelle,Zünden,Erholen,Springen"],
     ["herzschlag", 8, "Füllen,Vorhöfe,Druck,Auswurf,Lockern"],
     ["atmung", 8, "Senken,Heben,Einatmen,Tauschen,Ausatmen"],
     ["niere", 8, "Filtern,Rückholen,Entziehen,Nachregeln,Ableiten"],
@@ -121,6 +123,16 @@ test("Zeichnung: Standbild am Ende jeder Bewegung zeigt das Ergebnis", () => {
   assert.equal(zustand("gleiten", 1).mGleiten, 1);
 });
 
+test("Zeichnung Nerv: Die Kurve läuft ohne Sprung durch, ihre Werte stehen so im Text", () => {
+  const folge = ["ruhen", "anstossen", "zuenden", "erholen", "sperren"];
+  folge.slice(1).forEach((name, i) => assert.ok(Math.abs(zustand(folge[i], 1).nZeit - zustand(name, 0).nZeit) < 1e-9, `${folge[i]} → ${name}`));
+  const mv = (name) => Math.round(nerv.spannung(zustand(name, 1).nZeit));
+  assert.deepEqual([mv("ruhen"), mv("anstossen"), mv("zuenden"), mv("sperren")], [-70, -50, 30, -70]);
+  assert.ok(mv("erholen") < -70, "kurz unter dem Ruhewert");
+  const texte = lektionen.find((x) => x.id === "nerv").schritte.map((s) => s.text).join(" ");
+  for (const wert of ["−70", "−50", "+30"]) assert.ok(texte.includes(`${wert}\u00a0mV`), wert);
+});
+
 test("Zeichnung Niere: Die Schritte am Nephron schließen aneinander an", () => {
   const folge = ["durchlaufen", "zurueckholen", "entziehen", "nachregeln"];
   folge.slice(1).forEach((name, i) => {
@@ -199,10 +211,10 @@ test("Text: Fett wird in Teile zerlegt", () => {
 
 test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg", async () => {
   const seite = { getElementById: (id) => (id === "daten-physiologie" ? { textContent: JSON.stringify(roh) } : null) };
-  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 6);
+  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 7);
   let adresse = null;
   const holen = async (a) => ((adresse = a), { ok: true, json: async () => roh });
-  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 6);
+  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 7);
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);

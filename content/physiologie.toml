@@ -12,6 +12,7 @@
 #   schema    Zeichnung im Blatt: knie | spindel | bogen | querschnitt (app/js/physiologie-reflex.js),
 #             arm | aufbau | endplatte | filamente | sarkomer (app/js/physiologie-muskel.js)
 #             kreislauf | herz (app/js/physiologie-herz.js), brustkorb | alveole (app/js/physiologie-atem.js),
+#             bahn | membran | faser | vergleich (app/js/physiologie-nerv.js),
 #             niere | koerperchen | nephron (app/js/physiologie-niere.js),
 #             zelle | dna | spleissen | ribosom | faltung (app/js/physiologie-protein.js)
 #   bewegung  was sich darin bewegt (BEWEGUNGEN in derselben Datei)
@@ -363,6 +364,175 @@ folge = ["Acetylcholin erregt die Faser", "Calcium macht das Aktin frei", "Myosi
 lage = [2, 0, 4, 1, 3]
 falsch = "Davor kommt noch ein anderer Schritt."
 fertig = "Greifen, Ziehen und Lösen wiederholen sich, solange Calcium und ATP da sind."
+
+[[lektion]]
+id = "nerv"
+titel = "Wie ein Nerv Signale leitet"
+kurz = "Vom Ruhepotenzial bis zum springenden Signal, in 8 Schritten"
+gruppe = "Nerven"
+ablauf = "Ablauf der Erregungsleitung"
+bild_gross = true
+
+[lektion.gruppen]
+BEIN = ["os-sacrum", "os-coxae-r", "femur-r", "tibia-r", "fibula-r"]
+NERVEN = ["n-ischiadicus-r", "n-tibialis-r", "n-tibialis-r__konstruiert", "n-fibularis-communis-r", "n-fibularis-communis-r__konstruiert"]
+OBEN = ["n-ischiadicus-r"]
+
+[[lektion.station]]
+name = "Ruhe"
+unter = "innen negativ"
+
+[[lektion.station]]
+name = "Schwelle"
+unter = "alles oder nichts"
+
+[[lektion.station]]
+name = "Zünden"
+unter = "Natrium strömt ein"
+
+[[lektion.station]]
+name = "Erholen"
+unter = "Kalium strömt aus"
+
+[[lektion.station]]
+name = "Springen"
+unter = "von Ring zu Ring"
+
+[[lektion.schritt]]
+titel = "Viele Fasern, ein Nerv"
+text = "Im **N. ischiadicus** liegen sehr viele **Nervenfasern** gebündelt. **Motorische** bringen Befehle zum Muskel, **sensible** melden Empfindungen."
+station = 0
+zeigen = ["BEIN", "NERVEN"]
+hervor = ["NERVEN"]
+rahmen = ["NERVEN"]
+richtung = [0.35, 0.05, -1.0]
+rand = 1.05
+schema = "bahn"
+bewegung = "schicken"
+namen = { rueckenmark = "Rückenmark", faser = "motorische Nervenfaser", muskel = "Muskel" }
+bild = "Schema: Eine Nervenfaser zieht vom Rückenmark zu einem Muskel. Ein Lichtpunkt läuft sie entlang, am Ende spannt sich der Muskel an."
+dauer = 4400
+quellen = [["DocCheck", "Nerv", "Definition"], ["DocCheck", "Nervenfaser", "Einteilung"], ["DocCheck", "Nervus ischiadicus", "Definition"]]
+
+[[lektion.schritt]]
+titel = "In Ruhe geladen"
+text = "In Ruhe ist die Faser innen **negativ**, bei etwa **−70 mV**. Dafür schaffen **Pumpen** Natrium hinaus und Kalium hinein."
+station = 1
+zeigen = ["BEIN", "NERVEN"]
+hervor = ["NERVEN"]
+rahmen = ["OBEN"]
+richtung = [0.35, 0.05, -1.0]
+rand = 1.0
+schema = "membran"
+bewegung = "ruhen"
+namen = { aussen = "außen", innen = "innen", pumpe = "Pumpe", ruhe = "−70 mV" }
+bild = "Schema: Die Hülle der Nervenfaser, außen Pluszeichen, innen Minuszeichen. Eine Pumpe bringt drei Natrium-Ionen hinaus und zwei Kalium-Ionen hinein, die Spannungskurve bleibt flach."
+dauer = 5000
+quellen = [["DocCheck", "Ruhemembranpotential", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Alles oder nichts"
+text = "Ein schwacher Reiz verpufft. Erst ab der **Schwelle** von etwa **−50 mV** entsteht ein Signal, und dann immer ein ganzes."
+station = 2
+zeigen = ["BEIN", "NERVEN"]
+hervor = ["NERVEN"]
+rahmen = ["OBEN"]
+richtung = [0.35, 0.05, -1.0]
+rand = 1.0
+schema = "membran"
+bewegung = "anstossen"
+namen = { aussen = "außen", innen = "innen", schwelle = "Schwelle" }
+bild = "Schema: Ein kleiner Reiz hebt die Spannungskurve nur kurz an. Ein stärkerer hebt sie bis zur gestrichelten Schwelle."
+dauer = 4600
+quellen = [["DocCheck", "Aktionspotential", "Phasen"], ["DocCheck", "Schwellenpotential", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Natrium strömt ein"
+text = "An der Schwelle öffnen sich **Natriumkanäle**. Natrium strömt hinein, und das Innere wird kurz **positiv**, bis etwa **+30 mV**."
+station = 3
+zeigen = ["BEIN", "NERVEN"]
+hervor = ["NERVEN"]
+rahmen = ["OBEN"]
+richtung = [0.35, 0.05, -1.0]
+rand = 1.0
+schema = "membran"
+bewegung = "zuenden"
+namen = { natrium = "Natrium", innen = "innen", gipfel = "+30 mV" }
+bild = "Schema: Der Natriumkanal öffnet sich, Natrium-Ionen strömen in die Faser. Die Spannungskurve schießt nach oben, innen stehen jetzt Pluszeichen."
+dauer = 4400
+quellen = [["DocCheck", "Aktionspotential", "Überblick, Phasen"]]
+
+[[lektion.schritt]]
+titel = "Kalium strömt aus"
+text = "Die Natriumkanäle schließen, **Kaliumkanäle** öffnen sich. Kalium strömt hinaus, und das Innere wird wieder **negativ**."
+station = 4
+zeigen = ["BEIN", "NERVEN"]
+hervor = ["NERVEN"]
+rahmen = ["OBEN"]
+richtung = [0.35, 0.05, -1.0]
+rand = 1.0
+schema = "membran"
+bewegung = "erholen"
+namen = { aussen = "außen", kalium = "Kalium", ruhe = "−70 mV" }
+bild = "Schema: Der Kaliumkanal öffnet sich, Kalium-Ionen strömen aus der Faser. Die Spannungskurve fällt bis knapp unter den Ruhewert."
+dauer = 4400
+quellen = [["DocCheck", "Aktionspotential", "Überblick, Phasen"]]
+
+[[lektion.schritt]]
+titel = "Kurze Pause"
+text = "Etwa **1 bis 2 ms** lang löst auch ein starker Reiz kein neues Signal aus. Diese Pause heißt **Refraktärzeit**."
+station = 4
+zeigen = ["BEIN", "NERVEN"]
+hervor = ["NERVEN"]
+rahmen = ["OBEN"]
+richtung = [0.35, 0.05, -1.0]
+rand = 1.0
+schema = "membran"
+bewegung = "sperren"
+namen = { aussen = "außen", innen = "innen", sperre = "Refraktärzeit" }
+bild = "Schema: In der Spannungskurve ist ein Streifen rot markiert. Ein Reiz trifft hinein und wird durchgestrichen, die Kurve kehrt zum Ruhewert zurück."
+dauer = 4600
+quellen = [["DocCheck", "Refraktärzeit", "Absolute Refraktärzeit"]]
+
+[[lektion.schritt]]
+titel = "Das Signal springt"
+text = "**Myelin** umhüllt die Faser wie Kunststoff ein Kabel. Das Signal entsteht nur in den Lücken und springt von **Schnürring** zu **Schnürring**."
+station = 5
+zeigen = ["BEIN", "NERVEN"]
+hervor = ["NERVEN"]
+rahmen = ["OBEN"]
+richtung = [0.35, 0.05, -1.0]
+rand = 1.0
+schema = "faser"
+bewegung = "springen"
+namen = { myelin = "Myelin", schnuerring = "Schnürring" }
+bild = "Schema: Eine Nervenfaser mit Hüllen aus Myelin. Das Signal leuchtet in den Lücken auf und springt in Bögen von einer zur nächsten."
+dauer = 4600
+quellen = [["DocCheck", "Saltatorische Erregungsleitung", "Physiologie"], ["DocCheck", "Ranvier-Schnürring", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Schnell und langsam"
+text = "Dicke Fasern mit Myelin leiten schneller als dünne ohne. Die Spanne reicht von etwa **1** bis **100 Meter pro Sekunde**."
+station = 5
+zeigen = ["BEIN", "NERVEN"]
+hervor = ["NERVEN"]
+rahmen = ["NERVEN"]
+richtung = [0.35, 0.05, -1.0]
+rand = 1.05
+schema = "vergleich"
+bewegung = "vergleichen"
+namen = { dick = "dick, mit Myelin", duenn = "dünn, ohne Myelin" }
+bild = "Schema: Oben springt das Signal dreimal durch eine dicke Faser mit Myelin, während es unten in einer dünnen Faser ohne Myelin erst gut die Hälfte schafft."
+dauer = 5000
+quellen = [["DocCheck", "Nervenleitgeschwindigkeit", "Physiologie"]]
+
+[lektion.uebung]
+titel = "Ein Signal auslösen"
+auftrag = "Tippe die Schritte der Reihe nach an."
+folge = ["In Ruhe ist es innen negativ", "Ein Reiz erreicht die Schwelle", "Natrium strömt ein", "Kalium strömt aus", "Das Signal springt weiter"]
+lage = [3, 0, 4, 1, 2]
+falsch = "Davor kommt noch ein anderer Schritt."
+fertig = "Am nächsten Schnürring beginnt alles von vorn."
 
 [[lektion]]
 id = "herzschlag"
