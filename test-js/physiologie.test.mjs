@@ -43,6 +43,7 @@ test("Daten: physiologie.json ist aktuell und vollständig", () => {
     ["muskelkontraktion", 8, "Befehl,Calcium,Greifen,Ziehen,Lösen"],
     ["herzschlag", 8, "Füllen,Vorhöfe,Druck,Auswurf,Lockern"],
     ["atmung", 8, "Senken,Heben,Einatmen,Tauschen,Ausatmen"],
+    ["niere", 8, "Filtern,Rückholen,Entziehen,Nachregeln,Ableiten"],
     ["proteine", 8, "Abschrift,Reifen,Start,Kette,Stopp"],
   ]);
 });
@@ -120,6 +121,16 @@ test("Zeichnung: Standbild am Ende jeder Bewegung zeigt das Ergebnis", () => {
   assert.equal(zustand("gleiten", 1).mGleiten, 1);
 });
 
+test("Zeichnung Niere: Die Schritte am Nephron schließen aneinander an", () => {
+  const folge = ["durchlaufen", "zurueckholen", "entziehen", "nachregeln"];
+  folge.slice(1).forEach((name, i) => {
+    const [ende, anfang] = [zustand(folge[i], 1), zustand(name, 0)];
+    for (const k of ["pFuell", "pHolen", "pSalz", "pZieh", "pHormon", "pPoren"]) assert.ok(Math.abs(ende[k] - anfang[k]) < 1e-9, `${folge[i]} → ${name}: ${k}`);
+  });
+  const l = lektionen.find((x) => x.id === "niere");
+  assert.deepEqual(l.schritte.filter((s) => s.schema === "nephron").map((s) => s.bewegung), folge);
+});
+
 test("Zeichnung Proteine: Die Schritte am Ribosom schließen aneinander an, das Beispiel stimmt mit dem Text überein", () => {
   const folge = ["starten", "bringen", "wachsen", "stoppen"];
   folge.slice(1).forEach((name, i) => {
@@ -188,10 +199,10 @@ test("Text: Fett wird in Teile zerlegt", () => {
 
 test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg", async () => {
   const seite = { getElementById: (id) => (id === "daten-physiologie" ? { textContent: JSON.stringify(roh) } : null) };
-  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 5);
+  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 6);
   let adresse = null;
   const holen = async (a) => ((adresse = a), { ok: true, json: async () => roh });
-  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 5);
+  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 6);
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);

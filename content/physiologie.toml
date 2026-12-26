@@ -12,6 +12,7 @@
 #   schema    Zeichnung im Blatt: knie | spindel | bogen | querschnitt (app/js/physiologie-reflex.js),
 #             arm | aufbau | endplatte | filamente | sarkomer (app/js/physiologie-muskel.js)
 #             kreislauf | herz (app/js/physiologie-herz.js), brustkorb | alveole (app/js/physiologie-atem.js),
+#             niere | koerperchen | nephron (app/js/physiologie-niere.js),
 #             zelle | dna | spleissen | ribosom | faltung (app/js/physiologie-protein.js)
 #   bewegung  was sich darin bewegt (BEWEGUNGEN in derselben Datei)
 #   namen     Beschriftungen der Zeichnung: Ort in der Zeichnung = Text
@@ -698,6 +699,175 @@ folge = ["Die Atemmuskeln spannen sich an", "Der Brustraum wird größer", "In d
 lage = [2, 4, 0, 3, 1]
 falsch = "Davor kommt noch ein anderer Schritt."
 fertig = "Dabei strömt die Luft wieder hinaus, und der nächste Atemzug beginnt."
+
+[[lektion]]
+id = "niere"
+titel = "Wie die Niere filtert"
+kurz = "Vom Blut bis zum Harn, in 8 Schritten"
+gruppe = "Niere und Harnwege"
+ablauf = "Ablauf der Harnbildung"
+bild_gross = true
+
+[lektion.gruppen]
+NIEREN = ["ren-r", "ren-l"]
+WEGE = ["ureter-r", "ureter-l", "vesica-urinaria"]
+LWS = ["vertebra-th12", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+
+[[lektion.station]]
+name = "Filtern"
+unter = "im Nierenkörperchen"
+
+[[lektion.station]]
+name = "Rückholen"
+unter = "im proximalen Tubulus"
+
+[[lektion.station]]
+name = "Entziehen"
+unter = "an der Henle-Schleife"
+
+[[lektion.station]]
+name = "Nachregeln"
+unter = "im Sammelrohr"
+
+[[lektion.station]]
+name = "Ableiten"
+unter = "zur Harnblase"
+
+[[lektion.schritt]]
+titel = "Viel Blut für die Nieren"
+text = "Beide Nieren zusammen bekommen **20 bis 25 %** des Blutes, das das Herz pumpt. Sie filtern es und bilden daraus den **Harn**."
+station = 0
+zeigen = ["NIEREN", "WEGE", "LWS"]
+hervor = ["NIEREN"]
+rahmen = ["NIEREN", "LWS"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.1
+schema = "niere"
+bewegung = "durchbluten"
+namen = { arterie = "Nierenarterie", rinde = "Rinde", mark = "Mark" }
+bild = "Schema: Eine Niere im Schnitt mit heller Rinde und dunklen Markpyramiden. Blut strömt durch die Arterie bis in die Rinde und durch die Vene wieder hinaus."
+dauer = 4600
+quellen = [["DocCheck", "Niere", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Hinein in die Rinde"
+text = "In der Rinde liegen die **Nierenkörperchen**. Jedes bildet mit seinem Nierenröhrchen ein **Nephron**, etwa eine Million davon hat jede Niere."
+station = 0
+zeigen = ["NIEREN", "WEGE", "LWS"]
+hervor = ["ren-r"]
+rahmen = ["ren-r"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.1
+schema = "niere"
+bewegung = "vergroessern"
+namen = { nephron = "ein Nephron", rinde = "Rinde" }
+bild = "Schema: Eine Lupe wächst aus einer Stelle in der Nierenrinde. Darin steht ein Nephron: ein Gefäßknäuel in einer Kapsel, daran ein langes, geschlängeltes Röhrchen."
+dauer = 3600
+quellen = [["DocCheck", "Nierenkörperchen", "Definition, Morphologie"], ["DocCheck", "Nephron", "Definition, Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Der Blutdruck presst"
+text = "Im Gefäßknäuel presst der **Blutdruck** Flüssigkeit durch die Wand. **Blutzellen** und große **Eiweiße** bleiben im Blut."
+station = 1
+zeigen = ["NIEREN", "WEGE", "LWS"]
+hervor = ["ren-r"]
+rahmen = ["ren-r"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.0
+schema = "koerperchen"
+bewegung = "pressen"
+namen = { gefaess = "Blut", kapsel = "Bowman-Kapsel", eiweiss = "Eiweiß", harn = "Primärharn" }
+bild = "Schema: Blut fließt durch ein Gefäßknäuel in einer Kapsel. Kleine Teilchen treten durch die Wand in den Kapselraum und fließen rechts ab, Blutzellen und Eiweiße bleiben im Gefäß."
+dauer = 5200
+quellen = [["DocCheck", "Niere", "Filtration des Primärharns"], ["DocCheck", "Nierenkörperchen", "Ultrastruktur"]]
+
+[[lektion.schritt]]
+titel = "180 Liter am Tag"
+text = "So entstehen rund **180 Liter Primärharn** am Tag. Er ist zusammengesetzt wie **Blutplasma ohne Eiweiß**."
+station = 1
+zeigen = ["NIEREN", "WEGE", "LWS"]
+hervor = ["ren-r"]
+rahmen = ["ren-r"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.0
+schema = "nephron"
+bewegung = "durchlaufen"
+namen = { koerperchen = "Nierenkörperchen", sammel = "Sammelrohr" }
+bild = "Schema: Ein ganzes Nephron. Gelber Primärharn läuft vom Nierenkörperchen durch das geschlängelte Röhrchen, eine lange Schleife hinab und hinauf und in das Sammelrohr."
+dauer = 4800
+quellen = [["DocCheck", "Primärharn", "Hintergrund, Zusammensetzung"]]
+
+[[lektion.schritt]]
+titel = "Zurück ins Blut"
+text = "Im **proximalen Tubulus** gehen etwa **zwei Drittel** von Wasser und Kochsalz zurück ins Blut. Bei der **Glukose** sind es sogar 99 %."
+station = 2
+zeigen = ["NIEREN", "WEGE", "LWS"]
+hervor = ["ren-r"]
+rahmen = ["ren-r"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.0
+schema = "nephron"
+bewegung = "zurueckholen"
+namen = { proximal = "proximaler Tubulus", blut = "Blut" }
+bild = "Schema: Aus dem ersten, geschlängelten Teil des Röhrchens wandern Wasser, Salz und Glukose in das Blutgefäß darunter. Danach ist die Füllung im Röhrchen dünner."
+dauer = 5000
+quellen = [["DocCheck", "Proximaler Tubulus", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Die Henle-Schleife"
+text = "Der aufsteigende Schenkel pumpt **Natrium** ins Nierenmark. Das zieht **Wasser** aus dem absteigenden Schenkel."
+station = 3
+zeigen = ["NIEREN", "WEGE", "LWS"]
+hervor = ["ren-r"]
+rahmen = ["ren-r"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.0
+schema = "nephron"
+bewegung = "entziehen"
+namen = { schleife = "Henle-Schleife", natrium = "Natrium", wasser = "Wasser" }
+bild = "Schema: Aus dem aufsteigenden Schenkel der Schleife tritt Natrium in das Mark, das sich dunkler färbt. Danach tritt aus dem absteigenden Schenkel Wasser aus."
+dauer = 5000
+quellen = [["DocCheck", "Niere", "Harnkonzentration"], ["DocCheck", "Henle-Schleife", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "ADH spart Wasser"
+text = "Braucht der Körper Wasser, wirkt das Hormon **ADH** auf das **Sammelrohr**. Es bekommt mehr **Wasserkanäle**, und mehr Wasser geht zurück."
+station = 4
+zeigen = ["NIEREN", "WEGE", "LWS"]
+hervor = ["ren-r"]
+rahmen = ["ren-r"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.0
+schema = "nephron"
+bewegung = "nachregeln"
+namen = { sammel = "Sammelrohr", adh = "ADH", poren = "Wasserkanäle" }
+bild = "Schema: Das Hormon ADH erreicht das Sammelrohr. In dessen Wand öffnen sich Wasserkanäle, Wasser tritt aus, und der Harn darunter wird dunkler und weniger."
+dauer = 5000
+quellen = [["DocCheck", "Antidiuretisches Hormon", "Physiologie"]]
+
+[[lektion.schritt]]
+titel = "Ab in die Blase"
+text = "Übrig bleiben etwa **1,5 Liter Harn** am Tag. Er sammelt sich im Nierenbecken und fließt durch den **Harnleiter** in die **Harnblase**."
+station = 5
+zeigen = ["NIEREN", "WEGE", "LWS"]
+hervor = ["WEGE"]
+rahmen = ["NIEREN", "WEGE"]
+richtung = [0.1, 0.05, 1.0]
+rand = 1.05
+schema = "niere"
+bewegung = "ableiten"
+namen = { becken = "Nierenbecken", leiter = "Harnleiter", mark = "Mark" }
+bild = "Schema: Harn tropft aus den Spitzen der Markpyramiden in das Nierenbecken und fließt durch den Harnleiter nach unten ab."
+dauer = 4600
+quellen = [["DocCheck", "Niere", "Harnkonzentration"], ["DocCheck", "Harnleiter", "Definition"]]
+
+[lektion.uebung]
+titel = "Vom Blut zum Harn"
+auftrag = "Tippe die Schritte der Reihe nach an."
+folge = ["Der Blutdruck presst Primärharn ab", "Wasser und Glukose gehen zurück ins Blut", "Die Henle-Schleife entzieht Wasser", "ADH wirkt am Sammelrohr", "Der Harnleiter führt zur Blase"]
+lage = [2, 4, 0, 3, 1]
+falsch = "Davor kommt noch ein anderer Schritt."
+fertig = "Aus 180 Litern Primärharn sind so etwa 1,5 Liter Harn geworden."
 
 [[lektion]]
 id = "proteine"
