@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 26.12.2026, 5:45 Uhr (live ist `ab02ff2`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 26.12.2026, 9:50 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -19,14 +19,15 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `ab02ff2`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `e43a4aa`, aus `ab02ff2`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798239524-fd64`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `d728b0a`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `2c252c0`, aus `d728b0a`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798274604-a337`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Fertig, wartet auf ein Ja: Klarer Look, Kennmuskeln, drei Filme, Achsen, Grundlagen, eigene Fragen (26.12., nachts)
+### Live seit 26.12., 9:43 Uhr (Ja zum Paket mit dem klaren Look, damit verbraucht)
+**Aus Commit `d728b0a`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Startseite, „Quiz und Üben“, Bewegungskette, Prüfungsauswahl, die drei neuen Filme in der Liste, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
 Wünsche vom 25.12.: „Kannst du die Website/App unslopen, es sieht mir noch bisschen zu sehr nach AI aus“ und „Entferne bitte alle unnötigen Untertitel/Überschriften“. Liquid Glass bleibt (früherer Wunsch).
 - **Klarer Look** (Entwurf `2026-12-26-klarer-look-design.md`): Farbe nur noch am Körper (Blau heißt: am Modell markiert). Je Blatt ein heller voller Knopf (`--voll`), Auswahl ist helleres Glas, zusammengehörige Knöpfe liegen in einer Fläche mit Haarlinien. Schrift des Geräts statt Google-Schriften, keine Versalien, keine Mittelpunkte und Gedankenstriche als Trenner. Unterzeilen nur, wenn sie etwas sagen, das sonst nirgends steht. Startbildschirm: drei Zeilen; „Quiz und Üben“: ein Block.
 - **Kennmuskeln** (Entwurf `2026-12-26-kennmuskeln-design.md`, `app/js/kennmuskeln.js`, `kennmuskelblatt.js`, `kennfragen.js`): Übung in „Quiz und Üben“ (Nervenwurzel, Kennmuskel, Reflex), Zeilen „Kennmuskel“ und „Reflex“ unter „mehr“ auf der Muskelkarte, dazu höchstens eine Frage in der mündlichen Prüfung („Nennen Sie den Kennmuskel für C6.“, danach der Reflex). Nach DocCheck und Wikipedia, Abweichungen stehen als Hinweis dabei. Gewertet wird nach Wortstämmen, weil „Trizepssehnenreflex“ bei zwei erlaubten Tippfehlern sonst als „Bizepssehnenreflex“ gälte.
@@ -41,9 +42,10 @@ Wünsche vom 25.12.: „Kannst du die Website/App unslopen, es sieht mir noch bi
 - **Karpaltunnel und Skalenuslücke im Prüfungsgespräch** (`app/js/raumfragen.js`, `89c8a4c`): gefragt und gezeigt wird nur, was im Modell stimmt. Karpaltunnel: nur der Inhalt, das Retinaculum flexorum ist ausgeblendet (sitzt in der Vorlage zu weit oben) und steht in der Auflösung. Skalenuslücke: nur die Grenzen, der Plexus steht in der Auflösung.
 - **Knochen einsetzen** (Entwurf `2026-12-26-knochen-einsetzen-design.md`, `app/js/wurzel.js`, `wurzelblatt.js`, `d728b0a`): drittes Spiel im Körper-Puzzle. Hand- oder Fußwurzel ist blass, man tippt den Platz des gefragten Knochens an; Hinweise zur Richtung, Verpatztes kommt einmal wieder, bei der Hand am Ende die Merksprüche der Karten.
 - **Quiz, Nervenfrage** (`app/js/nervname.js`, `kernwert.js`, `5cc59b2`): zwölf Muskeln mehr mit Antwortknöpfen (161 statt 149), keine abgeschnittene Antwort „N. medianus bzw“ mehr, Stamm oder Ast des gefragten Nervs ist nie die falsche Antwort.
-- **Geprüft:** Kandidat ist **`d728b0a`** (genau dieser Stand geht live, nicht der Branch). npm 853/853, Python 614/614 (auf `89c8a4c`, seither unverändert), voller Browserlauf 64 Dateien, 849 Tests: 848 grün, einer rot („Tiefer Muskel: … Doppeltipp“ in `antwortarten`, Zeitüberschreitung bei ausgelastetem Rechner); derselbe Test einzeln viermal grün und die ganze Datei auf freiem Rechner 36/36. Probebau: 22 Dateien, Seite 1.980.804 Bytes, alle Modelle passen zu ihren Prüfsummen. Rückfall: `5ba10ea`. Vorher rot und behoben: Startblatt der Prüfung auf kleinen iPhones zu hoch (2, `5ba10ea`), `weiblich.test.mjs` nach einem Ladefehler (11, `47fb10f`). Auf einem echten iPhone ungetestet.
+- **Geprüft:** npm 853/853, Python 614/614 (auf `89c8a4c`, seither unverändert), voller Browserlauf 64 Dateien, 849 Tests: 848 grün, einer rot („Tiefer Muskel: … Doppeltipp“ in `antwortarten`, Zeitüberschreitung bei ausgelastetem Rechner); derselbe Test einzeln viermal grün und die ganze Datei auf freiem Rechner 36/36. Probebau: 22 Dateien, Seite 1.980.804 Bytes, alle Modelle passen zu ihren Prüfsummen. Rückfall: `5ba10ea`. Vorher rot und behoben: Startblatt der Prüfung auf kleinen iPhones zu hoch (2, `5ba10ea`), `weiblich.test.mjs` nach einem Ladefehler (11, `47fb10f`). Auf einem echten iPhone ungetestet.
 
-### Nächstes Paket (im Branch, nicht in `d728b0a`)
+### Nächstes Paket (im Branch, nicht live)
+**Pause seit 26.12., 9:50 Uhr** (Nutzer: „Danach kannst du Pause machen“). Nichts Angefangenes liegt herum; das nächtliche Weiterbauen kurz nach 0 Uhr ist weiter eingestellt.
 - **Hör-Runde** (`app/js/hoerrunde.js`, `hoerblatt.js`, `2573855`): Fragen und Antworten nur zum Hören, mit Denkpause. Dazu behoben: `viewer.setzeKameraZustand` landete nach einem abgebrochenen Flug 1 cm daneben.
 - **Karten ohne „Abschnitt 4“-Verweise** (`app/js/text.js`, `ohneVerweis`, `36af47a`): nur in der Anzeige, die Inhalte bleiben gleich.
 - **Eigene Fragen:** Angefangenes bleibt beim Wechsel der App oder des Blatts erhalten (`6c4029b`).
