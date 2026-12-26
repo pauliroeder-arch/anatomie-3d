@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 26.12.2026, 4:30 Uhr (live ist `ab02ff2`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 26.12.2026, 4:45 Uhr (live ist `ab02ff2`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -39,8 +39,9 @@ Wünsche vom 25.12.: „Kannst du die Website/App unslopen, es sieht mir noch bi
 - **Schalter Männlich/Weiblich** springt bei einem Ladefehler sofort zurück (`47fb10f`); vorher wartete er noch auf die zweite Datei.
 - **Bewegungskette** (Entwurf `2026-12-26-bewegungskette-design.md`, `app/js/kette.js`, `ketteblatt.js`): neue Übung neben „Bewegungen“. Bewegung ansehen, Hauptmuskel antippen, Nerv wählen, Ansatz am Knochen zeigen; es geht mit dem getroffenen Muskel weiter. Zählt nur fürs Tagesziel. Gemeinsame Bühne mit „Kennmuskeln“: `app/js/uebungsbuehne.js`.
 - **Karpaltunnel und Skalenuslücke im Prüfungsgespräch** (`app/js/raumfragen.js`, `89c8a4c`): gefragt und gezeigt wird nur, was im Modell stimmt. Karpaltunnel: nur der Inhalt, das Retinaculum flexorum ist ausgeblendet (sitzt in der Vorlage zu weit oben) und steht in der Auflösung. Skalenuslücke: nur die Grenzen, der Plexus steht in der Auflösung.
+- **Knochen einsetzen** (Entwurf `2026-12-26-knochen-einsetzen-design.md`, `app/js/wurzel.js`, `wurzelblatt.js`, `d728b0a`): drittes Spiel im Körper-Puzzle. Hand- oder Fußwurzel ist blass, man tippt den Platz des gefragten Knochens an; Hinweise zur Richtung, Verpatztes kommt einmal wieder, bei der Hand am Ende die Merksprüche der Karten.
 - **Quiz, Nervenfrage** (`app/js/nervname.js`, `kernwert.js`, `5cc59b2`): zwölf Muskeln mehr mit Antwortknöpfen (161 statt 149), keine abgeschnittene Antwort „N. medianus bzw“ mehr, Stamm oder Ast des gefragten Nervs ist nie die falsche Antwort.
-- **Geprüft:** Kandidat ist `89c8a4c`, npm 848/848; voller Browserlauf (63 Dateien) und pytest laufen, erst danach fragen. Rückfall: `5ba10ea` (ohne Bewegungskette, die zwei neuen Räume und die Nervenfrage), dort waren 30 von 62 Dateien durch und grün, dann abgebrochen. Vorher rot und behoben: Startblatt der Prüfung auf kleinen iPhones zu hoch (2, `5ba10ea`), `weiblich.test.mjs` nach einem Ladefehler (11, `47fb10f`).
+- **Geprüft:** Kandidat ist `d728b0a`, npm 853/853, Python 614/614 (auf `89c8a4c`, seither unverändert); der volle Browserlauf (64 Dateien) läuft, erst danach fragen. Rückfall: `5ba10ea` (ohne Bewegungskette, neue Räume, Nervenfrage und Einsetzen), dort waren 30 von 62 Dateien durch und grün, dann abgebrochen. Vorher rot und behoben: Startblatt der Prüfung auf kleinen iPhones zu hoch (2, `5ba10ea`), `weiblich.test.mjs` nach einem Ladefehler (11, `47fb10f`).
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
