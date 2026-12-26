@@ -1,4 +1,4 @@
-// „Fragen aus der Schule“ im Startblatt der mündlichen Prüfung: aufschreiben, ändern, löschen. Gerechnet wird in eigenefragen.js.
+// „Eigene Fragen“ (aus der Schule) im Startblatt der mündlichen Prüfung: aufschreiben, ändern, löschen. Gerechnet wird in eigenefragen.js.
 // Der Knoten bleibt beim Neuzeichnen derselbe: Eine halb geschriebene Frage geht nicht verloren. Eigene Texte kommen nur per textContent
 // und value in die Seite.
 import { MAX_ANTWORT, MAX_FRAGE, MAX_FRAGEN, fragenVon } from "./eigenefragen.js";
@@ -110,7 +110,7 @@ export function erstelleFragenblatt({ dokument, fortschritt }) {
   function zeichne() {
     const alle = fragenVon(fortschritt.heute());
     if (offen !== null && !alle.some((f) => f.id === offen)) offen = null; // inzwischen auf einem anderen Gerät gelöscht
-    kopfText.textContent = alle.length ? `Fragen aus der Schule (${alle.length})` : "Fragen aus der Schule";
+    kopfText.textContent = alle.length ? `Eigene Fragen (${alle.length})` : "Eigene Fragen";
     liste.replaceChildren(...alle.map((f) => {
       const li = bau("li");
       const b = taste("", f.frage, () => oeffne(f));

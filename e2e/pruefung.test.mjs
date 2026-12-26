@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
+import { setzeFrage } from "../app/js/eigenefragen.js";
+import { heuteLeer } from "../app/js/heute.js";
 
 let browser;
 let server;
@@ -399,6 +401,37 @@ for (const [name, breite, hoehe] of [["iPhone hoch", 390, 844], ["iPhone SE", 37
   });
 }
 
+for (const [name, breite, hoehe] of [["iPhone SE", 375, 667], ["iPhone hoch", 390, 844], ["iPhone quer", 844, 390]]) {
+  test(`Startblatt (${name}): allein mit Prüferstimme und zu zweit passt alles ohne Rollen, auch mit vielen eigenen Fragen`, { timeout: 90_000 }, async (t) => {
+    const g = await oeffne(t, { breite, hoehe, claude: true }); // mit Stimme: So sieht das Blatt auf einem echten iPhone aus
+    const { seite } = g;
+    let heute = heuteLeer();
+    for (let i = 0; i < 12; i += 1) heute = setzeFrage(heute, { frage: `Frage ${i}?`, antwort: "" }, Date.now() + i);
+    await seite.evaluate((h) => localStorage.setItem("atlas.lernstand.v1", JSON.stringify({ version: 1, geschafft: [], karten: {}, heute: h })), heute);
+    await seite.reload();
+    await seite.evaluate(async () => {
+      await window.__atlas.bereit;
+      await window.__atlas.pruefung.pruefeFaehigkeiten();
+      window.__atlas.pruefung.oeffne();
+    });
+    await seite.locator("#pruefung.da").waitFor();
+    for (const [zweit, schalter] of [["nein", "#pruefung-spricht"], ["ja", "#pruefung-zaehlt"]]) {
+      await seite.locator(`[data-zweit=${zweit}]`).click();
+      await seite.locator("[data-thema=kapitel]").click();
+      await seite.locator('[data-dauer="30"]').click();
+      assert.equal(await seite.locator("#eigene-fragen > summary").innerText(), "Eigene Fragen (12)");
+      const rollt = await seite.locator("#pruefung-inhalt").evaluate((k) => k.scrollHeight - k.clientHeight);
+      assert.ok(rollt <= 1, `zu zweit ${zweit}: ${rollt} px zu viel`);
+      const mitte = await seite.evaluate((s) => ["#eigene-fragen > summary", s].map((x) => { const r = document.querySelector(x).getBoundingClientRect(); return [r.top + r.height / 2, document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest(x) !== null]; }), schalter);
+      assert.ok(mitte.every(([, frei]) => frei) && Math.abs(mitte[0][0] - mitte[1][0]) < 2, `eine Zeile, beides antippbar: ${JSON.stringify(mitte)}`);
+    }
+    await seite.locator("#eigene-fragen > summary").click();
+    const [feld, inhalt] = [await seite.locator("#eigene-frage").boundingBox(), await seite.locator("#pruefung-inhalt").boundingBox()];
+    assert.ok(feld.width > inhalt.width * 0.75, `aufgeklappt über die ganze Breite: ${feld.width} von ${inhalt.width}`);
+    sauber(g);
+  });
+}
+
 test("Generalprobe: 30 Minuten mit Erklärung, Fragen kommen, „Allein“ bleibt wie bisher", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
@@ -413,7 +446,7 @@ test("Generalprobe: 30 Minuten mit Erklärung, Fragen kommen, „Allein“ bleib
   sauber(g);
 });
 
-test("Zu zweit: Mit „Zählt für meinen Lernstand“ landet das Urteil im eigenen Lernstand", { timeout: 120_000 }, async (t) => {
+test("Zu zweit: Mit „Zählt für mich“ landet das Urteil im eigenen Lernstand", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
@@ -1234,7 +1267,7 @@ async function bisEigene(seite) {
   assert.fail("die eigene Frage kam nicht dran");
 }
 
-test("Fragen aus der Schule: aufschreiben, ändern, löschen und zurückholen; nach dem Neuladen noch da", { timeout: 120_000 }, async (t) => {
+test("Eigene Fragen: aufschreiben, ändern, löschen und zurückholen; nach dem Neuladen noch da", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, {});
   const { seite } = g;
   await oeffneFragen(seite);
@@ -1244,7 +1277,7 @@ test("Fragen aus der Schule: aufschreiben, ändern, löschen und zurückholen; n
   const lang = "Welche Muskeln halten den Humeruskopf <b>in der Pfanne</b>, und wie heißt die ganze Gruppe zusammen?";
   await schreibeFrage(seite, lang, "Rotatorenmanschette\nM. supraspinatus", "obere");
   await schreibeFrage(seite, "Wie prüfen Sie das vordere Kreuzband?", "", "untere");
-  assert.equal(await kopf.innerText(), "Fragen aus der Schule (2)");
+  assert.equal(await kopf.innerText(), "Eigene Fragen (2)");
   assert.deepEqual((await liste()).sort(), [lang, "Wie prüfen Sie das vordere Kreuzband?"].sort(), "als Text, nie als Markup");
   assert.equal(await seite.locator("#eigene-frage").inputValue(), "", "bereit für die nächste");
   const breit = await seite.locator(".eigene-liste button").evaluateAll((alle) => Math.max(...alle.map((b) => b.scrollWidth - b.clientWidth)));
@@ -1269,7 +1302,7 @@ test("Fragen aus der Schule: aufschreiben, ändern, löschen und zurückholen; n
   sauber(g);
 });
 
-test("Fragen aus der Schule im Gespräch: Stichworte erst auf Tipp, eigenes Urteil, ganzes Modell; zählt nicht als Kernbegriff", { timeout: 150_000 }, async (t) => {
+test("Eigene Fragen im Gespräch: Stichworte erst auf Tipp, eigenes Urteil, ganzes Modell; zählt nicht als Kernbegriff", { timeout: 150_000 }, async (t) => {
   const g = await oeffne(t, {});
   const { seite } = g;
   await oeffneFragen(seite);
@@ -1296,7 +1329,7 @@ test("Fragen aus der Schule im Gespräch: Stichworte erst auf Tipp, eigenes Urte
   sauber(g);
 });
 
-test("Fragen aus der Schule: nur im passenden Bereich, zu zweit mit Stichworten für die prüfende Person", { timeout: 150_000 }, async (t) => {
+test("Eigene Fragen: nur im passenden Bereich, zu zweit mit Stichworten für die prüfende Person", { timeout: 150_000 }, async (t) => {
   const g = await oeffne(t, {});
   const { seite } = g;
   await oeffneFragen(seite);
@@ -1325,7 +1358,7 @@ test("Fragen aus der Schule: nur im passenden Bereich, zu zweit mit Stichworten 
 });
 
 for (const [geraet, breite, hoehe, px] of [["iPhone SE", 320, 568, 253], ["Handy quer", 844, 390, 200]]) {
-  test(`Fragen aus der Schule mit offener Tastatur: Das Feld ist ganz zu sehen (${geraet})`, { timeout: 90_000 }, async (t) => {
+  test(`Eigene Fragen mit offener Tastatur: Das Feld ist ganz zu sehen (${geraet})`, { timeout: 90_000 }, async (t) => {
     const g = await oeffne(t, { breite, hoehe });
     const { seite } = g;
     await oeffneFragen(seite);

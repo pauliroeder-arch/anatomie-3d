@@ -256,9 +256,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     }
     teile.push(dauer);
     fragenblatt.zeichne();
-    teile.push(fragenblatt.knoten);
-    if (wahl.zuZweit) teile.push(zaehltSchalter());
-    else if (sprechenMoeglich()) teile.push(sprecherSchalter());
+    const zeile = bau("div", "pruef-paar"); // eigene Fragen und Schalter teilen sich eine Zeile: So passt alles ohne Rollen
+    zeile.append(fragenblatt.knoten);
+    if (wahl.zuZweit) zeile.append(zaehltSchalter());
+    else if (sprechenMoeglich()) zeile.append(sprecherSchalter());
+    teile.push(zeile);
     const meldung = bau("p", "pruef-meldung");
     meldung.id = "pruefung-meldung";
     meldung.setAttribute("role", "status");
@@ -296,7 +298,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     cb.checked = wahl.zaehlt;
     cb.id = "pruefung-zaehlt";
     cb.addEventListener("change", () => (wahl.zaehlt = cb.checked));
-    label.append(cb, bau("span", "", "Zählt für meinen Lernstand"));
+    label.append(cb, bau("span", "", "Zählt für mich"));
     return label;
   }
 

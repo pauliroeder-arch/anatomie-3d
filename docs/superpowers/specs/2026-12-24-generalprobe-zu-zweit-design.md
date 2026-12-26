@@ -15,7 +15,7 @@ Idee 5 aus `docs/recherche/2026-12-22-wettbewerb.md`. Beides steckt im Blatt „
   Modell schauen; ein Tipp deckt sie auf.
 - Drei Knöpfe: **Saß · Lücke · Fehlt**. Ein Tipp bewertet und geht gleich zur nächsten Frage.
 - „Zeigen Sie mir …“ bleibt: Die geprüfte Person tippt ins Modell.
-- Schalter „Zählt für meinen Lernstand“ (an). Aus, wenn das eigene Gerät für jemand anderen prüft.
+- Schalter „Zählt für mich“ (an). Aus, wenn das eigene Gerät für jemand anderen prüft.
 - Ende: „6 von 9 Fragen saßen“ statt Kernbegriffen, denn die App hat keine Antwort gelesen.
 - Diktat, Textfeld und „Ausführliche Rückmeldung“ entfallen.
 

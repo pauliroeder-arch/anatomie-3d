@@ -1475,6 +1475,9 @@ body.tastatur .koerperwahl { display: none; }
 .pruef-wahl[aria-pressed="true"] { color: var(--an); background: var(--an-grund); }
 .pruef-auswahl { min-height: 44px; width: 100%; padding: 0 12px; font: 500 15px var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar-2); border-radius: 14px; }
 .pruef-schalter { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; }
+.pruef-paar { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; }
+.pruef-paar > .eigene-fragen:only-child, .pruef-paar > .eigene-fragen[open], .pruef-paar > .eigene-fragen[open] + .pruef-schalter { grid-column: 1 / -1; }
+.pruef-paar .pruef-schalter { font-size: 14px; }
 .pruef-schalter input { width: 22px; height: 22px; accent-color: var(--an); }
 .pruef-haupt { min-height: 48px; padding: 0 22px; font-size: 16px; color: var(--voll-text); background: var(--voll); border-color: transparent; }
 .pruef-haupt:hover { background: var(--voll-2); }

@@ -3,7 +3,7 @@
 **Warum:** Was die eigene Schule fragt, steht in keiner Quelle (Recherche 24.12., Punkt 6; Lückenliste 25.12.). Nur die Person weiß es.
 
 **Sehen und tun**
-- Startblatt der mündlichen Prüfung, unter der Dauer: Zeile „Fragen aus der Schule“ mit Anzahl. Aufgeklappt: Frage, Stichworte zur Antwort (freiwillig), Bereich (Arm, Bein, Rumpf, Kopf & Hals; ohne Wahl: passt immer), „Frage speichern“. Darunter die gesammelten Fragen; ein Tipp öffnet sie zum Ändern oder Löschen.
+- Startblatt der mündlichen Prüfung, unter der Dauer: Zeile „Eigene Fragen“ mit Anzahl, daneben der Schalter (Prüferstimme oder „Zählt für mich“). Aufgeklappt: Frage, Stichworte zur Antwort (freiwillig), Bereich (Arm, Bein, Rumpf, Kopf & Hals; ohne Wahl: passt immer), „Frage speichern“. Darunter die gesammelten Fragen; ein Tipp öffnet sie zum Ändern oder Löschen.
 - Im Gespräch kommen 1 (5 min), 2 (10), 3 (15) oder 5 (30) davon dran, gemischt zwischen die anderen. Frage lesen, laut antworten, „Antwort zeigen“, selbst beurteilen (saß, Lücke, fehlt). Darüber steht „Deine Frage“, damit sie nicht wie geprüfter Inhalt aussieht. Ohne Stichworte sagt die App das und lässt trotzdem beurteilen. Zu zweit sieht die prüfende Person die Stichworte sofort.
 - Bei „Knochen/Gelenk“ kommen sie nicht dran (zu eng). Bei Kapitel und „Meine Auswahl“ nur Fragen, deren Bereich dort vorkommt, und die ohne Bereich.
 
