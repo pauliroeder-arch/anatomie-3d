@@ -113,7 +113,7 @@ const STIL = `
 .physio[data-phase="liste"] :is(.physio-bild, .physio-bogen, .physio-text, .physio-uebung, .physio-fuss, .physio-zahl), .physio:not([data-phase="liste"]) .physio-liste { display: none; }
 .physio-liste { padding: 0 0 6px; }
 .physio-liste { display: grid; gap: 1px; border-radius: 20px; }
-.physio-liste button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 56px; margin: 0; padding: 10px 16px; border-radius: 0; text-align: left; white-space: normal; }
+.physio-liste button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 48px; margin: 0; padding: 8px 16px; border-radius: 0; text-align: left; white-space: normal; }
 .physio-liste button:active { transform: none; }
 .physio-liste button:first-of-type { border-radius: 20px 20px 0 0; } .physio-liste button:last-of-type { border-radius: 0 0 20px 20px; }
 .physio-liste strong { font: 600 16.5px/1.25 var(--ui); }
@@ -138,7 +138,7 @@ body.physio-an :is(.kopf, .spalte, .ebenen, .chips, .zurueck, .zurueck-chip, .we
 body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
 
 /* Übersicht: höchstens die halbe Höhe, darüber bleibt das ganze Modell; weitere Filme erreicht man durch Scrollen */
-@media (max-width: 899.98px) and (min-height: 501px) { .physio[data-phase="liste"] { max-height: 58svh; } }
+@media (max-width: 899.98px) and (min-height: 501px) { .physio[data-phase="liste"] { max-height: 50svh; } }
 /* iPad hoch: Schema links, Text rechts */
 @media (min-width: 700px) and (max-width: 899.98px) and (min-height: 501px) {
   .physio { left: 16px; right: 16px; padding: 4px 20px 16px; border-radius: 28px; }
