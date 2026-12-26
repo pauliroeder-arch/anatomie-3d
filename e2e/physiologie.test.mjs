@@ -220,6 +220,17 @@ test("Übersicht in allen Größen: ganz im Bild, Knöpfe groß genug, kein Text
       return f;
     });
     assert.deepEqual(fehler, [], `${width}×${height}`);
+    // Unten läuft die Liste nur weich aus, solange noch ein Film folgt
+    for (const ganzUnten of [true, false]) {
+      const [weich, folgt] = await seite.evaluate(async (ganzUnten) => {
+        const r = document.querySelector(".physio-rumpf");
+        r.scrollTop = ganzUnten ? r.scrollHeight : 0;
+        await new Promise((w) => setTimeout(w, 60));
+        return [getComputedStyle(r).maskImage !== "none", r.scrollHeight - r.scrollTop - r.clientHeight > 4];
+      }, ganzUnten);
+      assert.equal(weich, folgt, `${width}×${height}: ${ganzUnten ? "unten" : "oben"}`);
+      if (ganzUnten) assert.equal(folgt, false);
+    }
   }
 });
 

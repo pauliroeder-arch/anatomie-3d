@@ -115,6 +115,7 @@ const STIL = `
 .physio-liste { display: grid; gap: 1px; border-radius: 20px; }
 .physio-liste button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 48px; margin: 0; padding: 8px 16px; border-radius: 0; text-align: left; white-space: normal; }
 .physio-liste button:active { transform: none; }
+.physio[data-phase="liste"] .physio-rumpf.mehr-unten { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); } /* läuft weich aus, solange weitere Filme folgen */
 .physio-liste button:first-of-type { border-radius: 20px 20px 0 0; } .physio-liste button:last-of-type { border-radius: 0 0 20px 20px; }
 .physio-liste strong { font: 600 16.5px/1.25 var(--ui); }
 
@@ -253,6 +254,9 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     e.uebung.append(e.auftrag = bau("p", "physio-satz"), e.wahl, e.meldung);
     e.bild.append(e.lade);
     e.rumpf.append(e.liste, e.bild, e.bogen, e.text, e.uebung);
+    const mehrUnten = () => e.rumpf.classList.toggle("mehr-unten", e.rumpf.scrollHeight - e.rumpf.scrollTop - e.rumpf.clientHeight > 4);
+    e.rumpf.addEventListener("scroll", mehrUnten, { passive: true });
+    if (fenster.ResizeObserver) for (const teil of [e.rumpf, e.liste]) new fenster.ResizeObserver(mehrUnten).observe(teil);
     const fuss = bau("div", "physio-fuss");
     fuss.append(e.zurueck, e.nochmal, e.spielen, e.ende, e.weiter);
     blatt.append(kopf, e.rumpf, fuss);
