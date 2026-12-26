@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 26.12.2026, 4:20 Uhr (live ist `ab02ff2`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 26.12.2026, 4:30 Uhr (live ist `ab02ff2`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -37,8 +37,10 @@ Wünsche vom 25.12.: „Kannst du die Website/App unslopen, es sieht mir noch bi
 - **Grundlagen im Prüfungsgespräch** (Entwurf `2026-12-26-grundlagen-design.md`, `app/js/grundfragen.js`, `55eb0d3`): echtes und unechtes Gelenk, Knochenformen und Knochenaufbau, Muskelschlingen, zweigelenkige Muskeln.
 - **Eigene Fragen** (Entwurf `2026-12-26-eigene-fragen-design.md`, `app/js/eigenefragen.js`, `fragenblatt.js`, `13a22eb`): unter „Mündliche Prüfung“ eigene Fragen mit Stichworten sammeln; sie kommen im Gespräch dran, beurteilt wird selbst. Liegt in `heute.fragen` und geht mit in die Sicherung; der Vergleich vor dem Laden nennt sie (`96fef5a`).
 - **Schalter Männlich/Weiblich** springt bei einem Ladefehler sofort zurück (`47fb10f`); vorher wartete er noch auf die zweite Datei.
-- **Bewegungskette** (Entwurf `2026-12-26-bewegungskette-design.md`, `app/js/kette.js`, `ketteblatt.js`): neue Übung neben „Bewegungen“. Bewegung ansehen, Hauptmuskel antippen, Nerv wählen, Ansatz am Knochen zeigen; es geht mit dem getroffenen Muskel weiter. Zählt nur fürs Tagesziel. Gemeinsame Bühne mit „Kennmuskeln“: `app/js/uebungsbuehne.js`. **Kam nach `5ba10ea` dazu.**
-- **Geprüft:** Sicherer Freigabe-Kandidat ist `5ba10ea` (ohne Bewegungskette), npm 840/840; der volle Browserlauf darauf läuft. Danach voller Lauf mit der Bewegungskette (npm 846/846); erst dann fragen. Auf `9c4b5db` waren 824 Browsertests grün und 2 rot (Startblatt der Prüfung auf kleinen iPhones zu hoch), behoben in `5ba10ea`. Noch früher `3a457bf`: Python 614/614, Browser 803 grün, 11 rot, alle in `weiblich.test.mjs` (Folge eines einzigen Fehlers beim Ladefehler-Test, behoben in `47fb10f`).
+- **Bewegungskette** (Entwurf `2026-12-26-bewegungskette-design.md`, `app/js/kette.js`, `ketteblatt.js`): neue Übung neben „Bewegungen“. Bewegung ansehen, Hauptmuskel antippen, Nerv wählen, Ansatz am Knochen zeigen; es geht mit dem getroffenen Muskel weiter. Zählt nur fürs Tagesziel. Gemeinsame Bühne mit „Kennmuskeln“: `app/js/uebungsbuehne.js`.
+- **Karpaltunnel und Skalenuslücke im Prüfungsgespräch** (`app/js/raumfragen.js`, `89c8a4c`): gefragt und gezeigt wird nur, was im Modell stimmt. Karpaltunnel: nur der Inhalt, das Retinaculum flexorum ist ausgeblendet (sitzt in der Vorlage zu weit oben) und steht in der Auflösung. Skalenuslücke: nur die Grenzen, der Plexus steht in der Auflösung.
+- **Quiz, Nervenfrage** (`app/js/nervname.js`, `kernwert.js`, `5cc59b2`): zwölf Muskeln mehr mit Antwortknöpfen (161 statt 149), keine abgeschnittene Antwort „N. medianus bzw“ mehr, Stamm oder Ast des gefragten Nervs ist nie die falsche Antwort.
+- **Geprüft:** Kandidat ist `89c8a4c`, npm 848/848; voller Browserlauf (63 Dateien) und pytest laufen, erst danach fragen. Rückfall: `5ba10ea` (ohne Bewegungskette, die zwei neuen Räume und die Nervenfrage), dort waren 30 von 62 Dateien durch und grün, dann abgebrochen. Vorher rot und behoben: Startblatt der Prüfung auf kleinen iPhones zu hoch (2, `5ba10ea`), `weiblich.test.mjs` nach einem Ladefehler (11, `47fb10f`).
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
