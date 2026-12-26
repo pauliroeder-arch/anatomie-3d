@@ -50,6 +50,8 @@ test("fettTeile: Verweise auf Abschnitte der Zusammenfassung fallen weg, die Aus
   assert.equal(text("Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren)"), "Innenrotation (DC, WP; stärkste Innenrotatoren)");
   assert.equal(text("Innenrotation (DC, WP; Abschnitt 4)"), "Innenrotation (DC, WP)");
   assert.equal(text("Innenrotation (Abschnitt 4)."), "Innenrotation.");
+  assert.equal(text("die Hauptlast (Skript S. 73)."), "die Hauptlast.");
+  assert.equal(text("der 2. Strahl (2. Zehe, Talus; Skript S. 75)"), "der 2. Strahl (2. Zehe, Talus)");
   assert.equal(text("Der obere Abschnitt 1 cm davor"), "Der obere Abschnitt 1 cm davor");
 });
 

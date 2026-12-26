@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { AUS, sichtbarVon, nachAuswahl } from "../app/js/isolieren.js";
+import { AUS, sichtbarVon, nachAuswahl, organZum } from "../app/js/isolieren.js";
 
 const FEMUR = { id: "femur-r", typ: "knochen" };
 const MUSKEL = { id: "gluteus-maximus-r", typ: "muskel" };
@@ -41,6 +41,19 @@ test("nachAuswahl: eine neue Auswahl wechselt zu ihren Knochen", () => {
 
 test("nachAuswahl: ein Muskel isoliert nur sich selbst", () => {
   assert.deepEqual(nachAuswahl({ an: true, ids: ["femur-r"] }, MUSKEL), { an: true, ids: ["gluteus-maximus-r"] });
+});
+
+test("Augen- und Kehlkopfmuskeln isolieren mit ihrem Organ, das es im Modell gibt", () => {
+  const strukturen = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen;
+  const organe = new Set(strukturen.filter((s) => s.typ === "organ").map((s) => s.id));
+  const mit = strukturen.filter((s) => organZum(s));
+  assert.equal(mit.length, 7 * 2 + 5 * 2 + 1);
+  for (const s of mit) assert.ok(organe.has(organZum(s)), s.id);
+  const von = (id) => sichtbarVon(strukturen.find((s) => s.id === id));
+  assert.deepEqual(von("rectus-lateralis-l"), ["rectus-lateralis-l", "bulbus-oculi-l"]);
+  assert.deepEqual(von("arytenoideus-transversus"), ["arytenoideus-transversus", "larynx"]);
+  assert.deepEqual(von("genioglossus-r"), ["genioglossus-r"]);
+  assert.equal(organZum(null), null);
 });
 
 test("sichtbarVon: Band und Gelenkknorpel haben ein eigenes Netz", async () => {

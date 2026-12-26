@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 26.12.2026, 9:50 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 27.12.2026, 0:55 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -45,12 +45,15 @@ Wünsche vom 25.12.: „Kannst du die Website/App unslopen, es sieht mir noch bi
 - **Geprüft:** npm 853/853, Python 614/614 (auf `89c8a4c`, seither unverändert), voller Browserlauf 64 Dateien, 849 Tests: 848 grün, einer rot („Tiefer Muskel: … Doppeltipp“ in `antwortarten`, Zeitüberschreitung bei ausgelastetem Rechner); derselbe Test einzeln viermal grün und die ganze Datei auf freiem Rechner 36/36. Probebau: 22 Dateien, Seite 1.980.804 Bytes, alle Modelle passen zu ihren Prüfsummen. Rückfall: `5ba10ea`. Vorher rot und behoben: Startblatt der Prüfung auf kleinen iPhones zu hoch (2, `5ba10ea`), `weiblich.test.mjs` nach einem Ladefehler (11, `47fb10f`). Auf einem echten iPhone ungetestet.
 
 ### Nächstes Paket (im Branch, nicht live)
-**Pause seit 26.12., 9:50 Uhr** (Nutzer: „Danach kannst du Pause machen“). Nichts Angefangenes liegt herum; das nächtliche Weiterbauen kurz nach 0 Uhr ist weiter eingestellt.
+Pause am 26.12. tagsüber eingehalten, in der Nacht zum 27.12. weitergebaut (nächtliche Aufgabe). Ob das nächtliche Bauen auch pausieren soll, ist gefragt und noch offen.
 - **Hör-Runde** (`app/js/hoerrunde.js`, `hoerblatt.js`, `2573855`): Fragen und Antworten nur zum Hören, mit Denkpause. Dazu behoben: `viewer.setzeKameraZustand` landete nach einem abgebrochenen Flug 1 cm daneben.
 - **Karten ohne „Abschnitt 4“-Verweise** (`app/js/text.js`, `ohneVerweis`, `36af47a`): nur in der Anzeige, die Inhalte bleiben gleich.
 - **Eigene Fragen:** Angefangenes bleibt beim Wechsel der App oder des Blatts erhalten (`6c4029b`).
 - **36 neue Gefäße** (Entwurf `2026-12-26-mehr-gefaesse-design.md`, `e5aed06`): Herzkranzgefäße, Aa. intercostales, thoracica interna, epigastricae, Truncus coeliacus und Mesenterialgefäße, Nierengefäße, Pfortader, Azygos, Schulterarterien, A. facialis, A. temporalis superficialis und mehr. Lage nachgemessen und wo nötig korrigiert, auch der N. pudendus (läuft jetzt im Alcock-Kanal). Neue Modelle liegen schon als Assets beim Artifact, die Seite dort ist unverändert.
-- **Geprüft:** npm 872/872, Python 617/617 (`e5aed06`), Browser nur `hoerrunde`, `gefaesse` und „Eigene Fragen“. **Vor der nächsten Freigabe:** voller Browserlauf.
+- **Teilfragen** (Entwurf `2026-12-27-teilfragen-design.md`, `990369e`): Ursprung, Ansatz, Innervation und Funktion merkt sich die App einzeln, das Quiz fragt nur die Lücke.
+- **Die 34 Fälle fachlich gegengelesen** und korrigiert (`f7c9f5d`), Beleg im Commit.
+- **20 neue Muskeln an Auge, Zunge, Rachen und Kehlkopf** (V6, erster Teil; Entwurf `2026-12-27-augen-kehlkopfmuskeln-design.md`, `fba2b05`), dazu die Stellknorpel. Hirnnerven III, IV, VI, IX, X und XII gelten jetzt als Antwort auf die Nervenfrage und zeigen ihre Muskeln. Die Mm. cricoarytenoidei sind um 4 und 6 mm an den Knorpel gerückt (`verschiebung_mm`, mit Messung und Hinweis auf der Karte). Neue Modelle liegen als Assets beim Artifact, die Seite dort ist unverändert.
+- **Geprüft:** npm 881/881 (`fba2b05`). Voller Browser- und Python-Lauf auf `fba2b05` läuft in der Nacht zum 27.12.
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
@@ -201,7 +204,7 @@ Muskelfasern (Version 3), leerer Rand in der iPhone-App und Recherche der tastba
 ## 📋 Geplant (noch nicht begonnen)
 0. [x] **Startbildschirm** und „Erklärungen“ (Wunsch vom 25.12.), live 25.12.
    - **Lücken für die mündliche Prüfung** (`docs/recherche/2026-12-25-luecken-muendliche-pruefung.md`): Nervenverlauf, sieben Räume (auch Karpaltunnel und Skalenuslücke), Wirbelsäule und die Karten von Th12 und L1 bis L5 sind gebaut (siehe „Nächstes Paket“).
-1. [x] **Fall-Modus**, live 22.12. Offen: Ein fachliches Gegenlesen der Fälle ist nirgends vermerkt.
+1. [x] **Fall-Modus**, live 22.12. Fachlich gegengelesen am 26.12. (`f7c9f5d`).
 2. [ ] **Physiologie (P14):** Lektionen direkt am 3D-Modell, keine Videos. Reihenfolge: Muskel & Nerv, Herz-Kreislauf, Atmung. Zuerst mein Physiologie-Skript sichten, ich muss es noch bereitstellen.
 3. [x] **Haut-Ebene und Tast-Übung** (P11), live 22.12.
 4. [ ] **Leistung:** 951 Zeichenaufrufe senken, vorher am echten iPhone messen

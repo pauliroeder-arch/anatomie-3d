@@ -60,3 +60,17 @@ test("Der N. abducens zeigt auf seiner Karte den Muskel, den er versorgt", { tim
   await seite.locator("#karte h2").waitFor();
   assert.match((await seite.locator("#karte").textContent()).replaceAll("\u00ad", ""), /rectus lateralis/);
 });
+
+test("Isolieren: der Augenmuskel bleibt mit seinem Augapfel stehen, der Kehlkopfmuskel mit dem Kehlkopf; „Alles zeigen“ führt zurück", { timeout: 120_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  const sichtbar = () => seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id).sort());
+  for (const [id, organ] of [["rectus-lateralis-r", "bulbus-oculi-r"], ["cricoarytenoideus-posterior-l", "larynx"]]) {
+    await seite.evaluate((id) => window.__atlas.waehle(id), id);
+    if (id === "rectus-lateralis-r") await seite.locator("#karte").getByRole("button", { name: "Isolieren" }).click();
+    await seite.waitForFunction((organ) => window.__atlas.viewer.objekte.get(organ)?.visible, organ);
+    assert.deepEqual(await sichtbar(), [organ, id].sort());
+  }
+  await seite.evaluate(() => window.__atlas.allesZeigen());
+  assert.ok((await sichtbar()).length > 300);
+  assert.deepEqual(konsolenfehler, []);
+});

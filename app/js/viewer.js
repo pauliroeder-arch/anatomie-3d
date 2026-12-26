@@ -33,6 +33,7 @@ const ROENTGEN = 0.2; // Deckkraft der Strukturen, die die gewählte verdecken (
 const KOPF_RADIUS = 0.07; // m: kurze Hirnnerven mit so viel Schädel drumherum, sonst ist nicht zu erkennen, wo man ist
 const GELENK_RADIUS = 0.06; // m: kleine Strukturen im Gelenk (Bänder, Menisken, Knorpel) rahmen mindestens so viel
 const GEIST = 0.15; // Deckkraft der übrigen Muskeln, solange etwas gewählt ist
+const BEGLEITER = 0.45; // Deckkraft dessen, was eine isolierte Auswahl als Bezug begleitet (Augapfel, Kehlkopf)
 const LUECKE = 0.32; // Deckkraft eines Knochens, dessen Platz gesucht wird („Knochen einsetzen“)
 const GEIST_GROB = 0.16; // Deckkraft, unter der blasse Netze in Bewegung nur einfach beleuchtet werden
 const GEIST_WINZIG = 8; // CSS-Pixel: Geister mit kleinerem Radius fehlen, solange sich die Kamera bewegt
@@ -1601,7 +1602,7 @@ class Viewer {
     for (const [id, netz] of this.objekte) netz.visible = (!bekannt || bekannt.includes(id)) && !this.#weg.has(netz.userData.id) && !this.#verborgen(netz.userData.id);
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
     this.#baueMarker();
-    this.zeichneBald();
+    this.#materialien();
     return true;
   }
 
@@ -2019,9 +2020,10 @@ class Viewer {
         ? ebene === "knochen" || Boolean(rolle)
         : l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id) || kapsel.mit.has(id);
       const geist = (ebene !== "knochen" || Boolean(this.#ansatz)) && !eigen;
+      const begleiter = geist && !this.#ganzeEbene && Boolean(this.#isoliert?.includes(id)); // allein mit der Auswahl zu sehen: verdeckt nichts, darf deutlicher sein
       const roe = !geist && this.#roentgen.has(id);
       const material = netz.material;
-      const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : 1;
+      const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : begleiter ? SCHWACH : 1;
       const warn = Math.max(l ? (l.ausfall.has(id) ? 1 : l.schwach.has(id) ? 0.5 : 0) : 0, this.#warm.has(id) ? 1 : 0);
       material.userData.uniforms.uBlass.value = blass;
       material.userData.uniforms.uGlimm.value = ((this.#glimm || this.#roentgen.size > 0) && this.#auswahl?.id === id) || this.#eis.has(id) ? 1 : 0; // Röntgenblick: die Auswahl leuchtet eisblau
@@ -2038,7 +2040,7 @@ class Viewer {
       if (rf) material.userData.uniforms.uRolleFarbe.value.set(rf.farbe);
       const fade = netz.userData.fade ?? 1; // Ausblenden einer weggenommenen Struktur
       const luecke = this.#luecken.has(id); // blass, aber antippbar
-      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (geist ? GEIST : roe ? ROENTGEN : luecke ? LUECKE : 1) * deckkraft * fade;
+      material.opacity = (1 - (this.#durchsicht.get(ebene) ?? 0)) * (begleiter ? BEGLEITER : geist ? GEIST : roe ? ROENTGEN : luecke ? LUECKE : 1) * deckkraft * fade;
       // Die Abkürzung für Geister (GEIST_KURZ) steht nur in ihrem Programm: alle anderen Netze zahlen dafür nichts.
       if (material.transparent !== material.opacity < 1 || Boolean(material.userData.kurz) !== geist) {
         material.transparent = material.opacity < 1;

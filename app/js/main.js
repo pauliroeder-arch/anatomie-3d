@@ -5,7 +5,7 @@ import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, sucheZeilen, verbinde } from "./suche.js";
 import { karteModell } from "./karte.js";
-import { AUS, EIGENES_NETZ, sichtbarVon, nachAuswahl } from "./isolieren.js";
+import { AUS, EIGENES_NETZ, sichtbarVon, nachAuswahl, organZum } from "./isolieren.js";
 import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
@@ -352,8 +352,10 @@ atlas.isoliere = async () => {
   return true;
 };
 
-/** Schaltet die Muskelebene ein, wenn die Struktur ein Nerv mit Versorgungsgebiet ist (sie zeigt es mit). */
+/** Schaltet ein, was die Isolierung mitzeigt: bei einem Nerv mit Versorgungsgebiet die Muskeln, bei Augen- und Kehlkopfmuskeln die
+ *  Organe. Im Quiz ohne Organe, sonst änderte sich der Vorrat. */
 async function zeigeGebiet(struktur) {
+  if (organZum(struktur) && !anzeige.organe && !atlas.quiz?.an()) await atlas.zeigeEbene("organe", true);
   const hatGebiet = struktur?.typ === "nerv" && (struktur.gebiet?.length || struktur.gebiet_schwach?.length);
   if (hatGebiet && !anzeige.muskeln) await atlas.zeigeEbene("muskeln", true);
 }
