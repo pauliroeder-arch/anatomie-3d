@@ -28,6 +28,7 @@ test("kernWert und kernText", () => {
   assert.equal(kernText("Hüfte: Flexion (stärkster Hüftbeuger), je nach Ausgangsstellung Innen- oder Außenrotation"), "Hüfte: Flexion (stärkster Hüftbeuger)");
   assert.equal(kernText("Seitenflächen Wirbelkörper Th12–L4, Procc. costales L1–L5"), "Seitenflächen Wirbelkörper Th12–L4");
   assert.equal(kernText("Linea aspera, Procc. costales"), "Linea aspera, Procc. costales"); // Procc. ist keine Satzgrenze
+  assert.equal(kernText("N. medianus bzw. N. interosseus anterior (C6–C8)"), "N. medianus bzw. N. interosseus anterior (C6–C8)"); // „bzw.“ auch nicht
   assert.equal(kernText("Der oberflächliche Anteil des Musculus masseter entspringt mit einer dicken Aponeurose"), null); // Fließtext
   assert.equal(kernText("x ".repeat(200)), null); // ein einziger endloser „Begriff“
   assert.ok(ueberlappt("Trochanter minor", "trochanter minor, Linea") && !ueberlappt("Fossa iliaca", "Trochanter minor"));
@@ -189,4 +190,25 @@ test("Chip-Texte sind kurze Kerne: nie Fließtext, nie länger als ~52 Zeichen, 
   const sb = baueSchritte({ art: "chips", struktur: bein, fragenDaten: frage(bein, kontext.nachId), strukturen, kontext, zufall: saat(1) });
   assert.deepEqual(sb.map((x) => x.typ), ["chips", "chips", "chips", "chips", "chips"]);
   void gruppen;
+});
+
+test("Nerv: auch Muskeln mit langer Klammer bekommen Knöpfe; Stamm oder Ast des gefragten Nervs ist nie eine falsche Antwort", () => {
+  const richtig = (id) => chipsZu(id, "I").chips.find((k) => k.richtig).text;
+  assert.equal(richtig("tibialis-anterior-r"), "N. fibularis profundus");
+  assert.equal(richtig("pectoralis-major-r"), "Nn. pectorales medialis und lateralis");
+  assert.equal(richtig("flexor-pollicis-longus-r"), "N. medianus bzw. N. interosseus anterior (C6–C8)");
+  const VERWANDT = [["tibialis", "plantaris medialis"], ["tibialis", "plantaris lateralis"], ["fibularis communis", "fibularis profundus"], ["fibularis communis", "fibularis superficialis"], ["radialis", "interosseus posterior"], ["medianus", "interosseus anterior"]];
+  let gefragt = 0;
+  for (const s of strukturen.filter((x) => x.typ === "muskel" && x.id.endsWith("-r"))) {
+    for (const saatzahl of [1, 2, 3]) {
+      const c = baueChips({ struktur: s, feld: "I", strukturen, kontext, zufall: saat(saatzahl) });
+      if (!c) continue;
+      gefragt += 1;
+      const r = c.chips.find((k) => k.richtig).text;
+      for (const { text } of c.chips.filter((k) => !k.richtig)) {
+        for (const [stamm, ast] of VERWANDT) assert.ok(!(r.includes(stamm) && text.includes(ast)) && !(r.includes(ast) && text.includes(`N. ${stamm}`)), `${s.id}: ${text} neben ${r}`);
+      }
+    }
+  }
+  assert.ok(gefragt > 480, String(gefragt));
 });

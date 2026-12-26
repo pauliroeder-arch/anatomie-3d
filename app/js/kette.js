@@ -2,20 +2,14 @@
 // Alles steht so auf den Karten: Rollen aus bewegungen.json, Nerv aus der Zeile „I“, Ansatz aus den geprüften Flächen.
 import { ANSATZFRAGEN } from "./ansatzknochen.js";
 import { bewegungName, gekreuzt, gelenkName, ortVon, schluesselNachRolle } from "./bewegung.js";
-import { FLIESSTEXT, kernWert, ueberlappt } from "./chips.js";
-import { genannteNerven, schluessel } from "./pruefen.js";
+import { ueberlappt } from "./chips.js";
+import { fremd, nervVon } from "./nervname.js";
+import { schluessel } from "./pruefen.js";
 import { mische } from "./stapel.js";
 
+export { nervVon };
 export const RUNDE = 3;
 const ANTWORTEN = 4;
-const MAX_NERV = 80; // so lang darf eine Antwort sein; gekürzt wird nie, sonst fehlte bei zwei Nerven einer
-
-/** Ast → Stamm: Wer nach dem Ast fragt, darf den Stamm nicht als falsche Antwort bekommen, und umgekehrt. */
-const STAMM = {
-  "plantaris medialis": ["tibialis", "ischiadicus"], "plantaris lateralis": ["tibialis", "ischiadicus"], tibialis: ["ischiadicus"],
-  "fibularis profundus": ["fibularis communis", "ischiadicus"], "fibularis superficialis": ["fibularis communis", "ischiadicus"],
-  "fibularis communis": ["ischiadicus"], "interosseus anterior": ["medianus"], "interosseus posterior": ["radialis"],
-};
 
 /** Überschrift: „Flexion im Kniegelenk“, „Schultergürtel: Elevation“, „Großzehe: Abduktion“. */
 export function kettenTitel(b) {
@@ -23,31 +17,6 @@ export function kettenTitel(b) {
   if (ort) return `${bewegungName(b)} ${ort}`;
   return b.bewegung.includes(":") ? b.bewegung : `${gelenkName(b).replace(/ \(.+\)$/, "")}: ${bewegungName(b)}`;
 }
-
-/** Nerv einer Muskelkarte, nur der Name: ohne Klammern, Fußnoten, „selten …“ und Zusätze nach dem Strichpunkt; nennt der einen zweiten Nerv, bleibt er. `null` bei Fließtext, zu lang oder ohne Angabe. */
-export function nervVon(struktur) {
-  const text = String(kernWert(struktur.kern, "I") ?? "").replace(/\s*\([^()]*\)/g, "").replace(/\*/g, "").replace(/, selten .*$|; (?!N\. |Caput ).*$/, "")
-    .replace(/\s+/g, " ").trim().replace(/[.;,]$/, "");
-  return text && text.length <= MAX_NERV && !FLIESSTEXT.test(text) ? text : null;
-}
-
-const MIT_STAMM = [...new Set(Object.entries(STAMM).flat(2))].map((name) => [name, new RegExp(`\\b${name}\\b`, "i")]);
-const gemerkt = new WeakMap(); // Struktur → { eigene, familie }: Das Erkennen der Namen verzeiht Tippfehler und ist deshalb langsam
-/** `eigene`: Nerven, die auf der Karte stehen, auch in Klammern und als „selten …“; `familie`: dazu ihre Stämme. */
-function nervenVon(struktur) {
-  let n = gemerkt.get(struktur);
-  if (!n) {
-    const wert = kernWert(struktur.kern, "I") ?? "";
-    const eigene = new Set([...genannteNerven(wert), ...MIT_STAMM.filter(([, muster]) => muster.test(wert)).map(([name]) => name)]);
-    gemerkt.set(struktur, (n = { eigene, familie: new Set([...eigene].flatMap((x) => [x, ...(STAMM[x] ?? [])])) }));
-  }
-  return n;
-}
-/** Kein Nerv des einen ist Nerv, Stamm oder Ast eines Nervs des anderen. */
-const fremd = (a, b) => {
-  const [x, y] = [nervenVon(a), nervenVon(b)];
-  return ![...x.eigene].some((n) => y.familie.has(n)) && ![...y.eigene].some((n) => x.familie.has(n));
-};
 
 const GEGEND = [
   /^(Hüft- und Gesäß|Adduktoren|Kniegelenk|Sprunggelenk|Kurze Fuß)/, /^(Schulter|Oberarm|Unterarm|Hand)/, /^(Bauch|Rücken|Rumpf|Brust|Atem|Zwerchfell|Becken)/,

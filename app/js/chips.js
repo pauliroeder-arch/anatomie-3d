@@ -2,33 +2,19 @@
 // Ein Ablenker ist nie ebenfalls richtig (gleicher Wert, Teilstück, gleicher Nerv, Synonym, gleiche Muskeln am Punkt)
 // und kommt nie doppelt vor. Reichen die Kandidaten nicht, gibt es `null`: dann fällt die Frage auf die Karteikarte zurück.
 import { normalisiere } from "./text.js";
+import { FLIESSTEXT, kernWert } from "./kernwert.js";
+import { fremd, nervVon } from "./nervname.js";
 import { genannteNerven, pruefeName, schluessel } from "./pruefen.js";
 import { gebietMuskeln } from "./quiz.js";
 import { mische } from "./stapel.js";
 
+export { kernWert };
 export const ANZAHL_CHIPS = 4;
 export const ANZAHL_CHIPS_MEHRFACH = 6;
 const MAX_LAENGE = 110;
 
-/** Wert nach „**Name:** “ aus den Kernzeilen (bis zur nächsten Marke); `undefined`, wenn es ihn nicht gibt. */
-export function kernWert(kern, name) {
-  for (const zeile of kern ?? []) {
-    const marken = [...String(zeile).matchAll(/\*\*([^*]+?):\*\*\s*/g)];
-    for (let i = 0; i < marken.length; i++) {
-      if (marken[i][1] !== name) continue;
-      const ende = i + 1 < marken.length ? marken[i + 1].index : zeile.length;
-      const text = zeile.slice(marken[i].index + marken[i][0].length, ende).trim().replace(/;$/, "").trim();
-      if (text) return text;
-    }
-  }
-  return undefined;
-}
-
 const MAX_KERN = 45; // so lang darf ein Chip-Text höchstens sein
 const MAX_ERSTES = 52; // ein einzelner Fachbegriff darf etwas länger sein, wird aber nie gekürzt
-/** Fließtext statt Fachbegriffen: Artikel am Anfang oder ein Verb mit Subjekt („… entspringt …“, „… erfolgt durch …“). */
-export const FLIESSTEXT = /^(der|die|das|dem|den|des|ein|eine|einer|zur|zum|am|im)\s|\b(entspringt|entspringen|ansetzt|ansetzen|setzt|setzen|erfolgt|erfolgen|verläuft|verlaufen|zieht|ziehen|geht|gehen|hervor|bündeln|wird|werden|ist|sind|liegt|liegen|entsteht|beginnt|endet|führt|reicht|bildet|bilden|bedeckt|verbindet|ihm|ihr|seinem|seiner|welche|welcher|welches|dass|sowie)\b/i;
-
 /** Kurzer Kern eines Kartenwerts für einen Chip: die ersten Fachbegriffe (an Komma, Semikolon, Punkt oder „…“ getrennt),
  *  bis ~45 Zeichen, nie mitten im Wort gekürzt, ohne Quellenkürzel „(DC, WP)“. `null`, wenn der Wert Fließtext ist oder
  *  schon der erste Begriff zu lang wäre: dann taugt er nicht als Chip. */
@@ -43,7 +29,7 @@ export function kernText(text) {
     const c = rein[i];
     if (c === "(") tiefe += 1;
     else if (c === ")") tiefe = Math.max(0, tiefe - 1);
-    else if (!tiefe && (c === "," || c === ";" || c === "…" || (c === "." && rein[i + 1] === " " && /[A-ZÄÖÜ]/.test(rein[i + 2] ?? "") && /[a-zäöüß)]/.test(rein[i - 1] ?? "")))) {
+    else if (!tiefe && (c === "," || c === ";" || c === "…" || (c === "." && rein[i + 1] === " " && /[A-ZÄÖÜ]/.test(rein[i + 2] ?? "") && /[a-zäöüß)]/.test(rein[i - 1] ?? "") && !/\b(bzw|ggf|evtl|sog)$/.test(rein.slice(0, i))))) {
       teile.push(rein.slice(start, i));
       start = i + 1;
     }
@@ -79,7 +65,11 @@ const teilt = (a, b) => [...a].some((n) => b.has(n));
 /** Feldwert (U, A, I, Funktion) einer Struktur als Chip-Text. */
 function wertVon(struktur, feld) {
   const roh = kernWert(struktur.kern, feld);
-  return roh === undefined ? undefined : (kernText(roh) ?? undefined);
+  if (roh === undefined) return undefined;
+  const kern = kernText(roh);
+  if (kern || feld !== "I") return kern ?? undefined;
+  const name = nervVon(struktur); // „N. fibularis profundus (L5–S1, nach anderer Quelle L4–L5)“: zu lang mit Klammer, der Name allein passt
+  return name && name.length <= MAX_ERSTES ? name : undefined;
 }
 
 /** Kandidaten in der Reihenfolge: gleiche Region zuerst, dann der Rest; innerhalb jeder Gruppe gemischt. */
@@ -146,7 +136,7 @@ export function baueChips({ struktur, feld, strukturen, kontext, zufall = Math.r
     (text, s) => {
       if (ueberlappt(text, richtigerWert)) return false;
       if (feld === "Funktion" && (steckt(text, kernWert(struktur.kern, "Funktion")) || steckt(wertVon(struktur, feld), kernWert(s.kern, "Funktion")))) return false;
-      if (feld === "I" && teilt(eigeneNerven, nerven(text))) return false; // gleicher Nerv: ebenfalls (teil-)richtig
+      if (feld === "I" && (teilt(eigeneNerven, nerven(text)) || !fremd(struktur, s))) return false; // gleicher Nerv, sein Stamm oder Ast: ebenfalls (teil-)richtig
       if (struktur.typ === "punkt" && muskelKeys(s).some((key) => eigeneMuskeln.has(key))) return false; // gleiche Muskeln
       return true;
     },
