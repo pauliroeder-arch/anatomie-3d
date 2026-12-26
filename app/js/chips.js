@@ -27,7 +27,7 @@ export function kernWert(kern, name) {
 const MAX_KERN = 45; // so lang darf ein Chip-Text höchstens sein
 const MAX_ERSTES = 52; // ein einzelner Fachbegriff darf etwas länger sein, wird aber nie gekürzt
 /** Fließtext statt Fachbegriffen: Artikel am Anfang oder ein Verb mit Subjekt („… entspringt …“, „… erfolgt durch …“). */
-const FLIESSTEXT = /^(der|die|das|dem|den|des|ein|eine|einer|zur|zum|am|im)\s|\b(entspringt|entspringen|ansetzt|ansetzen|setzt|setzen|erfolgt|erfolgen|verläuft|verlaufen|zieht|ziehen|geht|gehen|hervor|bündeln|wird|werden|ist|sind|liegt|liegen|entsteht|beginnt|endet|führt|reicht|bildet|bilden|bedeckt|verbindet|ihm|ihr|seinem|seiner|welche|welcher|welches|dass|sowie)\b/i;
+export const FLIESSTEXT = /^(der|die|das|dem|den|des|ein|eine|einer|zur|zum|am|im)\s|\b(entspringt|entspringen|ansetzt|ansetzen|setzt|setzen|erfolgt|erfolgen|verläuft|verlaufen|zieht|ziehen|geht|gehen|hervor|bündeln|wird|werden|ist|sind|liegt|liegen|entsteht|beginnt|endet|führt|reicht|bildet|bilden|bedeckt|verbindet|ihm|ihr|seinem|seiner|welche|welcher|welches|dass|sowie)\b/i;
 
 /** Kurzer Kern eines Kartenwerts für einen Chip: die ersten Fachbegriffe (an Komma, Semikolon, Punkt oder „…“ getrennt),
  *  bis ~45 Zeichen, nie mitten im Wort gekürzt, ohne Quellenkürzel „(DC, WP)“. `null`, wenn der Wert Fließtext ist oder
