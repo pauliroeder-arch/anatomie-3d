@@ -110,6 +110,7 @@ export function erstelleVergleich({ atlas, strukturen, dokument = document, fens
     atlas.kennmuskeln?.beende();
     atlas.kette?.beende();
     atlas.wurzel?.beende();
+    atlas.hoeren?.beende();
     if (!offen) {
       atlas.faelle?.schliesse({ fokus: false });
       atlas.bewegung?.schliesse();

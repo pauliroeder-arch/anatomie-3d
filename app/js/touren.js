@@ -147,6 +147,7 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
     atlas.kennmuskeln?.beende({ zurueck: false });
     atlas.kette?.beende({ zurueck: false });
     atlas.wurzel?.beende({ zurueck: false });
+    atlas.hoeren?.beende({ zurueck: false });
     atlas.viewer?.holeAlleZurueck?.(); // eine weggenommene Struktur wäre im Schritt unsichtbar
     lauf = { tour, i: 0 };
     // Der Fokus bliebe sonst im Suchfeld, und die Pfeiltasten gingen ins Feld.

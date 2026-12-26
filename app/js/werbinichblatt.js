@@ -289,6 +289,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     atlas.kennmuskeln?.beende();
     atlas.kette?.beende();
     atlas.wurzel?.beende();
+    atlas.hoeren?.beende();
     atlas.puzzle?.beende();
     atlas.touren?.beende();
     atlas.faelle?.schliesse({ fokus: false });

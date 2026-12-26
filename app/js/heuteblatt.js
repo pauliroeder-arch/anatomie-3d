@@ -313,6 +313,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       gruppe("pruefung", "Für die Prüfung", [
         atlas.pruefung && kachel("pruefung", "Mündliche Prüfung", "pruefung-zeile", undefined, "", () => (schliesse({ fokus: false }), atlas.pruefung.oeffne())),
         faelle.length && kachel("faelle", "Fälle", "faelle-zeile", "faelle", fallText(), () => atlas.faelle.oeffne()),
+        atlas.hoeren?.moeglich() && kachel("hoeren", "Hör-Runde", "hoer-zeile", "hoeren"),
       ]),
       gruppe("zeigen", "Am Modell zeigen", [
         atlas.ansatzuebung?.liste().length && kachel("ansaetze", "Ursprung & Ansatz", "ansatz-zeile", "ansaetze"),
@@ -495,6 +496,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     bewegung: { alle: () => atlas.bewegung.liste(), passt: (b) => filter().gelenk(b.gelenk), starte: () => atlas.bewegung.uebeAlles() },
     kette: { alle: () => atlas.kette.vorrat(), passt: (e) => filter().gelenk(e.b.gelenk), starte: (aus) => atlas.kette.starte({ aus: aus && aus.map((e) => e.b.id) }) },
     werbinich: { alle: () => atlas.werbinich.vorrat(), passt: (e) => filter().thema(e.struktur), starte: (aus) => atlas.werbinich.starte({ aus: aus && aus.map((e) => e.schluessel) }) },
+    hoeren: { alle: () => atlas.hoeren.vorrat(), passt: (e) => filter().thema(e.struktur), starte: (aus) => atlas.hoeren.starte({ aus: aus && aus.map((e) => e.schluessel) }) },
     faelle: { alle: () => atlas.faelle.liste(), passt: (f) => filter().ids(f.loesung) },
     puzzle: { alle: () => [1], passt: () => true, starte: () => atlas.puzzle.oeffne() },
   };

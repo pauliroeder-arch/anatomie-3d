@@ -94,14 +94,14 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
     gewaehlt = null;
   }
 
-  /** Neue Aufgabe: ganze Figur von vorne, Knöpfe da. */
-  function zeige() {
+  /** Neue Aufgabe: ganze Figur von vorne, Knöpfe da (`knoepfe: false`: nur die Figur). */
+  function zeige({ knoepfe = true } = {}) {
     aus();
     if (!atlas.viewer) return;
     // Mit Regions-Filter nur Teile, die es dort gibt und die näher heranführen als die ganze Ansicht
     const alle = knochen();
     if (!alle.length) return;
-    const teile = TEILE.filter((t) => {
+    const teile = !knoepfe ? [] : TEILE.filter((t) => {
       const n = knochenVon(t, alle).length;
       return n > 0 && n < alle.length;
     });

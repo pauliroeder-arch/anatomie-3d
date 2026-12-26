@@ -1,5 +1,5 @@
 // Gemeinsame Bühne der Übungen, die in der Karte laufen: Bausteine der Karte, „alles andere schließen“ davor, „alles wie vorher“ danach.
-// Genutzt von „Kennmuskeln“, „Bewegungskette“ und „Knochen einsetzen“; Aussehen wie in der Tast-Übung (tastmodus.js).
+// Genutzt von „Kennmuskeln“, „Bewegungskette“, „Knochen einsetzen“ und „Hör-Runde“; Aussehen wie in der Tast-Übung (tastmodus.js).
 import { raeumeLage, stelleLageHer } from "./lage.js";
 
 const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
@@ -51,7 +51,7 @@ export function erstelleBuehne({ atlas, ui, name, vorsilbe, beende, dokument = d
     return a;
   }
 
-  const ANDERE = ["tasten", "ansatzuebung", "seitenuebung", "werbinich", "kennmuskeln", "kette", "wurzel", "puzzle", "touren"].filter((n) => n !== name);
+  const ANDERE = ["tasten", "ansatzuebung", "seitenuebung", "werbinich", "kennmuskeln", "kette", "wurzel", "hoeren", "puzzle", "touren"].filter((n) => n !== name);
   /** Alles andere schließen und das ganze Modell zeigen. → was `stelleHer` wiederherstellt. */
   function raeumeFrei() {
     if (atlas.quiz?.an()) {

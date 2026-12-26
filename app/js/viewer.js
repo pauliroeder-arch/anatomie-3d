@@ -1922,6 +1922,7 @@ class Viewer {
     const gut = (werte) => Array.isArray(werte) && werte.length === 3 && werte.every(Number.isFinite);
     if (!gut(zustand?.position) || !gut(zustand?.ziel)) return false;
     this.#flug = null;
+    this.#drehpunktOffen = false; // der gemerkte Drehpunkt gilt, auch wenn eben noch jemand ins Modell getippt hat
     this.steuerung.target.fromArray(zustand.ziel);
     this.kamera.position.fromArray(zustand.position);
     this.steuerung.enableDamping = false;

@@ -451,6 +451,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     atlas.kennmuskeln?.beende();
     atlas.kette?.beende();
     atlas.wurzel?.beende();
+    atlas.hoeren?.beende();
     atlas.touren?.beende();
     atlas.faelle?.schliesse({ fokus: false });
     atlas.pruefung?.schliesse?.({ fokus: false });

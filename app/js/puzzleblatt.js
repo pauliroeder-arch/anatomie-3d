@@ -415,7 +415,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
       q.checked = false;
       q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
     }
-    for (const uebung of [atlas.tasten, atlas.ansatzuebung, atlas.seitenuebung, atlas.kennmuskeln, atlas.kette, atlas.wurzel, atlas.werbinich, atlas.touren]) uebung?.beende();
+    for (const uebung of [atlas.tasten, atlas.ansatzuebung, atlas.seitenuebung, atlas.kennmuskeln, atlas.kette, atlas.wurzel, atlas.hoeren, atlas.werbinich, atlas.touren]) uebung?.beende();
     for (const blatt of [atlas.faelle, atlas.pruefung, atlas.vergleich]) blatt?.schliesse?.({ fokus: false });
     atlas.bewegung?.schliesse?.();
     atlas.physiologie?.schliesse?.();
