@@ -1273,6 +1273,7 @@ test("Fragen aus der Schule im Gespräch: Stichworte erst auf Tipp, eigenes Urte
   const g = await oeffne(t, {});
   const { seite } = g;
   await oeffneFragen(seite);
+  assert.deepEqual(await seite.evaluate(() => [...document.querySelectorAll("#eigene-fragen textarea")].map((n) => getComputedStyle(n).hyphens)), ["manual", "manual"], "beim Tippen trennt nichts");
   await schreibeFrage(seite, "Was gehört zur Rotatorenmanschette?", "Vier Muskeln\nM. supraspinatus");
   await seite.locator('[data-dauer="5"]').click();
   await seite.locator("#pruefung-start").click();
@@ -1289,6 +1290,8 @@ test("Fragen aus der Schule im Gespräch: Stichworte erst auf Tipp, eigenes Urte
   if ((await seite.locator("#pruefung").getAttribute("data-phase")) !== "ende") await seite.locator("#pruefung-beenden").click();
   const zeile = seite.locator(".pruef-uzeile", { hasText: "Rotatorenmanschette" });
   assert.match(await zeile.innerText(), /lückenhaft\s+50 %/);
+  const schrift = await seite.evaluate(() => [...document.querySelectorAll(".pruef-uname > :first-child")].map((n) => getComputedStyle(n)).map((c) => `${c.fontWeight} ${c.fontSize} ${c.lineHeight}`));
+  assert.ok(schrift.length > 1 && new Set(schrift).size === 1, `eigene Frage steht wie jede andere Zeile: ${schrift}`);
   assert.match(await inhalt.innerText(), /Kernbegriffe getroffen: 0\s%/, "alles andere war „Weiß ich nicht“: das eigene Urteil zählt hier nicht mit");
   sauber(g);
 });

@@ -137,6 +137,7 @@ button:active { transform: scale(.95); transition: transform 100ms var(--aus), b
 input[type="search"], .quiz-feld input, #fehlerzeile {
   font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar);
 }
+input, textarea { hyphens: manual; } /* beim Tippen trennt nichts */
 input::placeholder, textarea::placeholder { color: #a3acb4; opacity: 1; } /* QA B13: ≥ 4,5:1 auf Glas */
 /* Schalter: Schiene mit Knopf, der Knopf federt mit Nachschwingen */
 input[type="checkbox"][role="switch"] {
@@ -1523,7 +1524,7 @@ body.tastatur .koerperwahl { display: none; }
 .pruef-prozent { margin: 0; font: 600 22px/1.25 var(--ui); }
 .pruef-uebersicht { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .pruef-uzeile { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 52px; padding: 6px 14px 6px 10px; border-radius: 16px; background: var(--glas-hell); }
-.pruef-uname em { font: 600 15px/1.25 var(--ui); }
+.pruef-uname > :first-child { font: 600 15px/1.25 var(--ui); }
 .pruef-uname small { display: block; color: var(--leise); font: 400 12.5px/1.3 var(--ui); }
 .pruef-upro { color: var(--leise); font: 500 13px var(--ui); font-variant-numeric: tabular-nums; }
 /* Auswahl: Das Modell braucht hier noch keinen Platz; am Handy steht jede Wahl in einer Reihe */
