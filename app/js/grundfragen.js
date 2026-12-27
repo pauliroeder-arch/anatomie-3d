@@ -67,10 +67,10 @@ const HINTEN = [-0.3, 0.05, -1];
 export const SCHLINGEN = [
   {
     die: "die schräge Schlinge", blick: HINTEN,
-    muskeln: [{ ids: ["rhomboideus-major-r"], name: "M. rhomboideus major" }, { ids: ["rhomboideus-minor-r"], name: "M. rhomboideus minor" }, SERRATUS].map((m) => (m === SERRATUS ? m : { ...m, mehrzahl: ["Rhomboiden", "Rhomboidei", "Rautenmuskeln"] })),
+    muskeln: [{ ids: ["rhomboideus-major-r"], name: "M. rhomboideus major", auch: ["großer Rautenmuskel"] }, { ids: ["rhomboideus-minor-r"], name: "M. rhomboideus minor", auch: ["kleiner Rautenmuskel"] }, SERRATUS].map((m) => (m === SERRATUS ? m : { ...m, mehrzahl: ["Rhomboiden", "Rhomboidei", "Rautenmuskeln"] })),
   },
   { die: "die horizontale Schlinge", blick: HINTEN, muskeln: [SERRATUS, TRAPEZIUS("transversa")] },
-  { die: "die vordere vertikale Schlinge", blick: [-0.6, 0.15, 1], muskeln: [{ ids: ["pectoralis-minor-r"], name: "M. pectoralis minor", auch: ["kleiner Brustmuskel"] }, TRAPEZIUS("descendens")] },
+  { die: "die vordere vertikale Schlinge", blick: [-0.6, 0.15, 1], muskeln: [{ ids: ["pectoralis-minor-r"], name: "M. pectoralis minor", auch: ["kleiner Brustmuskel", "kleinerer Brustmuskel"] }, TRAPEZIUS("descendens")] },
   { die: "die hintere vertikale Schlinge", blick: HINTEN, muskeln: [{ ids: ["levator-scapulae-r"], name: "M. levator scapulae", auch: ["Levator", "Schulterblattheber"] }, TRAPEZIUS("ascendens")] },
 ];
 const schultergurt = ({ muskeln, blick }) => ({

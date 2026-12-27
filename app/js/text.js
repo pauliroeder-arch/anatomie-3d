@@ -15,6 +15,24 @@ export function normalisiere(text) {
     .trim();
 }
 
+const LAGE = /^(medial|lateral|anterior|posterior|superior|inferior)(e|er|es|en|em)$/;
+/** Deutsch gebeugt heißt es dasselbe: „medialer“, „mediales“ und das lateinische „mediale“ → „medialis“, „anteriorer“ → „anterior“.
+ *  Erwartet ein Wort aus `normalisiere`. */
+export const lagewort = (wort) => { const m = LAGE.exec(wort); return m ? m[1] + (/al$/.test(m[1]) ? "is" : "") : wort; };
+
+/** Klangform eines Wortes: „Bizeps“ = „Biceps“, „coxae“ = „coxe“, „Kalkaneus“ = „Calcaneus“. */
+export const klang = (wort) => wort.replace(/ae|oe/g, "e").replace(/ph/g, "f").replace(/th/g, "t").replace(/y/g, "i").replace(/qu/g, "cv").replace(/[kz]/g, "c").replace(/(.)\1+/g, "$1");
+/** Dasselbe Wort, nur anders geschrieben oder gebeugt („Meniskus“/„Meniscus“, „interossei“/„interosseus“)? „Karpaltunnel“ und
+ *  „Tarsaltunnel“, „internus“ und „externus“ unterscheiden sich vorn oder in der Mitte: zwei Wörter. */
+export function gleichesWort(a, b) {
+  const nurEndung = (x, y) => {
+    let n = 0;
+    while (n < x.length && x[n] === y[n]) n++;
+    return n >= 4 && Math.max(x.length, y.length) - n <= 3;
+  };
+  return klang(a) === klang(b) || nurEndung(a, b) || nurEndung(klang(a), klang(b));
+}
+
 /** Verweise auf die Zusammenfassung sagen in der App niemandem etwas: „(Abschnitt 4: 1. Pronator)“ → „(1. Pronator)“,
  *  „(DC, WP; Abschnitt 4)“ → „(DC, WP)“, „(Skript S. 73)“ → nichts. Die Aussage dahinter bleibt. */
 const ohneVerweis = (text) => text.replace(/([;,]\s*)?Abschnitt \d\w?(?:(:\s*)|(?=\)))/g, (_, davor, dahinter) => (dahinter ? (davor ?? "") : "")).replace(/(?:[;,]\s*)?Skript S\. \d+(?=\))/g, "").replace(/\s*\(\)/g, "");

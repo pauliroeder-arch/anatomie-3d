@@ -226,3 +226,10 @@ test("pruefeInnervation: Der Hauptnerv genügt, nebenbei Erwähntes darf dabei s
     for (const antwort of falsch) assert.equal(pruefeInnervation(antwort, zelle(id)), false, `${id}: ${antwort}`);
   }
 });
+
+test("pruefeName: das Beiwort darf deutsch vorn stehen, die Seite muss stimmen", () => {
+  const typ = (latein) => schluessel(strukturen.find((s) => s.latein === latein));
+  for (const [antwort, key] of [["medialer Meniskus", typ("Meniscus medialis")], ["der laterale Meniskus", typ("Meniscus lateralis")], ["medialer Epicondylus", typ("Epicondylus medialis")], ["lateraler Malleolus", typ("Malleolus lateralis")], ["mediales Os cuneiforme", typ("Os cuneiforme mediale")]]) assert.equal(pruefeName(antwort, key, namen), true, antwort);
+  assert.equal(pruefeName("medialer Meniskus", typ("Meniscus lateralis"), namen), false);
+  assert.equal(pruefeName("lateraler Malleolus", typ("Malleolus medialis"), namen), false);
+});

@@ -154,3 +154,10 @@ test("Gemerkter Stand: je Spielart und Umfang, Unbekanntes entfällt, kaputter S
   assert.doesNotThrow(() => zu.merke(auf, { da: ["x"], hilfe: [] }, 1));
   assert.equal(zu.wahl(), null);
 });
+
+test("Hören: „medialer Meniskus“ meint den Meniscus medialis, auch mitten in einer Aufzählung", () => {
+  assert.deepEqual(namen("medialer Meniskus"), ["Meniscus medialis"]);
+  assert.deepEqual(namen("Femur, lateraler Meniskus, Tibia"), ["Femur", "Meniscus lateralis", "Tibia"]);
+  assert.deepEqual(namen("medialer Vastus und lateraler Vastus"), ["M. vastus medialis", "M. vastus lateralis"]);
+  assert.deepEqual(namen("Vastus medialis, lateralis"), ["M. vastus medialis", "M. vastus lateralis"]);
+});

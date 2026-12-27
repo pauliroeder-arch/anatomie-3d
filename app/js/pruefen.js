@@ -1,5 +1,5 @@
 // Prüfregeln für das Quiz: Namen, Innervation, Muskeln an Knochenpunkten. Rein, ohne DOM.
-import { normalisiere } from "./text.js";
+import { lagewort, normalisiere } from "./text.js";
 import { damerau, ohneVorsatz } from "./suche.js";
 import { istZahl, zahlenGleich } from "./zahlen.js";
 
@@ -42,7 +42,8 @@ export function namensform(text) {
   const woerter = normalisiere(zahlenGleich(text)).split(" ").filter((wort) => wort && !SEITEN.has(wort));
   if (woerter.length > 1 && ARTIKEL.has(woerter[0])) woerter.shift();
   if (woerter.length > 1 && istZahl(woerter[0]) && !istZahl(woerter[1])) woerter.push(woerter.shift());
-  return ohneVorsatz(woerter.join(" "));
+  if (woerter.length > 1 && lagewort(woerter[0]) !== woerter[0]) woerter.push(woerter.shift()); // „medialer Meniskus“ wie „Meniscus medialis“
+  return ohneVorsatz(woerter.map(lagewort).join(" "));
 }
 
 /** Erlaubter Tippfehler-Abstand: bis 8 Zeichen 1, sonst 2. */

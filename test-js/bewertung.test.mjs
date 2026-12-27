@@ -509,3 +509,15 @@ test("Funktion: Der eigene Kartentext ist immer eine sichere Antwort", () => {
     if (text) assert.equal(bewerteAntwort({ antwort: text, feld: "funktion", struktur: s, kontext }).sicher, true, `${s.latein}: ${text}`);
   }
 });
+
+test("Name: deutsch gebeugtes Beiwort zählt, die falsche Seite nicht; „Caput laterale: N. …“ verlangt auch diesen Nerv", () => {
+  const nach = (latein) => strukturen.find((s) => s.latein === latein);
+  const name = (antwort, latein) => bewerteAntwort({ antwort, feld: "name", struktur: nach(latein), kontext }).sicher;
+  assert.equal(name("medialer Meniskus", "Meniscus medialis"), true);
+  assert.equal(name("lateraler Epikondylus", "Epicondylus lateralis"), true);
+  assert.equal(name("mediales Retinaculum patellae", "Retinaculum patellae mediale"), true);
+  assert.equal(name("medialer Meniskus", "Meniscus lateralis"), false);
+  const fhb = nachId.get("flexor-hallucis-brevis-r");
+  const pflicht = kernbegriffe(fhb, "I", kontext).filter((b) => b.pflicht).map((b) => b.label ?? b.begriff);
+  assert.ok(pflicht.includes("N. plantaris medialis") && pflicht.includes("N. plantaris lateralis"), pflicht.join(", "));
+});

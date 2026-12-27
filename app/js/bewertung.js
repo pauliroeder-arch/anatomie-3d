@@ -1,7 +1,7 @@
 // Bewertung freier Antworten („Mündliche Prüfung üben“) gegen Kartenzeilen. Rein, ohne DOM, ohne KI.
 // Ablauf: Kartenzeile → Kernbegriffe (Pflicht/optional, mit Aliasen) → Antwort in Wörter des Wortschatzes übersetzen
 // (Tippfehler, Abkürzungen, zerrissene Wörter) → je Begriff Abdeckung prüfen → Rest als Verwechslung/überzählig.
-import { normalisiere } from "./text.js";
+import { klang, lagewort, normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
 import { baueNamen, genannteNerven, pruefeInnervation, schluessel } from "./pruefen.js";
 import { falscheReihen, istZahl, zahlenGleich } from "./zahlen.js";
@@ -112,7 +112,7 @@ export function woerter(text, { fuellwoerter = true } = {}) {
     if (fuellwoerter && FUELL.has(wort)) continue;
     if (ABK[wort]?.length === 1) wort = ABK[wort][0];
     if (DEKLINATION[wort]) wort = DEKLINATION[wort];
-    ausgabe.push(wort);
+    ausgabe.push(lagewort(wort));
   }
   return ausgabe;
 }
@@ -131,6 +131,7 @@ class Wortschatz {
   constructor() {
     this.menge = new Set();
     this.nachLaenge = new Map();
+    this.nachKlang = new Map();
     this.cache = new Map();
   }
   add(wort) {
@@ -138,13 +139,16 @@ class Wortschatz {
     this.menge.add(wort);
     if (!this.nachLaenge.has(wort.length)) this.nachLaenge.set(wort.length, []);
     this.nachLaenge.get(wort.length).push(wort);
+    if (istZahl(wort)) return this.cache.clear();
+    const k = klang(wort);
+    this.nachKlang.set(k, [...(this.nachKlang.get(k) ?? []), wort]);
     this.cache.clear();
   }
-  /** Alle Wortschatz-Wörter, die zum Eingabewort passen (exakt zuerst; sonst innerhalb der Grenze). */
+  /** Alle Wortschatz-Wörter, die zum Eingabewort passen (exakt samt anderer Schreibweise, „Meniskus“ = „Meniscus“; sonst innerhalb der Grenze). */
   passende(eingabe) {
     if (this.cache.has(eingabe)) return this.cache.get(eingabe);
     let ergebnis;
-    if (this.menge.has(eingabe)) ergebnis = [eingabe];
+    if (this.menge.has(eingabe)) ergebnis = [eingabe, ...(this.nachKlang.get(klang(eingabe)) ?? []).filter((w) => w !== eingabe && !istZahl(eingabe))];
     else {
       ergebnis = [];
       let bester = Infinity;
@@ -194,7 +198,7 @@ export function baueBewertungskontext(strukturen) {
     nachRegion.get(gk).push(key);
   }
   const kontext = {
-    strukturen, namen, nachId, nachKey, nachRegion, namenWoerter: proKey, gruppenWoerter: gruppen, wortschatz,
+    strukturen, namen, nachId, nachKey, nachRegion, namenWoerter: proKey, gruppenWoerter: gruppen, wortschatz, fachwoerter: wortschatz.menge,
     nerven: new Map(), // Wortliste (Text) → Schlüssel; unten gefüllt
     begriffe: new Map(), // `${key}|${feld}` → Kernbegriffe
     wortIndex: new Map(), // Wort → Schlüssel der Namen, die es enthalten
@@ -450,7 +454,7 @@ function begriffeKlinik(text) {
 
 // ---- Innervation
 
-const NERV_OPTIONAL = new Set(["aeste", "aest", "direkte", "ventrale", "dorsale", "laterale", "propriozeptiv", "kleiner", "akzessorisch"]);
+const NERV_OPTIONAL = new Set(["aeste", "aest", "direkte", "ventrale", "dorsale", "propriozeptiv", "kleiner", "akzessorisch"]);
 
 function nervenAusSegment(ws, kontext) {
   // längste zusammenhängende Wortfolge, die ein Nervenname ist

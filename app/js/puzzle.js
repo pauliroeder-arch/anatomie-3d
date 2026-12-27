@@ -1,6 +1,6 @@
 // Körper-Puzzle: Genanntes erscheint am leeren Modell (aufbauen) oder verschwindet vom vollen (abbauen). Rein, ohne DOM.
 // Erkannt wird nach dem Klang: „aufs Coxe“ ist Os coxae, „Glacivis“ ist M. gracilis. So zählt auch, was ein Diktat verhört.
-import { normalisiere } from "./text.js";
+import { klang, lagewort, normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
 import { stammname } from "./aufzaehlen.js";
 import { ARTEN, THEMEN, themenVon } from "./lernauswahl.js";
@@ -110,9 +110,8 @@ const VORSATZ = { m: "muskel", mm: "muskel", musculus: "muskel", muskulus: "musk
 const FUELLSEL = new Set(["und", "dann", "noch", "der", "die", "das", "den", "aeh", "aehm", "auch", "sowie", "plus", "auf", "aufs", "ein", "eine", "einen", "rechts", "links", "rechter", "linker"]);
 const ORT = new Set(["abdominis", "femoris", "brachii", "manus", "pedis", "lumborum", "dorsi", "latae"]);
 
-/** Klangform eines Wortes: „Bizeps“ = „Biceps“, „coxae“ = „coxe“, „Kalkaneus“ = „Calcaneus“. */
-const klang = (wort) => wort.replace(/ae|oe/g, "e").replace(/ph/g, "f").replace(/th/g, "t").replace(/y/g, "i").replace(/qu/g, "cv").replace(/[kz]/g, "c").replace(/(.)\1+/g, "$1");
-/** Wörter eines Textes: [{ w: Klangform, typ }]; ein Vorsatz („M.“, „Ligamentum“) wird zum `typ` des nächsten Wortes. */
+/** Wörter eines Textes: [{ w: Klangform, typ, vorn }]; ein Vorsatz („M.“, „Ligamentum“) wird zum `typ` des nächsten Wortes,
+ *  `vorn` heißt: deutsch gebeugtes Beiwort („medialer Meniskus“), im Namen steht es hinten. */
 function woerter(text) {
   const aus = [];
   let typ = null;
@@ -120,7 +119,8 @@ function woerter(text) {
     if (!roh || FUELLSEL.has(roh)) continue;
     if (VORSATZ[roh]) typ = VORSATZ[roh];
     else {
-      aus.push({ w: istZahl(roh) ? roh : klang(roh), typ });
+      const lage = lagewort(roh);
+      aus.push({ w: istZahl(roh) ? roh : klang(lage), typ, vorn: lage !== roh });
       typ = null;
     }
   }
@@ -222,6 +222,10 @@ export function erkenne(text, verzeichnis, { drin = () => true, offen = () => tr
   let vorher = null; // Wörter des letzten Namens, für „Adductor longus, brevis, magnus“
   for (let i = 0; i < w.length; ) {
     let t = bester(w.slice(i), verzeichnis);
+    if (w[i].vorn) for (const n of [3, 2, 1]) {
+      const gedreht = i + n < w.length ? bester([...w.slice(i + 1, i + 1 + n), w[i]], verzeichnis) : null;
+      if (gedreht && gedreht.n === n + 1 && (!t || gedreht.d < t.d || (gedreht.d === t.d && gedreht.n > t.n))) t = gedreht;
+    }
     if ((!t || t.d) && vorher?.length > 1) {
       const kurz = bester([...vorher.slice(0, -1).map((x) => ({ w: x, typ: null })), w[i]], verzeichnis);
       if (kurz && kurz.n === vorher.length && (!t || kurz.d < t.d)) t = { ...kurz, n: 1 };

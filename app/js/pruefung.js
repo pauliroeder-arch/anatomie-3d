@@ -4,6 +4,7 @@ import { auchVersorgt, kernWerte, EBENE_DER_ART, wirdGefragt } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
 import { bewerteAntwort, kernbegriffe, woerter, wortGrenze } from "./bewertung.js";
 import { damerau } from "./suche.js";
+import { gleichesWort } from "./text.js";
 import { istZeigbar } from "./schritte.js";
 import { ACHSEN_QUELLEN, bewerteEbeneAchse } from "./achsen.js";
 import { bewerteForm } from "./gelenkform.js";
@@ -98,11 +99,12 @@ function setzeZusammen(w, namen) {
 }
 
 /** Wie viele der erwarteten Namen kommen in der Antwort vor (Tippfehler- und Reihenfolge-tolerant)? */
-export function bewerteListe({ antwort, erwartet, dazu = [], mindestens, zusammen = [] }) {
+export function bewerteListe({ antwort, erwartet, dazu = [], mindestens, zusammen = [], bekannt = null }) {
   const a = setzeZusammen(woerter(String(antwort ?? "")), zusammen);
   // „ascendens“ ist kein Tippfehler von „descendens“, wenn beides in der Liste steht
   const echte = new Set([...erwartet, ...dazu].flatMap((e) => [e.name, ...(e.auch ?? [])]).flatMap((n) => woerter(n)));
-  const passt = (x, y, grenze) => x === y || (!(echte.has(x) && echte.has(y)) && damerau(x, y) <= grenze(Math.min(x.length, y.length)));
+  // … und „Karpaltunnel“ keiner von „Tarsaltunnel“: Ein Fachwort (`bekannt`) steht nur für sich, auch anders gebeugt
+  const passt = (x, y, grenze) => x === y || (!(echte.has(x) && echte.has(y)) && !(bekannt?.has(y) && !gleichesWort(x, y)) && damerau(x, y) <= grenze(Math.min(x.length, y.length)));
   const koepfe = [...new Set([...erwartet, ...dazu].flatMap((e) => [e.name, ...(e.auch ?? []).filter((n) => /^Ligg?\. /.test(n))]).map((n) => woerter(n)).filter((w) => w.length > 1).map((w) => w[0]))];
   // Die Wörter eines Namens gehören zusammen: Mit jedem Hauptwort beginnt ein neuer Name, sonst enthielte „Lig. radiocarpale dorsale
   // und Lig. ulnocarpale palmare“ auch das Lig. radiocarpale palmare. Nachgestelltes gilt weiter: „talofibulare anterius und posterius“.
@@ -237,7 +239,7 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     const dazu = auchVersorgt(struktur, nachId).map((m) => ({ name: m.name }));
     if (gebiet.length) schritte.push({ id: "gebiet", art: "liste", feld: "gebiet", erwartet: gebiet, dazu, mindestens: Math.min(3, Math.ceil(gebiet.length / 2)), frage: "Welche Muskeln versorgt er? Nennen Sie einige." });
     const eng = engstellen.filter((e) => e.nerv === struktur.id && e.name);
-    if (eng.length) schritte.push({ id: "engstelle", art: "liste", feld: "engstelle", erwartet: eng.map((e) => ({ name: e.name })), mindestens: 1, nachfrage: true, frage: "Wo ist er besonders gefährdet, durch welche Engstelle läuft er?" });
+    if (eng.length) schritte.push({ id: "engstelle", art: "liste", feld: "engstelle", erwartet: eng.map((e) => ({ name: e.name, auch: e.name.split(/\s*[()]\s*/).filter(Boolean) })), mindestens: 1, nachfrage: true, frage: "Wo ist er besonders gefährdet, durch welche Engstelle läuft er?" });
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Was passiert bei einem Ausfall?" });
   } else if (struktur.typ === "band") {
     if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: `Welche Funktion ${/^Ligg\. /.test(struktur.latein) ? "haben die Bänder" : /^Lig\. /.test(struktur.latein) ? "hat das Band" : "hat diese Struktur"}?` });
@@ -600,7 +602,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     const t = halb && ["liste", "gruppe"].includes(s.art) ? `${halb.antwort}${s.naht ?? ", "}${neu}` : neu;
     if (s.art === "liste") {
       const werte = s.formen ? bewerteForm : ({ abschnitt: bewerteAbschnitt, merkmale: bewerteMerkmale, achse: bewerteEbeneAchse, wahl: bewerteWahl }[s.wertung] ?? bewerteListe);
-      const r = werte({ antwort: t, erwartet: s.erwartet, dazu: s.dazu, mindestens: s.mindestens, zusammen: s.zusammen, formen: s.formen });
+      const r = werte({ antwort: t, erwartet: s.erwartet, dazu: s.dazu, mindestens: s.mindestens, zusammen: s.zusammen, formen: s.formen, bekannt: kontext.fachwoerter });
       if (s.notiz) r.notiz = s.notiz;
       ergebnisse.push({ feld: s.feld, r });
     } else if (s.art === "gruppe") {

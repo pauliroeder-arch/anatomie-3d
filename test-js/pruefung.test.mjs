@@ -600,3 +600,15 @@ test("bewerteListe: `dazu` zählt mit, gilt aber nie als fehlend", () => {
   assert.deepEqual(r.rest.map((x) => x.begriff), ["Trapezius descendens"]);
   assert.deepEqual(bewerteListe({ antwort: "nichts", erwartet, dazu, mindestens: 2 }).fehlt.map((x) => x.begriff), ["Trapezius descendens", "Trapezius ascendens"]);
 });
+
+test("Engstelle: bei zwei Namen reicht einer („Tarsaltunnel“ oder „Canalis malleolaris“)", () => {
+  const frage = schritteFuer(s("n-tibialis-r"), opt(immerZeigen)).find((x) => x.id === "engstelle");
+  for (const antwort of ["Tarsaltunnel", "Canalis malleolaris", "im Tarsaltunnel"]) assert.equal(bewerteListe({ antwort, erwartet: frage.erwartet, mindestens: frage.mindestens, bekannt: kontext.fachwoerter }).sicher, true, antwort);
+  assert.equal(bewerteListe({ antwort: "Karpaltunnel", erwartet: frage.erwartet, mindestens: frage.mindestens, bekannt: kontext.fachwoerter }).sicher, false);
+});
+
+test("Listen: ein anderes Fachwort ist kein Tippfehler, ein echter Tippfehler schon", () => {
+  const da = (antwort, name) => bewerteListe({ antwort, erwartet: [{ name }], mindestens: 1, bekannt: kontext.fachwoerter }).sicher;
+  for (const [a, n] of [["Karpaltunnel", "Tarsaltunnel"], ["Abductor longus", "M. adductor longus"], ["Nasenbein", "Hakenbein"], ["Os metatarsi I", "Os metacarpi I"], ["Lig. tibiofibulare inferius", "Lig. tibiofibulare anterius"]]) assert.equal(da(a, n), false, `${a} statt ${n}`);
+  for (const [a, n] of [["Tarsaltunel", "Tarsaltunnel"], ["Adduktor longus", "M. adductor longus"], ["Adducktor longus", "M. adductor longus"], ["Musculi interossei", "M. interosseus"], ["Os lunatun", "Os lunatum"]]) assert.equal(da(a, n), true, `${a} für ${n}`);
+});
