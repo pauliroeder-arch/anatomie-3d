@@ -183,29 +183,32 @@ const blick = (seite) => seite.evaluate(() => {
   return { abstand: Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2]), genau: [...p, ...z].map((w) => Math.round(w * 100) / 100).join() };
 });
 
-test("Anatomiemodell öffnen: Die Kamera taucht ein und kommt genau in der Startansicht an", { timeout: 100_000 }, async (t) => {
+test("Anatomiemodell öffnen: ruhig herauszoomen, langsam los und langsam an, bis genau in die Startansicht", { timeout: 100_000 }, async (t) => {
   const still = await oeffne(t);
+  const start = await blick(still.seite);
   await still.seite.locator("#startseite-modell").click();
   assert.equal(await beiwerk(still.seite), 0, "Bewegung reduzieren: nichts fliegt");
   const ziel = await blick(still.seite);
   const { seite, konsolenfehler } = await oeffne(t, bewegt);
-  await seite.waitForTimeout(900);
-  const start = await blick(seite);
-  const naechster = await seite.evaluate(() => new Promise((fertig) => {
-    const v = window.__atlas.viewer, beginn = performance.now();
-    let nah = Infinity, knopf = false;
+  for (let i = 0; i < 100 && (await blick(seite)).genau !== start.genau; i++) await seite.waitForTimeout(100); // nach dem Laden fliegt die Kamera erst hierher
+  assert.equal((await blick(seite)).genau, start.genau, "der Blick des Startbildschirms steht");
+  const weg = await seite.evaluate(() => new Promise((fertig) => {
+    const v = window.__atlas.viewer, beginn = performance.now(), punkte = [];
+    let knopf = false;
     const schau = () => {
       const { position: p, ziel: z } = v.kameraZustand();
-      nah = Math.min(nah, Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2]));
+      punkte.push([performance.now() - beginn, Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2])]);
       knopf ||= document.getElementById("ansicht-zurueck").classList.contains("da");
-      if (performance.now() - beginn < 2600) requestAnimationFrame(schau); else fertig({ nah, knopf });
+      if (performance.now() - beginn < 2200) requestAnimationFrame(schau); else fertig({ punkte, knopf });
     };
     document.getElementById("startseite-modell").click();
     schau();
   }));
-
-  assert.ok(naechster.nah < start.abstand * 0.75 && naechster.nah < ziel.abstand * 0.6, `kein Eintauchen: ${JSON.stringify([start, naechster, ziel])}`);
-  assert.equal(naechster.knopf, false, "der Knopf zur Startansicht blitzt nicht auf");
+  for (const [i, [, abstand]] of weg.punkte.entries()) assert.ok(!i || abstand >= weg.punkte[i - 1][1] - 1e-6, "nur heraus, nie wieder hinein");
+  const anteil = (ms) => (weg.punkte.findLast(([z]) => z <= ms)[1] - start.abstand) / (ziel.abstand - start.abstand);
+  assert.ok(anteil(200) < 0.17, `langsam los: ${anteil(200)}`);
+  assert.ok(anteil(900) > 0.6, `und dann hin: ${anteil(900)}`);
+  assert.equal(weg.knopf, false, "der Knopf zur Startansicht blitzt nicht auf");
   assert.equal((await blick(seite)).genau, ziel.genau);
   assert.equal(await beiwerk(seite), 0);
   assert.deepEqual(konsolenfehler, []);

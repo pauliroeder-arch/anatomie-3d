@@ -46,7 +46,7 @@ Nur aus belegten Quellen oder dem Skript, jede Zeile mit Quelle, wie bei der ers
 
 Jeder der drei Wege öffnet sich anders (`app/js/oeffnen.js`, Kamera in `viewer.zoomeAuf`):
 
-- **Anatomiemodell:** Das Glas fliegt vorbei, die Kamera taucht bis an den Brustkorb ein, schwingt einmal herum und öffnet den Blick aufs ganze Modell (1,5 s). Nach dem Haus-Knopf geht es kürzer (0,65 s) zurück zum gemerkten Blick.
+- **Anatomiemodell:** Das Glas blendet aus, die Kamera zoomt ruhig heraus, bis das ganze Skelett in der Mitte steht (1,2 s, langsam los, langsam an). Das erste, wildere Eintauchen in den Brustkorb gefiel nicht (Rückmeldung vom 27.12.). Nach dem Haus-Knopf geht es auf dieselbe Art zurück zum gemerkten Blick.
 - **Quiz und Üben:** Die Übungen werden wie Karteikarten ausgeteilt, drehen sich um („?“ wird zum Namen) und liegen dann als Knöpfe da. Ausgeteilt wird nur, was im Blatt zu sehen ist.
 - **Erklärungen:** Eine Herzschlag-Linie läuft über den Bildschirm, aus ihr geht die Liste auf.
 

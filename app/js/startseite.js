@@ -71,7 +71,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     el("startseite-modell").focus({ preventScroll: true });
   }
 
-  /** `karte` false: Es kommt etwas anderes, Karte und Blick von vorher gehören dann ihm. `zoom`: Die Kamera taucht ein. */
+  /** `karte` false: Es kommt etwas anderes, Karte und Blick von vorher gehören dann ihm. `zoom`: Die Kamera fährt sanft hin, statt zu springen. */
   function schliesse({ karte = true, fokus = karte, blick = true, zoom = false } = {}) {
     if (!offen) return;
     offen = false;
@@ -85,7 +85,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
       else viewer.setzeAnsichtZurueck();
     }
     atlas.karteKehrtZurueck?.(karte);
-    if (von) viewer.zoomeAuf(von, { sanft: Boolean(alt) }); // erst jetzt steht fest, wo der Blick ankommt
+    if (von) viewer.zoomeAuf(von); // erst jetzt steht fest, wo der Blick ankommt
     alt = null;
     if (fokus && haus.offsetParent !== null) haus.focus({ preventScroll: true });
     atlas.orientierung?.plane();

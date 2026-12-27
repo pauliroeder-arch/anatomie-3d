@@ -209,8 +209,7 @@ const DOPPEL_WEG = 24; // px: so weit dürfen die beiden Tipps auseinanderliegen
 const MARKER_FANG = 22; // px um einen Marker, die noch als Tipp auf ihn zählen
 const MARKER_TIEFE = 0.006; // m: so weit darf der erste Strahltreffer vor einem Marker liegen
 const FLUGZEIT = 650; // ms
-const ZOOMZEIT = 1500; // ms: Eintauchen beim Öffnen vom Startbildschirm (wie EINTAUCHEN in oeffnen.js)
-const SCHWUNG = 0.75; // rad: so weit schwingt der Blick dabei zur Seite und zurück
+const ZOOMZEIT = 1200; // ms: Herauszoomen beim Öffnen vom Startbildschirm (wie ZOOM in oeffnen.js)
 const GRENZE_MAX = 8; // m: härteste Obergrenze des Abstands
 const NAH = 0.08; // m: so nah darf die Kamera an ihr Ziel
 const NAH_ISOLIERT = 0.03; // m: isoliert näher, damit auch Sesambeine und Endglieder groß werden
@@ -350,7 +349,7 @@ class Viewer {
       this.#beiKamera?.();
     });
     this.steuerung.addEventListener("start", () => {
-      if (this.#flug?.zoom) this.#zoomSchritt(Infinity); // eingreifen heißt überspringen: nicht mitten im Brustkorb stehen bleiben
+      if (this.#flug?.zoom) this.#zoomSchritt(Infinity); // eingreifen heißt überspringen: nicht auf halbem Weg stehen bleiben
       if (!this.#flug) return;
       this.#flug = null;
       this.#beiKamera?.();
@@ -1934,36 +1933,31 @@ class Viewer {
     return { ...this.kameraZustand(), versatz: { x: ausschnitt?.offsetX ?? 0, y: ausschnitt?.offsetY ?? 0 } };
   }
 
-  /** Öffnen vom Startbildschirm: Die Kamera kommt von `von` (zoomStart), taucht ins Modell ein, schwingt zur Seite und öffnet den
-   *  Blick auf das Ziel, das gerade gesetzt oder angeflogen wird. `sanft`: gemerkter Blick, kürzer und ohne Schwung. Eine
-   *  Berührung überspringt den Rest; bei reduzierter Bewegung bleibt es beim Ziel. */
-  zoomeAuf(von, { sanft = false } = {}) {
+  /** Öffnen vom Startbildschirm: Die Kamera fährt von `von` (zoomStart) ruhig zu dem Blick, der gerade gesetzt oder angeflogen wird;
+   *  langsam los, langsam an. Beim ersten Öffnen heißt das: herauszoomen, bis das ganze Modell in der Mitte steht. Eine Berührung
+   *  überspringt den Rest; bei reduzierter Bewegung bleibt es beim Ziel. */
+  zoomeAuf(von, { zeit = ZOOMZEIT } = {}) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const pose = (position, ziel) => ({ ziel, kugel: new THREE.Spherical().setFromVector3(position.clone().sub(ziel)) });
     const f = this.#flug;
     const nach = f ? pose(f.ziel.clone().addScaledVector(f.richtung, f.entfernung), f.ziel.clone()) : pose(this.kamera.position, this.steuerung.target.clone());
     const start = pose(new THREE.Vector3(...von.position), new THREE.Vector3(...von.ziel));
     const drehung = THREE.MathUtils.euclideanModulo(nach.kugel.theta - start.kugel.theta + Math.PI, 2 * Math.PI) - Math.PI; // kürzester Weg herum
-    const nah = Math.min(start.kugel.radius, nach.kugel.radius);
-    const tiefe = sanft ? 0.3 : THREE.MathUtils.clamp(Math.log(nah / (0.34 * nach.kugel.radius)), 0.25, 0.95);
-    this.#flug = { zoom: { start, nach, drehung, tiefe, schwung: sanft ? 0 : SCHWUNG, zeit: sanft ? FLUGZEIT : ZOOMZEIT, versatz: von.versatz }, beginn: performance.now() };
+    this.#flug = { zoom: { start, nach, drehung, zeit, versatz: von.versatz }, beginn: performance.now() };
     this.#zoomSchritt(this.#flug.beginn);
     this.zeichneBald();
   }
 
   #zoomSchritt(jetzt) {
-    const { start, nach, drehung, tiefe, schwung, zeit, versatz } = this.#flug.zoom;
+    const { start, nach, drehung, zeit, versatz } = this.#flug.zoom;
     const t = THREE.MathUtils.clamp((jetzt - this.#flug.beginn) / zeit, 0, 1);
-    const weit = THREE.MathUtils.smootherstep(t, 0.12, 1); // das Öffnen
-    const tauch = Math.sin(Math.PI * t ** 0.62) ** 2; // das Eintauchen, am tiefsten nach einem Drittel
-    const quer = Math.sin(Math.PI * t ** 0.8) ** 2;
+    const weich = (1 - Math.cos(Math.PI * t)) / 2; // slow in, slow out
     const lerp = THREE.MathUtils.lerp;
-    const abstand = Math.max(this.steuerung.minDistance, Math.exp(lerp(Math.log(start.kugel.radius), Math.log(nach.kugel.radius), weit) - tiefe * tauch));
-    const kugel = new THREE.Spherical(abstand, lerp(start.kugel.phi, nach.kugel.phi, weit), start.kugel.theta + drehung * weit + schwung * quer);
-    const ziel = start.ziel.clone().lerp(nach.ziel, weit);
-    this.#wendeFreiAn(versatz, THREE.MathUtils.smootherstep(t, 0, 0.45));
+    const abstand = lerp(start.kugel.radius, nach.kugel.radius, weich);
+    const kugel = new THREE.Spherical(1, lerp(start.kugel.phi, nach.kugel.phi, weich), start.kugel.theta + drehung * weich);
+    this.#wendeFreiAn(versatz, weich);
     if (t >= 1) this.#flug = null;
-    this.#setzeKamera(ziel, new THREE.Vector3().setFromSpherical(kugel).normalize(), abstand);
+    this.#setzeKamera(start.ziel.clone().lerp(nach.ziel, weich), new THREE.Vector3().setFromSpherical(kugel), abstand);
     if (t >= 1) this.#beiKamera?.();
     return t < 1;
   }

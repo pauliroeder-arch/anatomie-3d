@@ -1,10 +1,9 @@
-// Öffnen vom Startbildschirm, jeder Weg mit eigener Bewegung: Beim Anatomiemodell fliegt das Glas vorbei, während die Kamera
-// eintaucht (viewer.zoomeAuf). „Quiz und Üben“ teilt seine Übungen wie Karteikarten aus. Bei „Erklärungen“ läuft eine
+// Öffnen vom Startbildschirm, jeder Weg mit eigener Bewegung: Beim Anatomiemodell blendet das Glas aus, während die Kamera
+// ruhig herauszoomt (viewer.zoomeAuf). „Quiz und Üben“ teilt seine Übungen wie Karteikarten aus. Bei „Erklärungen“ läuft eine
 // Herzschlag-Linie über den Bildschirm, aus der die Liste aufgeht. Alles ist nur Schmuck: Was darunter liegt, ist sofort da und
 // bedienbar, jede Berührung beendet den Rest; bei „Bewegung reduzieren“ entfällt alles.
 const AUS = "cubic-bezier(.2, .8, .2, 1)"; // schnell los, weich an
-const ZIEHT = "cubic-bezier(.5, 0, .9, .5)"; // wird schneller: fliegt vorbei
-export const EINTAUCHEN = 1500; // ms: so lange dauert auch der Flug der Kamera
+const ZOOM = 1200; // ms: so lange zoomt auch die Kamera
 const KARTE = 520, ABSTAND = 38; // ms je Karte und von Karte zu Karte
 const LINIE = 460; // ms, bis der Herzschlag einmal quer durch ist
 
@@ -73,11 +72,8 @@ export function erstelleOeffnen({ dokument = document, fenster = window } = {}) 
 
   const wege = {
     modell(seite) {
-      const alt = abbild(seite);
-      alt.flaeche.style.transformOrigin = "50% -40%";
-      tritt(alt, [{}, { transform: "scale(1.55)", opacity: 0 }], { duration: 380, easing: ZIEHT });
-      // Kopfleiste und Dock kommen erst, wenn sich der Blick wieder öffnet
-      auftritt([["#ebenen", "0 34px"], [".chips", "0 -10px"], [".koerper-wahl", "18px 0"]], EINTAUCHEN * 0.42, 520);
+      tritt(abbild(seite), [{}, { transform: "scale(.96)", opacity: 0 }], { duration: 300, easing: "ease-in-out" });
+      auftritt([["#ebenen", "0 16px"], [".chips"], [".koerper-wahl"]], ZOOM * 0.45, 480); // wenn das Modell fast steht
     },
 
     ueben(seite, knopf) {
