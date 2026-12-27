@@ -11,6 +11,7 @@ Ohne --versuch: alles, was noch fehlt. Mit --versuch N: die Sätze aus nochmal.j
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -41,6 +42,7 @@ def main() -> None:
     arg.add_argument("--versuch", type=int, default=0)
     arg.add_argument("--faeden", type=int, default=2)
     a = arg.parse_args()
+    os.environ["TQDM_DISABLE"] = "1"  # sonst schreibt jeder Satz hunderte Fortschrittszeilen
     import soundfile
     import torch
 

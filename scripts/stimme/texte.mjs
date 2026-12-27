@@ -30,7 +30,8 @@ export function ausgeschrieben(text) {
       const endung = artikel ? "en" : /^ (?:Rippenknorpel|Rippenbogen)/.test(danach) ? "er" : /fach$/.test(danach) ? "es" : "e";
       return artikel + kette.replace(/(\d+)\./g, (__, zahl) => ordnungswort(Number(zahl), endung)) + danach;
     })
-    .replace(/\bTH (?=\d)/g, "Th ")
+    // Wirbelsäulen-Segmente buchstabiert: „L 5“ verschluckte die Stimme sonst
+    .replace(/\b(TH|L|S) (?=\d)/g, (_, teil) => `${{ TH: "T H", L: "El", S: "Es" }[teil]} `)
     .replace(/\d+/g, (zahl) => zahlwort(Number(zahl)))
     .replace(/(^|[.?] )(\p{Ll})/gu, (_, davor, erster) => davor + erster.toUpperCase());
 }
