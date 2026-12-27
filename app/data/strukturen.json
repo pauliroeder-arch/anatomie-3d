@@ -40824,11 +40824,12 @@
    "region": "Hand",
    "seite": "rechts",
    "kern": [
+    "**Verlauf:** vom Hamulus ossis hamati und Os pisiforme zum Tuberculum ossis trapezii und Tuberculum ossis scaphoidei",
     "**Funktion:** Bildet den Karpaltunnel",
-    "**Ursprung von:** M. abductor pollicis brevis, M. flexor pollicis brevis, M. opponens pollicis, M. abductor digiti minimi manus, M. flexor digiti minimi brevis manus, M. opponens digiti minimi manus",
-    "**Ansatz von:** M. palmaris longus"
+    "**Ursprung von:** M. abductor pollicis brevis, M. flexor pollicis brevis, M. opponens pollicis, M. abductor digiti minimi manus, M. flexor digiti minimi brevis manus, M. opponens digiti minimi manus"
    ],
    "mehr": [
+    "**Ansatz von:** M. palmaris longus",
     "**Gruppe:** Hand",
     "**Klinik:** Karpaltunnelsyndrom: Druckerhöhung im Karpaltunnel komprimiert den N. medianus; nächtliche Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur. Die Fingerbeuger sind nicht betroffen, die Fasern gehen vor dem Karpaltunnel ab (DC Medianusparese); Besserung durch Ausschütteln"
    ],
@@ -40846,7 +40847,7 @@
      ]
     }
    ],
-   "hinweis": "",
+   "hinweis": "Im 3D-Modell sitzt das Band zu weit oben, vor den Enden von Radius und Ulna. Den Karpaltunnel überspannt es weiter unten, vor der Handwurzel.",
    "quellen": [
     "zusammenfassung"
    ],
@@ -40873,11 +40874,12 @@
    "region": "Hand",
    "seite": "links",
    "kern": [
+    "**Verlauf:** vom Hamulus ossis hamati und Os pisiforme zum Tuberculum ossis trapezii und Tuberculum ossis scaphoidei",
     "**Funktion:** Bildet den Karpaltunnel",
-    "**Ursprung von:** M. abductor pollicis brevis, M. flexor pollicis brevis, M. opponens pollicis, M. abductor digiti minimi manus, M. flexor digiti minimi brevis manus, M. opponens digiti minimi manus",
-    "**Ansatz von:** M. palmaris longus"
+    "**Ursprung von:** M. abductor pollicis brevis, M. flexor pollicis brevis, M. opponens pollicis, M. abductor digiti minimi manus, M. flexor digiti minimi brevis manus, M. opponens digiti minimi manus"
    ],
    "mehr": [
+    "**Ansatz von:** M. palmaris longus",
     "**Gruppe:** Hand",
     "**Klinik:** Karpaltunnelsyndrom: Druckerhöhung im Karpaltunnel komprimiert den N. medianus; nächtliche Schmerzen und Kribbeln, vor allem Mittel-, Ring-, später Daumen und Zeigefinger; bei längerem Bestehen Atrophie der Thenarmuskulatur. Die Fingerbeuger sind nicht betroffen, die Fasern gehen vor dem Karpaltunnel ab (DC Medianusparese); Besserung durch Ausschütteln"
    ],
@@ -40895,7 +40897,7 @@
      ]
     }
    ],
-   "hinweis": "",
+   "hinweis": "Im 3D-Modell sitzt das Band zu weit oben, vor den Enden von Radius und Ulna. Den Karpaltunnel überspannt es weiter unten, vor der Handwurzel.",
    "quellen": [
     "zusammenfassung"
    ],

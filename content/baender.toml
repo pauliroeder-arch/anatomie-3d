@@ -860,8 +860,10 @@ zanatomy = ["Flexor retinaculum of wrist.r"]
 deutsch = "Karpalband"
 deutsch_quelle = "zusammenfassung"
 karte = [
+  { titel = "Verlauf", text = "vom Hamulus ossis hamati und Os pisiforme zum Tuberculum ossis trapezii und Tuberculum ossis scaphoidei" },
   { titel = "Funktion", text = "Bildet den Karpaltunnel" },
 ]
+hinweis = "Im 3D-Modell sitzt das Band zu weit oben, vor den Enden von Radius und Ulna. Den Karpaltunnel überspannt es weiter unten, vor der Handwurzel."
 suchbegriffe = ["Retinaculum flexorum", "Lig. carpi transversum"]
 bezug = ["Retinaculum flexorum"]
 
