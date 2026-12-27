@@ -1,9 +1,15 @@
 // Spiel „Wer bin ich?“: Hinweise, Tippen im Modell, Auflösung, Übersicht, Einstiege, gegenseitiges Beenden, Aufräumen, Maße.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
+import { rollenAus, vorratAus } from "../app/js/werbinich.js";
+
+const daten = (name) => JSON.parse(readFileSync(new URL(`../app/data/${name}.json`, import.meta.url), "utf8"));
+const { strukturen } = daten("strukturen");
+const ALLE = vorratAus(strukturen, rollenAus(daten("bewegungen").bewegungen, strukturen)).length; // Muskeln im Spiel
 
 let browser;
 let server;
@@ -158,7 +164,7 @@ test("Heute: „Wer bin ich?“ in der Kapitelliste, keine neue Kachel; je Regio
   const { seite, konsolenfehler } = await oeffne(t);
   await seite.locator("#heute-chip").click();
   const gruppe = seite.locator('.heute-gruppe[data-ebene="werbinich"]');
-  assert.match(await gruppe.locator("summary").innerText(), /Wer bin ich\?\s+0 von 1\d\d\s+sicher/);
+  assert.match(await gruppe.locator("summary").innerText(), new RegExp(`Wer bin ich\\?\\s+0 von ${ALLE}\\s+sicher`));
   await gruppe.locator("summary").click();
   assert.match(await gruppe.locator("button").first().innerText(), /Alle Regionen/);
   await gruppe.locator("button", { hasText: "Kniegelenkmuskeln" }).click();
