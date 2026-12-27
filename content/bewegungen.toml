@@ -254,6 +254,7 @@ agonisten = [
 ]
 synergisten = [
   "adductor-magnus-r",
+  "gracilis-r",
 ]
 antagonisten = [
   "gluteus-maximus-r",
@@ -275,7 +276,7 @@ antagonisten = [
 ]
 teilweise_gegenlaeufig = ["adductor-magnus-r", "gluteus-medius-r", "gluteus-minimus-r"]
 rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
-hinweis = "Wikipedia (Hüftgelenk) nennt 40° sowohl bei gestrecktem als auch bei 90° gebeugtem Hüftgelenk. Arbeitsweise: Piriformis wird ab etwa 80° Hüftflexion Innenrotator (DC)"
+hinweis = "Wikipedia (Hüftgelenk) nennt 40° sowohl bei gestrecktem als auch bei 90° gebeugtem Hüftgelenk. Arbeitsweise: Piriformis wird ab etwa 80° Hüftflexion Innenrotator (DC); Gracilis dreht nach innen (WP)"
 herkunft_muskeln = "A4; A3 (DC)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
@@ -652,6 +653,7 @@ synergisten = [
   "tibialis-anterior-r",
   "flexor-digitorum-longus-r",
   "flexor-hallucis-longus-r",
+  "extensor-hallucis-longus-r",
 ]
 antagonisten = [
   "fibularis-longus-r",
@@ -660,7 +662,7 @@ antagonisten = [
   "fibularis-tertius-r",
 ]
 rang = { "1" = ["gastrocnemius-r", "soleus-r"], "2" = ["tibialis-posterior-r"] }
-hinweis = "Begriffsgruppe Pronation/Supination (ganzer Fuß). Drei Werte, zwei davon aus Abschnitt 4 der Zusammenfassung, einer aus DC. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
+hinweis = "Begriffsgruppe Pronation/Supination (ganzer Fuß). Drei Werte, zwei davon aus Abschnitt 4 der Zusammenfassung, einer aus DC. Nicht mit Inversion/Eversion (USG allein) mischen. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP); Extensor hallucis longus supiniert (DC), nach WP je nach Ausgangsstellung Inversion oder Eversion"
 herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
@@ -695,6 +697,7 @@ synergisten = [
   "tibialis-anterior-r",
   "flexor-digitorum-longus-r",
   "flexor-hallucis-longus-r",
+  "extensor-hallucis-longus-r",
 ]
 antagonisten = [
   "fibularis-longus-r",
@@ -703,7 +706,7 @@ antagonisten = [
   "fibularis-tertius-r",
 ]
 rang = { "1" = ["gastrocnemius-r", "soleus-r"], "2" = ["tibialis-posterior-r"] }
-hinweis = "Begriffsgruppe Eversion/Inversion (USG allein). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC (Subtalargelenk) nennen dieselben Zahlen (20/35), vermutlich gleiche Primärquelle; hier trotzdem beide gezählt (verschiedene Artikel). Muskeln wie Supination. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP)"
+hinweis = "Begriffsgruppe Eversion/Inversion (USG allein). Getrennt von Pronation/Supination des ganzen Fußes gemittelt. WP und DC (Subtalargelenk) nennen dieselben Zahlen (20/35), vermutlich gleiche Primärquelle; hier trotzdem beide gezählt (verschiedene Artikel). Muskeln wie Supination. Arbeitsweise: Tibialis posterior stabilisiert mit Fibularis longus und Adductor hallucis (Caput transversum) das Quergewölbe (DC, WP); Extensor hallucis longus supiniert (DC), nach WP je nach Ausgangsstellung Inversion oder Eversion"
 herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
