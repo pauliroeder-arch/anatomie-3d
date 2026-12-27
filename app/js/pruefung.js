@@ -370,14 +370,27 @@ export function planeGespraech({ strukturen, schluesselListe, zuerst, gruppen = 
     else fall = null;
   }
   const budget = dauer * 60 - (kandidaten.length ? [...gruppen, ...eigene, gelenk, paar, raum, fall, tasten].reduce((n, g) => n + (g ? dauerVon(g.schritte) : 0), 0) : 0);
-  const plan = [];
-  let summe = 0;
-  for (const k of bevorzuge(mische(kandidaten, zufall), new Set(zuerst))) {
-    const d = dauerVon(k.schritte);
-    if (plan.length && summe + d > budget) continue;
-    plan.push(k);
-    summe += d;
-    if (summe >= budget) break;
+  const waehleAus = (reihe) => {
+    const aus = [];
+    let summe = 0;
+    for (const k of reihe) {
+      const d = dauerVon(k.schritte);
+      if (aus.length && summe + d > budget) continue;
+      aus.push(k);
+      summe += d;
+      if (summe >= budget) break;
+    }
+    return aus;
+  };
+  const reihe = bevorzuge(mische(kandidaten, zufall), new Set(zuerst));
+  let plan = waehleAus(reihe);
+  // Hat das Thema Muskeln, kommt mindestens einer dran: als zweites Gespräch, passt er dort nicht mehr hinein, als erstes
+  const mitMuskel = (auswahl) => auswahl.some((k) => k.struktur.typ === "muskel");
+  if (mitMuskel(reihe) && !mitMuskel(plan)) {
+    const muskel = reihe.find((k) => k.struktur.typ === "muskel");
+    const andere = reihe.filter((k) => k !== muskel);
+    plan = waehleAus([andere[0], muskel, ...andere.slice(1)]);
+    if (!mitMuskel(plan)) plan = waehleAus([muskel, ...andere]);
   }
   const mitte = Math.ceil(plan.length / 2);
   if (paar && plan.length) plan.splice(gruppen.length > 1 ? Math.ceil(plan.length * 0.75) : mitte, 0, paar); // nicht direkt neben der zweiten Aufzählung

@@ -121,6 +121,19 @@ test("planeGespraech: Zeitbudget, nur Gespräche mit Nachfrage-Daten, Kapitel-Fi
   assert.equal(nur[0].key, schluessel(s("psoas-major-r")));
 });
 
+test("planeGespraech: Hat das Thema Muskeln, kommt immer mindestens einer dran", () => {
+  const thema = strukturen.filter((x) => x.typ === "nerv" || x.typ === "punkt").slice(0, 60).map(schluessel);
+  const liste = [...thema, schluessel(s("psoas-major-r")), schluessel(s("soleus-r"))];
+  for (const dauer of [5, 10]) for (let n = 1; n <= 40; n++) {
+    let z = n * 7919;
+    const zufall = () => (z = (z * 16807) % 2147483647) / 2147483647;
+    const plan = planeGespraech({ strukturen, schluesselListe: liste, dauer, zufall, kontext, engstellen });
+    assert.ok(plan.some((k) => k.struktur.typ === "muskel"), `${dauer} Minuten, Los ${n}`);
+    assert.ok(plan.length === 1 || dauerVon(plan.flatMap((k) => k.schritte)) <= dauer * 60, "die Zeit reicht");
+    assert.equal(new Set(plan.map((k) => k.key)).size, plan.length);
+  }
+});
+
 test("planeGespraech: deterministisch bei gleichem Zufall", () => {
   const z = () => { let i = 0; return () => ((i = (i * 31 + 7) % 97) / 97); };
   const a = planeGespraech({ strukturen, dauer: 10, zufall: z(), kontext });
