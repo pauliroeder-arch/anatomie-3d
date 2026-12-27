@@ -923,58 +923,37 @@ deutsch_quelle = "zusammenfassung"
 id = "sternocleidomastoideus-r"
 latein = "M. sternocleidomastoideus"
 deutsch = "Kopfnicker"
-deutsch_quelle = "doccheck-sternocleidomastoideus"
 region = "Hals"
 zanatomy = ["Sternocleidomastoid muscle.r"]
-quelle = "doccheck-sternocleidomastoideus"
-karte_ursprung = "Der Ursprung des Caput laterale liegt an der Oberkante und Vorderfläche des medialen Drittels der Clavicula (Schlüsselbein). … Das Caput mediale entspringt an der Vorderfläche des Manubrium sterni des Brustbeins."
-karte_ansatz = "Der Ansatz des Musculus sternocleidomastoideus liegt zum größten Teil an der Lateralseite des Processus mastoideus des Os temporale. Über eine dünne Aponeurose inseriert er weiterhin an der lateralen Hälfte der Linea nuchae superior des Os occipitale."
-karte_innervation = "Die motorische Innervation des Musculus sternocleidomastoideus erfolgt durch den Nervus accessorius und direkte Nervenäste aus dem Plexus cervicalis (Segmente: C1 bis C3/C4)."
-karte_funktion = "Die einseitige Kontraktion des Musculus sternocleidomastoideus bewirkt eine seitliche Neigung des Kopfes in Richtung der Schulter (Lateralflexion) sowie eine leichte Beugung nach hinten. Gleichzeitig findet eine Rotation zur Gegenseite statt. … Bei beidseitiger Kontraktion führt der Muskel eine Dorsalextension des Kopfes aus."
+zusatz = "M. sternocleidomastoideus"
 knochen = ["clavicula-r", "manubrium-sterni", "os-temporale-r", "os-occipitale"]
-nerven = ["n-accessorius"]
 karte_ansatz_punkte = ["processus-mastoideus", "linea-nuchae-superior"]
 
 [[muskel]]
 id = "scalenus-anterior-r"
 latein = "M. scalenus anterior"
 deutsch = "vorderer Treppenmuskel"
-deutsch_quelle = "doccheck-scalenus-anterior"
 region = "Hals"
 zanatomy = ["Scalenus anterior muscle.r"]
-quelle = "doccheck-scalenus-anterior"
-karte_ursprung = "Ursprünge des Musculus scalenus anterior sind die Tubercula anteriora der Processus transversi der Halswirbel 3-6."
-karte_ansatz = "Nach schrägem Verlauf nach kaudal setzt der Musculus scalenus anterior am Tuberculum musculi scaleni anterioris der 1. Rippe an."
-karte_innervation = "Die Innervation des Musculus scalenus anterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C5-7."
-karte_funktion = "Der Musculus scalenus anterior kann unterschiedliche Funktionen ausüben: Bei fixierter Halswirbelsäule (HWS) erweitert er bei beidseitiger Kontraktion durch die Hebung der 1. Rippe den Thorax und wirkt so als Atemhilfsmuskel. … Ist der Thorax fixiert, bewirkt der Musculus scalenus anterior bei beidseitiger Kontraktion eine Flexion der HWS. … Bei einseitiger Kontraktion wirkt der Muskel bei der Lateralflexion der Halswirbelsäule zur gleichen Seite mit, sowie an der Rotation zur Gegenseite."
+zusatz = "M. scalenus anterior"
 knochen = ["vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "costa-1-r"]
 
 [[muskel]]
 id = "scalenus-medius-r"
 latein = "M. scalenus medius"
 deutsch = "mittlerer Treppenmuskel"
-deutsch_quelle = "doccheck-scalenus-medius"
 region = "Hals"
 zanatomy = ["Scalenus medius muscle.r"]
-quelle = "doccheck-scalenus-medius"
-karte_ursprung = "Ursprünge des Musculus scalenus medius sind die Querfortsätze der Halswirbel 2 oder 3 bis 7."
-karte_ansatz = "Ansatz des Musculus scalenus ist meistens die 1. Rippe, dorsal des Verlaufs der Arteria subclavia, gelegentlich auch die Außenfläche der 2. Rippe."
-karte_innervation = "Die Innervation des Musculus scalenus medius erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C4-7."
-karte_funktion = "Der Musculus scalenus medius sorgt bei beidseitiger Kontraktion für eine Ventralflexion des Halses. … Des Weiteren dient er als Atemhilfsmuskel, da er die oberen Rippen anhebt und somit das Volumen des knöchernen Thorax vergrößert (Punctum mobile an den Rippen). … Bei einseitiger Kontraktion und fixiertem Thorax (Punctum fixum an den Rippen) bewirkt der Musculus scalenus medius eine Lateralflexion des Halses zur gleichen Seite (ipsilateral)."
+zusatz = "M. scalenus medius"
 knochen = ["vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "costa-1-r", "costa-2-r"]
 
 [[muskel]]
 id = "scalenus-posterior-r"
 latein = "M. scalenus posterior"
 deutsch = "hinterer Treppenmuskel"
-deutsch_quelle = "doccheck-scalenus-posterior"
 region = "Hals"
 zanatomy = ["Scalenus posterior muscle.r"]
-quelle = "doccheck-scalenus-posterior"
-karte_ursprung = "Ursprung des Musculus scalenus posterior sind die Tubercula posteriora der Querfortsätze von Halswirbel 5 und 6."
-karte_ansatz = "Ansatz ist die Außenfläche der 2. Rippe, gelegentlich auch der 3. Rippe."
-karte_innervation = "Die Innervation des Musculus scalenus posterior erfolgt durch die vorderen Äste der Spinalnerven aus den Rückenmarkssegmenten C7 und C8."
-karte_funktion = "Der Musculus scalenus posterior hebt bei beidseitiger Kontraktion die 2. und 3. Rippe an und vergrößert so das Thoraxvolumen. Damit wirkt der Musculus scalenus posterior vor allem als Atemhilfsmuskel. Bei einseitiger Kontraktion kann der Muskel die Halswirbelsäule geringfügig neigen."
+zusatz = "M. scalenus posterior"
 knochen = ["vertebra-c5", "vertebra-c6", "costa-2-r"]
 
 [[muskel]]
@@ -982,27 +961,16 @@ id = "platysma-r"
 latein = "Platysma"
 region = "Hals"
 zanatomy = ["Platysma.r"]
-quelle = "doccheck-platysma"
-karte_ursprung = "Der Ursprung des Platysmas liegt an der Faszie, welche die oberen Anteile des Musculus pectoralis major und des Musculus deltoideus bedeckt. Darüber hinaus entspringen zahlreiche Fasern aus der Haut von Brust, Hals und Schulter."
-karte_ansatz = "Der Ansatz des Platysmas liegt kaudal der Linea obliqua des Unterkiefers (Mandibula)."
-nerven = ["n-facialis"]
-karte_innervation = "Das Platysma wird vom Ramus colli des Nervus facialis innerviert."
-karte_funktion = "Die Kontraktion des Platysmas führt zu einem Herabziehen des Unterkiefers, der Mundwinkel und der Unterlippe. Bei fixiertem Unterkiefer wird die Halshaut gespannt und verkürzt."
+zusatz = "Platysma"
 knochen = ["mandibula"]
 
 [[muskel]]
 id = "digastricus-r"
 latein = "M. digastricus"
 deutsch = "zweibäuchiger Muskel"
-deutsch_quelle = "doccheck-digastricus"
 region = "Hals"
 zanatomy = ["Anterior belly of digastric muscle.r", "Intermediate tendon of digastric muscle.r", "Posterior belly of digastric muscle.r"]
-quelle = "doccheck-digastricus"
-karte_ursprung = "Der Ursprung des kleineren Venter anterior ist die Fossa digastrica des Unterkieferknochens (Mandibula) in der Nähe der Symphyse. … Der Ursprung des größeren Venter posterior ist die Incisura mastoidea des Schläfenbeins (Os temporale)."
-karte_ansatz = "Der gemeinsame Ansatz beider Muskelbäuche ist die angerundete Zwischensehne des Muskels, die den Musculus stylohyoideus perforiert. Sie ist durch ein ringförmiges Band am Zungenbein fixiert."
-nerven = ["n-mandibularis", "n-facialis"]
-karte_innervation = "Die Innervation des Venter anterior erfolgt durch den Nervus mylohyoideus aus dem dritten Trigeminusast (Nervus V3), die Innervation des Venter posterior erfolgt durch den Ramus digastricus des Nervus facialis."
-karte_funktion = "Der Musculus digastricus ist am Schluckvorgang beteiligt, indem er das Zungenbein hebt bzw. fixiert. Ferner wirkt er bei der Kieferöffnung mit."
+zusatz = "M. digastricus"
 knochen = ["mandibula", "os-temporale-r", "os-hyoideum"]
 karte_ursprung_punkte = ["fossa-digastrica"]
 
@@ -1010,15 +978,9 @@ karte_ursprung_punkte = ["fossa-digastrica"]
 id = "stylohyoideus-r"
 latein = "M. stylohyoideus"
 deutsch = "Griffelzungenbeinmuskel"
-deutsch_quelle = "doccheck-stylohyoideus"
 region = "Hals"
 zanatomy = ["Stylohyoid muscle.r"]
-quelle = "doccheck-stylohyoideus"
-karte_ursprung = "Processus styloideus (Griffelfortsatz) des Os temporale"
-karte_ansatz = "am Körper und großen Horn (Cornu majus) des Os hyoideum (Zungenbein)"
-nerven = ["n-facialis"]
-karte_innervation = "Die Innervation des Musculus stylohyoideus erfolgt durch den Nervus facialis, der einen Ramus stylohyoideus zum Muskel entsendet."
-karte_funktion = "Der Musculus stylohyoideus zieht das Os hyoideum nach dorsal-kranial. … Ferner wirkt der Muskel bei der Kieferöffnung mit."
+zusatz = "M. stylohyoideus"
 knochen = ["os-temporale-r", "os-hyoideum"]
 karte_ursprung_punkte = ["processus-styloideus"]
 karte_ansatz_punkte = ["corpus-ossis-hyoidei", "cornu-majus-ossis-hyoidei"]
@@ -1027,15 +989,9 @@ karte_ansatz_punkte = ["corpus-ossis-hyoidei", "cornu-majus-ossis-hyoidei"]
 id = "mylohyoideus-r"
 latein = "M. mylohyoideus"
 deutsch = "Kieferzungenbeinmuskel"
-deutsch_quelle = "doccheck-mylohyoideus"
 region = "Hals"
 zanatomy = ["Mylohyoid muscle.r"]
-quelle = "doccheck-mylohyoideus"
-karte_ursprung = "Ursprung des Musculus mylohyoideus ist die Linea mylohyoidea, die an der Innenseite des Unterkieferknochens (Mandibula) zu finden ist."
-karte_ansatz = "Der Musculus mylohyoideus setzt mit seinen hinteren Fasern am Zungenbeinkörper an."
-nerven = ["n-mandibularis"]
-karte_innervation = "Die Innervation erfolgt durch den Nervus mylohyoideus, einen Ast aus dem Nervus alveolaris inferior des Nervus mandibularis."
-karte_funktion = "Der Musculus mylohyoideus ist am Schluckvorgang beteiligt, indem er das Zungenbein nach vorne zieht. Ferner wirkt er bei der Kieferöffnung sowie bei der Mahlbewegung mit."
+zusatz = "M. mylohyoideus"
 knochen = ["mandibula", "os-hyoideum"]
 karte_ursprung_punkte = ["linea-mylohyoidea"]
 karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
@@ -1044,14 +1000,9 @@ karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
 id = "geniohyoideus-r"
 latein = "M. geniohyoideus"
 deutsch = "Kinnzungenbeinmuskel"
-deutsch_quelle = "doccheck-geniohyoideus"
 region = "Hals"
 zanatomy = ["Geniohyoid muscle.r"]
-quelle = "doccheck-geniohyoideus"
-karte_ursprung = "Ursprung des Musculus geniohyoideus ist die Spina mentalis inferior des Unterkieferknochens (Mandibula)."
-karte_ansatz = "und setzt am Zungenbeinkörper (Os hyoideum) an."
-karte_innervation = "Die Innervation erfolgt durch die Radix superior der Ansa cervicalis profunda (Segmente C1 und C2)."
-karte_funktion = "Der Musculus geniohyoideus ist am Schluckvorgang beteiligt, indem er das Zungenbein fixiert bzw. nach vorne und oben zieht. Dadurch wird der Nahrungsbrei vom Mundraum in den Pharynx befördert. Ferner wirkt der Musculus geniohyoideus bei der Kieferöffnung mit."
+zusatz = "M. geniohyoideus"
 knochen = ["mandibula", "os-hyoideum"]
 karte_ursprung_punkte = ["spina-mentalis-inferior"]
 karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
@@ -1061,11 +1012,7 @@ id = "sternohyoideus-r"
 latein = "M. sternohyoideus"
 region = "Hals"
 zanatomy = ["Sternohyoid muscle.r"]
-quelle = "doccheck-sternohyoideus"
-karte_ursprung = "Der Ursprung des Musculus sternohyoideus liegt am Manubrium sterni des Brustbeins (Sternum) und am medialen Ende des Schlüsselbeins (Clavicula) sowie am Sternoclaviculargelenk."
-karte_ansatz = "Der Ansatz des Musculus sternohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich medial der Insertion des Musculus omohyoideus, dessen Verlauf er im kranialen Teil begleitet."
-karte_innervation = "Die Innervation des Musculus sternohyoideus erfolgt wie bei den anderen infrahyalen Muskeln durch Nervenfasern aus der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird."
-karte_funktion = "Der Musculus sternohyoideus zieht das Zungenbein nach unten und stellt es bei Aktionen der suprahyoidalen Muskulatur fest."
+zusatz = "M. sternohyoideus"
 knochen = ["manubrium-sterni", "clavicula-r", "os-hyoideum"]
 karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
 
@@ -1074,11 +1021,7 @@ id = "omohyoideus-r"
 latein = "M. omohyoideus"
 region = "Hals"
 zanatomy = ["Omohyoid muscle.r"]
-quelle = "doccheck-omohyoideus"
-karte_ursprung = "Der Ursprung des Musculus omohyoideus liegt am Oberrand (Margo superior) der Scapula, unmittelbar medial der Incisura scapulae."
-karte_ansatz = "Der Ansatz des Musculus omohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich lateral der Insertion des Musculus sternohyoideus."
-karte_innervation = "Die Innervation des Musculus omohyoideus erfolgt durch die Ansa cervicalis profunda aus dem Plexus cervicalis (Segmente: C1-C3)"
-karte_funktion = "Der Musculus omohyoideus zieht das Zungenbein nach unten und hinten und unterstützt den Schluckakt."
+zusatz = "M. omohyoideus"
 knochen = ["scapula-r", "os-hyoideum"]
 karte_ansatz_punkte = ["corpus-ossis-hyoidei"]
 
@@ -1087,11 +1030,7 @@ id = "sternothyroideus-r"
 latein = "M. sternothyroideus"
 region = "Hals"
 zanatomy = ["Sternothyroid muscle.r"]
-quelle = "doccheck-sternothyroideus"
-karte_ursprung = "Der Ursprung des Musculus sternothyroideus liegt an der dorsalen Seite des Manubrium sterni des Brustbeins (Sternum) und am Rippenknorpel der ersten Rippe."
-karte_ansatz = "Der Ansatz des Musculus sternothyroideus liegt an der Linea obliqua des Schildknorpels (Cartilago thyroidea)."
-karte_innervation = "Die Innervation des Musculus sternothyroideus erfolgt wie bei den anderen infrahyalen Muskeln durch Nervenfasern aus der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird."
-karte_funktion = "Der Musculus sternothyroideus zieht den Schildknorpel und damit den Kehlkopf nach kaudal."
+zusatz = "M. sternothyroideus"
 knochen = ["manubrium-sterni", "costa-1-r"]
 
 [[muskel]]
@@ -1099,11 +1038,7 @@ id = "thyrohyoideus-r"
 latein = "M. thyrohyoideus"
 region = "Hals"
 zanatomy = ["Thyrohyoid muscle.r"]
-quelle = "doccheck-thyrohyoideus"
-karte_ursprung = "Der Ursprung des Musculus thyrohyoideus liegt an der Linea obliqua des Schildknorpels (Cartilago thyroidea)."
-karte_ansatz = "Der Ansatz des Musculus thyrohyoideus liegt am unteren Rand der Basis des großen Zungenbeinhorns (Cornua majora des Os hyoideum), gleich lateral und distal der Insertion des Musculus omohyoideus, dessen Verlauf er begleitet."
-karte_innervation = "Die Innervation des Musculus thyrohyoideus erfolgt über den Ramus thyrohyoideus aus der Radix superior der Ansa cervicalis profunda, die aus den Ästen des Plexus cervicalis (Segmente: C1-C3) gebildet wird."
-karte_funktion = "Der Musculus thyrohyoideus verkürzt den Abstand zwischen Zungenbein und Schildknorpel und sorgt dadurch für einen Verschluss des Kehlkopfes."
+zusatz = "M. thyrohyoideus"
 knochen = ["os-hyoideum"]
 karte_ansatz_punkte = ["cornu-majus-ossis-hyoidei"]
 
@@ -1112,11 +1047,7 @@ id = "longus-colli-r"
 latein = "M. longus colli"
 region = "Hals"
 zanatomy = ["Longus colli muscle.r"]
-quelle = "doccheck-longus-colli"
-karte_ursprung = "Die Pars obliqua superior entspringt an den anterioren Tuberkeln der Querfortsätze des 3., 4. und fünften Halswirbels und zieht dann schräg nach medial. … Die vertikal verlaufende Pars recta entspringt an den anterioren Flächen der Wirbelkörper des 5. bis 7. Halswirbels und des 1 bis 3. Brustwirbels. … Die Pars obliqua inferior ist der kleinste Teil des Muskels. Er entspringt an den anterioren Flächen der Wirbelkörper der 1. bis 3. Brustwirbel."
-karte_ansatz = "Pars obliqua superior: Er inseriert mit einer schmalen Sehne am Tuberculum anterius des Atlas (1. Halswirbel). Pars recta: Sie inserieren an den Vorderflächen des 2. bis 4. Halswirbels. Pars obliqua inferior: Von hier ziehen die Fasern schräg nach lateral und inserieren an den anterioren Tuberkeln der Processus transversi des 5. und 6. Halswirbels."
-karte_innervation = "Die Innervation des Musculus longus colli erfolgt durch die Rami ventrales der Spinalnerven C2-C7 (C1-C8) bzw. über die prävertebralen Äste des Plexus cervicalis."
-karte_funktion = "Der Musculus longus colli bewirkt eine Flexion (Beugung) von Kopf und Hals nach vorne. Bei einseitiger Kontraktion erzeugt er eine Rotation zur gleichen Seite (Pars superior) bzw. zur Gegenseite (Pars inferior)."
+zusatz = "M. longus colli"
 knochen = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3"]
 
 [[muskel]]
@@ -1124,11 +1055,7 @@ id = "longus-capitis-r"
 latein = "M. longus capitis"
 region = "Hals"
 zanatomy = ["Longus capitis muscle.r"]
-quelle = "doccheck-longus-capitis"
-karte_ursprung = "Der Musculus longus capitis entspringt an den anterioren Tuberkeln der Processus transversi des 3.-6. Halswirbels und zieht dann schräg nach kraniomedial."
-karte_ansatz = "Der Muskel setzt lateral des Tuberculum pharyngeum am Hinterhauptbein (Os occipitale) an."
-karte_innervation = "Die Innervation des Musculus longus capitis erfolgt durch die Rami ventrales der Spinalnerven C1-C3 über die prävertebralen Äste des Plexus cervicalis."
-karte_funktion = "Der Musculus longus capitis bewirkt eine Flexion (Beugung) des Kopfes nach vorne und wirkt als Antagonist der Nackenmuskulatur. Bei einseitiger Kontraktion löst er eine Rotation des Kopfes aus."
+zusatz = "M. longus capitis"
 knochen = ["vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "os-occipitale"]
 
 [[muskel]]
@@ -1136,11 +1063,7 @@ id = "splenius-capitis-r"
 latein = "M. splenius capitis"
 region = "Hals"
 zanatomy = ["Splenius capitis muscle.r"]
-quelle = "doccheck-splenius-capitis"
-karte_ursprung = "Im kopfnahen Bereich entspringt der Musculus splenius capitis von den Processus spinosi des 3. - 7. Halswirbels sowie des 1. - 3. Brustwirbels und vom Ligamentum nuchae."
-karte_ansatz = "Er setzt am Processus mastoideus des Os temporale sowie an den lateralen Anteilen der Linea nuchae superior an."
-karte_innervation = "Die Innervation des Musculus splenius erfolgt durch laterale Äste der Rami posteriores aus den segmentalen Spinalnerven, darunter der Nervus occipitalis major. … An der Innervation sind Spinalnerven der Rückenmarkssegmente C2 bis Th3, nach manchen Autoren auch C1 bis Th6 beteiligt."
-karte_funktion = "Bei einseitiger Kontraktion führt der Musculus splenius zu einer ipsilateralen Seitneigung (Lateralflexion) und Rotation des Kopfes und der Halswirbelsäule. … Bei beidseitiger Kontraktion erfolgt eine Reklination des Kopfes bzw. eine Streckung (Dorsalextension) der Halswirbelsäule."
+zusatz = "M. splenius capitis"
 knochen = ["vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3", "os-temporale-r", "os-occipitale"]
 karte_ansatz_punkte = ["processus-mastoideus", "linea-nuchae-superior"]
 
@@ -1149,11 +1072,7 @@ id = "splenius-cervicis-r"
 latein = "M. splenius cervicis"
 region = "Hals"
 zanatomy = ["Splenius colli muscle.r"]
-quelle = "doccheck-splenius-cervicis"
-karte_ursprung = "Processus spinosus des 3. bis 5., nach manchen Autoren auch des 6. Brustwirbels"
-karte_ansatz = "Tubercula posteriora der Querfortsätze (Processus transversus) des 1. - 3. Halswirbels"
-karte_innervation = "Die Innervation des Musculus splenius erfolgt durch laterale Äste der Rami posteriores aus den segmentalen Spinalnerven, darunter der Nervus occipitalis major. … An der Innervation sind Spinalnerven der Rückenmarkssegmente C2 bis Th3, nach manchen Autoren auch C1 bis Th6 beteiligt."
-karte_funktion = "Bei einseitiger Kontraktion führt der Musculus splenius zu einer ipsilateralen Seitneigung (Lateralflexion) und Rotation des Kopfes und der Halswirbelsäule. … Bei beidseitiger Kontraktion erfolgt eine Reklination des Kopfes bzw. eine Streckung (Dorsalextension) der Halswirbelsäule."
+zusatz = "M. splenius cervicis"
 knochen = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-th3", "vertebra-th4", "vertebra-th5"]
 
 [[muskel]]
@@ -1161,27 +1080,16 @@ id = "masseter-r"
 latein = "M. masseter"
 region = "Kopf"
 zanatomy = ["Superficial part of masseter.r", "Deep part of masseter.r"]
-quelle = "doccheck-masseter"
-karte_ursprung = "Der oberflächliche Anteil des Musculus masseter entspringt mit einer dicken, sehnigen Aponeurose von den vorderen zwei Dritteln des Jochbogens … Der tiefe Anteil entspringt am Unterrand des hinteren Drittels des Jochbogens"
-karte_ansatz = "zur Tuberositas masseterica, seinem Ansatz am Angulus mandibulae … senkrecht nach kaudal zum Ramus mandibulae"
-nerven = ["n-mandibularis"]
-karte_innervation = "Die Innervation des Musculus masseter erfolgt durch den Nervus massetericus, welcher aus dem Nervus mandibularis, dem 3. Ast des Nervus trigeminus, hervorgeht."
-karte_funktion = "Der Musculus masseter ist für das Schließen des Kiefers (Adduktion) verantwortlich. … Der Musculus masseter ist der mächtigste Kaumuskel und erbringt etwa die Hälfte der Kauleistung."
+zusatz = "M. masseter"
 knochen = ["os-zygomaticum-r", "mandibula"]
 
 [[muskel]]
 id = "temporalis-r"
 latein = "M. temporalis"
 deutsch = "Schläfenmuskel"
-deutsch_quelle = "doccheck-temporalis"
 region = "Kopf"
 zanatomy = ["Temporalis muscle.r"]
-quelle = "doccheck-temporalis"
-karte_ursprung = "Der Musculus temporalis entspringt großflächig von der Außenseite der Facies temporalis der Schläfenbeinschuppe zwischen Linea temporalis inferior und Crista infratemporalis."
-karte_ansatz = "Die weitläufigen Muskelfasern des Musculus temporalis bündeln sich im Verlauf zu einer kräftigen Sehne, die am Processus coronoideus und der Crista temporalis der Mandibula ansetzt."
-nerven = ["n-mandibularis"]
-karte_innervation = "Die Innervation des Musculus temporalis erfolgt durch die Nervi temporales profundi, welche aus dem Nervus mandibularis (V3) hervorgehen."
-karte_funktion = "Der Musculus temporalis ist zusammen mit dem Musculus masseter und dem Musculus pterygoideus medialis für das Schließen des Kiefers verantwortlich (Adduktion). … Der Musculus temporalis ist dabei einzeln betrachtet der stärkste Schließmuskel des Kiefers."
+zusatz = "M. temporalis"
 knochen = ["os-temporale-r", "os-frontale", "os-parietale-r", "os-zygomaticum-r", "os-sphenoidale", "mandibula"]
 
 # --- Außerhalb des Skripts, Texte in Abschnitt 3c der Zusammenfassung ---

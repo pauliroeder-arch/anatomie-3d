@@ -4174,37 +4174,9 @@ url = "https://de.wikipedia.org/wiki/Hinterhauptbein"
 
 # Quellen der Hals- und Kaumuskeln (P5)
 
-[quellen.doccheck-sternocleidomastoideus]
-titel = "DocCheck Flexikon: M. sternocleidomastoideus"
-url = "https://flexikon.doccheck.com/de/Musculus_sternocleidomastoideus"
-
-[quellen.doccheck-scalenus-anterior]
-titel = "DocCheck Flexikon: M. scalenus anterior"
-url = "https://flexikon.doccheck.com/de/Musculus_scalenus_anterior"
-
-[quellen.doccheck-scalenus-medius]
-titel = "DocCheck Flexikon: M. scalenus medius"
-url = "https://flexikon.doccheck.com/de/Musculus_scalenus_medius"
-
-[quellen.doccheck-scalenus-posterior]
-titel = "DocCheck Flexikon: M. scalenus posterior"
-url = "https://flexikon.doccheck.com/de/Musculus_scalenus_posterior"
-
-[quellen.doccheck-platysma]
-titel = "DocCheck Flexikon: Platysma"
-url = "https://flexikon.doccheck.com/de/Platysma"
-
-[quellen.doccheck-digastricus]
-titel = "DocCheck Flexikon: M. digastricus"
-url = "https://flexikon.doccheck.com/de/Musculus_digastricus"
-
 [quellen.doccheck-stylohyoideus]
 titel = "DocCheck Flexikon: M. stylohyoideus"
 url = "https://flexikon.doccheck.com/de/Musculus_stylohyoideus"
-
-[quellen.doccheck-mylohyoideus]
-titel = "DocCheck Flexikon: M. mylohyoideus"
-url = "https://flexikon.doccheck.com/de/Musculus_mylohyoideus"
 
 [quellen.doccheck-geniohyoideus]
 titel = "DocCheck Flexikon: M. geniohyoideus"
@@ -4214,41 +4186,9 @@ url = "https://flexikon.doccheck.com/de/Musculus_geniohyoideus"
 titel = "DocCheck Flexikon: M. sternohyoideus"
 url = "https://flexikon.doccheck.com/de/Musculus_sternohyoideus"
 
-[quellen.doccheck-omohyoideus]
-titel = "DocCheck Flexikon: M. omohyoideus"
-url = "https://flexikon.doccheck.com/de/Musculus_omohyoideus"
-
-[quellen.doccheck-sternothyroideus]
-titel = "DocCheck Flexikon: M. sternothyroideus"
-url = "https://flexikon.doccheck.com/de/Musculus_sternothyroideus"
-
 [quellen.doccheck-thyrohyoideus]
 titel = "DocCheck Flexikon: M. thyrohyoideus"
 url = "https://flexikon.doccheck.com/de/Musculus_thyrohyoideus"
-
-[quellen.doccheck-longus-colli]
-titel = "DocCheck Flexikon: M. longus colli"
-url = "https://flexikon.doccheck.com/de/Musculus_longus_colli"
-
-[quellen.doccheck-longus-capitis]
-titel = "DocCheck Flexikon: M. longus capitis"
-url = "https://flexikon.doccheck.com/de/Musculus_longus_capitis"
-
-[quellen.doccheck-splenius-capitis]
-titel = "DocCheck Flexikon: M. splenius capitis"
-url = "https://flexikon.doccheck.com/de/Musculus_splenius_capitis"
-
-[quellen.doccheck-splenius-cervicis]
-titel = "DocCheck Flexikon: M. splenius cervicis"
-url = "https://flexikon.doccheck.com/de/Musculus_splenius_cervicis"
-
-[quellen.doccheck-masseter]
-titel = "DocCheck Flexikon: M. masseter"
-url = "https://flexikon.doccheck.com/de/Musculus_masseter"
-
-[quellen.doccheck-temporalis]
-titel = "DocCheck Flexikon: M. temporalis"
-url = "https://flexikon.doccheck.com/de/Musculus_temporalis"
 
 
 # ================================================================ Knochenpunkte an Schädel und Zungenbein (P5)

@@ -667,7 +667,8 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte[data-quiz="frage"] .antwort-frage { margin-top: 8px; gap: 8px; }
 .antwort-koerper { display: grid; gap: 8px; min-width: 0; }
 .antwort-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
-.karte[data-quiz="frage"][data-mehrfach] { max-height: min(46svh, 30rem); }
+.karte[data-quiz="frage"]:has(.antwort-chips) { max-height: max(46svh, 290px); } /* jede Antwort ganz zu lesen, ohne Rollen (Übung „mehrere wählen“ genauso) */
+@media (max-width: 360px) { .karte[data-quiz="frage"] .antwort-chip { font-size: 13px; padding: 6px 8px; min-height: 44px; } .antwort-chips { gap: 6px; } }
 .antwort-chip {
   display: flex; align-items: flex-start; gap: 6px; min-width: 0; min-height: 48px; padding: 8px 10px; text-align: left;
   font-size: 14px; line-height: 1.25; white-space: normal; color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar-2); border-radius: 14px;
@@ -678,11 +679,14 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .antwort-chip[aria-pressed="true"] { color: var(--an); background: var(--an-grund); }
 .antwort-chip:disabled { opacity: 1; cursor: default; }
 .chip-marke { flex: none; width: 1.1em; font-weight: 700; }
+.karte:not([data-mehrfach]) .chip-marke:empty { display: none; } /* erst nach der Antwort gibt es ein Zeichen; vorher gehört der Platz dem Text */
 .chip-text {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-width: 0; flex: 1;
   overflow-wrap: anywhere; word-break: normal; hyphens: manual; /* ein Wort bricht nur um, wenn es sonst abgeschnitten wäre */
 }
-.antwort-chip:focus-visible .chip-text, .antwort-chip[data-voll] .chip-text { -webkit-line-clamp: unset; line-clamp: unset; }
+/* Vor der Antwort steht jede Möglichkeit ganz da; danach reichen zwei Zeilen, die Rückmeldung nennt die ganze Karte */
+.antwort-chip:not(:disabled) .chip-text, .antwort-chip:focus-visible .chip-text, .antwort-chip[data-voll] .chip-text { -webkit-line-clamp: unset; line-clamp: unset; }
+.antwort-chip[data-langeswort] .chip-text { -webkit-hyphens: auto; hyphens: auto; }
 .antwort-chip { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .antwort-aktion { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
 .antwort-text { display: grid; justify-items: start; align-self: center; min-width: 0; }
@@ -1425,7 +1429,7 @@ body.tastatur .koerperwahl { display: none; }
   body:has(#karte:not([hidden])) #isoliert span { display: none; }
 }
 /* Quer und im Panel ist Platz: Antworten stehen ganz da statt mit „…“ */
-@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) { .antwort-chip:not(:disabled, [data-voll], :focus-visible) .chip-text { -webkit-line-clamp: 3; line-clamp: 3; } } /* nach der Antwort zwei Zeilen: Rückmeldung und „Weiter“ brauchen den Platz */
+
 /* iPhone SE quer */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) and (min-width: 620px) {
   :root:has(#quizleiste:not([hidden])) { --sq-spalte: 47%; } /* etwas breiter: Bewertung und „Weiter“ passen in eine Reihe, der Platz gehört der Lösung */

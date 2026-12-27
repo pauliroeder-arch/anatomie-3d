@@ -52,7 +52,7 @@ def test_linker_zwilling_direkt_hinter_dem_rechten(muskeln, zf):
     assert (rechts.id, rechts.seite) == ("psoas-major-r", "rechts")
     assert (links.id, links.seite, links.zwilling_von) == ("psoas-major-l", "links", "psoas-major-r")
     assert links.zanatomy == ["Psoas major.l"]
-    assert len(muskeln) == 2 * (126 + 19 + len(zusatzzeilen(zf)) - 1) + 2  # unpaar: Diaphragma und (aus 3c) M. arytenoideus transversus; P5: 19 Hals- und Kaumuskeln
+    assert len(muskeln) == 2 * (126 + len(zusatzzeilen(zf)) - 1) + 2  # unpaar: Diaphragma und (aus 3c) M. arytenoideus transversus
     rectus = {m.id: m for m in muskeln if m.id.startswith("rectus-femoris")}
     assert rectus["rectus-femoris-r"].ueber == ["Patella.r"] and rectus["rectus-femoris-l"].ueber == ["Patella.l"]
 
@@ -137,10 +137,7 @@ def test_ohne_zeile_und_bezug_nicht_im_skript(tmp_path, zf):
 def test_pruefung_ist_fuer_die_echte_datei_leer(muskeln, zf):
     from pipeline.muskeln import pruefe_muskeln
 
-    from pipeline.inhalte import lade_inhalte
-
-    quellen = lade_inhalte(WURZEL / "content" / "knochen.toml").quellen
-    assert pruefe_muskeln(muskeln, zf, quellen) == []
+    assert pruefe_muskeln(muskeln, zf) == []
 
 
 @pytest.mark.parametrize(

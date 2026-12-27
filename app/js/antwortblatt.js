@@ -273,6 +273,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
       if (!s.mehrfach) k.setAttribute("role", "radio");
       k.title = chip.text; // voller Text bei Hover
       k.append(neu("span", "chip-marke"), neu("span", "chip-text", chip.text));
+      if (/[\p{L}]{16,}/u.test(chip.text)) k.dataset.langeswort = "ja"; // „Schläfenbeinschuppe“: mit Trennstrich umbrechen
       // Langer Druck zeigt den ganzen Text, solange der Finger liegt; das Loslassen wählt dann nichts.
       let druck = null;
       let lang = false;

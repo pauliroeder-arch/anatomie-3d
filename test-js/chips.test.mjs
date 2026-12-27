@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { abfragbar, bauePruefkontext, frage } from "../app/js/quiz.js";
-import { baueChips, bewerteWahl, kernWert, kernText, ueberlappt, ANZAHL_CHIPS, ANZAHL_CHIPS_MEHRFACH } from "../app/js/chips.js";
+import { baueChips, bewerteWahl, kernWert, kernText, nenntAuch, ueberlappt, ANZAHL_CHIPS, ANZAHL_CHIPS_MEHRFACH } from "../app/js/chips.js";
 import { baueSchritte } from "../app/js/schritte.js";
 import { genannteNerven, pruefeName, schluessel } from "../app/js/pruefen.js";
 import { normalisiere } from "../app/js/text.js";
@@ -175,15 +175,11 @@ test("Chip-Texte sind kurze Kerne: nie Fließtext, nie länger als ~52 Zeichen, 
   }
   assert.ok(chipsGesamt > 500, `nur ${chipsGesamt} Chip-Schritte`);
   assert.ok(selbst > 0 && selbst < felder, `${selbst} von ${felder} Feldern ohne Chips`);
-  // Kopf/Hals-Prosa: Masseter und Temporalis bekommen Karteikarte statt Prosa-Chips
-  for (const id of ["masseter-r", "temporalis-r"]) {
+  // Kau- und Halsmuskeln: Stichworte wie bei den Skriptmuskeln, also Knöpfe statt Karteikarte
+  for (const id of ["masseter-r", "temporalis-r", "mylohyoideus-r", "sternohyoideus-r"]) {
     const m = nachId(id);
-    if (!m) continue;
     const st = baueSchritte({ art: "chips", struktur: m, fragenDaten: frage(m, kontext.nachId), strukturen, kontext, zufall: saat(1) });
-    for (const f of ["U", "I"]) {
-      const eintrag = st.find((x) => x.name === f);
-      assert.ok(!eintrag || eintrag.typ === "selbst", `${id}/${f} ist Chips`);
-    }
+    for (const f of ["U", "A", "I"]) assert.equal(st.find((x) => x.name === f)?.typ, "chips", `${id}/${f}`);
   }
   // Arm- und Beinmuskeln: überwiegend echte Chips
   const bein = strukturen.find((x) => x.id === "psoas-major-r");
@@ -211,4 +207,48 @@ test("Nerv: auch Muskeln mit langer Klammer bekommen Knöpfe; Stamm oder Ast des
     }
   }
   assert.ok(gefragt > 480, String(gefragt));
+});
+
+test("Ursprung, Ansatz und Nerv: Was auf der eigenen Karte steht, ist nie eine falsche Antwort; Verwechselbares bleibt", () => {
+  const falsche = (id, feld) => new Set(Array.from({ length: 60 }, (_, i) => chipsZu(id, feld, i + 1).chips.filter((k) => !k.richtig).map((k) => k.text)).flat());
+  // steht weiter hinten auf der eigenen Karte
+  assert.ok(!falsche("latissimus-dorsi-r", "U").has("Angulus inferior scapulae"));
+  assert.ok(!falsche("extensor-digitorum-longus-r", "U").has("Membrana interossea"));
+  assert.ok(!falsche("sternocleidomastoideus-r", "A").has("Os occipitale"));
+  assert.ok(!falsche("scalenus-medius-r", "A").has("Außenfläche der 2. Rippe"));
+  assert.ok(!falsche("geniohyoideus-r", "I").has("Ansa cervicalis profunda (C1–C3)"));
+  assert.ok(!falsche("sternohyoideus-r", "U").has("Clavicula: mediales Drittel"));
+  // dieselbe Stelle, nur genauer oder gröber gesagt
+  assert.ok(!falsche("mylohyoideus-r", "A").has("Unterrand des Corpus des Os hyoideum"));
+  assert.ok(!falsche("extensor-indicis-r", "U").has("Facies posterior von Ulna und Radius"));
+  // Wirbelhöhen: überschneiden sie sich, stimmt die Antwort zum Teil; getrennte Höhen sind eine faire Falle
+  const rhomboideus = falsche("rhomboideus-major-r", "U"); // Th1–Th4
+  assert.ok(!rhomboideus.has("Dornfortsätze C7–Th3") && !rhomboideus.has("Dornfortsätze Th4–Th12"), [...rhomboideus].join(" | "));
+  assert.ok(rhomboideus.has("Dornfortsätze C6–C7, Lig. nuchae"));
+  // Reicht die eigene Region nicht, kommt zuerst die Körpergegend: beim Kaumuskel Kopf und Hals, nicht Becken und Bein
+  for (const feld of ["U", "A", "I"]) for (const text of falsche("masseter-r", feld)) assert.ok(!/Crista iliaca|fibula|ulna|glute|Femur|Tibia/i.test(text), text);
+  // echte Verwechslungen bleiben: medial/lateral, Ursprung des Nachbarn
+  assert.ok(falsche("vastus-medialis-r", "U").has("Labium laterale Linea aspera"));
+  for (const s of strukturen.filter((x) => x.typ === "muskel" && x.id.endsWith("-r"))) {
+    for (const feld of ["U", "A", "I"]) {
+      for (let i = 1; i <= 4; i++) {
+        const c = chipsZu(s.id, feld, i);
+        if (!c) continue;
+        const richtig = c.chips.find((k) => k.richtig).text;
+        for (const { text } of c.chips.filter((k) => !k.richtig)) assert.ok(!nenntAuch(kernWert(s.kern, feld), text) && !nenntAuch(text, richtig), `${s.id}/${feld}: „${text}“ neben „${richtig}“`);
+      }
+    }
+  }
+});
+
+test("nenntAuch: gleiche Stelle in anderen Worten, mit Wirbelhöhen", () => {
+  assert.ok(nenntAuch("Dornfortsätze Th7–Th12, Os sacrum, Angulus inferior scapulae (variabel)", "Angulus inferior scapulae"));
+  assert.ok(nenntAuch("Unterrand des Corpus des Os hyoideum", "Corpus des Os hyoideum"));
+  assert.ok(!nenntAuch("Corpus des Os hyoideum", "Unterrand des Corpus des Os hyoideum"));
+  assert.ok(nenntAuch("Arcus zygomaticus", "Os zygomaticum") && !nenntAuch("Arcus zygomaticus", "Facies temporalis"));
+  assert.ok(!nenntAuch("Labium mediale Linea aspera", "Labium laterale Linea aspera"));
+  assert.ok(!nenntAuch("1. Rippe", "2. Rippe") && nenntAuch("1. Rippe, gelegentlich 2. Rippe", "Außenfläche der 2. Rippe") === false && nenntAuch("Außenfläche der 2. Rippe, 3. Rippe", "3. Rippe"));
+  assert.ok(nenntAuch("Dornfortsätze Th1–Th4", "Dornfortsätze C7–Th3") && !nenntAuch("Dornfortsätze Th1–Th3", "Dornfortsätze Th4–Th12"));
+  assert.ok(nenntAuch("Procc. transversi HWK 2 oder 3 bis 7", "Procc. transversi HWK 5–6") && !nenntAuch("Procc. spinosi HWK 3 bis BWK 3", "Procc. spinosi BWK 4–6"));
+  assert.ok(!nenntAuch("Os sacrum", "") && !nenntAuch("", "Os sacrum"));
 });

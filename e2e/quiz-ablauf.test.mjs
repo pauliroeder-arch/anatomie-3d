@@ -220,7 +220,7 @@ test("Selbst bewerten: „Gewusst“ und „Nicht gewusst“ springen direkt wei
   const g = await oeffne(t, { antwortart: "chips" });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await runde(seite, ["muskel:M. masseter"], ["muskeln"]);
+  await runde(seite, ["muskel:M. pterygoideus medialis"], ["muskeln"]);
   const schritt = () => karte(seite).locator(".quiz-schritt[aria-current]").getAttribute("data-feld");
   const schritte = await karte(seite).locator(".quiz-schritt").evaluateAll((l) => l.map((k) => k.dataset.feld));
   // Name als Chip: falsch wählen

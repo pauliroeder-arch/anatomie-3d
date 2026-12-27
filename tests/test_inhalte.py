@@ -231,8 +231,8 @@ def test_cli_haengt_die_muskeln_an(tmp_path, zf):
     muskeln = [x for x in json.loads(aus.read_text(encoding="utf-8"))["strukturen"] if x["typ"] == "muskel"]
     from pipeline.muskeln import zusatzzeilen
 
-    # P5: 19 Hals- und Kaumuskeln je Seite; Abschnitt 3c je Seite einmal, nur der M. arytenoideus transversus liegt in der Mitte
-    assert len(muskeln) == 253 + 2 * (19 + len(zusatzzeilen(zf))) - 1 and muskeln[0]["id"] == "psoas-major-r"
+    # Abschnitt 3c je Seite einmal, nur der M. arytenoideus transversus liegt in der Mitte
+    assert len(muskeln) == 253 + 2 * len(zusatzzeilen(zf)) - 1 and muskeln[0]["id"] == "psoas-major-r"
     assert [m["id"] for m in muskeln if m["id"][-2:] not in ("-r", "-l")] == ["diaphragma", "arytenoideus-transversus"]
 
 

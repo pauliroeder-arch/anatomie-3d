@@ -17,7 +17,11 @@ GRUPPEN = {
         "intertransversarii-r", "levatores-costarum-r", "serratus-posterior-superior-r", "serratus-posterior-inferior-r"]),
     "Brust- und Bauchwand (weitere)": ("Rumpf", ["intercostales-intimi-r", "transversus-thoracis-r", "pyramidalis-r"]),
     "Beckenboden": ("Beckenboden", ["pubococcygeus-r", "puboanalis-r", "iliococcygeus-r", "coccygeus-r", "sphincter-ani-externus-r"]),
-    "Kaumuskeln (weitere)": ("Kopf", ["pterygoideus-medialis-r", "pterygoideus-lateralis-r"]),
+    "Halsmuskeln": ("Hals", [
+        "sternocleidomastoideus-r", "scalenus-anterior-r", "scalenus-medius-r", "scalenus-posterior-r", "platysma-r",
+        "digastricus-r", "stylohyoideus-r", "mylohyoideus-r", "geniohyoideus-r", "sternohyoideus-r", "omohyoideus-r",
+        "sternothyroideus-r", "thyrohyoideus-r", "longus-colli-r", "longus-capitis-r", "splenius-capitis-r", "splenius-cervicis-r"]),
+    "Kaumuskeln": ("Kopf", ["masseter-r", "temporalis-r", "pterygoideus-medialis-r", "pterygoideus-lateralis-r"]),
     "Mimische Muskeln": ("Mimische Muskeln", [
         "occipitofrontalis-r", "temporoparietalis-r", "corrugator-supercilii-r", "procerus-r", "orbicularis-oculi-r",
         "nasalis-r", "depressor-septi-nasi-r", "levator-labii-superioris-alaeque-nasi-r",

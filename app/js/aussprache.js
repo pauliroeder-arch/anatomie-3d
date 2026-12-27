@@ -17,7 +17,7 @@ export function sprechtext(latein) {
     .replace(/(?<!\p{L})(\p{L}{1,5})\.\s*/gu, (alt, kurz) => (Object.hasOwn(KURZ, kurz) ? `${KURZ[kurz]} ` : alt))
     .replace(/(?<!\p{L})(Th|[CLS])(\d+)/g, (_, teil, zahl) => `${teil.toUpperCase()} ${zahl}`)
     .replace(/(\d)\s*–\s*/g, "$1 bis ")
-    .replace(/(?<!\p{L})[IVX]+(?!\p{L})/gu, (zahl) => ROEMISCH[zahl] ?? zahl)
+    .replace(/(?<!\p{L})[IVX]+(?![\p{L}\d])/gu, (zahl) => ROEMISCH[zahl] ?? zahl)
     .replace(/\s*[(–]\s*/g, ", ")
     .replace(/\)/g, "")
     .trim();

@@ -6,6 +6,7 @@ import { FLIESSTEXT, kernWert } from "./kernwert.js";
 import { fremd, nervVon } from "./nervname.js";
 import { genannteNerven, pruefeName, schluessel } from "./pruefen.js";
 import { gebietMuskeln } from "./quiz.js";
+import { gruppeVonRegion } from "./region.js";
 import { mische } from "./stapel.js";
 
 export { kernWert };
@@ -59,6 +60,34 @@ function steckt(a, voll) {
   return woerter.length > 0 && woerter.every((w) => text.includes(w));
 }
 
+const HOEHE = { c: 0, hwk: 0, th: 7, bwk: 7, l: 19, lwk: 19 }; // C1 = 1 … L5 = 24
+const WIRBEL = /\b(hwk|bwk|lwk|th|c|l)\s?(\d+)(?:\s(?:oder\s)?(?:bis\s)?(hwk|bwk|lwk|th|c|l)?\s?(\d+))?(?:\sbis\s(\d+))?/g;
+
+/** Wirbelhöhen eines Texts als Zahlen: „C7–Th3“ → 7…10, „HWK 2 oder 3 bis 7“ → 2…7. */
+function hoehen(norm) {
+  const menge = new Set();
+  for (const [, von, a, nach, b, c] of norm.matchAll(WIRBEL)) {
+    const start = HOEHE[von] + Number(a);
+    const ende = Math.max(start, c ? HOEHE[von] + Number(c) : b ? HOEHE[nach ?? von] + Number(b) : start);
+    for (let h = start; h <= ende; h++) menge.add(h);
+  }
+  return menge;
+}
+
+const UMFANG = /^(drittel|viertel|haelfte|ende|teil|anteil)/; // „Clavicula: mediales Drittel“ und „mediales Ende der Clavicula“: dieselbe Stelle
+
+/** `voll` nennt die Stelle `text` auch: Alle Wörter ab vier Buchstaben und alle Nummern kommen darin vor. Wirbelhöhen
+ *  zählen, sobald sie sich überschneiden („Dornfortsätze C7–Th3“ stimmt zum Teil für Th1–Th4). */
+export function nenntAuch(voll, text) {
+  const [v, t] = [voll, text].map(normalisiere);
+  const [hv, ht] = [v, t].map(hoehen);
+  if (ht.size && hv.size && ![...ht].some((h) => hv.has(h))) return false;
+  const woerter = t.replace(WIRBEL, " ").split(" ").filter((w) => (w.length >= 4 && !UMFANG.test(w)) || /^(\d+|[ivx]+)$/.test(w));
+  const ganz = ` ${v.replace(WIRBEL, " ")} `;
+  const stamm = (w) => (w.length >= 8 ? w.slice(0, -2) : w); // „zygomaticum“ und „zygomaticus“, „laterales“ und „lateralis“
+  return woerter.length > 0 && woerter.every((w) => ganz.includes(w.length >= 4 ? stamm(w) : ` ${w} `));
+}
+
 const nerven = (text) => new Set(genannteNerven(text));
 const teilt = (a, b) => [...a].some((n) => b.has(n));
 
@@ -72,11 +101,12 @@ function wertVon(struktur, feld) {
   return name && name.length <= MAX_ERSTES ? name : undefined;
 }
 
-/** Kandidaten in der Reihenfolge: gleiche Region zuerst, dann der Rest; innerhalb jeder Gruppe gemischt. */
+/** Kandidaten in der Reihenfolge: gleiche Region, gleiche Körpergegend (Kopf und Hals, Arm, Bein, Rumpf), dann der Rest;
+ *  innerhalb jeder Stufe gemischt. Sonst stünde beim M. masseter „Crista iliaca“ zur Wahl. */
 function ordne(kandidaten, region, zufall) {
-  const nah = kandidaten.filter((s) => s.region === region);
-  const fern = kandidaten.filter((s) => s.region !== region);
-  return [...mische(nah, zufall), ...mische(fern, zufall)];
+  const gegend = gruppeVonRegion(region);
+  const stufe = (s) => (s.region === region ? 0 : gegend && gruppeVonRegion(s.region) === gegend ? 1 : 2);
+  return [0, 1, 2].flatMap((n) => mische(kandidaten.filter((s) => stufe(s) === n), zufall));
 }
 
 /** Nimmt aus `kandidaten` (in Reihenfolge) bis zu `n` verschiedene Chip-Texte, die `erlaubt(text, struktur)` bestehen. */
@@ -128,6 +158,8 @@ export function baueChips({ struktur, feld, strukturen, kontext, zufall = Math.r
   const muskelKeys = (p) => (p.abfrage?.[feld] ?? []).map((id) => kontext.nachId.get(id)).filter(Boolean).map(schluessel); // links und rechts sind dieselben Muskeln
   const eigeneMuskeln = new Set(muskelKeys(struktur));
   const eigeneNerven = feld === "I" ? nerven(richtigerWert) : null;
+  const eigenerWert = kernWert(struktur.kern, feld);
+  const teils = struktur.typ === "muskel" && feld !== "Funktion"; // Funktionen vergleicht `steckt`
   const kand = ordne(strukturen.filter((s) => s.typ === struktur.typ && !gleich(s)), struktur.region, zufall);
   const falsche = waehle(
     kand,
@@ -135,6 +167,7 @@ export function baueChips({ struktur, feld, strukturen, kontext, zufall = Math.r
     (s) => wertVon(s, feld),
     (text, s) => {
       if (ueberlappt(text, richtigerWert)) return false;
+      if (teils && (nenntAuch(eigenerWert, text) || nenntAuch(text, richtigerWert))) return false; // weiter hinten auf der Karte oder nur genauer gesagt
       if (feld === "Funktion" && (steckt(text, kernWert(struktur.kern, "Funktion")) || steckt(wertVon(struktur, feld), kernWert(s.kern, "Funktion")))) return false;
       if (feld === "I" && (teilt(eigeneNerven, nerven(text)) || !fremd(struktur, s))) return false; // gleicher Nerv, sein Stamm oder Ast: ebenfalls (teil-)richtig
       if (struktur.typ === "punkt" && muskelKeys(s).some((key) => eigeneMuskeln.has(key))) return false; // gleiche Muskeln

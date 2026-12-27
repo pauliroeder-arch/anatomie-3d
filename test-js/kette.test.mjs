@@ -26,7 +26,8 @@ test("Nerv: ohne Klammern, nie gekürzt; Fließtext taugt nicht", () => {
   assert.equal(n("tibialis-anterior-r"), "N. fibularis profundus");
   assert.equal(n("pectoralis-major-r"), "Nn. pectorales medialis und lateralis");
   assert.equal(n("flexor-digitorum-profundus-r"), "N. interosseus anterior für Finger II und III; N. ulnaris für Finger IV und V");
-  assert.equal(n("sternocleidomastoideus-r"), null);
+  assert.equal(n("sternocleidomastoideus-r"), "N. accessorius, direkte Äste des Plexus cervicalis");
+  assert.equal(nervVon({ kern: ["**I:** Die Innervation erfolgt durch den Nervus accessorius."] }), null);
   assert.equal(n("pronator-teres-r"), "N. medianus");
   assert.equal(n("quadratus-femoris-r"), "N. musculi quadrati femoris");
   assert.equal(n("popliteus-r"), "N. tibialis");

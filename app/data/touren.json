@@ -98,10 +98,10 @@
         { "id": "mandibula", "ebenen": ["knochen"], "text": "ist der größte und stärkste Knochen des Gesichtsschädels" },
         { "id": "os-hyoideum", "ebenen": ["knochen"], "text": "besitzt keine Gelenkverbindung zu anderen Knochen" },
         { "id": "processus-mastoideus", "ebenen": ["knochen"], "text": "stärker ausgeprägt ist als bei Frauen" },
-        { "id": "sternocleidomastoideus-r", "ebenen": ["knochen", "muskeln"], "text": "Bei beidseitiger Kontraktion führt der Muskel eine Dorsalextension des Kopfes aus." },
-        { "id": "scalenus-anterior-r", "ebenen": ["knochen", "muskeln"], "text": "wirkt so als Atemhilfsmuskel" },
+        { "id": "sternocleidomastoideus-r", "ebenen": ["knochen", "muskeln"], "text": "Beidseitig: Extension des Kopfes" },
+        { "id": "scalenus-anterior-r", "ebenen": ["knochen", "muskeln"], "text": "hebt beidseitig die 1. Rippe (Atemhilfsmuskel)" },
         { "id": "temporalis-r", "ebenen": ["knochen", "muskeln"], "text": "der stärkste Schließmuskel des Kiefers" },
-        { "id": "masseter-r", "ebenen": ["knochen", "muskeln"], "text": "der mächtigste Kaumuskel" }
+        { "id": "masseter-r", "ebenen": ["knochen", "muskeln"], "text": "mächtigster Kaumuskel, erbringt etwa die Hälfte der Kauleistung" }
       ]
     },
     {

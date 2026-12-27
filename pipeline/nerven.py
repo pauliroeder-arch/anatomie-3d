@@ -197,7 +197,7 @@ def versorgung(nerven: list[Nerv], muskeln: list[Muskel], zf: Zusammenfassung | 
     ergebnis: dict[str, dict[str, list[str]]] = {n.id: {"direkt": [], "oder": []} for n in nerven}
     for m in muskeln:
         if m.zeile not in zeilen:  # nicht im Skript: zählt nur bei Nerven, die selbst nicht im Skript stehen
-            ids = m.nerven if m.quelle else sum(innervation(weitere[m.zusatz].zellen.get("I", "")), []) if m.zusatz in weitere else []
+            ids = sum(innervation(weitere[m.zusatz].zellen.get("I", "")), []) if m.zusatz in weitere else []
             for ziel in (nerv_id + suffix for nerv_id in ids for suffix in _suffixe(m)):
                 if ziel in ausserhalb and m.id not in ergebnis[ziel]["direkt"]:
                     ergebnis[ziel]["direkt"].append(m.id)

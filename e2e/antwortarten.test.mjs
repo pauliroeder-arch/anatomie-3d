@@ -544,7 +544,7 @@ test("Zeigen-Frage wird nicht isoliert (es verriete die Antwort); danach ist der
 });
 
 // ---- Nachbesserungen: kurze Chip-Kerne, Eis-Blau-Marker, Quizleiste, tiefe Muskeln ----
-test("Chips: Beinmuskel mit kurzen Kernen (≤ 52 Zeichen); Kopfmuskel mit Fließtext wird Karteikarten-Schritt", { timeout: 120_000 }, async (t) => {
+test("Chips: Beinmuskel mit kurzen Kernen (≤ 52 Zeichen); zu lange Angabe wird Karteikarten-Schritt; Kaumuskel mit Knöpfen", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 2 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
@@ -557,13 +557,19 @@ test("Chips: Beinmuskel mit kurzen Kernen (≤ 52 Zeichen); Kopfmuskel mit Flie�
     assert.equal(texte.length, 4, feld);
     for (const text of texte) assert.ok(text.length <= 52 && !/^(Der|Die|Das)\s/.test(text), `${feld}: ${text}`);
   }
-  // Masseter: Ursprung ist Fließtext → aufdecken und selbst bewerten, keine abgeschnittene Prosa
+  // Masseter: Stichworte wie bei den Skriptmuskeln, also Knöpfe, die falschen aus Kopf und Hals
   await seite.evaluate(() => window.__atlas.quiz.tipp(null));
   await seite.evaluate(() => window.__atlas.quiz.tipp("masseter-r"));
   await blatt(seite).locator(".quiz-schritt[data-feld=U]").click();
+  const masseter = await blatt(seite).locator(".antwort-chip .chip-text").allTextContents();
+  assert.ok(masseter.length === 4 && masseter.includes("Arcus zygomaticus") && !masseter.includes("Crista iliaca"), masseter.join(" | "));
+  // Pterygoideus medialis: Der Ursprung ist zu lang für einen Knopf → aufdecken und selbst bewerten, nichts abgeschnitten
+  await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+  await seite.evaluate(() => window.__atlas.quiz.tipp("pterygoideus-medialis-r"));
+  await blatt(seite).locator(".quiz-schritt[data-feld=U]").click();
   assert.equal(await blatt(seite).locator(".antwort-chip").count(), 0);
   await blatt(seite).getByRole("button", { name: "Aufdecken" }).click();
-  assert.match(await meldung(seite).textContent(), /^Lösung: Der oberflächliche Anteil/);
+  assert.match(await meldung(seite).textContent(), /^Lösung: Fossa pterygoidea und Lamina lateralis/);
   await blatt(seite).getByRole("button", { name: "Gewusst", exact: true }).click();
   // Das Urteil ist die Antwort: ohne „Weiter“ beim nächsten offenen Teil
   await blatt(seite).locator(".quiz-schritt[data-feld=U][data-zustand], .quiz-schritt[data-feld=U]:not([aria-current])").first().waitFor();
@@ -792,3 +798,33 @@ test("Chips: lange Wörter werden umbrochen, nicht seitlich abgeschnitten (iPhon
   assert.deepEqual(zuBreit, []);
   sauber(g);
 });
+
+// Wer eine Antwort nicht ganz lesen kann, kann nicht wählen: Bis Ende Dezember 2026 endeten auf dem iPhone 71 von 164 Knöpfen mit „…“.
+for (const [name, breite, hoehe] of [["iPhone 15", 393, 760], ["iPhone SE", 375, 667], ["schmal", 320, 568], ["quer", 844, 390]]) {
+  test(`Chips: jede Antwort steht ganz da, das Blatt rollt nicht (${name})`, { timeout: 120_000 }, async (t) => {
+    GERAETE[`Lesbar ${name}`] = { breite, hoehe };
+    const g = await oeffne(t, `Lesbar ${name}`, { saat: 3 });
+    const { seite } = g;
+    await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+    await seite.locator("#quiz-an").check();
+    await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
+    let gelesen = 0;
+    for (const id of ["psoas-major-r", "gluteus-maximus-r", "soleus-r", "obliquus-internus-abdominis-r", "teres-major-r", "iliocostalis-lumborum-r", "sternocleidomastoideus-r"]) {
+      await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+      await seite.evaluate((i) => window.__atlas.quiz.tipp(i), id);
+      for (const feld of ["U", "A", "I", "Funktion"]) {
+        await blatt(seite).locator(`.quiz-schritt[data-feld=${feld}]`).click();
+        const m = await seite.evaluate(() => {
+          const k = document.getElementById("karte");
+          const texte = [...k.querySelectorAll(".antwort-chip .chip-text")];
+          return { anzahl: texte.length, ab: texte.filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent), rollt: k.scrollHeight - k.clientHeight };
+        });
+        gelesen += m.anzahl;
+        assert.deepEqual(m.ab, [], `${id}/${feld}`);
+        assert.ok(m.rollt <= 1, `${id}/${feld}: Blatt rollt um ${m.rollt} px`);
+      }
+    }
+    assert.ok(gelesen >= 80, `nur ${gelesen} Knöpfe gemessen`);
+    sauber(g);
+  });
+}

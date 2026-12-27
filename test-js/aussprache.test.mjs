@@ -26,6 +26,7 @@ test("sprechtext: Abkürzungen am Anfang werden ausgeschrieben, Einzahl und Mehr
 
 test("sprechtext: kleine Abkürzungen im Namen stehen im Genitiv", () => {
   assert.equal(sprechtext("Bursa subtendinea m. bicipitis femoris inferior"), "Bursa subtendinea musculi bicipitis femoris inferior");
+  assert.equal(sprechtext("N. mandibularis (V3), N. facialis (VII)"), "Nervus mandibularis, V3, Nervus facialis, sieben"); // nicht „fünf3“
   assert.equal(sprechtext("Sulcus n. ulnaris"), "Sulcus nervi ulnaris");
 });
 
