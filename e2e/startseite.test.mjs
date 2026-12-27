@@ -237,14 +237,19 @@ test("Zoom: Ein zweiter Tipp überspringt ihn, statt mitten im Modell stehen zu 
   const danach = await seite.evaluate(() => {
     document.getElementById("startseite-modell").click();
     const leinwand = document.querySelector("#ansicht canvas"), r = leinwand.getBoundingClientRect();
-    const lage = { bubbles: true, cancelable: true, pointerId: 1, pointerType: "touch", isPrimary: true, clientX: r.x + 20, clientY: r.y + r.height / 2 };
+    const lage = { bubbles: true, cancelable: true, pointerId: 1, pointerType: "touch", isPrimary: true, clientX: r.x + r.width / 2, clientY: r.y + r.height * 0.4 }; // Lendenwirbelsäule
     leinwand.setPointerCapture = () => {};
     leinwand.dispatchEvent(new PointerEvent("pointerdown", lage));
     const { position: p, ziel: z } = window.__atlas.viewer.kameraZustand();
     leinwand.dispatchEvent(new PointerEvent("pointerup", lage));
-    return [...p, ...z].map((w) => Math.round(w * 100) / 100).join();
+    const beimSprung = window.__atlas.auswahl();
+    leinwand.dispatchEvent(new PointerEvent("pointerdown", lage));
+    leinwand.dispatchEvent(new PointerEvent("pointerup", lage));
+    return { blick: [...p, ...z].map((w) => Math.round(w * 100) / 100).join(), beimSprung, dann: window.__atlas.auswahl() };
   });
-  assert.equal(danach, ziel.genau);
+  assert.equal(danach.blick, ziel.genau);
+  assert.equal(danach.beimSprung, null, "unter dem Finger liegt nach dem Sprung etwas anderes: nichts auswählen");
+  assert.ok(danach.dann, "der nächste Tipp wählt wieder aus");
   assert.equal(await beiwerk(seite), 0, "auch der Rest ist sofort weg");
   assert.deepEqual(konsolenfehler, []);
 });

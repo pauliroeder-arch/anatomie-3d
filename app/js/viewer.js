@@ -235,6 +235,7 @@ class Viewer {
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
   kontextWartezeit = 8000;
   #flug = null;
+  #sprang = false; // die Hand auf dem Modell hat den Zoom beim Öffnen übersprungen
   #passend = 0; // Abstand der eingepassten Figur (passeEin): so weit darf man mindestens heraus
   #grenze = null; // weich nachgeführter größter Abstand: ganzes Skelett gerade im freien Bereich
   #drehpunktOffen = false; // Zoomen/Verschieben ist zu Ende, der Drehpunkt muss noch auf die Bildmitte
@@ -349,14 +350,21 @@ class Viewer {
       this.#beiKamera?.();
     });
     this.steuerung.addEventListener("start", () => {
-      if (this.#flug?.zoom) this.#zoomSchritt(Infinity); // eingreifen heißt überspringen: nicht auf halbem Weg stehen bleiben
+      if (this.#flug?.zoom) {
+        this.#zoomSchritt(Infinity); // eingreifen heißt überspringen: nicht auf halbem Weg stehen bleiben
+        this.#sprang = true;
+        return;
+      }
       if (!this.#flug) return;
       this.#flug = null;
       this.#beiKamera?.();
     });
     // Nach Zoomen oder Verschieben: der Drehpunkt wandert (sobald die Bewegung ausgeklungen ist) auf den Modellpunkt in
     // der Bildmitte des freien Bereichs, damit man um das dreht, was man sieht.
-    this.steuerung.addEventListener("end", () => (this.#drehpunktOffen = true));
+    this.steuerung.addEventListener("end", () => {
+      this.#drehpunktOffen = true;
+      this.#sprang = false;
+    });
 
     // WebGL-Kontext weg (iOS bei Speicherdruck, Tab im Hintergrund): Standardverhalten verhindern, sonst kommt er nie
     // zurück. three.js baut bei „restored“ Programme, Puffer und Texturen selbst neu auf (alles hängt am Renderer).
@@ -2116,8 +2124,9 @@ class Viewer {
       y: ereignis.clientY,
       zeit: ereignis.timeStamp,
       weg: 0,
-      mehrere: mehrere || ereignis.button !== 0,
+      mehrere: mehrere || ereignis.button !== 0 || this.#sprang, // nach dem Sprung liegt unter dem Finger etwas anderes: kein Tipp
     });
+    this.#sprang = false;
   };
 
   #zeigerBewegt = (ereignis) => {
