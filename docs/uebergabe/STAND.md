@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 27.12.2026, 1:42 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 27.12.2026, 1:45 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -60,7 +60,8 @@ Pause am 26.12. tagsüber eingehalten, in der Nacht zum 27.12. weitergebaut (nä
 - **Antwortknöpfe stehen ganz da** (`75ce0f4`): Vorher endeten am iPhone 71 von 164 mit „…“. Das Frageblatt wird dafür bis zu 46 % hoch und rollt nicht.
 - **Zweiter behobener Fehler, der noch live ist** (`d97038e`, `e60c356`): Acht Muskeln fehlten in der Liste ihres Knochenpunkts und galten dort als falsch, vor allem der Serratus anterior am Margo medialis und der Tibialis anterior am Condylus lateralis tibiae. Neue Schreibweisen stehen als `tabellenbegriffe` in `content/knochen.toml`. Ein Test in `chips.test.mjs` prüft alle Knochenpunkte.
 - **Dritter behobener Fehler, der noch live ist** (`726e74d`): Tippte man beim N. accessorius den Sternocleidomastoideus an, galt er als falsch, ebenso alles, was ein Nerv über seine Äste versorgt. Jetzt zählt das mit (`gebiet_schwach`, in der App „stimmt auch“); verlangt wird weiter nur das Skript-Gebiet.
-- **Kandidat fürs nächste Live-Stellen: `726e74d`.** npm 891/891. Voller Browser- und Python-Lauf darauf läuft seit 27.12., 1:41 Uhr. Probebau: 22 Dateien, Seite 2.050.896 Bytes (Ziel unter 2.097.152), alle Modelle passen zu ihren Prüfsummen.
+- **Vierter behobener Fehler, der noch live ist** (`99d2bb3`): Eingetippte Nerven galten bei neun Muskeln trotz richtiger Antwort als falsch (Infraspinatus, Brachialis, Triceps, Obturatorius internus, Quadratus femoris …), weil auch „akzessorisch … möglich“ verlangt war. Knochen gingen nur mit „Os“. Quiz und mündliche Prüfung werten jetzt gleich.
+- **Kandidat fürs nächste Live-Stellen: `99d2bb3`.** npm 894/894. Voller Browser- und Python-Lauf darauf läuft. Probebau: 22 Dateien, Seite 2.052.055 Bytes (Ziel unter 2.097.152), alle Modelle passen zu ihren Prüfsummen.
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
