@@ -2020,7 +2020,7 @@ class Viewer {
         ? ebene === "knochen" || Boolean(rolle)
         : l ? l.ausfall.has(id) || l.schwach.has(id) || id === this.#auswahl?.id : !this.#eigen || this.#eigen.includes(id) || kapsel.mit.has(id);
       const geist = (ebene !== "knochen" || Boolean(this.#ansatz)) && !eigen;
-      const begleiter = geist && !this.#ganzeEbene && Boolean(this.#isoliert?.includes(id)); // allein mit der Auswahl zu sehen: verdeckt nichts, darf deutlicher sein
+      const begleiter = geist && !this.#ansatz && !this.#ganzeEbene && Boolean(this.#isoliert?.includes(id)); // allein mit der Auswahl zu sehen: verdeckt nichts, darf deutlicher sein
       const roe = !geist && this.#roentgen.has(id);
       const material = netz.material;
       const blass = eigen ? (!l && this.#schwach.has(id) ? SCHWACH : 0) : begleiter ? SCHWACH : 1;

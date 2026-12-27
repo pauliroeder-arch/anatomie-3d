@@ -190,7 +190,9 @@ test("Quiz: keine Karte mit „Ausblenden“", { timeout: 120_000 }, async (t) =
 
 test("Langer Text: Die Knöpfe kleben beim Ziehen am sichtbaren Rand und stehen voll geöffnet unter der Innervation", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, 393, 852);
-  await waehle(seite, "sternothyroideus-r"); // sein Text ist länger als das Blatt hoch
+  // der längste Text ist länger als das Blatt hoch
+  const laengster = await seite.evaluate(() => window.__atlas.daten.strukturen.filter((s) => s.typ === "muskel" && s.id.endsWith("-r")).map((s) => [(s.kern ?? []).join("").length, s.id]).sort((a, b) => b[0] - a[0])[0][1]);
+  await waehle(seite, laengster);
   await seite.locator("#karte .karte-aktionen.klebt").waitFor();
   // Abstand der Knöpfe zum sichtbaren unteren Rand (beim Ziehen schneidet clip-path das Blatt dort ab)
   const lage = () => seite.evaluate(() => {

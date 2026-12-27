@@ -53,10 +53,24 @@ export function schluessel(struktur) {
   return `${struktur.typ}:${struktur.latein}`;
 }
 
+/** Muskelteile auf Deutsch: „langer Kopf vom Bizeps“ → „caput longum bizeps“, „oberer Trapezius“ → „trapezius pars descendens“. */
+const KOPF = { lang: "longum", kurz: "breve", seitlich: "laterale", aeusser: "laterale", lateral: "laterale", inner: "mediale", medial: "mediale" };
+const ANTEIL = {
+  trapez: { ober: "descendens", absteigend: "descendens", mittler: "transversa", quer: "transversa", unter: "ascendens", aufsteigend: "ascendens" },
+  delt: { vorder: "clavicularis", mittler: "acromialis", hinter: "spinalis" },
+};
+const DEUTSCHER_KOPF = new RegExp(`\\b(${Object.keys(KOPF).join("|")})e?[rn]? (?:(bi[cz]eps|tri[cz]eps)kopf|kopf\\b(?: (?:vom|von|des)\\b)?(?: (?:m|musculus)\\b)?)`);
+const DEUTSCHER_TEIL = /\b(ober|mittler|unter|quer|vorder|hinter|absteigend|aufsteigend)e[rn]? (?:(?:an)?teil (?:vom|von|des) )?(?:(?:m|musculus) )?(trapez|delt)(?:ius|muskels?|amuskels?|oideus|a)?\b/;
+const teileDeutsch = (text) => (/zeps|kopf|trapez|delt|caput|pars/.test(text) ? text
+  .replace(/\b(bi|tri|quadri)zeps/g, "$1ceps")
+  .replace(DEUTSCHER_KOPF, (_, wie, stamm) => `caput ${KOPF[wie]}${stamm ? ` ${stamm}` : ""}`)
+  .replace(DEUTSCHER_TEIL, (ganz, wie, muskel) => (ANTEIL[muskel][wie] ? `${muskel === "delt" ? "deltoideus" : "trapezius"} pars ${ANTEIL[muskel][wie]}` : ganz))
+  .replace(/\b((?:caput|pars) \w+) (?:vom|von|des)\b/, "$1") : text);
+
 /** Vergleichsform: normalisiert, ohne „rechts“/„links“, ohne Artikel vorn, ohne Vorsatz („M.“, „Lig.“ …); Zahlen
  *  einheitlich und hinten („vierter Lendenwirbel“, „4. Lendenwirbel“, „Lendenwirbel IV“). */
 export function namensform(text) {
-  const woerter = normalisiere(zahlenGleich(text)).split(" ").filter((wort) => wort && !SEITEN.has(wort));
+  const woerter = teileDeutsch(normalisiere(zahlenGleich(text))).split(" ").filter((wort) => wort && !SEITEN.has(wort));
   if (woerter.length > 1 && ARTIKEL.has(woerter[0])) woerter.shift();
   if (woerter.length > 1 && istZahl(woerter[0]) && !istZahl(woerter[1])) woerter.push(woerter.shift());
   if (woerter.length > 1 && lagewort(woerter[0]) !== woerter[0]) woerter.push(woerter.shift()); // „medialer Meniskus“ wie „Meniscus medialis“
@@ -68,11 +82,20 @@ export function grenze(laenge) {
   return laenge <= 8 ? 1 : 2;
 }
 
+/** Andere Reihenfolgen für einen Muskelteil: „Trapezius descendens“, „Pars descendens des Trapezius“, „Caput longum des Biceps“. */
+function teilnamen(name) {
+  const [, stamm, art, teil] = /^(.+?) (pars|caput) (.+)$/.exec(name) ?? [];
+  if (!teil) return [];
+  const kurz = /^(?:bi|tri)ceps/.exec(stamm)?.[0];
+  return [`${stamm} ${teil}`, `${art} ${teil} ${stamm}`, ...(kurz ? [`${kurz} ${art} ${teil}`, `${art} ${teil} ${kurz}`] : [])];
+}
+
 /** Kurznamen und Synonyme einer Struktur, ohne die ungenauen Suchwörter. */
-export const beinamen = (struktur) => [...(struktur?.suchbegriffe ?? []), ...(struktur?.stichworte ?? [])];
+export const beinamen = (struktur) => [...(struktur?.suchbegriffe ?? []), ...(struktur?.stichworte ?? []), ...(struktur?.jede ?? [])];
 
 /** Namen je Schlüssel, alle Namen flach und Gruppen (Suchbegriffe, die mehreren Strukturen derselben Art gehören).
- *  Ein Stichwort der Suche („großer Gesäßmuskel“, „Peroneus longus“) gilt als Name, wenn es nur eine Struktur meint. */
+ *  Ein Stichwort der Suche („großer Gesäßmuskel“, „Peroneus longus“) gilt als Name, wenn es nur eine Struktur meint; was in
+ *  `jede` steht („Innenband“ am Knie und am Sprunggelenk), gilt bei jeder davon. */
 export function baueNamen(strukturen) {
   const eigene = new Map();
   const begriffe = new Map(); // namensform → Map(schluessel → typ)
@@ -83,7 +106,7 @@ export function baueNamen(strukturen) {
     for (const text of [struktur.latein, struktur.deutsch]) {
       const name = namensform(text);
       if (name) eigene.get(key).add(name);
-      if (name && struktur.typ === "muskel") eigene.get(key).add(name.replace(/ (?:pars|caput) /, " ")); // „Trapezius descendens“
+      if (name && struktur.typ === "muskel") for (const n of teilnamen(name)) eigene.get(key).add(n);
       if (name.startsWith("os ") && (struktur.typ === "knochen" || struktur.typ === "teil")) eigene.get(key).add(name.slice(3)); // „Lunatum“
     }
     for (const begriff of struktur.suchbegriffe ?? []) {
@@ -92,6 +115,7 @@ export function baueNamen(strukturen) {
       if (!begriffe.has(name)) begriffe.set(name, new Map());
       begriffe.get(name).set(key, struktur.typ);
     }
+    for (const begriff of struktur.jede ?? []) eigene.get(key).add(namensform(begriff));
     for (const begriff of struktur.stichworte ?? []) {
       const name = namensform(begriff);
       if (name) stichworte.set(name, (stichworte.get(name) ?? new Set()).add(key));

@@ -3852,7 +3852,10 @@
    "suchbegriffe": [],
    "im_skript": false,
    "stichworte": [
-    "Coccyx"
+    "Coccyx",
+    "Os coccygeum",
+    "Kuckucksbein",
+    "Schwanzbein"
    ]
   },
   {
@@ -4187,7 +4190,10 @@
     "doccheck-kniegelenk"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Oberschenkelbein"
+   ]
   },
   {
    "id": "femur-l",
@@ -4241,7 +4247,10 @@
     "doccheck-kniegelenk"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Oberschenkelbein"
+   ]
   },
   {
    "id": "patella-r",
@@ -4491,7 +4500,11 @@
     "doccheck-chopart"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rollbein",
+    "Astragalus"
+   ]
   },
   {
    "id": "talus-l",
@@ -4525,7 +4538,11 @@
     "doccheck-chopart"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Rollbein",
+    "Astragalus"
+   ]
   },
   {
    "id": "calcaneus-r",
@@ -6253,7 +6270,10 @@
     "doccheck-art-cubiti"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Os humeri"
+   ]
   },
   {
    "id": "humerus-l",
@@ -6301,7 +6321,10 @@
     "doccheck-art-cubiti"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Os humeri"
+   ]
   },
   {
    "id": "radius-r",
@@ -6488,7 +6511,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Skaphoid"
+   ]
   },
   {
    "id": "os-scaphoideum-l",
@@ -6519,7 +6545,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Skaphoid"
+   ]
   },
   {
    "id": "os-lunatum-r",
@@ -6733,7 +6762,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trapezoid"
+   ]
   },
   {
    "id": "os-trapezoideum-l",
@@ -6757,7 +6789,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trapezoid"
+   ]
   },
   {
    "id": "os-capitatum-r",
@@ -7867,7 +7902,8 @@
    ],
    "im_skript": true,
    "stichworte": [
-    "HWK 1"
+    "HWK 1",
+    "Nicker"
    ],
    "alltag": [
     "Schleudertrauma"
@@ -7910,7 +7946,9 @@
    ],
    "im_skript": true,
    "stichworte": [
-    "HWK 2"
+    "HWK 2",
+    "Epistropheus",
+    "Dreher"
    ],
    "alltag": [
     "Schleudertrauma"
@@ -9450,7 +9488,10 @@
     "Wangenbein",
     "Os jugale"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Backenknochen"
+   ]
   },
   {
    "id": "os-zygomaticum-l",
@@ -9473,7 +9514,10 @@
     "Wangenbein",
     "Os jugale"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Backenknochen"
+   ]
   },
   {
    "id": "os-nasale-r",
@@ -10352,7 +10396,10 @@
      "obliquus-internus-abdominis-r",
      "transversus-abdominis-r"
     ]
-   }
+   },
+   "stichworte": [
+    "vorderer oberer Darmbeinstachel"
+   ]
   },
   {
    "id": "spina-iliaca-anterior-superior-l",
@@ -10396,7 +10443,10 @@
      "obliquus-internus-abdominis-l",
      "transversus-abdominis-l"
     ]
-   }
+   },
+   "stichworte": [
+    "vorderer oberer Darmbeinstachel"
+   ]
   },
   {
    "id": "spina-iliaca-anterior-inferior",
@@ -10437,7 +10487,10 @@
     "U": [
      "rectus-femoris-r"
     ]
-   }
+   },
+   "stichworte": [
+    "vorderer unterer Darmbeinstachel"
+   ]
   },
   {
    "id": "spina-iliaca-anterior-inferior-l",
@@ -10478,7 +10531,10 @@
     "U": [
      "rectus-femoris-l"
     ]
-   }
+   },
+   "stichworte": [
+    "vorderer unterer Darmbeinstachel"
+   ]
   },
   {
    "id": "spina-iliaca-posterior-superior",
@@ -10513,7 +10569,10 @@
    "suchbegriffe": [
     "SIPS"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "hinterer oberer Darmbeinstachel"
+   ]
   },
   {
    "id": "spina-iliaca-posterior-superior-l",
@@ -10548,7 +10607,10 @@
    "suchbegriffe": [
     "SIPS"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "hinterer oberer Darmbeinstachel"
+   ]
   },
   {
    "id": "spina-iliaca-posterior-inferior",
@@ -10583,7 +10645,10 @@
    "suchbegriffe": [
     "SIPI"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "hinterer unterer Darmbeinstachel"
+   ]
   },
   {
    "id": "spina-iliaca-posterior-inferior-l",
@@ -10618,7 +10683,10 @@
    "suchbegriffe": [
     "SIPI"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "hinterer unterer Darmbeinstachel"
+   ]
   },
   {
    "id": "linea-glutea-anterior",
@@ -10888,7 +10956,10 @@
     "U": [
      "iliacus-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Darmbeingrube"
+   ]
   },
   {
    "id": "fossa-iliaca-l",
@@ -10926,7 +10997,10 @@
     "U": [
      "iliacus-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Darmbeingrube"
+   ]
   },
   {
    "id": "facies-auricularis",
@@ -11244,7 +11318,10 @@
      "gemellus-superior-r",
      "coccygeus-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Sitzbeinstachel"
+   ]
   },
   {
    "id": "spina-ischiadica-l",
@@ -11284,7 +11361,10 @@
      "gemellus-superior-l",
      "coccygeus-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Sitzbeinstachel"
+   ]
   },
   {
    "id": "incisura-ischiadica-major",
@@ -12348,7 +12428,11 @@
      "obturatorius-internus-r",
      "obturatorius-externus-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Hüftloch",
+    "Foramen obturatorium"
+   ]
   },
   {
    "id": "foramen-obturatum-l",
@@ -12402,7 +12486,11 @@
      "obturatorius-internus-l",
      "obturatorius-externus-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Hüftloch",
+    "Foramen obturatorium"
+   ]
   },
   {
    "id": "caput-femoris",
@@ -12666,7 +12754,10 @@
      "gluteus-minimus-r",
      "piriformis-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Trochanter major femoris"
+   ]
   },
   {
    "id": "trochanter-major-l",
@@ -12712,7 +12803,10 @@
      "gluteus-minimus-l",
      "piriformis-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Trochanter major femoris"
+   ]
   },
   {
    "id": "trochanter-major-spitze",
@@ -12948,7 +13042,10 @@
     "wikipedia-oberschenkelknochen"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trochanter minor femoris"
+   ]
   },
   {
    "id": "trochanter-minor-l",
@@ -12982,7 +13079,10 @@
     "wikipedia-oberschenkelknochen"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Trochanter minor femoris"
+   ]
   },
   {
    "id": "linea-intertrochanterica",
@@ -14039,7 +14139,10 @@
      "semitendinosus-r",
      "semimembranosus-r"
     ]
-   }
+   },
+   "stichworte": [
+    "mediale Tibiakondyle"
+   ]
   },
   {
    "id": "condylus-medialis-tibiae-l",
@@ -14080,7 +14183,10 @@
      "semitendinosus-l",
      "semimembranosus-l"
     ]
-   }
+   },
+   "stichworte": [
+    "mediale Tibiakondyle"
+   ]
   },
   {
    "id": "condylus-lateralis-tibiae",
@@ -14619,7 +14725,8 @@
    "stichworte": [
     "Knöchel",
     "Malleolus",
-    "Schienbeinknöchel"
+    "Schienbeinknöchel",
+    "Malleolus medialis tibiae"
    ]
   },
   {
@@ -14657,7 +14764,8 @@
    "stichworte": [
     "Knöchel",
     "Malleolus",
-    "Schienbeinknöchel"
+    "Schienbeinknöchel",
+    "Malleolus medialis tibiae"
    ]
   },
   {
@@ -14770,7 +14878,8 @@
     ]
    },
    "stichworte": [
-    "Fibulaköpfchen"
+    "Fibulaköpfchen",
+    "Fibulakopf"
    ]
   },
   {
@@ -14819,7 +14928,8 @@
     ]
    },
    "stichworte": [
-    "Fibulaköpfchen"
+    "Fibulaköpfchen",
+    "Fibulakopf"
    ]
   },
   {
@@ -15175,7 +15285,10 @@
      "soleus-r",
      "plantaris-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Fersenbeinhöcker"
+   ]
   },
   {
    "id": "tuber-calcanei-l",
@@ -15222,7 +15335,10 @@
      "soleus-l",
      "plantaris-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Fersenbeinhöcker"
+   ]
   },
   {
    "id": "sustentaculum-tali",
@@ -17113,7 +17229,11 @@
     "doccheck-scapula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Glenoid",
+    "Schultergelenkpfanne"
+   ]
   },
   {
    "id": "cavitas-glenoidalis-l",
@@ -17146,7 +17266,11 @@
     "doccheck-scapula"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Glenoid",
+    "Schultergelenkpfanne"
+   ]
   },
   {
    "id": "tuberculum-supraglenoidale",
@@ -17260,7 +17384,10 @@
     "U": [
      "triceps-brachii-caput-longum-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Tuberculum infraglenoidale scapulae"
+   ]
   },
   {
    "id": "tuberculum-infraglenoidale-l",
@@ -17298,7 +17425,10 @@
     "U": [
      "triceps-brachii-caput-longum-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Tuberculum infraglenoidale scapulae"
+   ]
   },
   {
    "id": "margo-medialis-scapulae",
@@ -17961,7 +18091,10 @@
     "wikipedia-oberarmknochen"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Collum anatomicum humeri"
+   ]
   },
   {
    "id": "collum-anatomicum-l",
@@ -17994,7 +18127,10 @@
     "wikipedia-oberarmknochen"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Collum anatomicum humeri"
+   ]
   },
   {
    "id": "collum-chirurgicum",
@@ -18258,7 +18394,10 @@
     "A": [
      "latissimus-dorsi-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Sulcus bicipitalis"
+   ]
   },
   {
    "id": "sulcus-intertubercularis-l",
@@ -18300,7 +18439,10 @@
     "A": [
      "latissimus-dorsi-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Sulcus bicipitalis"
+   ]
   },
   {
    "id": "crista-tuberculi-majoris",
@@ -18338,7 +18480,10 @@
     "A": [
      "pectoralis-major-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Crista tuberculi majoris humeri"
+   ]
   },
   {
    "id": "crista-tuberculi-majoris-l",
@@ -18376,7 +18521,10 @@
     "A": [
      "pectoralis-major-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Crista tuberculi majoris humeri"
+   ]
   },
   {
    "id": "crista-tuberculi-minoris",
@@ -18416,7 +18564,10 @@
      "latissimus-dorsi-r",
      "coracobrachialis-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Crista tuberculi minoris humeri"
+   ]
   },
   {
    "id": "crista-tuberculi-minoris-l",
@@ -18456,7 +18607,10 @@
      "latissimus-dorsi-l",
      "coracobrachialis-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Crista tuberculi minoris humeri"
+   ]
   },
   {
    "id": "tuberositas-deltoidea",
@@ -18496,7 +18650,10 @@
      "deltoideus-acromialis-r",
      "deltoideus-spinalis-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Tuberositas deltoidea humeri"
+   ]
   },
   {
    "id": "tuberositas-deltoidea-l",
@@ -18536,7 +18693,10 @@
      "deltoideus-acromialis-l",
      "deltoideus-spinalis-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Tuberositas deltoidea humeri"
+   ]
   },
   {
    "id": "epicondylus-medialis-humeri",
@@ -19103,7 +19263,10 @@
      "biceps-brachii-caput-longum-r",
      "biceps-brachii-caput-breve-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Speichenbeule"
+   ]
   },
   {
    "id": "tuberositas-radii-l",
@@ -19142,7 +19305,10 @@
      "biceps-brachii-caput-longum-l",
      "biceps-brachii-caput-breve-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Speichenbeule"
+   ]
   },
   {
    "id": "processus-styloideus-radii",
@@ -19266,7 +19432,10 @@
      "triceps-brachii-caput-mediale-r",
      "anconeus-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Hakenfortsatz"
+   ]
   },
   {
    "id": "olecranon-l",
@@ -19312,7 +19481,10 @@
      "triceps-brachii-caput-mediale-l",
      "anconeus-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Hakenfortsatz"
+   ]
   },
   {
    "id": "processus-coronoideus",
@@ -19507,7 +19679,11 @@
     "wikipedia-ulna"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ulnakopf",
+    "Ulnaköpfchen"
+   ]
   },
   {
    "id": "caput-ulnae-l",
@@ -19540,7 +19716,11 @@
     "wikipedia-ulna"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ulnakopf",
+    "Ulnaköpfchen"
+   ]
   },
   {
    "id": "processus-styloideus-ulnae",
@@ -19895,7 +20075,13 @@
     "wikipedia-brustkorb"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Sternalwinkel",
+    "Angulus Ludovici",
+    "Ludwig-Winkel",
+    "Louis-Winkel"
+   ]
   },
   {
    "id": "processus-mastoideus",
@@ -21352,7 +21538,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "äußerer Hüftlochmuskel"
+   ]
   },
   {
    "id": "obturatorius-externus-l",
@@ -21385,7 +21574,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "äußerer Hüftlochmuskel"
+   ]
   },
   {
    "id": "pectineus-r",
@@ -22674,7 +22866,8 @@
    "suchbegriffe": [],
    "im_skript": true,
    "stichworte": [
-    "langer Großzehenstrecker"
+    "langer Großzehenstrecker",
+    "Musculus extensor hallucis proprius"
    ]
   },
   {
@@ -22710,7 +22903,8 @@
    "suchbegriffe": [],
    "im_skript": true,
    "stichworte": [
-    "langer Großzehenstrecker"
+    "langer Großzehenstrecker",
+    "Musculus extensor hallucis proprius"
    ]
   },
   {
@@ -23705,7 +23899,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Großzehenbeuger"
+   ]
   },
   {
    "id": "flexor-hallucis-brevis-l",
@@ -23739,7 +23936,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kurzer Großzehenbeuger"
+   ]
   },
   {
    "id": "adductor-hallucis-r",
@@ -23772,7 +23972,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Großzehenadduktor"
+   ]
   },
   {
    "id": "adductor-hallucis-l",
@@ -23805,7 +24008,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Großzehenadduktor"
+   ]
   },
   {
    "id": "flexor-digitorum-brevis-r",
@@ -24379,6 +24585,10 @@
    "aussehen": "sehne",
    "alltag": [
     "Achillessehnenriss"
+   ],
+   "stichworte": [
+    "Tendo calcanei",
+    "Tendo Achillis"
    ]
   },
   {
@@ -24415,6 +24625,10 @@
    "aussehen": "sehne",
    "alltag": [
     "Achillessehnenriss"
+   ],
+   "stichworte": [
+    "Tendo calcanei",
+    "Tendo Achillis"
    ]
   },
   {
@@ -24758,7 +24972,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "großer Rhomboidmuskel"
+   ]
   },
   {
    "id": "rhomboideus-major-l",
@@ -24791,7 +25008,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "großer Rhomboidmuskel"
+   ]
   },
   {
    "id": "rhomboideus-minor-r",
@@ -24824,7 +25044,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kleiner Rhomboidmuskel"
+   ]
   },
   {
    "id": "rhomboideus-minor-l",
@@ -24857,7 +25080,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kleiner Rhomboidmuskel"
+   ]
   },
   {
    "id": "levator-scapulae-r",
@@ -24956,7 +25182,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "vorderer Sägezahnmuskel"
+   ]
   },
   {
    "id": "serratus-anterior-l",
@@ -24989,7 +25218,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "vorderer Sägezahnmuskel"
+   ]
   },
   {
    "id": "pectoralis-minor-r",
@@ -25022,7 +25254,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kleiner Brustmuskel"
+   ]
   },
   {
    "id": "pectoralis-minor-l",
@@ -25055,7 +25290,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "kleiner Brustmuskel"
+   ]
   },
   {
    "id": "subclavius-r",
@@ -25681,7 +25919,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "großer Rundmuskel"
+   ]
   },
   {
    "id": "teres-major-l",
@@ -25715,7 +25956,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "großer Rundmuskel"
+   ]
   },
   {
    "id": "latissimus-dorsi-r",
@@ -25748,7 +25992,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Hustenmuskel"
+   ]
   },
   {
    "id": "latissimus-dorsi-l",
@@ -25781,7 +26028,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Hustenmuskel"
+   ]
   },
   {
    "id": "pectoralis-major-r",
@@ -26416,7 +26666,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ellenbogenhöckermuskel"
+   ]
   },
   {
    "id": "anconeus-l",
@@ -26449,7 +26702,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Ellenbogenhöckermuskel"
+   ]
   },
   {
    "id": "pronator-teres-r",
@@ -26548,7 +26804,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "radialer Handbeuger"
+   ]
   },
   {
    "id": "flexor-carpi-radialis-l",
@@ -26581,7 +26840,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "radialer Handbeuger"
+   ]
   },
   {
    "id": "palmaris-longus-r",
@@ -26746,7 +27008,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus perforatus"
+   ]
   },
   {
    "id": "flexor-digitorum-superficialis-l",
@@ -26779,7 +27044,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus perforatus"
+   ]
   },
   {
    "id": "flexor-digitorum-profundus-r",
@@ -26813,7 +27081,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus perforans"
+   ]
   },
   {
    "id": "flexor-digitorum-profundus-l",
@@ -26847,7 +27118,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus perforans"
+   ]
   },
   {
    "id": "flexor-pollicis-longus-r",
@@ -26946,7 +27220,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "quadratischer Einwärtsdreher"
+   ]
   },
   {
    "id": "pronator-quadratus-l",
@@ -26979,7 +27256,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "quadratischer Einwärtsdreher"
+   ]
   },
   {
    "id": "brachioradialis-r",
@@ -27078,7 +27358,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer radialer Handstrecker"
+   ]
   },
   {
    "id": "extensor-carpi-radialis-longus-l",
@@ -27111,7 +27394,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "langer radialer Handstrecker"
+   ]
   },
   {
    "id": "extensor-carpi-radialis-brevis-r",
@@ -27148,6 +27434,9 @@
    "alltag": [
     "Tennisarm",
     "Tennisellenbogen"
+   ],
+   "stichworte": [
+    "kurzer radialer Handstrecker"
    ]
   },
   {
@@ -27185,6 +27474,9 @@
    "alltag": [
     "Tennisarm",
     "Tennisellenbogen"
+   ],
+   "stichworte": [
+    "kurzer radialer Handstrecker"
    ]
   },
   {
@@ -27218,7 +27510,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus extensor digitorum communis"
+   ]
   },
   {
    "id": "extensor-digitorum-l",
@@ -27251,7 +27546,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus extensor digitorum communis"
+   ]
   },
   {
    "id": "extensor-digiti-minimi-r",
@@ -27284,7 +27582,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus extensor digiti minimi proprius"
+   ]
   },
   {
    "id": "extensor-digiti-minimi-l",
@@ -27317,7 +27618,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus extensor digiti minimi proprius"
+   ]
   },
   {
    "id": "extensor-carpi-ulnaris-r",
@@ -27680,7 +27984,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus extensor indicis proprius"
+   ]
   },
   {
    "id": "extensor-indicis-l",
@@ -27713,7 +28020,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Musculus extensor indicis proprius"
+   ]
   },
   {
    "id": "abductor-pollicis-brevis-r",
@@ -27946,7 +28256,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Daumenadduktor"
+   ]
   },
   {
    "id": "adductor-pollicis-l",
@@ -27979,7 +28292,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Daumenadduktor"
+   ]
   },
   {
    "id": "abductor-digiti-minimi-manus-r",
@@ -28622,7 +28938,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "querer Bauchmuskel"
+   ]
   },
   {
    "id": "transversus-abdominis-l",
@@ -28657,7 +28976,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "querer Bauchmuskel"
+   ]
   },
   {
    "id": "quadratus-lumborum-r",
@@ -29447,7 +29769,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "äußere Zwischenrippenmuskeln"
+   ]
   },
   {
    "id": "intercostales-externi-l",
@@ -29480,7 +29805,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "äußere Zwischenrippenmuskeln"
+   ]
   },
   {
    "id": "intercostales-interni-r",
@@ -29935,7 +30263,10 @@
     "os-hyoideum"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Musculus biventer mandibulae"
+   ]
   },
   {
    "id": "digastricus-l",
@@ -29974,7 +30305,10 @@
     "os-hyoideum"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Musculus biventer mandibulae"
+   ]
   },
   {
    "id": "stylohyoideus-r",
@@ -31755,7 +32089,8 @@
    "suchbegriffe": [],
    "im_skript": false,
    "stichworte": [
-    "Zwischendornmuskeln"
+    "Zwischendornmuskeln",
+    "Musculus interspinalis"
    ]
   },
   {
@@ -31807,7 +32142,8 @@
    "suchbegriffe": [],
    "im_skript": false,
    "stichworte": [
-    "Zwischendornmuskeln"
+    "Zwischendornmuskeln",
+    "Musculus interspinalis"
    ]
   },
   {
@@ -31849,7 +32185,10 @@
     "vertebra-l5"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Musculus intertransversarius"
+   ]
   },
   {
    "id": "intertransversarii-l",
@@ -31890,7 +32229,10 @@
     "vertebra-l5"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Musculus intertransversarius"
+   ]
   },
   {
    "id": "levatores-costarum-r",
@@ -37088,7 +37430,10 @@
     "Gelenklippe der Hüfte"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "Labrum acetabulare"
+   ]
   },
   {
    "id": "labrum-acetabuli-l",
@@ -37115,7 +37460,10 @@
     "Gelenklippe der Hüfte"
    ],
    "im_skript": true,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "stichworte": [
+    "Labrum acetabulare"
+   ]
   },
   {
    "id": "lig-patellae-r",
@@ -37433,9 +37781,12 @@
     "capsula-genus-r"
    ],
    "stichworte": [
-    "inneres Kollateralband",
+    "inneres Kollateralband"
+   ],
+   "jede": [
     "Innenband",
-    "Innenbänder"
+    "Innenbänder",
+    "Ligamentum collaterale mediale"
    ]
   },
   {
@@ -37480,9 +37831,12 @@
     "capsula-genus-l"
    ],
    "stichworte": [
-    "inneres Kollateralband",
+    "inneres Kollateralband"
+   ],
+   "jede": [
     "Innenband",
-    "Innenbänder"
+    "Innenbänder",
+    "Ligamentum collaterale mediale"
    ]
   },
   {
@@ -37527,6 +37881,9 @@
    ],
    "stichworte": [
     "äußeres Kollateralband",
+    "Ligamentum collaterale laterale"
+   ],
+   "jede": [
     "Außenband",
     "Außenbänder"
    ]
@@ -37573,6 +37930,9 @@
    ],
    "stichworte": [
     "äußeres Kollateralband",
+    "Ligamentum collaterale laterale"
+   ],
+   "jede": [
     "Außenband",
     "Außenbänder"
    ]
@@ -38234,7 +38594,10 @@
     "Hoffa"
    ],
    "im_skript": true,
-   "aussehen": "fett"
+   "aussehen": "fett",
+   "stichworte": [
+    "Hoffa'scher Fettkörper"
+   ]
   },
   {
    "id": "corpus-adiposum-infrapatellare-l",
@@ -38259,7 +38622,10 @@
     "Hoffa"
    ],
    "im_skript": true,
-   "aussehen": "fett"
+   "aussehen": "fett",
+   "stichworte": [
+    "Hoffa'scher Fettkörper"
+   ]
   },
   {
    "id": "membrana-interossea-cruris-r",
@@ -38367,7 +38733,10 @@
     "Lig. tibiofibulare posterius"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "tibiofibulare Syndesmose"
+   ]
   },
   {
    "id": "syndesmosis-tibiofibularis-l",
@@ -38397,7 +38766,10 @@
     "Lig. tibiofibulare posterius"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "tibiofibulare Syndesmose"
+   ]
   },
   {
    "id": "lig-talofibulare-anterius-r",
@@ -38566,7 +38938,8 @@
    "aussehen": "band",
    "stichworte": [
     "Außenband",
-    "Außenbänder"
+    "Außenbänder",
+    "Ligamentum fibulocalcaneare"
    ]
   },
   {
@@ -38598,7 +38971,8 @@
    "aussehen": "band",
    "stichworte": [
     "Außenband",
-    "Außenbänder"
+    "Außenbänder",
+    "Ligamentum fibulocalcaneare"
    ]
   },
   {
@@ -38631,9 +39005,10 @@
    "aussehen": "band",
    "kapsel": "verwachsen",
    "kapseln": [],
-   "stichworte": [
+   "jede": [
     "Innenband",
-    "Innenbänder"
+    "Innenbänder",
+    "Ligamentum collaterale mediale"
    ]
   },
   {
@@ -38666,9 +39041,10 @@
    "aussehen": "band",
    "kapsel": "verwachsen",
    "kapseln": [],
-   "stichworte": [
+   "jede": [
     "Innenband",
-    "Innenbänder"
+    "Innenbänder",
+    "Ligamentum collaterale mediale"
    ]
   },
   {
@@ -39035,7 +39411,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Ligamentum metatarseum transversum profundum"
+   ]
   },
   {
    "id": "lig-metatarsale-transversum-profundum-l",
@@ -39069,7 +39448,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Ligamentum metatarseum transversum profundum"
+   ]
   },
   {
    "id": "ligg-collateralia-r",
@@ -40841,7 +41223,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "PLL"
+   ]
   },
   {
    "id": "ligg-flava",
@@ -40980,6 +41365,9 @@
    "aussehen": "faserknorpel",
    "alltag": [
     "Bandscheibenvorfall"
+   ],
+   "stichworte": [
+    "Discus intervertebralis"
    ]
   },
   {
@@ -41004,7 +41392,10 @@
     "Strahlenband des Rippenkopfes"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Ligamentum capituli costae radiatum"
+   ]
   },
   {
    "id": "lig-capitis-costae-radiatum-l",
@@ -41028,7 +41419,10 @@
     "Strahlenband des Rippenkopfes"
    ],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "Ligamentum capituli costae radiatum"
+   ]
   },
   {
    "id": "lig-costotransversarium-r",
@@ -59836,7 +60230,10 @@
     "Schilddrüse",
     "Thyreoidea"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Thyroidea"
+   ]
   },
   {
    "id": "pharynx",
@@ -60102,7 +60499,10 @@
     "Parotis",
     "Speicheldrüse"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Glandula parotis"
+   ]
   },
   {
    "id": "glandula-parotidea-l",
@@ -60133,7 +60533,10 @@
     "Parotis",
     "Speicheldrüse"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Glandula parotis"
+   ]
   },
   {
    "id": "glandula-submandibularis-r",

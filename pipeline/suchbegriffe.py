@@ -2,7 +2,8 @@
 
 Je Eintrag Begriffe und die Strukturen, die sie meinen. Sie stehen im Feld `stichworte`: Die Suche findet damit, und wer beim
 Üben „großer Gesäßmuskel“ antwortet, hat recht, solange der Begriff nur diese eine Struktur meint (`baueNamen` in
-app/js/pruefen.js). Mit `nur_suche = true` („Kaumuskel“ für den M. masseter) kommen sie ins Feld `sucheauch`, das nur die Suche liest. Der linke Zwilling (-r → -l, Punkte:
+app/js/pruefen.js). Mit `nur_suche = true` („Kaumuskel“ für den M. masseter) kommen sie ins Feld `sucheauch`, das nur die Suche liest. Mit `jede = true` („Innenband“ am Knie und am Sprunggelenk) kommen sie ins Feld `jede`:
+Der Begriff ist für jede der Strukturen ein voller Name. Der linke Zwilling (-r → -l, Punkte:
 Endung -l) bekommt die Begriffe mit. Mit `kein_name = true` („Tennisarm“) kommen sie ins Feld `alltag`: Der Begriff führt zur
 Struktur, ist aber nicht ihr Name, und die Vorschlagsliste schreibt ihn deshalb dazu.
 """
@@ -22,10 +23,11 @@ class Begriff:
     quelle: str = ""
     kein_name: bool = False
     nur_suche: bool = False
+    jede: bool = False
 
 
-FELDER = ("stichworte", "sucheauch", "alltag")
-_TYPEN = {"ids": list, "texte": list, "quelle": str, "kein_name": bool, "nur_suche": bool}
+FELDER = ("stichworte", "jede", "sucheauch", "alltag")
+_TYPEN = {"ids": list, "texte": list, "quelle": str, "kein_name": bool, "nur_suche": bool, "jede": bool}
 
 
 def lade_suchbegriffe(pfad: str | Path) -> list[Begriff]:
@@ -72,5 +74,5 @@ def ergaenze_suchbegriffe(strukturen: list[dict[str, Any]], begriffe: list[Begri
                     if text in vorhanden:
                         fehler.append(f"Suchbegriff „{text}“ steht bei „{ziel}“ schon")
                     else:
-                        struktur.setdefault("alltag" if b.kein_name else "sucheauch" if b.nur_suche else "stichworte", []).append(text)
+                        struktur.setdefault("alltag" if b.kein_name else "sucheauch" if b.nur_suche else "jede" if b.jede else "stichworte", []).append(text)
     return fehler

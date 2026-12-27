@@ -12,6 +12,7 @@
 #            führt („Tennisarm“). Er kommt ins Feld `alltag`; die Vorschlagsliste schreibt dazu, warum der Treffer kommt.
 # nur_suche  true, wenn der Begriff zu ungenau für eine Antwort ist: eine Gruppe („Kaumuskel“), ein Teil („M. vocalis“) oder eine
 #            Umschreibung („Stimmritzenöffner“).
+# jede       true, wenn der Begriff für jede der Strukturen ein voller Name ist („Innenband“ am Knie und am Sprunggelenk).
 
 # ================================================================ Muskeln: Bein
 
@@ -476,14 +477,21 @@ texte = ["äußeres Kollateralband"]
 quelle = "DC Ligamentum collaterale fibulare"
 
 [[begriff]]
-ids = ["lig-collaterale-fibulare-r", "lig-talofibulare-anterius-r", "lig-talofibulare-posterius-r", "lig-calcaneofibulare-r"]
+ids = ["lig-collaterale-fibulare-r"]
 texte = ["Außenband", "Außenbänder"]
-quelle = "DC Ligamentum collaterale fibulare, WP Oberes Sprunggelenk"
+quelle = "DC Ligamentum collaterale fibulare"
+jede = true
+
+[[begriff]]
+ids = ["lig-talofibulare-anterius-r", "lig-talofibulare-posterius-r", "lig-calcaneofibulare-r"]
+texte = ["Außenband", "Außenbänder"]
+quelle = "WP Oberes Sprunggelenk"
 
 [[begriff]]
 ids = ["lig-collaterale-tibiale-r", "lig-deltoideum-r"]
 texte = ["Innenband", "Innenbänder"]
 quelle = "DC Ligamentum collaterale tibiale, ZF"
+jede = true
 
 [[begriff]]
 ids = ["aponeurosis-plantaris-r"]
@@ -975,3 +983,378 @@ nur_suche = true
 ids = ["arytenoideus-transversus"]
 texte = ["Musculus arytaenoideus transversus"]
 quelle = "DC Musculus arytaenoideus transversus"
+
+# ================================================================ Weitere Synonyme aus dem Abgleich mit dem DocCheck Flexikon (27.12.2026)
+
+# Muskeln
+
+[[begriff]]
+ids = ["intercostales-externi-r"]
+texte = ["äußere Zwischenrippenmuskeln"]
+quelle = "DC Musculi intercostales externi"
+
+[[begriff]]
+ids = ["pectoralis-minor-r"]
+texte = ["kleiner Brustmuskel"]
+quelle = "DC Musculus pectoralis minor"
+
+[[begriff]]
+ids = ["adductor-hallucis-r"]
+texte = ["Großzehenadduktor"]
+quelle = "DC Musculus adductor hallucis"
+
+[[begriff]]
+ids = ["adductor-pollicis-r"]
+texte = ["Daumenadduktor"]
+quelle = "DC Musculus adductor pollicis"
+
+[[begriff]]
+ids = ["anconeus-r"]
+texte = ["Ellenbogenhöckermuskel"]
+quelle = "DC Musculus anconeus"
+
+[[begriff]]
+ids = ["digastricus-r"]
+texte = ["Musculus biventer mandibulae"]
+quelle = "DC Musculus digastricus"
+
+[[begriff]]
+ids = ["extensor-carpi-radialis-brevis-r"]
+texte = ["kurzer radialer Handstrecker"]
+quelle = "DC Musculus extensor carpi radialis brevis"
+
+[[begriff]]
+ids = ["extensor-carpi-radialis-longus-r"]
+texte = ["langer radialer Handstrecker"]
+quelle = "DC Musculus extensor carpi radialis longus"
+
+[[begriff]]
+ids = ["extensor-digiti-minimi-r"]
+texte = ["Musculus extensor digiti minimi proprius"]
+quelle = "DC Musculus extensor digiti minimi"
+
+[[begriff]]
+ids = ["extensor-digitorum-r"]
+texte = ["Musculus extensor digitorum communis"]
+quelle = "DC Musculus extensor digitorum"
+
+[[begriff]]
+ids = ["extensor-hallucis-longus-r"]
+texte = ["Musculus extensor hallucis proprius"]
+quelle = "DC Musculus extensor hallucis longus"
+
+[[begriff]]
+ids = ["extensor-indicis-r"]
+texte = ["Musculus extensor indicis proprius"]
+quelle = "DC Musculus extensor indicis"
+
+[[begriff]]
+ids = ["flexor-carpi-radialis-r"]
+texte = ["radialer Handbeuger"]
+quelle = "DC Musculus flexor carpi radialis"
+
+[[begriff]]
+ids = ["flexor-digitorum-profundus-r"]
+texte = ["Musculus perforans"]
+quelle = "DC Musculus flexor digitorum profundus"
+
+[[begriff]]
+ids = ["flexor-digitorum-superficialis-r"]
+texte = ["Musculus perforatus"]
+quelle = "DC Musculus flexor digitorum superficialis"
+
+[[begriff]]
+ids = ["flexor-hallucis-brevis-r"]
+texte = ["kurzer Großzehenbeuger"]
+quelle = "DC Musculus flexor hallucis brevis"
+
+[[begriff]]
+ids = ["latissimus-dorsi-r"]
+texte = ["Hustenmuskel"]
+quelle = "DC Musculus latissimus dorsi"
+
+[[begriff]]
+ids = ["obturatorius-externus-r"]
+texte = ["äußerer Hüftlochmuskel"]
+quelle = "DC Musculus obturatorius externus"
+
+[[begriff]]
+ids = ["pronator-quadratus-r"]
+texte = ["quadratischer Einwärtsdreher"]
+quelle = "DC Musculus pronator quadratus"
+
+[[begriff]]
+ids = ["rhomboideus-major-r"]
+texte = ["großer Rhomboidmuskel"]
+quelle = "DC Musculus rhomboideus major"
+
+[[begriff]]
+ids = ["rhomboideus-minor-r"]
+texte = ["kleiner Rhomboidmuskel"]
+quelle = "DC Musculus rhomboideus minor"
+
+[[begriff]]
+ids = ["serratus-anterior-r"]
+texte = ["vorderer Sägezahnmuskel"]
+quelle = "DC Musculus serratus anterior"
+
+[[begriff]]
+ids = ["teres-major-r"]
+texte = ["großer Rundmuskel"]
+quelle = "DC Musculus teres major"
+
+[[begriff]]
+ids = ["transversus-abdominis-r"]
+texte = ["querer Bauchmuskel"]
+quelle = "DC Musculus transversus abdominis"
+
+[[begriff]]
+ids = ["interspinales-r"]
+texte = ["Musculus interspinalis"]
+quelle = "DC Musculi interspinales"
+
+[[begriff]]
+ids = ["intertransversarii-r"]
+texte = ["Musculus intertransversarius"]
+quelle = "DC Musculi intertransversarii"
+
+# Knochen und Knochenpunkte
+
+[[begriff]]
+ids = ["angulus-sterni"]
+texte = ["Sternalwinkel", "Angulus Ludovici", "Ludwig-Winkel", "Louis-Winkel"]
+quelle = "DC Angulus sterni"
+
+[[begriff]]
+ids = ["vertebra-c1"]
+texte = ["Nicker"]
+quelle = "DC Atlas"
+
+[[begriff]]
+ids = ["vertebra-c2"]
+texte = ["Epistropheus", "Dreher"]
+quelle = "DC Axis"
+
+[[begriff]]
+ids = ["caput-fibulae"]
+texte = ["Fibulakopf"]
+quelle = "DC Caput fibulae"
+
+[[begriff]]
+ids = ["caput-ulnae"]
+texte = ["Ulnakopf", "Ulnaköpfchen"]
+quelle = "DC Caput ulnae"
+
+[[begriff]]
+ids = ["cavitas-glenoidalis"]
+texte = ["Glenoid", "Schultergelenkpfanne"]
+quelle = "DC Cavitas glenoidalis"
+
+[[begriff]]
+ids = ["os-coccygis"]
+texte = ["Os coccygeum", "Kuckucksbein", "Schwanzbein"]
+quelle = "DC Coccyx"
+
+[[begriff]]
+ids = ["condylus-medialis-tibiae"]
+texte = ["mediale Tibiakondyle"]
+quelle = "DC Condylus medialis tibiae"
+
+[[begriff]]
+ids = ["femur-r"]
+texte = ["Oberschenkelbein"]
+quelle = "DC Femur"
+
+[[begriff]]
+ids = ["humerus-r"]
+texte = ["Os humeri"]
+quelle = "DC Humerus"
+
+[[begriff]]
+ids = ["foramen-obturatum"]
+texte = ["Hüftloch", "Foramen obturatorium"]
+quelle = "DC Foramen obturatum"
+
+[[begriff]]
+ids = ["fossa-iliaca"]
+texte = ["Darmbeingrube"]
+quelle = "DC Fossa iliaca"
+
+[[begriff]]
+ids = ["olecranon"]
+texte = ["Hakenfortsatz"]
+quelle = "DC Olecranon"
+
+[[begriff]]
+ids = ["os-scaphoideum-r"]
+texte = ["Skaphoid"]
+quelle = "DC Os scaphoideum"
+
+[[begriff]]
+ids = ["os-trapezoideum-r"]
+texte = ["Trapezoid"]
+quelle = "DC Os trapezoideum"
+
+[[begriff]]
+ids = ["os-zygomaticum-r"]
+texte = ["Backenknochen"]
+quelle = "DC Os zygomaticum"
+
+[[begriff]]
+ids = ["talus-r"]
+texte = ["Rollbein", "Astragalus"]
+quelle = "DC Talus"
+
+[[begriff]]
+ids = ["spina-iliaca-anterior-inferior"]
+texte = ["vorderer unterer Darmbeinstachel"]
+quelle = "DC Spina iliaca anterior inferior"
+
+[[begriff]]
+ids = ["spina-iliaca-anterior-superior"]
+texte = ["vorderer oberer Darmbeinstachel"]
+quelle = "DC Spina iliaca anterior superior"
+
+[[begriff]]
+ids = ["spina-iliaca-posterior-inferior"]
+texte = ["hinterer unterer Darmbeinstachel"]
+quelle = "DC Spina iliaca posterior inferior"
+
+[[begriff]]
+ids = ["spina-iliaca-posterior-superior"]
+texte = ["hinterer oberer Darmbeinstachel"]
+quelle = "DC Spina iliaca posterior superior"
+
+[[begriff]]
+ids = ["spina-ischiadica"]
+texte = ["Sitzbeinstachel"]
+quelle = "DC Spina ischiadica"
+
+[[begriff]]
+ids = ["sulcus-intertubercularis"]
+texte = ["Sulcus bicipitalis"]
+quelle = "DC Sulcus intertubercularis"
+
+[[begriff]]
+ids = ["trochanter-major"]
+texte = ["Trochanter major femoris"]
+quelle = "DC Trochanter major"
+
+[[begriff]]
+ids = ["trochanter-minor"]
+texte = ["Trochanter minor femoris"]
+quelle = "DC Trochanter minor"
+
+[[begriff]]
+ids = ["tuber-calcanei"]
+texte = ["Fersenbeinhöcker"]
+quelle = "DC Tuber calcanei"
+
+[[begriff]]
+ids = ["tuberositas-deltoidea"]
+texte = ["Tuberositas deltoidea humeri"]
+quelle = "DC Tuberositas deltoidea"
+
+[[begriff]]
+ids = ["tuberositas-radii"]
+texte = ["Speichenbeule"]
+quelle = "DC Tuberositas radii"
+
+[[begriff]]
+ids = ["crista-tuberculi-majoris"]
+texte = ["Crista tuberculi majoris humeri"]
+quelle = "DC Crista tuberculi majoris"
+
+[[begriff]]
+ids = ["crista-tuberculi-minoris"]
+texte = ["Crista tuberculi minoris humeri"]
+quelle = "DC Crista tuberculi minoris"
+
+[[begriff]]
+ids = ["collum-anatomicum"]
+texte = ["Collum anatomicum humeri"]
+quelle = "DC Collum anatomicum"
+
+[[begriff]]
+ids = ["tuberculum-infraglenoidale"]
+texte = ["Tuberculum infraglenoidale scapulae"]
+quelle = "DC Tuberculum infraglenoidale"
+
+[[begriff]]
+ids = ["malleolus-medialis"]
+texte = ["Malleolus medialis tibiae"]
+quelle = "DC Malleolus medialis"
+
+# Bänder, Organe, Sehnen
+
+[[begriff]]
+ids = ["disci-intervertebrales"]
+texte = ["Discus intervertebralis"]
+quelle = "DC Bandscheibe"
+
+[[begriff]]
+ids = ["labrum-acetabuli-r"]
+texte = ["Labrum acetabulare"]
+quelle = "DC Labrum acetabuli"
+
+[[begriff]]
+ids = ["lig-calcaneofibulare-r"]
+texte = ["Ligamentum fibulocalcaneare"]
+quelle = "DC Ligamentum calcaneofibulare"
+
+[[begriff]]
+ids = ["lig-capitis-costae-radiatum-r"]
+texte = ["Ligamentum capituli costae radiatum"]
+quelle = "DC Ligamentum capitis costae radiatum"
+
+[[begriff]]
+ids = ["lig-metatarsale-transversum-profundum-r"]
+texte = ["Ligamentum metatarseum transversum profundum"]
+quelle = "DC Ligamentum metatarsale transversum profundum"
+
+[[begriff]]
+ids = ["lig-longitudinale-posterius"]
+texte = ["PLL"]
+quelle = "DC Ligamentum longitudinale posterius"
+
+[[begriff]]
+ids = ["lig-collaterale-fibulare-r"]
+texte = ["Ligamentum collaterale laterale"]
+quelle = "DC Ligamentum collaterale fibulare"
+
+[[begriff]]
+ids = ["lig-collaterale-tibiale-r"]
+texte = ["Ligamentum collaterale mediale"]
+quelle = "DC Ligamentum collaterale tibiale"
+jede = true
+
+[[begriff]]
+ids = ["lig-deltoideum-r"]
+texte = ["Ligamentum collaterale mediale"]
+quelle = "DC Ligamentum deltoideum"
+jede = true
+
+[[begriff]]
+ids = ["corpus-adiposum-infrapatellare-r"]
+texte = ["Hoffa'scher Fettkörper"]
+quelle = "DC Corpus adiposum infrapatellare"
+
+[[begriff]]
+ids = ["syndesmosis-tibiofibularis-r"]
+texte = ["tibiofibulare Syndesmose"]
+quelle = "DC Syndesmosis tibiofibularis"
+
+[[begriff]]
+ids = ["tendo-calcaneus-r"]
+texte = ["Tendo calcanei", "Tendo Achillis"]
+quelle = "DC Tendo calcaneus"
+
+[[begriff]]
+ids = ["glandula-parotidea-r"]
+texte = ["Glandula parotis"]
+quelle = "DC Glandula parotidea"
+
+[[begriff]]
+ids = ["glandula-thyroidea"]
+texte = ["Thyroidea"]
+quelle = "DC Schilddrüse"

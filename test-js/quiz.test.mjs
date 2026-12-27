@@ -132,3 +132,13 @@ test("vorrat: Bänder, die nicht im Skript stehen (Kapseln, Schleimbeutel aus 2e
   for (const s of nicht) assert.ok(!schluessel.has(`band:${s.latein}`), s.id);
   assert.ok(schluessel.has("band:Lig. cruciatum anterius"));
 });
+
+test("werte: Bei einem falschen Namen steht da, was er meint", () => {
+  const name = (id, antwort) => werte(frage(nachId(id), kontext.nachId), { name: antwort }, nachId(id), kontext)[0];
+  assert.deepEqual([name("trapezius-descendens-r", "oberer Trapezius").richtig, name("trapezius-descendens-r", "oberer Trapezius").hinweis], [true, ""]);
+  for (const [id, antwort] of [["biceps-brachii-caput-longum-r", "Bizeps"], ["psoas-major-r", "Psoas"], ["epicondylus-lateralis-humeri", "Epicondylus lateralis"]])
+    assert.deepEqual([name(id, antwort).richtig, name(id, antwort).hinweis], [false, `„${antwort}“ stimmt, ist aber nicht genau genug`]);
+  assert.equal(name("gluteus-medius-r", "kleiner Gesäßmuskel").hinweis, "„kleiner Gesäßmuskel“ ist eine andere Struktur: M. gluteus minimus");
+  assert.equal(name("tibia-r", "Fibula").hinweis, "„Fibula“ ist eine andere Struktur");
+  assert.equal(name("tibia-r", "keine Ahnung").hinweis, "");
+});

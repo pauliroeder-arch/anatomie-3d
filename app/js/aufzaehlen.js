@@ -82,7 +82,7 @@ export function baueMuskelnamen(strukturen) {
   const vergeben = new Set(namen.keys());
   for (const s of strukturen) {
     if (s.typ !== "muskel" || s.seite === "links") continue;
-    for (const b of s.stichworte ?? []) if (!vergeben.has(woerterAus(b).join(" "))) merke(b, stammname(s.latein));
+    for (const b of [...(s.stichworte ?? []), ...(s.jede ?? [])]) if (!vergeben.has(woerterAus(b).join(" "))) merke(b, stammname(s.latein));
   }
   return { namen: [...namen].map(([form, staemme]) => ({ form, laenge: form.split(" ").length, staemme: [...staemme] })), heimat };
 }

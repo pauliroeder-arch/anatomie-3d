@@ -86,14 +86,15 @@ export function baueTeile(strukturen) {
     if (!reihe && s.latein === name) t.deutsch ||= s.deutsch ?? "";
   }
   // Synonyme der Suche („Peroneus longus“, „großer Gesäßmuskel“), wenn sie nur ein Teil meint und kein anderes so heißt
+  const synonyme = (s) => [...(s.stichworte ?? []), ...(s.jede ?? [])];
   const meint = new Map();
   const form = (n) => woerter(n).map((x) => x.w).join(" ");
   const merke = (n, t) => meint.set(form(n), (meint.get(form(n)) ?? new Set()).add(t));
   for (const t of teile.values()) {
     for (const n of t.namen) merke(n, t);
-    for (const s of t.strukturen) for (const n of s.stichworte ?? []) merke(n, t);
+    for (const s of t.strukturen) for (const n of synonyme(s)) merke(n, t);
   }
-  for (const t of teile.values()) for (const s of t.strukturen) for (const n of s.stichworte ?? []) if (meint.get(form(n)).size === 1) t.namen.add(n);
+  for (const t of teile.values()) for (const s of t.strukturen) for (const n of synonyme(s)) if (meint.get(form(n)).size === 1) t.namen.add(n);
   return [...teile.values()];
 }
 

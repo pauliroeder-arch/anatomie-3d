@@ -34,6 +34,13 @@ def test_ungenaue_begriffe_stehen_getrennt_und_zaehlen_als_vorhanden():
     assert "schon" in ergaenze_suchbegriffe(strukturen, [Begriff(["masseter-r"], ["Kaumuskel"], "DC X")])[0]
 
 
+def test_voller_name_mehrerer_strukturen_steht_getrennt():
+    strukturen = [struktur("knie-r"), struktur("fuss-r")]
+    assert ergaenze_suchbegriffe(strukturen, [Begriff(["knie-r", "fuss-r"], ["Innenband"], "DC X", jede=True)]) == []
+    assert all(s["jede"] == ["Innenband"] and "stichworte" not in s for s in strukturen)
+    assert "schon" in ergaenze_suchbegriffe(strukturen, [Begriff(["knie-r"], ["Innenband"], "DC X")])[0]
+
+
 def test_unbekannte_und_doppelte_werden_gemeldet():
     fehler = ergaenze_suchbegriffe([struktur("a", latein="Acromion")], [Begriff(["b"], ["B"], "DC X"), Begriff(["a"], ["Acromion"], "DC X")])
     assert len(fehler) == 2 and "gibt es nicht" in fehler[0] and "steht bei „a“ schon" in fehler[1]

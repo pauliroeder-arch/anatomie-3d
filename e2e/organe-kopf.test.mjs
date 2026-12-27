@@ -114,5 +114,5 @@ test("Karte des Kehlkopfs: Name, Text der Quelle, „nicht im Skript“, Hinweis
   assert.match(text, /Kehlkopf/);
   assert.match(text, /Verschlussapparat/);
   assert.match(text, /nicht im Skript/);
-  assert.match(text, /Schildknorpel, Ringknorpel und Kehldeckel/);
+  assert.match(text, /Schildknorpel, Ringknorpel, Stellknorpel und Kehldeckel/);
 });

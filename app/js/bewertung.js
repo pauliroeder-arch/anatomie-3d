@@ -846,13 +846,15 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
     }
   }
   // „Zweiköpfiger Oberarmmuskel“ enthält den Namen „Oberarmmuskel“, meint aber genau den Biceps
-  if (feld === "name" && !fehlt.length) {
+  if (feld === "name") {
     const key = schluessel(struktur), form = namensform(text), andere = kontext.namen.meint.get(form);
+    // „Langer Kopf vom Bizeps“, „Thyroidea“: ganz genau ein Name der Struktur, auch wenn der Kartenname mehr Wörter hat
+    if (kontext.namen.nachSchluessel.get(key)?.includes(form)) return { ...leer, getroffen: pflicht.map((b) => ({ begriff: b.label, pflicht: true })), sicher: true, anteil: 1 };
     if (kontext.namen.ungenau.has(form)) return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })) };
     if (andere?.has(key) && !kontext.namen.nachSchluessel.get(key).includes(form)) { // Gruppe: „dreiköpfiger Wadenmuskel“ beim Gastrocnemius
       return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })), teilweise: pflicht.map((b) => ({ begriff: b.label, anteil: 0.5 })) };
     }
-    if (andere && !andere.has(key)) {
+    if (!fehlt.length && andere && !andere.has(key)) {
       const latein = kontext.nachKey.get([...andere][0])?.latein ?? text;
       const name = andere.size > 1 ? latein.split(",")[0] : latein;
       return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })), verwechselt: [{ begriff: name, hinweis: `„${text}“ meint ${name}.` }] };

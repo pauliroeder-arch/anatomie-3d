@@ -1,5 +1,6 @@
 // Quiz: Vorrat, Fragen und Wertung. Rein, ohne DOM.
-import { baueNamen, schluessel, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet, genannteNerven } from "./pruefen.js";
+import { normalisiere } from "./text.js";
+import { baueNamen, schluessel, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet, genannteNerven, namensform } from "./pruefen.js";
 import { kernWert } from "./kernwert.js";
 
 export const EBENE_DER_ART = { knochen: "knochen", teil: "knochen", punkt: "knochen", band: "baender", muskel: "muskeln", nerv: "nerven" };
@@ -104,6 +105,17 @@ export function bauePruefkontext(strukturen) {
   return { namen: baueNamen(strukturen), nachId: new Map(strukturen.map((s) => [s.id, s])) };
 }
 
+/** Was ein falscher Name tatsächlich meint: „Gluteus medius“ ist eine andere Struktur, „Trapezius“ der ganze Muskel statt des Teils. */
+export function namensHinweis(antwort, key, { namen, nachId }) {
+  const form = namensform(antwort), name = antwort.trim(), keys = [...((form && namen.meint.get(form)) || [])];
+  // „Psoas“ oder „Epicondylus lateralis“: der Anfang des vollen Namens, nur ein Teil davon fehlt
+  const kurz = form.length > 3 && (namen.nachSchluessel.get(key) ?? []).some((n) => n.startsWith(`${form} `));
+  if (keys.includes(key) || kurz) return `„${name}“ stimmt, ist aber nicht genau genug`;
+  if (keys.length > 1) return "";
+  const andere = [...nachId.values()].find((s) => schluessel(s) === keys[0]);
+  return andere ? `„${name}“ ist eine andere Struktur${normalisiere(andere.latein) === normalisiere(name) ? "" : `: ${andere.latein}`}` : "";
+}
+
 /** Wertung je Feld. Selbstprüfung: leer ist falsch, sonst offen (`null`), bis die Person entscheidet. */
 export function werte(frageDaten, antworten, struktur, kontext) {
   return frageDaten.felder.map((feld) => {
@@ -113,6 +125,7 @@ export function werte(frageDaten, antworten, struktur, kontext) {
       wertung.richtig = antwort.trim() ? null : false;
     } else if (feld.name === "name") {
       wertung.richtig = pruefeName(antwort, frageDaten.schluessel, kontext.namen);
+      if (!wertung.richtig) wertung.hinweis = namensHinweis(antwort, frageDaten.schluessel, kontext);
     } else if (feld.pruefung === "liste") {
       // Fokus-Fragen: Liste von Muskeln oder Knochen, alle müssen genannt sein, nichts Fremdes.
       const ergebnis = pruefeMuskeln(antwort, feld.erwartet, kontext.namen, feld.praefix);

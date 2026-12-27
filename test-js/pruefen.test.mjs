@@ -249,3 +249,18 @@ test("pruefeInnervation: die Herkunft des Nervs darf dabeistehen, ersetzt ihn ab
   for (const [antwort, karte] of [["N. gluteus inferior aus dem Plexus sacralis", "N. gluteus inferior (L5–S2)"], ["N. femoralis (Plexus lumbalis)", "N. femoralis (L2–L4)"], ["N. plantaris lateralis, ein Ast des N. tibialis", "N. plantaris lateralis (S1–S2)"], ["N. fibularis profundus aus dem N. fibularis communis", "N. fibularis profundus (L4–S1)"]]) assert.equal(pruefeInnervation(antwort, karte), true, antwort);
   for (const [antwort, karte] of [["Plexus sacralis", "N. gluteus inferior (L5–S2)"], ["N. tibialis", "N. plantaris lateralis (S1–S2)"], ["N. fibularis communis", "N. fibularis profundus (L4–S1)"], ["N. gluteus superior aus dem Plexus lumbalis", "N. gluteus superior (L4–S1)"], ["N. tibialis und N. fibularis communis", "N. tibialis (L5–S2)"], ["N. femoralis und N. obturatorius", "N. femoralis (L2–L4)"]]) assert.equal(pruefeInnervation(antwort, karte), false, antwort);
 });
+
+test("pruefeName: Muskelteile auf Deutsch, Namen mehrerer Strukturen und Synonyme aus dem Abgleich", () => {
+  const nachId = new Map(strukturen.map((s) => [s.id, s]));
+  const ja = (id, antwort) => pruefeName(antwort, schluessel(nachId.get(id)), namen);
+  for (const [id, antwort] of [
+    ["biceps-brachii-caput-longum-r", "langer Kopf vom Bizeps"], ["biceps-brachii-caput-longum-r", "Caput longum des Biceps"], ["triceps-brachii-caput-laterale-r", "seitlicher Trizepskopf"],
+    ["trapezius-ascendens-r", "unterer Teil des Trapezius"], ["deltoideus-spinalis-r", "hinterer Deltamuskel"],
+    ["lig-collaterale-tibiale-r", "Innenband"], ["lig-deltoideum-r", "Innenband"], ["lig-collaterale-fibulare-r", "Außenband"],
+    ["os-scaphoideum-r", "Skaphoid"], ["talus-r", "Rollbein"], ["spina-iliaca-anterior-superior", "vorderer oberer Darmbeinstachel"], ["extensor-digitorum-r", "Extensor digitorum communis"],
+  ]) assert.equal(ja(id, antwort), true, `${id}: ${antwort}`);
+  for (const [id, antwort] of [
+    ["biceps-brachii-caput-longum-r", "kurzer Kopf vom Bizeps"], ["biceps-brachii-caput-longum-r", "Bizeps"], ["trapezius-descendens-r", "unterer Trapezius"], ["deltoideus-spinalis-r", "vorderer Deltamuskel"],
+    ["lig-talofibulare-anterius-r", "Außenband"], ["lig-collaterale-fibulare-r", "Innenband"],
+  ]) assert.equal(ja(id, antwort), false, `${id}: ${antwort}`);
+});
