@@ -838,6 +838,7 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
   // „Zweiköpfiger Oberarmmuskel“ enthält den Namen „Oberarmmuskel“, meint aber genau den Biceps
   if (feld === "name" && !fehlt.length) {
     const key = schluessel(struktur), form = namensform(text), andere = kontext.namen.meint.get(form);
+    if (kontext.namen.ungenau.has(form)) return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })) };
     if (andere?.has(key) && !kontext.namen.nachSchluessel.get(key).includes(form)) { // Gruppe: „dreiköpfiger Wadenmuskel“ beim Gastrocnemius
       return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })), teilweise: pflicht.map((b) => ({ begriff: b.label, anteil: 0.5 })) };
     }

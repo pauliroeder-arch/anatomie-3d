@@ -91,7 +91,9 @@ export function baueNamen(strukturen) {
   const nachSchluessel = new Map([...eigene].map(([key, set]) => [key, [...set]]));
   const alle = [];
   for (const [key, liste] of nachSchluessel) for (const name of liste) alle.push({ schluessel: key, name });
-  return { nachSchluessel, alle, gruppen, meint };
+  // Suchwörter, die nichts genau benennen: „Kaumuskel“ ist auch kein vertippter „Kammmuskel“
+  const ungenau = new Set(strukturen.flatMap((s) => [...(s.sucheauch ?? []), ...(s.alltag ?? [])]).map(namensform).filter((n) => !meint.has(n)));
+  return { nachSchluessel, alle, gruppen, meint, ungenau };
 }
 
 const zahlenIn = (name) => name.split(" ").filter(istZahl).join(" ");
@@ -103,6 +105,7 @@ export function welcherName(antwort, namen, filter = () => true) {
   if (!text) return null;
   const genau = [...(namen.meint.get(text) ?? [])].filter(filter);
   if (genau.length) return genau.length === 1 ? genau[0] : null;
+  if (namen.ungenau.has(text)) return null;
   const zahlen = zahlenIn(text);
   let bester = Infinity;
   let treffer = new Set();

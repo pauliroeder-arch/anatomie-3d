@@ -85,6 +85,15 @@ export function baueTeile(strukturen) {
     for (const n of [s.latein, s.deutsch, ...(s.suchbegriffe ?? [])]) if (n && !KEIN_NAME.has(normalisiere(n))) t.namen.add(n);
     if (!reihe && s.latein === name) t.deutsch ||= s.deutsch ?? "";
   }
+  // Synonyme der Suche („Peroneus longus“, „großer Gesäßmuskel“), wenn sie nur ein Teil meint und kein anderes so heißt
+  const meint = new Map();
+  const form = (n) => woerter(n).map((x) => x.w).join(" ");
+  const merke = (n, t) => meint.set(form(n), (meint.get(form(n)) ?? new Set()).add(t));
+  for (const t of teile.values()) {
+    for (const n of t.namen) merke(n, t);
+    for (const s of t.strukturen) for (const n of s.stichworte ?? []) merke(n, t);
+  }
+  for (const t of teile.values()) for (const s of t.strukturen) for (const n of s.stichworte ?? []) if (meint.get(form(n)).size === 1) t.namen.add(n);
   return [...teile.values()];
 }
 
@@ -179,6 +188,7 @@ export function baueVerzeichnis(teile, strukturen = [], gruppen = []) {
       if (e && !e.teile.size && !e.sammel) e.fremd ??= s.latein;
     }
   }
+  for (const s of strukturen) for (const n of [...(s.sucheauch ?? []), ...(s.alltag ?? [])]) eintrag(n); // bekannt, benennt aber kein Teil
   const alle = [...formen.values()];
   return { alle, formen, vokabeln: new Set(alle.flatMap((e) => e.woerter)) };
 }
@@ -220,6 +230,7 @@ export function erkenne(text, verzeichnis, { drin = () => true, offen = () => tr
   const w = woerter(text);
   const aus = { teile: new Map(), sammel: [], mehrdeutig: [], fremd: [], rest: 0, genau: w.length > 0, letzte: null };
   let vorher = null; // Wörter des letzten Namens, für „Adductor longus, brevis, magnus“
+  let davor = []; // noch nicht verstandene Wörter, für „großer, mittlerer und kleiner Gesäßmuskel“
   for (let i = 0; i < w.length; ) {
     let t = bester(w.slice(i), verzeichnis);
     if (w[i].vorn) for (const n of [3, 2, 1]) {
@@ -234,10 +245,17 @@ export function erkenne(text, verzeichnis, { drin = () => true, offen = () => tr
       aus.rest += 1;
       aus.genau = false;
       vorher = null;
+      davor.push(w[i]);
       i += 1;
       continue;
     }
     const { e } = t;
+    for (const x of e.woerter.length > 1 && !w[i].vorn ? davor : []) {
+      const auch = bester([x, ...e.woerter.slice(1).map((y) => ({ w: y, typ: null }))], verzeichnis);
+      const [teil] = auch?.n === e.woerter.length && auch.e.teile.size === 1 ? auch.e.teile : [];
+      if (teil && !e.teile.has(teil) && drin(teil)) { aus.teile.set(teil, true); aus.rest -= 1; }
+    }
+    davor = [];
     if (t.d) aus.genau = false;
     const typ = w[i].typ;
     let teile = [...e.teile];
@@ -249,6 +267,7 @@ export function erkenne(text, verzeichnis, { drin = () => true, offen = () => tr
     else if (teile.length) for (const x of teile) aus.teile.set(x, aus.teile.get(x) || teile.length === 1);
     else if (e.sammel) aus.sammel.push(e.sammel);
     else if (e.fremd) aus.fremd.push(e.fremd);
+    else if (!e.teile.size) { aus.rest += t.n; aus.genau = false; } // „Kaumuskel“
     vorher = e.woerter;
     aus.letzte = e;
     i += t.n;

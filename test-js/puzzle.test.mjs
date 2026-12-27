@@ -161,3 +161,18 @@ test("Hören: „medialer Meniskus“ meint den Meniscus medialis, auch mitten i
   assert.deepEqual(namen("medialer Vastus und lateraler Vastus"), ["M. vastus medialis", "M. vastus lateralis"]);
   assert.deepEqual(namen("Vastus medialis, lateralis"), ["M. vastus medialis", "M. vastus lateralis"]);
 });
+
+test("Hören: Synonyme aus der Suche gelten, solange nur ein Teil so heißt", () => {
+  assert.deepEqual(namen("großer Gesäßmuskel, Schneidermuskel und Schlankmuskel"), ["M. gluteus maximus", "M. sartorius", "M. gracilis"]);
+  assert.deepEqual(namen("zweiköpfiger Oberarmmuskel"), ["M. biceps brachii"]);
+  assert.deepEqual(namen("Oberarmmuskel"), ["M. brachialis"]);
+  assert.deepEqual(namen("LCA"), ["Lig. cruciatum anterius"]);
+  assert.deepEqual(namen("Ellennerv und Speichennerv"), ["N. ulnaris", "N. radialis"]);
+  assert.deepEqual(namen("Kaumuskel"), [], "eine Gruppe, kein Name");
+});
+
+test("Hören: „großer, mittlerer und kleiner Gesäßmuskel“ sind drei, ein fremdes Wort davor zählt nichts", () => {
+  assert.deepEqual([...namen("großer, mittlerer und kleiner Gesäßmuskel")].sort(), ["M. gluteus maximus", "M. gluteus medius", "M. gluteus minimus"]);
+  assert.deepEqual([...namen("langer und kurzer Wadenbeinmuskel")].sort(), ["M. fibularis brevis", "M. fibularis longus"]);
+  assert.deepEqual(namen("bitte kleiner Gesäßmuskel"), ["M. gluteus minimus"]);
+});

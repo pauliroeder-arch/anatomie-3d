@@ -53,3 +53,20 @@ test("Fremdes wird genannt und zugeordnet, Halbes und Unbekanntes zählt nicht",
   assert.deepEqual(nenne("Adduktoren", "weiß nicht mehr, irgendwas am Bein"), { genannt: [], fehlt: g("Adduktoren").muskeln.map((m) => m.name), fremd: [] });
   assert.deepEqual(nenne("Adduktoren", "").genannt, []);
 });
+
+test("Synonyme aus dem Unterricht: Peroneus, Deltamuskel, Triceps surae", () => {
+  assert.deepEqual(nenne("Sprunggelenkmuskeln (Unterschenkel)", "Peroneus longus und Peroneus brevis").genannt, ["M. fibularis longus", "M. fibularis brevis"]);
+  assert.deepEqual(nenne("Sprunggelenkmuskeln (Unterschenkel)", "Triceps surae").genannt, ["M. gastrocnemius", "M. soleus"]);
+  assert.deepEqual(nenne("Oberarmmuskeln", "Triceps surae").genannt, [], "nicht der Triceps brachii");
+  const arm = nenne("Oberarmmuskeln", "Bizeps, Trizeps, Deltamuskel");
+  assert.deepEqual(arm.genannt, ["M. biceps brachii", "M. triceps brachii"]);
+  assert.deepEqual(arm.fremd.map((f) => f.name), ["M. deltoideus"]);
+  assert.deepEqual(nenne("Schultergürtelmuskeln", "Trapezmuskel").genannt, ["M. trapezius"]);
+});
+
+test("Deutsche Beiwörter teilen sich den Namen: „großer, mittlerer und kleiner Gesäßmuskel“", () => {
+  const r = nenne("Hüft- und Gesäßmuskeln", "großer, mittlerer und kleiner Gesäßmuskel");
+  assert.deepEqual([...r.genannt].sort(), ["M. gluteus maximus", "M. gluteus medius", "M. gluteus minimus"]);
+  assert.deepEqual(r.fremd, []);
+  assert.deepEqual(nenne("Hüft- und Gesäßmuskeln", "irgendein kleiner Gesäßmuskel").genannt, ["M. gluteus minimus"]);
+});

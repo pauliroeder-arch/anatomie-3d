@@ -60,7 +60,8 @@ export function bewegungsgruppen(bewegungen, strukturen) {
   return aus;
 }
 
-/** Alle Muskelnamen mit den Stämmen, die sie meinen: Latein, Deutsch und Gruppennamen („Quadriceps“ meint vier). */
+/** Alle Muskelnamen mit den Stämmen, die sie meinen: Latein, Deutsch und Gruppennamen („Quadriceps“ meint vier), dazu Synonyme
+ *  („Peroneus longus“, „Deltamuskel“), soweit nicht schon ein anderer Muskel so heißt. */
 export function baueMuskelnamen(strukturen) {
   const namen = new Map(); // Vergleichsform → Set der Stämme
   const heimat = new Map(); // Stamm → Gruppe, für „gehört zu …“
@@ -77,6 +78,11 @@ export function baueMuskelnamen(strukturen) {
     if (s.latein === stamm && s.deutsch) merke(s.deutsch, stamm);
     for (const b of s.suchbegriffe ?? []) merke(b, stamm);
     if (!heimat.has(stamm)) heimat.set(stamm, gruppeVonMuskel(s) ?? s.region ?? "");
+  }
+  const vergeben = new Set(namen.keys());
+  for (const s of strukturen) {
+    if (s.typ !== "muskel" || s.seite === "links") continue;
+    for (const b of s.stichworte ?? []) if (!vergeben.has(woerterAus(b).join(" "))) merke(b, stammname(s.latein));
   }
   return { namen: [...namen].map(([form, staemme]) => ({ form, laenge: form.split(" ").length, staemme: [...staemme] })), heimat };
 }
@@ -113,18 +119,24 @@ export function erkenneMuskeln(text, gruppe, muskelnamen) {
     return bester;
   };
   let vorher = null; // Wörter des zuletzt erkannten Namens, für „… longus, brevis“
+  let davor = []; // noch nicht verstandene Wörter, für „großer, mittlerer und kleiner Gesäßmuskel“
   for (let i = 0; i < w.length; ) {
     const kurz = vorher?.length > 1 ? beste([...vorher.slice(0, -1), w[i]]) : null;
     const treffer = beste(w.slice(i));
     if (treffer) {
-      treffer.staemme.forEach((s) => alle.add(s));
       vorher = treffer.form.split(" ");
+      for (const x of vorher.length > 1 ? davor : []) {
+        const auch = beste([x, ...vorher.slice(1)]);
+        if (auch?.laenge === vorher.length) auch.staemme.forEach((s) => alle.add(s));
+      }
+      davor = [];
+      treffer.staemme.forEach((s) => alle.add(s));
       i += treffer.laenge;
     } else if (kurz && kurz.laenge === vorher.length) {
       kurz.staemme.forEach((s) => alle.add(s));
       vorher = kurz.form.split(" ");
       i += 1;
-    } else i += 1;
+    } else davor.push(w[i++]);
   }
   const genannt = [...alle].filter((s) => erwartet.has(s));
   return {
