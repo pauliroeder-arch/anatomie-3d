@@ -119,7 +119,7 @@ export function erstelleOrientierung({ atlas, dokument = document, fenster = win
   // Knopf: erscheint, sobald die Kamera deutlich von der Startansicht abweicht.
   function pruefeKamera() {
     if (!atlas.viewer) return;
-    blende(knopf, atlas.viewer.weichtVonStartAb());
+    blende(knopf, !atlas.startseite?.offen() && atlas.viewer.weichtVonStartAb()); // der Startbildschirm hat seinen eigenen Ausschnitt
   }
   knopf.addEventListener("click", () => atlas.viewer?.setzeAnsichtZurueck());
 

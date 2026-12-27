@@ -1,6 +1,8 @@
 // Startbildschirm: drei Wege vor dem Modell (Anatomiemodell, Quiz und Üben, Erklärungen). Er kommt nach dem Laden, außer ein
 // Direktlink oder ein wiederhergestellter Stand hat ein eigenes Ziel; der Haus-Knopf führt jederzeit zurück.
 // Was darunter liegt, bleibt, wie es war: Karte und Blick kehren mit „Anatomiemodell“ wieder. Texte nur per textContent.
+import { erstelleOeffnen } from "./oeffnen.js";
+
 const GESEHEN = "atlas.willkommen.gesehen"; // derselbe Merker wie früher beim Willkommen: Neue lesen einmal, woher die Inhalte sind
 
 /** Zahl neben „Quiz und Üben“, nur wenn etwas fällig ist. `stand`: { faellig } oder null, solange die Inhalte laden. */
@@ -13,6 +15,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   const seite = el("startseite");
   const haus = el("haus-knopf");
   const ansicht = dokument.querySelector(".ansicht");
+  const oeffnen = erstelleOeffnen({ dokument, fenster });
   let offen = false;
   let alt = null; // Blick vor dem Öffnen: { kamera, breite }; null beim ersten Mal (dann gilt die Startansicht)
 
@@ -58,6 +61,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   /** Über den Haus-Knopf: Übungen und Blätter enden, die Karte weicht und kommt mit „Anatomiemodell“ wieder. */
   function oeffne() {
     if (offen) return;
+    oeffnen.raeume();
     beendeAlles?.();
     const kamera = atlas.viewer?.kameraZustand();
     if (atlas.auswahl()) atlas.karteWeicht();
@@ -67,26 +71,35 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     el("startseite-modell").focus({ preventScroll: true });
   }
 
-  /** `karte` false: Es kommt etwas anderes, Karte und Blick von vorher gehören dann ihm. */
-  function schliesse({ karte = true, fokus = karte, blick = true } = {}) {
+  /** `karte` false: Es kommt etwas anderes, Karte und Blick von vorher gehören dann ihm. `zoom`: Die Kamera taucht ein. */
+  function schliesse({ karte = true, fokus = karte, blick = true, zoom = false } = {}) {
     if (!offen) return;
     offen = false;
     dokument.body.classList.remove("startseite-offen");
     seite.hidden = true;
     if (ansicht) ansicht.inert = false;
     const viewer = atlas.viewer;
+    const von = zoom ? viewer?.zoomStart() : null;
     if (blick && viewer) {
       if (alt && alt.breite === fenster.innerWidth) viewer.setzeKameraZustand(alt.kamera), viewer.aktualisiereFrei();
       else viewer.setzeAnsichtZurueck();
     }
     atlas.karteKehrtZurueck?.(karte);
+    if (von) viewer.zoomeAuf(von, { sanft: Boolean(alt) }); // erst jetzt steht fest, wo der Blick ankommt
     alt = null;
     if (fokus && haus.offsetParent !== null) haus.focus({ preventScroll: true });
     atlas.orientierung?.plane();
   }
 
+  /** Ins Modell: Knopf, Tipp auf das Bild oder Escape. */
+  function insModell() {
+    if (!offen) return;
+    schliesse({ zoom: true });
+    oeffnen.spiele("modell", seite);
+  }
+
   /** Bereich öffnen; sind die Inhalte noch unterwegs, wartet der Knopf, statt ins Leere zu führen. */
-  async function gehe(knopf, bereit, los, wartet) {
+  async function gehe(weg, knopf, bereit, los, wartet) {
     if (!bereit()) {
       knopf.setAttribute("aria-busy", "true");
       await atlas.bereit;
@@ -94,21 +107,23 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
       knopf.removeAttribute("aria-busy");
       if (!offen || !bereit()) return;
     }
+    const lage = knopf.getBoundingClientRect();
     schliesse({ karte: false });
     los();
+    oeffnen.spiele(weg, seite, lage);
   }
 
   haus.addEventListener("click", oeffne);
-  el("startseite-modell").addEventListener("click", () => schliesse());
-  el("startseite-ueben").addEventListener("click", (e) => gehe(e.currentTarget, () => atlas.heute, () => atlas.heute.oeffne()));
-  el("startseite-erklaerungen").addEventListener("click", (e) => gehe(e.currentTarget, () => atlas.physiologie, () => atlas.physiologie.oeffneListe({ beiSchluss: oeffne }), () => atlas.filme));
+  el("startseite-modell").addEventListener("click", insModell);
+  el("startseite-ueben").addEventListener("click", (e) => gehe("ueben", e.currentTarget, () => atlas.heute, () => atlas.heute.oeffne()));
+  el("startseite-erklaerungen").addEventListener("click", (e) => gehe("erklaerungen", e.currentTarget, () => atlas.physiologie, () => atlas.physiologie.oeffneListe({ beiSchluss: oeffne }), () => atlas.filme));
   el("startseite-info").addEventListener("click", () => el("quellen-knopf").click());
   // Ein Tipp auf das Modell selbst meint das Modell.
-  seite.addEventListener("click", (e) => e.target === seite && schliesse());
+  seite.addEventListener("click", (e) => e.target === seite && insModell());
   dokument.addEventListener("keydown", (e) => {
     if (!offen || e.key !== "Escape" || e.defaultPrevented || dokument.querySelector("dialog[open]")) return;
     e.preventDefault();
-    schliesse();
+    insModell();
   }, true);
   fenster.addEventListener("resize", () => offen && fenster.requestAnimationFrame(() => offen && rahme()));
 

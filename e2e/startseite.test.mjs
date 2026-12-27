@@ -173,3 +173,102 @@ test("Gesten-Hilfe wartet auf den Startbildschirm; dahinter ist nichts mit der T
   await seite.locator("#startseite-modell").click();
   await seite.locator("#gesten").waitFor({ state: "visible", timeout: 8000 });
 });
+
+// ----- Öffnen: jeder Weg mit eigener Bewegung (oeffnen.js) -----
+const bewegt = { kontext: { hasTouch: true, isMobile: true, reducedMotion: "no-preference" } };
+const BEIWERK = ".oeffnen-karte, .oeffnen-linie, .oeffnen-schild, body > .startseite:not(#startseite)";
+const beiwerk = (seite) => seite.evaluate((s) => document.querySelectorAll(s).length, BEIWERK);
+const blick = (seite) => seite.evaluate(() => {
+  const { position: p, ziel: z } = window.__atlas.viewer.kameraZustand();
+  return { abstand: Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2]), genau: [...p, ...z].map((w) => Math.round(w * 100) / 100).join() };
+});
+
+test("Anatomiemodell öffnen: Die Kamera taucht ein und kommt genau in der Startansicht an", { timeout: 100_000 }, async (t) => {
+  const still = await oeffne(t);
+  await still.seite.locator("#startseite-modell").click();
+  assert.equal(await beiwerk(still.seite), 0, "Bewegung reduzieren: nichts fliegt");
+  const ziel = await blick(still.seite);
+  const { seite, konsolenfehler } = await oeffne(t, bewegt);
+  await seite.waitForTimeout(900);
+  const start = await blick(seite);
+  const naechster = await seite.evaluate(() => new Promise((fertig) => {
+    const v = window.__atlas.viewer, beginn = performance.now();
+    let nah = Infinity, knopf = false;
+    const schau = () => {
+      const { position: p, ziel: z } = v.kameraZustand();
+      nah = Math.min(nah, Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2]));
+      knopf ||= document.getElementById("ansicht-zurueck").classList.contains("da");
+      if (performance.now() - beginn < 2600) requestAnimationFrame(schau); else fertig({ nah, knopf });
+    };
+    document.getElementById("startseite-modell").click();
+    schau();
+  }));
+
+  assert.ok(naechster.nah < start.abstand * 0.75 && naechster.nah < ziel.abstand * 0.6, `kein Eintauchen: ${JSON.stringify([start, naechster, ziel])}`);
+  assert.equal(naechster.knopf, false, "der Knopf zur Startansicht blitzt nicht auf");
+  assert.equal((await blick(seite)).genau, ziel.genau);
+  assert.equal(await beiwerk(seite), 0);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Zoom: Ein zweiter Tipp überspringt ihn, statt mitten im Modell stehen zu bleiben", { timeout: 100_000 }, async (t) => {
+  const still = await oeffne(t);
+  await still.seite.locator("#startseite-modell").click();
+  const ziel = await blick(still.seite);
+  const { seite, konsolenfehler } = await oeffne(t, bewegt);
+  const danach = await seite.evaluate(() => {
+    document.getElementById("startseite-modell").click();
+    const leinwand = document.querySelector("#ansicht canvas"), r = leinwand.getBoundingClientRect();
+    const lage = { bubbles: true, cancelable: true, pointerId: 1, pointerType: "touch", isPrimary: true, clientX: r.x + 20, clientY: r.y + r.height / 2 };
+    leinwand.setPointerCapture = () => {};
+    leinwand.dispatchEvent(new PointerEvent("pointerdown", lage));
+    const { position: p, ziel: z } = window.__atlas.viewer.kameraZustand();
+    leinwand.dispatchEvent(new PointerEvent("pointerup", lage));
+    return [...p, ...z].map((w) => Math.round(w * 100) / 100).join();
+  });
+  assert.equal(danach, ziel.genau);
+  assert.equal(await beiwerk(seite), 0, "auch der Rest ist sofort weg");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+for (const [breite, hoehe] of [[393, 852], [852, 393], [375, 667]]) {
+  test(`Quiz und Üben ${breite}×${hoehe}: Die Übungen werden als Karten ausgeteilt und landen auf ihrem Platz`, { timeout: 100_000 }, async (t) => {
+    const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe, ...bewegt });
+    await seite.evaluate(() => document.getElementById("startseite-ueben").click());
+    const lage = await seite.evaluate(async () => {
+      const karten = [...document.querySelectorAll(".oeffnen-karte")];
+      const bild = karten.map((k) => ({ name: k.firstChild.textContent, x: k.style.left, y: k.style.top }));
+      await new Promise((r) => setTimeout(r, 2200));
+      const rahmen = document.getElementById("heute-inhalt").getBoundingClientRect();
+      const zeilen = [...document.querySelectorAll(".heute-artenblock button")].filter((z) => { const r = z.getBoundingClientRect(); return r.top >= rahmen.top - 2 && r.bottom <= rahmen.bottom + 2; });
+      return { bild, zeilen: zeilen.map((z) => { const r = z.getBoundingClientRect(); return { name: z.querySelector("strong").textContent, x: `${r.x}px`, y: `${r.y}px` }; }) };
+    });
+    assert.ok(lage.bild.length >= 2, "keine Karten");
+    assert.deepEqual(lage.bild.map((k) => k.name), lage.zeilen.map((z) => z.name), "genau die sichtbaren Übungen");
+    for (const [i, k] of lage.bild.entries()) assert.ok(Math.abs(parseFloat(k.x) - parseFloat(lage.zeilen[i].x)) < 2 && Math.abs(parseFloat(k.y) - parseFloat(lage.zeilen[i].y)) < 2, `${k.name}: ${JSON.stringify([k, lage.zeilen[i]])}`);
+    assert.equal(await beiwerk(seite), 0, "danach ist alles aufgeräumt");
+    assert.deepEqual(konsolenfehler, []);
+  });
+}
+
+test("Erklärungen: Herzschlag-Linie, dann die Liste; ein Tipp zwischendurch geht sofort", { timeout: 100_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, bewegt);
+  await seite.waitForFunction(() => window.__atlas.physiologie);
+  await seite.evaluate(() => document.getElementById("startseite-erklaerungen").click());
+  await seite.waitForFunction(() => document.querySelector(".oeffnen-linie"));
+  await seite.waitForTimeout(2000);
+  assert.equal(await beiwerk(seite), 0);
+  await seite.locator("#physio-zu").click();
+  assert.equal(await offen(seite), true);
+  // Noch während der Linie auf den ersten Film tippen: Er geht auf
+  const punkt = await seite.evaluate(async () => {
+    document.getElementById("startseite-erklaerungen").click();
+    while (!document.querySelector(".oeffnen-linie")) await new Promise((r) => setTimeout(r, 10));
+    const r = document.querySelector(".physio-liste button").getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  await seite.touchscreen.tap(punkt.x, punkt.y);
+  await seite.waitForFunction(() => document.getElementById("physiologie").dataset.phase !== "liste");
+  assert.equal(await beiwerk(seite), 0);
+  assert.deepEqual(konsolenfehler, []);
+});

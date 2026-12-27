@@ -209,6 +209,8 @@ const DOPPEL_WEG = 24; // px: so weit dürfen die beiden Tipps auseinanderliegen
 const MARKER_FANG = 22; // px um einen Marker, die noch als Tipp auf ihn zählen
 const MARKER_TIEFE = 0.006; // m: so weit darf der erste Strahltreffer vor einem Marker liegen
 const FLUGZEIT = 650; // ms
+const ZOOMZEIT = 1500; // ms: Eintauchen beim Öffnen vom Startbildschirm (wie EINTAUCHEN in oeffnen.js)
+const SCHWUNG = 0.75; // rad: so weit schwingt der Blick dabei zur Seite und zurück
 const GRENZE_MAX = 8; // m: härteste Obergrenze des Abstands
 const NAH = 0.08; // m: so nah darf die Kamera an ihr Ziel
 const NAH_ISOLIERT = 0.03; // m: isoliert näher, damit auch Sesambeine und Endglieder groß werden
@@ -347,7 +349,12 @@ class Viewer {
       this.zeichneBald();
       this.#beiKamera?.();
     });
-    this.steuerung.addEventListener("start", () => (this.#flug = null));
+    this.steuerung.addEventListener("start", () => {
+      if (this.#flug?.zoom) this.#zoomSchritt(Infinity); // eingreifen heißt überspringen: nicht mitten im Brustkorb stehen bleiben
+      if (!this.#flug) return;
+      this.#flug = null;
+      this.#beiKamera?.();
+    });
     // Nach Zoomen oder Verschieben: der Drehpunkt wandert (sobald die Bewegung ausgeklungen ist) auf den Modellpunkt in
     // der Bildmitte des freien Bereichs, damit man um das dreht, was man sieht.
     this.steuerung.addEventListener("end", () => (this.#drehpunktOffen = true));
@@ -556,13 +563,14 @@ class Viewer {
 
   /** Bild so verschieben, dass die Mitte des freien Teils in der Mitte des Bildes liegt (Drehpunkt bleibt die Struktur).
    *  Seitlich (Dock links, Kartenspalte rechts) gilt das immer, senkrecht nur mit dem Blatt der Karte. */
-  #wendeFreiAn() {
+  #wendeFreiAn(von = null, weiter = 1) {
     const hoehe = this.container.clientHeight;
     const breite = this.container.clientWidth;
     if (!hoehe || !breite) return;
     const { links, rechts } = this.#seitenRand();
-    const x = (rechts - links) / 2;
-    const y = this.#frei ? (this.#frei.unten - this.#frei.oben) / 2 : 0;
+    let x = (rechts - links) / 2;
+    let y = this.#frei ? (this.#frei.unten - this.#frei.oben) / 2 : 0;
+    if (von) [x, y] = [THREE.MathUtils.lerp(von.x, x, weiter), THREE.MathUtils.lerp(von.y, y, weiter)];
     if (x || y) {
       this.kamera.setViewOffset(breite, hoehe, x, y, breite, hoehe);
     } else if (this.kamera.view?.enabled) {
@@ -607,10 +615,12 @@ class Viewer {
 
   /** Weicht die Kamera deutlich von der Startansicht ab (Ziel, Abstand oder Blickwinkel)? */
   weichtVonStartAb() {
+    const flug = this.#flug; // unterwegs zählt das Ziel, sonst blitzt der Knopf auf dem Weg zur Startansicht auf
+    if (flug?.zoom) return false; // entscheidet sich beim Ankommen
     const start = this.#startpose();
-    const ziel = this.steuerung.target;
-    const abstand = this.kamera.position.distanceTo(ziel);
-    const richtung = this.kamera.position.clone().sub(ziel).normalize();
+    const ziel = flug?.ziel ?? this.steuerung.target;
+    const abstand = flug?.entfernung ?? this.kamera.position.distanceTo(ziel);
+    const richtung = flug?.richtung ?? this.kamera.position.clone().sub(ziel).normalize();
     const winkel = THREE.MathUtils.radToDeg(richtung.angleTo(start.richtung));
     return (
       ziel.distanceTo(start.ziel) > 0.06 * start.entfernung ||
@@ -1918,6 +1928,46 @@ class Viewer {
     return { position: this.kamera.position.toArray(), ziel: this.steuerung.target.toArray() };
   }
 
+  /** Blick samt Bildausschnitt, von dem aus `zoomeAuf` losfliegt. */
+  zoomStart() {
+    const ausschnitt = this.kamera.view?.enabled ? this.kamera.view : null;
+    return { ...this.kameraZustand(), versatz: { x: ausschnitt?.offsetX ?? 0, y: ausschnitt?.offsetY ?? 0 } };
+  }
+
+  /** Öffnen vom Startbildschirm: Die Kamera kommt von `von` (zoomStart), taucht ins Modell ein, schwingt zur Seite und öffnet den
+   *  Blick auf das Ziel, das gerade gesetzt oder angeflogen wird. `sanft`: gemerkter Blick, kürzer und ohne Schwung. Eine
+   *  Berührung überspringt den Rest; bei reduzierter Bewegung bleibt es beim Ziel. */
+  zoomeAuf(von, { sanft = false } = {}) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const pose = (position, ziel) => ({ ziel, kugel: new THREE.Spherical().setFromVector3(position.clone().sub(ziel)) });
+    const f = this.#flug;
+    const nach = f ? pose(f.ziel.clone().addScaledVector(f.richtung, f.entfernung), f.ziel.clone()) : pose(this.kamera.position, this.steuerung.target.clone());
+    const start = pose(new THREE.Vector3(...von.position), new THREE.Vector3(...von.ziel));
+    const drehung = THREE.MathUtils.euclideanModulo(nach.kugel.theta - start.kugel.theta + Math.PI, 2 * Math.PI) - Math.PI; // kürzester Weg herum
+    const nah = Math.min(start.kugel.radius, nach.kugel.radius);
+    const tiefe = sanft ? 0.3 : THREE.MathUtils.clamp(Math.log(nah / (0.34 * nach.kugel.radius)), 0.25, 0.95);
+    this.#flug = { zoom: { start, nach, drehung, tiefe, schwung: sanft ? 0 : SCHWUNG, zeit: sanft ? FLUGZEIT : ZOOMZEIT, versatz: von.versatz }, beginn: performance.now() };
+    this.#zoomSchritt(this.#flug.beginn);
+    this.zeichneBald();
+  }
+
+  #zoomSchritt(jetzt) {
+    const { start, nach, drehung, tiefe, schwung, zeit, versatz } = this.#flug.zoom;
+    const t = THREE.MathUtils.clamp((jetzt - this.#flug.beginn) / zeit, 0, 1);
+    const weit = THREE.MathUtils.smootherstep(t, 0.12, 1); // das Öffnen
+    const tauch = Math.sin(Math.PI * t ** 0.62) ** 2; // das Eintauchen, am tiefsten nach einem Drittel
+    const quer = Math.sin(Math.PI * t ** 0.8) ** 2;
+    const lerp = THREE.MathUtils.lerp;
+    const abstand = Math.max(this.steuerung.minDistance, Math.exp(lerp(Math.log(start.kugel.radius), Math.log(nach.kugel.radius), weit) - tiefe * tauch));
+    const kugel = new THREE.Spherical(abstand, lerp(start.kugel.phi, nach.kugel.phi, weit), start.kugel.theta + drehung * weit + schwung * quer);
+    const ziel = start.ziel.clone().lerp(nach.ziel, weit);
+    this.#wendeFreiAn(versatz, THREE.MathUtils.smootherstep(t, 0, 0.45));
+    if (t >= 1) this.#flug = null;
+    this.#setzeKamera(ziel, new THREE.Vector3().setFromSpherical(kugel).normalize(), abstand);
+    if (t >= 1) this.#beiKamera?.();
+    return t < 1;
+  }
+
   /** Stellt eine Kamera aus kameraZustand() wieder her; Unbrauchbares wird ignoriert. */
   setzeKameraZustand(zustand) {
     const gut = (werte) => Array.isArray(werte) && werte.length === 3 && werte.every(Number.isFinite);
@@ -2227,6 +2277,7 @@ class Viewer {
 
   #flugSchritt(jetzt) {
     const flug = this.#flug;
+    if (flug.zoom) return this.#zoomSchritt(jetzt);
     const t = Math.min(1, (jetzt - flug.beginn) / FLUGZEIT);
     const weich = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
     const ziel = flug.start.ziel.clone().lerp(flug.ziel, weich);

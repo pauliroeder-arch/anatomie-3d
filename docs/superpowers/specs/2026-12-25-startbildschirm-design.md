@@ -41,3 +41,13 @@ Nur aus belegten Quellen oder dem Skript, jede Zeile mit Quelle, wie bei der ers
 
 ## Offen
 - Nichts. Vor dem Live-Stellen Bilder zeigen.
+
+## Nachtrag 27.12.: Öffnen mit eigener Bewegung (Wunsch)
+
+Jeder der drei Wege öffnet sich anders (`app/js/oeffnen.js`, Kamera in `viewer.zoomeAuf`):
+
+- **Anatomiemodell:** Das Glas fliegt vorbei, die Kamera taucht bis an den Brustkorb ein, schwingt einmal herum und öffnet den Blick aufs ganze Modell (1,5 s). Nach dem Haus-Knopf geht es kürzer (0,65 s) zurück zum gemerkten Blick.
+- **Quiz und Üben:** Die Übungen werden wie Karteikarten ausgeteilt, drehen sich um („?“ wird zum Namen) und liegen dann als Knöpfe da. Ausgeteilt wird nur, was im Blatt zu sehen ist.
+- **Erklärungen:** Eine Herzschlag-Linie läuft über den Bildschirm, aus ihr geht die Liste auf.
+
+Regeln: Das Ziel ist sofort offen, die Bewegung liegt nur darüber. Jede Berührung überspringt den Rest. Bei „Bewegung reduzieren“ entfällt alles. Endblick und Endlage sind genau die ohne Bewegung.

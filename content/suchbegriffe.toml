@@ -215,8 +215,8 @@ quelle = "ZF, DC Musculus deltoideus"
 
 [[begriff]]
 ids = ["trapezius-descendens-r", "trapezius-transversa-r", "trapezius-ascendens-r"]
-texte = ["Trapezmuskel", "Kapuzenmuskel"]
-quelle = "ZF, DC Musculus trapezius"
+texte = ["Trapezmuskel", "Kapuzenmuskel", "Kappenmuskel"]
+quelle = "ZF, DC Musculus trapezius, WP Musculus trapezius"
 
 [[begriff]]
 ids = ["iliocostalis-lumborum-r", "iliocostalis-thoracis-r", "iliocostalis-cervicis-r", "longissimus-thoracis-r", "longissimus-cervicis-r", "longissimus-capitis-r", "spinalis-thoracis-r", "spinalis-cervicis-r"]
@@ -225,7 +225,7 @@ quelle = "ZF, DC Musculus erector spinae, WP Musculus erector spinae"
 
 [[begriff]]
 ids = ["sternocleidomastoideus-r"]
-texte = ["Kopfwendermuskel"]
+texte = ["Kopfwendermuskel", "SCM"]
 quelle = "WP Musculus sternocleidomastoideus"
 
 [[begriff]]
