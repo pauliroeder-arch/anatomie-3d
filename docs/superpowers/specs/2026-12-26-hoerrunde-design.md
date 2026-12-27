@@ -21,3 +21,13 @@ Solange die Runde läuft, bleibt der Bildschirm an (`wakeLock`, wo es das gibt).
 
 ## Teile
 `hoerrunde.js` (Texte, Vorrat, Runde; ohne DOM), `hoerblatt.js` (Karte, Stimme, Zeiten) auf `uebungsbuehne.js`. „Ich lerne“ gilt wie bei den anderen Übungen.
+
+## Nachtrag 27.12.2026: aufgenommene Stimme
+**Wunsch:** Die Stimme klang „noch sehr computermäßig“. Nach zwei Hörproben gewählt: **Stimme A, ruhig** (Chatterbox Multilingual V3, Klang nach „Thorsten“, CC0; `exaggeration` und `cfg_weight` 0,5). Eine eigene Stimme kann sie später ersetzen: `daten/stimme/referenz.wav` austauschen, alles neu sprechen.
+
+- **Vorab gesprochen:** jede Frage, jede Antwort und jedes mögliche Ergebnis der Runde (941 Sätze). `scripts/stimme/texte.mjs` schreibt sie aus (Zahlen als Wörter), `sprechen.py` spricht, `pruefen.py` hört mit einer Spracherkennung gegen (Schlechtes wird neu gesprochen), `packen.mjs` baut `app/stimme/NN.mp3` und `app/data/stimme.json`.
+- **Schlüssel ist der Text.** Ändert sich eine Karte, passt die alte Aufnahme nicht mehr; diesen Satz liest dann die Stimme des Geräts, bis er neu gesprochen ist.
+- **Laden:** Pakete von etwa einer halben Million Byte, nach Muskeln geordnet, erst beim Hören. Das Paket der Antwort und der nächsten Frage lädt schon während der Frage. Die Webseite behält gehörte Pakete für ohne Netz, lädt sie aber nie ungefragt.
+- **Rückfall:** Kommt ein Paket nicht in 6 Sekunden, liest die Stimme des Geräts, und eine Minute lang wird es nicht neu versucht. Die Kachel gibt es damit auch ohne deutsche Stimme auf dem Gerät.
+- **iPhone:** Der erste Ton beginnt noch im Tipp (kurze Stille), danach spielt dasselbe Tonelement weiter. Zieht man die Kopfhörer ab, hält die Runde an.
+- **Artifact:** Die Pakete liegen als Assets, Adressen in `scripts/stimme-assets.json`.

@@ -1,7 +1,7 @@
 // Baut die Web-Ausgabe für GitHub Pages: dist-web/ mit index.html, models/, Manifest, Symbolen, Lizenzen.
 // Es kommt NUR hinein, was in POSITIVLISTE steht (keine Quell-Inhalte: kein content/, docs/, pipeline/, keine Skripte,
 // PDFs oder Markdown-Dateien). Modelle werden relativ aus models/ geladen, so geht die Seite auch unter /lernatlas/.
-// Dazu sw.js für die Offline-Nutzung (scripts/web/sw.js, offline.js).
+// Die Aufnahmen der Hör-Runde ebenso aus stimme/. Dazu sw.js für die Offline-Nutzung (scripts/web/sw.js, offline.js).
 // Aufruf: npm run web; Notausgang ohne Service Worker: npm run web -- --ohne-offline
 import { createHash } from "node:crypto";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -17,7 +17,7 @@ const QUELLE = new URL("./web/", import.meta.url);
 export const ZIEL = new URL("../dist-web/", import.meta.url);
 
 /** Dateiendungen, die dist-web/ enthalten darf (alles andere bricht den Bau ab). `.nojekyll` hat keine Endung. */
-export const ERLAUBTE_ENDUNGEN = new Set([".html", ".glb", ".png", ".webmanifest", ".txt", ""]);
+export const ERLAUBTE_ENDUNGEN = new Set([".html", ".glb", ".mp3", ".png", ".webmanifest", ".txt", ""]);
 /** Das einzige Skript, das als eigene Datei hinausgeht: ein Service Worker kann nicht in der Seite stehen. */
 export const DIENST = "sw.js";
 export const SYMBOLE = [
@@ -105,9 +105,10 @@ export async function dateien(ordner, vor = "") {
   return liste.sort();
 }
 
-/** Hängt den Offline-Vorrat an die Seite und baut den Service Worker dazu. `modelle`: Name → Adresse mit Prüfsumme.
+/** Hängt den Offline-Vorrat an die Seite und baut den Service Worker dazu. `modelle`: Name → Adresse mit Prüfsumme;
+ *  `stimme`: Adressen der Aufnahmen, die erst beim Hören gespeichert werden (nicht im Voraus geladen).
  *  `bau` ist die Prüfsumme über alles, was zusammengehört; daran erkennen Seite und Service Worker einander. */
-export function mitOffline(seite, { dienst, skript, modelle }) {
+export function mitOffline(seite, { dienst, skript, modelle, stimme = [] }) {
   const bau = sha256([seite, dienst, skript].join("\n")).slice(0, 16);
   const fertig = genau(
     genau(seite, VERSION_ZEILE, `${VERSION_ZEILE}\n  ${OFFLINE_ZEILE}`, "Versions-Zeile"),
@@ -122,6 +123,7 @@ export function mitOffline(seite, { dienst, skript, modelle }) {
     drei: liesImportMap(fertig).integrity,
     kern: [knochen],
     modelle: Object.values(uebrige),
+    stimme,
     klein: ["manifest.webmanifest", "symbol-192.png", "apple-touch-icon.png", "LIZENZEN.txt"],
   };
   return { seite: fertig, dienst: `const PLAN = ${JSON.stringify(plan, null, 1)};\n${dienst}` };
@@ -131,7 +133,7 @@ export function mitOffline(seite, { dienst, skript, modelle }) {
  *  `app`: Ordner der App (die Tests bauen damit eine zweite Fassung).
  *  `offline: false` ist der Notausgang: Seite ohne Anmeldung, sw.js räumt auf und meldet sich ab. */
 export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
-  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, buendel] = await Promise.all([
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, buendel] = await Promise.all([
     readFile(new URL("index.html", app), "utf8"),
     readFile(new URL("data/strukturen.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", app), "utf8").then(JSON.parse),
@@ -143,6 +145,7 @@ export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
     readFile(new URL("data/faszien.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/weiblich.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/physiologie.json", app), "utf8").then(JSON.parse),
+    readFile(new URL("data/stimme.json", app), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", app))],
       bundle: true,
@@ -166,11 +169,17 @@ export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
       console.warn(`Hinweis: app/${pfad} fehlt, die Web-Ausgabe lässt die Ebene ${name} ohne Modell.`);
     }
   }
-  let seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, modellUrls: {}, version: gitKurz() });
+  const stimmBytes = {};
+  const pakete = []; // Aufnahmen der Hör-Runde, ebenso mit Prüfsumme
+  for (const { url, klips } of stimme.pakete) {
+    stimmBytes[url] = await readFile(new URL(url, app));
+    pakete.push({ url: `${url}?v=${sha256(stimmBytes[url]).slice(0, 16)}`, klips });
+  }
+  let seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme: { pakete }, modellUrls: {}, version: gitKurz() });
   seite = genau(seite, MODELL_URLS_LEER, MODELL_URLS_LEER.replace("{}", () => JSON.stringify(modelle)), "Modell-Adressen");
   const skriptdatei = (name) => readFile(new URL(name, QUELLE), "utf8");
   let dienst = await skriptdatei("sw-aus.js");
-  if (offline) ({ seite, dienst } = mitOffline(seite, { dienst: await skriptdatei("sw.js"), skript: await skriptdatei("offline.js"), modelle }));
+  if (offline) ({ seite, dienst } = mitOffline(seite, { dienst: await skriptdatei("sw.js"), skript: await skriptdatei("offline.js"), modelle, stimme: pakete.map((p) => p.url) }));
   const eigene = eigeneAdressen(seite);
   if (eigene.some((a) => a.startsWith("/"))) throw new Error(`Web-Ausgabe zeigt auf Adressen ab /: ${eigene.join(", ")}`);
 
@@ -185,6 +194,8 @@ export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
   await copyFile(new URL("apple-touch-icon.png", QUELLE), new URL("apple-touch-icon.png", ziel));
   await copyFile(new URL("LIZENZEN.txt", QUELLE), new URL("LIZENZEN.txt", ziel));
   for (const [pfad, bytes] of Object.entries(modellBytes)) await schreibe(pfad, bytes);
+  if (stimme.pakete.length) await mkdir(new URL("stimme/", ziel), { recursive: true });
+  for (const [pfad, bytes] of Object.entries(stimmBytes)) await schreibe(pfad, bytes);
   await schreibe(DIENST, dienst);
 
   // Sperre: nur erlaubte Dateiarten, nie Quellordner.

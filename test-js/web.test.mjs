@@ -108,6 +108,17 @@ test("Service Worker: Plan nennt genau diese Seite und jedes Modell mit der Prü
   for (const d of p.klein) assert.ok(liste.includes(d), `${d} fehlt`);
 });
 
+test("Aufnahmen der Hör-Runde: jedes Paket liegt bei, mit Prüfsumme in Seite und Service Worker, und seine Quelle ist genannt", async () => {
+  const p = await plan();
+  assert.deepEqual(p.stimme.map((a) => a.split("?")[0]).sort(), liste.filter((d) => d.endsWith(".mp3")));
+  for (const adresse of p.stimme) assert.equal(adresse.split("?v=")[1], sha256(await readFile(new URL(adresse.split("?")[0], ziel))).slice(0, 16));
+  assert.deepEqual(JSON.parse(seite.match(/id="daten-stimme">([^<]*)</)[1]).pakete.map((x) => x.url), p.stimme);
+  if (p.stimme.length) {
+    const lizenzen = await readFile(new URL("LIZENZEN.txt", ziel), "utf8");
+    for (const wort of ["Chatterbox", "Thorsten", "CC0"]) assert.ok(lizenzen.includes(wort) && seite.includes(wort), wort);
+  }
+});
+
 test("Notausgang (--ohne-offline): Seite meldet nichts an, sw.js meldet sich ab und hat keinen fetch", async () => {
   const aus = pathToFileURL(join(ordner, "aus") + "/");
   const { seite: ohne } = await baueWeb(aus, { offline: false });

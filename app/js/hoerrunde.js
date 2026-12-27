@@ -103,6 +103,10 @@ export function waehleFragen(vorrat, { zuletzt = [], zufall = Math.random, anzah
   return [...erste, ...reihe.filter((e) => !erste.includes(e))].slice(0, anzahl);
 }
 
+/** Ergebnis am Ende der Runde. */
+export const endeText = ({ von, sassen, bewertet }) =>
+  bewertet ? `${sassen} von ${bewertet} ${sassen === 1 ? "saß" : "saßen"}` : von === 1 ? "Eine Frage gehört" : `${von} Fragen gehört`;
+
 /** Ablauf einer Runde. `werte(true|false|null)`: saß, nochmal, nicht bewertet; danach steht die nächste Frage bereit. */
 export function erstelleRunde(fragen) {
   const liste = [...fragen];
@@ -112,6 +116,7 @@ export function erstelleRunde(fragen) {
   let bewertet = 0;
   return {
     frage: () => liste[i] ?? null,
+    naechste: () => liste[i + 1] ?? null,
     stand: () => ({ nr: Math.min(i + 1, liste.length), von: liste.length, sassen, bewertet }),
     /** → true, wenn es das erste Urteil zu dieser Frage war (nur das zählt). */
     werte(gewusst) {

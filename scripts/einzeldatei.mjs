@@ -29,7 +29,7 @@ const packeStil = (html) =>
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
  *  etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, modellUrls, version }) {
+export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, modellUrls, version }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
   if (version !== undefined && !/^[\w.-]{1,40}$/.test(version)) throw new Error(`Versionsstand ${JSON.stringify(version)} ungültig`);
   if (version !== undefined && html.split(VERSION_META).length !== 2) throw new Error(`app/index.html: ${VERSION_META} genau einmal erwartet`);
@@ -58,6 +58,7 @@ export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, t
         (faszien ? `<script type="application/json" id="daten-faszien">${JSON.stringify(faszien).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (weiblich ? `<script type="application/json" id="daten-weiblich">${JSON.stringify(weiblich).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (physiologie ? `<script type="application/json" id="daten-physiologie">${JSON.stringify(physiologie).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (stimme ? `<script type="application/json" id="daten-stimme">${JSON.stringify(stimme).replaceAll("<", "\\u003c")}</script>\n` : "") +
         `<script type="application/json" id="modell-urls">${JSON.stringify(modellUrls)}</script>\n` +
         "</body>",
     )
@@ -101,6 +102,21 @@ export async function pruefeModellAssets(assets, ordner = APP) {
   return urls;
 }
 
+/** Verzeichnis der Aufnahmen (app/data/stimme.json) mit den Asset-Adressen aus scripts/stimme-assets.json; prüft wie
+ *  pruefeModellAssets, dass jedes Paket so hochgeladen ist, wie es in app/stimme/ liegt. */
+export async function stimmeMitAssets(stimme, assets, ordner = APP) {
+  const offen = [];
+  const pakete = [];
+  for (const { url, klips } of stimme.pakete) {
+    const name = url.split("/").pop();
+    const summe = createHash("sha256").update(await readFile(new URL(url, ordner))).digest("hex");
+    if (!assets[name]?.url || assets[name].sha256 !== summe) offen.push(`${url}: neu als Asset hochladen und scripts/stimme-assets.json aktualisieren`);
+    else pakete.push({ url: assets[name].url, klips });
+  }
+  if (offen.length) throw new Error(offen.join("\n"));
+  return { pakete };
+}
+
 /** Kurz-ID des aktuellen Commits (mit „-geaendert“ bei ungesicherten Änderungen); ohne git „unbekannt“. */
 export function gitKurz() {
   try {
@@ -114,7 +130,7 @@ export function gitKurz() {
 /** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map).
  *  `modellUrls`: Platzhalter statt der geprüften Assets, nur zum Messen der Seite (Tests), solange ein Modell nicht hochgeladen ist. */
 export async function baueEinzeldatei({ modellUrls } = {}) {
-  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, assets, buendel] = await Promise.all([
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, stimmAssets, assets, buendel] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
@@ -126,6 +142,8 @@ export async function baueEinzeldatei({ modellUrls } = {}) {
     readFile(new URL("data/faszien.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/weiblich.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/physiologie.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/stimme.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("stimme-assets.json", import.meta.url), "utf8").then(JSON.parse),
     readFile(new URL("modell-assets.json", import.meta.url), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
@@ -138,8 +156,9 @@ export async function baueEinzeldatei({ modellUrls } = {}) {
       logLevel: "silent",
     }),
   ]);
+  const messen = Boolean(modellUrls); // Platzhalter: nur die Größe zählt
   modellUrls ??= await pruefeModellAssets(assets);
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, modellUrls, version: gitKurz() });
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme: messen ? stimme : await stimmeMitAssets(stimme, stimmAssets), modellUrls, version: gitKurz() });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;

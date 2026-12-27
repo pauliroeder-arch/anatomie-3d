@@ -1,10 +1,15 @@
-// „Hör-Runde“: Ablauf von selbst, Knöpfe, Pause, gesperrte Stimme, Lernauswahl, Aufräumen, Maße. Die Stimme ist nachgebaut: `ende()` beendet den Satz.
+// „Hör-Runde“: Ablauf von selbst, Knöpfe, Pause, gesperrte Stimme, Lernauswahl, Aufräumen, Maße. Die Stimme des Geräts ist nachgebaut:
+// `ende()` beendet den Satz. Die Aufnahmen (stimme.js) spielt der Browser echt ab, mit einem kurzen Ton statt der Sätze.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
+import { kennung } from "../app/js/stimme.js";
+import { alleTexte } from "../scripts/stimme/texte.mjs";
 
+const TON = await readFile(new URL("./fixtures/ton.mp3", import.meta.url));
 let browser;
 let server;
 before(async () => {
@@ -16,11 +21,16 @@ after(async () => {
   await server?.stop();
 });
 
-/** `stimmen`: Sprachen der nachgebauten Stimmen; `gesperrt`: der Browser verlangt einen Tipp. */
-async function oeffne(t, { breite = 390, hoehe = 844, stimmen = ["de-DE"], uhr = false } = {}) {
+/** `stimmen`: Sprachen der nachgebauten Stimmen; `gesperrt`: der Browser verlangt einen Tipp. `aufnahmen`: Paket aus Tönen für alle Texte,
+ *  „weg“ heißt: im Verzeichnis, aber nicht zu laden; ohne spricht nur das Gerät. */
+async function oeffne(t, { breite = 390, hoehe = 844, stimmen = ["de-DE"], uhr = false, aufnahmen = null } = {}) {
   const g = await oeffneApp(browser, server.url, {
     breite, hoehe, kontext: { isMobile: breite < 1000, hasTouch: true, reducedMotion: "reduce" },
     vorher: async (seite) => {
+      const texte = aufnahmen ? alleTexte(JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen) : [];
+      const klips = texte.map((e) => kennung(e.text) + TON.length.toString(36)).join(" ");
+      await seite.route("**/data/stimme.json", (r) => r.fulfill({ json: { pakete: aufnahmen ? [{ url: "stimme/test.mp3", klips }] : [] } }));
+      await seite.route("**/stimme/test.mp3", (r) => (aufnahmen === "weg" ? r.abort() : r.fulfill({ contentType: "audio/mpeg", body: Buffer.concat(texte.map(() => TON)) })));
       if (uhr) await seite.clock.install();
       await seite.addInitScript((sprachen) => {
         let z = 9;
@@ -178,7 +188,45 @@ test("Verlangt das Gerät einen Tipp, wartet die Runde mit einem Hinweis", { tim
   sauber(g);
 });
 
-test("Kachel nur mit deutscher Stimme; die Lernauswahl gilt", { timeout: 120_000 }, async (t) => {
+test("Mit Aufnahmen: Die App spielt sie ab und geht von selbst weiter, auch ohne deutsche Stimme auf dem Gerät", { timeout: 120_000 }, async (t) => {
+  const g = await oeffne(t, { stimmen: ["en-US"], aufnahmen: "da" });
+  const { seite } = g;
+  await seite.evaluate(() => {
+    window.__blobs = [];
+    const alt = URL.createObjectURL;
+    URL.createObjectURL = (b) => (b.type === "audio/mpeg" && window.__blobs.push(b.size), alt.call(URL, b));
+  });
+  await seite.evaluate(() => window.__atlas.heute.oeffne());
+  await seite.locator(".hoer-zeile").click();
+  await seite.locator(".hoer-lage", { hasText: "Antworte laut." }).waitFor();
+  assert.deepEqual(await seite.evaluate(() => window.__blobs), [TON.length], "genau das Stück aus dem Paket");
+  await knopf(seite, "Antwort hören").click();
+  await seite.waitForFunction(() => window.__blobs.length === 2);
+  await seite.waitForFunction(() => document.querySelector("#karte .tast-runde")?.textContent === "Frage 2 von 10", null, { timeout: 15_000 });
+  await knopf(seite, "Pause").click();
+  const n = await seite.evaluate(() => window.__blobs.length);
+  await seite.waitForTimeout(700);
+  assert.equal(await seite.locator(".hoer-lage").innerText(), "");
+  await knopf(seite, "Weiter").click();
+  await seite.waitForFunction((m) => window.__blobs.length === m + 1, n);
+  assert.deepEqual(await gesagt(seite), [], "das Gerät spricht nicht");
+  sauber(g);
+});
+
+test("Lädt die Aufnahme nicht, liest die Stimme des Geräts; ohne sie sagt die Karte, woran es liegt", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, { aufnahmen: "weg" });
+  await starte(seite);
+  await seite.waitForFunction(() => window.__gesagt.length === 1);
+  assert.deepEqual(await gesagt(seite), [(await frage(seite)).frage]);
+  await knopf(seite, "Antwort hören").click();
+  assert.equal((await gesagt(seite)).length, 2, "nach dem Ausfall ohne Umweg");
+  const ohne = await oeffne(t, { stimmen: ["en-US"], aufnahmen: "weg" });
+  await starte(ohne.seite);
+  await ohne.seite.locator(".hoer-lage", { hasText: "Die Aufnahme lädt nicht. Prüfe dein Netz." }).waitFor();
+  assert.ok(await knopf(ohne.seite, "Weiter").isVisible());
+});
+
+test("Ohne Aufnahmen gibt es die Kachel nur mit deutscher Stimme; die Lernauswahl gilt", { timeout: 120_000 }, async (t) => {
   const ohne = await oeffne(t, { stimmen: ["en-US"] });
   await ohne.seite.evaluate(() => window.__atlas.heute.oeffne());
   await ohne.seite.locator(".pruefung-zeile").waitFor();

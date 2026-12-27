@@ -37,6 +37,7 @@ import { erstelleKennmuskelUebung } from "./kennmuskelblatt.js";
 import { erstelleKettenUebung } from "./ketteblatt.js";
 import { erstelleWurzelUebung } from "./wurzelblatt.js";
 import { erstelleHoerRunde } from "./hoerblatt.js";
+import { ladeVerzeichnis } from "./stimme.js";
 import { erstelleEngstellen, ladeEngstellen } from "./engstellen.js";
 import { erstelleRueckwegStapel } from "./rueckweg-stapel.js";
 import { ausspracheKnopf, erstelleAussprache } from "./aussprache.js";
@@ -224,6 +225,7 @@ const wurzel = erstelleWurzelUebung({ atlas, ui, fortschritt, isoliereZurueck: (
 atlas.wurzel = wurzel;
 const hoeren = erstelleHoerRunde({ atlas, ui, fortschritt, zufall: window.__quizZufall ?? Math.random }); // „Hör-Runde“
 atlas.hoeren = hoeren;
+void ladeVerzeichnis().then((verzeichnis) => verzeichnis && hoeren.nimmAufnahmen(verzeichnis));
 const puzzle = erstellePuzzleblatt({ atlas, ui, fortschritt }); // „Körper-Puzzle“
 atlas.puzzle = puzzle;
 

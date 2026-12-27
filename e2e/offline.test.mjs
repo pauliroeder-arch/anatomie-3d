@@ -2,13 +2,14 @@
 // voller oder gesperrter Speicher, Datensparmodus, Notausgang. Jeder Test hat einen eigenen Browser-Kontext.
 import { test, before, after, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { appendFile, cp, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { appendFile, cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp, bildAuswerten } from "./hilfen.mjs";
 import { baueWeb } from "../scripts/web.mjs";
+import { alleTexte } from "../scripts/stimme/texte.mjs";
 
 const EBENEN = ["baender", "muskeln", "nerven", "organe"];
 const LERNSTAND = "atlas.lernstand.v1";
@@ -22,11 +23,16 @@ const lage = { fassung: "a", netz: "da", dienstVorsatz: "", halb: null, anfragen
 before(async () => {
   ordner = await mkdtemp(join(tmpdir(), "offline-e2e-"));
   const ziel = (name) => pathToFileURL(join(ordner, name) + "/");
-  // Fassung B: anderer Titel, anderes Muskelmodell (angehängte Bytes liest der GLB-Leser nicht).
+  // Fassung B: anderer Titel, anderes Muskelmodell (angehängte Bytes liest der GLB-Leser nicht), Töne als Aufnahmen der Hör-Runde.
   await cp(new URL("../app/", import.meta.url), join(ordner, "app-b"), { recursive: true });
   const html = await readFile(join(ordner, "app-b/index.html"), "utf8");
   await writeFile(join(ordner, "app-b/index.html"), html.replace(/<title>[^<]*<\/title>/, "<title>Fassung B</title>"));
   await appendFile(join(ordner, "app-b/models/muskeln.glb"), Buffer.alloc(4));
+  const ton = await readFile(new URL("./fixtures/ton.mp3", import.meta.url));
+  const texte = alleTexte(JSON.parse(await readFile(join(ordner, "app-b/data/strukturen.json"), "utf8")).strukturen);
+  await mkdir(join(ordner, "app-b/stimme"), { recursive: true });
+  await writeFile(join(ordner, "app-b/stimme/01.mp3"), Buffer.concat(texte.map(() => ton)));
+  await writeFile(join(ordner, "app-b/data/stimme.json"), JSON.stringify({ pakete: [{ url: "stimme/01.mp3", klips: texte.map((e) => e.kennung + ton.length.toString(36)).join(" ") }] }));
   await symlink(new URL("../node_modules", import.meta.url).pathname, join(ordner, "node_modules"));
   await baueWeb(ziel("a"));
   await baueWeb(ziel("b"), { app: ziel("app-b") });
@@ -103,6 +109,30 @@ test("nach dem ersten Besuch läuft alles ohne Netz: Start, alle Ebenen, Lernsta
   assert.deepEqual(lage.anfragen.filter((d) => d.endsWith(".glb")), [], "Modelle kommen aus dem Speicher");
   assert.equal(await seite.evaluate((k) => localStorage.getItem(k), LERNSTAND), '{"probe":1}');
   await vorratFertig(seite);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Aufnahmen der Hör-Runde: nicht im Voraus geladen, einmal gehört auch ohne Netz da", { timeout: 180_000 }, async (t) => {
+  lage.fassung = "b";
+  const { seite, kontext, konsolenfehler } = await oeffne(t);
+  await vorratFertig(seite);
+  assert.deepEqual(lage.anfragen.filter((d) => d.endsWith(".mp3")), [], "14 MB lädt niemand ungefragt");
+  const hoere = async () => {
+    await seite.evaluate(() => void window.__atlas.hoeren.starte());
+    await seite.locator(".hoer-lage", { hasText: "Antworte laut." }).waitFor();
+    await seite.evaluate(() => window.__atlas.hoeren.beende());
+  };
+  await hoere();
+  assert.deepEqual(lage.anfragen.filter((d) => d.endsWith(".mp3")), ["stimme/01.mp3"]);
+  await warteAuf(seite, async () => {
+    for (const name of await caches.keys()) for (const { url } of await (await caches.open(name)).keys()) if (url.includes("stimme/01.mp3?v=")) return true;
+    return false;
+  }, "Paket gespeichert");
+  await netzWeg(kontext);
+  await seite.reload();
+  await bereit(seite);
+  await vorratFertig(seite);
+  await hoere();
   assert.deepEqual(konsolenfehler, []);
 });
 

@@ -1,5 +1,5 @@
 // Service Worker der Web-Ausgabe: Seite netzzuerst, Modelle und three.js nach Inhalt versioniert aus dem Speicher.
-// scripts/web.mjs setzt PLAN davor: { bau, seite, drei, kern, modelle, klein }. Entwurf: docs/superpowers/specs/2026-12-22-offline-design.md
+// scripts/web.mjs setzt PLAN davor: { bau, seite, drei, kern, modelle, stimme, klein }. Entwurf: docs/superpowers/specs/2026-12-22-offline-design.md
 // Regel: Jeder Speicherzugriff darf scheitern (voll, gesperrt); dann antwortet das Netz wie ohne Service Worker.
 const BASIS = self.registration.scope;
 // github.io teilt sich die Speicher aller Projektseiten: Namen tragen den Pfad, gelöscht wird nur, was so beginnt.
@@ -14,7 +14,8 @@ const DREI = new Map(Object.entries(PLAN.drei)); // Adresse → SRI-Prüfsumme a
 const KERN = [...DREI.keys(), ...PLAN.kern.map(voll), BASIS]; // die Seite zuletzt: liegt sie da, ist der Kern vollständig
 const MODELLE = PLAN.modelle.map(voll);
 const KLEIN = PLAN.klein.map(voll);
-const EIGENE = new Set([...KERN, ...MODELLE]);
+const VORRAT = [...KERN, ...MODELLE]; // lädt die Seite im Hintergrund vollständig
+const EIGENE = new Set([...VORRAT, ...PLAN.stimme.map(voll)]); // die Aufnahmen kommen dazu, sobald man sie hört
 const speicherFuer = (url) => (url === BASIS ? SEITE : INHALT);
 const laufend = new Map(); // Adresse → Versprechen: Hintergrund und App laden dieselbe Datei nicht doppelt
 
@@ -92,8 +93,8 @@ async function uebernimm(bau) {
 /** Gehört dieser Service Worker zum Bau der Seite, und was fehlt noch im Speicher? */
 async function stand(bau) {
   if (bau !== PLAN.bau) return { passt: false, fehlend: [] };
-  const da = await Promise.all([...EIGENE].map((url) => ausSpeicher(speicherFuer(url), url)));
-  return { passt: true, fehlend: [...EIGENE].filter((_, i) => !da[i]) };
+  const da = await Promise.all(VORRAT.map((url) => ausSpeicher(speicherFuer(url), url)));
+  return { passt: true, fehlend: VORRAT.filter((_, i) => !da[i]) };
 }
 
 self.addEventListener("fetch", (ereignis) => {
@@ -103,7 +104,7 @@ self.addEventListener("fetch", (ereignis) => {
   const ohneFrage = url.origin + url.pathname;
   if (anfrage.mode === "navigate") {
     if (ohneFrage === BASIS || ohneFrage === `${BASIS}index.html`) return ereignis.respondWith(seite(anfrage));
-  } else if (url.href.startsWith(`${BASIS}models/`) && /^[0-9a-f]{16}$/.test(url.searchParams.get("v") ?? "")) {
+  } else if (["models/", "stimme/"].some((ordner) => url.href.startsWith(BASIS + ordner)) && /^[0-9a-f]{16}$/.test(url.searchParams.get("v") ?? "")) {
     return ereignis.respondWith(modell(anfrage, ereignis));
   } else if (DREI.has(url.href)) {
     return ereignis.respondWith(ausSpeicher(INHALT, url.href).then((da) => da ?? fetch(anfrage)));

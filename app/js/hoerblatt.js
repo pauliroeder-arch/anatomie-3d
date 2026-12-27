@@ -1,8 +1,10 @@
 // „Hör-Runde“: Die App liest eine Frage vor, lässt Zeit zum lauten Antworten, liest die Antwort vor und macht von selbst weiter.
-// Fragen und Texte in hoerrunde.js, Karte in uebungsbuehne.js. Die erste Ansage kommt ohne Umweg aus dem Tipp: iPhones sprechen sonst nicht.
+// Fragen und Texte in hoerrunde.js, Karte in uebungsbuehne.js. Gesprochen wird die Aufnahme (stimme.js); gibt es keine oder fehlt das Netz,
+// liest die Stimme des Geräts. Die erste Ansage kommt ohne Umweg aus dem Tipp: iPhones sprechen sonst nicht.
 import { waehleStimme } from "./aussprache.js";
 import { kapitelId } from "./heute.js";
-import { DENKZEIT, NACHKLANG, RUNDE, erstelleRunde, vorratAus, waehleFragen } from "./hoerrunde.js";
+import { DENKZEIT, NACHKLANG, RUNDE, endeText, erstelleRunde, vorratAus, waehleFragen } from "./hoerrunde.js";
+import { erstelleStimme } from "./stimme.js";
 import { erstelleBuehne } from "./uebungsbuehne.js";
 import { UMFELD } from "./zeigen.js";
 
@@ -49,6 +51,7 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
   let wache = 0;
   let sperre = null; // Bildschirm bleibt an
   const waehleRoh = atlas.waehle;
+  const aufnahme = erstelleStimme({ fenster });
   const synthese = () => fenster.speechSynthesis ?? null;
   const vorrat = () => (atlas.daten ? (alle ??= vorratAus(atlas.daten.strukturen)) : []);
   function stimme() {
@@ -70,6 +73,7 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
 
   // ---------- Stimme und Zeit ----------
   function still() {
+    aufnahme.halte();
     fenster.clearTimeout(uhr);
     fenster.clearInterval(wache);
     const lief = ansage;
@@ -81,10 +85,23 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
       /* dann läuft der Satz eben aus */
     }
   }
+  const TIPP_NOETIG = "Tippe auf „Weiter“, dann liest die App vor.";
   function sage(text, danach) {
     still();
+    if (!aufnahme.hat(text)) return sageGeraet(text, danach);
+    const lage = (was) => () => void (lauf.teile.lage.textContent = was);
+    aufnahme.spiele(text, {
+      laedt: lage("Die Stimme lädt …"),
+      beginnt: lage(""),
+      fertig: danach,
+      gesperrt: () => halte(TIPP_NOETIG),
+      angehalten: () => halte("Angehalten."),
+      fehlt: () => sageGeraet(text, danach),
+    });
+  }
+  function sageGeraet(text, danach) {
     const mit = stimme();
-    if (!mit) return halte("Keine deutsche Stimme gefunden.");
+    if (!mit) return halte(aufnahme.da() ? "Die Aufnahme lädt nicht. Prüfe dein Netz." : "Keine deutsche Stimme gefunden.");
     const satz = new fenster.SpeechSynthesisUtterance(text);
     satz.voice = mit;
     satz.lang = mit.lang.replace("_", "-");
@@ -96,7 +113,7 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
       danach();
     };
     satz.onend = fertig;
-    satz.onerror = (e) => (e?.error === "not-allowed" && ansage === satz ? halte("Tippe auf „Weiter“, dann liest die App vor.") : fertig());
+    satz.onerror = (e) => (e?.error === "not-allowed" && ansage === satz ? halte(TIPP_NOETIG) : fertig());
     ansage = satz;
     const seit = Date.now();
     wache = fenster.setInterval(() => {
@@ -178,11 +195,13 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
     lauf.art = "frage";
     zeichne();
     zeigeMuskel(null);
-    sage(lauf.runde.frage().frage, () => {
+    const f = lauf.runde.frage();
+    sage(f.frage, () => {
       lauf.teile.lage.textContent = "Antworte laut.";
       laufband(DENKZEIT);
       warte(DENKZEIT, antwort);
     });
+    for (const text of [f.antwort, lauf.runde.naechste()?.frage]) aufnahme.bereite(text);
   }
   function antwort() {
     lauf.art = "antwort";
@@ -241,16 +260,18 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
     lassSchlafen();
     zeigeMuskel(null);
     const { von, sassen, bewertet } = lauf.runde.stand();
-    const text = bewertet ? `${sassen} von ${bewertet} saßen` : `${von} Fragen gehört`;
+    const text = endeText({ von, sassen, bewertet });
     buehne.zeigeKarte("ende", [buehne.kopf("Runde fertig"), neu("p", "tast-frage", text), buehne.reihe("tast-aktionen", knopf("Weitere 10", () => starte({ aus: lauf.aus }), "tast-haupt"))]);
     sage(`Runde fertig. ${text}.`, () => {});
   }
 
   // ---------- Starten und Beenden ----------
+  /** Vorlesen geht mit den Aufnahmen oder einer deutschen Stimme des Geräts; sonst gibt es die Kachel nicht. */
+  const moeglich = () => aufnahme.da() || Boolean(stimme());
   /** `aus`: Schlüssel, aus denen gefragt wird (Lernauswahl), sonst alles. */
   async function starte({ aus = null } = {}) {
     const topf = aus ? vorrat().filter((e) => aus.includes(e.schluessel)) : vorrat();
-    if (!atlas.viewer || !topf.length || !stimme()) return false;
+    if (!atlas.viewer || !topf.length || !moeglich()) return false;
     const mein = ++zaehler;
     still();
     const vorher = lauf?.vorher ?? buehne.raeumeFrei(); // nächste Runde: Was vorher war, bleibt für das Ende gemerkt
@@ -290,8 +311,9 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
     beende,
     vorrat,
     aktiv: () => lauf !== null,
-    /** Vorlesen geht nur mit deutscher Stimme; sonst gibt es die Kachel nicht. */
-    moeglich: () => Boolean(stimme()),
+    moeglich,
+    /** Verzeichnis der Aufnahmen (stimme.js), sobald es geladen ist. */
+    nimmAufnahmen: (verzeichnis) => aufnahme.nimm(verzeichnis),
     /** Die laufende Runde (für Tests); null außerhalb. */
     runde: () => lauf?.runde ?? null,
   };

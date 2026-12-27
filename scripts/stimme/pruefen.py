@@ -1,0 +1,71 @@
+"""Hört die eingesprochenen Sätze gegen: Eine Spracherkennung (faster-whisper) schreibt sie mit, verglichen wird mit dem Text.
+
+Was nicht passt (Wörter verschluckt, etwas angehängt, viel zu lang oder zu kurz), kommt nach daten/stimme/nochmal.json und wird mit
+sprechen.py --versuch N neu gesprochen. Dieses Skript behält dann je Satz die beste Fassung in klips/. Aufruf:
+    python -I scripts/stimme/pruefen.py <daten/stimme>
+"""
+
+import difflib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from faster_whisper import WhisperModel
+
+GUT = 0.80  # Ähnlichkeit von Mitschrift und Text, ab der ein Satz als richtig gesprochen gilt
+
+
+def klang(text: str) -> str:
+    """Grob, wie es klingt: Die Mitschrift schreibt lateinische Namen nach Gehör, Zahlen als Ziffern."""
+    zahlen = "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split()
+    t = re.sub(r"\d+", lambda m: zahlen[int(m[0])] if int(m[0]) < 13 else m[0], text.lower())
+    for alt, neu in [("ae", "e"), ("ä", "e"), ("oe", "ö"), ("ph", "f"), ("th", "t"), ("rh", "r"), ("ß", "ss"), ("y", "i"), ("ü", "i"), ("ck", "k"), ("qu", "kw"), ("x", "ks"), ("v", "f"), ("z", "ts")]:
+        t = t.replace(alt, neu)
+    t = re.sub(r"c(?=[eiö])", "ts", t).replace("c", "k")
+    return re.sub(r"(.)\1", r"\1", re.sub(r"[^a-zö]", "", t))
+
+
+def main() -> None:
+    ordner = Path(sys.argv[1])
+    modell = WhisperModel(str(ordner / "asr"), device="cpu", compute_type="int8", cpu_threads=4)
+    stand = ordner / "pruefung.json"
+    urteile = json.loads(stand.read_text("utf-8")) if stand.exists() else {}
+    saetze = json.loads((ordner / "texte.json").read_text("utf-8"))
+    for nr, s in enumerate(saetze):
+        for datei in [ordner / "klips" / f"{s['kennung']}.wav", *sorted(ordner.glob(f"versuch-*/{s['kennung']}.wav"))]:
+            name = f"{datei.parent.name}/{datei.name}"
+            if name in urteile or not datei.exists():
+                continue
+            roh = subprocess.run(["ffmpeg", "-v", "error", "-i", str(datei), "-af", "loudnorm=I=-18", "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+            ton = np.frombuffer(roh, np.float32)
+            text = " ".join(t.text.strip() for t in modell.transcribe(ton, language="de", beam_size=3, condition_on_previous_text=False)[0])
+            tempo = len(s["gesprochen"]) / max(len(ton) / 16000, 0.1)  # Zeichen je Sekunde
+            punkte = difflib.SequenceMatcher(None, klang(s["gesprochen"]), klang(text), autojunk=False).ratio()
+            urteile[name] = {"punkte": round(punkte, 3), "tempo": round(tempo, 1), "mitschrift": text}
+        if nr % 50 == 49:
+            stand.write_text(json.dumps(urteile, ensure_ascii=False, indent=0), "utf-8")
+    tempi = np.array([u["tempo"] for u in urteile.values()])
+    mitte = float(np.median(tempi))
+    guete = lambda u: u["punkte"] - (0.3 if not 0.55 < u["tempo"] / mitte < 1.6 else 0)
+    nochmal = []
+    for s in saetze:
+        fassungen = {n: u for n, u in urteile.items() if n.endswith(f"/{s['kennung']}.wav")}
+        if not fassungen:
+            continue
+        beste = max(fassungen, key=lambda n: guete(fassungen[n]))
+        ziel = ordner / "klips" / f"{s['kennung']}.wav"
+        if not beste.startswith("klips/"):
+            ziel.write_bytes((ordner / beste).read_bytes())
+            urteile[f"klips/{ziel.name}"] = fassungen[beste]
+        if guete(fassungen[beste]) < GUT:
+            nochmal.append({**s, **fassungen[beste]})
+    stand.write_text(json.dumps(urteile, ensure_ascii=False, indent=0), "utf-8")
+    (ordner / "nochmal.json").write_text(json.dumps(nochmal, ensure_ascii=False, indent=1), "utf-8")
+    print(f"{len(urteile)} Aufnahmen gehört, {len(nochmal)} Sätze noch einmal, Tempo {mitte:.1f} Zeichen/s")
+
+
+if __name__ == "__main__":
+    main()
