@@ -27,7 +27,11 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
 ### Nächstes Paket (im Branch, nicht live)
-Noch nichts gebaut. Nur ein Test wurde nachgezogen (`3931f40`, wartet auf den eingeglittenen Chip). Offene Punkte: `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`. Die Rückmeldung vom iPhone (Tempo der Öffnen-Animationen, Hör-Runde, ganze Sätze im Quiz) steht aus.
+- **Zoom ins Modell vereinfacht** (`0e0af00`, Rückmeldung vom 27.12.): nur noch ruhig herauszoomen, bis das Skelett in der Mitte steht.
+- **Startbildschirm** (Wunsch vom 27.12.): Tipp aufs Modell statt Knopf „Anatomiemodell“, „Quiz und Üben“ und „Erklärungen“ als zwei einzelne runde Knöpfe. Voller Testlauf steht noch aus.
+- **Menschlichere Stimme für die Hör-Runde** (Wunsch vom 27.12., in Arbeit): Chatterbox Multilingual V3 (MIT) läuft hier ohne Grafikkarte, rund 20 s je Satz. Es geht um 469 Fragen, 866 Texte, rund 58 Minuten Ton; sie würden vorab eingesprochen. Probe mit der freigegebenen Stimme „Thorsten“ (CC0). Der Nutzer möchte eventuell die eigene Stimme nachbilden lassen; die Webseite ist öffentlich, das wurde gesagt.
+- Dazu ein Test nachgezogen (`3931f40`, wartet auf den eingeglittenen Chip).
+ Offene Punkte: `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`. Die Rückmeldung vom iPhone (Tempo der Öffnen-Animationen, Hör-Runde, ganze Sätze im Quiz) steht aus.
 
 ### Live seit 27.12., 20:24 Uhr (Ja zu „Neues Paket live stellen“, damit verbraucht)
 **Aus Commit `45baff0`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Zoom, ausgeteilte Karten, Herzschlag-Linie, Hör-Runde, „SCM“ und ein ganzer Satz zum Nerv gelten als richtig, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.

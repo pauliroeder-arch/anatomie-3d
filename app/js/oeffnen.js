@@ -52,10 +52,11 @@ export function erstelleOeffnen({ dokument = document, fenster = window } = {}) 
     const bild = seite.cloneNode(true);
     bild.hidden = false;
     for (const e of [bild, ...bild.querySelectorAll("[id]")]) e.removeAttribute("id");
-    for (const e of bild.querySelectorAll(".startseite-kopf, .startseite-wahl > *")) e.style.animation = "none";
+    for (const e of bild.querySelectorAll(".startseite-kopf, .startseite-tipp, .startseite-wahl > *")) e.style.animation = "none";
     dazu(bild);
-    const [kopf, flaeche, hinweis] = [".startseite-kopf", ".startseite-flaeche", ".startseite-neu"].map((s) => bild.querySelector(s));
+    const [kopf, tipp, flaeche, hinweis] = [".startseite-kopf", ".startseite-tipp", ".startseite-knoepfe", ".startseite-neu"].map((s) => bild.querySelector(s));
     bewege(kopf, [{}, { opacity: 0, transform: "translateY(-14px)" }], { duration: 220, fill: "both" });
+    bewege(tipp, [{}, { opacity: 0 }], { duration: 160, fill: "both" });
     if (!hinweis.hidden) bewege(hinweis, [{}, { opacity: 0 }], { duration: 140, fill: "both" });
     return { bild, flaeche };
   }

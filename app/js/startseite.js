@@ -1,6 +1,6 @@
-// Startbildschirm: drei Wege vor dem Modell (Anatomiemodell, Quiz und Üben, Erklärungen). Er kommt nach dem Laden, außer ein
+// Startbildschirm: Ein Tipp aufs Skelett führt ins Modell, zwei Knöpfe zu „Quiz und Üben“ und „Erklärungen“. Er kommt nach dem Laden, außer ein
 // Direktlink oder ein wiederhergestellter Stand hat ein eigenes Ziel; der Haus-Knopf führt jederzeit zurück.
-// Was darunter liegt, bleibt, wie es war: Karte und Blick kehren mit „Anatomiemodell“ wieder. Texte nur per textContent.
+// Was darunter liegt, bleibt, wie es war: Karte und Blick kehren mit dem Tipp aufs Skelett wieder. Texte nur per textContent.
 import { erstelleOeffnen } from "./oeffnen.js";
 
 const GESEHEN = "atlas.willkommen.gesehen"; // derselbe Merker wie früher beim Willkommen: Neue lesen einmal, woher die Inhalte sind
@@ -40,7 +40,13 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     if (!viewer) return;
     const { min, max } = viewer.box;
     const hoehe = max.y - min.y;
-    viewer.fliegeZu({ mitte: [(min.x + max.x) / 2, max.y - hoehe * 0.235, (min.z + max.z) / 2], radius: hoehe * 0.25 }, { rand: 1 });
+    // Handy hoch ist die freie Fläche höher als breit: Dann rückt der Kopf nach oben, statt dass dort Leere steht.
+    const wahl = el("startseite-wahl").getBoundingClientRect();
+    const daneben = wahl.left > fenster.innerWidth / 2;
+    const frei = daneben ? fenster.innerHeight : wahl.top - seite.querySelector(".startseite-kopf").getBoundingClientRect().bottom;
+    const masstab = 2.2 * Math.min(daneben ? wahl.left : fenster.innerWidth, frei); // px, die das ganze Modell hoch wäre
+    const tiefer = Math.max(0, (frei / 2 - 28) / masstab - 0.235);
+    viewer.fliegeZu({ mitte: [(min.x + max.x) / 2, max.y - hoehe * (0.235 + tiefer), (min.z + max.z) / 2], radius: hoehe * 0.25 }, { rand: 1 });
   }
 
   function aktualisiere() {
@@ -58,7 +64,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     rahme();
   }
 
-  /** Über den Haus-Knopf: Übungen und Blätter enden, die Karte weicht und kommt mit „Anatomiemodell“ wieder. */
+  /** Über den Haus-Knopf: Übungen und Blätter enden, die Karte weicht und kommt mit dem Tipp aufs Skelett wieder. */
   function oeffne() {
     if (offen) return;
     oeffnen.raeume();
@@ -91,7 +97,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     atlas.orientierung?.plane();
   }
 
-  /** Ins Modell: Knopf, Tipp auf das Bild oder Escape. */
+  /** Ins Modell: Tipp aufs Skelett oder Escape. */
   function insModell() {
     if (!offen) return;
     schliesse({ zoom: true });
@@ -118,7 +124,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   el("startseite-ueben").addEventListener("click", (e) => gehe("ueben", e.currentTarget, () => atlas.heute, () => atlas.heute.oeffne()));
   el("startseite-erklaerungen").addEventListener("click", (e) => gehe("erklaerungen", e.currentTarget, () => atlas.physiologie, () => atlas.physiologie.oeffneListe({ beiSchluss: oeffne }), () => atlas.filme));
   el("startseite-info").addEventListener("click", () => el("quellen-knopf").click());
-  // Ein Tipp auf das Modell selbst meint das Modell.
+  // Auch neben dem Skelett (am Rand, zwischen den Knöpfen).
   seite.addEventListener("click", (e) => e.target === seite && insModell());
   dokument.addEventListener("keydown", (e) => {
     if (!offen || e.key !== "Escape" || e.defaultPrevented || dokument.querySelector("dialog[open]")) return;

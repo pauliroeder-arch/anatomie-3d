@@ -51,3 +51,8 @@ Jeder der drei Wege öffnet sich anders (`app/js/oeffnen.js`, Kamera in `viewer.
 - **Erklärungen:** Eine Herzschlag-Linie läuft über den Bildschirm, aus ihr geht die Liste auf.
 
 Regeln: Das Ziel ist sofort offen, die Bewegung liegt nur darüber. Jede Berührung überspringt den Rest. Bei „Bewegung reduzieren“ entfällt alles. Endblick und Endlage sind genau die ohne Bewegung.
+
+## Nachtrag 27.12., abends: Skelett antippen, zwei einzelne Knöpfe (Wunsch)
+- Der Knopf „Anatomiemodell“ ist weg. **Das Modell selbst ist der Knopf:** Ein Tipp irgendwo auf die freie Fläche öffnet es (Tastatur und Vorlesehilfe finden dort weiter einen echten Knopf „Anatomiemodell öffnen“). Der kleine Hinweis „Modell antippen“ steht zu seinen Füßen, weil man es sonst nicht sieht.
+- **„Quiz und Üben“** (hell gefüllt) und **„Erklärungen“** (Glas) sind zwei einzelne runde Knöpfe nebeneinander, wie „Antwort hören“ und „Pause“ in der Hör-Runde; die gemeinsame Fläche wirkte zu eng. Quer am Handy stehen sie untereinander. „12 fällig“ steht als zweite Zeile im Knopf.
+- Der Platz, der frei wird, gehört dem Skelett: Am Handy hoch ist es bis zu den Knien zu sehen, der Kopf steht oben.

@@ -40,14 +40,14 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
     const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe });
     assert.equal(await offen(seite), true);
     const messe = () => seite.evaluate(() =>
-      [...document.querySelectorAll("#startseite-titel, #startseite-info, #startseite-wahl h3, .startseite-knopf, #startseite-neu")].map((e) => {
+      [...document.querySelectorAll("#startseite-titel, #startseite-info, #startseite-wahl h3, .startseite-tipp, .startseite-knopf, #startseite-neu")].map((e) => {
         const r = e.getBoundingClientRect();
         // Name und Zahl; ohne Fälliges ist das Zahlenfeld leer und nicht da
         const name = document.createRange();
         name.selectNodeContents(e.firstChild);
         const texte = e.matches(".startseite-knopf") ? [name, ...[...e.querySelectorAll("small")].filter((k) => k.textContent)].map((k) => k.getBoundingClientRect()) : [];
         return { name: e.id || e.tagName, knopf: e.tagName === "BUTTON", x: r.x, y: r.y, r: r.right, u: r.bottom, w: r.width, h: r.height,
-          drin: texte.every((k) => k.top >= r.top + 2 && k.bottom <= r.bottom - 2 && k.right <= r.right - 20) };
+          drin: texte.every((k) => k.top >= r.top + 2 && k.bottom <= r.bottom - 2 && k.left >= r.left + 8 && k.right <= r.right - 8) };
       }));
     const teile = await messe();
     assert.equal(teile.length, 7);
@@ -63,6 +63,8 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
     await seite.evaluate(() => (document.getElementById("startseite-ueben-zeile").textContent = "128 fällig"));
     for (const [i, e] of (await messe()).entries()) assert.ok(e.drin && Math.abs(e.h - teile[i].h) < 1 && e.u <= hoehe, `${e.name} mit Zahl: ${JSON.stringify(e)}`);
     assert.equal(await seite.evaluate(() => ["suche", "suche-knopf", "heute-chip", "quiz-an", "ebenen", "haus-knopf"].filter((id) => document.getElementById(id).checkVisibility({ visibilityProperty: true })).join()), "", "vom Modell ist nichts zu sehen");
+    const luecke = await seite.evaluate(() => { const [a, b] = [...document.querySelectorAll(".startseite-knopf")].map((k) => k.getBoundingClientRect()); return Math.max(b.left - a.right, b.top - a.bottom); });
+    assert.ok(luecke >= 10, `die Knöpfe stehen einzeln: ${luecke}`);
     // Im Modell: Haus-Knopf groß genug, überlappt nichts in der Kopfzeile
     await seite.locator("#startseite-modell").click();
     assert.equal(await offen(seite), false);
@@ -76,7 +78,7 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
   });
 }
 
-test("Die drei Wege: Modell, Quiz und Üben, Erklärungen; Haus-Knopf führt zurück", { timeout: 100_000 }, async (t) => {
+test("Die drei Wege: Tipp aufs Modell, Quiz und Üben, Erklärungen; Haus-Knopf führt zurück", { timeout: 100_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   assert.match(await seite.locator("#startseite-neu").innerText(), /DocCheck, Wikipedia.*ohne Gewähr/);
   await seite.locator("#startseite-erklaerungen").click();
@@ -94,6 +96,19 @@ test("Die drei Wege: Modell, Quiz und Üben, Erklärungen; Haus-Knopf führt zur
   await seite.locator("#haus-knopf").click();
   await seite.keyboard.press("Escape");
   assert.equal(await offen(seite), false, "Escape führt ins Modell");
+  // Das Skelett ist der Knopf: Kopf, Brustkorb und Hand, wo sie gerade stehen, dazu Tastatur und Vorlesehilfe
+  for (const id of ["mandibula", "corpus-sterni", "ulna-r"]) {
+    await seite.evaluate(() => window.__atlas.startseite.oeffne());
+    await seite.waitForTimeout(500);
+    const [x, y] = await seite.evaluate((s) => { const v = window.__atlas.viewer, p = v.bildschirmPosition(v.mitteVon(s)); return [p.x, p.y]; }, id);
+    await seite.touchscreen.tap(x, y);
+    assert.equal(await offen(seite), false, `Tipp auf ${id} öffnet das Modell`);
+    assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null, "und wählt noch nichts aus");
+  }
+  await seite.evaluate(() => window.__atlas.startseite.oeffne());
+  assert.equal(await seite.getByRole("button", { name: /Anatomiemodell öffnen/ }).evaluate((k) => k === document.activeElement), true);
+  await seite.keyboard.press("Enter");
+  assert.equal(await offen(seite), false);
   assert.deepEqual(konsolenfehler, []);
 });
 
@@ -108,7 +123,7 @@ test("Filme noch unterwegs: die Knöpfe stehen schon richtig, ein früher Tipp a
   });
   assert.equal(await seite.evaluate(() => Boolean(window.__atlas.physiologie)), false);
   const vorher = await lage();
-  assert.equal(vorher.length, 5);
+  assert.equal(vorher.length, 4);
   await seite.locator("#startseite-erklaerungen").click();
   assert.equal(await seite.locator("#startseite-erklaerungen").getAttribute("aria-busy"), "true");
   assert.equal(await offen(seite), true);
