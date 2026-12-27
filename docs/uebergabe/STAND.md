@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 27.12.2026, 1:35 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 27.12.2026, 1:36 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -58,7 +58,8 @@ Pause am 26.12. tagsüber eingehalten, in der Nacht zum 27.12. weitergebaut (nä
 - **19 Hals- und Kaumuskeln als Stichworte** (`75ce0f4`): stehen jetzt in `content/zusammenfassung.md` 3c wie alle anderen, der alte Weg über `karte_*` in `content/muskeln.toml` ist weg. Dadurch haben auch sie Antwortknöpfe.
 - **Behobener Fehler im Quiz, der noch live ist** (`75ce0f4`): Bei rund 5,5 % der Fragen zu Ursprung, Ansatz und Nerv war ein als falsch gewerteter Knopf auch richtig (Latissimus, „Angulus inferior scapulae“). `nenntAuch` in `app/js/chips.js` schließt solche Knöpfe aus.
 - **Antwortknöpfe stehen ganz da** (`75ce0f4`): Vorher endeten am iPhone 71 von 164 mit „…“. Das Frageblatt wird dafür bis zu 46 % hoch und rollt nicht.
-- **Kandidat fürs nächste Live-Stellen: `75ce0f4`.** npm 887/887. Voller Browser- und Python-Lauf darauf läuft seit 1:28 Uhr. Probebau: 22 Dateien, Seite 2.047.794 Bytes (Ziel unter 2.097.152), alle Modelle passen zu ihren Prüfsummen.
+- **Zweiter behobener Fehler, der noch live ist** (`d97038e`, `e60c356`): Acht Muskeln fehlten in der Liste ihres Knochenpunkts und galten dort als falsch, vor allem der Serratus anterior am Margo medialis und der Tibialis anterior am Condylus lateralis tibiae. Neue Schreibweisen stehen als `tabellenbegriffe` in `content/knochen.toml`. Ein Test in `chips.test.mjs` prüft alle Knochenpunkte.
+- **Kandidat fürs nächste Live-Stellen: `e60c356`.** npm 888/888. Voller Browser- und Python-Lauf darauf läuft seit 27.12., 1:34 Uhr. Probebau: 22 Dateien, Seite 2.048.769 Bytes (Ziel unter 2.097.152), alle Modelle passen zu ihren Prüfsummen.
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
