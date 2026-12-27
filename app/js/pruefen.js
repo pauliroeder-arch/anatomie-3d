@@ -28,6 +28,16 @@ const GLEICHBEDEUTEND = {
   subcostalis: "spinalnerven", // R. anterior von Th12
   v3: "mandibularis", trigeminus: "mandibularis", massetericus: "mandibularis", mylohyoideus: "mandibularis", pterygoideus: "mandibularis", vii: "facialis",
 };
+/** Deutsche Namen in einer Antwort zur Innervation (wie auf den Nervenkarten und in content/suchbegriffe.toml). */
+const DEUTSCHE_NERVEN = [
+  ["(?:oberschenkel|femoral)nerv", "femoralis"], ["(?:schienbein|tibial)nerv", "tibialis"], ["(?:oberer|oberen) gesaessnerv", "gluteus superior"],
+  ["(?:unterer|unteren) gesaessnerv", "gluteus inferior"], ["lendenplexus|lendennervengeflecht", "plexus lumbalis"], ["sakralplexus|kreuzbeinnervengeflecht", "plexus sacralis"],
+  ["speichennerv|radialnerv", "radialis"], ["ellennerv|ulnarnerv", "ulnaris"], ["mediannerv|mittelarmnerv|mittlerer armnerv", "medianus"],
+  ["langer brustnerv", "thoracicus longus"], ["zwerchfellnerv", "phrenicus"], ["(?:zwischenrippen|interkostal)nerv(?:en)?", "intercostales"],
+  ["rami (?:dorsales|posteriores)", "rr dorsales"], ["gesichtsnerv", "facialis"], ["schamnerv", "pudendus"],
+  ...[["iii", 3, "oculomotorius"], ["iv", 4, "trochlearis"], ["v", 5, "trigeminus"], ["vi", 6, "abducens"], ["vii", 7, "facialis"], ["ix", 9, "glossopharyngeus"], ["x", 10, "vagus"], ["xi", 11, "accessorius"], ["xii", 12, "hypoglossus"]]
+    .map(([r, z, latein]) => [`hirnnerv (?:${r}|${z})|(?:${r}|${z}) hirnnerv`, latein]),
+].map(([muster, latein]) => [new RegExp(`\\b(?:${muster})\\b`, "g"), latein]);
 const SEITEN = new Set(["rechts", "links"]);
 const ARTIKEL = new Set(["der", "die", "das"]);
 
@@ -161,7 +171,7 @@ const NEBENBEI = /\b(akzessorisch|kleiner Teil|häufig auch|möglich|selten|dazu
 /** Die Hauptnerven der Lösung müssen genannt sein (bei „oder“ genügt einer), ohne fremde Nerven. Nebenbei Erwähntes
  *  (`NEBENBEI`) darf dabei sein, wird aber nicht verlangt. */
 export function pruefeInnervation(antwort, loesung) {
-  const genannt = genannteNerven(antwort, { immer: true });
+  const genannt = genannteNerven(DEUTSCHE_NERVEN.reduce((text, [muster, latein]) => text.replace(muster, latein), normalisiere(antwort)), { immer: true });
   if (!genannt.length) return false;
   const teile = String(loesung).split(";");
   const haupt = genannteNerven(teile.filter((teil) => !NEBENBEI.test(teil)).join(";"));
