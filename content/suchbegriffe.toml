@@ -1,6 +1,6 @@
-# Gebräuchliche Bezeichnungen für die Suche: deutsche Namen, Synonyme, Abkürzungen und Begriffe, die zu einer Struktur
-# führen, ohne ihr Name zu sein („Karpaltunnel“ → N. medianus). Sie gelten NUR für die Suche: Sie stehen auf keiner Karte,
-# und das Quiz wertet sie nicht (dafür gibt es `aliase` und `suchbegriffe` in den anderen Dateien).
+# Gebräuchliche Bezeichnungen: deutsche Namen, Synonyme, Abkürzungen und Begriffe, die zu einer Struktur führen, ohne ihr Name
+# zu sein („Karpaltunnel“ → N. medianus). Sie stehen auf keiner Karte. Die Suche findet damit, und als Antwort gilt ein Begriff,
+# der nur eine Struktur meint („großer Gesäßmuskel“). Was mehrere meint oder unten markiert ist, wertet das Quiz nicht.
 # pipeline/suchbegriffe.py hängt sie als `stichworte` an die Strukturen in app/data/strukturen.json, auch an den linken Zwilling.
 # Begriffe, die schon in knochen.toml, baender.toml, nerven.toml oder organe.toml stehen, bleiben dort.
 #
@@ -10,6 +10,8 @@
 #            „ZF“ = content/zusammenfassung.md.
 # kein_name  true, wenn der Begriff die Struktur nicht benennt, sondern eine Beschwerde, Verletzung oder Stelle, die zu ihr
 #            führt („Tennisarm“). Er kommt ins Feld `alltag`; die Vorschlagsliste schreibt dazu, warum der Treffer kommt.
+# nur_suche  true, wenn der Begriff zu ungenau für eine Antwort ist: eine Gruppe („Kaumuskel“), ein Teil („M. vocalis“) oder eine
+#            Umschreibung („Stimmritzenöffner“).
 
 # ================================================================ Muskeln: Bein
 
@@ -229,6 +231,7 @@ quelle = "WP Musculus sternocleidomastoideus"
 ids = ["masseter-r"]
 texte = ["Kaumuskel"]
 quelle = "DC Musculus masseter"
+nur_suche = true
 
 # ================================================================ Knochen und Knochenpunkte
 
@@ -499,8 +502,14 @@ quelle = "DC Akromioklavikulargelenk"
 
 [[begriff]]
 ids = ["discus-articularis-radioulnaris-distalis-r"]
-texte = ["TFCC", "Discus articularis ulnocarpalis"]
+texte = ["Discus articularis ulnocarpalis"]
 quelle = "WP Triangulärer fibrokartilaginärer Komplex"
+
+[[begriff]]
+ids = ["discus-articularis-radioulnaris-distalis-r"]
+texte = ["TFCC"]
+quelle = "WP Triangulärer fibrokartilaginärer Komplex"
+nur_suche = true
 
 [[begriff]]
 ids = ["retinaculum-flexorum-manus-r", "n-medianus-r"]
@@ -542,8 +551,14 @@ quelle = "DC Retinaculum"
 
 [[begriff]]
 ids = ["n-ischiadicus-r"]
-texte = ["Ischiasnerv", "Ischias", "Hüftnerv", "Sitzbeinnerv"]
+texte = ["Ischiasnerv", "Hüftnerv", "Sitzbeinnerv"]
 quelle = "DC Nervus ischiadicus, WP Nervus ischiadicus"
+
+[[begriff]]
+ids = ["n-ischiadicus-r"]
+texte = ["Ischias"]
+quelle = "DC Nervus ischiadicus, WP Nervus ischiadicus"
+nur_suche = true
 
 [[begriff]]
 ids = ["n-tibialis-r"]
@@ -579,6 +594,7 @@ quelle = "DC Nervus gluteus superior"
 ids = ["n-cutaneus-femoris-lateralis-r"]
 texte = ["Jeansnerv"]
 quelle = "DC Nervus cutaneus femoris lateralis"
+nur_suche = true
 
 [[begriff]]
 ids = ["n-cutaneus-femoris-posterior-r"]
@@ -767,6 +783,7 @@ quelle = "WP Musculus serratus posterior inferior"
 ids = ["intercostales-intimi-r"]
 texte = ["Zwischenrippenmuskeln"]
 quelle = "WP Musculi intercostales"
+nur_suche = true
 
 [[begriff]]
 ids = ["transversus-thoracis-r"]
@@ -797,6 +814,7 @@ quelle = "DC Musculus coccygeus"
 ids = ["sphincter-ani-externus-r"]
 texte = ["Schließmuskel", "Beckenboden"]
 quelle = "WP Musculus sphincter ani externus"
+nur_suche = true
 
 [[begriff]]
 ids = ["pterygoideus-medialis-r"]
@@ -817,11 +835,18 @@ quelle = "WP Musculus pterygoideus medialis, DC Musculus pterygoideus medialis"
 ids = ["occipitofrontalis-r"]
 texte = ["Musculus frontalis", "Musculus occipitalis", "Stirnmuskel", "Galea aponeurotica", "Kopfschwarte", "Stirnrunzeln"]
 quelle = "DC Musculus occipitofrontalis, WP Musculus corrugator supercilii, WP Musculus temporoparietalis"
+nur_suche = true
 
 [[begriff]]
 ids = ["corrugator-supercilii-r"]
-texte = ["Zornesfalte", "Korrugator", "Zusammenzieher der Augenbraue"]
+texte = ["Korrugator", "Zusammenzieher der Augenbraue"]
 quelle = "DC Musculus corrugator supercilii, WP Musculus corrugator supercilii"
+
+[[begriff]]
+ids = ["corrugator-supercilii-r"]
+texte = ["Zornesfalte"]
+quelle = "DC Musculus corrugator supercilii, WP Musculus corrugator supercilii"
+nur_suche = true
 
 [[begriff]]
 ids = ["procerus-r"]
@@ -830,8 +855,14 @@ quelle = "DC Musculus procerus, WP Musculus procerus"
 
 [[begriff]]
 ids = ["orbicularis-oculi-r"]
-texte = ["Ringmuskel des Auges", "Lidschluss"]
+texte = ["Ringmuskel des Auges"]
 quelle = "WP Musculus orbicularis oculi"
+
+[[begriff]]
+ids = ["orbicularis-oculi-r"]
+texte = ["Lidschluss"]
+quelle = "WP Musculus orbicularis oculi"
+nur_suche = true
 
 [[begriff]]
 ids = ["orbicularis-oris-r"]
@@ -872,6 +903,7 @@ quelle = "WP Musculus mentalis"
 ids = ["temporoparietalis-r"]
 texte = ["Musculus auricularis superior"]
 quelle = "DC Musculus temporoparietalis"
+nur_suche = true
 
 [[begriff]]
 ids = ["occipitofrontalis-r", "temporoparietalis-r", "corrugator-supercilii-r", "procerus-r", "orbicularis-oculi-r", "nasalis-r", "depressor-septi-nasi-r", "levator-labii-superioris-alaeque-nasi-r", "levator-labii-superioris-r", "zygomaticus-minor-r", "zygomaticus-major-r", "levator-anguli-oris-r", "risorius-r", "buccinator-r", "orbicularis-oris-r", "depressor-anguli-oris-r", "depressor-labii-inferioris-r", "mentalis-r"]
@@ -889,6 +921,7 @@ quelle = "DC Musculus levator palpebrae superioris"
 ids = ["genioglossus-r"]
 texte = ["Zungenherausstrecker"]
 quelle = "DC Musculus genioglossus"
+nur_suche = true
 
 [[begriff]]
 ids = ["constrictor-pharyngis-superior-r", "constrictor-pharyngis-medius-r", "constrictor-pharyngis-inferior-r"]
@@ -907,8 +940,14 @@ quelle = "DC Musculus cricothyroideus, DC Kehlkopfmuskulatur"
 
 [[begriff]]
 ids = ["cricoarytenoideus-posterior-r"]
-texte = ["Postikus", "Posticus", "Musculus cricoarytaenoideus posterior", "Stimmritzenöffner"]
+texte = ["Postikus", "Posticus", "Musculus cricoarytaenoideus posterior"]
 quelle = "DC Musculus cricoarytaenoideus posterior, DC Kehlkopfmuskulatur"
+
+[[begriff]]
+ids = ["cricoarytenoideus-posterior-r"]
+texte = ["Stimmritzenöffner"]
+quelle = "DC Musculus cricoarytaenoideus posterior, DC Kehlkopfmuskulatur"
+nur_suche = true
 
 [[begriff]]
 ids = ["cricoarytenoideus-posterior-r"]
@@ -923,8 +962,14 @@ quelle = "DC Musculus cricoarytaenoideus lateralis"
 
 [[begriff]]
 ids = ["thyroarytenoideus-r"]
-texte = ["Musculus thyroarytaenoideus", "Musculus vocalis", "Musculus thyroepiglotticus"]
+texte = ["Musculus thyroarytaenoideus"]
 quelle = "DC Musculus thyroarytaenoideus"
+
+[[begriff]]
+ids = ["thyroarytenoideus-r"]
+texte = ["Musculus vocalis", "Musculus thyroepiglotticus"]
+quelle = "DC Musculus thyroarytaenoideus"
+nur_suche = true
 
 [[begriff]]
 ids = ["arytenoideus-transversus"]

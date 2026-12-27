@@ -521,3 +521,12 @@ test("Name: deutsch gebeugtes Beiwort zählt, die falsche Seite nicht; „Caput 
   const pflicht = kernbegriffe(fhb, "I", kontext).filter((b) => b.pflicht).map((b) => b.label ?? b.begriff);
   assert.ok(pflicht.includes("N. plantaris medialis") && pflicht.includes("N. plantaris lateralis"), pflicht.join(", "));
 });
+
+test("Name: ein genauer Name einer anderen Struktur ist kein Teiltreffer", () => {
+  const r = bewerteAntwort({ antwort: "zweiköpfiger Oberarmmuskel", feld: "name", struktur: nachId.get("brachialis-r"), kontext });
+  assert.equal(r.sicher, false);
+  assert.match(verwechselt(r)[0], /biceps brachii/);
+  assert.equal(bewerteAntwort({ antwort: "dreiköpfiger Wadenmuskel", feld: "name", struktur: nachId.get("gastrocnemius-r"), kontext }).sicher, false, "das ist die Gruppe");
+  assert.equal(bewerteAntwort({ antwort: "Oberarmmuskel", feld: "name", struktur: nachId.get("brachialis-r"), kontext }).sicher, true);
+  assert.equal(bewerteAntwort({ antwort: "großer Gesäßmuskel", feld: "name", struktur: nachId.get("gluteus-maximus-r"), kontext }).sicher, true);
+});

@@ -51,10 +51,12 @@ export function grenze(laenge) {
   return laenge <= 8 ? 1 : 2;
 }
 
-/** Namen je Schlüssel, alle Namen flach und Gruppen (Suchbegriffe, die mehreren Strukturen derselben Art gehören). */
+/** Namen je Schlüssel, alle Namen flach und Gruppen (Suchbegriffe, die mehreren Strukturen derselben Art gehören).
+ *  Ein Stichwort der Suche („großer Gesäßmuskel“, „Peroneus longus“) gilt als Name, wenn es nur eine Struktur meint. */
 export function baueNamen(strukturen) {
   const eigene = new Map();
   const begriffe = new Map(); // namensform → Map(schluessel → typ)
+  const stichworte = new Map(); // namensform → Schlüssel, die es meint
   for (const struktur of strukturen) {
     const key = schluessel(struktur);
     if (!eigene.has(key)) eigene.set(key, new Set());
@@ -70,16 +72,26 @@ export function baueNamen(strukturen) {
       if (!begriffe.has(name)) begriffe.set(name, new Map());
       begriffe.get(name).set(key, struktur.typ);
     }
+    for (const begriff of struktur.stichworte ?? []) {
+      const name = namensform(begriff);
+      if (name) stichworte.set(name, (stichworte.get(name) ?? new Set()).add(key));
+    }
   }
   const gruppen = new Map();
   for (const [name, keys] of begriffe) {
     if (keys.size === 1) eigene.get([...keys.keys()][0]).add(name);
     else if (new Set(keys.values()).size === 1) gruppen.set(name, [...keys.keys()]);
   }
+  for (const [name, keys] of stichworte) if (keys.size === 1 && !begriffe.has(name)) eigene.get([...keys][0]).add(name);
+  // Wen ein Name genau so meint, auch wenn es mehrere sind: „dreiköpfiger Wadenmuskel“ ist kein Tippfehler von „zweiköpfiger …“.
+  const meint = new Map();
+  const merke = (name, keys) => { for (const key of keys) meint.set(name, (meint.get(name) ?? new Set()).add(key)); };
+  for (const [key, set] of eigene) for (const name of set) merke(name, [key]);
+  for (const [name, keys] of [...stichworte, ...[...begriffe].map(([n, m]) => [n, m.keys()])]) merke(name, keys);
   const nachSchluessel = new Map([...eigene].map(([key, set]) => [key, [...set]]));
   const alle = [];
   for (const [key, liste] of nachSchluessel) for (const name of liste) alle.push({ schluessel: key, name });
-  return { nachSchluessel, alle, gruppen };
+  return { nachSchluessel, alle, gruppen, meint };
 }
 
 const zahlenIn = (name) => name.split(" ").filter(istZahl).join(" ");
@@ -89,6 +101,8 @@ const zahlenIn = (name) => name.split(" ").filter(istZahl).join(" ");
 export function welcherName(antwort, namen, filter = () => true) {
   const text = namensform(antwort);
   if (!text) return null;
+  const genau = [...(namen.meint.get(text) ?? [])].filter(filter);
+  if (genau.length) return genau.length === 1 ? genau[0] : null;
   const zahlen = zahlenIn(text);
   let bester = Infinity;
   let treffer = new Set();
@@ -103,11 +117,12 @@ export function welcherName(antwort, namen, filter = () => true) {
   return treffer.size === 1 ? [...treffer][0] : null;
 }
 
-/** Richtig bei Abstand 0 zu einem eigenen Namen oder wenn der nächste Name zur Struktur gehört. */
+/** Richtig bei einem eigenen Namen oder, wenn niemand genau so heißt, bei dem mit den wenigsten Tippfehlern. */
 export function pruefeName(antwort, key, namen) {
   const text = namensform(antwort);
   if (!text) return false;
   if ((namen.nachSchluessel.get(key) ?? []).includes(text)) return true;
+  if (namen.meint.has(text)) return false;
   return welcherName(antwort, namen) === key;
 }
 

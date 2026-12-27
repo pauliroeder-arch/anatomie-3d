@@ -3,7 +3,7 @@
 // (Tippfehler, Abkürzungen, zerrissene Wörter) → je Begriff Abdeckung prüfen → Rest als Verwechslung/überzählig.
 import { klang, lagewort, normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
-import { baueNamen, genannteNerven, pruefeInnervation, schluessel } from "./pruefen.js";
+import { baueNamen, genannteNerven, namensform, pruefeInnervation, schluessel } from "./pruefen.js";
 import { falscheReihen, istZahl, zahlenGleich } from "./zahlen.js";
 import { kernWerte } from "./quiz.js";
 
@@ -833,6 +833,18 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
       const b = begriffe.find((x) => x.label === teilweise[i].begriff);
       const gesagt = (b?.alle ?? []).flat().filter((w) => a.treffer.has(w));
       if (ein.fremd?.size && gesagt.length && gesagt.every((w) => ein.fremd.has(w))) teilweise.splice(i, 1);
+    }
+  }
+  // „Zweiköpfiger Oberarmmuskel“ enthält den Namen „Oberarmmuskel“, meint aber genau den Biceps
+  if (feld === "name" && !fehlt.length) {
+    const key = schluessel(struktur), form = namensform(text), andere = kontext.namen.meint.get(form);
+    if (andere?.has(key) && !kontext.namen.nachSchluessel.get(key).includes(form)) { // Gruppe: „dreiköpfiger Wadenmuskel“ beim Gastrocnemius
+      return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })), teilweise: pflicht.map((b) => ({ begriff: b.label, anteil: 0.5 })) };
+    }
+    if (andere && !andere.has(key)) {
+      const latein = kontext.nachKey.get([...andere][0])?.latein ?? text;
+      const name = andere.size > 1 ? latein.split(",")[0] : latein;
+      return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })), verwechselt: [{ begriff: name, hinweis: `„${text}“ meint ${name}.` }] };
     }
   }
   // Was das Quiz als richtigen Nerv wertet, gilt auch hier: „Plexus sacralis“, „Nn. intercostales“ für die vorderen Äste

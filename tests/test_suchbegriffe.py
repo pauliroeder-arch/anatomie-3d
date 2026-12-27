@@ -13,11 +13,11 @@ def struktur(kennung, latein="X"):
     return {"id": kennung, "latein": latein, "deutsch": "", "suchbegriffe": []}
 
 
-def test_rechts_und_links_bekommen_den_begriff_nur_fuer_die_suche():
+def test_rechts_und_links_bekommen_den_begriff():
     strukturen = [struktur(k) for k in ("patella-r", "patella-l", "crista", "crista-l", "atlas")]
     assert ergaenze_suchbegriffe(strukturen, [Begriff(["patella-r", "crista", "atlas"], ["Kamm"], "DC X")]) == []
     assert [s["stichworte"] for s in strukturen] == [["Kamm"]] * 5
-    assert all(s["suchbegriffe"] == [] for s in strukturen)  # danach wertet das Quiz
+    assert all(s["suchbegriffe"] == [] for s in strukturen)  # Kurznamen aus den Inhaltsdateien
 
 
 def test_alltagsbegriffe_stehen_getrennt_von_den_namen():
@@ -25,6 +25,13 @@ def test_alltagsbegriffe_stehen_getrennt_von_den_namen():
     assert ergaenze_suchbegriffe(strukturen, [Begriff(["patella-r"], ["Sturz"], "DC X", kein_name=True)]) == []
     assert all(s["alltag"] == ["Sturz"] and "stichworte" not in s and s["suchbegriffe"] == [] for s in strukturen)
     assert "schon" in ergaenze_suchbegriffe(strukturen, [Begriff(["patella-r"], ["Sturz"], "DC X")])[0]
+
+
+def test_ungenaue_begriffe_stehen_getrennt_und_zaehlen_als_vorhanden():
+    strukturen = [struktur("masseter-r"), struktur("masseter-l")]
+    assert ergaenze_suchbegriffe(strukturen, [Begriff(["masseter-r"], ["Kaumuskel"], "DC X", nur_suche=True)]) == []
+    assert all(s["sucheauch"] == ["Kaumuskel"] and "stichworte" not in s for s in strukturen)
+    assert "schon" in ergaenze_suchbegriffe(strukturen, [Begriff(["masseter-r"], ["Kaumuskel"], "DC X")])[0]
 
 
 def test_unbekannte_und_doppelte_werden_gemeldet():

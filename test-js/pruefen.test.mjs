@@ -233,3 +233,9 @@ test("pruefeName: das Beiwort darf deutsch vorn stehen, die Seite muss stimmen",
   assert.equal(pruefeName("medialer Meniskus", typ("Meniscus lateralis"), namen), false);
   assert.equal(pruefeName("lateraler Malleolus", typ("Malleolus medialis"), namen), false);
 });
+
+test("pruefeName: Synonyme gelten, wenn sie nur eine Struktur meinen; ungenaue Suchwörter nicht", () => {
+  const key = (id) => schluessel(strukturen.find((s) => s.id === id));
+  for (const [antwort, id] of [["großer Gesäßmuskel", "gluteus-maximus-r"], ["Schneidermuskel", "sartorius-r"], ["Peroneus longus", "fibularis-longus-r"], ["Ischiasnerv", "n-ischiadicus-r"], ["LCA", "lig-cruciatum-anterius-r"], ["LWK 4", "vertebra-l4"], ["schlanker Muskel", "gracilis-r"]]) assert.equal(pruefeName(antwort, key(id), namen), true, antwort);
+  for (const [antwort, id] of [["Kaumuskel", "masseter-r"], ["Stimmritzenöffner", "cricoarytenoideus-posterior-r"], ["Tennisarm", "extensor-carpi-radialis-brevis-r"], ["dreiköpfiger Wadenmuskel", "gastrocnemius-r"], ["kleiner Gesäßmuskel", "gluteus-maximus-r"], ["LCP", "lig-cruciatum-anterius-r"], ["LWK 5", "vertebra-l4"]]) assert.equal(pruefeName(antwort, key(id), namen), false, antwort);
+});

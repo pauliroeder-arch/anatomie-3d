@@ -99,7 +99,7 @@ export function baueIndex(strukturen) {
     merke(struktur.latein, "latein");
     merke(struktur.deutsch, "deutsch");
     for (const begriff of struktur.suchbegriffe ?? []) merke(begriff, "begriff");
-    for (const begriff of struktur.stichworte ?? []) merke(begriff, "stichwort");
+    for (const begriff of [...(struktur.stichworte ?? []), ...(struktur.sucheauch ?? [])]) merke(begriff, "stichwort");
     for (const begriff of struktur.alltag ?? []) merke(begriff, "alltag");
     // Bei „Kapsel“ sind alle gleich gut: kurze lateinische Namen (Hüfte, Knie, Schulter) zuerst.
     for (const begriff of ARTNAMEN[struktur.aussehen] ?? []) merke(begriff, "stichwort", struktur.latein.length);

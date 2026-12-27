@@ -1,7 +1,8 @@
-"""Gebräuchliche Bezeichnungen für die Suche: content/suchbegriffe.toml → app/data/strukturen.json.
+"""Gebräuchliche Bezeichnungen: content/suchbegriffe.toml → app/data/strukturen.json.
 
-Je Eintrag Begriffe und die Strukturen, die sie meinen. Sie stehen im eigenen Feld `stichworte`, das nur die Suche liest:
-Das Quiz wertet Antworten nach `suchbegriffe` und soll davon unberührt bleiben. Der linke Zwilling (-r → -l, Punkte:
+Je Eintrag Begriffe und die Strukturen, die sie meinen. Sie stehen im Feld `stichworte`: Die Suche findet damit, und wer beim
+Üben „großer Gesäßmuskel“ antwortet, hat recht, solange der Begriff nur diese eine Struktur meint (`baueNamen` in
+app/js/pruefen.js). Mit `nur_suche = true` („Kaumuskel“ für den M. masseter) kommen sie ins Feld `sucheauch`, das nur die Suche liest. Der linke Zwilling (-r → -l, Punkte:
 Endung -l) bekommt die Begriffe mit. Mit `kein_name = true` („Tennisarm“) kommen sie ins Feld `alltag`: Der Begriff führt zur
 Struktur, ist aber nicht ihr Name, und die Vorschlagsliste schreibt ihn deshalb dazu.
 """
@@ -20,9 +21,11 @@ class Begriff:
     texte: list[str] = field(default_factory=list)
     quelle: str = ""
     kein_name: bool = False
+    nur_suche: bool = False
 
 
-_TYPEN = {"ids": list, "texte": list, "quelle": str, "kein_name": bool}
+FELDER = ("stichworte", "sucheauch", "alltag")
+_TYPEN = {"ids": list, "texte": list, "quelle": str, "kein_name": bool, "nur_suche": bool}
 
 
 def lade_suchbegriffe(pfad: str | Path) -> list[Begriff]:
@@ -65,9 +68,9 @@ def ergaenze_suchbegriffe(strukturen: list[dict[str, Any]], begriffe: list[Begri
                     continue  # unpaarig
                 struktur = nach_id[ziel]
                 for text in b.texte:
-                    vorhanden = [struktur["latein"], struktur.get("deutsch", ""), *struktur["suchbegriffe"], *struktur.get("stichworte", []), *struktur.get("alltag", [])]
+                    vorhanden = [struktur["latein"], struktur.get("deutsch", ""), *struktur["suchbegriffe"], *(t for f in FELDER for t in struktur.get(f, []))]
                     if text in vorhanden:
                         fehler.append(f"Suchbegriff „{text}“ steht bei „{ziel}“ schon")
                     else:
-                        struktur.setdefault("alltag" if b.kein_name else "stichworte", []).append(text)
+                        struktur.setdefault("alltag" if b.kein_name else "sucheauch" if b.nur_suche else "stichworte", []).append(text)
     return fehler

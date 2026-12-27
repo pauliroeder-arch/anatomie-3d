@@ -30763,7 +30763,7 @@
     "Kaumuskulatur"
    ],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Kaumuskel"
    ]
   },
@@ -30806,7 +30806,7 @@
     "Kaumuskulatur"
    ],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Kaumuskel"
    ]
   },
@@ -32239,7 +32239,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Zwischenrippenmuskeln"
    ]
   },
@@ -32290,7 +32290,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Zwischenrippenmuskeln"
    ]
   },
@@ -32851,7 +32851,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Schließmuskel",
     "Beckenboden"
    ]
@@ -32889,7 +32889,7 @@
    ],
    "suchbegriffe": [],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Schließmuskel",
     "Beckenboden"
    ]
@@ -33119,13 +33119,15 @@
     "mimische Muskulatur"
    ],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Musculus frontalis",
     "Musculus occipitalis",
     "Stirnmuskel",
     "Galea aponeurotica",
     "Kopfschwarte",
-    "Stirnrunzeln",
+    "Stirnrunzeln"
+   ],
+   "stichworte": [
     "Gesichtsmuskeln"
    ]
   },
@@ -33170,13 +33172,15 @@
     "mimische Muskulatur"
    ],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Musculus frontalis",
     "Musculus occipitalis",
     "Stirnmuskel",
     "Galea aponeurotica",
     "Kopfschwarte",
-    "Stirnrunzeln",
+    "Stirnrunzeln"
+   ],
+   "stichworte": [
     "Gesichtsmuskeln"
    ]
   },
@@ -33220,8 +33224,10 @@
     "mimische Muskulatur"
    ],
    "im_skript": false,
+   "sucheauch": [
+    "Musculus auricularis superior"
+   ],
    "stichworte": [
-    "Musculus auricularis superior",
     "Gesichtsmuskeln"
    ]
   },
@@ -33265,8 +33271,10 @@
     "mimische Muskulatur"
    ],
    "im_skript": false,
+   "sucheauch": [
+    "Musculus auricularis superior"
+   ],
    "stichworte": [
-    "Musculus auricularis superior",
     "Gesichtsmuskeln"
    ]
   },
@@ -33310,10 +33318,12 @@
    ],
    "im_skript": false,
    "stichworte": [
-    "Zornesfalte",
     "Korrugator",
     "Zusammenzieher der Augenbraue",
     "Gesichtsmuskeln"
+   ],
+   "sucheauch": [
+    "Zornesfalte"
    ]
   },
   {
@@ -33356,10 +33366,12 @@
    ],
    "im_skript": false,
    "stichworte": [
-    "Zornesfalte",
     "Korrugator",
     "Zusammenzieher der Augenbraue",
     "Gesichtsmuskeln"
+   ],
+   "sucheauch": [
+    "Zornesfalte"
    ]
   },
   {
@@ -33494,8 +33506,10 @@
    "im_skript": false,
    "stichworte": [
     "Ringmuskel des Auges",
-    "Lidschluss",
     "Gesichtsmuskeln"
+   ],
+   "sucheauch": [
+    "Lidschluss"
    ]
   },
   {
@@ -33540,8 +33554,10 @@
    "im_skript": false,
    "stichworte": [
     "Ringmuskel des Auges",
-    "Lidschluss",
     "Gesichtsmuskeln"
+   ],
+   "sucheauch": [
+    "Lidschluss"
    ]
   },
   {
@@ -35272,7 +35288,7 @@
     "Zungenmuskulatur"
    ],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Zungenherausstrecker"
    ]
   },
@@ -35314,7 +35330,7 @@
     "Zungenmuskulatur"
    ],
    "im_skript": false,
-   "stichworte": [
+   "sucheauch": [
     "Zungenherausstrecker"
    ]
   },
@@ -35946,7 +35962,9 @@
    "stichworte": [
     "Postikus",
     "Posticus",
-    "Musculus cricoarytaenoideus posterior",
+    "Musculus cricoarytaenoideus posterior"
+   ],
+   "sucheauch": [
     "Stimmritzenöffner"
    ],
    "alltag": [
@@ -35991,7 +36009,9 @@
    "stichworte": [
     "Postikus",
     "Posticus",
-    "Musculus cricoarytaenoideus posterior",
+    "Musculus cricoarytaenoideus posterior"
+   ],
+   "sucheauch": [
     "Stimmritzenöffner"
    ],
    "alltag": [
@@ -36112,7 +36132,9 @@
    ],
    "im_skript": false,
    "stichworte": [
-    "Musculus thyroarytaenoideus",
+    "Musculus thyroarytaenoideus"
+   ],
+   "sucheauch": [
     "Musculus vocalis",
     "Musculus thyroepiglotticus"
    ]
@@ -36153,7 +36175,9 @@
    ],
    "im_skript": false,
    "stichworte": [
-    "Musculus thyroarytaenoideus",
+    "Musculus thyroarytaenoideus"
+   ],
+   "sucheauch": [
     "Musculus vocalis",
     "Musculus thyroepiglotticus"
    ]
@@ -40727,8 +40751,10 @@
     "capsula-radiocarpalis-r"
    ],
    "stichworte": [
-    "TFCC",
     "Discus articularis ulnocarpalis"
+   ],
+   "sucheauch": [
+    "TFCC"
    ]
   },
   {
@@ -40769,8 +40795,10 @@
     "capsula-radiocarpalis-l"
    ],
    "stichworte": [
-    "TFCC",
     "Discus articularis ulnocarpalis"
+   ],
+   "sucheauch": [
+    "TFCC"
    ]
   },
   {
@@ -52873,7 +52901,7 @@
    "gebiet": [],
    "gebiet_schwach": [],
    "konstruiert": false,
-   "stichworte": [
+   "sucheauch": [
     "Jeansnerv"
    ]
   },
@@ -52904,7 +52932,7 @@
    "gebiet": [],
    "gebiet_schwach": [],
    "konstruiert": false,
-   "stichworte": [
+   "sucheauch": [
     "Jeansnerv"
    ]
   },
@@ -53587,9 +53615,11 @@
    "konstruiert": false,
    "stichworte": [
     "Ischiasnerv",
-    "Ischias",
     "Hüftnerv",
     "Sitzbeinnerv"
+   ],
+   "sucheauch": [
+    "Ischias"
    ]
   },
   {
@@ -53705,9 +53735,11 @@
    "konstruiert": false,
    "stichworte": [
     "Ischiasnerv",
-    "Ischias",
     "Hüftnerv",
     "Sitzbeinnerv"
+   ],
+   "sucheauch": [
+    "Ischias"
    ]
   },
   {
