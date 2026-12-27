@@ -14,7 +14,7 @@
 - Nur mit deutscher Stimme (wie der Aussprache-Knopf); ohne sie gibt es die Kachel nicht.
 
 ## Bildschirm
-Solange die Runde läuft, bleibt der Bildschirm an (`wakeLock`, wo es das gibt). Ob iPhones bei gesperrtem Bildschirm weiterlesen, ist nicht geprüft; versprochen wird es nirgends.
+Solange die Runde läuft, bleibt der Bildschirm an (`wakeLock`, wo es das gibt). Ist die App nicht zu sehen (andere App, Anruf, Bildschirm gesperrt), hält die Runde an und wartet auf „Weiter“; sonst liefen Fragen ungehört durch.
 
 ## Lernstand
 „Saß“ und „Nochmal“ zählen für das Tagesziel und die Schwächen der Region (`meldeAntwort`). Kein eigener Wiederholstand: Die Karten im Quiz fragen alle Felder zusammen ab, hier ist es nur eines.

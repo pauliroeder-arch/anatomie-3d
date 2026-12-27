@@ -134,6 +134,37 @@ test("Knöpfe: Antwort hören, Saß, Nochmal, Pause und Weiter; am Ende das Erge
   sauber(g);
 });
 
+test("Hängt eine Ansage, wird sie abgebrochen, bevor es weitergeht", { timeout: 60_000 }, async (t) => {
+  const { seite } = await oeffne(t, { uhr: true });
+  await starte(seite);
+  await seite.clock.runFor(44_000);
+  assert.equal(await seite.evaluate(() => window.speechSynthesis.speaking), true);
+  await seite.clock.runFor(2_000);
+  assert.equal(await seite.evaluate(() => window.speechSynthesis.speaking), false, "sonst reihte sich die nächste Ansage dahinter ein");
+  assert.equal(await seite.locator(".hoer-lage").innerText(), "Antworte laut.");
+  assert.equal((await gesagt(seite)).length, 1);
+});
+
+test("Ist die App nicht zu sehen, hält die Runde an und wartet auf „Weiter“", { timeout: 60_000 }, async (t) => {
+  const g = await oeffne(t, { uhr: true });
+  const { seite } = g;
+  await starte(seite);
+  const f = await frage(seite);
+  const sichtbar = (wert) => seite.evaluate((w) => {
+    Object.defineProperty(document, "visibilityState", { value: w, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, wert);
+  await sichtbar("hidden");
+  await seite.clock.runFor(120_000);
+  await sichtbar("visible");
+  assert.equal(await seite.locator(".hoer-lage").innerText(), "Angehalten, weil die App nicht zu sehen war.");
+  assert.equal(await stand(seite), "Frage 1 von 10");
+  assert.deepEqual(await gesagt(seite), [f.frage]);
+  await knopf(seite, "Weiter").click();
+  assert.deepEqual(await gesagt(seite), [f.frage, f.frage]);
+  sauber(g);
+});
+
 test("Verlangt das Gerät einen Tipp, wartet die Runde mit einem Hinweis", { timeout: 60_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;

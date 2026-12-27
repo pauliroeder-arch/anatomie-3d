@@ -1,11 +1,12 @@
 // „Fragen aus der Schule“: selbst aufgeschriebene Prüfungsfragen mit Stichworten. Rein, ohne DOM. Gespeichert als `heute.fragen`:
 // { id, frage, antwort, bereich, z }, Gelöschtes als { id, weg: true, z }, sonst käme es vom anderen Gerät zurück.
-export const MAX_FRAGEN = 60;
+export const MAX_FRAGEN = 60; // neu anlegen geht bis hier
 export const MAX_FRAGE = 200;
 export const MAX_ANTWORT = 500;
 export const BEREICHE = ["obere", "untere", "rumpf", "kopf"];
 /** Eigene Fragen je Gespräch nach Dauer in Minuten. */
 export const ANZAHL = { 5: 1, 10: 2, 15: 3, 30: 5 };
+const MAX_BEIDE = 2 * MAX_FRAGEN; // zwei volle Geräte zusammen: beim Abgleich geht nichts still verloren
 const MAX_WEG = 100; // so viele Löschvermerke reichen für den Abgleich zweier Geräte
 
 const idGut = (id) => typeof id === "string" && /^[a-z0-9-]{1,40}$/.test(id);
@@ -27,13 +28,13 @@ const reihe = (a, b) => (a.id < b.id ? -1 : 1);
 export function normalisiereFragen(roh) {
   if (!Array.isArray(roh)) return [];
   const je = new Map();
-  for (const r of roh.slice(0, 2 * (MAX_FRAGEN + MAX_WEG))) {
+  for (const r of roh.slice(0, 2 * (MAX_BEIDE + MAX_WEG))) {
     const e = eintrag(r);
     if (e && (!je.has(e.id) || gewinnt(e, je.get(e.id)) > 0)) je.set(e.id, e);
   }
   const neueste = (liste, n) => liste.sort((a, b) => b.z - a.z || reihe(a, b)).slice(0, n);
   const alle = [...je.values()];
-  return [...neueste(alle.filter((e) => !e.weg), MAX_FRAGEN), ...neueste(alle.filter((e) => e.weg), MAX_WEG)].sort(reihe);
+  return [...neueste(alle.filter((e) => !e.weg), MAX_BEIDE), ...neueste(alle.filter((e) => e.weg), MAX_WEG)].sort(reihe);
 }
 export const vereinigeFragen = (a, b) => normalisiereFragen([...(a ?? []), ...(b ?? [])]);
 

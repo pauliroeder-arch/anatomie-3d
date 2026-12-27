@@ -5,7 +5,7 @@ import { karteninhalt } from "./karteikarte.js";
 import { baueArtWahl, zeigeKarteikarte, zeigeSchritte } from "./antwortblatt.js";
 import { erstelleZeigen, UMFELD } from "./zeigen.js";
 import { schluessel } from "./pruefen.js";
-import { ART_NAME } from "./quiz.js";
+import { ART_NAME, mitFunktion } from "./quiz.js";
 import { FALSCHER_NAME, FEHLTIPP } from "./verwechslungen.js";
 
 const TIEF_ANTEIL = 0.08; // so wenige Sichtlinien dürfen das Ziel treffen, damit es als „in der Tiefe“ gilt
@@ -59,7 +59,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
   }
 
   /** Eine Frage in der gewählten Antwortart stellen. `opts`:
-   *  struktur, fragenDaten, ganz (dieselbe Frage mit allen Teilen), key, runde, nurFrei (Fokus-Zusatzfragen bleiben Freitext),
+   *  struktur, fragenDaten, offen (Teile, die an der Karte offen sind), key, runde, nurFrei (Fokus-Zusatzfragen bleiben Freitext),
    *  zeigeStruktur() (Auswahl und Kamera auf die Struktur, wie bisher), beiErgebnis(ergebnis), beiSchliessen().
    *  `ergebnis` = { antworten, fragenDaten } (Freitext) | { wertungen, fragenDaten, note } (Zeigen, Chips) | { nurNote } (Karteikarte). */
   function stelle(opts, { menueOffen = false } = {}) {
@@ -77,7 +77,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
 
     if (wirksam === "frei") {
       zeigeStruktur();
-      const daten = fragenDaten.felder.length ? fragenDaten : (opts.ganz ?? fragenDaten); // nur die Funktion offen: der Freitext fragt sie nicht
+      const daten = mitFunktion(fragenDaten, opts.offen, struktur);
       ui.quizKarte.zeigeFrage(daten, {
         beiAufloesen: (antworten) => beiErgebnis({ antworten, fragenDaten: daten }),
         beiSchliessen,

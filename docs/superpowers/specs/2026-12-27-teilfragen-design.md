@@ -16,6 +16,8 @@ Eine Muskelfrage hat bis zu fünf Teile: Name, Ursprung, Ansatz, Innervation, Fu
 - **„Hier lohnt sich Üben“:** Eine Zeile für den Teil, der bei den meisten Muskeln offen ist (ab drei), z. B. „Innervation, bei 7 Muskeln offen“. Antippen fragt nur diesen Teil.
 
 ## Speicher
+Der Freitext fragt die Funktion sonst nicht; ist sie offen, kommt sie als selbst bewertetes Feld dazu, damit sie sich erledigen lässt.
+
 Karte `{ fach, faellig, z }` bekommt das freiwillige Feld `offen` (Liste aus `name`, `U`, `A`, `I`, `Funktion`, `M`). Alte Stände bleiben gültig, ohne Feld ist nichts offen. Sicherung, Rückgängig und Geräteabgleich nehmen es mit (jüngere Bewertung gewinnt, wie bisher). Unbekanntes wird verworfen. Strukturen mit nur einem Teil (Knochen, Bänder) speichern nichts dazu.
 
 ## Nicht dabei

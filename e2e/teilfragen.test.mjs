@@ -85,6 +85,23 @@ test("Freitext: Nur die Innervation war falsch, dann wird nur sie noch einmal ge
   assert.deepEqual(konsolenfehler, []);
 });
 
+test("Freitext: Ist nur die Funktion offen, wird sie gefragt und selbst bewertet; danach steigt die Karte", { timeout: 60_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { karten: { [SUPINATOR]: { ...offenI, offen: ["Funktion"] } } });
+  await runde(seite, [SUPINATOR]);
+  assert.deepEqual(await felder(seite), ["Funktion"]);
+  assert.equal(await karte(seite).locator("h2").textContent(), "M. supinator");
+  await seite.locator("#quiz-feld-Funktion").fill("Supination");
+  await seite.keyboard.press("Enter");
+  assert.match(await karte(seite).locator('[data-feld="Funktion"] .quiz-loesung').textContent(), /Supination/);
+  await karte(seite).locator('[data-feld="Funktion"]').getByRole("button", { name: "✓ richtig" }).click();
+  await weiter(seite);
+  await seite.locator('#karte[data-quiz="ende"]').waitFor();
+  const stand = await gespeichert(seite, SUPINATOR);
+  assert.equal("offen" in stand, false);
+  assert.equal(stand.fach, 2);
+  assert.deepEqual(konsolenfehler, []);
+});
+
 test("Zeigen: Ist nur ein Teil offen, steht der Name da und nur er wird gefragt; das Ende nennt ihn", { timeout: 60_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { antwortart: "zeigen", karten: { [SUPINATOR]: offenI } });
   await runde(seite, [SUPINATOR]);

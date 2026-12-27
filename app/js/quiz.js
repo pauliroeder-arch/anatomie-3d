@@ -1,5 +1,6 @@
 // Quiz: Vorrat, Fragen und Wertung. Rein, ohne DOM.
 import { baueNamen, schluessel, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet, genannteNerven } from "./pruefen.js";
+import { kernWert } from "./kernwert.js";
 
 export const EBENE_DER_ART = { knochen: "knochen", teil: "knochen", punkt: "knochen", band: "baender", muskel: "muskeln", nerv: "nerven" };
 export const ART_NAME = { muskel: "Muskel", punkt: "Knochenpunkt", knochen: "Knochen", teil: "Teil des Hüftbeins", band: "Ebene Bänder", nerv: "Nerv" };
@@ -83,6 +84,14 @@ export function frage(struktur, nachId = new Map()) {
     });
   }
   return { id: struktur.id, schluessel: schluessel(struktur), art, felder };
+}
+
+/** Der Freitext fragt die Funktion nur, wenn sie an der Karte offen ist (sonst würde sie dort nie erledigt), selbst bewertet
+ *  wie Ursprung und Ansatz. `fragenDaten.teile` (teile.js): die Runde fragt nur diese. */
+export function mitFunktion(fragenDaten, offen, struktur) {
+  const loesung = struktur.typ === "muskel" ? kernWert(struktur.kern, "Funktion") : undefined;
+  if (!loesung || !offen?.includes("Funktion") || (fragenDaten.teile && !fragenDaten.teile.includes("Funktion"))) return fragenDaten;
+  return { ...fragenDaten, felder: [...fragenDaten.felder, { name: "Funktion", titel: "Funktion", loesung, pruefung: "selbst" }] };
 }
 
 /** Alles, was die Prüfregeln brauchen: Namen und Strukturen nach ID. */

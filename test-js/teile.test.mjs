@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { MIN_OFFEN, groessteLuecke, karteRein, leseOffen, noteMitRest, nurOffene, offenNach, ungefragt } from "../app/js/teile.js";
-import { frage } from "../app/js/quiz.js";
+import { frage, mitFunktion, werte } from "../app/js/quiz.js";
 import { baueSchritte, teileVon } from "../app/js/schritte.js";
 import { bauePruefkontext } from "../app/js/quiz.js";
 import { erstelleFortschritt } from "../app/js/fortschritt.js";
@@ -50,6 +50,29 @@ test("Die Frage nur mit den offenen Teilen: Name als Überschrift, die Lösung b
   assert.equal(nurOffene(ganz, [], alle, "x"), ganz);
   assert.equal(nurOffene(ganz, alle, alle, "x"), ganz, "alles offen: die ganze Frage");
   assert.equal(nurOffene(ganz, ["M"], alle, "x"), ganz, "ein Teil, den es hier nicht gibt, zählt nicht");
+});
+
+test("Freitext: Eine offene Funktion wird mitgefragt, sonst bliebe sie für immer offen und die Karte stiege nie", () => {
+  const ganz = frage(supinator, kontext.nachId);
+  const alle = teileVon(supinator, ganz);
+  const felder = (offen) => mitFunktion(nurOffene(ganz, offen, alle, supinator.latein), offen, supinator).felder.map((f) => f.name);
+  assert.deepEqual(felder([]), ["name", "U", "A", "I"], "ohne Lücke bleibt der Freitext kurz");
+  assert.deepEqual(felder(["I"]), ["I"]);
+  assert.deepEqual(felder(["Funktion"]), ["Funktion"]);
+  assert.deepEqual(felder(["U", "Funktion"]), ["U", "Funktion"]);
+  assert.deepEqual(felder(alle), alle);
+  const nurTeil = nurOffene(ganz, ["U"], alle, supinator.latein); // Runde nur zum Ursprung, die Funktion ist auch offen
+  assert.deepEqual(mitFunktion(nurTeil, ["U", "Funktion"], supinator).felder.map((f) => f.name), ["U"]);
+
+  const daten = mitFunktion(nurOffene(ganz, ["Funktion"], alle, supinator.latein), ["Funktion"], supinator);
+  assert.match(daten.felder[0].loesung, /Supination/);
+  assert.equal(werte(daten, { Funktion: "Supination" }, supinator, kontext)[0].richtig, null, "selbst bewertet, wie Ursprung und Ansatz");
+  assert.equal(werte(daten, {}, supinator, kontext)[0].richtig, false);
+});
+
+test("Ein offener Teil, den die Karte nicht mehr hat, hält sie nicht auf", () => {
+  assert.deepEqual(ungefragt(["M", "U"], [{ feld: "U", richtig: true }], ["name", "U", "A"]), []);
+  assert.deepEqual(offenNach(["M", "U"], [{ feld: "A", richtig: true }], ["name", "U", "A"]), ["U"]);
 });
 
 test("Schritte: nur die offenen Teile, auch die Funktion, kein Zeigen ohne den Namen", () => {

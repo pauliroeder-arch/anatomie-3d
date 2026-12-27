@@ -67,6 +67,15 @@ test("Zwei Geräte: beide Fragen bleiben, die jüngere Fassung gilt, Gelöschtes
   assert.equal(heuteKanon(vereinigeHeute(handy, ipad)), heuteKanon(vereinigeHeute(ipad, handy)));
 });
 
+test("Zwei volle Geräte: beim Abgleich geht keine Frage still verloren; Neues geht erst wieder unter der Grenze", () => {
+  const voll = (geraet, ab) => { let h = heuteLeer(); for (let n = 0; n < MAX_FRAGEN; n++) h = setzeFrage(h, { frage: `${geraet} ${n}` }, ab + n); return h; };
+  const [handy, ipad] = [voll("Handy", 1_000), voll("iPad", 500_000)];
+  const beide = vereinigeHeute(handy, ipad);
+  assert.equal(fragenVon(beide).length, 2 * MAX_FRAGEN);
+  assert.equal(fragenVon(vereinigeHeute(beide, ipad)).length, 2 * MAX_FRAGEN);
+  assert.equal(setzeFrage(beide, { frage: "Noch eine" }, 900_000), beide);
+});
+
 test("Sicherung: Fragen gehen mit, auch wenn noch nichts gelernt ist", () => {
   const heute = mit(["Was begrenzt die Kniekehle?", "M. biceps femoris", "untere"]);
   const stand = { geschafft: [], karten: {}, heute };

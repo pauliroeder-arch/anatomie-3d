@@ -7,7 +7,7 @@
 - Im Gespräch kommen 1 (5 min), 2 (10), 3 (15) oder 5 (30) davon dran, gemischt zwischen die anderen. Frage lesen, laut antworten, „Antwort zeigen“, selbst beurteilen (saß, Lücke, fehlt). Darüber steht „Deine Frage“, damit sie nicht wie geprüfter Inhalt aussieht. Ohne Stichworte sagt die App das und lässt trotzdem beurteilen. Zu zweit sieht die prüfende Person die Stichworte sofort.
 - Bei „Knochen/Gelenk“ kommen sie nicht dran (zu eng). Bei Kapitel und „Meine Auswahl“ nur Fragen, deren Bereich dort vorkommt, und die ohne Bereich.
 
-**Speichern:** `heute.fragen` = Liste aus `{ id, frage, antwort, bereich, z }`, Gelöschtes als `{ id, weg: true, z }`, damit es vom anderen Gerät nicht zurückkommt. Höchstens 60 Fragen, Frage 200 und Antwort 500 Zeichen. Je Frage gilt die jüngere Fassung. Geht mit in Sicherung und Geräteabgleich. Texte kommen nur per `textContent` in die Seite und werden nirgends hingeschickt (auch nicht an die ausführliche Rückmeldung).
+**Speichern:** `heute.fragen` = Liste aus `{ id, frage, antwort, bereich, z }`, Gelöschtes als `{ id, weg: true, z }`, damit es vom anderen Gerät nicht zurückkommt. Neu anlegen geht bis 60 Fragen; beim Abgleich zweier Geräte bleiben bis zu 120, damit nichts still verloren geht. Frage 200 und Antwort 500 Zeichen. Je Frage gilt die jüngere Fassung. Geht mit in Sicherung und Geräteabgleich. Texte kommen nur per `textContent` in die Seite und werden nirgends hingeschickt (auch nicht an die ausführliche Rückmeldung).
 
 **Zählen:** Selbst beurteilt, also nicht in „Kernbegriffe getroffen“; zählt für das Tagesziel, aber ohne Karteikarte und ohne Schwächen-Kapitel.
 

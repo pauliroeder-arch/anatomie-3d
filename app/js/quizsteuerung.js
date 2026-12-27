@@ -121,11 +121,11 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     // Stand der Karte vor dieser Frage: mehrfaches Umwählen rückt das Fach nur einmal vor.
     const key = fragenDaten.schluessel ?? schluessel(struktur);
     const ausgang = fortschritt.karte(key);
-    const einzeln = teileZu(key, struktur).length > 0;
+    const teile = teileZu(key, struktur);
     /** Bewertung merken, dazu die Teile, die nicht saßen. Gibt zurück, was offen ist und diesmal gar nicht gefragt wurde. */
     const merkeNote = (note) => {
-      const rest = einzeln ? ungefragt(ausgang?.offen, wertungen) : [];
-      fortschritt.bewerte(key, noteMitRest(note, rest), { ausgang, offen: einzeln ? offenNach(ausgang?.offen, wertungen) : [] });
+      const rest = ungefragt(ausgang?.offen, wertungen, teile);
+      fortschritt.bewerte(key, noteMitRest(note, rest), { ausgang, offen: teile.length ? offenNach(ausgang?.offen, wertungen, teile) : [] });
       return rest;
     };
     const nr = lauf;
@@ -221,6 +221,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     arten.stelle({
       struktur,
       fragenDaten,
+      offen: fortschritt.karte(schluessel(struktur))?.offen,
       runde: false,
       zeigeStruktur: () => atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: false, ohneGebiet: true }),
       nachBlatt: () => atlas.quizZeige?.(struktur),
@@ -370,7 +371,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     arten.stelle({
       struktur,
       fragenDaten,
-      ganz,
+      offen,
       runde: true,
       key,
       nurFrei: key.startsWith(FOKUS_PRAEFIX), // die Zusatzfragen des Fokus (Listen) bleiben Freitext

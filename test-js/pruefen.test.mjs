@@ -130,11 +130,11 @@ test("genannteNerven: Arm- und Rumpfnerven", () => {
 test("Innervation von Gesicht und Kiefer: jeder Muskel nennt seinen Nerv, auch kurz oder genauer", () => {
   const zelle = (id) => kernWerte(strukturen.find((s) => s.id === id).kern).I;
   for (const [id, richtig, falsch] of [
-    ["temporalis-r", ["N. mandibularis", "V3", "N. trigeminus, V3"], ["N. femoralis", "N. facialis"]],
+    ["temporalis-r", ["N. mandibularis", "V3", "N. trigeminus, V3", "N. trigeminus"], ["N. femoralis", "N. facialis"]],
     ["masseter-r", ["N. mandibularis", "N. massetericus"], ["N. facialis", "N. femoralis"]],
     ["pterygoideus-lateralis-r", ["N. mandibularis (V3)", "N. pterygoideus lateralis"], ["N. facialis"]],
-    ["digastricus-r", ["N. facialis und N. mandibularis", "N. mylohyoideus, N. facialis"], ["N. facialis", "V3"]],
-    ["depressor-anguli-oris-r", ["N. facialis", "N. VII", "Fazialis"], ["N. mandibularis"]],
+    ["digastricus-r", ["N. facialis und N. mandibularis", "N. mylohyoideus, N. facialis"], ["N. facialis", "V3", "N. trigeminus"]],
+    ["depressor-anguli-oris-r", ["N. facialis", "N. VII", "Fazialis"], ["N. mandibularis", "N. trigeminus"]],
     ["sphincter-ani-externus-r", ["N. pudendus"], ["N. obturatorius"]],
   ]) {
     for (const antwort of richtig) assert.equal(pruefeInnervation(antwort, zelle(id)), true, `${id}: ${antwort}`);

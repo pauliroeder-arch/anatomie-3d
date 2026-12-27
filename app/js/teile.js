@@ -8,6 +8,8 @@ const HOCH = new Set(["gut", "leicht"]);
 /** Offene Teile aus gespeicherten Daten: nur Bekanntes, jedes einmal, in fester Reihenfolge. */
 export const leseOffen = (roh) => (Array.isArray(roh) ? TEILE.filter((t) => roh.includes(t)) : []);
 
+const nurDiese = (offen, teile) => leseOffen(offen).filter((t) => teile.includes(t));
+
 /** Karte fürs Speichern: { fach, faellig, z } und nur, wenn etwas offen ist, `offen`. */
 export function karteRein({ fach, faellig, z, offen }) {
   const teile = leseOffen(offen);
@@ -15,9 +17,9 @@ export function karteRein({ fach, faellig, z, offen }) {
 }
 
 /** Offene Teile nach einer Antwort: richtig Beantwortetes ist erledigt, Falsches offen, nicht Gefragtes bleibt.
- *  `wertungen` = [{ feld, richtig }]. */
-export function offenNach(alt, wertungen) {
-  const offen = new Set(leseOffen(alt));
+ *  `wertungen` = [{ feld, richtig }]. `teile`: die Teile dieser Karte; was sie nicht (mehr) hat, kann niemand nachholen. */
+export function offenNach(alt, wertungen, teile = TEILE) {
+  const offen = new Set(nurDiese(alt, teile));
   for (const { feld, richtig } of wertungen) {
     if (richtig === true) offen.delete(feld);
     else if (richtig === false) offen.add(feld);
@@ -26,7 +28,7 @@ export function offenNach(alt, wertungen) {
 }
 
 /** Offene Teile, die diesmal gar nicht gefragt wurden. */
-export const ungefragt = (alt, wertungen) => leseOffen(alt).filter((t) => !wertungen.some((w) => w.feld === t));
+export const ungefragt = (alt, wertungen, teile = TEILE) => nurDiese(alt, teile).filter((t) => !wertungen.some((w) => w.feld === t));
 
 /** Bleibt Ungefragtes offen, steigt die Karte nicht: aus „Gut“ und „Leicht“ wird „Schwer“ (gleiches Fach). */
 export const noteMitRest = (note, rest) => (rest.length && HOCH.has(note) ? "schwer" : note);
@@ -34,7 +36,7 @@ export const noteMitRest = (note, rest) => (rest.length && HOCH.has(note) ? "sch
 /** Die Frage nur mit ihren offenen Teilen; `teile` nennt sie (die Funktion hat in quiz.js kein eigenes Feld). Ist nichts
  *  offen oder alles, bleibt die Frage ganz. Ohne den Namen steht er als Überschrift da: Er war ja schon richtig. */
 export function nurOffene(fragenDaten, offen, alleTeile, name) {
-  const teile = leseOffen(offen).filter((t) => alleTeile.includes(t));
+  const teile = nurDiese(offen, alleTeile);
   if (!teile.length || teile.length === alleTeile.length) return fragenDaten;
   return { ...fragenDaten, teile, felder: fragenDaten.felder.filter((f) => teile.includes(f.name)), ...(teile.includes("name") ? {} : { ueberschrift: name }) };
 }

@@ -20,10 +20,11 @@ const AUCH_STAMM = { "laryngeus superior": ["vagus"], "laryngeus recurrens": ["v
 export const NERVEN_NOTFALL = ["spinalnerven"];
 // „temporalis“ ist nur zwei Buchstaben von „femoralis“ entfernt, meint aber nie diesen Nerv
 const NERV_WOERTER = new Set(["n", "nn", "nerv", "nervus", "nervi", "temporalis", "temporales"]);
-/** Andere Wörter für einen Nerv der Liste: V3, VII und die Muskeläste des N. mandibularis (wer sie nennt, ist genauer). */
+/** Andere Wörter für einen Nerv der Liste: V3, VII und die Muskeläste des N. mandibularis (wer sie nennt, ist genauer).
+ *  Muskeln versorgt der N. trigeminus nur über den N. mandibularis; sein Name gilt also auch. */
 const GLEICHBEDEUTEND = {
   peroneus: "fibularis", peronaeus: "fibularis", posteriores: "dorsales", pl: "plexus",
-  v3: "mandibularis", massetericus: "mandibularis", mylohyoideus: "mandibularis", pterygoideus: "mandibularis", vii: "facialis",
+  v3: "mandibularis", trigeminus: "mandibularis", massetericus: "mandibularis", mylohyoideus: "mandibularis", pterygoideus: "mandibularis", vii: "facialis",
 };
 const SEITEN = new Set(["rechts", "links"]);
 

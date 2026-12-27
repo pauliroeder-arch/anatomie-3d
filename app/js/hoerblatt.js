@@ -101,7 +101,10 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
     const seit = Date.now();
     wache = fenster.setInterval(() => {
       const s = synthese();
-      if ((Date.now() - seit > STUMM_NACH && !s.speaking && !s.pending) || Date.now() - seit > LAENGSTENS) fertig();
+      const lange = Date.now() - seit;
+      if (ansage !== satz || !((lange > STUMM_NACH && !s.speaking && !s.pending) || lange > LAENGSTENS)) return;
+      still(); // auch abbrechen: Hinter einer hängenden Ansage käme die nächste nie dran
+      danach();
     }, 500);
     try {
       synthese().speak(satz);
@@ -131,7 +134,10 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
     sperre = null;
     alte?.release?.().catch?.(() => {});
   }
-  dokument.addEventListener("visibilitychange", () => void haltWach());
+  dokument.addEventListener("visibilitychange", () => {
+    if (dokument.visibilityState === "hidden" && lauf && !lauf.ruht) halte("Angehalten, weil die App nicht zu sehen war."); // sonst liefen Fragen ungehört durch
+    void haltWach();
+  });
 
   // ---------- Modell ----------
   function zeigeMuskel(struktur) {

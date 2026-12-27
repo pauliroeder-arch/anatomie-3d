@@ -897,6 +897,10 @@
    "titel": "DocCheck Flexikon: Musculus cricothyroideus",
    "url": "https://flexikon.doccheck.com/de/Musculus_cricothyroideus"
   },
+  "wikipedia-kehlkopfmuskulatur": {
+   "titel": "Wikipedia: Kehlkopfmuskulatur",
+   "url": "https://de.wikipedia.org/wiki/Kehlkopfmuskulatur"
+  },
   "doccheck-musculus-cricoarytenoideus-posterior": {
    "titel": "DocCheck Flexikon: Musculus cricoarytenoideus posterior",
    "url": "https://flexikon.doccheck.com/de/Musculus_cricoarytenoideus_posterior"
@@ -35751,8 +35755,8 @@
    "region": "Kehlkopfmuskeln",
    "seite": "rechts",
    "kern": [
-    "**U:** Cartilago cricoidea",
-    "**A:** Vorderrand der Cartilago thyroidea",
+    "**U:** Arcus cartilaginis cricoideae",
+    "**A:** Unterrand und Cornu inferius der Cartilago thyroidea",
     "**I:** N. laryngeus superior (X): R. externus",
     "**Funktion:** spannt die Stimmbänder, indem er Ring- und Schildknorpel gegeneinander kippt; der Ton wird höher"
    ],
@@ -35770,7 +35774,8 @@
    ],
    "hinweis": "",
    "quellen": [
-    "doccheck-musculus-cricothyroideus"
+    "doccheck-musculus-cricothyroideus",
+    "wikipedia-kehlkopfmuskulatur"
    ],
    "suchbegriffe": [
     "Kehlkopfmuskeln",
@@ -35791,8 +35796,8 @@
    "region": "Kehlkopfmuskeln",
    "seite": "links",
    "kern": [
-    "**U:** Cartilago cricoidea",
-    "**A:** Vorderrand der Cartilago thyroidea",
+    "**U:** Arcus cartilaginis cricoideae",
+    "**A:** Unterrand und Cornu inferius der Cartilago thyroidea",
     "**I:** N. laryngeus superior (X): R. externus",
     "**Funktion:** spannt die Stimmbänder, indem er Ring- und Schildknorpel gegeneinander kippt; der Ton wird höher"
    ],
@@ -35810,7 +35815,8 @@
    ],
    "hinweis": "",
    "quellen": [
-    "doccheck-musculus-cricothyroideus"
+    "doccheck-musculus-cricothyroideus",
+    "wikipedia-kehlkopfmuskulatur"
    ],
    "suchbegriffe": [
     "Kehlkopfmuskeln",
