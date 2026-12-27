@@ -186,6 +186,8 @@ test("Chip „Region ✕“ steht nebeneinander mit „Isoliert“; ✕ setzt au
   assert.match(await chip.locator("#region-name").textContent(), /Obere Extremität/);
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.nurEbene("muskeln")));
   await seite.evaluate(() => window.__atlas.isoliereEbene("muskeln"));
+  // Der Chip gleitet beim Erscheinen 10 px herauf: erst messen, wenn er steht
+  await seite.evaluate(() => Promise.all(document.getElementById("isoliert").getAnimations().map((a) => a.finished)));
   const k1 = await chip.boundingBox();
   const k2 = await seite.locator("#isoliert").boundingBox();
   assert.ok(k2, "Isoliert-Chip da");
