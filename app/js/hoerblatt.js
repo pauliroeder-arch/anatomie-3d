@@ -86,6 +86,8 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
     }
   }
   const TIPP_NOETIG = "Tippe auf „Weiter“, dann liest die App vor.";
+  const GERAET_TIPP = "Die Aufnahme lädt nicht. Tippe auf „Weiter“, dann liest die Stimme deines Geräts vor.";
+  let gesprochen = false; // hat das Gerät schon einmal hörbar gesprochen?
   function sage(text, danach) {
     still();
     if (!aufnahme.hat(text)) return sageGeraet(text, danach);
@@ -112,6 +114,7 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
       fenster.clearInterval(wache);
       danach();
     };
+    satz.onstart = () => (gesprochen = true);
     satz.onend = fertig;
     satz.onerror = (e) => (e?.error === "not-allowed" && ansage === satz ? halte(TIPP_NOETIG) : fertig());
     ansage = satz;
@@ -119,8 +122,11 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
     wache = fenster.setInterval(() => {
       const s = synthese();
       const lange = Date.now() - seit;
+      if (ansage === satz && s.speaking) gesprochen = true; // manche Stimmen melden ihren Anfang nicht
       if (ansage !== satz || !((lange > STUMM_NACH && !s.speaking && !s.pending) || lange > LAENGSTENS)) return;
       still(); // auch abbrechen: Hinter einer hängenden Ansage käme die nächste nie dran
+      // Das iPhone verschluckt die erste Ansage, wenn sie nicht aus einem Tipp kommt, sondern erst nach einem Ladefehler
+      if (!gesprochen && aufnahme.da()) return halte(GERAET_TIPP);
       danach();
     }, 500);
     try {

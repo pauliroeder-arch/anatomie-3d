@@ -42,6 +42,7 @@ async function oeffne(t, { breite = 390, hoehe = 844, stimmen = ["de-DE"], uhr =
           speaking: false, pending: false,
           getVoices: () => sprachen.map((lang) => ({ lang, localService: true })),
           speak(satz) {
+            if (window.__stumm) return; // iPhone: Die erste Ansage außerhalb eines Tipps verschwindet ohne Meldung
             window.__gesagt.push(satz.text);
             window.__satz = satz;
             stimme.speaking = true;
@@ -220,6 +221,14 @@ test("Lädt die Aufnahme nicht, liest die Stimme des Geräts; ohne sie sagt die 
   assert.deepEqual(await gesagt(seite), [(await frage(seite)).frage]);
   await knopf(seite, "Antwort hören").click();
   assert.equal((await gesagt(seite)).length, 2, "nach dem Ausfall ohne Umweg");
+  const stumm = await oeffne(t, { aufnahmen: "weg" });
+  await stumm.seite.evaluate(() => (window.__stumm = true));
+  await starte(stumm.seite);
+  await stumm.seite.locator(".hoer-lage", { hasText: "Tippe auf „Weiter“, dann liest die Stimme deines Geräts vor." }).waitFor();
+  assert.equal(await stand(stumm.seite), "Frage 1 von 10", "läuft nicht stumm weiter");
+  await stumm.seite.evaluate(() => (window.__stumm = false));
+  await knopf(stumm.seite, "Weiter").click();
+  assert.deepEqual(await gesagt(stumm.seite), [(await frage(stumm.seite)).frage]);
   const ohne = await oeffne(t, { stimmen: ["en-US"], aufnahmen: "weg" });
   await starte(ohne.seite);
   await ohne.seite.locator(".hoer-lage", { hasText: "Die Aufnahme lädt nicht. Prüfe dein Netz." }).waitFor();
