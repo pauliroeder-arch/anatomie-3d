@@ -94,7 +94,9 @@ export function baueTeile(strukturen) {
     for (const n of t.namen) merke(n, t);
     for (const s of t.strukturen) for (const n of synonyme(s)) merke(n, t);
   }
-  for (const t of teile.values()) for (const s of t.strukturen) for (const n of synonyme(s)) if (meint.get(form(n)).size === 1) t.namen.add(n);
+  // Teilen es sich zwei, zählt der Muskel aus dem Skript: „schlanker Muskel“ heißt der Gracilis und auch der Procerus
+  const eindeutig = (menge, t) => menge.size === 1 || (t.skript && [...menge].filter((x) => x.skript).length === 1);
+  for (const t of teile.values()) for (const s of t.strukturen) for (const n of synonyme(s)) if (eindeutig(meint.get(form(n)), t)) t.namen.add(n);
   return [...teile.values()];
 }
 

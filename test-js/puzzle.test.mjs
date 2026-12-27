@@ -87,6 +87,8 @@ test("Erkennung: Sammelnamen fragen weiter, Mehrdeutiges fragt nach, bekannte Na
   assert.deepEqual(erkenne("Trochanter major", VERZEICHNIS).fremd, ["Trochanter major"]);
   // im Puzzle „Hüfte & Knie“ kommt nur einer vor: Dann ist es eindeutig
   assert.deepEqual(puzzle(["knie"]).nenne("Bizeps").neu.map((n) => n.teil.name), ["M. biceps femoris"]);
+  // „schlanker Muskel“ heißen Gracilis und Procerus: Im Puzzle zählt der aus dem Skript
+  assert.deepEqual(puzzle(["huefte"]).nenne("schlanker Muskel").neu.map((n) => n.teil.name), ["M. gracilis"]);
 });
 
 test("Beim Tippen: sofort, wenn der Name eindeutig zu Ende ist, sonst erst mit Enter oder Komma", () => {
