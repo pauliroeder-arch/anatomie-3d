@@ -123,6 +123,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             modus: schritt.modus,
             ebenen: schritt.ebenen,
             mindestens: schritt.mindestens,
+            auch: schritt.auch,
             beiFehl: ({ key: getippt, name, hilfe }) => {
               if (schritt.name === "name" && getippt.split(":")[0] === struktur.typ) atlas.verwechslungen?.merke(schluessel(struktur), getippt, FEHLTIPP);
               api.fehltipp(name, hilfe);

@@ -52,6 +52,11 @@ export function gebietMuskeln(struktur, nachId) {
   return [...eindeutig].map(([key, name]) => ({ schluessel: key, name }));
 }
 
+/** Was der Nerv auch versorgt, ohne dass man es nennen muss: über seine Äste, „oder“, oder nicht im Skript. Zählt als richtig. */
+export function auchVersorgt(struktur, nachId) {
+  return gebietMuskeln({ gebiet: struktur.gebiet_schwach }, nachId).filter((m) => !gebietMuskeln(struktur, nachId).some((g) => g.schluessel === m.schluessel));
+}
+
 /** Die Felder, die zu einer Struktur abgefragt werden. `nachId` (ID → Struktur) braucht nur die Nervenfrage nach Muskeln. */
 export function frage(struktur, nachId = new Map()) {
   const art = struktur.typ;
@@ -116,9 +121,11 @@ export function werte(frageDaten, antworten, struktur, kontext) {
       if (ergebnis.fremd.length) wertung.hinweis += `; gehört nicht hierher: ${ergebnis.fremd.join(", ")}`;
     } else if (feld.pruefung === "gebiet") {
       const erwartet = gebietMuskeln(struktur, kontext.nachId).map((m) => m.schluessel);
-      const ergebnis = pruefeGebiet(antwort, erwartet, kontext.namen);
+      const dazu = auchVersorgt(struktur, kontext.nachId);
+      const ergebnis = pruefeGebiet(antwort, erwartet, kontext.namen, dazu.map((m) => m.schluessel));
       wertung.richtig = ergebnis.richtig;
       wertung.hinweis = `${ergebnis.gefunden.length} von ${erwartet.length} genannt (ab ${ergebnis.noetig} gilt als richtig)`;
+      if (ergebnis.dazu.length) wertung.hinweis += `; stimmt auch: ${dazu.filter((m) => ergebnis.dazu.includes(m.schluessel)).map((m) => m.name).join(", ")}`;
       if (ergebnis.fremd.length) wertung.hinweis += `; gehört nicht hierher: ${ergebnis.fremd.join(", ")}`;
     } else if (feld.name === "I") {
       wertung.richtig = pruefeInnervation(antwort, feld.loesung);

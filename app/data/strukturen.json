@@ -52994,6 +52994,14 @@
      ]
     },
     {
+     "titel": "Versorgt auch (nicht im Skript)",
+     "ids": [
+      "pubococcygeus-r",
+      "puboanalis-r",
+      "coccygeus-r"
+     ]
+    },
+    {
      "titel": "Äste",
      "ids": [
       "n-gluteus-superior-r",
@@ -53055,7 +53063,9 @@
     "extensor-hallucis-brevis-r",
     "puboanalis-r",
     "iliococcygeus-r",
-    "sphincter-ani-externus-r"
+    "sphincter-ani-externus-r",
+    "pubococcygeus-r",
+    "coccygeus-r"
    ],
    "konstruiert": false,
    "stichworte": [
@@ -53149,6 +53159,14 @@
      ]
     },
     {
+     "titel": "Versorgt auch (nicht im Skript)",
+     "ids": [
+      "pubococcygeus-l",
+      "puboanalis-l",
+      "coccygeus-l"
+     ]
+    },
+    {
      "titel": "Äste",
      "ids": [
       "n-gluteus-superior-l",
@@ -53210,7 +53228,9 @@
     "extensor-hallucis-brevis-l",
     "puboanalis-l",
     "iliococcygeus-l",
-    "sphincter-ani-externus-l"
+    "sphincter-ani-externus-l",
+    "pubococcygeus-l",
+    "coccygeus-l"
    ],
    "konstruiert": false,
    "stichworte": [
@@ -56377,6 +56397,12 @@
       "trapezius-ascendens-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Versorgt auch (nicht im Skript)",
+     "ids": [
+      "sternocleidomastoideus-r"
+     ]
     }
    ],
    "hinweis": "",
@@ -56393,7 +56419,9 @@
     "trapezius-transversa-r",
     "trapezius-ascendens-r"
    ],
-   "gebiet_schwach": [],
+   "gebiet_schwach": [
+    "sternocleidomastoideus-r"
+   ],
    "konstruiert": false,
    "stichworte": [
     "11. Hirnnerv"
@@ -56426,6 +56454,12 @@
       "trapezius-ascendens-l"
      ],
      "offen": true
+    },
+    {
+     "titel": "Versorgt auch (nicht im Skript)",
+     "ids": [
+      "sternocleidomastoideus-l"
+     ]
     }
    ],
    "hinweis": "",
@@ -56442,7 +56476,9 @@
     "trapezius-transversa-l",
     "trapezius-ascendens-l"
    ],
-   "gebiet_schwach": [],
+   "gebiet_schwach": [
+    "sternocleidomastoideus-l"
+   ],
    "konstruiert": false,
    "stichworte": [
     "11. Hirnnerv"
@@ -56478,6 +56514,15 @@
       "intercostales-interni-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Versorgt auch (nicht im Skript)",
+     "ids": [
+      "levatores-costarum-r",
+      "serratus-posterior-superior-r",
+      "intercostales-intimi-r",
+      "transversus-thoracis-r"
+     ]
     }
    ],
    "hinweis": "",
@@ -56495,7 +56540,12 @@
     "intercostales-externi-r",
     "intercostales-interni-r"
    ],
-   "gebiet_schwach": [],
+   "gebiet_schwach": [
+    "levatores-costarum-r",
+    "serratus-posterior-superior-r",
+    "intercostales-intimi-r",
+    "transversus-thoracis-r"
+   ],
    "konstruiert": false,
    "stichworte": [
     "Zwischenrippennerv",
@@ -56532,6 +56582,15 @@
       "intercostales-interni-l"
      ],
      "offen": true
+    },
+    {
+     "titel": "Versorgt auch (nicht im Skript)",
+     "ids": [
+      "levatores-costarum-l",
+      "serratus-posterior-superior-l",
+      "intercostales-intimi-l",
+      "transversus-thoracis-l"
+     ]
     }
    ],
    "hinweis": "",
@@ -56549,7 +56608,12 @@
     "intercostales-externi-l",
     "intercostales-interni-l"
    ],
-   "gebiet_schwach": [],
+   "gebiet_schwach": [
+    "levatores-costarum-l",
+    "serratus-posterior-superior-l",
+    "intercostales-intimi-l",
+    "transversus-thoracis-l"
+   ],
    "konstruiert": false,
    "stichworte": [
     "Zwischenrippennerv",
@@ -56846,6 +56910,24 @@
       "multifidi-r"
      ],
      "offen": true
+    },
+    {
+     "titel": "Versorgt auch (nicht im Skript)",
+     "ids": [
+      "splenius-capitis-r",
+      "splenius-cervicis-r",
+      "rectus-capitis-posterior-major-r",
+      "rectus-capitis-posterior-minor-r",
+      "obliquus-capitis-superior-r",
+      "obliquus-capitis-inferior-r",
+      "semispinalis-thoracis-r",
+      "semispinalis-cervicis-r",
+      "spinalis-capitis-r",
+      "rotatores-r",
+      "interspinales-r",
+      "intertransversarii-r",
+      "levatores-costarum-r"
+     ]
     }
    ],
    "hinweis": "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung.",
@@ -56869,7 +56951,21 @@
     "spinalis-cervicis-r",
     "multifidi-r"
    ],
-   "gebiet_schwach": [],
+   "gebiet_schwach": [
+    "splenius-capitis-r",
+    "splenius-cervicis-r",
+    "rectus-capitis-posterior-major-r",
+    "rectus-capitis-posterior-minor-r",
+    "obliquus-capitis-superior-r",
+    "obliquus-capitis-inferior-r",
+    "semispinalis-thoracis-r",
+    "semispinalis-cervicis-r",
+    "spinalis-capitis-r",
+    "rotatores-r",
+    "interspinales-r",
+    "intertransversarii-r",
+    "levatores-costarum-r"
+   ],
    "konstruiert": false
   },
   {
@@ -56902,6 +56998,24 @@
       "multifidi-l"
      ],
      "offen": true
+    },
+    {
+     "titel": "Versorgt auch (nicht im Skript)",
+     "ids": [
+      "splenius-capitis-l",
+      "splenius-cervicis-l",
+      "rectus-capitis-posterior-major-l",
+      "rectus-capitis-posterior-minor-l",
+      "obliquus-capitis-superior-l",
+      "obliquus-capitis-inferior-l",
+      "semispinalis-thoracis-l",
+      "semispinalis-cervicis-l",
+      "spinalis-capitis-l",
+      "rotatores-l",
+      "interspinales-l",
+      "intertransversarii-l",
+      "levatores-costarum-l"
+     ]
     }
    ],
    "hinweis": "Im 3D-Modell nicht enthalten (fehlt in der Modellquelle); die Karte zeigt Verlauf und Versorgung.",
@@ -56925,7 +57039,21 @@
     "spinalis-cervicis-l",
     "multifidi-l"
    ],
-   "gebiet_schwach": [],
+   "gebiet_schwach": [
+    "splenius-capitis-l",
+    "splenius-cervicis-l",
+    "rectus-capitis-posterior-major-l",
+    "rectus-capitis-posterior-minor-l",
+    "obliquus-capitis-superior-l",
+    "obliquus-capitis-inferior-l",
+    "semispinalis-thoracis-l",
+    "semispinalis-cervicis-l",
+    "spinalis-capitis-l",
+    "rotatores-l",
+    "interspinales-l",
+    "intertransversarii-l",
+    "levatores-costarum-l"
+   ],
    "konstruiert": false
   },
   {

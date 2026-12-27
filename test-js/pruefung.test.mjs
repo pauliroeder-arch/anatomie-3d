@@ -589,3 +589,14 @@ test("Verlauf: selbst bewertet, zählt nicht als gelesener Kernbegriff, steht ab
   assert.equal(q.uebersicht().getroffenProzent, 0, "ein eigenes Urteil ist kein gelesener Kernbegriff");
   assert.equal(q.uebersicht().zeilen[0].status, "sicher");
 });
+
+test("bewerteListe: `dazu` zählt mit, gilt aber nie als fehlend", () => {
+  const erwartet = ["Trapezius descendens", "Trapezius ascendens"].map((name) => ({ name }));
+  const dazu = [{ name: "M. sternocleidomastoideus" }];
+  assert.deepEqual(bewerteListe({ antwort: "Trapezius asendens", erwartet, dazu, mindestens: 1 }).getroffen.map((g) => g.begriff), ["Trapezius ascendens"]); // Tippfehler gehen weiter
+  const r = bewerteListe({ antwort: "Sternocleidomastoideus und Trapezius ascendens", erwartet, dazu, mindestens: 2 });
+  assert.equal(r.sicher, true);
+  assert.deepEqual(r.getroffen.map((g) => g.begriff), ["Trapezius ascendens", "M. sternocleidomastoideus"]);
+  assert.deepEqual(r.rest.map((x) => x.begriff), ["Trapezius descendens"]);
+  assert.deepEqual(bewerteListe({ antwort: "nichts", erwartet, dazu, mindestens: 2 }).fehlt.map((x) => x.begriff), ["Trapezius descendens", "Trapezius ascendens"]);
+});

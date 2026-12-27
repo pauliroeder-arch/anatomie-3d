@@ -168,6 +168,22 @@ test("Gebiet der Augen-, Zungen- und Kehlkopfnerven: Gruppennamen zählen", () =
   assert.equal(pruefeGebiet("Zungenmuskeln", erwartet("n-vagus-r"), namen).richtig, false);
 });
 
+test("Gebiet eines Nervs: Was er über Äste oder außerhalb des Skripts versorgt, ist nie „gehört nicht hierher“", () => {
+  const nachId = new Map(strukturen.map((s) => [s.id, s]));
+  const keys = (ids) => ids.map((m) => schluessel(nachId.get(m)));
+  const pruefe = (id, antwort) => { const n = nachId.get(id); return pruefeGebiet(antwort, keys(n.gebiet), namen, keys(n.gebiet_schwach)); };
+  const xi = pruefe("n-accessorius-r", "M. sternocleidomastoideus, Trapezius descendens");
+  assert.deepEqual([xi.richtig, xi.fremd, xi.dazu.length, xi.gefunden.length, xi.noetig], [true, [], 1, 1, 2]);
+  assert.deepEqual(pruefe("n-tibialis-r", "Abductor hallucis").fremd, []); // über den N. plantaris medialis
+  assert.deepEqual(pruefe("n-intercostales-r", "M. transversus thoracis").fremd, []);
+  assert.equal(pruefe("n-accessorius-r", "Deltoideus acromialis").fremd.length, 1);
+  assert.equal(pruefe("n-accessorius-r", "M. sternocleidomastoideus").richtig, false); // zwei sind nötig
+  // Jeder Muskel, dessen Karte einen Nerv nennt, steht dort im Gebiet oder in „stimmt auch“
+  for (const [muskel, nerv] of [["sternocleidomastoideus", "n-accessorius"], ["splenius-capitis", "rr-dorsales"], ["transversus-thoracis", "n-intercostales"], ["coccygeus", "plexus-sacralis"]]) {
+    for (const seite of ["r", "l"]) assert.ok(nachId.get(`${nerv}-${seite}`).gebiet_schwach.includes(`${muskel}-${seite}`), `${muskel} ${nerv} ${seite}`);
+  }
+});
+
 test("Gebiet des N. facialis: „mimische Muskeln“ zählt für die ganze Gruppe", () => {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   const erwartet = (id) => nachId.get(id).gebiet.map((m) => schluessel(nachId.get(m)));

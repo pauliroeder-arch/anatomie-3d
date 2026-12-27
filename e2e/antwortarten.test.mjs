@@ -304,6 +304,25 @@ test("Chips: richtige Antwort geht von selbst weiter (Uhr), falsche wartet auf �
   sauber(g);
 });
 
+test("Nerv → Muskeln zeigen: Was er auch versorgt (nicht im Skript), zählt als richtig", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, "iPhone 15 hoch", { saat: 3 });
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate((a) => window.__atlas.quiz.setzeAntwortart(a), "zeigen");
+  await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["nerv:N. accessorius"] }));
+  await blatt(seite).locator(".quiz-schritt[data-feld=M]").click();
+  for (const [suche, name] of [["Kopfnicker", "M. sternocleidomastoideus"], ["descendens", "M. trapezius, Pars descendens"]]) {
+    await blatt(seite).getByRole("button", { name: "Aus Liste wählen" }).click();
+    await blatt(seite).getByRole("searchbox", { name: "Struktur suchen" }).fill(suche);
+    await blatt(seite).locator(".antwort-vorschlag", { hasText: name }).first().click();
+    await blatt(seite).locator(".antwort-liste-zu").click();
+  }
+  await blatt(seite).getByRole("button", { name: "Fertig (2)" }).click();
+  await meldung(seite).filter({ hasText: /^✓ Richtig/ }).waitFor();
+  sauber(g);
+});
+
 test("Nerv → Muskeln: sechs Chips, Mehrfachwahl, „Prüfen“ erst bei richtiger Anzahl", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 3 });
   const { seite } = g;

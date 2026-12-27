@@ -212,6 +212,20 @@ def versorgung(nerven: list[Nerv], muskeln: list[Muskel], zf: Zusammenfassung | 
     return ergebnis
 
 
+def versorgung_dazu(nerven: list[Nerv], muskeln: list[Muskel], zf: Zusammenfassung) -> dict[str, list[str]]:
+    """Je Nerv aus dem Skript die Muskeln außerhalb des Skripts, deren Karte ihn nennt (Sternocleidomastoideus beim
+    N. accessorius). Sie zählen nicht zum Gebiet, das man können muss, sind aber auch keine falsche Antwort."""
+    zeilen, weitere = muskelzeilen(zf), zusatzzeilen(zf)
+    ergebnis: dict[str, list[str]] = {n.id: [] for n in nerven if n.skript}
+    for m in muskeln:
+        if m.zeile in zeilen or m.zusatz not in weitere:
+            continue
+        for ziel in (nerv_id + suffix for nerv_id in sum(innervation(weitere[m.zusatz].zellen.get("I", "")), []) for suffix in _suffixe(m)):
+            if ziel in ergebnis and m.id not in ergebnis[ziel]:
+                ergebnis[ziel].append(m.id)
+    return ergebnis
+
+
 def muskel_nerven(muskel: Muskel, zf: Zusammenfassung) -> list[str]:
     """Nerv-IDs derselben Seite aus der I-Zelle des Muskels: direkt, dann „oder“ (Liste „Nerv“ der Muskelkarte)."""
     zeile = muskelzeilen(zf).get(muskel.zeile)
@@ -242,6 +256,7 @@ def _suchbegriffe(n: Nerv) -> list[str]:
 def nerv_strukturen(nerven: list[Nerv], zf: Zusammenfassung, muskeln: list[Muskel]) -> list[dict[str, Any]]:
     """Einträge für `strukturen.json`, in der Reihenfolge der Datei."""
     gebiete = versorgung(nerven, muskeln, zf)
+    dazu = versorgung_dazu(nerven, muskeln, zf)
     nach_id = {n.id: n for n in nerven}
     kinder: dict[str, list[Nerv]] = {n.id: [] for n in nerven}
     for n in nerven:
@@ -265,7 +280,8 @@ def nerv_strukturen(nerven: list[Nerv], zf: Zusammenfassung, muskeln: list[Muske
     for n in nerven:
         direkt, oder = gebiete[n.id]["direkt"], gebiete[n.id]["oder"]
         nachkommen = [m for kind in kinder[n.id] for m in baum(kind)]
-        schwach = [m for m in _ohne_doppelte([*nachkommen, *oder, *(m for kind in kinder[n.id] for m in baum_oder(kind))])
+        weitere = dazu.get(n.id, [])
+        schwach = [m for m in _ohne_doppelte([*nachkommen, *oder, *(m for kind in kinder[n.id] for m in baum_oder(kind)), *weitere])
                    if m not in direkt]
         listen: list[dict[str, Any]] = []
         if direkt:
@@ -275,6 +291,8 @@ def nerv_strukturen(nerven: list[Nerv], zf: Zusammenfassung, muskeln: list[Muske
                 listen.append({"titel": f"Über {kind.latein}", "ids": ids})
         if oder:
             listen.append({"titel": "Versorgt (oder)", "ids": oder})
+        if weitere:
+            listen.append({"titel": "Versorgt auch (nicht im Skript)", "ids": weitere})
         if kinder[n.id]:
             listen.append({"titel": "Äste", "ids": [k.id for k in kinder[n.id]]})
         strukturen.append({

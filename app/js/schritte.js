@@ -1,7 +1,7 @@
 // Schritte einer Frage je Antwortart: aus den Feldern der Frage werden Zeig- und Chip-Schritte. Rein, ohne DOM.
 // Was sich nicht sinnvoll als Chips oder Zeigen stellen lässt (zu wenige echte Ablenker), fällt weg; bleibt nichts,
 // gibt es `[]` und die Frage wird zur Karteikarte.
-import { EBENE_DER_ART, gebietMuskeln } from "./quiz.js";
+import { auchVersorgt, EBENE_DER_ART, gebietMuskeln } from "./quiz.js";
 import { EIGENES_NETZ } from "./isolieren.js";
 import { schluessel } from "./pruefen.js";
 import { baueChips, kernWert } from "./chips.js";
@@ -58,6 +58,7 @@ export function baueSchritte({ art, struktur, fragenDaten, strukturen, kontext, 
           modus: "alle",
           aufgabe: `Tippe auf die Muskeln, die der ${struktur.latein} versorgt`,
           ziele: new Set(gebiet.map((m) => m.schluessel)),
+          auch: new Set(auchVersorgt(struktur, kontext.nachId).map((m) => m.schluessel)),
           mindestens: Math.max(1, Math.ceil(gebiet.length / 2)),
           ebenen: ["muskeln"],
           kandidaten: strukturen.filter((s) => s.typ === "muskel"),

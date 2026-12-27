@@ -45,7 +45,7 @@ test("bewerteTipp: Seite egal, Fehltipp nennt den Namen, Hintergrund zählt nich
 
 test("bewerteAlle: fehlend und überzählig getrennt", () => {
   const ziele = new Set(["a", "b", "c"]);
-  assert.deepEqual(bewerteAlle(["a", "b", "c"], ziele), { richtig: true, treffer: ["a", "b", "c"], fehlend: [], ueberzaehlig: [] });
+  assert.deepEqual(bewerteAlle(["a", "b", "c"], ziele), { richtig: true, treffer: ["a", "b", "c"], dazu: [], fehlend: [], ueberzaehlig: [] });
   const teil = bewerteAlle(["a", "x"], ziele);
   assert.deepEqual([teil.richtig, teil.treffer, teil.fehlend, teil.ueberzaehlig], [false, ["a"], ["b", "c"], ["x"]]);
   // Mindestzahl: die Hälfte reicht, Überzähliges nie
@@ -184,4 +184,13 @@ test("Treffer während eines wartenden Fehltipps: der Fehltipp zählt zuerst", (
   u.tipp()("humerus-r");
   u.tipp()("supinator-r");
   assert.deepEqual(fertig.map((e) => [e.richtig, e.fehl]), [[true, 1]]);
+});
+
+test("bewerteAlle: was auch stimmt, aber nicht verlangt ist, zählt mit und macht nichts falsch", () => {
+  const ziele = new Set(["a", "b", "c", "d"]);
+  const auch = new Set(["x"]);
+  assert.deepEqual(bewerteAlle(["a", "x"], ziele, 2, auch), { richtig: true, treffer: ["a"], dazu: ["x"], fehlend: ["b", "c", "d"], ueberzaehlig: [] });
+  assert.equal(bewerteAlle(["a", "x", "y"], ziele, 2, auch).richtig, false);
+  assert.equal(bewerteAlle(["x"], ziele, 2, auch).richtig, false);
+  assert.deepEqual(bewerteAlle(["a", "x"], ziele, 2).ueberzaehlig, ["x"]);
 });

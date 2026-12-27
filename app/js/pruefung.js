@@ -1,6 +1,6 @@
 // „Mündliche Prüfung üben“: Gesprächsfolge, Rückmeldung, Zeitbudget und Ende-Übersicht. Rein, ohne DOM, ohne KI.
 // Bewertet wird nur gegen Kartenzeilen (bewertung.js); Nachfragen gibt es nur, wo Daten dafür da sind.
-import { kernWerte, EBENE_DER_ART, wirdGefragt } from "./quiz.js";
+import { auchVersorgt, kernWerte, EBENE_DER_ART, wirdGefragt } from "./quiz.js";
 import { schluessel } from "./pruefen.js";
 import { bewerteAntwort, kernbegriffe, woerter, wortGrenze } from "./bewertung.js";
 import { damerau } from "./suche.js";
@@ -98,10 +98,12 @@ function setzeZusammen(w, namen) {
 }
 
 /** Wie viele der erwarteten Namen kommen in der Antwort vor (Tippfehler- und Reihenfolge-tolerant)? */
-export function bewerteListe({ antwort, erwartet, mindestens, zusammen = [] }) {
+export function bewerteListe({ antwort, erwartet, dazu = [], mindestens, zusammen = [] }) {
   const a = setzeZusammen(woerter(String(antwort ?? "")), zusammen);
-  const passt = (x, y, grenze) => damerau(x, y) <= grenze(Math.min(x.length, y.length));
-  const koepfe = [...new Set(erwartet.flatMap((e) => [e.name, ...(e.auch ?? []).filter((n) => /^Ligg?\. /.test(n))]).map((n) => woerter(n)).filter((w) => w.length > 1).map((w) => w[0]))];
+  // „ascendens“ ist kein Tippfehler von „descendens“, wenn beides in der Liste steht
+  const echte = new Set([...erwartet, ...dazu].flatMap((e) => [e.name, ...(e.auch ?? [])]).flatMap((n) => woerter(n)));
+  const passt = (x, y, grenze) => x === y || (!(echte.has(x) && echte.has(y)) && damerau(x, y) <= grenze(Math.min(x.length, y.length)));
+  const koepfe = [...new Set([...erwartet, ...dazu].flatMap((e) => [e.name, ...(e.auch ?? []).filter((n) => /^Ligg?\. /.test(n))]).map((n) => woerter(n)).filter((w) => w.length > 1).map((w) => w[0]))];
   // Die Wörter eines Namens gehören zusammen: Mit jedem Hauptwort beginnt ein neuer Name, sonst enthielte „Lig. radiocarpale dorsale
   // und Lig. ulnocarpale palmare“ auch das Lig. radiocarpale palmare. Nachgestelltes gilt weiter: „talofibulare anterius und posterius“.
   const kommtVor = (name, grenze) => {
@@ -125,7 +127,7 @@ export function bewerteListe({ antwort, erwartet, mindestens, zusammen = [] }) {
   const nervGenannt = /(^|[^a-zäöü])(nn?|nerv[a-zäöü]*)([^a-zäöü]|$)/i.test(String(antwort ?? ""));
   const eintrag = (e) => ({ begriff: e.name, ...(e.zusatz && { zusatz: e.zusatz }) });
   const da = (e) => hat(e) && (!e.nerv || nervGenannt);
-  const getroffen = erwartet.filter(da).map((e) => ({ ...eintrag(e), pflicht: true }));
+  const getroffen = [...erwartet, ...dazu].filter(da).map((e) => ({ ...eintrag(e), pflicht: true })); // `dazu`: stimmt auch, ist nicht verlangt
   const fehlt = erwartet.filter((e) => !da(e)).map(eintrag);
   const noetig = Math.max(1, mindestens ?? erwartet.length);
   return {
@@ -232,7 +234,8 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     const weg = verlauf ? verlaufVon(struktur) : [];
     if (weg.length) schritte.push({ id: "verlauf", art: "verlauf", feld: "verlauf", zeilen: weg, frage: "Beschreiben Sie seinen Verlauf." });
     const gebiet = [...new Map((struktur.gebiet ?? []).map((id) => nachId.get(id)).filter(Boolean).map((m) => [schluessel(m), { name: m.latein }])).values()];
-    if (gebiet.length) schritte.push({ id: "gebiet", art: "liste", feld: "gebiet", erwartet: gebiet, mindestens: Math.min(3, Math.ceil(gebiet.length / 2)), frage: "Welche Muskeln versorgt er? Nennen Sie einige." });
+    const dazu = auchVersorgt(struktur, nachId).map((m) => ({ name: m.name }));
+    if (gebiet.length) schritte.push({ id: "gebiet", art: "liste", feld: "gebiet", erwartet: gebiet, dazu, mindestens: Math.min(3, Math.ceil(gebiet.length / 2)), frage: "Welche Muskeln versorgt er? Nennen Sie einige." });
     const eng = engstellen.filter((e) => e.nerv === struktur.id && e.name);
     if (eng.length) schritte.push({ id: "engstelle", art: "liste", feld: "engstelle", erwartet: eng.map((e) => ({ name: e.name })), mindestens: 1, nachfrage: true, frage: "Wo ist er besonders gefährdet, durch welche Engstelle läuft er?" });
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Was passiert bei einem Ausfall?" });
@@ -597,7 +600,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     const t = halb && ["liste", "gruppe"].includes(s.art) ? `${halb.antwort}${s.naht ?? ", "}${neu}` : neu;
     if (s.art === "liste") {
       const werte = s.formen ? bewerteForm : ({ abschnitt: bewerteAbschnitt, merkmale: bewerteMerkmale, achse: bewerteEbeneAchse, wahl: bewerteWahl }[s.wertung] ?? bewerteListe);
-      const r = werte({ antwort: t, erwartet: s.erwartet, mindestens: s.mindestens, zusammen: s.zusammen, formen: s.formen });
+      const r = werte({ antwort: t, erwartet: s.erwartet, dazu: s.dazu, mindestens: s.mindestens, zusammen: s.zusammen, formen: s.formen });
       if (s.notiz) r.notiz = s.notiz;
       ergebnisse.push({ feld: s.feld, r });
     } else if (s.art === "gruppe") {

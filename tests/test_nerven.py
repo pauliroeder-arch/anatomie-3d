@@ -366,6 +366,17 @@ def test_karten_ohne_roehre(karten):
     assert "Nervus radialis" in k["suchbegriffe"]
 
 
+def test_muskeln_ausserhalb_des_skripts_stimmen_auch(karten):
+    """Nerven aus dem Skript führen Muskeln außerhalb des Skripts nur unter „stimmt auch“ (`gebiet_schwach`)."""
+    for nerv, muskel, zahl in (("n-accessorius", "sternocleidomastoideus", 1), ("rr-dorsales", "splenius-capitis", 13),
+                               ("n-intercostales", "transversus-thoracis", 4), ("plexus-sacralis", "coccygeus", 3)):
+        for seite in ("r", "l"):
+            k = karten[f"{nerv}-{seite}"]
+            dazu = next(liste["ids"] for liste in k["listen"] if liste["titel"] == "Versorgt auch (nicht im Skript)")
+            assert len(dazu) == zahl and f"{muskel}-{seite}" in dazu, (nerv, seite, dazu)
+            assert set(dazu) <= set(k["gebiet_schwach"]) and not set(dazu) & set(k["gebiet"])
+
+
 def test_nerven_ausserhalb_des_skripts(gebiete, nerven):
     """V3: Nur diese Nerven zählen auch Muskeln, die nicht im Skript stehen; die anderen Gebiete bleiben unverändert."""
     from pipeline.nerven import innervation

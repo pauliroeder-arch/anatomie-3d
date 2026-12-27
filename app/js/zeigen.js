@@ -30,13 +30,16 @@ export function bewerteTipp(id, { nachId, ziele }) {
 }
 
 /** Wertung für „alle zeigen“: getroffen, fehlend und überzählig getrennt. Richtig, wenn nichts überzählig ist und
- *  mindestens `mindestens` Ziele getroffen sind (Vorgabe: alle). */
-export function bewerteAlle(gewaehlt, ziele, mindestens = ziele.size) {
+ *  mindestens `mindestens` Ziele getroffen sind (Vorgabe: alle). `auch`: stimmt ebenso, ist aber nicht verlangt (zählt mit,
+ *  steht in `dazu`). */
+export function bewerteAlle(gewaehlt, ziele, mindestens = ziele.size, auch = new Set()) {
   const g = new Set(gewaehlt);
   const treffer = [...ziele].filter((k) => g.has(k));
   const fehlend = [...ziele].filter((k) => !g.has(k));
-  const ueberzaehlig = [...g].filter((k) => !ziele.has(k));
-  return { richtig: ueberzaehlig.length === 0 && treffer.length >= Math.min(mindestens, ziele.size) && treffer.length > 0, treffer, fehlend, ueberzaehlig };
+  const dazu = [...g].filter((k) => !ziele.has(k) && auch.has(k));
+  const ueberzaehlig = [...g].filter((k) => !ziele.has(k) && !auch.has(k));
+  const stimmt = treffer.length + dazu.length;
+  return { richtig: ueberzaehlig.length === 0 && stimmt >= Math.min(mindestens, ziele.size) && stimmt > 0, treffer, dazu, fehlend, ueberzaehlig };
 }
 
 /** `atlas` wie in main.js (viewer, setzeTippZiel, tippZiel, ebenenAn, zeigeEbene, regionErlaubt, waehle), `nachId` ID →
@@ -63,7 +66,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], doppelMs = DO
   }
 
   /** Aufgabe starten (eine läuft höchstens): siehe Kopf der Datei. Gibt das Steuerobjekt zurück. */
-  function zeigeAuf({ ziele, modus = "eine", ebenen = [], mindestens, beiTreffer, beiFehl, beiAuswahl, beiFertig }) {
+  function zeigeAuf({ ziele, modus = "eine", ebenen = [], mindestens, auch, beiTreffer, beiFehl, beiAuswahl, beiFertig }) {
     const vorher = lauf ? lauf.vorher : atlas.tippZiel?.() ?? null;
     if (lauf) abbrechen();
     atlas.huellenRuhen?.("zeigen", true);
@@ -75,6 +78,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], doppelMs = DO
       ziele: echte.size ? echte : new Set(ziele),
       modus,
       mindestens,
+      auch: new Set(auch),
       fehl: 0,
       versuche: 0,
       gewaehlt: new Map(), // Schlüssel → getippte ID (Modus „alle“)
@@ -170,7 +174,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], doppelMs = DO
     /** Modus „alle“: gewählte Strukturen werten. */
     function fertig() {
       if (l.modus !== "alle" || nr !== mein || l.fertig) return null;
-      const w = bewerteAlle([...l.gewaehlt.keys()], l.ziele, l.mindestens);
+      const w = bewerteAlle([...l.gewaehlt.keys()], l.ziele, l.mindestens, l.auch);
       beende({ ...w, hilfe: false });
       return w;
     }
@@ -186,7 +190,7 @@ export function erstelleZeigen({ atlas, nachId, idsVon = () => [], doppelMs = DO
         const rahmen = viewer()?.rahmenVonObjekten?.(ids);
         if (rahmen) viewer().fliegeZu(rahmen);
       }
-      beende({ richtig: false, hilfe: true, ...(l.modus === "alle" ? bewerteAlle([...l.gewaehlt.keys()], l.ziele, l.mindestens) : {}) });
+      beende({ richtig: false, hilfe: true, ...(l.modus === "alle" ? bewerteAlle([...l.gewaehlt.keys()], l.ziele, l.mindestens, l.auch) : {}) });
     }
 
     lauf.steuer = { tippe, tippeSchluessel, fertig, zielZeigen, abbrechen: () => nr === mein && abbrechen() };

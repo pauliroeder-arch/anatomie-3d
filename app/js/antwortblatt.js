@@ -393,14 +393,15 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
         let hinweis = "";
         if (alle) {
           antwort = `${erg.treffer.length} von ${erg.treffer.length + erg.fehlend.length} markiert`;
-          if (erg.fehlend.length) hinweis += `fehlt: ${erg.fehlend.map(kurz).join(", ")}`;
+          if (erg.dazu?.length) hinweis += `stimmt auch: ${erg.dazu.map(kurz).join(", ")}`;
+          if (erg.fehlend.length) hinweis += `${hinweis ? "; " : ""}fehlt: ${erg.fehlend.map(kurz).join(", ")}`;
           if (erg.ueberzaehlig.length) hinweis += `${hinweis ? "; " : ""}gehört nicht hierher: ${erg.ueberzaehlig.map(kurz).join(", ")}`;
         }
         schliesseListe();
         weissNicht.hidden = true;
         listeKnopf.hidden = true;
         fertigKnopf.hidden = true;
-        schliesse(i, { richtig, antwort, hinweis, fehl: erg.fehl ?? 0, eingegeben: alle ? erg.treffer.length + erg.ueberzaehlig.length > 0 : !erg.hilfe });
+        schliesse(i, { richtig, antwort, hinweis, fehl: erg.fehl ?? 0, eingegeben: alle ? erg.treffer.length + erg.dazu.length + erg.ueberzaehlig.length > 0 : !erg.hilfe });
         setzeMeldung(
           richtig ? `✓ Richtig${erg.fehl ? `, nach ${erg.fehl} Fehltipp${erg.fehl === 1 ? "" : "s"}` : ""}` : erg.hilfe && !alle ? "Hier liegt es." : `✗ Nicht ganz${hinweis ? `: ${hinweis}` : ""}`,
           richtig ? "ja" : erg.hilfe && !alle ? "info" : "nein",

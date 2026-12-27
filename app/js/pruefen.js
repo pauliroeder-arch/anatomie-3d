@@ -54,6 +54,7 @@ export function baueNamen(strukturen) {
     for (const text of [struktur.latein, struktur.deutsch]) {
       const name = namensform(text);
       if (name) eigene.get(key).add(name);
+      if (name && struktur.typ === "muskel") eigene.get(key).add(name.replace(/ (?:pars|caput) /, " ")); // „Trapezius descendens“
     }
     for (const begriff of struktur.suchbegriffe ?? []) {
       const name = namensform(begriff);
@@ -168,9 +169,11 @@ export function pruefeMuskeln(antwort, erwartet, namen, praefix = "muskel:") {
 }
 
 /** Versorgungsgebiet eines Nervs: richtig, wenn mindestens die Hälfte der Muskeln genannt ist (Fremdes zählt nicht
- *  dagegen, wird aber im Ergebnis gemeldet). `noetig` = die Mindestzahl. */
-export function pruefeGebiet(antwort, erwartet, namen) {
-  const ergebnis = pruefeMuskeln(antwort, erwartet, namen);
+ *  dagegen, wird aber im Ergebnis gemeldet). `noetig` = die Mindestzahl. `auch` = Muskeln, die ebenso stimmen, aber nicht
+ *  verlangt sind (Äste, nicht im Skript): sie zählen mit und stehen in `dazu`. */
+export function pruefeGebiet(antwort, erwartet, namen, auch = []) {
+  const { gefunden: alle, fremd } = pruefeMuskeln(antwort, [...erwartet, ...auch], namen);
+  const gefunden = alle.filter((key) => erwartet.includes(key));
   const noetig = Math.max(1, Math.ceil(erwartet.length / 2));
-  return { ...ergebnis, noetig, richtig: ergebnis.gefunden.length >= noetig };
+  return { gefunden, dazu: alle.filter((key) => !erwartet.includes(key)), fehlend: erwartet.filter((key) => !gefunden.includes(key)), fremd, noetig, richtig: alle.length >= noetig };
 }
