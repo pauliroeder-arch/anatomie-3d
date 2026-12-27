@@ -28,7 +28,8 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
 ### Nächstes Paket (im Branch, nicht live)
 - **Zoom ins Modell vereinfacht** (`0e0af00`, Rückmeldung vom 27.12.): nur noch ruhig herauszoomen, bis das Skelett in der Mitte steht.
-- **Startbildschirm** (Wunsch vom 27.12.): Tipp aufs Modell statt Knopf „Anatomiemodell“, „Quiz und Üben“ und „Erklärungen“ als zwei einzelne runde Knöpfe. Voller Testlauf auf `9eb5d1f` läuft.
+- **Startbildschirm** (Wunsch vom 27.12.): Tipp aufs Modell statt Knopf „Anatomiemodell“, „Quiz und Üben“ und „Erklärungen“ als zwei einzelne runde Knöpfe. Voller Browserlauf auf `9eb5d1f`: 888 von 889 grün; der rote Test (`teilfragen`, mündliche Prüfung) zeigte einen echten Fehler, siehe nächster Punkt.
+- **Mündliche Prüfung immer mit Muskel** (`d4aca6e`): Rund ums Schulterblatt kamen in etwa jeder fünften Prüfung nur Nerven und Knochenpunkte dran. Hat das Thema Muskeln, ist jetzt immer mindestens einer dabei (`planeGespraech`).
 - **Menschlichere Stimme für die Hör-Runde** (Wunsch vom 27.12., in Arbeit; Entwurf: Nachtrag in `2026-12-26-hoerrunde-design.md`): Der Nutzer hat **Stimme A, ruhig** gewählt. Abspielen, Rückfall auf die Gerätestimme, Webseite, Offline-Speicher und Tests sind gebaut, `app/data/stimme.json` ist bis zum Packen leer.
   - **Läuft:** 941 Sätze einsprechen (`scripts/stimme/sprechen.py`, geschätzt 4 bis 7 Stunden, macht nach einem Abbruch dort weiter, wo es war; Dateien in `daten/stimme/klips/`, nicht in Git). Umgebung und Modell: Scratchpad `stimme/` (`venv`, `modell`, `venvasr`, `asr`).
   - **Danach:** `pruefen.py` (hört gegen, schreibt `nochmal.json`), Schlechtes mit `--versuch 1` neu, `packen.mjs`, Pakete als Assets hochladen und in `scripts/stimme-assets.json` eintragen, `npm test`, `hoerrunde`, `offline`, `web` und `einzeldatei` im Browser.
