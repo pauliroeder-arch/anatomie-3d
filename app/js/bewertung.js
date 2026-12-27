@@ -3,7 +3,7 @@
 // (Tippfehler, Abkürzungen, zerrissene Wörter) → je Begriff Abdeckung prüfen → Rest als Verwechslung/überzählig.
 import { normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
-import { baueNamen, schluessel } from "./pruefen.js";
+import { baueNamen, genannteNerven, pruefeInnervation, schluessel } from "./pruefen.js";
 import { kernWerte } from "./quiz.js";
 
 export const FELDER = ["name", "U", "A", "I", "funktion", "klinik"];
@@ -432,14 +432,16 @@ function begriffeInnervation(text, kontext) {
   const zeile = String(text);
   const ohneKlammer = zeile.replace(/\([^)]*\)/g, " ").replace(/\b(?:DC|WP)\b/g, " ");
   const alleSeg = segmente(zeile);
-  const stuecke = ohneKlammer.split(/[;+]|\sund\s|,\s(?=\p{Lu})/u).map((s) => s.trim()).filter(Boolean);
+  const stuecke = ohneKlammer.split(/[;+]|\sund\s|,\s(?=\p{Lu}|selten\b)/u).map((s) => s.trim()).filter(Boolean);
   const oder = /\boder\b/i.test(ohneKlammer) ? "oder" : null;
   const ergebnis = [];
   const gesehen = new Set();
+  let ohneEintrag = null; // „N. musculi quadrati femoris“: Hauptnerv der Karte, aber keine eigene Struktur
   for (const stueck of stuecke) {
     const ws = woerter(segmente(stueck).text, { fuellwoerter: false }).filter((w) => !FUELL.has(w) || w === "oder");
     const nervenWs = nervenAusSegment(ws.filter((w) => w !== "oder"), kontext);
     const optionalStueck = ws.some((w) => NERV_OPTIONAL.has(w) || OPTIONAL_MARKER.has(w));
+    if (!nervenWs.length && !optionalStueck && /\bmusculi\b/.test(stueck)) ohneEintrag ??= stueck;
     for (const n of nervenWs) {
       const text2 = n.woerter.join(" ");
       if (gesehen.has(text2)) continue;
@@ -452,6 +454,7 @@ function begriffeInnervation(text, kontext) {
       ergebnis.push(begriffObjekt(label, aliase, { pflicht: !(optionalStueck || istPlexus), art: "nerv", key }));
     }
   }
+  if (ohneEintrag && ergebnis.length && !ergebnis.some((b) => b.pflicht)) ergebnis.unshift(begriffObjekt(ohneEintrag, [woerter(segmente(ohneEintrag).text)], { pflicht: true, art: "nerv" }));
   // Nur Plexus genannt (z. B. „Pl. sacralis oder Tibialis-Äste“): dann zählt der Plexus.
   if (!ergebnis.some((b) => b.pflicht) && ergebnis.length) {
     // Nur Plexus oder nur „laterale Äste der Rr. posteriores“: dann zählen genau diese (der erste Nerv, sonst der Plexus)
@@ -778,6 +781,10 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
       const gesagt = (b?.alle ?? []).flat().filter((w) => a.treffer.has(w));
       if (ein.fremd?.size && gesagt.length && gesagt.every((w) => ein.fremd.has(w))) teilweise.splice(i, 1);
     }
+  }
+  // Was das Quiz als richtigen Nerv wertet, gilt auch hier: „Plexus sacralis“, „Nn. intercostales“ für die vorderen Äste
+  if (feld === "I" && fehlt.length && verwechselt.every((v) => genannteNerven(v.begriff).length) && pruefeInnervation(text, kernWerte(struktur.kern).I ?? "")) {
+    return { feld, getroffen: [...getroffen, { begriff: text, pflicht: true }], fehlt: [], teilweise: [], verwechselt: [], ueberzaehlig, unerkannt: [], rest: fehlt, sicher: true, anteil: 1 };
   }
   const gruppenAnzahl = new Set(pflicht.filter((b) => b.gruppe).map((b) => b.gruppe)).size;
   const zaehler = pflicht.filter((b) => !b.gruppe).length + gruppenAnzahl;

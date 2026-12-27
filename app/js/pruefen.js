@@ -24,18 +24,21 @@ const NERV_WOERTER = new Set(["n", "nn", "nerv", "nervus", "nervi", "temporalis"
  *  Muskeln versorgt der N. trigeminus nur über den N. mandibularis; sein Name gilt also auch. */
 const GLEICHBEDEUTEND = {
   peroneus: "fibularis", peronaeus: "fibularis", posteriores: "dorsales", pl: "plexus",
+  subcostalis: "spinalnerven", // R. anterior von Th12
   v3: "mandibularis", trigeminus: "mandibularis", massetericus: "mandibularis", mylohyoideus: "mandibularis", pterygoideus: "mandibularis", vii: "facialis",
 };
 const SEITEN = new Set(["rechts", "links"]);
+const ARTIKEL = new Set(["der", "die", "das"]);
 
 /** Eine Struktur gilt links und rechts als eine: `typ:latein`. */
 export function schluessel(struktur) {
   return `${struktur.typ}:${struktur.latein}`;
 }
 
-/** Vergleichsform: normalisiert, ohne „rechts“/„links“, ohne Vorsatz („M.“, „Lig.“ …). */
+/** Vergleichsform: normalisiert, ohne „rechts“/„links“, ohne Artikel vorn, ohne Vorsatz („M.“, „Lig.“ …). */
 export function namensform(text) {
   const woerter = normalisiere(text).split(" ").filter((wort) => !SEITEN.has(wort));
+  if (woerter.length > 1 && ARTIKEL.has(woerter[0])) woerter.shift();
   return ohneVorsatz(woerter.join(" "));
 }
 
@@ -55,6 +58,7 @@ export function baueNamen(strukturen) {
       const name = namensform(text);
       if (name) eigene.get(key).add(name);
       if (name && struktur.typ === "muskel") eigene.get(key).add(name.replace(/ (?:pars|caput) /, " ")); // „Trapezius descendens“
+      if (name.startsWith("os ") && (struktur.typ === "knochen" || struktur.typ === "teil")) eigene.get(key).add(name.slice(3)); // „Lunatum“
     }
     for (const begriff of struktur.suchbegriffe ?? []) {
       const name = namensform(begriff);
@@ -98,9 +102,12 @@ export function pruefeName(antwort, key, namen) {
   return welcherName(antwort, namen) === key;
 }
 
-/** Nerven, die der Text nennt, in der Reihenfolge von `NERVEN`. */
-export function genannteNerven(text) {
+/** Nerven, die der Text nennt, in der Reihenfolge von `NERVEN`; den Notfall nur, wenn sonst keiner da ist (`immer`: auch dann). */
+export function genannteNerven(text, { immer = false } = {}) {
   const woerter = normalisiere(text)
+    // Die Äste zu den kleinen Hüftmuskeln heißen fast wie N. obturatorius und N. femoralis, kommen aber aus dem Plexus sacralis
+    .replace(/\b(?:musculi )?(?:obturatori(?:i|us) intern(?:i|us)|quadrat(?:i|us) femoris)\b/g, "plexus sacralis")
+    .replace(/\b(?:rr?|rami|ramus) (?:anterior(?:es)?|ventral(?:es|is))\b/g, "spinalnerven") // „Rr. ventrales Th12–L3“
     // Der N. laryngeus inferior ist das Ende des N. laryngeus recurrens; „Rekurrens“ sagt man auch allein
     .replace(/\b(?:laryngeus )?re[ck]urrens\b(?: laryngeus inferior\b)?|\blaryngeus inferior\b/g, "laryngeus recurrens")
     .split(" ")
@@ -115,18 +122,29 @@ export function genannteNerven(text) {
     return false;
   };
   const genannt = NERVEN.filter(nennt);
-  return genannt.length ? genannt : NERVEN_NOTFALL.filter(nennt);
+  return genannt.length && !immer ? genannt : [...genannt, ...NERVEN_NOTFALL.filter(nennt)];
 }
 
-/** Alle Nerven der Lösung müssen genannt sein (bei „oder“ genügt einer), ohne fremde Nerven. */
+/** Zusätze nach dem Strichpunkt, die man nicht nennen muss: „akzessorisch N. axillaris möglich“, „dazu Äste des N. pudendus“. */
+const NEBENBEI = /\b(akzessorisch|kleiner Teil|häufig auch|möglich|selten|dazu|untere Anteile)\b/;
+
+/** Die Hauptnerven der Lösung müssen genannt sein (bei „oder“ genügt einer), ohne fremde Nerven. Nebenbei Erwähntes
+ *  (`NEBENBEI`) darf dabei sein, wird aber nicht verlangt. */
 export function pruefeInnervation(antwort, loesung) {
-  const genannt = genannteNerven(antwort);
+  const genannt = genannteNerven(antwort, { immer: true });
   if (!genannt.length) return false;
-  const erwartet = genannteNerven(loesung);
-  const mitStamm = (nerv) => [nerv, ...(AUCH_STAMM[nerv] ?? [])];
+  const teile = String(loesung).split(";");
+  const haupt = genannteNerven(teile.filter((teil) => !NEBENBEI.test(teil)).join(";"));
+  const alle = genannteNerven(loesung, { immer: true });
+  const erwartet = haupt.length ? haupt : genannteNerven(loesung);
+  // Die vorderen Äste Th1–Th11 sind die Nn. intercostales
+  const auch = { ...AUCH_STAMM, ...(/Spinalnerven Th(?:\d|1[01])\b/.test(loesung) ? { spinalnerven: ["intercostales"] } : {}) };
+  const mitStamm = (nerv) => [nerv, ...(auch[nerv] ?? [])];
   const gruppen = /\boder\b/i.test(loesung) ? [erwartet.flatMap(mitStamm)] : erwartet.map(mitStamm);
-  const erlaubt = new Set(gruppen.flat());
-  return gruppen.every((gruppe) => gruppe.some((nerv) => genannt.includes(nerv))) && genannt.every((nerv) => erlaubt.has(nerv));
+  const erlaubt = new Set([...gruppen.flat(), ...alle.flatMap(mitStamm)]);
+  const nebenbei = alle.filter((nerv) => !erwartet.includes(nerv));
+  const genug = gruppen.every((gruppe) => gruppe.some((nerv) => genannt.includes(nerv))) || (nebenbei.length > 1 && nebenbei.every((nerv) => genannt.includes(nerv)));
+  return genug && genannt.every((nerv) => erlaubt.has(nerv));
 }
 
 /** Gruppe zu einem Teil der Antwort: Gruppenname mit derselben Tippfehler-Grenze wie Namen; ein nachgestelltes

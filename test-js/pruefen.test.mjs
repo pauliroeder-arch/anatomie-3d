@@ -200,3 +200,29 @@ test("Alle zwölf Hirnnerven: Nummer auf der Karte, und die Nachbarnummer zählt
     for (const n of nummern) assert.equal(pruefeName(`Hirnnerv ${n}`, schluessel(s), namen), s.deutsch === `Hirnnerv ${n}`, `${s.latein}: ${n}`);
   }
 });
+
+test("Namen: ohne „Os“, mit Artikel oder ausgeschrieben gilt jede Struktur als erkannt", () => {
+  for (const s of strukturen.filter((x) => !x.id.endsWith("-l"))) {
+    const kurz = s.latein.replace(/^Os /, "").replace(/^M\. /, "Musculus ").replace(/^Lig\. /, "Ligamentum ");
+    for (const text of [s.latein, kurz, `der ${s.latein}`]) assert.equal(pruefeName(text, schluessel(s), namen), true, `${text} (${s.latein})`);
+  }
+});
+
+test("pruefeInnervation: Der Hauptnerv genügt, nebenbei Erwähntes darf dabei sein, Fremdes nicht", () => {
+  const zelle = (id) => kernWerte(strukturen.find((s) => s.id === id).kern).I;
+  for (const [id, richtig, falsch] of [
+    ["infraspinatus-r", ["N. suprascapularis", "N. suprascapularis, N. axillaris"], ["N. axillaris"]],
+    ["brachialis-r", ["N. musculocutaneus", "N. musculocutaneus und N. radialis"], ["N. radialis"]],
+    ["triceps-brachii-caput-longum-r", ["N. radialis"], ["N. axillaris"]],
+    ["obturatorius-internus-r", ["Plexus sacralis", "N. musculi obturatorii interni"], ["N. obturatorius"]],
+    ["quadratus-femoris-r", ["Plexus sacralis", "N. musculi quadrati femoris"], ["N. femoralis"]],
+    ["obliquus-internus-abdominis-r", ["Nn. intercostales", "Rr. ventrales Th8–Th12", "N. iliohypogastricus, N. ilioinguinalis, N. genitofemoralis"], ["N. genitofemoralis", "N. femoralis"]],
+    ["quadratus-lumborum-r", ["Rr. anteriores Th12–L3", "N. subcostalis"], ["Nn. intercostales"]],
+    ["puboanalis-r", ["Plexus sacralis", "Plexus sacralis, N. pudendus"], ["N. femoralis"]],
+    ["adductor-magnus-r", ["N. obturatorius und N. tibialis"], ["N. obturatorius"]], // zwei Teile, zwei Nerven
+    ["digastricus-r", ["N. facialis, N. mandibularis"], ["N. facialis"]],
+  ]) {
+    for (const antwort of richtig) assert.equal(pruefeInnervation(antwort, zelle(id)), true, `${id}: ${antwort}`);
+    for (const antwort of falsch) assert.equal(pruefeInnervation(antwort, zelle(id)), false, `${id}: ${antwort}`);
+  }
+});

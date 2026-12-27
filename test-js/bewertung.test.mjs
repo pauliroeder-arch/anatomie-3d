@@ -470,3 +470,17 @@ test("Fremdprobe: der Text eines anderen Muskels ist fast nie „sicher“ (unte
   assert.ok(gesamt > 300);
   assert.ok(falsch / gesamt < 0.02, `${falsch} von ${gesamt} fälschlich sicher`);
 });
+
+test("Innervation: Was das Quiz als richtigen Nerv wertet, gilt auch in der mündlichen Prüfung", () => {
+  const bewerte = (id, antwort) => bewerteAntwort({ antwort, feld: "I", struktur: nachId.get(id), kontext });
+  for (const [id, antwort] of [
+    ["quadratus-femoris-r", "Plexus sacralis"], ["quadratus-femoris-r", "N. musculi quadrati femoris"], ["obturatorius-internus-r", "Plexus sacralis"],
+    ["obliquus-internus-abdominis-r", "Nn. intercostales"], ["obliquus-externus-abdominis-r", "Nn. intercostales"], ["puboanalis-r", "Plexus sacralis"],
+  ]) {
+    const r = bewerte(id, antwort);
+    assert.deepEqual([r.sicher, r.fehlt, r.verwechselt], [true, [], []], `${id}: ${antwort}`);
+  }
+  // „selten N. ischiadicus“ ist nie der Kernbegriff des M. quadratus femoris
+  assert.deepEqual(kernbegriffe(nachId.get("quadratus-femoris-r"), "I", kontext).filter((b) => b.pflicht).map((b) => b.label), ["N. musculi quadrati femoris"]);
+  for (const [id, antwort] of [["quadratus-femoris-r", "N. ischiadicus"], ["quadratus-femoris-r", "N. femoralis"], ["obliquus-internus-abdominis-r", "N. genitofemoralis"]]) assert.equal(bewerte(id, antwort).sicher, false, `${id}: ${antwort}`);
+});
