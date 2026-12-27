@@ -1,5 +1,6 @@
 // Suche über Latein, Deutsch und Suchbegriffe (Abkürzungen), mit Tippfehler-Toleranz. Rein, ohne DOM.
 import { normalisiere } from "./text.js";
+import { zahlSchreibweisen } from "./zahlen.js";
 
 // „M.“, „Mm.“ vor Muskeln, „Lig.“, „Ligg.“ vor Bändern, „N.“, „Nn.“ vor Nerven fallen weg, wenn danach noch etwas kommt.
 const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligamentum", "ligamenta", "n", "nn", "nervus", "nervi"]);
@@ -199,6 +200,16 @@ function bewerte(name, eingabe, woerter, abstaende) {
 
 /** Alle Treffer einer Eingabe, der beste zuerst, und der Rang, ab dem alle gezeigt werden (auch über `max` hinaus). */
 function ordne(index, eingabe) {
+  let beste = ordneText(index, eingabe);
+  // „fünfter Lendenwirbel“, „Os metacarpi 2“: Passt eine andere Schreibweise der Zahl besser, gilt sie
+  if (beste.hoechster < GLEICH) for (const andere of zahlSchreibweisen(eingabe)) {
+    const ergebnis = ordneText(index, andere);
+    if (ergebnis.hoechster > beste.hoechster) beste = ergebnis;
+  }
+  return beste;
+}
+
+function ordneText(index, eingabe) {
   // Mit Vorsatz „N.“, „Nervus“ steht ein Nerv vor Treffern anderer Typen, mit „A.“ eine Arterie, mit „V.“ eine Vene.
   const { ohne, typ: gesucht } = zerlege(normalisiere(eingabe));
   if (ohne.replaceAll(" ", "").length < 2) return { treffer: [], hoechster: 0, alle: 0 };

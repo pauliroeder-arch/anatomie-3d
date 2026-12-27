@@ -4,6 +4,7 @@ import { normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
 import { stammname } from "./aufzaehlen.js";
 import { ARTEN, THEMEN, themenVon } from "./lernauswahl.js";
+import { istZahl, zahlenGleich } from "./zahlen.js";
 
 export const SPIELE = { aufbauen: "Körper aufbauen", abbauen: "Körper abbauen", einsetzen: "Knochen einsetzen" }; // „einsetzen“ läuft in wurzelblatt.js
 /** Was es zu nennen gibt: alles mit eigener Form, in der Reihenfolge der Tipps. */
@@ -115,11 +116,11 @@ const klang = (wort) => wort.replace(/ae|oe/g, "e").replace(/ph/g, "f").replace(
 function woerter(text) {
   const aus = [];
   let typ = null;
-  for (const roh of normalisiere(text).split(" ")) {
+  for (const roh of normalisiere(zahlenGleich(text)).split(" ")) {
     if (!roh || FUELLSEL.has(roh)) continue;
     if (VORSATZ[roh]) typ = VORSATZ[roh];
     else {
-      aus.push({ w: klang(roh), typ });
+      aus.push({ w: istZahl(roh) ? roh : klang(roh), typ });
       typ = null;
     }
   }
@@ -182,10 +183,12 @@ export function baueVerzeichnis(teile, strukturen = [], gruppen = []) {
   return { alle, formen, vokabeln: new Set(alle.flatMap((e) => e.woerter)) };
 }
 
-/** Zwei echte Fachwörter werden nie füreinander gehalten („Abductor“ ist kein verhörter „Adductor“); nur ihre Endung darf abweichen. */
+/** Zwei echte Fachwörter werden nie füreinander gehalten („Abductor“ ist kein verhörter „Adductor“); nur ihre Endung darf abweichen.
+ *  Zahlen müssen stimmen: „dritter Halswirbel“ ist nicht der erste. */
 function andererBegriff(gehoert, form, vokabeln) {
   return gehoert.some((w, i) => {
     const f = form[i];
+    if (w !== f && istZahl(w) && istZahl(f)) return true;
     return w !== f && vokabeln.has(w) && vokabeln.has(f) && w.slice(0, -2) !== f.slice(0, w.length - 2);
   });
 }

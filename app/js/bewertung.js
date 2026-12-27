@@ -4,6 +4,7 @@
 import { normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
 import { baueNamen, genannteNerven, pruefeInnervation, schluessel } from "./pruefen.js";
+import { falscheReihen, istZahl, zahlenGleich } from "./zahlen.js";
 import { kernWerte } from "./quiz.js";
 
 export const FELDER = ["name", "U", "A", "I", "funktion", "klinik"];
@@ -21,6 +22,7 @@ const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "n", "nn", "nervus", 
 const FUELL = new Set((
   "der die das des dem den ein eine einen einer eines von vom und oder bzw sowie mit ohne an am im in ins bei beim auf aus ueber unter " +
   "durch zum zur zu zwischen nach vor hinter neben als auch ca etwa wohl ggf ggfs evtl teils jeweils jeweiligen ist sind wird werden " +
+  "sein seine seinen seiner seinem ihr ihre ihren ihrer hat haben " + // „seinen“ läge sonst einen Buchstaben neben „Sehnen“
   "dem dort dann dabei sich es sie er nur noch mehr sehr bis ab fuer gegen entlang unterhalb oberhalb ist das dc wp ein rechts links"
 ).split(" "));
 const OPTIONAL_MARKER = new Set(["ggf", "ggfs", "evtl", "wohl", "teils", "selten", "manchmal", "variabel", "haeufig", "akzessorisch", "kleiner", "propriozeption", "propriozeptiv", "moeglich"]);
@@ -103,7 +105,7 @@ export function segmente(roh) {
  *  (sie werden beim Abgleich zu allen Langformen aufgefaltet). Segmente sind vorher herausgenommen. */
 export function woerter(text, { fuellwoerter = true } = {}) {
   const ausgabe = [];
-  for (let wort of normalisiere(text).split(" ")) {
+  for (let wort of normalisiere(zahlenGleich(text)).split(" ")) {
     if (!wort) continue;
     if (SYNONYM[wort] !== undefined) wort = SYNONYM[wort];
     if (!wort || VORSATZ.has(wort)) continue;
@@ -224,6 +226,15 @@ function noetig(k) {
   return k <= 4 ? k : Math.ceil(k * 0.75);
 }
 
+/** Genug Wörter eines Namens da? Zahlen müssen alle stimmen und zählen zusammen als ein Wort („Finger II–V“). */
+function genug(alias, hat) {
+  const zahlen = alias.filter(istZahl);
+  if (!zahlen.every(hat)) return false;
+  const uebrige = alias.filter((w) => !istZahl(w));
+  const mit = zahlen.length ? 1 : 0;
+  return uebrige.filter(hat).length + mit >= noetig(uebrige.length + mit);
+}
+
 function begriffObjekt(label, aliasListen, extra = {}) {
   const alle = aliasListen.filter((a) => a.length);
   return { label, alle, pflicht: true, segmente: new Set(), gruppe: null, ...extra };
@@ -310,7 +321,7 @@ const BEWEGUNGEN = [
   { id: "Seitneigung", formen: ["seitneigung", "lateralflexion", "seitneiger"] },
   { id: "Inklination", formen: ["inklination", "vorneigung"] },
   { id: "Reklination", formen: ["reklination", "rueckneigung"] },
-  { id: "Dorsalextension", formen: ["dorsalextension", "dorsalflexion", "fussheber"] },
+  { id: "Dorsalextension", formen: ["dorsalextension", "dorsalflexion", "dorsalextensor", "fussheber"] },
   { id: "Plantarflexion", formen: ["plantarflexion", "fussenker"] },
   { id: "Inversion", formen: ["inversion", "supinationsstellung"] },
   { id: "Eversion", formen: ["eversion", "pronationsstellung"] },
@@ -349,26 +360,52 @@ function bewegungVon(wort) {
   return treffer.size === 1 ? [...treffer][0] : null;
 }
 
+/** Was nach diesen Wörtern kommt, ist Mithilfe, gilt nur für einen Teil des Muskels, nur in einer bestimmten Stellung („ab 80° Beugung“)
+ *  oder steht nur in einer Quelle: nie verlangt. */
+const MITHILFE = new RegExp(String.raw`\b(?:unterstütz(?:t|en|end)|beteiligt|wirkt bei|führt|mit Pars|dazu|zusätzlich|auch|geringe?|leichte?|nachrangig|schwach|bei Bedarf|ggf|je nach|nach einigen Quellen|` +
+  String.raw`vordere|hintere|obere|untere|(?:an)?teile?|fasern)\b|\bab (?:etwa )?\d+°|\bbei (?:gebeugt|gestreckt|gehoben|fixiert)e[mnr]\b`, "i");
+/** Sätze, die eine Bewegung gerade verneinen („Trotz des Namens heben sie die Rippen nicht“) oder für zweifelhaft halten. */
+const VERNEINT = /\bnicht\b|\bwird auch genannt\b|\bnennt nur\b/i;
+/** Zählt nur, wenn die Karte keine Bewegung nennt: „Abduktion …; Kapselspanner“ verlangt die Abduktion. */
+const NEBENROLLE = new Set(["Kapselspannung", "Stabilisierung"]);
+/** Beginnt die Karte so („hebt den Blick“, „hebt die Schulter“), ist das die Hauptbewegung, wenn sonst höchstens eine dasteht. */
+const HEBT = [["Elevation", ["hebt", "hebung"]], ["Depression", ["senkt", "senkung"]]];
+
+/** Ohne Klammern: der Teil vor der Mithilfe und der Teil ab dem Komma davor („Adduktion, Innenrotation, | unterstützt Retroversion“). */
+function hauptteil(stueck) {
+  const teile = stueck.split(/,(?![^(]*\))/);
+  const ab = teile.findIndex((teil) => MITHILFE.test(teil));
+  const ohneKlammer = (liste) => liste.join(",").replace(/\([^)]*\)/g, " ");
+  return ab < 0 ? [ohneKlammer(teile), ""] : [ohneKlammer(teile.slice(0, ab)), ohneKlammer(teile.slice(ab))];
+}
+
 function begriffeFunktion(text) {
-  const zeile = bindestrichAuffuellen(text);
+  const zeile = bindestrichAuffuellen(text).replace(/\s*\((?:DC|WP|Abschnitt)\b[^)]*\)/g, "") // Quellenangaben
+    .replace(/\b(?:Adductor|Abductor|Flexor|Extensor|Pronator|Opponens|Levator) \p{Ll}+/gu, " "); // andere Muskeln: „mit dem Adductor hallucis“
   const stuecke = zeile.split(/(?<=[.;])\s+|\s(?=\p{Lu}+:)/u);
   const nach = new Map();
   for (const stueck of stuecke) {
-    const optional = /\b(unterstützt|geringe?|leichte?|nachrangig|schwach|bei Bedarf|ggf|je nach|vordere|hintere|obere|untere|anteile?|fasern)\b/i.test(stueck);
+    if (VERNEINT.test(stueck)) continue;
     const kontextWort = normalisiere(stueck.split(":")[0]).split(" ").find((w) => GELENKE[w]);
     // „… in Pronation und Supination“ nennt Stellungen, nicht die Funktion selbst
     const stellung = new Set();
     for (const m of stueck.matchAll(/\b(?:in|bei)\s+(\p{L}+(?:\s+(?:und|oder)\s+\p{L}+)?)/giu)) normalisiere(m[1]).split(" ").forEach((w) => stellung.add(w));
-    for (const wort of normalisiere(stueck.replace(/\([^)]*\)/g, " ")).split(" ")) {
+    for (const [i, teil] of hauptteil(stueck).entries()) for (const wort of normalisiere(teil).split(" ")) {
       const id = bewegungVon(wort);
       if (!id || id === "Stabilisierung" && stuecke.length > 1 && nach.size) continue;
       if (!nach.has(id)) nach.set(id, { label: id, formen: new Set(BEWEGUNGEN.find((b) => b.id === id).formen), pflicht: false, gelenke: new Set() });
       const eintrag = nach.get(id);
-      if (!optional && !stellung.has(wort)) eintrag.pflicht = true;
+      if (!i && !stellung.has(wort)) eintrag.pflicht = true;
       if (kontextWort) eintrag.gelenke.add(GELENKE[kontextWort]);
     }
   }
-  return [...nach.values()].map((e) => ({
+  const eintraege = [...nach.values()];
+  const haupt = eintraege.filter((e) => e.pflicht && !NEBENROLLE.has(e.label));
+  if (haupt.length) for (const e of eintraege) e.pflicht = haupt.includes(e);
+  const hebt = HEBT.find(([, formen]) => formen.includes(normalisiere(text).split(" ")[0]));
+  if (hebt && eintraege.length && haupt.length < 2) eintraege.unshift({ label: hebt[0], formen: new Set([...BEWEGUNGEN.find((b) => b.id === hebt[0]).formen, ...hebt[1]]), pflicht: true, gelenke: new Set() });
+  if (!eintraege.some((e) => e.pflicht)) for (const e of eintraege) e.pflicht = true; // nur Schwaches auf der Karte: dann ist das die Funktion
+  return eintraege.map((e) => ({
     label: e.gelenke.size ? `${e.label} (${[...e.gelenke].join(", ")})` : e.label,
     alle: [],
     formen: e.formen,
@@ -499,7 +536,8 @@ function kartenWoerter(struktur, feld, kontext) {
   const cacheKey = `${schluessel(struktur)}|${feld}|wörter`;
   if (kontext.begriffe.has(cacheKey)) return kontext.begriffe.get(cacheKey);
   const roh = feld === "name" ? "" : (kernWerte(struktur.kern)[feld] ?? "");
-  const menge = new Set(woerter(segmente(roh).text));
+  const text = segmente(roh).text;
+  const menge = new Set([...woerter(text), ...woerter(text.replace(/\([^)]*\)/g, " "))]); // „2. (3.) bis 5. Rippe“
   kontext.begriffe.set(cacheKey, menge);
   return menge;
 }
@@ -548,11 +586,17 @@ function antwortWoerter(antwort, kontext, segmenteAlsWoerter = false) {
   const exakt = new Set(); // Wörter, die genau so im Wortschatz stehen (kein Tippfehler-Raten): nur diese gelten als „überzählig“
   const unerkannt = [];
   const benutzt = new Array(roh.length).fill(false);
+  const nurVon = new Map(); // erkanntes Wort → Wörter der Antwort, aus denen es geraten ist
   const nimm = (wort) => {
     const kandidaten = ABK[wort] ? [...ABK[wort], wort] : [wort];
     let gefunden = false;
     for (const k of kandidaten) {
-      for (const w of kontext.wortschatz.passende(k)) { treffer.add(w); gefunden = true; if (w === k) exakt.add(w); }
+      for (const w of istZahl(k) ? [k] : kontext.wortschatz.passende(k)) {
+        treffer.add(w);
+        gefunden = true;
+        if (w === k) exakt.add(w);
+        nurVon.set(w, [...(nurVon.get(w) ?? []), wort]);
+      }
     }
     return gefunden;
   };
@@ -562,7 +606,7 @@ function antwortWoerter(antwort, kontext, segmenteAlsWoerter = false) {
       if (benutzt.slice(i, i + laenge).every(Boolean)) continue;
       const teile = roh.slice(i, i + laenge);
       const verbunden = teile.join("");
-      if (verbunden.length < 7 || teile.some((t) => t.length < 3)) continue; // „II“, „IV“, „L1“ gehören nie zu einem zerrissenen Wort
+      if (verbunden.length < 7 || teile.some((t) => t.length < 3 || istZahl(t))) continue; // „II“, „IV“, „L1“ gehören nie zu einem zerrissenen Wort
       const passend = kontext.wortschatz.passende(verbunden);
       // Hängt nur zusammen, wenn die Teile selbst keine Wörter sind (sonst „femoris medialis“ → falsch verbunden)
       if (passend.length && !roh.slice(i, i + laenge).every((w) => kontext.wortschatz.menge.has(w))) {
@@ -576,13 +620,13 @@ function antwortWoerter(antwort, kontext, segmenteAlsWoerter = false) {
     if (!nimm(wort)) unerkannt.push(wort);
   });
   if (segmenteAlsWoerter) seg.menge.forEach((x) => treffer.add(x)); // Namen wie „Procc. costales L1–L5“ enthalten Segmente
-  return { treffer, exakt, segmente: seg.menge, unerkannt, roh };
+  return { treffer, exakt, segmente: seg.menge, unerkannt, roh, nurVon, falscheZahlen: new Set() };
 }
 
 /** Abdeckung eines Begriffs durch die Antwortwörter: bester Alias, Anteil 0…1, und ob er zählt. */
 function abdeckung(begriff, a) {
   if (begriff.bewegung) {
-    const hit = [...begriff.formen].some((f) => a.treffer.has(f) || a.roh.some((w) => bewegungVon(w) === begriff.id));
+    const hit = (begriff.id === "Rotation" && a.roh.some((w) => bewegungVon(w) === "Innenrotation")) || [...begriff.formen].some((f) => a.treffer.has(f) || a.roh.includes(f) || a.roh.some((w) => bewegungVon(w) === begriff.id));
     return { anteil: hit ? 1 : 0, treffer: hit };
   }
   if (begriff.art === "segment") {
@@ -593,12 +637,15 @@ function abdeckung(begriff, a) {
   }
   let beste = 0;
   let trifft = false;
+  let zahlFalsch = false;
   for (const alias of begriff.alle) {
     const dabei = alias.filter((w) => a.treffer.has(w)).length;
     const anteil = alias.length ? dabei / alias.length : 0;
     if (anteil > beste) beste = anteil;
-    if (dabei >= noetig(alias.length)) trifft = true;
+    if (alias.some((w) => a.falscheZahlen.has(w))) zahlFalsch = true;
+    else if (genug(alias, (w) => a.treffer.has(w))) trifft = true;
   }
+  if (!trifft && zahlFalsch) return { anteil: Math.min(beste, 0.6), treffer: false, zahlFalsch };
   if (!trifft && begriff.gruppe_alias?.some((alias) => alias.every((w) => a.treffer.has(w)))) beste = Math.max(beste, 0.5);
   if (trifft && begriff.segmente.size) {
     // Segmentangabe gehört zum Begriff („Dornfortsätze C2–C6“): fehlt sie ganz, zählt der Begriff nur als Teil
@@ -647,7 +694,8 @@ function strukturName(kontext, key) {
 function einordnen(struktur, feld, eigene, a, kontext) {
   const eigeneWoerter = new Set(kartenWoerter(struktur, feld, kontext));
   for (const b of eigene) for (const alias of b.alle) alias.forEach((w) => eigeneWoerter.add(w));
-  const uebrig = new Set([...a.treffer].filter((w) => !eigeneWoerter.has(w)));
+  // Was nur aus einem eigenen Wort geraten ist („ulnar“ → „ulnare“), gehört niemand anderem
+  const uebrig = new Set([...a.treffer].filter((w) => !eigeneWoerter.has(w) && !a.nurVon.get(w)?.every((roh) => eigeneWoerter.has(roh))));
   const verwechselt = [];
   const ueberzaehlig = [];
   if (!uebrig.size) return { verwechselt, ueberzaehlig, erklaert: new Set(), fremd: new Set() };
@@ -656,7 +704,7 @@ function einordnen(struktur, feld, eigene, a, kontext) {
   const fremd = new Set();
   for (const { b, feld: f, key, nachbar } of fremdeBegriffe(struktur, feld, kontext)) {
     if (!b.alle.length || !b.alle.some((alias) => alias.some((w) => uebrig.has(w)))) continue;
-    if (!b.alle.some((alias) => alias.filter((w) => a.treffer.has(w)).length >= noetig(alias.length) && alias.some((w) => uebrig.has(w)))) continue;
+    if (!b.alle.some((alias) => genug(alias, (w) => a.treffer.has(w)) && alias.some((w) => uebrig.has(w)))) continue;
     // Eigene Begriffe haben Vorrang: fremder Begriff ist nur dann Verwechslung, wenn er auch nicht zum eigenen Feld passt
     if (b.alle.some((alias) => eigene.some((e) => e.alle.some((ea) => ea.join(" ") === alias.join(" "))))) continue;
     const basis = strukturName(kontext, key).replace(/,.*$/, "");
@@ -693,7 +741,7 @@ function ueberzaehligeNamen(uebrig, erklaert, kontext, struktur) {
   fertig.sort((x, y) => Math.max(...y.aliase.map((a) => a.length), 0) - Math.max(...x.aliase.map((a) => a.length), 0));
   for (const { key, aliase } of fertig) {
     if (key === eigeneKey) continue;
-    const alias = aliase.find((al) => al.length && al.filter((w) => rest.includes(w) && !abgedeckt.has(w)).length >= noetig(al.length));
+    const alias = aliase.find((al) => al.length && genug(al, (w) => rest.includes(w) && !abgedeckt.has(w)));
     if (!alias) continue;
     alias.forEach((w) => abgedeckt.add(w));
     const s = kontext.nachKey.get(key);
@@ -740,6 +788,7 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
   if (!text) return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })) };
   for (const b of begriffe) for (const alias of b.alle) for (const w of alias) kontext.wortschatz.add(w);
   const a = antwortWoerter(text.split(/\s+/).slice(0, 600).join(" "), kontext, feld === "name");
+  a.falscheZahlen = falscheReihen(a.roh, new Set([...kartenWoerter(struktur, feld, kontext), ...begriffe.flatMap((b) => b.alle.flat())].filter(istZahl)));
   const treffer = new Map();
   const getroffen = [];
   const fehlt = [];
@@ -764,7 +813,7 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
     if (!b.pflicht) continue;
     if (b.gruppe && gruppenTreffer.has(b.gruppe)) continue;
     if (d.anteil >= 0.5) teilweise.push({ begriff: b.label, anteil: Math.round(d.anteil * 100) / 100 });
-    fehlt.push({ begriff: b.label, ...(d.segmenteFalsch ? { hinweis: "Segmente stimmen nicht" } : {}) });
+    fehlt.push({ begriff: b.label, ...(d.segmenteFalsch ? { hinweis: "Segmente stimmen nicht" } : d.zahlFalsch ? { hinweis: "Zahlen stimmen nicht" } : {}) });
   }
   let verwechselt = [];
   if (feld !== "funktion" && feld !== "klinik") {

@@ -484,3 +484,28 @@ test("Innervation: Was das Quiz als richtigen Nerv wertet, gilt auch in der mün
   assert.deepEqual(kernbegriffe(nachId.get("quadratus-femoris-r"), "I", kontext).filter((b) => b.pflicht).map((b) => b.label), ["N. musculi quadrati femoris"]);
   for (const [id, antwort] of [["quadratus-femoris-r", "N. ischiadicus"], ["quadratus-femoris-r", "N. femoralis"], ["obliquus-internus-abdominis-r", "N. genitofemoralis"]]) assert.equal(bewerte(id, antwort).sicher, false, `${id}: ${antwort}`);
 });
+
+test("Funktion: Verlangt ist die Hauptbewegung, nie Mithilfe, Sonderstellung, Quellenzusatz oder Verneintes", () => {
+  const pflicht = (id) => kernbegriffe(nachId.get(id), "funktion", kontext).filter((b) => b.pflicht).map((b) => b.id ?? b.label.replace(/ \(.*/, ""));
+  for (const [id, erwartet] of [
+    ["psoas-major-r", ["Flexion", "Seitneigung", "Inklination"]], // „je nach Ausgangsstellung …“ macht die Flexion nicht zur Nebensache
+    ["latissimus-dorsi-r", ["Adduktion", "Innenrotation"]], // „unterstützt Retroversion“
+    ["piriformis-r", ["Außenrotation"]], // „Ab etwa 80° Hüftflexion wird er Innenrotator“
+    ["gluteus-minimus-r", ["Abduktion"]], // „Kapselspanner“
+    ["tibialis-posterior-r", ["Supination"]], // „DC auch Adduktion“, „zusammen mit … Adductor hallucis“
+    ["tibialis-anterior-r", ["Dorsalextension", "Supination"]],
+    ["levatores-costarum-r", ["Extension", "Seitneigung"]], // „Trotz des Namens heben sie die Rippen nicht“
+    ["rectus-superior-r", ["Elevation"]], // „hebt den Blick; dazu …“
+    ["rectus-capitis-anterior-r", ["Flexion"]], // nur Schwaches auf der Karte
+  ]) assert.deepEqual(pflicht(id), erwartet, id);
+  const bewerte = (id, antwort) => bewerteAntwort({ antwort, feld: "funktion", struktur: nachId.get(id), kontext }).sicher;
+  for (const [id, antwort] of [["iliacus-r", "Hüftbeugung"], ["latissimus-dorsi-r", "Adduktion und Innenrotation"], ["piriformis-r", "Außenrotation"], ["rectus-superior-r", "hebt den Blick"], ["rectus-inferior-r", "senkt den Blick"], ["popliteus-r", "Flexion und Innenrotation im Knie"]]) assert.equal(bewerte(id, antwort), true, `${id}: ${antwort}`);
+  for (const [id, antwort] of [["iliacus-r", "Extension"], ["latissimus-dorsi-r", "Retroversion"], ["piriformis-r", "Innenrotation"], ["rectus-superior-r", "senkt den Blick"], ["levatores-costarum-r", "hebt die Rippen"]]) assert.equal(bewerte(id, antwort), false, `${id}: ${antwort}`);
+});
+
+test("Funktion: Der eigene Kartentext ist immer eine sichere Antwort", () => {
+  for (const s of strukturen.filter((x) => x.typ === "muskel" && !x.id.endsWith("-l") && kernbegriffe(x, "funktion", kontext).length)) {
+    const text = s.kern.find((z) => z.startsWith("**Funktion:**"))?.replace("**Funktion:**", "") ?? "";
+    if (text) assert.equal(bewerteAntwort({ antwort: text, feld: "funktion", struktur: s, kontext }).sicher, true, `${s.latein}: ${text}`);
+  }
+});

@@ -1,6 +1,7 @@
 // Prüfregeln für das Quiz: Namen, Innervation, Muskeln an Knochenpunkten. Rein, ohne DOM.
 import { normalisiere } from "./text.js";
 import { damerau, ohneVorsatz } from "./suche.js";
+import { istZahl, zahlenGleich } from "./zahlen.js";
 
 export const NERVEN = [
   "femoralis", "obturatorius", "gluteus superior", "gluteus inferior", "tibialis",
@@ -35,10 +36,12 @@ export function schluessel(struktur) {
   return `${struktur.typ}:${struktur.latein}`;
 }
 
-/** Vergleichsform: normalisiert, ohne „rechts“/„links“, ohne Artikel vorn, ohne Vorsatz („M.“, „Lig.“ …). */
+/** Vergleichsform: normalisiert, ohne „rechts“/„links“, ohne Artikel vorn, ohne Vorsatz („M.“, „Lig.“ …); Zahlen
+ *  einheitlich und hinten („vierter Lendenwirbel“, „4. Lendenwirbel“, „Lendenwirbel IV“). */
 export function namensform(text) {
-  const woerter = normalisiere(text).split(" ").filter((wort) => !SEITEN.has(wort));
+  const woerter = normalisiere(zahlenGleich(text)).split(" ").filter((wort) => wort && !SEITEN.has(wort));
   if (woerter.length > 1 && ARTIKEL.has(woerter[0])) woerter.shift();
+  if (woerter.length > 1 && istZahl(woerter[0]) && !istZahl(woerter[1])) woerter.push(woerter.shift());
   return ohneVorsatz(woerter.join(" "));
 }
 
@@ -78,16 +81,21 @@ export function baueNamen(strukturen) {
   return { nachSchluessel, alle, gruppen };
 }
 
-/** Schlüssel des nächsten Namens (Abstand 0, sonst kleinster ≤ Grenze); bei Gleichstand zweier Schlüssel `null`. */
+const zahlenIn = (name) => name.split(" ").filter(istZahl).join(" ");
+
+/** Schlüssel des nächsten Namens (Abstand 0, sonst kleinster ≤ Grenze); bei Gleichstand zweier Schlüssel `null`.
+ *  Eine andere Zahl ist nie ein Tippfehler („Lendenwirbel VII“ ist nicht „Lendenwirbel III“). */
 export function welcherName(antwort, namen, filter = () => true) {
   const text = namensform(antwort);
   if (!text) return null;
+  const zahlen = zahlenIn(text);
   let bester = Infinity;
   let treffer = new Set();
   for (const { schluessel: key, name } of namen.alle) {
     if (!filter(key)) continue;
     const abstand = damerau(text, name, grenze(name.length));
     if (abstand > grenze(name.length)) continue;
+    if (abstand && zahlen && zahlenIn(name) && zahlenIn(name) !== zahlen) continue;
     if (abstand < bester) { bester = abstand; treffer = new Set([key]); }
     else if (abstand === bester) treffer.add(key);
   }
