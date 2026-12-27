@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 27.12.2026, 0:55 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 27.12.2026, 1:35 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -53,7 +53,12 @@ Pause am 26.12. tagsüber eingehalten, in der Nacht zum 27.12. weitergebaut (nä
 - **Teilfragen** (Entwurf `2026-12-27-teilfragen-design.md`, `990369e`): Ursprung, Ansatz, Innervation und Funktion merkt sich die App einzeln, das Quiz fragt nur die Lücke.
 - **Die 34 Fälle fachlich gegengelesen** und korrigiert (`f7c9f5d`), Beleg im Commit.
 - **20 neue Muskeln an Auge, Zunge, Rachen und Kehlkopf** (V6, erster Teil; Entwurf `2026-12-27-augen-kehlkopfmuskeln-design.md`, `fba2b05`), dazu die Stellknorpel. Hirnnerven III, IV, VI, IX, X und XII gelten jetzt als Antwort auf die Nervenfrage und zeigen ihre Muskeln. Die Mm. cricoarytenoidei sind um 4 und 6 mm an den Knorpel gerückt (`verschiebung_mm`, mit Messung und Hinweis auf der Karte). Neue Modelle liegen als Assets beim Artifact, die Seite dort ist unverändert.
-- **Geprüft:** npm 881/881 (`fba2b05`). Voller Browser- und Python-Lauf auf `fba2b05` läuft in der Nacht zum 27.12.
+- **Isolieren zeigt das Organ mit**, an dem ein Muskel sitzt (Auge, Zunge, Kehlkopf), und die Karten nennen keine Seitenzahlen des Skripts mehr (`96adb3e`).
+- **Kleine Behebungen** (`e3bdccc`): offene Funktion auch im Freitext, die Hör-Runde hält im Hintergrund an, der Abgleich verliert keine eigenen Fragen.
+- **19 Hals- und Kaumuskeln als Stichworte** (`75ce0f4`): stehen jetzt in `content/zusammenfassung.md` 3c wie alle anderen, der alte Weg über `karte_*` in `content/muskeln.toml` ist weg. Dadurch haben auch sie Antwortknöpfe.
+- **Behobener Fehler im Quiz, der noch live ist** (`75ce0f4`): Bei rund 5,5 % der Fragen zu Ursprung, Ansatz und Nerv war ein als falsch gewerteter Knopf auch richtig (Latissimus, „Angulus inferior scapulae“). `nenntAuch` in `app/js/chips.js` schließt solche Knöpfe aus.
+- **Antwortknöpfe stehen ganz da** (`75ce0f4`): Vorher endeten am iPhone 71 von 164 mit „…“. Das Frageblatt wird dafür bis zu 46 % hoch und rollt nicht.
+- **Kandidat fürs nächste Live-Stellen: `75ce0f4`.** npm 887/887. Voller Browser- und Python-Lauf darauf läuft seit 1:28 Uhr. Probebau: 22 Dateien, Seite 2.047.794 Bytes (Ziel unter 2.097.152), alle Modelle passen zu ihren Prüfsummen.
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
