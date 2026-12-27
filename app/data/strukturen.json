@@ -11227,7 +11227,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**U:** Gemellus superior",
+    "**U:** Gemellus superior, M. coccygeus",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11241,7 +11241,8 @@
    "im_skript": true,
    "abfrage": {
     "U": [
-     "gemellus-superior-r"
+     "gemellus-superior-r",
+     "coccygeus-r"
     ]
    }
   },
@@ -11266,7 +11267,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**U:** Gemellus superior",
+    "**U:** Gemellus superior, M. coccygeus",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11280,7 +11281,8 @@
    "im_skript": true,
    "abfrage": {
     "U": [
-     "gemellus-superior-l"
+     "gemellus-superior-l",
+     "coccygeus-l"
     ]
    }
   },
@@ -14101,7 +14103,7 @@
    ],
    "radius": 0.025,
    "kern": [
-    "**U:** Extensor digitorum longus",
+    "**U:** Tibialis anterior, Extensor digitorum longus",
     "**A:** Tensor fasciae latae",
     "**Knochen:** Tibia"
    ],
@@ -14115,6 +14117,7 @@
    "im_skript": true,
    "abfrage": {
     "U": [
+     "tibialis-anterior-r",
      "extensor-digitorum-longus-r"
     ],
     "A": [
@@ -14143,7 +14146,7 @@
    ],
    "radius": 0.025,
    "kern": [
-    "**U:** Extensor digitorum longus",
+    "**U:** Tibialis anterior, Extensor digitorum longus",
     "**A:** Tensor fasciae latae",
     "**Knochen:** Tibia"
    ],
@@ -14157,6 +14160,7 @@
    "im_skript": true,
    "abfrage": {
     "U": [
+     "tibialis-anterior-l",
      "extensor-digitorum-longus-l"
     ],
     "A": [
@@ -17317,7 +17321,7 @@
    ],
    "radius": 0.02,
    "kern": [
-    "**A:** Rhomboideus major, Rhomboideus minor, Levator scapulae",
+    "**A:** Rhomboideus major, Rhomboideus minor, Levator scapulae, Serratus anterior",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -17333,7 +17337,8 @@
     "A": [
      "rhomboideus-major-r",
      "rhomboideus-minor-r",
-     "levator-scapulae-r"
+     "levator-scapulae-r",
+     "serratus-anterior-r"
     ]
    }
   },
@@ -17358,7 +17363,7 @@
    ],
    "radius": 0.02,
    "kern": [
-    "**A:** Rhomboideus major, Rhomboideus minor, Levator scapulae",
+    "**A:** Rhomboideus major, Rhomboideus minor, Levator scapulae, Serratus anterior",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -17374,7 +17379,8 @@
     "A": [
      "rhomboideus-major-l",
      "rhomboideus-minor-l",
-     "levator-scapulae-l"
+     "levator-scapulae-l",
+     "serratus-anterior-l"
     ]
    }
   },
@@ -17477,7 +17483,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**A:** Serratus anterior",
+    "**A:** Levator scapulae, Serratus anterior",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -17491,6 +17497,7 @@
    "im_skript": true,
    "abfrage": {
     "A": [
+     "levator-scapulae-r",
      "serratus-anterior-r"
     ]
    }
@@ -17516,7 +17523,7 @@
    ],
    "radius": 0.01,
    "kern": [
-    "**A:** Serratus anterior",
+    "**A:** Levator scapulae, Serratus anterior",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -17530,6 +17537,7 @@
    "im_skript": true,
    "abfrage": {
     "A": [
+     "levator-scapulae-l",
      "serratus-anterior-l"
     ]
    }
@@ -17556,6 +17564,7 @@
    "radius": 0.01,
    "kern": [
     "**U:** Teres major, Latissimus dorsi",
+    "**A:** Serratus anterior",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -17571,6 +17580,9 @@
     "U": [
      "teres-major-r",
      "latissimus-dorsi-r"
+    ],
+    "A": [
+     "serratus-anterior-r"
     ]
    }
   },
@@ -17596,6 +17608,7 @@
    "radius": 0.01,
    "kern": [
     "**U:** Teres major, Latissimus dorsi",
+    "**A:** Serratus anterior",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -17611,6 +17624,9 @@
     "U": [
      "teres-major-l",
      "latissimus-dorsi-l"
+    ],
+    "A": [
+     "serratus-anterior-l"
     ]
    }
   },
@@ -20189,7 +20205,7 @@
    "radius": 0.02,
    "kern": [
     "**Beschreibung:** Nach dorsal und kranial steigt – den Verlauf der außen liegenden Linea obliqua imitierend – beidseits die Linea mylohyoidea mandibulae auf.",
-    "**U:** M. mylohyoideus",
+    "**U:** M. mylohyoideus, M. constrictor pharyngis superior",
     "**Knochen:** Mandibula"
    ],
    "mehr": [],
@@ -20202,7 +20218,8 @@
    "im_skript": false,
    "abfrage": {
     "U": [
-     "mylohyoideus-r"
+     "mylohyoideus-r",
+     "constrictor-pharyngis-superior-r"
     ]
    }
   },
@@ -20228,7 +20245,7 @@
    "radius": 0.02,
    "kern": [
     "**Beschreibung:** Nach dorsal und kranial steigt – den Verlauf der außen liegenden Linea obliqua imitierend – beidseits die Linea mylohyoidea mandibulae auf.",
-    "**U:** M. mylohyoideus",
+    "**U:** M. mylohyoideus, M. constrictor pharyngis superior",
     "**Knochen:** Mandibula"
    ],
    "mehr": [],
@@ -20241,7 +20258,8 @@
    "im_skript": false,
    "abfrage": {
     "U": [
-     "mylohyoideus-l"
+     "mylohyoideus-l",
+     "constrictor-pharyngis-superior-l"
     ]
    }
   },
@@ -20382,6 +20400,7 @@
    "radius": 0.01,
    "kern": [
     "**Beschreibung:** Der Ansatz des Musculus sternohyoideus liegt am unteren Rand des Zungenbeinkörpers (Os hyoideum), gleich medial der Insertion des Musculus omohyoideus, dessen Verlauf er im kranialen Teil begleitet.",
+    "**U:** M. hyoglossus",
     "**A:** M. stylohyoideus, M. mylohyoideus, M. geniohyoideus, M. sternohyoideus, M. omohyoideus",
     "**Knochen:** Os hyoideum"
    ],
@@ -20394,6 +20413,9 @@
    "suchbegriffe": [],
    "im_skript": false,
    "abfrage": {
+    "U": [
+     "hyoglossus-r"
+    ],
     "A": [
      "stylohyoideus-r",
      "mylohyoideus-r",
@@ -20425,6 +20447,7 @@
    "radius": 0.01,
    "kern": [
     "**Beschreibung:** Der Ansatz des Musculus thyrohyoideus liegt am unteren Rand der Basis des großen Zungenbeinhorns (Cornua majora des Os hyoideum), gleich lateral und distal der Insertion des Musculus omohyoideus, dessen Verlauf er begleitet.",
+    "**U:** M. hyoglossus, M. constrictor pharyngis medius",
     "**A:** M. stylohyoideus, M. thyrohyoideus",
     "**Knochen:** Os hyoideum"
    ],
@@ -20437,6 +20460,10 @@
    "suchbegriffe": [],
    "im_skript": false,
    "abfrage": {
+    "U": [
+     "hyoglossus-r",
+     "constrictor-pharyngis-medius-r"
+    ],
     "A": [
      "stylohyoideus-r",
      "thyrohyoideus-r"
@@ -20465,6 +20492,7 @@
    "radius": 0.01,
    "kern": [
     "**Beschreibung:** Der Ansatz des Musculus thyrohyoideus liegt am unteren Rand der Basis des großen Zungenbeinhorns (Cornua majora des Os hyoideum), gleich lateral und distal der Insertion des Musculus omohyoideus, dessen Verlauf er begleitet.",
+    "**U:** M. hyoglossus, M. constrictor pharyngis medius",
     "**A:** M. stylohyoideus, M. thyrohyoideus",
     "**Knochen:** Os hyoideum"
    ],
@@ -20477,6 +20505,10 @@
    "suchbegriffe": [],
    "im_skript": false,
    "abfrage": {
+    "U": [
+     "hyoglossus-l",
+     "constrictor-pharyngis-medius-l"
+    ],
     "A": [
      "stylohyoideus-l",
      "thyrohyoideus-l"

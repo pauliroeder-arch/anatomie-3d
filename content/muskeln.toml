@@ -1290,6 +1290,7 @@ latein = "M. coccygeus"
 deutsch = "Steißbeinmuskel"
 region = "Beckenboden"
 zusatz = "M. coccygeus"
+karte_ursprung_punkte = ["spina-ischiadica"]
 zanatomy = ["Coccygeus muscle.r"]
 knochen = ["os-coxae-r", "os-sacrum", "os-coccygis"]
 
@@ -1558,6 +1559,7 @@ id = "hyoglossus-r"
 latein = "M. hyoglossus"
 region = "Zunge und Rachen"
 zusatz = "M. hyoglossus"
+karte_ursprung_punkte = ["corpus-ossis-hyoidei", "cornu-majus-ossis-hyoidei"]
 zanatomy = ["Hyoglossus muscle.r"]
 knochen = ["os-hyoideum"]
 
@@ -1567,6 +1569,7 @@ latein = "M. constrictor pharyngis superior"
 deutsch = "oberer Schlundschnürer"
 region = "Zunge und Rachen"
 zusatz = "M. constrictor pharyngis superior"
+karte_ursprung_punkte = ["linea-mylohyoidea"]
 zanatomy = ["Superior pharyngeal constrictor.r"]
 knochen = ["os-sphenoidale", "mandibula"]
 
@@ -1576,6 +1579,7 @@ latein = "M. constrictor pharyngis medius"
 deutsch = "mittlerer Schlundschnürer"
 region = "Zunge und Rachen"
 zusatz = "M. constrictor pharyngis medius"
+karte_ursprung_punkte = ["cornu-majus-ossis-hyoidei"]
 zanatomy = ["Middle pharyngeal constrictor.r"]
 knochen = ["os-hyoideum"]
 

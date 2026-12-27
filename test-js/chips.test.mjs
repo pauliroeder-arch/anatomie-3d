@@ -254,3 +254,29 @@ test("nenntAuch: gleiche Stelle in anderen Worten, mit Wirbelhöhen", () => {
   assert.ok(nenntAuch("Procc. transversi HWK 2 oder 3 bis 7", "Procc. transversi HWK 5–6") && !nenntAuch("Procc. spinosi HWK 3 bis BWK 3", "Procc. spinosi BWK 4–6"));
   assert.ok(!nenntAuch("Os sacrum", "") && !nenntAuch("", "Os sacrum"));
 });
+
+test("Knochenpunkt: Ein Muskel, dessen Karte den gefragten Punkt nennt, ist nie die falsche Antwort", () => {
+  const rechts = strukturen.filter((s) => s.typ === "punkt" && !s.id.endsWith("-l"));
+  let geprueft = 0;
+  for (const punkt of rechts) {
+    for (const feld of ["U", "A"]) {
+      for (let i = 1; i <= 6; i++) {
+        const c = baueChips({ struktur: punkt, feld, strukturen, kontext, zufall: saat(i) });
+        if (!c) continue;
+        for (const { text } of c.chips.filter((k) => !k.richtig)) {
+          const quelle = rechts.filter((p) => p.id !== punkt.id && kernText(kernWert(p.kern, feld)) === text);
+          for (const id of quelle.flatMap((p) => p.abfrage?.[feld] ?? [])) assert.ok(!nenntAuch(kernWert(strukturen.find((s) => s.id === id).kern, feld), punkt.latein), `${punkt.latein}/${feld}: „${text}“`);
+          geprueft++;
+        }
+      }
+    }
+  }
+  assert.ok(geprueft > 1500, String(geprueft));
+  // Serratus anterior setzt am ganzen Innenrand an: Bis 27.12.2026 fehlte er dort und galt als falsch
+  const muskeln = (id, feld) => strukturen.find((s) => s.id === id).abfrage[feld];
+  assert.ok(muskeln("margo-medialis-scapulae", "A").includes("serratus-anterior-r"));
+  assert.ok(muskeln("angulus-superior-scapulae", "A").includes("levator-scapulae-r"));
+  assert.ok(muskeln("angulus-inferior-scapulae", "A").includes("serratus-anterior-r"));
+  assert.ok(muskeln("condylus-lateralis-tibiae", "U").includes("tibialis-anterior-r"));
+  assert.ok(muskeln("spina-ischiadica", "U").includes("coccygeus-r"));
+});

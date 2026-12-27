@@ -91,6 +91,10 @@ export function nenntAuch(voll, text) {
 const nerven = (text) => new Set(genannteNerven(text));
 const teilt = (a, b) => [...a].some((n) => b.has(n));
 
+/** Condylus und Epicondylus derselben Seite am selben Knochen: Muskeln dort ordnen die Quellen mal dem einen, mal dem anderen zu. */
+const kondylus = (s) => /(condylus \p{L}+)/u.exec(normalisiere(s.latein))?.[1];
+const amSelbenKondylus = (a, b) => Boolean(kondylus(a)) && kondylus(a) === kondylus(b) && (a.knochen ?? []).some((k) => b.knochen?.includes(k));
+
 /** Feldwert (U, A, I, Funktion) einer Struktur als Chip-Text. */
 function wertVon(struktur, feld) {
   const roh = kernWert(struktur.kern, feld);
@@ -170,7 +174,8 @@ export function baueChips({ struktur, feld, strukturen, kontext, zufall = Math.r
       if (teils && (nenntAuch(eigenerWert, text) || nenntAuch(text, richtigerWert))) return false; // weiter hinten auf der Karte oder nur genauer gesagt
       if (feld === "Funktion" && (steckt(text, kernWert(struktur.kern, "Funktion")) || steckt(wertVon(struktur, feld), kernWert(s.kern, "Funktion")))) return false;
       if (feld === "I" && (teilt(eigeneNerven, nerven(text)) || !fremd(struktur, s))) return false; // gleicher Nerv, sein Stamm oder Ast: ebenfalls (teil-)richtig
-      if (struktur.typ === "punkt" && muskelKeys(s).some((key) => eigeneMuskeln.has(key))) return false; // gleiche Muskeln
+      if (struktur.typ === "punkt" && (muskelKeys(s).some((key) => eigeneMuskeln.has(key)) || amSelbenKondylus(struktur, s))) return false; // gleiche Muskeln
+      if (struktur.typ === "punkt" && (s.abfrage?.[feld] ?? []).some((id) => nenntAuch(kernWert(kontext.nachId.get(id)?.kern, feld) ?? "", struktur.latein))) return false; // die Karte des Muskels nennt den gefragten Punkt auch
       return true;
     },
   );

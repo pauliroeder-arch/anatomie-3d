@@ -2457,6 +2457,7 @@ latein = "Condylus lateralis tibiae"
 knochen = "tibia-r"
 form = "flaeche"
 anker = [{ merkmal = "Lateral condyle of tibia" }]
+tabellenbegriffe = ["Condylus lateralis tibiae", "Tibia (Condylus lateralis"]
 status = "geprüft"
 status_links = "geprüft"
 
@@ -2951,6 +2952,7 @@ deutsch_quelle = "wikipedia-schulterblatt"
 knochen = "scapula-r"
 form = "linie"
 anker = [{ merkmal = "Medial border of scapula" }]
+tabellenbegriffe = ["Margo medialis scapulae", "Pars intermedia: Margo medialis"]
 status = "geprüft"
 status_links = "geprüft"
 
@@ -2973,6 +2975,7 @@ deutsch_quelle = "wikipedia-schulterblatt"
 knochen = "scapula-r"
 form = "punkt"
 anker = [{ merkmal = "Superior angle of scapula" }]
+tabellenbegriffe = ["Angulus superior scapulae", "Angulus superior und Margo medialis scapulae"]
 status = "geprüft"
 status_links = "geprüft"
 
@@ -2984,6 +2987,7 @@ deutsch_quelle = "wikipedia-schulterblatt"
 knochen = "scapula-r"
 form = "punkt"
 anker = [{ merkmal = "Inferior angle of scapula" }]
+tabellenbegriffe = ["Angulus inferior scapulae", "Margo medialis und Angulus inferior"]
 status = "geprüft"
 status_links = "geprüft"
 
