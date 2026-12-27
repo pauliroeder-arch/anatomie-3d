@@ -323,7 +323,7 @@ const BEWEGUNGEN = [
   { id: "Retroversion", formen: ["retroversion", "rueckfuehren", "rueckhebung"] },
   { id: "Elevation", formen: ["elevation", "heben", "heber"] },
   { id: "Depression", formen: ["depression", "senken", "senker"] },
-  { id: "Seitneigung", formen: ["seitneigung", "lateralflexion", "seitneiger"] },
+  { id: "Seitneigung", formen: ["seitneigung", "lateralflexion", "seitneiger", "seitwaertsneigung", "seitbeugung", "seitwaertsbeugung"] },
   { id: "Inklination", formen: ["inklination", "vorneigung"] },
   { id: "Reklination", formen: ["reklination", "rueckneigung"] },
   { id: "Dorsalextension", formen: ["dorsalextension", "dorsalflexion", "dorsalextensor", "fussheber"] },
@@ -390,8 +390,12 @@ function begriffeFunktion(text) {
   const zeile = bindestrichAuffuellen(text).replace(/\s*\((?:DC|WP|Abschnitt)\b[^)]*\)/g, "") // Quellenangaben
     .replace(/\b(?:Adductor|Abductor|Flexor|Extensor|Pronator|Opponens|Levator) \p{Ll}+/gu, " "); // andere Muskeln: „mit dem Adductor hallucis“
   const stuecke = zeile.split(/(?<=[.;])\s+|\s(?=\p{Lu}+:)/u);
+  // „Adduktion … (DC). Beugt und adduziert (WP)“: Was nur die zweite Quelle nennt, ist nicht verlangt
+  const [erste, ...weitere] = text.matchAll(/\((DC|WP)\)/g);
+  const zweite = weitere.some((m) => m[1] !== erste[1]) ? text.slice(erste.index, weitere.findLast((m) => m[1] !== erste[1]).index) : "";
   const nach = new Map();
   for (const stueck of stuecke) {
+    const nurZweite = zweite.includes(stueck.replace(/[.;]$/, "").trim()) && [...nach.values()].some((e) => e.pflicht && !NEBENROLLE.has(e.label));
     if (VERNEINT.test(stueck)) continue;
     const kontextWort = normalisiere(stueck.split(":")[0]).split(" ").find((w) => GELENKE[w]);
     // „… in Pronation und Supination“ nennt Stellungen, nicht die Funktion selbst
@@ -402,7 +406,7 @@ function begriffeFunktion(text) {
       if (!id || id === "Stabilisierung" && stuecke.length > 1 && nach.size) continue;
       if (!nach.has(id)) nach.set(id, { label: id, formen: new Set(BEWEGUNGEN.find((b) => b.id === id).formen), pflicht: false, gelenke: new Set() });
       const eintrag = nach.get(id);
-      if (!i && !stellung.has(wort)) eintrag.pflicht = true;
+      if (!i && !nurZweite && !stellung.has(wort)) eintrag.pflicht = true;
       if (kontextWort) eintrag.gelenke.add(GELENKE[kontextWort]);
     }
   }

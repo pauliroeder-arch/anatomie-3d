@@ -47,6 +47,7 @@ const SAETZE = [
   { m: String.raw`\b(?:senkt|zieht)\b[^,.;]*\b(?:schultern?|schulterblatt|scapula)\b`, wenn: /\bsenkt\b|\b(?:runter|nach (?:unten|kaudal))\b/u, ist: "Depression" },
   { m: String.raw`\b(?:hebt|heben)\b[^,.;]*\brippen?\b`, ist: "Elevation" },
   { m: String.raw`\b(?:senkt|senken)\b[^,.;]*\brippen?\b`, ist: "Depression" },
+  { m: String.raw`\bneigung\b[^,.;]*\bzur (?:selben|gleichen) seite\b`, ist: "Seitneigung" },
   { m: String.raw`\bneig(?:t|en)\b`, wenn: /\bseit(?:e|lich|waerts)\b/u, ist: "Seitneigung" },
   // „Streckmuskel“, „Beugemuskel“
   { m: String.raw`streckmuskel`, ist: "Extension" },

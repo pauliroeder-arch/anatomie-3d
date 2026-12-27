@@ -545,3 +545,11 @@ test("Funktion: Antworten in Sätzen zählen wie das Fachwort, das Gegenteil nic
   for (const [id, antwort] of [["gluteus-minimus-r", "abduziert den Oberschenkel im Hüftgelenk"], ["anconeus-r", "schwacher Streckmuskel des Ellenbogengelenks"], ["infraspinatus-r", "rotiert den Arm nach außen"], ["subscapularis-r", "dreht den Oberarm nach innen"], ["gluteus-maximus-r", "extendiert die Hüfte und rotiert sie nach außen"], ["tibialis-anterior-r", "hebt den Fuß und supiniert"], ["trapezius-transversa-r", "zieht die Schulterblätter zusammen"], ["diaphragma", "Einatmung"], ["intercostales-externi-r", "hebt die Rippen beim Einatmen"]]) assert.equal(sicher(id, antwort), true, `${id}: ${antwort}`);
   for (const [id, antwort] of [["gluteus-minimus-r", "adduziert den Oberschenkel"], ["infraspinatus-r", "rotiert den Arm nach innen"], ["supinator-r", "proniert den Unterarm"], ["diaphragma", "Ausatmung"], ["trapezius-transversa-r", "zieht das Schulterblatt nach vorne"], ["tibialis-anterior-r", "senkt den Fuß"]]) assert.equal(sicher(id, antwort), false, `${id}: ${antwort}`);
 });
+
+test("Funktion: Was nur die zweite Quelle nennt, wird nicht verlangt", () => {
+  const pflicht = (id) => kernbegriffe(nachId.get(id), "funktion", kontext).filter((x) => x.pflicht).map((x) => x.id);
+  assert.deepEqual(pflicht("adductor-magnus-r"), ["Adduktion"]);
+  assert.deepEqual(pflicht("fibularis-brevis-r"), ["Pronation", "Abduktion"]);
+  assert.deepEqual(pflicht("plantaris-r"), ["Plantarflexion", "Flexion"]);
+  assert.deepEqual(pflicht("psoas-major-r"), ["Flexion", "Seitneigung", "Inklination"], "beide Teile aus derselben Quelle");
+});

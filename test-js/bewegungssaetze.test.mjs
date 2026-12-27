@@ -13,7 +13,7 @@ const FAELLE = {
   "hebt den inneren Fußrand": ["Supination"], "hebt den äußeren Fußrand": ["Pronation"],
   "zieht das Bein heran": ["Adduktion"], "hebt den Arm zur Seite": ["Abduktion"], "führt den Arm nach vorne": ["Anteversion"], "zieht den Arm nach hinten": ["Retroversion"],
   "hebt das Schulterblatt": ["Elevation"], "zieht die Schulterblätter zusammen": ["Retraktion"], "zieht die Scapula zur Wirbelsäule": ["Retraktion"], "senkt die Schulter": ["Depression"],
-  "Adduktion der Scapula": ["Retraktion"], "neigt den Kopf zur selben Seite": ["Seitneigung"], "schwacher Streckmuskel": ["Extension"], "hilft beim Einatmen": ["Inspiration"],
+  "Adduktion der Scapula": ["Retraktion"], "neigt den Kopf zur selben Seite": ["Seitneigung"], "Neigung des Rumpfes zur gleichen Seite": ["Seitneigung"], "schwacher Streckmuskel": ["Extension"], "hilft beim Einatmen": ["Inspiration"],
   "hebt die Rippen": ["Elevation"], "abduziert nicht": [], "": [], "der wichtigste Muskel am Arm": [],
 };
 
