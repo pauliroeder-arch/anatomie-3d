@@ -20,7 +20,7 @@ const MAX_ERSTES = 52; // ein einzelner Fachbegriff darf etwas länger sein, wir
  *  bis ~45 Zeichen, nie mitten im Wort gekürzt, ohne Quellenkürzel „(DC, WP)“. `null`, wenn der Wert Fließtext ist oder
  *  schon der erste Begriff zu lang wäre: dann taugt er nicht als Chip. */
 export function kernText(text) {
-  const rein = String(text ?? "").replace(/\s*\((?:[A-ZÄÖÜ]{2,4}(?:,\s*)?)+\)/g, "").replace(/\s+/g, " ").trim();
+  const rein = String(text ?? "").replace(/\s*\((?:[A-ZÄÖÜ]{2,4}(?:[,/]\s*)?)+\)/g, "").replace(/\b(?:DC|WP) dazu:\s*/g, "").replace(/\s+/g, " ").replace(/(\p{Ll}{3})\.\s*$/u, "$1").trim(); // auch „(DC/WP).“ und der Schlusspunkt
   if (!rein || FLIESSTEXT.test(rein)) return null;
   // oberste Trennstellen: Komma und Semikolon außerhalb von Klammern, Punkt mit Leerzeichen, „…“
   const teile = [];

@@ -30,6 +30,8 @@ test("kernWert und kernText", () => {
   assert.equal(kernText("Linea aspera, Procc. costales"), "Linea aspera, Procc. costales"); // Procc. ist keine Satzgrenze
   assert.equal(kernText("N. medianus bzw. N. interosseus anterior (C6–C8)"), "N. medianus bzw. N. interosseus anterior (C6–C8)"); // „bzw.“ auch nicht
   assert.equal(kernText("Der oberflächliche Anteil des Musculus masseter entspringt mit einer dicken Aponeurose"), null); // Fließtext
+  assert.equal(kernText("Atmung, Gasaustausch (DC/WP)."), "Atmung, Gasaustausch"); // Quellen und Schlusspunkt gehören nicht auf den Knopf
+  assert.equal(kernText("Spina ischiadica, DC dazu: Lig. sacrospinale"), "Spina ischiadica, Lig. sacrospinale");
   assert.equal(kernText("x ".repeat(200)), null); // ein einziger endloser „Begriff“
   assert.ok(ueberlappt("Trochanter minor", "trochanter minor, Linea") && !ueberlappt("Fossa iliaca", "Trochanter minor"));
 });
