@@ -167,6 +167,12 @@ test("Mündliche Prüfung: Was dort fehlte, steht danach als offener Teil an der
     });
     if (!a || a.zugabe || (muskel && a.key !== muskel)) break;
     if (a.typ === "muskel" && ["uai", "frei"].includes(a.art)) muskel = a.key;
+    // „Verlauf“ und „Vergleich“ beurteilt man selbst: aufdecken, dann das schwächste Urteil
+    if (["verlauf", "vergleich"].includes(a.art)) {
+      await seite.locator("#pruefung-aufdecken").click();
+      await seite.locator('.pruef-urteil[data-urteil="fehlt"]').click();
+      continue;
+    }
     await seite.locator("#pruefung-weiss-nicht").click();
     if (a.art !== "erzaehlen") await seite.locator("#pruefung-weiter").click();
   }

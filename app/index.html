@@ -667,7 +667,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte[data-quiz="frage"] .antwort-frage { margin-top: 8px; gap: 8px; }
 .antwort-koerper { display: grid; gap: 8px; min-width: 0; }
 .antwort-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
-.karte[data-quiz="frage"]:has(.antwort-chips) { max-height: max(46svh, 290px); } /* jede Antwort ganz zu lesen, ohne Rollen (Übung „mehrere wählen“ genauso) */
+.karte[data-quiz="frage"]:has(.antwort-chips) { max-height: max(46svh, 290px, min(52svh, 326px)); } /* jede Antwort ganz zu lesen, ohne Rollen (Übung „mehrere wählen“ genauso) */
 @media (max-width: 360px) { .karte[data-quiz="frage"] .antwort-chip { font-size: 13px; padding: 6px 8px; min-height: 44px; } .antwort-chips { gap: 6px; } }
 .antwort-chip {
   display: flex; align-items: flex-start; gap: 6px; min-width: 0; min-height: 48px; padding: 8px 10px; text-align: left;
@@ -735,6 +735,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
   .antwort-frage .quiz-schritte { gap: 2px; }
   .antwort-frage .quiz-schritt { padding: 0; font-size: 10px; }
+  .karte[data-quiz="frage"] .antwort-chip { padding: 4px 8px; font-size: 13px; line-height: 1.15; }
 }
 .art-knopf[aria-checked="true"] { color: var(--an); background: var(--an-grund); }
 body.tastatur :is(.art-oeffner, .art-wahl) { display: none; }
@@ -750,9 +751,13 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 .karteikarte-noten .quiz-bewertung-frage { display: none; }
 .karte[data-art="karte"] { overscroll-behavior: contain; touch-action: pan-y; }
 @media (orientation: landscape) and (max-height: 500px) {
-  .antwort-chip { min-height: 44px; padding: 5px 9px; }
+  .antwort-chip { min-height: 44px; padding: 5px 9px; line-height: 1.2; }
   .antwort-chips, .antwort-koerper { gap: 5px; }
-  .antwort-chip { line-height: 1.2; }
+  /* Vier ganze Antworten brauchen die Höhe der oberen Zeile (Quiz-Schalter, Info); die Leiste mit „Abfrage beenden“ bleibt */
+  body:has(#quizleiste #quiz-ende:not([hidden])):has(#karte[data-quiz="frage"]:not([hidden]) .antwort-chips) .kopf { grid-template: "leiste" auto / minmax(0, 1fr); }
+  body:has(#quizleiste #quiz-ende:not([hidden])):has(#karte[data-quiz="frage"]:not([hidden]) .antwort-chips) .kopf > :not(.quizleiste) { display: none; }
+  /* Angetippt statt in der Runde: Da bleibt der Schalter, und „Tippe eine Struktur an“ ist schon getan */
+  body:has(#quizleiste #quiz-ende[hidden]):has(#karte[data-quiz="frage"]:not([hidden]) .antwort-chips) .kopf > .quizleiste { display: none; }
   .karte[data-quiz="frage"] .quiz-frage.antwort-frage { margin-top: 4px; gap: 5px; } /* zwei Reihen langer Namen passen ohne Rollen (e2e/antwortarten.test.mjs) */
   .antwort-meldung { font-size: 13px; line-height: 1.25; }
 }

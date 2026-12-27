@@ -819,7 +819,7 @@ test("Chips: lange Wörter werden umbrochen, nicht seitlich abgeschnitten (iPhon
 });
 
 // Wer eine Antwort nicht ganz lesen kann, kann nicht wählen: Bis Ende Dezember 2026 endeten auf dem iPhone 71 von 164 Knöpfen mit „…“.
-for (const [name, breite, hoehe] of [["iPhone 15", 393, 760], ["iPhone SE", 375, 667], ["schmal", 320, 568], ["quer", 844, 390]]) {
+for (const [name, breite, hoehe] of [["iPhone 15", 393, 760], ["iPhone SE", 375, 667], ["schmal", 320, 568], ["quer", 844, 390], ["SE quer", 667, 375]]) {
   test(`Chips: jede Antwort steht ganz da, das Blatt rollt nicht (${name})`, { timeout: 120_000 }, async (t) => {
     GERAETE[`Lesbar ${name}`] = { breite, hoehe };
     const g = await oeffne(t, `Lesbar ${name}`, { saat: 3 });
@@ -847,3 +847,28 @@ for (const [name, breite, hoehe] of [["iPhone 15", 393, 760], ["iPhone SE", 375,
     sauber(g);
   });
 }
+
+// Quer am kleinen iPhone lagen zwei der vier Antworten unter dem Rand: In der Runde macht die obere Zeile Platz, beim Antippen die Leiste.
+test("Chips quer: lange Namen passen in der Runde und beim Antippen, der Ausgang bleibt (iPhone SE)", { timeout: 90_000 }, async (t) => {
+  GERAETE["SE quer"] = { breite: 667, hoehe: 375 };
+  const g = await oeffne(t, "SE quer", { saat: 5 }); // Saat 5 fragt zuerst den Augenringmuskel, neben „M. levator labii superioris alaeque nasi (…)“
+  const { seite } = g;
+  const passt = () => seite.evaluate(() => { const k = document.getElementById("karte"); return { rollt: k.scrollHeight - k.clientHeight, knoepfe: k.querySelectorAll(".antwort-chip").length }; });
+  await starteRunde(seite, "chips");
+  await blatt(seite).locator(".antwort-chip").first().waitFor();
+  let m = await passt();
+  assert.equal(m.knoepfe, 4);
+  assert.ok(m.rollt <= 1, `in der Runde rollt das Blatt um ${m.rollt} px`);
+  assert.equal(await seite.locator("#quiz-ende").isVisible(), true, "„Abfrage beenden“ bleibt");
+  await seite.locator("#quiz-ende").click();
+  await seite.locator("#quiz-an").waitFor({ state: "visible" });
+  await seite.evaluate(() => window.__atlas.quiz.tipp(null));
+  for (const id of ["platysma-r", "extensor-carpi-radialis-longus-r", "levator-labii-superioris-alaeque-nasi-r"]) {
+    await seite.evaluate((i) => (window.__atlas.quiz.tipp(null), window.__atlas.quiz.tipp(i)), id);
+    m = await passt();
+    assert.equal(m.knoepfe, 4, id);
+    assert.ok(m.rollt <= 1, `${id}: angetippt rollt das Blatt um ${m.rollt} px`);
+    assert.equal(await seite.locator("#quiz-an").isVisible(), true, "der Quiz-Schalter bleibt");
+  }
+  sauber(g);
+});
