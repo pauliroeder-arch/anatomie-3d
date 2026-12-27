@@ -272,6 +272,7 @@ test("Knochenpunkt: Ein Muskel, dessen Karte den gefragten Punkt nennt, ist nie 
     }
   }
   assert.ok(geprueft > 1500, String(geprueft));
+  for (let i = 1; i <= 40; i++) assert.ok(!chipsZu("condylus-lateralis-femoris", "U", i)?.chips.some((k) => !k.richtig && /Gastrocnemius Caput laterale/.test(k.text)), "Condylus und Epicondylus lateralis: je nach Quelle beides");
   // Serratus anterior setzt am ganzen Innenrand an: Bis 27.12.2026 fehlte er dort und galt als falsch
   const muskeln = (id, feld) => strukturen.find((s) => s.id === id).abfrage[feld];
   assert.ok(muskeln("margo-medialis-scapulae", "A").includes("serratus-anterior-r"));

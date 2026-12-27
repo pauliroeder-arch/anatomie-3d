@@ -93,7 +93,8 @@ const teilt = (a, b) => [...a].some((n) => b.has(n));
 
 /** Condylus und Epicondylus derselben Seite am selben Knochen: Muskeln dort ordnen die Quellen mal dem einen, mal dem anderen zu. */
 const kondylus = (s) => /(condylus \p{L}+)/u.exec(normalisiere(s.latein))?.[1];
-const amSelbenKondylus = (a, b) => Boolean(kondylus(a)) && kondylus(a) === kondylus(b) && (a.knochen ?? []).some((k) => b.knochen?.includes(k));
+const ohneSeite = (id) => id.replace(/-[rl]$/, "");
+const amSelbenKondylus = (a, b) => Boolean(kondylus(a)) && kondylus(a) === kondylus(b) && (a.knochen ?? []).some((k) => b.knochen?.some((x) => ohneSeite(x) === ohneSeite(k)));
 
 /** Feldwert (U, A, I, Funktion) einer Struktur als Chip-Text. */
 function wertVon(struktur, feld) {
