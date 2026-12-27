@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 27.12.2026, 1:45 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 27.12.2026, 2:15 Uhr (live ist `d728b0a`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -61,7 +61,11 @@ Pause am 26.12. tagsüber eingehalten, in der Nacht zum 27.12. weitergebaut (nä
 - **Zweiter behobener Fehler, der noch live ist** (`d97038e`, `e60c356`): Acht Muskeln fehlten in der Liste ihres Knochenpunkts und galten dort als falsch, vor allem der Serratus anterior am Margo medialis und der Tibialis anterior am Condylus lateralis tibiae. Neue Schreibweisen stehen als `tabellenbegriffe` in `content/knochen.toml`. Ein Test in `chips.test.mjs` prüft alle Knochenpunkte.
 - **Dritter behobener Fehler, der noch live ist** (`726e74d`): Tippte man beim N. accessorius den Sternocleidomastoideus an, galt er als falsch, ebenso alles, was ein Nerv über seine Äste versorgt. Jetzt zählt das mit (`gebiet_schwach`, in der App „stimmt auch“); verlangt wird weiter nur das Skript-Gebiet.
 - **Vierter behobener Fehler, der noch live ist** (`99d2bb3`): Eingetippte Nerven galten bei neun Muskeln trotz richtiger Antwort als falsch (Infraspinatus, Brachialis, Triceps, Obturatorius internus, Quadratus femoris …), weil auch „akzessorisch … möglich“ verlangt war. Knochen gingen nur mit „Os“. Quiz und mündliche Prüfung werten jetzt gleich.
-- **Kandidat fürs nächste Live-Stellen: `99d2bb3`.** npm 894/894. Voller Browser- und Python-Lauf darauf läuft. Probebau: 22 Dateien, Seite 2.052.055 Bytes (Ziel unter 2.097.152), alle Modelle passen zu ihren Prüfsummen.
+- **Fünfter behobener Fehler, der noch live ist** (`d962558`): Zahlen galten nur in einer Schreibweise. „2 bis 5“, „zwei bis fünf“ oder „fünfte Zehe“ lehnte die Prüfung bei 38 von 45 Karten mit römischen Zahlen ab, „Os metacarpi 2“ und „vierter Lendenwirbel“ galten als falscher Name. Jetzt zählt jede Schreibweise (`app/js/zahlen.js`), auch in Puzzle und Suche; eine andere Zahl gilt nie. Nachsicht bei Karten mit mehreren Zahlenreihen ist gewollt.
+- **Sechster behobener Fehler, der noch live ist** (`d962558`): Bei 17 Muskeln konnte die Funktion nie als richtig gelten (Latissimus dorsi, Iliacus, gerade Augenmuskeln …), weil ein „unterstützt …“ die ganze Zeile zur Nebensache machte. Pflicht ist jetzt die Hauptbewegung; Mithilfe, Sonderstellungen („ab 80° …“), Quellenzusätze und Verneintes sind es nie (`MITHILFE`, `VERNEINT`, `HEBT` in `app/js/bewertung.js`). 68 Muskeln ohne Bewegungswort auf der Karte (Mimik, Kaumuskeln …) bewertet man weiter selbst.
+- **Siebter behobener Fehler:** Seit die Antwortknöpfe ungekürzt sind, lagen quer am kleinen iPhone zwei der vier Antworten unter dem Rand (`bc1e9f2`). Quer macht in der Runde die obere Zeile Platz, beim Antippen die Leiste. Gemessen mit allen Muskeln und Feldern in 852 × 393, 667 × 375 und 375 × 667: nichts rollt mehr.
+- Bewegungsübung (`74f2b52`): Gracilis dreht in der Hüfte nach innen, Extensor hallucis longus supiniert (als Mitspieler), so wie es auf den Karten steht.
+- **Kandidat fürs nächste Live-Stellen: `bc1e9f2`, danach kommt nichts mehr ins Paket.** npm 901/901. Voller Browser- und Python-Lauf darauf läuft. Probebau: 22 Dateien, Seite 2.056.274 Bytes (Ziel unter 2.097.152), alle Modelle passen zu ihren Prüfsummen, LIZENZEN wie live.
 
 ### Live seit 25.12., 23:59 Uhr (Ja zum Paket mit der Faser-Animation, damit verbraucht)
 **Aus Commit `ab02ff2`.** Webseite: alle 22 Dateien per Prüfsumme, dazu im Handy-Browser geprüft (Faseraufbau im Puzzle, Tast-Frage in der Prüfung, keine Fehler). Artifact aktualisiert, danach nicht geöffnet.
