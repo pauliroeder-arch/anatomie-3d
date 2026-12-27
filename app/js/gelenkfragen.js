@@ -1,7 +1,7 @@
 // Mündliche Prüfung über ein ganzes Gelenk: „Welche Knochen bilden das Kniegelenk? Welche Bänder hat es?“ Rein, ohne DOM.
 // Knochen und Bänder kommen aus dem Pool des Gelenks (fokus.js), wenn sie dort eindeutig zugeordnet sind, sonst aus EIGENE:
 // Bei den Sprunggelenken teilen sich drei Gelenke eine Region, dort würde Falsches als richtig gelten.
-import { schluessel } from "./pruefen.js";
+import { beinamen, schluessel } from "./pruefen.js";
 
 /** Bänder nach DocCheck (Articulatio talocruralis, Unteres Sprunggelenk, Handgelenk, Iliosakralgelenk) und den Zeilen „Kapsel“ und
  *  „Funktion“ ihrer Karten. `dazu`: Knochen, an denen die Bänder enden, ohne zum Gelenk zu gehören; sie und die Bänder stehen erst
@@ -90,10 +90,10 @@ function erwartetAus(strukturen) {
     else nachKey.set(key, { s, ids: [s.id] });
   }
   const alle = [...nachKey.values()];
-  const zahl = (wort) => alle.filter(({ s }) => s.suchbegriffe?.includes(wort)).length;
+  const zahl = (wort) => alle.filter(({ s }) => beinamen(s).includes(wort)).length;
   return alle.map(({ s, ids }) => {
     const name = GEFRAGT_ALS[s.latein] ?? ohneZusatz(s.latein);
-    return { name, auch: [s.deutsch, ...(s.suchbegriffe ?? []).filter((w) => zahl(w) === 1), ...(AUCH[name] ?? [])].filter(Boolean), mehrzahl: MEHRZAHL[name] ?? [], ids };
+    return { name, auch: [s.deutsch, ...beinamen(s).filter((w) => zahl(w) === 1), ...(AUCH[name] ?? [])].filter(Boolean), mehrzahl: MEHRZAHL[name] ?? [], ids };
   });
 }
 

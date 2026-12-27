@@ -3,7 +3,7 @@
 // Gezeigt wird nur, was im Modell stimmt (nachgemessen am 25.12.2026). Der Karpaltunnel fragt deshalb nur nach dem Inhalt (das Retinaculum
 // flexorum sitzt in der Vorlage zu weit oben), die Skalenuslücke nur nach den Grenzen (der Plexus läuft teils hinter dem Scalenus medius).
 
-import { schluessel } from "./pruefen.js";
+import { beinamen, schluessel } from "./pruefen.js";
 
 /** Schreibweisen, die auf keiner Karte als Suchwort stehen. */
 const TRIZEPS = { ids: ["triceps-brachii-caput-longum-r"], name: "M. triceps brachii, Caput longum", auch: ["Triceps", "Trizeps", "Caput longum", "langer Trizepskopf"] };
@@ -101,10 +101,10 @@ const ISCHIO = ["Ischiokrurale", "Ischiocrurale", "Ischiokruralen", "Ischiocrura
 /** Einträge eines Raums → Erwartetes für `bewerteListe`. Suchwörter der Karte, die hier zwei meinen, zählen nicht. */
 function erwartetAus(eintraege, nachId) {
   const alle = eintraege.map((e) => ({ e, s: nachId.get(e.ids[0]) }));
-  const zahl = (wort) => alle.filter(({ s }) => s?.suchbegriffe?.includes(wort)).length;
+  const zahl = (wort) => alle.filter(({ s }) => beinamen(s).includes(wort)).length;
   return alle.map(({ e, s }) => ({
     name: e.name ?? s.latein, ids: e.ids, mehrzahl: e.ischio ? ISCHIO : e.fingerbeuger ? FINGERBEUGER : [],
-    auch: [...(e.name && e.ids.length > 1 ? [] : [s?.deutsch, ...(s?.suchbegriffe ?? []).filter((w) => zahl(w) === 1)]), ...(e.auch ?? [])].filter(Boolean),
+    auch: [...(e.name && e.ids.length > 1 ? [] : [s?.deutsch, ...beinamen(s).filter((w) => zahl(w) === 1)]), ...(e.auch ?? [])].filter(Boolean),
     ...(e.zusatz && { zusatz: e.zusatz }), ...(e.nerv && { nerv: true }),
   }));
 }

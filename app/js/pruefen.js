@@ -51,6 +51,9 @@ export function grenze(laenge) {
   return laenge <= 8 ? 1 : 2;
 }
 
+/** Kurznamen und Synonyme einer Struktur, ohne die ungenauen Suchwörter. */
+export const beinamen = (struktur) => [...(struktur?.suchbegriffe ?? []), ...(struktur?.stichworte ?? [])];
+
 /** Namen je Schlüssel, alle Namen flach und Gruppen (Suchbegriffe, die mehreren Strukturen derselben Art gehören).
  *  Ein Stichwort der Suche („großer Gesäßmuskel“, „Peroneus longus“) gilt als Name, wenn es nur eine Struktur meint. */
 export function baueNamen(strukturen) {
