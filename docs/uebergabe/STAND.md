@@ -28,8 +28,11 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
 ### Nächstes Paket (im Branch, nicht live)
 - **Zoom ins Modell vereinfacht** (`0e0af00`, Rückmeldung vom 27.12.): nur noch ruhig herauszoomen, bis das Skelett in der Mitte steht.
-- **Startbildschirm** (Wunsch vom 27.12.): Tipp aufs Modell statt Knopf „Anatomiemodell“, „Quiz und Üben“ und „Erklärungen“ als zwei einzelne runde Knöpfe. Voller Testlauf steht noch aus.
-- **Menschlichere Stimme für die Hör-Runde** (Wunsch vom 27.12., in Arbeit): Chatterbox Multilingual V3 (MIT) läuft hier ohne Grafikkarte, rund 20 s je Satz. Es geht um 469 Fragen, 866 Texte, rund 58 Minuten Ton; sie würden vorab eingesprochen. Probe mit der freigegebenen Stimme „Thorsten“ (CC0). Der Nutzer möchte eventuell die eigene Stimme nachbilden lassen; die Webseite ist öffentlich, das wurde gesagt.
+- **Startbildschirm** (Wunsch vom 27.12.): Tipp aufs Modell statt Knopf „Anatomiemodell“, „Quiz und Üben“ und „Erklärungen“ als zwei einzelne runde Knöpfe. Voller Testlauf auf `9eb5d1f` läuft.
+- **Menschlichere Stimme für die Hör-Runde** (Wunsch vom 27.12., in Arbeit; Entwurf: Nachtrag in `2026-12-26-hoerrunde-design.md`): Der Nutzer hat **Stimme A, ruhig** gewählt. Abspielen, Rückfall auf die Gerätestimme, Webseite, Offline-Speicher und Tests sind gebaut, `app/data/stimme.json` ist bis zum Packen leer.
+  - **Läuft:** 941 Sätze einsprechen (`scripts/stimme/sprechen.py`, geschätzt 4 bis 7 Stunden, macht nach einem Abbruch dort weiter, wo es war; Dateien in `daten/stimme/klips/`, nicht in Git). Umgebung und Modell: Scratchpad `stimme/` (`venv`, `modell`, `venvasr`, `asr`).
+  - **Danach:** `pruefen.py` (hört gegen, schreibt `nochmal.json`), Schlechtes mit `--versuch 1` neu, `packen.mjs`, Pakete als Assets hochladen und in `scripts/stimme-assets.json` eintragen, `npm test`, `hoerrunde`, `offline`, `web` und `einzeldatei` im Browser.
+  - **Eigene Stimme:** Der Nutzer möchte sie eventuell nachbilden lassen und schickt dafür rund 20 Sekunden Aufnahme. Dass die Webseite öffentlich ist, wurde gesagt.
 - Dazu ein Test nachgezogen (`3931f40`, wartet auf den eingeglittenen Chip).
  Offene Punkte: `docs/superpowers/plans/2026-12-24-vollstaendigkeit.md`. Die Rückmeldung vom iPhone (Tempo der Öffnen-Animationen, Hör-Runde, ganze Sätze im Quiz) steht aus.
 
