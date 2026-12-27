@@ -1,6 +1,7 @@
 // Bewertung freier Antworten („Mündliche Prüfung üben“) gegen Kartenzeilen. Rein, ohne DOM, ohne KI.
 // Ablauf: Kartenzeile → Kernbegriffe (Pflicht/optional, mit Aliasen) → Antwort in Wörter des Wortschatzes übersetzen
 // (Tippfehler, Abkürzungen, zerrissene Wörter) → je Begriff Abdeckung prüfen → Rest als Verwechslung/überzählig.
+import { bewegungenAusSaetzen } from "./bewegungssaetze.js";
 import { klang, lagewort, normalisiere } from "./text.js";
 import { damerau } from "./suche.js";
 import { baueNamen, genannteNerven, namensform, pruefeInnervation, schluessel } from "./pruefen.js";
@@ -333,6 +334,8 @@ const BEWEGUNGEN = [
   { id: "Protraktion", formen: ["protraktion", "protrahieren"] },
   { id: "Retraktion", formen: ["retraktion", "retrahieren"] },
   { id: "Rotation", formen: ["rotation", "rotator", "drehung", "dreher"] },
+  { id: "Inspiration", formen: ["inspiration", "einatmung", "einatemmuskel"] },
+  { id: "Exspiration", formen: ["exspiration", "expiration", "ausatmung", "ausatemmuskel"] },
   { id: "Kapselspannung", formen: ["kapselspanner", "kapselspannung"] },
   { id: "Stabilisierung", formen: ["stabilisierung", "stabilisiert", "stabilisieren", "stabilisator", "zentriert", "zentrierung"] },
 ];
@@ -342,7 +345,7 @@ const GELENKE = { huefte: "Hüfte", knie: "Knie", schulter: "Schulter", ellenbog
 
 /** „Innen- oder Außenrotation“ → „Innenrotation oder Außenrotation“ (hängender Bindestrich). */
 function bindestrichAuffuellen(text) {
-  return String(text).replace(/(\p{L}+)-\s*(und|oder|bzw\.?|sowie)\s+(\p{L}+?)(rotation|version|duktion|flexion|extension|beuger|strecker|heber|senker|dreher|neigung)/giu, (_, a, w, b, suffix) => `${a}${suffix} ${w} ${b}${suffix}`);
+  return String(text).replace(/\bNeigung(?= zur (?:selben|gleichen) Seite)/gu, "Seitneigung").replace(/(\p{L}+)-\s*(und|oder|bzw\.?|sowie)\s+(\p{L}+?)(rotation|version|duktion|flexion|extension|beuger|strecker|heber|senker|dreher|neigung)/giu, (_, a, w, b, suffix) => `${a}${suffix} ${w} ${b}${suffix}`);
 }
 
 /** Welche Bewegung benennt ein (normalisiertes) Wort? Kern: bekannte Formen (auch als Wortteil: „Hüftbeuger“), sonst Tippfehler. */
@@ -369,9 +372,9 @@ function bewegungVon(wort) {
 const MITHILFE = new RegExp(String.raw`\b(?:unterstütz(?:t|en|end)|beteiligt|wirkt bei|führt|mit Pars|dazu|zusätzlich|auch|geringe?|leichte?|nachrangig|schwach|bei Bedarf|ggf|je nach|nach einigen Quellen|` +
   String.raw`vordere|hintere|obere|untere|(?:an)?teile?|fasern)\b|\bab (?:etwa )?\d+°|\bbei (?:gebeugt|gestreckt|gehoben|fixiert)e[mnr]\b`, "i");
 /** Sätze, die eine Bewegung gerade verneinen („Trotz des Namens heben sie die Rippen nicht“) oder für zweifelhaft halten. */
-const VERNEINT = /\bnicht\b|\bwird auch genannt\b|\bnennt nur\b/i;
+const VERNEINT = /\bnicht\b|\bumstritten:|\bwird auch genannt\b|\bnennt nur\b/i;
 /** Zählt nur, wenn die Karte keine Bewegung nennt: „Abduktion …; Kapselspanner“ verlangt die Abduktion. */
-const NEBENROLLE = new Set(["Kapselspannung", "Stabilisierung"]);
+const NEBENROLLE = new Set(["Kapselspannung", "Stabilisierung", "Inspiration", "Exspiration"]);
 /** Beginnt die Karte so („hebt den Blick“, „hebt die Schulter“), ist das die Hauptbewegung, wenn sonst höchstens eine dasteht. */
 const HEBT = [["Elevation", ["hebt", "hebung"]], ["Depression", ["senkt", "senkung"]]];
 
@@ -408,6 +411,8 @@ function begriffeFunktion(text) {
   if (haupt.length) for (const e of eintraege) e.pflicht = haupt.includes(e);
   const hebt = HEBT.find(([, formen]) => formen.includes(normalisiere(text).split(" ")[0]));
   if (hebt && eintraege.length && haupt.length < 2) eintraege.unshift({ label: hebt[0], formen: new Set([...BEWEGUNGEN.find((b) => b.id === hebt[0]).formen, ...hebt[1]]), pflicht: true, gelenke: new Set() });
+  // „senkt die Schulter“, „zieht die Scapula zur Wirbelsäule“: die Karte beschreibt die Bewegung nur in einem Satz
+  if (!eintraege.length && /\b(?:Schulter|Scapula zur)\b/.test(zeile)) for (const id of bewegungenAusSaetzen(zeile)) eintraege.push({ label: id, formen: new Set(BEWEGUNGEN.find((b) => b.id === id).formen), pflicht: true, gelenke: new Set() });
   if (!eintraege.some((e) => e.pflicht)) for (const e of eintraege) e.pflicht = true; // nur Schwaches auf der Karte: dann ist das die Funktion
   return eintraege.map((e) => ({
     label: e.gelenke.size ? `${e.label} (${[...e.gelenke].join(", ")})` : e.label,
@@ -791,7 +796,8 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
   if (!begriffe.length) return leer;
   if (!text) return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })) };
   for (const b of begriffe) for (const alias of b.alle) for (const w of alias) kontext.wortschatz.add(w);
-  const a = antwortWoerter(text.split(/\s+/).slice(0, 600).join(" "), kontext, feld === "name");
+  const gesagt = text.split(/\s+/).slice(0, 600).join(" ");
+  const a = antwortWoerter(feld === "funktion" ? [bindestrichAuffuellen(gesagt), ...bewegungenAusSaetzen(gesagt)].join(" ") : gesagt, kontext, feld === "name");
   a.falscheZahlen = falscheReihen(a.roh, new Set([...kartenWoerter(struktur, feld, kontext), ...begriffe.flatMap((b) => b.alle.flat())].filter(istZahl)));
   const treffer = new Map();
   const getroffen = [];
@@ -849,7 +855,7 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
     }
   }
   // Was das Quiz als richtigen Nerv wertet, gilt auch hier: „Plexus sacralis“, „Nn. intercostales“ für die vorderen Äste
-  if (feld === "I" && fehlt.length && verwechselt.every((v) => genannteNerven(v.begriff).length) && pruefeInnervation(text, kernWerte(struktur.kern).I ?? "")) {
+  if (feld === "I" && (fehlt.length || verwechselt.length) && verwechselt.every((v) => genannteNerven(v.begriff).length) && pruefeInnervation(text, kernWerte(struktur.kern).I ?? "")) {
     return { feld, getroffen: [...getroffen, { begriff: text, pflicht: true }], fehlt: [], teilweise: [], verwechselt: [], ueberzaehlig, unerkannt: [], rest: fehlt, sicher: true, anteil: 1 };
   }
   const gruppenAnzahl = new Set(pflicht.filter((b) => b.gruppe).map((b) => b.gruppe)).size;

@@ -17,6 +17,13 @@ export const NERVEN = [
 ];
 /** Statt des Asts oder Geflechts gilt auch der Hirnnerv, aus dem es kommt. */
 const AUCH_STAMM = { "laryngeus superior": ["vagus"], "laryngeus recurrens": ["vagus"], "plexus pharyngeus": ["vagus", "glossopharyngeus"] };
+/** Woraus ein Nerv kommt: Wer es zum richtigen Nerv dazusagt („N. gluteus inferior aus dem Plexus sacralis“), weiß mehr. */
+const HERKUNFT = {
+  femoralis: ["plexus lumbalis"], obturatorius: ["plexus lumbalis"], iliohypogastricus: ["plexus lumbalis"], ilioinguinalis: ["plexus lumbalis"], genitofemoralis: ["plexus lumbalis"],
+  "gluteus superior": ["plexus sacralis"], "gluteus inferior": ["plexus sacralis"], pudendus: ["plexus sacralis"], tibialis: ["plexus sacralis"], "fibularis communis": ["plexus sacralis"],
+  "fibularis profundus": ["fibularis communis", "plexus sacralis"], "fibularis superficialis": ["fibularis communis", "plexus sacralis"],
+  "plantaris medialis": ["tibialis", "plexus sacralis"], "plantaris lateralis": ["tibialis", "plexus sacralis"],
+};
 /** Nur wenn der Text sonst keinen Nerv nennt („Rr. anteriores der Spinalnerven Th12–L3“); wie `NERV_NOTFALL` in pipeline/nerven.py. */
 export const NERVEN_NOTFALL = ["spinalnerven"];
 // „temporalis“ ist nur zwei Buchstaben von „femoralis“ entfernt, meint aber nie diesen Nerv
@@ -181,7 +188,7 @@ export function pruefeInnervation(antwort, loesung) {
   const auch = { ...AUCH_STAMM, ...(/Spinalnerven Th(?:\d|1[01])\b/.test(loesung) ? { spinalnerven: ["intercostales"] } : {}) };
   const mitStamm = (nerv) => [nerv, ...(auch[nerv] ?? [])];
   const gruppen = /\boder\b/i.test(loesung) ? [erwartet.flatMap(mitStamm)] : erwartet.map(mitStamm);
-  const erlaubt = new Set([...gruppen.flat(), ...alle.flatMap(mitStamm)]);
+  const erlaubt = new Set([...gruppen.flat(), ...alle.flatMap(mitStamm), ...alle.filter((nerv) => genannt.includes(nerv)).flatMap((nerv) => HERKUNFT[nerv] ?? [])]);
   const nebenbei = alle.filter((nerv) => !erwartet.includes(nerv));
   const genug = gruppen.every((gruppe) => gruppe.some((nerv) => genannt.includes(nerv))) || (nebenbei.length > 1 && nebenbei.every((nerv) => genannt.includes(nerv)));
   return genug && genannt.every((nerv) => erlaubt.has(nerv));

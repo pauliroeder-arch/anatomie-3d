@@ -530,3 +530,18 @@ test("Name: ein genauer Name einer anderen Struktur ist kein Teiltreffer", () =>
   assert.equal(bewerteAntwort({ antwort: "Oberarmmuskel", feld: "name", struktur: nachId.get("brachialis-r"), kontext }).sicher, true);
   assert.equal(bewerteAntwort({ antwort: "großer Gesäßmuskel", feld: "name", struktur: nachId.get("gluteus-maximus-r"), kontext }).sicher, true);
 });
+
+test("Innervation: Herkunft des Nervs ist keine Verwechslung", () => {
+  for (const [id, antwort] of [["gluteus-maximus-r", "N. gluteus inferior aus dem Plexus sacralis"], ["iliacus-r", "N. femoralis (Plexus lumbalis)"], ["gluteus-medius-r", "N. gluteus superior, ein Ast des Plexus sacralis"]]) {
+    const r = b(id, "I", antwort);
+    assert.equal(r.sicher, true, antwort);
+    assert.deepEqual(r.verwechselt, [], antwort);
+  }
+  assert.equal(b("gluteus-maximus-r", "I", "Plexus sacralis").sicher, false);
+});
+
+test("Funktion: Antworten in Sätzen zählen wie das Fachwort, das Gegenteil nicht", () => {
+  const sicher = (id, antwort) => b(id, "funktion", antwort).sicher;
+  for (const [id, antwort] of [["gluteus-minimus-r", "abduziert den Oberschenkel im Hüftgelenk"], ["anconeus-r", "schwacher Streckmuskel des Ellenbogengelenks"], ["infraspinatus-r", "rotiert den Arm nach außen"], ["subscapularis-r", "dreht den Oberarm nach innen"], ["gluteus-maximus-r", "extendiert die Hüfte und rotiert sie nach außen"], ["tibialis-anterior-r", "hebt den Fuß und supiniert"], ["trapezius-transversa-r", "zieht die Schulterblätter zusammen"], ["diaphragma", "Einatmung"], ["intercostales-externi-r", "hebt die Rippen beim Einatmen"]]) assert.equal(sicher(id, antwort), true, `${id}: ${antwort}`);
+  for (const [id, antwort] of [["gluteus-minimus-r", "adduziert den Oberschenkel"], ["infraspinatus-r", "rotiert den Arm nach innen"], ["supinator-r", "proniert den Unterarm"], ["diaphragma", "Ausatmung"], ["trapezius-transversa-r", "zieht das Schulterblatt nach vorne"], ["tibialis-anterior-r", "senkt den Fuß"]]) assert.equal(sicher(id, antwort), false, `${id}: ${antwort}`);
+});
