@@ -26,7 +26,8 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Nächstes Paket (im Branch, nicht live)
+### Nächstes Paket (im Branch, nicht live, **wartet auf ein Ja**)
+**Fertig und geprüft auf `d97feaa`** (28.12., 8:30 Uhr): npm 935, Python 621, Browser 889, alle grün. Die Frage steht im Chat und im Widget. Nach dem Ja genau diesen Stand live stellen, dann den Eintrag `ja-paket-2812` aus dem Widget nehmen.
 - **Zoom ins Modell vereinfacht** (`0e0af00`, Rückmeldung vom 27.12.): nur noch ruhig herauszoomen, bis das Skelett in der Mitte steht.
 - **Startbildschirm** (Wunsch vom 27.12.): Tipp aufs Modell statt Knopf „Anatomiemodell“, „Quiz und Üben“ und „Erklärungen“ als zwei einzelne runde Knöpfe. Voller Browserlauf auf `9eb5d1f`: 888 von 889 grün; der rote Test (`teilfragen`, mündliche Prüfung) zeigte einen echten Fehler, siehe nächster Punkt.
 - **Mündliche Prüfung immer mit Muskel** (`d4aca6e`): Rund ums Schulterblatt kamen in etwa jeder fünften Prüfung nur Nerven und Knochenpunkte dran. Hat das Thema Muskeln, ist jetzt immer mindestens einer dabei (`planeGespraech`). Danach grün: npm 935, Python 621, im Browser `pruefung` 76, `teilfragen`, `fall-tasten`, `pruefungstermin`, `kennmuskeln`, `lernauswahl`, `ueberblick`.
