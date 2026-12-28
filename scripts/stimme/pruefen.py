@@ -15,16 +15,19 @@ from pathlib import Path
 import numpy as np
 from faster_whisper import WhisperModel
 
-GUT = 0.80  # Ähnlichkeit von Mitschrift und Text, ab der ein Satz als richtig gesprochen gilt
+GUT = 0.85  # Ähnlichkeit von Mitschrift und Text, ab der ein Satz als richtig gesprochen gilt
 SPRUNG = 4  # so viele Laute dürfen an keiner Stelle fehlen oder dazukommen: „Innenrotation“ ist nicht „Rotation“
 
 
 def klang(text: str) -> str:
     """Grob, wie es klingt: Die Mitschrift schreibt lateinische Namen nach Gehör, Zahlen als Ziffern."""
     zahlen = "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split()
+    zahlen += ["dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"]
+    zehner = {20: "zwanzig", 30: "dreißig", 40: "vierzig", 50: "fünfzig", 60: "sechzig", 70: "siebzig", 80: "achtzig", 90: "neunzig"}
+    text = re.sub(r"\bbzw\.?", "beziehungsweise", text).replace("%", " Prozent")
     text = re.sub(r"(?<=\d)\s*[-–]\s*(?=[A-Z]*\s?\d)", " bis ", text)  # „L5-S2“
     text = re.sub(r"\b([LS])(?=\d)", lambda m: {"L": "el ", "S": "es "}[m[1]], text)
-    t = re.sub(r"\d+", lambda m: zahlen[int(m[0])] if int(m[0]) < 13 else m[0], text.lower())
+    t = re.sub(r"\d+", lambda m: zahlen[int(m[0])] if int(m[0]) < 20 else zehner.get(int(m[0]), m[0]), text.lower())
     for alt, neu in [("ae", "e"), ("ä", "e"), ("oe", "ö"), ("ph", "f"), ("th", "t"), ("rh", "r"), ("ß", "ss"), ("y", "i"), ("ü", "i"), ("ck", "k"), ("qu", "kw"), ("x", "ks"), ("v", "f"), ("z", "ts")]:
         t = t.replace(alt, neu)
     t = re.sub(r"c(?=[eiö])", "ts", t).replace("c", "k")
@@ -67,7 +70,9 @@ def main() -> None:
     mitte = float(np.median(tempi))
     gesprochen = {s["kennung"]: s["gesprochen"] for s in saetze}
     for n, u in urteile.items():
-        u["sprung"] = sprung(gesprochen.get(n[-10:-4], ""), u["mitschrift"])
+        soll = gesprochen.get(n[-10:-4], "")
+        u["punkte"] = round(difflib.SequenceMatcher(None, klang(soll), klang(u["mitschrift"]), autojunk=False).ratio(), 3)
+        u["sprung"] = sprung(soll, u["mitschrift"])
     guete = lambda u: u["punkte"] - (0.3 if not 0.55 < u["tempo"] / mitte < 1.6 else 0) - (0.3 if u["sprung"] >= SPRUNG else 0)
     nochmal = []
     for s in saetze:

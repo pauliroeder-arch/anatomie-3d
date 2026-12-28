@@ -13,6 +13,7 @@ const { strukturen } = JSON.parse(readFileSync(new URL("../app/data/strukturen.j
 test("Zahlen werden ausgeschrieben, Ordnungszahlen in der richtigen Form", () => {
   for (const [text, soll] of [
     ["Nervus femoralis, L 2 bis L 4", "Nervus femoralis, El zwei bis El vier"],
+    ["Runde fertig. 0 von 9 saßen", "Runde fertig. Keine von neun saß"],
     ["Dornfortsätze C 7 bis TH 3", "Dornfortsätze C sieben bis T H drei"],
     ["C 7 und TH 1. Caput profundum: C 8 bis TH 1", "C sieben und T H eins. Caput profundum: C acht bis T H eins"],
     ["Nervus gluteus inferior, L 5 bis S 2", "Nervus gluteus inferior, El fünf bis Es zwei"],

@@ -25,6 +25,8 @@ function ordnungswort(n, endung) {
 /** Zahlen als Wörter, in der Form, die der Satz verlangt. */
 export function ausgeschrieben(text) {
   return text
+    // „Null von neun“ klingt gesprochen wie „Nun von neun“
+    .replace(/\b0 von (\d+) saßen/g, (_, n) => (n === "1" ? "Die Frage saß nicht" : `Keine von ${n} saß`))
     // Wirbelsäulen-Segmente buchstabiert, „L 5“ verschluckte die Stimme sonst; zuerst, denn „TH 1. Caput“ ist keine Ordnungszahl
     .replace(/\b(TH|C|L|S) (\d+)/g, (_, teil, zahl) => `${{ TH: "T H", L: "El", S: "Es" }[teil] ?? teil} ${zahlwort(Number(zahl))}`)
     // „der 3. bis 6. Rippe“, „4. Sehnenfach“: eine Kette von Ordnungszahlen und das Wort danach

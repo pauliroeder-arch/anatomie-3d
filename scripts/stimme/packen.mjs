@@ -10,9 +10,9 @@ import { promisify } from "node:util";
 
 const PAKET = 500_000; // Bytes, ab da beginnt ein neues Paket
 const starte = promisify(execFile);
-// Stille am Rand weg, gleiche Lautheit, 32 kbit/s mono; ohne Kopfdaten, damit jedes Stück aus dem Paket für sich abspielbar ist
+// Stille am Rand weg, ein hartes Ende weich ausgeblendet, gleiche Lautheit, 32 kbit/s mono; ohne Kopfdaten, damit jedes Stück aus dem Paket für sich abspielbar ist
 const RAND = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08";
-const FILTER = `${RAND},areverse,${RAND},areverse,loudnorm=I=-18:TP=-2:LRA=7,aresample=24000`;
+const FILTER = `${RAND},areverse,${RAND},afade=t=in:d=0.04,areverse,loudnorm=I=-18:TP=-2:LRA=7,aresample=24000`;
 
 export async function alsMp3(wav) {
   const { stdout } = await starte("ffmpeg", ["-v", "error", "-i", wav, "-af", FILTER, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "32k", "-write_xing", "0", "-id3v2_version", "0", "-f", "mp3", "-"], { encoding: "buffer", maxBuffer: 2 ** 24 });
