@@ -62,7 +62,7 @@ def main() -> None:
     tts.prepare_conditionals(str(a.ordner / "referenz.wav"), exaggeration=RUHE)
     beginn, laenge = time.time(), 0.0
     for nr, s in enumerate(offen, 1):
-        torch.manual_seed(7 + 100 * a.versuch)
+        torch.manual_seed(s.get("zufall", 7 + 100 * a.versuch))  # gleicher Zufall, gleiche Fassung: nochmal.json kann eine gute vorgeben
         ton = tts.generate(s["gesprochen"], language_id="de", exaggeration=RUHE, cfg_weight=TREUE)[0].numpy()
         halb = ziel / f".{s['kennung']}.wav"
         soundfile.write(halb, ton, tts.sr)
