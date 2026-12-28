@@ -263,7 +263,7 @@ test("Nerv: nach „Weiß ich nicht“ verrät der Muskel-Schritt nichts; „Fer
 
 // Die Übungen stehen in drei Gruppen. „Für die Prüfung“ ist überall ohne Scrollen zu sehen, der Rest, sobald das Gerät hoch genug ist.
 const GRUPPEN = {
-  "Für die Prüfung": ["Mündliche Prüfung", "Fälle"],
+  "Für die Prüfung": ["Mündliche Prüfung", "Fälle", "Hör-Runde"],
   "Am Modell zeigen": ["Ursprung & Ansatz", "Rechts oder links?", "Kennmuskeln", "Tasten", "Bewegungen", "Bewegungskette"],
   Spielen: ["Wer bin ich?", "Körper-Puzzle"],
 };
@@ -295,7 +295,7 @@ for (const geraet of Object.keys(GERAETE)) {
     assert.equal(await seite.locator("#heute .heute-serie").isHidden(), true, "ohne Serie keine Zeile dazu");
     // Reihenfolge für Tastatur und Vorlesehilfe: Lernauswahl, Hauptknopf, kurzer Einstieg (nur vor der ersten Antwort des Tages), Übungen, dann der Rest
     const reihe = await seite.locator("#heute-inhalt :is(button, summary)").evaluateAll((k) => k.filter((b) => b.checkVisibility()).map((b) => b.dataset.fokus));
-    assert.deepEqual(reihe.slice(0, 13), ["auswahl", "neu", "kurz", "pruefung", "faelle", "ansaetze", "seiten", "kennmuskeln", "tasten", "bewegung", "kette", "werbinich", "puzzle"], String(reihe.slice(0, 15)));
+    assert.deepEqual(reihe.slice(0, 14), ["auswahl", "neu", "kurz", "pruefung", "faelle", "hoeren", "ansaetze", "seiten", "kennmuskeln", "tasten", "bewegung", "kette", "werbinich", "puzzle"], String(reihe.slice(0, 15)));
     sauber(g);
   });
 }

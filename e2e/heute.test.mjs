@@ -530,7 +530,7 @@ test("Handy hoch und quer: Lernauswahl, Hauptknopf und „Für die Prüfung“ o
         oben: innerWidth > innerHeight ? 0 : document.getElementById("heute").getBoundingClientRect().top - document.getElementById("heute-chip").getBoundingClientRect().bottom,
       };
     });
-    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 8, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
+    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 9, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
     sauber(g);
   }
 });
