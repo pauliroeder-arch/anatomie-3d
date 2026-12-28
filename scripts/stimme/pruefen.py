@@ -10,6 +10,7 @@ import json
 import re
 import subprocess
 import sys
+import wave
 from pathlib import Path
 
 import numpy as np
@@ -47,6 +48,22 @@ def sprung(soll: str, ist: str) -> int:
     return groesster
 
 
+def anlaut(soll: str, ist: str) -> int:
+    """Wie viele Laute am Satzanfang nicht zu hören waren (höchstens 3)."""
+    a, b = klang(soll)[:14], klang(ist)[:16]
+    treffer = [x.a for x in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks() if x.size >= 2]
+    return min(treffer[0] if treffer else 3, 3)
+
+
+def beginnt_sofort(datei: Path) -> bool:
+    """Liegt der Anlaut in den ersten 40 ms? Die blendet Chatterbox aus."""
+    with wave.open(str(datei)) as w:
+        ton = np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32))
+        stueck = w.getframerate() // 100
+    huelle = [np.sqrt((ton[i : i + stueck] ** 2).mean()) for i in range(0, len(ton) - stueck, stueck)]
+    return bool(max(huelle[:4]) > 0.05 * max(huelle))
+
+
 def main() -> None:
     ordner = Path(sys.argv[1])
     modell = WhisperModel(str(ordner / "asr"), device="cpu", compute_type="int8", cpu_threads=4)
@@ -73,7 +90,9 @@ def main() -> None:
         soll = gesprochen.get(n[-10:-4], "")
         u["punkte"] = round(difflib.SequenceMatcher(None, klang(soll), klang(u["mitschrift"]), autojunk=False).ratio(), 3)
         u["sprung"] = sprung(soll, u["mitschrift"])
-    guete = lambda u: u["punkte"] - (0.3 if not 0.55 < u["tempo"] / mitte < 1.6 else 0) - (0.3 if u["sprung"] >= SPRUNG else 0)
+        u["anlaut"] = anlaut(soll, u["mitschrift"])
+        u["sofort"] = beginnt_sofort(ordner / n)
+    guete = lambda u: u["punkte"] - (0.3 if not 0.55 < u["tempo"] / mitte < 1.6 else 0) - (0.3 if u["sprung"] >= SPRUNG else 0) - 0.04 * u["anlaut"] - (0.03 if u["sofort"] else 0)
     nochmal = []
     for s in saetze:
         fassungen = {n: u for n, u in urteile.items() if n.endswith(f"/{s['kennung']}.wav")}
@@ -84,7 +103,8 @@ def main() -> None:
         if not beste.startswith("klips/"):
             ziel.write_bytes((ordner / beste).read_bytes())
             urteile[f"klips/{ziel.name}"] = fassungen[beste]
-        if guete(fassungen[beste]) < GUT:
+        b = fassungen[beste]
+        if guete(b) < GUT or (b["sofort"] and (b["anlaut"] or not s["text"].endswith("?"))):
             nochmal.append({**s, **fassungen[beste]})
     stand.write_text(json.dumps(urteile, ensure_ascii=False, indent=0), "utf-8")
     (ordner / "nochmal.json").write_text(json.dumps(nochmal, ensure_ascii=False, indent=1), "utf-8")

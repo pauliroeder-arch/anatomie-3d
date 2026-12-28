@@ -19,6 +19,8 @@ RUHE, TREUE = 0.5, 0.5  # exaggeration, cfg_weight: die ruhige Fassung
 
 
 def lade(modell: Path):
+    import torch
+    from chatterbox.models.s3gen.const import S3GEN_SIL
     from chatterbox.mtl_tts import T3, ChatterboxMultilingualTTS, MTLTokenizer, S3Gen, T3Config, VoiceEncoder
     from safetensors.torch import load_file
 
@@ -32,6 +34,10 @@ def lade(modell: Path):
     print("s3gen: fehlt", fehlt, "zuviel", zuviel, flush=True)
     for teil in (stimme, text, ton):
         teil.eval()
+    # Chatterbox blendet die ersten 40 ms aus. Beginnt der Satz sofort, fehlt der Anlaut („Tibia“ klang wie „Fibia“): Stille davor.
+    sprich = ton.inference
+    stille = torch.full((3,), S3GEN_SIL)
+    ton.inference = lambda speech_tokens, **rest: sprich(speech_tokens=torch.cat([stille.to(speech_tokens), speech_tokens]), **rest)
     return ChatterboxMultilingualTTS(text, ton, stimme, MTLTokenizer(str(modell / "grapheme_mtl_merged_expanded_v1.json")), "cpu")
 
 
